@@ -36,6 +36,15 @@ const workerSchema = z.strictObject({
   annualQualifyingPension: nonnegativeSchema.optional(),
   // D-40 line 12, before the age test. Zero confirms the entire pension is ordinary taxable income.
   dcGovernmentSurvivorBenefits: nonnegativeSchema.optional(),
+  // Each choice classifies the recipient's entire taxable pension for that particular return.
+  azPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
+  idFoodMonths: nonnegativeSchema.int().max(12).optional(),
+  // Form RRB-1099-R Box 7 less Box 8, distinct from the taxable pension.
+  idRailroadNet: nonnegativeSchema.optional(),
+  // Part of the taxable railroad pension reported on Form 1040 line 1h, outside covered employment.
+  idRailroadDisabilityWages: nonnegativeSchema.optional(),
+  idPension: z.enum(["ordinary", "public", "public-disabled", "military", "military-qualified", "railroad"]).optional(),
+  nmPension: z.enum(["ordinary", "military", "railroad"]).optional(),
   // The portion outside any separately reported survivor payments is an ordinary employer retirement benefit.
   miCityQualifiedPension: z.literal(true).optional(),
   // Omitted statements retain the wage scenario's assumption of no such income.
@@ -265,8 +274,20 @@ export const filingUnitSchema = z
       .array(z.string().min(1))
       .refine(ids => new Set(ids).size === ids.length, "Each Form 7203 certified child may appear only once")
       .optional(),
+    azSharedHome: z.boolean().optional(),
+    azTitleXvi: z.boolean().optional(),
+    azPtcHouseholdIncome: nonnegativeSchema.int().optional(),
+    azForm201: nonnegativeSchema.optional(),
+    azLotForm201: nonnegativeSchema.optional(),
+    nmLotRent: nonnegativeSchema.optional(),
+    // Qualifying PIT-ADJ expenses before the separately reported after-tax premiums.
+    nmMedical: nonnegativeSchema.optional(),
+    nmPitRcRent: nonnegativeSchema.optional(),
+    nmRebateCounty: z.boolean().optional(),
     nmPitRc: z
       .strictObject({
+        // PIT-RC line 5 receipts above the federally taxable pensions of both spouses.
+        pensionBasis: nonnegativeSchema.optional(),
         // Remaining whole-dollar line 12 income of all household members beyond wages, pensions and care benefits.
         // An explicit zero confirms those entries account for the entire household's modified gross income.
         additionalHouseholdIncome: nonnegativeSchema.int().optional(),
@@ -338,6 +359,7 @@ export const filingUnitSchema = z
           // Calendar age on the last day of the year, including adult dependents.
           age: nonnegativeSchema.int(),
           eligibleSsn: z.boolean(),
+          idFoodMonths: nonnegativeSchema.int().max(12).optional(),
           monthsInHome: nonnegativeSchema.int().max(12),
           // Highest eligible R-10614 rating for this child. Zero confirms no qualifying certificate.
           laCertifiedCareStars: z.int().min(0).max(5).optional(),
@@ -422,6 +444,15 @@ export const filingUnitSchema = z
           code: "custom",
           path: ["adults", i, "claimableAsDependent"],
           message: "An exemption allowable on another Ohio return requires federal claimability",
+        });
+      if (
+        adult.idRailroadDisabilityWages !== undefined &&
+        (adult.idPension !== "railroad" || adult.idRailroadDisabilityWages > (adult.annualQualifyingPension ?? 0))
+      )
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "idRailroadDisabilityWages"],
+          message: "Railroad disability wages must be part of this earner's taxable railroad pension",
         });
       if ((adult.ohRetirementIncome ?? 0) > (adult.annualQualifyingPension ?? 0))
         ctx.addIssue({

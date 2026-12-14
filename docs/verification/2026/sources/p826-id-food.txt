@@ -1,0 +1,209 @@
+Title: Form 40 line 43 food tax credit worksheet
+URL: https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046_03-02-2026.pdf
+Fetched: 2026-12-14
+SHA-256 of the original: 502b15effde4a654d13a4d76b98aaae8510de6f9c8f05fb8c2364c7e29b1ef87
+PDF pages: 13-14 of 68
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 13 of 68 ---
+
+EIN00046 03-02-2026 Page 11 of 52
+Form 40 — Instructions 2025 (continued)
+awareness of and appreciation for species that
+aren’t hunted, fished, or trapped; and to increase
+opportunities to view and enjoy “watchable” wildlife.
+For more information visit the Department of Fish and
+Game website at idfg.idaho.gov/wildlife/funding or
+call (208) 334-2920.
+Line 34 Idaho Children’s Trust Fund/Prevent Child
+Abuse Idaho
+Contributions are used to protect our children,
+Idaho’s single greatest resource. The Children’s
+Trust supports work in communities throughout Idaho
+to prevent child abuse and neglect before it ever
+occurs. For more information visit the Idaho Children’s
+Trust Fund/Prevent Child Abuse Idaho website at
+idahochildrenstrustfund.org or call (986) 210-6159.
+Line 35 Special Olympics Idaho
+Contributions provide support for year-round sports
+training and competition for children and adults
+with developmental disabilities in Idaho. For more
+information visit the Special Olympics Idaho website at
+specialolympicsidaho.org or call (986) 210-6159.
+Line 36 Idaho Guard and Reserve Family Support
+Fund
+Contributions are used to assist military reservists
+and their families to promote the overall readiness for
+them to support our state and federal missions. For
+more information visit the Idaho Guard and Reserve
+Family Support Fund, Inc. website at imd.idaho.
+gov/igr-family-support or call (208) 801-4225.
+Line 37 American Red Cross of Idaho Fund
+Contributions prevent and alleviate human
+suffering in the face of emergencies. For more
+information visit the American Red Cross website at
+redcross.org/local/idaho or call (208) 258-1793.
+Line 38 Veterans Support Fund
+Contributions fund programs that support Idaho
+veterans. For more information visit the Idaho Division
+of Veterans Services website at veterans.idaho.gov/
+pressrelease/idaho-veterans-support-fund or call
+(208) 780-1300.
+Line 39 Idaho Food Bank Fund
+Contributions assist Idaho hunger relief organizations
+in meeting the demand for emergency food for hungry
+Idaho families, children, and senior citizens. For more
+information visit the Idaho Food Bank Fund website at
+idahofoodbankfund.org or call (208) 336-9643.
+Line 40 Opportunity Scholarship Program
+Contributions help provide need-based scholarship
+funds to Idaho high school graduates who attend
+approved higher education institutions within Idaho.
+For more information visit the Idaho Opportunity
+Scholarship Program website at boardofed.idaho.
+gov/scholarships/Idaho-opportunity-scholarship.
+Payments and Other Credits
+Line 42 Parental Choice Tax Credit
+If you applied and were approved for the Parental
+Choice Tax Credit, enter the amount of qualified
+expenses you incurred during 2025 on line 42. The
+amount can’t exceed the amount you were approved for
+on the application (http://tax.idaho.gov/TAP)
+Line 43 Food Tax Credit
+This credit applies only to Idaho residents. You can’t
+claim this credit if someone else, such as a parent, can
+claim you as a dependent.
+The credit is either $155 each for you, your spouse,
+and your qualifying dependents or the actual amount
+of sales tax paid during the year (up to $250 each). To
+claim actual costs, include scanned copies of receipts
+with qualifying food purchases that occurred in Idaho
+with your return.
+Examples of foods that don’t qualify for the credit
+include:
+• Candy.
+• Soda.
+• Restaurant sales of food.
+• Food sold in a heated state or heated by a retail
+seller.
+• Food ingredients mixed or combined by a retail
+seller for a single sale.
+• Food sold with an eating utensil provided by a
+retail seller, such as a plate, knife, fork, spoon,
+glass, cup, napkin, or straw.
+An individual can’t qualify for the credit for any month or
+part of a month for which that person:
+• Received assistance from the federal food stamp
+program,
+• Was incarcerated, or
+• Lived illegally in the United States
+Members of the Armed Forces
+You can take the Food Tax Credit if you’re a member of
+the U.S. Armed Forces and you’re domiciled in Idaho.
+You can’t take the credit if you live in Idaho but you’re a
+nonresident under the Servicemembers Civil Relief Act.
+A spouse or dependent of a nonresident military
+person stationed in Idaho can be an Idaho resident
+or part-year resident. The domicile of a dependent
+child is the same as that of the nonmilitary spouse.
+
+--- PDF page 14 of 68 ---
+
+EIN00046 03-02-2026 Page 12 of 52
+Form 40 — Instructions 2025 (continued)
+Calculating the Food Tax Credit
+Complete the worksheet below.
+• To claim your credit: Enter the total next to the
+instructions for line 43 and on line 43.
+• To donate your credit: See the instructions after
+the worksheet.
+Food Tax Credit Worksheet
+Yourself:
+1. Number of qualified months .......................
+2. Multiply line 1 by $12.92.
+If qualified for the entire year, enter $155 ......
+Spouse (if joint return):
+3. Number of qualified months .......................
+4. Multiply line 3 by $12.92.
+If qualified for the entire year, enter $155 ......
+Resident dependents claimed on line 6:
+5. Enter $155 for each dependent who qualifies for
+the entire year. If a dependent qualifies for only
+part of the year, calculate as follows:
+Number of qualified months ____ x $12.92
+Number of qualified months ____ x $12.92
+Number of qualified months ____ x $12.92
+Number of qualified months ____ x $12.92
+If you have more than four dependents, use additional
+paper to calculate.
+Total credit allowed:
+6. Add amounts on lines 2, 4, and 5. Enter
+total on line 43 ............................................
+Donating Your Food Tax Credit
+You can donate your entire Food Tax Credit to the
+Cooperative Welfare Fund. To donate, check the box
+on line 43 and enter zero in the column for line 43.
+Once you make the donation, you can’t change it on
+an amended return.
+Note: If you (or your spouse) are age 65 or older
+and qualify for the credit but Idaho doesn’t require
+you to file an Idaho income tax return, you can
+claim the credit on Form 24. You can get this form
+from any Tax Commission office or our website at
+tax.idaho.gov/IITforms. Form 24 is due by April 15,
+2026.
+Line 44 Maintaining a Home for a Family Member
+Age 65 or Older or a Family Member with a
+Developmental Disability
+You can claim a tax credit of $100 per person (up to
+$300) if both of these are true:
+• You didn’t claim a deduction of $1,000 per
+person on Form 39R, Part B, line 15.
+• You maintained a household for an immediate
+family member who either:
+ Is age 65 or older (not including yourself or
+your spouse).
+ Has a developmental disability (including
+yourself and your spouse).
+Line 45 Fuels Tax Refund
+You might be eligible for a refund of Idaho special fuels
+tax you paid if both of these are true:
+• You bought special fuels (diesel, propane, or
+natural gas) with Idaho tax included.
+• You used this fuel for heating or in off-highway
+equipment.
+You might be eligible for a refund of Idaho gasoline
+tax you paid on gasoline you bought and then used in
+unlicensed equipment or auxiliary engines.
+Enter the amount from Form 75, Section IV, lines 1
+(gasoline) and 2 (special fuels). Generally, sellers don’t
+charge Idaho tax when you buy heating fuel.
+Line 46 Idaho Income Tax Withheld
+Enter the total amount of Idaho income tax withheld.
+Include legible state copies of Form W-2s, 1099s, and
+other information forms that show Idaho withholding.
+Don’t claim credit for tax withheld for other states or
+federal tax withheld.
+Don’t include Form W-2s from other tax years or write
+on or change the amounts on your Form W-2s.
+Line 47 Form 51 Estimated Payment
+Enter the total payments you made with Form 51s
+on or before the due date. Include the amount of
+overpayment applied from your 2024 return, if any.
+Line 48 Paid by Entity/Withheld/Affected
+Business Entity (ABE)
+Enter the amount from any Form ID K-1s you have.
+This is the amount of income tax a pass-through entity
+paid or withheld for you as an Idaho resident owner.
+Also, include the amount of tax the ABE paid on your
+individual share of ABE income. Include a copy of
+Form ID K-1s with your income tax return.
+Line 49 Tax Reimbursement Incentive Credit
+Enter the total credit allowed from the Idaho
+Reimbursement Incentive Certificate. Include a copy of
+the certificate with the return.
+Claim of Right Credit
+If you claimed a deduction or credit on your federal
+return for claim of right, complete Idaho Worksheet
+CR to determine which option benefits you most on

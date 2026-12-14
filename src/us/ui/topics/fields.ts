@@ -465,6 +465,30 @@ export function fieldsFor(
     }
     shared("annualCharitableGifts", "Annual charitable gifts (USD)");
     shared("annualUnreimbursedMedical", "Annual unreimbursed medical expenses (USD)");
+    if ((s.home === "US-NM" || view.destination === "US-NM") && adults.some(outsideWorkingAgeCoverage))
+      numeric(
+        "nmMedical",
+        "New Mexico qualifying medical expenses (USD)",
+        "money",
+        s.filingUnit.nmMedical,
+        undefined,
+        v => setOptional(s.filingUnit, "nmMedical", v),
+        "Include full qualifying long-term care premiums even if federally capped. Exclude guide dogs and separately entered premiums. After-tax premiums are added automatically. Keep the federal amount above.",
+      );
+    if (s.home === "US-ID" || view.destination === "US-ID") {
+      for (const [i, person] of [...adults, ...s.filingUnit.dependents].entries()) {
+        const label = i < adults.length ? `Earner ${i + 1}` : `Dependent ${i + 1 - adults.length}`;
+        numeric(
+          `idFoodMonths-${i + 1}`,
+          `${label} Idaho food credit months`,
+          "months",
+          person.idFoodMonths,
+          undefined,
+          v => setOptional(person, "idFoodMonths", v),
+          "Count each eligible month. Exclude any month with SNAP benefits, incarceration or unlawful presence. Enter zero if none qualify.",
+        );
+      }
+    }
   } else if (topic === "Home") {
     choice(
       "tenure",
@@ -670,7 +694,7 @@ export function fieldsFor(
           },
           "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied." +
             (s.home === "US-DC" ? ` A gross bill of $${materiality.annualTaxUsd} or less is used as paid.` : "") +
-            (parcel && ["US-TX", "US-CO", "US-MT", "US-UT"].includes(s.home)
+            (parcel && ["US-TX", "US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(s.home)
               ? ` For a gross ${s.home === "US-TX" ? "Texas " : ""}bill of $${materiality.annualTaxUsd} or less, the estimate uses the entered bill with no additional relief.`
               : ""),
         );
@@ -707,6 +731,122 @@ export function fieldsFor(
           else delete s.housingSubsidyStatus;
         },
       );
+    }
+    const unit = s.filingUnit;
+    const includes = (state: UsScenario["home"]) => s.home === state || view.destination === state;
+    const yesNo: [string, string][] = [
+      ["true", "Yes"],
+      ["false", "No"],
+    ];
+    if (includes("US-AZ")) {
+      choice(
+        "azTitleXvi",
+        "Arizona household received Title XVI SSI",
+        unit.azTitleXvi?.toString(),
+        "Unknown",
+        yesNo,
+        v => setOptional(unit, "azTitleXvi", v === "" ? undefined : v === "true"),
+        `Include either spouse. Social Security disability insurance alone does not qualify. For unknown eligibility, assume no SSI if the possible credit is $${materiality.annualTaxUsd} or less.`,
+      );
+      if (adults.length + unit.dependents.length === 1)
+        choice(
+          "azSharedHome",
+          "Arizona home shared with another resident",
+          unit.azSharedHome?.toString(),
+          "Unknown",
+          yesNo,
+          v => setOptional(unit, "azSharedHome", v === "" ? undefined : v === "true"),
+          "Count anyone who lived with you during the year, including unrelated residents.",
+        );
+      numeric(
+        "azPtcHouseholdIncome",
+        "Arizona 140PTC household income (USD)",
+        "money",
+        unit.azPtcHouseholdIncome,
+        undefined,
+        v => setOptional(unit, "azPtcHouseholdIncome", v),
+        "Enter line 10 including other residents and ordinary pensions. Exclude Social Security and railroad payments. The estimate assumes the filing household lives together.",
+      );
+      if (s.tenure === "owner")
+        numeric(
+          "azLotForm201",
+          "Arizona Form 201 lot tax (USD)",
+          "money",
+          unit.azLotForm201,
+          undefined,
+          v => setOptional(unit, "azLotForm201", v),
+          "For an owned mobile home on a rented lot, enter Part 3 line 15 in addition to the home tax. Blank assumes no lot rent.",
+        );
+      else
+        numeric(
+          "azForm201",
+          "Arizona Form 201 property tax (USD)",
+          "money",
+          unit.azForm201,
+          undefined,
+          v => setOptional(unit, "azForm201", v),
+          "Enter the full-year rental certificate amount from Part 3 line 15, or zero if ineligible.",
+        );
+    }
+    if (includes("US-NM") && adults.some(a => outsideWorkingAgeCoverage(a) || a.annualQualifyingPension)) {
+      numeric(
+        "nmPensionBasis",
+        "New Mexico untaxed pension receipts (USD)",
+        "money",
+        unit.nmPitRc?.pensionBasis,
+        undefined,
+        v => {
+          if (v !== undefined) {
+            unit.nmPitRc ??= {};
+            unit.nmPitRc.pensionBasis = v;
+          } else if (unit.nmPitRc) delete unit.nmPitRc.pensionBasis;
+        },
+        "For PIT-RC line 5 enter both spouses’ gross pension and annuity receipts less the taxable pensions entered under Retirement. Include wholly untaxed pensions. Enter zero if there are no untaxed receipts. Exclude separately reported Social Security and railroad equivalent benefits.",
+      );
+      numeric(
+        "nmPitRcIncome",
+        "Other New Mexico PIT-RC household income (USD)",
+        "money",
+        unit.nmPitRc?.additionalHouseholdIncome,
+        undefined,
+        v => {
+          if (v !== undefined) {
+            unit.nmPitRc ??= {};
+            unit.nmPitRc.additionalHouseholdIncome = v;
+          } else if (unit.nmPitRc) delete unit.nmPitRc.additionalHouseholdIncome;
+        },
+        "Enter zero to confirm no other income. Exclude wages, pension amounts entered separately, gross Social Security, railroad benefits and dependent care benefits.",
+      );
+      if (s.tenure === "renter")
+        numeric(
+          "nmPitRcRent",
+          "New Mexico PIT-RC annual rent (USD)",
+          "money",
+          unit.nmPitRcRent,
+          undefined,
+          v => setOptional(unit, "nmPitRcRent", v),
+          "Enter qualifying annual rent including government subsidies. Enter zero for ineligible housing.",
+        );
+      if (s.tenure === "owner")
+        numeric(
+          "nmLotRent",
+          "New Mexico qualifying annual lot rent (USD)",
+          "money",
+          unit.nmLotRent,
+          undefined,
+          v => setOptional(unit, "nmLotRent", v),
+          "For an owned manufactured home include qualifying lot rent and government subsidies. Blank assumes no lot rent.",
+        );
+      if (s.tenure === "owner")
+        choice(
+          "nmRebateCounty",
+          "New Mexico PIT-RC rebate county",
+          unit.nmRebateCounty?.toString(),
+          "Unknown",
+          yesNo,
+          v => setOptional(unit, "nmRebateCounty", v === "" ? undefined : v === "true"),
+          "Choose Yes for Los Alamos, Santa Fe, Doña Ana or Bernalillo County. Enter the tax billed before PIT-RC rebates.",
+        );
     }
   } else if (topic === "Driving") {
     shared("annualMiles", metric ? "Annual distance (km)" : "Annual distance (miles)", "distance");
@@ -766,6 +906,11 @@ export function fieldsFor(
             delete adult.miCityQualifiedPension;
             delete adult.ohRetirementIncome;
             delete adult.ndPensionExclusions;
+            delete adult.azPension;
+            delete adult.idPension;
+            delete adult.idRailroadNet;
+            delete adult.idRailroadDisabilityWages;
+            delete adult.nmPension;
             return;
           }
           const parsed = Number(raw);
@@ -782,6 +927,11 @@ export function fieldsFor(
               `Earner ${n} annual qualifying pension must be at least Ohio retirement credit income (${adult.ohRetirementIncome}). Clear the field to reset both.`,
             );
           }
+          if (rounded < (adult.idRailroadDisabilityWages ?? 0))
+            throw new FieldError(
+              pensionId,
+              "Include the railroad disability amount in the taxable pension or clear both.",
+            );
           adult.annualQualifyingPension = rounded;
         },
       });
@@ -803,6 +953,74 @@ export function fieldsFor(
           },
           "Enter the portion of this pension paid to an annuitant’s survivor by DC or the federal government. Exclude Social Security. Enter zero for a fully taxable ordinary pension. Leave unclassified for other special pensions.",
         );
+      }
+      if ((s.home === "US-ID" || view.destination === "US-ID") && (!pension || adult.idPension === "railroad"))
+        numeric(
+          `idRailroadNet-${n}`,
+          `Earner ${n} Idaho railroad distribution (USD)`,
+          "money",
+          adult.idRailroadNet,
+          undefined,
+          v => setOptional(adult, "idRailroadNet", v),
+          "Form 39R line 8b uses RRB-1099-R Box 7 minus repayments in Box 8. Enter the taxable portion as a railroad pension. Exclude RRB-1099 Box 5.",
+        );
+      if ((s.home === "US-ID" || view.destination === "US-ID") && adult.idPension === "railroad" && pension)
+        numeric(
+          `idRailroadDisabilityWages-${n}`,
+          `Earner ${n} Idaho railroad disability on Form 1040 line 1h (USD)`,
+          "money",
+          adult.idRailroadDisabilityWages,
+          undefined,
+          v => {
+            if (v !== undefined && v > pension)
+              throw new FieldError(
+                `idRailroadDisabilityWages-${n}`,
+                "Include this amount in the taxable railroad pension first.",
+              );
+            setOptional(adult, "idRailroadDisabilityWages", v);
+          },
+          "Enter the part of the taxable railroad pension reported as disability wages, or zero if none. Include it in annual qualifying pension only once. Leave it out of employment wages and the separate Box 7 minus Box 8 amount.",
+        );
+      if (pension) {
+        for (const [state, key] of [
+          ["US-AZ", "azPension"],
+          ["US-ID", "idPension"],
+          ["US-NM", "nmPension"],
+        ] as const) {
+          if (s.home !== state && view.destination !== state && !adult[key]) continue;
+          const options: [string, string][] = [
+            ["ordinary", "Ordinary taxable pension"],
+            ["railroad", "Railroad pension"],
+            ["military", state === "US-ID" ? "Military, ordinary age test" : "Eligible military retirement"],
+          ];
+          if (state === "US-AZ") options.push(["public", "Eligible federal or Arizona public pension"]);
+          if (state === "US-ID")
+            options.push(
+              ["public", "Eligible public plan"],
+              ["public-disabled", "Eligible public plan, disabled"],
+              ["military-qualified", "Military, disabled or meets employment test"],
+            );
+          choice(
+            `${key}-${n}`,
+            `Earner ${n} ${state.slice(3)} pension type`,
+            adult[key],
+            s.seniorResidence ? "Ordinary taxable pension" : "Unclassified",
+            options,
+            v => {
+              if (key === "idPension" && v !== "railroad") {
+                delete adult.idRailroadNet;
+                delete adult.idRailroadDisabilityWages;
+              }
+              if (!v) delete adult[key];
+              else if (options.some(([id]) => id === v)) Object.assign(adult, { [key]: v });
+            },
+            "Classify the entire pension for this state. Leave mixed payments unclassified." +
+              (state === "US-ID"
+                ? " Eligible plans include qualifying CSRS, FSRDS, Idaho firefighter and city police benefits. FERS is ordinary. Military employment must itself require a federal return."
+                : ""),
+            true,
+          );
+        }
       }
       if (michigan && pension) {
         choice(

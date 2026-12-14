@@ -1,3 +1,4 @@
+import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import { applyCareRange } from "../../care-deductions.ts";
 import {
   amount,
@@ -28,13 +29,16 @@ import {
   roundedRatio,
   scheduleA,
   section68,
+  standard,
 } from "./common.ts";
+import { retirement, retirementBase } from "./retirement.ts";
 
 export const arizona: StateBaseFormula = context => {
   const { input, program } = context;
   const p = program.params;
   requireElection(input.elections.state, ["standard", "itemized"]);
   const income = conformWages(input, conforming);
+  const retired = retirement(context, income.adjustedGrossIncome);
   let deduction: number;
   if (input.elections.state === "standard") {
     deduction =
@@ -61,10 +65,10 @@ export const arizona: StateBaseFormula = context => {
       input,
       {
         ...income,
-        adjustedGrossIncome: income.adjustedGrossIncome - care,
-        subtractions: income.subtractions + care,
+        adjustedGrossIncome: income.adjustedGrossIncome - care - retired.subtraction,
+        subtractions: income.subtractions + care + retired.subtraction,
         deduction,
-        exemptions: number(p, "personal-exemption", "USD/year"),
+        exemptions: number(p, "personal-exemption", "USD/year") + retired.exemption,
       },
       care ? { dependentCareSubtraction: care } : {},
     );
@@ -78,6 +82,7 @@ export const idaho: StateBaseFormula = context => {
   const health = programs.find(p => p.program === "id-aftertax-health-deduction");
   if (!health) throw new CoverageError("id-aftertax-health-deduction", "Required health deduction component missing");
   const income = conformWages(input, conforming);
+  const retired = retirement(context, income.adjustedGrossIncome);
   const premiums = Math.round(
     input.workers.reduce(
       (sum, w) => sum + (w.healthPremiumTreatment === "after-tax" ? amount(w.healthPremium, "healthPremium") : 0),
@@ -97,7 +102,10 @@ export const idaho: StateBaseFormula = context => {
       input.elections.federal === "standard"
         ? finiteAmount(federalLines(input).additionalLines.charityDeduction, "federal.charityDeduction")
         : 0;
-    deduction = byStatus(program.params, "standard-deduction", input.filingUnit.filingStatus) + charity;
+    deduction =
+      (input.filingUnit.adults.some(outsideWorkingAgeCoverage)
+        ? standard(context)
+        : byStatus(program.params, "standard-deduction", input.filingUnit.filingStatus)) + charity;
   } else {
     const federal = scheduleA(context);
     // Schedule A lines 5a and 5b are dollar entries; line 5d sums those rounded lines.
@@ -111,16 +119,22 @@ export const idaho: StateBaseFormula = context => {
     deduction = itemizedAfterTaxRemoval(federal, taxRemoved, 4);
   }
   const build = (care: number) =>
-    makeBase(
-      input,
-      {
-        ...income,
-        adjustedGrossIncome: income.adjustedGrossIncome - healthSubtraction - care,
-        subtractions: income.subtractions + healthSubtraction + care,
-        deduction,
-        exemptions: number(program.params, "personal-exemption", "USD/year"),
-      },
-      { healthSubtraction, medicalDeduction: Math.round(medical), ...(care && { dependentCareSubtraction: care }) },
+    retirementBase(context, retired, subtraction =>
+      makeBase(
+        input,
+        {
+          ...income,
+          adjustedGrossIncome: income.adjustedGrossIncome - healthSubtraction - care - subtraction,
+          subtractions: income.subtractions + healthSubtraction + care + subtraction,
+          deduction:
+            deduction +
+            (program.program === "id-resident-base-v2"
+              ? (federalLines(input).additionalLines.enhancedSeniorDeduction ?? 0)
+              : 0),
+          exemptions: number(program.params, "personal-exemption", "USD/year"),
+        },
+        { healthSubtraction, medicalDeduction: Math.round(medical), ...(care && { dependentCareSubtraction: care }) },
+      ),
     );
   const rule = context.programs.find(r => r.program === "id-dependent-care-deduction-v1");
   return [rule ? applyCareRange(context, rule.params, idahoDeduction(context, rule.params), build) : build(0)];
@@ -249,6 +263,10 @@ export const newMexico: StateBaseFormula = context => {
   matchElection(context);
   const income = conformWages(input, conforming);
   const federal = federalLines(input);
+  const retired = retirement(context, income.adjustedGrossIncome);
+  const standardAmount = input.filingUnit.adults.some(outsideWorkingAgeCoverage)
+    ? standard(context)
+    : byStatus(p, "standard-deduction", input.filingUnit.filingStatus);
   let addback = 0;
   if (input.elections.federal !== "standard") {
     const tax = Math.round(electedTax(context));
@@ -259,7 +277,7 @@ export const newMexico: StateBaseFormula = context => {
     addback = Math.round(
       Math.min(
         roundedRatio(Math.round(federal.allowedSalt), scale, ratio),
-        excess(Math.round(federal.deduction), byStatus(p, "standard-deduction", input.filingUnit.filingStatus)),
+        excess(Math.round(federal.deduction), standardAmount),
       ),
     );
   }
@@ -279,19 +297,24 @@ export const newMexico: StateBaseFormula = context => {
       : 0;
   const lowMiddle = Math.round(perPerson * (input.filingUnit.adults.length + count));
   return [
-    makeBase(
-      input,
-      {
-        ...income,
-        adjustedGrossIncome: income.adjustedGrossIncome + addback,
-        additions: income.additions + addback,
-        deduction:
-          input.elections.state === "standard"
-            ? byStatus(p, "standard-deduction", input.filingUnit.filingStatus)
-            : federal.deduction,
-        exemptions: dependent + lowMiddle,
-      },
-      { stateIncomeTaxAddback: addback, dependentDeduction: dependent, lowMiddleExemption: lowMiddle },
+    retirementBase(context, retired, subtraction =>
+      makeBase(
+        input,
+        {
+          ...income,
+          adjustedGrossIncome: income.adjustedGrossIncome + addback - subtraction,
+          subtractions: income.subtractions + subtraction,
+          additions: income.additions + addback,
+          deduction: input.elections.state === "standard" ? standardAmount : federal.deduction,
+          exemptions: dependent + lowMiddle + retired.exemption,
+        },
+        {
+          stateIncomeTaxAddback: addback,
+          dependentDeduction: dependent,
+          lowMiddleExemption: lowMiddle,
+          ...(retired.medical && { seniorMedicalExemption: retired.medical }),
+        },
+      ),
     ),
   ];
 };

@@ -1,0 +1,128 @@
+// Standalone offline browser check after npm run build.
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+
+const file = new URL("../../../dist/index.html", import.meta.url).href;
+const browser = await chromium.launch();
+try {
+  for (const width of [375, 430, 1280]) {
+    for (const colorScheme of ["light", "dark"]) {
+      const page = await browser.newPage({ viewport: { width, height: 850 }, colorScheme, offline: true });
+      const errors = [];
+      page.on("pageerror", e => errors.push(e.message));
+      const fits = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      const draft = () => JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft")).filingUnit;
+      for (const home of ["US-AZ", "US-ID", "US-NM"]) {
+        const pension = `${home.slice(3).toLowerCase()}Pension`;
+        const scenario = {
+          home,
+          residenceAndWork: "full-year-same-jurisdiction",
+          employment: "ordinary-covered-private-sector",
+          tenure: "renter",
+          housingSubsidyStatus: "unsubsidized",
+          household: { annualTaxableSpending: 0, annualMiles: 0, monthlyQualifyingRent: 800, qualifyingRentMonths: 12 },
+          filingUnit: {
+            filingStatus: "single",
+            eligibleForFilingStatus: true,
+            dependents: [],
+            adults: [
+              {
+                id: "adult-1",
+                age: home === "US-AZ" ? 60 : 70,
+                ...(home === "US-ID" && { idFoodMonths: 12 }),
+                eligibleSsn: true,
+                grossAnnualWages: 60000,
+                annualHealthPremium: 0,
+                annualQualifyingPension: 10000,
+                [pension]: "ordinary",
+              },
+            ],
+          },
+        };
+        await page.goto("about:blank");
+        await page.goto(
+          `${file}#${new URLSearchParams({ s: "1", country: "US", year: "2026", draft: JSON.stringify(scenario) })}`,
+        );
+        await page.locator("#us-estimate .us-total").waitFor();
+        await page.selectOption("#us-topic", "Retirement");
+        await page.selectOption("#us-level", "Advanced");
+        await page.selectOption(`#us-topic-${pension}-1`, "military");
+        await page.waitForFunction(
+          key =>
+            JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")).filingUnit.adults[0][key] ===
+            "military",
+          pension,
+        );
+        await fits();
+        const enter = async (id, value, key = id.split("-")[0]) => {
+          const field = page.locator(`#us-topic-${id}`);
+          await field.fill(String(value));
+          await field.blur();
+          await page.waitForFunction(name => location.hash.includes(name), key);
+        };
+        if (home === "US-ID") {
+          await page.selectOption("#us-topic-idPension-1", "railroad");
+          await enter("idRailroadNet-1", 20000);
+          assert.equal(draft().adults[0].idRailroadNet, 20000);
+          await enter("idRailroadDisabilityWages-1", 4000);
+          assert.equal(draft().adults[0].idRailroadDisabilityWages, 4000);
+          await fits();
+          await page.selectOption("#us-topic-idPension-1", "ordinary");
+          await page.waitForFunction(() => !location.hash.includes("idRailroadNet"));
+          assert.equal(draft().adults[0].idRailroadDisabilityWages, undefined);
+        }
+        await page.selectOption("#us-topic", "Household");
+        await page.selectOption("#us-level", "Advanced");
+        if (home === "US-ID") {
+          await enter("idFoodMonths-1", 0);
+          await page.waitForFunction(
+            () =>
+              JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")).filingUnit.adults[0].idFoodMonths ===
+              0,
+          );
+        }
+        if (home === "US-NM") {
+          await enter("nmMedical", 27000);
+          assert.equal(draft().nmMedical, 27000);
+        }
+        await fits();
+        await page.selectOption("#us-topic", "Home");
+        await page.selectOption("#us-level", "Advanced");
+        if (home === "US-AZ") {
+          await page.selectOption("#us-topic-azTitleXvi", "true");
+          await enter("azPtcHouseholdIncome", 0);
+          assert.equal(draft().azTitleXvi, true);
+          await page.selectOption("#us-topic-azSharedHome", "false");
+          await page.fill("#us-topic-azForm201", "300");
+          await page.locator("#us-topic-azForm201").blur();
+          await page.waitForFunction(() => location.hash.includes("azForm201"));
+          assert.equal(draft().azForm201, 300);
+          assert.equal(draft().azSharedHome, false);
+        }
+        if (home === "US-NM") {
+          await enter("nmPensionBasis", 3000, "pensionBasis");
+          assert.equal(draft().nmPitRc.pensionBasis, 3000);
+          await page.fill("#us-topic-nmPitRcIncome", "0");
+          await page.fill("#us-topic-nmPitRcRent", "5000");
+          await page.locator("#us-topic-nmPitRcRent").blur();
+          await page.waitForFunction(() => location.hash.includes("nmPitRcRent"));
+          assert.equal(draft().nmPitRc.additionalHouseholdIncome, 0);
+          assert.equal(draft().nmPitRcRent, 5000);
+        }
+        await fits();
+        if (home !== "US-ID") {
+          await page.selectOption("#us-topic-tenure", "owner");
+          const key = home === "US-NM" ? "nmLotRent" : "azLotForm201";
+          await enter(key, 300);
+          assert.equal(draft()[key], 300);
+          await fits();
+        }
+      }
+      assert.deepEqual(errors, []);
+      await page.close();
+    }
+  }
+  console.log("18 offline state, width and theme combinations passed");
+} finally {
+  await browser.close();
+}

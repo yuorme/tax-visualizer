@@ -1,4 +1,5 @@
 import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
+import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import type { StateBaseInput } from "../../../../../contracts/stages.ts";
 import type { Program } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
@@ -161,9 +162,21 @@ export const housingCredits: CreditRegistry = {
       ),
   },
   "nm-county-low-income-property-rebate": propertyBillCredit(120, (input, { params: p }) => {
-    if (input.quantities.tenure !== "owner" || alreadyRelieved(input)) return { amount: 0 };
+    if (input.quantities.tenure !== "owner") return { amount: 0 };
+    const senior = input.filingUnit.adults.some(outsideWorkingAgeCoverage);
+    if (!senior && alreadyRelieved(input)) return { amount: 0 };
     const rate = bandRate(p, "income-bands", pitRcIncome(input));
     if (!rate) return { amount: 0 };
+    if (senior) {
+      const eligible = input.filingUnit.nmRebateCounty;
+      const maximum = Math.min(
+        number(p, "maximum-rebate", "USD/year"),
+        roundProduct(Math.round(ownerBill(input)), rate),
+      );
+      if (eligible === undefined && !input.jurisdictionInputs.westLaunchClaims && maximum > materiality.annualTaxUsd)
+        throw new CoverageError("nmRebateCounty", "Identify the county for PIT-RC section 4 (#794)");
+      return { amount: eligible ? maximum : 0 };
+    }
     return {
       amount:
         Math.min(number(p, "maximum-rebate", "USD/year"), roundProduct(Math.round(ownerBill(input)), rate)) *

@@ -215,6 +215,7 @@ function calculate(input: ScheduleInput): StateScheduleTax {
         case "ct-alternative-minimum":
         case "alternate-net-income-tax":
         case "ia-alternate-net-income-tax-v2":
+        case "id-permanent-building-fund-v2":
         case "id-permanent-building-fund":
           deferred.push(p);
           continue;
@@ -312,7 +313,7 @@ function calculate(input: ScheduleInput): StateScheduleTax {
         const alternate = alternativeTax(p, input, result.scheduleTax);
         lines[p.id] = alternate;
         result.scheduleTax = alternate;
-      } else if (p.program === "id-permanent-building-fund") {
+      } else if (p.program === "id-permanent-building-fund" || p.program === "id-permanent-building-fund-v2") {
         const tax = buildingFundTax(p, input);
         result.surcharges += tax;
         lines[p.id] = tax;
