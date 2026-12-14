@@ -1,20 +1,24 @@
 {
-  "launchPaid": 159,
+  "launchPaid": 52,
   "returns": {
-    "single": [1615, 15509.78, 1774, 12132.77],
-    "single-eitc": [-207, 4560.4, -48, 1183.39],
-    "single-high-itemizing": [10798, 86216.49, 12255, 93142.95],
-    "hoh-one-child": [557, 8458.42, 716, 5081.41],
-    "mfj-no-children": [3202, 26234.92, 3361, 22857.91],
-    "mfj-two-children": [1940, 16755.87, 2099, 13378.86],
-    "mfj-high-itemizing": [15607, 121525.5, 17565, 128966.21]
+    "single": [1722, 15616.78, 1774, 12132.77],
+    "single-eitc": [-100, 4667.4, -48, 1183.39],
+    "single-high-itemizing": [10905, 86289.25, 12255, 93142.95],
+    "hoh-one-child": [664, 8565.42, 716, 5081.41],
+    "mfj-no-children": [3309, 26341.92, 3361, 22857.91],
+    "mfj-two-children": [2047, 16862.87, 2099, 13378.86],
+    "mfj-high-itemizing": [15714, 121606.82, 17565, 128966.21]
   },
   "noCareReservation": {
-    "hoh-eitc-two-children": [-820, -3941.74, -661, -7318.75],
-    "hoh-child-care": [-367, 2428.43, -208, -948.58],
-    "mfj-child-care": [1870, 16625.75, 2029, 13248.74],
-    "mfj-eitc-two-children": [-891, -4494.72, -732, -7871.73]
+    "hoh-eitc-two-children": [-713, -3834.74, -661, -7318.75],
+    "hoh-child-care": [-260, 2535.43, -208, -948.58],
+    "mfj-child-care": [1977, 16732.75, 2029, 13248.74],
+    "mfj-eitc-two-children": [-784, -4387.72, -732, -7871.73]
   },
+  "smallBill": [
+    { "bill": 15, "paid": 0, "state": 1774, "total": 12147.77 },
+    { "bill": 15, "paid": 259, "state": 1515, "total": 11888.77 }
+  ],
   "claim": [
     { "paid": 0, "state": 1774, "total": 15668.78 },
     { "paid": 259, "state": 1515, "total": 15409.78 },

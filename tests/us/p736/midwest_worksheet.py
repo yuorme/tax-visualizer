@@ -108,7 +108,7 @@ def housing_tables():
             table[geo[-2:]] = int(estimate)
     return {state: (
         tables["B25077_E001"][fips] * tables["B25090_E001"][fips] / tables["B25082_E001"][fips],
-        tables["B25064_E001"][fips] * 12,
+        tables["B25064_E001"][fips] * 12, tables["B25077_E001"][fips],
     ) for state, (_, fips) in STATES.items()}
 
 
@@ -320,6 +320,12 @@ def kansas_credits(unit, wages, bill, rates):
 
 def midwest_rows(inputs):
     sales, housing, miles = sales_tables(), housing_tables(), mileage()
+    lincoln = {r["Taxing entity"]: Decimal(r["2025 levy"])
+               for r in extract("p809-lincoln-levies.txt", "Taxing entity,")}
+    college_levy, total_levy = lincoln["Southeast Community College"], lincoln["Total"]
+    certificate = (SOURCES / "p809-ne-bill-credit.txt").read_text()
+    credit, per = re.search(r"non-agland\) tax credit rate is \$([\d.]+) per \$([\d,]+)", certificate).groups()
+    nonagland_rate = Decimal(credit) / Decimal(per.replace(",", ""))
     in_rates, in_counties = indiana_rates()
     mi_cities, mi_population, mo_shares = city_rates()
     ia_groups = iowa_population()
@@ -337,7 +343,7 @@ def midwest_rows(inputs):
         workers = worker_payments(state, unit)
         gross = sum(w[0] for w in workers)
         wages = sum(g - h - k for g, _, h, k in workers)
-        bill, rent = housing[state]
+        bill, rent, valuation = housing[state]
         if "-senior-" in profile:
             # These are the p813 launch parcels, before any income-return property credit.
             if state == "IL":
@@ -392,9 +398,10 @@ def midwest_rows(inputs):
         elif state == "ND":
             assert not row["renterRefundClaim"]
         elif state == "NE" and tenure == "owner":
-            # Form PTC example 1, 2025 payment for Lancaster parcel 17-12-345-678-000.
-            # The independent ACS bill above is the net payment on one analogous parcel.
-            expected["ne-community-college-credit"] = whole(bill * 259 / 5760)
+            # Table 18, Lancaster. Allocate the certified nonagland credit using Lincoln district 1's total levy.
+            college = valuation * college_levy / 100
+            applied_credit = valuation * nonagland_rate * college_levy / total_levy
+            expected["ne-community-college-credit"] = whole(college - applied_credit)
         elif state == "OH" and gross:
             # #420: launch defaults have no municipality or school-district rate.
             expected["county-income"] = expected["city-income"] = None

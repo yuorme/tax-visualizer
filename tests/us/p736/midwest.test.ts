@@ -220,7 +220,7 @@ test("Indiana omits both county calculations when the senior owner's paid bill i
 
 test("The Nebraska parcel is priced and missing Kansas EITC receipts cannot pass the hand check", () => {
   const ne = fixture("NE/single/owner");
-  assert.equal(ne.sheet["ne-community-college-credit"], "159.0000");
+  assert.equal(ne.sheet["ne-community-college-credit"], "52.0000");
   assert.ok(acceptsRun(ne.run()));
   assert.ok(!acceptsRun(ne.run({ ...ne.sheet, "ne-community-college-credit": "" })));
   assert.ok(!acceptsRun(ne.run({ ...ne.sheet, "ne-community-college-credit": "0" })));

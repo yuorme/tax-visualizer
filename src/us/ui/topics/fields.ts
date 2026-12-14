@@ -514,7 +514,7 @@ export function fieldsFor(
           "nePtcQualifiedPaid",
           "Qualifying community college property tax paid (USD)",
           inputs?.nePtcQualifiedPaid,
-          "Enter Form PTC line 2a, or zero if none. Sum the rounded eligible payments received by the county treasurer during the calendar year. Exclude school-district tax, bond and voter-override levies, credits on the bill, and taxes at least five years delinquent when paid.",
+          "Enter Form PTC line 2a, or zero if none. Sum the rounded eligible payments received by the county treasurer during the calendar year. Exclude school-district tax, bond and voter-override levies, credits on the bill, and taxes at least five years delinquent when paid. For itemizers, the estimate assumes the credit reduces state income tax paid during the year on Schedule A line 5a. With unchanged withholding and a refund received after year-end, the current-year deduction stays higher.",
         );
       }
       if (s.homeOverrides?.annualPropertyBill !== undefined) {

@@ -58,7 +58,7 @@ export const midwestCreditCoverage = {
     "A newborn is assumed to have lived with the claimant throughout the time alive; birth date and lifetime residence are not supplied, so the birth-year exception permits fewer calendar residence months.",
     "Housing payments concern ordinary private taxable principal housing without special assessments or other occupants. Subsidized private renters need actual tenant-paid qualifying rent. Unknown subsidy status assumes ordinary private rent.",
     "Owner bills are steady-state qualifying paid-tax proxies. For Michigan's value limit, enter the actual taxable value excluding eligible unoccupied farmland. Omission uses the market-value proxy, which can exceed a longtime owner's capped assessment.",
-    "Nebraska Form PTC uses the qualifying payment received by the county treasurer. Launch owners assume the paid share in the first parcel of the DOR example.",
+    "Nebraska Form PTC uses the qualifying payment received by the county treasurer. Launch owners assume one Lincoln District 1 residence valued at the Nebraska median and paid in full after applicable bill credits.",
     "Charitable gifts are eligible current-year cash gifts, with no carryovers or special limitations.",
     "Wisconsin renters are assumed to have heat included. At $6,000 tenant-paid rent the school credit is $145 with heat included and $182 with heat billed separately. Schedule H uses the same heat assumption.",
     "Wisconsin Schedule H counts qualifying newborns from birth. Other short stays assume no current-year death, adoption, placement for adoption or new stepchild relationship. Residence months include temporary absences.",

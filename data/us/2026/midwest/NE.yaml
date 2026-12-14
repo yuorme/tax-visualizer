@@ -1042,23 +1042,37 @@ housingCredits:
           value: 1
           unit: fraction
           evidence: *a16
-        example-qualifying-payment:
+        launch-college-levy:
           status: available
-          value: 259
-          unit: USD/year
-          evidence: &parcel
-            sources: [p4-mw-ne-ptc]
-            vintage: "2026"
-            basis: derived
-            estimated: true
-            derivation: The launch example assumes one timely 2025 parcel payment received in 2026. Apply the
-              eligible share of the first Lancaster County parcel in Form PTC example 1 ($259 of $5,760 paid)
-              to the modeled net annual bill. School-district relief is already on the bill.
-        example-total-payment:
+          value: 0.0002
+          unit: fraction
+          evidence:
+            sources: [p809-ne-levies, p809-lincoln-levies]
+            vintage: "2025"
+            basis: published
+            estimated: false
+        launch-total-levy:
           status: available
-          value: 5760
-          unit: USD/year
-          evidence: *parcel
+          value: 0.01666284
+          unit: fraction
+          evidence:
+            sources: [p809-lincoln-levies]
+            vintage: "2025"
+            basis: published
+            estimated: false
+        launch-nonagland-credit-rate:
+          status: available
+          value: 0.00119
+          unit: fraction
+          evidence:
+            sources: [p809-ne-bill-credit, p809-ne-allocation]
+            vintage: "2025"
+            basis: published
+            estimated: false
+        launch-parcel-assumption: One Lincoln District 1 residence assessed at the Nebraska ACS median value,
+          with its 2025 bill paid in full in 2026 and no other parcel payments. Southeast Community College levied
+          $0.020 per $100, with no bonds or assumed voter override. Allocate the non-agland bill credit by levy
+          share. Assume no additional homestead relief. The school-district credit applies only to school taxes.
         excludes: school-district taxes, bonded indebtedness, voter override levies, applied bill credits,
           and taxes at least five years delinquent when paid
 localIncome:

@@ -3,9 +3,11 @@ import test from "node:test";
 import { changeHome, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { neLaunchPtcPayment } from "../../../src/us/engine/state/ne/ptc.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
+import { input as creditInput, entry } from "../p6c-mw/helpers.ts";
 import golden from "./ptc-golden.json" with { type: "json" };
 
 const year = loadYear(2026);
@@ -48,7 +50,7 @@ test("All fifteen owner fixtures have parcel evidence, including returns blocked
     const paid = r.inputs.nePtcQualifiedPaid;
     assert.ok(paid?.status === "available" && paid.origin === "Default");
     assert.equal(paid.value, golden.launchPaid);
-    assert.match(paid.evidence.derivation ?? "", /first Lancaster County parcel/);
+    assert.match(paid.evidence.derivation ?? "", /Lincoln District 1.*Southeast Community College/);
     if (p.id in golden.returns) continue;
     assert.equal(r.incomeTax.status, "incomplete");
     assert.ok(
@@ -85,7 +87,7 @@ test("Filed line 2a supersedes the launch parcel, including zero and the complet
   }
 });
 
-test("Unknown payment reports a linked gap, except when the rounded actual bill is within materiality", () => {
+test("Unknown calendar-year payments withhold ranking independently of the current bill", () => {
   const s = launch();
   delete s.seniorResidence;
   function expectGap() {
@@ -99,13 +101,10 @@ test("Unknown payment reports a linked gap, except when the rounded actual bill 
   s.household.homeValue = 500000;
   expectGap();
   delete s.household.homeValue;
-  s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: 15.5 };
-  expectGap();
-  s.homeOverrides.annualPropertyBill = 15.49;
-  const r = result(s);
-  assert.equal(r.tax.status, "complete");
-  const paid = r.inputs.nePtcQualifiedPaid;
-  assert.ok(paid?.status === "available" && paid.value === 0);
+  for (const bill of [0, 15, 15.49, 15.5, 6000]) {
+    s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: bill };
+    expectGap();
+  }
   const care = launch("hoh-child-care");
   delete care.seniorResidence;
   const incomplete = result(care).incomeTax;
@@ -113,17 +112,46 @@ test("Unknown payment reports a linked gap, except when the rounded actual bill 
   assert.deepEqual(new Set(incomplete.gaps.map(g => g.path)), new Set(["ne-childcare-parent", "nePtcQualifiedPaid"]));
 });
 
-test("Round the qualifying share once at the parcel row, including the exact half dollar", () => {
-  // Half the published bill gives half its odd-dollar qualifying payment.
-  for (const [bill, expected] of [
-    [2879.99, 129],
-    [2880, 130],
-    [2880.01, 130],
+test("A prior parcel can supply the entire claim, even with a small current bill", () => {
+  const stage = createStateCreditCalculator({ federalData: year.federal });
+  const facts = creditInput({
+    id: "ne-paid-prior-parcel",
+    jurisdiction: "US-NE",
+    income: 58328,
+    federalTax: 4819,
+    tax: 1950,
+    taxableIncome: 49478,
+    ownerTax: 15,
+    expected: {},
+    net: 0,
+  });
+  facts.data = data.jurisdictions[0];
+  const blank = stage(facts);
+  assert.equal(blank.status, "incomplete");
+  assert.ok(blank.gaps.some(g => g.path === "nePtcQualifiedPaid" && g.reason.includes("/issues/736")));
+  for (const { bill, paid, state, total } of golden.smallBill) {
+    const s = launch();
+    s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: bill, nePtcQualifiedPaid: paid };
+    matches(parseScenario(s), paid, state, total);
+    facts.jurisdictionInputs.nePtcQualifiedPaid = entry(paid, "USD/year");
+    const filed = stage(facts);
+    assert.equal(filed.status, "complete");
+    assert.equal(filed.value.netIncomeTax, state);
+  }
+});
+
+test("Round once after allocating bill relief, including the exact half dollar", () => {
+  // At the published levies the net rate is 386821/2082855000.
+  const ne = data.jurisdictions[0];
+  const valuation = ne.housing.medianOwnerValue;
+  assert.equal(valuation.status, "available");
+  for (const [value, expected] of [
+    [279200, 52],
+    [1041427499, 193410],
+    [1041427500, 193411],
+    [1041427501, 193411],
   ]) {
-    const p = neLaunchPtcPayment(
-      { status: "available", origin: "User-entered", estimated: false, unit: "USD/year", value: bill },
-      data.jurisdictions[0].housingCredits,
-    );
+    const p = neLaunchPtcPayment({ ...valuation, value }, ne.housingCredits);
     assert.ok(p.status === "available");
     assert.equal(p.value, expected);
   }

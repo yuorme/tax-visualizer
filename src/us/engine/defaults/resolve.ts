@@ -532,14 +532,24 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
   if (data.jurisdiction === "US-NE" && quantities.tenure === "owner") {
     const paid = overrides?.nePtcQualifiedPaid;
     if (paid !== undefined) return { ...inputs, nePtcQualifiedPaid: entered(paid, "USD/year") };
+    const example = neLaunchPtcPayment(data.housing.medianOwnerValue, data.housingCredits);
     if (
       scenario.seniorResidence === "launch-2026" &&
       overrides?.annualPropertyBill === undefined &&
       scenario.household.homeValue === undefined
     ) {
-      return { ...inputs, nePtcQualifiedPaid: neLaunchPtcPayment(inputs.annualOwnerTax, data.housingCredits) };
+      return { ...inputs, nePtcQualifiedPaid: example };
     }
-    return { ...inputs, nePtcQualifiedPaid: unknownPtcPayment(inputs.annualOwnerTax, data.year) };
+    return {
+      ...inputs,
+      nePtcQualifiedPaid:
+        example.status === "available" && example.origin === "Default"
+          ? {
+              ...unknownPtcPayment,
+              reason: `${unknownPtcPayment.reason} Launch example ($${example.value}): ${example.evidence.derivation}`,
+            }
+          : unknownPtcPayment,
+    };
   }
   const inCountyTax = resolveIndianaCountyTax(scenario, quantities, inputs, data);
   return inCountyTax ? { ...inputs, inCountyTax } : inputs;

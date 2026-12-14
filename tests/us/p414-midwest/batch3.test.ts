@@ -921,6 +921,13 @@ function neLiabilityCap(additions: number, data = year) {
     expected: {},
     net: 0,
   });
+  facts.jurisdictionInputs.nePtcQualifiedPaid = {
+    status: "available",
+    unit: "USD/year",
+    origin: "User-entered",
+    estimated: false,
+    value: 0,
+  };
   const result = createStateCreditCalculator({ federalData: year.federal })({ ...facts, data: column("US-NE", data) });
   return covered(result);
 }
@@ -1003,7 +1010,9 @@ test("NE Form PTC refunds the filed eligible payment and preserves confirmed zer
   const ref = references.NE.propertyCredit;
   const params = program(column("US-NE").housingCredits, "ne-community-college-credit").params;
   assert.equal(pilotAmount(params.rate), ref.rate);
-  assert.equal(pilotAmount(params["example-qualifying-payment"]), ref.exampleEligibleTax[0]);
+  assert.equal(pilotAmount(params["launch-college-levy"]), 0.0002);
+  assert.match(source("p4-mw-ne-ptc"), /2025 55 17-12-345-678-000 259/);
+  assert.equal(ref.exampleEligibleTax[0], 259);
   assert.match(source("p4-mw-ne-ptc"), /Total eligible community college property taxes you paid in 2026.*900/);
   assert.equal(ref.exampleEligibleTax.reduce((sum, tax) => sum + tax, 0) * ref.rate, ref.exampleRefund);
   for (const bill of [0, 1, 4499, 4500, 4501]) {

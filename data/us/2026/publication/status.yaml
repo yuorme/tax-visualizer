@@ -700,7 +700,7 @@ jurisdictions:
         path: nePtcQualifiedPaid
         issues:
           - 736
-        reason: Enter the qualifying community college property tax paid in the calendar year (Form PTC line 2a, https://github.com/yuorme/tax-visualizer/issues/736)
+        reason: "Enter Form PTC line 2a for all parcels and property tax years paid during the calendar year. Other parcels can qualify even with a zero current-home bill (https://github.com/yuorme/tax-visualizer/issues/736). Launch example ($52): One Lincoln District 1 residence assessed at the Nebraska ACS median value, with its 2025 bill paid in full in 2026 and no other parcel payments. Southeast Community College levied $0.020 per $100, with no bonds or assumed voter override. Allocate the non-agland bill credit by levy share. Assume no additional homestead relief. The school-district credit applies only to school taxes. Assumed valuation: $279,200."
         profiles:
           - mfj-two-children/owner
           - single/owner
