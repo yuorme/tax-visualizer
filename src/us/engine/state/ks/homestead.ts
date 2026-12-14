@@ -40,7 +40,8 @@ function line15(params: Fields, band: Fields | undefined, grossBill: number) {
 export const kansasHomestead: CreditComponentDefinition = {
   scope: "filing-unit",
   order: 120,
-  calculate({ input }, { params }) {
+  calculate({ input }, program) {
+    const { params } = program;
     if (input.quantities.tenure !== "owner") return { amount: 0 };
     const claim = input.jurisdictionInputs.ksHomestead;
     if (claim?.otherClaimFiled)
@@ -66,6 +67,35 @@ export const kansasHomestead: CreditComponentDefinition = {
       (eligible || uncertainBlindness) &&
       amount(input.quantities.homeValue, "homeValue") <= number(params, "property-value-ceiling", "USD");
 
+    const unknownAdvance = Boolean(propertyReliefAlreadyIncluded) && claim?.refundAdvance === undefined;
+    // K.S.A. 79-4521 limits a 2026 advance to claimants who received a 2025 refund (K-40H, K-40PT or K-40SVR).
+    // Check prior-year claimant categories only; 2026 income or home value cannot rule out a 2025 qualification.
+    let mayHavePriorAdvance = false;
+    if (unknownAdvance) {
+      const priorMinAge = number(params, "prior-year-minimum-age-at-year-end", "years");
+      const priorMinChildAge = number(params, "prior-year-minimum-child-age", "years");
+      const priorChildAgeBelow = number(params, "prior-year-child-age-below", "years");
+      mayHavePriorAdvance =
+        adults.some(a => a.age >= priorMinAge) ||
+        Boolean(claim?.disabilityVeteranOrSurvivorQualification) ||
+        uncertainBlindness ||
+        input.filingUnit.dependents.some(d => d.age >= priorMinChildAge && d.age < priorChildAgeBelow);
+    }
+    const assumedZeroAdvance = unknownAdvance && !mayHavePriorAdvance;
+    const assumptionEvidence = assumedZeroAdvance
+      ? [
+          {
+            ...program.evidence,
+            basis: "derived" as const,
+            estimated: true,
+            derivation:
+              typeof params["advance-default-assumption"] === "string"
+                ? params["advance-default-assumption"]
+                : "Assumed $0 K-40H refund advance because current household facts do not satisfy prior-year claimant eligibility.",
+          },
+        ]
+      : undefined;
+
     const receipts = claim?.federalEitcReceived;
     const line4 = Math.round(
       decimalSum(Math.max(0, claim?.wagesOrKansasAgi ?? input.base.adjustedGrossIncome), receipts ?? 0),
@@ -79,8 +109,12 @@ export const kansasHomestead: CreditComponentDefinition = {
       Math.round(claim?.assistance ?? 0) +
       Math.round(claim?.otherHouseholdIncome ?? 0);
     const band = mayQualify ? upperRow(params, "refund-table", line10) : undefined;
-    if (!band && (!propertyReliefAlreadyIncluded || claim?.refundAdvance !== undefined))
-      return { amount: 0, advanceAlreadyReceived: advance };
+    if (!band && (!unknownAdvance || !mayHavePriorAdvance))
+      return {
+        amount: 0,
+        advanceAlreadyReceived: advance,
+        ...(assumptionEvidence && { evidence: assumptionEvidence }),
+      };
     const grossBill =
       claim?.eligibleGeneralPropertyTax ??
       decimalSum(amount(annualOwnerTax, "annualOwnerTax"), propertyReliefAlreadyIncluded ? advance : 0);
@@ -106,10 +140,7 @@ export const kansasHomestead: CreditComponentDefinition = {
         : band;
     const ordinaryAward = line15(params, ordinaryBand, grossBill);
     // An advance is applied to the first half only. The remaining annual bill bounds a missing advance.
-    const possibleAdvance =
-      propertyReliefAlreadyIncluded && claim?.refundAdvance === undefined
-        ? amount(annualOwnerTax, "annualOwnerTax")
-        : 0;
+    const possibleAdvance = unknownAdvance && mayHavePriorAdvance ? amount(annualOwnerTax, "annualOwnerTax") : 0;
     const largestGrossBill = claim?.eligibleGeneralPropertyTax ?? decimalSum(grossBill, possibleAdvance);
     const canLoseAward = !eligible || receipts === undefined;
     const leastWithoutAdvance = canLoseAward ? 0 : ordinaryAward;
@@ -135,6 +166,10 @@ export const kansasHomestead: CreditComponentDefinition = {
         "Enter eligible K-40H benefits outside line 4, excluding disability payments (https://github.com/yuorme/tax-visualizer/issues/736)",
       );
     }
-    return { amount: eligible ? ordinaryAward : 0, advanceAlreadyReceived: advance };
+    return {
+      amount: eligible ? ordinaryAward : 0,
+      advanceAlreadyReceived: advance,
+      ...(assumptionEvidence && { evidence: assumptionEvidence }),
+    };
   },
 };

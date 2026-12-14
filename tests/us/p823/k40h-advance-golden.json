@@ -1,0 +1,26 @@
+{
+  "singleOwnerNetBill": {
+    "homeSigned": 16135.35,
+    "netBill6000Signed": 18888.66,
+    "netBill6000Award": 0,
+    "netBill6000Repayment": 0,
+    "netBill6000SavedAdvance200Signed": 19088.66,
+    "netBill6000SavedAdvance200Repayment": 200
+  },
+  "newlyEligibleAge56": {
+    "netBill": 3000,
+    "defaultAdvanceAward": 315,
+    "defaultAdvanceSigned": 5312.41,
+    "savedAdvance200Payout": 115,
+    "savedAdvance200Signed": 5512.41
+  },
+  "childAgeBoundaries": {
+    "netBill": 2728,
+    "age1DefaultAward": 385,
+    "age1DefaultSigned": -2350.6,
+    "age19DefaultAward": 0,
+    "age19DefaultSigned": -265.6,
+    "age19SavedAdvance385Repayment": 385,
+    "age19SavedAdvance385Signed": 119.4
+  }
+}
