@@ -220,8 +220,13 @@ try {
       assert.equal(await page.inputValue("#us-home"), missing ?? "US-TX");
       assert.ok(arrivals.some(url => url.startsWith("blob:")));
 
-      // #836 pension classifications survive a reload in either state.
-      for (const home of ["US-AL", "US-AR"]) {
+      // #836 pension classifications survive a reload, including a federally penalty-free early payment.
+      for (const [home, kind] of [
+        ["US-AL", "military"],
+        ["US-AR", "military"],
+        ["US-AR", "taxable"],
+        ["US-MS", "taxable"],
+      ]) {
         const pension = `${home.slice(3).toLowerCase()}Pension`;
         const senior = structuredClone(owner);
         Object.assign(senior, {
@@ -231,22 +236,25 @@ try {
           household: { annualTaxableSpending: 0, annualMiles: 0, monthlyQualifyingRent: 800, qualifyingRentMonths: 12 },
         });
         delete senior.homeOverrides;
-        Object.assign(senior.filingUnit.adults[0], { age: 70, annualQualifyingPension: 10000, [pension]: "ordinary" });
+        Object.assign(senior.filingUnit.adults[0], {
+          age: kind === "taxable" ? 58 : 70,
+          annualQualifyingPension: 10000,
+          [pension]: "ordinary",
+        });
         await open(senior);
         await page.locator("#us-estimate .us-total").waitFor();
         await page.selectOption("#us-topic", "Retirement");
         await page.selectOption("#us-level", "Advanced");
-        await page.selectOption(`#us-topic-${pension}-1`, "military");
+        await page.selectOption(`#us-topic-${pension}-1`, kind);
         await page.waitForFunction(
-          key =>
-            JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")).filingUnit.adults[0][key] ===
-            "military",
-          pension,
+          ([key, expected]) =>
+            JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")).filingUnit.adults[0][key] === expected,
+          [pension, kind],
         );
         await fits();
         await page.reload();
         await page.locator("#us-estimate .us-total").waitFor();
-        assert.equal(draft().filingUnit.adults[0][pension], "military");
+        assert.equal(draft().filingUnit.adults[0][pension], kind);
         await fits();
       }
       assert.deepEqual(errors, []);

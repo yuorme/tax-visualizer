@@ -5,7 +5,7 @@ import type { CoverageGap, Covered } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
 import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior-residences.ts";
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
-import { pensionType } from "../state/base/regions/sc/retirement.ts";
+import { pensionChoices } from "../state/base/regions/sc/retirement.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
 import { moPensionBounds } from "../state/mo/retirement.ts";
@@ -162,16 +162,12 @@ export function resolveSeniorProperty(
     !scenario.filingUnit.adults.some(a => a.age - 1 >= number(program.params, "municipal-senior-age", "years"))
   )
     return inputs;
-  // Schedule 2EC can offset even a substantial difference between the gross and final bills.
-  if (bill.origin === "User-entered" && data.jurisdiction === "US-MT")
+  // Schedule 2EC and the South Central itemized deductions need a full return comparison below.
+  if (bill.origin === "User-entered" && ["US-MT", "US-AL", "US-AR", "US-MS"].includes(data.jurisdiction))
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
     if (data.jurisdiction === "US-TX") return inputs;
-    if (
-      ["US-AL", "US-AR", "US-MS", "US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM"].includes(
-        data.jurisdiction,
-      )
-    )
+    if (["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction))
       return { ...inputs, propertyReliefAlreadyIncluded: true };
   }
   return {
@@ -194,56 +190,82 @@ export function priceSeniorElection(
   inputs: JurisdictionInputs,
   price: (inputs: JurisdictionInputs) => Covered<ScoredElection>,
 ): Covered<ScoredElection> {
-  if (data.jurisdiction === "US-AL" || data.jurisdiction === "US-AR") {
-    const unclassified = scenario.filingUnit.adults.filter(
-      a => a.annualQualifyingPension && !pensionType(a, data.jurisdiction),
-    );
-    if (inputs.ordinaryPrivatePension || !unclassified.length) return price(inputs);
+  if (["US-AL", "US-AR", "US-MS"].includes(data.jurisdiction)) {
+    const set = data.incomeTax.base;
+    const program =
+      set.status === "available" &&
+      set.programs.find(p => ["al-resident-base-v2", "ar-resident-base-v2", "ms-resident-base-v2"].includes(p.program));
+    if (!program) return price(inputs);
+    const bounds = covered(() => pensionChoices(scenario.filingUnit, inputs, program));
+    if (bounds.status === "incomplete") return bounds;
     const bill = inputs.annualOwnerTax;
     const gross =
       scenario.home === data.jurisdiction &&
       scenario.homeOverrides?.propertyReliefAlreadyIncluded === false &&
+      inputs.propertyReliefAlreadyIncluded &&
       bill.status === "available" &&
-      bill.value > 0;
-    // Each spouse may have a different classification. Military retirement also
-    // disqualifies the Arkansas low-income table, unlike railroad benefits.
-    const choices: NonNullable<JurisdictionInputs["southCentralPensions"]>[] = [{}];
-    for (const a of unclassified) {
-      const variants = choices.flatMap(c => [
-        { ...c, [a.id]: "ordinary" as const },
-        { ...c, [a.id]: "railroad" as const },
-        ...(data.jurisdiction === "US-AR" ? [{ ...c, [a.id]: "military" as const }] : []),
-      ]);
-      choices.splice(0, choices.length, ...variants);
-    }
-    let ordinary: Covered<ScoredElection> | undefined;
+      bill.value > 0
+        ? bill.value
+        : 0;
+    if (!gross && bounds.value.length === 1) return price(inputs);
+    const gaps: CoverageGap[] = [];
+    if (bounds.value.length > 1)
+      gaps.push({ path: "annualQualifyingPension", reason: "Identify the pension type for each recipient (#696)" });
+    if (gross) gaps.push({ path: "annualPropertyBill", reason: "Enter the final bill after homestead relief (#794)" });
+    let common: Covered<ScoredElection> | undefined;
     let low = Infinity,
       high = -Infinity;
-    for (const southCentralPensions of choices) {
-      const result = price({ ...inputs, southCentralPensions });
-      if (result.status === "incomplete") return result;
-      ordinary ??= result;
-      low = Math.min(low, result.value.score);
-      high = Math.max(high, result.value.score);
-      if (gross && bill.status === "available") {
-        const relieved = price({ ...inputs, southCentralPensions, annualOwnerTax: { ...bill, value: 0 } });
-        if (relieved.status === "incomplete") return relieved;
-        const score = relieved.value.score - bill.value;
-        low = Math.min(low, score);
-        high = Math.max(high, score);
-      }
-      if (high - low > materiality.annualTaxUsd)
-        return {
-          status: "incomplete",
-          gaps: [
-            { path: "annualQualifyingPension", reason: "Identify the pension type for each recipient (#696)" },
-            ...(gross
-              ? [{ path: "annualPropertyBill", reason: "Enter the final bill after homestead relief (#794)" }]
-              : []),
-          ],
-        };
+    // The property charge is outside the election score. Start with the endpoints to reject
+    // material bills quickly, then check intermediate payments for income-tax table steps.
+    function* payments() {
+      yield gross;
+      for (let value = 0; value < gross; value++) yield value;
     }
-    return ordinary ?? price(inputs);
+    for (const value of payments()) {
+      const atBill = gross && bill.status === "available" ? { ...inputs, annualOwnerTax: { ...bill, value } } : inputs;
+      function evaluate(facts: JurisdictionInputs): Covered<ScoredElection> {
+        const result = price(facts);
+        if (result.status === "incomplete") return result;
+        common ??= result;
+        const total = result.value.score + value;
+        low = Math.min(low, total);
+        high = Math.max(high, total);
+        return high - low > materiality.annualTaxUsd ? { status: "incomplete", gaps } : result;
+      }
+      const endpoints: ScoredElection[] = [];
+      for (const southCentralPensions of bounds.value) {
+        const result = evaluate({ ...atBill, southCentralPensions });
+        if (result.status === "incomplete") return result;
+        endpoints.push(result.value);
+      }
+      // A mixed pension can raise state tax before the preliminary payment steps federal tax down.
+      // Within one federal row the state tax bounds suffice. Bisect across rows and price both sides
+      // of each step, keeping the federal AGI fixed and varying only the state-exempt portion.
+      for (const [i, types] of bounds.value.entries()) {
+        for (const { id, annualQualifyingPension } of scenario.filingUnit.adults) {
+          if (!annualQualifyingPension || !["ordinary", "taxable"].includes(types[id])) continue;
+          const j = bounds.value.findIndex(
+            c =>
+              (c[id] === "railroad" || (types[id] === "taxable" && c[id] === "ordinary")) &&
+              Object.keys(types).every(key => key === id || c[key] === types[key]),
+          );
+          if (j < 0) continue;
+          const intervals: [number, number, ScoredElection, ScoredElection][] = [
+            [0, annualQualifyingPension, endpoints[i], endpoints[j]],
+          ];
+          for (let interval = intervals.pop(); interval; interval = intervals.pop()) {
+            const [from, to, left, right] = interval;
+            if (left.federal.netIncomeTax === right.federal.netIncomeTax || to - from <= 1) continue;
+            const mid = Math.floor((from + to) / 2);
+            if (mid <= from || mid >= to) continue;
+            const priced = evaluate({ ...atBill, southCentralPensions: types, southCentralExemptShare: { [id]: mid } });
+            if (priced.status === "incomplete") return priced;
+            intervals.push([from, mid, left, priced.value], [mid, to, priced.value, right]);
+          }
+        }
+      }
+    }
+    return common ?? price(inputs);
   }
   if (data.jurisdiction === "US-DC" && data.incomeTax.base.status === "available") {
     const district = data.incomeTax.base.programs.find(p => p.program === "dc-resident-base-2026-v3");

@@ -38,7 +38,8 @@ const workerSchema = z.strictObject({
   dcGovernmentSurvivorBenefits: nonnegativeSchema.optional(),
   // Each choice classifies the recipient's entire taxable pension for that particular return.
   alPension: z.enum(["ordinary", "defined-benefit", "military", "railroad"]).optional(),
-  arPension: z.enum(["ordinary", "military", "railroad"]).optional(),
+  arPension: z.enum(["ordinary", "military", "railroad", "taxable"]).optional(),
+  msPension: z.enum(["ordinary", "taxable"]).optional(),
   azPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
   idFoodMonths: nonnegativeSchema.int().max(12).optional(),
   // Form RRB-1099-R Box 7 less Box 8, distinct from the taxable pension.

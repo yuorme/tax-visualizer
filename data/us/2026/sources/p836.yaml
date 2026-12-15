@@ -1,3 +1,17 @@
+p836-ms-retirement:
+  label: "Title 35 Part III Chapter 07, retirement allowances"
+  publisher: Mississippi Secretary of State
+  url: https://www.sos.ms.gov/adminsearch/ACCode/00000158c.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p836-periodic:
+  label: "Substantially equal periodic payments"
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/retirement-plans/substantially-equal-periodic-payments
+  vintage: "2026"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
 p836-al-home:
   label: "Homestead Exemptions - Alabama Department of Revenue"
   publisher: Alabama Department of Revenue

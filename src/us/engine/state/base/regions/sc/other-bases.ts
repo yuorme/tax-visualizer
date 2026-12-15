@@ -19,7 +19,6 @@ import {
 } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseFormula, StateBaseRuleWithCandidates } from "../../types.ts";
 import {
-  bothHaveIncome,
   federalComponents,
   federalStandard,
   highIncomeItemized,
@@ -294,8 +293,8 @@ function reconcileMississippi(bases: readonly StateTaxBase[]): readonly StateTax
 const calculateMississippi: StateBaseRuleWithCandidates["calculate"] = context => {
   const amounts = mississippiAmounts(context);
   if (context.options.filing !== "separate-on-one-return") return [mississippiBase(context, amounts)];
-  const incomes = reconciledSpouseIncomes(context.input, amounts.adjustedGrossIncome);
-  if (!bothHaveIncome(context.input))
+  const incomes = mississippiIncomes(context, amounts.adjustedGrossIncome);
+  if (!incomes)
     throw new CoverageError("filing", "Mississippi combined separate computations require both spouses to have income");
   const half = Math.floor(amounts.deduction / incomes.length);
   const exemptions = Math.floor(amounts.exemptions / incomes.length);
@@ -307,14 +306,31 @@ const calculateMississippi: StateBaseRuleWithCandidates["calculate"] = context =
   );
 };
 
+function mississippiIncomes(context: BaseRuleContext, total: number) {
+  const { input } = context;
+  const incomes = reconciledSpouseIncomes(input, total);
+  const retirement = context.program.program === "ms-resident-base-v2" ? residentIncome(context) : undefined;
+  const second = Math.round(retirement?.people[1].taxable ?? 0);
+  // Reconciliation puts the residual on the first return. Restore the other recipient's payment.
+  incomes[0] -= second;
+  incomes[1] += second;
+  return input.filingUnit.adults.every(
+    (a, i) =>
+      (input.workers.find(w => w.workerId === a.id)?.federalIncomeWages ?? 0) + (retirement?.people[i].taxable ?? 0) >
+      0,
+  )
+    ? incomes
+    : undefined;
+}
+
 export const mississippi: StateBaseRuleWithCandidates = {
   calculate: calculateMississippi,
   candidates(context) {
     const amounts = mississippiAmounts(context);
     const joint = { filing: "federal-unit" as const, bases: [mississippiBase(context, amounts)] };
     if (context.input.filingUnit.filingStatus !== "married-filing-jointly") return [joint];
-    const incomes = reconciledSpouseIncomes(context.input, amounts.adjustedGrossIncome);
-    if (!bothHaveIncome(context.input)) return [joint];
+    const incomes = mississippiIncomes(context, amounts.adjustedGrossIncome);
+    if (!incomes) return [joint];
     // Taxable vectors depend only on D_i + E_i. A canonical legal decomposition covers each once,
     // avoiding the equivalent Cartesian product of deduction and exemption shares.
     const total = amounts.deduction + amounts.exemptions;

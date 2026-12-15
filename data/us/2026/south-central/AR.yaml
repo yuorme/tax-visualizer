@@ -30,6 +30,7 @@ incomeTax:
         params:
           senior-age: { status: available, value: 65, unit: years, evidence: &senior { sources: [p4-sc-ar-return, p836-ar-election], vintage: "2025", basis: published, estimated: false } }
           retirement-exclusion: { status: available, value: 6000, unit: USD/year, evidence: *senior }
+          ira-age: { status: available, value: 59.5, unit: years, evidence: *senior }
           wage-starting-point: federal-adjusted-gross-income
           section125-excluded: true
           traditional401k-excluded: true

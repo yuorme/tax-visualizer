@@ -1,0 +1,46 @@
+Title: Mississippi Title 35 Part III Chapter 07
+URL: https://www.sos.ms.gov/adminsearch/ACCode/00000158c.pdf
+Fetched: 2026-12-14
+SHA-256 of the original: e17952fdc2bcf0d7430ae0e13beee452609610f45af63027fb280b884197f1b8
+Publication date modified: 2026-05-26
+PDF pages: 18 of 123
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 18 of 123 ---
+
+Page 18 of 123
+35.III.2.06 revised effective January 1, 2021
+Chapter 07 Income from Retirement Allowances, Pensions, Annuities or Optional
+Retirement Allowances
+100 Amounts received as retirement allowances, pensions, annuities or optional retirement
+allowances from any Federal, State, and Private retirement system or plan are exempt from
+State Income Tax.
+101 Optional retirement allowances include all income from Keogh Plans, Individual
+Retirement Accounts (IRA’S), and other similar tax deferred plans.
+102 Optional retirement allowances also include income from deferred compensation plans to
+the extent these plans are tax deferred under federal income tax law and the recipient is
+qualified to receive other retirement income based on minimum age, years of service, or
+other criteria at the time of receipt of the deferred compensation.
+103 Amounts received as a distribution under a Roth Individual Retirement Account shall be
+treated in the same manner as provided under the Internal Revenue Code of 1986, as
+amended.
+104 Early distributions from retirement plans do not qualify for this exemption. Although these
+amounts are subject to state income tax, there is no early withdrawal penalty for state
+purposes. In addition, the terms “retirement allowances, pensions, annuities or optional
+retirement allowances” do not include income from investments in stocks, bonds,
+intangible securities, real properties, or tangible properties.
+105 The above exemption from income tax extends to the spouse or other beneficiary upon the
+death of the primary retiree.
+106 (Reserved)
+107 (Reserved)
+Chapter 08 Income of a Minor Child or Dependent
+100 Compensation for personal services of a child shall, regardless of the provisions of state
+law relating to whom is entitled to the earnings of the child, and regardless of whether the
+income is in fact received by the child, be deemed to be the gross income of the child and
+not the gross income of the parent of the child. Such compensation, therefore, shall be
+included in the gross income of the child and shall be reflected in the return rendered by or
+for such child. The income of a minor child is not required to be included in the gross
+income of the parent for income tax purposes.
+101 In the determination of taxable income or net income, all expenditures made by the parent
+or the child attributable to amounts which are includible in the gross income of the child
