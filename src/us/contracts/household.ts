@@ -35,6 +35,9 @@ const workerSchema = z.strictObject({
   // with no early-distribution penalty.
   annualQualifyingPension: nonnegativeSchema.optional(),
   // Each choice classifies the recipient's entire taxable pension for that particular return.
+  mePension: z.enum(["ordinary", "ineligible", "military", "railroad"]).optional(),
+  maPension: z.enum(["ordinary", "exempt", "military", "railroad"]).optional(),
+  vtPension: z.enum(["ordinary", "csrs", "other", "military", "railroad"]).optional(),
   azPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
   idFoodMonths: nonnegativeSchema.int().max(12).optional(),
   // Form RRB-1099-R Box 7 less Box 8, distinct from the taxable pension.
@@ -273,6 +276,11 @@ export const filingUnitSchema = z
       .refine(ids => new Set(ids).size === ids.length, "Each Form 7203 certified child may appear only once")
       .optional(),
     azSharedHome: z.boolean().optional(),
+    meDisabledVeteran: z.boolean().optional(),
+    maTaxableRental: z.boolean().optional(),
+    maAssessedValue: nonnegativeSchema.optional(),
+    maWaterSewer: nonnegativeSchema.optional(),
+    maAdditionalIncome: nonnegativeSchema.optional(),
     azTitleXvi: z.boolean().optional(),
     azPtcHouseholdIncome: nonnegativeSchema.int().optional(),
     azForm201: nonnegativeSchema.optional(),

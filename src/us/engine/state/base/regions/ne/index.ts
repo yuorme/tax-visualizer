@@ -4,6 +4,9 @@ import { connecticut, maine, massachusetts, massachusettsCareBase, newJersey, rh
 
 /** NY belongs to the pilot; NH uses the calculator's single shared verified-zero registration. */
 export const rules: StateBaseRegistry = {
+  "me-resident-base-v2": maine,
+  "ma-resident-base-v2": massachusettsCareBase,
+  "vt-resident-base-v2": vermont,
   "ct-agi-exemption": connecticut,
   "me-agi-deduction-exemption": maine,
   "ma-wage-base": massachusetts,

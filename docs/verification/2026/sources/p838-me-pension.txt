@@ -1,0 +1,20 @@
+Title: Maine pension and subtraction guidance
+URL: https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/sched_nr_guide_TY2025.pdf
+Fetched: 2026-12-14
+SHA-256 of the original: 486025a777f1cd4b8feec4996a6e26a3d92567c9367ae99ccc565e4d71eb5327
+Publication date modified: 2026-02-18
+PDF pages: 9-11 of 15
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 9 of 15 ---
+
+Schedule NR Guidance – Page 9 of 15
+
+--- PDF page 10 of 15 ---
+
+Schedule NR Guidance – Page 10 of 15
+
+--- PDF page 11 of 15 ---
+
+Schedule NR Guidance – Page 11 of 15

@@ -58,7 +58,7 @@ test("Northeast batch 1 pins every collector import and the exact reviewed-chang
       assert.equal(
         file.change,
         file.path.endsWith("/ME.yaml")
-          ? "https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets)"
+          ? "https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets) and #838 senior returns"
           : "#598, #597 (Schedule 3 vehicle tax credit description)",
         file.path,
       );
@@ -371,10 +371,15 @@ test("ME published PFML examples, wage cap, childless and child EITC", () => {
   }
 });
 
-test("ME senior wage returns identify the outstanding state coverage", () => {
+test("ME age-65 wage returns apply the expanded EITC and both fairness credits", () => {
   const scenario = household("US-ME", { wages: [10000] });
   scenario.filingUnit.adults[0].age = 65;
-  assert.ok(incomplete(scenario, forState("US-ME")).some(g => g.reason.includes("#696")));
+  scenario.filingUnit.meDisabledVeteran = false;
+  const r = stateResult(scenario);
+  assert.equal(r.income.stateReturn.bases[0].deduction, 17750);
+  assert.equal(r.credit("me-earned-income"), 332);
+  assert.equal(r.credit("me-property-fairness"), 1633);
+  assert.equal(r.credit("me-sales-fairness-single"), 155);
 });
 
 test("ME indexed sales fairness steps and dependent columns, including separate exclusion", () => {

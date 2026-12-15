@@ -1,5 +1,7 @@
+import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
 import { covered, type Fields, program as federalProgram } from "../../../../federal/parameters.ts";
 import { calculateFederalPayroll } from "../../../../federal/payroll.ts";
+import { benefitStatements } from "../../../../federal/seniors.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { cashGiftDeduction } from "../../../base/regions/w/common.ts";
 import { round } from "../../../schedules/parameters.ts";
@@ -54,7 +56,10 @@ function ownerHouseholdIncome({ input, federalData }: CreditEnvironment): number
       throw new CoverageError(line.id, "HI-144 requires employee FICA on reported wages");
     withheld += line.amount;
   }
-  return Math.max(0, Math.round(wages) - round(withheld));
+  const u = input.filingUnit;
+  const pensions = u.adults.reduce((n, a) => n + (a.annualQualifyingPension ?? 0), 0);
+  const benefits = benefitStatements(u).reduce((n, b) => n + b.taxable + (b.nontaxable ?? 0), 0);
+  return Math.max(0, Math.round(wages) + Math.round(pensions) + Math.round(benefits) - round(withheld));
 }
 
 function incomeShare(params: Fields, key: string, income: number) {
@@ -64,7 +69,7 @@ function incomeShare(params: Fields, key: string, income: number) {
 }
 
 function homesteadCredit(environment: CreditEnvironment, params: Fields): number {
-  const { quantities, jurisdictionInputs } = environment.input;
+  const { quantities, jurisdictionInputs, filingUnit } = environment.input;
   if (quantities.tenure !== "owner") return 0;
   const bill = jurisdictionInputs.annualOwnerTax;
   const parcel = jurisdictionInputs.vtHomestead;
@@ -78,7 +83,11 @@ function homesteadCredit(environment: CreditEnvironment, params: Fields): number
     parcel?.householdIncomeLineZ ?? (!parcel && wages <= limit ? wages : ownerHouseholdIncome(environment));
   if (income > limit) return 0;
   if (!parcel && bill.status !== "available") throw new CoverageError("jurisdictionInputs.annualOwnerTax", bill.reason);
-  const { filingUnit } = environment.input;
+  if (
+    parcel?.householdIncomeLineZ === undefined &&
+    benefitStatements(filingUnit).some(b => b.nontaxable === undefined && b.gross > b.taxable)
+  )
+    throw new CoverageError("vtHomestead.householdIncomeLineZ", "Confirm HI-144 income including net benefits (#794)");
   if (parcel?.householdIncomeLineZ === undefined && filingUnit.dependents.some(member => member.monthsInHome > 0))
     throw new CoverageError(
       "vtHomestead.householdIncomeLineZ",
@@ -142,6 +151,16 @@ function familyColumn(row: Fields, key: string, family: number, unit: "USD/month
 }
 
 export const vermontCredits: CreditRegistry = {
+  "vt-elderly-disabled-v1": {
+    order: 10,
+    scope: "filing-unit",
+    calculate: ({ input }, { params }) => ({
+      amount: roundedPercentOf(
+        federalLines(input).additionalLines.elderlyCredit ?? 0,
+        number(params, "federal-credit-percent", "percent"),
+      ),
+    }),
+  },
   "vt-child-credit": {
     order: 110,
     scope: "filing-unit",
@@ -229,49 +248,63 @@ export const vermontCredits: CreditRegistry = {
     order: 140,
     scope: "filing-unit",
     refundability: () => true,
-    calculate: ({ input }, { params }) => {
+    calculate: ({ input }, { params, program }) => {
       if (input.quantities.tenure !== "renter") return { amount: 0 };
       const months = amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths");
       if (months < number(params, "minimum-rental-months", "months")) return { amount: 0 };
-      const income = Math.round(federalLines(input).adjustedGrossIncome);
+      const benefits = benefitStatements(input.filingUnit);
+      const agi = Math.round(federalLines(input).adjustedGrossIncome);
+      const shareRate = program === "vt-renter-credit-v2" ? number(params, "nontaxable-benefit-share", "percent") : 0;
+      const known = benefits.reduce((n, b) => n + (b.nontaxable ?? 0), 0);
+      const unknown = benefits.reduce((n, b) => n + (b.nontaxable === undefined ? b.gross - b.taxable : 0), 0);
       const family = input.filingUnit.adults.length + input.filingUnit.dependents.filter(claimed).length;
       const cap = number(params, "credit-cap", "USD/year");
       const rate = percentage(params, "credit-fmr-percent");
       const sharedHome = input.filingUnit.dependents.some(d => !claimed(d) && d.monthsInHome > 0);
       const share = sharedHome ? percentage(params, "co-resident-credit-percent") : 1;
-      let weighted = 0;
-      for (const county of rows(params["county-schedule"], "county-schedule")) {
-        const upper = familyColumn(county, "partial-credit-income-limits", family, "USD/year");
-        if (income > upper) continue;
-        let award: number;
-        if (input.quantities.housingSubsidyStatus === "subsidized") {
-          const unitNetRent = input.jurisdictionInputs.vtAnnualUnitNetRent;
-          if (unitNetRent === undefined && sharedHome)
-            throw new CoverageError(
-              "jurisdictionInputs.vtAnnualUnitNetRent",
-              "Shared subsidized housing requires the apartment's total annual net rent from LRC-140",
-            );
-          if (unitNetRent === undefined && input.quantities.rentBasis === "acs-gross-rent-proxy")
-            throw new CoverageError(
-              "jurisdictionInputs.annualQualifyingRent",
-              "Subsidized Vermont renters need the apartment's total net rent after subsidies",
-            );
-          const rent =
-            unitNetRent ??
-            amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent");
-          award = Math.min(cap, rent * rate);
-        } else {
-          if (!amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"))
-            continue;
-          // Ordinary tenancy when subsidy status is unspecified. RCC-146 prorates the annual county credit.
-          const lower = familyColumn(county, "full-credit-income-limits", family, "USD/year");
-          const monthlyRent = familyColumn(county, "monthly-fair-market-rents", family, "USD/month");
-          const fraction = income <= lower ? 1 : (upper - income) / (upper - lower);
-          award = (Math.min(cap, monthlyRent * monthsPerYear * rate * fraction) * months) / monthsPerYear;
+      function awardAt(net: number) {
+        const income = agi + roundedPercentOf(Math.max(0, Math.round(net)), shareRate);
+        let weighted = 0;
+        for (const county of rows(params["county-schedule"], "county-schedule")) {
+          const upper = familyColumn(county, "partial-credit-income-limits", family, "USD/year");
+          if (income > upper) continue;
+          let award: number;
+          if (input.quantities.housingSubsidyStatus === "subsidized") {
+            const unitNetRent = input.jurisdictionInputs.vtAnnualUnitNetRent;
+            if (unitNetRent === undefined && sharedHome)
+              throw new CoverageError(
+                "jurisdictionInputs.vtAnnualUnitNetRent",
+                "Shared subsidized housing requires the apartment's total annual net rent from LRC-140",
+              );
+            if (unitNetRent === undefined && input.quantities.rentBasis === "acs-gross-rent-proxy")
+              throw new CoverageError(
+                "jurisdictionInputs.annualQualifyingRent",
+                "Subsidized Vermont renters need the apartment's total net rent after subsidies",
+              );
+            const rent =
+              unitNetRent ??
+              amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent");
+            award = Math.min(cap, rent * rate);
+          } else {
+            if (!amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"))
+              continue;
+            // Ordinary tenancy when subsidy status is unspecified. RCC-146 prorates the annual county credit.
+            const lower = familyColumn(county, "full-credit-income-limits", family, "USD/year");
+            const monthlyRent = familyColumn(county, "monthly-fair-market-rents", family, "USD/month");
+            const fraction = income <= lower ? 1 : (upper - income) / (upper - lower);
+            award = (Math.min(cap, monthlyRent * monthsPerYear * rate * fraction) * months) / monthsPerYear;
+          }
+          weighted += award * share * number(county, "residents", "count");
         }
-        weighted += award * share * number(county, "residents", "count");
+        return weighted / positive(params, "population-total", "count");
       }
-      return { amount: weighted / positive(params, "population-total", "count") };
+      const award = awardAt(known);
+      if (unknown && shareRate && award - awardAt(known + unknown) > materiality.annualTaxUsd)
+        throw new CoverageError(
+          "nontaxable",
+          "Enter net nontaxable benefits for the Vermont renter income test (#794)",
+        );
+      return { amount: award };
     },
   },
 };

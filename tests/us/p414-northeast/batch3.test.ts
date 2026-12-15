@@ -69,7 +69,7 @@ test("Northeast batch 3 pins every Vermont collector import and the exact review
     if (actual !== file.sha256) {
       assert.equal(
         file.change,
-        "#602 review and #609 Vermont housing inputs and instructions and https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets)",
+        "#602 review and #609 Vermont housing inputs and instructions and https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets) and #838 senior returns",
         file.path,
       );
       changed.push(file.path);

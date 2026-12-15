@@ -6,6 +6,7 @@ import { maineCare } from "./maine-care.ts";
 import { massachusettsFamily } from "./massachusetts-family.ts";
 import { pennsylvaniaCredits } from "./pennsylvania.ts";
 import { rhodeIslandCare } from "./rhode-island-care.ts";
+import { circuitBreaker } from "./seniors.ts";
 import { vermontCredits } from "./vermont.ts";
 
 export { newJerseyPropertyCredit } from "./housing.ts";
@@ -20,6 +21,12 @@ export const credits: CreditRegistry = {
   ...housingCredits,
   ...pennsylvaniaCredits,
   ...vermontCredits,
+  "me-earned-income-v2": incomeCredits["me-earned-income"],
+  "me-property-fairness-v2": housingCredits["me-property-fairness"],
+  "me-sales-fairness-v2": incomeCredits["me-sales-fairness"],
+  "ma-senior-circuit-breaker-v1": circuitBreaker,
+  "vt-owner-property-credit-v2": vermontCredits["vt-owner-property-credit"],
+  "vt-renter-credit-v2": vermontCredits["vt-renter-credit"],
 };
 
 /** NH and VT owner relief require town facts for potentially eligible homeowners. */

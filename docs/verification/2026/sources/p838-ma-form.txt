@@ -1,0 +1,1340 @@
+Title: Form 1 pension exclusions and Schedule CB instructions
+URL: https://www.mass.gov/doc/draft-2026-form-1-instructions/download
+Fetched: 2026-12-14
+SHA-256 of the original: 5b9b3dae4663fe6b2db8a1f19363802dd9990e8bccf98e5f84b7c53b71f734dd
+Publication date modified: 2026-12-03
+PDF pages: 8-12,31-33 of 40
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 8 of 40 ---
+
+2026 Form 1 Instructions 8
+Form 1 Frequent Errors
+Not entering the information below correctly may
+result in an item being adjusted or removed.
+• Name Enter your name as shown on your gov-
+ernment-issued ID with the first, last and middle
+in the designated fields for each type.
+• Line 2c You must fill in the oval for each spouse
+over 65 and enter a “1” or “2” in the Total box
+accordingly.
+• Line 3 If you are a Massachusetts state, city,
+town, or county employee, you must report the State
+wages, tips etc. amount from box 16 of Form W-2.
+• Line 14 Enter the total qualified rent paid in
+2026 in the box, then divide by 2.
+• Line 38 You must submit all documents that
+have Massachusetts withholding, including pass-
+through entity or K-1 withholding. You must also
+include Schedule 62-WH.
+• Lines 39 and 40 Be sure to differentiate any
+overpayment from 2025 as a credit carry forward
+on line 39 and do not list it as 2026 estimated tax
+payment on line 40.
+• Line 44 Schedule CB must be completed and
+submitted with your return.
+• Line 49 Excess Paid Family Leave withholding
+(PFML) is not the amount shown on your Form
+W-2. You must use the worksheet for line 49 to see
+if you qualify and to calculate the excess amount.
+Each taxpayer would need to have multiple W-2’s
+and to have paid PFML greater than $848.70to
+qualify. Or, have paid on the gross amount of
+self-employment income, not the net.
+• Schedules B, C, D Entries should be positive
+values unless there is a box to mark to indicate a
+negative value.
+• Schedule HC You must complete and submit
+Schedule HC showing the subscriber number,
+member ID or group number from insurance card.
+Form 1095 is a federal form and cannot be used
+to report health care coverage in Massachusetts.
+Voluntary Contribution to State Election
+Campaign Fund
+You, and your spouse if filing jointly, may volun-
+tarily contribute $1 each to the State Election Cam-
+paign Fund. The purpose of this fund is to provide
+limited public financing for campaigns of eligible
+candidates for statewide and elective office. This
+contribution will not change your tax or reduce
+your refund.
+Veterans Benefits
+Fill in the appropriate oval(s) for you, and/or your
+spouse if married filing a joint return, if you are a
+veteran who served in the Armed Forces of the
+United States in active service as part of Operation
+Enduring Freedom, Operation Iraqi Freedom, Op-
+eration Noble Eagle or Operation Sinai Peninsula
+and were discharged under honorable conditions
+and were domiciled for six months in Massachu-
+setts immediately prior to entry into the Armed
+Forces. DOR will then forward the name and ad-
+dress to the Department of Veterans’ Services and
+the adjutant general of the Massachusetts National
+Guard to verify eligibility for any benefits you may
+be entitled to.
+Deceased Taxpayer
+If a taxpayer died during the taxable year, be sure
+to fill in the appropriate oval and enter the date of
+death. For further information, refer to the section
+How Do I File a Decedent’s Return?
+Under Age 18
+If you are under age 18 as of January 1, 2027, be
+sure to fill in the oval(s).
+Name Change
+If you legally changed your name since the last
+time you filed a Massachusetts tax return, fill in the
+oval. Enclose a copy of your Social Security card
+or government-issued ID (i.e., driver’s license,
+passport, etc.) showing your new name. Failure to
+include this documentation could delay process-
+ing of your return.
+Noncustodial Parent
+Fill in the oval if you are a noncustodial parent. A
+noncustodial parent is defined as a person who
+has a minor child, but does not live with the child.
+Note: If you are the biological parent of a child, but
+your parental rights have been terminated, you are
+not the noncustodial parent of that child.
+Custodial Parent
+Fill in the Custodial parent who has released
+claim to exemption for child(ren) oval if you
+are claiming the head of household filing sta-
+tus and you have released your claim to one or
+more dependent exemptions on U.S. Form 8332,
+or participated in a decree or agreement to allow
+the noncustodial parent to claim a dependency
+exemption.
+Schedule TDS. Inconsistent Filing
+Position Penalty
+Fill in the oval and enclose Schedule TDS, Tax-
+payer Disclosure Statement, if you are disclosing
+any inconsistent filing positions. Schedule TDS is
+available on our website at mass.gov/dor. The in-
+consistent filing position penalty (see TIR 06-5,
+Section IV) applies to taxpayers that take an incon-
+sistent position in reporting income. These taxpay-
+ers must “disclose the inconsistency” when filing
+their Massachusetts return. If such inconsistency
+is not disclosed, the taxpayer will be subject to a
+penalty equal to the amount of tax attributable to
+the inconsistency. This penalty is in addition to any
+other penalties that may apply.
+A taxpayer is deemed to have taken an “inconsis-
+tent position” when the taxpayer pays less tax in
+Massachusetts based upon an interpretation of
+Massachusetts law that differs from the position
+taken by the taxpayer in another state where the
+taxpayer files a return and the governing law in that
+other state “is the same in all material respects” as
+the Massachusetts law. The Commissioner may
+waive or abate the penalty if the inconsistency or
+failure to disclose was attributable to reasonable
+cause and not willful neglect.
+Schedule FCI. Foreign Corporation Income
+Fill in the oval and enclose Schedule FCI (Foreign
+Corporation Income) if you are required to com-
+plete and file Schedule FCI with your return. All
+taxpayers with foreign corporation income must
+complete Schedule FCI. Net CFC Tested Income
+(NCTI) should be included in dividend income on
+Schedule B, Part 1, line 3. Detailed instructions for
+completing Schedule FCI are available on DOR’s
+website. See Schedule FCI and Instructions.
+Digital Assets
+Fill in the oval if at any time during 2026 you re-
+ceived (as a reward, award, or payment for prop-
+erty or services) a digital asset, or sold, exchanged,
+or otherwise disposed of a digital asset (or a fina-
+cial interest in a digital asset) or if you received a
+Form 1099-DA. Digital assets include non-fungible
+tokens (NFTs) and virtual currencies, such as cryp-
+tocurrencies and stablecoins.
+Note: Lines without specific instructions are con-
+sidered to be self-explanatory.
+a. Total Federal Income
+Enter your total federal income (from U.S. Form
+1040, line 9). If married filing separately and liv-
+ing in the same household for the last 6 months
+of 2026, each spouse must combine their income
+figures from their separate U.S. returns when
+completing this section, unless you did not live
+with your spouse on 12/31/2026 and were legally
+separated under a written separation agreement or
+a decree of separate maintenance.
+Do not combine your income figures if you are
+a victim of domestic abuse and living apart from
+your spouse at the time you file your return.
+If you did not have a requirement to file a U.S. re-
+turn, you must enter 0 in this section.
+Note: Failure to enter this information will delay
+the processing of your return.
+b. Federal Adjusted Gross Income
+Enter your federal adjusted gross income (from
+U.S. Form 1040, line 11a). If married filing sep-
+arately and living in the same household for the
+last 6 months of 2026, each spouse must com-
+bine their income figures from their separate U.S.
+returns when completing this section, unless you
+did not live with your spouse on 12/31/2026 and
+were legally separated under a written separation
+agreement or a decree of separate maintenance.DRAFT AS OF DECEMBER 3, 2026.
+SUBJECT TO CHANGE.
+
+--- PDF page 9 of 40 ---
+
+2026 Form 1 Instructions 9
+Do not combine your income figures if you are
+a victim of domestic abuse and living apart from
+your spouse at the time you file your return.
+If you did not have a requirement to file a U.S. re-
+turn, you must enter 0 in this section.
+Note: Failure to enter this information will delay
+the processing of your return.
+Line 1. Filing Status
+Note: More than one filing status may apply to you.
+If so, you may wish to figure your taxes based upon
+more than one filing status to see which status is to
+your benefit. Be sure to select only one filing status.
+Fill in the if not using same filing status on the
+federal return oval if you and your spouse filed a
+joint federal return but are not filing a joint Massa-
+chusetts return. For tax years beginning on or after
+January 1, 2025, a consistent filing requirement
+exists which requires married couples to file a joint
+Massachusetts return in any year in which they file
+a joint federal return. If one of the spouses does
+not have a Massachusetts filing requirement be-
+cause their Massachusetts gross income does not
+exceed $8,000, an exemption applies where they
+may choose the married filing separate return sta-
+tus. To claim this exemption, fill in the "if joint filing
+exemption for spouses with Massachusetts gross
+income under $8,000" oval. Generally, a joint Form
+1 is not allowed unless both spouses were Massa-
+chusetts residents for the same portion of 2026.
+See TIR 24-4 for additional information.
+Single
+Fill in the Single oval if you were single as of De-
+cember 31, 2026. This status applies to you if at
+the close of the taxable year you fit into any of the
+following categories:
+• You were unmarried;
+• You were a widow or widower whose spouse
+died before 2026; or
+• You were legally separated under a final judg-
+ment of the probate court.
+Note: You are not single if:
+• You have obtained a judgment of divorce which
+has not yet become final;
+• You have a temporary support order; or
+• You and your spouse simply choose to live apart.
+Married Filing Joint Return
+Fill in the Married filing joint return oval if you
+were legally married as of December 31, 2026.
+Both spouses are responsible for the accuracy of
+all information entered on a joint return and both
+must sign. A joint return is allowed even if only one
+spouse had income or if one spouse died during
+2026. For further information, refer to the section
+“What Are the Rules for Filing a Joint Return?”
+Married Filing Separate Return
+Fill in the Married filing separate return oval if you
+were legally married as of December 31, 2026, and
+if you and your spouse are not filing a joint return.
+Be sure to enter your spouse’s name and Social
+Security number in the space provided.
+If your spouse is a nonresident alien and does not
+have and is not required to have a Social Security
+number (SSN) or Individual Taxpayer Identifica-
+tion Number (ITIN), fill in the NRA oval.
+Note: Only fill in the NRA oval if, on your U.S. 1040,
+you entered NRA in the space below the filing sta-
+tus check boxes to indicate that your spouse is a
+nonresident alien who does not have and is not re-
+quired to have a SSN or ITIN.
+Head of Household
+Fill in the Head of household oval if you qualify to
+file this status federally. This status is for unmar-
+ried people who paid over half the cost of keeping
+up a home for a qualifying person, such as a child
+who lived with you or your dependent parent. Be
+sure to include such qualifying person on Sched-
+ule DI, Dependent Information. Certain married
+people who lived apart from their spouse for the
+last six months of 2026 and who meet all of the
+other federal requirements may also be able to use
+this status. See IRS Publication 501, Dependents,
+Standard Deduction, and Filing Information, for
+more information.
+Whole Dollar Method Required
+DOR requires that the whole dollar method be used
+for entries made on forms or schedules. For exam-
+ple, amounts between $1.00 and $1.49 should be
+entered as $1.00 and amounts between $1.50 and
+$2.00 should be entered as $2.00. However, calcula-
+tions on worksheets used to reach amounts shown
+on the return may be made in one of two ways:
+• Round amounts before adding them up and enter
+the resulting total on the form; or
+• Add amounts to the penny, and then round to the
+whole dollar for entry on the form. Either method is
+acceptable as long as one method is used consis-
+tently throughout the return.
+Line 2. Exemptions
+Line 2a. Personal Exemptions
+Each taxpayer is entitled to claim a personal ex-
+emption. The amount of your personal exemption
+depends on your filing status in line 1.
+• If you are single or married filing a separate re-
+turn, enter $4,400 in line 2a.
+• If filing as head of household, enter $6,800
+in line 2a.
+• If married filing a joint return, enter $8,800
+in line 2a.
+Line 2b. Number of Dependents
+You may claim a $1,000 exemption for each of
+your dependents if you claimed them on your U.S.
+return. Enter in the box in item b the number of de-
+pendents you listed on U.S. Form 1040. Do not in-
+clude yourself or your spouse. Then, multiply that
+total by $1,000 and enter the total amount in line
+2b. Be sure to fill out Schedule DI, Dependent In-
+formation, if you are claiming a dependent exemp-
+tion(s). Failure to do so will delay the processing
+of your return.
+Note: Only one person (or married couple filing
+jointly) may claim the dependent exemption for
+any one child or other dependent.
+Line 2c. Age 65 or Over Before 2027
+You are allowed an additional $700 exemption if
+you were age 65 or over before January 1, 2027. If
+your spouse was age 65 or over and you are filing
+a joint return, you may also claim a $700 exemp-
+tion for your spouse. Fill in the appropriate oval(s)
+and enter the total number of persons age 65 or
+over in the small box. Multiply that total by $700
+and enter the total in line 2c.
+Line 2d. Blindness Exemption
+You are allowed an additional $2,200 exemption if
+you are legally blind. If your spouse is also legally
+blind and you are filing a joint return, you may also
+claim a $2,200 exemption for your spouse. Fill in
+the appropriate oval(s) and enter the total number
+of blindness exemptions in the small box. Multiply
+that total by $2,200 and enter the total in line 2d.
+Legal Definition of Blindness
+You are legally blind and qualify for the blindness
+exemption if your visual acuity with correction is
+20/200 or less in the better eye, or if your periph-
+eral field of vision has been contracted to a 10-de-
+gree radius or less, regardless of visual acuity.
+Line 2e. Medical/Dental Expenses
+You may claim an exemption for medical and den-
+tal expenses paid during 2026 only if you itemized
+these expenses on your U.S. Form 1040, Sched-
+ule A. If you are married filing a joint U.S. Form
+1040, you must file a joint Massachusetts Form
+1 to claim this exemption. Enter in line 2e the
+amount reported on your U.S. Form 1040, Sched-
+ule A, line 4.
+Line 2f. Adoption Agency Fee
+If you paid adoption fees to a licensed adoption
+agency during 2026, you are eligible for an exemp-
+tion of the total amount of the fees paid during the
+year. Fees paid during 2026 to an agency licensed
+to place children for adoption on account of the
+adoption process of a minor child regardless of
+whether an adoption actually took place during
+2026 should also be included for this exemption.
+Enter this amount in line 2f.DRAFT AS OF DECEMBER 3, 2026.
+SUBJECT TO CHANGE.
+
+--- PDF page 10 of 40 ---
+
+2026 Form 1 Instructions 10
+5% Income
+Note: DOR and the IRS maintain an extensive
+exchange program, routinely sharing computer
+tapes and audit results. Discrepancies between in-
+come, deductions, and schedules reported feder-
+ally and on this return, except those allowed under
+state law, will be identified and may result in a state
+audit or further investigation.
+Line 3. Wages, Salaries, Tips and Other
+Employee Compensation
+Report in line 3 total state wages and allocated tips
+from Form(s) W-2. Generally, your total wages and
+allocated tips will be the same amount reported on
+your U.S. Form 1040, line 1z.
+Note: Massachusetts does not adopt the federal
+deduction for tip income (IRC § 224) or the federal
+deduction for overtime pay (IRC § 225).
+The following are instances that require an adjust-
+ment to these amounts:
+Massachusetts Residents Working in a
+Foreign Country
+Income earned by a Massachusetts resident in a
+foreign country is subject to taxation in Massachu-
+setts. If you excluded part or all of the compensa-
+tion earned in a foreign country on your U.S. re-
+turn (under IRC § 911), you must include any such
+amount in line 3 for Massachusetts tax purposes.
+State or Local Employees Contributing to
+Pension Plans
+If you are a Massachusetts state, city, town or
+county employee and contributed to your pension
+plan, enter in line 3 the Massachusetts W-2 state
+wage amount. This is generally box 16 of Form
+W-2. This amount will be higher than the U.S.
+amount because your pension contributions are
+excluded from your income for U.S. tax purposes.
+Contributions up to $2,000 per taxpayer may be
+deducted in lines 11a and/or 11b.
+Medicaid Waiver Payments
+To the extent included in Form 1 line 3, enter in
+Schedule Y, line 9a the amount of Medicaid waiver
+payments reported on U.S. Schedule 1, line 8s to
+be excluded from Massachusetts wages.
+Line 4. Taxable Pensions and Annuities
+Income from most private pensions or annuity
+plans is taxable in Massachusetts. Certain gov-
+ernment pensions, however, are exempt under
+Massachusetts law. In general, exempt pensions
+include contributory pensions from the U.S. Gov-
+ernment or the Commonwealth of Massachusetts
+and its political subdivisions, and noncontributory
+military pensions. The following section describes
+some specific pensions which are exempt. If your
+pension is exempt, enter 0 in line 4 and note the
+source on the dotted line to the left.
+If your pension is not exempt, you should gen-
+erally enter in line 4 the taxable amount reported
+on your U.S. Form 1040, line 5b. In some cases,
+however, Massachusetts law requires an adjust-
+ment to the federal amount. Distributions from
+annuity, stock bonus, pension, profit-sharing or
+deferred payment plans or contracts described in
+§§ 403(b) and 404 of the IRC must be adjusted to
+account for your contributions (including rollover
+contributions) that have been previously taxed.
+Subtract from such income (as reported on your
+U.S. Form 1040, line 5a) the amount of your con-
+tributions which was previously taxed by Massa-
+chusetts until the total of your taxed contributions
+is received. If your pension falls into this category,
+enter the adjusted amount in line 4. If you are re-
+ceiving distributions from an IRA or Keogh plan,
+do not report the income here; instead, see the
+instructions for Schedule X, line 2.
+Note: Massachusetts does not tax Social Security
+income; therefore, you should not report such in-
+come on Massachusetts Form 1.
+What pensions are exempt?
+• Pension income received from a contributory
+annuity, pension, endowment or retirement fund
+of the U.S. Government or the Commonwealth of
+Massachusetts and its political subdivisions.
+• Pension income from other states or their po-
+litical subdivisions which do not tax such income
+from Massachusetts, or its political subdivisions
+must be reported in line 4. However, this income
+may be eligible for a deduction on Schedule Y line
+13. Refer to the instructions for Schedule Y line 13
+to determine eligibility for this deduction.
+• Noncontributory pension income or survivor-
+ship benefits received from the U.S. uniformed
+services (Army, Navy, Marine Corps, Air Force,
+Coast Guard, commissioned corps of the Public
+Health Service and National Oceanic and Atmo-
+spheric Administration) are exempt from taxation
+in Massachusetts.
+• Massachusetts state court judges who were
+appointed on or after January 2, 1975 are partic-
+ipants in the Massachusetts contributory retire-
+ment system and their pensions are nontaxable.
+State court judges who were appointed prior to
+January 2, 1975 receive taxable noncontribu-
+tory pensions.
+If you retired under MGL ch 32, §§ 56–60 and are
+a veteran who began Massachusetts state service
+prior to July 1, 1939, all or part of your pension
+income may be subject to tax. If you elected to
+receive your proceeds from contributions in one
+lump-sum distribution, your original contributions
+to the retirement system are not taxable. Noncon-
+tributory pension income received after a lump-
+sum distribution is fully taxable and should be re-
+ported in line 4.
+How do I report lump-sum distributions?
+If you were an employee of the U.S., Massachu-
+setts or one of its political subdivisions and left
+public employment prior to retirement, you are
+not required to report as income the lump-sum
+distribution of your previously-taxed pension
+contributions.
+Lump-sum distributions of qualified employee
+benefit plans in excess of the employee’s contribu-
+tions which were previously subject to Massachu-
+setts tax (or not previously excluded from Massa-
+chusetts tax) must be reported in line 4. Generally,
+qualified rollovers are not taxable in Massachu-
+setts to the extent they are not taxable on your
+U.S. return. Lump-sum distributions related to
+IRA/Keogh and Roth IRA distributions should be
+reported in Form 1, line 9, “Other Income (from
+Schedule X).”
+Rollover from a traditional IRA to a Roth IRA.
+Taxpayers are allowed to make partial or complete
+rollovers from existing IRAs to Roth IRAs. Any tax-
+able portion of these rollovers included in federal
+gross income is also included in Massachusetts
+gross income, except for amounts previously sub-
+ject to Massachusetts personal income tax. See
+Schedule X, line 2 instructions for further details.
+Line 5. Interest from Massachusetts Banks
+Enter in line 5 the total amount of interest received
+or credited to deposit accounts (term and time
+deposits, including certificates of deposit, savings
+accounts, savings shares, and NOW accounts) in
+Massachusetts banks.
+Do not subtract interest forfeited or penalties charged
+to you for early savings withdrawal. You will be al-
+lowed to deduct these amounts on Schedule Y, line 2.
+All other interest, unless exempt, should be entered
+on Massachusetts Schedule B. Interest on an IRA/
+Keogh is not taxable until distributed.
+Lines 6, 7 and 10
+If showing a loss in lines 6, 7 or 10, be sure to
+mark over the X in the box to the left. Do not use
+parentheses or negative signs to indicate losses.
+Line 6a. Business/Profession Income or
+Loss
+Enter in line 6a the amount of income or loss from
+a business or profession from Massachusetts
+Schedule C, line 37. You must enclose Massachu-
+setts Schedule C with this return. U.S. Schedule C
+is no longer allowed as a substitute for the Massa-
+chusetts Schedule C.
+Note: Following the Code Update, you may not de-
+duct an excess business loss (EBL) for tax year
+2026. For federal purposes, your EBL, if any, is de-
+termined using U.S. Form 461 and is added back
+to your income on U.S. Form 1040, Schedule 1,
+line 8p. You must also add back EBL to Massachu-
+setts income. To do so, use Massachusetts Sched-
+ule X, line 6. See instructions for that line for more
+information.DRAFT AS OF DECEMBER 3, 2026.
+SUBJECT TO CHANGE.
+
+--- PDF page 11 of 40 ---
+
+2026 Form 1 Instructions 11
+Line 6b. Farm Income or Loss
+If you operate a farm as an individual or coop-
+erative, enter in line 6b the amount of income or
+loss from operating a farm from U.S. Schedule F,
+Profit or Loss from Farming, line 34. Enclose a
+copy of U.S. Schedule F. Complete a pro forma
+U.S. Schedule F to report Massachusetts differ-
+ences, such as bonus depreciation.
+Line 7. Rental, Royalty, REMIC, Partner-
+ship, S Corporation, Trust Income or Loss
+Taxpayers with income or loss reported on a
+Schedule E must file his or her tax return using
+computer-generated forms produced by third-
+party software. The tax return may be generated
+by the taxpayer or by a tax professional. The tax-
+payer is encouraged, but not required, to submit
+the return electronically. Paper forms produced
+using the third-party software product will con-
+tain a two-dimensional (2D) bar code and will also
+be accepted. If the taxpayer hires an income tax
+preparer to complete the taxpayer’s taxes, the pre-
+parer must follow the Commissioner’s electronic
+filing rules. See TIRs 08-22 and 16-9 for more
+information.
+If you do not have access to a software package
+when filing your 2026 income tax return, you may
+file your Schedule(s) E on paper. Visit our website
+at mass.gov/dor to download a paper copy of the
+2026 Schedule(s) E, E-1, E-2, E-3 (and instruc-
+tions) to file with your income tax return.
+Line 8a. Unemployment Compensation
+If you received unemployment compensation,
+enter in line 8a the amount from U.S. Form 1040,
+Schedule 1, line 7. If you elected voluntary with-
+holding of Massachusetts state income taxes on
+your unemployment compensation, be sure to in-
+clude the amount of Massachusetts state income
+tax withheld, as reported on Form 1099-G, on
+Form 1, line 38b.
+Note: DOR routinely matches the amounts in line
+8a with files from the Division of Unemployment
+Assistance.
+Line 8b. Massachusetts State Lottery
+Winnings
+Enter in line 8b net winnings (total winnings minus
+cost of winning ticket(s)) from the Massachusetts
+state lottery. Do not enter less than 0. You may
+only deduct the price of your winning ticket. Lot-
+tery losses claimed as itemized deductions on U.S.
+Form 1040, Schedule A are not allowed on your
+Massachusetts return.
+Note: DOR routinely matches the amounts in line
+8b with files from the Lottery Commission.
+Line 9. Other Income from Schedule X
+Enter the total from Schedule X, line 7. Not less
+than 0. Be sure to enclose Schedule X with your
+return. Failure to enclose this schedule will delay
+the processing of your return.
+Deductions
+Lines 11 through 15
+Massachusetts allowable deductions differ from
+itemized deductions on Schedule A of U.S. Form
+1040. You may claim only the deductions speci-
+fied on Massachusetts Form 1, lines 11 through
+14 and Schedule Y.
+You are not allowed to deduct amounts unless
+they are directly related to income that is subject to
+taxation and reported on Massachusetts Form 1.
+Line 11. Amount Paid to Social Security
+and Medicare (FICA), Railroad, U.S. or
+Massachusetts Retirement Systems
+If you have paid into any of the retirement systems
+listed above during 2026, you may deduct those
+contributions, up to a maximum of $2,000.
+Enter in lines 11a and 11b the amount you, and
+your spouse if filing jointly, paid to Social Secu-
+rity (FICA), Medicare or Railroad Retirement and
+the U.S. or Massachusetts retirement systems
+during 2026 as shown on your Form W-2, but not
+more than $2,000 each. Payment amounts may
+not be combined or transferred from one spouse
+to the other. Be sure to add any amount of Medi-
+care tax withheld as shown on Form W-2 and any
+amount of self-employment tax as reported on
+your U.S. Form 1040 to the amount of Social Se-
+curity tax withheld, the total not to exceed $2,000
+per person.
+Note: Medicare premiums deducted from your
+Social Security or retirement payments are not
+deductible.
+Payments to an IRA, Keogh, Simplified Employee
+Pension Plan (SEP), or Savings Incentive Match
+Plan for Employees (SIMPLE) Account are not de-
+ductible for Massachusetts income tax purposes.
+Line 14. Rental Deduction
+You may be entitled to a rental deduction equal to
+one-half (50%) of the rent you paid during 2026
+(up to a maximum of $4,000 per return) for your
+principal residence in Massachusetts. Enter the
+total amount of qualified rent paid by you during
+2026 in line 14a. Divide line 14a by 2 and enter the
+result, or $4,000 ($2,000 if married filing a sepa-
+rate return), whichever is smaller, in line 14.
+Note: This deduction amount does not apply to
+your U.S. tax return.
+What Qualifies for the Rental Deduction?
+The deduction must be for rent you paid to a land-
+lord for the rental or lease of your principal resi-
+dence in Massachusetts. If two or more persons
+jointly rent a unit, each occupant using it as his/
+her principal residence is entitled to a deduction
+based on the amount of rent that each person paid.
+If the rent is paid by a third party (such as a parent)
+who maintains a principal residence elsewhere, no
+50% rental deduction is allowed for either party.
+A principal residence does not include any resi-
+dence for vacation, an apartment for a person on
+a temporary assignment or a student or faculty
+member who has a principal residence elsewhere.
+It also does not include any apartment or house
+in Massachusetts of a nonresident who has a res-
+idence in another state or country. Payment for
+occupying a hotel, motel or rooming house is not
+considered rent unless a rental agreement exists.
+Nor are payments by a tenant-stockholder of a co-
+operative housing corporation to the corporation
+and payments by an owner of a condominium unit
+to the condominium association considered rent.
+All separately stated charges such as utilities, fur-
+nishings or parking cannot be included in rent for
+purposes of this deduction. Also, rent does not
+include any advance payments (such as security
+deposit, last month’s rent, etc.) until actually ap-
+plied as rent.
+How Do I Calculate My Rental Deduction If
+I Am Married Filing Separately?
+If married taxpayers file separate returns, they are
+each entitled to a rental deduction equal to 50%
+of the rent each pays, not to exceed $2,000 per
+return. However, a married couple filing sepa-
+rately may allocate the rent deduction differently,
+provided the amount taken by each spouse does
+not exceed 50% of the rent actually paid by that
+spouse, and provided their combined rental de-
+ductions do not exceed $4,000. If the allocation
+results in one spouse claiming a deduction in ex-
+cess of $2,000, that spouse must enclose with his/
+her return a statement signed by the other spouse
+indicating consent to the allocation. The statement
+must contain the name, address and Social Se-
+curity number of the consenting spouse and the
+amount of rental deduction taken by that spouse.
+Line 15. Other Deductions (from
+Schedule Y)
+Enter the total from Schedule Y, line 19. Be sure to
+enclose Schedule Y with your return. Failure to do
+so will delay the processing of your return.
+Line 17. 5% Income After Deductions
+Subtract line 16 from line 10. Enter the result in
+line 17. If line 16 exceeds line 10, enter 0 in line 17.
+Line 19. 5% Income After Exemptions
+Subtract line 18 from line 17. If line 18 exceeds line
+17, enter 0 in line 19.DRAFT AS OF DECEMBER 3, 2026.
+SUBJECT TO CHANGE.
+
+--- PDF page 12 of 40 ---
+
+2026 Form 1 Instructions 12
+If line 18 exceeds line 17 and you received inter-
+est income (other than interest from Massachu-
+setts banks), dividends or capital gain income,
+complete the Schedule B, Line 36 and Schedule
+D, Line 20 Worksheet, if applicable. All others pro-
+ceed to line 20.
+Schedule B, Line 36 and Schedule D, Line 20
+Worksheet. Excess Exemptions from Interest and
+Dividend Income, 8.5% and 12% Income and
+Long-Term Capital Gain Income (Only if Single,
+Head of Household, or Married Filing Jointly)
+If your total exemptions in Form 1, line 18 are more than
+the amount of your 5% income after deductions in Form
+1, line 17, the excess may be applied against any inter-
+est and dividend income and income taxed at 8 .5% or
+12% . Any remaining excess amount may then be applied
+against any long-term capital gain income . Complete this
+worksheet only if Form 1, line 17 is less than Form 1, line
+18 and you received interest income (other than interest
+from Massachusetts banks), dividends or capital gain in-
+come to determine if you qualify for the excess exemp-
+tion . Enter all losses as 0 .
+1. Enter amount from
+Schedule B, line 35 . Not
+less than 0 . . . . . . . . . . . . . . . . .
+2. Enter amount from
+Form 1, line 18 . . . . . . . . . . . . . .
+3. Enter amount from
+Form 1, line 17 . . . . . . . . . . . . . .
+4. Subtract line 3 from line 2 . If 0
+or less, you do not qualify for
+this exemption . Omit remainder
+of worksheet . . . . . . . . . . . . . . . .
+5. Excess exemptions applied against interest and
+dividend income and 8 .5% or 12% income . If line 1
+is larger than line 4, enter line 4 here and in Sched-
+ule B, line 36 . If line 4 is equal to or larger
+than line 1, enter line 1 here and in Schedule
+B, line 36 . Complete lines 6
+through 8 . . . . . . . . . . . . . . . . . .
+6. Subtract line 5 from line 4 .
+If 0, omit remainder of
+worksheet . . . . . . . . . . . . . . . . . .
+7. Enter Schedule D, line
+19 . Not less than 0 . . . . . . . . . . .
+8. Excess exemptions applied against long-term
+capital gain income . If line 7 is larger than
+line 6, enter line 6 here and in Schedule D,
+line 20 . If line 6 is equal to or larger
+than line 7, enter line 7 here and
+in Schedule D, line 20 . . . . . . . .
+Line 20. Interest and Dividend Income
+If you have any interest income other than interest
+from deposits in banks located in Massachusetts,
+dividend income, certain capital gains or losses,
+or any adjustments to interest income (other than
+interest from Massachusetts banks), you must
+complete Schedule B. Be sure to enclose Massa-
+chusetts Schedule B. To determine if you need to
+file Schedule B, refer to the Schedule B instruc-
+tions in this booklet.
+Enter in line 20 the amount from Schedule B, line 38.
+Tax on 5% Income
+Line 22. 5% Tax (from tax table)
+If line 21 is less than $24,000, find the proper tax
+by using the tax tables found in the back of this
+booklet. If line 21 is greater than $24,000 multiply
+by 0.05 and enter the result in line 22.
+Note: Personal income tax forms must provide an
+election to voluntarily pay tax at a rate of 5.85% on
+taxable income which would otherwise be taxed at
+a rate of 5%. The election to pay tax at the rate of
+5.85% does not apply to items of income taxed at
+8.5% (short-term capital gains) and 12% (gains
+on collectibles). If choosing the optional 5.85%
+tax rate, multiply line 21 and Schedule D, line 21
+by 0.0585 and fill in the oval.
+8.5% and 12%
+Income & Tax
+Line 23a. 8.5% Income from Certain
+Capital Gains
+Enter in line 23a the amount from Schedule B,
+line 39. Multiply this amount by 0.085 (8.5%) and
+enter the tax in line 23.
+Line 23b. 12% Income from Certain
+Capital Gains
+Enter in line 23b Capital Gains taxed at 12%. Mul-
+tiply this amount by .12 (12%) and enter the tax
+in line 23b.
+Be sure to enclose Massachusetts Schedule B. To
+determine if you need to file Schedule B, refer to
+the Schedule B instructions in this booklet.
+Tax on Long-Term
+Capital Gains
+Line 24. Schedule D (Long-Term Capital
+Gains and Losses Excluding Collectibles)
+Enter in line 24 the amount from Schedule D, line
+22, but not less than 0. To determine if you need
+to file Schedule D, refer to the Schedule D instruc-
+tions in this booklet.
+Excess Exemptions
+If excess exemptions were used in calculating
+lines 20, 23 or 24 (see Schedule B, line 36 and/
+or Schedule D, line 20), be sure to fill in the oval
+in line 24.
+Line 25. Credit Recapture Amount
+If any Brownfields Credit (BC), Economic Oppor-
+tunity Area Credit (EOA), Low-Income Housing
+Credit (LIH) or Historic Rehabilitation Credit (HR)
+property is disposed of or ceases to be in qualified
+use prior to the end of its useful life, the difference
+between the credit taken and the total credit al-
+lowed for actual use must be added back to your
+tax on Form 1. Complete and enclose Schedule
+CRS, Credit Recapture Schedule.
+Line 26. Additional Tax on Installment
+Sale
+An addition to tax applies for taxpayers who have
+deferred the gain, and the tax associated with that
+gain, on certain installment sales. This addition to
+tax is measured by an interest charge on the tax
+that has been deferred.
+Include in line 26 an additional tax amount rep-
+resenting an interest charge on the deferred tax
+on gain from certain installment sales with a sales
+price over $150,000 if you are not a dealer and the
+aggregate face amount of installment obligations
+arising during the tax year and outstanding as of
+the close of the tax year exceeds $5 million. For
+more information see MGL ch 62C, § 32A (a) and
+IRC § 453A (a)–(c).
+Also include in line 26 an additional tax amount
+representing an interest charge on the deferred
+gain from the installment sale of timeshares and
+residential lots, if the sale meets one of the follow-
+ing criteria:
+• The sale is of a timeshare right for six weeks or less;
+• The sale is for the recreational use of specified
+campgrounds; or
+• The sale is for a residential lot and neither the
+dealer nor someone related to the dealer is obli-
+gated to make any improvements on the lot.
+Note: If you have installment sales occurring be-
+tween January 1, 1996 and December 31, 2002,
+you must complete and submit Schedule D-IS.
+For more information see MGL ch 62C, § 32A (b)
+and IRC § 453(l)(2)(B).
+If you are a partner in a partnership or a share-
+holder in an S corporation, the entity is required to
+send you the information you need to calculate the
+addition to tax under this provision.
+To the extent practicable, Massachusetts follows
+federal income tax rules in determining the de-
+ferred gain from installment sales subject to the
+interest-charge addition to tax. For more informa-
+tion, visit DOR’s website at mass.gov/dor and IRS
+Publication 537.DRAFT AS OF DECEMBER 3, 2026.
+SUBJECT TO CHANGE.
+
+--- PDF page 31 of 40 ---
+
+2026 Form 1 Instructions 31
+Line 32. Deductible Loss.
+If line 31 is a loss do not enter the loss in line
+32 until you have applied the at-risk rules and the
+passive-activity loss rules. (For the at-risk rules,
+see instructions for line 33. For the passive-activity
+loss rules, see instructions for U.S. Form 8582.)
+The amount on line 32 will be your deductible loss;
+note that it might be smaller than the line 31 loss.
+Line 33. If You Have a Loss
+Fill in the oval in line 33a if all of your investment
+is at risk. Enter your loss from line 31 on line 32.
+If you did not fill in the oval to this question, com-
+plete a pro forma copy of U.S. Form 8582 that re-
+flects only income being reported on your Mas-
+sachusetts return. Enter in Massachusetts Sched-
+ule C, line 32 your allowable loss calculated on
+Form 8582.
+Fill in the oval in line 33b if only some of your in-
+vestment is at risk. To determine the amount of
+your allowable loss, complete a pro forma copy
+of U.S. Form 6198 that reflects only income being
+reported on your Massachusetts return. Enter the
+amount calculated on U.S. Form 6198 in line 32. If
+you did not materially participate in the operation
+of this business, your loss is further limited. Use
+the amounts calculated on your pro forma U.S.
+Form 6198 to complete a pro forma U.S. Form
+8582. If your at-risk amount is 0 or less, enter 0
+in line 32.
+Line 34. Profit
+Enter the profit from line 31.
+Line 35. Total Profit or Loss.
+If line 31 is a profit enter the amount from line 34.
+If line 31 is a loss enter the amount from line 32.
+Line 36. Allowable Prior-Year Suspended
+PAL
+If your gross income is more than your expenses
+and you do not have prior-year unallowed pas-
+sive-activity losses, enter 0 in line 36.
+If your gross income is more than your expenses
+and you have prior-year unallowed passive-activ-
+ity losses, calculate the amount of Massachusetts
+prior-year unallowed passive-activity losses claim-
+able for this activity. Use a pro forma version of
+U.S. Form 8582 to calculate the amount of eligible
+Massachusetts prior-year unallowed passive-ac-
+tivity losses (PAL). If you are claiming PAL, enter
+the amount of those allowable prior-year sus-
+pended PAL you are applying in line 36.
+Line 37. Net Profit or Loss.
+Combine lines 35 and 36, then include on Form
+1, line 6a.
+Schedule CB
+What Is It?
+Senior citizens in Massachusetts may be eligible
+to claim a refundable credit on their state income
+taxes for the real estate taxes they paid on the
+Massachusetts residential property they own or
+rent and which they occupy as their principal resi-
+dence. The maximum credit allowed is $2,890 for
+the tax year beginning January 1, 2026. See TIR
+XX for more information.
+Eligible taxpayers who own their property may
+claim a credit equal to the amount by which their
+property tax payments in tax year 2026 (exclud-
+ing any exemptions and/or abatements), including
+water and sewer debt charges, exceed 10% of their
+total income for the same current tax year. Taxpay-
+ers residing in communities that do not include
+water and sewer debt service in their property tax
+assessments may claim, in addition to their prop-
+erty tax payments, 50% of the water and sewer
+use charges, including stormwater fees, actually
+paid during the tax year when figuring their credit.
+Renters may claim a credit in the amount by which
+25% of their annual rental payment is more than
+10% of their total income.
+If your principal residence is held in trust
+If your principal residence is owned by a grantor
+trust, and either you or your spouse is a trustee,
+then you would qualify as a homeowner.
+If your principal residence is owned by a grantor
+trust, and you or your spouse are not Trustees,
+then renter rules are applied when determining
+the allowable credit. For example, you're a former
+owner who creates a life estate and puts property
+into the trust for your children's benefit.
+Generally, if you're under the terms of the trust,
+you pay to the trust in lieu of rent, you may treat
+these payments the same as if they were rent
+and should follow the renter rules when filing for
+the credit.
+Renter rules also apply if the principal residence
+is owned by an irrevocable trust, regardless of
+whether you or your spouse is a trustee
+Who Is Eligible for the Credit?
+To be eligible for the credit for the 2026 tax year, a
+taxpayer must be 65 years of age or older before
+January 1, 2027, (for joint filers, it is sufficient if
+one taxpayer is 65 years of age or older), must
+own or rent residential property in Massachusetts
+and occupy the property as his or her principal
+residence, and must not be the dependent of an-
+other taxpayer. The taxpayer’s total income can-
+not exceed $77,000 for a single filer who is not
+the head of a household, $96,000 for a head of
+household, or $115,000 for taxpayers filing jointly.
+No credit is allowed for a married taxpayer unless
+a joint return is filed. Moreover, the assessed valu-
+ation of the real estate cannot exceed $1,371,000.
+No credit is allowed if the taxpayer claims the sta-
+tus of married filing separate, receives a federal or
+state rent subsidy, rents from a tax-exempt entity,
+or is the dependent of another taxpayer.
+Note: Make sure the over age 65 oval(s) is filled
+in on Form 1, line 2c.
+Is the Tax Credit Considered Income?
+Tax credits received by eligible taxpayers are not
+considered income for the purpose of obtaining
+eligibility or benefits under other means-tested as-
+sistance programs including food, medical, hous-
+ing, energy and educational assistance programs.
+How Does a Taxpayer Claim the Credit?
+Taxpayers who are eligible for the tax credit in the
+2026 tax year can claim the credit by submitting
+a completed Schedule CB, Circuit Breaker Credit,
+with their 2026 state income tax return. Eligible
+taxpayers who do not normally file a state income
+tax return may obtain a refund by filing a return
+with Schedule CB. As with all claimed tax credits
+and deductions, the taxpayer must keep all perti-
+nent records, receipts and other documentation
+supporting his or her claim for the credit.
+Line 1. Living Quarters Status During 2026
+Be sure to fill in the appropriate oval. If you were
+a renter in 2026 and you received any federal and/
+or state subsidy, or you rent from a tax-exempt
+entity, you do not qualify for the Circuit Breaker
+Credit.
+Homeowners must fill in the appropriate oval to
+indicate if they owned a multi-use or multi-family
+property or if their land exceeds one acre. A tax-
+payer who owns a principal residence with a land
+area in excess of one acre or a multi-use build-
+ing or land area, for example, a storefront with an
+apartment above, may only claim the taxpayer’s
+proportional share of the real estate tax payments
+(Schedule CB, line 10), including water and sewer
+use charges (Schedule CB, line 13), which corre-
+sponds to the portion of the residence used and
+occupied as principal residence. A taxpayer who
+owns a multiple family dwelling (a multi-family
+residence that includes the taxpayer’s personal
+residence), may only claim the taxpayer’s propor-
+tional share of the taxes (Schedule CB, line 10) or
+sewer and water use charges (Schedule CB, line
+13) paid. For example, where a condominium as-
+sociation pays one sewer and water bill for multi-
+ple owners, each owner may only claim the pro-
+portional share of the use charges attributable to
+the taxpayer’s condominium (for example, the
+condominium owner’s percentage interest in the
+undivided interest of common areas and facilities).DRAFT AS OF DECEMBER 3, 2026.
+SUBJECT TO CHANGE.
+
+--- PDF page 32 of 40 ---
+
+2026 Form 1 Instructions 32
+Line 2. Assessed Value of Principal
+Residence as of January 1, 2026
+Enter the amount of the assessed value of your
+principal residence as of January 1, 2026. If you
+own a multi-family home, mixed-use property,
+or more than one acre of land, only the assessed
+value of your principal residence, together with the
+land that immediately surrounds and is associated
+with that residence, not to exceed one acre, should
+be used (see worksheet in Schedule CB instruc-
+tions). If the assessed value is over $1,371,000,
+you do not qualify for the credit. Contact your
+local city or town’s assessors’ office if you have
+any questions in determining the amount of the
+assessed value of your principal residence as of
+January 1, 2026.
+Income Calculation
+Qualifying income for the Circuit Breaker Credit
+(Schedule CB, lines 3 through 9) is the taxpayer’s
+Massachusetts AGI as defined in MGL ch 62, § 2
+increased by various amounts that may have been
+excluded or subtracted when originally calculating
+the taxpayer’s Massachusetts AGI, less certain ex-
+emptions claimed by the taxpayer. Amounts added
+back to Massachusetts AGI in computing qualify-
+ing income include income from Social Security,
+retirement, pension or annuities, cash public as-
+sistance, tax-exempt interest and dividends, net
+capital losses, long-term capital losses, certain
+capital gains, income from a partnership or trust
+not otherwise included in the taxpayer’s Massa-
+chusetts AGI, and gross receipts (for example, the
+return of capital or gifts) from any other source
+except the tax credit itself. The exemptions allowed
+which decrease the total income amount are those
+allowed for blindness, dependents and taxpayers
+who are at least age 65 by the end of the tax year.
+Line 4. Total Social Security Benefits
+Enter in line 4 the amount of Social Security ben-
+efits received in 2026. Social Security benefits
+include retirement, disability, dependent, survi-
+vorship and insurance. Medicare premiums with-
+held from Social Security payments should not
+be excluded.
+Line 5. Pension, Annuities, IRA/Keogh
+Distributions Not Taxed on Your
+Massachusetts Tax Return
+Enter in line 5 the amount of pension, annuities,
+IRA/Keogh distributions not taxed on your Massa-
+chusetts Form 1. See Form 1, line 4 instructions,
+Pension and Annuities, for a list of exempt items
+that must be included in Schedule CB, line 5 as
+part of total income for the purposes of calculating
+the Circuit Breaker Credit.
+Line 6. Miscellaneous Income Including
+Cash Public Assistance
+Enter the amount of miscellaneous income, in-
+cluding cash public assistance, received during
+2026. This includes but is not limited to food
+stamps and welfare payments, disability income,
+gifts, sick pay, worker’s compensation and return
+of capital.
+Line 9. Total Qualifying Income
+Total income is not the same as taxable income
+for purposes of the tax credit, a taxpayer’s total
+qualifying income includes taxable income as well
+as exempt income such as Social Security, Trea-
+sury bills and public pensions. For a complete
+list of what constitutes total qualifying income to
+calculate your total income and determine if you
+qualify for the credit, please visit our website at
+mass.gov/dor.
+Credit Calculation
+If you filled in the Homeowner oval in line 1, com-
+plete lines 10 through 17, if you filled in the Renter
+oval in line 1, go to line 18.
+Line 10. Real Estate Taxes Paid in
+Calendar Year 2026 for Your Principal
+Residence
+Enter the amount of real estate taxes paid in cal-
+endar year 2026. Be sure to include real estate
+tax payments made pursuant to the Community
+Preservation Act, the Cape Cod Open Space Land
+Acquisition Program and/or paid to a tax-levy-
+ing district.
+If you own a multi-family home, mixed-use prop-
+erty, or your principal residence has a land area in
+excess of one acre, see TIR 01-19 for information
+on how to prorate real estate taxes paid.
+If your property is in excess of one acre, please
+see the Schedule CB Line 10 Property in Excess
+of One Acre Real Estate Tax Calculation Worksheet
+in the Schedule CB instructions.
+Note: Real estate taxes paid in a calendar or tax-
+able year generally reflect taxes assessed for two
+different fiscal years. If a community collects
+taxes quarterly, a taxpayer may have made four
+payments during a calendar year. These payments
+are billed as due on the following dates: February
+1, May 1, August 1, and November 1. If a commu-
+nity collects taxes semi-annually, a taxpayer may
+have made two payments during the calendar year.
+The first payment is billed as due on May 1 and the
+second as due on November 1, or 30 days after
+it is mailed, if the bill is mailed after October 1. If
+you own a multi-family home, mixed-use property,
+or your principle residence has a land area in ex-
+cess of one acre, contact your local city or town’s
+collector’s office if you have any questions in de-
+termining the amount of real estate taxes paid in
+calendar year 2026 for your principal residence.
+Line 11. Adjustments to Real Estate Taxes
+Paid
+Enter the amount from line 4 of the Adjustments
+to Real Estate Taxes Paid Worksheet for Schedule
+CB, line 11, on page 2 of Schedule CB. Adjust-
+ments to real estate taxes paid include:
+• Abatements granted by local assessors or
+earned through the Senior Work Program (do not
+exclude this amount if it was already reflected on
+your tax bill and you did not pay it);
+• Exemptions granted by cities or towns to qual-
+ifying veterans, surviving spouses, blind persons
+and the elderly (do not exclude this amount if it
+was already reflected on your tax bill and you did
+not pay it);
+• Interest charges assessed due to delinquent
+payments; and
+• Betterments or special assessments levied
+upon the property.
+Line 13. Water and Sewer Use Charges
+Paid in 2026
+Contact your town official to determine if your
+community has elected to include water and sewer
+debt charges in the property tax assessment. Tax-
+payers residing in communities that do not include
+water and sewer debt charges in the property tax
+assessments may include 50% of the actual water
+and sewer use charges, including stormwater
+fees, paid during the taxable year. If they have
+elected to include those charges in the property
+tax assessment, enter 0 in line 13. If they have
+not elected to include those charges, enter 50%
+of your actual water and sewer use charges paid
+in 2026 in line 13.
+If you own a multi-family home, mixed-use prop-
+erty, or your principal residence has a land area in
+excess of one acre, see TIR 01-19 for information
+on how to prorate water and sewer use charges.
+Line 18. Rent Paid for Your Principal
+Residence in 2026
+Enter in line 18a the total amount of rent paid for
+your principal Massachusetts residence in 2026.
+Divide that amount by 4 (25%) and enter the result
+in line 18. In the space provided, be sure to enter
+your landlord’s name and address. If you received
+any federal and/or state rent subsidy, or you rent
+from a tax-exempt entity, you do not qualify for the
+Circuit Breaker Credit.
+Schedule 62-WH
+Be sure to enclose with Form 1.
+Massachusetts Personal Income
+Tax Withholding
+Taxpayers with Massachusetts withholding from
+sources other than Form W-2 must complete this
+schedule. Report only withholding from Massa-
+chusetts sources. Enter the amounts reported
+to you on Forms 1099, PWH-WA, W-2G, 2G,
+Schedule K-1s and Form NRW in the appropri-
+ate section. Complete all applicable sections and
+columns. Full-year residents, see Form 1 instruc-
+tions; non-residents and part-year residents, see
+Form 1-NR/PY instructions. If you are filing FormDRAFT AS OF DECEMBER 3, 2026.
+SUBJECT TO CHANGE.
+
+--- PDF page 33 of 40 ---
+
+2026 Form 1 Instructions 33
+2, Form M-990T-62, or Form MA-NRCR, see re-
+spective instructions.
+Note: Be sure to submit Schedule 62-WH with
+your return. Failure to do so may delay the pro-
+cessing of your return. Enclose with your return all
+state copies of your Forms 1099, PWH-WA, W-2G,
+2G, Schedule K-1s, Form NRW and any form(s)
+which include Massachusetts withholding.
+Part 1: Withholding from Form(s) 1099 or
+Form (s) PWH WA
+If you received a Form 1099 showing Massachu-
+setts income tax withheld on retirement income,
+dividends, taxable or tax-exempt interest income,
+unemployment compensation, or other income
+you received, include the name in line 1a, the ID
+number in line 1b and the amount withheld in line
+1c. Continue reporting information from each
+Form 1099 on lines 2 through 4.
+If you received a Form PWH WA showing Massa-
+chusetts income tax withheld, complete the lines
+in the same way as done for Form 1099.
+If you have withholding from more than four
+forms, complete the Schedule 62-WH Continua-
+tion Sheet on page 2. Be sure to identify the source
+(1099 or PWH-WA) in the first column of page
+2 entitled Massachusetts source. Add the Massa-
+chusetts income tax withheld from Forms 1099
+and PWH-WA and report the total on line 15a. Add
+the amount from line 15a to the total on page 1,
+Part 1, line 5.
+Include the total from Schedule 62-WH, Part 1,
+line 5 on Form 1, line 38b; Form 1-NR/PY, line 42b;
+Form 2, line 50; Form M-990T-62, line 36; or Form
+MA-NRCR line 17.
+Part 2: Withholding from Form(s) W-2G, 2G,
+or Massachusetts K-1 Schedule(s) (2K-1, 3K-
+1, or SK-1)
+If you received a W-2G, 2G, or Massachusetts K-1
+showing Massachusetts income tax withheld, in-
+clude the name in Part 2, line 1a, the ID number in
+line 1b and the amount withheld in line 1c. Con-
+tinue reporting information from each form on
+lines 2 through 4.
+If you have withholding from more than four
+forms, complete the Schedule 62-WH continua-
+tion sheet on page 2. Be sure to identify the source
+(W-2G, 2G, or Massachusetts K-1) in the first col-
+umn of page 2 entitled Massachusetts source. Add
+the Massachusetts income tax withheld on these
+forms and report the total on line 15b.
+Add the amount from line 15b to the total on page
+1, Part 2, line 5. Include the total from Sched-
+ule 62-WH, Part 2, line 5 on Form 1, line 38c;
+Form 1-NR/PY, line 42c; Form 2, line 50; Form
+M-990T-62, line 36; or Form MA-NRCR, line 17.
+Part 3: Withholding from Form(s) NRW
+(Real Estate Withholding)
+Note: Non-resident trusts that sell real estate lo-
+cated in Massachusetts are subject to withholding
+based on the sales price or net gain from such
+sales. See 830 CMR 62B.2.4.
+If you received a Form NRW showing Massachu-
+setts income tax withheld on Real Estate Sales,
+include the Withholding Agent name in line 1a,
+the Withholding Agent Account ID number in line
+1b and the amount withheld in line 1c. Continue
+reporting information from each form on lines 2
+through 4.
+If you have withholding from more than four
+forms, complete the Schedule 62-WH continua-
+tion sheet on page 2. Be sure to identify the source
+(NRW) in the first column of page 2 entitled Mas-
+sachusetts source. Add the Massachusetts in-
+come tax withheld on Form NRW and report the
+total on line 15c. Add the amount from line 15c to
+the total on page 1, Part 3, line 5.
+Include the total from Schedule 62-WH, Part 3,
+line 5 on Form 1 line 50; Form 1-NR/PY, line 54;
+Form 2, line 50; Form M-990T-62, line 36; or Form
+MA-NRCR, line 17.
+Schedule CMS
+Be sure to enclose with Form 1.
+Credit Manager Schedule
+You must complete Schedule CMS to claim most
+credits available for use in the current taxable year
+(the Child and Family, Earned Income, Limited In-
+come and Circuit Breaker Tax credits are claimed
+directly on the tax return). Credits may be used
+to offset a tax due, may be passed or shared with
+another person or entity, or, in some cases credits
+may be fully or partially refundable.
+For each credit claimed on a Schedule CMS, report
+the amount of the credit available for use and the
+amount of credit claimed to reduce tax for the cur-
+rent taxable year. For pass-through entities, report
+the amount of credit distributed to partners/share-
+holders/beneficiaries in the credit shared column.
+Taxpayers also report the amount of a refundable
+credit they are using to request a refund of tax.
+See the Credit Manager Schedule Instructions for
+FLMCRD 0000000011 $10,000 $10,000 $9,000
+CNSLND 1110000000 $1,000 $1,000 $1,000
+2a. Credit type 2b. Period end date
+(mm/dd/yyyy) 2c. Certificate number 2d. Credit available or
+certificate balance
+2e. Reduction in
+balance for refund
+2f. Refundable credit
+taken (100% or 90%)
+The total of the amounts shown in column f are shown on the appropriate line of the taxpayer’s return.
+Schedule CMS, Example 2
+Schedule CMS, Example 1
+1a. Credit type 1b. Fill in if
+non-expiring
+1c. Period end date
+(mm/dd/yyyy)
+1d. Certificate
+number
+1e. Credit available
+or certificate
+balance
+1f. Credit taken
+this year
+1g. Credit shared
+this year
+SEPTIC O 12/31/2026 $18,000 $4,000
+LEAD PAINT O 12/31/2026 $1,000 $1,000
+The Credit Manager Schedule will now also be used by individual taxpayers tor certain credits. In Example 2, the taxpayer is an individual filing a return
+for the taxable year ending December 31, 2026 and has an available Septic Credit of $18,000 in the current year. The individual taxpayer must also
+enclose a Schedule SC. The individual should file Part 1 of the Schedule CMS to reflect a claimed credit of $4,000 (Schedule SC, line 13).DRAFT AS OF DECEMBER 3, 2026.
+SUBJECT TO CHANGE.

@@ -467,20 +467,6 @@ jurisdictions:
         profiles:
           - every launch profile
       - check: complete
-        path: filingUnit.adults.age
-        issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-ME (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
-      - check: complete
         path: me-child-dependent-care
         issues:
           - 700
@@ -490,6 +476,12 @@ jurisdictions:
           - hoh-child-care/renter
           - mfj-child-care/owner
           - mfj-child-care/renter
+      - check: negative-total
+        path: netYearlyTax
+        issues: []
+        reason: Negative yearly total -321.28 for a profile without a plausible net refund
+        profiles:
+          - single-senior-retired/renter
   US-MD:
     status: withheld
     blockers:
@@ -524,20 +516,12 @@ jurisdictions:
         reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-MA (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: filingUnit.adults.age
-        issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-MA (#696)
+      - check: negative-total
+        path: netYearlyTax
+        issues: []
+        reason: Negative yearly total -275.64 for a profile without a plausible net refund
         profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
           - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
   US-MI:
     status: withheld
     blockers:
@@ -1086,20 +1070,6 @@ jurisdictions:
         reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-VT (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: filingUnit.adults.age
-        issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-VT (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
   US-VA:
     status: withheld
     blockers:

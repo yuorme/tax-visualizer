@@ -32,7 +32,7 @@ export function claimed(person: FilingUnit["dependents"][number]): boolean {
 export function extendedEitc(
   environment: CreditEnvironment,
   params: Fields,
-  options: { adultItin?: boolean; childItin?: boolean; expandedAge?: boolean },
+  options: { adultItin?: boolean; childItin?: boolean; expandedAge?: boolean; noMaximumAge?: boolean },
 ): number {
   const { input, federalData } = environment;
   const children = qualifyingChildren(input);
@@ -54,7 +54,13 @@ export function extendedEitc(
     adults: input.filingUnit.adults.map(a => ({
       ...a,
       eligibleSsn: options.adultItin ? true : a.eligibleSsn,
-      age: needsAge && a.age < minimum && a.age >= number(params, "childless-minimum-age", "years") ? minimum : a.age,
+      // Maine pro forma worksheet replaces the federal age question for both spouses.
+      age:
+        needsAge &&
+        (options.noMaximumAge || a.age < minimum) &&
+        a.age >= number(params, "childless-minimum-age", "years")
+          ? minimum
+          : a.age,
     })),
     dependents: input.filingUnit.dependents.map(d => ({ ...d, eligibleSsn: options.childItin ? true : d.eligibleSsn })),
   };

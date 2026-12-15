@@ -84,6 +84,8 @@ export function resolveSeniorProperty(
       )) &&
     scenario.household.homeValue === undefined &&
     !inputs.nhHomesteadRelief &&
+    !inputs.vtHomestead &&
+    (data.jurisdiction !== "US-MA" || scenario.filingUnit.maAssessedValue === undefined) &&
     bill.origin === "Default"
   ) {
     const iaSecondInstallment =
@@ -106,6 +108,7 @@ export function resolveSeniorProperty(
       ...inputs,
       propertyReliefAlreadyIncluded: true,
       seniorLaunchParcel: true,
+      ...(residence.vtHomestead && { vtHomestead: { ...residence.vtHomestead } }),
       ...(residence.nhHomesteadRelief && {
         nhHomesteadRelief: { ...residence.nhHomesteadRelief },
       }),
@@ -135,7 +138,11 @@ export function resolveSeniorProperty(
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
     if (data.jurisdiction === "US-TX") return inputs;
-    if (["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction))
+    if (
+      ["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM", "US-ME", "US-MA", "US-VT"].includes(
+        data.jurisdiction,
+      )
+    )
       return { ...inputs, propertyReliefAlreadyIncluded: true };
   }
   return {
@@ -158,6 +165,32 @@ export function priceSeniorElection(
   inputs: JurisdictionInputs,
   price: (inputs: JurisdictionInputs) => Covered<ScoredElection>,
 ): Covered<ScoredElection> {
+  const key =
+    data.jurisdiction === "US-ME"
+      ? "mePension"
+      : data.jurisdiction === "US-MA"
+        ? "maPension"
+        : data.jurisdiction === "US-VT"
+          ? "vtPension"
+          : undefined;
+  if (
+    key &&
+    !inputs.ordinaryPrivatePension &&
+    scenario.filingUnit.adults.some(a => a.annualQualifyingPension && !a[key])
+  ) {
+    const ordinary = price({ ...inputs, ordinaryPrivatePension: true });
+    if (ordinary.status === "incomplete") return ordinary;
+    const exempt = price({ ...inputs, northeastPensionBound: "exempt" });
+    if (exempt.status === "incomplete") return exempt;
+    const taxable = key === "mePension" ? price({ ...inputs, northeastPensionBound: "taxable" }) : ordinary;
+    if (taxable.status === "incomplete") return taxable;
+    if (Math.abs(taxable.value.score - exempt.value.score) > materiality.annualTaxUsd)
+      return {
+        status: "incomplete",
+        gaps: [{ path: key, reason: "Identify ordinary and specially exempt pension payments (#696)" }],
+      };
+    return ordinary;
+  }
   if (data.jurisdiction === "US-MO") {
     const bounds = moPensionBounds(scenario.filingUnit, inputs);
     if (!bounds) return price(inputs);

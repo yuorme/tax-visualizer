@@ -13,6 +13,7 @@ import {
 } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditInput, CreditRegistry } from "../../types.ts";
 import { claimed, extendedEitc, newJerseyEitcBase, roundedPercentOf, statusSuffix } from "./common.ts";
+import { fairnessIncome } from "./seniors.ts";
 
 /** State forms enter the shared percentage result in whole dollars; RI retains its existing cent precision. */
 const wholeDollarFederalEitc: CreditComponentDefinition = {
@@ -148,9 +149,14 @@ export const incomeCredits: CreditRegistry = {
   "me-earned-income": {
     order: 100,
     scope: "filing-unit",
-    calculate: (environment, { params }) => ({
+    calculate: (environment, { params, program }) => ({
       amount: roundedPercentOf(
-        extendedEitc(environment, params, { adultItin: true, childItin: true, expandedAge: true }),
+        extendedEitc(environment, params, {
+          adultItin: true,
+          childItin: true,
+          expandedAge: true,
+          noMaximumAge: program === "me-earned-income-v2",
+        }),
         number(
           params,
           qualifyingChildren(environment.input).length ? "federal-percent-with-children" : "federal-percent-childless",
@@ -188,7 +194,7 @@ export const incomeCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: ({ input }, { params }) => {
       if (input.base.filingStatus === "married-filing-separately") return { amount: 0 };
-      const income = Math.round(federalLines(input).adjustedGrossIncome);
+      const income = fairnessIncome(input);
       const row = rows(params["income-table"], "income-table").find(
         row => income <= number(row, "income-through", "USD/year"),
       );

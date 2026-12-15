@@ -64,7 +64,7 @@ test("Northeast batch 2 pins every collector import and the exact reviewed-chang
       assert.equal(
         file.change,
         file.path.endsWith("/MA.yaml")
-          ? "Massachusetts Form 1 line 46, https://github.com/yuorme/tax-visualizer/issues/669"
+          ? "Massachusetts Form 1 line 46, https://github.com/yuorme/tax-visualizer/issues/669 and #838 senior returns"
           : file.path.endsWith("/RI.yaml")
             ? "Rhode Island Schedule I, https://github.com/yuorme/tax-visualizer/issues/766"
             : "#599 review and #601 resident table and https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets)",
@@ -248,7 +248,7 @@ function maCircuitBreaker(
   return Math.min(amount(p["credit-cap"]), Math.max(0, paid - (income * amount(p["income-share"])) / 100));
 }
 
-test("MA senior circuit breaker age, income, assessment, tax share and cap are retained outside the engine", () => {
+test("MA senior circuit breaker age, income, assessment, tax share and cap match the published schedule", () => {
   checkSources(ma.circuitBreaker.source);
   for (const [statusIndex, limit] of ma.circuitBreaker.incomeLimits.entries()) {
     for (const income of adjacent(limit)) {
@@ -272,10 +272,7 @@ test("MA senior circuit breaker age, income, assessment, tax share and cap are r
   ]) {
     assert.equal(maCircuitBreaker(65, 40000, 0, 0, 0, 0, rent), award);
   }
-  assert.equal(
-    credit("US-MA", "ma-senior-circuit-breaker", { income: 40000, adultAge: 64, ownerTax: 4500 }),
-    undefined,
-  );
+  assert.equal(credit("US-MA", "ma-senior-circuit-breaker", { income: 40000, adultAge: 64, ownerTax: 4500 }), 0);
 });
 
 test("NJ resident midpoint tax matches both published columns in every row", () => {

@@ -7,6 +7,9 @@ interface SeniorResidence {
   sources: string[];
   owner: string;
   renter?: string;
+  vtHomestead?: NonNullable<UsScenario["homeOverrides"]>["vtHomestead"];
+  maAssessedValue?: number;
+  maWaterSewer?: number;
   billCredit?: number;
   ordinaryPrivatePension?: boolean;
   moOtherPtcEligibility?: boolean;
