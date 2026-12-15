@@ -38,6 +38,8 @@ const workerSchema = z.strictObject({
   dcGovernmentSurvivorBenefits: nonnegativeSchema.optional(),
   // Fully excluded part before applying the per-person cap to remaining qualified retirement.
   kyExemptPension: nonnegativeSchema.optional(),
+  // Certified disability-related adaptations of this claimant's primary residence (Schedule E, 49E).
+  laHomeAdaptations: nonnegativeSchema.optional(),
   laExemptPension: nonnegativeSchema.optional(),
   okExemptPension: nonnegativeSchema.optional(),
   gaRetirementDisability: z.boolean().optional(),
@@ -206,11 +208,12 @@ export const filingUnitSchema = z
     // Supplying this column elects the 511-EIC comparison and attests the prior return is available if required.
     // Both amounts are filing-unit totals from that year (lines 15 and 17), including any losses.
     okPriorYearEic: z.strictObject({ earnedIncome: z.number().optional(), agi: z.number().optional() }).optional(),
+    laOtherFamilyIncome: nonnegativeSchema.optional(),
     // Forms 538-S and 538-H. Other receipts include untaxed pension basis and other residents.
     okOtherReceipts: nonnegativeSchema.optional(),
     okSalesClaim: z.enum(["ordinary", "disability", "excluded"]).optional(),
     okPropertyClaim: z.enum(["eligible", "excluded"]).optional(),
-    // Form 538-S line 9. Each omitted receipt defaults independently to the corresponding current-year award.
+    // Form 538-S line 9. Personal senior claims need actual receipts when the amount could change relief.
     okEitcReceived: z
       .strictObject({ federal: nonnegativeSchema.optional(), oklahoma: nonnegativeSchema.optional() })
       .optional(),
@@ -409,6 +412,8 @@ export const filingUnitSchema = z
           // Calendar age on the last day of the year, including adult dependents.
           age: nonnegativeSchema.int(),
           eligibleSsn: z.boolean(),
+          // Domicile can differ from months spent with the filer, e.g. an adult child living elsewhere.
+          okSalesResident: z.boolean().optional(),
           idFoodMonths: nonnegativeSchema.int().max(12).optional(),
           monthsInHome: nonnegativeSchema.int().max(12),
           // Highest eligible R-10614 rating for this child. Zero confirms no qualifying certificate.

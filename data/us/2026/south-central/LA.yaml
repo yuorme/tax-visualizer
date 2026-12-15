@@ -21,6 +21,7 @@ incomeTax:
             - p4-sc-la-return
             - p4-sc-la-reform
             - p849-la-age
+            - p849-la-adaptations
             - p4-sc-la-2026-final
           vintage: 2025; 2026
           basis: derived
@@ -32,6 +33,8 @@ incomeTax:
         params:
           senior-age: { status: available, value: 65, unit: years, evidence: *a10 }
           retirement-exclusion: { status: available, value: 12324, unit: USD/year, evidence: *a10 }
+          adaptation-family-limit: { status: available, value: 50000, unit: USD/year, evidence: &adapt { sources: [p849-la-adaptations, p4-sc-la-return], vintage: "2026", basis: published, estimated: false } }
+          adaptation-maximum: { status: available, value: 5000, unit: USD/year, evidence: *adapt }
           wage-starting-point: federal-adjusted-gross-income
           section125-excluded: true
           traditional401k-excluded: true

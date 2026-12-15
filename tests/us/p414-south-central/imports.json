@@ -12,13 +12,13 @@
     {
       "path": "data/us/2026/south-central/LA.yaml",
       "sha256": "7e841d33c8e8e41a345998ce3b053b495c09153e825eba68a11e00c906902fd9",
-      "productionSha256": "dbb5389a17baa21001aa7803a60e7623d55d691cc5be724896b018e0033e3e40",
+      "productionSha256": "d5822831e1a1e34f198f54d1809df70cf3e9677dfb755811cae1a51bb3532cff",
       "change": "#763; #849 senior and blind returns"
     },
     {
       "path": "data/us/2026/south-central/OK.yaml",
       "sha256": "0d1ee975138459f9f3d55752d60d7e1d6195faa227dc552050d7755678d04473",
-      "productionSha256": "0b670f9500d83a911130898a43a90d0b5f6bee745cdd01fdef2f868f79534d1f",
+      "productionSha256": "509a0da0c6de94eff3c18f5ebcd3406e53dc6fb74360cf7c1344b0c2a80db214",
       "change": "PR #571 review: final Form 511 worksheet rows from $95,000 and the matching evidence text; #591 selects Form 511-EIC and sources the childless age limits; #654 enables the prior-year column and actual 538-S receipts; #764 Schedule 511-F child or care; #849 senior and blind returns"
     },
     {

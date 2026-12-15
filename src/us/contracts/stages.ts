@@ -100,6 +100,8 @@ export interface JurisdictionInputs {
   seniorLaunchParcel?: true;
   ordinaryPrivatePension?: boolean;
   okLaunchClaims?: boolean;
+  /** Include the upper 538-H bound when comparing unresolved deductions or payments. */
+  okMaximumRefund?: boolean;
   wiRestrictedRetirement?: boolean;
   wiMaximumTransport?: boolean;
   wiSeparateHeat?: boolean;

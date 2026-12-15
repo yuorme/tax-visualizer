@@ -44,7 +44,11 @@ for (const code of ["US-KY", "US-LA", "US-OK"] as const) {
   test(`${code} age and blindness`, () => {
     const s = single(code, 50000, 64);
     const a = s.filingUnit.adults[0];
-    Object.assign(s.filingUnit, { okSalesClaim: "ordinary", okOtherReceipts: 0 });
+    Object.assign(s.filingUnit, {
+      okSalesClaim: "ordinary",
+      okOtherReceipts: 0,
+      okEitcReceived: { federal: 0, oklahoma: 0 },
+    });
     function boxes(count: number) {
       const b = base(s);
       if (code === "US-KY") assert.equal(result(s).credit("ky-personal"), 40 * count);
@@ -233,6 +237,12 @@ test("KY combined", () => {
   );
   s.filingUnit.adults.reverse();
   s.filingUnit.adults[1].kyExemptPension = 45110;
+  assert.equal(unpack(calculateStateBase(input, opts))[1].adjustedGrossIncome, 0);
+  assert.equal([...unpack(stateBaseCandidates(input, { federalData: year.federal }))].length, 2);
+  // The no-income rejection still applies when the second spouse truly has no income.
+  delete s.filingUnit.adults[1].annualQualifyingPension;
+  delete s.filingUnit.adults[1].kyExemptPension;
+  input.federal.lines.adjustedGrossIncome = 30000;
   assert.equal(calculateStateBase(input, opts).status, "incomplete");
   assert.equal([...unpack(stateBaseCandidates(input, { federalData: year.federal }))].length, 1);
   const tiny = inputFor({ jurisdiction: "US-KY", wages: [0.1, 0.1], gifts: 100, stateElection: "itemized" });
@@ -432,10 +442,10 @@ test("OK saved claims", () => {
   gap(s, /okSalesClaim/);
   for (const [id, value] of [
     ["okSalesClaim", "ordinary"],
-    ["okOtherReceipts", "0"],
-    ["okPropertyClaim", "eligible"],
     ["okReceived-federal", "0"],
     ["okReceived-oklahoma", "0"],
+    ["okOtherReceipts", "0"],
+    ["okPropertyClaim", "eligible"],
   ]) {
     const field = fieldsFor("Retirement", s, viewSchema.parse({})).find(f => f.id === id);
     assert.ok(field?.set, id);

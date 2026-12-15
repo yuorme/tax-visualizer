@@ -215,7 +215,8 @@ export function createStateCreditCalculator(
           ids.add(program.id);
           if (unmodelled(program)) continue;
           if (
-            program.params["senior-or-blind-only"] === true &&
+            program.program === "ok-538-h-v1" &&
+            !input.filingUnit.okPropertyClaim &&
             !input.filingUnit.adults.some(outsideWorkingAgeCoverage)
           )
             continue;

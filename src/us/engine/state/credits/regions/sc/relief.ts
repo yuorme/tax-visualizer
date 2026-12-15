@@ -1,3 +1,4 @@
+import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
 import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
@@ -8,39 +9,54 @@ import type { CreditComponentDefinition, CreditEnvironment } from "../../types.t
 // receipts. A state subtraction on 511-A does not remove the original payment.
 function income({ input, applied }: CreditEnvironment) {
   const unit = input.filingUnit;
-  const receipts = input.federal.pass === "final" ? unit.okEitcReceived : undefined;
-  const federal = receipts?.federal ?? Math.round(federalLines(input).earnedIncomeCredit);
-  const state = receipts?.oklahoma ?? requiredCredit(applied, "ok-form-511-eic-election");
+  const receipts = unit.okEitcReceived;
+  const personal =
+    !input.jurisdictionInputs.okLaunchClaims &&
+    (unit.adults.some(outsideWorkingAgeCoverage) || !!unit.okPropertyClaim || !!unit.okSalesClaim);
+  // Only legacy wage profiles use the current award as a proxy. Else missing
+  // receipts are zero for the lower bound, never evidence of an actual payment.
+  const proxy = !personal && !input.jurisdictionInputs.okLaunchClaims;
+  const federal = receipts?.federal ?? (proxy ? Math.round(federalLines(input).earnedIncomeCredit) : 0);
+  const state = receipts?.oklahoma ?? (proxy ? requiredCredit(applied, "ok-form-511-eic-election") : 0);
   const total = (values: number[]) => Math.round(decimalSum(...values));
-  return (
+  const gross =
     total(input.workers.map(w => decimalSum(w.grossAnnualWages, -w.traditional401kReduction))) +
     total(unit.adults.map(a => a.socialSecurityBenefits?.gross ?? 0)) +
     total(unit.adults.map(a => a.railroadEquivalentBenefits?.gross ?? 0)) +
     total(unit.adults.map(a => a.annualQualifyingPension ?? 0)) +
     Math.round(decimalSum(federal, state)) +
-    Math.round(unit.okOtherReceipts ?? 0)
-  );
+    Math.round(unit.okOtherReceipts ?? 0);
+  return {
+    gross,
+    personal,
+    missingEic: personal && (receipts?.federal === undefined || receipts.oklahoma === undefined),
+  };
 }
 
 export const okSales: CreditComponentDefinition = {
   order: 110,
   scope: "filing-unit",
   calculate: (env, { params }) => {
-    const { filingUnit: unit, jurisdictionInputs } = env.input;
+    const { filingUnit: unit } = env.input;
     if (unit.okSalesClaim === "excluded") return { amount: 0 };
-    const gross = income(env);
+    const { gross, personal, missingEic } = income(env);
     const raised = number(params, "gross-household-income-with-dependent-maximum", "USD/year");
     if (gross > raised) return { amount: 0 };
-    const dependents = claimedDependents(env.input).length;
+    // The 511 exemption alone does not establish full-year residence or a 538-S SSN.
+    const fullYear = number(params, "full-year-months", "months");
+    const dependents = claimedDependents(env.input).filter(
+      d => d.eligibleSsn && (d.okSalesResident ?? (d.monthsInHome === fullYear || (d.age === 0 && d.monthsInHome > 0))),
+    ).length;
     const senior = unit.adults.some(a => a.age >= number(params, "senior-age", "years"));
     const extended = dependents > 0 || senior || unit.okSalesClaim === "disability";
     const basic = number(params, "gross-household-income-maximum", "USD/year");
-    const personal = unit.adults.some(outsideWorkingAgeCoverage) && !jurisdictionInputs.okLaunchClaims;
-    if (personal && !unit.okSalesClaim && (extended || gross <= basic || unit.adults.some(a => a.legallyBlind)))
+    if (personal && !unit.okSalesClaim)
       throw new CoverageError("okSalesClaim", "Confirm Oklahoma 538-S eligibility and disability (#696, #794)");
     if (!extended && gross > basic) return { amount: 0 };
     if (personal && unit.okOtherReceipts === undefined)
       throw new CoverageError("okOtherReceipts", "Include other household receipts on Oklahoma 538-S (#794)");
+    if (missingEic)
+      throw new CoverageError("okEitcReceived", "Enter both EIC receipts for Oklahoma 538-S, including zero (#738)");
     return { amount: (unit.adults.length + dependents) * number(params, "amount-per-exemption", "USD/year") };
   },
 };
@@ -51,19 +67,29 @@ export const okProperty: CreditComponentDefinition = {
   calculate: (env, { params }) => {
     const { filingUnit: unit, quantities, jurisdictionInputs } = env.input;
     if (quantities.tenure !== "owner" || unit.okPropertyClaim === "excluded") return { amount: 0 };
-    const gross = income(env);
+    const { gross, missingEic } = income(env);
     if (gross > number(params, "household-income-maximum", "USD/year")) return { amount: 0 };
     const paid = Math.round(amount(jurisdictionInputs.annualOwnerTax, "annualPropertyBill"));
     const excess = paid - roundProduct(gross, number(params, "income-share", "fraction"));
     if (excess <= 0) return { amount: 0 };
     const senior = unit.adults.some(a => a.age >= number(params, "minimum-age", "count"));
-    if (!unit.okPropertyClaim && !senior && !unit.adults.some(a => a.legallyBlind)) return { amount: 0 };
-    if (!jurisdictionInputs.okLaunchClaims && (!unit.okPropertyClaim || unit.okOtherReceipts === undefined))
+    if (jurisdictionInputs.okLaunchClaims && !senior && !unit.okPropertyClaim) return { amount: 0 };
+    const maximum = Math.min(excess, number(params, "maximum", "USD/year"));
+    const missing =
+      !jurisdictionInputs.okLaunchClaims && (!unit.okPropertyClaim || unit.okOtherReceipts === undefined || missingEic);
+    if (!missing) return { amount: maximum };
+    if (maximum > materiality.annualTaxUsd)
       throw new CoverageError(
-        "okPropertyClaim",
-        "Confirm 538-H owner support, age or disability and gross receipts (#794)",
+        !unit.okPropertyClaim
+          ? "okPropertyClaim"
+          : unit.okOtherReceipts === undefined
+            ? "okOtherReceipts"
+            : "okEitcReceived",
+        "Confirm 538-H owner support, age or disability and gross receipts including both EIC payments (#794)",
       );
-    if (!senior && !unit.okPropertyClaim) return { amount: 0 };
-    return { amount: Math.min(excess, number(params, "maximum", "USD/year")) };
+    return {
+      amount: jurisdictionInputs.okMaximumRefund ? maximum : 0,
+      assumption: "Assume no 538-H refund within the annual tolerance.",
+    };
   },
 };

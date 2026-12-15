@@ -423,10 +423,12 @@ incomeTax:
           estimated: true
           derivation: Assume no TANF, incarceration, non-filing-unit household income or disability. Household income
             excludes federally deferred traditional retirement contributions. Form 538-S line 9 combines federal and
-            Oklahoma EITC received during the claim year. Each omitted receipt defaults to its current-year award.
+            Oklahoma EITC received during the claim year. Launch seniors assume no receipts. Personal senior or
+            blind claims require material receipts. Ordinary working-age households retain the current-award proxy.
             Verify the default and household assumptions for publication (https://github.com/yuorme/tax-visualizer/issues/434).
         params:
           senior-age: { status: available, value: 65, unit: years, evidence: *a4 }
+          full-year-months: { status: available, value: 12, unit: months, evidence: { sources: [p4-sc-ok-sales-relief], vintage: "2026", basis: derived, estimated: true, derivation: "Use all twelve months in the household as a proxy for full-year domicile unless residence is confirmed (#794)." } }
           amount-per-exemption:
             status: available
             value: 40
@@ -736,7 +738,6 @@ housingCredits:
         - married-filing-separately
       evidence: &refund { sources: [p849-ok-refund], vintage: "2026", basis: published, estimated: false }
       params:
-        senior-or-blind-only: true
         income-share: { status: available, value: 0.01, unit: fraction, evidence: *refund }
         maximum:
           status: available

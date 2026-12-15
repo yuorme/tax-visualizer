@@ -284,8 +284,13 @@ export const kentucky = fixedCandidates(context => {
   incomes[1] += second;
   if (
     !(resident
-      ? resident.people.every(
-          person => person.taxable > 0 || input.workers.some(w => w.workerId === person.id && w.federalIncomeWages > 0),
+      ? // Status 2 tests income on line 5 before Schedule M removes benefits and pensions.
+        input.filingUnit.adults.every(
+          a =>
+            a.annualQualifyingPension ||
+            a.socialSecurityBenefits?.taxable ||
+            a.railroadEquivalentBenefits?.taxable ||
+            input.workers.some(w => w.workerId === a.id && w.federalIncomeWages > 0),
         )
       : bothHaveIncome(input))
   )

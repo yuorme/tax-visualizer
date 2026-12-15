@@ -20,7 +20,7 @@ import { rules as southCentral } from "./regions/sc/index.ts";
 import { southCentralRetirement as retirementPrograms } from "./regions/sc/retirement.ts";
 import { rules as west } from "./regions/w/index.ts";
 import { westPensionType } from "./regions/w/retirement.ts";
-import { byStatus, CoverageError, covered, federalLines, makeBase, requireElection } from "./shared.ts";
+import { byStatus, CoverageError, covered, federalLines, makeBase, number, requireElection } from "./shared.ts";
 import type {
   BaseRuleContext,
   StateBaseCandidate,
@@ -103,18 +103,26 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     if (set.status === "missing") throw new CoverageError("incomeTax.base", set.reason);
     const ohio = set.status === "available" && set.programs.some(p => p.program === "oh-resident-income-v2");
     if (input.filingUnit.adults.some(federallyClaimable) && !ohio) {
-      // Without care additions these three bases start no higher than federal
+      // With no care additions or EIC, these bases start no higher than federal
       // AGI. SC's full SCIAD covers this range before its phaseout starts.
-      const base = set.status === "available" && set.programs.find(p => retirementBases.has(p.program));
+      const base =
+        set.status === "available" &&
+        set.programs.find(
+          p =>
+            retirementBases.has(p.program) ||
+            ["ky-resident-base-v2", "la-resident-base-v2", "ok-resident-base-v2"].includes(p.program),
+        );
       const status = input.filingUnit.filingStatus;
       const allowance = !base
         ? 0
-        : base.program === "sc-agi-sciad-base-v3"
-          ? Math.min(
-              byStatus(base.params, "sciad-maximum", status),
-              byStatus(base.params, "sciad-phaseout-start", status),
-            )
-          : byStatus(base.params, "standard-deduction", status);
+        : base.program === "ky-resident-base-v2"
+          ? number(base.params, "standard-deduction-per-return", "USD/year")
+          : base.program === "sc-agi-sciad-base-v3"
+            ? Math.min(
+                byStatus(base.params, "sciad-maximum", status),
+                byStatus(base.params, "sciad-phaseout-start", status),
+              )
+            : byStatus(base.params, "standard-deduction", status);
       if (
         !base ||
         input.filingUnit.dependentCare ||

@@ -58,27 +58,51 @@ export function filedPensionContext(
 ) {
   const { input, program } = context;
   if (input.jurisdictionInputs.southCentralPensions) return context;
+  const { annualOwnerTax: bill, propertyReliefAlreadyIncluded: net } = input.jurisdictionInputs;
+  const gross =
+    ["US-KY", "US-LA", "US-OK"].includes(input.data.jurisdiction) &&
+    input.quantities.tenure === "owner" &&
+    !net &&
+    bill.status === "available" &&
+    bill.origin === "User-entered"
+      ? bill.value
+      : 0;
   const choices = pensionChoices(input.filingUnit, input.jurisdictionInputs, program);
-  if (choices.length === 1) return context;
+  if (!gross && choices.length === 1) return context;
+  const oklahomaOwner = input.data.jurisdiction === "US-OK" && input.quantities.tenure === "owner";
+  // Filed federal lines are fixed. Of these three states only Oklahoma offsets
+  // the bill, dollar for dollar up to the cap. Net payment is nondecreasing.
+  const payments = [{ annualOwnerTax: bill, value: gross }];
+  if (gross && bill.status === "available") payments.push({ annualOwnerTax: { ...bill, value: 0 }, value: 0 });
   let low = Infinity,
     high = -Infinity;
   let ordinary: BaseRuleContext | undefined;
   for (const southCentralPensions of choices) {
-    const variant = {
-      ...context,
-      input: { ...input, jurisdictionInputs: { ...input.jurisdictionInputs, southCentralPensions } },
-    };
-    ordinary ??= variant;
-    const tax =
-      typeof rule === "function"
-        ? filedTax(variant, rule(variant))
-        : direct
-          ? filedTax(variant, rule.calculate(variant))
-          : winningTax(variant, rule.candidates(variant));
-    low = Math.min(low, tax);
-    high = Math.max(high, tax);
-    if (high - low > materiality.annualTaxUsd)
-      throw new CoverageError("annualQualifyingPension", "Identify the pension type for each recipient (#696)");
+    for (const { annualOwnerTax, value } of payments) {
+      for (const okMaximumRefund of oklahomaOwner ? [false, true] : [false]) {
+        const jurisdictionInputs = {
+          ...input.jurisdictionInputs,
+          annualOwnerTax,
+          southCentralPensions,
+          okMaximumRefund,
+        };
+        const variant = { ...context, input: { ...input, jurisdictionInputs } };
+        ordinary ??= variant;
+        const tax =
+          typeof rule === "function"
+            ? filedTax(variant, rule(variant))
+            : direct
+              ? filedTax(variant, rule.calculate(variant))
+              : winningTax(variant, rule.candidates(variant));
+        low = Math.min(low, tax + value);
+        high = Math.max(high, tax + value);
+        if (high - low > materiality.annualTaxUsd) {
+          if (gross)
+            throw new CoverageError("annualPropertyBill", "Enter the final bill after homestead relief (#794)");
+          throw new CoverageError("annualQualifyingPension", "Identify the pension type for each recipient (#696)");
+        }
+      }
+    }
   }
   return ordinary ?? context;
 }

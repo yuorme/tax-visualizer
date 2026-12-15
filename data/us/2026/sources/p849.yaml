@@ -40,6 +40,13 @@ p849-ky-relief:
   vintage: "2026"
   retrievedOn: "2026-12-15"
   publicationStatus: final
+p849-la-adaptations:
+  label: "Louisiana RS 47:59.1, adaptive home improvements"
+  publisher: Louisiana State Legislature
+  url: https://legis.la.gov/Legis/Law.aspx?d=102352
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
 p849-la-age:
   label: "Louisiana RS 47:44.1"
   publisher: Louisiana State Legislature

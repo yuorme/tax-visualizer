@@ -286,6 +286,11 @@ export function priceSeniorElection(
       function evaluate(facts: JurisdictionInputs): Covered<ScoredElection> {
         const result = price(facts);
         if (result.status === "incomplete") return result;
+        if (data.jurisdiction === "US-OK" && scenario.tenure === "owner") {
+          const maximum = price({ ...facts, okMaximumRefund: true });
+          if (maximum.status === "incomplete") return maximum;
+          low = Math.min(low, maximum.value.score + value);
+        }
         common ??= result;
         const total = result.value.score + value;
         low = Math.min(low, total);

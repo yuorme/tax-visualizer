@@ -1112,7 +1112,29 @@ export function fieldsFor(
     });
   } else if (topic === "Retirement") {
     const unit = s.filingUnit;
-    if ((s.home === "US-OK" || view.destination === "US-OK") && adults.some(outsideWorkingAgeCoverage)) {
+    if (s.home === "US-LA" || view.destination === "US-LA") {
+      for (const [i, a] of adults.entries()) {
+        numeric(
+          `laHomeAdaptations-${i + 1}`,
+          `Earner ${i + 1} Louisiana home adaptations (USD)`,
+          "money",
+          a.laHomeAdaptations,
+          undefined,
+          v => setOptional(a, "laHomeAdaptations", v),
+          "Schedule E 49E. Enter only primary residence adaptations necessary for this claimant’s permanent disability, with physician certification and a notarized statement. Count each expense once. Blank assumes none.",
+        );
+      }
+      numeric(
+        "laOtherFamilyIncome",
+        "Louisiana other gross family income (USD)",
+        "money",
+        unit.laOtherFamilyIncome,
+        undefined,
+        v => setOptional(unit, "laOtherFamilyIncome", v),
+        "For adapted homes, add family income beyond taxable wages, taxable pensions and gross benefits, including receipts of other family members. Blank assumes zero.",
+      );
+    }
+    if (s.home === "US-OK" || view.destination === "US-OK") {
       const example = assumedSeniorResidence(s, "US-OK");
       choice(
         "okSalesClaim",
@@ -1128,6 +1150,20 @@ export function fieldsFor(
         "Confirm a timely 538-S claim for full-year residents. Exclude claims paid by DHS and households with TANF or another disqualification. Blindness alone does not establish a qualifying disability.",
         true,
       );
+      for (const [i, dependent] of unit.dependents.entries())
+        choice(
+          `okSalesResident-${i + 1}`,
+          `Dependent ${i + 1} Oklahoma full-year residence`,
+          dependent.okSalesResident?.toString(),
+          "Use months in home",
+          [
+            ["true", "Yes"],
+            ["false", "No"],
+          ],
+          v => setOptional(dependent, "okSalesResident", v === "" ? undefined : v === "true"),
+          "For 538-S only, confirm Oklahoma domicile all year or since birth. Blank assumes full residence only for a full year in the home or a newborn living there. A federal claim and eligible SSN are also required.",
+          true,
+        );
       if (s.tenure === "owner")
         choice(
           "okPropertyClaim",
@@ -1163,7 +1199,7 @@ export function fieldsFor(
             setOptional(unit.okEitcReceived, key, v);
             if (!Object.keys(unit.okEitcReceived).length) delete unit.okEitcReceived;
           },
-          "Enter the actual amount received this year, including zero. If blank, use the current award.",
+          "Enter the actual amount received this year, including zero. Personal senior or blind claims need both receipts when relief depends on them. Launch examples assume zero.",
         );
     }
     if ((s.home === "US-OR" || view.destination === "US-OR") && adults.some(a => a.annualQualifyingPension))
@@ -1383,7 +1419,7 @@ export function fieldsFor(
           [
             "US-OK",
             "okExemptPension",
-            "Schedule 511-A military, railroad and CSRS in lieu of Social Security. Leave FERS and Oklahoma government benefits in the ordinary portion.",
+            "Schedule 511-A military, railroad and CSRS in lieu of Social Security. Include the qualifying FERS Annuity Supplement and any qualifying CSRS component on A3. Leave the regular FERS annuity and Oklahoma government benefits in the ordinary portion.",
           ],
         ] as const) {
           if (s.home !== state && view.destination !== state && adult[key] === undefined) continue;

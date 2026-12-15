@@ -85,7 +85,7 @@ export function annualMarginalTax(p: Program, input: ScheduleInput): number {
     const threshold =
       number(fields(params["independent-under65-wages-only-filing-threshold"])[status]) +
       seniors * number(fields(params["age-increment"])[status]);
-    if (returnLine(input.base.returnLines, "federalAdjustedGrossIncome") < threshold) return 0;
+    if (returnLine(input.base.returnLines, "federalGrossIncome") < threshold) return 0;
   } else if (params["federal-return-required-for-tax"] === true) {
     // P3 has no mandatory-filing flag. Use the collector's independent under-65 wage-only threshold.
     if (input.filingUnit.adults.some(outsideWorkingAgeCoverage))

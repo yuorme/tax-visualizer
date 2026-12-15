@@ -214,6 +214,12 @@ for (const expected of oklahoma.childlessAge) {
       set.programs = set.programs.filter(p => p.program !== "ok-senior-parcel-v1");
       const gaps = incomplete(scenario, { ...year, jurisdictions: archived });
       assert.ok(gaps.some(gap => gap.reason.includes("#696")));
+      // The worksheet assumes an ordinary claim and actual receipts equal to these two awards.
+      Object.assign(scenario.filingUnit, {
+        okSalesClaim: "ordinary",
+        okOtherReceipts: 0,
+        okEitcReceived: { federal: 614, oklahoma: 27 },
+      });
       const { base, tax } = filedSeniorState(scenario, 8000, 614);
       assert.equal(base.adjustedGrossIncome, 8000);
       assert.equal(tax.returnLines["credit:ok-eitc:applied"], expected.stateEitc);
