@@ -36,6 +36,10 @@ const workerSchema = z.strictObject({
   annualQualifyingPension: nonnegativeSchema.optional(),
   // D-40 line 12, before the age test. Zero confirms the entire pension is ordinary taxable income.
   dcGovernmentSurvivorBenefits: nonnegativeSchema.optional(),
+  // Fully excluded part before applying the per-person cap to remaining qualified retirement.
+  kyExemptPension: nonnegativeSchema.optional(),
+  laExemptPension: nonnegativeSchema.optional(),
+  okExemptPension: nonnegativeSchema.optional(),
   // Each choice classifies the recipient's entire taxable pension for that particular return.
   alPension: z.enum(["ordinary", "defined-benefit", "military", "railroad"]).optional(),
   arPension: z.enum(["ordinary", "military", "railroad", "taxable"]).optional(),
@@ -169,6 +173,10 @@ export const filingUnitSchema = z
     // Supplying this column elects the 511-EIC comparison and attests the prior return is available if required.
     // Both amounts are filing-unit totals from that year (lines 15 and 17), including any losses.
     okPriorYearEic: z.strictObject({ earnedIncome: z.number().optional(), agi: z.number().optional() }).optional(),
+    // Forms 538-S and 538-H. Other receipts include untaxed pension basis and other residents.
+    okOtherReceipts: nonnegativeSchema.optional(),
+    okSalesClaim: z.enum(["ordinary", "disability", "excluded"]).optional(),
+    okPropertyClaim: z.enum(["eligible", "excluded"]).optional(),
     // Form 538-S line 9. Each omitted receipt defaults independently to the corresponding current-year award.
     okEitcReceived: z
       .strictObject({ federal: nonnegativeSchema.optional(), oklahoma: nonnegativeSchema.optional() })
@@ -457,6 +465,12 @@ export const filingUnitSchema = z
           path: ["adults", i, "idRailroadDisabilityWages"],
           message: "Railroad disability wages must be part of this earner's taxable railroad pension",
         });
+      for (const key of ["kyExemptPension", "laExemptPension", "okExemptPension"] as const)
+        if ((adult[key] ?? 0) > (adult.annualQualifyingPension ?? 0))
+          ctx.addIssue({
+            code: "custom",
+            message: "State exempt payments must be part of the recipient's taxable pension",
+          });
       if ((adult.ohRetirementIncome ?? 0) > (adult.annualQualifyingPension ?? 0))
         ctx.addIssue({
           code: "custom",

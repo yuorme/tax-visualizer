@@ -44,6 +44,29 @@
     }
   },
   "jurisdictions": {
+    "US-KY": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 249100, "mills": 8 }],
+      "sources": ["p849-ky-relief"],
+      "owner": "Assume an approved age exemption of $49,100 on a $249,100 home at 8 mills.",
+      "renter": "Private rental with no direct levy. Assume ordinary private retirement income."
+    },
+    "US-LA": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 22500, "mills": 100 }],
+      "sources": ["p849-la-freeze", "p849-la-home"],
+      "owner": "Assume an approved senior freeze at $22,500 assessed, prior qualifying AGI $45,000, no improvements and 100 parish mills after the $7,500 homestead exemption. No municipal levy.",
+      "renter": "Private rental with no direct levy. Assume ordinary private retirement income."
+    },
+    "US-OK": {
+      "ordinaryPrivatePension": true,
+      "priorRefundIncome": 30000,
+      "levies": [{ "taxableValue": 17000, "mills": 100 }],
+      "sources": ["p849-ok-home", "p849-ok-rules", "p849-ok-refund"],
+      "owner": "Assume an approved Oklahoma County freeze, $17,000 after ordinary homestead, $30,000 prior income and 100 mills. Take the additional $1,000. The owner maintains the home.",
+      "renter": "Private rental with no direct property tax. Assume ordinary private retirement income.",
+      "sales": "Assume timely 538-S and 538-H claims, no disability, extra receipts, additional occupants or disqualification."
+    },
     "US-AL": {
       "ordinaryPrivatePension": true,
       "levies": [{ "taxableValue": 30000, "mills": 20 }, { "taxableValue": 30000, "mills": 20 }],

@@ -7,7 +7,8 @@ import { louisianaCare, louisianaWorkforce } from "./louisiana-care.ts";
 import { mississippiCare } from "./mississippi-care.ts";
 import { worksheetEic } from "./oklahoma.ts";
 import { oklahomaChildOrCare } from "./oklahoma-care.ts";
-import { childCredit, continuousEic, familySize, oklahomaEitc, salesRelief } from "./rules.ts";
+import { okProperty, okSales } from "./relief.ts";
+import { childCredit, continuousEic, familySize, kentuckyPersonal, oklahomaEitc, salesRelief } from "./rules.ts";
 
 export const credits: CreditRegistry = {
   "ok-child-or-care-v1": oklahomaChildOrCare,
@@ -18,6 +19,10 @@ export const credits: CreditRegistry = {
   "la-workforce-child-care-v1": louisianaWorkforce,
   "ar-personal-tax-credit": personal,
   "ar-additional-low-income-credit": additionalLowIncome,
+  "ky-personal-v1": kentuckyPersonal,
+  "ky-family-size-v2": familySize,
+  "ok-538-h-v1": okProperty,
+  "ok-sales-tax-relief-v2": okSales,
   "ky-family-size-tax-credit": familySize,
   "us-federal-eitc-percentage": {
     order: 100,

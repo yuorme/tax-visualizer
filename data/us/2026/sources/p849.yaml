@@ -1,0 +1,84 @@
+p849-irs:
+  label: "IRS 2026 draft instructions Chart A"
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: draft
+p849-ky-home:
+  label: "Kentucky homestead exemption history"
+  publisher: Kentucky Department of Revenue
+  url: https://revenue.ky.gov/Property/Residential-Farm-Commercial-Property/Pages/HomesteadExemptionHistoricalData.aspx
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p849-ky-itc:
+  label: "Kentucky Schedule ITC"
+  publisher: Kentucky Department of Revenue
+  url: https://revenue.ky.gov/Forms/Schedule%20ITC%20%282025%29.pdf
+  vintage: "2025"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p849-ky-m:
+  label: "Kentucky Schedule M"
+  publisher: Kentucky Department of Revenue
+  url: https://revenue.ky.gov/Forms/Schedule%20M%20%282025%29.pdf
+  vintage: "2025"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p849-ky-p:
+  label: "Kentucky Schedule P"
+  publisher: Kentucky Department of Revenue
+  url: https://revenue.ky.gov/Forms/Schedule%20P%20%282025%29.pdf
+  vintage: "2025"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p849-ky-relief:
+  label: "Kentucky age or disability relief"
+  publisher: Kentucky Department of Revenue
+  url: https://revenue.ky.gov/Property/Residential-Farm-Commercial-Property/Pages/Homestead-Exemption.aspx
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p849-la-age:
+  label: "Louisiana RS 47:44.1"
+  publisher: Louisiana State Legislature
+  url: https://www.legis.la.gov/legis/Law.aspx?d=102133
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p849-la-freeze:
+  label: "Louisiana Constitution Article VII section 18"
+  publisher: Louisiana State Legislature
+  url: https://www.legis.la.gov/Legis/Law.aspx?d=206545
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p849-la-home:
+  label: "Louisiana Constitution Article VII section 20"
+  publisher: Louisiana State Legislature
+  url: https://legis.la.gov/legis/Law.aspx?d=206550
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p849-ok-home:
+  label: "Oklahoma County Form 994"
+  publisher: Oklahoma County Assessor
+  url: https://oklahomacounty.org/Portals/0/Images/Assessor%20Office/2026_Additional_Homestead_Senior_Freeze_994_Front_and_Back.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p849-ok-refund:
+  label: "Oklahoma Form 538-H"
+  publisher: Oklahoma Tax Commission
+  url: https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/538-H.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p849-ok-rules:
+  label: "Oklahoma 2026 ad valorem rules"
+  publisher: Oklahoma Tax Commission
+  url: https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/rules-and-policies/agency-rules/2026/Chapter_10_Ad_Valorem_2026.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final

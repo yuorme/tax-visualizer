@@ -12,6 +12,7 @@ import { rules as northeast } from "./regions/ne/index.ts";
 import { rules as southAtlantic } from "./regions/sa/index.ts";
 import { filedPensionContext } from "./regions/sc/filed.ts";
 import { rules as southCentral } from "./regions/sc/index.ts";
+import { southCentralRetirement as retirementPrograms } from "./regions/sc/retirement.ts";
 import { rules as west } from "./regions/w/index.ts";
 import { westPensionType } from "./regions/w/retirement.ts";
 import { CoverageError, covered, makeBase, requireElection } from "./shared.ts";
@@ -43,7 +44,7 @@ const westRetirementBases = new Set([
   "ut-resident-agi-base-v2",
 ]);
 
-const southCentralRetirement = ["al-resident-base-v2", "ar-resident-base-v2", "ms-resident-base-v2"];
+const southCentralRetirement = [...retirementPrograms.keys()];
 const verifiedBenefitBases = new Set([
   ...southCentralRetirement,
   ...westRetirementBases,

@@ -1,3 +1,4 @@
+import { outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
 import type {
   AppliedCredit,
   JurisdictionInputs,
@@ -206,6 +207,11 @@ export function createStateCreditCalculator(
             throw new CoverageError(program.id, "Credit appears more than once across income and housing programs");
           ids.add(program.id);
           if (unmodelled(program)) continue;
+          if (
+            program.params["senior-or-blind-only"] === true &&
+            !input.filingUnit.adults.some(outsideWorkingAgeCoverage)
+          )
+            continue;
           const care = input.filingUnit.dependentCare;
           if (
             program.params["requires-care-claim"] === true &&

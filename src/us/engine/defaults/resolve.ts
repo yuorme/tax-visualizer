@@ -473,6 +473,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
               "Shared home value × destination effective owner rate; relief is handled once by the housing-credit stage.",
             ),
     ordinaryPrivatePension: residence?.ordinaryPrivatePension,
+    ...(residence && data.jurisdiction === "US-OK" && { okLaunchClaims: true }),
     ...(scenario.seniorResidence &&
       ["US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction) && { westLaunchClaims: true as const }),
     ...(data.jurisdiction === "US-IA" && {

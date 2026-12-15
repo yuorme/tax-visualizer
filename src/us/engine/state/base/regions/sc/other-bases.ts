@@ -44,7 +44,7 @@ export const louisiana: StateBaseFormula = context => {
     makeBase(
       input,
       {
-        ...wageIncome(input),
+        ...(program.program === "la-resident-base-v2" ? residentIncome(context).income : wageIncome(input)),
         deduction: standard(context) + medical,
         exemptions: dependentExemptions(
           input,
@@ -61,6 +61,12 @@ export const oklahoma: StateBaseFormula = context => {
   const { input, program } = context;
   const election = input.elections.federal === "standard" ? "standard" : "itemized";
   requireElection(input.elections.state, [election]);
+  const resident = program.program === "ok-resident-base-v2" ? residentIncome(context) : undefined;
+  const eligible =
+    resident &&
+    Math.round(federalLines(input).adjustedGrossIncome) <=
+      byStatus(program.params, "special-federal-agi-limit", input.filingUnit.filingStatus);
+  const extra = resident?.people.reduce((sum, p) => sum + p.boxes - Number(p.senior && !eligible), 0) ?? 0;
   let deduction = standard(context);
   let lines = {};
   if (election === "itemized") {
@@ -89,13 +95,15 @@ export const oklahoma: StateBaseFormula = context => {
     makeBase(
       input,
       {
-        ...wageIncome(input),
+        ...(resident?.income ?? wageIncome(input)),
         deduction,
-        exemptions: dependentExemptions(
-          input,
-          number(program.params, "dependent-exemption", "USD/year"),
-          number(program.params, "personal-exemption", "USD/year"),
-        ),
+        exemptions:
+          extra * number(program.params, "personal-exemption", "USD/year") +
+          dependentExemptions(
+            input,
+            number(program.params, "dependent-exemption", "USD/year"),
+            number(program.params, "personal-exemption", "USD/year"),
+          ),
       },
       lines,
     ),

@@ -5,7 +5,7 @@ import type { CoverageGap, Covered } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
 import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior-residences.ts";
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
-import { pensionChoices } from "../state/base/regions/sc/retirement.ts";
+import { pensionChoices, southCentralRetirement } from "../state/base/regions/sc/retirement.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
 import { priceMissouriElection } from "../state/mo/retirement.ts";
@@ -124,6 +124,14 @@ export function resolveSeniorProperty(
     const taxable = residence.alPriorIncome
       ? alabamaHomestead(program, residence.alPriorIncome, values[0], values[1])
       : values;
+    if (
+      data.jurisdiction === "US-KY" ||
+      data.jurisdiction === "US-LA" ||
+      (data.jurisdiction === "US-OK" &&
+        residence.priorRefundIncome !== undefined &&
+        residence.priorRefundIncome <= number(program.params, "additional-income-limit", "USD/year"))
+    )
+      taxable[0] = Math.max(0, taxable[0] - number(program.params, "homestead-exemption", "USD"));
     if (data.jurisdiction === "US-MS")
       taxable[0] = Math.max(0, taxable[0] - number(program.params, "additional-exemption", "USD"));
     const credit =
@@ -163,7 +171,10 @@ export function resolveSeniorProperty(
   )
     return inputs;
   // Schedule 2EC and the South Central itemized deductions need a full return comparison below.
-  if (bill.origin === "User-entered" && ["US-MT", "US-AL", "US-AR", "US-MS"].includes(data.jurisdiction))
+  if (
+    bill.origin === "User-entered" &&
+    ["US-MT", "US-AL", "US-AR", "US-MS", "US-KY", "US-LA", "US-OK"].includes(data.jurisdiction)
+  )
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
     if (data.jurisdiction === "US-TX") return inputs;
@@ -190,11 +201,9 @@ export function priceSeniorElection(
   inputs: JurisdictionInputs,
   price: (inputs: JurisdictionInputs) => Covered<ScoredElection>,
 ): Covered<ScoredElection> {
-  if (["US-AL", "US-AR", "US-MS"].includes(data.jurisdiction)) {
+  if (Array.from(southCentralRetirement.values()).includes(data.jurisdiction)) {
     const set = data.incomeTax.base;
-    const program =
-      set.status === "available" &&
-      set.programs.find(p => ["al-resident-base-v2", "ar-resident-base-v2", "ms-resident-base-v2"].includes(p.program));
+    const program = set.status === "available" && set.programs.find(p => southCentralRetirement.has(p.program));
     if (!program) return price(inputs);
     const bounds = covered(() => pensionChoices(scenario.filingUnit, inputs, program));
     if (bounds.status === "incomplete") return bounds;

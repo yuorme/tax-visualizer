@@ -266,7 +266,8 @@ export const kentucky = fixedCandidates(context => {
   const { input, program, options } = context;
   requireElection(input.elections.state, ["standard", "itemized"]);
   const p = program.params;
-  const income = wageIncome(input);
+  const resident = program.program === "ky-resident-base-v2" ? residentIncome(context) : undefined;
+  const income = resident?.income ?? wageIncome(input);
   const deduction =
     input.elections.state === "standard"
       ? number(p, "standard-deduction-per-return", "USD/year")
@@ -276,8 +277,18 @@ export const kentucky = fixedCandidates(context => {
     const base = makeBase(input, { ...income, deduction, exemptions: exemption(context) });
     return [{ ...base, filingStatus: base.filingStatus === "head-of-household" ? "single" : base.filingStatus }];
   }
-  const incomes = reconciledSpouseIncomes(input);
-  if (!bothHaveIncome(input))
+  const incomes = reconciledSpouseIncomes(input, income.adjustedGrossIncome);
+  // Reconciliation assigns the joint residual to column B. Return column A's pension to its recipient.
+  const second = Math.round(resident?.people[1].taxable ?? 0);
+  incomes[0] -= second;
+  incomes[1] += second;
+  if (
+    !(resident
+      ? resident.people.every(
+          person => person.taxable > 0 || input.workers.some(w => w.workerId === person.id && w.federalIncomeWages > 0),
+        )
+      : bothHaveIncome(input))
+  )
     throw new UnavailableSpouseSplit(
       "filing",
       "Kentucky combined separate filing requires both spouses to have income",
