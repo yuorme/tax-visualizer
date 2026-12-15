@@ -22,6 +22,8 @@ export const rules: StateBaseRegistry = {
   "agi-less-personal-dependent-and-housing-deductions": indianaResident,
   "agi-less-deductions-and-status-exemptions": kansas,
   "agi-minus-personal-and-dependent-exemptions": personalExemptions,
+  "mn-resident-income-v2": minnesota,
+  "wi-resident-income-v3": wisconsinResident,
   "mn-agi-deductions-and-exemptions": minnesota,
   "mo-combined-return-proportional-deductions": missouri,
   "federal-taxable-income-with-modifications": context => {

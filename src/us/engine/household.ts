@@ -137,8 +137,12 @@ function calculateBar(
   const { filingUnit } = scenario;
   const { jurisdiction } = data;
   const senior = filingUnit.adults.some(outsideWorkingAgeCoverage);
+  const grossWisconsin =
+    jurisdiction === "US-WI" &&
+    scenario.home === jurisdiction &&
+    scenario.homeOverrides?.propertyReliefAlreadyIncluded === false;
   const seniorProgram =
-    senior || ["US-CA", "US-CO", "US-HI", "US-MO"].includes(jurisdiction)
+    senior || grossWisconsin || ["US-CA", "US-CO", "US-HI", "US-MO"].includes(jurisdiction)
       ? seniorHouseholdProgram(data, filingUnit)
       : undefined;
   const freezeAge =
@@ -149,6 +153,7 @@ function calculateBar(
   const mayHaveOwnerRelief =
     freezeAge === undefined
       ? senior ||
+        grossWisconsin ||
         (jurisdiction === "US-HI" &&
           seniorProgram &&
           filingUnit.adults.some(
@@ -248,7 +253,7 @@ function calculateBar(
     incomeTax =
       incomeGaps.length && !ptcOnly
         ? { status: "incomplete", gaps: incomeGaps }
-        : priceSeniorElection(scenario, data, inputs, jurisdictionInputs =>
+        : priceSeniorElection(scenario, data, inputs, federalData, jurisdictionInputs =>
             selectElection({
               scenario,
               workers: workers.value,
@@ -362,7 +367,12 @@ function calculateBar(
   }
   return {
     jurisdiction,
-    inputs,
+    // Keep the entered gross assessment visible to the editor. The property
+    // ledger and both election passes still require the missing net amount.
+    inputs:
+      grossWisconsin && inputs.annualOwnerTax.status === "missing"
+        ? { ...inputs, annualOwnerTax: raw.annualOwnerTax }
+        : inputs,
     incomeTax,
     selectedElections:
       incomeTax.status === "complete" ? { status: "complete" as const, value: incomeTax.value.elections } : incomeTax,

@@ -99,6 +99,19 @@ export interface JurisdictionInputs {
   /** The bill comes from an explicit, already relieved senior launch parcel. */
   seniorLaunchParcel?: true;
   ordinaryPrivatePension?: boolean;
+  wiRestrictedRetirement?: boolean;
+  wiMaximumTransport?: boolean;
+  wiSeparateHeat?: boolean;
+  wiNoHomestead?: boolean;
+  wiDisabledClaim?: boolean;
+  wiPropertyTaxPaid?: number;
+  /** Household and filed-line comparisons set these only while pricing missing facts. */
+  wiLaunchClaims?: true;
+  midwestClaimBound?: true;
+  mnDisabledClaim?: boolean;
+  mnMaximumBox5?: boolean;
+  mnMarriageBound?: "minimum" | "maximum";
+  midwestPensions?: Record<string, "ordinary" | "railroad" | "military" | "public">;
   westLaunchClaims?: true;
   /** An enclosing return compares uncertain facts after all credits and deductions. */
   westPricing?: true;

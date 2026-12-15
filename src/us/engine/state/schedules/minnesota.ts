@@ -10,10 +10,12 @@ export function minnesotaMinimumTax(
 ) {
   const { base, quantities } = input;
   const agi = round(federalAgi);
-  // The wage base has no M1MT additions. Its only M1M subtraction is line 13 for nonitemizers.
-  if (base.additions !== 0 || (base.election === "itemized" && base.subtractions !== 0))
+  // Line 18 carries M1M 13–14, 19, 27 and 31 but excludes the M1R subtraction.
+  const retirement = base.returnLines.mnRetirement ?? 0;
+  const elderly = base.returnLines.mnElderly ?? 0;
+  if (base.additions !== 0 || (base.election === "itemized" && base.subtractions !== retirement + elderly))
     throw new ScheduleGap("Unidentified Minnesota AMT adjustments");
-  let deductions = round(base.subtractions);
+  let deductions = round(base.subtractions - elderly);
   if (base.election === "itemized") {
     const premiums = input.workers.reduce(
       (sum, w) =>
@@ -26,6 +28,7 @@ export function minnesotaMinimumTax(
       round(agi * rate(params["charity-ceiling-rate"])),
     );
     deductions =
+      retirement +
       Math.max(0, medical - round(agi * rate(params["medical-floor-rate"]))) +
       Math.max(0, gifts - round(agi * rate(params["charity-floor-rate"])));
   } else if (base.election !== "standard") {

@@ -12,6 +12,7 @@ import {
   mortgage,
   propertyTax,
 } from "./common.ts";
+import { minnesotaRetirement } from "./retirement.ts";
 
 export const kansas: StateBaseFormula = context => {
   const { input, program } = context;
@@ -40,6 +41,7 @@ export const minnesota: StateBaseFormula = context => {
   requireElection(input.elections.state, ["standard", "itemized"]);
   const p = program.params;
   const agi = income(context).adjustedGrossIncome;
+  const retirement = program.program === "mn-resident-income-v2" ? minnesotaRetirement(context, agi) : undefined;
   const limit = group(p["deduction-limit"], "deduction-limit");
   const first = number(limit, "first-threshold", "USD/year");
   const second = number(limit, "second-threshold", "USD/year");
@@ -52,7 +54,7 @@ export const minnesota: StateBaseFormula = context => {
   }
   let deduction: number;
   if (input.elections.state === "standard") {
-    deduction = limited(byStatus(p, "standard-deduction", input.filingUnit.filingStatus));
+    deduction = limited(byStatus(p, "standard-deduction", input.filingUnit.filingStatus) + (retirement?.extra ?? 0));
   } else {
     const item = group(p.itemized, "itemized");
     const priorRefund = input.jurisdictionInputs.mnPriorYearPropertyTaxRefund?.amountReceived ?? 0;
@@ -84,7 +86,10 @@ export const minnesota: StateBaseFormula = context => {
           ) * number(charity, "rate", "fraction"),
         )
       : 0;
-  return [base(context, deduction, exemptions, subtraction)];
+  if (!retirement) return [base(context, deduction, exemptions, subtraction)];
+  const result = base(context, deduction, exemptions, subtraction + retirement.amt + retirement.elderly);
+  result.returnLines = { ...result.returnLines, mnElderly: retirement.elderly, mnRetirement: retirement.amt };
+  return [result];
 };
 
 export const nebraska: StateBaseFormula = context => {

@@ -12,7 +12,7 @@ try {
       page.on("pageerror", e => errors.push(e.message));
       const fits = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       const draft = () => JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft")).filingUnit;
-      for (const home of ["US-AZ", "US-ID", "US-NM"]) {
+      for (const home of ["US-AZ", "US-ID", "US-NM", "US-MN", "US-WI"]) {
         const pension = `${home.slice(3).toLowerCase()}Pension`;
         const scenario = {
           home,
@@ -29,6 +29,8 @@ try {
               {
                 id: "adult-1",
                 age: home === "US-AZ" ? 60 : 70,
+                ...((home === "US-MN" || home === "US-WI") && { legallyBlind: true }),
+                ...(home === "US-WI" && { wiBlindTransport: 0 }),
                 ...(home === "US-ID" && { idFoodMonths: 12 }),
                 eligibleSsn: true,
                 grossAnnualWages: 60000,
@@ -60,6 +62,51 @@ try {
           await field.blur();
           await page.waitForFunction(name => location.hash.includes(name), key);
         };
+        if (home === "US-MN" || home === "US-WI") {
+          const amount = home === "US-WI" ? "wiBlindTransport" : "mnDisabilityIncome";
+          const value = page.locator(`#us-topic-${amount}-1`);
+          await value.fill("300");
+          await value.blur();
+          await page.waitForFunction(
+            key =>
+              JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")).filingUnit.adults[0][key] === 300,
+            amount,
+          );
+          await page.selectOption("#us-topic", "Home");
+          await page.selectOption("#us-level", "Advanced");
+          const claim = home === "US-WI" ? "wiRentIncludesHeat" : "mnRenterDisabled";
+          await page.selectOption(`#us-topic-${claim}`, "false");
+          await page.waitForFunction(key => location.hash.includes(key), claim);
+          if (home === "US-WI") {
+            await enter("wiAdditionalHomesteadIncome", 0);
+            await page.selectOption("#us-topic-wiHomesteadDisabled", "true");
+            await page.waitForFunction(() => location.hash.includes("wiHomesteadDisabled"));
+          }
+          await fits();
+          await page.reload();
+          await page.locator("#us-estimate .us-total").waitFor();
+          assert.equal(draft()[claim], false);
+          assert.equal(draft().adults[0][pension], "military");
+          assert.equal(draft().adults[0][amount], 300);
+          if (home === "US-WI") {
+            assert.equal(draft().wiAdditionalHomesteadIncome, 0);
+            assert.equal(draft().wiHomesteadDisabled, true);
+            await page.selectOption("#us-topic-tenure", "owner");
+            await enter("annualPropertyBill", 1000);
+            await enter("wiPropertyTaxPaid", 0);
+            await page.reload();
+            await page.locator("#us-topic-wiPropertyTaxPaid").waitFor();
+            const overrides = () =>
+              JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft")).homeOverrides;
+            assert.equal(overrides().annualPropertyBill, 1000);
+            assert.equal(overrides().wiPropertyTaxPaid, 0);
+            await fits();
+            await page.selectOption("#us-topic-tenure", "renter");
+            await page.waitForFunction(() => !location.hash.includes("wiPropertyTaxPaid"));
+          }
+          await fits();
+          continue;
+        }
         if (home === "US-ID") {
           await page.selectOption("#us-topic-idPension-1", "railroad");
           await enter("idRailroadNet-1", 20000);
@@ -122,7 +169,7 @@ try {
       await page.close();
     }
   }
-  console.log("18 offline state, width and theme combinations passed");
+  console.log("30 offline state, width and theme combinations passed");
 } finally {
   await browser.close();
 }

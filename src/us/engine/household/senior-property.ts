@@ -2,7 +2,7 @@ import materiality from "../../../../data/us/materiality.json" with { type: "jso
 import type { FilingUnit, UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs } from "../../contracts/stages.ts";
 import type { CoverageGap, Covered } from "../../contracts/values.ts";
-import type { JurisdictionData } from "../../data/schema.ts";
+import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior-residences.ts";
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
 import { pensionChoices } from "../state/base/regions/sc/retirement.ts";
@@ -11,6 +11,7 @@ import { dcIncomeBounds } from "../state/dc/income.ts";
 import { priceMissouriElection } from "../state/mo/retirement.ts";
 import { priceWestReturn } from "../state/west/bounds.ts";
 import type { ScoredElection } from "./elections.ts";
+import { priceMidwest } from "./midwest-seniors.ts";
 
 // The home editor accepts the final bill including relief. A gross bill or statewide
 // effective rate cannot establish a parcel's exemption or historical ceiling.
@@ -91,10 +92,14 @@ export function resolveSeniorProperty(
     bill.value === 0
   )
     return inputs;
+  if (data.jurisdiction === "US-MN" && inputs.mnHomesteadRefundReceived && bill.origin === "User-entered")
+    return inputs;
   const residence = assumedOwnerResidence(scenario, data.jurisdiction);
   // An entered value or DP-8 parcel identifies a different property from the example.
   if (
     residence &&
+    !inputs.mnHomesteadRefundReceived &&
+    !inputs.mnPriorYearPropertyTaxRefund &&
     (data.jurisdiction !== "US-CO" ||
       scenario.filingUnit.adults.some(
         a => a.age - (a.januaryFirstBirthday ? 1 : 2) >= number(program.params, "homestead-age", "years"),
@@ -169,7 +174,7 @@ export function resolveSeniorProperty(
   if (bill.origin === "User-entered" && ["US-MT", "US-AL", "US-AR", "US-MS"].includes(data.jurisdiction))
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
-    if (data.jurisdiction === "US-TX") return inputs;
+    if (["US-TX", "US-MN", "US-WI"].includes(data.jurisdiction)) return inputs;
     if (["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction))
       return { ...inputs, propertyReliefAlreadyIncluded: true };
   }
@@ -179,7 +184,10 @@ export function resolveSeniorProperty(
       status: "missing",
       unit: "USD/year",
       path: "annualPropertyBill",
-      reason: `Enter the property bill after the ${program.params["owner-relief-description"]} (#696)`,
+      reason:
+        data.jurisdiction === "US-WI"
+          ? "Enter the net Wisconsin assessment after assessor credits (#794)"
+          : `Enter the property bill after the ${program.params["owner-relief-description"]} (#696)`,
     },
   };
 }
@@ -191,8 +199,11 @@ export function priceSeniorElection(
   scenario: UsScenario,
   data: JurisdictionData,
   inputs: JurisdictionInputs,
+  federal: FederalData,
   price: (inputs: JurisdictionInputs) => Covered<ScoredElection>,
 ): Covered<ScoredElection> {
+  if (data.jurisdiction === "US-WI" || data.jurisdiction === "US-MN")
+    return priceMidwest(scenario, data, inputs, federal, price);
   if (["US-AL", "US-AR", "US-MS"].includes(data.jurisdiction)) {
     const set = data.incomeTax.base;
     const program =

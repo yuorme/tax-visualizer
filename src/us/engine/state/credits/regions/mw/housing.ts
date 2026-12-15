@@ -1,3 +1,4 @@
+import { attainedAge } from "../../../../../contracts/household.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import { amount, byStatus, CoverageError, federalLines, number, positive, requiredCredit, rows } from "../../shared.ts";
@@ -129,8 +130,17 @@ export const housingCredits: CreditRegistry = {
   "mn-renter-income-copay-schedule": {
     order: 120,
     scope: "filing-unit",
-    calculate: ({ input }, { params }) => {
+    calculate: ({ input }, { params, program }) => {
       if (input.quantities.tenure !== "renter") return { amount: 0 };
+      const subtraction =
+        program === "mn-renter-income-copay-v2" &&
+        (input.filingUnit.mnRenterDisabled ||
+          input.jurisdictionInputs.mnDisabledClaim ||
+          input.filingUnit.adults.some(
+            a => a.legallyBlind || a.mnDisabilityIncome || attainedAge(a) >= number(params, "senior-age", "years"),
+          ))
+          ? number(params, "senior-subtraction", "USD/year")
+          : 0;
       const subtractions = params["dependent-subtractions"];
       if (!Array.isArray(subtractions) || !subtractions.length)
         throw new CoverageError("dependent-subtractions", "Missing subtraction amounts");
@@ -139,11 +149,11 @@ export const housingCredits: CreditRegistry = {
       const deduction =
         number({ value: subtractions[index] }, "value", "USD/year") +
         Math.max(0, count - index) * number(params, "additional-dependent-subtraction", "USD/year");
-      const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome) - deduction);
+      const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome) - deduction - subtraction);
       if (income >= number(params, "exclusive-income-limit", "USD/year")) return { amount: 0 };
       const qualifyingRent = rent(input);
       if (qualifyingRent <= 0) return { amount: 0 };
-      const tax = Math.round(qualifyingRent * number(params, "rent-tax-fraction", "fraction"));
+      const tax = roundProduct(qualifyingRent, number(params, "rent-tax-fraction", "fraction"));
       const row = rows(params.rows, "rows").find(
         r => income >= number(r, "from", "USD/year") && income <= number(r, "through", "USD/year"),
       );
