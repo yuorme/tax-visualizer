@@ -39,8 +39,8 @@ export function trackCreditMap(
   });
 }
 
-export function combineEvidence(items: readonly Evidence[]): Evidence {
-  const estimated = items.some(item => item.estimated);
+export function combineEvidence(items: readonly Evidence[], assumption?: string): Evidence {
+  const estimated = !!assumption || items.some(item => item.estimated);
   return {
     sources: [...new Set(items.flatMap(item => item.sources))],
     vintage: [...new Set(items.map(item => item.vintage))].join("; "),
@@ -49,6 +49,7 @@ export function combineEvidence(items: readonly Evidence[]): Evidence {
     ...(estimated
       ? {
           derivation:
+            assumption ??
             "Credit uses the cited program and the parameters, prior credits and resolved inputs actually read in this calculation; source data retains their individual derivations.",
         }
       : {}),

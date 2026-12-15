@@ -562,6 +562,19 @@ housingCredits:
         child-age-below: {status: available, value: 18, unit: years, evidence: *k40h}
         full-year: {status: available, value: 12, unit: months, evidence: *k40h}
         social-security-share: {status: available, value: 0.5, unit: fraction, evidence: *k40h}
+        # K.S.A. 79-4521(b). With no refund on any prior-year claim the advance cannot exceed zero.
+        advance-without-prior-refund:
+          status: available
+          value: 0
+          unit: USD/year
+          evidence:
+            sources: [p823-ks-79-4521, p823-ks-79-4502, p823-ks-79-4508a, p4-mw-r1-ks-refunds]
+            vintage: "2025"
+            basis: derived
+            estimated: true
+            derivation: >-
+              The estimate uses a $0 Kansas advance because you reported no 2025 refund was awarded
+              on K-40H, K-40PT or K-40SVR, including awards applied to an earlier advance.
         refund-table:
           - fields:
               agi-through: {status: available, value: 6000, unit: USD/year, evidence: *k40h}

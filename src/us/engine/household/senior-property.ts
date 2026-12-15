@@ -7,7 +7,7 @@ import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
-import { moPensionBounds } from "../state/mo/retirement.ts";
+import { priceMissouriElection } from "../state/mo/retirement.ts";
 import type { ScoredElection } from "./elections.ts";
 
 // The home editor accepts the final bill including relief. A gross bill or statewide
@@ -234,30 +234,7 @@ export function priceSeniorElection(
     }
     return common;
   }
-  if (data.jurisdiction === "US-MO") {
-    const bounds = moPensionBounds(scenario.filingUnit, inputs);
-    if (!bounds) return price(inputs);
-    const ordinary = price(bounds.ordinary);
-    if (ordinary.status === "incomplete") return ordinary;
-    // Military retirement minimizes chart tax. The largest PTC minimizes the same signed total.
-    const exempt = price({ ...bounds.exempt, moPtcAwardBound: "high" });
-    if (exempt.status === "incomplete") return exempt;
-    const missingBenefit = scenario.filingUnit.adults.some(a =>
-      [a.socialSecurityBenefits, a.railroadEquivalentBenefits].some(b => b && b.nontaxable === undefined),
-    );
-    const upper = missingBenefit ? price({ ...bounds.ordinary, moPtcAwardBound: "low" }) : ordinary;
-    if (upper.status === "incomplete") return upper;
-    // Itemized-income-tax elections can cross a federal tax-table step as the SALT payment changes.
-    const samePayment =
-      upper.value.estimatedStateLocalIncomeTaxPaid.value === exempt.value.estimatedStateLocalIncomeTaxPaid.value;
-    const itemizesIncome = [upper, exempt].some(r => r.value.elections.federal === "itemized-income-tax");
-    if ((!samePayment && itemizesIncome) || Math.abs(upper.value.score - exempt.value.score) > materiality.annualTaxUsd)
-      return {
-        status: "incomplete",
-        gaps: [{ path: "moPensions", reason: "Identify the pension classification for MO-A (#794)" }],
-      };
-    return ordinary;
-  }
+  if (data.jurisdiction === "US-MO") return priceMissouriElection(scenario, inputs, price);
   if (!["US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction)) return price(inputs);
   const { adults, filingStatus } = scenario.filingUnit;
   const program =

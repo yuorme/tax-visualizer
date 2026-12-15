@@ -666,6 +666,7 @@ function bestElection(inputs: ElectionInputs, stateRoutes?: ScoredElection[]) {
       if (result.status === "incomplete") {
         for (const gap of result.gaps) if (gap.path !== "elections.state") gaps.set(JSON.stringify(gap), gap);
       } else {
+        inputs.jurisdictionInputs.moAudit?.routes?.push(result.value);
         if (federal === "standard") stateRoutes?.push(result.value);
         const current = byFederal[federal];
         if (!current || result.value.score < current.score) byFederal[federal] = result.value;

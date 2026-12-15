@@ -1,0 +1,51 @@
+Title: K.S.A. 79-4508a, Alternative homestead refund (K-40SVR)
+URL: https://kslegislature.gov/b2025_26/laws/079_000_0000_chapter/079_045_0000_article/079_045_0008a_section/079_045_0008a_k/
+Fetched: 2026-12-14
+SHA-256 of the original: 4476b825d467ef59033761227bbf806e47a24e8e6637e69d3029cfeeee134ef7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# 2026 Kansas Statutes
+
+### Measures Affecting This Section
+
+Enacted only
+
+- HB 2231 — Providing an additional personal exemption for head of household tax filers and increasing the personal exemption for certain disabled veterans for purposes of income tax, modifying the definition of household income and increasing the household income and the appraised value thresholds for eligibility of seniors and disabled veterans related to increased property tax homestead refund claims. (amending · As Amended)
+- HB 2632 — Increasing the household income and appraised value thresholds for eligibility of seniors and disabled veterans. (amending · As Introduced)
+- SB 215 — Excluding social security payments from household income and increasing the household income and appraised value thresholds for eligibility of seniors and disabled veterans related to increased property tax homestead claims. (amending · As Introduced)
+- SB 402 — Modifying the definition of household income for the homestead property tax refund act, providing for one homestead property tax refund claim form and providing an eligibility exception for claimants who are required to live away from the homestead by reason of health or other hardship, increasing the homestead appraised value thresholds for certain homestead refund claim provisions, extending the period of time to file homestead claims and providing for an increase in the maximum refund allowed, providing that a person shall not lose eligibility for a homestead property tax refund claim or the SAFESR tax credit if the appraised valuation of the homestead subsequently exceeds the applicable threshold after qualifying in a previous tax year and modifying the household income threshold, providing a cost-of-living adjustment for purposes of the SAFESR tax credit and prohibiting tax sales of residential property for certain qualifying individuals for taxes owed on residential property. (amending · As Amended)
+
+Prev | Article 45.—HOMESTEAD PROPERTY TAX REFUNDS | Next
+
+79-4508a. Alternative amount of claim; determination; definition; ineligibility for refund in certain circumstances. (a) For tax year 2022 and all tax years thereafter, the amount of any claim pursuant to this section shall be computed by deducting the claimant's base year ad valorem tax amount for the homestead from the claimant's homestead ad valorem tax amount for the tax year for which the refund is sought.
+
+(b) As used in this section:
+
+(1) "Base year" means the year in which an individual becomes an eligible claimant and who is also eligible for a claim for refund pursuant to this section. For any individual who would otherwise be an eligible claimant prior to 2021, such base year shall be deemed to be 2021 for the purposes of this act.
+
+(2) "Claimant" means a person who has filed a claim under the provisions of this act and was, during the entire calendar year preceding the year in which such claim was filed for refund under this act, except as provided in K.S.A. 79-4503, and amendments thereto, both domiciled in this state and was: (A) A person who is 65 years of age or older; or (B) a disabled veteran. The surviving spouse of a person 65 years of age or older or a disabled veteran who was receiving benefits pursuant to this section at the time of the claimant's death shall be eligible to continue to receive benefits until such time the surviving spouse remarries.
+
+(3) For tax year 2025 and all tax years thereafter, "household income" means the total Kansas adjusted gross income of all persons of a household in a calendar year while members of such household.
+
+(c) A claimant shall only be eligible for a claim for refund under this section if:
+
+(1) The claimant's household income for the year in which the claim is filed is $50,000 or less; and
+
+(2) the appraised value of the claimant's homestead for the base year is $350,000 or less.
+
+The provisions of K.S.A. 79-4522, and amendments thereto, shall not apply to a claim pursuant to this section. In the case of all tax years commencing after December 31, 2022, the upper limit household income threshold amount prescribed in this subsection shall be increased by an amount equal to such threshold amount multiplied by the cost-of-living adjustment determined under section 1(f)(3) of the federal internal revenue code for the calendar year in which the taxable year commences.
+
+(d) A taxpayer shall not be eligible for a homestead property tax refund claim pursuant to this section if such taxpayer has received for such property for such tax year either: (1) A homestead property tax refund pursuant to K.S.A. 79-4508, and amendments thereto; or (2) the selective assistance for effective senior relief (SAFESR) credit pursuant to K.S.A. 79-32,263, and amendments thereto.
+
+(e) The amount of any claim shall be computed to the nearest $1.
+
+(f) The provisions of this section shall be a part of and supplemental to the homestead property tax refund act.
+
+History: L. 2022, ch. 63, § 17; L. 2025, ch. 123, § 11; July 1.
+
+Prev | Article 45.—HOMESTEAD PROPERTY TAX REFUNDS | Next
+
+#### Related Statutes
+
+© 2026 Revisor of Statutes, State of Kansas
