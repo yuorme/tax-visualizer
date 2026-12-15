@@ -1,0 +1,166 @@
+Title: September 2025 Chapter 5, Page 1
+URL: https://dor.sc.gov/sites/dor/files/Documents/Policy%20Manuals/SCTIED-2025-Chapter%205.pdf
+Fetched: 2026-12-14
+SHA-256 of the original: f3d3d7566ba7cf0f525f05bfeb19d62938c92b17e8ce32ad331e45bf9edc36a5
+Publication date modified: 2025-09-29
+PDF pages: 4-7 of 10
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 10 ---
+
+September 2025 Chapter 5, Page 4
+Property that qualifies for this treatment is valued in the same manner as motor vehicles are
+valued. S.C. Code Ann. § 12-37-224.
+Generally, the residential classification is not available unless the owner of the property applies
+to the county assessor before the first penalty date for taxes due (January 16). This date may be
+extended by the local taxing authority if the taxpayer can show reasonable cause for not filing
+timely. No further applications are necessary from the current owner while the property for
+which the initial application was made continues to meet the eligibility requirements. See S.C.
+Code Ann. § 12-43-220(c).
+A residence that is qualified as a legal residence for any part of a year is entitled to the 4%
+assessment ratio for the entire year. An owner who is moved to a nursing home or community
+residential care facility (as defined in S.C. Code Ann. § 44-7-130) may continue the 4%
+assessment ratio and any applicable exemptions if the owner (1) otherwise continues to qualify
+for the 4% assessment ratio, (2) has the intention of returning to the property, and (3) doesn’t
+rent the property in excess of 72 days.
+There are special provisions for a member of the armed forces of the United States who is on
+active duty with orders for a permanent duty station in South Carolina to qualify for legal
+residence in South Carolina, even though the service member may be a resident of and
+domiciled in another state. These provisions provided for the service member to qualify for
+legal residence and to retain that legal residence status even after transfer out of South
+Carolina, in certain circumstances. See S.C. Code Ann. § 12-43-220(C)(2)(v) and following for the
+specific provisions and requirements applicable to active duty service members.
+To receive the 4% assessment ratio, as part of the application, the owner-occupant must
+certify:
+1. the residence which is the subject of the application is the owner’s legal residence and
+where the owner is domiciled at the time of the application;
+2. neither the owner nor any member of the household claims to be a legal resident of a
+jurisdiction other than South Carolina for any purpose; and
+3. neither the owner nor any member of the household claims the 4% assessment ratio on
+another residence.
+For this purpose, a member of the household consists of the owner-occupant’s spouse, unless
+legally separated, and children under the age of 18 eligible to be claimed as a dependent on the
+owner-occupant’s federal income tax return. Special rules are provided for spouses who are
+legally separated. See S.C. Code Ann. § 12-43-220(c)(2)(iii).
+In the case of certain shared interests in real property other than between spouses, application
+of the 4% assessment ratio will be limited to the percentage of value equal to the percentage of
+
+--- PDF page 5 of 10 ---
+
+September 2025 Chapter 5, Page 5
+the occupant’s ownership interest. S.C. Code Ann. § 12-43-220(C)(8). These rules may not apply
+in the case of certain family limited partnerships, trusts and limited liability companies. Real
+property owned by a single member LLC may qualify for the 4% assessment ratio under the
+following circumstances. The single member LLC must not be taxed as a corporation. Further,
+the real property owned by such single member LLC must serve as the residence of its single
+member and otherwise satisfy the requirements for the 4% assessment ratio under S.C. Code
+Ann. § 12-43-220(c). See, CFRE, LLC v. Greenville County Assessor, 395 S.C. 67, 716 S.E.2d 877
+(2011).
+S.C. Code Ann. §§ 12-37-220(B)(47) and 12-37-250 provide for 2 exemptions that reduce the
+property tax levied on an individual’s primary residence. These exemptions are not available on
+a person’s second home or vacation home. These exemptions are:
+ An exemption providing, to the extent not exempt under the homestead exemption below,
+100% of the fair market value of owner-occupied residential property is exempt from all
+property taxes imposed for school operating purposes, but excluding millage imposed for
+the repayment of debt.
+ A homestead exemption applicable to the first $50,000 of the fair market value of the
+dwelling place of a resident of this state that is 65 or older, disabled, or blind. A taxpayer
+eligible for the homestead exemption also qualifies for a 4% assessment ratio on his or her
+dwelling place – i.e., permanent home and legal residence – regardless of whether that
+taxpayer qualifies for the 4% ratio under S.C. Code Ann. § 12-43-220(c). See Mead v.
+Beaufort County Assessor, 419 S.C. 125 (SC Ct. App. 2016).
+Each of these exemptions is discussed below in more detail.
+a. Exemption for School Operating Costs
+To the extent not exempt under the homestead exemption discussed below for those 65 and
+older, blind or disabled, 100% of the fair market value of owner-occupied residential property is
+exempt from all property taxes imposed for school operating purposes. The exemption does
+not apply to millage imposed for the repayment of general obligation debt or to county or
+municipal taxes. See S.C. Code Ann. § 12-37-220(B)(47).
+To come within the exemption for school operating costs under S.C. Code Ann. § 12-37-
+220(B)(47), a residence must be qualified as a legal residence for any part of the year under S.C.
+Code Ann. § 12-43-220(c). See S.C. Code Ann. § 12-43-220(c)(2)(i). A residence that has
+qualified as a legal residence for any part of a year, and is not otherwise disqualified, is entitled
+to the 4% assessment ratio and to this exemption for the entire year. Additionally, if only a
+portion of the residential property is eligible for the 4% assessment ratio, only that portion will
+be subject to the exemption for school operating costs. No application for the exemption for
+school operating costs is necessary, but the 4% assessment ratio for legal residence must be
+applied for.
+
+--- PDF page 6 of 10 ---
+
+September 2025 Chapter 5, Page 6
+b. Homestead Exemption for Age 65 and Older, Blind, or Disabled
+Article X, § 3, of the South Carolina Constitution and S.C. Code Ann. § 12-37-250 provide a
+homestead exemption from property taxes of $50,000 of the fair market value of the dwelling
+place of certain individuals. The term “dwelling place” means the permanent home and legal
+residence of the applicant. The exemption is from county, municipal, school, and special
+assessment real estate property taxes. The homestead exemption does not exempt the
+dwelling place from any fees charged by the taxing entity, such as a solid waste fee or a road
+user fee. It exempts the dwelling place when jointly owned by husband and wife, if either
+spouse meets the criteria for the exemption.
+To be eligible for the exemption a person must meet the following criteria:
+ Be (a) age 65, (b) totally and permanently disabled, or (c) legally blind and such must occur
+on or before December 31, preceding the tax year for which the exemption is claimed.
+ Be a legal resident of South Carolina for at least one year on or before December 31,
+preceding the tax year for which the exemption is claimed.
+ Hold fee simple title or a life estate in the legal residence on December 31 of the tax year. A
+partial fee or life estate will result in a partial exemption.
+The application for this exemption must be made to the auditor of the county and if applicable,
+to the governing body of the municipality in which the home is located on forms provided by
+the county and municipality. S.C. Code Ann. § 12-37-250. The taxpayer must provide proof of
+eligibility when applying for the homestead exemption. If applying because of age, the taxpayer
+should provide a birth certificate, South Carolina driver’s license, or other identification card to
+prove age. If applying because of disability or blindness, the taxpayer should provide a
+certification from the state or federal agency with authority to make that declaration for
+disability, and a licensed ophthalmologist in the case of application due to blindness.
+Failure to apply constitutes a waiver of the exemption for that year. A person who applies for
+the homestead exemption and could have qualified in the prior tax year, in addition to the
+current year, may be allowed the homestead exemption for the immediate preceding tax year.
+The personal representative of a deceased taxpayer’s estate may apply, within certain limits,
+for the homestead exemption under S.C. Code Ann. § 12-37-250 and the 4% assessment ratio
+for legal residences provided by S.C. Code Ann. § 12-43-220(c). See S.C. Code Ann. § 12-37-
+252(C).
+S.C. Code Ann. § 12-37-255 provides that when the homestead exemption is granted, it
+continues to be effective for successive years in which the ownership of the homestead or the
+other qualifications for the exemption remain unchanged. Notification of any change affecting
+eligibility must be given immediately to the county auditor. S.C. Code Ann. § 12-37-266 provides
+
+--- PDF page 7 of 10 ---
+
+September 2025 Chapter 5, Page 7
+that the homestead exemption includes situations where a trustee holds legal title to a dwelling
+that is the legal residence of a beneficiary otherwise meeting the qualifications. A copy of the
+trust agreement must be provided to certify this exemption. The trustee may apply for the
+exemption in person or by mail to the county auditor. No further application is necessary while
+the property continues to meet the eligibility requirements. The trustee must notify the county
+auditor of any change in classification within 6 months.
+c. Local Option Sales Tax Credit
+Pursuant to S.C. Code Ann. § 4-10-20, counties have the option of increasing the sales, use, and
+accommodations tax rate by 1% to provide additional revenue for local governments and a
+credit against a taxpayer’s real and personal property taxes owed (typically referred to as the
+“local option sales tax”). The increase must be approved by voter referendum. Persons who pay
+property tax in a local option county may be allowed a credit against property taxes based upon
+the amount of the local option sales tax collected in the county.
+See Sales and Use Tax General Provisions, Chapter 7, Section 2, and applicable SC Information
+Letter for a list of counties that impose the local option sales tax.
+3. MOTOR VEHICLES, AIRPLANES, AND BOATS
+Personal motor vehicles, including pick-up trucks and motorcycles, are assessed at 6%, although
+certain “heavy” pickups may be assessed at 10.5%. Generally, boats and airplanes are assessed
+at 10.5%. By ordinance, the governing body of a county may reduce the assessment ratio of
+general aviation aircraft subject to property tax in the county to not less than 4% of the fair
+market value. The ordinance must be applied uniformly to all general aviation aircraft subject to
+property tax in the county. S.C. Code Ann. § 12-43-360.
+Watercraft and motors that have an assessed value of not more than $50 are exempt from
+property taxes under S.C. Code Ann. § 12-37-220(B)(38). Watercraft trailers are exempt from
+property taxes under S.C. Code Ann. § 12-37-220(B)(40). The governing body of a county, by
+ordinance, may exempt from property tax 42.75% of the fair market value of a watercraft and its
+motor. S.C. Code Ann. § 12-37-220(B)(38).
+Boats and boat motors that are not currently taxed in South Carolina and that are not used
+exclusively in interstate commerce become taxable if they are present in South Carolina for 60
+consecutive days or 90 days in the aggregate in a property tax year. In lieu of the above rule,
+the local governing body may, by ordinance, replace the 60/90 day provision with one of the
+following:
+1. The boat or boat motor will be considered taxable if the boat or motor is in South Carolina
+for an aggregate of 180 days in a property tax year. The number of consecutive days that
+the boat or motor is in South Carolina is disregarded if the county chooses this option; or

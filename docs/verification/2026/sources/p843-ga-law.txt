@@ -1,0 +1,192 @@
+Title: Georgia Code 48-7-27, retirement exclusions
+URL: https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t48-ch7-8-(v37)-2024-pdf.pdf
+Fetched: 2026-12-14
+SHA-256 of the original: 94ae5e1b204ad8182aec9f4edcf515af0bd4893baadbb41ff8e9988184ffbb90
+Publication date modified: 2024-07-11
+PDF pages: 101-104 of 1106
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 101 of 1106 ---
+
+an exclusion amount of $8,000.00 per year received from any
+source;
+(ii) For taxable years beginning on or after January 1, 1990,
+and prior to January 1, 1994, retirement income not to exceed
+an exclusion amount of $10,000.00 per year received from any
+source;
+(iii) For taxable years beginning on or after January 1, 1994,
+and prior to January 1, 1995, retirement income from any
+source not to exceed an exclusion amount of $11,000.00;
+(iv) For taxable years beginning on or after January 1, 1995,
+and prior to January 1, 1999, retirement income from any
+source not to exceed an exclusion amount of $12,000.00;
+(v) For taxable years beginning on or after January 1, 1999,
+and prior to January 1, 2000, retirement income from any
+source not to exceed an exclusion amount of $13,000.00;
+(vi) For taxable years beginning on or after January 1, 2000,
+and prior to January 1, 2001, retirement income not to exceed
+an exclusion amount of $13,500.00 per year received from any
+source;
+(vii) For taxable years beginning on or after January 1,
+2001, and prior to January 1, 2002, retirement income from
+any source not to exceed an exclusion amount of $14,000.00;
+(viii) For taxable years beginning on or after January 1,
+2002, and prior to January 1, 2003, retirement income from
+any source not to exceed an exclusion amount of $14,500.00;
+(ix) For taxable years beginning on or after January 1, 2003,
+and prior to January 1, 2006, retirement income from any
+source not to exceed an exclusion amount of $15,000.00;
+(x) For taxable years beginning on or after January 1, 2006,
+and prior to January 1, 2007, retirement income from any
+source not to exceed an exclusion amount of $25,000.00;
+(xi) For taxable years beginning on or after January 1, 2007,
+and prior to January 1, 2008, retirement income from any
+source not to exceed an exclusion amount of $30,000.00;
+(xii) For taxable years beginning on or after January 1,
+2008, and prior to January 1, 2012, retirement income from
+any source not to exceed an exclusion amount of $35,000.00;
+and
+(xiii) For taxable years beginning on or after January 1,
+2012, retirement income from any source not to exceed an
+48-7-27 48-7-27INCOME TAXES
+87
+
+--- PDF page 102 of 1106 ---
+
+exclusion amount of $35,000.00 for each taxpayer meeting the
+eligibility requirement set forth in division (i) or (ii) of subpara-
+graph (D) of this paragraph or an amount of $65,000.00 for
+each taxpayer meeting the eligibility requirement set forth in
+division (iii) of subparagraph (D) of this paragraph.
+(B) In the case of a married couple filing jointly, each spouse
+shall if otherwise qualified be individually entitled to exclude
+retirement income received by that spouse up to the exclusion
+amount.
+(C) The exclusions provided for in this paragraph shall not
+apply to or affect and shall be in addition to those adjustments to
+net income provided for under any other paragraph of this
+subsection.
+(D) A taxpayer shall be eligible for the exclusions granted by
+this paragraph only if the taxpayer:
+(i) Is 62 years of age or older but less than 65 years of age
+during any part of the taxable year; or
+(ii) Is permanently and totally disabled in that the taxpayer
+has a medically demonstrable disability which is permanent
+and which renders the taxpayer incapable of performing any
+gainful occupation within the taxpayer’s competence; or
+(iii) Is 65 years of age or older during any part of the year.
+(E)(i) For the purposes of this paragraph, retirement income
+shall include but not be limited to income from military
+retirement, interest income, dividend income, net income from
+rental property, capital gains income, income from royalties,
+income from pensions and annuities, and no more than
+$5,000.00 of an individual’s earned income. Earned income in
+excess of $5,000.00, including but not limited to net business
+income earned by an individual from any trade or business
+carried on by such individual, wages, salaries, tips, and other
+employer compensation, shall not be regarded as retirement
+income. The receipt of earned income shall not diminish any
+taxpayer’s eligibility for the retirement income exclusions
+allowed by this paragraph except to the extent of the express
+limitation provided in this division.
+(ii) Any income received by a surviving family member that
+is based on the service record of a deceased veteran shall be
+excluded from Georgia taxable net income without regard to
+the age of the surviving family member.
+(F) The commissioner shall by regulation require proof of the
+48-7-27 48-7-27REVENUE AND TAXATION
+88
+
+--- PDF page 103 of 1106 ---
+
+eligibility of the taxpayer for the exclusions allowed by this
+paragraph.
+(G) The commissioner shall by regulation provide that for
+taxable years beginning on or after January 1, 1989, and ending
+before October 1, 1990, penalty and interest may be waived or
+reduced for any taxpayer whose estimated tax payments and tax
+withholdings are less than 70 percent of such taxpayer’s Georgia
+income tax liability if the commissioner determines that such
+underpayment or deficiency is due to an increase in net taxable
+income attributable directly to amendments to this paragraph or
+paragraph (4) of this subsection enacted at the 1989 special
+session of the General Assembly and not due to willful neglect or
+fraud;
+(5.1)(A) Up to $17,500.00 of income received by an individual who
+is less than 62 years of age paid to such individual as retirement
+benefits from military service in the armed forces of the United
+States or the reserve components thereof and an additional
+amount of up to $17,500.00 of such income, provided that he or
+she has Georgia earned income otherwise included in his or her
+Georgia taxable net income in an amount that exceeds
+$17,500.00.
+(B) In the case of a married couple filing jointly, each spouse
+who is otherwise qualified for an exclusion allowed by this
+paragraph shall be individually entitled to exclude retirement
+income received by that spouse up to the exclusion amount.
+(C) The exclusions provided for in this paragraph shall not
+apply to or affect and shall be in addition to those adjustments to
+net income provided for under any other paragraph of this
+subsection;
+(6) A portion of the qualified payments to classified subcontrac-
+tors, as provided in Code Section 48-7-38;
+(7) Social security benefits and tier 1 railroad retirement benefits,
+to the extent included in federal taxable income;
+(8) The amount of a dependent’s unearned income included in
+federal adjusted gross income of a parent’s return;
+(9) An amount equal to the amount of contributions to the
+Teachers Retirement System of Georgia made by a taxpayer between
+July 1, 1987, and December 31, 1989, which contributions were not
+subject to federal income taxation but were subject to Georgia income
+taxation. The purpose of the exclusion provided for in this paragraph
+is to allow a taxpayer a recovery adjustment for such amount after
+commencement of distributions by such retirement system to such
+48-7-27 48-7-27INCOME TAXES
+89
+
+--- PDF page 104 of 1106 ---
+
+taxpayer and to establish the same basis for federal and state income
+tax purposes;
+(10) With respect to a taxpayer who is a self-employed individual
+treated as an employee pursuant to Section 401(c)(1) of the Internal
+Revenue Code, an amount equal to the amount paid by the taxpayer
+during the taxable year for insurance which constitutes medical care
+for the taxpayer and the spouse and dependents of the taxpayer
+which is not otherwise deductible by the taxpayer for federal income
+tax purposes because the applicable percentage for that taxable year
+as specified pursuant to Section 162(l) of the Internal Revenue Code
+is less than 100 percent;
+(11) For taxable years beginning on or after January 1, 2002, and
+prior to January 1, 2007:
+(A) An amount equal to the amount of contributions by parents
+or guardians of a designated beneficiary to a savings trust
+account established pursuant to Article 11 of Chapter 3 of Title 20
+on behalf of the designated beneficiary who is claimed as a
+dependent on the Georgia income tax return of the beneficiary’s
+parents or guardians, but not exceeding $2,000.00 per benefi-
+ciary;
+(B) If the parents or guardians file joint returns, separate
+returns, or single returns, the sum of contributions constituting
+deductions on their returns under this paragraph shall not exceed
+$2,000.00 per beneficiary;
+(C) In order to claim the deduction for a taxable year:
+(i) Such parent or guardian must have claimed and been
+allowed itemized deductions pursuant to Section 63(d) of the
+Internal Revenue Code of 1986 and paragraph (1) of this
+subsection;
+(ii) The federal adjusted gross income for such taxable year
+cannot exceed $100,000.00 for a joint return or $50,000.00 for a
+separate or single return except as provided in subparagraph
+(D) of this paragraph; and
+(iii) Such parent or guardian must be the account owner of
+the designated beneficiary’s account;
+(D) The maximum deduction authorized by this paragraph for
+each beneficiary shall decrease by $400.00 for each $1,000.00 of
+federal adjusted gross income over $100,000.00 for a joint return
+or $50,000.00 for a separate or single return; and
+(E) For purposes of this paragraph, contributions or payments
+for any such taxable year may be made during or after such
+48-7-27 48-7-27REVENUE AND TAXATION
+90

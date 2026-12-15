@@ -10,6 +10,7 @@ import { pilotRules } from "./pilot.ts";
 import { rules as midwest } from "./regions/mw/index.ts";
 import { rules as northeast } from "./regions/ne/index.ts";
 import { rules as southAtlantic } from "./regions/sa/index.ts";
+import { retirementBases } from "./regions/sa/retirement.ts";
 import { rules as southCentral } from "./regions/sc/index.ts";
 import { rules as west } from "./regions/w/index.ts";
 import { westPensionType } from "./regions/w/retirement.ts";
@@ -44,6 +45,7 @@ const westRetirementBases = new Set([
 
 const verifiedBenefitBases = new Set([
   ...westRetirementBases,
+  ...retirementBases,
   "dc-resident-base-2026-v3",
   "il-resident-income-v2",
   "ia-resident-income-v4",
@@ -118,13 +120,15 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       !westPension &&
       !(
         set.status === "available" &&
-        set.programs.some(p =>
-          [
-            "dc-resident-base-2026-v3",
-            "il-resident-income-v2",
-            "ia-resident-income-v4",
-            "mo-combined-return-v2",
-          ].includes(p.program),
+        set.programs.some(
+          p =>
+            retirementBases.has(p.program) ||
+            [
+              "dc-resident-base-2026-v3",
+              "il-resident-income-v2",
+              "ia-resident-income-v4",
+              "mo-combined-return-v2",
+            ].includes(p.program),
         )
       ) &&
       !ohio &&

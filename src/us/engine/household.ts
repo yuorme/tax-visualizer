@@ -136,7 +136,7 @@ function calculateBar(
   const { jurisdiction } = data;
   const senior = filingUnit.adults.some(outsideWorkingAgeCoverage);
   const seniorProgram =
-    senior || jurisdiction === "US-CO" || jurisdiction === "US-MO"
+    senior || jurisdiction === "US-GA" || jurisdiction === "US-CO" || jurisdiction === "US-MO"
       ? seniorHouseholdProgram(data, filingUnit)
       : undefined;
   const freezeAge =
@@ -144,7 +144,8 @@ function calculateBar(
       ? number(seniorProgram.params, "county-freeze-minimum-age", "years")
       : undefined;
   // The first eligible year establishes the Missouri base bill. Only subsequent increases can qualify.
-  const mayHaveOwnerRelief = freezeAge === undefined ? senior : filingUnit.adults.some(a => a.age > freezeAge);
+  const mayHaveOwnerRelief =
+    freezeAge === undefined ? senior || jurisdiction === "US-GA" : filingUnit.adults.some(a => a.age > freezeAge);
   const raw = resolveJurisdictionInputs({ scenario, quantities, data });
   if (ksHomestead) {
     raw.ksHomestead = ksHomestead;

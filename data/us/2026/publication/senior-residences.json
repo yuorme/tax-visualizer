@@ -44,6 +44,27 @@
     }
   },
   "jurisdictions": {
+    "US-GA": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 96000, "mills": 10 }, { "taxableValue": 90000, "mills": 15 }],
+      "sources": ["p843-ga-home"],
+      "owner": "Assume a long-held $250,000 homestead, unchanged assessment, $8,000 prior qualifying income and approved senior relief. County and school tax use $100,000 less $4,000 at 10 mills and less $10,000 at 15 mills. No bonds or local supplements. Ordinary private pensions.",
+      "renter": "Assume full-year private rent and ordinary private pensions."
+    },
+    "US-NC": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 150000, "mills": 10 }],
+      "sources": ["p4-sa-fix-nc-housing-relief"],
+      "owner": "Assume a $300,000 home held six years, $30,000 prior income, half excluded and 10 mills. No circuit breaker deferral. Ordinary private pensions outside Bailey.",
+      "renter": "Assume full-year private rent and ordinary private pensions outside Bailey."
+    },
+    "US-SC": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 10000, "mills": 150 }],
+      "sources": ["p843-sc-home"],
+      "owner": "Assume a long-held $300,000 legal residence with approved $50,000 homestead relief, 4% assessment and 150 mills excluding school operations. Ordinary private pensions.",
+      "renter": "Assume full-year private rent and ordinary private pensions."
+    },
     "US-DC": {
       "levies": [{ "taxableValue": 600000, "mills": 8.5 }],
       "billCredit": 2550,

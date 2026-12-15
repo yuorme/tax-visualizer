@@ -258,9 +258,10 @@ the refund. The original direct-base family rejection now verifies both taxable 
   a 62-year-old single adult with $2,400 in wages meets the age, earned-income and AGI limits for the $2,000
   subtraction. The $3,250 standard deduction already reduces taxable income to zero in that case.
   [Delaware Code §1106(b)(2)][de-base]
-- Georgia's non-wage retirement income is outside the wage-only contract.
-- Florida's homestead, senior, veteran and responder exemptions and North Carolina's homestead exclusions and circuit
-  breaker are stored as unmodelled housing programs. Delaware's and Georgia's dependent-care credits, North Carolina's
+- [The 2026 senior worksheet](p843.md) extends Georgia to qualified retirement payments and benefits.
+- The original import left Florida and North Carolina housing relief unmodelled. The senior examples now use
+  [assumed Florida assessments](p771.md) and [North Carolina's approved exclusion](p843.md).
+  Delaware's and Georgia's dependent-care credits, North Carolina's
   repealed one and the other narrow credits are stored unmodelled, as the collector note lists.
 - Sales defaults are the Tax Foundation combined rates and ACS, FHWA and IRS proxies stay estimated, as in the
   [collector note][collector-note].
@@ -535,9 +536,23 @@ where allocation can be established. [Form 760 instructions][va-resident] ·
 - Maryland's renters' credit uses the ACS gross rent default and assumes unsubsidized housing, as P6c-sa decided.
 - West Virginia's 2026 table and its municipal fees (52 weeks per worker) are collector estimates; Virginia's 2026
   Schedule A and Form 760 instructions are draft early releases.
-- Age-based items (Maryland's senior credit, South Carolina's 65+ deduction, Virginia's age deduction, West Virginia's
-  senior modifications) stay outside the contract, whose adults are capped at 64. Dependent-care credits and the other
-  narrow credits are stored unmodelled, as the collector note lists.
+- The original batch excluded age-based items. The [2026 senior worksheet](p843.md) adds South Carolina's
+  retirement and age deductions. The other states' senior returns remain under
+  [#696](https://github.com/yuorme/tax-visualizer/issues/696).
+
+### Georgia, North Carolina and South Carolina senior acceptance
+
+All 24 results previously lacked a signed total. Each pair gives renter / owner annual USD.
+[Independent state returns and parcels](p843.md) and [targeted tests](../../../../tests/us/p843/returns.test.ts)
+cover both orders of a blind joint itemizer, retirement classification and January 1 birthdays.
+The regional hand CSV for the national [acceptance gate](p736.md) is still pending.
+
+| Profile | GA | NC | SC |
+| --- | ---: | ---: | ---: |
+| Single retired | 954.27 / 3,264.27 | 1,433.13 / 2,933.13 | 997.74 / 2,497.74 |
+| Joint retired | 1,453.52 / 3,763.52 | 1,983.42 / 3,483.42 | 1,533.60 / 3,033.60 |
+| Single working | 34,464.83 / 36,774.83 | 34,943.21 / 36,443.21 | 35,020.68 / 36,520.68 |
+| Joint working | 11,092.71 / 13,402.71 | 11,625.97 / 13,125.97 | 10,376.79 / 11,876.79 |
 
 [collector]: https://github.com/yuorme/tax-visualizer/pull/445
 [collector-note]: https://github.com/yuorme/tax-visualizer/blob/e5c15f62c23d13b2a32b29edd7386f59c5392011/docs/verification/2026/us/p4-sa.md

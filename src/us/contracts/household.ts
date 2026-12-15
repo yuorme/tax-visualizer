@@ -37,6 +37,11 @@ const workerSchema = z.strictObject({
   // D-40 line 12, before the age test. Zero confirms the entire pension is ordinary taxable income.
   dcGovernmentSurvivorBenefits: nonnegativeSchema.optional(),
   // Each choice classifies the recipient's entire taxable pension for that particular return.
+  gaPension: z.enum(["ordinary", "military", "railroad", "veteran-survivor"]).optional(),
+  ncPension: z.enum(["ordinary", "military", "railroad", "bailey"]).optional(),
+  // SC Schedule ADJ line g for a combined ordinary and military pension.
+  scMilitaryPortion: nonnegativeSchema.optional(),
+  scPension: z.enum(["ordinary", "military", "railroad", "exempt", "survivor", "survivor-senior"]).optional(),
   azPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
   idFoodMonths: nonnegativeSchema.int().max(12).optional(),
   // Form RRB-1099-R Box 7 less Box 8, distinct from the taxable pension.
@@ -453,6 +458,15 @@ export const filingUnitSchema = z
           code: "custom",
           path: ["adults", i, "idRailroadDisabilityWages"],
           message: "Railroad disability wages must be part of this earner's taxable railroad pension",
+        });
+      if (
+        adult.scMilitaryPortion !== undefined &&
+        (adult.scPension !== "ordinary" || adult.scMilitaryPortion > (adult.annualQualifyingPension ?? 0))
+      )
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "scMilitaryPortion"],
+          message: "The military portion must be included in this earner’s combined South Carolina pension",
         });
       if ((adult.ohRetirementIncome ?? 0) > (adult.annualQualifyingPension ?? 0))
         ctx.addIssue({

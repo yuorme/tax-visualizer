@@ -5,6 +5,7 @@ import type { CoverageGap, Covered } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
 import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior-residences.ts";
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
+import { pensionType } from "../state/base/regions/sa/retirement.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
 import { moPensionBounds } from "../state/mo/retirement.ts";
@@ -75,6 +76,15 @@ export function resolveSeniorProperty(
     bill.value === 0
   )
     return inputs;
+  // GA and NC test age on January 1 of the assessment year. SC uses the preceding December 31.
+  if (["US-GA", "US-NC", "US-SC"].includes(data.jurisdiction)) {
+    const prior = data.jurisdiction === "US-SC";
+    const age = number(program.params, "homestead-age", "years");
+    if (
+      !scenario.filingUnit.adults.some(a => a.legallyBlind || a.age - Number(prior || !a.januaryFirstBirthday) >= age)
+    )
+      return inputs;
+  }
   const residence = assumedOwnerResidence(scenario, data.jurisdiction);
   // An entered value or DP-8 parcel identifies a different property from the example.
   if (
@@ -136,7 +146,11 @@ export function resolveSeniorProperty(
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
     if (data.jurisdiction === "US-TX") return inputs;
-    if (["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction))
+    if (
+      ["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-GA", "US-NC", "US-SC", "US-AZ", "US-ID", "US-NM"].includes(
+        data.jurisdiction,
+      )
+    )
       return { ...inputs, propertyReliefAlreadyIncluded: true };
   }
   return {
@@ -225,7 +239,8 @@ export function priceSeniorElection(
       };
     return ordinary;
   }
-  if (!["US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction)) return price(inputs);
+  if (!["US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM", "US-GA", "US-NC", "US-SC"].includes(data.jurisdiction))
+    return price(inputs);
   const { adults, filingStatus } = scenario.filingUnit;
   const program =
     data.housingCredits.status === "available" &&
@@ -237,7 +252,9 @@ export function priceSeniorElection(
   const receipts = receiptAge && inputs.mtRefundsReceived === undefined && adults.some(a => a.age >= receiptAge.value);
   const pension =
     !inputs.ordinaryPrivatePension &&
-    adults.some(a => a.annualQualifyingPension && !westPensionType(a, data.jurisdiction));
+    adults.some(
+      a => a.annualQualifyingPension && !westPensionType(a, data.jurisdiction) && !pensionType(a, data.jurisdiction),
+    );
   const bill = inputs.annualOwnerTax;
   const gross =
     scenario.home === data.jurisdiction &&

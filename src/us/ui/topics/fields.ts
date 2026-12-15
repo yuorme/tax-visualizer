@@ -766,7 +766,7 @@ export function fieldsFor(
             else o.propertyReliefAlreadyIncluded = v === "true";
           },
           "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied." +
-            (s.home === "US-DC"
+            (["US-DC", "US-GA", "US-NC", "US-SC"].includes(s.home)
               ? ` A gross bill of $${materiality.annualTaxUsd} or less is used as the net bill if the combined uncertainty stays within that limit.`
               : "") +
             (parcel && ["US-TX", "US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(s.home)
@@ -983,6 +983,10 @@ export function fieldsFor(
             delete adult.miCityQualifiedPension;
             delete adult.ohRetirementIncome;
             delete adult.ndPensionExclusions;
+            delete adult.gaPension;
+            delete adult.ncPension;
+            delete adult.scPension;
+            delete adult.scMilitaryPortion;
             delete adult.azPension;
             delete adult.idPension;
             delete adult.idRailroadNet;
@@ -1004,6 +1008,11 @@ export function fieldsFor(
               `Earner ${n} annual qualifying pension must be at least Ohio retirement credit income (${adult.ohRetirementIncome}). Clear the field to reset both.`,
             );
           }
+          if (rounded < (adult.scMilitaryPortion ?? 0))
+            throw new FieldError(
+              pensionId,
+              "Include the South Carolina military amount or clear the pension to reset both.",
+            );
           if (rounded < (adult.idRailroadDisabilityWages ?? 0))
             throw new FieldError(
               pensionId,
@@ -1065,16 +1074,33 @@ export function fieldsFor(
         );
       if (pension) {
         for (const [state, key] of [
+          ["US-GA", "gaPension"],
+          ["US-NC", "ncPension"],
+          ["US-SC", "scPension"],
           ["US-AZ", "azPension"],
           ["US-ID", "idPension"],
           ["US-NM", "nmPension"],
         ] as const) {
           if (s.home !== state && view.destination !== state && !adult[key]) continue;
           const options: [string, string][] = [
-            ["ordinary", "Ordinary taxable pension"],
-            ["railroad", "Railroad pension"],
+            [
+              "ordinary",
+              state === "US-SC" ? "Own ordinary or mixed military and ordinary plans" : "Ordinary taxable pension",
+            ],
+            [
+              "railroad",
+              ["US-GA", "US-NC", "US-SC"].includes(state) ? "Railroad Retirement Act pension" : "Railroad pension",
+            ],
             ["military", state === "US-ID" ? "Military, ordinary age test" : "Eligible military retirement"],
           ];
+          if (state === "US-GA") options.push(["veteran-survivor", "Deceased veteran’s survivor benefit"]);
+          if (state === "US-NC") options.push(["bailey", "Bailey settlement benefit"]);
+          if (state === "US-SC")
+            options.push(
+              ["exempt", "Exempt disability, inactive Guard or Reserve, or military survivor"],
+              ["survivor", "Surviving spouse, deceased would be under 65"],
+              ["survivor-senior", "Surviving spouse, deceased would be 65 or older"],
+            );
           if (state === "US-AZ") options.push(["public", "Eligible federal or Arizona public pension"]);
           if (state === "US-ID")
             options.push(
@@ -1089,6 +1115,7 @@ export function fieldsFor(
             s.seniorResidence ? "Ordinary taxable pension" : "Unclassified",
             options,
             v => {
+              if (key === "scPension" && v !== "ordinary") delete adult.scMilitaryPortion;
               if (key === "idPension" && v !== "railroad") {
                 delete adult.idRailroadNet;
                 delete adult.idRailroadDisabilityWages;
@@ -1096,14 +1123,33 @@ export function fieldsFor(
               if (!v) delete adult[key];
               else if (options.some(([id]) => id === v)) Object.assign(adult, { [key]: v });
             },
-            "Classify the entire pension for this state. Leave mixed payments unclassified." +
-              (state === "US-ID"
-                ? " Eligible plans include qualifying CSRS, FSRDS, Idaho firefighter and city police benefits. FERS is ordinary. Military employment must itself require a federal return."
-                : ""),
+            (state === "US-SC"
+              ? "For mixed ordinary and military plans, also enter the military portion. Leave other combinations unclassified."
+              : "Classify the entire pension for this state. Leave mixed payments unclassified.") +
+              (state === "US-NC"
+                ? " Bailey covers qualifying vested government plans as of August 12, 1989. Military requires 20 years of service or Chapter 61 medical retirement, including eligible survivor plans. Select only one exclusion."
+                : state === "US-SC"
+                  ? " Ordinary and military are your own qualified plans. Use exempt for a fully excluded payment. A survivor choice covers one deceased spouse."
+                  : state === "US-ID"
+                    ? " Eligible plans include qualifying CSRS, FSRDS, Idaho firefighter and city police benefits. FERS is ordinary. Military employment must itself require a federal return."
+                    : ""),
             true,
           );
         }
       }
+      if (pension && adult.scPension === "ordinary")
+        numeric(
+          `scMilitaryPortion-${n}`,
+          `Earner ${n} South Carolina military portion (USD)`,
+          "money",
+          adult.scMilitaryPortion,
+          undefined,
+          v => {
+            if (v !== undefined && v > pension) throw new Error("Include the military portion in the pension total.");
+            setOptional(adult, "scMilitaryPortion", v);
+          },
+          "Enter your own qualified military retirement included in the total. Leave blank for an entirely ordinary pension.",
+        );
       if (michigan && pension) {
         choice(
           `miCityQualifiedPension-${n}`,

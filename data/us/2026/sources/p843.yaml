@@ -1,0 +1,56 @@
+p843-ga-return:
+  label: IT-511 retirement, Schedule 1 and credit worksheets
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/document/document/2025-it-511-individual-income-tax-booklet/download
+  vintage: "2026 applicability and prior instructions documented in p843.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p843-ga-home:
+  label: Homestead, county and school exemptions
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/property-tax-homestead-exemptions
+  vintage: "2026 applicability and prior instructions documented in p843.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p843-ga-standard:
+  label: Repeal of the age and blind additions
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/document/document-document/2025-employers-tax-guide-updated-june-2025/download
+  vintage: "2026 applicability and prior instructions documented in p843.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p843-nc-benefits:
+  label: Taxable Social Security and railroad benefits
+  publisher: North Carolina Department of Revenue
+  url: https://www.ncdor.gov/taxes-forms/individual-income-tax/filing-topics/social-security-and-railroad-retirement-benefits
+  vintage: "2026 applicability and prior instructions documented in p843.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p843-nc-bailey:
+  label: Bailey eligibility and exclusion
+  publisher: North Carolina Department of Revenue
+  url: https://www.ncdor.gov/taxes-forms/individual-income-tax/filing-topics/bailey-decision-concerning-federal-state-and-local-retirement-benefits
+  vintage: "2026 applicability and prior instructions documented in p843.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p843-nc-military:
+  label: Military retirement and survivor deductions
+  publisher: North Carolina Department of Revenue
+  url: https://www.ncdor.gov/taxes-forms/individual-income-tax/filing-topics/military-retirement
+  vintage: "2026 applicability and prior instructions documented in p843.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p843-sc-home:
+  label: Legal residence assessment and homestead exemption
+  publisher: South Carolina Department of Revenue
+  url: https://dor.sc.gov/sites/dor/files/Documents/Policy%20Manuals/SCTIED-2025-Chapter%205.pdf
+  vintage: "2026 applicability and prior instructions documented in p843.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p843-ga-law:
+  label: OCGA 48-7-27 retirement eligibility and exclusions
+  publisher: Georgia General Assembly
+  url: https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t48-ch7-8-(v37)-2024-pdf.pdf
+  vintage: "2026 applicability and prior instructions documented in p843.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
