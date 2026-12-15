@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: ny-wage-base
-        program: ny-wage-base
+        program: ny-resident-base-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -15,6 +15,9 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-ny-estimated-2026
+            - p858-ny-it201i
+            - p858-ny-it225i
+            - p858-ny-form
           vintage: "2026"
           basis: published
           estimated: false
@@ -26,6 +29,8 @@ incomeTax:
         params:
           starting-point: Federal AGI; private-sector Section 125 premiums and traditional 401(k) excluded; Roth
             included. NYC public employee cafeteria add-back outside private-sector scope.
+          pension-age: { status: available, value: 59.5, unit: years, evidence: &ny-pension { sources: [p858-ny-it201i, p858-ny-it225i], vintage: "2026 IT-201 line 29", basis: published, estimated: false } }
+          pension-cap: { status: available, value: 20000, unit: USD/year, evidence: *ny-pension }
           wage-conformity-source: p4-ne-ny-wage-exclusions
           standard-single:
             status: available
@@ -3800,7 +3805,7 @@ housingCredits:
   status: available
   programs:
     - id: ny-real-property-credit
-      program: ny-real-property-credit
+      program: ny-real-property-credit-v2
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -3820,6 +3825,8 @@ housingCredits:
         - married-filing-jointly
         - married-filing-separately
       params:
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Enhanced STAR and local senior or disability exemptions
         agi-maximum:
           status: available
           value: 18000

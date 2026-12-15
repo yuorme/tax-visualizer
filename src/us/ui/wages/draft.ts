@@ -27,6 +27,7 @@ export function wholeDollarScenario(raw: UsScenario): UsScenario {
     }
     if (
       adult.annualQualifyingPension !== undefined &&
+      adult.nyAfterBirthday === undefined &&
       adult.ohRetirementIncome === undefined &&
       adult.dcGovernmentSurvivorBenefits === undefined &&
       adult.ndPensionExclusions === undefined

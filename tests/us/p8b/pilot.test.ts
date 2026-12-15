@@ -100,6 +100,13 @@ test("production NY includes every reviewed IT-213 and IT-214 parameter", () => 
     };
   }
   assert.deepEqual(newYork.incomeTax.credits, expected.incomeTax.credits);
+  assert.equal(expected.housingCredits.status, "available");
+  const property = expected.housingCredits.programs.find(p => p.id === "ny-real-property-credit");
+  assert.ok(property);
+  assert.equal(property.program, "ny-real-property-credit");
+  property.program = "ny-real-property-credit-v2";
+  property.params["senior-household-program"] = "net-owner-bill-v1";
+  property.params["owner-relief-description"] = "Enhanced STAR and local senior or disability exemptions";
   assert.deepEqual(newYork.housingCredits, expected.housingCredits);
 });
 

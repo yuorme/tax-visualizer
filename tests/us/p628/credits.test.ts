@@ -227,7 +227,7 @@ test("Schedule SP reads the qualifying relationship from data and asks only when
     status: "head-of-household",
     wages: [16000],
     dependents: [child(8, { relationship: "descendant" })],
-    overrides: locals,
+    overrides: { ...locals, pa1000: { widowedDuringYear: false } },
   });
   scenario.filingUnit.adults[0].age = 64;
   assert.ok(incomplete(scenario, data).some(gap => gap.path.includes("paDescendantRelationships")));

@@ -38,6 +38,10 @@ const workerSchema = z.strictObject({
   dcGovernmentSurvivorBenefits: nonnegativeSchema.optional(),
   gaRetirementDisability: z.boolean().optional(),
   // Each choice classifies the recipient's entire taxable pension for that particular return.
+  nyPension: z.enum(["ordinary", "exempt", "railroad", "military", "ineligible", "unclassified"]).optional(),
+  // Own qualifying payments received after the line 29 birthday, before the individual cap.
+  nyAfterBirthday: nonnegativeSchema.optional(),
+  paPension: z.enum(["ordinary", "railroad", "military", "taxable", "unclassified"]).optional(),
   mePension: z.enum(["ordinary", "ineligible", "military", "railroad"]).optional(),
   maPension: z.enum(["ordinary", "exempt", "reciprocal", "military", "railroad"]).optional(),
   vtVeteran: z.boolean().optional(),
@@ -412,6 +416,8 @@ export const filingUnitSchema = z
       z
         .strictObject({
           id: z.string().min(1),
+          // IT-214 tests the following January 1 for claimed dependents too.
+          januaryFirstBirthday: z.boolean().optional(),
           // Calendar age on the last day of the year, including adult dependents.
           age: nonnegativeSchema.int(),
           eligibleSsn: z.boolean(),
@@ -531,6 +537,12 @@ export const filingUnitSchema = z
       ctx.addIssue({ code: "custom", path: ["adults"], message: "adult count must match filing status" });
     const ids = [...u.adults, ...u.dependents].map(p => p.id);
     for (const [i, adult] of u.adults.entries()) {
+      if ((adult.nyAfterBirthday ?? 0) > (adult.annualQualifyingPension ?? 0))
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "nyAfterBirthday"],
+          message: "NY qualifying payments exceed the pension",
+        });
       if ((adult.dcGovernmentSurvivorBenefits ?? 0) > (adult.annualQualifyingPension ?? 0))
         ctx.addIssue({
           code: "custom",

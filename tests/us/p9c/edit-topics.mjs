@@ -72,7 +72,7 @@ async function exercise(page) {
   async function fits() {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Viewport overflow");
   }
-  for (const home of ["US-GA", "US-NC", "US-SC"]) {
+  for (const home of ["US-GA", "US-NC", "US-SC", "US-NY", "US-PA"]) {
     const pension = `${home.slice(3).toLowerCase()}Pension`;
     const senior = structuredClone(owner);
     senior.home = home;
@@ -115,6 +115,24 @@ async function exercise(page) {
     await select(`${pension}-1`, "");
     assert.equal((await share()).filingUnit.adults[0][pension], "unclassified");
     await select(`${pension}-1`, "ordinary");
+    if (home === "US-NY") {
+      await fill("nyAfterBirthday-1", 6000);
+      await field("nyAfterBirthday-1").blur();
+      assert.equal((await share()).filingUnit.adults[0].nyAfterBirthday, 6000);
+      await select("nyPension-1", "exempt");
+      assert.equal(draft().filingUnit.adults[0].nyAfterBirthday, undefined);
+    }
+    if (home === "US-PA") {
+      await topic("Home");
+      await level("Advanced");
+      await fill("householdIncomeLine13", 70000);
+      await field("householdIncomeLine13").blur();
+      await select("landlordPaidTaxOrPilt", "true");
+      const claim = (await share()).homeOverrides.pa1000;
+      assert.equal(claim.householdIncomeLine13, 70000);
+      assert.equal(claim.landlordPaidTaxOrPilt, true);
+      await fits();
+    }
     if (home === "US-NC") {
       await select("ncPension-1", "bailey");
       await fill("annualQualifyingPension-1", 0);

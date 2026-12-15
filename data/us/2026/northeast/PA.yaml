@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: pa-gross-compensation
-        program: pa-gross-compensation
+        program: pa-resident-base-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -15,6 +15,7 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-pa-base
+            - p858-pa-retirement
           vintage: current guide
           basis: published
           estimated: false
@@ -457,7 +458,7 @@ housingCredits:
   status: available
   programs:
     - id: pa-property-tax-rent-rebate
-      program: pa-property-tax-rent-rebate
+      program: pa-property-tax-rent-rebate-v2
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -469,6 +470,8 @@ housingCredits:
         - married-filing-jointly
         - married-filing-separately
       params:
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: local exemptions and freezes, before the separate PA-1000 rebate
         ordinary-minimum-age: { status: available, value: 65, unit: years, evidence: &claimant-age { sources: [p628-pa-1000, p628-pa-taxpayer-relief-act], vintage: "Taxpayer Relief Act § 1303 and 2025 PA-1000 instructions", basis: published, estimated: false } }
         widow-widower-minimum-age: { status: available, value: 50, unit: years, evidence: *claimant-age }
         disabled-minimum-age: { status: available, value: 18, unit: years, evidence: *claimant-age }

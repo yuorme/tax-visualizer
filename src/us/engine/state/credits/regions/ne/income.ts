@@ -66,7 +66,8 @@ function paForgiveness(input: CreditInput, params: Fields, dependents: number): 
     input.base.filingStatus === "married-filing-separately"
       ? input.workers.reduce((sum, worker) => sum + paEligibilityColumn([worker]), 0)
       : paEligibilityColumn(input.workers);
-  const steps = Math.ceil(Math.max(0, income - cap) / positive(params, "phaseout-step", "USD/year"));
+  const eligibility = income + Math.round(input.base.returnLines.paTaxableRetirement ?? 0);
+  const steps = Math.ceil(Math.max(0, eligibility - cap) / positive(params, "phaseout-step", "USD/year"));
   return roundedPercentOf(
     input.schedule.taxBeforeCredits,
     Math.max(0, 100 - steps * number(params, "reduction-per-step", "percent")),

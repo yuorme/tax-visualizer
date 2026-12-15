@@ -4,6 +4,40 @@ import type { JurisdictionInputs } from "../../contracts/stages.ts";
 import type { Covered, Jurisdiction } from "../../contracts/values.ts";
 import { benefitStatements } from "../federal/seniors.ts";
 
+export type PensionKey = "mePension" | "maPension" | "vtPension" | "nyPension" | "paPension";
+const pensionKeys: Partial<Record<Jurisdiction, PensionKey>> = {
+  "US-ME": "mePension",
+  "US-MA": "maPension",
+  "US-VT": "vtPension",
+  "US-NY": "nyPension",
+  "US-PA": "paPension",
+};
+// Age is December 31 age. A January 1 birthday at the upper endpoint puts
+// the half birthday in the previous year, otherwise we may need actual payments.
+export function nyPaymentWindow(a: FilingUnit["adults"][number], age: number) {
+  if (a.age < Math.floor(age)) return "none";
+  if (a.age > Math.ceil(age) || (a.age === Math.ceil(age) && a.januaryFirstBirthday)) return "all";
+  return "partial";
+}
+export function missingNyPayments(u: FilingUnit, inputs: JurisdictionInputs, age?: number) {
+  return (
+    age !== undefined &&
+    u.adults.some(
+      a =>
+        a.annualQualifyingPension &&
+        a.nyAfterBirthday === undefined &&
+        (a.nyPension === "ordinary" || (!a.nyPension && inputs.ordinaryPrivatePension)) &&
+        nyPaymentWindow(a, age) === "partial",
+    )
+  );
+}
+
+export function unresolvedPension(u: FilingUnit, inputs: JurisdictionInputs, key: PensionKey) {
+  return u.adults.some(
+    a => a.annualQualifyingPension && (a[key] === "unclassified" || (!a[key] && !inputs.ordinaryPrivatePension)),
+  );
+}
+
 // A joint "yes" from an older save establishes one eligible person, without identifying which spouse.
 export function vermontVeterans(u: FilingUnit) {
   const confirmed = u.adults.filter(a => a.vtVeteran === true).length;
@@ -24,11 +58,12 @@ export function priceNortheast<T>(
   price: (j: JurisdictionInputs) => Covered<T>,
   score: (v: T) => number,
   household?: UsScenario,
+  nyAge?: number,
 ): Covered<T> {
-  const key =
-    code === "US-ME" ? "mePension" : code === "US-MA" ? "maPension" : code === "US-VT" ? "vtPension" : undefined;
+  const key = pensionKeys[code];
   if (!key || inputs.northeastClaimBound) return price(inputs);
-  const pension = !inputs.ordinaryPrivatePension && u.adults.some(a => a.annualQualifyingPension && !a[key]);
+  const pension = unresolvedPension(u, inputs, key);
+  const payments = missingNyPayments(u, inputs, nyAge);
   const bill = inputs.annualOwnerTax;
   const gross =
     household?.home === code &&
@@ -39,7 +74,8 @@ export function priceNortheast<T>(
     bill.value > 0;
   const claims: string[] = [];
   const personal = !inputs.northeastLaunchClaims;
-  if (benefitStatements(u).some(b => b.nontaxable === undefined)) claims.push("nontaxable");
+  if (code !== "US-PA" && code !== "US-NY" && benefitStatements(u).some(b => b.nontaxable === undefined))
+    claims.push("nontaxable");
   if (code === "US-ME" && personal && u.meDisabledVeteran === undefined) claims.push("meDisabledVeteran");
   if (code === "US-VT") {
     if (tenure === "renter" && personal && subsidy !== "subsidized" && subsidy !== "unsubsidized")
@@ -61,11 +97,12 @@ export function priceNortheast<T>(
     ...(pension && { ordinaryPrivatePension: true }),
   };
   const baseline = price(common);
-  if (baseline.status === "incomplete" || (!pension && !gross && !claims.length)) return baseline;
+  if (baseline.status === "incomplete" || (!pension && !payments && !gross && !claims.length)) return baseline;
   const variants: JurisdictionInputs[] = [common];
-  if (pension) {
+  if (pension || payments) {
     variants.push({ ...inputs, northeastPensionBound: "exempt", northeastClaimBound: "common" });
-    if (code === "US-ME") variants.push({ ...inputs, northeastPensionBound: "taxable", northeastClaimBound: "common" });
+    if (code === "US-ME" || code === "US-NY" || code === "US-PA")
+      variants.push({ ...inputs, northeastPensionBound: "taxable", northeastClaimBound: "common" });
   }
   if (gross) variants.push(...variants.map(v => ({ ...v, annualOwnerTax: { ...bill, value: 0 } })));
   if (claims.length)
@@ -86,12 +123,22 @@ export function priceNortheast<T>(
     low = Math.min(low, value);
     high = Math.max(high, value);
     if (high - low > materiality.annualTaxUsd) {
-      const paths = [...(pension ? [key] : []), ...(gross ? ["annualPropertyBill"] : []), ...claims];
+      const paths = [
+        ...(pension ? [key] : []),
+        ...(payments ? ["nyAfterBirthday"] : []),
+        ...(gross ? ["annualPropertyBill"] : []),
+        ...claims,
+      ];
       return {
         status: "incomplete",
         gaps: paths.map(path => ({
           path,
-          reason: path === key ? "Identify the pension class (#696)" : `Confirm ${path} for the state return (#794)`,
+          reason:
+            path === "nyAfterBirthday"
+              ? "Enter qualifying payments received after the NY half birthday (#696)"
+              : path === key
+                ? "Identify the pension class (#696)"
+                : `Confirm ${path} for the state return (#794)`,
         })),
       };
     }

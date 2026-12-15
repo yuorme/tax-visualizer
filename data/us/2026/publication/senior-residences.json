@@ -44,6 +44,21 @@
     }
   },
   "jurisdictions": {
+    "US-NY": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 150000, "mills": 10 }, { "taxableValue": 150000, "mills": 15 }],
+      "billCredit": 1000,
+      "sources": ["p858-ny-star", "p858-ny-senior", "p858-ny-it201i"],
+      "owner": "Full-year $300,000 primary home. Both rolls grant 50% senior relief on $30,000 of qualifying income. At 10 municipal and 15 school mills, subtract $1,000 of approved Enhanced STAR school savings (2024 income $30,000). Private pension.",
+      "renter": "Full-year taxable private rental. Ordinary private pension. Use adjusted rent for IT-214."
+    },
+    "US-PA": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 100000, "mills": 30 }],
+      "sources": ["p858-pa-retirement", "p628-pa-1000", "p414-pa-ptrr-2026"],
+      "owner": "Full-year primary home outside the three supplemental cities. Final taxable assessment $100,000 at 30 mills. No freeze or other relief. All taxes paid. PA-1000 counts gross wages, qualifying private pensions without basis and half of net benefits.",
+      "renter": "Full-year taxable private rental. Landlord paid tax, all rent qualifies. PA-1000 counts gross wages, qualifying private pensions without basis and half of net benefits."
+    },
     "US-ME": {
       "ordinaryPrivatePension": true,
       "levies": [{ "taxableValue": 200000, "mills": 15 }],

@@ -576,6 +576,12 @@ export function fieldsFor(
       ],
       v => {
         const next = v === "renter" ? "renter" : "owner";
+        if (s.home === "US-PA" && next !== s.tenure) {
+          delete s.homeOverrides?.pa1000?.qualifyingRentPaid;
+          delete s.homeOverrides?.pa1000?.qualifyingPropertyTaxPaid;
+          delete s.homeOverrides?.pa1000?.landlordPaidTaxOrPilt;
+          delete s.homeOverrides?.pa1000?.supplementalCityResident;
+        }
         if (s.home === "US-DC" && next !== s.tenure) {
           const saved = s.homeOverrides?.dcScheduleH;
           if (saved && s.homeOverrides) {
@@ -613,6 +619,82 @@ export function fieldsFor(
       s.home === "US-MT"
         ? ` When the possible yearly totals are within $${materiality.annualTaxUsd}, assume zero refundable credit receipts on Schedule 2EC.`
         : "";
+    if (s.home === "US-PA") {
+      const raw = s.homeOverrides?.pa1000;
+      const facts = () => {
+        s.homeOverrides ??= { home: s.home, year: s.year };
+        s.homeOverrides.pa1000 ??= {};
+        return s.homeOverrides.pa1000;
+      };
+      const renter = s.tenure === "renter";
+      const yesNo = (
+        key:
+          | "widowedDuringYear"
+          | "permanentlyDisabledUnableToWork"
+          | "landlordPaidTaxOrPilt"
+          | "supplementalCityResident",
+        label: string,
+        hint: string,
+      ) => {
+        choice(
+          key,
+          label,
+          raw?.[key]?.toString(),
+          "Unconfirmed",
+          [
+            ["true", "Yes"],
+            ["false", "No"],
+          ],
+          v => setOptional(facts(), key, v ? v === "true" : undefined),
+          hint,
+          true,
+        );
+      };
+      yesNo(
+        "widowedDuringYear",
+        "PA-1000 widow or widower",
+        "Was the claimant widowed for all or part of the year? The age test uses December 31.",
+      );
+      yesNo(
+        "permanentlyDisabledUnableToWork",
+        "PA-1000 qualifying disability",
+        "Confirm permanent disability preventing work or qualifying SSI. Blindness alone does not establish this.",
+      );
+      for (const key of [
+        "householdIncomeLine13",
+        renter ? "qualifyingRentPaid" : "qualifyingPropertyTaxPaid",
+      ] as const) {
+        const income = key === "householdIncomeLine13";
+        const label = income
+          ? "household income, line 13"
+          : renter
+            ? "eligible rent, line 16"
+            : "eligible tax, line 14";
+        fields.push({
+          id: key,
+          label: `PA-1000 ${label} (USD)`,
+          entered: raw?.[key] !== undefined,
+          entry: raw?.[key]?.toString() ?? "",
+          effective: "",
+          hint: income
+            ? "Include the co-resident spouse, gross pensions and half of net Social Security and Tier 1 benefits. Enter the filed amount including other receipts."
+            : "Enter eligible payments after any PA-1000 schedules. Otherwise use the actual bill or qualifying rent entered for this home.",
+          set: v => setOptional(facts(), key, v ? parseCents(v, label, key) : undefined),
+        });
+      }
+      if (renter)
+        yesNo(
+          "landlordPaidTaxOrPilt",
+          "PA landlord paid property tax or PILT",
+          "Confirm tax or a payment in lieu for this residence.",
+        );
+      else
+        yesNo(
+          "supplementalCityResident",
+          "PA supplemental rebate city",
+          "Select Yes for Philadelphia, Pittsburgh or Scranton.",
+        );
+    }
     if (s.home === "US-DC") {
       const claim = s.homeOverrides?.dcScheduleH;
       const overrides = () => (s.homeOverrides ??= { home: s.home, year: s.year });
@@ -1274,6 +1356,9 @@ export function fieldsFor(
             delete adult.miCityQualifiedPension;
             delete adult.ohRetirementIncome;
             delete adult.ndPensionExclusions;
+            delete adult.nyPension;
+            delete adult.nyAfterBirthday;
+            delete adult.paPension;
             delete adult.mePension;
             delete adult.maPension;
             delete adult.vtPension;
@@ -1323,7 +1408,12 @@ export function fieldsFor(
           // Read the live amount because a field can be reused across successive edits.
           if (!rounded || rounded !== adult.annualQualifyingPension) {
             clearSouthAtlanticPension(adult);
+            delete adult.nyPension;
+            delete adult.paPension;
+            delete adult.nyAfterBirthday;
             if (s.seniorResidence && rounded) {
+              adult.nyPension = "unclassified";
+              adult.paPension = "unclassified";
               adult.gaPension = "unclassified";
               adult.ncPension = "unclassified";
               adult.scPension = "unclassified";
@@ -1397,6 +1487,8 @@ export function fieldsFor(
         );
       if (pension) {
         for (const [state, key] of [
+          ["US-NY", "nyPension"],
+          ["US-PA", "paPension"],
           ["US-ME", "mePension"],
           ["US-MA", "maPension"],
           ["US-VT", "vtPension"],
@@ -1415,17 +1507,26 @@ export function fieldsFor(
           ["US-WI", "wiPension"],
         ] as const) {
           if (s.home !== state && view.destination !== state && !adult[key]) continue;
-          const regional = key === "gaPension" || key === "ncPension" || key === "scPension";
+          const regional =
+            key === "nyPension" ||
+            key === "paPension" ||
+            key === "gaPension" ||
+            key === "ncPension" ||
+            key === "scPension";
           const ordinary =
-            state === "US-MS"
-              ? "Exempt retirement payment"
-              : state === "US-AR"
-                ? "Eligible pension or IRA"
-                : state === "US-ME"
-                  ? "Eligible ordinary pension"
-                  : state === "US-SC"
-                    ? "Own ordinary or mixed military and ordinary plans"
-                    : "Ordinary taxable pension";
+            state === "US-NY"
+              ? "Own eligible private pension"
+              : state === "US-PA"
+                ? "Eligible plan after retirement"
+                : state === "US-MS"
+                  ? "Exempt retirement payment"
+                  : state === "US-AR"
+                    ? "Eligible pension or IRA"
+                    : state === "US-ME"
+                      ? "Eligible ordinary pension"
+                      : state === "US-SC"
+                        ? "Own ordinary or mixed military and ordinary plans"
+                        : "Ordinary taxable pension";
           const options: [string, string][] = [["ordinary", ordinary]];
           if (state !== "US-MS") {
             options.push(["railroad", regional ? "Railroad Retirement Act pension" : "Railroad pension"]);
@@ -1436,6 +1537,12 @@ export function fieldsFor(
                 state === "US-ID" ? "Military, ordinary age test" : "Eligible military retirement",
               ]);
           }
+          if (state === "US-NY")
+            options.push(
+              ["exempt", "Exempt NY or federal government pension"],
+              ["ineligible", "Ineligible for exclusion"],
+            );
+          if (state === "US-PA") options.push(["taxable", "Fully taxable after PA cost recovery"]);
           if (state === "US-CA") options.push(["survivor", "Defense Survivor Benefit Plan"]);
           if (state === "US-AR") options.push(["taxable", "Taxable early distribution"]);
           if (state === "US-MS") options.push(["taxable", "Taxable distribution or deferred compensation"]);
@@ -1479,6 +1586,7 @@ export function fieldsFor(
             v => {
               // Pending fields were bound before applying this batch's amount edit.
               if (regional && adult.annualQualifyingPension !== pension) return;
+              if (key === "nyPension" && v !== "ordinary") delete adult.nyAfterBirthday;
               if (key === "scPension" && v !== "ordinary") delete adult.scMilitaryPortion;
               if (key === "orPension" && v !== "federal") {
                 delete adult.orPriorService;
@@ -1526,6 +1634,20 @@ export function fieldsFor(
           );
         }
       }
+      if (pension && adult.nyPension === "ordinary")
+        numeric(
+          `nyAfterBirthday-${n}`,
+          `Earner ${n} NY payments after qualifying age (USD)`,
+          "money",
+          adult.nyAfterBirthday,
+          undefined,
+          v => {
+            if (adult.annualQualifyingPension !== pension || adult.nyPension !== "ordinary") return;
+            if (v !== undefined && v > pension) throw new Error("Include these payments in the annual pension.");
+            setOptional(adult, "nyAfterBirthday", v);
+          },
+          "If you reached age 59½ during the year, enter only qualifying payments after that birthday. Enter zero if you reached it later. Leave blank for a full year above the qualifying age.",
+        );
       if (pension && adult.scPension === "ordinary")
         numeric(
           `scMilitaryPortion-${n}`,

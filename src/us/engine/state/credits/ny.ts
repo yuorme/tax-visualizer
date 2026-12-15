@@ -1,4 +1,6 @@
+import { attainedAge, federallyClaimable } from "../../../contracts/household.ts";
 import type { Fields } from "../../federal/parameters.ts";
+import { roundShare } from "../federal-deduction/rounding.ts";
 import { newYorkCare } from "./regions/ne/new-york-care.ts";
 import {
   amount,
@@ -22,6 +24,8 @@ export function newYorkPropertyCredit(
   input: Pick<CreditInput, "federal" | "quantities" | "jurisdictionInputs" | "filingUnit">,
   params: Fields,
 ) {
+  const resident = params["senior-household-program"] !== undefined;
+  if (resident && input.filingUnit.adults.some(federallyClaimable)) return { amount: 0 };
   const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome));
   if (income > number(params, "agi-maximum", "USD/year")) return { amount: 0 };
   let tax: number;
@@ -40,13 +44,14 @@ export function newYorkPropertyCredit(
     tax = Math.round(rent * percentage(params, "rent-tax-equivalent"));
   }
   const share = upperRow(params, "income-share-table", income);
-  const senior = [...input.filingUnit.adults, ...input.filingUnit.dependents].some(
-    person => person.age >= number(params, "senior-age-from", "years"),
+  const dependents = resident ? claimedDependents(input) : input.filingUnit.dependents;
+  const senior = [...input.filingUnit.adults, ...dependents].some(
+    person => (resident ? attainedAge(person) : person.age) >= number(params, "senior-age-from", "years"),
   );
   const credit = upperRow(params, senior ? "senior-credit-table" : "under-65-credit-table", income);
   return {
     amount:
-      share && credit && tax > Math.round(income * percentage(share, "rate"))
+      share && credit && tax > roundShare(income, number(share, "rate", "percent"), 100)
         ? number(credit, "amount", "USD/year")
         : 0,
     evidence:
@@ -130,6 +135,11 @@ export const newYorkCredits: CreditRegistry = {
       // IT-213 line 8 is entered in whole dollars BEFORE subtraction on line 9.
       return { amount: Math.max(0, full - Math.round(steps * number(params, "reduction-per-step", "USD/year"))) };
     },
+  },
+  "ny-real-property-credit-v2": {
+    order: 120,
+    scope: "filing-unit",
+    calculate: ({ input }, { params }) => newYorkPropertyCredit(input, params),
   },
   "ny-real-property-credit": {
     order: 120,

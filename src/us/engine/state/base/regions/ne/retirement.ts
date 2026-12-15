@@ -11,6 +11,7 @@ import {
 } from "../../../../federal/seniors.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { massachusettsLowIncome } from "../../../credits/regions/ne/common.ts";
+import { missingNyPayments, nyPaymentWindow, type PensionKey, unresolvedPension } from "../../../northeast.ts";
 import { calculateStateSchedule } from "../../../schedules/index.ts";
 import { CoverageError, federalLines, number, positive } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseFormula } from "../../types.ts";
@@ -56,49 +57,54 @@ export function netBenefits(input: Pick<StateBaseInput, "filingUnit" | "data">, 
 }
 
 // The standalone base has no election scorer. Compare the filed schedule on the same deduction pair.
-export function filedRetirement(
-  formula: StateBaseFormula,
-  key: "mePension" | "maPension" | "vtPension",
-): StateBaseFormula {
+export function filedRetirement(formula: StateBaseFormula, key: PensionKey): StateBaseFormula {
   return context => {
     const { input } = context;
     const j = input.jurisdictionInputs;
     if (j.northeastClaimBound) return formula(context);
-    const unknown =
-      !j.ordinaryPrivatePension && input.filingUnit.adults.some(a => a.annualQualifyingPension && !a[key]);
+    const unknown = unresolvedPension(input.filingUnit, j, key);
+    const partial =
+      key === "nyPension" &&
+      missingNyPayments(input.filingUnit, j, number(context.program.params, "pension-age", "years"));
     const benefits = key === "mePension" && benefitStatements(input.filingUnit).some(b => b.nontaxable === undefined);
-    if (!unknown && !benefits) return formula(context);
+    if (!unknown && !benefits && !partial) return formula(context);
     const compute = (facts: JurisdictionInputs) =>
       formula({ ...context, input: { ...input, jurisdictionInputs: facts } });
-    const common = compute({ ...j, ordinaryPrivatePension: true });
+    const common = compute({ ...j, ordinaryPrivatePension: true, northeastClaimBound: "common" });
     const taxes = [
       common,
       compute({ ...j, northeastPensionBound: "exempt", northeastClaimBound: "maximum" }),
       compute({ ...j, northeastPensionBound: "taxable", northeastClaimBound: "minimum" }),
-    ].map(([base]) => {
-      const scheduled = calculateStateSchedule({ ...input, base });
-      if (scheduled.status === "incomplete") throw new CoverageError(scheduled.gaps[0].path, scheduled.gaps[0].reason);
-      const schedule = scheduled.value;
-      const credits = input.data.incomeTax.credits;
-      const lowIncome =
-        key === "maPension" &&
-        credits.status === "available" &&
-        credits.programs.find(c => c.program === "ma-low-income" && c.filingStatuses.includes(base.filingStatus));
-      const reduction = lowIncome
-        ? massachusettsLowIncome({ base, schedule, filingUnit: input.filingUnit }, lowIncome.params).amount
-        : 0;
-      return schedule.taxBeforeCredits - reduction;
-    });
+    ].map(bases =>
+      bases.reduce((sum, base) => {
+        const scheduled = calculateStateSchedule({ ...input, base });
+        if (scheduled.status === "incomplete")
+          throw new CoverageError(scheduled.gaps[0].path, scheduled.gaps[0].reason);
+        const schedule = scheduled.value;
+        const credits = input.data.incomeTax.credits;
+        const lowIncome =
+          key === "maPension" &&
+          credits.status === "available" &&
+          credits.programs.find(c => c.program === "ma-low-income" && c.filingStatuses.includes(base.filingStatus));
+        const reduction = lowIncome
+          ? massachusettsLowIncome({ base, schedule, filingUnit: input.filingUnit }, lowIncome.params).amount
+          : 0;
+        return sum + schedule.taxBeforeCredits - reduction;
+      }, 0),
+    );
     if (Math.max(...taxes) - Math.min(...taxes) > materiality.annualTaxUsd)
-      throw new CoverageError(unknown ? key : "nontaxable", "Confirm pension class and net benefit amounts (#696)");
+      throw new CoverageError(
+        unknown ? key : partial ? "nyAfterBirthday" : "nontaxable",
+        "Confirm pension class and net benefit amounts (#696)",
+      );
     return common;
   };
 }
 
-function classification(inputs: JurisdictionInputs, kind?: string) {
-  if (kind) return kind;
-  if (inputs.ordinaryPrivatePension) return "ordinary";
+export function classification(inputs: JurisdictionInputs, kind?: string) {
+  if (kind && kind !== "unclassified") return kind;
   if (inputs.northeastPensionBound) return inputs.northeastPensionBound;
+  if (inputs.ordinaryPrivatePension) return "ordinary";
   throw new CoverageError("annualQualifyingPension", "Classify each pension for this state (#696)");
 }
 
@@ -217,4 +223,28 @@ export function vermontSubtraction(context: BaseRuleContext) {
     partial(eligible, joint ? "retirement-limit-joint" : "retirement-limit-other", "retirement-width") +
     partial(military, "military-limit", "military-width")
   );
+}
+
+// IT-201 lines 26, 27 and 29 and IT-225 S-122. Age is measured when each payment arrived.
+// At calendar ages on either side of the half birthday, the annual amount alone is insufficient.
+export function newYorkSubtraction(input: StateBaseInput, params: Fields) {
+  const age = number(params, "pension-age", "years");
+  const cap = number(params, "pension-cap", "USD/year");
+  const amounts = input.filingUnit.adults.map(a => {
+    const pension = a.annualQualifyingPension;
+    if (!pension) return 0;
+    const kind = classification(input.jurisdictionInputs, a.nyPension);
+    if (kind === "taxable" || kind === "ineligible") return 0;
+    if (kind !== "ordinary") return pension;
+    const window = nyPaymentWindow(a, age);
+    if (window === "none") return 0;
+    if (window === "all") return Math.min(pension, cap);
+    if (a.nyAfterBirthday === undefined) {
+      return input.jurisdictionInputs.northeastPensionBound === "exempt" ? Math.min(pension, cap) : 0;
+    }
+    if (a.nyAfterBirthday > pension)
+      throw new CoverageError("nyAfterBirthday", "Qualifying payments exceed the NY pension");
+    return Math.min(a.nyAfterBirthday, cap);
+  });
+  return Math.round(taxableBenefitTotal(input.filingUnit)) + Math.round(decimalSum(...amounts));
 }

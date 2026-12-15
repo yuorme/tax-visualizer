@@ -1,0 +1,42 @@
+p858-ny-it201i:
+  label: IT-201 full-year resident instructions
+  publisher: New York State Department of Taxation and Finance
+  vintage: "2026"
+  url: https://www.tax.ny.gov/forms/current-forms/it/it201i.htm
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p858-ny-it225i:
+  label: IT-225 modifications
+  publisher: New York State Department of Taxation and Finance
+  vintage: "2026"
+  url: https://www.tax.ny.gov/forms/current-forms/it/it225i.htm
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p858-ny-star:
+  label: Enhanced STAR eligibility
+  publisher: New York State Department of Taxation and Finance
+  vintage: "2026"
+  url: https://www.tax.ny.gov/pit/property/star/eligibility.htm
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p858-ny-senior:
+  label: Local senior exemption
+  publisher: New York State Department of Taxation and Finance
+  vintage: "2026"
+  url: https://www.tax.ny.gov/pit/property/exemption/seniorexempt.htm
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p858-pa-retirement:
+  label: Personal income tax guide, Gross compensation
+  publisher: Pennsylvania Department of Revenue
+  vintage: "2026"
+  url: https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/gross-compensation
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p858-ny-form:
+  label: IT-201 resident return, lines 15 and 27
+  publisher: New York State Department of Taxation and Finance
+  vintage: "2025"
+  url: https://www.tax.ny.gov/pdf/2025/inc/it201_2025_fill_in.pdf
+  retrievedOn: "2026-12-15"
+  publicationStatus: final

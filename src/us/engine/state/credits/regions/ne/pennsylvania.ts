@@ -1,7 +1,9 @@
+import type { Fields } from "../../../../federal/parameters.ts";
+import { benefitStatements } from "../../../../federal/seniors.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import { amount, CoverageError, federalLines, number, positive, rows } from "../../shared.ts";
-import type { CreditInput, CreditRegistry } from "../../types.ts";
+import type { CreditComponentDefinition, CreditInput, CreditRegistry } from "../../types.ts";
 import { roundedPercentOf } from "./common.ts";
 
 function qualifyingPayment(input: CreditInput): number {
@@ -20,58 +22,133 @@ function qualifyingPayment(input: CreditInput): number {
   throw new CoverageError(`pa1000.${field}`, "Enter eligible property taxes or rent actually paid");
 }
 
-export const pennsylvaniaCredits: CreditRegistry = {
-  "pa-property-tax-rent-rebate": {
-    order: 130,
-    scope: "filing-unit",
-    calculate: ({ input }, { params }) => {
-      const claim = input.jurisdictionInputs.pa1000;
-      const [applicant, spouse] = input.filingUnit.adults;
-      const age = claim?.claimantAge ?? applicant.age;
-      const spouseAge = claim?.coResidentSpouseAge ?? spouse?.age;
-      const senior = number(params, "ordinary-minimum-age", "years");
-      const eligible =
-        age >= senior ||
-        (spouseAge !== undefined && spouseAge >= senior) ||
-        (claim?.widowedDuringYear && age >= number(params, "widow-widower-minimum-age", "years")) ||
-        (claim?.permanentlyDisabledUnableToWork && age >= number(params, "disabled-minimum-age", "years"));
-      const renter = input.quantities.tenure === "renter";
-      if (!eligible || (renter && claim?.landlordPaidTaxOrPilt === false)) return { amount: 0 };
-      const income = claim?.householdIncomeLine13;
-      if (income === undefined)
-        throw new CoverageError(
-          "pa1000.householdIncomeLine13",
-          "Enter PA-1000 line 13 including the co-resident spouse's income",
-        );
-      const band = rows(params["income-bands-through"], "income-bands-through").find(
-        row => income <= number(row, "income-through", "USD/year"),
+// PA-1000 lines 4–13 count half of Box 5 and gross pension receipts, not Form 1040 AGI.
+// Only the launch example establishes no basis, no other receipts and full-year co-residence.
+function claimInput(input: CreditInput, params: Fields): CreditInput | undefined {
+  const j = input.jurisdictionInputs;
+  const claim = j.pa1000;
+  const adults = input.filingUnit.adults;
+  const renter = input.quantities.tenure === "renter";
+  const launch = j.northeastLaunchClaims && !claim && (renter || j.seniorLaunchParcel);
+  const senior = number(params, "ordinary-minimum-age", "years");
+  const byAge = adults.some(a => a.age >= senior);
+  const eligible = byAge || (claim?.claimantAge ?? 0) >= senior || (claim?.coResidentSpouseAge ?? 0) >= senior;
+  if (renter && claim?.landlordPaidTaxOrPilt === false) return input;
+  const payment = renter
+    ? (claim?.qualifyingRentPaid ??
+      (input.quantities.rentBasis === "actual-qualifying-rent" && j.annualQualifyingRent.status === "available"
+        ? j.annualQualifyingRent.value
+        : undefined))
+    : (claim?.qualifyingPropertyTaxPaid ??
+      (j.annualOwnerTax.status === "available" ? j.annualOwnerTax.value : undefined));
+  const wages = decimalSum(...adults.map(a => a.grossAnnualWages));
+  const bands = rows(params["income-bands-through"], "income-bands-through");
+  const ceiling = number(bands[bands.length - 1], "income-through", "USD/year");
+  const knownZero = payment === 0 || (claim?.householdIncomeLine13 ?? wages) > ceiling;
+  if (knownZero) return;
+  if (
+    !eligible &&
+    !j.northeastLaunchClaims &&
+    claim?.claimantAge === undefined &&
+    !claim?.widowedDuringYear &&
+    !claim?.permanentlyDisabledUnableToWork
+  ) {
+    if (adults.some(a => a.legallyBlind) && claim?.permanentlyDisabledUnableToWork === undefined)
+      throw new CoverageError(
+        "pa1000.permanentlyDisabledUnableToWork",
+        "Confirm PA-1000 permanent disability or SSI eligibility (#794)",
       );
-      if (!band) return { amount: 0 };
-      const payment = qualifyingPayment(input);
-      const maximum = number(band, "rebate", "USD/year");
-      if (renter) {
-        const equivalent = roundProduct(payment, number(params, "rent-as-property-tax-percent", "percent")) / 100;
-        if (equivalent > 0 && claim?.landlordPaidTaxOrPilt === undefined)
-          throw new CoverageError("pa1000.landlordPaidTaxOrPilt", "Confirm landlord property tax or payment in lieu");
-        return { amount: Math.min(maximum, equivalent) };
-      }
-      const base = Math.min(payment, maximum);
-      if (base === payment || income > number(params, "supplement-income-cap", "USD/year")) return { amount: base };
-      const highBurden =
-        decimalProduct(payment, 100) >
-        decimalProduct(income, number(params, "supplement-tax-burden-percent", "percent"));
-      if (!highBurden && claim?.supplementalCityResident === undefined)
-        throw new CoverageError(
-          "pa1000.supplementalCityResident",
-          "Confirm residence in Philadelphia, Pittsburgh or Scranton",
-        );
-      const supplement =
-        highBurden || claim?.supplementalCityResident
-          ? roundProduct(base, number(params, "supplement-base-credit-percent", "percent")) / 100
-          : 0;
-      return { amount: Math.min(payment, decimalSum(base, supplement)) };
-    },
+    if (
+      adults.length === 1 &&
+      adults[0].age >= number(params, "widow-widower-minimum-age", "years") &&
+      claim?.widowedDuringYear === undefined
+    )
+      throw new CoverageError("pa1000.widowedDuringYear", "Confirm PA-1000 widow or widower eligibility (#794)");
+  }
+  if (!launch || !eligible) {
+    if (!byAge || (claim?.claimantAge === undefined && claim?.coResidentSpouseAge === undefined)) return input;
+    // Old saves could specify ages independently. Never suppress an actual senior spouse.
+    return {
+      ...input,
+      jurisdictionInputs: {
+        ...j,
+        pa1000: { ...claim, claimantAge: adults[0].age, coResidentSpouseAge: adults[1]?.age },
+      },
+    };
+  }
+  const benefits = benefitStatements(input.filingUnit);
+  if (benefits.some(b => b.nontaxable === undefined))
+    throw new CoverageError("nontaxable", "Enter net benefits for PA-1000 (#794)");
+  const included = 100 - number(params, "social-security-excluded-percent", "percent");
+  const income = decimalSum(
+    wages,
+    ...adults.map(a => a.annualQualifyingPension ?? 0),
+    ...benefits.map(b => roundProduct(Math.max(0, decimalSum(b.taxable, b.nontaxable ?? 0)), included) / 100),
+  );
+  const paid = renter
+    ? { landlordPaidTaxOrPilt: true, qualifyingRentPaid: amount(j.annualQualifyingRent, "annualQualifyingRent") }
+    : { supplementalCityResident: false, qualifyingPropertyTaxPaid: amount(j.annualOwnerTax, "annualOwnerTax") };
+  return { ...input, jurisdictionInputs: { ...j, pa1000: { ...paid, householdIncomeLine13: income } } };
+}
+
+const rebate: CreditComponentDefinition = {
+  order: 130,
+  scope: "filing-unit",
+  calculate: ({ input }, { params }) => {
+    if (params["senior-household-program"]) {
+      const priced = claimInput(input, params);
+      if (!priced) return { amount: 0 };
+      input = priced;
+    }
+    const claim = input.jurisdictionInputs.pa1000;
+    const [applicant, spouse] = input.filingUnit.adults;
+    const age = claim?.claimantAge ?? applicant.age;
+    const spouseAge = claim?.coResidentSpouseAge ?? spouse?.age;
+    const senior = number(params, "ordinary-minimum-age", "years");
+    const eligible =
+      age >= senior ||
+      (spouseAge !== undefined && spouseAge >= senior) ||
+      (claim?.widowedDuringYear && age >= number(params, "widow-widower-minimum-age", "years")) ||
+      (claim?.permanentlyDisabledUnableToWork && age >= number(params, "disabled-minimum-age", "years"));
+    const renter = input.quantities.tenure === "renter";
+    if (!eligible || (renter && claim?.landlordPaidTaxOrPilt === false)) return { amount: 0 };
+    const income = claim?.householdIncomeLine13;
+    if (income === undefined)
+      throw new CoverageError(
+        "pa1000.householdIncomeLine13",
+        "Enter PA-1000 line 13 including the co-resident spouse's income",
+      );
+    const band = rows(params["income-bands-through"], "income-bands-through").find(
+      row => income <= number(row, "income-through", "USD/year"),
+    );
+    if (!band) return { amount: 0 };
+    const payment = qualifyingPayment(input);
+    const maximum = number(band, "rebate", "USD/year");
+    if (renter) {
+      const equivalent = roundProduct(payment, number(params, "rent-as-property-tax-percent", "percent")) / 100;
+      if (equivalent > 0 && claim?.landlordPaidTaxOrPilt === undefined)
+        throw new CoverageError("pa1000.landlordPaidTaxOrPilt", "Confirm landlord property tax or payment in lieu");
+      return { amount: Math.min(maximum, equivalent) };
+    }
+    const base = Math.min(payment, maximum);
+    if (base === payment || income > number(params, "supplement-income-cap", "USD/year")) return { amount: base };
+    const highBurden =
+      decimalProduct(payment, 100) > decimalProduct(income, number(params, "supplement-tax-burden-percent", "percent"));
+    if (!highBurden && claim?.supplementalCityResident === undefined)
+      throw new CoverageError(
+        "pa1000.supplementalCityResident",
+        "Confirm residence in Philadelphia, Pittsburgh or Scranton",
+      );
+    const supplement =
+      highBurden || claim?.supplementalCityResident
+        ? roundProduct(base, number(params, "supplement-base-credit-percent", "percent")) / 100
+        : 0;
+    return { amount: Math.min(payment, decimalSum(base, supplement)) };
   },
+};
+export const pennsylvaniaCredits: CreditRegistry = {
+  "pa-property-tax-rent-rebate": rebate,
+  "pa-property-tax-rent-rebate-v2": rebate,
   "pa-schedule-dc": {
     order: 100,
     scope: "filing-unit",
