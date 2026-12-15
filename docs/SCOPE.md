@@ -21,6 +21,11 @@ California rental eligibility and Oregon disability certification separately fro
 When owner relief is uncertain, use the gross bill only within the combined $15 limit.
 [California and Oregon worksheets](verification/2026/us/p841.md)
 
+Georgia, North Carolina and South Carolina cover the four 2026 senior profiles in both tenures.
+Personal estimates check pension types, Georgia disability eligibility and net property bills together
+when the missing facts can change yearly tax by more than $15.
+[Georgia and Carolinas worksheets](verification/2026/us/p843.md)
+
 US senior wage-household returns also cover federal, Indiana and North Dakota tax for 2026.
 North Dakota covers wages, classified taxable pensions, Social Security (ND-1 line 15), and Railroad Tier 1
 equivalent benefits (ND-1 line 8). In Retirement → Advanced, each recipient can confirm zero ND exclusions or enter

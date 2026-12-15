@@ -4,8 +4,9 @@ import {
   federallyClaimable,
   outsideWorkingAgeCoverage,
 } from "../../contracts/household.ts";
+import type { WorkerWageBases } from "../../contracts/stages.ts";
 import type { FederalData } from "../../data/schema.ts";
-import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
+import { decimalProduct, decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
 import { byStatus, CoverageError, covered, type Fields, group, number, program } from "./parameters.ts";
 
 export const legacySeniorProgram = "us-federal-senior-return-v1";
@@ -149,7 +150,12 @@ export function taxableSocialSecurityBenefits(unit: FilingUnit, data: FederalDat
   return taxable;
 }
 
-export function seniorReturn(unit: FilingUnit, data: FederalData, agi: number) {
+export function seniorReturn(
+  unit: FilingUnit,
+  data: FederalData,
+  agi: number,
+  workers: readonly WorkerWageBases[] = [],
+) {
   const rule =
     data.incomeTax.status === "available" &&
     data.incomeTax.programs.find(rule => rule.program === seniorProgram || rule.program === legacySeniorProgram);
@@ -164,8 +170,6 @@ export function seniorReturn(unit: FilingUnit, data: FederalData, agi: number) {
   const seniors = unit.adults.filter(a => attainedAge(a) >= minimum);
   const boxes = seniors.length + unit.adults.filter(a => a.legallyBlind).length;
   if (!boxes) return;
-  if (unit.adults.some(federallyClaimable))
-    throw new CoverageError("claimableAsDependent", "Dependent senior or blind filer needs a limited deduction (#696)");
   const additionalStandard = boxes * byStatus(p, "additional-standard", unit.filingStatus);
   const excess = Math.max(0, decimalSum(agi, -byStatus(p, "phaseout-start", unit.filingStatus)));
   const perPerson = Math.max(
@@ -176,6 +180,12 @@ export function seniorReturn(unit: FilingUnit, data: FederalData, agi: number) {
     ),
   );
   const enhanced = decimalProduct(perPerson, seniors.filter(a => a.eligibleSsn).length);
+  const dependentLimit = unit.adults.some(federallyClaimable)
+    ? Math.max(
+        number(p, "dependent-minimum", "USD/year"),
+        decimalSum(totalIncomeWages(workers), number(p, "dependent-earned-increment", "USD/year")),
+      )
+    : undefined;
   // Schedule R boxes 1, 3 and 7. Disability retirement and line 13b income remain outside the wage return.
   const credit = group(p["elderly-credit"], "elderly-credit");
   const initial = seniors.length
@@ -187,6 +197,7 @@ export function seniorReturn(unit: FilingUnit, data: FederalData, agi: number) {
     decimalSum(initial, -decimalProduct(excessAgi, number(credit, "income-reduction", "fraction"))),
   );
   return {
+    dependentLimit,
     additionalStandard,
     enhanced,
     elderlyCredit(taxLimit: number, bound?: NontaxableBenefitBound) {

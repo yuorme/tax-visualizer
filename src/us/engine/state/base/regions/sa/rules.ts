@@ -19,6 +19,7 @@ import {
 } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseRuleWithCandidates } from "../../types.ts";
 import { categories, federalItemized, federalParameters, saltCap, taxPayment } from "./itemized.ts";
+import { retirement } from "./retirement.ts";
 import { careWageAdditions } from "./south-carolina-care.ts";
 import { virginiaCareDeduction } from "./virginia-care.ts";
 
@@ -177,12 +178,15 @@ export function georgia(context: BaseRuleContext): readonly StateTaxBase[] {
   const exclusion = component(context, "ga-retirement-earned-income-exclusion-v1");
   const minimumAge = number(exclusion, "minimum-age", "years");
   const cap = number(exclusion, "earned-income-cap", "USD/year");
-  const retirement = Math.round(
-    input.filingUnit.adults.reduce((sum, adult) => {
-      const wages = input.workers.find(w => w.workerId === adult.id)?.federalIncomeWages ?? 0;
-      return sum + (adult.age >= minimumAge ? Math.min(wages, cap) : 0);
-    }, 0),
-  );
+  const adjustments = program.program === "ga-resident-base-v2" ? retirement(context, { minimumAge, cap }) : undefined;
+  const exclusionAmount =
+    adjustments?.total ??
+    Math.round(
+      input.filingUnit.adults.reduce((sum, adult) => {
+        const wages = input.workers.find(w => w.workerId === adult.id)?.federalIncomeWages ?? 0;
+        return sum + (adult.age >= minimumAge ? Math.min(wages, cap) : 0);
+      }, 0),
+    );
   const itemized =
     input.elections.state === "itemized"
       ? federalItemized(context, byStatus(p, "itemized-salt-cap", input.filingUnit.filingStatus))
@@ -192,8 +196,8 @@ export function georgia(context: BaseRuleContext): readonly StateTaxBase[] {
       input,
       {
         ...income,
-        adjustedGrossIncome: income.adjustedGrossIncome - retirement,
-        subtractions: income.subtractions + retirement,
+        adjustedGrossIncome: income.adjustedGrossIncome - exclusionAmount,
+        subtractions: income.subtractions + exclusionAmount,
         deduction: itemized?.deduction ?? byStatus(p, "standard-deduction", input.filingUnit.filingStatus),
         exemptions: dependentExemptions(
           input,
@@ -201,7 +205,7 @@ export function georgia(context: BaseRuleContext): readonly StateTaxBase[] {
           number(p, "adult-exemption", "USD/year"),
         ),
       },
-      { ...itemized?.lines, retirementEarnedIncomeExclusion: retirement },
+      { ...itemized?.lines, retirementEarnedIncomeExclusion: adjustments ? 0 : exclusionAmount, ...adjustments?.lines },
     ),
   ];
 }
@@ -324,12 +328,20 @@ export function northCarolina(context: BaseRuleContext): readonly StateTaxBase[]
     perChild > 0 && possibleChildren.length
       ? number(federalParameters(context, "us-federal-child-credits-v1"), "child-age-exclusive", "years")
       : 0;
+  const adjustments = program.program === "nc-resident-base-v2" ? retirement(context) : undefined;
+  const subtraction = adjustments?.total ?? 0;
   const childDeduction = perChild * possibleChildren.filter(d => d.age < childAge).length;
   return [
     makeBase(
       input,
-      { ...income, deduction, exemptions: childDeduction + number(p, "personal-exemption", "USD/year") },
-      { ...lines, childDeduction },
+      {
+        ...income,
+        adjustedGrossIncome: income.adjustedGrossIncome - subtraction,
+        subtractions: income.subtractions + subtraction,
+        deduction,
+        exemptions: childDeduction + number(p, "personal-exemption", "USD/year"),
+      },
+      { ...lines, ...adjustments?.lines, childDeduction },
     ),
   ];
 }
@@ -342,7 +354,9 @@ export function southCarolina(context: BaseRuleContext): readonly StateTaxBase[]
   const status = input.filingUnit.filingStatus;
   const agi = Math.round(federalLines(input).adjustedGrossIncome);
   const maximum = byStatus(p, "sciad-maximum", status);
-  const [addition, maxAddition] = program.program === "sc-agi-sciad-base-v2" ? careWageAdditions(context) : [0, 0];
+  const adjustments = program.program === "sc-agi-sciad-base-v3" ? retirement(context) : undefined;
+  const subtraction = adjustments?.total ?? 0;
+  const [addition, maxAddition] = program.program === "sc-agi-sciad-base-v1" ? [0, 0] : careWageAdditions(context);
   const start = byStatus(p, "sciad-phaseout-start", status);
   const end = byStatus(p, "sciad-phaseout-end", status);
   if (end <= start) throw new CoverageError("sciad-phaseout-end", "SCIAD phaseout must have positive width");
@@ -364,7 +378,8 @@ export function southCarolina(context: BaseRuleContext): readonly StateTaxBase[]
       input,
       {
         ...income,
-        adjustedGrossIncome: income.adjustedGrossIncome + addition,
+        adjustedGrossIncome: income.adjustedGrossIncome + addition - subtraction,
+        subtractions: income.subtractions + subtraction,
         additions: income.additions + addition,
         deduction: maximum - reduction,
         exemptions:
@@ -375,6 +390,7 @@ export function southCarolina(context: BaseRuleContext): readonly StateTaxBase[]
           ) + underSix,
       },
       {
+        ...adjustments?.lines,
         sciadReduction: reduction,
         underSixDeduction: underSix,
         ...(addition && { careWageAddition: addition }),

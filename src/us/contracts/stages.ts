@@ -123,6 +123,8 @@ export interface JurisdictionInputs {
   mtRefundsReceived?: number;
   /** Endpoints for comparing fully priced elections when the household lacks the actual facts. */
   pensionFullyExempt?: true;
+  /* A numeric bound is an intermediate additional pension subtraction, in whole dollars. */
+  saRetirementBound?: "ordinary" | "maximum" | number;
   southCentralPensions?: Record<string, "ordinary" | "railroad" | "military" | "taxable">;
   /** Part of an unclassified payment that is fully exempt, before applying recipient limits. */
   southCentralExemptShare?: Record<string, number>;

@@ -1,0 +1,53 @@
+Title: Employer's Withholding Tax Guide 2025
+URL: https://dor.georgia.gov/document/document-document/2025-employers-tax-guide-updated-june-2025/download
+Fetched: 2026-12-14
+SHA-256 of the original: 6c71fba9f8b11cd652ac77bcdf0fa0fa80fc641b45709afff8a582fb04432efe
+Publication date modified: 2026-04-07
+PDF pages: 3 of 49
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 49 ---
+
+J
+J -------------------------------------------------------------------·
+------------------------------------------------------------------- /}
+J -------------------------------------------------------------------·
+-------------------------------------------------------------------,>
+----------------------------------------------·
+------------------------------- -- -- ----------
+INTRODUCTION
+This publication contains information regarding withholding tax filing requirements based on the tax law as of
+January 1, 2025. It includes applicable withholding tax tables, basic definitions, answers to frequently asked
+questions, and references to applicable sections of Title 48 of the Official Code of Georgia Annotated (O.C.G.A.),
+which govern withholding tax requirements. Additional information concerning withholding tax is available at
+https://dor.georgia.gov/withholding
+BUSINESS ELECTRONIC FILING
+TheGeorgiaTaxCenter(GTC)allowsbusinesscustomerstofilereturnsandpay taxeselectronically.Employers
+can filewithholding tax returns and makepayments using this system. See https://gtc.dor.ga.gov for more
+information.
+It ismandatory forbusiness customers who are currently required to submit tax payments viaelectronic
+funds transferto file theirreturnselectronicallythroughGTC.Businesscustomerswho are requiredto submit
+tax paymentsviaelectronicfundstransfermustfilerefundclaimselectronicallythroughGTC.
+Failure to electronicallyfiletherefundclaim shallresultin thedeemedfailure to filetherefund
+claim forall purposes,includingapplyinganystatute,which limitsthetimewhena refund claim
+may be filed.Taxpayers may electronicallyrefilearejectedclaimat anytimewithinthe statute of
+limitations.It is mandatory forwithholding returns that include any series 100 taxcredits to be
+electronicallyfiled. Customersmay voluntarilyuseGTCif theyknowtheirtax-specificidentification(s), zip
+code of the locationaddress, most recent payment and email address. Visit our website at
+dor.georgia.gov for instructions and registration information.
+TELEPHONE ASSISTANCE
+For telephone assistance with GTC, for all tax types, contact our Customer Contact Center at 1-877- 423-6711.
+WHAT'S NEW FOR TAX YEAR 2025
+Georgia Tax Changes Effective January 1, 2025:
+The following change is effective July 1, 2025, but retroactive to taxable years beginning on or after
+January 1, 2025:
+• The income tax rate was reduced from a flat rate of 5.39% to a flat rate of 5.19%.
+Note: Employers must continue to withhold at the rate of 5.39% before the effective date of the
+change and can begin withholding at the new rate of 5.19% starting July 1, 2025.
+Effective January 1, 2024:
+• Georgia standard deductions have increased to $24,000 for taxpayers filing Married Filing Joint and
+$12,000 for Single, Head of Household, and Married Filing Separate taxpayers.
+• The additional deductions for taxpayers who are over the age of 65 and/or blind were eliminated.
+• The dependent deduction was raised from $3000 to $4000.
+3

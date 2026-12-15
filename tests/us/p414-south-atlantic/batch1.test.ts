@@ -62,7 +62,12 @@ test(`${label} files match collector commit e5c15f6 byte for byte, except review
     if ("change" in file) {
       const reviewed = file.path.endsWith("/DE.yaml") ? "#586 review; #587 election wording" : "#586 review";
       const care = file.path.endsWith("/DE.yaml") || file.path.endsWith("/GA.yaml");
-      assert.equal(file.change, care ? `${reviewed}; #765 dependent care` : reviewed, file.path);
+      const seniors = file.path.endsWith("/GA.yaml") || file.path.endsWith("/NC.yaml");
+      assert.equal(
+        file.change,
+        reviewed + (care ? "; #765 dependent care" : "") + (seniors ? "; #843 seniors" : ""),
+        file.path,
+      );
       changed.push(file.path);
     }
   }

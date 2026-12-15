@@ -1,0 +1,70 @@
+Title: SC Information letter #26-23
+URL: https://dor.sc.gov/sites/dor/files/policies/IL26-23.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: 07abab35be891de9ce531acd092ebd378941d3be9a309c8619c16452c545a643
+Publication date modified: 2026-10-02
+PDF pages: 23-24 of 46
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 23 of 46 ---
+
+23
+taxpayer certifies to the SCDOR annually, under penalty of perjury, that they have less than $10,000
+of net depreciated value of business personal property.
+Section 12-37-980 is added to require all business property returns to be filed with the SCDOR. The
+property is subject to the tax imposed by the taxing jurisdiction in which the property is situated.
+Effective Date: July 1, 2026 and first applies to property tax years beginning after 2026.
+Senate Bill 439 (Act No. 122)
+Manufacturing Property Tax Exemption
+Section 12-37-220(B)(52) exempts 42.8571% of the value of manufacturing property from property
+taxes. The exemption is reimbursed by the State to local governments from the Trust Fund for Tax
+Relief. Under 2026 Act 122, the reimbursement cap is increased from $170 million per year to $300
+million per year.
+Effective Date: May 15, 2026 and first applies to property tax years beginning after 2024.
+NEW TEMPORARY PROVISOS
+The following new temporary provisos are effective for the State fiscal year July
+1, 2026 through June 30, 2027, and will expire June 30, 2027, unless reenacted
+by the General Assembly in the next legislative session.
+House Bill 5126, Part IB, Section 117, Proviso 117.217 (Act No. 259)
+Slash Notation
+This temporary proviso requires that, for the property tax year that ends during the current fiscal
+year, every property tax notice or assessment on real property must include an itemized list of any
+homestead exemption received by the taxpayer and a notation of State Legislature Aiding in Saving
+Homes (SLASH), the amount in which the individual’s property tax bill was reduced, and the
+amount, if any, in which the State reimbursed the local taxing jurisdictions on behalf of the
+individual.
+House Bill 5126, Part IB, Section 117, Proviso 117.220 (Act No. 259)
+Homestead Exemption
+Section 12-37-250 provides a $50,000 property tax exemption for the dwelling place of a person
+who has been a South Carolina resident for at least one year and has reached the age of 65, has been
+
+--- PDF page 24 of 46 ---
+
+24
+classified as totally and permanently disabled, or is legally blind. Under this temporary proviso, a
+person who is eligible for the exemption under Section 12-37-250 qualifies for an additional
+$25,000 exemption, increasing the total exemption amount to $75,000. This exemption applies to
+the same real property taxes to which Section 12-37-250 applies. Local taxing jurisdictions will be
+reimbursed for the additional exemption in the same manner they are reimbursed for the exemption
+under Section 12-37-250.
+House Bill 5126, Part IB, Section 117, Proviso 117.222 (Act No. 259)
+Property Tax Bill Payments – Third-Party Authorization
+For taxes billed or due during the 2026-2027 fiscal year, any person including, but not limited to,
+individuals, corporations, associations, nonprofit organizations, or other entities may pay the
+property tax bill for any real or personal property located in South Carolina. County treasurers and
+auditors shall accept payments made on behalf of the property owner of record without requiring
+proof of authorization from the owner. The payment must include the correct tax notice number,
+parcel identification number, or other sufficient identifying information as required by the county.
+Payment by a third-party does not confer any ownership interest, lien rights (beyond standard
+redemption rights under existing law), or other legal claim to the property, except as existing law
+may allow as to adverse possession. Counties may continue to apply standard processing,
+convenience fees, if any, and receipt procedures. This proviso does not authorize a tax collector to
+change, update, or substitute the mailing address for subsequent tax notices unless the property
+owner of record or the owner’s duly authorized agent expressly requested a change.
+House Bill 5126, Part IB, Section 118, Proviso 118.26 (Act No. 259)
+Delinquent Tax Penalty
+No county or municipality in the State shall impose or collect a delinquent tax penalty on any
+personal property tax bill that exceeds the amount of the underlying delinquent tax due. Any penalty
+assessed or collected in violation of this provision shall be refunded to the taxpayer, and no interest
+shall accrue on such improperly assessed penalty.

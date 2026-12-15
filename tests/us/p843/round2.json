@@ -1,0 +1,17 @@
+{
+  "georgia": {
+    "working": {
+      "agi": 110200,
+      "ordinary": { "household": 17836.3, "filed": 3752 },
+      "eligible": { "household": 16330.3, "filed": 2246 }
+    },
+    "combined": {
+      "agi": 140400,
+      "ordinary": { "household": 19970.3, "filed": 2265 },
+      "eligible": { "household": 19951.3, "filed": 2246 }
+    }
+  },
+  "US-NC": { "gross": 3000, "net": 1500 },
+  "US-SC": { "gross": 1800, "net": 1350 },
+  "replacement": { "ordinary": { "household": 25925, "filed": 5367 }, "bailey": { "household": 22733, "filed": 2175 } }
+}
