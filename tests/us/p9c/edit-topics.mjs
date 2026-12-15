@@ -509,17 +509,113 @@ async function exercise(page) {
     .focus();
   assert.match(await page.locator("#tip").textContent(), /railroad.*Annual taxable spending/i);
 
+  const michiganEitc = structuredClone(owner);
+  michiganEitc.home = "US-MI";
+  michiganEitc.filingUnit = {
+    filingStatus: "head-of-household",
+    eligibleForFilingStatus: true,
+    adults: [{ id: "adult-1", age: 29, eligibleSsn: true, grossAnnualWages: 24000 }],
+    dependents: [
+      {
+        id: "child-1",
+        age: 3,
+        eligibleSsn: true,
+        monthsInHome: 12,
+        relationship: "child",
+        fullTimeStudent: false,
+        permanentlyDisabled: false,
+        eitcQualifyingChild: true,
+        childTaxCreditQualifyingChild: true,
+        otherDependentCreditEligible: false,
+      },
+      {
+        id: "child-2",
+        age: 6,
+        eligibleSsn: true,
+        monthsInHome: 12,
+        relationship: "child",
+        fullTimeStudent: false,
+        permanentlyDisabled: false,
+        eitcQualifyingChild: true,
+        childTaxCreditQualifyingChild: true,
+        otherDependentCreditEligible: false,
+      },
+    ],
+  };
+  michiganEitc.household = {};
+  const cityLine = page.locator('#us-estimate [data-line="city-income"]');
+  const cityTip = page.locator("#us-estimate").getByRole("button", { name: "Source for city income tax" });
+  await open(link(michiganEitc));
+  assert.equal(await cityLine.textContent(), "$36 at 0.15% · City returns · Default");
+  const miTipText = await cityTip.getAttribute("data-tip");
+  assert.match(miTipText, /resident schedules/i);
+  assert.doesNotMatch(miTipText, /75000|p812-mi-city/);
+  await fits();
+  await open(link({ ...michiganEitc, homeOverrides: { home: "US-MI", year: 2026, cityEffectivePercentOfGross: 1 } }));
+  assert.equal(await cityLine.textContent(), "$240 at 1% · User-entered");
+
+  const renter = structuredClone(owner);
+  renter.home = "US-MI";
+  renter.tenure = "renter";
+  renter.household = {};
+  const worker = renter.filingUnit.adults[0];
+  Object.assign(worker, { age: 50, grossAnnualWages: 50000 });
+  const viewport = page.viewportSize();
+  await page.setViewportSize({ width: viewport.width, height: 500 });
+  async function checkCityTip(expected) {
+    await open(link(renter));
+    await cityTip.click();
+    const tip = page.locator("#tip");
+    await tip.waitFor();
+    assert.match(await tip.textContent(), expected);
+    assert.equal(await tip.textContent(), await cityTip.getAttribute("data-tip"));
+    assert.ok(
+      await tip.evaluate(el => {
+        const box = el.getBoundingClientRect();
+        return (
+          box.left >= 0 &&
+          box.right <= innerWidth &&
+          box.top >= 0 &&
+          box.bottom <= innerHeight &&
+          el.scrollWidth <= el.clientWidth &&
+          el.scrollHeight <= el.clientHeight
+        );
+      }),
+      "City tooltip must fit the viewport without clipping",
+    );
+    await fits();
+  }
+  await checkCityTip(/^Full-year resident.*Weight filed liabilities by 2025 residents including untaxed areas/);
+  worker.grossAnnualWages = 20000;
+  worker.annualQualifyingPension = 5000;
+  worker.iaSurvivorPensions = [
+    {
+      amount: 5000,
+      beneficiary: "insurable-interest",
+      inheritedIra: true,
+      coveredPublicSafetyPlan: false,
+      decedentWouldQualifyByAgeOrDisability: true,
+    },
+  ];
+  renter.homeOverrides = { home: "US-MI", year: 2026, cityEffectivePercentOfGross: 2 };
+  await checkCityTip(/^\$400\.00 on wages at 2% \(User-entered\).*\$2\.63 on retirement \(City returns\)/);
+  assert.match(
+    await cityLine.textContent(),
+    /^\$402\.63 · \$400\.00 on wages at 2% \(User-entered\) · \$2\.63 on retirement \(City returns\)/,
+  );
+  await page.setViewportSize(viewport);
+
   const michigan = structuredClone(owner);
   michigan.home = "US-MI";
   Object.assign(michigan.filingUnit.adults[0], { age: 50, grossAnnualWages: 0, annualQualifyingPension: 75000 });
-  const cityLine = page.locator('#us-estimate [data-line="city-income"]');
   await open(link(michigan));
   const cityGap = "https://github.com/yuorme/tax-visualizer/issues/821";
   assert.equal(await cityLine.locator("a").getAttribute("href"), cityGap);
   assert.match(await cityLine.textContent(), /IRA or pension/);
+  assert.match(await cityTip.getAttribute("data-tip"), /resident schedules/i);
   await topic("Retirement");
   await select("miCityQualifiedPension-1", "qualified");
-  assert.match(await cityLine.textContent(), /^\$0/);
+  assert.equal(await cityLine.textContent(), "$0 · City returns · Default");
   await topic("Household");
   await select("miCityOtherIncome", "investment");
   assert.match(await cityLine.textContent(), /interest, dividends/);

@@ -66,6 +66,12 @@ export interface JurisdictionInputs {
     tax: ResolvedInput<"USD/year">;
     liabilities: readonly { tax: number; residents: number }[];
   };
+  miCityTax?: {
+    tax: ResolvedInput<"USD/year">;
+    effectivePercentOfGross?: number;
+    wageOverride?: { percent: number; wageTax: number; retirementTax: number };
+    evidence: Evidence;
+  };
   marylandLocality?: NonNullable<UsScenario["homeOverrides"]>["marylandLocality"];
   miFarmland?: NonNullable<UsScenario["homeOverrides"]>["miFarmland"];
   miHomesteadTaxableValueExcludingFarmland?: number;
