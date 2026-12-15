@@ -18,6 +18,10 @@ export const ksClaimSchema = z.strictObject({
   otherHouseholdIncome: money.optional(),
   // Gross line 12, after any personal-use allocation and before the ELG advance.
   eligibleGeneralPropertyTax: money.optional(),
+  // Prior worksheet line 1 across all possible K-40H, K-40PT or K-40SVR claimants, before advance repayment.
+  priorYearRefundAwarded: z.boolean().optional(),
+  // Legacy receipt answers cannot establish a zero award. Keep accepting them alongside saved amounts.
+  priorYearRefundReceived: z.boolean().optional(),
   refundAdvance: money.optional(),
   disabilityVeteranOrSurvivorQualification: z.boolean().optional(),
   otherClaimFiled: z.enum(["K-40PT", "K-40SVR"]).optional(),
@@ -40,14 +44,25 @@ function line15(params: Fields, band: Fields | undefined, grossBill: number) {
 export const kansasHomestead: CreditComponentDefinition = {
   scope: "filing-unit",
   order: 120,
-  calculate({ input }, { params }) {
+  calculate({ input }, program) {
+    const { params } = program;
     if (input.quantities.tenure !== "owner") return { amount: 0 };
     const claim = input.jurisdictionInputs.ksHomestead;
     if (claim?.otherClaimFiled)
       throw new CoverageError("ksPropertyClaim", `Price the filed ${claim.otherClaimFiled} instead of K-40H (#696)`);
 
     const { propertyReliefAlreadyIncluded, annualOwnerTax } = input.jurisdictionInputs;
-    const advance = claim?.refundAdvance ?? 0;
+    // K.S.A. 79-4521(b) limits ELG to the prior refund. The current filing unit cannot establish
+    // prior claimants, dependents or disability. A supplied advance always takes precedence.
+    const omitted = propertyReliefAlreadyIncluded && claim?.refundAdvance === undefined;
+    const noRefund = omitted && claim?.priorYearRefundAwarded === false;
+    const unknownAdvance = omitted && !noRefund;
+    const advance = claim?.refundAdvance ?? (noRefund ? number(params, "advance-without-prior-refund", "USD/year") : 0);
+    const prior = params["advance-without-prior-refund"];
+    const assumption =
+      noRefund && typeof prior === "object" && "status" in prior && prior.status === "available"
+        ? prior.evidence.derivation
+        : undefined;
     const { adults } = input.filingUnit;
     const eligible =
       adults.some(a => a.age - 1 >= number(params, "minimum-age-at-prior-year-end", "years")) ||
@@ -79,8 +94,7 @@ export const kansasHomestead: CreditComponentDefinition = {
       Math.round(claim?.assistance ?? 0) +
       Math.round(claim?.otherHouseholdIncome ?? 0);
     const band = mayQualify ? upperRow(params, "refund-table", line10) : undefined;
-    if (!band && (!propertyReliefAlreadyIncluded || claim?.refundAdvance !== undefined))
-      return { amount: 0, advanceAlreadyReceived: advance };
+    if (!band && !unknownAdvance) return { amount: 0, advanceAlreadyReceived: advance, assumption };
     const grossBill =
       claim?.eligibleGeneralPropertyTax ??
       decimalSum(amount(annualOwnerTax, "annualOwnerTax"), propertyReliefAlreadyIncluded ? advance : 0);
@@ -106,16 +120,30 @@ export const kansasHomestead: CreditComponentDefinition = {
         : band;
     const ordinaryAward = line15(params, ordinaryBand, grossBill);
     // An advance is applied to the first half only. The remaining annual bill bounds a missing advance.
-    const possibleAdvance =
-      propertyReliefAlreadyIncluded && claim?.refundAdvance === undefined
-        ? amount(annualOwnerTax, "annualOwnerTax")
-        : 0;
-    const largestGrossBill = claim?.eligibleGeneralPropertyTax ?? decimalSum(grossBill, possibleAdvance);
+    const possibleAdvance = unknownAdvance ? amount(annualOwnerTax, "annualOwnerTax") : 0;
     const canLoseAward = !eligible || receipts === undefined;
     const leastWithoutAdvance = canLoseAward ? 0 : ordinaryAward;
-    const leastSettlement = (canLoseAward ? 0 : line15(params, ordinaryBand, largestGrossBill)) - possibleAdvance;
-    if (award - leastSettlement > materiality.annualTaxUsd) {
-      if (leastSettlement < leastWithoutAdvance)
+    let leastSettlement = leastWithoutAdvance;
+    let greatestSettlement = award;
+    if (possibleAdvance > 0) {
+      const fixedBill = claim?.eligibleGeneralPropertyTax !== undefined;
+      const include = (candidate: number) => {
+        const gross = fixedBill ? grossBill : decimalSum(grossBill, candidate);
+        const low = canLoseAward ? 0 : line15(params, ordinaryBand, gross);
+        leastSettlement = Math.min(leastSettlement, low - candidate);
+        greatestSettlement = Math.max(greatestSettlement, line15(params, band, gross) - candidate);
+      };
+      // The minimum award can make settlement jump upward on either income band. Check each
+      // whole-dollar advance until line 13 caps out. Beyond the cap (or with filed line 12)
+      // only repayment changes, so the far endpoint covers the rest, including a partial dollar.
+      if (band && !fixedBill) {
+        const untilCap = number(params, "maximum", "USD/year") - Math.round(grossBill);
+        for (let candidate = 1; candidate <= untilCap && candidate < possibleAdvance; candidate++) include(candidate);
+      }
+      include(possibleAdvance);
+    }
+    if (greatestSettlement - leastSettlement > materiality.annualTaxUsd) {
+      if (leastSettlement < leastWithoutAdvance || greatestSettlement > award)
         throw new CoverageError(
           "ksHomestead.refundAdvance",
           "Enter the K-40H advance already credited to the property bill, including zero (https://github.com/yuorme/tax-visualizer/issues/736)",
@@ -135,6 +163,12 @@ export const kansasHomestead: CreditComponentDefinition = {
         "Enter eligible K-40H benefits outside line 4, excluding disability payments (https://github.com/yuorme/tax-visualizer/issues/736)",
       );
     }
-    return { amount: eligible ? ordinaryAward : 0, advanceAlreadyReceived: advance };
+    return {
+      amount: eligible ? ordinaryAward : 0,
+      advanceAlreadyReceived: advance,
+      assumption: unknownAdvance
+        ? `The estimate assumes a $0 Kansas advance because the possible change in annual tax is at most $${materiality.annualTaxUsd}.`
+        : assumption,
+    };
   },
 };

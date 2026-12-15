@@ -1,10 +1,10 @@
-import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
 import { program as federalProgram } from "../../../../federal/parameters.ts";
 import { calculateFederalPayroll } from "../../../../federal/payroll.ts";
+import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { createStateCreditCalculator } from "../../../credits/index.ts";
 import { calculateFederalSubtraction, missouriPremiumAdjustments } from "../../../federal-deduction/index.ts";
 import { roundPercent, roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
-import { moAdditionalStandard, moPensionBounds, moRetirement } from "../../../mo/retirement.ts";
+import { moAdditionalStandard, moRetirement, priceMoBounds } from "../../../mo/retirement.ts";
 import { calculateStateSchedule } from "../../../schedules/index.ts";
 import {
   amount,
@@ -102,37 +102,66 @@ const classifiedBase: StateBaseRuleWithCandidates["calculate"] = context => {
     input.filingUnit.filingStatus === "head-of-household"
       ? number(p, "head-of-household-additional-exemption", "USD/year")
       : number(p, "personal-exemption", "USD/year");
-  const retirement = seniorRules ? moRetirement(input, p, line6, deduction, standardWithBoxes) : undefined;
+  const retirement = seniorRules
+    ? moRetirement(input, p, line6, deduction, standardWithBoxes, options.federalData)
+    : undefined;
+  const { moChart, moAudit } = input.jurisdictionInputs;
   const retirementExemption = retirement?.exemption ?? 0;
-  if (input.filingUnit.filingStatus !== "married-filing-jointly") {
+  const joint = input.filingUnit.filingStatus === "married-filing-jointly";
+  // Only the income-tax election feeds preliminary chart tax back into Schedule A.
+  // Credits against this payment are fixed or limited to liability. MO-PTS is a separate award.
+  const track =
+    moAudit &&
+    !moChart &&
+    input.pass === "preliminary" &&
+    input.elections.federal === "itemized-income-tax" &&
+    !moAudit.preliminary.has(input.elections.state);
+  const beforeRelief = line6 - deduction - (joint ? 0 : exemptions) - Math.round(input.federalTaxSubtraction);
+  const subtotal = (relief: number) => Math.max(0, decimalSum(beforeRelief, -relief));
+  const chartTax = (base: ReturnType<typeof makeBase>, taxableIncome: number) => {
+    const schedule = calculateStateSchedule({ ...input, base: { ...base, taxableIncome } });
+    if (schedule.status === "incomplete") throw new CoverageError(schedule.gaps[0].path, schedule.gaps[0].reason);
+    return schedule.value.taxBeforeCredits;
+  };
+  if (!joint) {
     if (options.filing === "separate-on-one-return")
       throw new CoverageError("filing", "Combined filing needs two spouses");
-    return [
-      base(
-        context,
-        deduction,
-        exemptions + retirementExemption,
-        totalPremiumAdjustment + (retirement?.modifications ?? 0),
-      ),
-    ];
+    const result = base(
+      context,
+      deduction,
+      exemptions + retirementExemption,
+      totalPremiumAdjustment + (retirement?.modifications ?? 0),
+    );
+    if (track) moAudit.preliminary.set(input.elections.state, relief => chartTax(result, subtotal(relief)));
+    if (moChart) result.taxableIncome = subtotal(moChart.relief);
+    return [result];
   }
-  const combined = line6 - (retirement?.modifications ?? 0);
+  const combined = decimalSum(line6, -(retirement?.modifications ?? 0));
   const adultAdjustments: number[] = [];
   const incomes = input.filingUnit.adults.map((a, i) => {
     const workerIndex = input.workers.findIndex(w => w.workerId === a.id);
     const worker = input.workers[workerIndex];
     if (!worker) throw new CoverageError("workers", "Missing spouse wage base");
     const recipient = retirement?.recipients[i];
-    const adjustment = premiumAdjustments[workerIndex] + (recipient?.modification ?? 0);
+    const adjustment = decimalSum(premiumAdjustments[workerIndex], recipient?.modification ?? 0);
     adultAdjustments.push(adjustment);
-    return (
-      Math.round(worker.federalIncomeWages + (recipient?.income ?? 0) + (a.railroadEquivalentBenefits?.taxable ?? 0)) -
-      adjustment
+    const gross = decimalSum(
+      worker.federalIncomeWages,
+      recipient?.income ?? 0,
+      a.railroadEquivalentBenefits?.taxable ?? 0,
     );
+    return decimalSum(Math.round(gross), -adjustment);
   });
-  incomes[0] += combined - incomes.reduce((sum, value) => sum + value, 0);
+  // The first spouse takes the rounding residual. Preserve exact ties at a half percent.
+  incomes[0] = decimalSum(combined, -incomes[1]);
   // MO-1040 assigns 0%/100% when only one spouse has negative income.
-  const firstPercent = combined > 0 ? Math.min(100, roundPercent(Math.max(0, incomes[0]), combined)) : 100;
+  const firstPercent =
+    moChart?.percent ?? (combined > 0 ? Math.min(100, roundPercent(Math.max(0, incomes[0]), combined)) : 100);
+  if (moAudit) {
+    moAudit.joint ??= { combined, firstIncome: incomes[0] };
+    moAudit.percent.min = Math.min(moAudit.percent.min, firstPercent);
+    moAudit.percent.max = Math.max(moAudit.percent.max, firstPercent);
+  }
   const firstShare = firstPercent / 100;
   const deductions = [roundProduct(deduction, firstShare), 0];
   deductions[1] = deduction - deductions[0];
@@ -146,8 +175,12 @@ const classifiedBase: StateBaseRuleWithCandidates["calculate"] = context => {
   const subtraction = Math.round(finiteAmount(input.federalTaxSubtraction, "federalTaxSubtraction"));
   const federalShares = [roundProduct(subtraction, firstShare), 0];
   federalShares[1] = subtraction - federalShares[0];
-  const taxableSubtotal = Math.max(0, combined - deduction - retirementExemption - subtraction);
-  return incomes.map((agi, i) => ({
+  const taxableSubtotal = moChart
+    ? subtotal(moChart.relief)
+    : Math.max(0, decimalSum(combined, -deduction, -retirementExemption, -subtraction));
+  const column = (amount: number, percent: number, i: number) =>
+    roundProduct(amount, (i === 0 ? percent : 100 - percent) / 100);
+  const bases = incomes.map((agi, i) => ({
     ...makeBase(
       input.pass === "final" ? { ...input, federalTaxSubtraction: federalShares[i] } : input,
       {
@@ -168,43 +201,50 @@ const classifiedBase: StateBaseRuleWithCandidates["calculate"] = context => {
         creditOwner: i === 0 ? 1 : 0,
       },
     ),
-    taxableIncome: roundProduct(taxableSubtotal, (i === 0 ? firstPercent : 100 - firstPercent) / 100),
+    taxableIncome: column(taxableSubtotal, firstPercent, i),
     unitId: `state-unit:${input.filingUnit.adults[i].id}`,
     adultIds: [input.filingUnit.adults[i].id],
     filingStatus: "married-filing-separately" as const,
   }));
+  if (track)
+    moAudit.preliminary.set(input.elections.state, (relief, percent) =>
+      bases.reduce((sum, b, i) => sum + chartTax(b, column(subtotal(relief), percent, i)), 0),
+    );
+  return bases;
 };
 
 const calculate: StateBaseRuleWithCandidates["calculate"] = context => {
   const { input } = context;
-  const bounds =
-    context.program.program === "mo-combined-return-v2" && moPensionBounds(input.filingUnit, input.jurisdictionInputs);
-  // The household compares complete deduction elections, including the Schedule A payment.
-  if (!bounds || input.federalCareSource === "household") return classifiedBase(context);
-  const ordinary = classifiedBase({ ...context, input: { ...input, jurisdictionInputs: bounds.ordinary } });
-  const exemptInput = { ...input, jurisdictionInputs: bounds.exempt };
-  // The filed ordinary base consumes its caller's line 12. Recompute that deduction for
-  // the exempt alternative because a military subtraction can change the percentage.
-  if (exemptInput.pass === "final") {
-    const deduction = calculateFederalSubtraction({ ...exemptInput, federal: exemptInput.federal.lines });
-    if (deduction.status === "incomplete") throw new CoverageError(deduction.gaps[0].path, deduction.gaps[0].reason);
-    exemptInput.federalTaxSubtraction = deduction.value;
-  }
-  const exempt = classifiedBase({ ...context, input: exemptInput });
-  const credits = createStateCreditCalculator({ federalData: context.options.federalData });
-  const netTax = (base: (typeof ordinary)[number], facts: typeof input.jurisdictionInputs) => {
-    const filed = { ...input, base, jurisdictionInputs: facts };
-    const schedule = calculateStateSchedule(filed);
-    if (schedule.status === "incomplete") throw new CoverageError(schedule.gaps[0].path, schedule.gaps[0].reason);
-    const tax = credits({ ...filed, schedule: schedule.value });
-    if (tax.status === "incomplete") throw new CoverageError(tax.gaps[0].path, tax.gaps[0].reason);
-    return tax.value.netIncomeTax;
+  if (context.program.program !== "mo-combined-return-v2" || input.federalCareSource === "household")
+    return classifiedBase(context);
+  type Bases = ReturnType<typeof classifiedBase>;
+  const netTaxForBases = (bases: Bases, facts: typeof input.jurisdictionInputs) => {
+    const selectedUnits = bases.map(unitBase => {
+      const schedule = calculateStateSchedule({ ...input, base: unitBase, jurisdictionInputs: facts });
+      if (schedule.status === "incomplete") throw new CoverageError(schedule.gaps[0].path, schedule.gaps[0].reason);
+      return { base: unitBase, schedule: schedule.value };
+    });
+    const credits = createStateCreditCalculator({ federalData: context.options.federalData, selectedUnits });
+    let total = 0;
+    for (const unit of selectedUnits) {
+      const tax = credits({ ...input, ...unit, jurisdictionInputs: facts });
+      if (tax.status === "incomplete") throw new CoverageError(tax.gaps[0].path, tax.gaps[0].reason);
+      total = decimalSum(total, tax.value.netIncomeTax);
+    }
+    return total;
   };
-  const high = netTax(ordinary[0], { ...bounds.ordinary, moPtcAwardBound: "low" });
-  const low = netTax(exempt[0], { ...bounds.exempt, moPtcAwardBound: "high" });
-  if (Math.abs(high - low) > materiality.annualTaxUsd)
-    throw new CoverageError("moPensions", "Identify public, military, railroad and private pensions for MO-A (#794)");
-  return ordinary;
+
+  return priceMoBounds(input.filingUnit, input.jurisdictionInputs, (facts, modified) => {
+    const variant = { ...input, jurisdictionInputs: facts };
+    // Keep the caller's filed line 12 unless a Part 1 subtraction changes the AGI lookup.
+    if (modified && variant.pass === "final") {
+      const deduction = calculateFederalSubtraction({ ...variant, federal: variant.federal.lines });
+      if (deduction.status === "incomplete") throw new CoverageError(deduction.gaps[0].path, deduction.gaps[0].reason);
+      variant.federalTaxSubtraction = deduction.value;
+    }
+    const result = classifiedBase({ ...context, input: variant });
+    return { result, score: () => netTaxForBases(result, facts) };
+  });
 };
 
 /** Missouri combined filing always supplies two tax bases; it is not an optional joint schedule. */
