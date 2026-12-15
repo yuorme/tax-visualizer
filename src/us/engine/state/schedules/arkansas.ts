@@ -38,11 +38,13 @@ export function arkansasDependentClaims(dependents: readonly Dependent[]) {
 
 export function arkansasLowIncomeTax(p: Program, input: ScheduleInput, agi: number): number | undefined {
   if (input.base.election === "itemized" || input.base.filingStatus === "married-filing-separately") return undefined;
+  if (input.base.returnLines.arPensionExemption || input.base.returnLines.arRegularTable) return undefined;
+  const allSources = input.base.returnLines.arAllSourceIncome ?? agi;
   const tables = rows(p.params["low-income-tables"]);
   function lookup(group: string) {
     const table = tables.find(table => table.group === group);
     if (!table) throw new ScheduleGap("Missing eligible low-income table");
-    return agi <= number(rows(table.rows).at(-1)?.through) ? requiredTable(table.rows, agi) : undefined;
+    return allSources <= number(rows(table.rows).at(-1)?.through) ? requiredTable(table.rows, agi) : undefined;
   }
 
   // Act 483 §6 uses the federal head definition for this election. Box 3 still governs the ordinary return.

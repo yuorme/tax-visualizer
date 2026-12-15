@@ -6,7 +6,7 @@ incomeTax:
     status: available
     programs:
       - id: ms-base
-        program: ms-resident-base
+        program: ms-resident-base-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -28,6 +28,9 @@ incomeTax:
             No special allocated charitable-credit gifts, disability or veteran facts are
             assumed, per #425."
         params:
+          senior-age: { status: available, value: 65, unit: years, evidence: &senior { sources: [p4-sc-ms-return], vintage: "2025", basis: published, estimated: false } }
+          additional-exemption: { status: available, value: 1500, unit: USD/year, evidence: *senior }
+          ira-age: { status: available, value: 59.5, unit: years, evidence: { sources: [p836-ms-retirement, p836-periodic], vintage: "2026", basis: published, estimated: false } }
           wage-starting-point: federal-income-wages
           filing-unit-treatment: elect-joint-or-combined-separate-computations
           standard-deduction:
@@ -777,10 +780,27 @@ employeePayroll:
           evidence: *a9
         reason: No mandatory employee payroll program for the launch common case.
 housingCredits:
-  status: inapplicable
-  reason: "Ordinary under-65 non-disabled household: homestead relief is already reflected in ACS paid taxes; no
-    separate general renter income-tax credit appears in resident instructions."
-  evidence: *a2
+  status: available
+  programs:
+    - id: ms-senior-parcel
+      program: ms-senior-parcel-v1
+      stage: housing-credit
+      effective: { from: 2026-01-01, through: 2026-12-31 }
+      filingStatuses: [single, head-of-household, married-filing-jointly]
+      # No additional return credit. The assessor's separate parcel rules are sourced below.
+      evidence: *a2
+      params:
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Mississippi age or disability homestead exemption
+        # The assessor reduces the bill. There is no separate return credit.
+        model-enabled: false
+        additional-exemption:
+          status: available
+          value: 7500
+          unit: USD
+          evidence: &parcel { sources: [p836-ms-home], vintage: "2026", basis: published, estimated: false }
+        assessment-age: { status: available, value: 65, unit: years, evidence: *parcel }
+        assessment-lag: { status: available, value: 1, unit: years, evidence: *parcel }
 localIncome:
   status: available
   countyEffectivePercentOfGross:

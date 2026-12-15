@@ -6,7 +6,7 @@ incomeTax:
     status: available
     programs:
       - id: ar-base
-        program: ar-deduction-election-care-v1
+        program: ar-resident-base-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -24,10 +24,13 @@ incomeTax:
           basis: derived
           estimated: true
           derivation: "Carry resident wage and state-itemization shape from 2025; federal election need not match.
-            Assume ordinary wages, no excluded military/pension income, no qualified tuition/529 contributions
+            Assume ordinary wages and qualified pensions, no military wages, no qualified tuition/529 contributions
             or other special adjustments. Married couples may elect
             separately on one return; allocate deductions by state AGI."
         params:
+          senior-age: { status: available, value: 65, unit: years, evidence: &senior { sources: [p4-sc-ar-return, p836-ar-election], vintage: "2025", basis: published, estimated: false } }
+          retirement-exclusion: { status: available, value: 6000, unit: USD/year, evidence: *senior }
+          ira-age: { status: available, value: 59.5, unit: years, evidence: *senior }
           wage-starting-point: federal-adjusted-gross-income
           section125-excluded: true
           traditional401k-excluded: true
@@ -4834,6 +4837,7 @@ incomeTax:
           - married-filing-separately
         evidence: *a1
         params:
+          additional-box-credit: { status: available, value: 29, unit: USD/year, evidence: *a1 }
           adult-credit:
             status: available
             value: 29
@@ -5091,28 +5095,12 @@ incomeTax:
           not-yet-modelled: true
           unused: true
           launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
-          age65-additional:
-            status: available
-            value: 29
-            unit: USD/year
-            evidence: *a47
-          blind-additional:
-            status: available
-            value: 29
-            unit: USD/year
-            evidence: *a47
           deaf-additional:
             status: available
             value: 29
             unit: USD/year
             evidence: *a47
-          age65-special-additional:
-            status: available
-            value: 29
-            unit: USD/year
-            evidence: *a47
           refundable: false
-          age65-special: additional AR1000F checkbox subject to exclusions in instructions
       - id: ar-unused-other-state-tax
         program: unmodelled-other-state-tax
         stage: state-credit
@@ -5191,6 +5179,22 @@ employeePayroll:
 housingCredits:
   status: available
   programs:
+    - id: ar-senior-parcel
+      program: ar-senior-parcel-v1
+      stage: housing-credit
+      effective: { from: 2026-01-01, through: 2026-12-31 }
+      filingStatuses: [single, head-of-household, married-filing-jointly]
+      evidence: &parcel
+        sources: [p836-ar-repeal, p836-ar-home, p4-sc-ar-homestead, p584-ar-act307]
+        vintage: "2026"
+        basis: published
+        estimated: false
+      params:
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Arkansas frozen assessment and homestead credit
+        # The assessor reduces the bill. There is no separate return credit.
+        model-enabled: false
+        payment-year-credit: { status: available, value: 600, unit: USD/year, evidence: *parcel }
     - id: ar-unused-homestead-increase
       program: unmodelled-homestead-increase
       stage: housing-credit

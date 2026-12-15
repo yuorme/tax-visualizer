@@ -1,0 +1,51 @@
+Title: Alabama age rule in Frost, 153 Ala 664
+URL: https://www.courts.michigan.gov/4a4bfc/siteassets/case-documents/uploads/opinions/final/coa/20140227_c312056%2861%29_rptr_33o-312056-final.pdf
+Fetched: 2026-12-14
+SHA-256 of the original: f44e8512d269248a20108a4bc4f7d5bd4072f7267ca6c6ac13330ef658ad4341
+Publication date modified: 2014-08-21
+PDF pages: 16 of 31
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 16 of 31 ---
+
+-16-
+S Ct at 2461-2463; 183 L Ed 2d at 415-417. In neither defendant’s case was it necessary to
+precisely calculate the defendant’s age according to either the common-law rule of age
+calculation or the birthday rule. Both of the defendants were 14 years old at the time of their
+respective crimes.
+Were it to have considered the issue, we believe the Supreme Court would have found the
+underlying law in Arkansas and Alabama (regarding age calculation) muddled and worthy of
+distinguishing and clarifying. The Arkansas Juvenile Code, for example, defines a “juvenile” in
+pertinent part as “an individual who is . . . [f]rom birth to eighteen (18) years of age . . . or [who
+is] [a]djudicated delinquent . . . prior to eighteen (18) years of age and for whom the juvenile
+division of circuit court retains jurisdiction[.]” Ark Code Ann 9-27-303. It does not indicate
+how age is to be calculated. The court in Allen v Baird, 208 Ark 975; 188 SW2d 505 (1945), in
+considering statutory age eligibility requirements for employment in the Little Rock police and
+fire departments, used language consistent with the birthday rule in concluding that persons are
+not “over” a given age “until they reach their [next] birthday.” Id. at 977.10 The court provided
+no analysis, however, and the circumstances presented no need for a pinpoint computation of
+time.
+In Alabama, by contrast, the courts had long endorsed the common-law rule of age
+calculation. See Frost, 153 Ala at 664 (“[A] person reaches a designated age on the day
+preceding the anniversary of his birth.”). The subsequently adopted Alabama Juvenile Justice
+Act, Ala Code 12-15-102, however, establishes juvenile court jurisdiction over a “minor” and
+“child.” It defines “child” in § 12-15-102(3) as “[a]n individual under the age of 18 years, or
+under 21 years of age and before the juvenile court for a delinquency matter arising before that
+individual’s 18th birthday.” Id. Further, “[w]here a delinquency petition alleges that an
+individual, prior to the individual’s 18th birthday, has committed an offense for which there is no
+statute of limitations . . . , the term child also shall include the individual subject to the petition,
+regardless of the age of the individual at the time of filing.” Id. Although we are not aware that
+the Alabama Legislature has expressly abrogated the common-law rule, its use of the term
+“birthday” in this context suggests that it may consider a birthday to be the date on which age
+changes.11
+10 We note that the holding in Allen is expressly contrary to the holding of our Michigan
+Supreme Court in Bay Trust Co v Agricultural Life Ins Co, 279 Mich 248, 252; 271 NW 749
+(1937), discussed later in this opinion.
+11 The Alabama code further defines a “minor” as “[a]n individual who is under the age of 19
+years and who is not a child within the meaning of this chapter.” Ala Code 12-15-102(18).
+While this provision does not address when an individual reaches the age of 19, the court in
+Alabama Dep’t of Mental Health v ECJ, 84 So 3d 926 (Ala Civ App, 2011), concluded that “the
+juvenile court’s . . . commitment order necessarily expired when E.C.J. reached the age of 19”
+and that the “juvenile court erred in holding that its . . . order remained in effect beyond E.C.J.’s
+19th birthday . . . .” Id. at 929-930. Whether the court intended to expressly endorse the

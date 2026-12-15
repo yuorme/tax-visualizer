@@ -1108,6 +1108,9 @@ export function fieldsFor(
             delete adult.mePension;
             delete adult.maPension;
             delete adult.vtPension;
+            delete adult.alPension;
+            delete adult.arPension;
+            delete adult.msPension;
             delete adult.azPension;
             delete adult.idPension;
             delete adult.idRailroadNet;
@@ -1193,16 +1196,31 @@ export function fieldsFor(
           ["US-ME", "mePension"],
           ["US-MA", "maPension"],
           ["US-VT", "vtPension"],
+          ["US-AL", "alPension"],
+          ["US-AR", "arPension"],
+          ["US-MS", "msPension"],
           ["US-AZ", "azPension"],
           ["US-ID", "idPension"],
           ["US-NM", "nmPension"],
         ] as const) {
           if (s.home !== state && view.destination !== state && !adult[key]) continue;
-          const options: [string, string][] = [
-            ["ordinary", state === "US-ME" ? "Eligible ordinary pension" : "Ordinary taxable pension"],
-            ["railroad", "Railroad pension"],
-            ["military", state === "US-ID" ? "Military, ordinary age test" : "Eligible military retirement"],
-          ];
+          const ordinary =
+            state === "US-MS"
+              ? "Exempt retirement payment"
+              : state === "US-AR"
+                ? "Eligible pension or IRA"
+                : state === "US-ME"
+                  ? "Eligible ordinary pension"
+                  : "Ordinary taxable pension";
+          const options: [string, string][] = [["ordinary", ordinary]];
+          if (state !== "US-MS")
+            options.push(
+              ["railroad", "Railroad pension"],
+              ["military", state === "US-ID" ? "Military, ordinary age test" : "Eligible military retirement"],
+            );
+          if (state === "US-AR") options.push(["taxable", "Taxable early distribution"]);
+          if (state === "US-MS") options.push(["taxable", "Taxable distribution or deferred compensation"]);
+          if (state === "US-AL") options.push(["defined-benefit", "Exempt defined benefit plan"]);
           if (state === "US-ME") options.push(["ineligible", "Ineligible pension or early distribution"]);
           if (state === "US-MA")
             options.push(
@@ -1225,7 +1243,7 @@ export function fieldsFor(
             `${key}-${n}`,
             `Earner ${n} ${state.slice(3)} pension type`,
             adult[key],
-            s.seniorResidence && adults.some(outsideWorkingAgeCoverage) ? options[0][1] : "Unclassified",
+            assumedSeniorResidence(s, state)?.ordinaryPrivatePension ? ordinary : "Unclassified",
             options,
             v => {
               if (key === "idPension" && v !== "railroad") {
@@ -1243,6 +1261,18 @@ export function fieldsFor(
                   : state === "US-VT"
                     ? " Other public plans require contributions on government earnings outside Social Security."
                     : "") +
+              (state === "US-AL"
+                ? " Ordinary includes defined contribution payments. Choose exempt for a qualifying defined benefit plan."
+                : "") +
+              (state === "US-AR"
+                ? " Ordinary means eligible employment pensions or qualifying IRA distributions."
+                : "") +
+              (state === "US-AR" || state === "US-MS"
+                ? " Select taxable for early IRA payments that do not qualify for the state exemption, even if the federal penalty was waived."
+                : "") +
+              (state === "US-MS"
+                ? " Select taxable for deferred compensation if you did not qualify for other retirement income when paid."
+                : "") +
               (state === "US-ID"
                 ? " Eligible plans include qualifying CSRS, FSRDS, Idaho firefighter and city police benefits. FERS is ordinary. Military employment must itself require a federal return."
                 : ""),

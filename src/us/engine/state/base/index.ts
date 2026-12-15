@@ -10,6 +10,7 @@ import { pilotRules } from "./pilot.ts";
 import { rules as midwest } from "./regions/mw/index.ts";
 import { rules as northeast } from "./regions/ne/index.ts";
 import { rules as southAtlantic } from "./regions/sa/index.ts";
+import { filedPensionContext } from "./regions/sc/filed.ts";
 import { rules as southCentral } from "./regions/sc/index.ts";
 import { rules as west } from "./regions/w/index.ts";
 import { westPensionType } from "./regions/w/retirement.ts";
@@ -42,7 +43,9 @@ const westRetirementBases = new Set([
   "ut-resident-agi-base-v2",
 ]);
 
+const southCentralRetirement = ["al-resident-base-v2", "ar-resident-base-v2", "ms-resident-base-v2"];
 const verifiedBenefitBases = new Set([
+  ...southCentralRetirement,
   ...westRetirementBases,
   "me-resident-base-v2",
   "ma-resident-base-v2",
@@ -79,7 +82,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       registry[id] = rule;
     }
   }
-  function resolve(input: StateBaseInput, options: StateBaseOptions) {
+  function resolve(input: StateBaseInput, options: StateBaseOptions, direct: boolean) {
     validateWorkerIds(input.filingUnit, input.workers);
     if (input.pass !== input.federal.pass || (input.pass === "preliminary" && input.federalTaxSubtraction !== 0)) {
       throw new CoverageError(
@@ -126,6 +129,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
             "me-resident-base-v2",
             "ma-resident-base-v2",
             "vt-resident-base-v2",
+            ...southCentralRetirement,
             "dc-resident-base-2026-v3",
             "il-resident-income-v2",
             "ia-resident-income-v4",
@@ -181,12 +185,17 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       throw new CoverageError("deductionAllocation", "Spouse allocation requires separate filing on one return");
     }
     const context: BaseRuleContext = { input, options, programs, program: bases[0].program };
-    return { rule: bases[0].rule, context };
+    return {
+      rule,
+      context: southCentralRetirement.includes(context.program.program)
+        ? filedPensionContext(context, rule, direct)
+        : context,
+    };
   }
 
   const calculate = (input: StateBaseInput, options: StateBaseOptions = {}): Covered<readonly StateTaxBase[]> =>
     covered(() => {
-      const resolved = resolve(input, options);
+      const resolved = resolve(input, options, true);
       if (resolved.bases) return resolved.bases;
       const formula = typeof resolved.rule === "function" ? resolved.rule : resolved.rule.calculate;
       return formula(resolved.context);
@@ -197,7 +206,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     options: Omit<StateBaseOptions, "filing" | "deductionAllocation"> = {},
   ): Covered<Iterable<StateBaseCandidate>> =>
     covered(() => {
-      const resolved = resolve(input, options);
+      const resolved = resolve(input, options, false);
       if (resolved.bases) return [{ filing: "federal-unit", bases: resolved.bases }];
       if (typeof resolved.rule === "function") {
         return [{ filing: "federal-unit", bases: resolved.rule(resolved.context) }];

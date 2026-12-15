@@ -1,0 +1,55 @@
+Title: IRS Topic 558
+URL: https://www.irs.gov/taxtopics/tc558
+Fetched: 2026-12-15
+SHA-256 of the original: 9596c3b83f79e6d020d2662225e09d78e07a323dad4d497c9d16dbee72a17e08
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+To discourage the use of retirement funds for purposes other than normal retirement, the law imposes a 10% additional tax on certain early distributions from certain retirement plans. The additional tax is equal to 10% of the portion of the distribution that's includible in gross income. Generally, early distributions are those you receive from a qualified retirement plan or deferred annuity contract before reaching age 59½. The term qualified retirement plan means:
+
+- A qualified employee plan under section 401(a), such as a section 401(k) plan
+- A qualified employee annuity plan under section 403(a)
+- A tax-sheltered annuity plan under section 403(b) for employees of public schools or tax-exempt organizations, or
+- An individual retirement account under section 408(a) or an individual retirement annuity under section 408(b) (IRAs)
+
+In general, an eligible state or local government section 457 deferred compensation plan isn't a qualified retirement plan and any distribution from such plan isn't subject to the 10% additional tax on early distributions. However, any distribution attributable to amounts the section 457 plan received in a direct transfer or rollover from one of the qualified retirement plans listed above would be subject to the 10% additional tax.
+
+## Exceptions to the 10% additional tax
+
+Distributions that aren't taxable, such as distributions that you roll over to another qualified retirement plan, aren't subject to this 10% additional tax. For more information on rollovers, refer to Topic no. 413 and visit Do I need to report the transfer or rollover of an IRA or retirement plan on my tax return?
+
+There are certain exceptions to this 10% additional tax. The exceptions below apply to distributions from a qualified plan other than an IRA.
+
+- Distributions made as part of a series of substantially equal periodic payments over your life expectancy or the life expectancies of you and your designated beneficiary. If these distributions are from a qualified plan other than an IRA, you must separate from service with this employer before the payments begin for this exception to apply.
+- Distributions made because you're totally and permanently disabled.
+- Distributions made to you because you are terminally ill.
+- Distributions made to your beneficiary or estate on or after your death.
+- Distributions made to you after you separated from service with your employer after attainment of age 55.
+- Distributions made to a qualified public safety employee from a governmental plan (within in the meaning of section 414(d)) provided that the qualified public safety employee has separated from service during or after the year in which they attained age 50 or 25 years of service under the plan, whichever is earlier.
+- Distributions made from a plan described in clause (iii), (iv), or (vi) of section 402(c)(8)(B) to an employee who provides firefighting services and who separated from service in or after the year in which they attained age 50 or 25 years of service, whichever is earlier.
+- Distributions made to an alternate payee who is the spouse or former spouse of the participant pursuant to a qualified domestic relations order.
+- Distributions to the extent you have deductible medical expenses that exceed 7.5% of your adjusted gross income whether or not you itemize your deductions for the year. For more information on medical expenses, refer to Topic no. 502.
+- From an employer plan under a written election that provides a specific schedule for distribution of your entire interest if, as of March 1, 1986, you had separated from service and had begun receiving payments under the election.
+- Distributions of dividends from employee stock ownership plans.
+- Distributions made due to an IRS levy of the plan under section 6331.
+- Distributions that are qualified reservist distributions. Generally, these are distributions made to individuals called to active duty for at least 180 days after September 11, 2001.
+- Phased retirement annuity payments made to federal employees (see Publication 721 for more information on the phased retirement program).
+- Distributions up to $5,000 made to you from a defined contribution plan if the distribution is a qualified birth or adoption distribution.
+- Distributions from a pension-linked emergency savings account (applies to distributions made after 12/31/2023).
+- Distributions made to qualified individuals who sustain an economic loss by reason of a federally declared disaster where they live.
+- Distributions to victims of domestic abuse by a spouse or domestic partner (applies to distributions made after 12/31/2023).
+- Distributions made for personal or family emergency expenses (applies to distributions made after 12/31/2023).
+- Distributions that are permissible withdrawals from a plan with automatic enrollment features.
+
+For more information, refer to Publication 575, Pension and Annuity Income and Instructions for Form 5329 PDF. Refer to Topic no. 557 for information on the tax on early distributions from IRAs.
+
+## Reporting the 10% additional tax
+
+Report the 10% additional tax on Schedule 2 (Form 1040), Additional Taxes PDF and attach to your Form 1040, U.S. Individual Income Tax Return or Form 1040-SR, U.S. Tax Return for Seniors. You must also file Form 5329, Additional Taxes on Qualified Plans (Including IRAs) and Other Tax-Favored Accounts if:
+
+- Your distribution is subject to the tax and distribution code 1 isn't shown in the appropriate box of Form 1099-R, Distributions From Pensions, Annuities, Retirement or Profit-Sharing Plans, IRAs, Insurance Contracts, etc., or
+- One of the exceptions applies but the box labeled "Distribution Code(s)" doesn't identify an exception or if the code shown is incorrect. On the other hand, you don't need to file Form 5329 if your distribution is subject to the 10% additional tax and a distribution code 1 shows in the appropriate box. In this case, enter the 10% additional tax on line 8 of Schedule 2 (Form 1040) PDF and check the box to indicate you are not liable to file Form 5329.
+
+## Tax withholding and estimated tax
+
+Distributions from a qualified retirement plan are subject to federal income tax withholding; however, if your distribution is subject to the 10% additional tax, your withholding may not be enough. You may have to make estimated tax payments. For more information on withholding and estimated tax payments, refer to Publication 505, Tax Withholding and Estimated Tax.

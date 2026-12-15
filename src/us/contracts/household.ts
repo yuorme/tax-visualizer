@@ -41,6 +41,9 @@ const workerSchema = z.strictObject({
   maPension: z.enum(["ordinary", "exempt", "reciprocal", "military", "railroad"]).optional(),
   vtVeteran: z.boolean().optional(),
   vtPension: z.enum(["ordinary", "csrs", "other", "military", "railroad"]).optional(),
+  alPension: z.enum(["ordinary", "defined-benefit", "military", "railroad"]).optional(),
+  arPension: z.enum(["ordinary", "military", "railroad", "taxable"]).optional(),
+  msPension: z.enum(["ordinary", "taxable"]).optional(),
   azPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
   idFoodMonths: nonnegativeSchema.int().max(12).optional(),
   // Form RRB-1099-R Box 7 less Box 8, distinct from the taxable pension.
