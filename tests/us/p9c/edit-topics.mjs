@@ -125,6 +125,124 @@ async function exercise(page) {
   assert.equal(await total(), netTotal);
   await fits();
 
+  const district = structuredClone(owner);
+  district.home = "US-DC";
+  district.household = { annualMiles: 0, annualTaxableSpending: 0 };
+  Object.assign(district.filingUnit.adults[0], { age: 70, grossAnnualWages: 80050 });
+  district.homeOverrides = {
+    home: district.home,
+    year: district.year,
+    annualPropertyBill: 2550,
+    dcScheduleH: { claimantAge: 69, claimantId: "owner" },
+  };
+  await open(link(district));
+  await topic("Home");
+  assert.equal(await field("dcClaimant").inputValue(), "saved");
+  assert.match(await page.locator("#us-estimate").textContent(), /saved Schedule H age/);
+  await select("dcClaimant", "adult:owner");
+  assert.equal(await total(), "$18,933");
+  assert.deepEqual((await share()).homeOverrides.dcScheduleH, { claimantId: "owner" });
+  await select("dcClaimant", "");
+  assert.equal((await share()).homeOverrides.dcScheduleH, undefined);
+  district.homeOverrides.dcScheduleH = { claimantId: "removed", eligibleClaimantIds: ["removed"] };
+  await open(link(district));
+  await topic("Home");
+  await select("dcClaimant", "adult:owner");
+  await select("dcEligible", "adult:owner");
+  assert.equal(await total(), "$18,933");
+  await level("Advanced");
+  await select("relief", "false");
+  assert.equal(
+    await page.locator('#us-estimate [data-line="property"] a').getAttribute("href"),
+    "https://github.com/yuorme/tax-visualizer/issues/794",
+  );
+  await select("relief", "true");
+  await select("dcDisabledOwner", "true");
+  await select("dcDisabilityClaimants", "adult:owner");
+  assert.deepEqual((await share()).homeOverrides.dcDisabilityClaimants, ["owner"]);
+  await select("dcDisabledOwner", "");
+  assert.equal(await field("dcDisabilityClaimants").inputValue(), "adult:owner");
+  await select("dcDisabilityClaimants", "");
+  await fill("dcPropertyTaxPaid", 0);
+  assert.equal((await share()).homeOverrides.dcPropertyTaxPaid, 0);
+  await fill("dcIncomeTaxPaid", 4000);
+  assert.equal((await share()).homeOverrides.dcIncomeTaxPaid, 4000);
+  await select("tenure", "renter");
+  assert.equal(await field("dcPropertyTaxPaid").inputValue(), "0");
+  await fill("monthlyQualifyingRent", 1200);
+  await select("subsidy", "subsidized");
+  await select("dcTaxableRental", "true");
+  await fill("annualRentalSupplement", 100);
+  await fill("finalDcRentalMonths", 6);
+  await fill("priorDcOwnerMonths", 6);
+  await fill("annualPropertyBill", 675);
+  assert.equal(await total(), "$16,828");
+  assert.equal((await share()).homeOverrides.dcScheduleH.priorDcOwnerMonths, 6);
+  await fits();
+  await topic("Retirement");
+  await level("Advanced");
+  await fill("annualQualifyingPension-1", 20000);
+  await fill("dcSurvivor-1", 10000);
+  assert.equal((await share()).filingUnit.adults[0].dcGovernmentSurvivorBenefits, 10000);
+  await fits();
+  const formerHome = structuredClone(district);
+  formerHome.tenure = "renter";
+  formerHome.housingSubsidyStatus = "unsubsidized";
+  formerHome.homeOverrides = { home: "US-DC", year: 2026, dcIncomeTaxPaid: 0 };
+  Object.assign(formerHome.household, { monthlyQualifyingRent: 1600, annualCharitableGifts: 25000 });
+  await open(link(formerHome));
+  await topic("Home");
+  await level("Advanced");
+  assert.equal(await total(), "$13,245");
+  await fill("dcPropertyTaxPaid", 4000);
+  assert.equal(await total(), "$12,505");
+  assert.equal((await share()).homeOverrides.dcPropertyTaxPaid, 4000);
+  delete formerHome.household.annualCharitableGifts;
+  Object.assign(formerHome.filingUnit.adults[0], {
+    age: 63,
+    grossAnnualWages: 0,
+    annualQualifyingPension: 50000,
+    dcGovernmentSurvivorBenefits: 0,
+    socialSecurityBenefits: { gross: 10000, taxable: 8500, nontaxable: 1500 },
+  });
+  await open(link(formerHome));
+  await topic("Home");
+  await level("Advanced");
+  assert.equal(await total(), "$5,830");
+  await select("dcDisabilityClaimants", "adult:owner");
+  assert.equal(await total(), "$5,230");
+  assert.deepEqual((await share()).homeOverrides.dcDisabilityClaimants, ["owner"]);
+  await fits();
+  const sharedRent = structuredClone(district);
+  sharedRent.tenure = "renter";
+  sharedRent.housingSubsidyStatus = "unsubsidized";
+  sharedRent.household.monthlyQualifyingRent = 1400;
+  sharedRent.filingUnit.filingStatus = "married-filing-jointly";
+  sharedRent.filingUnit.adults = [70, 69].map((age, i) => ({
+    ...district.filingUnit.adults[0],
+    id: `payer-${i}`,
+    age,
+    grossAnnualWages: 25000,
+  }));
+  delete sharedRent.homeOverrides;
+  await open(link(sharedRent));
+  await topic("Home");
+  await level("Advanced");
+  await select("dcEligible", "all");
+  await fill("monthlyQualifyingRent", 4200);
+  assert.equal(await total(), "$2,788");
+  await select("dcClaimant", "adult:payer-0");
+  assert.match(await page.locator("#us-estimate").textContent(), /share of the final rent/);
+  await select("dcClaimant", "");
+  await fill("monthlyQualifyingRent", 1400);
+  await fill("dcRentShare", 200);
+  assert.equal(await total(), "$3,383");
+  assert.deepEqual((await share()).homeOverrides.dcScheduleH.rentShare, { id: "payer-0", monthly: 200 });
+  await select("dcDisabilityClaimants", "all");
+  await page.selectOption("#us-filing", "single");
+  await settled();
+  assert.deepEqual((await share()).homeOverrides.dcDisabilityClaimants, ["payer-0"]);
+  await fits();
   await open(link({ ...owner, home: "US-NE", seniorResidence: "launch-2026", household: {} }));
   await topic("Home");
   await level("Advanced");

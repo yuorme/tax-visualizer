@@ -29,6 +29,7 @@ acceptance:
 
 # Engine messages that still cite a closed issue, and the open issue that now tracks the work.
 replacedIssues:
+  "702": 794
   "703": 739
 
 # Open issues for blockers whose own reason names none, keyed by "<jurisdiction>:<path>" or by path alone.
@@ -467,7 +468,8 @@ profiles:
   - id: single-senior-retired
     label: Single senior with Social Security and a pension
     tenures: [owner, renter]
-    netRefundPossible: false
+    # DC Schedule H can exceed the renter's sales and fuel taxes (p702.md).
+    netRefundPossible: true
     filingUnit:
       filingStatus: single
       eligibleForFilingStatus: true
@@ -489,7 +491,8 @@ profiles:
   - id: mfj-senior-retired
     label: Senior couple with Social Security and pensions
     tenures: [owner, renter]
-    netRefundPossible: false
+    # DC Schedule H can exceed the renters' sales and fuel taxes (p702.md).
+    netRefundPossible: true
     filingUnit:
       filingStatus: married-filing-jointly
       eligibleForFilingStatus: true

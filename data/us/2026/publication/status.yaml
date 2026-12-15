@@ -165,45 +165,9 @@ jurisdictions:
         profiles:
           - every launch profile
       - check: complete
-        path: annualPropertyBill
-        issues:
-          - 702
-        reason: Enter the actual DC property bill after applicable owner relief (#702)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner
-      - check: complete
-        path: annualQualifyingPension
-        issues:
-          - 702
-        reason: DC pension and survivor exclusions need the pension type (#702)
-        profiles:
-          - mfj-senior-retired/renter
-          - single-senior-retired/renter
-          - single-senior-working-pension/renter
-      - check: complete
-        path: filingUnit.adults
-        issues:
-          - 724
-        reason: State treatment of taxable Social Security or railroad benefits is unverified for this destination (#724)
-        profiles:
-          - mfj-senior-working/renter
-      - check: complete
-        path: property
-        issues:
-          - 702
-        reason: Enter the actual DC property bill after applicable owner relief (#702)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner
-      - check: complete
         path: quantities.housingSubsidyStatus
         issues:
-          - 702
+          - 794
         reason: Enter the rental supplement and whether the property is a taxable private rental (#702)
         profiles:
           - hoh-child-care/renter
@@ -215,7 +179,7 @@ jurisdictions:
       - check: complete
         path: quantities.qualifyingRentMonths
         issues:
-          - 702
+          - 794
         reason: Enter the final lease and earlier DC housing history (#702)
         profiles:
           - single/renter

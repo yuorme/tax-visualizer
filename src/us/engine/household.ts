@@ -191,16 +191,6 @@ function calculateBar(
     if (bill.status === "missing" && bill.path) throw new CoverageError(bill.path, bill.reason);
     if (seniorProgram) return checkSeniorRebates(scenario, data, seniorProgram);
     if (!senior || jurisdiction === "US-ND") return;
-    if (jurisdiction === "US-DC") {
-      if (inputs.annualOwnerTax.status === "missing")
-        throw new CoverageError("annualPropertyBill", inputs.annualOwnerTax.reason);
-      if (filingUnit.adults.some(a => a.annualQualifyingPension))
-        throw new CoverageError(
-          "annualQualifyingPension",
-          "DC pension and survivor exclusions need the pension type (#702)",
-        );
-      return;
-    }
     if (jurisdiction !== "US-IN")
       throw new CoverageError(
         "filingUnit.adults.age",
