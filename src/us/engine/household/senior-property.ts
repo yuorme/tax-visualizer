@@ -171,12 +171,8 @@ export function resolveSeniorProperty(
   if (bill.origin === "User-entered" && ["US-MT", "US-AL", "US-AR", "US-MS"].includes(data.jurisdiction))
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
-    if (data.jurisdiction === "US-TX") return inputs;
-    if (
-      ["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM", "US-MN", "US-WI"].includes(
-        data.jurisdiction,
-      )
-    )
+    if (["US-TX", "US-MN", "US-WI"].includes(data.jurisdiction)) return inputs;
+    if (["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction))
       return { ...inputs, propertyReliefAlreadyIncluded: true };
   }
   return {

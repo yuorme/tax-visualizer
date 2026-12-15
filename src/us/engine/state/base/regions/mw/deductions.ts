@@ -1,15 +1,5 @@
-import { benefitStatements } from "../../../../federal/seniors.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
-import {
-  byStatus,
-  CoverageError,
-  dependentExemptions,
-  excess,
-  federalLines,
-  group,
-  number,
-  requireElection,
-} from "../../shared.ts";
+import { byStatus, dependentExemptions, excess, federalLines, group, number, requireElection } from "../../shared.ts";
 import type { StateBaseFormula } from "../../types.ts";
 import {
   base,
@@ -98,23 +88,6 @@ export const minnesota: StateBaseFormula = context => {
       : 0;
   if (!retirement) return [base(context, deduction, exemptions, subtraction)];
   const result = base(context, deduction, exemptions, subtraction + retirement.amt + retirement.elderly);
-  // A filed base has no outer election comparison. M1R never enters AMT, so a
-  // deduction already covering both regular bases proves the same liability.
-  if (
-    input.jurisdictionInputs.mnMaximumBox5 === undefined &&
-    benefitStatements(input.filingUnit).some(b => b.nontaxable === undefined)
-  ) {
-    const other = minnesotaRetirement(
-      { ...context, input: { ...input, jurisdictionInputs: { ...input.jurisdictionInputs, mnMaximumBox5: true } } },
-      agi,
-    );
-    if (
-      other.amt !== retirement.amt ||
-      base(context, deduction, exemptions, subtraction + other.amt + other.elderly).taxableIncome !==
-        result.taxableIncome
-    )
-      throw new CoverageError("nontaxable", "M1M or M1R needs net benefits (#696)");
-  }
   result.returnLines = { ...result.returnLines, mnElderly: retirement.elderly, mnRetirement: retirement.amt };
   return [result];
 };

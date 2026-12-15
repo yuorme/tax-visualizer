@@ -9,6 +9,7 @@ import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { complete, household, year } from "../p414-midwest/production.ts";
 import golden from "./bounds.json" with { type: "json" };
+import final from "./final.json" with { type: "json" };
 
 const { mn, wi } = golden;
 const data = (s: UsScenario) => ({ ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) });
@@ -315,7 +316,12 @@ test("WI gross assessor bill cannot be claimed as net", () => {
   assert.ok(s.homeOverrides);
   delete s.filingUnit.adults[0].annualHealthPremium;
   Object.assign(s.homeOverrides, { wiPropertyTaxPaid: 3000 });
-  const input = filed(s);
+  // The ledger still needs the assessment at either income. Filed credits need it
+  // only when H can pay. Keep that gap check below the H ceiling.
+  const low = saved(s);
+  low.filingUnit.adults[0].grossAnnualWages = 17000;
+  low.filingUnit.wiAdditionalHomesteadIncome = 0;
+  const input = filed(low);
   s.homeOverrides.propertyReliefAlreadyIncluded = input.jurisdictionInputs.propertyReliefAlreadyIncluded = false;
   creditGap(input, "annualPropertyBill");
   for (const age of [70, 40]) {
@@ -365,3 +371,172 @@ test("WI only requests facts affecting the award", () => {
     ["wiAdditionalHomesteadIncome"],
   );
 });
+
+function missing(s: UsScenario, ...paths: string[]) {
+  const r = calculateHousehold(s, data(s)).results[0];
+  assert.equal(r.tax.netYearlyTax, null);
+  assert.equal(r.incomeTax.status, "incomplete");
+  for (const path of paths)
+    assert.ok(
+      r.incomeTax.gaps.some(g => g.path === path),
+      JSON.stringify(r.incomeTax.gaps),
+    );
+}
+
+for (const path of ["household", "saved", "filed"] as const) {
+  const restore = (s: UsScenario) => (path === "saved" ? saved(s) : s);
+  for (const home of ["US-WI", "US-MN"] as const)
+    test(`${home} second spouse disability, both orders, ${path}`, () => {
+      const wi = home === "US-WI";
+      const s = wi ? renter(home, 60, [0, 0], 500) : renter(home, 64, [23500, 0], 1357);
+      const key = wi ? "wiHomesteadDisabled" : "mnRenterDisabled";
+      const u = s.filingUnit;
+      if (wi) {
+        Object.assign(u.adults[1], { age: 61, annualQualifyingPension: 10000, wiPension: "ordinary" });
+        u.wiRentIncludesHeat = true;
+      }
+      for (let i = 0; i < 2; i++) {
+        const totals = wi ? final.wi.renter : final.mn.renter;
+        for (const [index, total] of totals.entries()) {
+          u[key] = index !== 0;
+          if (wi) u.wiAdditionalHomesteadIncome = index === 2 ? 15000 : 0;
+          const scenario = restore(s);
+          assert.equal(result(scenario).bar.tax.netYearlyTax?.toFixed(2), total.toFixed(2));
+          if (path === "filed") {
+            const r = calculate(filed(scenario));
+            assert.equal(r.status, "complete");
+            assert.equal(
+              r.value.returnLines[wi ? "credit:wi-homestead:applied" : "credit:mn-renter-credit:applied"],
+              wi ? -total || 0 : index ? 2151 : 1951,
+            );
+          }
+        }
+        const input = filed(s);
+        delete u[key];
+        delete u.wiAdditionalHomesteadIncome;
+        const fields = wi ? [key, "wiAdditionalHomesteadIncome"] : [key];
+        if (path === "filed") for (const field of fields) creditGap(input, field);
+        else missing(restore(s), ...fields);
+        u.adults.reverse();
+      }
+    });
+
+  test(`WI gross assessment affects the ledger only above the H ceiling, ${path}`, () => {
+    const s = restore(
+      household("US-WI", {
+        wages: [60000],
+        adultAge: 70,
+        tenure: "owner",
+        overrides: { annualPropertyBill: 3000, wiPropertyTaxPaid: 2500 },
+      }),
+    );
+    const input = filed(s);
+    assert.ok(s.homeOverrides);
+    s.homeOverrides.propertyReliefAlreadyIncluded = false;
+    const scenario = restore(s);
+    if (path !== "filed") missing(scenario, "annualPropertyBill");
+    const bar = calculateHousehold(scenario, data(scenario)).results[0];
+    const r = calculate({ ...input, jurisdictionInputs: bar.inputs });
+    assert.equal(r.status, "complete");
+    assert.equal(r.value.netIncomeTax, final.wi.filed);
+    assert.equal(r.value.returnLines["credit:wi-school-property-credit:applied"], 300);
+  });
+
+  test(`MN Box 5 within one M1 table row, ${path}`, () => {
+    const s = renter("US-MN", 66, [25007]);
+    const a = s.filingUnit.adults[0];
+    for (let nontaxable = 0; nontaxable <= 4; nontaxable++) {
+      a.socialSecurityBenefits = { gross: 10, taxable: 6, nontaxable };
+      const r = result(restore(s));
+      assert.equal(r.income.stateReturn.bases[0].taxableIncome, 3364 + nontaxable);
+      assert.equal(r.income.stateTaxes[0].netIncomeTax, final.mn.box5.state);
+    }
+    const input = filed(s);
+    delete a.socialSecurityBenefits?.nontaxable;
+    const scenario = restore(s);
+    assert.equal(result(scenario).bar.tax.netYearlyTax?.toFixed(2), final.mn.box5.annual.toFixed(2));
+    const lines = { ...input, filingUnit: scenario.filingUnit };
+    const bases = calculateStateBase(lines);
+    assert.equal(bases.status, "complete");
+    const base = bases.value[0];
+    const schedule = calculateStateSchedule({ ...lines, base });
+    assert.equal(schedule.status, "complete");
+    const credits = calculate({ ...lines, base, schedule: schedule.value });
+    assert.equal(credits.status, "complete");
+    assert.equal(credits.value.netIncomeTax, final.mn.box5.state);
+  });
+
+  test(`MN intermediate net bills cross an M1 row, ${path}`, () => {
+    const s = household("US-MN", {
+      wages: [65000],
+      adultAge: 70,
+      tenure: "owner",
+      entries: { annualMortgageInterest: 25000 },
+      overrides: { annualPropertyBill: 15, propertyReliefAlreadyIncluded: true },
+    });
+    const a = s.filingUnit.adults[0];
+    a.annualQualifyingPension = 50;
+    assert.ok(s.homeOverrides);
+    for (const [bill, state, total] of final.mn.owner) {
+      a.mnPension = bill === 15 ? "ordinary" : "public";
+      s.homeOverrides.annualPropertyBill = bill;
+      const r = result(restore(s));
+      assert.equal(r.income.stateTaxes[0].netIncomeTax, state);
+      assert.equal(r.bar.tax.netYearlyTax, total);
+    }
+    const input = filed(s);
+    delete a.mnPension;
+    Object.assign(s.homeOverrides, { annualPropertyBill: 15, propertyReliefAlreadyIncluded: false });
+    if (path !== "filed") missing(restore(s), "annualPropertyBill", "annualQualifyingPension");
+    else {
+      const bill = input.jurisdictionInputs.annualOwnerTax;
+      assert.equal(bill.status, "available");
+      const r = calculateStateBase({
+        ...input,
+        jurisdictionInputs: {
+          ...input.jurisdictionInputs,
+          annualOwnerTax: { ...bill, value: 15 },
+          propertyReliefAlreadyIncluded: false,
+        },
+      });
+      assert.equal(r.status, "incomplete");
+      assert.ok(
+        r.gaps.some(g => g.path === "annualPropertyBill"),
+        JSON.stringify(r.gaps),
+      );
+    }
+  });
+}
+
+test("MN filed M1MA compares the applied second spouse allocation within tolerance", () => {
+  const s = renter("US-MN", 66, [54000, 30900]);
+  const [a, b] = s.filingUnit.adults;
+  a.socialSecurityBenefits = { gross: 500, taxable: 150, nontaxable: 350 };
+  b.socialSecurityBenefits = { gross: 1000, taxable: 50, nontaxable: 950 };
+  assert.equal(result(s).credit("mn-marriage"), 12);
+  const input = filed(s);
+  delete b.socialSecurityBenefits.nontaxable;
+  for (const scenario of [s, saved(s)]) {
+    assert.equal(result(scenario).credit("mn-marriage"), 0);
+    const r = calculate({ ...input, filingUnit: scenario.filingUnit });
+    assert.equal(r.status, "complete");
+    assert.equal(r.value.netIncomeTax, 2772);
+  }
+});
+
+for (const state of ["US-MN", "US-WI"] as const)
+  test(`${state} filed second pension cannot create tax below both deductions`, () => {
+    const s = renter(state, 66, [0, 0]);
+    const b = s.filingUnit.adults[1];
+    b.annualQualifyingPension = 10000;
+    b.mnPension = b.wiPension = "ordinary";
+    const input = filed(s);
+    delete b.mnPension;
+    delete b.wiPension;
+    checkTotal(s, 0);
+    for (const scenario of [s, saved(s)]) {
+      const r = calculateStateBase({ ...input, filingUnit: scenario.filingUnit });
+      assert.equal(r.status, "complete");
+      assert.equal(r.value[0].taxableIncome, 0);
+    }
+  });

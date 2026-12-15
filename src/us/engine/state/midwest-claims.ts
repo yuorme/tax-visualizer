@@ -4,7 +4,7 @@ import type { JurisdictionInputs } from "../../contracts/stages.ts";
 import type { CoverageGap, Covered } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { covered, group, number, program } from "../federal/parameters.ts";
-import { hasBenefitStatements } from "../federal/seniors.ts";
+import { benefitStatements, hasBenefitStatements } from "../federal/seniors.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 
 type Facts = JurisdictionInputs;
@@ -79,7 +79,7 @@ export function wisconsinClaims(
         }),
       );
     // The Schedule H formula applies this endpoint only when Box 1 earned income is zero.
-    if (!ageEligible && unit.wiHomesteadDisabled === undefined && blind)
+    if (!ageEligible && unit.wiHomesteadDisabled === undefined && !assumed)
       changes.push(
         variation("wiHomesteadDisabled", "Confirm disability for Schedule H under Home (#794)", {
           wiDisabledClaim: true,
@@ -120,6 +120,82 @@ export function wisconsinClaims(
         );
       }
     }
+    // A filed Form 1 uses paid tax. Only Schedule H reads the net assessment,
+    // and its award is nondecreasing from zero to the entered gross amount.
+    const bill = inputs.annualOwnerTax;
+    if (
+      !federal &&
+      owner &&
+      !inputs.propertyReliefAlreadyIncluded &&
+      bill.status === "available" &&
+      bill.origin === "User-entered" &&
+      bill.value > 0
+    )
+      changes.unshift(
+        variation("annualPropertyBill", "Enter the net Wisconsin assessment after assessor credits (#794)", {
+          annualOwnerTax: { ...bill, value: 0 },
+        }),
+      );
     return changes;
   });
+}
+
+const benefitReason = "Enter nontaxable benefits for the Minnesota retirement and marriage worksheets (#696)";
+
+export function minnesotaClaims(unit: FilingUnit, owner: boolean, inputs: Facts) {
+  const changes: Variation[] = [];
+  // Line 6 is one joint subtraction. The formula already recognizes either
+  // spouse's age, blindness and qualifying pay, even on the no-claim branch.
+  if (!owner && unit.mnRenterDisabled === undefined && inputs.mnDisabledClaim === undefined)
+    changes.push(
+      variation("mnRenterDisabled", "Confirm either spouse's renter disability claim under Home (#794)", {
+        mnDisabledClaim: true,
+      }),
+    );
+  if (
+    unit.adults.length === 2 &&
+    unit.adults.every(a => a.socialSecurityBenefits?.gross) &&
+    unit.adults.some(a => a.socialSecurityBenefits?.nontaxable === undefined)
+  )
+    changes.push(variation("nontaxable", benefitReason, { mnMarriageBound: "maximum" }));
+  return changes;
+}
+
+// The ledger adds the charge outside the election. An interior dollar can
+// move an itemized deduction into a cheaper tax-table row before the next bill.
+export function smallBill(inputs: Facts): Variation[] {
+  const bill = inputs.annualOwnerTax;
+  if (
+    inputs.propertyReliefAlreadyIncluded ||
+    inputs.mnHomesteadRefundReceived ||
+    bill.status !== "available" ||
+    bill.origin !== "User-entered" ||
+    bill.value <= 0 ||
+    bill.value > materiality.annualTaxUsd
+  )
+    return [];
+  const amounts = Array.from({ length: Math.ceil(bill.value) }, (_, value) => ({ annualOwnerTax: { ...bill, value } }));
+  return [variation("annualPropertyBill", "Enter the property bill after relief under Home (#794)", ...amounts)];
+}
+
+export function retirementBounds(unit: FilingUnit, inputs: Facts, mn: boolean) {
+  const { adults } = unit;
+  const changes: Variation[] = [];
+  let common: Facts = { ...inputs, midwestClaimBound: true };
+  if (!inputs.ordinaryPrivatePension) {
+    for (const a of adults) {
+      if (!a.annualQualifyingPension || (mn ? a.mnPension : a.wiPension)) continue;
+      common = { ...common, midwestPensions: { ...common.midwestPensions, [a.id]: "ordinary" } };
+      const kinds = mn ? (["military", "railroad", "public"] as const) : (["military"] as const);
+      changes.push({
+        gap: { path: "annualQualifyingPension", reason: "Classify each pension for this state on Retirement (#696)" },
+        apply: kinds.map(kind => facts => ({ ...facts, midwestPensions: { ...facts.midwestPensions, [a.id]: kind } })),
+      });
+    }
+  }
+  if (mn && benefitStatements(unit).some(b => b.nontaxable === undefined)) {
+    common = { ...common, mnMaximumBox5: false, mnMarriageBound: "minimum" };
+    changes.push(variation("nontaxable", benefitReason, { mnMaximumBox5: true }));
+  }
+  return { common, changes };
 }

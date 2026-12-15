@@ -1,4 +1,3 @@
-import materiality from "../../../../../data/us/materiality.json" with { type: "json" };
 import type {
   AppliedCredit,
   JurisdictionInputs,
@@ -10,7 +9,7 @@ import type { FederalData } from "../../../data/schema.ts";
 import { covered, type Program, validateWorkerIds } from "../../federal/parameters.ts";
 import { hasBenefitStatements } from "../../federal/seniors.ts";
 import { decimalSum, totalIncomeWages } from "../../wage-arithmetic.ts";
-import { compareClaims, wisconsinClaims } from "../midwest-claims.ts";
+import { compareClaims, minnesotaClaims, wisconsinClaims } from "../midwest-claims.ts";
 import { combineEvidence, trackCreditMap, trackEvidence } from "./evidence.ts";
 import { hasForm2441Lines } from "./form-2441-match.ts";
 import { stateCreditJurisdictions, stateCreditRegistry } from "./registry.ts";
@@ -397,29 +396,20 @@ export function createStateCreditCalculator(
     });
   return input => {
     const { jurisdictionInputs: facts, filingUnit, data, quantities } = input;
-    if (data.jurisdiction !== "US-WI" || facts.wiClaimBound || input.base.returnLines.wiRestrictedRetirement)
-      return calculate(input);
+    if (facts.midwestClaimBound || input.base.returnLines.wiRestrictedRetirement) return calculate(input);
     const owner = quantities.tenure === "owner";
+    if (data.jurisdiction === "US-MN") {
+      const changes = minnesotaClaims(filingUnit, owner, facts);
+      return compareClaims(
+        { ...facts, mnMarriageBound: "minimum" },
+        changes,
+        jurisdictionInputs => calculate({ ...input, jurisdictionInputs }),
+        tax => tax.netIncomeTax,
+      );
+    }
+    if (data.jurisdiction !== "US-WI") return calculate(input);
     const changes = wisconsinClaims(filingUnit, owner, data, facts);
     if (changes.status === "incomplete") return changes;
-    const bill = facts.annualOwnerTax;
-    if (
-      owner &&
-      data.housingCredits.status === "available" &&
-      data.housingCredits.programs.some(
-        p => p.program === "wi-homestead-v2" || p.program === "wi-school-property-v2",
-      ) &&
-      !facts.propertyReliefAlreadyIncluded &&
-      bill.status === "available" &&
-      bill.origin === "User-entered" &&
-      bill.value > materiality.annualTaxUsd
-    )
-      return {
-        status: "incomplete",
-        gaps: [
-          { path: "annualPropertyBill", reason: "Enter the net Wisconsin assessment after assessor credits (#794)" },
-        ],
-      };
     return compareClaims(
       facts,
       changes.value,

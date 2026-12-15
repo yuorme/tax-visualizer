@@ -236,6 +236,7 @@ test("MN renter and worker eligibility", () => {
   const a = s.filingUnit.adults[0];
   s.household.monthlyQualifyingRent = 1357;
   const rent = () => result(s).credit("mn-renter-credit");
+  s.filingUnit.mnRenterDisabled = false;
   assert.equal(rent(), 1951);
   a.legallyBlind = true;
   assert.equal(rent(), 2151);
@@ -357,7 +358,10 @@ test("WI homestead income and payments", () => {
   const a = s.filingUnit.adults[0];
   s.household.monthlyQualifyingRent = 500;
   const h = () => result(s).credit("wi-homestead");
+  gap(s, "wiHomesteadDisabled");
+  s.filingUnit.wiHomesteadDisabled = false;
   assert.equal(h(), 0);
+  delete s.filingUnit.wiHomesteadDisabled;
   a.legallyBlind = true;
   gap(s, "wiHomesteadDisabled");
   a.legallyBlind = false;

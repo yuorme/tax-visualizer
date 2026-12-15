@@ -107,7 +107,8 @@ export interface JurisdictionInputs {
   wiPropertyTaxPaid?: number;
   /** Household and filed-line comparisons set these only while pricing missing facts. */
   wiLaunchClaims?: true;
-  wiClaimBound?: true;
+  midwestClaimBound?: true;
+  mnDisabledClaim?: boolean;
   mnMaximumBox5?: boolean;
   mnMarriageBound?: "minimum" | "maximum";
   midwestPensions?: Record<string, "ordinary" | "railroad" | "military" | "public">;

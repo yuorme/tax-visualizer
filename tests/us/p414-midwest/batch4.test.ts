@@ -54,8 +54,15 @@ function amount(params: Record<string, Parameter>, key: string, value: number) {
 
 function result(home: Home, options: Parameters<typeof household>[1], data = year) {
   const s = household(home, options);
-  // The original WI worksheet examples assume heat included and no other H receipts.
-  if (home === "US-WI") Object.assign(s.filingUnit, { wiRentIncludesHeat: true, wiAdditionalHomesteadIncome: 0 });
+  // The original MN worksheets use no additional line 6 disability claim.
+  if (home === "US-MN") s.filingUnit.mnRenterDisabled = false;
+  // The original WI examples assume heat included, no disability claim and no other H receipts.
+  if (home === "US-WI")
+    Object.assign(s.filingUnit, {
+      wiRentIncludesHeat: true,
+      wiHomesteadDisabled: false,
+      wiAdditionalHomesteadIncome: 0,
+    });
   return complete(s, { ...data, jurisdictions: [column(home, data)] });
 }
 
