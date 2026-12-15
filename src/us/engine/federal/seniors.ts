@@ -6,7 +6,7 @@ import {
 } from "../../contracts/household.ts";
 import type { FederalData } from "../../data/schema.ts";
 import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
-import { byStatus, CoverageError, type Fields, group, number, program } from "./parameters.ts";
+import { byStatus, CoverageError, covered, type Fields, group, number, program } from "./parameters.ts";
 
 export const legacySeniorProgram = "us-federal-senior-return-v1";
 export const seniorProgram = "us-federal-senior-return-v2";
@@ -36,6 +36,71 @@ export function benefitWorksheet(fields: Fields, unit: FilingUnit) {
     );
   }
   return { weight, lowerRate, upperRate, base, adjustedBase, taxableAtNet };
+}
+
+// A whole-dollar line 6b can round up from an exact half. A cents entry is exact.
+function leastTaxable(taxable: number) {
+  return Number.isInteger(taxable) ? taxable - 0.5 : taxable;
+}
+
+function minimumNetBenefits(
+  worksheet: ReturnType<typeof benefitWorksheet> | undefined,
+  taxable: number,
+  maximum: number,
+  agi: number | undefined,
+  upperRate: number,
+  filedCents = false,
+) {
+  const target = leastTaxable(taxable);
+  const other = agi === undefined ? undefined : decimalSum(agi, -taxable);
+  let minimum = target / upperRate;
+  let taxableAt = (net: number) => decimalProduct(upperRate, net);
+  // If modeled income cannot explain the filed amount, only the unconditional §86 cap applies.
+  if (worksheet && other !== undefined && worksheet.taxableAtNet(maximum, other) >= target) {
+    const { weight, lowerRate, base, adjustedBase } = worksheet;
+    // Line 17 can reach the target either on line 15 alone or with line 16.
+    // In the upper tier line 15 is the lesser of the net-benefit and band limits.
+    // Solve both limits with line 16 included, even for a small filed line 6b.
+    const band = lowerRate * (adjustedBase - base);
+    const lowerOnly =
+      target <= band ? Math.max(target / lowerRate, (target / lowerRate + base - other) / weight) : Infinity;
+    const withUpper = Math.max(
+      (adjustedBase - other) / weight,
+      (target + upperRate * (adjustedBase - other)) / (lowerRate + upperRate * weight),
+      ((target - band) / upperRate + adjustedBase - other) / weight,
+    );
+    minimum = Math.max(minimum, Math.min(lowerOnly, withUpper));
+    taxableAt = net => worksheet.taxableAtNet(net, other);
+  }
+  if (!filedCents) return minimum;
+  // Check the nearest cent in the forward worksheet, avoiding a spurious cent from division noise.
+  const cents = Math.round(minimum * 100);
+  return Math.min(maximum, (cents + Number(taxableAt(cents / 100) < target)) / 100);
+}
+
+/** Least combined Box 5 in filed cents, including railroad equivalents and any known repayments. */
+export function minCombinedBox5(unit: FilingUnit, data?: FederalData, agi?: number) {
+  const taxable = taxableBenefitTotal(unit);
+  const rate = data && socialSecurityMaxTaxableRate(data);
+  if (!data || !rate || taxable <= 0) return 0;
+  const maximum = Math.max(
+    0,
+    decimalSum(
+      ...benefitStatements(unit).map(b => (b.nontaxable === undefined ? b.gross : decimalSum(b.taxable, b.nontaxable))),
+    ),
+  );
+  const worksheet = covered(() => {
+    const params = program(data, "incomeTax", seniorProgram, unit.filingStatus).params;
+    return benefitWorksheet(group(params["social-security-taxability"], "social-security-taxability"), unit);
+  });
+  return minimumNetBenefits(
+    worksheet.status === "complete" ? worksheet.value : undefined,
+    taxable,
+    maximum,
+    agi,
+    rate,
+    true,
+  );
 }
 
 const benefitKinds = ["socialSecurityBenefits", "railroadEquivalentBenefits"] as const;
@@ -141,33 +206,9 @@ export function seniorReturn(unit: FilingUnit, data: FederalData, agi: number) {
       let unknownMinimum = 0;
       if (unknownMaximum && totalTaxable > 0 && p["social-security-taxability"]) {
         const ss = group(p["social-security-taxability"], "social-security-taxability");
-        const {
-          weight,
-          lowerRate,
-          upperRate,
-          base: baseAmount,
-          adjustedBase,
-          taxableAtNet,
-        } = benefitWorksheet(ss, unit);
-        // Form 1040 line 6b can round an exact half-dollar up. A cents entry gives the exact amount.
-        const minTaxable = Number.isInteger(totalTaxable) ? totalTaxable - 0.5 : totalTaxable;
-        // IRC §86(a)(2): taxable benefits never exceed 85% of net (Box 5) benefits.
-        let minBox5 = minTaxable / upperRate;
-        const otherIncome = decimalSum(agi, -totalTaxable);
         const maxBox5 = decimalSum(totalTaxable, known, unknownMaximum);
-        const tier1Cap = lowerRate * (adjustedBase - baseAmount);
-        const maxModeledTaxable = taxableAtNet(maxBox5, otherIncome);
-        // When modeled income can reach the filed amount, invert §86 at the bottom of its rounding interval.
-        if (maxModeledTaxable >= minTaxable) {
-          const fromProvisional =
-            minTaxable <= tier1Cap
-              ? Math.max(minTaxable / lowerRate, (minTaxable / lowerRate + baseAmount - otherIncome) / weight)
-              : Math.max(
-                  minTaxable / upperRate,
-                  ((minTaxable - tier1Cap) / upperRate + adjustedBase - otherIncome) / weight,
-                );
-          minBox5 = Math.max(minBox5, fromProvisional);
-        }
+        const worksheet = benefitWorksheet(ss, unit);
+        const minBox5 = minimumNetBenefits(worksheet, totalTaxable, maxBox5, agi, worksheet.upperRate);
         const minTotalNontaxable = Math.max(0, minBox5 - totalTaxable);
         unknownMinimum = Math.min(unknownMaximum, Math.max(0, minTotalNontaxable - known));
       }

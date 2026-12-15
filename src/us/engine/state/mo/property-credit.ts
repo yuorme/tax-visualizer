@@ -3,6 +3,8 @@ import type { UsScenario } from "../../../contracts/household.ts";
 import type { JurisdictionInputs } from "../../../contracts/stages.ts";
 import type { Fields, Program } from "../../federal/parameters.ts";
 import { amount, CoverageError, number } from "../../federal/parameters.ts";
+import { minCombinedBox5, taxableBenefitTotal } from "../../federal/seniors.ts";
+import { decimalSum } from "../../wage-arithmetic.ts";
 import { rent } from "../credits/regions/mw/housing.ts";
 import type { CreditComponentDefinition } from "../credits/types.ts";
 
@@ -56,7 +58,7 @@ function propertyAward(income: number, paid: number, maximum: number, limit: num
 export const missouriPropertyCredit: CreditComponentDefinition = {
   order: 120,
   scope: "filing-unit",
-  calculate({ input }, { params }) {
+  calculate({ input, federalData }, { params }) {
     const { adults, filingStatus } = input.filingUnit;
     const facts = input.jurisdictionInputs;
     const owner = input.quantities.tenure === "owner";
@@ -88,9 +90,16 @@ export const missouriPropertyCredit: CreditComponentDefinition = {
       : 0;
     const income = Math.round(facts.moPtcHouseholdIncome ?? otherIncome + Math.max(0, reported + assumed)) - exemption;
     const unknown = facts.moPtcHouseholdIncome === undefined && missingBenefit;
-    const lowIncome = unknown
-      ? Math.round(otherIncome + (possibleExcessRepayment ? 0 : Math.max(0, reported))) - exemption
-      : income;
+    let minNontaxable = possibleExcessRepayment ? 0 : Math.max(0, reported);
+    if (unknown) {
+      const totalTaxable = taxableBenefitTotal(input.filingUnit);
+      const federalAgi = (input.federal.pass === "final" ? input.federal.lines : input.federal.linesBeforeIncomeTaxSalt)
+        .adjustedGrossIncome;
+      const minBox5 = minCombinedBox5(input.filingUnit, federalData, federalAgi);
+      const pub915MinNontaxable = Math.max(0, decimalSum(minBox5, -totalTaxable));
+      minNontaxable = Math.min(Math.max(0, reported + assumed), Math.max(minNontaxable, pub915MinNontaxable));
+    }
+    const lowIncome = unknown ? Math.round(otherIncome + minNontaxable) - exemption : income;
     const limit = number(
       params,
       `${joint ? "joint" : "single"}-${owner ? "owner" : "other"}-income-ceiling`,

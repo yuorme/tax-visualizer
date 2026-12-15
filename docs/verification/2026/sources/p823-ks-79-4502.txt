@@ -1,0 +1,80 @@
+Title: K.S.A. 79-4502, Homestead refund claimant definitions
+URL: https://kslegislature.gov/b2025_26/laws/079_000_0000_chapter/079_045_0000_article/079_045_0002_section/079_045_0002_k/
+Fetched: 2026-12-14
+SHA-256 of the original: a808396c7428dd0b81085aeda1b679824f26906426713077b64324ca5a0680f7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# 2026 Kansas Statutes
+
+### Measures Affecting This Section
+
+Enacted only
+
+- HB 2074 — Including homestead renters as eligible to participate in certain homestead property tax refund claims. (amending · As Introduced)
+- HB 2273 — Adding a citation to the code of federal regulations to the definition of veteran and disabled veteran. (amending · As Introduced)
+- HB 2280 — Adding a citation to the code of federal regulations to the definition of veteran and disabled veteran and removing the active requirement from military service members for occupational licensure. (amending · Enrolled)
+- SB 402 — Modifying the definition of household income for the homestead property tax refund act, providing for one homestead property tax refund claim form and providing an eligibility exception for claimants who are required to live away from the homestead by reason of health or other hardship, increasing the homestead appraised value thresholds for certain homestead refund claim provisions, extending the period of time to file homestead claims and providing for an increase in the maximum refund allowed, providing that a person shall not lose eligibility for a homestead property tax refund claim or the SAFESR tax credit if the appraised valuation of the homestead subsequently exceeds the applicable threshold after qualifying in a previous tax year and modifying the household income threshold, providing a cost-of-living adjustment for purposes of the SAFESR tax credit and prohibiting tax sales of residential property for certain qualifying individuals for taxes owed on residential property. (amending · As Introduced)
+- SB 455 — Restoring homestead renters as eligible to participate in certain homestead property tax refund claims. (amending · As Introduced)
+
+Prev | Article 45.—HOMESTEAD PROPERTY TAX REFUNDS | Next
+
+79-4502. Homestead property tax refund act; definitions. As used in this act, unless the context clearly indicates otherwise:
+
+(a) "Income" means the sum of adjusted gross income under the Kansas income tax act effective for tax year 2013 and thereafter without regard to any modifications pursuant to K.S.A. 79-32,117(b)(xx) through (xxiii) and (c)(xx), and amendments thereto, maintenance, support money, cash public assistance and relief, not including any refund granted under this act, the gross amount of any pension or annuity, including all monetary retirement benefits from whatever source derived, including but not limited to, all payments received under the railroad retirement act, except disability payments, payments received under the federal social security act, except that for determination of what constitutes income such amount shall not exceed 50% of any such social security payments and shall not include any social security payments to a claimant who prior to attaining full retirement age had been receiving disability payments under the federal social security act in an amount not to exceed the amount of such disability payments or 50% of any such social security payments, whichever is greater, all dividends and interest from whatever source derived not included in adjusted gross income, workers compensation and the gross amount of "loss of time" insurance. Income does not include gifts from nongovernmental sources or surplus food or other relief in kind supplied by a governmental agency, nor shall net operating losses and net capital losses be considered in the determination of income. Income does not include veterans disability compensation. Income does not include disability payments received under the federal social security act.
+
+(b) "Household" means a claimant, a claimant and spouse who occupy the homestead or a claimant and one or more individuals not related as husband and wife who together occupy a homestead.
+
+(c) "Household income" means all income received by all persons of a household in a calendar year while members of such household.
+
+(d) "Homestead" means the dwelling, or any part thereof, owned and occupied as a residence by the household and so much of the land surrounding it, as defined as a home site for ad valorem tax purposes, and may consist of a part of a multi-dwelling or multi-purpose building and a part of the land upon which it is built or a manufactured home or mobile home and the land upon which it is situated. "Owned" includes a vendee in possession under a land contract, a life tenant, a beneficiary under a trust and one or more joint tenants or tenants in common.
+
+(e) "Claimant" means a person who has filed a claim under the provisions of this act and was, during the entire calendar year preceding the year in which such claim was filed for refund under this act, except as provided in K.S.A. 79-4503, and amendments thereto, both domiciled in this state and was:
+
+(1) For purposes of a claim under K.S.A. 79-4508, and amendments thereto:
+
+(A) A person having a disability;
+
+(B) a person who is 55 years of age or older;
+
+(C) a disabled veteran;
+
+(D) the surviving spouse of a deceased member of the armed forces who died in the line of duty during a period of active service; or
+
+(E) a person other than a person included under subparagraph (A), (B), (C) or (D) having one or more dependent children under 18 years of age residing at the person's homestead during the calendar year immediately preceding the year in which a claim is filed under this act; or
+
+(2) for purposes of a claim under K.S.A. 2026 Supp. 79-4508a, and amendments thereto:
+
+(A) A person who is 65 years of age or older; or
+
+(B) a disabled veteran.
+
+The surviving spouse of a disabled veteran who was receiving benefits pursuant to subsection (e)(1)(C) at the time of the veterans' death, shall be eligible to continue to receive benefits until such time the surviving spouse remarries.
+
+When a homestead is occupied by two or more individuals and more than one of the individuals is able to qualify as a claimant, the individuals may determine between them as to whom the claimant will be. If they are unable to agree, the matter shall be referred to the secretary of revenue whose decision shall be final.
+
+(f) "Property taxes accrued" means property taxes, exclusive of special assessments, delinquent interest and charges for service, levied on a claimant's homestead in 1979 or any calendar year thereafter by the state of Kansas and the political and taxing subdivisions of the state. When a homestead is owned by two or more persons or entities as joint tenants or tenants in common and one or more of the persons or entities is not a member of claimant's household, "property taxes accrued" is that part of property taxes levied on the homestead that reflects the ownership percentage of the claimant's household. For purposes of this act, property taxes are "levied" when the tax roll is delivered to the local treasurer with the treasurer's warrant for collection. When a claimant and household own their homestead part of a calendar year, "property taxes accrued" means only taxes levied on the homestead when both owned and occupied as a homestead by the claimant's household at the time of the levy, multiplied by the percentage of 12 months that the property was owned and occupied by the household as its homestead in the year. When a household owns and occupies two or more different homesteads in the same calendar year, property taxes accrued shall be the sum of the taxes allocable to those several properties while occupied by the household as its homestead during the year. Whenever a homestead is an integral part of a larger unit such as a multi-purpose or multi-dwelling building, property taxes accrued shall be that percentage of the total property taxes accrued as the value of the homestead is of the total value. For the purpose of this act, the word "unit" refers to that parcel of property covered by a single tax statement of which the homestead is a part.
+
+(g) "Disability" means:
+
+(1) Inability to engage in any substantial gainful activity by reason of any medically determinable physical or mental impairment which can be expected to result in death or has lasted or can be expected to last for a continuous period of not less than 12 months, and an individual shall be determined to be under a disability only if the physical or mental impairment or impairments are of such severity that the individual is not only unable to do the individual's previous work but cannot, considering age, education and work experience, engage in any other kind of substantial gainful work which exists in the national economy, regardless of whether such work exists in the immediate area in which the individual lives or whether a specific job vacancy exists for the individual, or whether the individual would be hired if application was made for work. For purposes of the preceding sentence (with respect to any individual), "work which exists in the national economy" means work which exists in significant numbers either in the region where the individual lives or in several regions of the country; for purposes of this subsection, a "physical or mental impairment" is an impairment that results from anatomical, physiological or psychological abnormalities which are demonstrable by medically acceptable clinical and laboratory diagnostic techniques; or
+
+(2) blindness and inability by reason of blindness to engage in substantial gainful activity requiring skills or abilities comparable to those of any gainful activity in which the individual has previously engaged with some regularity and over a substantial period of time.
+
+(h) "Blindness" means central visual acuity of 20/200 or less in the better eye with the use of a correcting lens. An eye which is accompanied by a limitation in the fields of vision such that the widest diameter of the visual field subtends an angle no greater than 20 degrees shall be considered for the purpose of this paragraph as having a central visual acuity of 20/200 or less.
+
+(i) "Disabled veteran" means a person who is a resident of Kansas and who:
+
+(1) Served in the active military, naval, air or space service, including those groups and individuals listed under 38 C.F.R. § 3.7, and who was discharged or released therefrom under an honorable discharge or a general discharge under honorable conditions;
+
+(2) received a disability that was incurred or aggravated in the line of duty in the active military, naval, air or space service, including those groups and individuals listed under 38 C.F.R. § 3.7; and
+
+(3) has a service-connected evaluation percentage equal to or greater than 50%, pursuant to 38 U.S.C. § 1101 et seq. or 10 U.S.C. § 1201 et seq.
+
+History: L. 1970, ch. 403, § 2; L. 1972, ch. 383, § 2; L. 1973, ch. 404, § 2; L. 1973, ch. 405, § 1; L. 1974, ch. 443, § 1; L. 1975, ch. 506, § 2; L. 1978, ch. 418, § 2; L. 1979, ch. 328, § 1; L. 1980, ch. 310, § 9; L. 1982, ch. 152, § 29; L. 1988, ch. 375, § 8; L. 1991, ch. 33, § 43; L. 1997, ch. 41, § 15; L. 2000, ch. 184, § 24; L. 2005, ch. 199, § 1; L. 2007, ch. 157, § 3; L. 2008, ch. 182, § 26; L. 2009, ch. 142, § 10; L. 2012, ch. 135, § 31; L. 2014, ch. 86, § 2; L. 2022, ch. 63, § 46; L. 2024, ch. 84, § 74; L. 2025, ch. 97, § 14; July 1.
+
+Prev | Article 45.—HOMESTEAD PROPERTY TAX REFUNDS | Next
+
+#### Related Statutes
+
+© 2026 Revisor of Statutes, State of Kansas
