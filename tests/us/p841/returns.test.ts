@@ -273,6 +273,44 @@ test("OR service and railroad", () => {
   }
 });
 
+test("OR partial service at the retirement credit limit", () => {
+  const s = single("US-OR", 10000);
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, { annualQualifyingPension: 7000, orPension: "federal", orTotalService: 14 });
+  s.filingUnit.orRetirementHouseholdIncome = 17000;
+  for (const [i, prior] of [0, 3, 14].entries()) {
+    a.orPriorService = prior;
+    assert.equal(result(s).income.stateTaxes[0].netIncomeTax, or.partial[i]);
+  }
+  delete a.orPriorService;
+  gap(s, /orPriorService/);
+  delete a.orTotalService;
+  delete a.orPension;
+  gap(s, /annualQualifyingPension/);
+});
+
+test("OR younger spouse alone exceeds both endpoint liabilities", () => {
+  const s = household("US-OR", { wages: [17300, 0], status: joint, adultAge: 65 });
+  const [older, younger] = s.filingUnit.adults;
+  older.annualQualifyingPension = 9600;
+  younger.annualQualifyingPension = 3100;
+  younger.age = 61;
+  s.filingUnit.orRetirementHouseholdIncome = 30000;
+  for (let i = 0; i < 2; i++) {
+    gap(s, /annualQualifyingPension/);
+    for (const kind of ["ordinary", "railroad"] as const) {
+      older.orPension = younger.orPension = kind;
+      assert.equal(result(s).income.stateTaxes[0].netIncomeTax, 0);
+    }
+    older.orPension = "railroad";
+    younger.orPension = "ordinary";
+    assert.equal(result(s).income.stateTaxes[0].netIncomeTax, or.younger);
+    delete older.orPension;
+    delete younger.orPension;
+    s.filingUnit.adults.reverse();
+  }
+});
+
 test("OR retirement credit", () => {
   const s = single("US-OR", 0, 61);
   const a = s.filingUnit.adults[0];

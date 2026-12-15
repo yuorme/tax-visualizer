@@ -1,5 +1,7 @@
 import { attainedAge } from "../../../../../contracts/household.ts";
 import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
+import { oregonPensionLimit } from "../../../credits/regions/w/oregon.ts";
+import { itemizationCredit } from "../../../credits/shared.ts";
 import { byStatus, CoverageError, federalLines, number } from "../../shared.ts";
 import type { BaseRuleContext } from "../../types.ts";
 import { roundedRatio } from "./common.ts";
@@ -58,14 +60,17 @@ export function oregonRetirement(context: BaseRuleContext) {
     0,
   );
   const scale = 10 ** number(p, "service-decimals", "count");
-  const net = adults.map(a => {
+  const uncertain = new Set<number>();
+  const net = adults.map((a, i) => {
     const pension = Math.round(a.annualQualifyingPension ?? 0);
     const type = a.orPension ?? (input.jurisdictionInputs.pensionFullyExempt ? "railroad" : "ordinary");
+    if (!a.orPension && !input.jurisdictionInputs.westLaunchClaims) uncertain.add(i);
     if (!pension || type === "railroad") return 0;
     if (type !== "federal") return pension;
     const { orPriorService: prior, orTotalService: total } = a;
     if (prior === 0) return pension;
     if (prior === undefined || !total) {
+      uncertain.add(i);
       const bound = input.jurisdictionInputs.westRetirementBound;
       if (!bound)
         throw new CoverageError(
@@ -77,6 +82,26 @@ export function oregonRetirement(context: BaseRuleContext) {
     if (prior > total) throw new CoverageError("orPriorService", "Pre-October 1991 service exceeds total service");
     return pension - roundedRatio(pension, scale, roundedRatio(prior, total, scale));
   });
+  // Below the 811 cap, the credit can grow faster than the tax. Above it only tax grows.
+  // Price that turning point after subtracting known eligible pensions. A younger spouse
+  // adds liability but no credit, so also price that pension alone at its maximum.
+  const variant = input.jurisdictionInputs.orPensionCase;
+  if (variant && uncertain.size) {
+    const credit = itemizationCredit(input.data.incomeTax.credits, "or-retirement-income-credit-v1", filingStatus);
+    if (credit) {
+      const age = number(credit.params, "minimum-age", "years");
+      let remaining = oregonPensionLimit(input, credit.params, false);
+      for (const [i, a] of adults.entries())
+        if (!uncertain.has(i) && a.age >= age) remaining = Math.max(0, remaining - net[i]);
+      for (const i of uncertain) {
+        const a = adults[i];
+        const amount = Math.round(a.annualQualifyingPension ?? 0);
+        const eligible = a.age >= age;
+        net[i] = variant === "credit-limit" ? (eligible ? Math.min(remaining, amount) : 0) : eligible ? 0 : amount;
+        if (eligible) remaining -= net[i];
+      }
+    }
+  }
   return {
     additional: boxes * byStatus(p, "additional-standard", filingStatus),
     lines: (medical: number, floor: number, standard: boolean) => ({

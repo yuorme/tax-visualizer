@@ -319,6 +319,31 @@ export function priceSeniorElection(
     );
     if (gap) return gap;
   }
+  if (
+    data.jurisdiction === "US-OR" &&
+    (pension ||
+      adults.some(
+        a =>
+          a.orPension === "federal" &&
+          a.annualQualifyingPension &&
+          a.orPriorService !== 0 &&
+          (a.orPriorService === undefined || !a.orTotalService),
+      ))
+  ) {
+    const gap = compare(
+      pension
+        ? {
+            path: "annualQualifyingPension",
+            reason: "Oregon retirement credit depends on pension classification (#696)",
+          }
+        : { path: "orPriorService", reason: "Partial federal service can change the Oregon retirement credit (#696)" },
+      [
+        { ...common, westRetirementBound: "maximum", orPensionCase: "credit-limit" },
+        { ...common, westRetirementBound: "minimum", orPensionCase: "younger-only" },
+      ],
+    );
+    if (gap) return gap;
+  }
   if (gross && bill.status === "available") {
     // With standard deductions, each whole dollar of bill increases 2EC by at most one dollar.
     // The first round-up can minimize the signed total, and the last cent before the final round-up can maximize it.

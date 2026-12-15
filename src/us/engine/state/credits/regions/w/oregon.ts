@@ -1,8 +1,36 @@
+import type { Fields } from "../../../../federal/parameters.ts";
 import { benefitStatements, taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import { byStatus, federalLines, number } from "../../shared.ts";
-import type { CreditRegistry } from "../../types.ts";
+import type { CreditInput, CreditRegistry } from "../../types.ts";
+
+export function oregonPensionLimit(input: Pick<CreditInput, "filingUnit" | "federal">, params: Fields, upper: boolean) {
+  // OR-17 code 811 separates line 5 benefits from line 7 household receipts.
+  // ORS 316.157 adopts section 86. Include repayments in the net benefit and
+  // retain the range from taxable to gross when an older statement lacks Box 5.
+  const { filingUnit: unit } = input;
+  const { filingStatus } = unit;
+  const statements = benefitStatements(unit);
+  const benefits = Math.max(
+    0,
+    Math.round(
+      decimalSum(
+        ...statements.map(b =>
+          b.nontaxable === undefined ? (upper ? b.gross : b.taxable) : decimalSum(b.taxable, b.nontaxable),
+        ),
+      ),
+    ),
+  );
+  const cap = byStatus(params, "pension-cap-before-reductions", filingStatus);
+  if (benefits >= byStatus(params, "social-security-exclusive-ceiling", filingStatus)) return 0;
+  const household = Math.round(
+    unit.orRetirementHouseholdIncome ?? federalLines(input).adjustedGrossIncome - taxableBenefitTotal(unit),
+  );
+  if (household + benefits >= byStatus(params, "household-income-exclusive-ceiling", filingStatus)) return 0;
+  const excess = Math.max(0, household - byStatus(params, "household-income-reduction-base", filingStatus));
+  return Math.max(0, cap - benefits - excess);
+}
 
 export const oregonCredits: CreditRegistry = {
   "or-severe-disability-credit-v1": {
@@ -32,7 +60,7 @@ export const oregonCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: ({ input }, { params }) => {
       const unit = input.filingUnit;
-      const { filingStatus, adults } = unit;
+      const { adults } = unit;
       const { westLaunchClaims, westRetirementBound: bound } = input.jurisdictionInputs;
       const eligible = adults.reduce(
         (sum, a, i) =>
@@ -43,36 +71,13 @@ export const oregonCredits: CreditRegistry = {
         0,
       );
       if (!eligible) return { amount: 0 };
-      // OR-17 code 811 separates line 5 benefits from line 7 household receipts.
-      // ORS 316.157 adopts section 86. Include repayments in the net benefit and
-      // retain the range from taxable to gross when an older statement lacks Box 5.
-      const statements = benefitStatements(unit);
-      const benefitsAt = (upper: boolean) =>
-        Math.max(
-          0,
-          Math.round(
-            decimalSum(
-              ...statements.map(b =>
-                b.nontaxable === undefined ? (upper ? b.gross : b.taxable) : decimalSum(b.taxable, b.nontaxable),
-              ),
-            ),
-          ),
-        );
-      const benefits = benefitsAt(bound === "minimum");
-      const cap = byStatus(params, "pension-cap-before-reductions", filingStatus);
-      if (benefits >= byStatus(params, "social-security-exclusive-ceiling", filingStatus)) return { amount: 0 };
-      const household = Math.round(
-        unit.orRetirementHouseholdIncome ?? federalLines(input).adjustedGrossIncome - taxableBenefitTotal(unit),
-      );
-      if (household + benefits >= byStatus(params, "household-income-exclusive-ceiling", filingStatus))
-        return { amount: 0 };
-      const excess = Math.max(0, household - byStatus(params, "household-income-reduction-base", filingStatus));
-      const award = (offset: number) =>
-        roundProduct(Math.min(eligible, Math.max(0, cap - offset - excess)), number(params, "credit-rate", "fraction"));
-      const credit = award(benefits);
-      if (!bound && credit !== award(benefitsAt(true)))
+      const limit = (upper: boolean) => oregonPensionLimit(input, params, upper);
+      const award = (upper: boolean) =>
+        roundProduct(Math.min(eligible, limit(upper)), number(params, "credit-rate", "fraction"));
+      const credit = award(bound === "minimum");
+      if (!bound && credit !== award(true))
         return {
-          amount: unit.orRetirementHouseholdIncome === undefined && !westLaunchClaims ? 0 : award(benefitsAt(true)),
+          amount: unit.orRetirementHouseholdIncome === undefined && !westLaunchClaims ? 0 : award(true),
           unresolvedEntitlement: {
             path: "orNetBenefits",
             reason: "Enter net Social Security and Tier 1 benefits for Oregon credit 811 (#696)",

@@ -105,6 +105,8 @@ export interface JurisdictionInputs {
   /** Endpoints for comparing fully priced elections when the household lacks the actual facts. */
   pensionFullyExempt?: true;
   westRetirementBound?: "minimum" | "maximum";
+  /** Price partial service where OR-ASC 811 stops growing, or just the younger spouse's taxable pension. */
+  orPensionCase?: "credit-limit" | "younger-only";
   mtMaximum2ec?: number;
   utRenterClaim?: { priorIncome: number; priorQualifyingRent: number; survivingSpouse?: boolean };
   annualQualifyingRent: ResolvedInput<"USD/year">;
