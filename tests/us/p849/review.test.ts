@@ -136,6 +136,18 @@ for (const path of paths) {
         if (!standalone) assert.equal(bar(load(s)).tax.netYearlyTax, g.ky.owner);
       }
     });
+    if (!standalone)
+      test(`${path} ${home} working launch gross bill`, () => {
+        const s = owner(home, 60000, 6000, 35);
+        assert.ok(s.homeOverrides);
+        s.homeOverrides.propertyReliefAlreadyIncluded = false;
+        s.seniorResidence = "launch-2026";
+        const result = bar(load(s));
+        assert.equal(result.inputs.propertyReliefAlreadyIncluded, false);
+        assert.equal(result.tax.eligibleForRanking, true);
+        s.filingUnit.adults[0].annualQualifyingPension = 100;
+        assert.match(JSON.stringify(bar(load(s)).incomeTax), /annualPropertyBill/);
+      });
     test(`${path} ${home} known zero claimable return`, () => {
       const s = household(home, { wages: [0], adultAge: 70 });
       s.filingUnit.adults[0].claimableAsDependent = true;

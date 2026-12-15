@@ -1,5 +1,5 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
-import type { FilingUnit, UsScenario } from "../../contracts/household.ts";
+import { type FilingUnit, outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs } from "../../contracts/stages.ts";
 import type { CoverageGap, Covered } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
@@ -92,6 +92,22 @@ export function resolveSeniorProperty(
     inputs.propertyReliefAlreadyIncluded ||
     bill.status !== "available" ||
     bill.value === 0
+  )
+    return inputs;
+  // The working-age wage preset assumes no disability claim. An explicit
+  // disability fact or retirement income supersedes that assumption.
+  if (
+    ["US-KY", "US-LA", "US-OK"].includes(data.jurisdiction) &&
+    scenario.seniorResidence === "launch-2026" &&
+    !hasBenefitStatements(scenario.filingUnit) &&
+    scenario.filingUnit.adults.every(
+      a => a.grossAnnualWages && !outsideWorkingAgeCoverage(a) && !a.annualQualifyingPension,
+    ) &&
+    !(data.jurisdiction === "US-LA" && scenario.filingUnit.adults.some(a => a.laHomeAdaptations)) &&
+    !(
+      data.jurisdiction === "US-OK" &&
+      (scenario.filingUnit.okPropertyClaim === "eligible" || scenario.filingUnit.okSalesClaim === "disability")
+    )
   )
     return inputs;
   // GA and NC test age on January 1 of the assessment year. SC uses the preceding December 31.
@@ -267,7 +283,9 @@ export function priceSeniorElection(
       bill.value > 0
         ? bill.value
         : 0;
-    if (!gross && bounds.value.length === 1) return price(inputs);
+    // Household pricing has resolved the bill and pension choice. Keep the editor's
+    // original gross flag and avoid treating this as a new standalone filed return.
+    if (!gross && bounds.value.length === 1) return price({ ...inputs, southCentralPensions: bounds.value[0] });
     const gaps: CoverageGap[] = [];
     if (bounds.value.length > 1)
       gaps.push({ path: "annualQualifyingPension", reason: "Identify the pension type for each recipient (#696)" });
