@@ -202,6 +202,20 @@ test("HI Schedule X and N-311 boundaries", () => {
 });
 
 test("HI Honolulu parcel and owner overrides", () => {
+  const example = household(home, {
+    wages: [60000],
+    adultAge: 59,
+    tenure: "owner",
+    overrides: { annualPropertyBill: 6000, propertyReliefAlreadyIncluded: false },
+  });
+  gap(example, "annualPropertyBill");
+  example.seniorResidence = "launch-2026";
+  assert.equal(known(example).tax("property"), 6000);
+  example.filingUnit.adults[0].hiDisability = true;
+  gap(example, "annualPropertyBill");
+  example.filingUnit.adults[0].hiDisability = false;
+  example.filingUnit.adults[0].age = 60;
+  gap(example, "annualPropertyBill");
   const younger = household(home, { wages: [60000], adultAge: 59, tenure: "owner" });
   assert.ok(actual(younger).tax("property"));
   younger.filingUnit.adults[0].hiDisability = true;

@@ -31,9 +31,17 @@ export function westGrossBill(data: JurisdictionData, unit: FilingUnit, inputs: 
     return;
   if (unit.adults.some(outsideWorkingAgeCoverage)) return bill;
   if (data.jurisdiction === "US-OR") return unit.adults.some(a => a.orSevereDisability) ? bill : undefined;
-  // A gross Hawaii bill can omit county home and income relief at any age.
-  if (data.jurisdiction === "US-HI") return bill;
   if (!inputs.westLaunchClaims) return bill;
+  if (data.jurisdiction === "US-HI") {
+    // The ordinary wage examples assume no county claim. Stop using that assumption
+    // at the first county age increase, even before an N-11 age box is available.
+    const rule =
+      data.housingCredits.status === "available" &&
+      data.housingCredits.programs.find(p => p.program === "hi-low-income-renter-credit-v2");
+    if (rule && unit.adults.some(a => a.hiDisability || a.age >= number(rule.params, "first-county-age", "years")))
+      return bill;
+    return;
+  }
   const program =
     data.housingCredits.status === "available" && data.housingCredits.programs.find(p => p.params["transfer-age"]);
   if (program && unit.adults.some(a => a.age >= number(program.params, "transfer-age", "years"))) return bill;
