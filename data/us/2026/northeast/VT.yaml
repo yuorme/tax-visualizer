@@ -1205,7 +1205,7 @@ incomeTax:
           eligibility: Federal elderly/permanently-totally-disabled credit actually allowed. No fixed state amount;24%
             of allowed federal credit.
       - id: vt-veteran
-        program: vt-veteran
+        program: vt-veteran-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -1275,10 +1275,6 @@ incomeTax:
           refundable: true
           eligibility: Resident/part-year resident served uniformed services with qualifying discharge/separation
             record;250 less5 per100 AGI over25000 through30000, floor0.
-          modelled-at-launch: false
-          not-yet-modelled: true
-          launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
-            computed. Retain statutory parameters for future implementation.
       - id: vt-education-savings
         program: vt-education-savings
         stage: state-credit

@@ -192,9 +192,10 @@ export const incomeCredits: CreditRegistry = {
   "me-sales-fairness": {
     order: 120,
     scope: "filing-unit",
-    calculate: ({ input }, { params }) => {
+    calculate: (environment, { params }) => {
+      const { input } = environment;
       if (input.base.filingStatus === "married-filing-separately") return { amount: 0 };
-      const income = fairnessIncome(input);
+      const income = fairnessIncome(environment);
       const row = rows(params["income-table"], "income-table").find(
         row => income <= number(row, "income-through", "USD/year"),
       );

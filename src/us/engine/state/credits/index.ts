@@ -9,6 +9,7 @@ import type { FederalData } from "../../../data/schema.ts";
 import { covered, type Program, validateWorkerIds } from "../../federal/parameters.ts";
 import { hasBenefitStatements } from "../../federal/seniors.ts";
 import { decimalSum, totalIncomeWages } from "../../wage-arithmetic.ts";
+import { priceNortheast } from "../northeast.ts";
 import { combineEvidence, trackCreditMap, trackEvidence } from "./evidence.ts";
 import { hasForm2441Lines } from "./form-2441-match.ts";
 import { stateCreditJurisdictions, stateCreditRegistry } from "./registry.ts";
@@ -161,7 +162,7 @@ export function createStateCreditCalculator(
 ): StateCreditCalculator {
   const registry = options.registry ?? stateCreditRegistry;
   const groupFor = options.selectedUnits && bindSelectedUnits(options.selectedUnits);
-  return input =>
+  const calculate: StateCreditCalculator = input =>
     covered(() => {
       validateWorkerIds(input.filingUnit, input.workers);
       const group = groupFor?.(input);
@@ -386,6 +387,16 @@ export function createStateCreditCalculator(
         returnLines,
       };
     });
+  return input =>
+    priceNortheast(
+      input.data.jurisdiction,
+      input.filingUnit,
+      input.quantities.tenure,
+      input.quantities.housingSubsidyStatus,
+      input.jurisdictionInputs,
+      jurisdictionInputs => calculate({ ...input, jurisdictionInputs }),
+      v => v.netIncomeTax,
+    );
 }
 
 /** Ordinary pilot entry point; bind federalData with the factory for DC childless EITC. */

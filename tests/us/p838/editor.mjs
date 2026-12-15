@@ -60,12 +60,25 @@ try {
           await page.waitForFunction(name => location.hash.includes(name), key);
         };
         assert.equal(draft().adults[0][pension], "military");
+        if (home === "US-MA") {
+          await page.selectOption("#us-topic-maPension-1", "reciprocal");
+          await page.waitForFunction(() => location.hash.includes("reciprocal"));
+          assert.equal(draft().adults[0].maPension, "reciprocal");
+        }
         await page.selectOption("#us-topic", "Home");
         await page.selectOption("#us-level", "Advanced");
         if (home === "US-ME") {
           await page.selectOption("#us-topic-meDisabledVeteran", "true");
           await page.waitForFunction(() => location.hash.includes("meDisabledVeteran"));
           assert.equal(draft().meDisabledVeteran, true);
+          await page.selectOption("#us-topic-tenure", "owner");
+          await enter("meDeferredTax", 3000);
+          assert.equal(draft().meDeferredTax, 3000);
+        }
+        if (home === "US-VT") {
+          await page.selectOption("#us-topic-vtVeteran", "true");
+          await page.waitForFunction(() => location.hash.includes("vtVeteran"));
+          assert.equal(draft().vtVeteran, true);
         }
         if (home === "US-MA") {
           await page.selectOption("#us-topic-maTaxableRental", "true");
@@ -75,6 +88,8 @@ try {
           await page.selectOption("#us-topic-tenure", "owner");
           await enter("maAssessedValue", 400000);
           await enter("maWaterSewer", 550);
+          await enter("maEligiblePropertyTax", 3850);
+          assert.equal(draft().maEligiblePropertyTax, 3850);
           assert.equal(draft().maWaterSewer, 550);
           assert.equal(draft().maAssessedValue, 400000);
         }

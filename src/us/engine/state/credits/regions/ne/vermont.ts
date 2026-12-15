@@ -1,8 +1,8 @@
-import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
 import { covered, type Fields, program as federalProgram } from "../../../../federal/parameters.ts";
 import { calculateFederalPayroll } from "../../../../federal/payroll.ts";
-import { benefitStatements } from "../../../../federal/seniors.ts";
+import { benefitStatements, taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
+import { netBenefits } from "../../../base/regions/ne/retirement.ts";
 import { cashGiftDeduction } from "../../../base/regions/w/common.ts";
 import { round } from "../../../schedules/parameters.ts";
 import {
@@ -80,7 +80,8 @@ function homesteadCredit(environment: CreditEnvironment, params: Fields): number
   // Without a parcel, wages below the limit establish the town-facts gap even without federal payroll data.
   const wages = Math.round(earnedIncome(environment.input));
   const income =
-    parcel?.householdIncomeLineZ ?? (!parcel && wages <= limit ? wages : ownerHouseholdIncome(environment));
+    parcel?.householdIncomeLineZ ??
+    (!environment.federalData && !parcel && wages <= limit ? wages : ownerHouseholdIncome(environment));
   if (income > limit) return 0;
   if (!parcel && bill.status !== "available") throw new CoverageError("jurisdictionInputs.annualOwnerTax", bill.reason);
   if (
@@ -151,6 +152,29 @@ function familyColumn(row: Fields, key: string, family: number, unit: "USD/month
 }
 
 export const vermontCredits: CreditRegistry = {
+  "vt-veteran-v1": {
+    order: 120,
+    scope: "filing-unit",
+    calculate: ({ input }, { params }) => {
+      const { filingUnit: u, jurisdictionInputs: j } = input;
+      const possible = u.adults.some(
+        a =>
+          a.vtPension === "military" ||
+          (!a.vtPension && a.annualQualifyingPension && j.northeastPensionBound === "exempt"),
+      );
+      if (!(u.vtVeteran ?? (possible && j.northeastClaimBound === "maximum"))) return { amount: 0 };
+      const agi = Math.round(federalLines(input).adjustedGrossIncome);
+      if (agi >= number(params, "zero-at-agi", "USD/year")) return { amount: 0 };
+      const excess = Math.max(0, agi - number(params, "full-through-agi", "USD/year"));
+      const steps = Math.floor(excess / positive(params, "phaseout-step", "USD/year"));
+      return {
+        amount: Math.max(
+          0,
+          number(params, "full-credit", "USD/year") - steps * number(params, "reduction-per-step", "USD/year"),
+        ),
+      };
+    },
+  },
   "vt-elderly-disabled-v1": {
     order: 10,
     scope: "filing-unit",
@@ -248,28 +272,30 @@ export const vermontCredits: CreditRegistry = {
     order: 140,
     scope: "filing-unit",
     refundability: () => true,
-    calculate: ({ input }, { params, program }) => {
+    calculate: ({ input, federalData }, { params, program }) => {
       if (input.quantities.tenure !== "renter") return { amount: 0 };
       const months = amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths");
       if (months < number(params, "minimum-rental-months", "months")) return { amount: 0 };
-      const benefits = benefitStatements(input.filingUnit);
+      const benefits = netBenefits(input.filingUnit, federalData);
       const agi = Math.round(federalLines(input).adjustedGrossIncome);
       const shareRate = program === "vt-renter-credit-v2" ? number(params, "nontaxable-benefit-share", "percent") : 0;
-      const known = benefits.reduce((n, b) => n + (b.nontaxable ?? 0), 0);
-      const unknown = benefits.reduce((n, b) => n + (b.nontaxable === undefined ? b.gross - b.taxable : 0), 0);
+      const j = input.jurisdictionInputs;
+      const net =
+        (j.northeastClaimBound === "maximum" ? benefits.minimum : benefits.maximum) -
+        taxableBenefitTotal(input.filingUnit);
       const family = input.filingUnit.adults.length + input.filingUnit.dependents.filter(claimed).length;
       const cap = number(params, "credit-cap", "USD/year");
       const rate = percentage(params, "credit-fmr-percent");
       const sharedHome = input.filingUnit.dependents.some(d => !claimed(d) && d.monthsInHome > 0);
       const share = sharedHome ? percentage(params, "co-resident-credit-percent") : 1;
-      function awardAt(net: number) {
+      function awardAt(subsidized: boolean) {
         const income = agi + roundedPercentOf(Math.max(0, Math.round(net)), shareRate);
         let weighted = 0;
         for (const county of rows(params["county-schedule"], "county-schedule")) {
           const upper = familyColumn(county, "partial-credit-income-limits", family, "USD/year");
           if (income > upper) continue;
           let award: number;
-          if (input.quantities.housingSubsidyStatus === "subsidized") {
+          if (subsidized) {
             const unitNetRent = input.jurisdictionInputs.vtAnnualUnitNetRent;
             if (unitNetRent === undefined && sharedHome)
               throw new CoverageError(
@@ -288,7 +314,7 @@ export const vermontCredits: CreditRegistry = {
           } else {
             if (!amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"))
               continue;
-            // Ordinary tenancy when subsidy status is unspecified. RCC-146 prorates the annual county credit.
+            // RCC-146 prorates the annual county credit.
             const lower = familyColumn(county, "full-credit-income-limits", family, "USD/year");
             const monthlyRent = familyColumn(county, "monthly-fair-market-rents", family, "USD/month");
             const fraction = income <= lower ? 1 : (upper - income) / (upper - lower);
@@ -298,13 +324,16 @@ export const vermontCredits: CreditRegistry = {
         }
         return weighted / positive(params, "population-total", "count");
       }
-      const award = awardAt(known);
-      if (unknown && shareRate && award - awardAt(known + unknown) > materiality.annualTaxUsd)
-        throw new CoverageError(
-          "nontaxable",
-          "Enter net nontaxable benefits for the Vermont renter income test (#794)",
-        );
-      return { amount: award };
+      const subsidy = input.quantities.housingSubsidyStatus;
+      if (subsidy === "subsidized") return { amount: awardAt(true) };
+      const ordinary = awardAt(false);
+      if (shareRate && subsidy !== "unsubsidized" && !j.northeastLaunchClaims && j.northeastClaimBound !== "common") {
+        const subsidized = awardAt(true);
+        return {
+          amount: j.northeastClaimBound === "maximum" ? Math.max(ordinary, subsidized) : Math.min(ordinary, subsidized),
+        };
+      }
+      return { amount: ordinary };
     },
   },
 };

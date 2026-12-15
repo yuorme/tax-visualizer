@@ -3,6 +3,7 @@ import test from "node:test";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { inputFor } from "../p6a-ne/helpers.ts";
@@ -346,6 +347,7 @@ test("VT retirement election", () => {
           adultAge: 67,
           dependents: status === "head-of-household" ? [child(8)] : [],
         });
+        s.housingSubsidyStatus = "unsubsidized";
         Object.assign(s.filingUnit.adults[0], {
           annualQualifyingPension: 12000,
           vtPension: type,
@@ -489,4 +491,277 @@ test("ME retired renter with Maryland home quantities", () => {
   const jurisdictions = year.jurisdictions.filter(j => j.jurisdiction === "US-MD" || j.jurisdiction === "US-ME");
   const row = calculateHousehold(s, { ...year, jurisdictions }).results.find(r => r.jurisdiction === "US-ME");
   assert.equal(row?.tax.netYearlyTax?.toFixed(2), me.maryland.toFixed(2));
+});
+
+const filed = (s: UsScenario, income: number, stateAgi = income) => {
+  const i = creditInput({
+    id: "filed",
+    jurisdiction: "US-MA",
+    income,
+    stateAgi,
+    adultAge: 70,
+    tenure: s.tenure,
+    ownerTax: s.homeOverrides?.annualPropertyBill,
+    annualRent: (s.household.monthlyQualifyingRent ?? 0) * 12,
+    subsidy: s.housingSubsidyStatus ?? "unknown",
+    tax: 0,
+    net: 0,
+    expected: {},
+  });
+  i.data = data(s).jurisdictions[0];
+  i.filingUnit = { ...s.filingUnit, adults: s.filingUnit.adults.map((a, n) => ({ ...a, id: i.workers[n].workerId })) };
+  return createStateCreditCalculator({ federalData: year.federal })(i);
+};
+function filedAward(s: UsScenario, income: number, id: string, stateAgi = income) {
+  return (
+    completeCredit(filed(parseScenario(s), income, stateAgi)).refundableCredits.find(c => c.programId === id)?.amount ??
+    0
+  );
+}
+const savedTotal = (s: UsScenario) => result(parseScenario(JSON.parse(JSON.stringify(s)))).bar.tax.netYearlyTax;
+const filedBase = (s: UsScenario) => {
+  const i = inputFor({
+    jurisdiction: s.home,
+    wages: s.filingUnit.adults.map(a => a.grossAnnualWages),
+    tenure: s.tenure,
+  });
+  assert.ok(i.federal.pass === "final");
+  i.federal.lines.adjustedGrossIncome += s.filingUnit.adults.reduce(
+    (sum, a) => sum + (a.annualQualifyingPension ?? 0) + (a.socialSecurityBenefits?.taxable ?? 0),
+    0,
+  );
+  i.filingUnit.adults = s.filingUnit.adults.map((a, n) => ({ ...a, id: i.workers[n].workerId }));
+  return calculateStateBase({ ...i, data: data(s).jurisdictions[0] }, { federalData: year.federal });
+};
+for (const [code, wage, pension] of [
+  ["US-ME", 90000, 200],
+  ["US-MA", 60000, 280],
+  ["US-VT", 130000, 180],
+] as const) {
+  test(`${code} filed base prices a dollar of unclassified pension`, () => {
+    const s = single(code, 60000, 70);
+    s.filingUnit.adults[0].annualQualifyingPension = 1;
+    assert.equal(completeCredit(filedBase(s))[0].adjustedGrossIncome, code === "US-ME" ? 60000 : 60001);
+    s.filingUnit.adults[0].annualQualifyingPension = 20000;
+    assert.equal(filedBase(s).status, "incomplete");
+  });
+  test(`${code} gross bill and pension combined`, () => {
+    const s = owner(code, wage, 15);
+    if (code === "US-MA") s.filingUnit.maWaterSewer = 0;
+    assert.ok(s.homeOverrides);
+    s.homeOverrides.propertyReliefAlreadyIncluded = false;
+    s.filingUnit.adults[0].annualQualifyingPension = pension;
+    gap(s, /pension|annualPropertyBill/i);
+    s.homeOverrides.propertyReliefAlreadyIncluded = true;
+    assert.ok(savedTotal(s));
+  });
+}
+test("ME deferred bill and cash ledger", () => {
+  const s = owner("US-ME", 40000, 0);
+  Object.assign(s.filingUnit, { meDeferredTax: 3000, meDisabledVeteran: false });
+  assert.equal(savedTotal(s), 4500);
+  assert.equal(filedAward(s, 40000, "me-property-fairness"), 1400);
+  assert.equal(result(s).tax("property"), 0);
+});
+test("ME omitted VA below age 65", () => {
+  const s = single("US-ME", 40000, 64);
+  s.household.monthlyQualifyingRent = 2100;
+  gap(s, /meDisabledVeteran/);
+  assert.match(JSON.stringify(filed(s, 40000)), /meDisabledVeteran/);
+  s.filingUnit.meDisabledVeteran = false;
+  assert.equal(savedTotal(s), 5985);
+  s.filingUnit.meDisabledVeteran = true;
+  assert.equal(savedTotal(s), 4985);
+});
+test("ME repayments affect both fairness credits", () => {
+  const s = owner("US-ME", 10000, 3000);
+  s.filingUnit.meDisabledVeteran = false;
+  s.filingUnit.adults[0].socialSecurityBenefits = { gross: 24000, taxable: 0, nontaxable: 14000 };
+  for (const [id, award] of [
+    ["me-property-fairness", 2000],
+    ["me-sales-fairness-single", 155],
+  ] as const) {
+    assert.equal(credit(parseScenario(s), id), award);
+    assert.equal(filedAward(s, 10000, id), award);
+  }
+});
+test("ME Schedule 1S uses net benefits and caps phaseout above end", () => {
+  const s = single("US-ME", 0);
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, {
+    annualQualifyingPension: 50000,
+    mePension: "ordinary",
+    socialSecurityBenefits: { gross: 24000, taxable: 0, nontaxable: 14000 },
+  });
+  assert.equal(base(parseScenario(s)).subtractions, 35824);
+  assert.equal(completeCredit(filedBase(s))[0].subtractions, 35824);
+  a.grossAnnualWages = 200000;
+  assert.equal(base(s).subtractions, 0);
+});
+test("MA Schedule CB eligible share keeps full annual bill", () => {
+  const s = owner("US-MA", 50000, 7000);
+  Object.assign(s.filingUnit, {
+    maEligiblePropertyTax: 3850,
+    maAssessedValue: 500000,
+    maAdditionalIncome: 0,
+    maWaterSewer: 0,
+  });
+  assert.equal(savedTotal(s), 16057);
+  assert.equal(filedAward(s, 50000, "ma-senior-circuit-breaker"), 0);
+});
+test("MA reciprocal AGI and Schedule Y", () => {
+  for (const joint of [false, true]) {
+    const s = joint
+      ? household("US-MA", {
+          wages: [16000, 0],
+          status: "married-filing-jointly",
+          adultAge: 65,
+          entries: { monthlyQualifyingRent: 0 },
+        })
+      : single("US-MA", 8000);
+    Object.assign(s.filingUnit.adults[0], { annualQualifyingPension: joint ? 15000 : 10000, maPension: "reciprocal" });
+    assert.equal(result(parseScenario(s)).income.stateTaxes[0].netIncomeTax, joint ? 229 : 114);
+    assert.equal(completeCredit(filedBase(s))[0].adjustedGrossIncome, joint ? 31000 : 18000);
+  }
+});
+test("MA standalone CB reconstructs age blindness dependents and exempt pension", () => {
+  const s = owner("US-MA", 40000, 4500);
+  const a = s.filingUnit.adults[0];
+  Object.assign(s.filingUnit, { maAssessedValue: 500000, maAdditionalIncome: 0, maWaterSewer: 0 });
+  a.legallyBlind = true;
+  const award = () => filedAward(s, 40000, "ma-senior-circuit-breaker");
+  assert.equal(award(), 790);
+  s.filingUnit.dependents.push(child(8));
+  assert.equal(award(), 890);
+  Object.assign(a, { annualQualifyingPension: 10000, maPension: "exempt" });
+  assert.equal(award(), 0);
+});
+test("MA CB repayment and water tolerance", () => {
+  const s = owner("US-MA", 40000, 7000);
+  Object.assign(s.filingUnit, { maAssessedValue: 500000, maAdditionalIncome: 0, maWaterSewer: 0 });
+  s.filingUnit.adults[0].socialSecurityBenefits = { gross: 24000, taxable: 0, nontaxable: 14000 };
+  assert.equal(cb(parseScenario(s)), 1670);
+  assert.equal(filedAward(s, 40000, "ma-senior-circuit-breaker"), 1670);
+  delete s.filingUnit.maWaterSewer;
+  assert.ok(s.homeOverrides);
+  s.homeOverrides.annualPropertyBill = 8205;
+  assert.equal(cb(s), 2875);
+  s.homeOverrides.annualPropertyBill = 8204;
+  gap(s, /maWaterSewer/);
+});
+test("MA pension and other CB income jointly material", () => {
+  const s = single("US-MA", 50000, 70);
+  s.filingUnit.adults[0].annualQualifyingPension = 280;
+  s.filingUnit.maTaxableRental = true;
+  s.household.monthlyQualifyingRent = 1657;
+  gap(s, /maAdditionalIncome|maPension/);
+});
+test("VT subsidy unknown and both saved answers", () => {
+  const s = single("US-VT", 20000, 70);
+  s.household.monthlyQualifyingRent = 500;
+  gap(s, /housingSubsidyStatus/);
+  s.housingSubsidyStatus = "unknown";
+  gap(s, /housingSubsidyStatus/);
+  assert.match(JSON.stringify(filed(s, 20000)), /housingSubsidyStatus/);
+  s.housingSubsidyStatus = "subsidized";
+  assert.equal(savedTotal(s), 985);
+  s.housingSubsidyStatus = "unsubsidized";
+  assert.equal(savedTotal(s)?.toFixed(2), "-136.14");
+});
+for (const [wage, gross, taxable, total] of [
+  [35000, 10000, 8500, "5012.55"],
+  [25000, 24000, 20400, "4355.34"],
+] as const)
+  test(`VT filed SSA lower bound ${gross}`, () => {
+    const s = single("US-VT", wage, 70);
+    s.housingSubsidyStatus = "unsubsidized";
+    s.household.monthlyQualifyingRent = 1200;
+    s.filingUnit.adults[0].socialSecurityBenefits = { gross, taxable };
+    assert.equal(savedTotal(s)?.toFixed(2), total);
+    assert.equal(filedAward(s, wage + taxable, "vt-renter-credit"), credit(s, "vt-renter-credit"));
+  });
+test("VT veteran service record and phaseout steps", () => {
+  const s = single("US-VT", 0);
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, { annualQualifyingPension: 20000, vtPension: "military" });
+  gap(s, /vtVeteran/);
+  Object.assign(s.filingUnit, { vtVeteran: true });
+  assert.equal(savedTotal(s), -250);
+  for (const [income, award] of [
+    [25000, 250],
+    [25099, 250],
+    [25100, 245],
+    [29999, 5],
+    [30000, 0],
+  ]) {
+    a.annualQualifyingPension = income;
+    assert.equal(credit(s, "vt-veteran"), award);
+    assert.equal(filedAward(s, income, "vt-veteran"), award);
+  }
+});
+test("VT separate public alternatives and high pension owner", () => {
+  const s = household("US-VT", {
+    wages: [50000, 0],
+    status: "married-filing-jointly",
+    adultAge: 70,
+    entries: { monthlyQualifyingRent: 0 },
+  });
+  Object.assign(s.filingUnit.adults[0], { annualQualifyingPension: 6000, vtPension: "csrs" });
+  Object.assign(s.filingUnit.adults[1], { annualQualifyingPension: 6000, vtPension: "other" });
+  assert.equal(base(s).subtractions, 6000);
+  assert.equal(savedTotal(s), 6236);
+  const o = owner("US-VT", 0, 4000);
+  Object.assign(o.filingUnit.adults[0], { annualQualifyingPension: 150000, vtPension: "ordinary" });
+  assert.equal(result(o).line("credit:vt-owner-property-credit:propertyBillFiscalYear"), undefined);
+});
+
+test("MA CB filed income cliff and reciprocal pension counted once", () => {
+  const s = owner("US-MA", 77500, 10000);
+  Object.assign(s.filingUnit, { maWaterSewer: 0, maAssessedValue: 500000, maAdditionalIncome: 0 });
+  assert.equal(filedAward(s, 77500, "ma-senior-circuit-breaker"), 2320);
+  Object.assign(s.filingUnit.adults[0], {
+    grossAnnualWages: 67500,
+    annualQualifyingPension: 10000,
+    maPension: "reciprocal",
+  });
+  assert.equal(cb(parseScenario(s)), 2320);
+  assert.equal(filedAward(s, 77500, "ma-senior-circuit-breaker"), 2320);
+});
+test("ME and MA missing net benefits matter only if the award can change", () => {
+  for (const home of ["US-ME", "US-MA"] as const) {
+    const s = owner(home, 30000, 4000);
+    Object.assign(s.filingUnit, {
+      maWaterSewer: 0,
+      maAssessedValue: 500000,
+      maAdditionalIncome: 0,
+      meDisabledVeteran: false,
+    });
+    const a = s.filingUnit.adults[0];
+    a.socialSecurityBenefits = { gross: 24000, taxable: 5000 };
+    gap(s, /nontaxable/);
+    assert.match(JSON.stringify(filed(s, 35000, 30000)), /nontaxable/);
+    a.socialSecurityBenefits.taxable = 20400;
+    const common = savedTotal(s);
+    a.socialSecurityBenefits.nontaxable = 3600;
+    assert.equal(savedTotal(s), common);
+  }
+});
+test("ME railroad equivalents enter the same repayment and pension worksheets", () => {
+  const s = single("US-ME", 0);
+  Object.assign(s.filingUnit.adults[0], {
+    annualQualifyingPension: 50000,
+    mePension: "ordinary",
+    railroadEquivalentBenefits: { gross: 24000, taxable: 0, nontaxable: 14000 },
+  });
+  assert.equal(base(parseScenario(s)).subtractions, 35824);
+});
+test("VT unknown subsidy is immaterial for equal claims and veteran near the limit", () => {
+  const s = single("US-VT", 20000);
+  s.household.monthlyQualifyingRent = 1247;
+  assert.equal(savedTotal(s)?.toFixed(2), "-136.14");
+  const veteran = single("US-VT", 0);
+  Object.assign(veteran.filingUnit.adults[0], { vtPension: "military", annualQualifyingPension: 29700 });
+  assert.equal(savedTotal(veteran), 558);
+  veteran.filingUnit.adults[0].annualQualifyingPension = 29699;
+  gap(veteran, /vtVeteran/);
 });

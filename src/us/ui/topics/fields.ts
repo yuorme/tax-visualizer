@@ -847,18 +847,39 @@ export function fieldsFor(
       ["true", "Yes"],
       ["false", "No"],
     ];
+    if (includes("US-VT")) {
+      choice(
+        "vtVeteran",
+        "Vermont veteran with proof of service",
+        unit.vtVeteran?.toString(),
+        adults.some(a => a.vtPension === "military") ? "Unknown" : "No",
+        yesNo,
+        v => setOptional(unit, "vtVeteran", v === "" ? undefined : v === "true"),
+        "Confirm qualifying uniformed service with a discharge or separation record. A survivor pension alone does not qualify.",
+      );
+    }
     if (includes("US-ME")) {
+      if (s.tenure === "owner")
+        numeric(
+          "meDeferredTax",
+          "Maine property tax paid by the state (USD)",
+          "money",
+          unit.meDeferredTax,
+          undefined,
+          v => setOptional(unit, "meDeferredTax", v),
+          "Enter the deferred amount Maine paid to the municipality. Exclude it from your cash bill. Blank assumes no deferral.",
+        );
       choice(
         "meDisabledVeteran",
         "Maine permanent and total VA disability rating",
         unit.meDisabledVeteran?.toString(),
-        s.seniorResidence || !adults.some(outsideWorkingAgeCoverage) ? "No" : "Unknown",
+        s.seniorResidence ? "No" : "Unknown",
         yesNo,
         v => setOptional(unit, "meDisabledVeteran", v === "" ? undefined : v === "true"),
         "Either spouse must have a 100% permanent and total VA disability rating. This can double the fairness credit up to property tax or qualifying rent equivalent.",
       );
     }
-    if (includes("US-MA") && adults.some(outsideWorkingAgeCoverage)) {
+    if (includes("US-MA") && adults.some(a => outsideWorkingAgeCoverage({ age: a.age }))) {
       numeric(
         "maAdditionalIncome",
         "Other Massachusetts Schedule CB income (USD)",
@@ -869,6 +890,15 @@ export function fieldsFor(
         "Include untaxed pension receipts beyond entered pensions and other Schedule CB income, including cash assistance. Enter zero if none.",
       );
       if (s.tenure === "owner") {
+        numeric(
+          "maEligiblePropertyTax",
+          "Massachusetts Schedule CB eligible tax (USD)",
+          "money",
+          unit.maEligiblePropertyTax,
+          undefined,
+          v => setOptional(unit, "maEligiblePropertyTax", v),
+          "Enter line 12 after the one-acre, mixed-use, occupancy and other adjustments. Blank uses the full net bill for a single-family primary home on up to one acre.",
+        );
         numeric(
           "maAssessedValue",
           "Massachusetts assessed value (USD)",
@@ -1167,7 +1197,11 @@ export function fieldsFor(
             ["military", state === "US-ID" ? "Military, ordinary age test" : "Eligible military retirement"],
           ];
           if (state === "US-ME") options.push(["ineligible", "Ineligible pension or early distribution"]);
-          if (state === "US-MA") options.push(["exempt", "Exempt government pension"]);
+          if (state === "US-MA")
+            options.push(
+              ["exempt", "Exempt US or Massachusetts government pension"],
+              ["reciprocal", "Reciprocal out-of-state public pension"],
+            );
           if (state === "US-VT")
             options.push(
               ["csrs", "Civil Service Retirement System"],
@@ -1196,7 +1230,7 @@ export function fieldsFor(
             },
             "Classify the entire pension for this state. Leave mixed payments unclassified." +
               (state === "US-MA"
-                ? " Exempt plans include contributory US and Massachusetts government pensions and reciprocal public plans."
+                ? " Choose reciprocal for a qualifying out-of-state public pension deducted on Schedule Y. Exempt covers contributory US and Massachusetts plans."
                 : state === "US-ME"
                   ? " Ordinary pensions require a primary recipient or surviving spouse. Eligible military includes uniformed services."
                   : state === "US-VT"

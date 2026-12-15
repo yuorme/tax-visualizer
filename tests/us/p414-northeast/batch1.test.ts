@@ -108,6 +108,7 @@ function creditLine(
   data = year,
 ) {
   const input = creditInput({ id, jurisdiction: home, tax: 10000, expected: {}, net: 0, ...fixture });
+  if (home === "US-ME") input.filingUnit.meDisabledVeteran = false;
   return creditCalculator({ ...input, data: column(home, data) });
 }
 
@@ -356,7 +357,9 @@ test("CT refundable EITC adds $250 once and paid leave uses per-worker covered w
 
 test("ME published PFML examples, wage cap, childless and child EITC", () => {
   for (const { annualWages, annualPremium } of me.publishedCases) {
-    near(stateResult(household("US-ME", { wages: [annualWages] })).tax("me-pfml"), annualPremium, "ME PFML");
+    const worker = household("US-ME", { wages: [annualWages] });
+    worker.filingUnit.meDisabledVeteran = false;
+    near(stateResult(worker).tax("me-pfml"), annualPremium, "ME PFML");
   }
   for (const [income, adultAge, federalEitc, childAges, expected] of [
     [10000, 17, 0, [], 0],

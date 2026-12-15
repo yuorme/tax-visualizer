@@ -1,20 +1,149 @@
-Title: Maine pension and subtraction guidance
-URL: https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/sched_nr_guide_TY2025.pdf
+Title: Form 1040ME Schedule 1S and pension deduction worksheet
+URL: https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_1040me_sch_1s_fillable.pdf
 Fetched: 2026-12-14
-SHA-256 of the original: 486025a777f1cd4b8feec4996a6e26a3d92567c9367ae99ccc565e4d71eb5327
-Publication date modified: 2026-02-18
-PDF pages: 9-11 of 15
+SHA-256 of the original: f158b7ef00c8f1bc27c8c35a65d5478dd410804b30afb20f279e3a81d9e5ca0a
+Publication date modified: 2026-01-14
+PDF pages: all 2
 Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
 ================================================================================
 
---- PDF page 9 of 15 ---
+--- PDF page 1 of 2 ---
 
-Schedule NR Guidance – Page 9 of 15
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+SUBTRACTIONS from federal adjusted gross income.
+1. U.S. Government Bond interest included in federal adjusted gross income. .................................... 1.
+2. State income tax refund. (Only if included in federal adjusted gross income.).................................. 2.
+3. Social Security and Railroad Retirement Benefits included in federal adjusted gross
+income. .............................................................................................................................................. 3.
+4. Pension income deduction. (Enclose worksheet.)............................................................................. 4.
+Check here if the amount on line 4 includes military retirement pay
+(from line P10 of the Worksheet for Pension Income Deduction) .........................
+5. Non-Maine active duty military pay received by a Maine resident and military
+compensation received by a nonresident of Maine. .......................................................................... 5.
+6. Military annuity payments made to a survivor of a deceased member of the military ....................... 6.
+7. Maine Public Employees Retirement System pick-up contributions paid to the taxpayer
+during 2025 which have been previously taxed by the state. ............................................................ 7.
+8. Contributions to Qualified Tuition Programs - 529 Plans. (Limited to $1,000 per
+beneficiary.) ....................................................................................................................................... 8.
+9. Fiduciary adjustment - subtractions only. (Attach a copy of your federal Schedule K-1.) ................. 9.
+10. Bonus depreciation and section 179 recapture. ................................................................................. 10.
+11. Medical cannabis business expenses. ............................................................................................ 11.
+Enter your registration number or sales tax number: ______________________________
+12. Adult use cannabis business expenses. ......................................................................................... 12.
+Enter your registration number or sales tax number: ______________________________
+13. Net operating loss recapture ............................................................................................................. 13.
+14. FAME nonprofit student loan repayment program.............................................................................. 14.
+15. Qualified health care student loan payments made by your employer.............................................. 15.
+16. Municipal property tax benefits for senior citizens............................................................................. 16.
+17. Family Development Account proceeds ............................................................................................ 17.
+18. Interest from Maine Municipal General Obligation Bonds, Private Activity Bonds,
+and Airport Authority Bonds included in federal adjusted gross income............................................ 18.
+19. Amount of the reduction in your salaries and wages expense deductions related to
+claiming the federal Work Opportunity Credit or Empowerment Zone Credit ................................... 19.
+20. Earnings from fishing operations contributed to a capital construction fund ..................................... 20.
+Name(s) as shown on Form 1040ME Your Social Security Number
+99
+*2502105*2025
+SCHEDULE 1S
+Form 1040ME
+Attachment
+Sequence No. 5
+Income Subtraction Modifications
+See instructions.
+Enclose with your Form 1040ME.
+For more information, visit maine.gov/revenue/tax-return-forms.
+DO NOT ENTER $ signs, commas, or decimals.
+21
+Continue on Form 1040ME, Schedule 1S, page 2
 
---- PDF page 10 of 15 ---
+--- PDF page 2 of 2 ---
 
-Schedule NR Guidance – Page 10 of 15
-
---- PDF page 11 of 15 ---
-
-Schedule NR Guidance – Page 11 of 15
+.00 .00
+.00 .00
+.00 .00
+.00 .00
+.
+.00 .00
+.00 .00
+.00 .00
+.00.00
+.
+.00
+.00
+.00
+.00
+.00
+.00
+.00
+*Use this column only if you are married filing jointly and only if your spouse separately earned an eligible pension.
+Worksheet for Pension Income Deduction - Schedule 1S, Line 4
+Enclose this worksheet and copies of your 1099 form(s) with Form 1040ME.
+CAUTION: If the amount on Form 1040ME, line 14 is more than $125,000 if single or married filing separately; $187,500 if head of household;
+or $250,000 if married filing jointly or qualifying surviving spouse, you must complete the Worksheet for Phaseout of Non-Military Pension
+Income Deduction to calculate the non-military pension income deduction amount.
+Note: Enter the total eligible non-military pension benefits on line P1 and eligible military retirement pay on line P9.
+Taxpayer Spouse*
+P1. Total eligible non-military pension income (both Maine and non-Maine sources)
+included in your federal adjusted gross income (from federal Form 1040, lines 4b
+and 5b or Form 1040-SR, lines 4b and 5b) See instructions. ....................................... P1.
+CAUTION: Include only deductible pension benefits that are not specifically excluded.
+P2. Maximum allowable deduction ...................................................................................... P2.
+P3. Total social security and railroad retirement benefits you received - whether
+taxable or not................................................................................................................. P3.
+P4. Subtract line P3 from line P2 (if zero or less, enter zero) .............................................. P4.
+P5. Enter the smaller of line P1 or line P4 ........................................................................... P5.
+P6. If applicable, enter the amount from the Worksheet for Phaseout of Non-Military
+Pension Income Deduction, line 5. Otherwise, skip lines P6 and P7 and enter the
+amount from line P5 on line P8 ..................................................................................... P6.
+P7. Non-military pension income deduction phaseout amount (multiply line P5 by line P6). P7.
+P8. Non-military pension income deduction amount (subtract line P7 from line P5). .......... P8.
+P9. Total eligible military retirement pay included in your federal adjusted gross income
+(from federal Form 1040, lines 4b and 5b or Form 1040-SR, lines 4b and 5b) ............. P9.
+P10. Add lines P8 and P9. Enter the total for both spouses on Schedule 1S, line 4. .......... P10.
+21. All items of income, gain, interest, dividends, royalties and other items of income of
+a pass-through financial institution due to an ownership share in the financial institution.
+EIN of financial institution: ___________________ ......................................................................... 21.
+22. The total of capital gains and ordinary income resulting from depreciation recapture
+from the sale of multi-family affordable housing property. .................................................................. 22.
+23. Percentage of gain from the sale of eligible timberlands................................................................... 23.
+24. Business interest deduction recapture .............................................................................................. 24.
+25. Enrolled tribal members in Maine. If Schedule ETM, column C, line 5 is greater than zero,
+enter the amount here. Otherwise, leave this line blank. (Attach Schedule ETM.) ............................ 25.
+26. Other. (Attach worksheet(s).) ............................................................................................................ 26.
+27. Total Subtractions. (Add lines 1 through 26 - enter here and on 1040ME, line 15b.) ..................... 27.
+99
+*2502203*
+2025 Form 1040ME, Schedule 1S, page 2
+DO NOT ENTER $ signs, commas, or decimals.
+22
+48,216.00 48,216.00
+Worksheet for Phaseout of Non-Military Pension Income Deduction (for Pension Income Deduction Worksheet, line P6)
+Use this worksheet to calculate your non-military pension income deduction amount if your federal adjusted gross income for 2025 is greater than $125,000
+if single or married filing separately; $187,500 if head of household; or $250,000 if married filing jointly or qualifying surviving spouse.
+1. Enter your 2025 federal adjusted gross income (Form 1040ME, line 14) .....................................................................1. ____________________
+2. Enter $125,000 if single or married filing separately; $187,500 if head of household; or $250,000 if married
+filing jointly or surviving spouse.....................................................................................................................................2. ____________________
+3. Subtract line 2 from line 1. If zero or less, STOP here. Your deduction is not limited ...................................................3. ____________________
+4. Enter $100,000 if single or head of household or married filing jointly or qualifying surviving spouse; $50,000 if
+married filing separately. ..............................................................................................................................................4. ____________________
+5. Divide line 3 by line 4. If one or more, enter 1.0000.
+Enter here and on the Pension Income Deduction Worksheet, line P6. .......................................................................5. ____________________

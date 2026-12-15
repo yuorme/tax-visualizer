@@ -1,5 +1,3 @@
-import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
-import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import type { Program } from "../../../../federal/parameters.ts";
 import { decimalProduct } from "../../../../wage-arithmetic.ts";
 import { roundShare } from "../../../federal-deduction/rounding.ts";
@@ -94,7 +92,8 @@ export const housingCredits: CreditRegistry = {
   "me-property-fairness": {
     order: 130,
     scope: "filing-unit",
-    calculate: ({ input }, { params, program }) => {
+    calculate: (environment, { params, program }) => {
+      const { input } = environment;
       if (input.base.filingStatus === "married-filing-separately") return { amount: 0 };
       const dependents = input.filingUnit.dependents.filter(claimed).length;
       const key =
@@ -109,13 +108,16 @@ export const housingCredits: CreditRegistry = {
               : "benefit-base-joint-childless";
       const updated = program === "me-property-fairness-v2";
       const senior = updated && input.filingUnit.adults.some(a => a.age >= number(params, "minimum-age", "years"));
-      const income = updated ? fairnessIncome(input) : Math.round(federalLines(input).adjustedGrossIncome);
+      const income = updated ? fairnessIncome(environment) : Math.round(federalLines(input).adjustedGrossIncome);
       const base = number(params, senior ? "benefit-base-age65" : key, "USD/year");
       const incomeShare = roundedPercentOf(income, number(params, "income-share", "percent"));
       if (incomeShare >= base) return { amount: 0 };
       let tax: number;
       if (input.quantities.tenure === "owner")
-        tax = Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
+        tax = Math.round(
+          amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax") +
+            (updated ? (input.filingUnit.meDeferredTax ?? 0) : 0),
+        );
       else {
         let rent = Math.round(
           amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"),
@@ -131,17 +133,10 @@ export const housingCredits: CreditRegistry = {
       );
       if (!updated || !credit) return { amount: credit };
       const doubled = Math.min(tax, credit * number(params, "disabled-veteran-credit-multiplier", "multiplier"));
-      if (
-        doubled - credit > materiality.annualTaxUsd &&
-        input.filingUnit.meDisabledVeteran === undefined &&
-        !input.jurisdictionInputs.northeastLaunchClaims &&
-        input.filingUnit.adults.some(outsideWorkingAgeCoverage)
-      )
-        throw new CoverageError(
-          "meDisabledVeteran",
-          "Confirm permanent and total VA disability for the fairness credit (#794)",
-        );
-      return { amount: input.filingUnit.meDisabledVeteran ? doubled : credit };
+      const veteran =
+        input.filingUnit.meDisabledVeteran ??
+        (!input.jurisdictionInputs.northeastLaunchClaims && input.jurisdictionInputs.northeastClaimBound === "maximum");
+      return { amount: veteran ? doubled : credit };
     },
   },
   "nh-low-moderate-property-relief": {

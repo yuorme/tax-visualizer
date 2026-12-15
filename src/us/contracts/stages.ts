@@ -100,6 +100,8 @@ export interface JurisdictionInputs {
   seniorLaunchParcel?: true;
   ordinaryPrivatePension?: boolean;
   northeastLaunchClaims?: true;
+  /** Common facts or a fully repriced endpoint of the missing refundable claims. */
+  northeastClaimBound?: "common" | "minimum" | "maximum";
   northeastPensionBound?: "taxable" | "exempt";
   westLaunchClaims?: true;
   coDisabilityBenefitsRuledOut?: boolean;

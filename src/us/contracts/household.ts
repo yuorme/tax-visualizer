@@ -38,7 +38,7 @@ const workerSchema = z.strictObject({
   dcGovernmentSurvivorBenefits: nonnegativeSchema.optional(),
   // Each choice classifies the recipient's entire taxable pension for that particular return.
   mePension: z.enum(["ordinary", "ineligible", "military", "railroad"]).optional(),
-  maPension: z.enum(["ordinary", "exempt", "military", "railroad"]).optional(),
+  maPension: z.enum(["ordinary", "exempt", "reciprocal", "military", "railroad"]).optional(),
   vtPension: z.enum(["ordinary", "csrs", "other", "military", "railroad"]).optional(),
   azPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
   idFoodMonths: nonnegativeSchema.int().max(12).optional(),
@@ -278,6 +278,10 @@ export const filingUnitSchema = z
       .refine(ids => new Set(ids).size === ids.length, "Each Form 7203 certified child may appear only once")
       .optional(),
     azSharedHome: z.boolean().optional(),
+    // Maine pays deferred tax to the municipality. It is absent from the owner's cash bill.
+    meDeferredTax: nonnegativeSchema.optional(),
+    maEligiblePropertyTax: nonnegativeSchema.optional(),
+    vtVeteran: z.boolean().optional(),
     meDisabledVeteran: z.boolean().optional(),
     maTaxableRental: z.boolean().optional(),
     maAssessedValue: nonnegativeSchema.optional(),

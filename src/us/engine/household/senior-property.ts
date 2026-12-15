@@ -8,6 +8,7 @@ import { CoverageError, covered, number, type Program } from "../federal/paramet
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
 import { priceMissouriElection } from "../state/mo/retirement.ts";
+import { priceNortheast } from "../state/northeast.ts";
 import type { ScoredElection } from "./elections.ts";
 
 // The home editor accepts the final bill including relief. A gross bill or statewide
@@ -166,32 +167,17 @@ export function priceSeniorElection(
   inputs: JurisdictionInputs,
   price: (inputs: JurisdictionInputs) => Covered<ScoredElection>,
 ): Covered<ScoredElection> {
-  const key =
-    data.jurisdiction === "US-ME"
-      ? "mePension"
-      : data.jurisdiction === "US-MA"
-        ? "maPension"
-        : data.jurisdiction === "US-VT"
-          ? "vtPension"
-          : undefined;
-  if (
-    key &&
-    !inputs.ordinaryPrivatePension &&
-    scenario.filingUnit.adults.some(a => a.annualQualifyingPension && !a[key])
-  ) {
-    const ordinary = price({ ...inputs, ordinaryPrivatePension: true });
-    if (ordinary.status === "incomplete") return ordinary;
-    const exempt = price({ ...inputs, northeastPensionBound: "exempt" });
-    if (exempt.status === "incomplete") return exempt;
-    const taxable = key === "mePension" ? price({ ...inputs, northeastPensionBound: "taxable" }) : ordinary;
-    if (taxable.status === "incomplete") return taxable;
-    if (Math.abs(taxable.value.score - exempt.value.score) > materiality.annualTaxUsd)
-      return {
-        status: "incomplete",
-        gaps: [{ path: key, reason: "Identify ordinary and specially exempt pension payments (#696)" }],
-      };
-    return ordinary;
-  }
+  if (["US-ME", "US-MA", "US-VT"].includes(data.jurisdiction))
+    return priceNortheast(
+      data.jurisdiction,
+      scenario.filingUnit,
+      scenario.tenure,
+      scenario.housingSubsidyStatus,
+      inputs,
+      price,
+      v => v.score,
+      scenario,
+    );
   if (data.jurisdiction === "US-DC" && data.incomeTax.base.status === "available") {
     const district = data.incomeTax.base.programs.find(p => p.program === "dc-resident-base-2026-v3");
     if (!district) return price(inputs);

@@ -152,7 +152,11 @@ export function massachusetts(context: BaseRuleContext, careAddback = 0) {
   const federalData = options.federalData;
   const p = program.params;
   const income = conformWages(input, conforming, "gross-wages");
-  const { pension, exemptPension, ageBlind } = massachusettsAdjustments(context);
+  const { pension, exemptPension, ageBlind, reciprocal } = massachusettsAdjustments(
+    input.filingUnit,
+    input.jurisdictionInputs,
+    program.program === "ma-resident-base-v2" ? p : undefined,
+  );
   income.additions += careAddback + pension;
   income.adjustedGrossIncome += careAddback + pension;
   const fica = input.filingUnit.adults.map(adult => {
@@ -200,7 +204,11 @@ export function massachusetts(context: BaseRuleContext, careAddback = 0) {
       {
         ...income,
         deduction:
-          fica.reduce((sum, own) => sum + own, 0) + rent + charity + number(p, "standard-deduction", "USD/year"),
+          reciprocal +
+          fica.reduce((sum, own) => sum + own, 0) +
+          rent +
+          charity +
+          number(p, "standard-deduction", "USD/year"),
         exemptions,
       },
       {
