@@ -350,6 +350,13 @@ def midwest_rows(inputs):
                 bill = (68000 - 10000 - 8000) * .060
             elif state == "IA":
                 bill = (100000 - 4850) * .010 + (100000 - 6500 - 4850) * .010
+            elif state == "MN":
+                # 2025 M1PR lines 16–18, assumed timely receipt against this bill.
+                gross_bill = 200000 * .020
+                regular = min(3480, whole((gross_bill - 45000 * .02) * .68))
+                bill = gross_bill - regular - whole(regular * .1488)
+            elif state == "WI":
+                bill = 200000 * .015
             elif state == "MO":
                 bill = min(50000 * 85.679 / 1000, 2000)
         bill = bill if tenure == "owner" else 0

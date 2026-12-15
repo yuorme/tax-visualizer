@@ -31,6 +31,7 @@ export const credits: CreditRegistry = {
   "fl-no-income-credits-v1": ordinaryDefault,
   "fl-ordinary-housing-relief-default-v1": ordinaryDefault,
   "ga-low-income-credit-v1": georgiaLowIncome,
+  "ga-low-income-credit-v2": georgiaLowIncome,
   "ga-eligible-itemizer-v1": georgiaItemizer,
   "ga-qualifying-child-under-six-v1": georgiaChild,
   "ga-ordinary-housing-relief-default-v1": ordinaryDefault,

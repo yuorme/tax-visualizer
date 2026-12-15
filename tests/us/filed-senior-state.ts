@@ -27,6 +27,8 @@ export function filedSeniorState(scenario: UsScenario, agi: number, federalEitc 
   assert.equal(fixture.federal.pass, "final");
   const input = {
     ...fixture,
+    // The fixture creates positional IDs. Preserve ownership when spouses change order.
+    workers: fixture.workers.map((worker, i) => ({ ...worker, workerId: scenario.filingUnit.adults[i].id })),
     filingUnit: scenario.filingUnit,
     federal: fixture.federal,
     pass: "final" as const,

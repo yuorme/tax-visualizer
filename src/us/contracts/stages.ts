@@ -100,6 +100,19 @@ export interface JurisdictionInputs {
   seniorLaunchParcel?: true;
   ordinaryPrivatePension?: boolean;
   okLaunchClaims?: boolean;
+  wiRestrictedRetirement?: boolean;
+  wiMaximumTransport?: boolean;
+  wiSeparateHeat?: boolean;
+  wiNoHomestead?: boolean;
+  wiDisabledClaim?: boolean;
+  wiPropertyTaxPaid?: number;
+  /** Household and filed-line comparisons set these only while pricing missing facts. */
+  wiLaunchClaims?: true;
+  midwestClaimBound?: true;
+  mnDisabledClaim?: boolean;
+  mnMaximumBox5?: boolean;
+  mnMarriageBound?: "minimum" | "maximum";
+  midwestPensions?: Record<string, "ordinary" | "railroad" | "military" | "public">;
   westLaunchClaims?: true;
   /** An enclosing return compares uncertain facts after all credits and deductions. */
   westPricing?: true;
@@ -107,6 +120,8 @@ export interface JurisdictionInputs {
   mtRefundsReceived?: number;
   /** Endpoints for comparing fully priced elections when the household lacks the actual facts. */
   pensionFullyExempt?: true;
+  /* A numeric bound is an intermediate additional pension subtraction, in whole dollars. */
+  saRetirementBound?: "ordinary" | "maximum" | number;
   southCentralPensions?: Record<string, "ordinary" | "railroad" | "military" | "taxable">;
   /** Part of an unclassified payment that is fully exempt, before applying recipient limits. */
   southCentralExemptShare?: Record<string, number>;

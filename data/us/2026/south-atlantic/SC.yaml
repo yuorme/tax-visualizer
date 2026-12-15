@@ -8,7 +8,7 @@ incomeTax:
     status: available
     programs:
       - id: sc-agi-sciad-base
-        program: sc-agi-sciad-base-v2
+        program: sc-agi-sciad-base-v3
         stage: state-base
         effective: &a4
           from: 2026-01-01
@@ -33,6 +33,31 @@ incomeTax:
             deduction-election inputs; do not duplicate national constants.
           federal-standard-and-itemized: Decoupled from IRC63(b)-(g); use SCIAD rather than carrying federal taxable
             income or a federal itemized deduction.
+          senior-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: &seniorSC
+              sources: [p765-sc-return]
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Apply Schedule ADJ lines d through i from the developer instructions pending final SC1040.
+          retirement-limit:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: *seniorSC
+          senior-retirement-limit:
+            status: available
+            value: 10000
+            unit: USD/year
+            evidence: *seniorSC
+          age-deduction:
+            status: available
+            value: 15000
+            unit: USD/year
+            evidence: *seniorSC
           sciad-maximum:
             fields:
               single:
@@ -23184,16 +23209,23 @@ housingCredits:
       effective: *a4
       evidence: &a1081
         sources:
+          - p843-sc-home
           - p4-sa-sc-law
           - p4-sa-collection-assumptions
         vintage: "2026"
         basis: derived
         estimated: true
-        derivation: Adults under65 and ordinary wage household; unknown disability, veteran, local relief, asset and
-          special qualifying facts assumed ineligible conservatively. ACS owner tax numerator already reflects
-          reductions in reported bills, so do not subtract bill-level relief again.
+        derivation: The launch parcel includes assessor relief. Personal claims use the net bill.
+          No further income-tax refund for the assumed owner or private renter. See p843.md and issue 794.
       filingStatuses: *a5
       params:
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: South Carolina legal residence and senior or blind homestead exemptions
+        homestead-age:
+          status: available
+          value: 65
+          unit: years
+          evidence: *a1081
         annual-amount:
           status: available
           value: 0

@@ -89,6 +89,29 @@
       "owner": "Assume approved age relief on the 2025 roll paid in 2026, unchanged $25,000 assessment at 80 mills. Exempt $7,500 instead of the regular credit.",
       "renter": "Private rent with no direct levy. Assume qualified retirement payments."
     },
+    "US-GA": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 96000, "mills": 10 }, { "taxableValue": 90000, "mills": 15 }],
+      "billCredit": 450,
+      "sources": ["p843-ga-home", "p843-ga-grant"],
+      "owner": "Assume a long-held $250,000 homestead, unchanged assessment, $8,000 prior qualifying income and approved senior relief. County and school tax use $100,000 less $4,000 at 10 mills and less $10,000 at 15 mills. The 2026 grant removes $18,000 at 25 eligible mills, saving $450. No bonds or local supplements. Ordinary private pensions.",
+      "renter": "Assume full-year private rent and ordinary private pensions."
+    },
+    "US-NC": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 150000, "mills": 10 }],
+      "sources": ["p4-sa-fix-nc-housing-relief"],
+      "owner": "Assume a $300,000 home held six years, $30,000 prior income, half excluded and 10 mills. No circuit breaker deferral. Ordinary private pensions outside Bailey.",
+      "renter": "Assume full-year private rent and ordinary private pensions outside Bailey."
+    },
+    "US-SC": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 10000, "mills": 150 }],
+      "priorEligibilityCredit": 150,
+      "sources": ["p843-sc-home", "p843-sc-supplement", "p843-sc-proviso"],
+      "owner": "Assume a long-held $300,000 legal residence with approved $50,000 homestead relief, 4% assessment and 150 mills excluding school operations. Owners already eligible in 2025 receive an additional $25,000 exemption, saving $150. Ordinary private pensions.",
+      "renter": "Assume full-year private rent and ordinary private pensions."
+    },
     "US-DC": {
       "levies": [{ "taxableValue": 600000, "mills": 8.5 }],
       "billCredit": 2550,
@@ -226,6 +249,21 @@
       "levies": [{ "taxableValue": 14250, "mills": 70 }],
       "sources": ["p771-wy-hb45", "p4-w-wy-refund-form"],
       "owner": "Full-year principal residence, 25 paid Wyoming tax years and timely long-term exemption. Final assessment after all bill exemptions $14,250 (50% of $28,500 otherwise assessed); 70 mills. No separate refund application or receipt."
+    },
+    "US-MN": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 200000, "mills": 20 }],
+      "billCredit": 2422,
+      "sources": ["p414-mn-m1pr-payable-2026", "p627-mn-m1pr", "p834-deferral", "p4-mw-mn-rent"],
+      "owner": "Full-year homestead, $200,000 taxable at 20 mills. Assume $45,000 on 2025 M1PR line 13 after the senior subtraction, unchanged bill and timely receipt of $2,108 plus $314. No prior-bill refund or deferral loan. Net bill $1,578.",
+      "renter": "Full-year private taxable rental with a valid CRP and no other income or adjustments. One senior subtraction per household."
+    },
+    "US-WI": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 200000, "mills": 15 }],
+      "sources": ["p4-mw-wi-instructions", "p4-mw-wi-homestead", "p834-sb"],
+      "owner": "Full-year home, $200,000 taxable at 15 mills after assessor relief. The $3,000 paid bill also qualifies for Schedule H. No veteran claim or additional income.",
+      "renter": "Full-year taxable private rental with heat included and no public assistance, additional income or veteran claim."
     },
     "US-NH": {
       "levies": [{ "taxableValue": 160000, "mills": 14.36 }],

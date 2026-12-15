@@ -427,6 +427,10 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
     ...(overrides?.miHomeHeating && { miHomeHeating: overrides.miHomeHeating }),
     ...(overrides?.ctVehiclePropertyTaxPaid && { ctVehiclePropertyTaxPaid: overrides.ctVehiclePropertyTaxPaid }),
     ...(overrides?.ndPropertyRelief && { ndPropertyRelief: overrides.ndPropertyRelief }),
+    ...(overrides?.wiPropertyTaxPaid !== undefined &&
+      scenario.tenure === "owner" && {
+        wiPropertyTaxPaid: overrides.wiPropertyTaxPaid,
+      }),
     ...(overrides?.dcIncomeTaxPaid !== undefined && { dcIncomeTaxPaid: overrides.dcIncomeTaxPaid }),
     ...(overrides?.dcDisabledOwner && { dcDisabledOwner: true }),
     ...(overrides?.dcDisabilityClaimants && { dcDisabilityClaimants: overrides.dcDisabilityClaimants }),
@@ -474,6 +478,16 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
             ),
     ordinaryPrivatePension: residence?.ordinaryPrivatePension,
     ...(residence && data.jurisdiction === "US-OK" && { okLaunchClaims: true }),
+    ...(data.jurisdiction === "US-MN" &&
+      scenario.seniorResidence === "launch-2026" && {
+        mnDisabledClaim: false,
+      }),
+    ...(data.jurisdiction === "US-WI" &&
+      scenario.seniorResidence === "launch-2026" &&
+      (scenario.tenure === "renter" ||
+        (overrides?.annualPropertyBill === undefined && scenario.household.homeValue === undefined)) && {
+        wiLaunchClaims: true as const,
+      }),
     ...(scenario.seniorResidence &&
       ["US-AZ", "US-ID", "US-NM", "US-CA", "US-OR"].includes(data.jurisdiction) && { westLaunchClaims: true as const }),
     ...(data.jurisdiction === "US-IA" && {

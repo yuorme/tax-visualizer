@@ -137,8 +137,13 @@ function calculateBar(
   const { filingUnit } = scenario;
   const { jurisdiction } = data;
   const senior = filingUnit.adults.some(outsideWorkingAgeCoverage);
+  const grossWisconsin =
+    jurisdiction === "US-WI" &&
+    scenario.home === jurisdiction &&
+    scenario.homeOverrides?.propertyReliefAlreadyIncluded === false;
+  const ownerRelief = senior || grossWisconsin || ["US-GA", "US-NC", "US-SC"].includes(jurisdiction);
   const seniorProgram =
-    senior || jurisdiction === "US-CA" || jurisdiction === "US-CO" || jurisdiction === "US-MO"
+    ownerRelief || jurisdiction === "US-CA" || jurisdiction === "US-CO" || jurisdiction === "US-MO"
       ? seniorHouseholdProgram(data, filingUnit)
       : undefined;
   const freezeAge =
@@ -148,7 +153,7 @@ function calculateBar(
   // The first eligible year establishes the Missouri base bill. Only subsequent increases can qualify.
   const mayHaveOwnerRelief =
     freezeAge === undefined
-      ? senior ||
+      ? ownerRelief ||
         // The working-age launch proxy assumes no base transfer. An explicit gross bill
         // overrides that assumption and is always repriced in priceWestReturn.
         (jurisdiction === "US-CA" &&
@@ -243,7 +248,7 @@ function calculateBar(
     incomeTax =
       incomeGaps.length && !ptcOnly
         ? { status: "incomplete", gaps: incomeGaps }
-        : priceSeniorElection(scenario, data, inputs, jurisdictionInputs =>
+        : priceSeniorElection(scenario, data, inputs, federalData, jurisdictionInputs =>
             selectElection({
               scenario,
               workers: workers.value,
@@ -357,7 +362,12 @@ function calculateBar(
   }
   return {
     jurisdiction,
-    inputs,
+    // Keep the entered gross assessment visible to the editor. The property
+    // ledger and both election passes still require the missing net amount.
+    inputs:
+      grossWisconsin && inputs.annualOwnerTax.status === "missing"
+        ? { ...inputs, annualOwnerTax: raw.annualOwnerTax }
+        : inputs,
     incomeTax,
     selectedElections:
       incomeTax.status === "complete" ? { status: "complete" as const, value: incomeTax.value.elections } : incomeTax,
