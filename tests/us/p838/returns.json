@@ -1,0 +1,52 @@
+{
+  "US-ME": {
+    "launch": {
+      "single-senior-retired": { "renter": [-273, 474.89], "owner": [-1240, 2507.89] },
+      "mfj-senior-retired": { "renter": [0, 1169.78], "owner": [-200, 3969.78] },
+      "single-senior-working-pension": { "renter": [5164, 35769.65], "owner": [5164, 38769.65] },
+      "mfj-senior-working": { "renter": [658, 10726.28], "owner": [658, 13726.28] }
+    },
+    "blind": 9215,
+    "itemized": [4193, 2453, 15981],
+    "boxes": [29000, 26950, 24900, 24900, 26950],
+    "pension": [49824, 25824, 60000, 0],
+    "phaseout": [20000, 10000, 0],
+    "fairness": [1500, 2000, 1800, 0],
+    "eitc": 332,
+    "maryland": -321.28,
+    "veteran": [1800, 1000]
+  },
+  "US-MA": {
+    "launch": {
+      "single-senior-retired": { "renter": [-1012, -275.64], "owner": [74, 5810.36] },
+      "mfj-senior-retired": { "renter": [789, 1923.71], "owner": [989, 7123.71] },
+      "single-senior-working-pension": { "renter": [5445, 36015.12], "owner": [5645, 41215.12] },
+      "mfj-senior-working": { "renter": [1975, 11988.21], "owner": [2175, 17188.21] }
+    },
+    "blind": 9702,
+    "itemized": [4031, 3850, 17180],
+    "boxes": [43600, 41400, 41400, 40700, 42900],
+    "pension": [50000, 30000],
+    "limits": [2890, 0],
+    "water": [1071, 0],
+    "rent": [2070, 0, 0]
+  },
+  "US-VT": {
+    "launch": {
+      "single-senior-retired": { "renter": [-670.39, 86.76], "owner": [183, 4940.14] },
+      "mfj-senior-retired": { "renter": [-18.52, 1152.83], "owner": [32, 5203.35] },
+      "single-senior-working-pension": { "renter": [6687, 36922.93], "owner": [6687, 40922.93] },
+      "mfj-senior-working": { "renter": [1767, 11623.3], "owner": [1767, 15623.3] }
+    },
+    "blind": 8645,
+    "itemized": [4301, 2042, 15327],
+    "boxes": [36750, 35450, 34150, 34150, 35450],
+    "retirement": [10000, 5100, 5000, 0],
+    "military": [20000, 10200, 10000, 0],
+    "stack": [30000, 20000],
+    "renter": [853.39, 0, 1500],
+    "deferred": 2120,
+    "elderly": 36,
+    "medical": [22550, 0]
+  }
+}

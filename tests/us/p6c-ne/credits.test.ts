@@ -348,7 +348,7 @@ test("entered monthly rent with default months survives the production P8a resol
   assert.equal(complete(calculate(value)).refundableCredits[0].amount, 1000);
 });
 
-test("Vermont has six registered credits and a separate 2026 fixture", () => {
+test("Vermont has ten registered credit programs and a separate 2026 fixture", () => {
   assert.ok(stateCreditCoverage.jurisdictions.includes("US-VT"));
   assert.deepEqual(
     Object.keys(stateCreditRegistry)
@@ -358,9 +358,13 @@ test("Vermont has six registered credits and a separate 2026 fixture", () => {
       "vt-child-credit",
       "vt-dependent-care",
       "vt-earned-income",
+      "vt-elderly-disabled-v1",
       "vt-general-charitable-credit",
       "vt-owner-property-credit",
+      "vt-owner-property-credit-v2",
       "vt-renter-credit",
+      "vt-renter-credit-v2",
+      "vt-veteran-v2",
     ],
   );
   assert.equal(
