@@ -15,6 +15,7 @@ import { rules as midwest } from "./regions/mw/index.ts";
 import { rules as northeast } from "./regions/ne/index.ts";
 import { rules as southAtlantic } from "./regions/sa/index.ts";
 import { retirementBases } from "./regions/sa/retirement.ts";
+import { filedAtlanticContext } from "./regions/sa/seniors.ts";
 import { filedPensionContext } from "./regions/sc/filed.ts";
 import { rules as southCentral } from "./regions/sc/index.ts";
 import { rules as west } from "./regions/w/index.ts";
@@ -105,6 +106,14 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     if (set.status === "missing") throw new CoverageError("incomeTax.base", set.reason);
     const ohio = set.status === "available" && set.programs.some(p => p.program === "oh-resident-income-v2");
     if (input.filingUnit.adults.some(federallyClaimable) && !ohio) {
+      if (
+        set.status === "available" &&
+        set.programs.some(p => p.program === "md-resident-base-v2" || p.program === "de-resident-base-v2")
+      )
+        throw new CoverageError(
+          "claimableAsDependent",
+          "Delaware and Maryland dependent-filer treatment needs verification (#696)",
+        );
       // Without care additions these three bases start no higher than federal
       // AGI. SC's full SCIAD covers this range before its phaseout starts.
       const base = set.status === "available" && set.programs.find(p => retirementBases.has(p.program));
@@ -215,6 +224,8 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       throw new CoverageError("deductionAllocation", "Spouse allocation requires separate filing on one return");
     }
     const context: BaseRuleContext = { input, options, programs, program: bases[0].program };
+    if (context.program.program === "de-resident-base-v2" || context.program.program === "md-resident-base-v2")
+      return { rule, context: filedAtlanticContext(context, rule, direct) };
     if (
       typeof rule === "function" &&
       ["mn-resident-income-v2", "wi-resident-income-v3"].includes(context.program.program)

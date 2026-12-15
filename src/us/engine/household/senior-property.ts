@@ -9,6 +9,7 @@ import { hasBenefitStatements } from "../federal/seniors.ts";
 import { retirementGap as saRetirementGap } from "../state/base/regions/sa/retirement.ts";
 import { pensionChoices } from "../state/base/regions/sc/retirement.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
+import { contribution, decimal, housingAward } from "../state/credits/regions/sa/maryland-housing.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
 import { priceMissouriElection } from "../state/mo/retirement.ts";
 import { priceNortheast } from "../state/northeast.ts";
@@ -80,6 +81,15 @@ export function alabamaHomestead(
   return [Math.max(0, county - amount), Math.max(0, school - (low ? amount : 0))];
 }
 
+export function schoolRelief(program: Program, school: number, eligible: boolean) {
+  return eligible
+    ? Math.min(
+        number(program.params, "school-maximum", "USD/year"),
+        school * number(program.params, "school-rate", "fraction"),
+      )
+    : 0;
+}
+
 export function resolveSeniorProperty(
   scenario: UsScenario,
   data: JurisdictionData,
@@ -126,6 +136,8 @@ export function resolveSeniorProperty(
   }
   if (data.jurisdiction === "US-MN" && inputs.mnHomesteadRefundReceived && bill.origin === "User-entered")
     return inputs;
+  if ((data.jurisdiction === "US-DE" || data.jurisdiction === "US-MD") && bill.origin === "User-entered")
+    return { ...inputs, propertyReliefAlreadyIncluded: true };
   const residence = assumedOwnerResidence(scenario, data.jurisdiction);
   // An entered value or DP-8 parcel identifies a different property from the example.
   if (
@@ -173,9 +185,21 @@ export function resolveSeniorProperty(
     if (data.jurisdiction === "US-MS")
       taxable[0] = Math.max(0, taxable[0] - number(program.params, "additional-exemption", "USD"));
     const credit =
-      data.jurisdiction === "US-AR"
-        ? number(program.params, "payment-year-credit", "USD/year")
-        : (residence.billCredit ?? 0);
+      data.jurisdiction === "US-DE"
+        ? schoolRelief(
+            program,
+            (taxable[0] * residence.levies[0].mills) / 1000,
+            scenario.filingUnit.adults.some(a => a.age > number(program.params, "school-age", "years")),
+          )
+        : data.jurisdiction === "US-MD" && residence.priorRefundIncome !== undefined
+          ? housingAward(
+              decimal((taxable[0] * residence.levies[0].mills) / 1000),
+              contribution(program.params, decimal(residence.priorRefundIncome)),
+              decimal(number(program.params, "minimum-credit", "USD/year")),
+            )
+          : data.jurisdiction === "US-AR"
+            ? number(program.params, "payment-year-credit", "USD/year")
+            : (residence.billCredit ?? 0);
     const value = residence.levies.reduce(
       (sum, levy, i) => sum + Math.min((taxable[i] * levy.mills) / 1000, levy.ceiling ?? Infinity),
       0,
@@ -392,7 +416,8 @@ export function priceSeniorElection(
       }),
     );
   if (data.jurisdiction === "US-MO") return priceMissouriElection(scenario, inputs, price);
-  if (["US-GA", "US-NC", "US-SC"].includes(data.jurisdiction)) return priceSouthAtlantic(scenario, data, inputs, price);
+  if (["US-DE", "US-MD", "US-GA", "US-NC", "US-SC"].includes(data.jurisdiction))
+    return priceSouthAtlantic(scenario, data, inputs, price);
   if (!["US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction)) return price(inputs);
   const { adults, filingStatus } = scenario.filingUnit;
   const program =
@@ -540,6 +565,13 @@ function priceSouthAtlantic(
     if (retirement) {
       const last = price({ ...facts, saRetirementBound: "maximum" });
       if (last.status === "incomplete") return last;
+      const midAtlantic = data.jurisdiction === "US-DE" || data.jurisdiction === "US-MD";
+      if (midAtlantic) {
+        const least = price({ ...facts, saRetirementBound: "minimum" });
+        if (least.status === "incomplete") return least;
+        min = Math.min(min, least.value.score);
+        max = Math.max(max, least.value.score);
+      }
       const intervals = [[first.value, last.value]];
       while (intervals.length) {
         const pair = intervals.pop();
@@ -548,7 +580,11 @@ function priceSouthAtlantic(
         min = Math.min(min, a.score, b.score);
         max = Math.max(max, a.score, b.score);
         if (max - min > materiality.annualTaxUsd) return { status: "incomplete", gaps: [retirement] };
-        if (retirement.path !== "annualQualifyingPension" || a.federal.netIncomeTax === b.federal.netIncomeTax)
+        if (
+          midAtlantic ||
+          retirement.path !== "annualQualifyingPension" ||
+          a.federal.netIncomeTax === b.federal.netIncomeTax
+        )
           continue;
         const from = a.stateReturn.bases[0].subtractions;
         const to = b.stateReturn.bases[0].subtractions;

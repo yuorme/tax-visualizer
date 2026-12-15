@@ -37,7 +37,7 @@ type ImportRecord = { path: string; sha256: string; productionSha256?: string; c
 const returnRuleReviews: Record<string, string> = {
   "data/us/2026/south-atlantic/SC.yaml": "#606 review; #765 dependent care; #843 seniors",
   "data/us/2026/south-atlantic/MD.yaml":
-    "#606 review, #612 return rules, #645 poverty boundary and #669 dependent care",
+    "#606 review, #612 return rules, #645 poverty boundary and #669 dependent care; #856 seniors",
   "data/us/2026/south-atlantic/WV.yaml": "#606 review; #764 RECAP care",
   "data/us/2026/south-atlantic/VA.yaml": "#606 review, #612 return rules and #767 dependent care",
 };

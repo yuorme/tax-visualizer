@@ -1,0 +1,537 @@
+Title: Article - Tax - General, Section 10-207
+URL: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-207.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: 7b5d607d335768be69420f4879bb244c240b923684681efa258da2e5ab1268dc
+Publication date modified: 2025-12-20
+PDF pages: all 16
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 16 ---
+
+- 1 -
+Article - Tax - General
+[Previous][Next]
+§10–207.
+(a) To the extent included in federal adjusted gross income, the amounts
+under this section are subtracted from the federal adjusted gross income of a resident
+to determine Maryland adjusted gross income.
+(b) The subtraction under subsection (a) of this section includes a
+distribution, to a beneficiary, of accumulated income on which a fiduciary has paid
+the income tax.
+(c) The subtraction under subsection (a) of this section includes interest or
+dividends attributable to an obligation of the United States or an authority,
+commission, instrumentality, possession, or territory of the United States.
+(c–1) (1) (i) In this subsection the following words have the meanings
+indicated.
+(ii) “Mutual fund” means a regulated investment company as
+defined under § 851 of the Internal Revenue Code.
+(iii) “United States government obligation” means an
+obligation of the United States or an authority, commission, instrumentality,
+possession, or territory of the United States.
+(2) The subtraction under subsection (a) of this section includes a
+distribution or dividend by a mutual fund of interest or dividends attributable to a
+United States government obligation.
+(d) The subtraction under subsection (a) of this section includes income
+attributable to an employer–provided official vehicle used in accordance with law by
+a member of a State, county, or local:
+(1) police force; or
+(2) fire department.
+(e) The subtraction under subsection (a) of this section includes a payment
+from a pension system to an individual for a disability or injury that arose out of and
+in the course of the individual’s employment as a policeman or fire fighter.
+
+--- PDF page 2 of 16 ---
+
+- 2 -
+(e–1) (1) In this subsection, “law enforcement officer” means a law
+enforcement officer as defined in § 1–101 of the Public Safety Article or other sworn
+law enforcement officer of the United States, a state, or a political subdivision of a
+state.
+(2) The subtraction under subsection (a) of this section includes:
+(i) a payment from a pension system to the surviving spouse
+or other beneficiary of a law enforcement officer or fire fighter whose death arises out
+of or in the course of employment as a law enforcement officer or fire fighter; and
+(ii) a payment of a death benefit under a collective bargaining
+agreement from a county or municpality in the State to the surviving spouse or other
+beneficiary of a law enforcement officer or fire fighter whose death arises out of or in
+the course of employment as a law enforcement officer or fire fighter.
+(f) The subtraction under subsection (a) of this section includes income
+that:
+(1) is received by withdrawing money from a retirement account
+known as a Keogh Plan and established under Subchapter D of the Internal Revenue
+Code; and
+(2) is attributable to:
+(i) money contributed by an individual before 1967 for which
+the individual was not allowed a deduction at the time of contribution to the account;
+or
+(ii) interest or dividends paid on the account on which a State
+tax on income was paid at the time that the interest or dividends accumulated in the
+account.
+(g) The subtraction under subsection (a) of this section includes a payment
+received under a fire, rescue, or ambulance personnel length of service award
+program that is funded by any county or municipal corporation of the State.
+(h) Repealed.
+(i) The subtraction under subsection (a) of this section includes profit
+realized from the sale or exchange of a bond issued by the State or a political
+subdivision of the State.
+
+--- PDF page 3 of 16 ---
+
+- 3 -
+(j) The subtraction under subsection (a) of this section includes a payment
+received:
+(1) under Title II of the Social Security Act; or
+(2) as a benefit under the Railroad Retirement Act.
+(k) The subtraction under subsection (a) of this section includes payment
+for relocation and assistance under Title 12, Subtitle 2 of the Real Property Article.
+(l) The subtraction under subsection (a) of this section includes that portion
+of an annuity received by a retiree of a retirement or pension system:
+(1) for which pickup contributions were made under § 21–313 of the
+State Personnel and Pensions Article; and
+(2) that is included in federal adjusted gross income under § 414(h)(2)
+of the Internal Revenue Code.
+(m) The subtraction under subsection (a) of this section includes a refund of
+tax on income received from a state or a political subdivision of a state.
+(n) The subtraction under subsection (a) of this section includes any income
+that federal law or treaty exempts from a state but not federal tax on income.
+(o) (1) In this subsection, “remaindermen” includes a person whose
+remainder interest is vested, contingent, or vested subject to divestment.
+(2) The subtraction under subsection (a) of this section includes:
+(i) income derived from intangible personal property that is
+held in trust for the benefit of a nonresident or a corporation not doing business in
+the State; and
+(ii) to the extent not included under item (i) of this paragraph,
+capital gain income derived from the sale or other disposition of intangible personal
+property that is held in trust, if the proceeds thereof are added to the principal of the
+trust, and if all the remaindermen in being are:
+1. nonresidents during the entire taxable year; or
+2. corporations not doing business in the State.
+
+--- PDF page 4 of 16 ---
+
+- 4 -
+(3) The subtraction allowed under paragraph (2)(ii) of this subsection
+does not apply if there are no remaindermen of the trust in being.
+(p) (1) (i) In this subsection the following words have the meanings
+indicated.
+(ii) “Military pay” means pay received as a result of military
+service.
+(iii) “Military service” has the meaning stated in subsection
+(q)(1) of this section.
+(2) The subtraction under subsection (a) of this section includes the
+first $15,000 of military pay that is:
+(i) received by an individual who is in active military service;
+and
+(ii) attributable to military service of the individual outside
+the United States.
+(3) The amount of the subtraction under paragraph (2) of this
+subsection:
+(i) is reduced dollar for dollar in the amount by which military
+pay received by the individual exceeds $15,000; and
+(ii) is reduced to zero if the amount of military pay received by
+the individual exceeds $30,000.
+(q) (1) (i) In this subsection the following words have the meanings
+indicated.
+(ii) “Armed forces” has the meaning stated in § 9–901 of the
+State Government Article.
+(iii) “Military retirement income” means retirement income,
+including death benefits, received as a result of military service.
+(iv) “Military service” means:
+1. induction into the armed forces for training and
+service under the Selective Training and Service Act of 1940 or a subsequent act of a
+similar nature;
+
+--- PDF page 5 of 16 ---
+
+- 5 -
+2. membership in a reserve component;
+3. membership in an active component of the armed
+forces; or
+4. active duty with the commissioned corps of the
+Public Health Service, the National Oceanic and Atmospheric Administration, or the
+Coast and Geodetic Survey.
+(2) The subtraction under subsection (a) of this section includes:
+(i) if, on the last day of the taxable year, the individual is
+under the age of 55 years, the first $12,500 of military retirement income received by
+an individual during the taxable year; and
+(ii) if, on the last day of the taxable year, the individual is at
+least 55 years old, the first $20,000 of military retirement income received by an
+individual during the taxable year.
+(r) (1) In this subsection, “modified Maryland adjusted gross income”
+means Maryland adjusted gross income determined separately for each spouse on a
+joint return without regard to the subtraction allowed under this subsection.
+(2) For a two–income married couple filing a joint return, the
+subtraction under subsection (a) of this section includes the lesser of $1,200 or the
+modified Maryland adjusted gross income of the spouse with the lesser modified
+Maryland adjusted gross income for the taxable year.
+(s) (1) (i) In this subsection the following words have the meanings
+indicated.
+(ii) “Qualified beneficiary” has the meaning stated in § 18–
+1901 of the Education Article.
+(iii) “Qualified designated beneficiary” means a qualified
+designated beneficiary as defined in § 18–19A–01 or § 18–19B–01 of the Education
+Article.
+(iv) “Qualified higher education expenses” has the meaning
+stated in § 529 of the Internal Revenue Code.
+
+--- PDF page 6 of 16 ---
+
+- 6 -
+(2) Except as provided in paragraph (3) of this subsection, the
+subtraction under subsection (a) of this section includes any amount included in
+federal adjusted gross income as a result of a distribution to:
+(i) a qualified beneficiary pursuant to a prepaid contract
+under the Maryland Senator Edward J. Kasemeyer Prepaid College Trust;
+(ii) a qualified designated beneficiary from an investment
+account under the Maryland Senator Edward J. Kasemeyer College Investment Plan;
+or
+(iii) a qualified designated beneficiary from an investment
+account under the Maryland Broker–Dealer College Investment Plan.
+(3) The subtraction under paragraph (2) of this subsection does not
+apply to:
+(i) a refund under the Maryland Senator Edward J.
+Kasemeyer Prepaid College Trust; or
+(ii) a distribution that is not used by the qualified beneficiary
+or qualified designated beneficiary for qualified higher education expenses.
+(t) (1) (i) In this subsection the following words have the meanings
+indicated.
+(ii) “Holocaust victim” means an individual who died or lost
+property as a result of discriminatory laws, policies, or actions targeted against
+discrete groups of individuals based on race, religion, ethnicity, sexual orientation, or
+national origin, whether or not the individual was actually a member of any of those
+groups, or because the individual assisted or allegedly assisted any of those groups,
+between January 1, 1929 and December 31, 1945, in the country of Nazi Germany,
+areas occupied by Nazi Germany, those European countries allied with Nazi
+Germany, areas occupied by those European countries allied with Nazi Germany, or
+any other neutral European country or area in Europe under the influence or threat
+of invasion by Nazi Germany or by any European country allied with or occupied by
+Nazi Germany.
+(iii) “Nazi Germany” means:
+1. for the period from 1929 to 1933, the Republic of
+Germany, commonly referred to as the Weimar Republic; and
+
+--- PDF page 7 of 16 ---
+
+- 7 -
+2. for the period from 1933 through 1945, Deutsche
+Reich.
+(2) The subtraction under subsection (a) of this section includes:
+(i) income of an individual related to tangible or intangible
+property that was seized, misappropriated, or lost as a result of the actions or policies
+of Nazi Germany toward a Holocaust victim; and
+(ii) amounts received by an individual as reparations or
+restitution for the loss of liberty or damage to the health of the individual because the
+individual is:
+1. a Holocaust victim; or
+2. a spouse or descendant of a Holocaust victim.
+(3) The subtraction under paragraph (2) of this subsection includes
+interest on the proceeds receivable as insurance under policies issued to a Holocaust
+victim by European insurance companies prior to and during World War II.
+(4) The subtraction under paragraph (2) of this subsection does not
+include:
+(i) assets acquired with the assets described in paragraph (2)
+of this subsection; or
+(ii) assets acquired with the proceeds from the sale of the
+assets described in paragraph (2) of this subsection.
+(5) The subtraction under paragraph (2)(i) of this subsection shall
+only apply if the individual:
+(i) is the first recipient of the assets described in paragraph
+(2)(i) of this subsection after their recovery; and
+(ii) is:
+1. a Holocaust victim; or
+2. a spouse or descendant of a Holocaust victim.
+(u) Repealed.
+
+--- PDF page 8 of 16 ---
+
+- 8 -
+(v) (1) In this subsection, “artistic work”, “arts and entertainment
+district”, and “qualifying residing artist” have the meanings stated in § 4–701 of the
+Economic Development Article.
+(2) The subtraction under subsection (a) of this section includes the
+amount of income derived within an arts and entertainment district by a qualifying
+residing artist from the publication, production, or sale of an artistic work that the
+artist created, wrote, composed, or executed in the arts and entertainment district.
+(3) For the purpose of determining whether income is derived within
+an arts and entertainment district for the purpose of this subsection, a qualifying
+residing artist shall allocate receipts and expenses as the Comptroller may require.
+(w) (1) In this subsection:
+(i) except as provided in item (ii) of this paragraph, “foreign
+earned income” means foreign earned income within the meaning of § 911(b)(1) of the
+Internal Revenue Code, subject to the limitation under § 911(b)(2) of the Internal
+Revenue Code; and
+(ii) “foreign earned income” includes amounts paid by the
+United States or an agency of the United States to an employee of the United States
+or of an agency of the United States.
+(2) Subject to the limitation under paragraph (3) of this subsection,
+for each taxable year beginning after December 31, 2006, but before January 1, 2010,
+the subtraction under subsection (a) of this section includes the foreign earned income
+of an individual earned as an employee of the United States or of an agency of the
+United States.
+(3) The amount subtracted under this section:
+(i) does not include any amount subtracted under any other
+provisions of this section; and
+(ii) may not exceed $3,500 for any taxable year.
+(x) The subtraction under subsection (a) of this section includes an amount
+received as a grant under the Solar Energy Grant Program under § 9–2007 of the
+State Government Article.
+(y) (1) In this subsection, “principal residence” has the meaning stated
+in § 121 of the Internal Revenue Code.
+
+--- PDF page 9 of 16 ---
+
+- 9 -
+(2) Subject to paragraph (3) of this subsection, the subtraction under
+subsection (a) of this section includes the amount of a gain resulting from a payment
+from the Maryland Department of Transportation to an individual for the acquisition
+of a portion of the individual’s property on which the individual’s principal residence
+is located.
+(3) The amount subtracted under this subsection may not exceed the
+amount that may be excluded from income on the condemnation of an individual’s
+principal residence under § 121 of the Internal Revenue Code.
+(z) (1) (i) In this subsection the following words have the meanings
+indicated.
+(ii) “Lost pay” means wages, salary, or other compensation
+attributable to services performed, or that would have been performed but for a
+claimed violation of law, as an employee, a former employee, or a prospective
+employee.
+(iii) 1. “Noneconomic damages” means amounts received by
+a claimant in satisfaction of a claim of unlawful discrimination, other than
+compensation for lost pay or punitive damages.
+2. “Noneconomic damages” includes amounts received
+as a result of a claim of unlawful discrimination:
+A. whether by judgment or other order or by
+settlement; and
+B. whether payable in a lump sum or periodic
+payments.
+(iv) “Unlawful discrimination” has the meaning stated in §
+62(e) of the Internal Revenue Code.
+(2) The subtraction under subsection (a) of this section includes any
+amount received by a claimant for noneconomic damages as a result of a claim of
+unlawful discrimination.
+(aa) (1) The subtraction under subsection (a) of this section includes the
+amount of student loan indebtedness discharged.
+(2) To qualify for the subtraction modification provided under this
+subsection, an individual must attach to the individual’s income tax return or
+
+--- PDF page 10 of 16 ---
+
+- 10 -
+otherwise file with the Comptroller a copy of the notice stating that the loans have
+been discharged.
+(bb) (1) (i) In this subsection the following words have the meanings
+indicated.
+(ii) “Designated beneficiary” means a designated beneficiary
+as defined in § 18–19C–01 of the Education Article.
+(iii) “Qualified disability expenses” has the meaning stated in §
+18–19C–01 of the Education Article.
+(2) Except as provided in paragraph (3) of this subsection, the
+subtraction under subsection (a) of this section includes any amount included in
+federal adjusted gross income as a result of a distribution to a designated beneficiary
+from an ABLE account under the Maryland ABLE Program.
+(3) The subtraction under paragraph (2) of this subsection does not
+apply to:
+(i) a refund under the Maryland ABLE Program; or
+(ii) a distribution that is not used for the benefit of the
+designated beneficiary for qualified disability expenses.
+(cc) (1) (i) In this subsection the following words have the meanings
+indicated.
+(ii) “Law enforcement agency” has the meaning stated in § 3–
+201 of the Public Safety Article.
+(iii) “Law enforcement officer” means an individual who:
+1. in an official capacity is authorized by law to make
+arrests; and
+2. is a member of the Maryland–National Capital Park
+Police, the Washington Suburban Sanitary Commission Police Force, or a law
+enforcement agency, including a law enforcement officer who serves in a probationary
+status or at the pleasure of the appointing authority of a county or municipal
+corporation.
+(iv) “Maryland Police Training and Standards Commission”
+means the unit established under § 3–202 of the Public Safety Article.
+
+--- PDF page 11 of 16 ---
+
+- 11 -
+(2) The subtraction under subsection (a) of this section includes the
+first $5,000 of income earned by a law enforcement officer if:
+(i) 1. the law enforcement officer resides in the political
+subdivision in which the law enforcement officer is employed; and
+2. the crime rate in the political subdivision exceeds
+the State’s crime rate;
+(ii) 1. the law enforcement officer is a member of the
+Maryland Transportation Authority Police or any other State law enforcement unit;
+and
+2. the law enforcement officer resides in a political
+subdivision in which the crime rate exceeds the State’s crime rate;
+(iii) 1. the law enforcement officer is a member of the
+Maryland–National Capital Park Police;
+2. the law enforcement officer resides in a political
+subdivision that lies wholly or partially within the Maryland–Washington Regional
+District established under § 20–101 of the Land Use Article; and
+3. the crime rate in the political subdivision exceeds
+the State’s crime rate; or
+(iv) 1. the law enforcement officer is a member of the
+Washington Suburban Sanitary Commission Police Force;
+2. the law enforcement officer resides in a political
+subdivision that lies wholly or partially within the Washington Suburban Sanitary
+District; and
+3. the crime rate in the political subdivision exceeds
+the State’s crime rate.
+(3) On or before September 1, 2016, and every 3 years thereafter, the
+Maryland Police Training and Standards Commission shall certify to the Comptroller
+the political subdivisions in which the crime rate exceeds the State’s crime rate.
+(dd) The subtraction under subsection (a) of this section includes an amount
+contributed by the State into an investment account under § 18–19A–04.1 of the
+Education Article.
+
+--- PDF page 12 of 16 ---
+
+- 12 -
+(ee) (1) The subtraction under subsection (a) of this section includes the
+amount that would have been allowed for indebtedness discharged for qualified
+principal residence indebtedness under the federal Mortgage Forgiveness Debt Relief
+Act of 2007, as amended, prior to its expiration on December 31, 2012, and without
+regard to the date limitation in § 108(a)(1)(E) of the Internal Revenue Code.
+(2) The subtraction under paragraph (1) of this subsection applies
+only to an owner–occupied principal residence.
+(3) The subtraction under paragraph (1) of this subsection may not
+exceed:
+(i) $100,000 for an individual; or
+(ii) $200,000 for a married couple filing a joint return or an
+individual described in § 2 of the Internal Revenue Code as a head of household or as
+a surviving spouse.
+(ff) The subtraction under subsection (a) of this section includes:
+(1) the value of any medal given by:
+(i) the International Olympic Committee;
+(ii) the International Paralympic Committee;
+(iii) the Special Olympics International Committee; or
+(iv) the International Committee of Sports for the Deaf; and
+(2) any prize money or honoraria received from the United States
+Olympic Committee that is the result of a performance at the Olympic Games, the
+Paralympic Games, the Special Olympic Games, or the Deaflympic Games.
+(gg) The subtraction under subsection (a) of this section includes the first
+$50,000 of compensation received by an individual during the taxable year in
+exchange for the sale of a perpetual conservation easement on real property located
+in the State.
+(hh) The subtraction under subsection (a) of this section includes the value
+of a subsidy for rental expenses received by a resident of Howard County under the
+“Live Where You Work” program of the Downtown Columbia Plan.
+
+--- PDF page 13 of 16 ---
+
+- 13 -
+(ii) (1) In this subsection, “Pimlico site” has the meaning stated in § 10–
+601 of the Economic Development Article.
+(2) The subtraction under subsection (a) of this section includes:
+(i) the amount of gain recognized as a result of the direct or
+indirect transfer or conveyance of:
+1. any property located, or used, at or within the
+Pimlico site; and
+2. any portion of the Bowie Race Course Training
+Center property; and
+(ii) the amount of income recognized as a result of any
+expenditure of funds directly or indirectly by the State or Baltimore City with respect
+to the Pimlico site.
+(jj) (1) In this subsection, “coronavirus relief payment” means a federal,
+State, or local government grant or loan:
+(i) for which a person applied on or after March 5, 2020; and
+(ii) that was provided to the person for the purpose of assisting
+with the economic hardships resulting from the coronavirus pandemic.
+(2) For a taxable year beginning after December 31, 2019, but before
+January 1, 2022, the subtraction under subsection (a) of this section includes the
+amount of a coronavirus relief payment, including any amount of a coronavirus relief
+loan that has been forgiven, received by the person during the taxable year.
+(3) (i) The Comptroller shall publish guidance to taxpayers
+regarding eligibility for the subtraction allowed under this subsection, including a list
+of grants and loans that are eligible for the subtraction.
+(ii) Within 30 days after the effective date of Chapter 39 of the
+Acts of the General Assembly of 2021, or if created after the effective date of those
+Acts, within 30 days after creating a coronavirus relief payment program, a unit of
+State government or a local government shall provide to the Comptroller the name of
+the coronavirus relief payment programs administered by the unit or local
+government.
+(iii) On request by the Comptroller, a unit of State government
+or a local government that administers a coronavirus relief payment program shall
+
+--- PDF page 14 of 16 ---
+
+- 14 -
+provide to the Comptroller, within 30 days of the date of the request and in the
+manner requested by the Comptroller, the following information:
+1. the names of the coronavirus relief payment
+programs administered by the unit or local government;
+2. a list of recipients of a coronavirus relief payment,
+including the name, address, and tax identification number of each recipient;
+3. the amount of the coronavirus relief payment
+provided to the person;
+4. the date that the coronavirus relief payment was
+provided to the person; and
+5. any other information requested regarding a
+coronavirus relief payment.
+(kk) For a taxable year beginning after December 31, 2020, but before
+January 1, 2022, the subtraction under subsection (a) of this section includes the
+amount of any State economic impact payment received by an individual in
+accordance with Chapter 39 of the Acts of the General Assembly of 2021.
+(ll) For a taxable year beginning after December 31, 2020, but before
+January 1, 2022, the subtraction under subsection (a) of this section includes the
+amount of utility arrearages forgiven during the taxable year, if the forgiveness of
+the utility arrearages was offered through grants provided to utilities in accordance
+with Sections 9 and 10 of Chapter 39 of the Acts of the General Assembly of 2021.
+(mm) (1) (i) In this subsection the following words have the meanings
+indicated.
+(ii) “Correctional officer” means an individual who:
+1. was employed in:
+A. a State correctional facility, as defined in § 1–101 of
+the Correctional Services Article;
+B. a local correctional facility, as defined in § 1–101 of
+the Correctional Services Article;
+C. a juvenile facility included in § 9–226 of the Human
+Services Article; or
+
+--- PDF page 15 of 16 ---
+
+- 15 -
+D. a facility of the United States that is equivalent to a
+State or local correctional facility or a juvenile facility included in § 9–226 of the
+Human Services Article; and
+2. is eligible to receive retirement income attributable
+to the individual’s employment under item 1 of this subparagraph.
+(iii) “Emergency services personnel” means emergency medical
+technicians or paramedics.
+(iv) “Employee retirement system” has the meaning stated
+under § 10–209(a) of this subtitle.
+(v) “Public safety employee” means an individual who is a
+retired correctional officer, law enforcement officer, or fire, rescue, or emergency
+services personnel of the United States, the State, or a political subdivision of the
+State.
+(2) The subtraction under subsection (a) of this section includes the
+first $15,000 of income from an employee retirement system that is attributable to
+service as a public safety employee, if the income is received by an individual who is
+at least 55 years old on the last day of the taxable year.
+(nn) The subtraction under subsection (a) of this section includes the first
+$100,000 of income received by an individual during a taxable year if the individual
+is at least 100 years old on the last day of the taxable year.
+(oo) The subtraction allowed under subsection (a) of this section includes the
+amount of union dues paid by an individual during the taxable year that were allowed
+as a deduction under § 162 of the Internal Revenue Code prior to January 1, 2018,
+without regard to the limitation imposed by § 67 of the Internal Revenue Code.
+(pp) (1) In this subsection, “benefit payment” means a payment that is
+provided to an individual or the family member of an individual as a result of the
+individual being injured or killed in the collapse of the Francis Scott Key Bridge on
+March 26, 2024.
+(2) For a taxable year beginning after December 31, 2023, but before
+January 1, 2026, the subtraction under subsection (a) of this section includes the
+amount of any benefit payment received by an individual.
+(qq) (1) In this subsection, “legislative energy relief refund” means a
+credit against a person’s electric utility bill that is offered through grants provided to
+
+--- PDF page 16 of 16 ---
+
+- 16 -
+electric companies in accordance with § 9–20B–05(i)(3) of the State Government
+Article.
+(2) The subtraction under subsection (a) of this section includes the
+amount of a legislative energy relief refund received by a person during the taxable
+year.
+[Previous][Next]

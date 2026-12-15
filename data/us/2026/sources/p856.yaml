@@ -1,0 +1,70 @@
+p856-de-application:
+  label: "STATEWIDE DEADLINE IS APRIL 30TH FOR THE UPCOMING TAX YEAR"
+  publisher: Delaware Department of Finance
+  url: https://financefiles.delaware.gov/docs/ssptc_app_revised092523.pdf
+  vintage: "2026 applicability documented in p856.md"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p856-de-law:
+  label: "Engrossment"
+  publisher: Delaware General Assembly
+  url: https://www.legis.delaware.gov/json/BillDetail/GenerateHtmlDocumentEngrossment?docTypeId=6&engrossmentId=37641
+  vintage: "2026 applicability documented in p856.md"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p856-de-school:
+  label: "Senior School Property Tax Relief"
+  publisher: Delaware Department of Finance
+  url: https://finance.delaware.gov/senior-relief/
+  vintage: "2026 applicability documented in p856.md"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p856-md-booklet:
+  label: "2025 Resident Instruction Booklet"
+  publisher: Comptroller of Maryland
+  url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2025/resident-booklet.pdf
+  vintage: "2026 applicability documented in p856.md"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p856-md-changes:
+  label: "Article - Tax - General, Section 10-207"
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-207.pdf
+  vintage: "2026 applicability documented in p856.md"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p856-md-march:
+  label: "Maryland Board of Revenue Estimates March 2026 Board Report"
+  publisher: Maryland Board of Revenue Estimates
+  url: https://mdbre.gov/BRE_reports/FY-2026/board-report-march-2026.pdf
+  vintage: "2026 applicability documented in p856.md"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p856-md-retirement:
+  label: "Article - Tax - General, Section 10-209"
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-209.pdf
+  vintage: "2026 applicability documented in p856.md"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p856-md-senior:
+  label: "Article - Tax - General, Section 10-754"
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-754.pdf
+  vintage: "2026 applicability documented in p856.md"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p856-md-september:
+  label: "Maryland Board of Revenue Estimates September 2026 Board Letter"
+  publisher: Maryland Board of Revenue Estimates
+  url: https://mdbre.gov/BRE_reports/fy-2027/board-report-september-2026.pdf
+  vintage: "2026 applicability documented in p856.md"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p856-md-pension:
+  label: Maryland pension exclusion for calendar year 2026
+  publisher: Comptroller of Maryland
+  url: https://services.marylandcomptroller.gov/taxes/en/maryland-pension-exclusion?id=kb_article_view&sys_kb_id=c005cb361b97d290168d6424604bcb01
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final

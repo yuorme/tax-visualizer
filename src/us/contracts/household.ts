@@ -42,6 +42,11 @@ const workerSchema = z.strictObject({
   maPension: z.enum(["ordinary", "exempt", "reciprocal", "military", "railroad"]).optional(),
   vtVeteran: z.boolean().optional(),
   vtPension: z.enum(["ordinary", "csrs", "other", "military", "railroad"]).optional(),
+  dePension: z.enum(["unclassified", "ordinary", "ineligible", "military", "railroad"]).optional(),
+  deDisabled: z.boolean().optional(),
+  mdPension: z
+    .enum(["unclassified", "ordinary", "ineligible", "military", "railroad", "public-safety", "ranger"])
+    .optional(),
   gaPension: z.enum(["unclassified", "ordinary", "military", "railroad", "veteran-survivor"]).optional(),
   ncPension: z.enum(["unclassified", "ordinary", "military", "railroad", "bailey"]).optional(),
   // SC Schedule ADJ line g for a combined ordinary and military pension.
@@ -128,6 +133,8 @@ const workerSchema = z.strictObject({
 });
 
 export function clearSouthAtlanticPension(adult: z.infer<typeof workerSchema>) {
+  delete adult.dePension;
+  delete adult.mdPension;
   delete adult.gaPension;
   delete adult.ncPension;
   delete adult.scPension;
@@ -328,6 +335,9 @@ export const filingUnitSchema = z
     vtVeteran: z.boolean().optional(),
     meDisabledVeteran: z.boolean().optional(),
     maTaxableRental: z.boolean().optional(),
+    mdPensionDisability: z.boolean().optional(),
+    mdRtcEligible: z.boolean().optional(),
+    mdRtcIncome: nonnegativeSchema.optional(),
     maAssessedValue: nonnegativeSchema.optional(),
     maWaterSewer: nonnegativeSchema.optional(),
     maAdditionalIncome: nonnegativeSchema.optional(),

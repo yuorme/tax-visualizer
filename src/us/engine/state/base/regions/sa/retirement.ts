@@ -8,9 +8,17 @@ import type { BaseRuleContext } from "../../types.ts";
 
 type Adult = FilingUnit["adults"][number];
 
-export const retirementBases = new Set(["ga-resident-base-v2", "nc-resident-base-v2", "sc-agi-sciad-base-v3"]);
+export const retirementBases = new Set([
+  "de-resident-base-v2",
+  "md-resident-base-v2",
+  "ga-resident-base-v2",
+  "nc-resident-base-v2",
+  "sc-agi-sciad-base-v3",
+]);
 
 function pensionType(a: Adult, state: Jurisdiction) {
+  if (state === "US-DE") return a.dePension;
+  if (state === "US-MD") return a.mdPension;
   if (state === "US-GA") return a.gaPension;
   if (state === "US-NC") return a.ncPension;
   if (state === "US-SC") return a.scPension;
@@ -33,7 +41,32 @@ export function retirementGap(unit: FilingUnit, data: JurisdictionData, facts: J
   if (unit.adults.some(a => uncertainPension(a, data.jurisdiction, facts)))
     return { path: "annualQualifyingPension", reason: "Classify each recipient's pension (#696)" };
   const base = data.incomeTax.base;
-  if (data.jurisdiction !== "US-GA" || base.status !== "available") return;
+  if (base.status !== "available") return;
+  const md = base.programs.find(p => p.program === "md-resident-base-v2");
+  if (
+    md &&
+    unit.mdPensionDisability === undefined &&
+    !facts.ordinaryPrivatePension &&
+    unit.adults.some(
+      a =>
+        a.age < number(md.params, "filing-threshold-age", "years") &&
+        a.annualQualifyingPension &&
+        a.mdPension !== "railroad" &&
+        a.mdPension !== "ineligible",
+    )
+  )
+    return {
+      path: "mdPensionDisability",
+      reason: "Confirm whether either spouse is totally disabled for Worksheet 13A (#696)",
+    };
+  const de = base.programs.find(p => p.program === "de-resident-base-v2");
+  if (
+    de &&
+    unit.adults.some(a => a.annualQualifyingPension || a.legallyBlind) &&
+    unit.adults.some(a => a.age < number(de.params, "retirement-age", "years") && a.deDisabled === undefined)
+  )
+    return { path: "deDisabled", reason: "Confirm total and permanent disability for Delaware line 11 (#696)" };
+  if (data.jurisdiction !== "US-GA") return;
   const earned = base.programs.find(p => p.program === "ga-retirement-earned-income-exclusion-v1");
   if (!earned) return;
   const minimumAge = number(earned.params, "minimum-age", "years");
