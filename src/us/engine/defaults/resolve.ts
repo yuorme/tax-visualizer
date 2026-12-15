@@ -28,6 +28,7 @@ import { resolveIndianaCountyTax } from "../state/base/regions/mw/indiana.ts";
 import { dcBillReason, needsDcNetBill } from "../state/dc/property.ts";
 import { neLaunchPtcPayment, unknownPtcPayment } from "../state/ne/ptc.ts";
 import { decimalProduct } from "../wage-arithmetic.ts";
+import { michiganCityTax } from "./michigan-city.ts";
 
 export { derivedEvidence };
 
@@ -601,5 +602,10 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
     };
   }
   const inCountyTax = resolveIndianaCountyTax(scenario, quantities, inputs, data);
-  return inCountyTax ? { ...inputs, inCountyTax } : inputs;
+  const miCityTax = michiganCityTax({ scenario, data, quantities, inputs });
+  return {
+    ...inputs,
+    ...(inCountyTax && { inCountyTax }),
+    ...(miCityTax && { miCityTax }),
+  };
 };
