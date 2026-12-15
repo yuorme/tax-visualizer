@@ -66,6 +66,7 @@
     { "ordinary": 106670.99, "interior": 106646.99, "military": 106655.99, "spread": 24 },
     { "ordinary": 106606.33, "interior": 106613.33, "military": 106595.65, "spread": 17.68 }
   ],
+  "jointZeroChart": 0,
   "jointInterior": { "ordinary": 1706, "public": 1691, "military": 1692, "interior": 1707 },
   "jointShare": [
     { "state": 1706, "total": 11233, "other": 11234 },

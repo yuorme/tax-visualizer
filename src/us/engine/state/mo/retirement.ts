@@ -23,7 +23,7 @@ interface MoAudit {
   first?: MoFirstBounds;
   relief: Range;
   percent: Range;
-  scores?: number[];
+  routes?: ScoredElection[];
   preliminary: Map<string, (relief: number, percent: number) => number>;
 }
 
@@ -281,6 +281,24 @@ function fail(gap: CoverageGap): never {
   throw new CoverageError(gap.path, gap.reason);
 }
 
+// Avoid scanning thousands of losing itemized payments when even the least retirement
+// relief leaves the whole standard subtotal in the zero bracket. With no Form 5695
+// premium adjustment, all elections have the same MO-PTS award for a given claim.
+function standardDominates(unit: FilingUnit, audit: MoAudit, elections: ScoredElection[]) {
+  const standard = elections.find(e => e.elections.federal === "standard");
+  const chart = audit.preliminary.get("standard");
+  if (!standard || !chart || standard.federal.alternativeMinimumTax) return false;
+  if (unit.adults.some(a => a.healthPremiumTreatment === "after-tax")) return false;
+  if (chart(audit.relief.min, 100) > 0) return false;
+  // Charge every column the entire preliminary subtotal. Local and property taxes
+  // are already in the baseline deduction. SALT can add at most the extra payment.
+  const extra = unit.adults.length * Math.max(...Array.from(audit.preliminary.values(), tax => tax(0, 100)));
+  return elections.every(e => {
+    const increase = e.elections.federal === "itemized-income-tax" ? extra : 0;
+    return e.federal.deduction + increase <= standard.federal.deduction;
+  });
+}
+
 /** The filed price is one fixed route. A household must also bound every competing deduction election. */
 export function priceMoBounds<T>(
   unit: FilingUnit,
@@ -293,7 +311,10 @@ export function priceMoBounds<T>(
 
   const audit = auditReturn();
   const common = { ...facts, ordinaryPrivatePension: true, moAudit: audit };
+  audit.routes = [];
   const baseline = price(common, false);
+  const elections = audit.routes;
+  audit.routes = undefined;
   const { params, first: bounds } = audit;
   if (!audit.taxable || !params || !bounds || (!unknown.length && !bounds.uncertain)) return baseline.result;
   const benefitAge = number(params, "benefit-age", "years");
@@ -330,6 +351,7 @@ export function priceMoBounds<T>(
     }
   }
 
+  if (standardDominates(unit, audit, elections)) return baseline.result;
   const { percent, relief } = audit;
   if (!Number.isFinite(percent.min)) include(percent, 100);
   const routes: Range[] = [];
@@ -337,7 +359,7 @@ export function priceMoBounds<T>(
   // chart tax. Bound line 12 independently by the two extreme Part 1 modifications.
   function probe(value: number, share: number, lower: boolean) {
     const collector = auditReturn();
-    collector.scores = [];
+    collector.routes = [];
     const choice = price(
       {
         ...common,
@@ -348,7 +370,7 @@ export function priceMoBounds<T>(
       },
       lower && unknown.length > 0,
     );
-    const scores = collector.scores.length ? collector.scores : [choice.score()];
+    const scores = collector.routes.length ? collector.routes.map(r => r.score) : [choice.score()];
     for (const [i, score] of scores.entries()) {
       routes[i] ??= emptyRange();
       include(routes[i], score);

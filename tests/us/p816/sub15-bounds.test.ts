@@ -600,3 +600,22 @@ test("MO joint share change one dollar inside the classification interval makes 
   const filed = filedStateTax(s, known(0, 0));
   assert.ok(filed.status === "incomplete" && filed.gaps.some(g => g.path === "moPensions"));
 });
+
+test("MO standard zero chart covers every share for two pension-only seniors", () => {
+  const s = household("US-MO", {
+    status: "married-filing-jointly",
+    wages: [0, 0],
+    adultAge: 68,
+    entries: { monthlyQualifyingRent: 0, qualifyingRentMonths: 12 },
+    overrides: noLocal,
+  });
+  const [a, b] = s.filingUnit.adults;
+  a.annualQualifyingPension = 25000;
+  b.age = 66;
+  b.annualQualifyingPension = 15000;
+  const r = complete(s, moData);
+  assert.equal(r.income.elections.federal, "standard");
+  assert.equal(r.bar.tax.netYearlyTax, goldens.jointZeroChart);
+  const filed = filedStateTax(s);
+  assert.ok(filed.status === "complete" && filed.value === 0);
+});
