@@ -54,6 +54,11 @@ const workerSchema = z.strictObject({
   // Part of the taxable railroad pension reported on Form 1040 line 1h, outside covered employment.
   idRailroadDisabilityWages: nonnegativeSchema.optional(),
   idPension: z.enum(["ordinary", "public", "public-disabled", "military", "military-qualified", "railroad"]).optional(),
+  mnPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
+  wiPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
+  // Part of line 1z already reported, meeting Schedule M1R's disability tests.
+  mnDisabilityIncome: nonnegativeSchema.optional(),
+  wiBlindTransport: nonnegativeSchema.optional(),
   nmPension: z.enum(["ordinary", "military", "railroad"]).optional(),
   // The portion outside any separately reported survivor payments is an ordinary employer retirement benefit.
   miCityQualifiedPension: z.literal(true).optional(),
@@ -273,6 +278,10 @@ export const filingUnitSchema = z
     // State-only elections and W-2 allocation accompany the shared current-year care claim.
     mnClaimsLicensedDayCareExpenses: z.boolean().optional(),
     iaClaimsEarlyChildhoodDevelopment: z.boolean().optional(),
+    mnRenterDisabled: z.boolean().optional(),
+    wiHomesteadDisabled: z.boolean().optional(),
+    wiRentIncludesHeat: z.boolean().optional(),
+    wiAdditionalHomesteadIncome: nonnegativeSchema.optional(),
     // Wisconsin-taxable excess benefits attributable to the first adult on a joint return.
     wiFirstSpouseCareWageAddition: nonnegativeSchema.int().optional(),
     // South Carolina taxable care benefits included in the first spouse's line 12 earned income.
@@ -578,6 +587,8 @@ export const homeOverridesSchema = z
     dcIncomeTaxPaid: nonnegativeSchema.optional(),
     dcDisabledOwner: z.boolean().optional(),
     dcPropertyTaxPaid: nonnegativeSchema.optional(),
+    // Form 1 line 17b and Schedule A. The net assessment belongs to Schedule H.
+    wiPropertyTaxPaid: nonnegativeSchema.optional(),
     // Line 7a recipients who meet the household income and disability tests. An empty list confirms none.
     dcDisabilityClaimants: z.union([z.array(z.string().min(1)), z.literal("unconfirmed")]).optional(),
     dcScheduleH: z
@@ -756,6 +767,12 @@ export const homeOverridesSchema = z
       o.home !== "US-DC"
     )
       ctx.addIssue({ code: "custom", message: "DC tax payments and owner relief require a DC home" });
+    if (o.wiPropertyTaxPaid !== undefined && o.home !== "US-WI")
+      ctx.addIssue({
+        code: "custom",
+        path: ["wiPropertyTaxPaid"],
+        message: "Wisconsin tax paid requires a Wisconsin home",
+      });
     if (o.dcScheduleH && o.home !== "US-DC")
       ctx.addIssue({ code: "custom", path: ["dcScheduleH"], message: "Requires a District of Columbia home" });
     if (

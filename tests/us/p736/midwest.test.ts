@@ -108,12 +108,12 @@ test("Midwest worksheets cover all profiles and tenures, including known lines i
     IN: [23, 0, 7],
     KS: [19, 0, 11],
     MI: [22, 0, 8],
-    MN: [17, 5, 8],
+    MN: [25, 5, 0],
     MO: [30, 0, 0],
     ND: [30, 0, 0],
     NE: [14, 0, 16],
     OH: [0, 0, 30],
-    WI: [20, 2, 8],
+    WI: [28, 2, 0],
   });
 });
 

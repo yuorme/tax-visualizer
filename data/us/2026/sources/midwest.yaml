@@ -1987,3 +1987,31 @@ p812-mi-hudson:
   vintage: "current"
   retrievedOn: 2026-12-13
   publicationStatus: final
+p834-m1r:
+  label: 2026 M1R, Age 65 or Older/Disabled Subtraction
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-12/m1r-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-14
+  publicationStatus: final
+p834-m1qpen:
+  label: 2026 M1QPEN, Qualified Public Pension Subtraction
+  publisher: Minnesota Department of Revenue
+  url: https://www.revenue.state.mn.us/sites/default/files/2026-12/m1qpen-26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-14
+  publicationStatus: final
+p834-sb:
+  label: 2026 I-0104 2026 Schedule SB Instructions - Subtractions from Income
+  publisher: Wisconsin Department of Revenue
+  url: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleSB-Inst.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-14
+  publicationStatus: final
+p834-deferral:
+  label: Office of the Revisor of Statutes
+  publisher: Minnesota Revisor of Statutes
+  url: https://www.revisor.mn.gov/statutes/2026/cite/290B/full
+  vintage: "2026"
+  retrievedOn: 2026-12-14
+  publicationStatus: final

@@ -10,6 +10,7 @@ import { calculateStateSchedule } from "../schedules/index.ts";
 import { priceWestReturn, westGrossBill } from "../west/bounds.ts";
 import { checkDeferredCare } from "./care-coverage.ts";
 import { pilotRules } from "./pilot.ts";
+import { filedMidwestContext } from "./regions/mw/filed.ts";
 import { rules as midwest } from "./regions/mw/index.ts";
 import { rules as northeast } from "./regions/ne/index.ts";
 import { rules as southAtlantic } from "./regions/sa/index.ts";
@@ -50,6 +51,8 @@ const westRetirementBases = new Set([
 
 const southCentralRetirement = ["al-resident-base-v2", "ar-resident-base-v2", "ms-resident-base-v2"];
 const verifiedBenefitBases = new Set([
+  "mn-resident-income-v2",
+  "wi-resident-income-v3",
   ...southCentralRetirement,
   ...westRetirementBases,
   "dc-resident-base-2026-v3",
@@ -133,6 +136,8 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
             "il-resident-income-v2",
             "ia-resident-income-v4",
             "mo-combined-return-v2",
+            "mn-resident-income-v2",
+            "wi-resident-income-v3",
           ].includes(p.program),
         )
       ) &&
@@ -184,6 +189,11 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       throw new CoverageError("deductionAllocation", "Spouse allocation requires separate filing on one return");
     }
     const context: BaseRuleContext = { input, options, programs, program: bases[0].program };
+    if (
+      typeof rule === "function" &&
+      ["mn-resident-income-v2", "wi-resident-income-v3"].includes(context.program.program)
+    )
+      return { rule, context: filedMidwestContext(context, rule) };
     return {
       rule,
       context: southCentralRetirement.includes(context.program.program)

@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: mn-base
-        program: mn-agi-deductions-and-exemptions
+        program: mn-resident-income-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -28,6 +28,61 @@ incomeTax:
           derivation: Published 2026 indexed amounts; rule worksheets from final-draft 11/13 and 11/4 vendor forms,
             subject to final publication. No unsupported education or special employment facts assumed.
         params:
+          senior-age: {status: available, value: 65, unit: years, evidence: &mnSenior {sources: [p4-mw-mn-book, p4-mw-mn-modifications, p834-m1r, p834-m1qpen], vintage: "2026", basis: derived, estimated: true, derivation: "M1 line 4 and M1M lines 14, 18 and 31 with December schedules and draft instructions."}}
+          additional-standard:
+            fields:
+              single: {status: available, value: 2000, unit: USD/year, evidence: *mnSenior}
+              head-of-household: {status: available, value: 2000, unit: USD/year, evidence: *mnSenior}
+              married-filing-jointly: {status: available, value: 1600, unit: USD/year, evidence: *mnSenior}
+              married-filing-separately: {status: available, value: 1600, unit: USD/year, evidence: *mnSenior}
+          phaseout-start:
+            fields:
+              single: {status: available, value: 86410, unit: USD/year, evidence: *mnSenior}
+              head-of-household: {status: available, value: 86410, unit: USD/year, evidence: *mnSenior}
+              married-filing-jointly: {status: available, value: 110780, unit: USD/year, evidence: *mnSenior}
+              married-filing-separately: {status: available, value: 55390, unit: USD/year, evidence: *mnSenior}
+          phaseout-step:
+            fields:
+              single: {status: available, value: 4000, unit: USD/year, evidence: *mnSenior}
+              head-of-household: {status: available, value: 4000, unit: USD/year, evidence: *mnSenior}
+              married-filing-jointly: {status: available, value: 4000, unit: USD/year, evidence: *mnSenior}
+              married-filing-separately: {status: available, value: 2000, unit: USD/year, evidence: *mnSenior}
+          step-rate: {status: available, value: 0.1, unit: fraction, evidence: *mnSenior}
+          alternative-start:
+            fields:
+              single: {status: available, value: 69250, unit: USD/year, evidence: *mnSenior}
+              head-of-household: {status: available, value: 69250, unit: USD/year, evidence: *mnSenior}
+              married-filing-jointly: {status: available, value: 88630, unit: USD/year, evidence: *mnSenior}
+              married-filing-separately: {status: available, value: 44315, unit: USD/year, evidence: *mnSenior}
+          alternative-cap:
+            fields:
+              single: {status: available, value: 4560, unit: USD/year, evidence: *mnSenior}
+              head-of-household: {status: available, value: 4560, unit: USD/year, evidence: *mnSenior}
+              married-filing-jointly: {status: available, value: 5840, unit: USD/year, evidence: *mnSenior}
+              married-filing-separately: {status: available, value: 2920, unit: USD/year, evidence: *mnSenior}
+          alternative-rate: {status: available, value: 0.2, unit: fraction, evidence: *mnSenior}
+          benefit-share: {status: available, value: 0.5, unit: fraction, evidence: *mnSenior}
+          public-cap:
+            fields:
+              single: {status: available, value: 13850, unit: USD/year, evidence: *mnSenior}
+              head-of-household: {status: available, value: 13850, unit: USD/year, evidence: *mnSenior}
+              married-filing-jointly: {status: available, value: 27690, unit: USD/year, evidence: *mnSenior}
+              married-filing-separately: {status: available, value: 13850, unit: USD/year, evidence: *mnSenior}
+          public-step: {status: available, value: 2000, unit: USD/year, evidence: *mnSenior}
+          elderly-cap:
+            fields:
+              single: {status: available, value: 9600, unit: USD/year, evidence: *mnSenior}
+              head-of-household: {status: available, value: 9600, unit: USD/year, evidence: *mnSenior}
+              married-filing-jointly: {status: available, value: 12000, unit: USD/year, evidence: *mnSenior}
+              married-filing-separately: {status: available, value: 6000, unit: USD/year, evidence: *mnSenior}
+          elderly-start:
+            fields:
+              single: {status: available, value: 14500, unit: USD/year, evidence: *mnSenior}
+              head-of-household: {status: available, value: 14500, unit: USD/year, evidence: *mnSenior}
+              married-filing-jointly: {status: available, value: 14500, unit: USD/year, evidence: *mnSenior}
+              married-filing-separately: {status: available, value: 9000, unit: USD/year, evidence: *mnSenior}
+          both-start: {status: available, value: 18000, unit: USD/year, evidence: *mnSenior}
+          elderly-rate: {status: available, value: 0.5, unit: fraction, evidence: *mnSenior}
           starting-point: federal-agi
           section125: follows-federal-w2
           traditional401k: follows-federal-w2
@@ -658,7 +713,7 @@ incomeTax:
             unit: years
             evidence: *a6
       - id: mn-marriage
-        program: mn-marriage-penalty-credit
+        program: mn-marriage-penalty-v2
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -1315,7 +1370,7 @@ housingCredits:
   status: available
   programs:
     - id: mn-homeowner-refund
-      program: mn-homestead-refund-v1
+      program: mn-homestead-refund-v2
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -1338,6 +1393,8 @@ housingCredits:
         estimated: true
         derivation: Current-bill M1PR and prior-bill receipts under IRS Schedule A and draft 2026 M1SA.
       params:
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: M1PR refund or supply the gross bill and filed claim
         refundable: true
         tenure: owner
         income-maximum-exclusive: {"status":"available","value":142490,"unit":"USD/year", "evidence": &m1pr2025 {"sources":["p414-mn-m1pr-payable-2026"],"vintage":"2025","basis":"published","estimated":false} }
@@ -1380,7 +1437,7 @@ housingCredits:
           of $100 or 12% of the adjusted prior bill before applying the special refund share.
           The 14.88% increase applies only to the regular refund for bills payable in 2026.
     - id: mn-renter-credit
-      program: mn-renter-income-copay-schedule
+      program: mn-renter-income-copay-v2
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -1405,6 +1462,8 @@ housingCredits:
           Dependent subtraction derived from published $5,300 exemption and statutory cumulative multipliers
           1.4/1.3/1.2/1.1/1.0.
       params:
+        senior-age: {status: available, value: 65, unit: years, evidence: *mnSenior}
+        senior-subtraction: {status: available, value: 5300, unit: USD/year, evidence: {sources: [p4-mw-mn-rent], vintage: "2026", basis: derived, estimated: true, derivation: "Draft Schedule M1RENT line 6."}}
         tenure: renter
         refundable: true
         rent-tax-fraction:

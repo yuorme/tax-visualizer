@@ -1,0 +1,56 @@
+{
+  "US-MN": {
+    "launch": {
+      "single-senior-retired": {
+        "owner": [147, 2740.23],
+        "renter": [-2004, -988.77]
+      },
+      "mfj-senior-retired": {
+        "owner": [0, 3139.93],
+        "renter": [-1593, -31.07]
+      },
+      "single-senior-working-pension": {
+        "owner": [8031, 40617.78],
+        "renter": [8031, 39039.78]
+      },
+      "mfj-senior-working": {
+        "owner": [1222, 13249.67],
+        "renter": [590, 11039.67]
+      }
+    },
+    "blind": 9374,
+    "itemized": [4187, 2571, 16039],
+    "social": [10005, 9004, 9004, 8004, 0],
+    "elderly": [9600, 9599, 1, 0],
+    "public": [13850, 12465, 12465, 11080, 0],
+    "m1pr": [2108, 314, 1578],
+    "rent": [2151, 1593, 632],
+    "amt": [3460, 12200]
+  },
+  "US-WI": {
+    "launch": {
+      "single-senior-retired": {
+        "owner": [0, 3919.0],
+        "renter": [0, 919.0]
+      },
+      "mfj-senior-retired": {
+        "owner": [0, 4446.76],
+        "renter": [0, 1446.76]
+      },
+      "single-senior-working-pension": {
+        "owner": [4418, 37800.85],
+        "renter": [4418, 34800.85]
+      },
+      "mfj-senior-working": {
+        "owner": [955, 14037.73],
+        "renter": [955, 11037.73]
+      }
+    },
+    "blind": 8980,
+    "itemized": [4355, 1597, 14837],
+    "transport": [1, 1500, 3000],
+    "homestead": [1168, 964, 484],
+    "school": [145, 182, 300],
+    "pensions": [5000, 10000, 24000, 48000]
+  }
+}
