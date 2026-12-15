@@ -828,6 +828,8 @@ export function topicEditor(root: HTMLElement, update: () => void) {
           "priorDcOwnerMonths",
           "annualRentalSupplement",
           "annualPropertyBill",
+          "ksPriorYearRefundAwarded",
+          "ksRefundAdvance",
           "relief",
           "combinedSalesPercent",
           "countyEffectivePercentOfGross",
