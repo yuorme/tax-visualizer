@@ -154,7 +154,10 @@ export function resolveSeniorProperty(
       status: "missing",
       unit: "USD/year",
       path: "annualPropertyBill",
-      reason: `Enter the property bill after the ${program.params["owner-relief-description"]} (#696)`,
+      reason:
+        data.jurisdiction === "US-WI"
+          ? "Enter the net Wisconsin assessment after assessor credits (#794)"
+          : `Enter the property bill after the ${program.params["owner-relief-description"]} (#696)`,
     },
   };
 }

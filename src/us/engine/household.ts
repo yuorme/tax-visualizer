@@ -353,7 +353,12 @@ function calculateBar(
   }
   return {
     jurisdiction,
-    inputs,
+    // Keep the entered gross assessment visible to the editor. The property
+    // ledger and both election passes still require the missing net amount.
+    inputs:
+      grossWisconsin && inputs.annualOwnerTax.status === "missing"
+        ? { ...inputs, annualOwnerTax: raw.annualOwnerTax }
+        : inputs,
     incomeTax,
     selectedElections:
       incomeTax.status === "complete" ? { status: "complete" as const, value: incomeTax.value.elections } : incomeTax,

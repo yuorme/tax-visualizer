@@ -405,6 +405,10 @@ export function createStateCreditCalculator(
     const bill = facts.annualOwnerTax;
     if (
       owner &&
+      data.housingCredits.status === "available" &&
+      data.housingCredits.programs.some(
+        p => p.program === "wi-homestead-v2" || p.program === "wi-school-property-v2",
+      ) &&
       !facts.propertyReliefAlreadyIncluded &&
       bill.status === "available" &&
       bill.origin === "User-entered" &&

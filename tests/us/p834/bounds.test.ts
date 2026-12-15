@@ -318,7 +318,15 @@ test("WI gross assessor bill cannot be claimed as net", () => {
   const input = filed(s);
   s.homeOverrides.propertyReliefAlreadyIncluded = input.jurisdictionInputs.propertyReliefAlreadyIncluded = false;
   creditGap(input, "annualPropertyBill");
-  gap(s, "annualPropertyBill");
+  for (const age of [70, 40]) {
+    s.filingUnit.adults[0].age = age;
+    gap(s, "annualPropertyBill");
+    const bar = calculateHousehold(saved(s), data(s)).results[0];
+    assert.equal(bar.inputs.annualOwnerTax.status, "available");
+    assert.equal(bar.inputs.annualOwnerTax.value, 3000);
+    assert.equal(bar.inputs.propertyReliefAlreadyIncluded, false);
+    assert.equal(bar.tax.lines.find(line => line.id === "property")?.status, "missing");
+  }
 });
 
 test("WI working renter needs heat even without disability or a pension", () => {
