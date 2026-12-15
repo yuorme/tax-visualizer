@@ -464,6 +464,8 @@ for (const [status, wages, birthdayAdult] of [
           "US-MA",
           "US-ME",
           "US-VT",
+          "US-MN",
+          "US-WI",
           "US-CO",
           "US-MT",
           "US-UT",

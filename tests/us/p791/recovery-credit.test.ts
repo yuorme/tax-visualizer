@@ -61,6 +61,7 @@ test("each NJ sales cell uses its elected ANCHOR recovery in every comparison co
     "US-IN",
     "US-MA",
     "US-ME",
+    "US-MN",
     "US-MO",
     "US-MS",
     "US-ND",
@@ -73,6 +74,7 @@ test("each NJ sales cell uses its elected ANCHOR recovery in every comparison co
     "US-TX",
     "US-UT",
     "US-VT",
+    "US-WI",
   ]);
 });
 

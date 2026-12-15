@@ -228,6 +228,21 @@
       "sources": ["p771-wy-hb45", "p4-w-wy-refund-form"],
       "owner": "Full-year principal residence, 25 paid Wyoming tax years and timely long-term exemption. Final assessment after all bill exemptions $14,250 (50% of $28,500 otherwise assessed); 70 mills. No separate refund application or receipt."
     },
+    "US-MN": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 200000, "mills": 20 }],
+      "billCredit": 2422,
+      "sources": ["p414-mn-m1pr-payable-2026", "p627-mn-m1pr", "p834-deferral", "p4-mw-mn-rent"],
+      "owner": "Full-year homestead, $200,000 taxable at 20 mills. Assume $45,000 on 2025 M1PR line 13 after the senior subtraction, unchanged bill and timely receipt of $2,108 plus $314. No prior-bill refund or deferral loan. Net bill $1,578.",
+      "renter": "Full-year private taxable rental with a valid CRP and no other income or adjustments. One senior subtraction per household."
+    },
+    "US-WI": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 200000, "mills": 15 }],
+      "sources": ["p4-mw-wi-instructions", "p4-mw-wi-homestead", "p834-sb"],
+      "owner": "Full-year home, $200,000 taxable at 15 mills after assessor relief. The $3,000 paid bill also qualifies for Schedule H. No veteran claim or additional income.",
+      "renter": "Full-year taxable private rental with heat included and no public assistance, additional income or veteran claim."
+    },
     "US-NH": {
       "levies": [{ "taxableValue": 160000, "mills": 14.36 }],
       "sources": ["p771-nh-exemption", "p771-nh-rates", "p4-ne-nh-property-law"],

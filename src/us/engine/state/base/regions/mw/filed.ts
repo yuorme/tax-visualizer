@@ -1,0 +1,42 @@
+import { CoverageError, covered } from "../../../../federal/parameters.ts";
+import { decimalSum } from "../../../../wage-arithmetic.ts";
+import {
+  compareClaims,
+  minnesotaClaims,
+  retirementBounds,
+  smallBill,
+  wisconsinClaims,
+} from "../../../midwest-claims.ts";
+import type { BaseRuleContext, StateBaseFormula } from "../../types.ts";
+import { filedTax } from "../sc/filed.ts";
+
+// Filed lines fix the federal return and deduction choice. Compare the resulting
+// state liabilities, including AMT and applied credits, before requiring the facts.
+export function filedMidwestContext(context: BaseRuleContext, rule: StateBaseFormula) {
+  const { input, program } = context;
+  const { jurisdictionInputs: facts, filingUnit, quantities, data } = input;
+  if (facts.midwestClaimBound) return context;
+  const mn = program.program === "mn-resident-income-v2";
+  const owner = quantities.tenure === "owner";
+  const { common, changes } = retirementBounds(filingUnit, facts, mn);
+  if (mn && owner) changes.unshift(...smallBill(facts));
+  if (!changes.length) return context;
+  if (mn) changes.push(...minnesotaClaims(filingUnit, owner, facts));
+  else {
+    const wi = wisconsinClaims(filingUnit, owner, data, facts);
+    if (wi.status === "incomplete") throw new CoverageError(wi.gaps[0].path, wi.gaps[0].reason);
+    changes.push(...wi.value);
+  }
+  const result = compareClaims(
+    common,
+    changes,
+    jurisdictionInputs =>
+      covered(() => {
+        const candidate = { ...context, input: { ...input, jurisdictionInputs } };
+        return { candidate, tax: filedTax(candidate, rule(candidate)) };
+      }),
+    ({ tax }, { annualOwnerTax: bill }) => decimalSum(tax, mn && bill.status === "available" ? bill.value : 0),
+  );
+  if (result.status === "incomplete") throw new CoverageError(result.gaps[0].path, result.gaps[0].reason);
+  return result.value.candidate;
+}

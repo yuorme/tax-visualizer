@@ -103,6 +103,19 @@ export interface JurisdictionInputs {
   /** Common facts or a fully repriced endpoint of the missing refundable claims. */
   northeastClaimBound?: "common" | "minimum" | "maximum";
   northeastPensionBound?: "taxable" | "exempt";
+  wiRestrictedRetirement?: boolean;
+  wiMaximumTransport?: boolean;
+  wiSeparateHeat?: boolean;
+  wiNoHomestead?: boolean;
+  wiDisabledClaim?: boolean;
+  wiPropertyTaxPaid?: number;
+  /** Household and filed-line comparisons set these only while pricing missing facts. */
+  wiLaunchClaims?: true;
+  midwestClaimBound?: true;
+  mnDisabledClaim?: boolean;
+  mnMaximumBox5?: boolean;
+  mnMarriageBound?: "minimum" | "maximum";
+  midwestPensions?: Record<string, "ordinary" | "railroad" | "military" | "public">;
   westLaunchClaims?: true;
   /** An enclosing return compares uncertain facts after all credits and deductions. */
   westPricing?: true;
