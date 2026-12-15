@@ -11,6 +11,7 @@ import { pensionChoices } from "../state/base/regions/sc/retirement.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
 import { priceMissouriElection } from "../state/mo/retirement.ts";
+import { priceNortheast } from "../state/northeast.ts";
 import { priceWestReturn } from "../state/west/bounds.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import type { ScoredElection } from "./elections.ts";
@@ -161,6 +162,8 @@ export function resolveSeniorProperty(
           number(program.params, "assessment-age", "years"),
       )) &&
     !inputs.nhHomesteadRelief &&
+    !inputs.vtHomestead &&
+    (data.jurisdiction !== "US-MA" || scenario.filingUnit.maAssessedValue === undefined) &&
     bill.origin === "Default"
   ) {
     const iaSecondInstallment =
@@ -210,6 +213,7 @@ export function resolveSeniorProperty(
           timelyPaidTax: value,
         },
       }),
+      ...(residence.vtHomestead && { vtHomestead: { ...residence.vtHomestead } }),
       ...(residence.nhHomesteadRelief && {
         nhHomesteadRelief: { ...residence.nhHomesteadRelief },
       }),
@@ -242,7 +246,11 @@ export function resolveSeniorProperty(
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
     if (["US-TX", "US-MN", "US-WI", "US-NE"].includes(data.jurisdiction)) return inputs;
-    if (["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction))
+    if (
+      ["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM", "US-ME", "US-MA", "US-VT"].includes(
+        data.jurisdiction,
+      )
+    )
       return { ...inputs, propertyReliefAlreadyIncluded: true };
   }
   return {
@@ -269,6 +277,17 @@ export function priceSeniorElection(
   federal: FederalData,
   price: (inputs: JurisdictionInputs) => Covered<ScoredElection>,
 ): Covered<ScoredElection> {
+  if (["US-ME", "US-MA", "US-VT"].includes(data.jurisdiction))
+    return priceNortheast(
+      data.jurisdiction,
+      scenario.filingUnit,
+      scenario.tenure,
+      scenario.housingSubsidyStatus,
+      inputs,
+      price,
+      v => v.score,
+      scenario,
+    );
   if (["US-WI", "US-MN", "US-KS", "US-NE"].includes(data.jurisdiction))
     return priceMidwest(scenario, data, inputs, federal, price);
   if (["US-AL", "US-AR", "US-MS"].includes(data.jurisdiction)) {

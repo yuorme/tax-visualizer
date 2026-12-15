@@ -83,7 +83,7 @@ export function upperRow(params: Fields, key: string, income: number): Fields | 
 export function percentage(params: Fields, key: string): number {
   return number(params, key, "percent") / 100;
 }
-export function regularLiability(input: CreditInput): number {
+export function regularLiability(input: Pick<CreditInput, "schedule">): number {
   return Math.min(input.schedule.taxBeforeCredits, input.schedule.scheduleTax + input.schedule.recapture);
 }
 

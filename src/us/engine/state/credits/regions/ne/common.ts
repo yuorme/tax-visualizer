@@ -3,7 +3,16 @@ import type { Fields } from "../../../../federal/parameters.ts";
 import { program as federalProgram } from "../../../../federal/parameters.ts";
 import { earnedIncomeCredit } from "../../../../federal/tables.ts";
 import { roundShare } from "../../../federal-deduction/rounding.ts";
-import { byStatus, CoverageError, earnedIncome, federalLines, number, qualifyingChildren, rows } from "../../shared.ts";
+import {
+  byStatus,
+  CoverageError,
+  earnedIncome,
+  federalLines,
+  number,
+  qualifyingChildren,
+  regularLiability,
+  rows,
+} from "../../shared.ts";
 import type { CreditEnvironment, CreditInput } from "../../types.ts";
 
 /** A whole-dollar form entry, with the published percentage kept in percentage points. */
@@ -11,7 +20,7 @@ export function roundedPercentOf(amount: number, percent: number): number {
   return roundShare(amount, percent, 100);
 }
 
-export function statusSuffix(input: CreditInput): string {
+export function statusSuffix(input: Pick<CreditInput, "base">): string {
   switch (input.base.filingStatus) {
     case "married-filing-jointly":
       return "joint";
@@ -32,7 +41,7 @@ export function claimed(person: FilingUnit["dependents"][number]): boolean {
 export function extendedEitc(
   environment: CreditEnvironment,
   params: Fields,
-  options: { adultItin?: boolean; childItin?: boolean; expandedAge?: boolean },
+  options: { adultItin?: boolean; childItin?: boolean; expandedAge?: boolean; noMaximumAge?: boolean },
 ): number {
   const { input, federalData } = environment;
   const children = qualifyingChildren(input);
@@ -54,7 +63,13 @@ export function extendedEitc(
     adults: input.filingUnit.adults.map(a => ({
       ...a,
       eligibleSsn: options.adultItin ? true : a.eligibleSsn,
-      age: needsAge && a.age < minimum && a.age >= number(params, "childless-minimum-age", "years") ? minimum : a.age,
+      // Maine pro forma worksheet replaces the federal age question for both spouses.
+      age:
+        needsAge &&
+        (options.noMaximumAge || a.age < minimum) &&
+        a.age >= number(params, "childless-minimum-age", "years")
+          ? minimum
+          : a.age,
     })),
     dependents: input.filingUnit.dependents.map(d => ({ ...d, eligibleSsn: options.childItin ? true : d.eligibleSsn })),
   };
@@ -95,4 +110,28 @@ export function newJerseyEitcBase(environment: CreditEnvironment, params: Fields
   )
     return 0;
   return number(category, "maximum-credit", "USD/year");
+}
+
+// The filed base and the credit stage must compare the same post-NTS/LIC liability.
+export function massachusettsLowIncome(input: Pick<CreditInput, "base" | "filingUnit" | "schedule">, params: Fields) {
+  if (input.base.filingStatus === "married-filing-separately") return { amount: 0 };
+  const suffix = statusSuffix(input);
+  const dependents = input.filingUnit.dependents.filter(claimed).length;
+  const extra = input.base.filingStatus === "single" ? 0 : dependents;
+  const nts =
+    number(params, `nts-${suffix}`, "USD/year") + extra * number(params, "nts-per-dependent-head-joint", "USD/year");
+  const lic =
+    number(params, `lic-${suffix}`, "USD/year") + extra * number(params, "lic-per-dependent-head-joint", "USD/year");
+  // NTS AGI precedes the FICA, rent and charitable deductions, as does P6a's adjustedGrossIncome.
+  const income = Math.round(input.base.adjustedGrossIncome);
+  const liability = regularLiability(input);
+  return {
+    amount:
+      income <= nts
+        ? liability
+        : income <= lic
+          ? Math.max(0, liability - roundedPercentOf(income - nts, number(params, "lic-tax-on-excess", "percent")))
+          : 0,
+    liabilityLimit: liability,
+  };
 }

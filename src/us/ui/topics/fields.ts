@@ -942,6 +942,94 @@ export function fieldsFor(
       ["true", "Yes"],
       ["false", "No"],
     ];
+    if (includes("US-VT")) {
+      adults.forEach((adult, i) => {
+        const previous = unit.vtVeteran === false || adults.length === 1 ? unit.vtVeteran : undefined;
+        choice(
+          `vtVeteran-${i + 1}`,
+          `Earner ${i + 1} Vermont veteran with proof of service`,
+          (adult.vtVeteran ?? previous)?.toString(),
+          s.seniorResidence ? "No" : "Unknown",
+          yesNo,
+          v => {
+            if (unit.vtVeteran === false) for (const a of adults) a.vtVeteran ??= false;
+            delete unit.vtVeteran;
+            setOptional(adult, "vtVeteran", v === "" ? undefined : v === "true");
+          },
+          "Confirm this earner’s qualifying uniformed service with a discharge or separation record. Each spouse can qualify independently, with or without a pension. A survivor pension alone does not qualify.",
+        );
+      });
+    }
+    if (includes("US-ME")) {
+      if (s.tenure === "owner")
+        numeric(
+          "meDeferredTax",
+          "Maine property tax paid by the state (USD)",
+          "money",
+          unit.meDeferredTax,
+          undefined,
+          v => setOptional(unit, "meDeferredTax", v),
+          "Enter the deferred amount Maine paid to the municipality. Exclude it from your cash bill. Blank assumes no deferral.",
+        );
+      choice(
+        "meDisabledVeteran",
+        "Maine permanent and total VA disability rating",
+        unit.meDisabledVeteran?.toString(),
+        s.seniorResidence ? "No" : "Unknown",
+        yesNo,
+        v => setOptional(unit, "meDisabledVeteran", v === "" ? undefined : v === "true"),
+        "Either spouse must have a 100% permanent and total VA disability rating. This can double the fairness credit up to property tax or qualifying rent equivalent.",
+      );
+    }
+    if (includes("US-MA") && adults.some(a => outsideWorkingAgeCoverage({ age: a.age }))) {
+      numeric(
+        "maAdditionalIncome",
+        "Other Massachusetts Schedule CB income (USD)",
+        "money",
+        unit.maAdditionalIncome,
+        undefined,
+        v => setOptional(unit, "maAdditionalIncome", v),
+        "Include untaxed pension receipts beyond entered pensions and other Schedule CB income, including cash assistance. Enter zero if none.",
+      );
+      if (s.tenure === "owner") {
+        numeric(
+          "maEligiblePropertyTax",
+          "Massachusetts Schedule CB eligible tax (USD)",
+          "money",
+          unit.maEligiblePropertyTax,
+          undefined,
+          v => setOptional(unit, "maEligiblePropertyTax", v),
+          "Enter line 12 after the one-acre, mixed-use, occupancy and other adjustments. Blank uses the full net bill for a single-family primary home on up to one acre.",
+        );
+        numeric(
+          "maAssessedValue",
+          "Massachusetts qualifying assessed value (USD)",
+          "money",
+          unit.maAssessedValue,
+          undefined,
+          v => setOptional(unit, "maAssessedValue", v),
+          "Enter the January 1 assessed value of the qualifying principal residence share after abatements and before residential exemptions. Use the Schedule CB worksheet to exclude excess acreage and nonresidential or rented portions. Enter the full annual bill separately.",
+        );
+        numeric(
+          "maWaterSewer",
+          "Massachusetts water and sewer charges (USD)",
+          "money",
+          unit.maWaterSewer,
+          undefined,
+          v => setOptional(unit, "maWaterSewer", v),
+          "Include eligible annual use charges for the principal home, or zero. Exclude connection and betterment charges.",
+        );
+      } else
+        choice(
+          "maTaxableRental",
+          "Massachusetts private taxable rental without subsidies",
+          unit.maTaxableRental?.toString(),
+          s.seniorResidence ? "Yes" : "Unknown",
+          yesNo,
+          v => setOptional(unit, "maTaxableRental", v === "" ? undefined : v === "true"),
+          "Select No for a tax-exempt landlord or any federal or state rent subsidy.",
+        );
+    }
     if (includes("US-MN") && s.tenure === "renter")
       choice(
         "mnRenterDisabled",
@@ -1186,6 +1274,9 @@ export function fieldsFor(
             delete adult.miCityQualifiedPension;
             delete adult.ohRetirementIncome;
             delete adult.ndPensionExclusions;
+            delete adult.mePension;
+            delete adult.maPension;
+            delete adult.vtPension;
             clearSouthAtlanticPension(adult);
             delete adult.caPension;
             delete adult.orPension;
@@ -1308,6 +1399,9 @@ export function fieldsFor(
         );
       if (pension) {
         for (const [state, key] of [
+          ["US-ME", "mePension"],
+          ["US-MA", "maPension"],
+          ["US-VT", "vtPension"],
           ["US-GA", "gaPension"],
           ["US-NC", "ncPension"],
           ["US-SC", "scPension"],
@@ -1331,9 +1425,11 @@ export function fieldsFor(
               ? "Exempt retirement payment"
               : state === "US-AR"
                 ? "Eligible pension or IRA"
-                : state === "US-SC"
-                  ? "Own ordinary or mixed military and ordinary plans"
-                  : "Ordinary taxable pension";
+                : state === "US-ME"
+                  ? "Eligible ordinary pension"
+                  : state === "US-SC"
+                    ? "Own ordinary or mixed military and ordinary plans"
+                    : "Ordinary taxable pension";
           const options: [string, string][] = [["ordinary", ordinary]];
           if (state !== "US-MS") {
             options.push(["railroad", regional ? "Railroad Retirement Act pension" : "Railroad pension"]);
@@ -1348,6 +1444,17 @@ export function fieldsFor(
           if (state === "US-AR") options.push(["taxable", "Taxable early distribution"]);
           if (state === "US-MS") options.push(["taxable", "Taxable distribution or deferred compensation"]);
           if (state === "US-AL") options.push(["defined-benefit", "Exempt defined benefit plan"]);
+          if (state === "US-ME") options.push(["ineligible", "Ineligible pension or early distribution"]);
+          if (state === "US-MA")
+            options.push(
+              ["exempt", "Exempt US or Massachusetts government pension"],
+              ["reciprocal", "Reciprocal out-of-state public pension"],
+            );
+          if (state === "US-VT")
+            options.push(
+              ["csrs", "Civil Service Retirement System"],
+              ["other", "Other qualifying public plan outside Social Security"],
+            );
           if (regional) options.push(["unclassified", "Unclassified or mixed"]);
           if (state === "US-GA") options.push(["veteran-survivor", "Deceased veteran’s survivor benefit"]);
           if (state === "US-NC") options.push(["bailey", "Bailey settlement benefit"]);
@@ -1399,6 +1506,13 @@ export function fieldsFor(
                 : state === "US-SC"
                   ? " Ordinary and military are your own qualified plans. Use exempt for a fully excluded payment. A survivor choice covers one deceased spouse."
                   : "") +
+              (state === "US-MA"
+                ? " Choose reciprocal for a qualifying out-of-state public pension deducted on Schedule Y. Exempt covers contributory US and Massachusetts plans."
+                : state === "US-ME"
+                  ? " Ordinary pensions require a primary recipient or surviving spouse. Eligible military includes uniformed services."
+                  : state === "US-VT"
+                    ? " Other public plans require contributions on government earnings outside Social Security."
+                    : "") +
               (state === "US-AL"
                 ? " Ordinary includes defined contribution payments. Choose exempt for a qualifying defined benefit plan."
                 : "") +

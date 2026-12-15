@@ -4,6 +4,7 @@ import { roundShare } from "../../../federal-deduction/rounding.ts";
 import { amount, CoverageError, federalLines, number, positive, rows } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditInput, CreditRegistry } from "../../types.ts";
 import { claimed, roundedPercentOf, statusSuffix } from "./common.ts";
+import { fairnessIncome } from "./seniors.ts";
 
 type PropertyInput = Pick<CreditInput, "base" | "quantities" | "jurisdictionInputs">;
 
@@ -91,7 +92,8 @@ export const housingCredits: CreditRegistry = {
   "me-property-fairness": {
     order: 130,
     scope: "filing-unit",
-    calculate: ({ input }, { params }) => {
+    calculate: (environment, { params, program }) => {
+      const { input } = environment;
       if (input.base.filingStatus === "married-filing-separately") return { amount: 0 };
       const dependents = input.filingUnit.dependents.filter(claimed).length;
       const key =
@@ -104,13 +106,18 @@ export const housingCredits: CreditRegistry = {
             : dependents
               ? "benefit-base-joint-one-plus-dependent"
               : "benefit-base-joint-childless";
-      const income = Math.round(federalLines(input).adjustedGrossIncome);
-      const base = number(params, key, "USD/year");
+      const updated = program === "me-property-fairness-v2";
+      const senior = updated && input.filingUnit.adults.some(a => a.age >= number(params, "minimum-age", "years"));
+      const income = updated ? fairnessIncome(environment) : Math.round(federalLines(input).adjustedGrossIncome);
+      const base = number(params, senior ? "benefit-base-age65" : key, "USD/year");
       const incomeShare = roundedPercentOf(income, number(params, "income-share", "percent"));
       if (incomeShare >= base) return { amount: 0 };
       let tax: number;
       if (input.quantities.tenure === "owner")
-        tax = Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
+        tax = Math.round(
+          amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax") +
+            (updated ? (input.filingUnit.meDeferredTax ?? 0) : 0),
+        );
       else {
         let rent = Math.round(
           amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"),
@@ -120,12 +127,16 @@ export const housingCredits: CreditRegistry = {
           rent -= roundedPercentOf(rent, number(params, "unknown-included-utilities-reduction", "percent"));
         tax = roundedPercentOf(rent, number(params, "rent-equivalent", "percent"));
       }
-      return {
-        amount: Math.min(
-          Math.max(0, Math.min(tax, base) - incomeShare),
-          number(params, "maximum-credit-under-65", "USD/year"),
-        ),
-      };
+      const credit = Math.min(
+        Math.max(0, Math.min(tax, base) - incomeShare),
+        number(params, senior ? "maximum-credit" : "maximum-credit-under-65", "USD/year"),
+      );
+      if (!updated || !credit) return { amount: credit };
+      const doubled = Math.min(tax, credit * number(params, "disabled-veteran-credit-multiplier", "multiplier"));
+      const veteran =
+        input.filingUnit.meDisabledVeteran ??
+        (!input.jurisdictionInputs.northeastLaunchClaims && input.jurisdictionInputs.northeastClaimBound === "maximum");
+      return { amount: veteran ? doubled : credit };
     },
   },
   "nh-low-moderate-property-relief": {

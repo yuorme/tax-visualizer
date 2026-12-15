@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: me-base-single
-        program: me-agi-deduction-exemption
+        program: me-resident-base-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -21,6 +21,58 @@ incomeTax:
         filingStatuses:
           - single
         params:
+          # Form 1040 line 6b still bounds Box 5 on a standalone state return without a federal worksheet.
+          federal-benefit-upper-rate: &federalBenefitUpperRate
+            status: available
+            value: 0.85
+            unit: fraction
+            evidence: {sources: [p4-fed-irs-p505-worksheets], vintage: "2026", basis: published, estimated: false}
+          box-age:
+            status: available
+            value: 65
+            unit: years
+            evidence:
+              sources: [p4-ne-me-rates-2026]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          additional-per-box:
+            status: available
+            value: 2050
+            unit: USD/year
+            evidence:
+              sources: [p4-ne-me-rates-2026]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          pension-maximum:
+            status: available
+            value: 49824
+            unit: USD/year
+            evidence:
+              sources: [p4-ne-me-estimated-2026, p838-me-mod]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          pension-phaseout-start:
+            status: available
+            value: 127950
+            unit: USD/year
+            evidence:
+              sources: [p838-me-mod, p4-ne-fix-me-index-law, p4-ne-fix-bls-api]
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Index §5122(2)(M-3) by 176.41658333333334 / 172.34491666666668 and floor to $50.
+          pension-phaseout-width:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence:
+              sources: [p838-me-mod]
+              vintage: "2026"
+              basis: published
+              estimated: false
           starting-point: Federal AGI with Maine modifications; wages follow federal Section125/traditional401k
             treatment. Choose allowed Maine standard or adjusted federal itemized; remove state/local income
             tax.
@@ -118,7 +170,7 @@ incomeTax:
           phaseout-calculation: Multiply deduction/exemption by 1 minus capped AGI-excess/width (fraction recorded to
             four decimal places).
       - id: me-base-head-of-household
-        program: me-agi-deduction-exemption
+        program: me-resident-base-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -132,6 +184,53 @@ incomeTax:
         filingStatuses:
           - head-of-household
         params:
+          federal-benefit-upper-rate: *federalBenefitUpperRate
+          box-age:
+            status: available
+            value: 65
+            unit: years
+            evidence:
+              sources: [p4-ne-me-rates-2026]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          additional-per-box:
+            status: available
+            value: 2050
+            unit: USD/year
+            evidence:
+              sources: [p4-ne-me-rates-2026]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          pension-maximum:
+            status: available
+            value: 49824
+            unit: USD/year
+            evidence:
+              sources: [p4-ne-me-estimated-2026, p838-me-mod]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          pension-phaseout-start:
+            status: available
+            value: 191900
+            unit: USD/year
+            evidence:
+              sources: [p838-me-mod, p4-ne-fix-me-index-law, p4-ne-fix-bls-api]
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Index §5122(2)(M-3) by 176.41658333333334 / 172.34491666666668 and floor to $50.
+          pension-phaseout-width:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence:
+              sources: [p838-me-mod]
+              vintage: "2026"
+              basis: published
+              estimated: false
           starting-point: Federal AGI with Maine modifications; wages follow federal Section125/traditional401k
             treatment. Choose allowed Maine standard or adjusted federal itemized; remove state/local income
             tax.
@@ -229,7 +328,7 @@ incomeTax:
           phaseout-calculation: Multiply deduction/exemption by 1 minus capped AGI-excess/width (fraction recorded to
             four decimal places).
       - id: me-base-married-filing-jointly
-        program: me-agi-deduction-exemption
+        program: me-resident-base-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -243,6 +342,53 @@ incomeTax:
         filingStatuses:
           - married-filing-jointly
         params:
+          federal-benefit-upper-rate: *federalBenefitUpperRate
+          box-age:
+            status: available
+            value: 65
+            unit: years
+            evidence:
+              sources: [p4-ne-me-rates-2026]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          additional-per-box:
+            status: available
+            value: 1650
+            unit: USD/year
+            evidence:
+              sources: [p4-ne-me-rates-2026]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          pension-maximum:
+            status: available
+            value: 49824
+            unit: USD/year
+            evidence:
+              sources: [p4-ne-me-estimated-2026, p838-me-mod]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          pension-phaseout-start:
+            status: available
+            value: 255900
+            unit: USD/year
+            evidence:
+              sources: [p838-me-mod, p4-ne-fix-me-index-law, p4-ne-fix-bls-api]
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Index §5122(2)(M-3) by 176.41658333333334 / 172.34491666666668 and floor to $50.
+          pension-phaseout-width:
+            status: available
+            value: 100000
+            unit: USD/year
+            evidence:
+              sources: [p838-me-mod]
+              vintage: "2026"
+              basis: published
+              estimated: false
           starting-point: Federal AGI with Maine modifications; wages follow federal Section125/traditional401k
             treatment. Choose allowed Maine standard or adjusted federal itemized; remove state/local income
             tax.
@@ -340,7 +486,7 @@ incomeTax:
           phaseout-calculation: Multiply deduction/exemption by 1 minus capped AGI-excess/width (fraction recorded to
             four decimal places).
       - id: me-base-married-filing-separately
-        program: me-agi-deduction-exemption
+        program: me-resident-base-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -354,6 +500,53 @@ incomeTax:
         filingStatuses:
           - married-filing-separately
         params:
+          federal-benefit-upper-rate: *federalBenefitUpperRate
+          box-age:
+            status: available
+            value: 65
+            unit: years
+            evidence:
+              sources: [p4-ne-me-rates-2026]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          additional-per-box:
+            status: available
+            value: 1650
+            unit: USD/year
+            evidence:
+              sources: [p4-ne-me-rates-2026]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          pension-maximum:
+            status: available
+            value: 49824
+            unit: USD/year
+            evidence:
+              sources: [p4-ne-me-estimated-2026, p838-me-mod]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          pension-phaseout-start:
+            status: available
+            value: 127950
+            unit: USD/year
+            evidence:
+              sources: [p838-me-mod, p4-ne-fix-me-index-law, p4-ne-fix-bls-api]
+              vintage: "2026"
+              basis: derived
+              estimated: true
+              derivation: Index §5122(2)(M-3) by 176.41658333333334 / 172.34491666666668 and floor to $50.
+          pension-phaseout-width:
+            status: available
+            value: 50000
+            unit: USD/year
+            evidence:
+              sources: [p838-me-mod]
+              vintage: "2026"
+              basis: published
+              estimated: false
           starting-point: Federal AGI with Maine modifications; wages follow federal Section125/traditional401k
             treatment. Choose allowed Maine standard or adjusted federal itemized; remove state/local income
             tax.
@@ -1025,7 +1218,7 @@ incomeTax:
     status: available
     programs:
       - id: me-earned-income
-        program: me-earned-income
+        program: me-earned-income-v2
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -1244,7 +1437,7 @@ incomeTax:
             Section5403 annual indexing applies to credit and income thresholds; 500 step and 20 reduction are
             not indexed.
       - id: me-sales-fairness-single
-        program: me-sales-fairness
+        program: me-sales-fairness-v2
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -2299,7 +2492,7 @@ incomeTax:
               estimated: false
           above-last-band: Zero credit above final table band.
       - id: me-sales-fairness-head-of-household
-        program: me-sales-fairness
+        program: me-sales-fairness-v2
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -4248,7 +4441,7 @@ incomeTax:
               estimated: false
           above-last-band: Zero credit above final table band.
       - id: me-sales-fairness-married-filing-jointly
-        program: me-sales-fairness
+        program: me-sales-fairness-v2
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -5999,7 +6192,7 @@ housingCredits:
   status: available
   programs:
     - id: me-property-fairness
-      program: me-property-fairness
+      program: me-property-fairness-v2
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -6018,6 +6211,58 @@ housingCredits:
         - head-of-household
         - married-filing-jointly
       params:
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Maine homestead, blind and local exemptions
+        minimum-age:
+          status: available
+          value: 65
+          unit: years
+          evidence:
+            sources:
+              - p4-ne-me-property-law
+              - p4-ne-fix-me-index-law
+              - p4-ne-fix-bls-api
+            vintage: 2026; 2026 law; 2022-2025 monthly C-CPI-U, retrieved 2026-12-02
+            basis: published
+            estimated: false
+        maximum-credit:
+          status: available
+          value: 2000
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-me-property-law
+              - p4-ne-fix-me-index-law
+              - p4-ne-fix-bls-api
+            vintage: 2026; 2026 law; 2022-2025 monthly C-CPI-U, retrieved 2026-12-02
+            basis: published
+            estimated: false
+        benefit-base-age65:
+          status: available
+          value: 4200
+          unit: USD/year
+          evidence:
+            sources:
+              - p4-ne-me-property-law
+              - p4-ne-fix-me-index-law
+              - p4-ne-fix-bls-api
+            vintage: 2026; 2026 law; 2022-2025 monthly C-CPI-U, retrieved 2026-12-02
+            basis: derived
+            estimated: true
+            derivation: Statutory4000 multiplied by June2025 mean176.41658333333334 / June2023 mean167.425, rounded DOWN
+              to50 =4200. Current revised C-CPI-U;2026 worksheet pending.
+        disabled-veteran-credit-multiplier:
+          status: available
+          value: 2
+          unit: multiplier
+          evidence:
+            sources:
+              - p4-ne-me-property-law
+              - p4-ne-fix-me-index-law
+              - p4-ne-fix-bls-api
+            vintage: 2026; 2026 law; 2022-2025 monthly C-CPI-U, retrieved 2026-12-02
+            basis: published
+            estimated: false
         maximum-credit-under-65:
           status: available
           value: 1500
@@ -6134,86 +6379,10 @@ housingCredits:
             estimated: true
             derivation: "2026 benefit base: statutory 3250 times published 2017-base C-CPI factor1.279, rounded DOWN to
               next50 under section5403(6), (final paragraph). Pending final 2026 fairness worksheet."
-        calculation: min(1500, max(0, min(owner taxes or rent equivalent, applicable benefit-base limit) - .04*PTFC
-          income)); refundable, exclude subsidized rent. Separate filers ineligible. Claimed tax-bill relief
-          is not credited again.
+        calculation: Limit qualifying payments to the applicable benefit base, subtract the income share and
+          apply the ordinary or senior cap. The permanent total VA disability supplement cannot raise the
+          award above payments. Separate filers are ineligible.
         refundable: true
-    - id: me-fairness-age-disability-extension
-      program: me-fairness-age-disability-extension
-      stage: housing-credit
-      effective:
-        from: 2026-01-01
-        through: 2026-12-31
-      evidence:
-        sources:
-          - p4-ne-me-property-law
-          - p4-ne-fix-me-index-law
-          - p4-ne-fix-bls-api
-        vintage: 2026; 2026 law; 2022-2025 monthly C-CPI-U, retrieved 2026-12-02
-        basis: published
-        estimated: false
-      filingStatuses:
-        - single
-        - head-of-household
-        - married-filing-jointly
-      params:
-        minimum-age:
-          status: available
-          value: 65
-          unit: years
-          evidence:
-            sources:
-              - p4-ne-me-property-law
-              - p4-ne-fix-me-index-law
-              - p4-ne-fix-bls-api
-            vintage: 2026; 2026 law; 2022-2025 monthly C-CPI-U, retrieved 2026-12-02
-            basis: published
-            estimated: false
-        maximum-credit:
-          status: available
-          value: 2000
-          unit: USD/year
-          evidence:
-            sources:
-              - p4-ne-me-property-law
-              - p4-ne-fix-me-index-law
-              - p4-ne-fix-bls-api
-            vintage: 2026; 2026 law; 2022-2025 monthly C-CPI-U, retrieved 2026-12-02
-            basis: published
-            estimated: false
-        benefit-base-age65:
-          status: available
-          value: 4200
-          unit: USD/year
-          evidence:
-            sources:
-              - p4-ne-me-property-law
-              - p4-ne-fix-me-index-law
-              - p4-ne-fix-bls-api
-            vintage: 2026; 2026 law; 2022-2025 monthly C-CPI-U, retrieved 2026-12-02
-            basis: derived
-            estimated: true
-            derivation: Statutory4000 multiplied by June2025 mean176.41658333333334 / June2023 mean167.425, rounded DOWN
-              to50 =4200. Current revised C-CPI-U;2026 worksheet pending.
-        disabled-veteran-credit-multiplier:
-          status: available
-          value: 2
-          unit: multiplier
-          evidence:
-            sources:
-              - p4-ne-me-property-law
-              - p4-ne-fix-me-index-law
-              - p4-ne-fix-bls-api
-            vintage: 2026; 2026 law; 2022-2025 monthly C-CPI-U, retrieved 2026-12-02
-            basis: published
-            estimated: false
-        eligibility: Age65 benefit-base replaces ordinary benefit base. A100% permanently and totally disabled veteran
-          receives additional equal calculated credit, combined no more than actual property tax/rent
-          equivalent. Applies to one qualifying jointly filing spouse; no separate-filer award.
-        modelled-at-launch: false
-        not-yet-modelled: true
-        launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
-          computed. Retain statutory parameters for future implementation.
 localIncome:
   basicEffectivePercentOfGross:
     evidence:
