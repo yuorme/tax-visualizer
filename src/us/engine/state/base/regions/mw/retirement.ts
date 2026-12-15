@@ -10,7 +10,8 @@ type Adult = FilingUnit["adults"][number];
 export function pensionClass(a: Adult, mn: boolean, facts: JurisdictionInputs) {
   const type = mn ? a.mnPension : a.wiPension;
   if (type || !a.annualQualifyingPension) return type ?? "ordinary";
-  if (mn && facts.mnRailroadPension) return "railroad";
+  const candidate = facts.midwestPensions?.[a.id];
+  if (candidate) return candidate;
   if (facts.pensionFullyExempt) return "military";
   if (facts.ordinaryPrivatePension) return "ordinary";
   throw new CoverageError("annualQualifyingPension", "Classify each pension on Retirement (#696)");
@@ -42,8 +43,15 @@ export function minnesotaRetirement({ input, program }: BaseRuleContext, agi: nu
   }
   const qualified = phased(Math.min(pension("public"), amount("public-cap")), number(p, "public-step", "USD/year"));
   const statements = benefitStatements(unit);
-  const missing = statements.some(b => b.nontaxable === undefined);
-  const net = Math.round(statements.reduce((sum, b) => sum + b.taxable + (b.nontaxable ?? 0), 0));
+  const net = Math.round(
+    decimalSum(
+      ...statements.map(b =>
+        b.nontaxable === undefined && input.jurisdictionInputs.mnMaximumBox5
+          ? b.gross
+          : decimalSum(b.taxable, b.nontaxable ?? 0),
+      ),
+    ),
+  );
   // M1M 14 and 19 together preserve taxable Tier 1 exactly once.
   let social = phased(benefits, amount("phaseout-step"));
   if (social < benefits) {
@@ -54,8 +62,6 @@ export function minnesotaRetirement({ input, program }: BaseRuleContext, agi: nu
         decimalProduct(excess(provisional, amount("alternative-start")), number(p, "alternative-rate", "fraction")),
       ),
     );
-    if (missing && alternative > excess(social, tier) && benefits > tier)
-      throw new CoverageError("nontaxable", "M1M alternative method needs net benefits (#696)");
     social = Math.max(social, tier + Math.min(alternative, excess(benefits, tier)));
   }
   // M1R lines 1–13. Disability payments are a subset of already entered taxable compensation.
@@ -76,7 +82,6 @@ export function minnesotaRetirement({ input, program }: BaseRuleContext, agi: nu
     const reduction = Math.round(decimalProduct(excess(agi - tier, start), number(p, "elderly-rate", "fraction")));
     const line7 = railroad + Math.max(0, net - benefits + tier);
     elderly = excess(cap, line7 + reduction);
-    if (missing && elderly) throw new CoverageError("nontaxable", "M1R needs nontaxable benefits (#696)");
   }
   const amt = social + railroad + pension("military") + qualified;
   return { extra: boxes * amount("additional-standard"), amt, elderly };

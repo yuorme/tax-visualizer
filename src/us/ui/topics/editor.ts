@@ -820,6 +820,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
           "dcDisabledOwner",
           "dcIncomeTaxPaid",
           "dcPropertyTaxPaid",
+          "wiPropertyTaxPaid",
           "dcDisabilityClaimants",
           "dcRentShare",
           "dcTaxableRental",

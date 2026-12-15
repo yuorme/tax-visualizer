@@ -135,8 +135,9 @@ export const housingCredits: CreditRegistry = {
       const subtraction =
         program === "mn-renter-income-copay-v2" &&
         (input.filingUnit.mnRenterDisabled ||
-          input.jurisdictionInputs.mnDisabledRenter ||
-          input.filingUnit.adults.some(a => attainedAge(a) >= number(params, "senior-age", "years")))
+          input.filingUnit.adults.some(
+            a => a.legallyBlind || a.mnDisabilityIncome || attainedAge(a) >= number(params, "senior-age", "years"),
+          ))
           ? number(params, "senior-subtraction", "USD/year")
           : 0;
       const subtractions = params["dependent-subtractions"];

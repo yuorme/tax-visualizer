@@ -1,0 +1,359 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
+import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
+import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
+import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
+import { viewSchema } from "../../../src/us/ui/topics/view.ts";
+import { complete, household, year } from "../p414-midwest/production.ts";
+import golden from "./bounds.json" with { type: "json" };
+
+const { mn, wi } = golden;
+const data = (s: UsScenario) => ({ ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) });
+const result = (s: UsScenario) => complete(s, data(s));
+const saved = (s: UsScenario) => parseScenario(JSON.parse(JSON.stringify(s)));
+const calculate = createStateCreditCalculator({ federalData: year.federal });
+function filed(s: UsScenario) {
+  const { bar, income } = result(s);
+  const { quantities } = calculateHousehold(s, data(s));
+  assert.equal(quantities.workers.status, "complete");
+  const input = {
+    data: data(s).jurisdictions[0],
+    quantities,
+    workers: quantities.workers.value,
+    filingUnit: s.filingUnit,
+    jurisdictionInputs: bar.inputs,
+    elections: income.elections,
+    pass: "final" as const,
+    federal: { pass: "final" as const, lines: income.federal },
+    base: income.stateReturn.bases[0],
+    federalTaxSubtraction: 0,
+  };
+  const schedule = calculateStateSchedule(input);
+  assert.equal(schedule.status, "complete");
+  return { ...input, schedule: schedule.value };
+}
+function checkTotal(s: UsScenario, expected: number) {
+  for (const scenario of [s, saved(s)]) {
+    const r = result(scenario);
+    assert.equal(r.bar.tax.netYearlyTax?.toFixed(2), expected.toFixed(2));
+    const input = filed(scenario);
+    const credits = calculate(input);
+    assert.equal(credits.status, "complete");
+    assert.equal(credits.value.netIncomeTax, r.income.stateTaxes[0].netIncomeTax);
+  }
+}
+function gap(s: UsScenario, path: string) {
+  for (const scenario of [s, saved(s)]) {
+    const r = calculateHousehold(scenario, data(scenario)).results[0];
+    assert.equal(r.tax.netYearlyTax, null);
+    assert.equal(r.incomeTax.status, "incomplete");
+    assert.ok(
+      r.incomeTax.gaps.some(g => g.path === path),
+      JSON.stringify(r.incomeTax.gaps),
+    );
+  }
+}
+function creditGap(input: ReturnType<typeof filed>, path: string) {
+  const r = calculate(input);
+  assert.equal(r.status, "incomplete");
+  assert.ok(
+    r.gaps.some(g => g.path === path),
+    JSON.stringify(r.gaps),
+  );
+}
+function renter(home: "US-MN" | "US-WI", age: number, wages: number[], monthlyQualifyingRent = 0) {
+  return household(home, {
+    adultAge: age,
+    wages,
+    status: wages.length === 1 ? "single" : "married-filing-jointly",
+    entries: { monthlyQualifyingRent },
+  });
+}
+
+for (const [wages, gross, taxable, total] of mn.benefits)
+  test(`MN Box 5 invariant at ${wages} wages`, () => {
+    const s = renter("US-MN", wages === 12000 ? 65 : 66, [wages]);
+    const a = s.filingUnit.adults[0];
+    a.socialSecurityBenefits = { gross, taxable, nontaxable: gross - taxable };
+    const input = filed(s);
+    delete a.socialSecurityBenefits.nontaxable;
+    const base = calculateStateBase(input);
+    assert.equal(base.status, "complete");
+    assert.equal(base.value[0].taxableIncome, input.base.taxableIncome);
+    checkTotal(s, total);
+  });
+for (const [taxable, total] of mn.marriage)
+  test(`MN M1MA cannot reach the lesser floor at ${taxable} each`, () => {
+    const s = renter("US-MN", 66, [100000, 0]);
+    if (taxable === 1700) delete s.filingUnit.adults[0].annualHealthPremium;
+    for (const a of s.filingUnit.adults)
+      a.socialSecurityBenefits = { gross: taxable === 1700 ? 2000 : 3000, taxable, nontaxable: 0 };
+    const input = filed(s);
+    for (const a of s.filingUnit.adults) delete a.socialSecurityBenefits?.nontaxable;
+    assert.equal(calculate(input).status, "complete");
+    checkTotal(s, total);
+  });
+
+test("MN M1MA enforces joint taxable floor even when both earners qualify", () => {
+  const s = household("US-MN", {
+    wages: [50000, 50000],
+    status: "married-filing-jointly",
+    adultAge: 65,
+    tenure: "owner",
+    entries: { annualMortgageInterest: 52000 },
+    overrides: { annualPropertyBill: 0 },
+  });
+  for (const scenario of [s, saved(s)]) {
+    const input = filed(scenario);
+    assert.equal(input.base.taxableIncome, 48000);
+    assert.equal(result(scenario).credit("mn-marriage"), mn.floor);
+    const r = calculate(input);
+    assert.equal(r.status, "complete");
+    assert.equal(r.value.returnLines["credit:mn-marriage:applied"], mn.floor);
+    // On filed lines the joint floor must short-circuit even when the lesser
+    // earner cannot be determined. Replace part of the wages with a pension.
+    const split = structuredClone(input);
+    split.filingUnit.adults[0].annualQualifyingPension = 20000;
+    split.filingUnit.adults[0].grossAnnualWages = 30000;
+    const partial = calculate({
+      ...split,
+      workers: split.workers.map((w, i) => (i ? w : { ...w, grossAnnualWages: 30000, federalIncomeWages: 30000 })),
+    });
+    assert.equal(partial.status, "complete");
+    assert.equal(partial.value.returnLines["credit:mn-marriage:applied"], mn.floor);
+  }
+  s.household.annualMortgageInterest = 51000;
+  assert.equal(filed(s).base.taxableIncome, 49000);
+  assert.equal(result(s).credit("mn-marriage"), 49);
+});
+
+for (const fact of [{ legallyBlind: true }, { mnDisabilityIncome: 5000 }])
+  test(`MN M1RENT already established by ${Object.keys(fact)[0]}`, () => {
+    const s = renter("US-MN", fact.legallyBlind ? 64 : 55, [23500], 1357);
+    Object.assign(s.filingUnit.adults[0], fact);
+    s.filingUnit.mnRenterDisabled = true;
+    const input = filed(s);
+    for (const flag of [undefined, false, true]) {
+      s.filingUnit.mnRenterDisabled = flag;
+      const r = calculate(input);
+      assert.equal(r.status, "complete");
+      assert.equal(r.value.returnLines["credit:mn-renter-credit:applied"], mn.renter);
+      for (const scenario of [s, saved(s)]) assert.equal(result(scenario).credit("mn-renter-credit"), mn.renter);
+    }
+  });
+
+test("MN classify pensions independently in either order", () => {
+  const s = renter("US-MN", 65, [60000, 30900]);
+  const [a, b] = s.filingUnit.adults;
+  delete a.annualHealthPremium;
+  a.annualQualifyingPension = b.annualQualifyingPension = 110;
+  a.mnPension = b.mnPension = "ordinary";
+  checkTotal(s, mn.mixed[0]);
+  b.mnPension = "railroad";
+  checkTotal(s, mn.mixed[1]);
+  a.mnPension = b.mnPension = "military";
+  checkTotal(s, mn.mixed[2]);
+  const input = filed(s);
+  delete a.mnPension;
+  delete b.mnPension;
+  assert.equal(calculateStateBase(input).status, "incomplete");
+  creditGap(input, "annualQualifyingPension");
+  gap(s, "annualQualifyingPension");
+  s.filingUnit.adults.reverse();
+  gap(s, "annualQualifyingPension");
+});
+
+test("MN missing M1PR and pension together cross the threshold", () => {
+  const s = household("US-MN", {
+    wages: [250000],
+    adultAge: 70,
+    tenure: "owner",
+    overrides: { annualPropertyBill: 15, propertyReliefAlreadyIncluded: false },
+  });
+  const a = s.filingUnit.adults[0];
+  a.annualQualifyingPension = 150;
+  a.mnPension = "ordinary";
+  checkTotal(s, mn.combined[0]);
+  assert.ok(s.homeOverrides);
+  s.homeOverrides.mnHomesteadRefundReceived = { priorYearHouseholdIncome: 0 };
+  a.mnPension = "military";
+  checkTotal(s, mn.combined[1]);
+  const input = filed(s);
+  assert.equal(result(s).credit("mn-homeowner-refund"), 1);
+  delete s.homeOverrides.mnHomesteadRefundReceived;
+  delete input.jurisdictionInputs.mnHomesteadRefundReceived;
+  delete a.mnPension;
+  assert.equal(calculateStateBase(input).status, "incomplete");
+  gap(s, "annualPropertyBill");
+  gap(s, "annualQualifyingPension");
+});
+
+for (const [age, januaryFirstBirthday] of [
+  [63, false],
+  [61, true],
+] as const)
+  test(`WI H pension and heat from attained age ${age + Number(januaryFirstBirthday)}`, () => {
+    const s = renter("US-WI", age, [0], 500);
+    Object.assign(s.filingUnit.adults[0], {
+      januaryFirstBirthday,
+      annualQualifyingPension: 10000,
+      wiPension: "ordinary",
+    });
+    const u = s.filingUnit;
+    u.wiAdditionalHomesteadIncome = 0;
+    u.wiRentIncludesHeat = true;
+    checkTotal(s, wi.pension[0]);
+    u.wiRentIncludesHeat = false;
+    checkTotal(s, wi.pension[1]);
+    u.wiAdditionalHomesteadIncome = 15000;
+    checkTotal(s, wi.pension[2]);
+    const input = filed(s);
+    delete u.wiAdditionalHomesteadIncome;
+    creditGap(input, "wiAdditionalHomesteadIncome");
+    gap(s, "wiAdditionalHomesteadIncome");
+    u.wiAdditionalHomesteadIncome = 0;
+    delete u.wiRentIncludesHeat;
+    creditGap(input, "wiRentIncludesHeat");
+    gap(s, "wiRentIncludesHeat");
+  });
+
+test("WI H receipts without taxable pension", () => {
+  const s = renter("US-WI", 70, [0], 800);
+  s.filingUnit.adults[0].socialSecurityBenefits = { gross: 10000, taxable: 0, nontaxable: 10000 };
+  s.filingUnit.wiRentIncludesHeat = true;
+  s.filingUnit.wiAdditionalHomesteadIncome = 0;
+  checkTotal(s, wi.receipts[0]);
+  s.filingUnit.wiAdditionalHomesteadIncome = 15000;
+  checkTotal(s, wi.receipts[1]);
+  const input = filed(s);
+  delete s.filingUnit.wiAdditionalHomesteadIncome;
+  creditGap(input, "wiAdditionalHomesteadIncome");
+  gap(s, "wiAdditionalHomesteadIncome");
+});
+
+test("WI H age 64 with zero earnings", () => {
+  const s = renter("US-WI", 64, [0], 500);
+  s.filingUnit.wiAdditionalHomesteadIncome = 0;
+  s.filingUnit.wiRentIncludesHeat = true;
+  checkTotal(s, wi.heat[0]);
+  s.filingUnit.wiRentIncludesHeat = false;
+  checkTotal(s, wi.heat[1]);
+  const input = filed(s);
+  delete s.filingUnit.wiRentIncludesHeat;
+  creditGap(input, "wiRentIncludesHeat");
+  gap(s, "wiRentIncludesHeat");
+});
+
+test("WI H disability after deferral eliminates Box 1 wages", () => {
+  const s = renter("US-WI", 40, [10000], 500);
+  delete s.filingUnit.adults[0].annualHealthPremium;
+  Object.assign(s.filingUnit.adults[0], { legallyBlind: true, wiBlindTransport: 0, traditional401kAnnual: 10000 });
+  Object.assign(s.filingUnit, { wiHomesteadDisabled: false, wiRentIncludesHeat: true, wiAdditionalHomesteadIncome: 0 });
+  checkTotal(s, wi.blind[0]);
+  s.filingUnit.wiHomesteadDisabled = true;
+  checkTotal(s, wi.blind[1]);
+  const input = filed(s);
+  delete s.filingUnit.wiHomesteadDisabled;
+  creditGap(input, "wiHomesteadDisabled");
+  gap(s, "wiHomesteadDisabled");
+});
+
+for (const path of ["wiBlindTransport", "wiRentIncludesHeat"] as const)
+  test(`WI Form 1 omitted ${path} and explicit outcomes`, () => {
+    const s = renter("US-WI", 64, [50000], path === "wiBlindTransport" ? 0 : 500);
+    const a = s.filingUnit.adults[0];
+    Object.assign(a, { legallyBlind: true, wiBlindTransport: 0 });
+    s.filingUnit.wiRentIncludesHeat = true;
+    for (const i of [0, 1]) {
+      if (path === "wiBlindTransport") a.wiBlindTransport = i * 3000;
+      else s.filingUnit.wiRentIncludesHeat = !i;
+      const input = filed(saved(s));
+      const credits = calculate(input);
+      assert.equal(credits.status, "complete");
+      const expected = path === "wiBlindTransport" ? wi.transport[i] : wi.transport[0] - wi.school[i];
+      assert.equal(credits.value.netIncomeTax, expected);
+      checkTotal(s, expected + 3577 + 3825);
+    }
+    const input = filed(s);
+    if (path === "wiBlindTransport") delete a.wiBlindTransport;
+    else delete s.filingUnit.wiRentIncludesHeat;
+    creditGap(input, path);
+    gap(s, path);
+  });
+
+test("WI H net assessment and school credit payment use different years", () => {
+  const s = household("US-WI", {
+    wages: [17000],
+    adultAge: 70,
+    tenure: "owner",
+    overrides: { annualPropertyBill: 1000 },
+  });
+  s.filingUnit.wiAdditionalHomesteadIncome = 0;
+  const field = fieldsFor("Home", s, viewSchema.parse({})).find(f => f.id === "wiPropertyTaxPaid");
+  assert.ok(field?.set);
+  field.set("1000");
+  checkTotal(s, wi.owner[0]);
+  field.set("0");
+  checkTotal(s, wi.owner[1]);
+  const input = filed(saved(s));
+  delete input.jurisdictionInputs.wiPropertyTaxPaid;
+  creditGap(input, "wiPropertyTaxPaid");
+  field.set("");
+  gap(s, "wiPropertyTaxPaid");
+});
+
+test("WI gross assessor bill cannot be claimed as net", () => {
+  const s = household("US-WI", {
+    wages: [60000],
+    adultAge: 70,
+    tenure: "owner",
+    overrides: { annualPropertyBill: 3000 },
+  });
+  assert.ok(s.homeOverrides);
+  delete s.filingUnit.adults[0].annualHealthPremium;
+  Object.assign(s.homeOverrides, { wiPropertyTaxPaid: 3000 });
+  const input = filed(s);
+  s.homeOverrides.propertyReliefAlreadyIncluded = input.jurisdictionInputs.propertyReliefAlreadyIncluded = false;
+  creditGap(input, "annualPropertyBill");
+  gap(s, "annualPropertyBill");
+});
+
+test("WI working renter needs heat even without disability or a pension", () => {
+  const s = renter("US-WI", 40, [50000], 500);
+  s.filingUnit.wiRentIncludesHeat = true;
+  const input = filed(s);
+  delete s.filingUnit.wiRentIncludesHeat;
+  gap(s, "wiRentIncludesHeat");
+  creditGap(input, "wiRentIncludesHeat");
+});
+
+test("WI H and Form 1 use independent assessor and payment facts in both directions", () => {
+  const s = household("US-WI", {
+    wages: [90000],
+    adultAge: 70,
+    tenure: "owner",
+    entries: { annualMortgageInterest: 40000 },
+    overrides: { annualPropertyBill: 1000, wiPropertyTaxPaid: 3000 },
+  });
+  const r = result(saved(s));
+  assert.equal(r.credit("wi-school-property-credit"), 300);
+  assert.equal(r.tax("property"), 1000);
+  assert.equal(r.income.federal.allowedSalt, 3000 + r.income.estimatedStateLocalIncomeTaxPaid.value);
+  const tenure = fieldsFor("Home", s, viewSchema.parse({})).find(f => f.id === "tenure");
+  assert.ok(tenure?.set);
+  tenure.set("renter");
+  assert.equal(saved(s).homeOverrides?.wiPropertyTaxPaid, undefined);
+});
+
+test("WI only requests facts affecting the award", () => {
+  const s = renter("US-WI", 70, [0], 1300);
+  const r = calculateHousehold(s, data(s)).results[0].incomeTax;
+  assert.equal(r.status, "incomplete");
+  assert.deepEqual(
+    r.gaps.map(g => g.path),
+    ["wiAdditionalHomesteadIncome"],
+  );
+});

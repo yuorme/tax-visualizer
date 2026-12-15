@@ -91,6 +91,18 @@ try {
           if (home === "US-WI") {
             assert.equal(draft().wiAdditionalHomesteadIncome, 0);
             assert.equal(draft().wiHomesteadDisabled, true);
+            await page.selectOption("#us-topic-tenure", "owner");
+            await enter("annualPropertyBill", 1000);
+            await enter("wiPropertyTaxPaid", 0);
+            await page.reload();
+            await page.locator("#us-topic-wiPropertyTaxPaid").waitFor();
+            const overrides = () =>
+              JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft")).homeOverrides;
+            assert.equal(overrides().annualPropertyBill, 1000);
+            assert.equal(overrides().wiPropertyTaxPaid, 0);
+            await fits();
+            await page.selectOption("#us-topic-tenure", "renter");
+            await page.waitForFunction(() => !location.hash.includes("wiPropertyTaxPaid"));
           }
           await fits();
           continue;

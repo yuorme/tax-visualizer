@@ -313,6 +313,7 @@ export function fieldsFor(
       | "cityEffectivePercentOfGross"
       | "paCityIncomeTaxPercentOfGross"
       | "dcIncomeTaxPaid"
+      | "wiPropertyTaxPaid"
       | "dcPropertyTaxPaid"
       | "annualPropertyBill"
       | "ksRefundAdvance"
@@ -327,6 +328,7 @@ export function fieldsFor(
       key === "annualPropertyBill" ||
         key === "ksRefundAdvance" ||
         key === "dcIncomeTaxPaid" ||
+        key === "wiPropertyTaxPaid" ||
         key === "dcPropertyTaxPaid" ||
         key === "nePtcQualifiedPaid"
         ? "money"
@@ -529,6 +531,7 @@ export function fieldsFor(
           delete s.household.annualMortgageInterest;
           delete s.homeOverrides?.annualPropertyBill;
           delete s.homeOverrides?.nePtcQualifiedPaid;
+          delete s.homeOverrides?.wiPropertyTaxPaid;
           delete s.homeOverrides?.ksPriorYearRefundReceived;
           delete s.homeOverrides?.ksPriorYearRefundAwarded;
           delete s.homeOverrides?.ksRefundAdvance;
@@ -738,9 +741,19 @@ export function fieldsFor(
         "Actual annual property tax bill (USD)",
         bill,
         (parcel && !inputs?.seniorLaunchParcel ? `2026 senior launch example (#794). ${parcel.owner}` : "") +
+          (s.home === "US-WI"
+            ? " Enter the Schedule H assessment net of assessor credits, including any separately received lottery and gaming credit."
+            : "") +
           workingAgeHint +
           mtReceiptHint,
       );
+      if (s.home === "US-WI")
+        scoped(
+          "wiPropertyTaxPaid",
+          "Wisconsin property tax paid during the year (USD)",
+          undefined,
+          "Enter qualifying tax actually paid on your home during the tax year after refunds, including zero. Form 1 and Schedule A use this payment. Schedule H uses the net assessment above.",
+        );
       if (s.home === "US-NE") {
         scoped(
           "nePtcQualifiedPaid",
@@ -858,7 +871,7 @@ export function fieldsFor(
         "No disability claim",
         yesNo,
         v => setOptional(unit, "mnRenterDisabled", v === "" ? undefined : v === "true"),
-        "Either spouse may qualify with proof of disability. The age subtraction applies automatically and cannot be claimed twice.",
+        "Either spouse may qualify with proof of disability. Age, legal blindness and qualifying Minnesota disability pay establish the same one-time subtraction automatically.",
       );
     if (includes("US-WI")) {
       if (s.tenure === "renter")

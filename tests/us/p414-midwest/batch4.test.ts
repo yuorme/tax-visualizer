@@ -53,7 +53,10 @@ function amount(params: Record<string, Parameter>, key: string, value: number) {
 }
 
 function result(home: Home, options: Parameters<typeof household>[1], data = year) {
-  return complete(household(home, options), { ...data, jurisdictions: [column(home, data)] });
+  const s = household(home, options);
+  // The original WI worksheet examples assume heat included and no other H receipts.
+  if (home === "US-WI") Object.assign(s.filingUnit, { wiRentIncludesHeat: true, wiAdditionalHomesteadIncome: 0 });
+  return complete(s, { ...data, jurisdictions: [column(home, data)] });
 }
 
 function schedule(home: Home, taxableIncome: number, filingStatus: StateFilingStatus = single, data = year) {
@@ -102,7 +105,9 @@ for (const state of states) {
   const home: Home = `US-${state}`;
   for (const [id, expected] of Object.entries(golden[state])) {
     test(`Midwest batch 4 ${state} production household ${id}`, () => {
-      const { bar, income } = complete(moved(id, home), { ...year, jurisdictions: [column(home)] });
+      const s = moved(id, home);
+      if (home === "US-WI") Object.assign(s.filingUnit, { wiRentIncludesHeat: true, wiAdditionalHomesteadIncome: 0 });
+      const { bar, income } = complete(s, { ...year, jurisdictions: [column(home)] });
       assert.deepEqual(bar.selectedElections, { status: "complete", value: expected.elections });
       near(income.estimatedStateLocalIncomeTaxPaid.value, expected.payment, "preliminary payment");
       near(income.federal.taxableIncome, expected.federalTaxable, "federal taxable income");

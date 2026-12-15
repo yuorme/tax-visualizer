@@ -104,8 +104,13 @@ export interface JurisdictionInputs {
   wiSeparateHeat?: boolean;
   wiNoHomestead?: boolean;
   wiDisabledClaim?: boolean;
-  mnDisabledRenter?: boolean;
-  mnRailroadPension?: boolean;
+  wiPropertyTaxPaid?: number;
+  /** Household and filed-line comparisons set these only while pricing missing facts. */
+  wiLaunchClaims?: true;
+  wiClaimBound?: true;
+  mnMaximumBox5?: boolean;
+  mnMarriageBound?: "minimum" | "maximum";
+  midwestPensions?: Record<string, "ordinary" | "railroad" | "military" | "public">;
   westLaunchClaims?: true;
   coDisabilityBenefitsRuledOut?: boolean;
   mtRefundsReceived?: number;

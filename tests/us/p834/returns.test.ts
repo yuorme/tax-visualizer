@@ -72,7 +72,7 @@ for (const code of ["US-MN", "US-WI"] as const) {
       status: "married-filing-jointly",
       tenure: "owner",
       entries: { annualMortgageInterest: 40000 },
-      overrides: { annualPropertyBill: 2000 },
+      overrides: { annualPropertyBill: 2000, ...(code === "US-WI" && { wiPropertyTaxPaid: 2000 }) },
     });
     Object.assign(s.filingUnit.adults[1], { age: 64, januaryFirstBirthday: true, legallyBlind: true });
     for (let n = 0; n < 2; n++) {
@@ -101,9 +101,12 @@ for (const code of ["US-MN", "US-WI"] as const) {
     assert.ok(o);
     o.annualPropertyBill = 3000;
     o.propertyReliefAlreadyIncluded = false;
-    if (code === "US-MN") gap(s, "annualPropertyBill");
-    else assert.equal(result(s).credit("wi-school-property-credit"), wi.school[2]);
+    gap(s, "annualPropertyBill");
     o.propertyReliefAlreadyIncluded = true;
+    if (code === "US-WI") {
+      o.wiPropertyTaxPaid = 3000;
+      assert.equal(result(s).credit("wi-school-property-credit"), wi.school[2]);
+    }
     assert.equal(result(s).tax("property"), 3000);
     o.annualPropertyBill = 0;
     o.propertyReliefAlreadyIncluded = false;
@@ -235,7 +238,7 @@ test("MN renter and worker eligibility", () => {
   const rent = () => result(s).credit("mn-renter-credit");
   assert.equal(rent(), 1951);
   a.legallyBlind = true;
-  gap(s, "mnRenterDisabled");
+  assert.equal(rent(), 2151);
   s.filingUnit.mnRenterDisabled = true;
   assert.equal(rent(), 2151);
   a.januaryFirstBirthday = true;
@@ -358,12 +361,15 @@ test("WI homestead income and payments", () => {
   a.legallyBlind = true;
   gap(s, "wiHomesteadDisabled");
   a.legallyBlind = false;
+  s.filingUnit.wiRentIncludesHeat = true;
+  s.filingUnit.wiAdditionalHomesteadIncome = 0;
   s.filingUnit.wiHomesteadDisabled = true;
   assert.equal(h(), wi.homestead[1]);
   s.filingUnit.wiHomesteadDisabled = false;
   a.januaryFirstBirthday = true;
   assert.equal(h(), wi.homestead[1]);
   a.age = 65;
+  delete s.filingUnit.wiRentIncludesHeat;
   gap(s, "wiRentIncludesHeat");
   s.filingUnit.wiRentIncludesHeat = false;
   assert.equal(h(), wi.homestead[0]);
@@ -390,6 +396,7 @@ test("WI homestead income and payments", () => {
   s.tenure = "owner";
   assert.ok(s.homeOverrides);
   s.homeOverrides.annualPropertyBill = 1460;
+  s.homeOverrides.wiPropertyTaxPaid = 1460;
   delete a.socialSecurityBenefits;
   a.grossAnnualWages = 0;
   a.traditional401kAnnual = 0;

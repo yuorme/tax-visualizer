@@ -9,7 +9,9 @@ import type { CreditInput, CreditRegistry } from "../../types.ts";
 import { afterTaxPremiums, childResidence, dependents, lesserEarnings } from "./helpers.ts";
 
 /** Schedule H uses the qualifying bill for the year; Form 1 uses tax paid during the year. */
-function housingPayment(input: CreditInput): number {
+function housingPayment(input: CreditInput, assessment = false): number {
+  if (!assessment && input.quantities.tenure === "owner" && input.jurisdictionInputs.wiPropertyTaxPaid !== undefined)
+    return Math.round(input.jurisdictionInputs.wiPropertyTaxPaid);
   if (input.quantities.tenure === "owner")
     return Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
   if (input.quantities.housingSubsidyStatus === "subsidized" && input.quantities.rentBasis !== "actual-qualifying-rent")
@@ -236,7 +238,7 @@ export const wisconsinCredits: CreditRegistry = {
           residents * number(params, "dependent-income-deduction", "USD/year"),
       );
       if (income >= number(params, "household-income-exclusive-maximum", "USD/year")) return { amount: 0 };
-      const payment = housingPayment(input);
+      const payment = housingPayment(input, true);
       const tax =
         input.quantities.tenure === "owner"
           ? payment

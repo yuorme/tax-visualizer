@@ -2,7 +2,7 @@ import materiality from "../../../../data/us/materiality.json" with { type: "jso
 import type { FilingUnit, UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs } from "../../contracts/stages.ts";
 import type { CoverageGap, Covered } from "../../contracts/values.ts";
-import type { JurisdictionData } from "../../data/schema.ts";
+import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior-residences.ts";
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
@@ -128,8 +128,6 @@ export function resolveSeniorProperty(
       },
     };
   }
-  // Wisconsin school and homestead credits are separate return lines, not bill adjustments.
-  if (data.jurisdiction === "US-WI" && bill.origin === "User-entered") return inputs;
   // Nevada repealed the age-based rebate. NRS 361.085 still exempts a blind owner's property.
   if (data.jurisdiction === "US-NV" && !scenario.filingUnit.adults.some(a => a.legallyBlind)) return inputs;
   // Juneau uses actual age on December 31 of the preceding year for the assessment exemption.
@@ -143,7 +141,11 @@ export function resolveSeniorProperty(
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
     if (data.jurisdiction === "US-TX") return inputs;
-    if (["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM", "US-MN"].includes(data.jurisdiction))
+    if (
+      ["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM", "US-MN", "US-WI"].includes(
+        data.jurisdiction,
+      )
+    )
       return { ...inputs, propertyReliefAlreadyIncluded: true };
   }
   return {
@@ -164,10 +166,11 @@ export function priceSeniorElection(
   scenario: UsScenario,
   data: JurisdictionData,
   inputs: JurisdictionInputs,
+  federal: FederalData,
   price: (inputs: JurisdictionInputs) => Covered<ScoredElection>,
 ): Covered<ScoredElection> {
   if (data.jurisdiction === "US-WI" || data.jurisdiction === "US-MN")
-    return priceMidwest(scenario, data, inputs, price);
+    return priceMidwest(scenario, data, inputs, federal, price);
   if (data.jurisdiction === "US-DC" && data.incomeTax.base.status === "available") {
     const district = data.incomeTax.base.programs.find(p => p.program === "dc-resident-base-2026-v3");
     if (!district) return price(inputs);

@@ -1,3 +1,4 @@
+import materiality from "../../../../../data/us/materiality.json" with { type: "json" };
 import type {
   AppliedCredit,
   JurisdictionInputs,
@@ -9,6 +10,7 @@ import type { FederalData } from "../../../data/schema.ts";
 import { covered, type Program, validateWorkerIds } from "../../federal/parameters.ts";
 import { hasBenefitStatements } from "../../federal/seniors.ts";
 import { decimalSum, totalIncomeWages } from "../../wage-arithmetic.ts";
+import { compareClaims, wisconsinClaims } from "../midwest-claims.ts";
 import { combineEvidence, trackCreditMap, trackEvidence } from "./evidence.ts";
 import { hasForm2441Lines } from "./form-2441-match.ts";
 import { stateCreditJurisdictions, stateCreditRegistry } from "./registry.ts";
@@ -111,8 +113,13 @@ export function propertyTaxForDeductions(
         );
     }
     const gross = input.jurisdictionInputs.annualOwnerTax;
-    const paid = input.jurisdictionInputs.dcPropertyTaxPaid;
-    if (input.data.jurisdiction === "US-DC" && paid !== undefined)
+    const paid =
+      input.data.jurisdiction === "US-WI" && input.quantities.tenure === "owner"
+        ? input.jurisdictionInputs.wiPropertyTaxPaid
+        : input.data.jurisdiction === "US-DC"
+          ? input.jurisdictionInputs.dcPropertyTaxPaid
+          : undefined;
+    if (paid !== undefined)
       return { status: "available", unit: "USD/year", origin: "User-entered", estimated: false, value: paid } as const;
     const set = input.data.housingCredits;
     if (set.status !== "available" || gross.status !== "available") return gross;
@@ -161,7 +168,7 @@ export function createStateCreditCalculator(
 ): StateCreditCalculator {
   const registry = options.registry ?? stateCreditRegistry;
   const groupFor = options.selectedUnits && bindSelectedUnits(options.selectedUnits);
-  return input =>
+  const calculate: StateCreditCalculator = input =>
     covered(() => {
       validateWorkerIds(input.filingUnit, input.workers);
       const group = groupFor?.(input);
@@ -388,6 +395,34 @@ export function createStateCreditCalculator(
         returnLines,
       };
     });
+  return input => {
+    const { jurisdictionInputs: facts, filingUnit, data, quantities } = input;
+    if (data.jurisdiction !== "US-WI" || facts.wiClaimBound || input.base.returnLines.wiRestrictedRetirement)
+      return calculate(input);
+    const owner = quantities.tenure === "owner";
+    const changes = wisconsinClaims(filingUnit, owner, data, facts);
+    if (changes.status === "incomplete") return changes;
+    const bill = facts.annualOwnerTax;
+    if (
+      owner &&
+      !facts.propertyReliefAlreadyIncluded &&
+      bill.status === "available" &&
+      bill.origin === "User-entered" &&
+      bill.value > materiality.annualTaxUsd
+    )
+      return {
+        status: "incomplete",
+        gaps: [
+          { path: "annualPropertyBill", reason: "Enter the net Wisconsin assessment after assessor credits (#794)" },
+        ],
+      };
+    return compareClaims(
+      facts,
+      changes.value,
+      jurisdictionInputs => calculate({ ...input, jurisdictionInputs }),
+      tax => tax.netIncomeTax,
+    );
+  };
 }
 
 /** Ordinary pilot entry point; bind federalData with the factory for DC childless EITC. */

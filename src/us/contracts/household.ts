@@ -575,6 +575,8 @@ export const homeOverridesSchema = z
     dcIncomeTaxPaid: nonnegativeSchema.optional(),
     dcDisabledOwner: z.boolean().optional(),
     dcPropertyTaxPaid: nonnegativeSchema.optional(),
+    // Form 1 line 17b and Schedule A. The net assessment belongs to Schedule H.
+    wiPropertyTaxPaid: nonnegativeSchema.optional(),
     // Line 7a recipients who meet the household income and disability tests. An empty list confirms none.
     dcDisabilityClaimants: z.union([z.array(z.string().min(1)), z.literal("unconfirmed")]).optional(),
     dcScheduleH: z
@@ -753,6 +755,12 @@ export const homeOverridesSchema = z
       o.home !== "US-DC"
     )
       ctx.addIssue({ code: "custom", message: "DC tax payments and owner relief require a DC home" });
+    if (o.wiPropertyTaxPaid !== undefined && o.home !== "US-WI")
+      ctx.addIssue({
+        code: "custom",
+        path: ["wiPropertyTaxPaid"],
+        message: "Wisconsin tax paid requires a Wisconsin home",
+      });
     if (o.dcScheduleH && o.home !== "US-DC")
       ctx.addIssue({ code: "custom", path: ["dcScheduleH"], message: "Requires a District of Columbia home" });
     if (
