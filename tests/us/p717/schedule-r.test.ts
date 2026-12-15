@@ -282,7 +282,7 @@ test("taxable benefits gap for income-tax bases and pass through no-income-tax a
     ["US-IL", undefined],
     ["US-ND", undefined],
     ["US-CA", undefined],
-    ["US-DC", "#724"],
+    ["US-DC", undefined],
     ["US-TX", undefined],
     ["US-AK", undefined],
     ["US-FL", undefined],
@@ -316,7 +316,7 @@ test("credits gap on positive household-income awards with the applicable issue 
     ["US-OK", 19000, "ok-sales-relief", 40, "#724"],
     ["US-OK", 25000, "ok-sales-relief", 0, undefined],
     ["US-NY", 7000, "ny-real-property-credit", 70, undefined],
-    ["US-DC", 19000, "dc-schedule-h", 390, "#702"],
+    ["US-DC", 19000, "dc-schedule-h", 390, undefined],
   ] as const) {
     const s = householdScenario(home, 64, wages);
     s.household.monthlyQualifyingRent = 400;
