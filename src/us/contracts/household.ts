@@ -36,7 +36,15 @@ const workerSchema = z.strictObject({
   annualQualifyingPension: nonnegativeSchema.optional(),
   // D-40 line 12, before the age test. Zero confirms the entire pension is ordinary taxable income.
   dcGovernmentSurvivorBenefits: nonnegativeSchema.optional(),
+  gaRetirementDisability: z.boolean().optional(),
   // Each choice classifies the recipient's entire taxable pension for that particular return.
+  gaPension: z.enum(["unclassified", "ordinary", "military", "railroad", "veteran-survivor"]).optional(),
+  ncPension: z.enum(["unclassified", "ordinary", "military", "railroad", "bailey"]).optional(),
+  // SC Schedule ADJ line g for a combined ordinary and military pension.
+  scMilitaryPortion: nonnegativeSchema.optional(),
+  scPension: z
+    .enum(["unclassified", "ordinary", "military", "railroad", "exempt", "survivor", "survivor-senior"])
+    .optional(),
   caPension: z.enum(["ordinary", "military", "survivor", "railroad"]).optional(),
   caSeniorHead: z.boolean().optional(),
   orPension: z.enum(["ordinary", "federal", "railroad"]).optional(),
@@ -113,6 +121,19 @@ const workerSchema = z.strictObject({
   neApprovedStaffLevel: z.int().min(1).max(5).optional(),
   // Form 1040N line 49 takes the dollar amount certified by Nebraska after any proration.
   neCertifiedStaffCredit: nonnegativeSchema.int().optional(),
+});
+
+export function clearSouthAtlanticPension(adult: z.infer<typeof workerSchema>) {
+  delete adult.gaPension;
+  delete adult.ncPension;
+  delete adult.scPension;
+  delete adult.scMilitaryPortion;
+}
+
+// Older drafts and links could retain a hidden election after a numeric zero.
+const savedWorker = workerSchema.transform(adult => {
+  if (!Math.round(adult.annualQualifyingPension ?? 0)) clearSouthAtlanticPension(adult);
+  return adult;
 });
 
 export const attainedAge = (adult: { age: number; januaryFirstBirthday?: boolean }) =>
@@ -361,7 +382,7 @@ export const filingUnitSchema = z
     // Filed Form 8863 line 19, carried to Schedule 3 line 3.
     nonrefundableEducationCredit: nonnegativeSchema.int().optional(),
     defaultPremiumPayerId: z.string().min(1).optional(),
-    adults: z.array(workerSchema).min(1).max(2),
+    adults: z.array(savedWorker).min(1).max(2),
     // Schedule N lists children living apart. They do not become federal dependents.
     dcScheduleN: z
       .strictObject({
@@ -474,6 +495,15 @@ export const filingUnitSchema = z
           code: "custom",
           path: ["adults", i, "idRailroadDisabilityWages"],
           message: "Railroad disability wages must be part of this earner's taxable railroad pension",
+        });
+      if (
+        adult.scMilitaryPortion !== undefined &&
+        (adult.scPension !== "ordinary" || adult.scMilitaryPortion > (adult.annualQualifyingPension ?? 0))
+      )
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "scMilitaryPortion"],
+          message: "The military portion must be included in this earner’s combined South Carolina pension",
         });
       if ((adult.ohRetirementIncome ?? 0) > (adult.annualQualifyingPension ?? 0))
         ctx.addIssue({

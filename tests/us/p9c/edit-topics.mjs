@@ -72,6 +72,66 @@ async function exercise(page) {
   async function fits() {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Viewport overflow");
   }
+  for (const home of ["US-GA", "US-NC", "US-SC"]) {
+    const pension = `${home.slice(3).toLowerCase()}Pension`;
+    const senior = structuredClone(owner);
+    senior.home = home;
+    senior.seniorResidence = "launch-2026";
+    senior.tenure = "renter";
+    senior.housingSubsidyStatus = "unsubsidized";
+    senior.household = {
+      annualTaxableSpending: 0,
+      annualMiles: 0,
+      monthlyQualifyingRent: 800,
+      qualifyingRentMonths: 12,
+    };
+    senior.filingUnit.adults = [
+      {
+        id: "adult-1",
+        age: 70,
+        eligibleSsn: true,
+        grossAnnualWages: 60000,
+        annualHealthPremium: 0,
+        annualQualifyingPension: 10000,
+        [pension]: "ordinary",
+      },
+    ];
+    await open(link(senior));
+    const heading = page.locator("#us-estimate h3").first();
+    assert.equal((await heading.textContent())?.trim(), "Estimated yearly tax");
+    await topic("Retirement");
+    await level("Advanced");
+    if (home === "US-SC") {
+      await fill("scMilitaryPortion-1", 4000);
+      await field("scMilitaryPortion-1").blur();
+      assert.equal(draft().filingUnit.adults[0].scMilitaryPortion, 4000);
+      await fits();
+    }
+    await select(`${pension}-1`, "military");
+    await fits();
+    const saved = (await share()).filingUnit.adults[0];
+    assert.equal(saved[pension], "military");
+    assert.equal(saved.scMilitaryPortion, undefined);
+    await select(`${pension}-1`, "");
+    assert.equal((await share()).filingUnit.adults[0][pension], "unclassified");
+    await select(`${pension}-1`, "ordinary");
+    if (home === "US-NC") {
+      await select("ncPension-1", "bailey");
+      await fill("annualQualifyingPension-1", 0);
+      await field("annualQualifyingPension-1").blur();
+      assert.equal((await share()).filingUnit.adults[0].ncPension, undefined);
+      await fill("annualQualifyingPension-1", 80000);
+      await field("annualQualifyingPension-1").blur();
+      assert.equal((await share()).filingUnit.adults[0].ncPension, "unclassified");
+      await select("ncPension-1", "ordinary");
+    }
+    if (home === "US-GA") {
+      await select("gaRetirementDisability-1", "false");
+      assert.equal((await share()).filingUnit.adults[0].gaRetirementDisability, false);
+    }
+    assert.equal((await heading.textContent())?.trim(), "Estimated yearly tax");
+    await fits();
+  }
   const kansas = structuredClone(owner);
   kansas.home = "US-KS";
   kansas.household = {};

@@ -60,14 +60,23 @@ export function deductions(
   status: FilingStatus,
   workers: readonly WorkerWageBases[],
 ) {
-  const senior = seniorReturn(scenario.filingUnit, data, agi);
+  const senior = seniorReturn(scenario.filingUnit, data, agi, workers);
   const p = program(data, "incomeTax", "us-federal-itemized-deductions-v1", status).params;
   const medical = group(p.medical, "medical");
   const excludedPremiums = excludedMedicalPremiums(scenario.filingUnit, medical);
   const ordinary = program(data, "incomeTax", "us-federal-ordinary-income-v1", status).params;
-  const standardDeduction = () =>
-    number(group(group(ordinary.schedules, "schedules")[status], status), "standard-deduction", "USD/year") +
-    (senior?.additionalStandard ?? 0);
+  const standardDeduction = () => {
+    const basic = number(
+      group(group(ordinary.schedules, "schedules")[status], status),
+      "standard-deduction",
+      "USD/year",
+    );
+    return Math.min(basic, senior?.dependentLimit ?? basic) + (senior?.additionalStandard ?? 0);
+  };
+  // The standard election already eliminates regular tax. Do not extrapolate
+  // dependent credit eligibility to positive taxable returns.
+  if (senior?.dependentLimit !== undefined && agi > standardDeduction() + senior.enhanced)
+    throw new CoverageError("claimableAsDependent", "Dependent senior or blind filer needs credit verification (#696)");
   const charity = group(p.charity, "charity");
   const gifts = amount(resolve(scenario.household.annualCharitableGifts, data.defaults.annualCharitableGifts), "gifts");
   if (candidate.elections.federal === "standard") {
