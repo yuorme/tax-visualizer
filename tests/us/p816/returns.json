@@ -66,6 +66,12 @@
     { "ordinary": 106670.99, "interior": 106646.99, "military": 106655.99, "spread": 24 },
     { "ordinary": 106606.33, "interior": 106613.33, "military": 106595.65, "spread": 17.68 }
   ],
+  "benefitShare": { "state": 2100, "maxState": 2115, "total": 14867 },
+  "line12Band": { "ordinary": 426, "public": 412, "military": 414, "mixed": 410 },
+  "firstRow": { "actual": 101, "first": 104, "second": 94 },
+  "upperTier": [3999.46, 4000.4, 6999.46],
+  "renterCutoff": { "credit": 287, "beforeCredit": 558, "repaid": 4256.07, "gross": 4543.07, "minNet": 4002.95 },
+  "attainableShare": { "ordinary": 1706, "public": 1691, "military": 1692, "total": 11209.06 },
   "jointZeroChart": 0,
   "jointInterior": { "ordinary": 1706, "public": 1691, "military": 1692, "interior": 1707 },
   "jointShare": [

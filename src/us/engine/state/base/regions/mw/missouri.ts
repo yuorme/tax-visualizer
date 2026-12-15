@@ -117,7 +117,7 @@ const classifiedBase: StateBaseRuleWithCandidates["calculate"] = context => {
     input.elections.federal === "itemized-income-tax" &&
     !moAudit.preliminary.has(input.elections.state);
   const beforeRelief = line6 - deduction - (joint ? 0 : exemptions) - Math.round(input.federalTaxSubtraction);
-  const subtotal = (relief: number) => Math.max(0, beforeRelief - relief);
+  const subtotal = (relief: number) => Math.max(0, decimalSum(beforeRelief, -relief));
   const chartTax = (base: ReturnType<typeof makeBase>, taxableIncome: number) => {
     const schedule = calculateStateSchedule({ ...input, base: { ...base, taxableIncome } });
     if (schedule.status === "incomplete") throw new CoverageError(schedule.gaps[0].path, schedule.gaps[0].reason);
@@ -136,25 +136,29 @@ const classifiedBase: StateBaseRuleWithCandidates["calculate"] = context => {
     if (moChart) result.taxableIncome = subtotal(moChart.relief);
     return [result];
   }
-  const combined = line6 - (retirement?.modifications ?? 0);
+  const combined = decimalSum(line6, -(retirement?.modifications ?? 0));
   const adultAdjustments: number[] = [];
   const incomes = input.filingUnit.adults.map((a, i) => {
     const workerIndex = input.workers.findIndex(w => w.workerId === a.id);
     const worker = input.workers[workerIndex];
     if (!worker) throw new CoverageError("workers", "Missing spouse wage base");
     const recipient = retirement?.recipients[i];
-    const adjustment = premiumAdjustments[workerIndex] + (recipient?.modification ?? 0);
+    const adjustment = decimalSum(premiumAdjustments[workerIndex], recipient?.modification ?? 0);
     adultAdjustments.push(adjustment);
-    return (
-      Math.round(worker.federalIncomeWages + (recipient?.income ?? 0) + (a.railroadEquivalentBenefits?.taxable ?? 0)) -
-      adjustment
+    const gross = decimalSum(
+      worker.federalIncomeWages,
+      recipient?.income ?? 0,
+      a.railroadEquivalentBenefits?.taxable ?? 0,
     );
+    return decimalSum(Math.round(gross), -adjustment);
   });
-  incomes[0] += combined - incomes.reduce((sum, value) => sum + value, 0);
+  // The first spouse takes the rounding residual. Preserve exact ties at a half percent.
+  incomes[0] = decimalSum(combined, -incomes[1]);
   // MO-1040 assigns 0%/100% when only one spouse has negative income.
   const firstPercent =
     moChart?.percent ?? (combined > 0 ? Math.min(100, roundPercent(Math.max(0, incomes[0]), combined)) : 100);
   if (moAudit) {
+    moAudit.joint ??= { combined, firstIncome: incomes[0] };
     moAudit.percent.min = Math.min(moAudit.percent.min, firstPercent);
     moAudit.percent.max = Math.max(moAudit.percent.max, firstPercent);
   }
@@ -173,7 +177,7 @@ const classifiedBase: StateBaseRuleWithCandidates["calculate"] = context => {
   federalShares[1] = subtraction - federalShares[0];
   const taxableSubtotal = moChart
     ? subtotal(moChart.relief)
-    : Math.max(0, combined - deduction - retirementExemption - subtraction);
+    : Math.max(0, decimalSum(combined, -deduction, -retirementExemption, -subtraction));
   const column = (amount: number, percent: number, i: number) =>
     roundProduct(amount, (i === 0 ? percent : 100 - percent) / 100);
   const bases = incomes.map((agi, i) => ({

@@ -58,11 +58,18 @@ function minimumNetBenefits(
   // If modeled income cannot explain the filed amount, only the unconditional §86 cap applies.
   if (worksheet && other !== undefined && worksheet.taxableAtNet(maximum, other) >= target) {
     const { weight, lowerRate, base, adjustedBase } = worksheet;
-    const tier1 = lowerRate * (adjustedBase - base);
-    minimum =
-      target <= tier1
-        ? Math.max(minimum, target / lowerRate, (target / lowerRate + base - other) / weight)
-        : Math.max(minimum, ((target - tier1) / upperRate + adjustedBase - other) / weight);
+    // Line 17 can reach the target either on line 15 alone or with line 16.
+    // In the upper tier line 15 is the lesser of the net-benefit and band limits.
+    // Solve both limits with line 16 included, even for a small filed line 6b.
+    const band = lowerRate * (adjustedBase - base);
+    const lowerOnly =
+      target <= band ? Math.max(target / lowerRate, (target / lowerRate + base - other) / weight) : Infinity;
+    const withUpper = Math.max(
+      (adjustedBase - other) / weight,
+      (target + upperRate * (adjustedBase - other)) / (lowerRate + upperRate * weight),
+      ((target - band) / upperRate + adjustedBase - other) / weight,
+    );
+    minimum = Math.max(minimum, Math.min(lowerOnly, withUpper));
     taxableAt = net => worksheet.taxableAtNet(net, other);
   }
   if (!filedCents) return minimum;

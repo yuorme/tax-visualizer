@@ -6,8 +6,8 @@ import type { FederalData } from "../../../data/schema.ts";
 import { CoverageError, covered, type Fields, number } from "../../federal/parameters.ts";
 import { minCombinedBox5 } from "../../federal/seniors.ts";
 import type { ScoredElection } from "../../household/elections.ts";
-import { decimalSum } from "../../wage-arithmetic.ts";
-import { roundShare } from "../federal-deduction/rounding.ts";
+import { decimalProduct, decimalSum } from "../../wage-arithmetic.ts";
+import { roundPercent, roundShare } from "../federal-deduction/rounding.ts";
 
 interface MoFirstBounds {
   totalTaxable: number;
@@ -23,6 +23,8 @@ interface MoAudit {
   first?: MoFirstBounds;
   relief: Range;
   percent: Range;
+  joint?: { combined: number; firstIncome: number };
+  reliefAt?: (first: number, pensions: PensionMap) => number;
   routes?: ScoredElection[];
   preliminary: Map<string, (relief: number, percent: number) => number>;
 }
@@ -81,9 +83,9 @@ function rawBenefitMax(b: FilingUnit["adults"][number]["socialSecurityBenefits"]
 
 function moSocialSecurityFirstBounds(unit: FilingUnit, federalData?: FederalData, agi?: number): MoFirstBounds {
   const { adults, filingStatus } = unit;
-  const totalTaxable = Math.round(adults.reduce((sum, a) => sum + (a.socialSecurityBenefits?.taxable ?? 0), 0));
+  const totalTaxable = Math.round(decimalSum(...adults.map(a => a.socialSecurityBenefits?.taxable ?? 0)));
   const defaultNet = adults.map(a => Math.max(0, rawBenefitMax(a.socialSecurityBenefits)));
-  const totalDefaultNet = defaultNet.reduce((sum, n) => sum + n, 0);
+  const totalDefaultNet = decimalSum(...defaultNet);
   const defaultFirst = totalDefaultNet ? roundShare(totalTaxable, defaultNet[0], totalDefaultNet) : 0;
   const joint = filingStatus === "married-filing-jointly" && adults.length === 2;
   const hasMissingNet =
@@ -126,15 +128,15 @@ export function moClassifiedRetirement(
   pensions: JurisdictionInputs["moPensions"],
 ) {
   const type = pensions?.[adult.id];
-  const exemptPension = (type?.military ?? 0) + (type?.railroad ?? 0);
+  const exemptPension = decimalSum(type?.military ?? 0, type?.railroad ?? 0);
   const publicPension = type?.public ?? 0;
-  const privatePension = (adult.annualQualifyingPension ?? 0) - (publicPension + exemptPension);
+  const privatePension = decimalSum(adult.annualQualifyingPension ?? 0, -publicPension, -exemptPension);
   if (privatePension < 0)
     throw new CoverageError("moPensions", "Classified pensions exceed this recipient's taxable pension");
   return {
     publicPension,
     privatePension,
-    modification: exemptPension + (adult.railroadEquivalentBenefits?.taxable ?? 0),
+    modification: decimalSum(exemptPension, adult.railroadEquivalentBenefits?.taxable ?? 0),
   };
 }
 
@@ -185,41 +187,47 @@ export function moRetirement(
   if (!audit && facts.moSocialSecurityFirst === undefined && taxableBeforeRetirement && firstBounds.uncertain) {
     throw new CoverageError(MO_NET_BENEFIT_GAP.path, MO_NET_BENEFIT_GAP.reason);
   }
-  let privatePension = 0;
-  let publicAndBenefits = 0;
-  const recipients = adults.map((a, i) => {
-    const pension = a.annualQualifyingPension ?? 0;
-    const type = facts.moPensions?.[a.id];
-    if (taxableBeforeRetirement && pension && !type && !facts.ordinaryPrivatePension)
-      throw new CoverageError(MO_PENSION_GAP.path, MO_PENSION_GAP.reason);
-    const classified = moClassifiedRetirement(a, facts.moPensions);
-    const taxable = i === 0 ? first : totalTaxable - first;
-    if (taxableBeforeRetirement && taxable && a.age < benefitAge && facts.moFullYearSsdi?.[a.id] === undefined)
-      throw new CoverageError(
-        "moFullYearSsdi",
-        "MO-A requires full-year SSDI status for this benefit recipient (#794)",
-      );
-    const ss = a.age >= benefitAge || facts.moFullYearSsdi?.[a.id] ? taxable : 0;
-    publicAndBenefits += ss + Math.max(0, Math.min(classified.publicPension, publicCap) - ss);
-    privatePension += Math.min(classified.privatePension, privateCap);
-    return { income: pension + taxable, modification: classified.modification };
-  });
-  const modifications = recipients.reduce((sum, a) => sum + a.modification, 0);
   const privateLimit = number(p, joint ? "private-joint-threshold" : "private-single-threshold", "USD/year");
-  const exemption =
-    publicAndBenefits + Math.max(0, privatePension - Math.max(0, line6 - modifications - totalTaxable - privateLimit));
-  // Single returns round Part 3 before subtracting it. Joint returns round the allocated subtotal.
-  if (audit) include(audit.relief, modifications + (joint ? exemption : Math.round(exemption)));
-  return { recipients, modifications, exemption };
+  function classify(allocation: number, pensions: JurisdictionInputs["moPensions"]) {
+    let privatePension = 0;
+    let publicAndBenefits = 0;
+    const recipients = adults.map((a, i) => {
+      const pension = a.annualQualifyingPension ?? 0;
+      const type = pensions?.[a.id];
+      if (taxableBeforeRetirement && pension && !type && !facts.ordinaryPrivatePension)
+        throw new CoverageError(MO_PENSION_GAP.path, MO_PENSION_GAP.reason);
+      const classified = moClassifiedRetirement(a, pensions);
+      const taxable = i === 0 ? allocation : totalTaxable - allocation;
+      if (taxableBeforeRetirement && taxable && a.age < benefitAge && facts.moFullYearSsdi?.[a.id] === undefined)
+        throw new CoverageError(
+          "moFullYearSsdi",
+          "MO-A requires full-year SSDI status for this benefit recipient (#794)",
+        );
+      const ss = a.age >= benefitAge || facts.moFullYearSsdi?.[a.id] ? taxable : 0;
+      publicAndBenefits = decimalSum(publicAndBenefits, Math.max(ss, Math.min(classified.publicPension, publicCap)));
+      privatePension = decimalSum(privatePension, Math.min(classified.privatePension, privateCap));
+      return { income: pension + taxable, modification: classified.modification };
+    });
+    const modifications = decimalSum(...recipients.map(a => a.modification));
+    const phaseout = Math.max(0, decimalSum(line6, -modifications, -totalTaxable, -privateLimit));
+    const exemption = decimalSum(publicAndBenefits, Math.max(0, decimalSum(privatePension, -phaseout)));
+    return { recipients, modifications, exemption };
+  }
+  const result = classify(first, facts.moPensions);
+  const { modifications, exemption } = result;
+  if (audit) {
+    if (joint)
+      audit.reliefAt ??= (allocation, pensions) => {
+        const variant = classify(allocation, pensions);
+        return decimalSum(variant.modifications, variant.exemption);
+      };
+    // Single returns round Part 3 before subtracting it. Joint returns round the allocated subtotal.
+    include(audit.relief, decimalSum(modifications, joint ? exemption : Math.round(exemption)));
+  }
+  return result;
 }
 
 type PensionChoice = NonNullable<JurisdictionInputs["moPensions"]>[string];
-
-function adultPensionCorners(pension: number, ss: number): PensionChoice[] {
-  const choices: PensionChoice[] = [{ public: 0 }, { public: 0, military: pension }, { public: pension }];
-  if (ss > 0 && ss < pension) choices.push({ public: ss });
-  return choices;
-}
 
 /** Candidate first-spouse Social Security allocations including endpoints and MO-A public/private kink points. */
 function moFirstCandidates(
@@ -228,14 +236,15 @@ function moFirstCandidates(
   firstBounds: MoFirstBounds,
   publicCap: number,
   privateCap: number,
+  military?: number[],
 ): number[] {
-  if (!firstBounds.uncertain) return [firstBounds.defaultFirst];
+  if (firstBounds.min === firstBounds.max) return [firstBounds.min];
   const { min, max, totalTaxable } = firstBounds;
   const clamp = (v: number) => Math.max(min, Math.min(max, v));
   const candidates = new Set<number>([min, max, clamp(firstBounds.defaultFirst)]);
   const [a0, a1] = unit.adults;
   for (const [index, adult] of [a0, a1].entries()) {
-    const pension = adult.annualQualifyingPension ?? 0;
+    const pension = decimalSum(adult.annualQualifyingPension ?? 0, -(military?.[index] ?? 0));
     const fixedPub = facts.moPensions?.[adult.id]?.public ?? 0;
     const kinks = [
       Math.min(fixedPub, publicCap),
@@ -258,6 +267,7 @@ function moPensionCornerMaps(
   unit: FilingUnit,
   facts: JurisdictionInputs,
   ssPerAdult: readonly number[],
+  section?: { military: number[]; privateCap: number; publicCap: number },
 ): NonNullable<JurisdictionInputs["moPensions"]>[] {
   const base = facts.moPensions ?? {};
   const unclassified = moUnclassifiedAdults(unit, facts);
@@ -265,13 +275,54 @@ function moPensionCornerMaps(
   let maps: NonNullable<JurisdictionInputs["moPensions"]>[] = [base];
   for (const adult of unclassified) {
     const index = unit.adults.indexOf(adult);
-    const choices = adultPensionCorners(adult.annualQualifyingPension ?? 0, ssPerAdult[index] ?? 0);
+    const military = section?.military[index] ?? 0;
+    const rest = decimalSum(adult.annualQualifyingPension ?? 0, -military);
+    const splits = new Set([0, rest, Math.min(rest, ssPerAdult[index])]);
+    if (section) {
+      splits.add(Math.min(rest, section.publicCap));
+      splits.add(Math.max(0, decimalSum(rest, -section.privateCap)));
+    }
+    const choices: PensionChoice[] = Array.from(splits, amount => ({ public: amount, military }));
+    if (!section) choices.push({ public: 0, military: rest });
     maps = maps.flatMap(current => choices.map(choice => ({ ...current, [adult.id]: choice })));
   }
   return maps;
 }
 
 type PensionMap = NonNullable<JurisdictionInputs["moPensions"]>;
+
+// With positive combined income, the first share rises with first-spouse taxable benefits
+// and second-spouse Part 1 exemptions, and falls with first-spouse Part 1 exemptions.
+// Project the requested percentage onto each input at the favorable opposite corners.
+function shareLimits(joint: NonNullable<MoAudit["joint"]>, bounds: MoFirstBounds, pensions: number[], percent: number) {
+  const low = [-Math.round(pensions[0] * 100), 0, bounds.min];
+  const high = [0, Math.round(pensions[1] * 100), bounds.max];
+  const share = ([negativeFirst, second, first]: number[]) => {
+    const combined = decimalSum(joint.combined, negativeFirst / 100, -second / 100);
+    const income = decimalSum(joint.firstIncome, negativeFirst / 100, first, -bounds.defaultFirst);
+    return Math.min(100, roundPercent(Math.max(0, income), combined));
+  };
+  function crossing(i: number, other: number[], target: number) {
+    const point = [...other];
+    let lo = low[i];
+    let hi = high[i] + 1;
+    while (lo < hi) {
+      const mid = Math.floor((lo + hi) / 2);
+      point[i] = mid;
+      if (share(point) < target) lo = mid + 1;
+      else hi = mid;
+    }
+    return lo;
+  }
+  const min = low.map((_, i) => crossing(i, high, percent));
+  const max = high.map((_, i) => crossing(i, low, percent + 1) - 1);
+  if (min.some((v, i) => v > max[i])) return;
+  return {
+    first: { ...bounds, min: min[2], max: max[2] },
+    least: [-max[0] / 100, min[1] / 100],
+    most: [-min[0] / 100, max[1] / 100],
+  };
+}
 
 function tooWide(r: Range) {
   return decimalSum(r.max, -r.min) > materiality.annualTaxUsd;
@@ -323,8 +374,16 @@ export function priceMoBounds<T>(
   const gap = unknown.length ? MO_PENSION_GAP : MO_NET_BENEFIT_GAP;
   const observed = emptyRange();
   const firsts = moFirstCandidates(unit, facts, bounds, publicCap, privateCap);
-  const exempt: PensionMap = { ...facts.moPensions };
-  for (const a of unknown) exempt[a.id] = { public: 0, military: a.annualQualifyingPension };
+  const pensions = unit.adults.map(a => (unknown.includes(a) ? (a.annualQualifyingPension ?? 0) : 0));
+  const ssAt = (first: number) =>
+    unit.adults.map((a, i) =>
+      a.age >= benefitAge || facts.moFullYearSsdi?.[a.id] ? (i ? bounds.totalTaxable - first : first) : 0,
+    );
+  function partOne(amounts: number[]) {
+    const map: PensionMap = { ...facts.moPensions };
+    for (const a of unknown) map[a.id] = { public: 0, military: amounts[unit.adults.indexOf(a)] };
+    return map;
+  }
 
   // MO-PTS restores Part 1 subtractions. Always carry both award bounds through the entire
   // election, even when Form 5695 makes two candidates' household incomes different.
@@ -344,10 +403,7 @@ export function priceMoBounds<T>(
   }
   if (unknown.length) {
     for (const first of firsts) {
-      const ss = unit.adults.map((a, i) =>
-        a.age >= benefitAge || facts.moFullYearSsdi?.[a.id] ? (i ? bounds.totalTaxable - first : first) : 0,
-      );
-      for (const pensions of moPensionCornerMaps(unit, facts, ss)) observe(first, pensions, gap);
+      for (const map of moPensionCornerMaps(unit, facts, ssAt(first))) observe(first, map, gap);
     }
   }
 
@@ -357,7 +413,7 @@ export function priceMoBounds<T>(
   const routes: Range[] = [];
   // For a fixed share and preliminary payment, more relief cannot increase either column's
   // chart tax. Bound line 12 independently by the two extreme Part 1 modifications.
-  function probe(value: number, share: number, lower: boolean) {
+  function probe(value: number, share: number, lower: boolean, amounts: number[]) {
     const collector = auditReturn();
     collector.routes = [];
     const choice = price(
@@ -365,10 +421,10 @@ export function priceMoBounds<T>(
         ...common,
         moAudit: collector,
         moChart: { relief: value, percent: share },
-        moPensions: lower ? exempt : facts.moPensions,
+        moPensions: partOne(amounts),
         moPtcAwardBound: lower ? "high" : "low",
       },
-      lower && unknown.length > 0,
+      amounts.some(Boolean),
     );
     const scores = collector.routes.length ? collector.routes.map(r => r.score) : [choice.score()];
     for (const [i, score] of scores.entries()) {
@@ -377,9 +433,39 @@ export function priceMoBounds<T>(
     }
   }
 
+  // Form 5695 can change the allocation between elections. Only project a common
+  // line 6 when its inputs are fixed and the denominator stays positive.
+  const { joint, reliefAt } = audit;
+  const variablePremium =
+    elections.length > 0 &&
+    unit.adults.some(a => a.healthPremiumTreatment === "after-tax" && a.annualHealthPremium !== 0);
+  const project =
+    !variablePremium &&
+    percent.min !== percent.max &&
+    joint &&
+    joint.combined > decimalSum(...pensions) &&
+    pensions.every(v => Math.round(v * 100) / 100 === v);
   for (let p = percent.min; p <= percent.max; p++) {
-    const min = Math.floor(relief.min * 100);
-    const max = Math.ceil(relief.max * 100);
+    let least = pensions.map(() => 0);
+    let most = pensions;
+    let interval = relief;
+    if (project && joint && reliefAt) {
+      const limits = shareLimits(joint, bounds, pensions, p);
+      if (!limits) continue;
+      ({ least, most } = limits);
+      interval = emptyRange();
+      // Part 1 relief rises by one per dollar moved out of Part 3. Part 3 can lose
+      // at most that dollar. Thus only the two Part 1 endpoints can be extremal.
+      for (const military of [least, most]) {
+        const section = { military, privateCap, publicCap };
+        for (const first of moFirstCandidates(unit, facts, limits.first, publicCap, privateCap, military)) {
+          for (const map of moPensionCornerMaps(unit, facts, ssAt(first), section))
+            include(interval, reliefAt(first, map));
+        }
+      }
+    }
+    const min = Math.floor(decimalProduct(interval.min, 100));
+    const max = Math.ceil(decimalProduct(interval.max, 100));
     const starts = new Set([min]);
     for (const tax of audit.preliminary.values()) {
       const at = (cents: number) => tax(cents / 100, p);
@@ -401,8 +487,8 @@ export function priceMoBounds<T>(
     // Each interval fixes all Schedule A and MO-A Part 2 lines on every route.
     const sorted = [...starts].sort((a, b) => a - b);
     for (const [i, start] of sorted.entries()) {
-      probe(start / 100, p, false);
-      probe(((sorted[i + 1] ?? max + 1) - 1) / 100, p, true);
+      probe(start / 100, p, false, least);
+      probe(((sorted[i + 1] ?? max + 1) - 1) / 100, p, true, most);
     }
   }
   // Each return elects its lowest score. A losing endpoint can still win in the interior.

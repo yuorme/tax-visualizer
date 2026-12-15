@@ -73,8 +73,9 @@ function filedInput(s: UsScenario, ref: UsScenario = s) {
   };
 }
 
-function filedStateTax(s: UsScenario, ref: UsScenario = s) {
-  const { input, options } = filedInput(s, ref);
+function filedStateTax(s: UsScenario, ref: UsScenario = s, moPtcAwardBound?: "high" | "low") {
+  const { input: filed, options } = filedInput(s, ref);
+  const input = { ...filed, jurisdictionInputs: { ...filed.jurisdictionInputs, moPtcAwardBound } };
   const bases = calculateStateBase(input, options);
   if (bases.status === "incomplete") return bases;
   const selectedUnits = bases.value.map(base => {
@@ -618,4 +619,162 @@ test("MO standard zero chart covers every share for two pension-only seniors", (
   assert.equal(r.bar.tax.netYearlyTax, goldens.jointZeroChart);
   const filed = filedStateTax(s);
   assert.ok(filed.status === "complete" && filed.value === 0);
+});
+
+function cents(total: number | null) {
+  assert.ok(total !== null);
+  return Math.round(total * 100) / 100;
+}
+
+for (const kind of ["socialSecurityBenefits", "railroadEquivalentBenefits"] as const) {
+  test(`Worksheet 1 admits both sides of the MO-PTS renter cutoff for ${kind}`, () => {
+    const s = household("US-MO", { wages: [34197], adultAge: 67, entries: rent, overrides: noLocal });
+    const a = s.filingUnit.adults[0];
+    a[kind] = { gross: 4004, taxable: 3403 };
+    const ref = structuredClone(s);
+    const g = goldens.renterCutoff;
+    for (const [nontaxable, award, total] of [
+      [600, g.credit, g.repaid],
+      [601, 0, g.gross],
+    ]) {
+      ref.filingUnit.adults[0][kind] = { ...a[kind], nontaxable };
+      const r = complete(ref, moData);
+      assert.equal(r.credit("mo-property-relief-deferred"), award);
+      assert.equal(r.tax("state-income"), g.beforeCredit - award);
+      assert.equal(cents(r.bar.tax.netYearlyTax), total);
+      const filed = filedStateTax(ref);
+      assert.ok(filed.status === "complete" && filed.value === g.beforeCredit - award);
+    }
+    gap(s, "moPtcHouseholdIncome");
+    const filed = filedStateTax(s, ref);
+    assert.ok(filed.status === "incomplete" && filed.gaps.some(g => g.path === "moPtcHouseholdIncome"));
+    assert.equal(minCombinedBox5(s.filingUnit, year.federal, 37600), g.minNet);
+  });
+}
+
+test("MO share crossover limits the subtotal to the attainable $15 spread on both paths", () => {
+  const s = household("US-MO", {
+    status: "married-filing-jointly",
+    wages: [37852, 41835],
+    adultAge: 67,
+    entries: rent,
+    overrides: noLocal,
+  });
+  const a = s.filingUnit.adults[1];
+  a.annualQualifyingPension = 314;
+  const g = goldens.attainableShare;
+  for (const [pub, exempt, share, state] of [
+    [0, 0, 0.47, g.ordinary],
+    [314, 0, 0.47, g.public],
+    [0, 312.57, 0.47, g.military],
+    [0, 312.58, 0.48, g.military],
+    [0, 314, 0.48, g.military],
+  ]) {
+    const ref = withPensions(s, { [a.id]: { public: pub, military: exempt } });
+    const r = complete(ref, moData);
+    assert.equal(r.income.stateReturn.bases[0].returnLines.spouseAgiShare, share);
+    assert.equal(r.tax("state-income"), state);
+    assert.equal(cents(r.bar.tax.netYearlyTax), cents(g.total + state - g.ordinary));
+  }
+  for (const reversed of [false, true]) {
+    if (reversed) s.filingUnit.adults.reverse();
+    const ref = withPensions(s, { [a.id]: { public: 0 } });
+    const filed = filedStateTax(s, ref);
+    assert.ok(filed.status === "complete" && filed.value === g.ordinary);
+    assert.equal(cents(complete(s, moData).bar.tax.netYearlyTax), g.total);
+  }
+});
+
+test("Worksheet 1 upper tier can contribute on either side of the full lower band", () => {
+  const cases = [
+    [33000, 2850],
+    [33000, 2850.37],
+    [32000, 4775],
+  ];
+  for (const [i, [wages, taxable]] of cases.entries()) {
+    const { filingUnit } = household("US-MO", { wages: [wages], adultAge: 67, overrides: noLocal });
+    filingUnit.adults[0].socialSecurityBenefits = { gross: 8000, taxable };
+    assert.equal(minCombinedBox5(filingUnit, year.federal, decimalSum(wages, taxable)), goldens.upperTier[i]);
+  }
+});
+
+test("MO line 12 band changes before the spouse share in a mixed pension", () => {
+  const s = household("US-MO", {
+    status: "married-filing-jointly",
+    wages: [44109, 5573],
+    adultAge: 67,
+    entries: rent,
+    overrides: noLocal,
+  });
+  const a = s.filingUnit.adults[1];
+  a.annualQualifyingPension = 319;
+  const g = goldens.line12Band;
+  const known = (pub: number, military: number) => withPensions(s, { [a.id]: { public: pub, military } });
+  for (const [pub, military, state] of [
+    [0, 0, g.ordinary],
+    [319, 0, g.public],
+    [0, 319, g.military],
+    [318, 1, g.mixed],
+  ]) {
+    const ref = known(pub, military);
+    assert.equal(complete(ref, moData).tax("state-income"), state);
+    const filed = filedStateTax(ref);
+    assert.ok(filed.status === "complete" && filed.value === state);
+  }
+  gap(s, "moPensions");
+  const filed = filedStateTax(s, known(0, 0));
+  assert.ok(filed.status === "incomplete" && filed.gaps.some(g => g.path === "moPensions"));
+});
+
+test("MO-PTS first chart row beats both endpoints of a missing repayment", () => {
+  const s = household("US-MO", {
+    wages: [14000],
+    adultAge: 67,
+    entries: { ...rent, monthlyQualifyingRent: 42 },
+    overrides: noLocal,
+  });
+  s.filingUnit.adults[0].socialSecurityBenefits = { gross: 1000, taxable: 0 };
+  const g = goldens.firstRow;
+  for (const [net, award] of [
+    [0, g.actual],
+    [301, g.first],
+    [1000, g.second],
+  ]) {
+    const ref = withNontaxable(s, { 0: net });
+    assert.equal(complete(ref, moData).credit("mo-property-relief-deferred"), award);
+    const filed = filedStateTax(ref);
+    assert.ok(filed.status === "complete" && filed.value === -award);
+  }
+  const ref = withNontaxable(s, { 0: 1000 });
+  for (const bound of ["high", "low"] as const) {
+    const filed = filedStateTax(s, ref, bound);
+    assert.ok(filed.status === "complete" && filed.value === -(bound === "high" ? g.first : g.second));
+  }
+});
+
+test("MO benefit allocation bounds exemption and spouse share together at $15", () => {
+  const s = household("US-MO", {
+    status: "married-filing-jointly",
+    wages: [14444, 65556],
+    adultAge: 67,
+    entries: rent,
+    overrides: { ...noLocal, moPensions: { "adult-0": { public: 10000 } } },
+  });
+  const [a, b] = s.filingUnit.adults;
+  a.annualQualifyingPension = 10000;
+  a.socialSecurityBenefits = { gross: 10000, taxable: 8500, nontaxable: 1500 };
+  b.socialSecurityBenefits = { gross: 10760, taxable: 8500 };
+  const g = goldens.benefitShare;
+  for (const [net, state] of [
+    [10760, g.state],
+    [9999.42, g.maxState],
+  ]) {
+    const ref = withNontaxable(s, { 1: decimalSum(net, -8500) });
+    assert.equal(complete(ref, moData).tax("state-income"), state);
+    const filed = filedStateTax(ref);
+    assert.ok(filed.status === "complete" && filed.value === state);
+  }
+  const filed = filedStateTax(s, withNontaxable(s, { 1: 2260 }));
+  assert.ok(filed.status === "complete" && filed.value === g.state);
+  assert.equal(complete(s, moData).bar.tax.netYearlyTax, g.total);
 });
