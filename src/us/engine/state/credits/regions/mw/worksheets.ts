@@ -1,5 +1,7 @@
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
+import { pensionClass } from "../../../base/regions/mw/retirement.ts";
+import { roundShare } from "../../../federal-deduction/rounding.ts";
 import {
   invariantAcrossNdPensionClassifications,
   ndPensionClassification,
@@ -160,43 +162,92 @@ export function ndMarriageWorksheet(reading?: "worksheet" | "statute"): CreditCo
   };
 }
 
+function marriageRange(input: CreditInput) {
+  const { adults } = input.filingUnit;
+  const taxable = decimalSum(...adults.map(a => a.socialSecurityBenefits?.taxable ?? 0));
+  const earned = adults.map(a => {
+    const pension =
+      pensionClass(a, true, input.jurisdictionInputs) === "railroad" ? 0 : (a.annualQualifyingPension ?? 0);
+    const wages = input.workers.find(w => w.workerId === a.id)?.federalIncomeWages ?? 0;
+    return Math.round(wages) + Math.round(pension);
+  });
+  const net = adults.map(a => {
+    const b = a.socialSecurityBenefits;
+    const low = b ? Math.max(0, decimalSum(b.taxable, b.nontaxable ?? 0)) : 0;
+    return [low, b?.nontaxable === undefined ? (b?.gross ?? 0) : low];
+  });
+  // Each share increases with its own Box 5 and decreases with the other.
+  // The largest lesser income can occur inside the interval, at equal earnings.
+  const bounds = earned.map((base, i) =>
+    net[i].map((own, j) => {
+      const total = decimalSum(own, net[1 - i][1 - j]);
+      return base + (total ? roundShare(taxable, own, total) : 0);
+    }),
+  );
+  const low = Math.min(...bounds.map(b => b[0]));
+  const high = Math.min(...bounds.map(b => b[1]), Math.round((earned[0] + earned[1] + taxable) / 2));
+  return [low, high];
+}
+
+function marriageCredit(input: CreditInput, params: Fields, taxable: number, lesser: number) {
+  if (lesser < number(params, "minimum-lesser-earnings", "USD/year")) return 0;
+  const table = lesser < number(params, "direct-formula-lesser-earnings-from", "USD/year");
+  const earningsWidth = positive(params, "lesser-earnings-table-width", "USD/year");
+  const incomeWidth = positive(params, "joint-income-table-width", "USD/year");
+  const tableStart = number(params, "joint-income-table-start", "USD/year");
+  const income = table
+    ? tableStart +
+      Math.floor(
+        (Math.min(taxable, number(params, "table-last-open-column-from", "USD/year")) - tableStart) / incomeWidth,
+      ) *
+        incomeWidth +
+      incomeWidth / 2
+    : taxable;
+  const split = Math.max(
+    0,
+    (table ? Math.floor(lesser / earningsWidth) * earningsWidth + earningsWidth / 2 : lesser) -
+      number(params, "half-joint-standard", "USD/year"),
+  );
+  if (income <= split) return 0;
+  const jointTax = table ? worksheetTax(input, "married-filing-jointly", income) : input.schedule.scheduleTax;
+  // The publisher's table algorithm retains cents; direct form lines 12 and 16 are separate dollar entries.
+  const brackets = table ? "brackets" : "m1ma-direct-brackets";
+  const singleA = worksheetTax(input, "single", split, brackets);
+  const singleB = worksheetTax(input, "single", income - split, brackets);
+  const singles = table ? singleA + singleB : round(singleA) + round(singleB);
+  return Math.min(number(params, "maximum", "USD/year"), Math.max(0, Math.round(jointTax - singles)));
+}
+
 export const worksheetCredits: CreditRegistry = {
   "mn-marriage-penalty-credit": {
     order: 10,
     scope: "state-unit",
     calculate: ({ input }, { params }) => {
-      const lesser = lesserEarnings(input);
       const taxable = Math.round(input.base.taxableIncome);
-      if (
-        lesser < number(params, "minimum-lesser-earnings", "USD/year") ||
-        taxable < number(params, "minimum-joint-taxable-income", "USD/year")
-      )
-        return { amount: 0 };
-      const table = lesser < number(params, "direct-formula-lesser-earnings-from", "USD/year");
-      const earningsWidth = positive(params, "lesser-earnings-table-width", "USD/year");
-      const incomeWidth = positive(params, "joint-income-table-width", "USD/year");
-      const tableStart = number(params, "joint-income-table-start", "USD/year");
-      const income = table
-        ? tableStart +
-          Math.floor(
-            (Math.min(taxable, number(params, "table-last-open-column-from", "USD/year")) - tableStart) / incomeWidth,
-          ) *
-            incomeWidth +
-          incomeWidth / 2
-        : taxable;
-      const split = Math.max(
-        0,
-        (table ? Math.floor(lesser / earningsWidth) * earningsWidth + earningsWidth / 2 : lesser) -
-          number(params, "half-joint-standard", "USD/year"),
-      );
-      if (income <= split) return { amount: 0 };
-      const jointTax = table ? worksheetTax(input, "married-filing-jointly", income) : input.schedule.scheduleTax;
-      // The publisher's table algorithm retains cents; direct form lines 12 and 16 are separate dollar entries.
-      const brackets = table ? "brackets" : "m1ma-direct-brackets";
-      const singleA = worksheetTax(input, "single", split, brackets);
-      const singleB = worksheetTax(input, "single", income - split, brackets);
-      const singles = table ? singleA + singleB : round(singleA) + round(singleB);
-      return { amount: Math.min(number(params, "maximum", "USD/year"), Math.max(0, Math.round(jointTax - singles))) };
+      if (taxable < number(params, "minimum-joint-taxable-income", "USD/year")) return { amount: 0 };
+      if (input.base.returnLines.mnRetirement === undefined)
+        return { amount: marriageCredit(input, params, taxable, lesserEarnings(input)) };
+      const [low, high] = marriageRange(input);
+      const credit = (lesser: number) => marriageCredit(input, params, taxable, lesser);
+      if (low === high) return { amount: credit(low) };
+      const values = [credit(low), credit(high)];
+      const width = positive(params, "lesser-earnings-table-width", "USD/year");
+      const direct = number(params, "direct-formula-lesser-earnings-from", "USD/year");
+      for (let row = (Math.floor(low / width) + 1) * width; row < high && row <= direct; row += width)
+        values.push(credit(row));
+      // Direct Part 2 compares two progressive single schedules. Their sum
+      // is smallest at an even split, subject to the attainable range.
+      const even = taxable / 2 + number(params, "half-joint-standard", "USD/year");
+      if (even >= direct && even >= low && even <= high) values.push(credit(Math.floor(even)), credit(Math.ceil(even)));
+      const min = Math.min(...values),
+        max = Math.max(...values);
+      const bound = input.jurisdictionInputs.mnMarriageBound;
+      if (!bound && max !== min)
+        return {
+          amount: min,
+          unresolvedEntitlement: { path: "nontaxable", reason: "M1MA needs both spouses’ Box 5 benefits (#696)" },
+        };
+      return { amount: bound === "maximum" ? max : min };
     },
   },
   "nd-marriage-penalty-worksheet": {

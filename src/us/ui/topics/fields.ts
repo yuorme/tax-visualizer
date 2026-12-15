@@ -313,6 +313,7 @@ export function fieldsFor(
       | "cityEffectivePercentOfGross"
       | "paCityIncomeTaxPercentOfGross"
       | "dcIncomeTaxPaid"
+      | "wiPropertyTaxPaid"
       | "dcPropertyTaxPaid"
       | "annualPropertyBill"
       | "ksRefundAdvance"
@@ -327,6 +328,7 @@ export function fieldsFor(
       key === "annualPropertyBill" ||
         key === "ksRefundAdvance" ||
         key === "dcIncomeTaxPaid" ||
+        key === "wiPropertyTaxPaid" ||
         key === "dcPropertyTaxPaid" ||
         key === "nePtcQualifiedPaid"
         ? "money"
@@ -591,6 +593,7 @@ export function fieldsFor(
           delete s.household.annualMortgageInterest;
           delete s.homeOverrides?.annualPropertyBill;
           delete s.homeOverrides?.nePtcQualifiedPaid;
+          delete s.homeOverrides?.wiPropertyTaxPaid;
           delete s.homeOverrides?.ksPriorYearRefundReceived;
           delete s.homeOverrides?.ksPriorYearRefundAwarded;
           delete s.homeOverrides?.ksRefundAdvance;
@@ -812,9 +815,19 @@ export function fieldsFor(
         "Actual annual property tax bill (USD)",
         bill,
         (parcel && !inputs?.seniorLaunchParcel ? `2026 senior launch example (#794). ${parcel.owner}` : "") +
+          (s.home === "US-WI"
+            ? " Enter the Schedule H assessment net of assessor credits, including any separately received lottery and gaming credit."
+            : "") +
           workingAgeHint +
           mtReceiptHint,
       );
+      if (s.home === "US-WI")
+        scoped(
+          "wiPropertyTaxPaid",
+          "Wisconsin property tax paid during the year (USD)",
+          undefined,
+          "Enter qualifying tax actually paid on your home during the tax year after refunds, including zero. Form 1 and Schedule A use this payment. Schedule H uses the net assessment above.",
+        );
       if (s.home === "US-NE") {
         scoped(
           "nePtcQualifiedPaid",
@@ -855,6 +868,9 @@ export function fieldsFor(
               : s.home === "US-DC"
                 ? ` A gross bill of $${materiality.annualTaxUsd} or less is used as the net bill if the combined uncertainty stays within that limit.`
                 : "") +
+            (s.home === "US-MN"
+              ? " Enter the net bill after any M1PR refund. A deferral loan does not reduce tax."
+              : "") +
             (s.home === "US-CA" || s.home === "US-OR"
               ? ` Enter the final bill after all exemptions and assessment limits. The estimate uses a gross bill without additional relief only if all missing facts together change annual tax by at most $${materiality.annualTaxUsd}.`
               : "") +
@@ -926,6 +942,46 @@ export function fieldsFor(
       ["true", "Yes"],
       ["false", "No"],
     ];
+    if (includes("US-MN") && s.tenure === "renter")
+      choice(
+        "mnRenterDisabled",
+        "Minnesota renter disability qualification",
+        unit.mnRenterDisabled?.toString(),
+        "No disability claim",
+        yesNo,
+        v => setOptional(unit, "mnRenterDisabled", v === "" ? undefined : v === "true"),
+        "Either spouse may qualify with proof of disability. Age, legal blindness and qualifying Minnesota disability pay establish the same one-time subtraction automatically.",
+      );
+    if (includes("US-WI")) {
+      if (s.tenure === "renter")
+        choice(
+          "wiRentIncludesHeat",
+          "Wisconsin rent includes heat",
+          unit.wiRentIncludesHeat?.toString(),
+          "Heat included",
+          yesNo,
+          v => setOptional(unit, "wiRentIncludesHeat", v === "" ? undefined : v === "true"),
+          "Use the rent certificate for the school and homestead credits. Assume the same heating arrangement all year.",
+        );
+      choice(
+        "wiHomesteadDisabled",
+        "Wisconsin Schedule H disability",
+        unit.wiHomesteadDisabled?.toString(),
+        "No disability claim",
+        yesNo,
+        v => setOptional(unit, "wiHomesteadDisabled", v === "" ? undefined : v === "true"),
+        "Either spouse can qualify with a certified disability that prevents substantial gainful employment.",
+      );
+      numeric(
+        "wiAdditionalHomesteadIncome",
+        "Additional Wisconsin Schedule H receipts (USD)",
+        "money",
+        unit.wiAdditionalHomesteadIncome,
+        undefined,
+        v => setOptional(unit, "wiAdditionalHomesteadIncome", v),
+        "Enter pension basis, SSI and other household income missing from wages, taxable pensions and gross Social Security and railroad statements. Enter zero for none.",
+      );
+    }
     if (includes("US-AZ")) {
       choice(
         "azTitleXvi",
@@ -1078,6 +1134,26 @@ export function fieldsFor(
           value => setOptional(adult, key, value),
         );
       }
+      if (s.home === "US-MN" || view.destination === "US-MN")
+        numeric(
+          `mnDisabilityIncome-${n}`,
+          `Earner ${n} Minnesota M1R disability income (USD)`,
+          "money",
+          adult.mnDisabilityIncome,
+          undefined,
+          v => setOptional(adult, "mnDisabilityIncome", v),
+          "Enter qualifying disability pay already in taxable wages for a permanently and totally disabled filer. Leave blank if none.",
+        );
+      if (adult.legallyBlind && (s.home === "US-WI" || view.destination === "US-WI"))
+        numeric(
+          `wiBlindTransport-${n}`,
+          `Earner ${n} Wisconsin blind worker transportation (USD)`,
+          "money",
+          adult.wiBlindTransport,
+          undefined,
+          v => setOptional(adult, "wiBlindTransport", v),
+          "Enter qualifying paid commuting services net of reimbursements and excluded ABLE payments. Enter zero for none.",
+        );
       const pension = adult.annualQualifyingPension;
       const pensionId = `annualQualifyingPension-${n}`;
       const pensionHint =
@@ -1124,6 +1200,8 @@ export function fieldsFor(
             delete adult.idRailroadNet;
             delete adult.idRailroadDisabilityWages;
             delete adult.nmPension;
+            delete adult.mnPension;
+            delete adult.wiPension;
             return;
           }
           const parsed = Number(raw);
@@ -1239,6 +1317,8 @@ export function fieldsFor(
           ["US-AZ", "azPension"],
           ["US-ID", "idPension"],
           ["US-NM", "nmPension"],
+          ["US-MN", "mnPension"],
+          ["US-WI", "wiPension"],
         ] as const) {
           if (s.home !== state && view.destination !== state && !adult[key]) continue;
           const regional = key === "gaPension" || key === "ncPension" || key === "scPension";
@@ -1273,6 +1353,9 @@ export function fieldsFor(
               ["survivor", "Surviving spouse, deceased would be under 65"],
               ["survivor-senior", "Surviving spouse, deceased would be 65 or older"],
             );
+          if (state === "US-MN")
+            options.push(["public", "M1QPEN eligible public plan without Social Security coverage"]);
+          if (state === "US-WI") options.push(["public", "Exempt pre-1964 Wisconsin or federal plan"]);
           if (state === "US-AZ") options.push(["public", "Eligible federal or Arizona public pension"]);
           if (state === "US-ID")
             options.push(
