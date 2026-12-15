@@ -1,4 +1,11 @@
 {
+  "ineligibleOwner": { "credit": 0, "total": 8263 },
+  "eligibleOwner": { "credit": 1475, "total": 6788 },
+  "priorPayment": { "credit": 1439, "total": 12504.825 },
+  "disabledRenter": { "credit": 915, "total": 5230 },
+  "recipientLimit": { "credit": 0, "total": 31452 },
+  "cappedSplit": { "credit": 1475, "total": 2788 },
+  "boundedSplit": { "credit": 1460, "total": 2803 },
   "unpaid": { "credit": 1475, "total": 17134.825 },
   "partial": { "credit": 1475, "total": 16764.825 },
   "disabled": { "credit": 1075, "total": 9070, "wages": 3180 },

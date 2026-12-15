@@ -8,7 +8,7 @@ import { splitCandidates } from "../../household/split-candidates.ts";
 import { decimalSum } from "../../wage-arithmetic.ts";
 import { newYorkPropertyCredit } from "../credits/ny.ts";
 import { itemizationCredit } from "../credits/shared.ts";
-import { dcIncomeBounds, disabilityGap, pensionGap } from "../dc/income.ts";
+import { dcIncomeBounds, pensionGap } from "../dc/income.ts";
 import { dcBillReason, needsDcNetBill } from "../dc/property.ts";
 import { calculateStateSchedule } from "../schedules/index.ts";
 import {
@@ -239,10 +239,10 @@ function districtRetirement(input: BaseRuleContext["input"], params: BaseRuleCon
   const benefits = Math.round(taxableBenefitTotal(filingUnit));
   const survivors = Math.round(decimalSum(...survivor));
   const recipients = jurisdictionInputs.dcDisabilityClaimants;
-  if (recipients?.some(id => !filingUnit.adults.some(a => a.id === id)))
-    throw new CoverageError(disabilityGap.path, disabilityGap.reason);
+  // Filed callers can bypass saved-link cleanup. Only current adults can take a subtraction.
   const disability = filingUnit.adults.map((a, i) => {
     if (
+      recipients === "unconfirmed" ||
       !recipients?.includes(a.id) ||
       federalLines(input).adjustedGrossIncome >= number(params, "disability-income-under", "USD/year")
     )

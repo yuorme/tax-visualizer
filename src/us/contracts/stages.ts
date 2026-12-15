@@ -63,7 +63,7 @@ export interface JurisdictionInputs {
   dcIncomeTaxPaid?: number;
   dcDisabledOwner?: boolean;
   dcPropertyTaxPaid?: number;
-  dcDisabilityClaimants?: readonly string[];
+  dcDisabilityClaimants?: readonly string[] | "unconfirmed";
   dcMaximumScheduleH?: true;
   dcLaunchLease?: ResolvedInput<"USD/month">;
   dcScheduleH?: NonNullable<UsScenario["homeOverrides"]>["dcScheduleH"];

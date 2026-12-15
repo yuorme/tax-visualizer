@@ -381,7 +381,7 @@ test("DC actual property payments leave the bill and H intact", () => {
     assert.equal(base.value[0].taxableIncome, 49353);
   }
   assert.equal(check(edit(s, { dcPropertyTaxPaid: "2000" }), golden.partial).income.federal.taxableIncome, 47353);
-  assert.equal(edit(s, { tenure: "renter" }).homeOverrides?.dcPropertyTaxPaid, undefined);
+  assert.equal(edit(s, { tenure: "renter" }).homeOverrides?.dcPropertyTaxPaid, 2000);
 });
 
 test("DC disability recipient confirmation and household cap", () => {
@@ -611,4 +611,172 @@ test("DC discloses claimant and pension assumptions and offers one disability No
     fieldsFor("Retirement", s, viewSchema.parse({})).find(f => f.id === "annualQualifyingPension-1")?.hint ?? "",
     /survivor/i,
   );
+});
+
+function filedH(s: UsScenario, facts: NonNullable<UsScenario["homeOverrides"]>["dcScheduleH"]) {
+  const input = filed(s);
+  const joint = calculateStateBase(input);
+  assert.equal(joint.status, "complete");
+  const base = joint.value[0];
+  const schedule = calculateStateSchedule({ ...input, base });
+  assert.equal(schedule.status, "complete");
+  const result = createStateCreditCalculator({ federalData: year.federal })({
+    ...input,
+    base,
+    schedule: schedule.value,
+    jurisdictionInputs: { ...input.jurisdictionInputs, dcScheduleH: facts },
+  });
+  return result.status === "complete"
+    ? (result.value.refundableCredits.find(c => c.programId === "dc-schedule-h")?.amount ?? 0)
+    : result.gaps[0].path;
+}
+
+function jointLease(rent: number) {
+  const s = household("US-DC", {
+    status: "married-filing-jointly",
+    wages: [25000, 25000],
+    entries: { monthlyQualifyingRent: rent },
+    overrides: { dcScheduleH: { eligibleClaimantIds: ["adult-0", "adult-1"] } },
+  });
+  s.housingSubsidyStatus = "unsubsidized";
+  s.filingUnit.adults[0].age = 70;
+  s.filingUnit.adults[1].age = 69;
+  assert.ok(s.homeOverrides?.dcScheduleH);
+  return { ...s, homeOverrides: s.homeOverrides };
+}
+
+test("DC selected claimant needs payment eligibility even when both ages cap", () => {
+  const s = owner(true);
+  for (const [i, a] of s.filingUnit.adults.entries())
+    Object.assign(a, { age: 69 - i, grossAnnualWages: 25000, januaryFirstBirthday: i === 0 });
+  const facts = { claimantId: "adult-0" };
+  s.homeOverrides.annualPropertyBill = 4000;
+  s.homeOverrides.dcScheduleH = { ...facts };
+  gap(s, "dcScheduleH.eligibleClaimantIds");
+  check(edit(s, { dcEligible: "adult:adult-1" }), golden.ineligibleOwner);
+  assert.equal(filedH(s, facts), "dcScheduleH.eligibleClaimantIds");
+  check(edit(s, { dcEligible: "adult:adult-0" }), golden.eligibleOwner);
+  assert.equal(filedH(s, { ...facts, eligibleClaimantIds: ["adult-0"] }), 1475);
+  edit(s, { dcEligible: "adult:adult-1" });
+  for (const [bill, expected] of [
+    [1515, 0],
+    [1516, "dcScheduleH.eligibleClaimantIds"],
+    [2015, "dcScheduleH.eligibleClaimantIds"],
+  ] as const) {
+    s.homeOverrides.annualPropertyBill = bill;
+    assert.equal(filedH(s, facts), expected);
+  }
+  const tenant = jointLease(4200);
+  Object.assign(tenant.filingUnit.adults[0], { age: 69, januaryFirstBirthday: true });
+  tenant.filingUnit.adults[1].age = 68;
+  tenant.homeOverrides.dcScheduleH = { ...facts };
+  gap(tenant, "dcScheduleH.eligibleClaimantIds");
+  assert.equal(complete(edit(tenant, { dcEligible: "adult:adult-1" }), data).credit("dc-schedule-h"), 0);
+  check(edit(tenant, { dcEligible: "adult:adult-0" }), golden.cappedSplit);
+});
+
+test("DC renter deducts a prior assessment regardless of current owner months", () => {
+  const s = household("US-DC", {
+    wages: [80050],
+    entries: { monthlyQualifyingRent: 1600, annualCharitableGifts: 25000 },
+    overrides: { dcIncomeTaxPaid: 0 },
+  });
+  s.filingUnit.adults[0].age = 70;
+  s.housingSubsidyStatus = "unsubsidized";
+  assert.ok(s.homeOverrides);
+  near(complete(s, data).bar.tax.netYearlyTax, 13244.825, "no payment");
+  s.homeOverrides.dcPropertyTaxPaid = 4000;
+  assert.equal(resolved(s).dcPropertyTaxPaid, 4000);
+  for (const claim of [undefined, { finalDcRentalMonths: 12, priorDcOwnerMonths: 0 }]) {
+    s.homeOverrides.dcScheduleH = claim;
+    const row = check(restoreUsScenario(s), golden.priorPayment);
+    assert.equal(row.tax("property") ?? 0, 0);
+    assert.equal(row.income.federal.netIncomeTax, 5245);
+    assert.equal(row.line("dc-resident-schedule"), 2575);
+    const input = filed(s);
+    for (const base of [
+      calculateStateBase(input),
+      calculateStateBase({
+        ...input,
+        pass: "preliminary",
+        federalTaxSubtraction: 0,
+        federal: { pass: "preliminary", linesBeforeIncomeTaxSalt: input.federal.lines },
+      }),
+    ]) {
+      assert.equal(base.status, "complete");
+      assert.equal(base.value[0].taxableIncome, 45753);
+    }
+  }
+  assert.equal(edit(s, { dcPropertyTaxPaid: "0" }).homeOverrides?.dcPropertyTaxPaid, 0);
+  check(edit(s, { dcPropertyTaxPaid: "4000" }), golden.priorPayment);
+  assert.equal(edit(s, { priorDcOwnerMonths: "0" }).homeOverrides?.dcPropertyTaxPaid, 4000);
+  assert.equal(edit(s, { tenure: "owner" }).homeOverrides?.dcPropertyTaxPaid, 4000);
+});
+
+test("DC Schedule I confirmation survives changes of tenure independently of owner relief", () => {
+  const s = household("US-DC", { wages: [0], entries: { monthlyQualifyingRent: 1600 } });
+  s.housingSubsidyStatus = "unsubsidized";
+  Object.assign(s.filingUnit.adults[0], {
+    age: 63,
+    annualQualifyingPension: 50000,
+    dcGovernmentSurvivorBenefits: 0,
+    socialSecurityBenefits: { gross: 10000, taxable: 8500, nontaxable: 1500 },
+  });
+  near(complete(s, data).bar.tax.netYearlyTax, 5830, "no confirmation");
+  const fields = fieldsFor("Home", s, viewSchema.parse({}));
+  assert.ok(fields.some(f => f.id === "dcDisabilityClaimants"));
+  assert.ok(!fields.some(f => f.id === "dcDisabledOwner"));
+  gap(edit(s, { dcDisabilityClaimants: "unconfirmed" }), "dcDisabilityClaimants");
+  const row = check(edit(s, { dcDisabilityClaimants: "adult:adult-0" }), golden.disabledRenter);
+  assert.equal(row.line("dc-resident-schedule"), 1302);
+  const input = filed(s);
+  assert.equal(calculateStateBase(input).status, "complete");
+  edit(s, { tenure: "owner" });
+  edit(s, { annualPropertyBill: "4000", dcDisabledOwner: "true" });
+  check(edit(s, { dcDisabledOwner: "" }), golden.disabled);
+  check(edit(s, { tenure: "renter" }), golden.disabledRenter);
+  near(complete(edit(s, { dcDisabilityClaimants: "none" }), data).bar.tax.netYearlyTax, 5830, "no exclusion");
+});
+
+test("DC stale disability IDs are removed on restore and cannot block filed income at the limit", () => {
+  const s = owner();
+  Object.assign(s.filingUnit.adults[0], { age: 40, grossAnnualWages: 100000 });
+  s.homeOverrides.annualPropertyBill = 5000;
+  const input = filed(s);
+  input.jurisdictionInputs.dcDisabilityClaimants = ["removed"];
+  const base = calculateStateBase(input);
+  assert.equal(base.status, "complete");
+  assert.equal(base.value[0].taxableIncome, 85000);
+  s.homeOverrides.dcDisabilityClaimants = ["removed"];
+  check(s, golden.recipientLimit);
+  const restored = restoreUsScenario(s);
+  assert.deepEqual(restored.homeOverrides?.dcDisabilityClaimants, []);
+  s.homeOverrides.dcDisabilityClaimants = ["removed", "adult-0"];
+  s.filingUnit.adults[0].grossAnnualWages = 80050;
+  const current = restoreUsScenario(s);
+  assert.deepEqual(current.homeOverrides?.dcDisabilityClaimants, ["adult-0"]);
+  assert.equal(complete(current, data).line("dc-resident-schedule"), 3180);
+});
+
+test("DC missing rent split uses the worst best claim, including unequal shares", () => {
+  const s = jointLease(4200);
+  check(s, golden.cappedSplit);
+  for (const amount of [0, 2100, 4200]) {
+    const entered = edit(s, { dcRentShare: String(amount) });
+    check(entered, golden.cappedSplit);
+    assert.equal(filedH(entered, { eligibleClaimantIds: ["adult-0", "adult-1"] }), 1475);
+  }
+  edit(s, { dcRentShare: "" });
+  gap(edit(s, { dcClaimant: "adult:adult-0" }), "dcScheduleH.rentShare");
+  edit(s, { dcClaimant: "" });
+  s.household.monthlyQualifyingRent = 2675;
+  check(s, golden.boundedSplit);
+  assert.equal(filedH(s, s.homeOverrides.dcScheduleH), 1460);
+  s.household.monthlyQualifyingRent = 2674;
+  gap(s, "dcScheduleH.rentShare");
+  s.household.monthlyQualifyingRent = 4200;
+  for (const a of s.filingUnit.adults) a.grossAnnualWages = 40025;
+  gap(s, "dcScheduleH.rentShare");
+  s.homeOverrides.dcScheduleH = { eligibleClaimantIds: ["adult-0"] };
+  assert.equal(complete(s, data).credit("dc-schedule-h"), 1475);
 });

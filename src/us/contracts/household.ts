@@ -567,7 +567,7 @@ export const homeOverridesSchema = z
     dcDisabledOwner: z.boolean().optional(),
     dcPropertyTaxPaid: nonnegativeSchema.optional(),
     // Line 7a recipients who meet the household income and disability tests. An empty list confirms none.
-    dcDisabilityClaimants: z.array(z.string().min(1)).optional(),
+    dcDisabilityClaimants: z.union([z.array(z.string().min(1)), z.literal("unconfirmed")]).optional(),
     dcScheduleH: z
       .strictObject({
         claimantId: z.string().min(1).optional(),
@@ -896,9 +896,18 @@ export const scenarioSchema = z
 /** US views submit monetary entries in whole USD. The engine also accepts historical fractional-dollar fixtures. */
 export type UsScenario = z.infer<typeof scenarioSchema>;
 
+/** Keep confirmations tied to the original recipients when a filing adult is removed. */
+export function pruneDcDisabilityClaimants(s: UsScenario) {
+  const o = s.homeOverrides;
+  if (o && Array.isArray(o.dcDisabilityClaimants))
+    o.dcDisabilityClaimants = o.dcDisabilityClaimants.filter(id => s.filingUnit.adults.some(a => a.id === id));
+}
+
 /** Parsing saved links uses exactly the same validation as edits. No coercion of blanks, null, or strings. */
 export function parseScenario(raw: unknown): UsScenario {
-  return scenarioSchema.parse(raw);
+  const scenario = scenarioSchema.parse(raw);
+  pruneDcDisabilityClaimants(scenario);
+  return scenario;
 }
 
 /** Resolve shared quantities again after this transition. Household entries survive; home-only entries do not. */

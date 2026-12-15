@@ -25,7 +25,8 @@ export function dcIncomeBounds(unit: FilingUnit, inputs: JurisdictionInputs, par
         a.dcGovernmentSurvivorBenefits === undefined &&
         a.age >= number(params, "survivor-minimum-age", "years"),
     );
-  const unknownDisability = inputs.dcDisabledOwner && !inputs.dcDisabilityClaimants;
+  const unknownDisability =
+    inputs.dcDisabilityClaimants === "unconfirmed" || (inputs.dcDisabledOwner && !inputs.dcDisabilityClaimants);
   const common: JurisdictionInputs = {
     ...inputs,
     ...(unknownPension && { ordinaryPrivatePension: true }),

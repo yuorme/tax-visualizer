@@ -429,10 +429,10 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
     ...(overrides?.dcIncomeTaxPaid !== undefined && { dcIncomeTaxPaid: overrides.dcIncomeTaxPaid }),
     ...(overrides?.dcDisabledOwner && { dcDisabledOwner: true }),
     ...(overrides?.dcDisabilityClaimants && { dcDisabilityClaimants: overrides.dcDisabilityClaimants }),
-    ...(overrides?.dcPropertyTaxPaid !== undefined &&
-      (quantities.tenure === "owner" || overrides.dcScheduleH?.priorDcOwnerMonths) && {
-        dcPropertyTaxPaid: overrides.dcPropertyTaxPaid,
-      }),
+    // Schedule A can include an earlier assessment paid after the taxpayer moved out.
+    ...(overrides?.dcPropertyTaxPaid !== undefined && {
+      dcPropertyTaxPaid: overrides.dcPropertyTaxPaid,
+    }),
     ...(overrides?.dcScheduleH &&
       Object.values(overrides.dcScheduleH).some(v => v !== undefined) && { dcScheduleH: overrides.dcScheduleH }),
     ...(overrides?.marylandLocality && { marylandLocality: overrides.marylandLocality }),

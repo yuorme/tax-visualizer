@@ -514,8 +514,6 @@ export function fieldsFor(
             s.homeOverrides.dcScheduleH = { claimantId: saved.claimantId, claimantAge: saved.claimantAge };
           }
           delete s.homeOverrides?.dcDisabledOwner;
-          delete s.homeOverrides?.dcPropertyTaxPaid;
-          delete s.homeOverrides?.dcDisabilityClaimants;
           delete s.homeOverrides?.annualPropertyBill;
           delete s.homeOverrides?.propertyReliefAlreadyIncluded;
         }
@@ -593,7 +591,7 @@ export function fieldsFor(
           );
         },
         s.tenure === "renter"
-          ? "For one payer, enter that person’s rent. For two payers, enter their combined rent and the first payer’s share. If the missing split changes tax only within the allowed tolerance, assume no credit."
+          ? "For one payer, enter that person’s rent. For two payers, enter their combined rent and the first payer’s share. If all possible splits give similar awards, use the lowest of those awards."
           : "Identify everyone on this return who can claim the entered housing payment for the full year.",
         true,
       );
@@ -633,8 +631,6 @@ export function fieldsFor(
                 delete overrides().annualPropertyBill;
                 delete overrides().propertyReliefAlreadyIncluded;
                 delete overrides().dcDisabledOwner;
-                delete overrides().dcPropertyTaxPaid;
-                delete overrides().dcDisabilityClaimants;
               }
             },
             key === "annualRentalSupplement"
@@ -663,51 +659,58 @@ export function fieldsFor(
           [["true", "Yes"]],
           v => {
             setOptional(overrides(), "dcDisabledOwner", v === "true" ? true : undefined);
-            if (v !== "true") delete overrides().dcDisabilityClaimants;
           },
           "Include qualifying disability determinations and benefits. Enter the final property bill after relief.",
         );
-        if (s.homeOverrides?.dcDisabledOwner) {
-          const recipients = s.homeOverrides.dcDisabilityClaimants;
-          const options: [string, string][] = [
-            ["none", "No qualifying filer"],
-            ...people.map(([id, label]): [string, string] => [`adult:${id}`, label]),
-          ];
-          if (adults.length > 1) options.push(["all", "Both filers"]);
-          choice(
-            "dcDisabilityClaimants",
-            "Schedule I line 7a eligible filers",
-            !recipients
-              ? undefined
-              : !recipients.length
-                ? "none"
-                : recipients.length > 1
-                  ? "all"
-                  : `adult:${recipients[0]}`,
-            "Unconfirmed",
-            options,
-            v => {
-              if (overrides().dcDisabledOwner)
-                setOptional(
-                  overrides(),
-                  "dcDisabilityClaimants",
-                  !v ? undefined : v === "none" ? [] : v === "all" ? adults.map(a => a.id) : [v.slice("adult:".length)],
-                );
-            },
-            "Confirm the SSA determination of permanent and total disability and qualifying SSI, Social Security, railroad or government disability benefits. " +
-              (estimate?.dcDisabilityLimit
-                ? `Annual household income must be below $${estimate.dcDisabilityLimit.toLocaleString("en-US")}. `
-                : "Check the Schedule I household income limit. ") +
-              `Count federally excluded income and other residents except tenants with fair-market written leases. Leave uncertain eligibility unconfirmed. Differences through $${materiality.annualTaxUsd} assume no exclusion.`,
-          );
-        }
-        scoped(
-          "dcPropertyTaxPaid",
-          "DC real estate tax paid during the year (USD)",
-          undefined,
-          "Schedule A line 5b. Enter eligible payments, including zero for an unpaid bill. If blank, assume the net bill was paid. Schedule H uses the bill owed.",
-        );
       }
+      const recipients = s.homeOverrides?.dcDisabilityClaimants;
+      const options: [string, string][] = [
+        ["none", "No qualifying filer"],
+        ["unconfirmed", "Check eligibility"],
+        ...people.map(([id, label]): [string, string] => [`adult:${id}`, label]),
+      ];
+      if (adults.length > 1) options.push(["all", "Both filers"]);
+      choice(
+        "dcDisabilityClaimants",
+        "Schedule I line 7a eligible filers",
+        recipients === "unconfirmed"
+          ? "unconfirmed"
+          : !recipients
+            ? undefined
+            : !recipients.length
+              ? "none"
+              : recipients.length > 1
+                ? "all"
+                : `adult:${recipients[0]}`,
+        s.homeOverrides?.dcDisabledOwner ? "Unconfirmed" : "No exclusion",
+        options,
+        v => {
+          setOptional(
+            overrides(),
+            "dcDisabilityClaimants",
+            !v
+              ? undefined
+              : v === "unconfirmed"
+                ? "unconfirmed"
+                : v === "none"
+                  ? []
+                  : v === "all"
+                    ? adults.map(a => a.id)
+                    : [v.slice("adult:".length)],
+          );
+        },
+        "Confirm the SSA determination of permanent and total disability and qualifying SSI, Social Security, railroad or government disability benefits. " +
+          (estimate?.dcDisabilityLimit
+            ? `Annual household income must be below $${estimate.dcDisabilityLimit.toLocaleString("en-US")}. `
+            : "Check the Schedule I household income limit. ") +
+          `Count federally excluded income and other residents except tenants with fair-market written leases. Choose Check eligibility if unsure. Differences through $${materiality.annualTaxUsd} assume no exclusion.`,
+      );
+      scoped(
+        "dcPropertyTaxPaid",
+        "DC real estate tax paid during the year (USD)",
+        undefined,
+        "Schedule A line 5b. Include eligible prior assessments paid this year even if you now rent. Enter zero for an unpaid bill. If blank, assume the net bill was paid. Schedule H uses the bill owed.",
+      );
       scoped(
         "dcIncomeTaxPaid",
         "DC income tax paid during the year (USD)",
@@ -1201,15 +1204,9 @@ export function applyTopicPending(
     if (
       s.tenure === "renter" &&
       !s.homeOverrides?.dcScheduleH?.priorDcOwnerMonths &&
-      [
-        "annualPropertyBill",
-        "relief",
-        "annualMortgageInterest",
-        "nePtcQualifiedPaid",
-        "dcPropertyTaxPaid",
-        "dcDisabledOwner",
-        "dcDisabilityClaimants",
-      ].includes(field.id)
+      ["annualPropertyBill", "relief", "annualMortgageInterest", "nePtcQualifiedPaid", "dcDisabledOwner"].includes(
+        field.id,
+      )
     )
       continue;
     if (field.id === "relief" && s.homeOverrides?.annualPropertyBill === undefined) continue;
