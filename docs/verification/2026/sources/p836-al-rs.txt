@@ -1,0 +1,215 @@
+Title: Alabama Schedule RS both taxpayers
+URL: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40.pdf
+Fetched: 2026-12-14
+SHA-256 of the original: ffea0ca6b0f313ecd42981f9b4e8f6b73d4b80128bb61f6ee51509f9f56fad31
+Publication date modified: 2026-02-26
+PDF pages: 37-38 of 45
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 37 of 45 ---
+
+*251132RS*SCHEDULE
+RS(FORM 40 OR
+FORM 40NR)
+2025
+Alabama Department of Revenue
+Retirement Schedule
+ATTACH TO FORM 40 OR FORM 40NR
+NAME(S) AS SHOWN ON TAX RETURN PRIMARYʼS SOCIAL SECURITY NO. SPOUSEʼS SOCIAL SECURITY NO.
+ADOR
+Schedule RS must be completed fully and included with your return in order to receive proper credit for your
+Alabama income tax withheld. Attach a copy of all withholding statements (Form 1099-R) to your return.
+1
+2
+3
+4
+5
+6
+7
+8
+•
+•
+•
+•
+•
+•
+•
+•
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+A
+FEIN
+D
+Account Number
+G
+State ID
+H
+Alabama Withheld
+I
+Reason Exempt
+E
+Gross Distribution
+B
+IRA
+C
+Distribution
+Code(s)
+F
+State
+Code
+
+
+
+
+
+
+
+Retirement Distribution(s) Exempt from Alabama Income
+ALABAMA TAX WITHHELD from Retirement Distribution(s) Exempt from Alabama Income. Total lines 1-7, Column H and enter the amount here and Part 5, line 1. . . . .
+A
+FEIN
+D
+Account Number
+G
+State ID
+H
+Alabama Withheld
+I
+Taxable to Alabama
+E
+Gross Distribution
+B
+IRA
+C
+Distribution
+Code(s)
+F
+State
+Code
+
+
+
+
+
+
+
+Primary’s Fully or Partially Taxable Retirement Distributions
+ALABAMA TAX WITHHELD from Primary’s Fully or Partially Taxable Retirement Distributions. Total lines 1-7, Column H and enter the amount here and Part 5, line 2. . .
+RETIREMENT INCOME TAXABLE TO ALABAMA. Total lines 1-7, Column I and enter the amount here. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+RETIREMENT EXCLUSION. Is the primary taxpayer 65 or older and receives taxable retirement? •  Yes •  No
+If “Yes”, each taxpayer is eligible up to $6,000 not to exceed the Retirement Income Taxable to Alabama on line 9.
+If “No”, you do not qualify for this exclusion. Stop and go to line 11. (See instructions for more information)
+Primary’s Alabama Taxable Retirement Distribution. Subtract line 10 from line 9. Enter the amount here and on Part 4, line 1. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+PART I
+PART II
+
+--- PDF page 38 of 45 ---
+
+*250033RS*
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+1
+2
+3
+1
+2
+3
+4
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+•
+Alabama Department of Revenue
+Retirement Schedule
+ATTACH TO FORM 40 OR FORM 40NRALABAMA SCHEDULE RS – 2025 PAGE 2
+ADOR
+ALABAMA TAX WITHHELD from Spouse’s Fully or Partially Taxable Retirement Distributions. Total lines 1-7, Column H and enter the amount here and Part 5, line 3. . .
+RETIREMENT INCOME TAXABLE TO ALABAMA. Total lines 1-7, Column I and enter the amount here . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+RETIREMENT EXCLUSION. Is the spouse 65 or older and receives taxable retirement? •  Yes •  No
+If “Yes”, each taxpayer is eligible up to $6,000 not to exceed the Retirement Income Taxable to Alabama on line 9.
+If “No”, you do not qualify for this exclusion. Stop and go to line 11. (See instructions for more information)
+Spouse’s Alabama Taxable Retirement Distribution. Subtract line 10 from line 9. Enter the amount here and on Part 4, line 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Primary’s Alabama Taxable Retirement Distribution. Enter the amount from Part 2, line 11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Spouse’s Alabama Taxable Retirement Distribution. Enter the amount from Part 3, line 11 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Total Alabama Taxable Retirement Distribution. Add lines 1 and 2. Enter the amount here and on Form 40, Page 2, Part 1, Line 4 or Form 40NR, page 2, Part 1, Line 3, Column B . . . . . . . . . . . . . . . . . . . . . . .
+Alabama tax withheld from Retirement Distribution(s) Exempt from Alabama Income. Enter the amount from Part 1, line 8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Primary’s Alabama tax withheld from a taxable retirement distribution. Enter the amount from Part 2, line 8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Spouse’s Alabama tax withheld from a taxable retirement distribution. Enter the amount from Part 3, line 8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Total Alabama Tax Withheld from a 1099-R. Add lines 1, 2, and 3. Enter the amount here and include in the amount on Schedule W-2, line 17 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+A
+FEIN
+D
+Account Number
+G
+State ID
+H
+Alabama Withheld
+I
+Taxable to Alabama
+E
+Gross Distribution
+B
+IRA
+C
+Distribution
+Code(s)
+F
+State
+Code
+
+
+
+
+
+
+
+Spouse’s Fully or Partially Taxable Retirement Distributions
+Total Alabama Taxable Retirement Distribution
+Alabama Tax Withheld
+PART III
+PART IV
+PART V

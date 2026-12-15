@@ -1,0 +1,381 @@
+Title: Mississippi homestead exemptions, Title 35 Part VI
+URL: https://www.sos.ms.gov/adminsearch/ACCode/00000161c.pdf
+Fetched: 2026-12-14
+SHA-256 of the original: ef4417ee19b4fccae38c20c456654aa9db656c46f08847362e9e5cdaf677a94f
+Publication date modified: 2026-06-02
+PDF pages: 30-33,56-58 of 71
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 30 of 71 ---
+
+Page 30 of 71
+intentionally fail to provide the Tax Assessor with any documentation that the Tax
+Assessor considers necessary to verify the list, the current year assessment shall be
+increased by ten percent (10%).
+102 Rebuilding or Refurbishment:
+The value of the investment in upgrading or updating equipment shall be captured. This
+value should be captured for the year of the investment as if the new investment
+represented a new, or separate, piece of equipment and should be factored and
+depreciated accordingly. The investment should be associated with the appropriate asset
+on the taxpayer's asset list. At the time the base (original) equipment is removed from the
+facility and thus the property roll, the appropriate proportion of the investment should be
+withdrawn from the dollar entry on the property roll.
+103 Depreciation Schedule:
+1. The State Tax Commission (STC) will annually supply the appropriate depreciation
+schedules. The schedule to be applied to a particular industry will be determined by
+the average class life for that industry as established by Marshall Valuation
+Service's Life Expectancy Guidelines. This guideline is based on IRS publication
+number 946 which sets forth economic class lives. The depreciation table bottoms
+at a twenty percent (20%) good for operating equipment. Salvage value will apply
+only to equipment, which is not usable. If equipment is operational, it will not be
+considered salvage.
+2. Depreciation on watercraft of every kind and character used in connection with
+gaming operations that have permanent connections to shore side facilities will be
+determined by the Mississippi State Tax Commission guidelines (Class Lives of
+Industries) and published annually.
+104 Method of Pricing:
+1. Industry: Original acquisition cost new, including all cost associated with installing
+the equipment in place for production, will be the base for all industrial property.
+The industry will be classed by utilizing Marshall Valuation Service's manual
+showing the average life category for the industry. The base cost will be multiplied
+by the appropriate inflation factor furnished by the STC (from Marshall Valuation
+Service) based on the age of the item. This calculation will be multiplied by the
+appropriate percent good depreciation factor (again based on age) that is provided
+annually by the STC.
+2. Business:
+a. The STC pricing guide will be used as a source of pricing business personal
+property. Since the STC is factoring or revising the prices on all items each
+year, prices used from this source will not be factored for inflation by the
+Assessor. Prices from the STC manual should be multiplied by the
+appropriate percent good factor (depreciation schedule) supplied by the STC
+according to age. Any deviations from the STC pricing guide must be
+documented in the Assessor's file. Invoices showing prices in arms length
+transactions, which reflect market value, will be acceptable provided all costs
+associated with installation of the equipment are included. (Renditions alone
+will not be acceptable). In the event the invoices do not reflect a market value,
+
+--- PDF page 31 of 71 ---
+
+Page 31 of 71
+then the Assessor should use the pricing guide or other documentation, which
+clearly establishes the true value of the property in question. This will usually
+be encountered when the property is purchased at a liquidation sale or other
+type of forced sale where the property is sold for less than its true value.
+b. Any prices that deviate from the STC manual must be classified using the
+middle value of the asset range life in years of the Marshall Valuation
+Service's Life Expectancy Guidelines (from IRS Publication 946). Values
+must be multiplied by the appropriate inflation factor furnished by the STC
+(based on Marshall Valuation Service) and then multiplied by the STC percent
+good tables provided by the STC.
+c. Documentation for items priced outside the manual and items not und in the
+manual shall be forwarded to the STC. The missing item(s) will be priced by
+the STC within ten (10) days from the date of receipt of the written request
+from the county with sufficient information to identify and value the item(s).
+In the event the county does not receive the appropriate price within the ten
+(10) day period, then the Assessor should use comparables or the best
+information available in arriving at the true value.
+106 Obsolescence:
+1. Functional Obsolescence: The Assessor may optionally grant an allowance for
+functional obsolescence. If the Assessor chooses to grant such an allowance in
+addition to that already contained within the normal depreciation tables, it must
+remain within the allowance contemplated in the functional obsolescence tables
+annually furnished by the STC. Only in the most extreme circumstances would an
+allowance beyond that contemplated in the tables of allowance be allowed.
+Allowance for functional obsolescence beyond the amount provided in the tables
+must be elaborately justified by the taxpayer and scrutinized by the Assessor and
+STC.
+2. Economic Obsolescence: Economic obsolescence must be proved on a case-by-
+case basis to the Tax Assessor.
+107 If the observed conditions or supporting documentation or other information regarding
+the property point to an effective age greater than or less than the actual age, the
+observed condition or evidence takes precedence over the table of depreciation.
+108 (Reserved)
+Subpart 03 Homestead Exemption
+Chapter 01 Exemptions and Reimbursements
+100 The Tax Commission performs two functions in reference to homestead exemption. The
+first function is to determine the eligibility of taxpayers who wish to obtain an exemption
+from ad valorem property taxes. The second function is to reimburse the taxing unit who
+suffers a tax loss because of its exemption.
+
+--- PDF page 32 of 71 ---
+
+Page 32 of 71
+101 EXEMPTIONS
+Homestead Exemption is a privilege offered to eligible taxpayers by the State of
+Mississippi. The exemption is not granted automatically. An application must be filed
+and each taxpayer must qualify for the exemption. There are two types of exemptions
+regular and additional.
+1. Regular
+The regular exemption is given to all eligible taxpayers. The exemption is from
+all ad valorem taxes assessed to property, limited to the first seven thousand five
+hundred dollars ($7,500) of assessed value, and limited to three hundred dollars
+($300) of actual exempted tax dollars. Any ad valorem taxes imposed on the
+assessed value of property over the first seven thousand five hundred dollars
+($7,500) must be paid. Assessed value is determined by the tax assessor of the
+county in which property is located. Homestead property is usually classified as
+Class 1 property with a 10% assessment rate; however, if any income producing
+activity is located on the property, it may be classified as Class 2 with a 15%
+assessment rate. Class 1 property is not necessarily homestead property.
+2. Additional
+Any taxpayer that qualifies for the additional exemption has an even greater
+exemption offered to them. The requirements for the additional exemption are
+detailed in Rule 3 - Applicant. The exemption is from all ad valorem taxes
+assessed to property, limited to the first seven thousand five hundred dollars
+($7,500) of assessed value. No dollar limit is placed on the actual exempted tax
+dollars. Any ad valorem taxes imposed on the assessed value of property over the
+first seven thousand five hundred dollars ($7,500) must be paid.
+102 REIMBURSEMENT
+The Tax Commission reimburses the taxing unit for each eligible and allowed taxpayer.
+The counties and the separate school districts are reimbursed for the regular exemptions.
+The municipalities are reimbursed for the additional exemptions.
+1. Requirements
+In order for a taxing unit to receive reimbursement for any tax loss suffered due to
+an allowed homestead exemption, a request must be made to the homestead
+exemption office.
+a. County
+For a county, the request consists of the ORIGINAL copies of the Certificate
+of Tax loss, the Recapitulation of Homestead Exemptions (Supplemental
+Roll), Affidavit of Rolls, and the homestead exemption applications.
+b. Municipality
+For a municipality, this request consists of the ORIGINAL copies of the
+Certificate of Tax Loss, a Municipal Recapitulation of Homestead Exemptions
+(Municipal Supplemental Roll), Affidavit of Municipal Rolls, and the
+Certified Tax Levy.
+2. When
+The reimbursement is made in two payments during the year. The first payment is
+made March 1 and is approximately one half (1/2) of the total amount to be
+reimbursed. The second payment is made September 1 and is the remainder of the
+
+--- PDF page 33 of 71 ---
+
+Page 33 of 71
+total amount due. If a school taxing unit is in need of the second payment before
+the school year begins, a Certificate of Necessity, Form 72-035, is submitted to the
+Tax Commission and the second payment will be made June 1. Reimbursement
+may be withheld until a taxing unit submits a proper request.
+3. Regular exemptions
+For each regular exemption, a total of one hundred dollars ($100) per applicant is
+reimbursed to the taxing unit. One half or fifty dollars ($50) is reimbursed for
+county taxes exempted. One-half or fifty dollars ($50) is reimbursed for school
+taxes exempted. The taxpayer is entitled to a maximum of three hundred dollars
+($300) of exemption and a minimum of six dollars ($6) of exemption; however, the
+reimbursement made to the county will always be one hundred dollars ($100) per
+applicant. Each reimbursement check is accompanied by a Notice of Distribution,
+Form 72-036. This form indicates the amount of reimbursement to the county
+general fund and the school district fund.
+4. Additional Exemptions
+For additional exemptions, the municipality in whose taxing district the applicant
+has claimed homestead property is reimbursed for the tax losses suffered. The
+actual tax loss suffered by the municipality is reimbursed with a limit of two
+hundred dollars ($200) per applicant. An eligible applicant is given his full
+exemption from the municipality; however, the reimbursement is limited to two
+hundred dollars ($200) per applicant. Each reimbursement check is accompanied
+by a Notice of Distribution, Form 72-037, which indicates the amount of
+reimbursement.
+5. Amount
+To determine the amount of reimbursement due a taxing unit, begin with the figure
+shown on the Certificate of Tax Loss, subtract all charges, and add all credits. The
+result will be the total amount of reimbursement for the year. A taxing unit is
+limited in the amount of reimbursement it can receive. The amount of
+reimbursement cannot be more than one hundred six percent (106%) of the previous
+year's reimbursement. The reimbursement cannot be less than the amount
+reimbursed the previous year unless the number of applicants has been reduced. All
+documents needed to determine the actual amount of reimbursement due are sent to
+the various taxing units.
+103 (Reserved)
+Chapter 02 Adjustments
+100 Occasionally, it becomes necessary to make adjustments to the request for reimbursement
+of tax loss. These adjustments are of three general classes, affecting the applicant and the
+taxing unit, affecting only the taxing unit, and affecting only the applicant.
+101 CAUSES TO REJECT REIMBURSEMENT
+For the purpose of this article and specifically Section 27-33-41 (c), the phrase
+"substantial particular" shall include in its meaning the following conditions. These
+conditions shall be considered, by the Tax Commission, some of the more common
+
+--- PDF page 56 of 71 ---
+
+Page 56 of 71
+c. IMPORTANT IMPORTANT IMPORTANT
+In order for the Tax Commission to accept any roll or adjustment to any roll, it
+must meet the following conditions:
+i. it must be the original
+ii. it must be completed correctly
+iii. it must be certified
+d. If the roll or adjustments does not meet the above listed conditions, the Tax
+Commission will return it for correction.
+104 (Reserved)
+Part VI, Appendix 1
+County Supplemental Roll
+Sequence NEW Column Name Field Description
+1 FEIN County's FEIN
+2 Record Type A (Add), C (Change), D (Delete)
+3 Filing Year Year to which this Homestead filing relates
+4 Primary Filer ID Type
+(SSN, ITIN, Exempt)
+This field should indicate the type of ID Number provided in Primary
+Filer ID Field. Allowed entries are limited to SSN (Social Security
+Number), ITIN (Individual Taxpayer Identification Number) or
+EXEMPT. The ID Type field should be redacted from all documents
+of public record retained by the counties.
+5 Primary Filer ID
+(SSN, ITIN, Exempt)
+The ID Number should be the same ID number submitted by the applicant
+on his application and must be either a SSN, ITIN or an dummy number
+identifying the applicant as a member of an EXEMPT class (dummy
+numbers must be issued by the DOR). The ID number field should be
+redacted from all documents of public record retained by the
+counties.
+6 Primary Filer Name
+Primary names are to be in strict alphabetical order with the last name
+first and then the given name. Applicants are to be separated by the
+school district(s) of each county. There is to be only one name per line. If
+an applicant owns more than one parcel, use the same name for each
+parcel. Do not use ditto marks or any other notation. Do not use any other
+form of the applicant's name. No estates should be listed.
+7 Primary Filer Street The address should be the same address submitted by the applicant on his
+application.
+8 Primary Filer Street2 The address should be the same address submitted by the applicant on his
+application.
+9 Primary Filer City The address should be the same address submitted by the applicant on his
+application.
+10 Primary Filer State The address should be the same address submitted by the applicant on his
+application.
+11 Primary Filer Zip The address should be the same address submitted by the applicant on his
+application.
+
+--- PDF page 57 of 71 ---
+
+Page 57 of 71
+12
+Secondary Filer ID
+Type
+(SSN, ITIN, Exempt)
+This field should indicate the type of ID Number provided in Secondary
+Filer ID Field. Allowed entries are limited to SSN (Social Security
+Number), ITIN (Individual Taxpayer Identification Number) or
+EXEMPT. The ID Type field should be redacted from all documents
+of public record retained by the counties.
+13 Secondary Filer ID
+(SSN, ITIN, Exempt)
+The ID Number should be the same ID number submitted by the applicant
+on his application and must be either a SSN, ITIN or an dummy number
+identifying the applicant as a member of an EXEMPT class (dummy
+numbers must be issued by the DOR). The ID number field should be
+redacted from all documents of public record retained by the
+counties.
+14 Secondary Filer Name Do not use ditto marks or any other notation. Do not use any other form
+of the applicant's name.
+15 Over 65 Over 65 or Disabled (Y/N)
+16 Parcel Number
+If there is more than one parcel number on the application, each parcel
+number should be shown on the supplemental roll. Only one parcel
+number should appear on each line.
+17 Number of Acres
+This column should indicate the number of acres in a parcel located
+outside a municipality. If the land is located within a municipality, the
+letter U is used. An applicant may claim a total of one hundred sixty (160)
+acres for homestead exemption.
+18 Land Assessed Value This column should include the full assessed value of all land in the
+parcel number.
+19 Building Assessed
+Value
+Only the full assessed value of all the buildings and improvements located
+on the parcel is to be included.
+20 Under 65 Allowed
+Assessed Value
+The total amount of exempt value that is allowed for taxpayers under 65
+years of age or not 100% disabled is to be shown in this column. This is
+the regular exemption. It is limited to a total of seven thousand five
+hundred dollars ($7,500) for all parcels.
+21 Disallowed Assessed
+Value
+The total amount of assessed value that is not exempted is to be shown
+here. This would include any amount of assessed value over the total
+limit of seven thousand five hundred dollars ($7,500) or any assessed
+property contained in columns 11 & 12 that does not qualify for
+homestead exemption.
+22 Under 65 Allowed
+Amount
+The dollar amount of the exemption allowed to taxpayers under 65 years
+of age and not 100% disabled, regular exemption, is reflected in this
+column. Each applicant is allowed an exemption of not more than three
+hundred dollars ($300). The amount is determined by the table in Miss
+Code Ann Section 27-33-75.
+23 Over 65 Allowed
+Amount
+The total amount of exempt value allowed for taxpayers over the age of
+65 or who are 100% disabled should be indicated in this column. This is
+the additional exemption. This exemption is also limited to seven
+thousand five hundred dollars ($7,500).
+24 MS County Code The county code of the county in which the parcel is located should be
+indicated in this column.
+25 Municipality If the parcel is located within a municipality's taxing district, indicate the
+municipality's code in this column.
+26 School District The school district in which the parcel is located should be indicated in
+this column.
+
+--- PDF page 58 of 71 ---
+
+Page 58 of 71
+Part VI, Appendix 2
+Municipal Supplemental Roll
+Sequence NEW Column Name Field Description
+1 FEIN County's FEIN
+2 Record Type A (Add), C (Change), D (Delete)
+3 Filing Year Year to which this Homestead filing relates
+4 Primary Filer ID Type
+(SSN, ITIN, Exempt)
+This field should indicate the type of ID Number provided in Primary
+Filer ID Field. Allowed entries are limited to SSN (Social Security
+Number), ITIN (Individual Taxpayer Identification Number) or
+EXEMPT. The ID Type field should be redacted from all documents
+of public record retained by the counties.
+5 Primary Filer ID
+(SSN, ITIN, Exempt)
+The ID Number should be the same ID number submitted by the
+applicant on his application and must be either a SSN, ITIN or an
+dummy number identifying the applicant as a member of an EXEMPT
+class (dummy numbers must be issued by the DOR). The ID number
+field should be redacted from all documents of public record
+retained by the counties.
+6 Primary Filer Name
+Primary names are to be in strict alphabetical order with the last name
+first and then the given name. Applicants are to be separated by the
+school district(s) of each county. There is to be only one name per line.
+If an applicant owns more than one parcel, use the same name for each
+parcel. Do not use ditto marks or any other notation. Do not use any
+other form of the applicant's name. No estates should be listed.
+7 Primary Filer Street The address should be the same address submitted by the applicant on
+his application.
+8 Primary Filer Street2 The address should be the same address submitted by the applicant on
+his application.
+9 Primary Filer City The address should be the same address submitted by the applicant on
+his application.
+10 Primary Filer State The address should be the same address submitted by the applicant on
+his application.
+11 Primary Filer Zip The address should be the same address submitted by the applicant on
+his application.
+12
+Secondary Filer ID
+Type
+(SSN, ITIN, Exempt)
+This field should indicate the type of ID Number provided in Secondary
+Filer ID Field. Allowed entries are limited to SSN (Social Security
+Number), ITIN (Individual Taxpayer Identification Number) or
+EXEMPT. The ID Type field should be redacted from all documents
+of public record retained by the counties.
+13 Secondary Filer ID
+(SSN, ITIN, Exempt)
+The ID Number should be the same ID number submitted by the
+applicant on his application and must be either a SSN, ITIN or an
+dummy number identifying the applicant as a member of an EXEMPT
+class (dummy numbers must be issued by the DOR). The ID number
+field should be redacted from all documents of public record
+retained by the counties.
+14 Secondary Filer Name Do not use ditto marks or any other notation. Do not use any other form
+of the applicant's name.
+15 Parcel Number
+If there is more than one parcel number on the application, each parcel
+number should be shown on the supplemental roll. Only one parcel
+number should appear on each line.

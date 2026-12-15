@@ -85,7 +85,9 @@ function arkansasAllocationFits(
   const context = { ...inputs, filingUnit };
   const { base, schedule, credits } = data.incomeTax;
   if (base.status !== "available" || schedule.status !== "available" || credits.status !== "available") return false;
-  const standardRule = base.programs.find(p => p.program === "ar-deduction-election-care-v1");
+  const standardRule = base.programs.find(p =>
+    ["ar-deduction-election-care-v1", "ar-resident-base-v2"].includes(p.program),
+  );
   // The aggregation below is the AR1000F ledger. New active programs need their own treatment here.
   const supported = [
     ...credits.programs,
@@ -196,7 +198,8 @@ export function careElectionOutcome(inputs: CareElectionInputs, price: Price): S
     return;
   }
   const baseRule =
-    base.status === "available" && base.programs.find(p => p.program === "ar-deduction-election-care-v1");
+    base.status === "available" &&
+    base.programs.find(p => ["ar-deduction-election-care-v1", "ar-resident-base-v2"].includes(p.program));
   const rule = credits.programs.find(p => p.program === "ar-dependent-care-v1");
   if (!rule || !baseRule) return;
   const excluded = (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
