@@ -81,7 +81,7 @@ test("#755 the newborn threshold applies to household income taxes, including th
   for (const paths of gapPaths(direct)) assert.deepEqual(paths, ["filingUnit.mississippiHeadOfFamilyResidence"]);
 });
 
-test("#696 Mississippi age 65 and blind exemptions (Form 80-100 line 8) gap on the standalone return", () => {
+test("#696 Mississippi age 65 and blind exemptions (Form 80-100 line 8) on the standalone return", () => {
   for (const [label, adult] of [
     ["age 65", { age: 65 }],
     ["age 66", { age: 66 }],
@@ -93,7 +93,17 @@ test("#696 Mississippi age 65 and blind exemptions (Form 80-100 line 8) gap on t
         ...input,
         filingUnit: { ...input.filingUnit, adults: [{ ...input.filingUnit.adults[0], ...adult }] },
       };
-      for (const paths of gapPaths(senior)) assert.deepEqual(paths, ["filingUnit.adults.age"], `${label} ${status}`);
+      if (status === "single") {
+        for (const paths of gapPaths(senior)) assert.deepEqual(paths, ["filingUnit.headOfFamilyMaintenance"], label);
+      } else {
+        const direct = completeBase(calculateStateBase(senior, options));
+        assert.equal(direct[0].taxableIncome, 35600, label);
+        assert.deepEqual(
+          [...completeBase(stateBaseCandidates(senior, options))].map(r => r.bases),
+          [direct],
+          label,
+        );
+      }
     }
   }
   // Age 64 is ordinary: Head of Family, $50,000 - $3,400 - $9,500 = $37,100 taxable.

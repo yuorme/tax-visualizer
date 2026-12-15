@@ -19,7 +19,6 @@ import {
 } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseFormula, StateBaseRuleWithCandidates } from "../../types.ts";
 import {
-  bothHaveIncome,
   federalComponents,
   federalStandard,
   highIncomeItemized,
@@ -29,6 +28,7 @@ import {
   standard,
   wageIncome,
 } from "./common.ts";
+import { residentIncome } from "./retirement.ts";
 
 export const louisiana: StateBaseFormula = context => {
   const { input, program } = context;
@@ -108,7 +108,10 @@ export const mississippiNewbornResidenceGap = "filingUnit.mississippiHeadOfFamil
 /** Project materiality threshold (#640) for that gap, from the Mississippi base program's data. */
 export function mississippiNewbornResidenceMateriality(data: JurisdictionData): number {
   const set = data.incomeTax.base;
-  const base = set.status === "available" ? set.programs.find(p => p.program === "ms-resident-base") : undefined;
+  const base =
+    set.status === "available"
+      ? set.programs.find(p => ["ms-resident-base", "ms-resident-base-v2"].includes(p.program))
+      : undefined;
   if (!base) throw new CoverageError("incomeTax.base", "Mississippi base program is missing");
   return number(base.params, "head-of-family-residence-gap-materiality", "USD/year");
 }
@@ -119,12 +122,17 @@ function mississippiAmountsForStatus(
   itemized: { deduction: number; reduction: number } | undefined,
 ) {
   const { input, program } = context;
+  const retired = program.program === "ms-resident-base-v2" ? residentIncome(context) : undefined;
+  const extra = retired
+    ? retired.people.reduce((n, p) => n + p.boxes, 0) * number(program.params, "additional-exemption", "USD/year")
+    : 0;
   return {
     filingStatus,
-    ...wageIncome(input),
+    ...(retired?.income ?? wageIncome(input)),
     deduction: itemized?.deduction ?? standard(context, filingStatus),
     itemizedReduction: itemized?.reduction ?? 0,
     exemptions:
+      extra +
       byStatus(program.params, "personal-exemption", filingStatus) +
       dependentExemptions(input, number(program.params, "dependent-exemption", "USD/year")),
   };
@@ -184,13 +192,11 @@ function mississippiAmounts(context: BaseRuleContext) {
     d => (d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible) && d.monthsInHome === 12,
   );
   const { filingStatus: federalStatus, dependents } = input.filingUnit;
-  // Form 80-100 line 8 adds an exemption for each filer who is 65 or older or blind; it is not modelled yet.
-  if (input.filingUnit.adults.some(outsideWorkingAgeCoverage)) {
+  if (context.program.program === "ms-resident-base" && input.filingUnit.adults.some(outsideWorkingAgeCoverage))
     throw new CoverageError(
       "filingUnit.adults.age",
-      "Mississippi's age 65 and blind exemptions (Form 80-100 line 8) are not modelled (#696)",
+      "The archived Mississippi formula lacks age and blind exemptions (#696)",
     );
-  }
   // Ordinary federal Head of Household filers are assumed unmarried or legally separated,
   // matching Alabama's applicant assumption and US launch scope (married filing separately is deferred).
   if (federalStatus === "single" && residentDependent) {
@@ -287,8 +293,8 @@ function reconcileMississippi(bases: readonly StateTaxBase[]): readonly StateTax
 const calculateMississippi: StateBaseRuleWithCandidates["calculate"] = context => {
   const amounts = mississippiAmounts(context);
   if (context.options.filing !== "separate-on-one-return") return [mississippiBase(context, amounts)];
-  const incomes = reconciledSpouseIncomes(context.input);
-  if (!bothHaveIncome(context.input))
+  const incomes = mississippiIncomes(context, amounts.adjustedGrossIncome);
+  if (!incomes)
     throw new CoverageError("filing", "Mississippi combined separate computations require both spouses to have income");
   const half = Math.floor(amounts.deduction / incomes.length);
   const exemptions = Math.floor(amounts.exemptions / incomes.length);
@@ -300,14 +306,31 @@ const calculateMississippi: StateBaseRuleWithCandidates["calculate"] = context =
   );
 };
 
+function mississippiIncomes(context: BaseRuleContext, total: number) {
+  const { input } = context;
+  const incomes = reconciledSpouseIncomes(input, total);
+  const retirement = context.program.program === "ms-resident-base-v2" ? residentIncome(context) : undefined;
+  const second = Math.round(retirement?.people[1].taxable ?? 0);
+  // Reconciliation puts the residual on the first return. Restore the other recipient's payment.
+  incomes[0] -= second;
+  incomes[1] += second;
+  return input.filingUnit.adults.every(
+    (a, i) =>
+      (input.workers.find(w => w.workerId === a.id)?.federalIncomeWages ?? 0) + (retirement?.people[i].taxable ?? 0) >
+      0,
+  )
+    ? incomes
+    : undefined;
+}
+
 export const mississippi: StateBaseRuleWithCandidates = {
   calculate: calculateMississippi,
   candidates(context) {
     const amounts = mississippiAmounts(context);
     const joint = { filing: "federal-unit" as const, bases: [mississippiBase(context, amounts)] };
     if (context.input.filingUnit.filingStatus !== "married-filing-jointly") return [joint];
-    const incomes = reconciledSpouseIncomes(context.input);
-    if (!bothHaveIncome(context.input)) return [joint];
+    const incomes = mississippiIncomes(context, amounts.adjustedGrossIncome);
+    if (!incomes) return [joint];
     // Taxable vectors depend only on D_i + E_i. A canonical legal decomposition covers each once,
     // avoiding the equivalent Cartesian product of deduction and exemption shares.
     const total = amounts.deduction + amounts.exemptions;

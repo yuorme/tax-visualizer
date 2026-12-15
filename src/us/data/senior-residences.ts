@@ -18,6 +18,7 @@ interface SeniorResidence {
   sales?: string;
   alaskaSalesCardAndClaim?: boolean;
   priorRefundIncome?: number;
+  alPriorIncome?: { federalTaxable: number; stateAdjusted: number };
   nhHomesteadRelief?: NonNullable<UsScenario["homeOverrides"]>["nhHomesteadRelief"];
 }
 

@@ -1,0 +1,252 @@
+Title: Arkansas Amendment 79
+URL: https://www.dfa.arkansas.gov/wp-content/uploads/faqs-2023.pdf
+Fetched: 2026-12-14
+SHA-256 of the original: ee3a9c86f7e9c5c1862bbe9babe46fbfb0c4d26885ad8731a9cc583a5f9e807f
+Publication date modified: 2023-07-28
+PDF pages: 27-32 of 41
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 27 of 41 ---
+
+24
+Table of Contents
+Chapter 8
+AMENDMENT 79 ISSUES
+1. What are the four benefits to taxpayers of Amendment 79? (1) The amendment places
+a 10% limit on year-to-year increase in value of non-homestead property. (2) The
+amendment places a 5% limit on year-to-year increase in value of a homestead property. (3)
+The amendment freezes the value of homestead property owned by a person 65 years or
+older or disabled. (4) And the amendment grants a property tax credit on a taxpayer’s
+“homestead.” Ark. Const. Amend. 79; Ark. Code Ann. § 26-26-1120–1124.
+2. What does the term “disabled” mean in the context of Amendment 79? It means a
+person who is: (1) disabled for purposes of Subchapter XIX of the Social Security Act in
+effect on January 1, 2003, for any period during the calendar year; (2) a veteran who is
+permanently and totally disabled as defined in 38 C.F.R. Part IV, as in effect on January 1
+2003; or (3) has received permanent and total disability insurance benefits for any period of
+time during the calendar year. Ark. Code Ann. § 26-26-1120.
+3. What does the term “homestead” mean in the context of Title 26 of the Arkansas
+Code and Amendment 79? The dwelling of person that is used as his or her principal
+place of residence with the contiguous land, excluding all land valued as agricultural land,
+pastureland, or timber land. It shall also mean a dwelling owned by a revocable or
+irrevocable trust and used as the principal place of residence of a person who formed the
+trust and a dwelling owned by an irrevocable trust and used as the principal place of
+residence of a beneficiary of the trust. Ark. Code Ann. § 26-26-1122.
+4. What does the term “property owner” mean in the context of Title 26 of the
+Arkansas Code and Amendment 79? It means a person who is the owner of record of
+real property or a mortgagee of real property; a buyer under a recorded contract to
+purchase real property; and a person holding a recorded life estate in real property. Ark.
+Code Ann. § 26-26-1122. It also includes a previous record owner of tax-delinquent real
+property that has vested in the state of Arkansas if the previous record owner continues to
+occupy the residence subject to his/her right of redemption. Ark. Code Ann. § 26-26-1122.
+
+--- PDF page 28 of 41 ---
+
+25
+Table of Contents
+5. If a person makes a revocable or irrevocable trust and deeds property to it but
+retains a life estate in the home and continues to occupy it as his/her principal
+place of residence, does the property qualify for the homestead tax credit? Yes. The
+important factors are that it is his/her principal place of residence and that he/she is the
+owner by way of a retained life estate or beneficiary of the trust. Ark. Code Ann. § 26-26-
+1118 and 26-26-1122.
+6. How will a county assessor learn if the maker of the trust dies? The Division of Vital
+Statistics of the department of Health is required by law to send the assessors by electronic
+mail a monthly report listing the residents of the county who have died. Ark. Code Ann. §
+26-26-1118(b)(7).
+7. What does the term “new construction” mean in the context of Title 26 of the
+Arkansas Code and Amendment 79? New construction means changes to real property
+already on the assessment roll. Ark. Code Ann. Ark. Code Ann. 26-26-1122(a)(3). New
+construction includes change in use of the property. ACD Rule 4.08.2.
+8. What does the term “newly discovered” mean in the context of Title 26 of the
+Arkansas Code and Amendment 79? It means real property that has never been on the
+assessment rolls or that has changed use. Ark. Code Ann. § 26-26-1122(a)(4); ACD Rule
+4.08.2.
+9. What does the term “substantial improvement” mean in the context of Title 26 of
+the Arkansas Code and Amendment 79? ACD has defined the term in Rule 4.08.2:
+a. Renovation, reconstruction, and refurbishment occurring to further a change in the
+use and/or class of an improvement. Upon completion of the renovation,
+reconstruction, or refurbishment the assessor shall note the change in use and
+reappraise the improvement based upon its prevailing market value in the following
+assessment year. If multiple improvements reside on the parcel, only those that
+have been renovated, reconstructed, or refurbished shall be reappraised and the
+remainder shall continue to be valued in accordance with Amendment 79, Sections
+1(b)(1), 1(c)(1) or 2(b) whichever is appropriate.
+b. Renovation, reconstruction, and refurbishment occurring that will add 25% or more
+to the contributory value of an improvement to the property. Upon completion of
+the renovation, reconstruction, or refurbishment the assessor shall note and
+document the contributory value increase and reappraise the improvement based
+upon its prevailing market value in the following assessment year. If multiple
+improvements reside on the parcel, only those that have been renovated,
+reconstructed, or refurbished shall be reappraised and the remainder shall continue
+to be valued in accordance with Amendment 79, Sections 1(b)(1), 1(c)(1) or 2(b)
+whichever is appropriate.
+c. Newly constructed and newly discovered property is assessed at full value.
+
+--- PDF page 29 of 41 ---
+
+26
+Table of Contents
+10. If a taxpayer’s non-homestead property goes up in value as a result of a reappraisal
+are his taxes based upon 20% of the total value of his property, including the
+increase? No, any increase in assessed value is limited (capped) to not increase more than
+ten percent (10%) of the assessed value of the property for the previous year, but it shall
+increase by an additional ten percent (10%) each year until it reaches that full assessed
+value. Ark. Const. Amend. 79, § 1(b)(1). This provision does not apply to newly discovered
+real property, new construction, or substantial improvement to real property. Ark. Const.
+Amend. 79, § 1(b)(2).
+11. Is the increase in assessed value of agricultural land, pastureland and timber land
+also capped at ten percent (10%) of the assessed value of the property for the
+previous year? Yes, agricultural land is not homestead property and is therefore capped at
+ten percent (10%). Ark. Const. Amend. 79, § 1.
+12. If a homeowner’s principal place of residence (homestead), goes up in assessed
+value as a result of a reappraisal, are his taxes based upon 20% of the total value of
+his property, including the increase? No, any increase in value is limited (capped) to not
+more than five percent (5%) of the assessed value of the property for the previous year, but
+it shall increase by an additional five percent (5%) each year until it reaches that full
+assessed value. This provision does not apply to newly discovered real property, new
+construction, or substantial improvement to real property. Ark. Const. Amend. 79, § 1.
+13. If the assessed value of a property has either a five percent (5%) or a ten percent
+(10%) cap but the owner adds an improvement, does his value increase more than
+the applicable five (5%) or ten (10%) would provide for? Yes, the applicable current
+five (5%) or ten percent (10%) increase would be added to the previous assessed value and
+twenty percent (20%) of the value of the improvement would be added to the taxpayer’s
+assessed value of his property and taxed accordingly. Ark. Code Ann. § 26-26-1122.
+14. If a taxpayer who is disabled or sixty-five (65) years of age or older purchases or
+constructs a new homestead, how does the assessed value of his/her new
+homestead cease to increase (freeze)? The property shall be assessed at its actual value
+as of the following January 1 after the purchase or construction date and any applicable
+freeze would be imposed after that January 1 reassessment date. Ark. Code Ann. § 26-26-
+1123. The assessed value of any substantial improvements to real property, as defined in
+ACD Rule 4.08.2, is added to the frozen assessed value and the new assessed value is then
+frozen. Ark. Code Ann. § 26-26-1124.
+15. Is a person who would otherwise qualify for receiving, or continuing to receive, a
+freeze on the assessed value of his/her homestead property automatically
+disqualified because he/she resides in a nursing home? No, pursuant to Ark. Const.
+Amend. 79, § 1(d)(2); Ark. Code Ann. § 26-26-1124(b).
+
+--- PDF page 30 of 41 ---
+
+27
+Table of Contents
+16. If a homeowner, whose homestead value is frozen, conveys the homestead to a
+revocable or irrevocable trust which he/she formed and continues to maintain the
+property as a principal place of residence, is the freeze removed? No, the transfer was
+to an entity that qualified for the freeze because the term “homestead” as used in
+Amendment 79 includes a dwelling owned by a revocable trust and is used as the principal
+place of residence of the person who formed the trust. Ark. Code Ann. § 26-26-1122.
+17. If a homeowner, whose homestead value is frozen, transfers the homestead to a
+third person but retains a life estate interest in the property and continues to
+maintain the property as his/her principal place of residence, should the freeze be
+removed? No. Ark. Code Ann. § 26-26-1123.
+18. If an owner becomes qualified for a freeze on the assessed value of his property at
+any time before July 1, is the value frozen at the previous year’s assessed value or at
+the current year’s assessed value? The current year’s assessed value. Once the
+assessments are complete on July 1, the assessed value of the property will relate back to
+January 1 and the assessed value on the date of qualification will be known and is the value
+to be frozen. Ark. Code Ann. § 26-26-1305.
+19. A parcel of real property with a freeze on assessed value is sold to a buyer who is
+not qualified for a freeze and in the same year that person sells it to a person who is
+qualified, what happens to the assessed value of the property? The property had a
+freeze on it and the taxes for the year were established as of January 1 and will not change
+until January 1 of the next year. When the qualified buyer bought the property, it had a
+frozen value and that value continued interrupted for that year. Ark. Const. Amend. 79, §
+1(d)(1).
+20. Where property not involving an assessed value freeze situation is purchased and
+the property has a five percent (5%) or ten percent (10%) growth cap at the time of
+purchase, are such caps removed and the property assessed at 20% of full value as
+of January 1, the following year? Yes. Ark. Code Ann. § 26-26-1123.
+21. If a homeowner conveys a future interest in the real property while retaining a life-
+estate for himself, are any existing caps removed and the property assessed at 20%
+of full value as of January 1, the following year? No. Ark. Code Ann. § 26-26-1123(c).
+22. When the assessed value of a property has a freeze or a five percent (5%) or ten
+percent (10%) cap on it and the property is purchased by a person who does not use
+it as his/her homestead or is not sixty-five (65) years of age or disabled is the freeze
+or cap lifted and the property assessed at twenty percent (20%) of full market value?
+Yes, on January 1 the following year. Ark. Code Ann. § 26-26-1122.
+23. When the assessed value of a property is frozen and the property is purchased by a
+person who uses it as his homestead and is sixty-five (65) years of age or disabled, is
+the freeze lifted and the property assessed at twenty percent (20%) of full market
+value? Yes. The purchaser may be entitled to a freeze, but the new freeze will be at twenty
+percent of market value on the following January 1 Ark. Code Ann. § 26-26-1123–1124.
+
+--- PDF page 31 of 41 ---
+
+28
+Table of Contents
+24. When the assessed value of a property is not frozen but does have a five percent
+(5%) or ten percent (10%) cap and the property is purchased by a person who uses it
+as his/her homestead and is sixty-five (65) years of age or disabled does the
+assessed value continue to go up at the rate of five percent (5%) or ten (10%) a year?
+No. The assessor shall assess the real property at its full market value as of the following
+January 1 unadjusted by any limitation in the assessed value in Amendment 79. Ark. Code
+Ann. § 26-26-1124.
+25. What are the limits on the amount of the homestead tax credit? Credit amount is
+determined by the General Assembly, but taxpayer may not receive more than the
+amount of tax owed. Ark. Code Ann. § 26-26-1118.
+26. Must the property owner register proof of eligibility for the homestead tax credit
+with the county assessor? Yes, on or before October 15 of the year after the assessment.
+The registration may be attached to the deed or other instrument conveying an interest in
+real property and filed with the circuit clerk, who shall remit it to the county assessor; or the
+taxpayer may submit the registration directly to the assessor. The property must qualify for
+the credit before January 1 of the year following the assessment year. Ark. Code Ann. § 26-
+26-1118.
+27. Is the homestead tax credit personal to the property owner? No, it attaches to the
+property and relates back to January 1 and stays attached to the property for the entire year
+regardless of any change in use of the property and regardless of whose hands the property
+passes into and regardless of who gets the tax bill or who pays the tax. Ark. Code Ann. §
+26-26-1118(b).
+28. If a person purchases a parcel of real estate that has a tax credit on it, does the
+credit remain on the property even though the new owner does not use it as his
+principal place of residence? Yes, once a parcel of real property is determined to be
+eligible for the property tax credit, the parcel shall remain eligible for that year regardless of
+a change in use during that year. Ark. Code Ann. § 26-26-1118(b)(4). The assessor will
+remove the credit the following January 1.
+29. If there is no tax credit on a parcel of real property and it is purchased by a person
+who has not claimed a credit on another parcel of real property and he files a claim
+with the assessor and lives on the property as his principal place of residence, are
+the taxes for that year adjusted to reflect the credit? Yes, once a parcel of real property
+is determined to be eligible for the property tax credit, the parcel shall remain eligible for
+that year regardless of a change in use during that year. Ark. Code Ann. § 26-26-1118(b)(4).
+30. If a property owner has claimed a homestead tax credit for the year but he buys
+another parcel that he uses as his principal place of residence, is he entitled to claim
+a homestead tax credit on the new property the same year? No, a property owner shall
+claim no more than one homestead tax credit for any one year. Ark. Code Ann. § 26-26-
+1119.
+
+--- PDF page 32 of 41 ---
+
+29
+Table of Contents
+31. Must a parcel of real property qualify as a homestead prior to January 1 of the year
+after the assessment to be eligible for the homestead credit? Yes, but once it qualifies
+it remains eligible for the entire year regardless of a change in ownership or a change in use
+and regardless of who or what entity pays the tax. Ark. Code Ann. § 26-26-1118.
+32. May the parties to a transfer of the real property prorate the homestead tax credit as
+between themselves? Yes. Ark. Code Ann. § 26-26-1118.
+33. Must the purchaser of real property notify the assessor of any new use of the
+property? Yes, and the notification may be by affidavit provided by the purchaser, or a
+form provided by the county assessor. Ark. Code Ann. § 26-26-1118.
+34. Can a taxpayer claim more than one homestead tax credit in any one year? No, if a
+taxpayer has a credit on a homestead and buys another and uses it as his/her homestead,
+he/she is precluded from claiming a credit on the second homestead. However, if the
+second property already has a credit on it when he/she buys it, the credit stays, and he/she
+is not guilty of claiming two credits in one year. Ark. Code Ann. § 26-26-1119.
+35. Can a husband claim a homestead credit on one residence and his wife claim a
+homestead credit on another residence, even if one property is titled in the name of
+one spouse and the other is titled in the name of the other spouse? No, because one
+of the properties would not be the principal residence of the owner. Ark. Code Ann. § 26-
+26-1118.
+36. Is one tenant in common precluded from claiming a homestead credit on the
+residence he/she occupies as his/her principal place of residence just because the
+other tenant in common already has a residence that he/she receives a homestead
+credit on? No, as long as one tenant in common can prove that he/she maintains one of
+the homes as his/her principal place of residence and the other tenant in common can
+prove that he/she maintains the other home as his/her principal place of residence, and
+they separately claim a credit for their respective homes. Ark. Code Ann. § 26-26-1119.
+37. Must the county assessor apply penalties to the taxpayer who claims a homestead
+tax credit on a second parcel of real property? Yes, however, it is the second claim that
+is the offense, and the penalty is applied to the second property. The decision of the
+assessor is appealable within 30 days to the county court and the decision of the county
+court is appealable within 30 days by the taxpayer or the assessor to the circuit court. Ark.
+Code Ann. § 26-26-1119.

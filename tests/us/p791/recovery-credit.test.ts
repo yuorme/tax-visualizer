@@ -48,6 +48,8 @@ test("each NJ sales cell uses its elected ANCHOR recovery in every comparison co
   }
   assert.deepEqual(affected.sort(), [
     "US-AK",
+    "US-AL",
+    "US-AR",
     "US-AZ",
     "US-CA",
     "US-CO",
@@ -59,6 +61,7 @@ test("each NJ sales cell uses its elected ANCHOR recovery in every comparison co
     "US-IN",
     "US-MA",
     "US-MO",
+    "US-MS",
     "US-ND",
     "US-NJ",
     "US-NM",

@@ -71,7 +71,7 @@ test(`${label} files match collector commit 89bcccf except the reviewed Mississi
   for (const file of imports.files) {
     const bytes = fs.readFileSync(path.join(root, file.path));
     const reviewed = file.path === "data/us/2026/south-central/MS.yaml";
-    if (reviewed) assert.equal(file.change, "#764 code 44");
+    if (reviewed) assert.equal(file.change, "#764 code 44, #836");
     const hash = createHash("sha256").update(bytes).digest("hex");
     assert.equal(hash, reviewed ? file.productionSha256 : file.sha256, file.path);
     assert.equal(hash !== file.sha256, reviewed, file.path);

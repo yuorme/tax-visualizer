@@ -637,9 +637,30 @@ caught only by reference assertions. The engine takes the medical floor from fed
 - Combined-return goldens and probes depend on the engine keeping the first lowest-tax split. Every tied split gives
   the same tax, so the probes pin totals only.
 - Separate returns (two returns) are not modelled; they are never cheaper than the best combined split.
-- Age 65 and blind exemptions are outside the scenario contract, which caps adults at 64.
+- See the [senior worksheet](p836.md) for the additional age and blind boxes in Form 80-105 line 8.
 - The column's estimates stay flagged: the carried 2025 filing-unit and itemization instructions, the Tax Foundation
   local sales rate, the zero local-income inference, and the ACS, FHWA and IRS proxies. [Collector note][collector-note]
+
+## Senior acceptance rows for batches 2–4
+
+These 2026 signed annual amounts include all taxes in USD. They were previously incomplete.
+The [independent calculations](p836.md) cover both tenures, elections and assumed parcel histories.
+The [new tests](../../../../tests/us/p836/returns.test.ts) check the annual amounts and separate state returns.
+
+| Home | Profile | Renter | Owner |
+| --- | --- | ---: | ---: |
+| AL | Single retired | 1924.33 | 3084.33 |
+| AL | Joint retired | 2553.73 | 3713.73 |
+| AL | Single working | 35369.55 | 36469.55 |
+| AL | Joint working | 13078.84 | 14213.84 |
+| AR | Single retired | 1257.81 | 2657.81 |
+| AR | Joint retired | 1875.44 | 3275.44 |
+| AR | Single working | 34957.39 | 36357.39 |
+| AR | Joint working | 11911.17 | 13311.17 |
+| MS | Single retired | 1283.11 | 2683.11 |
+| MS | Joint retired | 1999.41 | 3399.41 |
+| MS | Single working | 34089.19 | 35489.19 |
+| MS | Joint working | 11730.44 | 13130.44 |
 
 [collector]: https://github.com/yuorme/tax-visualizer/pull/443
 [collector-note]: https://github.com/yuorme/tax-visualizer/blob/89bcccffca9837c80d18a55f3b03a8ae8230ddb5/docs/verification/2026/us/p4-sc.md
