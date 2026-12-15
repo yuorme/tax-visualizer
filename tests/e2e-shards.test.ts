@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
+import vm from "node:vm";
+
+import { parse } from "yaml";
 import {
   assertCountryLinkInventory,
   assertE2eShardCoverage,
@@ -13,6 +16,23 @@ import {
   planE2eShards,
   readE2eTimings,
 } from "../scripts/e2e-shards.ts";
+import { shardNames } from "../scripts/test-shards.ts";
+
+// Preserve the pre-split suite even if a file, its registration and timing are all deleted.
+test("the original standalone browser specs remain in the disk inventory", () => {
+  const files = discoverCountryLinkFiles();
+  for (const required of [
+    "tests/us/p2/legacy-link.mjs",
+    "tests/us/p9a/switch-country.mjs",
+    "tests/us/p9b/edit-household.mjs",
+    "tests/us/p9c/edit-topics.mjs",
+    "tests/us/p9d/select-region.mjs",
+    "tests/us/p826/editor.mjs",
+    "tests/e2e/us/730/retirement-care.mjs",
+    "tests/e2e/us/p12/pair-view.mjs",
+  ])
+    assert.ok(files.includes(required), `Missing required browser spec: ${required}`);
+});
 
 test("every US e2e spec on disk is registered and assigned to exactly one shard", () => {
   assertCountryLinkInventory();
@@ -28,6 +48,280 @@ test("every US e2e spec on disk is registered and assigned to exactly one shard"
   // Deterministic regardless of input order.
   assert.deepEqual(plan, planE2eShards([...countryLinkSpecs].toReversed()));
 });
+
+type Env = Record<string, string>;
+interface Step {
+  if?: string;
+  run?: string;
+  uses?: string;
+  env?: Env;
+}
+interface WorkflowJob {
+  if?: string;
+  env?: Env;
+  strategy?: { matrix: Record<string, string[] | Env[]> };
+  steps: Step[];
+}
+
+const workflow = parse(readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8")) as {
+  env?: Env;
+  jobs: Record<string, WorkflowJob>;
+};
+
+// YAML parsing expands the shared step aliases. Count every reference, even when the
+// parsed objects are identical. Reject unsupported execution paths instead of ignoring them.
+const browserJobs = [...e2eFeatureShardNames, "e2e-desktop", "e2e-responsive"];
+const stepCounts = new Map([
+  ["scope", 3],
+  ["docs", 3],
+  ["node-static", 7],
+  ["check", 6],
+  ["deploy", 4],
+  ...shardNames.map(id => [id, 4] as const),
+  ...browserJobs.map(id => [id, 9] as const),
+]);
+
+function matrixRows(matrix: Record<string, string[] | Env[]>) {
+  const { include = [], exclude = [], ...axes } = matrix;
+  // CI has no matrix jobs. Only simple axes or explicit rows have unambiguous routing here.
+  assert.ok(!exclude.length && !(include.length && Object.keys(axes).length), "unsupported matrix combination");
+  if (include.length) return include as Env[];
+  let rows: Env[] = [{}];
+  for (const [key, values] of Object.entries(axes)) {
+    rows = rows.flatMap(row => values.map(value => ({ ...row, [key]: String(value) })));
+  }
+  return rows;
+}
+
+function resolveExpressions(run: string, env: Env, matrix: Env) {
+  return run.replace(
+    /\$\{\{\s*(env|matrix)\.(\w+)\s*\}\}/g,
+    (match, source, key) => (source === "env" ? env : matrix)[key] ?? match,
+  );
+}
+
+// Actions resolves expressions before the shell expands variables.
+function command(run: string, id: string, matrix: Env, ...layers: (Env | undefined)[]) {
+  const env: Env = {};
+  for (const layer of layers) {
+    const resolved = Object.entries(layer ?? {}).map(([key, value]) => [
+      key,
+      resolveExpressions(String(value), env, matrix),
+    ]);
+    Object.assign(env, Object.fromEntries(resolved));
+  }
+  env.GITHUB_JOB = id;
+  return resolveExpressions(run, env, matrix).replace(
+    /\$\{(\w+)\}|\$(\w+)/g,
+    (match, braced, bare) => env[braced ?? bare] ?? match,
+  );
+}
+
+const countryStep = {
+  if: "startsWith(github.job, 'e2e-features-')",
+  run: 'npm run e2e:country-links -- "$GITHUB_JOB"',
+};
+
+const scripts: Record<string, string> = JSON.parse(
+  readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+).scripts;
+const workflows = readdirSync(new URL("../.github/workflows/", import.meta.url)).filter(file => /\.ya?ml$/i.test(file));
+
+// Only reviewed command bodies can be counted statically. Changing one to a shell
+// conditional, a nested npm command or a different runner requires updating this contract.
+const ciScripts = new Map([
+  ["lint", "biome check --error-on-warnings && node scripts/check-docs.mjs"],
+  ["typecheck", "tsc -p ."],
+  ["build", "node --import tsx scripts/build.ts"],
+  ["test:shard", "node scripts/test-shards.ts"],
+  ["e2e:inventory", "node tests/e2e/check-inventory.mjs"],
+  ["e2e:country-links", "node scripts/e2e-shards.ts"],
+  ["e2e", "node tests/e2e/smoke.mjs"],
+]);
+
+function resolveNpm(run: string, npmScripts: typeof scripts) {
+  if (run === "npm ci") {
+    for (const hook of [
+      "preinstall",
+      "install",
+      "postinstall",
+      "prepublish",
+      "preprepare",
+      "prepare",
+      "postprepare",
+      "dependencies",
+    ]) {
+      assert.equal(npmScripts[hook], undefined, `unexpected npm script ${hook} during npm ci`);
+    }
+    return run;
+  }
+  if (!/\bnpm\b/.test(run)) return run;
+  const match = /^npm run ["']?([\w:-]+)["']?(?: -- ([\w:"' ${}.-]+))?$/.exec(run);
+  assert.ok(match, `unrecognized npm script invocation: ${run}`);
+  const [, name, args] = match;
+  const body = npmScripts[name];
+  assert.ok(body && ciScripts.has(name), `undeclared npm script ${name}`);
+  assert.equal(body, ciScripts.get(name), `changed npm script ${name}`);
+  for (const hook of [`pre${name}`, `post${name}`]) {
+    assert.equal(npmScripts[hook], undefined, `unexpected npm script ${hook}`);
+  }
+  return args ? `${body} ${args}` : body;
+}
+
+function assertWorkflow({ jobs, env }: typeof workflow, npmScripts = scripts, workflowFiles = workflows) {
+  assert.deepEqual(workflowFiles, ["ci.yml"], "review new launch paths in the workflow inventory");
+  const plan = planE2eShards();
+  const expected = discoverCountryLinkFiles();
+  const invocations: { shard: (typeof plan)[number]; condition: string }[] = [];
+  for (const [id, job] of Object.entries(jobs)) {
+    assert.ok(job.steps, `${id} uses an undeclared reusable workflow`);
+    const steps: Step[] = [];
+    for (const matrix of matrixRows(job.strategy?.matrix ?? {})) {
+      for (const step of job.steps) {
+        if (step.uses) {
+          assert.match(step.uses, /^actions\/(checkout|setup-node|cache|upload-pages-artifact|deploy-pages)@v\d+$/, id);
+          continue;
+        }
+        assert.ok(step.run, id);
+        const run = command(step.run, id, matrix, env, job.env, step.env);
+        const resolved = resolveNpm(run, npmScripts);
+        if (!/e2e:country-links|e2e-shards\.ts/.test(run) && !resolved.includes("e2e-shards.ts")) continue;
+        steps.push(step);
+        assert.deepEqual(step, countryStep, `${id} unexpected command: ${run}`);
+        if (!id.startsWith("e2e-features-")) continue;
+        assert.equal(run, `npm run e2e:country-links -- "${id}"`, id);
+        const launcher = /^node scripts\/e2e-shards\.ts "([^"]+)"$/.exec(resolved);
+        assert.ok(launcher, `unexpected shard launcher: ${resolved}`);
+        const shard = plan.find(shard => shard.name === launcher[1]);
+        assert.ok(shard, `unexpected feature job ${id}`);
+        assert.equal(job.if, "needs.scope.outputs.scope != 'docs'", id);
+        invocations.push({ shard, condition: job.if });
+      }
+    }
+    assert.equal(job.steps.length, stepCounts.get(id), `${id} undeclared job or steps`);
+    if (browserJobs.includes(id)) {
+      assert.deepEqual(steps, [countryStep], `${id} must have exactly one guarded country-link command`);
+      assert.equal(job.strategy?.matrix, undefined, `${id} must run as a single job`);
+    }
+  }
+  assert.deepEqual(Object.keys(jobs).sort(), [...stepCounts.keys()].sort());
+  for (const scope of ["docs", "ca", "us", "shared"]) {
+    const active: typeof plan = invocations
+      .filter(({ condition }) => vm.runInNewContext(condition, { needs: { scope: { outputs: { scope } } } }))
+      .map(({ shard }) => shard);
+    assert.deepEqual(
+      active.map(shard => shard.name).sort(),
+      scope === "docs" ? [] : e2eFeatureShardNames.toSorted(),
+      scope,
+    );
+    assert.deepEqual(active.flatMap(shard => shard.specs).sort(), scope === "docs" ? [] : expected, scope);
+  }
+}
+
+test("workflow runs each feature shard and each standalone spec exactly once per application scope", () => {
+  assertWorkflow(workflow);
+});
+
+for (const [name, body] of [
+  [
+    "poste2e:country-links",
+    'if [ "$GITHUB_JOB" = e2e-features-3 ]; then node scripts/e2e-shards.ts e2e-features-2; fi',
+  ],
+  ["e2e:country-links", 'if [ "$GITHUB_JOB" = e2e-features-3 ]; then exit 0; fi; node scripts/e2e-shards.ts'],
+  ["prebuild", "npm run e2e:country-links"],
+  ["prepare", "npm run e2e:country-links"],
+  ["build", "npm run e2e:country-links && node --import tsx scripts/build.ts"],
+]) {
+  test(`npm script ${name} cannot replay or skip a feature shard`, () => {
+    assert.throws(() => assertWorkflow(workflow, { ...scripts, [name]: body }), new RegExp(`npm script ${name}\\b`));
+  });
+}
+
+test("a second workflow cannot launch additional shards outside the CI inventory", () => {
+  assert.throws(() => assertWorkflow(workflow, scripts, [...workflows, "replay.yaml"]), /workflow inventory/);
+});
+
+for (const file of [
+  "tests/us/p2/.review-spec",
+  "tests/e2e/results-benchmark.mjs",
+  "tests/e2e/helpers/edit-dc-care.mjs",
+]) {
+  test(`a standalone browser spec cannot hide at ${file}`, t => {
+    const root = mkdtempSync(join(tmpdir(), "tax-e2e-hidden-"));
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    mkdirSync(dirname(join(root, file)), { recursive: true });
+    writeFileSync(join(root, file), readFileSync(new URL("./us/p2/legacy-link.mjs", import.meta.url)));
+    assert.throws(() => assertCountryLinkInventory(root, []), /Unregistered US e2e spec files/);
+  });
+}
+
+test("registered symlinks cannot schedule the same real spec on two shards", t => {
+  const root = mkdtempSync(join(tmpdir(), "tax-e2e-alias-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const spec = "tests/us/p9c/edit-topics.mjs";
+  const alias = "tests/us/p9c/alias.mjs";
+  mkdirSync(dirname(join(root, spec)), { recursive: true });
+  writeFileSync(join(root, spec), "// stub\n");
+  symlinkSync("edit-topics.mjs", join(root, alias));
+  assert.throws(() => assertCountryLinkInventory(root, [spec, alias]), /same real file/);
+});
+
+test("a second job cannot rerun a shard through an npm script environment variable", () => {
+  const copy = structuredClone(workflow);
+  copy.jobs.extra = {
+    if: "needs.scope.outputs.scope != 'docs'",
+    env: { COUNTRY_LINK_SCRIPT: "e2e:country-links" },
+    steps: [{ run: 'npm run "$COUNTRY_LINK_SCRIPT" -- e2e-features-2' }],
+  };
+  assert.throws(() => assertWorkflow(copy), /extra unexpected command: npm run "e2e:country-links" -- e2e-features-2/);
+});
+
+test("shared browser steps cannot repeat a shard through a matrix and step env", () => {
+  const copy = structuredClone(workflow);
+  const job = copy.jobs["e2e-features-1"];
+  job.strategy = { matrix: { include: [{ script: "build" }, { script: "e2e:country-links" }] } };
+  job.steps.push({ env: { SCRIPT: `\${{ matrix.script }}` }, run: `npm run "\${SCRIPT}" -- e2e-features-2` });
+  assert.throws(() => assertWorkflow(copy), /unexpected command: npm run "e2e:country-links"/);
+});
+
+test("a second matrix row cannot replay the canonical browser steps", () => {
+  const copy = structuredClone(workflow);
+  copy.jobs["e2e-features-3"].strategy = { matrix: { copy: ["a", "b"] } };
+  assert.throws(() => assertWorkflow(copy), /e2e-features-3 must have exactly one/);
+});
+
+test("an opaque extra job or reusable action requires explicit review", () => {
+  const copy = structuredClone(workflow);
+  copy.jobs.extra = { steps: [{ run: "./repeat.sh" }] };
+  assert.throws(() => assertWorkflow(copy), /extra undeclared job or steps/);
+  copy.jobs.extra.steps = [{ uses: "./.github/actions/repeat" }];
+  assert.throws(() => assertWorkflow(copy), /extra/);
+});
+
+test("standalone discovery covers JS and TS variants throughout the project", t => {
+  const root = mkdtempSync(join(tmpdir(), "tax-e2e-extensions-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const files = ["js", "jsx", "mjs", "cjs", "ts", "tsx", "mts", "cts"].map(ext => `browser/example.${ext}`);
+  files.push("tests/elsewhere/standalone", "scripts/browser/spec.ts", "tests/browser/example.test.ts");
+  for (const file of files) {
+    mkdirSync(dirname(join(root, file)), { recursive: true });
+    writeFileSync(join(root, file), "// stub\n");
+  }
+  assert.deepEqual(discoverCountryLinkFiles(root), files.sort());
+});
+
+for (const moved of ["tests/us/p2/legacy-link.js", "tests/browser/p2/legacy-link.mjs"]) {
+  test(`dropping the registry and timing entries cannot hide ${moved}`, t => {
+    const root = mkdtempSync(join(tmpdir(), "tax-e2e-move-"));
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    const remaining = countryLinkSpecs.filter(spec => spec !== "tests/us/p2/legacy-link.mjs");
+    for (const file of [...remaining, moved]) {
+      mkdirSync(dirname(join(root, file)), { recursive: true });
+      writeFileSync(join(root, file), "// stub\n");
+    }
+    assert.throws(() => assertCountryLinkInventory(root, remaining), /Unregistered US e2e spec files/);
+  });
+}
 
 test("e2e shards balance measured spec durations using longest-first assignment", () => {
   const timings = new Map([
@@ -86,6 +380,19 @@ test("assertCountryLinkInventory rejects unregistered or missing spec files", t 
     () => assertCountryLinkInventory(root, [...countryLinkSpecs, "tests/us/missing.mjs"]),
     /Missing country-link spec on disk: tests\/us\/missing\.mjs/,
   );
+});
+
+test("inventory includes standalone specs in helper directories and dotfiles", t => {
+  const root = mkdtempSync(join(tmpdir(), "tax-e2e-discovery-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const moved = "tests/e2e/helpers/legacy-link.mjs";
+  const hidden = "tests/us/.new.mjs";
+  for (const file of [moved, hidden, "tests/e2e/helpers/edit-dc-care.mjs"]) {
+    mkdirSync(dirname(join(root, file)), { recursive: true });
+    writeFileSync(join(root, file), "// stub\n");
+  }
+  assert.deepEqual(discoverCountryLinkFiles(root), [moved, hidden]);
+  assert.throws(() => assertCountryLinkInventory(root, []), /Unregistered US e2e spec files/);
 });
 
 test("an untimed spec gets the mean measured duration", () => {
