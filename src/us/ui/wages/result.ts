@@ -103,13 +103,13 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
     const override = miCity?.wageOverride;
     const split =
       override &&
-      `${cents.format(override.wageTax)} on wages at ${quantity.format(override.percent)}% (User-entered) · ${cents.format(override.retirementTax)} on retirement (City returns)`;
+      `${cents.format(override.wageTax)} on wages at ${override.percent}% (User-entered) · ${cents.format(override.retirementTax)} on retirement (City returns)`;
     const rate = miCity
       ? `${miCity.effectivePercentOfGross !== undefined ? ` at ${quantity.format(miCity.effectivePercentOfGross)}%` : ""} · City returns`
       : ct40
         ? " · CT-40"
         : input.status === "available" && input.unit === "percent"
-          ? ` at ${quantity.format(input.value)}%`
+          ? ` at ${id === "city-income" && input.origin === "User-entered" ? input.value : quantity.format(input.value)}%`
           : "";
     const origin = input.status === "available" ? ` · ${input.origin}` : "";
     const amount = element("dd");
