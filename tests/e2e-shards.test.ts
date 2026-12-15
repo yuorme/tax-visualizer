@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
@@ -122,7 +122,54 @@ const countryStep = {
   run: 'npm run e2e:country-links -- "$GITHUB_JOB"',
 };
 
-function assertWorkflow({ jobs, env }: typeof workflow) {
+const scripts: Record<string, string> = JSON.parse(
+  readFileSync(new URL("../package.json", import.meta.url), "utf8"),
+).scripts;
+const workflows = readdirSync(new URL("../.github/workflows/", import.meta.url)).filter(file => /\.ya?ml$/i.test(file));
+
+// Only reviewed command bodies can be counted statically. Changing one to a shell
+// conditional, a nested npm command or a different runner requires updating this contract.
+const ciScripts = new Map([
+  ["lint", "biome check --error-on-warnings && node scripts/check-docs.mjs"],
+  ["typecheck", "tsc -p ."],
+  ["build", "node --import tsx scripts/build.ts"],
+  ["test:shard", "node scripts/test-shards.ts"],
+  ["e2e:inventory", "node tests/e2e/check-inventory.mjs"],
+  ["e2e:country-links", "node scripts/e2e-shards.ts"],
+  ["e2e", "node tests/e2e/smoke.mjs"],
+]);
+
+function resolveNpm(run: string, npmScripts: typeof scripts) {
+  if (run === "npm ci") {
+    for (const hook of [
+      "preinstall",
+      "install",
+      "postinstall",
+      "prepublish",
+      "preprepare",
+      "prepare",
+      "postprepare",
+      "dependencies",
+    ]) {
+      assert.equal(npmScripts[hook], undefined, `unexpected npm script ${hook} during npm ci`);
+    }
+    return run;
+  }
+  if (!/\bnpm\b/.test(run)) return run;
+  const match = /^npm run ["']?([\w:-]+)["']?(?: -- ([\w:"' ${}.-]+))?$/.exec(run);
+  assert.ok(match, `unrecognized npm script invocation: ${run}`);
+  const [, name, args] = match;
+  const body = npmScripts[name];
+  assert.ok(body && ciScripts.has(name), `undeclared npm script ${name}`);
+  assert.equal(body, ciScripts.get(name), `changed npm script ${name}`);
+  for (const hook of [`pre${name}`, `post${name}`]) {
+    assert.equal(npmScripts[hook], undefined, `unexpected npm script ${hook}`);
+  }
+  return args ? `${body} ${args}` : body;
+}
+
+function assertWorkflow({ jobs, env }: typeof workflow, npmScripts = scripts, workflowFiles = workflows) {
+  assert.deepEqual(workflowFiles, ["ci.yml"], "review new launch paths in the workflow inventory");
   const plan = planE2eShards();
   const expected = discoverCountryLinkFiles();
   const invocations: { shard: (typeof plan)[number]; condition: string }[] = [];
@@ -137,12 +184,15 @@ function assertWorkflow({ jobs, env }: typeof workflow) {
         }
         assert.ok(step.run, id);
         const run = command(step.run, id, matrix, env, job.env, step.env);
-        if (!/e2e:country-links|e2e-shards\.ts/.test(run)) continue;
+        const resolved = resolveNpm(run, npmScripts);
+        if (!/e2e:country-links|e2e-shards\.ts/.test(run) && !resolved.includes("e2e-shards.ts")) continue;
         steps.push(step);
         assert.deepEqual(step, countryStep, `${id} unexpected command: ${run}`);
         if (!id.startsWith("e2e-features-")) continue;
         assert.equal(run, `npm run e2e:country-links -- "${id}"`, id);
-        const shard = plan.find(shard => shard.name === id);
+        const launcher = /^node scripts\/e2e-shards\.ts "([^"]+)"$/.exec(resolved);
+        assert.ok(launcher, `unexpected shard launcher: ${resolved}`);
+        const shard = plan.find(shard => shard.name === launcher[1]);
         assert.ok(shard, `unexpected feature job ${id}`);
         assert.equal(job.if, "needs.scope.outputs.scope != 'docs'", id);
         invocations.push({ shard, condition: job.if });
@@ -170,6 +220,50 @@ function assertWorkflow({ jobs, env }: typeof workflow) {
 
 test("workflow runs each feature shard and each standalone spec exactly once per application scope", () => {
   assertWorkflow(workflow);
+});
+
+for (const [name, body] of [
+  [
+    "poste2e:country-links",
+    'if [ "$GITHUB_JOB" = e2e-features-3 ]; then node scripts/e2e-shards.ts e2e-features-2; fi',
+  ],
+  ["e2e:country-links", 'if [ "$GITHUB_JOB" = e2e-features-3 ]; then exit 0; fi; node scripts/e2e-shards.ts'],
+  ["prebuild", "npm run e2e:country-links"],
+  ["prepare", "npm run e2e:country-links"],
+  ["build", "npm run e2e:country-links && node --import tsx scripts/build.ts"],
+]) {
+  test(`npm script ${name} cannot replay or skip a feature shard`, () => {
+    assert.throws(() => assertWorkflow(workflow, { ...scripts, [name]: body }), new RegExp(`npm script ${name}\\b`));
+  });
+}
+
+test("a second workflow cannot launch additional shards outside the CI inventory", () => {
+  assert.throws(() => assertWorkflow(workflow, scripts, [...workflows, "replay.yaml"]), /workflow inventory/);
+});
+
+for (const file of [
+  "tests/us/p2/.review-spec",
+  "tests/e2e/results-benchmark.mjs",
+  "tests/e2e/helpers/edit-dc-care.mjs",
+]) {
+  test(`a standalone browser spec cannot hide at ${file}`, t => {
+    const root = mkdtempSync(join(tmpdir(), "tax-e2e-hidden-"));
+    t.after(() => rmSync(root, { recursive: true, force: true }));
+    mkdirSync(dirname(join(root, file)), { recursive: true });
+    writeFileSync(join(root, file), readFileSync(new URL("./us/p2/legacy-link.mjs", import.meta.url)));
+    assert.throws(() => assertCountryLinkInventory(root, []), /Unregistered US e2e spec files/);
+  });
+}
+
+test("registered symlinks cannot schedule the same real spec on two shards", t => {
+  const root = mkdtempSync(join(tmpdir(), "tax-e2e-alias-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const spec = "tests/us/p9c/edit-topics.mjs";
+  const alias = "tests/us/p9c/alias.mjs";
+  mkdirSync(dirname(join(root, spec)), { recursive: true });
+  writeFileSync(join(root, spec), "// stub\n");
+  symlinkSync("edit-topics.mjs", join(root, alias));
+  assert.throws(() => assertCountryLinkInventory(root, [spec, alias]), /same real file/);
 });
 
 test("a second job cannot rerun a shard through an npm script environment variable", () => {

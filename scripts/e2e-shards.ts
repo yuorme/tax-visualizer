@@ -1,6 +1,6 @@
 import { type SpawnSyncReturns, spawnSync } from "node:child_process";
-import { mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { basename, dirname, join, resolve } from "node:path";
+import { mkdtempSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { basename, dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // CI runs one job per name; .github/workflows/ci.yml and the `check` job's needs must list the same names.
@@ -40,12 +40,20 @@ function mean(values: readonly number[]) {
   return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : 1;
 }
 
-// Only these smoke, tooling and helper modules run outside the standalone feature shards.
-// Exempt individual files so moving a spec into a helper directory cannot hide it.
+// These tools launch a browser for a specific purpose outside the feature suite.
+// Require evidence of that purpose as well as the path: a replacement spec is not a tool.
+const browserTools = new Map([
+  ["scripts/make-flags.mjs", "assets/flags/source"],
+  ["scripts/preview.mjs", "headless: false"],
+  ["scripts/us/pilot/benchmark.mjs", 'from "./parameters.ts"'],
+  ["tests/e2e/compare.mjs", 'from "./compare-steps.mjs"'],
+  ["tests/e2e/results-benchmark.mjs", 'from "./results-profiles.mjs"'],
+  ["tests/e2e/smoke.mjs", "inventoryOnly ? null : await chromium"],
+  ["tests/e2e/worker-pool.mjs", "newBrowserCDPSession()"],
+]);
+
+// Imported helpers and non-browser tools must not start their own Playwright sessions.
 const supportModules = new Set([
-  "scripts/make-flags.mjs",
-  "scripts/preview.mjs",
-  "scripts/us/pilot/benchmark.mjs",
   "tests/alberta-child-benefit-reference.ts",
   "tests/claimants-forms.ts",
   "tests/e2e/after-tax.mjs",
@@ -55,7 +63,6 @@ const supportModules = new Set([
   "tests/e2e/check-inventory.mjs",
   "tests/e2e/childcare.mjs",
   "tests/e2e/compare-steps.mjs",
-  "tests/e2e/compare.mjs",
   "tests/e2e/deductions.mjs",
   "tests/e2e/gis-allowance.mjs",
   "tests/e2e/helpers/edit-dc-care.mjs",
@@ -72,17 +79,14 @@ const supportModules = new Set([
   "tests/e2e/qc-health-fund.mjs",
   "tests/e2e/qc-line-431.mjs",
   "tests/e2e/responsive.mjs",
-  "tests/e2e/results-benchmark.mjs",
   "tests/e2e/results-profiles.mjs",
   "tests/e2e/retirement.mjs",
   "tests/e2e/rules.mjs",
   "tests/e2e/self-employment.mjs",
   "tests/e2e/senior-income.mjs",
   "tests/e2e/senior-supplements.mjs",
-  "tests/e2e/smoke.mjs",
   "tests/e2e/tooltip-touch.mjs",
   "tests/e2e/topics.mjs",
-  "tests/e2e/worker-pool.mjs",
   "tests/gis-reference.ts",
   "tests/golden/adapter.ts",
   "tests/golden/capture-legacy.mjs",
@@ -99,8 +103,6 @@ const supportModules = new Set([
   "tests/retirement-payroll-forms.ts",
   "tests/retirement-payroll-history-forms.ts",
   "tests/senior-credit-reference.ts",
-  "tests/us",
-  "tests/e2e",
   "tests/us-source-capture-guard.ts",
   "tests/us/filed-senior-state.ts",
   "tests/us/p4-fed/parameters.ts",
@@ -133,6 +135,7 @@ const supportModules = new Set([
   "tests/us/p734/profiles.ts",
   "tests/us/p734/timing.ts",
   "tests/us/p8b/production.ts",
+  "tests/us/p841/support.ts",
   "tests/us/salt-local-payment.ts",
   "tests/us/salt-return-credits.ts",
   "tests/us/salt-return-method.ts",
@@ -149,6 +152,14 @@ const ignoredDirectories = new Set([
   "test-results",
 ]);
 
+function loadsBrowser(source: string) {
+  // Some helpers document Playwright types and examples in comments.
+  const code = source.replace(/^\s*(?:\/\/|\*).*$/gm, "");
+  return /(?:from\s*|import\s*(?:\(\s*)?|require\(\s*)["'](?:@playwright\/test|playwright(?:-core)?)(?:\/|["'])|\b\.launch(?:PersistentContext)?\s*\(/.test(
+    code,
+  );
+}
+
 export function discoverCountryLinkFiles(cwd = process.cwd()): string[] {
   const files: string[] = [];
   function visit(dir: string) {
@@ -159,20 +170,30 @@ export function discoverCountryLinkFiles(cwd = process.cwd()): string[] {
         visit(file);
         continue;
       }
-      if (supportModules.has(file)) continue;
-      if (!/\.[cm]?[jt]sx?$/i.test(file) && entry.name.includes(".")) continue;
+      // Node accepts extensionless entry points, including names like .review-spec.
+      const extension = extname(entry.name);
+      if (extension && !/^\.[cm]?[jt]sx?$/i.test(extension)) continue;
+      const tool = browserTools.get(file);
+      if (tool || supportModules.has(file)) {
+        const source = readFileSync(join(cwd, file), "utf8");
+        if (
+          !entry.isSymbolicLink() &&
+          (tool ? source.includes(tool) && source.match(/\.launch\s*\(/g)?.length === 1 : !loadsBrowser(source))
+        )
+          continue;
+        files.push(file);
+        continue;
+      }
       // Node unit tests, application sources and tools have their own runners. Browser tests
       // there still count if named as specs or if they load Playwright.
       if (
-        (!entry.name.includes(".") && !file.startsWith("tests/")) ||
+        (!extension && !file.startsWith("tests/")) ||
         /^(src|scripts|docs)\//.test(file) ||
         /^tests\/.*\.test\.ts$/.test(file)
       ) {
         if (
           !/(^|\/)(browser|e2e|playwright)\/|\.spec\./i.test(file) &&
-          !/(?:from\s*|import\s*(?:\(\s*)?|require\(\s*)["'](?:@playwright\/test|playwright(?:-core)?)(?:\/|["'])/.test(
-            readFileSync(join(cwd, file), "utf8"),
-          )
+          !loadsBrowser(readFileSync(join(cwd, file), "utf8"))
         )
           continue;
       }
@@ -190,8 +211,13 @@ export function assertCountryLinkInventory(cwd = process.cwd(), specs: readonly 
     seen.add(spec);
   }
   const onDisk = new Set(discoverCountryLinkFiles(cwd));
+  const realFiles = new Map<string, string>();
   for (const spec of specs) {
     if (!onDisk.has(spec)) throw new Error(`Missing country-link spec on disk: ${spec}`);
+    const real = realpathSync(join(cwd, spec));
+    const previous = realFiles.get(real);
+    if (previous) throw new Error(`Country-link specs point to the same real file: ${previous} and ${spec}`);
+    realFiles.set(real, spec);
   }
   const unassigned = [...onDisk].filter(file => !seen.has(file)).sort();
   if (unassigned.length > 0) {
