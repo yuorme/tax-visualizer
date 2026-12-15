@@ -440,12 +440,6 @@ jurisdictions:
           - hoh-child-care/renter
           - mfj-child-care/owner
           - mfj-child-care/renter
-      - check: negative-total
-        path: netYearlyTax
-        issues: []
-        reason: Negative yearly total -321.28 for a profile without a plausible net refund
-        profiles:
-          - single-senior-retired/renter
   US-MD:
     status: withheld
     blockers:
@@ -480,12 +474,6 @@ jurisdictions:
         reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-MA (#736).
         profiles:
           - every launch profile
-      - check: negative-total
-        path: netYearlyTax
-        issues: []
-        reason: Negative yearly total -275.64 for a profile without a plausible net refund
-        profiles:
-          - single-senior-retired/renter
   US-MI:
     status: withheld
     blockers:
