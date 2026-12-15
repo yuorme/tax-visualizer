@@ -31,6 +31,7 @@ import {
   section68,
   standard,
 } from "./common.ts";
+import { hawaiiAdjustments } from "./hawaii.ts";
 import { oregonRetirement } from "./oregon.ts";
 import { retirement, retirementBase } from "./retirement.ts";
 
@@ -142,11 +143,11 @@ export const idaho: StateBaseFormula = context => {
 };
 
 /** Hawaii and Oregon have their own sourced cash-gift and medical parameters. */
-function cashGifts(context: BaseRuleContext, floorKey: string) {
+function cashGifts(context: BaseRuleContext, floorKey: string, agi = federalLines(context.input).adjustedGrossIncome) {
   const { input, program } = context;
   return cashGiftDeduction(
     amount(input.quantities.annualCharitableGifts, "gifts"),
-    Math.round(federalLines(input).adjustedGrossIncome),
+    Math.round(agi),
     number(program.params, "cash-charity-agi-cap", "fraction"),
     number(program.params, floorKey, "fraction"),
   );
@@ -157,6 +158,9 @@ export const hawaii: StateBaseFormula = context => {
   const p = program.params;
   requireElection(input.elections.state, ["standard", "itemized"]);
   const income = conformWages(input, conforming);
+  const { subtraction, exemptions } = hawaiiAdjustments(context);
+  income.adjustedGrossIncome -= subtraction;
+  income.subtractions += subtraction;
   let deduction: number;
   let lines = {};
   if (input.elections.state === "standard") {
@@ -173,7 +177,7 @@ export const hawaii: StateBaseFormula = context => {
       Math.round(medicalExpenses(input)),
       Math.round(income.adjustedGrossIncome * number(p, "medical-floor", "fraction")),
     );
-    const charity = cashGifts(context, "cash-charity-agi-floor");
+    const charity = cashGifts(context, "cash-charity-agi-floor", income.adjustedGrossIncome);
     const tax =
       income.adjustedGrossIncome < byStatus(p, "income-sales-itemization-agi-cutoff", input.filingUnit.filingStatus)
         ? electedTax(context)
@@ -203,10 +207,7 @@ export const hawaii: StateBaseFormula = context => {
       itemizedReduction: limited.reduction,
     };
   }
-  const perPerson = number(p, "exemption-per-person", "USD/year");
-  return [
-    makeBase(input, { ...income, deduction, exemptions: dependentExemptions(input, perPerson, perPerson) }, lines),
-  ];
+  return [makeBase(input, { ...income, deduction, exemptions }, lines)];
 };
 
 export const oregon: StateBaseFormula = context => {

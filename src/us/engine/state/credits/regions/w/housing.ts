@@ -1,5 +1,5 @@
 import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
-import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
+import { attainedAge, outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import type { StateBaseInput } from "../../../../../contracts/stages.ts";
 import type { Program } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
@@ -120,7 +120,8 @@ export const housingCredits: CreditRegistry = {
   "hi-low-income-renter-credit": {
     order: 120,
     scope: "filing-unit",
-    calculate: ({ input }, { params: p }) => {
+    calculate: ({ input }, { params: p, program }) => {
+      const updated = program === "hi-low-income-renter-credit-v2";
       if (input.quantities.tenure !== "renter") return { amount: 0 };
       const evidence = payrollEvidence(input);
       if (Math.round(input.base.adjustedGrossIncome) >= number(p, "agi-limit-exclusive", "USD/year"))
@@ -129,12 +130,21 @@ export const housingCredits: CreditRegistry = {
         amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"),
       );
       if (rent <= number(p, "rent-minimum-exclusive", "USD/year")) return { amount: 0, evidence };
+      if (
+        updated &&
+        input.filingUnit.adults.some(outsideWorkingAgeCoverage) &&
+        !input.jurisdictionInputs.westLaunchClaims &&
+        input.quantities.rentBasis === "acs-gross-rent-proxy"
+      )
+        throw new CoverageError("monthlyQualifyingRent", "Enter net Schedule X rent for fully taxable units (#794)");
       const count =
         input.filingUnit.adults.length +
         input.filingUnit.dependents.filter(
           d => section24Dependent(d) && d.monthsInHome > number(p, "presence-months-over", "months"),
         ).length +
-        input.filingUnit.adults.filter(a => a.age >= number(p, "extra-exemption-age-from", "years")).length;
+        input.filingUnit.adults.filter(
+          a => (updated ? attainedAge(a) : a.age) >= number(p, "extra-exemption-age-from", "years"),
+        ).length;
       return { amount: count * number(p, "per-qualified-person", "USD/year"), evidence };
     },
   },

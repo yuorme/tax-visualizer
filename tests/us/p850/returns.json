@@ -1,0 +1,17 @@
+{
+  "launch": {
+    "single-senior-retired": { "renter": [-270, 621.46], "owner": [-170, 2821.46] },
+    "mfj-senior-retired": { "renter": [-380, 977.67], "owner": [-180, 3277.67] },
+    "single-senior-working-pension": { "renter": [5710, 36469.34], "owner": [5710, 38569.34] },
+    "mfj-senior-working": { "renter": [949, 11221.42], "owner": [949, 13321.42] }
+  },
+  "ordinary": [1144, 2288, 3432, 4576],
+  "certified": [7000, 8144, 9288, 14000],
+  "largeFamily": 8008,
+  "wageTax": [2670, 2325],
+  "mixed": [80000, 73000, 60000],
+  "rent": [0, 50, 100, 150, 200, 250],
+  "food": [180, 140, 0],
+  "owner": 2100,
+  "itemized": [4000, 3600, 996]
+}

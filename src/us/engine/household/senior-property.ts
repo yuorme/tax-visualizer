@@ -164,7 +164,7 @@ export function resolveSeniorProperty(
   )
     return inputs;
   // Keep the gross flag until the full election can price relief and deductions together.
-  if (bill.origin === "User-entered" && (data.jurisdiction === "US-CA" || data.jurisdiction === "US-OR")) return inputs;
+  if (bill.origin === "User-entered" && ["US-CA", "US-OR", "US-HI"].includes(data.jurisdiction)) return inputs;
   // Schedule 2EC and the South Central itemized deductions need a full return comparison below.
   if (bill.origin === "User-entered" && ["US-MT", "US-AL", "US-AR", "US-MS"].includes(data.jurisdiction))
     return { ...inputs, propertyReliefAlreadyIncluded: true };
@@ -312,7 +312,7 @@ export function priceSeniorElection(
     }
     return common;
   }
-  if (data.jurisdiction === "US-CA" || data.jurisdiction === "US-OR")
+  if (["US-CA", "US-OR", "US-HI"].includes(data.jurisdiction))
     return priceWestReturn(
       data,
       scenario.filingUnit,

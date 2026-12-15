@@ -1,0 +1,153 @@
+Title: Principal home exemption and age test
+URL: https://realproperty.honolulu.gov/tax-relief-and-forms/exemptions/home-exemption/
+Fetched: 2026-12-15
+SHA-256 of the original: b7839dac821a7a72c70335cdf87349b38bb74abe586cd812cc9560bcc239b9a2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Tax Relief and Forms
+
+Home Exemption
+
+- Tax Relief and Forms
+- Exemptions
+
+- Home Exemption
+- Totally Disabled Veterans
+- Persons affected with leprosy
+- Persons with impaired sight or hearing and persons totally disabled
+- Charitable purposes
+- Historic Residential Real Property Dedicated To Preservation
+- Historic Commercial Real Property Dedicated for Preservation
+- Lands In Urban Districts
+- Renewable Energy
+- Public Property
+- Off-Base Military Housing Projects on Federal Property
+- Low-Income Rental Housing
+- Credit Unions
+- Slaughterhouse
+- Public Service
+- Qualifying Agricultural Improvements on Vacant Agricultural Land
+- Kuleana Land
+- For-Profit Group Child Care Centers
+- Film Studio Facility
+- Exemption Forms
+- Exemption FAQ
+
+- Dedications
+
+- Agricultural Dedication
+- Property Dedicated For Residential Use
+- Affordable Long-term Residential Rental Use
+- Dedication Forms
+
+- Affordable Housing
+
+- Affordable Rental Housing FAQ
+- Declaration of Restrictive Covenants
+- Affordable Rental Housing - During Construction
+- Affordable Rental Housing - Initial and Annual
+
+- Miscellaneous Forms
+
+- Change of Status - Exemption Claims & Mailing Address
+- Remission of Taxes In Case of Natural Disasters
+- For Enterprise Zoned Areas and Information
+
+- Tax Relief and Forms
+- Exemptions
+
+- Home Exemption
+- Totally Disabled Veterans
+- Persons affected with leprosy
+- Persons with impaired sight or hearing and persons totally disabled
+- Charitable purposes
+- Historic Residential Real Property Dedicated To Preservation
+- Historic Commercial Real Property Dedicated for Preservation
+- Lands In Urban Districts
+- Renewable Energy
+- Public Property
+- Off-Base Military Housing Projects on Federal Property
+- Low-Income Rental Housing
+- Credit Unions
+- Slaughterhouse
+- Public Service
+- Qualifying Agricultural Improvements on Vacant Agricultural Land
+- Kuleana Land
+- For-Profit Group Child Care Centers
+- Film Studio Facility
+- Exemption Forms
+- Exemption FAQ
+
+- Dedications
+
+- Agricultural Dedication
+- Property Dedicated For Residential Use
+- Affordable Long-term Residential Rental Use
+- Dedication Forms
+
+- Affordable Housing
+
+- Affordable Rental Housing FAQ
+- Declaration of Restrictive Covenants
+- Affordable Rental Housing - During Construction
+- Affordable Rental Housing - Initial and Annual
+
+- Miscellaneous Forms
+
+- Change of Status - Exemption Claims & Mailing Address
+- Remission of Taxes In Case of Natural Disasters
+- For Enterprise Zoned Areas and Information
+
+CLICK HERE TO FILE ONLINE Home Exemption Brochure DOWNLOAD Initial FORM E-8-10.3 Download Continuance Relocation to Care Home or Facility Form E-8-10.3A Download Continuance Temporary Relocation Form E-8-10.3B Download Reoccupation from Temporary Relocation Form E-8-10.3C REVISED ORDINANCES OF HONOLULU 8-10.3
+
+## Exemption—Homes
+
+Reduce the taxable value of the home you own and occupy as your principal residence.
+
+### Upcoming change: Higher exemption amounts for tax year July 1, 2027–June 30, 2028
+
+The increased home exemption amounts will appear on your Notice of Assessment distributed by December 15, 2026, and take effect for tax year July 1, 2027–June 30, 2028. Your current tax bill is not affected.
+
+### What is the benefit?
+
+Claimant’s age | Tax Year July 1, 2026–June 30, 2027 | Tax Year July 1, 2027–June 30, 2028
+Under 65 | $120,000 | $140,000
+65 or older | $160,000 | $180,000
+
+For example, a home with a total assessed value of $1,000,000 would have the following net taxable value:
+
+| Without a home exemption | With an exemption: under 65 | With an exemption: 65 or older
+Total Assessed Value | $1,000,000 | $1,000,000 | $1,000,000
+Exemption Amount | $0 | $140,000 | $180,000
+Net Taxable Value | $1,000,000 | $860,000 | $820,000
+
+The exemption amount reduces your net taxable value. Your tax relief depends on the applicable tax rate.
+
+The City Council will set the tax rates in June 2027 for the upcoming tax year July 1, 2027–June 30, 2028.
+
+### Who may qualify?
+
+Owners who occupy the property as their principal home as of October 1 and meet the ownership and recordation requirements.
+
+### Should all owner-occupants apply?
+
+Yes. Each owner on title who occupies the home should file a separate claim, even if another owner already receives the exemption. This allows RPAD to have another owner’s claim on file to continue the exemption if the current claimant becomes ineligible, provided the next claimant meets the eligibility requirements. Multiple claims do not increase the total exemption allowed for the home.
+
+### When do I apply?
+
+File by September 30 for the tax year beginning the following July 1. For example, file by September 30, 2027, for tax year July 1, 2028–June 30, 2029.
+
+### Do I apply every year?
+
+No. Once approved, the exemption continues until there is a change in ownership or status. Existing recipients do not need to reapply solely for the increased exemption amounts.
+
+### How do I apply?
+
+Review the form instructions for complete eligibility requirements, required documents, and filing options.
+
+### When does the higher exemption amount for 65 years and older take effect?
+
+To qualify for the higher exemption amount, you must be 65 years of age on or before June 30 preceding the tax year, and your date of birth must be on record by September 30 preceding the tax year.
+
+Example: To receive the higher exemption amount of $180,000 in tax year 2027 (July 1, 2027 – June 30, 2028), you must be 65 as of June 30, 2027, and your date of birth must be on record by September 30, 2026.

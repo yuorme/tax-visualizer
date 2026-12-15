@@ -38,6 +38,7 @@ export type {
 } from "./types.ts";
 
 const westRetirementBases = new Set([
+  "hi-resident-base-v2",
   "ca-resident-base-v3",
   "or-resident-base-v2",
   "az-resident-base-v2",
@@ -206,8 +207,8 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     return (
       !input.jurisdictionInputs.westPricing &&
       input.data.incomeTax.base.status === "available" &&
-      input.data.incomeTax.base.programs.some(
-        p => p.program === "ca-resident-base-v3" || p.program === "or-resident-base-v2",
+      input.data.incomeTax.base.programs.some(p =>
+        ["hi-resident-base-v2", "ca-resident-base-v3", "or-resident-base-v2"].includes(p.program),
       )
     );
   }
@@ -218,7 +219,9 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     if (
       !gross &&
       (raw.status === "complete" ||
-        !raw.gaps.some(g => ["annualQualifyingPension", "orMedical", "orPriorService"].includes(g.path)))
+        !raw.gaps.some(g =>
+          ["annualQualifyingPension", "hiDisability", "orMedical", "orPriorService"].includes(g.path),
+        ))
     )
       return raw;
     const outcome = priceWestReturn<{ bases: readonly StateTaxBase[]; tax: number }>(
@@ -228,13 +231,14 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       jurisdictionInputs => {
         let variant = { ...input, jurisdictionInputs };
         let bases = rawBase(variant, options);
-        // A smaller hypothetical bill can switch OR-40 line 18 back to standard.
+        // A smaller hypothetical bill or different Hawaii AGI can require standard.
         // Keep the filed federal lines and reject an illegal original election as usual.
         if (
-          gross &&
-          input.data.jurisdiction === "US-OR" &&
-          jurisdictionInputs.annualOwnerTax.status === "available" &&
-          jurisdictionInputs.annualOwnerTax.value < gross.value &&
+          ((gross &&
+            jurisdictionInputs.annualOwnerTax.status === "available" &&
+            jurisdictionInputs.annualOwnerTax.value < gross.value &&
+            input.data.jurisdiction !== "US-CA") ||
+            (input.data.jurisdiction === "US-HI" && jurisdictionInputs.pensionFullyExempt)) &&
           input.elections.state === "itemized" &&
           bases.status === "incomplete" &&
           bases.gaps.some(g => g.path === "elections.state")

@@ -114,6 +114,8 @@ export interface JurisdictionInputs {
   orPensionCase?: "credit-limit" | "younger-only";
   /** Interior probes of missing Oregon expenses and pre-1991 service, between the two filed endpoints. */
   orMedicalFraction?: number;
+  /** Share of unclassified pension distributions exempt on N-11 line 13 during repricing. */
+  hiPensionFraction?: number;
   orServiceFraction?: number;
   mtMaximum2ec?: number;
   utRenterClaim?: { priorIncome: number; priorQualifyingRent: number; survivingSpouse?: boolean };

@@ -37,6 +37,8 @@ const workerSchema = z.strictObject({
   // D-40 line 12, before the age test. Zero confirms the entire pension is ordinary taxable income.
   dcGovernmentSurvivorBenefits: nonnegativeSchema.optional(),
   // Each choice classifies the recipient's entire taxable pension for that particular return.
+  hiDisability: z.boolean().optional(),
+  hiExemptPension: nonnegativeSchema.optional(),
   caPension: z.enum(["ordinary", "military", "survivor", "railroad"]).optional(),
   caSeniorHead: z.boolean().optional(),
   orPension: z.enum(["ordinary", "federal", "railroad"]).optional(),
@@ -478,6 +480,12 @@ export const filingUnitSchema = z
       ctx.addIssue({ code: "custom", path: ["adults"], message: "adult count must match filing status" });
     const ids = [...u.adults, ...u.dependents].map(p => p.id);
     for (const [i, adult] of u.adults.entries()) {
+      if ((adult.hiExemptPension ?? 0) > (adult.annualQualifyingPension ?? 0))
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "hiExemptPension"],
+          message: "The Hawaii exemption cannot exceed this earner's taxable pension",
+        });
       if ((adult.dcGovernmentSurvivorBenefits ?? 0) > (adult.annualQualifyingPension ?? 0))
         ctx.addIssue({
           code: "custom",

@@ -458,6 +458,7 @@ for (const [status, wages, birthdayAdult] of [
           "US-DC",
           "US-AZ",
           "US-CA",
+          "US-HI",
           "US-OR",
           "US-ID",
           "US-NM",
