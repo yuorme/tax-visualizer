@@ -5,6 +5,9 @@ import { validateWorkerIds } from "../../federal/parameters.ts";
 import { taxableBenefitTotal } from "../../federal/seniors.ts";
 import { iowaResidentProgram } from "../../household/iowa-surtax.ts";
 import { seniorHouseholdProgram } from "../../household/senior-property.ts";
+import { createStateCreditCalculator } from "../credits/index.ts";
+import { calculateStateSchedule } from "../schedules/index.ts";
+import { priceWestReturn, westGrossBill } from "../west/bounds.ts";
 import { checkDeferredCare } from "./care-coverage.ts";
 import { pilotRules } from "./pilot.ts";
 import { rules as midwest } from "./regions/mw/index.ts";
@@ -35,6 +38,8 @@ export type {
 } from "./types.ts";
 
 const westRetirementBases = new Set([
+  "ca-resident-base-v3",
+  "or-resident-base-v2",
   "az-resident-base-v2",
   "id-resident-base-v2",
   "nm-resident-base-v2",
@@ -193,7 +198,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     };
   }
 
-  const calculate = (input: StateBaseInput, options: StateBaseOptions = {}): Covered<readonly StateTaxBase[]> =>
+  const rawBase = (input: StateBaseInput, options: StateBaseOptions = {}): Covered<readonly StateTaxBase[]> =>
     covered(() => {
       const resolved = resolve(input, options, true);
       if (resolved.bases) return resolved.bases;
@@ -201,11 +206,75 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       return formula(resolved.context);
     });
 
+  // Household pricing owns both passes. For filed lines, compare the chosen state
+  // schedule after the federal subtraction and all nonrefundable credit limits.
+  function westFiled(input: StateBaseInput) {
+    return (
+      !input.jurisdictionInputs.westPricing &&
+      input.data.incomeTax.base.status === "available" &&
+      input.data.incomeTax.base.programs.some(
+        p => p.program === "ca-resident-base-v3" || p.program === "or-resident-base-v2",
+      )
+    );
+  }
+  const calculate = (input: StateBaseInput, options: StateBaseOptions = {}): Covered<readonly StateTaxBase[]> => {
+    const raw = rawBase(input, options);
+    if (!westFiled(input)) return raw;
+    const gross = westGrossBill(input.data, input.filingUnit, input.jurisdictionInputs);
+    if (
+      !gross &&
+      (raw.status === "complete" ||
+        !raw.gaps.some(g => ["annualQualifyingPension", "orMedical", "orPriorService"].includes(g.path)))
+    )
+      return raw;
+    const outcome = priceWestReturn<{ bases: readonly StateTaxBase[]; tax: number }>(
+      input.data,
+      input.filingUnit,
+      input.jurisdictionInputs,
+      jurisdictionInputs => {
+        let variant = { ...input, jurisdictionInputs };
+        let bases = rawBase(variant, options);
+        // A smaller hypothetical bill can switch OR-40 line 18 back to standard.
+        // Keep the filed federal lines and reject an illegal original election as usual.
+        if (
+          gross &&
+          input.data.jurisdiction === "US-OR" &&
+          jurisdictionInputs.annualOwnerTax.status === "available" &&
+          jurisdictionInputs.annualOwnerTax.value < gross.value &&
+          input.elections.state === "itemized" &&
+          bases.status === "incomplete" &&
+          bases.gaps.some(g => g.path === "elections.state")
+        ) {
+          variant = { ...variant, elections: { ...input.elections, state: "standard" } };
+          bases = rawBase(variant, options);
+        }
+        if (bases.status === "incomplete") return bases;
+        const base = bases.value[0];
+        const schedule = calculateStateSchedule({ ...variant, base });
+        if (schedule.status === "incomplete") return schedule;
+        const unit = { base, schedule: schedule.value };
+        const credit = createStateCreditCalculator({ federalData: options.federalData, selectedUnits: [unit] })({
+          ...variant,
+          ...unit,
+        });
+        if (credit.status === "incomplete") return credit;
+        return { status: "complete", value: { bases: bases.value, tax: credit.value.netIncomeTax } };
+      },
+      r => r.tax,
+    );
+    return outcome.status === "incomplete" ? outcome : { status: "complete", value: outcome.value.bases };
+  };
+
   const candidates = (
     input: StateBaseInput,
     options: Omit<StateBaseOptions, "filing" | "deductionAllocation"> = {},
   ): Covered<Iterable<StateBaseCandidate>> =>
     covered(() => {
+      if (westFiled(input)) {
+        const result = calculate(input, options);
+        if (result.status === "incomplete") throw new CoverageError(result.gaps[0].path, result.gaps[0].reason);
+        return [{ filing: "federal-unit", bases: result.value }];
+      }
       const resolved = resolve(input, options, false);
       if (resolved.bases) return [{ filing: "federal-unit", bases: resolved.bases }];
       if (typeof resolved.rule === "function") {

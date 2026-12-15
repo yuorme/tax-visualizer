@@ -138,7 +138,7 @@ function calculateBar(
   const { jurisdiction } = data;
   const senior = filingUnit.adults.some(outsideWorkingAgeCoverage);
   const seniorProgram =
-    senior || jurisdiction === "US-CO" || jurisdiction === "US-MO"
+    senior || jurisdiction === "US-CA" || jurisdiction === "US-CO" || jurisdiction === "US-MO"
       ? seniorHouseholdProgram(data, filingUnit)
       : undefined;
   const freezeAge =
@@ -146,7 +146,16 @@ function calculateBar(
       ? number(seniorProgram.params, "county-freeze-minimum-age", "years")
       : undefined;
   // The first eligible year establishes the Missouri base bill. Only subsequent increases can qualify.
-  const mayHaveOwnerRelief = freezeAge === undefined ? senior : filingUnit.adults.some(a => a.age > freezeAge);
+  const mayHaveOwnerRelief =
+    freezeAge === undefined
+      ? senior ||
+        // The working-age launch proxy assumes no base transfer. An explicit gross bill
+        // overrides that assumption and is always repriced in priceWestReturn.
+        (jurisdiction === "US-CA" &&
+          (!scenario.seniorResidence || scenario.household.homeValue !== undefined) &&
+          seniorProgram &&
+          filingUnit.adults.some(a => a.age >= number(seniorProgram.params, "transfer-age", "years")))
+      : filingUnit.adults.some(a => a.age > freezeAge);
   const raw = resolveJurisdictionInputs({ scenario, quantities, data });
   if (ksHomestead) {
     raw.ksHomestead = ksHomestead;
@@ -364,11 +373,32 @@ const resolveQuantities = createHouseholdDefaultsResolver(calculateWageBases);
 
 /** Resolve the home household once, then compare each supplied jurisdiction for the same tax year. */
 export function calculateHousehold(raw: UsScenario, data: UsYearData, options: HouseholdOptions = {}): HouseholdResult {
-  const scenario = parseScenario(raw);
+  let scenario = parseScenario(raw);
   const override = options.salesTaxOverride;
   const actual =
     override?.home === scenario.home && override.year === scenario.year ? override.eligibleGeneralSalesTax : undefined;
-  const quantities = resolveQuantities(scenario, data, actual);
+  let quantities = resolveQuantities(scenario, data, actual);
+  // Oregon shares include after-tax premiums. If no other medical total was supplied,
+  // carry the established remainder to both Schedule A and OR-A exactly once.
+  if (
+    scenario.household.annualUnreimbursedMedical === undefined &&
+    scenario.filingUnit.adults.some(a => a.orMedical) &&
+    quantities.workers.status === "complete"
+  ) {
+    const shares = decimalSum(...scenario.filingUnit.adults.map(a => a.orMedical ?? 0));
+    const premiums = decimalSum(
+      ...quantities.workers.value.map(w =>
+        w.healthPremiumTreatment === "after-tax" && w.healthPremium.status === "available" ? w.healthPremium.value : 0,
+      ),
+    );
+    if (shares > premiums) {
+      scenario = {
+        ...scenario,
+        household: { ...scenario.household, annualUnreimbursedMedical: decimalSum(shares, -premiums) },
+      };
+      quantities = resolveQuantities(scenario, data, actual);
+    }
+  }
   const overrideClaim = options.ksHomestead?.year === scenario.year ? options.ksHomestead.claim : undefined;
   const { ksPriorYearRefundAwarded, ksRefundAdvance } = scenario.homeOverrides ?? {};
   const ksClaim =

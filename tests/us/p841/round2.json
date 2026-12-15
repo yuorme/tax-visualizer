@@ -1,0 +1,11 @@
+{
+  "OR": {
+    "ordinary": 19844.04,
+    "interior": 19828.04,
+    "benefits": 1412.22,
+    "care": -1176.78,
+    "bill": 19219.72,
+    "state": 5440
+  },
+  "CA": { "pad": 10087, "noPad": 10147, "single": 8147, "pairYes": 9211, "pairNo": 9271 }
+}

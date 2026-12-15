@@ -104,6 +104,8 @@ export interface JurisdictionInputs {
   northeastClaimBound?: "common" | "minimum" | "maximum";
   northeastPensionBound?: "taxable" | "exempt";
   westLaunchClaims?: true;
+  /** An enclosing return compares uncertain facts after all credits and deductions. */
+  westPricing?: true;
   coDisabilityBenefitsRuledOut?: boolean;
   mtRefundsReceived?: number;
   /** Endpoints for comparing fully priced elections when the household lacks the actual facts. */
@@ -112,6 +114,11 @@ export interface JurisdictionInputs {
   /** Part of an unclassified payment that is fully exempt, before applying recipient limits. */
   southCentralExemptShare?: Record<string, number>;
   westRetirementBound?: "minimum" | "maximum";
+  /** Price partial service where OR-ASC 811 stops growing, or just the younger spouse's taxable pension. */
+  orPensionCase?: "credit-limit" | "younger-only";
+  /** Interior probes of missing Oregon expenses and pre-1991 service, between the two filed endpoints. */
+  orMedicalFraction?: number;
+  orServiceFraction?: number;
   mtMaximum2ec?: number;
   utRenterClaim?: { priorIncome: number; priorQualifyingRent: number; survivingSpouse?: boolean };
   annualQualifyingRent: ResolvedInput<"USD/year">;

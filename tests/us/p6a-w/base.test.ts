@@ -143,6 +143,8 @@ test("fixtures preserve the twelve-jurisdiction base inventory and pinned source
       "az-dependent-care-subtraction-v1",
       "az-resident-base-v2",
       "ca-resident-base-v2",
+      "ca-resident-base-v3",
+      "or-resident-base-v2",
       "co-federal-taxable-base-v2",
       "id-dependent-care-deduction-v1",
       "id-resident-base-v2",

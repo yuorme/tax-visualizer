@@ -16,7 +16,7 @@ import {
 } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseFormula } from "../../types.ts";
 
-/** Form 540 / Schedule CA (540) v2: subtracts federally taxable Social Security and Tier 1 railroad benefits (line 6b). */
+/** Schedule CA line 6b removes taxable SSA and Tier 1 benefits. Version 3 adds line 5b pensions. */
 export const california: StateBaseFormula = ({ input, program }: BaseRuleContext): readonly StateTaxBase[] => {
   const p = program.params;
   requireElection(input.elections.state, ["standard", "itemized"]);
@@ -26,8 +26,30 @@ export const california: StateBaseFormula = ({ input, program }: BaseRuleContext
     roth401k: flag(p, "roth401k-excluded"),
   });
   const benefitsSubtraction = Math.round(taxableBenefitTotal(input.filingUnit));
-  income.subtractions = decimalSum(income.subtractions, benefitsSubtraction);
-  income.adjustedGrossIncome -= benefitsSubtraction;
+  let pensions = 0;
+  if (program.program === "ca-resident-base-v3") {
+    const payments = (kind: "railroad" | "military" | "survivor") =>
+      Math.round(
+        decimalSum(
+          ...input.filingUnit.adults.map(a =>
+            (a.caPension ?? (input.jurisdictionInputs.pensionFullyExempt ? "railroad" : "ordinary")) === kind
+              ? (a.annualQualifyingPension ?? 0)
+              : 0,
+          ),
+        ),
+      );
+    pensions = payments("railroad");
+    // Schedule CA line 5b caps each payment type once on the joint return.
+    if (
+      Math.round(federalLines(input).adjustedGrossIncome) <=
+      byStatus(p, "military-agi-limit", input.filingUnit.filingStatus)
+    ) {
+      const cap = number(p, "military-cap", "USD/year");
+      pensions += Math.min(cap, payments("military")) + Math.min(cap, payments("survivor"));
+    }
+  }
+  income.subtractions = decimalSum(income.subtractions, benefitsSubtraction, pensions);
+  income.adjustedGrossIncome -= benefitsSubtraction + pensions;
   const claim = input.filingUnit.dependentCare ?? input.filingUnit.paScheduleDC;
   const excluded = claim?.excludedDependentCareBenefits ?? 0;
   const careAddback = excluded ? excess(excluded, number(p, "dependent-care-exclusion-maximum", "USD/year")) : 0;
@@ -74,6 +96,7 @@ export const california: StateBaseFormula = ({ input, program }: BaseRuleContext
       { ...income, deduction, exemptions: number(p, "personal-exemption-deduction", "USD/year") },
       {
         ...lines,
+        ...(pensions && { pensionSubtraction: pensions }),
         ...(benefitsSubtraction > 0 && { socialSecuritySubtraction: benefitsSubtraction }),
         ...(careAddback > 0 && { dependentCareWageAddback: careAddback }),
       },
