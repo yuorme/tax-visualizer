@@ -48,14 +48,15 @@ function termWithSource(
   calculation?: string,
 ) {
   const term = element("dt", label);
-  if (evidence) {
+  if (evidence || calculation) {
     const tip = element("button", "i");
     tip.type = "button";
     tip.className = "info";
     tip.setAttribute("aria-label", `Source for ${label.toLowerCase()}`);
-    tip.dataset.tip = calculation
-      ? `${calculation} ${evidenceText({ ...evidence, derivation: undefined }, sources)}`
-      : evidenceText(evidence, sources);
+    const source = evidence
+      ? evidenceText(calculation ? { ...evidence, derivation: undefined } : evidence, sources)
+      : "";
+    tip.dataset.tip = [calculation, source].filter(Boolean).join(" ");
     term.append(" ", tip);
   }
   return term;
@@ -120,9 +121,11 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
       if (line.assumption) amount.append(` · ${line.assumption}`);
     }
     amount.dataset.line = id;
+    const income = id === "property" && tax.lines.find(item => item.id === "state-income");
+    const advance = income && "assumption" in income ? income.assumption : undefined;
     const calculation = split
       ? `${split}. City returns use exemptions left after wages. The extra tax on retirement is weighted by residents, including untaxed areas.`
-      : miCity?.evidence.derivation;
+      : (miCity?.evidence.derivation ?? advance);
     lines.append(
       termWithSource(label, "evidence" in input ? input.evidence : miCity?.evidence, sources, calculation),
       amount,
