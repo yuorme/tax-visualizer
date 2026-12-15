@@ -143,7 +143,8 @@ export function calculateDefaultTaxes({
     ),
     line(
       identity("city-income", "local-income"),
-      michiganCityTax({ scenario, data, quantities, inputs }) ??
+      inputs.miCityTax?.tax ??
+        michiganCityTax({ scenario, data, quantities, inputs })?.tax ??
         ohioLocalReturn(scenario, data, quantities, "municipal") ??
         localTax(
           inputs.cityEffectivePercentOfGross,

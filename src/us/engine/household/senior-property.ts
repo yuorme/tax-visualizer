@@ -6,6 +6,7 @@ import type { JurisdictionData } from "../../data/schema.ts";
 import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior-residences.ts";
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
+import { dcIncomeBounds } from "../state/dc/income.ts";
 import { moPensionBounds } from "../state/mo/retirement.ts";
 import type { ScoredElection } from "./elections.ts";
 import { priceMidwest } from "./midwest-seniors.ts";
@@ -167,6 +168,48 @@ export function priceSeniorElection(
 ): Covered<ScoredElection> {
   if (data.jurisdiction === "US-WI" || data.jurisdiction === "US-MN")
     return priceMidwest(scenario, data, inputs, price);
+  if (data.jurisdiction === "US-DC" && data.incomeTax.base.status === "available") {
+    const district = data.incomeTax.base.programs.find(p => p.program === "dc-resident-base-2026-v3");
+    if (!district) return price(inputs);
+    const bounds = covered(() => dcIncomeBounds(scenario.filingUnit, inputs, district.params));
+    if (bounds.status === "incomplete") return bounds;
+    const variants = bounds.value;
+    const bill = inputs.annualOwnerTax;
+    const gross =
+      scenario.home === "US-DC" &&
+      scenario.homeOverrides?.propertyReliefAlreadyIncluded === false &&
+      inputs.propertyReliefAlreadyIncluded &&
+      bill.status === "available" &&
+      bill.value > 0 &&
+      bill.value <= materiality.annualTaxUsd;
+    if (gross)
+      variants.push(
+        ...variants.map(v => ({
+          inputs: { ...v.inputs, annualOwnerTax: { ...bill, value: 0 } },
+          gap: { path: "annualPropertyBill", reason: "Enter the DC bill after relief (#794)" },
+        })),
+      );
+    const common = price(variants[0].inputs);
+    if (common.status === "incomplete" || variants.length === 1) return common;
+    // The property charge is outside the election score. Compare it together with H, both income taxes
+    // and the preliminary payment. Include a possible higher H award even when it alone is immaterial.
+    const total = (v: JurisdictionInputs, e: ScoredElection) =>
+      e.score + (v.annualOwnerTax.status === "available" ? v.annualOwnerTax.value : 0);
+    let low = total(inputs, common.value);
+    let high = low;
+    for (const variant of variants) {
+      for (const maximum of [false, true]) {
+        if (!variant.gap && !maximum) continue;
+        const alternate = price({ ...variant.inputs, dcMaximumScheduleH: maximum ? true : undefined });
+        if (alternate.status === "incomplete") return alternate;
+        const value = total(variant.inputs, alternate.value);
+        low = Math.min(low, value);
+        high = Math.max(high, value);
+        if (high - low > materiality.annualTaxUsd && variant.gap) return { status: "incomplete", gaps: [variant.gap] };
+      }
+    }
+    return common;
+  }
   if (data.jurisdiction === "US-MO") {
     const bounds = moPensionBounds(scenario.filingUnit, inputs);
     if (!bounds) return price(inputs);
