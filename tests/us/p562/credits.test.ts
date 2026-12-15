@@ -26,6 +26,7 @@ function renter(
 ) {
   const s = scenario(wages, status);
   s.home = home;
+  if (home === "US-CA") s.filingUnit.caRenterEligible = true;
   s.tenure = "renter";
   s.household = {
     annualMiles: 0,

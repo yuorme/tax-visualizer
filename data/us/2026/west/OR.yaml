@@ -1699,6 +1699,7 @@ incomeTax:
         evidence: &r13
           sources:
             - p4-w-or-narrow-credits
+            - p841-or-316-157
           vintage: "2025"
           basis: derived
           estimated: true

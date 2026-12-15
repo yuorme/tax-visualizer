@@ -478,6 +478,24 @@ export function fieldsFor(
     }
     shared("annualCharitableGifts", "Annual charitable gifts (USD)");
     shared("annualUnreimbursedMedical", "Annual unreimbursed medical expenses (USD)");
+    if (s.tenure === "renter" && (s.home === "US-CA" || view.destination === "US-CA"))
+      choice(
+        "caRenterEligible",
+        "California renter’s credit housing requirements met",
+        s.filingUnit.caRenterEligible?.toString(),
+        s.seniorResidence ? "Yes" : "Unknown",
+        [
+          ["true", "Yes"],
+          ["false", "No"],
+          ...(s.filingUnit.filingStatus === "married-filing-jointly"
+            ? [["one-spouse", "One qualifying spouse living apart"] as [string, string]]
+            : []),
+        ],
+        v =>
+          setOptional(s.filingUnit, "caRenterEligible", v === "" ? undefined : v === "one-spouse" ? v : v === "true"),
+        "Answer Yes if neither filer claimed a homeowners’ exemption at any time and you did not rent tax-exempt housing for more than half the year, unless you or the landlord paid possessory-interest tax. If you lived apart all year and only one spouse claimed a homeowners’ exemption, select the one-spouse option for the qualifying renter. An immaterial unknown gets no credit.",
+        true,
+      );
     for (const [i, adult] of adults.entries()) {
       const n = i + 1;
       if ((s.home === "US-CA" || view.destination === "US-CA") && outsideWorkingAgeCoverage(adult))
@@ -499,7 +517,7 @@ export function fieldsFor(
           `orSevereDisability-${n}`,
           `Earner ${n} Oregon severe disability`,
           adult.orSevereDisability?.toString(),
-          adult.legallyBlind ? "Unknown" : "No",
+          s.seniorResidence ? "No" : "Unknown",
           [
             ["true", "Yes"],
             ["false", "No"],
@@ -516,7 +534,7 @@ export function fieldsFor(
             adult.orMedical,
             undefined,
             v => setOptional(adult, "orMedical", v),
-            "Enter this person's share of qualifying household expenses including after-tax premiums. Split shared premiums reasonably. Exclude dependent expenses. Enter zero for none.",
+            "Enter this person's share of qualifying household expenses including after-tax premiums. When the household medical field is blank, the entered shares establish total expenses, counting after-tax premiums once. Split shared premiums reasonably. Exclude dependent expenses. Enter zero for none.",
           );
       }
     }
@@ -818,6 +836,9 @@ export function fieldsFor(
             else o.propertyReliefAlreadyIncluded = v === "true";
           },
           "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied." +
+            (s.home === "US-CA" || s.home === "US-OR"
+              ? ` Enter the final bill after all exemptions and assessment limits. The estimate uses a gross bill without additional relief only if all missing facts together change annual tax by at most $${materiality.annualTaxUsd}.`
+              : "") +
             (s.home === "US-DC"
               ? ` A gross bill of $${materiality.annualTaxUsd} or less is used as the net bill if the combined uncertainty stays within that limit.`
               : "") +

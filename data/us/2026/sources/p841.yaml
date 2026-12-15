@@ -35,8 +35,15 @@ p841-ca-military:
   publicationStatus: final
 p841-ca-postpone:
   label: California property tax postponement
-  publisher: California State Board of Equalization
-  url: https://www.boe.ca.gov/proptaxes/postponement.htm
+  publisher: California State Controller’s Office
+  url: https://www.sco.ca.gov/Files-ARD-Local/LocRep/2026-27_PTP_Application_Package.pdf
   vintage: "2026 program or carried 2025 instructions as described in p841.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p841-or-316-157:
+  label: Oregon Revised Statutes 316.157, retirement income credit
+  publisher: Oregon Legislative Assembly
+  url: https://www.oregonlegislature.gov/bills_laws/ors/ors316.html
+  vintage: "2025 edition"
   retrievedOn: "2026-12-14"
   publicationStatus: final

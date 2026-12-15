@@ -281,6 +281,7 @@ export const filingUnitSchema = z
       .array(z.string().min(1))
       .refine(ids => new Set(ids).size === ids.length, "Each Form 7203 certified child may appear only once")
       .optional(),
+    caRenterEligible: z.union([z.boolean(), z.literal("one-spouse")]).optional(),
     orRetirementHouseholdIncome: z.number().optional(),
     azSharedHome: z.boolean().optional(),
     azTitleXvi: z.boolean().optional(),

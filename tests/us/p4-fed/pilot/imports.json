@@ -5,7 +5,7 @@
     "files": [
       {
         "path": "data/us/2026/west/CA.yaml",
-        "productionSha256": "6a9aae7f598c474cd23a915514b32a1b5d73ca8f4bd607845fd47e161fa25d2a",
+        "productionSha256": "44432de389d69d3315ab31cfa2918ad0532bc6c3ce01b641791ff368ac976954",
         "change": "https://github.com/yuorme/tax-visualizer/issues/669 — activate Form 3506 using FTB 2026 conformity; https://github.com/yuorme/tax-visualizer/issues/743 — version Form 540 base (ca-resident-base-v2) for Schedule CA line 6b Social Security and Tier 1 railroad subtraction. https://github.com/yuorme/tax-visualizer/issues/841 adds pension adjustments and senior and blind credits.",
         "sha256": "a687c05de11fc7c773c46cf04b0667c72b41ba32e019e5f62de1e602c322921d"
       },

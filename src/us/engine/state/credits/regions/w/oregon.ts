@@ -41,7 +41,9 @@ export const oregonCredits: CreditRegistry = {
         return { amount: 0 };
       const bound = input.jurisdictionInputs.westRetirementBound;
       const { adults } = input.filingUnit;
-      const missing = adults.filter(a => a.legallyBlind && a.orSevereDisability === undefined).length;
+      const missing = adults.filter(
+        a => !input.jurisdictionInputs.westLaunchClaims && a.orSevereDisability === undefined,
+      ).length;
       const count = adults.filter(a => a.orSevereDisability).length + (bound === "maximum" ? missing : 0);
       return {
         amount: count * number(params, "per-qualified-person", "USD/year"),

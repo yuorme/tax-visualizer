@@ -100,6 +100,8 @@ export interface JurisdictionInputs {
   seniorLaunchParcel?: true;
   ordinaryPrivatePension?: boolean;
   westLaunchClaims?: true;
+  /** An enclosing return compares uncertain facts after all credits and deductions. */
+  westPricing?: true;
   coDisabilityBenefitsRuledOut?: boolean;
   mtRefundsReceived?: number;
   /** Endpoints for comparing fully priced elections when the household lacks the actual facts. */

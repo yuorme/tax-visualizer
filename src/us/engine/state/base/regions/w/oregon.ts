@@ -12,6 +12,12 @@ function specialMedical({ input, program }: BaseRuleContext, medical: number, fl
   const p = program.params;
   const eligible = adults.filter(a => a.age >= number(p, "medical-age", "years"));
   const agi = Math.round(federalLines(input).adjustedGrossIncome);
+  const total = adults.reduce((sum, a) => sum + Math.round(a.orMedical ?? 0), 0);
+  if (total > medical)
+    throw new CoverageError(
+      "orMedical",
+      "Oregon medical shares exceed the household expenses including after-tax premiums",
+    );
   if (!medical || !eligible.length || agi > byStatus(p, "medical-last-through", filingStatus)) return 0;
   const band =
     agi <= byStatus(p, "medical-first-through", filingStatus)
@@ -25,12 +31,6 @@ function specialMedical({ input, program }: BaseRuleContext, medical: number, fl
     Math.min(
       cap,
       standard ? expense : roundedRatio(Math.min(medical, floor), scale, roundedRatio(expense, medical, scale)),
-    );
-  const total = adults.reduce((sum, a) => sum + Math.round(a.orMedical ?? 0), 0);
-  if (total > medical)
-    throw new CoverageError(
-      "orMedical",
-      "Oregon medical shares exceed the household expenses including after-tax premiums",
     );
   const known = eligible.reduce((sum, a) => sum + share(Math.round(a.orMedical ?? 0)), 0);
   const remaining = medical - total;
@@ -109,6 +109,7 @@ export function oregonRetirement(context: BaseRuleContext) {
       pensionSubtraction: adults.reduce((sum, a, i) => sum + Math.round(a.annualQualifyingPension ?? 0) - net[i], 0),
       primaryTaxablePension: net[0],
       spouseTaxablePension: net[1] ?? 0,
+      medicalMinimumAge: number(p, "medical-age", "years"),
       specialMedical: specialMedical(context, medical, floor, standard),
     }),
   };

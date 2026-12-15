@@ -251,6 +251,13 @@ async function checkWestSeniorDrafts(page) {
       key => JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")).filingUnit.adults[0][key] === true,
       claim,
     );
+    if (home === "US-CA") {
+      await page.selectOption("#us-topic-caRenterEligible", "false");
+      await page.waitForFunction(
+        () =>
+          JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")).filingUnit.caRenterEligible === false,
+      );
+    }
     if (home === "US-OR") {
       await enter("orMedical", 0);
       assert.equal(draft().adults[0].orMedical, 0);
@@ -261,6 +268,7 @@ async function checkWestSeniorDrafts(page) {
     await page.locator("#us-region-plot .us-bar-code").first().waitFor();
     assert.deepEqual(await page.locator("#us-region-plot .us-bar-code").allTextContents(), groups.West.split(" "));
     assert.equal(draft().adults[0][claim], true);
+    if (home === "US-CA") assert.equal(draft().caRenterEligible, false);
     assert.equal(draft().adults[0][pension], type);
     await fits();
   }

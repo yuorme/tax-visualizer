@@ -85,6 +85,7 @@ function makeScenario(opts: {
     ...(opts.tenure === "renter" ? { housingSubsidyStatus: "unsubsidized" as const } : {}),
     filingUnit: {
       filingStatus: opts.filingStatus,
+      ...(opts.home === "US-CA" && opts.tenure === "renter" && { caRenterEligible: true }),
       eligibleForFilingStatus: true,
       adults: opts.adults.map((a, i) => ({
         id: `a${i + 1}`,

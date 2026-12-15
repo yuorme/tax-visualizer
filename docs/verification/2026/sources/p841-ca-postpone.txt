@@ -1,16 +1,180 @@
-Title: California property tax postponement
-URL: https://www.boe.ca.gov/proptaxes/postponement.htm
+Title: California statewide property tax postponement 2026–27
+URL: https://www.sco.ca.gov/Files-ARD-Local/LocRep/2026-27_PTP_Application_Package.pdf
 Fetched: 2026-12-14
-SHA-256 of the original: b65ad9e207dea0579e5fed3ff44f73984abe5839c880b2ed9616c52f1c7ed389
+SHA-256 of the original: 0b0710dfbcc7fcea17a5fe64c5b22907699d71539a11aec395783faf3ea8e258
+Publication date modified: 2026-08-07
+PDF pages: 1-5 of 18
 Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
 ================================================================================
 
-# Property Tax Postponement
+--- PDF page 1 of 18 ---
 
-## Property Tax Postponement (PTP)
+Fiscal Year 2026-27
+Property Tax Postponement
+Application and Instructions
+For Senior, Blind, or Disabled Citizens
+Filing Period: October 1, 2026 – February 10, 2027
+Limited Funds
+Approval on First-Come, First-Served Basis
+Controller Malia M. Cohen
+California State Controller’s Office
 
-On September 30, 2011, the Governor signed AB 1090 (Chapter 369, Statutes of 2011), which allows each county, if they wish, to implement a property tax postponement program for properties located in their county. The voluntary county-run property tax postponement program is effective January 1, 2012.
+--- PDF page 2 of 18 ---
 
-On September 28, 2014, the Governor signed AB 2231 (Statutes of 2014, Chapter 703), which reinstates the State Controller's Property Tax Postponement Program. This program allows homeowners who are senior citizens, blind, or disabled to apply to defer payment of property taxes on their principal residence if they meet certain criteria. Under this bill, applications may be filed with the State Controller from October 1 to February 10 each year. Information will be posted to the State Controller's website as it becomes available.
+Contents
+Property Tax Postponement (PTP) Program Overview ............................................................. 3
+Eligibility Requirements .......................................................................................................... 3
+Delinquent and/or Defaulted Taxes ........................................................................................ 3
+Interest Rate on Postponed Property Taxes........................................................................... 3
+Notice of Lien for Postponed Property Taxes ......................................................................... 3
+Property Taxes Paid by a Lender/Mortgage Company........................................................... 4
+Refund of Paid Property Taxes .............................................................................................. 4
+Collection and Repayment Process ....................................................................................... 4
+Payments ............................................................................................................................... 4
+Account Statement ................................................................................................................. 5
+Filing an Application................................................................................................................... 5
+When to File ........................................................................................................................... 5
+How to File ............................................................................................................................. 5
+Approved Application ............................................................................................................. 5
+Denied Application ................................................................................................................. 6
+Incomplete Application ........................................................................................................... 6
+Contact Information ................................................................................................................... 6
+Eligibility Requirements Checklist .............................................................................................. 7
+Application Instructions .............................................................................................................. 8
+Applicant Personal Information............................................................................................... 8
+Spouse or Domestic Partner Information (If applicable) ......................................................... 8
+PTP Information ..................................................................................................................... 8
+Age, Blind, or Disabled Requirement ..................................................................................... 9
+Ownership Information ......................................................................................................... 10
+Equity Information ................................................................................................................ 11
+Income Information............................................................................................................... 12
+Signature and Date .............................................................................................................. 13
+Privacy Notification .................................................................................................................. 14
+Documentation Checklist for PTP Application……………………………………………………...15
+Application.…….……………………………………………………………………………………….16
 
-On September 28, 2018, the Governor signed SB 1130 (Statutes of 2019, Chapter 896), which expands the definition of a “residential dwelling” to include a manufactured home, thereby authorizing a claimant who is the owner of a manufactured home to postpone the payment of property taxes. The effective date of the bill is July 1, 2019 and on July 1 each year thereafter.
+--- PDF page 3 of 18 ---
+
+Property Tax Postponement Program Overview
+The State Controller’s Office (SCO) administers the Property Tax Postponement (PTP)
+Program, which allows eligible homeowners to postpone payment of current-year property
+taxes on their primary residence.
+A postponement of property taxes is a deferment of current-year property taxes that
+must eventually be repaid. Repayment is secured by a lien against the property.
+Funding is limited and distributed on a first-come, first-served basis. Due to funding
+limitations, all who qualify may not be approved.
+Eligibility Requirements
+To qualify, you must meet all of the following criteria for every year in which postponement of
+property taxes is desired:
+• Be at least 62 years of age, or blind, or disabled;
+• Own and occupy the property as your principal place of residence (floating homes and
+house boats are not eligible);
+• Have a total household income of $57,002 or less for the 2025 calendar year;
+• Have at least 40 percent equity in the property; and
+• Not have a reverse mortgage on the property.
+Requirements are subject to change without notice if the law is revised.
+Delinquent and/or Defaulted Taxes
+State law does not allow payment of delinquent and/or defaulted property taxes that are owed
+on the property that is being considered for postponement. These taxes are your responsibility
+to pay. However, you may still qualify for postponement of current-year taxes. The amount of
+defaulted property taxes will be added to the amounts owed against the property to determine
+equity.
+Manufactured homeowners with delinquent and/or defaulted property taxes do not qualify for
+postponement.
+Interest Rate on Postponed Property Taxes
+The interest rate for all taxes postponed under the PTP Program is 5 percent per year. Interest
+on postponed property taxes is computed each month on a simple interest basis. Interest on
+the postponement account continues to accrue until all postponed property taxes plus interest
+are repaid to the State.
+Example: On a PTP postponement of $1,000 in taxes, the interest would be $50 per
+year, or $4.17 each month.
+Notice of Lien for Postponed Property Taxes
+To secure repayment of the postponed property taxes, SCO places a lien against the property.
+The lien remains in effect until the account is paid in full. A one-time recording fee will be
+added to your account to release the lien once the account is paid in full.
+Malia M. Cohen – California State Controller 3
+
+--- PDF page 4 of 18 ---
+
+Malia M. Cohen – California State Controller 4
+For manufactured homes in a rented space, a security agreement will be filed with the
+Department of Housing and Community Development (HCD).
+Property Taxes Paid by a Lender/Mortgage Company
+SCO is not responsible for contacting your lender if your property taxes are currently paid
+through an impound, escrow, or other type of account. If you have an escrow account for
+property taxes, your lender will make payments for your property taxes by the December and
+April installment dates.
+If you are approved for PTP, SCO will also make a payment on your behalf directly to the
+county tax collector. To ensure the County will refund you directly for the duplicate payments,
+SCO will make the payment after the April installment date, to ensure you receive the refund
+and not your lender.
+PTP does not reduce your monthly mortgage payment. You are responsible for contacting your
+lender and paying all amounts due.
+Refund of Paid Property Taxes
+If your application is approved and you have already paid your property taxes for the current-
+year, or if the property taxes are paid by a lender, you will receive a refund from the county tax
+collector.
+Collection and Repayment Process
+Postponed property taxes and interest become immediately due and payable when you do any
+of the following:
+• Move from the property;
+• Sell or convey title of the property;
+• Die and do not have a spouse, registered domestic partner, or other qualified individual
+who continues to reside at the property;
+• Allow future property taxes or other senior liens to become delinquent; or
+• Refinance or obtain a reverse mortgage for the property.
+No repayment is required until one of the above events takes place.
+Requirements are subject to change without notice if the law is revised.
+Payments
+You may make full or partial payments on your account at any time. All payments received are
+applied first toward accumulated interest and then toward the outstanding principal balance
+(postponed tax amount). Make your check or money order payable to the California State
+Controller’s Office and mail it to:
+California State Controller’s Office
+Departmental Accounting Office – PTP
+P.O. Box 942850
+Sacramento, CA 94250-0001
+
+--- PDF page 5 of 18 ---
+
+To ensure proper credit, include your SCO account number or property address on the check
+or money order, and on all accompanying documents (see the Privacy Notification on page
+14).
+Account Statement
+SCO provides you with an account statement once a year. However, you may obtain an
+account statement at any time by contacting SCO (see page 6).
+Filing an Application
+When to File
+Applications will be processed in the order received beginning October 1, 2026. You will
+receive confirmation that your application was received, in addition to an approval or denial, via
+U.S. mail.
+You must file a new application and demonstrate that you meet all requirements each
+year that you wish to participate in the PTP Program. Only one application may be filed
+per household. Prior years’ applications will not be accepted.
+How to File
+To apply for a postponement of property taxes, you must:
+• Complete the attached application;
+• Sign the application acknowledging that, should you be admitted into the
+program, a lien or security agreement (for manufactured homes) will be
+placed on your property for the postponed amount, and will accrue simple
+interest at a rate of 5 percent per year;
+• Enclose copies of the required documentation (see Documentation Checklist,
+page 15); and
+• Mail the signed original application and copies of the required documentation
+to SCO between October 1, 2026 and February 10, 2027. Applications
+postmarked after February 10, 2027 will not be accepted.
+File as early in the filing period as possible (but not before October 1, 2026).
+SCO is not responsible for lost or delayed mail. Make copies of all required documents (do
+not send originals). Funding is limited and will be distributed on a first-come, first-served basis.
+There is no guarantee that you will receive a postponement of property taxes even if you file
+on time and meet all qualifications.
+Approved Application
+If SCO approves your application, you will be notified that your application was approved and
+the county tax collector will be paid directly for the current-year property taxes due. A lien or
+security agreement (for manufactured homes) will be recorded against your property when
+payment is issued.
+Unless and until your application for postponement is approved, you are responsible
+for paying the county all amounts due. SCO is not responsible for any fees, interest, or
+penalties that the county may assess as a result of late payments, even if your
+application is pending with SCO.
+Malia M. Cohen – California State Controller 5

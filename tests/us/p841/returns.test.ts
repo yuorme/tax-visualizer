@@ -6,9 +6,16 @@ import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
-import { child, complete, household, year } from "../p414-midwest/production.ts";
+import { child, complete, household as makeHousehold, year } from "../p414-midwest/production.ts";
 import golden from "./returns.json" with { type: "json" };
 
+// Existing worksheets specify a taxable rental, no homeowners exemption and no disability claim.
+function household(...args: Parameters<typeof makeHousehold>) {
+  const s = makeHousehold(...args);
+  if (s.home === "US-CA") s.filingUnit.caRenterEligible = true;
+  if (s.home === "US-OR") for (const a of s.filingUnit.adults) a.orSevereDisability = false;
+  return s;
+}
 const profiles = loadProfiles(2026).profiles;
 const data = (s: UsScenario) => ({ ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) });
 const result = (s: UsScenario) => complete(s, data(s));
@@ -219,7 +226,10 @@ test("CA renter boundaries", () => {
 test("OR standard and disability", () => {
   const s = household("US-OR", { wages: [100000, 0], status: joint, adultAge: 65, overrides: local });
   const [a, b] = s.filingUnit.adults;
-  for (const adult of [a, b]) adult.legallyBlind = true;
+  for (const adult of [a, b]) {
+    adult.legallyBlind = true;
+    delete adult.orSevereDisability;
+  }
   gap(s, /orSevereDisability/);
   a.orSevereDisability = true;
   b.orSevereDisability = false;
@@ -451,7 +461,7 @@ test("OR care overlap also checks standard filers using code 351", () => {
     persons: [{ personId: "child-5", ageAtCare: 5, netExpenses: 1000 }],
     excludedDependentCareBenefits: 0,
   };
-  gap(s, /overlap|or-working-family-dependent-care/);
+  assert.equal(result(s).credit("or-working-family-dependent-care"), 730);
   s.filingUnit.dependentCare.orCareAlsoClaimedAsMedical = false;
   assert.equal(base(s).returnLines.specialMedical, 1000);
   assert.equal(base(s).deduction, 5885);

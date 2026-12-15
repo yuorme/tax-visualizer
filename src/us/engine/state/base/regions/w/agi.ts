@@ -223,7 +223,13 @@ export const oregon: StateBaseFormula = context => {
   const property = Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax"));
   const taxes = Math.min(property + local, federal.saltCap);
   const mortgage = Math.round(amount(input.quantities.annualMortgageInterest, "mortgage"));
-  const medical = Math.round(medicalExpenses(input));
+  const medical = Math.max(
+    Math.round(medicalExpenses(input)),
+    input.quantities.annualUnreimbursedMedical.status === "available" &&
+      input.quantities.annualUnreimbursedMedical.origin === "Default"
+      ? input.filingUnit.adults.reduce((sum, a) => sum + Math.round(a.orMedical ?? 0), 0)
+      : 0,
+  );
   const medicalFloor = Math.round(income.adjustedGrossIncome * number(p, "medical-floor", "fraction"));
   const charity = cashGifts(context, "cash-charity-floor");
   const total = taxes + mortgage + excess(medical, medicalFloor) + charity;
@@ -249,7 +255,10 @@ export const oregon: StateBaseFormula = context => {
           ),
         )
       : 0;
-  const lines = retired?.lines(medical, medicalFloor, takingStandard);
+  const lines = retired && {
+    ...retired.lines(medical, medicalFloor, takingStandard),
+    orMedicalDeduction: takingStandard ? 0 : excess(medical, medicalFloor),
+  };
   const subtraction =
     giftSubtraction +
     (lines?.socialSecuritySubtraction ?? 0) +

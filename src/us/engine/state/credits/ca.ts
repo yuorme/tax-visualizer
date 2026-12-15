@@ -83,17 +83,35 @@ export const californiaCredits: CreditRegistry = {
   "ca-renter-credit": {
     order: 20,
     scope: "state-unit",
-    calculate: ({ input }, { params }) => ({
-      amount:
+    calculate: ({ input }, { params }) => {
+      const qualifies =
         input.quantities.tenure === "renter" &&
         Math.round(input.base.adjustedGrossIncome) <= byStatus(params, "maximum-agi", input.base.filingStatus) &&
         amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths") >=
           number(params, "minimum-rental-months", "months") &&
-        amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent") > 0
-          ? byStatus(params, "amount", input.base.filingStatus)
-          : 0,
-      liabilityLimit: regularLiability(input),
-    }),
+        amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent") > 0;
+      if (!qualifies) return { amount: 0 };
+      const { westLaunchClaims, westRetirementBound: bound } = input.jurisdictionInputs;
+      // Earlier credit-only collections predate the personal housing question.
+      const eligible =
+        input.filingUnit.caRenterEligible ?? (params["senior-household-program"] ? westLaunchClaims : true);
+      const status =
+        eligible === "one-spouse" && input.base.filingStatus === "married-filing-jointly"
+          ? "single"
+          : input.base.filingStatus;
+      return {
+        amount: (eligible ?? bound === "maximum") ? byStatus(params, "amount", status) : 0,
+        liabilityLimit: regularLiability(input),
+        ...(eligible === undefined &&
+          !bound && {
+            unresolvedEntitlement: {
+              path: "caRenterEligible",
+              reason:
+                "Confirm taxable rental or possessory-interest tax and no homeowners’ exemption during the year for Form 540 line 46 (#794)",
+            },
+          }),
+      };
+    },
   },
   "ca-earned-income-credit": {
     order: 100,

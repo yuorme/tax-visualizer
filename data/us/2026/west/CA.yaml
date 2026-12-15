@@ -51764,13 +51764,21 @@ housingCredits:
         vintage: 2025; 2026
         basis: derived
         estimated: true
-        derivation: "Common-case eligibility per orchestrator decision on #425: a renter occupies ordinary taxable
-          property, claims no homeowner exemption and pays no possessory-interest tax. 2026 indexed income
-          ceilings are final. Nonindexed credit amounts and half-year requirement carried from final 2025
-          instructions; unusual exempt-property/separate-spouse cases are not modeled."
+        derivation: "Launch renters occupy taxable property and claim no homeowners exemption (#696).
+          Personal returns check Form 540 line 46 housing eligibility. Indexed 2026 income ceilings are final.
+          Nonindexed amounts and half-year requirement carried from final 2025 instructions."
       params:
         refundable: false
         senior-household-program: net-owner-bill-v1
+        transfer-age:
+          status: available
+          value: 55
+          unit: years
+          evidence:
+            sources: [p841-ca-transfer]
+            vintage: "2026"
+            basis: published
+            estimated: false
         owner-relief-description: California base-year transfer and homeowners exemption
         minimum-rental-months:
           status: available
