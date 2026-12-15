@@ -54,6 +54,8 @@ const workerSchema = z.strictObject({
   // Part of the taxable railroad pension reported on Form 1040 line 1h, outside covered employment.
   idRailroadDisabilityWages: nonnegativeSchema.optional(),
   idPension: z.enum(["ordinary", "public", "public-disabled", "military", "military-qualified", "railroad"]).optional(),
+  ksPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
+  nePension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
   mnPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
   wiPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
   // Part of line 1z already reported, meeting Schedule M1R's disability tests.

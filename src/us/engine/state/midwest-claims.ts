@@ -178,13 +178,15 @@ export function smallBill(inputs: Facts): Variation[] {
   return [variation("annualPropertyBill", "Enter the property bill after relief under Home (#794)", ...amounts)];
 }
 
-export function retirementBounds(unit: FilingUnit, inputs: Facts, mn: boolean) {
+export function retirementBounds(unit: FilingUnit, inputs: Facts, state: string) {
+  const mn = state === "US-MN";
   const { adults } = unit;
   const changes: Variation[] = [];
   let common: Facts = { ...inputs, midwestClaimBound: true };
   if (!inputs.ordinaryPrivatePension) {
     for (const a of adults) {
-      if (!a.annualQualifyingPension || (mn ? a.mnPension : a.wiPension)) continue;
+      const kind = state === "US-KS" ? a.ksPension : state === "US-NE" ? a.nePension : mn ? a.mnPension : a.wiPension;
+      if (!a.annualQualifyingPension || kind) continue;
       common = { ...common, midwestPensions: { ...common.midwestPensions, [a.id]: "ordinary" } };
       const kinds = mn ? (["military", "railroad", "public"] as const) : (["military"] as const);
       changes.push({
@@ -193,6 +195,15 @@ export function retirementBounds(unit: FilingUnit, inputs: Facts, mn: boolean) {
       });
     }
   }
+  if (state === "US-KS" && changes.length)
+    changes.push(
+      variation(
+        "ksPropertyClaim",
+        "Supply Kansas refund history and receipts (#794)",
+        { ksSettlementBound: "least" },
+        { ksSettlementBound: "greatest" },
+      ),
+    );
   if (mn && benefitStatements(unit).some(b => b.nontaxable === undefined)) {
     common = { ...common, mnMaximumBox5: false, mnMarriageBound: "minimum" };
     changes.push(variation("nontaxable", benefitReason, { mnMaximumBox5: true }));

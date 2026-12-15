@@ -8,6 +8,7 @@ interface SeniorResidence {
   owner: string;
   renter?: string;
   billCredit?: number;
+  ksBaseYear?: { value: number; tax: number };
   ordinaryPrivatePension?: boolean;
   dcAnnualLease?: number;
   moOtherPtcEligibility?: boolean;

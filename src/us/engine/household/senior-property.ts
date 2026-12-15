@@ -10,6 +10,7 @@ import { westPensionType } from "../state/base/regions/w/retirement.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
 import { priceMissouriElection } from "../state/mo/retirement.ts";
 import { priceWestReturn } from "../state/west/bounds.ts";
+import { decimalSum } from "../wage-arithmetic.ts";
 import type { ScoredElection } from "./elections.ts";
 import { priceMidwest } from "./midwest-seniors.ts";
 
@@ -95,9 +96,26 @@ export function resolveSeniorProperty(
   if (data.jurisdiction === "US-MN" && inputs.mnHomesteadRefundReceived && bill.origin === "User-entered")
     return inputs;
   const residence = assumedOwnerResidence(scenario, data.jurisdiction);
+  // A Kansas gross bill still needs its separate claim settlement. The Nebraska
+  // payment-year roll tests actual age before January 1 of the prior year.
+  const ks = data.jurisdiction === "US-KS";
+  const ne = data.jurisdiction === "US-NE";
+  if (ks && (inputs.ksHomestead || bill.origin === "User-entered" || scenario.household.homeValue !== undefined))
+    return inputs;
+  const neEligible =
+    ne && scenario.filingUnit.adults.some(a => a.age - 2 >= number(program.params, "homestead-age", "years"));
   // An entered value or DP-8 parcel identifies a different property from the example.
   if (
     residence &&
+    (!ne ||
+      (!(inputs.nePtcQualifiedPaid?.status === "available" && inputs.nePtcQualifiedPaid.origin === "User-entered") &&
+        (!neEligible ||
+          (residence.priorRefundIncome ?? 0) >=
+            number(
+              program.params,
+              scenario.filingUnit.adults.length > 1 ? "joint-no-relief-from" : "single-no-relief-from",
+              "USD/year",
+            )))) &&
     !inputs.mnHomesteadRefundReceived &&
     !inputs.mnPriorYearPropertyTaxRefund &&
     (data.jurisdiction !== "US-CO" ||
@@ -144,6 +162,17 @@ export function resolveSeniorProperty(
       ...inputs,
       propertyReliefAlreadyIncluded: true,
       seniorLaunchParcel: true,
+      ...(ks && {
+        ksHomestead: {
+          federalEitcReceived: 0,
+          refundAdvance: 0,
+          eligibleSocialSecurityAndSsi: decimalSum(
+            ...scenario.filingUnit.adults.map(a => a.socialSecurityBenefits?.gross ?? 0),
+          ),
+          svrBaseYear: residence.ksBaseYear,
+          timelyPaidTax: value,
+        },
+      }),
       ...(residence.nhHomesteadRelief && {
         nhHomesteadRelief: { ...residence.nhHomesteadRelief },
       }),
@@ -160,6 +189,7 @@ export function resolveSeniorProperty(
       },
     };
   }
+  if (ks || (ne && !neEligible)) return inputs;
   // Nevada repealed the age-based rebate. NRS 361.085 still exempts a blind owner's property.
   if (data.jurisdiction === "US-NV" && !scenario.filingUnit.adults.some(a => a.legallyBlind)) return inputs;
   // Juneau uses actual age on December 31 of the preceding year for the assessment exemption.
@@ -174,7 +204,7 @@ export function resolveSeniorProperty(
   if (bill.origin === "User-entered" && ["US-MT", "US-AL", "US-AR", "US-MS"].includes(data.jurisdiction))
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
-    if (["US-TX", "US-MN", "US-WI"].includes(data.jurisdiction)) return inputs;
+    if (["US-TX", "US-MN", "US-WI", "US-NE"].includes(data.jurisdiction)) return inputs;
     if (["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction))
       return { ...inputs, propertyReliefAlreadyIncluded: true };
   }
@@ -202,7 +232,7 @@ export function priceSeniorElection(
   federal: FederalData,
   price: (inputs: JurisdictionInputs) => Covered<ScoredElection>,
 ): Covered<ScoredElection> {
-  if (data.jurisdiction === "US-WI" || data.jurisdiction === "US-MN")
+  if (["US-WI", "US-MN", "US-KS", "US-NE"].includes(data.jurisdiction))
     return priceMidwest(scenario, data, inputs, federal, price);
   if (["US-AL", "US-AR", "US-MS"].includes(data.jurisdiction)) {
     const set = data.incomeTax.base;

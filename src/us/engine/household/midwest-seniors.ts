@@ -26,6 +26,14 @@ export function priceMidwest(
 ) {
   const unit = scenario.filingUnit;
   const { adults } = unit;
+  const { common, changes } = retirementBounds(unit, inputs, data.jurisdiction);
+  if (data.jurisdiction === "US-KS") return compareClaims(common, changes, price, value => value.score);
+  if (data.jurisdiction === "US-NE") {
+    if (scenario.tenure === "owner") changes.push(...smallBill(inputs));
+    return compareClaims(common, changes, price, (value, facts) =>
+      decimalSum(value.score, facts.annualOwnerTax.status === "available" ? facts.annualOwnerTax.value : 0),
+    );
+  }
   const mn = data.jurisdiction === "US-MN";
   const set = data.incomeTax.base;
   const rule =
@@ -45,7 +53,7 @@ export function priceMidwest(
     return elected.value.score < regular.value.score ? elected : regular;
   };
   const owner = scenario.tenure === "owner";
-  const { common, changes } = retirementBounds(unit, inputs, mn);
+
   if (mn) changes.push(...minnesotaClaims(unit, owner, inputs));
   else {
     const wi = wisconsinClaims(unit, owner, data, inputs, federal);

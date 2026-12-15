@@ -18,11 +18,12 @@ export function filedMidwestContext(context: BaseRuleContext, rule: StateBaseFor
   if (facts.midwestClaimBound) return context;
   const mn = program.program === "mn-resident-income-v2";
   const owner = quantities.tenure === "owner";
-  const { common, changes } = retirementBounds(filingUnit, facts, mn);
-  if (mn && owner) changes.unshift(...smallBill(facts));
+  const { common, changes } = retirementBounds(filingUnit, facts, data.jurisdiction);
+  const compareBill = mn || data.jurisdiction === "US-NE";
+  if (compareBill && owner) changes.unshift(...smallBill(facts));
   if (!changes.length) return context;
   if (mn) changes.push(...minnesotaClaims(filingUnit, owner, facts));
-  else {
+  else if (data.jurisdiction === "US-WI") {
     const wi = wisconsinClaims(filingUnit, owner, data, facts);
     if (wi.status === "incomplete") throw new CoverageError(wi.gaps[0].path, wi.gaps[0].reason);
     changes.push(...wi.value);
@@ -35,7 +36,7 @@ export function filedMidwestContext(context: BaseRuleContext, rule: StateBaseFor
         const candidate = { ...context, input: { ...input, jurisdictionInputs } };
         return { candidate, tax: filedTax(candidate, rule(candidate)) };
       }),
-    ({ tax }, { annualOwnerTax: bill }) => decimalSum(tax, mn && bill.status === "available" ? bill.value : 0),
+    ({ tax }, { annualOwnerTax: bill }) => decimalSum(tax, compareBill && bill.status === "available" ? bill.value : 0),
   );
   if (result.status === "incomplete") throw new CoverageError(result.gaps[0].path, result.gaps[0].reason);
   return result.value.candidate;

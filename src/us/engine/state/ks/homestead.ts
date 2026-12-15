@@ -24,6 +24,10 @@ export const ksClaimSchema = z.strictObject({
   priorYearRefundReceived: z.boolean().optional(),
   refundAdvance: money.optional(),
   disabilityVeteranOrSurvivorQualification: z.boolean().optional(),
+  // Amount paid timely on K-40PT line 11. False rules out an eligible SVR base year.
+  timelyPaidTax: money.optional(),
+  svrBaseYear: z.union([z.literal(false), z.strictObject({ value: money, tax: money })]).optional(),
+  svrOtherKansasAgi: money.optional(),
   otherClaimFiled: z.enum(["K-40PT", "K-40SVR"]).optional(),
 });
 export type KansasClaim = z.infer<typeof ksClaimSchema>;
@@ -31,10 +35,12 @@ export type KansasClaim = z.infer<typeof ksClaimSchema>;
 declare module "../../../contracts/stages.ts" {
   interface JurisdictionInputs {
     ksHomestead?: KansasClaim;
+    // Reprice net refunds together with unclassified pensions at the annual materiality boundary.
+    ksSettlementBound?: "least" | "greatest";
   }
 }
 
-function line15(params: Fields, band: Fields | undefined, grossBill: number) {
+export function line15(params: Fields, band: Fields | undefined, grossBill: number) {
   if (!band) return 0;
   const base = Math.min(Math.round(grossBill), number(params, "maximum", "USD/year"));
   const award = Math.round(decimalProduct(base, number(band, "share", "fraction")));
@@ -90,7 +96,7 @@ export const kansasHomestead: CreditComponentDefinition = {
       line4 +
       Math.round(claim?.otherTaxableIncome ?? 0) +
       Math.round(decimalProduct(claim?.eligibleSocialSecurityAndSsi ?? 0, ssShare)) +
-      Math.round(claim?.additionalPensionsAndRailroad ?? 0) +
+      Math.round(claim?.additionalPensionsAndRailroad ?? input.base.returnLines.ksExemptPension ?? 0) +
       Math.round(claim?.assistance ?? 0) +
       Math.round(claim?.otherHouseholdIncome ?? 0);
     const band = mayQualify ? upperRow(params, "refund-table", line10) : undefined;
@@ -162,6 +168,11 @@ export const kansasHomestead: CreditComponentDefinition = {
         unclassifiedSs ? "ksHomestead.eligibleSocialSecurityAndSsi" : "ksHomestead.additionalPensionsAndRailroad",
         "Enter eligible K-40H benefits outside line 4, excluding disability payments (https://github.com/yuorme/tax-visualizer/issues/736)",
       );
+    }
+    const bound = input.jurisdictionInputs.ksSettlementBound;
+    if (bound) {
+      const net = bound === "least" ? leastSettlement : greatestSettlement;
+      return { amount: Math.max(0, net), advanceAlreadyReceived: Math.max(0, -net) };
     }
     return {
       amount: eligible ? ordinaryAward : 0,

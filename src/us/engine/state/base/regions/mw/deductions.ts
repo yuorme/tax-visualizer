@@ -1,3 +1,5 @@
+import { attainedAge } from "../../../../../contracts/household.ts";
+import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { byStatus, dependentExemptions, excess, federalLines, group, number, requireElection } from "../../shared.ts";
 import type { StateBaseFormula } from "../../types.ts";
@@ -14,12 +16,36 @@ import {
 } from "./common.ts";
 import { minnesotaRetirement } from "./retirement.ts";
 
+// K-40 line 4 and 1040N line 6 count boxes independently. Schedule S A10/A14
+// and Nebraska Schedule I 20/34/35/41 remove only amounts included in federal AGI.
+function plainsReturn({ input, program }: Parameters<StateBaseFormula>[0]) {
+  const unit = input.filingUnit;
+  const p = program.params;
+  const standard = byStatus(p, "standard-deduction", unit.filingStatus);
+  const ks = program.program === "ks-resident-income-v2";
+  if (!ks && program.program !== "ne-resident-income-v2") return { standard, subtraction: 0, exempt: 0 };
+  const age = number(p, "senior-age", "years");
+  const boxes = unit.adults.reduce((sum, a) => sum + Number(attainedAge(a) >= age) + Number(!!a.legallyBlind), 0);
+  const married = unit.filingStatus.startsWith("married-");
+  const extra = number(p, married ? "married-additional" : "unmarried-additional", "USD/year");
+  const pensions = unit.adults.map(a => {
+    const kind = (ks ? a.ksPension : a.nePension) ?? input.jurisdictionInputs.midwestPensions?.[a.id];
+    return kind && kind !== "ordinary" ? (a.annualQualifyingPension ?? 0) : 0;
+  });
+  const exempt = Math.round(decimalSum(...pensions));
+  return {
+    standard: standard + boxes * extra,
+    exempt,
+    subtraction: Math.round(taxableBenefitTotal(unit)) + exempt,
+  };
+}
+
 export const kansas: StateBaseFormula = context => {
   const { input, program } = context;
   requireElection(input.elections.state, ["standard", "itemized"]);
   const p = program.params;
   const agi = income(context).adjustedGrossIncome;
-  const standard = byStatus(p, "standard-deduction", input.filingUnit.filingStatus);
+  const { standard, subtraction, exempt } = plainsReturn(context);
   const deduction =
     input.elections.state === "standard"
       ? standard
@@ -32,7 +58,9 @@ export const kansas: StateBaseFormula = context => {
     dependentExemptions(input, number(p, "dependent-exemption", "USD/year")) +
     eligibleDependents(input).filter(d => d.age === number(p, "newborn-age", "years")).length *
       number(p, "newborn-additional-exemption", "USD/year");
-  return [base(context, deduction, exemptions)];
+  const result = base(context, deduction, exemptions, subtraction);
+  if (exempt) result.returnLines = { ...result.returnLines, ksExemptPension: exempt };
+  return [result];
 };
 
 /** Worksheet amounts round on their own lines before comparing reductions. */
@@ -95,10 +123,10 @@ export const minnesota: StateBaseFormula = context => {
 export const nebraska: StateBaseFormula = context => {
   const { input, program } = context;
   requireElection(input.elections.state, ["standard", "itemized"]);
-  const standard = byStatus(program.params, "standard-deduction", input.filingUnit.filingStatus);
+  const { standard, subtraction } = plainsReturn(context);
   if (input.elections.federal === "standard") {
     requireElection(input.elections.state, ["standard"]);
-    return [base(context, standard, number(program.params, "personal-exemption-deduction", "USD/year"))];
+    return [base(context, standard, number(program.params, "personal-exemption-deduction", "USD/year"), subtraction)];
   }
   // 1040N line 8 removes uncapped Schedule A line 5a even when line 5e was limited.
   const itemized = Math.max(
@@ -111,6 +139,7 @@ export const nebraska: StateBaseFormula = context => {
       context,
       largerElection(context, standard, itemized),
       number(program.params, "personal-exemption-deduction", "USD/year"),
+      subtraction,
     ),
   ];
 };

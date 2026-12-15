@@ -1194,6 +1194,8 @@ export function fieldsFor(
             delete adult.idRailroadNet;
             delete adult.idRailroadDisabilityWages;
             delete adult.nmPension;
+            delete adult.ksPension;
+            delete adult.nePension;
             delete adult.mnPension;
             delete adult.wiPension;
             return;
@@ -1281,6 +1283,8 @@ export function fieldsFor(
           ["US-AZ", "azPension"],
           ["US-ID", "idPension"],
           ["US-NM", "nmPension"],
+          ["US-KS", "ksPension"],
+          ["US-NE", "nePension"],
           ["US-MN", "mnPension"],
           ["US-WI", "wiPension"],
         ] as const) {
@@ -1307,6 +1311,8 @@ export function fieldsFor(
           if (state === "US-AL") options.push(["defined-benefit", "Exempt defined benefit plan"]);
           if (state === "US-MN")
             options.push(["public", "M1QPEN eligible public plan without Social Security coverage"]);
+          if (state === "US-KS") options.push(["public", "Exempt Kansas or federal plan (Schedule S A14)"]);
+          if (state === "US-NE") options.push(["public", "Federal Civil Service Retirement System (CSRS)"]);
           if (state === "US-WI") options.push(["public", "Exempt pre-1964 Wisconsin or federal plan"]);
           if (state === "US-AZ") options.push(["public", "Eligible federal or Arizona public pension"]);
           if (state === "US-ID")

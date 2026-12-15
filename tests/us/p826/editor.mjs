@@ -12,7 +12,7 @@ try {
       page.on("pageerror", e => errors.push(e.message));
       const fits = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       const draft = () => JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft")).filingUnit;
-      for (const home of ["US-AZ", "US-ID", "US-NM", "US-MN", "US-WI"]) {
+      for (const home of ["US-AZ", "US-ID", "US-NM", "US-MN", "US-WI", "US-KS", "US-NE"]) {
         const pension = `${home.slice(3).toLowerCase()}Pension`;
         const scenario = {
           home,
@@ -62,6 +62,23 @@ try {
           await field.blur();
           await page.waitForFunction(name => location.hash.includes(name), key);
         };
+        if (home === "US-KS" || home === "US-NE") {
+          await page.reload();
+          await page.locator(`#us-topic-${pension}-1`).waitFor();
+          assert.equal(draft().adults[0][pension], "military");
+          await page.selectOption(`#us-topic-${pension}-1`, "public");
+          await page.waitForFunction(
+            key =>
+              JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")).filingUnit.adults[0][key] ===
+              "public",
+            pension,
+          );
+          await page.fill("#us-topic-annualQualifyingPension-1", "");
+          await page.locator("#us-topic-annualQualifyingPension-1").blur();
+          await page.waitForFunction(key => !location.hash.includes(key), pension);
+          await fits();
+          continue;
+        }
         if (home === "US-MN" || home === "US-WI") {
           const amount = home === "US-WI" ? "wiBlindTransport" : "mnDisabilityIncome";
           const value = page.locator(`#us-topic-${amount}-1`);
@@ -169,7 +186,7 @@ try {
       await page.close();
     }
   }
-  console.log("30 offline state, width and theme combinations passed");
+  console.log("42 offline state, width and theme combinations passed");
 } finally {
   await browser.close();
 }

@@ -1,0 +1,294 @@
+Title: Nebraska Homestead Exemption Information Guide
+URL: https://revenue.nebraska.gov/sites/default/files/doc/pad/homestead/Homestead%20Exemption%20Information%20Guide.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: 1f6c2e9d89669856caabbea00b06706a3f7bfff44dca6192623cdc3dc8213986
+Publication date modified: 2026-04-17
+PDF pages: 1-6 of 9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 9 ---
+
+Nebraska Homestead Exemption Information Guide, February 19, 2026, Page 1
+Information Guide
+February 2026
+This guidance document is advisory in nature but is binding on the Nebraska Department of Revenue (DOR) until
+amended. A guidance document does not include internal procedural documents that only affect the internal
+operations of DOR and does not impose additional requirements or penalties on regulated parties or include
+confidential information or rules and regulations made in accordance with the Administrative Procedure Act. If you
+believe that this guidance document imposes additional requirements or penalties on regulated parties, you may
+request a review of the document.
+This guidance document may change with updated information or added examples. DOR recommends you do
+not print this document. Instead, sign up for the subscription service at revenue.nebraska.gov to get updates on
+your topics of interest.
+Overview
+The Nebraska homestead exemption program is a property tax relief program for six categories
+of homeowners:
+There are income and homestead value limits for categories 1, 2, 3 and 6. The income limits are on a sliding scale.
+There are no income and homestead value limits for categories 4V, 4S, 5, and 7. The State of Nebraska reimburses
+counties and other governmental subdivisions for the loss in tax revenue because of approved homestead exemptions.
+96-299-2009 Rev. 2-2026 Supersedes 96-299-2009 Rev. 3-2025
+Nebraska Homestead Exemption
+Nebraska Homestead Exemption Application, Form 458
+For filing after February 1, 2026, and on or before June 30, 2026
+Category
+Number: Category Description: Information Guide
+Referance:
+1 Persons 65 years of age or older; Page 6
+2 Veterans totally disabled by a non-service-connected accident or illness; Page 6
+3 Qualified individuals with a physical disability; Page 6
+4V
+Veterans who have a 100% service-connected permanent disability; or
+have less than a 100% service-connected disability rating but have a 100%
+individual unemployability rating; Page 7
+4S Surviving spouses of qualified veterans; Page 7
+5 Veterans whose home was substantially contributed to by the Department of
+Veterans Affairs (VA) and their surviving spouses; Page 7
+6 Qualified individuals who have a developmental disability; Page 8
+7 Veterans who have a 100% service-connected temporary disability and their
+surviving spouses. Page 8
+
+--- PDF page 2 of 9 ---
+
+Nebraska Homestead Exemption Information Guide, February 19, 2026, Page 2
+Terms
+Homestead. A homestead is a residence or mobile home, and the land surrounding it, not exceeding one acre, in
+this state actually occupied by a natural person who is the owner of record from January 1 through August 15 each
+year.
+Qualified Disabled Individuals. The qualifying disabilities for homestead exemption purposes are:
+1. A permanent physical disability and has lost all mobility so as to preclude locomotion without the use of a
+mechanical aid (braces, crutches, cane, walker, or wheelchair) or a prosthetic device (Category 3);
+2. Amputation of both arms above the elbow (Category 3);
+3. A permanent partial disability of both arms in excess of seventy-five percent (Category 3); or
+4. A developmental disability (Category 6) as defined in Neb. Rev. Stat. § 83-1205.
+Note: An individual who qualifies for Social Security disability does not automatically qualify for the Nebraska
+Homestead Exemption.
+Veteran. A veteran is a person who has been on active duty in the armed forces of the U.S. or a citizen of the U.S. at
+the time of service with military forces of a government allied with the U.S., during the following date ranges:
+Homestead Exemption Timeline
+January Department of Revenue (DOR) sends preprinted Homestead Exemption Applications Form 458
+(applications) to the county assessors.
+February
+County Assessors mail the preprinted applications to prior-year applicants. It is the applicant’s
+responsibility to timely file the application, Schedule I (if applicable), and any required
+documentation with the county assessor. Failure to timely file the properly completed
+application and applicable documentation will constitute a waiver of the homestead
+exemption for that year.
+February 2 and on or
+before June 30
+Annual filing period for applications and additional documents. A 2026 Form 458 must be filed with
+the county assessor for categories 1, 2, 3, 4S, 5, 6 and 7. A 2026 Form 458 Schedule I must also
+be filed for categories 1, 2, 3, and 6. Category 4V does not need to file a 2026 Form 458 unless
+there is a change in status or it is the first time a category 4V applicant applies for homestead
+exemption. Failure to properly file within this timeframe (with certain limited exceptions) will result
+in disapproval of the homestead exemption for the year.
+County assessors send Form 458R, Notice of Rejection, to applicants not meeting ownership or
+occupancy requirements.
+On or before July 20
+The county board, where the homestead is located, by majority vote, may extend the deadline
+for an applicant to file on or before July 20. Request to extend deadline must be submitted to the
+board in writing.
+August 1 County assessors forward approved applications to DOR.
+September
+DOR publishes certified average residential values for each county. These values are used
+when determining an applicant’s maximum homestead exemption and maximum value for their
+homestead property.
+Mid-October DOR sends letters of partial approval or denial based on income to homestead exemption
+applicants.
+October- November County assessor sends Form 458R to applicants notifying them of a reduction or rejection of
+homestead exemption due to maximum home value limitations.
+December County treasurers send property tax statements indicating the property tax obligation by the
+taxpayer which includes the homestead exemption amount.
+
+--- PDF page 3 of 9 ---
+
+Nebraska Homestead Exemption Information Guide, February 19, 2026, Page 3
+v World War II, Dec. 7, 1941, to Dec. 31, 1946;
+v Korean War, June 25, 1950, to January 31, 1955;
+v Vietnam War, February 28, 1961, to May 7, 1975 (in the Republic of Vietnam);
+v Vietnam War, August 5, 1964, to May 7, 1975;
+v Lebanon, August 25, 1982, to February 26, 1984;
+v Grenada, October 23, 1983, to November 23, 1983;
+v Panama, December 20, 1989, to January 31, 1990;
+v Persian Gulf War beginning August 2, 1990, to February 28, 1991; and
+v Global War on Terror beginning September 14, 2001, to September 11, 2021.
+Note: A veteran must have received an honorable discharge or general discharge under honorable conditions.
+Owner-Occupant Requirements for a Nebraska Homestead Exemption:
+In addition to being eligible for a homestead exemption under one of the homestead categories discussed below, an
+applicant must be an “owner-occupant” which means the applicant meets both of the following requirements:
+1. Own The Homestead Property. Owner means the applicant is the owner of record or the surviving spouse of
+the owner of record; an occupant purchasing and in possession of a homestead under a land contract; one of
+the joint tenants, or tenants in common; holder of a life estate in the homestead property, or a beneficiary of a
+trust that has an ownership interest in the homestead.
+2. Occupy The Homestead Property. The owner of the homestead property must occupy the homestead from
+January 1 through August 15 each year. The applicant must reside on the homestead property with the intention
+of maintaining the property as the owner’s primary residence. A departure from the property for reasons of
+health or legal does not disqualify the owner of the property from receiving an exemption, so long as the owner
+demonstrates an intention to return to the property
+Specific Owner-Occupant Situations:
+Entity Ownership of Homestead Property. Property held solely in the name of an entity such as a corporation,
+partnership, or limited liability company do not qualify for a homestead exemption.
+Multiple Unmarried Owner/Occupants Living in One Homestead. If two persons who are not married qualify for
+an exemption for the same property, it is necessary for both owner- occupants to file the Form 458 and Form
+458 Schedule I - Income Statement, if applicable, on or before June 30 with the county assessor to protect the
+homestead exemption in case one of the applicants dies prior to August 16.
+Spouses Owning Two Residences or Mobile Homes. Spouses owning two residences or mobile homes may not
+receive two homestead exemptions unless each spouse lives in his or her own separate residence or mobile home.
+In this case, both spouses’ incomes are combined to determine eligibility. In most cases, the residence or mobile
+home chosen as the primary residence or mobile home will be the homestead property.
+Multiple Exemption Homesteads. Each homestead may only have one homestead exemption granted. If multiple
+homestead exemption applications are received for the same homestead, the application with the highest approved
+exemption will be applied.
+Natural Disasters. If a natural disaster occurs between January 1 and August 15 of the year the Homestead
+Exemption Application was filed, which renders the residence or mobile home uninhabitable, the displaced applicant
+is still eligible if the applicant intends to rebuild or repair the homestead. See Directive 22-3, Homestead Exemption
+Applications Following a Natural Disaster.
+Not Occupying Due to Health Reasons or Legal Duty. If the applicant is not occupying their residence due to health
+reasons or legal duty, the occupancy requirement may continue to be met if owner demonstrates an intention
+to return to the property. Indicators of such intent may include, but are not limited to whether the homestead’s
+furnishings are left in place and the homestead has not been sold, leased, or rented.
+
+--- PDF page 4 of 9 ---
+
+Nebraska Homestead Exemption Information Guide, February 19, 2026, Page 4
+A stay in a nursing or assisted-living facility may be an example of an applicant not occupying their homestead
+due to health reasons. There is no limitation for how long the applicant can be away from their residence for health
+reasons or legal duty if the above two conditions are met.
+Life Estate. If an applicant deeds the homestead to another party, but retains a life estate, the holder of the life
+estate is considered an owner.
+Deceased Applicant. If the applicant is single and dies prior to August 16 of the application year, the exemption is
+removed because the January 1 through August 15 occupancy requirement is not met.
+If the applicant is married, the surviving spouse and minor children continue to benefit from the homestead
+exemption for that spouse’s year of death only if they occupy the homestead property. The spouse must be eligible
+for a homestead exemption and file an application the following year to continue to receive a homestead exemption.
+However, this rule may not apply to the surviving spouse of a deceased category 4V veteran. See category 4V
+information below.
+Filing Status:
+Filing status information is required to determine the income limits used to calculate the percentage of relief, if any.
+The filing status may be either single, married or closely related.
+v Single status is used when the homestead applicant filed a 2025 federal individual income tax return as
+“single” or “head of household” or would have filed as “single” or “head of household,” if required to file a 2025
+tax return.
+v Married status is used when the homestead applicant filed a 2025 federal individual income tax return as
+“married, filing jointly” or “married, filing separately” or would have filed using “married, filing jointly” or “married,
+filing separately,” if required to file a 2025 tax return.
+v Use the married filing status if the applicant has not remarried in the year of their spouse’s death and
+will be filing a joint return for the year in which their spouse died.
+v A married applicant and spouse are considered married unless there is a legal separation or divorce.
+v Closely related is used when the homestead applicant would have filed a 2025 federal individual income tax
+return as “single” or “head of household,” but lives with a brother, sister, or parent, who is also an owner-occupant
+of the homestead. “Closely related” applicants are subject to the same income criteria as “married” applicants.
+Income Limitation Information (Not Applicable to Categories 4V, 4S, 5 or 7):
+Household Income. Household income is used to determine eligibility for certain applicants. Household income is
+the total of the previous year’s federal adjusted gross income (AGI), plus:
+1. Social Security or railroad retirement income that was not included as taxable income in the AGI;
+2. Any Nebraska adjustments increasing the total federal AGI (line 12 of the Nebraska Individual Income Tax
+Return, Form 1040N, filed when reporting Nebraska income tax);
+3. Interest and dividends from Nebraska and its subdivisions’ obligations; and
+4. Any carryforward of a net operating loss to the extent deducted for federal income tax purposes, of the
+applicant, spouse, and all other persons who own and occupy the homestead; minus deductible medical
+expenses which are in excess of four percent of household income calculated prior to the deduction for
+medical expenses.
+
+--- PDF page 5 of 9 ---
+
+Nebraska Homestead Exemption Information Guide, February 19, 2026, Page 5
+Determination of Applicant’s Income. To determine the household income of the applicant, the income reported on the
+Form 458 Nebraska Schedule I and the individual income tax returns filed by the applicant will be reviewed. Passive
+income (for example, capital gains, interest, dividends, retirement benefits, pensions, IRA withdrawals) is included as
+household income.
+Income of “Closely Related” Individuals. If closely related individuals, such as parents and siblings of the applicant,
+are on the deed as owners and they occupy the homestead with the applicant, their income will be included in the
+applicant’s household income. “Closely related” means the relationship of being a brother, sister, or parent to the
+homestead applicant.
+When the other co-owners and occupants are closely related to the applicant, the applicant should select the filing
+status of “married or living with closely related relatives” on the homestead application. This status allows the applicant
+to benefit from higher income limitations as shown on the table above. Closely related individuals need to complete
+their own Form 458 Nebraska Schedule I to be submited with the applicant’s homestead exemption application.
+Social Security Retirement Income. Social Security retirement income must be included whether or not an individual
+income tax return is filed.
+Using the Previous Year’s Income to Determine Homestead Exemption Eligibility. County assessors must complete
+their current year’s property lists, including homestead exemptions, by December 1; but the current year’s income tax
+information is not reported until the following April 15. As a result, applicants must use their prior year’s income.
+Income Limitations. Income which exceeds the statutory limit as shown in the above table will result in complete
+denial or partial approval of the homestead exemption for that application year. A new application may be filed the
+following year.
+Deductible Medical and Dental Expenses. Deductible medical and dental expenses are those incurred and paid by the
+claimant, spouse, or any owner/occupant. These expenses must be more than 4% of the household income calculated
+prior to the deduction for medical expenses. The allowed medical and dental expenses are the out-of-pocket (non-
+reimbursed) costs of:
+1. Health insurance premiums (employer-sponsored health insurance plans excluded); and
+2. Goods and services that restore or maintain health which were purchased from a licensed health
+practitioner or licensed health care facility.
+Insulin and prescription medicine may be included, but nonprescription medicine cannot be included. IRS Publication
+502 contains more information on medical and dental expenses.
+Errors in Reporting Income and/or Medical Expenses. If an error in reporting income and/or medical expenses is
+discovered by the applicant, the DOR must be notified within three years after December 31 of the application year
+to have a homestead exemption reconsidered. If income tax returns were filed, the income tax returns must also be
+amended if the item being changed is included on the returns.
+2026 Household Income Table
+• Table subject to change
+• Income based on 2025 income sources.
+Household Income Table
+Over Age 65 Percentage
+of Relief
+Disabled Veterans & Disabled Individuals
+Single Married or
+Closely Related Single Married Or Closely
+Related
+$ 0 — 37,000.99 $ 0 — 43,400.99 100% $ 0 — 41,600.99 $ 0 — 47,700.99
+37,001 — 38,900.99 43,401 — 45,800.99 90% 41,601 — 43,600.99 47,701 — 50,000.99
+38,901 — 40,800.99 45,801 — 48,100.99 80% 43,601 — 45,500.99 50,001 — 52,400.99
+40,801 — 42,700.99 48,101 — 50,400.99 70% 45,501 — 47,400.99 52,401 — 54,700.99
+42,701 — 44,700.99 50,401 — 52,800.99 60% 47,401 — 49,300.99 54,701 — 57,000.99
+44,701 — 46,600.99 52,801 — 55,100.99 50% 49,301 — 51,300.99 57,001 — 59,400.99
+46,601 — 48,500.99 55,101 — 57,500.99 40% 51,301 — 53,200.99 59,401 — 61,700.99
+48,501 — 50,400.99 57,501 — 59,800.99 30% 53,201 — 55,100.99 61,701 — 64,100.99
+50,401 — 52,400.99 59,801 — 62,100.99 20% 55,101 — 57,000.99 64,101 — 66,400.99
+52,401 — 54,300.99 62,101 — 64,500.99 10% 57,001 — 59,000.99 66,401 — 68,700.99
+54,301 and over 64,501 and over 0% 59,001 and over 68,701 and over
+
+--- PDF page 6 of 9 ---
+
+Nebraska Homestead Exemption Information Guide, February 19, 2026, Page 6
+Statute also gives the Department the authority to review and confirm the household income amounts reported by
+homestead applicants within three years of the homestead application year. If a discrepancy is discovered by the
+Department and the applicant’s homestead exemption would be reduced as a result, the applicant will be notified and
+given the opportunity to dispute the findings of the review. If the review findings become final, the applicant will receive
+a corrected property tax statement showing the taxes that must be paid to the county treasurer.
+If the Tax Commissioner approves a homestead exemption based on amended household income, a refund of any
+taxes paid will be issued by the county treasurer in the county where the taxes were paid.
+Transfer of a Homestead Exemption if a New Homestead is Purchased. If an application for exemption of the original
+homestead is filed in a timely manner and the applicant becomes the owner of a new homestead prior to August 15,
+an Application for Transfer, Form 458T, must be filed with the county assessor where the new residence is located by
+August 15.
+If an applicant receives a Notice of Rejection, Form 458R, from the county assessor, the applicant must file an Application
+for Transfer, Form 458T, within 30 days of receipt of the notice of rejection for the filed homestead exemption application.
+Homestead Exemption Categories and Requirements:
+Category 1: Persons 65 years of age or older
+v Be 65 years of age or older before January 1 of the application year.
+v Own and occupy a homestead from January 1 through August 15.
+v Have a qualifying household income - see income table page 5 .
+v Annually file Form 458, Homestead Exemption Application, and the Form 458 Schedule I - Income Statement,
+after February 1 and on or before June 30.
+Category 2: Veterans Totally Disabled by a Non-Service-Connected Accident or Illness
+v Own and occupy a homestead from January 1 through August 15.
+v Have a qualifying household income - see income table page 5.
+v Annually file Form 458, Homestead Exemption Application, and Form 458 Schedule I - Income Statement
+after February 1 and on or before June 30.
+v Form 458B, Certification of Disability for Homestead Exemption, or a certification of disability from the
+VA is required the first year of application and in years ending in 0 or 5. All forms must be filed with the
+county assessor after February 1 and on or before June 30 each year. If the Form 458B or certification of
+disability from the VA is not filed with the county assessor for the first year’s filing and in years ending in 0
+or 5, the veteran will not qualify for the homestead exemption for that year.
+Category 3: Qualified Individuals with Physical Disability
+v Must be considered disabled on or before January 1 of the year for which the application is made.
+v Own and occupy a homestead from January 1 through August 15.
+v Have a qualifying household income - see income table page 5.
+v Annually file Form 458, Nebraska Homestead Exemption Application, and Form 458 Schedule I - Income
+Statement after February 1 and on or before June 30.
+v Certification of Disability for Homestead Exemption, Form 458B must be submitted in the first application
+year and upon request. The Form 458B must be completed by a qualified medical practitioner (a physician,
+physician assistant, or advanced practice registered nurse) and filed with the county assessor after Feb.
+1 and on or before June 30. If the Form 458B is not filed with the county assessor, the individual will not
+qualify for the homestead exemption for that year.
