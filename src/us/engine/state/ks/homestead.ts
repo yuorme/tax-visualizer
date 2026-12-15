@@ -1,36 +1,11 @@
-import { z } from "zod";
 import materiality from "../../../../../data/us/materiality.json" with { type: "json" };
+import type { KansasClaim } from "../../../contracts/kansas.ts";
 import type { Fields } from "../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../wage-arithmetic.ts";
 import { amount, CoverageError, claimedDependents, number, upperRow } from "../credits/shared.ts";
-import type { CreditComponentDefinition } from "../credits/types.ts";
+import type { CreditComponentDefinition, CreditInput } from "../credits/types.ts";
 
-const money = z.number().nonnegative();
-export const ksClaimSchema = z.strictObject({
-  // Total actually received in the claim year across all federal returns.
-  federalEitcReceived: money.optional(),
-  // Filed lines can describe nonfilers, other occupants, exempt pensions and mixed-use homes.
-  wagesOrKansasAgi: money.optional(),
-  otherTaxableIncome: money.optional(),
-  eligibleSocialSecurityAndSsi: money.optional(),
-  additionalPensionsAndRailroad: money.optional(),
-  assistance: money.optional(),
-  otherHouseholdIncome: money.optional(),
-  // Gross line 12, after any personal-use allocation and before the ELG advance.
-  eligibleGeneralPropertyTax: money.optional(),
-  // Prior worksheet line 1 across all possible K-40H, K-40PT or K-40SVR claimants, before advance repayment.
-  priorYearRefundAwarded: z.boolean().optional(),
-  // Legacy receipt answers cannot establish a zero award. Keep accepting them alongside saved amounts.
-  priorYearRefundReceived: z.boolean().optional(),
-  refundAdvance: money.optional(),
-  disabilityVeteranOrSurvivorQualification: z.boolean().optional(),
-  // Amount paid timely on K-40PT line 11. False rules out an eligible SVR base year.
-  timelyPaidTax: money.optional(),
-  svrBaseYear: z.union([z.literal(false), z.strictObject({ value: money, tax: money })]).optional(),
-  svrOtherKansasAgi: money.optional(),
-  otherClaimFiled: z.enum(["K-40PT", "K-40SVR"]).optional(),
-});
-export type KansasClaim = z.infer<typeof ksClaimSchema>;
+export { type KansasClaim, ksClaimSchema } from "../../../contracts/kansas.ts";
 
 declare module "../../../contracts/stages.ts" {
   interface JurisdictionInputs {
@@ -45,6 +20,24 @@ export function line15(params: Fields, band: Fields | undefined, grossBill: numb
   const base = Math.min(Math.round(grossBill), number(params, "maximum", "USD/year"));
   const award = Math.round(decimalProduct(base, number(band, "share", "fraction")));
   return award >= number(params, "minimum-award", "USD/year") ? award : 0;
+}
+
+export function homesteadEligibility(input: CreditInput, params: Fields) {
+  const claim = input.jurisdictionInputs.ksHomestead;
+  const { adults } = input.filingUnit;
+  const eligible =
+    adults.some(a => a.age - 1 >= number(params, "minimum-age-at-prior-year-end", "years")) ||
+    claim?.disabilityVeteranOrSurvivorQualification ||
+    claimedDependents(input).some(
+      d =>
+        d.age >= number(params, "minimum-child-age", "years") &&
+        d.age < number(params, "child-age-below", "years") &&
+        d.monthsInHome === number(params, "full-year", "months") &&
+        !d.providedOverHalfOwnSupport,
+    );
+  const uncertainBlindness =
+    claim?.disabilityVeteranOrSurvivorQualification === undefined && adults.some(a => a.legallyBlind);
+  return { eligible, uncertainBlindness };
 }
 
 export const kansasHomestead: CreditComponentDefinition = {
@@ -70,18 +63,7 @@ export const kansasHomestead: CreditComponentDefinition = {
         ? prior.evidence.derivation
         : undefined;
     const { adults } = input.filingUnit;
-    const eligible =
-      adults.some(a => a.age - 1 >= number(params, "minimum-age-at-prior-year-end", "years")) ||
-      claim?.disabilityVeteranOrSurvivorQualification ||
-      claimedDependents(input).some(
-        d =>
-          d.age >= number(params, "minimum-child-age", "years") &&
-          d.age < number(params, "child-age-below", "years") &&
-          d.monthsInHome === number(params, "full-year", "months") &&
-          !d.providedOverHalfOwnSupport,
-      );
-    const uncertainBlindness =
-      claim?.disabilityVeteranOrSurvivorQualification === undefined && adults.some(a => a.legallyBlind);
+    const { eligible, uncertainBlindness } = homesteadEligibility(input, params);
     // Losing eligibility makes line 15 zero; a prior advance still has to be settled.
     const mayQualify =
       (eligible || uncertainBlindness) &&

@@ -17,7 +17,7 @@
     {
       "path": "data/us/2026/midwest/NE.yaml",
       "sha256": "fb016ffd203c9083aaa2f5f20d02011ce3d2400ca4c81aa7176c0260433b5c22",
-      "productionSha256": "d9ce3665c18a09e775cbd3cc80a62c9246833f879fabd44dc67110463eca29db",
+      "productionSha256": "40e88c134f79f19845c609df61d8512b80662ac533fbb7f87c5011a4a976980a",
       "change": "Production review: Keep whole-dollar electronic Form 1040N line 15 and use the published 2026 School Readiness staff amounts. Activate the approved staff classification credit. Activate the care credits (https://github.com/yuorme/tax-visualizer/issues/669). Price the paid Form PTC parcel component (#809). Verify senior returns (#852)."
     },
     {

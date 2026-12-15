@@ -1,8 +1,10 @@
+import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
 import { CoverageError, covered } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import {
   compareClaims,
   minnesotaClaims,
+  neHomesteadAge,
   retirementBounds,
   smallBill,
   wisconsinClaims,
@@ -18,8 +20,18 @@ export function filedMidwestContext(context: BaseRuleContext, rule: StateBaseFor
   if (facts.midwestClaimBound) return context;
   const mn = program.program === "mn-resident-income-v2";
   const owner = quantities.tenure === "owner";
-  const { common, changes } = retirementBounds(filingUnit, facts, data.jurisdiction);
-  const compareBill = mn || data.jurisdiction === "US-NE";
+  const { common, changes } = retirementBounds(filingUnit, facts, data.jurisdiction, input.workers);
+  const ne = owner && data.jurisdiction === "US-NE" && neHomesteadAge(filingUnit, data);
+  const bill = facts.annualOwnerTax;
+  if (
+    ne &&
+    !facts.propertyReliefAlreadyIncluded &&
+    bill.status === "available" &&
+    bill.origin === "User-entered" &&
+    bill.value > materiality.annualTaxUsd
+  )
+    throw new CoverageError("annualPropertyBill", "Enter the net bill after Nebraska Form 458 relief (#794)");
+  const compareBill = mn || ne;
   if (compareBill && owner) changes.unshift(...smallBill(facts));
   if (!changes.length) return context;
   if (mn) changes.push(...minnesotaClaims(filingUnit, owner, facts));

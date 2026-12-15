@@ -1,7 +1,16 @@
 import { attainedAge } from "../../../../../contracts/household.ts";
 import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
-import { byStatus, dependentExemptions, excess, federalLines, group, number, requireElection } from "../../shared.ts";
+import {
+  amount,
+  byStatus,
+  dependentExemptions,
+  excess,
+  federalLines,
+  group,
+  number,
+  requireElection,
+} from "../../shared.ts";
 import type { StateBaseFormula } from "../../types.ts";
 import {
   base,
@@ -29,14 +38,33 @@ function plainsReturn({ input, program }: Parameters<StateBaseFormula>[0]) {
   const married = unit.filingStatus.startsWith("married-");
   const extra = number(p, married ? "married-additional" : "unmarried-additional", "USD/year");
   const pensions = unit.adults.map(a => {
+    const portion = ks ? a.ksExemptPension : a.neExemptPension;
+    if (portion !== undefined) return portion;
     const kind = (ks ? a.ksPension : a.nePension) ?? input.jurisdictionInputs.midwestPensions?.[a.id];
     return kind && kind !== "ordinary" ? (a.annualQualifyingPension ?? 0) : 0;
   });
   const exempt = Math.round(decimalSum(...pensions));
+  // Schedule I line 39. Service is attested per retiree, independently of the pension source.
+  const premiums = ks
+    ? 0
+    : Math.round(
+        decimalSum(
+          ...unit.adults.map(a => {
+            if (
+              a.age < number(p, "retired-public-safety-age", "years") ||
+              !(a.neRetiredPublicSafety ?? input.jurisdictionInputs.neAssumeQualifiedService)
+            )
+              return 0;
+            const worker = input.workers.find(w => w.workerId === a.id);
+            if (worker?.healthPremiumTreatment !== "after-tax") return 0;
+            return a.annualHealthPremium ?? amount(worker.healthPremium, "healthPremium");
+          }),
+        ),
+      );
   return {
     standard: standard + boxes * extra,
     exempt,
-    subtraction: Math.round(taxableBenefitTotal(unit)) + exempt,
+    subtraction: Math.round(taxableBenefitTotal(unit)) + exempt + premiums,
   };
 }
 

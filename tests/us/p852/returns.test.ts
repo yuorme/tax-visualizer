@@ -1,15 +1,19 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
+import { seniorResidenceExample } from "../../../src/us/data/senior-residences.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import type { KansasClaim } from "../../../src/us/engine/state/ks/homestead.ts";
+import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { complete, household, year } from "../p414-midwest/production.ts";
 import golden from "./returns.json" with { type: "json" };
+import fix from "./review.json" with { type: "json" };
 
 type Home = keyof typeof golden;
 const profiles = loadProfiles(2026).profiles;
@@ -220,7 +224,12 @@ test("KS homestead receipts and advances", () => {
   const a = s.filingUnit.adults[0];
   a.legallyBlind = true;
   gap(s, "disabilityVeteranOrSurvivorQualification");
-  const facts = { federalEitcReceived: 0, disabilityVeteranOrSurvivorQualification: true };
+  const facts = {
+    federalEitcReceived: 0,
+    disabilityVeteranOrSurvivorQualification: true,
+    eligibleGeneralPropertyTax: 3000,
+    svrQualification: "none" as const,
+  };
   assert.deepEqual(claims(s, facts), [full, 0, 0]);
   assert.deepEqual(claims(s, { ...facts, disabilityVeteranOrSurvivorQualification: false }), [0, 0, 0]);
   a.age = 65;
@@ -242,12 +251,18 @@ test("KS relief elections and limits", () => {
   const s = owner(65, 25968);
   const a = s.filingUnit.adults[0];
   a.januaryFirstBirthday = true;
-  const facts = { federalEitcReceived: 0, timelyPaidTax: 2002, svrBaseYear: { value: 350000, tax: 2600 } };
+  const facts = {
+    federalEitcReceived: 0,
+    eligibleGeneralPropertyTax: 3000,
+    svrQualification: "none" as const,
+    timelyPaidTax: 2002,
+    svrBaseYear: { value: 350000, tax: 2600 },
+  };
   assert.deepEqual(claims(s, facts), [70, 0, 0]);
   a.age = 66;
   assert.deepEqual(claims(s, facts), [0, pt, 0]);
   const special = calculateHousehold(s, data(s), {
-    ksHomestead: { year: 2026, claim: { ...facts, otherClaimFiled: "K-40SVR" } },
+    ksHomestead: { year: 2026, claim: { ...facts, svrQualification: undefined, otherClaimFiled: "K-40SVR" } },
   });
   assert.match(JSON.stringify(special.results[0].incomeTax), /veteran or surviving spouse/);
   assert.deepEqual(claims(s, { ...facts, federalEitcReceived: 1 }), [70, 0, 0]);
@@ -336,7 +351,10 @@ test("NE homestead and college payment", () => {
   assert.ok(o);
   a.januaryFirstBirthday = true;
   const credit = () => result(s).credit("ne-community-college-credit");
+  gap(s, "annualPropertyBill");
+  o.propertyReliefAlreadyIncluded = true;
   assert.equal(credit(), 52);
+  o.propertyReliefAlreadyIncluded = false;
   a.age = 67;
   gap(s, "annualPropertyBill");
   o.annualPropertyBill = 15;
@@ -373,4 +391,316 @@ test("NE homestead and college payment", () => {
   } finally {
     ceiling.value = previous;
   }
+});
+
+function filedCredits(s: UsScenario, claim?: KansasClaim) {
+  const { bar, income } = result(s);
+  const input = filed(s);
+  const base = income.stateReturn.bases[0];
+  const schedule = calculateStateSchedule({ ...input, base });
+  assert.equal(schedule.status, "complete");
+  return createStateCreditCalculator({ federalData: year.federal })({
+    ...input,
+    base,
+    schedule: schedule.value,
+    jurisdictionInputs: { ...bar.inputs, ksHomestead: claim },
+  });
+}
+
+for (const code of ["US-KS", "US-NE"] as const) {
+  const key = code === "US-KS" ? "ksPension" : "nePension";
+  const portion = code === "US-KS" ? "ksExemptPension" : "neExemptPension";
+  test(`${code} edited launch pension and mixed filed amount`, () => {
+    const s = wages(code, 100000, 70);
+    s.seniorResidence = "launch-2026";
+    const a = s.filingUnit.adults[0];
+    a.annualQualifyingPension = 20000;
+    a[key] = "ordinary";
+    const field = fieldsFor("Retirement", s, viewSchema.parse({})).find(f => f.id === "annualQualifyingPension-1");
+    assert.ok(field?.set);
+    field.set("30000");
+    assert.equal(a[key], undefined);
+    gap(s, "annualQualifyingPension");
+    a[key] = "ordinary";
+    const input = filed(s);
+    delete a[key];
+    assert.equal(calculateStateBase(input).status, "incomplete");
+    a[portion] = 10000;
+    assert.equal(result(restore(s)).bar.tax.netYearlyTax, fix[code].mixed);
+    const checked = calculateStateBase(input);
+    assert.equal(checked.status, "complete");
+    assert.equal(checked.value[0].subtractions, 10000);
+    a[portion] = 30001;
+    assert.throws(() => restore(s));
+    field.set("28000");
+    assert.equal(a[portion], undefined);
+    const joint = wages(code, 100000, 70, 0);
+    joint.seniorResidence = "launch-2026";
+    Object.assign(joint.filingUnit.adults[0], { annualQualifyingPension: 20000, [key]: "ordinary" });
+    joint.filingUnit.adults[1].annualQualifyingPension = 12000;
+    gap(joint, "annualQualifyingPension");
+  });
+  test(`${code} saved blank class cannot inherit parcel or filed private default`, () => {
+    const s = wages(code, 100000, 70);
+    const a = s.filingUnit.adults[0];
+    s.seniorResidence = "launch-2026";
+    a.annualQualifyingPension = 30000;
+    a[key] = "ordinary";
+    const input = filed(s);
+    delete a[key];
+    gap(s, "annualQualifyingPension");
+    assert.equal(
+      calculateStateBase({
+        ...input,
+        jurisdictionInputs: { ...input.jurisdictionInputs, ordinaryPrivatePension: true },
+      }).status,
+      "incomplete",
+    );
+  });
+}
+const ksFix = fix["US-KS"];
+const neFix = fix["US-NE"];
+const roll = { value: 200000, tax: 2600 };
+function ksReturn(s: UsScenario, claim: KansasClaim) {
+  return calculateHousehold(s, data(s), { ksHomestead: { year: 2026, claim } }).results[0];
+}
+function savedClaim(s: UsScenario, claim: KansasClaim) {
+  assert.ok(s.homeOverrides);
+  return restore({ ...s, homeOverrides: { ...s.homeOverrides, ksHomestead: claim } });
+}
+for (const route of ["veteran", "survivor"] as const) {
+  test(`KS SVR ${route} election, filed and restored`, () => {
+    const s = owner(66, 55000);
+    const claim = { svrBaseYear: roll, eligibleGeneralPropertyTax: 3000, svrQualification: route };
+    const saved = savedClaim(s, claim);
+    assert.equal(result(saved).bar.tax.netYearlyTax, ksFix.veteran);
+    for (const facts of [claim, { ...claim, otherClaimFiled: "K-40SVR" as const }]) {
+      assert.equal(ksReturn(s, facts).tax.netYearlyTax, ksFix.veteran);
+      const checked = filedCredits(saved, facts);
+      assert.equal(checked.status, "complete");
+      assert.equal(checked.value.returnLines["credit:ks-svr-deferred:applied"], 400);
+    }
+    s.filingUnit.adults[0].age = 54;
+    assert.deepEqual(claims(s, claim), [0, 0, 400]);
+  });
+}
+test("KS unknown SVR route, special assessments and known flat bill", () => {
+  const s = owner(66, 55000);
+  const claim = { svrBaseYear: roll, eligibleGeneralPropertyTax: 3000 };
+  assert.match(JSON.stringify(ksReturn(s, claim).incomeTax), /veteran or surviving spouse/);
+  gap(savedClaim(s, claim), "svrQualification");
+  const known = savedClaim(s, { ...claim, svrQualification: "none" });
+  assert.equal(filedCredits(known, claim).status, "incomplete");
+  assert.equal(result(known).bar.tax.netYearlyTax, 12885.5);
+  assert.equal(ksReturn(s, { ...claim, eligibleGeneralPropertyTax: 2600 }).tax.netYearlyTax, 12885.5);
+});
+test("KS general tax excludes specials on SVR line 7", () => {
+  const s = owner(67, 50000);
+  const claim = { svrBaseYear: roll };
+  const known = { ...claim, eligibleGeneralPropertyTax: 2700 };
+  assert.match(JSON.stringify(ksReturn(s, claim).incomeTax), /eligibleGeneralPropertyTax/);
+  gap(savedClaim(s, claim), "eligibleGeneralPropertyTax");
+  const saved = savedClaim(s, known);
+  assert.equal(result(saved).bar.tax.netYearlyTax, ksFix.special);
+  assert.equal(filedCredits(saved, claim).status, "incomplete");
+  const checked = filedCredits(saved, known);
+  assert.equal(checked.status, "complete");
+  assert.equal(checked.value.returnLines["credit:ks-svr-deferred:applied"], 100);
+  assert.equal(ksReturn(s, { svrBaseYear: { ...roll, tax: 3000 } }).tax.netYearlyTax, 11624);
+});
+test("KS SVR ceiling fixes the award before qualification, even with repayment", () => {
+  for (const age of [54, 66, 67]) {
+    const s = owner(age, 80000);
+    const claim = { otherClaimFiled: "K-40SVR" as const, refundAdvance: 0 };
+    const saved = savedClaim(s, claim);
+    assert.equal(ksReturn(s, claim).tax.netYearlyTax, result(s).bar.tax.netYearlyTax);
+    assert.equal(result(saved).bar.tax.netYearlyTax, result(s).bar.tax.netYearlyTax);
+    if (age === 66) assert.equal(result(saved).bar.tax.netYearlyTax, ksFix.over);
+    const checked = filedCredits(s, claim);
+    assert.equal(checked.status, "complete");
+    assert.equal(checked.value.returnLines["credit:ks-svr-deferred:applied"], 0);
+    assert.equal(ksReturn(s, { ...claim, refundAdvance: 200 }).tax.netYearlyTax, result(s).bar.tax.netYearlyTax);
+  }
+});
+test("KS timely payment assumption at the annual limit", () => {
+  const s = owner(66, 25000, 20);
+  assert.equal(result(restore(s)).bar.tax.netYearlyTax, ksFix.timely);
+  assert.equal(ksReturn(s, { timelyPaidTax: 0 }).tax.netYearlyTax, 2610.5);
+  assert.match(JSON.stringify(filedCredits(s)), /timely/i);
+  assert.match(fieldsFor("Home", s, viewSchema.parse({})).find(f => f.id === "relief")?.hint ?? "", /timely/);
+});
+
+function neOwner(bill: number, paid = 0) {
+  return household("US-NE", {
+    tenure: "owner",
+    wages: [80000],
+    adultAge: 66,
+    overrides: { annualPropertyBill: bill, propertyReliefAlreadyIncluded: false, nePtcQualifiedPaid: paid },
+  });
+}
+for (const [gross, net, total] of [
+  [1000, 0, neFix.full],
+  [3000, 1500, neFix.half],
+]) {
+  test(`NE current assessment paid in December, gross ${gross}`, () => {
+    const s = neOwner(gross);
+    gap(s, "annualPropertyBill");
+    const o = s.homeOverrides;
+    assert.ok(o);
+    o.annualPropertyBill = net;
+    o.propertyReliefAlreadyIncluded = true;
+    assert.equal(result(restore(s)).bar.tax.netYearlyTax, total);
+    const input = filed(s);
+    input.jurisdictionInputs.annualOwnerTax = {
+      status: "available",
+      origin: "User-entered",
+      unit: "USD/year",
+      estimated: false,
+      value: gross,
+    };
+    input.jurisdictionInputs.propertyReliefAlreadyIncluded = false;
+    assert.equal(calculateStateBase(input).status, "incomplete");
+    s.filingUnit.adults[0].age = 65;
+    o.annualPropertyBill = gross;
+    o.propertyReliefAlreadyIncluded = false;
+    assert.equal(result(s).tax("property"), gross);
+  });
+}
+test("NE Schedule I line 39, per-person service and payment", () => {
+  const s = wages("US-NE", 80000, 70);
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, {
+    annualQualifyingPension: 20000,
+    nePension: "ordinary",
+    annualHealthPremium: 2000,
+    healthPremiumTreatment: "after-tax",
+  });
+  gap(s, "neRetiredPublicSafety");
+  a.neRetiredPublicSafety = true;
+  assert.equal(result(restore(s)).bar.tax.netYearlyTax, neFix.officer);
+  const input = filed(s);
+  const checked = calculateStateBase(input);
+  assert.equal(checked.status, "complete");
+  assert.equal(checked.value[0].taxableIncome, 87100);
+  delete a.neRetiredPublicSafety;
+  assert.equal(calculateStateBase(input).status, "incomplete");
+  a.neRetiredPublicSafety = false;
+  assert.equal(result(restore(s)).bar.tax.netYearlyTax, 21432);
+  a.neRetiredPublicSafety = true;
+  a.healthPremiumTreatment = "section125";
+  assert.equal(base(s).subtractions, 0);
+  a.healthPremiumTreatment = "after-tax";
+  a.age = 59;
+  a.januaryFirstBirthday = true;
+  assert.equal(base(s).subtractions, 0);
+  a.age = 60;
+  assert.equal(base(s).subtractions, 2000);
+  const j = wages("US-NE", 80000, 62, 30000);
+  const [x, y] = j.filingUnit.adults;
+  Object.assign(x, { annualHealthPremium: 1000, healthPremiumTreatment: "after-tax", neRetiredPublicSafety: false });
+  Object.assign(y, { annualHealthPremium: 2000, healthPremiumTreatment: "after-tax", neRetiredPublicSafety: true });
+  assert.equal(base(j).subtractions, 2000);
+  j.filingUnit.adults.reverse();
+  assert.equal(base(j).subtractions, 2000);
+});
+test("NE payment does not replace launch parcel", () => {
+  const s = household("US-NE", { wages: [80000], adultAge: 70, tenure: "owner" });
+  s.seniorResidence = "launch-2026";
+  const o = s.homeOverrides;
+  assert.ok(o);
+  for (const paid of [52, 0, 150]) {
+    o.nePtcQualifiedPaid = paid;
+    const saved = restore(s);
+    const r = result(saved);
+    assert.equal(r.bar.inputs.seniorLaunchParcel, true);
+    assert.equal(r.bar.tax.netYearlyTax?.toFixed(2), (neFix.launch + 52 - paid).toFixed(2));
+    const checked = filedCredits(saved);
+    assert.equal(checked.status, "complete");
+    assert.equal(checked.value.returnLines["credit:ne-community-college-credit:applied"], paid);
+  }
+  s.household.homeValue = 40000;
+  gap(s, "annualPropertyBill");
+});
+test("NE former owner keeps PTC on moving to rent", () => {
+  const s = neOwner(0, 52);
+  fieldsFor("Home", s, viewSchema.parse({}))
+    .find(f => f.id === "tenure")
+    ?.set?.("renter");
+  assert.equal(s.homeOverrides?.nePtcQualifiedPaid, 52);
+  assert.ok(fieldsFor("Home", s, viewSchema.parse({})).some(f => f.id === "nePtcQualifiedPaid"));
+  const saved = restore(s);
+  assert.equal(result(saved).bar.tax.netYearlyTax, neFix.former);
+  const checked = filedCredits(saved);
+  assert.equal(checked.status, "complete");
+  assert.equal(checked.value.returnLines["credit:ne-community-college-credit:applied"], 52);
+});
+test("NE joint prior-income threshold and small gross bill disclosure", () => {
+  const residence = seniorResidenceExample("US-NE");
+  assert.ok(residence);
+  const prior = residence.priorRefundIncome;
+  try {
+    residence.priorRefundIncome = 55000;
+    for (const joint of [false, true]) {
+      const s = household("US-NE", {
+        tenure: "owner",
+        adultAge: 70,
+        wages: joint ? [80000, 0] : [80000],
+        status: joint ? "married-filing-jointly" : "single",
+      });
+      s.seniorResidence = "launch-2026";
+      if (joint) gap(s, "annualPropertyBill");
+      else assert.equal(result(s).bar.inputs.seniorLaunchParcel, true);
+    }
+  } finally {
+    residence.priorRefundIncome = prior;
+  }
+  const small = neOwner(15);
+  assert.equal(result(restore(small)).bar.tax.netYearlyTax, 15873);
+  assert.match(fieldsFor("Home", small, viewSchema.parse({})).find(f => f.id === "relief")?.hint ?? "", /gross.*paid/);
+});
+
+test("NE underage gross bill cannot combine with an immaterial pension", () => {
+  const s = neOwner(15);
+  const a = s.filingUnit.adults[0];
+  a.age = 65;
+  a.annualQualifyingPension = 100;
+  assert.equal(result(restore(s)).tax("property"), 15);
+  assert.equal(calculateStateBase(filed(s)).status, "complete");
+});
+test("NE filed after-tax premium without a duplicate adult treatment", () => {
+  const s = wages("US-NE", 80000, 70);
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, { annualHealthPremium: 2000, healthPremiumTreatment: "after-tax", neRetiredPublicSafety: true });
+  const input = filed(s);
+  delete a.healthPremiumTreatment;
+  delete a.annualHealthPremium;
+  delete a.neRetiredPublicSafety;
+  assert.equal(calculateStateBase(input).status, "incomplete");
+  a.neRetiredPublicSafety = true;
+  const result = calculateStateBase(input);
+  assert.equal(result.status, "complete");
+  assert.equal(result.value[0].subtractions, 2000);
+});
+test("KS age route never substitutes for a missing special route on a filed base", () => {
+  const s = owner(60, 55000);
+  const facts = { svrBaseYear: roll, eligibleGeneralPropertyTax: 3000 };
+  gap(savedClaim(s, facts), "svrQualification");
+  assert.deepEqual(claims(s, { ...facts, svrQualification: "veteran" }), [0, 0, 400]);
+});
+
+test("KS senior K-40H also excludes specials before the PT age", () => {
+  const s = owner(65, 6000);
+  const facts = { federalEitcReceived: 0 };
+  const known = savedClaim(s, { ...facts, eligibleGeneralPropertyTax: 400 });
+  gap(savedClaim(s, facts), "eligibleGeneralPropertyTax");
+  assert.equal(filedCredits(known, facts).status, "incomplete");
+  assert.deepEqual(claims(s, { ...facts, eligibleGeneralPropertyTax: 400 }), [400, 0, 0]);
+});
+test("KS non-age evidence before the SVR age cannot certify the claim", () => {
+  const s = owner(66, 55000);
+  const facts = { disabilityVeteranOrSurvivorQualification: true, eligibleGeneralPropertyTax: 3000 };
+  gap(savedClaim(s, facts), "svrQualification");
+  const noClaim = savedClaim(s, { ...facts, svrQualification: "none" });
+  assert.equal(result(noClaim).bar.tax.netYearlyTax, 12885.5);
+  assert.equal(filedCredits(noClaim, facts).status, "incomplete");
 });

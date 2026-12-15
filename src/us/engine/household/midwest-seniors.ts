@@ -6,6 +6,7 @@ import { covered, number } from "../federal/parameters.ts";
 import {
   compareClaims,
   minnesotaClaims,
+  neHomesteadAge,
   retirementBounds,
   smallBill,
   wisconsinClaims,
@@ -29,7 +30,7 @@ export function priceMidwest(
   const { common, changes } = retirementBounds(unit, inputs, data.jurisdiction);
   if (data.jurisdiction === "US-KS") return compareClaims(common, changes, price, value => value.score);
   if (data.jurisdiction === "US-NE") {
-    if (scenario.tenure === "owner") changes.push(...smallBill(inputs));
+    if (scenario.tenure === "owner" && neHomesteadAge(unit, data)) changes.push(...smallBill(inputs));
     return compareClaims(common, changes, price, (value, facts) =>
       decimalSum(value.score, facts.annualOwnerTax.status === "available" ? facts.annualOwnerTax.value : 0),
     );

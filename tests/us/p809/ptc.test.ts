@@ -80,7 +80,12 @@ test("Filed line 2a supersedes the launch parcel, including zero and the complet
     const away = changeHome(s, "US-IA");
     assert.equal(away.homeOverrides, undefined);
     assert.throws(() => parseScenario({ ...away, homeOverrides: { ...s.homeOverrides, home: away.home } }));
-    assert.throws(() => parseScenario({ ...s, tenure: "renter" }));
+    assert.throws(() =>
+      parseScenario({ ...s, tenure: "renter", homeOverrides: { ...s.homeOverrides, annualPropertyBill: 1 } }),
+    );
+    const former = parseScenario({ ...launch("single", "renter"), homeOverrides: s.homeOverrides });
+    const renter = golden.returns.single;
+    matches(former, paid, renter[2] - paid, renter[3] - paid);
     assert.throws(() => parseScenario({ ...s, homeOverrides: { ...s.homeOverrides, nePtcQualifiedPaid: -1 } }));
     const comparison = calculateHousehold(away, {
       ...year,

@@ -73,9 +73,31 @@ try {
               "public",
             pension,
           );
-          await page.fill("#us-topic-annualQualifyingPension-1", "");
+          const portion = pension.replace("Pension", "ExemptPension");
+          await page.fill("#us-topic-annualQualifyingPension-1", "30000");
           await page.locator("#us-topic-annualQualifyingPension-1").blur();
           await page.waitForFunction(key => !location.hash.includes(key), pension);
+          await enter(`${portion}-1`, 10000);
+          await page.reload();
+          await page.locator(`#us-topic-${portion}-1`).waitFor();
+          assert.equal(draft().adults[0][portion], 10000);
+          if (home === "US-NE") {
+            await page.selectOption("#us-topic-neRetiredPublicSafety-1", "true");
+            await page.waitForFunction(() => location.hash.includes("neRetiredPublicSafety"));
+            assert.equal(draft().adults[0].neRetiredPublicSafety, true);
+          }
+          await page.fill("#us-topic-annualQualifyingPension-1", "");
+          await page.locator("#us-topic-annualQualifyingPension-1").blur();
+          await page.waitForFunction(key => !location.hash.includes(key), portion);
+          assert.equal(draft().adults[0][pension], undefined);
+          if (home === "US-NE") {
+            await page.selectOption("#us-topic", "Home");
+            await page.selectOption("#us-level", "Advanced");
+            await enter("nePtcQualifiedPaid", 52);
+            await page.reload();
+            await page.locator("#us-topic-nePtcQualifiedPaid").waitFor();
+            assert.equal(await page.inputValue("#us-topic-nePtcQualifiedPaid"), "52");
+          }
           await fits();
           continue;
         }

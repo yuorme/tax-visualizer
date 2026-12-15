@@ -42,6 +42,7 @@ incomeTax:
               vintage: "2026"
               basis: published
               estimated: false
+          retired-public-safety-age: {status: available, value: 60, unit: years, evidence: *senior}
           unmarried-additional: {status: available, value: 2050, unit: USD/year, evidence: *senior}
           married-additional: {status: available, value: 1700, unit: USD/year, evidence: *senior}
           standard-deduction:
@@ -1063,8 +1064,8 @@ housingCredits:
           value: 65
           unit: years
           evidence: &homestead
-            sources: [p852-ne-458, p852-ne-table]
-            vintage: "2025"
+            sources: [p852-ne-458, p852-ne-table, p852-ne-homestead]
+            vintage: "2025 roll and 2026 application age"
             basis: published
             estimated: false
         single-no-relief-from: {status: available, value: 52901, unit: USD/year, evidence: *homestead}

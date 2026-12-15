@@ -831,6 +831,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
           "annualPropertyBill",
           "ksPriorYearRefundAwarded",
           "ksRefundAdvance",
+          "nePtcQualifiedPaid",
           "relief",
           "combinedSalesPercent",
           "countyEffectivePercentOfGross",

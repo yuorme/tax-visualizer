@@ -346,6 +346,7 @@ export function fieldsFor(
             delete s.homeOverrides.ksPriorYearRefundReceived;
             delete s.homeOverrides.ksPriorYearRefundAwarded;
             delete s.homeOverrides.ksRefundAdvance;
+            delete s.homeOverrides.ksHomestead;
           }
         }
         // Retyping a city rate can pass through zero. An explicit zero EIT remains valid.
@@ -592,7 +593,7 @@ export function fieldsFor(
         if (s.tenure === "renter") {
           delete s.household.annualMortgageInterest;
           delete s.homeOverrides?.annualPropertyBill;
-          delete s.homeOverrides?.nePtcQualifiedPaid;
+          delete s.homeOverrides?.ksHomestead;
           delete s.homeOverrides?.wiPropertyTaxPaid;
           delete s.homeOverrides?.ksPriorYearRefundReceived;
           delete s.homeOverrides?.ksPriorYearRefundAwarded;
@@ -828,14 +829,14 @@ export function fieldsFor(
           undefined,
           "Enter qualifying tax actually paid on your home during the tax year after refunds, including zero. Form 1 and Schedule A use this payment. Schedule H uses the net assessment above.",
         );
-      if (s.home === "US-NE") {
-        scoped(
-          "nePtcQualifiedPaid",
-          "Qualifying community college property tax paid (USD)",
-          inputs?.nePtcQualifiedPaid,
-          "Enter Form PTC line 2a, or zero if none. Sum the rounded eligible payments received by the county treasurer during the calendar year. Exclude school-district tax, bond and voter-override levies, credits on the bill, and taxes at least five years delinquent when paid. For itemizers, the estimate assumes the credit reduces state income tax paid during the year on Schedule A line 5a. With unchanged withholding and a refund received after year-end, the current-year deduction stays higher.",
-        );
-      }
+    }
+    if (s.home === "US-NE") {
+      scoped(
+        "nePtcQualifiedPaid",
+        "Qualifying community college property tax paid (USD)",
+        inputs?.nePtcQualifiedPaid,
+        "Enter Form PTC line 2a, or zero if none. Include payments from a former home even if you now rent. Sum the rounded eligible payments received by the county treasurer during the calendar year. Exclude school-district tax, bond and voter-override levies, credits on the bill, and taxes at least five years delinquent when paid. For itemizers, the estimate assumes the credit reduces state income tax paid during the year on Schedule A line 5a. With unchanged withholding and a refund received after year-end, the current-year deduction stays higher.",
+      );
     }
     const formerOwner = s.home === "US-DC" && s.tenure === "renter" && s.homeOverrides?.dcScheduleH?.priorDcOwnerMonths;
     if (formerOwner)
@@ -863,6 +864,12 @@ export function fieldsFor(
             else o.propertyReliefAlreadyIncluded = v === "true";
           },
           "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied." +
+            (s.home === "US-NE"
+              ? ` Enter the net bill after Form 458. A gross bill up to $${materiality.annualTaxUsd} is treated as paid without relief only if combined uncertainty stays within that limit.`
+              : "") +
+            (s.home === "US-KS"
+              ? " The estimate assumes general tax was paid timely when the possible refund difference is immaterial. Exclude specials from the eligible payment."
+              : "") +
             (["US-GA", "US-NC", "US-SC"].includes(s.home)
               ? ` We use the gross bill only when the annual tax range including pension and deduction effects is at most $${materiality.annualTaxUsd}. Otherwise enter the bill after relief.`
               : s.home === "US-DC"
@@ -1242,6 +1249,19 @@ export function fieldsFor(
           v => setOptional(adult, "wiBlindTransport", v),
           "Enter qualifying paid commuting services net of reimbursements and excluded ABLE payments. Enter zero for none.",
         );
+      if (s.home === "US-NE" || view.destination === "US-NE" || adult.neRetiredPublicSafety !== undefined)
+        choice(
+          `neRetiredPublicSafety-${n}`,
+          `Earner ${n} retired Nebraska public safety eligibility`,
+          adult.neRetiredPublicSafety?.toString(),
+          "Unknown",
+          [
+            ["true", "Yes"],
+            ["false", "No"],
+          ],
+          v => setOptional(adult, "neRetiredPublicSafety", v === "" ? undefined : v === "true"),
+          "Confirm retirement after at least 20 years of full-time firefighter or certified law enforcement service. Schedule I line 39 uses this earner’s after-tax health premiums not already deducted from federal AGI. The age test applies separately.",
+        );
       const pension = adult.annualQualifyingPension;
       const pensionId = `annualQualifyingPension-${n}`;
       const pensionHint =
@@ -1291,6 +1311,8 @@ export function fieldsFor(
             delete adult.idRailroadNet;
             delete adult.idRailroadDisabilityWages;
             delete adult.nmPension;
+            delete adult.ksExemptPension;
+            delete adult.neExemptPension;
             delete adult.ksPension;
             delete adult.nePension;
             delete adult.mnPension;
@@ -1324,6 +1346,10 @@ export function fieldsFor(
           // A class describes the whole payment, including any SC military portion.
           // Read the live amount because a field can be reused across successive edits.
           if (!rounded || rounded !== adult.annualQualifyingPension) {
+            delete adult.ksPension;
+            delete adult.nePension;
+            delete adult.ksExemptPension;
+            delete adult.neExemptPension;
             clearSouthAtlanticPension(adult);
             if (s.seniorResidence && rounded) {
               adult.gaPension = "unclassified";
@@ -1419,6 +1445,7 @@ export function fieldsFor(
           ["US-WI", "wiPension"],
         ] as const) {
           if (s.home !== state && view.destination !== state && !adult[key]) continue;
+          const portion = key === "ksPension" ? "ksExemptPension" : key === "nePension" ? "neExemptPension" : undefined;
           const regional = key === "gaPension" || key === "ncPension" || key === "scPension";
           const ordinary =
             state === "US-MS"
@@ -1484,7 +1511,8 @@ export function fieldsFor(
             options,
             v => {
               // Pending fields were bound before applying this batch's amount edit.
-              if (regional && adult.annualQualifyingPension !== pension) return;
+              if ((regional || portion) && adult.annualQualifyingPension !== pension) return;
+              if (v && portion) delete adult[portion];
               if (key === "scPension" && v !== "ordinary") delete adult.scMilitaryPortion;
               if (key === "orPension" && v !== "federal") {
                 delete adult.orPriorService;
@@ -1498,9 +1526,11 @@ export function fieldsFor(
               else if (!v) delete adult[key];
               else if (options.some(([id]) => id === v)) Object.assign(adult, { [key]: v });
             },
-            (state === "US-SC"
-              ? "For mixed ordinary and military plans, also enter the military portion. Leave other combinations unclassified."
-              : "Classify the entire pension for this state. Leave mixed payments unclassified.") +
+            (portion
+              ? "For mixed payments leave the type blank and enter the exempt portion. Changing the pension amount clears this classification."
+              : state === "US-SC"
+                ? "For mixed ordinary and military plans, also enter the military portion. Leave other combinations unclassified."
+                : "Classify the entire pension for this state. Leave mixed payments unclassified.") +
               (state === "US-NC"
                 ? " Bailey covers qualifying vested government plans as of August 12, 1989. Military requires 20 years of service or Chapter 61 medical retirement, including eligible survivor plans. Select only one exclusion."
                 : state === "US-SC"
@@ -1530,6 +1560,20 @@ export function fieldsFor(
                 : ""),
             true,
           );
+          if (portion && !adult[key])
+            numeric(
+              `${portion}-${n}`,
+              `Earner ${n} ${state.slice(3)} exempt pension portion (USD)`,
+              "money",
+              adult[portion],
+              undefined,
+              v => {
+                if (adult[key] || adult.annualQualifyingPension !== pension) return;
+                if (v !== undefined && v > pension) throw new Error("The exempt portion cannot exceed the pension.");
+                setOptional(adult, portion, v);
+              },
+              "Enter the total of eligible military, railroad and exempt public pension payments included in the taxable pension above. Leave blank if unknown.",
+            );
         }
       }
       if (pension && adult.scPension === "ordinary")
@@ -1662,9 +1706,7 @@ export function applyTopicPending(
     if (
       s.tenure === "renter" &&
       !s.homeOverrides?.dcScheduleH?.priorDcOwnerMonths &&
-      ["annualPropertyBill", "relief", "annualMortgageInterest", "nePtcQualifiedPaid", "dcDisabledOwner"].includes(
-        field.id,
-      )
+      ["annualPropertyBill", "relief", "annualMortgageInterest", "dcDisabledOwner"].includes(field.id)
     )
       continue;
     if (

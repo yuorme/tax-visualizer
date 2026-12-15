@@ -1,6 +1,6 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { attainedAge, type FilingUnit } from "../../contracts/household.ts";
-import type { JurisdictionInputs } from "../../contracts/stages.ts";
+import type { JurisdictionInputs, WorkerWageBases } from "../../contracts/stages.ts";
 import type { CoverageGap, Covered } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { covered, group, number, program } from "../federal/parameters.ts";
@@ -178,15 +178,38 @@ export function smallBill(inputs: Facts): Variation[] {
   return [variation("annualPropertyBill", "Enter the property bill after relief under Home (#794)", ...amounts)];
 }
 
-export function retirementBounds(unit: FilingUnit, inputs: Facts, state: string) {
+// Only the documented launch assessment is known to predate the payment year.
+export function neHomesteadAge(unit: FilingUnit, data: JurisdictionData, lag = 0) {
+  const h = data.housingCredits;
+  const ptc = h.status === "available" && h.programs.find(p => p.program === "ne-form-ptc-v1");
+  return !!ptc && unit.adults.some(a => a.age - 1 - lag >= number(ptc.params, "homestead-age", "years"));
+}
+
+export function retirementBounds(unit: FilingUnit, inputs: Facts, state: string, workers?: readonly WorkerWageBases[]) {
   const mn = state === "US-MN";
   const { adults } = unit;
   const changes: Variation[] = [];
   let common: Facts = { ...inputs, midwestClaimBound: true };
-  if (!inputs.ordinaryPrivatePension) {
+  if (
+    state === "US-NE" &&
+    adults.some(
+      a =>
+        a.neRetiredPublicSafety === undefined &&
+        (workers?.find(w => w.workerId === a.id)?.healthPremiumTreatment ?? a.healthPremiumTreatment) === "after-tax",
+    )
+  )
+    changes.push(
+      variation(
+        "neRetiredPublicSafety",
+        "Confirm qualifying retired firefighter or law enforcement service on Retirement (#696)",
+        { neAssumeQualifiedService: true },
+      ),
+    );
+  if (state === "US-KS" || state === "US-NE" || !inputs.ordinaryPrivatePension) {
     for (const a of adults) {
       const kind = state === "US-KS" ? a.ksPension : state === "US-NE" ? a.nePension : mn ? a.mnPension : a.wiPension;
-      if (!a.annualQualifyingPension || kind) continue;
+      const portion = state === "US-KS" ? a.ksExemptPension : state === "US-NE" ? a.neExemptPension : undefined;
+      if (!a.annualQualifyingPension || kind || portion !== undefined) continue;
       common = { ...common, midwestPensions: { ...common.midwestPensions, [a.id]: "ordinary" } };
       const kinds = mn ? (["military", "railroad", "public"] as const) : (["military"] as const);
       changes.push({

@@ -45,7 +45,6 @@
   },
   "jurisdictions": {
     "US-KS": {
-      "ordinaryPrivatePension": true,
       "levies": [{ "taxableValue": 25000, "mills": 120 }],
       "ksBaseYear": { "value": 200000, "tax": 2600 },
       "sources": ["p810-ks-book", "p852-ks-pt", "p852-ks-svr"],
@@ -53,7 +52,6 @@
       "renter": "Assume ordinary private pensions and no homeowner claim."
     },
     "US-NE": {
-      "ordinaryPrivatePension": true,
       "levies": [{ "taxableValue": 279200, "mills": 16.66284 }],
       "priorRefundIncome": 70000,
       "billCredit": 1132.25,
