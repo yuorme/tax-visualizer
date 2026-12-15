@@ -31,6 +31,7 @@ import {
   section68,
   standard,
 } from "./common.ts";
+import { oregonRetirement } from "./oregon.ts";
 import { retirement, retirementBase } from "./retirement.ts";
 
 export const arizona: StateBaseFormula = context => {
@@ -213,14 +214,22 @@ export const oregon: StateBaseFormula = context => {
   const p = program.params;
   requireElection(input.elections.state, ["standard", "itemized"]);
   const income = conformWages(input, conforming);
-  const standard = byStatus(p, "standard-deduction", input.filingUnit.filingStatus);
+  const updated = program.program === "or-resident-base-v2";
+  const retired = updated ? oregonRetirement(context) : undefined;
+  const standard = byStatus(p, "standard-deduction", input.filingUnit.filingStatus) + (retired?.additional ?? 0);
   const local = input.elections.federal === "itemized-sales-tax" ? 0 : localIncomeTax(context);
   // Local tax is already known when the preliminary pass has no combined payment yet.
   const federal = scheduleA(context, Math.max(electedTax(context), local));
   const property = Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "propertyTax"));
   const taxes = Math.min(property + local, federal.saltCap);
   const mortgage = Math.round(amount(input.quantities.annualMortgageInterest, "mortgage"));
-  const medical = Math.round(medicalExpenses(input));
+  const medical = Math.max(
+    Math.round(medicalExpenses(input)),
+    input.quantities.annualUnreimbursedMedical.status === "available" &&
+      input.quantities.annualUnreimbursedMedical.origin === "Default"
+      ? input.filingUnit.adults.reduce((sum, a) => sum + Math.round(a.orMedical ?? 0), 0)
+      : 0,
+  );
   const medicalFloor = Math.round(income.adjustedGrossIncome * number(p, "medical-floor", "fraction"));
   const charity = cashGifts(context, "cash-charity-floor");
   const total = taxes + mortgage + excess(medical, medicalFloor) + charity;
@@ -246,14 +255,27 @@ export const oregon: StateBaseFormula = context => {
           ),
         )
       : 0;
+  const lines = retired && {
+    ...retired.lines(medical, medicalFloor, takingStandard),
+    orMedicalDeduction: takingStandard ? 0 : excess(medical, medicalFloor),
+  };
+  const subtraction =
+    giftSubtraction +
+    (lines?.socialSecuritySubtraction ?? 0) +
+    (lines?.pensionSubtraction ?? 0) +
+    (lines?.specialMedical ?? 0);
   return [
-    makeBase(input, {
-      ...income,
-      adjustedGrossIncome: income.adjustedGrossIncome - giftSubtraction,
-      subtractions: income.subtractions + giftSubtraction,
-      deduction,
-      exemptions: 0,
-    }),
+    makeBase(
+      input,
+      {
+        ...income,
+        adjustedGrossIncome: income.adjustedGrossIncome - subtraction,
+        subtractions: income.subtractions + subtraction,
+        deduction,
+        exemptions: 0,
+      },
+      lines,
+    ),
   ];
 };
 

@@ -1,0 +1,16 @@
+{
+  "transfer": 13896,
+  "uncertified": 13039.72,
+  "certified": 12776.72,
+  "renter": 8087,
+  "disqualified": 8147,
+  "medical": 8709.22,
+  "care": -6413.34,
+  "capped": 3235,
+  "split": 1271.22,
+  "caGross": 52487.16,
+  "orGross": 53911.12,
+  "caPension": 17168,
+  "orPension": 19238.72,
+  "retirement": 1663.8
+}

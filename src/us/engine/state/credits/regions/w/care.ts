@@ -117,12 +117,24 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
   const expenseLimit = Math.min(expenses, Math.max(0, cap - excluded));
   const earnings = careEarnedIncomeLimit(unit, input.workers, persons.length, rule.params, expenseLimit, "incapable");
   const basis = Math.min(expenseLimit, earnings);
-  if (
-    basis > 0 &&
-    input.elections.state === "itemized" &&
-    amount(input.quantities.annualUnreimbursedMedical, "annualUnreimbursedMedical") > 0 &&
-    care.orCareAlsoClaimedAsMedical !== false
-  )
+  // Code 351 excludes dependents. OR-A can cover their expenses only when
+  // some medical spending remains outside the adults' reported shares.
+  const other = amount(input.quantities.annualUnreimbursedMedical, "annualUnreimbursedMedical");
+  const premiums = input.workers.reduce(
+    (sum, w) => sum + (w.healthPremiumTreatment === "after-tax" ? amount(w.healthPremium, "premium") : 0),
+    0,
+  );
+  const unassigned = other + premiums - unit.adults.reduce((sum, a) => sum + (a.orMedical ?? 0), 0);
+  const itemized = input.elections.state === "itemized" && input.base.returnLines.orMedicalDeduction > 0;
+  const overlap = persons.some(p => {
+    // Pub. 502 excludes ordinary child care, even if the child has separate medical bills.
+    if (!p.incapableOfSelfCare || (!p.netExpenses && !excluded)) return false;
+    const adult = unit.adults.find(a => a.id === p.personId);
+    if (!adult) return itemized && unassigned > 0;
+    const special = input.base.returnLines.specialMedical > 0 && adult.age >= input.base.returnLines.medicalMinimumAge;
+    return (itemized || special) && (adult.orMedical ?? unassigned) > 0;
+  });
+  if (basis > 0 && other > 0 && overlap && care.orCareAlsoClaimedAsMedical !== false)
     careGap(
       "or-working-family-dependent-care",
       "Confirm whether care was also claimed as an Oregon medical deduction; overlapping expenses need the OR-17 worksheet.",

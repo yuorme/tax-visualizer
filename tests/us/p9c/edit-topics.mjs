@@ -9,6 +9,7 @@ const { exerciseDcCare } = await tsImport("../../e2e/helpers/edit-dc-care.mjs", 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
 const fixtures = JSON.parse(readFileSync(new URL("../p8b/households.json", import.meta.url), "utf8"));
 const [ny, family] = fixtures.map(f => f.scenario);
+family.filingUnit.caRenterEligible = true; // The pilot comparison assumes a qualifying private rental.
 const owner = structuredClone(ny);
 owner.home = "US-TX";
 delete owner.homeOverrides;

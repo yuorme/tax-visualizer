@@ -77,6 +77,7 @@ export function household(
       filingStatus: options.status ?? "single",
       eligibleForFilingStatus: true,
       adults: options.wages.map((wages, index) => ({
+        ...(home === "US-OR" && { orSevereDisability: false }), // Care and support examples assume no certified disability.
         id: `adult-${index}`,
         age: 40,
         eligibleSsn: true,

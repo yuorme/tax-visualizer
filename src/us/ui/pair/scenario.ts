@@ -48,7 +48,7 @@ const adultKeys = new Set([
   "annualHealthPremium",
   "healthPremiumTreatment",
 ]);
-const unitKeys = new Set(["filingStatus", "eligibleForFilingStatus", "adults", "dependents"]);
+const unitKeys = new Set(["filingStatus", "eligibleForFilingStatus", "caRenterEligible", "adults", "dependents"]);
 const childKeys = new Set([
   "id",
   "age",
@@ -108,7 +108,7 @@ export function pairProfile(us: UsScenario, choice: PairChoice): PairProfile {
   if (us.housingSubsidyStatus !== undefined) reasons.push("Clear the housing subsidy entry; it is US-only.");
   if (extra(us.household, householdKeys).length)
     reasons.push("Clear mortgage interest, charitable gifts and medical costs; the pair does not itemize them.");
-  // Entries for the other tenure stay in the editor after a switch, but neither engine reads them.
+  // Owners can report California pad rent separately from the shared home value.
   const owner = us.tenure === "owner";
   if (!owner && us.household.qualifyingRentMonths !== undefined && us.household.qualifyingRentMonths !== 12)
     reasons.push("Rent must cover all 12 months.");
@@ -132,6 +132,11 @@ export function pairProfile(us: UsScenario, choice: PairChoice): PairProfile {
     displayCurrency: choice.displayCurrency,
     usFilingStatus: unit.filingStatus,
     eligibleForUsFilingStatus: unit.eligibleForFilingStatus,
+    ...(unit.caRenterEligible !== undefined && { caRenterEligible: unit.caRenterEligible }),
+    ...(owner &&
+      h.monthlyQualifyingRent !== undefined && {
+        caPadRent: { monthly: h.monthlyQualifyingRent, months: h.qualifyingRentMonths },
+      }),
     adults: unit.adults.map(a => ({
       id: a.id,
       age: a.age,

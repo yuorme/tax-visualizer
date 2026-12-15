@@ -116,6 +116,7 @@ function near(actual: number | undefined | null, expected: number, field: string
 for (const household of households) {
   test(`pilot comparison: ${household.id}`, async t => {
     const scenario = parseScenario(household.scenario);
+    if (scenario.tenure === "renter") scenario.filingUnit.caRenterEligible = true;
     const { results } = calculateHousehold(scenario, pilot);
     assert.deepEqual(results.map(r => r.jurisdiction).sort(), destinations);
     for (const code of destinations) {

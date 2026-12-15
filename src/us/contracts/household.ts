@@ -37,6 +37,13 @@ const workerSchema = z.strictObject({
   // D-40 line 12, before the age test. Zero confirms the entire pension is ordinary taxable income.
   dcGovernmentSurvivorBenefits: nonnegativeSchema.optional(),
   // Each choice classifies the recipient's entire taxable pension for that particular return.
+  caPension: z.enum(["ordinary", "military", "survivor", "railroad"]).optional(),
+  caSeniorHead: z.boolean().optional(),
+  orPension: z.enum(["ordinary", "federal", "railroad"]).optional(),
+  orPriorService: nonnegativeSchema.int().optional(),
+  orTotalService: nonnegativeSchema.int().positive().optional(),
+  orMedical: nonnegativeSchema.optional(),
+  orSevereDisability: z.boolean().optional(),
   alPension: z.enum(["ordinary", "defined-benefit", "military", "railroad"]).optional(),
   arPension: z.enum(["ordinary", "military", "railroad", "taxable"]).optional(),
   msPension: z.enum(["ordinary", "taxable"]).optional(),
@@ -277,6 +284,8 @@ export const filingUnitSchema = z
       .array(z.string().min(1))
       .refine(ids => new Set(ids).size === ids.length, "Each Form 7203 certified child may appear only once")
       .optional(),
+    caRenterEligible: z.union([z.boolean(), z.literal("one-spouse")]).optional(),
+    orRetirementHouseholdIncome: z.number().optional(),
     azSharedHome: z.boolean().optional(),
     azTitleXvi: z.boolean().optional(),
     azPtcHouseholdIncome: nonnegativeSchema.int().optional(),
@@ -928,6 +937,11 @@ export function pruneDcDisabilityClaimants(s: UsScenario) {
 /** Parsing saved links uses exactly the same validation as edits. No coercion of blanks, null, or strings. */
 export function parseScenario(raw: unknown): UsScenario {
   const scenario = scenarioSchema.parse(raw);
+  if (
+    scenario.filingUnit.caRenterEligible === "one-spouse" &&
+    scenario.filingUnit.filingStatus !== "married-filing-jointly"
+  )
+    delete scenario.filingUnit.caRenterEligible;
   pruneDcDisabilityClaimants(scenario);
   return scenario;
 }

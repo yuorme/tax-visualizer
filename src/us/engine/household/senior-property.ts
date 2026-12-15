@@ -9,6 +9,7 @@ import { pensionChoices } from "../state/base/regions/sc/retirement.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
 import { priceMissouriElection } from "../state/mo/retirement.ts";
+import { priceWestReturn } from "../state/west/bounds.ts";
 import type { ScoredElection } from "./elections.ts";
 
 // The home editor accepts the final bill including relief. A gross bill or statewide
@@ -162,6 +163,8 @@ export function resolveSeniorProperty(
     !scenario.filingUnit.adults.some(a => a.age - 1 >= number(program.params, "municipal-senior-age", "years"))
   )
     return inputs;
+  // Keep the gross flag until the full election can price relief and deductions together.
+  if (bill.origin === "User-entered" && (data.jurisdiction === "US-CA" || data.jurisdiction === "US-OR")) return inputs;
   // Schedule 2EC and the South Central itemized deductions need a full return comparison below.
   if (bill.origin === "User-entered" && ["US-MT", "US-AL", "US-AR", "US-MS"].includes(data.jurisdiction))
     return { ...inputs, propertyReliefAlreadyIncluded: true };
@@ -309,6 +312,18 @@ export function priceSeniorElection(
     }
     return common;
   }
+  if (data.jurisdiction === "US-CA" || data.jurisdiction === "US-OR")
+    return priceWestReturn(
+      data,
+      scenario.filingUnit,
+      inputs,
+      price,
+      e => e.score,
+      e => ({
+        federalTax: e.federal.netIncomeTax,
+        subtractions: e.stateReturn.bases[0].subtractions,
+      }),
+    );
   if (data.jurisdiction === "US-MO") return priceMissouriElection(scenario, inputs, price);
   if (!["US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction)) return price(inputs);
   const { adults, filingStatus } = scenario.filingUnit;
