@@ -110,7 +110,7 @@ function arkansasStatus(unit: FilingUnit) {
   return filingStatus === "head-of-household" ? "single" : filingStatus;
 }
 
-function arkansasFiling(waived: readonly string[]) {
+function arkansasFiling(waived: readonly string[], regularTable = false) {
   return fixedCandidates(context => {
     const { input, program, options } = context;
     requireElection(input.elections.state, ["standard", "itemized"]);
@@ -152,6 +152,7 @@ function arkansasFiling(waived: readonly string[]) {
       const people = column === undefined ? retirement.people : [retirement.people[column]];
       const boxes = people.reduce((n, p) => n + p.boxes + Number(p.special), 0);
       const lines: Record<string, number> = {};
+      if (regularTable) lines.arRegularTable = 1;
       if (boxes) lines.arAdditionalBoxes = boxes;
       if (waived.length)
         lines.arWaived = waived.reduce(
@@ -208,18 +209,13 @@ function arkansasFiling(waived: readonly string[]) {
 // Line 7A permits an individual senior to trade line 18 for 65 Special. Line 26 separately
 // permits all ages to forgo every disqualifying exclusion for a qualifying low-income return.
 function arkansasChoices(context: BaseRuleContext) {
-  const choices: { ids: string[]; jointOnly?: boolean }[] = [{ ids: [] }];
+  const choices: { ids: string[]; jointOnly?: boolean; regularTable?: boolean }[] = [{ ids: [] }];
   const { input, options } = context;
   if (context.program.program !== "ar-resident-base-v2") return choices;
   const { people } = residentIncome(context);
   for (const p of people)
     if (p.line18 && p.senior) choices.push(...choices.map(({ ids }) => ({ ids: [...ids, p.id] })));
-  if (
-    input.elections.state !== "standard" ||
-    options.filing === "separate-on-one-return" ||
-    !people.some(p => p.military || (p.line18 && !p.senior))
-  )
-    return choices;
+  if (input.elections.state !== "standard" || options.filing === "separate-on-one-return") return choices;
   const all = people.filter(p => p.military || p.line18).map(p => p.id);
   const [base] = arkansasFiling(all).calculate(context);
   const schedule = input.data.incomeTax.schedule;
@@ -228,8 +224,12 @@ function arkansasChoices(context: BaseRuleContext) {
     schedule.programs.find(p => p.program === "ar-two-schedules-and-low-income-table");
   if (!table) throw new CoverageError("incomeTax.schedule", "Arkansas needs the low income table for line 26");
   try {
-    if (arkansasLowIncomeTax(table, { ...input, base }, base.adjustedGrossIncome) !== undefined)
-      choices.push({ ids: all, jointOnly: true });
+    if (arkansasLowIncomeTax(table, { ...input, base }, base.adjustedGrossIncome) !== undefined) {
+      // Only the return without disqualifying exclusions can use either table. The senior
+      // subsets above already include that return unless another exclusion must be waived.
+      if (people.some(p => p.military || (p.line18 && !p.senior))) choices.push({ ids: all, jointOnly: true });
+      choices.push({ ids: all, jointOnly: true, regularTable: true });
+    }
   } catch (error) {
     if (error instanceof ScheduleGap) throw new CoverageError("incomeTax.schedule", error.message);
     throw error;
@@ -243,8 +243,8 @@ export const arkansas: StateBaseRuleWithCandidates = {
     let best = arkansasFiling([]).calculate(context);
     if (choices.length === 1) return best;
     let tax = filedTax(context, best);
-    for (const { ids } of choices.slice(1)) {
-      const bases = arkansasFiling(ids).calculate(context);
+    for (const { ids, regularTable } of choices.slice(1)) {
+      const bases = arkansasFiling(ids, regularTable).calculate(context);
       const next = filedTax(context, bases);
       if (next < tax) {
         best = bases;
@@ -254,9 +254,9 @@ export const arkansas: StateBaseRuleWithCandidates = {
     return best;
   },
   candidates(context) {
-    return arkansasChoices(context).flatMap(({ ids, jointOnly }) =>
+    return arkansasChoices(context).flatMap(({ ids, jointOnly, regularTable }) =>
       jointOnly
-        ? [{ filing: "federal-unit" as const, bases: arkansasFiling(ids).calculate(context) }]
+        ? [{ filing: "federal-unit" as const, bases: arkansasFiling(ids, regularTable).calculate(context) }]
         : Array.from(arkansasFiling(ids).candidates(context)),
     );
   },

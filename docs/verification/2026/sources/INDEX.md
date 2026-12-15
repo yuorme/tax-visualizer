@@ -992,3 +992,5 @@ announcement returned HTTP 403 to direct requests. It is explicitly a short veri
 | [p836-ms-home](p836-ms-home.txt) | Mississippi homestead exemptions, Title 35 Part VI | https://www.sos.ms.gov/adminsearch/ACCode/00000161c.pdf | 2026-12-14 | `ef4417ee19b4fccae38c20c456654aa9db656c46f08847362e9e5cdaf677a94f` |
 | [p836-ms-retirement](p836-ms-retirement.txt) | Mississippi Title 35 Part III Chapter 07 | https://www.sos.ms.gov/adminsearch/ACCode/00000158c.pdf | 2026-12-14 | `e17952fdc2bcf0d7430ae0e13beee452609610f45af63027fb280b884197f1b8` |
 | [p836-periodic](p836-periodic.txt) | Substantially equal periodic payments | https://www.irs.gov/retirement-plans/substantially-equal-periodic-payments | 2026-12-14 | `1ded8945c7c479b3bbb13bb1e2b94506276f2b9c1681ec3aefad9dbb3d106c71` |
+| [p836-457](p836-457.txt) | IRS Topic 558 | https://www.irs.gov/taxtopics/tc558 | 2026-12-15 | `9596c3b83f79e6d020d2662225e09d78e07a323dad4d497c9d16dbee72a17e08` |
+| [p836-tables](p836-tables.txt) | Arkansas DFA Subject 500 | https://www.dfa.arkansas.gov/wp-content/uploads/500-ChoosingTheCorrectTable.pdf | 2026-12-15 | `8beb4d814cb6c1e8fa388d97e7ab9daeb9cfe126e29fca816aba399288324ca0` |

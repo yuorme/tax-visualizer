@@ -8,6 +8,7 @@ import test from "node:test";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { pilotAmount, pilotColumn, pilotFields, pilotPrograms } from "../p4-fed/pilot-parameters.ts";
 import references from "../p4-sc/reference-values.json" with { type: "json" };
+import round2 from "../p836/round2.json" with { type: "json" };
 import golden from "./golden-batch3.json" with { type: "json" };
 import imports from "./imports-batch3.json" with { type: "json" };
 import { child, complete, household, near, registerHouseholdTests, year } from "./production.ts";
@@ -35,7 +36,9 @@ test(`${label} files match collector commit 89bcccf except for the reviewed Arka
 
 registerHouseholdTests("US-AR", golden.AR, label);
 
-for (const expected of golden.probes) {
+// #836 keeps the low-income table probes on the archived automatic election and checks
+// the same households on the cheaper regular table with the current election rule.
+function checkProbe(expected: (typeof golden.probes)[number], data = year) {
   test(`${label} AR probe: ${expected.name}`, () => {
     const ar = complete(
       household("US-AR", {
@@ -44,6 +47,7 @@ for (const expected of golden.probes) {
         dependents: (expected.children ?? []).map(age => child(age, { id: `child-${age}` })),
         entries: { annualTaxableSpending: 0, annualMiles: 0, annualUnreimbursedMedical: expected.medical ?? 0 },
       }),
+      data,
     );
     const { bases } = ar.income.stateReturn;
     assert.equal(bases.length, expected.bases.length);
@@ -70,6 +74,27 @@ for (const expected of golden.probes) {
       .filter(line => line.id.startsWith("federal-") && line.id !== "federal-income")
       .reduce((sum, line) => sum + (line.amount ?? Number.NaN), 0);
     near(ar.bar.tax.netYearlyTax, fica + (ar.tax("federal-income") ?? Number.NaN) + expected.state, "yearly tax");
+  });
+}
+
+const archived = structuredClone(year.jurisdictions.find(j => j.jurisdiction === "US-AR"));
+assert.ok(archived && archived.incomeTax.base.status === "available");
+archived.incomeTax.base.programs[0].program = "ar-deduction-election-care-v1";
+const regularRows = new Map(Object.entries(round2.ar.regular));
+for (const expected of golden.probes) {
+  const regular = regularRows.get(expected.name);
+  if (!regular) {
+    checkProbe(expected);
+    continue;
+  }
+  checkProbe(expected, { ...year, jurisdictions: [archived] });
+  const { line28, schedule, credits, state } = regular;
+  checkProbe({
+    ...expected,
+    name: `${expected.name} regular election`,
+    bases: [{ ...expected.bases[0], line28, schedule }],
+    credits,
+    state,
   });
 }
 

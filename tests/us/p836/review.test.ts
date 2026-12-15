@@ -3,6 +3,7 @@ import test from "node:test";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateBase, stateBaseCandidates } from "../../../src/us/engine/state/base/index.ts";
+import { filedTax } from "../../../src/us/engine/state/base/regions/sc/filed.ts";
 import { pensionChoices } from "../../../src/us/engine/state/base/regions/sc/retirement.ts";
 import { federalLines } from "../../../src/us/engine/state/base/shared.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
@@ -10,6 +11,7 @@ import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { inputFor, complete as unpack } from "../p6a-sc/helpers.ts";
 import { child, complete, household, year } from "../p414-midwest/production.ts";
 import golden from "./review.json" with { type: "json" };
+import round2 from "./round2.json" with { type: "json" };
 
 const status = "married-filing-jointly";
 const data = (s: UsScenario) => ({ ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) });
@@ -26,6 +28,7 @@ function filed(s: UsScenario, preliminary = false) {
     preliminary,
     ownerTax: s.homeOverrides?.annualPropertyBill,
     mortgage: s.household.annualMortgageInterest,
+    stateElection: s.household.annualMortgageInterest ? "itemized" : "standard",
   });
   input.data = data(s).jurisdictions[0];
   input.filingUnit = unit;
@@ -244,4 +247,133 @@ test("MS taxable payments belong to the recipient, including a spouse without wa
     );
     s.filingUnit.adults.reverse();
   }
+});
+
+for (const kind of ["ordinary", "military", "railroad", undefined] as const) {
+  const s = household("US-AR", {
+    wages: [28700],
+    status: "head-of-household",
+    adultAge: 65,
+    dependents: [child(5), child(7)],
+  });
+  const a = s.filingUnit.adults[0];
+  a.annualQualifyingPension = 1;
+  if (kind) a.arPension = kind;
+  for (const [route, scenario] of [
+    ["household", s],
+    ["saved", saved(s)],
+  ] as const)
+    test(`AR ${route} regular table with 65 Special, ${kind ?? "unclassified"}`, () => {
+      const r = result(scenario);
+      assert.equal(r.income.estimatedStateLocalIncomeTaxPaid.value, round2.ar.state);
+      assert.equal(r.income.stateTaxes[0].netIncomeTax, round2.ar.state);
+      assert.equal(r.line("arLine28"), kind === "railroad" || kind === "military" ? 26230 : 26231);
+      assert.equal(total(scenario), round2.ar.total);
+    });
+  for (const direct of [true, false])
+    test(`AR filed ${direct ? "base" : "candidates"} regular table, ${kind ?? "unclassified"}`, () => {
+      for (const pass of [true, false]) {
+        const input = filed(s, pass);
+        const base = input.data.incomeTax.base;
+        assert.ok(base.status === "available");
+        const context = { input, options, programs: base.programs, program: base.programs[0] };
+        const returns = direct
+          ? [unpack(calculateStateBase(input, options))]
+          : [...unpack(stateBaseCandidates(input, options))].map(c => c.bases);
+        const taxes = returns.map(bases => filedTax(context, bases));
+        assert.equal(Math.min(...taxes), round2.ar.state);
+        if (!direct && kind === "ordinary")
+          assert.deepEqual(
+            taxes.sort((a, b) => a - b),
+            round2.ar.alternatives,
+          );
+      }
+    });
+}
+
+for (const i of [0, 1]) {
+  const s = household("US-MS", { wages: [50000, 27000], status, adultAge: 61 });
+  s.filingUnit.adults[i].annualQualifyingPension = 6000;
+  test(`MS household unclassified deferred compensation, spouse ${i + 1}`, () => missing(s));
+  test(`MS saved unclassified deferred compensation, spouse ${i + 1}`, () => missing(saved(s)));
+  for (const [name, price] of [
+    ["base", calculateStateBase],
+    ["candidates", stateBaseCandidates],
+  ] as const)
+    test(`MS filed ${name} deferred compensation, spouse ${i + 1}`, () => {
+      for (const pass of [true, false]) {
+        const value = price(filed(s, pass), options);
+        assert.ok(value.status === "incomplete");
+        assert.equal(value.gaps[0].path, "annualQualifyingPension");
+      }
+    });
+  for (const kind of ["ordinary", "taxable"] as const)
+    test(`MS ${kind} deferred compensation, spouse ${i + 1}`, () => {
+      const edited = saved(s);
+      fieldsFor("Retirement", edited, viewSchema.parse({}))
+        .find(f => f.id === `msPension-${i + 1}`)
+        ?.set?.(kind);
+      const scenario = saved(edited);
+      assert.equal(total(scenario), round2.ms[kind]);
+      const input = filed(scenario);
+      const expected = kind === "ordinary" ? 77000 : 83000;
+      assert.equal(unpack(calculateStateBase(input, options))[0].adjustedGrossIncome, expected);
+      const candidates = unpack(stateBaseCandidates(input, options));
+      for (const c of candidates)
+        assert.equal(
+          c.bases.reduce((n, b) => n + b.adjustedGrossIncome, 0),
+          expected,
+        );
+    });
+}
+
+test("MS senior deferred compensation at and above the materiality limit", () => {
+  const s = household("US-MS", { wages: [50000], adultAge: 65 });
+  s.filingUnit.adults[0].annualQualifyingPension = 375;
+  assert.equal(total(s), round2.ms.boundary);
+  assert.equal(total(saved(s)), round2.ms.boundary);
+  for (const price of [calculateStateBase, stateBaseCandidates])
+    assert.equal(price(filed(s), options).status, "complete");
+  s.filingUnit.adults[0].annualQualifyingPension = 400;
+  missing(s);
+  missing(saved(s));
+  for (const price of [calculateStateBase, stateBaseCandidates])
+    assert.equal(price(filed(s), options).status, "incomplete");
+});
+
+const itemizer = household("US-AL", {
+  wages: [90015],
+  adultAge: 70,
+  tenure: "owner",
+  entries: { annualMortgageInterest: 24004 },
+  overrides: { annualPropertyBill: 18, propertyReliefAlreadyIncluded: false },
+});
+Object.assign(itemizer.filingUnit.adults[0], { annualQualifyingPension: 6500, alPension: "defined-benefit" });
+for (const [route, scenario] of [
+  ["household", itemizer],
+  ["saved", saved(itemizer)],
+] as const)
+  test(`AL ${route} gross $18 bill needs the $17 intermediate payment`, () => {
+    const bar = calculateHousehold(scenario, data(scenario)).results[0];
+    assert.equal(bar.tax.eligibleForRanking, false);
+    assert.match(JSON.stringify(bar.incomeTax), /annualPropertyBill/);
+  });
+test("AL confirmed bills straddle the federal table step, including filed itemization", () => {
+  const confirmed = saved(itemizer);
+  const bill = confirmed.homeOverrides;
+  assert.ok(bill);
+  bill.propertyReliefAlreadyIncluded = true;
+  const totals = [0, 17, 18].map(amount => {
+    bill.annualPropertyBill = amount;
+    for (const pass of [true, false]) {
+      const input = filed(confirmed, pass);
+      assert.equal(unpack(calculateStateBase(input, options))[0].returnLines.propertyDeduction, amount);
+      for (const c of unpack(stateBaseCandidates(input, options)))
+        assert.equal(c.bases[0].returnLines.propertyDeduction, amount);
+    }
+    return total(confirmed);
+  });
+  assert.deepEqual(totals, round2.al);
+  assert.equal(totals[2] - totals[0], 7);
+  assert.equal(totals[1] - totals[0], 17);
 });

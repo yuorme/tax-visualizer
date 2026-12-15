@@ -1122,7 +1122,8 @@ export function fieldsFor(
               ["railroad", "Railroad pension"],
               ["military", state === "US-ID" ? "Military, ordinary age test" : "Eligible military retirement"],
             );
-          if (state === "US-AR" || state === "US-MS") options.push(["taxable", "Taxable early distribution"]);
+          if (state === "US-AR") options.push(["taxable", "Taxable early distribution"]);
+          if (state === "US-MS") options.push(["taxable", "Taxable distribution or deferred compensation"]);
           if (state === "US-AL") options.push(["defined-benefit", "Exempt defined benefit plan"]);
           if (state === "US-AZ") options.push(["public", "Eligible federal or Arizona public pension"]);
           if (state === "US-ID")
@@ -1154,6 +1155,9 @@ export function fieldsFor(
                 : "") +
               (state === "US-AR" || state === "US-MS"
                 ? " Select taxable for early IRA payments that do not qualify for the state exemption, even if the federal penalty was waived."
+                : "") +
+              (state === "US-MS"
+                ? " Select taxable for deferred compensation if you did not qualify for other retirement income when paid."
                 : "") +
               (state === "US-ID"
                 ? " Eligible plans include qualifying CSRS, FSRDS, Idaho firefighter and city police benefits. FERS is ordinary. Military employment must itself require a federal return."

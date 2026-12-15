@@ -38,7 +38,7 @@ export function arkansasDependentClaims(dependents: readonly Dependent[]) {
 
 export function arkansasLowIncomeTax(p: Program, input: ScheduleInput, agi: number): number | undefined {
   if (input.base.election === "itemized" || input.base.filingStatus === "married-filing-separately") return undefined;
-  if (input.base.returnLines.arPensionExemption) return undefined;
+  if (input.base.returnLines.arPensionExemption || input.base.returnLines.arRegularTable) return undefined;
   const allSources = input.base.returnLines.arAllSourceIncome ?? agi;
   const tables = rows(p.params["low-income-tables"]);
   function lookup(group: string) {

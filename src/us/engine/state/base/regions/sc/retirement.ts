@@ -32,7 +32,9 @@ export function pensionChoices(unit: FilingUnit, inputs: JurisdictionInputs, pro
       types.push("railroad");
       if (state === "US-AR") types.push("military");
     }
-    if (early) types.push("taxable");
+    // MS 35.III.2.07 ¶102 also tests eligibility for other retirement income when
+    // deferred compensation is paid. Age alone cannot establish that fact.
+    if (early || (state === "US-MS" && !inputs.ordinaryPrivatePension)) types.push("taxable");
     if (types.length > 1) choices = choices.flatMap(c => types.map(kind => ({ ...c, [a.id]: kind })));
   }
   return choices;

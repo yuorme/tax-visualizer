@@ -1,3 +1,17 @@
+p836-tables:
+  label: "Arkansas DFA Subject 500, choosing the correct table"
+  publisher: Arkansas Department of Finance and Administration
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/500-ChoosingTheCorrectTable.pdf
+  vintage: "2020 election rule only"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p836-457:
+  label: "IRS Topic 558, additional tax on early distributions"
+  publisher: Internal Revenue Service
+  url: https://www.irs.gov/taxtopics/tc558
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
 p836-ms-retirement:
   label: "Title 35 Part III Chapter 07, retirement allowances"
   publisher: Mississippi Secretary of State

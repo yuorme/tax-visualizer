@@ -123,8 +123,11 @@ for (const code of ["US-AL", "US-AR", "US-MS"] as const) {
     a.railroadEquivalentBenefits = { gross: 10000, taxable: 8500, nontaxable: 1500 };
     assert.equal(base(s).adjustedGrossIncome, 80000);
     a.annualQualifyingPension = 20000;
-    if (code === "US-MS") assert.equal(base(s).adjustedGrossIncome, 80000);
-    else gap(s, /annualQualifyingPension/);
+    gap(s, /annualQualifyingPension/);
+    if (code === "US-MS") {
+      a.msPension = "ordinary";
+      assert.equal(base(s).adjustedGrossIncome, 80000);
+    }
   });
   if (code !== "US-MS")
     test(`${code} pension classes`, () => {
@@ -281,7 +284,8 @@ test("AR split itemizer", () => {
 
 test("MS combined", () => {
   const s = household("US-MS", { wages: [50000, 40000], status, adultAge: 65 });
-  for (const a of s.filingUnit.adults) Object.assign(a, { legallyBlind: true, annualQualifyingPension: 10000 });
+  for (const a of s.filingUnit.adults)
+    Object.assign(a, { legallyBlind: true, annualQualifyingPension: 10000, msPension: "ordinary" });
   assert.equal(state(s), golden["US-MS"].split);
   assert.equal(result(s).income.stateReturn.bases.length, 2);
   const input = inputFor({ jurisdiction: "US-MS", wages: [39000, 1000] });
@@ -304,6 +308,7 @@ test("MS head and medical", () => {
   assert.equal(base(s).filingStatus, "single");
   const m = single("US-MS", 50020);
   m.filingUnit.adults[0].annualQualifyingPension = 10000;
+  m.filingUnit.adults[0].msPension = "ordinary";
   m.household.annualUnreimbursedMedical = 10000;
   assert.equal(base(m).deduction, golden["US-MS"].medical);
   assert.equal(result(m).income.elections.federal, "standard");
