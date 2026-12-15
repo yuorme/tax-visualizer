@@ -46,6 +46,7 @@ const southCentralRetirement = ["al-resident-base-v2", "ar-resident-base-v2", "m
 const verifiedBenefitBases = new Set([
   ...southCentralRetirement,
   ...westRetirementBases,
+  "dc-resident-base-2026-v3",
   "il-resident-income-v2",
   "ia-resident-income-v4",
   "mo-combined-return-v2",
@@ -122,6 +123,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
         set.programs.some(p =>
           [
             ...southCentralRetirement,
+            "dc-resident-base-2026-v3",
             "il-resident-income-v2",
             "ia-resident-income-v4",
             "mo-combined-return-v2",

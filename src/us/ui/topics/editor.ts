@@ -1,6 +1,6 @@
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import { $, qs } from "../../../ui/dom.ts";
-import type { UsScenario } from "../../contracts/household.ts";
+import { pruneDcDisabilityClaimants, type UsScenario } from "../../contracts/household.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import {
   applyCareDraft,
@@ -815,7 +815,21 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       if (lastHome === s.home) return;
       if (lastHome) {
         for (const id of [
+          "dcClaimant",
+          "dcEligible",
+          "dcDisabledOwner",
+          "dcIncomeTaxPaid",
+          "dcPropertyTaxPaid",
+          "dcDisabilityClaimants",
+          "dcRentShare",
+          "dcTaxableRental",
+          "finalDcRentalMonths",
+          "priorDcRentalMonths",
+          "priorDcOwnerMonths",
+          "annualRentalSupplement",
           "annualPropertyBill",
+          "ksPriorYearRefundAwarded",
+          "ksRefundAdvance",
           "relief",
           "combinedSalesPercent",
           "countyEffectivePercentOfGross",
@@ -857,6 +871,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
         }
         throw error;
       }
+      pruneDcDisabilityClaimants(s);
       if (s.homeOverrides && Object.keys(s.homeOverrides).length === 2) delete s.homeOverrides;
       return s;
     },

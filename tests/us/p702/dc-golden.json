@@ -1,0 +1,94 @@
+{
+  "ineligibleOwner": { "credit": 0, "total": 8263 },
+  "eligibleOwner": { "credit": 1475, "total": 6788 },
+  "priorPayment": { "credit": 1439, "total": 12504.825 },
+  "disabledRenter": { "credit": 915, "total": 5230 },
+  "recipientLimit": { "credit": 0, "total": 31452 },
+  "cappedSplit": { "credit": 1475, "total": 2788 },
+  "boundedSplit": { "credit": 1460, "total": 2803 },
+  "unpaid": { "credit": 1475, "total": 17134.825 },
+  "partial": { "credit": 1475, "total": 16764.825 },
+  "disabled": { "credit": 1075, "total": 9070, "wages": 3180 },
+  "lowPension": { "credit": 520, "total": 480 },
+  "retired": { "credit": 1475, "total": 1075 },
+  "smallPension": { "credit": 746, "total": 12497 },
+  "january": { "credit": 0, "total": 18947.825 },
+  "sharedRent": { "credit": 880, "total": 3383 },
+  "launch": [
+    ["single-senior-retired", "owner", 0, 1475, 1851.8],
+    ["single-senior-retired", "renter", 0, 1475, -698.2],
+    ["mfj-senior-retired", "owner", 0, 906, 2783.6],
+    ["mfj-senior-retired", "renter", 0, 1236, -96.4],
+    ["single-senior-working-pension", "owner", 6974, 0, 39716.56],
+    ["single-senior-working-pension", "renter", 6974, 0, 37166.56],
+    ["mfj-senior-working", "owner", 843, 0, 13162.1],
+    ["mfj-senior-working", "renter", 843, 0, 10612.1]
+  ],
+  "younger": {
+    "credit": 0,
+    "total": 13772.825
+  },
+  "older": {
+    "credit": 149,
+    "total": 13623.825
+  },
+  "savedAge": {
+    "gap": "dcScheduleH.claimantAge"
+  },
+  "removed": {
+    "gap": "dcScheduleH.claimantId"
+  },
+  "gross": {
+    "gap": "annualPropertyBill"
+  },
+  "net": {
+    "credit": 149,
+    "total": 18932.825
+  },
+  "smallBill": {
+    "credit": 0,
+    "total": 16546.825
+  },
+  "lease": {
+    "credit": 479,
+    "total": 16052.825
+  },
+  "former": {
+    "credit": 379,
+    "total": 16827.825
+  },
+  "unclassified": {
+    "gap": "annualQualifyingPension"
+  },
+  "age61": {
+    "agi": 80050,
+    "taxable": 65050
+  },
+  "age62": {
+    "agi": 70050,
+    "taxable": 55050
+  },
+  "split": {
+    "agi": [40025, 30025],
+    "deduction": [25000, 20300],
+    "taxable": [15025, 9725]
+  },
+  "actualPayment": {
+    "taxable": 42803,
+    "federal": 4891,
+    "total": 16208.825
+  },
+  "dcLaunchDigests": {
+    "US-DC:mfj-no-children/owner": "44c70d2910dfb70e19f074f52e8854eecf721e335d6a2b12a7ed4585816342b1",
+    "US-DC:mfj-no-children/renter": "9caa51243c25d0ede0e62f4ac82f90af3d5bcd81fb2280ea8e716fc01eee1eb8",
+    "US-DC:mfj-two-children/owner": "ca2de20d5e28ffc43d5dd85326cfd2c952fc7aeae1206ac65c4ebbc75e6c13cc",
+    "US-DC:mfj-two-children/renter": "4e7a1a35fb1f5f671d83c77726465224275d6dd3b5964596b2253038aaf78655",
+    "US-DC:mfj-eitc-two-children/owner": "20ce49a2fb835d84f783b6ff76ccda4e45d5546c85073b2dfd548ffc0958bd4e",
+    "US-DC:mfj-high-itemizing/owner": "987470b3566f79856be2a45ae5a18bdb6d937ca71964204068425cf561652abb",
+    "US-DC:mfj-high-itemizing/renter": "b989f3dc8dbc255efea0a537fb41d7cf0d195349fa2463cf23fe266987b26dfa",
+    "US-DC:mfj-senior-retired/owner": "c8cf672519a92f07b0511cc129d9b0244a1af2681f4df7ab6da90373576632cc",
+    "US-DC:mfj-senior-retired/renter": "6eebbed27353c164cf3de46677674e1d73bf71ce016198fbf1e8b2903caf80db",
+    "US-DC:mfj-senior-working/owner": "a2a099f6efbddf44a1ed3e9dc3ab9c264253850d8cb98faf2b1cdadb3898ffd4",
+    "US-DC:mfj-senior-working/renter": "f87bd8e3ea9e4afaa37d26ff51e09b1a7998145726a727498a275b7d0f8a85e0"
+  }
+}

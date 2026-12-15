@@ -34,6 +34,8 @@ const workerSchema = z.strictObject({
   // Federally taxable periodic qualified retirement payments, including individual retirement annuities,
   // with no early-distribution penalty.
   annualQualifyingPension: nonnegativeSchema.optional(),
+  // D-40 line 12, before the age test. Zero confirms the entire pension is ordinary taxable income.
+  dcGovernmentSurvivorBenefits: nonnegativeSchema.optional(),
   // Each choice classifies the recipient's entire taxable pension for that particular return.
   alPension: z.enum(["ordinary", "defined-benefit", "military", "railroad"]).optional(),
   arPension: z.enum(["ordinary", "military", "railroad"]).optional(),
@@ -465,6 +467,14 @@ export const filingUnitSchema = z
     if (u.adults.length !== requiredAdults)
       ctx.addIssue({ code: "custom", path: ["adults"], message: "adult count must match filing status" });
     const ids = [...u.adults, ...u.dependents].map(p => p.id);
+    for (const [i, adult] of u.adults.entries()) {
+      if ((adult.dcGovernmentSurvivorBenefits ?? 0) > (adult.annualQualifyingPension ?? 0))
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "dcGovernmentSurvivorBenefits"],
+          message: "Government survivor benefits cannot exceed the recipient’s taxable pension",
+        });
+    }
     if (u.dcScheduleN && !u.adults.some(a => a.id === u.dcScheduleN?.claimantId))
       ctx.addIssue({ code: "custom", path: ["dcScheduleN", "claimantId"], message: "Claimant must be a filing adult" });
     if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", message: "person IDs must be unique" });
@@ -555,6 +565,11 @@ export const homeOverridesSchema = z
         qualifyingRentPaid: moneyInCents.optional(),
       })
       .optional(),
+    dcIncomeTaxPaid: nonnegativeSchema.optional(),
+    dcDisabledOwner: z.boolean().optional(),
+    dcPropertyTaxPaid: nonnegativeSchema.optional(),
+    // Line 7a recipients who meet the household income and disability tests. An empty list confirms none.
+    dcDisabilityClaimants: z.union([z.array(z.string().min(1)), z.literal("unconfirmed")]).optional(),
     dcScheduleH: z
       .strictObject({
         claimantId: z.string().min(1).optional(),
@@ -562,6 +577,7 @@ export const homeOverridesSchema = z
         claimantAge: nonnegativeSchema.int().optional(),
         // Filing adults who were owners of record or rent-paying tenants for the entered qualifying payment.
         eligibleClaimantIds: z.array(z.string().min(1)).optional(),
+        rentShare: z.strictObject({ id: z.string().min(1), monthly: nonnegativeSchema }).optional(),
         priorDcOwnerMonths: nonnegativeSchema.int().max(12).optional(),
         finalDcRentalMonths: nonnegativeSchema.int().max(12).optional(),
         priorDcRentalMonths: nonnegativeSchema.int().max(12).optional(),
@@ -570,6 +586,10 @@ export const homeOverridesSchema = z
       })
       .optional(),
     propertyReliefAlreadyIncluded: z.boolean().optional(),
+    ksPriorYearRefundAwarded: z.boolean().optional(),
+    // Older links asked about receipts. No check may mean the entire award repaid an advance.
+    ksPriorYearRefundReceived: z.boolean().optional(),
+    ksRefundAdvance: moneyInCents.optional(),
     // Complete Iowa claims paid this year, including claims on a previous home.
     iaRentReceipts: z
       .array(
@@ -718,6 +738,14 @@ export const homeOverridesSchema = z
       ctx.addIssue({ code: "custom", message: "Choose an Indiana county or enter an effective county rate" });
     if (o.home !== "US-VT" && (o.vtHomestead !== undefined || o.vtAnnualUnitNetRent !== undefined))
       ctx.addIssue({ code: "custom", message: "Vermont housing credit inputs require a Vermont home" });
+    if (
+      (o.dcIncomeTaxPaid !== undefined ||
+        o.dcDisabledOwner !== undefined ||
+        o.dcDisabilityClaimants ||
+        o.dcPropertyTaxPaid !== undefined) &&
+      o.home !== "US-DC"
+    )
+      ctx.addIssue({ code: "custom", message: "DC tax payments and owner relief require a DC home" });
     if (o.dcScheduleH && o.home !== "US-DC")
       ctx.addIssue({ code: "custom", path: ["dcScheduleH"], message: "Requires a District of Columbia home" });
     if (
@@ -772,6 +800,15 @@ export const homeOverridesSchema = z
     ) {
       ctx.addIssue({ code: "custom", message: "DC has no county/city override" });
     }
+    if (
+      (o.ksPriorYearRefundAwarded !== undefined ||
+        o.ksPriorYearRefundReceived !== undefined ||
+        o.ksRefundAdvance !== undefined) &&
+      o.home !== "US-KS"
+    )
+      ctx.addIssue({ code: "custom", message: "Kansas refund history and advances require a Kansas home" });
+    if (o.ksRefundAdvance !== undefined && o.annualPropertyBill === undefined)
+      ctx.addIssue({ code: "custom", path: ["ksRefundAdvance"], message: "A Kansas advance requires an actual bill" });
     if (o.nePtcQualifiedPaid !== undefined && o.home !== "US-NE")
       ctx.addIssue({ code: "custom", path: ["nePtcQualifiedPaid"], message: "Form PTC requires a Nebraska home" });
     if (o.propertyReliefAlreadyIncluded !== undefined && o.annualPropertyBill === undefined) {
@@ -811,6 +848,7 @@ export const scenarioSchema = z
     const housing = s.homeOverrides?.dcScheduleH;
     if (housing) {
       const rentalFacts =
+        housing.rentShare !== undefined ||
         housing.finalDcRentalMonths !== undefined ||
         housing.priorDcRentalMonths !== undefined ||
         housing.priorDcOwnerMonths !== undefined ||
@@ -858,6 +896,12 @@ export const scenarioSchema = z
         message: "renter has no direct owner bill",
       });
     }
+    if (
+      s.tenure === "renter" &&
+      (s.homeOverrides?.ksPriorYearRefundAwarded !== undefined ||
+        s.homeOverrides?.ksPriorYearRefundReceived !== undefined)
+    )
+      ctx.addIssue({ code: "custom", message: "Kansas property tax refund history requires owner tenure" });
     if (s.tenure === "renter" && s.homeOverrides?.nePtcQualifiedPaid !== undefined)
       ctx.addIssue({ code: "custom", message: "A Nebraska Form PTC payment requires owner tenure" });
     if (s.tenure === "renter" && s.homeOverrides?.mnHomesteadRefundReceived)
@@ -873,9 +917,18 @@ export const scenarioSchema = z
 /** US views submit monetary entries in whole USD. The engine also accepts historical fractional-dollar fixtures. */
 export type UsScenario = z.infer<typeof scenarioSchema>;
 
+/** Keep confirmations tied to the original recipients when a filing adult is removed. */
+export function pruneDcDisabilityClaimants(s: UsScenario) {
+  const o = s.homeOverrides;
+  if (o && Array.isArray(o.dcDisabilityClaimants))
+    o.dcDisabilityClaimants = o.dcDisabilityClaimants.filter(id => s.filingUnit.adults.some(a => a.id === id));
+}
+
 /** Parsing saved links uses exactly the same validation as edits. No coercion of blanks, null, or strings. */
 export function parseScenario(raw: unknown): UsScenario {
-  return scenarioSchema.parse(raw);
+  const scenario = scenarioSchema.parse(raw);
+  pruneDcDisabilityClaimants(scenario);
+  return scenario;
 }
 
 /** Resolve shared quantities again after this transition. Household entries survive; home-only entries do not. */

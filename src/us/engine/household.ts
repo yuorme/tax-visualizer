@@ -112,10 +112,12 @@ function incomeLine(
   amount: number,
   evidence: Evidence[],
   estimated: boolean,
+  assumption?: string,
 ): TaxLine {
   return {
     kind: "tax",
     category: "income",
+    ...(assumption && { assumption }),
     id,
     jurisdiction,
     status: estimated || evidence.some(e => e.estimated) ? "estimated" : "calculated",
@@ -189,16 +191,6 @@ function calculateBar(
     if (bill.status === "missing" && bill.path) throw new CoverageError(bill.path, bill.reason);
     if (seniorProgram) return checkSeniorRebates(scenario, data, seniorProgram);
     if (!senior || jurisdiction === "US-ND") return;
-    if (jurisdiction === "US-DC") {
-      if (inputs.annualOwnerTax.status === "missing")
-        throw new CoverageError("annualPropertyBill", inputs.annualOwnerTax.reason);
-      if (filingUnit.adults.some(a => a.annualQualifyingPension))
-        throw new CoverageError(
-          "annualQualifyingPension",
-          "DC pension and survivor exclusions need the pension type (#702)",
-        );
-      return;
-    }
     if (jurisdiction !== "US-IN")
       throw new CoverageError(
         "filingUnit.adults.age",
@@ -313,11 +305,11 @@ function calculateBar(
     const estimated =
       best.elections.federal === "itemized-income-tax" ||
       (best.elections.federal === "itemized-sales-tax" && salesEstimated);
-    const appliedCreditEvidence = best.stateTaxes.flatMap(tax =>
-      [...tax.nonrefundableCredits, ...tax.refundableCredits]
-        .filter(credit => credit.amount > 0)
-        .map(credit => credit.evidence),
-    );
+    const credits = best.stateTaxes.flatMap(tax => [...tax.nonrefundableCredits, ...tax.refundableCredits]);
+    const appliedCreditEvidence = credits
+      .filter(credit => credit.amount > 0 || credit.assumption)
+      .map(credit => credit.evidence);
+    const assumptions = credits.flatMap(credit => (credit.assumption ? [credit.assumption] : []));
     lines.push(
       incomeLine("federal-income", "US", best.federal.netIncomeTax, federalEvidence, estimated),
       incomeLine(
@@ -328,6 +320,7 @@ function calculateBar(
           : best.stateTaxes.reduce((s, t) => s + t.netIncomeTax, 0),
         [...stateEvidence, ...appliedCreditEvidence],
         estimated,
+        assumptions.join(" "),
       ),
     );
   } else {
@@ -376,9 +369,16 @@ export function calculateHousehold(raw: UsScenario, data: UsYearData, options: H
   const actual =
     override?.home === scenario.home && override.year === scenario.year ? override.eligibleGeneralSalesTax : undefined;
   const quantities = resolveQuantities(scenario, data, actual);
+  const overrideClaim = options.ksHomestead?.year === scenario.year ? options.ksHomestead.claim : undefined;
+  const { ksPriorYearRefundAwarded, ksRefundAdvance } = scenario.homeOverrides ?? {};
   const ksClaim =
-    scenario.home === "US-KS" && options.ksHomestead?.year === scenario.year
-      ? ksClaimSchema.parse(options.ksHomestead.claim)
+    scenario.home === "US-KS" &&
+    (overrideClaim || ksPriorYearRefundAwarded !== undefined || ksRefundAdvance !== undefined)
+      ? ksClaimSchema.parse({
+          ...(ksPriorYearRefundAwarded !== undefined && { priorYearRefundAwarded: ksPriorYearRefundAwarded }),
+          ...(ksRefundAdvance !== undefined && { refundAdvance: ksRefundAdvance }),
+          ...overrideClaim,
+        })
       : undefined;
   const healthCost = health(quantities.workers);
   return {

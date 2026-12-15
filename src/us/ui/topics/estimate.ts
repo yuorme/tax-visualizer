@@ -1,5 +1,5 @@
 import type { UsScenario } from "../../contracts/household.ts";
-import type { Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
+import type { Evidence, Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
 import type { UsYearData } from "../../data/schema.ts";
 import { socialSecurityMaxTaxableRate } from "../../engine/federal/seniors.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../engine/household.ts";
@@ -43,6 +43,11 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
   const away = results.find(r => r.jurisdiction === destination);
   const local = jurisdictions.find(j => j.jurisdiction === scenario.home)?.localIncome;
   const credits = jurisdictions.find(j => j.jurisdiction === scenario.home)?.incomeTax.credits;
+  const base = jurisdictions.find(j => j.jurisdiction === scenario.home)?.incomeTax.base;
+  const disabilityLimit =
+    base?.status === "available"
+      ? base.programs.find(p => p.program === "dc-resident-base-2026-v3")?.params["disability-income-under"]
+      : undefined;
   const dcCareAge =
     credits?.status === "available"
       ? credits.programs.find(program => program.program === "dc-keeping-child-care-affordable-credit-v1")?.params[
@@ -60,8 +65,11 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
         ]
       : [];
   const sources: Record<string, string> = {};
+  function collectEvidence(evidence: Evidence) {
+    for (const id of evidence.sources) sources[id] = data.sources[id]?.label ?? id;
+  }
   function collect(input: ResolvedInput) {
-    if ("evidence" in input) for (const id of input.evidence.sources) sources[id] = data.sources[id]?.label ?? id;
+    if ("evidence" in input) collectEvidence(input.evidence);
   }
   for (const input of Object.values(quantities))
     if (input && typeof input === "object" && "unit" in input) collect(input);
@@ -77,7 +85,7 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
   }
   add("Taxable spending", quantities.annualTaxableSpending);
   if (scenario.tenure === "owner") add("Home value", quantities.homeValue);
-  else add("Qualifying rent", quantities.monthlyQualifyingRent);
+  else add("Qualifying rent", home?.inputs.dcLaunchLease ?? quantities.monthlyQualifyingRent);
   add("Driving distance", quantities.annualMiles);
   add("Fuel consumption", quantities.litresPer100Km);
   if (quantities.workers.status === "complete")
@@ -89,6 +97,7 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
   function column(result?: HouseholdJurisdictionResult) {
     if (!result) return { status: "missing" } as const;
     for (const input of Object.values(result.inputs)) if (typeof input === "object") collect(input);
+    if (result.inputs.miCityTax) collectEvidence(result.inputs.miCityTax.evidence);
     return {
       status: "available",
       tax: result.tax,
@@ -110,6 +119,10 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
     basicLocalRate,
     aboveBenchmark,
     federalLimits: federalTopicLimits(data.federal),
+    dcDisabilityLimit:
+      typeof disabilityLimit === "object" && "status" in disabilityLimit && disabilityLimit.status === "available"
+        ? disabilityLimit.value
+        : undefined,
     dcCareAgeLimit:
       typeof dcCareAge === "object" && "status" in dcCareAge && dcCareAge.status === "available"
         ? dcCareAge.value

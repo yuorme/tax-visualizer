@@ -60,11 +60,23 @@ export interface JurisdictionInputs {
   pa1000?: NonNullable<UsScenario["homeOverrides"]>["pa1000"];
   vtHomestead?: NonNullable<UsScenario["homeOverrides"]>["vtHomestead"];
   vtAnnualUnitNetRent?: number;
+  dcIncomeTaxPaid?: number;
+  dcDisabledOwner?: boolean;
+  dcPropertyTaxPaid?: number;
+  dcDisabilityClaimants?: readonly string[] | "unconfirmed";
+  dcMaximumScheduleH?: true;
+  dcLaunchLease?: ResolvedInput<"USD/month">;
   dcScheduleH?: NonNullable<UsScenario["homeOverrides"]>["dcScheduleH"];
   inLakeResidentialCreditClaimed?: boolean;
   inCountyTax?: {
     tax: ResolvedInput<"USD/year">;
     liabilities: readonly { tax: number; residents: number }[];
+  };
+  miCityTax?: {
+    tax: ResolvedInput<"USD/year">;
+    effectivePercentOfGross?: number;
+    wageOverride?: { percent: number; wageTax: number; retirementTax: number };
+    evidence: Evidence;
   };
   marylandLocality?: NonNullable<UsScenario["homeOverrides"]>["marylandLocality"];
   miFarmland?: NonNullable<UsScenario["homeOverrides"]>["miFarmland"];
@@ -113,8 +125,8 @@ export interface DeductionCandidate {
   estimatedStateLocalIncomeTaxPaid: Covered<{
     value: number;
     unit: "USD/year";
-    estimated: true;
-    method: "preliminary-liabilities-federal-subtraction-disabled";
+    estimated: boolean;
+    method: "preliminary-liabilities-federal-subtraction-disabled" | "actual-dc-payment";
     evidence: readonly Evidence[];
   }>;
   eligibleGeneralSalesTax: ResolvedInput<"USD/year">;
@@ -196,6 +208,7 @@ export interface StateScheduleTax {
 export type StateScheduleCalculator = (input: StateContext & { base: StateTaxBase }) => Covered<StateScheduleTax>;
 
 export interface AppliedCredit {
+  assumption?: string;
   programId: string;
   refundable: boolean;
   amount: number;
