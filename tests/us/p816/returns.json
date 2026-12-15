@@ -1,0 +1,90 @@
+{
+  "itemizerSmallPension": {
+    "state": 1246,
+    "exemptState": 1241,
+    "federal": 3127,
+    "total": 8963,
+    "exemptTotal": 8958
+  },
+  "jointDollarPension": {
+    "state": 1706,
+    "federal": 3407,
+    "total": 11233
+  },
+  "jointRepaymentZeroSpread": {
+    "state": 1692,
+    "federal": 5447,
+    "total": 13259
+  },
+  "standardBoundary15": {
+    "state": 1773,
+    "exemptState": 1758,
+    "total": 10456,
+    "exemptTotal": 10441
+  },
+  "itemizerCentsBoundary": {
+    "pass1498": {
+      "state": 11639,
+      "exemptState": 11616,
+      "federal": 58447.68,
+      "exemptFederal": 58455.7,
+      "score": 70086.68,
+      "exemptScore": 70071.7
+    },
+    "gap1501": {
+      "state": 11639,
+      "exemptState": 11616,
+      "federal": 58447.36,
+      "exemptFederal": 58455.35,
+      "score": 70086.36,
+      "exemptScore": 70071.35
+    }
+  },
+  "interiorTaxTableStep": {
+    "pass15": {
+      "state": 4011,
+      "federal": 15607,
+      "score": 19618,
+      "minScore": 19612,
+      "maxScore": 19627
+    },
+    "gap16": {
+      "score": 19618,
+      "minScore": 19612,
+      "maxScore": 19628
+    }
+  },
+  "jointRepaymentBoundary15": {
+    "state": 2099,
+    "maxState": 2114,
+    "federal": 6647,
+    "total": 14866,
+    "maxTotal": 14881
+  },
+  "saltCap": [
+    { "ordinary": 59397.31, "interior": 59381.31, "military": 59382.31, "spread": 16 },
+    { "ordinary": 106670.99, "interior": 106646.99, "military": 106655.99, "spread": 24 },
+    { "ordinary": 106606.33, "interior": 106613.33, "military": 106595.65, "spread": 17.68 }
+  ],
+  "benefitShare": { "state": 2100, "maxState": 2115, "total": 14867 },
+  "line12Band": { "ordinary": 426, "public": 412, "military": 414, "mixed": 410 },
+  "firstRow": { "actual": 101, "first": 104, "second": 94 },
+  "upperTier": [3999.46, 4000.4, 6999.46],
+  "renterCutoff": { "credit": 287, "beforeCredit": 558, "repaid": 4256.07, "gross": 4543.07, "minNet": 4002.95 },
+  "attainableShare": { "ordinary": 1706, "public": 1691, "military": 1692, "total": 11209.06 },
+  "jointZeroChart": 0,
+  "jointInterior": { "ordinary": 1706, "public": 1691, "military": 1692, "interior": 1707 },
+  "jointShare": [
+    { "state": 1706, "total": 11233, "other": 11234 },
+    { "state": 1706, "total": 11231.47, "other": 11230.47 },
+    { "state": 1738, "total": 13493.97, "other": 13493.97 }
+  ],
+  "publicOverlap": { "ordinary": 144, "military": 129, "mixed": 159 },
+  "worksheetOne": { "credit": 336, "state": -221, "total": 1851 },
+  "moPtsPub915": {
+    "credit": 336,
+    "state": -228,
+    "federal": 1008,
+    "total": 2616
+  }
+}
