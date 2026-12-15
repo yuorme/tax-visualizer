@@ -1,10 +1,16 @@
 import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
 import { attainedAge, type FilingUnit } from "../../../../../contracts/household.ts";
-import type { JurisdictionInputs } from "../../../../../contracts/stages.ts";
+import type { JurisdictionInputs, StateBaseInput } from "../../../../../contracts/stages.ts";
 import type { FederalData } from "../../../../../data/schema.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
-import { benefitStatements, minCombinedBox5, taxableBenefitTotal } from "../../../../federal/seniors.ts";
+import {
+  benefitStatements,
+  minimumBox5AtRate,
+  socialSecurityMaxTaxableRate,
+  taxableBenefitTotal,
+} from "../../../../federal/seniors.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
+import { massachusettsLowIncome } from "../../../credits/regions/ne/common.ts";
 import { calculateStateSchedule } from "../../../schedules/index.ts";
 import { CoverageError, federalLines, number, positive } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseFormula } from "../../types.ts";
@@ -19,32 +25,34 @@ export function additionalStandard({ input, program }: BaseRuleContext) {
   );
 }
 
-// A filed line 6b bounds combined Box 5 even if other income on the federal worksheet is unknown.
-// Each recipient's pension worksheet can use only the slack left by the other statements.
-export function netBenefits(unit: FilingUnit, data?: FederalData) {
-  const statements = benefitStatements(unit);
-  const values = statements.map(b => (b.nontaxable === undefined ? b.gross : decimalSum(b.taxable, b.nontaxable)));
-  const maximum = values.length ? decimalSum(...values) : 0;
-  const missing = statements.some(b => b.nontaxable === undefined && b.gross > b.taxable);
-  const minimum = missing
-    ? Math.min(
-        maximum,
-        Math.max(
-          minCombinedBox5(unit, data),
-          decimalSum(...statements.map((b, i) => (b.nontaxable === undefined ? b.taxable : values[i]))),
-        ),
-      )
-    : maximum;
-  return {
-    minimum,
-    maximum,
-    recipient(a: FilingUnit["adults"][number], low: boolean) {
-      const own = benefitStatements({ ...unit, adults: [a] });
-      const total = own.reduce((n, b) => n + values[statements.indexOf(b)], 0);
-      const slack = own.reduce((n, b) => n + (b.nontaxable === undefined ? b.gross - b.taxable : 0), 0);
-      return Math.max(0, low ? decimalSum(total, -Math.min(slack, maximum - minimum)) : total);
-    },
-  };
+// Line 6b limits repayment room for the whole return. Keep the recipient limits in cents
+// because P3 rounds each spouse's net benefits separately. A zero-tax statement can be negative.
+export function netBenefits(input: Pick<StateBaseInput, "filingUnit" | "data">, data?: FederalData) {
+  const unit = input.filingUnit;
+  const recipients = unit.adults.map(a => {
+    let netCents = 0,
+      room = 0;
+    for (const b of benefitStatements({ ...unit, adults: [a] })) {
+      if (b.nontaxable === undefined) {
+        netCents += Math.round(b.gross * 100);
+        room += b.taxable ? Math.round((b.gross - b.taxable) * 100) : Infinity;
+      } else netCents += Math.round((b.taxable + b.nontaxable) * 100);
+    }
+    return { netCents, room };
+  });
+  const maximum = recipients.reduce((n, r) => n + r.netCents, 0) / 100;
+  const room = recipients.reduce((n, r) => n + r.room, 0);
+  if (!room) return { minimum: maximum, maximum, recipients, repayment: 0 };
+  const base = input.data.incomeTax.base;
+  const rule =
+    base.status === "available" &&
+    base.programs.find(p => p.filingStatuses.includes(unit.filingStatus) && p.params["federal-benefit-upper-rate"]);
+  const rate =
+    (data && socialSecurityMaxTaxableRate(data)) ||
+    (rule && positive(rule.params, "federal-benefit-upper-rate", "fraction"));
+  const floor = rate ? minimumBox5AtRate(taxableBenefitTotal(unit), maximum, rate) : 0;
+  const repayment = Math.min(room, Math.max(0, Math.round((maximum - floor) * 100)));
+  return { minimum: decimalSum(maximum, -repayment / 100), maximum, recipients, repayment };
 }
 
 // The standalone base has no election scorer. Compare the filed schedule on the same deduction pair.
@@ -70,7 +78,16 @@ export function filedRetirement(
     ].map(([base]) => {
       const scheduled = calculateStateSchedule({ ...input, base });
       if (scheduled.status === "incomplete") throw new CoverageError(scheduled.gaps[0].path, scheduled.gaps[0].reason);
-      return scheduled.value.taxBeforeCredits;
+      const schedule = scheduled.value;
+      const credits = input.data.incomeTax.credits;
+      const lowIncome =
+        key === "maPension" &&
+        credits.status === "available" &&
+        credits.programs.find(c => c.program === "ma-low-income" && c.filingStatuses.includes(base.filingStatus));
+      const reduction = lowIncome
+        ? massachusettsLowIncome({ base, schedule, filingUnit: input.filingUnit }, lowIncome.params).amount
+        : 0;
+      return schedule.taxBeforeCredits - reduction;
     });
     if (Math.max(...taxes) - Math.min(...taxes) > materiality.annualTaxUsd)
       throw new CoverageError(unknown ? key : "nontaxable", "Confirm pension class and net benefit amounts (#696)");
@@ -96,19 +113,39 @@ export function maineSubtraction(context: BaseRuleContext) {
     Math.round(federalLines(input).adjustedGrossIncome) - number(p, "pension-phaseout-start", "USD/year"),
   );
   const ratio = Math.min(scale, Math.round((excess * scale) / positive(p, "pension-phaseout-width", "USD/year")));
-  const net = netBenefits(input.filingUnit, context.options.federalData);
-  const deductions = input.filingUnit.adults.map(a => {
+  const net = netBenefits(input, context.options.federalData);
+  const limit = number(p, "pension-maximum", "USD/year");
+  const budget = input.jurisdictionInputs.northeastClaimBound === "maximum" ? net.repayment : 0;
+  const worksheets = input.filingUnit.adults.map((a, i) => {
     const pension = Math.round(a.annualQualifyingPension ?? 0);
-    if (!pension) return 0;
-    const kind = classification(input.jurisdictionInputs, a.mePension);
-    if (kind === "ineligible" || kind === "taxable") return 0;
-    if (kind !== "ordinary") return pension;
-    const limit = number(p, "pension-maximum", "USD/year");
-    const benefits = net.recipient(a, input.jurisdictionInputs.northeastClaimBound === "maximum");
-    const allowed = Math.min(pension, Math.max(0, limit - Math.round(benefits)));
-    return allowed - Math.round((allowed * ratio) / scale);
+    const kind = pension && classification(input.jurisdictionInputs, a.mePension);
+    const { netCents, room } = net.recipients[i];
+    const allowed = (repayment: number) => {
+      const benefits = Math.max(0, Math.round((netCents - Math.min(room, repayment)) / 100));
+      return Math.min(pension, Math.max(0, limit - benefits));
+    };
+    function deduction(repayment: number) {
+      if (!kind || kind === "ineligible" || kind === "taxable") return 0;
+      if (kind !== "ordinary") return pension;
+      const amount = allowed(repayment);
+      return amount - Math.round((amount * ratio) / scale);
+    }
+    return { deduction, netCents, first: allowed(0), last: kind === "ordinary" ? allowed(budget) : 0 };
   });
-  return Math.round(taxableBenefitTotal(input.filingUnit)) + decimalSum(...deductions);
+  const [first, second] = worksheets;
+  let best = first.deduction(budget);
+  if (second) {
+    // For each attainable P5 of the first spouse, spend the fewest cents that produce it.
+    // Give the rest to the second spouse. This covers both caps and the P8 rounding steps.
+    // The largest P3 amount rounding to a given dollar is that dollar plus 49 cents.
+    const combined = (used: number) => first.deduction(used) + second.deduction(budget - used);
+    best = combined(0);
+    for (let amount = first.first + 1; amount <= first.last; amount++) {
+      const used = first.netCents - (limit - amount) * 100 - 49;
+      best = Math.max(best, combined(used));
+    }
+  }
+  return Math.round(taxableBenefitTotal(input.filingUnit)) + best;
 }
 
 export function massachusettsAdjustments(unit: FilingUnit, inputs: JurisdictionInputs, p?: Fields) {

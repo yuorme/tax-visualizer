@@ -12,7 +12,14 @@ import {
   rows,
 } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditInput, CreditRegistry } from "../../types.ts";
-import { claimed, extendedEitc, newJerseyEitcBase, roundedPercentOf, statusSuffix } from "./common.ts";
+import {
+  claimed,
+  extendedEitc,
+  massachusettsLowIncome,
+  newJerseyEitcBase,
+  roundedPercentOf,
+  statusSuffix,
+} from "./common.ts";
 import { fairnessIncome } from "./seniors.ts";
 
 /** State forms enter the shared percentage result in whole dollars; RI retains its existing cent precision. */
@@ -105,28 +112,7 @@ export const incomeCredits: CreditRegistry = {
     order: 10,
     scope: "state-unit",
     calculate: ({ input }, { params }) => {
-      if (input.base.filingStatus === "married-filing-separately") return { amount: 0 };
-      const suffix = statusSuffix(input);
-      const dependents = input.filingUnit.dependents.filter(claimed).length;
-      const extra = input.base.filingStatus === "single" ? 0 : dependents;
-      const nts =
-        number(params, `nts-${suffix}`, "USD/year") +
-        extra * number(params, "nts-per-dependent-head-joint", "USD/year");
-      const lic =
-        number(params, `lic-${suffix}`, "USD/year") +
-        extra * number(params, "lic-per-dependent-head-joint", "USD/year");
-      // NTS AGI precedes the FICA, rent and charitable deductions, as does P6a's adjustedGrossIncome.
-      const income = Math.round(input.base.adjustedGrossIncome);
-      const liability = regularLiability(input);
-      return {
-        amount:
-          income <= nts
-            ? liability
-            : income <= lic
-              ? Math.max(0, liability - roundedPercentOf(income - nts, number(params, "lic-tax-on-excess", "percent")))
-              : 0,
-        liabilityLimit: liability,
-      };
+      return massachusettsLowIncome(input, params);
     },
   },
   "ma-earned-income": wholeDollarFederalEitc,

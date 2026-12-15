@@ -1,9 +1,10 @@
 import { covered, type Fields, program as federalProgram } from "../../../../federal/parameters.ts";
 import { calculateFederalPayroll } from "../../../../federal/payroll.ts";
-import { benefitStatements, taxableBenefitTotal } from "../../../../federal/seniors.ts";
+import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { netBenefits } from "../../../base/regions/ne/retirement.ts";
 import { cashGiftDeduction } from "../../../base/regions/w/common.ts";
+import { vermontVeterans } from "../../../northeast.ts";
 import { round } from "../../../schedules/parameters.ts";
 import {
   amount,
@@ -40,9 +41,12 @@ function qualifyingChild(
   );
 }
 
-function ownerHouseholdIncome({ input, federalData }: CreditEnvironment): number {
+function ownerHouseholdIncome({ input, federalData }: CreditEnvironment, benefits: number): number {
   // HI-144 line d uses Box 1 for each worker. Line p deducts employee FICA only on wages included on d.
   const wages = earnedIncome(input);
+  const pensions = input.filingUnit.adults.reduce((n, a) => n + (a.annualQualifyingPension ?? 0), 0);
+  const total = Math.round(wages) + Math.round(pensions) + Math.round(benefits);
+  if (!wages) return Math.max(0, total);
   if (!federalData) throw new CoverageError("federalData", "HI-144 requires employee payroll parameters");
   const workers = input.workers.map(w => ({
     ...w,
@@ -56,10 +60,7 @@ function ownerHouseholdIncome({ input, federalData }: CreditEnvironment): number
       throw new CoverageError(line.id, "HI-144 requires employee FICA on reported wages");
     withheld += line.amount;
   }
-  const u = input.filingUnit;
-  const pensions = u.adults.reduce((n, a) => n + (a.annualQualifyingPension ?? 0), 0);
-  const benefits = benefitStatements(u).reduce((n, b) => n + b.taxable + (b.nontaxable ?? 0), 0);
-  return Math.max(0, Math.round(wages) + Math.round(pensions) + Math.round(benefits) - round(withheld));
+  return Math.max(0, total - round(withheld));
 }
 
 function incomeShare(params: Fields, key: string, income: number) {
@@ -77,17 +78,18 @@ function homesteadCredit(environment: CreditEnvironment, params: Fields): number
   if (!parcel && !jurisdictionInputs.propertyReliefAlreadyIncluded && bill.status === "available" && bill.value === 0)
     return 0;
   const limit = number(params, "income-limit", "USD/year");
-  // Without a parcel, wages below the limit establish the town-facts gap even without federal payroll data.
-  const wages = Math.round(earnedIncome(environment.input));
+  const wages = earnedIncome(environment.input);
+  const benefits = netBenefits(environment.input, environment.federalData);
+  // A zero-wage return needs no payroll table. For an unbound wage return without town facts,
+  // preserve the parcel request if wages alone are below the limit.
   const income =
     parcel?.householdIncomeLineZ ??
-    (!environment.federalData && !parcel && wages <= limit ? wages : ownerHouseholdIncome(environment));
+    (!environment.federalData && !parcel && wages > 0 && Math.round(wages) <= limit
+      ? Math.round(wages)
+      : ownerHouseholdIncome(environment, benefits.minimum));
   if (income > limit) return 0;
   if (!parcel && bill.status !== "available") throw new CoverageError("jurisdictionInputs.annualOwnerTax", bill.reason);
-  if (
-    parcel?.householdIncomeLineZ === undefined &&
-    benefitStatements(filingUnit).some(b => b.nontaxable === undefined && b.gross > b.taxable)
-  )
+  if (parcel?.householdIncomeLineZ === undefined && Math.round(benefits.minimum) !== Math.round(benefits.maximum))
     throw new CoverageError("vtHomestead.householdIncomeLineZ", "Confirm HI-144 income including net benefits (#794)");
   if (parcel?.householdIncomeLineZ === undefined && filingUnit.dependents.some(member => member.monthsInHome > 0))
     throw new CoverageError(
@@ -152,26 +154,26 @@ function familyColumn(row: Fields, key: string, family: number, unit: "USD/month
 }
 
 export const vermontCredits: CreditRegistry = {
-  "vt-veteran-v1": {
+  "vt-veteran-v2": {
     order: 120,
     scope: "filing-unit",
     calculate: ({ input }, { params }) => {
       const { filingUnit: u, jurisdictionInputs: j } = input;
-      const possible = u.adults.some(
-        a =>
-          a.vtPension === "military" ||
-          (!a.vtPension && a.annualQualifyingPension && j.northeastPensionBound === "exempt"),
-      );
-      if (!(u.vtVeteran ?? (possible && j.northeastClaimBound === "maximum"))) return { amount: 0 };
+      const veterans = vermontVeterans(u);
+      const count =
+        !j.northeastLaunchClaims && j.northeastClaimBound === "maximum" ? veterans.maximum : veterans.minimum;
+      if (!count) return { amount: 0 };
       const agi = Math.round(federalLines(input).adjustedGrossIncome);
       if (agi >= number(params, "zero-at-agi", "USD/year")) return { amount: 0 };
       const excess = Math.max(0, agi - number(params, "full-through-agi", "USD/year"));
       const steps = Math.floor(excess / positive(params, "phaseout-step", "USD/year"));
       return {
-        amount: Math.max(
-          0,
-          number(params, "full-credit", "USD/year") - steps * number(params, "reduction-per-step", "USD/year"),
-        ),
+        amount:
+          count *
+          Math.max(
+            0,
+            number(params, "full-credit", "USD/year") - steps * number(params, "reduction-per-step", "USD/year"),
+          ),
       };
     },
   },
@@ -276,7 +278,7 @@ export const vermontCredits: CreditRegistry = {
       if (input.quantities.tenure !== "renter") return { amount: 0 };
       const months = amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths");
       if (months < number(params, "minimum-rental-months", "months")) return { amount: 0 };
-      const benefits = netBenefits(input.filingUnit, federalData);
+      const benefits = netBenefits(input, federalData);
       const agi = Math.round(federalLines(input).adjustedGrossIncome);
       const shareRate = program === "vt-renter-credit-v2" ? number(params, "nontaxable-benefit-share", "percent") : 0;
       const j = input.jurisdictionInputs;

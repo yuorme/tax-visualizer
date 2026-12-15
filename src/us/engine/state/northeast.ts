@@ -4,6 +4,14 @@ import type { JurisdictionInputs } from "../../contracts/stages.ts";
 import type { Covered, Jurisdiction } from "../../contracts/values.ts";
 import { benefitStatements } from "../federal/seniors.ts";
 
+// A joint "yes" from an older save establishes one eligible person, without identifying which spouse.
+export function vermontVeterans(u: FilingUnit) {
+  const confirmed = u.adults.filter(a => a.vtVeteran === true).length;
+  const unanswered = u.adults.filter(a => a.vtVeteran === undefined).length;
+  const minimum = confirmed || Number(!!u.vtVeteran && unanswered > 0);
+  return { minimum, maximum: u.vtVeteran === false ? confirmed : confirmed + unanswered };
+}
+
 // Higher net benefits reduce all three refundable claims and Maine's pension deduction.
 // Reprice the complete election at both ends, including the cash property bill outside its score.
 // A filed credit calculation holds its supplied AGI, schedule and bill fixed.
@@ -31,13 +39,13 @@ export function priceNortheast<T>(
     bill.value > 0;
   const claims: string[] = [];
   const personal = !inputs.northeastLaunchClaims;
-  if (benefitStatements(u).some(b => b.nontaxable === undefined && b.gross > b.taxable)) claims.push("nontaxable");
+  if (benefitStatements(u).some(b => b.nontaxable === undefined)) claims.push("nontaxable");
   if (code === "US-ME" && personal && u.meDisabledVeteran === undefined) claims.push("meDisabledVeteran");
   if (code === "US-VT") {
     if (tenure === "renter" && personal && subsidy !== "subsidized" && subsidy !== "unsubsidized")
       claims.push("housingSubsidyStatus");
-    if (u.vtVeteran === undefined && (pension || u.adults.some(a => a.vtPension === "military")))
-      claims.push("vtVeteran");
+    const veterans = vermontVeterans(u);
+    if (personal && veterans.minimum !== veterans.maximum) claims.push("vtVeteran");
   }
   if (code === "US-MA") {
     if (tenure === "owner" && !inputs.seniorLaunchParcel) {

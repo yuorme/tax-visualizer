@@ -364,7 +364,7 @@ test("Vermont has ten registered credit programs and a separate 2026 fixture", (
       "vt-owner-property-credit-v2",
       "vt-renter-credit",
       "vt-renter-credit-v2",
-      "vt-veteran-v1",
+      "vt-veteran-v2",
     ],
   );
   assert.equal(

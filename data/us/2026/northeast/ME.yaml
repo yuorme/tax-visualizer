@@ -21,6 +21,12 @@ incomeTax:
         filingStatuses:
           - single
         params:
+          # Form 1040 line 6b still bounds Box 5 on a standalone state return without a federal worksheet.
+          federal-benefit-upper-rate: &federalBenefitUpperRate
+            status: available
+            value: 0.85
+            unit: fraction
+            evidence: {sources: [p4-fed-irs-p505-worksheets], vintage: "2026", basis: published, estimated: false}
           box-age:
             status: available
             value: 65
@@ -178,6 +184,7 @@ incomeTax:
         filingStatuses:
           - head-of-household
         params:
+          federal-benefit-upper-rate: *federalBenefitUpperRate
           box-age:
             status: available
             value: 65
@@ -335,6 +342,7 @@ incomeTax:
         filingStatuses:
           - married-filing-jointly
         params:
+          federal-benefit-upper-rate: *federalBenefitUpperRate
           box-age:
             status: available
             value: 65
@@ -492,6 +500,7 @@ incomeTax:
         filingStatuses:
           - married-filing-separately
         params:
+          federal-benefit-upper-rate: *federalBenefitUpperRate
           box-age:
             status: available
             value: 65

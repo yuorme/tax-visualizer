@@ -78,6 +78,11 @@ function minimumNetBenefits(
   return Math.min(maximum, (cents + Number(taxableAt(cents / 100) < target)) / 100);
 }
 
+/** Standalone state returns can invert the statutory cap without a federal income worksheet. */
+export function minimumBox5AtRate(taxable: number, maximum: number, rate: number) {
+  return taxable > 0 ? minimumNetBenefits(undefined, taxable, maximum, undefined, rate, true) : 0;
+}
+
 /** Least combined Box 5 in filed cents, including railroad equivalents and any known repayments. */
 export function minCombinedBox5(unit: FilingUnit, data?: FederalData, agi?: number) {
   const taxable = taxableBenefitTotal(unit);

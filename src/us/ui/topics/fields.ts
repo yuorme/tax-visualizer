@@ -848,15 +848,22 @@ export function fieldsFor(
       ["false", "No"],
     ];
     if (includes("US-VT")) {
-      choice(
-        "vtVeteran",
-        "Vermont veteran with proof of service",
-        unit.vtVeteran?.toString(),
-        adults.some(a => a.vtPension === "military") ? "Unknown" : "No",
-        yesNo,
-        v => setOptional(unit, "vtVeteran", v === "" ? undefined : v === "true"),
-        "Confirm qualifying uniformed service with a discharge or separation record. A survivor pension alone does not qualify.",
-      );
+      adults.forEach((adult, i) => {
+        const previous = unit.vtVeteran === false || adults.length === 1 ? unit.vtVeteran : undefined;
+        choice(
+          `vtVeteran-${i + 1}`,
+          `Earner ${i + 1} Vermont veteran with proof of service`,
+          (adult.vtVeteran ?? previous)?.toString(),
+          s.seniorResidence ? "No" : "Unknown",
+          yesNo,
+          v => {
+            if (unit.vtVeteran === false) for (const a of adults) a.vtVeteran ??= false;
+            delete unit.vtVeteran;
+            setOptional(adult, "vtVeteran", v === "" ? undefined : v === "true");
+          },
+          "Confirm this earner’s qualifying uniformed service with a discharge or separation record. Each spouse can qualify independently, with or without a pension. A survivor pension alone does not qualify.",
+        );
+      });
     }
     if (includes("US-ME")) {
       if (s.tenure === "owner")
@@ -901,12 +908,12 @@ export function fieldsFor(
         );
         numeric(
           "maAssessedValue",
-          "Massachusetts assessed value (USD)",
+          "Massachusetts qualifying assessed value (USD)",
           "money",
           unit.maAssessedValue,
           undefined,
           v => setOptional(unit, "maAssessedValue", v),
-          "January 1 value before residential exemptions and after abatements. Enter the actual annual tax after all local relief.",
+          "Enter the January 1 assessed value of the qualifying principal residence share after abatements and before residential exemptions. Use the Schedule CB worksheet to exclude excess acreage and nonresidential or rented portions. Enter the full annual bill separately.",
         );
         numeric(
           "maWaterSewer",

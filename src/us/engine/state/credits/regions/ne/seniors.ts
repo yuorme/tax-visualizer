@@ -9,7 +9,7 @@ import { claimed, roundedPercentOf, statusSuffix } from "./common.ts";
 
 // PTFC/STFC lines 2a–3 restore the benefits excluded from federal total income.
 export function fairnessIncome({ input, federalData }: CreditEnvironment) {
-  const bounds = netBenefits(input.filingUnit, federalData);
+  const bounds = netBenefits(input, federalData);
   const benefits = input.jurisdictionInputs.northeastClaimBound === "maximum" ? bounds.minimum : bounds.maximum;
   return Math.round(
     decimalSum(federalLines(input).adjustedGrossIncome, benefits, -taxableBenefitTotal(input.filingUnit)),
@@ -40,7 +40,7 @@ export const circuitBreaker: CreditComponentDefinition = {
     if (!rule) throw new CoverageError("incomeTax.base", "Schedule CB requires Form 1 exemption parameters");
     const { ageBlind, exemptPension } = massachusettsAdjustments(u, j, rule.params);
     const dependent = u.dependents.filter(claimed).length * number(rule.params, "dependent-exemption", "USD/year");
-    const bounds = netBenefits(u, federalData);
+    const bounds = netBenefits(input, federalData);
     const benefits = j.northeastClaimBound === "maximum" ? bounds.minimum : bounds.maximum;
     const income = Math.max(
       0,

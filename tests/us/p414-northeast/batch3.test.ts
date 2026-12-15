@@ -24,14 +24,21 @@ import {
   child,
   column,
   forState,
-  household,
   incomplete,
+  household as makeHousehold,
   near,
   schedule,
   stateResult,
   verifyHousehold,
   year,
 } from "./production.ts";
+
+// These isolated nonmilitary fixtures claim no veteran credit.
+function household(...args: Parameters<typeof makeHousehold>) {
+  const s = makeHousehold(...args);
+  for (const adult of s.filingUnit.adults) adult.vtVeteran = false;
+  return s;
+}
 
 const home = "US-VT";
 const vt = references.VT;
@@ -567,6 +574,7 @@ type CreditOptions = Partial<CreditFixture> & Pick<CreditFixture, "income">;
 
 function creditResult(id: string, options: CreditOptions, fixture = data, gifts = 0) {
   const input = creditInput({ id, jurisdiction: home, tax: 2000, expected: {}, net: 0, ...options }, fixture);
+  for (const adult of input.filingUnit.adults) adult.vtVeteran = false;
   input.quantities.annualCharitableGifts = entry(gifts, "USD/year");
   input.quantities.housingSubsidyStatus = options.subsidy ?? "unsubsidized";
   input.quantities.rentBasis = options.rentBasis ?? "actual-qualifying-rent";

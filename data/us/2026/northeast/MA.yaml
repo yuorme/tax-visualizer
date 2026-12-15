@@ -32,6 +32,12 @@ incomeTax:
           - married-filing-jointly
           - married-filing-separately
         params:
+          # Form 1040 line 6b still bounds Box 5 on a standalone state return without a federal worksheet.
+          federal-benefit-upper-rate:
+            status: available
+            value: 0.85
+            unit: fraction
+            evidence: {sources: [p4-fed-irs-p505-worksheets], vintage: "2026", basis: published, estimated: false}
           exemption-age:
             status: available
             value: 65

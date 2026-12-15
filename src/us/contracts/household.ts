@@ -39,6 +39,7 @@ const workerSchema = z.strictObject({
   // Each choice classifies the recipient's entire taxable pension for that particular return.
   mePension: z.enum(["ordinary", "ineligible", "military", "railroad"]).optional(),
   maPension: z.enum(["ordinary", "exempt", "reciprocal", "military", "railroad"]).optional(),
+  vtVeteran: z.boolean().optional(),
   vtPension: z.enum(["ordinary", "csrs", "other", "military", "railroad"]).optional(),
   azPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
   idFoodMonths: nonnegativeSchema.int().max(12).optional(),
@@ -281,6 +282,7 @@ export const filingUnitSchema = z
     // Maine pays deferred tax to the municipality. It is absent from the owner's cash bill.
     meDeferredTax: nonnegativeSchema.optional(),
     maEligiblePropertyTax: nonnegativeSchema.optional(),
+    // Older saves recorded one service answer for the entire return.
     vtVeteran: z.boolean().optional(),
     meDisabledVeteran: z.boolean().optional(),
     maTaxableRental: z.boolean().optional(),

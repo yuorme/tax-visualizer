@@ -38,6 +38,10 @@ try {
             ],
           },
         };
+        if (home === "US-VT") {
+          scenario.filingUnit.filingStatus = "married-filing-jointly";
+          scenario.filingUnit.adults.push({ ...scenario.filingUnit.adults[0], id: "adult-2" });
+        }
         await page.goto("about:blank");
         await page.goto(
           `${file}#${new URLSearchParams({ s: "1", country: "US", year: "2026", draft: JSON.stringify(scenario) })}`,
@@ -76,9 +80,19 @@ try {
           assert.equal(draft().meDeferredTax, 3000);
         }
         if (home === "US-VT") {
-          await page.selectOption("#us-topic-vtVeteran", "true");
+          await page.selectOption("#us-topic-vtVeteran-1", "true");
           await page.waitForFunction(() => location.hash.includes("vtVeteran"));
-          assert.equal(draft().vtVeteran, true);
+          assert.equal(draft().adults[0].vtVeteran, true);
+          await page.selectOption("#us-topic-vtVeteran-2", "false");
+          await page.waitForFunction(
+            () =>
+              JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")).filingUnit.adults[1].vtVeteran ===
+              false,
+          );
+          assert.deepEqual(
+            draft().adults.map(a => a.vtVeteran),
+            [true, false],
+          );
         }
         if (home === "US-MA") {
           await page.selectOption("#us-topic-maTaxableRental", "true");
@@ -86,6 +100,7 @@ try {
           assert.equal(draft().maTaxableRental, true);
           assert.equal(draft().maAdditionalIncome, 50);
           await page.selectOption("#us-topic-tenure", "owner");
+          assert.equal(await page.getByLabel(/Massachusetts qualifying assessed value/).count(), 1);
           await enter("maAssessedValue", 400000);
           await enter("maWaterSewer", 550);
           await enter("maEligiblePropertyTax", 3850);

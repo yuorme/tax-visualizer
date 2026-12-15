@@ -147,8 +147,6 @@ export const massachusettsCareBase: StateBaseFormula = context => {
 export function massachusetts(context: BaseRuleContext, careAddback = 0) {
   const { input, program, options } = context;
   requireElection(input.elections.state, ["no-deduction"]);
-  if (!options.federalData)
-    throw new CoverageError("federalData", "Federal payroll data required for own FICA payments");
   const federalData = options.federalData;
   const p = program.params;
   const income = conformWages(input, conforming, "gross-wages");
@@ -162,6 +160,8 @@ export function massachusetts(context: BaseRuleContext, careAddback = 0) {
   const fica = input.filingUnit.adults.map(adult => {
     const worker = input.workers.find(w => w.workerId === adult.id);
     if (!worker) throw new CoverageError("workers", "Missing adult wage base");
+    if (!worker.socialSecurityWages && !worker.medicareWages) return 0;
+    if (!federalData) throw new CoverageError("federalData", "Federal payroll data required for own FICA payments");
     const payments = calculateFederalPayroll({
       filingUnit: { ...input.filingUnit, adults: [adult] },
       workers: [worker],
