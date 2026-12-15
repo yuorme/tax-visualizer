@@ -1,6 +1,6 @@
 import { type SpawnSyncReturns, spawnSync } from "node:child_process";
-import { globSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { basename, dirname, join, resolve, sep } from "node:path";
+import { mkdtempSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { basename, dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // CI runs one job per name; .github/workflows/ci.yml and the `check` job's needs must list the same names.
@@ -14,6 +14,7 @@ export const countryLinkSpecs = [
   "tests/us/p9c/edit-topics.mjs",
   "tests/us/p9d/select-region.mjs",
   "tests/us/p826/editor.mjs",
+  "tests/us/p838/editor.mjs",
   "tests/e2e/us/730/retirement-care.mjs",
   "tests/e2e/us/p12/pair-view.mjs",
 ] as const;
@@ -40,12 +41,168 @@ function mean(values: readonly number[]) {
   return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : 1;
 }
 
-// Keep imported helpers in tests/e2e/helpers so every discovered module must run.
-export function discoverCountryLinkFiles(cwd = process.cwd()): string[] {
-  const files = globSync(["tests/us/**/*.mjs", "tests/e2e/us/**/*.mjs"], { cwd, exclude: ["**/node_modules"] }).map(
-    file => file.split(sep).join("/"),
+// These tools launch a browser for a specific purpose outside the feature suite.
+// Require evidence of that purpose as well as the path: a replacement spec is not a tool.
+const browserTools = new Map([
+  ["scripts/make-flags.mjs", "assets/flags/source"],
+  ["scripts/preview.mjs", "headless: false"],
+  ["scripts/us/pilot/benchmark.mjs", 'from "./parameters.ts"'],
+  ["tests/e2e/compare.mjs", 'from "./compare-steps.mjs"'],
+  ["tests/e2e/results-benchmark.mjs", 'from "./results-profiles.mjs"'],
+  ["tests/e2e/smoke.mjs", "inventoryOnly ? null : await chromium"],
+  ["tests/e2e/worker-pool.mjs", "newBrowserCDPSession()"],
+]);
+
+// Imported helpers and non-browser tools must not start their own Playwright sessions.
+const supportModules = new Set([
+  "tests/alberta-child-benefit-reference.ts",
+  "tests/claimants-forms.ts",
+  "tests/e2e/after-tax.mjs",
+  "tests/e2e/calculation-pending.mjs",
+  "tests/e2e/carbon.mjs",
+  "tests/e2e/chart-labels.mjs",
+  "tests/e2e/check-inventory.mjs",
+  "tests/e2e/childcare.mjs",
+  "tests/e2e/compare-steps.mjs",
+  "tests/e2e/deductions.mjs",
+  "tests/e2e/gis-allowance.mjs",
+  "tests/e2e/helpers/edit-dc-care.mjs",
+  "tests/e2e/history.mjs",
+  "tests/e2e/layout.mjs",
+  "tests/e2e/ledger-order.mjs",
+  "tests/e2e/mb-family-benefit.mjs",
+  "tests/e2e/page.mjs",
+  "tests/e2e/pension-calculation.mjs",
+  "tests/e2e/pension-splitting.mjs",
+  "tests/e2e/portfolio.mjs",
+  "tests/e2e/property-relief.mjs",
+  "tests/e2e/public-pensions.mjs",
+  "tests/e2e/qc-health-fund.mjs",
+  "tests/e2e/qc-line-431.mjs",
+  "tests/e2e/responsive.mjs",
+  "tests/e2e/results-profiles.mjs",
+  "tests/e2e/retirement.mjs",
+  "tests/e2e/rules.mjs",
+  "tests/e2e/self-employment.mjs",
+  "tests/e2e/senior-income.mjs",
+  "tests/e2e/senior-supplements.mjs",
+  "tests/e2e/tooltip-touch.mjs",
+  "tests/e2e/topics.mjs",
+  "tests/gis-reference.ts",
+  "tests/golden/adapter.ts",
+  "tests/golden/capture-legacy.mjs",
+  "tests/golden/capture.ts",
+  "tests/golden/generate-quebec-line-431.mjs",
+  "tests/golden/scenarios.d.mts",
+  "tests/golden/scenarios.mjs",
+  "tests/golden/snapshot.d.mts",
+  "tests/golden/snapshot.mjs",
+  "tests/mb-family-forms.ts",
+  "tests/nwt-child-benefit-form.ts",
+  "tests/oas-reference.ts",
+  "tests/qc-health-fund-form.ts",
+  "tests/retirement-payroll-forms.ts",
+  "tests/retirement-payroll-history-forms.ts",
+  "tests/senior-credit-reference.ts",
+  "tests/us-source-capture-guard.ts",
+  "tests/us/filed-senior-state.ts",
+  "tests/us/p4-fed/parameters.ts",
+  "tests/us/p4-fed/pilot-parameters.ts",
+  "tests/us/p414-midwest/production.ts",
+  "tests/us/p414-northeast/production.ts",
+  "tests/us/p414-south-central/production.ts",
+  "tests/us/p414-west/production.ts",
+  "tests/us/p5/helpers.ts",
+  "tests/us/p6a-mw/helpers.ts",
+  "tests/us/p6a-ne/helpers.ts",
+  "tests/us/p6a-sa/helpers.ts",
+  "tests/us/p6a-sc/collector-alabama.ts",
+  "tests/us/p6a-sc/helpers.ts",
+  "tests/us/p6a-w/helpers.ts",
+  "tests/us/p6a/examples/ar-agi-prorated.ts",
+  "tests/us/p6a/examples/ky-fixed-standard.ts",
+  "tests/us/p6a/examples/spouses.ts",
+  "tests/us/p6a/helpers.ts",
+  "tests/us/p6b/helpers.ts",
+  "tests/us/p6c-mw/helpers.ts",
+  "tests/us/p6c-ne/helpers.ts",
+  "tests/us/p6c-sa/helpers.ts",
+  "tests/us/p6c-sc/helpers.ts",
+  "tests/us/p6c-w/helpers.ts",
+  "tests/us/p6c/examples/midwest.ts",
+  "tests/us/p6c/examples/south-atlantic.ts",
+  "tests/us/p6c/helpers.ts",
+  "tests/us/p734/digest.ts",
+  "tests/us/p734/profiles.ts",
+  "tests/us/p734/timing.ts",
+  "tests/us/p8b/production.ts",
+  "tests/us/p841/support.ts",
+  "tests/us/salt-local-payment.ts",
+  "tests/us/salt-return-credits.ts",
+  "tests/us/salt-return-method.ts",
+]);
+
+// These are dependencies, generated output or separate checkouts, never source files.
+const ignoredDirectories = new Set([
+  ".git",
+  ".claude/worktrees",
+  "dist",
+  ".preview",
+  "coverage",
+  "playwright-report",
+  "test-results",
+]);
+
+function loadsBrowser(source: string) {
+  // Some helpers document Playwright types and examples in comments.
+  const code = source.replace(/^\s*(?:\/\/|\*).*$/gm, "");
+  return /(?:from\s*|import\s*(?:\(\s*)?|require\(\s*)["'](?:@playwright\/test|playwright(?:-core)?)(?:\/|["'])|\b\.launch(?:PersistentContext)?\s*\(/.test(
+    code,
   );
-  return files.toSorted();
+}
+
+export function discoverCountryLinkFiles(cwd = process.cwd()): string[] {
+  const files: string[] = [];
+  function visit(dir: string) {
+    for (const entry of readdirSync(join(cwd, dir), { withFileTypes: true })) {
+      const file = dir ? `${dir}/${entry.name}` : entry.name;
+      if (ignoredDirectories.has(file) || entry.name === "node_modules") continue;
+      if (entry.isDirectory()) {
+        visit(file);
+        continue;
+      }
+      // Node accepts extensionless entry points, including names like .review-spec.
+      const extension = extname(entry.name);
+      if (extension && !/^\.[cm]?[jt]sx?$/i.test(extension)) continue;
+      const tool = browserTools.get(file);
+      if (tool || supportModules.has(file)) {
+        const source = readFileSync(join(cwd, file), "utf8");
+        if (
+          !entry.isSymbolicLink() &&
+          (tool ? source.includes(tool) && source.match(/\.launch\s*\(/g)?.length === 1 : !loadsBrowser(source))
+        )
+          continue;
+        files.push(file);
+        continue;
+      }
+      // Node unit tests, application sources and tools have their own runners. Browser tests
+      // there still count if named as specs or if they load Playwright.
+      if (
+        (!extension && !file.startsWith("tests/")) ||
+        /^(src|scripts|docs)\//.test(file) ||
+        /^tests\/.*\.test\.ts$/.test(file)
+      ) {
+        if (
+          !/(^|\/)(browser|e2e|playwright)\/|\.spec\./i.test(file) &&
+          !loadsBrowser(readFileSync(join(cwd, file), "utf8"))
+        )
+          continue;
+      }
+      files.push(file);
+    }
+  }
+  visit("");
+  return files.sort();
 }
 
 export function assertCountryLinkInventory(cwd = process.cwd(), specs: readonly string[] = countryLinkSpecs) {
@@ -55,8 +212,13 @@ export function assertCountryLinkInventory(cwd = process.cwd(), specs: readonly 
     seen.add(spec);
   }
   const onDisk = new Set(discoverCountryLinkFiles(cwd));
+  const realFiles = new Map<string, string>();
   for (const spec of specs) {
     if (!onDisk.has(spec)) throw new Error(`Missing country-link spec on disk: ${spec}`);
+    const real = realpathSync(join(cwd, spec));
+    const previous = realFiles.get(real);
+    if (previous) throw new Error(`Country-link specs point to the same real file: ${previous} and ${spec}`);
+    realFiles.set(real, spec);
   }
   const unassigned = [...onDisk].filter(file => !seen.has(file)).sort();
   if (unassigned.length > 0) {

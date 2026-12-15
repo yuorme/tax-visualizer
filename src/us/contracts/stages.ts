@@ -102,6 +102,10 @@ export interface JurisdictionInputs {
   okLaunchClaims?: boolean;
   /** Include the upper 538-H bound when comparing unresolved deductions or payments. */
   okMaximumRefund?: boolean;
+  northeastLaunchClaims?: true;
+  /** Common facts or a fully repriced endpoint of the missing refundable claims. */
+  northeastClaimBound?: "common" | "minimum" | "maximum";
+  northeastPensionBound?: "taxable" | "exempt";
   wiRestrictedRetirement?: boolean;
   wiMaximumTransport?: boolean;
   wiSeparateHeat?: boolean;

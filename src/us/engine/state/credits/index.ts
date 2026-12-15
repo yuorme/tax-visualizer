@@ -11,6 +11,7 @@ import { covered, type Program, validateWorkerIds } from "../../federal/paramete
 import { hasBenefitStatements } from "../../federal/seniors.ts";
 import { decimalSum, totalIncomeWages } from "../../wage-arithmetic.ts";
 import { compareClaims, minnesotaClaims, wisconsinClaims } from "../midwest-claims.ts";
+import { priceNortheast } from "../northeast.ts";
 import { priceWestReturn } from "../west/bounds.ts";
 import { combineEvidence, trackCreditMap, trackEvidence } from "./evidence.ts";
 import { hasForm2441Lines } from "./form-2441-match.ts";
@@ -404,6 +405,16 @@ export function createStateCreditCalculator(
     });
   return input => {
     const { jurisdictionInputs: facts, filingUnit, data, quantities } = input;
+    if (["US-ME", "US-MA", "US-VT"].includes(data.jurisdiction))
+      return priceNortheast(
+        data.jurisdiction,
+        filingUnit,
+        quantities.tenure,
+        quantities.housingSubsidyStatus,
+        facts,
+        v => calculate({ ...input, jurisdictionInputs: v }),
+        r => r.netIncomeTax,
+      );
     if (data.jurisdiction === "US-CA" || data.jurisdiction === "US-OR") {
       if (facts.westPricing) return calculate(input);
       // A directly supplied base already fixes pension classification and property deductions.

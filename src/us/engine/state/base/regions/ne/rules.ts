@@ -23,6 +23,8 @@ import type {
   StateBaseRuleWithCandidates,
 } from "../../types.ts";
 
+import { additionalStandard, maineSubtraction, massachusettsAdjustments, vermontSubtraction } from "./retirement.ts";
+
 const conforming = { section125: true, traditional401k: true, roth401k: false };
 
 function statusSuffix(context: BaseRuleContext): string {
@@ -67,6 +69,9 @@ export const maine: StateBaseFormula = context => {
     throw new CoverageError("elections.state", "Maine itemization requires federal itemization (36 MRS 5125(1))");
   }
   const income = conformWages(input, conforming);
+  const retirement = maineSubtraction(context);
+  income.subtractions += retirement;
+  income.adjustedGrossIncome -= retirement;
   const agi = income.adjustedGrossIncome;
   const scale = 10 ** number(p, "phaseout-fraction-decimals", "count");
   const phaseout = (value: number, prefix: string) => {
@@ -81,7 +86,7 @@ export const maine: StateBaseFormula = context => {
     // Multiply the integer ratio first so a binary approximation cannot lower a half-dollar tie.
     return { remaining: value - Math.round((value * scaledRatio) / scale), ratio: scaledRatio / scale };
   };
-  const standard = number(p, "standard-deduction", "USD/year");
+  const standard = number(p, "standard-deduction", "USD/year") + additionalStandard(context);
   let before = standard;
   let medical = 0;
   if (input.elections.state === "itemized") {
@@ -142,16 +147,21 @@ export const massachusettsCareBase: StateBaseFormula = context => {
 export function massachusetts(context: BaseRuleContext, careAddback = 0) {
   const { input, program, options } = context;
   requireElection(input.elections.state, ["no-deduction"]);
-  if (!options.federalData)
-    throw new CoverageError("federalData", "Federal payroll data required for own FICA payments");
   const federalData = options.federalData;
   const p = program.params;
   const income = conformWages(input, conforming, "gross-wages");
-  income.additions += careAddback;
-  income.adjustedGrossIncome += careAddback;
+  const { pension, exemptPension, ageBlind, reciprocal } = massachusettsAdjustments(
+    input.filingUnit,
+    input.jurisdictionInputs,
+    program.program === "ma-resident-base-v2" ? p : undefined,
+  );
+  income.additions += careAddback + pension;
+  income.adjustedGrossIncome += careAddback + pension;
   const fica = input.filingUnit.adults.map(adult => {
     const worker = input.workers.find(w => w.workerId === adult.id);
     if (!worker) throw new CoverageError("workers", "Missing adult wage base");
+    if (!worker.socialSecurityWages && !worker.medicareWages) return 0;
+    if (!federalData) throw new CoverageError("federalData", "Federal payroll data required for own FICA payments");
     const payments = calculateFederalPayroll({
       filingUnit: { ...input.filingUnit, adults: [adult] },
       workers: [worker],
@@ -186,17 +196,27 @@ export function massachusetts(context: BaseRuleContext, careAddback = 0) {
   const exemptions =
     number(p, `personal-${statusSuffix(context)}`, "USD/year") +
     dependentExemptions(input, number(p, "dependent-exemption", "USD/year")) +
-    medical;
+    medical +
+    ageBlind;
   return [
     makeBase(
       input,
       {
         ...income,
         deduction:
-          fica.reduce((sum, own) => sum + own, 0) + rent + charity + number(p, "standard-deduction", "USD/year"),
+          reciprocal +
+          fica.reduce((sum, own) => sum + own, 0) +
+          rent +
+          charity +
+          number(p, "standard-deduction", "USD/year"),
         exemptions,
       },
       {
+        ...(program.program === "ma-resident-base-v2" && {
+          exemptPension,
+          ageBlind,
+          dependentExemption: dependentExemptions(input, number(p, "dependent-exemption", "USD/year")),
+        }),
         ...(careAddback > 0 && { dependentCareWageAddback: careAddback }),
         ficaDeduction: fica.reduce((sum, own) => sum + own, 0),
         rentDeduction: rent,
@@ -243,7 +263,10 @@ export const vermont: StateBaseFormula = context => {
   const q = component.params;
   const p = program.params;
   const income = conformWages(input, conforming);
-  const standard = number(p, `standard-${statusSuffix(context)}`, "USD/year");
+  const retirement = vermontSubtraction(context);
+  income.subtractions += retirement;
+  income.adjustedGrossIncome -= retirement;
+  const standard = number(p, `standard-${statusSuffix(context)}`, "USD/year") + additionalStandard(context);
   const perPerson = number(p, "personal-dependent-exemption", "USD/year");
   const exemptions = dependentExemptions(input, perPerson, perPerson);
   const eligible = !flag(q, "requires-federal-itemization") || input.elections.federal !== "standard";

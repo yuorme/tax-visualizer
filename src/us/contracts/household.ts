@@ -44,6 +44,10 @@ const workerSchema = z.strictObject({
   okExemptPension: nonnegativeSchema.optional(),
   gaRetirementDisability: z.boolean().optional(),
   // Each choice classifies the recipient's entire taxable pension for that particular return.
+  mePension: z.enum(["ordinary", "ineligible", "military", "railroad"]).optional(),
+  maPension: z.enum(["ordinary", "exempt", "reciprocal", "military", "railroad"]).optional(),
+  vtVeteran: z.boolean().optional(),
+  vtPension: z.enum(["ordinary", "csrs", "other", "military", "railroad"]).optional(),
   gaPension: z.enum(["unclassified", "ordinary", "military", "railroad", "veteran-survivor"]).optional(),
   ncPension: z.enum(["unclassified", "ordinary", "military", "railroad", "bailey"]).optional(),
   // SC Schedule ADJ line g for a combined ordinary and military pension.
@@ -328,6 +332,16 @@ export const filingUnitSchema = z
     caRenterEligible: z.union([z.boolean(), z.literal("one-spouse")]).optional(),
     orRetirementHouseholdIncome: z.number().optional(),
     azSharedHome: z.boolean().optional(),
+    // Maine pays deferred tax to the municipality. It is absent from the owner's cash bill.
+    meDeferredTax: nonnegativeSchema.optional(),
+    maEligiblePropertyTax: nonnegativeSchema.optional(),
+    // Older saves recorded one service answer for the entire return.
+    vtVeteran: z.boolean().optional(),
+    meDisabledVeteran: z.boolean().optional(),
+    maTaxableRental: z.boolean().optional(),
+    maAssessedValue: nonnegativeSchema.optional(),
+    maWaterSewer: nonnegativeSchema.optional(),
+    maAdditionalIncome: nonnegativeSchema.optional(),
     azTitleXvi: z.boolean().optional(),
     azPtcHouseholdIncome: nonnegativeSchema.int().optional(),
     azForm201: nonnegativeSchema.optional(),

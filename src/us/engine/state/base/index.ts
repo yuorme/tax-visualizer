@@ -57,6 +57,9 @@ const verifiedBenefitBases = new Set([
   "wi-resident-income-v3",
   ...southCentralRetirement,
   ...westRetirementBases,
+  "me-resident-base-v2",
+  "ma-resident-base-v2",
+  "vt-resident-base-v2",
   ...retirementBases,
   "dc-resident-base-2026-v3",
   "il-resident-income-v2",
@@ -159,6 +162,9 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
         set.status === "available" &&
         set.programs.some(p =>
           [
+            "me-resident-base-v2",
+            "ma-resident-base-v2",
+            "vt-resident-base-v2",
             ...southCentralRetirement,
             ...retirementBases,
             "dc-resident-base-2026-v3",
