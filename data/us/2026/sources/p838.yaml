@@ -1,0 +1,70 @@
+p838-ma-cb:
+  label: Schedule CB lines and worksheets
+  publisher: Massachusetts Department of Revenue
+  url: https://www.mass.gov/doc/draft-2026-schedule-cb-circuit-breaker-credit/download
+  vintage: "2026"
+  retrievedOn: "2026-12-14"
+  publicationStatus: draft
+p838-ma-form:
+  label: Form 1 pension exclusions and Schedule CB instructions
+  publisher: Massachusetts Department of Revenue
+  url: https://www.mass.gov/doc/draft-2026-form-1-instructions/download
+  vintage: "2026"
+  retrievedOn: "2026-12-14"
+  publicationStatus: draft
+p838-ma-local:
+  label: Local senior exemptions and options
+  publisher: Massachusetts Division of Local Services
+  url: https://www.mass.gov/info-details/ask-dls-senior-exemption-clause-41d
+  vintage: "2026"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p838-me-mod:
+  label: 36 MRS 5122 benefit and pension modifications
+  publisher: Maine Legislature
+  url: https://www.legislature.maine.gov/statutes/36/title36sec5122.html
+  vintage: "2026"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p838-me-pension:
+  label: Form 1040ME Schedule 1S and pension deduction worksheet
+  publisher: Maine Revenue Services
+  url: https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_1040me_sch_1s_fillable.pdf
+  vintage: "2025"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p838-me-home:
+  label: 36 MRS 683 homestead
+  publisher: Maine Legislature
+  url: https://www.legislature.maine.gov/statutes/36/title36sec683.html
+  vintage: "2026"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p838-me-stabilization:
+  label: 36 MRS 6281 stabilization sunset
+  publisher: Maine Legislature
+  url: https://www.legislature.maine.gov/statutes/36/title36sec6281.html
+  vintage: "2026"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p838-me-deferral:
+  label: State property tax deferral
+  publisher: Maine Legislature
+  url: https://www.legislature.maine.gov/statutes/36/title36sec6251.html
+  vintage: "2026"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p838-vt-retirement:
+  label: IN-112 retirement worksheets
+  publisher: Vermont Department of Taxes
+  url: https://tax.vermont.gov/sites/tax/files/documents/IN-112-Instr-2025.pdf
+  vintage: "2025"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p4-ne-me-estimated-2026:
+  label: 2026 estimated tax and maximum pension deduction
+  publisher: Maine Revenue Services
+  url: https://www1.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/26_1040es_fillable.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-02"
+  publicationStatus: final
