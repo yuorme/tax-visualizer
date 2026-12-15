@@ -216,6 +216,8 @@ test("OR identifies medical overlap, unresolved relatives, and reimbursements wi
   const care = s.filingUnit.dependentCare;
   assert.ok(care);
   s.household.annualUnreimbursedMedical = 19000;
+  assert.equal(result(s).credit(ids.OR), 730); // Ordinary child care is not medical care.
+  care.persons[0].incapableOfSelfCare = true;
   gap(s); // Itemized with medical expenses, overlap unknown.
   care.orCareAlsoClaimedAsMedical = true;
   gap(s);

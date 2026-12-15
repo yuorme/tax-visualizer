@@ -4,7 +4,7 @@ import { z } from "zod";
 import workingAgeCoverage from "../../../../data/us/working-age-coverage.json" with { type: "json" };
 import type { YearData } from "../../../data/schema.ts";
 import { blank, compute, type Household, type Result } from "../../../engine/index.ts";
-import type { UsScenario } from "../../contracts/household.ts";
+import { filingUnitSchema, householdEntriesSchema, type UsScenario } from "../../contracts/household.ts";
 import type { HealthCost, TaxLineIdentity } from "../../contracts/stages.ts";
 import {
   type CoverageGap,
@@ -37,6 +37,14 @@ export const pairScenarioSchema = z
     // Explicit and attested: a Canadian marital or common-law status never selects a US filing status.
     usFilingStatus: filingStatusSchema,
     eligibleForUsFilingStatus: z.literal(true),
+    caRenterEligible: filingUnitSchema.shape.caRenterEligible,
+    // California can credit rented land under an owned home. Canada still uses the owner profile.
+    caPadRent: z
+      .strictObject({
+        monthly: nonnegativeSchema,
+        months: householdEntriesSchema.shape.qualifyingRentMonths,
+      })
+      .optional(),
     adults: z
       .array(
         z.strictObject({
@@ -83,6 +91,8 @@ export const pairScenarioSchema = z
     if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", message: "person IDs must be unique" });
     if (s.tenure === "owner" && s.household.monthlyRent !== undefined)
       ctx.addIssue({ code: "custom", path: ["household", "monthlyRent"], message: "rent requires renter tenure" });
+    if (s.tenure === "renter" && s.caPadRent)
+      ctx.addIssue({ code: "custom", path: ["caPadRent"], message: "pad rent requires an owned home" });
     if (s.tenure === "renter" && s.household.homeValue !== undefined)
       ctx.addIssue({ code: "custom", path: ["household", "homeValue"], message: "home value requires owner tenure" });
     if (s.tenure === "renter" && s.actualPropertyBill)
@@ -224,6 +234,7 @@ function usScenarioOf(s: PairScenario, fx: Fx, kmPerMile: number, childAgeLimit:
     filingUnit: {
       filingStatus: s.usFilingStatus,
       eligibleForFilingStatus: s.eligibleForUsFilingStatus,
+      ...(s.caRenterEligible !== undefined && { caRenterEligible: s.caRenterEligible }),
       adults: s.adults.map(a => ({
         id: a.id,
         age: a.age,
@@ -251,6 +262,7 @@ function usScenarioOf(s: PairScenario, fx: Fx, kmPerMile: number, childAgeLimit:
       ...(h.annualTaxableSpending !== undefined && { annualTaxableSpending: usd(h.annualTaxableSpending) }),
       ...(h.homeValue !== undefined && { homeValue: usd(h.homeValue) }),
       ...(h.monthlyRent !== undefined && { monthlyQualifyingRent: usd(h.monthlyRent) }),
+      ...(s.caPadRent && { monthlyQualifyingRent: usd(s.caPadRent.monthly), qualifyingRentMonths: s.caPadRent.months }),
       ...(miles !== undefined && { annualMiles: miles }),
       ...(h.litresPer100Km !== undefined && { litresPer100Km: h.litresPer100Km }),
     },

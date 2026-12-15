@@ -488,7 +488,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
         wiLaunchClaims: true as const,
       }),
     ...(scenario.seniorResidence &&
-      ["US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction) && { westLaunchClaims: true as const }),
+      ["US-AZ", "US-ID", "US-NM", "US-CA", "US-OR"].includes(data.jurisdiction) && { westLaunchClaims: true as const }),
     ...(data.jurisdiction === "US-IA" && {
       iaRentReceipts: overrides?.iaRentReceipts,
       iaPriorRentIncome: residence?.priorRefundIncome,

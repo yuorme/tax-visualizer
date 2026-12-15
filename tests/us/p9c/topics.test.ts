@@ -50,6 +50,7 @@ test("Texas owner: distinct sales, county, city and bill entries affect only the
 
 test("Texas renting family: spending changes both columns; the rate changes Texas alone", () => {
   const s = parseScenario(fixtures[1].scenario);
+  s.filingUnit.caRenterEligible = true;
   const request = { scenario: s, destination: "US-CA" as const };
   const baseline = topicEstimate(request, data);
   assert.equal(complete(baseline.home).netYearlyTax, 13477);

@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: or-resident-base
-        program: or-resident-base
+        program: or-resident-base-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -22,6 +22,7 @@ incomeTax:
             - p4-w-or-2026-legislation
             - p414-or-a
             - p414-or-code-363
+            - p841-or-17
           vintage: "2026"
           basis: derived
           estimated: true
@@ -29,7 +30,7 @@ incomeTax:
             resident form/tax table not located.
         params:
           starting-base: Federal AGI after125/traditional401(k) wage exclusions; independently choose state standard or
-            Oregon itemization. Ordinary wages, no nonwage adjustments.
+            Oregon itemization. Includes retirement and medical subtractions.
           standard-deduction:
             fields:
               single:
@@ -52,6 +53,33 @@ incomeTax:
                 value: 5820
                 unit: USD/year
                 evidence: *a1
+          additional-standard:
+            fields:
+              single: { status: available, value: 1200, unit: USD/year, evidence: *a1 }
+              head-of-household: { status: available, value: 1200, unit: USD/year, evidence: *a1 }
+              married-filing-jointly: { status: available, value: 1000, unit: USD/year, evidence: *a1 }
+          senior-age: { status: available, value: 65, unit: years, evidence: *a2 }
+          service-decimals: { status: available, value: 3, unit: count, evidence: *a2 }
+          medical-age: { status: available, value: 66, unit: years, evidence: *a2 }
+          medical-share-decimals: { status: available, value: 3, unit: count, evidence: *a2 }
+          medical-first-through:
+            fields:
+              single: { status: available, value: 24999, unit: USD/year, evidence: *a2 }
+              head-of-household: { status: available, value: 49999, unit: USD/year, evidence: *a2 }
+              married-filing-jointly: { status: available, value: 49999, unit: USD/year, evidence: *a2 }
+          medical-second-through:
+            fields:
+              single: { status: available, value: 49999, unit: USD/year, evidence: *a2 }
+              head-of-household: { status: available, value: 99999, unit: USD/year, evidence: *a2 }
+              married-filing-jointly: { status: available, value: 99999, unit: USD/year, evidence: *a2 }
+          medical-last-through:
+            fields:
+              single: { status: available, value: 100000, unit: USD/year, evidence: *a2 }
+              head-of-household: { status: available, value: 200000, unit: USD/year, evidence: *a2 }
+              married-filing-jointly: { status: available, value: 200000, unit: USD/year, evidence: *a2 }
+          medical-first-cap: { status: available, value: 1800, unit: USD/year, evidence: *a2 }
+          medical-second-cap: { status: available, value: 1400, unit: USD/year, evidence: *a2 }
+          medical-last-cap: { status: available, value: 1000, unit: USD/year, evidence: *a2 }
           state-local-income-tax-itemization: false
           medical-floor:
             status: available
@@ -1348,8 +1376,8 @@ incomeTax:
               evidence: *r9
           refundable: true
           rule: Full-year residents use Schedule OR-WFHDC lines 10 and 16–24 and the January 1 age column.
-      - id: or-severe-disability-credit-unmodelled
-        program: or-severe-disability-credit-unmodelled
+      - id: or-severe-disability-credit-v1
+        program: or-severe-disability-credit-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -1368,11 +1396,6 @@ incomeTax:
           derivation: Final2026exemptioncredit263fromBasicFacts;
             prior2025disabilityeligibility/100000AGIlimitscarriedestimatedpending2026OR17.
         params:
-          model-enabled: false
-          model-status: not-yet-modelled
-          inventory-category: narrow-population
-          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
-            #425; do not compute this entry."
           per-qualified-person:
             status: available
             value: 263
@@ -1663,8 +1686,8 @@ incomeTax:
           refundable: false
           rule: Volunteeremergencymedicalserviceproviderinqualifyingruralarea; OfficeofRuralHealthannualcertification.
             For tax years beginning2026 use lesserof1000orremainingliability,no carry; HB3380 extends sunset through2030.
-      - id: or-retirement-income-credit-unmodelled
-        program: or-retirement-income-credit-unmodelled
+      - id: or-retirement-income-credit-v1
+        program: or-retirement-income-credit-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -1676,15 +1699,13 @@ incomeTax:
         evidence: &r13
           sources:
             - p4-w-or-narrow-credits
+            - p841-or-316-157
           vintage: "2025"
           basis: derived
           estimated: true
           derivation: "Carry final2025 OR17 nonindexed retirement-credit parameters to2026 pending final2026
-            instructions. Retirement income is not entered at launch; retain parameters disabled under #425."
+            instructions."
         params:
-          model-enabled: false
-          model-status: not-yet-modelled
-          inventory-category: narrow-population
           minimum-age:
             status: available
             value: 62
@@ -1769,7 +1790,6 @@ incomeTax:
             value: 0
             unit: years
             evidence: *r13
-          launch-assumption: Retirement, Social Security and other household benefit amounts are not entered. Inventory only.
           rule: Eligible pension recipient must be62 or older at year end. Credit=9%×min(eligible Oregon-taxable pension
             net of federal-pension subtraction, max(0,pension cap−both spouses Social Security/Tier1
             RRB−max(0,household income−reduction base))). Apply filing-status caps and exclusive ceilings.
@@ -2027,6 +2047,7 @@ housingCredits:
       evidence: &a11
         sources:
           - p4-w-or-2025
+          - p841-or-deferral
         vintage: "2026"
         basis: derived
         estimated: true
@@ -2034,6 +2055,8 @@ housingCredits:
           propertydeferral is a repayableloan, not reduction in lifetime tax, so no currenttaxcredit;
           ACSownerproxy retains assessmentlimits.
       params:
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Oregon assessment limits and any assessor exemptions
         amount:
           status: available
           value: 0

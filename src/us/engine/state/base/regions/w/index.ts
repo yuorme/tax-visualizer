@@ -19,6 +19,8 @@ export const rules: StateBaseRegistry = {
   "az-resident-base": ordinary(arizona),
   "az-resident-base-v2": ordinary(arizona),
   "ca-resident-base-v2": california,
+  "ca-resident-base-v3": california,
+  "or-resident-base-v2": ordinary(oregon),
   "co-federal-taxable-base": ordinary(colorado),
   "co-federal-taxable-base-v2": ordinary(colorado),
   "hi-resident-base": ordinary(hawaii),

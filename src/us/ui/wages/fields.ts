@@ -178,6 +178,7 @@ export function readFilingUnit(base: FilingUnit): FilingUnit {
     };
   });
   const unit = { ...base, filingStatus, adults, dependents };
+  if (filingStatus !== base.filingStatus) delete unit.caRenterEligible;
   if (!adults.some(a => a.id === unit.defaultPremiumPayerId)) delete unit.defaultPremiumPayerId;
   syncDependentCareWithFilingUnit(base, unit);
   return unit;
