@@ -48,6 +48,14 @@ function specialMedical({ input, program }: BaseRuleContext, medical: number, fl
       "orMedical",
       "Allocate OR-ASC 351 medical expenses including after-tax premiums between household members (#794)",
     );
+  const fraction = input.jurisdictionInputs.orMedicalFraction;
+  if (fraction !== undefined) {
+    // Allocate actual expenses before rounding the shares, never interpolate the tax.
+    if (unknown === 1) return known + share(Math.round(remaining * fraction));
+    const allocated = allEligible ? remaining : Math.round(remaining * fraction);
+    const first = Math.floor((allEligible ? remaining * fraction : allocated) / 2);
+    return known + share(first) + share(allocated - first);
+  }
   return known + (bound === "minimum" ? low : high);
 }
 
@@ -65,7 +73,18 @@ export function oregonRetirement(context: BaseRuleContext) {
     const pension = Math.round(a.annualQualifyingPension ?? 0);
     const type = a.orPension ?? (input.jurisdictionInputs.pensionFullyExempt ? "railroad" : "ordinary");
     if (!a.orPension && !input.jurisdictionInputs.westLaunchClaims) uncertain.add(i);
-    if (!pension || type === "railroad") return 0;
+    if (!pension) return 0;
+    const fraction = input.jurisdictionInputs.orServiceFraction;
+    const partial = (share: number) => {
+      const months = a.orTotalService;
+      const ratio =
+        months && a.orPriorService === undefined
+          ? roundedRatio(Math.round(months * share), months, scale)
+          : Math.round(share * scale);
+      return pension - roundedRatio(pension, scale, ratio);
+    };
+    if (fraction !== undefined && uncertain.has(i)) return partial(fraction);
+    if (type === "railroad") return 0;
     if (type !== "federal") return pension;
     const { orPriorService: prior, orTotalService: total } = a;
     if (prior === 0) return pension;
@@ -77,6 +96,7 @@ export function oregonRetirement(context: BaseRuleContext) {
           "orPriorService",
           "OR-ASC 307 needs pre-October 1991 and total service months or points (#696)",
         );
+      if (fraction !== undefined) return partial(fraction);
       return bound === "minimum" ? pension : 0;
     }
     if (prior > total) throw new CoverageError("orPriorService", "Pre-October 1991 service exceeds total service");
@@ -90,7 +110,7 @@ export function oregonRetirement(context: BaseRuleContext) {
     const credit = itemizationCredit(input.data.incomeTax.credits, "or-retirement-income-credit-v1", filingStatus);
     if (credit) {
       const age = number(credit.params, "minimum-age", "years");
-      let remaining = oregonPensionLimit(input, credit.params, false);
+      let remaining = oregonPensionLimit(input, credit.params, false, context.options.federalData);
       for (const [i, a] of adults.entries())
         if (!uncertain.has(i) && a.age >= age) remaining = Math.max(0, remaining - net[i]);
       for (const i of uncertain) {

@@ -109,6 +109,9 @@ export interface JurisdictionInputs {
   westRetirementBound?: "minimum" | "maximum";
   /** Price partial service where OR-ASC 811 stops growing, or just the younger spouse's taxable pension. */
   orPensionCase?: "credit-limit" | "younger-only";
+  /** Interior probes of missing Oregon expenses and pre-1991 service, between the two filed endpoints. */
+  orMedicalFraction?: number;
+  orServiceFraction?: number;
   mtMaximum2ec?: number;
   utRenterClaim?: { priorIncome: number; priorQualifyingRent: number; survivingSpouse?: boolean };
   annualQualifyingRent: ResolvedInput<"USD/year">;

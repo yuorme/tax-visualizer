@@ -127,6 +127,8 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
   const unassigned = other + premiums - unit.adults.reduce((sum, a) => sum + (a.orMedical ?? 0), 0);
   const itemized = input.elections.state === "itemized" && input.base.returnLines.orMedicalDeduction > 0;
   const overlap = persons.some(p => {
+    // Pub. 502 excludes ordinary child care, even if the child has separate medical bills.
+    if (!p.incapableOfSelfCare || (!p.netExpenses && !excluded)) return false;
     const adult = unit.adults.find(a => a.id === p.personId);
     if (!adult) return itemized && unassigned > 0;
     const special = input.base.returnLines.specialMedical > 0 && adult.age >= input.base.returnLines.medicalMinimumAge;

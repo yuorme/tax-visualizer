@@ -217,8 +217,22 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       input.filingUnit,
       input.jurisdictionInputs,
       jurisdictionInputs => {
-        const variant = { ...input, jurisdictionInputs };
-        const bases = rawBase(variant, options);
+        let variant = { ...input, jurisdictionInputs };
+        let bases = rawBase(variant, options);
+        // A smaller hypothetical bill can switch OR-40 line 18 back to standard.
+        // Keep the filed federal lines and reject an illegal original election as usual.
+        if (
+          gross &&
+          input.data.jurisdiction === "US-OR" &&
+          jurisdictionInputs.annualOwnerTax.status === "available" &&
+          jurisdictionInputs.annualOwnerTax.value < gross.value &&
+          input.elections.state === "itemized" &&
+          bases.status === "incomplete" &&
+          bases.gaps.some(g => g.path === "elections.state")
+        ) {
+          variant = { ...variant, elections: { ...input.elections, state: "standard" } };
+          bases = rawBase(variant, options);
+        }
         if (bases.status === "incomplete") return bases;
         const base = bases.value[0];
         const schedule = calculateStateSchedule({ ...variant, base });

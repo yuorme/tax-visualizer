@@ -1,19 +1,27 @@
+import type { FederalData } from "../../../../../data/schema.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
-import { benefitStatements, taxableBenefitTotal } from "../../../../federal/seniors.ts";
+import { benefitStatements, minCombinedBox5, taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import { byStatus, federalLines, number } from "../../shared.ts";
 import type { CreditInput, CreditRegistry } from "../../types.ts";
 
-export function oregonPensionLimit(input: Pick<CreditInput, "filingUnit" | "federal">, params: Fields, upper: boolean) {
+export function oregonPensionLimit(
+  input: Pick<CreditInput, "filingUnit" | "federal">,
+  params: Fields,
+  upper: boolean,
+  federalData?: FederalData,
+) {
   // OR-17 code 811 separates line 5 benefits from line 7 household receipts.
   // ORS 316.157 adopts section 86. Include repayments in the net benefit and
-  // retain the range from taxable to gross when an older statement lacks Box 5.
+  // bound missing Box 5 across both spouses using the filed federal worksheet.
   const { filingUnit: unit } = input;
   const { filingStatus } = unit;
   const statements = benefitStatements(unit);
   const benefits = Math.max(
-    0,
+    !upper && statements.some(b => b.nontaxable === undefined)
+      ? Math.round(minCombinedBox5(unit, federalData, federalLines(input).adjustedGrossIncome))
+      : 0,
     Math.round(
       decimalSum(
         ...statements.map(b =>
@@ -60,7 +68,7 @@ export const oregonCredits: CreditRegistry = {
   "or-retirement-income-credit-v1": {
     order: 12,
     scope: "filing-unit",
-    calculate: ({ input }, { params }) => {
+    calculate: ({ input, federalData }, { params }) => {
       const unit = input.filingUnit;
       const { adults } = unit;
       const { westLaunchClaims, westRetirementBound: bound } = input.jurisdictionInputs;
@@ -73,7 +81,7 @@ export const oregonCredits: CreditRegistry = {
         0,
       );
       if (!eligible) return { amount: 0 };
-      const limit = (upper: boolean) => oregonPensionLimit(input, params, upper);
+      const limit = (upper: boolean) => oregonPensionLimit(input, params, upper, federalData);
       const award = (upper: boolean) =>
         roundProduct(Math.min(eligible, limit(upper)), number(params, "credit-rate", "fraction"));
       const credit = award(bound === "minimum");

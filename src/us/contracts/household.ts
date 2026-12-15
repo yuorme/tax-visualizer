@@ -934,6 +934,11 @@ export function pruneDcDisabilityClaimants(s: UsScenario) {
 /** Parsing saved links uses exactly the same validation as edits. No coercion of blanks, null, or strings. */
 export function parseScenario(raw: unknown): UsScenario {
   const scenario = scenarioSchema.parse(raw);
+  if (
+    scenario.filingUnit.caRenterEligible === "one-spouse" &&
+    scenario.filingUnit.filingStatus !== "married-filing-jointly"
+  )
+    delete scenario.filingUnit.caRenterEligible;
   pruneDcDisabilityClaimants(scenario);
   return scenario;
 }

@@ -205,7 +205,17 @@ export function priceSeniorElection(
     return common;
   }
   if (data.jurisdiction === "US-CA" || data.jurisdiction === "US-OR")
-    return priceWestReturn(data, scenario.filingUnit, inputs, price, e => e.score);
+    return priceWestReturn(
+      data,
+      scenario.filingUnit,
+      inputs,
+      price,
+      e => e.score,
+      e => ({
+        federalTax: e.federal.netIncomeTax,
+        subtractions: e.stateReturn.bases[0].subtractions,
+      }),
+    );
   if (data.jurisdiction === "US-MO") return priceMissouriElection(scenario, inputs, price);
   if (!["US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction)) return price(inputs);
   const { adults, filingStatus } = scenario.filingUnit;

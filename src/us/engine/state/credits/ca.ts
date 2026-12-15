@@ -85,7 +85,7 @@ export const californiaCredits: CreditRegistry = {
     scope: "state-unit",
     calculate: ({ input }, { params }) => {
       const qualifies =
-        input.quantities.tenure === "renter" &&
+        (input.quantities.tenure === "renter" || input.quantities.rentBasis === "actual-qualifying-rent") &&
         Math.round(input.base.adjustedGrossIncome) <= byStatus(params, "maximum-agi", input.base.filingStatus) &&
         amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths") >=
           number(params, "minimum-rental-months", "months") &&
@@ -93,12 +93,14 @@ export const californiaCredits: CreditRegistry = {
       if (!qualifies) return { amount: 0 };
       const { westLaunchClaims, westRetirementBound: bound } = input.jurisdictionInputs;
       // Earlier credit-only collections predate the personal housing question.
+      const answer = input.filingUnit.caRenterEligible;
+      const assumed =
+        input.quantities.tenure === "renter" && (params["senior-household-program"] ? westLaunchClaims : true);
       const eligible =
-        input.filingUnit.caRenterEligible ?? (params["senior-household-program"] ? westLaunchClaims : true);
-      const status =
-        eligible === "one-spouse" && input.base.filingStatus === "married-filing-jointly"
-          ? "single"
-          : input.base.filingStatus;
+        answer === "one-spouse" && input.base.filingStatus !== "married-filing-jointly"
+          ? undefined
+          : (answer ?? (assumed || undefined));
+      const status = eligible === "one-spouse" ? "single" : input.base.filingStatus;
       return {
         amount: (eligible ?? bound === "maximum") ? byStatus(params, "amount", status) : 0,
         liabilityLimit: regularLiability(input),
@@ -106,8 +108,7 @@ export const californiaCredits: CreditRegistry = {
           !bound && {
             unresolvedEntitlement: {
               path: "caRenterEligible",
-              reason:
-                "Confirm taxable rental or possessory-interest tax and no homeowners’ exemption during the year for Form 540 line 46 (#794)",
+              reason: "Confirm rental eligibility and homeowners’ exemptions for Form 540 line 46 (#794)",
             },
           }),
       };

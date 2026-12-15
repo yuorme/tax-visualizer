@@ -268,7 +268,31 @@ async function checkWestSeniorDrafts(page) {
     await page.locator("#us-region-plot .us-bar-code").first().waitFor();
     assert.deepEqual(await page.locator("#us-region-plot .us-bar-code").allTextContents(), groups.West.split(" "));
     assert.equal(draft().adults[0][claim], true);
-    if (home === "US-CA") assert.equal(draft().caRenterEligible, false);
+    if (home === "US-CA") {
+      assert.equal(draft().caRenterEligible, false);
+      await page.selectOption("#us-topic", "Household");
+      await page.selectOption("#us-filing", "married-filing-jointly");
+      await page.fill("#us-wages-2", "5000");
+      await page.fill("#us-age-2", "65");
+      await page.selectOption("#us-topic-caRenterEligible", "one-spouse");
+      assert.equal(draft().caRenterEligible, "one-spouse");
+      await page.selectOption("#us-filing", "single");
+      assert.equal(draft().caRenterEligible, undefined);
+      assert.equal(await page.inputValue("#us-topic-caRenterEligible"), "");
+      await page.selectOption("#us-topic", "Home");
+      await page.selectOption("#us-level", "Advanced");
+      await page.selectOption("#us-topic-tenure", "owner");
+      await enter("monthlyQualifyingRent", 1000, "monthlyQualifyingRent");
+      await page.selectOption("#us-topic", "Household");
+      await page.selectOption("#us-topic-caRenterEligible", "true");
+      await page.reload();
+      await page.locator("#us-estimate .us-total").waitFor();
+      assert.equal(draft().caRenterEligible, true);
+      assert.equal(
+        JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft")).household.monthlyQualifyingRent,
+        1000,
+      );
+    }
     assert.equal(draft().adults[0][pension], type);
     await fits();
   }

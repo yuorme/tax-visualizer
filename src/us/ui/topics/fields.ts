@@ -478,12 +478,12 @@ export function fieldsFor(
     }
     shared("annualCharitableGifts", "Annual charitable gifts (USD)");
     shared("annualUnreimbursedMedical", "Annual unreimbursed medical expenses (USD)");
-    if (s.tenure === "renter" && (s.home === "US-CA" || view.destination === "US-CA"))
+    if (s.home === "US-CA" || view.destination === "US-CA")
       choice(
         "caRenterEligible",
         "California renter’s credit housing requirements met",
         s.filingUnit.caRenterEligible?.toString(),
-        s.seniorResidence ? "Yes" : "Unknown",
+        s.seniorResidence && s.tenure === "renter" ? "Yes" : "Unknown",
         [
           ["true", "Yes"],
           ["false", "No"],
@@ -493,7 +493,7 @@ export function fieldsFor(
         ],
         v =>
           setOptional(s.filingUnit, "caRenterEligible", v === "" ? undefined : v === "one-spouse" ? v : v === "true"),
-        "Answer Yes if neither filer claimed a homeowners’ exemption at any time and you did not rent tax-exempt housing for more than half the year, unless you or the landlord paid possessory-interest tax. If you lived apart all year and only one spouse claimed a homeowners’ exemption, select the one-spouse option for the qualifying renter. An immaterial unknown gets no credit.",
+        "Include rent for land under a mobile home you own. Answer Yes if neither filer claimed a homeowners’ exemption during the year and you occupied tax-exempt rental housing for at most half the year. For longer stays, you can still qualify if you or the landlord paid possessory-interest tax or the owner made payments in lieu substantially equivalent to property taxes on comparable homes. If you lived apart all year and only one spouse claimed a homeowners’ exemption, select the one-spouse option for the qualifying renter. An immaterial unknown gets no credit.",
         true,
       );
     for (const [i, adult] of adults.entries()) {
@@ -584,6 +584,8 @@ export function fieldsFor(
           delete s.homeOverrides?.annualPropertyBill;
           delete s.homeOverrides?.propertyReliefAlreadyIncluded;
         }
+        // Preserve the entered rent across tenure switches, but never reuse the other residence's attestation.
+        if (next !== s.tenure) delete s.filingUnit.caRenterEligible;
         s.tenure = next;
         if (s.tenure === "renter") {
           delete s.household.annualMortgageInterest;
@@ -790,6 +792,18 @@ export function fieldsFor(
     }
     if (s.tenure === "owner") {
       shared("homeValue", "Home value (USD)");
+      if (s.home === "US-CA" || view.destination === "US-CA") {
+        numeric(
+          "monthlyQualifyingRent",
+          "California mobile-home pad rent per month (USD)",
+          "money",
+          s.household.monthlyQualifyingRent,
+          undefined,
+          n => setOptional(s.household, "monthlyQualifyingRent", n),
+          "Enter rent for land under your principal residence. Leave blank for no pad rent. Confirm renter eligibility in Household.",
+        );
+        shared("qualifyingRentMonths", "Qualifying pad rental months", "months");
+      }
       shared("annualMortgageInterest", "Annual deductible mortgage interest (USD)");
       const parcel = s.filingUnit.adults.some(outsideWorkingAgeCoverage) && seniorResidenceExample(s.home);
       const bill = inputs?.annualOwnerTax;
