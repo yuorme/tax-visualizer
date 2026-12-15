@@ -1,0 +1,9 @@
+{
+  "tests/e2e/us/730/retirement-care.mjs": 109.9,
+  "tests/e2e/us/p12/pair-view.mjs": 73.6,
+  "tests/us/p2/legacy-link.mjs": 1.3,
+  "tests/us/p9a/switch-country.mjs": 29.7,
+  "tests/us/p9b/edit-household.mjs": 67.7,
+  "tests/us/p9c/edit-topics.mjs": 267.8,
+  "tests/us/p9d/select-region.mjs": 31.6
+}
