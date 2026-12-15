@@ -1,6 +1,6 @@
 import { type SpawnSyncReturns, spawnSync } from "node:child_process";
 import { mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { basename, dirname, join, relative, resolve, sep } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // CI runs one job per name; .github/workflows/ci.yml and the `check` job's needs must list the same names.
@@ -43,6 +43,11 @@ function mean(values: readonly number[]) {
 // Only these smoke, tooling and helper modules run outside the standalone feature shards.
 // Exempt individual files so moving a spec into a helper directory cannot hide it.
 const supportModules = new Set([
+  "scripts/make-flags.mjs",
+  "scripts/preview.mjs",
+  "scripts/us/pilot/benchmark.mjs",
+  "tests/alberta-child-benefit-reference.ts",
+  "tests/claimants-forms.ts",
   "tests/e2e/after-tax.mjs",
   "tests/e2e/calculation-pending.mjs",
   "tests/e2e/carbon.mjs",
@@ -78,18 +83,104 @@ const supportModules = new Set([
   "tests/e2e/tooltip-touch.mjs",
   "tests/e2e/topics.mjs",
   "tests/e2e/worker-pool.mjs",
+  "tests/gis-reference.ts",
+  "tests/golden/adapter.ts",
+  "tests/golden/capture-legacy.mjs",
+  "tests/golden/capture.ts",
+  "tests/golden/generate-quebec-line-431.mjs",
+  "tests/golden/scenarios.d.mts",
+  "tests/golden/scenarios.mjs",
+  "tests/golden/snapshot.d.mts",
+  "tests/golden/snapshot.mjs",
+  "tests/mb-family-forms.ts",
+  "tests/nwt-child-benefit-form.ts",
+  "tests/oas-reference.ts",
+  "tests/qc-health-fund-form.ts",
+  "tests/retirement-payroll-forms.ts",
+  "tests/retirement-payroll-history-forms.ts",
+  "tests/senior-credit-reference.ts",
+  "tests/us",
+  "tests/e2e",
+  "tests/us-source-capture-guard.ts",
+  "tests/us/filed-senior-state.ts",
+  "tests/us/p4-fed/parameters.ts",
+  "tests/us/p4-fed/pilot-parameters.ts",
+  "tests/us/p414-midwest/production.ts",
+  "tests/us/p414-northeast/production.ts",
+  "tests/us/p414-south-central/production.ts",
+  "tests/us/p414-west/production.ts",
+  "tests/us/p5/helpers.ts",
+  "tests/us/p6a-mw/helpers.ts",
+  "tests/us/p6a-ne/helpers.ts",
+  "tests/us/p6a-sa/helpers.ts",
+  "tests/us/p6a-sc/collector-alabama.ts",
+  "tests/us/p6a-sc/helpers.ts",
+  "tests/us/p6a-w/helpers.ts",
+  "tests/us/p6a/examples/ar-agi-prorated.ts",
+  "tests/us/p6a/examples/ky-fixed-standard.ts",
+  "tests/us/p6a/examples/spouses.ts",
+  "tests/us/p6a/helpers.ts",
+  "tests/us/p6b/helpers.ts",
+  "tests/us/p6c-mw/helpers.ts",
+  "tests/us/p6c-ne/helpers.ts",
+  "tests/us/p6c-sa/helpers.ts",
+  "tests/us/p6c-sc/helpers.ts",
+  "tests/us/p6c-w/helpers.ts",
+  "tests/us/p6c/examples/midwest.ts",
+  "tests/us/p6c/examples/south-atlantic.ts",
+  "tests/us/p6c/helpers.ts",
+  "tests/us/p734/digest.ts",
+  "tests/us/p734/profiles.ts",
+  "tests/us/p734/timing.ts",
+  "tests/us/p8b/production.ts",
+  "tests/us/salt-local-payment.ts",
+  "tests/us/salt-return-credits.ts",
+  "tests/us/salt-return-method.ts",
+]);
+
+// These are dependencies, generated output or separate checkouts, never source files.
+const ignoredDirectories = new Set([
+  ".git",
+  ".claude/worktrees",
+  "dist",
+  ".preview",
+  "coverage",
+  "playwright-report",
+  "test-results",
 ]);
 
 export function discoverCountryLinkFiles(cwd = process.cwd()): string[] {
-  // Directory traversal includes dotfiles and hidden directories, unlike the old glob.
-  return ["tests/us", "tests/e2e"]
-    .flatMap(root =>
-      readdirSync(join(cwd, root), { recursive: true, withFileTypes: true })
-        .filter(entry => entry.isFile() && entry.name.endsWith(".mjs"))
-        .map(entry => relative(cwd, join(entry.parentPath, entry.name)).split(sep).join("/")),
-    )
-    .filter(file => !supportModules.has(file))
-    .sort();
+  const files: string[] = [];
+  function visit(dir: string) {
+    for (const entry of readdirSync(join(cwd, dir), { withFileTypes: true })) {
+      const file = dir ? `${dir}/${entry.name}` : entry.name;
+      if (ignoredDirectories.has(file) || entry.name === "node_modules") continue;
+      if (entry.isDirectory()) {
+        visit(file);
+        continue;
+      }
+      if (supportModules.has(file)) continue;
+      if (!/\.[cm]?[jt]sx?$/i.test(file) && entry.name.includes(".")) continue;
+      // Node unit tests, application sources and tools have their own runners. Browser tests
+      // there still count if named as specs or if they load Playwright.
+      if (
+        (!entry.name.includes(".") && !file.startsWith("tests/")) ||
+        /^(src|scripts|docs)\//.test(file) ||
+        /^tests\/.*\.test\.ts$/.test(file)
+      ) {
+        if (
+          !/(^|\/)(browser|e2e|playwright)\/|\.spec\./i.test(file) &&
+          !/(?:from\s*|import\s*(?:\(\s*)?|require\(\s*)["'](?:@playwright\/test|playwright(?:-core)?)(?:\/|["'])/.test(
+            readFileSync(join(cwd, file), "utf8"),
+          )
+        )
+          continue;
+      }
+      files.push(file);
+    }
+  }
+  visit("");
+  return files.sort();
 }
 
 export function assertCountryLinkInventory(cwd = process.cwd(), specs: readonly string[] = countryLinkSpecs) {
