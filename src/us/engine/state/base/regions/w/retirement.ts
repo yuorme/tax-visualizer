@@ -19,6 +19,8 @@ import type { BaseRuleContext } from "../../types.ts";
 
 type Adult = FilingUnit["adults"][number];
 export function westPensionType(a: Adult, state: Jurisdiction) {
+  if (state === "US-CA") return a.caPension;
+  if (state === "US-OR") return a.orPension;
   if (state === "US-AZ") return a.azPension;
   if (state === "US-ID") return a.idPension;
   if (state === "US-NM") return a.nmPension;

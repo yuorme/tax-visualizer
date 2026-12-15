@@ -1,0 +1,90 @@
+import { attainedAge } from "../../../../../contracts/household.ts";
+import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
+import { byStatus, CoverageError, federalLines, number } from "../../shared.ts";
+import type { BaseRuleContext } from "../../types.ts";
+import { roundedRatio } from "./common.ts";
+
+/** OR-ASC 351. The part below the OR-A floor is allocated before applying individual caps. */
+function specialMedical({ input, program }: BaseRuleContext, medical: number, floor: number, standard: boolean) {
+  const { adults, dependents, filingStatus } = input.filingUnit;
+  const p = program.params;
+  const eligible = adults.filter(a => a.age >= number(p, "medical-age", "years"));
+  const agi = Math.round(federalLines(input).adjustedGrossIncome);
+  if (!medical || !eligible.length || agi > byStatus(p, "medical-last-through", filingStatus)) return 0;
+  const band =
+    agi <= byStatus(p, "medical-first-through", filingStatus)
+      ? "first"
+      : agi <= byStatus(p, "medical-second-through", filingStatus)
+        ? "second"
+        : "last";
+  const cap = number(p, `medical-${band}-cap`, "USD/year");
+  const scale = 10 ** number(p, "medical-share-decimals", "count");
+  const share = (expense: number) =>
+    Math.min(
+      cap,
+      standard ? expense : roundedRatio(Math.min(medical, floor), scale, roundedRatio(expense, medical, scale)),
+    );
+  const total = adults.reduce((sum, a) => sum + Math.round(a.orMedical ?? 0), 0);
+  if (total > medical)
+    throw new CoverageError(
+      "orMedical",
+      "Oregon medical shares exceed the household expenses including after-tax premiums",
+    );
+  const known = eligible.reduce((sum, a) => sum + share(Math.round(a.orMedical ?? 0)), 0);
+  const remaining = medical - total;
+  const unknown = eligible.filter(a => a.orMedical === undefined).length;
+  if (!remaining || !unknown) return known;
+  const allEligible = !dependents.length && adults.every(a => a.orMedical !== undefined || eligible.includes(a));
+  const low = allEligible ? share(remaining) : 0;
+  // With two undivided shares the rounded proportions can sum to one plus one unit.
+  const available = standard ? remaining : Math.ceil(Math.min(medical, floor) * (remaining / medical + 1 / scale)) + 1;
+  const high = unknown === 1 ? share(remaining) : Math.min(unknown * cap, available);
+  if (low === high) return known + low;
+  const bound = input.jurisdictionInputs.westRetirementBound;
+  if (!bound)
+    throw new CoverageError(
+      "orMedical",
+      "Allocate OR-ASC 351 medical expenses including after-tax premiums between household members (#794)",
+    );
+  return known + (bound === "minimum" ? low : high);
+}
+
+export function oregonRetirement(context: BaseRuleContext) {
+  const { input, program } = context;
+  const { adults, filingStatus } = input.filingUnit;
+  const p = program.params;
+  const boxes = adults.reduce(
+    (sum, a) => sum + Number(attainedAge(a) >= number(p, "senior-age", "years")) + Number(!!a.legallyBlind),
+    0,
+  );
+  const scale = 10 ** number(p, "service-decimals", "count");
+  const net = adults.map(a => {
+    const pension = Math.round(a.annualQualifyingPension ?? 0);
+    const type = a.orPension ?? (input.jurisdictionInputs.pensionFullyExempt ? "railroad" : "ordinary");
+    if (!pension || type === "railroad") return 0;
+    if (type !== "federal") return pension;
+    const { orPriorService: prior, orTotalService: total } = a;
+    if (prior === 0) return pension;
+    if (prior === undefined || !total) {
+      const bound = input.jurisdictionInputs.westRetirementBound;
+      if (!bound)
+        throw new CoverageError(
+          "orPriorService",
+          "OR-ASC 307 needs pre-October 1991 and total service months or points (#696)",
+        );
+      return bound === "minimum" ? pension : 0;
+    }
+    if (prior > total) throw new CoverageError("orPriorService", "Pre-October 1991 service exceeds total service");
+    return pension - roundedRatio(pension, scale, roundedRatio(prior, total, scale));
+  });
+  return {
+    additional: boxes * byStatus(p, "additional-standard", filingStatus),
+    lines: (medical: number, floor: number, standard: boolean) => ({
+      socialSecuritySubtraction: Math.round(taxableBenefitTotal(input.filingUnit)),
+      pensionSubtraction: adults.reduce((sum, a, i) => sum + Math.round(a.annualQualifyingPension ?? 0) - net[i], 0),
+      primaryTaxablePension: net[0],
+      spouseTaxablePension: net[1] ?? 0,
+      specialMedical: specialMedical(context, medical, floor, standard),
+    }),
+  };
+}

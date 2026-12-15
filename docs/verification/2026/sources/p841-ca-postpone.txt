@@ -1,0 +1,16 @@
+Title: California property tax postponement
+URL: https://www.boe.ca.gov/proptaxes/postponement.htm
+Fetched: 2026-12-14
+SHA-256 of the original: b65ad9e207dea0579e5fed3ff44f73984abe5839c880b2ed9616c52f1c7ed389
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Property Tax Postponement
+
+## Property Tax Postponement (PTP)
+
+On September 30, 2011, the Governor signed AB 1090 (Chapter 369, Statutes of 2011), which allows each county, if they wish, to implement a property tax postponement program for properties located in their county. The voluntary county-run property tax postponement program is effective January 1, 2012.
+
+On September 28, 2014, the Governor signed AB 2231 (Statutes of 2014, Chapter 703), which reinstates the State Controller's Property Tax Postponement Program. This program allows homeowners who are senior citizens, blind, or disabled to apply to defer payment of property taxes on their principal residence if they meet certain criteria. Under this bill, applications may be filed with the State Controller from October 1 to February 10 each year. Information will be posted to the State Controller's website as it becomes available.
+
+On September 28, 2018, the Governor signed SB 1130 (Statutes of 2019, Chapter 896), which expands the definition of a “residential dwelling” to include a manufactured home, thereby authorizing a claimant who is the owner of a manufactured home to postpone the payment of property taxes. The effective date of the bill is July 1, 2019 and on July 1 each year thereafter.

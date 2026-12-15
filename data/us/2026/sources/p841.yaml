@@ -1,0 +1,42 @@
+p841-or-17:
+  label: OR-17 federal pension, railroad and special medical subtractions
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/forms/FormsPubs/publication-or-17_101-431_2025.pdf
+  vintage: "2026 program or carried 2025 instructions as described in p841.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p841-ca-home:
+  label: California homeowners exemption
+  publisher: California State Board of Equalization
+  url: https://www.boe.ca.gov/proptaxes/homeowners_exemption.htm
+  vintage: "2026 program or carried 2025 instructions as described in p841.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p841-ca-transfer:
+  label: Proposition 19 base year transfers
+  publisher: California State Board of Equalization
+  url: https://boe.ca.gov/Prop19/
+  vintage: "2026 program or carried 2025 instructions as described in p841.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p841-or-deferral:
+  label: Oregon senior and disabled property tax deferral
+  publisher: Oregon Department of Revenue
+  url: https://www.oregon.gov/dor/programs/property/Pages/Senior-and-Disabled-Property-Tax-Deferral-Program.aspx
+  vintage: "2026 program or carried 2025 instructions as described in p841.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p841-ca-military:
+  label: Schedule CA military and railroad subtractions
+  publisher: California Franchise Tax Board
+  url: https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html
+  vintage: "2026 program or carried 2025 instructions as described in p841.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p841-ca-postpone:
+  label: California property tax postponement
+  publisher: California State Board of Equalization
+  url: https://www.boe.ca.gov/proptaxes/postponement.htm
+  vintage: "2026 program or carried 2025 instructions as described in p841.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final

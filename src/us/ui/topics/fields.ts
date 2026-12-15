@@ -464,6 +464,48 @@ export function fieldsFor(
     }
     shared("annualCharitableGifts", "Annual charitable gifts (USD)");
     shared("annualUnreimbursedMedical", "Annual unreimbursed medical expenses (USD)");
+    for (const [i, adult] of adults.entries()) {
+      const n = i + 1;
+      if ((s.home === "US-CA" || view.destination === "US-CA") && outsideWorkingAgeCoverage(adult))
+        choice(
+          `caSeniorHead-${n}`,
+          `Earner ${n} California senior head credit history`,
+          adult.caSeniorHead?.toString(),
+          s.seniorResidence ? "No" : "Unknown",
+          [
+            ["true", "Yes"],
+            ["false", "No"],
+          ],
+          v => setOptional(adult, "caSeniorHead", v === "" ? undefined : v === "true"),
+          "Did this earner qualify as head of household in either prior year for someone who died in either of those years? Current filing status can differ. An immaterial unknown uses no credit.",
+          true,
+        );
+      if (s.home === "US-OR" || view.destination === "US-OR") {
+        choice(
+          `orSevereDisability-${n}`,
+          `Earner ${n} Oregon severe disability`,
+          adult.orSevereDisability?.toString(),
+          adult.legallyBlind ? "Unknown" : "No",
+          [
+            ["true", "Yes"],
+            ["false", "No"],
+          ],
+          v => setOptional(adult, "orSevereDisability", v === "" ? undefined : v === "true"),
+          "Confirm permanent blindness or another severe disability with the required medical documentation. Temporary legal blindness qualifies only for the standard deduction box.",
+          true,
+        );
+        if (outsideWorkingAgeCoverage(adult))
+          numeric(
+            `orMedical-${n}`,
+            `Earner ${n} Oregon medical expenses (USD)`,
+            "money",
+            adult.orMedical,
+            undefined,
+            v => setOptional(adult, "orMedical", v),
+            "Enter this person's share of qualifying household expenses including after-tax premiums. Split shared premiums reasonably. Exclude dependent expenses. Enter zero for none.",
+          );
+      }
+    }
     if ((s.home === "US-NM" || view.destination === "US-NM") && adults.some(outsideWorkingAgeCoverage))
       numeric(
         "nmMedical",
@@ -722,6 +764,17 @@ export function fieldsFor(
         gallons?.status === "complete" ? round(gallons.value, 2) : (gallons?.gaps.map(g => g.reason).join(" ") ?? ""),
     });
   } else if (topic === "Retirement") {
+    if ((s.home === "US-OR" || view.destination === "US-OR") && adults.some(a => a.annualQualifyingPension))
+      numeric(
+        "orRetirementHouseholdIncome",
+        "Oregon retirement credit household income (USD)",
+        "money",
+        s.filingUnit.orRetirementHouseholdIncome,
+        undefined,
+        v => setOptional(s.filingUnit, "orRetirementHouseholdIncome", v),
+        "OR-17 code 811 line 7 for both spouses. Include taxable and nontaxable receipts under the household checklist, including Tier 2. Exclude Social Security, Tier 1, rollovers and returned contributions.",
+      );
+
     for (const [i, adult] of adults.entries()) {
       const n = i + 1;
       for (const key of ["traditional401kAnnual", "roth401kAnnual"] as const) {
@@ -761,6 +814,11 @@ export function fieldsFor(
             delete adult.miCityQualifiedPension;
             delete adult.ohRetirementIncome;
             delete adult.ndPensionExclusions;
+            delete adult.caPension;
+            delete adult.orPension;
+            delete adult.orPriorService;
+            delete adult.orTotalService;
+            delete s.filingUnit.orRetirementHouseholdIncome;
             delete adult.azPension;
             delete adult.idPension;
             delete adult.idRailroadNet;
@@ -819,6 +877,8 @@ export function fieldsFor(
         );
       if (pension) {
         for (const [state, key] of [
+          ["US-CA", "caPension"],
+          ["US-OR", "orPension"],
           ["US-AZ", "azPension"],
           ["US-ID", "idPension"],
           ["US-NM", "nmPension"],
@@ -827,8 +887,14 @@ export function fieldsFor(
           const options: [string, string][] = [
             ["ordinary", "Ordinary taxable pension"],
             ["railroad", "Railroad pension"],
-            ["military", state === "US-ID" ? "Military, ordinary age test" : "Eligible military retirement"],
           ];
+          if (state === "US-OR") options.push(["federal", "Eligible federal or military pension"]);
+          else
+            options.push([
+              "military",
+              state === "US-ID" ? "Military, ordinary age test" : "Eligible military retirement",
+            ]);
+          if (state === "US-CA") options.push(["survivor", "Defense Survivor Benefit Plan"]);
           if (state === "US-AZ") options.push(["public", "Eligible federal or Arizona public pension"]);
           if (state === "US-ID")
             options.push(
@@ -843,6 +909,10 @@ export function fieldsFor(
             s.seniorResidence ? "Ordinary taxable pension" : "Unclassified",
             options,
             v => {
+              if (key === "orPension" && v !== "federal") {
+                delete adult.orPriorService;
+                delete adult.orTotalService;
+              }
               if (key === "idPension" && v !== "railroad") {
                 delete adult.idRailroadNet;
                 delete adult.idRailroadDisabilityWages;
@@ -857,6 +927,22 @@ export function fieldsFor(
             true,
           );
         }
+      }
+      if (pension && adult.orPension === "federal" && (s.home === "US-OR" || view.destination === "US-OR")) {
+        for (const key of ["orPriorService", "orTotalService"] as const)
+          numeric(
+            `${key}-${n}`,
+            `Earner ${n} Oregon ${key === "orPriorService" ? "service before October 1991" : "total federal service"}`,
+            "money",
+            adult[key],
+            undefined,
+            v => {
+              if (key === "orTotalService" && v === 0)
+                throw new FieldError(`${key}-${n}`, "Total service must be positive.");
+              setOptional(adult, key, v);
+            },
+            "Use whole months or retirement points on both OR-17 lines. Include full months as counted on the federal pension worksheet. Enter zero for no prior service.",
+          );
       }
       if (michigan && pension) {
         choice(

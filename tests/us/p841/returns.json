@@ -1,0 +1,54 @@
+{
+  "US-CA": {
+    "launch": {
+      "single-senior-retired": {
+        "renter": [0, 1187.3],
+        "owner": [0, 3117.3]
+      },
+      "mfj-senior-retired": {
+        "renter": [0, 1846.36],
+        "owner": [0, 3776.36]
+      },
+      "single-senior-working-pension": {
+        "renter": [6613, 38662.5],
+        "owner": [6613, 40592.5]
+      },
+      "mfj-senior-working": {
+        "renter": [41, 11250.66],
+        "owner": [161, 13300.66]
+      }
+    },
+    "blind": 8807,
+    "itemized": [4391, 99, 14545],
+    "phaseout": [948, 912, 876, 0],
+    "prior": [881, 1922, 0],
+    "pension": [20000, 0, 40000],
+    "rent": [60, 120]
+  },
+  "US-OR": {
+    "launch": {
+      "single-senior-retired": {
+        "renter": [809, 1034.78],
+        "owner": [809, 2834.78]
+      },
+      "mfj-senior-retired": {
+        "renter": [789, 1240.55],
+        "owner": [789, 3040.55]
+      },
+      "single-senior-working-pension": {
+        "renter": [9669, 39731.55],
+        "owner": [9669, 41531.55]
+      },
+      "mfj-senior-working": {
+        "renter": [2668, 12131.34],
+        "owner": [2668, 13931.34]
+      }
+    },
+    "blind": 10628.72,
+    "itemized": [4133, 2411, 16077.72],
+    "service": [26585, 13650, 0, 65000],
+    "medical": [1800, 1400, 1000, 0],
+    "retirement": [675, 675, 5, 0],
+    "boxes": [2910, 4110, 5310, 9820]
+  }
+}

@@ -31,6 +31,7 @@ import {
   section68,
   standard,
 } from "./common.ts";
+import { oregonRetirement } from "./oregon.ts";
 import { retirement, retirementBase } from "./retirement.ts";
 
 export const arizona: StateBaseFormula = context => {
@@ -213,7 +214,9 @@ export const oregon: StateBaseFormula = context => {
   const p = program.params;
   requireElection(input.elections.state, ["standard", "itemized"]);
   const income = conformWages(input, conforming);
-  const standard = byStatus(p, "standard-deduction", input.filingUnit.filingStatus);
+  const updated = program.program === "or-resident-base-v2";
+  const retired = updated ? oregonRetirement(context) : undefined;
+  const standard = byStatus(p, "standard-deduction", input.filingUnit.filingStatus) + (retired?.additional ?? 0);
   const local = input.elections.federal === "itemized-sales-tax" ? 0 : localIncomeTax(context);
   // Local tax is already known when the preliminary pass has no combined payment yet.
   const federal = scheduleA(context, Math.max(electedTax(context), local));
@@ -246,14 +249,24 @@ export const oregon: StateBaseFormula = context => {
           ),
         )
       : 0;
+  const lines = retired?.lines(medical, medicalFloor, takingStandard);
+  const subtraction =
+    giftSubtraction +
+    (lines?.socialSecuritySubtraction ?? 0) +
+    (lines?.pensionSubtraction ?? 0) +
+    (lines?.specialMedical ?? 0);
   return [
-    makeBase(input, {
-      ...income,
-      adjustedGrossIncome: income.adjustedGrossIncome - giftSubtraction,
-      subtractions: income.subtractions + giftSubtraction,
-      deduction,
-      exemptions: 0,
-    }),
+    makeBase(
+      input,
+      {
+        ...income,
+        adjustedGrossIncome: income.adjustedGrossIncome - subtraction,
+        subtractions: income.subtractions + subtraction,
+        deduction,
+        exemptions: 0,
+      },
+      lines,
+    ),
   ];
 };
 

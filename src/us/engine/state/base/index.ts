@@ -34,6 +34,8 @@ export type {
 } from "./types.ts";
 
 const westRetirementBases = new Set([
+  "ca-resident-base-v3",
+  "or-resident-base-v2",
   "az-resident-base-v2",
   "id-resident-base-v2",
   "nm-resident-base-v2",

@@ -119,7 +119,7 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
   const basis = Math.min(expenseLimit, earnings);
   if (
     basis > 0 &&
-    input.elections.state === "itemized" &&
+    (input.elections.state === "itemized" || input.base.returnLines.specialMedical > 0) &&
     amount(input.quantities.annualUnreimbursedMedical, "annualUnreimbursedMedical") > 0 &&
     care.orCareAlsoClaimedAsMedical !== false
   )

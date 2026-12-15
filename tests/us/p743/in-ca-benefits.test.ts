@@ -636,7 +636,7 @@ test("California MFJ combines SSA and Tier 1 RRB across both spouses on Schedule
   assert.equal(credits.netIncomeTax, 2528);
 });
 
-test("California age-65+ standalone base/schedule exclude benefits while full household retains #696 (not #724)", () => {
+test("California age-65+ standalone base/schedule exclude benefits while missing credit history retains #696 (not #724)", () => {
   const scenario = makeScenario({
     home: "US-CA",
     filingStatus: "single",
@@ -649,6 +649,9 @@ test("California age-65+ standalone base/schedule exclude benefits while full ho
   assert.ok(hh.results[0].incomeTax.gaps.some(g => g.reason.includes("#696")));
   assert.ok(!hh.results[0].incomeTax.gaps.some(g => g.reason.includes("#724")));
 
+  assert.ok(hh.results[0].incomeTax.gaps.some(g => g.path === "caSeniorHead"));
+  scenario.filingUnit.adults[0].caSeniorHead = false;
+  assert.equal(calculateHousehold(scenario, singleState(caData)).results[0].tax.status, "complete");
   const workers = complete(hh.quantities.workers);
   const fed = complete(
     calculateFederal({

@@ -88,6 +88,20 @@
       "owner": "Jackson County primary home. Approved and renewed senior freeze, $2,000 base-year bill, no improvements or changes to exempted levies. The $50,000 assessed parcel in tax code 001 at 85.679 mills costs $4,283.95 before the $2,283.95 county credit. At gross receipts up to $14,300 an eligible senior’s state PTC offsets a bill up to $1,550. Full-year ownership and payment. Ordinary private pensions, no other PTC income or disability or survivor claim. An entered gross bill of $15 or less is used as paid.",
       "renter": "Full-year, unsubsidized, taxable private rental. All rent qualifies for MO-PTS. Ordinary private pensions, no extra household income or disability or survivor claim."
     },
+    "US-CA": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 193000, "mills": 10 }],
+      "sources": ["p841-ca-home", "p841-ca-transfer", "p841-ca-postpone"],
+      "owner": "Approved Proposition 19 transfer to an equal-value primary home. Factored base $200,000 less the $7,000 homeowners’ exemption at 10 mills gives $1,930. No add-ons or postponement. Ordinary private pensions and no qualifying prior head-of-household death.",
+      "renter": "Full-year private taxable rental, no homeowner or possessory interest claim. Ordinary private pensions and no qualifying prior head-of-household death."
+    },
+    "US-OR": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 150000, "mills": 12 }],
+      "sources": ["p841-or-deferral", "p841-or-17"],
+      "owner": "Assumed primary home assessed at $150,000 after limits. Net levy of 12 mills gives $1,800. No veteran exemption, special assessment or deferral loan. Ordinary private pensions and no extra receipts.",
+      "renter": "Full-year private rental. No direct property tax or deferral. Ordinary private pensions and no extra receipts."
+    },
     "US-AK": {
       "levies": [{ "taxableValue": 150000, "mills": 9.92 }],
       "sources": ["p771-ak-senior", "p771-ak-levy", "p771-ak-hardship"],

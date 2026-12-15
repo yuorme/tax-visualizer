@@ -1,3 +1,5 @@
+import { attainedAge } from "../../../contracts/household.ts";
+import { roundProduct } from "../federal-deduction/rounding.ts";
 import {
   amount,
   byStatus,
@@ -14,28 +16,67 @@ import {
   rows,
   truncate,
 } from "./shared.ts";
-import type { CreditRegistry } from "./types.ts";
+import type { CreditComponentDefinition, CreditRegistry } from "./types.ts";
 
-export const californiaCredits: CreditRegistry = {
-  "ca-exemption-credits": {
-    order: 10,
-    scope: "state-unit",
-    calculate: ({ input }, { params }) => {
-      const personal = byStatus(params, "personal", input.base.filingStatus);
-      const dependents = claimedDependents(input).length;
-      const reduction =
-        Math.ceil(
-          Math.max(
+const exemptions: CreditComponentDefinition = {
+  order: 10,
+  scope: "state-unit",
+  calculate: ({ input }, { params, program }) => {
+    const personal = byStatus(params, "personal", input.base.filingStatus);
+    const dependents = claimedDependents(input).length;
+    const reduction =
+      Math.ceil(
+        Math.max(
+          0,
+          Math.round(federalLines(input).adjustedGrossIncome) -
+            byStatus(params, "phaseout-start", input.base.filingStatus),
+        ) / positive(params, "phaseout-step", "USD/year"),
+      ) * number(params, "phaseout-reduction-per-exemption", "USD/year");
+    const boxes =
+      program === "ca-exemption-credits-v2"
+        ? input.filingUnit.adults.reduce(
+            (sum, a) =>
+              sum + Number(attainedAge(a) >= number(params, "senior-age", "years")) + Number(!!a.legallyBlind),
             0,
-            Math.round(federalLines(input).adjustedGrossIncome) -
-              byStatus(params, "phaseout-start", input.base.filingStatus),
-          ) / positive(params, "phaseout-step", "USD/year"),
-        ) * number(params, "phaseout-reduction-per-exemption", "USD/year");
+          )
+        : 0;
+    return {
+      amount:
+        (boxes ? boxes * Math.max(0, number(params, "extra-per-box", "USD/year") - reduction) : 0) +
+        Math.max(0, personal - reduction * input.base.adultIds.length) +
+        dependents * Math.max(0, number(params, "per-dependent", "USD/year") - reduction),
+      liabilityLimit: regularLiability(input),
+    };
+  },
+};
+export const californiaCredits: CreditRegistry = {
+  "ca-exemption-credits": exemptions,
+  "ca-exemption-credits-v2": exemptions,
+  "ca-senior-head-household-credit-v1": {
+    order: 17,
+    scope: "filing-unit",
+    calculate: ({ input }, { params }) => {
+      if (Math.round(input.base.adjustedGrossIncome) > number(params, "agi-maximum", "USD/year")) return { amount: 0 };
+      const seniors = input.filingUnit.adults.filter(a => attainedAge(a) >= number(params, "minimum-age", "years"));
+      const { westLaunchClaims, westRetirementBound } = input.jurisdictionInputs;
+      const eligible = seniors.some(a => a.caSeniorHead);
+      const missing = !eligible && !westLaunchClaims && seniors.some(a => a.caSeniorHead === undefined);
+      const credit = Math.min(
+        number(params, "maximum", "USD/year"),
+        roundProduct(input.base.taxableIncome, number(params, "taxable-income-rate", "fraction")),
+      );
       return {
-        amount:
-          Math.max(0, personal - reduction * input.base.adultIds.length) +
-          dependents * Math.max(0, number(params, "per-dependent", "USD/year") - reduction),
+        amount: eligible || (missing && westRetirementBound === "maximum") ? credit : 0,
         liabilityLimit: regularLiability(input),
+        ...(missing &&
+          credit &&
+          !westRetirementBound && {
+            unresolvedEntitlement: {
+              path: "caSeniorHead",
+              reason:
+                "Confirm prior California head-of-household qualification and qualifying person's death for code 163 (#696)",
+            },
+          }),
       };
     },
   },

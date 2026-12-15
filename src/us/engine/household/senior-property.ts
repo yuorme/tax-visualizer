@@ -135,7 +135,11 @@ export function resolveSeniorProperty(
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
     if (data.jurisdiction === "US-TX") return inputs;
-    if (["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction))
+    if (
+      ["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM", "US-CA", "US-OR"].includes(
+        data.jurisdiction,
+      )
+    )
       return { ...inputs, propertyReliefAlreadyIncluded: true };
   }
   return {
@@ -182,7 +186,8 @@ export function priceSeniorElection(
       };
     return ordinary;
   }
-  if (!["US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction)) return price(inputs);
+  if (!["US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM", "US-CA", "US-OR"].includes(data.jurisdiction))
+    return price(inputs);
   const { adults, filingStatus } = scenario.filingUnit;
   const program =
     data.housingCredits.status === "available" &&
@@ -214,10 +219,22 @@ export function priceSeniorElection(
   const retirementGap =
     baseline.status === "incomplete" &&
     baseline.gaps.find(g =>
-      ["idPension", "idRailroadNet", "idRailroadDisabilityWages", "nmCommunityIncome"].includes(g.path),
+      [
+        "caSeniorHead",
+        "orMedical",
+        "orSevereDisability",
+        "orPriorService",
+        "orNetBenefits",
+        "orRetirementHouseholdIncome",
+        "idPension",
+        "idRailroadNet",
+        "idRailroadDisabilityWages",
+        "nmCommunityIncome",
+      ].includes(g.path),
     );
+  const assumeNoClaim = data.jurisdiction === "US-CA" || data.jurisdiction === "US-OR";
   if (retirementGap) {
-    common.westRetirementBound = "maximum";
+    common.westRetirementBound = assumeNoClaim ? "minimum" : "maximum";
     baseline = price(common);
   }
   if (baseline.status === "incomplete" || (!retirementGap && !receipts && !pension && !gross)) return baseline;
@@ -255,7 +272,7 @@ export function priceSeniorElection(
   if (retirementGap) {
     const gap = compare(
       retirementGap,
-      variants.map(v => ({ ...v, westRetirementBound: "minimum" })),
+      variants.map(v => ({ ...v, westRetirementBound: assumeNoClaim ? "maximum" : "minimum" })),
     );
     if (gap) return gap;
   }
