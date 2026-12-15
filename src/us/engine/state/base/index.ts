@@ -14,7 +14,7 @@ import { retirementBases } from "./regions/sa/retirement.ts";
 import { rules as southCentral } from "./regions/sc/index.ts";
 import { rules as west } from "./regions/w/index.ts";
 import { westPensionType } from "./regions/w/retirement.ts";
-import { CoverageError, covered, makeBase, requireElection } from "./shared.ts";
+import { CoverageError, covered, federalLines, makeBase, requireElection } from "./shared.ts";
 import type {
   BaseRuleContext,
   StateBaseCandidate,
@@ -90,7 +90,14 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     const set = input.data.incomeTax.base;
     if (set.status === "missing") throw new CoverageError("incomeTax.base", set.reason);
     const ohio = set.status === "available" && set.programs.some(p => p.program === "oh-resident-income-v2");
-    if (input.filingUnit.adults.some(federallyClaimable) && !ohio)
+    // These three AGI bases have no positive additions on a zero-income senior return without care benefits.
+    const zeroReturn =
+      set.status === "available" &&
+      set.programs.some(p => retirementBases.has(p.program)) &&
+      federalLines(input).adjustedGrossIncome === 0 &&
+      !input.filingUnit.dependentCare &&
+      !federalLines(input).earnedIncomeCredit;
+    if (input.filingUnit.adults.some(federallyClaimable) && !ohio && !zeroReturn)
       throw new CoverageError(
         "claimableAsDependent",
         "Resident dependent-filer treatment is verified only for Ohio (#664)",

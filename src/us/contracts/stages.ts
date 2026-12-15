@@ -104,6 +104,8 @@ export interface JurisdictionInputs {
   mtRefundsReceived?: number;
   /** Endpoints for comparing fully priced elections when the household lacks the actual facts. */
   pensionFullyExempt?: true;
+  /* A numeric bound is an intermediate additional pension subtraction, in whole dollars. */
+  saRetirementBound?: "ordinary" | "maximum" | number;
   westRetirementBound?: "minimum" | "maximum";
   mtMaximum2ec?: number;
   utRenterClaim?: { priorIncome: number; priorQualifyingRent: number; survivingSpouse?: boolean };

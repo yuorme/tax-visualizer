@@ -549,10 +549,10 @@ The regional hand CSV for the national [acceptance gate](p736.md) is still pendi
 
 | Profile | GA | NC | SC |
 | --- | ---: | ---: | ---: |
-| Single retired | 954.27 / 3,264.27 | 1,433.13 / 2,933.13 | 997.74 / 2,497.74 |
-| Joint retired | 1,453.52 / 3,763.52 | 1,983.42 / 3,483.42 | 1,533.60 / 3,033.60 |
-| Single working | 34,464.83 / 36,774.83 | 34,943.21 / 36,443.21 | 35,020.68 / 36,520.68 |
-| Joint working | 11,092.71 / 13,402.71 | 11,625.97 / 13,125.97 | 10,376.79 / 11,876.79 |
+| Single retired | 954.27 / 2,814.27 | 1,433.13 / 2,933.13 | 997.74 / 2,347.74 |
+| Joint retired | 1,453.52 / 3,313.52 | 1,983.42 / 3,483.42 | 1,533.60 / 2,883.60 |
+| Single working | 34,464.83 / 36,324.83 | 34,943.21 / 36,443.21 | 35,020.68 / 36,370.68 |
+| Joint working | 11,092.71 / 12,952.71 | 11,625.97 / 13,125.97 | 10,376.79 / 11,726.79 |
 
 [collector]: https://github.com/yuorme/tax-visualizer/pull/445
 [collector-note]: https://github.com/yuorme/tax-visualizer/blob/e5c15f62c23d13b2a32b29edd7386f59c5392011/docs/verification/2026/us/p4-sa.md

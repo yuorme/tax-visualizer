@@ -75,6 +75,7 @@ async function exercise(page) {
     const pension = `${home.slice(3).toLowerCase()}Pension`;
     const senior = structuredClone(owner);
     senior.home = home;
+    senior.seniorResidence = "launch-2026";
     senior.tenure = "renter";
     senior.housingSubsidyStatus = "unsubsidized";
     senior.household = {
@@ -110,6 +111,13 @@ async function exercise(page) {
     const saved = (await share()).filingUnit.adults[0];
     assert.equal(saved[pension], "military");
     assert.equal(saved.scMilitaryPortion, undefined);
+    await select(`${pension}-1`, "");
+    assert.equal((await share()).filingUnit.adults[0][pension], "unclassified");
+    await select(`${pension}-1`, "ordinary");
+    if (home === "US-GA") {
+      await select("gaRetirementDisability-1", "false");
+      assert.equal((await share()).filingUnit.adults[0].gaRetirementDisability, false);
+    }
     assert.equal((await heading.textContent())?.trim(), "Estimated yearly tax");
     await fits();
   }

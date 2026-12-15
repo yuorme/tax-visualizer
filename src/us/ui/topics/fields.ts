@@ -776,9 +776,11 @@ export function fieldsFor(
             else o.propertyReliefAlreadyIncluded = v === "true";
           },
           "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied." +
-            (["US-DC", "US-GA", "US-NC", "US-SC"].includes(s.home)
-              ? ` A gross bill of $${materiality.annualTaxUsd} or less is used as the net bill if the combined uncertainty stays within that limit.`
-              : "") +
+            (["US-GA", "US-NC", "US-SC"].includes(s.home)
+              ? ` We use the gross bill only when the annual tax range including pension and deduction effects is at most $${materiality.annualTaxUsd}. Otherwise enter the bill after relief.`
+              : s.home === "US-DC"
+                ? ` A gross bill of $${materiality.annualTaxUsd} or less is used as the net bill if the combined uncertainty stays within that limit.`
+                : "") +
             (parcel && ["US-TX", "US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(s.home)
               ? ` For a gross ${s.home === "US-TX" ? "Texas " : ""}bill of $${materiality.annualTaxUsd} or less, the estimate uses the entered bill with no additional relief.`
               : ""),
@@ -1057,6 +1059,12 @@ export function fieldsFor(
               pensionId,
               "The pension must cover DC survivor benefits. Reduce the survivor amount first or clear the pension to reset both.",
             );
+          // A newly entered amount is personal even if the assumed launch residence is retained.
+          if (s.seniorResidence && rounded !== pension && rounded) {
+            adult.gaPension ??= "unclassified";
+            adult.ncPension ??= "unclassified";
+            adult.scPension ??= "unclassified";
+          }
           adult.annualQualifyingPension = rounded;
         },
       });
@@ -1106,6 +1114,23 @@ export function fieldsFor(
           },
           "Enter the part of the taxable railroad pension reported as disability wages, or zero if none. Include it in annual qualifying pension only once. Leave it out of employment wages and the separate Box 7 minus Box 8 amount.",
         );
+      if (
+        (s.home === "US-GA" || view.destination === "US-GA") &&
+        (pension || adult.legallyBlind || adult.gaRetirementDisability !== undefined)
+      )
+        choice(
+          `gaRetirementDisability-${n}`,
+          `Earner ${n} Georgia retirement disability`,
+          adult.gaRetirementDisability?.toString(),
+          "Unconfirmed",
+          [
+            ["true", "Yes"],
+            ["false", "No"],
+          ],
+          v => setOptional(adult, "gaRetirementDisability", v ? v === "true" : undefined),
+          "Select Yes for a medically established permanent and total disability preventing gainful employment. Legal blindness alone does not establish eligibility.",
+          true,
+        );
       if (pension) {
         for (const [state, key] of [
           ["US-GA", "gaPension"],
@@ -1127,6 +1152,8 @@ export function fieldsFor(
             ],
             ["military", state === "US-ID" ? "Military, ordinary age test" : "Eligible military retirement"],
           ];
+          const regional = key === "gaPension" || key === "ncPension" || key === "scPension";
+          if (regional) options.push(["unclassified", "Unclassified or mixed"]);
           if (state === "US-GA") options.push(["veteran-survivor", "Deceased veteran’s survivor benefit"]);
           if (state === "US-NC") options.push(["bailey", "Bailey settlement benefit"]);
           if (state === "US-SC")
@@ -1154,7 +1181,8 @@ export function fieldsFor(
                 delete adult.idRailroadNet;
                 delete adult.idRailroadDisabilityWages;
               }
-              if (!v) delete adult[key];
+              if (!v && regional && s.seniorResidence) adult[key] = "unclassified";
+              else if (!v) delete adult[key];
               else if (options.some(([id]) => id === v)) Object.assign(adult, { [key]: v });
             },
             (state === "US-SC"

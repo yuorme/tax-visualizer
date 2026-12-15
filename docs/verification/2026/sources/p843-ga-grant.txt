@@ -1,0 +1,130 @@
+Title: 2026 Property Tax Relief Grant
+URL: https://dor.georgia.gov/2026-property-tax-relief-grant
+Fetched: 2026-12-15
+SHA-256 of the original: b22eaefd55036f58b412114616916668944d2f246063ccc9cf7a4a19152ff0b8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# 2026 Property Tax Relief Grant
+
+Note: Property taxes are primarily a local issue. For further information, please contact your local officials who may be the best resource to provide help.
+
+The one-time Property Tax Relief Grant is a budget proposal by Governor Brian Kemp to refund $950 million in property taxes back to homestead owners in the Amended Fiscal Year 2026 budget. This proposal became law when Governor Kemp signed HB 439 on May 12, 2026. The Property Tax Relief Grant may also be known as the Homestead Tax Relief Grant.
+
+With $950 million appropriated to the Department of Revenue in the Amended Fiscal Year 2026 budget, the Department of Revenue will be able to reduce the assessed value of Georgia homesteads by $18,000 (Ga. Const. Art. VII, §IIA, Para. I).
+
+## FAQs for Property Owners
+
+How will local governments and property owners receive the money?
+
+Property owners will receive the tax relief grant in the form of a $18,000 reduction of the assessed value of their property. Below are the steps of this process:
+
+- Following preparation of property tax bills, local tax officials notify the Department of Revenue of the total anticipated revenue if all applicable millage rates were applied to all qualified homesteads. The local tax officials apply to the Department of Revenue for this money.
+- The Department of Revenue issues credits appropriated by the General Assembly to the local taxing authorities. The credit cannot exceed liability once all applicable homestead exemptions and millage rollbacks have been applied.
+- Appropriation of funds is conditional on local taxing authorities reducing a taxpayer’s liability and including a notice on the property tax bill which states that the reduction comes from the Governor and the General Assembly.
+
+What if my county allows for payments through an installment plan?
+
+Homestead owners will receive their credit in installments as well.
+
+Does the Property Tax Relief Grant apply to rental property?
+
+No. The Property Tax Relief Grant only applies to properties claimed as a homestead by a Georgia taxpayer filed prior to the April 1 deadline. Homesteads where the property owner does not owe property taxes will not receive a Property Tax Relief Grant.
+
+What homestead exemptions are offered in the State of Georgia? Is the Property Tax Relief Grant considered a homestead exemption?
+
+The Property Tax Relief Grant is different from a homestead exemption. The standard homestead exemption in Georgia is $2,000. This $2,000 is deducted from the 40% assessed value of the homestead. Additional homestead exemptions are offered for:
+
+- seniors over 65,
+- seniors over 62,
+- disabled veterans, and
+- the surviving spouses of public safety officers, firefighters, disabled veterans, and military members.
+
+Georgia also offers a Floating Inflation-Proof Exemption for those over 62 based on natural increases in a homestead’s value. Because some homestead owners do not owe taxes on their homestead, some of these homestead owners will not qualify for the Property Tax Relief Grant.
+
+What happened to previous Property Tax Relief Grants?
+
+The Property Tax Relief Grant program was created by the Governor and the General Assembly in the late 1990s and discontinued following the 2008 Recession. Following FY 2009, the General Assembly can only appropriate Property Tax Relief Grants to local taxing authorities if certain limitations are met. Those limitations prohibit Property Tax Relief Grants unless estimated revenues for the current fiscal year exceed estimated revenues available for appropriation as enumerated in the budget of the most recent fiscal year in which Property Tax Relief Grants were appropriated by 3 percent plus Consumer Price Index inflation as reported by the Bureau of Labor Statistics of the United States Department of Labor. Due to the State’s excess reserves, these limitations have been met and the Governor and General Assembly can appropriate the Property Tax Relief Grants.
+
+What if a credit is erroneously granted?
+
+It is recoverable in the same manner as other delinquent ad valorem taxes. Likewise, local taxing authorities must provide the property tax relief grant if one was erroneously denied.
+
+What millage rates does this Property Tax Relief Grant apply to?
+
+The Property Tax Relief Grant applies to all millage rates except for bond millage rates, certain special service district millage rates, and tax allocation district millage rates.
+
+What section of Georgia law speaks to the Property Tax Relief Grant?
+
+O.C.G.A. §36-89-1 et seq.
+
+Will I receive a paper check and/or direct deposit?
+
+No. The Property Tax Relief Grant is shown as a reduction of your property tax bill. You will see savings on your bill, but you will not receive a check in the mail or a payment via direct deposit.
+
+I applied for my homestead after April 1, 2023. Am I eligible for the grant?
+
+No. Georgia law requires individuals to make an application for homestead between January 1 and April 1 to receive a homestead exemption for the current tax year. Any application filed after April 1 is applied to the following tax year.
+
+## FAQs for Local Governments
+
+How will local governments and property owners receive the money?
+
+Property owners will receive the tax relief grant in the form of a $18,000 reduction of the assessed value of their property. Below are the steps of this process:
+
+- Following preparation of property tax bills, local tax officials notify the Department of Revenue of the total anticipated revenue if all applicable millage rates were applied to all qualified homesteads. The local tax officials apply to the Department of Revenue for this money.
+- The Department of Revenue issues credits appropriated by the General Assembly to the local taxing authorities. The credit cannot exceed liability once all applicable homestead exemptions and millage rollbacks have been applied.
+- Appropriation of funds is conditional on local taxing authorities reducing a taxpayer’s liability and including a notice on the property tax bill which states that the reduction comes from the Governor and the General Assembly.
+
+Who is responsible for determining the amount of the credit?
+
+The Tax Commissioner and/or their digest vendor, pending Department of Revenue validation.
+
+What must tax commissioners provide the Department of Revenue?
+
+Tax commissioners provide the Department of Revenue with a copy of their tax digest in a computer readable format. The requirements for this file are found in Regulation 560-11-2-.57.
+
+What must local taxing authorities provide the Department of Revenue?
+
+Local taxing authorities must provide the total number of qualified homesteads, the local millage rates, and the total amount of credits allowed on the tax bills.
+
+What does the Department of Revenue do once the Department receives certification from the local taxing authority?
+
+The Department of Revenue remits the homeowner tax relief grants within 60 days of certification.
+
+If a local taxing authority receives excess funds, what occurs with that money?
+
+The money is remitted back to the Department of Revenue by the local taxing authority. The Department of Revenue sends the money back to the State Treasury.
+
+Can special taxing districts created after 2004 receive funding for the Property Tax Relief Grant?
+
+No. The Department conducted an extensive review of statute, regulation, case law, and past practice. Following this review, the Department concluded it was most prudent to exclude special tax districts created after 2004. This is consistent with the law and the Department’s administration of the Homestead Tax Relief Grant in 2005, 2006, 2007, and 2008. Regulation 560-11-2-.57 defines county millage rate as follows…
+(c) "County millage rate" means the net ad valorem tax millage rate, after deducting applicable rollbacks, levied by a county for county maintenance and operations purposes and applying to a qualified homestead, but shall not include any ad valorem tax millage rate levied for purposes of bonded indebtedness or any ad valorem tax millage rate levied within a special tax district that was not created or reported on the 2004 ad valorem tax digest certified to and received by the State Revenue Commissioner on or before December 31, 2004.
+
+Similarly, Regulation 560-11-2-.57 defines municipal millage rate as follows:
+(j) "Municipal millage rate" means the net ad valorem tax millage rate, after deducting applicable rollbacks, levied by a municipality for maintenance and operations purposes and applying to a qualified homestead, but shall not include any ad valorem tax millage rate levied for purposes of bonded indebtedness or any ad valorem tax millage rate levied within a special tax district that was not created or reported on the 2004 ad valorem tax digest certified to and received by the State Revenue Commissioner on or before December 31, 2004.
+For further questions, please contact Local Government Services Division Staff at [email protected].
+
+Do municipalities and independent school districts have to apply through their county, or do they apply on their own?
+
+In instances where county governments bill and collect property taxes for a municipality or independent school district, the county tax commissioner may include those taxing authorities on their HTRG application (PT-553C). For municipalities and independent school districts that bill and collect their own taxes, those taxing authorities should submit their application (PT-553M) and supporting documentation (PT-38) directly to the Department of Revenue at the email address included on the application.
+
+My local government is not a Qualified Local Government according to the Department of Community Affairs. Are we prohibited from receiving the grant from DOR?
+
+No. The qualified local government statute applies to grants from the Georgia Environmental Finance Authority, the Department of Natural Resources, the Department of Community Affairs, and the OneGeorgia Authority. It does not impact grants from the Department of Revenue.
+
+My local government is out of compliance with Department of Audits and Accounts requirements under OCGA §36-81-7. Are we prohibited from receiving the grant from DOR?
+
+Eligibility for the Property Tax Relief Grant will be determined based on compliance on the date that the AFY 2023 budget becomes law. DOR intends to work closely with DOAA to ensure that all local governments are in compliance with O.C.G.A. § 36-81-7 in a timely manner to avoid any concerns or limitations under O.C.G.A. § 31-81-7(d)(5). If a local government is out of compliance on the effective date, there may be circumstances where the local government may request that the state auditor extend or waive the statutory deadlines for compliance. See O.C.G.A. § 36-81-7 (d) and (g).
+
+What millage rates does this Property Tax Relief Grant apply to?
+
+The Property Tax Relief Grant applies to all millage rates except for bond millage rates and tax allocation district millage rates.
+
+What section of Georgia law speaks to the Property Tax Relief Grant?
+
+O.C.G.A. §36-89-1 et seq.
+
+## County Tax Digest Submission
+
+The County Tax Digest Submission section is information for local county tax assessors, appraisers, and tax commissioners

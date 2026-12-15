@@ -54,3 +54,24 @@ p843-ga-law:
   vintage: "2026 applicability and prior instructions documented in p843.md"
   retrievedOn: "2026-12-14"
   publicationStatus: final
+p843-ga-grant:
+  label: 2026 Homeowner Tax Relief Grant and eligible millage
+  publisher: Georgia Department of Revenue
+  url: https://dor.georgia.gov/2026-property-tax-relief-grant
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p843-sc-supplement:
+  label: Information Letter 26-23 pages 23–24, homestead supplement
+  publisher: South Carolina Department of Revenue
+  url: https://dor.sc.gov/sites/dor/files/policies/IL26-23.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p843-sc-proviso:
+  label: Act 259 Part IB proviso 117.220, prior eligibility requirement
+  publisher: South Carolina General Assembly
+  url: https://www.scstatehouse.gov/sess126_2025-2026/appropriations2026/tap1b#117
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final

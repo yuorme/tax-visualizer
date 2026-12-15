@@ -159,7 +159,8 @@ export function seniorReturn(unit: FilingUnit, data: FederalData, agi: number) {
   const seniors = unit.adults.filter(a => attainedAge(a) >= minimum);
   const boxes = seniors.length + unit.adults.filter(a => a.legallyBlind).length;
   if (!boxes) return;
-  if (unit.adults.some(federallyClaimable))
+  // Even a zero deduction leaves no taxable income, and no earnings can generate a refundable credit.
+  if (agi > 0 && unit.adults.some(federallyClaimable))
     throw new CoverageError("claimableAsDependent", "Dependent senior or blind filer needs a limited deduction (#696)");
   const additionalStandard = boxes * byStatus(p, "additional-standard", unit.filingStatus);
   const excess = Math.max(0, decimalSum(agi, -byStatus(p, "phaseout-start", unit.filingStatus)));

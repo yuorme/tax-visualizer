@@ -8,6 +8,7 @@ import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { child, complete, household, year } from "../p414-midwest/production.ts";
 import golden from "./returns.json" with { type: "json" };
+import review from "./review.json" with { type: "json" };
 
 const profiles = loadProfiles(2026).profiles;
 const data = (s: UsScenario) => ({ ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) });
@@ -31,8 +32,15 @@ for (const code of ["US-GA", "US-NC", "US-SC"] as const) {
       test(`${code} ${name} ${tenure} signed return`, () => {
         const r = result(profileScenario(profile, tenure, code));
         assert.equal(r.income.stateTaxes[0].netIncomeTax, values[tenure][0]);
-        assert.equal(r.bar.tax.netYearlyTax?.toFixed(2), values[tenure][1].toFixed(2));
-        assert.equal(r.tax("property"), tenure === "renter" ? 0 : code === "US-GA" ? 2310 : 1500);
+        const corrected = review[code];
+        const relief = tenure === "owner" ? corrected.relief : 0;
+        const total = r.bar.tax.netYearlyTax;
+        assert.ok(total);
+        // Keep the original pre-grant worksheet intact and reconcile it to the new net bill.
+        assert.equal((total + relief).toFixed(2), values[tenure][1].toFixed(2));
+        if (tenure === "owner" && "owner" in corrected)
+          assert.equal(total.toFixed(2), corrected.owner[name as keyof typeof corrected.owner].toFixed(2));
+        assert.equal(r.tax("property"), tenure === "renter" ? 0 : corrected.bill);
       });
   }
   test(`${code} age and blind boxes`, () => {
