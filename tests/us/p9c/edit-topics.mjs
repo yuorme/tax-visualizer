@@ -9,6 +9,7 @@ const { exerciseDcCare } = await tsImport("../../e2e/helpers/edit-dc-care.mjs", 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
 const fixtures = JSON.parse(readFileSync(new URL("../p8b/households.json", import.meta.url), "utf8"));
 const [ny, family] = fixtures.map(f => f.scenario);
+family.filingUnit.caRenterEligible = true; // The pilot comparison assumes a qualifying private rental.
 const owner = structuredClone(ny);
 owner.home = "US-TX";
 delete owner.homeOverrides;
@@ -775,6 +776,10 @@ async function exercise(page) {
   await fits();
   await open(link({ ...michiganEitc, homeOverrides: { home: "US-MI", year: 2026, cityEffectivePercentOfGross: 1 } }));
   assert.equal(await cityLine.textContent(), "$240 at 1% · User-entered");
+  await open(
+    link({ ...michiganEitc, homeOverrides: { home: "US-MI", year: 2026, cityEffectivePercentOfGross: 0.004 } }),
+  );
+  assert.equal(await cityLine.textContent(), "$1 at 0.004% · User-entered");
 
   const renter = structuredClone(owner);
   renter.home = "US-MI";
@@ -824,6 +829,19 @@ async function exercise(page) {
   assert.match(
     await cityLine.textContent(),
     /^\$402\.63 · \$400\.00 on wages at 2% \(User-entered\) · \$2\.63 on retirement \(City returns\)/,
+  );
+  renter.homeOverrides.cityEffectivePercentOfGross = 0;
+  await checkCityTip(/^\$0\.00 on wages at 0% \(User-entered\) · \$2\.63 on retirement \(City returns\)/);
+  assert.match(
+    await cityLine.textContent(),
+    /^\$2\.63 · \$0\.00 on wages at 0% \(User-entered\) · \$2\.63 on retirement \(City returns\)/,
+  );
+  worker.grossAnnualWages = 100000;
+  renter.homeOverrides.cityEffectivePercentOfGross = 0.004;
+  await checkCityTip(/^\$4\.00 on wages at 0\.004% \(User-entered\) · \$2\.63 on retirement \(City returns\)/);
+  assert.match(
+    await cityLine.textContent(),
+    /^\$6\.63 · \$4\.00 on wages at 0\.004% \(User-entered\) · \$2\.63 on retirement \(City returns\)/,
   );
   await page.setViewportSize(viewport);
 

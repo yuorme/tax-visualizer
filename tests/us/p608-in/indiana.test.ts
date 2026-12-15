@@ -433,7 +433,7 @@ for (const [status, wages, birthdayAdult] of [
     // Confirm the filing household's wages are the full AZ 140PTC line 10, with no other residents.
     scenario.filingUnit.azPtcHouseholdIncome = wages.reduce<number>((sum, wage) => sum + wage, 0);
     const { results } = calculateHousehold(scenario, year);
-    const claimStates = ["US-CO", "US-ID", "US-IA", "US-MO", "US-MT", "US-UT"];
+    const claimStates = ["US-CA", "US-OR", "US-CO", "US-ID", "US-IA", "US-MO", "US-MT", "US-UT"];
     // Hold prior claims fixed in these destinations while preserving the original personal cases elsewhere.
     const claimed = calculateHousehold(
       { ...scenario, seniorResidence: "launch-2026" },
@@ -447,6 +447,9 @@ for (const [status, wages, birthdayAdult] of [
       const { jurisdiction, tax } = claimed.find(r => r.jurisdiction === row.jurisdiction) ?? row;
       if (
         [
+          "US-AL",
+          "US-AR",
+          "US-MS",
           "US-IA",
           "US-IL",
           "US-MO",
@@ -454,6 +457,8 @@ for (const [status, wages, birthdayAdult] of [
           "US-ND",
           "US-DC",
           "US-AZ",
+          "US-CA",
+          "US-OR",
           "US-ID",
           "US-NM",
           "US-GA",

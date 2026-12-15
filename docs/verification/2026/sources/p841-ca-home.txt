@@ -1,0 +1,21 @@
+Title: California homeowners exemption
+URL: https://www.boe.ca.gov/proptaxes/homeowners_exemption.htm
+Fetched: 2026-12-14
+SHA-256 of the original: 28c302c5460fde00f537fb7095f30b474565418cd8cbc0b86460e908daaeae16
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Homeowners' Exemption
+
+The California Constitution provides a $7,000 reduction in the taxable value for a qualifying owner-occupied home. The home must have been the principal place of residence of the owner on the lien date, January 1st.
+
+To claim the exemption, the homeowner must make a one-time filing with the county assessor where the property is located. The claim form, BOE-266, Claim for Homeowners' Property Tax Exemption, is available from the county assessor.
+
+A person filing for the first time on a property may file anytime after the property or claimant becomes eligible, but no later than February 15 to receive the full exemption for that year.
+
+Homeowners' Exemption claimants are responsible for notifying the assessor when they are no longer eligible for the exemption. December 10th is the last day to terminate the Homeowners' Exemption without penalty; the assessor should receive notice of ineligibility by that date.
+
+The following link provides additional information on the Homeowners' Exemption.
+
+- Exemption Match and Multiple Claims Listing
+- Homeowners' Exemption Annotations

@@ -478,6 +478,66 @@ export function fieldsFor(
     }
     shared("annualCharitableGifts", "Annual charitable gifts (USD)");
     shared("annualUnreimbursedMedical", "Annual unreimbursed medical expenses (USD)");
+    if (s.home === "US-CA" || view.destination === "US-CA")
+      choice(
+        "caRenterEligible",
+        "California renter’s credit housing requirements met",
+        s.filingUnit.caRenterEligible?.toString(),
+        s.seniorResidence && s.tenure === "renter" ? "Yes" : "Unknown",
+        [
+          ["true", "Yes"],
+          ["false", "No"],
+          ...(s.filingUnit.filingStatus === "married-filing-jointly"
+            ? [["one-spouse", "One qualifying spouse living apart"] as [string, string]]
+            : []),
+        ],
+        v =>
+          setOptional(s.filingUnit, "caRenterEligible", v === "" ? undefined : v === "one-spouse" ? v : v === "true"),
+        "Include rent for land under a mobile home you own. Answer Yes if neither filer claimed a homeowners’ exemption during the year and you occupied tax-exempt rental housing for at most half the year. For longer stays, you can still qualify if you or the landlord paid possessory-interest tax or the owner made payments in lieu substantially equivalent to property taxes on comparable homes. If you lived apart all year and only one spouse claimed a homeowners’ exemption, select the one-spouse option for the qualifying renter. An immaterial unknown gets no credit.",
+        true,
+      );
+    for (const [i, adult] of adults.entries()) {
+      const n = i + 1;
+      if ((s.home === "US-CA" || view.destination === "US-CA") && outsideWorkingAgeCoverage(adult))
+        choice(
+          `caSeniorHead-${n}`,
+          `Earner ${n} California senior head credit history`,
+          adult.caSeniorHead?.toString(),
+          s.seniorResidence ? "No" : "Unknown",
+          [
+            ["true", "Yes"],
+            ["false", "No"],
+          ],
+          v => setOptional(adult, "caSeniorHead", v === "" ? undefined : v === "true"),
+          "Did this earner qualify as head of household in either prior year for someone who died in either of those years? Current filing status can differ. An immaterial unknown uses no credit.",
+          true,
+        );
+      if (s.home === "US-OR" || view.destination === "US-OR") {
+        choice(
+          `orSevereDisability-${n}`,
+          `Earner ${n} Oregon severe disability`,
+          adult.orSevereDisability?.toString(),
+          s.seniorResidence ? "No" : "Unknown",
+          [
+            ["true", "Yes"],
+            ["false", "No"],
+          ],
+          v => setOptional(adult, "orSevereDisability", v === "" ? undefined : v === "true"),
+          "Confirm permanent blindness or another severe disability with the required medical documentation. Temporary legal blindness qualifies only for the standard deduction box.",
+          true,
+        );
+        if (outsideWorkingAgeCoverage(adult))
+          numeric(
+            `orMedical-${n}`,
+            `Earner ${n} Oregon medical expenses (USD)`,
+            "money",
+            adult.orMedical,
+            undefined,
+            v => setOptional(adult, "orMedical", v),
+            "Enter this person's share of qualifying household expenses including after-tax premiums. When the household medical field is blank, the entered shares establish total expenses, counting after-tax premiums once. Split shared premiums reasonably. Exclude dependent expenses. Enter zero for none.",
+          );
+      }
+    }
     if ((s.home === "US-NM" || view.destination === "US-NM") && adults.some(outsideWorkingAgeCoverage))
       numeric(
         "nmMedical",
@@ -524,6 +584,8 @@ export function fieldsFor(
           delete s.homeOverrides?.annualPropertyBill;
           delete s.homeOverrides?.propertyReliefAlreadyIncluded;
         }
+        // Preserve the entered rent across tenure switches, but never reuse the other residence's attestation.
+        if (next !== s.tenure) delete s.filingUnit.caRenterEligible;
         s.tenure = next;
         if (s.tenure === "renter") {
           delete s.household.annualMortgageInterest;
@@ -730,6 +792,18 @@ export function fieldsFor(
     }
     if (s.tenure === "owner") {
       shared("homeValue", "Home value (USD)");
+      if (s.home === "US-CA" || view.destination === "US-CA") {
+        numeric(
+          "monthlyQualifyingRent",
+          "California mobile-home pad rent per month (USD)",
+          "money",
+          s.household.monthlyQualifyingRent,
+          undefined,
+          n => setOptional(s.household, "monthlyQualifyingRent", n),
+          "Enter rent for land under your principal residence. Leave blank for no pad rent. Confirm renter eligibility in Household.",
+        );
+        shared("qualifyingRentMonths", "Qualifying pad rental months", "months");
+      }
       shared("annualMortgageInterest", "Annual deductible mortgage interest (USD)");
       const parcel = s.filingUnit.adults.some(outsideWorkingAgeCoverage) && seniorResidenceExample(s.home);
       const bill = inputs?.annualOwnerTax;
@@ -781,6 +855,9 @@ export function fieldsFor(
               : s.home === "US-DC"
                 ? ` A gross bill of $${materiality.annualTaxUsd} or less is used as the net bill if the combined uncertainty stays within that limit.`
                 : "") +
+            (s.home === "US-CA" || s.home === "US-OR"
+              ? ` Enter the final bill after all exemptions and assessment limits. The estimate uses a gross bill without additional relief only if all missing facts together change annual tax by at most $${materiality.annualTaxUsd}.`
+              : "") +
             (parcel && ["US-TX", "US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(s.home)
               ? ` For a gross ${s.home === "US-TX" ? "Texas " : ""}bill of $${materiality.annualTaxUsd} or less, the estimate uses the entered bill with no additional relief.`
               : ""),
@@ -977,6 +1054,17 @@ export function fieldsFor(
         gallons?.status === "complete" ? round(gallons.value, 2) : (gallons?.gaps.map(g => g.reason).join(" ") ?? ""),
     });
   } else if (topic === "Retirement") {
+    if ((s.home === "US-OR" || view.destination === "US-OR") && adults.some(a => a.annualQualifyingPension))
+      numeric(
+        "orRetirementHouseholdIncome",
+        "Oregon retirement credit household income (USD)",
+        "money",
+        s.filingUnit.orRetirementHouseholdIncome,
+        undefined,
+        v => setOptional(s.filingUnit, "orRetirementHouseholdIncome", v),
+        "OR-17 code 811 line 7 for both spouses. Include taxable and nontaxable receipts under the household checklist, including Tier 2. Exclude Social Security, Tier 1, rollovers and returned contributions.",
+      );
+
     for (const [i, adult] of adults.entries()) {
       const n = i + 1;
       for (const key of ["traditional401kAnnual", "roth401kAnnual"] as const) {
@@ -1023,6 +1111,14 @@ export function fieldsFor(
             delete adult.ncPension;
             delete adult.scPension;
             delete adult.scMilitaryPortion;
+            delete adult.caPension;
+            delete adult.orPension;
+            delete adult.orPriorService;
+            delete adult.orTotalService;
+            delete s.filingUnit.orRetirementHouseholdIncome;
+            delete adult.alPension;
+            delete adult.arPension;
+            delete adult.msPension;
             delete adult.azPension;
             delete adult.idPension;
             delete adult.idRailroadNet;
@@ -1136,23 +1232,39 @@ export function fieldsFor(
           ["US-GA", "gaPension"],
           ["US-NC", "ncPension"],
           ["US-SC", "scPension"],
+          ["US-CA", "caPension"],
+          ["US-OR", "orPension"],
+          ["US-AL", "alPension"],
+          ["US-AR", "arPension"],
+          ["US-MS", "msPension"],
           ["US-AZ", "azPension"],
           ["US-ID", "idPension"],
           ["US-NM", "nmPension"],
         ] as const) {
           if (s.home !== state && view.destination !== state && !adult[key]) continue;
-          const options: [string, string][] = [
-            [
-              "ordinary",
-              state === "US-SC" ? "Own ordinary or mixed military and ordinary plans" : "Ordinary taxable pension",
-            ],
-            [
-              "railroad",
-              ["US-GA", "US-NC", "US-SC"].includes(state) ? "Railroad Retirement Act pension" : "Railroad pension",
-            ],
-            ["military", state === "US-ID" ? "Military, ordinary age test" : "Eligible military retirement"],
-          ];
           const regional = key === "gaPension" || key === "ncPension" || key === "scPension";
+          const ordinary =
+            state === "US-MS"
+              ? "Exempt retirement payment"
+              : state === "US-AR"
+                ? "Eligible pension or IRA"
+                : state === "US-SC"
+                  ? "Own ordinary or mixed military and ordinary plans"
+                  : "Ordinary taxable pension";
+          const options: [string, string][] = [["ordinary", ordinary]];
+          if (state !== "US-MS") {
+            options.push(["railroad", regional ? "Railroad Retirement Act pension" : "Railroad pension"]);
+            if (state === "US-OR") options.push(["federal", "Eligible federal or military pension"]);
+            else
+              options.push([
+                "military",
+                state === "US-ID" ? "Military, ordinary age test" : "Eligible military retirement",
+              ]);
+          }
+          if (state === "US-CA") options.push(["survivor", "Defense Survivor Benefit Plan"]);
+          if (state === "US-AR") options.push(["taxable", "Taxable early distribution"]);
+          if (state === "US-MS") options.push(["taxable", "Taxable distribution or deferred compensation"]);
+          if (state === "US-AL") options.push(["defined-benefit", "Exempt defined benefit plan"]);
           if (regional) options.push(["unclassified", "Unclassified or mixed"]);
           if (state === "US-GA") options.push(["veteran-survivor", "Deceased veteran’s survivor benefit"]);
           if (state === "US-NC") options.push(["bailey", "Bailey settlement benefit"]);
@@ -1173,10 +1285,14 @@ export function fieldsFor(
             `${key}-${n}`,
             `Earner ${n} ${state.slice(3)} pension type`,
             adult[key],
-            s.seniorResidence ? "Ordinary taxable pension" : "Unclassified",
+            assumedSeniorResidence(s, state)?.ordinaryPrivatePension ? ordinary : "Unclassified",
             options,
             v => {
               if (key === "scPension" && v !== "ordinary") delete adult.scMilitaryPortion;
+              if (key === "orPension" && v !== "federal") {
+                delete adult.orPriorService;
+                delete adult.orTotalService;
+              }
               if (key === "idPension" && v !== "railroad") {
                 delete adult.idRailroadNet;
                 delete adult.idRailroadDisabilityWages;
@@ -1192,9 +1308,22 @@ export function fieldsFor(
                 ? " Bailey covers qualifying vested government plans as of August 12, 1989. Military requires 20 years of service or Chapter 61 medical retirement, including eligible survivor plans. Select only one exclusion."
                 : state === "US-SC"
                   ? " Ordinary and military are your own qualified plans. Use exempt for a fully excluded payment. A survivor choice covers one deceased spouse."
-                  : state === "US-ID"
-                    ? " Eligible plans include qualifying CSRS, FSRDS, Idaho firefighter and city police benefits. FERS is ordinary. Military employment must itself require a federal return."
-                    : ""),
+                  : "") +
+              (state === "US-AL"
+                ? " Ordinary includes defined contribution payments. Choose exempt for a qualifying defined benefit plan."
+                : "") +
+              (state === "US-AR"
+                ? " Ordinary means eligible employment pensions or qualifying IRA distributions."
+                : "") +
+              (state === "US-AR" || state === "US-MS"
+                ? " Select taxable for early IRA payments that do not qualify for the state exemption, even if the federal penalty was waived."
+                : "") +
+              (state === "US-MS"
+                ? " Select taxable for deferred compensation if you did not qualify for other retirement income when paid."
+                : "") +
+              (state === "US-ID"
+                ? " Eligible plans include qualifying CSRS, FSRDS, Idaho firefighter and city police benefits. FERS is ordinary. Military employment must itself require a federal return."
+                : ""),
             true,
           );
         }
@@ -1212,6 +1341,22 @@ export function fieldsFor(
           },
           "Enter your own qualified military retirement included in the total. Leave blank for an entirely ordinary pension.",
         );
+      if (pension && adult.orPension === "federal" && (s.home === "US-OR" || view.destination === "US-OR")) {
+        for (const key of ["orPriorService", "orTotalService"] as const)
+          numeric(
+            `${key}-${n}`,
+            `Earner ${n} Oregon ${key === "orPriorService" ? "service before October 1991" : "total federal service"}`,
+            "money",
+            adult[key],
+            undefined,
+            v => {
+              if (key === "orTotalService" && v === 0)
+                throw new FieldError(`${key}-${n}`, "Total service must be positive.");
+              setOptional(adult, key, v);
+            },
+            "Use whole months or retirement points on both OR-17 lines. Include full months as counted on the federal pension worksheet. Enter zero for no prior service.",
+          );
+      }
       if (michigan && pension) {
         choice(
           `miCityQualifiedPension-${n}`,

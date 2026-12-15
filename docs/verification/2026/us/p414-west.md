@@ -714,3 +714,14 @@ $5,966 batch case. The $5,000 and $3,966 cases and the custodial-release expecta
 [or5-569]: https://github.com/yuorme/tax-visualizer/pull/569
 [or5-engine-note]: p568.md
 [or5-housing]: p549.md
+
+## Senior and blind returns for California and Oregon
+
+The [2026 return worksheets](p841.md) add both tenures for each of four senior households in each state.
+All 16 annual totals now have independent signed expectations. California has 30 of 30 passing comparisons.
+Oregon has 16 of 30, with the existing 14 working-age Paid Leave differences still under
+[#736](https://github.com/yuorme/tax-visualizer/issues/736). The [property worksheet][senior-west]
+uses the assumed transferred California base after the homeowners' exemption and the final Oregon
+assessment. Neither state counts a repayable deferral as a credit.
+
+[senior-west]: ../../../../tests/us/p736/west_worksheet.py

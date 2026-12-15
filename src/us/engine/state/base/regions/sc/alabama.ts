@@ -17,6 +17,7 @@ import {
 import type { StateBaseFormula } from "../../types.ts";
 import { medicalDeduction, wageIncome } from "./common.ts";
 import alabamaHousehold from "./data/years/2026/alabama-household.json" with { type: "json" };
+import { residentIncome } from "./retirement.ts";
 
 /** Schedule A line 6 uses W-2 withholding. The household model has one employer per worker. */
 function withheldFica({ filingUnit, workers }: StateBaseInput, data: FederalData) {
@@ -89,9 +90,10 @@ function headOfFamilyStatus(input: StateBaseInput) {
   return "single" as const;
 }
 
-export const alabama: StateBaseFormula = ({ input, program, options }) => {
+export const alabama: StateBaseFormula = context => {
+  const { input, program, options } = context;
   requireElection(input.elections.state, ["standard", "itemized"]);
-  const income = wageIncome(input);
+  const income = program.program === "al-resident-base-v2" ? residentIncome(context).income : wageIncome(input);
   const agi = income.adjustedGrossIncome;
   const p = program.params;
   // Federal eligibility flags cannot override the state's explicit foster-child exclusion.

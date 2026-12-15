@@ -20,6 +20,7 @@ export function incomeTaxCredits(
         switch (program) {
           case "ar-personal-tax-credit":
             return credits + amount(p["adult-credit"]);
+          case "ca-exemption-credits-v2":
           case "ca-exemption-credits":
             return credits + amount(fields(p.personal)[status]);
           case "de-personal-credit-v1":
