@@ -20,6 +20,7 @@ export function incomeTaxCredits(
         switch (program) {
           case "ar-personal-tax-credit":
             return credits + amount(p["adult-credit"]);
+          case "ca-exemption-credits-v2":
           case "ca-exemption-credits":
             return credits + amount(fields(p.personal)[status]);
           case "de-personal-credit-v1":
@@ -41,6 +42,7 @@ export function incomeTaxCredits(
             );
             return credits + Math.round(Math.max(0, mortgage - base.deduction) * rate(p.rate));
           }
+          case "wi-school-property-v2":
           case "wi-school-property-credit": {
             // Form 1 line 17b uses the printed owner table for the property tax paid.
             if (property === 0) return credits;

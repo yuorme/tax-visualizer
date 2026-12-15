@@ -9,6 +9,7 @@ const { exerciseDcCare } = await tsImport("../../e2e/helpers/edit-dc-care.mjs", 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
 const fixtures = JSON.parse(readFileSync(new URL("../p8b/households.json", import.meta.url), "utf8"));
 const [ny, family] = fixtures.map(f => f.scenario);
+family.filingUnit.caRenterEligible = true; // The pilot comparison assumes a qualifying private rental.
 const owner = structuredClone(ny);
 owner.home = "US-TX";
 delete owner.homeOverrides;
@@ -70,6 +71,66 @@ async function exercise(page) {
   }
   async function fits() {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Viewport overflow");
+  }
+  for (const home of ["US-GA", "US-NC", "US-SC"]) {
+    const pension = `${home.slice(3).toLowerCase()}Pension`;
+    const senior = structuredClone(owner);
+    senior.home = home;
+    senior.seniorResidence = "launch-2026";
+    senior.tenure = "renter";
+    senior.housingSubsidyStatus = "unsubsidized";
+    senior.household = {
+      annualTaxableSpending: 0,
+      annualMiles: 0,
+      monthlyQualifyingRent: 800,
+      qualifyingRentMonths: 12,
+    };
+    senior.filingUnit.adults = [
+      {
+        id: "adult-1",
+        age: 70,
+        eligibleSsn: true,
+        grossAnnualWages: 60000,
+        annualHealthPremium: 0,
+        annualQualifyingPension: 10000,
+        [pension]: "ordinary",
+      },
+    ];
+    await open(link(senior));
+    const heading = page.locator("#us-estimate h3").first();
+    assert.equal((await heading.textContent())?.trim(), "Estimated yearly tax");
+    await topic("Retirement");
+    await level("Advanced");
+    if (home === "US-SC") {
+      await fill("scMilitaryPortion-1", 4000);
+      await field("scMilitaryPortion-1").blur();
+      assert.equal(draft().filingUnit.adults[0].scMilitaryPortion, 4000);
+      await fits();
+    }
+    await select(`${pension}-1`, "military");
+    await fits();
+    const saved = (await share()).filingUnit.adults[0];
+    assert.equal(saved[pension], "military");
+    assert.equal(saved.scMilitaryPortion, undefined);
+    await select(`${pension}-1`, "");
+    assert.equal((await share()).filingUnit.adults[0][pension], "unclassified");
+    await select(`${pension}-1`, "ordinary");
+    if (home === "US-NC") {
+      await select("ncPension-1", "bailey");
+      await fill("annualQualifyingPension-1", 0);
+      await field("annualQualifyingPension-1").blur();
+      assert.equal((await share()).filingUnit.adults[0].ncPension, undefined);
+      await fill("annualQualifyingPension-1", 80000);
+      await field("annualQualifyingPension-1").blur();
+      assert.equal((await share()).filingUnit.adults[0].ncPension, "unclassified");
+      await select("ncPension-1", "ordinary");
+    }
+    if (home === "US-GA") {
+      await select("gaRetirementDisability-1", "false");
+      assert.equal((await share()).filingUnit.adults[0].gaRetirementDisability, false);
+    }
+    assert.equal((await heading.textContent())?.trim(), "Estimated yearly tax");
+    await fits();
   }
   const kansas = structuredClone(owner);
   kansas.home = "US-KS";
@@ -725,6 +786,10 @@ async function exercise(page) {
   await fits();
   await open(link({ ...michiganEitc, homeOverrides: { home: "US-MI", year: 2026, cityEffectivePercentOfGross: 1 } }));
   assert.equal(await cityLine.textContent(), "$240 at 1% · User-entered");
+  await open(
+    link({ ...michiganEitc, homeOverrides: { home: "US-MI", year: 2026, cityEffectivePercentOfGross: 0.004 } }),
+  );
+  assert.equal(await cityLine.textContent(), "$1 at 0.004% · User-entered");
 
   const renter = structuredClone(owner);
   renter.home = "US-MI";
@@ -774,6 +839,19 @@ async function exercise(page) {
   assert.match(
     await cityLine.textContent(),
     /^\$402\.63 · \$400\.00 on wages at 2% \(User-entered\) · \$2\.63 on retirement \(City returns\)/,
+  );
+  renter.homeOverrides.cityEffectivePercentOfGross = 0;
+  await checkCityTip(/^\$0\.00 on wages at 0% \(User-entered\) · \$2\.63 on retirement \(City returns\)/);
+  assert.match(
+    await cityLine.textContent(),
+    /^\$2\.63 · \$0\.00 on wages at 0% \(User-entered\) · \$2\.63 on retirement \(City returns\)/,
+  );
+  worker.grossAnnualWages = 100000;
+  renter.homeOverrides.cityEffectivePercentOfGross = 0.004;
+  await checkCityTip(/^\$4\.00 on wages at 0\.004% \(User-entered\) · \$2\.63 on retirement \(City returns\)/);
+  assert.match(
+    await cityLine.textContent(),
+    /^\$6\.63 · \$4\.00 on wages at 0\.004% \(User-entered\) · \$2\.63 on retirement \(City returns\)/,
   );
   await page.setViewportSize(viewport);
 

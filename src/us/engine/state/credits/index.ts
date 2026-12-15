@@ -9,6 +9,8 @@ import type { FederalData } from "../../../data/schema.ts";
 import { covered, type Program, validateWorkerIds } from "../../federal/parameters.ts";
 import { hasBenefitStatements } from "../../federal/seniors.ts";
 import { decimalSum, totalIncomeWages } from "../../wage-arithmetic.ts";
+import { compareClaims, minnesotaClaims, wisconsinClaims } from "../midwest-claims.ts";
+import { priceWestReturn } from "../west/bounds.ts";
 import { combineEvidence, trackCreditMap, trackEvidence } from "./evidence.ts";
 import { hasForm2441Lines } from "./form-2441-match.ts";
 import { stateCreditJurisdictions, stateCreditRegistry } from "./registry.ts";
@@ -34,7 +36,7 @@ export const stateCreditCoverage = {
     "Adults are not dependents, blind or disabled; all household income is the filing unit's ordinary covered wages, with no prior credit disallowance or credit carryovers.",
     "Eligible-SSN flags otherwise mean timely ITINs where a state permits them; dependent qualification flags attest to all unrepresented qualifying-child facts.",
     "Deferred care programs use the entered payments, benefits and household facts. Nebraska’s parent credit can require a coverage gap even with no expenses (#669).",
-    "CA renters occupy ordinary taxable property and claim no homeowner exemption or possessory-interest tax.",
+    "CA launch renters occupy ordinary taxable property and claim no homeowners exemption or possessory-interest tax.",
     "Owners occupy one principal home all year; qualifying rental months concern one principal residence. No other household members, separately owned property, special assessments or tax-exempt residences.",
     "NY qualifying rent is the out-of-pocket adjusted rent from the common housing inputs; ACS gross rent remains an estimated proxy. Owner taxes are already net of STAR; no additional STAR award is manufactured.",
     "DC Schedule H requires full-year ownership or tenancy. DC tenants who moved can enter prior rental months. Subsidized tenants need a taxable private rental and their annual supplement. The general child-credit default is an estimated zero pending final forms.",
@@ -111,8 +113,13 @@ export function propertyTaxForDeductions(
         );
     }
     const gross = input.jurisdictionInputs.annualOwnerTax;
-    const paid = input.jurisdictionInputs.dcPropertyTaxPaid;
-    if (input.data.jurisdiction === "US-DC" && paid !== undefined)
+    const paid =
+      input.data.jurisdiction === "US-WI" && input.quantities.tenure === "owner"
+        ? input.jurisdictionInputs.wiPropertyTaxPaid
+        : input.data.jurisdiction === "US-DC"
+          ? input.jurisdictionInputs.dcPropertyTaxPaid
+          : undefined;
+    if (paid !== undefined)
       return { status: "available", unit: "USD/year", origin: "User-entered", estimated: false, value: paid } as const;
     const set = input.data.housingCredits;
     if (set.status !== "available" || gross.status !== "available") return gross;
@@ -161,7 +168,7 @@ export function createStateCreditCalculator(
 ): StateCreditCalculator {
   const registry = options.registry ?? stateCreditRegistry;
   const groupFor = options.selectedUnits && bindSelectedUnits(options.selectedUnits);
-  return input =>
+  const calculate: StateCreditCalculator = input =>
     covered(() => {
       validateWorkerIds(input.filingUnit, input.workers);
       const group = groupFor?.(input);
@@ -206,6 +213,8 @@ export function createStateCreditCalculator(
             throw new CoverageError(program.id, "Credit appears more than once across income and housing programs");
           ids.add(program.id);
           if (unmodelled(program)) continue;
+          // Schedule SB line 16 bars every Form 1 and Schedule H credit on this election.
+          if (input.data.jurisdiction === "US-WI" && input.base.returnLines.wiRestrictedRetirement) continue;
           const care = input.filingUnit.dependentCare;
           if (
             program.params["requires-care-claim"] === true &&
@@ -386,6 +395,40 @@ export function createStateCreditCalculator(
         returnLines,
       };
     });
+  return input => {
+    const { jurisdictionInputs: facts, filingUnit, data, quantities } = input;
+    if (data.jurisdiction === "US-CA" || data.jurisdiction === "US-OR") {
+      if (facts.westPricing) return calculate(input);
+      // A directly supplied base already fixes pension classification and property deductions.
+      return priceWestReturn(
+        data,
+        filingUnit,
+        { ...facts, ordinaryPrivatePension: true, propertyReliefAlreadyIncluded: true },
+        v => calculate({ ...input, jurisdictionInputs: v }),
+        r => r.netIncomeTax,
+      );
+    }
+    if (facts.midwestClaimBound || input.base.returnLines.wiRestrictedRetirement) return calculate(input);
+    const owner = quantities.tenure === "owner";
+    if (data.jurisdiction === "US-MN") {
+      const changes = minnesotaClaims(filingUnit, owner, facts);
+      return compareClaims(
+        { ...facts, mnMarriageBound: "minimum" },
+        changes,
+        jurisdictionInputs => calculate({ ...input, jurisdictionInputs }),
+        tax => tax.netIncomeTax,
+      );
+    }
+    if (data.jurisdiction !== "US-WI") return calculate(input);
+    const changes = wisconsinClaims(filingUnit, owner, data, facts);
+    if (changes.status === "incomplete") return changes;
+    return compareClaims(
+      facts,
+      changes.value,
+      jurisdictionInputs => calculate({ ...input, jurisdictionInputs }),
+      tax => tax.netIncomeTax,
+    );
+  };
 }
 
 /** Ordinary pilot entry point; bind federalData with the factory for DC childless EITC. */

@@ -14,6 +14,7 @@ import {
 } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseFormula } from "../../types.ts";
 import { afterTaxPremiums, base, eligibleDependents, income } from "./common.ts";
+import { wisconsinRetirement } from "./retirement.ts";
 
 export const federalTaxable: StateBaseFormula = context => {
   const { input } = context;
@@ -96,7 +97,9 @@ function wisconsinReturn(context: BaseRuleContext, careWageAddition: number) {
   requireElection(input.elections.state, ["standard"]);
   const p = program.params;
   const wages = income(context);
-  const beforePremium = wages.adjustedGrossIncome + careWageAddition;
+  const line3 = wages.adjustedGrossIncome + careWageAddition;
+  const retirement = program.program === "wi-resident-income-v3" ? wisconsinRetirement(context, line3) : undefined;
+  const beforePremium = line3 - (retirement?.subtraction ?? 0);
   const premium = Math.min(
     beforePremium,
     afterTaxPremiums(input) * number(p, "after-tax-health-premium-subtraction-rate", "fraction"),
@@ -126,11 +129,14 @@ function wisconsinReturn(context: BaseRuleContext, careWageAddition: number) {
     {
       adjustedGrossIncome: agi,
       additions: wages.additions + careWageAddition,
-      subtractions: wages.subtractions + premium,
+      subtractions: wages.subtractions + premium + (retirement?.subtraction ?? 0),
       deduction,
-      exemptions,
+      exemptions: exemptions + (retirement?.exemptions ?? 0),
     },
-    careWageAddition ? { careWageAddition } : {},
+    {
+      ...(careWageAddition && { careWageAddition }),
+      ...(retirement && { wiRestrictedRetirement: retirement.restricted, wiPremium: premium }),
+    },
   );
   // Schedule I apportions its limitation using the payment before any federal SALT cap.
   const paid = context.options.itemizedIncomeOrSalesTax;

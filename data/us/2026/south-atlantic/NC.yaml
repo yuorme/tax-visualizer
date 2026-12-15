@@ -8,13 +8,16 @@ incomeTax:
     status: available
     programs:
       - id: nc-resident-base
-        program: nc-resident-base-v1
+        program: nc-resident-base-v2
         stage: state-base
         effective: &a3
           from: 2026-01-01
           through: 2026-12-31
         evidence: &a1
           sources:
+            - p843-nc-benefits
+            - p843-nc-bailey
+            - p843-nc-military
             - p4-sa-nc-deductions
           vintage: "2025"
           basis: carry-forward
@@ -372,16 +375,23 @@ housingCredits:
       effective: *a3
       evidence: &a12
         sources:
+          - p4-sa-fix-nc-housing-relief
           - p4-sa-nc-deductions
           - p4-sa-collection-assumptions
         vintage: "2026"
         basis: derived
         estimated: true
-        derivation: Adults under65 and ordinary wage household; unknown disability, veteran, local relief, asset and
-          special qualifying facts assumed ineligible conservatively. ACS owner tax numerator already reflects
-          reductions in reported bills, so do not subtract bill-level relief again.
+        derivation: The launch parcel includes assessor relief. Personal claims use the net bill.
+          No further income-tax refund for the assumed owner or private renter. See p843.md and issue 794.
       filingStatuses: *a4
       params:
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: North Carolina elderly or disabled exclusion or circuit breaker
+        homestead-age:
+          status: available
+          value: 65
+          unit: years
+          evidence: *a12
         annual-amount:
           status: available
           value: 0

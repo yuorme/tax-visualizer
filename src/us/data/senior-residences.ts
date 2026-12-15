@@ -8,6 +8,8 @@ interface SeniorResidence {
   owner: string;
   renter?: string;
   billCredit?: number;
+  /** Temporary relief for owners who already met the preceding year's age test. */
+  priorEligibilityCredit?: number;
   ordinaryPrivatePension?: boolean;
   dcAnnualLease?: number;
   moOtherPtcEligibility?: boolean;
@@ -18,6 +20,7 @@ interface SeniorResidence {
   sales?: string;
   alaskaSalesCardAndClaim?: boolean;
   priorRefundIncome?: number;
+  alPriorIncome?: { federalTaxable: number; stateAdjusted: number };
   nhHomesteadRelief?: NonNullable<UsScenario["homeOverrides"]>["nhHomesteadRelief"];
 }
 

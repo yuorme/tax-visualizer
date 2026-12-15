@@ -1,0 +1,86 @@
+{
+  "US-AL": {
+    "launch": {
+      "single-senior-retired": {
+        "renter": [438, 1924.33],
+        "owner": [438, 3084.33]
+      },
+      "mfj-senior-retired": {
+        "renter": [248, 2553.73],
+        "owner": [248, 3713.73]
+      },
+      "single-senior-working-pension": {
+        "renter": [4128, 35369.55],
+        "owner": [4068, 36469.55]
+      },
+      "mfj-senior-working": {
+        "renter": [2053, 13078.84],
+        "owner": [2028, 14213.84]
+      }
+    },
+    "blind": 9468.66,
+    "itemized": [4313, 1608, 14902.59],
+    "tiers": [[0, 0], [25000, 25000], [28000, 30000]],
+    "bands": [3000, 2975, 2500],
+    "pensions": [5000, 11000]
+  },
+  "US-AR": {
+    "launch": {
+      "single-senior-retired": {
+        "renter": [5, 1257.81],
+        "owner": [5, 2657.81]
+      },
+      "mfj-senior-retired": {
+        "renter": [0, 1875.44],
+        "owner": [0, 3275.44]
+      },
+      "single-senior-working-pension": {
+        "renter": [3989, 34957.39],
+        "owner": [3989, 36357.39]
+      },
+      "mfj-senior-working": {
+        "renter": [1369, 11911.17],
+        "owner": [1369, 13311.17]
+      }
+    },
+    "blind": 8736,
+    "itemized": [4397, 1206, 14488],
+    "credits": [60, 55, 5, 0],
+    "table": [16000, 13530],
+    "split": [36000, 24000],
+    "boxes": [3, 2],
+    "small": 50100
+  },
+  "US-MS": {
+    "savedDigests": {
+      "US-MS:mfj-senior-retired/owner": "ebf93eaa8d8cdbad379941d30826d23eecf93dcee7b96547d5e2e341cf5a8377",
+      "US-MS:mfj-senior-retired/renter": "467fd06f717d941998e50a42720f0d3ee7e37ab54e1832a9945658a4725a36ee",
+      "US-MS:mfj-senior-working/owner": "8fd3a949ef356740953affb49065f0715fb3d9c1f308fbe329b3a62cbecf339d",
+      "US-MS:mfj-senior-working/renter": "666f689121282e6aec11b6299faf5dcfad93286b65c946e92b8390d9c32337ed"
+    },
+    "launch": {
+      "single-senior-retired": {
+        "renter": [0, 1283.11],
+        "owner": [0, 2683.11]
+      },
+      "mfj-senior-retired": {
+        "renter": [0, 1999.41],
+        "owner": [0, 3399.41]
+      },
+      "single-senior-working-pension": {
+        "renter": [3208, 34089.19],
+        "owner": [3208, 35489.19]
+      },
+      "mfj-senior-working": {
+        "renter": [1076, 11730.44],
+        "owner": [1076, 13130.44]
+      }
+    },
+    "blind": 8610,
+    "itemized": [4433, 920, 14238],
+    "split": 1896,
+    "negative": [20400, 0],
+    "medical": 5498,
+    "head": 35600
+  }
+}

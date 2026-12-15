@@ -36,7 +36,25 @@ const workerSchema = z.strictObject({
   annualQualifyingPension: nonnegativeSchema.optional(),
   // D-40 line 12, before the age test. Zero confirms the entire pension is ordinary taxable income.
   dcGovernmentSurvivorBenefits: nonnegativeSchema.optional(),
+  gaRetirementDisability: z.boolean().optional(),
   // Each choice classifies the recipient's entire taxable pension for that particular return.
+  gaPension: z.enum(["unclassified", "ordinary", "military", "railroad", "veteran-survivor"]).optional(),
+  ncPension: z.enum(["unclassified", "ordinary", "military", "railroad", "bailey"]).optional(),
+  // SC Schedule ADJ line g for a combined ordinary and military pension.
+  scMilitaryPortion: nonnegativeSchema.optional(),
+  scPension: z
+    .enum(["unclassified", "ordinary", "military", "railroad", "exempt", "survivor", "survivor-senior"])
+    .optional(),
+  caPension: z.enum(["ordinary", "military", "survivor", "railroad"]).optional(),
+  caSeniorHead: z.boolean().optional(),
+  orPension: z.enum(["ordinary", "federal", "railroad"]).optional(),
+  orPriorService: nonnegativeSchema.int().optional(),
+  orTotalService: nonnegativeSchema.int().positive().optional(),
+  orMedical: nonnegativeSchema.optional(),
+  orSevereDisability: z.boolean().optional(),
+  alPension: z.enum(["ordinary", "defined-benefit", "military", "railroad"]).optional(),
+  arPension: z.enum(["ordinary", "military", "railroad", "taxable"]).optional(),
+  msPension: z.enum(["ordinary", "taxable"]).optional(),
   azPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
   idFoodMonths: nonnegativeSchema.int().max(12).optional(),
   // Form RRB-1099-R Box 7 less Box 8, distinct from the taxable pension.
@@ -44,6 +62,11 @@ const workerSchema = z.strictObject({
   // Part of the taxable railroad pension reported on Form 1040 line 1h, outside covered employment.
   idRailroadDisabilityWages: nonnegativeSchema.optional(),
   idPension: z.enum(["ordinary", "public", "public-disabled", "military", "military-qualified", "railroad"]).optional(),
+  mnPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
+  wiPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
+  // Part of line 1z already reported, meeting Schedule M1R's disability tests.
+  mnDisabilityIncome: nonnegativeSchema.optional(),
+  wiBlindTransport: nonnegativeSchema.optional(),
   nmPension: z.enum(["ordinary", "military", "railroad"]).optional(),
   // The portion outside any separately reported survivor payments is an ordinary employer retirement benefit.
   miCityQualifiedPension: z.literal(true).optional(),
@@ -98,6 +121,19 @@ const workerSchema = z.strictObject({
   neApprovedStaffLevel: z.int().min(1).max(5).optional(),
   // Form 1040N line 49 takes the dollar amount certified by Nebraska after any proration.
   neCertifiedStaffCredit: nonnegativeSchema.int().optional(),
+});
+
+export function clearSouthAtlanticPension(adult: z.infer<typeof workerSchema>) {
+  delete adult.gaPension;
+  delete adult.ncPension;
+  delete adult.scPension;
+  delete adult.scMilitaryPortion;
+}
+
+// Older drafts and links could retain a hidden election after a numeric zero.
+const savedWorker = workerSchema.transform(adult => {
+  if (!Math.round(adult.annualQualifyingPension ?? 0)) clearSouthAtlanticPension(adult);
+  return adult;
 });
 
 export const attainedAge = (adult: { age: number; januaryFirstBirthday?: boolean }) =>
@@ -263,6 +299,10 @@ export const filingUnitSchema = z
     // State-only elections and W-2 allocation accompany the shared current-year care claim.
     mnClaimsLicensedDayCareExpenses: z.boolean().optional(),
     iaClaimsEarlyChildhoodDevelopment: z.boolean().optional(),
+    mnRenterDisabled: z.boolean().optional(),
+    wiHomesteadDisabled: z.boolean().optional(),
+    wiRentIncludesHeat: z.boolean().optional(),
+    wiAdditionalHomesteadIncome: nonnegativeSchema.optional(),
     // Wisconsin-taxable excess benefits attributable to the first adult on a joint return.
     wiFirstSpouseCareWageAddition: nonnegativeSchema.int().optional(),
     // South Carolina taxable care benefits included in the first spouse's line 12 earned income.
@@ -274,6 +314,8 @@ export const filingUnitSchema = z
       .array(z.string().min(1))
       .refine(ids => new Set(ids).size === ids.length, "Each Form 7203 certified child may appear only once")
       .optional(),
+    caRenterEligible: z.union([z.boolean(), z.literal("one-spouse")]).optional(),
+    orRetirementHouseholdIncome: z.number().optional(),
     azSharedHome: z.boolean().optional(),
     azTitleXvi: z.boolean().optional(),
     azPtcHouseholdIncome: nonnegativeSchema.int().optional(),
@@ -340,7 +382,7 @@ export const filingUnitSchema = z
     // Filed Form 8863 line 19, carried to Schedule 3 line 3.
     nonrefundableEducationCredit: nonnegativeSchema.int().optional(),
     defaultPremiumPayerId: z.string().min(1).optional(),
-    adults: z.array(workerSchema).min(1).max(2),
+    adults: z.array(savedWorker).min(1).max(2),
     // Schedule N lists children living apart. They do not become federal dependents.
     dcScheduleN: z
       .strictObject({
@@ -454,6 +496,15 @@ export const filingUnitSchema = z
           path: ["adults", i, "idRailroadDisabilityWages"],
           message: "Railroad disability wages must be part of this earner's taxable railroad pension",
         });
+      if (
+        adult.scMilitaryPortion !== undefined &&
+        (adult.scPension !== "ordinary" || adult.scMilitaryPortion > (adult.annualQualifyingPension ?? 0))
+      )
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "scMilitaryPortion"],
+          message: "The military portion must be included in this earner’s combined South Carolina pension",
+        });
       if ((adult.ohRetirementIncome ?? 0) > (adult.annualQualifyingPension ?? 0))
         ctx.addIssue({
           code: "custom",
@@ -566,6 +617,8 @@ export const homeOverridesSchema = z
     dcIncomeTaxPaid: nonnegativeSchema.optional(),
     dcDisabledOwner: z.boolean().optional(),
     dcPropertyTaxPaid: nonnegativeSchema.optional(),
+    // Form 1 line 17b and Schedule A. The net assessment belongs to Schedule H.
+    wiPropertyTaxPaid: nonnegativeSchema.optional(),
     // Line 7a recipients who meet the household income and disability tests. An empty list confirms none.
     dcDisabilityClaimants: z.union([z.array(z.string().min(1)), z.literal("unconfirmed")]).optional(),
     dcScheduleH: z
@@ -744,6 +797,12 @@ export const homeOverridesSchema = z
       o.home !== "US-DC"
     )
       ctx.addIssue({ code: "custom", message: "DC tax payments and owner relief require a DC home" });
+    if (o.wiPropertyTaxPaid !== undefined && o.home !== "US-WI")
+      ctx.addIssue({
+        code: "custom",
+        path: ["wiPropertyTaxPaid"],
+        message: "Wisconsin tax paid requires a Wisconsin home",
+      });
     if (o.dcScheduleH && o.home !== "US-DC")
       ctx.addIssue({ code: "custom", path: ["dcScheduleH"], message: "Requires a District of Columbia home" });
     if (
@@ -925,6 +984,11 @@ export function pruneDcDisabilityClaimants(s: UsScenario) {
 /** Parsing saved links uses exactly the same validation as edits. No coercion of blanks, null, or strings. */
 export function parseScenario(raw: unknown): UsScenario {
   const scenario = scenarioSchema.parse(raw);
+  if (
+    scenario.filingUnit.caRenterEligible === "one-spouse" &&
+    scenario.filingUnit.filingStatus !== "married-filing-jointly"
+  )
+    delete scenario.filingUnit.caRenterEligible;
   pruneDcDisabilityClaimants(scenario);
   return scenario;
 }

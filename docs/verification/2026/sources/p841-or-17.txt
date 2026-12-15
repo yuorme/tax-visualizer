@@ -1,0 +1,805 @@
+Title: OR-17 federal pension, railroad and special medical subtractions
+URL: https://www.oregon.gov/dor/forms/FormsPubs/publication-or-17_101-431_2025.pdf
+Fetched: 2026-12-14
+SHA-256 of the original: 3ccfb6b46d9e221cefa0f3f867d0799bb53192005486b90446d9205f2b9cc7f6
+Publication date modified: 2026-05-11
+PDF pages: 73-75,81-85 of 143
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 73 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 73
+Federal mortgage interest credit
+(ORS 316.716)
+[Subtraction code 320] [Modification code 607]
+If all of the following are true for you, you may have
+a subtraction for mortgage interest on your Oregon
+return:
+• You’re claiming a mortgage interest credit on your
+federal return,
+• You’re claiming your mortgage interest as an item-
+ized deduction on federal Schedule A,
+• You reduced your mortgage interest deduction by
+the federal mortgage interest credit, and
+• You’re claiming the same reduced amount of mort-
+gage interest on Schedule OR-A.
+Claim a subtraction for the amount of mortgage
+interest credit allowed on your federal return. Take
+the subtraction in the year of the payment even if the
+federal credit is carried forward.
+Example 1: Shawn and Phillip pay $5,000 in mortgage
+interest this year. They are entitled to a 50 percent
+credit, limited to $2,000, on their federal return. They
+claim the credit and reduce their itemized deduc-
+tion for mortgage interest to $3,000. They include the
+same $3,000 deduction on Schedule OR-A, and claim
+a $2,000 subtraction on Schedule OR-ASC.
+Example 2: Use the same facts as Example 1, except that
+Shawn and Phillip’s federal tax liability is $1,500. They
+claim $1,500 as a credit on their federal return, claim a
+deduction of $3,000 in mortgage interest on Schedule
+A, and have a $500 credit to carry over to next year.
+They include the $3,000 deduction on Schedule OR-A
+and subtract $2,000 on Schedule OR-ASC. They don’t
+have a carryforward amount for Oregon.
+Federal pension income
+[ORS 316.680(1)(e)]
+[Subtraction code 307]
+You may be able to subtract some or all of your tax-
+able federal pension included in federal income. This
+includes benefits paid to the retiree or the beneficiary.
+It doesn’t include disability payments if you haven’t
+attained the minimum retirement age. The subtrac-
+tion amount is based on the number of months of
+federal service or points earned for retirement before
+and after October 1, 1991:
+• If all of your months of federal service occurred or
+points were earned before October 1, 1991, subtract
+100 percent of the taxable federal pension income
+you reported on your federal return.
+• If you have no months of service or points earned
+before October 1, 1991, you can’t subtract any fed-
+eral pension.
+• If your service occurred or points were earned both
+before and after October 1, 1991, you will subtract
+a percentage of the taxable federal pension income
+you reported on your federal return.
+To determine your percentage, divide your months
+of service or points earned before October 1, 1991, by
+your total months of service or points earned. Round
+your percentage to three places (example: 0.4576 =
+45.8%). Once you determine the percentage, it will
+remain the same from year to year.
+Federal Thrift Savings Plan (TSP). Once a taxpayer
+is a retiree, withdrawals from federal TSP accounts
+are eligible for the subtraction based on dates of ser-
+vice. Withdrawals prior to retirement aren’t eligible
+because the taxpayer must be a retiree at the time of
+withdrawal to be eligible for the subtraction. If the
+taxpayer moves money from a TSP to another type of
+account, the account loses its character and is no lon-
+ger a federal pension. In this case, future withdraw-
+als wouldn't be eligible for the subtraction.
+Full-year residents. If you're eligible for the federal
+pension income subtraction, enter the amount on
+Schedule OR-ASC.
+Part-year residents. If you received the federal pen-
+sion income during the part of the year when you
+were a resident and you're eligible for the subtrac-
+tion, enter the amount on both the federal and Ore-
+gon lines of Schedule OR-ASC-NP. Include your fed-
+eral pension income received during the part of the
+year when you were a nonresident only if you were
+domiciled in Oregon during that time. If you were
+not domiciled in Oregon during the part of the year
+that you were a nonresident, exclude the income you
+received during that time from your Oregon income
+on your part-year return, and don't claim a subtrac-
+tion for any portion of that income.
+Nonresidents. Claim a subtraction for federal pen-
+sion income only if you reported it on your Oregon
+return. Oregon doesn’t tax your retirement income
+unless you have kept Oregon as your domicile. For
+more information, see “Income.”
+Subtractions
+
+--- PDF page 74 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 74
+Use this worksheet to determine your federal pension income subtraction amount:
+1. Federal pension income included in federal AGI. 1. $ ___________
+2. a. Months of service or points earned from _______
+(federal service start date) to October 1, 1991. a. ____ months*/points
+b. Months of service or points earned from _______
+(federal service start date) to _______ (federal
+service retirement date). b. ____ months**/points
+Divide the number of months or points on line a by the total number of months or
+points on line b. This is your federal pension subtraction percentage. Round the
+decimal three places and enter it here. 2. ___________
+3. Multiply line 1 by the decimal on line 2. This is your federal pension subtraction. 3. $ ___________
+* Federal service start date: If your federal service start date was the 1st through the
+15th of a month, include the entire month when counting federal service.
+If your federal service start date was the 16th through the end of a month, don’t
+include the first partial month of service. Start counting the months of federal service
+with the first full month.
+** Federal service retirement date: If your federal service retirement date was the 1st
+through the 15th of a month, don’t count this final partial month when counting the
+total months of federal service.
+If your retirement date was the 16th through the end of the month, include the entire
+month when counting the total months of federal service.
+Keep a copy of this worksheet with your permanent tax records. Use the same percentage from line 2 to
+determine your federal pension subtraction in future years.
+Example 1: Jared worked for the U.S. Department of Agriculture from May 1, 1977, until July 31, 2012. He
+worked a total of 423 months—173 months before October 1, 1991. This year, he received federal pension income
+of $65,000. He can subtract 40.9 percent (173 ÷ 423) or $26,585 (0.409 × $65,000) of his federal pension. Jared will
+continue to subtract 40.9 percent of his federal pension from Oregon income in future years.
+Example 2: Robin served in the U.S. Army Reserves from June 20, 1987 through May 18, 2012. As a retired mem-
+ber of the reserves, Robin’s service is easier measured by the retirement points she earned. Her Chronological
+Statement of Retirement Points shows that she earned 1,917 retirement points before October 1, 1991, out of a
+total 3,510. Robin received $25,000 in pension benefits this year. This worksheet shows how she will determine
+her federal pension subtraction.
+1. Federal pension income included in federal AGI. 1. $ 25,000
+2. a. Points earned before October 1, 1991. a. 1,917 points
+b. Total points earned. b. 3,510 points
+Divide the number of points on line a by the total number of points on line b.
+Round the decimal three places. This is Robin’s federal pension subtraction percentage. 2. 0.546
+3. Multiply line 1 by the decimal on line 2. This is Robin’s federal pension subtraction. 3. $ 13,650
+Federal tax credits (ORS 316.716)
+[Subtraction code 340] [Modification code 609]
+These credits are not related to individual health
+insurance premium credits allowed by the federal
+Affordable Care Act.
+To claim certain federal tax credits, such as the mort-
+gage interest credit or the employer credit for paid
+family leave allowed by IRC Section 45S, you must
+reduce your business expenses or itemized deduc-
+tions on your federal return by the amount of the
+credit you figured for the year. Oregon allows a
+subtraction for the amount reduced on your federal
+return. Subtract the entire reduction amount in the
+year you first claimed the federal credit, even if the
+federal credit is carried over.
+Subtractions
+
+--- PDF page 75 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 75
+Part-year residents and nonresidents. Report the
+reduction amount as a subtraction if the item you
+reduced was reported on a federal form or sched-
+ule other than Schedule A. If you were required to
+reduce an itemized deduction, report the reduction
+amount as a modification, not as a subtraction.
+Mortgage interest credit. Were you required to
+reduce your mortgage interest deduction because
+you claimed the federal mortgage interest credit? See
+“Federal mortgage interest credit” for detailed infor-
+mation about this subtraction.
+Health Coverage Tax Credit (HCTC). If you claimed
+this credit on your federal return, you might be
+allowed a subtraction on your Oregon return. This
+credit isn’t related to the premium credit allowed
+by the federal Affordable Care Act. Oregon allows
+a subtraction or modification for the self-employed
+health insurance deduction or itemized deductions
+you couldn’t claim on your federal return because
+you claimed the HCTC.
+Part-year residents and nonresidents doing business
+in Oregon. If your federal credit is related to a busi-
+ness operated entirely in Oregon, don’t prorate your
+subtraction. If the credit is related to a business not
+operated solely in Oregon, you must prorate your sub-
+traction. Use this formula to determine the amount to
+subtract on the Oregon line on Schedule OR-ASC-NP:
+Sales in Oregon × Expenses not allowed
+on your federal returnSales everywhere
+Enter the expenses not allowed on your federal return
+on the federal line on the schedule.
+Partnerships and S corporations. If your federal
+credit is from a partnership or S corporation, you may
+subtract a percentage of the expenses not deductible
+on your federal partnership or S corporation return.
+This amount will usually be the same as the percent-
+age of total partnership or S corporation income you
+report on your return. Nonresidents or part-year resi-
+dents must use the percentage explained in the previ-
+ous paragraph to further prorate the expenses.
+Film production labor rebate
+(ORS 316.698)
+[Subtraction code 336]
+Companies producing commercials, television shows,
+or movies in Oregon may be eligible for a cash rebate
+against payroll taxes if they qualify for the Greenlight
+Oregon Labor Rebate (GOLR) program. This program
+is administered by the Oregon Film and Video Office.
+Visit their website, www.oregonfilm.org, for more
+information.
+You may subtract the amount of your GOLR rebate to
+the extent that it is included in your federal income.
+First-time home buyer savings
+account (FTHBSA) contributions and
+earnings (ORS 316.798, 316.800)
+[Subtraction code 361]
+Oregon allows a subtraction for amounts you depos-
+ited during the tax year into a designated FTHBSA,
+along with any earnings on your deposits.
+Who may claim the subtraction?
+This subtraction can be claimed by an account holder
+of a designated FTHBSA who makes deposits into or
+has earnings from the FTHBSA.
+An account holder may open an FTHBSA to save for
+their own home purchase or to help a qualified ben-
+eficiary save for a purchase. If the FTHBSA is opened
+on behalf of a qualified beneficiary, only the account
+holder may claim the subtraction.
+See the instructions for Form OR-HOME for more
+information on qualified beneficiaries and account
+requirements.
+What are the requirements?
+An FTHBSA can be opened at any financial institu-
+tion authorized to do business in Oregon. Account
+holders must fill out Form OR-HOME when opening
+an account. Money deposited in the account must be
+used to pay eligible costs of buying a single-family
+home within 10 years of opening the account.
+What costs are eligible?
+You must use your FTHBSA funds to pay costs asso-
+ciated with the purchase of a single-family home in
+Oregon by a person who hasn’t bought or owned a
+home in the three years prior to the purchase. The
+purchase can be made by you or by a qualified ben-
+eficiary that you designate. Eligible costs include:
+• Down payment.
+• Title insurance and other closing costs.
+• Realtor commissions.
+• Appraisal and inspection fees.
+• Loan origination fees.
+What’s the tax benefit of my FTHBSA?
+For 2025, up to $6,125 in deposits and earnings for the
+year may be subtracted by an individual filer each
+year—up to $12,245 each year if you’re filing a joint
+return—for up to ten years or an aggregate total of
+$50,000. The annual limit is adjusted each year for
+inflation. The maximum subtraction amount is lim-
+ited by your federal AGI as shown in Table 10. Note:
+Subtractions
+
+--- PDF page 81 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 81
+were previously taxed, even if you have received dis-
+tributions before becoming an Oregon resident.
+No subtraction is allowed for interest or other invest-
+ment income from your contributions, or for contri-
+butions that weren’t previously taxed.
+A statement showing the contributions you made
+when you were a nonresident and the amounts that
+were deducted on your federal returns but taxed on
+your state income tax returns will help you figure
+your subtraction. Keep this statement with your tax
+records.
+Example 1: Peggy was a California resident when she
+made contributions to her employer-based retirement
+plan. She deducted the contributions on both her fed-
+eral and California returns. After Peggy became an
+Oregon resident, she started taking retirement dis-
+tributions. Because Peggy’s contributions weren’t
+taxed on her California returns, she can’t take the
+subtraction.
+Example 2: Ronald was a Kansas resident when he
+made contributions to the state’s public employee
+retirement fund. He deducted the contributions
+on his federal returns, but his contributions were
+included in income on his Kansas income tax returns.
+Ronald became an Oregon resident and this year he
+started taking distributions from his retirement plan.
+Because his contributions were previously taxed by
+Kansas, Ronald can take the subtraction. He can take
+the subtraction each year until the total amount of his
+previously taxed contributions has been recovered.
+Example 3: Harley was a Washington state resident
+when she made contributions to a traditional IRA.
+Her contributions were deducted on her federal
+return. Because Washington doesn’t have a state
+income tax, she didn’t pay state income tax on the
+contributions. Last year she became an Oregon resi-
+dent, and this year she started taking distributions
+from her IRA account. Harley can’t take the subtrac-
+tion because her contributions weren’t previously
+taxed by another state.
+Example 4: Bill was a California resident when he
+made contributions to a Roth IRA. The contribu-
+tions were not deducted on his federal or California
+returns. Bill is 65 years old and became an Oregon
+resident last year. He began taking distributions
+this year from the Roth IRA account, which he held
+for more than five years. Because he meets the age
+and holding requirements for his Roth IRA, his dis-
+tributions aren’t included in his federal income. He
+can’t take the subtraction because the income isn’t
+included in his federal AGI, it wasn’t previously
+taxed by the other state, and it wasn’t deducted on
+his federal return.
+For additional examples, see OAR 150-316-0230.
+Previously taxed IRA conversions
+[ORS 316.680(1)(f)]
+[Subtraction code 348]
+Oregon allows a subtraction for converting a tra-
+ditional IRA to a Roth IRA, if the IRA is taxed by
+another state. You must include the payments in fed-
+eral taxable income to claim the subtraction.
+Example: Susan lived in New York in March of last
+year, when she converted her $100,000 traditional IRA
+to a Roth IRA. In September, she moved to Oregon.
+New York state will tax her IRA when she becomes a
+nonresident. Susan can subtract the amount included
+in federal income when she files her Oregon tax
+return.
+Psilocybin business expenses
+[ORS 316.680(1)(j)]
+[Subtraction code 385]
+Did you operate a business as a manufacturer or
+seller of psilocybin products, an operator of a psilo-
+cybin service center, or a facilitator of psilocybin ser-
+vices licensed by the Oregon Health Authority (OHA)
+under ORS Chapter 475A? If so, you may subtract cer-
+tain business expenses on your Oregon return that
+you can’t deduct on your federal return due to IRC
+Section 280E.
+IRC Section 280E keeps you from deducting busi-
+ness expenses on your federal return, other than the
+cost of goods sold, if your business involves the cul-
+tivation, manufacture, distribution, or sale of certain
+controlled substances. Oregon law, however, allows
+a subtraction for the same ordinary and necessary
+expenses you incur for your business that are allowed
+for other types of businesses operating in this state. If
+the expense would have been allowed for federal pur-
+poses, but your business falls within the Controlled
+Substances Act (21 U.S.C. Sections 801 et seq.), you are
+allowed a subtraction on your Oregon return.
+See the instructions for the appropriate federal
+schedule for determining the net income from your
+business to be reported on your federal return. The
+schedule showing income after allowable federal
+deductions is submitted with your federal return.
+Complete a second Oregon-only schedule to deter-
+mine the expense amount you can subtract on your
+Oregon return. Report this amount on Schedule
+OR-ASC, Section B or Schedule OR-ASC-NP, section
+C. Keep the Oregon-only schedule with your tax
+records.
+Example 1: Doug has a business licensed by the OHA
+to manufacture and sell psilocybin products to licensed
+Subtractions
+
+--- PDF page 82 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 82
+psilocybin service centers. His gross sales for the year
+totaled $100,000. After deducting $20,000 in cost of
+goods sold, his gross profit was $80,000, which he
+reported as business income on his federal Schedule C.
+Along with paying the cost of the goods he sold, Doug
+had other ordinary and necessary business expenses.
+He completed a second Schedule C for Oregon only
+and determined that his expenses, other than cost of
+goods sold, totaled $15,000. He claimed this amount
+as a subtraction on Schedule OR-ASC.
+Example 2: Eleanor grows mushrooms containing psi-
+locybin in her basement and sells them to her friends.
+This year, she made $40,000 from these sales. She spent
+$3,000 on cost of goods sold during the year, and another
+$15,000 in other ordinary and necessary business
+expenses. Eleanor doesn’t have a license to manufacture
+or sell psilocybin products in Oregon, but she must file
+federal and Oregon tax returns to report her income.
+On her federal return, she must report $40,000 in gross
+income and can deduct $3,000 for the cost of the goods
+she sold. She can’t deduct her other business expenses
+on her federal return. Eleanor also can’t take an Oregon
+subtraction for those other business expenses because
+she doesn’t have a license issued by the OHA.
+PTE-E tax refund included on entity-
+level federal return (ORS 305.100)
+[Subtraction code 387]
+If you’re a member of a PTE that made the election to
+pay Oregon’s PTE-E tax for a prior year, you may be able
+to claim this subtraction if:
+• The PTE deducted the PTE-E tax on its federal
+return;
+• You reported an addition for your distributive
+share of the deducted amount on your own return;
+• The PTE later received a refund of some or all of the
+deducted PTE-E tax; and
+• You included some or all of your distributive share
+of the refunded tax in your federal taxable income.
+Your subtraction is limited to the amount of the refund
+that you included on your federal return.
+Public Safety Memorial Fund
+award [ORS 316.680(1)(g)]
+[Subtraction code 329]
+Amounts awarded to you by the Public Safety Memo-
+rial Fund Board may be subtracted from Oregon
+income. The award must be included in federal tax-
+able income to claim the subtraction.
+Public Safety Memorial Fund Awards are for public
+safety officers with certain job-related permanent total
+disabilities. These awards are also available to family
+members of a public safety officer who is killed in the
+line of duty or while interceding in a crime.
+Railroad Retirement Board
+benefits (ORS 316.054)
+[Subtraction code 330]
+The Railroad Retirement Act of 1974 prohibits states
+from taxing certain railroad benefits. This act per-
+tains to all benefits issued by the Railroad Retirement
+Board (RRB). Oregon allows a subtraction for Tier 1
+RRB benefits (the same as for Social Security benefits).
+The subtraction has been extended by administrative
+rule to the other supplemental RRB benefits including
+Tier 2, windfall, vested dual, supplemental annuities,
+unemployment, and sickness (OAR 150-316-0065).
+Tier 1 benefits. Tier 1 benefits are reported like Social
+Security on your federal return. Subtract these ben-
+efits with Social Security on the Oregon return.
+Tier 2, windfall, vested dual, supplemental annuities,
+unemployment and sickness paid by the RRB. These
+benefits are reported as wages or on the private pen-
+sion line of your federal return. Subtract these ben-
+efits on Schedule OR-ASC, section B or Schedule OR-
+ASC-NP, section C.
+Other benefits. A retired railroad employee may
+receive other retirement benefits from their employer.
+Benefits paid by private railroad employers are pri-
+vate pensions taxed the same on both the federal and
+Oregon returns. There is no Oregon subtraction for
+retirement benefits paid by private railroad employers.
+Only benefits paid by the RRB qualify for the subtrac-
+tion. RRB benefits are reported on Form 1099, except
+for sickness benefits, which are reported on Form
+W-2. All 1099s issued by the RRB, other than 1099-G
+for RRB unemployment benefits, are labeled Form
+RRB-1099-R. More information on RRB benefits is
+available on the board’s website at www.rrb.gov.
+Scholarship awards used for
+housing expenses (ORS 316.846)
+[Subtraction code 333]
+You can subtract scholarships used for housing
+expenses from Oregon income. You must include the
+scholarship in federal taxable income for the year to
+claim the subtraction.
+You can claim the subtraction if the scholarship was
+awarded to you or your dependent. You can subtract
+Subtractions
+
+--- PDF page 83 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 83
+only the amount used for housing expenses for the
+scholarship recipient. The recipient must attend an
+accredited community college, college, university, or
+other institution of higher education.
+You must reduce your subtraction if you’re claim-
+ing the same housing expenses as a deduction on
+your return. Your subtraction can’t be more than the
+amount of scholarship income included in federal
+taxable income. There is no carryforward allowed.
+Social Security benefits
+(ORS 316.054)
+Oregon doesn’t tax Social Security benefits. Any
+Social Security benefits included in your federal AGI
+are subtracted on your Oregon return.
+Special Oregon medical
+(ORS 316.693)
+[Subtraction code 351]
+You may qualify for the special Oregon medical sub-
+traction if:
+• You or your spouse turned 66 by the end of the tax year;
+• Your federal AGI doesn’t exceed $200,000 ($100,000
+if your filing status is single or married filing sepa-
+rately); and
+• You or your spouse have qualifying medical or
+dental expenses.
+Medical or dental expenses qualify if they can be
+included in itemized deductions. See IRS Publica-
+tion 502, Medical and Dental Expenses, to see which
+expenses qualify.
+You can’t subtract expenses:
+• For anyone under age 66;
+• For dependents, regardless of their age; or
+• That are deducted elsewhere on your return.
+Table 11. Special Oregon medical subtraction—
+maximum amount
+If your filing
+status is:
+And your federal adjusted
+gross income from Form
+OR-40, line 7 or Form
+OR-40-N or OR-40-P, line
+29F is:
+Then your
+maximum
+allowable
+medical
+subtraction
+per qualifying
+taxpayer is:at least—
+but less
+than—
+Married filing
+jointly, Head
+of household,
+Qualifying
+surviving
+spouse
+0 $50,000 $1,800
+$50,000 $100,000 $1,400
+$100,000 $200,001 $1,000
+$200,001 or more 0
+Single or
+Married filing
+separately
+0 $25,000 $1,800
+$25,000 $50,000 $1,400
+$50,000 $100,001 $1,000
+$100,001 or more 0
+The maximum amount you can subtract for each
+qualifying person is shown in Table 11. Use the table
+and the Special Oregon medical subtraction work-
+sheet to determine the amount of your subtraction.
+Shared expenses. Did you have medical and/or
+dental expenses for more than one person? If so,
+you must determine which expenses belong to each
+qualifying taxpayer. Start by totaling all expenses
+for each qualifying taxpayer. If you have expenses
+that are for more than one person, such as premiums
+for a shared insurance policy, split the expenses by
+the most reasonable method. A reasonable method
+for splitting the shared costs of an insurance policy
+includes splitting the total cost of the policy by the
+number of individuals covered. For example, divide
+the premiums for an insurance policy covering two
+adults by two. If the number of children covered on
+an insurance policy doesn’t affect the price of the pol-
+icy, it’s reasonable to count all children on the policy
+as one individual. For example, the cost of insurance
+premiums for a policy covering two adults and four
+children can be divided by three.
+Example 1: Chloe and Sam were ages 67 and 62 at the end
+of the tax year. They filed a joint return with one depen-
+dent (Sam’s mother), federal AGI of $55,000, and itemized
+deductions for Oregon. During the tax year they paid
+$5,700 in medical expenses. Of that, they paid $1,300 for
+Chloe’s expenses and $1,100 for Sam’s expenses. They
+also paid $1,300 for Sam’s mother and $2,000 in premi-
+ums for a joint insurance policy for Chloe and Sam. Only
+Chloe’s expenses of $2,300 ($1,300 + $1,000 for half of
+the insurance premiums) qualify for the special Oregon
+medical subtraction because Sam doesn’t meet the age
+requirement and Sam’s mother is a dependent.
+Example 2: Peter turned 66 during the tax year. He’s
+self-employed and itemizes his deductions for Oregon.
+Peter claimed $3,200 in medical expenses on Schedule
+OR-A. He also deducted 100 percent of his self-employed
+health insurance premiums, totaling $2,500, on his fed-
+eral return. Only the $3,200 in medical expenses Peter
+claimed on Schedule OR-A will be used to calculate
+his special Oregon medical subtraction because they
+haven’t been fully deducted. The worksheet will help
+him calculate the amount of his subtraction.
+Special Oregon medical subtraction
+worksheet instructions
+Line 1: Enter each person’s qualifying medical and den-
+tal expenses that you’re claiming as itemized deductions
+Subtractions
+
+--- PDF page 84 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 84
+on Schedule OR-A. Enter your expenses in column (A)
+and your spouse’s expenses in column (B). If you’re not
+including medical expenses in your Oregon itemized
+deductions or you’re claiming the standard deduction
+on your Oregon return, skip lines 2–4, enter the amount
+from line 1 on line 5, and go to line 6.
+Line 2: Enter the total medical and dental expenses
+you’re claiming as an itemized deduction (Schedule
+OR-A, line 1), even if they are for a spouse or depen-
+dent whose expenses don’t qualify.
+Line 3: Line 1 divided by line 2. Round to three deci-
+mal places. For example, 0.7308 is rounded to 0.731.
+Line 4: Enter the lesser of the amount you entered on line
+2, above, or the amount on line 3 of your Schedule OR-A.
+Line 5: Multiply line 3 by line 4 and round to whole
+dollars. (For example: $101.49 is rounded to $101.)
+Line 6: Enter the maximum allowable medical sub-
+traction for your filing status and federal AGI from
+Table 11. Don’t enter more than $1,800 in each column.
+Line 7: Enter the smaller of line 5 or line 6.
+Line 8: Combine the amounts from line 7, columns (A)
+and (B). This is your special Oregon medical subtraction.
+Full-year residents. Enter the amount from line 8 on
+Schedule OR-ASC, section B.
+Part-year residents and nonresidents. Enter the full
+amount from line 8 on both the federal and Oregon
+lines on Schedule OR-ASC-NP, section C.
+Special Oregon medical subtraction worksheet:
+Column Column
+(A) (B)
+You Spouse
+1. Medical and dental
+expenses for each
+qualifying taxpayer. 1. $ $
+2. Total medical and
+dental expenses claimed
+(Schedule OR-A, line 1). 2. $ $
+3. Line 1 divided by line 2.
+Round to three decimal
+places. 3.
+4. Enter the smaller of
+line 2, above, or
+Schedule OR-A, line 3. 4. $ $
+5. Line 3 multiplied by
+line 4. Round to the
+nearest dollar. 5. $ $
+6. Maximum allowable
+medical subtraction
+from Table 11. 6. $ $
+7. Enter the smaller of
+line 5 or line 6. 7. $ $
+8. Combine the amounts
+from line 7, columns (A)
+and (B). This is your
+special Oregon medical
+subtraction. 8. $
+Example 3: Leah and Tyler are ages 67 and 61 at the
+end of the tax year. They file a joint return with fed-
+eral AGI of $45,000 and itemize their deductions for
+Oregon. During the year, they paid $4,700 in medi-
+cal and dental expenses claimed on Schedule OR-A,
+line 1. Of that, $1,600 are Leah’s expenses, $2,000 are
+Tyler’s expenses, and $1,100 are premiums for a medi-
+cal insurance policy covering both of them. Only
+Leah’s expenses qualify for the special Oregon medi-
+cal subtraction because only she met the age require-
+ment. Leah’s expenses are $1,600 plus $550 for her
+share of the premiums for a total of $2,150. Leah and
+Tyler will use the special Oregon medical subtraction
+worksheet to calculate their subtraction as follows:
+Column Column
+(A) (B)
+Leah Tyler
+1. Medical and dental
+expenses for each
+qualifying taxpayer. 1. $ 2,150 $
+2. Total medical and
+dental expenses claimed
+(Schedule OR-A, line 1). 2. $ 4,700 $
+3. Line 1 divided by line 2.
+Round to three decimal
+places. 3. 0.457
+4. Enter the smaller of
+line 2, above, or
+Schedule OR-A, line 3. 4. $ 3,375 $
+5. Line 3 multiplied by
+line 4. Round to the
+nearest dollar. 5. $ 1,542 $
+6. Maximum allowable
+medical subtraction
+from Table 11. 6. $ 1,800 $
+7. Enter the smaller of line
+5 or line 6. 7. $ 1,542 $
+8. Combine the amounts
+from line 7, columns (A)
+and (B). This is your
+special Oregon medical
+subtraction. 8. $ 1,542
+Leah and Tyler will claim $1,542 on Schedule OR-ASC.
+Subtractions
+
+--- PDF page 85 of 143 ---
+
+150-101-431 (Rev. 01-29-26) 85
+Example 4: Kenneth and Sophia were both age 66 at
+the end of the tax year. They file a joint return with fed-
+eral AGI of $78,000. Kenneth and Sophia had $12,300
+in unreimbursed medical and dental expenses dur-
+ing the year. They are self-employed and claimed
+$3,400 for self-employed health insurance premiums
+on their federal return. They claimed the remaining
+$8,900 on line 1 of Schedule OR-A. Of this amount,
+$1,200 was for Kenneth’s expenses and $7,700 was
+for Sophia’s expenses. Kenneth and Sophia calculate
+their special Oregon medical subtraction as follows:
+Column Column
+(A) (B)
+Kenneth Sophia
+1. Medical and dental
+expenses for each
+qualifying taxpayer. 1. $ 1,200 $ 7,700
+2. Total medical and
+dental expenses claimed
+(Schedule OR-A, line 1). 2. $ 8,900 $ 8,900
+3. Line 1 divided by line 2.
+Round to three decimal
+places. 3. 0.135 0.865
+4. Enter the smaller of
+line 2, above, or
+Schedule OR-A, line 3. 4. $ 5,850 $ 5,850
+5. Line 3 multiplied by
+line 4. Round to the
+nearest dollar. 5. $ 790 $ 5,060
+6. Maximum allowable
+medical subtraction
+from Table 11. 6. $ 1,400 $ 1,400
+7. Enter the smaller of line
+5 or line 6. 7. $ 790 $ 1,400
+8. Combine the amounts from
+line 7, columns (A) and
+(B). This is your special
+Oregon medical
+subtraction. 8. $ 2,190
+Because Kenneth and Sophia were able to deduct the
+entire amount of their self-employed health insurance
+premiums on their federal return, they don’t include
+that amount in the calculation for their special Oregon
+medical subtraction. Their subtraction is limited to the
+lesser of the amount allowed from the table for each
+individual, or their own medical expenses that haven’t
+been previously deducted. Kenneth and Sophia’s
+subtraction is $2,190 ($790 of Kenneth’s expenses that
+haven’t been previously deducted, and $1,400, the
+maximum amount allowed Sophia).
+Example 5: Margaret is age 67 at the end of the tax year.
+She’s single and has a federal AGI of $27,000. During
+the year, Margaret paid $1,200 in qualifying medical
+expenses for herself, and $1,600 in medical expenses
+for her dependent 9-year-old granddaughter. Margaret
+doesn’t itemize her deductions because her standard
+deduction is greater than her itemized deductions for
+Oregon. Margaret uses the worksheet to calculate her
+special Oregon medical subtraction as follows:
+Column Column
+(A) (B)
+Margaret Spouse
+1. Medical and dental
+expenses for each
+qualifying taxpayer. 1. $ 1,200 $
+2. Total medical and
+dental expenses claimed
+(Schedule OR-A, line 1). 2. $ $
+3. Line 1 divided by line 2.
+Round to three
+decimal places. 3.
+4. Enter the smaller of line
+2 above, or Schedule
+OR-A, line 3. 4. $ $
+5. Line 3 multiplied by
+line 4. Round to the
+nearest dollar. 5. $ 1,200 $
+6. Maximum allowable
+medical subtraction
+from Table 11. 6. $ 1,400 $
+7. Enter the smaller of
+line 5 or line 6. 7. $ 1,200 $
+8. Combine the amounts from
+line 7, columns (A) and (B).
+This is your special Oregon
+medical subtraction. 8. $ 1,200
+The medical expenses paid by Margaret for her
+9-year-old granddaughter don’t qualify for the sub-
+traction because she is a dependent.
+Example 6: Same as Example 5, except that Margaret
+isn’t an Oregon resident. She enters $1,200 on both the
+federal and Oregon lines of Schedule OR-ASC-NP,
+section C.
+State and local government bond
+interest (ORS 316.056, 381.740)
+[Subtraction code 317]
+You can subtract interest or dividends on obligations
+of counties, cities, districts, ports, or other public or
+municipal corporations or political subdivisions of
+Oregon to the extent included for federal income
+Subtractions

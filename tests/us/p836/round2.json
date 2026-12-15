@@ -1,0 +1,13 @@
+{
+  "ar": {
+    "state": 371,
+    "total": -7131.45,
+    "alternatives": [371, 400, 404],
+    "regular": {
+      "head two children last row": { "line28": 26530, "schedule": 615, "credits": [[116, 116, 55, 55]], "state": 444 },
+      "joint two children last row": { "line28": 31160, "schedule": 785, "credits": [[116, 116, 0, 0]], "state": 669 }
+    }
+  },
+  "ms": { "ordinary": 13109.5, "taxable": 13349.5, "boundary": 7932 },
+  "al": [18355.75, 18372.75, 18362.75]
+}

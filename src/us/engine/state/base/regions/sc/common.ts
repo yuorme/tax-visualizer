@@ -90,9 +90,9 @@ export function roundedSpouseIncomes(input: StateBaseInput) {
   );
 }
 
-export function reconciledSpouseIncomes(input: StateBaseInput) {
+export function reconciledSpouseIncomes(input: StateBaseInput, total = wageIncome(input).adjustedGrossIncome) {
   const incomes = roundedSpouseIncomes(input);
-  incomes[0] += wageIncome(input).adjustedGrossIncome - incomes.reduce((sum, value) => sum + value, 0);
+  incomes[0] += total - incomes.reduce((sum, value) => sum + value, 0);
   return incomes;
 }
 

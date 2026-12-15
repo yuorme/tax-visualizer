@@ -356,6 +356,8 @@ test("all 51 jurisdictions report their modeled awards or the deferred program f
 for (const home of ["US-CA", "US-WI"] as const)
   test(`${home} evaluates care before whole-dollar rounding or liability limits`, () => {
     const s = household(home, { wages: [0], tenure: "owner", dependents: [child(5)] });
+    // With zero wages, rule out a separate Schedule H disability claim for this care-only example.
+    if (home === "US-WI") s.filingUnit.wiHomesteadDisabled = false;
     const person = { personId: "child-5", ageAtCare: 5, residenceTestMet: false, netExpenses: 0.01 };
     s.filingUnit.dependentCare = { persons: [person] };
     const baseline = stateResult(s).income.federal.additionalLines;

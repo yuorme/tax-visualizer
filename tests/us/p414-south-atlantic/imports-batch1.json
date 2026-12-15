@@ -18,14 +18,14 @@
     {
       "path": "data/us/2026/south-atlantic/GA.yaml",
       "sha256": "46047da8d5b2a5f553d4f48b396727e02e1cec8ca36d173ebacc26db31f2dd48",
-      "productionSha256": "4e77b01b087d8b289005ccc88654e346513ba57327921c98f002e403d06ce695",
-      "change": "#586 review; #765 dependent care"
+      "productionSha256": "701bfbfb073535a5cb3a367c5a59564229dcf51549be98b629e73c517da71839",
+      "change": "#586 review; #765 dependent care; #843 seniors"
     },
     {
       "path": "data/us/2026/south-atlantic/NC.yaml",
       "sha256": "501920e68ea2939178701dab64d6046d12d38e897380d8e15ea730e314ee9112",
-      "productionSha256": "fc4fba41609ddaaa526fc7a0fb77852065d699885f10397e95c0021e0ebc89aa",
-      "change": "#586 review"
+      "productionSha256": "bb0f99af6e0d9d845c7cf0025654b7d47da3fbed010a3c282002061ce661180d",
+      "change": "#586 review; #843 seniors"
     },
     {
       "path": "tests/us/p4-sa/inputs/derive/DE-driving.json",

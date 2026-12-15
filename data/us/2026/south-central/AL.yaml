@@ -6,7 +6,7 @@ incomeTax:
     status: available
     programs:
       - id: al-base
-        program: al-sliding-standard-or-itemized
+        program: al-resident-base-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -18,6 +18,7 @@ incomeTax:
           - married-filing-separately
         evidence:
           sources:
+            - p836-al-rs
             - p4-sc-al-full-return
             - p4-sc-al-withholding
             - p581-irs-withholding
@@ -30,6 +31,8 @@ incomeTax:
             transfer, special scholarship gifts or other narrow entitlements; care expenses zero under #425.
             IRS Publication 15 pp. 29–30 supports the employee FICA withholding used for Schedule A line 6."
         params:
+          senior-age: { status: available, value: 65, unit: years, evidence: &senior { sources: [p836-al-rs, p836-al-age], vintage: "2025", basis: published, estimated: false } }
+          retirement-exclusion: { status: available, value: 6000, unit: USD/year, evidence: *senior }
           wage-starting-point: wages-less-section125-health-and-traditional401k; state-AGI-before-state-deductions
           state-election-independent-of-federal: true
           separate-spouses-must-match-itemization: true
@@ -1100,10 +1103,26 @@ employeePayroll:
           evidence: *a13
         reason: No mandatory employee payroll program for the launch common case.
 housingCredits:
-  status: inapplicable
-  reason: Ordinary homestead relief is already in ACS paid taxes; no separate renter/owner income-tax credit
-    identified for an ordinary working household.
-  evidence: *a5
+  status: available
+  programs:
+    - id: al-senior-parcel
+      program: al-senior-parcel-v1
+      stage: housing-credit
+      effective: { from: 2026-01-01, through: 2026-12-31 }
+      filingStatuses: [single, head-of-household, married-filing-jointly]
+      evidence: &parcel
+        sources: [p836-al-home]
+        vintage: "2026"
+        basis: published
+        estimated: false
+      params:
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Alabama state, county and school homestead exemptions
+        # The assessor reduces the bill. There is no separate return credit.
+        model-enabled: false
+        income-limit: { status: available, value: 12000, unit: USD/year, evidence: *parcel }
+        county-exemption: { status: available, value: 2000, unit: USD, evidence: *parcel }
+        low-income-exemption: { status: available, value: 5000, unit: USD, evidence: *parcel }
 localIncome:
   status: available
   countyEffectivePercentOfGross:

@@ -18,7 +18,9 @@ function personalAmount(input: CreditInput, { base }: SelectedCreditUnit, params
   const dependents = base.adultIds.includes(input.filingUnit.adults[0].id) ? input.filingUnit.dependents : [];
   const { confirmed, unresolved, reason } = arkansasDependentClaims(dependents);
   if (unresolved) throw new CoverageError("filingUnit.dependents", reason);
-  return adult + confirmed * number(params, "dependent-credit", "USD/year");
+  const extra = base.returnLines.arAdditionalBoxes;
+  const additional = extra ? extra * number(params, "additional-box-credit", "USD/year") : 0;
+  return adult + additional + confirmed * number(params, "dependent-credit", "USD/year");
 }
 
 export function additionalAmount({ base, schedule }: SelectedCreditUnit, params: Fields): number {

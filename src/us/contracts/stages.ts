@@ -99,12 +99,37 @@ export interface JurisdictionInputs {
   /** The bill comes from an explicit, already relieved senior launch parcel. */
   seniorLaunchParcel?: true;
   ordinaryPrivatePension?: boolean;
+  wiRestrictedRetirement?: boolean;
+  wiMaximumTransport?: boolean;
+  wiSeparateHeat?: boolean;
+  wiNoHomestead?: boolean;
+  wiDisabledClaim?: boolean;
+  wiPropertyTaxPaid?: number;
+  /** Household and filed-line comparisons set these only while pricing missing facts. */
+  wiLaunchClaims?: true;
+  midwestClaimBound?: true;
+  mnDisabledClaim?: boolean;
+  mnMaximumBox5?: boolean;
+  mnMarriageBound?: "minimum" | "maximum";
+  midwestPensions?: Record<string, "ordinary" | "railroad" | "military" | "public">;
   westLaunchClaims?: true;
+  /** An enclosing return compares uncertain facts after all credits and deductions. */
+  westPricing?: true;
   coDisabilityBenefitsRuledOut?: boolean;
   mtRefundsReceived?: number;
   /** Endpoints for comparing fully priced elections when the household lacks the actual facts. */
   pensionFullyExempt?: true;
+  /* A numeric bound is an intermediate additional pension subtraction, in whole dollars. */
+  saRetirementBound?: "ordinary" | "maximum" | number;
+  southCentralPensions?: Record<string, "ordinary" | "railroad" | "military" | "taxable">;
+  /** Part of an unclassified payment that is fully exempt, before applying recipient limits. */
+  southCentralExemptShare?: Record<string, number>;
   westRetirementBound?: "minimum" | "maximum";
+  /** Price partial service where OR-ASC 811 stops growing, or just the younger spouse's taxable pension. */
+  orPensionCase?: "credit-limit" | "younger-only";
+  /** Interior probes of missing Oregon expenses and pre-1991 service, between the two filed endpoints. */
+  orMedicalFraction?: number;
+  orServiceFraction?: number;
   mtMaximum2ec?: number;
   utRenterClaim?: { priorIncome: number; priorQualifyingRent: number; survivingSpouse?: boolean };
   annualQualifyingRent: ResolvedInput<"USD/year">;
