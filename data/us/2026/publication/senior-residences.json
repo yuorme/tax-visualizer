@@ -68,6 +68,15 @@
       "owner": "Full-year housesite listed at $250,000. Education 1.2% and municipal 0.4%, appraisal ratio and spending adjustment both 1. Prior qualifying incomes $150,000, no credits on bills paid this year. Current HI-144 affects a later bill. Private pension only.",
       "renter": "Private pension, no other income, unsubsidized full-year rental. Statewide population-weighted county credit includes 75% of nontaxable benefits in income."
     },
+    "US-DC": {
+      "levies": [{ "taxableValue": 600000, "mills": 8.5 }],
+      "billCredit": 2550,
+      "ordinaryPrivatePension": true,
+      "dcAnnualLease": 14400,
+      "sources": ["p702-dc-47-812", "p702-dc-47-850", "p702-dc-47-863", "p702-dc-47-864", "p702-dc-property-rates", "p414-dc-schedule-h"],
+      "owner": "Full-year Class 1A home, at least half owned by the senior. Assume $44,000 prior household AGI, approved full-year relief and $600,000 taxable after homestead and assessment cap. At 8.5 mills less 50%, $2,550 owed and paid. No deferral or other credits.",
+      "renter": "Assume one full-year taxable private DC lease at $1,200 per month, no subsidy or supplement, and the first filer paying the full rent. Enter rent, payer shares and subsidy status for a different lease."
+    },
     "US-AZ": {
       "levies": [{ "taxableValue": 20000, "mills": 80 }],
       "sources": ["p826-az-freeze", "p826-az-claim"],

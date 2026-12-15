@@ -23,7 +23,9 @@ import {
   socialSecurityMaxTaxableRate,
 } from "../federal/seniors.ts";
 import { fixedCellReturns, materialSalesRange, priceSalesCells } from "../household/sales-table.ts";
+import { resolveSeniorProperty, seniorHouseholdProgram } from "../household/senior-property.ts";
 import { resolveIndianaCountyTax } from "../state/base/regions/mw/indiana.ts";
+import { dcBillReason, needsDcNetBill } from "../state/dc/property.ts";
 import { neLaunchPtcPayment, unknownPtcPayment } from "../state/ne/ptc.ts";
 import { decimalProduct } from "../wage-arithmetic.ts";
 import { michiganCityTax } from "./michigan-city.ts";
@@ -425,7 +427,15 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
     ...(overrides?.miHomeHeating && { miHomeHeating: overrides.miHomeHeating }),
     ...(overrides?.ctVehiclePropertyTaxPaid && { ctVehiclePropertyTaxPaid: overrides.ctVehiclePropertyTaxPaid }),
     ...(overrides?.ndPropertyRelief && { ndPropertyRelief: overrides.ndPropertyRelief }),
-    ...(overrides?.dcScheduleH && { dcScheduleH: overrides.dcScheduleH }),
+    ...(overrides?.dcIncomeTaxPaid !== undefined && { dcIncomeTaxPaid: overrides.dcIncomeTaxPaid }),
+    ...(overrides?.dcDisabledOwner && { dcDisabledOwner: true }),
+    ...(overrides?.dcDisabilityClaimants && { dcDisabilityClaimants: overrides.dcDisabilityClaimants }),
+    // Schedule A can include an earlier assessment paid after the taxpayer moved out.
+    ...(overrides?.dcPropertyTaxPaid !== undefined && {
+      dcPropertyTaxPaid: overrides.dcPropertyTaxPaid,
+    }),
+    ...(overrides?.dcScheduleH &&
+      Object.values(overrides.dcScheduleH).some(v => v !== undefined) && { dcScheduleH: overrides.dcScheduleH }),
     ...(overrides?.marylandLocality && { marylandLocality: overrides.marylandLocality }),
     ...(overrides?.mnPaidLeaveWithheld !== undefined && { mnPaidLeaveWithheld: overrides.mnPaidLeaveWithheld }),
     ...(overrides?.mnPaidLeaveEmployerPickup !== undefined && {
@@ -500,11 +510,17 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
       "Enter the Indiana property bill after senior or blindness relief (#696)",
     );
   // The final DC lease determines Schedule H. Tax paid on the former home still enters the ledger and Schedule A.
-  const housing = overrides?.dcScheduleH;
+  const housing = inputs.dcScheduleH;
   if (housing?.priorDcOwnerMonths)
     inputs.annualOwnerTax =
       overrides?.annualPropertyBill === undefined
-        ? missing("USD/year", "Enter the actual DC tax paid on the former home (#702)")
+        ? {
+            status: "missing",
+            unit: "USD/year",
+            reason:
+              "Enter the DC bill after relief on the former home (#702). https://github.com/yuorme/tax-visualizer/issues/794",
+            path: "annualPropertyBill",
+          }
         : entered(overrides.annualPropertyBill, "USD/year");
   else if (
     (housing?.finalDcRentalMonths !== undefined || housing?.priorDcRentalMonths !== undefined) &&
@@ -523,17 +539,48 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
         : "Enter the earlier months as a DC owner of record to establish property tax (#702)",
     };
   }
-  if (
-    data.jurisdiction === "US-DC" &&
-    (quantities.tenure === "owner" || overrides?.dcScheduleH?.priorDcOwnerMonths) &&
-    !propertyReliefAlreadyIncluded &&
-    overrides?.annualPropertyBill !== 0 &&
-    scenario.filingUnit.adults.some(({ age, legallyBlind }) => outsideWorkingAgeCoverage({ age, legallyBlind }))
-  )
-    inputs.annualOwnerTax = missing(
-      "USD/year",
-      "Enter the actual DC property bill after applicable owner relief (#702)",
-    );
+  if (data.jurisdiction === "US-DC") {
+    if (quantities.tenure === "owner" || housing?.priorDcOwnerMonths) {
+      if (inputs.annualOwnerTax.status === "missing") return inputs;
+      if (!needsDcNetBill(scenario.filingUnit, inputs)) {
+        // Under the launch tolerance use a small gross bill as paid, including an explicit zero.
+        if (scenario.filingUnit.adults.some(outsideWorkingAgeCoverage) || overrides?.dcDisabledOwner)
+          inputs.propertyReliefAlreadyIncluded = true;
+        return inputs;
+      }
+      if (residence && !overrides?.dcDisabledOwner && quantities.tenure === "owner") {
+        const parcel = resolveSeniorProperty(scenario, data, inputs, seniorHouseholdProgram(data, scenario.filingUnit));
+        if (parcel.seniorLaunchParcel) return parcel;
+      }
+      return {
+        ...inputs,
+        annualOwnerTax: { status: "missing", unit: "USD/year", path: "annualPropertyBill", reason: dcBillReason },
+      };
+    }
+    // This is an explicit example lease. Never infer it from the ACS rent or apply it to an edited claim.
+    if (
+      residence?.dcAnnualLease !== undefined &&
+      !housing &&
+      scenario.housingSubsidyStatus === undefined &&
+      scenario.household.monthlyQualifyingRent === undefined &&
+      scenario.household.qualifyingRentMonths === undefined
+    )
+      return {
+        ...inputs,
+        dcLaunchLease: assumptionInput(
+          residence.dcAnnualLease / 12,
+          "USD/month",
+          scenario,
+          `Assumed DC lease (#794). ${residence.renter}`,
+        ),
+        annualQualifyingRent: assumptionInput(
+          residence.dcAnnualLease,
+          "USD/year",
+          scenario,
+          `Assumed DC lease (#794). ${residence.renter}`,
+        ),
+      };
+  }
   if (data.jurisdiction === "US-NE" && quantities.tenure === "owner") {
     const paid = overrides?.nePtcQualifiedPaid;
     if (paid !== undefined) return { ...inputs, nePtcQualifiedPaid: entered(paid, "USD/year") };

@@ -1,0 +1,436 @@
+Title: 2025 Schedule I, additions and subtractions
+URL: https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2025_Schedule_I_021226.pdf
+Fetched: 2026-12-14
+SHA-256 of the original: ca727602fba4e4f569403d15c2013752c66c5d6a68e6d395af8657befe2903eb
+Publication date modified: 2026-02-11
+PDF pages: all 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+* Note: Since income reported on Federal Form 8814, Parents’ Election to Report Child’s Interest and Dividends, and included in the parents’ federal
+return income is subtracted above on Line 3 of Calculation B, the child must file a separate DC return reporting this income.
+Important: Print in CAPITAL letters using black ink. Attach to your D-40.
+Government of the
+District of Columbia 2025 SCHEDULE I Additions
+to and Subtractions from
+Federal Adjusted Gross Income
+Last name Taxpayer Identification Number (TIN)
+* 50400180000*
+z
+zz
+Calculation A Additions to federal adjusted gross income. Fill in only those that apply. Dollars only, do not enter cents
+1 Part-year DC resident – enter the portion of adjustments (from Federal Form  1 $ .00
+104043 or 1040NR) that relate to the time you resided outside DC. For
+Lines 2 – 7 below include only the amounts related to the time you resided in DC.
+2 Income distributions eligible for income averaging on your federal tax return 2 $ .00
+(from federal Form 4972).
+3 3 $ .00
+4 Any part of a discrimination award subject to income averaging. 4 $ .00
+5 Deductions for S Corporations from Schedule K-I, Form 1120-S. 5 $ .00
+6 *ass-through losses from DC unincorporated businesses that exceed the $12,000Ê
+threshold (reported as a loss on federal 1040 PS43return). 6 $ .00
+7 Other. Attach a "Calculation A, Line 7 Statement". See instructions. 7 $ .00
+ Total additions. Add entries on Lines 1n. Enter the total here and on D-40, Line È.  $ .00
+Calculation B Subtractions from federal adjusted gross income. Fill in only those that apply.
+1 Taxable interest and dividends from US Treasury bonds and other obligations. See instructions 1 $ .00
+2 Disability income exclusion from DC Form D-2440, Line 10. See instructions on other side. 2 $ .00
+3 Interest and dividend income of a child from Federal Form 8814.* 3 $ .00
+4 Awards, other than front and back pay, received due to unlawful 4 $ .00
+employment discrimination.
+5 Excess of DC allowable depreciation over federal allowable depreciation. See instructions. 5 $ .00
+6ÊÊ Amount paid (or carried over) to DC College Savings plan in 20Ó5Ê(maximum $4,000 per 6 $ .00
+person, $8,000 for joint filers if each is an account owner). Part-year residents see instructions.
+7a Exclusion of up to $10,000 for DC residents (certified by the Social Security Adm. 7a $ .00
+as disabled) with adjusted annual household income of less than $100,000. See instructions.
+7b Annual household adjusted gross income. C
+8 Expenditures by DC teachers for necessary classroom teaching materials, $500 annual limit 8 $ .00
+per person. See instructions on other side.
+9 Expenditures by DC teachers for certain tuition and fees, $1500 annual limit per person. 9 $ .00
+See instructions on other side.
+10 Loan repayment awards received by health-care professionals from DC government. 10 $ .00
+See instructions on other side.
+11 Health-care insurance premiums paid by an employer for an employee’s registered 11 $ .00
+domestic partner or same sex spouse.
+Make no entry if the premium was deducted on your federal return. See instructions on other side.
+12 DC Poverty Lawyer Loan Assistance. See instructions on other side. 12 $ .00
+13 Other. Attach a "Calculation B, Line 13 Statement". See instructions. 13 $ .00
+14 Military Spouse Residency Relief Act. See instructions on other side. 14 $ .00
+15 $ .0015Ê >«Ì>Ê}>ÃÊ`iviÀÀi`Ê`ÕiÊÌÊ Ê>««ÀÛi`ÊÛiÃÌiÌÊÊ Ê+Õ>vi`Ê"««ÀÌÕÌÞÊÕ`Ê
+16Ê Total subtractions.ÊAdd entries on Lines 1–7a and 8-15. Enter the total here and on D-40, Line 1{. 16 $ .00
+OFFICIAL USE ONLY
+Vendor ID#0000
+$ .00
+8 8 $ .00>«Ì>Ê}>ÃÊ`iviÀÀi`ÊÊvi`iÀ>ÊÀiÌÕÀÊ`ÕiÊÌÊÛiÃÌiÌÊÊ+Õ>vi`Ê"««ÀÌÕÌÞÊÕ`
+,iÛÃi` £ÉÓäÓ6
+, Å£68 additional depreciation and/or extra IRC Å£Ç iÝ«iÃiÃ V>i` Êvi`iÀ>ÊÀiÌÕÀ°
+
+--- PDF page 2 of 4 ---
+
+6&+('8/( I $GGitions to anG 6uEtractions IroP )eGeral $GMusteG Gross IncoPe
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+General Instructions
+1se -chedule I to report income or adustments to federal adusted gross
+income.
+dditions to federal adjusted gross income are entered on -chedule I,
+alculation . /he amount on alculation ,
+ine  is entered on Form
+{ä,
+ine È.
+-ubtractions from federal adusted gross income are entered on -chedule I,
+alculation . /he amount on alculation ,
+ine £È is entered on Form
+{ä,
+ine £{.
+Ìi\ÊÊ iViLiÀÊÓäÓx]ÊÌ
+iÊ ÃÌÀVÌÊi>VÌi`ÊÌ
+iÊ ÊViÊ>`ÊÀ>V
+ÃiÊ
+/>ÝÊ vÀÌÞÊ iÀ}iVÞÊVÌÊvÊÓäÓxÊ`iÌvÞ}ÊÜ
+V
+Ê«ÀÛÃÃÊvÊÌ
+i
+vi`iÀ>Ê"iÊ }Ê i>ÕÌvÕÊ ÊVÌÊ" ®ÊÌ
+iÊ ÃÌÀVÌÊÜÊÌÊ>`«ÌÊ>`
+VÀ«À>Ì}Ê>``Ì>ÊÌ>ÝÊV
+>}iÃ°Ê-iÊvi`iÀ>ÊV
+>}iÃÊÜÊÌÊ>««ÞÊÊ
+Ì
+iÊ ÃÌÀVÌ°Ê/
+iÊ ÃÌÀVÌÊ`iÃÊÌÊ>ÜÊViÀÌ>ÊiÝVÕÃÃÊ>`ÉÀÊ`i`ÕVÌÃÊ
+>Üi`ÊÕ`iÀÊvi`iÀ>Ê>ÜÊÊÞÕÀÊvi`iÀ>ÊÀiÌÕÀ°ÊvÊÞÕÊiÝVÕ`i`ÊÀÊ`i
+`ÕVÌi`ÊÌ
+ÃiÊÌiÃÊÊV«ÕÌ}ÊÞÕÀÊvi`iÀ>Ê>`ÕÃÌi`Ê}ÀÃÃÊViÊÀÊ
+ÞÕÊ
+>ÛiÊViÊvÀÊ>Ê«>ÃÃÌ
+ÀÕ}
+ÊiÌÌÞÊÌ
+>ÌÊV>i`ÊÌ
+ÃiÊÌiÃ®ÊÞÕÊ
+ÕÃÌÊ>``ÊÌ
+iÊL>VÊÌÊÞÕÀÊvi`iÀ>Ê>`ÕÃÌi`Ê}ÀÃÃÊVi°Ê
+>VÕ>ÌÊ]Ê
+iÊÇÊÊ¸"Ì
+iÀ¸°Ê1ÃiÊ >VÕ>ÌÊ]Ê
+iÊÇÊÌÊÀi«ÀÌÊVi
+vÀÊÌiÃÊÌ
+>ÌÊ>ÀiÊÊ}iÀÊÃÕLiVÌÊÌÊvi`iÀ>ÊÌ>ÝÊLÕÌÊÀi>ÊÌ>Ý>LiÊÊ
+Ì
+iÊÊ ÃÌÀVÌ°Ê,iviÀÊÌÊÌ
+iÊÃÌÀÕVÌÃÊvÀÊ >VÕ>ÌÊ]Ê
+iÊÇÊLiÜ]ÊvÀÊ
+Ü
+V
+ÊÌiÃÊvÊViÊii`ÊÌÊLiÊ>``i`ÊÊ
+iÊÇ]Ê>`Ê
+ÜÊÌÊÀi«ÀÌÊ
+Ì
+i°Ê ÃÊ VÕ`iÊ Ì
+iÀÊ ÃVi>iÕÃÊ ÌiÃÊ vÊ ViÊ Ì
+>ÌÊ
+>ÛiÊ Ê
+`i`V>Ìi`ÊiÊvÀÊÌ
+iÊÊ-V
+i`ÕiÊ°ÊÌÌ>V
+Ê>Ê¸ >VÕ>ÌÊ]Ê
+iÊÇÊ
+-Ì>ÌiiÌ¸Ê ÌÊ -V
+i`ÕiÊ Ê Ê Ü
+V
+Ê ÞÕÊ `iÌvÞÊ i>V
+Ê ÌiÊ VÕ`i`Ê Ê
+Ì
+iÊ
+iÊ ÇÊ ÌÌ>Ê >ÕÌ]Ê VÕ`}Ê >Ê iÝ«>>ÌÊ >`ÉÀÊ V«ÕÌ>ÌÊ
+vÀÊi>V
+Ê>ÕÌ°ÊÊ
+&alculation $ Instructions
+``ÌÃÊÌÊvi`iÀ>Ê>`ÕÃÌi`Ê}ÀÃÃÊVi ®Ê
+
+iÊ£Ê*artyear residents  If you Üere not a resident of for the full
+year, enter all eÝclusions or deductions from your federal adusted gross
+income that relate to the time period during the year Ühen you Üere not a
+resident of .
+
+iÊÓ Income distributions eligible for income averaging on your federal
+taÝ return from federal Form {ÇÓ®.
+
+iÊÎÊIf you claimed, or Üere allocated portions of, the £ää¯ I, £Ènk®
+bonus depreciation, the £ää¯ I, £Ènn® depreciation deduction for
+μualified production property, andÉor the additional I, £Ç eÝpense de
+duction, those deductions are disalloÜed. 9ou must addback the eÝcess
+of the £ää¯ I, £Ènk® bonus depreciation and the £ää¯ I, £Ènn®
+additional deduction over the depreciation amount calculated using regular
+depreciation methods for the μualifying property. 9ou must also addback
+the eÝcess of the I, £Ç additional eÝpense over the lesser of fÓx,äää or
+the actual cost of the property in the year the property Üas placed in service.
+
+iÊ{ÊÞÊ«>ÀÌÊvÊ>Ê`ÃVÀ>ÌÊ>Ü>À`ÊÃÕLiVÌÊÌÊViÊ>ÛiÀ>}}°Ê
+
+iÊx ny deductions distributed from - orporations and included in the
+-chedule
+£, Form ££Óä- that are disalloÜed in the istrict must be
+addedback. -ee ode Å {Ç£näÎ.äÎ for disalloÜed deductions.
+
+iÊÈÊ*assthrough losses from unincorporated businesses that eÝceed
+the f£Ó,äää threshold reported as a loss on federal £ä{ä or £ä{ä-,
+return®.
+>° "ÕÌv-Ì>ÌiÊÕV«>ÊL`ÃÊ Interest on the obligations of
+other states, and their political subdivisions must be included
+in istrict gross income. If you eÝcluded such income on your
+federal return, you must addback that income on alculation
+,
+ine Ç. Interest earned on obligations of the istrict or a
+territory of the 1nited -tates, as Üell as obligations issued by
+7ater, the 7ashington etropolitan rea /ransit uthority
+7/®, and the istrict of olumbia ousing Finance gency
+F® remain eÝempt.
+L° >«Ì>Ê}>ÃÊÊμÕ>vi`ÊÃ>ÊLÕÃiÃÃÊÃÌVÃÊÊIf you claimed
+the eÝclusion of capital gains from the sale or eÝchange of
+¸μualified small business stock¸ as provided under I, Å £ÓäÓ
+you must addback the gain on alculation ,
+ine Ç./he gross
+income eÝclusion under I, Å £ÓäÓ does not apply.
+V° >«Ì>â>ÌÊ>ÀÌâ>ÌÊvÊ`iÃÌVÊÀiÃi>ÀV
+Ê>`
+iÝ«iÀiÌ>ÊiÝ«i`ÌÕÀiÃÊÊIf your federal adusted gross
+income includes claimed andÉor passedthrough deduction of
+the immediate eÝpensing of research and eÝperimental ,E ®
+eÝpenditures under I, Å £Ç{, the immediate eÝpensing is
+disalloÜed. ,E eÝpenditures must be amortiâed and capitaliâed
+over a period of x years. 9ou must addback that amount on
+alculation ,
+ine Ç.
+`° >VÕ>ÌÊvÊÌ>ÌÊvÊLÕÃiÃÃÊÌiÀiÃÌÊiÝ«iÃiÃÊÊIf
+your federal adusted gross income includes claimed andÉor
+passedthrough business interest deductions as provided under
+I, Å £ÈÎ®, the business interest deduction must be computed
+by adding back depreciation, amortiâation,and depletion to
+adusted taÝable income. In addition, the ¸floorplan¸ financing
+interest as defined under I, Å £ÈÎ®® does not apply.
+i° ÃVi>iÕÃÊÌiÃÊvÊViÊÌ
+>ÌÊÕÃÌÊLiÊ>``i`ÊL>VÊÌ
+ÃÌÀVÌÊ}ÀÃÃÊViÊ If you have other items of income that
+you deducted on your federal return, but are taxable in the
+District, you must be add back those items of income to
+istrict gross income.
+
+iÊÇ "Ì
+iÀ  nter items of income eÝcluded from federal adusted
+gross income but subect to taÝ, including, but not limited to\
+ÌÌ>V
+Ê>Ê¸ >VÕ>ÌÊ]Ê
+iÊÇÊ-Ì>ÌiiÌ¸ÊÌÊ-V
+i`ÕiÊÊÊÜ
+V
+ÊÞÕÊ
+`iÌvÞÊi>V
+ÊÌiÊÊÌ
+iÊ
+iÊÇÊÌÌ>Ê>ÕÌ]ÊVÕ`}Ê>ÊiÝ«>>ÌÊ
+>`ÉÀÊV«ÕÌ>ÌÊvÀÊi>V
+Ê>ÕÌ°
+
+i 8 If you reported deferred capital gains on your federal return due
+to an investment in a Qualified Opportunity Fund, you must addback
+the amount of the deferment here.
+
+iÊ dd the entries on
+ines £ through n. nter the total on
+ine 
+and on Form {ä,
+ine È.
+
+--- PDF page 3 of 4 ---
+
+Calculation B Instructions
+Subtractions from federal adjusted gross income
+Line 1 Interest and dividend income on obligations or securities of the
+United States, or its agencies or instrumentalities, to the extent that this
+income is included in federal gross income. Attach a detailed statement
+including an explanation of the amount of exempt interest and/or dividends
+and the name of the payor(s).
+Line 2 Disability income exclusion from DC Form D-2440. Enter the
+amount from Form D-2440, Line 10. Attach a completed D-2440. If
+disability payments were included in your federal gross income, you may
+be able to claim an exclusion for them on your DC return.
+Line 3 Interest and dividend income of a child from Federal Form 8814.
+You may subtract this income from your adjusted gross income ony if the
+child filed a separate Form D-40 reporting this income.
+Line 4 Awards, other than front and back pay, received due to unlawful
+employment discrimination.
+Line 5 Excess of DC allowable depreciation over federal allowable
+depreciation. If you claimed the federal bonus depreciation (100%) on
+your federal return, the DC basis for the depreciated property will be more
+than the federal basis. Use this line to subtract the excess depreciation
+from the federal AGI to show the proper DC depreciation allowable.
+Line 6 DC College Savings Plan payments. Enter the amount contributed to
+a qualified DC “529” College Savings Plan. You may deduct up to
+$4,000 annually for contributions you made to all qualified college savings
+accounts of which you are the owner. If you are married and file a joint
+or combined separate return, each spouse/registered domestic partner
+may deduct up to $4,000 for contributions made to all accounts for which
+that spouse/registered domestic partner is the sole owner. A rollover
+distribution is not a contribution for purposes of this deduction. Contributions
+made to one or more accounts in excess of the allowable $4,000 ($8,000
+for eligible joint filers) annual deduction may be carried forward as a
+deduction (subject to the annual limitation) for up to five years. If you
+were a part-year DC resident during the tax year, you may deduct only
+the amount contributed when you resided in DC.
+Line 7a and 7b Exclusions for DC residents. Income not to exceed $10,000
+is excludable in computing DC gross income for persons determined by
+the Social Security Administration to be totally and permanently disabled
+and who are receiving: Supplemental Security Income or Social Security
+Disability; or railroad retirement disability benefits; or federal or DC govern-
+ment disability benefits; and whose annual household adjusted gross
+income is less than $100,000.
+Household income includes income received by all household members
+in the year, even income excluded from federal adjusted gross income.
+Adjusted gross income is that of all persons residing in a household, ex-
+cluding the adjusted gross income of any person who is a tenant under
+a written lease for fair market value.
+Lines 8 and 9 Expenditures by DC teachers. An individual who:
+1) has been approved by the DC public schools; and
+2) has been a classroom teacher in a DC public school or public
+charter school for this entire tax year or the entire prior tax year
+may deduct:
+• the amount the teacher paid during the year for basic
+and necessary classroom teaching materials and supplies
+– up to $500 per person whether filing individually or
+jointly.
+• the tuition and fees paid during the year for postgraduate education,
+professional development, or state licensing examination and testing
+for improving teaching credentials or maintaining professional
+certification – up to $1,500 per person whether filing individually or
+jointly.
+Interaction between DC deductions and similar federal deductions.
+/ «ÀiÛiÌ > º`ÕLi `i`ÕVÌ» ÃÌÕ>Ì q v > V>ÃÃÀ Ìi>V
+iÀ
+V>Ã > `i`ÕVÌ  Ì
+iÀ vi`iÀ> ÀiÌÕÀ vÀ «iÀÃ> iÝ«iÃiÃ] Ì
+i
+vi`iÀ> Ì>Ý `i`ÕVÌ V>i` reduces Ì
+i >ÕÌ Ì
+>Ì >Þ Li V>i`
+vÀ Ì
+Ãi Ã>i iÝ«iÃiÃ  Ì
+i ÀiÌÕÀ° For eÝam«le\ > V>ÃÃÀ
+Ìi>V
+iÀ Ü
+ V>Ã f£]xää À Ài vÀ ÌÕÌ >` viiÃ  Ì
+i vi`iÀ>
+ÀiÌÕÀ À £ä{ä À £ä{ä-,® may not Ì>i >Þ `i`ÕVÌ vÀ Ì
+iÃi
+Ã>i iÝ«iÃiÃ  Ì
+i ÀiÌÕÀ°
+Line 10 Loan re«ayment aÜards. º
+> Ài«>ÞiÌ >Ü>À`Ã» v Õ« Ì
+f£Óä]äää «>` ÛiÀ vÕÀ Þi>ÀÃ LÞ Ì
+i>Ì
+V>Ài «ÀviÃÃ>Ã Ì Ài
+`ÕVi Ì
+iÀ i`V> i`ÕV>Ì `iLÌ >Ài Ì Ì>Ýi` LÞ ° /
+Ã «À}À>
+Ã >`ÃÌiÀi` LÞ Ì
+i i«>ÀÌiÌ v i>Ì
+°®
+Line 11 ealthcare insurance «remiums. Þ
+i>Ì
+V>Ài ÃÕÀ>Vi
+«ÀiÕ «>` LÞ > i«ÞiÀ vÀ > i«Þii½Ã `iÃÌV «>ÀÌiÀ Ài
+}ÃÌiÀi` ÜÌ
+ Ì
+i 6Ì> ,iVÀ`Ã ÛÃ v Ì
+i i«>ÀÌiÌ v i>Ì
+
+Ãii `i ÅÎÓÇä£ Î® >` ÇäÓ® À > i«Þii¿Ã Ã«ÕÃi Ã `i`ÕVÌLi]
+ÕiÃÃ  ÞÕÀ vi`iÀ> ÀiÌÕÀ Ì
+i i«Þii½Ã Ài}ÃÌiÀi` `iÃÌV «>ÀÌiÀ
+À Ã«ÕÃi Ã VÃ`iÀi` > `i«i`iÌ «ÕÀÃÕ>Ì Ì , Å£xÓ >` > `i
+`ÕVÌ vÀ Vi Ü>Ã Ì>i vÀ Ì
+i «ÀiÕ  Ì
+i i«Þii½Ã
+vi`iÀ> Ì>Ý ÀiÌÕÀ°
+Line 1Ó D *overty LaÜyer Loan Assistance. ÌÌ>V
+ > V«Þ v ÞÕÀ À
+£ä >Vi>Ì v iLÌ® ÃÃÕi` LÞ Ì
+i "vwVi v Ì
+i ÌÌÀiÞ
+iiÀ> "®°
+>ÜÞiÀÃ i}Li vÀ Ì
+Ã >Ü>À` >Ài Ì
+Ãi Ü
+Ãi i}>
+«À>VÌVi
+>Ã Lii ViÀÌwi` LÞ Ì
+i " >Ã ÃiÀÛ} Ì
+i «ÕLV ÌiÀiÃÌ°
+Line 1Î "ther. "Ì
+iÀ ÌiÃ Ì ÃÕLiVÌ Ì Ì>Ý ÃÕLÌÀ>VÌi` vÀ vi`iÀ>
+>`ÕÃÌi` }ÀÃÃ Vi° -ii {ä ÃÌÀÕVÌ LiÌ «>}i 10 >` `i
+Å {Ç£näÎ°äÓ>®Ó®°
+Attach a ¸ alculation , Line 1Î Statement¸ in Ühich you identify
+each item in the Line 1Î total amount, including an eÝ«lanation
+andÉor com«utation for each amount.
+Line 14 ilitary S«ouse ,esidency ,elief Act. v ÞÕ
+>Ûi `iÌiÀi`
+Ì
+>Ì ÞÕ >Ài ÀiμÕÀi` Ì wi > ÃÌÀVÌ v ÕL> Ì>Ý ÀiÌÕÀ >` ÞÕ >Ài
+ i v Ì
+i 1°-° Ì>ÀÞ ÃiÀÛViÃ] i v Ì
+i vÜ} >Þ >««Þ\
+£® v > ÃiÀÛViiLiÀ½Ã i}> ÀiÃ`iVi vÀ Ì>ÝiÃ Ã Ì  LÕÌ Ì
+i
+ÃiÀÛVi iLiÀ >` Ã«ÕÃi ÀiÃ`i  `Õi Ì Ì>ÀÞ À`iÀÃ] Ì
+i
+Ì>ÀÞ V«iÃ>Ì >` Ì
+i Ì>ÀÞ Ã«ÕÃi½Ã V«iÃ>Ì
+Ã
+Õ` Li `i`ÕVÌi`  -V
+i`Õi ]
+i £{° v Ì
+Ã >««iÃ Ì ÞÕ]
+> V«Þ v Ì
+i i«>ÀÌiÌ v iviÃi vÀ «ÀÛ`} Ì
+i ÃiÀÛVi
+iLiÀ½Ã i}> ÀiÃ`iVi vÀ Ì>ÝiÃ >` > V«Þ v Ì
+i Ì>ÀÞ
+Ã«ÕÃi½Ã i}> ÀiÃ`iVi vÀ Ì>ÝiÃ Ã
+Õ` Li i«Ì ÜÌ
+ ÞÕÀ Ì>Ý
+ÀiVÀ`Ã  V>Ãi Ì Ã ÃÕLÃiμÕiÌÞ ii`i`°
+Ó® v > ÃiÀÛViiLiÀ½Ã i}> ÀiÃ`iVi vÀ Ì>ÝiÃ Ã  >` Ì
+i
+ÃiÀÛVi iLiÀ >` Ã«ÕÃi ÀiÃ`i   V«>Vi ÜÌ
+ Ì
+i
+ÃiÀÛViiLiÀ½Ã Ì>ÀÞ À`iÀÃ] Ì
+iÞ Ü wi À {ä >` Ü
+Ài«ÀÌ > Ì
+iÀ Vi  ] >Ã iÌ
+iÀ >ÀÀi` w} ÌÞ À >ÀÀi`
+w} Ãi«>À>ÌiÞ°
+Line 15 D "««ortunity Fund Investment. v ÞÕ
+>Ûi `iviÀÀi` V>«Ì>
+}>Ã `Õi Ì > ÛiÃÌiÌ  > >««ÀÛi` +Õ>vi` "««ÀÌÕÌÞ Õ`]
+ÃÕLÌÀ>VÌ Ì
+i >ÕÌ v Ì
+i `iviÀiÌ
+iÀi] «ÀÛ`i` Ì
+Ã >ÕÌ Ã >Ã
+VÕ`i`  >VÕ>Ì ]
+i n v -V
+i`Õi °
+Line 16 Total Subtractions. `` iÌÀiÃ 
+iÃ £ Ì
+Õ}
+ Ç> >` n
+Ì
+ÀÕ}
+ £x° ÌiÀ Ì
+i ÌÌ>
+iÀi >`  À {ä]
+i £{°
+
+--- PDF page 4 of 4 ---

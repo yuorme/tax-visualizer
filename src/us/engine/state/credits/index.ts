@@ -46,7 +46,7 @@ export const stateCreditCoverage = {
 /** Credits whose statutory household/modified income counts Social Security or railroad benefits. */
 const benefitsSensitiveCredits = new Set([
   "dc-schedule-h-v1",
-  "dc-schedule-h-v2",
+  // DC Schedule H v2 uses filed federal AGI, including only taxable benefits.
   "mi-home-heating-credit",
   "mi-homestead-circuit-breaker",
   "mn-renter-income-copay-schedule",
@@ -111,6 +111,9 @@ export function propertyTaxForDeductions(
         );
     }
     const gross = input.jurisdictionInputs.annualOwnerTax;
+    const paid = input.jurisdictionInputs.dcPropertyTaxPaid;
+    if (input.data.jurisdiction === "US-DC" && paid !== undefined)
+      return { status: "available", unit: "USD/year", origin: "User-entered", estimated: false, value: paid } as const;
     const set = input.data.housingCredits;
     if (set.status !== "available" || gross.status !== "available") return gross;
     const evidence = new Set<Evidence>();

@@ -12,6 +12,7 @@ interface SeniorResidence {
   maWaterSewer?: number;
   billCredit?: number;
   ordinaryPrivatePension?: boolean;
+  dcAnnualLease?: number;
   moOtherPtcEligibility?: boolean;
   coDisabilityBenefitsRuledOut?: boolean;
   utOwnerPriorQualifyingRent?: number;
