@@ -315,6 +315,7 @@ export function fieldsFor(
       | "dcIncomeTaxPaid"
       | "dcPropertyTaxPaid"
       | "annualPropertyBill"
+      | "ksRefundAdvance"
       | "nePtcQualifiedPaid",
     label: string,
     resolved?: ResolvedInput,
@@ -324,6 +325,7 @@ export function fieldsFor(
       key,
       label,
       key === "annualPropertyBill" ||
+        key === "ksRefundAdvance" ||
         key === "dcIncomeTaxPaid" ||
         key === "dcPropertyTaxPaid" ||
         key === "nePtcQualifiedPaid"
@@ -337,7 +339,12 @@ export function fieldsFor(
           s.homeOverrides[key] = n;
         } else if (s.homeOverrides) {
           delete s.homeOverrides[key];
-          if (key === "annualPropertyBill") delete s.homeOverrides.propertyReliefAlreadyIncluded;
+          if (key === "annualPropertyBill") {
+            delete s.homeOverrides.propertyReliefAlreadyIncluded;
+            delete s.homeOverrides.ksPriorYearRefundReceived;
+            delete s.homeOverrides.ksPriorYearRefundAwarded;
+            delete s.homeOverrides.ksRefundAdvance;
+          }
         }
         // Retyping a city rate can pass through zero. An explicit zero EIT remains valid.
         if (
@@ -564,6 +571,9 @@ export function fieldsFor(
           delete s.household.annualMortgageInterest;
           delete s.homeOverrides?.annualPropertyBill;
           delete s.homeOverrides?.nePtcQualifiedPaid;
+          delete s.homeOverrides?.ksPriorYearRefundReceived;
+          delete s.homeOverrides?.ksPriorYearRefundAwarded;
+          delete s.homeOverrides?.ksRefundAdvance;
           delete s.homeOverrides?.propertyReliefAlreadyIncluded;
           delete s.homeOverrides?.mnHomesteadRefundReceived;
         }
@@ -798,7 +808,7 @@ export function fieldsFor(
           "relief",
           "Property relief included in bill",
           o.propertyReliefAlreadyIncluded?.toString(),
-          (inputs?.propertyReliefAlreadyIncluded ?? o.propertyReliefAlreadyIncluded ?? true) ? "Yes" : "No",
+          (o.propertyReliefAlreadyIncluded ?? inputs?.propertyReliefAlreadyIncluded ?? true) ? "Yes" : "No",
           [
             ["true", "Yes"],
             ["false", "No"],
@@ -815,6 +825,30 @@ export function fieldsFor(
               ? ` For a gross ${s.home === "US-TX" ? "Texas " : ""}bill of $${materiality.annualTaxUsd} or less, the estimate uses the entered bill with no additional relief.`
               : ""),
         );
+        if (s.home === "US-KS") {
+          const awarded = o.ksPriorYearRefundAwarded;
+          choice(
+            "ksPriorYearRefundAwarded",
+            "Was a 2025 Kansas property tax refund awarded?",
+            awarded?.toString(),
+            awarded === undefined ? "Unknown" : awarded ? "Yes" : "No",
+            [
+              ["true", "Yes"],
+              ["false", "No"],
+            ],
+            v => {
+              delete o.ksPriorYearRefundReceived;
+              setOptional(o, "ksPriorYearRefundAwarded", v === "" ? undefined : v === "true");
+            },
+            "Include any K-40H, K-40PT or K-40SVR award for this bill, even if the household changed. Answer Yes for an award applied to an earlier advance, even if you got no check.",
+          );
+          scoped(
+            "ksRefundAdvance",
+            "Kansas refund advance (USD)",
+            undefined,
+            "Enter the advance from your letter, including zero. Keep it here whether you enter the bill before or after relief. This amount takes precedence over refund history.",
+          );
+        }
       }
     }
     if (s.tenure === "renter") {
@@ -1295,7 +1329,11 @@ export function applyTopicPending(
       )
     )
       continue;
-    if (field.id === "relief" && s.homeOverrides?.annualPropertyBill === undefined) continue;
+    if (
+      ["relief", "ksPriorYearRefundAwarded", "ksRefundAdvance"].includes(field.id) &&
+      s.homeOverrides?.annualPropertyBill === undefined
+    )
+      continue;
     try {
       field.set?.(text);
     } catch (error) {
