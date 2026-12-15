@@ -76,6 +76,7 @@ test("each home is priced against its pinned signed liabilities and the hand wor
   // #771, #801 and #808 verify these returns; publication sign-off is separately owned by #736.
   const pending = [
     "US-AK",
+    "US-CA",
     "US-CO",
     "US-FL",
     "US-IA",

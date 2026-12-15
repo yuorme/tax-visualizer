@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: ca-resident-base
-        program: ca-resident-base-v2
+        program: ca-resident-base-v3
         stage: state-base
         effective:
           from: 2026-01-01
@@ -20,13 +20,20 @@ incomeTax:
           sources:
             - p4-w-ca-return
             - p4-w-ca-itemized
+            - p841-ca-military
           vintage: "2025"
           basis: derived
           estimated: true
           derivation: 2025 final supported wage-return rule carried to 2026; unchanged nonindexed rule assumed pending
             final 2026 instructions.
         params:
-          starting-base: Federal AGI, with California Schedule CA adjustments; ordinary covered wages only.
+          starting-base: Federal AGI, with California Schedule CA adjustments; ordinary wages and retirement payments.
+          military-cap: { status: available, value: 20000, unit: USD/year, evidence: *a2 }
+          military-agi-limit:
+            fields:
+              single: { status: available, value: 125000, unit: USD/year, evidence: *a2 }
+              head-of-household: { status: available, value: 125000, unit: USD/year, evidence: *a2 }
+              married-filing-jointly: { status: available, value: 250000, unit: USD/year, evidence: *a2 }
           section125-health-excluded: true
           traditional401k-excluded: true
           roth401k-excluded: false
@@ -28172,7 +28179,7 @@ incomeTax:
     status: available
     programs:
       - id: ca-exemption-credits
-        program: ca-exemption-credits
+        program: ca-exemption-credits-v2
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -28183,6 +28190,8 @@ incomeTax:
           - married-filing-jointly
         evidence: *a3
         params:
+          senior-age: { status: available, value: 65, unit: years, evidence: *a2 }
+          extra-per-box: { status: available, value: 158, unit: USD/year, evidence: *a1 }
           personal:
             fields:
               single:
@@ -51574,8 +51583,8 @@ incomeTax:
             evidence: *r6
           rule: 30%net tax capped631; married filing separately only; spouse absent last6months; pays>halfdependent
             mother/father household costs. Mutually exclusive with joint-custody credit.
-      - id: ca-senior-head-household-credit-unmodelled
-        program: ca-senior-head-household-credit-unmodelled
+      - id: ca-senior-head-household-credit-v1
+        program: ca-senior-head-household-credit-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -51586,11 +51595,7 @@ incomeTax:
           - married-filing-jointly
         evidence: *r6
         params:
-          model-enabled: false
-          model-status: not-yet-modelled
-          inventory-category: narrow-population
-          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
-            #425; do not compute this entry."
+          refundable: false
           maximum:
             status: available
             value: 1923
@@ -51612,7 +51617,7 @@ incomeTax:
             unit: years
             evidence: *r6
           rule: Qualified HOH in2024or2025 for qualifying individual who died in those years; no requirement to use
-            currentHOH filing status. Senior age65; outside launch adult-age range.
+            currentHOH filing status. Count January 1 birthdays.
       - id: ca-adoption-credit-unmodelled
         program: ca-adoption-credit-unmodelled
         stage: state-credit
@@ -51645,31 +51650,6 @@ incomeTax:
           rule: Finalized adoption of UScitizen/legalresident minor inCalifornia publicagency custody; qualified
             unreimbursed expenses; same expenses not credited twice. Retain prior unsuccessful related effort
             per official worksheet.
-      - id: ca-blind-exemption-credit-unmodelled
-        program: ca-blind-exemption-credit-unmodelled
-        stage: state-credit
-        effective:
-          from: 2026-01-01
-          through: 2026-12-31
-        filingStatuses:
-          - single
-          - head-of-household
-          - married-filing-jointly
-        evidence: *a1
-        params:
-          model-enabled: false
-          model-status: not-yet-modelled
-          inventory-category: narrow-population
-          launch-assumption: "Qualifying special facts/expenses are absent from launch inputs. Parameters retained under
-            #425; do not compute this entry."
-          additional-per-blind-adult:
-            status: available
-            value: 158
-            unit: USD/year
-            evidence: *a1
-          refundable: false
-          rule: Additional blind personal-exemption credit; follows ordinary exemption-credit phaseout. Certification
-            facts unavailable.
   federalSubtraction:
     status: available
     programs:
@@ -51784,12 +51764,22 @@ housingCredits:
         vintage: 2025; 2026
         basis: derived
         estimated: true
-        derivation: "Common-case eligibility per orchestrator decision on #425: a renter occupies ordinary taxable
-          property, claims no homeowner exemption and pays no possessory-interest tax. 2026 indexed income
-          ceilings are final. Nonindexed credit amounts and half-year requirement carried from final 2025
-          instructions; unusual exempt-property/separate-spouse cases are not modeled."
+        derivation: "Launch renters occupy taxable property and claim no homeowners exemption (#696).
+          Personal returns check Form 540 line 46 housing eligibility. Indexed 2026 income ceilings are final.
+          Nonindexed amounts and half-year requirement carried from final 2025 instructions."
       params:
         refundable: false
+        senior-household-program: net-owner-bill-v1
+        transfer-age:
+          status: available
+          value: 55
+          unit: years
+          evidence:
+            sources: [p841-ca-transfer]
+            vintage: "2026"
+            basis: published
+            estimated: false
+        owner-relief-description: California base-year transfer and homeowners exemption
         minimum-rental-months:
           status: available
           value: 6
