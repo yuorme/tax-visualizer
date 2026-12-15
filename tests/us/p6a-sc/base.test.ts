@@ -49,9 +49,15 @@ test("South Central imports load through production and retain their hashes and 
   const sources = fs.readFileSync(path.join(import.meta.dirname, "inputs/2026/sources.yaml"));
   assert.equal(crypto.createHash("sha256").update(sources).digest("hex"), manifest.sourceIndexSha256);
   assert.deepEqual(
-    data.jurisdictions
-      .flatMap(j => (j.incomeTax.base.status === "available" ? j.incomeTax.base.programs.map(p => p.program) : []))
-      .sort(),
+    [
+      ...data.jurisdictions.flatMap(j =>
+        j.incomeTax.base.status === "available" ? j.incomeTax.base.programs.map(p => p.program) : [],
+      ),
+      // The frozen imports predate the #836 resident returns.
+      "al-resident-base-v2",
+      "ar-resident-base-v2",
+      "ms-resident-base-v2",
+    ].sort(),
     Object.keys(rules).sort(),
   );
 });

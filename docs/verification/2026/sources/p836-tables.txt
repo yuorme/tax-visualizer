@@ -1,0 +1,46 @@
+Title: Arkansas DFA Subject 500
+URL: https://www.dfa.arkansas.gov/wp-content/uploads/500-ChoosingTheCorrectTable.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: 8beb4d814cb6c1e8fa388d97e7ab9daeb9cfe126e29fca816aba399288324ca0
+Publication date modified: 2024-11-06
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Subject 500
+Choosing the Correct Table
+There are two tax tables used for calculating tax on your individual tax
+return: the Low-Income Tax Table and the Regular Tax Table.
+Your total gross income from all sources (regardless of whether the
+income is taxable to Arkansas) and your filing status are used to
+determine if you qualify to use the Low-Income Table. If you claim the
+exemption for military income, military retirement or the $6,000
+exemption for employer-sponsored pension and/or qualified IRA
+distributions, you do not qualify for the Low-Income Tax Tables.
+You may use the Low-Income Tax Table if your adjusted gross income
+falls below the following amounts for your filing status:
+• Filing Status 1 – Single: total gross income cannot be greater than
+$15,200.
+• Filing Status 3 – Head of Household with One or No Dependents: total
+gross income cannot be greater than $22,000.
+• Filing Status 3 – Head of Household with Two or More Dependents:
+total gross income cannot be greater than $25,100.
+• Filing Status 2 – Married Filing Joint with One or No Dependents:
+total gross income cannot be greater than $25,200.
+• Filing Status 2 – Married Filing Joint with Two or More Dependents:
+total gross income cannot be greater than $31,300.
+• Filing Status 4 or 5 – Married Filing Separately: Taxpayers filing Status
+4 or 5 CANNOT use the Low-Income Tax Table regardless of their
+income.
+
+--- PDF page 2 of 2 ---
+
+Revised 12/22/2020
+• Filing Status 6 – Qualifying Widow or Widower with One or No
+Dependents: total gross income cannot be greater than $22,000.
+• Filing Status 6 – Qualifying Widow or Widower with Two or More
+Dependents: total gross income cannot be greater than $25,100.
+The Regular Tax Table must be used if you do not qualify to use the
+Low-Income Tax Table.
