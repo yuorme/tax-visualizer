@@ -3,6 +3,8 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSyn
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
+import vm from "node:vm";
+import { parse } from "yaml";
 import {
   assertCountryLinkInventory,
   assertE2eShardCoverage,
@@ -27,6 +29,53 @@ test("every US e2e spec on disk is registered and assigned to exactly one shard"
   assert.deepEqual(assigned.toSorted(), [...countryLinkSpecs].toSorted());
   // Deterministic regardless of input order.
   assert.deepEqual(plan, planE2eShards([...countryLinkSpecs].toReversed()));
+});
+
+interface WorkflowJob {
+  if?: string;
+  strategy?: { matrix?: unknown };
+  steps: { run?: string; if?: string }[];
+}
+
+test("workflow runs each feature shard and each standalone spec exactly once per application scope", () => {
+  const { jobs } = parse(readFileSync(new URL("../.github/workflows/ci.yml", import.meta.url), "utf8")) as {
+    jobs: Record<string, WorkflowJob>;
+  };
+  const plan = planE2eShards();
+  const expected = discoverCountryLinkFiles();
+  const invocations: { shard: (typeof plan)[number]; condition: string }[] = [];
+  for (const [id, job] of Object.entries(jobs)) {
+    const steps = job.steps.filter(step => /e2e:country-links|e2e-shards\.ts/.test(step.run ?? ""));
+    if (!steps.length) continue;
+    // Desktop and responsive inherit the same YAML steps but don't pass the job ID guard.
+    assert.deepEqual(
+      steps,
+      [
+        {
+          if: "startsWith(github.job, 'e2e-features-')",
+          run: 'npm run e2e:country-links -- "$GITHUB_JOB"',
+        },
+      ],
+      `${id} must have exactly one guarded country-link command`,
+    );
+    if (!id.startsWith("e2e-features-")) continue;
+    assert.equal(job.strategy?.matrix, undefined, `${id} must run as a single job`);
+    assert.equal(job.if, "needs.scope.outputs.scope != 'docs'", id);
+    const shard = plan.find(shard => shard.name === id);
+    assert.ok(shard, `unexpected feature job ${id}`);
+    invocations.push({ shard, condition: job.if });
+  }
+  for (const scope of ["docs", "ca", "us", "shared"]) {
+    const active: typeof plan = invocations
+      .filter(({ condition }) => vm.runInNewContext(condition, { needs: { scope: { outputs: { scope } } } }))
+      .map(({ shard }) => shard);
+    assert.deepEqual(
+      active.map(shard => shard.name).sort(),
+      scope === "docs" ? [] : e2eFeatureShardNames.toSorted(),
+      scope,
+    );
+    assert.deepEqual(active.flatMap(shard => shard.specs).sort(), scope === "docs" ? [] : expected, scope);
+  }
 });
 
 test("e2e shards balance measured spec durations using longest-first assignment", () => {
@@ -86,6 +135,19 @@ test("assertCountryLinkInventory rejects unregistered or missing spec files", t 
     () => assertCountryLinkInventory(root, [...countryLinkSpecs, "tests/us/missing.mjs"]),
     /Missing country-link spec on disk: tests\/us\/missing\.mjs/,
   );
+});
+
+test("inventory includes standalone specs in helper directories and dotfiles", t => {
+  const root = mkdtempSync(join(tmpdir(), "tax-e2e-discovery-"));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const moved = "tests/e2e/helpers/legacy-link.mjs";
+  const hidden = "tests/us/.new.mjs";
+  for (const file of [moved, hidden, "tests/e2e/helpers/edit-dc-care.mjs"]) {
+    mkdirSync(dirname(join(root, file)), { recursive: true });
+    writeFileSync(join(root, file), "// stub\n");
+  }
+  assert.deepEqual(discoverCountryLinkFiles(root), [moved, hidden]);
+  assert.throws(() => assertCountryLinkInventory(root, []), /Unregistered US e2e spec files/);
 });
 
 test("an untimed spec gets the mean measured duration", () => {

@@ -1,6 +1,6 @@
 import { type SpawnSyncReturns, spawnSync } from "node:child_process";
-import { globSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { basename, dirname, join, resolve, sep } from "node:path";
+import { mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // CI runs one job per name; .github/workflows/ci.yml and the `check` job's needs must list the same names.
@@ -40,12 +40,56 @@ function mean(values: readonly number[]) {
   return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : 1;
 }
 
-// Keep imported helpers in tests/e2e/helpers so every discovered module must run.
+// Only these smoke, tooling and helper modules run outside the standalone feature shards.
+// Exempt individual files so moving a spec into a helper directory cannot hide it.
+const supportModules = new Set([
+  "tests/e2e/after-tax.mjs",
+  "tests/e2e/calculation-pending.mjs",
+  "tests/e2e/carbon.mjs",
+  "tests/e2e/chart-labels.mjs",
+  "tests/e2e/check-inventory.mjs",
+  "tests/e2e/childcare.mjs",
+  "tests/e2e/compare-steps.mjs",
+  "tests/e2e/compare.mjs",
+  "tests/e2e/deductions.mjs",
+  "tests/e2e/gis-allowance.mjs",
+  "tests/e2e/helpers/edit-dc-care.mjs",
+  "tests/e2e/history.mjs",
+  "tests/e2e/layout.mjs",
+  "tests/e2e/ledger-order.mjs",
+  "tests/e2e/mb-family-benefit.mjs",
+  "tests/e2e/page.mjs",
+  "tests/e2e/pension-calculation.mjs",
+  "tests/e2e/pension-splitting.mjs",
+  "tests/e2e/portfolio.mjs",
+  "tests/e2e/property-relief.mjs",
+  "tests/e2e/public-pensions.mjs",
+  "tests/e2e/qc-health-fund.mjs",
+  "tests/e2e/qc-line-431.mjs",
+  "tests/e2e/responsive.mjs",
+  "tests/e2e/results-benchmark.mjs",
+  "tests/e2e/results-profiles.mjs",
+  "tests/e2e/retirement.mjs",
+  "tests/e2e/rules.mjs",
+  "tests/e2e/self-employment.mjs",
+  "tests/e2e/senior-income.mjs",
+  "tests/e2e/senior-supplements.mjs",
+  "tests/e2e/smoke.mjs",
+  "tests/e2e/tooltip-touch.mjs",
+  "tests/e2e/topics.mjs",
+  "tests/e2e/worker-pool.mjs",
+]);
+
 export function discoverCountryLinkFiles(cwd = process.cwd()): string[] {
-  const files = globSync(["tests/us/**/*.mjs", "tests/e2e/us/**/*.mjs"], { cwd, exclude: ["**/node_modules"] }).map(
-    file => file.split(sep).join("/"),
-  );
-  return files.toSorted();
+  // Directory traversal includes dotfiles and hidden directories, unlike the old glob.
+  return ["tests/us", "tests/e2e"]
+    .flatMap(root =>
+      readdirSync(join(cwd, root), { recursive: true, withFileTypes: true })
+        .filter(entry => entry.isFile() && entry.name.endsWith(".mjs"))
+        .map(entry => relative(cwd, join(entry.parentPath, entry.name)).split(sep).join("/")),
+    )
+    .filter(file => !supportModules.has(file))
+    .sort();
 }
 
 export function assertCountryLinkInventory(cwd = process.cwd(), specs: readonly string[] = countryLinkSpecs) {
