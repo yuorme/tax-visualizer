@@ -141,8 +141,9 @@ function calculateBar(
     jurisdiction === "US-WI" &&
     scenario.home === jurisdiction &&
     scenario.homeOverrides?.propertyReliefAlreadyIncluded === false;
+  const ownerRelief = senior || grossWisconsin || ["US-GA", "US-NC", "US-SC"].includes(jurisdiction);
   const seniorProgram =
-    senior || grossWisconsin || ["US-CA", "US-CO", "US-HI", "US-MO"].includes(jurisdiction)
+    ownerRelief || ["US-CA", "US-CO", "US-HI", "US-MO"].includes(jurisdiction)
       ? seniorHouseholdProgram(data, filingUnit)
       : undefined;
   const freezeAge =
@@ -152,8 +153,7 @@ function calculateBar(
   // The first eligible year establishes the Missouri base bill. Only subsequent increases can qualify.
   const mayHaveOwnerRelief =
     freezeAge === undefined
-      ? senior ||
-        grossWisconsin ||
+      ? ownerRelief ||
         (jurisdiction === "US-HI" &&
           seniorProgram &&
           filingUnit.adults.some(

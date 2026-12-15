@@ -24,14 +24,21 @@ import {
   child,
   column,
   forState,
-  household,
   incomplete,
+  household as makeHousehold,
   near,
   schedule,
   stateResult,
   verifyHousehold,
   year,
 } from "./production.ts";
+
+// These isolated nonmilitary fixtures claim no veteran credit.
+function household(...args: Parameters<typeof makeHousehold>) {
+  const s = makeHousehold(...args);
+  for (const adult of s.filingUnit.adults) adult.vtVeteran = false;
+  return s;
+}
 
 const home = "US-VT";
 const vt = references.VT;
@@ -69,7 +76,7 @@ test("Northeast batch 3 pins every Vermont collector import and the exact review
     if (actual !== file.sha256) {
       assert.equal(
         file.change,
-        "#602 review and #609 Vermont housing inputs and instructions and https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets)",
+        "#602 review and #609 Vermont housing inputs and instructions and https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets) and #838 senior returns",
         file.path,
       );
       changed.push(file.path);
@@ -567,6 +574,7 @@ type CreditOptions = Partial<CreditFixture> & Pick<CreditFixture, "income">;
 
 function creditResult(id: string, options: CreditOptions, fixture = data, gifts = 0) {
   const input = creditInput({ id, jurisdiction: home, tax: 2000, expected: {}, net: 0, ...options }, fixture);
+  for (const adult of input.filingUnit.adults) adult.vtVeteran = false;
   input.quantities.annualCharitableGifts = entry(gifts, "USD/year");
   input.quantities.housingSubsidyStatus = options.subsidy ?? "unsubsidized";
   input.quantities.rentBasis = options.rentBasis ?? "actual-qualifying-rent";

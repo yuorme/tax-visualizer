@@ -133,10 +133,9 @@ repealed I&D rate, property relief cap and ACS owner rate.
   of the local assessment. The ordinary household bill cannot supply these. The owner relief cutoffs and
   award fractions stay in data, along with veteran, blind and elderly programs and the lower 2026 ceiling
   for the optional surviving-spouse service-death credit. [RSA 198:56][nh-definitions] · [RSA 198:57][nh-property]
-- The wage-household contract excludes ages 65 and up and independently filed married returns. The reference
-  tests still check the separate schedules and credit parameters at their stage inputs. The ME childless
-  EITC worksheet substitutes age 18 or older for the federal age check, which matters when older workers
-  enter scope. The senior and disabled-veteran property branches remain inventory only. [ME EIC worksheet][me-eic]
+- The contract excludes independently filed married returns. Stage tests cover the separate schedules.
+  [Batch 7](p838.md) enables ME seniors, blindness, the childless EITC age substitution (18 and older)
+  and senior and disabled-veteran property fairness. [ME EIC worksheet][me-eic]
 
 [pins]: ../../../../tests/us/p414-northeast/imports-batch1.json
 [references]: ../../../../tests/us/d6f9e0bbd0a8decc6c670a737664cc1d5de655f5/reference-values.json
@@ -296,7 +295,7 @@ household column, and the TDI/TCI wage cap.
   instructions pending the final 2026 table. Child residence uses seven whole months, or age zero for
   the birth-year exception. The collector retains dependent-care replacement, adult-dependent extension,
   charitable and residential credits. Schedule CB needs senior age, taxable and nontaxable household
-  income, subsidy, assessment and water/sewer facts. Its $1,000 worked calculation is outside production.
+  income, subsidy, assessment and water/sewer facts. [Batch 7](p838.md) enables this worksheet.
   Draft/form carry-forwards and the estimated cash-charity interpretation remain open.
   [MA Form 1 table][ma-table] · [IRS residence definition][ma-residence] · [MA Schedule CB][ma-senior]
 - **NJ property-tax election.** N.J.S.A. 54A:3A-20(a) permits eligible residents to elect the credit in place
@@ -499,10 +498,9 @@ homestead parameters, and CCC.
   published 2025 table. Reconcile the final 2026 RCC-146 county schedules with the current HUD and Census estimate.
   [2025 IN-111 tax tables](../sources/p4-ne-vt-income-2025.txt) ·
   [IN-114 preliminary rates](../sources/p4-ne-vt-estimated-2026.txt)
-- **Narrow-population rules.** The collector inventories dependent care, elderly/disabled, veteran,
-  education savings and farm income averaging. These are outside the current working-household credit
-  model. The ordinary scenarios use neither the $1,300 senior/blind additional deduction nor U.S.
-  obligation interest for the minimum-tax calculation.
+- **Narrow-population rules.** [Batch 7](p838.md) covers the elderly/disabled credit and the $1,300
+  senior/blind increment. The ordinary scenarios use neither these nor U.S. obligation interest for
+  minimum tax. See the separate inventory for veteran, education savings and farm income rules.
   [Vermont credit inventory](../sources/p4-ne-fix-vt-credits-full.txt) ·
   [Fall Symposium](../sources/p4-ne-vt-symposium-2026.txt)
 
@@ -630,3 +628,25 @@ Pennsylvanians share, both rebate ceilings, the combined sales rate, the gasolin
   [Rebate amounts, assumptions and limits](p628-pa.md#pa-1000)
 - **Schedule DC dependent-care credit.** Qualifying expenses from Form 2441 feed the PA computation at the frozen
   2022 percentages. Omitted expenses give zero credit. [Worksheet and evidence](p628-pa.md#schedule-dc)
+
+## Batch 7 senior acceptance rows
+
+[Independent worksheets and sources](p838.md) for [#838](https://github.com/yuorme/tax-visualizer/issues/838).
+Signed annual USD including sales, driving and housing. SR and JR are single and joint retirees.
+SW and JW are the working single with pension and working joint household. All 24 agree to cents.
+The prior [#696](https://github.com/yuorme/tax-visualizer/issues/696) guard suppressed both tenures.
+
+| State | Profile | Before both | Owner | Renter |
+| --- | --- | --- | ---: | ---: |
+| ME | SR | #696 gap | 2,507.89 | 474.89 |
+| ME | JR | #696 gap | 3,969.78 | 1,169.78 |
+| ME | SW | #696 gap | 38,769.65 | 35,769.65 |
+| ME | JW | #696 gap | 13,726.28 | 10,726.28 |
+| MA | SR | #696 gap | 5,810.36 | −275.64 |
+| MA | JR | #696 gap | 7,123.71 | 1,923.71 |
+| MA | SW | #696 gap | 41,215.12 | 36,015.12 |
+| MA | JW | #696 gap | 17,188.21 | 11,988.21 |
+| VT | SR | #696 gap | 4,940.14 | 86.76 |
+| VT | JR | #696 gap | 5,203.35 | 1,152.83 |
+| VT | SW | #696 gap | 40,922.93 | 36,922.93 |
+| VT | JW | #696 gap | 15,623.30 | 11,623.30 |

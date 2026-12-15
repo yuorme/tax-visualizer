@@ -1,0 +1,76 @@
+{
+  "US-GA": {
+    "launch": {
+      "single-senior-retired": {
+        "owner": [0, 3264.27],
+        "renter": [0, 954.27]
+      },
+      "mfj-senior-retired": {
+        "owner": [0, 3763.52],
+        "renter": [0, 1453.52]
+      },
+      "single-senior-working-pension": {
+        "owner": [3992, 36774.83],
+        "renter": [3992, 34464.83]
+      },
+      "mfj-senior-working": {
+        "owner": [998, 13402.71],
+        "renter": [998, 11092.71]
+      }
+    },
+    "blind": 8899,
+    "itemized": [4331, 1706, 14922],
+    "tiers": [0, 35000, 35000, 65000],
+    "military": [17500, 35000],
+    "low": [52, 40, 28, 16, 10, 0]
+  },
+  "US-NC": {
+    "launch": {
+      "single-senior-retired": {
+        "owner": [289, 2933.13],
+        "renter": [289, 1433.13]
+      },
+      "mfj-senior-retired": {
+        "owner": [180, 3483.42],
+        "renter": [180, 1983.42]
+      },
+      "single-senior-working-pension": {
+        "owner": [4279, 36443.21],
+        "renter": [4279, 34943.21]
+      },
+      "mfj-senior-working": {
+        "owner": [1177, 13125.97],
+        "renter": [1177, 11625.97]
+      }
+    },
+    "blind": 8888,
+    "itemized": [4235, 2574, 15694],
+    "pensions": [20000, 0, 20000, 20000],
+    "child": [3000, 2500]
+  },
+  "US-SC": {
+    "launch": {
+      "single-senior-retired": {
+        "owner": [0, 2497.74],
+        "renter": [0, 997.74]
+      },
+      "mfj-senior-retired": {
+        "owner": [0, 3033.6],
+        "renter": [0, 1533.6]
+      },
+      "single-senior-working-pension": {
+        "owner": [4505, 36520.68],
+        "renter": [4505, 35020.68]
+      },
+      "mfj-senior-working": {
+        "owner": [202, 11876.79],
+        "renter": [202, 10376.79]
+      }
+    },
+    "blind": 8403,
+    "itemized": [4265, 2303, 15453],
+    "retirement": [[3000, 0], [10000, 5000], [0, 2000], [0, 0], [0, 15000]],
+    "mixed": [16000, 6000],
+    "phaseout": [15000, 15000, 14990, 10, 0]
+  }
+}

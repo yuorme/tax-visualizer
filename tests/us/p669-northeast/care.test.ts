@@ -22,6 +22,7 @@ function scenario(state: State, wages: number[], age: number, net: number, exclu
     tenure: "owner",
     overrides: { annualPropertyBill: 0 },
   });
+  if (state === "VT") for (const adult of s.filingUnit.adults) adult.vtVeteran = false;
   s.filingUnit.dependentCare = {
     persons: [{ personId: `child-${age}`, ageAtCare: age, netExpenses: net, incapableOfSelfCare: age >= 18 }],
     excludedDependentCareBenefits: excluded,

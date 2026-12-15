@@ -5,10 +5,13 @@ import type { CoverageGap, Covered } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior-residences.ts";
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
+import { hasBenefitStatements } from "../federal/seniors.ts";
+import { retirementGap as saRetirementGap } from "../state/base/regions/sa/retirement.ts";
 import { pensionChoices } from "../state/base/regions/sc/retirement.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
 import { priceMissouriElection } from "../state/mo/retirement.ts";
+import { priceNortheast } from "../state/northeast.ts";
 import { priceWestReturn } from "../state/west/bounds.ts";
 import type { ScoredElection } from "./elections.ts";
 import { priceMidwest } from "./midwest-seniors.ts";
@@ -92,6 +95,35 @@ export function resolveSeniorProperty(
     bill.value === 0
   )
     return inputs;
+  // GA and NC test age on January 1 of the assessment year. SC uses the preceding December 31.
+  if (["US-GA", "US-NC", "US-SC"].includes(data.jurisdiction)) {
+    const prior = data.jurisdiction === "US-SC";
+    const age = number(program.params, "homestead-age", "years");
+    // A disability claim does not require a pension or a taxable line 6b.
+    // Only the representative working household's default parcel assumes
+    // no disability relief. A personal bill or value supersedes that parcel.
+    const workingParcel =
+      scenario.seniorResidence &&
+      bill.origin === "Default" &&
+      scenario.household.homeValue === undefined &&
+      scenario.filingUnit.adults.every(a => a.grossAnnualWages);
+    const disability =
+      data.jurisdiction !== "US-GA" &&
+      ((!workingParcel && hasBenefitStatements(scenario.filingUnit)) ||
+        scenario.filingUnit.adults.some(
+          a =>
+            a.annualQualifyingPension ||
+            a.gaRetirementDisability ||
+            (!a.grossAnnualWages && bill.origin === "User-entered"),
+        ));
+    if (
+      !disability &&
+      !scenario.filingUnit.adults.some(a => a.legallyBlind || a.age - Number(prior || !a.januaryFirstBirthday) >= age)
+    )
+      return inputs;
+    // Preserve the entered charge for the ledger until the joint election comparison below.
+    if (bill.origin === "User-entered") return { ...inputs, propertyReliefAlreadyIncluded: true };
+  }
   if (data.jurisdiction === "US-MN" && inputs.mnHomesteadRefundReceived && bill.origin === "User-entered")
     return inputs;
   const residence = assumedOwnerResidence(scenario, data.jurisdiction);
@@ -112,6 +144,8 @@ export function resolveSeniorProperty(
           number(program.params, "assessment-age", "years"),
       )) &&
     !inputs.nhHomesteadRelief &&
+    !inputs.vtHomestead &&
+    (data.jurisdiction !== "US-MA" || scenario.filingUnit.maAssessedValue === undefined) &&
     bill.origin === "Default"
   ) {
     const iaSecondInstallment =
@@ -126,6 +160,12 @@ export function resolveSeniorProperty(
     const missedExemption = iaSecondInstallment
       ? (number(program.params, "senior-exempt-value", "USD") * residence.levies[1].mills) / 1000
       : 0;
+    // SC requires eligibility in the prior tax year, itself tested on the preceding December 31.
+    const priorCredit =
+      residence.priorEligibilityCredit &&
+      scenario.filingUnit.adults.some(a => a.age - 2 >= number(program.params, "homestead-age", "years"))
+        ? residence.priorEligibilityCredit
+        : 0;
     const values = residence.levies.map(l => l.taxableValue);
     const taxable = residence.alPriorIncome
       ? alabamaHomestead(program, residence.alPriorIncome, values[0], values[1])
@@ -144,12 +184,13 @@ export function resolveSeniorProperty(
       ...inputs,
       propertyReliefAlreadyIncluded: true,
       seniorLaunchParcel: true,
+      ...(residence.vtHomestead && { vtHomestead: { ...residence.vtHomestead } }),
       ...(residence.nhHomesteadRelief && {
         nhHomesteadRelief: { ...residence.nhHomesteadRelief },
       }),
       annualOwnerTax: {
         ...bill,
-        value: Math.max(0, value + missedExemption - credit),
+        value: Math.max(0, value + missedExemption - credit - priorCredit),
         evidence: {
           sources: [...residence.sources],
           basis: "derived",
@@ -175,7 +216,11 @@ export function resolveSeniorProperty(
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
     if (["US-TX", "US-MN", "US-WI"].includes(data.jurisdiction)) return inputs;
-    if (["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction))
+    if (
+      ["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM", "US-ME", "US-MA", "US-VT"].includes(
+        data.jurisdiction,
+      )
+    )
       return { ...inputs, propertyReliefAlreadyIncluded: true };
   }
   return {
@@ -202,6 +247,17 @@ export function priceSeniorElection(
   federal: FederalData,
   price: (inputs: JurisdictionInputs) => Covered<ScoredElection>,
 ): Covered<ScoredElection> {
+  if (["US-ME", "US-MA", "US-VT"].includes(data.jurisdiction))
+    return priceNortheast(
+      data.jurisdiction,
+      scenario.filingUnit,
+      scenario.tenure,
+      scenario.housingSubsidyStatus,
+      inputs,
+      price,
+      v => v.score,
+      scenario,
+    );
   if (data.jurisdiction === "US-WI" || data.jurisdiction === "US-MN")
     return priceMidwest(scenario, data, inputs, federal, price);
   if (["US-AL", "US-AR", "US-MS"].includes(data.jurisdiction)) {
@@ -336,6 +392,7 @@ export function priceSeniorElection(
       }),
     );
   if (data.jurisdiction === "US-MO") return priceMissouriElection(scenario, inputs, price);
+  if (["US-GA", "US-NC", "US-SC"].includes(data.jurisdiction)) return priceSouthAtlantic(scenario, data, inputs, price);
   if (!["US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction)) return price(inputs);
   const { adults, filingStatus } = scenario.filingUnit;
   const program =
@@ -439,5 +496,102 @@ export function priceSeniorElection(
   // An itemizer can cross a federal tax-table boundary inside the bill range. The endpoint scores alone
   // cannot establish a bound for a material gross bill, even when their difference is small.
   if (gross && bill.value > materiality.annualTaxUsd && itemizes) return { status: "incomplete", gaps: [billGap] };
+  return baseline;
+}
+
+// A filed bill fixes the property ledger. An explicitly gross bill can range from zero to
+// the amount entered. The winning election includes both SALT passes but excludes that ledger.
+function priceSouthAtlantic(
+  scenario: UsScenario,
+  data: JurisdictionData,
+  inputs: JurisdictionInputs,
+  price: (inputs: JurisdictionInputs) => Covered<ScoredElection>,
+): Covered<ScoredElection> {
+  const retirement = saRetirementGap(scenario.filingUnit, data, inputs);
+  const common: JurisdictionInputs = retirement ? { ...inputs, saRetirementBound: "ordinary" } : inputs;
+  const baseline = price(common);
+  if (baseline.status === "incomplete") return baseline;
+  const bill = inputs.annualOwnerTax;
+  const gross =
+    scenario.tenure === "owner" &&
+    scenario.home === data.jurisdiction &&
+    scenario.homeOverrides?.propertyReliefAlreadyIncluded === false &&
+    inputs.propertyReliefAlreadyIncluded &&
+    bill.status === "available" &&
+    bill.origin === "User-entered" &&
+    bill.value > 0;
+  if (!gross && !retirement) return baseline;
+  const property = { path: "annualPropertyBill", reason: "Enter the bill after homestead or disability relief (#794)" };
+  const gaps = retirement ? [retirement, property] : [property];
+  let low = Infinity;
+  let high = -Infinity;
+  const exceeds = () => high - low > materiality.annualTaxUsd;
+
+  // Hold the bill fixed while varying the pension. A larger exemption reduces state tax
+  // but can raise federal tax by reducing the preliminary SALT payment. Between federal
+  // steps the endpoint scores bound the range. Bisect across steps to include mixed plans
+  // and different classifications for the spouses. Only the ordinary return is published.
+  function range(value: number, original = false): Covered<{ min: number; max: number }> {
+    const facts = !original && bill.status === "available" ? { ...common, annualOwnerTax: { ...bill, value } } : common;
+    const first = original ? baseline : price(facts);
+    if (first.status === "incomplete") return first;
+    let min = first.value.score;
+    let max = min;
+    if (retirement) {
+      const last = price({ ...facts, saRetirementBound: "maximum" });
+      if (last.status === "incomplete") return last;
+      const intervals = [[first.value, last.value]];
+      while (intervals.length) {
+        const pair = intervals.pop();
+        if (!pair) break;
+        const [a, b] = pair;
+        min = Math.min(min, a.score, b.score);
+        max = Math.max(max, a.score, b.score);
+        if (max - min > materiality.annualTaxUsd) return { status: "incomplete", gaps: [retirement] };
+        if (retirement.path !== "annualQualifyingPension" || a.federal.netIncomeTax === b.federal.netIncomeTax)
+          continue;
+        const from = a.stateReturn.bases[0].subtractions;
+        const to = b.stateReturn.bases[0].subtractions;
+        if (to - from <= 1) continue;
+        const extra = Math.floor((from + to) / 2) - first.value.stateReturn.bases[0].subtractions;
+        const middle = price({ ...facts, saRetirementBound: extra });
+        if (middle.status === "incomplete") return middle;
+        intervals.push([a, middle.value], [middle.value, b]);
+      }
+    }
+    low = Math.min(low, min + value);
+    high = Math.max(high, max + value);
+    if (exceeds()) return { status: "incomplete", gaps };
+    return { status: "complete", value: { min, max } };
+  }
+
+  const full = range(gross ? bill.value : 0, true);
+  if (full.status === "incomplete") return full;
+  if (!gross) return baseline;
+  // Large bills usually exceed the tolerance at the endpoints alone.
+  const zero = range(0);
+  if (zero.status === "incomplete") return zero;
+  // Within a single rounded state property deduction the preliminary payment is fixed.
+  // Federal tax cannot rise as the deductible bill increases. Bound the signed total
+  // with opposite endpoints and refine only if an interior step could alter the range.
+  const end = Math.floor(bill.value * 100);
+  for (let start = 0; start <= end; ) {
+    const last = Math.min(end, Math.round(start / 100) * 100 + 49);
+    const intervals = [[start, last]];
+    while (intervals.length) {
+      const interval = intervals.pop();
+      if (!interval) break;
+      const [left, right] = interval;
+      const a = range(left / 100);
+      if (a.status === "incomplete") return a;
+      const b = range(right / 100);
+      if (b.status === "incomplete") return b;
+      if (right - left > 1 && (b.value.min + left / 100 < low || a.value.max + right / 100 > high)) {
+        const middle = Math.floor((left + right) / 2);
+        intervals.push([left, middle], [middle + 1, right]);
+      }
+    }
+    start = last + 1;
+  }
   return baseline;
 }

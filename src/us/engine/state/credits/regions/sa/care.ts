@@ -133,7 +133,7 @@ export const georgiaCare: CreditComponentDefinition = {
         0,
         env.input.schedule.taxBeforeCredits -
           later -
-          (env.applied.get("ga-low-income-credit-v1") ?? 0) -
+          (env.applied.get("ga-low-income-credit-v2") ?? env.applied.get("ga-low-income-credit-v1") ?? 0) -
           (env.applied.get("ga-eligible-itemizer-v1") ?? 0),
       );
       checkClaimedCareRange(Math.min(low, room), Math.min(high, room), params);

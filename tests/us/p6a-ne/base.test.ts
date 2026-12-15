@@ -40,7 +40,16 @@ test("eight jurisdictions and every pinned collector base program are inventorie
     "US-VT": ["vt-federal-agi-base", "vt-medical-deduction"],
   });
   const collectorRules = [...new Set(Object.values(inventory).flat())].filter(id => id !== "verified-zero");
-  assert.deepEqual(Object.keys(rules).sort(), [...collectorRules, "ma-care-wage-base-v1"].sort());
+  assert.deepEqual(
+    Object.keys(rules).sort(),
+    [
+      ...collectorRules,
+      "ma-care-wage-base-v1",
+      "ma-resident-base-v2",
+      "me-resident-base-v2",
+      "vt-resident-base-v2",
+    ].sort(),
+  );
   assert.equal(rules["vt-medical-deduction"], "component");
   assert.ok(!Object.hasOwn(rules, "verified-zero"), "the shared zero rule must never be replaced");
 });

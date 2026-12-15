@@ -7,7 +7,12 @@ interface SeniorResidence {
   sources: string[];
   owner: string;
   renter?: string;
+  vtHomestead?: NonNullable<UsScenario["homeOverrides"]>["vtHomestead"];
+  maAssessedValue?: number;
+  maWaterSewer?: number;
   billCredit?: number;
+  /** Temporary relief for owners who already met the preceding year's age test. */
+  priorEligibilityCredit?: number;
   ordinaryPrivatePension?: boolean;
   dcAnnualLease?: number;
   moOtherPtcEligibility?: boolean;

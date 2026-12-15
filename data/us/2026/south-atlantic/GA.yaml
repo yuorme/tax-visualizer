@@ -8,13 +8,16 @@ incomeTax:
     status: available
     programs:
       - id: ga-resident-base
-        program: ga-resident-base-v1
+        program: ga-resident-base-v2
         stage: state-base
         effective: &a3
           from: 2026-01-01
           through: 2026-12-31
         evidence: &a1
           sources:
+            - p843-ga-law
+            - p843-ga-standard
+            - p843-ga-return
             - p586-ga-hb-463
             - p4-sa-ga-2026
             - p4-sa-ga-deductions
@@ -33,6 +36,26 @@ incomeTax:
           roth401k-treatment: no deduction
           national-inputs: Use P4-fed shared KFF premiums, federal wage/credit outputs, retirement limits and
             deduction-election inputs; do not duplicate national constants.
+          senior-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: *a1
+          retirement-limit:
+            status: available
+            value: 35000
+            unit: USD/year
+            evidence: *a1
+          senior-retirement-limit:
+            status: available
+            value: 65000
+            unit: USD/year
+            evidence: *a1
+          military-exclusion:
+            status: available
+            value: 17500
+            unit: USD/year
+            evidence: *a1
           standard-deduction:
             fields:
               single:
@@ -129,9 +152,7 @@ incomeTax:
             value: 5000
             unit: USD/year
             evidence: *a2
-          rule: Retirement-income exclusion includes up to $5000 of earned income per qualifying person, age62+ or
-            permanently and totally disabled. For launch ages62-64 the wage-only exclusion is min(earned
-            wages,5000); spouse eligibility is separate. Nonwage pension amounts remain outside wage scope.
+          rule: Apply this wage cap inside each qualifying recipient's total retirement limit.
   schedule:
     status: available
     programs:
@@ -180,7 +201,7 @@ incomeTax:
             unit: USD/year
             evidence: *itemizer
       - id: ga-low-income-credit
-        program: ga-low-income-credit-v1
+        program: ga-low-income-credit-v2
         stage: state-credit
         effective: *a3
         evidence: &a5
@@ -196,6 +217,11 @@ incomeTax:
         params:
           refundable: false
           income-base: federal-adjusted-gross-income
+          senior-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: *a5
           per-person-bands:
             - fields:
                 from:
@@ -1137,16 +1163,23 @@ housingCredits:
       effective: *a3
       evidence: &a27
         sources:
+          - p843-ga-home
           - p4-sa-ga-return
           - p4-sa-collection-assumptions
         vintage: "2026"
         basis: derived
         estimated: true
-        derivation: Adults under65 and ordinary wage household; unknown disability, veteran, local relief, asset and
-          special qualifying facts assumed ineligible conservatively. ACS owner tax numerator already reflects
-          reductions in reported bills, so do not subtract bill-level relief again.
+        derivation: The launch parcel includes assessor relief. Personal claims use the net bill.
+          No further income-tax refund for the assumed owner or private renter. See p843.md and issue 794.
       filingStatuses: *a4
       params:
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Georgia county, school and local homestead exemptions
+        homestead-age:
+          status: available
+          value: 62
+          unit: years
+          evidence: *a27
         annual-amount:
           status: available
           value: 0

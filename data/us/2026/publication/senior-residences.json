@@ -51,6 +51,30 @@
       "owner": "Honolulu principal home, approved age exemption on both rolls. $760,000 less $160,000 at 3.5 mills. No income credit or other relief. Private pensions fully employer-funded.",
       "renter": "Full-year private, fully taxable unit. Net rent excluding subsidies and utilities exceeds the Schedule X floor. Private pensions fully employer-funded."
     },
+    "US-ME": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 200000, "mills": 15 }],
+      "sources": ["p838-me-home", "p838-me-stabilization", "p838-me-deferral", "p4-ne-me-property-law"],
+      "owner": "Full-year Maine home held over 12 months at full assessment. $225,000 less $25,000 homestead at 15 mills gives $3,000. No deferral, veteran or blind relief. Stabilization ended after 2023. Private pension, no other income.",
+      "renter": "Private pension, no other income or VA disability rating. Full-year taxable rental with unknown utilities deducted from the ACS proxy."
+    },
+    "US-MA": {
+      "maAssessedValue": 500000,
+      "maWaterSewer": 0,
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 500000, "mills": 10 }],
+      "sources": ["p838-ma-local", "p4-ne-fix-ma-senior-2026", "p838-ma-cb"],
+      "owner": "Full-year single-family primary home on one acre. January assessment $500,000 at 10 mills, no local senior exemption, abatement, water or sewer charges. Ordinary private pension, no other income.",
+      "renter": "Full year in a taxable private rental without subsidies. All rent qualifies. Ordinary private pension, no other income."
+    },
+    "US-VT": {
+      "vtHomestead": { "listedHousesiteValue": 250000, "educationRatePercent": 1.2, "municipalRatePercent": 0.4, "commonLevelOfAppraisal": 1, "incomeSpendingAdjustment": 1 },
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 250000, "mills": 16 }],
+      "sources": ["p609-vt-hs122", "p609-vt-bill-year", "p4-ne-vt-housing-law"],
+      "owner": "Full-year housesite listed at $250,000. Education 1.2% and municipal 0.4%, appraisal ratio and spending adjustment both 1. Prior qualifying incomes $150,000, no credits on bills paid this year. Current HI-144 affects a later bill. Private pension only.",
+      "renter": "Private pension, no other income, unsubsidized full-year rental. Statewide population-weighted county credit includes 75% of nontaxable benefits in income."
+    },
     "US-AL": {
       "ordinaryPrivatePension": true,
       "levies": [{ "taxableValue": 30000, "mills": 20 }, { "taxableValue": 30000, "mills": 20 }],
@@ -72,6 +96,29 @@
       "sources": ["p836-ms-home"],
       "owner": "Assume approved age relief on the 2025 roll paid in 2026, unchanged $25,000 assessment at 80 mills. Exempt $7,500 instead of the regular credit.",
       "renter": "Private rent with no direct levy. Assume qualified retirement payments."
+    },
+    "US-GA": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 96000, "mills": 10 }, { "taxableValue": 90000, "mills": 15 }],
+      "billCredit": 450,
+      "sources": ["p843-ga-home", "p843-ga-grant"],
+      "owner": "Assume a long-held $250,000 homestead, unchanged assessment, $8,000 prior qualifying income and approved senior relief. County and school tax use $100,000 less $4,000 at 10 mills and less $10,000 at 15 mills. The 2026 grant removes $18,000 at 25 eligible mills, saving $450. No bonds or local supplements. Ordinary private pensions.",
+      "renter": "Assume full-year private rent and ordinary private pensions."
+    },
+    "US-NC": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 150000, "mills": 10 }],
+      "sources": ["p4-sa-fix-nc-housing-relief"],
+      "owner": "Assume a $300,000 home held six years, $30,000 prior income, half excluded and 10 mills. No circuit breaker deferral. Ordinary private pensions outside Bailey.",
+      "renter": "Assume full-year private rent and ordinary private pensions outside Bailey."
+    },
+    "US-SC": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 10000, "mills": 150 }],
+      "priorEligibilityCredit": 150,
+      "sources": ["p843-sc-home", "p843-sc-supplement", "p843-sc-proviso"],
+      "owner": "Assume a long-held $300,000 legal residence with approved $50,000 homestead relief, 4% assessment and 150 mills excluding school operations. Owners already eligible in 2025 receive an additional $25,000 exemption, saving $150. Ordinary private pensions.",
+      "renter": "Assume full-year private rent and ordinary private pensions."
     },
     "US-DC": {
       "levies": [{ "taxableValue": 600000, "mills": 8.5 }],
