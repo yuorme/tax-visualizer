@@ -42,7 +42,9 @@ const westRetirementBases = new Set([
   "ut-resident-agi-base-v2",
 ]);
 
+const southCentralRetirement = ["al-resident-base-v2", "ar-resident-base-v2", "ms-resident-base-v2"];
 const verifiedBenefitBases = new Set([
+  ...southCentralRetirement,
   ...westRetirementBases,
   "il-resident-income-v2",
   "ia-resident-income-v4",
@@ -118,7 +120,12 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       !(
         set.status === "available" &&
         set.programs.some(p =>
-          ["il-resident-income-v2", "ia-resident-income-v4", "mo-combined-return-v2"].includes(p.program),
+          [
+            ...southCentralRetirement,
+            "il-resident-income-v2",
+            "ia-resident-income-v4",
+            "mo-combined-return-v2",
+          ].includes(p.program),
         )
       ) &&
       !ohio &&

@@ -331,6 +331,7 @@ function finalRoute(
         const prior = previous.bases[i];
         return (
           base.unitId === prior.unitId &&
+          base.returnLines.arWaived === prior.returnLines.arWaived &&
           (!msSplit || (base.deduction === prior.deduction && base.exemptions === prior.exemptions))
         );
       })

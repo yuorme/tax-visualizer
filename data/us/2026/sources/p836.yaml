@@ -1,0 +1,49 @@
+p836-al-home:
+  label: "Homestead Exemptions - Alabama Department of Revenue"
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/property-tax/homestead-exemptions/
+  vintage: "2026 law or prior form as described in p836.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p836-al-rs:
+  label: "Alabama Schedule RS both taxpayers"
+  publisher: Alabama Department of Revenue
+  url: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40.pdf
+  vintage: "2026 law or prior form as described in p836.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p836-ar-home:
+  label: "Arkansas Amendment 79"
+  publisher: Arkansas Department of Finance and Administration
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/faqs-2023.pdf
+  vintage: "2026 law or prior form as described in p836.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p836-ms-home:
+  label: "Mississippi homestead exemptions, Title 35 Part VI"
+  publisher: Mississippi Secretary of State
+  url: https://www.sos.ms.gov/adminsearch/ACCode/00000161c.pdf
+  vintage: "2026 law or prior form as described in p836.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p836-al-age:
+  label: "Alabama age rule in Frost, 153 Ala 664"
+  publisher: Michigan Court of Appeals
+  url: https://www.courts.michigan.gov/4a4bfc/siteassets/case-documents/uploads/opinions/final/coa/20140227_c312056%2861%29_rptr_33o-312056-final.pdf
+  vintage: "2026 law or prior form as described in p836.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p836-ar-repeal:
+  label: "Arkansas Act 2 section 7 property refund repeal"
+  publisher: Arkansas General Assembly
+  url: https://webftp.blr.arkansas.gov/Home/FTPDocument?path=ACTS%2F2000s2%2FPublic%2FACT2.pdf
+  vintage: "2026 law or prior form as described in p836.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final
+p836-ar-election:
+  label: "Arkansas DFA Subject 206"
+  publisher: Arkansas Department of Finance and Administration
+  url: https://www.dfa.arkansas.gov/wp-content/uploads/206-PensionsAnnuities.pdf
+  vintage: "2026 law or prior form as described in p836.md"
+  retrievedOn: "2026-12-14"
+  publicationStatus: final

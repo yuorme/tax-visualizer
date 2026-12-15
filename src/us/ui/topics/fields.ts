@@ -761,6 +761,8 @@ export function fieldsFor(
             delete adult.miCityQualifiedPension;
             delete adult.ohRetirementIncome;
             delete adult.ndPensionExclusions;
+            delete adult.alPension;
+            delete adult.arPension;
             delete adult.azPension;
             delete adult.idPension;
             delete adult.idRailroadNet;
@@ -819,6 +821,8 @@ export function fieldsFor(
         );
       if (pension) {
         for (const [state, key] of [
+          ["US-AL", "alPension"],
+          ["US-AR", "arPension"],
           ["US-AZ", "azPension"],
           ["US-ID", "idPension"],
           ["US-NM", "nmPension"],
@@ -829,6 +833,7 @@ export function fieldsFor(
             ["railroad", "Railroad pension"],
             ["military", state === "US-ID" ? "Military, ordinary age test" : "Eligible military retirement"],
           ];
+          if (state === "US-AL") options.push(["defined-benefit", "Exempt defined benefit plan"]);
           if (state === "US-AZ") options.push(["public", "Eligible federal or Arizona public pension"]);
           if (state === "US-ID")
             options.push(
@@ -851,6 +856,12 @@ export function fieldsFor(
               else if (options.some(([id]) => id === v)) Object.assign(adult, { [key]: v });
             },
             "Classify the entire pension for this state. Leave mixed payments unclassified." +
+              (state === "US-AL"
+                ? " Ordinary includes defined contribution payments. Choose exempt for a qualifying defined benefit plan."
+                : "") +
+              (state === "US-AR"
+                ? " Ordinary means eligible employment pensions or qualifying IRA distributions."
+                : "") +
               (state === "US-ID"
                 ? " Eligible plans include qualifying CSRS, FSRDS, Idaho firefighter and city police benefits. FERS is ordinary. Military employment must itself require a federal return."
                 : ""),

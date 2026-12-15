@@ -25,7 +25,7 @@ test(`${label} files match collector commit 89bcccf except for the reviewed Arka
     const actual = createHash("sha256").update(bytes).digest("hex");
     assert.equal(actual, file.productionSha256 ?? file.sha256, file.path);
     if (actual !== file.sha256) {
-      assert.equal(file.change, "#584, #763");
+      assert.equal(file.change, "#584, #763, #836");
       changed.push(file.path);
     }
   }
@@ -142,6 +142,7 @@ test("US 2026: Arkansas AR1000ES standard deduction and personal credits", () =>
   assert.equal(pilotAmount(standard["married-filing-jointly"]), 2 * es.standardDeductionPerTaxpayer);
   const personal = creditParams("ar-personal-credit");
   assert.equal(pilotAmount(personal["adult-credit"]), es.credits.single);
+  assert.equal(pilotAmount(personal["additional-box-credit"]), 29);
   assert.equal(pilotAmount(personal["head-of-household-adult-credit"]), es.credits.jointOrHead);
   assert.equal(pilotAmount(personal["joint-adult-credit"]), es.credits.jointOrHead);
   assert.equal(pilotAmount(personal["dependent-credit"]), es.credits.dependent);

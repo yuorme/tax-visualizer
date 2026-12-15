@@ -92,6 +92,7 @@ export interface JurisdictionInputs {
   mtRefundsReceived?: number;
   /** Endpoints for comparing fully priced elections when the household lacks the actual facts. */
   pensionFullyExempt?: true;
+  southCentralPensions?: Record<string, "ordinary" | "railroad" | "military">;
   westRetirementBound?: "minimum" | "maximum";
   mtMaximum2ec?: number;
   utRenterClaim?: { priorIncome: number; priorQualifyingRent: number; survivingSpouse?: boolean };

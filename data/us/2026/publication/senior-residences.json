@@ -44,6 +44,28 @@
     }
   },
   "jurisdictions": {
+    "US-AL": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 30000, "mills": 20 }, { "taxableValue": 30000, "mills": 20 }],
+      "alPriorIncome": { "federalTaxable": 20000, "stateAdjusted": 25000 },
+      "sources": ["p836-al-home"],
+      "owner": "Assume an approved H-4 home, $20,000 prior federal taxable and $25,000 Alabama adjusted income. No state tax. County and school each levy 20 mills on $30,000 assessed, with $2,000 off county only. No local supplement.",
+      "renter": "Private rent with no direct levy. Assume ordinary defined-contribution retirement income."
+    },
+    "US-AR": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 40000, "mills": 50 }],
+      "sources": ["p836-ar-home", "p4-sc-ar-homestead", "p584-ar-act307"],
+      "owner": "Assume a prior approved age freeze at $40,000 assessed, no improvements and 50 mills. The 2025 assessment paid in 2026 receives one $600 credit.",
+      "renter": "Private rent with no separate refund. Assume ordinary employer retirement income."
+    },
+    "US-MS": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 25000, "mills": 80 }],
+      "sources": ["p836-ms-home"],
+      "owner": "Assume approved age relief on the 2025 roll paid in 2026, unchanged $25,000 assessment at 80 mills. Exempt $7,500 instead of the regular credit.",
+      "renter": "Private rent with no direct levy. Assume qualified retirement payments."
+    },
     "US-AZ": {
       "levies": [{ "taxableValue": 20000, "mills": 80 }],
       "sources": ["p826-az-freeze", "p826-az-claim"],

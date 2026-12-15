@@ -15,6 +15,7 @@ import { childCareAward, childCareRange } from "../../../src/us/engine/state/cre
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { complete, type GoldenCase, inputFor } from "../p6a/helpers.ts";
 import care764 from "../p764/golden.json" with { type: "json" };
+import senior836 from "../p836/returns.json" with { type: "json" };
 import { outputDigest } from "./digest.ts";
 import expected from "./expected.json" with { type: "json" };
 import { budgetCases } from "./profiles.ts";
@@ -32,7 +33,37 @@ test("the #734 launch households keep their exact home estimates", () => {
   for (const { label, scenario } of budgetCases) {
     const columns = data.jurisdictions.filter(j => j.jurisdiction === scenario.home);
     const output = calculateHousehold(scenario, { ...data, jurisdictions: columns });
-    assert.equal(outputDigest(output), digests[label], label);
+    if (label.startsWith("US-MS:mfj-senior-")) {
+      // #836 completes renters. These older saves lack the launch parcel, so owners now need a final bill.
+      const saved: Record<string, string> = senior836["US-MS"].savedDigests;
+      assert.equal(outputDigest(output), saved[label], label);
+      const bar = output.results[0];
+      if (scenario.tenure === "owner") {
+        assert.equal(bar.tax.netYearlyTax, null);
+        assert.match(JSON.stringify(bar.incomeTax), /annualPropertyBill/);
+      } else {
+        const profile = label.includes("-retired/") ? "mfj-senior-retired" : "mfj-senior-working";
+        assert.equal(bar.tax.netYearlyTax?.toFixed(2), senior836["US-MS"].launch[profile].renter[1].toFixed(2));
+      }
+      // Also retain the exact original digest check against the archived base and its housing treatment.
+      const archived = structuredClone(columns[0]);
+      const base = archived.incomeTax.base;
+      assert.equal(base.status, "available");
+      const program = base.programs[0];
+      program.program = "ms-resident-base";
+      delete program.params["senior-age"];
+      delete program.params["additional-exemption"];
+      archived.housingCredits = {
+        status: "inapplicable",
+        reason: "No separate credit on the archived return.",
+        evidence: program.evidence,
+      };
+      assert.equal(
+        outputDigest(calculateHousehold(scenario, { ...data, jurisdictions: [archived] })),
+        digests[label],
+        label,
+      );
+    } else assert.equal(outputDigest(output), digests[label], label);
   }
 });
 

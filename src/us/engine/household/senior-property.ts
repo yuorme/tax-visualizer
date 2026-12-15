@@ -5,6 +5,7 @@ import type { CoverageGap, Covered } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
 import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior-residences.ts";
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
+import { pensionType } from "../state/base/regions/sc/retirement.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
 import { moPensionBounds } from "../state/mo/retirement.ts";
 import type { ScoredElection } from "./elections.ts";
@@ -59,6 +60,20 @@ export function checkSeniorRebates(scenario: UsScenario, data: JurisdictionData,
     );
 }
 
+// The approved Alabama example has no city levy. H-4 leaves school tax intact.
+export function alabamaHomestead(
+  program: Program,
+  prior: { federalTaxable: number; stateAdjusted: number },
+  county: number,
+  school: number,
+) {
+  const limit = number(program.params, "income-limit", "USD/year");
+  if (prior.federalTaxable <= limit) return [0, 0];
+  const low = prior.stateAdjusted < limit;
+  const amount = number(program.params, low ? "low-income-exemption" : "county-exemption", "USD");
+  return [Math.max(0, county - amount), Math.max(0, school - (low ? amount : 0))];
+}
+
 export function resolveSeniorProperty(
   scenario: UsScenario,
   data: JurisdictionData,
@@ -83,6 +98,12 @@ export function resolveSeniorProperty(
         a => a.age - (a.januaryFirstBirthday ? 1 : 2) >= number(program.params, "homestead-age", "years"),
       )) &&
     scenario.household.homeValue === undefined &&
+    (data.jurisdiction !== "US-MS" ||
+      scenario.filingUnit.adults.some(
+        a =>
+          a.age - Number(!a.januaryFirstBirthday) - number(program.params, "assessment-lag", "years") >=
+          number(program.params, "assessment-age", "years"),
+      )) &&
     !inputs.nhHomesteadRelief &&
     bill.origin === "Default"
   ) {
@@ -98,8 +119,18 @@ export function resolveSeniorProperty(
     const missedExemption = iaSecondInstallment
       ? (number(program.params, "senior-exempt-value", "USD") * residence.levies[1].mills) / 1000
       : 0;
+    const values = residence.levies.map(l => l.taxableValue);
+    const taxable = residence.alPriorIncome
+      ? alabamaHomestead(program, residence.alPriorIncome, values[0], values[1])
+      : values;
+    if (data.jurisdiction === "US-MS")
+      taxable[0] = Math.max(0, taxable[0] - number(program.params, "additional-exemption", "USD"));
+    const credit =
+      data.jurisdiction === "US-AR"
+        ? number(program.params, "payment-year-credit", "USD/year")
+        : (residence.billCredit ?? 0);
     const value = residence.levies.reduce(
-      (sum, levy) => sum + Math.min((levy.taxableValue * levy.mills) / 1000, levy.ceiling ?? Infinity),
+      (sum, levy, i) => sum + Math.min((taxable[i] * levy.mills) / 1000, levy.ceiling ?? Infinity),
       0,
     );
     return {
@@ -111,7 +142,7 @@ export function resolveSeniorProperty(
       }),
       annualOwnerTax: {
         ...bill,
-        value: Math.max(0, value + missedExemption - (residence.billCredit ?? 0)),
+        value: Math.max(0, value + missedExemption - credit),
         evidence: {
           sources: [...residence.sources],
           basis: "derived",
@@ -135,7 +166,11 @@ export function resolveSeniorProperty(
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
     if (data.jurisdiction === "US-TX") return inputs;
-    if (["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction))
+    if (
+      ["US-AL", "US-AR", "US-MS", "US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM"].includes(
+        data.jurisdiction,
+      )
+    )
       return { ...inputs, propertyReliefAlreadyIncluded: true };
   }
   return {
@@ -158,6 +193,57 @@ export function priceSeniorElection(
   inputs: JurisdictionInputs,
   price: (inputs: JurisdictionInputs) => Covered<ScoredElection>,
 ): Covered<ScoredElection> {
+  if (data.jurisdiction === "US-AL" || data.jurisdiction === "US-AR") {
+    const unclassified = scenario.filingUnit.adults.filter(
+      a => a.annualQualifyingPension && !pensionType(a, data.jurisdiction),
+    );
+    if (inputs.ordinaryPrivatePension || !unclassified.length) return price(inputs);
+    const bill = inputs.annualOwnerTax;
+    const gross =
+      scenario.home === data.jurisdiction &&
+      scenario.homeOverrides?.propertyReliefAlreadyIncluded === false &&
+      bill.status === "available" &&
+      bill.value > 0;
+    // Each spouse may have a different classification. Military retirement also
+    // disqualifies the Arkansas low-income table, unlike railroad benefits.
+    const choices: NonNullable<JurisdictionInputs["southCentralPensions"]>[] = [{}];
+    for (const a of unclassified) {
+      const variants = choices.flatMap(c => [
+        { ...c, [a.id]: "ordinary" as const },
+        { ...c, [a.id]: "railroad" as const },
+        ...(data.jurisdiction === "US-AR" ? [{ ...c, [a.id]: "military" as const }] : []),
+      ]);
+      choices.splice(0, choices.length, ...variants);
+    }
+    let ordinary: Covered<ScoredElection> | undefined;
+    let low = Infinity,
+      high = -Infinity;
+    for (const southCentralPensions of choices) {
+      const result = price({ ...inputs, southCentralPensions });
+      if (result.status === "incomplete") return result;
+      ordinary ??= result;
+      low = Math.min(low, result.value.score);
+      high = Math.max(high, result.value.score);
+      if (gross && bill.status === "available") {
+        const relieved = price({ ...inputs, southCentralPensions, annualOwnerTax: { ...bill, value: 0 } });
+        if (relieved.status === "incomplete") return relieved;
+        const score = relieved.value.score - bill.value;
+        low = Math.min(low, score);
+        high = Math.max(high, score);
+      }
+      if (high - low > materiality.annualTaxUsd)
+        return {
+          status: "incomplete",
+          gaps: [
+            { path: "annualQualifyingPension", reason: "Identify the pension type for each recipient (#696)" },
+            ...(gross
+              ? [{ path: "annualPropertyBill", reason: "Enter the final bill after homestead relief (#794)" }]
+              : []),
+          ],
+        };
+    }
+    return ordinary ?? price(inputs);
+  }
   if (data.jurisdiction === "US-MO") {
     const bounds = moPensionBounds(scenario.filingUnit, inputs);
     if (!bounds) return price(inputs);
