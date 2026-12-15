@@ -397,6 +397,11 @@ for (const code of ["US-GA", "US-NC", "US-SC"] as const) {
     };
     for (const amount of [undefined, 0, 0.4]) {
       Object.assign(a, facts, { annualQualifyingPension: amount });
+      // The engine, device draft and shared link must be safe before the UI rounds dollars.
+      delete a.scMilitaryPortion;
+      cleared(parseScenario(s).filingUnit.adults[1]);
+      cleared(restored(s).filingUnit.adults[1]);
+      a.scMilitaryPortion = facts.scMilitaryPortion;
       cleared(wholeDollarScenario(restored(s)).filingUnit.adults[1]);
       cleared(wholeDollarScenario(s).filingUnit.adults[1]);
     }
@@ -450,3 +455,22 @@ test("GA no pensions, disability on the wage-only spouse changes the joint retur
   assert.equal(high - total(s), 49);
   assert.equal(filedSeniorState(restored(s), 81000).tax.netIncomeTax, 2246);
 });
+
+for (const code of ["US-NC", "US-SC"] as const) {
+  test(`${code} working launch parcel assumption never overrides an entered gross bill`, () => {
+    const s = household(code, { wages: [26800], adultAge: 62, tenure: "owner" });
+    s.seniorResidence = "launch-2026";
+    const a = s.filingUnit.adults[0];
+    a.socialSecurityBenefits = { gross: 3200, taxable: 1600, nontaxable: 1600 };
+    assert.equal(run(s).tax.status, "complete");
+    s.homeOverrides = { home: code, year: 2026, annualPropertyBill: 3000, propertyReliefAlreadyIncluded: false };
+    gap(s, /annualPropertyBill/);
+    delete s.homeOverrides;
+    delete s.seniorResidence;
+    gap(s, /annualPropertyBill/);
+    s.seniorResidence = "launch-2026";
+    a.grossAnnualWages = 0;
+    a.socialSecurityBenefits = { gross: 18000, taxable: 0, nontaxable: 18000 };
+    gap(s, /annualPropertyBill/);
+  });
+}

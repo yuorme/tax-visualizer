@@ -99,10 +99,16 @@ export function resolveSeniorProperty(
     const prior = data.jurisdiction === "US-SC";
     const age = number(program.params, "homestead-age", "years");
     // A disability claim does not require a pension or a taxable line 6b.
-    // Also check gross personal bills for nonworkers with no benefit statement.
+    // Only the representative working household's default parcel assumes
+    // no disability relief. A personal bill or value supersedes that parcel.
+    const workingParcel =
+      scenario.seniorResidence &&
+      bill.origin === "Default" &&
+      scenario.household.homeValue === undefined &&
+      scenario.filingUnit.adults.every(a => a.grossAnnualWages);
     const disability =
       data.jurisdiction !== "US-GA" &&
-      (hasBenefitStatements(scenario.filingUnit) ||
+      ((!workingParcel && hasBenefitStatements(scenario.filingUnit)) ||
         scenario.filingUnit.adults.some(
           a =>
             a.annualQualifyingPension ||
