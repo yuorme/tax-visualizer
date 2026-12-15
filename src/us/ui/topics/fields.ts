@@ -334,6 +334,7 @@ export function fieldsFor(
           if (key === "annualPropertyBill") {
             delete s.homeOverrides.propertyReliefAlreadyIncluded;
             delete s.homeOverrides.ksPriorYearRefundReceived;
+            delete s.homeOverrides.ksPriorYearRefundAwarded;
             delete s.homeOverrides.ksRefundAdvance;
           }
         }
@@ -510,6 +511,7 @@ export function fieldsFor(
           delete s.homeOverrides?.annualPropertyBill;
           delete s.homeOverrides?.nePtcQualifiedPaid;
           delete s.homeOverrides?.ksPriorYearRefundReceived;
+          delete s.homeOverrides?.ksPriorYearRefundAwarded;
           delete s.homeOverrides?.ksRefundAdvance;
           delete s.homeOverrides?.propertyReliefAlreadyIncluded;
           delete s.homeOverrides?.mnHomesteadRefundReceived;
@@ -554,7 +556,7 @@ export function fieldsFor(
           "relief",
           "Property relief included in bill",
           o.propertyReliefAlreadyIncluded?.toString(),
-          (inputs?.propertyReliefAlreadyIncluded ?? o.propertyReliefAlreadyIncluded ?? true) ? "Yes" : "No",
+          (o.propertyReliefAlreadyIncluded ?? inputs?.propertyReliefAlreadyIncluded ?? true) ? "Yes" : "No",
           [
             ["true", "Yes"],
             ["false", "No"],
@@ -562,35 +564,34 @@ export function fieldsFor(
           v => {
             if (v === "") delete o.propertyReliefAlreadyIncluded;
             else o.propertyReliefAlreadyIncluded = v === "true";
-            if (v === "false") {
-              delete o.ksPriorYearRefundReceived;
-              delete o.ksRefundAdvance;
-            }
           },
           "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied." +
             (parcel && ["US-TX", "US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(s.home)
               ? ` For a gross ${s.home === "US-TX" ? "Texas " : ""}bill of $${materiality.annualTaxUsd} or less, the estimate uses the entered bill with no additional relief.`
               : ""),
         );
-        if (s.home === "US-KS" && o.propertyReliefAlreadyIncluded !== false) {
-          const received = o.ksPriorYearRefundReceived;
+        if (s.home === "US-KS") {
+          const awarded = o.ksPriorYearRefundAwarded;
           choice(
-            "ksPriorYearRefundReceived",
-            "Kansas property tax refund for 2025",
-            received?.toString(),
-            received === undefined ? "Unknown" : received ? "Yes" : "No",
+            "ksPriorYearRefundAwarded",
+            "Was a 2025 Kansas property tax refund awarded?",
+            awarded?.toString(),
+            awarded === undefined ? "Unknown" : awarded ? "Yes" : "No",
             [
               ["true", "Yes"],
               ["false", "No"],
             ],
-            v => setOptional(o, "ksPriorYearRefundReceived", v === "" ? undefined : v === "true"),
-            "Include any 2025 K-40H, K-40PT or K-40SVR refund that could have funded this bill, even if the household changed.",
+            v => {
+              delete o.ksPriorYearRefundReceived;
+              setOptional(o, "ksPriorYearRefundAwarded", v === "" ? undefined : v === "true");
+            },
+            "Include any K-40H, K-40PT or K-40SVR award for this bill, even if the household changed. Answer Yes for an award applied to an earlier advance, even if you got no check.",
           );
           scoped(
             "ksRefundAdvance",
             "Kansas refund advance (USD)",
             undefined,
-            "Enter the amount credited to this bill from the advancement letter, including zero. This amount takes precedence over refund history.",
+            "Enter the advance from your letter, including zero. Keep it here whether you enter the bill before or after relief. This amount takes precedence over refund history.",
           );
         }
       }
@@ -986,10 +987,9 @@ export function applyTopicPending(
       ["annualPropertyBill", "relief", "annualMortgageInterest", "nePtcQualifiedPaid"].includes(field.id)
     )
       continue;
-    if (field.id === "relief" && s.homeOverrides?.annualPropertyBill === undefined) continue;
     if (
-      (field.id === "ksPriorYearRefundReceived" || field.id === "ksRefundAdvance") &&
-      (s.homeOverrides?.annualPropertyBill === undefined || s.homeOverrides.propertyReliefAlreadyIncluded === false)
+      ["relief", "ksPriorYearRefundAwarded", "ksRefundAdvance"].includes(field.id) &&
+      s.homeOverrides?.annualPropertyBill === undefined
     )
       continue;
     try {

@@ -568,6 +568,8 @@ export const homeOverridesSchema = z
       })
       .optional(),
     propertyReliefAlreadyIncluded: z.boolean().optional(),
+    ksPriorYearRefundAwarded: z.boolean().optional(),
+    // Older links asked about receipts. No check may mean the entire award repaid an advance.
     ksPriorYearRefundReceived: z.boolean().optional(),
     ksRefundAdvance: moneyInCents.optional(),
     // Complete Iowa claims paid this year, including claims on a previous home.
@@ -772,7 +774,12 @@ export const homeOverridesSchema = z
     ) {
       ctx.addIssue({ code: "custom", message: "DC has no county/city override" });
     }
-    if ((o.ksPriorYearRefundReceived !== undefined || o.ksRefundAdvance !== undefined) && o.home !== "US-KS")
+    if (
+      (o.ksPriorYearRefundAwarded !== undefined ||
+        o.ksPriorYearRefundReceived !== undefined ||
+        o.ksRefundAdvance !== undefined) &&
+      o.home !== "US-KS"
+    )
       ctx.addIssue({ code: "custom", message: "Kansas refund history and advances require a Kansas home" });
     if (o.ksRefundAdvance !== undefined && o.annualPropertyBill === undefined)
       ctx.addIssue({ code: "custom", path: ["ksRefundAdvance"], message: "A Kansas advance requires an actual bill" });
@@ -862,7 +869,11 @@ export const scenarioSchema = z
         message: "renter has no direct owner bill",
       });
     }
-    if (s.tenure === "renter" && s.homeOverrides?.ksPriorYearRefundReceived !== undefined)
+    if (
+      s.tenure === "renter" &&
+      (s.homeOverrides?.ksPriorYearRefundAwarded !== undefined ||
+        s.homeOverrides?.ksPriorYearRefundReceived !== undefined)
+    )
       ctx.addIssue({ code: "custom", message: "Kansas property tax refund history requires owner tenure" });
     if (s.tenure === "renter" && s.homeOverrides?.nePtcQualifiedPaid !== undefined)
       ctx.addIssue({ code: "custom", message: "A Nebraska Form PTC payment requires owner tenure" });

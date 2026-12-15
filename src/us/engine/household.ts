@@ -380,12 +380,12 @@ export function calculateHousehold(raw: UsScenario, data: UsYearData, options: H
     override?.home === scenario.home && override.year === scenario.year ? override.eligibleGeneralSalesTax : undefined;
   const quantities = resolveQuantities(scenario, data, actual);
   const overrideClaim = options.ksHomestead?.year === scenario.year ? options.ksHomestead.claim : undefined;
-  const { ksPriorYearRefundReceived, ksRefundAdvance } = scenario.homeOverrides ?? {};
+  const { ksPriorYearRefundAwarded, ksRefundAdvance } = scenario.homeOverrides ?? {};
   const ksClaim =
     scenario.home === "US-KS" &&
-    (overrideClaim || ksPriorYearRefundReceived !== undefined || ksRefundAdvance !== undefined)
+    (overrideClaim || ksPriorYearRefundAwarded !== undefined || ksRefundAdvance !== undefined)
       ? ksClaimSchema.parse({
-          ...(ksPriorYearRefundReceived !== undefined && { priorYearRefundReceived: ksPriorYearRefundReceived }),
+          ...(ksPriorYearRefundAwarded !== undefined && { priorYearRefundAwarded: ksPriorYearRefundAwarded }),
           ...(ksRefundAdvance !== undefined && { refundAdvance: ksRefundAdvance }),
           ...overrideClaim,
         })

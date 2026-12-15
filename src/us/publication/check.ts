@@ -83,11 +83,11 @@ export function profileScenario(
     ...(profile.seniorResidence && { seniorResidence: profile.seniorResidence }),
     ...(home === "US-KS" &&
       tenure === "owner" &&
-      profile.ksPriorYearRefundReceived !== undefined && {
+      profile.ksPriorYearRefundAwarded !== undefined && {
         homeOverrides: {
           home,
           year: taxYearSchema.value,
-          ksPriorYearRefundReceived: profile.ksPriorYearRefundReceived,
+          ksPriorYearRefundAwarded: profile.ksPriorYearRefundAwarded,
         },
       }),
     household: { ...profile.household, ...(tenure === "owner" ? profile.ownerHousehold : {}) },

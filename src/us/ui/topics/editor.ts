@@ -816,7 +816,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       if (lastHome) {
         for (const id of [
           "annualPropertyBill",
-          "ksPriorYearRefundReceived",
+          "ksPriorYearRefundAwarded",
           "ksRefundAdvance",
           "relief",
           "combinedSalesPercent",

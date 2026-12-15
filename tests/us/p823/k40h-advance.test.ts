@@ -9,7 +9,10 @@ import type { KansasClaim } from "../../../src/us/engine/state/ks/homestead.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { editedScenario, profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
+import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
+import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import golden from "./k40h-advance-golden.json" with { type: "json" };
+import settlements from "./settlements.json" with { type: "json" };
 import transitions from "./transitions.json" with { type: "json" };
 
 const year = loadYear(2026);
@@ -91,9 +94,9 @@ function filedClaim(
   return calculateCredits({ ...input, schedule: schedule.value });
 }
 
-const noRefund = { priorYearRefundReceived: false };
+const noRefund = { priorYearRefundAwarded: false };
 const noRefundOrEitc = { ...noRefund, federalEitcReceived: 0 };
-const noRefundReason = /\$0 Kansas advance.*no 2025 refund.*K-40H, K-40PT or K-40SVR/;
+const noRefundReason = /\$0 Kansas advance.*no 2025 refund was awarded.*K-40H, K-40PT or K-40SVR/;
 
 function assertAdvanceGap(unit: ReturnType<typeof scenario>, claim?: KansasClaim) {
   assertGap(price(unit, claim).incomeTax, "ksHomestead.refundAdvance");
@@ -120,16 +123,16 @@ test("Only the launch single owner supplies no prior refund and discloses the ze
   assert.equal(home.tax.netYearlyTax?.toFixed(2), golden.singleOwnerNetBill.homeSigned.toFixed(2));
   assert.equal(ksCredit(home).evidence.estimated, false);
 
-  assert.equal(edited.homeOverrides?.ksPriorYearRefundReceived, false);
-  assert.equal(scenario("single", "renter").homeOverrides?.ksPriorYearRefundReceived, undefined);
+  assert.equal(edited.homeOverrides?.ksPriorYearRefundAwarded, false);
+  assert.equal(scenario("single", "renter").homeOverrides?.ksPriorYearRefundAwarded, undefined);
   const net = price(edited);
   assert.match(disclosure(net), noRefundReason);
   const noHistory = structuredClone(edited);
-  delete noHistory.homeOverrides?.ksPriorYearRefundReceived;
+  delete noHistory.homeOverrides?.ksPriorYearRefundAwarded;
   assertAdvanceGap(noHistory);
-  assertAdvanceGap(noHistory, { priorYearRefundReceived: true });
+  assertAdvanceGap(noHistory, { priorYearRefundAwarded: true });
   assert.equal(
-    price(noHistory, { priorYearRefundReceived: true, refundAdvance: 0 }).tax.netYearlyTax,
+    price(noHistory, { priorYearRefundAwarded: true, refundAdvance: 0 }).tax.netYearlyTax,
     net.tax.netYearlyTax,
   );
   assert.equal(net.tax.status, "complete");
@@ -207,7 +210,7 @@ test("Saved Kansas advance facts stay with the owner, home and actual bill", () 
   delete owner.homeOverrides.annualPropertyBill;
   assert.throws(() => price(owner), /requires an actual bill/);
   delete owner.homeOverrides.ksRefundAdvance;
-  owner.homeOverrides.ksPriorYearRefundReceived = false;
+  owner.homeOverrides.ksPriorYearRefundAwarded = false;
   owner.tenure = "renter";
   assert.throws(() => price(owner), /requires owner tenure/);
 });
@@ -545,3 +548,147 @@ for (const change of ["remarried", "childMoved"] as const) {
     assertGap(filedClaim(unit, current), "ksHomestead.refundAdvance");
   });
 }
+
+const advanced = viewSchema.parse({ advanced: ["Home"] });
+
+test("The editor keeps the saved advance when switching from net to gross and back", () => {
+  const owner = scenario("single");
+  const { net, gross, advance, total } = settlements.billSwitch;
+  owner.homeOverrides = { home: owner.home, year: owner.year, annualPropertyBill: net, ksRefundAdvance: advance };
+  const edit = (entries: Record<string, string>) =>
+    applyTopicPending("Home", owner, advanced, new Map(Object.entries(entries)));
+  const check = () => {
+    const result = price(owner);
+    assert.equal(result.tax.netYearlyTax?.toFixed(2), total.toFixed(2));
+    assert.equal(result.tax.lines.find(line => line.id === "property")?.amount, net);
+    assert.equal(repayment(result), advance);
+    assert.equal(fieldsFor("Home", owner, advanced).find(f => f.id === "ksRefundAdvance")?.entry, String(advance));
+  };
+  check();
+  edit({ relief: "false" });
+  edit({ annualPropertyBill: String(gross) });
+  check();
+  edit({ ksRefundAdvance: "0" });
+  assert.equal(price(owner).tax.netYearlyTax?.toFixed(2), "19250.66");
+  edit({ ksRefundAdvance: String(advance) });
+  check();
+  edit({ relief: "true", annualPropertyBill: String(net) });
+  check();
+  edit({ relief: "false", annualPropertyBill: String(gross), ksRefundAdvance: "0" });
+  assert.equal(owner.homeOverrides.ksRefundAdvance, 0);
+  edit({ annualPropertyBill: "" });
+  assert.equal(owner.homeOverrides.ksRefundAdvance, undefined);
+});
+
+function benefitsOwner() {
+  const owner = scenario("single");
+  Object.assign(owner.filingUnit.adults[0], {
+    age: 62,
+    grossAnnualWages: 15000,
+    socialSecurityBenefits: { gross: 20000, taxable: 0, nontaxable: 20000 },
+  });
+  owner.homeOverrides = { home: owner.home, year: owner.year, annualPropertyBill: settlements.benefits.net };
+  return owner;
+}
+
+test("A $12 net bill and unclassified Social Security span $18 across the minimum award", () => {
+  const unit = benefitsOwner();
+  const { disability, ordinaryBeforeMinimum, ordinaryAtMinimum, ordinaryEndpoint } = settlements.benefits;
+  for (const row of [disability, ordinaryBeforeMinimum, ordinaryAtMinimum, ordinaryEndpoint]) {
+    const claim = {
+      federalEitcReceived: 0,
+      eligibleSocialSecurityAndSsi: row === disability ? 0 : 20000,
+      refundAdvance: row.advance,
+    };
+    const result = price(unit, claim);
+    assert.equal(result.tax.netYearlyTax?.toFixed(2), row.total.toFixed(2));
+    assert.equal(ksCredit(result).amount, Math.max(0, row.award - row.advance));
+    assert.equal(repayment(result), Math.max(0, row.advance - row.award));
+    const filed = filedClaim(unit, claim);
+    assert.equal(filed.status, "complete");
+    assert.equal(filed.value.returnLines["credit:ks-homestead-deferred:entitlement"], row.award);
+    assert.equal(
+      filed.value.returnLines["credit:ks-homestead-deferred:repayment"] ?? 0,
+      Math.max(0, row.advance - row.award),
+    );
+  }
+  const result = price(unit, { federalEitcReceived: 0 });
+  assert.equal(result.tax.netYearlyTax, null);
+  assertGap(result.incomeTax, "ksHomestead.refundAdvance");
+});
+
+test("Filed lines include the settlement immediately before the minimum award", () => {
+  assertGap(filedClaim(benefitsOwner(), { federalEitcReceived: 0 }), "ksHomestead.refundAdvance");
+});
+
+test("The prior-year question includes a refund award used entirely to repay an earlier advance", () => {
+  const unit = scenario("single");
+  unit.homeOverrides = { home: unit.home, year: unit.year, annualPropertyBill: 2728 };
+  const question = fieldsFor("Home", unit, advanced).find(field => field.id.startsWith("ksPriorYear"));
+  assert.ok(question);
+  assert.match(question.label, /2025.*refund.*awarded/i);
+  assert.match(question.hint ?? "", /applied to an earlier advance.*no check/i);
+  question.set?.("true");
+  assertGap(price(unit).incomeTax, "ksHomestead.refundAdvance");
+});
+
+test("An old no-check answer cannot establish that Kansas awarded no refund", () => {
+  const unit = scenario("single");
+  unit.filingUnit.adults[0].grossAnnualWages = 24000;
+  unit.homeOverrides = { home: unit.home, year: unit.year, annualPropertyBill: 2728, ksPriorYearRefundReceived: false };
+  assert.equal(price(unit).tax.netYearlyTax, null);
+  assertGap(price(unit).incomeTax, "ksHomestead.refundAdvance");
+  assertAdvanceGap(unit, { priorYearRefundReceived: false });
+  assert.equal(price(unit, { refundAdvance: 385 }).tax.netYearlyTax?.toFixed(2), "6969.64");
+});
+
+test("The first payable award can raise the highest settlement at the $15 boundary", () => {
+  const unit = benefitsOwner();
+  // $12 at 35% pays nothing. $13 pays $5, so an advance of $1 leaves $4.
+  // At the ordinary 5% rate a $12 advance is repayable in full. The spread is $16.
+  const claim = { federalEitcReceived: 0, wagesOrKansasAgi: 20500 };
+  assertAdvanceGap(unit, claim);
+  const highest = price(unit, { ...claim, eligibleSocialSecurityAndSsi: 0, refundAdvance: 1 });
+  assert.equal(ksCredit(highest).amount, 4);
+  const lowest = price(unit, { ...claim, eligibleSocialSecurityAndSsi: 20000, refundAdvance: 12 });
+  assert.equal(repayment(lowest), 12);
+
+  // A filed line 12 stays fixed. The same advance range cannot change the $0 award.
+  const fixed = { ...claim, eligibleGeneralPropertyTax: 12 };
+  assert.match(disclosure(price(unit, fixed)), /at most \$15/);
+  assert.equal(filedClaim(unit, fixed).status, "complete");
+
+  // $11 at 40% also starts paying at a $1 advance. The range from -$11 to $4 is exactly $15.
+  assert.ok(unit.homeOverrides);
+  unit.homeOverrides.annualPropertyBill = 11;
+  const boundary = { federalEitcReceived: 0, wagesOrKansasAgi: 19500 };
+  assert.match(disclosure(price(unit, boundary)), /at most \$15/);
+  assert.equal(filedClaim(unit, boundary).status, "complete");
+});
+
+test("The full advance still bounds repayment beyond the line 13 cap", () => {
+  const unit = benefitsOwner();
+  const claim = { federalEitcReceived: 0, wagesOrKansasAgi: 6000, eligibleSocialSecurityAndSsi: 0 };
+  assert.ok(unit.homeOverrides);
+  unit.homeOverrides.annualPropertyBill = 357;
+  assert.match(disclosure(price(unit, claim)), /at most \$15/);
+  assert.equal(filedClaim(unit, claim).status, "complete");
+  unit.homeOverrides.annualPropertyBill = 358;
+  assertAdvanceGap(unit, claim);
+});
+
+test("A prior award that left no check keeps the advance gap until the amount is known", () => {
+  const unit = scenario("single");
+  unit.filingUnit.adults[0].grossAnnualWages = 24000;
+  unit.homeOverrides = { home: unit.home, year: unit.year, annualPropertyBill: 2728, ksPriorYearRefundAwarded: true };
+  assertGap(price(unit).incomeTax, "ksHomestead.refundAdvance");
+  assertAdvanceGap(unit, { priorYearRefundAwarded: true });
+  const claim = { priorYearRefundAwarded: true, refundAdvance: 385 };
+  assert.equal(price(unit, claim).tax.netYearlyTax?.toFixed(2), "6969.64");
+  const filed = filedClaim(unit, claim);
+  assert.equal(filed.status, "complete");
+  assert.equal(filed.value.returnLines["credit:ks-homestead-deferred:repayment"], 385);
+  unit.homeOverrides.ksPriorYearRefundAwarded = false;
+  assert.match(disclosure(price(unit)), noRefundReason);
+  assert.equal(price(unit).tax.netYearlyTax?.toFixed(2), "6584.64");
+});

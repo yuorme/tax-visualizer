@@ -1,0 +1,10 @@
+{
+  "billSwitch": { "net": 6000, "gross": 6385, "advance": 385, "total": 19273.66 },
+  "benefits": {
+    "net": 12,
+    "disability": { "advance": 0, "award": 8, "total": 1625.41 },
+    "ordinaryBeforeMinimum": { "advance": 10, "award": 0, "total": 1643.41 },
+    "ordinaryAtMinimum": { "advance": 11, "award": 5, "total": 1639.41 },
+    "ordinaryEndpoint": { "advance": 12, "award": 5, "total": 1640.41 }
+  }
+}

@@ -18,7 +18,9 @@ export const ksClaimSchema = z.strictObject({
   otherHouseholdIncome: money.optional(),
   // Gross line 12, after any personal-use allocation and before the ELG advance.
   eligibleGeneralPropertyTax: money.optional(),
-  // Any K-40H, K-40PT or K-40SVR refund that could have funded this bill, across all prior claimants.
+  // Prior worksheet line 1 across all possible K-40H, K-40PT or K-40SVR claimants, before advance repayment.
+  priorYearRefundAwarded: z.boolean().optional(),
+  // Legacy receipt answers cannot establish a zero award. Keep accepting them alongside saved amounts.
   priorYearRefundReceived: z.boolean().optional(),
   refundAdvance: money.optional(),
   disabilityVeteranOrSurvivorQualification: z.boolean().optional(),
@@ -53,7 +55,7 @@ export const kansasHomestead: CreditComponentDefinition = {
     // K.S.A. 79-4521(b) limits ELG to the prior refund. The current filing unit cannot establish
     // prior claimants, dependents or disability. A supplied advance always takes precedence.
     const omitted = propertyReliefAlreadyIncluded && claim?.refundAdvance === undefined;
-    const noRefund = omitted && claim?.priorYearRefundReceived === false;
+    const noRefund = omitted && claim?.priorYearRefundAwarded === false;
     const unknownAdvance = omitted && !noRefund;
     const advance = claim?.refundAdvance ?? (noRefund ? number(params, "advance-without-prior-refund", "USD/year") : 0);
     const prior = params["advance-without-prior-refund"];
@@ -119,12 +121,29 @@ export const kansasHomestead: CreditComponentDefinition = {
     const ordinaryAward = line15(params, ordinaryBand, grossBill);
     // An advance is applied to the first half only. The remaining annual bill bounds a missing advance.
     const possibleAdvance = unknownAdvance ? amount(annualOwnerTax, "annualOwnerTax") : 0;
-    const largestGrossBill = claim?.eligibleGeneralPropertyTax ?? decimalSum(grossBill, possibleAdvance);
     const canLoseAward = !eligible || receipts === undefined;
     const leastWithoutAdvance = canLoseAward ? 0 : ordinaryAward;
-    const leastSettlement = (canLoseAward ? 0 : line15(params, ordinaryBand, largestGrossBill)) - possibleAdvance;
-    if (award - leastSettlement > materiality.annualTaxUsd) {
-      if (leastSettlement < leastWithoutAdvance)
+    let leastSettlement = leastWithoutAdvance;
+    let greatestSettlement = award;
+    if (possibleAdvance > 0) {
+      const fixedBill = claim?.eligibleGeneralPropertyTax !== undefined;
+      const include = (candidate: number) => {
+        const gross = fixedBill ? grossBill : decimalSum(grossBill, candidate);
+        const low = canLoseAward ? 0 : line15(params, ordinaryBand, gross);
+        leastSettlement = Math.min(leastSettlement, low - candidate);
+        greatestSettlement = Math.max(greatestSettlement, line15(params, band, gross) - candidate);
+      };
+      // The minimum award can make settlement jump upward on either income band. Check each
+      // whole-dollar advance until line 13 caps out. Beyond the cap (or with filed line 12)
+      // only repayment changes, so the far endpoint covers the rest, including a partial dollar.
+      if (band && !fixedBill) {
+        const untilCap = number(params, "maximum", "USD/year") - Math.round(grossBill);
+        for (let candidate = 1; candidate <= untilCap && candidate < possibleAdvance; candidate++) include(candidate);
+      }
+      include(possibleAdvance);
+    }
+    if (greatestSettlement - leastSettlement > materiality.annualTaxUsd) {
+      if (leastSettlement < leastWithoutAdvance || greatestSettlement > award)
         throw new CoverageError(
           "ksHomestead.refundAdvance",
           "Enter the K-40H advance already credited to the property bill, including zero (https://github.com/yuorme/tax-visualizer/issues/736)",

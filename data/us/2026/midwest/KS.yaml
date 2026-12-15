@@ -573,8 +573,8 @@ housingCredits:
             basis: derived
             estimated: true
             derivation: >-
-              The estimate uses a $0 Kansas advance because you reported no 2025 refund
-              on K-40H, K-40PT or K-40SVR.
+              The estimate uses a $0 Kansas advance because you reported no 2025 refund was awarded
+              on K-40H, K-40PT or K-40SVR, including awards applied to an earlier advance.
         refund-table:
           - fields:
               agi-through: {status: available, value: 6000, unit: USD/year, evidence: *k40h}

@@ -11,7 +11,7 @@
     {
       "path": "data/us/2026/midwest/KS.yaml",
       "sha256": "0d6f42a3d29347c4719b2147e5ef74bd3561778e293ab73f6989ba24207c245d",
-      "productionSha256": "d59a527c1fc18c021e2223ee8045d9017ee78193c74a8c1db4c95e405cbd5134",
+      "productionSha256": "407ad15370e74456a0d3a4438ab7c9f6ab0c073e419d753d2e88b3f23345228f",
       "change": "#596 review, #603 K-40 worksheet, #669 care credits, #810 homestead refund and #823 K-40H advance default"
     },
     {
