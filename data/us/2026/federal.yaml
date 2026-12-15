@@ -130,7 +130,7 @@ incomeTax:
       stage: federal-income
       effective: {from: 2026-01-01, through: 2026-12-31}
       filingStatuses: *a2
-      evidence: {sources: [p4-fed-irs-p505-worksheets, p672-schedule-1a, p672-schedule-r, p4-fed-irs-inflation], vintage: "2026", basis: published, estimated: false}
+      evidence: {sources: [p4-fed-irs-p505-worksheets, p672-schedule-1a, p672-schedule-r], vintage: "2026", basis: published, estimated: false}
       params:
         # Rev. Proc. 2025-32 §3.14(2), before the age and blindness additions.
         dependent-minimum: {status: available, value: 1350, unit: USD/year, evidence: &dependentLimit {sources: [p4-fed-irs-inflation], vintage: "2026", basis: published, estimated: false}}
