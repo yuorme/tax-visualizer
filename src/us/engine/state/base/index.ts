@@ -1,4 +1,4 @@
-import { federallyClaimable } from "../../../contracts/household.ts";
+import { federallyClaimable, outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
 import type { StateBaseCalculator, StateBaseInput, StateTaxBase } from "../../../contracts/stages.ts";
 import type { Covered } from "../../../contracts/values.ts";
 import { validateWorkerIds } from "../../federal/parameters.ts";
@@ -18,7 +18,7 @@ import { filedPensionContext } from "./regions/sc/filed.ts";
 import { rules as southCentral } from "./regions/sc/index.ts";
 import { rules as west } from "./regions/w/index.ts";
 import { westPensionType } from "./regions/w/retirement.ts";
-import { CoverageError, covered, federalLines, makeBase, requireElection } from "./shared.ts";
+import { byStatus, CoverageError, covered, federalLines, makeBase, requireElection } from "./shared.ts";
 import type {
   BaseRuleContext,
   StateBaseCandidate,
@@ -98,18 +98,28 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     const set = input.data.incomeTax.base;
     if (set.status === "missing") throw new CoverageError("incomeTax.base", set.reason);
     const ohio = set.status === "available" && set.programs.some(p => p.program === "oh-resident-income-v2");
-    // These three AGI bases have no positive additions on a zero-income senior return without care benefits.
-    const zeroReturn =
-      set.status === "available" &&
-      set.programs.some(p => retirementBases.has(p.program)) &&
-      federalLines(input).adjustedGrossIncome === 0 &&
-      !input.filingUnit.dependentCare &&
-      !federalLines(input).earnedIncomeCredit;
-    if (input.filingUnit.adults.some(federallyClaimable) && !ohio && !zeroReturn)
-      throw new CoverageError(
-        "claimableAsDependent",
-        "Resident dependent-filer treatment is verified only for Ohio (#664)",
-      );
+    if (input.filingUnit.adults.some(federallyClaimable) && !ohio) {
+      // Without care additions these three bases start no higher than federal
+      // AGI. SC's full SCIAD covers this range before its phaseout starts.
+      const base = set.status === "available" && set.programs.find(p => retirementBases.has(p.program));
+      const status = input.filingUnit.filingStatus;
+      const allowance = !base
+        ? 0
+        : base.program === "sc-agi-sciad-base-v3"
+          ? Math.min(
+              byStatus(base.params, "sciad-maximum", status),
+              byStatus(base.params, "sciad-phaseout-start", status),
+            )
+          : byStatus(base.params, "standard-deduction", status);
+      if (
+        !base ||
+        input.filingUnit.dependentCare ||
+        federalLines(input).earnedIncomeCredit ||
+        federalLines(input).adjustedGrossIncome >
+          (input.filingUnit.adults.some(outsideWorkingAgeCoverage) ? allowance : 0)
+      )
+        throw new CoverageError("claimableAsDependent", "Resident dependent-filer treatment needs verification (#664)");
+    }
     const nd =
       set.status === "available" &&
       set.programs.some(p => p.program === "nd-resident-income-v2" || p.program === "nd-resident-income-v3");

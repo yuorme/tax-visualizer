@@ -2,7 +2,7 @@ import type { FilingUnit } from "../../../../../contracts/household.ts";
 import type { JurisdictionInputs } from "../../../../../contracts/stages.ts";
 import type { Jurisdiction } from "../../../../../contracts/values.ts";
 import type { JurisdictionData } from "../../../../../data/schema.ts";
-import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
+import { hasBenefitStatements, taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { excess, number } from "../../shared.ts";
 import type { BaseRuleContext } from "../../types.ts";
 
@@ -21,8 +21,10 @@ function uncertainPension(a: Adult, state: Jurisdiction, facts: JurisdictionInpu
   return a.annualQualifyingPension && (type === "unclassified" || (!type && !facts.ordinaryPrivatePension));
 }
 
-function missingDisability(a: Adult) {
-  return a.gaRetirementDisability === undefined && (a.legallyBlind || !a.grossAnnualWages) && a.annualQualifyingPension;
+function missingDisability(a: Adult, minimumAge: number) {
+  return (
+    a.age < minimumAge && a.gaRetirementDisability === undefined && (a.grossAnnualWages || a.annualQualifyingPension)
+  );
 }
 
 // Both household elections and returns with fixed federal lines compare the same missing facts.
@@ -33,7 +35,16 @@ export function retirementGap(unit: FilingUnit, data: JurisdictionData, facts: J
   const base = data.incomeTax.base;
   if (data.jurisdiction !== "US-GA" || base.status !== "available") return;
   const earned = base.programs.find(p => p.program === "ga-retirement-earned-income-exclusion-v1");
-  if (earned && unit.adults.some(a => missingDisability(a) && a.age < number(earned.params, "minimum-age", "years")))
+  if (!earned) return;
+  const minimumAge = number(earned.params, "minimum-age", "years");
+  // Keep the ordinary working-age wage model. On a retirement return, either
+  // spouse can qualify independently, even with wages and no pension of their own.
+  const retirementReturn =
+    hasBenefitStatements(unit) ||
+    unit.adults.some(
+      a => a.age >= minimumAge || a.legallyBlind || a.annualQualifyingPension || a.gaRetirementDisability,
+    );
+  if (retirementReturn && unit.adults.some(a => missingDisability(a, minimumAge)))
     return {
       path: "gaRetirementDisability",
       reason: "Confirm permanent and total disability for the Georgia retirement exclusion (#696)",
@@ -68,7 +79,7 @@ export function retirement({ input, program }: BaseRuleContext, wages?: { minimu
     const limit = number(p, senior ? "senior-retirement-limit" : "retirement-limit", "USD/year");
     if (wages) {
       const wage = Math.round(input.workers.find(w => w.workerId === adult.id)?.federalIncomeWages ?? 0);
-      const disabled = adult.gaRetirementDisability ?? (maximum && missingDisability(adult));
+      const disabled = adult.gaRetirementDisability ?? (maximum && missingDisability(adult, wages.minimumAge));
       if (adult.age >= wages.minimumAge || disabled) {
         const earned = Math.min(wage, wages.cap);
         lines.retirementEarnedIncomeExclusion = (lines.retirementEarnedIncomeExclusion ?? 0) + earned;
@@ -85,7 +96,8 @@ export function retirement({ input, program }: BaseRuleContext, wages?: { minimu
       const cap = number(p, type === "survivor-senior" ? "senior-retirement-limit" : "retirement-limit", "USD/year");
       add("survivorRetirement", Math.min(pension, cap));
     }
-    const military = type === "military" ? own : Math.round(adult.scMilitaryPortion ?? 0);
+    const military =
+      type === "military" ? own : type === "ordinary" && own ? Math.round(adult.scMilitaryPortion ?? 0) : 0;
     const general = survivor ? 0 : Math.min(own - military, excess(limit, military));
     add("militaryRetirement", military);
     add("generalRetirement", general);

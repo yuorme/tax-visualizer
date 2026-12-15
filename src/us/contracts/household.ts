@@ -36,8 +36,8 @@ const workerSchema = z.strictObject({
   annualQualifyingPension: nonnegativeSchema.optional(),
   // D-40 line 12, before the age test. Zero confirms the entire pension is ordinary taxable income.
   dcGovernmentSurvivorBenefits: nonnegativeSchema.optional(),
-  // Each choice classifies the recipient's entire taxable pension for that particular return.
   gaRetirementDisability: z.boolean().optional(),
+  // Each choice classifies the recipient's entire taxable pension for that particular return.
   gaPension: z.enum(["unclassified", "ordinary", "military", "railroad", "veteran-survivor"]).optional(),
   ncPension: z.enum(["unclassified", "ordinary", "military", "railroad", "bailey"]).optional(),
   // SC Schedule ADJ line g for a combined ordinary and military pension.
@@ -116,6 +116,19 @@ const workerSchema = z.strictObject({
   neApprovedStaffLevel: z.int().min(1).max(5).optional(),
   // Form 1040N line 49 takes the dollar amount certified by Nebraska after any proration.
   neCertifiedStaffCredit: nonnegativeSchema.int().optional(),
+});
+
+export function clearSouthAtlanticPension(adult: z.infer<typeof workerSchema>) {
+  delete adult.gaPension;
+  delete adult.ncPension;
+  delete adult.scPension;
+  delete adult.scMilitaryPortion;
+}
+
+// Older drafts and links could retain a hidden election after a numeric zero.
+const savedWorker = workerSchema.transform(adult => {
+  if (!Math.round(adult.annualQualifyingPension ?? 0)) clearSouthAtlanticPension(adult);
+  return adult;
 });
 
 export const attainedAge = (adult: { age: number; januaryFirstBirthday?: boolean }) =>
@@ -360,7 +373,7 @@ export const filingUnitSchema = z
     // Filed Form 8863 line 19, carried to Schedule 3 line 3.
     nonrefundableEducationCredit: nonnegativeSchema.int().optional(),
     defaultPremiumPayerId: z.string().min(1).optional(),
-    adults: z.array(workerSchema).min(1).max(2),
+    adults: z.array(savedWorker).min(1).max(2),
     // Schedule N lists children living apart. They do not become federal dependents.
     dcScheduleN: z
       .strictObject({

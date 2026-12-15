@@ -5,6 +5,7 @@ import type { CoverageGap, Covered } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
 import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior-residences.ts";
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
+import { hasBenefitStatements } from "../federal/seniors.ts";
 import { retirementGap as saRetirementGap } from "../state/base/regions/sa/retirement.ts";
 import { pensionChoices } from "../state/base/regions/sc/retirement.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
@@ -96,13 +97,20 @@ export function resolveSeniorProperty(
   if (["US-GA", "US-NC", "US-SC"].includes(data.jurisdiction)) {
     const prior = data.jurisdiction === "US-SC";
     const age = number(program.params, "homestead-age", "years");
+    // A disability claim does not require a pension or a taxable line 6b.
+    // Also check gross personal bills for nonworkers with no benefit statement.
+    const disability =
+      data.jurisdiction !== "US-GA" &&
+      (hasBenefitStatements(scenario.filingUnit) ||
+        scenario.filingUnit.adults.some(
+          a =>
+            a.annualQualifyingPension ||
+            a.gaRetirementDisability ||
+            (!a.grossAnnualWages && bill.origin === "User-entered"),
+        ));
     if (
-      !scenario.filingUnit.adults.some(
-        a =>
-          a.legallyBlind ||
-          (data.jurisdiction !== "US-GA" && a.annualQualifyingPension) ||
-          a.age - Number(prior || !a.januaryFirstBirthday) >= age,
-      )
+      !disability &&
+      !scenario.filingUnit.adults.some(a => a.legallyBlind || a.age - Number(prior || !a.januaryFirstBirthday) >= age)
     )
       return inputs;
     // Preserve the entered charge for the ledger until the joint election comparison below.

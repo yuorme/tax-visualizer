@@ -1,6 +1,6 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { displayDistance, displayEfficiency, metricDistance, metricEfficiency } from "../../../ui/driving-units.ts";
-import { outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
+import { clearSouthAtlanticPension, outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
 import type { ResolvedInput } from "../../contracts/values.ts";
 import { assumedSeniorResidence, seniorResidenceExample } from "../../data/senior-residences.ts";
 import { decimalSum } from "../../engine/wage-arithmetic.ts";
@@ -1082,6 +1082,9 @@ export function fieldsFor(
       const pensionId = `annualQualifyingPension-${n}`;
       const pensionHint =
         "Federally taxable periodic qualified retirement payments, including individual retirement annuities, with no early-distribution penalty. Leave blank for the default of $0." +
+        (["US-GA", "US-NC", "US-SC"].some(state => s.home === state || view.destination === state)
+          ? " Changing the amount clears this earner’s Georgia, North Carolina and South Carolina pension types and any South Carolina military portion."
+          : "") +
         (s.home === "US-DC" || view.destination === "US-DC"
           ? ` DC launch examples assume ordinary pensions. For personal estimates, enter the government survivor portion if it can affect annual tax by more than $${materiality.annualTaxUsd}. Otherwise an unclassified pension is treated as ordinary.`
           : seniorResidenceExample(s.home)?.ordinaryPrivatePension
@@ -1107,10 +1110,7 @@ export function fieldsFor(
             delete adult.miCityQualifiedPension;
             delete adult.ohRetirementIncome;
             delete adult.ndPensionExclusions;
-            delete adult.gaPension;
-            delete adult.ncPension;
-            delete adult.scPension;
-            delete adult.scMilitaryPortion;
+            clearSouthAtlanticPension(adult);
             delete adult.caPension;
             delete adult.orPension;
             delete adult.orPriorService;
@@ -1140,11 +1140,6 @@ export function fieldsFor(
               `Earner ${n} annual qualifying pension must be at least Ohio retirement credit income (${adult.ohRetirementIncome}). Clear the field to reset both.`,
             );
           }
-          if (rounded < (adult.scMilitaryPortion ?? 0))
-            throw new FieldError(
-              pensionId,
-              "Include the South Carolina military amount or clear the pension to reset both.",
-            );
           if (rounded < (adult.idRailroadDisabilityWages ?? 0))
             throw new FieldError(
               pensionId,
@@ -1155,11 +1150,15 @@ export function fieldsFor(
               pensionId,
               "The pension must cover DC survivor benefits. Reduce the survivor amount first or clear the pension to reset both.",
             );
-          // A newly entered amount is personal even if the assumed launch residence is retained.
-          if (s.seniorResidence && rounded !== pension && rounded) {
-            adult.gaPension ??= "unclassified";
-            adult.ncPension ??= "unclassified";
-            adult.scPension ??= "unclassified";
+          // A class describes the whole payment, including any SC military portion.
+          // Read the live amount because a field can be reused across successive edits.
+          if (!rounded || rounded !== adult.annualQualifyingPension) {
+            clearSouthAtlanticPension(adult);
+            if (s.seniorResidence && rounded) {
+              adult.gaPension = "unclassified";
+              adult.ncPension = "unclassified";
+              adult.scPension = "unclassified";
+            }
           }
           adult.annualQualifyingPension = rounded;
         },
@@ -1212,7 +1211,7 @@ export function fieldsFor(
         );
       if (
         (s.home === "US-GA" || view.destination === "US-GA") &&
-        (pension || adult.legallyBlind || adult.gaRetirementDisability !== undefined)
+        (pension || adult.grossAnnualWages || adult.legallyBlind || adult.gaRetirementDisability !== undefined)
       )
         choice(
           `gaRetirementDisability-${n}`,
@@ -1288,6 +1287,8 @@ export function fieldsFor(
             assumedSeniorResidence(s, state)?.ordinaryPrivatePension ? ordinary : "Unclassified",
             options,
             v => {
+              // Pending fields were bound before applying this batch's amount edit.
+              if (regional && adult.annualQualifyingPension !== pension) return;
               if (key === "scPension" && v !== "ordinary") delete adult.scMilitaryPortion;
               if (key === "orPension" && v !== "federal") {
                 delete adult.orPriorService;
@@ -1336,6 +1337,7 @@ export function fieldsFor(
           adult.scMilitaryPortion,
           undefined,
           v => {
+            if (adult.annualQualifyingPension !== pension || adult.scPension !== "ordinary") return;
             if (v !== undefined && v > pension) throw new Error("Include the military portion in the pension total.");
             setOptional(adult, "scMilitaryPortion", v);
           },

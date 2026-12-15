@@ -137,10 +137,7 @@ function calculateBar(
   const { filingUnit } = scenario;
   const { jurisdiction } = data;
   const senior = filingUnit.adults.some(outsideWorkingAgeCoverage);
-  const ownerRelief =
-    senior ||
-    jurisdiction === "US-GA" ||
-    (["US-NC", "US-SC"].includes(jurisdiction) && filingUnit.adults.some(a => a.annualQualifyingPension));
+  const ownerRelief = senior || ["US-GA", "US-NC", "US-SC"].includes(jurisdiction);
   const seniorProgram =
     ownerRelief || jurisdiction === "US-CA" || jurisdiction === "US-CO" || jurisdiction === "US-MO"
       ? seniorHouseholdProgram(data, filingUnit)

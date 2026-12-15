@@ -115,6 +115,16 @@ async function exercise(page) {
     await select(`${pension}-1`, "");
     assert.equal((await share()).filingUnit.adults[0][pension], "unclassified");
     await select(`${pension}-1`, "ordinary");
+    if (home === "US-NC") {
+      await select("ncPension-1", "bailey");
+      await fill("annualQualifyingPension-1", 0);
+      await field("annualQualifyingPension-1").blur();
+      assert.equal((await share()).filingUnit.adults[0].ncPension, undefined);
+      await fill("annualQualifyingPension-1", 80000);
+      await field("annualQualifyingPension-1").blur();
+      assert.equal((await share()).filingUnit.adults[0].ncPension, "unclassified");
+      await select("ncPension-1", "ordinary");
+    }
     if (home === "US-GA") {
       await select("gaRetirementDisability-1", "false");
       assert.equal((await share()).filingUnit.adults[0].gaRetirementDisability, false);

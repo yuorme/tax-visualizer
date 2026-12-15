@@ -69,6 +69,10 @@ for (const code of ["US-GA", "US-NC", "US-SC"] as const) {
     });
     const spouse = s.filingUnit.adults[1];
     Object.assign(spouse, { age: 64, januaryFirstBirthday: true, legallyBlind: true });
+    if (code === "US-GA") {
+      gap(s, /gaRetirementDisability/);
+      s.filingUnit.adults[0].gaRetirementDisability = false;
+    }
     for (let i = 0; i < 2; i++) {
       const r = result(s);
       assert.match(r.income.elections.federal, /^itemized/);
@@ -127,6 +131,10 @@ for (const code of ["US-GA", "US-NC", "US-SC"] as const) {
     a.legallyBlind = true;
     gap(s, /annualPropertyBill/);
     s.tenure = "renter";
+    if (code === "US-GA") {
+      gap(s, /gaRetirementDisability/);
+      a.gaRetirementDisability = false;
+    }
     assert.equal(result(s).tax("property"), 0);
   });
   test(`${code} pension bounds`, () => {
@@ -187,6 +195,8 @@ test("GA exclusion tiers and military", () => {
   a.annualQualifyingPension = 62000;
   a.gaPension = "ordinary";
   a.januaryFirstBirthday = true;
+  gap(s, /gaRetirementDisability/);
+  a.gaRetirementDisability = false;
   for (const [i, age] of [61, 62, 64, 65].entries()) {
     a.age = age;
     assert.equal(base(s).subtractions, ga.tiers[i]);

@@ -1,14 +1,17 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
-import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
+import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
+import { wholeDollarScenario } from "../../../src/us/ui/wages/draft.ts";
 import { filedSeniorState } from "../filed-senior-state.ts";
 import { input as filed, complete as unwrap } from "../p6c-sc/helpers.ts";
 import { household, year } from "../p414-midwest/production.ts";
 import golden from "./review.json" with { type: "json" };
+import round2 from "./round2.json" with { type: "json" };
 
 function run(s: UsScenario) {
   const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) };
@@ -264,4 +267,186 @@ test("NC federal row inside the property interval with a known pension class", (
     s.homeOverrides.annualPropertyBill = bill;
     assert.equal(total(s), expected);
   }
+});
+
+function joint(home: UsScenario["home"], secondWages = 0) {
+  return household(home, { wages: [80000, secondWages], adultAge: 70, status: "married-filing-jointly" });
+}
+
+function restored(s: UsScenario) {
+  const result = readUsDraft(new URLSearchParams(usScenarioHash(s).slice(1)));
+  assert.ok(result);
+  return result;
+}
+
+for (const reverse of [false, true]) {
+  for (const mixed of [false, true]) {
+    const { agi, ordinary, eligible } = mixed ? round2.georgia.combined : round2.georgia.working;
+    for (const path of ["household", "filed"] as const) {
+      test(`GA working spouse, combined uncertainty ${mixed}, reversed ${reverse}, ${path}`, () => {
+        const s = joint("US-GA", 200);
+        const [older, younger] = s.filingUnit.adults;
+        younger.age = 60;
+        if (mixed) older.annualQualifyingPension = 60200;
+        else Object.assign(younger, { annualQualifyingPension: 30000, gaPension: "ordinary" });
+        if (reverse) s.filingUnit.adults.reverse();
+        const problem = mixed ? /annualQualifyingPension/ : /gaRetirementDisability/;
+        if (path === "filed") assert.throws(() => filedSeniorState(restored(s), agi), problem);
+        else gap(s, problem);
+        const amount = () => (path === "filed" ? filedSeniorState(restored(s), agi).tax.netIncomeTax : total(s));
+        const disability = retirement(s, `gaRetirementDisability-${reverse ? 1 : 2}`);
+        disability("false");
+        assert.equal(amount(), ordinary[path]);
+        if (mixed) {
+          older.gaPension = "railroad";
+          assert.equal(amount(), ordinary[path] - 10);
+        }
+        disability("true");
+        assert.equal(amount(), eligible[path]);
+      });
+    }
+  }
+  for (const code of ["US-NC", "US-SC"] as const) {
+    test(`${code} no pension disability homestead, reversed ${reverse}`, () => {
+      const { gross, net } = round2[code];
+      const married = code === "US-SC" || reverse;
+      const s = household(code, {
+        wages: married ? [0, 0] : [0],
+        status: married ? "married-filing-jointly" : "single",
+        adultAge: 60,
+        tenure: "owner",
+        overrides: { annualPropertyBill: gross, propertyReliefAlreadyIncluded: false },
+      });
+      const adult = s.filingUnit.adults[0];
+      adult.socialSecurityBenefits = { gross: 18000, taxable: 0, nontaxable: 18000 };
+      if (reverse) s.filingUnit.adults.reverse();
+      assert.equal(filedSeniorState(restored(s), 0).tax.netIncomeTax, 0);
+      gap(s, /annualPropertyBill/);
+      assert.ok(s.homeOverrides);
+      s.homeOverrides.propertyReliefAlreadyIncluded = true;
+      assert.equal(total(s), gross);
+      s.homeOverrides.annualPropertyBill = net;
+      assert.equal(total(s), net);
+      s.homeOverrides.propertyReliefAlreadyIncluded = false;
+      for (const worker of s.filingUnit.adults) worker.grossAnnualWages = 200;
+      gap(s, /annualPropertyBill/);
+      for (const worker of s.filingUnit.adults) worker.grossAnnualWages = 0;
+      delete adult.socialSecurityBenefits;
+      gap(s, /annualPropertyBill/);
+    });
+  }
+  for (const path of ["household", "filed"] as const) {
+    test(`NC Bailey replacement after zero, reversed ${reverse}, ${path}`, () => {
+      let s = joint("US-NC");
+      Object.assign(s.filingUnit.adults[1], { annualQualifyingPension: 40000, ncPension: "bailey" });
+      if (reverse) s.filingUnit.adults.reverse();
+      const n = reverse ? 1 : 2;
+      retirement(s, `annualQualifyingPension-${n}`)("0");
+      s = restored(s);
+      retirement(s, `annualQualifyingPension-${n}`)("80000");
+      s = restored(s);
+      const filedTax = () => filedSeniorState(s, 160000).tax.netIncomeTax;
+      if (path === "filed") assert.throws(filedTax, /annualQualifyingPension/);
+      else gap(s, /annualQualifyingPension/);
+      for (const choice of ["ordinary", "bailey"] as const) {
+        retirement(s, `ncPension-${n}`)(choice);
+        assert.equal(path === "filed" ? filedTax() : total(s), round2.replacement[choice][path]);
+      }
+    });
+  }
+}
+
+for (const code of ["US-GA", "US-NC", "US-SC"] as const) {
+  const key = code === "US-GA" ? "gaPension" : code === "US-NC" ? "ncPension" : "scPension";
+  for (const path of ["household", "filed"]) {
+    test(`${code} claimable pension, ${path}`, () => {
+      const s = household(code, { wages: [0], adultAge: 70 });
+      const a = s.filingUnit.adults[0];
+      a.claimableAsDependent = true;
+      a[key] = "ordinary";
+      for (const amount of [100, 1350, 3400, 9400]) {
+        a.annualQualifyingPension = amount;
+        assert.equal(path === "filed" ? filedSeniorState(restored(s), amount).tax.netIncomeTax : total(s), 0);
+      }
+      delete a[key];
+      assert.equal(path === "filed" ? filedSeniorState(restored(s), 9400).tax.netIncomeTax : total(s), 0);
+      a.annualQualifyingPension = 80000;
+      if (path === "filed") assert.throws(() => filedSeniorState(s, 80000), /claimableAsDependent/);
+      else gap(s, /claimableAsDependent/);
+    });
+  }
+
+  test(`${code} invalidate saved and pending pension facts for this recipient alone`, () => {
+    const s = joint(code);
+    s.seniorResidence = "launch-2026";
+    const [other, a] = s.filingUnit.adults;
+    Object.assign(other, { annualQualifyingPension: 5000, [key]: "ordinary" });
+    const facts = {
+      gaPension: "railroad",
+      ncPension: "bailey",
+      scPension: "ordinary",
+      scMilitaryPortion: 5000,
+      gaRetirementDisability: false,
+    };
+    const cleared = (adult: typeof a) => {
+      assert.deepEqual(
+        [adult.gaPension, adult.ncPension, adult.scPension, adult.scMilitaryPortion],
+        [undefined, undefined, undefined, undefined],
+      );
+      assert.equal(adult.gaRetirementDisability, false);
+    };
+    for (const amount of [undefined, 0, 0.4]) {
+      Object.assign(a, facts, { annualQualifyingPension: amount });
+      cleared(wholeDollarScenario(restored(s)).filingUnit.adults[1]);
+      cleared(wholeDollarScenario(s).filingUnit.adults[1]);
+    }
+    for (const raw of ["", "0", "0.4", "80000"]) {
+      Object.assign(a, facts, { annualQualifyingPension: 40000 });
+      const pending = new Map([
+        [`${key}-2`, facts[key]],
+        ["scMilitaryPortion-2", "5000"],
+        ["annualQualifyingPension-2", raw],
+      ]);
+      applyTopicPending("Retirement", s, viewSchema.parse({}), pending);
+      if (raw !== "80000") {
+        cleared(a);
+        retirement(s, "annualQualifyingPension-2")("80000");
+      }
+      assert.equal(other[key], "ordinary");
+      assert.equal(a.scMilitaryPortion, undefined);
+      assert.equal(a[key], "unclassified");
+      gap(restored(s), /annualQualifyingPension/);
+      assert.throws(() => filedSeniorState(restored(s), 165000), /annualQualifyingPension/);
+    }
+  });
+  test(`${code} claimable worker keeps payroll and the limited standard deduction`, () => {
+    const s = household(code, { wages: [1000], adultAge: 70 });
+    const a = s.filingUnit.adults[0];
+    a.claimableAsDependent = true;
+    a.annualQualifyingPension = 100;
+    assert.equal(total(s), 76.5);
+    const result = run(s).incomeTax;
+    assert.equal(result.status, "complete");
+    assert.equal(result.value.federal.deduction, 3500);
+    assert.equal(filedSeniorState(restored(s), 1100).tax.netIncomeTax, 0);
+    a.grossAnnualWages = 0;
+    a.eligibleSsn = false;
+    a.annualQualifyingPension = 3400;
+    assert.equal(total(s), 0);
+    assert.equal(filedSeniorState(restored(s), 3400).tax.netIncomeTax, 0);
+  });
+}
+
+test("GA no pensions, disability on the wage-only spouse changes the joint return", () => {
+  const s = joint("US-GA", 1000);
+  s.filingUnit.adults[1].age = 60;
+  gap(s, /gaRetirementDisability/);
+  assert.throws(() => filedSeniorState(restored(s), 81000), /gaRetirementDisability/);
+  const confirm = retirement(s, "gaRetirementDisability-2");
+  confirm("false");
+  const high = total(s);
+  assert.equal(filedSeniorState(restored(s), 81000).tax.netIncomeTax, 2295);
+  confirm("true");
+  assert.equal(high - total(s), 49);
+  assert.equal(filedSeniorState(restored(s), 81000).tax.netIncomeTax, 2246);
 });

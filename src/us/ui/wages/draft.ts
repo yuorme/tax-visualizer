@@ -1,6 +1,6 @@
 import { MAX_SCENARIO_HASH_LENGTH } from "../../../ui/country/fragment.ts";
 import { defaultUsScenario, restoreUsScenario, usScenarioHash } from "../../../ui/country/us-scenario.ts";
-import type { UsScenario } from "../../contracts/household.ts";
+import { clearSouthAtlanticPension, type UsScenario } from "../../contracts/household.ts";
 import { type TopicView, viewSchema } from "../topics/view.ts";
 
 export interface WageDraft {
@@ -33,6 +33,7 @@ export function wholeDollarScenario(raw: UsScenario): UsScenario {
     ) {
       adult.annualQualifyingPension = Math.round(adult.annualQualifyingPension);
     }
+    if (!adult.annualQualifyingPension) clearSouthAtlanticPension(adult);
   }
   for (const person of scenario.filingUnit.dependentCare?.persons ?? []) {
     if (typeof person.netExpenses === "number") person.netExpenses = Math.round(person.netExpenses);
