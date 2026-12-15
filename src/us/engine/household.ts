@@ -156,9 +156,10 @@ function calculateBar(
       ? ownerRelief ||
         (jurisdiction === "US-HI" &&
           seniorProgram &&
-          filingUnit.adults.some(
-            a => a.hiDisability || a.age >= number(seniorProgram.params, "first-county-age", "years"),
-          )) ||
+          (!scenario.seniorResidence ||
+            filingUnit.adults.some(
+              a => a.hiDisability || a.age >= number(seniorProgram.params, "first-county-age", "years"),
+            ))) ||
         // The working-age launch proxy assumes no base transfer. An explicit gross bill
         // overrides that assumption and is always repriced in priceWestReturn.
         (jurisdiction === "US-CA" &&

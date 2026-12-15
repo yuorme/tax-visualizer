@@ -9,7 +9,10 @@ const data = { ...year, jurisdictions: year.jurisdictions.filter(j => ["US-HI", 
 
 function withDefaults(wages: number[], home: "US-HI" | "US-TX" = "US-HI") {
   const scenario = household(home, { wages, status: wages.length === 2 ? "married-filing-jointly" : "single" });
-  for (const worker of scenario.filingUnit.adults) delete worker.annualHealthPremium;
+  for (const worker of scenario.filingUnit.adults) {
+    delete worker.annualHealthPremium;
+    worker.hiDisability = false;
+  }
   return scenario;
 }
 

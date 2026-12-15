@@ -13,8 +13,15 @@ import g from "./returns.json" with { type: "json" };
 const home = "US-HI";
 const joint = "married-filing-jointly";
 const profiles = loadProfiles(2026).profiles;
+// Unless under test, confirm no N-172 claim and no earlier rental on an owner return.
+function resident(options: Parameters<typeof household>[1]) {
+  const s = household(home, options);
+  for (const a of s.filingUnit.adults) a.hiDisability = false;
+  if (s.tenure === "owner") s.household.monthlyQualifyingRent = 0;
+  return s;
+}
 const single = (wage: number, age = 65) =>
-  household(home, {
+  resident({
     wages: [wage],
     adultAge: age,
     entries: { monthlyQualifyingRent: 1000 },
@@ -58,7 +65,7 @@ test("HI N-11 exemptions and certification", () => {
   assert.equal(base(s).exemptions, g.certified[0]);
   a.legallyBlind = false;
   assert.equal(base(s).exemptions, g.certified[0]);
-  const couple = household(home, { status: joint, wages: [70000, 0], adultAge: 64 });
+  const couple = resident({ status: joint, wages: [70000, 0], adultAge: 64 });
   const [x, y] = couple.filingUnit.adults;
   x.age = 65;
   assert.equal(base(couple).exemptions, g.ordinary[2]);
@@ -76,7 +83,7 @@ test("HI N-11 exemptions and certification", () => {
     y.januaryFirstBirthday = true;
     couple.filingUnit.adults.reverse();
   }
-  const family = household(home, {
+  const family = resident({
     status: "head-of-household",
     adultAge: 65,
     wages: [90000],
@@ -90,6 +97,7 @@ test("HI saved certification and claimable filers", () => {
   const s = single(60000);
   const a = s.filingUnit.adults[0];
   a.legallyBlind = true;
+  delete a.hiDisability;
   const ref = saved(s);
   ref.filingUnit.adults[0].hiDisability = false;
   missing(s, ref, "hiDisability");
@@ -97,7 +105,7 @@ test("HI saved certification and claimable filers", () => {
   a.grossAnnualWages = 0;
   assert.equal(known(s).income.stateReturn.bases[0].taxableIncome, 0);
   for (const i of [0, 1]) {
-    const jointReturn = household(home, { status: joint, wages: [0, 0], adultAge: 65 });
+    const jointReturn = resident({ status: joint, wages: [0, 0], adultAge: 65 });
     jointReturn.filingUnit.adults[i].claimableAsDependent = true;
     gap(jointReturn, "claimableAsDependent");
   }
@@ -124,7 +132,7 @@ test("HI retirement receipts and missing shares", () => {
   assert.equal(known(s).income.stateReturn.bases[0].adjustedGrossIncome, 60001);
   a.grossAnnualWages = 29999;
   gap(s, "annualQualifyingPension");
-  const c = household(home, { status: joint, wages: [60000, 0], adultAge: 65 });
+  const c = resident({ status: joint, wages: [60000, 0], adultAge: 65 });
   const [x, y] = c.filingUnit.adults;
   Object.assign(x, {
     annualQualifyingPension: 20000,
@@ -165,7 +173,7 @@ test("HI Schedule X and N-311 boundaries", () => {
   gap(s, "monthlyQualifyingRent");
   s.household.qualifyingRentMonths = 0;
   assert.equal(rent(s), 0);
-  const c = household(home, {
+  const c = resident({
     status: joint,
     wages: [20000, 0],
     adultAge: 64,
@@ -180,7 +188,7 @@ test("HI Schedule X and N-311 boundaries", () => {
   y.age = 65;
   assert.equal(rent(c), g.rent[4]);
   c.filingUnit.dependents = [
-    child(2, { monthsInHome: 9 }),
+    child(2, { monthsInHome: 9, hiPresenceMonths: 9 }),
     child(3, {
       monthsInHome: 10,
       eligibleSsn: false,
@@ -188,7 +196,7 @@ test("HI Schedule X and N-311 boundaries", () => {
       otherDependentCreditEligible: true,
       eitcQualifyingChild: false,
     }),
-    child(0, { monthsInHome: 1 }),
+    child(0, { monthsInHome: 1, hiPresenceMonths: 1, hiGestationPresence: true }),
   ];
   assert.equal(rent(c), g.rent[5]);
   assert.equal(actual(c).credit("hi-refundable-food-excise"), 4 * 170);
@@ -202,7 +210,7 @@ test("HI Schedule X and N-311 boundaries", () => {
 });
 
 test("HI Honolulu parcel and owner overrides", () => {
-  const example = household(home, {
+  const example = resident({
     wages: [60000],
     adultAge: 59,
     tenure: "owner",
@@ -216,14 +224,16 @@ test("HI Honolulu parcel and owner overrides", () => {
   example.filingUnit.adults[0].hiDisability = false;
   example.filingUnit.adults[0].age = 60;
   gap(example, "annualPropertyBill");
-  const younger = household(home, { wages: [60000], adultAge: 59, tenure: "owner" });
+  const younger = resident({ wages: [60000], adultAge: 59, tenure: "owner" });
+  gap(younger, "annualPropertyBill");
+  younger.seniorResidence = "launch-2026";
   assert.ok(actual(younger).tax("property"));
   younger.filingUnit.adults[0].hiDisability = true;
   gap(younger, "annualPropertyBill");
   younger.filingUnit.adults[0].hiDisability = false;
   younger.filingUnit.adults[0].age = 60;
   gap(younger, "annualPropertyBill");
-  const s = household(home, { wages: [60000], adultAge: 70, tenure: "owner" });
+  const s = resident({ wages: [60000], adultAge: 70, tenure: "owner" });
   gap(s, "annualPropertyBill");
   s.seniorResidence = "launch-2026";
   assert.equal(actual(s).tax("property"), g.owner);
@@ -257,7 +267,7 @@ test("HI Honolulu parcel and owner overrides", () => {
 });
 
 test("HI itemized elections in both orders", () => {
-  const s = household(home, {
+  const s = resident({
     status: joint,
     wages: [80000, 0],
     adultAge: 64,
@@ -290,6 +300,10 @@ test("HI itemized elections in both orders", () => {
   assert.equal(base(s).returnLines.itemizedReduction, g.itemized[2]);
   assert.equal(base(s).returnLines.itemizedBeforeLimitation, 40000 + 2100 + 3000);
   x.grossAnnualWages = 199999;
+  assert.equal(base(s).returnLines.itemizedBeforeLimitation, 45100);
+  x.grossAnnualWages = 180000;
+  assert.equal(base(s).returnLines.itemizedBeforeLimitation, 45200);
+  x.grossAnnualWages = 179999;
   assert.ok((base(s).returnLines.itemizedBeforeLimitation ?? 0) > 45100);
   const small = single(60000);
   small.household.annualUnreimbursedMedical = 14500;

@@ -505,7 +505,7 @@ export function fieldsFor(
           `hiDisability-${n}`,
           `Earner ${n} Hawaii disability certification`,
           adult.hiDisability?.toString(),
-          adult.legallyBlind ? "Unknown" : "No",
+          s.seniorResidence && !adult.legallyBlind ? "No" : "Unknown",
           [
             ["true", "Yes"],
             ["false", "No"],
@@ -564,6 +564,33 @@ export function fieldsFor(
         v => setOptional(s.filingUnit, "nmMedical", v),
         "Include full qualifying long-term care premiums even if federally capped. Exclude guide dogs and separately entered premiums. After-tax premiums are added automatically. Keep the federal amount above.",
       );
+    if (s.home === "US-HI" || view.destination === "US-HI") {
+      for (const [i, dependent] of s.filingUnit.dependents.entries()) {
+        numeric(
+          `hiPresenceMonths-${i + 1}`,
+          `Dependent ${i + 1} months in Hawaii`,
+          "months",
+          dependent.hiPresenceMonths,
+          undefined,
+          v => setOptional(dependent, "hiPresenceMonths", v),
+          "Count physical presence at all Hawaii addresses for Schedule X and N-311. For newborns count only time after birth here.",
+        );
+        if (!dependent.age)
+          choice(
+            `hiGestationPresence-${i + 1}`,
+            `Dependent ${i + 1} Hawaii pregnancy and newborn presence`,
+            dependent.hiGestationPresence?.toString(),
+            s.seniorResidence ? "Yes" : "Unknown",
+            [
+              ["true", "Yes"],
+              ["false", "No"],
+            ],
+            v => setOptional(dependent, "hiGestationPresence", v === "" ? undefined : v === "true"),
+            "For N-311, did the mother's time in Hawaii during pregnancy plus the child's time here after birth exceed nine months this year?",
+            true,
+          );
+      }
+    }
     if (s.home === "US-ID" || view.destination === "US-ID") {
       for (const [i, person] of [...adults, ...s.filingUnit.dependents].entries()) {
         const label = i < adults.length ? `Earner ${i + 1}` : `Dependent ${i + 1 - adults.length}`;
@@ -809,7 +836,18 @@ export function fieldsFor(
     }
     if (s.tenure === "owner") {
       shared("homeValue", "Home value (USD)");
-      if (s.home === "US-CA" || view.destination === "US-CA") {
+      if (s.home === "US-HI" || view.destination === "US-HI") {
+        numeric(
+          "monthlyQualifyingRent",
+          "Monthly qualifying rent before purchase (USD)",
+          "money",
+          s.household.monthlyQualifyingRent,
+          undefined,
+          n => setOptional(s.household, "monthlyQualifyingRent", n),
+          "Hawaii Schedule X counts your rent on fully taxable homes earlier this year. Exclude services, land rent, utilities, deductions and subsidies. Enter zero if none qualifies.",
+        );
+        shared("qualifyingRentMonths", "Qualifying rental months", "months");
+      } else if (s.home === "US-CA" || view.destination === "US-CA") {
         numeric(
           "monthlyQualifyingRent",
           "California mobile-home pad rent per month (USD)",

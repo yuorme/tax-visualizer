@@ -1,4 +1,5 @@
-import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
+import { federallyClaimable, outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
+import { totalIncomeWages } from "../../../../wage-arithmetic.ts";
 import { applyCareRange } from "../../care-deductions.ts";
 import {
   amount,
@@ -161,14 +162,22 @@ export const hawaii: StateBaseFormula = context => {
   const { subtraction, exemptions } = hawaiiAdjustments(context);
   income.adjustedGrossIncome -= subtraction;
   income.subtractions += subtraction;
+  // N-11 line 23 caps a dependent's basic deduction at the larger of earned income and the minimum.
+  const full = byStatus(p, "standard-deduction", input.filingUnit.filingStatus);
+  const basic = input.filingUnit.adults.some(federallyClaimable)
+    ? Math.min(
+        full,
+        Math.max(number(p, "dependent-standard-minimum", "USD/year"), Math.round(totalIncomeWages(input.workers))),
+      )
+    : full;
   let deduction: number;
   let lines = {};
   if (input.elections.state === "standard") {
     deduction =
-      byStatus(p, "standard-deduction", input.filingUnit.filingStatus) +
+      basic +
       Math.min(
         amount(input.quantities.annualCharitableGifts, "gifts"),
-        income.adjustedGrossIncome * number(p, "cash-charity-agi-cap", "fraction"),
+        Math.max(0, income.adjustedGrossIncome) * number(p, "cash-charity-agi-cap", "fraction"),
         byStatus(p, "nonitemizer-charity-limit", input.filingUnit.filingStatus),
       );
   } else {
@@ -179,7 +188,8 @@ export const hawaii: StateBaseFormula = context => {
     );
     const charity = cashGifts(context, "cash-charity-agi-floor", income.adjustedGrossIncome);
     const tax =
-      income.adjustedGrossIncome < byStatus(p, "income-sales-itemization-agi-cutoff", input.filingUnit.filingStatus)
+      Math.round(federalLines(input).adjustedGrossIncome) <
+      byStatus(p, "income-sales-itemization-agi-cutoff", input.filingUnit.filingStatus)
         ? electedTax(context)
         : 0;
     const total =
@@ -197,7 +207,7 @@ export const hawaii: StateBaseFormula = context => {
       number(p, "itemized-reduction-cap", "fraction"),
     );
     deduction = limited.deduction;
-    if (deduction < byStatus(p, "standard-deduction", input.filingUnit.filingStatus)) {
+    if (deduction < basic) {
       throw new CoverageError("elections.state", "N-11 directs ordinary filers with smaller itemization to standard");
     }
     lines = {

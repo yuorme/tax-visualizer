@@ -70,6 +70,11 @@ incomeTax:
               vintage: "2026"
               basis: published
               estimated: false
+          dependent-standard-minimum:
+            status: available
+            value: 500
+            unit: USD/year
+            evidence: *a2
           certified-disability:
             status: available
             value: 7000
@@ -155,7 +160,7 @@ incomeTax:
           rule: "Subtract1144 for each ordinary exemption after larger state standard/itemized deduction,
             plus inferred nonitemizer cash charity if standard elected; floor taxable income0. Itemized
             mortgage interest uses state nonadoption of federal acquisition-debt reduction; supported actual
-            interest retained. Taxes: no SALT dollar cap, but income OR sales tax only below cutoff (strictly
+            interest retained. Taxes: no SALT dollar cap, but income OR sales tax only below federal AGI cutoff (strictly
             less); real property tax remains deductible above cutoff. Medical expenses only above7.5%HIAGI.
             Itemized Pease reduction=min(.03×max(0,HIAGI-166800),.80×nonprotected itemized); medical excluded
             from nonprotected pool. Use allowed cash gifts with inferred60%cap/.5%floor. No ordinary federal
@@ -55875,7 +55880,7 @@ incomeTax:
           refundable: true
           prior-year-carryover: 2022 unused nonrefundable EITC expires for tax years after2025; no carry into2026.
       - id: hi-refundable-food-excise
-        program: hi-refundable-food-excise
+        program: hi-refundable-food-excise-v2
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -56305,7 +56310,7 @@ housingCredits:
           evidence: *a515
         refundable: true
         rule: Count each qualifying person and an extra exemption per senior spouse. Only net rent on fully
-          taxable units qualifies. Owners enter their final bill after county relief.
+          taxable units qualifies, including before a purchase. Owners enter their final bill after county relief.
 localIncome:
   basicEffectivePercentOfGross:
     evidence:

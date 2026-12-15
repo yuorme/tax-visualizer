@@ -430,6 +430,7 @@ for (const [status, wages, birthdayAdult] of [
   test(`Verified senior destinations rank when adult ${birthdayAdult + 1} turns 65 on January 1`, () => {
     const scenario = household("US-IN", { wages: [...wages], status, entries: noRent });
     Object.assign(scenario.filingUnit.adults[birthdayAdult], { age: 64, januaryFirstBirthday: true });
+    for (const adult of scenario.filingUnit.adults) adult.hiDisability = false;
     // The younger wage earner does not claim Georgia's disability exclusion.
     if (status === "married-filing-jointly") scenario.filingUnit.adults[0].gaRetirementDisability = false;
     // Confirm the filing household's wages are the full AZ 140PTC line 10, with no other residents.

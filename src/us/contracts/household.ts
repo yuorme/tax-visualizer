@@ -418,6 +418,8 @@ export const filingUnitSchema = z
           age: nonnegativeSchema.int(),
           eligibleSsn: z.boolean(),
           idFoodMonths: nonnegativeSchema.int().max(12).optional(),
+          hiPresenceMonths: nonnegativeSchema.int().max(12).optional(),
+          hiGestationPresence: z.boolean().optional(),
           monthsInHome: nonnegativeSchema.int().max(12),
           // Highest eligible R-10614 rating for this child. Zero confirms no qualifying certificate.
           laCertifiedCareStars: z.int().min(0).max(5).optional(),

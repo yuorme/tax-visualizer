@@ -16,6 +16,7 @@ export const credits: CreditRegistry = {
   "hi-schedule-x-care-v1": hawaiiCare,
   ...incomeCredits,
   ...housingCredits,
+  "hi-refundable-food-excise-v2": incomeCredits["hi-refundable-food-excise"],
   "hi-low-income-renter-credit-v2": housingCredits["hi-low-income-renter-credit"],
   ...seniorCredits,
   ...oregonCredits,
