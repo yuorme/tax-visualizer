@@ -1,10 +1,11 @@
 import { displayEfficiency } from "../../../ui/driving-units.ts";
-import type { ResolvedInput } from "../../contracts/values.ts";
+import type { Evidence, ResolvedInput } from "../../contracts/values.ts";
 import { evidenceText } from "../topics/evidence.ts";
 import type { WageEstimate } from "./estimate.ts";
 
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 const quantity = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+const cents = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string) {
   const el = document.createElement(tag);
@@ -40,14 +41,21 @@ function disclosure(root: HTMLElement, title: string, key: string, initiallyOpen
   return details;
 }
 
-function termWithSource(label: string, input: ResolvedInput, sources: Record<string, string>) {
+function termWithSource(
+  label: string,
+  evidence: Evidence | undefined,
+  sources: Record<string, string>,
+  calculation?: string,
+) {
   const term = element("dt", label);
-  if ("evidence" in input) {
+  if (evidence) {
     const tip = element("button", "i");
     tip.type = "button";
     tip.className = "info";
     tip.setAttribute("aria-label", `Source for ${label.toLowerCase()}`);
-    tip.dataset.tip = evidenceText(input.evidence, sources);
+    tip.dataset.tip = calculation
+      ? `${calculation} ${evidenceText({ ...evidence, derivation: undefined }, sources)}`
+      : evidenceText(evidence, sources);
     term.append(" ", tip);
   }
   return term;
@@ -89,24 +97,43 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
     if (!line) continue;
     const county = id === "county-income" ? estimate.inputs.inCountyTax?.tax : undefined;
     const ct40 = county && !(county.status === "available" && county.origin === "User-entered");
-    const input = ct40 ? county : estimate.inputs[key];
-    const rate = input.status === "available" && input.unit === "percent" ? ` at ${quantity.format(input.value)}%` : "";
+    const miCity = id === "city-income" ? estimate.inputs.miCityTax : undefined;
+    const input = ct40 ? county : miCity ? miCity.tax : estimate.inputs[key];
+    const override = miCity?.wageOverride;
+    const split =
+      override &&
+      `${cents.format(override.wageTax)} on wages at ${quantity.format(override.percent)}% (User-entered) · ${cents.format(override.retirementTax)} on retirement (City returns)`;
+    const rate = miCity
+      ? `${miCity.effectivePercentOfGross !== undefined ? ` at ${quantity.format(miCity.effectivePercentOfGross)}%` : ""} · City returns`
+      : ct40
+        ? " · CT-40"
+        : input.status === "available" && input.unit === "percent"
+          ? ` at ${quantity.format(input.value)}%`
+          : "";
     const origin = input.status === "available" ? ` · ${input.origin}` : "";
     const amount = element("dd");
     if (line.amount === undefined) amount.append(coverageReason(line.reason));
     else {
-      amount.textContent = `${dollars.format(line.amount)}${ct40 ? " · CT-40" : rate}${origin}`;
+      amount.textContent = split
+        ? `${cents.format(line.amount)} · ${split}`
+        : `${dollars.format(line.amount)}${rate}${origin}`;
       if (line.assumption) amount.append(` · ${line.assumption}`);
     }
     amount.dataset.line = id;
-    lines.append(termWithSource(label, input, sources), amount);
+    const calculation = split
+      ? `${split}. City returns use exemptions left after wages. The extra tax on retirement is weighted by residents, including untaxed areas.`
+      : miCity?.evidence.derivation;
+    lines.append(
+      termWithSource(label, "evidence" in input ? input.evidence : miCity?.evidence, sources, calculation),
+      amount,
+    );
   }
   local.append(lines);
   root.append(local);
   const details = disclosure(root, "Household assumptions", "showAssumptions");
   const rows = element("dl");
   for (const { label, input } of estimate.assumptions) {
-    rows.append(termWithSource(label, input, sources));
+    rows.append(termWithSource(label, "evidence" in input ? input.evidence : undefined, sources));
     if (input.status !== "available") {
       rows.append(element("dd", input.reason));
       continue;

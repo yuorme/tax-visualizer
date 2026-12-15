@@ -1,5 +1,5 @@
 import type { UsScenario } from "../../contracts/household.ts";
-import type { Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
+import type { Evidence, Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
 import type { UsYearData } from "../../data/schema.ts";
 import { socialSecurityMaxTaxableRate } from "../../engine/federal/seniors.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../engine/household.ts";
@@ -60,8 +60,11 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
         ]
       : [];
   const sources: Record<string, string> = {};
+  function collectEvidence(evidence: Evidence) {
+    for (const id of evidence.sources) sources[id] = data.sources[id]?.label ?? id;
+  }
   function collect(input: ResolvedInput) {
-    if ("evidence" in input) for (const id of input.evidence.sources) sources[id] = data.sources[id]?.label ?? id;
+    if ("evidence" in input) collectEvidence(input.evidence);
   }
   for (const input of Object.values(quantities))
     if (input && typeof input === "object" && "unit" in input) collect(input);
@@ -89,6 +92,7 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
   function column(result?: HouseholdJurisdictionResult) {
     if (!result) return { status: "missing" } as const;
     for (const input of Object.values(result.inputs)) if (typeof input === "object") collect(input);
+    if (result.inputs.miCityTax) collectEvidence(result.inputs.miCityTax.evidence);
     return {
       status: "available",
       tax: result.tax,
