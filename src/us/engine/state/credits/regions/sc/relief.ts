@@ -9,13 +9,15 @@ import type { CreditComponentDefinition, CreditEnvironment } from "../../types.t
 // receipts. A state subtraction on 511-A does not remove the original payment.
 function income({ input, applied }: CreditEnvironment) {
   const unit = input.filingUnit;
-  const receipts = unit.okEitcReceived;
   const personal =
     !input.jurisdictionInputs.okLaunchClaims &&
     (unit.adults.some(outsideWorkingAgeCoverage) || !!unit.okPropertyClaim || !!unit.okSalesClaim);
   // Only legacy wage profiles use the current award as a proxy. Else missing
   // receipts are zero for the lower bound, never evidence of an actual payment.
   const proxy = !personal && !input.jurisdictionInputs.okLaunchClaims;
+  // #654 holds the ordinary wage-only preliminary SALT payment fixed. Personal
+  // and launch claims instead use the same confirmed receipts on both passes.
+  const receipts = proxy && input.federal.pass === "preliminary" ? undefined : unit.okEitcReceived;
   const federal = receipts?.federal ?? (proxy ? Math.round(federalLines(input).earnedIncomeCredit) : 0);
   const state = receipts?.oklahoma ?? (proxy ? requiredCredit(applied, "ok-form-511-eic-election") : 0);
   const total = (values: number[]) => Math.round(decimalSum(...values));

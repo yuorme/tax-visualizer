@@ -430,6 +430,14 @@ for (const [status, wages, birthdayAdult] of [
   test(`Verified senior destinations rank when adult ${birthdayAdult + 1} turns 65 on January 1`, () => {
     const scenario = household("US-IN", { wages: [...wages], status, entries: noRent });
     Object.assign(scenario.filingUnit.adults[birthdayAdult], { age: 64, januaryFirstBirthday: true });
+    // At $40,000 a January 1 birthday alone does not establish the 538-S disability test.
+    const ok = calculateHousehold(scenario, {
+      ...year,
+      jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-OK"),
+    }).results[0];
+    assert.equal(ok.incomeTax.status, "incomplete");
+    assert.ok(ok.incomeTax.gaps.some(gap => gap.path === "okSalesClaim"));
+    scenario.filingUnit.okSalesClaim = "ordinary";
     // The younger wage earner does not claim Georgia's disability exclusion.
     if (status === "married-filing-jointly") scenario.filingUnit.adults[0].gaRetirementDisability = false;
     // Confirm the filing household's wages are the full AZ 140PTC line 10, with no other residents.
