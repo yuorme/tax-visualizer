@@ -32,8 +32,11 @@ export const georgiaLowIncome: CreditDefinition = {
     const band = rows(params["per-person-bands"], "per-person-bands").findLast(
       row => income >= number(row, "from", "USD/year"),
     );
+    const extra = params["senior-age"]
+      ? input.filingUnit.adults.filter(a => a.age >= number(params, "senior-age", "years")).length
+      : 0;
     const exemptions =
-      input.filingUnit.adults.length + dependents(input).filter(d => d.relationship === "child").length;
+      extra + input.filingUnit.adults.length + dependents(input).filter(d => d.relationship === "child").length;
     return { amount: band ? exemptions * number(band, "per-person", "USD/year") : 0 };
   },
 };

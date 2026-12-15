@@ -1,0 +1,32 @@
+{
+  "US-GA": {
+    "bill": 1860,
+    "relief": 450,
+    "owner": {
+      "single-senior-retired": 2814.27,
+      "mfj-senior-retired": 3313.52,
+      "single-senior-working-pension": 36324.83,
+      "mfj-senior-working": 12952.71
+    },
+    "filed": [2994, 3992],
+    "spread": [0, 0]
+  },
+  "US-NC": {
+    "bill": 1500,
+    "relief": 0,
+    "filed": [2687, 3485],
+    "spread": [4, 4]
+  },
+  "US-SC": {
+    "bill": 1350,
+    "relief": 150,
+    "owner": {
+      "single-senior-retired": 2347.74,
+      "mfj-senior-retired": 2883.6,
+      "single-senior-working-pension": 36370.68,
+      "mfj-senior-working": 11726.79
+    },
+    "filed": [2215, 3470],
+    "spread": [6, 5]
+  }
+}

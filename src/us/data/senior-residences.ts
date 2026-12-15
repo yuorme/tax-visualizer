@@ -9,6 +9,8 @@ interface SeniorResidence {
   renter?: string;
   billCredit?: number;
   ksBaseYear?: { value: number; tax: number };
+  /** Temporary relief for owners who already met the preceding year's age test. */
+  priorEligibilityCredit?: number;
   ordinaryPrivatePension?: boolean;
   dcAnnualLease?: number;
   moOtherPtcEligibility?: boolean;
