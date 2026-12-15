@@ -61,6 +61,19 @@
     "total": 14866,
     "maxTotal": 14881
   },
+  "saltCap": [
+    { "ordinary": 59397.31, "interior": 59381.31, "military": 59382.31, "spread": 16 },
+    { "ordinary": 106670.99, "interior": 106646.99, "military": 106655.99, "spread": 24 },
+    { "ordinary": 106606.33, "interior": 106613.33, "military": 106595.65, "spread": 17.68 }
+  ],
+  "jointInterior": { "ordinary": 1706, "public": 1691, "military": 1692, "interior": 1707 },
+  "jointShare": [
+    { "state": 1706, "total": 11233, "other": 11234 },
+    { "state": 1706, "total": 11231.47, "other": 11230.47 },
+    { "state": 1738, "total": 13493.97, "other": 13493.97 }
+  ],
+  "publicOverlap": { "ordinary": 144, "military": 129, "mixed": 159 },
+  "worksheetOne": { "credit": 336, "state": -221, "total": 1851 },
   "moPtsPub915": {
     "credit": 336,
     "state": -228,

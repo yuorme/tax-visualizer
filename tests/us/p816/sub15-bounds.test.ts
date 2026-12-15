@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
+import { minCombinedBox5 } from "../../../src/us/engine/federal/seniors.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
@@ -403,6 +404,8 @@ test("Missouri covers every entry and early-return path in retirement, base and 
   });
   invalid.filingUnit.adults[0].annualQualifyingPension = 100;
   gap(invalid, "moPensions");
+  const badFiled = filedStateTax(invalid, withPensions(invalid, { "adult-0": { public: 0 } }));
+  assert.ok(badFiled.status === "incomplete" && badFiled.gaps.some(g => g.path === "moPensions"));
 
   // 6. Under-62 SSDI guard is preserved and never hidden by pension or net-benefit guards.
   const ssdi = household("US-MO", {
@@ -415,6 +418,10 @@ test("Missouri covers every entry and early-return path in retirement, base and 
   ssdi.filingUnit.adults[0].socialSecurityBenefits = { gross: 10000, taxable: 8500, nontaxable: 1500 };
   ssdi.filingUnit.adults[1].socialSecurityBenefits = { gross: 10001, taxable: 8500 };
   gap(ssdi, "moFullYearSsdi");
+  const older = structuredClone(ssdi);
+  for (const adult of older.filingUnit.adults) adult.age = 67;
+  const missingSsdi = filedStateTax(ssdi, older);
+  assert.ok(missingSsdi.status === "incomplete" && missingSsdi.gaps.some(g => g.path === "moFullYearSsdi"));
 
   // 7. Single-spouse Social Security on joint return has no allocation uncertainty.
   const oneSs = household("US-MO", {
@@ -439,4 +446,157 @@ test("Missouri covers every entry and early-return path in retirement, base and 
   combined.filingUnit.adults[0].socialSecurityBenefits = { gross: 10000, taxable: 8500, nontaxable: 1500 };
   combined.filingUnit.adults[1].socialSecurityBenefits = { gross: 10650, taxable: 8500 };
   gap(combined, "moPensions");
+});
+
+for (const [i, [age, wages, pension, bill, mortgage, interior]] of [
+  [60, 111625, 415, 37495, 0, 341],
+  [67, 289540, 100, 30100, 20000, 90],
+  [67, 288950, 600, 30101, 20000, 60],
+].entries()) {
+  test(`MO-A Part 2 checks interior payments at the SALT cap ($${wages} wages)`, () => {
+    const s = household("US-MO", {
+      wages: [wages],
+      adultAge: age,
+      tenure: "owner",
+      entries: { annualMortgageInterest: mortgage },
+      overrides: { ...noLocal, annualPropertyBill: bill, propertyReliefAlreadyIncluded: true, moPtcEligible: false },
+    });
+    s.filingUnit.adults[0].annualQualifyingPension = pension;
+    const g = goldens.saltCap[i];
+    const totals = [0, interior, pension].map(military => {
+      const ref = withPensions(s, { "adult-0": { public: 0, military } });
+      const r = complete(ref, moData);
+      assert.equal(r.income.elections.federal, "itemized-income-tax");
+      assert.equal(r.income.elections.state, "itemized");
+      const filed = filedStateTax(ref);
+      assert.ok(filed.status === "complete" && filed.value === r.tax("state-income"));
+      return Math.round(Number(r.bar.tax.netYearlyTax) * 100) / 100;
+    });
+    assert.deepEqual(totals, [g.ordinary, g.interior, g.military]);
+    assert.equal(decimalSum(Math.max(...totals), -Math.min(...totals)), g.spread);
+    gap(s, "moPensions");
+    const fixed = filedStateTax(s, withPensions(s, { "adult-0": { public: 0 } }));
+    // Filed Schedule A holds the ordinary payment fixed. Only the $100 pension fits the limit.
+    if (pension === 100) assert.ok(fixed.status === "complete" && fixed.value === 10315);
+    else assert.ok(fixed.status === "incomplete" && fixed.gaps.some(g => g.path === "moPensions"));
+  });
+}
+
+for (const [i, [w0, w1, p0, p1]] of [
+  [40400, 39600, 1, 1],
+  [40385, 39595, 10, 10],
+  [40980, 40000, 1, 0],
+].entries()) {
+  test(`MO joint rounded shares with small pensions and $${w0} first wages agree on both paths`, () => {
+    const s = household("US-MO", {
+      status: "married-filing-jointly",
+      wages: [w0, w1],
+      adultAge: 67,
+      entries: rent,
+      overrides: noLocal,
+    });
+    const [a, b] = s.filingUnit.adults;
+    a.annualQualifyingPension = p0;
+    b.annualQualifyingPension = p1;
+    if (!p1) {
+      a.socialSecurityBenefits = { gross: 10000, taxable: 8500, nontaxable: 1500 };
+      b.socialSecurityBenefits = { gross: 10050, taxable: 8500 };
+    }
+    const g = goldens.jointShare[i];
+    const ref = withPensions(s, { [a.id]: { public: 0 }, [b.id]: { public: 0 } });
+    const filed = filedStateTax(s, p1 ? ref : withNontaxable(ref, { 1: 1550 }));
+    assert.ok(filed.status === "complete" && filed.value === g.state);
+    const totals = new Set();
+    for (const first of [{ public: 0 }, { public: p0 }, { public: 0, military: p0 }]) {
+      for (const second of [{ public: 0 }, { public: p1 }, { public: 0, military: p1 }]) {
+        const alt = withPensions(s, { [a.id]: first, [b.id]: second });
+        for (const n of p1 ? [0] : [1499.42, 1550]) {
+          totals.add(
+            Math.round(Number(complete(p1 ? alt : withNontaxable(alt, { 1: n }), moData).bar.tax.netYearlyTax) * 100) /
+              100,
+          );
+        }
+      }
+    }
+    assert.deepEqual(totals, new Set([g.total, g.other]));
+    const r = complete(s, moData);
+    assert.equal(r.tax("state-income"), g.state);
+    assert.equal(Math.round(Number(r.bar.tax.netYearlyTax) * 100) / 100, g.total);
+  });
+}
+
+test("MO-PTS uses reachable Worksheet 1 taxable benefits on household, filed and direct credit paths", () => {
+  const s = household("US-MO", { wages: [24000], adultAge: 67, entries: rent, overrides: noLocal });
+  s.filingUnit.adults[0].socialSecurityBenefits = { gross: 12000, taxable: 2500 };
+  const g = goldens.worksheetOne;
+  const r = complete(s, moData);
+  assert.equal(r.credit("mo-property-relief-deferred"), g.credit);
+  assert.equal(r.bar.tax.netYearlyTax, g.total);
+  assert.equal(r.tax("state-income"), g.state);
+  const filed = filedStateTax(s);
+  assert.ok(filed.status === "complete" && filed.value === g.state);
+});
+
+test("MO-A mixed public and private pension exposes $30 spread on both paths", () => {
+  const s = household("US-MO", {
+    wages: [24400],
+    adultAge: 67,
+    entries: { monthlyQualifyingRent: 0, qualifyingRentMonths: 0 },
+    overrides: noLocal,
+  });
+  const a = s.filingUnit.adults[0];
+  a.annualQualifyingPension = 1000;
+  a.socialSecurityBenefits = { gross: 800, taxable: 400, nontaxable: 400 };
+  const g = goldens.publicOverlap;
+  for (const [pub, military, tax] of [
+    [0, 0, g.ordinary],
+    [1000, 0, g.ordinary],
+    [0, 1000, g.military],
+    [400, 0, g.mixed],
+  ]) {
+    const ref = withPensions(s, { [a.id]: { public: pub, military } });
+    assert.equal(complete(ref, moData).tax("state-income"), tax);
+    const filed = filedStateTax(ref);
+    assert.ok(filed.status === "complete" && filed.value === tax);
+  }
+  gap(s, "moPensions");
+  const filed = filedStateTax(s, withPensions(s, { [a.id]: { public: 0 } }));
+  assert.ok(filed.status === "incomplete" && filed.gaps.some(g => g.path === "moPensions"));
+});
+
+test("Combined Box 5 inverts whole-dollar and exact-cent line 6b at their different lower limits", () => {
+  const { filingUnit } = household("US-MO", { wages: [25000], adultAge: 67, overrides: noLocal });
+  const a = filingUnit.adults[0];
+  a.socialSecurityBenefits = { gross: 15000, taxable: 2500 };
+  assert.equal(minCombinedBox5(filingUnit, year.federal, 27500), 9998);
+  assert.equal(minCombinedBox5(filingUnit, year.federal), 2940.59);
+  assert.equal(minCombinedBox5(filingUnit), 0);
+  a.socialSecurityBenefits.taxable = 2500.25;
+  assert.equal(minCombinedBox5(filingUnit, year.federal, 27500.25), 10001);
+  a.socialSecurityBenefits.taxable = 8500.01;
+  assert.equal(minCombinedBox5(filingUnit, year.federal, 108500.01), 10000.02);
+});
+
+test("MO joint share change one dollar inside the classification interval makes a $16 gap", () => {
+  const s = household("US-MO", {
+    status: "married-filing-jointly",
+    wages: [38000, 41687],
+    adultAge: 67,
+    entries: rent,
+    overrides: noLocal,
+  });
+  s.filingUnit.adults[1].annualQualifyingPension = 314;
+  const g = goldens.jointInterior;
+  const known = (pub: number, military: number) => withPensions(s, { "adult-1": { public: pub, military } });
+  for (const [pub, military, state] of [
+    [0, 0, g.ordinary],
+    [314, 0, g.public],
+    [0, 314, g.military],
+    [0, 1, g.interior],
+  ]) {
+    assert.equal(complete(known(pub, military), moData).tax("state-income"), state);
+  }
+  gap(s, "moPensions");
+  const filed = filedStateTax(s, known(0, 0));
+  assert.ok(filed.status === "incomplete" && filed.gaps.some(g => g.path === "moPensions"));
 });

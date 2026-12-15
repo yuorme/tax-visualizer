@@ -158,7 +158,7 @@ export function priceSeniorElection(
   inputs: JurisdictionInputs,
   price: (inputs: JurisdictionInputs) => Covered<ScoredElection>,
 ): Covered<ScoredElection> {
-  if (data.jurisdiction === "US-MO") return priceMissouriElection(scenario, data, inputs, price);
+  if (data.jurisdiction === "US-MO") return priceMissouriElection(scenario, inputs, price);
   if (!["US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction)) return price(inputs);
   const { adults, filingStatus } = scenario.filingUnit;
   const program =

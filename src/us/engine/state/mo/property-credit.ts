@@ -3,11 +3,10 @@ import type { UsScenario } from "../../../contracts/household.ts";
 import type { JurisdictionInputs } from "../../../contracts/stages.ts";
 import type { Fields, Program } from "../../federal/parameters.ts";
 import { amount, CoverageError, number } from "../../federal/parameters.ts";
-import { benefitStatements } from "../../federal/seniors.ts";
+import { minCombinedBox5, taxableBenefitTotal } from "../../federal/seniors.ts";
 import { decimalSum } from "../../wage-arithmetic.ts";
 import { rent } from "../credits/regions/mw/housing.ts";
 import type { CreditComponentDefinition } from "../credits/types.ts";
-import { moMinBox5 } from "./retirement.ts";
 
 // Below the zero-percent income band, each dollar of county relief reduces the state refund by the same dollar.
 // Gross receipts below the unmarried base also leave no federal income tax to change through Schedule A.
@@ -93,11 +92,10 @@ export const missouriPropertyCredit: CreditComponentDefinition = {
     const unknown = facts.moPtcHouseholdIncome === undefined && missingBenefit;
     let minNontaxable = possibleExcessRepayment ? 0 : Math.max(0, reported);
     if (unknown) {
-      const statements = benefitStatements(input.filingUnit);
-      const totalTaxable = statements.length ? decimalSum(...statements.map(b => b.taxable)) : 0;
+      const totalTaxable = taxableBenefitTotal(input.filingUnit);
       const federalAgi = (input.federal.pass === "final" ? input.federal.lines : input.federal.linesBeforeIncomeTaxSalt)
         .adjustedGrossIncome;
-      const minBox5 = moMinBox5(input.filingUnit, federalData, federalAgi);
+      const minBox5 = minCombinedBox5(input.filingUnit, federalData, federalAgi);
       const pub915MinNontaxable = Math.max(0, decimalSum(minBox5, -totalTaxable));
       minNontaxable = Math.min(Math.max(0, reported + assumed), Math.max(minNontaxable, pub915MinNontaxable));
     }
