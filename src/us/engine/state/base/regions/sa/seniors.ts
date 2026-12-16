@@ -9,7 +9,8 @@ import { calculateStateSchedule } from "../../../schedules/index.ts";
 import { byStatus, CoverageError, excess, federalLines, number } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseFormula, StateBaseRuleWithCandidates } from "../../types.ts";
 import { filedTax } from "../sc/filed.ts";
-import { retirementGap, uncertainPension } from "./retirement.ts";
+import { retirementGap, uncertainPension, wvBillFloor } from "./retirement.ts";
+import { unallocatedIncome, virginiaRetirement } from "./virginia-retirement.ts";
 
 type Adult = FilingUnit["adults"][number];
 type Bound = JurisdictionInputs["saRetirementBound"];
@@ -135,7 +136,10 @@ export function filedAtlanticContext(
   direct: boolean,
 ) {
   const { input, options } = context;
-  if (input.filingUnit.adults.some(federallyClaimable)) {
+  if (
+    ["US-DE", "US-MD", "US-VA"].includes(input.data.jurisdiction) &&
+    input.filingUnit.adults.some(federallyClaimable)
+  ) {
     // Ignore speculative exclusions, even inside a trial election. No dependent
     // deduction or personal credit can change a bill already reduced to zero.
     const least: BaseRuleContext = {
@@ -152,20 +156,54 @@ export function filedAtlanticContext(
     const agi = Math.round(federalLines(input).adjustedGrossIncome);
     const single = input.filingUnit.filingStatus === "single";
     const de = input.data.jurisdiction === "US-DE";
+    function virginiaMayOweTax() {
+      if (!single || typeof rule === "function") return true;
+      const [base] = rule.calculate(least);
+      if (base.returnLines.belowFilingThreshold) return false;
+      // Form 760 line 10 is independent of the dependent standard deduction limit.
+      // Prove zero before counting any personal exemption or credit.
+      return base.election !== "itemized" || base.adjustedGrossIncome > base.deduction;
+    }
     // PIT-RES line 11 applies once on a single return. Form 502 status 6 uses
     // the ordinary single filing floor without the senior increment.
-    const positive = single
-      ? de
-        ? agi > delawareAdjustments(least).total
-        : agi > retirementColumns(least).total && agi >= byStatus(context.program.params, "filing-threshold", "single")
-      : retirementColumns(least).columns.some(c => c.agi > 0);
+    const positive =
+      input.data.jurisdiction === "US-VA"
+        ? virginiaMayOweTax()
+        : single
+          ? de
+            ? agi > delawareAdjustments(least).total
+            : agi > retirementColumns(least).total &&
+              agi >= byStatus(context.program.params, "filing-threshold", "single")
+          : retirementColumns(least).columns.some(c => c.agi > 0);
     if (positive || input.filingUnit.dependentCare || federalLines(input).earnedIncomeCredit)
-      throw new CoverageError("claimableAsDependent", "Verify Delaware or Maryland dependent-filer treatment (#696)");
+      throw new CoverageError("claimableAsDependent", "Verify dependent-filer treatment for this return (#696)");
   }
-  const gap = retirementGap(input.filingUnit, input.data, input.jurisdictionInputs);
-  if (!gap) return context;
-  function price(saRetirementBound: Bound) {
-    const variant = { ...input, jurisdictionInputs: { ...input.jurisdictionInputs, saRetirementBound } };
+  const allocation =
+    ["US-VA", "US-WV"].includes(input.data.jurisdiction) &&
+    input.filingUnit.adults.length > 1 &&
+    input.jurisdictionInputs.saRetirementBound === undefined
+      ? unallocatedIncome(context)
+      : 0;
+  const gap =
+    retirementGap(input.filingUnit, input.data, input.jurisdictionInputs) ??
+    (allocation
+      ? { path: "incomeAllocation", reason: "Identify each spouse’s share of other filed income or losses (#696)" }
+      : undefined);
+  const { annualOwnerTax: bill, propertyReliefAlreadyIncluded: net } = input.jurisdictionInputs;
+  const gross =
+    input.data.jurisdiction === "US-WV" &&
+    input.quantities.tenure === "owner" &&
+    !net &&
+    bill.status === "available" &&
+    bill.origin === "User-entered" &&
+    bill.value > 0 &&
+    wvBillFloor(input.data, input.filingUnit, input.jurisdictionInputs, bill.value) < bill.value;
+  if (!gap && !gross) return context;
+  function price(saRetirementBound: Bound, annualOwnerTax = bill, vaFirstOtherIncome?: number) {
+    const variant = {
+      ...input,
+      jurisdictionInputs: { ...input.jurisdictionInputs, saRetirementBound, annualOwnerTax, vaFirstOtherIncome },
+    };
     const ctx = { ...context, input: variant };
     if (typeof rule !== "function") {
       if (direct) return filedTax(ctx, rule.calculate(ctx));
@@ -190,6 +228,51 @@ export function filedAtlanticContext(
     );
   }
   const taxes = [price("minimum"), price("ordinary"), price("maximum")];
-  if (Math.max(...taxes) - Math.min(...taxes) > materiality.annualTaxUsd) throw new CoverageError(gap.path, gap.reason);
+  if (allocation && input.data.jurisdiction === "US-VA") {
+    // The spouse adjustment can peak between two identical endpoint taxes.
+    // Check balanced VAGIs and both sides of the independent filing thresholds.
+    const threshold = byStatus(context.program.params, "filing-threshold", "married-filing-separately");
+    for (const bound of ["minimum", "maximum"] as const) {
+      const variant = { ...input, jurisdictionInputs: { ...input.jurisdictionInputs, saRetirementBound: bound } };
+      const { lines } = virginiaRetirement({ ...context, input: variant }, true);
+      const [first, second] = input.filingUnit.adults.map(a => lines[`virginiaAgi:${a.id}`]);
+      const balanced = Math.round((second - first) / 2);
+      const shares = new Set([
+        allocation,
+        balanced,
+        threshold - first - 1,
+        threshold - first,
+        second - threshold,
+        second - threshold + 1,
+      ]);
+      for (const share of shares)
+        if (share && share >= Math.min(0, allocation) && share <= Math.max(0, allocation))
+          taxes.push(price(bound, bill, share));
+    }
+  }
+  if (gap && Math.max(...taxes) - Math.min(...taxes) > materiality.annualTaxUsd)
+    throw new CoverageError(gap.path, gap.reason);
+  if (gross) {
+    // Filed federal lines stay fixed. Each additional dollar of tax paid
+    // can offset one dollar of HEPTC, except at its minimum refund step.
+    const floor = wvBillFloor(input.data, input.filingUnit, input.jurisdictionInputs, bill.value);
+    const high = Math.max(...taxes) + bill.value;
+    const low = Math.min(...taxes) + bill.value;
+    let min = low,
+      max = high;
+    const check = (value: number) => {
+      for (const bound of ["minimum", "maximum"] as const) {
+        const total = value + price(bound, { ...bill, value });
+        min = Math.min(min, total);
+        max = Math.max(max, total);
+        if (max - min > materiality.annualTaxUsd)
+          throw new CoverageError("annualPropertyBill", "Enter the net WV Class II bill after homestead relief (#794)");
+      }
+    };
+    check(floor);
+    // Refund floors are whole-dollar lines. Include interior steps when
+    // the endpoints alone do not already prove a material difference.
+    for (let value = Math.floor(floor) + 1; value < bill.value; value++) check(value);
+  }
   return context;
 }

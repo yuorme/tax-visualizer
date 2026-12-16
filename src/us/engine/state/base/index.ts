@@ -156,10 +156,21 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     } else if (
       claimable &&
       !ohio &&
-      // Delaware and Maryland test the income left after guaranteed exclusions in filedAtlanticContext.
+      // WV grants a specific dependent exemption after Schedule M on a single return.
+      !(
+        input.filingUnit.filingStatus === "single" &&
+        !input.filingUnit.dependents.length &&
+        !input.filingUnit.dependentCare &&
+        !federalLines(input).earnedIncomeCredit &&
+        set.status === "available" &&
+        set.programs.some(p => p.program === "wv-resident-base-v2")
+      ) &&
+      // Delaware, Maryland and Virginia test the income left after guaranteed exclusions in filedAtlanticContext.
       !(
         set.status === "available" &&
-        set.programs.some(p => p.program === "md-resident-base-v2" || p.program === "de-resident-base-v2")
+        set.programs.some(p =>
+          ["md-resident-base-v2", "de-resident-base-v2", "va-resident-base-v2"].includes(p.program),
+        )
       )
     ) {
       // Without care additions these bases start no higher than federal
@@ -288,7 +299,11 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     }
     const context: BaseRuleContext = { input, options, programs, program: bases[0].program };
     resolveRepayment(context, rule);
-    if (context.program.program === "de-resident-base-v2" || context.program.program === "md-resident-base-v2")
+    if (
+      ["de-resident-base-v2", "md-resident-base-v2", "va-resident-base-v2", "wv-resident-base-v2"].includes(
+        context.program.program,
+      )
+    )
       return { rule, context: filedAtlanticContext(context, rule, direct) };
     if (
       typeof rule === "function" &&

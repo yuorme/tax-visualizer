@@ -788,6 +788,18 @@ export function selectElection(inputs: Inputs): Covered<ScoredElection> {
   };
   const initial = bestElection(electionInputs);
   const { winner, gaps } = initial;
+  // A Virginia dependent can itemize away both income taxes. With no EITC,
+  // the unresolved standard deduction cannot improve on that zero.
+  if (
+    inputs.data.jurisdiction === "US-VA" &&
+    gaps.length &&
+    gaps.every(g => g.path === "claimableAsDependent") &&
+    winner?.elections.state === "itemized" &&
+    !winner.federal.earnedIncomeCredit &&
+    winner.federal.netIncomeTax === 0 &&
+    winner.stateTaxes.every(t => t.taxBeforeCredits === 0)
+  )
+    return { status: "complete", value: winner };
   if (gaps.length && gaps.every(g => g.reason === repaymentDeductionGap)) {
     // A losing itemization may change without moving the elected return. Recompute the SALT payment too.
     const without = bestElection({ ...electionInputs, applyStateRepayment: false });
