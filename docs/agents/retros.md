@@ -1,7 +1,8 @@
 ## Milestone retros
 
 A full retro is due when a milestone's last PR merges or 10–15 PRs have merged since the previous retro.
-Count merged PRs in this repo after the previous retro's merge commit, excluding docs-only retro PRs.
+Count PRs merged in this repo after the previous retro started, excluding all Markdown-only PRs.
+Each retro covers merges through its start. PRs merged while it awaits approval count toward the next retro.
 The orchestrator starts the retro at 10 and gets it merged before a 16th counted PR merges.
 Write `docs/retros/<milestone>.md` or the next part for an in-progress milestone, such as `milestone-13-part-2.md`.
 
@@ -9,12 +10,13 @@ Per issue, record the agent, model, effort, tokens, rounds to approval and what 
 post-merge defects and time lost to blockers or interruptions. For non-docs PRs, report median and slowest
 required `check` times, the change from the last retro's median when available, and the slowest job by median.
 
-Propose up to three process changes in one PR for the user, each tied to a number in the retro. The user can lift
-the cap. Remove or merge a rule where possible and drop rules a later retro shows had no effect.
+Propose up to three process changes in one PR for the user, each tied to a number in the retro.
+The user can lift the cap.
+Each change should also remove or merge a rule where it can. Drop a rule that a later retro shows had no effect.
 
-Aim for 200 lines across `AGENTS.md` and `CLAUDE.md` and under about 100 per `docs/agents/` role file. At the limit,
-move a section unchanged to its role file, skill or `docs/`. Rules can cite their retro for reasoning.
-See [Claude Code's guidance](https://code.claude.com/docs/en/memory.md).
+Aim for 200 lines across `AGENTS.md` and `CLAUDE.md` and under about 100 per `docs/agents/` role file.
+If adding a rule would exceed a budget, move a section to its role file, skill or `docs/` and preserve its wording.
+Rules can cite their retro for reasoning. See [Claude Code's guidance](https://code.claude.com/docs/en/memory.md).
 
 ## Recording CI times
 
