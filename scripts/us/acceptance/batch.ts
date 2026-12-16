@@ -25,7 +25,7 @@ import {
   tolerance,
   worksheetTotalDifference,
 } from "./compare.ts";
-import { csv, report } from "./report.ts";
+import { csv, report, statewideReport } from "./report.ts";
 import { readEvidence, statesDir } from "./scope.ts";
 
 export function context() {
@@ -76,7 +76,12 @@ export function preview(state: string, ctx: Context, root = statesDir, checkDige
 
 type Preview = ReturnType<typeof preview>;
 export function summary(result: Preview) {
-  const exceptions = result.runs.filter(r => !acceptsRun(r));
+  const details = result.runs.map(run => {
+    const statewide = statewideReport(run);
+    const mismatch = outcome(run) === "mismatch" || statewide?.statewideOutcome === "mismatch";
+    return { run, statewide, mismatch, pass: acceptsRun(run) };
+  });
+  const exceptions = details.filter(d => !d.pass || d.mismatch || d.run.statewideAttribution);
   const worst = result.runs
     .flatMap(r => {
       if (!r.complete || r.handDelta === undefined) return [];
@@ -88,23 +93,26 @@ export function summary(result: Preview) {
   return {
     state: result.code.slice(3),
     cases: result.runs.length,
-    pass: result.runs.length - exceptions.length,
-    incomplete: exceptions.filter(r => !r.complete).length,
-    rawMismatch: result.runs.filter(r => outcome(r) === "mismatch").length,
+    pass: details.filter(d => d.pass).length,
+    incomplete: result.runs.filter(r => !r.complete).length,
+    rawMismatch: details.filter(d => d.mismatch).length,
     worst,
     publication: result.status.status,
     otherBlockers: other,
     digest: result.digest,
-    exceptions: exceptions.map(r => ({
+    exceptions: exceptions.map(({ run: r, statewide, pass }) => ({
       id: r.id,
-      reason:
-        r.gaps ||
-        (r.handDelta === undefined
-          ? "worksheet"
-          : [
-              ...differenceFields.filter(f => Math.abs((r.comparable ?? r)[f]) > tolerance),
-              ...Object.keys(r.handDifferences).filter(f => Math.abs(r.handDifferences[f]) > tolerance),
-            ].join("+") || "total or default"),
+      alignedFinding: r.attribution,
+      ...statewide,
+      reason: pass
+        ? "reviewed correction"
+        : r.gaps ||
+          (r.handDelta === undefined
+            ? "worksheet"
+            : [
+                ...differenceFields.filter(f => Math.abs((r.comparable ?? r)[f]) > tolerance),
+                ...Object.keys(r.handDifferences).filter(f => Math.abs(r.handDifferences[f]) > tolerance),
+              ].join("+") || "total or default"),
     })),
   };
 }

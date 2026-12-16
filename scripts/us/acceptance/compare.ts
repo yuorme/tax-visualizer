@@ -14,11 +14,14 @@ import {
   type Finding,
   handStates,
   localIncome,
+  midwestHandStates,
   oracleLimitations,
+  originalHandDigest,
   payrollCrossChecks,
   payrollPrograms,
   readEvidence,
   regionalHandStates,
+  reviewedCaptures,
   separateCredits,
   separatePayrollPrograms,
   statePayroll,
@@ -60,11 +63,13 @@ function key(row: Row) {
 }
 
 // These generated fixtures have identifier and numeric columns only. Reject malformed or duplicate records.
-export function readTable(name: string) {
-  return parseTable(fs.readFileSync(new URL(`p736-${name}.csv`, sources), "utf8"));
+// Pinned fixtures describe the original controls. A promoted triage row stores those
+// alongside the live decision, so both comparisons remain independently reproducible.
+export function readTable(name: string, view: "control" | "live" = "control") {
+  return parseTable(fs.readFileSync(new URL(`p736-${name}.csv`, sources), "utf8"), view);
 }
 
-export function parseTable(csv: string) {
+export function parseTable(csv: string, view: "control" | "live" = "live") {
   const [header, ...lines] = csv.replace(/\n$/, "").split("\n");
   const fields = header.split(",");
   assert.equal(new Set(fields).size, fields.length);
@@ -78,6 +83,9 @@ export function parseTable(csv: string) {
     const cells = line.split(",");
     assert.equal(cells.length, fields.length);
     const row = Object.fromEntries(fields.map((field, i) => [field, cells[i]]));
+    if (view === "control" && row.control_outcome) {
+      for (const field of fields) if (field.startsWith("control_")) row[field.slice("control_".length)] = row[field];
+    }
     const id = key(row);
     assert.match(id, /^[A-Z]{2}\/[a-z0-9-]+\/(owner|renter)$/);
     assert.ok(!rows.has(id), `duplicate ${id}`);
@@ -226,6 +234,7 @@ export function* comparisons(
     let handDelta: number | undefined;
     const worksheetTotals: number[] = [];
     const defaultComponents: number[] = [];
+    let regionalReturn: RegionalReturn | undefined;
     let handDifferences: Record<string, number> = {};
     if (sheet && (staged || handStates.has(state))) {
       // Sign every component as tax. Match each excluded program to its own independent cell,
@@ -398,7 +407,12 @@ export function* comparisons(
               const refund = value(defaultSheet, "default-local-refund");
               defaultComponents.push(-sum(defaultTax.lines.filter(l => l.category === "refundable-credit")) - refund);
               const defaultIncome = defaultLines.reduce((n, id) => n + value(defaultSheet, `default-${id}`), -refund);
-              worksheetTotals.push(defaultTax.netYearlyTax - (defaultIncome + otherTaxes));
+              const signed = defaultTax.netYearlyTax - (defaultIncome + otherTaxes);
+              worksheetTotals.push(signed);
+              if (supplemental) {
+                const [federal, stateTax, county, city, localRefund] = defaultComponents;
+                regionalReturn = { federal, stateTax, county, city, localRefund, delta: signed };
+              }
             } else {
               worksheetTotals.push(NaN);
             }
@@ -425,6 +439,7 @@ export function* comparisons(
       additionalMedicare,
       statePayrollTax,
       worstPayrollProgram,
+      regionalReturn,
       handComponents: [...Object.values(handDifferences), ...defaultComponents],
       handDifferences,
       federalBeforeRefund: federal + federalRefund,
@@ -462,10 +477,29 @@ export function worksheetTotalDifference(totals: number[]) {
     );
 }
 
+function withinRegionalLimit(state: string, field: string, difference: number) {
+  const amount = Math.abs(difference);
+  if (!midwestHandStates.has(state)) return amount < 0.01;
+  if (state === "MO" && field === "default-city-income") return amount <= 9.53;
+  // Midwest also checks these lines directly against the tax result with a strict bound.
+  const direct = [
+    "sales",
+    "property",
+    "federal_gasoline",
+    "state_gasoline",
+    "county-income",
+    "city-income",
+    state === "MN" ? "mn-other-payroll" : `${state.toLowerCase()}-other-worker-payroll`,
+  ];
+  return direct.includes(field) ? amount < 0.01 : amount <= 0.01;
+}
+
 export function acceptsRun(
   run: Differences & {
     id?: string;
     staged?: boolean;
+    state?: string;
+    handDifferences?: Record<string, number>;
     comparable?: Differences;
     statewide?: Differences;
     complete: boolean;
@@ -485,6 +519,19 @@ export function acceptsRun(
         stateRefund: run.stateRefund - limitation.refund,
       }
     : (run.comparable ?? run);
+  // Repeat the original first-wave, West and Midwest controls on the actual staged cells.
+  // The Midwest permits the documented Missouri city approximation. PE income components
+  // on a second return are checked separately from these hand components.
+  if (run.staged && run.state && handStates.has(run.state)) {
+    const state = run.state;
+    if (!regionalHandStates.has(state)) {
+      if (!run.handComponents.every(d => Math.abs(d) < 0.01) || !(Math.abs(run.handDelta ?? NaN) < 0.01)) return false;
+    } else if (
+      !run.handDifferences ||
+      !Object.entries(run.handDifferences).every(([field, d]) => withinRegionalLimit(state, field, d))
+    )
+      return false;
+  }
   return (
     run.complete &&
     (!run.statewide || modeledAgreement(run.statewide)) &&
@@ -496,9 +543,14 @@ export function acceptsRun(
   );
 }
 
+// Legacy supplements captured only net federal and state income. Never invent a
+// refund split or other PE components that the original capture did not measure.
+type RegionalReturn = Record<"federal" | "stateTax" | "county" | "city" | "localRefund" | "delta", number>;
 export type Comparison = YieldOf<ReturnType<typeof comparisons>> & {
   comparable?: Differences;
   attribution?: string;
+  statewideAttribution?: string;
+  rawRegional?: RegionalReturn;
   rawStatewide?: Differences;
   statewide?: Differences;
 };
@@ -565,6 +617,7 @@ export function replaceLine(row: Row, sheet: Row, finding: Finding) {
     adjust("income_tax", -1);
   } else if (field === "income_tax_refundable_credits") adjust("income_tax", -1);
   else if (field === "state_refundable_credits") adjust("state_income_tax", -1);
+  else if (field === "vt_renter_credit") adjust("state_property_tax_refunds");
   else if (field === "nj_anchor") adjust("nj_property_tax_relief");
   else if (program && field !== "wa_senior_disabled_property_tax_exemption") {
     adjust("state_refundable_credits");
@@ -615,16 +668,33 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
     replaceLine(row, sheet, finding);
   }
   const result = findings.length ? compare(aligned, sheet, sample, statewide) : raw;
-  const run: Comparison = { ...result, ...differences(raw), comparable: differences(result) };
-  if (findings.length)
-    run.attribution = [...new Set(findings.filter(f => f.view === "aligned").map(f => f.finding))].join("+");
+  const names = (view: Finding["view"]) =>
+    [...new Set(findings.filter(f => f.view === view).map(f => f.finding))].join("+");
+  const run: Comparison = {
+    ...result,
+    ...differences(raw),
+    comparable: differences(result),
+    rawRegional: raw.regionalReturn,
+    attribution: names("aligned"),
+    statewideAttribution: names("statewide"),
+  };
   if (evidence.supplement === "supplement.csv" && sample.input.county) {
     const home = sample.defaultResult;
     assert.ok(home && supplement && statewide && sample.input.county, id);
-    const local = value(sheet, "default-county-income") + value(sheet, "default-city-income");
-    const payment =
-      (sheet["default-local-payment"] ? value(sheet, "default-local-payment") : local) +
-      value(sheet, "default-state-payment");
+    const county = value(sheet, "default-county-income");
+    const city = value(sheet, "default-city-income");
+    const local = county + city;
+    const paid = sheet["default-local-payment"] ? value(sheet, "default-local-payment") : local;
+    const statePaid = value(sheet, "default-state-payment");
+    const payment = paid + statePaid;
+    if (supplement.statewideDigest) {
+      const payload = [sample.digest, ...[county, city, paid, statePaid].map(n => n.toFixed(4))].join("|");
+      assert.equal(
+        supplement.statewideDigest,
+        createHash("sha256").update(payload).digest("hex"),
+        `stale statewide inputs ${id}`,
+      );
+    }
     const refund = value(sheet, "default-local-refund");
     const input = { ...sample.input, county: null, localPayment: local, incomeTaxPayment: payment };
     const entry = { ...sample, input, result: home };
@@ -654,15 +724,48 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
       ...homeRun.handComponents,
       federal.deduction - value(supplement, "taxable_income_deductions"),
       federal.taxableIncome - value(supplement, "taxable_income"),
-      value(supplement, "household_refundable_local_tax_credits") - refund,
+      value(statewide, "household_refundable_local_tax_credits") - refund,
     );
     if (elections.federal !== "standard")
       run.handComponents.push(federal.allowedSalt - value(supplement, "salt_deduction"));
-    if (state === "VT")
-      run.handComponents.push(value(supplement, "vt_renter_credit") - value(sheet, "default-vt-renter-credit"));
-    run.worksheetTotals.push(homeRun.delta + homeRun.handDelta, ...homeRun.worksheetTotals);
+    // The PE net and the substituted worksheet net must both pass. Positive refunds
+    // lower expected tax, so replacing a PE refund adds (hand - PE) to app-minus-PE.
+    let refundChange = refund - value(statewide, "household_refundable_local_tax_credits");
+    if (state === "VT") {
+      const creditChange = value(sheet, "default-vt-renter-credit") - value(statewide, "vt_renter_credit");
+      run.handComponents.push(creditChange);
+      refundChange += creditChange;
+    }
+    const net = homeRun.delta + homeRun.handDelta;
+    const substituted = homeRun.worksheetTotals.length ? homeRun.worksheetTotals : [net];
+    run.worksheetTotals.push(net, ...homeRun.worksheetTotals, ...substituted.map(delta => delta + refundChange));
   }
   return run;
+}
+
+function originalCapture(e: Evidence) {
+  return (
+    handStates.has(e.state) &&
+    e.hand === "p736-hand" &&
+    e.oracle === "p736-policyengine" &&
+    e.supplement !== "supplement.csv" &&
+    !e.facts.length &&
+    !e.findings.length
+  );
+}
+
+function requireReview(e: Evidence, digest: string) {
+  if (originalCapture(e)) {
+    const bytes = fs.readFileSync(new URL("p736-hand.csv", sources));
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), originalHandDigest, "changed original worksheet");
+    return;
+  }
+  const pin = reviewedCaptures[e.state];
+  assert.ok(pin && pin.digest === digest, `missing or stale independent capture review ${e.state}`);
+  assert.match(
+    pin.review,
+    /^https:\/\/github\.com\/yuorme\/tax-visualizer\/pull\/\d+#(?:issuecomment-|pullrequestreview-)\d+$/,
+  );
 }
 
 export function evaluateState(
@@ -672,6 +775,7 @@ export function evaluateState(
   root = statesDir,
   data?: UsYearData,
   checkDigest = true,
+  sourceRoot = sources,
 ) {
   const { state } = evidence;
   const states = selectStates([state]);
@@ -692,18 +796,30 @@ export function evaluateState(
   const hash = createHash("sha256");
   const { digest, ...manifest } = evidence;
   hash.update(JSON.stringify(manifest));
+  const extracts = new Map<string, Buffer>();
   for (const source of [
     ...evidence.coverage,
     ...evidence.probes.map(p => p.source),
     ...evidence.facts.map(f => f.source),
     ...evidence.findings.map(f => f.publisher),
   ]) {
-    assert.ok(fs.statSync(new URL(source.file, sources)).size > 0, `missing source ${source.file}`);
+    let bytes = extracts.get(source.file);
+    if (!bytes) {
+      const file = new URL(source.file, sourceRoot);
+      const stat = fs.lstatSync(file);
+      assert.ok(stat.isFile() && stat.size > 0, `expected nonempty regular file ${source.file}`);
+      bytes = fs.readFileSync(file);
+      extracts.set(source.file, bytes);
+      hash.update(JSON.stringify([source.file, createHash("sha256").update(bytes).digest("hex")]));
+    }
+    // Legacy citations are descriptive. New worksheets must point to actual cached text.
+    if (evidence.hand === "hand.csv")
+      assert.ok(bytes.includes(source.line), `unknown locator in ${source.file}: ${source.line}`);
   }
   const worksheet = path.join(directory, "worksheet.py");
   if (fs.existsSync(worksheet)) {
     assert.equal(evidence.hand, "hand.csv", "orphan worksheet");
-    hash.update(fs.readFileSync(worksheet));
+    hash.update(createHash("sha256").update(fs.readFileSync(worksheet)).digest("hex"));
   }
   for (const name of ["oracle", "hand", "supplement"] as const) {
     const ref = evidence[name];
@@ -734,6 +850,8 @@ export function evaluateState(
       assert.equal(key(row), id);
       if (name !== "hand") {
         assert.match(row.digest, /^[a-f0-9]{64}$/);
+        if (name === "supplement" && ref === "supplement.csv" && state !== "NM")
+          assert.match(row.statewideDigest, /^[a-f0-9]{64}$/, `missing statewide input digest ${id}`);
         if (name === "oracle" || (ref === "supplement.csv" && state !== "NM")) {
           const template = base.oracle.values().next().value;
           assert.ok(template, "missing pinned schema");
@@ -741,7 +859,12 @@ export function evaluateState(
         }
       }
       for (const [field, cell] of Object.entries(row)) {
-        if (keyFields.includes(field) || (name !== "hand" && field === "digest")) continue;
+        if (
+          keyFields.includes(field) ||
+          (name !== "hand" && field === "digest") ||
+          (name === "supplement" && field === "statewideDigest")
+        )
+          continue;
         if (name === "hand" && cell === "") continue;
         assert.match(cell, /^-?\d+\.\d{4}$/, `${id} malformed ${field}`);
         if (name === "hand") assert.ok(covered.has(field), `${id} unsourced ${field}`);
@@ -769,8 +892,21 @@ export function evaluateState(
   for (const run of runs) {
     // Pin attribution to the exact raw observation as well as the captured inputs, regardless of cause.
     hash.update(
-      JSON.stringify([run.id, differences(run), run.rawStatewide, run.gaps, run.handDifferences, run.worksheetTotals]),
+      JSON.stringify([
+        run.id,
+        differences(run),
+        run.rawStatewide,
+        run.rawRegional,
+        run.gaps,
+        run.handDifferences,
+        run.worksheetTotals,
+      ]),
     );
+    if (
+      run.rawRegional &&
+      (Math.abs(run.rawRegional.stateTax) > tolerance || Math.abs(run.rawRegional.federal) > tolerance)
+    )
+      assert.ok(run.statewideAttribution, `missing attribution ${run.id} statewide`);
     for (const [view, raw] of [
       ["aligned", run],
       ["statewide", run.rawStatewide],
@@ -795,6 +931,7 @@ export function evaluateState(
   }
   const computed = hash.digest("hex");
   if (checkDigest) assert.equal(digest, computed, `stale evidence ${state}`);
+  if (launch.acceptance.verifiedJurisdictions.some(code => code === `US-${state}`)) requireReview(evidence, computed);
   return { launch: staged, runs, tables, digest: computed };
 }
 

@@ -3,6 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { pathToFileURL } from "node:url";
 import { parse } from "yaml";
 import { context, preview, promote, submitted, summary, writePromotion } from "../../../scripts/us/acceptance/batch.ts";
 import { controlProfiles, launchCases, selectStates } from "../../../scripts/us/acceptance/cases.ts";
@@ -15,10 +16,13 @@ import {
   modeledAgreement,
   outcome,
   parseTable,
+  type Row,
+  readTable,
+  replaceLine,
   scoreCase,
   selected,
 } from "../../../scripts/us/acceptance/compare.ts";
-import { csv, reportRow } from "../../../scripts/us/acceptance/report.ts";
+import { csv, report, reportRow } from "../../../scripts/us/acceptance/report.ts";
 import { type Evidence, evidenceSchema, readEvidence, withFacts } from "../../../scripts/us/acceptance/scope.ts";
 import { publicationProfilesFileSchema } from "../../../src/us/data/schema.ts";
 import { profilesPath, statusPath } from "../../../src/us/publication/load.ts";
@@ -346,4 +350,346 @@ test("Albany and the statewide return check remittance, election, deductions, re
   assert.ok(!acceptsRun(compare({ income_tax: "4839.3599", state_income_tax: "2532.7119" })));
   assert.ok(acceptsRun(compare({ income_tax: "4809.3599" })));
   assert.ok(!acceptsRun(compare({ income_tax: "4809.3599", state_income_tax: "2542.7119" })));
+});
+
+test("A1 a copied NC result and an Alaska citation cannot establish independent evidence", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "p736-copied-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const folder = path.join(root, "NC");
+  fs.mkdirSync(folder);
+  // Deliberately counterfeit the independent worksheet with the engine's own line amounts.
+  const rows = new Map<string, Row>();
+  const fields = new Set<string>();
+  let signedUSD = 0;
+  for (const entry of launchCases(new Set(["NC"]), controls.launch, ctx.data)) {
+    const { state, profile, tenure } = entry.input;
+    const id = [state, profile, tenure].join("/");
+    const row: Row = { state, profile, tenure };
+    const tax = entry.result.tax;
+    assert.equal(tax.status, "complete");
+    for (const line of tax.lines) {
+      if (
+        ["sales", "property", "county-income", "city-income", "federal-gasoline", "state-gasoline"].includes(line.id) ||
+        (line.category === "employee-payroll" && line.jurisdiction !== "US")
+      ) {
+        const field = line.id.replace("-gasoline", "_gasoline");
+        row[field] = (line.amount ?? 0).toFixed(4);
+        fields.add(field);
+      }
+    }
+    rows.set(id, row);
+    if (id === "NC/single/owner") {
+      const run = scoreCase(entry, { ...ctx.base, hand: rows }, manifest);
+      signedUSD = tax.netYearlyTax - run.delta - required(run.handDelta);
+    }
+  }
+  const bogus = {
+    ...manifest,
+    state: "NC",
+    hand: "hand.csv",
+    coverage: [{ ...source, line: "nonexistent reference", fields: [...fields] }],
+    probes: [{ id: "NC/single/owner", source, calculation: "copied", signedUSD }],
+  };
+  fs.writeFileSync(path.join(folder, "hand.csv"), csv(rows));
+  fs.writeFileSync(path.join(folder, "evidence.json"), JSON.stringify(bogus));
+  assert.throws(() => preview("NC", controls, root, false), /locator|independent worksheet/);
+  // Even a real excerpt and freshly calculated digest cannot serve as independent sign-off.
+  const cited = { ...source, line: "2026 Unemployment Insurance Tax Rates" };
+  const counterfeit = {
+    ...bogus,
+    coverage: [{ ...cited, fields: [...fields] }],
+    probes: [{ ...bogus.probes[0], source: cited }],
+  };
+  fs.writeFileSync(path.join(folder, "evidence.json"), JSON.stringify(counterfeit));
+  const digest = required(preview("NC", controls, root, false).digest);
+  fs.writeFileSync(path.join(folder, "evidence.json"), JSON.stringify({ ...counterfeit, digest }));
+  assert.throws(() => promote(controls, new Map([["NC", digest]]), root), /independent capture review/);
+  const launch = structuredClone(controls.launch);
+  launch.acceptance.verifiedJurisdictions.push("US-NC");
+  assert.throws(
+    () => [...activeComparisons(launch, new Set(["NC"]), ctx.base, root, ctx.data)],
+    /independent capture review/,
+  );
+});
+
+test("B-nb a replaced, withdrawn or non-regular publisher source invalidates the approved digest", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "p736-source-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  for (const { file } of [...manifest.coverage, source])
+    fs.copyFileSync(path.join("docs/verification/2026/sources", file), path.join(root, file));
+  const check = (digest?: string) =>
+    evaluateState(
+      { ...manifest, digest: digest ?? manifest.digest },
+      controls.launch,
+      ctx.base,
+      root,
+      ctx.data,
+      !!digest,
+      pathToFileURL(root + path.sep),
+    );
+  const { digest } = check();
+  check(digest);
+  const file = path.join(root, "p4-w-ak-income.txt");
+  fs.writeFileSync(file, "withdrawn");
+  assert.throws(() => check(digest), /stale evidence/);
+  fs.unlinkSync(file);
+  fs.symlinkSync(path.join(root, source.file), file);
+  assert.throws(() => check(), /regular file/);
+});
+
+test("A2 report never restores a selected missing capture from saved triage", () => {
+  const states = new Set(["AK"]);
+  const base = selected(ctx.base, states);
+  const runs = () => [...activeComparisons(controls.launch, states, base, undefined, ctx.data)];
+  const previous = readTable("triage");
+  const all = runs();
+  assert.equal(report(all, previous, states).get("CO/single/owner"), previous.get("CO/single/owner"));
+  base.oracle.delete("AK/single/owner");
+  assert.throws(() => report(runs(), previous, states), /missing.*AK\/single\/owner/);
+  assert.throws(() => report([...all, all[0]], previous, states), /duplicate/);
+  assert.throws(() => report([], previous, states), /missing/);
+});
+
+test("A3 PE Vermont line replacement changes only the property refund aggregate", () => {
+  const id = "VT/single-eitc/renter";
+  const row = { ...required(ctx.base.oracle.get(id)) };
+  const old = { ...row };
+  replaceLine(
+    row,
+    { "review-rent": "1686.0000" },
+    {
+      id,
+      view: "aligned",
+      finding: "vt-rent",
+      line: "vt_renter_credit",
+      modeled: 1324,
+      replacement: "review-rent",
+      formula: "policyengine-us@2.162.1/vt_renter_credit.py#L20",
+      publisher: source,
+      calculation: "1124 × 12 × .125",
+      review: "https://github.com/yuorme/tax-visualizer/pull/920#issuecomment-7783850883",
+    },
+  );
+  assert.deepEqual(row, { ...old, vt_renter_credit: "1686", state_property_tax_refunds: "1686" });
+});
+
+test("B2 first-wave and regional component guards apply to staged worksheets", () => {
+  for (const state of ["AK", "CO", "IN"]) {
+    const tables = structuredClone(selected(ctx.base, new Set([state])));
+    const entry = required(
+      [...launchCases(new Set([state]), controls.launch, ctx.data)].find(
+        c => c.input.profile === "single" && c.input.tenure === "renter",
+      ),
+    );
+    const sheet = required(tables.hand.get(`${state}/single/renter`));
+    assert.ok(acceptsRun(scoreCase(entry, tables, manifest)));
+    sheet.sales = (Number(sheet.sales) + 10).toFixed(4);
+    assert.ok(!acceptsRun(scoreCase(entry, tables, manifest)), state);
+  }
+});
+
+function statewideFixture(state: "NY" | "VT") {
+  const profile = state === "NY" ? "single" : "single-eitc";
+  const entry = required(
+    [...launchCases(new Set([state]), controls.launch, ctx.data)].find(
+      c => c.input.profile === profile && c.input.tenure === "renter",
+    ),
+  );
+  const tables = selected(ctx.base, new Set([state]));
+  const id = [state, profile, "renter"].join("/");
+  const city = state === "NY" ? "760.4863" : "0.0000";
+  const sheet: Row = {
+    state,
+    profile,
+    tenure: "renter",
+    property: "0.0000",
+    "county-income": "0.0000",
+    "city-income": "0.0000",
+    "default-county-income": "0.0000",
+    "default-city-income": city,
+    "default-local-refund": "0.0000",
+    "default-state-payment": state === "NY" ? "2553.0000" : "0.0000",
+    ...(state === "NY"
+      ? { sales: "977.8300", federal_gasoline: "62.1208", state_gasoline: "81.6260" }
+      : {
+          sales: "287.5500",
+          federal_gasoline: "96.8036",
+          state_gasoline: "165.1131",
+          "default-vt-renter-credit": "1871.1400",
+          "review-aligned": "1686.0000",
+          "review-statewide": "1871.1400",
+        }),
+  };
+  const pe: Row = {
+    ...required(tables.oracle.get(id)),
+    local_income_tax_before_refundable_credits: state === "NY" ? "760.4900" : city,
+    local_income_tax: state === "NY" ? "760.4900" : city,
+    tax_unit_itemizes: "0.0000",
+    taxable_income_deductions: "16100.0000",
+    state_and_local_sales_or_income_tax: state === "NY" ? "3313.4900" : "287.5500",
+    salt_deduction: state === "NY" ? "3313.4900" : "287.5500",
+  };
+  tables.hand.set(id, sheet);
+  tables.supplement.set(id, pe);
+  const findings: Evidence["findings"] =
+    state === "VT"
+      ? (["aligned", "statewide"] as const).map(view => ({
+          id,
+          view,
+          finding: "vt-rent",
+          line: "vt_renter_credit",
+          modeled: 1324,
+          replacement: `review-${view}`,
+          formula: "policyengine-us@2.162.1/vt_renter_credit.py#L20",
+          publisher: source,
+          calculation: "Independent county awards",
+          review: "https://github.com/yuorme/tax-visualizer/pull/920#issuecomment-7783850883",
+        }))
+      : [];
+  const compare = () => scoreCase(entry, tables, { ...manifest, state, supplement: "supplement.csv", findings });
+  return { sheet, pe, compare };
+}
+
+test("B1 NY statewide refund combines with a federal difference on the same return", () => {
+  const { sheet, pe, compare } = statewideFixture("NY");
+  pe.income_tax = "4809.3599";
+  assert.ok(acceptsRun(compare()));
+  sheet["default-local-refund"] = "10.0000";
+  const result = compare();
+  assert.ok(!acceptsRun(result));
+  assert.ok(
+    result.worksheetTotals.some(d => d.toFixed(2) === "19.93"),
+    JSON.stringify(result.worksheetTotals),
+  );
+});
+
+test("B1 Vermont substitutes the reviewed statewide award once and combines the remaining hand difference", () => {
+  const { sheet, pe, compare } = statewideFixture("VT");
+  const original = compare();
+  assert.ok(acceptsRun(original));
+  assert.equal(original.rawStatewide?.programCredit.toFixed(2), "547.14");
+  assert.equal(Math.abs(required(original.statewide).programCredit).toFixed(2), "0.00");
+  pe.income_tax = String(Number(pe.income_tax) - 12);
+  assert.ok(acceptsRun(compare()));
+  sheet["default-vt-renter-credit"] = "1881.1400";
+  assert.ok(!acceptsRun(compare()));
+});
+
+test("B3 a statewide-only correction retains the raw discrepancy and its own finding in both reports", () => {
+  const id = "CO/single/owner";
+  const tables = structuredClone(selected(ctx.base, new Set(["CO"])));
+  const pe = required(tables.supplement.get(id));
+  const sheet = required(tables.hand.get(id));
+  sheet["review-net"] = pe.state_income_tax;
+  pe.state_income_tax = String(Number(pe.state_income_tax) - 40);
+  const run = scoreCase(sample("CO"), tables, {
+    ...manifest,
+    state: "CO",
+    supplement: "p736-west-policyengine",
+    findings: [
+      {
+        id,
+        view: "statewide",
+        line: "state_income_tax",
+        finding: "co-default",
+        modeled: Number(pe.state_income_tax),
+        replacement: "review-net",
+        formula: "policyengine-us@2.162.1/example.py#L1",
+        calculation: "Synthetic net",
+        publisher: source,
+        review: "https://github.com/yuorme/tax-visualizer/pull/920#issuecomment-7783759769",
+      },
+    ],
+  });
+  assert.ok(acceptsRun(run));
+  const row = reportRow(run);
+  assert.equal(row.outcome, "mismatch");
+  assert.equal(row.alignedOutcome, "within");
+  assert.equal(row.statewideFinding, "co-default");
+  assert.equal(Number(row.rawStatewide_stateTax) - Number(row.comparableStatewide_stateTax), 40);
+  const baseline = preview("CO", controls, path.join(os.tmpdir(), "p736-no-submissions"));
+  const result = summary({ ...baseline, runs: [run] });
+  assert.equal(result.rawMismatch, 1);
+  assert.equal(result.pass, 1);
+  assert.match(JSON.stringify(result.exceptions), /co-default/);
+});
+
+test("A4 a promoted ledger retains the original control outcome and checks the active one independently", () => {
+  const states = new Set(["NC"]);
+  const previous = readTable("triage");
+  // Exercise serialization independently of any actual sign-off or changes to the shared captures.
+  const runs = [...activeComparisons(controls.launch, states, ctx.base, undefined, ctx.data)].map(r => ({
+    ...r,
+    staged: true,
+    handDelta: 0,
+    handComponents: [0],
+  }));
+  const promoted = report(runs, previous, states);
+  const id = "NC/single/owner";
+  const saved = csv(promoted);
+  assert.equal(parseTable(saved).get(id)?.acceptance, "pass");
+  assert.equal(parseTable(saved, "control").get(id)?.acceptance, "fail");
+  assert.equal(csv(report(runs, parseTable(saved), states)), saved);
+  const stale = parseTable(saved);
+  required(stale.get(id)).acceptance = "fail";
+  assert.notEqual(csv(report(runs, stale, states)), csv(stale));
+});
+
+test("A4 the installed live ledger matches every active launch comparison", () => {
+  const live = fs.readFileSync("docs/verification/2026/sources/p736-triage.csv", "utf8");
+  const active = activeComparisons(ctx.launch, undefined, ctx.base, undefined, ctx.data);
+  assert.equal(csv(report(active)), live);
+});
+
+test("B1 the statewide digest binds the actual payment split to the launch case", () => {
+  const { sheet, pe, compare } = statewideFixture("VT");
+  // Pinned PE rerun of VT/single-eitc/renter with zero county, city and both remittances.
+  pe.statewideDigest = "3d58bd0c877b06afa215dc5f55bc51af8148fe879b57d97e257a6ec779360522";
+  assert.ok(acceptsRun(compare()));
+  sheet["default-state-payment"] = "0.0001";
+  assert.throws(compare, /stale statewide inputs/);
+});
+
+test("B3 full returns expose both findings and legacy diagnostics retain matching attribution", () => {
+  const vt = reportRow(statewideFixture("VT").compare());
+  assert.equal(vt.alignedFinding, "vt-rent");
+  assert.equal(vt.statewideFinding, "vt-rent");
+  assert.equal(vt.rawStatewide_programCredit, "547.14");
+  assert.equal(vt.comparableStatewideOutcome, "within");
+  const states = new Set(["OR"]);
+  const runs = activeComparisons(controls.launch, states, ctx.base, undefined, ctx.data);
+  const row = required(report(runs, readTable("triage"), states, true).get("OR/hoh-one-child/owner"));
+  assert.equal(row.finding, "or-leave");
+  assert.equal(row.statewideOutcome, "mismatch");
+});
+
+test("B2 refreshing an AK overlay digest still leaves the changed case blocked", t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "p736-ak-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const folder = path.join(root, "AK");
+  fs.mkdirSync(folder);
+  const id = "AK/single/renter";
+  const sheet = { ...required(ctx.base.hand.get(id)) };
+  sheet.sales = (Number(sheet.sales) + 10).toFixed(4);
+  fs.writeFileSync(path.join(folder, "hand.csv"), csv(new Map([[id, sheet]])));
+  const excerpt = (file: string) =>
+    fs
+      .readFileSync(path.join("docs/verification/2026/sources", file), "utf8")
+      .split("\n")
+      .find(line => line.trim())
+      ?.trim();
+  const staged = {
+    ...manifest,
+    hand: "hand.csv",
+    coverage: manifest.coverage.map(c => ({ ...c, line: excerpt(c.file) })),
+    probes: manifest.probes.map(p => ({ ...p, source: { ...p.source, line: excerpt(p.source.file) } })),
+  };
+  const write = (digest: string) =>
+    fs.writeFileSync(path.join(folder, "evidence.json"), JSON.stringify({ ...staged, digest }));
+  write(manifest.digest);
+  write(required(preview("AK", controls, root, false).digest));
+  const result = preview("AK", controls, root);
+  assert.equal(summary(result).pass, 29);
+  assert.equal(result.passing, false);
+  assert.equal(summary(result).exceptions[0].id, id);
 });

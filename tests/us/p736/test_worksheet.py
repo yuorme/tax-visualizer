@@ -74,5 +74,33 @@ class WorksheetTest(unittest.TestCase):
             source("absent-source.txt")
 
 
+class StatewideOracleTest(unittest.TestCase):
+    def test_raw_vermont_inputs_exclude_worksheet_credits_and_refunds(self):
+        from io import StringIO
+        from unittest.mock import patch
+        import oracle
+
+        row = dict(fixture("VT"), profile="single-eitc", tenure="renter", county="county", digest="a" * 64)
+        worksheet = StringIO(
+            "state,profile,tenure,default-county-income,default-city-income,default-state-payment,"
+            "default-local-refund,default-vt-renter-credit\nVT,single-eitc,renter,0,0,0,10,1871.14\n"
+        )
+        raw, = oracle.statewide_inputs([row], worksheet)
+        self.assertNotIn("vtCredit", raw)
+        self.assertNotIn("localRefund", raw)
+
+        def household(situation, _):
+            situation["tax_units"]["vt"] = {}
+            situation["households"]["vt"] = {}
+            return "vt"
+
+        with patch.object(oracle, "add_household", household), patch.object(oracle, "simulate", side_effect=StopIteration) as pe:
+            with self.assertRaises(StopIteration):
+                oracle.capture([raw], statewide=True)
+        situation, = pe.call_args.args
+        self.assertNotIn("vt_renter_credit", situation["tax_units"]["vt"])
+        self.assertNotIn("household_refundable_local_tax_credits", situation["households"]["vt"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -178,6 +178,12 @@ export const creditPrograms: Record<string, Record<string, string>> = {
   WV: { "wv-homestead-excess-property-tax-credit": "wv_homestead_excess_property_tax_credit" },
 };
 
+// The #736 integrator records a digest only after independent reproduction and
+// sign-off in the linked review. State submissions and CLI flags cannot add pins.
+export const reviewedCaptures: Readonly<Record<string, { digest: string; review: string }>> = {};
+// The 870 original worksheet rows already have independent regional reproduction tests.
+export const originalHandDigest = "9aaf8d47af3e79dae6a4c26ce12b340ddd284e542f2c01a06695e67132aca738";
+
 export const statesDir = path.resolve(import.meta.dirname, "../../../tests/us/p736/states");
 const text = z.string().trim().min(1);
 const id = z.string().regex(/^[A-Z]{2}\/[a-z0-9-]+\/(owner|renter)$/);
