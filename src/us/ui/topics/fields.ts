@@ -1439,6 +1439,56 @@ export function fieldsFor(
         );
       });
     }
+    if (includes("US-NJ")) {
+      numeric(
+        "njPropertyPayments",
+        "New Jersey prior property payments (USD)",
+        "money",
+        unit.njPropertyPayments,
+        undefined,
+        v => {
+          if (unit.njPropertyPayments !== v) delete unit.njTaxableRecovery;
+          setOptional(unit, "njPropertyPayments", v);
+        },
+        "Enter the full ANCHOR payment including any prior property credit, Senior Freeze and Stay NJ received this year, or zero. Leave out this year's NJ-1040 property credit. Enter the current bill after municipal deductions.",
+      );
+      const payments = unit.njPropertyPayments;
+      if (payments)
+        numeric(
+          "njTaxableRecovery",
+          "Federally taxable NJ property recovery (USD)",
+          "money",
+          unit.njTaxableRecovery,
+          undefined,
+          v => {
+            if (unit.njPropertyPayments === payments) setOptional(unit, "njTaxableRecovery", v);
+          },
+          "Enter the part taxable on Schedule 1 line 8z under IRS Publication 525, even if you moved. Enter zero for a prior standard deduction or no prior tax benefit. Blank assumes zero only when immaterial.",
+        );
+      if (s.tenure === "renter")
+        choice(
+          "njTaxableRental",
+          "New Jersey rental subject to property tax",
+          unit.njTaxableRental?.toString(),
+          "Use qualifying rent or example",
+          [
+            ["true", "Yes"],
+            ["false", "No"],
+          ],
+          v => setOptional(unit, "njTaxableRental", v ? v === "true" : undefined),
+          "Check with the municipality. Exempt buildings and payments in lieu of tax do not qualify. For a taxable subsidized rental, enter only the qualifying rent you paid.",
+        );
+      if (s.tenure === "owner")
+        numeric(
+          "njWorksheetH",
+          "New Jersey Worksheet H line 1 (USD)",
+          "money",
+          unit.njWorksheetH,
+          undefined,
+          v => setOptional(unit, "njWorksheetH", v),
+          "Enter your eligible tax, generally the base-year tax for Senior Freeze recipients. Use the current qualifying bill without a freeze.",
+        );
+    }
     if (includes("US-CT")) {
       numeric(
         "ctRenterGrant",
@@ -1804,6 +1854,19 @@ export function fieldsFor(
     });
   } else if (topic === "Retirement") {
     const unit = s.filingUnit;
+    if (s.home === "US-NJ" || view.destination === "US-NJ")
+      choice(
+        "njSpecialExclusion",
+        "New Jersey special exclusion",
+        unit.njSpecialExclusion?.toString(),
+        "Unknown",
+        [
+          ["true", "Yes"],
+          ["false", "No"],
+        ],
+        v => setOptional(unit, "njSpecialExclusion", v === "" ? undefined : v === "true"),
+        "Choose Yes only if neither spouse can receive Social Security or railroad retirement because an employer did not participate, and participation would have qualified you.",
+      );
     if (s.home === "US-LA" || view.destination === "US-LA") {
       for (const [i, a] of adults.entries()) {
         numeric(
@@ -2117,6 +2180,36 @@ export function fieldsFor(
           `Enter this retiree's after-tax health premiums remaining after federal exclusions, including zero. Keep the full premium under Household. Exclude amounts already paid from tax-free pension benefits. A missing amount is treated as zero only if total annual uncertainty is at most $${materiality.annualTaxUsd}.`,
         );
       const pension = adult.annualQualifyingPension;
+      if (s.home === "US-NJ" || view.destination === "US-NJ")
+        for (const [key, label, hint] of [
+          [
+            "njDisabled",
+            "permanent disability",
+            "Claim the line 8 exemption and nonfiler property credit for documented total and permanent disability at year end. Blindness already qualifies.",
+          ],
+          [
+            "njPensionDisability",
+            "pension disability",
+            "Select Yes if disabled under Social Security rules at year end for NJ line 28a. This does not confer age eligibility for Worksheet D.",
+          ],
+          [
+            "njPriorDisability",
+            "prior Senior Freeze disability",
+            "Select Yes if receiving SSDI or Railroad Retirement disability benefits by the end of the prior year. Enter the actual prior payment under Home, even if zero.",
+          ],
+        ] as const)
+          choice(
+            `${key}-${n}`,
+            `Earner ${n} New Jersey ${label}`,
+            adult[key]?.toString(),
+            key === "njPriorDisability" ? "Unconfirmed" : "No claim",
+            [
+              ["true", "Yes"],
+              ["false", "No"],
+            ],
+            v => setOptional(adult, key, v ? v === "true" : undefined),
+            hint,
+          );
       const pensionId = `annualQualifyingPension-${n}`;
       const pensionHint =
         "Federally taxable periodic qualified retirement payments, including individual retirement annuities, with no early-distribution penalty. Leave blank for the default of $0." +
@@ -2143,6 +2236,10 @@ export function fieldsFor(
         hint: pensionHint,
         set(raw) {
           if (raw === "") {
+            if (adult.annualQualifyingPension) {
+              delete adult.njTaxablePension;
+              delete adult.njGrossPension;
+            }
             delete adult.annualQualifyingPension;
             delete adult.hiExemptPension;
             delete adult.dcGovernmentSurvivorBenefits;
@@ -2226,6 +2323,10 @@ export function fieldsFor(
             );
           // A class describes the whole payment, including any SC military portion.
           // Read the live amount because a field can be reused across successive edits.
+          if (rounded !== (adult.annualQualifyingPension ?? 0)) {
+            delete adult.njTaxablePension;
+            delete adult.njGrossPension;
+          }
           if (!rounded || rounded !== adult.annualQualifyingPension) {
             delete adult.miPension;
             delete adult.ohLumpSum;
@@ -2253,6 +2354,7 @@ export function fieldsFor(
               adult.wvPension = "unclassified";
               adult.dePension = "unclassified";
               adult.mdPension = "unclassified";
+              adult.njTaxablePension = "unclassified";
               adult.ctPension = "unclassified";
               adult.riPension = "unclassified";
               adult.nyPension = "unclassified";
@@ -2408,6 +2510,34 @@ export function fieldsFor(
           "Select Yes for a medically established permanent and total disability preventing gainful employment. Legal blindness alone does not establish eligibility.",
           true,
         );
+      if (s.home === "US-NJ" || view.destination === "US-NJ" || adult.njTaxablePension !== undefined) {
+        numeric(
+          `njGrossPension-${n}`,
+          `Earner ${n} NJ gross distribution (USD)`,
+          "money",
+          adult.njGrossPension,
+          undefined,
+          v => {
+            if (adult.annualQualifyingPension !== pension) return;
+            setOptional(adult, "njGrossPension", v);
+          },
+          "Enter the gross distribution if NJ line 20a is unknown. Federal taxable pay alone does not bound NJ income.",
+        );
+        numeric(
+          `njTaxablePension-${n}`,
+          `Earner ${n} NJ taxable pension (USD)`,
+          "money",
+          adult.njTaxablePension === "unclassified" ? undefined : adult.njTaxablePension,
+          undefined,
+          v => {
+            if (adult.annualQualifyingPension !== pension) return;
+            if (v === undefined && s.seniorResidence && (pension || adult.njGrossPension))
+              adult.njTaxablePension = "unclassified";
+            else setOptional(adult, "njTaxablePension", v);
+          },
+          "Enter NJ-1040 line 20a before retirement exclusions, after recovering NJ basis. Exclude military and railroad pensions. Enter zero for fully exempt payments. Launch examples assume an ordinary private pension.",
+        );
+      }
       if (pension) {
         for (const [state, key, description] of [
           [

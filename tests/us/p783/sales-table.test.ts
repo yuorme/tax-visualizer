@@ -173,6 +173,7 @@ test("NJ uses the elected return's taxable ANCHOR recovery and shares the correc
   const s = scenario([44000]);
   s.home = "US-NJ";
   const adult = s.filingUnit.adults[0];
+  adult.njPriorDisability = false;
   adult.age = 62;
   adult.socialSecurityBenefits = { gross: 5000, taxable: 4250, nontaxable: 750 };
   s.household.annualMortgageInterest = 17000;
@@ -263,6 +264,7 @@ test("NJ asks for spending when each proxy recovery selects the other cell", () 
   const s = scenario([18800]);
   s.home = "US-NJ";
   const adult = s.filingUnit.adults[0];
+  adult.njPriorDisability = false;
   adult.age = 62;
   adult.socialSecurityBenefits = { gross: 600, taxable: 0, nontaxable: 600 };
   s.household.annualMortgageInterest = 17000;

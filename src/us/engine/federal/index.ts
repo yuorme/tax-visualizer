@@ -201,7 +201,9 @@ export const calculateFederal = (
           }),
           ...(educationCredit && { nonrefundableEducationCredit: educationCredit }),
           ...(refundableAmericanOpportunityCredit && { refundableAmericanOpportunityCredit }),
-          ...(candidate.priorYearPropertyTaxRefund && { schedule1Line8z: proxy.propertyTaxRecovery }),
+          ...(candidate.priorYearPropertyTaxRefund && {
+            schedule1Line8z: candidate.taxablePropertyTaxRecovery ?? proxy.propertyTaxRecovery,
+          }),
           federalIncomeWages: wages,
           earnedIncome,
           saltCap: deduction.saltCap,

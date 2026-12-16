@@ -1,0 +1,1306 @@
+Title: 2026 NJ-1040 resident instructions, exemptions, pensions and Worksheet H
+URL: https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf
+Fetched: 2026-12-16
+SHA-256 of the original: e7128095ef267599c4b09904b1824d1601e4174cc4b3a4519ad60141d3d95dc4
+Publication date modified: 2026-11-18
+PDF pages: 7-12,20-25,27-28,32-33 of 70
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 7 of 70 ---
+
+2026 Form NJ-1040 5
+Line-by-Line Instructions
+Name and Address
+Place the peel-off label from the front of this booklet in the
+name and address section at the top of the return. Do not use
+the label if any of the information is incorrect. If it has in-
+correct information or you do not have a label, print or type
+the information in the spaces provided. If you are filing jointly,
+include your spouse’s name. Your refund and next year’s form
+will be sent to the address you provide.
+Foreign Address. Fill in the oval if your mailing address is
+outside the United States.
+Change of Address. Fill in the oval if your address has
+changed since you last filed a New Jersey return or if any of
+the address information on your label is incorrect.
+Social Security Number
+You must enter your Social Security number in the boxes
+provided on the return, one digit in each box. If you are fil-
+ing jointly, enter both filers’ numbers in the same order as the
+names.
+If you (or your spouse) do not have a Social Security number,
+contact the Social Security Administration to apply for one. If
+you are not eligible for a Social Security number, contact the
+Internal Revenue Service to get an individual taxpayer identi-
+fication number (ITIN) and enter your ITIN in the boxes pro-
+vided for your Social Security number. If you (or your spouse)
+applied for but have not received an ITIN by the return due
+date, enclose a copy of your federal Form W-7.
+County/Municipality Code
+Enter the four-digit code of your current residence from the
+table on page 52. Enter one digit in each box.
+Federal Extension Filed
+Fill in the oval if you filed a federal Application for Automatic
+Extension.
+Enclose a copy of the federal extension re-
+quest with your return if you filed it by paper.
+For more information on extensions, see page 4.
+Part-Year Residents
+If you were a New Jersey resident for only part of the year,
+list the month and day in the tax year your residency began
+and the month and day in the tax year it ended. For example,
+if you moved to New Jersey August 4, 2026, enter 08/04/26 to
+12/31/26.
+You must file a return if your income for the entire year (not
+just your period of New Jersey residency) was more than the
+filing threshold for your filing status (see page 3). Only report
+income you earned while a New Jersey resident.
+You must prorate exemptions, deductions, credits, and the pen-
+sion/retirement and other retirement income exclusions based
+on the number of months you were a New Jersey resident. For
+this calculation, 15 days or more is considered a month. If you
+received income from a New Jersey source while you were a
+nonresident, you must also file a New Jersey nonresident return.
+For more information, see GIT-6, Part-Year Residents and
+Nonresidents.
+Fiscal Year Filers
+If you are a fiscal year filer, you must file your New Jersey In-
+come Tax return by the 15th day of the fourth month following
+the close of the fiscal year.
+Enter the month that your fiscal year ends in the boxes provided.
+Digital Assets
+Digital assets are any digital representations of value that are
+recorded on a cryptographically secured, distributed ledger
+or any similar technology. Digital assets include, but are not
+limited to, non-fungible tokens (NFTs) and virtual currencies,
+such as cryptocurrencies and stablecoins. If an asset has the
+characteristics of a digital asset, it is treated as a digital asset
+for Gross Income Tax purposes.
+If during the tax year, you (or your spouse, if filing jointly)
+either received (as a reward, award, or payment for property
+or services) or sold, exchanged, or otherwise disposed of a
+digital asset or any financial interest in any digital asset, fill in
+the “Yes” oval. Otherwise, fill in the “No” oval. If you answer
+yes, you must report the income in the appropriate category of
+income.
+If you disposed of any digital asset that you held as a capital
+asset, through a sale, trade, exchange, payment, or other trans-
+fer, use Schedule NJ-DOP to calculate the amount to report on
+line 19.
+If you received any digital asset(s) as compensation for ser-
+vices, report the income as you would report other wage in-
+come. If you disposed of any digital asset(s) that you held for
+sale to customers in the ordinary course of a trade or business,
+report the income as you would report other business income.
+If you received income in connection with digital assets that is
+not reported elsewhere on your return, include the amounts on
+line 26.
+
+--- PDF page 8 of 70 ---
+
+2026 Form NJ-10406
+Lines 1–5 – Filing Status
+In general, you must use the same filing status as you do for
+federal purposes. Fill in only one oval.
+Single. Your filing status is single if you were not married or
+a partner in a civil union on the last day of the tax year, and
+you do not qualify to file head of household or qualifying
+widow(er)/surviving CU partner.
+Married/Civil Union Couples. If you are married and file
+a joint federal return, you must also file a joint New Jersey
+return. If you file separate federal returns, you must also file
+separate State returns. However, if you are a partner in a civil
+union, your filing status for New Jersey may not match your
+federal filing status.
+If one spouse was a nonresident during the entire tax year and
+the other spouse was a resident during any part of the tax year,
+the resident can file a separate New Jersey return. The resident
+calculates income and exemptions as if a federal married, filing
+separate return had been filed. You have the option of filing a
+joint return, but in that case, your joint income would be taxed
+as if you both were residents.
+If you are filing separately, enter your spouse’s Social Security
+number in the boxes provided.
+Note: You can file jointly or separately only if you were mar-
+ried or a partner in a civil union on the last day of the tax year.
+Head of Household. You can use this filing status if you meet
+the requirements to file as head of household for federal pur-
+poses. Visit the IRS website at irs.gov for more information.
+Qualifying Widow(er)/Surviving CU Partner. You can use
+this filing status if your spouse died in 2024 or 2025 and you
+meet the requirements to file as Qualifying Surviving Spouse
+for federal purposes. Visit the IRS website at irs.gov for more
+information.
+Fill in the oval indicating the year in which your spouse died.
+Civil Unions. Partners in a civil union must file their New
+Jersey Income Tax returns using the same filing statuses as
+spouses under New Jersey Gross Income Tax Law. If you are a
+partner in a civil union, your New Jersey filing status may not
+match your federal filing status.
+For more information, see GIT-4, Filing Status.
+Exemptions – Lines 6–12
+Fill in the ovals that apply. For each line, enter a total in the
+boxes to the right and complete the calculation. The number
+of exemptions you are claiming must be entered in the boxes
+or the exemption(s) will be disallowed. The number of ovals
+filled in must equal the number of exemptions claimed.
+Line 6 – Regular Exemptions
+You can claim a $1,000 exemption for yourself and your
+spouse/CU partner (if filing a joint return) or your domestic
+partner.
+Note: The domestic partnership must be registered in New Jer-
+sey by the last day of the tax year. You can only claim your do-
+mestic partner if they do not file a New Jersey return. You must
+enclose a copy of your Certificate of Domestic Partnership the
+first time you claim the exemption.
+Line 7 – Senior 65+
+You can claim a $1,000 exemption if you were 65 or older on
+the last day of the tax year (born in 1961 or earlier). If you are
+filing jointly, your spouse can take a $1,000 exemption if they
+were 65 or older on the last day of the tax year. You cannot
+claim this exemption for your domestic partner or dependents.
+You must enclose proof of age such as a copy of a birth certifi-
+cate, driver’s license, or church records the first time you claim
+the exemption(s).
+Line 8 – Blind or Disabled
+You can claim a $1,000 exemption if you were blind or dis-
+abled on the last day of the tax year. If you are filing jointly,
+your spouse can take a $1,000 exemption if they were blind or
+disabled on the last day of the tax year. You cannot claim this
+exemption for your domestic partner or dependents.
+You must enclose a copy of the doctor’s certificate or other
+medical records evidencing legal blindness or total and perma-
+nent disability the first time you claim the exemption(s).
+Line 9 – Veteran Exemptions
+You can claim a $6,000 exemption if you are a military veteran
+who was honorably discharged or released under honorable
+circumstances from active duty any time before the last day of
+the tax year. If you are filing jointly, your spouse can also take
+this exemption if they are a military veteran who meets the re-
+quirements. You cannot claim this exemption for your domes-
+tic partner or dependents.
+You must provide official documentation showing that you
+were honorably discharged or released under honorable
+circumstances from active duty the first time you claim the
+exemption(s). Your documentation must list your character of
+service (discharge).
+A list of acceptable documentation and ways to submit it is
+available on our website at nj.gov/treasury/taxation/military/
+vetexemption-documentation.shtml
+
+--- PDF page 9 of 70 ---
+
+2026 Form NJ-1040 7
+Line 10 – Qualified Dependent Children
+You can claim a $1,500 exemption for each child who qualifies
+as your dependent for federal tax purposes.
+Line 11 – Other Dependents
+You can claim a $1,500 exemption for each other dependent
+who qualifies as your dependent for federal tax purposes.
+Line 12 – Dependents Attending Colleges
+You can claim an additional $1,000 exemption for each depen-
+dent student if all the requirements below are met. You cannot
+claim this exemption for yourself, your spouse, or your domes-
+tic partner.
+• Student must be claimed as a dependent on line 10 or 11.
+• Student must be under age 22 on the last day of the tax
+year (born 2005 or later).
+• Student must attend full-time. Full-time is determined by
+the school.
+• Student must spend at least some part of each of five cal-
+endar months of the tax year at school.
+• The educational institution must be an accredited college
+or post-secondary school, maintain a regular faculty and
+curriculum, and have a body of students in attendance.
+• You must have paid one-half or more of the tuition and
+maintenance costs for the student. Financial aid received
+by the student is not calculated into your cost when total-
+ing one-half of your dependent’s tuition and maintenance.
+However, the money earned by students in college work
+study programs is income and is taken into account.
+Line 13 – Total Exemption Amount
+Add the amounts on lines 6 through 12 and enter the total. Add
+the amounts from the lines, not the numbers in the boxes.
+Line 14 – Dependent Information
+Enter the full name, Social Security number, and birth year for
+each dependent child or other dependent you claimed on line
+10 or 11. Fill in the oval for each dependent who does not have
+health insurance coverage (including NJ Family Care/Medic-
+aid, Medicare, private, or other health insurance) on the date
+you file the return.
+Enter the same Social Security number, individual taxpayer
+identification number (ITIN), or adoption taxpayer identifica-
+tion number (ATIN) for each dependent that you entered on
+your federal return. If you do not provide a valid Social Se-
+curity number, ITIN, or ATIN for a dependent, the exemption
+will be denied.
+If you have more than four dependents, enter the informa-
+tion for your first four dependents on the lines provided. En-
+close a statement listing the information for your additional
+dependents.
+Note: If you qualify for the New Jersey Earned Income Tax
+Credit (see instructions for line 58) and you listed a “qualify-
+ing child” on your federal Schedule EIC who is not claimed as
+your dependent for New Jersey purposes, you must enter the
+child’s name, Social Security number, and birth year.
+Income Lines 15–26
+Gross income means all income you received in the form
+of money, goods, property, and services unless specifically
+exempt by law. You must report taxable income from every-
+where, whether from inside or outside the State (worldwide).
+Report all income on the proper lines. For example, do not
+enter pension income on the wage line.
+Accounting Method. Use the same accounting method for
+New Jersey Income Tax that you used for federal income tax
+purposes. Income must be recognized and reported in the same
+period as it is recognized and reported for federal purposes.
+Reporting Losses. If you have a net loss in any category of
+income, remember the following:
+• You cannot report a loss on your NJ-1040 (e.g., in paren-
+theses or as a negative number);
+• You can net losses with gains in the same category of
+income. For example, you can subtract gambling losses
+from gambling winnings during the tax year;
+• You cannot apply a net loss in one category of income
+against income or gains in a different category on your
+NJ-1040. For example, you cannot subtract gambling
+losses from your wages;
+• If you have a net loss in any income category, make no
+entry on that line of your NJ-1040. Do not enter zero. Do
+not enter the amount of the loss in parentheses or as a
+negative number;
+• No carryback or carryover of losses is allowed when re-
+porting income on your NJ-1040.
+Income Taxed by Another Jurisdiction. If you have income
+that is taxed both by New Jersey and another jurisdiction out-
+side New Jersey, you may be eligible for a credit against your
+New Jersey tax. (See instructions for line 44.)
+Examples of Taxable Income
+New Jersey taxable income includes:
+• Wages and other compensation;
+• Interest and dividends (including interest paid on income
+tax refunds);
+• Earnings on nonqualified distributions from (1) quali-
+fied tuition program accounts or (2) qualified state 529A
+Achieving a Better Life Experience program (ABLE)
+accounts;
+
+--- PDF page 10 of 70 ---
+
+2026 Form NJ-10408
+• Earnings on nonqualified distributions from NJBEST
+accounts, and any portion of the distributions that are at-
+tributable to contributions previously deducted on a New
+Jersey Income Tax return;
+• Net profits from business, trade, or profession;
+• Net gains or income from sale or disposition of property;
+• Pensions, annuities, and IRA withdrawals;
+• Net distributive share of partnership income;
+• Net pro rata share of S corporation income;
+• Net rental, royalty, and copyright income;
+• Net gambling winnings, including New Jersey Lottery
+winnings from prize amounts over $10,000;
+• Alimony;
+• Estate and trust income;
+• Income in respect of a decedent;
+• Prizes and awards, including scholarships and fellow-
+ships (unless they satisfy the conditions on page 19);
+• Value of residence provided by employer;
+• Fees for services rendered, including jury duty.
+New Jersey taxable income also includes the following that are
+not subject to federal income tax:
+• Interest from obligations of states and their political
+subdivisions, other than New Jersey and its political
+subdivisions;
+• Income earned by a resident from foreign employment;
+• Certain contributions to pensions and tax-deferred
+annuities;
+• Employee contributions to federal Thrift Savings Funds,
+403(b), 457, SEP, or any other type of retirement plan
+other than 401(k) Plans.
+Examples of Exempt (Nontaxable) Income
+Do not include the following income when determining if you
+must file a return. These items should not appear anywhere on
+your form except for tax-exempt interest, which you report on
+line 16b.
+• Federal Social Security
+• Railroad Retirement (Tier 1 and Tier 2)
+• United States military pensions and survivor’s benefit
+payments
+• Life insurance proceeds received because of a person’s
+death
+• Employee’s death benefits
+• Permanent and total disability, including VA benefits
+• Temporary disability received from the State of New Jer-
+sey or as third-party sick pay
+• Workers’ Compensation
+• Election worker compensation
+• Gifts and inheritances
+• Qualifying scholarships or fellowship grants
+• New Jersey Lottery winnings from prizes in the amount
+of $10,000 or less
+• Unemployment Compensation received from the state
+(but not supplemental unemployment benefit payments)
+• Family Leave Insurance (FLI) benefits
+• Interest and capital gains from (1) obligations of the
+State of New Jersey or any of its political subdivisions;
+or (2) direct federal obligations exempt under law, such
+as U.S. Savings Bonds and Treasury Bills, Notes, and
+Bonds
+• Distributions paid by mutual funds to the extent the dis-
+tributions are attributable to interest earned on federal
+obligations
+• Certain distributions from New Jersey qualified invest-
+ment funds
+• Earnings on qualified distributions from (1) qualified
+tuition program accounts or (2) qualified state 529A
+Achieving a Better Life Experience program (ABLE)
+accounts
+• Qualified distributions from NJBEST accounts
+• Employer and employee contributions to 401(k) Plans up
+to the federal limit (but not federal Thrift Savings Funds)
+• Some benefits received from certain employer-provided
+cafeteria plans (but not salary reduction or premium con-
+version plans). See Technical Bulletin TB-39.
+• Benefits received from certain employer-provided com-
+muter transportation benefit plans (but not salary reduc-
+tion plans). See Technical Bulletin TB-24(R).
+• Contributions to and distributions from Archer MSAs if
+they are excluded for federal income tax purposes
+• Direct payments and benefits received under homeless
+persons assistance programs
+• New Jersey Property Tax Relief Benefits
+• Income Tax refunds (New Jersey, federal, and other ju-
+risdictions), but not interest paid on refunds
+• New Jersey Earned Income Tax Credit payments
+• Paycheck Protection Program (PPP) loan amounts for-
+given through the federal CARES Act or federal Pay-
+check Protection Program
+• Welfare
+• Child support
+• Amounts paid as reparations or restitution to Nazi Holo-
+caust victims
+• Assistance from a charitable organization, whether in the
+form of cash or property
+• Cancellation of debt
+• Amounts received as damages for wrongful
+imprisonment
+• Qualified disaster relief payments excluded under IRC
+§139
+• Payments from the September 11th Victim Compensa-
+tion Fund
+
+--- PDF page 11 of 70 ---
+
+2026 Form NJ-1040 9
+• Difficulty of Care payments that are excluded from fed-
+eral taxable income
+• Net gains or income from the sale, exchange, or other
+disposition of qualified small business stock to the extent
+the gains are excluded for federal income tax purposes
+Line 15 – Wages, Salaries, Tips, etc.
+Enter the total of State wages, salaries, tips, bonuses, commis-
+sions, etc., from all employment both inside and outside New
+Jersey. Take the amount from box 16 of your W-2 (see sample
+below). Include all payments whether in cash, benefits, digital
+assets, or property.
+If you were employed outside New Jersey, you may need to
+adjust your wages to reflect New Jersey tax law. For example,
+if you had a Section 125 cafeteria plan that is taxable for New
+Jersey purposes but is not included in box 16 of your W-2, you
+must add that amount back into your State wages.
+Retirement Plans. Under New Jersey law, contributions to
+retirement plans (other than 401(k) Plans) are included in State
+wages on the W-2 in the year the wages are earned. This may
+cause your State wages (box 16) to be higher than your federal
+wages (box 1).
+Meals and/or Lodging. You can exclude meals and/or lodging
+reported as wages on your W-2 if:
+1. The meals and/or lodging were provided on the business
+premises of your employer; and
+2. The meals and/or lodging were provided for the conve-
+nience of your employer; and
+For lodging only:
+3. You were required to accept the lodging as a condition of
+your employment.
+If you exclude the value of meals and/or lodging from your
+wages, you must enclose a signed statement explaining how
+you met these conditions. If you do not enclose the statement,
+your wages will be changed back to the full amount shown on
+your W-2.
+New Jersey State Police officers cannot ex clude food and
+maintenance payments received as part of their union contract.
+These pay ments do not meet the criteria detailed above.
+Employee Business Expenses. Employee business expenses
+are not deductible for New Jersey tax purposes. However, you
+can exclude reimbursements for employee business expenses
+reported as wages on your W-2 if:
+1. The reimbursements are for job-related expenses;
+2. You are required to and do account for these expenses to
+your employer; and
+3. You are reimbursed by your employer in the exact
+amount of the allowable expenses.
+If you received excludable reimbursements for employee busi-
+ness expenses that were included in wages on your W-2, en-
+close a statement explaining the amount you are excluding and
+your reasons. Also, enclose a copy of your federal Form 2106.
+Federal Statutory Employees. If you are considered a “statu-
+tory employee” for federal tax purposes, you cannot deduct
+your business expenses unless you are self-employed or an
+9
+Sample W-2 (This form is for illustration only and is not reproducible.)
+2 2 2 2 2 Void a Employee’s social security number For Official Use Only 
+OMB No. 1545-0029
+b Employer identification number (EIN) 1 Wages, tips, other compensation 2 Federal income tax withheld
+c Employer’s name, address, and ZIP code 3 Social security wages 4 Social security tax withheld
+5 Medicare wages and tips 6 Medicare tax withheld
+7 Social security tips 8 Allocated tips
+d Control Number
+10 Dependent care benefits
+e Employee’s first name and initial Last name 11 Nonqualified plans 12a See instructions for box 12
+13 Statutory Retirement Third-party 12b
+employee plan sick pay
+14a Other 12c
+UI/WF/SWF - $190.40
+DI - $325.09
+DI P.P. #(Private Plan No.) 12d
+14b Treasury Tipped Occupation Code(s)
+f Employee’s address and ZIP code
+15 State Employer’s state ID number 16 State wages, tips, etc. 17 State income tax 18 Local wages, tips, etc. 19 Local income tax 20 Locality name
+NJ 234-567-890/000 142,900.00 6,977.00
+FLI P.P. # (Private Plan No.)FLI P.P. # (Private Plan No.) 393.53 - FLI- FLI
+Department of the Treasury—Internal Revenue Service
+Form W-2 Wage and Tax Statement 2026 For Privacy Act and Paperwork Reduction
+Act Notice, see the separate instructions.
+
+--- PDF page 12 of 70 ---
+
+2026 Form NJ-104010
+independent contractor under New Jersey law. The federal
+label of “statutory employee” has no meaning for New Jersey
+tax purposes. Business expenses can only be deducted from
+the business in come of a self-employed individual. See the
+instructions for Schedule NJ-BUS-1, Part I (Net Profits From
+Business) on page 16.
+Moving Expenses. Moving expenses are not deductible for
+New Jersey Income Tax purposes.
+You can, however, exclude reimbursements for the following
+moving expenses if you met the federal requirements to claim
+moving expenses that were in effect on December 31, 2017,
+and the expenses were included in wages on your W-2:
+1. The cost of moving your household goods and personal
+effects from the old home to the new home.
+2. The actual expenses you incurred for traveling, meals,
+and lodging when moving yourself and your family from
+your old home to your new home.
+Reimbursements for any other moving expense cannot be ex-
+cluded from income.
+If you received excludable reimbursements for moving ex-
+penses that were included in wages on your W-2, enclose a
+statement explaining the amount you are excluding and your
+reasons.
+Compensation for Injuries or Sickness. Certain amounts
+received for personal injuries or sickness are not subject to tax.
+You can exclude such amounts included as wages on your W-2
+if:
+1. The payments were compensation for wage loss that re-
+sulted from absence due to your injury or sickness; and
+2. The payments were due and payable under an enforce-
+able contractual obligation under the plan; and
+3. The payments were not related to sick leave wage con-
+tinuation, which is largely discretionary and payments
+are made regardless of the reason for absence from work.
+If such payments are included in wages on your W-2, enclose
+Form NJ-2440.
+You must enclose all W-2s with your tax re-
+turn. Do not attach them to your return.
+If you paid taxes to another jurisdiction on wages entered on
+this line, see the instructions for line 44.
+Part-Year Residents. Include from each W-2 only the
+“State wages, tips, etc.” (box 16) that you earned while you
+were a New Jersey resident. If your W-2 includes only wages
+you earned while you were a resident, use the amount from
+box 16. If your employer did not separate your resident and
+nonresident wages on the W-2, you must apportion the amount
+in box 16 according to the time you lived in New Jersey. In-
+clude only the actual amount you earned while you were a
+resident. You may be asked to provide a copy of the tax return
+filed with the other jurisdiction(s) for the period you were a
+nonresident of New Jersey.
+Line 16a – Taxable Interest Income
+Enter all of your taxable interest from sources both inside and
+outside New Jersey.
+Common sources of taxable interest:
+• Banks;
+• Savings and loan associations;
+• Credit unions;
+• Savings accounts;
+• Checking accounts;
+• Bonds and notes;
+• Certificate of deposit;
+• Life insurance dividends;
+• Earnings on nonqualified distributions from qualified tu-
+ition program accounts including NJBEST (New Jersey
+Better Educational Savings Trust program) accounts;
+• Earnings on nonqualified distributions from qualified
+state 529A ABLE (Achieving a Better Life Experience)
+accounts;
+• Distributions from Coverdell education savings accounts
+(ESAs), but only the earnings portion;
+• Ginnie Maes, Fannie Maes, Freddie Macs;
+• Repurchase agreements;
+• Obligations of states and their political subdivisions,
+other than New Jersey;
+• Grantor trusts;
+• Any other interest not specifically exempt.
+Do not include on this line:
+• Interest that was earned and paid to a sole proprietorship,
+a partnership, or an S corporation. Report on Schedule
+NJ-BUS-1. Note: If you received a Form 1099 from
+a partnership or an S corporation for interest paid or
+deemed to have been paid to you, you must include that
+interest on line 16a;
+• Interest that was earned and paid to an estate or trust
+(other than a grantor trust). Report on line 26.
+Forfeiture Penalty for Early Withdrawal. If you incur a pen-
+alty by withdrawing a time deposit early, you can subtract the
+amount of the penalty from your interest income.
+
+--- PDF page 20 of 70 ---
+
+2026 Form NJ-104018
+• Your pro rata share of S corporation income or (usable loss) as reported on the Schedule NJ-K-1. If you did not receive an
+NJ-K-1, you must enclose a copy of the federal Schedule K-1 and complete Reconciliation Worksheet B in GIT-9S, Income From
+S Corporations
+• Your share of Pass-Through Business Alternative Income Tax as reported on Schedule PTE-K-1 or Schedule NJ-K-1 received
+from the S corporation
+Line 4
+Add the amounts in the Pro Rata Share of S Corporation Income or (Usable Loss) column and enter the total on line 4, netting income
+with losses. Enter this amount on line 22, Form NJ-1040. If the netted amount is a loss, make no entry on line 22.
+Line 5
+Add the amounts in the Share of Pass-Through Business Alternative Income Tax column and enter the total. Include this amount on
+line 63, Form NJ-1040.
+For more information, see GIT-9S, Income From S Corporations.
+Part-Year Residents. Prorate the pro rata share of S corporation income based on the number of days in the entity’s fiscal year
+that you were a resident.
+Part IV – Net Gains or Income From Rents, Royalties, Patents, and Copyrights
+Report your net gains or income less net losses from rents, royalties, patents, and copyrights.
+Depreciation and Expense Deduction. New Jersey and federal depreciation and expense deduction limits are different. You may need
+to make adjustments to your federal basis for assets placed in service on or after January 1, 2004. Complete the Gross Income Tax De-
+preciation Adjustment Worksheet GIT-DEP to calculate the adjustment.
+Passive Losses. There is no distinction between active and passive losses for New Jersey purposes. You cannot carry back or carry
+forward such losses when reporting income on Form NJ-1040. You can deduct federal passive losses in full in the year incurred against
+any gain within the same category of income.
+Do not include in Part IV:
+• Gains/losses from rents, royalties, patents, and copyrights from property owned by a sole proprietorship, a partnership, or an S
+corporation. Report in Parts I, II, and/or III of Schedule NJ-BUS-1;
+• Gains/losses from rents, royalties, patents, and copyrights from property owned by an estate or trust (other than a grantor trust).
+Report on line 26.
+Lines 1–3
+For each source of income or loss, enter the following information. If you need more space, enclose a statement with the return listing
+any additional property and income or loss.
+• Property name or description. For rental real estate, enter the physical address of the property
+• Social Security number or federal employer identification number (EIN)
+• Type of property. Enter the following number that corresponds with the type of property:
+1. Rental real estate
+2. Royalties
+3. Patents
+4. Copyrights
+• Gain or (loss) from each type of property
+Line 4
+Add the amounts in the Income or (Loss) column and enter the total on line 4, netting gains with losses. Enter this amount on line 23,
+Form NJ-1040. If the netted amount is a loss, make no entry on line 23.
+Part-Year Residents. Include only the amounts you received while you were a resident of New Jersey.
+
+--- PDF page 21 of 70 ---
+
+2026 Form NJ-1040 19
+Line 24 – Net Gambling Winnings
+Enter your net gambling winnings. You can subtract gambling
+or lottery losses from your winnings that occur in the same
+year. If the net amount is zero or less, make no entry. If you net
+gambling winnings with gambling losses, include a statement
+to that effect.
+Common types of gambling winnings include:
+• All casino and track betting;
+• New Jersey Lottery winnings (only individual prizes ex-
+ceeding $10,000);
+• Any multistate lottery in which New Jersey participates
+(Mega Millions, Powerball), but only individual prizes
+exceeding $10,000;
+• All out-of-State lottery winnings regardless of amount;
+• Bingo winnings.
+If you net gambling winnings with gambling losses, you may
+be required to substantiate the losses used to offset your win-
+nings. Acceptable proof of losses includes:
+• Casino win/loss statements;
+• Daily log or journal of wins and losses;
+• Canceled checks;
+• Losing racetrack pari-mutuel tickets;
+• Losing lottery tickets.
+For more information, see Technical Bulletin TB-20(R).
+Part-Year Residents. Include only amounts you received
+while you were a resident of New Jersey.
+Line 25 – Alimony and Separate
+Maintenance Payments Received
+Enter any court-ordered alimony or separate maintenance pay-
+ments you received. Do not include payments received for
+child support.
+Part-Year Residents. Include only those payments you
+received while you were a resident of New Jersey.
+Line 26 – Other Income
+Include the following income on this line.
+See each type of income for required
+enclosures.
+Amounts Received as Prizes and Awards. Any prize won in
+a raffle, drawing, TV show, radio show, contest, or any other
+event is taxable and must be reported on this line. Include any
+goods or services as income at fair market value.
+Income in Respect of a Decedent. If you had the right to
+receive income that the deceased person would have received
+had they lived and it was not included on the decedent’s final
+return, you must report it on your own return when you receive
+it. Enclose a listing of the income.
+Income From Estates and Trusts. If you are a beneficiary
+who received income from an estate or trust, include the Total
+Distribution from Schedule NJK-1, Form NJ-1041 on this
+line. If you did not receive an NJK-1, adjust the income listed
+on the federal K-1 to reflect New Jersey tax law, then net the
+adjusted amounts and include the total on line 26. Enclose
+Schedule NJK-1 (or federal Schedule K-1) with your return.
+If you have income from a grantor trust that is taxable for
+New Jersey purposes, do not include it on this line. Report the
+income in the proper category (e.g., report taxable interest on
+line 16a). Enclose a copy of the New Jersey or federal Grantor
+Trust Attachment.
+For more information on estates and trusts, including grantor
+trusts, see GIT-12, Estates and Trusts.
+Scholarships and Fellowship Grants. This type of income is
+taxable unless the scholarship or grant meets all of the follow-
+ing conditions:
+1. The primary purpose of the grant is to further the recipi-
+ent’s education or training; and
+2. The grant does not represent payments for past, pres-
+ent, or future services that are subject to the direction
+or supervision of the grantor (e.g., a fellowship given in
+exchange for teaching); and
+3. The grant is not for the benefit of the grantor.
+Residential Rental Value or Allowance Paid by Employer.
+If an employer provides you with a residence, enter either the
+rental value or the rental allowance paid by the employer.
+The rental value or allowance is excludable and should not be
+reported if it meets all of the following conditions:
+1. The lodging is provided on the business premises of your
+employer; and
+2. The lodging is provided for the convenience of your em-
+ployer; and
+3. You are required to accept the lodging as a condition of
+employment.
+Other. Use this line for any other taxable income for which a
+place has not been provided somewhere else on the return. In-
+come from both legal and illegal sources is subject to tax.
+Line 27 – Total Income
+Add lines 15 through 26 (do not include lines 16b and 20b)
+and enter the total.
+
+--- PDF page 22 of 70 ---
+
+2026 Form NJ-104020
+Line 28a – Pension/Retirement Exclusion
+You can exclude all or part of the income reported on line 20a
+if you meet the following qualifications:
+• You (and/or your spouse if filing jointly) were age 62
+or older or blind/disabled as defined by Social Security
+guidelines on the last day of the tax year; and
+• Your income on line 27 is $150,000 or less (part-year
+residents see below).
+Determining Your Exclusion Amount
+Line A. Amount from line 20a .................
+Joint Filers: If only one spouse
+is 62 or older or disabled, enter
+only the pension income of that
+spouse. You cannot exclude the
+pension income of the spouse
+who is younger than 62 and not
+disabled.
+Line B. Amount for your filing status and
+income using the chart below ......
+Part-year residents see below.
+Enter on line 28a the lesser of line A or line B.
+Filing Status:
+Income on line 27:
+$0–
+$100,000
+$100,001–
+$125,000
+$125,001–
+$150,000
+Married/CU couple,
+filing joint return $100,000 50% of
+line 20a
+25% of
+line 20a
+Single
+Head of household
+Qualifying widow(er)/
+surviving CU partner
+$75,000 37.5% of
+line 20a
+18.75% of
+line 20a
+Married/CU partner,
+filing separate return $50,000 25% of
+line 20a
+12.5% of
+line 20a
+For more information, see GIT-1 & 2, Retirement Income.
+Part-Year Residents. Your income for the entire year
+must have been $150,000 or less to qualify for the exclusion.
+If your income for the entire year is $0–$100,000, prorate the
+maximum exclusion amount from the chart above based on
+the number of months you were a New Jersey resident and
+enter on line B above when calculating your exclusion. If your
+income for the entire year is over $100,000, do not prorate the
+exclusion amount.
+Line 28b – Other Retirement Income
+Exclusion
+If you were 62 or older on the last day of the tax year, you may
+be able to use the other retirement income exclusion. If you
+are filing jointly and only one spouse is 62 or older, only the
+income of that spouse can be excluded. You cannot exclude the
+income of the spouse who is younger than 62.
+Unclaimed Exclusion. If you did not use your entire maxi-
+mum exclusion on line 28a, you may be able to use the un-
+claimed portion. Complete Worksheet D to determine whether
+you have any exclusion remaining and meet the eligibility
+requirements and, if so, to calculate the amount to include on
+line 28b. Part-year residents do not complete Worksheet D.
+Instead, use Worksheet E.
+Special Exclusion. If you (and your spouse if filing jointly)
+will never be able to receive Social Security or Railroad Re-
+tirement benefits because your employer did not participate in
+either program, you may qualify for the Special Exclusion. If
+you qualify, you can claim $6,000 (married, filing joint; head
+of household; qualifying widow(er)) or $3,000 (single; mar-
+ried, filing separate).
+Note: Do not claim the Special Exclusion if you (or your spouse
+if filing jointly) will ever be eligible for Social Security or Rail-
+road Retirement benefits.
+For more information, see GIT-1 & 2, Retirement Income.
+Part-Year Residents. If you did not use your entire pro-
+rated maximum exclusion on line 28a, you may be able to use
+the unclaimed portion. Complete Worksheet E to determine
+whether you have any exclusion remaining and meet the eli-
+gibility requirements and, if so, to calculate the amount to
+include on line 28b.
+Line 28c – Total Exclusion Amount
+Add lines 28a and 28b and enter the total.
+Line 29 – New Jersey Gross Income
+Subtract line 28c from line 27 and enter the result. If zero or
+less, make no entry.
+Required to file a return
+You are required to file a return if your income on line 29 is
+more than the filing threshold:
+• $20,000 Married filing jointly, Head of Household, or
+Qualified Widow(er);
+• $10,000 Single or married/CU partner filing separate
+return.
+Not required to file a return
+You are not required to file a return if your income is at or be-
+low the filing threshold. However, you still need to file if you:
+• Had New Jersey Income Tax withheld;
+• Paid estimated taxes or had a credit from the prior year; or
+• Are eligible for a New Jersey Earned Income Tax Credit
+or other credit and are due a refund.
+
+--- PDF page 23 of 70 ---
+
+2026 Form NJ-1040 21
+Worksheet D
+Other Retirement Income Exclusion
+Age Requirement: 62 or older
+Part-year residents do not complete this worksheet. (See instructions on page 20.)
+Is income on line 27, NJ-1040 MORE than $150,000?
+Yes. You are not eligible to use any unclaimed portion of your maximum exclusion.
+Make no entry on line 28b unless you are eligible for the Special Exclusion (see below).
+No. Continue with line 1.
+1. Enter the amount of your maximum exclusion using the chart below .............................................. 1.
+2. Enter the amount from line 28a, NJ-1040 .......................................................................................... 2.
+3. Subtract line 2 from line 1 ................................................................................................................. 3.
+Is the amount on line 3 MORE than $0?
+Yes. Continue with line 4.
+No. You do not have any unused exclusion amount. Make no entry on line 28b unless you
+are eligible for the Special Exclusion (see below).
+4. Enter the amount from line 15, NJ-1040 ........................................................................................... 4.
+5. Enter the amount from line 18, NJ-1040 ........................................................................................... 5.
+6. Enter the amount from line 21, NJ-1040 .......................................................................................... 6.
+7. Enter the amount from line 22, NJ-1040 .......................................................................................... 7.
+8. Add lines 4, 5, 6, and 7 ...................................................................................................................... 8.
+Is the amount on line 8 MORE than $3,000?
+Yes. You are not eligible to use the unclaimed portion of your maximum exclusion.
+Make no entry on line 28b unless you are eligible for the Special Exclusion (see below).
+No. Continue with line 9.
+9. Unclaimed Exclusion. Enter the amount from line 3. Also include this amount on line 28b, NJ-1040
+Joint filers: If only one spouse is 62 or older, only the income of that spouse can be excluded. ..... 9.
+Special Exclusion. If you (and your spouse if filing jointly) will never be able to receive Social Security or Railroad Retirement
+benefits because your employer did not participate in either program, you may qualify for this exclusion. See GIT-1 & 2, Retire-
+ment Income, before entering an amount on line 28b.
+Maximum Exclusion
+Filing Status:
+Income on line 27:
+$0 – $100,000 $100,001 – $125,000 $125,001 – $150,000
+Married/CU couple, filing joint return $100,000 50% of line 27 25% of line 27
+Single
+Head of household
+Qualifying widow(er)/surviving CU partner
+$75,000 37.5% of line 27 18.75% of line 27
+Married/CU partner, filing separate return $50,000 25% of line 27 12.5% of line 27
+(Keep for your records)
+
+--- PDF page 24 of 70 ---
+
+2026 Form NJ-104022
+Worksheet E
+Other Retirement Income Exclusion – Part-Year Residents
+Age Requirement: 62 or older
+Was your income for the entire year MORE than $150,000?
+Yes. You are not eligible to use any unclaimed portion of your maximum exclusion.
+Make no entry on line 28b unless you are eligible for the Special Exclusion (see below).
+No. Continue with line 1.
+1. Enter the amount of your maximum exclusion calculated using the chart below.
+If your income was $100,000 or less, you must prorate the maximum amount based on the number
+of months you were a New Jersey resident (do not prorate if your income was over $100,000) ...... 1.
+2. Enter the amount from line 28a, NJ-1040 .......................................................................................... 2.
+3. Subtract line 2 from line 1 ................................................................................................................. 3.
+Is the amount on line 3 MORE than $0?
+Yes. Continue with line 4.
+No. You do not have any unused exclusion amount. Make no entry on line 28b unless you
+are eligible for the Special Exclusion (see below).
+Enter the following income for the entire year:
+4. Wages, salaries, tips, and other employee compensation ................................................................. 4.
+5. Net profits from business .................................................................................................................. 5.
+6. Distributive share of partnership income .......................................................................................... 6.
+7. Net pro rata share of S corporation income ...................................................................................... 7.
+8. Add lines 4, 5, 6, and 7 ...................................................................................................................... 8.
+Is the amount on line 8 MORE than $3,000?
+Yes. You are not eligible to use the unclaimed portion of your maximum exclusion.
+Make no entry on line 28b unless you are eligible for the Special Exclusion (see below).
+No. Continue with line 9.
+9. Unclaimed Exclusion. Enter the amount from line 3. Also include this amount on line 28b, NJ-1040
+Joint filers: If only one spouse is 62 or older, only the income of that spouse can be excluded ...... 9.
+Special Exclusion. If you (and your spouse if filing jointly) will never be able to receive Social Security or Railroad Retirement
+benefits because your employer did not participate in either program, you may qualify for this exclusion. See GIT-1 & 2, Retire-
+ment Income, before entering an amount on line 28b.
+Maximum Exclusion
+Filing Status:
+Income for the Entire Year
+$0 – $100,000 $100,001 – $125,000 $125,001 – $150,000
+Married/CU couple, filing joint return Months NJ resident*
+12 x $100,000 50% of line 27 25% of line 27
+Single
+Head of household
+Qualifying widow(er)/surviving CU partner
+Months NJ resident*
+12 x $75,000 37.5% of line 27 18.75% of line 27
+Married/CU partner, filing separate return Months NJ resident*
+12 x $50,000 25% of line 27 12.5% of line 27
+*For this calculation, 15 days or more is considered a month.
+(Keep for your records)
+
+--- PDF page 25 of 70 ---
+
+2026 Form NJ-1040 23
+Do not complete lines 30 through 50. Continue completing the
+return with line 51.
+Withholding Exemption. If you do not expect to have a New
+Jersey Income Tax liability for 2027, complete Form NJ-W4
+and give it to your employer to claim an exemption from with-
+holding, or complete Form NJ-W-4P and give it to the payer of
+your pension or annuity to stop withholding.
+Homeowners and Tenants Age 65 or Older or Disabled.
+If you are not required to file a New Jersey return, but you
+met the eligibility requirements for a Property Tax Credit on
+page 25, you may be able to file Form NJ-1040-HW instead of
+Form NJ-1040 to claim the credit. See instructions on page 50.
+Caregivers of Disabled Veterans. If you are not required to
+file a New Jersey return, but you met the eligibility require-
+ments for the Wounded Warrior Caregivers Credit on page 43,
+you may be able to file Form NJ-1040-HW instead of Form
+NJ-1040 to claim the credit. See instructions on page 50.
+Part-Year Residents. If your income for the entire year
+was equal to or less than the filing threshold amount and you
+are filing to get a refund, you must enclose a copy of your fed-
+eral return. If you did not file a federal return, include a state-
+ment to that effect.
+Line 30 – Exemption Amount
+Enter the total exemption amount from line 13.
+Part-Year Residents. Prorate the total on line 13 for the
+time you were a New Jersey resident and enter the amount on
+line 30. For this calculation, 15 days or more is considered a
+month.
+Line 31 – Medical Expenses
+You can deduct certain unreimbursed medical expenses you
+paid during the year for yourself, your spouse or domestic
+partner, and any dependents you claim. You can only deduct
+expenses that are more than 2% of your gross income. In gen-
+eral, medical expenses allowed for federal tax purposes are al-
+lowed for New Jersey tax purposes. These can include:
+• Physicians, dental, and other medical fees;
+• Prescription eyeglasses and contact lenses;
+• Hospital care;
+• Nursing care;
+• Medicines and drugs;
+• Prosthetic devices;
+• X-rays and other diagnostic services conducted by or di-
+rected by a physician or dentist;
+• Amounts paid for transportation primarily for and essen-
+tial to medical care;
+• Insurance (including amounts paid as premiums under
+Part B of Title XVIII of the Social Security Act, relating
+to supplementary medical insurance for the aged) cover-
+ing medical care.
+You can also deduct qualified Archer MSA contributions and
+self-employed health insurance costs. Information is available
+on our website at nj.gov/treasury/taxation/njit13.shtml
+Use Worksheet F below to calculate your medical expenses
+deduction.
+Note: For federal purposes you may be able to deduct amounts
+paid for health insurance for any child of yours who was under
+age 27 at the end of 2026. However, for New Jersey purposes
+you can deduct these amounts only if the child was your de-
+pendent. For more information, see Technical Advisory Memo-
+randum TAM 2011-14.
+Part-Year Residents. Include only those expenses you in-
+curred and paid while you were a resident of New Jersey.
+Worksheet F
+Deduction for Medical Expenses
+1. Total unreimbursed medical expenses ................................................................................................. 1.
+2. Enter line 29, Form NJ-1040 x .02 = .............................................................. 2.
+3. Medical Expenses Deduction. Subtract line 2 from line 1 and enter result here.
+If zero or less, enter zero ...................................................................................................................... 3.
+4. Enter the amount of your qualified Archer MSA contributions from federal Form 8853 ................... 4.
+5. Enter the amount of your self-employed health insurance deduction.................................................. 5.
+6. Total Deduction for Medical Expenses. Add lines 3,
+4, and 5. Enter the result here and on line 31, Form NJ-1040.
+If zero, enter zero here and make no entry on line 31, Form NJ-1040 ................................................ 6.
+(Keep for your records)
+
+--- PDF page 27 of 70 ---
+
+2026 Form NJ-1040 25
+Married, Filing Separately. If you and your spouse file sepa-
+rate returns, the combined deduction amounts cannot exceed
+the amounts shown on page 24.
+Part-Year Residents. You must use your income for the
+entire year when determining your eligibility. Prorate your
+deduction based on the number of months you were a New
+Jersey resident.
+Line 38 – Total Exemptions and
+Deductions
+Add lines 30 through 37c and enter the total.
+Line 39 – Taxable Income
+Subtract line 38 from line 29 and enter the result.
+Property Tax Deduction/Credit for
+Homeowners and Tenants
+If property taxes were paid (directly or through rent) on your
+principal residence (main home) (see “Terms to Know” on
+page 4) in New Jersey, you may qualify for either a Property
+Tax Deduction that reduces your taxable income, or a refund-
+able Property Tax Credit. If you meet the eligibility require-
+ments, complete line 40a, and either line 41 or 56.
+Note: Contact your building manager or the municipal tax col-
+lector if you are not sure whether the place you live is subject
+to property taxes.
+Eligibility Requirements:
+• You were domiciled and maintained a main home as a
+homeowner or tenant in New Jersey during 2026;
+• Your main home, whether owned or rented, was subject
+to property taxes that were paid either as actual property
+taxes or through rent;
+• If you rented your main home in a building that had
+more than one dwelling unit, you had access to kitchen
+and bath facilities;
+• If your main home was a unit in a multi-unit property
+you owned, the property had no more than four units,
+and no more than one of those was a commercial unit;
+• Your income on line 29 is more than the filing threshold
+amount for your filing status (see page 3). If you (and/or
+your spouse if filing jointly) were 65 or older or blind or
+disabled on the last day of the tax year and you were not
+required to file a return, see “Seniors or Blind/Disabled
+Persons Not Required to File Form NJ-1040” below.
+You are not eligible for a deduction or credit:
+• For a vacation home, second home, or any other property
+you do not reside in permanently;
+• If you are a disabled veteran with a 100% exemption
+from property taxes on your main home (However, if
+part of the property was rented to a tenant, the tenant
+may be eligible.);
+• If you were a homeowner who made P.I.L.O.T. (Pay-
+ments-In-Lieu-of-Tax) payments;
+• If you were a tenant in a tax-exempt property (e.g.,
+subsidized and campus housing, property owned by non-
+profit organizations, residence on which P.I.L.O.T. pay-
+ments were made).
+Seniors or Blind/Disabled Persons Not Required to File
+Form NJ-1040
+If you (or your spouse if filing jointly) were 65 or older or blind
+or disabled on the last day of the tax year, and your income on
+line 29 is $20,000 or less ($10,000 if filing status is single or
+married/CU partner, filing separate return), and you met the eli-
+gibility requirements, you qualify for a Property Tax Credit.
+If you are eligible for a Property Tax Credit, you can
+claim your credit on Form NJ-1040 or you can file Form
+NJ-1040-HW only (see page 50). Do not file both Form
+NJ-1040 and Form NJ-1040-HW.
+Line 40a – Total Property Taxes (18% of
+Rent) Paid
+If you met the eligibility requirements above, read the follow-
+ing to determine the correct amount to enter on line 40a.
+ANCHOR and Stay NJ Recipients. Do not subtract the
+amount of ANCHOR and Stay NJ benefits received from the
+amount of property taxes (18% of rent) you enter on line 40a.
+Multi-Owner Properties. If you owned your main home
+with someone who was not your spouse, you can use only the
+amount of property taxes paid that reflects your percentage of
+ownership in the property, even if you were the only one who
+occupied the property and you paid all the taxes.
+Multi-Unit Properties. If your main home was a unit in a
+multi-unit property that you owned, you can use only the prop-
+erty taxes paid for the percentage of the property you occupied.
+• The unit must be a single, separate dwelling unit with
+complete independent living facilities. There must be
+permanent provisions for living, sleeping, eating, cook-
+ing, and sanitation, with access to a separate kitchen and
+bathroom.
+• The property must contain four units or less, and no
+more than one of those units can be a commercial unit.
+Condominiums and Co-ops. Condominiums and co-ops are
+considered single-family homes. For tax purposes, they are not
+multi-unit properties.
+
+--- PDF page 28 of 70 ---
+
+2026 Form NJ-104026
+Continuing Care Communities. If you pay the proportionate
+share of property taxes attributable to your unit, you are con-
+sidered a homeowner.
+Life Tenancy. If you have life tenancy rights or hold a lease
+for 99 years or more, you are considered a homeowner.
+Mobile Home Owners. You are considered a tenant if you
+owned a mobile home that was located in a mobile home park.
+Property taxes paid means 18% of the site fees paid for 2026.
+Answer the following questions before completing line 40a:
+Did you have more than one main home in
+New Jersey during the year? ............................
+Yes No
+Did you share ownership of your main home
+with someone who is not your spouse?............
+Yes No
+Was your main home a unit in a multi-unit
+property that you owned?.................................
+Yes No
+Did you occupy and share rent for your main
+home (apartment/rental unit) with someone
+who was not your spouse during the year? ......
+Yes No
+Were you both a homeowner and a tenant in
+New Jersey during the year? ............................
+Yes No
+If you answered “Yes” to any question above, complete Work-
+sheet G on page 27 to determine the amount to report.
+If you answered “No” to all the questions above, report the
+property taxes due and paid as follows:
+Tenants
+Enter 18% of the rent paid for 2026. This is the amount that is
+considered property taxes. If you were a mobile home owner,
+enter 18% of the site fees paid for 2026.
+Homeowners
+Enter the amount of property taxes due and paid to the munici-
+pality on your main home for 2026.
+Married, Filing Separately. If you and your spouse file
+separate returns but maintained the same main home, enter on
+line 40a only one-half of the property taxes (one-half of 18%
+of rent) due and paid.
+Part-Year Residents. Only include amounts due and paid
+while you were a resident of New Jersey.
+Worksheet G
+Part I – Homeowners
+Main Homes Owned in New Jersey (Lines 1–3)
+List the address of each qualified New Jersey residence you owned and occupied as your main home during 2026. Complete columns
+a through e for each address. If you lived for part of the year in a residence that was not a qualified residence, do not include any infor-
+mation for that residence. For example, you owned a five-unit property and used one of the units as your main home.
+If you were both an owner and a tenant at the same address, enter the required information in both Part I and Part II.
+Column a
+Enter the number of days you owned and occupied this home as your main home in 2026. If this was your residence all year, enter 365.
+The total number of days in Part I and Part II cannot be more than 365.
+Column b
+Enter the share (percentage) of this property you (and your spouse) owned. Enter the figure as a decimal. If you (and your spouse) were
+the sole owner(s), enter 1.00 for 100%. If you owned 50% of the property with someone who was not your spouse, you would enter
+0.50. You must enter your percentage of ownership even if there are multiple owners and you were the only one who occupied the
+property and you paid all the taxes.
+Example: You and your wife owned a single-family home with your sister. You lived in the home with your wife. Your sister did not
+live with you, and you and your wife paid all the property taxes. You must enter 0.50 because you and your wife owned only one-half
+(50%) of the property.
+
+--- PDF page 32 of 70 ---
+
+2026 Form NJ-104030
+Worksheet H
+Line 1: Property Tax/Rent
+Enter the amount from line 40a, Form NJ-1040.
+Senior Freeze (Property Tax Reimbursement) Applicants. Use the chart below to determine the amount to report on line 1.
+If you: Enter on line 1:
+Met all 2026 Senior Freeze eligibility requirements, including the in-
+come limits
+Enter the amount reported on your 2026 PAS-1, which
+is either your 2025 property taxes (18% of site fees) OR
+your base year property taxes (18% of site fees)
+If you: And you: Enter on line 1:
+Met all 2025 Senior Freeze eligi-
+bility requirements, including the
+income limits
+Met all 2026 Senior Freeze eli-
+gibility requirements, except the
+2026 income limit
+Amount from line 40a, NJ-1040
+Met all 2025 Senior Freeze eligibil-
+ity requirements, except the 2025
+income limit
+Met all 2026 Senior Freeze eligi-
+bility requirements, including the
+2026 income limit
+Previous recipients enter your base year property taxes
+(18% of site fees) from your 2026 PAS-1. All others enter
+the amount from line 40a, NJ-1040
+Note: If you owned your home with someone who is not your spouse or if the property consists of more than one unit, the amount of
+property taxes you report must reflect your percentage of ownership or the proportionate share of property taxes for the unit you occu-
+pied as your main home.
+Line 2: Property Tax Deduction
+Enter the amount from line 1 or $15,000, whichever is less. Also enter this amount on line 4, column A.
+Note: If you and your spouse file separate returns but maintained the same main home, enter the amount from line 1 or $7,500, which-
+ever is less.
+Line 3: Taxable Income
+For each column, enter the amount from line 39, Form NJ-1040.
+Note: If you are claiming a credit for taxes paid to other jurisdictions, do not complete lines 3 through 8. Complete Schedule NJ-COJ
+and Worksheet I.
+Line 4: Property Tax Deduction
+Enter in column A the amount from line 2, Worksheet H.
+Line 5: New Jersey Taxable Income
+For each column, subtract line 4 from line 3 and enter the result.
+Line 6: Tax on Line 5
+For each column, enter the amount of tax on the income shown on line 5. Use the Tax Table on page 54 or the Tax Rate Schedules on
+page 63 to calculate the amount.
+Lines 7 and 8: Deduction/Credit Determination
+To determine whether a deduction or a credit is better for you, subtract line 6, column A from line 6, column B and enter the result on
+line 7. If the amount on line 7 is $50 or more ($25 if you and your spouse file separate returns but maintained the same main home),
+you will receive a greater benefit by taking the Property Tax Deduction.
+If the amount on line 7 is less than $50 ($25 if you and your spouse file separate returns but maintained the same main home), you will
+receive a greater benefit by taking the Property Tax Credit. Follow the instructions on Worksheet H for completing lines 41, 42, 43, and
+56, Form NJ-1040.
+Part-Year Residents. You can claim a deduction or credit for property taxes or 18% of rent due and paid during the time you were
+a resident. When completing line 8, prorate the $50 ($25 if you and your spouse file separate returns but maintained the same main
+home) based on the number of months you occupied your New Jersey residence. Compare the prorated amount to line 7, and if the
+credit is more beneficial, enter the prorated amount on line 56.
+
+--- PDF page 33 of 70 ---
+
+2026 Form NJ-1040 31
+Schedule NJ-COJ
+Credit for Income or Wage Taxes Paid to Other Jurisdictions
+Complete this schedule only if you had income from outside New Jersey that was taxed by another jurisdiction and subject to New
+Jersey Income Tax in the same tax year. The credit reduces your New Jersey tax based on the percentage of income that was taxed by
+other jurisdictions. It is not necessarily a dollar-for-dollar credit. You cannot take a credit for taxes paid to the U.S. Government, Puerto
+Rico, or any other country or territory.
+Compensation From Pennsylvania. There is a Reciprocal Personal Income Tax Agreement between New Jersey and Pennsylvania.
+Compensation (salaries, wages, tips, fees, commissions, bonuses, and other payment for services rendered as an employee) paid to New
+Jersey residents employed in Pennsylvania is not subject to Pennsylvania income tax. Therefore, you cannot claim a credit for taxes
+paid to Pennsylvania on that type of income. However, other types of income (e.g., self-employment, gain from sale of property) are
+not covered by the agreement and may be eligible for the credit. The Reciprocal Agreement does not apply to the wage or income tax
+of Philadelphia or any other municipality in Pennsylvania.
+Different Jurisdictions Tax the Same Income. You may need to complete more than one Schedule NJ-COJ. See “Same Income Taxed
+by More Than One Jurisdiction” on page 32.
+Different Jurisdictions Tax Different Income. You must complete a separate Schedule NJ-COJ for each jurisdiction. For more infor-
+mation, see GIT-3W, Credit for Income Taxes Paid to Other Jurisdictions (Wage Income), or GIT-3B, Credit for Income Taxes Paid to
+Other Jurisdictions (Business/Nonwage Income).
+Jurisdiction Imposes More Than One Type of Tax. You may need to complete a separate Schedule NJ-COJ for each type of tax.
+For more information, see GIT-3W, Credit for Income Taxes Paid to Other Jurisdictions (Wage Income), or GIT-3B, Credit for Income
+Taxes Paid to Other Jurisdictions (Business/Nonwage Income).
+Property Tax Deduction/Credit (Worksheet I). If you are eligible for a Property Tax Deduction or Credit (see requirements on
+page 25), complete Schedule NJ-COJ, and then complete Worksheet I on page 34 to determine whether you receive a greater benefit
+from the Property Tax Deduction or the Property Tax Credit. If you are claiming a credit for taxes paid to another jurisdiction but you
+are not eligible for a Property Tax Deduction or Credit, only complete column B of Schedule NJ-COJ.
+Line 42 – New Jersey Taxable Income
+Subtract line 41 from line 39 and enter the result. If you did
+not claim a Property Tax Deduction, enter the amount from
+line 39.
+Line 43 – Tax on Amount on Line 42
+If the income on line 42 is less than $100,000, use the Tax
+Table on page 54. Otherwise, calculate the tax by using the Tax
+Rate Schedules on page 63. Use the correct column or sched-
+ule for your filing status. Enter the tax on line 43.
+Line 44 – Credit for Income Taxes Paid to
+Other Jurisdictions (COJ)
+You may be able to claim a credit if you had income from out-
+side New Jersey. Complete Schedule NJ-COJ to calculate the
+credit and enter the amount on line 44. If you complete more
+than one Schedule NJ-COJ, add the credits from each schedule
+and enter the total. The credit on line 44 cannot be more than
+your tax on line 43.
+Enter the jurisdiction code from the following chart in the
+boxes provided on line 44. If you are claiming a credit
+for more than one jurisdiction, use the code for “Multiple
+Jurisdictions.”
+Jurisdiction Codes
+Code Code Code
+Alabama 01
+Arizona 03
+Arkansas 04
+California 05
+Colorado 06
+Connecticut 07
+Delaware 08
+Georgia 10
+Hawaii 11
+Idaho 12
+Illinois 13
+Indiana 14
+Iowa 15
+Kansas 16
+Kentucky 17
+Louisiana 18
+Maine 19
+Maryland 20
+Massachusetts 21
+Michigan 22
+Minnesota 23
+Mississippi 24
+Missouri 25
+Montana 26
+Nebraska 27
+New Hampshire 29
+New Mexico 31
+New York 32
+North Carolina 33
+North Dakota 34
+Ohio 35
+Oklahoma 36
+Oregon 37
+Pennsylvania 38
+Rhode Island 39
+South Carolina 40
+Tennessee 42
+Utah 44
+Vermont 45
+Virginia 46
+Washington 54
+West Virginia 48
+Wisconsin 49
+Dist. of Columbia51
+Philadelphia 52
+Other 53
+Multiple
+Jurisdictions 99
+Enclose Schedule NJ-COJ(s) with your
+return.

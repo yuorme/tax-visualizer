@@ -1,0 +1,48 @@
+Title: New Jersey senior and disabled property deduction
+URL: https://www.nj.gov/treasury/taxation/pdf/lpt/ptbenefitsbrochure.pdf
+Fetched: 2026-12-16
+SHA-256 of the original: 2132df8831dd1159b2ddc513e366b18a58b5da7cfc5555e14c1acc266c6615a1
+Publication date modified: 2026-12-15
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+$250 Real Property Tax Deduction
+For Senior Citizens, Disabled
+Persons or Surviving Spouse
+An annual $250 deduction from real property taxes
+may be granted for the dwelling of a qualified senior
+citizen, disabled person or their surviving spouse.
+What is Needed to Qualify?
+• You must be age 65 or older, or a permanently and totally
+disabled individual or the unmarried surviving spouse age
+55 or older of such person.
+• You must be a legal resident of New Jersey for one year as
+of October 1 prior to the year of the deduction.
+• You must be an owner of and a permanent resident in the
+dwelling as of October 1 prior to the year of deduction.
+• Income may be no more than $10,000 during the year for
+which the deduction is claimed, excluding with
+restrictions, monies received from social security,
+government pension, disability and retirement programs.
+• Claim Form PTD must be filed with your municipal
+assessor or collector.
+• Additionally, Annual Post-Tax Year Income Statement
+must be filed with your tax collector each year after initial
+qualification.
+Visit Our Website
+For Further Guidance Contact Your Local Municipal
+Tax Assessor
+Tax Assessor's Hours by County
+Contact Us
+Email: Taxation.propadmin@treas.nj.gov
+Telephone: 609-292-7974 or 609-292-7975
+Fax: 609-292-9439
+Mailing Address:
+NJ Division of Taxation
+Property Administration
+PO Box 251
+Trenton, NJ 08695-0251
+Revised 12/2026

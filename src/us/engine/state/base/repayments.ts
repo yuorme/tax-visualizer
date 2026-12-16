@@ -14,6 +14,7 @@ const coveredBases = new Set([
   "pa-gross-compensation",
   "pa-resident-base-v2",
   "nj-gross-income-wage-base",
+  "nj-resident-base-v2",
   "ma-resident-base-v2",
   "agi-minus-personal-and-dependent-exemptions", // MI
   "oh-resident-income-v2",

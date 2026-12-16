@@ -18,6 +18,7 @@ export const rules: StateBaseRegistry = {
   "vt-federal-agi-base": vermont,
   "vt-medical-deduction": "component",
   "nj-gross-income-wage-base": newJersey,
+  "nj-resident-base-v2": newJersey,
   "pa-gross-compensation": pennsylvania,
   "pa-resident-base-v2": pennsylvania,
 };

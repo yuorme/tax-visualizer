@@ -4,9 +4,10 @@ import { roundShare } from "../../../federal-deduction/rounding.ts";
 import { amount, CoverageError, federalLines, number, positive, rows } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditInput, CreditRegistry } from "../../types.ts";
 import { claimed, roundedPercentOf, statusSuffix } from "./common.ts";
+import { njExample, njPriorPayments } from "./new-jersey.ts";
 import { fairnessIncome } from "./seniors.ts";
 
-type PropertyInput = Pick<CreditInput, "base" | "quantities" | "jurisdictionInputs">;
+type PropertyInput = Pick<CreditInput, "base" | "quantities" | "jurisdictionInputs" | "filingUnit">;
 
 function housingPayment(input: PropertyInput): number {
   const key = input.quantities.tenure === "owner" ? "annualOwnerTax" : "annualQualifyingRent";
@@ -16,9 +17,33 @@ function housingPayment(input: PropertyInput): number {
 /** Whole-dollar line 40a, including the tenant's rent equivalent. */
 export function newJerseyPropertyTaxPaid(input: PropertyInput, program: Program): number {
   const payment = housingPayment(input);
-  return input.quantities.tenure === "owner"
-    ? Math.round(payment)
-    : roundedPercentOf(payment, number(program.params, "rent-equivalent-percent", "percent"));
+  if (input.quantities.tenure === "renter")
+    return roundedPercentOf(payment, number(program.params, "rent-equivalent-percent", "percent"));
+  if (program.program === "nj-worksheet-h-v2") {
+    const j = input.jurisdictionInputs;
+    if (j.njFreezeBound === "floor") return 0;
+    if (j.njFreezeBound === "cap") return number(program.params, "deduction-cap", "USD/year");
+    const eligible = input.filingUnit.njWorksheetH ?? (j.seniorLaunchParcel ? njExample().baseTax : payment);
+    // Worksheet H expressly uses the PAS-1 base even after a decline in the current bill.
+    return Math.round(eligible);
+  }
+  return Math.round(payment);
+}
+
+// Entered qualifying rent and the taxable launch example establish eligibility. ACS rent alone cannot.
+export function unconfirmedNjRental(input: Omit<PropertyInput, "base">) {
+  return (
+    input.quantities.tenure === "renter" &&
+    input.filingUnit.njTaxableRental === undefined &&
+    input.quantities.rentBasis === "acs-gross-rent-proxy" &&
+    !input.jurisdictionInputs.northeastLaunchClaims
+  );
+}
+
+function taxableRental(input: PropertyInput) {
+  if (unconfirmedNjRental(input))
+    throw new CoverageError("njTaxableRental", "Confirm that the NJ rental was subject to property tax (#794)");
+  return input.filingUnit.njTaxableRental !== false;
 }
 
 /** Worksheet H's credit entitlement, independent of which column is being evaluated. */
@@ -28,8 +53,19 @@ export function newJerseyPropertyCredit(input: PropertyInput, program: Program):
     input.base.filingStatus === "single" || input.base.filingStatus === "married-filing-separately"
       ? "single-separate"
       : "joint-head";
-  if (Math.round(input.base.adjustedGrossIncome) <= number(params, `filing-threshold-${suffix}`, "USD/year")) return 0;
+  if (
+    Math.round(input.base.adjustedGrossIncome) <= number(params, `filing-threshold-${suffix}`, "USD/year") &&
+    !(
+      program.program === "nj-worksheet-h-v2" &&
+      input.filingUnit.adults.some(
+        a => a.legallyBlind || a.njDisabled || a.age >= number(params, "senior-age", "years"),
+      )
+    )
+  )
+    return 0;
   if (housingPayment(input) <= 0) return 0;
+  if (program.program === "nj-worksheet-h-v2" && input.quantities.tenure === "renter" && !taxableRental(input))
+    return 0;
   return number(
     params,
     input.base.filingStatus === "married-filing-separately" ? "same-home-separate-credit" : "credit",
@@ -50,6 +86,36 @@ const njElection: CreditComponentDefinition = {
         "NJ property tax requires the Worksheet H candidate from the state base (0 deduction, 1 credit)",
       );
     return { amount: election ? credit : 0 };
+  },
+};
+
+const njAnchor: CreditComponentDefinition = {
+  order: 140,
+  scope: "filing-unit",
+  calculate: ({ input }, { params, program }) => {
+    // Explicit collector proxy: current household facts stand in for prior-year income and tenure.
+    const income = Math.round(input.base.adjustedGrossIncome);
+    if (input.quantities.tenure === "renter") {
+      if (input.filingUnit.njTaxableRental === false) return { amount: 0 };
+      if (income > number(params, "tenant-income-through", "USD/year")) return { amount: 0 };
+      if (housingPayment(input) <= 0 || (program === "nj-pas-payments-v2" && !taxableRental(input)))
+        return { amount: 0 };
+      return { amount: number(params, "tenant-award", "USD/year") };
+    }
+    if (input.jurisdictionInputs.propertyReliefAlreadyIncluded) return { amount: 0 };
+    const maximum =
+      income <= number(params, "owner-full-income-through", "USD/year")
+        ? number(params, "owner-full-cap", "USD/year")
+        : income <= number(params, "owner-reduced-income-through", "USD/year")
+          ? number(params, "owner-reduced-cap", "USD/year")
+          : 0;
+    if (maximum === 0) return { amount: 0 };
+    return {
+      amount: Math.min(
+        maximum,
+        Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax")),
+      ),
+    };
   },
 };
 
@@ -175,35 +241,16 @@ export const housingCredits: CreditRegistry = {
     },
   },
   "nj-property-tax-election": njElection,
-  "nj-anchor-prior-year-proxy": {
-    order: 140,
+  "nj-worksheet-h-v2": njElection,
+  "nj-anchor-prior-year-proxy": njAnchor,
+  "nj-senior-payments-v1": {
+    order: 150,
     scope: "filing-unit",
-    calculate: ({ input }, { params }) => {
-      // Explicit collector proxy: current household facts stand in for prior-year income and tenure.
-      const income = Math.round(input.base.adjustedGrossIncome);
-      if (input.quantities.tenure === "renter") {
-        if (income > number(params, "tenant-income-through", "USD/year")) return { amount: 0 };
-        return {
-          amount:
-            amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent") > 0
-              ? number(params, "tenant-award", "USD/year")
-              : 0,
-        };
-      }
-      if (input.jurisdictionInputs.propertyReliefAlreadyIncluded) return { amount: 0 };
-      const maximum =
-        income <= number(params, "owner-full-income-through", "USD/year")
-          ? number(params, "owner-full-cap", "USD/year")
-          : income <= number(params, "owner-reduced-income-through", "USD/year")
-            ? number(params, "owner-reduced-cap", "USD/year")
-            : 0;
-      if (maximum === 0) return { amount: 0 };
-      return {
-        amount: Math.min(
-          maximum,
-          Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax")),
-        ),
-      };
-    },
+    calculate: ({ input }) => njPriorPayments(input, "senior") ?? { amount: 0 },
+  },
+  "nj-pas-payments-v2": {
+    ...njAnchor,
+    calculate: (environment, program) =>
+      njPriorPayments(environment.input, "anchor") ?? njAnchor.calculate(environment, program),
   },
 };

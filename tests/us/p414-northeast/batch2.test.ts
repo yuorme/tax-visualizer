@@ -67,7 +67,7 @@ test("Northeast batch 2 pins every collector import and the exact reviewed-chang
           ? "Massachusetts Form 1 line 46, https://github.com/yuorme/tax-visualizer/issues/669 and #838 senior returns"
           : file.path.endsWith("/RI.yaml")
             ? "Rhode Island Schedule I, https://github.com/yuorme/tax-visualizer/issues/766 and #859 senior returns"
-            : "#599 review and #601 resident table and https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets)",
+            : "#599 review and #601 resident table and https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets) and #860 senior returns",
         file.path,
       );
       changed.push(file.path);
@@ -532,7 +532,7 @@ test("NJ ANCHOR proxy cutoffs, payments and Stay NJ payment-year boundaries", ()
       ownerTax: 15000,
       propertyElection: 0,
     }),
-    undefined,
+    0, // The active program now proves no payment for this younger worker.
   );
 });
 
@@ -642,7 +642,9 @@ test("MA, NJ and RI employee premiums use each program's whole-dollar wage cap a
     near(result.tax("ma-pfml-medical"), Math.min(wages, 184500) * 0.0028, "MA PFML medical");
   }
   for (const wages of [...adjacent(44800), ...adjacent(171100)]) {
-    const result = stateResult(household("US-NJ", { wages: [wages], traditional401k: 1000 }));
+    const scenario = household("US-NJ", { wages: [wages], traditional401k: 1000 });
+    scenario.filingUnit.njTaxableRental = true;
+    const result = stateResult(scenario);
     near(result.tax("nj-temporary-disability"), Math.min(wages, 171100) * 0.0019, "NJ TDI");
     near(result.tax("nj-family-leave"), Math.min(wages, 171100) * 0.0023, "NJ FLI");
     near(result.tax("nj-unemployment"), Math.min(wages, 44800) * 0.003825, "NJ UI");

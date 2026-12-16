@@ -300,7 +300,7 @@ household column, and the TDI/TCI wage cap.
   [MA Form 1 table][ma-table] · [IRS residence definition][ma-residence] · [MA Schedule CB][ma-senior]
 - **NJ property-tax election.** N.J.S.A. 54A:3A-20(a) permits eligible residents to elect the credit in place
   of the deduction. For a $33,000 head of household with a newborn, $2,500 of exemptions and $2,780 of
-  qualifying rent, the $500 rent equivalent reduces taxable income from $30,500 to $30,000. The 2025
+  qualifying rent, the $500 rent equivalent reduces taxable income from $30,500 to $30,000. The 2026
   Worksheet H compares $464 of table tax with $455 before other credits and points to the $50 credit.
   That election produces −$586 after the $1,000 child credit. The 2026 child credit depends on NJ taxable
   income, so the legal deduction raises it to $1,250 and produces −$795 on the same basis, before shared
@@ -309,12 +309,12 @@ household column, and the TDI/TCI wage cap.
   [NJ child credit law][nj-child]
 - **NJ resident tax table.** NJ-1040 line 43 uses $50 table rows below $100,000 and the rate schedules
   beginning at $100,000. [NJ resident instructions][nj-worksheet] · [Verified midpoints](p601-nj.md#nj-1040-line-43)
-- **NJ program timing and eligibility.** ANCHOR uses current household facts as an estimated stand-in for
+- **NJ program timing and eligibility.** Working-age ANCHOR uses current household facts as a proxy for
   the prior claim year, including tenure and income. For example, a wage-only owner with current $150,000
   income and prior $250,001 income receives $1,500 in production and zero under the prior-year rules.
-  Stay NJ and Senior Freeze require historical income, ownership and bills, plus age or disability
-  qualifications. The payment-year bands and older income thresholds are preserved along with the
-  dependent-care shares and wounded-warrior caregiver credit. [NJ ANCHOR][nj-anchor] ·
+  [Batch 14c](p860.md) uses historical claims for senior examples and accepts personal payments for
+  ANCHOR, Senior Freeze and Stay NJ. Use the taxable part of actual payments on Schedule 1.
+  The 2027 payment bands remain outside the 2026 totals. [NJ ANCHOR][nj-anchor] ·
   [NJ Stay NJ][nj-stay] · [NJ Senior Freeze][nj-freeze]
 - **RI resident table and housing.** The engine uses the continuous schedule below $100,000. At the
   draft table's $25,300 example it returns $948.75 on a published $950 entry. The draft cutoff and $50
@@ -339,7 +339,7 @@ household column, and the TDI/TCI wage cap.
 [ma-senior]: ../sources/p4-ne-fix-ma-senior-2026.txt
 [ma-residence]: ../sources/p6c-ne-r1-irs-residence.txt
 [nj-schedules]: ../sources/p4-ne-nj-estimated-2026.txt
-[nj-worksheet]: ../sources/p4-ne-nj-resident-2025.txt
+[nj-worksheet]: ../sources/p860-nj-resident.txt
 [nj-property-election]: ../sources/p414-nj-property-election-law.txt
 [nj-wages]: ../sources/p4-ne-nj-cafeteria.txt
 [nj-payroll]: ../sources/p4-ne-nj-ui-2026.txt
@@ -686,3 +686,16 @@ grant. RI household income exceeds the 1040H ceiling in every launch case.
 | RI | Joint retired | 16,440 | 0 | 0 | 1,292.27 | 5,063.07 |
 | RI | Single working | 140,400 | 5,067.13 | 5,067.13 | 36,447.02 | 40,217.82 |
 | RI | Joint working | 55,000 | 828.75 | 828.75 | 11,359.52 | 15,130.32 |
+
+## Batch 14c senior acceptance rows
+
+[New Jersey hand calculations and assumptions](p860.md) cover both tenures. Each signed annual USD total
+was incomplete under [#696](https://github.com/yuorme/tax-visualizer/issues/696). State figures include
+the property election and prior payments. The owner total includes the separate $9,000 current bill.
+
+| State | Profile | NJ line 29 | Renter state | Owner state | Renter total | Owner total |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| NJ | Single retired | 0 | −750 | −3,787.50 | 216.93 | 6,179.43 |
+| NJ | Joint retired | 0 | −750 | −3,787.50 | 740.20 | 6,702.70 |
+| NJ | Single working | 112,500 | 3,953.21 | 665.50 | 35,016.01 | 40,728.29 |
+| NJ | Joint working | 55,000 | 69 | −3,037.50 | 10,619.06 | 16,512.56 |

@@ -124,6 +124,7 @@ test("check interior cells and the inclusive threshold when credits change the a
 test("a taxable NJ recovery can introduce two spending cells after the first lookup", () => {
   const s = scenario([43500]);
   s.home = "US-NJ";
+  s.filingUnit.adults[0].njPriorDisability = false;
   s.filingUnit.adults[0].age = 62;
   s.household.annualMortgageInterest = 17022;
   s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: 6000, propertyReliefAlreadyIncluded: false };

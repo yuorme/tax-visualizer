@@ -150,6 +150,8 @@ function calculateBar(
   const ownerRelief =
     senior ||
     riDisabilityRelief ||
+    (jurisdiction === "US-NJ" &&
+      filingUnit.adults.some(a => a.njDisabled || a.njPensionDisability || a.njPriorDisability)) ||
     (jurisdiction === "US-WV" && filingUnit.adults.some(a => a.wvDisabled)) ||
     explicitGrossBill ||
     ["US-GA", "US-NC", "US-SC"].includes(jurisdiction);

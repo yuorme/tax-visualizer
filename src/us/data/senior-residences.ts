@@ -15,6 +15,7 @@ interface SeniorResidence {
   /** Temporary relief for owners who already met the preceding year's age test. */
   priorEligibilityCredit?: number;
   ordinaryPrivatePension?: boolean;
+  njClaims?: (typeof residences.jurisdictions)["US-NJ"]["njClaims"];
   dcAnnualLease?: number;
   moOtherPtcEligibility?: boolean;
   coDisabilityBenefitsRuledOut?: boolean;
