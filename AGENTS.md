@@ -1,31 +1,8 @@
 # Provincial Tax Compare
 
-Static single-page app comparing a household's full yearly tax burden across Canada's 13 provinces and
-territories. No server, no database: tax parameters are YAML files in `data/years/<year>/`, the engine is pure
-TypeScript, and the build inlines everything into `dist/index.html`. See README.md for the layout and the full
-command table.
-
-These are the shared instructions for every coding agent; Claude Code reads them through `CLAUDE.md`. They name
-roles, not tools: the table under Roles says which agent fills each one. Role instructions are in `docs/agents/`;
-tool-specific notes are at the end. Work is tracked in GitHub Issues, scope decisions in `docs/SCOPE.md`, and past
-verification work in `docs/verification/`.
-
-## Commands
-- `npm run check:auto` — selects the PR's check as described under Validation.
-- `npm run check:us` and `npm run check:ca` — full lint, typecheck, build and inventory with country-specific
-  Node tests. Both run cross-country tests. Canada also runs browser smoke.
-  Local US checks skip browser specs. CI runs them.
-- `npm run check` — full suite for shared changes.
-- `npm run format` — apply Biome's formatting and safe lint fixes. `npm run lint` also fails Markdown prose lines
-  over 120 characters.
-- `npm test` — data validation, golden results, published reference values (Node's built-in test runner). Runs
-  every `tests/**/*.test.ts`; reference tests are one file per year in `tests/reference/<year>.test.ts`.
-- `npm run golden:capture -- <year>` — capture one year's `tests/golden/<year>.json` from the engine. Refuses to
-  overwrite without `--force`; never touches other years.
-- `npm run compare -- <git-ref>` — build the page at a ref and at the working tree, walk both through the smoke
-  steps at 375, 430 and desktop width in light and dark, and diff visible text and control state.
-- `npm run preview [-- <PR#|branch>]` — build a PR, ref or this checkout; open it at 375, 430, desktop, dark and light.
-- `year-diff`, `fetch-source`, `worktree:cleanup`, `golden:capture-legacy` and the rest: README.md's table.
+This static household tax comparison app builds to one self-contained HTML file. See README.md for layout,
+[commands](docs/agents/commands.md) for common tasks, GitHub Issues for work, `docs/SCOPE.md` for decisions
+and `docs/verification/` for evidence. Claude Code loads these rules via `CLAUDE.md`. Roles live in `docs/agents/`.
 
 ## Validation
 Run `node scripts/check-scope.mjs origin/<base> HEAD` to include committed, staged, unstaged and untracked changes.
@@ -121,7 +98,7 @@ paired-slot rules for reviews. Record the fallback or wait.
 The orchestrator gives each agent one issue, its role file and an explicit list of files it owns; never run two agents
 on the same file at once, counting every session's open pull requests (`gh pr list`). `tests/golden/*.json` count as one
 file across provinces, so only one open pull request changes existing goldens. New fields or program entries in
-`src/data/schema.ts` and [generated evidence](docs/agents/orchestrator.md#generated-evidence) need no exclusive
+`src/data/schema.ts` and [generated evidence](docs/agents/merge.md#generated-evidence) need no exclusive
 ownership. Each agent works in its own git worktree under `.claude/worktrees/`, branched from `origin/main` (or the
 stack parent). Every branch gets a reviewer pass before it merges. Give the reviewer the PR number from the coder's
 report.
@@ -141,7 +118,7 @@ Use merge commits, not squash or rebase, so commit hashes survive (`.git-blame-i
 by hash).
 Every pull request body, comment and review states the writer's model and effort.
 
-For draft handoff, queueing and updates, see [Merge queue](docs/agents/orchestrator.md#merge-queue).
+For draft handoff, queueing and updates, see [Merge queue](docs/agents/merge.md#merge-queue).
 
 The user merges a pull request when any of these conditions apply:
 - its issue is labelled `needs-human`, or
