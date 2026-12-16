@@ -32,14 +32,16 @@ export const personalExemptions: StateBaseFormula = context => {
     Math.round(federalLines(input).adjustedGrossIncome) <=
       byStatus(p, "exemption-disallow-above", input.filingUnit.filingStatus);
   const standard = number(p, "standard-deduction", "USD/year");
-  const illinois = program.program === "il-resident-income-v2";
+  const illinois = program.program === "il-resident-income-v2" || program.program === "il-resident-income-v3";
   const retirement = illinois
     ? Math.round(
         taxableBenefitTotal(input.filingUnit) +
           input.filingUnit.adults.reduce((sum, adult) => sum + (adult.annualQualifyingPension ?? 0), 0),
       )
     : 0;
-  if (!eligible) return [base(context, standard, 0, retirement)];
+  // IL-1040 Schedule M line 15 subtracts the deduction underlying either method, even above the exemption limit.
+  const subtraction = retirement + Math.round(context.repaymentSubtraction ?? 0);
+  if (!eligible) return [base(context, standard, 0, subtraction)];
   let exemptions = dependentExemptions(
     input,
     number(p, "dependent-exemption", "USD/year"),
@@ -57,7 +59,7 @@ export const personalExemptions: StateBaseFormula = context => {
         exemptions += number(p, "special-personal-exemption", "USD/year");
     }
   }
-  return [base(context, standard, exemptions, retirement)];
+  return [base(context, standard, exemptions, subtraction)];
 };
 
 export const ohio: StateBaseFormula = context => {

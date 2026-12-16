@@ -59,6 +59,8 @@ export function deductions(
   data: FederalData,
   status: FilingStatus,
   workers: readonly WorkerWageBases[],
+  // Schedule A line 17 repayment of benefits previously included in income (Publication 915), itemizers only.
+  repaymentDeduction = 0,
 ) {
   const senior = seniorReturn(scenario.filingUnit, data, agi, workers);
   const p = program(data, "incomeTax", "us-federal-itemized-deductions-v1", status).params;
@@ -154,7 +156,9 @@ export function deductions(
     Math.min(gifts, agi * number(charity, "cash-agi-ceiling-rate", "fraction")) -
       agi * number(charity, "itemized-agi-floor-rate", "fraction"),
   );
-  const itemizedBeforeLimitation = allowedSalt + mortgageDeduction + medicalDeduction + charityDeduction;
+  const otherItemized = allowedSalt + mortgageDeduction + medicalDeduction + charityDeduction;
+  // A cents repayment can complete a whole-dollar tax-table boundary; keep its sum exact.
+  const itemizedBeforeLimitation = repaymentDeduction ? decimalSum(otherItemized, repaymentDeduction) : otherItemized;
   const limitation = group(p["high-income-limitation"], "high-income-limitation");
   const section68Reduction =
     (Math.min(itemizedBeforeLimitation, Math.max(0, agi - byStatus(limitation, "taxable-income-threshold", status))) *
@@ -180,7 +184,8 @@ export function deductions(
     mortgageDeduction,
     itemizedBeforeLimitation,
     section68Reduction,
-    // AMT disallows SALT and ignores section 68; it retains the other supported deductions.
-    amtDeduction: mortgageDeduction + medicalDeduction + charityDeduction,
+    // AMT disallows SALT and ignores section 68; it retains the other supported deductions. Section 67(b)(9)
+    // excludes the claim-of-right deduction from the miscellaneous deductions that section 56(b)(1)(A) disallows.
+    amtDeduction: decimalSum(mortgageDeduction + medicalDeduction + charityDeduction, repaymentDeduction),
   };
 }

@@ -1,0 +1,1845 @@
+Title: 2025 Publication 525
+URL: https://www.irs.gov/pub/irs-pdf/p525.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: 39b0fa5e04c5d159a34583da12a91326f396f69286f4b7a6f399d34cebc2c25b
+Publication date modified: 2026-02-26
+PDF pages: 30-38 of 42
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 30 of 42 ---
+
+if you were a participant or conspirator in a ter-
+rorist action or a representative of one.
+A qualified disaster is:
+• A disaster that results from a terrorist or
+military action;
+• A federally declared disaster; or
+• A disaster that results from an accident in-
+volving a common carrier, or from any
+other event, which is determined to be
+catastrophic by the Secretary of the Treas-
+ury or their delegate.
+For amounts paid under (4), a disaster is
+qualified if it’s determined by an applicable fed-
+eral, state, or local authority to warrant assis-
+tance from the federal, state, or local govern-
+ment, agency, or instrumentality.
+Disaster mitigation payments. You can
+also exclude from income any amount you re-
+ceive that is a qualified disaster mitigation pay-
+ment. Qualified disaster mitigation payments
+are commonly paid to you in the period immedi-
+ately following damage to property as a result of
+a natural disaster. However, disaster mitigation
+payments are used to mitigate (reduce the se-
+verity of) potential damage from future natural
+disasters. They’re paid to you through state and
+local governments based on the provisions of
+the Robert T. Stafford Disaster Relief and Emer-
+gency Assistance Act or the National Flood In-
+surance Act.
+You can’t increase the basis or adjusted ba-
+sis of your property for improvements made with
+nontaxable disaster mitigation payments.
+Disaster relief payments from wildfires.
+You may be able to exclude from income any
+amount received as a qualified wildfire relief
+payment. Qualified wildfire relief payments are
+amounts received by or on behalf of an individ-
+ual as compensation for expenses or losses in-
+curred as a result of a qualified wildfire disaster.
+A qualified wildfire disaster is any federally de-
+clared disaster declared, after December 31,
+2014, as a result of any forest or range fire. See
+Pub. 547 for more information.
+Disaster relief payments from the East Pal-
+estine train derailment. You may be able to
+exclude from income any amount received as a
+result of the East Palestine, Ohio, train derail-
+ment that occurred on February 3, 2023, that
+qualifies as an “East Palestine train derailment
+payment.” The payment may be made by a gov-
+ernment agency, Norfolk Southern Railway, or
+its subsidiary, insurer, agent, or a related per-
+son. For more information, and to find out what
+qualifies as an “East Palestine train derailment
+payment,” see Pub. 547.
+Home Affordable Modification Program
+(HAMP). If you benefit from Pay-for-Perform-
+ance Success Payments under HAMP, the pay-
+ments aren’t taxable.
+Hardest Hit Fund and Emergency Home-
+owners’ Loan Program. If you receive or ben-
+efit from payments made under:
+• A State Housing Finance Agency (State
+HFA) Hardest Hit Fund program in which
+program payments can be used to pay
+mortgage interest;
+• An Emergency Homeowners’ Loan Pro-
+gram (EHLP) administered by the Depart-
+ment of Housing and Urban Development
+(HUD) or a state; or
+• The Homeowner Assistance Fund (HAF)
+program in which program payments are
+used to provide financial assistance to eli-
+gible homeowners for purposes of paying
+certain expenses related to their principal
+residence to prevent mortgage delinquen-
+cies, defaults, foreclosures, loss of utilities
+or home energy services, and also dis-
+placements of homeowners experiencing
+financial hardship after January 21, 2020,
+the payments aren’t included in gross income
+and aren’t taxable.
+For more details about the HAF program, go
+to Home.Treasury.gov/Policy-Issues/
+Coronavirus/Assistance-for-State-Local-and-
+Tribal-Governments/Homeowner-Assistance-
+Fund.
+If you’re a tribal member and need more de-
+tails about the HAF program, go to IRS.gov/
+Newsroom/FAQs-for-Payments-by-Indian-Tribal-
+Governments-and-Alaska-Native-Corporations-
+to-Individuals-Under-Covid-Relief-Legislation.
+Mortgage assistance payments under sec-
+tion 235 of the National Housing Act. Pay-
+ments made under section 235 of the National
+Housing Act for mortgage assistance aren’t in-
+cluded in the homeowner’s income. Interest
+paid for the homeowner under the mortgage as-
+sistance program can’t be deducted.
+Replacement housing payments. Replace-
+ment housing payments made under the Uni-
+form Relocation Assistance and Real Property
+Acquisition Policies Act for Federal and Feder-
+ally Assisted Programs aren’t includible in gross
+income but are includible in the basis of the
+newly acquired property.
+Relocation payments and home rehabilita-
+tion grants. A relocation payment under sec-
+tion 105(a)(11) of the Housing and Community
+Development Act made by a local jurisdiction to
+a displaced individual moving from a flood-dam-
+aged residence to another residence isn’t in-
+cludible in gross income. Home rehabilitation
+grants received by low-income homeowners in
+a defined area under the same Act are also not
+includible in gross income.
+Indian financing grants. Nonreimbursable
+grants under title IV of the Indian Financing Act
+of 1974 to Indians to expand profit-making In-
+dian-owned economic enterprises on or near
+reservations aren’t includible in gross income.
+Indian general welfare benefit. Gross in-
+come doesn’t include the value of any Indian
+general welfare benefit. “Indian general welfare
+benefit” includes any payment made or services
+provided to or on behalf of a member (or any
+spouse or dependent of that member) of an In-
+dian tribe or Alaska Native Corporation under
+an Indian tribal government program but only if:
+1. The program is administered under speci-
+fied guidelines and doesn’t discriminate in
+favor of members of the governing body of
+the Indian tribe or Alaska Native Corpora-
+tion; and
+2. The benefits provided under the program
+(a) are available to any tribal member who
+meets guidelines, (b) are for the promotion
+of general welfare, (c) aren’t lavish or ex-
+travagant, and (d) aren’t compensation for
+services.
+Generally, any items of cultural significance,
+reimbursement of costs, or cash honorarium for
+participation in cultural or ceremonial activities
+for the transmission of tribal culture aren’t trea-
+ted as compensation for services.
+Note: The above exclusion was enacted by
+the Tribal General Welfare Exclusion Act of
+2014, September 26, 2014. The exclusion ap-
+plies to tax years for which the statute of limita-
+tions on refund or credit under section 6511 has
+not expired (generally, within 3 years from the
+time the return was filed or 2 years from the time
+the tax was paid, whichever expires later). Addi-
+tionally, a claim for the above exclusion will be
+allowed if made within 1 year of the enactment
+of the exclusion.
+Note: The enactment of the above exclusion
+generally codifies the exclusion afforded under
+Revenue Procedure 2014-35, June 4, 2014.
+See Revenue Procedure 2014-35 for more de-
+tails.
+Medicare. Medicare benefits received under ti-
+tle XVIII of the Social Security Act aren’t includi-
+ble in the gross income of the individuals for
+whom they’re paid. This includes basic (Part A
+(Hospital Insurance Benefits for the Aged)) and
+supplementary (Part B (Supplementary Medical
+Insurance Benefits for the Aged)).
+Social security benefits (including
+lump-sum payments attributable to prior
+years), Supplemental Security Income (SSI)
+benefits, and lump-sum death benefits.
+The Social Security Administration (SSA) pro-
+vides benefits such as old-age benefits, bene-
+fits to disabled workers, and benefits to spou-
+ses and dependents. These benefits may be
+subject to federal income tax depending on
+your filing status and other income. See Pub.
+915 for more information. An individual origi-
+nally denied benefits, but later approved, may
+receive a lump-sum payment for the period
+when benefits were denied (which may be prior
+years). See Pub. 915 for information on how to
+make a lump-sum election, which may reduce
+your tax liability. There are also other types of
+benefits paid by the SSA. However, SSI benefits
+and lump-sum death benefits (one-time pay-
+ment to spouse and children of deceased)
+aren’t subject to federal income tax. For more
+information on these benefits, go to SSA.gov.
+Form SSA-1099. If you received social se-
+curity benefits during the year, you’ll receive
+Form SSA-1099, Social Security Benefit State-
+ment. An IRS Notice 703 will be enclosed with
+your Form SSA-1099. This notice includes a
+worksheet you can use to figure whether any of
+your benefits are taxable.
+For an explanation of the information found
+on your Form SSA-1099, see Pub. 915.
+Form RRB-1099. If you received equivalent
+railroad retirement or special guaranty benefits
+during the year, you’ll receive Form RRB-1099,
+Payments by the Railroad Retirement Board.
+30 Publication 525 (2025)
+
+--- PDF page 31 of 42 ---
+
+For an explanation of the information found
+on your Form RRB-1099, see Pub. 915.
+Joint return. If you’re married and file a
+joint return, you and your spouse must combine
+your incomes and your social security and
+equivalent railroad retirement benefits when fig-
+uring whether any of your combined benefits
+are taxable. Even if your spouse didn’t receive
+any benefits, you must add your spouse’s in-
+come to yours when figuring if any of your bene-
+fits are taxable.
+Taxable amount. Use the worksheet in the
+Instructions for Form 1040 to determine the
+amount of your benefits to include in your in-
+come. Pub. 915 also has worksheets you can
+use. However, you must use the worksheets in
+Pub. 915 if any of the following situations apply.
+• You received a lump-sum benefit payment
+during the year that is for one or more ear-
+lier years.
+• You exclude employer-provided adoption
+benefits or interest from qualified U.S. sav-
+ings bonds.
+• You take the foreign earned income exclu-
+sion, the foreign housing exclusion or de-
+duction, the exclusion of income from
+American Samoa, or the exclusion of in-
+come from Puerto Rico by bona fide resi-
+dents of Puerto Rico.
+Benefits may affect your IRA deduction.
+You must use the special worksheets in Appen-
+dix B of Pub. 590-A to figure your taxable bene-
+fits and your IRA deduction if all of the following
+conditions apply.
+• You receive social security or equivalent
+railroad retirement benefits.
+• You have taxable compensation.
+• You contribute to your IRA.
+• You or your spouse is covered by a retire-
+ment plan at work.
+How to report. If any of your benefits are
+taxable, you must use Form 1040 or 1040-SR to
+report the taxable part. Report your net benefits
+(as shown on your Forms SSA-1099 and
+RRB-1099) on line 6a of Form 1040 or
+1040-SR. Report the taxable part on line 6b of
+Form 1040 or 1040-SR. If you elect to use the
+lump-sum election method, check the box on
+line 6c of Form 1040 or 1040-SR and see the in-
+structions.
+Nutrition Program for the Elderly. Food ben-
+efits you receive under the Nutrition Program for
+the Elderly aren’t taxable. If you prepare and
+serve free meals for the program, include in
+your income as wages the cash pay you re-
+ceive, even if you’re also eligible for food bene-
+fits.
+Payments to reduce cost of winter energy.
+Payments made by a state to qualified people to
+reduce their cost of winter energy use aren’t
+taxable.
+Other Income
+The following brief discussions are arranged in
+alphabetical order. Other income items briefly
+discussed below can be found in other publica-
+tions that provide more information.
+Activity not for profit. You must include on
+your return income from an activity, even if you
+don’t expect to make a profit from that activity.
+An example of this type of activity is a hobby or
+a farm you operate mostly for recreation and
+pleasure. Enter this income on Schedule 1
+(Form 1040), line 8j. Deductions for expenses
+related to the activity are limited. They can’t to-
+tal more than the income you report from the ac-
+tivity and can be taken only if you itemize de-
+ductions on Schedule A (Form 1040).
+Alaska Permanent Fund dividend. If you re-
+ceived a payment from Alaska’s mineral income
+fund (Alaska Permanent Fund dividend), report
+it as income on Schedule 1 (Form 1040),
+line 8g. The 2024 Alaska Permanent Fund divi-
+dend payment included an energy relief pay-
+ment as part of the total dividend payment. Do
+not reduce the amount on line 8g by the energy
+relief payment portion of the 2024 Alaska Per-
+manent Fund dividend payment; the entire
+$1,702 Alaska Permanent Fund dividend pay-
+ment for 2024 is taxable for federal income tax
+purposes. The state of Alaska sends each re-
+cipient a document that shows the amount of
+the payment with the check. The amount is also
+reported to the IRS.
+Alimony. Include in your income on Schedule
+1 (Form 1040), line 2a, any taxable alimony pay-
+ments you receive. Amounts you receive for
+child support aren’t income to you. For com-
+plete information, see Pub. 504 and the Instruc-
+tions for Form 1040.
+Caution: Don’t include alimony payments
+you receive under a divorce or separation in-
+strument (1) executed after 2018, or (2) execu-
+ted before 2019 but modified after 2018 if the
+modification expressly states the alimony isn’t
+deductible to the payer or includible in your in-
+come.
+Below-market loans. A below-market loan is a
+loan on which no interest is charged or on which
+the interest is charged at a rate below the appli-
+cable federal rate. If you make a below-market
+gift or demand loan, you must include the for-
+gone interest (at the federal rate) as interest in-
+come on your return. These loans are consid-
+ered a transaction in which you, the lender, are
+treated as having made:
+• A loan to the borrower in exchange for a
+note that requires the payment of interest
+at the applicable federal rate; and
+• An additional payment to the borrower,
+which the borrower transfers back to you
+as interest.
+Depending on the transaction, the additional
+payment to the borrower is treated as a:
+• Gift,
+• Dividend,
+• Contribution to capital,
+• Payment of compensation, or
+• Another type of payment.
+The borrower may have to report this payment
+as income, depending on its classification.
+For more information on below-market
+loans, see chapter 1 of Pub. 550.
+Bribes. If you receive a bribe, include it in your
+income.
+Campaign contributions. These contributions
+aren’t income to a candidate unless they’re di-
+verted to the candidate’s personal use. To be
+exempt from tax, the contributions must be
+spent for campaign purposes or kept in a fund
+for use in future campaigns. However, interest
+earned on bank deposits, dividends received on
+contributed securities, and net gains realized on
+sales of contributed securities are taxable and
+must be reported on Form 1120-POL. Excess
+campaign funds transferred to an office account
+must be included in the officeholder’s income
+on Schedule 1 (Form 1040), line 8z, in the year
+transferred.
+Canceled sales contract. If you sell property
+(such as land or a residence) under a contract,
+but the contract is canceled and you return the
+buyer’s money in the same tax year as the origi-
+nal sale, you have no income from the sale. If
+the contract is canceled and you return the buy-
+er’s money in a later tax year, you must include
+your gain in your income for the year of the sale.
+When you return the money and take back the
+property in the later year, you treat the transac-
+tion as a purchase that gives you a new basis in
+the property equal to the funds you return to the
+buyer.
+Special rules apply to the reacquisition of
+real property where a secured indebtedness
+(mortgage) to the original seller is involved. For
+further information, see Repossession in Pub.
+537.
+Carpools. Don’t include in your income
+amounts you receive from the passengers for
+driving a car in a carpool to and from work.
+These amounts are considered reimbursement
+for your expenses. However, this rule doesn’t
+apply if you have developed carpool arrange-
+ments into a profit-making business of trans-
+porting workers for hire.
+Cash rebates. A cash rebate you receive from
+a dealer or manufacturer of an item you buy
+isn’t income, but you must reduce your basis by
+the amount of the rebate.
+Example 36. You buy a new car for
+$24,000 cash and receive a $2,000 rebate
+check from the manufacturer. The $2,000 isn’t
+income to you. Your basis in the car is $22,000.
+This is the basis on which you figure gain or
+loss if you sell the car, and figure depreciation if
+you use it for business.
+Casualty insurance and other reimburse-
+ments. You generally shouldn’t report these re-
+imbursements on your return unless you’re fig-
+uring gain or loss from the casualty or theft. See
+Pub. 547.
+Charitable gift annuities. If you’re the benefi-
+ciary of a charitable gift annuity, you must in-
+clude the yearly annuity or fixed percentage
+payment in your income.
+The payer will report the types of income
+you received on Form 1099-R. Report the gross
+distribution from box 1 on Form 1040 or
+1040-SR, line 5a, and the part taxed as ordinary
+income (box 2a minus box 3) on Form 1040 or
+1040-SR, line 5b. Report the portion taxed as
+capital gain as explained in the Instructions for
+Schedule D (Form 1040).
+Publication 525 (2025) 31
+
+--- PDF page 32 of 42 ---
+
+Child support payments. You shouldn’t re-
+port these payments on your return. See Pub.
+504 for more information.
+Court awards and damages. To determine if
+settlement amounts you receive by compromise
+or judgment must be included in your income,
+you must consider the item that the settlement
+replaces. The character of the income as ordi-
+nary income or capital gain depends on the na-
+ture of the underlying claim. Include the follow-
+ing as ordinary income.
+1. Interest on any award.
+2. Compensation for lost wages or lost profits
+in most cases.
+3. Punitive damages in most cases. It doesn’t
+matter if they relate to a physical injury or
+physical sickness.
+4. Amounts received in settlement of pension
+rights (if you didn’t contribute to the plan).
+5. Damages for:
+a. Patent or copyright infringement,
+b. Breach of contract, or
+c. Interference with business operations.
+6. Back pay and damages for emotional dis-
+tress received to satisfy a claim under title
+VII of the Civil Rights Act of 1964.
+7. Attorney fees and costs (including contin-
+gent fees) where the underlying recovery
+is included in gross income.
+8. Attorney fees and costs relating to whistle-
+blower awards where the underlying re-
+covery is included in gross income.
+Don’t include in your income compensatory
+damages for personal physical injury or physical
+sickness (whether received in a lump sum or in-
+stallments).
+Emotional distress. Emotional distress it-
+self isn’t a physical injury or physical sickness,
+but damages you receive for emotional distress
+due to a physical injury or sickness are treated
+as received for the physical injury or sickness.
+Don’t include them in your income.
+If the emotional distress is due to a personal
+injury that isn’t due to a physical injury or sick-
+ness (for example, unlawful discrimination or in-
+jury to reputation), you must include the dam-
+ages in your income, except for any damages
+you receive for medical care due to that emo-
+tional distress. Emotional distress includes
+physical symptoms that result from emotional
+distress, such as headaches, insomnia, and
+stomach disorders.
+Deduction for costs involved in unlawful
+discrimination suits. You may be able to de-
+duct attorney fees and court costs paid to re-
+cover a judgment or settlement for a claim of
+unlawful discrimination under various provisions
+of federal, state, and local law listed in section
+62(e), a claim against the U.S. Government, or
+a claim under section 1862(b)(3)(A) of the So-
+cial Security Act. You can claim this deduction
+as an adjustment to income on Schedule 1
+(Form 1040), line 24h. The following rules apply.
+• The attorney fees and court costs may be
+paid by you or on your behalf in connection
+with the claim for unlawful discrimination,
+the claim against the U.S. Government, or
+the claim under section 1862(b)(3)(A) of
+the Social Security Act.
+• The deduction you’re claiming can’t be
+more than the amount of the judgment or
+settlement you’re including in income for
+the tax year.
+• The judgment or settlement to which your
+attorney fees and court costs apply must
+occur after October 22, 2004.
+Pre-existing agreement. If you receive
+damages under a written binding agreement,
+court decree, or mediation award that was in ef-
+fect (or issued on or before) September 13,
+1995, don’t include in income any of those dam-
+ages received on account of personal injuries or
+sickness.
+Credit card insurance. In most cases, if you
+receive benefits under a credit card disability or
+unemployment insurance plan, the benefits are
+taxable to you. These plans make the minimum
+monthly payment on your credit card account if
+you can’t make the payment due to injury, ill-
+ness, disability, or unemployment. Report on
+Schedule 1 (Form 1040), line 8z, the amount of
+benefits you received during the year that is
+more than the amount of the premiums you paid
+during the year.
+Discount income. If you are the holder of a
+debt instrument with original issue discount, you
+generally must include the original issue dis-
+count attributable to the period you held the
+debt instrument during the taxable year in gross
+income as interest income. If you purchased a
+debt instrument with market discount, you gen-
+erally must report accrued market discount in
+gross income as interest income to the extent of
+any gain realized upon the disposition of the
+debt instrument or upon the receipt of a partial
+principal payment. See Pub. 550 for more infor-
+mation on the treatment of original issue dis-
+count and market discount.
+Down payment assistance. If you purchase
+a home and receive assistance from a nonprofit
+corporation to make the down payment, that as-
+sistance isn’t included in your income. If the cor-
+poration qualifies as a tax-exempt charitable or-
+ganization, the assistance is treated as a gift
+and is included in your basis of the house. If the
+corporation doesn’t qualify, the assistance is
+treated as a rebate or reduction of the purchase
+price and isn’t included in your basis.
+Employment agency fees. If you get a job
+through an employment agency, and the fee is
+paid by your employer, the fee isn’t includible in
+your income if you aren’t liable for it. However, if
+you pay it and your employer reimburses you for
+it, it’s includible in your income.
+Energy conservation subsidies. You can ex-
+clude from gross income any subsidy provided,
+either directly or indirectly, by public utilities for
+the purchase or installation of an energy con-
+servation measure for a dwelling unit.
+Energy conservation measure. This in-
+cludes installations or modifications that are pri-
+marily designed to reduce consumption of elec-
+tricity or natural gas, or improve the
+management of energy demand.
+Dwelling unit. This includes a house,
+apartment, condominium, mobile home, boat,
+or similar property. If a building or structure con-
+tains both dwelling and other units, any subsidy
+must be properly allocated.
+Estate and trust income. An estate or trust,
+unlike a partnership, may have to pay federal in-
+come tax. If you’re a beneficiary of an estate or
+trust, you may be taxed on your share of its in-
+come distributed or required to be distributed to
+you. However, there is never a double tax. Es-
+tates and trusts file their returns on Form 1041,
+and your share of the income is reported to you
+on Schedule K-1 (Form 1041).
+Current income required to be distrib-
+uted. If you’re the beneficiary of an estate or
+trust that must distribute all of its current in-
+come, you must report your share of the distrib-
+utable net income, whether or not you actually
+received it.
+Current income not required to be dis-
+tributed. If you’re the beneficiary of an estate
+or trust and the fiduciary has the choice of
+whether to distribute all or part of the current in-
+come, you must report all income that is re-
+quired to be distributed to you, whether or not
+it’s actually distributed, plus all other amounts
+actually paid or credited to you, up to the
+amount of your share of distributable net in-
+come.
+How to report. Treat each item of income
+the same way that the estate or trust would treat
+it. For example, if a trust’s dividend income is
+distributed to you, you report the distribution as
+dividend income on your return. The same rule
+applies to distributions of tax-exempt interest
+and capital gains.
+The fiduciary of the estate or trust must tell
+you the type of items making up your share of
+the estate or trust income and any credits you’re
+allowed on your individual income tax return.
+Losses. Losses of estates and trusts gen-
+erally aren’t deductible by the beneficiaries.
+Grantor trust. Income earned by a grantor
+trust is taxable to the grantor, not the benefi-
+ciary, if the grantor keeps certain control over
+the trust. (The grantor is the one who transfer-
+red property to the trust.) This rule applies if the
+property (or income from the property) put into
+the trust will or may revert (be returned) to the
+grantor or the grantor’s spouse.
+Generally, a trust is a grantor trust if the
+grantor has a reversionary interest valued (at
+the date of transfer) at more than 5% of the
+value of the transferred property, or has certain
+other powers.
+Expenses paid by another. If your personal
+expenses are paid for by another person, such
+as a corporation, the payment may be taxable
+to you depending upon your relationship with
+that person and the nature of the payment. But
+if the payment makes up for a loss caused by
+that person, and only restores you to the posi-
+tion you were in before the loss, the payment
+isn’t includible in your income.
+Fees for services. Include all fees for your
+services in your income. Examples of these
+32 Publication 525 (2025)
+
+--- PDF page 33 of 42 ---
+
+fees are amounts you receive for services you
+perform as:
+• A corporate director;
+• An executor, administrator, or personal
+representative of an estate;
+• A manager of a trade or business you op-
+erated before declaring chapter 11 bank-
+ruptcy;
+• A notary public; or
+• An election precinct official.
+Tip: If you aren’t an employee and the fees
+for your services from a single payer in the
+course of the payer’s trade or business total
+$600 or more for the year, the payer should
+send you Form 1099-MISC.
+Corporate director. Corporate director
+fees are self-employment income. Report these
+payments on Schedule C (Form 1040).
+Personal representatives. All personal
+representatives must include in their gross in-
+come fees paid to them from an estate. If you
+aren’t in the trade or business of being an exec-
+utor (for instance, you’re the executor of a
+friend’s or relative’s estate), report these fees on
+Schedule 1 (Form 1040), line 8z. If you’re in the
+trade or business of being an executor, report
+these fees as self-employment income on
+Schedule C (Form 1040). The fee isn’t includi-
+ble in income if it’s waived.
+Manager of trade or business for bank-
+ruptcy estate. Include in your income all pay-
+ments received from your bankruptcy estate for
+managing or operating a trade or business that
+you operated before you filed for bankruptcy.
+Report this income on Schedule 1 (Form 1040),
+line 8z.
+Notary public. Report payments for these
+services on Schedule C (Form 1040). These
+payments aren’t subject to self-employment tax.
+See the separate Instructions for Schedule SE
+(Form 1040) for details.
+Election precinct official. You should re-
+ceive a Form W-2 showing payments for serv-
+ices performed as an election official or election
+worker. Report these payments on line 1a of
+Form 1040 or 1040-SR.
+Food program payments to daycare provid-
+ers. If you operate a daycare service and re-
+ceive payments under the Child and Adult Care
+Food Program administered by the Department
+of Agriculture that aren’t for your services, the
+payments aren’t included in your income in
+most cases. However, you must include in your
+income any part of the payments you don’t use
+to provide food to individuals eligible for help
+under the program.
+Foreign currency transactions. If you have a
+gain on a personal foreign currency transaction
+because of changes in exchange rates, you
+don’t have to include that gain in your income
+unless it’s more than $200. If the gain is more
+than $200, report it as a capital gain.
+Foster care providers. Generally, payment
+you receive from a state, a political subdivision,
+or a qualified foster care placement agency for
+caring for a qualified foster individual in your
+home is excluded from your income. However,
+you must include in your income payment to the
+extent it’s received for the care of more than five
+qualified foster individuals age 19 years or
+older.
+A qualified foster individual is a person who:
+1. Is living in a foster family home; and
+2. Was placed there by:
+a. An agency of a state or one of its polit-
+ical subdivisions, or
+b. A qualified foster care placement
+agency.
+Difficulty-of-care payments. These are
+payments that are designated by the payer as
+compensation for providing the additional care
+that is required for physically, mentally, or emo-
+tionally handicapped qualified foster individuals.
+A state must determine that the additional com-
+pensation is needed, and the care for which the
+payments are made must be provided in the
+foster care provider’s home in which the quali-
+fied foster individual was placed.
+Certain Medicaid waiver payments are trea-
+ted as difficulty-of-care payments when re-
+ceived by an individual care provider for caring
+for an eligible individual (whether related or un-
+related) living in the provider’s home. See No-
+tice 2014-7, available at IRS.gov/irb/
+2014-4_IRB#NOT-2014-7; and related ques-
+tions and answers, available at IRS.gov/
+Individuals/Certain-Medicaid-Waiver-Payments-
+May-Be-Excludable-From-Income, for more in-
+formation.
+You must include in your income diffi-
+culty-of-care payments to the extent they’re re-
+ceived for more than:
+• Ten qualified foster individuals under age
+19, or
+• Five qualified foster individuals age 19 or
+older.
+Maintaining space in home. If you’re paid
+to maintain space in your home for emergency
+foster care, you must include the payment in
+your income.
+Reporting taxable payments. If you re-
+ceive payments that you must include in your in-
+come and you’re in business as a foster care
+provider, report the payments on Schedule C
+(Form 1040). See Pub. 587 to help you deter-
+mine the amount you can deduct for the use of
+your home.
+Found property. If you find and keep property
+that doesn’t belong to you that has been lost or
+abandoned (treasure trove), it’s taxable to you
+at its FMV in the first year it’s your undisputed
+possession.
+Free tour. If you received a free tour from a
+travel agency for organizing a group of tourists,
+you must include its value in your income. Re-
+port the FMV of the tour on Schedule 1 (Form
+1040), line 8z, if you aren’t in the trade or busi-
+ness of organizing tours. You can’t deduct your
+expenses in serving as the voluntary leader of
+the group at the group’s request. If you organize
+tours as a trade or business, report the tour’s
+value on Schedule C (Form 1040).
+Gambling winnings. You must include your
+gambling winnings in your income on Schedule
+1 (Form 1040), line 8b. Winnings from fantasy
+sports leagues are gambling winnings. If you
+itemize your deductions on Schedule A (Form
+1040), you can deduct gambling losses you had
+during the year, but only up to the amount of
+your winnings. If you’re in the trade or business
+of gambling, use Schedule C (Form 1040). For
+tax years 2018 through 2025, professional gam-
+bling losses and expenses are limited to the
+amount of your winnings.
+Lotteries and raffles. Winnings from lotter-
+ies and raffles are gambling winnings. In addi-
+tion to cash winnings, you must include in your
+income the FMV of bonds, cars, houses, and
+other noncash prizes. However, the difference
+between the FMV and the cost of an oil and gas
+lease obtained from the government through a
+lottery isn’t includible in income.
+Installment payments. Generally, if you
+win a state lottery prize payable in installments,
+you must include in your gross income the an-
+nual payments and any amounts you receive
+designated as interest on the unpaid install-
+ments. If you sell future lottery payments for a
+lump sum, you must report the amount you re-
+ceive from the sale as ordinary income (on
+Schedule 1 (Form 1040), line 8b) in the year
+you receive it.
+Form W-2G. You may have received a
+Form W-2G showing the amount of your gam-
+bling winnings and any tax taken out of them.
+Include the amount from box 1 on Schedule 1
+(Form 1040), line 8b. Include the amount shown
+in box 4 on Form 1040 or 1040-SR, line 25c, as
+federal income tax withheld.
+Note: Engaging in gambling activities as a
+trade or business is considered self-employ-
+ment. If you’re in the trade or business of gam-
+bling, use Schedule C (Form 1040). For tax
+years 2018 through 2025, professional gam-
+bling losses and expenses are limited to the
+amount of your winnings. This also means that
+a professional gambler cannot claim a loss on
+Schedule C (Form 1040) in a loss year, even if
+gambling expenses other than losses exceed
+gross gambling income. For additional assis-
+tance in determining if you must report self-em-
+ployment income, please refer to Pub. 334.
+Gifts and inheritances. In most cases, prop-
+erty you receive as a gift, bequest, or inheri-
+tance isn’t included in your income. However, if
+property you receive this way later produces in-
+come such as interest, dividends, or rents, that
+income is taxable to you. If property is given to a
+trust and the income from it is paid, credited, or
+distributed to you, that income is also taxable to
+you. If the gift, bequest, or inheritance is the in-
+come from the property, that income is taxable
+to you.
+Inherited pension or IRA. If you inherited
+a pension or an IRA, you may have to include
+part of the inherited amount in your income. See
+Survivors and Beneficiaries in Pub. 575 if you
+inherited a pension. See What if You Inherit an
+IRA? in Pubs. 590-A and 590-B if you inherited
+an IRA.
+Expected inheritance. If you sell an inter-
+est in an expected inheritance from a living per-
+son, include the entire amount you receive in
+Publication 525 (2025) 33
+
+--- PDF page 34 of 42 ---
+
+gross income on Schedule 1 (Form 1040),
+line 8z.
+Bequest for services. If you receive cash
+or other property as a bequest for services you
+performed while the decedent was alive, the
+value is taxable compensation.
+Gulf oil spill. If you received payments for lost
+wages or income, property damage, or physical
+injury due to the Gulf oil spill, the payment may
+be taxable.
+Lost wages or income. Payments you re-
+ceived for lost wages, lost business income, or
+lost profits are taxable.
+Property damage. Payments you received
+for property damage aren’t taxable if the pay-
+ments aren’t more than your adjusted basis in
+the property. If the payments are more than your
+adjusted basis, you’ll realize a gain. If the dam-
+age was due to an involuntary conversion, you
+may defer the tax on the gain if you purchase
+qualified replacement property. See Pub. 544.
+If the payments (including insurance pro-
+ceeds) you received, or expect to receive, are
+less than your adjusted basis, you may be able
+to claim a casualty deduction. See Pub. 547.
+Physical injury. Payments you received
+for personal physical injuries or physical sick-
+ness aren’t taxable. This includes payments for
+emotional distress that is attributable to per-
+sonal physical injuries or physical sickness.
+Payments for emotional distress that aren’t at-
+tributable to personal physical injuries or physi-
+cal sickness are taxable.
+Historic preservation grants. Don’t include in
+your income any payment you receive under the
+National Historic Preservation Act to preserve a
+historically significant property.
+Hobby losses. Losses from a hobby aren’t de-
+ductible from other income. A hobby is an activ-
+ity from which you don’t expect to make a profit.
+See Activity not for profit, earlier, under Other
+Income.
+Caution: If you collect stamps, coins, or
+other items as a hobby for recreation and pleas-
+ure, and you sell any of the items, your gain is
+taxable as a capital gain. However, if you sell
+items from your collection at a loss, you can’t
+deduct the loss.
+Holocaust victims restitution. Restitution
+payments you receive as a Holocaust victim (or
+the heir of a Holocaust victim) and interest
+earned on the payments aren’t taxable. Exclud-
+able interest is earned by escrow accounts or
+settlement funds established for holding funds
+prior to the settlement. You also don’t include
+the restitution payments and interest the funds
+earned prior to disbursement in any calculation
+in which you would ordinarily add excludable in-
+come to your AGI, such as the calculation to de-
+termine the taxable part of social security bene-
+fits. If the payments are made in property, your
+basis in the property is its FMV when you re-
+ceive it.
+Excludable restitution payments are pay-
+ments or distributions made by any country or
+any other entity because of persecution of an
+individual on the basis of race, religion, physical
+or mental disability, or sexual orientation by Nazi
+Germany, any other Axis regime, or any other
+Nazi-controlled or Nazi-allied country, whether
+the payments are made under a law or as a re-
+sult of a legal action. They include compensa-
+tion or reparation for property losses resulting
+from Nazi persecution, including proceeds un-
+der insurance policies issued before and during
+World War II by European insurance compa-
+nies.
+Illegal activities. Income from illegal activities,
+such as money from dealing illegal drugs, must
+be included in your income on Schedule 1
+(Form 1040), line 8z, or on Schedule C (Form
+1040) if from your self-employment activity.
+Indian fishing rights. If you’re a member of a
+qualified Indian tribe that has fishing rights se-
+cured by treaty, Executive order, or an Act of
+Congress as of March 17, 1988, don’t include in
+your income amounts you receive from activities
+related to those fishing rights. The income isn’t
+subject to income tax, self-employment tax, or
+employment taxes.
+Indian money account litigation settlement.
+Amounts received by an individual Indian as a
+lump sum or periodic payment pursuant to the
+Class Action Settlement Agreement dated De-
+cember 7, 2009, aren’t included in gross in-
+come. This amount won’t be used to figure AGI
+or MAGI in applying any Internal Revenue Code
+provision that takes into account excludable in-
+come.
+Interest on frozen deposits. In general, you
+exclude from your income the amount of inter-
+est earned on a frozen deposit. A deposit is fro-
+zen if, at the end of the calendar year, you can’t
+withdraw any part of the deposit because:
+• The financial institution is bankrupt or in-
+solvent, or
+• The state where the institution is located
+has placed limits on withdrawals because
+other financial institutions in the state are
+bankrupt or insolvent.
+Excludable amount. The amount of inter-
+est you exclude from income for the year is the
+interest that was credited on the frozen deposit
+for that tax year minus the sum of:
+1. The net amount withdrawn from the de-
+posit during that year, and
+2. The amount that could have been with-
+drawn at the end of that tax year (not re-
+duced by any penalty for premature with-
+drawals of a time deposit).
+The excluded part of the interest is included in
+your income in the tax year it becomes with-
+drawable.
+Interest on qualified savings bonds. You
+may be able to exclude from income the interest
+from qualified U.S. savings bonds you redeem if
+you pay qualified higher education expenses in
+the same year. Qualified higher education ex-
+penses are those you pay for tuition and re-
+quired fees at an eligible educational institution
+for you, your spouse, or your dependent. A
+qualified U.S. savings bond is a series EE bond
+issued after 1989 or a series I bond. The bond
+must have been issued to you when you were
+24 years of age or older. For more information
+on this exclusion, see Education Savings Bond
+Program in chapter 1 of Pub. 550 and in chap-
+ter 9 of Pub. 970.
+Interest on state and local government obli-
+gations. This interest is usually exempt from
+federal tax. However, you must show the
+amount of any tax-exempt interest on your fed-
+eral income tax return. For more information,
+see State or Local Government Obligations in
+chapter 1 of Pub. 550.
+Job interview expenses. If a prospective em-
+ployer asks you to appear for an interview and
+either pays you an allowance or reimburses you
+for your transportation and other travel expen-
+ses, the amount you receive isn’t taxable in
+most cases. You include in income only the
+amount you receive that is more than your ac-
+tual expenses.
+Jury duty. Jury duty pay you receive must be
+included in your income on Schedule 1 (Form
+1040), line 8h. If you must give the pay to your
+employer because your employer continues to
+pay your salary while you serve on the jury, you
+can deduct the amount turned over to your em-
+ployer as an adjustment to income. Enter the
+amount you repay your employer on Schedule 1
+(Form 1040), line 24a.
+Kickbacks. You must include kickbacks, side
+commissions, push money, or similar payments
+you receive in your income on Schedule 1
+(Form 1040), line 8z; or on Schedule C (Form
+1040) if from your self-employment activity.
+Example 37. You sell cars and help ar-
+range car insurance for buyers. Insurance brok-
+ers pay back part of their commissions to you
+for referring customers to them. You must in-
+clude the kickbacks in your income.
+Manufacturer incentive payments. You must
+include as other income on Schedule 1 (Form
+1040), line 8z (or Schedule C (Form 1040) if
+you’re self-employed), incentive payments from
+a manufacturer that you receive as a salesper-
+son. This is true whether you receive the pay-
+ment directly from the manufacturer or through
+your employer.
+Example 38. You sell cars for an automo-
+bile dealership and receive incentive payments
+from the automobile manufacturer every time
+you sell a particular model of car. You report the
+incentive payments on Schedule 1 (Form 1040),
+line 8z.
+Medical savings accounts (Archer MSAs
+and Medicare Advantage MSAs). In most ca-
+ses, you don’t include in income amounts you
+withdraw from your Archer MSA or Medicare
+Advantage MSA if you use the money to pay for
+qualified medical expenses. Generally, qualified
+medical expenses are those you can deduct on
+Schedule A (Form 1040). For more information
+about Archer MSAs or Medicare Advantage
+MSAs, see Pub. 969.
+Overtime. If you earned qualified overtime, you
+may be eligible to deduct up to $12,500
+($25,000 if married filing jointly) of your qualified
+34 Publication 525 (2025)
+
+--- PDF page 35 of 42 ---
+
+overtime compensation. Your deduction will be
+limited if your modified adjusted gross income is
+more than $150,000 ($300,000 if married filing
+jointly). To be eligible, you and/or your spouse
+who received the overtime must have a valid
+SSN. If you are married, you must file a joint re-
+turn.
+Prizes and awards. If you win a prize in a
+lucky number drawing, television or radio quiz
+program, beauty contest, or other event, you
+must include it in your income. For example, if
+you win a $50 prize in a photography contest,
+you must report this income on Schedule 1
+(Form 1040), line 8i. If you refuse to accept a
+prize, don’t include its value in your income.
+Prizes and awards in goods or services
+must be included in your income at their FMV.
+Employee awards or bonuses. Cash
+awards or bonuses given to you by your em-
+ployer for good work or suggestions must gen-
+erally be included in your income as wages.
+However, certain noncash employee achieve-
+ment awards can be excluded from income.
+See Bonuses and awards under Miscellaneous
+Compensation, earlier.
+Prize points. If you’re a salesperson and
+receive prize points redeemable for merchan-
+dise that are awarded by a distributor or manu-
+facturer to employees of dealers, you must in-
+clude their FMV in your income. The prize
+points are taxable in the year they’re paid or
+made available to you, rather than in the year
+you redeem them for merchandise.
+Pulitzer, Nobel, and similar prizes. If you
+were awarded a prize in recognition of accom-
+plishments in religious, charitable, scientific, ar-
+tistic, educational, literary, or civic fields, you
+must generally include the value of the prize in
+your income. However, you don’t include this
+prize in your income if you meet all of the follow-
+ing requirements.
+1. You were selected without any action on
+your part to enter the contest or proceed-
+ing.
+2. You aren’t required to perform substantial
+future services as a condition for receiving
+the prize or award.
+3. The prize or award is transferred by the
+payer directly to a governmental unit or
+tax-exempt charitable organization as des-
+ignated by you. The following conditions
+apply to the transfer.
+a. You can’t use the prize or award be-
+fore it’s transferred.
+b. You should provide the designation
+before the prize or award is presented
+to prevent a disqualifying use. The
+designation should contain:
+i. The purpose of the designation
+by making a reference to section
+74(b)(3);
+ii. A description of the prize or
+award;
+iii. The name and address of the or-
+ganization to receive the prize or
+award;
+iv. Your name, address, and TIN;
+and
+v. Your signature and the date
+signed.
+c. In the case of an unexpected presen-
+tation, you must return the prize or
+award before using it (or spending,
+depositing, or investing it, etc., in the
+case of money) and then prepare the
+statement as described in (b) above.
+d. After the transfer, you should receive
+from the payer a written response
+stating when and to whom the desig-
+nated amounts were transferred.
+These rules don’t apply to scholarship or fel-
+lowship awards. See Scholarships and fellow-
+ships, later.
+Qualified opportunity fund (QOF). Effective
+December 22, 2017, section 1400Z-2 provides
+a temporary deferral of inclusion in gross in-
+come for eligible gains invested in QOFs, and a
+stepped-up basis to FMV of the investment in
+the QOF at time of sale or exchange if the in-
+vestment is held for at least 10 years. See the
+Form 8949 instructions on how to report your
+election to defer eligible gains invested in a
+QOF. See Form 8997, Initial and Annual State-
+ment of Qualified Opportunity Fund (QOF) In-
+vestments, and its instructions, for reporting in-
+formation. For additional information, see
+Opportunity Zones Frequently Asked Ques-
+tions, available at IRS.gov/Newsroom/
+Opportunity-Zones-Frequently-Asked-
+Questions.
+Qualified tuition program (QTP). A QTP
+(also known as a 529 program) is a program set
+up to allow you to either prepay or contribute to
+an account established for paying a student’s
+qualified higher education expenses at an eligi-
+ble educational institution. A program can be
+established and maintained by a state, an
+agency or instrumentality of a state, or an eligi-
+ble educational institution.
+The part of a distribution representing the
+amount paid or contributed to a QTP isn’t inclu-
+ded in income. This is a return of the investment
+in the program.
+In most cases, the beneficiary doesn’t in-
+clude in income any earnings distributed from a
+QTP if the total distribution is less than or equal
+to adjusted qualified higher education expen-
+ses. See Pub. 970 for more information.
+For distributions made after 2023, amounts
+may be rolled over in a direct trustee-to-trustee
+transfer from a long-term qualified tuition pro-
+gram to a Roth IRA, subject to certain restric-
+tions.
+Railroad retirement annuities. The following
+types of payments are treated as pension or an-
+nuity income and are taxable under the rules
+explained in Pub. 575.
+• Tier 1 railroad retirement benefits that are
+more than the social security equivalent
+benefit.
+• Tier 2 benefits.
+• Vested dual benefits.
+Rewards. If you receive a reward for providing
+information, include it in your income.
+Sale of home. You may be able to exclude
+from income all or part of any gain from the sale
+or exchange of your main home. See Pub. 523.
+Sale of personal items. If you sold an item
+you owned for personal use, such as a car, re-
+frigerator, furniture, stereo, jewelry, or silver-
+ware, your gain is taxable as a capital gain. Re-
+port it as explained in the Instructions for
+Schedule D (Form 1040). You can’t deduct a
+loss.
+However, if you sold an item you held for in-
+vestment, such as gold or silver bullion, coins,
+or gems, any gain is taxable as a capital gain
+and any loss is deductible as a capital loss.
+Example 39. You sold a painting on an on-
+line auction website for $100. You bought the
+painting for $20 at a garage sale years ago. Re-
+port your $80 gain as a capital gain as ex-
+plained in the Instructions for Schedule D (Form
+1040).
+Scholarships and fellowships. A candidate
+for a degree can exclude amounts received as a
+qualified scholarship or fellowship. A qualified
+scholarship or fellowship is any amount you re-
+ceive that is for:
+• Tuition and fees required to enroll at or at-
+tend an eligible educational institution; or
+• Course-related expenses, such as fees,
+books, and equipment that are required for
+courses at the eligible educational institu-
+tion. These items must be required of all
+students in your course of instruction.
+Amounts used for room and board don’t qualify
+for the exclusion. See Pub. 970 for more infor-
+mation on qualified scholarships and fellowship
+grants.
+Payment for services. Generally, you
+can’t exclude from your gross income the part of
+any scholarship or fellowship that represents
+payment for teaching, research, or other serv-
+ices required as a condition for receiving the
+scholarship. This applies even if all candidates
+for a degree must perform the services to re-
+ceive the degree.
+Exceptions. You don’t have to include in
+income the part of any scholarship or fellowship
+that represents payment for teaching, research,
+or other services if you receive the amount un-
+der:
+• The National Health Services Corps Schol-
+arship Program,
+• The Armed Forces Health Professions
+Scholarship and Financial Assistance Pro-
+gram, or
+• A comprehensive student work-learn-
+ing-service program (as defined in section
+448(e) of the Higher Education Act of
+1965) operated by a work college (as de-
+fined in that section).
+For information about the rules that apply to
+a tax-free qualified tuition reduction provided to
+employees and their families by an educational
+institution, see Pub. 970.
+VA payments. Allowances paid by the VA
+for education, training, or subsistence under
+any law administered by the Department of Vet-
+erans Affairs aren’t included in your income.
+Publication 525 (2025) 35
+
+--- PDF page 36 of 42 ---
+
+These allowances aren’t considered scholar-
+ship or fellowship grants.
+Prizes. Scholarship prizes won in a contest
+aren’t scholarships or fellowships if you don’t
+have to use the prizes for educational purposes.
+You must include these amounts in your income
+on Schedule 1 (Form 1040), line 8i, whether or
+not you use the amounts for educational purpo-
+ses.
+Smallpox vaccine injuries. If you’re an eligi-
+ble individual who receives benefits under the
+Smallpox Emergency Personnel Protection Act
+of 2003 for a covered injury resulting from a
+covered countermeasure, you can exclude the
+payment from your income (to the extent it isn’t
+allowed as a medical and dental expense de-
+duction on Schedule A (Form 1040)). Eligible in-
+dividuals include health care workers, emer-
+gency personnel, and first responders in a
+smallpox emergency who have received a
+smallpox vaccination.
+State tax payments. Do not include payments
+on your tax return made by states under legisla-
+tively provided social benefit programs for the
+promotion of the general welfare. To qualify for
+the general welfare exclusion, state payments
+must be paid from a governmental fund, be for
+the promotion of general welfare (that is, based
+on the need of the individual or family receiving
+such payments), and not represent compensa-
+tion for services.
+Stolen property. If you steal property, you
+must report its FMV in your income in the year
+you steal it, unless in the same year you return it
+to its rightful owner.
+Tips. You may be eligible to take a deduction
+for qualified tips paid to you in 2025. You can’t
+deduct more than $25,000 of those tips. Your
+deduction will be limited if your modified adjus-
+ted gross income is more than $150,000
+($300,000 if married filing jointly). To be eligible,
+you and/or your spouse who received the tips
+must have a valid SSN. If you are married, you
+must file a joint return.
+Transporting school children. Don’t include
+in your income a school board mileage allow-
+ance for taking children to and from school if
+you aren’t in the business of taking children to
+school. You can’t deduct expenses for providing
+this transportation.
+Union benefits and dues. Amounts deducted
+from your pay for union dues, assessments,
+contributions, or other payments to a union
+can’t be excluded from your income.
+For tax years beginning after 2017, you can
+no longer deduct job-related expenses or other
+miscellaneous itemized deductions subject to
+the 2%-of-adjusted-gross-income floor.
+Strike and lockout benefits. Benefits paid
+to you by a union as strike or lockout benefits,
+including both cash and the FMV of other prop-
+erty, are usually included in your income as
+compensation. You can exclude these benefits
+from your income only when the facts clearly
+show that the union intended them as gifts to
+you.
+Reimbursed union convention expen-
+ses. If you’re a delegate of your local union
+chapter and you attend the annual convention
+of the international union, don’t include in your
+income amounts you receive from the interna-
+tional union to reimburse you for expenses of
+traveling away from home to attend the conven-
+tion. You can’t deduct the reimbursed expen-
+ses, even if you’re reimbursed in a later year. If
+you’re reimbursed for lost salary, you must in-
+clude that reimbursement in your income.
+Utility rebates. If you’re a customer of an elec-
+tric utility company and you participate in the
+utility’s energy conservation program, you may
+receive on your monthly electric bill either:
+• A reduction in the purchase price of elec-
+tricity furnished to you (rate reduction), or
+• A nonrefundable credit against the pur-
+chase price of the electricity.
+The amount of the rate reduction or nonrefunda-
+ble credit isn’t included in your income.
+Whistleblower’s award. If you receive a whis-
+tleblower’s award from the IRS, you must in-
+clude it in your income. Any deduction allowed
+for attorney fees and court costs paid by you, or
+on your behalf, in connection with the award are
+deducted as an adjustment to income but can’t
+be more than the amount included in income for
+the tax year.
+Repayments
+If you had to repay an amount that you included
+in your income in an earlier year, you may be
+able to deduct the amount repaid from your in-
+come for the year in which you repaid it. Or, if
+the amount you repaid is more than $3,000, you
+may be able to take a credit against your tax for
+the year in which you repaid it. In most cases,
+you can claim a deduction or credit only if the
+repayment qualifies as an expense or loss in-
+curred in your trade or business or in a for-profit
+transaction.
+Type of deduction. The type of deduction
+you’re allowed in the year of repayment de-
+pends on the type of income you included in the
+earlier year. In most cases, you deduct the re-
+payment on the same form or schedule on
+which you previously reported it as income. For
+example, if you reported it as self-employment
+income, deduct it as a business expense on
+Schedule C (Form 1040) or Schedule F (Form
+1040). If you reported it as a capital gain, de-
+duct it as a capital loss as explained in the In-
+structions for Schedule D (Form 1040). If you
+reported it as wages, unemployment compen-
+sation, or other nonbusiness income, you may
+be able to deduct it as an other itemized deduc-
+tion if the amount repaid is over $3,000.
+Caution: For tax years beginning after
+2017, you can no longer claim any miscellane-
+ous itemized deductions; so, if the amount re-
+paid was $3,000 or less, you aren’t able to de-
+duct it from your income in the year you repaid
+it.
+Repaid social security benefits. If you re-
+paid social security or equivalent railroad retire-
+ment benefits, see Pub. 915.
+Repayment over $3,000. If the amount you
+repaid was more than $3,000, you can deduct
+the repayment as an other itemized deduction
+on Schedule A (Form 1040), line 16, if you in-
+cluded the income under a claim of right. This
+means that at the time you included the income,
+it appeared that you had an unrestricted right to
+it. However, you can choose to take a credit for
+the year of repayment. Figure your tax under
+both methods and compare the results. Use the
+method (deduction or credit) that results in less
+tax.
+Caution: When determining whether the
+amount you repaid was less than $3,000, con-
+sider the total amount being repaid on the re-
+turn. Each instance of repayment isn’t consid-
+ered separately.
+Method 1. Figure your tax for the year of
+repayment claiming a deduction for the repaid
+amount.
+Method 2. Figure your tax for the year of
+repayment claiming a credit for the repaid
+amount. Follow these steps.
+1. Figure your tax for the year of repayment
+without deducting the repaid amount.
+2. Refigure your tax from the earlier year
+without including in income the amount
+you repaid in the year of repayment.
+3. Subtract the tax in (2) from the tax shown
+on your return for the earlier year. This is
+the credit.
+4. Subtract the answer in (3) from the tax for
+the year of repayment figured without the
+deduction (step 1).
+If method 1 results in less tax, deduct the
+amount repaid. If method 2 results in less tax,
+claim the credit figured in (3) above on Form
+1040 or 1040-SR. (If the year of repayment is
+2024, and you’re taking the credit, enter the
+credit on Schedule 3 (Form 1040), line 13b, and
+see the instructions for it.)
+Example 40. For 2024, you filed a return
+and reported your income on the cash method.
+In 2025, you repaid $5,000 included in your
+2024 income under a claim of right. Your filing
+status in 2025 and 2024 is single. Your income
+and tax for both years are as follows.
+2024
+With income Without income
+Taxable
+income $15,000 $10,000
+Tax $1,571 $1,003
+2025
+Without deduction With deduction
+Taxable
+income $49,950 $44,950
+Tax $5,903 $5,156
+Your tax under method 1 is $5,156. Your tax
+under method 2 is $5,903, figured as follows.
+36 Publication 525 (2025)
+
+--- PDF page 37 of 42 ---
+
+Tax previously determined for 2024 . . . . . . . $1,571
+Less: Tax as refigured . . . . . . . . . . . . . . . . − 1,003
+Decrease in 2024 tax . . . . . . . . . . . . $ 568
+Regular tax liability for 2025 . . . . . . . . . . . . $5,903
+Less: Decrease in 2024 tax . . . . . . . . . . . . − 568
+Refigured tax for 2025 . . . . . . . . . . . $5,335
+You pay less tax using method 1, so you should
+take a deduction for the repayment in 2025.
+Repaid wages subject to social security
+and Medicare taxes. If you had to repay an
+amount that you included in your wages or com-
+pensation in an earlier year on which social se-
+curity, Medicare, or tier 1 RRTA tax was paid,
+ask your employer to refund the excess amount
+to you. If the employer refuses to refund the
+taxes, ask for a statement indicating the amount
+of the overcollection to support your claim. File
+a claim for refund using Form 843.
+Repaid wages subject to Additional Medi-
+care Tax. Employers can’t make an adjust-
+ment or file a claim for refund for Additional
+Medicare Tax withholding when there is a re-
+payment of wages received by an employee in a
+prior year because the employee determines li-
+ability for Additional Medicare Tax on the em-
+ployee’s income tax return for the prior year. If
+you had to repay an amount that you included in
+your wages or compensation in an earlier year,
+and on which Additional Medicare Tax was
+paid, you may be able to recover the Additional
+Medicare Tax paid on the amount. To recover
+Additional Medicare Tax on the repaid wages or
+compensation, you must file Form 1040-X for
+the prior year in which the wages or compensa-
+tion was originally received. See the Instruc-
+tions for Form 1040-X.
+Repayment rules don’t apply. This discus-
+sion doesn’t apply to:
+• Deductions for bad debts;
+• Deductions for theft losses due to criminal
+fraud or embezzlement in a transaction en-
+tered into for profit;
+• Deductions from sales to customers, such
+as returns and allowances, and similar
+items; or
+• Deductions for legal and other expenses of
+contesting the repayment.
+Year of deduction (or credit). If you use the
+cash method, you can take the deduction (or
+credit, if applicable) for the tax year in which you
+actually make the repayment. If you use any
+other accounting method, you can deduct the
+repayment or claim a credit for it only for the tax
+year in which it’s a proper deduction under your
+accounting method. For example, if you use an
+accrual method, you’re entitled to the deduction
+or credit in the tax year in which the obligation
+for the repayment accrues.
+How To Get Tax Help
+If you have questions about a tax issue; need
+help preparing your tax return; or want to down-
+load free publications, forms, or instructions, go
+to IRS.gov to find resources that can help you
+right away.
+Tax reform. Tax reform legislation impacting
+federal taxes, credits, and deductions was
+enacted in P.L. 119-21, commonly known as the
+One Big Beautiful Bill Act, on July 4, 2025. Go
+to IRS.gov/OBBB for more information and up-
+dates on how this legislation affects your taxes.
+Preparing and filing your tax return. After
+receiving all your wage and earnings state-
+ments (Forms W-2, W-2G, 1099-R, 1099-MISC,
+1099-NEC, etc.); unemployment compensation
+statements (by mail or in a digital format) or
+other government payment statements (Form
+1099-G); and interest, dividend, and retirement
+statements from banks and investment firms
+(Forms 1099), you have several options to
+choose from to prepare and file your tax return.
+You can prepare the tax return yourself, see if
+you qualify for free tax preparation, or hire a tax
+professional to prepare your return.
+Free options for tax preparation. Your op-
+tions for preparing and filing your return online
+or in your local community, if you qualify, include
+the following.
+• Free File. This program lets you prepare
+and file your federal individual income tax
+return for free using software or Free File
+Fillable Forms. However, state tax prepara-
+tion may not be available through Free File.
+Go to IRS.gov/FreeFile to see if you qualify
+for free online federal tax preparation, e-fil-
+ing, and direct deposit or payment options.
+• VITA. The Volunteer Income Tax Assis-
+tance (VITA) program offers free tax help to
+people with low-to-moderate incomes, per-
+sons with disabilities, and limited-Eng-
+lish-speaking taxpayers who need help
+preparing their own tax returns. Go to
+IRS.gov/VITA, download the free IRS2Go
+app, or call 800-906-9887 for information
+on free tax return preparation.
+• TCE. The Tax Counseling for the Elderly
+(TCE) program offers free tax help for all
+taxpayers, particularly those who are 60
+years of age and older. TCE volunteers
+specialize in answering questions about
+pensions and retirement-related issues
+unique to seniors. Go to IRS.gov/TCE or
+download the free IRS2Go app for informa-
+tion on free tax return preparation.
+• MilTax. Members of the U.S. Armed
+Forces and qualified veterans may use Mil-
+Tax, a free tax service offered by the De-
+partment of Defense through Military One-
+Source. For more information, go to
+MilitaryOneSource (MilitaryOneSource.mil/
+MilTax).
+Also, the IRS offers Free Fillable Forms,
+which can be completed online and then
+e-filed regardless of income.
+Using online tools to help prepare your re-
+turn. Go to IRS.gov/Tools for the following.
+• The Earned Income Tax Credit Assistant
+(IRS.gov/EITCAssistant) determines if
+you’re eligible for the earned income credit
+(EITC).
+• The Online EIN Application (IRS.gov/EIN)
+helps you get an employer identification
+number (EIN) at no cost.
+• The Tax Withholding Estimator (IRS.gov/
+W4App) makes it easier for you to estimate
+the federal income tax you want your em-
+ployer to withhold from your paycheck.
+This is tax withholding. See how your with-
+holding affects your refund, take-home pay,
+or tax due.
+• The Sales Tax Deduction Calculator
+(IRS.gov/SalesTax) figures the amount you
+can claim if you itemize deductions on
+Schedule A (Form 1040).
+Getting answers to your tax ques-
+tions. On IRS.gov, you can get
+up-to-date information on current
+events and changes in tax law.
+• IRS.gov/Help: A variety of tools to help you
+get answers to some of the most common
+tax questions.
+• IRS.gov/ITA: The Interactive Tax Assistant,
+a tool that will ask you questions and,
+based on your input, provide answers on a
+number of tax topics.
+• IRS.gov/Forms: Find forms, instructions,
+and publications. You will find details on
+the most recent tax changes and interac-
+tive links to help you find answers to your
+questions.
+• You may also be able to access tax infor-
+mation in your e-filing software.
+Need someone to prepare your tax return?
+There are various types of tax return preparers,
+including enrolled agents, certified public ac-
+countants (CPAs), accountants, and many oth-
+ers who don’t have professional credentials. If
+you choose to have someone prepare your tax
+return, choose that preparer wisely. A paid tax
+preparer is:
+• Primarily responsible for the overall sub-
+stantive accuracy of your return,
+• Required to sign the return, and
+• Required to include their preparer tax iden-
+tification number (PTIN).
+Although the tax preparer always signs
+the return, you’re ultimately responsible
+for providing all the information re-
+quired for the preparer to accurately prepare
+your return and for the accuracy of every item
+reported on the return. Anyone paid to prepare
+tax returns for others should have a thorough
+understanding of tax matters. For more informa-
+tion on how to choose a tax preparer, go to Tips
+for Choosing a Tax Preparer on IRS.gov.
+Employers can register to use Business
+Services Online. The Social Security Adminis-
+tration (SSA) offers online service at SSA.gov/
+employer for fast, free, and secure W-2 filing op-
+tions to CPAs, accountants, enrolled agents,
+and individuals who process Form W-2, Wage
+and Tax Statement; and Form W-2c, Corrected
+Wage and Tax Statement.
+Business tax account. If you are a sole pro-
+prietor, a partnership, an S corporation, a C cor-
+poration, or a single-member limited liability
+company (LLC), you can view your tax informa-
+tion on record with the IRS and do more with a
+business tax account. Go to IRS.gov/
+BusinessAccount for more information.
+IRS social media. Go to IRS.gov/SocialMedia
+to see the various social media tools the IRS
+uses to share the latest information on taxCAUTION
+!
+Publication 525 (2025) 37
+
+--- PDF page 38 of 42 ---
+
+changes, scam alerts, initiatives, products, and
+services. At the IRS, privacy and security are
+our highest priority. We use these tools to share
+public information with you. Don’t post your so-
+cial security number (SSN) or other confidential
+information on social media sites. Always pro-
+tect your identity when using any social net-
+working site.
+The following IRS YouTube channels provide
+short, informative videos on various tax-related
+topics in English, and ASL.
+• Youtube.com/irsvideos.
+• Youtube.com/irsvideosASL.
+Online tax information in other languages.
+You can find information on IRS.gov/
+MyLanguage if English isn’t your native lan-
+guage.
+Over-the-Phone Interpreter (OPI) Service.
+The IRS offers the OPI Service to taxpayers
+needing language interpretation. The OPI Serv-
+ice is available at Taxpayer Assistance Centers
+(TACs), most IRS offices, and every VITA/TCE
+tax return site. This service is available in Span-
+ish, Mandarin, Cantonese, Korean, Vietnam-
+ese, Russian, and Haitian Creole.
+Accessibility Helpline available for taxpay-
+ers with disabilities. Taxpayers who need in-
+formation about accessibility services can call
+833-690-0598. The Accessibility Helpline can
+answer questions related to current and future
+accessibility products and services available in
+alternative media formats (for example,
+braille-ready, large print, audio, etc.). The Ac-
+cessibility Helpline does not have access to
+your IRS account. For help with tax law, refunds,
+or account-related issues, go to IRS.gov/
+LetUsHelp.
+Alternative media preference. Form 9000,
+Alternative Media Preference, or Form
+9000(SP) allows you to elect to receive certain
+types of written correspondence in the following
+formats.
+• Standard Print.
+• Large Print.
+• Braille.
+• Audio (MP3).
+• Plain Text File (TXT).
+• Braille-Ready File (BRF).
+Disasters. Go to IRS.gov/DisasterRelief to re-
+view the available disaster tax relief.
+Getting tax forms and publications. Go to
+IRS.gov/Forms to view, download, or print all
+the forms, instructions, and publications you
+may need. Or you can go to IRS.gov/
+OrderForms to place an order.
+Mobile-friendly forms. You’ll need an IRS
+Online Account (OLA) to complete mo-
+bile-friendly forms that require signatures. You’ll
+have the option to submit your form(s) online or
+download a copy for mailing. You’ll need scans
+of your documents to support your submission.
+Go to IRS.gov/MobileFriendlyForms for more in-
+formation.
+Getting tax publications and instructions in
+eBook format. Download and view most tax
+publications and instructions (including the In-
+structions for Form 1040) on mobile devices as
+eBooks at IRS.gov/eBooks.
+IRS eBooks have been tested using Apple’s
+iBooks for iPad. Our eBooks haven’t been tes-
+ted on other dedicated eBook readers, and
+eBook functionality may not operate as inten-
+ded.
+Access your online account (individual tax-
+payers only). Go to IRS.gov/Account to se-
+curely access information about your federal tax
+account.
+• View the amount you owe and a break-
+down by tax year.
+• See payment plan details or apply for a
+new payment plan.
+• Make a payment or view 5 years of pay-
+ment history and any pending or sched-
+uled payments.
+• Access your tax records, including key
+data from your most recent tax return, and
+transcripts.
+• View digital copies of select notices from
+the IRS.
+• Approve or reject authorization requests
+from tax professionals.
+Get a transcript of your return. With an on-
+line account, you can access a variety of infor-
+mation to help you during the filing season. You
+can get a transcript, review your most recently
+filed tax return, and get your adjusted gross in-
+come. Create or access your online account at
+IRS.gov/Account.
+Tax Pro Account. This tool lets your tax pro-
+fessional submit an authorization request to ac-
+cess your individual taxpayer IRS OLA. For
+more information, go to IRS.gov/
+TaxProAccount.
+Using direct deposit. The safest and easiest
+way to receive a tax refund is to e-file and
+choose direct deposit, which securely and elec-
+tronically transfers your refund directly into your
+financial account. Direct deposit also avoids the
+possibility that your check could be lost, stolen,
+destroyed, or returned undeliverable to the IRS.
+Eight in 10 taxpayers use direct deposit to re-
+ceive their refunds. If you don’t have a bank ac-
+count, go to IRS.gov/DirectDeposit for more in-
+formation on where to find a bank or credit
+union that can open an account online.
+Reporting and resolving your tax-related
+identity theft issues.
+• Tax-related identity theft happens when
+someone steals your personal information
+to commit tax fraud. Your taxes can be af-
+fected if your SSN is used to file a fraudu-
+lent return or to claim a refund or credit.
+• The IRS doesn’t initiate contact with tax-
+payers by email, text messages (including
+shortened links), telephone calls, or social
+media channels to request or verify per-
+sonal or financial information. This includes
+requests for personal identification num-
+bers (PINs), passwords, or similar informa-
+tion for credit cards, banks, or other finan-
+cial accounts.
+• Go to IRS.gov/IdentityTheft, the IRS Iden-
+tity Theft Central webpage, for information
+on identity theft and data security protec-
+tion for taxpayers, tax professionals, and
+businesses. If your SSN has been lost or
+stolen or you suspect you’re a victim of
+tax-related identity theft, you can learn
+what steps you should take.
+• Get an Identity Protection PIN (IP PIN). IP
+PINs are six-digit numbers assigned to tax-
+payers to help prevent the misuse of their
+SSNs on fraudulent federal income tax re-
+turns. When you have an IP PIN, it pre-
+vents someone else from filing a tax return
+with your SSN. To learn more, go to
+IRS.gov/IPPIN.
+Ways to check on the status of your refund.
+• Go to IRS.gov/Refunds.
+• Download the official IRS2Go app to your
+mobile device to check your refund status.
+• Call the automated refund hotline at
+800-829-1954.
+The IRS can’t issue refunds before
+mid-February for returns that claimed
+the EITC or the additional child tax
+credit (ACTC). This applies to the entire refund,
+not just the portion associated with these cred-
+its.
+Making a tax payment. The IRS recommends
+paying electronically whenever possible. Op-
+tions to pay electronically are included in the list
+below. Payments of U.S. tax must be remitted to
+the IRS in U.S. dollars. Digital assets are not
+accepted. Go to IRS.gov/Payments for informa-
+tion on how to make a payment using any of the
+following options.
+• IRS Direct Pay: Pay taxes from your bank
+account. It’s free and secure, and no
+sign-in is required. You can change or can-
+cel within 2 days of scheduled payment.
+• Debit Card, Credit Card, or Digital Wallet:
+Choose an approved payment processor
+to pay online or by phone.
+• Electronic Funds Withdrawal: Schedule a
+payment when filing your federal taxes us-
+ing tax return preparation software or
+through a tax professional.
+• Electronic Federal Tax Payment System:
+This is the best option for businesses. En-
+rollment is required.
+• Check or Money Order: Mail your payment
+to the address listed on the notice or in-
+structions.
+• Cash: You may be able to pay your taxes
+with cash at a participating retail store.
+• Same-Day Wire: You may be able to do
+same-day wire from your financial institu-
+tion. Contact your financial institution for
+availability, cost, and time frames.
+Note: The IRS uses the latest encryption
+technology to ensure that the electronic pay-
+ments you make online, by phone, or from a
+mobile device using the IRS2Go app are safe
+and secure. Paying electronically is quick and
+easy.CAUTION
+!
+38 Publication 525 (2025)

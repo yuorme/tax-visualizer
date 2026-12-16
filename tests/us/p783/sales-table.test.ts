@@ -229,7 +229,10 @@ test("joint repayments stop at zero combined benefits for Schedule R and table i
   second.railroadEquivalentBenefits.nontaxable = -4000;
   assert.equal(calculate(s, candidate(), data.federal).adjustedGrossIncome, 20000);
   second.railroadEquivalentBenefits.nontaxable = -4000.01;
-  assert.throws(() => calculate(s, candidate(), data.federal), /prior-year taxable amounts.*#790/);
+  assert.throws(
+    () => calculate(s, candidate(), data.federal),
+    /Enter the part of the excess benefit repayment included in earlier years' income \(#865\)/,
+  );
 });
 
 test("an omitted Box 5 can hide a material prior-year repayment even with spending entered", () => {
@@ -238,7 +241,8 @@ test("an omitted Box 5 can hide a material prior-year repayment even with spendi
   const adult = s.filingUnit.adults[0];
   adult.age = 62;
   adult.socialSecurityBenefits = { gross: 1000, taxable: 0 };
-  const repayment = /prior-year taxable amounts.*#790/;
+  const repayment =
+    /(to check for an excess repayment previously included in income|repayment included in earlier years' income) \(#865\)/;
   for (const spending of [undefined, 1000]) {
     s.household.annualTaxableSpending = spending;
     for (const net of [undefined, -5000]) {
