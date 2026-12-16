@@ -1,0 +1,399 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
+import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
+import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
+import { blockers, checkJurisdiction, editedScenario, profileScenario } from "../../../src/us/publication/check.ts";
+import { loadProfiles, loadStatus } from "../../../src/us/publication/load.ts";
+import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
+import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
+import { viewSchema } from "../../../src/us/ui/topics/view.ts";
+import { complete, household, near, year } from "../p414-south-central/production.ts";
+import golden from "./dc-renter.json" with { type: "json" };
+
+const launch = loadProfiles(2026);
+const dcOnly = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-DC") };
+const rentEdit = launch.editableInputs.edits.find(e => e.id === "rent");
+assert.ok(rentEdit, "rent edit must exist in profiles.yaml");
+
+const saved = (s: UsScenario) => parseScenario(JSON.parse(JSON.stringify(s)));
+const cents = (n: number | null) => Number(n?.toFixed(2));
+const credits = createStateCreditCalculator({ federalData: year.federal });
+
+function assertGap(s: UsScenario, path: string) {
+  for (const variant of [s, saved(s)]) {
+    const bar = calculateHousehold(variant, dcOnly).results[0];
+    assert.equal(bar.tax.eligibleForRanking, false);
+    assert.equal(bar.tax.netYearlyTax, null);
+    assert.equal(bar.incomeTax.status, "incomplete");
+    assert.ok(
+      bar.incomeTax.gaps.some(g => g.path === path),
+      `expected gap ${path}, got ${JSON.stringify(bar.incomeTax.gaps)}`,
+    );
+  }
+}
+
+function filedScheduleH(s: UsScenario, overrideData = dcOnly) {
+  const calc = calculateHousehold(s, overrideData);
+  const [result] = calc.results;
+  assert.equal(calc.quantities.workers.status, "complete");
+  const baseInput = {
+    filingUnit: s.filingUnit,
+    workers: calc.quantities.workers.value,
+    quantities: calc.quantities,
+    data: overrideData.jurisdictions[0],
+    jurisdictionInputs: result.inputs,
+    elections: { federal: "standard" as const, state: "standard" as const },
+    pass: "final" as const,
+    federal: {
+      pass: "final" as const,
+      lines:
+        result.incomeTax.status === "complete"
+          ? result.incomeTax.value.federal
+          : {
+              adjustedGrossIncome: s.filingUnit.adults.reduce(
+                (n, a) => n + a.grossAnnualWages + (a.annualQualifyingPension ?? 0),
+                0,
+              ),
+              modifiedAdjustedGrossIncome: s.filingUnit.adults.reduce(
+                (n, a) => n + a.grossAnnualWages + (a.annualQualifyingPension ?? 0),
+                0,
+              ),
+              deduction: 16100,
+              allowedSalt: 0,
+              taxableIncome: 0,
+              regularIncomeTax: 0,
+              alternativeMinimumTax: 0,
+              taxBeforeCredits: 0,
+              nonrefundableCredits: 0,
+              childTaxCredit: 0,
+              otherDependentCredit: 0,
+              additionalChildTaxCredit: 0,
+              earnedIncomeCredit: 0,
+              otherRefundableCredits: 0,
+              netIncomeTax: 0,
+              additionalLines: {},
+            },
+    },
+    federalTaxSubtraction: 0,
+  };
+  const base = calculateStateBase(baseInput);
+  assert.equal(base.status, "complete");
+  const schedule = calculateStateSchedule({ ...baseInput, base: base.value[0] });
+  assert.equal(schedule.status, "complete");
+  const out = credits({ ...baseInput, base: base.value[0], schedule: schedule.value });
+  return out.status === "complete"
+    ? (out.value.refundableCredits.find(c => c.programId === "dc-schedule-h")?.amount ?? 0)
+    : out.gaps[0].path;
+}
+
+function dcRenter(
+  wages: number,
+  monthlyRent?: number,
+  options: {
+    age?: number;
+    months?: number;
+    subsidy?: UsScenario["housingSubsidyStatus"];
+    pension?: number;
+    januaryFirstBirthday?: boolean;
+    dcScheduleH?: NonNullable<UsScenario["homeOverrides"]>["dcScheduleH"];
+  } = {},
+) {
+  const s = household("US-DC", {
+    wages: [wages],
+    tenure: "renter",
+    entries: {
+      ...(monthlyRent !== undefined && { monthlyQualifyingRent: monthlyRent }),
+      ...(options.months !== undefined && { qualifyingRentMonths: options.months }),
+    },
+    ...(options.dcScheduleH && { overrides: { dcScheduleH: options.dcScheduleH } }),
+  });
+  const adult = s.filingUnit.adults[0];
+  if (options.age !== undefined) adult.age = options.age;
+  if (options.pension !== undefined) adult.annualQualifyingPension = options.pension;
+  if (options.januaryFirstBirthday) adult.januaryFirstBirthday = true;
+  if (options.subsidy !== undefined) s.housingSubsidyStatus = options.subsidy;
+  return parseScenario(s);
+}
+
+test("US-DC publication check clears qualifyingRentMonths and leaves only #928 housingSubsidyStatus plus #736", () => {
+  const result = checkJurisdiction(year, launch, "US-DC");
+  const grouped = blockers(result.findings, launch, "US-DC");
+  assert.deepEqual(
+    grouped.map(b => ({ check: b.check, path: b.path, issues: b.issues, profiles: b.profiles })),
+    [
+      {
+        check: "complete",
+        path: "quantities.housingSubsidyStatus",
+        issues: [928],
+        profiles: [
+          "hoh-child-care/renter",
+          "hoh-eitc-two-children/renter",
+          "hoh-one-child/renter",
+          "mfj-eitc-two-children/renter",
+          "single-eitc/renter",
+          "single/renter",
+        ],
+      },
+    ],
+  );
+  assert.deepEqual(
+    result.findings.filter(f => f.view === "edit:rent"),
+    [],
+  );
+  const status = loadStatus(2026).jurisdictions["US-DC"];
+  assert.deepEqual(
+    status.blockers.map(b => [b.check, b.path, b.issues]),
+    [
+      ["acceptance", "launch-profiles", [736]],
+      ["complete", "quantities.housingSubsidyStatus", [928]],
+    ],
+  );
+});
+
+test("US-DC single/renter edit:rent matches independent totals across full-year, interrupted, exempt and subsidized paths", () => {
+  const single = launch.profiles.find(p => p.id === "single");
+  assert.ok(single);
+  const claim = single.caseFacts?.find(f => f.jurisdiction === "US-DC" && f.tenure === "renter" && f.edit === "rent");
+  assert.ok(claim?.homeOverrides);
+  const base = profileScenario(single, "renter", "US-DC");
+  const edited = editedScenario(
+    { ...base, homeOverrides: { ...base.homeOverrides, ...claim.homeOverrides } },
+    rentEdit,
+  );
+  assert.ok(!("invalid" in edited));
+
+  const row = complete(edited, dcOnly);
+  assert.equal(row.bar.inputs.annualQualifyingRent.status, "available");
+  assert.equal(row.bar.inputs.annualQualifyingRent.value, 18000);
+  assert.equal(row.bar.inputs.annualQualifyingRent.origin, "User-entered");
+  assert.equal(row.credit("dc-schedule-h"), golden.editRent.fullYear.credit);
+  assert.equal(cents(row.bar.tax.netYearlyTax), golden.editRent.fullYear.total);
+
+  // Interrupted DC tenancy (no earlier DC rental or owner months): $1,404 swing to $0.
+  const interrupted = saved(edited);
+  assert.ok(interrupted.homeOverrides?.dcScheduleH);
+  interrupted.homeOverrides.dcScheduleH.priorDcRentalMonths = 0;
+  interrupted.homeOverrides.dcScheduleH.priorDcOwnerMonths = 0;
+  const zeroYear = complete(interrupted, dcOnly);
+  assert.equal(zeroYear.credit("dc-schedule-h"), golden.editRent.interrupted.credit);
+  assert.equal(cents(zeroYear.bar.tax.netYearlyTax), golden.editRent.interrupted.total);
+
+  // Tax-exempt / public housing: ineligible ($0).
+  const exempt = saved(edited);
+  assert.ok(exempt.homeOverrides?.dcScheduleH);
+  exempt.homeOverrides.dcScheduleH.taxablePrivateRental = false;
+  delete exempt.homeOverrides.dcScheduleH.annualRentalSupplement;
+  const exemptRow = complete(exempt, dcOnly);
+  assert.equal(exemptRow.credit("dc-schedule-h"), golden.editRent.taxExempt.credit);
+  assert.equal(cents(exemptRow.bar.tax.netYearlyTax), golden.editRent.taxExempt.total);
+
+  // Subsidized with $500 Title III supplement vs $0 (non-Title-III voucher) vs unsubsidized.
+  const titleIII = saved(edited);
+  titleIII.housingSubsidyStatus = "subsidized";
+  assert.ok(titleIII.homeOverrides?.dcScheduleH);
+  titleIII.homeOverrides.dcScheduleH.annualRentalSupplement = 500;
+  const titleIIIRow = complete(titleIII, dcOnly);
+  assert.equal(titleIIIRow.credit("dc-schedule-h"), golden.editRent.titleIII500.credit);
+  assert.equal(cents(titleIIIRow.bar.tax.netYearlyTax), golden.editRent.titleIII500.total);
+
+  const voucher = saved(edited);
+  voucher.housingSubsidyStatus = "subsidized";
+  const voucherRow = complete(voucher, dcOnly);
+  assert.equal(voucherRow.credit("dc-schedule-h"), golden.editRent.fullYear.credit);
+  assert.equal(cents(voucherRow.bar.tax.netYearlyTax), golden.editRent.fullYear.total);
+
+  const unsubsidized = saved(edited);
+  unsubsidized.housingSubsidyStatus = "unsubsidized";
+  assert.ok(unsubsidized.homeOverrides?.dcScheduleH);
+  delete unsubsidized.homeOverrides.dcScheduleH.annualRentalSupplement;
+  const unsubRow = complete(unsubsidized, dcOnly);
+  assert.equal(unsubRow.credit("dc-schedule-h"), golden.editRent.fullYear.credit);
+  assert.equal(cents(unsubRow.bar.tax.netYearlyTax), golden.editRent.fullYear.total);
+});
+
+test("DC renter <= $15 immaterial spread bound on unknown and subsidized rent (household and filed)", () => {
+  for (const subsidy of [undefined, "unknown", "subsidized"] as const) {
+    // AGI $50,025 (4% = $2,001), entered $840/mo ($10,080 × 20% = $2,016): max award $15 <= $15.
+    const at15 = dcRenter(50025, 840, { months: 12, subsidy });
+    const row15 = complete(at15, dcOnly);
+    assert.equal(row15.credit("dc-schedule-h"), golden.materiality.wholeDollar15.credit);
+    near(row15.bar.tax.netYearlyTax, golden.materiality.wholeDollar15.total, "at $15");
+    assert.equal(filedScheduleH(at15), 0);
+
+    // AGI $50,000 (4% = $2,000), entered $840/mo ($2,016): max award $16 > $15 -> gap.
+    const at16 = dcRenter(50000, 840, { months: 12, subsidy });
+    assertGap(at16, "quantities.housingSubsidyStatus");
+    assert.equal(filedScheduleH(at16), "quantities.housingSubsidyStatus");
+  }
+
+  // Confirmed unsubsidized earns the exact $15 and $16 credits.
+  const confirmed15 = complete(dcRenter(50025, 840, { months: 12, subsidy: "unsubsidized" }), dcOnly);
+  assert.equal(confirmed15.credit("dc-schedule-h"), golden.materiality.wholeDollar15.confirmedCredit);
+  near(confirmed15.bar.tax.netYearlyTax, golden.materiality.wholeDollar15.confirmedTotal, "confirmed $15");
+
+  const confirmed16 = complete(dcRenter(50000, 840, { months: 12, subsidy: "unsubsidized" }), dcOnly);
+  assert.equal(confirmed16.credit("dc-schedule-h"), golden.materiality.wholeDollar16Confirmed.credit);
+  near(confirmed16.bar.tax.netYearlyTax, golden.materiality.wholeDollar16Confirmed.total, "confirmed $16");
+});
+
+test("DC renter exact .50 half-up rounding at the $15 / $16 materiality boundary", () => {
+  // 5% band: entered $1,090/mo -> $13,080 × 20% = $2,616.
+  // At $52,030: 5% = $2,601.50 -> excess $14.50 rounds half-up to $15 (completes with $0).
+  const half15 = dcRenter(52030, 1090, { months: 12 });
+  const row15 = complete(half15, dcOnly);
+  assert.equal(row15.credit("dc-schedule-h"), golden.materiality.halfUp15.credit);
+  near(row15.bar.tax.netYearlyTax, golden.materiality.halfUp15.total, "half-up $15");
+  assert.equal(filedScheduleH(half15), 0);
+
+  const confirmed15 = complete(dcRenter(52030, 1090, { months: 12, subsidy: "unsubsidized" }), dcOnly);
+  assert.equal(confirmed15.credit("dc-schedule-h"), golden.materiality.halfUp15.confirmedCredit);
+  near(confirmed15.bar.tax.netYearlyTax, golden.materiality.halfUp15.confirmedTotal, "confirmed half-up $15");
+
+  // At $52,010: 5% = $2,600.50 -> excess $15.50 rounds half-up to $16 (incomplete).
+  const half16 = dcRenter(52010, 1090, { months: 12 });
+  assertGap(half16, "quantities.housingSubsidyStatus");
+  assert.equal(filedScheduleH(half16), "quantities.housingSubsidyStatus");
+
+  const confirmed16 = complete(dcRenter(52010, 1090, { months: 12, subsidy: "unsubsidized" }), dcOnly);
+  assert.equal(confirmed16.credit("dc-schedule-h"), golden.materiality.halfUp16Confirmed.credit);
+  near(confirmed16.bar.tax.netYearlyTax, golden.materiality.halfUp16Confirmed.total, "confirmed half-up $16");
+});
+
+test("DC renter statutory cap minus Title III supplement bounds $15 vs $16 even without entered rent", () => {
+  // Cap is $1,475. Supplement $1,460 leaves at most $15; $1,459 leaves up to $16.
+  for (const taxablePrivateRental of [undefined, true] as const) {
+    const at15 = dcRenter(50000, undefined, {
+      months: 12,
+      subsidy: "subsidized",
+      dcScheduleH: {
+        ...(taxablePrivateRental !== undefined && { taxablePrivateRental }),
+        annualRentalSupplement: 1460,
+      },
+    });
+    assert.equal(complete(at15, dcOnly).credit("dc-schedule-h"), 0);
+    assert.equal(filedScheduleH(at15), 0);
+
+    const at16 = dcRenter(50000, undefined, {
+      months: 12,
+      subsidy: "subsidized",
+      dcScheduleH: {
+        ...(taxablePrivateRental !== undefined && { taxablePrivateRental }),
+        annualRentalSupplement: 1459,
+      },
+    });
+    const expectedGap = taxablePrivateRental ? "quantities.monthlyQualifyingRent" : "quantities.housingSubsidyStatus";
+    assertGap(at16, expectedGap);
+    assert.equal(filedScheduleH(at16), expectedGap);
+  }
+});
+
+test("DC renter immaterial bound respects former-home ownership and program rules", () => {
+  // Prior owner months confirmed 0: missing priorDcRentalMonths or finalDcRentalMonths is bounded by $15.
+  const noPrior15 = dcRenter(50025, 840, {
+    subsidy: "unsubsidized",
+    dcScheduleH: { finalDcRentalMonths: 6, priorDcOwnerMonths: 0 },
+  });
+  assert.equal(complete(noPrior15, dcOnly).credit("dc-schedule-h"), 0);
+  assert.equal(filedScheduleH(noPrior15), 0);
+
+  const noPrior16 = dcRenter(50000, 840, {
+    subsidy: "unsubsidized",
+    dcScheduleH: { finalDcRentalMonths: 6, priorDcOwnerMonths: 0 },
+  });
+  assertGap(noPrior16, "dcScheduleH.priorDcRentalMonths");
+  assert.equal(filedScheduleH(noPrior16), "dcScheduleH.priorDcRentalMonths");
+
+  const missingFinal15 = dcRenter(50025, 840, {
+    subsidy: "unsubsidized",
+    dcScheduleH: { priorDcOwnerMonths: 0 },
+  });
+  assert.equal(complete(missingFinal15, dcOnly).credit("dc-schedule-h"), 0);
+  assert.equal(filedScheduleH(missingFinal15), 0);
+
+  const missingFinal16 = dcRenter(50000, 840, {
+    subsidy: "unsubsidized",
+    dcScheduleH: { priorDcOwnerMonths: 0 },
+  });
+  assertGap(missingFinal16, "dcScheduleH.finalDcRentalMonths");
+
+  // Unknown prior owner months: NEVER swallowed even when Schedule H max award is <= $15.
+  assertGap(dcRenter(50025, 840, { months: 10, subsidy: "unsubsidized" }), "quantities.qualifyingRentMonths");
+  assertGap(
+    dcRenter(50025, 840, {
+      subsidy: "unsubsidized",
+      dcScheduleH: { finalDcRentalMonths: 6, priorDcRentalMonths: 0 },
+    }),
+    "dcScheduleH.priorDcOwnerMonths",
+  );
+
+  // Structural program misconfiguration (annualize-final-dc-lease=false) is never swallowed.
+  const badProgram = structuredClone(dcOnly);
+  const hc = badProgram.jurisdictions[0].housingCredits;
+  assert.equal(hc.status, "available");
+  const prog = hc.programs.find(p => p.id === "dc-schedule-h");
+  assert.ok(prog);
+  prog.params["annualize-final-dc-lease"] = false;
+  assert.equal(filedScheduleH(noPrior15, badProgram), "dcScheduleH.finalDcRentalMonths");
+});
+
+test("DC renter immaterial spread combines with unclassified survivor pension at exact $15 / $16 boundary", () => {
+  // Age 62, $150 unclassified pension -> $9 DC tax spread. Entered $837/mo -> $10,044 × 20% = $2,009.
+  // Wages $49,925 + $150 = $50,075 (4% = $2,003): max H = $6; combined $6 + $9 = $15 -> completes.
+  const at15 = dcRenter(49925, 837, { age: 62, months: 12, pension: 150 });
+  const row15 = complete(at15, dcOnly);
+  assert.equal(row15.credit("dc-schedule-h"), golden.materiality.combined15.credit);
+  near(row15.bar.tax.netYearlyTax, golden.materiality.combined15.total, "combined $15");
+
+  // Wages $49,900 + $150 = $50,050 (4% = $2,002): max H = $7; combined $7 + $9 = $16 -> incomplete.
+  const at16 = dcRenter(49900, 837, { age: 62, months: 12, pension: 150 });
+  assertGap(at16, "annualQualifyingPension");
+});
+
+test("DC non-senior $67,600 ceiling and January 1 age-70 renter materiality boundaries", () => {
+  // Entered $1,415/mo -> $16,980 × 20% = $3,396. At $67,600 (5% = $3,380): max H = $16 -> gap.
+  assertGap(dcRenter(67600, 1415, { months: 12 }), "quantities.housingSubsidyStatus");
+  // At $67,601: over non-senior cap -> H = $0, completes.
+  const overCap = complete(dcRenter(67601, 1415, { months: 12 }), dcOnly);
+  assert.equal(overCap.credit("dc-schedule-h"), golden.materiality.overOrdinaryCap.credit);
+  near(overCap.bar.tax.netYearlyTax, golden.materiality.overOrdinaryCap.total, "over $67,600 cap");
+
+  // January 1 70th birthday at $80,050 (3% = $2,401.50), unknown subsidy:
+  // $1,006/mo -> $12,072 × 20% = $2,414; $2,414 - $2,401.50 = $12.50 -> $13 <= $15 -> completes.
+  const jan13 = complete(dcRenter(80050, 1006, { age: 69, januaryFirstBirthday: true, months: 12 }), dcOnly);
+  assert.equal(jan13.credit("dc-schedule-h"), golden.materiality.seniorJan1_13.credit);
+  near(jan13.bar.tax.netYearlyTax, golden.materiality.seniorJan1_13.total, "Jan 1 $13");
+
+  // $1,008/mo -> $12,096 × 20% = $2,419; $2,419 - $2,401.50 = $17.50 -> $18 > $15 -> incomplete.
+  assertGap(
+    dcRenter(80050, 1008, { age: 69, januaryFirstBirthday: true, months: 12 }),
+    "quantities.housingSubsidyStatus",
+  );
+});
+
+test("DC Home tooltips disclose Schedule H renter eligibility, vouchers, Title III supplements and the $15 bound", () => {
+  const s = dcRenter(50025, 840, { months: 12 });
+  const estimate = topicEstimate({ scenario: s, chartMembers: ["US-DC"] }, dcOnly);
+  const home = fieldsFor("Home", s, viewSchema.parse({}), estimate);
+  const hint = (id: string) => home.find(f => f.id === id)?.hint ?? "";
+
+  assert.match(hint("subsidy"), /Unsubsidized/);
+  assert.match(hint("subsidy"), /Subsidized/);
+  assert.match(hint("subsidy"), /Title III/);
+  assert.match(hint("subsidy"), /\$15/);
+  assert.match(hint("dcTaxableRental"), /Public housing/);
+  assert.match(hint("dcTaxableRental"), /exempt from DC real property tax/);
+  assert.match(hint("annualRentalSupplement"), /Title III/);
+  assert.match(hint("annualRentalSupplement"), /Housing Choice Vouchers/);
+  assert.match(hint("finalDcRentalMonths"), /full-year/i);
+  assert.match(hint("finalDcRentalMonths"), /annualized/i);
+  assert.match(hint("monthlyQualifyingRent"), /out-of-pocket rent/i);
+
+  // Non-DC home does not show DC-specific wording on shared subsidy or monthly rent fields.
+  const va = household("US-VA", { wages: [50025], tenure: "renter", entries: { monthlyQualifyingRent: 840 } });
+  const vaHome = fieldsFor("Home", va, viewSchema.parse({}));
+  assert.doesNotMatch(vaHome.find(f => f.id === "subsidy")?.hint ?? "", /DC Schedule H/);
+  assert.doesNotMatch(vaHome.find(f => f.id === "monthlyQualifyingRent")?.hint ?? "", /DC Schedule H/);
+});

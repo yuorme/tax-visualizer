@@ -531,27 +531,46 @@ export const districtCredits: CreditRegistry = {
       };
       const rentTax = (rent: number) =>
         Math.round(decimalProduct(Math.round(rent), percentage(params, "rent-property-tax-percent")));
-      if (renter) {
-        if (supplement >= maximum) return { amount: 0 };
-        const monthly = input.quantities.monthlyQualifyingRent;
-        if (monthly.status === "available" && monthly.origin === "User-entered") {
-          // Even a full qualifying year at the final lease cannot pay more than this.
-          const lowestRate = senior === true || income > ordinaryCap ? seniorRate : Math.min(ordinaryRate, seniorRate);
-          if (!award(rentTax(decimalProduct(monthly.value, entireYear)), lowestRate)) return { amount: 0 };
-        }
-      }
-      // The owner bill is net of bill relief. Schedule H is a separate income-tax refund.
-      const rent = renter
-        ? scheduleHRent(input, entireYear, params["annualize-final-dc-lease"] === true, readHousingAmount)
-        : 0;
-      const tax = renter
-        ? rentTax(rent)
-        : Math.round(readHousingAmount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
-      const ordinary = (value: number) => (income > ordinaryCap ? 0 : award(value, ordinaryRate));
       const uncertain = (common: number, other: number, error: CoverageError) => {
         if (Math.abs(common - other) > materiality.annualTaxUsd) throw error;
         return { amount: input.jurisdictionInputs.dcMaximumScheduleH ? Math.max(common, other) : common, evidence };
       };
+      let maxRentAward: number | undefined;
+      if (renter) {
+        if (supplement >= maximum) return { amount: 0 };
+        if (facts?.annualRentalSupplement !== undefined) maxRentAward = maximum - supplement;
+        const monthly = input.quantities.monthlyQualifyingRent;
+        if (monthly.status === "available" && monthly.origin === "User-entered") {
+          // Even a full qualifying year at the final lease cannot pay more than this.
+          const lowestRate = senior === true || income > ordinaryCap ? seniorRate : Math.min(ordinaryRate, seniorRate);
+          const byRent = award(rentTax(decimalProduct(monthly.value, entireYear)), lowestRate);
+          if (!byRent) return { amount: 0 };
+          maxRentAward = maxRentAward === undefined ? byRent : Math.min(maxRentAward, byRent);
+        }
+      }
+      // The owner bill is net of bill relief. Schedule H is a separate income-tax refund.
+      let rent = 0;
+      if (renter) {
+        try {
+          rent = scheduleHRent(input, entireYear, params["annualize-final-dc-lease"] === true, readHousingAmount);
+        } catch (error) {
+          if (
+            maxRentAward !== undefined &&
+            error instanceof CoverageError &&
+            (error.path === "quantities.housingSubsidyStatus" ||
+              error.path === "quantities.monthlyQualifyingRent" ||
+              (facts?.priorDcOwnerMonths !== undefined &&
+                (error.path === "dcScheduleH.priorDcRentalMonths" ||
+                  (error.path === "dcScheduleH.finalDcRentalMonths" && params["annualize-final-dc-lease"] === true))))
+          )
+            return uncertain(0, maxRentAward, error);
+          throw error;
+        }
+      }
+      const tax = renter
+        ? rentTax(rent)
+        : Math.round(readHousingAmount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
+      const ordinary = (value: number) => (income > ordinaryCap ? 0 : award(value, ordinaryRate));
       const payers = facts?.eligibleClaimantIds;
       const seniorAward = senior === false ? ordinary(tax) : award(tax, seniorRate);
       // A named adult may have no payment at all. Include zero even when both age readings pay the cap.
