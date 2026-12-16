@@ -17,8 +17,8 @@
     {
       "path": "data/us/2026/northeast/RI.yaml",
       "sha256": "2bbf89c9922199fa8fc267c53f994ce862e420b3cf5acb763022fcde057b554a",
-      "productionSha256": "78884b46c818071fd9d41c475d044909cd5276907403d5d6efdad10d04af782f",
-      "change": "Rhode Island Schedule I, https://github.com/yuorme/tax-visualizer/issues/766"
+      "productionSha256": "9510214ca7a35252d129a44fb4b8a952892a9170dd896d5c46612ea31f050de5",
+      "change": "Rhode Island Schedule I, https://github.com/yuorme/tax-visualizer/issues/766 and #859 senior returns"
     },
     {
       "path": "docs/verification/2026/sources/p4-ne-eia-fuel-2026.txt",

@@ -7,25 +7,31 @@ incomeTax:
     status: available
     programs:
       - id: ri-federal-agi-base
-        program: ri-federal-agi-base
+        program: ri-resident-base-v2
         stage: state-base
         effective:
           from: 2026-01-01
           through: 2026-12-31
         evidence:
           sources:
-            - p4-ne-ri-resident-2026
+            - p859-ri-instructions
+            - p859-ri-social
           vintage: "2026"
           basis: derived
           estimated: true
-          derivation: Use draft2026 ordinary wage-base description, corroborated by current law and final inflation
-            advisory. Recheck final return instructions.
+          derivation: Apply final instructions and the draft Schedule M line 1q worksheet (#696).
         filingStatuses:
           - single
           - head-of-household
           - married-filing-jointly
           - married-filing-separately
         params:
+          # Born on or before January 1, 1960, including the federal January 1 convention.
+          retirement-age: { status: available, value: 67, unit: years, evidence: &riRetirement { sources: [p859-ri-instructions], vintage: "2026", basis: published, estimated: false } }
+          retirement-joint: { status: available, value: 138100, unit: USD/year, evidence: *riRetirement }
+          retirement-other: { status: available, value: 110500, unit: USD/year, evidence: *riRetirement }
+          pension-limit: { status: available, value: 50000, unit: USD/year, evidence: *riRetirement }
+          social-decimals: { status: available, value: 4, unit: count, evidence: { sources: [p859-ri-social], vintage: "2026 draft", basis: derived, estimated: true, derivation: "Use the four printed decimal places on worksheet lines 10 and 12." } }
           starting-point: Federal AGI with RI ScheduleM modifications. Ordinary qualifying125 health and traditional401k
             exclusions follow federal wage treatment. State itemized deductions not permitted.
           standard-single-separate:
@@ -432,7 +438,7 @@ housingCredits:
   status: available
   programs:
     - id: ri-elderly-disabled-property
-      program: ri-elderly-disabled-property
+      program: ri-1040h-v1
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -690,10 +696,8 @@ housingCredits:
         eligibility: Full-year domiciliary, property taxable and rent/tax current, taxpayer/spouse65+ or receiving
           qualifyingSocialSecurity disability. Household income includes nontaxable resources; credit positive
           owner tax or20% rent less income-share, cap715; owner and renter awards are alternatives.
-        modelled-at-launch: false
-        not-yet-modelled: true
-        launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
-          computed. Retain statutory parameters for future implementation.
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Rhode Island municipal age, disability and blind exemptions
     - id: ri-residential-lead-credit
       program: ri-residential-lead-credit
       stage: housing-credit

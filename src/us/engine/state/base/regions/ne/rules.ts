@@ -23,6 +23,7 @@ import type {
   StateBaseRuleWithCandidates,
 } from "../../types.ts";
 
+import { connecticutSubtraction, rhodeIslandSubtraction } from "./ct-ri.ts";
 import { additionalStandard, maineSubtraction, massachusettsAdjustments, vermontSubtraction } from "./retirement.ts";
 
 const conforming = { section125: true, traditional401k: true, roth401k: false };
@@ -49,6 +50,11 @@ export const connecticut: StateBaseFormula = ({ input, program }) => {
   requireElection(input.elections.state, ["no-deduction"]);
   const p = program.params;
   const income = conformWages(input, conforming);
+  if (program.program === "ct-resident-base-v2") {
+    const retirement = connecticutSubtraction(input, p);
+    income.subtractions += retirement;
+    income.adjustedGrossIncome -= retirement;
+  }
   const rawSteps =
     excess(income.adjustedGrossIncome, number(p, "exemption-phaseout-over", "USD/year")) /
     positive(p, "exemption-phaseout-step", "USD/year");
@@ -233,6 +239,11 @@ export const rhodeIsland: StateBaseFormula = context => {
   requireElection(input.elections.state, ["standard"]);
   const p = program.params;
   const income = conformWages(input, conforming);
+  if (program.program === "ri-resident-base-v2") {
+    const retirement = rhodeIslandSubtraction(input, p);
+    income.subtractions += retirement;
+    income.adjustedGrossIncome -= retirement;
+  }
   const steps = Math.ceil(
     excess(income.adjustedGrossIncome, number(p, "phaseout-agi-start", "USD/year")) /
       positive(p, "phaseout-step", "USD/year"),

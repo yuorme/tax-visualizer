@@ -87,6 +87,8 @@ const verifiedBenefitBases = new Set([
   "pa-gross-compensation",
   "ny-resident-base-v2",
   "pa-resident-base-v2",
+  "ct-resident-base-v2",
+  "ri-resident-base-v2",
 ]);
 
 function verifiedZero(input: StateBaseInput): readonly StateTaxBase[] {
@@ -235,6 +237,8 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
           [
             "ny-resident-base-v2",
             "pa-resident-base-v2",
+            "ct-resident-base-v2",
+            "ri-resident-base-v2",
             "me-resident-base-v2",
             "ma-resident-base-v2",
             "vt-resident-base-v2",

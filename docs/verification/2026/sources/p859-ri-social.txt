@@ -1,0 +1,53 @@
+Title: Social Security Worksheet_Layout 1
+URL: https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/Social%20Security%20Worksheet_d.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: df90e770fdac8046919c54eb5b1b725cbb6afbf3070b9ead0fc0649eefc54826
+Publication date modified: 2026-11-07
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+_ . _ _ _ _
+_ . _ _ _ _
+State of Rhode Island Division of Taxation
+2026 Modification Worksheet
+Taxable Social Security Income Worksheet
+Enter your spouse’s date of birth, if applicable............................................................................................... 22
+Enter your Federal AGI from RI-1040 or RI-1040NR, line 1........................................................................... 33
+Enter your Filing Status.................................................................................................................................. 44
+5Were either you or your spouse born on or before 01/01/1960? If yes, check the box to the right.
+6
+5
+Filing status amount. Enter the amount from below that corresponds to your filing status on line 4.............6
+Single or head of household - $110,500
+Married filing separately - $110,500
+7Is your Federal AGI on line 3 less than the filing status amount on line 6? If yes, check the box to the right..7
+If you answered yes to both questions 5 and 7, continue to Step 2.
+Otherwise, STOP, you are not eligible for this modification.
+STEP 2: Modification Amount
+If you AND your spouse, if applicable, were born on or before 01/01/1960, enter 1.0000 on line 12 and skip lines 8 through 10.
+Amount of social security benefits from Federal Form 1040 or 1040-SR, line 6a.......................................... 88
+9Amount of line 8 attributed to the person born on or before 01/01/1960........................................................
+10
+9
+Eligible percentage of social security benefits. Divide line 9 by line 8...........................................................10
+Name Social security number
+MODIFICATION FOR TAXABLE SOCIAL SECURITY INCOME WORKSHEET
+Do not include amounts from Railroad Retirement Benefits on this worksheet.
+STEP 1: Eligibility
+Enter your date of birth................................................................................................................................... 11
+11Taxable amount of social security from Federal Form 1040 or 1040-SR, line 6b...........................................
+12
+11
+Eligible percentage. Enter the percentage from line 10, or 1.0000, whichever applies.................................
+13
+12
+Modification Amount. Multiply line 11 by line 12. Enter here and on Schedule M - page 1, line 1q.13
+NOTE: Use this worksheet to determine the amount, if any, of your Social Security modification on Schedule M, line 1q.
+Yes
+Yes
+Married filing jointly or qualifying widow(er) - $138,100
+Page 18DRAFT
+11/07/2026

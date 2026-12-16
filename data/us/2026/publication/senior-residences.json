@@ -44,6 +44,22 @@
     }
   },
   "jurisdictions": {
+    "US-CT": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 200000, "mills": 25 }],
+      "priorRefundIncome": 30000,
+      "sources": ["p4-ne-fix-ct-relief-opm-letter", "p4-ne-fix-ct-circuit-breaker-law", "p859-ct-instructions"],
+      "owner": "New 2025 Grand List claim paid in 2026. Full primary home at $200,000 assessed and 25 mills. Prior qualifying income $30,000. No local supplement or freeze. Ordinary pension.",
+      "renter": "Full prior year with $30,000 qualifying income and $12,000 qualifying rent and utilities. Timely age claim without aid or proration. Ordinary pension."
+    },
+    "US-RI": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 400000, "mills": 10 }],
+      "billCredit": 229.2,
+      "sources": ["p859-ri-local", "p4-ne-ri-housing-2026", "p859-ri-instructions"],
+      "owner": "Assumed $400,000 assessment at 10 mills with one $229.20 flat elderly credit. Tax current, whole home eligible, no other income or aid. Ordinary pension.",
+      "renter": "Full-year taxable home, current payments, all rent for occupancy. No assistance or additional household income. Ordinary pension."
+    },
     "US-MI": {
       "ordinaryPrivatePension": true,
       "levies": [{ "taxableValue": 100000, "mills": 30 }],

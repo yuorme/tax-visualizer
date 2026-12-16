@@ -1244,6 +1244,101 @@ export function fieldsFor(
         );
       });
     }
+    if (includes("US-CT")) {
+      numeric(
+        "ctRenterGrant",
+        "Connecticut renter grant received (USD)",
+        "money",
+        unit.ctRenterGrant,
+        undefined,
+        v => setOptional(unit, "ctRenterGrant", v),
+        "Enter the final payment for prior-year rent and utilities, including disability or survivor relief, even if you now own. Enter zero for no grant. Launch rentals assume an age claim only. Launch owners and younger workers without reported benefits assume no prior grant.",
+      );
+      if (
+        adults.some(a => a.railroadEquivalentBenefits?.taxable) &&
+        adults.some(a => a.socialSecurityBenefits?.taxable)
+      )
+        numeric(
+          "ctRailroadRemainder",
+          "Connecticut railroad benefits after line 41 (USD)",
+          "money",
+          unit.ctRailroadRemainder,
+          undefined,
+          v => setOptional(unit, "ctRailroadRemainder", v),
+          "Enter the taxable railroad equivalent benefits left for line 43 after the Social Security adjustment. Exclude line 5b pensions.",
+        );
+    }
+    if (includes("US-RI")) {
+      choice(
+        "riPropertyClaim",
+        "Rhode Island property relief",
+        unit.riPropertyClaim,
+        "Unknown",
+        [
+          ["eligible", "Eligible home, use age test"],
+          ["disabled", "Eligible home and Social Security disability"],
+          ["ineligible", "No eligible claim"],
+        ],
+        v =>
+          setOptional(
+            unit,
+            "riPropertyClaim",
+            v === "eligible" || v === "disabled" || v === "ineligible" ? v : undefined,
+          ),
+        "Confirm full-year domicile, taxable housing, current payments and a single timely household claim. Either spouse can qualify. Blindness alone does not establish disability.",
+      );
+      numeric(
+        "riAdditionalIncome",
+        "Other RI-1040H household income (USD)",
+        "money",
+        unit.riAdditionalIncome,
+        undefined,
+        v => setOptional(unit, "riAdditionalIncome", v),
+        "Include other residents’ income, untaxed pension amounts, assistance and other unreported line 32 receipts. Enter zero if none.",
+      );
+      const owner = s.tenure === "owner";
+      choice(
+        "riAdditionalMember",
+        "Other RI-1040H household members",
+        unit.riAdditionalMember?.toString(),
+        s.seniorResidence ? "No" : "Unknown",
+        yesNo,
+        v => setOptional(unit, "riAdditionalMember", v === "" ? undefined : v === "true"),
+        "Did anyone outside this return share your household during the year, even with no income? Exclude contracted tenants and boarders. We count both spouses and listed dependents with at least one whole month at home.",
+      );
+      if (adults.length === 1 && unit.dependents.length && unit.dependents.every(d => d.monthsInHome === 0))
+        choice(
+          "riPartialMonthMember",
+          "RI-1040H dependent at home for less than a month",
+          unit.riPartialMonthMember?.toString(),
+          "Unknown",
+          yesNo,
+          v => setOptional(unit, "riPartialMonthMember", v === "" ? undefined : v === "true"),
+          "Did any listed dependent with zero whole months at home share your household for part of a month? Choose Yes even for a few weeks with no income. Include their income while a member in other household income.",
+        );
+      if (owner)
+        numeric(
+          "riLandRent",
+          "RI-1040H annual rent for land under your home (USD)",
+          "money",
+          unit.riLandRent,
+          undefined,
+          v => setOptional(unit, "riLandRent", v),
+          "Enter qualifying land rent after assistance if you own a taxable home or trailer on leased land. Leave blank for no land rent. This affects line 2 only.",
+        );
+      const key = owner ? "riEligibleTax" : "riEligibleRent";
+      numeric(
+        key,
+        owner ? "RI-1040H line 2 including land rent equivalent (USD)" : "RI-1040H eligible annual rent (USD)",
+        "money",
+        unit[key],
+        undefined,
+        v => setOptional(unit, key, v),
+        owner
+          ? "Enter line 2 after ownership and aid adjustments, including the land rent equivalent. Leave blank to use the full property bill plus the qualifying land rent equivalent."
+          : "Enter only your household’s share after public assistance. Exclude furnishings and utilities. Blank with an eligible claim confirms the full entered payment.",
+      );
+    }
     if (includes("US-ME")) {
       if (s.tenure === "owner")
         numeric(
@@ -1870,6 +1965,8 @@ export function fieldsFor(
             delete adult.paLocalTaxablePension;
             delete adult.disabilityLine1h;
             delete adult.disabilityPayrollExempt;
+            delete adult.ctPension;
+            delete adult.riPension;
             delete adult.nyPension;
             delete adult.nyAfterBirthday;
             delete adult.paPension;
@@ -1951,6 +2048,8 @@ export function fieldsFor(
             delete adult.paLocalTaxablePension;
             delete adult.disabilityLine1h;
             delete adult.disabilityPayrollExempt;
+            delete adult.ctPension;
+            delete adult.riPension;
             delete adult.nyPension;
             delete adult.paPension;
             delete adult.nyAfterBirthday;
@@ -1959,6 +2058,8 @@ export function fieldsFor(
               adult.wvPension = "unclassified";
               adult.dePension = "unclassified";
               adult.mdPension = "unclassified";
+              adult.ctPension = "unclassified";
+              adult.riPension = "unclassified";
               adult.nyPension = "unclassified";
               adult.paPension = "unclassified";
               adult.gaPension = "unclassified";
@@ -2148,6 +2249,8 @@ export function fieldsFor(
           );
         }
         for (const [state, key] of [
+          ["US-CT", "ctPension"],
+          ["US-RI", "riPension"],
           ["US-NY", "nyPension"],
           ["US-PA", "paPension"],
           ["US-ME", "mePension"],
@@ -2180,6 +2283,8 @@ export function fieldsFor(
             key === "wvPension" ||
             key === "dePension" ||
             key === "mdPension" ||
+            key === "ctPension" ||
+            key === "riPension" ||
             key === "nyPension" ||
             key === "paPension" ||
             key === "gaPension" ||
@@ -2218,6 +2323,13 @@ export function fieldsFor(
               ["exempt", "Exempt NY or federal government pension"],
               ["ineligible", "Ineligible for exclusion"],
             );
+          if (state === "US-CT")
+            options.push(
+              ["ira", "Taxable non-Roth IRA"],
+              ["teacher", "Connecticut Teachers’ Retirement System"],
+              ["taxable", "Ineligible or Roth distribution"],
+            );
+          if (state === "US-RI") options.push(["ira", "IRA or other ineligible payment"]);
           if (state === "US-PA") options.push(["taxable", "Fully taxable after PA cost recovery"]);
           if (state === "US-CA") options.push(["survivor", "Defense Survivor Benefit Plan"]);
           if (state === "US-AR") options.push(["taxable", "Taxable early distribution"]);

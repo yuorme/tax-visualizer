@@ -54,6 +54,8 @@ const workerSchema = z.strictObject({
   disabilityPayrollExempt: z.boolean().optional(),
   paLocalTaxablePension: nonnegativeSchema.optional(),
   paTaxablePension: nonnegativeSchema.optional(),
+  ctPension: z.enum(["ordinary", "ira", "teacher", "military", "railroad", "taxable", "unclassified"]).optional(),
+  riPension: z.enum(["ordinary", "ira", "military", "railroad", "unclassified"]).optional(),
   nyPension: z.enum(["ordinary", "exempt", "railroad", "military", "ineligible", "unclassified"]).optional(),
   // Own qualifying payments received after the line 29 birthday, before the individual cap.
   nyAfterBirthday: nonnegativeSchema.optional(),
@@ -392,6 +394,16 @@ export const filingUnitSchema = z
     orRetirementHouseholdIncome: z.number().optional(),
     azSharedHome: z.boolean().optional(),
     // Maine pays deferred tax to the municipality. It is absent from the owner's cash bill.
+    ctRenterGrant: nonnegativeSchema.optional(),
+    ctRailroadRemainder: nonnegativeSchema.optional(),
+    riPropertyClaim: z.enum(["eligible", "disabled", "ineligible"]).optional(),
+    riAdditionalMember: z.boolean().optional(),
+    // A listed dependent can share the household for less than one whole month.
+    riPartialMonthMember: z.boolean().optional(),
+    riLandRent: nonnegativeSchema.optional(),
+    riAdditionalIncome: nonnegativeSchema.optional(),
+    riEligibleTax: nonnegativeSchema.optional(),
+    riEligibleRent: nonnegativeSchema.optional(),
     meDeferredTax: nonnegativeSchema.optional(),
     maEligiblePropertyTax: nonnegativeSchema.optional(),
     // Older saves recorded one service answer for the entire return.

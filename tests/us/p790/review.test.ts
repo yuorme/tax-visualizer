@@ -232,6 +232,7 @@ for (const [home, [state, total]] of Object.entries(g.otherStates)) {
 
 test("a railroad-only repayment cannot restore previously taxed CT income", () => {
   const s = renter("US-CT");
+  s.filingUnit.ctRenterGrant = 0;
   const a = s.filingUnit.adults[0];
   a.railroadEquivalentBenefits = a.socialSecurityBenefits;
   delete a.socialSecurityBenefits;
@@ -565,6 +566,7 @@ for (const home of ["US-CT", "US-UT"] as const) {
   test(`${home} SSA without repayments does not change a railroad repayment`, () => {
     const [tax, total] = final.railroad[home];
     const s = rail(home);
+    if (home === "US-CT") s.filingUnit.ctRenterGrant = 0;
     for (const gross of [0, 1000]) {
       s.filingUnit.adults[0].socialSecurityBenefits = { gross, taxable: 0, nontaxable: gross };
       for (const input of [s, saved(s)]) assert.equal(check(input, total).stateTaxes[0].netIncomeTax, tax);

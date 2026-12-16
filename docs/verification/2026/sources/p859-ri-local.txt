@@ -1,0 +1,94 @@
+Title: Property Tax Exemptions
+URL: https://barrington.ri.gov/471/Property-Tax-Exemptions
+Fetched: 2026-12-15
+SHA-256 of the original: 457fc7e55d3995d45cc7876c8e25f88d6f8bc6c1dfe67872dcb003f140dbf320
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Skip to Main Content
+
+Create a Website Account - Manage notification subscriptions, save form progress and more.
+
+- Website Sign In
+
+[image: 2024-Logo]
+
+[image: Search]
+
+- Home
+- Departments
+- Town Hall
+- Tax Assessor
+- Property Tax Exemptions
+
+# Property Tax Exemptions
+
+There are two types of Elderly Exemptions for age 65 & over. Property owners are eligible for one exemption per property. Applications are available early September and are Due October 31.
+
+An Income-Based Elderly exemption was added in 2017. Applicants need to file each year for the income-based exemption. There are twenty (20) different possible tax credits based on income level. The list of these exemption amounts can be found here.
+
+A Flat Rate Elderly exemption that is not income-based is available. After the initial application, you do not need to file the flat rate application every year. The current tax credit for the flat Elderly exemption is $229.20.
+
+100% Disabled: (Income based- same scale as Elderly). Applications Due March 31.
+
+Veteran's Exemption - RIGL 44-3-5.2 $445.78 Credit
+
+VETERAN 100% Disabled (service connected): $670.78 Credit
+
+Widow of a Veteran (not re-married): $445.78 Credit
+
+Gold Star Parent: $10,350.46 Credit
+
+Veteran Modified Housing (service-connected): veteran who lives in "specially adapted housing" 100% Exempt
+
+Gold Star Spouse: 100% Exempt
+
+Prisoner of War: $5,175.23 Credit
+
+All Veterans Exemption Applications Due March 15. Please call the Tax Assessor's Office at 247-1900 x3 for more information.
+
+Blind (certified by Ophthalmologist): $750
+
+Poverty or Infirmity Exemption RIGL 44-3-3 (16)
+
+To qualify for any of the above referenced exemptions, one must be a resident of the Town of Barrington. For further information contact the Assessor's Office. Applications are generally revised annually and some are only available during the application period.
+
+ALSO: RIGL 44-33-5: Property Tax Relief (State of Rhode Island: call 222-3934 for forms)
+
+[image: Footer Logo 2024]
+
+### Contact Us
+
+Town of Barrington
+283 County Road
+Barrington, RI 02806
+Phone: 401-247-1900
+Hours of Operation vary by department. Please visit the department's page or see Helpful Links.
+
+### Quick Links
+
+- Staff Directory
+- Barrington Public Schools
+- Department of Public Works (DPW)
+- Town Administration
+- Assessor's Database
+
+/QuickLinks.aspx
+
+### Helpful Links
+
+- Home
+- Hours of Operation and Holiday Closings
+- Site Map
+- Accessibility
+- Copyright Notices
+- Privacy Policy
+
+/QuickLinks.aspx
+
+Government Websites by CivicPlus®
+
+## Loading
+
+Loading
+[]

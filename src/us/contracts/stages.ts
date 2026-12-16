@@ -126,6 +126,7 @@ export interface JurisdictionInputs {
   /** Common facts or a fully repriced endpoint of the missing refundable claims. */
   northeastClaimBound?: "common" | "minimum" | "maximum";
   paExcludeLocalPension?: boolean;
+  northeastBenefitBound?: "low" | "high";
   northeastPensionBound?: "taxable" | "exempt";
   wiRestrictedRetirement?: boolean;
   wiMaximumTransport?: boolean;

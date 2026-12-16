@@ -1,13 +1,25 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
-import type { FilingUnit, UsScenario } from "../../contracts/household.ts";
+import { type FilingUnit, outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs } from "../../contracts/stages.ts";
 import type { Covered, Jurisdiction } from "../../contracts/values.ts";
+import type { JurisdictionData } from "../../data/schema.ts";
+import { type Fields, number, rows } from "../federal/parameters.ts";
 import { benefitStatements } from "../federal/seniors.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
+import { roundShare } from "./federal-deduction/rounding.ts";
 import { missingPaLocalPension } from "./local-income.ts";
 
-export type PensionKey = "mePension" | "maPension" | "vtPension" | "nyPension" | "paPension";
+export type PensionKey =
+  | "ctPension"
+  | "riPension"
+  | "mePension"
+  | "maPension"
+  | "vtPension"
+  | "nyPension"
+  | "paPension";
 const pensionKeys: Partial<Record<Jurisdiction, PensionKey>> = {
+  "US-CT": "ctPension",
+  "US-RI": "riPension",
   "US-ME": "mePension",
   "US-MA": "maPension",
   "US-VT": "vtPension",
@@ -84,17 +96,31 @@ export function vermontVeterans(u: FilingUnit) {
 }
 
 const reasons: Record<string, string> = {
+  annualPropertyBill: "Enter the final property bill after relief (#794)",
+  ctRailroadRemainder: "Enter taxable railroad benefits remaining after CT line 41 (#696)",
+  riPartialMonthMember: "Confirm whether a listed dependent shared your home for part of a month (#794)",
   paLocalTaxablePension: "Enter locally taxable retirement pay after Philadelphia exclusions (#696)",
   nyDisabilityOverlap: "Enter the IT-221 exclusion also eligible for line 29 (#696)",
   nyDisabilityLine5: "Enter IT-221 line 5 or zero if ineligible and identify federal disability pay (#696)",
   nyAfterBirthday: "Enter qualifying payments received after the NY half birthday (#696)",
 };
 
+export function riMultipleResidents(u: FilingUnit, launch = false) {
+  if (u.adults.length > 1 || u.riAdditionalMember || u.dependents.some(d => d.monthsInHome > 0)) return true;
+  // Zero whole months can mean either no residence or a stay of a few weeks.
+  if (u.dependents.length && u.riPartialMonthMember !== false) return u.riPartialMonthMember;
+  return u.riAdditionalMember ?? (launch ? false : undefined);
+}
+
+export function riLandEquivalent(u: FilingUnit, p: Fields) {
+  return u.riLandRent ? roundShare(u.riLandRent, number(p, "rent-tax-equivalent", "percent"), 100) : 0;
+}
+
 // Higher net benefits reduce all three refundable claims and Maine's pension deduction.
 // Reprice the complete election at both ends, including the cash property bill outside its score.
-// A filed credit calculation holds its supplied AGI, schedule and bill fixed.
+// A filed credit calculation holds its supplied AGI, schedule and any net bill fixed.
 export function priceNortheast<T>(
-  code: Jurisdiction,
+  data: JurisdictionData,
   u: FilingUnit,
   tenure: UsScenario["tenure"],
   subsidy: UsScenario["housingSubsidyStatus"],
@@ -105,6 +131,7 @@ export function priceNortheast<T>(
   nyAge?: number,
   disabilityAge?: number,
 ): Covered<T> {
+  const code = data.jurisdiction;
   const key = pensionKeys[code];
   if (!key || inputs.northeastClaimBound) return price(inputs);
   const pension = unresolvedPension(u, inputs, key);
@@ -113,10 +140,14 @@ export function priceNortheast<T>(
   const overlap = missingNyOverlap(u, disabilityAge);
   const local = code === "US-PA" && missingPaLocalPension(u, inputs);
   const bill = inputs.annualOwnerTax;
+  const ctRi = code === "US-CT" || code === "US-RI";
   const gross =
-    household?.home === code &&
-    household.homeOverrides?.propertyReliefAlreadyIncluded === false &&
-    inputs.propertyReliefAlreadyIncluded &&
+    tenure === "owner" &&
+    (household
+      ? household.home === code &&
+        household.homeOverrides?.propertyReliefAlreadyIncluded === false &&
+        inputs.propertyReliefAlreadyIncluded
+      : ctRi && !inputs.propertyReliefAlreadyIncluded) &&
     bill.status === "available" &&
     bill.origin === "User-entered" &&
     bill.value > 0;
@@ -125,6 +156,27 @@ export function priceNortheast<T>(
   if (code !== "US-PA" && code !== "US-NY" && benefitStatements(u).some(b => b.nontaxable === undefined))
     claims.push("nontaxable");
 
+  const benefitBounds = (code === "US-CT" || code === "US-RI") && claims.includes("nontaxable");
+  if (
+    code === "US-CT" &&
+    u.ctRailroadRemainder === undefined &&
+    u.adults.some(a => a.railroadEquivalentBenefits?.taxable) &&
+    u.adults.some(a => a.socialSecurityBenefits?.taxable)
+  )
+    claims.push("ctRailroadRemainder");
+  if (
+    code === "US-RI" &&
+    u.riPropertyClaim !== "ineligible" &&
+    (u.riPropertyClaim || u.adults.some(a => outsideWorkingAgeCoverage(a) || a.socialSecurityBenefits?.gross))
+  ) {
+    if (personal && !u.riPropertyClaim) claims.push("riPropertyClaim");
+    if (personal && u.riAdditionalIncome === undefined) claims.push("riAdditionalIncome");
+    if (riMultipleResidents(u, inputs.northeastLaunchClaims) === undefined) {
+      if (personal && u.riAdditionalMember === undefined) claims.push("riAdditionalMember");
+      if (u.dependents.length && u.riPartialMonthMember === undefined) claims.push("riPartialMonthMember");
+    }
+    if (personal && tenure === "renter" && u.riEligibleRent === undefined) claims.push("riEligibleRent");
+  }
   if (code === "US-ME" && personal && u.meDisabledVeteran === undefined) claims.push("meDisabledVeteran");
   if (code === "US-VT") {
     if (tenure === "renter" && personal && subsidy !== "subsidized" && subsidy !== "unsubsidized")
@@ -154,11 +206,10 @@ export function priceNortheast<T>(
   const variants: JurisdictionInputs[] = [common];
   if (pension || payments || disability || overlap) {
     variants.push({ ...inputs, northeastPensionBound: "exempt", northeastClaimBound: "common" });
-    if (code === "US-ME" || code === "US-NY" || code === "US-PA")
+    if (code === "US-CT" || code === "US-RI" || code === "US-ME" || code === "US-NY" || code === "US-PA")
       variants.push({ ...inputs, northeastPensionBound: "taxable", northeastClaimBound: "common" });
   }
   if (local) variants.push(...variants.map(v => ({ ...v, paExcludeLocalPension: true })));
-  if (gross) variants.push(...variants.map(v => ({ ...v, annualOwnerTax: { ...bill, value: 0 } })));
   // A small PA-1000 range can combine with a pension or bill difference.
   if (claims.length || (code === "US-PA" && (pension || local || gross)))
     variants.push(
@@ -167,11 +218,39 @@ export function priceNortheast<T>(
         { ...v, northeastClaimBound: "maximum" as const },
       ]),
     );
+  // Net-benefit allocation can change Schedule M in the opposite direction to RI-1040H.
+  if (benefitBounds)
+    variants.push(
+      ...variants.flatMap(v => [
+        { ...v, northeastBenefitBound: "low" as const },
+        { ...v, northeastBenefitBound: "high" as const },
+      ]),
+    );
   const total = (v: T, j: JurisdictionInputs) =>
     score(v) + (gross && j.annualOwnerTax.status === "available" ? j.annualOwnerTax.value : 0);
   let low = total(baseline.value, common),
     high = low;
-  for (const j of variants.slice(1)) {
+  function* alternatives() {
+    yield* variants.slice(1);
+    if (!gross || bill.status !== "available") return;
+    // Line 2 fixes a minimum direct payment. Test the endpoints first, then
+    // intermediate dollars where a credit cap or a federal table row can turn.
+    let floor = 0;
+    if (
+      code === "US-RI" &&
+      u.riEligibleTax &&
+      u.riPropertyClaim !== "ineligible" &&
+      data.housingCredits.status === "available"
+    ) {
+      const rule = data.housingCredits.programs.find(p => p.program === "ri-1040h-v1");
+      if (rule) floor = Math.max(0, decimalSum(u.riEligibleTax, -riLandEquivalent(u, rule.params)));
+    }
+    for (let value = floor; value < bill.value; value++) {
+      for (const v of variants) yield { ...v, annualOwnerTax: { ...bill, value } };
+      if (!ctRi || !household) break;
+    }
+  }
+  for (const j of alternatives()) {
     const result = price(j);
     if (result.status === "incomplete") return result;
     const value = total(result.value, j);
@@ -199,4 +278,24 @@ export function priceNortheast<T>(
     }
   }
   return baseline;
+}
+
+// New applications filed this year. Owners receive a reduction on the bill;
+// renters receive a separate payment based on the preceding year's expenses.
+export function ctRelief(p: Fields, unit: FilingUnit, income: number, bill?: number) {
+  if (!unit.adults.some(a => a.age - 1 >= number(p, "minimum-age", "years"))) return 0;
+  const band = rows(p["bands-through"], "bands-through").find(r => income <= number(r, "income-through", "USD/year"));
+  if (!band) return 0;
+  const prefix = unit.adults.length > 1 ? "married" : "unmarried";
+  const award =
+    bill === undefined
+      ? (number(p, "launch-rent", "USD/year") * number(p, "qualifying-rent-utilities-percent", "percent") -
+          income * number(p, "income-share", "percent")) /
+        100
+      : (bill * number(band, `${prefix}-tax-percent`, "percent")) / 100;
+  return Math.min(
+    bill ?? Infinity,
+    number(band, `${prefix}-maximum`, "USD/year"),
+    Math.max(award, number(band, `${prefix}-minimum`, "USD/year")),
+  );
 }

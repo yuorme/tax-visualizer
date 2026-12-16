@@ -28,6 +28,7 @@ const coveredBases = new Set([
   "wv-resident-base-v1",
   "wv-resident-base-v2",
   "ri-federal-agi-base",
+  "ri-resident-base-v2",
   "mo-combined-return-v2",
   "ia-resident-income-v4",
   "co-federal-taxable-base-v2",
@@ -79,7 +80,9 @@ export function resolveRepayment(context: BaseRuleContext, rule: StateBaseFormul
   // CT-1040 line 43 and UT SU014PT exclude railroad-only repayments. A missing
   // SSA split can hide a repayment, but a statement with Box 5 equal to gross cannot.
   if (
-    (program.program === "ct-agi-exemption" || program.program === "ut-resident-agi-base-v2") &&
+    (program.program === "ct-agi-exemption" ||
+      program.program === "ct-resident-base-v2" ||
+      program.program === "ut-resident-agi-base-v2") &&
     filingUnit.adults.some(a => a.railroadEquivalentBenefits) &&
     filingUnit.adults.every(({ socialSecurityBenefits: ss }) => !ss || ss.nontaxable === ss.gross)
   )

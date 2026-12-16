@@ -1,0 +1,870 @@
+Title: Form CT-1040: Connecticut Resident Income Tax Return Instructions
+URL: https://portal.ct.gov/-/media/drs/forms/2026/income/2026-ct-1040-instructions_1226.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: a6e719b6ecfb6f7404c6e357a2df43efd16807615105d510245c885c2c07858a
+Publication date modified: 2026-11-16
+PDF pages: 8-11,14-15,24-25,27 of 28
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 8 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/26) Page 8 of 28
+5. Add back any amortizable bond premium on bonds
+producing interest income exempt from Connecticut
+income tax which premiums were deducted on the federal
+return to arrive at federal adjusted gross income.
+6. Add back any interest or dividend income on obligations or
+securities of any authority, commission, or instrumentality
+of the United States which federal law exempts from
+federal income tax but does not exempt from state income
+taxes.
+7. Add back to the extent deductible in determining
+federal adjusted gross income, any interest expenses
+on indebtedness incurred or continued to purchase or
+carry obligations or securities (the income from which
+is exempt from Connecticut income tax).
+8. Add back the following distributions from an MRA
+established pursuant to Conn. Gen. Stat. § 32‑9zz:
+• 100% of any distribution from such MRA not used
+to purchase machinery or equipment for use in
+Connecticut or manufacturing facilities, as defined
+in Conn. Gen. Stat. § 12‑81(72), or for workforce
+training, development or expansion in Connecticut;
+and
+• 100% of any return of money remaining in the
+MRA at the end of the five‑year period after such
+account’s creation or organization, including any
+interest earned.
+See Special Notice 2012(6), 2012 Legislative Changes
+Affecting the Income Tax.
+9. Add back, to the extent not properly includible in
+gross income for federal income tax purposes, any
+compensation required to be recognized under 26 U.S.C.
+§ 457A that is attributable to services performed within
+Connecticut.
+10. Also use Line 37 to report any additions to federal
+adjusted gross income required for Connecticut income
+tax purposes which are not listed on Lines 31 through 36.
+Line 38: Total Additions
+Add Lines 31 through 37 and enter the total.
+Subtractions From Federal Adjusted Gross
+Income
+Enter all amounts as positive numbers.
+Line 39: Interest on U.S. Government Obligations
+Enter the total amount of interest income (to the extent
+includible in federal adjusted gross income) derived from
+U.S. government obligations, which federal law prohibits
+states from taxing (for example, U.S. government bonds such
+as Saving Bonds Series EE or Series HH and U.S. Treasury
+bills or notes).
+For Series EE U.S. Savings Bonds, you are entitled to include
+on Line 39 only the amount of interest subject to federal
+income tax after exclusion of the amounts reported on federal
+Form 8815. In general, you will report the net taxable amount
+on federal Form 1040, Schedule B, or federal Form 1040‑SR,
+Schedule B.
+Do not enter the amount of interest income derived from
+Federal National Mortgage Association (Fannie Mae) bonds,
+Government National Mortgage Association (Ginnie Mae)
+bonds, and Federal Home Loan Mortgage Corporation
+(Freddie Mac) securities. Federal law does not prohibit states
+from taxing interest income derived from these obligations
+and this interest income is taxable for Connecticut income
+tax purposes.
+Do not enter the amount of interest paid to you on any federal
+income tax refund.
+Line 40: Exempt Dividends From Certain
+Qualifying Mutual Funds Derived From U.S.
+Government Obligations
+Enter the total amount of exempt dividends received from a
+qualifying mutual fund that are derived from U.S. government
+obligations. A mutual fund is a qualifying fund if, at the close
+of each quarter of its taxable year, at least 50% of the value
+of its assets consists of U.S. government obligations. The
+percentage of dividends that are exempt dividends should be
+reported to you by the mutual fund.
+Do not enter the amount of dividend income derived from
+Federal National Mortgage Association (Fannie Mae) bonds,
+Government National Mortgage Association (Ginnie Mae)
+bonds, and Federal Home Loan Mortgage Corporation
+(Freddie Mac) securities. Federal law does not prohibit states
+from taxing income derived from these obligations, and this
+income is taxable for Connecticut income tax purposes.
+Example: A qualifying mutual fund pays a dividend of $100. Of
+the distribution, 55% is attributable to U.S. Treasury bills and 45%
+to other investments. The amount reported on Line 40 is $55.
+See Policy Statement 2005(2), Connecticut Income Tax on
+Bonds or Obligations Issued by the United States Government,
+by State Governments, or Municipalities.
+Line 41: Social Security Benefit Adjustment
+If you receive Social Security benefits subject to federal
+income tax, you may reduce or eliminate the amount of your
+benefits subject to Connecticut income tax.
+Your Social Security benefits are fully exempt from Connecticut
+income tax if your required filing status is single or married
+filing separately and the amount reported on Form CT‑1040,
+Line 1, is less than $75,000; or married filing jointly, qualifying
+surviving spouse, or head of household and the amount reported
+on Form CT‑1040, Line 1, is less than $100,000. If this is the
+case, enter on Line 41 the amount of federally taxable Social
+Security benefits reported on federal Form 1040, Line 6b, or
+federal Form 1040‑SR, Line 6b.
+
+--- PDF page 9 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/26) Page 9 of 28
+Your Social Security benefits are partially exempt from
+Connecticut income tax if your federal adjusted gross income
+is above the threshold for your filing status.
+If you used the worksheets in the instructions to federal
+Forms 1040 and 1040‑SR to calculate the amount of taxable
+Social Security benefits, complete the Social Security Benefit
+Adjustment Worksheet, on Page 24, and enter the amount from
+Line F on Line 41.
+You may use the online Social Security Benefit
+Adjustment Calculator by visiting myconneCT at
+portal.ct.gov/DRS-myconneCT. Below the Individuals
+panel on the myconneCT homepage, select View Tax
+Calculators, then select Social Security Benefit Calculator.
+If you are using a worksheet not from a federal publication,
+such as one you printed from a tax preparation program on
+your computer or one given to you by your tax preparer, you
+should verify that the line references from these worksheets
+are the same as the equivalent federal publication to be certain
+you are using the proper amounts.
+Line 42: Refunds of State and Local Income Taxes
+Enter the amount of taxable refunds of state and local income
+taxes reported on federal Form 1040, Schedule 1, Line 1,
+or federal Form 1040‑SR, Schedule 1, Line 1. If federal
+Form 1040, Schedule 1, Line 1, or federal Form 1040‑SR,
+Schedule 1, Line 1, is blank, enter “0.”
+Line 43: Tier 1 and Tier 2 Railroad Retirement
+Benefits and Supplemental Annuities
+If you received Tier 1 or Tier 2 (or both) railroad retirement
+benefits or supplemental annuities during 2026, you may
+deduct the amount included in your federal adjusted
+gross income, but only to the extent the benefits were not
+already subtracted on Line 41. Enter the amount of Tier 1
+and Tier 2 railroad retirement benefits reported on federal
+Form 1040, Line 5b, or federal Form 1040‑SR, Line 5b.
+Likewise, enter the amount of railroad unemployment
+benefits, including sickness benefits paid by the Railroad
+Retirement Board (RRB) in lieu of unemployment benefits,
+to the extent included in your federal adjusted gross income.
+However, do not enter sickness benefit paid by the RRB
+resulting from an on‑the‑job injury because these benefits
+are not included in your federal adjusted gross income.
+Line 44: Military or Commissioned Corps of the
+Public Health Service Retirement Pay
+Subtract income received as military retirement pay, to the
+extent included in federal adjusted gross income, if you are a
+retired member of the armed forces of the United States, the
+National Guard (retired military member), or commissioned
+corps of the Public Health Service as defined in Section
+101 of Title 10 of the United States Code, or if you are
+a beneficiary receiving survivor benefits under an option
+or election made by a deceased retired military member.
+Payments received by a former spouse of a retired military
+member, under a final decree of divorce, dissolution,
+annulment, or legal separation or a court ordered, ratified, or
+approved property settlement incident to a decree dividing
+military retirement pay, do not qualify for the military
+retirement pay exclusion.
+Line 45: 50% of Connecticut Teachers’ Retirement
+Pay
+Subtract 50% of the income received from the Connecticut
+Teachers’ Retirement System, provided you properly included
+such income in federal adjusted gross income for federal
+income tax purposes. You must have received a Form 1099‑R
+from the Connecticut Teachers’ Retirement Board to be
+eligible for the subtraction modification. See Special Notice
+2022(4), 2022 Legislative Changes Affecting the Income Tax.
+Line 46: Beneficiary’s Share of Connecticut
+Fiduciary Adjustment
+If you have any income from an estate or trust, your share
+of any Connecticut modifications (that is, your share of the
+Connecticut fiduciary adjustment) that applies to the income
+will be shown on Form CT‑1041, Schedule CT-1041B, Part 1,
+Column 5. Your share of these modifications should be
+provided to you by the fiduciary on Schedule CT‑1041 K‑1.
+If your share of these modifications is an amount less than
+zero, enter the amount on this line. If the amount is greater
+than zero, enter the amount on Line 34.
+If you are a beneficiary of more than one trust or estate, and
+the net amount of all modifications is less than zero, then enter
+the net amount on this line.
+Line 47: Gain on Sale of Connecticut State and
+Local Government Bonds
+Enter the total of all gains from the sale or exchange of notes,
+bonds, or other obligations of the State of Connecticut or
+its municipalities used to determine gain (loss) for federal
+income tax purposes.
+Line 48: Connecticut Higher Education Trust
+(CHET) Contributions
+Enter your CHET contributions, the modification cannot
+exceed the maximum allowable contribution. The maximum
+CHET contribution that may be subtracted is the lesser
+of (1) the amount of contributions to all CHET accounts
+during the taxable year; or (2)(A) $5,000 for each individual
+taxpayer (including individuals whose filing status on their
+Connecticut income tax return is single, head of household,
+filing separately, or (B) $10,000 for individuals whose filing
+status on their Connecticut income tax return is filing jointly
+or qualifying surviving spouse.
+If your CHET contribution during the taxable year exceeds
+the maximum CHET contribution, the excess may be carried
+forward for the five succeeding taxable years. The CHET
+carryforward amount subtracted from federal adjusted gross
+income in the succeeding taxable years can not exceed the
+maximum CHET contribution limitations above. CHET
+contributions made in the current taxable year should be used
+before using any carryover from prior years.
+See Special Notice 2006(11), 2006 Legislative Changes
+Affecting the Income Tax.
+
+--- PDF page 10 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/26) Page 10 of 28
+Line 48a: 25% of Section 168(k) Federal Bonus
+Depreciation Deduction Added Back in Preceding
+Four Years
+Enter 25% of the § 168(k) federal deduction that you added back on
+your Connecticut income tax return in the four preceding taxable years.
+Line 48b: Pension or Annuity Income
+If your filing status is single, married filing separately, or head of house
+hold with federal AGI for the taxable year of less than $100,000 or
+married filing jointly with federal AGI of less than $150,000, and you
+receive distributions from certain pensions and annuities, such as from
+a defined benefit plan, 401(k), 403(b) or 457(b) plans, or distributions
+from an IRA (other than a Roth IRA), you may qualify for this
+subtraction modification. Use the Pension and Annuity Worksheet on
+Pages 24–25 to determine the amount to enter on this line.
+The following amounts are not included in Line 4b or 5b of the
+federal income tax return and should not be added when calculating
+the pension and annuity amount for Line 48b of Form CT‑1040:
+• Disability pensions received before the recipient met
+the minimum retirement age set by his or her employer;
+• Corrective distributions of excess elective deferrals
+or other excess contributions to retirement plans; and
+• Distributions from Roth IRAs.
+On federal Form 1040, or federal Form 1040‑SR, IRA distributions
+and pensions and annuities are reported on separate lines.
+To determine the amount to enter on this line, begin with the amount
+reported on federal Form 1040, Line 5b, or federal Form 1040‑SR,
+Line 5b, Taxable amount of pensions and annuities. From the amount
+on Line 5b, subtract military or commissioned corps of the public
+health service retirement pay, Tier 1 and Tier 2 railroad retirement
+benefits, and Connecticut teachers’ retirement pay. To the result,
+add 100% of the amount reported on federal Form 1040, Line 4b, or
+federal Form 1040‑SR, Line 4b, Taxable amount of IRA distributions.
+Enter the amount on this line.
+Military or commissioned corps of the public health service retirement pay
+and Tier 1 and Tier 2 railroad retirement benefits are fully exempt from
+Connecticut income tax, and should not be included in this calculation.
+The subtraction modification for these benefits are reported on Lines 44
+and 43, respectively, on the Connecticut return.
+A survivor or beneficiary of a plan participant may claim the
+100% subtraction modification for Connecticut income tax purposes in
+the same manner as the plan participant would have been allowed to claim
+the modification, if such survivor or beneficiary is required to report the
+pension and annuity income on the federal income tax return in the same
+manner as the plan participant would have reported such income.
+Retired teachers may claim either the teachers’ pension subtraction
+modification or the pension and annuity subtraction modification (if their
+federal adjusted gross income is below the applicable threshold) on the
+income they receive from the Connecticut Teachers’ Retirement System.
+Connecticut law does not allow a double benefit for the same income.
+Example 1: Anna’s filing status on her Connecticut resident return is single. She
+receives $30,000 from the Teachers’ Retirement System and $38,000 in pension
+payments from XYZ Corporation for the taxable year. Both amounts are included
+in Anna’s federal gross income, and her federal AGI is less than $75,000. On the
+Connecticut return for the taxable year, Anna may subtract $68,000 as a pension
+and annuity income subtraction modification on Line 48b, Schedule 1, Form
+CT‑1040. She is not entitled to subtract any amount on Line 45, Schedule 1, Form
+CT‑1040 as Connecticut doesn’t allow a double benefit for the same income.
+Example 2: Aubrey’s filing status on her Connecticut resident return
+is single. She receives $40,000 from the Teachers’ Retirement System
+and $25,000 in pension payments from ABC Company for the taxable
+year. Both amounts are included in Aubrey’s federal gross income, and
+her federal AGI is more than $100,000. On the Connecticut return for
+the taxable year, Aubrey may subtract $20,000 ($40,000 x 50%) on Line
+45, Schedule 1, Form CT‑1040, and $0 as a pension and annuity income
+subtraction modification on Line 48b, Schedule 1, Form CT‑1040.
+Line 48c: Ordinary and necessary business expenses
+for taxpayers licensed under Chapter 420f or 420h that
+are not claimed for federal income tax purposes
+For taxpayers that are licensed under either Chapter 420f or 420h of
+the Connecticut General Statutes, enter the amount of ordinary and
+necessary business expenses allowed under IRC § 162 in determining
+the Connecticut income tax liability.
+Line 48d: ABLE (Achieving a Better Life Experience)
+Account
+Subtract the amount of your contributions made to an
+ABLE (Achieving a Better Life Experience) account.
+The modification cannot exceed the maximum allowable
+contribution. The maximum ABLE contribution that may be
+subtracted is the lesser of (1) the amount of contributions to all
+ABLE accounts during the taxable year; or (2)(A) $5,000 for
+each individual taxpayer, including individuals whose filing
+status on their Connecticut income tax return is single, head
+of household, filing separately, or (B) $10,000 for individuals
+whose filing status on their Connecticut income tax return is
+filing jointly or qualifying surviving spouse.
+Line 49: Other
+Use Line 49 to report any of the following modifications:
+1. Subtract any income or gain of an enrolled member of the
+Mashantucket Pequot Tribe who resides in Indian country of such
+tribe or any income or gain of an enrolled member of the Mohegan
+Tribe who resides in Indian country of such tribe where the income
+or gain is derived from or connected with Indian country of the tribe.
+Enter the words “Mashantucket Pequot Tribe enrolled member” or
+“Mohegan Tribe enrolled member,” as the case may be.
+2. Subtract the amount of interest earned on funds deposited in
+a Connecticut individual development account to the extent
+included in federal adjusted gross income.
+3. Subtract any interest paid on indebtedness incurred to acquire
+investments that provide income taxable in Connecticut but
+exempt for federal purposes, that is not deductible in determining
+federal adjusted gross income, and is attributable to a trade or
+business of that individual.
+4. Subtract expenses paid or incurred for the production (including
+management, conservation, and maintenance of property held
+for production) or collection of income taxable in Connecticut
+but exempt from federal income tax, that are not deductible in
+determining federal adjusted gross income, and are attributable
+to a trade or business of that individual.
+5. Subtract the amount of any distributions you received from the
+CHET fund as a designated beneficiary to the extent includible
+in your federal adjusted gross income.
+Congress passed legislation excluding from federal gross
+income any distribution from a qualified state tuition
+program (such as CHET) to the extent the distribution is
+used to pay for qualified higher education expenses (Pub. L.
+No. 107‑16, § 402). To the extent any distribution from CHET
+is excluded from federal gross income, the amount should
+not be reported as a subtraction modification on Line 49.
+6. Subtract any amortizable bond premium on bonds that provide
+interest income taxable in Connecticut but exempt from federal
+income tax, which premiums were not deductible in determining
+federal adjusted gross income and are attributable to a trade or
+business of that individual.
+
+--- PDF page 11 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/26) Page 11 of 28
+7. Subtract the amount of any interest income from notes, bonds, or
+other obligations of the State of Connecticut included in federal
+adjusted gross income. This modification includes any Build America
+Bond tax credit amount if the Build America Bond, as described
+in Section 1531 of the American Recovery and Reinvestment Act
+of 2009, was issued by the State of Connecticut or a Connecticut
+subdivision and only to the extent the credit amount is treated as
+interest includible in gross income for federal income tax purposes.
+8. Subtract the amount of any interest, dividends, or capital gains
+earned on contributions to accounts established for a designated
+beneficiary under the Connecticut Homecare Option Program
+for the Elderly to the extent the interest, dividends, or capital
+gains are properly included in the gross income of the designated
+beneficiary for federal income tax purposes.
+9. Subtract contributions made to an MRA established pursuant to
+Conn. Gen. Stat. § 32‑9zz. See Special Notice 2012(6), 2012
+Legislative Changes Affecting the Income Tax.
+10. Subtract 25% of the § 179 federal deduction that you added
+back on your Connecticut income tax return in the four
+preceding taxable years.
+11. Subtract the amount, to the extent included in federal adjusted
+gross income, of any financial assistance received from the
+Crumbling Foundations Assistance Fund; paid to or on behalf
+of the taxpayer under the Collapsing Foundations Credit
+Enhancements Program; or financial assistance received from
+a municipality by the taxpayer to repair concrete foundations
+that have deteriorated due to the presence of pyrrhotite.
+12. Subtract certain costs incurred by the taxpayer in connection
+with the donation to another person of human bone marrow,
+or all or part of a human liver, pancreas, kidney, intestine,
+or lung, for the purpose of organ transplantation. The costs
+include lost wages, medical expenses, travel expenses, and
+housing expenses. The subtraction can not exceed $10,000.
+13. Subtract the Bioscience Venture Capital amount as
+calculated on Schedule CT-BIO, Bioscience Worksheet.
+14. Subtract the amount of any payments received from the Fallen
+Hero Fund to the extent included in your federal adjusted
+gross income. All payments from the Fallen Hero Fund shall
+be issued by the Comptroller to a surviving family member or
+beneficiary of a police officer, emergency medical technician
+(EMT), firefighter or paramedic killed in the line of duty.
+15. Subtract the amount, to the extent included in federal adjusted
+gross income, any payments received under the Connecticut
+Student Loan Reimbursement Program issued by the
+Connecticut Office of Higher Education.
+16. Subtract the amount, to the extent included in federal adjusted
+gross income, any common stock received during the taxable year
+under a share plan, as defined in Conn. Gen. Stat. § 12‑217ss.
+17. Subtract the amount, to the extent included in federal adjusted
+gross income, of any compensation received for attending a
+funeral as a member of an honor guard detail pursuant to Conn.
+Gen. Stat. § 27‑76.
+Do not use Line 49 to subtract income subject to tax in a qualifying
+jurisdiction (see Schedule 2 - Credit for Income Taxes Paid to
+Qualifying Jurisdictions, below) or income of a nonresident
+spouse. See Special Rules for Married Individuals on Page 1.
+Line 50: Total Subtractions
+Add Lines 39 through 49 and enter the total.
+Schedule 2 – Credit for Income Taxes Paid to
+Qualifying Jurisdictions
+You must first complete Form CT‑1040, Schedule 3 - Credit for
+Property Taxes Paid on Your Primary Residence, Motor Vehicle,
+or Both, before completing Schedule 2. See the instructions for
+Schedule 3 - Property Tax Credit on Page 14.
+Am I Eligible for the Credit for Income Taxes Paid
+to Qualifying Jurisdictions?
+If you are a resident of Connecticut and if any part of your
+income was taxed by a qualifying jurisdiction, you may be
+able to claim a credit against your Connecticut income tax
+liability for qualifying income tax payments you have made.
+Taxpayers seeking a credit for alternative minimum taxes
+paid to another jurisdiction must complete Form CT-6251,
+Connecticut Alternative Minimum Tax Return - Individuals,
+to calculate their alternative minimum tax credit.
+Qualifying Jurisdiction
+A qualifying jurisdiction includes another state of the United
+States, a local government within another state, or the District
+of Columbia. A qualifying jurisdiction does not include the
+State of Connecticut, the United States, or a foreign country or
+its provinces (for example, Canada and Canadian provinces).
+Qualifying Income Tax Payments
+Qualifying income tax payments are income taxes you
+actually paid on income:
+• Derived from or connected with sources within the
+qualifying jurisdiction; and
+• Subject to tax in the qualifying jurisdiction.
+Qualifying income tax payments include direct and indirect
+pro rata share of taxes paid to a qualifying jurisdiction by a
+pass‑through entity if such pass‑through entity is subject to
+a pass‑through entity tax substantially similar to the PE Tax
+imposed in Connecticut.
+Certain qualifying jurisdictions impose on electing employers
+a tax on wages. The tax is calculated based on your (the
+employee) wages. The qualifying jurisdiction allows you to
+take a credit for the tax paid by your employer. Although the
+tax is paid on your behalf, it is not income tax withholding.
+This type of tax is generally referred to as an employer
+compensation expense tax.
+For Connecticut income tax purposes, qualifying income tax
+payments include the amount of the employer compensation
+expense tax credit allowed by the qualifying jurisdiction.
+Income Derived From or Connected With Sources
+Within a Qualifying Jurisdiction
+• Compensation received for personal services performed
+in a qualifying jurisdiction;
+• Compensation received as an employee for personal
+services performed from a home office in Connecticut
+for an employer in a qualifying jurisdiction that applies a
+convenience of the employer test in determining whether
+nonresident compensation is derived from or connected
+with sources within the qualifying jurisdiction;
+• Income from a business, trade, or profession carried on
+in a qualifying jurisdiction;
+• Gambling winnings from a state‑conducted lottery.
+See Informational Publication 2015(23), Connecticut
+Income Tax Treatment of State Lottery Winnings Received
+by Residents and Nonresidents of Connecticut; or
+• Income from real or tangible personal property situated
+in a qualifying jurisdiction.
+
+--- PDF page 14 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/26) Page 14 of 28
+jurisdiction’s return. Do not report the amount of tax
+withheld for that jurisdiction directly from your Form W‑2
+or 1099. You must first complete a return for the qualifying
+jurisdiction to determine the amount of income tax paid.
+Line 58
+Enter the lesser of the amounts reported on Line 56 or Line 57.
+Do not enter negative amounts. If zero or less, enter “0”.
+Line 59: Total Credit for Income Taxes Paid to
+Qualifying Jurisdictions
+Add the amounts from Line 58, Column A, Line 58,
+Column B, and Line 58 of any additional worksheets. The
+amount on Line 59 cannot exceed the amount on Line 56.
+Enter the total here and on Form CT‑1040, Line 7.
+Taxpayers filing a paper Form CT‑1040 must attach a copy of
+all income tax returns filed with qualifying jurisdictions to your
+Connecticut income tax return or the credit will be disallowed.
+Taxpayers filing Form CT‑1040 electronically should
+retain copies of all income tax returns filed with qualifying
+jurisdictions for three years from the date of filing. The forms
+must be provided to DRS upon request.
+Schedule 3 – Property Tax Credit
+Connecticut residents must complete Schedule 3 to determine
+the amount of credit (if any) that may be taken against a
+Connecticut income tax liability. The credit is for property
+taxes paid during 2026 to a Connecticut political subdivision
+on a primary residence, privately owned or leased motor
+vehicle, or both. You must attach Schedule 3 to Form CT‑1040
+or your credit will be disallowed. If you entered zero on
+Form CT‑1040, Line 10, do not complete this schedule. See
+Informational Publication 2017(23), Q & A: Income Tax
+Credit for Property Taxes Paid to a Connecticut Political
+Subdivision.
+Which Property Tax Bills Qualify
+You may take credit against your 2026 Connecticut income
+tax liability for qualifying property tax payments you made
+on your primary residence, privately owned or leased motor
+vehicle, or both, to a Connecticut political subdivision.
+Generally, property tax bills due and paid during 2026 qualify
+for this credit. This includes any installment payments you
+made during 2026 that were due in 2026 and any installments
+you prepaid during 2026 due in 2027. Supplemental property
+tax bills that were due during 2026 or 2027 also qualify if paid
+during 2026. However, the late payment of any property tax
+bills or the payment of any interest, fees, or charges related
+to the property tax bill do not qualify for the credit.
+Taxpayers who file a joint Connecticut income tax return may
+include property tax bills for which each spouse is individually
+or jointly liable.
+You may take credit for a leased motor vehicle if you had
+a written lease agreement for a term of more than one year,
+and the property tax became due and was paid during 2026
+(either by the leasing company or by you). Refer to your
+January 2027 billing statement from the leasing company to
+determine the amount of property taxes that may be eligible
+for the credit. Your statement will either indicate the amount
+of property taxes paid on your leased motor vehicle or
+provide you with a toll‑free number you may call to obtain
+the necessary information. If you do not receive a billing
+statement in January 2027, contact your leasing company for
+the appropriate property tax information.
+Example 1: Lisa received a property tax bill for a motor vehicle
+listed on her town’s October 1, 2024, grand list. The bill was payable
+in two installments, July 1, 2025, and January 1, 2026. If Lisa paid
+the January 1, 2026, installment on January 1, 2026, she is eligible
+to claim it on her 2026 income tax return. If she prepaid it during
+2025, she is not eligible to take credit for it on her 2026 return, but
+she may have been eligible to take credit for it on her 2025 return.
+Example 2: Mary received a property tax bill for a motor
+vehicle listed on her town’s October 1, 2025, grand list. The bill
+was payable in two installments, July 1, 2026, and January 1,
+2027. Mary is eligible to take credit for both installments on
+her 2026 income tax return if she paid both installments during
+2026. If Mary waited until January 1, 2027, to pay her second
+installment, she is not eligible to take credit on her 2026 return
+for this installment, but she may be eligible to take credit
+for it on her 2027 return.
+Maximum Credit Allowed
+The maximum credit allowed (on your primary residence, motor
+vehicle, or both) is $300 per return regardless of filing status.
+This maximum property tax credit cannot exceed the amount of
+qualifying property taxes paid or the amount of tax entered on
+Form CT‑1040, Line 10, and is phased out depending upon your
+Connecticut adjusted gross income. To be allowed this credit, you
+must complete Schedule 3 in its entirety and attach it to your return.
+Motor Vehicle Credit Restrictions
+The number of motor vehicles eligible for this credit depends
+on your filing status as shown on the front of your Connecticut
+income tax return. Any individual whose filing status is
+single, filing separately, or head of household is limited to the
+property tax paid on one motor vehicle even if the individual
+sells a motor vehicle and purchases a replacement motor
+vehicle during the taxable year and only owns one motor
+vehicle at anytime during the taxable year. Individuals whose
+filing status is filing jointly or qualifying surviving spouse
+are limited to the property taxes paid on two motor vehicles.
+You may also use the online Property Tax Credit Calculator by
+visiting myconneCT at portal.ct.gov/DRS-myconneCT. Below
+the Individuals panel on the myconneCT homepage, select View
+Tax Calculators, then select Property Tax Credit Calculator.
+If you choose to use the online calculator, you must complete
+Lines 60 through 63 of Schedule 3, Property Tax Credit found
+on Form CT‑1040, Page 4, or your credit will be denied.
+Schedule 3 - Line Instructions Name of
+Connecticut Tax Town or District
+Enter the Connecticut town or taxing district to which the
+qualifying property tax was paid.
+Description of Property
+Enter the description of the property. If a primary residence,
+enter the street address. If a motor vehicle, enter the year,
+make, and model.
+
+--- PDF page 15 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/26) Page 15 of 28
+Date(s) Paid
+Enter the date(s) you paid qualifying property tax.
+Line 60: Primary Residence
+Enter the total amount of property tax paid on your primary
+residence.
+Line 61: Auto 1
+Enter the total amount of property tax paid on your motor vehicle.
+Line 62: Filing Jointly or Qualifying Surviving Spouse
+Only - Auto 2
+Enter the total amount of property tax paid on your second
+motor vehicle.
+Line 63
+Add Lines 60, 61, and 62 and enter the total.
+Line 64
+The maximum property tax credit allowed is $300.
+Line 65
+Enter the lesser of Line 63 or Line 64.
+Line 66
+Enter “0” on Line 66 and enter amount from Line 65 on
+Line 68 if your:
+Single $ 49,500 or less
+Married filing jointly or
+qualifying surviving spouse $ 70,500 or less
+Married filing separately $ 35,250 or less
+Head of household $ 54,500 or less
+Filing status is: Connecticut adjusted gross income is:
+Otherwise, go to the Property Tax Credit Table on Page 27
+or visit portal.ct.gov/DRS to use the Property Tax Credit
+Calculator. Enter the decimal amount from the Property Tax
+Credit Table on Form CT‑1040, Line 66.
+Line 67
+Multiply Line 65 by Line 66.
+Line 68
+Subtract Line 67 from Line 65. Enter here and on the front
+of Form CT‑1040, Line 11.
+Schedule 4 – Individual Use Tax
+In general, goods or services purchased out‑of‑state that would
+be subject to the Connecticut sales tax if those goods or services
+were purchased from a Connecticut seller are subject to the
+Connecticut use tax if the out‑of‑state seller did not charge and
+collect sales tax on the sale. Generally, this includes purchases
+of goods by mail order, telephone, or online when the goods
+are shipped or delivered to Connecticut and when the purchaser
+brings goods back into Connecticut.
+Use tax is due when taxable purchases are made but Connecticut
+sales tax is not paid. Any individual or business purchasing
+taxable goods or services for use in Connecticut without paying
+Connecticut sales tax must pay use tax. The general use tax
+rate is 6.35%. However, the following items are subject to a
+7.75% use tax rate:
+• Most motor vehicles exceeding $50,000;
+• Each piece of jewelry exceeding $5,000;
+• Each piece of clothing or pair of footwear exceeding
+$1,000; and
+• A handbag, luggage, umbrella, wallet, or watch exceeding
+$1,000.
+Computer and data processing services are subject to a 1%
+use tax rate.
+Vessels, motors for vessels, and trailers to transport vessels
+are subject to a 2.99% use tax rate.
+Use the Connecticut Individual Use Tax Worksheet, on
+Page 28, to calculate your use tax liability. Keep the worksheet
+for your records. You must provide the worksheet to DRS
+upon request. See Informational Publication 2020(10), Q&A
+on the Connecticut Individual Use Tax.
+Report only those purchases subject to use tax you have not
+previously reported on Form OP-186, Connecticut Individual
+Use Tax Return.
+The Sample Use Tax Table on Page 28 illustrates the use
+tax due only for various levels of purchases subject to the
+6.35% and 7.75% use tax rates.
+Line 69
+Complete the Connecticut Individual Use Tax Worksheet on
+Page 28. Enter the totals from Column 7 of each section on
+Lines 69a, 69b, 69c and 69d. Add the amounts on Lines 69a,
+69b, 69c and 69d, and enter the total on Line 69. Also enter
+on Form CT‑1040, Line 15.
+If no Connecticut use tax is due, you must enter “0” on Form
+CT‑1040, Line 15. If you do not make an entry on Line 15,
+you will not have filed a use tax return. Failure to file a use
+tax return and to remit use tax due will subject you to a
+10% penalty of the total use tax due plus a 1% interest per
+month or a fraction of a month. You also may be subject to
+a penalty of up to $5,000, imprisonment for up to 5 years,
+or both, for willfully submitting a false return.
+Connecticut Individual Use Tax Worksheet
+Section Instructions
+Complete the following sections for purchases subject to
+each tax rate:
+• Section A for purchases of computer and data processing
+services subject to the 1% tax rate.
+• Section B for purchases subject to the 6.35% tax rate.
+• Section C for purchases subject to the 7.75% tax rate.
+• Section D for purchases subject to the 2.99% tax rate.
+Column Instructions
+Column 1
+Enter the month and day of the purchase.
+Column 2
+Enter a brief description of the taxable item or service
+purchased (jewelry, computer, etc.).
+
+--- PDF page 24 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/26) Page 24 of 28
+A. Enter the amount reported on your 2026 federal Social Security Benefits Worksheet, Line 1. A.
+If Line A is zero or less, stop here and enter “0” on Line 41. Otherwise, go to Line B.
+B. Enter the amount reported on your 2026 federal Social Security Benefits Worksheet, Line 9.
+However, if filing separately and you lived with your spouse at any time during 2026,
+enter the amount reported on Line 7 of your federal Social Security Benefits Worksheet. B.
+If Line B is zero or less, stop here. Otherwise, go to Line C.
+C. Enter the lesser of Line A or Line B. C.
+D. Multiply Line C by 25% (.25). D.
+E. Taxable amount of Social Security benefits reported on your 2026 federal Social Security
+Benefits Worksheet, Line 18. E.
+F. Social Security Benefit Adjustment ‑ Subtract Line D from Line E. Enter the amount here
+and on Form CT‑1040, Line 41. If Line D is greater than or equal to Line E, enter “0.” F.
+Social Security Benefit Adjustment Worksheet - Line 41
+Enter the amount from Form CT-1040, Line 1. ....................................................................................
+If your filing status is single or married filing separately, is the amount on Line 1 $75,000 or more?
+ Yes: Complete this worksheet.
+ No: Do not complete this worksheet. Enter on Form CT‑1040, Line 41, the amount of federally taxable Social Security benefits you
+reported on federal Form 1040, Line 6b, or federal Form 1040‑SR, Line 6b.
+If your filing status is married filing jointly, qualifying surviving spouse, or head of household, is the amount on Line 1 $100,000 or more?
+ Yes: Complete this worksheet.
+ No: Do not complete this worksheet. Enter on Form CT‑1040, Line 41, the amount of federally taxable Social Security benefits you
+reported on federal Form 1040, Line 6b, or federal Form 1040‑SR, Line 6b.
+Pension and Annuity Worksheet
+Line 1: Enter your federal adjusted gross income the amount reported on Line 1 of Form CT-1040. ..................................................................
+.............................................................................................................................................................. Line 1.
+If your filing status is single, married filing separately or head of household, is the amount on Line 1 $75,000 or more?
+Yes: Complete this worksheet.
+No: Do not complete this worksheet. *
+If your filing status is married filing jointly, is the amount on Line 1 $100,000 or more?
+Yes: Complete this worksheet.
+No: Do not complete this worksheet. *
+* If you answered No to either question and you are an IRA recipient (other than a Roth IRA), enter as a subtraction modification 100% of the
+amount of such distribution, reported on federal Form 1040, or federal Form 1040-SR, Line 4b.
+* If you answered No to either question and you are a pension or annuity recipient (other than an IRA recipient), enter as a subtraction modification
+the amount of pension and annuity reported on federal Form 1040 or federal Form 1040-SR, Line 5b. From the amount on Line 5b, subtract
+military or commissioned corps of the Public Health Service retirement pay, Tier 1 and Tier 2 railroad retirement benefits, and Connecticut
+teachers’ retirement pay, as applicable.
+Line 2: Enter 100% of the amount of IRA (other than a Roth IRA), reported on federal Form 1040 or
+federal Form 1040-SR, Line 4b. Enter 100% of the amount of pensions and annuities reported on
+federal Form 1040 or federal Form 1040-SR, Line 5b. From the amount on Line 5b, subtract military
+or commissioned corps of the Public Health Service retirement pay, Tier 1 and Tier 2 railroad
+retirement benefits, and Connecticut teachers' retirement pay, as applicable. .00
+Line 3: Enter the decimal amount from the Pension and Annuity Phase-Out Table below.
+Line 4: Multiply Line 2 by Line 3. Enter the amount here and as a subtraction on
+Form CT-1040, Schedule 1, Line 48b.
+........................................... Line 2.
+............................................................................................... Line 4.
+.............. Line 3.
+.00
+.
+.00
+
+--- PDF page 25 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/26) Page 25 of 28
+Single, Married Filing Separately or
+Head of Household Married Filing Jointly
+Federal AGI Federal AGI
+Greater Than
+or Equal To
+Less Than or
+Equal To
+Greater Than
+or Equal To
+Less
+Than or
+Equal To
+$0 $74,999
+$75,000 $77,499
+$77,500 $79,999
+$80,000 $82,499
+$82,500 $84,999
+$85,000 $87,499
+$87,500 $89,999
+$90,000 $94,999
+$95,000 $99,999
+$100,000 and up
+1
+.85
+.70
+.55
+.40
+.25
+.10
+.05
+.025
+0
+$0 $99,999
+$100,000 $104,999
+$105,000 $109,999
+$110,000 $114,999
+$115,000 $119,999
+$120,000 $124,999
+$125,000 $129,999
+$130,000 $139,999
+$140,000 $149,999
+$150,000 and up
+1
+.85
+.70
+.55
+.40
+.25
+.10
+.05
+.025
+0
+Pension and Annuity Phase-Out Table
+Phase-
+Out
+Phase-
+Out
+
+--- PDF page 27 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/26) Page 27 of 28
+Enter the amount from Form CT-1040, Schedule 3 ‑ Property Tax Credit, Line 65, on Line 68 and Line 11, if your filing status is:
+Single and your Connecticut AGI is ...................................................................................................$49,500 or less
+Married filing jointly or qualifying surviving spouse and your Connecticut AGI is .....................$70,500 or less
+Married filing separately and your Connecticut AGI is ...................................................................$35,250 or less
+Head of household and your Connecticut AGI is ..............................................................................$54,500 or less
+Otherwise, enter the decimal amount from the Property Tax Credit Table below on Form CT‑1040, Schedule 3, Line 66.
+Use your filing status on the front of your tax return and your Connecticut AGI - Form CT‑1040, Line 5.
+Single
+If you are single and your Connecticut AGI is:
+More Less Than Decimal
+Than or Equal To Amount
+$ 0 $49,500 0
+$49,500 $59,500 .15
+$59,500 $69,500 .30
+$69,500 $79,500 .45
+$79,500 $89,500 .60
+$89,500 $99,500 .75
+$99,500 $109,500 .90
+$109,500 and up 1.00
+If you are married filing jointly, or qualifying surviving spouse
+and your Connecticut AGI is:
+More Less Than Decimal
+Than or Equal To Amount
+$ 0 $70,500 0
+$70,500 $80,500 .15
+$80,500 $90,500 .30
+$90,500 $100,500 .45
+$100,500 $110,500 .60
+$110,500 $120,500 .75
+$120,500 $130,500 .90
+$130,500 and up 1.00
+Married Filing Separately
+If you are married filing separately and your Connecticut
+AGI is:
+More Less Than Decimal
+Than or Equal To Amount
+$ 0 $35,250 0
+$35,250 $40,250 .15
+$40,250 $45,250 .30
+$45,250 $50,250 .45
+$50,250 $55,250 .60
+$55,250 $60,250 .75
+$60,250 $65,250 .90
+$65,250 and up 1.00
+Head of Household
+If you are head of household and your Connecticut AGI is:
+More Less Than Decimal
+Than or Equal To Amount
+$ 0 $54,500 0
+$54,500 $64,500 .15
+$64,500 $74,500 .30
+$74,500 $84,500 .45
+$84,500 $94,500 .60
+$94,500 $104,500 .75
+$104,500 $114,500 .90
+$114,500 and up 1.00
+Property Tax Credit Table
+Married Filing Jointly or Qualifying Surviving Spouse
