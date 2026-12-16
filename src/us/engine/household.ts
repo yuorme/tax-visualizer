@@ -16,6 +16,7 @@ import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts"
 import { CoverageError, covered, number } from "./federal/parameters.ts";
 import { type ScoredElection, selectElection } from "./household/elections.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
+import { neMedicalWorkers } from "./household/midwest-seniors.ts";
 import {
   checkSeniorRebates,
   priceSeniorElection,
@@ -257,7 +258,10 @@ function calculateBar(
         : priceSeniorElection(scenario, data, inputs, federalData, jurisdictionInputs =>
             selectElection({
               scenario,
-              workers: workers.value,
+              workers:
+                jurisdiction === "US-NE"
+                  ? neMedicalWorkers(scenario, workers.value, jurisdictionInputs)
+                  : workers.value,
               quantities,
               jurisdictionInputs,
               data,

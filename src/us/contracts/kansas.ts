@@ -13,6 +13,8 @@ export const ksClaimSchema = z.strictObject({
   otherHouseholdIncome: money.optional(),
   // Gross line 12, after any personal-use allocation and before the ELG advance.
   eligibleGeneralPropertyTax: money.optional(),
+  // Schedule A line 5, distinct from both the property ledger and the refund assessment.
+  deductiblePropertyTaxPaid: money.optional(),
   // Prior worksheet line 1 across all possible K-40H, K-40PT or K-40SVR claimants, before advance repayment.
   priorYearRefundAwarded: z.boolean().optional(),
   // Legacy receipt answers cannot establish a zero award. Keep accepting them alongside saved amounts.

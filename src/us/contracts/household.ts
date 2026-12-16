@@ -73,6 +73,8 @@ const workerSchema = z.strictObject({
   ksExemptPension: nonnegativeSchema.optional(),
   neExemptPension: nonnegativeSchema.optional(),
   neRetiredPublicSafety: z.boolean().optional(),
+  // Schedule I line 39, after removing premiums already excluded from federal income.
+  neEligibleHealthPremium: nonnegativeSchema.optional(),
   ksPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
   nePension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
   mnPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
@@ -520,6 +522,16 @@ export const filingUnitSchema = z
           code: "custom",
           path: ["adults", i, "idRailroadDisabilityWages"],
           message: "Railroad disability wages must be part of this earner's taxable railroad pension",
+        });
+      if (
+        adult.neEligibleHealthPremium !== undefined &&
+        adult.annualHealthPremium !== undefined &&
+        adult.neEligibleHealthPremium > adult.annualHealthPremium
+      )
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "neEligibleHealthPremium"],
+          message: "Eligible premiums cannot exceed this earner's health premiums",
         });
       for (const [key, kind] of [
         ["ksExemptPension", "ksPension"],

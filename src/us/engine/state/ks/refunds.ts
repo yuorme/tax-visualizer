@@ -39,8 +39,15 @@ export const kansasRefund: CreditComponentDefinition = {
       (filed === "K-40SVR" ||
         !!base ||
         claim?.svrOtherKansasAgi !== undefined ||
-        (age >= minimum && claim?.disabilityVeteranOrSurvivorQualification === true));
-    if (age < minimum && filed !== "K-40SVR" && !special && !pending)
+        claim?.disabilityVeteranOrSurvivorQualification === true);
+    const agi = input.base.adjustedGrossIncome;
+    const canFreeze =
+      filed !== "K-40PT" &&
+      (svrAge || special || pending) &&
+      base !== false &&
+      (!base || base.value <= number(svr.params, "base-year-property-value-ceiling", "USD")) &&
+      Math.round(decimalSum(agi, claim?.svrOtherKansasAgi ?? 0)) <= number(svr.params, "income-ceiling", "USD/year");
+    if (age < minimum && filed !== "K-40SVR" && !canFreeze)
       return program.id === h.id ? kansasHomestead.calculate(env, h) : { amount: 0 };
     const { eligible, uncertainBlindness } = homesteadEligibility(input, h.params);
     const net = facts.propertyReliefAlreadyIncluded;
@@ -48,7 +55,6 @@ export const kansasRefund: CreditComponentDefinition = {
     const unknown = net && claim?.refundAdvance === undefined && claim?.priorYearRefundAwarded !== false;
     const advance = claim?.refundAdvance ?? 0;
     const value = amount(input.quantities.homeValue, "homeValue");
-    const agi = input.base.adjustedGrossIncome;
     const line4 = Math.round(decimalSum(Math.max(0, claim?.wagesOrKansasAgi ?? agi), claim?.federalEitcReceived ?? 0));
     const other =
       line4 +
@@ -57,12 +63,6 @@ export const kansasRefund: CreditComponentDefinition = {
       Math.round(claim?.otherHouseholdIncome ?? 0);
     const ss = decimalSum(...adults.map(a => a.socialSecurityBenefits?.gross ?? 0));
     const rr = decimalSum(...adults.map(a => a.railroadEquivalentBenefits?.gross ?? 0));
-    const canFreeze =
-      filed !== "K-40PT" &&
-      (svrAge || special || pending) &&
-      base !== false &&
-      (!base || base.value <= number(svr.params, "base-year-property-value-ceiling", "USD")) &&
-      Math.round(decimalSum(agi, claim?.svrOtherKansasAgi ?? 0)) <= number(svr.params, "income-ceiling", "USD/year");
     // Income and timely payments are monotone in the refund. Unknown EITC
     // receipts can eliminate both H and PT, but cannot change SVR line 6.
     const election = (bound: "low" | "ordinary" | "high", credited: number) => {
@@ -127,7 +127,10 @@ export const kansasRefund: CreditComponentDefinition = {
             "ksPropertyClaim",
             `Enter the advance settled on the filed ${filed}, including zero (#696)`,
           );
-        throw new CoverageError("ksHomestead.refundAdvance", "Enter the Kansas advance, including zero (#794)");
+        throw new CoverageError(
+          "ksHomestead.refundAdvance",
+          "Enter the Kansas advance, including zero (https://github.com/yuorme/tax-visualizer/issues/736, #794)",
+        );
       }
       if (pending && canFreeze)
         throw new CoverageError(

@@ -240,12 +240,12 @@ export function resolveSeniorProperty(
   )
     return inputs;
   // Keep the gross flag until the full election can price relief and deductions together.
-  if (bill.origin === "User-entered" && ["US-CA", "US-OR", "US-HI"].includes(data.jurisdiction)) return inputs;
+  if (bill.origin === "User-entered" && ["US-CA", "US-OR", "US-HI", "US-NE"].includes(data.jurisdiction)) return inputs;
   // Schedule 2EC and the South Central itemized deductions need a full return comparison below.
   if (bill.origin === "User-entered" && ["US-MT", "US-AL", "US-AR", "US-MS"].includes(data.jurisdiction))
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
-    if (["US-TX", "US-MN", "US-WI", "US-NE"].includes(data.jurisdiction)) return inputs;
+    if (["US-TX", "US-MN", "US-WI"].includes(data.jurisdiction)) return inputs;
     if (
       ["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM", "US-ME", "US-MA", "US-VT"].includes(
         data.jurisdiction,

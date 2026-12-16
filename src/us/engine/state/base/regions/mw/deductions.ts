@@ -1,9 +1,11 @@
 import { attainedAge } from "../../../../../contracts/household.ts";
 import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
+import { kansasPropertyPayment } from "../../../ks/property.ts";
 import {
   amount,
   byStatus,
+  CoverageError,
   dependentExemptions,
   excess,
   federalLines,
@@ -57,7 +59,12 @@ function plainsReturn({ input, program }: Parameters<StateBaseFormula>[0]) {
               return 0;
             const worker = input.workers.find(w => w.workerId === a.id);
             if (worker?.healthPremiumTreatment !== "after-tax") return 0;
-            return a.annualHealthPremium ?? amount(worker.healthPremium, "healthPremium");
+            const paid = a.annualHealthPremium ?? amount(worker.healthPremium, "healthPremium");
+            const eligible =
+              a.neEligibleHealthPremium ?? (input.jurisdictionInputs.neAssumeQualifiedService ? paid : 0);
+            if (eligible > paid)
+              throw new CoverageError("neEligibleHealthPremium", "Line 39 exceeds this earner's after-tax premiums");
+            return eligible;
           }),
         ),
       );
@@ -78,7 +85,7 @@ export const kansas: StateBaseFormula = context => {
     input.elections.state === "standard"
       ? standard
       : mortgage(input) +
-        Math.round(propertyTax(input)) +
+        Math.round(kansasPropertyPayment(input.jurisdictionInputs) ?? propertyTax(input)) +
         cashGifts(context, true) +
         medicalDeduction(input, agi, number(p, "medical-floor", "fraction"));
   const exemptions =

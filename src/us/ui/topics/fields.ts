@@ -338,6 +338,11 @@ export function fieldsFor(
       n => {
         if (n !== undefined) {
           s.homeOverrides ??= { home: s.home, year: s.year };
+          if (key === "annualPropertyBill" && n !== s.homeOverrides.annualPropertyBill) {
+            delete s.homeOverrides.ksHomestead?.eligibleGeneralPropertyTax;
+            delete s.homeOverrides.ksHomestead?.deductiblePropertyTaxPaid;
+            delete s.homeOverrides.ksHomestead?.timelyPaidTax;
+          }
           s.homeOverrides[key] = n;
         } else if (s.homeOverrides) {
           delete s.homeOverrides[key];
@@ -461,7 +466,10 @@ export function fieldsFor(
         "money",
         adult.annualHealthPremium,
         worker?.healthPremium,
-        n => setOptional(adult, "annualHealthPremium", n),
+        n => {
+          if (n !== adult.annualHealthPremium) delete adult.neEligibleHealthPremium;
+          setOptional(adult, "annualHealthPremium", n);
+        },
       );
       choice(
         `treatment-${i + 1}`,
@@ -473,6 +481,7 @@ export function fieldsFor(
           ["after-tax", "After tax"],
         ],
         v => {
+          if (v !== adult.healthPremiumTreatment) delete adult.neEligibleHealthPremium;
           if (v === "section125" || v === "after-tax") adult.healthPremiumTreatment = v;
           else delete adult.healthPremiumTreatment;
         },
@@ -927,7 +936,7 @@ export function fieldsFor(
           },
           "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied." +
             (s.home === "US-NE"
-              ? ` Enter the net bill after Form 458. A gross bill up to $${materiality.annualTaxUsd} is treated as paid without relief only if combined uncertainty stays within that limit.`
+              ? ` Enter the net bill after Form 458. A gross bill is treated as paid without relief only if the combined annual tax range after deductions is at most $${materiality.annualTaxUsd}.`
               : "") +
             (s.home === "US-KS"
               ? " The estimate assumes general tax was paid timely when the possible refund difference is immaterial. Exclude specials from the eligible payment."
@@ -948,6 +957,47 @@ export function fieldsFor(
               : ""),
         );
         if (s.home === "US-KS") {
+          const claim = () => {
+            o.ksHomestead ??= {};
+            return o.ksHomestead;
+          };
+          numeric(
+            "eligibleGeneralPropertyTax",
+            "Kansas general property tax (USD)",
+            "money",
+            o.ksHomestead?.eligibleGeneralPropertyTax,
+            undefined,
+            value => setOptional(claim(), "eligibleGeneralPropertyTax", value),
+            "General tax on the homestead before any refund advance. Exclude special assessments.",
+          );
+          numeric(
+            "deductiblePropertyTaxPaid",
+            "Deductible real estate tax paid (USD)",
+            "money",
+            o.ksHomestead?.deductiblePropertyTaxPaid,
+            undefined,
+            value => setOptional(claim(), "deductiblePropertyTaxPaid", value),
+            "Both Schedule A deductions use the general tax after any advance, or the paid bill if general tax is blank. Enter a different deductible payment here. Exclude street construction and other improvements. Qualifying maintenance, repairs and interest can count.",
+          );
+          if (o.ksHomestead?.disabilityVeteranOrSurvivorQualification || o.ksHomestead?.svrQualification)
+            choice(
+              "svrQualification",
+              "Kansas K-40SVR qualification apart from age",
+              o.ksHomestead.svrQualification,
+              "Unknown",
+              [
+                ["veteran", "Qualifying veteran"],
+                ["survivor", "Qualifying surviving spouse"],
+                ["none", "Neither"],
+              ],
+              value =>
+                setOptional(
+                  claim(),
+                  "svrQualification",
+                  value === "veteran" || value === "survivor" || value === "none" ? value : undefined,
+                ),
+              "A K-40H disability answer alone does not establish either K-40SVR certification.",
+            );
           const awarded = o.ksPriorYearRefundAwarded;
           choice(
             "ksPriorYearRefundAwarded",
@@ -1326,8 +1376,21 @@ export function fieldsFor(
             ["true", "Yes"],
             ["false", "No"],
           ],
-          v => setOptional(adult, "neRetiredPublicSafety", v === "" ? undefined : v === "true"),
+          v => {
+            if (v !== "true") delete adult.neEligibleHealthPremium;
+            setOptional(adult, "neRetiredPublicSafety", v === "" ? undefined : v === "true");
+          },
           "Confirm retirement after at least 20 years of full-time firefighter or certified law enforcement service. Schedule I line 39 uses this earner’s after-tax health premiums not already deducted from federal AGI. The age test applies separately.",
+        );
+      if (adult.neRetiredPublicSafety)
+        numeric(
+          `neEligibleHealthPremium-${n}`,
+          `Earner ${n} Nebraska Schedule I line 39 premiums (USD)`,
+          "money",
+          adult.neEligibleHealthPremium,
+          undefined,
+          v => setOptional(adult, "neEligibleHealthPremium", v),
+          `Enter this retiree's after-tax health premiums remaining after federal exclusions, including zero. Keep the full premium under Household. Exclude amounts already paid from tax-free pension benefits. A missing amount is treated as zero only if total annual uncertainty is at most $${materiality.annualTaxUsd}.`,
         );
       const pension = adult.annualQualifyingPension;
       const pensionId = `annualQualifyingPension-${n}`;
@@ -1795,7 +1858,14 @@ export function applyTopicPending(
     )
       continue;
     if (
-      ["relief", "ksPriorYearRefundAwarded", "ksRefundAdvance"].includes(field.id) &&
+      [
+        "relief",
+        "ksPriorYearRefundAwarded",
+        "ksRefundAdvance",
+        "eligibleGeneralPropertyTax",
+        "deductiblePropertyTaxPaid",
+        "svrQualification",
+      ].includes(field.id) &&
       s.homeOverrides?.annualPropertyBill === undefined
     )
       continue;

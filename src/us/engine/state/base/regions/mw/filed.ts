@@ -1,4 +1,3 @@
-import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
 import { CoverageError, covered } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import {
@@ -9,6 +8,7 @@ import {
   smallBill,
   wisconsinClaims,
 } from "../../../midwest-claims.ts";
+import { federalLines } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseFormula } from "../../types.ts";
 import { filedTax } from "../sc/filed.ts";
 
@@ -21,18 +21,21 @@ export function filedMidwestContext(context: BaseRuleContext, rule: StateBaseFor
   const mn = program.program === "mn-resident-income-v2";
   const owner = quantities.tenure === "owner";
   const { common, changes } = retirementBounds(filingUnit, facts, data.jurisdiction, input.workers);
-  const ne = owner && data.jurisdiction === "US-NE" && neHomesteadAge(filingUnit, data);
-  const bill = facts.annualOwnerTax;
-  if (
-    ne &&
-    !facts.propertyReliefAlreadyIncluded &&
-    bill.status === "available" &&
-    bill.origin === "User-entered" &&
-    bill.value > materiality.annualTaxUsd
-  )
-    throw new CoverageError("annualPropertyBill", "Enter the net bill after Nebraska Form 458 relief (#794)");
+  // On a filed itemized return, uncapped SALT less line 5a fixes the property
+  // payment in this single-home model. The household path instead re-elects at
+  // every possible payment because neither federal line is fixed there.
+  const lines = federalLines(input);
+  const line5a = context.options.itemizedIncomeOrSalesTax;
+  const confirmed =
+    input.pass === "final" &&
+    input.elections.federal !== "standard" &&
+    line5a !== undefined &&
+    lines.allowedSalt < lines.additionalLines.saltCap &&
+    facts.annualOwnerTax.status === "available" &&
+    decimalSum(lines.allowedSalt, -line5a) === facts.annualOwnerTax.value;
+  const ne = !confirmed && owner && data.jurisdiction === "US-NE" && neHomesteadAge(filingUnit, data);
   const compareBill = mn || ne;
-  if (compareBill && owner) changes.unshift(...smallBill(facts));
+  if (compareBill && owner) changes.push(...smallBill(facts, ne));
   if (!changes.length) return context;
   if (mn) changes.push(...minnesotaClaims(filingUnit, owner, facts));
   else if (data.jurisdiction === "US-WI") {

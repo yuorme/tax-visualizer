@@ -390,7 +390,10 @@ test("Disability/blindness/veteran/survivor and valuation-ceiling exits keep the
   );
 
   // Current qualification can be new even if the prior year's refund was zero.
-  const newClaim = { ...noRefund, disabilityVeteranOrSurvivorQualification: true };
+  const pending = { ...noRefund, disabilityVeteranOrSurvivorQualification: true };
+  assertGap(price(overCeilingDisabled, pending).incomeTax, "ksHomestead.svrQualification", "#696");
+  assertGap(filedClaim(overCeilingDisabled, pending), "ksHomestead.svrQualification", "#696");
+  const newClaim = { ...pending, svrQualification: "none" as const };
   assert.match(disclosure(price(overCeilingDisabled, newClaim)), noRefundReason);
   const filedNoRefund = filedClaim(overCeilingDisabled, newClaim);
   assert.equal(filedNoRefund.status, "complete");
@@ -420,7 +423,10 @@ test("Current appraisal cannot replace the materiality bound with an eligibility
   const unit = scenario("single");
   unit.household.homeValue = 350001;
   unit.homeOverrides = { home: "US-KS", year: 2026, annualPropertyBill: 15, propertyReliefAlreadyIncluded: true };
-  const claim = { disabilityVeteranOrSurvivorQualification: true };
+  // An unknown SVR can pay $15 while a prior advance could instead cost $15.
+  const pending = { disabilityVeteranOrSurvivorQualification: true };
+  assertAdvanceGap(unit, pending);
+  const claim = { ...pending, svrQualification: "none" as const };
   const bounded = /\$0 Kansas advance.*at most \$15/;
   const small = price(unit, claim);
   assert.equal(ksCredit(small).amount, 0);

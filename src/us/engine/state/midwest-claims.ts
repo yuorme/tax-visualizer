@@ -8,7 +8,7 @@ import { benefitStatements, hasBenefitStatements } from "../federal/seniors.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 
 type Facts = JurisdictionInputs;
-type Variation = { gap: CoverageGap; apply: ((facts: Facts) => Facts)[] };
+type Variation = { gap: CoverageGap; apply: Iterable<(facts: Facts) => Facts> };
 
 export function variation(path: string, reason: string, ...alternatives: Partial<Facts>[]): Variation {
   return { gap: { path, reason }, apply: alternatives.map(change => facts => ({ ...facts, ...change })) };
@@ -42,6 +42,13 @@ export function compareClaims<T>(
         if (value !== scores[i]) gaps.set(gap.path, gap);
         low = Math.min(low, value);
         high = Math.max(high, value);
+        // A gross assessment can be large. Stop once the signed range proves a gap.
+        if (
+          gap.path === "annualPropertyBill" &&
+          gap === changes.at(-1)?.gap &&
+          decimalSum(high, -low) > materiality.annualTaxUsd
+        )
+          return { status: "incomplete", gaps: [...gaps.values()] };
       }
   }
   return decimalSum(high, -low) > materiality.annualTaxUsd
@@ -163,7 +170,7 @@ export function minnesotaClaims(unit: FilingUnit, owner: boolean, inputs: Facts)
 
 // The ledger adds the charge outside the election. An interior dollar can
 // move an itemized deduction into a cheaper tax-table row before the next bill.
-export function smallBill(inputs: Facts): Variation[] {
+export function smallBill(inputs: Facts, repriceGross = false): Variation[] {
   const bill = inputs.annualOwnerTax;
   if (
     inputs.propertyReliefAlreadyIncluded ||
@@ -171,11 +178,22 @@ export function smallBill(inputs: Facts): Variation[] {
     bill.status !== "available" ||
     bill.origin !== "User-entered" ||
     bill.value <= 0 ||
-    bill.value > materiality.annualTaxUsd
+    (!repriceGross && bill.value > materiality.annualTaxUsd)
   )
     return [];
-  const amounts = Array.from({ length: Math.ceil(bill.value) }, (_, value) => ({ annualOwnerTax: { ...bill, value } }));
-  return [variation("annualPropertyBill", "Enter the property bill after relief under Home (#794)", ...amounts)];
+  // Price zero against the gross baseline first, then each interior payment.
+  const apply = function* () {
+    for (let n = 0; n < bill.value; n++) {
+      const value = n;
+      yield (facts: Facts) => ({ ...facts, annualOwnerTax: { ...bill, value } });
+    }
+  };
+  return [
+    {
+      gap: { path: "annualPropertyBill", reason: "Enter the property bill after relief under Home (#794)" },
+      apply: apply(),
+    },
+  ];
 }
 
 // Only the documented launch assessment is known to predate the payment year.
@@ -190,21 +208,26 @@ export function retirementBounds(unit: FilingUnit, inputs: Facts, state: string,
   const { adults } = unit;
   const changes: Variation[] = [];
   let common: Facts = { ...inputs, midwestClaimBound: true };
-  if (
-    state === "US-NE" &&
-    adults.some(
+  if (state === "US-NE") {
+    const missing = adults.filter(
       a =>
-        a.neRetiredPublicSafety === undefined &&
+        a.neRetiredPublicSafety !== false &&
+        (a.neRetiredPublicSafety === undefined || a.neEligibleHealthPremium === undefined) &&
         (workers?.find(w => w.workerId === a.id)?.healthPremiumTreatment ?? a.healthPremiumTreatment) === "after-tax",
-    )
-  )
-    changes.push(
-      variation(
-        "neRetiredPublicSafety",
-        "Confirm qualifying retired firefighter or law enforcement service on Retirement (#696)",
-        { neAssumeQualifiedService: true },
-      ),
     );
+    if (missing.length) {
+      const service = missing.some(a => a.neRetiredPublicSafety === undefined);
+      changes.push(
+        variation(
+          service ? "neRetiredPublicSafety" : "neEligibleHealthPremium",
+          service
+            ? "Confirm qualifying retired firefighter or law enforcement service on Retirement (#696)"
+            : "Enter eligible premiums after federal exclusions on Retirement (#696)",
+          { neAssumeQualifiedService: true },
+        ),
+      );
+    }
+  }
   if (state === "US-KS" || state === "US-NE" || !inputs.ordinaryPrivatePension) {
     for (const a of adults) {
       const kind = state === "US-KS" ? a.ksPension : state === "US-NE" ? a.nePension : mn ? a.mnPension : a.wiPension;

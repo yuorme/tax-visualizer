@@ -85,6 +85,10 @@ try {
             await page.selectOption("#us-topic-neRetiredPublicSafety-1", "true");
             await page.waitForFunction(() => location.hash.includes("neRetiredPublicSafety"));
             assert.equal(draft().adults[0].neRetiredPublicSafety, true);
+            await enter("neEligibleHealthPremium-1", 0);
+            await page.reload();
+            await page.locator("#us-topic-neEligibleHealthPremium-1").waitFor();
+            assert.equal(draft().adults[0].neEligibleHealthPremium, 0);
           }
           await page.fill("#us-topic-annualQualifyingPension-1", "");
           await page.locator("#us-topic-annualQualifyingPension-1").blur();
@@ -97,6 +101,17 @@ try {
             await page.reload();
             await page.locator("#us-topic-nePtcQualifiedPaid").waitFor();
             assert.equal(await page.inputValue("#us-topic-nePtcQualifiedPaid"), "52");
+          } else {
+            await page.selectOption("#us-topic", "Home");
+            await page.selectOption("#us-level", "Advanced");
+            await page.selectOption("#us-topic-tenure", "owner");
+            await enter("annualPropertyBill", 3000);
+            await enter("eligibleGeneralPropertyTax", 2700);
+            await enter("deductiblePropertyTaxPaid", 2800);
+            await page.reload();
+            await page.locator("#us-topic-deductiblePropertyTaxPaid").waitFor();
+            assert.equal(await page.inputValue("#us-topic-eligibleGeneralPropertyTax"), "2700");
+            assert.equal(await page.inputValue("#us-topic-deductiblePropertyTaxPaid"), "2800");
           }
           await fits();
           continue;
