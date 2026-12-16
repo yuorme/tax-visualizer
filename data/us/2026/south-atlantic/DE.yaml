@@ -8,7 +8,7 @@ incomeTax:
     status: available
     programs:
       - id: de-resident-base
-        program: de-resident-base-v1
+        program: de-resident-base-v2
         stage: state-base
         effective: &a2
           from: 2026-01-01
@@ -16,6 +16,8 @@ incomeTax:
         evidence: &a1
           sources:
             - p4-sa-de-law-base
+            - p587-de-pit-res-instructions
+            - p856-de-law
           vintage: "2026"
           basis: published
           estimated: false
@@ -31,6 +33,14 @@ incomeTax:
           roth401k-treatment: no deduction
           national-inputs: Use P4-fed shared KFF premiums, federal wage/credit outputs, retirement limits and
             deduction-election inputs; do not duplicate national constants.
+          retirement-age: { status: available, value: 60, unit: years, evidence: *a1 }
+          retirement-limit: { status: available, value: 12500, unit: USD/year, evidence: *a1 }
+          early-pension-limit: { status: available, value: 2000, unit: USD/year, evidence: *a1 }
+          low-income-exclusion: { status: available, value: 2000, unit: USD/year, evidence: *a1 }
+          earned-income-below: { status: available, value: 2500, unit: USD/year, evidence: *a1 }
+          income-maximum: { status: available, value: 10000, unit: USD/year, evidence: *a1 }
+          additional-standard-age: { status: available, value: 65, unit: years, evidence: *a1 }
+          additional-standard: { status: available, value: 2500, unit: USD/year, evidence: *a1 }
           standard-deduction:
             fields:
               single:
@@ -551,14 +561,20 @@ housingCredits:
         sources:
           - p4-sa-de-law-base
           - p4-sa-collection-assumptions
+          - p856-de-school
+          - p856-de-application
         vintage: "2026"
         basis: derived
         estimated: true
-        derivation: Adults under65 and ordinary wage household; unknown disability, veteran, local relief, asset and
-          special qualifying facts assumed ineligible conservatively. ACS owner tax numerator already reflects
+        derivation: Ordinary wage households assume no special relief. Senior parcels use the approved school credit. ACS owner tax numerator already reflects
           reductions in reported bills, so do not subtract bill-level relief again.
       filingStatuses: *a3
       params:
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Delaware senior school and local relief
+        school-age: { status: available, value: 65, unit: years, evidence: &school { sources: [p856-de-school, p856-de-application], vintage: "2026", basis: published, estimated: false } }
+        school-rate: { status: available, value: 0.5, unit: fraction, evidence: *school }
+        school-maximum: { status: available, value: 500, unit: USD/year, evidence: *school }
         annual-amount:
           status: available
           value: 0

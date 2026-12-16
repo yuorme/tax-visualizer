@@ -10,6 +10,9 @@ export const rules: StateBaseRegistry = {
   "ar-resident-base-v2": arkansas,
   "ms-resident-base-v2": mississippi,
   "ar-deduction-election": arkansas,
+  "ky-resident-base-v2": kentucky,
+  "ok-resident-base-v2": oklahoma,
+  "la-resident-base-v2": louisiana,
   "ky-deduction-election": kentucky,
   "la-standard-plus-excess-medical": louisiana,
   "ms-resident-base": mississippi,
@@ -18,7 +21,7 @@ export const rules: StateBaseRegistry = {
 
 export const coverage = {
   assumptions: [
-    "Full-year ordinary private-sector wages, plus verified benefits and qualified pensions in AL/AR/MS; accepted Section 125 and traditional deferrals conform, Roth payments do not reduce wages.",
+    "Full-year ordinary private-sector wages, plus verified benefits and qualified pensions in AL/AR/KY/LA/MS/OK; accepted Section 125 and traditional deferrals conform, Roth payments do not reduce wages.",
     "Mortgage interest is state-eligible principal-residence acquisition interest. AL/AR/KY gifts are qualifying current-year contributions. Alabama applies the 0.5% floor to Alabama AGI using the rate in data.",
     "CTC/other-dependent flags attest to unrepresented state dependent requirements including Alabama support, but never override explicit foster-child, residence or unresolved other-relationship facts; EITC qualification alone is insufficient for an exemption.",
     "Alabama Schedule A line 6 deducts Social Security and Medicare withheld by one employer per worker, including Additional Medicare above the employer withholding threshold. Occupational tax paid equals gross wages times the supplied county/city percentages.",

@@ -100,6 +100,7 @@ export function residentScheduleTax(
         const tableIncome = whole - Number(whole >= amount(p["annual-table-upper-inclusive-from"]));
         return [Math.round(brackets(p["regular-brackets"], midpoint(tableIncome, p["annual-table-band-width"])))];
       }
+      case "la-resident-schedule-v2": // The wage-owner probe exceeds Chart A's filing threshold.
       case "us-marginal-brackets": {
         const ceiling = p["high-income-threshold"] ?? p["tax-table-ceiling"];
         const width = p["annual-table-band-width"] ?? p["table-band-width"];

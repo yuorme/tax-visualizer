@@ -162,7 +162,8 @@ for (const code of states) {
       expected,
     );
     input.filingUnit.paScheduleDC = { qualifyingExpenses: [3000], receivedFederalCredit: false };
-    assert.equal(award(code, input), 0);
+    assert.equal(award(code, input), expected);
+    assert.equal(award(code, { ...input, federalCareSource: "household" }), 0);
     delete input.filingUnit.paScheduleDC;
     lines.additionalLines = { careTentativeCredit: 1500, dependentCareCredit: 0 };
     assert.equal(award(code, input), 0);

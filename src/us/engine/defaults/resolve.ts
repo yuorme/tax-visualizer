@@ -440,6 +440,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
     }),
     ...(overrides?.dcScheduleH &&
       Object.values(overrides.dcScheduleH).some(v => v !== undefined) && { dcScheduleH: overrides.dcScheduleH }),
+    ...(data.jurisdiction === "US-MD" && residence && scenario.tenure === "renter" && { mdLaunchRtc: true }),
     ...(overrides?.marylandLocality && { marylandLocality: overrides.marylandLocality }),
     ...(overrides?.mnPaidLeaveWithheld !== undefined && { mnPaidLeaveWithheld: overrides.mnPaidLeaveWithheld }),
     ...(overrides?.mnPaidLeaveEmployerPickup !== undefined && {
@@ -477,6 +478,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
               "Shared home value × destination effective owner rate; relief is handled once by the housing-credit stage.",
             ),
     ordinaryPrivatePension: residence?.ordinaryPrivatePension,
+    ...(residence && data.jurisdiction === "US-OK" && { okLaunchClaims: true }),
     ...(data.jurisdiction === "US-MN" &&
       scenario.seniorResidence === "launch-2026" && {
         mnDisabledClaim: false,

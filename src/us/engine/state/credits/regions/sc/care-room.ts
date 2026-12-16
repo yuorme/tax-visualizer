@@ -1,14 +1,18 @@
 import { CoverageError } from "../../shared.ts";
 import type { CreditEnvironment } from "../../types.ts";
 import { personal } from "./arkansas.ts";
-import { familySize } from "./rules.ts";
+import { familySize, kentuckyRoom } from "./rules.ts";
 
 // Forms AR1000F and 740 combine spouse columns before applying one household care credit.
 export function careRoom(env: CreditEnvironment) {
   const { input } = env;
   const arkansas = input.data.jurisdiction === "US-AR";
-  const prior = arkansas ? "ar-personal-tax-credit" : "ky-family-size-tax-credit";
-  const own = Math.max(0, input.schedule.taxBeforeCredits - (env.applied.get(prior) ?? 0));
+  const revised = env.applied.has("ky-family-size-v2");
+  const prior = arkansas ? "ar-personal-tax-credit" : revised ? "ky-family-size-v2" : "ky-family-size-tax-credit";
+  const own = Math.max(
+    0,
+    input.schedule.taxBeforeCredits - (env.applied.get(prior) ?? 0) - (env.applied.get("ky-personal-v1") ?? 0),
+  );
   if (input.base.adultIds.length === input.filingUnit.adults.length)
     return { total: own, allocate: (award: number) => award };
 
@@ -23,7 +27,10 @@ export function careRoom(env: CreditEnvironment) {
     input: { ...input, base: { ...other.base, adultIds: [...other.base.adultIds] }, schedule: other.schedule },
   };
   const otherCredit = (arkansas ? personal : familySize).calculate(otherEnv, rule);
-  const otherRoom = Math.max(0, other.schedule.taxBeforeCredits - otherCredit.amount);
+  const beforeFamily = revised
+    ? kentuckyRoom(input, other.base.adultIds, other.schedule.taxBeforeCredits)
+    : other.schedule.taxBeforeCredits;
+  const otherRoom = Math.max(0, beforeFamily - otherCredit.amount);
   const primary = input.base.adultIds.includes(input.filingUnit.adults[0].id);
   return {
     total: own + otherRoom,
