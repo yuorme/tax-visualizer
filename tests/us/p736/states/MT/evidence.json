@@ -1,0 +1,217 @@
+{
+  "year": 2026,
+  "state": "MT",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "p736-hand",
+  "coverage": [
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "2025 ACS B25077, B25090 and B25082, FIPS 30",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Estimate the ordinary owner's annual bill as median owner value times aggregate taxes paid divided by aggregate owner value. Renters pay zero direct property tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "VM-2, Montana row, rural and urban mileage by vehicle road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "VM-4 rural and urban sheets, Montana row, passenger-car and light-truck shares by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "DL-201, Montana row, 2024 licensed driver count"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "2023 cars and light trucks, fleet counts, travel and gasoline consumption",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the distance-weighted 9.0 L/100 km proxy on FHWA passenger miles per licensed driver, one driver per launch adult. Assume full pass-through of upstream fuel fees.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-fed-eia-gasoline.txt",
+      "line": "Federal gasoline excise taxes and fees in cents per gallon, 18.4"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Rev. Proc. 2025-32, 2026 rates and basic standard deduction"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-standard-deduction.txt",
+      "line": "2026 additional amount for age or blindness"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-schedule-1a.txt",
+      "line": "Part V, enhanced deduction for seniors"
+    },
+    {
+      "fields": ["income_tax", "state_income_tax"],
+      "file": "p791-irs-915.txt",
+      "line": "Worksheet 1, taxable Social Security and filing-status base amounts"
+    },
+    {
+      "fields": ["employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "2026 employee Social Security and Medicare rates, 6.2% and 1.45%"
+    },
+    {
+      "fields": ["mt-employee-payroll-zero"],
+      "file": "p4-w-mt-ui.txt",
+      "line": "Montana UI notice, employer financing"
+    },
+    {
+      "fields": ["mt-employee-payroll-zero"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "DOL inventory of states with temporary disability insurance",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry forward zero ordinary employee state payroll using the UI funding rules and the federal program inventory.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-w-mt-sales.txt",
+      "line": "Montana Department of Revenue guidance on no statewide general sales tax"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-w-mt-local.txt",
+      "line": "2022 Form 2 instructions, special resort taxes and no general sales tax",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the no-general-sales-tax benchmark forward to ordinary launch purchases in 2026.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund"
+      ],
+      "file": "p4-w-mt-local.txt",
+      "line": "2022 Form 2 Schedule A line 5b, Montana local income-tax zero",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the published zero for county and city income tax forward to the 2026 launch benchmark. The local refund is zero.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-w-mt-fuel.txt",
+      "line": "MDT gasoline table, 33¢ per gallon"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-w-eia-2026.txt",
+      "line": "January and July 2026, Montana row B35 through D35, 0.75¢ cleanup fee and 33.75¢ total"
+    },
+    {
+      "fields": ["property", "mt-property-tax-assistance"],
+      "file": "p4-w-mt-ptap-2026.txt",
+      "line": "Retained 2026 PTAP application, Part III, 2024 AGI bands and $418,000 property limit",
+      "estimate": {
+        "estimated": true,
+        "derivation": "For ordinary owners use launch AGI as a proxy for 2024 AGI and assume timely enrollment and qualifying occupancy. Renters have zero PTAP.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property", "mt-property-tax-assistance"],
+      "file": "p4-w-mt-ptap-cap.txt",
+      "line": "2026 PTAP application page 1, timely enrollment and value limit",
+      "estimate": {
+        "estimated": true,
+        "derivation": "For the p801 senior parcel use $12,000 of prior AGI. Include the rate reduction once in the $270 parcel bill. The enrolled homestead assumes zero separate 2026 property refund or prior rebate receipts.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["property", "mt-property-tax-assistance"],
+      "file": "p6cw-mt-etr-2026.txt",
+      "line": "ARM 42.19.206, separate eligible and excess values, effective-rate and taxable-value rounding"
+    },
+    {
+      "fields": ["property", "mt-property-tax-assistance"],
+      "file": "p6cw-mt-homestead-2026.txt",
+      "line": "Tax Rates for Homesteads and Long-term Rentals, 0.76% first tier and 0.90% second tier. A 2025 rebate can establish 2026 homestead enrollment."
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-w-mt-rate.txt",
+      "line": "2026 individual income tax brackets, 4.7% and 5.65%"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p801-mt-subtraction.txt",
+      "line": "MCA §15-30-2120, individual age-65 deduction"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p801-mt-index.txt",
+      "line": "MCA §15-30-2101, inflation factor"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p801-cpi.txt",
+      "line": "BLS June 2023 and June 2025 CPI-U values of 305.109 and 322.561"
+    },
+    {
+      "fields": ["state_income_tax", "state_refundable_credits"],
+      "file": "p4-w-mt-2ec.txt",
+      "line": "Schedule 2EC, eligibility and lines 1–13, 22 and 24–25 for gross benefits, base reduction and rent equivalent",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use full-year qualifying rent from ACS gross rent with zero bundled services, subsidy, other household income or prior refundable credit receipts for the p801 single retired renter.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["state_refundable_credits"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "2025 ACS B25064, FIPS 30, median monthly gross rent of $1,208"
+    },
+    {
+      "fields": ["state_income_tax", "state_refundable_credits"],
+      "file": "p801-mt-2ec-law.txt",
+      "line": "MCA §15-30-2340(5)–(7), income multiplier, final cap and refund"
+    },
+    {
+      "fields": ["state_refundable_credits"],
+      "file": "p801-mt-2ec-example.txt",
+      "line": "Revenue Interim Committee February 2026 example, page 4, apply income multiplier before the final cap"
+    }
+  ],
+  "probes": [
+    {
+      "id": "MT/single-senior-retired/renter",
+      "source": {
+        "file": "p801-mt-2ec-law.txt",
+        "line": "MCA §15-30-2340(4)–(7), reduction, multiplier and refund"
+      },
+      "calculation": "The single retiree has $20,000 ordinary pension and $24,000 gross Social Security. Half the benefit plus the pension gives $32,000 provisional income and 50% × ($32,000 − $25,000) = $3,500 taxable benefits. AGI of $23,500 less $18,150 standard and $6,000 enhanced leaves zero federal taxable income. Montana also has zero liability before refund. At $44,000 gross household income, the rent-equivalent base is $1,208 × 12 × 15% = $2,174.40. Subtract ($44,000 − $12,600) × 5% = $1,570, apply the 10% multiplier, then check the $1,150 cap. The unrounded comparison award is $60.44, or $60 on the form. FHWA's 12,164.3203 million passenger miles and 879,210 drivers at 9.0 L/100 km give 529.3873 gallons. Fuel costs 529.3873 × ($0.184 + $0.3375) = $276.0755. With zero wages, local tax, sales and direct renter property tax, subtract the $60.44 refund once to get $215.6355. For the companion owner, $300,000 × 0.15% × 0.600 = $270 after PTAP. That bill is below the $1,570 reduction, so the 2EC award is zero and signed tax is $546.0755. PTAP reduces the bill and generates zero separate receipt.",
+      "signedUSD": 215.6355
+    }
+  ],
+  "digest": "8d75399bfed62389c7f97d65e0d9fa26ebf6e3c6eadd7792b427d0a5942a253f"
+}
