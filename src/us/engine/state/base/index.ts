@@ -141,7 +141,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
         set.programs.some(p => p.program === "md-resident-base-v2" || p.program === "de-resident-base-v2")
       )
     ) {
-      // Without care additions these three bases start no higher than federal
+      // Without care additions these bases start no higher than federal
       // AGI. SC's full SCIAD covers this range before its phaseout starts.
       const base = set.status === "available" && set.programs.find(p => retirementBases.has(p.program));
       const status = input.filingUnit.filingStatus;
@@ -250,7 +250,11 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       throw new CoverageError("deductionAllocation", "Spouse allocation requires separate filing on one return");
     }
     const context: BaseRuleContext = { input, options, programs, program: bases[0].program };
-    if (context.program.program === "de-resident-base-v2" || context.program.program === "md-resident-base-v2")
+    if (
+      ["de-resident-base-v2", "md-resident-base-v2", "va-resident-base-v2", "wv-resident-base-v2"].includes(
+        context.program.program,
+      )
+    )
       return { rule, context: filedAtlanticContext(context, rule, direct) };
     if (typeof rule === "function" && midwestRetirement.includes(context.program.program))
       return { rule, context: filedMidwestContext(context, rule) };

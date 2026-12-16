@@ -8,7 +8,7 @@ incomeTax:
     status: available
     programs:
       - id: va-resident-base
-        program: va-resident-base-v1
+        program: va-resident-base-v2
         stage: state-base
         effective: &a6
           from: 2026-01-01
@@ -172,11 +172,16 @@ incomeTax:
           whole-dollar-line-5a: true # Schedule A worksheet lines 1 and 13, p4-sa-fix-va-a-form.
           allocate-whole-dependent-exemptions: true # §58.1-324(C)(5), p612-va-separate.
           joint-when-allocation-unknown: true # Form 760 filing statuses 2 and 3, p4-sa-fix-va-resident.
+          military-maximum: { status: available, value: 40000, unit: USD/year, evidence: {
+            sources: [p857-va-sub], vintage: "2026", basis: published, estimated: false } }
           age-deduction:
             fields:
               minimum-age: { status: available, value: 65, unit: years, evidence: &age760 {
                 sources: [p4-sa-fix-va-resident], vintage: "2026 draft", basis: carry-forward, estimated: true,
                 derivation: November draft Form 760 exemptions and line 4 pending the final resident instructions. } }
+              # January 1 is included in the fixed cohort by the attained-age convention.
+              last-fixed-birth-year: { status: available, value: 1939, unit: years, evidence: {
+                sources: [p857-va-age], vintage: "2026", basis: published, estimated: false } }
               maximum: { status: available, value: 12000, unit: USD/year, evidence: *age760 }
               exemption: { status: available, value: 800, unit: USD/year, evidence: *age760 }
               unmarried-start: { status: available, value: 50000, unit: USD/year, evidence: *age760 }
@@ -679,6 +684,8 @@ housingCredits:
           value: 0
           unit: USD/year
           evidence: *a13
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Virginia local elderly or disability relief
         explanation: No additional ordinary-housing income-tax refund assumed. Do not treat this as verified absence
           of every local property-relief program.
 localIncome:

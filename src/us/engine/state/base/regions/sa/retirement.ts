@@ -1,4 +1,4 @@
-import type { FilingUnit } from "../../../../../contracts/household.ts";
+import { attainedAge, type FilingUnit } from "../../../../../contracts/household.ts";
 import type { JurisdictionInputs } from "../../../../../contracts/stages.ts";
 import type { Jurisdiction } from "../../../../../contracts/values.ts";
 import type { JurisdictionData } from "../../../../../data/schema.ts";
@@ -9,6 +9,8 @@ import type { BaseRuleContext } from "../../types.ts";
 type Adult = FilingUnit["adults"][number];
 
 export const retirementBases = new Set([
+  "va-resident-base-v2",
+  "wv-resident-base-v2",
   "de-resident-base-v2",
   "md-resident-base-v2",
   "ga-resident-base-v2",
@@ -17,6 +19,8 @@ export const retirementBases = new Set([
 ]);
 
 function pensionType(a: Adult, state: Jurisdiction) {
+  if (state === "US-VA") return a.vaPension;
+  if (state === "US-WV") return a.wvPension;
   if (state === "US-DE") return a.dePension;
   if (state === "US-MD") return a.mdPension;
   if (state === "US-GA") return a.gaPension;
@@ -42,6 +46,24 @@ export function retirementGap(unit: FilingUnit, data: JurisdictionData, facts: J
     return { path: "annualQualifyingPension", reason: "Classify each recipient's pension (#696)" };
   const base = data.incomeTax.base;
   if (base.status !== "available") return;
+  const wv = base.programs.find(p => p.program === "wv-resident-base-v2");
+  if (wv && !facts.wvLaunchClaims) {
+    const age = number(wv.params, "senior-age", "years");
+    const retirement =
+      hasBenefitStatements(unit) ||
+      unit.adults.some(
+        a => attainedAge(a) >= age || a.legallyBlind || a.wvDisabled || a.annualQualifyingPension || a.wvSurvivor,
+      );
+    if (
+      retirement &&
+      unit.adults.some(
+        a => a.age < age && a.wvDisabled === undefined && (a.grossAnnualWages || a.annualQualifyingPension),
+      )
+    )
+      return { path: "wvDisabled", reason: "Confirm permanent and total disability for Schedule M (#696)" };
+    if (retirement && unit.adults.length === 1 && unit.adults[0].wvSurvivor === undefined)
+      return { path: "wvSurvivor", reason: "Confirm surviving spouse eligibility for West Virginia (#696)" };
+  }
   const md = base.programs.find(p => p.program === "md-resident-base-v2");
   if (
     md &&

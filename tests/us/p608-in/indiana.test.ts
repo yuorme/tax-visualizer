@@ -431,6 +431,7 @@ for (const [status, wages, birthdayAdult] of [
     const scenario = household("US-IN", { wages: [...wages], status, entries: noRent });
     Object.assign(scenario.filingUnit.adults[birthdayAdult], { age: 64, januaryFirstBirthday: true });
     for (const adult of scenario.filingUnit.adults) Object.assign(adult, { hiDisability: false, hiPresenceMonths: 12 });
+    for (const adult of scenario.filingUnit.adults) Object.assign(adult, { wvDisabled: false, wvSurvivor: "none" });
     // The younger wage earner does not claim Georgia's disability exclusion.
     if (status === "married-filing-jointly") scenario.filingUnit.adults[0].gaRetirementDisability = false;
     // Confirm the filing household's wages are the full AZ 140PTC line 10, with no other residents.
@@ -475,6 +476,8 @@ for (const [status, wages, birthdayAdult] of [
           "US-GA",
           "US-NC",
           "US-SC",
+          "US-VA",
+          "US-WV",
           "US-MN",
           "US-WI",
           "US-CO",

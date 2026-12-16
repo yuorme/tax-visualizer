@@ -138,7 +138,7 @@ export function resolveSeniorProperty(
   }
   if (data.jurisdiction === "US-MN" && inputs.mnHomesteadRefundReceived && bill.origin === "User-entered")
     return inputs;
-  if ((data.jurisdiction === "US-DE" || data.jurisdiction === "US-MD") && bill.origin === "User-entered")
+  if (["US-DE", "US-MD", "US-VA", "US-WV"].includes(data.jurisdiction) && bill.origin === "User-entered")
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   const residence = assumedOwnerResidence(scenario, data.jurisdiction);
   let schoolEligible: boolean | undefined = false;
@@ -209,6 +209,8 @@ export function resolveSeniorProperty(
       : values;
     if (data.jurisdiction === "US-MS")
       taxable[0] = Math.max(0, taxable[0] - number(program.params, "additional-exemption", "USD"));
+    const wv = data.jurisdiction === "US-WV";
+    if (wv) taxable[0] = Math.max(0, taxable[0] - number(program.params, "exemption", "USD"));
     const credit =
       data.jurisdiction === "US-DE"
         ? schoolRelief(program, (taxable[0] * residence.levies[0].mills) / 1000, schoolEligible)
@@ -229,6 +231,10 @@ export function resolveSeniorProperty(
       ...inputs,
       propertyReliefAlreadyIncluded: true,
       seniorLaunchParcel: true,
+      ...(wv && {
+        wvSctcTax:
+          (Math.min(taxable[0], number(program.params, "credit-base", "USD")) * residence.levies[0].mills) / 1000,
+      }),
       ...(ks && {
         ksHomestead: {
           federalEitcReceived: 0,
@@ -454,7 +460,7 @@ export function priceSeniorElection(
       }),
     );
   if (data.jurisdiction === "US-MO") return priceMissouriElection(scenario, inputs, price);
-  if (["US-DE", "US-MD", "US-GA", "US-NC", "US-SC"].includes(data.jurisdiction))
+  if (["US-DE", "US-MD", "US-GA", "US-NC", "US-SC", "US-VA", "US-WV"].includes(data.jurisdiction))
     return priceSouthAtlantic(scenario, data, inputs, price);
   if (!["US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction)) return price(inputs);
   const { adults, filingStatus } = scenario.filingUnit;
@@ -562,7 +568,7 @@ export function priceSeniorElection(
   return baseline;
 }
 
-// DE can switch filing methods and MD recomputes the smaller 13D column. Search by
+// DE and VA can switch filing methods. MD and WV cap individual exclusions. Search by
 // recipient dollars so a switch cannot change the search coordinates. Hold other
 // unknowns (including a small RTC payment) fixed while bracketing each federal step.
 function mixedPensionRange(
@@ -647,7 +653,7 @@ function priceSouthAtlantic(
     if (retirement) {
       const last = price({ ...facts, saRetirementBound: "maximum" });
       if (last.status === "incomplete") return last;
-      const midAtlantic = data.jurisdiction === "US-DE" || data.jurisdiction === "US-MD";
+      const midAtlantic = ["US-DE", "US-MD", "US-VA", "US-WV"].includes(data.jurisdiction);
       if (midAtlantic) {
         const least = price({ ...facts, saRetirementBound: "minimum" });
         if (least.status === "incomplete") return least;

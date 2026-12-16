@@ -142,7 +142,11 @@ function calculateBar(
     jurisdiction === "US-WI" &&
     scenario.home === jurisdiction &&
     scenario.homeOverrides?.propertyReliefAlreadyIncluded === false;
-  const ownerRelief = senior || grossWisconsin || ["US-GA", "US-NC", "US-SC"].includes(jurisdiction);
+  const ownerRelief =
+    senior ||
+    (jurisdiction === "US-WV" && filingUnit.adults.some(a => a.wvDisabled)) ||
+    grossWisconsin ||
+    ["US-GA", "US-NC", "US-SC"].includes(jurisdiction);
   const seniorProgram =
     ownerRelief || ["US-CA", "US-CO", "US-HI", "US-MO"].includes(jurisdiction)
       ? seniorHouseholdProgram(data, filingUnit)

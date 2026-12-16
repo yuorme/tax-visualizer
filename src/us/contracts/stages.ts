@@ -100,6 +100,8 @@ export interface JurisdictionInputs {
   /** The bill comes from an explicit, already relieved senior launch parcel. */
   seniorLaunchParcel?: true;
   ordinaryPrivatePension?: boolean;
+  wvSctcTax?: number;
+  wvLaunchClaims?: true;
   neAssumeQualifiedService?: boolean;
   northeastLaunchClaims?: true;
   /** Common facts or a fully repriced endpoint of the missing refundable claims. */
@@ -127,7 +129,7 @@ export interface JurisdictionInputs {
   pensionFullyExempt?: true;
   /* A numeric bound is an intermediate additional pension subtraction, in whole dollars. */
   saRetirementBound?: "minimum" | "ordinary" | "maximum" | number;
-  /** Trial exclusions by recipient for a mix of taxable and exempt DE/MD pensions. */
+  /** Trial exclusions by recipient for a mix of taxable and exempt South Atlantic pensions. */
   saPensionExclusions?: readonly number[];
   southCentralPensions?: Record<string, "ordinary" | "railroad" | "military" | "taxable">;
   /** Part of an unclassified payment that is fully exempt, before applying recipient limits. */

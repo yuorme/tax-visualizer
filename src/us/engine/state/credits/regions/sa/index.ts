@@ -16,6 +16,7 @@ import {
 } from "./rules.ts";
 import { southCarolinaCare, southCarolinaEarnersWithCare } from "./south-carolina-care.ts";
 import { westVirginiaCare } from "./west-virginia-care.ts";
+import { excessProperty, seniorProperty } from "./west-virginia-property.ts";
 
 /** #466 owns South Atlantic additions; DC pilot formulas are registered separately. */
 export const credits: CreditRegistry = {
@@ -54,6 +55,8 @@ export const credits: CreditRegistry = {
   "va-ordinary-housing-relief-default-v1": ordinaryDefault,
   "wv-family-tax-credit-v1": westVirginiaFamily,
   "wv-homestead-excess-property-tax-credit-v1": westVirginiaProperty,
+  "wv-homestead-excess-property-tax-credit-v2": excessProperty,
+  "wv-senior-citizens-property-tax-credit-v2": seniorProperty,
 };
 
 /** Add jurisdictions only after this region implements and verifies all in-scope credit programs. */
@@ -72,5 +75,5 @@ export const assumptions = [
   "Ordinary full-year wage households are not dependents or inmates and have no special occupations, certified donations, disability assessments or prior credit disallowance.",
   "Maryland housing applicants meet the unavailable asset, lease and taxable-property tests. Current wages and housing proxy prior-year income/rent, excluding known current-year newborns from the prior household; common home value proxies assessed value. ACS gross rent may include utilities. Unknown subsidy status assumes ordinary unsubsidized housing. Older subsidized renters need actual qualifying rent to establish a rent-based zero, and taxable-property eligibility for an award. Younger applicants' claims needing ITIN-only child documentation remain unverified.",
   "Delaware joint federal EITC is awarded once to the separate column with higher line 23 taxable income. Equal taxable incomes go to the larger line 33 balance after personal credits, then to the first adult. Separate federal filing is outside the launch household contract.",
-  "West Virginia owner tax is timely paid Class 2 principal-home tax and no senior or disabled-veteran credit is claimed. Supplied income controls eligibility, supplied increasing modifications enter the contribution, and federal AMT disqualifies both credits.",
+  "West Virginia owner tax is timely paid Class 2 principal-home tax with no disabled-veteran claim. Eligible senior and disabled owners use SCTC-A before HEPTC-1. Supplied income controls eligibility, supplied increasing modifications enter the contribution, and federal AMT disqualifies both credits.",
 ] as const;

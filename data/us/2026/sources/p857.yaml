@@ -1,0 +1,70 @@
+p857-va-age:
+  label: "Virginia Code §58.1-322.03"
+  publisher: Virginia General Assembly
+  url: https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-322.03/
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p857-va-fairfax:
+  label: "2026 real estate tax relief"
+  publisher: Fairfax County
+  url: https://www.fairfaxcounty.gov/taxes/node/196
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p857-va-local:
+  label: "Virginia Code §58.1-3210"
+  publisher: Virginia General Assembly
+  url: https://law.lis.virginia.gov/vacode/title58.1/chapter32/section58.1-3210/
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p857-va-sub:
+  label: "Virginia Code §58.1-322.02"
+  publisher: Virginia General Assembly
+  url: https://law.lis.virginia.gov/vacode/title58.1/chapter3/section58.1-322.02/
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p857-wv-credit:
+  label: "West Virginia Code §11-21-21"
+  publisher: West Virginia Legislature
+  url: https://code.wvlegislature.gov/11-21-21/
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p857-wv-exemption:
+  label: "West Virginia Code §11-21-16"
+  publisher: West Virginia Legislature
+  url: https://code.wvlegislature.gov/11-21-16/
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p857-wv-family:
+  label: "West Virginia Code §11-21-22A"
+  publisher: West Virginia Legislature
+  url: https://code.wvlegislature.gov/11-21-22A/
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p857-wv-form:
+  label: "2025 IT-140 Schedule M and instructions"
+  publisher: West Virginia Tax Division
+  url: https://tax.wv.gov/Documents/PIT/2025/it140.PersonalIncomeTaxFormsAndInstructions.2025.pdf
+  vintage: "2025"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p857-wv-home:
+  label: "West Virginia Code §11-6B-3"
+  publisher: West Virginia Legislature
+  url: https://code.wvlegislature.gov/11-6B-3/
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p857-wv-mod:
+  label: "West Virginia Code §11-21-12"
+  publisher: West Virginia Legislature
+  url: https://code.wvlegislature.gov/11-21-12/
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final

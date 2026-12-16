@@ -135,7 +135,10 @@ export function filedAtlanticContext(
   direct: boolean,
 ) {
   const { input, options } = context;
-  if (input.filingUnit.adults.some(federallyClaimable)) {
+  if (
+    (input.data.jurisdiction === "US-DE" || input.data.jurisdiction === "US-MD") &&
+    input.filingUnit.adults.some(federallyClaimable)
+  ) {
     // Ignore speculative exclusions, even inside a trial election. No dependent
     // deduction or personal credit can change a bill already reduced to zero.
     const least: BaseRuleContext = {

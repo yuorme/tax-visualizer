@@ -18,14 +18,14 @@
     {
       "path": "data/us/2026/south-atlantic/VA.yaml",
       "sha256": "a3c757a60ffaecd2218b4837f10acc348b1da98e6fd0fa9143eef7aec439b990",
-      "productionSha256": "12bca5f871ea45c437deb7c7e42b18b8690ada17f673868fd6be87f5714b0406",
-      "change": "#606 review, #612 return rules and #767 dependent care"
+      "productionSha256": "f7508625169215b29f5452b1b8f182c70b86fd781ae82aa46d04cefe76d10e57",
+      "change": "#606 review, #612 return rules and #767 dependent care; #857 seniors"
     },
     {
       "path": "data/us/2026/south-atlantic/WV.yaml",
       "sha256": "ac4e29c6387a017b4a8b011779205d52e3ccae62f359b89467ef2be647666f11",
-      "productionSha256": "f7192034310ee5773287b89dc908e222778ae86d7d2e83e0125e0f111d2b2c12",
-      "change": "#606 review; #764 RECAP care"
+      "productionSha256": "d8a95bdb3c3f817e1f1e5339a078884ad1c7b0d72601985a88601637dc6e99e1",
+      "change": "#606 review; #764 RECAP care; #857 seniors"
     },
     {
       "path": "tests/us/p4-sa/inputs/derive/MD-driving.json",

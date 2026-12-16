@@ -1,0 +1,35 @@
+{
+  "US-VA": {
+    "launch": {
+      "single-senior-retired": { "owner": [0, 2369.9], "renter": [0, 869.9] },
+      "mfj-senior-retired": { "owner": [0, 2900.31], "renter": [0, 1400.31] },
+      "single-senior-working-pension": { "owner": [6040, 37813.65], "renter": [6040, 36313.65] },
+      "mfj-senior-working": { "owner": [1056, 12585.04], "renter": [1056, 11085.04] }
+    },
+    "bill": 1500,
+    "taxable": [40320, 39520, 26720, 27520, 26720],
+    "jointItemized": 44540,
+    "single": [12000, 11999, 1, 0],
+    "joint": [24000, 23999, 1, 0],
+    "mixed": [12000, 11999, 12000, 0],
+    "military": [10000, 40000, 40000, 0, 45000],
+    "separate": [1520, 2020],
+    "credit": [-117, 0]
+  },
+  "US-WV": {
+    "launch": {
+      "single-senior-retired": { "owner": [71, 3080.87], "renter": [311, 1320.87] },
+      "mfj-senior-retired": { "owner": [524, 4121.99], "renter": [524, 2121.99] },
+      "single-senior-working-pension": { "owner": [4607, 37202.42], "renter": [4607, 35202.42] },
+      "mfj-senior-working": { "owner": [1572, 13832.64], "renter": [1572, 11832.64] }
+    },
+    "bill": 2000,
+    "taxable": [48000, 48000, 48000, 40000, 40000],
+    "jointItemized": 86000,
+    "columns": [8000, 8000, 15000, 15000, 23000],
+    "benefits": [8000, 8000, 8500],
+    "survivor": [48000, 46000, 46000, 38000],
+    "property": [[200, 842], [0, 1000], [0, 85], [0, 0]],
+    "refund": [0, 10, 1000]
+  }
+}

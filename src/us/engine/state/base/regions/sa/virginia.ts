@@ -51,13 +51,16 @@ function independent(context: BaseRuleContext, joint: StateTaxBase, firstDepende
   // P5 validates worker IDs. Reconcile the two line 1 entries to whole-dollar federal AGI.
   const firstWorker = input.workers.find(w => w.workerId === adults[0].id);
   const federalAgi = Math.round(joint.returnLines.federalAdjustedGrossIncome);
-  if (!firstWorker || Math.round(totalIncomeWages(input.workers)) !== federalAgi)
+  if (
+    !firstWorker ||
+    (program.program === "va-resident-base-v1" && Math.round(totalIncomeWages(input.workers)) !== federalAgi)
+  )
     throw new CoverageError("workers", "Spouses' accepted wages must account for all Virginia AGI on the joint return");
   const firstIncome = Math.round(firstWorker.federalIncomeWages);
   return adults.map((adult, index) => {
     const federalIncome = index === 0 ? firstIncome : federalAgi - firstIncome;
     const ageDeduction = joint.returnLines[`ageDeduction:${adult.id}`] ?? 0;
-    const income = federalIncome - ageDeduction;
+    const income = joint.returnLines[`virginiaAgi:${adult.id}`] ?? federalIncome - ageDeduction;
     const dependents = index === 0 ? (firstDependents ?? 0) : dependentCount - (firstDependents ?? 0);
     return {
       ...makeBase(
@@ -65,7 +68,7 @@ function independent(context: BaseRuleContext, joint: StateTaxBase, firstDepende
         {
           adjustedGrossIncome: income,
           additions: 0,
-          subtractions: ageDeduction,
+          subtractions: joint.returnLines[`subtractions:${adult.id}`] ?? ageDeduction,
           deduction: deductions[index],
           exemptions: personal * (1 + dependents) + (joint.returnLines[`ageExemption:${adult.id}`] ?? 0),
         },

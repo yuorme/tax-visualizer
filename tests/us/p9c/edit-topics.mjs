@@ -72,7 +72,7 @@ async function exercise(page) {
   async function fits() {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Viewport overflow");
   }
-  for (const home of ["US-DE", "US-MD", "US-GA", "US-NC", "US-SC"]) {
+  for (const home of ["US-DE", "US-MD", "US-GA", "US-NC", "US-SC", "US-VA", "US-WV"]) {
     const pension = `${home.slice(3).toLowerCase()}Pension`;
     const senior = structuredClone(owner);
     senior.home = home;
@@ -125,6 +125,22 @@ async function exercise(page) {
       await field("annualQualifyingPension-1").blur();
       assert.equal((await share()).filingUnit.adults[0].ncPension, "unclassified");
       await select("ncPension-1", "ordinary");
+    }
+    if (home === "US-WV") {
+      await select("wvDisabled-1", "false");
+      await select("wvSurvivor-1", "second");
+      assert.equal((await share()).filingUnit.adults[0].wvSurvivor, "second");
+      assert.equal((await share()).filingUnit.adults[0].wvDisabled, false);
+      await topic("Home");
+      await level("Advanced");
+      await select("tenure", "owner");
+      await fill("annualPropertyBill", 1500);
+      await field("annualPropertyBill").blur();
+      await fill("wvSctcTax", 200);
+      await field("wvSctcTax").blur();
+      assert.equal((await share()).homeOverrides.wvSctcTax, 200);
+      await fits();
+      await select("tenure", "renter");
     }
     if (home === "US-DE") {
       await select("deDisabled-1", "false");

@@ -508,7 +508,7 @@ capped line 5a before both worksheet uses. [Schedule A instructions][va-schedule
 **Virginia January 1 birthday.** At $50,000 of wages the age-only input at 64 gives $40,320 taxable and **$2,061**.
 A filer born January 1, 1962 has calendar age 64 on December 31, 2026 and qualifies for both the $12,000 age
 deduction and $800 age exemption. With the $8,750 standard deduction and $930 personal exemption, the taxable
-amount is $27,520 and tax is **$1,325**. The age-only input cannot distinguish that birthday from later birthdays
+amount is $27,520 and tax is **$1,325**. The January 1 flag distinguishes that birthday from later birthdays
 in 1962. [Form 760 instructions, Exemptions and line 4][va-resident]
 
 **Virginia spouse allocation (historical Batch 2 results).** The two separate-return candidates surfaced coverage
@@ -537,8 +537,22 @@ where allocation can be established. [Form 760 instructions][va-resident] ·
 - West Virginia's 2026 table and its municipal fees (52 weeks per worker) are collector estimates; Virginia's 2026
   Schedule A and Form 760 instructions are draft early releases.
 - The original batch excluded age-based items. The [2026 senior worksheet](p843.md) adds South Carolina's
-  retirement and age deductions. [Maryland](p856.md) now covers seniors. Virginia and West Virginia remain under
-  [#696](https://github.com/yuorme/tax-visualizer/issues/696).
+  retirement and age deductions. [Maryland](p856.md) and [Virginia and West Virginia](p857.md) now cover seniors.
+
+### Virginia and West Virginia senior acceptance
+
+Signed renter / owner annual USD. All 16 previously lacked a signed total. The [worksheet](p857.md)
+and [regressions](../../../../tests/us/p857/returns.test.ts) cover both spouses and deduction elections,
+blindness, January 1, pension and survivor claims, assumed parcels and personal overrides.
+West Virginia's single retired owner receives $200 SCTC-A and $40 HEPTC. The independent regional hand CSV
+remains pending under [#736](https://github.com/yuorme/tax-visualizer/issues/736).
+
+| Profile | VA | WV |
+| --- | ---: | ---: |
+| Single retired | 869.90 / 2,369.90 | 1,320.87 / 3,080.87 |
+| Joint retired | 1,400.31 / 2,900.31 | 2,121.99 / 4,121.99 |
+| Single working | 36,313.65 / 37,813.65 | 35,202.42 / 37,202.42 |
+| Joint working | 11,085.04 / 12,585.04 | 11,832.64 / 13,832.64 |
 
 ### Delaware and Maryland senior acceptance
 

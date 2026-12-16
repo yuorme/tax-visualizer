@@ -23,6 +23,7 @@ import { retirement } from "./retirement.ts";
 import { delawareAdjustments, retirementColumns } from "./seniors.ts";
 import { careWageAdditions } from "./south-carolina-care.ts";
 import { virginiaCareDeduction } from "./virginia-care.ts";
+import { virginiaRetirement, westVirginiaRetirement } from "./virginia-retirement.ts";
 
 const conforming = { section125: true, traditional401k: true, roth401k: false };
 
@@ -475,7 +476,12 @@ export function virginia(context: BaseRuleContext, claimAge = true): readonly St
   const ageLines: Record<string, number> = {};
   let ageDeduction = 0;
   let ageExemptions = 0;
-  if (claimAge && p["age-deduction"]) {
+  if (program.program === "va-resident-base-v2") {
+    const adjusted = virginiaRetirement(context, claimAge);
+    Object.assign(ageLines, adjusted.lines);
+    ageDeduction = adjusted.total;
+    ageExemptions = adjusted.exemptions;
+  } else if (claimAge && p["age-deduction"]) {
     const age = group(p["age-deduction"], "age-deduction");
     const eligible = input.filingUnit.adults.filter(a => attainedAge(a) >= number(age, "minimum-age", "years"));
     if (eligible.length) {
@@ -544,17 +550,20 @@ export function westVirginia(context: BaseRuleContext): readonly StateTaxBase[] 
         )
       : 0;
   const perPerson = number(p, "per-person-exemption", "USD/year");
+  const modifications =
+    program.program === "wv-resident-base-v2" ? westVirginiaRetirement(context, exclusion) : undefined;
+  const subtractions = exclusion + (modifications?.total ?? 0);
   return [
     makeBase(
       input,
       {
         ...income,
-        taxableStartingIncome: income.adjustedGrossIncome - exclusion,
-        subtractions: income.subtractions + exclusion,
+        taxableStartingIncome: income.adjustedGrossIncome - subtractions,
+        subtractions: income.subtractions + subtractions,
         deduction: byStatus(p, "standard-deduction", status),
-        exemptions: dependentExemptions(input, perPerson, perPerson),
+        exemptions: dependentExemptions(input, perPerson, perPerson) + (modifications?.exemption ?? 0),
       },
-      { lowIncomeEarnedIncomeExclusion: exclusion },
+      { lowIncomeEarnedIncomeExclusion: exclusion, ...modifications?.lines },
     ),
   ];
 }

@@ -112,6 +112,21 @@
       "owner": "Assume approved age relief on the 2025 roll paid in 2026, unchanged $25,000 assessment at 80 mills. Exempt $7,500 instead of the regular credit.",
       "renter": "Private rent with no direct levy. Assume qualified retirement payments."
     },
+    "US-VA": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 300000, "mills": 10 }],
+      "billCredit": 1500,
+      "sources": ["p857-va-local", "p857-va-fairfax"],
+      "owner": "Assume a long-held principal home, $75,000 prior qualifying income and $100,000 countable assets. Fairfax-style approved half relief on an illustrative $3,000 bill leaves $1,500. Ordinary private pensions.",
+      "renter": "Private rental, no direct property tax or local rent grant. Ordinary private pensions."
+    },
+    "US-WV": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 220000, "mills": 10 }],
+      "sources": ["p857-wv-home", "p857-wv-credit", "p414-wv-heptc-law"],
+      "owner": "Long-term Class II owner, enrolled by the previous assessment. One $20,000 exemption on $220,000 at 10 mills leaves $2,000 paid timely. SCTC-A tax is $200 before the income test. Ordinary private pensions, no veteran, disability or survivor claims.",
+      "renter": "Private rental, no direct property bill. Ordinary private pensions, no disability or survivor claims."
+    },
     "US-DE": {
       "ordinaryPrivatePension": true,
       "levies": [{ "taxableValue": 200000, "mills": 6 }, { "taxableValue": 200000, "mills": 4 }],

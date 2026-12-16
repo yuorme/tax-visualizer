@@ -8,7 +8,7 @@ incomeTax:
     status: available
     programs:
       - id: wv-resident-base
-        program: wv-resident-base-v1
+        program: wv-resident-base-v2
         stage: state-base
         effective: &a3
           from: 2026-01-01
@@ -27,6 +27,14 @@ incomeTax:
           - married-filing-jointly
           - married-filing-separately
         params:
+          senior-age: { status: available, value: 65, unit: years, evidence: &scheduleM {
+            sources: [p857-wv-mod, p857-wv-form, p4-sa-fix-wv-instructions], vintage: "2026",
+            basis: published, estimated: false } }
+          modification-limit: { status: available, value: 8000, unit: USD/year, evidence: *scheduleM }
+          public-limit: { status: available, value: 2000, unit: USD/year, evidence: *scheduleM }
+          social-security-share: { status: available, value: 1, unit: fraction, evidence: *scheduleM }
+          survivor-exemption: { status: available, value: 2000, unit: USD/year, evidence: {
+            sources: [p857-wv-exemption, p857-wv-family], vintage: "2026", basis: published, estimated: false } }
           starting-income: federal-adjusted-gross-income
           section125-treatment: exclude qualifying employee health salary reductions once through federal income wages
           traditional401k-treatment: exclude qualifying elective deferrals once through federal income wages
@@ -44786,7 +44794,7 @@ housingCredits:
   status: available
   programs:
     - id: wv-homestead-excess-property-tax-credit
-      program: wv-homestead-excess-property-tax-credit-v1
+      program: wv-homestead-excess-property-tax-credit-v2
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -44862,24 +44870,22 @@ housingCredits:
         collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
           zero statutory benefit."
     - id: wv-senior-citizens-property-tax-credit
-      program: wv-senior-citizens-property-tax-credit-v1
+      program: wv-senior-citizens-property-tax-credit-v2
       stage: housing-credit
-      effective:
-        from: 2026-01-01
-        through: 2026-12-31
-      evidence: *a1713
-      filingStatuses: *a1712
+      effective: *a3
+      evidence: &sctc
+        sources: [p857-wv-home, p857-wv-credit]
+        vintage: "2026"
+        basis: published
+        estimated: false
+      filingStatuses: *a1716
       params:
-        poverty-eligibility-multiplier:
-          status: available
-          value: 1.5
-          unit: multiplier
-          evidence:
-            sources:
-              - p4-sa-poverty
-            vintage: "2026"
-            basis: published
-            estimated: false
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: West Virginia homestead exemption
+        exemption: { status: available, value: 20000, unit: USD, evidence: *sctc }
+        credit-base: { status: available, value: 20000, unit: USD, evidence: *sctc }
+        minimum-refund: { status: available, value: 10, unit: USD/year, evidence: *sctc }
+        poverty-eligibility-multiplier: { status: available, value: 1.5, unit: multiplier, evidence: *sctc }
         poverty-first-person:
           status: available
           value: 15960
@@ -44901,13 +44907,7 @@ housingCredits:
             basis: published
             estimated: false
         refundable: true
-        rule: SCTC-A participants in senior/disabled homestead exemption program; FAGI below150%HHS poverty; refund
-          tax on first20000 assessed value net homestead exemption subject to SCTC-A amount. Do not duplicate
-          HEPTC-1 offset or veteran credit.
-        modelled-at-launch: false
-        not-modelled-reason: Senior/disability exemption-program enrollment and SCTC-A amount absent at launch.
-        collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
-          zero statutory benefit."
+        rule: SCTC-A tax paid on the first taxable assessment after the homestead exemption, before HEPTC.
 localIncome:
   basicEffectivePercentOfGross:
     evidence:
