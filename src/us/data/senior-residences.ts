@@ -44,11 +44,17 @@ export function assumedSeniorResidence(scenario: UsScenario, jurisdiction: Juris
 
 // The assumed rolls require a senior who could have qualified in 2025 and use Manchester's 65–74 band.
 // Blind claimants need their own exemption facts, including the Nevada allocation.
-export function assumedOwnerResidence(scenario: UsScenario, jurisdiction: Jurisdiction) {
+export function assumedOwnerResidence(scenario: UsScenario, jurisdiction: Jurisdiction, schoolAge?: number) {
   const { adults } = scenario.filingUnit;
   const oldest = Math.max(...adults.map(a => a.age));
   const { from, through } = residences.ownerAgeAtYearEnd;
-  return oldest >= from && oldest <= through && !adults.some(a => a.legallyBlind)
+  // Delaware uses June of the current year. A January 1 birthday settles that
+  // test even when the applicant is a year younger than the generic parcel band.
+  const eligible =
+    schoolAge === undefined
+      ? oldest >= from
+      : adults.some(a => a.age > schoolAge || (a.age === schoolAge && a.januaryFirstBirthday));
+  return eligible && oldest <= through && !adults.some(a => a.legallyBlind)
     ? assumedSeniorResidence(scenario, jurisdiction)
     : undefined;
 }

@@ -9,7 +9,7 @@ import { calculateStateSchedule } from "../../../schedules/index.ts";
 import { CoverageError, excess, federalLines, number } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseFormula, StateBaseRuleWithCandidates } from "../../types.ts";
 import { filedTax } from "../sc/filed.ts";
-import { retirementGap } from "./retirement.ts";
+import { retirementGap, uncertainPension } from "./retirement.ts";
 
 type Adult = FilingUnit["adults"][number];
 type Bound = JurisdictionInputs["saRetirementBound"];
@@ -56,11 +56,14 @@ export function retirementColumns(context: BaseRuleContext) {
   const de = input.data.jurisdiction === "US-DE";
   const age = number(p, de ? "additional-standard-age" : "filing-threshold-age", "years");
   const benefits = Math.round(taxableBenefitTotal(input.filingUnit));
-  const columns = input.filingUnit.adults.map(a => {
+  const columns = input.filingUnit.adults.map((a, index) => {
     const wages = Math.round(input.workers.find(w => w.workerId === a.id)?.federalIncomeWages ?? 0);
     const pension = Math.round(a.annualQualifyingPension ?? 0);
     let exclusion = 0;
-    if (de) {
+    const partial = input.jurisdictionInputs.saPensionExclusions?.[index];
+    if (partial !== undefined && uncertainPension(a, input.data.jurisdiction, input.jurisdictionInputs)) {
+      exclusion = partial;
+    } else if (de) {
       const kind = pensionKind(a.dePension, input.jurisdictionInputs);
       const full = a.age >= number(p, "retirement-age", "years") || kind === "military";
       exclusion =
@@ -71,12 +74,18 @@ export function retirementColumns(context: BaseRuleContext) {
             : Math.min(pension, number(p, full ? "retirement-limit" : "early-pension-limit", "USD/year"));
     } else exclusion = marylandExclusion(context, a, pension);
     const boxes = Number(a.age >= age) + Number(!!a.legallyBlind);
-    return { adult: a, wages, exclusion, boxes, agi: wages + pension - exclusion };
+    // Form 502SU code h is a line 13 subtraction in the reader user's own 13D column.
+    const reader =
+      !de && a.legallyBlind
+        ? Math.min(Math.round(a.mdReaderExpenses ?? 0), number(p, "personal-reader-limit", "USD/year"))
+        : 0;
+    return { adult: a, wages, exclusion, reader, boxes, agi: wages + pension - exclusion - reader };
   });
-  const total = columns.reduce((sum, c) => sum + c.exclusion, benefits);
+  const reader = columns.reduce((sum, c) => sum + c.reader, 0);
+  const total = columns.reduce((sum, c) => sum + c.exclusion, benefits + reader);
   columns[0].agi +=
     Math.round(federalLines(input).adjustedGrossIncome) - total - columns.reduce((sum, c) => sum + c.agi, 0);
-  return { columns, total, benefits, boxes: columns.reduce((sum, c) => sum + c.boxes, 0) };
+  return { columns, total, benefits, reader, boxes: columns.reduce((sum, c) => sum + c.boxes, 0) };
 }
 
 export function delawareAdjustments(context: BaseRuleContext) {
@@ -145,8 +154,13 @@ export function filedAtlanticContext(
     const unit = { ...variant, base, schedule: schedule.value };
     const state = createStateCreditCalculator({ federalData: options.federalData })(unit);
     if (state.status === "incomplete") throw new CoverageError(state.gaps[0].path, state.gaps[0].reason);
-    const local = marylandLocalTaxes(unit, options.federalData, state.value).returnLines;
-    return state.value.netIncomeTax + local.countyIncomeTax + local.cityIncomeTax;
+    const local = marylandLocalTaxes(unit, options.federalData, state.value);
+    return (
+      state.value.netIncomeTax +
+      local.returnLines.countyIncomeTax +
+      local.returnLines.cityIncomeTax -
+      (local.localSupplement?.amount ?? 0)
+    );
   }
   const taxes = [price("minimum"), price("ordinary"), price("maximum")];
   if (Math.max(...taxes) - Math.min(...taxes) > materiality.annualTaxUsd) throw new CoverageError(gap.path, gap.reason);

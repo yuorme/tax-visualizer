@@ -40,6 +40,13 @@ p856-md-march:
   vintage: "2026 applicability documented in p856.md"
   retrievedOn: "2026-12-15"
   publicationStatus: final
+p856-md-reader:
+  label: "Article - Tax - General, Section 10-208(c)"
+  publisher: Maryland General Assembly
+  url: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-208.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
 p856-md-retirement:
   label: "Article - Tax - General, Section 10-209"
   publisher: Maryland General Assembly

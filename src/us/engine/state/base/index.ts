@@ -108,7 +108,10 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     if (input.filingUnit.adults.some(federallyClaimable) && !ohio) {
       if (
         set.status === "available" &&
-        set.programs.some(p => p.program === "md-resident-base-v2" || p.program === "de-resident-base-v2")
+        set.programs.some(p => p.program === "md-resident-base-v2" || p.program === "de-resident-base-v2") &&
+        // No deduction, exemption or nonrefundable credit can change a zero AGI bill.
+        // The common guard below still checks care additions and refundable EITC.
+        federalLines(input).adjustedGrossIncome > 0
       )
         throw new CoverageError(
           "claimableAsDependent",

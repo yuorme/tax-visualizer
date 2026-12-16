@@ -126,6 +126,8 @@ export interface JurisdictionInputs {
   pensionFullyExempt?: true;
   /* A numeric bound is an intermediate additional pension subtraction, in whole dollars. */
   saRetirementBound?: "minimum" | "ordinary" | "maximum" | number;
+  /** Trial exclusions by recipient for a mix of taxable and exempt DE/MD pensions. */
+  saPensionExclusions?: readonly number[];
   southCentralPensions?: Record<string, "ordinary" | "railroad" | "military" | "taxable">;
   /** Part of an unclassified payment that is fully exempt, before applying recipient limits. */
   southCentralExemptShare?: Record<string, number>;

@@ -942,18 +942,18 @@ export function fieldsFor(
       ["true", "Yes"],
       ["false", "No"],
     ];
-    if (includes("US-MD") && s.tenure === "renter") {
+    if (includes("US-MD")) {
       choice(
         "mdRtcEligible",
         "Maryland RTC-1 senior or disability eligibility",
         unit.mdRtcEligible?.toString(),
-        assumedSeniorResidence(s, "US-MD") ? "Qualifying lease" : "Unknown",
+        s.tenure === "owner" ? "No prior rental" : assumedSeniorResidence(s, "US-MD") ? "Qualifying lease" : "Unknown",
         yesNo,
         v => setOptional(unit, "mdRtcEligible", v ? v === "true" : undefined),
-        "Choose Yes for a qualifying prior-year senior or disability claim meeting the asset, residency, lease and taxable-property tests. Choose No for no claim. Use qualifying rent and months for that year, excluding subsidies and utilities.",
+        "Choose Yes for a qualifying prior-year senior or disability claim meeting the asset, residency, lease and taxable-property tests. No still checks younger families with children. Use prior-year rent and months excluding subsidies and utilities, even if you now own. Enter zero rent for no claim.",
         true,
       );
-      if (unit.mdRtcEligible !== false)
+      if (unit.mdRtcEligible !== false || unit.dependents.length)
         numeric(
           "mdRtcIncome",
           "Maryland RTC-1 prior household income (USD)",
@@ -963,6 +963,22 @@ export function fieldsFor(
           v => setOptional(unit, "mdRtcIncome", v),
           "Enter total prior gross household income, including pensions, Social Security and railroad benefits. Enter zero for none.",
         );
+      if (
+        s.tenure === "owner" &&
+        !includes("US-CA") &&
+        (unit.mdRtcEligible !== undefined || unit.mdRtcIncome !== undefined)
+      ) {
+        numeric(
+          "monthlyQualifyingRent",
+          "Maryland prior monthly qualifying rent (USD)",
+          "money",
+          s.household.monthlyQualifyingRent,
+          undefined,
+          v => setOptional(s.household, "monthlyQualifyingRent", v),
+          "Enter prior-year occupancy rent excluding utilities and subsidies. Enter zero for no claim.",
+        );
+        shared("qualifyingRentMonths", "Maryland prior qualifying rental months", "months");
+      }
     }
     if (includes("US-VT")) {
       adults.forEach((adult, i) => {
@@ -1267,6 +1283,16 @@ export function fieldsFor(
           undefined,
           v => setOptional(adult, "mnDisabilityIncome", v),
           "Enter qualifying disability pay already in taxable wages for a permanently and totally disabled filer. Leave blank if none.",
+        );
+      if (adult.legallyBlind && (s.home === "US-MD" || view.destination === "US-MD"))
+        numeric(
+          `mdReaderExpenses-${n}`,
+          `Earner ${n} Maryland reader expenses (USD)`,
+          "money",
+          adult.mdReaderExpenses,
+          undefined,
+          v => setOptional(adult, "mdReaderExpenses", v),
+          "Enter qualifying personal human or mechanical reader costs for home or work under Form 502SU code h. Exclude employer costs and expenses allowed as federal medical deductions. Blank means zero.",
         );
       if (adult.legallyBlind && (s.home === "US-WI" || view.destination === "US-WI"))
         numeric(

@@ -24,7 +24,7 @@ function pensionType(a: Adult, state: Jurisdiction) {
   if (state === "US-SC") return a.scPension;
 }
 
-function uncertainPension(a: Adult, state: Jurisdiction, facts: JurisdictionInputs) {
+export function uncertainPension(a: Adult, state: Jurisdiction, facts: JurisdictionInputs) {
   const type = pensionType(a, state);
   return a.annualQualifyingPension && (type === "unclassified" || (!type && !facts.ordinaryPrivatePension));
 }

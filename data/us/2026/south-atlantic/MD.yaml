@@ -163,6 +163,11 @@ incomeTax:
             unit: years
             evidence: { sources: [p606-md-dependent-exemption], vintage: "2026", basis: published, estimated: false }
           additional-exemption: { status: available, value: 1000, unit: USD/year, evidence: *a2 }
+          personal-reader-limit:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: { sources: [p856-md-reader, p856-md-booklet], vintage: "2026", basis: published, estimated: false }
           pension-maximum: { status: available, value: 40600, unit: USD/year, evidence: &pension { sources: [p856-md-pension, p856-md-retirement, p856-md-changes, p856-md-booklet], vintage: "2026", basis: published, estimated: false } }
           special-service-age: { status: available, value: 55, unit: years, evidence: *pension }
           military-limit: { status: available, value: 20000, unit: USD/year, evidence: *pension }
@@ -97320,6 +97325,8 @@ housingCredits:
       evidence: *a4021
       filingStatuses: *a4008
       params:
+        # RTC-1 p. 3. SDAT sends a separate check for the prior year's rent.
+        paid-separately: true
         maximum:
           status: available
           value: 1000

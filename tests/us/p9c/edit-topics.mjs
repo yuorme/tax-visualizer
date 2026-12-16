@@ -93,6 +93,7 @@ async function exercise(page) {
         grossAnnualWages: 60000,
         annualHealthPremium: 0,
         annualQualifyingPension: 10000,
+        ...(home === "US-MD" && { legallyBlind: true }),
         [pension]: "ordinary",
       },
     ];
@@ -132,6 +133,9 @@ async function exercise(page) {
     if (home === "US-MD") {
       await select("mdPensionDisability", "false");
       assert.equal((await share()).filingUnit.mdPensionDisability, false);
+      await fill("mdReaderExpenses-1", 5000);
+      await field("mdReaderExpenses-1").blur();
+      assert.equal((await share()).filingUnit.adults[0].mdReaderExpenses, 5000);
       await topic("Home");
       await level("Advanced");
       await select("mdRtcEligible", "true");
@@ -140,6 +144,12 @@ async function exercise(page) {
       const claim = (await share()).filingUnit;
       assert.equal(claim.mdRtcEligible, true);
       assert.equal(claim.mdRtcIncome, 44000);
+      await select("tenure", "owner");
+      await fill("annualPropertyBill", 1500);
+      await field("annualPropertyBill").blur();
+      assert.equal(await field("monthlyQualifyingRent").inputValue(), "800");
+      assert.equal((await share()).filingUnit.mdRtcIncome, 44000);
+      await select("tenure", "renter");
       await fits();
     }
     if (home === "US-GA") {

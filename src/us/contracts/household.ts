@@ -44,6 +44,8 @@ const workerSchema = z.strictObject({
   vtPension: z.enum(["ordinary", "csrs", "other", "military", "railroad"]).optional(),
   dePension: z.enum(["unclassified", "ordinary", "ineligible", "military", "railroad"]).optional(),
   deDisabled: z.boolean().optional(),
+  // Form 502SU code h, personal cost remaining after any federal §213 allowance.
+  mdReaderExpenses: nonnegativeSchema.optional(),
   mdPension: z
     .enum(["unclassified", "ordinary", "ineligible", "military", "railroad", "public-safety", "ranger"])
     .optional(),
@@ -143,6 +145,7 @@ export function clearSouthAtlanticPension(adult: z.infer<typeof workerSchema>) {
 
 // Older drafts and links could retain a hidden election after a numeric zero.
 const savedWorker = workerSchema.transform(adult => {
+  if (!adult.legallyBlind) delete adult.mdReaderExpenses;
   if (!Math.round(adult.annualQualifyingPension ?? 0)) clearSouthAtlanticPension(adult);
   return adult;
 });

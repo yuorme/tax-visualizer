@@ -313,7 +313,8 @@ export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
         ...filingLines,
         ...(retirement && {
           taxableBenefitsExcluded: retirement.benefits,
-          pensionExclusion: excluded - retirement.benefits,
+          pensionExclusion: excluded - retirement.benefits - retirement.reader,
+          readerSubtraction: retirement.reader,
         }),
         twoIncomeSubtraction: twoIncome,
         ...(care && { dependentCareSubtraction: care }),

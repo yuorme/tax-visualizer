@@ -242,20 +242,22 @@ export const renter: CreditDefinition = {
   scope: "filing-unit",
   refundability: () => true,
   calculate: ({ input }, program) => {
-    if (input.quantities.tenure !== "renter") return { amount: 0 };
     const { params } = program;
     const lookback = number(params, "eligibility-age-lookback", "years");
     const unit = input.filingUnit;
     const personal = unit.mdRtcEligible !== undefined || unit.mdRtcIncome !== undefined;
-    if (unit.mdRtcEligible === false) return { amount: 0 };
-    const seniorClaim = unit.adults.some(outsideWorkingAgeCoverage);
-    const older =
-      unit.mdRtcEligible === true ||
-      input.filingUnit.adults.some(a => a.age - lookback >= number(params, "minimum-age", "years"));
+    // RTC-1 is paid for last year's lease. A current owner has no assumed lease,
+    // but can enter the same prior claim and rent as a continuing tenant.
+    const owner = input.quantities.tenure === "owner";
+    if (owner && !personal) return { amount: 0 };
+    const ageEligible = unit.adults.some(a => a.age - lookback >= number(params, "minimum-age", "years"));
+    const seniorClaim = ageEligible || unit.adults.some(outsideWorkingAgeCoverage);
+    const older = unit.mdRtcEligible === true || (ageEligible && unit.mdRtcEligible !== false);
     const subsidized = input.quantities.housingSubsidyStatus === "subsidized";
     // A blind younger tenant may also have a disability determination. Check this
     // before the under-60 child and subsidy shortcuts, even for an older saved link.
     const unknownClaim =
+      unit.mdRtcEligible !== false &&
       (personal || (seniorClaim && !input.jurisdictionInputs.mdLaunchRtc)) &&
       (unit.mdRtcEligible === undefined || unit.mdRtcIncome === undefined);
     if (!older && subsidized && !unknownClaim) return { amount: 0 };
@@ -268,6 +270,8 @@ export const renter: CreditDefinition = {
     );
     const income = unit.mdRtcIncome !== undefined ? decimal(unit.mdRtcIncome) : housingIncome(input);
     if (!older && !unknownClaim) {
+      // A negative senior/disability answer still permits Chart 2 for a younger family.
+      if (unit.adults.every(a => a.age - lookback >= number(params, "minimum-age", "years"))) return { amount: 0 };
       if (!residentChildren.length) return { amount: 0 };
       const householdSize = input.filingUnit.adults.length + priorResidents.length;
       const incomeLimit =
@@ -278,6 +282,8 @@ export const renter: CreditDefinition = {
     const months = input.quantities.qualifyingRentMonths;
     if (months.status === "available" && months.value < number(params, "minimum-rental-months", "months"))
       return { amount: 0 };
+    if (owner && input.quantities.rentBasis !== "actual-qualifying-rent")
+      throw new CoverageError("monthlyQualifyingRent", "Enter the prior year's qualifying RTC-1 rent or zero (#794)");
     const rent = amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent");
     const possible = decimal(rent).scaleBy(number(params, "rent-property-tax-percent", "percent"), 100);
     const minimum = decimal(number(params, "minimum-credit", "USD/year"));
@@ -286,8 +292,14 @@ export const renter: CreditDefinition = {
         number(params, "maximum", "USD/year"),
         housingAward(possible, unit.mdRtcIncome === undefined ? decimal(0) : contribution(params, income), minimum),
       );
-      if (maximum > materiality.annualTaxUsd)
+      if (maximum > materiality.annualTaxUsd) {
+        if (subsidized && ageEligible && unit.mdRtcEligible === undefined)
+          throw new CoverageError(
+            "quantities.housingSubsidyStatus",
+            "Confirm subsidized RTC-1 lease eligibility and actual occupancy rent (#794)",
+          );
         throw new CoverageError("mdRtcIncome", "Confirm Maryland RTC-1 eligibility and prior household income (#794)");
+      }
       // A small claim and a small pension can be material together. The election
       // comparison pairs full rent relief with the largest pension exclusion.
       return {
