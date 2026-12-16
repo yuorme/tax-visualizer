@@ -12,6 +12,7 @@ const coveredBases = new Set([
   "ca-resident-base-v3",
   "in-resident-income-v3",
   "pa-gross-compensation",
+  "pa-resident-base-v2",
   "nj-gross-income-wage-base",
   "ma-resident-base-v2",
   "agi-minus-personal-and-dependent-exemptions", // MI
@@ -43,6 +44,7 @@ const coveredBases = new Set([
 // allows the Schedule A amount. Try both interpretations before withholding a result.
 const itemizedBases = new Set([
   "ny-wage-base",
+  "ny-resident-base-v2",
   "ga-resident-base-v2",
   "de-resident-base-v2",
   "va-resident-base-v1",

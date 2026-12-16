@@ -18,6 +18,7 @@ function owner(
   const s = scenario([wages], dependent ? "head-of-household" : "single");
   if (dependent) s.filingUnit.dependents.push(dependent);
   s.home = `US-${code}`;
+  if (code === "NY") Object.assign(s.filingUnit, { nyResidenceMonths: 12, nyRealPropertyValue: homeValue });
   if (code === "MT" && age === 64) s.seniorResidence = "launch-2026"; // Zero 2EC receipts unless specified below.
   s.filingUnit.adults[0].age = age;
   s.household = {

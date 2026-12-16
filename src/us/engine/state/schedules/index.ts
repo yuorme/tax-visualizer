@@ -227,6 +227,7 @@ function calculate(input: ScheduleInput): StateScheduleTax {
           lines[p.id] = tax;
           continue;
         }
+        case "ny-schedule-recapture-v2":
         case "ny-schedule-recapture": {
           const amounts = recaptureTax(p, input);
           Object.assign(result, amounts);
@@ -306,7 +307,10 @@ function calculate(input: ScheduleInput): StateScheduleTax {
     const total = round(result.scheduleTax + result.recapture);
     result.scheduleTax = round(result.scheduleTax);
     result.recapture = total - result.scheduleTax;
-    for (const p of programs.filter(p => p.program === "ny-schedule-recapture")) lines[p.id] = total;
+    for (const p of programs.filter(
+      p => p.program === "ny-schedule-recapture" || p.program === "ny-schedule-recapture-v2",
+    ))
+      lines[p.id] = total;
   }
   for (const p of deferred) {
     try {

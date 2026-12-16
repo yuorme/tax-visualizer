@@ -1,0 +1,57 @@
+Title: Form IT-201 Resident Income Tax Return Tax Year 2025
+URL: https://www.tax.ny.gov/pdf/2025/inc/it201_2025_fill_in.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: cfe63039ffa4374f5fff67b7d2b37c5bdb802211fac55c69386e8f15c20d3e08
+Publication date modified: 2025-11-12
+PDF pages: 2 of 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 4 ---
+
+201002250094
+New York additions
+Federal income and adjustments
+New York subtractions
+Standard deduction or itemized deduction
+20 Interest income on state and local bonds and obligations (but not those of NYS or its local governments) 20 .00
+21 Public employee 414(h) retirement contributions from your wage and tax statements .................. 21 .00
+22 New York’s 529 college savings program distributions ............................................................. 22 .00
+23 Other (Form IT-225, line 9) ............................................................................................................ 23 .00
+24 Add lines 19 through 23 ............................................................................................................. 24 .00
+Page 2 of 4 IT-201 (2025)
+1 Wages, salaries, tips, etc. ........................................................................................................... 1 .00
+2 Taxable interest income .............................................................................................................. 2 .00
+3 Ordinary dividends ...................................................................................................................... 3 .00
+4 Taxable refunds, credits, or offsets of state and local income taxes (also enter on line 25) .......... 4 .00
+5 Alimony received ........................................................................................................................ 5 .00
+6 Business income or loss (submit a copy of federal Schedule C, Form 1040) ..................................... 6 .00
+7 Capital gain or loss (if required, submit a copy of federal Schedule D, Form 1040) ............................. 7 .00
+8 Other gains or losses (submit a copy of federal Form 4797) ............................................................ 8 .00
+9 Taxable amount of IRA distributions. If received as a beneficiary, mark an X in the box .. 9 .00
+10 Taxable amount of pensions and annuities. If received as a beneficiary, mark an X in the box 10 .00
+11 Rental real estate, royalties, partnerships, S corporations, trusts, etc. (submit copy of federal Schedule E, Form 1040) 11 .00
+Whole dollars only
+Your Social Security number
+34 Enter your standard deduction or your itemized deduction (from Form IT-196)
+Mark an X in the appropriate box: Standard - or - Itemized 34 .00
+35 Subtract line 34 from line 33 (if line 34 is more than line 33, enter 0) ............................................... 35 .00
+36 Dependent exemption amount (multiply the number of dependents listed in item H by 1,000) ............ 36 .00
+37 Taxable income (subtract line 36 from line 35) .............................................................................. 37 .00
+12 Rental real estate included in line 11 .............................. 12 .00
+13 Farm income or loss (submit a copy of federal Schedule F, Form 1040) ........................................... 13 .00
+14 Unemployment compensation ................................................................................................... 14 .00
+15 Taxable amount of Social Security benefits (also enter on line 27) .............................................. 15 .00
+16 Other income Identify: 16 .00
+17 Add lines 1 through 11 and 13 through 16 ............................................................................. 17 .00
+18 Total federal adjustments to income Identify: 18 .00
+19 Federal adjusted gross income (subtract line 18 from line 17) ...................................................... 19 .00
+25 Taxable refunds, credits, or offsets of state and local income taxes (from line 4) 25 .00
+26 Pensions of NYS and local governments and the federal government 26 .00
+27 Taxable amount of Social Security benefits (from line 15) ... 27 .00
+28 Interest income on U.S. government bonds ..................... 28 .00
+29 Pension and annuity income exclusion ............................ 29 .00
+30 New York’s 529 college savings program deduction/earnings 30 .00
+31 Other (Form IT-225, line 18) ................................................. 31 .00
+32 Add lines 25 through 31 ............................................................................................................. 32 .00
+33 New York adjusted gross income (subtract line 32 from line 24) ................................................. 33 .00

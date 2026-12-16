@@ -1,0 +1,8 @@
+{
+  "eic": { "federal": 664, "ny": 154, "total": -818 },
+  "overlap": { "subtraction": 7000, "state": 73, "total": 264 },
+  "care": { "earnings": 7000, "basis": 2000, "actc": 675, "socialSecurity": 310, "credit": 1100 },
+  "owner": [1000, 625],
+  "renter": [0, -375],
+  "phila": { "state": 1996, "city": 1867.5, "payment": 3898.5, "total": 14794.5 }
+}

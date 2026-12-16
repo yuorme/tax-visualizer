@@ -72,7 +72,7 @@ async function exercise(page) {
   async function fits() {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Viewport overflow");
   }
-  for (const home of ["US-DE", "US-MD", "US-GA", "US-NC", "US-SC", "US-VA", "US-WV"]) {
+  for (const home of ["US-DE", "US-MD", "US-GA", "US-NC", "US-SC", "US-VA", "US-WV", "US-NY", "US-PA"]) {
     const pension = `${home.slice(3).toLowerCase()}Pension`;
     const senior = structuredClone(owner);
     senior.home = home;
@@ -116,6 +116,47 @@ async function exercise(page) {
     await select(`${pension}-1`, "");
     assert.equal((await share()).filingUnit.adults[0][pension], "unclassified");
     await select(`${pension}-1`, "ordinary");
+    if (home === "US-NY") {
+      await fill("nyExemptPension-1", 2000);
+      await field("nyExemptPension-1").blur();
+      await fill("nyDisabilityLine5-1", 0);
+      await field("nyDisabilityLine5-1").blur();
+      assert.equal((await share()).filingUnit.adults[0].nyExemptPension, 2000);
+      await fill("nyAfterBirthday-1", 6000);
+      await field("nyAfterBirthday-1").blur();
+      assert.equal((await share()).filingUnit.adults[0].nyAfterBirthday, 6000);
+      await select("nyPension-1", "exempt");
+      assert.equal(draft().filingUnit.adults[0].nyAfterBirthday, undefined);
+      assert.equal(draft().filingUnit.adults[0].nyExemptPension, undefined);
+      await topic("Home");
+      await level("Advanced");
+      await fill("nyResidenceMonths", 6);
+      await field("nyResidenceMonths").blur();
+      await fill("nyRealPropertyValue", 0);
+      await field("nyRealPropertyValue").blur();
+      assert.equal((await share()).filingUnit.nyResidenceMonths, 6);
+      assert.equal((await share()).filingUnit.nyRealPropertyValue, 0);
+      await select("nyTaxableRental", "false");
+      assert.equal((await share()).filingUnit.nyTaxableRental, false);
+      await fits();
+    }
+    if (home === "US-PA") {
+      await fill("paTaxablePension-1", 4000);
+      await field("paTaxablePension-1").blur();
+      assert.equal((await share()).filingUnit.adults[0].paTaxablePension, 4000);
+      await fill("paLocalTaxablePension-1", 0);
+      await field("paLocalTaxablePension-1").blur();
+      assert.equal((await share()).filingUnit.adults[0].paLocalTaxablePension, 0);
+      await topic("Home");
+      await level("Advanced");
+      await fill("householdIncomeLine13", 70000);
+      await field("householdIncomeLine13").blur();
+      await select("landlordPaidTaxOrPilt", "true");
+      const claim = (await share()).homeOverrides.pa1000;
+      assert.equal(claim.householdIncomeLine13, 70000);
+      assert.equal(claim.landlordPaidTaxOrPilt, true);
+      await fits();
+    }
     if (home === "US-NC") {
       await select("ncPension-1", "bailey");
       await fill("annualQualifyingPension-1", 0);

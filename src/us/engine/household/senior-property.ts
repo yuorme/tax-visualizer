@@ -23,7 +23,7 @@ import { contribution, decimal, housingAward } from "../state/credits/regions/sa
 import { dcIncomeBounds } from "../state/dc/income.ts";
 import { neHomesteadAge } from "../state/midwest-claims.ts";
 import { priceMissouriElection } from "../state/mo/retirement.ts";
-import { priceNortheast } from "../state/northeast.ts";
+import { nyDisabilityScenario, priceNortheast } from "../state/northeast.ts";
 import { priceWestReturn } from "../state/west/bounds.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import type { ScoredElection } from "./elections.ts";
@@ -322,9 +322,21 @@ export function resolveSeniorProperty(
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
     if (["US-TX", "US-MN", "US-WI"].includes(data.jurisdiction)) return inputs;
     if (
-      ["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM", "US-ME", "US-MA", "US-VT"].includes(
-        data.jurisdiction,
-      )
+      [
+        "US-CO",
+        "US-UT",
+        "US-IA",
+        "US-IL",
+        "US-MO",
+        "US-AZ",
+        "US-ID",
+        "US-NM",
+        "US-ME",
+        "US-MA",
+        "US-VT",
+        "US-NY",
+        "US-PA",
+      ].includes(data.jurisdiction)
     )
       return { ...inputs, propertyReliefAlreadyIncluded: true };
   }
@@ -350,19 +362,40 @@ export function priceSeniorElection(
   data: JurisdictionData,
   inputs: JurisdictionInputs,
   federal: FederalData,
-  price: (inputs: JurisdictionInputs) => Covered<ScoredElection>,
+  price: (inputs: JurisdictionInputs, variant?: UsScenario) => Covered<ScoredElection>,
 ): Covered<ScoredElection> {
-  if (["US-ME", "US-MA", "US-VT"].includes(data.jurisdiction))
+  if (["US-ME", "US-MA", "US-VT", "US-NY", "US-PA"].includes(data.jurisdiction)) {
+    const set = data.incomeTax.base;
+    const ny =
+      data.jurisdiction === "US-NY" &&
+      set.status === "available" &&
+      set.programs.find(p => p.program === "ny-resident-base-v2");
+    const age =
+      ny &&
+      covered(() => ({
+        pension: number(ny.params, "pension-age", "years"),
+        disability: number(ny.params, "disability-age-under", "years"),
+      }));
+    if (age && age.status === "incomplete") return age;
     return priceNortheast(
       data.jurisdiction,
       scenario.filingUnit,
       scenario.tenure,
       scenario.housingSubsidyStatus,
       inputs,
-      price,
+      facts =>
+        price(
+          facts,
+          age && facts.northeastPensionBound === "exempt"
+            ? nyDisabilityScenario(scenario, age.value.disability)
+            : undefined,
+        ),
       v => v.score,
       scenario,
+      age ? age.value.pension : undefined,
+      age ? age.value.disability : undefined,
     );
+  }
   if (["US-WI", "US-MN", "US-KS", "US-NE"].includes(data.jurisdiction))
     return priceMidwest(scenario, data, inputs, federal, price);
   if (Array.from(southCentralRetirement.values()).includes(data.jurisdiction)) {

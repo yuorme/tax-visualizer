@@ -25,6 +25,7 @@ import {
 } from "./household/senior-property.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { type KansasClaim, ksClaimSchema } from "./state/ks/homestead.ts";
+import { paRetirementEit } from "./state/local-income.ts";
 import { moBillFullyRefundable } from "./state/mo/property-credit.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
 
@@ -259,9 +260,9 @@ function calculateBar(
     incomeTax =
       incomeGaps.length && !ptcOnly
         ? { status: "incomplete", gaps: incomeGaps }
-        : priceSeniorElection(scenario, data, inputs, federalData, jurisdictionInputs =>
+        : priceSeniorElection(scenario, data, inputs, federalData, (jurisdictionInputs, variant = scenario) =>
             selectElection({
-              scenario,
+              scenario: variant,
               workers:
                 jurisdiction === "US-NE"
                   ? neMedicalWorkers(scenario, workers.value, jurisdictionInputs)
@@ -271,7 +272,11 @@ function calculateBar(
               data,
               federalData,
               eligibleGeneralSalesTax,
-              localIncomeTax: decimalSum(...local.map(line => line.amount ?? 0)),
+              localIncomeTax: decimalSum(
+                ...local.map(line => line.amount ?? 0),
+                paRetirementEit(data, jurisdictionInputs, filingUnit),
+                -paRetirementEit(data, resolved, filingUnit),
+              ),
               paymentEvidence: [...stateEvidence, ...local.flatMap(l => (l.status === "missing" ? [] : l.evidence))],
             }),
           );
