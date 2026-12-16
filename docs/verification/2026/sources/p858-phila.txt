@@ -1,0 +1,44 @@
+Title: City of Philadelphia | Income Tax Regulations
+URL: https://www.phila.gov/media/20200131115216/Philadelphia-Income-Tax-Regulations-compiled-2020-january.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: 82026b8571abbb0862255195bd9d3c1ddaeedd7e50c5e36fac6d1d4887656705
+Publication date modified: 2020-01-31
+PDF pages: 16 of 72
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 16 of 72 ---
+
+City of Philadelphia | Income Tax Regulations
+4
+who or that employs one or more persons on salary, wage, commission, or other
+compensation basis, must file a return of tax withheld;
+b) An individual, co-partnership, association, trust, estate, or joint venture must file a return
+on net profits earned from the conduct of a business, profession, or other activity. A co-
+partnership, association, or joint venture is a taxable unit. The return is filed and the tax
+paid by the partnership as an entity, the co-partners being jointly and severally liable for
+the payment of the tax. For proper filing by resident partners of a non-resident
+partnership whose net profits are not taxable as an entity in Philadelphia, see Section
+220(a)(2) entitled "Partnerships, Associations."
+c) An individual employed on a salary, wage, commission, or other basis by the Federal
+Government or the Commonwealth of Pennsylvania, or other employer not required to
+withhold the tax because the employer is not within the jurisdiction of the City of
+Philadelphia.
+Section 104. Exclusions From Gross Income and Exemptions.
+a) The following payments or benefits received by an individual shall not be subject to this
+tax:
+1) Retirement or Pension Payments
+Periodical payments, commonly recognized as old age, retirement, or pension payments,
+made to persons retired from service after reaching a specific age or after a stated period
+of employment.
+2) Sick or Disability Benefits
+Periodical payments received by an individual under a sickness or disability plan are not
+taxable. Where, however, an employee shall receive the full amount of his regular salary
+from his employer, during a period of sickness or disability, by virtue of his contract of
+employment, such compensation shall be fully taxed.
+3) Benefits Arising Under the Workmen's Compensation Act
+Compensation received by employees under the provisions of the Workmen's
+Compensation Act for injury sustained during the course of employment, together with any
+amount received as damages by suit or agreement on account of such injury, shall not be
+taxed under this Ordinance.
+4) Active Military Service Pay

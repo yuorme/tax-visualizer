@@ -11,6 +11,7 @@ import { itemizationCredit } from "../credits/shared.ts";
 import { dcIncomeBounds, pensionGap } from "../dc/income.ts";
 import { dcBillReason, needsDcNetBill } from "../dc/property.ts";
 import { calculateStateSchedule } from "../schedules/index.ts";
+import { filedRetirement, newYorkSubtraction } from "./regions/ne/retirement.ts";
 import {
   amount,
   byStatus,
@@ -106,6 +107,12 @@ function newYork({
   const status = suffix[input.filingUnit.filingStatus];
   requireElection(input.elections.state, ["standard", "itemized"]);
   const income = conformWages(input, conforming);
+  const resident = program.program === "ny-resident-base-v2";
+  if (resident) {
+    const subtraction = newYorkSubtraction(input, p);
+    income.adjustedGrossIncome -= subtraction;
+    income.subtractions += subtraction;
+  }
   const exemptions = dependentExemptions(
     input,
     number(p, "dependent-exemption", "USD/year"),
@@ -148,7 +155,11 @@ function newYork({
   const tax = Math.round(finiteAmount(options.itemizedIncomeOrSalesTax ?? 0, "itemizedIncomeOrSalesTax"));
   const ownerCredit =
     input.quantities.tenure === "owner" &&
-    itemizationCredit(input.data.housingCredits, "ny-real-property-credit", input.filingUnit.filingStatus);
+    itemizationCredit(
+      input.data.housingCredits,
+      resident ? "ny-real-property-credit-v2" : "ny-real-property-credit",
+      input.filingUnit.filingStatus,
+    );
   const property = excess(
     Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "annualOwnerTax")),
     ownerCredit ? newYorkPropertyCredit(input, ownerCredit.params).amount : 0,
@@ -180,7 +191,7 @@ function newYork({
   const firstRate = number(q, "first-reduction", "percent") / 100;
   const firstReduction = Math.round(line45 * firstRate);
   const line46 =
-    agi <= secondStart
+    income.adjustedGrossIncome <= secondStart
       ? Math.round(
           roundRatio(
             Math.min(
@@ -191,7 +202,7 @@ function newYork({
             "fraction-decimals",
           ) * firstReduction,
         )
-      : agi <= secondEnd
+      : income.adjustedGrossIncome <= secondEnd
         ? firstReduction +
           Math.round(
             roundRatio(
@@ -467,6 +478,7 @@ function districtCandidates(context: BaseRuleContext): Iterable<StateBaseCandida
 export const pilotRules: StateBaseRegistry = {
   "ca-resident-base": california,
   "ny-wage-base": newYork,
+  "ny-resident-base-v2": filedRetirement(newYork, "nyPension"),
   "ny-itemized": "component",
   "dc-resident-base-2026-v1": { calculate: district, candidates: districtCandidates },
   "dc-resident-base-2026-v3": { calculate: district, candidates: districtCandidates },

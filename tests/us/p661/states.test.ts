@@ -19,7 +19,12 @@ function forState(home: UsScenario["home"]) {
 const stateResult = (s: UsScenario, data = forState(s.home)) => complete(s, data);
 const overrides = { countyEffectivePercentOfGross: 0, cityEffectivePercentOfGross: 0 };
 test("PA uses the allowed federal line and its own frozen percentage and chart", () => {
-  const s = household("US-PA", { status: "head-of-household", wages: [50000], dependents: [child(4)], overrides });
+  const s = household("US-PA", {
+    status: "head-of-household",
+    wages: [50000],
+    dependents: [child(4)],
+    overrides: { ...overrides, pa1000: { permanentlyDisabledUnableToWork: false } },
+  });
   s.filingUnit.dependentCare = { persons: [{ personId: "child-4", ageAtCare: 4, netExpenses: 3000 }] };
   const result = stateResult(s);
   assert.deepEqual(
@@ -54,7 +59,12 @@ test("PA uses the allowed federal line and its own frozen percentage and chart",
 });
 
 test("PA rounds entered expenses to whole dollars before its frozen percentage", () => {
-  const s = household("US-PA", { status: "head-of-household", wages: [42000], dependents: [child(5)], overrides });
+  const s = household("US-PA", {
+    status: "head-of-household",
+    wages: [42000],
+    dependents: [child(5)],
+    overrides: { ...overrides, pa1000: { permanentlyDisabledUnableToWork: false } },
+  });
   s.filingUnit.dependentCare = { persons: [{ personId: "child-5", ageAtCare: 5, netExpenses: 2.4 }] };
   const result = stateResult(s);
   assert.equal(result.income.federal.additionalLines.dependentCareCredit, 1);

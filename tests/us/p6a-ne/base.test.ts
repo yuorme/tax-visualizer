@@ -44,6 +44,7 @@ test("eight jurisdictions and every pinned collector base program are inventorie
     Object.keys(rules).sort(),
     [
       ...collectorRules,
+      "pa-resident-base-v2",
       "ma-care-wage-base-v1",
       "ma-resident-base-v2",
       "me-resident-base-v2",

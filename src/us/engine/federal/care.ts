@@ -91,6 +91,11 @@ function workerEarnings(wages: number, entries: DeemedMonth[], floor: number, re
   return { lower: bound(false), upper: bound(true) };
 }
 
+// Pub. 503 and NY §606(c-2) include disability pay reported as employee compensation.
+export function careEarnings(unit: FilingUnit, worker: WorkerWageBases) {
+  return decimalSum(worker.federalIncomeWages, unit.adults.find(a => a.id === worker.workerId)?.disabilityLine1h ?? 0);
+}
+
 export function careEarningsBounds(
   unit: FilingUnit,
   workers: readonly WorkerWageBases[],
@@ -110,14 +115,15 @@ export function careEarningsBounds(
   );
   const eligible = unit.adults.filter(a => a.careFullTimeStudent || incapable.has(a.id));
   const limits = workers.map(worker => {
+    const earnings = careEarnings(unit, worker);
     if (months)
       return workerEarnings(
-        worker.federalIncomeWages,
+        earnings,
         months.filter(m => m.workerId === worker.workerId),
         floor,
         reason,
       );
-    const wages = Math.round(worker.federalIncomeWages);
+    const wages = Math.round(earnings);
     const adult = eligible.find(a => a.id === worker.workerId);
     if (unit.adults.length !== 2 || !adult || (reason && !incapable.has(adult.id)))
       return { lower: wages, upper: wages };

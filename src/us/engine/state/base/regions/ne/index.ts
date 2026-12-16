@@ -17,4 +17,5 @@ export const rules: StateBaseRegistry = {
   "vt-medical-deduction": "component",
   "nj-gross-income-wage-base": newJersey,
   "pa-gross-compensation": pennsylvania,
+  "pa-resident-base-v2": pennsylvania,
 };

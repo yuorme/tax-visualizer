@@ -458,6 +458,8 @@ for (const [status, wages, birthdayAdult] of [
       const { jurisdiction, tax } = claimed.find(r => r.jurisdiction === row.jurisdiction) ?? row;
       if (
         [
+          "US-NY",
+          "US-PA",
           "US-AL",
           "US-AR",
           "US-MS",
