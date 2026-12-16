@@ -33,6 +33,8 @@ incomeTax:
           modification-limit: { status: available, value: 8000, unit: USD/year, evidence: *scheduleM }
           public-limit: { status: available, value: 2000, unit: USD/year, evidence: *scheduleM }
           social-security-share: { status: available, value: 1, unit: fraction, evidence: *scheduleM }
+          dependent-filer-exemption: { status: available, value: 500, unit: USD/year, evidence: {
+            sources: [p857-wv-exemption], vintage: "2026", basis: published, estimated: false } }
           survivor-exemption: { status: available, value: 2000, unit: USD/year, evidence: {
             sources: [p857-wv-exemption, p857-wv-family], vintage: "2026", basis: published, estimated: false } }
           starting-income: federal-adjusted-gross-income
@@ -44799,7 +44801,11 @@ housingCredits:
       effective:
         from: 2026-01-01
         through: 2026-12-31
-      evidence: *a2
+      evidence:
+        sources: [p414-wv-heptc-law, p857-wv-heptc]
+        vintage: "2026"
+        basis: published
+        estimated: false
       filingStatuses: *a1716
       params:
         maximum:
@@ -44835,7 +44841,7 @@ housingCredits:
         refundable: true
         requires-senior-homestead-exemption: false
         ordinary-owner-default-eligible: true
-        default-evidence: For an owner with wage-only household income use that income as gross household income;
+        default-evidence: Launch households assume no other HEPTC receipts. For personal returns use lines 4a-e and
           assume timely paid Class2 property tax, no AMT, all dwelling owners eligible and no disabled-veteran
           credit. These unavailable facts are estimated common-case assumptions, not a guaranteed refund.
           ACS/net bills must not double subtract property-bill relief.
@@ -44874,7 +44880,7 @@ housingCredits:
       stage: housing-credit
       effective: *a3
       evidence: &sctc
-        sources: [p857-wv-home, p857-wv-credit]
+        sources: [p857-wv-home, p857-wv-credit, p857-wv-age]
         vintage: "2026"
         basis: published
         estimated: false
@@ -44882,6 +44888,7 @@ housingCredits:
       params:
         senior-household-program: net-owner-bill-v1
         owner-relief-description: West Virginia homestead exemption
+        homestead-age: { status: available, value: 65, unit: years, evidence: *sctc }
         exemption: { status: available, value: 20000, unit: USD, evidence: *sctc }
         credit-base: { status: available, value: 20000, unit: USD, evidence: *sctc }
         minimum-refund: { status: available, value: 10, unit: USD/year, evidence: *sctc }

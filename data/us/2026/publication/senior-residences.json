@@ -146,8 +146,8 @@
     "US-WV": {
       "ordinaryPrivatePension": true,
       "levies": [{ "taxableValue": 220000, "mills": 10 }],
-      "sources": ["p857-wv-home", "p857-wv-credit", "p414-wv-heptc-law"],
-      "owner": "Long-term Class II owner, enrolled by the previous assessment. One $20,000 exemption on $220,000 at 10 mills leaves $2,000 paid timely. SCTC-A tax is $200 before the income test. Ordinary private pensions, no veteran, disability or survivor claims.",
+      "sources": ["p857-wv-home", "p857-wv-age", "p857-wv-credit", "p414-wv-heptc-law"],
+      "owner": "Long-term Class II home assessed at $220,000 at 10 mills, paid timely. If age 65 by June 30 or certified disabled at assessment, assume enrollment, one $20,000 exemption and $200 SCTC-A tax before the income test. Otherwise pay $2,200. Assume ordinary private pensions, no special claims or other HEPTC receipts unless entered.",
       "renter": "Private rental, no direct property bill. Ordinary private pensions, no disability or survivor claims."
     },
     "US-DE": {

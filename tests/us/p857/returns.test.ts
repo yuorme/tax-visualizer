@@ -30,6 +30,8 @@ function wages(home: "US-VA" | "US-WV", amounts: number[], age = 65) {
     adultAge: age,
     entries: { monthlyQualifyingRent: 0, qualifyingRentMonths: 12 },
   });
+  if (home === "US-VA") for (const a of s.filingUnit.adults) a.vaDisabilityIncome = 0;
+  if (home === "US-WV") s.filingUnit.wvHeptcOtherIncome = 0;
   if (home === "US-WV")
     for (const a of s.filingUnit.adults) Object.assign(a, { wvDisabled: false, wvSurvivor: "none" });
   return s;
@@ -80,6 +82,7 @@ for (const code of ["US-VA", "US-WV"] as const) {
     });
     Object.assign(s.filingUnit.adults[1], { age: 65, legallyBlind: true });
     if (code === "US-WV") s.filingUnit.adults[0].wvDisabled = false;
+    else s.filingUnit.adults[0].vaDisabilityIncome = 0;
     for (let i = 0; i < 2; i++) {
       const r = result(s);
       assert.match(r.income.elections.federal, /^itemized/);
@@ -390,6 +393,9 @@ test("WV property credits", () => {
   const input = inputFor({ jurisdiction: "US-WV", wages: [20000], ownerTax: 2000 });
   input.data = data(s).jurisdictions[0];
   input.jurisdictionInputs.wvSctcTax = 200;
+  Object.assign(input.filingUnit.adults[0], { age: 70, wvDisabled: false, wvSurvivor: "none" });
+  input.filingUnit.wvHeptcOtherIncome = 0;
+  input.jurisdictionInputs.propertyReliefAlreadyIncluded = true;
   const [b] = value(calculateStateBase(input, opts));
   const schedule = value(calculateStateSchedule({ ...input, base: b }));
   if (input.federal.pass === "final") input.federal.lines.alternativeMinimumTax = 1;

@@ -26,6 +26,10 @@ function filed(code: State, lines: Record<string, number>, options: Partial<Para
     year,
   );
   assert.equal(input.federal.pass, "final");
+  if (code === "WV") {
+    input.filingUnit.wvHeptcOtherIncome = 0;
+    input.filingUnit.adults[0].wvDisabled = false;
+  }
   input.federal.lines.additionalLines = lines;
   input.federal.lines.taxBeforeCredits = 1500;
   return input;

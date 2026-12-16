@@ -68,3 +68,24 @@ p857-wv-mod:
   vintage: "2026"
   retrievedOn: "2026-12-15"
   publicationStatus: final
+p857-va-final:
+  label: "2026 Virginia Form 760 instructions"
+  publisher: Virginia Department of Taxation
+  url: https://www.tax.virginia.gov/sites/default/files/vatax-pdf/2026-760-instructions.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p857-wv-age:
+  label: "West Virginia Code §11-6B-2"
+  publisher: West Virginia Legislature
+  url: https://code.wvlegislature.gov/11-6B-2/
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p857-wv-heptc:
+  label: "HEPTC-1 lines 1 to 9"
+  publisher: West Virginia Tax Division
+  url: https://tax.wv.gov/Documents/PIT/2025/it140.HEPTC-1.2025.pdf
+  vintage: "2025"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final

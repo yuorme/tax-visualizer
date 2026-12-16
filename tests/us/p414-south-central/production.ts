@@ -27,7 +27,13 @@ interface ExpectedHousehold {
 export function moved(id: string, home: UsScenario["home"]) {
   const saved = households.find(household => household.id === id);
   assert.ok(saved, id);
-  return changeHome(parseScenario(saved.scenario), home);
+  const s = changeHome(parseScenario(saved.scenario), home);
+  if (home === "US-WV") s.filingUnit.wvHeptcOtherIncome = 0;
+  for (const a of s.filingUnit.adults) {
+    if (home === "US-VA") a.vaDisabilityIncome = 0;
+    if (home === "US-WV") Object.assign(a, { wvDisabled: false, wvSurvivor: "none" });
+  }
+  return s;
 }
 
 export function near(actual: number | null | undefined, expected: number, field: string) {
@@ -74,9 +80,13 @@ export function household(
     residenceAndWork: "full-year-same-jurisdiction",
     tenure: options.tenure ?? "renter",
     filingUnit: {
+      ...(home === "US-WV" && { wvHeptcOtherIncome: 0 }),
       filingStatus: options.status ?? "single",
       eligibleForFilingStatus: true,
       adults: options.wages.map((wages, index) => ({
+        // The regional wage and care worksheets have no disability, survivor or other income.
+        ...(home === "US-VA" && { vaDisabilityIncome: 0 }),
+        ...(home === "US-WV" && { wvDisabled: false, wvSurvivor: "none" }),
         ...(home === "US-OR" && { orSevereDisability: false }), // Care and support examples assume no certified disability.
         id: `adult-${index}`,
         age: 40,

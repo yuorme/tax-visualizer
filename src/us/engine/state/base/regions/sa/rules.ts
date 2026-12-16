@@ -1,4 +1,4 @@
-import { attainedAge } from "../../../../../contracts/household.ts";
+import { attainedAge, federallyClaimable } from "../../../../../contracts/household.ts";
 import type { StateTaxBase } from "../../../../../contracts/stages.ts";
 import { rows } from "../../../../federal/parameters.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
@@ -431,7 +431,7 @@ export function southCarolina(context: BaseRuleContext): readonly StateTaxBase[]
   ];
 }
 
-export function virginia(context: BaseRuleContext, claimAge = true): readonly StateTaxBase[] {
+export function virginia(context: BaseRuleContext, claimAge = true, election?: number): readonly StateTaxBase[] {
   const income = ordinary(context, true);
   const { input, program } = context;
   const p = program.params;
@@ -477,7 +477,8 @@ export function virginia(context: BaseRuleContext, claimAge = true): readonly St
   let ageDeduction = 0;
   let ageExemptions = 0;
   if (program.program === "va-resident-base-v2") {
-    const adjusted = virginiaRetirement(context, claimAge);
+    const adjusted = virginiaRetirement(context, claimAge, election);
+    deduction += adjusted.premium;
     Object.assign(ageLines, adjusted.lines);
     ageDeduction = adjusted.total;
     ageExemptions = adjusted.exemptions;
@@ -524,9 +525,14 @@ export function virginia(context: BaseRuleContext, claimAge = true): readonly St
   const base = rule
     ? applyCareRange(context, rule.params, virginiaCareDeduction(context, rule.params), build)
     : build(0);
+  const mask = ageLines.disabilityElection;
   return [
     ageExemptions
-      ? { ...base, unitId: `${base.unitId}:age`, returnLines: { ...base.returnLines, claimsAge: 1 } }
+      ? {
+          ...base,
+          unitId: `${base.unitId}:age${mask ? `:disability-${mask}` : ""}`,
+          returnLines: { ...base.returnLines, claimsAge: 1 },
+        }
       : base,
   ];
 }
@@ -561,7 +567,10 @@ export function westVirginia(context: BaseRuleContext): readonly StateTaxBase[] 
         taxableStartingIncome: income.adjustedGrossIncome - subtractions,
         subtractions: income.subtractions + subtractions,
         deduction: byStatus(p, "standard-deduction", status),
-        exemptions: dependentExemptions(input, perPerson, perPerson) + (modifications?.exemption ?? 0),
+        exemptions:
+          modifications && input.filingUnit.adults.some(federallyClaimable)
+            ? number(p, "dependent-filer-exemption", "USD/year")
+            : dependentExemptions(input, perPerson, perPerson) + (modifications?.exemption ?? 0),
       },
       { lowIncomeEarnedIncomeExclusion: exclusion, ...modifications?.lines },
     ),

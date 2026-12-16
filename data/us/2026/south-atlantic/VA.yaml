@@ -15,12 +15,10 @@ incomeTax:
           through: 2026-12-31
         evidence: &a2
           sources:
-            - p4-sa-va-return
-          vintage: "2025"
-          basis: carry-forward
-          estimated: true
-          derivation: Resident form structural parameters carried forward unchanged to 2026; no contrary enacted rule
-            located. Unindexed statutory dollars are not inflated.
+            - p857-va-final
+          vintage: "2026"
+          basis: published
+          estimated: false
         filingStatuses: &a7
           - single
           - head-of-household
@@ -171,14 +169,19 @@ incomeTax:
                 evidence: *a3
           whole-dollar-line-5a: true # Schedule A worksheet lines 1 and 13, p4-sa-fix-va-a-form.
           allocate-whole-dependent-exemptions: true # §58.1-324(C)(5), p612-va-separate.
-          joint-when-allocation-unknown: true # Form 760 filing statuses 2 and 3, p4-sa-fix-va-resident.
+          joint-when-allocation-unknown: true # Form 760 filing statuses 2 and 3, p857-va-final.
+          disability-maximum: { status: available, value: 20000, unit: USD/year, evidence: {
+            sources: [p857-va-sub, p857-va-final], vintage: "2026", basis: published, estimated: false } }
+          premium-age: { status: available, value: 66, unit: years, evidence: &premium114 {
+            sources: [p857-va-age, p857-va-final], vintage: "2026", basis: published, estimated: false } }
+          premium-earned-minimum: { status: available, value: 20000, unit: USD/year, evidence: *premium114 }
+          premium-agi-limit: { status: available, value: 30000, unit: USD/year, evidence: *premium114 }
           military-maximum: { status: available, value: 40000, unit: USD/year, evidence: {
             sources: [p857-va-sub], vintage: "2026", basis: published, estimated: false } }
           age-deduction:
             fields:
               minimum-age: { status: available, value: 65, unit: years, evidence: &age760 {
-                sources: [p4-sa-fix-va-resident], vintage: "2026 draft", basis: carry-forward, estimated: true,
-                derivation: November draft Form 760 exemptions and line 4 pending the final resident instructions. } }
+                sources: [p857-va-final], vintage: "2026", basis: published, estimated: false } }
               # January 1 is included in the fixed cohort by the attained-age convention.
               last-fixed-birth-year: { status: available, value: 1939, unit: years, evidence: {
                 sources: [p857-va-age], vintage: "2026", basis: published, estimated: false } }
@@ -337,11 +340,10 @@ incomeTax:
             unit: USD/year
             evidence:
               sources:
-                - p4-sa-fix-va-resident
+                - p857-va-final
               vintage: "2026"
-              basis: derived
-              estimated: true
-              derivation: Official2026 draft Form760 instructions; estimated pending final.
+              basis: published
+              estimated: false
       - id: va-low-income-credit-election
         program: va-low-income-credit-election-v1
         stage: state-credit

@@ -126,6 +126,11 @@ async function exercise(page) {
       assert.equal((await share()).filingUnit.adults[0].ncPension, "unclassified");
       await select("ncPension-1", "ordinary");
     }
+    if (home === "US-VA") {
+      await fill("vaDisabilityIncome-1", 1000);
+      await field("vaDisabilityIncome-1").blur();
+      assert.equal((await share()).filingUnit.adults[0].vaDisabilityIncome, 1000);
+    }
     if (home === "US-WV") {
       await select("wvDisabled-1", "false");
       await select("wvSurvivor-1", "second");
@@ -139,6 +144,12 @@ async function exercise(page) {
       await fill("wvSctcTax", 200);
       await field("wvSctcTax").blur();
       assert.equal((await share()).homeOverrides.wvSctcTax, 200);
+      await topic("Retirement");
+      await fill("wvHeptcOtherIncome", 10000);
+      await field("wvHeptcOtherIncome").blur();
+      assert.equal((await share()).filingUnit.wvHeptcOtherIncome, 10000);
+      await topic("Home");
+      await level("Advanced");
       await fits();
       await select("tenure", "renter");
     }

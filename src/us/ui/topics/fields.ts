@@ -934,7 +934,7 @@ export function fieldsFor(
             o.wvSctcTax,
             undefined,
             v => setOptional(o, "wvSctcTax", v),
-            "Enter the tax paid on the first taxable assessment shown on SCTC-A after the homestead exemption, before the income test. Enter zero if unenrolled.",
+            "Enter the tax paid on the first taxable assessment shown on SCTC-A after the homestead exemption, before the income test. Enter zero if unenrolled. Eligibility requires age 65 by June 30 of the tax year or qualifying disability on the prior assessment.",
           );
         choice(
           "relief",
@@ -1472,6 +1472,16 @@ export function fieldsFor(
           "Enter the actual amount received this year, including zero. Personal senior or blind claims need both receipts when relief depends on them. Launch examples assume zero.",
         );
     }
+    if ((s.home === "US-WV" || view.destination === "US-WV") && s.tenure === "owner")
+      numeric(
+        "wvHeptcOtherIncome",
+        "West Virginia other household receipts (USD)",
+        "money",
+        s.filingUnit.wvHeptcOtherIncome,
+        undefined,
+        v => setOptional(s.filingUnit, "wvHeptcOtherIncome", v),
+        "Enter the HEPTC-1 total for tax-exempt interest, workers’ compensation, earnings replacement insurance, SSI, other untaxed benefits absent from your Social Security entries and income of separate filers living with you. Enter zero if none. Launch examples assume zero.",
+      );
     if ((s.home === "US-MD" || view.destination === "US-MD") && adults.some(a => a.annualQualifyingPension))
       choice(
         "mdPensionDisability",
@@ -1740,6 +1750,16 @@ export function fieldsFor(
           },
           "Enter the part of the taxable railroad pension reported as disability wages, or zero if none. Include it in annual qualifying pension only once. Leave it out of employment wages and the separate Box 7 minus Box 8 amount.",
         );
+      if (s.home === "US-VA" || view.destination === "US-VA")
+        numeric(
+          `vaDisabilityIncome-${n}`,
+          `Earner ${n} Virginia disability pay (USD)`,
+          "money",
+          adult.vaDisabilityIncome,
+          undefined,
+          v => setOptional(adult, "vaDisabilityIncome", v),
+          "Enter qualifying permanent and total disability pay before mandatory retirement already included in taxable wages or ordinary payments in lieu of wages. Exclude Social Security and other exempt benefits. Enter zero if none. Launch examples assume zero.",
+        );
       if (s.home === "US-WV" || view.destination === "US-WV") {
         choice(
           `wvDisabled-${n}`,
@@ -1751,7 +1771,7 @@ export function fieldsFor(
             ["false", "No"],
           ],
           v => setOptional(adult, "wvDisabled", v ? v === "true" : undefined),
-          "Select Yes for certified permanent and total disability on Schedule M. Legal blindness alone does not qualify.",
+          "Select Yes for certified permanent and total disability on Schedule M. The illustrative home assumes certification by the prior assessment. Legal blindness alone does not qualify.",
           true,
         );
         if (s.filingUnit.adults.length === 1)

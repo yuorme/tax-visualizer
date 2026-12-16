@@ -18,13 +18,13 @@
     {
       "path": "data/us/2026/south-atlantic/VA.yaml",
       "sha256": "a3c757a60ffaecd2218b4837f10acc348b1da98e6fd0fa9143eef7aec439b990",
-      "productionSha256": "f7508625169215b29f5452b1b8f182c70b86fd781ae82aa46d04cefe76d10e57",
+      "productionSha256": "e4fd4ee3d160160a07a0dcf0fab340d1c2554c608dd11459694cdc173ad55616",
       "change": "#606 review, #612 return rules and #767 dependent care; #857 seniors"
     },
     {
       "path": "data/us/2026/south-atlantic/WV.yaml",
       "sha256": "ac4e29c6387a017b4a8b011779205d52e3ccae62f359b89467ef2be647666f11",
-      "productionSha256": "d8a95bdb3c3f817e1f1e5339a078884ad1c7b0d72601985a88601637dc6e99e1",
+      "productionSha256": "048da69938f61d40f7936112d64a9890904335909712505cb5b68c40e043572f",
       "change": "#606 review; #764 RECAP care; #857 seniors"
     },
     {

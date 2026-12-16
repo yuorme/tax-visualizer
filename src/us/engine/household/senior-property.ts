@@ -6,7 +6,12 @@ import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior-residences.ts";
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
 import { hasBenefitStatements } from "../federal/seniors.ts";
-import { retirementGap as saRetirementGap, uncertainPension } from "../state/base/regions/sa/retirement.ts";
+import {
+  retirementGap as saRetirementGap,
+  uncertainPension,
+  wvBillFloor,
+  wvHomestead,
+} from "../state/base/regions/sa/retirement.ts";
 import {
   familyIncomeGap,
   missingFamilyIncome,
@@ -238,7 +243,7 @@ export function resolveSeniorProperty(
       taxable[0] = Math.max(0, taxable[0] - number(program.params, "homestead-exemption", "USD"));
     if (data.jurisdiction === "US-MS")
       taxable[0] = Math.max(0, taxable[0] - number(program.params, "additional-exemption", "USD"));
-    const wv = data.jurisdiction === "US-WV";
+    const wv = data.jurisdiction === "US-WV" && wvHomestead(scenario.filingUnit, program.params, inputs) === true;
     if (wv) taxable[0] = Math.max(0, taxable[0] - number(program.params, "exemption", "USD"));
     const credit =
       data.jurisdiction === "US-DE"
@@ -753,13 +758,15 @@ function priceSouthAtlantic(
   if (full.status === "incomplete") return full;
   if (!gross) return baseline;
   // Large bills usually exceed the tolerance at the endpoints alone.
-  const zero = range(0);
-  if (zero.status === "incomplete") return zero;
+  const floor = wvBillFloor(data, scenario.filingUnit, inputs, bill.value);
+  if (floor === bill.value) return baseline;
+  const minimum = range(floor);
+  if (minimum.status === "incomplete") return minimum;
   // Within a single rounded state property deduction the preliminary payment is fixed.
   // Federal tax cannot rise as the deductible bill increases. Bound the signed total
   // with opposite endpoints and refine only if an interior step could alter the range.
   const end = Math.floor(bill.value * 100);
-  for (let start = 0; start <= end; ) {
+  for (let start = Math.round(floor * 100); start <= end; ) {
     const last = Math.min(end, Math.round(start / 100) * 100 + 49);
     const intervals = [[start, last]];
     while (intervals.length) {

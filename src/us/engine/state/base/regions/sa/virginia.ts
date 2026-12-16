@@ -4,6 +4,7 @@ import { amount, byStatus, CoverageError, dependentExemptions, makeBase, number 
 import type { BaseRuleContext, StateBaseRuleWithCandidates } from "../../types.ts";
 import { taxPayment } from "./itemized.ts";
 import { virginia } from "./rules.ts";
+import { virginiaRetirement } from "./virginia-retirement.ts";
 
 function itemizedShares(context: BaseRuleContext, joint: StateTaxBase): number[] {
   const { input } = context;
@@ -69,7 +70,7 @@ function independent(context: BaseRuleContext, joint: StateTaxBase, firstDepende
           adjustedGrossIncome: income,
           additions: 0,
           subtractions: joint.returnLines[`subtractions:${adult.id}`] ?? ageDeduction,
-          deduction: deductions[index],
+          deduction: deductions[index] + (joint.returnLines[`premiumDeduction:${adult.id}`] ?? 0),
           exemptions: personal * (1 + dependents) + (joint.returnLines[`ageExemption:${adult.id}`] ?? 0),
         },
         {
@@ -80,7 +81,7 @@ function independent(context: BaseRuleContext, joint: StateTaxBase, firstDepende
           belowFilingThreshold: income < threshold ? 1 : 0,
         },
       ),
-      unitId: `state-unit:${adult.id}${joint.returnLines.claimsAge ? ":age" : ""}${dependentCount ? `:dependents-${dependents}` : ""}`,
+      unitId: `state-unit:${adult.id}${joint.returnLines.claimsAge ? ":age" : ""}${joint.returnLines.disabilityElection ? `:disability-${joint.returnLines.disabilityElection}` : ""}${dependentCount ? `:dependents-${dependents}` : ""}`,
       adultIds: [adult.id],
       filingStatus,
     };
@@ -120,6 +121,14 @@ export const virginiaRule: StateBaseRuleWithCandidates = {
     const ordinary = virginia(context);
     // A household can forgo the age deduction and exemption to elect the low-income or earned income credit.
     const choices = ordinary[0].returnLines.claimsAge ? [ordinary, virginia(context, false)] : [ordinary];
+    if (
+      ordinary[0].returnLines.claimsAge &&
+      context.program.program === "va-resident-base-v2" &&
+      context.input.filingUnit.adults.length > 1
+    ) {
+      for (const mask of virginiaRetirement(context, true).options)
+        if (mask !== ordinary[0].returnLines.disabilityElection) choices.push(virginia(context, true, mask));
+    }
     return choices.flatMap(bases => {
       const joint = { filing: "federal-unit" as const, bases };
       if (context.input.filingUnit.filingStatus !== "married-filing-jointly") return [joint];

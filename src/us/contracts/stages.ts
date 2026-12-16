@@ -102,6 +102,9 @@ export interface JurisdictionInputs {
   ordinaryPrivatePension?: boolean;
   wvSctcTax?: number;
   wvLaunchClaims?: true;
+  vaLaunchClaims?: true;
+  /** Trial share of otherwise unallocated joint AGI for Form 760. */
+  vaFirstOtherIncome?: number;
   /** Price the ineligible 49E outcome when other family receipts are unknown. */
   laOverFamilyLimit?: boolean;
   okLaunchClaims?: boolean;
