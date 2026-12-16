@@ -1,11 +1,11 @@
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
-import { federalCareLine, nonrefundableCareMatch } from "../../form-2441-match.ts";
+import { careMatch, nonrefundableCareMatch, reportedCareCredit } from "../../form-2441-match.ts";
 import { CoverageError, claimedDependents, federalLines, number, positive } from "../../shared.ts";
 import type { CreditEnvironment, CreditRegistry } from "../../types.ts";
 
 function nonrefundableMatch(env: CreditEnvironment, rate: number) {
-  if (env.input.filingUnit.paScheduleDC?.receivedFederalCredit === false) return { amount: 0 };
+  if (reportedCareCredit(env.input) === 0) return { amount: 0 };
   return nonrefundableCareMatch(env, "dependentCareCredit", rate);
 }
 
@@ -68,7 +68,10 @@ export const plainsCareCredits: CreditRegistry = {
             );
             tentative = roundProduct(lines.careExpenseBasis, federalRate);
           }
-          return { amount: roundProduct(tentative ?? federalCareLine(env, "careTentativeCredit"), rate) };
+          return {
+            amount:
+              tentative === undefined ? careMatch(env, "careTentativeCredit", rate) : roundProduct(tentative, rate),
+          };
         },
       },
     ],

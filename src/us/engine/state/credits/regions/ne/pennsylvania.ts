@@ -3,6 +3,7 @@ import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { netBenefits } from "../../../base/regions/ne/retirement.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
+import { filedCareBasisRange, reportedCareCredit } from "../../form-2441-match.ts";
 import { amount, CoverageError, federalLines, number, positive, rows } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment, CreditInput, CreditRegistry } from "../../types.ts";
 import { roundedPercentOf } from "./common.ts";
@@ -187,26 +188,20 @@ export const pennsylvaniaCredits: CreditRegistry = {
   "pa-schedule-dc": {
     order: 100,
     scope: "filing-unit",
-    calculate: ({ input }, { params }) => {
+    calculate: ({ input, federalData }, { params }) => {
       const federal = federalLines(input);
       const lines = federal.additionalLines;
-      // Earlier saves may explicitly decline the PA claim. All claimants must receive federal line 11.
-      if (!lines.dependentCareCredit || input.filingUnit.paScheduleDC?.receivedFederalCredit === false)
-        return { amount: 0 };
+      if (!reportedCareCredit(input)) return { amount: 0 };
       const persons = lines.careQualifyingPersons === 1 ? "one" : "two-plus";
       const cap = number(params, `expense-cap-${persons}`, "USD/year");
-      const basis =
+      const direct =
         lines.careExpenseBasis ??
         Math.min(
           Math.round(lines.careNetExpenses),
           lines.careEarnedIncomeLimit,
           Math.max(0, cap - lines.careExcludedBenefits),
         );
-      if (!Number.isFinite(basis))
-        throw new CoverageError(
-          "careExpenseBasis",
-          "Schedule DC needs the Form 2441 expense basis. See https://github.com/yuorme/tax-visualizer/issues/693.",
-        );
+      const [low, high] = Number.isFinite(direct) ? [direct, direct] : filedCareBasisRange(input, federalData);
       const excess = Math.max(
         0,
         Math.round(federal.adjustedGrossIncome) - number(params, "federal-full-rate-agi-through", "USD/year"),
@@ -217,11 +212,24 @@ export const pennsylvaniaCredits: CreditRegistry = {
         number(params, "federal-maximum-applicable-percent", "percent") -
           steps * number(params, "federal-rate-reduction-points", "percent"),
       );
-      const line9a = roundedPercentOf(basis, rate);
-      const statutoryCredit = roundedPercentOf(line9a, number(params, "federal-credit-percent", "percent"));
+
       const lowerBand = Math.round(input.base.taxableIncome) <= number(params, "chart-income-through", "USD/year");
       const chartCap = number(params, `chart-cap-${lowerBand ? "through" : "over"}-${persons}`, "USD/year");
-      return { amount: Math.min(statutoryCredit, chartCap) };
+      const award = (basis: number) =>
+        Math.min(
+          roundedPercentOf(roundedPercentOf(basis, rate), number(params, "federal-credit-percent", "percent")),
+          chartCap,
+        );
+      if (
+        low > high ||
+        !Number.isFinite(high) ||
+        award(high) - award(low) > (input.federalCareSource === "household" ? 0 : materiality.annualTaxUsd)
+      )
+        throw new CoverageError(
+          "careExpenseBasis",
+          "Schedule DC needs the Form 2441 expense basis. See https://github.com/yuorme/tax-visualizer/issues/693.",
+        );
+      return { amount: award(low) };
     },
   },
 };

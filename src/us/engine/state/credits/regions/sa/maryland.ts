@@ -3,7 +3,7 @@ import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts
 import { type Fields, program as federalProgram } from "../../../../federal/parameters.ts";
 import { earnedIncomeCredit } from "../../../../federal/tables.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
-import { federalCareLine } from "../../form-2441-match.ts";
+import { federalCareLine, reportedCareCredit } from "../../form-2441-match.ts";
 import {
   amount,
   CoverageError,
@@ -122,7 +122,7 @@ export const povertyCredit: CreditDefinition = {
 function careAward(env: CreditEnvironment, params: Fields) {
   const { input } = env;
   const lines = federalLines(input);
-  if (input.filingUnit.paScheduleDC?.receivedFederalCredit === false) return 0;
+  if (reportedCareCredit(input) === 0) return 0;
   const status = input.filingUnit.filingStatus === "married-filing-jointly" ? "joint" : "individual";
   const income = Math.round(lines.adjustedGrossIncome);
   if (income > number(params, `${status}-eligibility-cap`, "USD/year")) return 0;

@@ -238,6 +238,8 @@ export function createStateCreditCalculator(
             ) &&
             !(
               (program.params["uses-filed-care-lines"] === true ||
+                program.program === "ca-dependent-care-v1" ||
+                program.program === "co-dependent-care-v1" ||
                 program.program === "ks-dependent-care-v1" ||
                 program.program === "ne-dependent-care-v1") &&
               hasForm2441Lines(federalLines(input).additionalLines)

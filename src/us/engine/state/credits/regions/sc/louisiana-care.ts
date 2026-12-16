@@ -2,7 +2,13 @@ import { form2441, netCareExpense, section21Persons } from "../../../../federal/
 import { type Fields, program } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
-import { federalCareLine, filedCareUpperBound, hasForm2441Lines, reportedCareCredit } from "../../form-2441-match.ts";
+import {
+  federalCareLine,
+  filedCareBasisRange,
+  filedCareUpperBound,
+  hasForm2441Lines,
+  reportedCareCredit,
+} from "../../form-2441-match.ts";
 import {
   CoverageError,
   claimedDependents,
@@ -52,7 +58,8 @@ function refundableBasis(env: CreditEnvironment, params: Fields) {
   // Federal care can include an incapable relative outside the tax-dependent roster.
   let allChildren = false;
   let unnamedRecipients = 0;
-  let basis = lines.careExpenseBasis;
+  const [low, high] = filedCareBasisRange(input, federalData);
+  const basis = low === high ? low : undefined;
   if (unit.dependentCare) {
     const persons = federalData
       ? (section21Persons(
@@ -65,14 +72,33 @@ function refundableBasis(env: CreditEnvironment, params: Fields) {
       if (!eligible.length) return { credit: 0 };
       allChildren = eligible.length === persons.length;
       const expenses = eligible.map(netCareExpense);
-      if (federalData && (!allChildren || (lines.careTentativeCredit === undefined && basis === undefined)))
+      if (federalData && !allChildren) {
+        if (
+          input.federalCareSource !== "household" &&
+          lines.careNetExpenses !== undefined &&
+          lines.careNetExpenses !== decimalSum(...persons.map(netCareExpense))
+        )
+          throw new CoverageError(
+            "dependentCare",
+            "Reconcile the filed expenses for qualifying children. See https://github.com/yuorme/tax-visualizer/issues/669.",
+          );
         return { credit: computedTentative(env, expenses) };
-      if (basis !== undefined) basis = Math.min(basis, Math.round(decimalSum(...expenses)));
+      }
+      // An explicitly unpaid child is not a paid recipient. Once identified, the child's
+      // earlier positive payment cannot cap a newer filed basis.
+      if (lines.careNetExpenses === undefined && !expenses.some(amount => amount > 0)) return { credit: 0 };
+      if (
+        allChildren &&
+        input.federalCareSource === "household" &&
+        basis === undefined &&
+        lines.careTentativeCredit === undefined
+      )
+        return { credit: computedTentative(env, expenses) };
     } else unnamedRecipients = Math.max(0, lines.careQualifyingPersons - persons.length);
   }
   let credit = lines.careTentativeCredit;
   if (credit === undefined) {
-    if (unit.paScheduleDC && federalData) credit = computedTentative(env);
+    if (unit.paScheduleDC && federalData && !hasForm2441Lines(lines)) credit = computedTentative(env);
     else if (basis === 0 || lines.careNetExpenses === 0) credit = 0;
     else if (federalData && basis !== undefined) {
       const rule = program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);

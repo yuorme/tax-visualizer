@@ -1,0 +1,15 @@
+{
+  "dc": [
+    { "wages": [30000, 3000], "net": 3000, "stale": 50, "allowed": 81, "tax": 121, "credit": 121, "annual": -6814.5 },
+    { "wages": [25000], "net": 1, "stale": 3000, "allowed": 0, "tax": 101, "credit": 0, "annual": -7541.5 }
+  ],
+  "pa": [{ "wages": 32800, "annual": -2281.33 }, { "wages": 33000, "annual": -2221.71 }],
+  "dcMonths": [-6726.5, -6727.5],
+  "md": [-3582.84, -3584.84],
+  "ks": -3832.42,
+  "fixedPa": 65,
+  "dcUnclaimed": 33,
+  "matches": { "CA": 615, "CO": 861, "NE": 1500, "OH": 1440, "LA": 675 },
+  "ne": { "before": -5193, "after": -5930, "credit": 737 },
+  "nm": { "before": -5848.5, "after": -6288.5, "credit": 440 }
+}

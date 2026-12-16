@@ -14,7 +14,7 @@ import type {
 } from "../../contracts/stages.ts";
 import type { CoverageGap, Covered, Evidence, FilingStatus, ResolvedInput } from "../../contracts/values.ts";
 import type { FederalData } from "../../data/schema.ts";
-import { careEarnings, deemedCareAdults } from "../federal/care.ts";
+import { careEarnings, careExpenseLimit, deemedCareAdults, section21Expenses } from "../federal/care.ts";
 import { calculateFederal, calculateFederalProvisional } from "../federal/index.ts";
 import { CoverageError, covered, group, number, positive, program, rows } from "../federal/parameters.ts";
 import type { NontaxableBenefitBound } from "../federal/seniors.ts";
@@ -723,31 +723,102 @@ function sameElectionOutcome(a: ScoredElection, b: ScoredElection): boolean {
   );
 }
 
-// A higher-tax itemization may need line 9a even though standard line 11 is fixed. For one
-// wageless qualifying spouse, the month count exhausts the possible earnings on these returns.
-function sameWinnerAcrossCareMonths(inputs: ElectionInputs, winner: ScoredElection) {
-  if (!["US-KS", "US-NE", "US-NM", "US-OH", "US-MD", "US-DC"].includes(inputs.data.jurisdiction)) return false;
+// Reprice every distinct whole-dollar basis, including each preliminary payment and the losing
+// itemizations. The states below use the same annual limit for this claim. A Louisiana child-only
+// recomputation can have a different person count, so leave that separate worksheet unresolved.
+function resolveCareMonths(
+  inputs: ElectionInputs,
+  initial: ReturnType<typeof bestElection>,
+): ScoredElection | undefined {
+  if (
+    !["US-KS", "US-NE", "US-NM", "US-OH", "US-MD", "US-DC", "US-PA", "US-CA", "US-IA", "US-LA"].includes(
+      inputs.data.jurisdiction,
+    )
+  )
+    return;
   const unit = inputs.scenario.filingUnit;
   const care = unit.dependentCare;
-  if (!care || care.deemedEarningsMonths || unit.adults.length !== 2) return false;
+  if (!care || unit.adults.length !== 2) return;
   const { eligible } = deemedCareAdults(unit);
-  if (eligible.length !== 1) return false;
+  if (eligible.length !== 1) return;
   const [adult] = eligible;
   const worker = inputs.workers.find(w => w.workerId === adult.id);
-  if (!worker || careEarnings(unit, worker) !== 0) return false;
-  const rule = program(inputs.federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);
-  const first = adult.careFullTimeStudent ? number(rule.params, "full-time-student-minimum-months", "months") : 1;
-  for (let count = first; count <= 12; count++) {
-    const deemedEarningsMonths = Array.from({ length: count }, (_, i) => ({
-      workerId: adult.id,
-      month: i + 1,
-      reason: adult.careFullTimeStudent ? ("student" as const) : ("incapable" as const),
-    }));
-    const filingUnit = { ...unit, dependentCare: { ...care, deemedEarningsMonths } };
-    const run = bestElection({ ...inputs, scenario: { ...inputs.scenario, filingUnit } });
-    if (run.gaps.length || !run.winner || !sameElectionOutcome(winner, run.winner)) return false;
+  if (!worker) return;
+  const { params } = program(
+    inputs.federalData,
+    "incomeTax",
+    "us-federal-child-dependent-care-credit-v1",
+    unit.filingStatus,
+  );
+  const expenses = section21Expenses(unit, params);
+  if (!expenses.length || (inputs.data.jurisdiction === "US-LA" && expenses.length > 1)) return;
+  const { expenseLimit } = careExpenseLimit(unit, expenses, params);
+  const floor = number(
+    group(params["deemed-earned-income-monthly-minimum"], "monthly minimum"),
+    expenses.length === 1 ? "one-person" : "two-or-more-persons",
+    "USD/month",
+  );
+  const entered = care.deemedEarningsMonths;
+  if (entered?.some(m => m.workerId !== adult.id)) return;
+  const pay = careEarnings(unit, worker);
+  const recorded = entered?.flatMap(m => m.actualEarnedIncome ?? []) ?? [];
+  const remaining = decimalSum(pay, -decimalSum(...recorded));
+  if (remaining < 0) return;
+  const first =
+    entered?.length ?? (adult.careFullTimeStudent ? number(params, "full-time-student-minimum-months", "months") : 1);
+  const seen = new Set<number>();
+  let common: ScoredElection | undefined;
+  const tentative = new Set<number>();
+  let least = Infinity;
+  // Check the extremes first so large gaps usually need just two elections.
+  const counts = entered ? [first] : [first, 12, ...Array.from({ length: 11 - first }, (_, i) => first + i + 1)];
+  for (const count of counts) {
+    const months =
+      entered ??
+      Array.from({ length: count }, (_, i) => ({
+        workerId: adult.id,
+        month: i + 1,
+        reason: adult.careFullTimeStudent ? ("student" as const) : ("incapable" as const),
+        actualEarnedIncome: undefined,
+      }));
+    const missing = count - recorded.length;
+    if (!missing) continue;
+    // Each dollar paid in a deemed month offsets its supplement up to the monthly floor.
+    // With all months covered put any excess in the first missing month, otherwise outside.
+    const maxOffset = Math.min(remaining, missing * floor);
+    const minOffset = count === 12 ? Math.min(remaining, floor) : 0;
+    const gross = decimalSum(pay, ...recorded.map(v => Math.max(0, floor - v)), missing * floor);
+    for (let offset = maxOffset; ; offset = Math.max(minOffset, offset - 1)) {
+      const basis = Math.min(expenseLimit, Math.round(decimalSum(gross, -offset)));
+      if (!seen.has(basis)) {
+        seen.add(basis);
+        let balance = offset;
+        const deemedEarningsMonths = months.map(m => {
+          if (m.actualEarnedIncome !== undefined) return m;
+          const paid = Math.min(floor, balance);
+          const excess = count === 12 && balance === offset ? decimalSum(remaining, -offset) : 0;
+          balance = decimalSum(balance, -paid);
+          return { ...m, actualEarnedIncome: decimalSum(paid, excess) };
+        });
+        const filingUnit = { ...unit, dependentCare: { ...care, deemedEarningsMonths } };
+        const run = bestElection({ ...inputs, scenario: { ...inputs.scenario, filingUnit } });
+        if (run.gaps.length || !run.winner) return;
+        tentative.add(run.winner.federal.additionalLines.careTentativeCredit);
+        if (!common || run.winner.score > common.score) common = run.winner;
+        least = Math.min(least, run.winner.score);
+        if (decimalSum(common.score, -least) > materiality.annualTaxUsd) return;
+      }
+      if (offset === minOffset || basis === expenseLimit) break;
+    }
   }
-  return true;
+  if (!common) return;
+  if (initial.winner && sameElectionOutcome(initial.winner, common)) return initial.winner;
+  // Report the higher total within tolerance, without presenting inferred pay or unsettled lines as filed.
+  const additionalLines = { ...common.federal.additionalLines };
+  delete additionalLines.careEarnedIncomeLimit;
+  if (seen.size > 1) delete additionalLines.careExpenseBasis;
+  if (tentative.size > 1) delete additionalLines.careTentativeCredit;
+  return { ...common, federal: { ...common.federal, additionalLines } };
 }
 
 function resolveNdMarriageV3(
@@ -817,12 +888,14 @@ export function selectElection(inputs: Inputs): Covered<ScoredElection> {
   const initial = bestElection(electionInputs);
   const { winner, gaps } = initial;
   if (
-    winner &&
     gaps.length &&
-    gaps.every(g => g.path === "deemedEarningsMonths") &&
-    sameWinnerAcrossCareMonths(electionInputs, winner)
-  )
-    return { status: "complete", value: winner };
+    gaps.every(g =>
+      ["deemedEarningsMonths", "careExpenseBasis", "careTentativeCredit", "dependentCare"].includes(g.path),
+    )
+  ) {
+    const resolved = resolveCareMonths(electionInputs, initial);
+    if (resolved) return { status: "complete", value: resolved };
+  }
   // A Virginia dependent can itemize away both income taxes. With no EITC,
   // the unresolved standard deduction cannot improve on that zero.
   if (

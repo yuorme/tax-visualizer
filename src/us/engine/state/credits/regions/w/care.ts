@@ -4,7 +4,16 @@ import { type Fields, program } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { careWorksheet } from "../../../base/care-coverage.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
-import { amount, CoverageError, number, regularLiability, rows, section24Dependent } from "../../shared.ts";
+import { careMatch, hasForm2441Lines } from "../../form-2441-match.ts";
+import {
+  amount,
+  CoverageError,
+  federalLines,
+  number,
+  regularLiability,
+  rows,
+  section24Dependent,
+} from "../../shared.ts";
 import type { CreditEnvironment, CreditRegistry } from "../../types.ts";
 import { arrayNumber, datumArray, federalAgi, payrollEvidence } from "./common.ts";
 
@@ -12,7 +21,8 @@ function careGap(path: string, reason: string): never {
   throw new CoverageError(path, `${reason} See https://github.com/yuorme/tax-visualizer/issues/669.`);
 }
 
-function california({ input, federalData }: CreditEnvironment, params: Fields) {
+function california(env: CreditEnvironment, params: Fields) {
+  const { input } = env;
   const agi = federalAgi(input);
   const tier = datumArray(params, "california-agi-upper").findIndex(
     (_, i) => agi <= arrayNumber(params, "california-agi-upper", i, "USD/year"),
@@ -20,15 +30,25 @@ function california({ input, federalData }: CreditEnvironment, params: Fields) {
   if (tier < 0) return 0;
   const care = input.filingUnit.dependentCare;
   if (care?.caServiceLocation === "outside-california") return 0;
-  const lines = careWorksheet(input, federalData, ["careTentativeCredit", "careQualifyingPersons"]);
+  const lines = federalLines(input).additionalLines;
+  if (!hasForm2441Lines(lines)) {
+    careWorksheet(input, env.federalData, ["careTentativeCredit"]);
+    return 0;
+  }
   // State PIT excludes less than federal. With multiple persons, Form 3506 Part IV can retain basis.
-  if (input.base.returnLines.dependentCareWageAddback && lines.careQualifyingPersons > 1)
+  if (input.base.returnLines.dependentCareWageAddback && (lines.careQualifyingPersons ?? 2) > 1)
     careGap("ca-dependent-care", "Reconcile the federal and California benefit and expense lines on Form 3506.");
-  const tentative = lines.careTentativeCredit ?? 0;
-  if (!tentative) return 0;
+  const award = careMatch(
+    env,
+    "careTentativeCredit",
+    arrayNumber(params, "fraction-of-notional-federal-credit", tier, "fraction"),
+    669,
+    regularLiability(input),
+  );
+  if (!award) return 0;
   if (care?.caServiceLocation === "mixed")
     careGap("ca-dependent-care", "Identify the care provided in California for Form 3506.");
-  return roundProduct(tentative, arrayNumber(params, "fraction-of-notional-federal-credit", tier, "fraction"));
+  return award;
 }
 
 type CarePerson = NonNullable<FilingUnit["dependentCare"]>["persons"][number];
@@ -156,15 +176,17 @@ export const careCredits: CreditRegistry = {
   "co-dependent-care-v1": {
     order: 120,
     scope: "filing-unit",
-    calculate: ({ input, federalData }, { params }) => ({
+    calculate: (env, { params }) => ({
       amount:
-        federalAgi(input) <= number(params, "agi-maximum", "USD/year")
-          ? roundProduct(
-              careWorksheet(input, federalData, ["careTentativeCredit"]).careTentativeCredit ?? 0,
+        federalAgi(env.input) <= number(params, "agi-maximum", "USD/year")
+          ? careMatch(
+              env,
+              "careTentativeCredit",
               number(params, "fraction-of-federal-eligible-credit", "fraction"),
+              669,
             )
           : 0,
-      evidence: payrollEvidence(input),
+      evidence: payrollEvidence(env.input),
     }),
   },
   "or-working-family-dependent-care-v1": {

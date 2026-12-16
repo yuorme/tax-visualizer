@@ -405,7 +405,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
         row.className = "us-topic-row";
         const caption = node("div");
         caption.className = "us-label";
-        const label = node("span", "Dependent care");
+        const label = node("span", "Federal dependent care");
         const origin = node("small", "Default");
         origin.className = "us-origin";
         origin.id = "us-topic-dependentCare-origin";
@@ -760,14 +760,26 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     $("us-units-label").hidden = view.topic !== "Driving";
     if (view.topic === "Dependent care") {
       renderCare(s, advanced);
+      let stateFields = container.querySelector<HTMLElement>(".us-state-care");
+      if (!stateFields) {
+        stateFields = node("div");
+        stateFields.className = "us-state-care";
+        container.append(stateFields);
+      }
+      const fields = fieldsFor(view.topic, s, view, estimate, tenureDefault);
+      renderFields(stateFields, advanced ? fields : fields.filter(f => f.entered), advanced, estimate);
       return;
     }
     if (container.firstElementChild instanceof HTMLElement && container.firstElementChild.dataset.careMode) {
       container.replaceChildren();
     }
     const fields = fieldsFor(view.topic, s, view, estimate, tenureDefault);
+    renderFields(container, fields, advanced, estimate);
+  }
+
+  function renderFields(parent: HTMLElement, fields: TopicField[], advanced: boolean, estimate?: TopicEstimate) {
     // Keep focused inputs mounted when another field appears, e.g. relief after the first digit of a bill.
-    const rows = new Map(Array.from(container.children, row => [(row as HTMLElement).dataset.binding, row]));
+    const rows = new Map(Array.from(parent.children, row => [(row as HTMLElement).dataset.binding, row]));
     const bindings = fields.map(f => {
       const editable = !!f.set && (advanced || !!f.alwaysEditable);
       const key = JSON.stringify([f.id, f.label, editable, f.choices, f.clearLabel, f.hideClear]);
@@ -778,7 +790,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     });
     for (const row of rows.values()) row.remove();
     bindings.forEach(({ f, row, editable }, i) => {
-      if (container.children[i] !== row) container.insertBefore(row, container.children[i] ?? null);
+      if (parent.children[i] !== row) parent.insertBefore(row, parent.children[i] ?? null);
       const el = $(`us-topic-${f.id}`);
       const tip = qs<HTMLButtonElement>(row, ".info");
       tip.hidden = !f.hint;
@@ -866,10 +878,10 @@ export function topicEditor(root: HTMLElement, update: () => void) {
             if (child && dcCarePending.care) child.dcChildCare = dcCarePending.care;
             else if (child) delete child.dcChildCare;
           }
-        } else {
-          // Rebuild the field bindings against the new filing unit, including any newly added or removed earners.
-          applyTopicPending(view.topic, s, view, pending, tenureDefault, federalLimits);
         }
+        // Rebuild the field bindings against the new filing unit, including changed care recipients.
+        if (view.topic !== "Dependent care" || pending.size)
+          applyTopicPending(view.topic, s, view, pending, tenureDefault, federalLimits);
       } catch (error) {
         if (error instanceof FieldError) {
           document.getElementById(`us-topic-${error.fieldId}`)?.setAttribute("aria-invalid", "true");
