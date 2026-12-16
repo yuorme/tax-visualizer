@@ -1,0 +1,196 @@
+Title: Indiana DLGF 2026 credits and deductions
+URL: https://www.in.gov/dlgf/files/2026-presentations/260519-Lucas-Culy-Presentation-Deductions-and-Credits.pdf
+Fetched: 2026-12-16
+SHA-256 of the original: da5ade270a09c9ad793f99be30cbcb3dcdbaebd565d1068b4823c37f31482d8a
+Publication date modified: 2026-06-05
+PDF pages: 28-38 of 64
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 28 of 64 ---
+
+‘Tax Base Shift’ & Net Assessed Values
+28
+42.64%
+41.82%
+39.38%
+40.41%
+37.71%
+36.45%
+25.46%
+27.15%
+25.21%
+23.19%
+23.30%
+23.69%
+31.90%
+31.03%
+35.41%
+36.40%
+38.99%
+39.86%
+0% 20% 40% 60% 80% 100%
+25p26
+24p25
+23p24
+22p23
+21p22
+20p21
+Share of Statewide NAV by Property Tax Cap Class
+1% Bucket 2% Bucket 3% Bucket
+Gross AV, Adjustment, and Net AV Amounts by Tax Cap Class
+Gross AV Deductions/Exemptions Net AV
+1% 489,818,006,413 252,740,978,654 237,918,023,515
+2% 157,070,733,671 15,108,135,861 142,057,118,164
+3% 223,212,914,127 45,521,472,662 177,970,520,455
+All 870,101,654,211 313,370,587,177 557,945,662,134
+Gross AV, Adjustment, and Net AV Amounts by Tax Cap Class
+Growth AV Deductions/Exemptions Net AV
+1% 56.29% 80.65% 42.64%
+2% 18.05% 4.82% 25.46%
+3% 25.65% 14.53% 31.90%
+All 100.00% 100.00% 100.00%
+18 PAY 19 – 25 PAY 26: Abstract Property Tax Billing Data
+
+--- PDF page 29 of 64 ---
+
+25 Pay 26 Credits
+29
+1% Bucket 2% Bucket 3% Bucket Total
+LIT Property Tax Relief $351.4 M $117.1 M $143.3 M $611.7 M
+Property Tax Caps $482.2 M $419.6 M $251.8 M $1,153.7 M
+Over 65 Credit $14.9 M $1.5 M $0.8 M $17.1 M
+Blind/Disabled Credit $4.4 M $0.6 M $0.2 M $5.2 M
+Supplemental Homestead Credit $349.5 M $349.5 M
+Over 65 Circuit Breaker $44.9 M - - $44.9 M
+County Optional Circuit Breaker $2.9 M - - $2.9 M
+Total Credits $1,250.2 M $538.8 M $396.1 M $2,185.1 M
+IC 6-1.1-20.6-7.5; IC 6-1.1-20.6-8.5; IC 6-3.6-5-425 PAY 26: Abstract Property Tax Billing Data
+
+--- PDF page 30 of 64 ---
+
+Reminder: Deductions Converted to Credits
+• SEA 1-2025 – Converted Certain Deductions to Credits
+• Over 65 Credit - $150
+• Blind/Disabled Credit - $125
+• First applied for 2025 Pay 2026.
+• Applied to individual’s property tax liability after the application of tax cap credits but
+before application of any other credit under Ind. Code § 6-1.1 or § 6-3.6.
+30
+
+--- PDF page 31 of 64 ---
+
+Veterans’ Deductions and Credits
+
+--- PDF page 32 of 64 ---
+
+Veterans’ Deductions
+Veterans’ Deductions – Prior to 2026 Session
+• Three (3) deductions specific to veterans and/or their surviving spouse
+• Veteran with Service-Connected Disability (Ind. Code § 6-1.1-12-13)
+• Totally Disabled Veteran or Veteran at Least sixty-two (62) with Disability of 10% or More
+(Ind. Code § 6-1.1-12-14)
+• Homestead Donated to Disabled Veteran (Ind. Code § 6-1.1-12-14.5)
+• Expired - Surviving Spouse of WWI Veteran (Ind. Code § 6-1.1-12-16)
+• Excise Credits for when Veterans’ Deductions cannot be applied
+• Ind. Code § 6-6-5-5; Ind. Code § 6-6-5-5.2
+32
+
+--- PDF page 33 of 64 ---
+
+Veterans’ Deductions
+Veterans’ Deductions – After 2026 Session
+• Three (3) deductions specific to veterans and/or their surviving spouse:
+• Totally Disabled Veteran (Ind. Code § 6-1.1-12-14)
+• Homestead Donated to Disabled Veteran (Ind. Code § 6-1.1-12-14.5)
+• Reinstated - Surviving Spouse of WWI Veteran (Ind. Code § 6-1.1-12-16)
+• Expired – Veteran with Service-Connected Disability (Ind. Code § 6-1.1-12-13)
+• Excise Credits for when Veterans’ Deductions cannot be applied.
+• Ind. Code § 6-6-5-5; Ind. Code § 6-6-5-5.2
+33
+
+--- PDF page 34 of 64 ---
+
+Veterans’ Deductions
+Veterans’ Deductions – Updates from
+2026 Session
+• Eligibility requirements have been updated.
+Deduction:
+$24,960
+IC 6-1.1-12-13
+Credit:
+$350
+IC 6-1.1-51.3-6
+Deduction:
+$14,000
+IC 6-1.1-12-14
+Credit:
+$250
+IC 6-1.1-51.3-5
+Deduction:
+100% AV
+IC 6-1.1-12-14
+
+--- PDF page 35 of 64 ---
+
+Veterans’ Credits
+Veteran with Service-Connected Disability
+Credit
+• Served in U.S. military during any of its wars.
+• Was honorably discharged.
+• Received a service-connected disability of 10% or more as evidenced by
+• A U.S. Department of Veterans Affairs.
+• Pension certificate.
+• Award of compensation.
+• Disability compensation check.
+• Indiana Department of Veterans Affairs certificate of eligibility.
+• Following review of eligibility for credit.
+• Amount fixed at $350.
+Ind. Code § 6-1.1-51.3-6
+35
+
+--- PDF page 36 of 64 ---
+
+Veterans’ Credits
+Veteran Age 62 with Disability ≥ 10%
+Credit
+• Must have served in the U.S. military for at least ninety (90) days.
+• Was honorably discharged.
+• Veteran is at least sixty-two (62) with at least 10% disability, evidenced by:
+• A U.S. Department of Veterans Affairs.
+• Pension certificate.
+• Award of compensation.
+• Indiana Department of Veterans Affairs certificate of eligibility.
+• Following review of eligibility for credit.
+• No AV limit.
+• Amount fixed at $250.
+Ind. Code § 6-1.1-51.3-5
+36
+
+--- PDF page 37 of 64 ---
+
+Veterans’ Credits
+Combining Veterans’ Credits
+• It is possible for a taxpayer to receive both the Veteran with Service-Connected Disability
+Credit and the Veteran at Least sixty-two (62) with Disability of 10% or More Credit provided
+the taxpayer meets the requirements for both.
+• The taxpayer may also receive any other property tax credit the individual is entitled to by law
+(e.g., Over 65, Blind/Disabled).
+37
+
+--- PDF page 38 of 64 ---
+
+Veterans’ Deductions
+Totally Disabled Veteran Deduction
+• Must have served in the U.S. military for at least ninety (90) days.
+• Was honorably discharged.
+• Must have a total disability evidenced by:
+• A U.S. Department of Veterans Affairs.
+• Pension certificate;
+• Award of compensation; or
+• Indiana Department of Veterans Affairs certificate of eligibility
+• Following review of eligibility for deduction.
+• Must have resided in Indiana for at least one (1) year before the assessment date for which
+the deduction is claimed.
+Ind. Code § 6-1.1-12-14
+38

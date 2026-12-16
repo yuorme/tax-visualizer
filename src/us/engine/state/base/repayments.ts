@@ -11,6 +11,7 @@ const coveredBases = new Set([
   "fl-no-income-base-v1",
   "ca-resident-base-v3",
   "in-resident-income-v3",
+  "in-resident-income-v4",
   "pa-gross-compensation",
   "pa-resident-base-v2",
   "nj-gross-income-wage-base",

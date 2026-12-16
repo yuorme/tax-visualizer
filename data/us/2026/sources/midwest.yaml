@@ -2078,3 +2078,31 @@ p852-ne-table:
   vintage: "2025"
   retrievedOn: 2026-12-15
   publicationStatus: final
+p882-in-2440:
+  label: Indiana 2026 IT-2440 disability retirement
+  publisher: Indiana Department of Revenue
+  url: https://forms.in.gov/Download.aspx?id=17334
+  vintage: "2026"
+  retrievedOn: 2026-12-16
+  publicationStatus: final
+p882-in-bill:
+  label: Indiana DLGF 2025 pay 2026 bill order
+  publisher: Indiana Department of Local Government Finance
+  url: https://www.in.gov/dlgf/files/2025-presentations/250723-Bolser-Presentation-Auditor-Conference.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-16
+  publicationStatus: final
+p882-in-property:
+  label: Indiana DLGF 2026 credits and deductions
+  publisher: Indiana Department of Local Government Finance
+  url: https://www.in.gov/dlgf/files/2026-presentations/260519-Lucas-Culy-Presentation-Deductions-and-Credits.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-16
+  publicationStatus: final
+p882-in-survivor:
+  label: Indiana DLGF Form 43708 senior and surviving spouse credits
+  publisher: Indiana Department of Local Government Finance
+  url: https://www.in.gov/dA/0fb2d531c3/SF-43708-R19-Over-65-Credits-SECURED-2.pdf?language_id=1
+  vintage: "2026"
+  retrievedOn: 2026-12-16
+  publicationStatus: final

@@ -36,7 +36,7 @@ const round = (n: number, digits: number) => Number(n.toFixed(digits)).toString(
 const formatCents = (n: number) => round(n, 2);
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
 const validNumber = /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
-type NumericKind = "age" | "money" | "percent" | "months" | "distance" | "efficiency";
+type NumericKind = "age" | "days" | "money" | "percent" | "months" | "distance" | "efficiency";
 
 function parseCents(raw: string, label: string, fieldId: string): number {
   const n = Number(raw);
@@ -396,6 +396,7 @@ export function fieldsFor(
           s.homeOverrides ??= { home: s.home, year: s.year };
           if (key === "annualPropertyBill" && n !== s.homeOverrides.annualPropertyBill) {
             delete s.homeOverrides.wvSctcTax;
+            delete s.homeOverrides.inLakeResidentialCreditClaimed;
             delete s.homeOverrides.ksHomestead?.eligibleGeneralPropertyTax;
             delete s.homeOverrides.ksHomestead?.deductiblePropertyTaxPaid;
             delete s.homeOverrides.ksHomestead?.timelyPaidTax;
@@ -405,6 +406,7 @@ export function fieldsFor(
           delete s.homeOverrides[key];
           if (key === "annualPropertyBill") {
             delete s.homeOverrides.wvSctcTax;
+            delete s.homeOverrides.inLakeResidentialCreditClaimed;
             delete s.homeOverrides.propertyReliefAlreadyIncluded;
             delete s.homeOverrides.ksPriorYearRefundReceived;
             delete s.homeOverrides.ksPriorYearRefundAwarded;
@@ -861,6 +863,7 @@ export function fieldsFor(
         s.tenure = next;
         if (s.tenure === "renter") {
           delete s.household.annualMortgageInterest;
+          delete s.homeOverrides?.inLakeResidentialCreditClaimed;
           delete s.homeOverrides?.wvSctcTax;
           delete s.homeOverrides?.annualPropertyBill;
           delete s.filingUnit.okPropertyClaim;
@@ -1222,6 +1225,22 @@ export function fieldsFor(
       const parcel = s.filingUnit.adults.some(outsideWorkingAgeCoverage) && seniorResidenceExample(s.home);
       if (s.homeOverrides?.annualPropertyBill !== undefined) {
         const o = s.homeOverrides;
+        if (s.home === "US-IN")
+          choice(
+            "inLakeResidentialCreditClaimed",
+            "Indiana tax paid on a Lake County home",
+            o.inLakeResidentialCreditClaimed?.toString(),
+            "Unconfirmed",
+            [
+              ["true", "Yes"],
+              ["false", "No"],
+            ],
+            v => {
+              if (s.tenure === "owner" && o.annualPropertyBill !== undefined)
+                setOptional(o, "inLakeResidentialCreditClaimed", v ? v === "true" : undefined);
+            },
+            "Confirm that you owned or were buying your principal residence and paid this bill to Lake County. We compare the Schedule 5 credit with the homeowner deduction. The January residence county can differ.",
+          );
         if (s.home === "US-WV")
           numeric(
             "wvSctcTax",
@@ -1252,7 +1271,7 @@ export function fieldsFor(
             (s.home === "US-KS"
               ? " The estimate assumes general tax was paid timely when the possible refund difference is immaterial. Exclude specials from the eligible payment."
               : "") +
-            (["US-DE", "US-MD", "US-GA", "US-NC", "US-SC", "US-VA", "US-WV"].includes(s.home)
+            (["US-IN", "US-DE", "US-MD", "US-GA", "US-NC", "US-SC", "US-VA", "US-WV"].includes(s.home)
               ? ` We use the gross bill only when the annual tax range including pension and deduction effects is at most $${materiality.annualTaxUsd}. Otherwise enter the bill after relief.`
               : s.home === "US-DC"
                 ? ` A gross bill of $${materiality.annualTaxUsd} or less is used as the net bill if the combined uncertainty stays within that limit.`
@@ -2180,6 +2199,29 @@ export function fieldsFor(
           `Enter this retiree's after-tax health premiums remaining after federal exclusions, including zero. Keep the full premium under Household. Exclude amounts already paid from tax-free pension benefits. A missing amount is treated as zero only if total annual uncertainty is at most $${materiality.annualTaxUsd}.`,
         );
       const pension = adult.annualQualifyingPension;
+      const indiana = s.home === "US-IN" || view.destination === "US-IN";
+      if (indiana && adults.some(a => outsideWorkingAgeCoverage(a))) {
+        for (const [key, label, kind] of [
+          ["residentMonths", "months resident", "months"],
+          ["prisonDays", "days in prison", "days"],
+        ] as const) {
+          numeric(
+            "inElderly-" + key + "-" + n,
+            "Earner " + n + " Indiana " + label,
+            kind,
+            adult.inElderlyClaim?.[key],
+            undefined,
+            v => {
+              if (kind === "days" && v !== undefined && (!Number.isInteger(v) || v > 366))
+                throw new Error("Enter whole days in the year.");
+              const claim = adult.inElderlyClaim ?? {};
+              setOptional(claim, key, v);
+              setOptional(adult, "inElderlyClaim", Object.keys(claim).length ? claim : undefined);
+            },
+            "For the unified elderly credit enter each spouse’s Indiana residence and incarceration during the tax year. Enter zero for none.",
+          );
+        }
+      }
       if (s.home === "US-NJ" || view.destination === "US-NJ")
         for (const [key, label, hint] of [
           [
@@ -2241,6 +2283,7 @@ export function fieldsFor(
               delete adult.njGrossPension;
             }
             delete adult.annualQualifyingPension;
+            delete adult.inPension;
             delete adult.hiExemptPension;
             delete adult.dcGovernmentSurvivorBenefits;
             delete adult.miCityQualifiedPension;
@@ -2328,6 +2371,8 @@ export function fieldsFor(
             delete adult.njGrossPension;
           }
           if (!rounded || rounded !== adult.annualQualifyingPension) {
+            if (rounded && s.seniorResidence) adult.inPension = "unclassified";
+            else delete adult.inPension;
             delete adult.miPension;
             delete adult.ohLumpSum;
             delete adult.ksPension;
@@ -2367,6 +2412,75 @@ export function fieldsFor(
           adult.annualQualifyingPension = rounded;
         },
       });
+      if (pension && indiana) {
+        const parts = adult.inPension;
+        choice(
+          "inPension-" + n,
+          "Earner " + n + " Indiana pension",
+          parts === undefined
+            ? undefined
+            : parts === "unclassified" || Object.keys(parts).length
+              ? "parts"
+              : "ordinary",
+          parts === undefined && assumedSeniorResidence(s, "US-IN") ? "Ordinary private pension" : "Unconfirmed",
+          [
+            ["ordinary", "Ordinary taxable pension"],
+            ["parts", "Enter special portions"],
+          ],
+          v => {
+            if (adult.annualQualifyingPension !== pension) return;
+            if (v === "ordinary") adult.inPension = {};
+            else if (v === "parts" || s.seniorResidence) adult.inPension = "unclassified";
+            else delete adult.inPension;
+          },
+          "Select ordinary for a private or state pension with no eligible deductions. For mixed income, enter each special portion once. The remainder stays taxable.",
+          true,
+        );
+        if (parts && (parts === "unclassified" || Object.keys(parts).length))
+          for (const [key, label, hint] of [
+            ["military", "military retirement", "Include taxable military retirement and survivor benefits."],
+            [
+              "railroad",
+              "taxable railroad pension",
+              "Enter Railroad Retirement Board payments on federal line 5b. Report equivalent benefits separately.",
+            ],
+            [
+              "railroadExtra",
+              "other railroad receipts",
+              "For the civil service offset enter additional untaxed railroad pension receipts, excluding separately reported equivalent benefits.",
+            ],
+            [
+              "civil",
+              "federal civil service",
+              "Enter your own taxable federal annuity before age, benefit and dollar limits.",
+            ],
+            [
+              "survivor",
+              "surviving spouse annuity",
+              "Enter the taxable federal civil service survivor annuity separately, at any age.",
+            ],
+            [
+              "disability",
+              "disability retirement",
+              "For certified permanent and total disability enter IT-2440 line 1 less line 3 after the weekly limit. Include the full payment in the pension total and report federal line 1h separately.",
+            ],
+          ] as const)
+            numeric(
+              "inPension-" + key + "-" + n,
+              "Earner " + n + " Indiana " + label + " (USD)",
+              "money",
+              parts === "unclassified" ? undefined : parts[key],
+              undefined,
+              v => {
+                if (adult.annualQualifyingPension !== pension || !adult.inPension) return;
+                if (adult.inPension !== "unclassified" && !Object.keys(adult.inPension).length) return;
+                const next = adult.inPension === "unclassified" ? {} : { ...adult.inPension };
+                setOptional(next, key, v);
+                adult.inPension = Object.keys(next).length ? next : "unclassified";
+              },
+              hint,
+            );
+      }
       if (pension && (s.home === "US-HI" || view.destination === "US-HI" || adult.hiExemptPension !== undefined))
         numeric(
           `hiExemptPension-${n}`,
@@ -2852,6 +2966,7 @@ export function fieldsFor(
             if (key === "paTaxablePension") return adult.paPension === "ordinary";
             if (key === "disabilityLine1h")
               return (
+                (adult.inPension && adult.inPension !== "unclassified" && !!adult.inPension.disability) ||
                 adult.nyPension === "ordinary" ||
                 adult.nyPension === "ineligible" ||
                 adult.disabilityLine1h !== undefined

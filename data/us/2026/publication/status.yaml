@@ -178,51 +178,9 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-IN (#736).
+        reason: All launch comparisons pass for US-IN. Publication acceptance is pending (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: annualPropertyBill
-        issues:
-          - 696
-        reason: Enter the Indiana property bill after senior or blindness relief (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner
-      - check: complete
-        path: annualQualifyingPension
-        issues:
-          - 696
-        reason: Indiana pension adjustments require the pension type (#696)
-        profiles:
-          - mfj-senior-retired/renter
-          - single-senior-retired/renter
-          - single-senior-working-pension/renter
-      - check: complete
-        path: county-income
-        issues:
-          - 696
-        reason: "annualQualifyingPension: Indiana pension adjustments require the pension type (#696)"
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
-      - check: complete
-        path: property
-        issues:
-          - 696
-        reason: Enter the Indiana property bill after senior or blindness relief (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner
   US-IA:
     status: withheld
     blockers:

@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: in-base
-        program: in-resident-income-v3
+        program: in-resident-income-v4
         stage: state-base
         effective:
           from: 2026-01-01
@@ -21,6 +21,7 @@ incomeTax:
           sources:
             - p4-mw-in-withholding
             - p600-r2-in-resident-exemptions-credits
+            - p882-in-2440
             - p414-in-ct40
             - p414-in-2026-return
             - p600-in-return-rounding
@@ -28,6 +29,10 @@ incomeTax:
           basis: published
           estimated: false
         params:
+          civil-service-age: {status: available, value: 62, unit: years, evidence: &retirement {sources: [p414-in-2026-return], vintage: "2026", basis: published, estimated: false}}
+          civil-service-limit: {status: available, value: 16000, unit: USD/year, evidence: *retirement}
+          disability-limit: {status: available, value: 5200, unit: USD/year, evidence: &disability {sources: [p882-in-2440], vintage: "2026", basis: published, estimated: false}}
+          disability-agi: {status: available, value: 15000, unit: USD/year, evidence: *disability}
           county-rates:
             fields:
               in-area-001: # Adams
@@ -649,8 +654,14 @@ housingCredits:
         - head-of-household
         - married-filing-jointly
         - married-filing-separately
-      evidence: *a2
+      evidence:
+        sources: [p882-in-bill, p882-in-property, p414-in-2026-return]
+        vintage: "2026"
+        basis: published
+        estimated: false
       params:
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Indiana over-65, circuit breaker and blind or disabled credits (#794)
         amount:
           status: available
           value: 0

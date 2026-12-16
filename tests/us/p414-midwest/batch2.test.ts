@@ -501,7 +501,7 @@ test("IN Lake County Worksheets A–D limit the credit to paid tax and half the 
     household("US-IN", {
       wages: [19300],
       tenure: "owner",
-      overrides: { annualPropertyBill: 300 },
+      overrides: { annualPropertyBill: 300, inLakeResidentialCreditClaimed: false },
     }),
   );
   assert.equal(current.credit("in-lake-county"), 0, "no Lake County claim entered");

@@ -396,14 +396,14 @@ def midwest_rows(inputs):
             expected["county-income"], expected["city-income"] = iowa_local(
                 unit, wages, bill, sales_amount, row["charity"], row["mortgageInterest"], ia_groups)
         elif state == "IN":
-            if tenure == "owner" and any(a["age"] >= 65 for a in unit["adults"]):
-                # Indiana requires a net parcel bill for senior relief. The ACS
-                # bill supplies no such claim, so keep the pre-relief sensitivity only.
-                expected["in-acs-property-before-relief"], expected["property"] = bill, None
-                expected["county-income"] = expected["default-county-income"] = None
-            else:
-                adams, average = indiana_local(unit, wages, bill, rent, tenure, in_rates, in_counties)
-                expected.update({"county-income": adams, "default-county-income": average})
+            if tenure == "owner" and "-senior-" in profile:
+                # DLGF pp. 65–72. Preserve the ACS sensitivity alongside the assumed net parcel.
+                expected["in-acs-property-before-relief"] = bill
+                capped = min(226700 * .01, 107220 * .0217) - 150
+                bill = min(capped - min(300, capped * .10), 2092.48 * 1.02)
+                expected["property"] = bill
+            adams, average = indiana_local(unit, wages, bill, rent, tenure, in_rates, in_counties)
+            expected.update({"county-income": adams, "default-county-income": average})
         elif state == "KS":
             expected.update(kansas_credits(unit, wages, bill, ks_rates))
         elif state == "MI":

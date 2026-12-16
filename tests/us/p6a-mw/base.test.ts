@@ -62,6 +62,7 @@ test("P6a-mw fixture hashes, production loader and every collector base program"
 
   expected.push("il-resident-income-v3"); // Schedule M line 15, both federal repayment methods.
   expected.push("in-resident-income-v2"); // Production CT-40 and Schedule 5 postdate the pinned collector.
+  expected.push("in-resident-income-v4"); // Schedule 2 retirement deductions and CT-40.
   expected.push("in-resident-income-v3"); // IT-40 Schedule 2 line 5 Social Security and Tier 1 railroad deduction.
   expected.push("nd-resident-income-v2"); // ND-1 senior deductions and pension classifications.
   expected.push("nd-resident-income-v3"); // ND-1 Social Security and Railroad Tier 1 benefit exclusions.
