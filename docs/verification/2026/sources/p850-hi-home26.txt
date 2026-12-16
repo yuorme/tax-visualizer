@@ -1,0 +1,294 @@
+Title: Home exemption dates for 2025-26
+URL: https://realproperty.honolulu.gov/tax-relief-and-forms/exemptions/exemption-faq/
+Fetched: 2026-12-15
+SHA-256 of the original: 4295e85ad220ce123488dcc60ff1bc6c039e66c8765602c59420a85a7ccf9dcf
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Tax Relief and Forms
+
+Exemption FAQ
+
+- Tax Relief and Forms
+- Exemptions
+
+- Home Exemption
+- Totally Disabled Veterans
+- Persons affected with leprosy
+- Persons with impaired sight or hearing and persons totally disabled
+- Charitable purposes
+- Historic Residential Real Property Dedicated To Preservation
+- Historic Commercial Real Property Dedicated for Preservation
+- Lands In Urban Districts
+- Renewable Energy
+- Public Property
+- Off-Base Military Housing Projects on Federal Property
+- Low-Income Rental Housing
+- Credit Unions
+- Slaughterhouse
+- Public Service
+- Qualifying Agricultural Improvements on Vacant Agricultural Land
+- Kuleana Land
+- For-Profit Group Child Care Centers
+- Film Studio Facility
+- Exemption Forms
+- Exemption FAQ
+
+- Dedications
+
+- Agricultural Dedication
+- Property Dedicated For Residential Use
+- Affordable Long-term Residential Rental Use
+- Dedication Forms
+
+- Affordable Housing
+
+- Affordable Rental Housing FAQ
+- Declaration of Restrictive Covenants
+- Affordable Rental Housing - During Construction
+- Affordable Rental Housing - Initial and Annual
+
+- Miscellaneous Forms
+
+- Change of Status - Exemption Claims & Mailing Address
+- Remission of Taxes In Case of Natural Disasters
+- For Enterprise Zoned Areas and Information
+
+- Tax Relief and Forms
+- Exemptions
+
+- Home Exemption
+- Totally Disabled Veterans
+- Persons affected with leprosy
+- Persons with impaired sight or hearing and persons totally disabled
+- Charitable purposes
+- Historic Residential Real Property Dedicated To Preservation
+- Historic Commercial Real Property Dedicated for Preservation
+- Lands In Urban Districts
+- Renewable Energy
+- Public Property
+- Off-Base Military Housing Projects on Federal Property
+- Low-Income Rental Housing
+- Credit Unions
+- Slaughterhouse
+- Public Service
+- Qualifying Agricultural Improvements on Vacant Agricultural Land
+- Kuleana Land
+- For-Profit Group Child Care Centers
+- Film Studio Facility
+- Exemption Forms
+- Exemption FAQ
+
+- Dedications
+
+- Agricultural Dedication
+- Property Dedicated For Residential Use
+- Affordable Long-term Residential Rental Use
+- Dedication Forms
+
+- Affordable Housing
+
+- Affordable Rental Housing FAQ
+- Declaration of Restrictive Covenants
+- Affordable Rental Housing - During Construction
+- Affordable Rental Housing - Initial and Annual
+
+- Miscellaneous Forms
+
+- Change of Status - Exemption Claims & Mailing Address
+- Remission of Taxes In Case of Natural Disasters
+- For Enterprise Zoned Areas and Information
+
+## EXEMPTION faq
+
+LEGAL DISCLAIMER
+
+The responses given within the FAQ's are not legal or professional advice. The Real Property Assessment Division (RPAD) provides general information regarding real property tax assessments. Any persons with specific inquiries regarding ownership, real property tax law and the appraisal process are urged to consult with an attorney or appropriate professional. Mahalo.
+
+### Click on a question to see our answers.
+
+1.
+
+Who qualifies for the home exemptions?
+
+You are entitled to the home exemption if:
+
+- You own and occupy the property as your principal home "real property owned and occupied as the owner's principal home") means occupancy of a home in the city with the intent to reside in the city. Intent to reside in the city may be evidenced by, but not limited to, the following indicia: occupancy of a home in the city for more than 270 calendar days of a calendar year; registering to vote in the city; being stationed in the city under military orders of the United States; and filing of an income tax return as a resident of the State of Hawaii, with a reported address in the city;
+- Your ownership is recorded at the Bureau of Conveyances, State Department of Land and Natural Resources, in Honolulu on or before September 30 preceding the tax year for which you claim the exemption. In the case of a lease, the document must indicate that the lessee has a lease for residential purposes for a term of five years or more and will pay all property taxes;
+- You file a claim for home exemption (form BFS-RPA-E-8-10.3) with the Real Property Assessment Division on or before September 30 preceding the tax year for which you claim the exemption.
+
+Property held in a company, such as an LLC, may not receive a home exemption. Call our office at (808) 768-3799 for more information.
+
+Applications may be submitted by mail, via online, or in person at either of the two real property assessment division’s locations or at any satellite city hall.
+
+Honolulu Office
+842 Bethel Street, Basement
+Honolulu, HI 96813
+PH: (808) 768-3799
+
+Kapolei Office
+1000 Ulu`ohi`a Street, #206
+Kapolei, HI 96707
+PH: (808) 768-3799
+
+2.
+
+I was wondering when the change in our home exemption status would start? I submitted the application in January or February of 2025.
+
+The statutory deadline for the home exemption is September 30, effective for the next tax year beginning on July 1 and ending on June 30. (If the September 30 exemption deadline falls on a Saturday, Sunday, or legal holiday, the deadline is extended to the next succeeding day which is not a Saturday, Sunday, or legal holiday.) Since you missed the September 30 deadline preceding the 2025-2026 tax year, your exemption will take effect for the 2026-2027 tax year.
+
+3.
+
+If I rent my house, will I lose the home exemptions that I have? How do I inform the Real Property Assessment Division if my status changes?
+
+Renting the entire property.
+If you vacate and rent the entire your property, you will no longer qualify for the home exemption as you no longer occupy the property as your principal residence. To inform us of this change of status, please complete and submit a Form BFS-RPA-M-8-10.1 or online within 30 days after the change, or no later than November 1st*.
+
+*A penalty of $300 per year may be imposed if an exemption recipient fails to report to the assessor within 30days or by November 1st that they are no longer qualified to receive the exemption.
+
+Renting a portion of the property.
+If you are renting a room or a portion of your property and still residing in the property as your principal residence, you are still eligible to receive the home exemption. To inform us of this change, file a Change of Status application Form BFS-RPA-M-8-10.1 or online on or before September 30 and answer question “E – Is any portion of this parcel or living unit used for rental or business purposes? Yes. _____ square feet”
+
+4.
+
+I received my notice of assessment and I noticed that I don’t have a home exemption which I have had in the previous years and I still live at this address. What do I do?
+
+Send in a copy of both your Federal and State of Hawaii Income Tax Return (including any Schedule E or Schedule 1) and include 12 months of utility statements for 2 out of the 3 utility companies (Electric, Gas and/or Water) for the year prior to the tax year the exemption was removed as verification that you were occupying the property. Please indicate the Parcel ID/Tax Map Key, Property Address, Contact Information (Name, Phone and/or Email Address) and reason to why you are providing our office with this information.
+
+5.
+
+I’m applying for the home exemption for the first time, should I attach a copy of my driver’s license, birth certificate or passport, to show proof of birth, even though I’m under 65 years old?
+
+Yes. You need to provide proof of your date of birth in order to have our system automatically increase your exemption amount based on your age. Beginning with the 2023 assessment (2023-2024 tax year) the basic home exemption for homeowners under 65 will be $120,000. This means that $120,000 is deducted from the assessed value of the property and the homeowner is taxed on the balance. For homeowners 65 years and older the home exemption will be $160,000. To qualify for this exemption, you must be 65 years or older on or before June 30 preceding the tax year for which the exemption is claimed.
+
+Property owners with an existing home exemption, with their date of birth on file, do not need to re-apply for the new exemption amounts. The exemption amounts will automatically increase depending on the age of the homeowner.
+
+6.
+
+I’ll be 65 years old on June 5, 2025. I currently have a $120,000 home exemption. Will I be eligible for the $160,000 home exemption for the upcoming tax year (tax year 2025-2026)?
+
+Yes, as long as the claimant of the home exemption is 65 years or older on or before June 30th and the Real Property Assessment Division has the claimants date of birth on records as of September 30th prior to the tax year for which the exemption is claimed, the claimant will be eligible for the $160,000 home exemption.
+
+7.
+
+My spouse and I own two properties on Oahu, can I file for a home exemption for one property under my name and my spouse file for a home exemption on the other property in their name so that both homes receive a full exemption?
+
+No, the law allows just one (1) home exemption per married couple. However, spouses living separate and apart may receive one-half (1/2) of one (1) exemption on each property. Generally the home exemption amount awarded is determined based on seniority of age when there are two or more applicants.
+
+8.
+
+I have been living at my residence for years, but I haven’t had a home exemption throughout those years. Can I get a property tax refund from the city?
+
+No, the taxpayer should have filed a home exemption claim as soon as it was discovered that there was no home exemption in place for the property. The ROH do not provide for tax refunds for home exemptions that are not filed.
+
+9.
+
+I’m changing the ownership title of my property to a trust. Do I have to reapply a claim for home exemption?
+
+For changes in ownership or use of your property, it is required that you re-file your exemption. Depending on how your trust is named, there may be questions as to your qualification for exemption. To minimize any questions we might have, it is best that you send in a copy of your trust when you file your exemption.
+
+10.
+
+How do you go about removing the homeowner's exemption when the home is put up for rental or sale?
+
+You can write or email us when you actually rent or sell the property. The owner of any property which has been allowed an exemption has a duty to report to the assessor within 30 days after such owner or property ceases to qualify for such an exemption, but no later than November 1st.
+
+11.
+
+My elderly client owns and resides in an apartment at a co-op. Is there a process by which an owner of a co-op can get a homeowner's exemption for ownership in a co-op?
+
+Your client needs to file the home exemption, form BFS-RPA-E-8-10-3 or online.
+
+12.
+
+What needs to be done when a property owner receiving a home exemption passes away?
+
+- The surviving title holder, beneficiary of the property, trustee or authorized representative needs to notify our office of the passing within 30 days or not later than November 1 of that year. The form BFS-RPA-M-8-10.1 Change of Status form may be used to notify us. The penalty for not notifying us is $300 plus possible rollback penalties from the effective date.
+- If you are a surviving title holder residing in the property as your principal home, please contact our office to ensure that a claim for home exemption application in your name is on record.
+- If you are the beneficiary of the property and residing in the property as your principal home, you need to file a Claim for home exemption on or before September 30th prior to the tax year for which an exemption is claimed. (If the property is held in a trust – attach a copy of the full trust to your home exemption application).
+
+13.
+
+I acquired/purchased a property on February 2, 2025 and filed the claim for home exemption. The public site www.honolulupropertytax.com shows that I am the owner and the property has exemption, does this mean my application has been approved?
+
+If you have acquired/purchased a property after the Date of Assessment (October 1st of the previous calendar year), the exemption reflected online is the seller’s exemption in which you were grandfathered into for the current tax year.
+
+Your 2026 Notice of Assessment mailed on December 15th (preceding the tax year of 2025-2026) will reflect if your application has been approved/disapproved.
+
+*If you have mailed in your application and would like to confirm receipt of your mailed application, please contact our office at phone: 808-768-3799 or email: bfsrpmailbox@honolulu.gov. Note the filing deadline for exemptions is September 30th preceding the tax year beginning July 1st.
+
+14.
+
+I am 42 years old and acquired/purchased a property with an assessed value greater than the Residential A threshold ($1,000,000) with a recordation date of November 3, 2024. This property did not have a home exemption and was in the Residential A class before I acquired the property. I am living in the home and filed a home exemption claim on the same day of my purchase. Why is my property still in the Residential A class without a home exemption and must pay more taxes than I expected?
+
+Your recordation date occurred after the home exemption filing deadline of September 30 th and the assessment date of October 1 st for the upcoming tax year. The property will remain in the Residential A class for the current tax year and the upcoming tax year. For more information, please refer to ROH 8-10.1.
+
+Home Exemption Filing Deadline | For Tax Year | EXEMPTION EFFECTIVE DATE
+9/30/2023 | 2024 - 2025 | July 1, 2024 - June 30, 2025
+9/30/2024 | 2025 - 2026 | July 1, 2025 - June 30, 2026
+9/30/2025 | 2026 - 2027 | July 1, 2026 - June 30, 2027
+
+Your 2026 Notice of Assessment will be sent to you on or before December 15, 2025, preceding the applicable tax year of 2026-2027 and will reflect if your home exemption claim application has been approved or disapproved. If your claim has been approved, your 2026 Notice of Assessment will show your granted home exemption amount of $120,000 and a reduction to your net taxable amount. Your property will also be removed from the Residential A class and placed into the Residential class with the lower tax rate. As the new property owner, you still have the option to timely file an appeal by January 15, 2026, disputing your 2026 Notice of Assessment.
+
+We encourage buyers (and their realtor) to verify whether the home they are about to purchase is currently vacant or being rented. Parties involved in a property acquisition can contact our office or visit our website to check if a property has a home exemption or if that exemption has been cancelled. This is particularly important if the date of the property acquisition or the date of the sale is close to the home exemption deadline of September 30 th and the property has an assessed value exceeding the Residential A threshold or if it is already classified as Residential A. This awareness should prepare the buyer/new property owner(s) for any action they might take to reduce, minimize, or account for the higher taxes without a home exemption.
+
+It may be in the best interest of the new homeowner to adjust, account for, and prepare their finances for the higher-than-expected real property taxes or to possibly negotiate real property taxes into the sales price, escrow fees, and/or the proration of real property taxes during the closing process when acquiring a property.
+
+We understand this situation may cause financial hardship on the new property owner(s), however statutory deadlines are established for budgeting purposes for the City Administration and City Council, as they prepare and enact by ordinance a balanced budget each year.
+
+15.
+
+I am confused with all the different dates and deadlines. Is there any kind of timeline I can refer to?
+
+Please see this link: Real Property Tax Timeline & Important Dates
+
+16.
+
+I am trying to file a claim for home exemption online, but the system is not letting me. What can I do?
+
+If this is a brand new development created in the last 12-18 months, the parcel may not be in our online data base download the Form BFS-RPA-E-8-10.3, complete, print and hand-deliver or mail along with a picture of any Government Issued ID and trust* (If applicable) to the address below.
+
+If this is not a brand new development, the server may be experiencing technical issues. Please report this issue to our office by phone 808-768-3799 during city business hours or email us at bfsrpmailbox@honolulu.gov to report that the website is malfunctioning. We recommend that you download the Form BFS-RPA-E-8-10.3, complete, print and hand-deliver or mail along with a picture of any Government Issued ID and trust* (If applicable) to:
+
+Real Property Assessment Division
+842 Bethel St Basement
+Honolulu HI 96813
+
+*For properties held in a Trust, if you are the creator of the trust provide a copy of the “Short-Form Trust/Trust Certification”. If you are the beneficiary of the Trust, provide a copy of the “Full Trust”.
+
+**The filing deadline is September 30th – Mail/Courier Services: Notice of Appeal and Payment Cost shall be deemed filed on the date shown by the Postal Service Cancellation Mark stamped upon the envelope or other appropriate wrapper.
+
+17.
+
+Home Exemption Continuance - Relocation to Care Home or Facility Annual:
+Is my uncle entitled to a home exemption if there's plans to move into a care home in California?
+
+No, the long-term care facility or an adult residential care home needs to be licensed to operate in the State of Hawaii.
+
+18.
+
+Home Exemption Continuance - Relocation to Care Home or Facility Annual:
+May I rent out my home if I file a continuance of a home exemption due to my moving to a care home?
+
+The home with the continuance cannot be rented, leased, or sold during the time you are residing at the care home.
+
+19.
+
+Home Exemption Continuance - Temporary Relocation of Renovation / Sabbatical / Fire:
+What should I do if my main residence, which has a home exemption, is damaged or destroyed by fire?
+
+Read and fill out the BFS-RPA-E-8-10.3B form in its entirety and submit the completed application and all supporting documents per instructions on the form.
+
+20.
+
+Home Exemption Continuance - Temporary Relocation of Renovation / Sabbatical / Fire:
+I have a Home Exemption Continuance (either for Relocation to Care Home or Temporary Relocation due to Renovation/Sabbatical/Fire) and plan to return back to my home. What do I need to do?
+
+Read and fill out the BFS-RPA-E-8-10.3C form in its entirety and submit the completed application and all supporting documents per instructions on the form.
+
+21.
+
+Home Exemption Reoccupation From Temporary Relocation
+I filed a demolition permit with the Department of Planning and Permitting, and the building has been demolished as of 09/30/2022, do I need to refile a Claim for Home Exemption when I move back into the property?
+
+Yes, a New Claim for Home Exemption needs to be filed with our office once the claimants reoccupy the property as their principal home. Once the building has been demolished, the property is no longer applicable to receive the home exemption as there is no building to award the exemption and for the claimant to live in as their principal dwelling.

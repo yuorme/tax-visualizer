@@ -20,6 +20,8 @@ export const rules: StateBaseRegistry = {
   "federal-taxable-income-with-iowa-adjustments": federalTaxable,
   "agi-less-personal-exemptions": personalExemptions,
   "agi-less-personal-dependent-and-housing-deductions": indianaResident,
+  "ks-resident-income-v2": kansas,
+  "ne-resident-income-v2": nebraska,
   "agi-less-deductions-and-status-exemptions": kansas,
   "agi-minus-personal-and-dependent-exemptions": personalExemptions,
   "mn-resident-income-v2": minnesota,

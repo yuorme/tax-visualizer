@@ -1,0 +1,15 @@
+{
+  "cutoff": 19144,
+  "certification": [11617, 11272],
+  "deafZero": -220,
+  "deafWorking": 1923,
+  "noRent": -220,
+  "oneMonth": -320,
+  "owner": [3098, 2998],
+  "sister": [1480, 1260],
+  "switch": 25485,
+  "pension": [25594.75, 25518.75],
+  "interior": [11165.5, 11168.5, 11150.5],
+  "claimable": [0, 244.5],
+  "honolulu": 4059.5
+}

@@ -1,0 +1,30 @@
+Title: 2026-27 residential tax rates
+URL: https://realproperty.honolulu.gov/media/o3jhkjbj/areaa-20260825final1.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: 37fc07e9d9e3100d667c21e582d79129ee0202e8b3deee2196bccf5cf57d1dbc
+Publication date modified: 2026-08-31
+PDF pages: 6-7 of 56
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 56 ---
+
+(July 1, 2026 to June 30, 2027)
+TAX RATES FOR TAX YEAR 2026-27
+applied per $1,000 of net taxable
+Adopted by City Council via Resolution 26-62
+6
+Residential: $3.50 Hotel and Resort: $13.90
+Residential A: Vacant Agricultural: $8.50
+Tier 1 (first $1M): $4.00 Agricultural: $5.70
+Tier 2 (in excess of $1M): $11.40 Preservation: $5.70
+Commercial: $12.40 Public Service: $0.00
+Industrial: $12.40 Transient Vacation:
+Bed and Breakfast
+Home: $6.50 Tier 1 (first $800K): $9.00
+Tier 2 (in excess of $800K): $11.50
+
+--- PDF page 7 of 56 ---
+
+7
+TAX RATES: Past 10 Years

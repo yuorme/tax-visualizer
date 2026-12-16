@@ -59,6 +59,28 @@
       "owner": "Full-year primary home outside the three supplemental cities. Final taxable assessment $100,000 at 30 mills. No freeze or other relief. All taxes paid. PA-1000 counts gross wages, qualifying private pensions without basis and half of net benefits.",
       "renter": "Full-year taxable private rental. Landlord paid tax, all rent qualifies. PA-1000 counts gross wages, qualifying private pensions without basis and half of net benefits."
     },
+    "US-KS": {
+      "levies": [{ "taxableValue": 25000, "mills": 120 }],
+      "ksBaseYear": { "value": 200000, "tax": 2600 },
+      "sources": ["p810-ks-book", "p852-ks-pt", "p852-ks-svr"],
+      "owner": "Assume a $3,000 timely general bill, unchanged residence, $200,000 first eligible appraisal and $2,600 base tax. No advance, EITC receipts, disability benefits or other income. Ordinary private pensions.",
+      "renter": "Assume ordinary private pensions and no homeowner claim."
+    },
+    "US-NE": {
+      "levies": [{ "taxableValue": 279200, "mills": 16.66284 }],
+      "priorRefundIncome": 70000,
+      "billCredit": 1132.25,
+      "sources": ["p852-ne-458", "p852-ne-table", "p809-lincoln-levies", "p809-ne-bill-credit"],
+      "owner": "Assume a Lincoln District 1 home with $70,000 of 2024 Form 458 income, no exemption, $332.25 general and $800 school credits on the 2025 bill paid in 2026. Ordinary private pensions.",
+      "renter": "Assume ordinary private pensions and no property tax payments."
+    },
+    "US-HI": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 600000, "mills": 3.5 }],
+      "sources": ["p850-hi-home", "p850-hi-home26", "p850-hi-rates", "p850-hi-rate27"],
+      "owner": "Honolulu principal home, approved age exemption on both rolls. $760,000 less $160,000 at 3.5 mills. No income credit or other relief. Private pensions fully employer-funded.",
+      "renter": "Full-year private, fully taxable unit. Net rent excluding subsidies and utilities exceeds the Schedule X floor. Private pensions fully employer-funded."
+    },
     "US-ME": {
       "ordinaryPrivatePension": true,
       "levies": [{ "taxableValue": 200000, "mills": 15 }],

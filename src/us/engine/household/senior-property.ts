@@ -10,9 +10,11 @@ import { retirementGap as saRetirementGap } from "../state/base/regions/sa/retir
 import { pensionChoices } from "../state/base/regions/sc/retirement.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
+import { neHomesteadAge } from "../state/midwest-claims.ts";
 import { priceMissouriElection } from "../state/mo/retirement.ts";
 import { priceNortheast } from "../state/northeast.ts";
 import { priceWestReturn } from "../state/west/bounds.ts";
+import { decimalSum } from "../wage-arithmetic.ts";
 import type { ScoredElection } from "./elections.ts";
 import { priceMidwest } from "./midwest-seniors.ts";
 
@@ -127,9 +129,23 @@ export function resolveSeniorProperty(
   if (data.jurisdiction === "US-MN" && inputs.mnHomesteadRefundReceived && bill.origin === "User-entered")
     return inputs;
   const residence = assumedOwnerResidence(scenario, data.jurisdiction);
+  // Kansas claims settle separately. A personal Nebraska payment can include the current
+  // assessment. Only the example is known to cover the previous assessment exclusively.
+  const ks = data.jurisdiction === "US-KS";
+  const ne = data.jurisdiction === "US-NE";
+  if (ks && (inputs.ksHomestead || bill.origin === "User-entered" || scenario.household.homeValue !== undefined))
+    return inputs;
+  const neEligible = (lag: number) => ne && neHomesteadAge(scenario.filingUnit, data, lag);
   // An entered value or DP-8 parcel identifies a different property from the example.
   if (
     residence &&
+    (!neEligible(1) ||
+      (residence.priorRefundIncome ?? 0) >=
+        number(
+          program.params,
+          scenario.filingUnit.adults.length > 1 ? "joint-no-relief-from" : "single-no-relief-from",
+          "USD/year",
+        )) &&
     !inputs.mnHomesteadRefundReceived &&
     !inputs.mnPriorYearPropertyTaxRefund &&
     (data.jurisdiction !== "US-CO" ||
@@ -184,6 +200,19 @@ export function resolveSeniorProperty(
       ...inputs,
       propertyReliefAlreadyIncluded: true,
       seniorLaunchParcel: true,
+      ...(ks && {
+        ksHomestead: {
+          federalEitcReceived: 0,
+          refundAdvance: 0,
+          eligibleSocialSecurityAndSsi: decimalSum(
+            ...scenario.filingUnit.adults.map(a => a.socialSecurityBenefits?.gross ?? 0),
+          ),
+          svrBaseYear: residence.ksBaseYear,
+          eligibleGeneralPropertyTax: value,
+          svrQualification: "none",
+          timelyPaidTax: value,
+        },
+      }),
       ...(residence.vtHomestead && { vtHomestead: { ...residence.vtHomestead } }),
       ...(residence.nhHomesteadRelief && {
         nhHomesteadRelief: { ...residence.nhHomesteadRelief },
@@ -201,6 +230,7 @@ export function resolveSeniorProperty(
       },
     };
   }
+  if (ks || (ne && !neEligible(0))) return inputs;
   // Nevada repealed the age-based rebate. NRS 361.085 still exempts a blind owner's property.
   if (data.jurisdiction === "US-NV" && !scenario.filingUnit.adults.some(a => a.legallyBlind)) return inputs;
   // Juneau uses actual age on December 31 of the preceding year for the assessment exemption.
@@ -210,7 +240,7 @@ export function resolveSeniorProperty(
   )
     return inputs;
   // Keep the gross flag until the full election can price relief and deductions together.
-  if (bill.origin === "User-entered" && (data.jurisdiction === "US-CA" || data.jurisdiction === "US-OR")) return inputs;
+  if (bill.origin === "User-entered" && ["US-CA", "US-OR", "US-HI", "US-NE"].includes(data.jurisdiction)) return inputs;
   // Schedule 2EC and the South Central itemized deductions need a full return comparison below.
   if (bill.origin === "User-entered" && ["US-MT", "US-AL", "US-AR", "US-MS"].includes(data.jurisdiction))
     return { ...inputs, propertyReliefAlreadyIncluded: true };
@@ -279,7 +309,7 @@ export function priceSeniorElection(
       age ? age.value : undefined,
     );
   }
-  if (data.jurisdiction === "US-WI" || data.jurisdiction === "US-MN")
+  if (["US-WI", "US-MN", "US-KS", "US-NE"].includes(data.jurisdiction))
     return priceMidwest(scenario, data, inputs, federal, price);
   if (["US-AL", "US-AR", "US-MS"].includes(data.jurisdiction)) {
     const set = data.incomeTax.base;
@@ -400,7 +430,7 @@ export function priceSeniorElection(
     }
     return common;
   }
-  if (data.jurisdiction === "US-CA" || data.jurisdiction === "US-OR")
+  if (["US-CA", "US-OR", "US-HI"].includes(data.jurisdiction))
     return priceWestReturn(
       data,
       scenario.filingUnit,

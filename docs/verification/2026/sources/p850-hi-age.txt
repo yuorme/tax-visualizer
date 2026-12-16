@@ -1,0 +1,8 @@
+Title: Kauai home exemption ages
+URL: https://www.kauai.gov/County-Press-Releases/2024-Notice-of-Real-Property-Assessments-mailed-out-this-week
+Fetched: 2026-12-15
+SHA-256 of the original: e8932bcf7465fe06a6fae7fdff9a08249945dc65d622d2172565934210bfc69a
+Selected paragraphs via fetch-source htmlToText after removing the enclosing form tags.
+================================================================================
+
+In addition, the home exemption amounts have automatically increased by $60,000. Applicants ages 59 or younger approved for a home exemption will now receive a $220,000 exemption; ages 60 to 69 will receive a $240,000 exemption; and ages 70 or older will receive a $260,000 exemption. For further details of the substantial changes to the real property tax code, please refer to the insert included with the mailed assessment notice. Assessment notices can also be accessed online at www.kauaipropertytax.com.

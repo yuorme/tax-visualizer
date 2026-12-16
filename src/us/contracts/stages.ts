@@ -99,6 +99,7 @@ export interface JurisdictionInputs {
   /** The bill comes from an explicit, already relieved senior launch parcel. */
   seniorLaunchParcel?: true;
   ordinaryPrivatePension?: boolean;
+  neAssumeQualifiedService?: boolean;
   northeastLaunchClaims?: true;
   /** Common facts or a fully repriced endpoint of the missing refundable claims. */
   northeastClaimBound?: "common" | "minimum" | "maximum";
@@ -133,6 +134,8 @@ export interface JurisdictionInputs {
   orPensionCase?: "credit-limit" | "younger-only";
   /** Interior probes of missing Oregon expenses and pre-1991 service, between the two filed endpoints. */
   orMedicalFraction?: number;
+  /** Share of unclassified pension distributions exempt on N-11 line 13 during repricing. */
+  hiPensionFraction?: number;
   orServiceFraction?: number;
   mtMaximum2ec?: number;
   utRenterClaim?: { priorIncome: number; priorQualifyingRent: number; survivingSpouse?: boolean };

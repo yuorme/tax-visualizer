@@ -70,6 +70,7 @@ function priceOwner(column: JurisdictionData, interest: number, owner: Owner) {
     },
   });
   if (column.jurisdiction === "US-OR") for (const a of scenario.filingUnit.adults) a.orSevereDisability = false;
+  if (column.jurisdiction === "US-HI") for (const a of scenario.filingUnit.adults) a.hiDisability = false;
   if (column.jurisdiction === "US-UT") scenario.seniorResidence = "launch-2026"; // No qualifying prior-year rent.
   assert.equal(column.incomeTax.schedule.status, "available");
   // Line 5a can also contain deductible employee-plan contributions. Zero those for this probe
