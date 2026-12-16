@@ -14,6 +14,7 @@ import {
 } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseFormula } from "../../types.ts";
 import { afterTaxPremiums, base, eligibleDependents, income } from "./common.ts";
+import { michiganRetirement } from "./michigan.ts";
 import { wisconsinRetirement } from "./retirement.ts";
 
 export const federalTaxable: StateBaseFormula = context => {
@@ -52,12 +53,18 @@ export const personalExemptions: StateBaseFormula = context => {
     const boxes = input.filingUnit.adults.reduce((sum, a) => sum + Number(a.age >= age) + Number(!!a.legallyBlind), 0);
     exemptions += boxes * number(p, "age-or-blind-exemption", "USD/year");
   }
+  const personal = exemptions;
   if (p["disability-cutoff-age"]) {
     const cutoff = number(p, "disability-cutoff-age", "years");
     for (const dependent of eligibleDependents(input)) {
       if (dependent.miDisabilityExemptionClaimed && dependent.permanentlyDisabled && dependent.age <= cutoff)
         exemptions += number(p, "special-personal-exemption", "USD/year");
     }
+  }
+  if (program.program === "mi-resident-income-v2") {
+    const special = input.filingUnit.adults.filter(a => a.legallyBlind || a.miSpecialExemption).length;
+    exemptions += special * number(p, "special-personal-exemption", "USD/year");
+    return [base(context, standard, exemptions, michiganRetirement(context, personal))];
   }
   return [base(context, standard, exemptions, subtraction)];
 };

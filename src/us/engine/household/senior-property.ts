@@ -5,7 +5,7 @@ import type { CoverageGap, Covered } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior-residences.ts";
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
-import { hasBenefitStatements } from "../federal/seniors.ts";
+import { benefitStatements, hasBenefitStatements } from "../federal/seniors.ts";
 import { retirementGap as saRetirementGap, uncertainPension } from "../state/base/regions/sa/retirement.ts";
 import {
   familyIncomeGap,
@@ -16,7 +16,7 @@ import {
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
 import { contribution, decimal, housingAward } from "../state/credits/regions/sa/maryland-housing.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
-import { neHomesteadAge } from "../state/midwest-claims.ts";
+import { compareClaims, neHomesteadAge, smallBill, variation } from "../state/midwest-claims.ts";
 import { priceMissouriElection } from "../state/mo/retirement.ts";
 import { priceNortheast } from "../state/northeast.ts";
 import { priceWestReturn } from "../state/west/bounds.ts";
@@ -201,6 +201,7 @@ export function resolveSeniorProperty(
           a.age - Number(!a.januaryFirstBirthday) - number(program.params, "assessment-lag", "years") >=
           number(program.params, "assessment-age", "years"),
       )) &&
+    inputs.miHomesteadTaxableValueExcludingFarmland === undefined &&
     !inputs.nhHomesteadRelief &&
     !inputs.vtHomestead &&
     (data.jurisdiction !== "US-MA" || scenario.filingUnit.maAssessedValue === undefined) &&
@@ -238,6 +239,13 @@ export function resolveSeniorProperty(
       taxable[0] = Math.max(0, taxable[0] - number(program.params, "homestead-exemption", "USD"));
     if (data.jurisdiction === "US-MS")
       taxable[0] = Math.max(0, taxable[0] - number(program.params, "additional-exemption", "USD"));
+    if (
+      data.jurisdiction === "US-OH" &&
+      residence.priorRefundIncome !== undefined &&
+      residence.priorRefundIncome <= number(program.params, "income-limit", "USD/year") &&
+      scenario.filingUnit.adults.some(a => a.age - 1 >= number(program.params, "homestead-age", "years"))
+    )
+      taxable[0] = Math.max(0, taxable[0] - number(program.params, "exempt-value", "USD"));
     const credit =
       data.jurisdiction === "US-DE"
         ? schoolRelief(program, (taxable[0] * residence.levies[0].mills) / 1000, schoolEligible)
@@ -258,6 +266,7 @@ export function resolveSeniorProperty(
       ...inputs,
       propertyReliefAlreadyIncluded: true,
       seniorLaunchParcel: true,
+      ...(data.jurisdiction === "US-MI" && { miHomesteadTaxableValueExcludingFarmland: taxable[0] }),
       ...(ks && {
         ksHomestead: {
           federalEitcReceived: 0,
@@ -309,7 +318,7 @@ export function resolveSeniorProperty(
   )
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
-    if (["US-TX", "US-MN", "US-WI"].includes(data.jurisdiction)) return inputs;
+    if (["US-TX", "US-MN", "US-WI", "US-MI", "US-OH"].includes(data.jurisdiction)) return inputs;
     if (
       ["US-CO", "US-UT", "US-IA", "US-IL", "US-MO", "US-AZ", "US-ID", "US-NM", "US-ME", "US-MA", "US-VT"].includes(
         data.jurisdiction,
@@ -341,6 +350,54 @@ export function priceSeniorElection(
   federal: FederalData,
   price: (inputs: JurisdictionInputs) => Covered<ScoredElection>,
 ): Covered<ScoredElection> {
+  if (data.jurisdiction === "US-MI" || data.jurisdiction === "US-OH") {
+    const unit = scenario.filingUnit;
+    const common = { ...inputs };
+    const senior = unit.adults.some(outsideWorkingAgeCoverage);
+    const changes = senior ? smallBill(inputs) : [];
+    if (data.jurisdiction === "US-MI") {
+      if (!inputs.ordinaryPrivatePension && unit.adults.some(a => a.annualQualifyingPension && !a.miPension)) {
+        common.miPensionBound = "ordinary";
+        changes.push(
+          variation(
+            "miPension",
+            "Classify the pension on Retirement (#696)",
+            { miPensionBound: "taxable" },
+            { miPensionBound: "exempt" },
+            { miPensionBound: "safety" },
+            { miPensionBound: "uncovered" },
+          ),
+        );
+      }
+      if (benefitStatements(unit).some(b => b.nontaxable === undefined && b.gross > b.taxable)) {
+        common.miNetBenefits = "gross";
+        changes.push(
+          variation("nontaxable", "Enter nontaxable benefits after repayments (#724)", { miNetBenefits: "minimum" }),
+        );
+      }
+      const bill = inputs.annualOwnerTax;
+      if (
+        senior &&
+        scenario.tenure === "owner" &&
+        bill.status === "available" &&
+        bill.value &&
+        inputs.miHomesteadTaxableValueExcludingFarmland === undefined
+      ) {
+        // A net bill does not establish the taxable value for CR-2 or the indexed CR ceiling.
+        changes.push(
+          variation(
+            "miHomesteadTaxableValueExcludingFarmland",
+            "Enter the taxable value under Home (#794)",
+            { miHomesteadTaxableValueExcludingFarmland: 0 },
+            { miHomesteadTaxableValueExcludingFarmland: Number.MAX_SAFE_INTEGER },
+          ),
+        );
+      }
+    }
+    return compareClaims(common, changes, price, (v, f) =>
+      decimalSum(v.score, f.annualOwnerTax.status === "available" ? f.annualOwnerTax.value : 0),
+    );
+  }
   if (["US-ME", "US-MA", "US-VT"].includes(data.jurisdiction))
     return priceNortheast(
       data.jurisdiction,

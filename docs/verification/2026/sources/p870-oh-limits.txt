@@ -1,0 +1,6 @@
+Title: Real property homestead means test
+URL: https://tax.ohio.gov/help-center/faqs/real-property-tax-homestead-means-testing
+Fetched: 2026-12-15
+Extraction: fetch-source returned HTTP 404. Figures checked via web retrieval, no download hash.
+
+Tax year 2025 real property, paid in 2026. Maximum market value deduction $29,000. Income threshold $40,000.

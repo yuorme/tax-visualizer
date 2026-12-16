@@ -97,6 +97,9 @@ const workerSchema = z.strictObject({
   wiBlindTransport: nonnegativeSchema.optional(),
   nmPension: z.enum(["ordinary", "military", "railroad"]).optional(),
   // The portion outside any separately reported survivor payments is an ordinary employer retirement benefit.
+  miPension: z.enum(["ordinary", "taxable", "public", "exempt", "safety", "uncovered"]).optional(),
+  miSpecialExemption: z.boolean().optional(),
+  ohLumpSum: z.enum(["retirement", "distribution", "both"]).optional(),
   miCityQualifiedPension: z.literal(true).optional(),
   // Omitted statements retain the wage scenario's assumption of no such income.
   socialSecurityBenefits: benefitStatement.optional(),
@@ -163,6 +166,10 @@ export function clearSouthAtlanticPension(adult: z.infer<typeof workerSchema>) {
 // Older drafts and links could retain a hidden election after a numeric zero.
 const savedWorker = workerSchema.transform(adult => {
   if (!adult.legallyBlind) delete adult.mdReaderExpenses;
+  if (!adult.annualQualifyingPension) {
+    delete adult.miPension;
+    delete adult.ohLumpSum;
+  }
   if (!Math.round(adult.annualQualifyingPension ?? 0)) clearSouthAtlanticPension(adult);
   return adult;
 });
@@ -259,6 +266,9 @@ export const filingUnitSchema = z
         line3IncludedInOtherMedical: nonnegativeSchema.optional(),
       })
       .optional(),
+    miPreviousMonthlyRent: nonnegativeSchema.optional(),
+    miOtherReceipts: nonnegativeSchema.optional(),
+    miAdditionalPremiums: nonnegativeSchema.optional(),
     ohPriorLumpSumRetirementCredit: z.boolean().optional(),
     // Annual amount from the original election worksheet under R.C. 5747.055(D), before liability limits.
     ohAnnualLumpSumCarryforward: nonnegativeSchema.int().optional(),

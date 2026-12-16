@@ -655,6 +655,7 @@ export function fieldsFor(
           delete s.homeOverrides?.annualPropertyBill;
           delete s.filingUnit.okPropertyClaim;
           delete s.homeOverrides?.ksHomestead;
+          delete s.homeOverrides?.miHomesteadTaxableValueExcludingFarmland;
           delete s.homeOverrides?.wiPropertyTaxPaid;
           delete s.homeOverrides?.ksPriorYearRefundReceived;
           delete s.homeOverrides?.ksPriorYearRefundAwarded;
@@ -894,6 +895,19 @@ export function fieldsFor(
           workingAgeHint +
           mtReceiptHint,
       );
+      if (s.home === "US-MI")
+        numeric(
+          "miHomesteadTaxableValueExcludingFarmland",
+          "Michigan homestead taxable value (USD)",
+          "money",
+          s.homeOverrides?.miHomesteadTaxableValueExcludingFarmland,
+          undefined,
+          v => {
+            s.homeOverrides ??= { home: s.home, year: s.year };
+            setOptional(s.homeOverrides, "miHomesteadTaxableValueExcludingFarmland", v);
+          },
+          "Use the taxable value on the bill, excluding eligible unoccupied farmland. Enter the actual bill as well. This value determines credit eligibility and the alternate blind owner credit.",
+        );
       if (s.home === "US-WI")
         scoped(
           "wiPropertyTaxPaid",
@@ -1458,6 +1472,64 @@ export function fieldsFor(
           "Enter the actual amount received this year, including zero. Personal senior or blind claims need both receipts when relief depends on them. Launch examples assume zero.",
         );
     }
+    const ohio = s.home === "US-OH" || view.destination === "US-OH";
+    if (ohio) {
+      for (const key of ["ohPriorLumpSumRetirementCredit", "ohPriorLumpSumDistributionCredit"] as const) {
+        const retirement = key === "ohPriorLumpSumRetirementCredit";
+        choice(
+          key,
+          retirement ? "Prior Ohio lump sum retirement credit" : "Prior Ohio lump sum distribution credit",
+          s.filingUnit[key]?.toString(),
+          assumedSeniorResidence(s, "US-OH") ? "No" : "Unknown",
+          [
+            ["true", "Yes"],
+            ["false", "No"],
+          ],
+          v => {
+            if (retirement && v !== "true") delete s.filingUnit.ohAnnualLumpSumCarryforward;
+            setOptional(s.filingUnit, key, v ? v === "true" : undefined);
+          },
+          retirement
+            ? "A prior line 3 election replaces the annual retirement credit. Enter any remaining annual award separately."
+            : "A prior line 5 election prevents the annual state senior credit. It does not affect school district relief.",
+          true,
+        );
+      }
+      if (s.filingUnit.ohPriorLumpSumRetirementCredit)
+        numeric(
+          "ohAnnualLumpSumCarryforward",
+          "Ohio annual retirement carryforward (USD)",
+          "money",
+          s.filingUnit.ohAnnualLumpSumCarryforward,
+          undefined,
+          v => setOptional(s.filingUnit, "ohAnnualLumpSumCarryforward", v),
+          "Enter the amount from the original retirement worksheet, including zero.",
+        );
+    }
+    if (michigan) {
+      if (s.tenure === "renter")
+        numeric(
+          "miPreviousMonthlyRent",
+          "Michigan former monthly rent (USD)",
+          "money",
+          s.filingUnit.miPreviousMonthlyRent,
+          undefined,
+          v => setOptional(s.filingUnit, "miPreviousMonthlyRent", v),
+          "If you moved between rentals in the last two years, enter the final monthly payment at the previous home. Blank assumes no move.",
+        );
+      for (const key of ["miOtherReceipts", "miAdditionalPremiums"] as const)
+        numeric(
+          key,
+          key === "miOtherReceipts"
+            ? "Other Michigan household resources (USD)"
+            : "Additional Michigan medical premiums (USD)",
+          "money",
+          s.filingUnit[key],
+          undefined,
+          v => setOptional(s.filingUnit, key, v),
+          "Include other MI-1040CR receipts and deductible premiums such as Medicare only once. The estimate already counts entered net benefits and subtracts after-tax payroll premiums. Blank assumes zero.",
+        );
+    }
     if ((s.home === "US-MD" || view.destination === "US-MD") && adults.some(a => a.annualQualifyingPension))
       choice(
         "mdPensionDisability",
@@ -1583,6 +1655,8 @@ export function fieldsFor(
             delete adult.hiExemptPension;
             delete adult.dcGovernmentSurvivorBenefits;
             delete adult.miCityQualifiedPension;
+            delete adult.miPension;
+            delete adult.ohLumpSum;
             delete adult.ohRetirementIncome;
             delete adult.ndPensionExclusions;
             delete adult.mePension;
@@ -1647,6 +1721,8 @@ export function fieldsFor(
           // A class describes the whole payment, including any SC military portion.
           // Read the live amount because a field can be reused across successive edits.
           if (!rounded || rounded !== adult.annualQualifyingPension) {
+            delete adult.miPension;
+            delete adult.ohLumpSum;
             delete adult.ksPension;
             delete adult.nePension;
             delete adult.ksExemptPension;
@@ -1995,7 +2071,67 @@ export function fieldsFor(
             "Use whole months or retirement points on both OR-17 lines. Include full months as counted on the federal pension worksheet. Enter zero for no prior service.",
           );
       }
+      if (michigan && !adult.legallyBlind)
+        choice(
+          `miSpecialExemption-${n}`,
+          `Earner ${n} Michigan disability exemption`,
+          adult.miSpecialExemption?.toString(),
+          "No",
+          [
+            ["true", "Yes"],
+            ["false", "No"],
+          ],
+          v => setOptional(adult, "miSpecialExemption", v ? v === "true" : undefined),
+          "Confirm line 9b eligibility for deafness, paralysis or total permanent disability including its age cutoff. Legal blindness already qualifies.",
+          true,
+        );
+      if (ohio && pension) {
+        numeric(
+          `ohRetirementIncome-${n}`,
+          `Earner ${n} Ohio retirement credit income (USD)`,
+          "money",
+          adult.ohRetirementIncome,
+          undefined,
+          v => {
+            if (v !== undefined && v > pension)
+              throw new FieldError(`ohRetirementIncome-${n}`, "Include the retirement amount in the pension total.");
+            setOptional(adult, "ohRetirementIncome", v);
+          },
+          "Enter the amount received on retirement, including zero, to confirm an ordinary private pension fully taxable in Ohio. Senior examples assume the whole amount qualifies.",
+        );
+        choice(
+          `ohLumpSum-${n}`,
+          `Earner ${n} Ohio total distribution election`,
+          adult.ohLumpSum,
+          "Annual credits",
+          [
+            ["retirement", "Line 3 retirement"],
+            ["distribution", "Line 5 distribution"],
+            ["both", "Both"],
+          ],
+          v => setOptional(adult, "ohLumpSum", v ? (v as typeof adult.ohLumpSum) : undefined),
+          "Only for a qualified total distribution included in taxable pension income. Line 3 requires retirement and line 5 requires age 65. Each replaces the corresponding annual award now and in future years.",
+          true,
+        );
+      }
       if (michigan && pension) {
+        choice(
+          `miPension-${n}`,
+          `Earner ${n} Michigan state pension`,
+          adult.miPension,
+          assumedSeniorResidence(s, "US-MI") ? "Ordinary" : "Unclassified",
+          [
+            ["ordinary", "Qualified private plan"],
+            ["public", "Michigan or federal public plan"],
+            ["safety", "Eligible public safety plan"],
+            ["uncovered", "Qualifying government pension outside Social Security"],
+            ["exempt", "Military, Michigan Guard or railroad"],
+            ["taxable", "Ineligible distribution"],
+          ],
+          v => setOptional(adult, "miPension", v ? (v as typeof adult.miPension) : undefined),
+          "Select the classification of the whole payment. City treatment is separate. Select the uncovered government tier only for a qualifying plan under MCL 206.30(9)(c), including the retirement date test for the youngest tier.",
+          true,
+        );
         choice(
           `miCityQualifiedPension-${n}`,
           `Earner ${n} Michigan city pension classification`,

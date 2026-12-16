@@ -32,6 +32,8 @@ export const credits: CreditRegistry = {
   ...indianaCredits,
   ...familyCredits,
   ...housingCredits,
+  "mi-homestead-v2": housingCredits["mi-homestead-circuit-breaker"],
+  "mi-home-heating-v2": housingCredits["mi-home-heating-credit"],
   ...northDakotaCredits,
   "mn-homestead-refund-v2": minnesotaHomesteadRefund,
   "mn-renter-income-copay-v2": housingCredits["mn-renter-income-copay-schedule"],
@@ -73,7 +75,7 @@ export const midwestCreditCoverage = {
     "Wisconsin Schedule H counts qualifying newborns from birth. Other short stays assume no current-year death, adoption, placement for adoption or new stepchild relationship. Residence months include temporary absences.",
   ],
   limits: [
-    "Ohio training, home education, scholarship, tuition and lump-sum credit claims await #664.",
+    "Ohio training, home education, scholarship, and tuition credit claims await #664.",
     "Minnesota, Iowa and Wisconsin price entered care. Kansas and Nebraska use Form 2441. Nebraska Form 7203 needs DOR approval even when poverty establishes eligibility (https://github.com/yuorme/tax-visualizer/issues/693). Narrow-population entries remain inventory only.",
     "Wisconsin Schedule I uses projected indexed Pease thresholds and the prior Wisconsin allocation worksheet pending publication of the 2026 supplemental instructions.",
     "Minnesota M1PR uses the filed claim on the current bill and actual receipts on earlier bills. Regular claims require prior-year line 13 household income. Special claims require same-home tax history. Set propertyReliefAlreadyIncluded to false when entering a gross bill.",

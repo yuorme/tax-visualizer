@@ -1,0 +1,49 @@
+p870-mi-law:
+  label: MCL 206.30, resident deductions and exemptions
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-30
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p870-mi-age:
+  label: MCL 206.514, age at close of year
+  publisher: Michigan Legislature
+  url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-206-514
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p870-mi-limit:
+  label: 2026 pension limits
+  publisher: Michigan Office of Retirement Services
+  url: https://www.michigan.gov/ors/public-act-4-of-2023-faq
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p870-oh-home:
+  label: R.C. 323.152, homestead reduction
+  publisher: Ohio General Assembly
+  url: https://codes.ohio.gov/ohio-revised-code/section-323.152
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p870-oh-income:
+  label: R.C. 323.151, homestead income and definitions
+  publisher: Ohio General Assembly
+  url: https://codes.ohio.gov/ohio-revised-code/section-323.151
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p870-oh-limits:
+  label: Real property homestead means test
+  publisher: Ohio Department of Taxation
+  url: https://tax.ohio.gov/help-center/faqs/real-property-tax-homestead-means-testing
+  vintage: "2025 payable 2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p870-oh-lump:
+  label: 2026 IT 1040, Schedule of Credits worksheets and Table 1
+  publisher: Ohio Department of Taxation
+  url: https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/DRAFTS/2026/it1040-booklet-draft.pdf
+  vintage: "2026"
+  retrievedOn: "2026-12-15"
+  publicationStatus: draft

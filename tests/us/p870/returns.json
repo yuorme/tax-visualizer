@@ -1,0 +1,65 @@
+{
+  "US-MI": {
+    "launch": {
+      "single-senior-retired": { "renter": [-1175, -263.03], "owner": [-955, 2956.97] },
+      "mfj-senior-retired": { "renter": [-270, 1195.94], "owner": [-182, 4283.94] },
+      "single-senior-working-pension": { "renter": [3999, 34575.12], "owner": [3999, 37575.12] },
+      "mfj-senior-working": { "renter": [638, 10867.54], "owner": [638, 13867.54] }
+    },
+    "bill": 3000,
+    "itemizedBase": 74700,
+    "tiers": [[66, 44100], [67, 30000], [73, 30000], [74, 24100], [80, 24100], [81, 44100]],
+    "owner": [
+      [3000, 1000],
+      [3001, 970],
+      [4001, 920],
+      [5001, 850],
+      [6001, 808],
+      [21000, 328],
+      [21001, 315],
+      [22001, 272],
+      [30000, 26],
+      [30001, 24]
+    ],
+    "blindOwner": [350, 700],
+    "alternate": [1900, 1716],
+    "phaseout": [1900, 1710, 190, 0],
+    "pension": [67610, 135220, 70000],
+    "uncovered": [35000, 55000, 70000],
+    "elderly": 3750,
+    "special": [5900, 9400, 18800],
+    "benefits": [22600, 14100],
+    "resources": [355, 432],
+    "heating": 159
+  },
+  "US-OH": {
+    "launch": {
+      "single-senior-retired": { "renter": [0, 1033.96], "owner": [0, 3598.96] },
+      "mfj-senior-retired": { "renter": [0, 1555.72], "owner": [0, 4120.72] },
+      "single-senior-working-pension": { "renter": [2863, 33448.21], "owner": [2863, 36013.21] },
+      "mfj-senior-working": { "renter": [960, 11161.46], "owner": [960, 13726.46] }
+    },
+    "bill": 2565,
+    "itemizedBase": 86200,
+    "annual": [
+      [500, 0],
+      [501, 25],
+      [1500, 25],
+      [1501, 50],
+      [3000, 50],
+      [3001, 80],
+      [5000, 80],
+      [5001, 130],
+      [8000, 130],
+      [8001, 200]
+    ],
+    "lump": [400, 800],
+    "district": [629, 450, 500, 700],
+    "medical": [68000, 65850],
+    "unrelieved": 3000,
+    "jointLump": 900,
+    "carry": 26,
+    "senior": 50,
+    "levy": 126
+  }
+}

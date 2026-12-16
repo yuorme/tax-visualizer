@@ -17,8 +17,8 @@ const zero = { cityEffectivePercentOfGross: 0, countyEffectivePercentOfGross: 0 
 function single(wages: number) {
   return household("US-OH", { wages: [wages], overrides: zero });
 }
-function gap(scenario: UsScenario, key: string) {
-  const [bar] = calculateHousehold(scenario, data).results;
+function gap(scenario: UsScenario, key: string, source = data) {
+  const [bar] = calculateHousehold(scenario, source).results;
   assert.equal(bar.incomeTax.status, "incomplete");
   assert.ok(
     bar.incomeTax.gaps.some(g => g.path === key || g.reason.includes(key)),
@@ -271,7 +271,14 @@ test("Annual retirement and senior credits use return-wide income, inclusive tie
   }
   const edge = single(41000);
   Object.assign(edge.filingUnit.adults[0], { age: 64, januaryFirstBirthday: true });
-  gap(edge, "filingUnit.adults.age");
+  const previous = structuredClone(data);
+  const rules = previous.jurisdictions[0].incomeTax.base;
+  assert.equal(rules.status, "available");
+  rules.programs[0].program = "oh-resident-income-v2";
+  gap(edge, "filingUnit.adults.age", previous);
+  const filed = complete(edge, data);
+  assert.equal(filed.credit("oh-senior"), 0);
+  assert.equal(filed.tax("state-income"), 684);
 });
 
 test("One annual credit each per joint return and the joint percentage uses remaining liability", () => {
