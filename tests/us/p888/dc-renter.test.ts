@@ -10,7 +10,8 @@ import { loadProfiles, loadStatus } from "../../../src/us/publication/load.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
-import { complete, household, near, year } from "../p414-south-central/production.ts";
+import { calculate as federalReturn } from "../p5/helpers.ts";
+import { child, complete, household, near, year } from "../p414-south-central/production.ts";
 import golden from "./dc-renter.json" with { type: "json" };
 
 const launch = loadProfiles(2026);
@@ -35,11 +36,11 @@ function assertGap(s: UsScenario, path: string) {
   }
 }
 
-function filedScheduleH(s: UsScenario, overrideData = dcOnly) {
+function filedInput(s: UsScenario, overrideData = dcOnly) {
   const calc = calculateHousehold(s, overrideData);
   const [result] = calc.results;
   assert.equal(calc.quantities.workers.status, "complete");
-  const baseInput = {
+  return {
     filingUnit: s.filingUnit,
     workers: calc.quantities.workers.value,
     quantities: calc.quantities,
@@ -49,41 +50,24 @@ function filedScheduleH(s: UsScenario, overrideData = dcOnly) {
     pass: "final" as const,
     federal: {
       pass: "final" as const,
-      lines:
-        result.incomeTax.status === "complete"
-          ? result.incomeTax.value.federal
-          : {
-              adjustedGrossIncome: s.filingUnit.adults.reduce(
-                (n, a) => n + a.grossAnnualWages + (a.annualQualifyingPension ?? 0),
-                0,
-              ),
-              modifiedAdjustedGrossIncome: s.filingUnit.adults.reduce(
-                (n, a) => n + a.grossAnnualWages + (a.annualQualifyingPension ?? 0),
-                0,
-              ),
-              deduction: 16100,
-              allowedSalt: 0,
-              taxableIncome: 0,
-              regularIncomeTax: 0,
-              alternativeMinimumTax: 0,
-              taxBeforeCredits: 0,
-              nonrefundableCredits: 0,
-              childTaxCredit: 0,
-              otherDependentCredit: 0,
-              additionalChildTaxCredit: 0,
-              earnedIncomeCredit: 0,
-              otherRefundableCredits: 0,
-              netIncomeTax: 0,
-              additionalLines: {},
-            },
+      lines: federalReturn(s, undefined, year.federal),
     },
     federalTaxSubtraction: 0,
   };
+}
+
+function filedReturn(s: UsScenario, overrideData = dcOnly, additionalLines?: Record<string, number>) {
+  const baseInput = filedInput(s, overrideData);
+  if (additionalLines) baseInput.federal.lines = { ...baseInput.federal.lines, additionalLines };
   const base = calculateStateBase(baseInput);
   assert.equal(base.status, "complete");
   const schedule = calculateStateSchedule({ ...baseInput, base: base.value[0] });
   assert.equal(schedule.status, "complete");
-  const out = credits({ ...baseInput, base: base.value[0], schedule: schedule.value });
+  return credits({ ...baseInput, base: base.value[0], schedule: schedule.value });
+}
+
+function filedScheduleH(s: UsScenario, overrideData = dcOnly) {
+  const out = filedReturn(s, overrideData);
   return out.status === "complete"
     ? (out.value.refundableCredits.find(c => c.programId === "dc-schedule-h")?.amount ?? 0)
     : out.gaps[0].path;
@@ -351,10 +335,35 @@ test("DC renter immaterial spread combines with unclassified survivor pension at
   const row15 = complete(at15, dcOnly);
   assert.equal(row15.credit("dc-schedule-h"), golden.materiality.combined15.credit);
   near(row15.bar.tax.netYearlyTax, golden.materiality.combined15.total, "combined $15");
+  assert.equal(filedScheduleH(at15), 0);
 
   // Wages $49,900 + $150 = $50,050 (4% = $2,002): max H = $7; combined $7 + $9 = $16 -> incomplete.
   const at16 = dcRenter(49900, 837, { age: 62, months: 12, pension: 150 });
   assertGap(at16, "annualQualifyingPension");
+  assert.equal(filedScheduleH(at16), "annualQualifyingPension");
+});
+
+test("DC filed D-40 combines the $15 survivor exclusion effect and $15 Schedule H spread once", () => {
+  const s = dcRenter(49775, 840, { age: 62, months: 12, pension: 250 });
+  for (const [benefits, taxablePrivateRental, expected] of [
+    [0, false, golden.materiality.ordinaryExemptRental],
+    [250, true, golden.materiality.survivorTaxableRental],
+  ] as const) {
+    const known = saved(s);
+    known.filingUnit.adults[0].dcGovernmentSurvivorBenefits = benefits;
+    assert.ok(known.homeOverrides);
+    known.homeOverrides.dcScheduleH = { taxablePrivateRental, annualRentalSupplement: 0 };
+    const row = complete(known, dcOnly);
+    assert.equal(row.credit("dc-schedule-h"), expected.credit);
+    near(row.bar.tax.netYearlyTax, expected.total, "confirmed endpoint");
+    const filed = filedReturn(known);
+    assert.equal(filed.status, "complete");
+    assert.equal(filed.value.netIncomeTax, expected.netDC);
+    delete known.filingUnit.adults[0].dcGovernmentSurvivorBenefits;
+    assert.equal(filedScheduleH(known), expected.credit);
+  }
+  assertGap(s, "annualQualifyingPension");
+  assert.equal(filedScheduleH(s), "annualQualifyingPension");
 });
 
 test("DC joint renters compare signed totals at $15 and $15.01 including the former-home bill", () => {
@@ -384,6 +393,80 @@ test("DC joint renters compare signed totals at $15 and $15.01 including the for
   s.homeOverrides.annualPropertyBill = 0;
   s.housingSubsidyStatus = "unsubsidized";
   near(complete(s, dcOnly).bar.tax.netYearlyTax, golden.materiality.formerHome15.low, "confirmed low");
+});
+
+test("DC filed Calculation J counts the second spouse's pension and one renter claim", () => {
+  const s = household("US-DC", {
+    status: "married-filing-jointly",
+    wages: [25000, 24875],
+    entries: { monthlyQualifyingRent: 837, qualifyingRentMonths: 12 },
+    overrides: { dcScheduleH: { eligibleClaimantIds: ["adult-0"] } },
+  });
+  Object.assign(s.filingUnit.adults[1], { age: 62, annualQualifyingPension: 150 });
+  for (const rent of [837, 837.5]) {
+    s.household.monthlyQualifyingRent = rent;
+    const input = filedInput(s);
+    const bases = calculateStateBase(input, { filing: "separate-on-one-return", deductionAllocation: [15000, 15000] });
+    assert.equal(bases.status, "complete");
+    const selectedUnits = bases.value.map(base => {
+      const tax = calculateStateSchedule({ ...input, base });
+      assert.equal(tax.status, "complete");
+      return { base, schedule: tax.value };
+    });
+    const price = createStateCreditCalculator({ federalData: year.federal, selectedUnits });
+    const out = price({ ...input, ...selectedUnits[0] });
+    if (rent === 837) {
+      assert.equal(out.status, "complete");
+      const second = price({ ...input, ...selectedUnits[1] });
+      assert.equal(second.status, "complete");
+      assert.equal(out.value.netIncomeTax + second.value.netIncomeTax, golden.materiality.filedJ.netDC);
+    } else {
+      assert.equal(out.status, "incomplete");
+      assert.equal(out.gaps[0].path, "annualQualifyingPension");
+    }
+  }
+});
+
+test("DC renter combines Schedule H with an uncertain ELC award, even on a signed refund", () => {
+  const s = dcRenter(15000, 193.75, { months: 12 });
+  const dependent = child(4);
+  s.filingUnit.dependents = [dependent];
+  s.filingUnit.dependentCare = {
+    persons: [
+      {
+        personId: dependent.id,
+        ageAtCare: 4,
+        netExpenses: [{ serviceMonth: 8, qualifiedDcFacility: true, amountPaid: 1 }],
+      },
+    ],
+  };
+  assertGap(s, "quantities.housingSubsidyStatus");
+  assert.equal(filedScheduleH(s), "quantities.housingSubsidyStatus");
+  const combined = dcRenter(49925, 837, { age: 62, months: 12, pension: 150 });
+  combined.filingUnit.dependents = s.filingUnit.dependents;
+  combined.filingUnit.dependentCare = s.filingUnit.dependentCare;
+  assertGap(combined, "annualQualifyingPension");
+  assert.equal(filedScheduleH(combined), "annualQualifyingPension");
+  dependent.dcChildCare = { birthMonth: 10, claimedByAnotherTaxpayer: false, receivedDistrictSubsidy: false };
+  assert.equal(complete(s, dcOnly).credit("dc-keeping-child-care-affordable-credit"), 1);
+  assert.equal(filedScheduleH(s), 0);
+  assert.equal(filedScheduleH(combined), 0);
+  assert.equal(complete(combined, dcOnly).credit("dc-schedule-h"), 0);
+});
+
+test("DC filed renter uses the liability-limited line 21 range with Schedule H", () => {
+  const s = dcRenter(50025, 840, { months: 12 });
+  s.filingUnit.dependents = [child(8)];
+  const partial = { careQualifyingPersons: 1, careNetExpenses: 10 };
+  const out = filedReturn(s, dcOnly, partial);
+  assert.equal(out.status, "incomplete");
+  assert.equal(out.gaps[0].path, "quantities.housingSubsidyStatus");
+  assert.equal(filedReturn(s, dcOnly, { ...partial, careTentativeCredit: 0 }).status, "complete");
+  // $3 or $0 before credits. A confirmed $3 match absorbs the entire pension difference.
+  const capped = dcRenter(14925, 194.58, { age: 62, months: 12, pension: 150 });
+  capped.filingUnit.dependents = [child(8)];
+  assert.equal(filedScheduleH(capped), "annualQualifyingPension");
+  assert.equal(filedReturn(capped, dcOnly, { careTentativeCredit: 10 }).status, "complete");
 });
 
 test("DC renter rounds $15.01 of Schedule H excess before testing materiality", () => {

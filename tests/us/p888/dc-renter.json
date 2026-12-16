@@ -11,9 +11,12 @@
     "halfUp15": { "credit": 0, "total": 10065.295, "confirmedCredit": 15, "confirmedTotal": 10050.295 },
     "halfUp16Confirmed": { "credit": 16, "total": 10047.765 },
     "combined15": { "credit": 0, "total": 9553.2625 },
+    "ordinaryExemptRental": { "credit": 0, "netDC": 1902, "total": 9532.7875 },
+    "survivorTaxableRental": { "credit": 15, "netDC": 1872, "total": 9502.7875 },
     "formerHome15": { "credit": 0, "total": 11224.825, "low": 11209.825 },
     "seniorRounded15": { "credit": 15, "total": 16537.1745 },
     "sharedLease": { "credit": 0, "netDC": 801, "total": 6409 },
+    "filedJ": { "netDC": 804 },
     "overOrdinaryCap": { "credit": 0, "total": 14240.4765 },
     "seniorJan1_13": { "credit": 0, "total": 16531.825 }
   }

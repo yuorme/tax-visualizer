@@ -1,11 +1,16 @@
 import materiality from "../../../../../data/us/materiality.json" with { type: "json" };
 import { attainedAge, outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
+import type { StateBaseInput } from "../../../contracts/stages.ts";
 import type { Evidence } from "../../../contracts/values.ts";
 import { type Fields, program as federalProgram } from "../../federal/parameters.ts";
 import { earnedIncomeCredit, eitcTableAmount } from "../../federal/tables.ts";
 import { decimalProduct, decimalSum } from "../../wage-arithmetic.ts";
+import { pilotRules } from "../base/pilot.ts";
+import { dcIncomeBounds } from "../dc/income.ts";
 import { dcBillReason, needsDcNetBill } from "../dc/property.ts";
-import { nonrefundableCareMatch } from "./form-2441-match.ts";
+import { roundProduct } from "../federal-deduction/rounding.ts";
+import { calculateStateSchedule } from "../schedules/index.ts";
+import { federalCareLine, filedCareBasisRange, nonrefundableCareMatch } from "./form-2441-match.ts";
 import {
   amount,
   byStatus,
@@ -13,6 +18,7 @@ import {
   earnedIncome,
   federalEitc,
   federalLines,
+  itemizationCredit,
   number,
   percentage,
   qualifyingChildren,
@@ -20,7 +26,7 @@ import {
   rows,
   section24Dependent,
 } from "./shared.ts";
-import type { CreditInput, CreditRegistry } from "./types.ts";
+import type { CreditEnvironment, CreditInput, CreditRegistry } from "./types.ts";
 
 // Pre-launch US coverage policy. This is a bound on uncertainty, independent of the statutory credit cap.
 const elcMateriality = materiality.annualTaxUsd;
@@ -224,6 +230,157 @@ function januaryGap() {
   );
 }
 
+function scheduleElc(input: CreditInput, params: Fields) {
+  const { base, filingUnit } = input;
+  const excluded = (filingUnit.dependentCare ?? filingUnit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
+  if (!excluded && !filingUnit.dependentCare?.persons.length && !filingUnit.dependents.some(child => child.dcChildCare))
+    return { amount: 0, spread: 0 };
+  const taxable = base.returnLines.separateOnOneReturn
+    ? base.returnLines.combinedAdjustedGrossIncome - base.returnLines.combinedDeduction
+    : base.taxableIncome;
+  if (taxable > byStatus(params, "keeping-care-income-limit", filingUnit.filingStatus)) return { amount: 0, spread: 0 };
+  const testMonth = monthEnd(params, "age-test-date");
+  const lastPreKMonth = monthEnd(params, "pre-k-eligible-expenses-through");
+  const maximum = number(params, "keeping-care-maximum", "USD/year");
+  const ageLimit = number(params, "keeping-care-age-under", "years");
+  const preKAge = number(params, "pre-k-minimum-age", "years");
+  const lastService = (age: number) => (age >= preKAge ? lastPreKMonth : 12);
+  const employerGap = () =>
+    new CoverageError(
+      "dcChildCare.employerBenefits",
+      "Schedule ELC needs the eligible payments behind the employer benefit. See #679 (https://github.com/yuorme/tax-visualizer/issues/679).",
+    );
+  let total = 0;
+  let guaranteedAward = 0;
+  let possibleAward = 0;
+  let knownExpenses = 0;
+  let possibleExpenses = 0;
+  let knownCap = 0;
+  let possibleCap = 0;
+  const childFactsGap = () =>
+    new CoverageError("dcChildCare", "Enter the child's birth month, subsidy and claimant facts for Schedule ELC");
+  for (const child of filingUnit.dependents) {
+    const care = child.dcChildCare;
+    if (!section24Dependent(child) || care?.claimedByAnotherTaxpayer || care?.receivedDistrictSubsidy) continue;
+    const birthMonth = care?.birthMonth ?? 1;
+    const age = child.age - Number(birthMonth > testMonth);
+    const youngest = care ? age : child.age - 1;
+    if (youngest >= ageLimit) continue;
+
+    const shared = filingUnit.dependentCare?.persons.find(p => p.personId === child.id)?.netExpenses;
+    const payments = Array.isArray(shared) ? shared : care?.payments;
+    // A federal work-related amount (including zero) places no ceiling on District facility payments.
+    if (!payments && excluded && !care && shared === undefined) throw employerGap();
+    if (!payments && (care || shared !== undefined)) {
+      if (!care) throw childFactsGap();
+      throw new CoverageError(
+        "dcChildCare.payments",
+        "Itemize the child's care payments by service month and facility",
+      );
+    }
+    const firstService = child.age === 0 ? birthMonth : 1;
+    const upper = elcExpenses(payments ?? [], lastService(youngest), firstService);
+    const award = Math.min(maximum, upper);
+    possibleExpenses += upper;
+    possibleCap += maximum;
+    possibleAward += award;
+    if (care) {
+      knownExpenses += upper;
+      knownCap += maximum;
+      guaranteedAward += award;
+      total += award;
+    } else if (age < ageLimit) {
+      total += Math.min(maximum, elcExpenses(payments ?? [], lastService(age), firstService));
+    }
+  }
+  // The form caps each column. Under §47-1806.15(b)(2) an additional eligible child can also
+  // raise the cap on another child's expenses. Bound changes under both readings pending #690.
+  const pooledMinimum = Math.min(knownExpenses, knownCap);
+  const uncertainty = (benefit: number) =>
+    Math.max(
+      Math.min(possibleAward + benefit, possibleCap) - guaranteedAward,
+      Math.min(possibleExpenses + benefit, possibleCap) - pooledMinimum,
+    );
+  if (uncertainty(0) > elcMateriality) throw childFactsGap();
+  // The unallocated benefit is a single household amount.
+  const spread = uncertainty(excluded);
+  if (spread > elcMateriality) throw employerGap();
+  return { amount: total, spread };
+}
+
+// Line 21 is one match against both spouses' liability. A partial Form 2441 can leave a
+// range even after the credit ledger accepts its lower endpoint.
+function filedCareRange(env: CreditEnvironment) {
+  const { input } = env;
+  const care = itemizationCredit(input.data.incomeTax.credits, "dc-dependent-care-v1", input.base.filingStatus);
+  if (!care || !env.entitlements.has(care.program)) return [0, 0];
+  const rate = percentage(care.params, "federal-credit-percent");
+  try {
+    const match = roundProduct(federalCareLine(env, "careTentativeCredit"), rate);
+    return [match, match];
+  } catch (error) {
+    if (!(error instanceof CoverageError) || error.path !== "dependentCare") throw error;
+    const minimum = nonrefundableCareMatch(env, "careTentativeCredit", rate).amount;
+    const [, high] = filedCareBasisRange(input, env.federalData);
+    const maximum = federalCareLine(env, "careTentativeCredit", undefined, high);
+    return [minimum, roundProduct(maximum, rate)];
+  }
+}
+
+// Household elections already compare complete returns. A filed D-40 instead fixes the federal
+// lines and Calculation J allocation. Reprice each income reading with those same elections.
+function checkRentRange(env: CreditEnvironment, lower: number, upper: number, error: CoverageError) {
+  const { input } = env;
+  const elc = itemizationCredit(
+    input.data.incomeTax.credits,
+    "dc-keeping-child-care-affordable-credit-v1",
+    input.base.filingStatus,
+  );
+  const spread = elc && env.entitlements.has(elc.program) ? scheduleElc(input, elc.params).spread : 0;
+  if (upper - lower + spread > materiality.annualTaxUsd) throw error;
+  const set = input.data.incomeTax.base;
+  if (input.federalCareSource === "household" || set.status !== "available") return;
+  const program = set.programs.find(p => p.program === "dc-resident-base-2026-v3");
+  if (!program) return;
+  const variants = dcIncomeBounds(input.filingUnit, input.jurisdictionInputs, program.params);
+  const [minMatch, maxMatch] = filedCareRange(env);
+  if (variants.length === 1 && minMatch === maxMatch) return;
+  const rule = pilotRules[program.program];
+  if (typeof rule !== "object") throw new CoverageError(program.id, "Missing DC resident base");
+  const split = input.base.returnLines.separateOnOneReturn;
+  const first = input.base.deduction;
+  const options = split
+    ? {
+        filing: "separate-on-one-return" as const,
+        deductionAllocation: [first, input.base.returnLines.combinedDeduction - first],
+      }
+    : {};
+  const scheduleTax = (inputs: CreditInput["jurisdictionInputs"]) => {
+    const baseInput: StateBaseInput = {
+      ...input,
+      jurisdictionInputs: inputs,
+      ...(input.federal.pass === "final"
+        ? { pass: "final", federal: input.federal, federalTaxSubtraction: input.base.federalTaxSubtraction }
+        : { pass: "preliminary", federal: input.federal, federalTaxSubtraction: 0 }),
+    };
+    const bases = rule.calculate({ input: baseInput, options, program, programs: set.programs });
+    return bases.reduce((sum, base) => {
+      const schedule = calculateStateSchedule({ ...baseInput, base });
+      if (schedule.status === "incomplete") throw new CoverageError(schedule.gaps[0].path, schedule.gaps[0].reason);
+      return sum + schedule.value.taxBeforeCredits;
+    }, 0);
+  };
+  let low = Infinity;
+  let high = -Infinity;
+  for (const { inputs, gap } of variants) {
+    const tax = gap || split ? scheduleTax(inputs) : input.schedule.taxBeforeCredits;
+    // Cap nonrefundable care first. H and ELC can take the signed total below zero.
+    low = Math.min(low, Math.max(0, tax - maxMatch) - upper - spread);
+    high = Math.max(high, Math.max(0, tax - minMatch) - lower);
+    if (high - low > materiality.annualTaxUsd) throw gap ? new CoverageError(gap.path, gap.reason) : error;
+  }
+}
+
 export const districtCredits: CreditRegistry = {
   "dc-dependent-care-v1": {
     order: 21,
@@ -365,84 +522,10 @@ export const districtCredits: CreditRegistry = {
     order: 110,
     scope: "filing-unit",
     calculate: ({ input }, { params }) => {
-      const { base, filingUnit } = input;
-      const excluded = (filingUnit.dependentCare ?? filingUnit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
-      if (
-        !excluded &&
-        !filingUnit.dependentCare?.persons.length &&
-        !filingUnit.dependents.some(child => child.dcChildCare)
-      )
-        return { amount: 0 };
-      const taxable = base.returnLines.separateOnOneReturn
-        ? base.returnLines.combinedAdjustedGrossIncome - base.returnLines.combinedDeduction
-        : base.taxableIncome;
-      if (taxable > byStatus(params, "keeping-care-income-limit", filingUnit.filingStatus)) return { amount: 0 };
-      const testMonth = monthEnd(params, "age-test-date");
-      const lastPreKMonth = monthEnd(params, "pre-k-eligible-expenses-through");
-      const maximum = number(params, "keeping-care-maximum", "USD/year");
-      const ageLimit = number(params, "keeping-care-age-under", "years");
-      const preKAge = number(params, "pre-k-minimum-age", "years");
-      const lastService = (age: number) => (age >= preKAge ? lastPreKMonth : 12);
-      const employerGap = () =>
-        new CoverageError(
-          "dcChildCare.employerBenefits",
-          "Schedule ELC needs the eligible payments behind the employer benefit. See #679 (https://github.com/yuorme/tax-visualizer/issues/679).",
-        );
-      let total = 0;
-      let guaranteedAward = 0;
-      let possibleAward = 0;
-      let knownExpenses = 0;
-      let possibleExpenses = 0;
-      let knownCap = 0;
-      let possibleCap = 0;
-      const childFactsGap = () =>
-        new CoverageError("dcChildCare", "Enter the child's birth month, subsidy and claimant facts for Schedule ELC");
-      for (const child of filingUnit.dependents) {
-        const care = child.dcChildCare;
-        if (!section24Dependent(child) || care?.claimedByAnotherTaxpayer || care?.receivedDistrictSubsidy) continue;
-        const birthMonth = care?.birthMonth ?? 1;
-        const age = child.age - Number(birthMonth > testMonth);
-        const youngest = care ? age : child.age - 1;
-        if (youngest >= ageLimit) continue;
-
-        const shared = filingUnit.dependentCare?.persons.find(p => p.personId === child.id)?.netExpenses;
-        const payments = Array.isArray(shared) ? shared : care?.payments;
-        // A federal work-related amount (including zero) places no ceiling on District facility payments.
-        if (!payments && excluded && !care && shared === undefined) throw employerGap();
-        if (!payments && (care || shared !== undefined)) {
-          if (!care) throw childFactsGap();
-          throw new CoverageError(
-            "dcChildCare.payments",
-            "Itemize the child's care payments by service month and facility",
-          );
-        }
-        const firstService = child.age === 0 ? birthMonth : 1;
-        const upper = elcExpenses(payments ?? [], lastService(youngest), firstService);
-        const award = Math.min(maximum, upper);
-        possibleExpenses += upper;
-        possibleCap += maximum;
-        possibleAward += award;
-        if (care) {
-          knownExpenses += upper;
-          knownCap += maximum;
-          guaranteedAward += award;
-          total += award;
-        } else if (age < ageLimit) {
-          total += Math.min(maximum, elcExpenses(payments ?? [], lastService(age), firstService));
-        }
-      }
-      // The form caps each column. Under §47-1806.15(b)(2) an additional eligible child can also
-      // raise the cap on another child's expenses. Bound changes under both readings pending #690.
-      const pooledMinimum = Math.min(knownExpenses, knownCap);
-      const uncertainty = (benefit: number) =>
-        Math.max(
-          Math.min(possibleAward + benefit, possibleCap) - guaranteedAward,
-          Math.min(possibleExpenses + benefit, possibleCap) - pooledMinimum,
-        );
-      if (uncertainty(0) > elcMateriality) throw childFactsGap();
-      // The unallocated benefit is a single household amount.
-      if (uncertainty(excluded) > elcMateriality) throw employerGap();
-      return { amount: total };
+      const { amount, spread } = scheduleElc(input, params);
+      // In the household's upper-bound replay, reserve the whole unresolved credit range once.
+      const replay = input.quantities.tenure === "renter" && input.jurisdictionInputs.dcMaximumScheduleH;
+      return { amount: replay ? amount + spread : amount };
     },
   },
   "dc-schedule-h-v1": {
@@ -498,7 +581,8 @@ export const districtCredits: CreditRegistry = {
   "dc-schedule-h-v2": {
     order: 120,
     scope: "filing-unit",
-    calculate: ({ input }, { params, effective }) => {
+    calculate: (environment, { params, effective }) => {
+      const { input } = environment;
       const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome));
       const facts = input.jurisdictionInputs.dcScheduleH;
       const claimants = matchingClaimants(input);
@@ -533,6 +617,8 @@ export const districtCredits: CreditRegistry = {
         Math.round(decimalProduct(Math.round(rent), percentage(params, "rent-property-tax-percent")));
       const uncertain = (common: number, other: number, error: CoverageError) => {
         if (Math.abs(common - other) > materiality.annualTaxUsd) throw error;
+        if (renter && common !== other)
+          checkRentRange(environment, Math.min(common, other), Math.max(common, other), error);
         return { amount: input.jurisdictionInputs.dcMaximumScheduleH ? Math.max(common, other) : common, evidence };
       };
       const ordinary = (value: number) => (income > ordinaryCap ? 0 : award(value, ordinaryRate));
