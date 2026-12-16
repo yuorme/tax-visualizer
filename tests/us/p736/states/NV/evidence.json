@@ -1,0 +1,131 @@
+{
+  "year": 2026,
+  "state": "NV",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "p736-hand",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "2025 Schedule A optional sales-tax table, Nevada 6.85% heading and family-size cells",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Select the IRS cell by household size and launch income, including nontaxable Social Security, then multiply by 8.24% / 6.85% for the 2026 benchmark.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "January 2026 table, Nevada row, 8.24% combined"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "2025 ACS B25077, B25090 and B25082, FIPS 32, median value times the aggregate tax-to-value ratio",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the survey's taxes paid to estimate the default owner's annual bill. Renters have zero direct property tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "VM-2, Nevada row, rural and urban road-class mileage"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "VM-4 sheets 1 and 2, Nevada row, passenger-car and light-truck shares by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "DL-201, Nevada row, 2024 licensed driver count"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "2023 vehicle count, distance travelled and on-road motor gasoline consumption for cars and light trucks",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the distance-weighted 9.0 L/100 km proxy on 2024 passenger miles per licensed driver, one driver per launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "January and July 2026, federal gasoline E4 and Nevada total state gasoline in column D"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-w-nv-fuel.txt",
+      "line": "Current Gross State Tax Rate Information, gasoline $0.23 + $0.0075 cleanup + $0.00055 inspection; county taxes are separate"
+    },
+    {
+      "fields": ["property"],
+      "file": "p771-nv-assessor.txt",
+      "line": "Clark County exemptions and assessed value at 35% of taxable value",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the p771 assumed $300,000 senior parcel below the abatement ceiling, with 35% assessment and 30 mills. The launch facts include no blind or veteran allocation.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p771-nv-repeal.txt",
+      "line": "SB 423 section 10 repeals the Senior Citizens Property Tax Assistance Program"
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p4-w-nv-constitution.txt",
+      "line": "Article 10 section 1(9), no income tax on natural-person wages or personal income"
+    },
+    {
+      "fields": ["nv-employee-payroll-zero"],
+      "file": "p4-w-nv-ui.txt",
+      "line": "Nevada DETR employer contributions and taxable wage base",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use zero employee UI under employer financing and zero other employee premiums under the launch payroll inventory.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["nv-employee-payroll-zero"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "DOL state disability insurance inventory, list of states with TDI"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p791-irs-915.txt",
+      "line": "Worksheet 1, single $25,000 base and $34,000 adjusted base for Social Security benefits"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Rev. Proc. 2025-32 section 4.14, unmarried standard deduction and additional age deduction"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-schedule-1a.txt",
+      "line": "Schedule 1-A Part V lines 37–44, $6,000 enhanced senior deduction at this income"
+    }
+  ],
+  "probes": [
+    {
+      "id": "NV/single-senior-retired/owner",
+      "source": {
+        "file": "p771-nv-assessor.txt",
+        "line": "Assessed value approximates 35% of taxable value"
+      },
+      "calculation": "The $20,000 pension plus half of $24,000 Social Security gives $32,000 provisional income. Taxable benefits are 50% × ($32,000 − $25,000) = $3,500. The $23,500 AGI is below $16,100 + $2,050 + $6,000 deductions, so income tax is zero, and there are no wages for payroll tax. Sales uses $44,000 including all Social Security: $665 × 8.24 / 6.85 = $799.9416. The assumed Clark County parcel owes $300,000 × 35% × 30 / 1,000 = $3,150, with zero separate age-only assistance. The FHWA/NRCan proxy gives 415.406522 gallons. Federal fuel is gallons × $0.184 = $76.4348. Nevada fuel is gallons × ($0.23 + $0.0075 + $0.00055) = $98.8875. Add sales, the parcel bill and both fuel taxes.",
+      "signedUSD": 4125.2639
+    }
+  ],
+  "digest": "f2836baffa29f4d61094e300c36771d160cf8d3c565d71d67917c79ebf83340a"
+}

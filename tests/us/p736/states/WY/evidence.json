@@ -1,0 +1,161 @@
+{
+  "year": 2026,
+  "state": "WY",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "p736-hand",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "2025 Schedule A optional sales-tax table, Wyoming 4.00% heading and family-size cells",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Select the IRS cell by household size and launch income, including nontaxable Social Security, then multiply by 5.56% / 4.00% for the 2026 benchmark.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "January 2026 table, Wyoming row, 5.56% combined"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "2025 ACS B25077, B25090 and B25082, FIPS 56, median value times the aggregate tax-to-value ratio",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the survey's taxes paid to estimate the default owner's annual bill. Renters have zero direct property tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "VM-2, Wyoming row, rural and urban road-class mileage"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "VM-4 sheets 1 and 2, Wyoming row, passenger-car and light-truck shares by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "DL-201, Wyoming row, 2024 licensed driver count"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "2023 vehicle count, distance travelled and on-road motor gasoline consumption for cars and light trucks",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the distance-weighted 9.0 L/100 km proxy on 2024 passenger miles per licensed driver, one driver per launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "January and July 2026, federal gasoline E4 and Wyoming total state gasoline in column D"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-w-wy-fuel.txt",
+      "line": "WYDOT Current Fuel Tax Rates, $0.23 license tax + $0.01 additional license tax"
+    },
+    {
+      "fields": ["property"],
+      "file": "p771-wy-long-term.txt",
+      "line": "Long-term Homeowner's Exemption, age 65, 25 years of Wyoming residential taxes and 50% exemption",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the p771 assumed senior roll with qualifying tenure and no separate refund receipt. Apply 70 mills to half the $28,500 assessment, giving $997.50.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p4-w-wy-income.txt",
+      "line": "2025 ACFR Schedule 6 footnote 2, no income or earnings taxes",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the no-income-tax evidence into 2026 and use zero as the county and city wage-tax benchmark.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["wy-employee-payroll-zero"],
+      "file": "p4-w-wy-ui-rates.txt",
+      "line": "Wyoming DWS Unemployment Tax Rates, new and experienced employers",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use zero employee UI under employer financing and zero other employee premiums under the launch payroll inventory.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["wy-employee-payroll-zero"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "DOL state disability insurance inventory, list of states with TDI"
+    },
+    {
+      "fields": ["wy-property-tax-refund"],
+      "file": "p4-w-wy-refund-form.txt",
+      "line": "2025-bill application, pages 1–2 and 4, owner occupancy, assets and annual taxable plus nontaxable household income",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Reuse the 2025-bill thresholds and caps for the 2026 proxy. Hold launch income constant for the prior year and assume qualifying residence, ownership, assets and timely claim and payment for ordinary owners. Renters and assumed senior parcels have zero separate receipt.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["wy-property-tax-refund"],
+      "file": "p4-w-wy-refund.txt",
+      "line": "Refund granted, 75% of the bill capped at half the county median tax, reduced by 35% for the partial tier"
+    },
+    {
+      "fields": ["wy-property-tax-refund"],
+      "file": "p4-w-wy-median-income.txt",
+      "line": "2025 county and statewide median income table, 125% and 145% columns; use the greater county or statewide threshold"
+    },
+    {
+      "fields": ["wy-property-tax-refund"],
+      "file": "p4-w-wy-median-tax.txt",
+      "line": "2025 county median property tax table, half-median refund cap column"
+    },
+    {
+      "fields": ["wy-property-tax-refund"],
+      "file": "p4-w-population-west.txt",
+      "line": "POPESTIMATE2025 for all 23 Wyoming county records, SUMLEV 050 and STATE 56"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Rev. Proc. 2025-32, unmarried individuals' 2026 marginal rates and standard deduction"
+    },
+    {
+      "fields": ["income_tax", "employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-kff.txt",
+      "line": "Worker contribution of $1,672 for single coverage, treated as Section 125 in the single working launch profile"
+    },
+    {
+      "fields": ["employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "2026 Pub. 15, employee rates of 6.2% for Social Security and 1.45% for Medicare"
+    }
+  ],
+  "probes": [
+    {
+      "id": "WY/single/owner",
+      "source": {
+        "file": "p4-w-wy-refund-form.txt",
+        "line": "Annual Income Report, Form 1040 total income plus nontaxable income for all adults"
+      },
+      "calculation": "Taxable wages are $60,000 − $1,672 = $58,328. Federal tax is 10% × $12,400 + 12% × ($58,328 − $16,100 − $12,400) = $4,819.36. FICA is $58,328 × 7.65% = $4,462.092. Sales is $465 × 5.56 / 4.00 = $646.35. The ACS paid-tax benchmark is $357,300 × $533,152,100 / $100,584,929,400 = $1,893.8746 before the separate refund. $58,328 is below the $98,313 statewide full-tier threshold, so every county uses min(75% × bill, county cap). Teton is limited to $1,420.4060 by the bill and Albany to its $815.91 cap. Over all 23 counties, the population-weighted numerator $421,747,544.4783 divided by 588,753 yields $716.3404. The FHWA/NRCan proxy gives 628.109467 gallons × ($0.184 + $0.24) = $115.5721 + $150.7463. Add the charges and subtract the refund once. State income tax, local income tax and state employee payroll are zero.",
+      "signedUSD": 11371.6547
+    }
+  ],
+  "digest": "ff4f6de66313607ee212db985d5d77149dfac3881bfa247d1642a9cab73070f0"
+}
