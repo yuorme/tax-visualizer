@@ -83,8 +83,10 @@ test("each NJ sales cell uses its elected ANCHOR recovery in every comparison co
     "US-TN",
     "US-TX",
     "US-UT",
+    "US-VA",
     "US-VT",
     "US-WI",
+    "US-WV",
     "US-WY",
   ]);
 });

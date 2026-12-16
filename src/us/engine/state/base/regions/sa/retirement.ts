@@ -2,6 +2,7 @@ import type { FilingUnit } from "../../../../../contracts/household.ts";
 import type { JurisdictionInputs } from "../../../../../contracts/stages.ts";
 import type { Jurisdiction } from "../../../../../contracts/values.ts";
 import type { JurisdictionData } from "../../../../../data/schema.ts";
+import type { Fields } from "../../../../federal/parameters.ts";
 import { hasBenefitStatements, taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { excess, number } from "../../shared.ts";
 import type { BaseRuleContext } from "../../types.ts";
@@ -9,6 +10,8 @@ import type { BaseRuleContext } from "../../types.ts";
 type Adult = FilingUnit["adults"][number];
 
 export const retirementBases = new Set([
+  "va-resident-base-v2",
+  "wv-resident-base-v2",
   "de-resident-base-v2",
   "md-resident-base-v2",
   "ga-resident-base-v2",
@@ -17,6 +20,8 @@ export const retirementBases = new Set([
 ]);
 
 function pensionType(a: Adult, state: Jurisdiction) {
+  if (state === "US-VA") return a.vaPension;
+  if (state === "US-WV") return a.wvPension;
   if (state === "US-DE") return a.dePension;
   if (state === "US-MD") return a.mdPension;
   if (state === "US-GA") return a.gaPension;
@@ -35,6 +40,27 @@ function missingDisability(a: Adult, minimumAge: number) {
   );
 }
 
+// §11-6B-2(7): June 30 of the tax year following assessment. A receipt
+// can establish enrollment for a claimant turning 65 during that year.
+export function wvHomestead(unit: FilingUnit, params: Fields, facts: JurisdictionInputs) {
+  const age = number(params, "homestead-age", "years");
+  if (unit.adults.some(a => a.wvDisabled || a.age > age || (a.age === age && a.januaryFirstBirthday))) return true;
+  if (unit.adults.some(a => a.age === age || (a.wvDisabled === undefined && !facts.wvLaunchClaims))) return undefined;
+  return false;
+}
+
+// A confirmed SCTC-A payment is part of the actual net bill. An owner
+// outside both statutory classes has no reduction to price.
+export function wvBillFloor(data: JurisdictionData, unit: FilingUnit, facts: JurisdictionInputs, gross: number) {
+  const housing = data.housingCredits;
+  if (housing.status !== "available") return 0;
+  const program = housing.programs.find(p => p.program === "wv-senior-citizens-property-tax-credit-v2");
+  if (!program) return 0;
+  // Zero explicitly means no enrollment. An omitted answer leaves relief unresolved.
+  if (facts.wvSctcTax === 0 || wvHomestead(unit, program.params, facts) === false) return gross;
+  return Math.min(gross, facts.wvSctcTax ?? 0);
+}
+
 // Both household elections and returns with fixed federal lines compare the same missing facts.
 export function retirementGap(unit: FilingUnit, data: JurisdictionData, facts: JurisdictionInputs) {
   if (facts.saRetirementBound !== undefined) return;
@@ -42,6 +68,27 @@ export function retirementGap(unit: FilingUnit, data: JurisdictionData, facts: J
     return { path: "annualQualifyingPension", reason: "Classify each recipient's pension (#696)" };
   const base = data.incomeTax.base;
   if (base.status !== "available") return;
+  if (
+    data.jurisdiction === "US-VA" &&
+    !facts.vaLaunchClaims &&
+    unit.adults.some(
+      a =>
+        a.vaDisabilityIncome === undefined &&
+        (a.grossAnnualWages || (a.vaPension === "ordinary" && a.annualQualifyingPension)),
+    )
+  )
+    return {
+      path: "vaDisabilityIncome",
+      reason: "Enter qualifying disability pay for Schedule ADJ line 5 or zero (#696)",
+    };
+  const wv = base.programs.find(p => p.program === "wv-resident-base-v2");
+  if (wv && !facts.wvLaunchClaims) {
+    const age = number(wv.params, "senior-age", "years");
+    if (unit.adults.length === 1 && unit.adults[0].wvSurvivor === undefined)
+      return { path: "wvSurvivor", reason: "Confirm surviving spouse eligibility for West Virginia (#696)" };
+    if (unit.adults.some(a => a.age < age && a.wvDisabled === undefined))
+      return { path: "wvDisabled", reason: "Confirm permanent and total disability for Schedule M (#696)" };
+  }
   const md = base.programs.find(p => p.program === "md-resident-base-v2");
   if (
     md &&
