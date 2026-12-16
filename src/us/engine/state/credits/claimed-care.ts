@@ -1,5 +1,6 @@
 import { applicableCareRate, form2441, netCareExpense } from "../../federal/care.ts";
 import { type Fields, program } from "../../federal/parameters.ts";
+import { decimalSum } from "../../wage-arithmetic.ts";
 import { roundProduct } from "../federal-deduction/rounding.ts";
 import { hasForm2441Lines, maximumCareEarnings } from "./form-2441-match.ts";
 import { CoverageError, federalLines, number } from "./shared.ts";
@@ -24,17 +25,26 @@ export function claimedCareRange(env: CreditEnvironment, stateParams: Fields): r
       const award = form?.dependentCareCredit ?? 0;
       return [award, award];
     }
+    // Form 2441 asks which saved DC payments were work-related before a legacy claim can be complete.
+    const unsorted =
+      !unit.dependentCare && unit.dependents.some(d => d.dcChildCare?.payments?.some(p => p.amountPaid > 0));
+    return [0, partialCareMaximum(env, stateParams, unsorted ? undefined : expenses)];
   }
   return [0, partialCareMaximum(env, stateParams)];
 }
 
-/** A tentative credit or expense basis cannot establish line 11. Filed recipients may be absent from a saved list. */
-export function partialCareMaximum(env: CreditEnvironment, stateParams: Fields) {
+/**
+ * A tentative credit or expense basis cannot establish line 11. Filed recipients may be absent from a saved list,
+ * so only a claim without Form 2441 lines bounds line 2: at most its recipients and payments can qualify.
+ */
+export function partialCareMaximum(env: CreditEnvironment, stateParams: Fields, claim?: readonly number[]) {
   const { input, federalData } = env;
   const unit = input.filingUnit;
   const federal = federalLines(input);
   const lines = federal.additionalLines;
-  const { careQualifyingPersons: count, careExpenseBasis, careEarnedIncomeLimit, careNetExpenses } = lines;
+  const { careExpenseBasis, careEarnedIncomeLimit } = lines;
+  const count = lines.careQualifyingPersons ?? claim?.length;
+  const careNetExpenses = lines.careNetExpenses ?? (claim && decimalSum(...claim));
   if ([count, careExpenseBasis, careEarnedIncomeLimit, careNetExpenses].includes(0)) return 0;
   const savedEarnings = careEarnedIncomeLimit ?? unit.paScheduleDC?.earnedIncomeLimit;
   const awardLimit = Math.min(federal.taxBeforeCredits, lines.careTentativeCredit ?? Infinity);
