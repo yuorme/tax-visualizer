@@ -32,6 +32,7 @@ import {
 
 const sources = new URL("../../../docs/verification/2026/sources/", import.meta.url);
 const keyFields = ["state", "profile", "tenure"];
+const occupationalLocalities = new Set(["CO", "KY"]);
 // 2025 Census estimates in p4-mw-place-2025.txt and p4-mw-county-2025.txt.
 const missouriPopulation = { kansasCity: 521220, stLouis: 278144, state: 6270541 };
 export const tolerance = 15;
@@ -168,7 +169,7 @@ export function* comparisons(
     const programDeltas = Object.entries(payrollPrograms[state] ?? {}).map(([id, name]) => line(id) - pe(name));
     const worstPayrollProgram = Math.max(0, ...programDeltas.map(Math.abs));
     const localCharges = sum(lines.filter(l => l.category === "local-income"));
-    const occupationalLocality = state === "CO" || state === "KY";
+    const occupationalLocality = occupationalLocalities.has(state);
     const localWage = localIncome.has(state)
       ? (occupationalLocality ? 0 : localCharges) - pe("local_income_tax_before_refundable_credits")
       : 0;
@@ -687,6 +688,12 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
     const paid = sheet["default-local-payment"] ? value(sheet, "default-local-payment") : local;
     const statePaid = value(sheet, "default-state-payment");
     const payment = paid + statePaid;
+    // Mirror oracle.py statewide_inputs. Reconstructing the split from the total
+    // alone loses transfers between remittances, even with a fresh digest.
+    assert.ok(
+      [county, city, paid, statePaid].every(n => n >= 0) && paid === Math.min(local, payment),
+      `invalid payment split ${id}`,
+    );
     if (supplement.statewideDigest) {
       const payload = [sample.digest, ...[county, city, paid, statePaid].map(n => n.toFixed(4))].join("|");
       assert.equal(
@@ -695,6 +702,17 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
         `stale statewide inputs ${id}`,
       );
     }
+    // The oracle supplies both remittances and both gross charges as inputs.
+    // Check the raw columns even where payments are capped or PE omits local tax.
+    const captured = (field: string, amount: number) => Math.abs(value(supplement, field) - amount) < 0.01;
+    assert.ok(captured("local_income_tax", paid), `${id} local payment`);
+    assert.ok(captured("state_withheld_income_tax", statePaid), `${id} state payment`);
+    const occupational = occupationalLocalities.has(state);
+    assert.ok(
+      captured("local_income_tax_before_refundable_credits", occupational ? 0 : local) &&
+        captured("local_occupational_tax", occupational ? local : 0),
+      `${id} local charge`,
+    );
     const refund = value(sheet, "default-local-refund");
     const input = { ...sample.input, county: null, localPayment: local, incomeTaxPayment: payment };
     const entry = { ...sample, input, result: home };

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -692,4 +693,75 @@ test("B2 refreshing an AK overlay digest still leaves the changed case blocked",
   assert.equal(summary(result).pass, 29);
   assert.equal(result.passing, false);
   assert.equal(summary(result).exceptions[0].id, id);
+});
+
+function signStatewideInputs(pe: Row, sheet: Row) {
+  const fields = ["county-income", "city-income", "local-payment", "state-payment"];
+  const payload = [pe.digest, ...fields.map(field => sheet[`default-${field}`])].join("|");
+  pe.statewideDigest = createHash("sha256").update(payload).digest("hex");
+}
+
+test("R2 B1 NY rejects a $40 payment transfer even with the matching statewide digest", () => {
+  const { sheet, pe, compare } = statewideFixture("NY");
+  sheet["default-local-payment"] = "760.4863";
+  signStatewideInputs(pe, sheet);
+  assert.ok(acceptsRun(compare()));
+  sheet["default-local-payment"] = "720.4863";
+  sheet["default-state-payment"] = "2593.0000";
+  signStatewideInputs(pe, sheet);
+  assert.throws(compare, /payment split/);
+  // Even matching capture columns cannot make an impossible split valid.
+  pe.local_income_tax = "720.4863";
+  pe.state_withheld_income_tax = "2593.0000";
+  assert.throws(compare, /payment split/);
+});
+
+test("R2 B1 VT binds nonnegative charges even when the remittance is capped at zero", () => {
+  const { sheet, pe, compare } = statewideFixture("VT");
+  sheet["default-local-payment"] = "0.0000";
+  signStatewideInputs(pe, sheet);
+  assert.ok(acceptsRun(compare()));
+  sheet["default-city-income"] = "4.0000";
+  signStatewideInputs(pe, sheet);
+  assert.throws(compare, /local charge/);
+  sheet["default-county-income"] = "-4.0000";
+  signStatewideInputs(pe, sheet);
+  assert.throws(compare, /payment split/);
+});
+
+test("R2 B1 CO binds both remittances and the occupational charge to the raw capture", () => {
+  const entry = sample("CO");
+  const tables = structuredClone(selected(ctx.base, new Set(["CO"])));
+  const id = "CO/single/owner";
+  const sheet = required(tables.hand.get(id));
+  sheet["default-local-payment"] = "6.9127";
+  sheet["default-state-payment"] = "1851.0873";
+  const pe: Row = {
+    ...required(tables.oracle.get(id)),
+    local_income_tax: "6.9127",
+    local_occupational_tax: "6.9127",
+    state_withheld_income_tax: "1851.0873",
+    tax_unit_itemizes: "0.0000",
+    taxable_income_deductions: "16100.0000",
+    salt_deduction: "4846.9702",
+  };
+  tables.supplement.set(id, pe);
+  const compare = () => scoreCase(entry, tables, { ...manifest, state: "CO", supplement: "supplement.csv" });
+  signStatewideInputs(pe, sheet);
+  assert.ok(acceptsRun(compare()));
+  for (const field of ["local_income_tax", "state_withheld_income_tax"]) {
+    const original = pe[field];
+    pe[field] = "0.0000";
+    assert.throws(compare, /payment/);
+    pe[field] = original;
+  }
+  pe.local_income_tax_before_refundable_credits = "6.9127";
+  pe.local_occupational_tax = "0.0000";
+  assert.throws(compare, /local charge/);
+  pe.local_income_tax_before_refundable_credits = "0.0000";
+  pe.local_occupational_tax = "6.9127";
+  sheet["default-local-payment"] = "5.9127";
+  sheet["default-state-payment"] = "1852.0873";
+  signStatewideInputs(pe, sheet);
+  assert.throws(compare, /payment split/);
 });
