@@ -126,7 +126,8 @@ function careAward(env: CreditEnvironment, params: Fields) {
   const status = input.filingUnit.filingStatus === "married-filing-jointly" ? "joint" : "individual";
   const income = Math.round(lines.adjustedGrossIncome);
   if (income > number(params, `${status}-eligibility-cap`, "USD/year")) return 0;
-  const allowed = federalCareLine(env, "dependentCareCredit");
+  // When neither credit line was supplied, price the same line 6 as Form 502 line 9.
+  const allowed = federalCareLine(env, "dependentCareCredit", 693, input.base.returnLines.dependentCareSubtraction);
   const excess = Math.max(0, income - number(params, `${status}-phaseout-start`, "USD/year"));
   const steps = Math.ceil(excess / positive(params, `${status}-phaseout-step`, "USD/year"));
   const reduction = decimalProduct(steps, percentage(params, "reduction-per-step-percent-of-tentative-credit"));

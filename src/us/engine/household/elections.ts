@@ -723,9 +723,7 @@ function sameElectionOutcome(a: ScoredElection, b: ScoredElection): boolean {
   );
 }
 
-// Reprice every distinct whole-dollar basis, including each preliminary payment and the losing
-// itemizations. The states below use the same annual limit for this claim. A Louisiana child-only
-// recomputation can have a different person count, so leave that separate worksheet unresolved.
+// Reprice each possible basis, including preliminary payments and the losing itemizations.
 function resolveCareMonths(
   inputs: ElectionInputs,
   initial: ReturnType<typeof bestElection>,
@@ -751,7 +749,8 @@ function resolveCareMonths(
     unit.filingStatus,
   );
   const expenses = section21Expenses(unit, params);
-  if (!expenses.length || (inputs.data.jurisdiction === "US-LA" && expenses.length > 1)) return;
+  if (!expenses.length) return;
+  const childWorksheet = inputs.data.jurisdiction === "US-LA" && expenses.length > 1;
   const { expenseLimit } = careExpenseLimit(unit, expenses, params);
   const floor = number(
     group(params["deemed-earned-income-monthly-minimum"], "monthly minimum"),
@@ -770,6 +769,17 @@ function resolveCareMonths(
   let common: ScoredElection | undefined;
   const tentative = new Set<number>();
   let least = Infinity;
+  const price = (deemedEarningsMonths: NonNullable<typeof entered>) => {
+    const filingUnit = { ...unit, dependentCare: { ...care, deemedEarningsMonths } };
+    const run = bestElection({ ...inputs, scenario: { ...inputs.scenario, filingUnit } });
+    if (run.gaps.length || !run.winner) return false;
+    const lines = run.winner.federal.additionalLines;
+    seen.add(lines.careExpenseBasis);
+    tentative.add(lines.careTentativeCredit);
+    if (!common || run.winner.score > common.score) common = run.winner;
+    least = Math.min(least, run.winner.score);
+    return decimalSum(common.score, -least) <= materiality.annualTaxUsd;
+  };
   // Check the extremes first so large gaps usually need just two elections.
   const counts = entered ? [first] : [first, 12, ...Array.from({ length: 11 - first }, (_, i) => first + i + 1)];
   for (const count of counts) {
@@ -783,6 +793,23 @@ function resolveCareMonths(
       }));
     const missing = count - recorded.length;
     if (!missing) continue;
+    if (childWorksheet) {
+      // Louisiana's child-only floor can change even at a fixed federal basis. For each
+      // count, even pay minimizes both supplements. Pay outside the months (or all in
+      // one month for a full year) maximizes both. Both credits increase with the basis.
+      for (const spread of remaining ? [true, false] : [false]) {
+        const share = spread ? Math.floor(remaining / missing) : 0;
+        let balance = decimalSum(remaining, -share * missing);
+        const entries = months.map(m => {
+          if (m.actualEarnedIncome !== undefined) return m;
+          const extra = spread ? Math.min(1, balance) : count === 12 ? balance : 0;
+          balance = decimalSum(balance, -extra);
+          return { ...m, actualEarnedIncome: decimalSum(share, extra) };
+        });
+        if (!price(entries)) return;
+      }
+      continue;
+    }
     // Each dollar paid in a deemed month offsets its supplement up to the monthly floor.
     // With all months covered put any excess in the first missing month, otherwise outside.
     const maxOffset = Math.min(remaining, missing * floor);
@@ -791,7 +818,6 @@ function resolveCareMonths(
     for (let offset = maxOffset; ; offset = Math.max(minOffset, offset - 1)) {
       const basis = Math.min(expenseLimit, Math.round(decimalSum(gross, -offset)));
       if (!seen.has(basis)) {
-        seen.add(basis);
         let balance = offset;
         const deemedEarningsMonths = months.map(m => {
           if (m.actualEarnedIncome !== undefined) return m;
@@ -800,13 +826,7 @@ function resolveCareMonths(
           balance = decimalSum(balance, -paid);
           return { ...m, actualEarnedIncome: decimalSum(paid, excess) };
         });
-        const filingUnit = { ...unit, dependentCare: { ...care, deemedEarningsMonths } };
-        const run = bestElection({ ...inputs, scenario: { ...inputs.scenario, filingUnit } });
-        if (run.gaps.length || !run.winner) return;
-        tentative.add(run.winner.federal.additionalLines.careTentativeCredit);
-        if (!common || run.winner.score > common.score) common = run.winner;
-        least = Math.min(least, run.winner.score);
-        if (decimalSum(common.score, -least) > materiality.annualTaxUsd) return;
+        if (!price(deemedEarningsMonths)) return;
       }
       if (offset === minOffset || basis === expenseLimit) break;
     }

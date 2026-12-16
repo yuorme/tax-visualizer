@@ -248,18 +248,14 @@ export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
   if (!subtract || !hasForm2441Lines(worksheet)) return marylandBase(context, 0);
   const [low, high] = filedCareBasisRange(input, federalData);
   if (low === high) return marylandBase(context, low);
-  // On a standalone return an exact rounded tentative line leaves only a few possible
-  // whole-dollar bases. Check each state and local settlement, including refundable credits.
-  if (
-    input.federalCareSource !== "household" &&
-    federalData &&
-    worksheet.careTentativeCredit !== undefined &&
-    low < high
-  ) {
+  // Payments alone can bound line 6. Check the endpoints first, then each interior
+  // whole-dollar settlement, including county tax and the refundable supplement.
+  if (input.federalCareSource !== "household" && federalData && low < high) {
     const calculate = createStateCreditCalculator({ federalData });
     let least = Infinity;
     let highest = -Infinity;
-    for (let basis = low; basis <= high; basis++) {
+    for (let i = low; i <= high; i++) {
+      const basis = i === low ? high : i - 1;
       const [base] = marylandBase(context, basis);
       const schedule = calculateStateSchedule({ ...input, base });
       if (schedule.status === "incomplete") throw new CoverageError(schedule.gaps[0].path, schedule.gaps[0].reason);
@@ -274,6 +270,7 @@ export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
         (state.localSupplement?.amount ?? 0);
       least = Math.min(least, total);
       highest = Math.max(highest, total);
+      if (highest - least > materiality.annualTaxUsd) break;
     }
     if (highest - least <= materiality.annualTaxUsd) return marylandBase(context, low);
   }
@@ -365,7 +362,7 @@ function marylandBase(context: BaseRuleContext, care: number): readonly StateTax
           readerSubtraction: retirement.reader,
         }),
         twoIncomeSubtraction: twoIncome,
-        ...(care && { dependentCareSubtraction: care }),
+        ...((care || hasForm2441Lines(federalLines(input).additionalLines)) && { dependentCareSubtraction: care }),
       },
     ),
   ];

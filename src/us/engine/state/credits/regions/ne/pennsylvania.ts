@@ -192,16 +192,6 @@ export const pennsylvaniaCredits: CreditRegistry = {
       const federal = federalLines(input);
       const lines = federal.additionalLines;
       if (!reportedCareCredit(input)) return { amount: 0 };
-      const persons = lines.careQualifyingPersons === 1 ? "one" : "two-plus";
-      const cap = number(params, `expense-cap-${persons}`, "USD/year");
-      const direct =
-        lines.careExpenseBasis ??
-        Math.min(
-          Math.round(lines.careNetExpenses),
-          lines.careEarnedIncomeLimit,
-          Math.max(0, cap - lines.careExcludedBenefits),
-        );
-      const [low, high] = Number.isFinite(direct) ? [direct, direct] : filedCareBasisRange(input, federalData);
       const excess = Math.max(
         0,
         Math.round(federal.adjustedGrossIncome) - number(params, "federal-full-rate-agi-through", "USD/year"),
@@ -214,22 +204,38 @@ export const pennsylvaniaCredits: CreditRegistry = {
       );
 
       const lowerBand = Math.round(input.base.taxableIncome) <= number(params, "chart-income-through", "USD/year");
-      const chartCap = number(params, `chart-cap-${lowerBand ? "through" : "over"}-${persons}`, "USD/year");
-      const award = (basis: number) =>
-        Math.min(
-          roundedPercentOf(roundedPercentOf(basis, rate), number(params, "federal-credit-percent", "percent")),
-          chartCap,
+      // The receipt can eliminate a band. Do not treat every dollar between two distinct
+      // recipient ceilings as attainable when the other operands are known.
+      const count = lines.careQualifyingPersons;
+      const bands = count === undefined ? ["one", "two-plus"] : [count === 1 ? "one" : "two-plus"];
+      const [low, high] = filedCareBasisRange(input, federalData);
+      const awards = bands.flatMap(persons => {
+        const cap = number(params, `expense-cap-${persons}`, "USD/year");
+        const ceiling = Math.max(0, cap - (lines.careExcludedBenefits ?? 0));
+        const direct =
+          lines.careExpenseBasis ??
+          Math.min(Math.round(lines.careNetExpenses), lines.careEarnedIncomeLimit, cap - lines.careExcludedBenefits);
+        const least = Number.isFinite(direct) ? direct : low;
+        const most = Number.isFinite(direct) ? direct : Math.min(high, ceiling);
+        if (least > most || most > ceiling || (count === undefined && (most < low || least > high))) return [];
+        const chartCap = number(params, `chart-cap-${lowerBand ? "through" : "over"}-${persons}`, "USD/year");
+        return [least, most].map(basis =>
+          Math.min(
+            roundedPercentOf(roundedPercentOf(basis, rate), number(params, "federal-credit-percent", "percent")),
+            chartCap,
+          ),
         );
+      });
+      const amount = Math.min(...awards);
       if (
-        low > high ||
-        !Number.isFinite(high) ||
-        award(high) - award(low) > (input.federalCareSource === "household" ? 0 : materiality.annualTaxUsd)
+        !awards.length ||
+        Math.max(...awards) - amount > (input.federalCareSource === "household" ? 0 : materiality.annualTaxUsd)
       )
         throw new CoverageError(
           "careExpenseBasis",
           "Schedule DC needs the Form 2441 expense basis. See https://github.com/yuorme/tax-visualizer/issues/693.",
         );
-      return { amount: award(low) };
+      return { amount };
     },
   },
 };
