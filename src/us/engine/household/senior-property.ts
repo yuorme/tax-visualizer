@@ -140,11 +140,15 @@ export function resolveSeniorProperty(
     return inputs;
   if ((data.jurisdiction === "US-DE" || data.jurisdiction === "US-MD") && bill.origin === "User-entered")
     return { ...inputs, propertyReliefAlreadyIncluded: true };
-  const residence = assumedOwnerResidence(
-    scenario,
-    data.jurisdiction,
-    data.jurisdiction === "US-DE" ? number(program.params, "school-age", "years") : undefined,
-  );
+  const residence = assumedOwnerResidence(scenario, data.jurisdiction);
+  let schoolEligible: boolean | undefined = false;
+  if (residence && data.jurisdiction === "US-DE") {
+    const age = number(program.params, "school-age", "years");
+    const { adults } = scenario.filingUnit;
+    schoolEligible = adults.some(a => a.age > age || (a.age === age && a.januaryFirstBirthday));
+    // An owner turning the qualifying age this year might have done so after June 30.
+    if (!schoolEligible && adults.some(a => a.age === age)) schoolEligible = undefined;
+  }
   // Kansas claims settle separately. A personal Nebraska payment can include the current
   // assessment. Only the example is known to cover the previous assessment exclusively.
   const ks = data.jurisdiction === "US-KS";
@@ -162,6 +166,7 @@ export function resolveSeniorProperty(
           scenario.filingUnit.adults.length > 1 ? "joint-no-relief-from" : "single-no-relief-from",
           "USD/year",
         )) &&
+    schoolEligible !== undefined &&
     !inputs.mnHomesteadRefundReceived &&
     !inputs.mnPriorYearPropertyTaxRefund &&
     (data.jurisdiction !== "US-CO" ||
@@ -206,11 +211,7 @@ export function resolveSeniorProperty(
       taxable[0] = Math.max(0, taxable[0] - number(program.params, "additional-exemption", "USD"));
     const credit =
       data.jurisdiction === "US-DE"
-        ? schoolRelief(
-            program,
-            (taxable[0] * residence.levies[0].mills) / 1000,
-            true, // The parcel gate established June 30 eligibility for at least one owner.
-          )
+        ? schoolRelief(program, (taxable[0] * residence.levies[0].mills) / 1000, schoolEligible)
         : data.jurisdiction === "US-MD" && residence.priorRefundIncome !== undefined
           ? housingAward(
               decimal((taxable[0] * residence.levies[0].mills) / 1000),
@@ -253,7 +254,10 @@ export function resolveSeniorProperty(
           basis: "derived",
           vintage: "2026 launch parcel",
           estimated: true,
-          derivation: `Assumed senior residence (#794). ${residence.owner}`,
+          derivation:
+            data.jurisdiction === "US-DE" && !schoolEligible
+              ? "Assumed senior residence (#794). Long-held principal home. No owner reached the school credit age by June 30. No other relief."
+              : `Assumed senior residence (#794). ${residence.owner}`,
         },
       },
     };

@@ -1,12 +1,12 @@
 import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
-import type { FilingUnit } from "../../../../../contracts/household.ts";
+import { type FilingUnit, federallyClaimable } from "../../../../../contracts/household.ts";
 import type { JurisdictionInputs } from "../../../../../contracts/stages.ts";
 import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { createStateCreditCalculator } from "../../../credits/index.ts";
 import { marylandLocalTaxes } from "../../../credits/regions/sa/maryland-local.ts";
 import { calculateStateSchedule } from "../../../schedules/index.ts";
-import { CoverageError, excess, federalLines, number } from "../../shared.ts";
+import { byStatus, CoverageError, excess, federalLines, number } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseFormula, StateBaseRuleWithCandidates } from "../../types.ts";
 import { filedTax } from "../sc/filed.ts";
 import { retirementGap, uncertainPension } from "./retirement.ts";
@@ -135,6 +135,33 @@ export function filedAtlanticContext(
   direct: boolean,
 ) {
   const { input, options } = context;
+  if (input.filingUnit.adults.some(federallyClaimable)) {
+    // Ignore speculative exclusions, even inside a trial election. No dependent
+    // deduction or personal credit can change a bill already reduced to zero.
+    const least: BaseRuleContext = {
+      ...context,
+      input: {
+        ...input,
+        jurisdictionInputs: {
+          ...input.jurisdictionInputs,
+          saRetirementBound: "minimum",
+          saPensionExclusions: undefined,
+        },
+      },
+    };
+    const agi = Math.round(federalLines(input).adjustedGrossIncome);
+    const single = input.filingUnit.filingStatus === "single";
+    const de = input.data.jurisdiction === "US-DE";
+    // PIT-RES line 11 applies once on a single return. Form 502 status 6 uses
+    // the ordinary single filing floor without the senior increment.
+    const positive = single
+      ? de
+        ? agi > delawareAdjustments(least).total
+        : agi > retirementColumns(least).total && agi >= byStatus(context.program.params, "filing-threshold", "single")
+      : retirementColumns(least).columns.some(c => c.agi > 0);
+    if (positive || input.filingUnit.dependentCare || federalLines(input).earnedIncomeCredit)
+      throw new CoverageError("claimableAsDependent", "Verify Delaware or Maryland dependent-filer treatment (#696)");
+  }
   const gap = retirementGap(input.filingUnit, input.data, input.jurisdictionInputs);
   if (!gap) return context;
   function price(saRetirementBound: Bound) {

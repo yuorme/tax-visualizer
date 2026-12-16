@@ -181,6 +181,7 @@ for (const path of ["household", "filed"]) {
       overrides: allegany,
     });
     s.filingUnit.mdRtcEligible = false;
+    s.filingUnit.mdRtcIncome = 16000;
     if (path === "filed") assert.equal(value(credit(s)).returnLines[rtc], g.family[0]);
     else {
       assert.equal(total(s), g.family[1]);

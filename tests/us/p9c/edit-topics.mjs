@@ -149,6 +149,9 @@ async function exercise(page) {
       await field("annualPropertyBill").blur();
       assert.equal(await field("monthlyQualifyingRent").inputValue(), "800");
       assert.equal((await share()).filingUnit.mdRtcIncome, 44000);
+      await select("subsidy", "subsidized");
+      assert.equal((await share()).housingSubsidyStatus, "subsidized");
+      await fits();
       await select("tenure", "renter");
       await fits();
     }

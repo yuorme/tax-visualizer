@@ -254,35 +254,37 @@ export const renter: CreditDefinition = {
     // but can enter the same prior claim and rent as a continuing tenant.
     const owner = input.quantities.tenure === "owner";
     if (owner && !personal) return { amount: 0 };
-    const ageEligible = unit.adults.some(a => a.age - lookback >= number(params, "minimum-age", "years"));
+    const age = number(params, "minimum-age", "years");
+    const ageEligible = unit.adults.some(a => a.age - lookback >= age);
     const seniorClaim = personalClaims && (ageEligible || unit.adults.some(outsideWorkingAgeCoverage));
     const older = eligible === true || (ageEligible && eligible !== false);
     const subsidized = input.quantities.housingSubsidyStatus === "subsidized";
-    // A blind younger tenant may also have a disability determination. Check this
-    // before the under-60 child and subsidy shortcuts, even for an older saved link.
-    const unknownClaim =
-      eligible !== false &&
-      (personal || (seniorClaim && !input.jurisdictionInputs.mdLaunchRtc)) &&
-      (eligible === undefined || priorIncome === undefined);
-    if (!older && subsidized && !unknownClaim) return { amount: 0 };
-    const priorResidents = input.filingUnit.dependents.filter(d => d.age >= lookback && d.monthsInHome > 0);
+    const priorResidents = unit.dependents.filter(d => d.age >= lookback && d.monthsInHome > 0);
     const residentChildren = dependents(input).filter(
       d =>
         d.age - lookback >= 0 &&
         d.age - lookback < number(params, "dependent-age-under", "years") &&
         d.monthsInHome > 0,
     );
-    const income = priorIncome !== undefined ? decimal(priorIncome) : housingIncome(input);
-    if (!older && !unknownClaim) {
-      // A negative senior/disability answer still permits Chart 2 for a younger family.
-      if (unit.adults.every(a => a.age - lookback >= number(params, "minimum-age", "years"))) return { amount: 0 };
-      if (!residentChildren.length) return { amount: 0 };
-      const householdSize = input.filingUnit.adults.length + priorResidents.length;
-      const incomeLimit =
-        number(params, "income-first-person", "USD/year") +
-        (householdSize - 1) * number(params, "income-additional-person", "USD/year");
-      if (income.compare(decimal(incomeLimit)) >= 0n) return { amount: 0 };
-    }
+    // Chart 2 is an independent way to qualify for the same payment. An entered
+    // family lease needs prior income even after No to the senior/disability route.
+    const family = !subsidized && residentChildren.length > 0 && unit.adults.some(a => a.age - lookback < age);
+    const claim = personal || (seniorClaim && !input.jurisdictionInputs.mdLaunchRtc);
+    const income = priorIncome !== undefined ? decimal(priorIncome) : claim ? decimal(0) : housingIncome(input);
+    const householdSize = unit.adults.length + priorResidents.length;
+    const incomeLimit =
+      number(params, "income-first-person", "USD/year") +
+      (householdSize - 1) * number(params, "income-additional-person", "USD/year");
+    const chart2 = family && income.compare(decimal(incomeLimit)) < 0n;
+    // Keep the working-age estimate when no RTC-1 facts are supplied. Before
+    // granting a family award on an actual lease, confirm last year's income.
+    const needsIncome =
+      priorIncome === undefined &&
+      (claim || (personalClaims && chart2 && input.quantities.rentBasis === "actual-qualifying-rent"));
+    const needsSubsidy = owner && eligible !== true && chart2 && input.quantities.housingSubsidyStatus === "unknown";
+    // If the family already qualifies, the answer to the other route cannot change the award.
+    const needsRoute = claim && eligible === undefined && !(chart2 && residentChildren.some(d => d.eligibleSsn));
+    if (!older && !needsRoute && !chart2) return { amount: 0 };
     const months = input.quantities.qualifyingRentMonths;
     if (months.status === "available" && months.value < number(params, "minimum-rental-months", "months"))
       return { amount: 0 };
@@ -291,10 +293,10 @@ export const renter: CreditDefinition = {
     const rent = amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent");
     const possible = decimal(rent).scaleBy(number(params, "rent-property-tax-percent", "percent"), 100);
     const minimum = decimal(number(params, "minimum-credit", "USD/year"));
-    if (unknownClaim) {
+    if (needsIncome || needsRoute || needsSubsidy) {
       const maximum = Math.min(
         number(params, "maximum", "USD/year"),
-        housingAward(possible, priorIncome === undefined ? decimal(0) : contribution(params, income), minimum),
+        housingAward(possible, needsIncome ? decimal(0) : contribution(params, income), minimum),
       );
       if (maximum > materiality.annualTaxUsd) {
         if (subsidized && ageEligible && eligible === undefined)
@@ -302,7 +304,14 @@ export const renter: CreditDefinition = {
             "quantities.housingSubsidyStatus",
             "Confirm subsidized RTC-1 lease eligibility and actual occupancy rent (#794)",
           );
-        throw new CoverageError("mdRtcIncome", "Confirm Maryland RTC-1 eligibility and prior household income (#794)");
+        if (needsIncome)
+          throw new CoverageError("mdRtcIncome", "Enter prior household income for Maryland RTC-1 (#794)");
+        if (needsSubsidy)
+          throw new CoverageError(
+            "quantities.housingSubsidyStatus",
+            "Confirm the prior RTC-1 lease subsidy status (#794)",
+          );
+        throw new CoverageError("mdRtcEligible", "Confirm Maryland RTC-1 senior or disability eligibility (#794)");
       }
       // A small claim and a small pension can be material together. The election
       // comparison pairs full rent relief with the largest pension exclusion.

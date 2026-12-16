@@ -1023,6 +1023,10 @@ export function fieldsFor(
         }
       }
     }
+    const unit = s.filingUnit;
+    const includes = (state: UsScenario["home"]) => s.home === state || view.destination === state;
+    const mdPriorLease =
+      s.tenure === "owner" && includes("US-MD") && (unit.mdRtcEligible !== undefined || unit.mdRtcIncome !== undefined);
     if (s.tenure === "renter") {
       const example = s.filingUnit.adults.some(outsideWorkingAgeCoverage) && seniorResidenceExample(s.home)?.renter;
       numeric(
@@ -1040,6 +1044,8 @@ export function fieldsFor(
             : ""),
       );
       shared("qualifyingRentMonths", "Qualifying rental months", "months");
+    }
+    if (s.tenure === "renter" || mdPriorLease) {
       const subsidies: [NonNullable<UsScenario["housingSubsidyStatus"]>, string][] = [
         ["unknown", "Unknown"],
         ["subsidized", "Subsidized"],
@@ -1047,7 +1053,7 @@ export function fieldsFor(
       ];
       choice(
         "subsidy",
-        "Housing subsidy",
+        mdPriorLease ? "Maryland prior rental subsidy" : "Housing subsidy",
         s.housingSubsidyStatus,
         inputs?.dcLaunchLease
           ? "Unsubsidized"
@@ -1060,8 +1066,6 @@ export function fieldsFor(
         },
       );
     }
-    const unit = s.filingUnit;
-    const includes = (state: UsScenario["home"]) => s.home === state || view.destination === state;
     const yesNo: [string, string][] = [
       ["true", "Yes"],
       ["false", "No"],
@@ -1071,10 +1075,16 @@ export function fieldsFor(
         "mdRtcEligible",
         "Maryland RTC-1 senior or disability eligibility",
         unit.mdRtcEligible?.toString(),
-        s.tenure === "owner" ? "No prior rental" : assumedSeniorResidence(s, "US-MD") ? "Qualifying lease" : "Unknown",
+        s.tenure === "owner"
+          ? mdPriorLease
+            ? "Unknown"
+            : "No prior rental"
+          : assumedSeniorResidence(s, "US-MD")
+            ? "Qualifying lease"
+            : "Unknown",
         yesNo,
         v => setOptional(unit, "mdRtcEligible", v ? v === "true" : undefined),
-        "Choose Yes for a qualifying prior-year senior or disability claim meeting the asset, residency, lease and taxable-property tests. No still checks younger families with children. Use prior-year rent and months excluding subsidies and utilities, even if you now own. Enter zero rent for no claim.",
+        "Choose Yes for a qualifying prior-year senior or disability claim meeting the asset, residency, lease and taxable-property tests. No still checks younger families with children using prior income and subsidy status. Use prior-year rent and months excluding subsidies and utilities, even if you now own. Enter zero rent for no claim.",
         true,
       );
       if (unit.mdRtcEligible !== false || unit.dependents.length)
@@ -1087,11 +1097,7 @@ export function fieldsFor(
           v => setOptional(unit, "mdRtcIncome", v),
           "Enter total prior gross household income, including pensions, Social Security and railroad benefits. Enter zero for none.",
         );
-      if (
-        s.tenure === "owner" &&
-        !includes("US-CA") &&
-        (unit.mdRtcEligible !== undefined || unit.mdRtcIncome !== undefined)
-      ) {
+      if (mdPriorLease && !includes("US-CA") && !includes("US-HI")) {
         numeric(
           "monthlyQualifyingRent",
           "Maryland prior monthly qualifying rent (USD)",
