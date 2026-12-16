@@ -2,7 +2,7 @@ import { federallyClaimable, outsideWorkingAgeCoverage } from "../../../contract
 import type { StateBaseCalculator, StateBaseInput, StateTaxBase } from "../../../contracts/stages.ts";
 import type { Covered } from "../../../contracts/values.ts";
 import { validateWorkerIds } from "../../federal/parameters.ts";
-import { checkedTaxableBenefits } from "../../federal/seniors.ts";
+import { checkedTaxableBenefits, checkRepaymentBasis, socialSecurityMaxTaxableRate } from "../../federal/seniors.ts";
 import { iowaResidentProgram } from "../../household/iowa-surtax.ts";
 import { seniorHouseholdProgram } from "../../household/senior-property.ts";
 import { createStateCreditCalculator } from "../credits/index.ts";
@@ -21,7 +21,7 @@ import { rules as southCentral } from "./regions/sc/index.ts";
 import { rules as west } from "./regions/w/index.ts";
 import { westPensionType } from "./regions/w/retirement.ts";
 import { resolveRepayment } from "./repayments.ts";
-import { byStatus, CoverageError, covered, federalLines, makeBase, requireElection } from "./shared.ts";
+import { byStatus, CoverageError, covered, federalLines, makeBase, number, requireElection } from "./shared.ts";
 import type {
   BaseRuleContext,
   StateBaseCandidate,
@@ -109,7 +109,18 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
         "State and federal passes must agree; preliminary federal subtraction must be zero",
       );
     }
-    const taxable = checkedTaxableBenefits(input.filingUnit);
+    const limits = input.data.federalBenefitLimits;
+    const rate =
+      (options.federalData && socialSecurityMaxTaxableRate(options.federalData)) ??
+      (limits && number(limits, "upper-rate", "fraction"));
+    const taxable = checkedTaxableBenefits(input.filingUnit, rate);
+    const lines = federalLines(input).additionalLines;
+    const basis = Math.max(
+      input.filingUnit.excessBenefitRepayment?.includedInPriorIncome ?? 0,
+      lines.claimOfRightDeduction ?? 0,
+      lines.excessBenefitRepayment ?? 0,
+    );
+    if (basis) checkRepaymentBasis(input.filingUnit, basis);
     checkDeferredCare(input, options.federalData);
     const set = input.data.incomeTax.base;
     if (set.status === "missing") throw new CoverageError("incomeTax.base", set.reason);

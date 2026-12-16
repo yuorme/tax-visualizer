@@ -109,6 +109,7 @@ export interface JurisdictionInputs {
   wiMaximumTransport?: boolean;
   wiSeparateHeat?: boolean;
   wiNoHomestead?: boolean;
+  wiHomesteadRepaymentBound?: number | "unbounded";
   wiDisabledClaim?: boolean;
   wiPropertyTaxPaid?: number;
   /** Household and filed-line comparisons set these only while pricing missing facts. */

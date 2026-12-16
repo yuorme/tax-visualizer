@@ -14,6 +14,7 @@ import { calculateStateBase, stateBaseCandidates } from "../../../src/us/engine/
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { candidate, child, complete, near, scenario } from "../p5/helpers.ts";
+import final from "./final.json" with { type: "json" };
 import g from "./review.json" with { type: "json" };
 
 const data = loadYear(2026);
@@ -483,5 +484,256 @@ test("Arizona add-back matters on a winning deduction and never on a filed credi
     credit.elections.state = "standard";
     assert.equal(complete(calculateStateBase(credit, opts))[0].taxableIncome, 103900);
     assert.equal([...complete(stateBaseCandidates(credit, opts))][0].bases[0].taxableIncome, 103900);
+  }
+});
+
+// Final review. Exercise saved scenarios and filed returns with and without the federal worksheet.
+const options = [{}, { federalData: data.federal }];
+function filedCredits(input: StateBaseInput) {
+  const bases = complete(calculateStateBase(input));
+  assert.deepEqual([...complete(stateBaseCandidates(input))][0].bases, bases);
+  const base = bases[0];
+  const schedule = complete(calculateStateSchedule({ ...input, base }));
+  const unit = { base, schedule };
+  return createStateCreditCalculator({ federalData: data.federal, selectedUnits: [unit] })({ ...input, ...unit });
+}
+
+function senior(home: "US-NE" | "US-WI", wages: number) {
+  const s = renter(home, wages);
+  s.seniorResidence = "launch-2026";
+  s.filingUnit.adults[0].age = 67;
+  s.filingUnit.excessBenefitRepayment = { includedInPriorIncome: 5000, priorTaxDecrease: 800 };
+  return s;
+}
+
+for (const [repayment, credit, total] of final.wi) {
+  test(`WI prior Schedule H receipts repaid ${repayment}, live and saved`, () => {
+    const s = senior("US-WI", 18000);
+    s.filingUnit.wiPriorHomesteadRepayment = repayment;
+    for (const input of [s, saved(s)]) assert.equal(check(input, total).stateTaxes[0].netIncomeTax, -credit);
+  });
+}
+test("WI compares unknown prior Schedule H receipts even under launch assumptions", () => {
+  const s = senior("US-WI", 18000);
+  for (const input of [s, saved(s)]) {
+    const bar = run(input).results[0];
+    assert.equal(bar.tax.netYearlyTax, null);
+    assert.ok(bar.tax.gaps.some(g => g.reason.includes("#866")));
+  }
+});
+test("WI bounds Schedule H by actual repayments, even below the federal threshold", () => {
+  const s = senior("US-WI", 18000);
+  delete s.filingUnit.excessBenefitRepayment;
+  const a = s.filingUnit.adults[0];
+  a.socialSecurityBenefits = { gross: 1000, taxable: 0, nontaxable: 869.5 };
+  check(saved(s), final.wiSmall[0]);
+  a.socialSecurityBenefits.nontaxable = 869.49;
+  assert.equal(run(s).results[0].tax.netYearlyTax, null);
+  s.filingUnit.wiPriorHomesteadRepayment = 130.52;
+  const invalid = run(saved(s)).results[0].incomeTax;
+  assert.equal(invalid.status, "incomplete");
+  assert.match(invalid.gaps[0].reason, /cannot exceed/);
+  s.filingUnit.wiPriorHomesteadRepayment = 130.51;
+  check(saved(s), final.wiSmall[1]);
+});
+test("WI an omitted split can conceal a prior claim even above the Schedule H ceiling", () => {
+  const s = senior("US-WI", 30000);
+  s.filingUnit.adults[0].socialSecurityBenefits = { gross: 1000, taxable: 0 };
+  const bar = run(saved(s)).results[0];
+  assert.equal(bar.tax.netYearlyTax, null);
+  assert.ok(bar.tax.gaps.some(g => g.reason.includes("#866")));
+});
+for (const [wages, , tax, total] of final.ne) {
+  test(`NE credit uses Schedule I line 29 at ${wages}, live and saved`, () => {
+    const s = wages === 6000 ? senior("US-NE", wages) : renter("US-NE");
+    for (const input of [s, saved(s)]) assert.equal(check(input, total).stateTaxes[0].netIncomeTax, tax);
+  });
+}
+
+function rail(home: keyof typeof final.railroad) {
+  const s = renter(home);
+  s.seniorResidence = "launch-2026";
+  const a = s.filingUnit.adults[0];
+  a.railroadEquivalentBenefits = a.socialSecurityBenefits;
+  a.socialSecurityBenefits = { gross: 0, taxable: 0, nontaxable: 0 };
+  return s;
+}
+
+for (const home of ["US-CT", "US-UT"] as const) {
+  test(`${home} SSA without repayments does not change a railroad repayment`, () => {
+    const [tax, total] = final.railroad[home];
+    const s = rail(home);
+    for (const gross of [0, 1000]) {
+      s.filingUnit.adults[0].socialSecurityBenefits = { gross, taxable: 0, nontaxable: gross };
+      for (const input of [s, saved(s)]) assert.equal(check(input, total).stateTaxes[0].netIncomeTax, tax);
+    }
+    s.filingUnit.adults[0].socialSecurityBenefits = { gross: 0, taxable: 0, nontaxable: -5000 };
+    const result = run(saved(s)).results[0].incomeTax;
+    assert.equal(result.status, "incomplete");
+    assert.ok(result.gaps.some(g => g.reason.includes("#866")));
+  });
+}
+
+function joint(reverse: boolean, taxable: number, net = -1900) {
+  const s = scenario([82000, 48000]);
+  s.tenure = "renter";
+  s.household = renter().household;
+  const [a, b] = reverse ? [...s.filingUnit.adults].reverse() : s.filingUnit.adults;
+  a.socialSecurityBenefits = { gross: 2000, taxable };
+  b.railroadEquivalentBenefits = { gross: 0, taxable: 0, nontaxable: net };
+  return s;
+}
+for (const reversed of [false, true]) {
+  test(`joint maximum line 6b respects both statements, reversed=${reversed}`, () => {
+    const [taxable, tax, total] = final.tx;
+    const valid = joint(reversed, taxable);
+    for (const input of [valid, saved(valid)]) {
+      for (const lines of [...passes(input), check(input, total).federal]) assert.equal(lines.netIncomeTax, tax);
+    }
+    // Whole-dollar entries may round an exact half up. Cents are exact.
+    passes(joint(reversed, 94, -1890));
+    for (const s of [joint(reversed, 1000), joint(reversed, 85.01), joint(reversed, 94, -1890.01)]) {
+      for (const input of [s, saved(s)]) {
+        for (const result of [...federal(input), run(input).results[0].incomeTax]) {
+          assert.equal(result.status, "incomplete");
+          assert.match(result.gaps[0].reason, /combined Box 5/);
+        }
+      }
+    }
+  });
+}
+for (const preliminary of [true, false]) {
+  const pass = preliminary ? "preliminary" : "final";
+  test(`WI Schedule H on filed ${pass} credits`, () => {
+    const s = senior("US-WI", 18000);
+    const input = filed(s, preliminary, false);
+    input.elections.state = "standard";
+    for (const [repayment, credit] of final.wi) {
+      input.filingUnit.wiPriorHomesteadRepayment = repayment;
+      assert.equal(complete(filedCredits(input)).netIncomeTax, -credit);
+    }
+    delete input.filingUnit.wiPriorHomesteadRepayment;
+    const result = filedCredits(input);
+    assert.equal(result.status, "incomplete");
+    assert.ok(result.gaps.some(g => g.reason.includes("#866")));
+  });
+  for (const [wages, taxable, tax] of final.ne) {
+    test(`NE Schedule I ${wages}, filed ${pass}`, () => {
+      const s = wages === 6000 ? senior("US-NE", wages) : renter("US-NE");
+      const input = filed(saved(s), preliminary, false);
+      input.elections.state = "standard";
+      for (const opts of options) {
+        const bases = complete(calculateStateBase(input, opts));
+        assert.deepEqual([...complete(stateBaseCandidates(input, opts))][0].bases, bases);
+        assert.equal(bases[0].taxableIncome, taxable);
+        assert.equal(bases[0].subtractions, 5000);
+      }
+      assert.equal(complete(filedCredits(input)).netIncomeTax, tax);
+    });
+  }
+  for (const home of ["US-CT", "US-UT"] as const) {
+    test(`${home} zero SSA, filed ${pass}`, () => {
+      const input = filed(saved(rail(home)), preliminary, false);
+      if (home === "US-UT") input.elections.state = "standard";
+      for (const opts of options) {
+        const bases = complete(calculateStateBase(input, opts));
+        assert.equal(bases[0].taxableIncome, 120000);
+        assert.deepEqual([...complete(stateBaseCandidates(input, opts))][0].bases, bases);
+      }
+    });
+  }
+  test(`NE saved standard method identifies the credit without synthetic lines, ${pass}`, () => {
+    const input = filed(saved(renter("US-NE")), preliminary, false);
+    input.elections.state = "standard";
+    const lines = input.federal.pass === "final" ? input.federal.lines : input.federal.linesBeforeIncomeTaxSalt;
+    lines.additionalLines = {};
+    for (const opts of options) {
+      const bases = complete(calculateStateBase(input, opts));
+      assert.equal(bases[0].taxableIncome, final.ne[0][1]);
+      assert.deepEqual([...complete(stateBaseCandidates(input, opts))][0].bases, bases);
+    }
+    lines.additionalLines = { claimOfRightCredit: 1050 };
+    delete input.filingUnit.excessBenefitRepayment;
+    for (const result of [calculateStateBase(input), stateBaseCandidates(input)]) {
+      assert.equal(result.status, "incomplete");
+      assert.match(result.gaps[0].reason, /#865/);
+    }
+  });
+  test(`AZ standard return cannot add back a deduction with no filed method lines, ${pass}`, () => {
+    const input = filed(saved(renter("US-AZ")), preliminary, false);
+    input.elections.state = "standard";
+    const lines = input.federal.pass === "final" ? input.federal.lines : input.federal.linesBeforeIncomeTaxSalt;
+    lines.additionalLines = {};
+    const opts = { federalData: data.federal };
+    const bases = complete(calculateStateBase(input, opts));
+    assert.equal(bases[0].taxableIncome, 103900);
+    assert.deepEqual([...complete(stateBaseCandidates(input, opts))][0].bases, bases);
+  });
+  for (const home of ["US-IL", "US-NE", "US-PA"] as const) {
+    test(`${home} rejects basis above known Box 5, filed ${pass}`, () => {
+      const s = renter(home);
+      const input = filed(saved(s), preliminary, false);
+      if (home === "US-NE") input.elections.state = "standard";
+      input.filingUnit.adults[0].socialSecurityBenefits = { gross: 1000, taxable: 0, nontaxable: -4000 };
+      const lines = input.federal.pass === "final" ? input.federal.lines : input.federal.linesBeforeIncomeTaxSalt;
+      const cases: Record<string, number>[] = [
+        { claimOfRightCredit: 1050 },
+        { claimOfRightDeduction: 5000 },
+        { excessBenefitRepayment: 5000 },
+      ];
+      for (const evidence of cases) {
+        lines.additionalLines = evidence;
+        if (!evidence.claimOfRightCredit) delete input.filingUnit.excessBenefitRepayment;
+        for (const opts of options) {
+          for (const result of [calculateStateBase(input, opts), stateBaseCandidates(input, opts)]) {
+            assert.equal(result.status, "incomplete");
+            assert.match(result.gaps[0].reason, /negative combined Box 5/);
+          }
+        }
+      }
+    });
+  }
+  for (const reversed of [false, true]) {
+    test(`filed ${pass} joint cap, reversed=${reversed}`, () => {
+      const input = filed(joint(reversed, 85), preliminary, false);
+      input.filingUnit = joint(reversed, 1000).filingUnit;
+      for (const opts of options) {
+        for (const result of [calculateStateBase(input, opts), stateBaseCandidates(input, opts)]) {
+          assert.equal(result.status, "incomplete");
+          assert.match(result.gaps[0].reason, /combined Box 5/);
+        }
+      }
+    });
+  }
+}
+
+test("IL accepts only the maximum valid basis or less", () => {
+  const s = renter("US-IL");
+  s.filingUnit.adults[0].socialSecurityBenefits = { gross: 1000, taxable: 0, nontaxable: -4000 };
+  for (const input of [s, saved(s)]) {
+    for (const r of [...federal(input), run(input).results[0].incomeTax]) {
+      assert.equal(r.status, "incomplete");
+      assert.match(r.gaps[0].reason, /negative combined Box 5/);
+    }
+  }
+  s.filingUnit.excessBenefitRepayment = { includedInPriorIncome: 4000, priorTaxDecrease: 1050 };
+  const [base, tax, total] = final.il;
+  assert.equal(check(saved(s), total).stateTaxes[0].netIncomeTax, tax);
+  for (const pass of [true, false]) {
+    const input = filed(s, pass, false);
+    assert.equal(complete(calculateStateBase(input))[0].taxableIncome, base);
+    assert.equal(complete(filedCredits(input)).netIncomeTax, tax);
+  }
+});
+
+test("OR-40 cannot retain the standard deduction and code 363 when repayment forces itemization", () => {
+  const s = renter("US-OR");
+  s.filingUnit.adults[0].age = 55;
+  s.household.annualCharitableGifts = 600;
+  s.filingUnit.excessBenefitRepayment = { includedInPriorIncome: 3001, priorTaxDecrease: 1050 };
+  for (const input of [s, saved(s)]) {
+    const result = run(input).results[0].incomeTax;
+    assert.equal(result.status, "incomplete");
+    assert.ok(result.gaps.some(g => g.reason.includes("#866")));
   }
 });

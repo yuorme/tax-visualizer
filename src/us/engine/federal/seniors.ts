@@ -126,7 +126,7 @@ export function taxableSocialSecurityBenefits(unit: FilingUnit, data: FederalDat
   if (!statements.length) return 0;
   if (data.incomeTax.status !== "available" || !data.incomeTax.programs.some(rule => rule.program === seniorProgram))
     throw new CoverageError("filingUnit.adults", "Benefit statements require current federal data (#717)");
-  return checkedTaxableBenefits(unit);
+  return checkedTaxableBenefits(unit, socialSecurityMaxTaxableRate(data));
 }
 
 // For an omitted split, gross is the most that could remain after repayments.
@@ -136,11 +136,29 @@ function maximumBox5(statements: ReturnType<typeof benefitStatements>) {
   );
 }
 
-export function checkedTaxableBenefits(unit: FilingUnit) {
+export function checkedTaxableBenefits(unit: FilingUnit, rate?: number) {
   const taxable = taxableBenefitTotal(unit);
-  if (taxable && maximumBox5(benefitStatements(unit)) <= 0)
+  if (!taxable) return 0;
+  const maximum = maximumBox5(benefitStatements(unit));
+  if (maximum <= 0)
     throw new CoverageError("filingUnit.adults", "Enter zero taxable benefits when combined Box 5 is not positive");
+  if (rate !== undefined && leastTaxable(taxable) > decimalProduct(rate, maximum))
+    throw new CoverageError("filingUnit.adults", "Taxable benefits exceed the statutory limit on combined Box 5");
   return taxable;
+}
+
+/** An omitted split can conceal a larger excess unless positive line 6b rules it out. */
+export function checkRepaymentBasis(unit: FilingUnit, basis: number) {
+  const statements = benefitStatements(unit);
+  const taxable = taxableBenefitTotal(unit);
+  if (!taxable && statements.some(b => b.nontaxable === undefined)) return;
+  const repaid = taxable ? 0 : Math.max(0, -maximumBox5(statements));
+  if (basis > repaid)
+    throw new CoverageError(
+      "filingUnit.excessBenefitRepayment.includedInPriorIncome",
+      "The repayment included in earlier years' income cannot exceed the negative combined Box 5",
+    );
+  return repaid;
 }
 
 export function repaymentThreshold(data: FederalData, unit: FilingUnit) {
@@ -157,26 +175,19 @@ export function repaymentThreshold(data: FederalData, unit: FilingUnit) {
 export function excessBenefitRepayment(unit: FilingUnit, data: FederalData) {
   const statements = benefitStatements(unit);
   const claim = unit.excessBenefitRepayment;
-  // Positive line 6b requires positive combined Box 5, so nothing was repaid on net.
-  const taxable = taxableBenefitTotal(unit);
-  const unknownKind = (adult: FilingUnit["adults"][number]) =>
-    benefitKinds.find(k => adult[k] && adult[k].nontaxable === undefined);
-  const missing = taxable ? -1 : unit.adults.findIndex(unknownKind);
-  const repaid = taxable || !statements.length ? 0 : Math.max(0, -maximumBox5(statements));
-  if (missing < 0 && (claim?.includedInPriorIncome ?? 0) > repaid)
-    throw new CoverageError(
-      "filingUnit.excessBenefitRepayment.includedInPriorIncome",
-      "The repayment included in earlier years' income cannot exceed the negative combined Box 5",
-    );
   if (!statements.length && !claim) return;
+  const repaid = checkRepaymentBasis(unit, claim?.includedInPriorIncome ?? 0);
   const threshold = repaymentThreshold(data, unit);
   if (claim && claim.priorTaxDecrease !== undefined && claim.priorTaxDecrease < 0)
     throw new CoverageError("filingUnit.excessBenefitRepayment.priorTaxDecrease", "Enter a nonnegative tax decrease");
   // The deduction is the part of the negative Box 5 included in earlier income; at or below the threshold
   // it is a suspended miscellaneous itemized deduction, so neither the deduction nor the credit applies.
-  if (claim ? claim.includedInPriorIncome <= threshold : missing < 0 && repaid <= threshold) return;
+  if (claim ? claim.includedInPriorIncome <= threshold : repaid !== undefined && repaid <= threshold) return;
   // A positive included part attests a combined excess even if individual net amounts are missing.
-  if (!claim && missing >= 0) {
+  if (!claim && repaid === undefined) {
+    const unknownKind = (adult: FilingUnit["adults"][number]) =>
+      benefitKinds.find(k => adult[k] && adult[k].nontaxable === undefined);
+    const missing = unit.adults.findIndex(unknownKind);
     throw new CoverageError(
       `filingUnit.adults[${missing}].${unknownKind(unit.adults[missing])}.nontaxable`,
       "Enter net benefits after repayments to check for an excess repayment previously included in income (#865)",

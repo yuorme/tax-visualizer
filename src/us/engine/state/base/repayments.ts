@@ -59,39 +59,46 @@ export function resolveRepayment(context: BaseRuleContext, rule: StateBaseFormul
   if (coveredBases.has(program.program)) return;
   const { filingUnit } = input;
   const lines = federalLines(input).additionalLines;
-  const included = filingUnit.excessBenefitRepayment?.includedInPriorIncome;
+  const claim = filingUnit.excessBenefitRepayment;
+  const included = claim?.includedInPriorIncome;
   const reported = lines.claimOfRightDeduction || lines.excessBenefitRepayment;
-  const credited = lines.claimOfRightCredit > 0;
-  if (!reported && !credited && !included) return;
-  // CT-1040 line 43 removes railroad benefits. CRC requires earlier Connecticut income.
+  if (!reported && !lines.claimOfRightCredit && !included) return;
+  // Federal standard cannot carry a Schedule A claim. Filed method lines take precedence.
+  const standard = input.elections.federal === "standard" && !lines.claimOfRightDeduction;
+  const credited = (lines.claimOfRightCredit ?? (standard ? (claim?.priorTaxDecrease ?? 0) : 0)) > 0;
+  const nebraska = program.program === "ne-resident-income-v2";
+  // CT-1040 line 43 and UT SU014PT exclude railroad-only repayments. A missing
+  // SSA split can hide a repayment, but a statement with Box 5 equal to gross cannot.
   if (
     (program.program === "ct-agi-exemption" || program.program === "ut-resident-agi-base-v2") &&
     filingUnit.adults.some(a => a.railroadEquivalentBenefits) &&
-    filingUnit.adults.every(a => !a.socialSecurityBenefits)
+    filingUnit.adults.every(({ socialSecurityBenefits: ss }) => !ss || ss.nontaxable === ss.gross)
   )
     return;
   // UT SU014PT and NE Schedule I line 29 require a federal credit. Their ordinary
   // deduction paths already carry Schedule A in the taxpayer credit or taxable base.
   if (
-    (program.program === "ut-resident-agi-base-v2" || program.program === "ne-resident-income-v2") &&
+    (program.program === "ut-resident-agi-base-v2" || nebraska) &&
     !credited &&
-    (lines.claimOfRightDeduction ||
-      lines.claimOfRightCredit === 0 ||
-      filingUnit.excessBenefitRepayment?.priorTaxDecrease === 0)
+    (lines.claimOfRightDeduction || lines.claimOfRightCredit === 0 || claim?.priorTaxDecrease === 0)
   )
     return;
   // Arizona ITP 16-1 disallows a separate deduction. Only the federal deduction
   // can trigger an add-back. Prior benefits did not bear Arizona tax.
-  if (program.program === "az-resident-base-v2" && lines.claimOfRightCredit !== undefined) return;
+  if (program.program === "az-resident-base-v2" && (standard || lines.claimOfRightCredit !== undefined)) return;
   const illinois = program.program === "il-resident-income-v3";
   const amount = reported || included;
   if (amount && !reported) {
     const threshold = illinois
       ? number(program.params, "prior-year-repayment-threshold", "USD/year")
-      : options.federalData && repaymentThreshold(options.federalData, filingUnit);
+      : options.federalData
+        ? repaymentThreshold(options.federalData, filingUnit)
+        : input.data.federalBenefitLimits &&
+          number(input.data.federalBenefitLimits, "prior-year-repayment-threshold", "USD/year");
     if (threshold !== undefined && amount <= threshold) return;
   }
-  if (illinois && amount) {
+  // Nebraska §77-2716(7) excludes the repayment underlying §1341(a)(5), not the credit itself.
+  if ((illinois || (nebraska && credited)) && amount) {
     context.repaymentSubtraction = amount;
     return;
   }
@@ -127,8 +134,8 @@ export function resolveRepayment(context: BaseRuleContext, rule: StateBaseFormul
   }
   throw new CoverageError(
     "filingUnit.excessBenefitRepayment",
-    illinois
-      ? "Enter the previously included amount underlying the filed credit for Schedule M line 15 (#865)"
+    illinois || (nebraska && credited)
+      ? "Enter the previously included amount underlying the filed credit (#865)"
       : "State treatment of the deduction or credit for repaid benefits needs additional verification (#866)",
   );
 }
