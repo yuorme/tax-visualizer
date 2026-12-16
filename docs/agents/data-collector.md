@@ -43,3 +43,12 @@ When done:
 - Report in about 250 words (up to about 600 for a full data year). Lead with the result, pull request number,
   branch and commit hash, then values marked estimated, values you couldn't source, rule-shape changes and open
   questions. Put each estimate's derivation in the data comments and verification note; keep commit messages short.
+
+## Splitting collection
+
+Split data collection one collector per jurisdiction (each province, territory, state or DC, plus one federal
+collector), each owning its own files, branch and draft pull request, reviewed on its own; group a large set's
+jurisdictions into one milestone per region (Milestone 10 retro). The federal collector merges the reviewed branches
+when they finish, then writes the reference tests, captures the golden results and opens the one pull request
+that gets the full review. Collectors cache what they read with
+`npm run fetch-source` in `docs/verification/<year>/sources/`, so reviewers check figures against the same text.

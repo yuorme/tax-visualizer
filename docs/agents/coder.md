@@ -7,10 +7,11 @@ Before you start:
   you expect to touch. Include tests and helpers for changed behaviour and list edits in the PR. Without asking,
   you may add neutral values for new inputs to existing non-golden fixtures if the scenario and assertions stay
   intact, or merge independent list additions by keeping both unchanged. Report other scope extensions and
-  competing edits. AGENTS.md's baseline protections still apply.
+  competing edits before changing them. AGENTS.md's baseline protections still apply.
 - In the first round, follow AGENTS.md's Validation section and run `check:auto` against the PR base once before
-  pushing; reviewers rely on CI for the same head rather than rerunning it. In a fix round, first merge
-  `origin/<base>` (if behind) as its own commit before making fix edits.
+  pushing. For fixes and takeovers, merge `origin/<base>` first if behind, in its own commit. On takeover,
+  compare `git diff --name-status origin/<base>...HEAD` with the owned files. Inspect unexpected diffs and
+  resolve deletions or reverted edits with the owner before continuing.
 - Local US checks skip browser specs. CI runs them. Run `npm run e2e:country-links` pre-push only if UI changes need it.
 - For US engine changes, follow the [US engine checklist](us-engine.md) before opening the pull request.
 

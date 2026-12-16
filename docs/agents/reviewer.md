@@ -22,7 +22,7 @@ Steps:
    - For US engine work, verify the [US engine checklist](us-engine.md), including the worked calculation per state.
    - No amounts, rates or thresholds added to `src/engine/` or `src/ui/`.
    - Every new or changed data value has a source; derived values are marked `estimated: true`.
-   - For PRs affecting [generated evidence](orchestrator.md#generated-evidence), rerun the generators in a scratch
+   - For PRs affecting [generated evidence](merge.md#generated-evidence), rerun the generators in a scratch
      checkout at the PR head. Match the status YAML, PolicyEngine and worksheet CSVs, and triage numeric columns to
      the fresh output. Check changed attributions against the evidence. On a merge, verify both parents' attribution
      edits were preserved or the affected cases were re-triaged.
@@ -94,34 +94,4 @@ to the heading. If your verdict is optional for merge, say so in the comment.
 
 ## Pre-launch US (until #640)
 
-This section applies only to a US-only pull request: every changed path is a US path as `scripts/check-scope.mjs`
-defines it (`data/us/`, `src/us/`, `tests/us/`, US source captures) or a US verification note under
-`docs/verification/<year>/us/`. Shared and Canadian pull requests, and any mix, keep the standard rules, including
-step 7's $2 test.
-
-Request changes only for blocking findings. Measure each dollar finding by the absolute difference in the signed
-annual total tax (USD) that it makes to a supported household in one jurisdiction and tax year
-([definition and launch profiles](../SCOPE.md#us-launch-scope); married filing separately is not one). This replaces
-step 3's "data error always blocks" and step 7's $2 and any-amount tests. Test the combined effect: findings and
-common-case assumptions that each come to $15 or less but together move one household, jurisdiction and year by more
-than $15 count as one finding above $15. A dollar finding that cannot exceed $15 is minor; one that can is blocking
-if listed below, otherwise should-fix. List minor findings above $2 (including a disclosed common-case assumption
-that can exceed $2) separately in the verdict for the Minor Errors milestone; findings of $2 or less are rounding
-and are not filed.
-
-- A result off by more than $15 on a supported household, or a silent zero or unreported coverage gap whose
-  missing fact can move that household's total yearly tax by more than $15 (step 7). A linked gap whose missing
-  fact can move it by more than $15 remains acceptable in an interim review; a launch fixture with an incomplete
-  result fails launch acceptance.
-- A gap or incomplete result emitted for a missing fact whose possible values, singly and combined, differ by $15 or
-  less. The engine assumes the common case and the tooltip or notes disclose it; an unneeded gap blocks.
-- A wrong rule, rate, threshold or data value that can exceed $15 for a supported household (for example at a
-  phase-out boundary); a smaller one is minor.
-- New engine behaviour missing the golden cases or targeted tests AGENTS.md requires, including coverage of
-  changed rule paths and material boundaries under step 3.
-- A missing or closed issue link on a real gap, estimate or pin, or a pin without the evidence required by step 3.
-  An immaterial assumption needs disclosure only.
-- A script that misreports state used for decisions.
-
-A mutation survivor in a rule with the required coverage is a should-fix. If there are no blocking findings,
-approve and list should-fix findings for the follow-up issue. The separate minor list goes in its own issue.
+Apply the [US-only review rules](us-engine.md#pre-launch-us-until-640) for scope, blocking and reporting.
