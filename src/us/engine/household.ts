@@ -138,11 +138,11 @@ function calculateBar(
   const { filingUnit } = scenario;
   const { jurisdiction } = data;
   const senior = filingUnit.adults.some(outsideWorkingAgeCoverage);
-  const grossWisconsin =
-    jurisdiction === "US-WI" &&
+  const explicitGrossBill =
+    ["US-WI", "US-KY", "US-LA", "US-OK"].includes(jurisdiction) &&
     scenario.home === jurisdiction &&
     scenario.homeOverrides?.propertyReliefAlreadyIncluded === false;
-  const ownerRelief = senior || grossWisconsin || ["US-GA", "US-NC", "US-SC"].includes(jurisdiction);
+  const ownerRelief = senior || explicitGrossBill || ["US-GA", "US-NC", "US-SC"].includes(jurisdiction);
   const seniorProgram =
     ownerRelief || ["US-CA", "US-CO", "US-HI", "US-MO"].includes(jurisdiction)
       ? seniorHouseholdProgram(data, filingUnit)
@@ -375,7 +375,7 @@ function calculateBar(
     // Keep the entered gross assessment visible to the editor. The property
     // ledger and both election passes still require the missing net amount.
     inputs:
-      grossWisconsin && inputs.annualOwnerTax.status === "missing"
+      explicitGrossBill && inputs.annualOwnerTax.status === "missing"
         ? { ...inputs, annualOwnerTax: raw.annualOwnerTax }
         : inputs,
     incomeTax,

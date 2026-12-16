@@ -6,20 +6,20 @@
     {
       "path": "data/us/2026/south-central/KY.yaml",
       "sha256": "cc25dce61153601126cf0fa97aa346a8718eb9c5d647e23854d947a1825e32fc",
-      "productionSha256": "a0c7cb23c89053f1e44ea433869391e4974290ddde644a5f8b2172e71cc5662c",
-      "change": "#763"
+      "productionSha256": "1f9b2d7de2e417ed781bc76551b8e574d8246f157b530d35382183da594d99c9",
+      "change": "#763; #849 senior and blind returns"
     },
     {
       "path": "data/us/2026/south-central/LA.yaml",
       "sha256": "7e841d33c8e8e41a345998ce3b053b495c09153e825eba68a11e00c906902fd9",
-      "productionSha256": "89612b86d639fe047441bef0e1a5006c9a1568566eecb077e24c9aaa4e60e5dc",
-      "change": "#763"
+      "productionSha256": "d5822831e1a1e34f198f54d1809df70cf3e9677dfb755811cae1a51bb3532cff",
+      "change": "#763; #849 senior and blind returns"
     },
     {
       "path": "data/us/2026/south-central/OK.yaml",
       "sha256": "0d1ee975138459f9f3d55752d60d7e1d6195faa227dc552050d7755678d04473",
-      "productionSha256": "be94593bb9333ec380122e620b286b4847a24cd6443744e69790f06296e051fe",
-      "change": "PR #571 review: final Form 511 worksheet rows from $95,000 and the matching evidence text; #591 selects Form 511-EIC and sources the childless age limits; #654 enables the prior-year column and actual 538-S receipts; #764 Schedule 511-F child or care"
+      "productionSha256": "509a0da0c6de94eff3c18f5ebcd3406e53dc6fb74360cf7c1344b0c2a80db214",
+      "change": "PR #571 review: final Form 511 worksheet rows from $95,000 and the matching evidence text; #591 selects Form 511-EIC and sources the childless age limits; #654 enables the prior-year column and actual 538-S receipts; #764 Schedule 511-F child or care; #849 senior and blind returns"
     },
     {
       "path": "data/us/2026/south-central/TN.yaml",

@@ -6,7 +6,7 @@ incomeTax:
     status: available
     programs:
       - id: la-base
-        program: la-standard-plus-excess-medical
+        program: la-resident-base-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -20,6 +20,8 @@ incomeTax:
           sources:
             - p4-sc-la-return
             - p4-sc-la-reform
+            - p849-la-age
+            - p849-la-adaptations
             - p4-sc-la-2026-final
           vintage: 2025; 2026
           basis: derived
@@ -29,6 +31,10 @@ incomeTax:
             certified roof improvements, specialized investment credits or other narrow entitlements absent
             from the household contract."
         params:
+          senior-age: { status: available, value: 65, unit: years, evidence: *a10 }
+          retirement-exclusion: { status: available, value: 12324, unit: USD/year, evidence: *a10 }
+          adaptation-family-limit: { status: available, value: 50000, unit: USD/year, evidence: &adapt { sources: [p849-la-adaptations, p4-sc-la-return], vintage: "2026", basis: published, estimated: false } }
+          adaptation-maximum: { status: available, value: 5000, unit: USD/year, evidence: *adapt }
           wage-starting-point: federal-adjusted-gross-income
           section125-excluded: true
           traditional401k-excluded: true
@@ -83,7 +89,7 @@ incomeTax:
     status: available
     programs:
       - id: la-schedule
-        program: us-marginal-brackets
+        program: la-resident-schedule-v2
         stage: state-schedule
         effective:
           from: 2026-01-01
@@ -114,6 +120,14 @@ incomeTax:
                   evidence: *a2
           rounding: nearest-whole-dollar
           federal-return-required-for-tax: true
+          filing-age: { status: available, value: 65, unit: years, evidence: *a10 }
+          # Chart A counts age only, separately for each spouse, including January 1.
+          age-increment:
+            fields:
+              single: { status: available, value: 2050, unit: USD/year, evidence: &chart { sources: [p849-irs], vintage: "2026", basis: derived, estimated: true, derivation: "Draft Chart A senior threshold less basic threshold (#696)." } }
+              head-of-household: { status: available, value: 2050, unit: USD/year, evidence: *chart }
+              married-filing-jointly: { status: available, value: 1650, unit: USD/year, evidence: *chart }
+              married-filing-separately: { status: available, value: 0, unit: USD/year, evidence: *chart }
           independent-under65-wages-only-filing-threshold:
             fields:
               single:
@@ -689,6 +703,17 @@ employeePayroll:
 housingCredits:
   status: available
   programs:
+    - id: la-senior-parcel
+      program: la-senior-parcel-v1
+      stage: housing-credit
+      effective: { from: 2026-01-01, through: 2026-12-31 }
+      filingStatuses: [single, head-of-household, married-filing-jointly]
+      evidence: &parcel { sources: [p849-la-freeze, p849-la-home], vintage: "2026", basis: published, estimated: false }
+      params:
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Louisiana special assessment level and homestead exemption
+        model-enabled: false
+        homestead-exemption: { status: available, value: 7500, unit: USD, evidence: *parcel }
     - id: la-unused-fortified-roof
       program: unmodelled-fortified-roof
       stage: housing-credit

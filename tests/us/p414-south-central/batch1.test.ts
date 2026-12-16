@@ -207,15 +207,25 @@ for (const expected of oklahoma.childlessAge) {
       annualHealthPremium: 11360,
     });
     if (expected.yearly === null) {
-      const gaps = incomplete(scenario, {
-        ...year,
-        jurisdictions: year.jurisdictions.filter(d => d.jurisdiction === "US-OK"),
-      });
+      // Preserve the old null total with its archived housing coverage, then check the enabled return.
+      const archived = structuredClone(year.jurisdictions.filter(d => d.jurisdiction === "US-OK"));
+      const set = archived[0].housingCredits;
+      assert.equal(set.status, "available");
+      set.programs = set.programs.filter(p => p.program !== "ok-senior-parcel-v1");
+      const gaps = incomplete(scenario, { ...year, jurisdictions: archived });
       assert.ok(gaps.some(gap => gap.reason.includes("#696")));
+      // The worksheet assumes an ordinary claim and actual receipts equal to these two awards.
+      Object.assign(scenario.filingUnit, {
+        okSalesClaim: "ordinary",
+        okOtherReceipts: 0,
+        okEitcReceived: { federal: 614, oklahoma: 27 },
+      });
       const { base, tax } = filedSeniorState(scenario, 8000, 614);
       assert.equal(base.adjustedGrossIncome, 8000);
       assert.equal(tax.returnLines["credit:ok-eitc:applied"], expected.stateEitc);
       assert.equal(tax.returnLines["credit:ok-sales-relief:applied"], expected.relief);
+      // $612 FICA less $614 federal EIC and $27 state EIC. The special box wipes out income tax.
+      near(complete(scenario).bar.tax.netYearlyTax, -29, "January 1 OK return");
       return;
     }
     const ok = complete(scenario);

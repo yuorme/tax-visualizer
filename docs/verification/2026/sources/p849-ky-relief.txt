@@ -1,0 +1,53 @@
+Title: Kentucky age or disability relief
+URL: https://revenue.ky.gov/Property/Residential-Farm-Commercial-Property/Pages/Homestead-Exemption.aspx
+Fetched: 2026-12-15
+SHA-256 of the original: da2795b08919a5cce0a7e74b22f2ed751b79c7f24aaabc325e195fd90143b445
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Homestead Exemption
+
+- Click here to visit the Home page
+- Property
+- Residential, Farm & Commercial Property
+- Homestead Exemption
+
+Main Content
+
+​​​In Kentucky, homeowners who are least 65 years of age or who have been classified as totally disabled and meet other requirements are eligible to receive a homestead exemption. This exemption is applied against the assessed value of their home and their property tax liability is computed on the assessment remaining after deducting the exemption amount.
+
+Application Based on Age
+
+An application to receive the homestead exemption is filed with the property valuation administrator of the county in which the property is located. If the application is based upon the age of the homeowner, the property owner can provide proof of their age by presenting a birth certificate, driver’s license, passport or other approved documentation.
+
+Application Based on Disability
+
+If the application is based on the disability of the homeowner, then the homeowner must have been classified as totally disabled under a program authorized or administered by an agency of the United States government or any retirement system located within or outside of Kentucky.
+
+The homeowner must have been receiving payments pursuant to his or her disability for the entire assessment period.
+
+The homeowner must apply annually to con​tinue to receive the exemption based upon a total disability, unless:
+
+- They are a veteran of the United States Armed Forces and have a service connected disability;
+- They have been determined to be totally and permanently disabled under the rules of the Social Security Administration; or
+- They have been determined to be totally and permanently disabled under the rules of the Kentucky Retirement Systems.
+
+The value of the homestead exemption for the 2027-2028 assessment years is $52,500. This amount is deducted from the assessed value of the applicant's home and property taxes are computed based upon the remaining assessment. ​For example, if the applicant’s residence is assessed at a fair cash value of $200,000, property taxes would be based on a taxable assessment of $147,500 ($200,​000 - $52,500).​
+
+​
+
+### Submitting a Homestead Exemption Application
+
+- Complete the Application for Exemption Under the Homestead/Disability Amendment.​
+- Gather any supporting documentation.
+- Contact your local Property Value Adm​inistrator at Find My ​P​​VA​.​​
+
+​
+
+Relative Content
+
+### ​​Additional Resources
+
+Homestead Exemption Notice for 2025-2026​
+
+Homestead Exemption - Historical Data​
