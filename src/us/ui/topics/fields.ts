@@ -1175,12 +1175,18 @@ export function fieldsFor(
       const bill = inputs?.annualOwnerTax;
       scoped(
         "annualPropertyBill",
-        "Actual annual property tax bill (USD)",
+        s.home === "US-CT"
+          ? "Annual property tax after personal exemptions and abatements (USD)"
+          : s.home === "US-WI"
+            ? "Annual property tax after assessor credits (USD)"
+            : "Actual annual property tax bill (USD)",
         bill,
         (parcel && !inputs?.seniorLaunchParcel ? `2026 senior launch example (#794). ${parcel.owner}` : "") +
-          (s.home === "US-WI"
-            ? " Enter the Schedule H assessment net of assessor credits, including any separately received lottery and gaming credit."
-            : "") +
+          (s.home === "US-CT"
+            ? " Enter the bill after any personal exemptions or abatements you receive and select Yes for property relief. Schedule 3 assumes you paid this amount on your primary residence during the year."
+            : s.home === "US-WI"
+              ? " Enter the net property tax for Schedule H after the school levy, first dollar and lottery and gaming credits. Subtract any separately received lottery and gaming credit once. Select Yes for property relief."
+              : "") +
           workingAgeHint +
           mtReceiptHint,
       );
@@ -1264,7 +1270,11 @@ export function fieldsFor(
             if (v === "") delete o.propertyReliefAlreadyIncluded;
             else o.propertyReliefAlreadyIncluded = v === "true";
           },
-          "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied." +
+          (s.home === "US-CT"
+            ? "Choose Yes after subtracting any personal exemptions or abatements. The working-age launch example assumes no further relief if you choose No."
+            : s.home === "US-WI"
+              ? `Choose Yes for the net assessment after assessor credits. If you choose No, we use the entered bill only when possible annual totals differ by at most $${materiality.annualTaxUsd}.`
+              : "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied.") +
             (s.home === "US-NE"
               ? ` Enter the net bill after Form 458. A gross bill is treated as paid without relief only if the combined annual tax range after deductions is at most $${materiality.annualTaxUsd}.`
               : "") +

@@ -6,6 +6,8 @@ import { createStateCreditCalculator } from "../../../src/us/engine/state/credit
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { checkJurisdiction, editedScenario, profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
+import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
+import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { complete, year } from "../p414-midwest/production.ts";
 import golden from "./property-bill.json" with { type: "json" };
 
@@ -43,13 +45,14 @@ function assertGap(s: UsScenario, path: RegExp, propertyMissing = false) {
   }
 }
 
-for (const code of ["US-CT", "US-WI"] as const) {
+{
+  const code = "US-CT";
   test(`${code} publication check has zero non-acceptance findings`, () => {
     const result = checkJurisdiction(year, launch, code);
     assert.deepEqual(result.findings, []);
   });
 
-  const neighbour = code === "US-CT" ? "US-CO" : "US-WV";
+  const neighbour = "US-CO";
   for (const [profileId, expected] of Object.entries(golden.launchGrossBill[code])) {
     test(`${code} ${profileId}/owner gross launch bill matches independent total and tooltip disclosure`, () => {
       const base = profileScenario(profile(profileId), "owner", code);
@@ -207,12 +210,149 @@ test("US-CT data-driven relief parameter controls Schedule 3 base and standalone
   assert.ok(filed.gaps.some(g => g.path === "annualPropertyBill"));
 });
 
-test("US-WI working-age launch gross bill respects attained age 62 cutoff and personal guard", () => {
+test("CT entry and assumption direct owners to use the bill after personal relief", () => {
+  const s = grossLaunchScenario("US-CT", "single");
+  const fields = fieldsFor("Home", s, viewSchema.parse({}));
+  const bill = fields.find(f => f.id === "annualPropertyBill");
+  const relief = fields.find(f => f.id === "relief");
+  assert.ok(bill?.set && relief?.set);
+  assert.match(bill.label, /after personal exemptions and abatements/i);
+  assert.match(bill.hint ?? "", /after any personal exemptions or abatements/i);
+  assert.match(relief.hint ?? "", /personal exemptions or abatements/i);
+  const state = complete(s, slice("US-CT")).bar.tax.lines.find(l => l.id === "state-income");
+  assert.ok(state && "assumption" in state);
+  assert.match(state.assumption ?? "", /after any personal exemptions or abatements/i);
+  bill.set("4000");
+  relief.set("true");
+  const net = complete(saved(s), slice("US-CT"));
+  assert.equal(net.tax("property"), 4000);
+  assert.equal(net.credit("ct-property-tax-credit"), 255);
+  assert.equal(cents(net.bar.tax.netYearlyTax), 16517.74);
+  // Below the cap, $110 paid less the rounded $16.50 phaseout.
+  bill.set("110");
+  assert.equal(complete(saved(s), slice("US-CT")).credit("ct-property-tax-credit"), 93);
+});
+
+test("CT exact $15 bill retains the bounded election, above it the launch assumption applies", () => {
+  const s = grossLaunchScenario("US-CT", "single");
+  assert.ok(s.homeOverrides);
+  for (const bill of [15, 16]) {
+    s.homeOverrides.annualPropertyBill = bill;
+    const result = complete(saved(s), slice("US-CT"));
+    assert.equal(result.bar.inputs.workingLaunchGrossBill, bill === 15 ? undefined : true);
+    assert.equal(result.credit("ct-property-tax-credit"), bill - 2);
+  }
+});
+
+test("WI publication keeps both net-assessment blockers only on the gross edit", () => {
+  const { findings } = checkJurisdiction(year, launch, "US-WI");
+  assert.deepEqual(
+    findings.map(f => [f.profile, f.view, f.check, f.path]).sort(),
+    golden.wiGrossBlockers
+      .flatMap(profile =>
+        ["annualPropertyBill", "property"].map(path => [profile, "edit:property-bill-before-relief", "complete", path]),
+      )
+      .sort(),
+  );
+  for (const finding of findings) assert.match(finding.reason, /net Wisconsin assessment.*#794/);
+  for (const id of ["single", "mfj-two-children"]) {
+    const s = grossLaunchScenario("US-WI", id);
+    assertGap(s, /annualPropertyBill/, true);
+    const columns = slice("US-WI", "US-WV");
+    const neighbour = (scenario: UsScenario) =>
+      calculateHousehold(scenario, columns).results.find(r => r.jurisdiction === "US-WV")?.tax.netYearlyTax;
+    assert.equal(neighbour(saved(s)), neighbour(profileScenario(profile(id), "owner", "US-WI")));
+  }
+});
+
+test("WI DOR sample requires net assessment and uses actual Form 1 payment when given", () => {
   const s = grossLaunchScenario("US-WI", "single");
-  // Age 61 without Jan 1 birthday has attained age 61 (< 62 unearned-eligibility-age).
+  const { gross, net, school, netYearlyTax } = golden.wiSample;
+  assert.ok(s.homeOverrides);
+  s.homeOverrides.annualPropertyBill = gross;
+  assertGap(s, /annualPropertyBill/, true);
+  s.homeOverrides.wiPropertyTaxPaid = net;
+  assertGap(s, /annualPropertyBill/, true);
+  const field = fieldsFor("Home", s, viewSchema.parse({})).find(f => f.id === "annualPropertyBill");
+  assert.match(field?.hint ?? "", /school levy.*first dollar.*lottery and gaming/i);
+  s.homeOverrides.annualPropertyBill = net;
+  s.homeOverrides.propertyReliefAlreadyIncluded = true;
+  for (const paid of [undefined, net, 0, 2500]) {
+    s.homeOverrides.wiPropertyTaxPaid = paid;
+    const result = complete(saved(s), slice("US-WI"));
+    assert.equal(result.tax("property"), net);
+    assert.equal(result.credit("wi-homestead"), 0);
+    assert.equal(result.credit("wi-school-property-credit"), paid === 0 ? 0 : paid === 2500 ? 300 : school);
+    if (paid === undefined || paid === net) assert.equal(cents(result.bar.tax.netYearlyTax), netYearlyTax);
+  }
+});
+
+function wiBill(income: number, bill: number) {
+  const s = grossLaunchScenario("US-WI", "single");
+  Object.assign(s.filingUnit.adults[0], { grossAnnualWages: income, annualHealthPremium: 0 });
+  s.filingUnit.wiAdditionalHomesteadIncome = 0;
+  assert.ok(s.homeOverrides);
+  s.homeOverrides.annualPropertyBill = bill;
+  return s;
+}
+
+for (const { income, bill, netYearlyTax } of golden.wiRange) {
+  test(`WI combined range at ${income} Schedule H income and ${bill} gross`, () => {
+    const s = wiBill(income, bill);
+    if (netYearlyTax === null) return assertGap(s, /annualPropertyBill/);
+    const result = complete(saved(s), slice("US-WI"));
+    assert.equal(cents(result.bar.tax.netYearlyTax), netYearlyTax);
+    assert.equal(result.credit("wi-homestead"), 0);
+    assert.equal(result.credit("wi-school-property-credit"), 2);
+    assert.equal(result.tax("property"), bill);
+    assert.equal(result.bar.inputs.propertyReliefAlreadyIncluded, false);
+  });
+}
+
+test("WI $16 gross includes the interior minimum and the paid override changes the range", () => {
+  const s = wiBill(24679, 16);
+  assert.ok(s.homeOverrides);
+  s.homeOverrides.propertyReliefAlreadyIncluded = true;
+  const overrides = s.homeOverrides;
+  const totals = Array.from({ length: 17 }, (_, n) => {
+    overrides.annualPropertyBill = n;
+    return cents(complete(s, slice("US-WI")).bar.tax.netYearlyTax);
+  });
+  assert.equal(Math.min(...totals), 3902.53);
+  assert.equal(totals.indexOf(3902.53), 1);
+  assert.equal(Math.max(...totals), 3917.53);
+  s.homeOverrides.propertyReliefAlreadyIncluded = false;
+  for (const paid of [0, 2500]) {
+    s.homeOverrides.wiPropertyTaxPaid = paid;
+    s.homeOverrides.annualPropertyBill = 16;
+    assertGap(s, /annualPropertyBill/);
+    s.homeOverrides.annualPropertyBill = 15;
+    assert.equal(complete(saved(s), slice("US-WI")).credit("wi-school-property-credit"), paid ? 300 : 0);
+  }
+});
+
+test("WI Schedule H stops before Table A at exactly $24,680", () => {
+  const data = structuredClone(slice("US-WI"));
+  const housing = data.jurisdictions[0].housingCredits;
+  assert.equal(housing.status, "available");
+  const h = housing.programs.find(p => p.id === "wi-homestead");
+  assert.ok(h);
+  // A lookup at the excluded income would otherwise also yield zero.
+  delete h.params["table-a"];
+  const s = wiBill(24680, 16);
+  assert.equal(cents(complete(s, data).bar.tax.netYearlyTax), 3917.61);
+});
+
+test("US-WI material gross bill requires a net assessment at every age", () => {
+  const s = grossLaunchScenario("US-WI", "single");
+  // Working-age owners also receive assessor credits.
   s.filingUnit.adults[0].age = 61;
   s.filingUnit.adults[0].januaryFirstBirthday = false;
-  assert.equal(complete(saved(s), slice("US-WI")).bar.tax.status, "complete");
+  assertGap(s, /annualPropertyBill/, true);
+
+  assert.ok(s.homeOverrides);
+  s.homeOverrides.annualPropertyBill = 16;
+  assert.equal(complete(saved(s), slice("US-WI")).credit("wi-school-property-credit"), 2);
 
   // Age 61 with Jan 1 birthday has attained age 62 (>= 62): requires net assessment.
   s.filingUnit.adults[0].januaryFirstBirthday = true;
@@ -226,11 +366,15 @@ test("US-WI working-age launch gross bill respects attained age 62 cutoff and pe
   // Personal (non-launch) scenario at age 40 still requires net assessment.
   const personal = grossLaunchScenario("US-WI", "single");
   delete personal.seniorResidence;
+  assert.ok(personal.homeOverrides);
+  personal.homeOverrides.annualPropertyBill = 16;
   personal.filingUnit.adults[0].age = 40;
   assertGap(personal, /annualPropertyBill/, true);
 
   // Joint return checks both spouses regardless of adult order.
   const joint = grossLaunchScenario("US-WI", "mfj-two-children");
+  assert.ok(joint.homeOverrides);
+  joint.homeOverrides.annualPropertyBill = 16;
   joint.filingUnit.adults[1].age = 62;
   assertGap(joint, /annualPropertyBill/, true);
   joint.filingUnit.adults.reverse();
@@ -263,7 +407,7 @@ test("US-WI working-age launch gross bill is superseded by retirement, disabilit
     },
   ];
   for (const mutate of cases) {
-    const s = grossLaunchScenario("US-WI", "single");
+    const s = wiBill(24679, 16);
     mutate(s);
     assertGap(s, /annualPropertyBill/, true);
   }
@@ -275,7 +419,7 @@ test("US-WI working-age launch gross bill is superseded by retirement, disabilit
   joint.filingUnit.adults.reverse();
   assertGap(joint, /annualPropertyBill/, true);
 
-  // Low-income working-age launch owner below WI Schedule H $24,680 ceiling cannot claim H on a gross bill.
+  // The net assessment can materially affect this low-income claim.
   const lowIncome = grossLaunchScenario("US-WI", "single-eitc");
   lowIncome.filingUnit.wiAdditionalHomesteadIncome = 0;
   assertGap(lowIncome, /annualPropertyBill/);
@@ -286,28 +430,20 @@ test("US-WI working-age launch gross bill is superseded by retirement, disabilit
   assert.equal(complete(saved(lowIncome), slice("US-WI")).bar.tax.status, "complete");
 });
 
-test("US-WI data-driven relief parameter controls school credit and standalone filed rejects gross Schedule H bill", () => {
-  const s = grossLaunchScenario("US-WI", "single");
-  const custom = structuredClone(slice("US-WI"));
-  const housing = custom.jurisdictions[0].housingCredits;
-  assert.equal(housing.status, "available");
-  const rule = housing.programs.find(p => p.id === "wi-school-property-credit");
-  assert.ok(rule);
-  const datum = rule.params["working-age-launch-gross-bill-relief"];
-  assert.ok(datum && typeof datum === "object" && "status" in datum && datum.status === "available");
-  // $6,000 - $5,000 = $1,000 -> owner table $1,000-$1,025 band pays $122.
-  datum.value = 5000;
-  assert.equal(complete(s, custom).credit("wi-school-property-credit"), 122);
-  // Explicit wiPropertyTaxPaid overrides the assessment for Form 1 line 17b.
+test("WI Schedule H interior minimum combines with unknown receipts", () => {
+  const s = wiBill(8000, 18);
   assert.ok(s.homeOverrides);
-  s.homeOverrides.wiPropertyTaxPaid = 2500;
-  assert.equal(complete(s, custom).credit("wi-school-property-credit"), 300);
+  const result = complete(saved(s), slice("US-WI"));
+  assert.equal(result.credit("wi-homestead"), 12);
+  assert.equal(result.credit("wi-school-property-credit"), 0);
+  s.homeOverrides.annualPropertyBill = 19;
+  assertGap(s, /annualPropertyBill/);
+  s.homeOverrides.annualPropertyBill = 18;
+  delete s.filingUnit.wiAdditionalHomesteadIncome;
+  assertGap(s, /annualPropertyBill/);
+});
 
-  // Standalone filed credit path with Schedule H eligibility and gross bill still requires net assessment.
-  const low = grossLaunchScenario("US-WI", "single-eitc");
-  low.filingUnit.wiAdditionalHomesteadIncome = 0;
-  assert.ok(low.homeOverrides);
-  low.homeOverrides.propertyReliefAlreadyIncluded = true;
+function filedWi(low: UsScenario, workingLaunchGrossBill?: true) {
   const baseline = complete(low, slice("US-WI"));
   const { quantities } = calculateHousehold(low, slice("US-WI"));
   assert.equal(quantities.workers.status, "complete");
@@ -316,7 +452,7 @@ test("US-WI data-driven relief parameter controls school credit and standalone f
     quantities,
     workers: quantities.workers.value,
     filingUnit: low.filingUnit,
-    jurisdictionInputs: { ...baseline.bar.inputs, propertyReliefAlreadyIncluded: false },
+    jurisdictionInputs: { ...baseline.bar.inputs, workingLaunchGrossBill, propertyReliefAlreadyIncluded: false },
     elections: baseline.income.elections,
     pass: "final" as const,
     federal: { pass: "final" as const, lines: baseline.income.federal },
@@ -325,7 +461,35 @@ test("US-WI data-driven relief parameter controls school credit and standalone f
   };
   const schedule = calculateStateSchedule(filedInput);
   assert.equal(schedule.status, "complete");
-  const filed = calculateCredits({ ...filedInput, schedule: schedule.value });
+  return calculateCredits({ ...filedInput, schedule: schedule.value });
+}
+
+test("WI filed credits use the Schedule H range even with the launch marker", () => {
+  const low = grossLaunchScenario("US-WI", "single-eitc");
+  low.filingUnit.wiAdditionalHomesteadIncome = 0;
+  assert.ok(low.homeOverrides);
+  low.homeOverrides.propertyReliefAlreadyIncluded = true;
+  const filed = filedWi(low);
   assert.equal(filed.status, "incomplete");
   assert.ok(filed.gaps.some(g => g.path === "annualPropertyBill"));
+
+  const s = wiBill(24679, 16);
+  for (const marker of [true, undefined] as const) {
+    const result = filedWi(s, marker);
+    assert.equal(result.status, "complete");
+    assert.equal(result.value.netIncomeTax, 367);
+  }
+});
+
+test("WI net assessment for Schedule H stays separate from paid tax at the income ceiling", () => {
+  for (const income of [24679, 24680]) {
+    const s = wiBill(income, 1460);
+    assert.ok(s.homeOverrides);
+    s.homeOverrides.propertyReliefAlreadyIncluded = true;
+    s.homeOverrides.wiPropertyTaxPaid = 0;
+    const result = complete(saved(s), slice("US-WI"));
+    assert.equal(result.credit("wi-homestead"), income === 24679 ? 10 : 0);
+    assert.equal(result.credit("wi-school-property-credit"), 0);
+    assert.equal(result.tax("property"), 1460);
+  }
 });
