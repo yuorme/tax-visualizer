@@ -1586,6 +1586,7 @@ incomeTax:
               sources: [p669-nm-day-care-law, p4-w-nm-rc]
               vintage: "2025"
               basis: derived
+              # The Dec 16 catalog still lists 2025. Recheck the ceiling and line 11 care benefits with 2026 PIT-RC (#693).
               estimated: true
               derivation: Carry the filed double-federal-minimum-wage ceiling pending the 2026 PIT-RC (https://github.com/yuorme/tax-visualizer/issues/693).
           child-age-exclusive:

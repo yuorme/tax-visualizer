@@ -1,0 +1,25 @@
+{
+  "ks": {
+    "wages": 33000,
+    "expenses": 3000,
+    "allowed": 81,
+    "credit": 41,
+    "annual": -3832.5,
+    "oneMonth": 103,
+    "fullYear": 1230
+  },
+  "rounding": { "expenses": 251, "tentative": 103, "allowed": 81 },
+  "sales": { "deduction": 24000, "oneMonth": -3832.5, "fullYear": -4006.5 },
+  "bound": { "mn": 40, "wi": 70, "or": 70, "nm": -6424.5 },
+  "ne": { "wages": 18000, "reserved": 2000, "before": -5193, "after": -7193 },
+  "nm": { "wages": 25000, "days": 100, "fee": 8, "credit": 320, "before": -5848.5, "after": -6168.5 },
+  "filed": {
+    "oh": 20,
+    "md": 26,
+    "dc": 33,
+    "ksZero": 0,
+    "ksBasis": 525,
+    "neBasis": 1500,
+    "nmOffset": 234
+  }
+}

@@ -330,7 +330,12 @@ export const careCredits: CreditRegistry = {
       const lines = careWorksheet(
         input,
         federalData,
-        ["careQualifyingPersons", "careNetExpenses", "careExcludedBenefits", "careEarnedIncomeLimit"],
+        [
+          "careQualifyingPersons",
+          "careNetExpenses",
+          "careExcludedBenefits",
+          ...(input.federalCareSource === "household" ? [] : ["careEarnedIncomeLimit"]),
+        ],
         692,
         true,
       );
@@ -340,12 +345,14 @@ export const careCredits: CreditRegistry = {
         lines.careQualifyingPersons === 1 ? "expense-cap-one" : "expense-cap-multiple",
         "USD/year",
       );
-      const basis = Math.min(
-        Math.round(lines.careNetExpenses),
-        Math.max(0, cap - lines.careExcludedBenefits),
-        lines.careEarnedIncomeLimit,
-      );
-      return { amount: award(basis) };
+      const limit = Math.min(Math.round(lines.careNetExpenses), Math.max(0, cap - lines.careExcludedBenefits));
+      let earnings = lines.careEarnedIncomeLimit;
+      if (earnings === undefined) {
+        if (!federalData) throw new CoverageError("federalData", "M1CD needs the Form 2441 earnings rules (#669).");
+        const rule = program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);
+        earnings = careEarnedIncomeLimit(unit, input.workers, lines.careQualifyingPersons, rule.params, limit);
+      }
+      return { amount: award(Math.min(limit, earnings)) };
     },
   },
   "wi-dependent-care-v1": {
@@ -359,7 +366,11 @@ export const careCredits: CreditRegistry = {
         lines = careWorksheet(
           input,
           federalData,
-          ["careQualifyingPersons", "careNetExpenses", "careEarnedIncomeLimit"],
+          [
+            "careQualifyingPersons",
+            "careNetExpenses",
+            ...(input.federalCareSource === "household" ? [] : ["careEarnedIncomeLimit"]),
+          ],
           692,
           true,
         );
@@ -398,7 +409,7 @@ export const careCredits: CreditRegistry = {
         lines.careEarnedIncomeLimit ??
         Math.max(
           Math.min(...input.workers.map(w => Math.round(w.federalIncomeWages))),
-          care?.deemedEarningsMonths ? 0 : excluded,
+          care?.deemedEarningsMonths || (input.federalCareSource === "household" && filedCount) ? 0 : excluded,
         );
       const basis = (count: number) => {
         const cap = number(params, count === 1 ? "expense-cap-one" : "expense-cap-multiple", "USD/year");

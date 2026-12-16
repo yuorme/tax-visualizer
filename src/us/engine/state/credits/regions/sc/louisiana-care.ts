@@ -2,7 +2,13 @@ import { form2441, netCareExpense, section21Persons } from "../../../../federal/
 import { type Fields, program } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
-import { federalCareLine, filedCareUpperBound, hasForm2441Lines, reportedCareCredit } from "../../form-2441-match.ts";
+import {
+  federalCareLine,
+  filedCareBasisRange,
+  filedCareUpperBound,
+  hasForm2441Lines,
+  reportedCareCredit,
+} from "../../form-2441-match.ts";
 import {
   CoverageError,
   claimedDependents,
@@ -30,6 +36,17 @@ function computedForm({ input, federalData }: CreditEnvironment, expenses?: read
   );
 }
 
+function computedTentative(env: CreditEnvironment, expenses?: readonly number[]) {
+  const form = computedForm(env, expenses);
+  if (!form) return 0;
+  if (form.careTentativeCredit === undefined)
+    throw new CoverageError(
+      "careTentativeCredit",
+      "Louisiana needs the unreduced credit for qualifying children. See https://github.com/yuorme/tax-visualizer/issues/669.",
+    );
+  return form.careTentativeCredit;
+}
+
 function refundableBasis(env: CreditEnvironment, params: Fields) {
   const { input, federalData } = env;
   const unit = input.filingUnit;
@@ -41,32 +58,65 @@ function refundableBasis(env: CreditEnvironment, params: Fields) {
   // Federal care can include an incapable relative outside the tax-dependent roster.
   let allChildren = false;
   let unnamedRecipients = 0;
-  let basis = lines.careExpenseBasis;
+  const [low, high] = filedCareBasisRange(input, federalData);
+  const basis = low === high ? low : undefined;
+  const worksheet =
+    federalData &&
+    program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params;
   if (unit.dependentCare) {
-    const persons = federalData
-      ? (section21Persons(
-          unit,
-          program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params,
-        ) ?? [])
-      : unit.dependentCare.persons;
+    const persons = (worksheet && section21Persons(unit, worksheet)) ?? unit.dependentCare.persons;
     if (lines.careQualifyingPersons === undefined || lines.careQualifyingPersons === persons.length) {
       const eligible = persons.filter(p => p.ageAtCare < age && children.some(child => child.id === p.personId));
       if (!eligible.length) return { credit: 0 };
       allChildren = eligible.length === persons.length;
       const expenses = eligible.map(netCareExpense);
-      if (federalData && (!allChildren || (lines.careTentativeCredit === undefined && basis === undefined)))
-        return { credit: computedForm(env, expenses)?.careTentativeCredit ?? 0 };
-      if (basis !== undefined) basis = Math.min(basis, Math.round(decimalSum(...expenses)));
+      if (worksheet && !allChildren) {
+        const care = unit.dependentCare;
+        if (input.federalCareSource === "household" || !hasForm2441Lines(lines))
+          return { credit: computedTentative(env, expenses) };
+        if (lines.careNetExpenses !== undefined && lines.careNetExpenses !== decimalSum(...persons.map(netCareExpense)))
+          throw new CoverageError(
+            "dependentCare",
+            "Reconcile the filed expenses for qualifying children. See https://github.com/yuorme/tax-visualizer/issues/669.",
+          );
+        // An exclusion can leave the full two-person basis intact while reducing the
+        // child-only ceiling. Reprice the named share at both possible exclusions.
+        const childCredit = (excludedDependentCareBenefits: number) => {
+          const filingUnit = { ...unit, dependentCare: { ...care, excludedDependentCareBenefits } };
+          return computedTentative({ ...env, input: { ...input, filingUnit } }, expenses);
+        };
+        const credit = childCredit(lines.careExcludedBenefits ?? 0);
+        if (lines.careExcludedBenefits === undefined && lines.careNetExpenses !== undefined) {
+          const cap = number(worksheet, "expense-limit-two-or-more-persons", "USD/year");
+          const maximum = Math.min(lines.careEarnedIncomeLimit ?? Infinity, Math.max(0, cap - low));
+          if (childCredit(maximum) !== credit) return { credit, missing: "Enter the filed dependent-care exclusion." };
+        }
+        return { credit };
+      }
+      // A filed credit worksheet identifies paid care even when liability reduced line 11
+      // to zero. A count and aggregate basis alone leave the explicit unpaid roster intact.
+      if (
+        lines.careNetExpenses === undefined &&
+        lines.careTentativeCredit === undefined &&
+        lines.dependentCareCredit === undefined &&
+        !expenses.some(amount => amount > 0)
+      )
+        return { credit: 0 };
+      if (
+        allChildren &&
+        input.federalCareSource === "household" &&
+        basis === undefined &&
+        lines.careTentativeCredit === undefined
+      )
+        return { credit: computedTentative(env, expenses) };
     } else unnamedRecipients = Math.max(0, lines.careQualifyingPersons - persons.length);
   }
   let credit = lines.careTentativeCredit;
   if (credit === undefined) {
-    if (unit.paScheduleDC && federalData) credit = computedForm(env)?.careTentativeCredit ?? 0;
+    if (unit.paScheduleDC && federalData && !hasForm2441Lines(lines)) credit = computedTentative(env);
     else if (basis === 0 || lines.careNetExpenses === 0) credit = 0;
-    else if (federalData && basis !== undefined) {
-      const rule = program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);
-      credit = roundProduct(basis, section21Rate(env, rule.params));
-    } else if (lines.dependentCareCredit === 0)
+    else if (worksheet && basis !== undefined) credit = roundProduct(basis, section21Rate(env, worksheet));
+    else if (lines.dependentCareCredit === 0)
       throw new CoverageError(
         "dependentCare",
         "Enter the unreduced child-care worksheet. See https://github.com/yuorme/tax-visualizer/issues/669.",
@@ -135,6 +185,11 @@ function ratings(env: CreditEnvironment, params: Fields, unnamedRecipients = 0) 
   const rates = group(params["stars-to-multiplier"], "stars-to-multiplier");
   const maximumRate = Math.max(...Object.keys(rates).map(key => number(rates, key, "multiplier")));
   const care = env.input.filingUnit.dependentCare;
+  // A positive ordinary credit for one identified recipient also establishes payment
+  // for the workforce worksheet. A multi-person total cannot allocate fees by child.
+  const lines = federalLines(env.input).additionalLines;
+  const soleRecipient =
+    care?.persons.length === 1 && (lines.careQualifyingPersons ?? 1) === 1 && hasForm2441Lines(lines);
   let multiple = 0;
   let maximum = 0;
   const unnamedRates: number[] = [];
@@ -145,7 +200,8 @@ function ratings(env: CreditEnvironment, params: Fields, unnamedRecipients = 0) 
     if (child.age > ageLimit || (person?.orAgeOnJanuary1 ?? 0) >= ageLimit) continue;
     if (
       person &&
-      (person.residenceTestMet === false || (!netCareExpense(person) && !care?.excludedDependentCareBenefits))
+      (person.residenceTestMet === false ||
+        (!soleRecipient && !netCareExpense(person) && !care?.excludedDependentCareBenefits))
     )
       continue;
     const stars = child.laCertifiedCareStars;

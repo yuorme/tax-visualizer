@@ -1,7 +1,8 @@
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { ohioExemptions, ohioFacts } from "../../../base/regions/mw/ohio.ts";
-import { CoverageError, federalLines, number, requiredCredit, rows } from "../../shared.ts";
+import { nonrefundableCareMatch } from "../../form-2441-match.ts";
+import { CoverageError, number, requiredCredit, rows } from "../../shared.ts";
 import type { CreditInput, CreditRegistry } from "../../types.ts";
 
 function multiple(params: Fields, age: number) {
@@ -206,18 +207,17 @@ const annual: CreditRegistry = {
   "oh-dependent-care-v1": {
     order: 6,
     scope: "filing-unit",
-    calculate: ({ input }, { params }) => {
+    calculate: (env, { params }) => {
+      const { input } = env;
       const magi = input.base.adjustedGrossIncome;
       if (magi >= number(params, "income-through-exclusive", "USD/year")) return { amount: 0 };
-      const lines = federalLines(input).additionalLines;
       const low = magi < number(params, "full-rate-income-through-exclusive", "USD/year");
-      const credit = low ? lines.careTentativeCredit : lines.dependentCareCredit;
       const rate = number(
         params,
         low ? "low-income-federal-tentative-rate" : "middle-income-federal-allowed-rate",
         "fraction",
       );
-      return { amount: Math.round(decimalProduct(credit ?? 0, rate)) };
+      return nonrefundableCareMatch(env, low ? "careTentativeCredit" : "dependentCareCredit", rate);
     },
   },
   "oh-exemption-credit-v2": {

@@ -174,12 +174,23 @@ export function readFilingUnit(base: FilingUnit): FilingUnit {
       eitcQualifyingChild: input(`eitcQualifyingChild-${n}`).checked,
       childTaxCreditQualifyingChild: input(`childTaxCreditQualifyingChild-${n}`).checked,
       otherDependentCreditEligible: input(`otherDependentCreditEligible-${n}`).checked,
+      ...(base.dependents[i]?.neParentOrLegalGuardian !== undefined && {
+        neParentOrLegalGuardian: base.dependents[i].neParentOrLegalGuardian,
+      }),
+      ...(base.dependents[i]?.neQualifyingCareProgram !== undefined && {
+        neQualifyingCareProgram: base.dependents[i].neQualifyingCareProgram,
+      }),
       ...(base.dependents[i]?.dcChildCare && { dcChildCare: base.dependents[i].dcChildCare }),
     };
   });
   const unit = { ...base, filingStatus, adults, dependents };
   if (filingStatus !== base.filingStatus) delete unit.caRenterEligible;
   if (!adults.some(a => a.id === unit.defaultPremiumPayerId)) delete unit.defaultPremiumPayerId;
+  if (count < base.dependents.length && unit.nmPitRc?.qualifyingCare) {
+    const qualifyingCare = { ...unit.nmPitRc.qualifyingCare };
+    for (const child of base.dependents.slice(count)) delete qualifyingCare[child.id];
+    unit.nmPitRc = { ...unit.nmPitRc, qualifyingCare };
+  }
   syncDependentCareWithFilingUnit(base, unit);
   return unit;
 }
