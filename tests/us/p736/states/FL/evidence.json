@@ -1,0 +1,146 @@
+{
+  "year": 2026,
+  "state": "FL",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "p736-hand",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "2025 Schedule A Optional State Sales Tax Tables, Florida 6.00% heading and family-size cells",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry forward the IRS cells. Use household size and wages after Section 125 and traditional deferrals plus pensions, gross Social Security and any excluded dependent-care benefits. Scale the selected cell by 6.98% / 6.00%.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "January 2026 state and weighted local table, Florida row, 6.98% combined"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "2025 ACS B25077, B25090 and B25082, FIPS 12, E001 totals",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use median home value times aggregate taxes paid divided by aggregate housing value. The taxes-paid benchmark incorporates bill relief already reflected in those payments. Renters pay zero direct property tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "VM-2, Florida row, rural and urban mileage by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "VM-4 sheets 1 and 2, Florida row, passenger-car and light-truck shares by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "DL-201, Florida row, 2024 licensed drivers"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "2023 car and light-truck vehicle counts, distance per vehicle and on-road motor gasoline consumption",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Weight 7.7 and 10.0 L/100 km by 9.871 million cars × 13,261 km and 11.506 million light trucks × 15,180 km. Round to 9.0 L/100 km and apply it to 2024 passenger miles per licensed driver with one driver per launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "January and July 2026, federal E4 = $0.184 and Florida D18 = $0.40096 per gallon, including the statewide minimum local-option tax"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-fl-fuel.txt",
+      "line": "Motor fuel section, fuel rates and minimum local-option charge"
+    },
+    {
+      "fields": ["property"],
+      "file": "p771-fl-homestead.txt",
+      "line": "Section 196.031(1)(b), 2026 indexed maximum of $26,411 on assessed value above $50,000"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sa-fix-fl-senior.txt",
+      "line": "Section 196.075 summary and 2026 $38,686 household income limit. County option up to $50,000 applies only to the adopting levy.",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume a qualifying owner in an adopting county, $30,000 prior qualifying income, ten years at the homestead and $250,000 assessed value. Use 5 county mills and 8 school mills.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-sa-fl-no-income.txt",
+      "line": "Page 3, Other Taxes and Fees, Florida does not impose personal income tax"
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p4-sa-local-assumptions.txt",
+      "line": "Authorized P4-SA benchmark, nonlisted local employee charges",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use zero for county and city wage taxes under the launch benchmark for Florida.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["fl-employee-program-default"],
+      "file": "p4-sa-fl-ui.txt",
+      "line": "Reemployment Tax Rate Information, 2026 employer contributions"
+    },
+    {
+      "fields": ["fl-employee-program-default"],
+      "file": "p4-sc-leave-inventory.txt",
+      "line": "CRS September 2026 state temporary disability and paid family and medical leave program inventories"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p717-p505-worksheet-2-2.txt",
+      "line": "Pub. 505 Worksheet 2-2, taxable Social Security benefit calculation"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Rev. Proc. 2025-32, Sections 4.01 and 4.14, 2026 brackets and standard deductions"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-schedule-1a.txt",
+      "line": "2026 Schedule 1-A Part V, age, SSN and income requirements for the $6,000 enhanced senior deduction"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-tax-table.txt",
+      "line": "2026 Tax Table, $40,650 to $40,700 joint row gives $4,385 for the app's table comparison"
+    },
+    {
+      "fields": ["employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "2026 Pub. 15, employee Social Security at 6.2% and Medicare at 1.45%"
+    }
+  ],
+  "probes": [
+    {
+      "id": "FL/mfj-senior-working/owner",
+      "source": {
+        "file": "p4-sa-fix-fl-senior.txt",
+        "line": "Section 196.075 county senior exemption and school millage exclusion"
+      },
+      "calculation": "On the assumed $250,000 assessment, county tax is ($250,000 − $25,000 − $26,411 − $50,000) × 0.005 = $742.945. The school levy is ($250,000 − $25,000) × 0.008 = $1,800, for a single net bill of $2,542.945. With $55,000 wages and $30,000 gross Social Security, taxable benefits cap at $25,500. Federal taxable income is $80,500 − $33,850 − $6,000 = $40,650. The bracket benchmark gives $2,480 + 12% × $15,850 = $4,382. Employee FICA is $55,000 × 7.65% = $4,207.50. Use $85,000 and two people for sales, yielding $956 × 6.98 / 6.00 = $1,112.1467. FHWA passenger mileage is 226,860.5333 million / 17,137,725 drivers. Two drivers at 9.0 L/100 km use 1,013.010716 gallons, giving $186.3940 federal and $406.1768 Florida fuel tax. State and local income and state employee payroll are zero. Sum the bill and charges once.",
+      "signedUSD": 12837.1625
+    }
+  ],
+  "digest": "caeb911ad8f2371eb49f21b64fa5985be28cfb12fbced66264f219cb45316833"
+}
