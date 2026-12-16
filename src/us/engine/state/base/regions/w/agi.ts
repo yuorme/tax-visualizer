@@ -1,4 +1,5 @@
-import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
+import { federallyClaimable, outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
+import { totalIncomeWages } from "../../../../wage-arithmetic.ts";
 import { applyCareRange } from "../../care-deductions.ts";
 import {
   amount,
@@ -31,6 +32,7 @@ import {
   section68,
   standard,
 } from "./common.ts";
+import { hawaiiAdjustments } from "./hawaii.ts";
 import { oregonRetirement } from "./oregon.ts";
 import { retirement, retirementBase } from "./retirement.ts";
 
@@ -142,11 +144,11 @@ export const idaho: StateBaseFormula = context => {
 };
 
 /** Hawaii and Oregon have their own sourced cash-gift and medical parameters. */
-function cashGifts(context: BaseRuleContext, floorKey: string) {
+function cashGifts(context: BaseRuleContext, floorKey: string, agi = federalLines(context.input).adjustedGrossIncome) {
   const { input, program } = context;
   return cashGiftDeduction(
     amount(input.quantities.annualCharitableGifts, "gifts"),
-    Math.round(federalLines(input).adjustedGrossIncome),
+    Math.round(agi),
     number(program.params, "cash-charity-agi-cap", "fraction"),
     number(program.params, floorKey, "fraction"),
   );
@@ -157,14 +159,25 @@ export const hawaii: StateBaseFormula = context => {
   const p = program.params;
   requireElection(input.elections.state, ["standard", "itemized"]);
   const income = conformWages(input, conforming);
+  const { subtraction, exemptions } = hawaiiAdjustments(context);
+  income.adjustedGrossIncome -= subtraction;
+  income.subtractions += subtraction;
+  // N-11 line 23 caps a dependent's basic deduction at the larger of earned income and the minimum.
+  const full = byStatus(p, "standard-deduction", input.filingUnit.filingStatus);
+  const basic = input.filingUnit.adults.some(federallyClaimable)
+    ? Math.min(
+        full,
+        Math.max(number(p, "dependent-standard-minimum", "USD/year"), Math.round(totalIncomeWages(input.workers))),
+      )
+    : full;
   let deduction: number;
   let lines = {};
   if (input.elections.state === "standard") {
     deduction =
-      byStatus(p, "standard-deduction", input.filingUnit.filingStatus) +
+      basic +
       Math.min(
         amount(input.quantities.annualCharitableGifts, "gifts"),
-        income.adjustedGrossIncome * number(p, "cash-charity-agi-cap", "fraction"),
+        Math.max(0, income.adjustedGrossIncome) * number(p, "cash-charity-agi-cap", "fraction"),
         byStatus(p, "nonitemizer-charity-limit", input.filingUnit.filingStatus),
       );
   } else {
@@ -173,9 +186,10 @@ export const hawaii: StateBaseFormula = context => {
       Math.round(medicalExpenses(input)),
       Math.round(income.adjustedGrossIncome * number(p, "medical-floor", "fraction")),
     );
-    const charity = cashGifts(context, "cash-charity-agi-floor");
+    const charity = cashGifts(context, "cash-charity-agi-floor", income.adjustedGrossIncome);
     const tax =
-      income.adjustedGrossIncome < byStatus(p, "income-sales-itemization-agi-cutoff", input.filingUnit.filingStatus)
+      Math.round(federalLines(input).adjustedGrossIncome) <
+      byStatus(p, "income-sales-itemization-agi-cutoff", input.filingUnit.filingStatus)
         ? electedTax(context)
         : 0;
     const total =
@@ -193,7 +207,7 @@ export const hawaii: StateBaseFormula = context => {
       number(p, "itemized-reduction-cap", "fraction"),
     );
     deduction = limited.deduction;
-    if (deduction < byStatus(p, "standard-deduction", input.filingUnit.filingStatus)) {
+    if (deduction < basic) {
       throw new CoverageError("elections.state", "N-11 directs ordinary filers with smaller itemization to standard");
     }
     lines = {
@@ -203,10 +217,7 @@ export const hawaii: StateBaseFormula = context => {
       itemizedReduction: limited.reduction,
     };
   }
-  const perPerson = number(p, "exemption-per-person", "USD/year");
-  return [
-    makeBase(input, { ...income, deduction, exemptions: dependentExemptions(input, perPerson, perPerson) }, lines),
-  ];
+  return [makeBase(input, { ...income, deduction, exemptions }, lines)];
 };
 
 export const oregon: StateBaseFormula = context => {

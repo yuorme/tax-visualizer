@@ -143,7 +143,7 @@ function calculateBar(
     scenario.homeOverrides?.propertyReliefAlreadyIncluded === false;
   const ownerRelief = senior || grossWisconsin || ["US-GA", "US-NC", "US-SC"].includes(jurisdiction);
   const seniorProgram =
-    ownerRelief || jurisdiction === "US-CA" || jurisdiction === "US-CO" || jurisdiction === "US-MO"
+    ownerRelief || ["US-CA", "US-CO", "US-HI", "US-MO"].includes(jurisdiction)
       ? seniorHouseholdProgram(data, filingUnit)
       : undefined;
   const freezeAge =
@@ -154,6 +154,12 @@ function calculateBar(
   const mayHaveOwnerRelief =
     freezeAge === undefined
       ? ownerRelief ||
+        (jurisdiction === "US-HI" &&
+          seniorProgram &&
+          (!scenario.seniorResidence ||
+            filingUnit.adults.some(
+              a => a.hiDisability || a.age >= number(seniorProgram.params, "first-county-age", "years"),
+            ))) ||
         // The working-age launch proxy assumes no base transfer. An explicit gross bill
         // overrides that assumption and is always repriced in priceWestReturn.
         (jurisdiction === "US-CA" &&

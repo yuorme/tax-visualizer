@@ -24,6 +24,7 @@ export const rules: StateBaseRegistry = {
   "co-federal-taxable-base": ordinary(colorado),
   "co-federal-taxable-base-v2": ordinary(colorado),
   "hi-resident-base": ordinary(hawaii),
+  "hi-resident-base-v2": ordinary(hawaii),
   "id-resident-base": ordinary(idaho),
   "id-resident-base-v2": ordinary(idaho),
   "id-aftertax-health-deduction": "component",

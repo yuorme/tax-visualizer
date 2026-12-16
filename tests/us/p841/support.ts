@@ -26,7 +26,7 @@ export function scenario(home: "US-CA" | "US-OR", wage: number, age = 70, joint 
 }
 
 // Keep the reported federal lines fixed while removing only the state facts under test.
-export function filed(s: UsScenario, ref: UsScenario = s) {
+export function filed(s: UsScenario, ref: UsScenario = s, state?: "itemized" | "standard") {
   const { income } = actual(ref);
   const { quantities, results } = calculateHousehold(s, data(s));
   assert.ok(quantities.workers.status === "complete");
@@ -41,7 +41,7 @@ export function filed(s: UsScenario, ref: UsScenario = s) {
       propertyReliefAlreadyIncluded:
         s.homeOverrides?.propertyReliefAlreadyIncluded ?? inputs.propertyReliefAlreadyIncluded,
     },
-    elections: income.elections,
+    elections: { ...income.elections, state: state ?? income.elections.state },
     pass: "final" as const,
     federal: { pass: "final" as const, lines: income.federal },
     federalTaxSubtraction: income.stateReturn.bases[0].federalTaxSubtraction,
