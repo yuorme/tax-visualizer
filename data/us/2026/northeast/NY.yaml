@@ -421,8 +421,8 @@ incomeTax:
           vintage: "2026"
           basis: derived
           estimated: true
-          derivation: Resident table in the first bracket. Other brackets use the estimated-payment schedule
-            and recapture. Table rounding can differ below the schedule threshold.
+          derivation: Resident table for first-bracket pension returns. Other returns retain the estimated-payment
+            schedule and recapture. Table rounding can differ below the schedule threshold.
         filingStatuses:
           - single
           - married-filing-separately
@@ -966,7 +966,7 @@ incomeTax:
               vintage: "2026"
               basis: published
               estimated: false
-          resident-table-fallback: Use the estimated-payment schedule above the first bracket.
+          resident-table-fallback: Keep the estimated-payment schedule outside first-bracket pension returns.
           first-bracket-table: &ny-first-bracket
             fields:
               zero-through-exclusive: { status: available, value: 13, unit: USD/year, evidence: &ny-table { sources: [p858-ny-table], vintage: "2026", basis: published, estimated: false } }
@@ -985,8 +985,8 @@ incomeTax:
           vintage: "2026"
           basis: derived
           estimated: true
-          derivation: Resident table in the first bracket. Other brackets use the estimated-payment schedule
-            and recapture. Table rounding can differ below the schedule threshold.
+          derivation: Resident table for first-bracket pension returns. Other returns retain the estimated-payment
+            schedule and recapture. Table rounding can differ below the schedule threshold.
         filingStatuses:
           - head-of-household
         params:
@@ -1529,7 +1529,7 @@ incomeTax:
               vintage: "2026"
               basis: published
               estimated: false
-          resident-table-fallback: Use the estimated-payment schedule above the first bracket.
+          resident-table-fallback: Keep the estimated-payment schedule outside first-bracket pension returns.
           first-bracket-table: *ny-first-bracket
       - id: ny-schedule-married-filing-jointly
         program: ny-schedule-recapture-v2
@@ -1544,8 +1544,8 @@ incomeTax:
           vintage: "2026"
           basis: derived
           estimated: true
-          derivation: Resident table in the first bracket. Other brackets use the estimated-payment schedule
-            and recapture. Table rounding can differ below the schedule threshold.
+          derivation: Resident table for first-bracket pension returns. Other returns retain the estimated-payment
+            schedule and recapture. Table rounding can differ below the schedule threshold.
         filingStatuses:
           - married-filing-jointly
         params:
@@ -2139,7 +2139,7 @@ incomeTax:
               vintage: "2026"
               basis: published
               estimated: false
-          resident-table-fallback: Use the estimated-payment schedule above the first bracket.
+          resident-table-fallback: Keep the estimated-payment schedule outside first-bracket pension returns.
           first-bracket-table: *ny-first-bracket
   credits:
     status: available

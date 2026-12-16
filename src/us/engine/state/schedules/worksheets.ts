@@ -32,6 +32,7 @@ export function recaptureTax(p: Program, input: ScheduleInput): Amounts {
   let basis = income;
   if (
     p.program === "ny-schedule-recapture-v2" &&
+    input.filingUnit.adults.some(a => a.annualQualifyingPension) &&
     income < number(rows(params.brackets)[1].from) &&
     rule &&
     agi <= number(rule["agi-over"])

@@ -619,10 +619,14 @@ test("NY resident table first bracket, all printed bands and filing columns", ()
     ["married-filing-jointly", 17150, 3],
     ["head-of-household", 12800, 4],
   ] as const) {
-    const x = filed(
-      household(ny, { status, wages: status === "married-filing-jointly" ? [30000, 0] : [30000], entries: noRent }),
-      30000,
-    );
+    const s = household(ny, {
+      status,
+      wages: status === "married-filing-jointly" ? [23000, 0] : [23000],
+      entries: noRent,
+      adultAge: 70,
+    });
+    Object.assign(s.filingUnit.adults[0], { annualQualifyingPension: 7000, nyPension: "ordinary" });
+    const x = filed(s, 30000);
     const [base] = unwrap(calculateStateBase(x));
     let next = 0;
     for (const row of rows) {
