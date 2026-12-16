@@ -12,7 +12,7 @@ import type {
   StateBaseFormula,
   StateBaseRuleWithCandidates,
 } from "../../types.ts";
-import { pensionChoices } from "./retirement.ts";
+import { familyIncomeGap, missingFamilyIncome, pensionChoices } from "./retirement.ts";
 
 function value<T>(result: Covered<T>) {
   if (result.status === "incomplete") throw new CoverageError(result.gaps[0].path, result.gaps[0].reason);
@@ -68,7 +68,8 @@ export function filedPensionContext(
       ? bill.value
       : 0;
   const choices = pensionChoices(input.filingUnit, input.jurisdictionInputs, program);
-  if (!gross && choices.length === 1) return context;
+  const family = missingFamilyIncome(input.filingUnit, input.data.jurisdiction);
+  if (!gross && choices.length === 1 && !family) return context;
   const oklahomaOwner = input.data.jurisdiction === "US-OK" && input.quantities.tenure === "owner";
   // Filed federal lines are fixed. Of these three states only Oklahoma offsets
   // the bill, dollar for dollar up to the cap. Net payment is nondecreasing.
@@ -79,12 +80,13 @@ export function filedPensionContext(
   let ordinary: BaseRuleContext | undefined;
   for (const southCentralPensions of choices) {
     for (const { annualOwnerTax, value } of payments) {
-      for (const okMaximumRefund of oklahomaOwner ? [false, true] : [false]) {
+      for (const alternate of oklahomaOwner || family ? [false, true] : [false]) {
         const jurisdictionInputs = {
           ...input.jurisdictionInputs,
           annualOwnerTax,
           southCentralPensions,
-          okMaximumRefund,
+          okMaximumRefund: oklahomaOwner && alternate,
+          laOverFamilyLimit: family && alternate,
         };
         const variant = { ...context, input: { ...input, jurisdictionInputs } };
         ordinary ??= variant;
@@ -97,6 +99,7 @@ export function filedPensionContext(
         low = Math.min(low, tax + value);
         high = Math.max(high, tax + value);
         if (high - low > materiality.annualTaxUsd) {
+          if (family && alternate) throw new CoverageError(familyIncomeGap.path, familyIncomeGap.reason);
           if (gross)
             throw new CoverageError("annualPropertyBill", "Enter the final bill after homestead relief (#794)");
           throw new CoverageError("annualQualifyingPension", "Identify the pension type for each recipient (#696)");

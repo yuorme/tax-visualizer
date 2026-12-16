@@ -30,6 +30,15 @@ function pensionType(adult: Adult, state: Jurisdiction) {
   if (state === "US-MS") return adult.msPension;
 }
 
+export function missingFamilyIncome(unit: FilingUnit, state: Jurisdiction) {
+  return state === "US-LA" && unit.laOtherFamilyIncome === undefined && unit.adults.some(a => a.laHomeAdaptations);
+}
+
+export const familyIncomeGap = {
+  path: "laOtherFamilyIncome",
+  reason: "Confirm other gross family receipts for Louisiana Schedule E 49E, including zero (#794)",
+};
+
 type Pensions = NonNullable<JurisdictionInputs["southCentralPensions"]>;
 
 /** Both standalone and household returns must test the same possible payment types per recipient. */

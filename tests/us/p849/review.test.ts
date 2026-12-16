@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
+import type { StateTaxBase } from "../../../src/us/contracts/stages.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateBase, stateBaseCandidates } from "../../../src/us/engine/state/base/index.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
@@ -10,6 +11,8 @@ import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { complete, inputFor } from "../p6a-sc/helpers.ts";
 import { child, household, year } from "../p414-midwest/production.ts";
 import g from "./review.json" with { type: "json" };
+
+import r from "./round2.json" with { type: "json" };
 
 const status = "married-filing-jointly";
 const options = { federalData: year.federal };
@@ -41,6 +44,9 @@ function taxes(input: ReturnType<typeof filed>, split = false) {
   const bases = complete(
     calculateStateBase(input, { ...options, filing: split ? "separate-on-one-return" : "federal-unit" }),
   );
+  return credits(input, bases);
+}
+function credits(input: ReturnType<typeof filed>, bases: readonly StateTaxBase[]) {
   const selectedUnits = bases.map(base => ({ base, schedule: complete(calculateStateSchedule({ ...input, base })) }));
   const credit = createStateCreditCalculator({ ...options, selectedUnits });
   return selectedUnits.map(unit => credit({ ...input, ...unit }));
@@ -66,9 +72,16 @@ for (const path of paths) {
   const standalone = path === "filed" || path === "preliminary";
   const load = (s: UsScenario) => (path === "saved" ? restore(s) : s);
   const input = (s: UsScenario, agi?: number) => filed(s, path === "preliminary", agi);
+  function candidateTax(s: UsScenario, agi?: number) {
+    const i = input(s, agi);
+    const [candidate] = complete(stateBaseCandidates(i, options));
+    return credits(i, candidate.bases)[0];
+  }
   function check(s: UsScenario, expected: number, agi?: number) {
-    if (standalone) assert.equal(complete(taxes(input(s, agi))[0]).netIncomeTax, expected);
-    else
+    if (standalone) {
+      assert.equal(complete(taxes(input(s, agi))[0]).netIncomeTax, expected);
+      if (s.home === "US-OK") assert.equal(complete(candidateTax(s, agi)).netIncomeTax, expected);
+    } else
       assert.equal(
         complete(bar(load(s)).incomeTax).stateTaxes.reduce((v, t) => v + t.netIncomeTax, 0),
         expected,
@@ -78,7 +91,148 @@ for (const path of paths) {
     const result = standalone ? taxes(input(s))[0] : bar(load(s)).incomeTax;
     assert.equal(result.status, "incomplete");
     assert.match(JSON.stringify(result), new RegExp(key));
+    if (standalone && s.home === "US-OK") {
+      const candidate = candidateTax(s);
+      assert.equal(candidate.status, "incomplete");
+      assert.equal(candidate.gaps[0].path, key);
+    }
   }
+  test(`${path} KY claimant after Schedule P and M`, () => {
+    const s = household("US-KY", { wages: [0], adultAge: 70 });
+    const a = s.filingUnit.adults[0];
+    Object.assign(a, { claimableAsDependent: true, annualQualifyingPension: 5000, kyExemptPension: 0 });
+    check(s, r.ky.zero, 5000);
+    if (standalone) assert.equal(stateBaseCandidates(input(s, 5000), options).status, "complete");
+    else assert.equal(bar(load(s)).tax.netYearlyTax, r.ky.zero);
+  });
+  for (const home of ["US-LA", "US-OK"] as const)
+    test(`${path} ${home} claimable pension fully excluded`, () => {
+      const s = household(home, { wages: [0], adultAge: 70 });
+      Object.assign(s.filingUnit.adults[0], { claimableAsDependent: true, annualQualifyingPension: 5000 });
+      s.filingUnit.okSalesClaim = "excluded";
+      check(s, 0, 5000);
+      if (!standalone) assert.equal(bar(load(s)).tax.netYearlyTax, 0);
+    });
+  if (standalone) {
+    for (const candidates of [false, true]) {
+      test(`${path} KY line 5 by adult, candidates ${candidates}`, () => {
+        const s = household("US-KY", { status, wages: [50000, 0], adultAge: 50 });
+        const [worker, pensioner] = s.filingUnit.adults;
+        Object.assign(pensioner, { age: 70, annualQualifyingPension: 31200, kyExemptPension: 31200 });
+        for (let n = 0; n < 2; n++) {
+          const i = input(s, 77200);
+          const split = { ...options, filing: "separate-on-one-return" as const };
+          const unallocated = candidates ? stateBaseCandidates(i, options) : calculateStateBase(i, split);
+          assert.equal(unallocated.status, "incomplete");
+          assert.equal(unallocated.gaps[0].path, "kyFederalAgiByAdult");
+          const wrong = { ...split, kyFederalAgiByAdult: { [worker.id]: 50000, [pensioner.id]: 31200 } };
+          assert.equal(calculateStateBase(i, wrong).status, "incomplete");
+          i.workers = [...i.workers].reverse();
+          for (const [idx, wages] of [50000, 46000].entries()) {
+            const allocation = { kyFederalAgiByAdult: { [worker.id]: wages, [pensioner.id]: 77200 - wages } };
+            const bases = candidates
+              ? [...complete(stateBaseCandidates(i, { ...options, ...allocation }))][1].bases
+              : complete(calculateStateBase(i, { ...split, ...allocation }));
+            const state = credits(i, bases).reduce((sum, t) => sum + complete(t).netIncomeTax, 0);
+            assert.equal(state, r.ky.combined[idx]);
+          }
+          s.filingUnit.adults.reverse();
+        }
+      });
+      test(`${path} LA filed interest and gross before IRA, candidates ${candidates}`, () => {
+        const s = household("US-LA", { wages: [16000], adultAge: 66 });
+        for (const [idx, agi] of [19000, 17000].entries()) {
+          const i = input(s, agi);
+          const lines = i.federal.pass === "final" ? i.federal.lines : i.federal.linesBeforeIncomeTaxSalt;
+          if (idx) lines.additionalLines = { ...lines.additionalLines, federalGrossIncome: 19000 };
+          const bases = candidates
+            ? [...complete(stateBaseCandidates(i, options))][0].bases
+            : complete(calculateStateBase(i, options));
+          assert.equal(complete(credits(i, bases)[0]).netIncomeTax, r.la.interest[idx]);
+        }
+      });
+    }
+  }
+  test(`${path} LA 49E needs material family receipts in either order`, () => {
+    const s = household("US-LA", {
+      status,
+      wages: [25000, 25000],
+      tenure: "owner",
+      overrides: { annualPropertyBill: 1300, propertyReliefAlreadyIncluded: true },
+    });
+    const claimant = s.filingUnit.adults[1];
+    claimant.legallyBlind = true;
+    for (let n = 0; n < 2; n++) {
+      delete s.filingUnit.laOtherFamilyIncome;
+      claimant.laHomeAdaptations = 5000;
+      if (standalone) {
+        for (const f of [calculateStateBase, stateBaseCandidates]) {
+          const result = f(input(s), options);
+          assert.equal(result.status, "incomplete");
+          assert.equal(result.gaps[0].path, "laOtherFamilyIncome");
+        }
+      } else gap(s, "laOtherFamilyIncome");
+      for (const receipts of [0, 1]) {
+        s.filingUnit.laOtherFamilyIncome = receipts;
+        check(s, r.la.adapted[receipts]);
+        if (!standalone) assert.equal(bar(load(s)).tax.netYearlyTax, r.la.total[receipts]);
+      }
+      delete s.filingUnit.laOtherFamilyIncome;
+      if (standalone) {
+        // The extra dollar is taxable interest on the return itself. Family income already fails.
+        check(s, r.la.adapted[1], 50001);
+      }
+      claimant.laHomeAdaptations = 500;
+      check(s, r.la.small);
+      s.filingUnit.adults.reverse();
+    }
+  });
+  test(`${path} OK 538-H working-age owner with missing disability claim`, () => {
+    const s = confirmed(owner("US-OK", 0, 500, 60));
+    Object.assign(s.filingUnit, { okSalesClaim: "excluded", okOtherReceipts: 10000 });
+    gap(s, "okPropertyClaim");
+    for (const [idx, claim] of (["excluded", "eligible"] as const).entries()) {
+      s.filingUnit.okPropertyClaim = claim;
+      check(s, r.ok.property[idx] - 500);
+      if (!standalone) assert.equal(bar(load(s)).tax.netYearlyTax, r.ok.property[idx]);
+    }
+    delete s.filingUnit.okPropertyClaim;
+    assert.ok(s.homeOverrides);
+    s.homeOverrides.annualPropertyBill = 115;
+    check(s, 0);
+    s.homeOverrides.annualPropertyBill++;
+    gap(s, "okPropertyClaim");
+  });
+  test(`${path} OK 538-H does not assume current EIC was received`, () => {
+    const s = owner("US-OK", 11950, 500, 45);
+    s.filingUnit.okEitcReceived = { federal: 0, oklahoma: 0 };
+    if (standalone) {
+      const i = input(s);
+      const lines = i.federal.pass === "final" ? i.federal.lines : i.federal.linesBeforeIncomeTaxSalt;
+      lines.earnedIncomeCredit = 500;
+      const result = taxes(i)[0];
+      assert.equal(result.status, "incomplete");
+      assert.equal(result.gaps[0].path, "okPropertyClaim");
+    } else gap(s, "okPropertyClaim");
+  });
+  test(`${path} OK 538-S dependent domicile controls ceiling and headcount`, () => {
+    const s = confirmed(
+      household("US-OK", { adultAge: 64, wages: [30000], dependents: [child(30, { monthsInHome: 7 })] }),
+    );
+    const d = s.filingUnit.dependents[0];
+    gap(s, "okSalesResident");
+    for (const [idx, resident] of [false, true].entries()) {
+      d.okSalesResident = resident;
+      check(s, r.ok.sales[idx]);
+      if (!standalone) assert.equal(bar(load(s)).tax.netYearlyTax, r.ok.total[idx]);
+    }
+    delete d.okSalesResident;
+    d.monthsInHome = 0;
+    s.filingUnit.adults[0].age = 70;
+    gap(s, "okSalesResident");
+    d.eligibleSsn = false;
+    check(s, r.ok.sales[0] - 40);
+  });
   test(`${path} KY combined filing before subtractions`, () => {
     const s = household("US-KY", { status, wages: [50000, 0], adultAge: 50 });
     const a = s.filingUnit.adults[1];
@@ -170,6 +324,7 @@ for (const path of paths) {
     const s = owner("US-LA", 40000, 1300, 50);
     const a = s.filingUnit.adults[0];
     a.legallyBlind = true;
+    s.filingUnit.laOtherFamilyIncome = 0;
     Object.assign(a, { laHomeAdaptations: 5000 });
     check(s, g.la.adapted);
     if (!standalone) assert.equal(bar(load(s)).tax.netYearlyTax, g.la.total);
@@ -215,11 +370,16 @@ for (const path of paths) {
   });
   test(`${path} OK dependent residence and SSN independent of 511`, () => {
     const s = confirmed(
-      household("US-OK", { adultAge: 70, wages: [35000], dependents: [child(30, { monthsInHome: 0 })] }),
+      household("US-OK", {
+        adultAge: 70,
+        wages: [35000],
+        dependents: [child(30, { monthsInHome: 0, okSalesResident: false })],
+      }),
     );
     const d = s.filingUnit.dependents[0];
     check(s, g.ok.away);
     if (!standalone) assert.equal(bar(load(s)).tax.netYearlyTax, g.ok.awayTotal);
+    delete d.okSalesResident;
     d.monthsInHome = 12;
     d.eligibleSsn = false;
     check(s, g.ok.away);
@@ -233,7 +393,11 @@ for (const path of paths) {
   });
   test(`${path} OK adult dependent at $25,000`, () => {
     const s = confirmed(
-      household("US-OK", { adultAge: 70, wages: [25000], dependents: [child(30, { monthsInHome: 0 })] }),
+      household("US-OK", {
+        adultAge: 70,
+        wages: [25000],
+        dependents: [child(30, { monthsInHome: 0, okSalesResident: false })],
+      }),
     );
     const relief = () =>
       (standalone ? complete(taxes(input(s))[0]) : complete(bar(load(s)).incomeTax).stateTaxes[0]).returnLines[
@@ -303,6 +467,9 @@ for (const path of paths) {
 
 test("LA adaptation editor saves per claimant", () => {
   const s = owner("US-LA", 40000, 1300, 50);
+  const family = editor(s, "laOtherFamilyIncome");
+  assert.ok(family?.set);
+  family.set("0");
   const field = editor(s, "laHomeAdaptations-1");
   assert.ok(field?.set);
   field.set("5000");

@@ -7,11 +7,11 @@ import type { CreditComponentDefinition, CreditEnvironment } from "../../types.t
 
 // Both forms round each source line separately. Include Medicare and other untaxed
 // receipts. A state subtraction on 511-A does not remove the original payment.
-function income({ input, applied }: CreditEnvironment) {
+function income({ input, applied }: CreditEnvironment, property = false) {
   const unit = input.filingUnit;
   const personal =
     !input.jurisdictionInputs.okLaunchClaims &&
-    (unit.adults.some(outsideWorkingAgeCoverage) || !!unit.okPropertyClaim || !!unit.okSalesClaim);
+    (property || unit.adults.some(outsideWorkingAgeCoverage) || !!unit.okPropertyClaim || !!unit.okSalesClaim);
   // Only legacy wage profiles use the current award as a proxy. Else missing
   // receipts are zero for the lower bound, never evidence of an actual payment.
   const proxy = !personal && !input.jurisdictionInputs.okLaunchClaims;
@@ -46,9 +46,17 @@ export const okSales: CreditComponentDefinition = {
     if (gross > raised) return { amount: 0 };
     // The 511 exemption alone does not establish full-year residence or a 538-S SSN.
     const fullYear = number(params, "full-year-months", "months");
-    const dependents = claimedDependents(env.input).filter(
-      d => d.eligibleSsn && (d.okSalesResident ?? (d.monthsInHome === fullYear || (d.age === 0 && d.monthsInHome > 0))),
-    ).length;
+    let dependents = 0;
+    for (const d of claimedDependents(env.input)) {
+      if (!d.eligibleSsn || d.okSalesResident === false) continue;
+      // Months elsewhere do not distinguish another Oklahoma home from another state.
+      if (d.okSalesResident === undefined && d.monthsInHome !== fullYear && !(d.age === 0 && d.monthsInHome > 0))
+        throw new CoverageError(
+          "okSalesResident",
+          "Confirm Oklahoma domicile all year or since birth for 538-S (#794)",
+        );
+      dependents++;
+    }
     const senior = unit.adults.some(a => a.age >= number(params, "senior-age", "years"));
     const extended = dependents > 0 || senior || unit.okSalesClaim === "disability";
     const basic = number(params, "gross-household-income-maximum", "USD/year");
@@ -69,7 +77,7 @@ export const okProperty: CreditComponentDefinition = {
   calculate: (env, { params }) => {
     const { filingUnit: unit, quantities, jurisdictionInputs } = env.input;
     if (quantities.tenure !== "owner" || unit.okPropertyClaim === "excluded") return { amount: 0 };
-    const { gross, missingEic } = income(env);
+    const { gross, missingEic } = income(env, true);
     if (gross > number(params, "household-income-maximum", "USD/year")) return { amount: 0 };
     const paid = Math.round(amount(jurisdictionInputs.annualOwnerTax, "annualPropertyBill"));
     const excess = paid - roundProduct(gross, number(params, "income-share", "fraction"));

@@ -215,12 +215,6 @@ export function createStateCreditCalculator(
             throw new CoverageError(program.id, "Credit appears more than once across income and housing programs");
           ids.add(program.id);
           if (unmodelled(program)) continue;
-          if (
-            program.program === "ok-538-h-v1" &&
-            !input.filingUnit.okPropertyClaim &&
-            !input.filingUnit.adults.some(outsideWorkingAgeCoverage)
-          )
-            continue;
           // Schedule SB line 16 bars every Form 1 and Schedule H credit on this election.
           if (input.data.jurisdiction === "US-WI" && input.base.returnLines.wiRestrictedRetirement) continue;
           const care = input.filingUnit.dependentCare;
@@ -306,6 +300,15 @@ export function createStateCreditCalculator(
         const claimant =
           component.scope === "state-unit" || input.base.adultIds.includes(input.filingUnit.adults[0].id);
         const result = claimant ? component.calculate(environment, trackedProgram) : { amount: 0 };
+        // Keep the legacy wage ledger only after bounding the disability alternative.
+        if (
+          program.program === "ok-538-h-v1" &&
+          !result.amount &&
+          !result.assumption &&
+          !input.filingUnit.okPropertyClaim &&
+          !input.filingUnit.adults.some(outsideWorkingAgeCoverage)
+        )
+          continue;
         const bill = result.deferredPropertyBill;
         const entitlement = bill
           ? bill.entitlement.status === "complete"

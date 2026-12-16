@@ -17,7 +17,7 @@ import { rules as southAtlantic } from "./regions/sa/index.ts";
 import { retirementBases } from "./regions/sa/retirement.ts";
 import { filedPensionContext } from "./regions/sc/filed.ts";
 import { rules as southCentral } from "./regions/sc/index.ts";
-import { southCentralRetirement as retirementPrograms } from "./regions/sc/retirement.ts";
+import { residentIncome, southCentralRetirement as retirementPrograms } from "./regions/sc/retirement.ts";
 import { rules as west } from "./regions/w/index.ts";
 import { westPensionType } from "./regions/w/retirement.ts";
 import { byStatus, CoverageError, covered, federalLines, makeBase, number, requireElection } from "./shared.ts";
@@ -138,6 +138,11 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
             ["ky-resident-base-v2", "la-resident-base-v2", "ok-resident-base-v2"].includes(p.program),
         );
       const status = input.filingUnit.filingStatus;
+      // Schedule M and its LA/OK counterparts can establish zero before dependent treatment matters.
+      const income =
+        base && ["ky-resident-base-v2", "la-resident-base-v2", "ok-resident-base-v2"].includes(base.program)
+          ? residentIncome({ input, options, program: base, programs: [base] }).income.adjustedGrossIncome
+          : federalLines(input).adjustedGrossIncome;
       const allowance = !base
         ? 0
         : base.program === "ky-resident-base-v2"
@@ -152,8 +157,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
         !base ||
         input.filingUnit.dependentCare ||
         federalLines(input).earnedIncomeCredit ||
-        federalLines(input).adjustedGrossIncome >
-          (input.filingUnit.adults.some(outsideWorkingAgeCoverage) ? allowance : 0)
+        income > (input.filingUnit.adults.some(outsideWorkingAgeCoverage) ? allowance : 0)
       )
         throw new CoverageError("claimableAsDependent", "Resident dependent-filer treatment needs verification (#664)");
     }

@@ -1286,7 +1286,7 @@ export function fieldsFor(
         unit.laOtherFamilyIncome,
         undefined,
         v => setOptional(unit, "laOtherFamilyIncome", v),
-        "For adapted homes, add family income beyond taxable wages, taxable pensions and gross benefits, including receipts of other family members. Blank assumes zero.",
+        "For adapted homes, add family income beyond taxable wages, taxable pensions and gross benefits, including receipts of other family members. Enter zero if none.",
       );
     }
     if (s.home === "US-OK" || view.destination === "US-OK") {
@@ -1310,13 +1310,13 @@ export function fieldsFor(
           `okSalesResident-${i + 1}`,
           `Dependent ${i + 1} Oklahoma full-year residence`,
           dependent.okSalesResident?.toString(),
-          "Use months in home",
+          "Unconfirmed",
           [
             ["true", "Yes"],
             ["false", "No"],
           ],
           v => setOptional(dependent, "okSalesResident", v === "" ? undefined : v === "true"),
-          "For 538-S only, confirm Oklahoma domicile all year or since birth. Blank assumes full residence only for a full year in the home or a newborn living there. A federal claim and eligible SSN are also required.",
+          "For 538-S only, confirm Oklahoma domicile all year or since birth. Confirm domicile separately for part-year or absent household members. A full year in the home or a newborn living there counts unless overridden. A federal claim and eligible SSN are also required.",
           true,
         );
       if (s.tenure === "owner")

@@ -46,9 +46,17 @@ export const louisiana: StateBaseFormula = context => {
   );
   // Chart A counts taxable benefits before above-the-line adjustments. Schedule E 49E
   // uses gross family receipts instead, including income outside this filing unit.
-  const federalGrossIncome = decimalSum(wagesAndPensions, ...benefits.map(b => b.taxable));
-  if (resident && unit.adults.some(a => a.laHomeAdaptations)) {
-    const family = decimalSum(wagesAndPensions, ...benefits.map(b => b.gross), unit.laOtherFamilyIncome ?? 0);
+  const federalGrossIncome = Math.max(
+    decimalSum(wagesAndPensions, ...benefits.map(b => b.taxable)),
+    federal.adjustedGrossIncome,
+    finiteAmount(federal.additionalLines.federalGrossIncome ?? 0, "federalGrossIncome"),
+  );
+  if (resident && !input.jurisdictionInputs.laOverFamilyLimit && unit.adults.some(a => a.laHomeAdaptations)) {
+    const family = decimalSum(
+      federalGrossIncome,
+      ...benefits.map(b => decimalSum(b.gross, -b.taxable)),
+      unit.laOtherFamilyIncome ?? 0,
+    );
     if (family <= number(program.params, "adaptation-family-limit", "USD/year")) {
       const cap = number(program.params, "adaptation-maximum", "USD/year");
       const deduction = decimalSum(...unit.adults.map(a => Math.min(cap, a.laHomeAdaptations ?? 0)));

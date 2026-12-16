@@ -7,7 +7,12 @@ import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
 import { hasBenefitStatements } from "../federal/seniors.ts";
 import { retirementGap as saRetirementGap } from "../state/base/regions/sa/retirement.ts";
-import { pensionChoices, southCentralRetirement } from "../state/base/regions/sc/retirement.ts";
+import {
+  familyIncomeGap,
+  missingFamilyIncome,
+  pensionChoices,
+  southCentralRetirement,
+} from "../state/base/regions/sc/retirement.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
 import { priceMissouriElection } from "../state/mo/retirement.ts";
@@ -304,8 +309,11 @@ export function priceSeniorElection(
         : 0;
     // Household pricing has resolved the bill and pension choice. Keep the editor's
     // original gross flag and avoid treating this as a new standalone filed return.
-    if (!gross && bounds.value.length === 1) return price({ ...inputs, southCentralPensions: bounds.value[0] });
+    const family = missingFamilyIncome(scenario.filingUnit, data.jurisdiction);
+    if (!gross && !family && bounds.value.length === 1)
+      return price({ ...inputs, southCentralPensions: bounds.value[0] });
     const gaps: CoverageGap[] = [];
+    if (family) gaps.push(familyIncomeGap);
     if (bounds.value.length > 1)
       gaps.push({ path: "annualQualifyingPension", reason: "Identify the pension type for each recipient (#696)" });
     if (gross) gaps.push({ path: "annualPropertyBill", reason: "Enter the final bill after homestead relief (#794)" });
@@ -323,6 +331,12 @@ export function priceSeniorElection(
       function evaluate(facts: JurisdictionInputs): Covered<ScoredElection> {
         const result = price(facts);
         if (result.status === "incomplete") return result;
+        if (family) {
+          const without = price({ ...facts, laOverFamilyLimit: true });
+          if (without.status === "incomplete") return without;
+          low = Math.min(low, without.value.score + value);
+          high = Math.max(high, without.value.score + value);
+        }
         if (data.jurisdiction === "US-OK" && scenario.tenure === "owner") {
           const maximum = price({ ...facts, okMaximumRefund: true });
           if (maximum.status === "incomplete") return maximum;
