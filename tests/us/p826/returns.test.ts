@@ -602,6 +602,9 @@ test("ID Box 5 and missing annuity compare the priced bounds", () => {
     annual(s, id.box5);
   }
   b.socialSecurityBenefits = { gross: 20000, taxable: 9000, nontaxable: 1000 };
+  gap(s, /statutory limit on combined Box 5/);
+  // A filed $9,000 needs at least $10,588.24 net before rounding. Omission still spans the 39R limit.
+  b.socialSecurityBenefits.nontaxable = 1588.24;
   missing(
     s,
     u => {

@@ -69,7 +69,7 @@ export function federalItemized(context: BaseRuleContext, stateSaltCap?: number)
     stateSaltCap !== undefined || context.input.elections.federal === "itemized-sales-tax"
       ? 0
       : excess(allowedSalt, c.property);
-  const total = allowedSalt + c.medical + c.charity + c.mortgage;
+  const total = allowedSalt + c.medical + c.charity + c.mortgage + (context.repaymentItemization ?? 0);
   const p = group(federalParameters(context)["high-income-limitation"], "high-income-limitation");
   const reduction =
     (Math.min(

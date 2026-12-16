@@ -92,6 +92,12 @@ for (const [taxable, total] of mn.marriage)
     if (taxable === 1700) delete s.filingUnit.adults[0].annualHealthPremium;
     for (const a of s.filingUnit.adults)
       a.socialSecurityBenefits = { gross: taxable === 1700 ? 2000 : 3000, taxable, nontaxable: 0 };
+    gap(s, "filingUnit.adults");
+    // Start the filed replay at a feasible joint line 6b before omitting both splits.
+    for (const { socialSecurityBenefits: b } of s.filingUnit.adults) {
+      assert.ok(b);
+      b.nontaxable = b.gross - b.taxable;
+    }
     const input = filed(s);
     for (const a of s.filingUnit.adults) delete a.socialSecurityBenefits?.nontaxable;
     assert.equal(calculate(input).status, "complete");
@@ -447,6 +453,11 @@ for (const path of ["household", "saved", "filed"] as const) {
     const a = s.filingUnit.adults[0];
     for (let nontaxable = 0; nontaxable <= 4; nontaxable++) {
       a.socialSecurityBenefits = { gross: 10, taxable: 6, nontaxable };
+      if (nontaxable === 0) {
+        gap(restore(s), "filingUnit.adults");
+        // 85% of $6.48 rounds to $6 on line 6b, and M1 still rounds Box 5 to $6.
+        a.socialSecurityBenefits.nontaxable = 0.48;
+      }
       const r = result(restore(s));
       assert.equal(r.income.stateReturn.bases[0].taxableIncome, 3364 + nontaxable);
       assert.equal(r.income.stateTaxes[0].netIncomeTax, final.mn.box5.state);

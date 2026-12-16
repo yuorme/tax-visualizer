@@ -161,7 +161,8 @@ export function scheduleA(context: BaseRuleContext, payment = electedTax(context
     number(charity, "itemized-agi-floor-rate", "fraction"),
   );
   const mortgageDeduction = Math.round(federal.mortgageDeduction);
-  const itemizedBeforeLimitation = allowedSalt + medicalDeduction + charityDeduction + mortgageDeduction;
+  const itemizedBeforeLimitation =
+    allowedSalt + medicalDeduction + charityDeduction + mortgageDeduction + (context.repaymentItemization ?? 0);
   const section68Reduction = section68(context, itemizedBeforeLimitation);
   return {
     ...federal,

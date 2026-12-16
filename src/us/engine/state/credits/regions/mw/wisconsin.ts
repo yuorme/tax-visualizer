@@ -225,18 +225,24 @@ export const wisconsinCredits: CreditRegistry = {
       const deferrals = input.workers.reduce((sum, w) => sum + w.traditional401kReduction, 0);
       // H lines 7–9 add back amounts removed on SB (except the insurance deduction),
       // and include the gross benefits not already present on Form 1040 line 6b.
-      const gross = benefitStatements(input.filingUnit).reduce((sum, b) => sum + b.gross, 0);
-      const restored =
-        input.base.subtractions -
-        (input.base.returnLines.wiPremium ?? input.base.subtractions) +
-        gross -
-        taxableBenefitTotal(input.filingUnit) +
-        (input.filingUnit.wiAdditionalHomesteadIncome ?? 0);
-      const income = Math.max(
-        0,
-        Math.round(input.base.adjustedGrossIncome + deferrals + restored) -
-          residents * number(params, "dependent-income-deduction", "USD/year"),
+      const repayment =
+        input.filingUnit.wiPriorHomesteadRepayment ?? input.jurisdictionInputs.wiHomesteadRepaymentBound ?? 0;
+      const restored = decimalSum(
+        input.base.subtractions,
+        -(input.base.returnLines.wiPremium ?? input.base.subtractions),
+        ...benefitStatements(input.filingUnit).map(b => b.gross),
+        -taxableBenefitTotal(input.filingUnit),
+        input.filingUnit.wiAdditionalHomesteadIncome ?? 0,
       );
+      // A negative line 9b is permitted. Only the combined household income has a zero floor.
+      const income =
+        repayment === "unbounded"
+          ? 0
+          : Math.max(
+              0,
+              Math.round(decimalSum(input.base.adjustedGrossIncome, deferrals, restored, -repayment)) -
+                residents * number(params, "dependent-income-deduction", "USD/year"),
+            );
       if (income >= number(params, "household-income-exclusive-maximum", "USD/year")) return { amount: 0 };
       const payment = housingPayment(input, true);
       const tax =
