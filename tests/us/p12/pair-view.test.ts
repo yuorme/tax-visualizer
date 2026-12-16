@@ -346,6 +346,14 @@ test("reachable editor households that P11 rejects become reasons, never errors 
     propertyReliefAlreadyIncluded: false,
   };
   outside(reliefNo, /Property relief included in bill/);
+  const reliefNoOne = family();
+  reliefNoOne.homeOverrides = {
+    home: "US-CA",
+    year: 2026,
+    annualPropertyBill: 1,
+    propertyReliefAlreadyIncluded: false,
+  };
+  outside(reliefNoOne, /Property relief included in bill/);
   const reliefYes = family();
   reliefYes.homeOverrides = {
     home: "US-CA",
