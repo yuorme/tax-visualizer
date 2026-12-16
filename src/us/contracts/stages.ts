@@ -78,6 +78,8 @@ export interface JurisdictionInputs {
   ohRetirementBound?: "full" | "none";
   ohPriorRetirementBound?: boolean;
   ohPriorDistributionBound?: boolean;
+  ohRetirementOwner?: string;
+  ohDistributionOwner?: string;
   ohMaximumCarry?: true;
   ohMaximumAllocation?: true;
   miNetBenefits?: "gross" | "minimum";

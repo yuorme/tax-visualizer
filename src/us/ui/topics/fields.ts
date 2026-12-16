@@ -1608,6 +1608,7 @@ export function fieldsFor(
     if (ohio) {
       for (const key of ["ohPriorLumpSumRetirementCredit", "ohPriorLumpSumDistributionCredit"] as const) {
         const retirement = key === "ohPriorLumpSumRetirementCredit";
+        const recipient = retirement ? "ohPriorRetirementRecipient" : "ohPriorDistributionRecipient";
         choice(
           key,
           retirement ? "Prior Ohio lump sum retirement credit" : "Prior Ohio lump sum distribution credit",
@@ -1618,7 +1619,10 @@ export function fieldsFor(
             ["false", "No"],
           ],
           v => {
-            if (retirement && v !== "true") delete s.filingUnit.ohAnnualLumpSumCarryforward;
+            if (v !== "true") {
+              if (retirement) delete s.filingUnit.ohAnnualLumpSumCarryforward;
+              for (const a of adults) delete a[recipient];
+            }
             setOptional(s.filingUnit, key, v ? v === "true" : undefined);
           },
           retirement
@@ -1626,6 +1630,26 @@ export function fieldsFor(
             : "A prior line 5 election prevents the annual state senior credit. It does not affect school district relief.",
           true,
         );
+        if (s.filingUnit[key] && adults.length === 2) {
+          const marked = adults.filter(a => a[recipient]);
+          choice(
+            recipient,
+            retirement ? "Prior Ohio retirement credit recipient" : "Prior Ohio distribution credit recipient",
+            marked.length === 2 ? "both" : marked.length ? `adult:${marked[0].id}` : undefined,
+            "Unknown",
+            [
+              [`adult:${adults[0].id}`, "Earner 1"],
+              [`adult:${adults[1].id}`, "Earner 2"],
+              ["both", "Both"],
+            ],
+            v => {
+              for (const a of adults)
+                setOptional(a, recipient, v === "both" || v === `adult:${a.id}` ? true : undefined);
+            },
+            "Choose who made the prior election. A first lump sum for the other spouse uses that spouse’s own worksheet.",
+            true,
+          );
+        }
       }
       if (s.filingUnit.ohPriorLumpSumRetirementCredit)
         numeric(

@@ -1,8 +1,7 @@
 import { type FilingUnit, outsideWorkingAgeCoverage } from "../../contracts/household.ts";
 import type { JurisdictionInputs, StateContext } from "../../contracts/stages.ts";
 import type { FederalData } from "../../data/schema.ts";
-import { number } from "../federal/parameters.ts";
-import { benefitStatements, minCombinedBox5, minimumBox5AtRate, taxableBenefitTotal } from "../federal/seniors.ts";
+import { benefitStatements, minCombinedBox5, taxableBenefitTotal } from "../federal/seniors.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import { smallBill, variation } from "./midwest-claims.ts";
 
@@ -18,12 +17,7 @@ export function michiganNet(
   const high = decimalSum(...statements.map(b => b.nontaxable ?? decimalSum(b.gross, -b.taxable)));
   if (input.jurisdictionInputs.miNetBenefits !== "minimum") return Math.max(0, high);
   const taxable = taxableBenefitTotal(unit);
-  const limits = input.data.federalBenefitLimits;
-  const min = federal
-    ? minCombinedBox5(unit, federal, agi)
-    : limits
-      ? minimumBox5AtRate(taxable, decimalSum(taxable, high), number(limits, "upper-rate", "fraction"))
-      : taxable;
+  const min = minCombinedBox5(unit, federal, agi, input.data.federalBenefitLimits);
   const known = statements.some(b => b.nontaxable === undefined && !b.taxable)
     ? 0
     : decimalSum(...statements.map(b => b.nontaxable ?? 0));
@@ -81,17 +75,42 @@ export function claimBounds(
         }),
       );
     }
-    if (
-      unit.ohPriorLumpSumRetirementCredit !== false &&
-      unit.adults.filter(a => a.ohLumpSum === "retirement" || a.ohLumpSum === "both").length > 1
-    )
-      changes.push(
-        variation(
-          "ohAnnualLumpSumCarryforward",
-          "Separate the original worksheet awards for two second-election recipients (#664)",
-          { ohMaximumAllocation: true },
-        ),
-      );
+    if (unit.adults.length === 2) {
+      const retirement = unit.adults.filter(a => a.ohPriorRetirementRecipient);
+      if (
+        unit.ohPriorLumpSumRetirementCredit !== false &&
+        unit.adults.some(a => a.ohLumpSum === "retirement" || a.ohLumpSum === "both")
+      ) {
+        if (!retirement.length)
+          changes.push(
+            variation(
+              "ohPriorRetirementRecipient",
+              "Identify the prior Ohio retirement credit recipient (#664)",
+              ...unit.adults.map(a => ({ ohRetirementOwner: a.id })),
+            ),
+          );
+        if (retirement.length !== 1)
+          changes.push(
+            variation(
+              "ohAnnualLumpSumCarryforward",
+              "Separate the original Ohio worksheet awards by recipient (#664)",
+              { ohMaximumAllocation: true },
+            ),
+          );
+      }
+      if (
+        unit.ohPriorLumpSumDistributionCredit !== false &&
+        !unit.adults.some(a => a.ohPriorDistributionRecipient) &&
+        unit.adults.some(a => a.ohLumpSum === "distribution" || a.ohLumpSum === "both")
+      )
+        changes.push(
+          variation(
+            "ohPriorDistributionRecipient",
+            "Identify the prior Ohio distribution credit recipient (#664)",
+            ...unit.adults.map(a => ({ ohDistributionOwner: a.id })),
+          ),
+        );
+    }
     return { common, changes };
   }
   if (

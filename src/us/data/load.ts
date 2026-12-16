@@ -55,7 +55,9 @@ export function validateYear(raw: unknown): UsYearData {
         ([key]) => key === "upper-rate" || key === "prior-year-repayment-threshold",
       ),
     );
-    for (const column of year.jurisdictions) column.federalBenefitLimits = limits;
+    // MI-1040CR also needs Worksheet 1 to constrain repayments from a filed line 6b.
+    for (const column of year.jurisdictions)
+      column.federalBenefitLimits = column.jurisdiction === "US-MI" ? benefits.fields : limits;
   }
   const hiPayroll = year.jurisdictions.find(j => j.jurisdiction === "US-HI")?.employeePayroll;
   if (hiPayroll?.status === "available") {

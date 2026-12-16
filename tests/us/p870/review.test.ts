@@ -3,12 +3,13 @@ import test from "node:test";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
-import { calculateStateCredits } from "../../../src/us/engine/state/credits/index.ts";
+import { calculateStateCredits, createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { input } from "../p6c-mw/helpers.ts";
 import { complete, household, year } from "../p414-midwest/production.ts";
 import golden from "./review.json" with { type: "json" };
+import round2 from "./round2.json" with { type: "json" };
 
 const { mi, oh } = golden;
 const data = (s: UsScenario) => ({ ...year, jurisdictions: year.jurisdictions.filter(d => d.jurisdiction === s.home) });
@@ -303,6 +304,8 @@ test("OH two second elections require an allocation only when it changes applied
   });
   for (const a of s.filingUnit.adults)
     Object.assign(a, { annualQualifyingPension: 20000, ohRetirementIncome: 20000, ohLumpSum: "retirement" });
+  gap(s, "ohPriorRetirementRecipient");
+  enter(s, "ohPriorRetirementRecipient", "both");
   credit(s, "oh-retirement", oh.allocation);
   s.filingUnit.ohAnnualLumpSumCarryforward = 40;
   gap(s, "ohAnnualLumpSumCarryforward");
@@ -331,3 +334,109 @@ test("OH a fixed tier, a binding liability or an income ceiling resolves omitted
   over.filingUnit.adults[0].annualQualifyingPension = 10000;
   credit(over, "oh-retirement", 0);
 });
+
+function jointElection() {
+  const s = household("US-OH", { status: "married-filing-jointly", wages: [50000, 0], adultAge: 70, overrides: zero });
+  Object.assign(s.filingUnit, {
+    ohPriorLumpSumRetirementCredit: true,
+    ohAnnualLumpSumCarryforward: 26,
+    ohPriorLumpSumDistributionCredit: false,
+  });
+  Object.assign(s.filingUnit.adults[0], {
+    annualQualifyingPension: 40000,
+    ohRetirementIncome: 40000,
+    ohLumpSum: "retirement",
+  });
+  Object.assign(s.filingUnit.adults[1], { annualQualifyingPension: 5000, ohRetirementIncome: 5000 });
+  return s;
+}
+const ohioLines = ["oh-retirement", "oh-lump-sum-retirement-carryforward", "oh-senior", "oh-joint-credit"];
+for (const path of ["filed", "household", "saved"])
+  test(`OH prior recipient keeps the other spouse's first election on ${path}`, () => {
+    const s = jointElection();
+    const [first, other] = s.filingUnit.adults;
+    for (const [recipient, expected] of [
+      [other, round2.otherSpouse],
+      [first, round2.sameSpouse],
+    ] as const) {
+      for (const adult of s.filingUnit.adults)
+        Object.assign(adult, { ohPriorRetirementRecipient: adult === recipient ? true : undefined });
+      for (let i = 0; i < 2; i++) {
+        s.filingUnit.adults.reverse();
+        if (path === "filed") {
+          const f = filed(s, 2124);
+          f.base.exemptions = 3800;
+          const r = calculateStateCredits(f);
+          assert.equal(r.status, "complete", JSON.stringify(r));
+          assert.deepEqual(
+            [...ohioLines.map(id => r.value.returnLines[`credit:${id}:applied`]), r.value.netIncomeTax],
+            expected.slice(0, -1),
+          );
+        } else {
+          const r = complete(path === "saved" ? saved(s) : s, data(s));
+          assert.deepEqual([...ohioLines.map(r.credit), r.tax("state-income"), r.bar.tax.netYearlyTax], expected);
+        }
+      }
+    }
+  });
+test("OH legacy joint history needs an owner only for a material difference", () => {
+  const s = jointElection();
+  gap(s, "ohPriorRetirementRecipient");
+  enter(s, "ohPriorRetirementRecipient", "adult:adult-1");
+  assert.equal(total(saved(s)), round2.otherSpouse[5]);
+  enter(s, "ohPriorRetirementRecipient", "adult:adult-0");
+  assert.equal(total(saved(s)), round2.sameSpouse[5]);
+  enter(s, "ohPriorLumpSumRetirementCredit", "false");
+  assert.ok(s.filingUnit.adults.every(a => !a.ohPriorRetirementRecipient));
+  const unknown = jointElection();
+  assert.equal(calculateStateCredits(filed(unknown, 300)).status, "incomplete");
+  enter(unknown, "ohPriorRetirementRecipient", "both");
+  gap(unknown, "ohAnnualLumpSumCarryforward");
+  // A zero tier on the new distribution can still leave the other spouse's $26 intact.
+  Object.assign(unknown.filingUnit.adults[0], { annualQualifyingPension: 8000, ohRetirementIncome: 8000 });
+  gap(unknown, "ohAnnualLumpSumCarryforward");
+  unknown.filingUnit.ohAnnualLumpSumCarryforward = 15;
+  credit(unknown, "oh-retirement", 0);
+  const fixed = calculateStateCredits(filed(jointElection(), 50));
+  assert.equal(fixed.status, "complete");
+  assert.equal(fixed.value.netIncomeTax, 0);
+});
+test("OH each spouse has independent line 3 and line 5 histories", () => {
+  const s = jointElection();
+  const [first, other] = s.filingUnit.adults;
+  first.ohLumpSum = "both";
+  s.filingUnit.ohPriorLumpSumDistributionCredit = true;
+  enter(s, "ohPriorRetirementRecipient", `adult:${other.id}`);
+  gap(s, "ohPriorDistributionRecipient");
+  enter(s, "ohPriorDistributionRecipient", `adult:${other.id}`);
+  credit(s, "oh-senior", 800, 2124);
+  credit(s, "oh-retirement", 800, 2124);
+  enter(s, "ohPriorDistributionRecipient", `adult:${first.id}`);
+  credit(s, "oh-senior", 0, 2124);
+  other.ohLumpSum = "retirement";
+  credit(s, "oh-retirement", 800, 2124);
+  credit(s, "oh-lump-sum-retirement-carryforward", 0, 2124);
+});
+for (const kind of ["socialSecurityBenefits", "railroadEquivalentBenefits"] as const)
+  test(`MI standalone and bound Worksheet 1 agree for ${kind}`, () => {
+    const s = rent(25000, 1500);
+    const a = s.filingUnit.adults[0];
+    a[kind] = { gross: 22000, taxable: 6000 };
+    for (const [net, amount, expected] of round2.worksheet) {
+      a[kind].nontaxable = net;
+      credit(s, cr, amount);
+      assert.equal(total(saved(s)), expected);
+    }
+    delete a[kind].nontaxable;
+    for (const calculator of [calculateStateCredits, createStateCreditCalculator({ federalData: year.federal })]) {
+      const r = calculator(filed(s, 812));
+      assert.equal(r.status, "complete");
+      assert.equal(r.value.returnLines["credit:mi-homestead-credit:applied"], round2.worksheet[1][1]);
+      assert.equal(r.value.netIncomeTax, -770);
+    }
+    assert.equal(filedBase(s).taxableIncome, 19100);
+    assert.equal(total(saved(s)), round2.worksheet[1][2]);
+    credit(s, cr, round2.worksheet[1][1]);
+    a[kind].gross = 23000;
+    gap(s, "nontaxable");
+  });

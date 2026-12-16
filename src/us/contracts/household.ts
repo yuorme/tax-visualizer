@@ -118,6 +118,9 @@ const workerSchema = z.strictObject({
   // The portion outside any separately reported survivor payments is an ordinary employer retirement benefit.
   miPension: z.enum(["ordinary", "taxable", "public", "exempt", "safety", "uncovered"]).optional(),
   miSpecialExemption: z.boolean().optional(),
+  // A joint election history follows the recipient, even if only the other spouse has a current pension.
+  ohPriorRetirementRecipient: z.literal(true).optional(),
+  ohPriorDistributionRecipient: z.literal(true).optional(),
   ohLumpSum: z.enum(["retirement", "distribution", "both"]).optional(),
   miCityQualifiedPension: z.literal(true).optional(),
   // Omitted statements retain the wage scenario's assumption of no such income.
@@ -593,6 +596,15 @@ export const filingUnitSchema = z
     if (u.ohAnnualLumpSumCarryforward !== undefined && !u.ohPriorLumpSumRetirementCredit)
       ctx.addIssue({ code: "custom", message: "A retirement carryforward requires a prior Ohio election" });
     for (const [i, adult] of u.adults.entries()) {
+      if (
+        (adult.ohPriorRetirementRecipient && !u.ohPriorLumpSumRetirementCredit) ||
+        (adult.ohPriorDistributionRecipient && !u.ohPriorLumpSumDistributionCredit)
+      )
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i],
+          message: "An Ohio recipient requires the corresponding prior election",
+        });
       if (adult.ohExemptionAllowableToAnother && adult.claimableAsDependent === false)
         ctx.addIssue({
           code: "custom",
