@@ -28,4 +28,4 @@ ct-property-tax-credit:
       vintage: "2026"
       basis: derived
       estimated: true
-      derivation: "Working-age launch owner assumes no Connecticut disability, surviving-spouse or local property tax relief beyond the amount entered (#794). Enter the bill after any personal exemptions or abatements you receive. Schedule 3 uses the qualifying tax paid."
+      derivation: "Working-age launch owner assumes no Connecticut disability, surviving-spouse or local property tax relief beyond the amount entered (#794). Enter the final bill after any personal exemptions or abatements, local freezes and the Circuit Breaker credit. Schedule 3 uses the qualifying tax paid."

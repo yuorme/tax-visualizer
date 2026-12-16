@@ -1176,14 +1176,14 @@ export function fieldsFor(
       scoped(
         "annualPropertyBill",
         s.home === "US-CT"
-          ? "Annual property tax after personal exemptions and abatements (USD)"
+          ? "Final annual property tax after all bill relief (USD)"
           : s.home === "US-WI"
             ? "Annual property tax after assessor credits (USD)"
             : "Actual annual property tax bill (USD)",
         bill,
         (parcel && !inputs?.seniorLaunchParcel ? `2026 senior launch example (#794). ${parcel.owner}` : "") +
           (s.home === "US-CT"
-            ? " Enter the bill after any personal exemptions or abatements you receive and select Yes for property relief. Schedule 3 assumes you paid this amount on your primary residence during the year."
+            ? " Enter the final bill after all property tax relief, including the Connecticut Circuit Breaker credit, local freezes and any personal exemptions or abatements. Choose Yes for relief included. Use the amount before the Schedule 3 income tax credit. Enter any prior renter grant separately."
             : s.home === "US-WI"
               ? " Enter the net property tax for Schedule H after the school levy, first dollar and lottery and gaming credits. Subtract any separately received lottery and gaming credit once. Select Yes for property relief."
               : "") +
@@ -1271,7 +1271,7 @@ export function fieldsFor(
             else o.propertyReliefAlreadyIncluded = v === "true";
           },
           (s.home === "US-CT"
-            ? "Choose Yes after subtracting any personal exemptions or abatements. The working-age launch example assumes no further relief if you choose No."
+            ? "Choose Yes for the final bill after all property tax relief, including the Circuit Breaker credit, local freezes and personal exemptions or abatements. The estimate treats this amount as paid and does not subtract bill relief again."
             : s.home === "US-WI"
               ? `Choose Yes for the net assessment after assessor credits. If you choose No, we use the entered bill only when possible annual totals differ by at most $${materiality.annualTaxUsd}.`
               : "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied.") +

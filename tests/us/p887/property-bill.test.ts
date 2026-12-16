@@ -6,6 +6,7 @@ import { createStateCreditCalculator } from "../../../src/us/engine/state/credit
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { checkJurisdiction, editedScenario, profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
+import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { complete, year } from "../p414-midwest/production.ts";
@@ -33,6 +34,67 @@ const grossLaunchScenario = (code: "US-CT" | "US-WI", profileId: string) => {
   return edited;
 };
 const calculateCredits = createStateCreditCalculator({ federalData: year.federal });
+
+test("CT senior Home instructions include the Circuit Breaker exactly once", () => {
+  const s = profileScenario(profile("single-senior-retired"), "owner", "US-CT");
+  s.filingUnit.ctRenterGrant = 0;
+  const data = slice("US-CT");
+  const preset = complete(s, data);
+  assert.equal(preset.tax("property"), 4250);
+  assert.equal(cents(preset.bar.tax.netYearlyTax), 5164.01);
+
+  const home = () => fieldsFor("Home", s, viewSchema.parse({}), topicEstimate({ scenario: s }, data));
+  const bill = home().find(f => f.id === "annualPropertyBill");
+  assert.ok(bill?.set);
+  bill.set("5000");
+  const relief = home().find(f => f.id === "relief");
+  assert.ok(relief?.set);
+  for (const field of [bill, relief]) {
+    assert.match(field.hint ?? "", /final bill after all .*relief/i);
+    assert.match(field.hint ?? "", /Circuit Breaker/);
+  }
+  assert.match(bill.hint ?? "", /renter grant separately/i);
+  assert.match(bill.hint ?? "", /before .*Schedule 3/i);
+  relief.set("false");
+  assertGap(s, /annualPropertyBill/);
+  // $30,000 qualifying income, unmarried. OPM caps 30% of $5,000 at $750.
+  bill.set("4250");
+  relief.set("true");
+  const entered = complete(saved(s), data);
+  assert.equal(entered.tax("property"), 4250);
+  assert.equal(entered.credit("ct-property-tax-credit"), 0);
+  assert.equal(entered.credit("ct-senior-disabled-renter"), 0);
+  assert.equal(cents(entered.bar.tax.netYearlyTax), 5164.01);
+});
+
+test("WI gross bill stays editable but leaves the known yearly tax subtotal when the range fails", () => {
+  const s = grossLaunchScenario("US-WI", "single");
+  assert.ok(s.homeOverrides);
+  s.homeOverrides.annualPropertyBill = 1000;
+  for (const scenario of [s, saved(s)]) {
+    const estimate = topicEstimate({ scenario, chartMembers: ["US-WI"] }, slice("US-WI"));
+    assert.equal(estimate.home.status, "available");
+    const { tax, inputs } = estimate.home;
+    assert.equal(tax.netYearlyTax, null);
+    assert.equal(cents(tax.knownTaxSubtotal), 5432.58);
+    assert.equal(cents(estimate.chart[0].subtotal), 5432.58);
+    const property = tax.lines.find(l => l.id === "property");
+    assert.equal(property?.status, "missing");
+    assert.equal(property.amount, undefined);
+    assert.match(property.reason, /#794/);
+    assert.equal(inputs.annualOwnerTax.status, "available");
+    assert.equal(inputs.annualOwnerTax.value, 1000);
+    assert.equal(inputs.propertyReliefAlreadyIncluded, false);
+    const home = fieldsFor("Home", scenario, viewSchema.parse({}), estimate);
+    assert.equal(home.find(f => f.id === "annualPropertyBill")?.entry, "1000");
+    assert.equal(home.find(f => f.id === "relief")?.entry, "false");
+  }
+  s.homeOverrides.propertyReliefAlreadyIncluded = true;
+  const net = complete(saved(s), slice("US-WI"));
+  assert.equal(net.tax("property"), 1000);
+  assert.equal(net.credit("wi-school-property-credit"), 122);
+  assert.equal(cents(net.bar.tax.netYearlyTax), 13116.58);
+});
 
 function assertGap(s: UsScenario, path: RegExp, propertyMissing = false) {
   for (const variant of [s, saved(s)]) {
@@ -216,8 +278,8 @@ test("CT entry and assumption direct owners to use the bill after personal relie
   const bill = fields.find(f => f.id === "annualPropertyBill");
   const relief = fields.find(f => f.id === "relief");
   assert.ok(bill?.set && relief?.set);
-  assert.match(bill.label, /after personal exemptions and abatements/i);
-  assert.match(bill.hint ?? "", /after any personal exemptions or abatements/i);
+  assert.match(bill.label, /after all bill relief/i);
+  assert.match(bill.hint ?? "", /after .*any personal exemptions or abatements/i);
   assert.match(relief.hint ?? "", /personal exemptions or abatements/i);
   const state = complete(s, slice("US-CT")).bar.tax.lines.find(l => l.id === "state-income");
   assert.ok(state && "assumption" in state);
