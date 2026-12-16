@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: ny-wage-base
-        program: ny-wage-base
+        program: ny-resident-base-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -15,6 +15,11 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-ny-estimated-2026
+            - p858-ny-it201i
+            - p858-ny-it225i
+            - p858-ny-it221
+            - p858-ny-it221i
+            - p858-ny-form
           vintage: "2026"
           basis: published
           estimated: false
@@ -26,6 +31,11 @@ incomeTax:
         params:
           starting-point: Federal AGI; private-sector Section 125 premiums and traditional 401(k) excluded; Roth
             included. NYC public employee cafeteria add-back outside private-sector scope.
+          pension-age: { status: available, value: 59.5, unit: years, evidence: &ny-pension { sources: [p858-ny-it201i, p858-ny-it225i], vintage: "2026 IT-201 line 29", basis: published, estimated: false } }
+          pension-cap: { status: available, value: 20000, unit: USD/year, evidence: *ny-pension }
+          disability-age-under: { status: available, value: 65, unit: years, evidence: *ny-pension }
+          disability-phaseout: { status: available, value: 15000, unit: USD/year, evidence: &ny-disability { sources: [p858-ny-it221], vintage: "2026 IT-221 lines 2 and 8", basis: published, estimated: false } }
+          disability-weekly: { status: available, value: 100, unit: USD/week, evidence: *ny-disability }
           wage-conformity-source: p4-ne-ny-wage-exclusions
           standard-single:
             status: available
@@ -399,7 +409,7 @@ incomeTax:
     status: available
     programs:
       - id: ny-schedule-single
-        program: ny-schedule-recapture
+        program: ny-schedule-recapture-v2
         stage: state-schedule
         effective:
           from: 2026-01-01
@@ -407,11 +417,12 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-ny-estimated-2026
+            - p858-ny-table
           vintage: "2026"
           basis: derived
           estimated: true
-          derivation: Official enacted 2026 estimated-payment schedules and recapture. Use schedule below 65000 until
-            final resident table; return tax-table rounding can differ.
+          derivation: Resident table for first-bracket pension returns. Other returns retain the estimated-payment
+            schedule and recapture. Table rounding can differ below the schedule threshold.
         filingStatuses:
           - single
           - married-filing-separately
@@ -955,10 +966,14 @@ incomeTax:
               vintage: "2026"
               basis: published
               estimated: false
-          resident-table-fallback: Use official 2026 estimated-payment schedule below 65000 until final resident-return
-            table appears; tax-table rounding can differ.
+          resident-table-fallback: Keep the estimated-payment schedule outside first-bracket pension returns.
+          first-bracket-table: &ny-first-bracket
+            fields:
+              zero-through-exclusive: { status: available, value: 13, unit: USD/year, evidence: &ny-table { sources: [p858-ny-table], vintage: "2026", basis: published, estimated: false } }
+              second-through-exclusive: { status: available, value: 25, unit: USD/year, evidence: *ny-table }
+              width: { status: available, value: 50, unit: USD/year, evidence: *ny-table }
       - id: ny-schedule-head-of-household
-        program: ny-schedule-recapture
+        program: ny-schedule-recapture-v2
         stage: state-schedule
         effective:
           from: 2026-01-01
@@ -966,11 +981,12 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-ny-estimated-2026
+            - p858-ny-table
           vintage: "2026"
           basis: derived
           estimated: true
-          derivation: Official enacted 2026 estimated-payment schedules and recapture. Use schedule below 65000 until
-            final resident table; return tax-table rounding can differ.
+          derivation: Resident table for first-bracket pension returns. Other returns retain the estimated-payment
+            schedule and recapture. Table rounding can differ below the schedule threshold.
         filingStatuses:
           - head-of-household
         params:
@@ -1513,10 +1529,10 @@ incomeTax:
               vintage: "2026"
               basis: published
               estimated: false
-          resident-table-fallback: Use official 2026 estimated-payment schedule below 65000 until final resident-return
-            table appears; tax-table rounding can differ.
+          resident-table-fallback: Keep the estimated-payment schedule outside first-bracket pension returns.
+          first-bracket-table: *ny-first-bracket
       - id: ny-schedule-married-filing-jointly
-        program: ny-schedule-recapture
+        program: ny-schedule-recapture-v2
         stage: state-schedule
         effective:
           from: 2026-01-01
@@ -1524,11 +1540,12 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-ny-estimated-2026
+            - p858-ny-table
           vintage: "2026"
           basis: derived
           estimated: true
-          derivation: Official enacted 2026 estimated-payment schedules and recapture. Use schedule below 65000 until
-            final resident table; return tax-table rounding can differ.
+          derivation: Resident table for first-bracket pension returns. Other returns retain the estimated-payment
+            schedule and recapture. Table rounding can differ below the schedule threshold.
         filingStatuses:
           - married-filing-jointly
         params:
@@ -2122,8 +2139,8 @@ incomeTax:
               vintage: "2026"
               basis: published
               estimated: false
-          resident-table-fallback: Use official 2026 estimated-payment schedule below 65000 until final resident-return
-            table appears; tax-table rounding can differ.
+          resident-table-fallback: Keep the estimated-payment schedule outside first-bracket pension returns.
+          first-bracket-table: *ny-first-bracket
   credits:
     status: available
     programs:
@@ -2599,7 +2616,7 @@ incomeTax:
           exemptions: Count taxpayer, spouse on joint return, and dependents. Separate table 3 is half joint/head table
             with each published cell rounded as in IT-201.
       - id: ny-earned-income
-        program: ny-earned-income
+        program: ny-earned-income-v2
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -2607,6 +2624,8 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-ny-eitc
+            - p858-ny-it215
+            - p858-ny-it201i
           vintage: "2026"
           basis: published
           estimated: false
@@ -3800,7 +3819,7 @@ housingCredits:
   status: available
   programs:
     - id: ny-real-property-credit
-      program: ny-real-property-credit
+      program: ny-real-property-credit-v2
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -3820,6 +3839,8 @@ housingCredits:
         - married-filing-jointly
         - married-filing-separately
       params:
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Enhanced STAR and local senior or disability exemptions
         agi-maximum:
           status: available
           value: 18000

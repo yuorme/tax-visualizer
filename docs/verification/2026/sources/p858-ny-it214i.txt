@@ -1,0 +1,12 @@
+Title: This form is not yet available for the 2026 tax year
+URL: https://www.tax.ny.gov/pdf/2026/inc/it214i_2026.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: 8fed21e873dc39be1941f34787092912da6b356aaed0f0621aa62ff114d2ad2c
+Publication date modified: 2026-12-07
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+This form is not yet available for the 2026 tax year

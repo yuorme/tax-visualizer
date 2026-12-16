@@ -27,6 +27,15 @@ export function wholeDollarScenario(raw: UsScenario): UsScenario {
     }
     if (
       adult.annualQualifyingPension !== undefined &&
+      adult.nyAfterBirthday === undefined &&
+      adult.nyExemptPension === undefined &&
+      adult.nyIneligiblePension === undefined &&
+      adult.nyDisabilityLine5 === undefined &&
+      adult.nyDisabilityPay === undefined &&
+      adult.paTaxablePension === undefined &&
+      adult.paLocalTaxablePension === undefined &&
+      adult.disabilityLine1h === undefined &&
+      adult.nyDisabilityOverlap === undefined &&
       adult.ohRetirementIncome === undefined &&
       adult.dcGovernmentSurvivorBenefits === undefined &&
       adult.ksExemptPension === undefined &&

@@ -28,6 +28,11 @@ test("production NY includes every reviewed IT-213 and IT-214 parameter", () => 
   assert.ok(expected);
   assert.equal(expected.incomeTax.credits.status, "available");
   for (const rule of expected.incomeTax.credits.programs) {
+    if (rule.id === "ny-earned-income") {
+      assert.equal(rule.program, "ny-earned-income");
+      rule.program = "ny-earned-income-v2";
+      rule.evidence = { ...rule.evidence, sources: [...rule.evidence.sources, "p858-ny-it215", "p858-ny-it201i"] };
+    }
     if (!["ny-dependent-care-2026", "nyc-dependent-care-inventory"].includes(rule.id)) continue;
     for (const key of ["coverage-trigger", "modelled-at-launch", "not-yet-modelled", "launch-assumption"])
       delete rule.params[key];
@@ -100,6 +105,13 @@ test("production NY includes every reviewed IT-213 and IT-214 parameter", () => 
     };
   }
   assert.deepEqual(newYork.incomeTax.credits, expected.incomeTax.credits);
+  assert.equal(expected.housingCredits.status, "available");
+  const property = expected.housingCredits.programs.find(p => p.id === "ny-real-property-credit");
+  assert.ok(property);
+  assert.equal(property.program, "ny-real-property-credit");
+  property.program = "ny-real-property-credit-v2";
+  property.params["senior-household-program"] = "net-owner-bill-v1";
+  property.params["owner-relief-description"] = "Enhanced STAR and local senior or disability exemptions";
   assert.deepEqual(newYork.housingCredits, expected.housingCredits);
 });
 
