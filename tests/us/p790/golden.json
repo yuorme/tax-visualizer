@@ -7,7 +7,9 @@
     "credit1500": 17498,
     "standardCredit1500": 18434,
     "boundaryDeduction": 18277.9976,
-    "tableBoundary": 4555
+    "tableBoundary": 4555,
+    "largeDeduction": 5755,
+    "recoveryProxy": 18734
   },
   "joint": {
     "withoutDeduction": 12524,

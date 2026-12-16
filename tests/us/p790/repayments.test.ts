@@ -209,6 +209,7 @@ test("inconsistent repayment facts are rejected", () => {
     invalid,
   );
   const none = scenario([130000]);
+  none.household.annualMortgageInterest = 15000;
   none.filingUnit.excessBenefitRepayment = { includedInPriorIncome: 0.01 };
   assert.throws(() => complete(federal(none)), invalid);
   none.filingUnit.excessBenefitRepayment = { includedInPriorIncome: 0 };
@@ -251,7 +252,10 @@ test("household elections choose the lower method in a no-income-tax state", () 
 test("state income tax destinations report the unverified state treatment", () => {
   const claim = { includedInPriorIncome: 5000, priorTaxDecrease: 1500 };
   for (const home of ["US-FL", "US-WA", "US-NV"] as const) {
-    assert.equal(federalIncome(texas(home, claim)), golden.texas.credit, home);
+    const result = texas(home, claim);
+    assert.notEqual(result.tax.netYearlyTax, null, home);
+    // Washington's paid-leave premium adds to the state-tax election, so only FL and NV match Texas exactly.
+    if (home !== "US-WA") assert.equal(federalIncome(result), golden.texas.credit, home);
   }
   for (const home of ["US-IN", "US-CO", "US-SC", "US-CA"] as const) {
     const { incomeTax, tax } = texas(home, claim);
@@ -265,4 +269,28 @@ test("state income tax destinations report the unverified state treatment", () =
     const below = texas(home, { includedInPriorIncome: 3000 }).incomeTax;
     assert.ok(below.status === "complete" || !below.gaps.some(g => /#866/.test(g.reason)), home);
   }
+});
+
+test("the AMT keeps the claim-of-right deduction", () => {
+  const large = lines(single(-60000, { includedInPriorIncome: 60000, priorTaxDecrease: 0 }));
+  assert.equal(large.taxableIncome, 50000);
+  assert.equal(large.alternativeMinimumTax, 0);
+  assert.equal(large.netIncomeTax, golden.single.largeDeduction);
+});
+
+test("the prior-year property-tax recovery proxy excludes the current repayment deduction", () => {
+  const s = single(-5000, { includedInPriorIncome: 5000, priorTaxDecrease: 0 });
+  s.household.annualMortgageInterest = 500;
+  const result = complete(
+    calculateFederal({
+      scenario: s,
+      data: data.federal,
+      filingUnit: s.filingUnit,
+      workers: complete(calculateWageBases(s, data.federal)),
+      candidate: { ...candidate("itemized-sales-tax", 0, 1000, 15000), priorYearPropertyTaxRefund: 1000 },
+    }),
+  );
+  assert.equal(result.additionalLines.schedule1Line8z, 400);
+  assert.equal(result.adjustedGrossIncome, 130400);
+  assert.equal(result.netIncomeTax, golden.single.recoveryProxy);
 });
