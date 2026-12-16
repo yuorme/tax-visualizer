@@ -12,7 +12,7 @@ try {
       page.on("pageerror", e => errors.push(e.message));
       const fits = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       const draft = () => JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft")).filingUnit;
-      for (const home of ["US-AZ", "US-ID", "US-NM", "US-MN", "US-WI"]) {
+      for (const home of ["US-AZ", "US-ID", "US-NM", "US-MN", "US-WI", "US-KS", "US-NE"]) {
         const pension = `${home.slice(3).toLowerCase()}Pension`;
         const scenario = {
           home,
@@ -62,6 +62,60 @@ try {
           await field.blur();
           await page.waitForFunction(name => location.hash.includes(name), key);
         };
+        if (home === "US-KS" || home === "US-NE") {
+          await page.reload();
+          await page.locator(`#us-topic-${pension}-1`).waitFor();
+          assert.equal(draft().adults[0][pension], "military");
+          await page.selectOption(`#us-topic-${pension}-1`, "public");
+          await page.waitForFunction(
+            key =>
+              JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")).filingUnit.adults[0][key] ===
+              "public",
+            pension,
+          );
+          const portion = pension.replace("Pension", "ExemptPension");
+          await page.fill("#us-topic-annualQualifyingPension-1", "30000");
+          await page.locator("#us-topic-annualQualifyingPension-1").blur();
+          await page.waitForFunction(key => !location.hash.includes(key), pension);
+          await enter(`${portion}-1`, 10000);
+          await page.reload();
+          await page.locator(`#us-topic-${portion}-1`).waitFor();
+          assert.equal(draft().adults[0][portion], 10000);
+          if (home === "US-NE") {
+            await page.selectOption("#us-topic-neRetiredPublicSafety-1", "true");
+            await page.waitForFunction(() => location.hash.includes("neRetiredPublicSafety"));
+            assert.equal(draft().adults[0].neRetiredPublicSafety, true);
+            await enter("neEligibleHealthPremium-1", 0);
+            await page.reload();
+            await page.locator("#us-topic-neEligibleHealthPremium-1").waitFor();
+            assert.equal(draft().adults[0].neEligibleHealthPremium, 0);
+          }
+          await page.fill("#us-topic-annualQualifyingPension-1", "");
+          await page.locator("#us-topic-annualQualifyingPension-1").blur();
+          await page.waitForFunction(key => !location.hash.includes(key), portion);
+          assert.equal(draft().adults[0][pension], undefined);
+          if (home === "US-NE") {
+            await page.selectOption("#us-topic", "Home");
+            await page.selectOption("#us-level", "Advanced");
+            await enter("nePtcQualifiedPaid", 52);
+            await page.reload();
+            await page.locator("#us-topic-nePtcQualifiedPaid").waitFor();
+            assert.equal(await page.inputValue("#us-topic-nePtcQualifiedPaid"), "52");
+          } else {
+            await page.selectOption("#us-topic", "Home");
+            await page.selectOption("#us-level", "Advanced");
+            await page.selectOption("#us-topic-tenure", "owner");
+            await enter("annualPropertyBill", 3000);
+            await enter("eligibleGeneralPropertyTax", 2700);
+            await enter("deductiblePropertyTaxPaid", 2800);
+            await page.reload();
+            await page.locator("#us-topic-deductiblePropertyTaxPaid").waitFor();
+            assert.equal(await page.inputValue("#us-topic-eligibleGeneralPropertyTax"), "2700");
+            assert.equal(await page.inputValue("#us-topic-deductiblePropertyTaxPaid"), "2800");
+          }
+          await fits();
+          continue;
+        }
         if (home === "US-MN" || home === "US-WI") {
           const amount = home === "US-WI" ? "wiBlindTransport" : "mnDisabilityIncome";
           const value = page.locator(`#us-topic-${amount}-1`);
@@ -169,7 +223,7 @@ try {
       await page.close();
     }
   }
-  console.log("30 offline state, width and theme combinations passed");
+  console.log("42 offline state, width and theme combinations passed");
 } finally {
   await browser.close();
 }

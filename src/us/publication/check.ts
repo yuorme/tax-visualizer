@@ -65,6 +65,11 @@ export function profileScenario(
   if (home !== "US-DC" && column !== "US-DC") {
     for (const child of filingUnit.dependents) delete child.dcChildCare;
   }
+  // Keep the profile's explicit pension classifications confined to the returns using them.
+  for (const adult of filingUnit.adults) {
+    if (home !== "US-KS" && column !== "US-KS") delete adult.ksPension;
+    if (home !== "US-NE" && column !== "US-NE") delete adult.nePension;
+  }
   // A launch comparison needs the ND-1 pension attestation only when it includes North Dakota.
   if (home !== "US-ND" && column !== "US-ND") {
     for (const adult of filingUnit.adults) delete adult.ndPensionExclusions;

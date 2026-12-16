@@ -1,0 +1,310 @@
+Title: Nebraska Homestead Exemption Application, Form 458
+URL: https://revenue.nebraska.gov/sites/default/files/doc/pad/homestead/Form%20458%202026.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: ba06d0b6f11359e99c61a0281e89b5d49b2049c10e12a5bc9290d636d4797679
+Publication date modified: 2026-04-15
+PDF pages: all 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+FORM 458
+2026
+Nebraska Homestead Exemption Application
+• File this form and any required documents with your county assessor
+after February 1 and on or before June 30, 2026.
+Most Categories Must File Annually For Exemption
+Nebraska Department of Revenue Authorized by Neb. Rev. Stat. §§ 77-3510 – 3514 and 77-3528
+Please Type or Print
+1. County:
+**Please see instructions on page 3.
+2. Applicant’s Name (Last, First, MI):
+5. Spouse’s Name, if Applicable (Last, First, MI):
+9. Residence Street Address, Town, and Zip Code (No PO Boxes)
+10. Mailing Address If Different Than Address Above:
+11. Homestead Filing Status: Applicant is: Single
+Married or Living with Closely Related Relatives
+8. Applicant is a: U.S. Citizen or Qualified Alien Under the Federal Immigration and
+Nationality Act. If Qualified Alien, applicant’s alien number is: _______________
+12. Does a child, parent, or sibling who is also an owner-occupant of the homestead residence live with the
+applicant? Yes No
+13. Is this application being completed on behalf of a deceased applicant who passed away after Jan. 1, 2026
+and before June 30, 2026, whose estate is eligible for a homestead exemption due to a surviving spouse
+occupying the homestead residence during the year of the applicant’s death?
+Yes No If Yes, Applicant’s Date of Death: __/___/____
+14. Did the applicant’s spouse pass away on or between January 1, 2025 and December 31, 2025?
+Yes No If yes, Spouse’s Date of Death: _____/_____/_____
+15. On December 31, 2025, was the applicant legally married? (see instructions) Yes No
+3. Applicant’s Social
+Security Number (SSN)
+6. Spouse’s Social
+Security Number (SSN)
+4. Applicant’s Date of
+Birth (Mo/Day/Year)
+7. Spouse’s Date of
+Birth (Mo/Day/Year)
+Form No. 96-295-2009 Rev. 2-2025
+Supersedes 96-295-2009 Rev. 11-2023
+Part A: Applicant Information
+/ /
+/ /
+/ /
+/ /
+>> Retain a copy for your records. Must Complete Both Sides <<
+1
+Please Note: Please ensure you have the Form 458 Instructions for more information on properly
+completing this application. A Schedule I is not required to be submitted for Categories #4V, 4S, #5 and #7.
+All Applicants: If you have questions, please contact your local county assessor’s office or the
+Property Assessment Division of the Nebraska Department of Revenue at 888-475-5101, visit
+revenue.nebraska.gov/PAD, or scan the QR code to the right of these instructions.
+List Others (excluding a spouse) Who Own and Occupy The Residence (Attach list if Needed.)
+• Nebraska Schedule I — Income Statement must be filed for each owner-occupant
+• (DO NOT include applicant and spouse below.) * Please attach additional information if needed.
+Part B: Other Owner-Occupant Information
+/ / / /
+Name Relationship to Applicant Date of Birth (Mo/Day/Yr) Social Security Number
+
+--- PDF page 2 of 4 ---
+
+Select
+One: Cat.
+#:
+Part C: Homestead Exemption Category Descriptions:
+Please see 2026 Filing Requirements Chart for each category.
+**Past Applicants Please Note: Categories may have a new number. See instructions for requirements. **
+1. Individuals who are 65 years of age or older before January 1, 2026.
+2.
+Veterans who served on active duty during a recognized war of the U.S. and who are totally disabled
+by a non-service-connected accident or illness1.
+Service Begin Date: ____/____/____ Service End Date: ____/____/____
+3.
+Qualified Disabled Individuals who have: (a) a permanent physical disability and on or before
+January 1, 2026 have lost all mobility that precludes the ability to walk without the use of a mechanical
+aid or prosthesis, or (b) undergone amputation of both arms above the elbow, or (c) a permanent
+partial disability of both arms in excess of 75%.
+4V.
+Disabled Veterans who are drawing compensation from the VA due to a 100% service-connected
+permanent disability that was certified on or before January 1, 2026 OR Disabled Veterans who
+have a disability rating of less than 100% but have an Individual Unemployability (IU) Rating that was
+certified on or before January 1, 2026.
+4S.
+Unremarried surviving spouses or those spouses who remarried after the age of 57 years who
+are drawing compensation from the VA due to: (a) marriage to a deceased category #4V veteran1,
+(b) the death of any veteran who died because of a service-connected disability1 or (c) the death of
+a serving spouse while on active duty.
+5. Paraplegic or Multiple Amputee Veterans whose homestead is substantially contributed to by the
+Department of Veterans Affairs or the unremarried surviving spouse of such a veteran.
+6. Individuals who have been certified on or before January 1, 2026 as having a developmental disability
+by the NE Department of Health and Human Services as defined in Neb. Rev. Stat. § 83-1205.
+7.
+Veterans drawing compensation from the VA because of 100% service-connected temporary
+disability that was certified on or before January 1, 2026 or their unremarried surviving spouse or
+surviving spouse who remarries after the age of 57 years1.
+2
+1Veteran must have been discharged or otherwise separated with a characterization of honorable or general
+(under honorable conditions).
+# Part D: Applicant and Homestead Information Questions Yes No
+1. Does the applicant currently own this residence?
+2. Does the applicant currently reside at this residence? * If yes, skip to question #4. If no,
+answer the questions in #3.
+3. Is the applicant currently residing in a nursing home or other health care facility due to
+health reasons? If yes, answer #3a and #3b. If no, then skip to question #4.
+3a. Have the household furnishings been removed from the homestead residence?
+3b. Is the residence currently being leased or rented by another person?
+4. Is the homestead residence owned by a trust? If yes, please provide a copy of the trust.
+Under penalties of law, I declare that I have examined this form and that it is, to the best of my knowledge and belief, true and correct. I also declare that I am entitled
+to the Nebraska homestead exemption and have not applied for a homestead exemption elsewhere in the state.
+sign
+here Signature of Applicant or Authorized Representative (required) Date Phone Number (required)
+Email Address (if available)
+For County Assessor’s Use Only
+Signature of County Assessor Date
+County Approved (subject to income
+approval by the Department of Revenue)
+County Disapproved
+Comments:
+Homestead Legal Description or
+Mobile Home Physical Description:
+Parcel ID Number Tax District Number Curent Assesed Value of the Homestead Property
+Nebraska Department of Revenue Authorized by Neb. Rev. Stat. §§ 77-3510 – 3514 and 77-3528
+>> Retain a copy for your records. Must Complete Both Sides << Form No. 96-295-2009 Rev. 1-2026
+Supersedes 96-295-2009 Rev. 2-2025
+
+--- PDF page 3 of 4 ---
+
+3
+Categories: 1 2 3 4V 4S 5 6 7
+Are the
+documents
+below required?
+65 &
+Older
+Nonservice-
+Connected
+Disabled
+Veterans
+Persons
+with
+Disabilities
+100%
+Permanently
+Disabled
+Veterans
+Spouses of
+Qualified
+Veterans
+Veterans
+with Homes
+Contributed
+to by the VA
+Persons with
+Developmental
+Disabilities
+100% Temp.
+Disabled
+Veterans
+Annual
+Form 458
+Required?
+Yes Yes Yes
+Required with 1st
+application and in
+years ending in
+0 or 5
+Yes Yes Yes Yes
+Annual
+Schedule I
+Required?
+Yes Yes Yes No No No Yes No
+Form 458B
+DHHS or VA
+Certificate?
+(Cert.)
+When Required:
+No
+Yes, 458B or
+VA Cert.
+With 1st
+application &
+upon request
+Yes, 458B
+Required
+With 1st
+application
+& upon
+request
+Yes, VA Cert.
+With 1st
+application and in
+years ending in
+0 or 5
+Yes, VA Cert.
+With 1st
+application and
+in years ending
+in 0 or 5
+Yes, VA Cert.
+Required
+each
+application
+year
+Yes, 458B
+Signed by DHHS
+Required with
+1st application &
+upon request
+Yes, VA Cert.
+With 1st
+application and
+in years ending
+in 0 or 5
+Category Filing Requirements
+2026 Form 458 Instructions
+Recipients of Preprinted Applications: Carefully review all preprinted information to ensure it is
+complete and correct. Make any necessary changes or additions to the form in a legible manner. Answer each
+of the questions and sign the form. If you have any questions, contact your county assessor.
+General Instructions
+Who May File. Any individual qualifying under one of the categories listed below who, on January 1, 2026, is an
+owner-occupant of a residence used as his or her primary home, including every person who has previously been granted
+a homestead exemption, may file this Form 458, after February 1 and on or before June 30, 2026 with their county
+assessor.
+An owner-occupant means: (1) the owner of record or their surviving spouse (in the spouse’s year of death only); (2)
+the purchaser/possessor of a homestead under a land contract; (3) a joint tenant or tenant in common; or (4) an applicant who
+has retained a life estate in the homestead residence, or (5) the beneficiary of a trust that owns a homestead (see Neb. Rev.
+Stat. § 77-3503 for specific requirements). A homestead exemption is available to U.S. citizens or qualified aliens. Check the
+applicable box and indicate the applicant’s alien registration number if applicable.
+When and Where to File. This form must be completed in its entirety, signed, and filed after February 1 and on or
+before June 30, 2026 with the county assessor. A 2026 Form 458, Nebraska Schedule I - Income Statement must also be
+attached if applicable. It is the applicant’s responsibility to include all necessary application forms. Failure to timely file
+is a waiver of the homestead exemption.
+Ownership and Occupancy Requirements. The person claiming a homestead exemption must own and occupy
+the residence (or mobile home) from January 1 through August 15, 2026. If not owned and occupied during this time
+period, the homestead exemption will be disallowed for the entire year. Due to legislative changes, an applicant not
+residing in the homestead residence because of health reasons or legal duty will not disqualify an applicant from
+receiving a homestead exemption if the applicant demonstrates an intention to return to the residence.
+If you move from one homestead in Nebraska to a new homestead in Nebraska that is acquired between January 1 and
+August 15, 2026, contact your county assessor as soon as possible; a Form 458T, Application for Transfer of Nebraska
+Homestead Exemption, must be filed by August 15, 2026.
+Trust Ownership: If a trust owns a homestead residence, a homestead exemption may be granted if the applicant is the
+beneficiary of the trust and trust document grants the beneficiary (1) a specific right to occupy the premises as stated in the
+trust instrument, (2) the right to amend or revoke the trust to obtain such power of occupancy or of title, or (3) the power
+to withdraw the homestead premises from the trust and place the record title in such occupant’s name.
+Income Limitation. A 2026 Form 458, Nebraska Schedule I – Income Statement must be attached, except when
+exemption category #4V, #4S, #5, or #7 is claimed. Failure to file the Nebraska Schedule I is a waiver of the homestead
+exemption.
+
+--- PDF page 4 of 4 ---
+
+Part A: Applicant Information
+1-7 Complete the information as requested. Question #1 refers to the county where the homestead is
+located.
+8 Select the applicable citizenship status and supply the applicant’s alien number if applicable.
+9
+The physical address of the homestead residence for which the exemption is being sought. Please
+include the street address, town, and zip code of the homestead residence. Post Office (PO) boxes
+should not be used here.
+10 List the mailing address where the applicant would like to see correspondence sent regarding their
+homestead exemption application.
+11
+An applicant’s homestead exemption filing status is either Single OR Married or Living with
+Closely Related Relatives. If the applicant answered YES to one of questions #13, #14, #15, OR
+#16 under Part A, then the applicant’s homestead exemption filing status is Married or Living with
+Closely Related Relatives. If the applicant answered NO to all of these questions, their homestead
+exemption filing status is Single.
+12
+Answer yes if the applicant lives with a co-owner of the homestead residence who is a child, sibling,
+or parent of the applicant. Co-owners would include those who are joint tenants with rights of
+survivorship or are tenants in common. Those individuals who have a remainder interest after a life
+estate are not co-owners. Reminder: All co-owners (not a spouse) must complete a Schedule I
+Income Statement to be submitted with the applicant’s homestead exemption application.
+13
+Answer no if the applicant did not pass away. Answer yes if the applicant did pass away after
+January 1, 2026 and on or before June 30, 2026 before filing a homestead exemption application.
+Please state the date of death.
+14
+Answer no if the applicant does not have a spouse or if the applicant’s spouse did not pass away on
+or between January 1, 2025 and December 31, 2025. If the applicant’s spouse did pass away on or
+between January 1, 2025 and December 31, 2025, please state the date of death.
+15 Answer no if, on December 31, 2025, the applicant was unmarried, or legally separated from their
+spouse under a divorce or separate maintenance decree. Otherwise, please answer yes.
+Form Specific Instructions:
+Part B: Other Owner-Occupant Information (Categories #4V, #4S, #5., and #7, skip this )
+List individuals (not a spouse) who live with the applicant and who also co-own the homestead residence
+with the applicant. Please see the “owner-occupant” definition above. If other individuals (not a spouse)
+do not own and occupy the homestead residence with the applicant, leave this section blank.
+Reminder: All co-owners (not a spouse) must complete a Schedule I Income Statement to be
+submitted with the applicant’s homestead exemption application.
+Part C: Homestead Exemption Category Descriptions
+Please see page 2 of the Form 458 for category details and the chart on the front page of these
+instructions for homestead exemption category filing requirements.
+# Part D: Applicant and Homestead Information Questions
+1 Answer yes if the applicant currently owns the homestead residence as the sole owner, a joint
+tenant with rights of survivorship, a tenant in common or the holder of a life estate.
+2-3b Answer the questions as they apply to the applicant’s situation.
+4
+Answer yes if the homestead residence is owned by a trust. For example, residence ownership
+may show as “John Doe Revocable Trust” or “Jane Doe, Trustee of the John Doe Revocable
+Trust.” If yes, please provide a copy of the trust document or the sections of the trust or
+documentation that confirms the requirements in Neb. Rev. Stat. § 77-3503.
+4
