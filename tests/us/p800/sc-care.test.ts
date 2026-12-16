@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { filingUnitSchema } from "../../../src/us/contracts/household.ts";
 import type { StateBaseInput } from "../../../src/us/contracts/stages.ts";
 import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
 import { calculateStateCredits } from "../../../src/us/engine/state/credits/index.ts";
@@ -33,6 +34,7 @@ function filed(lines: Record<string, number>, options: Partial<Fixture> = {}) {
 
 function passes(input: ReturnType<typeof filed>): StateBaseInput[] {
   assert.equal(input.federal.pass, "final");
+  filingUnitSchema.parse(input.filingUnit);
   return [
     {
       ...input,
@@ -79,15 +81,22 @@ test("Finding 1 (filed lines & saved inputs): lower-spouse $1,000 cap rules out 
     assert.equal(credits.netIncomeTax, 2492);
   }
   // Saved legacy claim alongside filed lines also stays determinate at $2,492.
-  input.filingUnit.paScheduleDC = { qualifyingExpenses: [100], earnedIncomeLimit: 1000, receivedFederalCredit: true };
+  delete input.filingUnit.dependentCare;
+  input.filingUnit.paScheduleDC = {
+    qualifyingExpenses: [100, 0],
+    earnedIncomeLimit: 1000,
+    receivedFederalCredit: true,
+  };
   for (const pass of passes(input)) {
     const { base, credits } = runState(pass);
     assert.equal(base.additions, 0);
     assert.equal(credits.netIncomeTax, 2492);
   }
   // Without deemed months ruled out on a pure filed return, a student spouse could reach $6,500 > $5,000.
-  delete input.filingUnit.dependentCare;
   delete input.filingUnit.paScheduleDC;
+  for (const pass of passes(input)) expectGap(pass, "excludedDependentCareBenefits");
+  // A standalone return has no incapacity roster, even if student status is known.
+  input.filingUnit.adults[1].careFullTimeStudent = false;
   for (const pass of passes(input)) expectGap(pass, "excludedDependentCareBenefits");
 });
 
@@ -187,6 +196,7 @@ test("Finding 3 (filed lines, saved inputs & household): half-dollar boundary re
     const { credits } = runState(pass);
     assert.equal(credits.returnLines["credit:sc-dependent-care:applied"], 140);
   }
+  delete input.filingUnit.dependentCare;
   input.filingUnit.paScheduleDC = {
     qualifyingExpenses: [1999],
     excludedDependentCareBenefits: 0,
@@ -211,4 +221,132 @@ test("Finding 3 (filed lines, saved inputs & household): half-dollar boundary re
   };
   const result = complete(s, scData);
   assert.equal(result.credit("sc-dependent-care"), 140);
+});
+
+function joint(net: number, second = 1000, basis: Record<string, number> = { careExpenseBasis: 100 }) {
+  const input = filed(
+    { careQualifyingPersons: 2, careNetExpenses: net, ...basis },
+    { status: "married-filing-jointly", income: 101000, wages: [101000 - second, second], childAges: [8, 10] },
+  );
+  input.filingUnit.dependentCare = {
+    persons: [
+      { personId: "child-0", ageAtCare: 8, netExpenses: net },
+      { personId: "child-1", ageAtCare: 10, netExpenses: 0 },
+    ],
+  };
+  return input;
+}
+
+function studentMonths(count: number) {
+  return Array.from({ length: count }, (_, i) => ({ workerId: "adult-1", month: i + 1, reason: "student" as const }));
+}
+
+test("Omitted student status and months leave a $47 spread on both passes", () => {
+  const input = joint(100);
+  for (const pass of passes(input)) expectGap(pass, "excludedDependentCareBenefits");
+  input.filingUnit.adults[1].careFullTimeStudent = false;
+  for (const pass of passes(input)) assert.equal(runState(pass).credits.netIncomeTax, 2492);
+  input.filingUnit.adults[1].careFullTimeStudent = true;
+  for (const pass of passes(input)) expectGap(pass, "excludedDependentCareBenefits");
+});
+
+test("Incapacity permits deemed months even for a nonstudent", () => {
+  const input = joint(100);
+  input.filingUnit.adults[1].careFullTimeStudent = false;
+  assert.ok(input.filingUnit.dependentCare);
+  input.filingUnit.dependentCare.persons[1] = {
+    personId: "adult-1",
+    ageAtCare: 40,
+    netExpenses: 0,
+    incapableOfSelfCare: true,
+    residenceTestMet: true,
+  };
+  for (const pass of passes(input)) expectGap(pass, "excludedDependentCareBenefits");
+});
+
+test("Declared months cap the supplement even for a student", () => {
+  const input = joint(100);
+  input.filingUnit.adults[1].careFullTimeStudent = true;
+  assert.ok(input.filingUnit.dependentCare);
+  input.filingUnit.dependentCare.deemedEarningsMonths = studentMonths(8);
+  for (const pass of passes(input)) assert.equal(runState(pass).credits.netIncomeTax, 2492);
+});
+
+test("Twelve student months force $5,900 excluded on both passes", () => {
+  const input = joint(200, 50);
+  input.filingUnit.adults[1].careFullTimeStudent = true;
+  assert.ok(input.filingUnit.dependentCare);
+  input.filingUnit.dependentCare.deemedEarningsMonths = studentMonths(12);
+  for (const pass of passes(input)) {
+    const { base, credits } = runState(pass);
+    assert.equal(base.additions, 900);
+    assert.equal(base.returnLines.maxCareWageAddition, undefined);
+    assert.equal(credits.netIncomeTax, 2546);
+  }
+});
+
+test("No deemed months fixes missing line 6 at $700 on both passes", () => {
+  const input = joint(700, 1000, {});
+  assert.ok(input.filingUnit.dependentCare);
+  input.filingUnit.dependentCare.deemedEarningsMonths = [];
+  for (const pass of passes(input)) {
+    const { credits } = runState(pass);
+    assert.equal(credits.returnLines["credit:sc-dependent-care:applied"], 49);
+    assert.equal(credits.netIncomeTax, 2450);
+  }
+});
+
+test("Household completions verify both student allocations and the no-month result", () => {
+  function tax(second: number, months: number, net: number, excluded: number, first: number) {
+    const s = household("US-SC", {
+      wages: [101000 - second, second],
+      status: "married-filing-jointly",
+      dependents: [child(8), child(10)],
+      tenure: "renter",
+    });
+    s.filingUnit.adults[1].careFullTimeStudent = months > 0;
+    s.filingUnit.dependentCare = {
+      persons: [
+        { personId: "child-8", ageAtCare: 8, netExpenses: net },
+        { personId: "child-10", ageAtCare: 10, netExpenses: 0 },
+      ],
+      deemedEarningsMonths: studentMonths(months).map(m => ({ ...m, actualEarnedIncome: m.month === 12 ? second : 0 })),
+      excludedDependentCareBenefits: excluded,
+    };
+    s.filingUnit.scFirstSpouseCareWageAddition = first;
+    return complete(s, scData).income.stateTaxes[0].netIncomeTax;
+  }
+  assert.equal(tax(1000, 11, 100, 5900, 900), 2539);
+  assert.equal(tax(50, 12, 200, 5900, 0), 2539);
+  assert.equal(tax(50, 12, 200, 5900, 900), 2546);
+  assert.equal(tax(1000, 0, 700, 1000, 0), 2450);
+});
+
+test("Saved net expenses can establish the reduced ceiling when only line 6 and count are filed", () => {
+  const input = joint(200, 50);
+  assert.equal(input.federal.pass, "final");
+  input.federal.lines.additionalLines = { careQualifyingPersons: 2, careExpenseBasis: 100 };
+  assert.ok(input.filingUnit.dependentCare);
+  input.filingUnit.dependentCare.deemedEarningsMonths = studentMonths(12);
+  for (const pass of passes(input)) assert.equal(runState(pass).credits.netIncomeTax, 2546);
+});
+
+test("Filed earnings alone and compatible legacy earnings give the same $700 basis", () => {
+  const input = joint(700, 1000, {});
+  delete input.filingUnit.dependentCare;
+  input.filingUnit.paScheduleDC = {
+    qualifyingExpenses: [700, 0],
+    earnedIncomeLimit: 1000,
+    receivedFederalCredit: true,
+  };
+  for (const pass of passes(input)) assert.equal(runState(pass).credits.netIncomeTax, 2450);
+  delete input.filingUnit.paScheduleDC;
+  assert.equal(input.federal.pass, "final");
+  input.federal.lines.additionalLines = { ...input.federal.lines.additionalLines, careEarnedIncomeLimit: 1000 };
+  for (const pass of passes(input)) assert.equal(runState(pass).credits.netIncomeTax, 2450);
+});
+
+test("With excluded benefits filed, unknown student months can still change line 6", () => {
+  const input = joint(2000, 1000, { careExcludedBenefits: 0 });
+  for (const pass of passes(input)) expectGap(pass, "dependentCare");
 });

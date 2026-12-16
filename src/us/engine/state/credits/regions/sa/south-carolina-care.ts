@@ -1,6 +1,9 @@
+import { applicableCareRate, creditExpenseBounds } from "../../../../federal/care.ts";
 import { type Fields, group } from "../../../../federal/parameters.ts";
+import { scCareEarnings } from "../../../base/regions/sa/south-carolina-care.ts";
 import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
 import { calculateStateSchedule } from "../../../schedules/index.ts";
+import { compatibleCareClaim, hasForm2441Lines } from "../../form-2441-match.ts";
 import { CoverageError, federalLines, number, percentage } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment } from "../../types.ts";
 
@@ -8,6 +11,52 @@ import { expenseBasis } from "./care.ts";
 
 type Range = readonly [number, number];
 const fixed = (value: number): Range => [value, value];
+
+// With partial filed lines the same lower earner limits both the expense basis
+// and the exclusion reducing its ceiling. Keep both bounds even without line 6.
+function scExpenseBasis(env: CreditEnvironment, worksheet: Fields): Range {
+  const { input } = env;
+  const federal = federalLines(input);
+  const lines = federal.additionalLines;
+  if (
+    !hasForm2441Lines(lines) ||
+    lines.careExpenseBasis !== undefined ||
+    lines.careEarnedIncomeLimit !== undefined ||
+    lines.careQualifyingPersons === 0
+  )
+    return expenseBasis(env, worksheet);
+  const saved = compatibleCareClaim(env, worksheet);
+  const count = lines.careQualifyingPersons ?? saved?.count;
+  const unit = input.filingUnit;
+  const { lower, upper } = scCareEarnings(unit, input.workers, count, worksheet);
+  const limit = saved && unit.paScheduleDC?.earnedIncomeLimit;
+  const excluded = lines.careExcludedBenefits ?? saved?.excluded;
+  const net = lines.careNetExpenses ?? saved?.net;
+  const one = number(worksheet, "expense-limit-one-person", "USD/year");
+  const many = number(worksheet, "expense-limit-two-or-more-persons", "USD/year");
+  const rate = applicableCareRate(Math.round(federal.adjustedGrossIncome), unit.filingStatus, worksheet);
+  const [filedLow, filedHigh] = creditExpenseBounds(federal, rate);
+  const low = Math.max(
+    filedLow,
+    Math.min(
+      Math.round(net ?? 0),
+      Math.max(limit ?? lower, excluded ?? 0),
+      (count === undefined || count <= 1 ? one : many) - (excluded ?? limit ?? upper),
+    ),
+  );
+  const high = Math.min(
+    filedHigh,
+    Math.round(net ?? Infinity),
+    limit ?? upper,
+    Math.max(0, (count === 1 ? one : many) - (excluded ?? 0)),
+  );
+  if (low > high)
+    throw new CoverageError(
+      "dependentCare",
+      "Reconcile the Form 2441 expense and credit lines. See https://github.com/yuorme/tax-visualizer/issues/669.",
+    );
+  return [low, high];
+}
 
 /** The SC-taxable W-2 benefit changes the lower earner on line 12, independently of federal line 6. */
 function twoEarnerRange(
@@ -51,7 +100,7 @@ export const southCarolinaCare: CreditComponentDefinition = {
   order: 20,
   scope: "filing-unit",
   calculate(env, { params }) {
-    const basis = expenseBasis(env, group(params["federal-worksheet"], "federal-worksheet"));
+    const basis = scExpenseBasis(env, group(params["federal-worksheet"], "federal-worksheet"));
     const one = federalLines(env.input).additionalLines.careQualifyingPersons === 1;
     const cap = number(params, one ? "one-person-expense-cap" : "two-or-more-person-expense-cap", "USD/year");
     const rate = percentage(params, "eligible-expense-percent");

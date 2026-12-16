@@ -1,4 +1,10 @@
-import { applicableCareRate, careEarnings, careEarningsBounds, creditExpenseBounds } from "../../../../federal/care.ts";
+import {
+  applicableCareRate,
+  careEarnings,
+  careEarningsBounds,
+  creditExpenseBounds,
+  section21Expenses,
+} from "../../../../federal/care.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { hasForm2441Lines } from "../../../credits/form-2441-match.ts";
@@ -26,12 +32,24 @@ function maxCareEarnings(
     const pay = careEarnings(unit, w);
     const eligible =
       !care ||
-      unit.adults.find(a => a.id === w.workerId)?.careFullTimeStudent ||
+      unit.adults.find(a => a.id === w.workerId)?.careFullTimeStudent !== false ||
       care.persons.some(p => p.personId === w.workerId && p.incapableOfSelfCare && p.residenceTestMet !== false);
     return (n: number) =>
       Math.round(eligible ? decimalSum(pay, n * floor, -(n === 12 ? Math.min(pay, floor) : 0)) : pay);
   });
   return Math.max(...Array.from({ length: 13 }, (_, n) => Math.min(limits[0](n), limits[1](12 - n))));
+}
+
+// A missing student flag leaves the upper bound open. Only documented months or
+// affirmative eligibility can raise the minimum above actual earnings.
+export function scCareEarnings(
+  unit: BaseRuleContext["input"]["filingUnit"],
+  workers: BaseRuleContext["input"]["workers"],
+  count: number | undefined,
+  worksheet: Fields,
+) {
+  const { lower } = careEarningsBounds(unit, workers, count ?? 1, worksheet);
+  return { lower, upper: maxCareEarnings(unit, workers, count, worksheet) };
 }
 
 /** Part III reduces the federal expense ceiling dollar for dollar by excluded benefits. */
@@ -54,15 +72,28 @@ export function careWageAdditions({ input, program }: BaseRuleContext): readonly
   const [creditLow, creditHigh] = creditExpenseBounds(federal, rate);
   const lowBasis = lines.careExpenseBasis ?? creditLow;
   const highBasis = lines.careExpenseBasis ?? creditHigh;
-  const count = lines.careQualifyingPersons;
+  const payments = section21Expenses(unit, worksheet);
+  const savedNet = decimalSum(...payments);
+  const matches =
+    payments.length > 0 &&
+    Math.round(savedNet) >= lowBasis &&
+    (lines.careQualifyingPersons === undefined || lines.careQualifyingPersons === payments.length) &&
+    (lines.careNetExpenses === undefined || lines.careNetExpenses === savedNet);
+  const count = lines.careQualifyingPersons ?? (matches ? payments.length : undefined);
   const one = number(worksheet, "expense-limit-one-person", "USD/year");
   const many = number(worksheet, "expense-limit-two-or-more-persons", "USD/year");
   const lowCap = (count === undefined || count === 1) && lowBasis <= one ? one : many;
   const highCap = count === 1 ? one : many;
-  const net = Math.round(lines.careNetExpenses ?? 0);
-  const earnings =
-    lines.careEarnedIncomeLimit ?? Math.round(Math.min(...input.workers.map(w => careEarnings(unit, w))));
-  const maxEarnings = lines.careEarnedIncomeLimit ?? maxCareEarnings(unit, input.workers, count, worksheet);
+  const net = Math.round(lines.careNetExpenses ?? (matches ? savedNet : 0));
+  const bounds = scCareEarnings(unit, input.workers, count, worksheet);
+  const legacy = unit.paScheduleDC;
+  const limit = legacy?.earnedIncomeLimit;
+  // A saved limit must still explain the filed basis and agree with the current claim.
+  const compatible =
+    matches && limit !== undefined && limit >= Math.max(lowBasis, bounds.lower, saved ?? 0) && limit <= bounds.upper;
+  const known = lines.careEarnedIncomeLimit ?? (compatible ? limit : undefined);
+  const earnings = known ?? bounds.lower;
+  const maxEarnings = known ?? bounds.upper;
   // If neither expenses nor earnings could have limited line 6, the reduced ceiling must have bound.
   const low = net > highBasis && earnings > highBasis ? Math.max(0, lowCap - highBasis) : 0;
   const high = Math.min(
