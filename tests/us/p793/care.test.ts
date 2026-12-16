@@ -104,7 +104,12 @@ for (const code of states) {
 
   test(`${code} still requests the claimed amount when any Form 2441 line accompanies a $1 saved claim`, () => {
     // Filed recipients may be absent from the saved list, so the saved payments cannot bound a filed return.
-    for (const lines of [{ careQualifyingPersons: 1 }, { careQualifyingPersons: 2 }, { careExcludedBenefits: 0 }]) {
+    const filedLines: Record<string, number>[] = [
+      { careQualifyingPersons: 1 },
+      { careQualifyingPersons: 2 },
+      { careExcludedBenefits: 0 },
+    ];
+    for (const lines of filedLines) {
       missing(claim(code, { dependentCare: { persons: persons(1) } }, lines));
       missing(claim(code, { paScheduleDC: { qualifyingExpenses: [1], receivedFederalCredit: true } }, lines));
     }
@@ -142,7 +147,9 @@ const deemed = (count: number, lines: boolean) => {
     persons: recipients,
     deemedEarningsMonths: [{ workerId: "adult-1", month: 1, reason: "incapable" as const, actualEarnedIncome: 0 }],
   };
-  const filedLines = lines ? { careNetExpenses: 3000 * count, careQualifyingPersons: count } : {};
+  const filedLines: Record<string, number> = lines
+    ? { careNetExpenses: 3000 * count, careQualifyingPersons: count }
+    : {};
   return claim("OK", { dependentCare: care }, filedLines, options);
 };
 
