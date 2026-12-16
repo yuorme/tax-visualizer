@@ -9,21 +9,59 @@ import { wageIncome } from "./common.ts";
 
 type Adult = FilingUnit["adults"][number];
 
+export const southCentralRetirement = new Map<string, Jurisdiction>([
+  ["al-resident-base-v2", "US-AL"],
+  ["ar-resident-base-v2", "US-AR"],
+  ["ms-resident-base-v2", "US-MS"],
+  ["ky-resident-base-v2", "US-KY"],
+  ["la-resident-base-v2", "US-LA"],
+  ["ok-resident-base-v2", "US-OK"],
+]);
+
+function exemptPortion(a: Adult, state: Jurisdiction) {
+  if (state === "US-KY") return a.kyExemptPension;
+  if (state === "US-LA") return a.laExemptPension;
+  if (state === "US-OK") return a.okExemptPension;
+}
+
 function pensionType(adult: Adult, state: Jurisdiction) {
   if (state === "US-AL") return adult.alPension;
   if (state === "US-AR") return adult.arPension;
   if (state === "US-MS") return adult.msPension;
 }
 
+export function missingFamilyIncome(unit: FilingUnit, state: Jurisdiction) {
+  return state === "US-LA" && unit.laOtherFamilyIncome === undefined && unit.adults.some(a => a.laHomeAdaptations);
+}
+
+export const familyIncomeGap = {
+  path: "laOtherFamilyIncome",
+  reason: "Confirm other gross family receipts for Louisiana Schedule E 49E, including zero (#794)",
+};
+
 type Pensions = NonNullable<JurisdictionInputs["southCentralPensions"]>;
 
 /** Both standalone and household returns must test the same possible payment types per recipient. */
 export function pensionChoices(unit: FilingUnit, inputs: JurisdictionInputs, program: BaseRuleContext["program"]) {
-  const state =
-    program.program === "al-resident-base-v2" ? "US-AL" : program.program === "ar-resident-base-v2" ? "US-AR" : "US-MS";
+  const state = southCentralRetirement.get(program.program);
+  if (!state) return [{}];
   let choices: Pensions[] = [{}];
   for (const a of unit.adults) {
     if (!a.annualQualifyingPension || pensionType(a, state)) continue;
+    if (state === "US-KY" || state === "US-LA" || state === "US-OK") {
+      if (inputs.ordinaryPrivatePension || exemptPortion(a, state) !== undefined) continue;
+      // The whole range is exempt when the ordinary cap covers the payment.
+      if (
+        (state !== "US-LA" || a.age >= number(program.params, "senior-age", "years")) &&
+        a.annualQualifyingPension <= number(program.params, "retirement-exclusion", "USD/year")
+      )
+        continue;
+      choices = choices.flatMap(c => [
+        { ...c, [a.id]: "ordinary" },
+        { ...c, [a.id]: "railroad" },
+      ]);
+      continue;
+    }
     // Actual age at the start of the payment year. Even someone turning 60 can have early payments.
     const early =
       state !== "US-AL" && a.age - Number(!a.januaryFirstBirthday) < number(program.params, "ira-age", "years");
@@ -46,17 +84,17 @@ export function residentIncome({ input, program }: BaseRuleContext, waived: read
   const income = wageIncome(input);
   const age = number(program.params, "senior-age", "years");
   const people = adults.map(a => {
-    const fullyExempt = input.jurisdictionInputs.southCentralExemptShare?.[a.id] ?? 0;
+    const fullyExempt = exemptPortion(a, state) ?? input.jurisdictionInputs.southCentralExemptShare?.[a.id] ?? 0;
     const pension = decimalSum(a.annualQualifyingPension ?? 0, -fullyExempt);
     const kind = pensionType(a, state) ?? input.jurisdictionInputs.southCentralPensions?.[a.id];
-    const senior = attainedAge(a) >= age;
+    const senior = (state === "US-LA" || state === "US-KY" ? a.age : attainedAge(a)) >= age;
     const military = kind === "military" && pension > 0 && !waived.includes(a.id);
     const exempt =
       (state === "US-MS" && kind !== "taxable") || kind === "railroad" || military || kind === "defined-benefit";
     const line18 = state === "US-AR" && (!kind || kind === "ordinary") && pension > 0 && !waived.includes(a.id);
     const exclusion = exempt
       ? pension
-      : line18 || (state === "US-AL" && senior)
+      : line18 || state === "US-OK" || state === "US-KY" || ((state === "US-AL" || state === "US-LA") && senior)
         ? Math.min(pension, number(program.params, "retirement-exclusion", "USD/year"))
         : 0;
     const boxes = Number(senior) + Number(!!a.legallyBlind);
