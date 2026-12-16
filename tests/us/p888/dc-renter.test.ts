@@ -291,6 +291,11 @@ test("DC renter statutory cap minus Title III supplement bounds $15 vs $16 even 
 });
 
 test("DC renter immaterial bound respects former-home ownership and program rules", () => {
+  const unknownHistory = dcRenter(50025, 840, {
+    subsidy: "unsubsidized",
+    dcScheduleH: { finalDcRentalMonths: 6 },
+  });
+  assert.equal(filedScheduleH(unknownHistory), "dcScheduleH.priorDcRentalMonths");
   // Prior owner months confirmed 0: missing priorDcRentalMonths or finalDcRentalMonths is bounded by $15.
   const noPrior15 = dcRenter(50025, 840, {
     subsidy: "unsubsidized",
@@ -350,6 +355,93 @@ test("DC renter immaterial spread combines with unclassified survivor pension at
   // Wages $49,900 + $150 = $50,050 (4% = $2,002): max H = $7; combined $7 + $9 = $16 -> incomplete.
   const at16 = dcRenter(49900, 837, { age: 62, months: 12, pension: 150 });
   assertGap(at16, "annualQualifyingPension");
+});
+
+test("DC joint renters compare signed totals at $15 and $15.01 including the former-home bill", () => {
+  const s = household("US-DC", {
+    status: "married-filing-jointly",
+    wages: [40025, 40025],
+    entries: { monthlyQualifyingRent: 2006, qualifyingRentMonths: 6 },
+    overrides: {
+      dcScheduleH: {
+        finalDcRentalMonths: 6,
+        priorDcOwnerMonths: 6,
+        eligibleClaimantIds: ["adult-0", "adult-1"],
+        rentShare: { id: "adult-0", monthly: 1000 },
+      },
+    },
+  });
+  s.filingUnit.adults[0].age = 69;
+  s.filingUnit.adults[1].age = 70;
+  assert.ok(s.homeOverrides);
+  s.homeOverrides.propertyReliefAlreadyIncluded = false;
+  s.homeOverrides.annualPropertyBill = 2;
+  const row = complete(s, dcOnly);
+  assert.equal(row.credit("dc-schedule-h"), golden.materiality.formerHome15.credit);
+  near(row.bar.tax.netYearlyTax, golden.materiality.formerHome15.total, "combined $15");
+  s.homeOverrides.annualPropertyBill = 2.01;
+  assertGap(s, "annualPropertyBill");
+  s.homeOverrides.annualPropertyBill = 0;
+  s.housingSubsidyStatus = "unsubsidized";
+  near(complete(s, dcOnly).bar.tax.netYearlyTax, golden.materiality.formerHome15.low, "confirmed low");
+});
+
+test("DC renter rounds $15.01 of Schedule H excess before testing materiality", () => {
+  const s = dcRenter(80133, 1008, { age: 70, months: 12 });
+  const expected = golden.materiality.seniorRounded15;
+  assert.equal(filedScheduleH(s), 0);
+  near(complete(s, dcOnly).bar.tax.netYearlyTax, expected.total + expected.credit, "blank subsidy");
+  s.housingSubsidyStatus = "unsubsidized";
+  assert.equal(filedScheduleH(s), expected.credit);
+  near(complete(s, dcOnly).bar.tax.netYearlyTax, expected.total, "rounded $15");
+});
+
+test("DC joint renters keep the known $6,409 total for both confirmed $500 shares", () => {
+  const expected = golden.materiality.sharedLease;
+  const s = household("US-DC", {
+    status: "married-filing-jointly",
+    wages: [25000, 25000],
+    entries: { monthlyQualifyingRent: 1000, qualifyingRentMonths: 12 },
+    overrides: {
+      dcScheduleH: { eligibleClaimantIds: ["adult-0", "adult-1"], rentShare: { id: "adult-0", monthly: 500 } },
+    },
+  });
+  for (const subsidy of [undefined, "unknown", "subsidized", "unsubsidized"] as const) {
+    s.housingSubsidyStatus = subsidy;
+    assert.equal(filedScheduleH(s), expected.credit);
+    const row = complete(saved(s), dcOnly);
+    assert.equal(row.credit("dc-schedule-h"), expected.credit);
+    assert.equal(
+      row.income.stateTaxes.reduce((sum, t) => sum + t.netIncomeTax, 0),
+      expected.netDC,
+    );
+    near(row.bar.tax.netYearlyTax, expected.total, "confirmed shares");
+  }
+  delete s.housingSubsidyStatus;
+  assert.ok(s.homeOverrides?.dcScheduleH?.rentShare);
+  // The other spouse can claim $16. A missing split cannot establish zero either.
+  s.homeOverrides.dcScheduleH.rentShare.monthly = 160;
+  assertGap(s, "quantities.housingSubsidyStatus");
+  assert.equal(filedScheduleH(s), "quantities.housingSubsidyStatus");
+  delete s.homeOverrides.dcScheduleH.rentShare;
+  assertGap(s, "quantities.housingSubsidyStatus");
+});
+
+test("DC entered rent limits the award more tightly than the cap less a supplement", () => {
+  for (const supplement of [1, 0]) {
+    const s = dcRenter(50000, 840, {
+      months: 12,
+      subsidy: "subsidized",
+      dcScheduleH: { annualRentalSupplement: supplement },
+    });
+    if (supplement) {
+      assert.equal(filedScheduleH(s), 0);
+      assert.equal(complete(s, dcOnly).credit("dc-schedule-h"), 0);
+    } else {
+      assertGap(s, "quantities.housingSubsidyStatus");
+      assert.equal(filedScheduleH(s), "quantities.housingSubsidyStatus");
+    }
+  }
 });
 
 test("DC non-senior $67,600 ceiling and January 1 age-70 renter materiality boundaries", () => {

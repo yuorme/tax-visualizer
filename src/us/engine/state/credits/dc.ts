@@ -535,6 +535,24 @@ export const districtCredits: CreditRegistry = {
         if (Math.abs(common - other) > materiality.annualTaxUsd) throw error;
         return { amount: input.jurisdictionInputs.dcMaximumScheduleH ? Math.max(common, other) : common, evidence };
       };
+      const ordinary = (value: number) => (income > ordinaryCap ? 0 : award(value, ordinaryRate));
+      const payers = facts?.eligibleClaimantIds;
+      const sharedLease =
+        renter && !input.jurisdictionInputs.dcLaunchLease && input.filingUnit.adults.length > 1 && payers?.length !== 1;
+      const ownAward = (a: (typeof claimants)[number], annual: number, january: boolean) => {
+        const own = rentTax(annual);
+        const minimum = number(params, "senior-minimum-age", "years");
+        return (january ? attainedAge(a) : a.age) >= minimum ? award(own, seniorRate) : ordinary(own);
+      };
+      // One claim per return. Apply the same confirmed payer shares to the upper bound and the award.
+      const sharedAward = (rent: number) => {
+        const share = facts?.rentShare;
+        if (!sharedLease || !share || !payers?.includes(share.id)) return;
+        const first = decimalProduct(share.monthly, entireYear);
+        if (first > rent) return;
+        return (january: boolean) =>
+          Math.max(...claimants.map(a => ownAward(a, a.id === share.id ? first : decimalSum(rent, -first), january)));
+      };
       let maxRentAward: number | undefined;
       if (renter) {
         if (supplement >= maximum) return { amount: 0 };
@@ -543,7 +561,8 @@ export const districtCredits: CreditRegistry = {
         if (monthly.status === "available" && monthly.origin === "User-entered") {
           // Even a full qualifying year at the final lease cannot pay more than this.
           const lowestRate = senior === true || income > ordinaryCap ? seniorRate : Math.min(ordinaryRate, seniorRate);
-          const byRent = award(rentTax(decimalProduct(monthly.value, entireYear)), lowestRate);
+          const annual = decimalProduct(monthly.value, entireYear);
+          const byRent = sharedAward(annual)?.(true) ?? award(rentTax(annual), lowestRate);
           if (!byRent) return { amount: 0 };
           maxRentAward = maxRentAward === undefined ? byRent : Math.min(maxRentAward, byRent);
         }
@@ -570,8 +589,6 @@ export const districtCredits: CreditRegistry = {
       const tax = renter
         ? rentTax(rent)
         : Math.round(readHousingAmount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
-      const ordinary = (value: number) => (income > ordinaryCap ? 0 : award(value, ordinaryRate));
-      const payers = facts?.eligibleClaimantIds;
       const seniorAward = senior === false ? ordinary(tax) : award(tax, seniorRate);
       // A named adult may have no payment at all. Include zero even when both age readings pay the cap.
       if (!payers && claimants.length < input.filingUnit.adults.length)
@@ -583,20 +600,9 @@ export const districtCredits: CreditRegistry = {
             "Confirm the selected claimant owned the home of record or paid the qualifying rent (#702)",
           ),
         );
-      if (
-        rent &&
-        !input.jurisdictionInputs.dcLaunchLease &&
-        input.filingUnit.adults.length > 1 &&
-        payers?.length !== 1
-      ) {
-        const share = facts?.rentShare;
-        const first = decimalProduct(share?.monthly ?? 0, entireYear);
-        const minimum = number(params, "senior-minimum-age", "years");
-        const ownAward = (a: (typeof claimants)[number], annual: number, january: boolean) => {
-          const own = rentTax(annual);
-          return (january ? attainedAge(a) : a.age) >= minimum ? award(own, seniorRate) : ordinary(own);
-        };
-        if (!share || !payers?.includes(share.id) || first > rent) {
+      if (rent && sharedLease) {
+        const best = sharedAward(rent);
+        if (!best) {
           const both = claimants.length === 2 && claimants.every(a => payers?.includes(a.id));
           const guaranteed = both
             ? minimumLeaseAward(
@@ -614,9 +620,6 @@ export const districtCredits: CreditRegistry = {
             ),
           );
         }
-        // §47-1806.06(b)(8) permits one claim. Compare awards after assigning each payer's own rent.
-        const best = (january: boolean) =>
-          Math.max(...claimants.map(a => ownAward(a, a.id === share.id ? first : decimalSum(rent, -first), january)));
         return uncertain(best(false), best(true), januaryGap());
       }
       if (senior instanceof CoverageError) return uncertain(ordinary(tax), seniorAward, senior);
