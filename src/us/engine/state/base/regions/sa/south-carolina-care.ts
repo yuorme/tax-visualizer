@@ -1,7 +1,38 @@
-import { applicableCareRate, creditExpenseBounds } from "../../../../federal/care.ts";
+import { applicableCareRate, careEarnings, careEarningsBounds, creditExpenseBounds } from "../../../../federal/care.ts";
+import type { Fields } from "../../../../federal/parameters.ts";
+import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { hasForm2441Lines } from "../../../credits/form-2441-match.ts";
 import { byStatus, CoverageError, federalLines, group, number } from "../../shared.ts";
 import type { BaseRuleContext } from "../../types.ts";
+
+/** Largest earned-income limit attainable on Form 2441 Part III given available household facts. */
+function maxCareEarnings(
+  unit: BaseRuleContext["input"]["filingUnit"],
+  workers: BaseRuleContext["input"]["workers"],
+  count: number | undefined,
+  worksheet: Fields,
+) {
+  const care = unit.dependentCare;
+  const months = care?.deemedEarningsMonths;
+  if (unit.adults.length === 1 || months?.length === 0)
+    return Math.round(Math.min(...workers.map(w => careEarnings(unit, w))));
+  if (months) return careEarningsBounds(unit, workers, count ?? 2, worksheet).upper;
+  const floor = number(
+    group(worksheet["deemed-earned-income-monthly-minimum"], "deemed-earned-income-monthly-minimum"),
+    count === 1 ? "one-person" : "two-or-more-persons",
+    "USD/month",
+  );
+  const limits = workers.map(w => {
+    const pay = careEarnings(unit, w);
+    const eligible =
+      !care ||
+      unit.adults.find(a => a.id === w.workerId)?.careFullTimeStudent ||
+      care.persons.some(p => p.personId === w.workerId && p.incapableOfSelfCare && p.residenceTestMet !== false);
+    return (n: number) =>
+      Math.round(eligible ? decimalSum(pay, n * floor, -(n === 12 ? Math.min(pay, floor) : 0)) : pay);
+  });
+  return Math.max(...Array.from({ length: 13 }, (_, n) => Math.min(limits[0](n), limits[1](12 - n))));
+}
 
 /** Part III reduces the federal expense ceiling dollar for dollar by excluded benefits. */
 export function careWageAdditions({ input, program }: BaseRuleContext): readonly [number, number] {
@@ -29,12 +60,14 @@ export function careWageAdditions({ input, program }: BaseRuleContext): readonly
   const lowCap = (count === undefined || count === 1) && lowBasis <= one ? one : many;
   const highCap = count === 1 ? one : many;
   const net = Math.round(lines.careNetExpenses ?? 0);
-  const earnings = lines.careEarnedIncomeLimit ?? Math.round(Math.min(...input.workers.map(w => w.federalIncomeWages)));
+  const earnings =
+    lines.careEarnedIncomeLimit ?? Math.round(Math.min(...input.workers.map(w => careEarnings(unit, w))));
+  const maxEarnings = lines.careEarnedIncomeLimit ?? maxCareEarnings(unit, input.workers, count, worksheet);
   // If neither expenses nor earnings could have limited line 6, the reduced ceiling must have bound.
   const low = net > highBasis && earnings > highBasis ? Math.max(0, lowCap - highBasis) : 0;
   const high = Math.min(
     byStatus(program.params, "federal-care-exclusion-limit", unit.filingStatus),
-    lines.careEarnedIncomeLimit ?? Infinity,
+    maxEarnings,
     lowBasis > 0 ? highCap - lowBasis : Infinity,
   );
   if (low > high)

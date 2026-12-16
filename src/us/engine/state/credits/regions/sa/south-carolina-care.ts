@@ -63,15 +63,14 @@ export const southCarolinaCare: CreditComponentDefinition = {
       input.filingUnit.filingStatus === "married-filing-jointly" &&
       set.status === "available" &&
       set.programs.find(p => p.program === "sc-two-wage-earner-v2");
-    const wages = earner ? twoEarnerRange(env, earner.params) : fixed(0);
     const eitc = env.entitlements.get("sc-capped-eitc-v2") ?? 0;
-    const room = Math.max(0, input.schedule.taxBeforeCredits - eitc);
-    let maxRoom = room;
-    let maxWageCredit = wages[1];
+    const minAddition = input.base.returnLines.careWageAddition ?? 0;
     const maximum = input.base.returnLines.maxCareWageAddition;
-    if (maximum !== undefined) {
+    const tolerance = number(params, "missing-facts-tolerance", "USD/year");
+    const roomAt = (addition: number) => {
+      if (addition === minAddition) return Math.max(0, input.schedule.taxBeforeCredits - eitc);
       const base = input.base;
-      const agi = base.adjustedGrossIncome + maximum - (base.returnLines.careWageAddition ?? 0);
+      const agi = base.adjustedGrossIncome + addition - minAddition;
       const schedule = calculateStateSchedule({
         ...input,
         base: {
@@ -81,12 +80,26 @@ export const southCarolinaCare: CreditComponentDefinition = {
         },
       });
       if (schedule.status === "incomplete") throw new CoverageError(schedule.gaps[0].path, schedule.gaps[0].reason);
-      maxRoom = Math.max(0, schedule.value.taxBeforeCredits - eitc);
-      if (earner) maxWageCredit = twoEarnerRange(env, earner.params, maximum)[1];
-    }
-    const lowestTax = Math.max(0, room - high - maxWageCredit);
-    const highestTax = Math.max(0, maxRoom - low - wages[0]);
-    if (highestTax - lowestTax > number(params, "missing-facts-tolerance", "USD/year")) {
+      return Math.max(0, schedule.value.taxBeforeCredits - eitc);
+    };
+    const wageRange = (addition: number) => (earner ? twoEarnerRange(env, earner.params, addition) : fixed(0));
+    let lowestTax = Infinity;
+    let highestTax = -Infinity;
+    const inspect = (lo: number, hi: number, loRoom: number, hiRoom: number) => {
+      const loWages = wageRange(lo);
+      const hiWages = lo === hi ? loWages : wageRange(hi);
+      lowestTax = Math.min(lowestTax, Math.max(0, loRoom - high - loWages[1]), Math.max(0, hiRoom - high - hiWages[1]));
+      highestTax = Math.max(highestTax, Math.max(0, loRoom - low - loWages[0]), Math.max(0, hiRoom - low - hiWages[0]));
+      // On any flat tax-table step, wage credit monotonicity places both extrema at the endpoints.
+      if (highestTax - lowestTax > tolerance || loRoom === hiRoom || lo + 1 >= hi) return;
+      const mid = Math.floor((lo + hi) / 2);
+      const midRoom = roomAt(mid);
+      inspect(lo, mid, loRoom, midRoom);
+      if (highestTax - lowestTax <= tolerance) inspect(mid, hi, midRoom, hiRoom);
+    };
+    const startRoom = roomAt(minAddition);
+    inspect(minAddition, maximum ?? minAddition, startRoom, maximum === undefined ? startRoom : roomAt(maximum));
+    if (highestTax - lowestTax > tolerance) {
       if (maximum !== undefined)
         throw new CoverageError(
           "excludedDependentCareBenefits",
