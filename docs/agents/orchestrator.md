@@ -44,6 +44,8 @@ Dispatching:
   In a prompt A/B, the prompt under test also differs. Word the shared execution advice to apply to every tool.
   For example, tell each reviewer to run long commands so they cannot time out, read only their summaries, keep
   scratch files outside the worktree and never edit tracked files.
+  Leave validation to the [CI rule in reviewer.md](reviewer.md) and omit `npm ci` and full `check:auto` instructions.
+  Coders follow [coder.md](coder.md) for first-round and fix-round checks.
   On Complex round 1, you may A/B a candidate prompt before adoption. Run the control alongside both required
   reviews. Each arm posts its own verdict under the [reviewer reporting rules](reviewer.md#reporting).
 - Agents commit, push, open pull requests and post verdicts themselves; if one can't, that's an access block (above).
