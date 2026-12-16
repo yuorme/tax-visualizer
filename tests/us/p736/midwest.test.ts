@@ -38,11 +38,7 @@ test("Midwest worksheets cover all profiles and tenures, including known lines i
   assert.deepEqual(
     [...statewide.keys()].sort(),
     launches
-      .filter(
-        ({ input }) =>
-          input.county &&
-          !(input.state === "IN" && input.tenure === "owner" && input.filingUnit.adults.some(adult => adult.age >= 65)),
-      )
+      .filter(({ input }) => input.county)
       .map(({ input }) => idOf(input))
       .sort(),
   );
@@ -105,7 +101,7 @@ test("Midwest worksheets cover all profiles and tenures, including known lines i
   assert.deepEqual(counts, {
     IA: [30, 0, 0],
     IL: [30, 0, 0],
-    IN: [23, 0, 7],
+    IN: [30, 0, 0],
     KS: [27, 0, 3],
     MI: [26, 4, 0],
     MN: [25, 5, 0],
@@ -225,11 +221,15 @@ test("Michigan city returns and both signed totals match the independent househo
   }
 });
 
-test("Indiana omits both county calculations when the senior owner's paid bill is unknown", () => {
+test("Indiana includes both CT-40 calculations on the verified senior parcel", () => {
   const { sheet, run } = fixture("IN/mfj-senior-working/owner");
   assert.equal(sheet["in-acs-property-before-relief"], "1956.3457");
-  for (const field of ["property", "county-income", "default-county-income"]) assert.equal(sheet[field], "");
-  assert.equal(run().complete, false);
+  assert.equal(sheet.property, "1905.3000");
+  assert.equal(sheet["county-income"], "802.0000");
+  assert.equal(sheet["default-county-income"], "878.4955");
+  assert.ok(acceptsRun(run()));
+  for (const field of ["property", "county-income", "default-county-income"])
+    assert.ok(!acceptsRun(run({ ...sheet, [field]: "" })));
   const renter = fixture("IN/mfj-senior-working/renter");
   assert.equal(renter.sheet["county-income"], "784.0000");
   assert.equal(renter.sheet["default-county-income"], "859.4229");

@@ -420,6 +420,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
   const propertyReliefAlreadyIncluded =
     overrides?.annualPropertyBill !== undefined && (overrides.propertyReliefAlreadyIncluded ?? true);
   const inputs = {
+    ...(overrides?.inCountyFips && { inCountyFips: overrides.inCountyFips }),
     ...(overrides?.inLakeResidentialCreditClaimed && { inLakeResidentialCreditClaimed: true }),
     ...(overrides?.pa1000 && { pa1000: overrides.pa1000 }),
     ...(overrides?.miFarmland && { miFarmland: overrides.miFarmland }),
@@ -536,15 +537,14 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
       "Shared monthly qualifying rent (ACS gross-rent proxy unless entered) × qualifying months; no renter credit calculated here.",
     ),
   };
+  // CT-40 must see the same net payment as IT-40 and Schedule A.
   if (
     data.jurisdiction === "US-IN" &&
-    quantities.tenure === "owner" &&
-    !propertyReliefAlreadyIncluded &&
     scenario.filingUnit.adults.some(({ age, legallyBlind }) => outsideWorkingAgeCoverage({ age, legallyBlind }))
   )
-    inputs.annualOwnerTax = missing(
-      "USD/year",
-      "Enter the Indiana property bill after senior or blindness relief (#696)",
+    Object.assign(
+      inputs,
+      resolveSeniorProperty(scenario, data, inputs, seniorHouseholdProgram(data, scenario.filingUnit)),
     );
   // The final DC lease determines Schedule H. Tax paid on the former home still enters the ledger and Schedule A.
   const housing = inputs.dcScheduleH;

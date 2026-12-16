@@ -15,6 +15,7 @@ import { calculateDefaultTaxes } from "./defaults/taxes.ts";
 import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts";
 import { CoverageError, covered, number } from "./federal/parameters.ts";
 import { type ScoredElection, selectElection } from "./household/elections.ts";
+import { priceIndianaBounds } from "./household/indiana.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
 import { neMedicalWorkers } from "./household/midwest-seniors.ts";
 import {
@@ -24,6 +25,7 @@ import {
   seniorHouseholdProgram,
 } from "./household/senior-property.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
+import { pensionGap, unknownIndianaPension } from "./state/base/regions/mw/indiana.ts";
 import { type KansasClaim, ksClaimSchema } from "./state/ks/homestead.ts";
 import { paRetirementEit } from "./state/local-income.ts";
 import { moBillFullyRefundable } from "./state/mo/property-credit.ts";
@@ -139,6 +141,12 @@ function calculateBar(
   const { filingUnit } = scenario;
   const { jurisdiction } = data;
   const senior = filingUnit.adults.some(outsideWorkingAgeCoverage);
+  if (jurisdiction === "US-IN") {
+    const priced = priceIndianaBounds(scenario, variant =>
+      calculateBar(variant, federalData, data, quantities, actual),
+    );
+    if (priced) return priced;
+  }
   const explicitGrossBill =
     ["US-WI", "US-KY", "US-LA", "US-OK", "US-CT"].includes(jurisdiction) &&
     scenario.home === jurisdiction &&
@@ -222,17 +230,17 @@ function calculateBar(
   const householdCoverage = covered(() => {
     const bill = inputs.annualOwnerTax;
     if (bill.status === "missing" && bill.path) throw new CoverageError(bill.path, bill.reason);
+    if (jurisdiction === "US-IN") {
+      const missing = filingUnit.adults.find(a => unknownIndianaPension(a, inputs.ordinaryPrivatePension));
+      if (missing) throw pensionGap(missing);
+    }
     if (seniorProgram) return checkSeniorRebates(scenario, data, seniorProgram);
     if (!senior || jurisdiction === "US-ND") return;
-    if (jurisdiction !== "US-IN")
-      throw new CoverageError(
-        "filingUnit.adults.age",
-        `Senior or blind household return is unverified for ${jurisdiction} (#696)`,
-      );
-    if (inputs.annualOwnerTax.status === "missing")
-      throw new CoverageError("annualPropertyBill", inputs.annualOwnerTax.reason);
-    if (filingUnit.adults.some(a => a.annualQualifyingPension))
-      throw new CoverageError("annualQualifyingPension", "Indiana pension adjustments require the pension type (#696)");
+    if (jurisdiction === "US-IN" && !filingUnit.adults.some(a => a.annualQualifyingPension)) return;
+    throw new CoverageError(
+      "filingUnit.adults.age",
+      `Senior or blind household return is unverified for ${jurisdiction} (#696)`,
+    );
   });
   if (householdCoverage.status === "incomplete") incomeGaps.unshift(...householdCoverage.gaps);
   const workers = quantities.workers;

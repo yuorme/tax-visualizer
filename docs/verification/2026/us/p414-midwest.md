@@ -315,6 +315,10 @@ including local tax, each ledger line, yearly totals, ranking eligibility and se
 
 ### Indiana probes and supplements
 
+The [2026 senior worksheet](p882.md) verifies the four senior profiles in both tenures, statewide and
+in Adams County. All 30 Indiana comparisons pass. The owner example uses the DLGF $1,905.30 net bill.
+The [December decision](https://github.com/yuorme/tax-visualizer/issues/696) permits assumed launch facts.
+
 - With zero rent, $999/$1,000/$1,001 of wages leave $0/$0/$1 taxable, all with zero rounded tax.
   At $1,016 and $1,017, tax rounds to $0 and $1. Eligible rent of $2,999/$3,000/$3,001
   deducts $2,999/$3,000/$3,000. Owner bills at $2,499/$2,500/$2,501 deduct $2,499/$2,500/$2,500. For a joint
@@ -327,20 +331,20 @@ including local tax, each ledger line, yearly totals, ranking eligibility and se
   would give $29. Hamilton (1.1%), Boone (1.7025%) and Pulaski (2.85%) charge $726, $1,124 and $1,881 on
   $66,000 taxable. The statewide default gives $1,211.23 on $70,000 gross. Entering Hamilton's nominal
   rate as a gross override gives $770, $44 above CT-40 after the $1,000 exemption and $3,000 rent deduction.
-  A per-county statutory path
-  would select the January 1 county and apply the CT-40 rate to line 7. [County form][in-ct40]
+  The [filed path](p608-in.md) selects the January 1 county and applies the CT-40 rate to line 7.
+  [County form][in-ct40]
   · [Withholding notice][in-withholding] · [Indiana return][in-return]
 - At age 65, IT-40 Schedule 5 pays $100/$50/$40 with one eligible senior or $140/$90/$80 with both eligible
   through its exclusive $1,000/$3,000/$10,000 boundaries. At 64, or at $10,000 and above, it pays zero.
   SC-40's separate filing limits are $2,500/$3,500/$5,000, with no other credits. The supplement captures
-  those limits, six months' residence and the 180-day incarceration exclusion. Age 65 is outside the
-  wage contract and the credit stays deferred. Otherwise eligible dependents can claim it, so a 65-year-old
+  those limits, six months' residence and the 180-day incarceration exclusion. Schedule 5 is now priced
+  on the household return. Otherwise eligible dependents can claim it, so a 65-year-old
   single dependent with $900 of income qualifies for $100. [Indiana return][in-return] · [SC-40][in-sc40]
-- Lake County's deferred Worksheets A–D allow up to $300 of paid property tax ($150 separate) below
+- Lake County's Worksheets A–D allow up to $300 of paid property tax ($150 separate) below
   $18,000 modified Indiana AGI ($9,000 separate). Starting at those thresholds the award is the smaller
   of paid tax and half the remaining headroom to the exclusive $18,600/$9,300 ceiling, rounded to dollars.
   At $18,300 and a $300 bill that gives $150. A $100 bill limits it to $100. The return cannot also claim the
-  homeowner deduction. The production engine still gives zero for this deferred credit. [Indiana return][in-return]
+  homeowner deduction. The engine prices both elections on a confirmed Lake claim. [Indiana return][in-return]
 - Fuel retains the collector's three rates and the 1¢ inspection fee during the excise suspension. DOR confirmed
   collection resumed December 5, so the 38¢ rate is sourced to the resumption and the posted fee and excise amounts.
   [Suspension notice][in-fuel] · [Resumption notice][in-resumption]
@@ -433,10 +437,10 @@ values. [Round-two review][batch2-review-r2]
 ### Scope and estimates
 
 The wage households have complete ledgers. Iowa's district and EMS gross-wage proxies, Indiana's county proxy
-and North Dakota's pre-relief property bills can differ materially from filed returns. Iowa retirement
-income and Indiana's unified elderly credit remain outside the household engine. Iowa's 2025 low-income
-rules and EITC, and North Dakota's indexed marriage worksheet inputs, retain their carry-forward or derived
-evidence. The states' dependent-care and other narrow-population entries remain available for later modeling.
+and North Dakota's pre-relief property bills can differ materially from filed returns.
+The [Iowa retirement](p813.md) and [Indiana elderly credit](p882.md) worksheets cover the later household programs.
+Iowa's 2025 low-income rules and EITC, and North Dakota's indexed marriage worksheet inputs, retain their carry-forward
+or derived evidence. The states' dependent-care and other narrow-population entries remain available for later modeling.
 The IRS spending, ACS housing, FHWA driving and population-weighted local defaults retain their collector
 estimates. [Collector evidence][collector-note]
 

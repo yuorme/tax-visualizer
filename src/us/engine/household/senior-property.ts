@@ -119,6 +119,12 @@ export function resolveSeniorProperty(
     bill.value === 0
   )
     return inputs;
+  // The federal January 1 rule alone does not establish a prior Indiana property claim.
+  if (
+    data.jurisdiction === "US-IN" &&
+    !scenario.filingUnit.adults.some(({ age, legallyBlind }) => outsideWorkingAgeCoverage({ age, legallyBlind }))
+  )
+    return inputs;
   // The working-age wage preset assumes no disability claim. An explicit
   // disability fact or retirement income supersedes that assumption.
   if (
