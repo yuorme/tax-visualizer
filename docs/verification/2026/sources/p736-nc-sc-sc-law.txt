@@ -1,0 +1,22 @@
+Title: South Carolina Code and FY 2026–27 appropriations, local taxation, unemployment insurance and homestead exemption
+Publisher: South Carolina General Assembly
+Checked: 2026-12-16
+Relevant provisions, summarized.
+
+https://www.scstatehouse.gov/code/t06c001
+§ 6-1-310: Local jurisdictions need General Assembly authorization for a new tax after December 31, 1996.
+§ 6-1-315: The delegated business license tax applies to businesses under §§ 4-9-30(12) and 5-7-30.
+
+https://www.scstatehouse.gov/code/t41c031
+§ 41-31-310: The employer owes unemployment contributions and cannot deduct them from employee wages.
+
+https://www.scstatehouse.gov/sess126_2025-2026/appropriations2026/tap1b#117
+H.5126 Part IB, ratified version, 117.220(A)(1): The claimant must have qualified under § 12-37-250 in property tax year 2025.
+117.220(B): The additional exemption is $25,000.
+117.220(C)–(D): The state reimburses taxing jurisdictions and the supplement covers the same taxes as the base homestead exemption.
+
+https://taxfoundation.org/state-tax-index/states/north-carolina/
+2027 State Tax Competitiveness Index, Individual Income Tax Rates (July 1, 2026): South Carolina Average Local Income Tax Rate | None.
+
+https://www.dor.sc.gov/tax-index/motor-fuel/motor-fuel-requirements-faqs
+SCDOR Motor Fuel Requirements & FAQs: Retail gasoline is exempt from sales tax when its price includes the motor fuel user fee.

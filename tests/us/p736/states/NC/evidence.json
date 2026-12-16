@@ -1,0 +1,226 @@
+{
+  "year": 2026,
+  "state": "NC",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "hand.csv",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "North Carolina | 2 | 4.75%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Reuse 2025 IRS spending cells for 2026. Select by annual household cash income and family size, then divide by the published table rate.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "North Carolina | 4.75% | 36 | 2.25% | 2.75% | 7.00% | 26",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the January population-weighted statewide rate to the inferred taxable spending.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-fed-kff.txt",
+      "line": "for covered workers are $1,672 for single\ncoverage and $7,471 for family coverage",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use national average worker contributions for the qualifying Section 125 plan, subject to the fixture's wages and premium overrides.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "North Carolina | 11,004",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty travel divided by 2024 licensed drivers for each launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "North Carolina | 0.42",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty travel divided by 2024 licensed drivers for each launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "North Carolina | 1,243,700",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty travel divided by 2024 licensed drivers for each launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 9.1",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the Canadian passenger vehicle efficiency proxy of 9.0 L per 100 km, weighted by fleet travel.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US37|342800|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the 2025 ACS aggregate owner tax-to-value ratio to the 2025 ACS median owner value for the ordinary 2026 owner fixture. Renters pay no direct bill.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US37|8106726600|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US37|1277507891600|"
+    },
+    {
+      "fields": ["nc-employee-program-default"],
+      "file": "p4-mw-leave-inventory.txt",
+      "line": "State-Run Family Leave, Medical Leave, and Temporary Disability",
+      "estimate": {
+        "estimated": true,
+        "derivation": "No mandatory private-sector worker leave or disability insurance charge in the cited program inventories and no employee transit program for these fixtures.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["nc-employee-program-default"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "Currently, six states operate TDI programs"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-sa-nc-sales.txt",
+      "line": "Effective July 1, 2026, Mecklenburg County levied an additional 1% local rate of tax."
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-nc-fuel.txt",
+      "line": "will be 41.0 cents per gallon or gallon equivalent"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p736-nc-sc-nc-law.txt",
+      "line": "§ 119-18(a): Motor fuel inspection tax is one-quarter cent per gallon"
+    },
+    {
+      "fields": ["sales", "state_gasoline"],
+      "file": "p4-sa-nc-suspension.txt",
+      "line": "Effective October 10, 2026, through November 30, 2026"
+    },
+    {
+      "fields": ["sales", "state_gasoline"],
+      "file": "p4-sa-nc-suspension.txt",
+      "line": "remain exempt during the suspension period"
+    },
+    {
+      "fields": ["county-income"],
+      "file": "p736-nc-sc-nc-law.txt",
+      "line": "§ 153A-146(a): County taxing powers require specific authorization"
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p736-nc-sc-nc-law.txt",
+      "line": "§ 160A-206(a): City taxing powers require specific authorization"
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p736-nc-sc-nc-law.txt",
+      "line": "Average Local Income Tax Rate | None."
+    },
+    {
+      "fields": ["nc-employee-program-default"],
+      "file": "p736-nc-sc-nc-law.txt",
+      "line": "§ 96-9.2(a): The employer pays unemployment contributions"
+    },
+    {
+      "fields": ["property", "nc-homestead-tax-excluded"],
+      "file": "p4-sa-fix-nc-housing-relief.txt",
+      "line": "This program excludes the greater of the first $25,000 or 50%"
+    },
+    {
+      "fields": ["property", "nc-circuit-breaker-deferred"],
+      "file": "p4-sa-fix-nc-housing-relief.txt",
+      "line": "the taxes over the limitation amount are deferred and remain a lien"
+    },
+    {
+      "fields": ["nc-dependent-care-repealed"],
+      "file": "p4-sa-fix-nc-care-repeal.txt",
+      "line": "effective for taxable years beginning on or after January 1, 2014"
+    },
+    {
+      "fields": ["nc-historic-home-rehabilitation-credit"],
+      "file": "p4-sa-fix-nc-historic.txt",
+      "line": "certified historic structure"
+    },
+    {
+      "fields": ["state-income", "nc-ordinary-wage-credit-default", "state-refund"],
+      "file": "p4-sa-nc-estimates.txt",
+      "line": "8. Multiply Line 7 by 0.0399."
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p843-nc-benefits.txt",
+      "line": "Social Security"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sa-nc-deductions.txt",
+      "line": "Single | $12,750",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the D-400 form mechanics into 2026 with statutory parameters in force and the 2026 rate. The final 2026 D-400 instructions are due in January 2027.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sa-nc-child.txt",
+      "line": "Single/Married, filing separately | Up to $20,000 | $3,000"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-fed-usc-170.txt",
+      "line": "0.5-percent floor"
+    }
+  ],
+  "probes": [
+    {
+      "id": "NC/single-senior-retired/owner",
+      "source": {
+        "file": "p4-sa-fix-nc-housing-relief.txt",
+        "line": "This program excludes the greater of the first $25,000 or 50%"
+      },
+      "calculation": "0 federal and FICA + (20000 - 12750) × .0399 + 1500 net AV-9 bill + 570 × 7 / 4.75 + 103.9976 federal fuel + 200.1327 NC fuel, with zero state refund and employee/local charges.",
+      "signedUSD": 2933.4053
+    }
+  ],
+  "digest": "d297ab7453bb9b71bf83d4bb879c26815ae7347acfb6a1891cdc75a02b5c6998"
+}
