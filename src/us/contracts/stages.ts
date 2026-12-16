@@ -72,6 +72,17 @@ export interface JurisdictionInputs {
     tax: ResolvedInput<"USD/year">;
     liabilities: readonly { tax: number; residents: number }[];
   };
+  miPensionBound?: "ordinary" | "taxable" | "exempt" | "safety" | "uncovered";
+  miNoAlternateRent?: true;
+  miAllReceiptsAssistance?: true;
+  ohRetirementBound?: "full" | "none";
+  ohPriorRetirementBound?: boolean;
+  ohPriorDistributionBound?: boolean;
+  ohRetirementOwner?: string;
+  ohDistributionOwner?: string;
+  ohMaximumCarry?: true;
+  ohMaximumAllocation?: true;
+  miNetBenefits?: "gross" | "minimum";
   miCityTax?: {
     tax: ResolvedInput<"USD/year">;
     effectivePercentOfGross?: number;

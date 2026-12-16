@@ -329,20 +329,6 @@ jurisdictions:
         reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-MI (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: filingUnit.adults.age
-        issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-MI (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
   US-MN:
     status: withheld
     blockers:
@@ -549,6 +535,8 @@ jurisdictions:
           - mfj-high-itemizing/renter
           - mfj-no-children/owner
           - mfj-no-children/renter
+          - mfj-senior-retired/owner
+          - mfj-senior-retired/renter
           - mfj-senior-working/owner
           - mfj-senior-working/renter
           - mfj-two-children/owner
@@ -557,6 +545,8 @@ jurisdictions:
           - single-eitc/renter
           - single-high-itemizing/owner
           - single-high-itemizing/renter
+          - single-senior-retired/owner
+          - single-senior-retired/renter
           - single-senior-working-pension/owner
           - single-senior-working-pension/renter
           - single/owner
@@ -581,6 +571,8 @@ jurisdictions:
           - mfj-high-itemizing/renter
           - mfj-no-children/owner
           - mfj-no-children/renter
+          - mfj-senior-retired/owner
+          - mfj-senior-retired/renter
           - mfj-senior-working/owner
           - mfj-senior-working/renter
           - mfj-two-children/owner
@@ -589,44 +581,12 @@ jurisdictions:
           - single-eitc/renter
           - single-high-itemizing/owner
           - single-high-itemizing/renter
+          - single-senior-retired/owner
+          - single-senior-retired/renter
           - single-senior-working-pension/owner
           - single-senior-working-pension/renter
           - single/owner
           - single/renter
-      - check: complete
-        path: filingUnit.adults.age
-        issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-OH (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
-      - check: source-ids
-        path: city-income
-        issues:
-          - 420
-        reason: Line shows an amount without source IDs
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-      - check: source-ids
-        path: county-income
-        issues:
-          - 420
-        reason: Line shows an amount without source IDs
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
   US-OK:
     status: withheld
     blockers:

@@ -85,12 +85,14 @@ export function minimumBox5AtRate(taxable: number, maximum: number, rate: number
 }
 
 /** Least combined Box 5 in filed cents, including railroad equivalents and any known repayments. */
-export function minCombinedBox5(unit: FilingUnit, data?: FederalData, agi?: number) {
+export function minCombinedBox5(unit: FilingUnit, data?: FederalData, agi?: number, filedLimits?: Fields) {
   const taxable = taxableBenefitTotal(unit);
-  const rate = data && socialSecurityMaxTaxableRate(data);
-  if (!data || !rate || taxable <= 0) return 0;
+  if (taxable <= 0) return 0;
+  const rate = data ? socialSecurityMaxTaxableRate(data) : filedLimits && number(filedLimits, "upper-rate", "fraction");
+  if (!rate) return 0;
   const maximum = Math.max(0, maximumBox5(benefitStatements(unit)));
   const worksheet = covered(() => {
+    if (!data) return benefitWorksheet(filedLimits ?? {}, unit);
     const params = program(data, "incomeTax", seniorProgram, unit.filingStatus).params;
     return benefitWorksheet(group(params["social-security-taxability"], "social-security-taxability"), unit);
   });

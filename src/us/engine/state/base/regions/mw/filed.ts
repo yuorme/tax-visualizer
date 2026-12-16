@@ -1,5 +1,6 @@
 import { CoverageError, covered } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
+import { claimBounds } from "../../../mi-oh-claims.ts";
 import {
   compareClaims,
   minnesotaClaims,
@@ -20,7 +21,10 @@ export function filedMidwestContext(context: BaseRuleContext, rule: StateBaseFor
   if (facts.midwestClaimBound) return context;
   const mn = program.program === "mn-resident-income-v2";
   const owner = quantities.tenure === "owner";
-  const { common, changes } = retirementBounds(filingUnit, facts, data.jurisdiction, input.workers);
+  const { common, changes } =
+    data.jurisdiction === "US-MI"
+      ? claimBounds(filingUnit, facts, true, owner, "base")
+      : retirementBounds(filingUnit, facts, data.jurisdiction, input.workers);
   // On a filed itemized return, uncapped SALT less line 5a fixes the property
   // payment in this single-home model. The household path instead re-elects at
   // every possible payment because neither federal line is fixed there.

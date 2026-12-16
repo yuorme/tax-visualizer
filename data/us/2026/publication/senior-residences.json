@@ -60,6 +60,21 @@
       "owner": "Assumed $400,000 assessment at 10 mills with one $229.20 flat elderly credit. Tax current, whole home eligible, no other income or aid. Ordinary pension.",
       "renter": "Full-year taxable home, current payments, all rent for occupancy. No assistance or additional household income. Ordinary pension."
     },
+    "US-MI": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 100000, "mills": 30 }],
+      "sources": ["p4-mw-mi-homestead-formula", "p870-mi-age"],
+      "owner": "Principal home at $100,000 taxable value and 30 mills. No other relief, receipts or heating claim.",
+      "renter": "Full-year private rent, no move within two years, other receipts or heating claim."
+    },
+    "US-OH": {
+      "ordinaryPrivatePension": true,
+      "priorRefundIncome": 35000,
+      "levies": [{ "taxableValue": 200000, "mills": 15 }],
+      "sources": ["p870-oh-home", "p870-oh-income", "p870-oh-limits"],
+      "owner": "Approved 2025 roll, $35,000 prior income, $200,000 market value at 15 effective mills after other reductions. No county supplement or prior lump-sum elections.",
+      "renter": "Private rental, no property levy or prior lump-sum elections."
+    },
     "US-NY": {
       "ordinaryPrivatePension": true,
       "levies": [{ "taxableValue": 150000, "mills": 10 }, { "taxableValue": 150000, "mills": 15 }],

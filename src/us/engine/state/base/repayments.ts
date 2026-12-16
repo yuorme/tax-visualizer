@@ -17,6 +17,8 @@ const coveredBases = new Set([
   "ma-resident-base-v2",
   "agi-minus-personal-and-dependent-exemptions", // MI
   "oh-resident-income-v2",
+  "mi-resident-income-v2",
+  "oh-resident-income-v3",
   "wi-resident-income-v3",
   "sc-agi-sciad-base-v3",
   "la-standard-plus-excess-medical",

@@ -118,6 +118,12 @@ const workerSchema = z.strictObject({
   wiBlindTransport: nonnegativeSchema.optional(),
   nmPension: z.enum(["ordinary", "military", "railroad"]).optional(),
   // The portion outside any separately reported survivor payments is an ordinary employer retirement benefit.
+  miPension: z.enum(["ordinary", "taxable", "public", "exempt", "safety", "uncovered"]).optional(),
+  miSpecialExemption: z.boolean().optional(),
+  // A joint election history follows the recipient, even if only the other spouse has a current pension.
+  ohPriorRetirementRecipient: z.literal(true).optional(),
+  ohPriorDistributionRecipient: z.literal(true).optional(),
+  ohLumpSum: z.enum(["retirement", "distribution", "both"]).optional(),
   miCityQualifiedPension: z.literal(true).optional(),
   // Omitted statements retain the wage scenario's assumption of no such income.
   socialSecurityBenefits: benefitStatement.optional(),
@@ -186,6 +192,10 @@ export function clearSouthAtlanticPension(adult: z.infer<typeof workerSchema>) {
 // Older drafts and links could retain a hidden election after a numeric zero.
 const savedWorker = workerSchema.transform(adult => {
   if (!adult.legallyBlind) delete adult.mdReaderExpenses;
+  if (!adult.annualQualifyingPension) {
+    delete adult.miPension;
+    delete adult.ohLumpSum;
+  }
   if (!Math.round(adult.annualQualifyingPension ?? 0)) clearSouthAtlanticPension(adult);
   return adult;
 });
@@ -282,6 +292,11 @@ export const filingUnitSchema = z
         line3IncludedInOtherMedical: nonnegativeSchema.optional(),
       })
       .optional(),
+    miNoMove: z.boolean().optional(),
+    miPublicAssistance: nonnegativeSchema.optional(),
+    miPreviousMonthlyRent: nonnegativeSchema.optional(),
+    miOtherReceipts: nonnegativeSchema.optional(),
+    miAdditionalPremiums: nonnegativeSchema.optional(),
     ohPriorLumpSumRetirementCredit: z.boolean().optional(),
     // Annual amount from the original election worksheet under R.C. 5747.055(D), before liability limits.
     ohAnnualLumpSumCarryforward: nonnegativeSchema.int().optional(),
@@ -569,6 +584,18 @@ export const filingUnitSchema = z
       )
         ctx.addIssue({ code: "custom", message: "Each deemed month must identify one spouse on a joint return" });
     }
+    if ((u.miPublicAssistance ?? 0) > (u.miOtherReceipts ?? 0))
+      ctx.addIssue({
+        code: "custom",
+        path: ["miPublicAssistance"],
+        message: "Include public assistance in Michigan household receipts",
+      });
+    if (u.miNoMove && u.miPreviousMonthlyRent !== undefined)
+      ctx.addIssue({
+        code: "custom",
+        path: ["miPreviousMonthlyRent"],
+        message: "Former rent requires a move between rentals",
+      });
     const split = u.ohMedicalPremiums;
     if (split && (split.federalEligibleLine1 ?? 0) > split.withoutMedicareOrEmployerPlan)
       ctx.addIssue({ code: "custom", message: "Federal eligible line 1 premiums exceed the amount paid" });
@@ -577,6 +604,15 @@ export const filingUnitSchema = z
     if (u.ohAnnualLumpSumCarryforward !== undefined && !u.ohPriorLumpSumRetirementCredit)
       ctx.addIssue({ code: "custom", message: "A retirement carryforward requires a prior Ohio election" });
     for (const [i, adult] of u.adults.entries()) {
+      if (
+        (adult.ohPriorRetirementRecipient && !u.ohPriorLumpSumRetirementCredit) ||
+        (adult.ohPriorDistributionRecipient && !u.ohPriorLumpSumDistributionCredit)
+      )
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i],
+          message: "An Ohio recipient requires the corresponding prior election",
+        });
       if (adult.ohExemptionAllowableToAnother && adult.claimableAsDependent === false)
         ctx.addIssue({
           code: "custom",
