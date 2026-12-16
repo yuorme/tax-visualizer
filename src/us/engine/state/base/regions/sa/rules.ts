@@ -1,7 +1,12 @@
+import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
 import { attainedAge, federallyClaimable } from "../../../../../contracts/household.ts";
 import type { StateTaxBase } from "../../../../../contracts/stages.ts";
 import { rows } from "../../../../federal/parameters.ts";
+import { filedCareBasisRange, hasForm2441Lines } from "../../../credits/form-2441-match.ts";
+import { createStateCreditCalculator } from "../../../credits/index.ts";
+import { marylandLocalTaxes } from "../../../credits/regions/sa/maryland-local.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
+import { calculateStateSchedule } from "../../../schedules/index.ts";
 import { applyCareRange } from "../../care-deductions.ts";
 import {
   byStatus,
@@ -234,6 +239,48 @@ function bandAmount(value: Parameters<typeof rows>[0], agi: number, key: string,
 }
 
 export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
+  const {
+    input,
+    options: { federalData },
+  } = context;
+  const worksheet = federalLines(input).additionalLines;
+  const subtract = context.programs.some(rule => rule.program === "md-dependent-care-subtraction-v2");
+  if (!subtract || !hasForm2441Lines(worksheet)) return marylandBase(context, 0);
+  const [low, high] = filedCareBasisRange(input, federalData);
+  if (low === high) return marylandBase(context, low);
+  // Payments alone can bound line 6. Check the endpoints first, then each interior
+  // whole-dollar settlement, including county tax and the refundable supplement.
+  if (input.federalCareSource !== "household" && federalData && low < high) {
+    const calculate = createStateCreditCalculator({ federalData });
+    let least = Infinity;
+    let highest = -Infinity;
+    for (let i = low; i <= high; i++) {
+      const basis = i === low ? high : i - 1;
+      const [base] = marylandBase(context, basis);
+      const schedule = calculateStateSchedule({ ...input, base });
+      if (schedule.status === "incomplete") throw new CoverageError(schedule.gaps[0].path, schedule.gaps[0].reason);
+      const stage = { ...input, base, schedule: schedule.value };
+      const tax = calculate(stage);
+      if (tax.status === "incomplete") throw new CoverageError(tax.gaps[0].path, tax.gaps[0].reason);
+      const state = marylandLocalTaxes(stage, federalData, tax.value);
+      const total =
+        state.netIncomeTax +
+        (state.returnLines.countyIncomeTax ?? 0) +
+        (state.returnLines.cityIncomeTax ?? 0) -
+        (state.localSupplement?.amount ?? 0);
+      least = Math.min(least, total);
+      highest = Math.max(highest, total);
+      if (highest - least > materiality.annualTaxUsd) break;
+    }
+    if (highest - least <= materiality.annualTaxUsd) return marylandBase(context, low);
+  }
+  throw new CoverageError(
+    "careExpenseBasis",
+    "Maryland Form 502 needs Form 2441 line 6 for the care subtraction. See https://github.com/yuorme/tax-visualizer/issues/693.",
+  );
+}
+
+function marylandBase(context: BaseRuleContext, care: number): readonly StateTaxBase[] {
   const income = ordinary(context, false, true);
   const { input, program } = context;
   const p = program.params;
@@ -245,9 +292,6 @@ export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
   const lesser = retirement
     ? Math.max(0, Math.min(...retirement.columns.map(c => c.agi)))
     : Math.min(...input.workers.map(w => w.federalIncomeWages));
-  const care = context.programs.some(rule => rule.program === "md-dependent-care-subtraction-v2")
-    ? (federalLines(input).additionalLines.careExpenseBasis ?? 0)
-    : 0;
   let twoIncome = joint ? Math.round(Math.min(lesser, number(p, "two-income-subtraction-cap", "USD/year"))) : 0;
   if (joint && care > 0) {
     // Worksheet 13D attributes line 9 to its payer. The lowest line 14 charges it all to the lower earner.
@@ -318,7 +362,7 @@ export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
           readerSubtraction: retirement.reader,
         }),
         twoIncomeSubtraction: twoIncome,
-        ...(care && { dependentCareSubtraction: care }),
+        ...((care || hasForm2441Lines(federalLines(input).additionalLines)) && { dependentCareSubtraction: care }),
       },
     ),
   ];

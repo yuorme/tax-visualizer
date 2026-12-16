@@ -613,6 +613,61 @@ async function exercise(page, width, theme) {
   await settled();
   assert.equal(draft().filingUnit.dependentCare, undefined);
   assert.equal(await total(), "$15,058");
+
+  // State-only claims start empty. The full annual totals include payroll and refundable credits.
+  for (const home of ["US-NE", "US-NM"]) {
+    const ne = home === "US-NE";
+    const scenario = baseScenario(home, {
+      filingStatus: "head-of-household",
+      eligibleForFilingStatus: true,
+      adults: [
+        { id: "adult-0", age: 40, eligibleSsn: true, grossAnnualWages: ne ? 18000 : 25000, annualHealthPremium: 0 },
+      ],
+      dependents: [{ ...child("child-1", ne ? 5 : 14), eitcQualifyingChild: true }],
+    });
+    scenario.tenure = "owner";
+    scenario.household = { annualTaxableSpending: 0, annualMiles: 0 };
+    scenario.homeOverrides = { home, year: 2026, annualPropertyBill: 0, ...(ne && { nePtcQualifiedPaid: 0 }) };
+    await open(scenario);
+    assert.equal(await page.locator("#us-estimate h3").first().textContent(), "Known yearly tax subtotal");
+    await topic("Dependent care");
+    await level("Advanced");
+    if (ne) {
+      await checkTip("About nebraska form 7203 reservation (usd)", /proration/i);
+      await fill("neReservation", 0);
+      assert.equal(await total(), "-$5,193");
+      await field("neCertified-1").selectOption("yes");
+      await field("neParent-1").selectOption("yes");
+      await field("neEnrolled-1").selectOption("no");
+      await fill("neReservation", 737);
+      assert.equal(await total(), "-$5,930");
+      const saved = (await share()).filingUnit;
+      assert.deepEqual(saved.neForm7203CertifiedChildIds, ["child-1"]);
+      assert.equal(saved.dependents[0].neParentOrLegalGuardian, true);
+      assert.equal(saved.dependents[0].neQualifyingCareProgram, false);
+    } else {
+      await checkTip("About new mexico pit-cg statements", /public assistance/i);
+      await fill("nmPitRcIncome", 0);
+      await field("nmCareClaim").selectOption("none");
+      await settled();
+      assert.equal(await total(), "-$5,849");
+      await field("nmDays-1-1").fill("100");
+      await fill("nmFee-1-1", 7);
+      await field("nmDays-1-2").fill("50");
+      await fill("nmFee-1-2", 10);
+      assert.equal(await total(), "-$6,289");
+      const saved = (await share()).filingUnit;
+      assert.deepEqual(saved.nmPitRc.qualifyingCare, {
+        "child-1": [
+          { days: 100, dailyFee: 7 },
+          { days: 50, dailyFee: 10 },
+        ],
+      });
+    }
+    assert.equal(draft().filingUnit.dependentCare, undefined);
+    assert.equal(await page.locator("#us-estimate h3").first().textContent(), "Estimated yearly tax");
+    await fits(`${home} care statements`);
+  }
 }
 
 const browser = await chromium.launch();

@@ -36,7 +36,7 @@ const round = (n: number, digits: number) => Number(n.toFixed(digits)).toString(
 const formatCents = (n: number) => round(n, 2);
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 2 });
 const validNumber = /^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i;
-type NumericKind = "days" | "money" | "percent" | "months" | "distance" | "efficiency";
+type NumericKind = "age" | "days" | "money" | "percent" | "months" | "distance" | "efficiency";
 
 function parseCents(raw: string, label: string, fieldId: string): number {
   const n = Number(raw);
@@ -221,6 +221,61 @@ function ndPensionFields(adult: Adult, n: number): TopicField[] {
   return fields;
 }
 
+const pitCgTip =
+  "Enter distinct days from signed PIT-CG statements at each net daily fee. Count only care in New Mexico for less than a full day by eligible providers. Individual providers must be adults who are neither your dependents nor your spouse’s. You must pay over half the cost of keeping up the home, work during care (both spouses on a joint return, unless one qualifies as disabled), and receive no disqualifying public assistance. Enter federal expenses separately if eligible.";
+
+function pitCgRecipients(unit: UsScenario["filingUnit"]) {
+  const ids = new Set([
+    ...unit.dependents.map(child => child.id),
+    ...(unit.dependentCare?.persons.map(p => p.personId) ?? []),
+    ...Object.keys(unit.nmPitRc?.custodialYearEndAges ?? {}),
+    ...Object.keys(unit.nmPitRc?.qualifyingCare ?? {}),
+  ]);
+  return [...ids]
+    .filter(id => !unit.adults.some(a => a.id === id))
+    .map((id, i) => ({
+      id,
+      n: i + 1,
+      label: i < unit.dependents.length ? `Dependent ${i + 1}` : `Other child ${id}`,
+      rows: unit.nmPitRc?.qualifyingCare?.[id] ?? [],
+    }));
+}
+
+// Validate the pair together so the first edit never commits a made-up daily fee or day count.
+function applyPitCg(s: UsScenario, pending: ReadonlyMap<string, string>) {
+  const unit = s.filingUnit;
+  for (const { id, n, rows } of pitCgRecipients(unit)) {
+    const next = [];
+    let changed = false;
+    for (let i = 0; i <= rows.length; i++) {
+      const daysId = `nmDays-${n}-${i + 1}`,
+        feeId = `nmFee-${n}-${i + 1}`;
+      if (!pending.has(daysId) && !pending.has(feeId)) {
+        if (rows[i]) next.push(rows[i]);
+        continue;
+      }
+      changed = true;
+      const days = pending.get(daysId) ?? String(rows[i]?.days ?? "");
+      const fee = pending.get(feeId) ?? String(rows[i]?.dailyFee ?? "");
+      if (!days && !fee) continue;
+      if (!/^\d+$/.test(days) || !Number.isSafeInteger(Number(days)) || !Number(days))
+        throw new FieldError(daysId, "Enter a positive whole number of qualifying days or clear both fields.");
+      if (!/^(?:\d+(?:\.\d{0,2})?|\.\d{1,2})$/.test(fee))
+        throw new FieldError(feeId, "Enter the net daily fee in dollars and cents or clear both fields.");
+      next.push({ days: Number(days), dailyFee: parseCents(fee, "daily fee", feeId) });
+    }
+    if (!changed) continue;
+    const yearDays = (Date.UTC(s.year + 1, 0) - Date.UTC(s.year, 0)) / 86400000;
+    if (next.reduce((sum, r) => sum + r.days, 0) > yearDays)
+      throw new FieldError(`nmDays-${n}-${next.length}`, "Count each qualifying day only once per child.");
+    unit.nmPitRc ??= {};
+    unit.nmPitRc.qualifyingCare ??= {};
+    const claim = unit.nmPitRc.qualifyingCare;
+    if (next.length) claim[id] = next;
+    else delete claim[id];
+  }
+}
+
 export function fieldsFor(
   topic: Topic,
   s: UsScenario,
@@ -266,6 +321,7 @@ export function fieldsFor(
           !/^(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(raw) ||
           !Number.isFinite(n) ||
           (kind === "percent" && n > 100) ||
+          (kind === "age" && !Number.isSafeInteger(n)) ||
           (kind === "months" && (!Number.isInteger(n) || n > 12)) ||
           (kind === "money" && !Number.isSafeInteger(Math.round(n)))
         )
@@ -371,6 +427,145 @@ export function fieldsFor(
   }
   const workers = q?.workers.status === "complete" ? q.workers.value : [];
   const adults = s.filingUnit.adults;
+  if (topic === "Dependent care") {
+    const unit = s.filingUnit;
+    if (s.home === "US-NE" || view.destination === "US-NE") {
+      numeric(
+        "neReservation",
+        "Nebraska Form 7203 reservation (USD)",
+        "money",
+        unit.neForm7203ReservedAmount,
+        undefined,
+        v => setOptional(unit, "neForm7203ReservedAmount", v),
+        "Enter the amount reserved by Nebraska DOR after any proration. Enter zero for a denied application or no claim. Clear if unknown.",
+      );
+      for (const [i, child] of unit.dependents.entries()) {
+        const n = i + 1;
+        const yesNo = (
+          key: string,
+          label: string,
+          value: boolean | undefined,
+          set: (v?: boolean) => void,
+          hint: string,
+        ) =>
+          choice(
+            `${key}-${n}`,
+            `Dependent ${n} · ${label}`,
+            value === undefined ? undefined : value ? "yes" : "no",
+            value === undefined ? "" : value ? "Yes" : "No",
+            [
+              ["yes", "Yes"],
+              ["no", "No"],
+            ],
+            raw => set(raw === "" ? undefined : raw === "yes"),
+            hint,
+          );
+        yesNo(
+          "neCertified",
+          "On DOR certificate",
+          unit.neForm7203CertifiedChildIds?.includes(child.id),
+          v => {
+            if (v === undefined) {
+              delete unit.neForm7203CertifiedChildIds;
+              return;
+            }
+            const ids = new Set(unit.neForm7203CertifiedChildIds);
+            if (v) ids.add(child.id);
+            else ids.delete(child.id);
+            unit.neForm7203CertifiedChildIds = [...ids];
+          },
+          "Select Yes for every child listed on the approved Form 7203 Part B. Clearing this answer resets the certificate list for the household.",
+        );
+        yesNo(
+          "neParent",
+          "Parent or legal guardian",
+          child.neParentOrLegalGuardian,
+          v => setOptional(child, "neParentOrLegalGuardian", v),
+          "Confirm that you or your spouse are this child’s parent, foster parent or legal guardian.",
+        );
+        yesNo(
+          "neEnrolled",
+          "Qualifying enrollment",
+          child.neQualifyingCareProgram,
+          v => setOptional(child, "neQualifyingCareProgram", v),
+          "Was the child enrolled with a qualifying Nebraska child care provider? Enrollment is optional for households qualifying under the poverty exception.",
+        );
+      }
+    }
+    if (s.home === "US-NM" || view.destination === "US-NM") {
+      const rows = unit.nmPitRc?.qualifyingCare;
+      const signed = rows && Object.values(rows).some(r => r.length);
+      choice(
+        "nmCareClaim",
+        "New Mexico PIT-CG statements",
+        rows ? (signed ? "signed" : "none") : undefined,
+        signed ? "Signed days" : rows ? "No qualifying days" : "",
+        signed
+          ? [
+              ["signed", "Signed days"],
+              ["none", "No qualifying days"],
+            ]
+          : [["none", "No qualifying days"]],
+        raw => {
+          if (raw === "none") {
+            unit.nmPitRc ??= {};
+            unit.nmPitRc.qualifyingCare = {};
+          } else if (!raw && unit.nmPitRc) delete unit.nmPitRc.qualifyingCare;
+        },
+        "Choose No qualifying days to record a nonclaim and remove all statements. To claim, enter days and fees below. " +
+          pitCgTip,
+      );
+      numeric(
+        "nmPitRcIncome",
+        "Other New Mexico PIT-RC household income (USD)",
+        "money",
+        unit.nmPitRc?.additionalHouseholdIncome,
+        undefined,
+        v => {
+          if (v !== undefined) unit.nmPitRc ??= {};
+          if (unit.nmPitRc) setOptional(unit.nmPitRc, "additionalHouseholdIncome", v);
+        },
+        "Enter remaining modified gross income for everyone in the household, or zero to confirm none. Exclude wages, pensions, gross Social Security, railroad benefits and excluded care benefits already entered.",
+      );
+      for (const { id, n, label, rows } of pitCgRecipients(unit)) {
+        if (n > unit.dependents.length)
+          numeric(
+            `nmAge-${n}`,
+            `${label} · December age`,
+            "age",
+            unit.nmPitRc?.custodialYearEndAges?.[id],
+            undefined,
+            v => {
+              if (v !== undefined) {
+                unit.nmPitRc ??= {};
+                unit.nmPitRc.custodialYearEndAges ??= {};
+                unit.nmPitRc.custodialYearEndAges[id] = v;
+              } else if (unit.nmPitRc?.custodialYearEndAges) delete unit.nmPitRc.custodialYearEndAges[id];
+            },
+            "Enter the custodial child’s age on December 31 for PIT-CG column B.",
+          );
+        for (let i = 0; i <= rows.length; i++) {
+          const pair = [`nmDays-${n}-${i + 1}`, `nmFee-${n}-${i + 1}`];
+          for (const [index, name] of ["Qualifying days", "Net daily fee (USD)"].entries()) {
+            const entry = String((index ? rows[i]?.dailyFee : rows[i]?.days) ?? "");
+            fields.push({
+              id: pair[index],
+              label: `${label} · ${name} ${i + 1}`,
+              entry,
+              effective: entry,
+              entered: !!entry,
+              hint: pitCgTip,
+              clearGroup: pair,
+              set: () => {
+                /* applyPitCg writes both fields together. */
+              },
+            });
+          }
+        }
+      }
+    }
+    return fields;
+  }
   const michigan = s.home === "US-MI" || view.destination === "US-MI";
   if (topic === "Household") {
     if (michigan) {
@@ -2993,6 +3188,7 @@ export function applyTopicPending(
   limits?: FederalTopicLimits,
 ) {
   const fields = fieldsFor(topic, s, view, undefined, defaultTenure);
+  if (topic === "Dependent care" && (s.home === "US-NM" || view.destination === "US-NM")) applyPitCg(s, pending);
   const ssFieldIds = new Set<string>();
   if (topic === "Retirement") {
     let ssTouched = false;
