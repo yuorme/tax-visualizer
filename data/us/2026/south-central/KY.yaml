@@ -6,7 +6,7 @@ incomeTax:
     status: available
     programs:
       - id: ky-base
-        program: ky-deduction-election
+        program: ky-resident-base-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -21,6 +21,8 @@ incomeTax:
             - p4-sc-ky-efile
             - p4-sc-ky-schedule-a
             - p4-sc-ky-return
+            - p849-ky-m
+            - p849-ky-p
           vintage: 2025; 2026
           basis: derived
           estimated: true
@@ -29,6 +31,8 @@ incomeTax:
             no tips/overtime/vehicle-loan deduction, no postsecondary tuition, historic
             rehabilitation, investment or narrow occupational entitlements.
         params:
+          senior-age: { status: available, value: 65, unit: years, evidence: *a2 }
+          retirement-exclusion: { status: available, value: 31110, unit: USD/year, evidence: *a2 }
           wage-starting-point: federal-adjusted-gross-income; add-back-federal-amounts-not-conforming-to-Kentucky
           section125-excluded: true
           traditional401k-excluded: true
@@ -103,7 +107,7 @@ incomeTax:
     status: available
     programs:
       - id: ky-family-size
-        program: ky-family-size-tax-credit
+        program: ky-family-size-v2
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -343,8 +347,8 @@ incomeTax:
           refundable: false
           eligibility: undergraduate Kentucky eligible institution; AmericanOpportunity and LifetimeLearning credit
             worksheet; federal income phaseouts apply
-      - id: ky-unused-personal-special-populations
-        program: unmodelled-personal-special-populations
+      - id: ky-personal
+        program: ky-personal-v1
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -357,13 +361,14 @@ incomeTax:
         evidence: &a6
           sources:
             - p4-sc-ky-credit-inventory
-          vintage: "2026"
-          basis: published
-          estimated: false
+            - p849-ky-itc
+          vintage: "2025; 2026"
+          basis: derived
+          estimated: true
+          derivation: Carry Schedule ITC section B and the December 31 test. No National Guard claim (#696).
         params:
-          not-yet-modelled: true
-          unused: true
-          launch-assumption: No qualifying expense/entitlement; exclude from launch tax calculation.
+          senior-or-blind-only: true
+          minimum-age: { status: available, value: 65, unit: years, evidence: *a6 }
           age65-amount:
             status: available
             value: 40
@@ -479,10 +484,19 @@ employeePayroll:
           evidence: *a7
         reason: No mandatory employee payroll program for the launch common case.
 housingCredits:
-  status: inapplicable
-  reason: Homestead age/disability eligibility excluded from ordinary working-household assumptions; ACS paid
-    owner taxes retain ordinary relief. No general renter circuit-breaker identified.
-  evidence: *a2
+  status: available
+  programs:
+    - id: ky-senior-parcel
+      program: ky-senior-parcel-v1
+      stage: housing-credit
+      effective: { from: 2026-01-01, through: 2026-12-31 }
+      filingStatuses: [single, head-of-household, married-filing-jointly]
+      evidence: &parcel { sources: [p849-ky-relief, p849-ky-home], vintage: "2026", basis: published, estimated: false }
+      params:
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Kentucky age or disability homestead exemption
+        model-enabled: false
+        homestead-exemption: { status: available, value: 49100, unit: USD, evidence: *parcel }
 localIncome:
   status: available
   countyEffectivePercentOfGross:

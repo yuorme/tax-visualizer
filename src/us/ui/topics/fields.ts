@@ -660,6 +660,7 @@ export function fieldsFor(
         if (s.tenure === "renter") {
           delete s.household.annualMortgageInterest;
           delete s.homeOverrides?.annualPropertyBill;
+          delete s.filingUnit.okPropertyClaim;
           delete s.homeOverrides?.ksHomestead;
           delete s.homeOverrides?.wiPropertyTaxPaid;
           delete s.homeOverrides?.ksPriorYearRefundReceived;
@@ -1460,6 +1461,97 @@ export function fieldsFor(
         gallons?.status === "complete" ? round(gallons.value, 2) : (gallons?.gaps.map(g => g.reason).join(" ") ?? ""),
     });
   } else if (topic === "Retirement") {
+    const unit = s.filingUnit;
+    if (s.home === "US-LA" || view.destination === "US-LA") {
+      for (const [i, a] of adults.entries()) {
+        numeric(
+          `laHomeAdaptations-${i + 1}`,
+          `Earner ${i + 1} Louisiana home adaptations (USD)`,
+          "money",
+          a.laHomeAdaptations,
+          undefined,
+          v => setOptional(a, "laHomeAdaptations", v),
+          "Schedule E 49E. Enter only primary residence adaptations necessary for this claimant’s permanent disability, with physician certification and a notarized statement. Count each expense once. Blank assumes none.",
+        );
+      }
+      numeric(
+        "laOtherFamilyIncome",
+        "Louisiana other gross family income (USD)",
+        "money",
+        unit.laOtherFamilyIncome,
+        undefined,
+        v => setOptional(unit, "laOtherFamilyIncome", v),
+        "For adapted homes, add family income beyond taxable wages, taxable pensions and gross benefits, including receipts of other family members. Enter zero if none.",
+      );
+    }
+    if (s.home === "US-OK" || view.destination === "US-OK") {
+      const example = assumedSeniorResidence(s, "US-OK");
+      choice(
+        "okSalesClaim",
+        "Oklahoma sales tax relief",
+        unit.okSalesClaim,
+        example ? "Ordinary claim" : "Unconfirmed",
+        [
+          ["ordinary", "Ordinary claim"],
+          ["disability", "Qualifying employment disability"],
+          ["excluded", "Ineligible or already paid"],
+        ],
+        v => setOptional(unit, "okSalesClaim", (v as typeof unit.okSalesClaim) || undefined),
+        "Confirm a timely 538-S claim for full-year residents. Exclude claims paid by DHS and households with TANF or another disqualification. Blindness alone does not establish a qualifying disability.",
+        true,
+      );
+      for (const [i, dependent] of unit.dependents.entries())
+        choice(
+          `okSalesResident-${i + 1}`,
+          `Dependent ${i + 1} Oklahoma full-year residence`,
+          dependent.okSalesResident?.toString(),
+          "Unconfirmed",
+          [
+            ["true", "Yes"],
+            ["false", "No"],
+          ],
+          v => setOptional(dependent, "okSalesResident", v === "" ? undefined : v === "true"),
+          "For 538-S only, confirm Oklahoma domicile all year or since birth. Confirm domicile separately for part-year or absent household members. A full year in the home or a newborn living there counts unless overridden. A federal claim and eligible SSN are also required.",
+          true,
+        );
+      if (s.tenure === "owner")
+        choice(
+          "okPropertyClaim",
+          "Oklahoma property refund",
+          unit.okPropertyClaim,
+          example ? "Qualifying owner" : "Unconfirmed",
+          [
+            ["eligible", "Qualifying owner"],
+            ["excluded", "Does not qualify"],
+          ],
+          v => setOptional(unit, "okPropertyClaim", (v as typeof unit.okPropertyClaim) || undefined),
+          "Form 538-H requires an owner who maintained the home and met the age or full-year total disability test. Use your paid homestead bill before this refund.",
+          true,
+        );
+      numeric(
+        "okOtherReceipts",
+        "Oklahoma other household receipts (USD)",
+        "money",
+        unit.okOtherReceipts,
+        undefined,
+        v => setOptional(unit, "okOtherReceipts", v),
+        "Enter zero if none. Include untaxed pension payments, other residents’ income and other receipts on Forms 538-S and 538-H. Wages, benefits, taxable pensions and earned income credits are included separately.",
+      );
+      for (const key of ["federal", "oklahoma"] as const)
+        numeric(
+          `okReceived-${key}`,
+          `Oklahoma relief · ${key} EITC received (USD)`,
+          "money",
+          unit.okEitcReceived?.[key],
+          undefined,
+          v => {
+            unit.okEitcReceived ??= {};
+            setOptional(unit.okEitcReceived, key, v);
+            if (!Object.keys(unit.okEitcReceived).length) delete unit.okEitcReceived;
+          },
+          "Enter the actual amount received this year, including zero. Personal senior or blind claims need both receipts when relief depends on them. Launch examples assume zero.",
+        );
+    }
     if ((s.home === "US-MD" || view.destination === "US-MD") && adults.some(a => a.annualQualifyingPension))
       choice(
         "mdPensionDisability",
@@ -1607,6 +1699,9 @@ export function fieldsFor(
             delete adult.alPension;
             delete adult.arPension;
             delete adult.msPension;
+            delete adult.kyExemptPension;
+            delete adult.laExemptPension;
+            delete adult.okExemptPension;
             delete adult.azPension;
             delete adult.idPension;
             delete adult.idRailroadNet;
@@ -1634,6 +1729,11 @@ export function fieldsFor(
               `Earner ${n} annual qualifying pension must be at least Ohio retirement credit income (${adult.ohRetirementIncome}). Clear the field to reset both.`,
             );
           }
+          if (rounded < Math.max(adult.kyExemptPension ?? 0, adult.laExemptPension ?? 0, adult.okExemptPension ?? 0))
+            throw new FieldError(
+              pensionId,
+              "Include all state-exempt payments in the taxable pension or clear the pension to reset them.",
+            );
           if (rounded < (adult.idRailroadDisabilityWages ?? 0))
             throw new FieldError(
               pensionId,
@@ -1768,6 +1868,40 @@ export function fieldsFor(
           true,
         );
       if (pension) {
+        for (const [state, key, description] of [
+          [
+            "US-KY",
+            "kyExemptPension",
+            "Schedule P line 1(c), Tier 2 railroad and federal or Kentucky government benefits for pre-1998 service.",
+          ],
+          [
+            "US-LA",
+            "laExemptPension",
+            "Schedule E exempt federal, military, railroad and eligible Louisiana public retirement.",
+          ],
+          [
+            "US-OK",
+            "okExemptPension",
+            "Schedule 511-A military, railroad and CSRS in lieu of Social Security. Include the qualifying FERS Annuity Supplement and any qualifying CSRS component on A3. Leave the regular FERS annuity and Oklahoma government benefits in the ordinary portion.",
+          ],
+        ] as const) {
+          if (s.home !== state && view.destination !== state && adult[key] === undefined) continue;
+          const id = `${key}-${n}`;
+          numeric(
+            id,
+            `Earner ${n} ${state.slice(3)} fully exempt pension (USD)`,
+            "money",
+            adult[key],
+            undefined,
+            v => {
+              if (v !== undefined && v > (adult.annualQualifyingPension ?? 0))
+                throw new FieldError(id, "Include this amount in the taxable pension first.");
+              setOptional(adult, key, v);
+            },
+            description +
+              " Enter the fully exempt portion, or zero for an ordinary pension. The state limit applies separately to the remainder. Launch examples assume zero.",
+          );
+        }
         for (const [state, key] of [
           ["US-NY", "nyPension"],
           ["US-PA", "paPension"],
@@ -2153,6 +2287,11 @@ export function applyTopicPending(
     if (ssFieldIds.has(field.id)) continue;
     if (field.id.startsWith("annualQualifyingPension-") && pending.has(field.id)) {
       const n = Number(field.id.split("-")[1]);
+      const adult = s.filingUnit.adults[n - 1];
+      for (const key of ["kyExemptPension", "laExemptPension", "okExemptPension"] as const) {
+        const updated = pending.get(`${key}-${n}`);
+        if (updated !== undefined && Number(updated) <= Number(pending.get(field.id))) delete adult[key];
+      }
       const next = pending.get(`dcSurvivor-${n}`);
       if (next !== undefined && Number(next) <= Number(pending.get(field.id)))
         delete s.filingUnit.adults[n - 1].dcGovernmentSurvivorBenefits;

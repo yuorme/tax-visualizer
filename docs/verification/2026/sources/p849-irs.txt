@@ -1,0 +1,172 @@
+Title: IRS 2026 draft instructions Chart A
+URL: https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: d25f70df6575fd1347d9b220a2a8e70d7c49bf20b8428179456d9ecce5219f3f
+Publication date modified: 2026-11-24
+PDF pages: 12-14 of 134
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 12 of 134 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFTdate of the return on any unpaid tax.
+You must include a statement showing
+that you meet the requirements. If you
+are still unable to file your return by
+the end of the 2-month period, you can
+get an additional 4 months if, no later
+than June 15, 2027, you file Form 4868.
+This 4-month extension of time to file
+doesn’t extend the time to pay your tax.
+See Form 4868.
+Postmark and Timely Filed/
+Paid Rule
+The USPS recently clarified that a docu
+ment deposited with them will general
+ly not be postmarked until it reaches
+a USPS processing facility. What this
+means is that for purposes of the “timely
+mailing treated as timely filing/paying”
+rule for tax returns and payments, the
+return or payment might not be treated
+as filed on the day it is deposited in a
+USPS mailbox or other USPS location.
+Taxpayers who wish to get a postmark
+that shows the date that their tax return
+or payment was deposited in the mail
+may request a manual (local) postmark
+at a USPS retail location during their
+office hours.
+Whenever possible, the IRS rec
+ommends you file your return
+electronically. For more infor
+mation on how to file electronically, see
+IRS.gov/FreeFile.
+Private Delivery Services
+If you choose to mail your return, you
+can use certain private delivery services
+designated by the IRS to meet the “time
+ly mailing treated as timely filing/pay
+ing” rule for tax returns and payments.
+These private delivery services include
+only the following.
+• FedEx First Overnight, FedEx Pri
+ority Overnight, FedEx Standard Over
+night, FedEx 2 Day, FedEx Internation
+al Next Flight Out, FedEx International
+Priority, FedEx International First, and
+FedEx International Economy.
+• DHL Express 9:00, DHL Express
+10:30, DHL Express 12:00, DHL ExTIP
+press Worldwide, DHL Express Enve
+lope, DHL Import Express 10:30, DHL
+Import Express 12:00, and DHL Import
+Express Worldwide.
+• UPS Next Day Air Early A.M.,
+UPS Next Day Air, UPS Next Day Air
+Saver, UPS 2nd Day Air, UPS 2nd Day
+Air A.M., UPS Worldwide Express Plus,
+and UPS Worldwide Express.
+To check for any updates to the list
+of designated private delivery services,
+go to IRS.gov/PDS. For the IRS mail
+ing address to use if you’re using a
+private delivery service, go to IRS.gov/
+PDSStreetAddresses.
+The private delivery service can tell
+you how to get written proof of the mail
+ing date.
+Only the U.S. Postal Service
+can deliver to P.O. boxes. You
+can’t use a private delivery
+service to make tax payments required
+to be sent to a P.O. box.CAUTION
+!
+11
+
+--- PDF page 13 of 134 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFTChart A—For Most People
+IF your filing status is . . .
+AND at the end of 2026
+you were* . . .
+THEN file a return if your gross
+income** was at least . . .
+Single under 65
+65 or older
+$16,100
+18,150
+Married filing jointly***
+under 65 (both spouses)
+65 or older (one spouse)
+65 or older (both spouses)
+$32,200
+33,850
+35,500
+Married filing separately any age $5
+Head of household under 65
+65 or older
+$24,150
+26,200
+Qualifying surviving spouse under 65
+65 or older
+$32,200
+33,850
+* If you were born on January 1, 1962, you are considered to be age 65 at the end of 2026. (If your spouse died in 2026 or
+if you are preparing a return for someone who died in 2026, see Pub. 501.)
+** Gross income means all income you received in the form of money, goods, property, and services that isn’t exempt
+from tax, including any income from sources outside the United States or from the sale of your main home (even if you
+can exclude part or all of it). Don’t include any social security benefits unless (a) you are married filing a separate return
+and you lived with your spouse at any time in 2026, or (b) one-half of your social security benefits plus your other gross
+income and any tax-exempt interest is more than $25,000 ($32,000 if married filing jointly). If (a) or (b) applies, see the
+instructions for lines 6a and 6b to figure the taxable part of social security benefits you must include in gross income.
+Gross income includes gains, but not losses, reported on Form 8949 or Schedule D. Gross income from a business means,
+for example, the amount on Schedule C, line 7, or Schedule F, line 9. But, in figuring gross income, don’t reduce your
+income by any losses, including any loss on Schedule C, line 7, or Schedule F, line 9.
+*** If you didn’t live with your spouse at the end of 2026 (or on the date your spouse died) and your gross income was at
+least $5, you must file a return regardless of your age.
+12
+
+--- PDF page 14 of 134 ---
+
+TREASURY/IRS AND OMB USE ONLY DRAFT
+DRAFT
+DRAFTChart B—For Children and Other Dependents (See Who Qualifies as Your Dependent, later.)
+If your parent (or someone else) can claim you as a dependent, use this chart to see if you must file a return.
+In this chart, unearned income includes taxable interest, ordinary dividends, and capital gain distributions. It also includes
+unemployment compensation, taxable social security benefits, pensions, annuities, and distributions of unearned income from a trust.
+Earned income includes salaries, wages, tips, professional fees, and taxable scholarship and fellowship grants. Gross income is the
+total of your unearned and earned income.
+Single dependents. Were you either age 65 or older or blind?
+No. You must file a return if any of the following apply.
+• Your unearned income was over $1,350.
+• Your earned income was over $16,100.
+• Your gross income was more than the larger of—
+• $1,350, or
+• Your earned income (up to $15,650) plus $450.
+Yes. You must file a return if any of the following apply.
+• Your unearned income was over $3,400 ($5,450 if 65 or older and blind).
+• Your earned income was over $18,150 ($20,200 if 65 or older and blind).
+• Your gross income was more than the larger of—
+• $3,400 ($5,450 if 65 or older and blind), or
+• Your earned income (up to $15,650) plus $2,500 ($4,550 if 65 or older and blind).
+Married dependents. Were you either age 65 or older or blind?
+No. You must file a return if any of the following apply.
+• Your unearned income was over $1,350.
+• Your earned income was over $16,100.
+• Your gross income was at least $5 and your spouse files a separate return and itemizes deductions.
+• Your gross income was more than the larger of—
+• $1,350, or
+• Your earned income (up to $15,650) plus $450.
+Yes. You must file a return if any of the following apply.
+• Your unearned income was over $3,000 ($4,650 if 65 or older and blind).
+• Your earned income was over $17,750 ($19,400 if 65 or older and blind).
+• Your gross income was at least $5 and your spouse files a separate return and itemizes deductions.
+• Your gross income was more than the larger of—
+• $3,000 ($4,650 if 65 or older and blind), or
+• Your earned income (up to $15,650) plus $2,100 ($3,750 if 65 or older and blind).
+13
