@@ -1252,7 +1252,7 @@ export function fieldsFor(
         unit.ctRenterGrant,
         undefined,
         v => setOptional(unit, "ctRenterGrant", v),
-        "Enter the final payment for prior-year rent and utilities, including disability or survivor relief, even if you now own. Enter zero for no grant. An unedited launch rental uses the assumed prior claim. Owners default to no prior grant.",
+        "Enter the final payment for prior-year rent and utilities, including disability or survivor relief, even if you now own. Enter zero for no grant. Launch rentals assume an age claim only. Launch owners and younger workers without reported benefits assume no prior grant.",
       );
       if (
         adults.some(a => a.railroadEquivalentBenefits?.taxable) &&
@@ -1304,8 +1304,18 @@ export function fieldsFor(
         s.seniorResidence ? "No" : "Unknown",
         yesNo,
         v => setOptional(unit, "riAdditionalMember", v === "" ? undefined : v === "true"),
-        "Did anyone outside this return share your household during the year, even with no income? Exclude contracted tenants and boarders. We already count both spouses and listed dependents who lived with you.",
+        "Did anyone outside this return share your household during the year, even with no income? Exclude contracted tenants and boarders. We count both spouses and listed dependents with at least one whole month at home.",
       );
+      if (adults.length === 1 && unit.dependents.length && unit.dependents.every(d => d.monthsInHome === 0))
+        choice(
+          "riPartialMonthMember",
+          "RI-1040H dependent at home for less than a month",
+          unit.riPartialMonthMember?.toString(),
+          "Unknown",
+          yesNo,
+          v => setOptional(unit, "riPartialMonthMember", v === "" ? undefined : v === "true"),
+          "Did any listed dependent with zero whole months at home share your household for part of a month? Choose Yes even for a few weeks with no income. Include their income while a member in other household income.",
+        );
       if (owner)
         numeric(
           "riLandRent",

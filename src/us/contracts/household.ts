@@ -398,6 +398,8 @@ export const filingUnitSchema = z
     ctRailroadRemainder: nonnegativeSchema.optional(),
     riPropertyClaim: z.enum(["eligible", "disabled", "ineligible"]).optional(),
     riAdditionalMember: z.boolean().optional(),
+    // A listed dependent can share the household for less than one whole month.
+    riPartialMonthMember: z.boolean().optional(),
     riLandRent: nonnegativeSchema.optional(),
     riAdditionalIncome: nonnegativeSchema.optional(),
     riEligibleTax: nonnegativeSchema.optional(),

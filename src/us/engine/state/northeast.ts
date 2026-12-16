@@ -98,15 +98,18 @@ export function vermontVeterans(u: FilingUnit) {
 const reasons: Record<string, string> = {
   annualPropertyBill: "Enter the final property bill after relief (#794)",
   ctRailroadRemainder: "Enter taxable railroad benefits remaining after CT line 41 (#696)",
+  riPartialMonthMember: "Confirm whether a listed dependent shared your home for part of a month (#794)",
   paLocalTaxablePension: "Enter locally taxable retirement pay after Philadelphia exclusions (#696)",
   nyDisabilityOverlap: "Enter the IT-221 exclusion also eligible for line 29 (#696)",
   nyDisabilityLine5: "Enter IT-221 line 5 or zero if ineligible and identify federal disability pay (#696)",
   nyAfterBirthday: "Enter qualifying payments received after the NY half birthday (#696)",
 };
 
-export function riMultipleResidents(u: FilingUnit) {
-  if (u.adults.length > 1 || u.dependents.some(d => d.monthsInHome > 0)) return true;
-  return u.riAdditionalMember;
+export function riMultipleResidents(u: FilingUnit, launch = false) {
+  if (u.adults.length > 1 || u.riAdditionalMember || u.dependents.some(d => d.monthsInHome > 0)) return true;
+  // Zero whole months can mean either no residence or a stay of a few weeks.
+  if (u.dependents.length && u.riPartialMonthMember !== false) return u.riPartialMonthMember;
+  return u.riAdditionalMember ?? (launch ? false : undefined);
 }
 
 export function riLandEquivalent(u: FilingUnit, p: Fields) {
@@ -163,14 +166,16 @@ export function priceNortheast<T>(
     claims.push("ctRailroadRemainder");
   if (
     code === "US-RI" &&
-    personal &&
     u.riPropertyClaim !== "ineligible" &&
     (u.riPropertyClaim || u.adults.some(a => outsideWorkingAgeCoverage(a) || a.socialSecurityBenefits?.gross))
   ) {
-    if (!u.riPropertyClaim) claims.push("riPropertyClaim");
-    if (u.riAdditionalIncome === undefined) claims.push("riAdditionalIncome");
-    if (riMultipleResidents(u) === undefined) claims.push("riAdditionalMember");
-    if (tenure === "renter" && u.riEligibleRent === undefined) claims.push("riEligibleRent");
+    if (personal && !u.riPropertyClaim) claims.push("riPropertyClaim");
+    if (personal && u.riAdditionalIncome === undefined) claims.push("riAdditionalIncome");
+    if (riMultipleResidents(u, inputs.northeastLaunchClaims) === undefined) {
+      if (personal && u.riAdditionalMember === undefined) claims.push("riAdditionalMember");
+      if (u.dependents.length && u.riPartialMonthMember === undefined) claims.push("riPartialMonthMember");
+    }
+    if (personal && tenure === "renter" && u.riEligibleRent === undefined) claims.push("riEligibleRent");
   }
   if (code === "US-ME" && personal && u.meDisabledVeteran === undefined) claims.push("meDisabledVeteran");
   if (code === "US-VT") {

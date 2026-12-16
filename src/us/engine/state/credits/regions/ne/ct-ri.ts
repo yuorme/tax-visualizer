@@ -1,6 +1,6 @@
 import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import { seniorResidenceExample } from "../../../../../data/senior-residences.ts";
-import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
+import { hasBenefitStatements, taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { netBenefits } from "../../../base/regions/ne/retirement.ts";
 import { ctRelief, riLandEquivalent, riMultipleResidents } from "../../../northeast.ts";
@@ -15,23 +15,33 @@ export const ctRenter: CreditComponentDefinition = {
     const u = input.filingUnit;
     // The payment relates to last year's rental, even after a home purchase.
     if (u.ctRenterGrant !== undefined) return { amount: u.ctRenterGrant };
-    if (input.quantities.tenure !== "renter") return { amount: 0 };
     if (input.jurisdictionInputs.northeastLaunchClaims) {
+      if (input.quantities.tenure === "owner")
+        return { amount: 0, assumption: "The launch owner had no prior Connecticut rental claim." };
       const residence = seniorResidenceExample("US-CT");
       if (residence?.priorRefundIncome !== undefined && u.adults.some(outsideWorkingAgeCoverage))
         return { amount: ctRelief(params, u, residence.priorRefundIncome), assumption: residence.renter };
-      return { amount: 0 };
+      return { amount: 0, assumption: "The launch rental assumes no prior disability or survivor grant." };
     }
     // Section 12-170d tests the survivor's age at the end of the rental year.
     // Current wages do not establish last year's income or survivor status.
     if (
-      u.adults.some(a => outsideWorkingAgeCoverage(a) || a.age - 1 >= number(params, "surviving-spouse-age", "years"))
+      hasBenefitStatements(u) ||
+      u.adults.some(
+        a =>
+          outsideWorkingAgeCoverage(a) ||
+          a.disabilityLine1h ||
+          a.age - 1 >= number(params, "surviving-spouse-age", "years"),
+      )
     )
       throw new CoverageError(
         "ctRenterGrant",
         "Enter the Connecticut prior-year renter grant received, or zero, including any disability or survivor claim (#794)",
       );
-    return { amount: 0 };
+    return {
+      amount: 0,
+      assumption: "Assume no prior Connecticut disability grant for a younger worker without reported benefits.",
+    };
   },
 };
 
@@ -70,7 +80,7 @@ export const riProperty: CreditComponentDefinition = {
       r => income <= number(r, "income-through", "USD/year"),
     );
     if (!band) throw new CoverageError("income-share-through", "Missing RI-1040H income band");
-    const multiple = riMultipleResidents(u) ?? (best && !launch);
+    const multiple = riMultipleResidents(u, launch) ?? best;
     const share = roundedPercentOf(income, number(band, multiple ? "two-plus-persons" : "one-person", "percent"));
     const owner = input.quantities.tenure === "owner";
     const paid = owner
