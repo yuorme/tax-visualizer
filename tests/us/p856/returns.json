@@ -1,0 +1,32 @@
+{
+  "US-DE": {
+    "launch": {
+      "single-senior-retired": { "owner": [0, 1651.86], "renter": [0, 151.86] },
+      "mfj-senior-retired": { "owner": [0, 1803.71], "renter": [0, 303.71] },
+      "single-senior-working-pension": { "owner": [5479, 36707.31], "renter": [5479, 35207.31] },
+      "mfj-senior-working": { "owner": [1728, 12391.9], "renter": [1728, 10891.9] }
+    },
+    "bill": 1500,
+    "taxable": [46750, 44250, 44250, 44250, 41750],
+    "jointItemized": 48000,
+    "pensions": [2000, 12500, 0, 12500, 12500, 20000],
+    "low": [2000, 0, 0, 4000, 0, 0, 0, 4000],
+    "separate": [[30000, 8250, 21750], [70000, 3250, 66750]],
+    "school": [0, 400, 500, 500]
+  },
+  "US-MD": {
+    "launch": {
+      "single-senior-retired": { "owner": [0, 3400.52], "renter": [-1000, -179.48] },
+      "mfj-senior-retired": { "owner": [0, 3915.05], "renter": [0, 1335.05] },
+      "single-senior-working-pension": { "owner": [4613, 40220.42], "renter": [4613, 37640.42] },
+      "mfj-senior-working": { "owner": [884, 14982.57], "renter": [884, 12402.57] }
+    },
+    "bill": 2580,
+    "taxable": [43400, 42400, 42400, 42400, 41400],
+    "jointItemized": 39600,
+    "pensions": [0, 40600, 12500, 20000, 40600, 60600, 15000, 15000, 55600, 0],
+    "offset": [40600, 16600, 1, 0, 0],
+    "senior": [1000, 0, 1750, 0, 1000, 1750, 0],
+    "renter": [1000, 990, 1, 0]
+  }
+}

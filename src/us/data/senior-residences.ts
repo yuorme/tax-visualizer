@@ -49,7 +49,9 @@ export function assumedOwnerResidence(scenario: UsScenario, jurisdiction: Jurisd
   const { adults } = scenario.filingUnit;
   const oldest = Math.max(...adults.map(a => a.age));
   const { from, through } = residences.ownerAgeAtYearEnd;
-  return oldest >= from && oldest <= through && !adults.some(a => a.legallyBlind)
+  // Delaware's current-year school credit is tested separately from the parcel.
+  const eligible = jurisdiction === "US-DE" || oldest >= from;
+  return eligible && oldest <= through && !adults.some(a => a.legallyBlind)
     ? assumedSeniorResidence(scenario, jurisdiction)
     : undefined;
 }

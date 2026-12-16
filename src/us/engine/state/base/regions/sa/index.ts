@@ -40,11 +40,13 @@ function withRetirementBounds(rule: StateBaseFormula): StateBaseFormula {
 /** #461 adds South Atlantic rules here; the DC pilot is already registered. */
 export const rules: StateBaseRegistry = {
   "de-resident-base-v1": delawareRule,
+  "de-resident-base-v2": delawareRule,
   "fl-no-income-base-v1": florida,
   "ga-resident-base-v1": georgia,
   "ga-resident-base-v2": withRetirementBounds(georgia),
   "ga-retirement-earned-income-exclusion-v1": "component",
   "md-resident-base-v1": maryland,
+  "md-resident-base-v2": maryland,
   "md-dependent-care-subtraction-v1": "component",
   "md-dependent-care-subtraction-v2": "component",
   "nc-resident-base-v1": northCarolina,

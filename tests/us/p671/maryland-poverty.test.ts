@@ -80,10 +80,22 @@ function alleganyFamilyContext(wages: number, pension: number, dependents = [chi
 for (const row of golden.agiAboveEarnedBoundary) {
   test(`Maryland poverty credit separates AGI from earned income at the threshold: ${row.id}`, () => {
     const { scenario, federalLines, base, context } = alleganyFamilyContext(row.wages, row.pension);
-    // Full-household pension treatment for MD remains unverified (#696), so this stage test exercises real
-    // federal AGI and schedule/credit/local stages directly.
-    const householdResult = calculateHousehold(scenario, mdYear).results[0];
-    assert.equal(householdResult.incomeTax.status, "incomplete");
+    // At the capped boundary, poverty relief clears both taxes even with a fully taxable
+    // pension. All three other rows still need the classification (#696). See p856.md.
+    const unclassified = calculateHousehold(scenario, mdYear).results[0];
+    if (row.id === "pension-at-threshold-capped") {
+      assert.equal(complete(unclassified.incomeTax).stateTaxes[0].netIncomeTax, row.stateTax);
+      assert.equal(unclassified.tax.netYearlyTax, 1530);
+    } else {
+      assert.equal(unclassified.incomeTax.status, "incomplete");
+      assert.equal(unclassified.incomeTax.gaps[0].path, "annualQualifyingPension");
+    }
+    const classified = structuredClone(scenario);
+    classified.filingUnit.adults[0].mdPension = "ineligible";
+    const filed = complete(calculateHousehold(classified, mdYear).results[0].incomeTax);
+    assert.equal(filed.stateReturn.bases[0].taxableIncome, row.taxable);
+    assert.equal(filed.stateTaxes[0].netIncomeTax, row.stateTax);
+    assert.equal(filed.stateTaxes[0].returnLines.countyIncomeTax, row.county);
 
     assert.equal(federalLines.adjustedGrossIncome, row.agi);
     assert.equal(federalLines.earnedIncomeCredit, 0);
