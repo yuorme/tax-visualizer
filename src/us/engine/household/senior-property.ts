@@ -1,5 +1,5 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
-import { type FilingUnit, outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
+import { attainedAge, type FilingUnit, outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs } from "../../contracts/stages.ts";
 import type { CoverageGap, Covered } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
@@ -23,7 +23,7 @@ import { westPensionType } from "../state/base/regions/w/retirement.ts";
 import { contribution, decimal, housingAward } from "../state/credits/regions/sa/maryland-housing.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
 import { claimBounds } from "../state/mi-oh-claims.ts";
-import { compareClaims, neHomesteadAge } from "../state/midwest-claims.ts";
+import { compareClaims, neHomesteadAge, smallBill, wisconsinClaims } from "../state/midwest-claims.ts";
 import { priceMissouriElection } from "../state/mo/retirement.ts";
 import { ctRelief, nyDisabilityScenario, priceNortheast } from "../state/northeast.ts";
 import { priceWestReturn } from "../state/west/bounds.ts";
@@ -150,6 +150,39 @@ export function resolveSeniorProperty(
     )
   )
     return inputs;
+  // Only Connecticut assumes no further personal relief. Wisconsin needs the
+  // parcel's net assessment unless the full return comparison below is immaterial.
+  if (
+    (data.jurisdiction === "US-CT" || data.jurisdiction === "US-WI") &&
+    scenario.seniorResidence === "launch-2026" &&
+    bill.origin === "User-entered" &&
+    bill.value > materiality.annualTaxUsd &&
+    !hasBenefitStatements(scenario.filingUnit) &&
+    !(data.jurisdiction === "US-CT" && scenario.filingUnit.ctRenterGrant) &&
+    !(data.jurisdiction === "US-WI" && scenario.filingUnit.wiHomesteadDisabled) &&
+    scenario.filingUnit.adults.every(
+      a =>
+        a.grossAnnualWages > 0 &&
+        !outsideWorkingAgeCoverage(a) &&
+        !a.annualQualifyingPension &&
+        (data.jurisdiction === "US-CT"
+          ? a.age - 1 < number(program.params, "surviving-spouse-age", "years")
+          : attainedAge(a) < number(program.params, "unearned-eligibility-age", "years")),
+    )
+  ) {
+    if (data.jurisdiction === "US-CT") return { ...inputs, workingLaunchGrossBill: true };
+    // A bill spanning another full school-credit maximum beyond Schedule H's
+    // assessment cap is necessarily material (see p887). Leave its ledger missing.
+    const housing = data.housingCredits;
+    const school = housing.status === "available" && housing.programs.find(p => p.id === "wi-school-property-credit");
+    if (
+      school &&
+      bill.value <=
+        number(program.params, "maximum-eligible-property-tax", "USD/year") +
+          number(school.params, "maximum", "USD/year")
+    )
+      return inputs;
+  }
   // GA and NC test age on January 1 of the assessment year. SC uses the preceding December 31.
   if (["US-GA", "US-NC", "US-SC"].includes(data.jurisdiction)) {
     const prior = data.jurisdiction === "US-SC";
@@ -467,6 +500,28 @@ export function priceSeniorElection(
       scenario,
       age ? age.value.pension : undefined,
       age ? age.value.disability : undefined,
+    );
+  }
+  // Only wage-only launch owners can reach this point with a Wisconsin
+  // gross bill above the ordinary small-bill limit. Price all assessment
+  // dollars together with Schedule H alternatives, including the property
+  // ledger outside the election. Form 1 and SALT honor a separate payment.
+  if (
+    data.jurisdiction === "US-WI" &&
+    scenario.tenure === "owner" &&
+    !inputs.propertyReliefAlreadyIncluded &&
+    inputs.annualOwnerTax.status === "available" &&
+    inputs.annualOwnerTax.origin === "User-entered" &&
+    inputs.annualOwnerTax.value > materiality.annualTaxUsd
+  ) {
+    const claims = wisconsinClaims(scenario.filingUnit, true, data, inputs, federal);
+    if (claims.status === "incomplete") return claims;
+    return compareClaims(
+      { ...inputs, midwestClaimBound: true },
+      [...claims.value, ...smallBill(inputs, true)],
+      price,
+      (value, facts) =>
+        decimalSum(value.score, facts.annualOwnerTax.status === "available" ? facts.annualOwnerTax.value : 0),
     );
   }
   if (["US-WI", "US-MN", "US-KS", "US-NE"].includes(data.jurisdiction))

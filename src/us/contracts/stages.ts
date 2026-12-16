@@ -109,6 +109,8 @@ export interface JurisdictionInputs {
   annualOwnerTax: ResolvedInput<"USD/year">;
   nePtcQualifiedPaid?: ResolvedInput<"USD/year">;
   propertyReliefAlreadyIncluded: boolean;
+  /** Connecticut working-age launch owner assumes no further personal relief (#794). */
+  workingLaunchGrossBill?: true;
   /** The bill comes from an explicit, already relieved senior launch parcel. */
   seniorLaunchParcel?: true;
   ordinaryPrivatePension?: boolean;
