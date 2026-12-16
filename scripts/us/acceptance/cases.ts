@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
-import { type ResolvedInput, taxYearSchema } from "../../../src/us/contracts/values.ts";
+import { jurisdictionSchema, type ResolvedInput, taxYearSchema } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import type { JurisdictionData } from "../../../src/us/data/schema.ts";
 import { assumedSeniorResidence } from "../../../src/us/data/senior-residences.ts";
@@ -20,7 +20,7 @@ function amount(input: ResolvedInput) {
 // population-weighted statewide proxies. The hand comparison still has to cover those defaults.
 type Locality = { county: string; overrides: Omit<NonNullable<UsScenario["homeOverrides"]>, "year" | "home"> };
 const noWageTax = { countyEffectivePercentOfGross: 0, cityEffectivePercentOfGross: 0 };
-const geography: Record<string, Locality> = {
+const geography: Partial<Record<string, Locality>> = {
   CO: { county: "ADAMS_COUNTY_CO", overrides: noWageTax }, // Outside the taxing cities.
   DE: { county: "KENT_COUNTY_DE", overrides: noWageTax },
   IN: { county: "ADAMS_COUNTY_IN", overrides: { inCountyFips: "001", cityEffectivePercentOfGross: 0 } },
@@ -49,20 +49,40 @@ function comparisonColumn(column: JurisdictionData) {
   return copy;
 }
 
-export function* launchCases() {
+export function selectStates(names: string[]) {
+  const states = new Set(names);
+  assert.equal(states.size, names.length, "duplicate state");
+  for (const state of states) jurisdictionSchema.parse(`US-${state}`);
+  return states;
+}
+
+// Retain the original unsupported household as a regression control after a reviewed claim is activated.
+export function controlProfiles() {
+  const launch = loadProfiles(taxYearSchema.value);
+  for (const p of launch.profiles) delete p.caseFacts;
+  launch.acceptance.verifiedJurisdictions = [];
+  return launch;
+}
+
+export function* launchCases(
+  states?: ReadonlySet<string>,
+  launch = loadProfiles(taxYearSchema.value),
+  data = loadYear(taxYearSchema.value),
+) {
   const year = taxYearSchema.value;
-  const data = loadYear(year);
-  const launch = loadProfiles(year);
+  assert.equal(launch.year, year);
+  assert.equal(data.year, year);
   for (const column of data.jurisdictions) {
-    const homeData = { ...data, jurisdictions: [comparisonColumn(column)] };
     const state = column.jurisdiction.slice(3);
+    if (states && !states.has(state)) continue;
+    const homeData = { ...data, jurisdictions: [comparisonColumn(column)] };
     const locality = geography[state];
     for (const profile of launch.profiles) {
       for (const tenure of profile.tenures) {
         const scenario = profileScenario(profile, tenure, column.jurisdiction);
         // Publication uses the original column and profile, including Vermont's full county distribution.
-        const defaultTax = locality
-          ? calculateHousehold(scenario, { ...data, jurisdictions: [column] }).results[0].tax
+        const defaultResult = locality
+          ? calculateHousehold(scenario, { ...data, jurisdictions: [column] }).results[0]
           : undefined;
         if (locality)
           scenario.homeOverrides = { ...scenario.homeOverrides, home: scenario.home, year, ...locality.overrides };
@@ -80,7 +100,11 @@ export function* launchCases() {
         } = calculateHousehold(scenario, homeData);
         if (q.workers.status !== "complete") throw new Error(JSON.stringify(q.workers.gaps));
         const residence = assumedSeniorResidence(scenario, column.jurisdiction);
+        const caseFacts = profile.caseFacts?.find(
+          f => !f.edit && f.tenure === tenure && f.jurisdiction === column.jurisdiction,
+        );
         const input = {
+          ...(caseFacts && { caseFacts }),
           ...(residence && { seniorResidence: residence }),
           year,
           state,
@@ -121,7 +145,7 @@ export function* launchCases() {
           litresPer100Km: amount(q.litresPer100Km),
         };
         const digest = createHash("sha256").update(JSON.stringify(input)).digest("hex");
-        yield { input, digest, result, defaultTax };
+        yield { input, digest, result, defaultTax: defaultResult?.tax, defaultResult };
       }
     }
   }

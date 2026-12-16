@@ -61,6 +61,17 @@ export function profileScenario(
   column = home,
 ): UsScenario {
   const filingUnit = structuredClone(profile.filingUnit);
+  // A state return can also be a comparison column. A parcel or local entry is home-only.
+  const claims =
+    profile.caseFacts?.filter(
+      f => !f.edit && f.tenure === tenure && (f.jurisdiction === home || f.jurisdiction === column),
+    ) ?? [];
+  for (const claim of claims) {
+    Object.assign(filingUnit, claim.filingUnit);
+    for (const group of ["adults", "dependents"] as const)
+      for (const person of filingUnit[group]) Object.assign(person, claim[group]?.[person.id]);
+  }
+  const overrides = claims.find(f => f.jurisdiction === home)?.homeOverrides;
   // The launch profiles declare local DC care payments for DC estimates. Federal care totals apply to every home.
   if (home !== "US-DC" && column !== "US-DC") {
     for (const child of filingUnit.dependents) delete child.dcChildCare;
@@ -86,15 +97,17 @@ export function profileScenario(
     filingUnit,
     tenure,
     ...(profile.seniorResidence && { seniorResidence: profile.seniorResidence }),
-    ...(home === "US-KS" &&
-      tenure === "owner" &&
-      profile.ksPriorYearRefundAwarded !== undefined && {
-        homeOverrides: {
-          home,
-          year: taxYearSchema.value,
-          ksPriorYearRefundAwarded: profile.ksPriorYearRefundAwarded,
-        },
-      }),
+    ...(overrides || (home === "US-KS" && tenure === "owner" && profile.ksPriorYearRefundAwarded !== undefined)
+      ? {
+          homeOverrides: {
+            home,
+            year: taxYearSchema.value,
+            ...(home === "US-KS" &&
+              tenure === "owner" && { ksPriorYearRefundAwarded: profile.ksPriorYearRefundAwarded }),
+            ...overrides,
+          },
+        }
+      : {}),
     household: { ...profile.household, ...(tenure === "owner" ? profile.ownerHousehold : {}) },
   });
 }
@@ -350,7 +363,13 @@ export function checkJurisdiction(
           continue;
         }
         const label = { profile: `${profile.id}/${tenure}`, view: `edit:${edit.id}` };
-        const scenario = editedScenario(base, edit);
+        const claim = profile.caseFacts?.find(
+          f => f.tenure === tenure && f.jurisdiction === jurisdiction && f.edit === edit.id,
+        );
+        const scenario = editedScenario(
+          claim?.homeOverrides ? { ...base, homeOverrides: { ...base.homeOverrides, ...claim.homeOverrides } } : base,
+          edit,
+        );
         if ("invalid" in scenario) {
           findings.push({
             ...label,
@@ -360,7 +379,7 @@ export function checkJurisdiction(
           });
           continue;
         }
-        const outcome = run(scenario, edit.homeOverrides ? columns : [column], label, {
+        const outcome = run(scenario, edit.homeOverrides || claim ? columns : [column], label, {
           netRefundPossible: profile.netRefundPossible,
           userEnteredLines: edit.userEnteredLines,
         });
@@ -388,7 +407,7 @@ export function checkJurisdiction(
               reason: `${edit.label} does not reach the estimate as the User-entered value ${effect.value}`,
             });
         }
-        if (!edit.homeOverrides || columns.length === 1) continue;
+        if ((!edit.homeOverrides && !claim) || columns.length === 1) continue;
         unedited ??= calculateHousehold(base, { ...data, jurisdictions: columns });
         const other = (c: Calculation) => c.results.find(r => r.jurisdiction === neighbour.jurisdiction);
         if (columnLines(other(unedited)) !== columnLines(other(outcome.calculation)))

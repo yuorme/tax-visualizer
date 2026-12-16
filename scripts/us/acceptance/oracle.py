@@ -1,11 +1,13 @@
 """Read export.ts JSON lines on stdin. Emit independently calculated 2026 liabilities."""
 
+import argparse
 import csv
 import json
 import math
 import os
 import sys
 from copy import deepcopy
+from worksheet import KEY, keyed
 from importlib.metadata import version
 
 
@@ -135,9 +137,20 @@ def add_household(situation, row):
     return key
 
 
-def capture(rows):
+def capture(rows, statewide=False):
     situation = {k: {} for k in ("people", "marital_units", "tax_units", "spm_units", "families", "households")}
     keys = [add_household(situation, row) for row in rows]
+    if statewide:
+        for key, row in zip(keys, rows, strict=True):
+            # The selected county is still used for the raw aligned run. Supply the independently
+            # weighted benchmark on the statewide return, including the separate refundable benefit.
+            unit = situation["tax_units"][key]
+            occupational = row["state"] in {"KY", "CO"}
+            unit["local_occupational_tax"] = {2026: row["localPayment"] if occupational else 0}
+            unit["local_income_tax_before_refundable_credits"] = {2026: 0 if occupational else row["localPayment"]}
+            situation["households"][key]["household_refundable_local_tax_credits"] = {2026: row["localRefund"]}
+            if row["state"] == "VT":
+                unit["vt_renter_credit"] = {2026: row["vtCredit"]}
     sim = Simulation(situation=situation)
     # Idaho's senior examples report no Part B premiums on 39R. PE imputes them even
     # at zero entered premiums. Supplying one flag defaults all peers to false, so
@@ -179,6 +192,8 @@ def capture(rows):
         "nj_employee_temporary_disability_insurance_contribution", "nj_employee_family_leave_insurance_contribution",
         "nj_employee_unemployment_insurance_contribution", "nj_employee_workforce_fund_contribution",
     )
+    if statewide:
+        columns += ("tax_unit_itemizes", "taxable_income_deductions", "salt_deduction")
     values = {name: sim.calculate(name, 2026, map_to="household") for name in columns}
     index = {key: i for i, key in enumerate(sim.populations["household"].ids)}
     counties = sim.calculate("county_str", 2026)
@@ -207,7 +222,7 @@ def preliminary_payments(situation, year):
 
 def capture_supplement(rows, worksheet, region):
     """Price income taxes with statewide local payments; also isolate West's NM rebate."""
-    hand = {(r["state"], r["profile"], r["tenure"]): r for r in csv.DictReader(worksheet)}
+    hand = keyed(csv.DictReader(worksheet))
     states = ("CO", "NM", "OR") if region == "--west" else ("IN", "MO")
     # A blank county or city amount supplies no statewide payment to reprice.
     rows = [r for r in rows if r["state"] in states and
@@ -257,10 +272,40 @@ def capture_supplement(rows, worksheet, region):
                       *(f"{v[index[key]]:.4f}" for v in amounts)))
 
 
+def statewide_inputs(inputs, worksheet):
+    hand = keyed(csv.DictReader(worksheet))
+    for row in inputs:
+        if not row["county"]:
+            raise ValueError(f"No substituted locality for {row['state']}")
+        key = tuple(row[k] for k in KEY)
+        sheet = hand.pop(key)
+        # The worksheet supplies remittances, never the final liability or a fitted difference.
+        def amount(field):
+            value = float(sheet["default-" + field])
+            if not math.isfinite(value) or value < 0:
+                raise ValueError(f"Invalid {key} {field}")
+            return value
+        local = amount("county-income") + amount("city-income")
+        paid = amount("local-payment") if sheet.get("default-local-payment") else local
+        if paid != min(local, paid + amount("state-payment")):
+            raise ValueError(f"Invalid payment split at {key}")
+        yield {**row, "localPayment": local, "localRefund": amount("local-refund"),
+               "incomeTaxPayment": paid + amount("state-payment"),
+               **({"vtCredit": amount("vt-renter-credit")} if row["state"] == "VT" else {})}
+    if hand:
+        raise ValueError(f"Orphan worksheet: {next(iter(hand))}")
+
+
 if __name__ == "__main__":
-    inputs = [json.loads(line) for line in sys.stdin]
-    if sys.argv[1:2] in (["--west"], ["--midwest"]):
-        with open(sys.argv[2], newline="") as worksheet:
-            capture_supplement(inputs, worksheet, sys.argv[1])
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    for flag in ("west", "midwest", "supplement"):
+        mode.add_argument("--" + flag, type=argparse.FileType("r"))
+    args = parser.parse_args()
+    inputs = list(keyed(map(json.loads, sys.stdin)).values())
+    if args.west or args.midwest:
+        capture_supplement(inputs, args.west or args.midwest, "--west" if args.west else "--midwest")
+    elif args.supplement:
+        capture(list(statewide_inputs(inputs, args.supplement)), statewide=True)
     else:
         capture(inputs)

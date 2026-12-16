@@ -12,14 +12,10 @@ from collections import Counter
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
-from west_worksheet import SOURCES, retirement_receipts, worker_payments
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts/us/acceptance"))
+from worksheet import SOURCES, common, numeric_row, retirement_receipts
 
-STATES = {
-    "IL": ("Illinois", "17"), "IN": ("Indiana", "18"), "IA": ("Iowa", "19"),
-    "KS": ("Kansas", "20"), "MI": ("Michigan", "26"), "MN": ("Minnesota", "27"),
-    "MO": ("Missouri", "29"), "NE": ("Nebraska", "31"), "ND": ("North Dakota", "38"),
-    "OH": ("Ohio", "39"), "WI": ("Wisconsin", "55"),
-}
+STATES = "IL IN IA KS MI MN MO NE ND OH WI".split()
 TESTS = Path(__file__).resolve().parents[1]
 ZERO_PAYROLL = {state: f"{state.lower()}-other-worker-payroll" for state in STATES}
 ZERO_PAYROLL["MN"] = "mn-other-payroll"
@@ -62,79 +58,6 @@ def extract(name, heading):
 
 def whole(amount):
     return int(Decimal(str(amount)).quantize(Decimal(1), rounding=ROUND_HALF_UP))
-
-
-def sales_tables():
-    names = {name: state for state, (name, _) in STATES.items()}
-    tables = {}
-    lines = (SOURCES / "p4-mw-irs-2025.txt").read_text().splitlines()
-    for i, heading in enumerate(lines):
-        if not heading.startswith("Income | "):
-            continue
-        columns = [cell.strip() for cell in heading.split("|")[1:]]
-        for slot, (name, _, rate) in enumerate(zip(columns[::3], columns[1::3], columns[2::3])):
-            if name not in names:
-                continue
-            bands = []
-            for line in lines[i + 1:i + 20]:
-                lower, _, *cells = [cell.strip() for cell in line.split("|")]
-                amounts = tuple(float(cell) for cell in cells[slot * 6:slot * 6 + 6])
-                assert len(amounts) == 6
-                bands.append((int(lower[1:].replace(",", "")), amounts))
-            tables[names[name]] = (float(rate[:-1]), bands)
-    combined = {}
-    for line in (SOURCES / "p4-mw-sales-2026.txt").read_text().splitlines():
-        parts = [cell.strip() for cell in line.split("|")]
-        if len(parts) == 7 and parts[0] in names:
-            combined[names[parts[0]]] = float(parts[-2][:-1])
-    assert tables.keys() == combined.keys() == STATES.keys()
-    return {state: (combined[state] / heading, bands) for state, (heading, bands) in tables.items()}
-
-
-def sales_tax(table, unit, wages):
-    ratio, bands = table
-    size = min(6, len(unit["adults"]) + len(unit["dependents"]))
-    income = wages + retirement_receipts(unit)
-    return next(amounts[size - 1] for lower, amounts in reversed(bands) if income >= lower) * ratio
-
-
-def housing_tables():
-    tables = {}
-    for line in (SOURCES / "p4-mw-acs-housing-2025.txt").read_text().splitlines():
-        if line.startswith("GEO_ID|"):
-            table = tables[line.split("|")[1]] = {}
-        elif line.startswith("0400000US"):
-            geo, estimate, *_ = line.split("|")
-            table[geo[-2:]] = int(estimate)
-    return {state: (
-        tables["B25077_E001"][fips] * tables["B25090_E001"][fips] / tables["B25082_E001"][fips],
-        tables["B25064_E001"][fips] * 12, tables["B25077_E001"][fips],
-    ) for state, (_, fips) in STATES.items()}
-
-
-def mileage():
-    def records(suffix):
-        return (SOURCES / f"p4-mw-fhwa-{suffix}-2024.txt").read_text().splitlines()
-
-    vm2, vm4, dl201 = (records(name) for name in ("vm2", "vm4", "drivers"))
-    result = {}
-    for state, (name, _) in STATES.items():
-        def cells(lines):
-            return [line.split(" | ")[1:] for line in lines if line.startswith(name + " | ")]
-
-        travel, = cells(vm2)
-        rural, urban = cells(vm4)
-        drivers, = cells(dl201)
-        # VM-2 has seven road classes per geography and a subtotal. VM-4
-        # groups interstate, other arterials and the remaining three classes.
-        car_miles = 0
-        for offset, share in ((0, rural), (8, urban)):
-            volume = [int(n.replace(",", "")) if n != "-" else 0 for n in travel[offset:offset + 7]]
-            by_class = [volume[0], sum(volume[1:4]), sum(volume[4:])]
-            car_miles += sum(miles * (float(share[i + 1]) + float(share[i + 2])) / 100
-                             for miles, i in zip(by_class, (0, 7, 14), strict=True))
-        result[state] = car_miles * 1_000_000 / int(drivers[-1].replace(",", ""))
-    return result
 
 
 def indiana_rates():
@@ -332,7 +255,6 @@ def kansas_credits(unit, wages, bill, rates):
 
 
 def midwest_rows(inputs):
-    sales, housing, miles = sales_tables(), housing_tables(), mileage()
     lincoln = {r["Taxing entity"]: Decimal(r["2025 levy"])
                for r in extract("p809-lincoln-levies.txt", "Taxing entity,")}
     college_levy, total_levy = lincoln["Southeast Community College"], lincoln["Total"]
@@ -344,19 +266,17 @@ def midwest_rows(inputs):
     ia_groups = iowa_population()
     ks_rates = [(int(r["Line 10 income through"]), int(r["Line 14 refund percent"]))
                 for r in extract("p808-ks-k40h-2026.txt", "Line 10 income through,")]
-    # Distance-weighted Canadian gasoline car/truck proxy, at one decimal L/100 km.
-    car_km, truck_km = 9.871 * 13261, 11.506 * 15180
-    efficiency = round((7.7 * car_km + 10 * truck_km) / (car_km + truck_km), 1)
     for line in inputs:
         row = json.loads(line)
         state, profile, tenure = (row[k] for k in ("state", "profile", "tenure"))
         if state not in STATES:
             continue
         unit = row["filingUnit"]
-        workers = worker_payments(state, unit)
+        cells, quantities = common(row, FUEL[state])
+        workers = quantities["workers"]
         gross = sum(w[0] for w in workers)
         wages = sum(g - h - k for g, _, h, k in workers)
-        bill, rent, valuation = housing[state]
+        bill, rent, valuation = cells["property"], quantities["rent"], quantities["valuation"]
         if "-senior-" in profile:
             # These are the p813 launch parcels, before any income-return property credit.
             if state == "IL":
@@ -382,11 +302,9 @@ def midwest_rows(inputs):
             elif state == "MO":
                 bill = min(50000 * 85.679 / 1000, 2000)
         bill = bill if tenure == "owner" else 0
-        gallons = miles[state] * len(workers) * 1.609344 * efficiency / 100 / 3.785411784
-        sales_amount = sales_tax(sales[state], unit, wages)
+        sales_amount = cells["sales"]
         expected = {
-            "sales": sales_amount, "property": bill, "federal_gasoline": gallons * .184,
-            "state_gasoline": gallons * sum(days * rate for days, rate in FUEL[state]) / 365,
+            **cells, "property": bill,
             "county-income": 0, "city-income": 0, "default-local-refund": 0,
             ZERO_PAYROLL[state]: 0,
             **dict.fromkeys(EXCLUDED_CREDITS.get(state, ()), 0),
@@ -436,8 +354,7 @@ def midwest_rows(inputs):
             expected["county-income"] = expected["city-income"] = None
         expected.setdefault("default-county-income", expected["county-income"])
         expected.setdefault("default-city-income", expected["city-income"])
-        yield dict(state=state, profile=profile, tenure=tenure,
-                   **{key: "" if value is None else f"{value:.4f}" for key, value in expected.items()})
+        yield numeric_row(row, expected)
 
 
 def main():

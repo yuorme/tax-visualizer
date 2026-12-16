@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { launchCases } from "../../../scripts/us/acceptance/cases.ts";
+import { controlProfiles, launchCases } from "../../../scripts/us/acceptance/cases.ts";
 import { acceptsRun, comparisons, readTable, tolerance } from "../../../scripts/us/acceptance/compare.ts";
 import { westHandStates } from "../../../scripts/us/acceptance/scope.ts";
 
-const cases = [...launchCases()].filter(run => westHandStates.has(run.input.state));
+const cases = [...launchCases(westHandStates, controlProfiles())].filter(run => westHandStates.has(run.input.state));
 
 function fixture(id: string) {
   const sample = cases.find(({ input }) => [input.state, input.profile, input.tenure].join("/") === id);

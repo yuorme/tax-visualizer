@@ -1,107 +1,12 @@
 """First-wave hand/table worksheet. Input is export.ts JSONL; see p736.md for source lines."""
 import csv
 import json
-import re
 import sys
-from collections import defaultdict
-from pathlib import Path
 
-SOURCES = Path(__file__).resolve().parents[3] / "docs/verification/2026/sources"
-# Tax Foundation January combined rates and state gasoline dollars per US gallon (first/second half).
-# Washington includes the cents-per-barrel and wholesale fees shown in the verification note.
-TABLE = {
-    "AK": ("02", 1.82, .0895, .0895),
-    "FL": ("12", 6.98, .40096, .40096),
-    "NH": ("33", 0, .23746, .23746),
-    "NV": ("32", 8.24, .23805, .23805),
-    "SD": ("46", 6.11, .30, .30),
-    "TN": ("47", 9.61, .274, .274),
-    "TX": ("48", 8.20, .20, .20),
-    "WA": ("53", 9.51, .554 + 1.53 / 42 + .00939, .565 + 1.54 / 42 + .00939),
-    "WY": ("56", 5.56, .24, .24),
-}
+from worksheet import SOURCES, common, numeric_row, worker_payments
 
-
-def sales_tables():
-    # Three states per printed group (Wyoming stands alone), six family sizes per state.
-    names = {"Florida": "FL", "Nevada": "NV", "South Dakota": "SD", "Tennessee": "TN",
-             "Texas": "TX", "Washington": "WA", "Wyoming": "WY"}
-    tables = {}
-    for group in (SOURCES / "p4-w-irs-2025.txt").read_text().split("\nIncome ")[1:]:
-        header, *lines = group.splitlines()
-        headings = re.findall(r"([A-Za-z ]+?) [\d,]+ ([\d.]+)%", header)
-        for index, (name, percent) in enumerate(headings):
-            if name.strip() not in names:
-                continue
-            bands = []
-            for line in lines:
-                if not line.startswith("$"):
-                    continue
-                lower, cells = re.split(r" (?:\$[\d,]+|or more) ", line, maxsplit=1)
-                amounts = [int(n) for n in cells.split()]
-                assert len(amounts) == 6 * len(headings)
-                bands.append((int(lower[1:].replace(",", "")), amounts[index * 6:index * 6 + 6]))
-            assert len(bands) == 19
-            tables[names[name.strip()]] = (float(percent), bands)
-    assert tables.keys() == set(names.values())
-    return tables
-
-
-def alaska_spending():
-    # P4's normalized BLS observations. Interview and Diary have separate sample weights.
-    packet = json.loads((SOURCES.parents[3] / "tests/us/p4-w/inputs/AK-alaska-spending.json").read_text())
-    categories = {c["id"]: c for c in packet["categories"]}
-    weights, amounts = defaultdict(float), defaultdict(float)
-    for record in packet["records"]:
-        cell = (min(4, max(0, int(record["incomeBeforeTaxes"] // 25000))), min(5, record["familySize"]))
-        group = (*cell, record["survey"])
-        weight = record["calendarWeight"]
-        weights[group] += weight
-        for key, cost in record["expenditures"].items():
-            c = categories[key]
-            amounts[group] += weight * record["annualizationFactor"] * cost * c["taxableFraction"] / (1 + c["includedSalesTaxRateFraction"])
-    return {(band, size): sum(amounts[band, size, survey] / weights[band, size, survey] for survey in ("interview", "diary"))
-            for band in range(5) for size in range(1, 6)}
-
-
-def sales_tax(row, tables, alaska):
-    state = row["state"]
-    rate = TABLE[state][1]
-    unit = row["filingUnit"]
-    adults = unit["adults"]
-    family = len(adults) + len(unit["dependents"])
-    if not rate:
-        return 0
-    income = sum(a["grossAnnualWages"] + a.get("annualQualifyingPension", 0) for a in adults)
-    if state == "AK":
-        income += sum(a.get(kind, {}).get("gross", 0) for a in adults
-                      for kind in ("socialSecurityBenefits", "railroadEquivalentBenefits"))
-        return alaska[min(4, income // 25000), min(5, family)] * rate / 100
-    # Schedule A line 1. Rebuild the launch premiums from the KFF fixture and the payer's wage cap.
-    payer = unit.get("defaultPremiumPayerId", max(adults, key=lambda a: a["grossAnnualWages"])["id"])
-    for a in adults:
-        premium = a.get("annualHealthPremium", (7471 if family > 1 else 1672) if a["id"] == payer else 0)
-        if a.get("healthPremiumTreatment", "section125") == "section125":
-            income -= min(a["grossAnnualWages"], premium)
-        income -= a.get("traditional401kAnnual", 0)
-        benefit = a.get("socialSecurityBenefits", {})
-        income += benefit.get("taxable", 0) + benefit.get("nontaxable", 0)
-    income += unit.get("dependentCare", {}).get("excludedDependentCareBenefits", 0)
-    heading, bands = tables[state]
-    cells = next(cells for lower, cells in reversed(bands) if income >= lower)
-    return cells[min(family, 6) - 1] * rate / heading
-
-
-def census_housing():
-    tables = {}
-    for line in (SOURCES / "p4-sc-acs-housing.txt").read_text().splitlines():
-        if line.startswith("GEO_ID|"):
-            field = line.split("|")[1]
-            tables[field] = {}
-        elif line.startswith("0400000US"):
-            geo, estimate, *_ = line.split("|")
-            tables[field][geo[-2:]] = int(estimate)
-    return tables
+# Washington includes the cents-per-barrel and wholesale fees shown in p736.md.
+WA_FUEL = [(181, .554 + 1.53 / 42 + .00939), (184, .565 + 1.54 / 42 + .00939)]
 
 
 def wy_counties():
@@ -127,11 +32,9 @@ def wy_counties():
 
 def household_income(row, social_security_field):
     income = 0
-    for adult, worker in zip(row["filingUnit"]["adults"], row["workers"], strict=True):
-        assert adult["id"] == worker["id"]
-        wages = adult["grossAnnualWages"] - worker["traditional"]
-        if worker["treatment"] == "section125":
-            wages -= worker["premium"]
+    workers = worker_payments(row["state"], row["filingUnit"])
+    for adult, (gross, _, health, traditional) in zip(row["filingUnit"]["adults"], workers, strict=True):
+        wages = gross - health - traditional
         benefits = adult.get("socialSecurityBenefits", {})
         income += wages + adult.get("annualQualifyingPension", 0) + benefits.get(social_security_field, 0)
     return income
@@ -157,21 +60,14 @@ EXCLUDED = (*PAYROLL.values(), "wa-workers-compensation-employee",
             "wy-property-tax-refund", "nh-low-moderate-property-relief")
 
 
-def main():
-    housing = census_housing()
+def first_rows(inputs):
     counties = wy_counties()
-    tables, alaska = sales_tables(), alaska_spending()
-    writer = csv.writer(sys.stdout, lineterminator="\n")
-    writer.writerow(("state", "profile", "tenure", "sales", "property", "federal_gasoline", "state_gasoline",
-                     "county-income", "city-income", *EXCLUDED))
-    for line in sys.stdin:
+    for line in inputs:
         r = json.loads(line)
-        if r["state"] not in TABLE:
+        if r["state"] not in PAYROLL:
             continue
-        fips, _, jan, jul = TABLE[r["state"]]
-        # B25077 median value times B25090 aggregate tax / B25082 aggregate value.
-        bill = (housing["B25077_E001"][fips] * housing["B25090_E001"][fips] / housing["B25082_E001"][fips]
-                if r["tenure"] == "owner" else 0)
+        cells, _ = common(r, WA_FUEL if r["state"] == "WA" else None)
+        bill = cells["property"]
         # Rebuild the assumed assessment rolls from the profile facts and sources in p771.md.
         # Separate WY refund applications are unclaimed. NH DP-8 uses the filed AGI and pays separately.
         parcel = r.get("seniorResidence") and r["tenure"] == "owner"
@@ -187,12 +83,9 @@ def main():
                 "WY": 28500 * .50 * .070,
                 "NH": (400000 - 240000) * .01436,
             }[r["state"]]
-        gallons = r["miles"] * 1.609344 * r["litresPer100Km"] / 100 / 3.785411784
         workers = sum(a["grossAnnualWages"] > 0 for a in r["filingUnit"]["adults"])
         payroll = workers * 2080 * (.0099 + .0003 + .1912) / 2 if r["state"] == "WA" else 0
         refund = wy_refund(r, bill, counties) if r["state"] == "WY" and not parcel else 0
-        amounts = (sales_tax(r, tables, alaska), bill, gallons * .184, gallons * (181 * jan + 184 * jul) / 365,
-                   0, 0)
         # NH DP-8 lines 12-17 need the actual parcel and municipal equalization/rate to price an eligible owner.
         cap = 37000 if r["filingUnit"]["filingStatus"] == "single" else 47000
         needs_parcel = r["state"] == "NH" and r["tenure"] == "owner" and household_income(r, "taxable") <= cap
@@ -209,8 +102,15 @@ def main():
             share = (1, .6, .4, .2)[sum(income >= start for start in bands)]
             tax = round(min(160000, 220000 * .648) * .99 / 1000, 2)
             expected["nh-low-moderate-property-relief"] = round(tax * share, 2)
-        writer.writerow((*(r[k] for k in ("state", "profile", "tenure")), *(f"{v:.4f}" for v in amounts),
-                         *(f"{expected[k]:.4f}" if k in expected else "" for k in EXCLUDED)))
+        yield numeric_row(r, {**cells, "property": bill, "county-income": 0, "city-income": 0, **expected})
+
+
+def main():
+    fields = ("state", "profile", "tenure", "sales", "property", "federal_gasoline", "state_gasoline",
+              "county-income", "city-income", *EXCLUDED)
+    writer = csv.DictWriter(sys.stdout, fieldnames=fields, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(first_rows(sys.stdin))
 
 
 if __name__ == "__main__":
