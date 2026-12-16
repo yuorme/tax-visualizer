@@ -1,3 +1,14 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { z } from "zod";
+import { jurisdictionSchema, taxYearSchema } from "../../../src/us/contracts/values.ts";
+import {
+  type PublicationProfilesFile,
+  publicationCaseSchema,
+  publicationProfilesFileSchema,
+} from "../../../src/us/data/schema.ts";
+
 // Exact non-PE components of otherwise comparable aggregates. Sources are cached publisher extracts in
 // docs/verification/2026/sources/. Neither these entries nor the mismatch inventory waive a jurisdiction.
 export const separatePayrollPrograms = {
@@ -166,3 +177,92 @@ export const creditPrograms: Record<string, Record<string, string>> = {
   WI: { "wi-homestead": "wi_homestead_credit" },
   WV: { "wv-homestead-excess-property-tax-credit": "wv_homestead_excess_property_tax_credit" },
 };
+
+// The #736 integrator records a digest only after independent reproduction and
+// sign-off in the linked review. State submissions and CLI flags cannot add pins.
+export const reviewedCaptures: Readonly<Record<string, { digest: string; review: string }>> = {};
+// The 870 original worksheet rows already have independent regional reproduction tests.
+export const originalHandDigest = "9aaf8d47af3e79dae6a4c26ce12b340ddd284e542f2c01a06695e67132aca738";
+
+export const statesDir = path.resolve(import.meta.dirname, "../../../tests/us/p736/states");
+const text = z.string().trim().min(1);
+const id = z.string().regex(/^[A-Z]{2}\/[a-z0-9-]+\/(owner|renter)$/);
+const sha256 = z.string().regex(/^[a-f0-9]{64}$/);
+const locator = z.strictObject({
+  file: z.string().regex(/^[\w.-]+\.txt$/),
+  line: text,
+});
+const estimate = z.strictObject({ estimated: z.literal(true), derivation: text, issue: z.int().positive() });
+const findingSchema = z.strictObject({
+  id,
+  view: z.enum(["aligned", "statewide"]),
+  finding: z.string().regex(/^[a-z0-9-]+$/),
+  line: text,
+  formula: z.string().regex(/^policyengine-us@2\.162\.1\/[^\s]+\.py#L\d+/),
+  publisher: locator,
+  calculation: text,
+  // Absolute independently reconstructed line amounts. Never an app-minus-PE allowance.
+  modeled: z.number(),
+  replacement: z.string().regex(/^review-[a-z0-9-]+$/),
+  review: z
+    .string()
+    .regex(
+      /^https:\/\/github\.com\/yuorme\/tax-visualizer\/pull\/\d+#(?:issuecomment-|discussion_r|pullrequestreview-)\d+$/,
+    ),
+});
+export type Finding = z.infer<typeof findingSchema>;
+export const evidenceSchema = z.strictObject({
+  year: taxYearSchema,
+  state: z.string().regex(/^[A-Z]{2}$/),
+  oracle: z.enum(["p736-policyengine", "supplement.csv"]),
+  hand: z.enum(["p736-hand", "hand.csv"]),
+  supplement: z.enum(["p736-west-policyengine", "p736-midwest-policyengine", "supplement.csv"]).optional(),
+  model: z.literal("policyengine-us@2.162.1/core@3.39.0"),
+  coverage: z.array(locator.extend({ fields: z.array(text).min(1), estimate: estimate.optional() })).min(1),
+  facts: z
+    .array(
+      z.strictObject({ profile: text, claim: publicationCaseSchema, source: locator, estimate: estimate.optional() }),
+    )
+    .default([]),
+  probes: z.array(z.strictObject({ id, calculation: text, signedUSD: z.number(), source: locator })).min(1),
+  findings: z.array(findingSchema).default([]),
+  digest: sha256,
+});
+export type Evidence = z.infer<typeof evidenceSchema>;
+
+export function readEvidence(state: string, root = statesDir) {
+  const code = jurisdictionSchema.parse(`US-${state}`);
+  const directory = path.join(root, state);
+  const evidence = evidenceSchema.parse(JSON.parse(fs.readFileSync(path.join(directory, "evidence.json"), "utf8")));
+  assert.equal(evidence.state, state, "wrong state");
+  for (const { claim } of evidence.facts) assert.equal(claim.jurisdiction, code, "wrong claim jurisdiction");
+  const allowed = new Set(
+    ["evidence.json", "worksheet.py", "state.test.ts", evidence.hand, evidence.oracle, evidence.supplement].filter(f =>
+      f?.includes("."),
+    ),
+  );
+  for (const name of fs.readdirSync(directory)) {
+    if (name === "__pycache__") continue;
+    assert.ok(allowed.has(name) && fs.lstatSync(path.join(directory, name)).isFile(), `orphan file ${name}`);
+  }
+  return evidence;
+}
+
+// Replace only the requested state's claims. Re-parse the whole launch fixture, including person IDs.
+export function withFacts(launch: PublicationProfilesFile, evidence: Evidence) {
+  const copy = structuredClone(launch);
+  const code = jurisdictionSchema.parse(`US-${evidence.state}`);
+  for (const p of copy.profiles) {
+    const kept = p.caseFacts?.filter(f => f.jurisdiction !== code);
+    if (kept?.length) p.caseFacts = kept;
+    else delete p.caseFacts;
+  }
+  for (const { profile, claim } of evidence.facts) {
+    const p = copy.profiles.find(p => p.id === profile);
+    assert.ok(p && claim.jurisdiction === code, `unknown claim ${profile}`);
+    p.caseFacts ??= [];
+    p.caseFacts.push(claim);
+  }
+  for (const profile of copy.profiles) profile.caseFacts?.sort((a, b) => a.jurisdiction.localeCompare(b.jurisdiction));
+  return publicationProfilesFileSchema.parse(copy);
+}

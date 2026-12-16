@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { launchCases } from "../../../scripts/us/acceptance/cases.ts";
+import { controlProfiles, launchCases } from "../../../scripts/us/acceptance/cases.ts";
 import {
   acceptsRun,
   comparisons,
@@ -13,7 +13,9 @@ import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { household, year } from "../p414-midwest/production.ts";
 import golden from "../p812/mi-city-golden.json" with { type: "json" };
 
-const launches = [...launchCases()].filter(({ input }) => midwestHandStates.has(input.state));
+const launches = [...launchCases(midwestHandStates, controlProfiles())].filter(({ input }) =>
+  midwestHandStates.has(input.state),
+);
 const midwest = (table: string) => new Map([...readTable(table)].filter(([, row]) => midwestHandStates.has(row.state)));
 const hands = midwest("hand");
 const oracle = midwest("policyengine");

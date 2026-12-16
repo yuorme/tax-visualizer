@@ -1,26 +1,38 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
+import path from "node:path";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
-import type { PublicationProfilesFile } from "../../../src/us/data/schema.ts";
-import { launchCases } from "./cases.ts";
+import { loadYear } from "../../../src/us/data/load.ts";
+import type { PublicationProfilesFile, UsYearData } from "../../../src/us/data/schema.ts";
+import { launchCases, selectStates } from "./cases.ts";
 import {
   creditCrossChecks,
   creditPrograms,
   deferredWorksheetCredits,
+  type Evidence,
+  type Finding,
   handStates,
   localIncome,
+  midwestHandStates,
   oracleLimitations,
+  originalHandDigest,
   payrollCrossChecks,
   payrollPrograms,
+  readEvidence,
   regionalHandStates,
+  reviewedCaptures,
   separateCredits,
   separatePayrollPrograms,
   statePayroll,
+  statesDir,
   statewideHandStates,
+  withFacts,
 } from "./scope.ts";
 
 const sources = new URL("../../../docs/verification/2026/sources/", import.meta.url);
 const keyFields = ["state", "profile", "tenure"];
+const occupationalLocalities = new Set(["CO", "KY"]);
 // 2025 Census estimates in p4-mw-place-2025.txt and p4-mw-county-2025.txt.
 const missouriPopulation = { kansasCity: 521220, stLouis: 278144, state: 6270541 };
 export const tolerance = 15;
@@ -46,26 +58,37 @@ export const differenceFields = [
   "worstPayrollProgram",
 ] as const;
 type YieldOf<T> = T extends Iterable<infer R> ? R : never;
-type Row = Record<string, string>;
+export type Row = Record<string, string>;
 function key(row: Row) {
   return keyFields.map(field => row[field]).join("/");
 }
 
 // These generated fixtures have identifier and numeric columns only. Reject malformed or duplicate records.
-export function readTable(name: string) {
-  const [header, ...lines] = fs
-    .readFileSync(new URL(`p736-${name}.csv`, sources), "utf8")
-    .trimEnd()
-    .split("\n");
+// Pinned fixtures describe the original controls. A promoted triage row stores those
+// alongside the live decision, so both comparisons remain independently reproducible.
+export function readTable(name: string, view: "control" | "live" = "control") {
+  return parseTable(fs.readFileSync(new URL(`p736-${name}.csv`, sources), "utf8"), view);
+}
+
+export function parseTable(csv: string, view: "control" | "live" = "live") {
+  const [header, ...lines] = csv.replace(/\n$/, "").split("\n");
   const fields = header.split(",");
   assert.equal(new Set(fields).size, fields.length);
   assert.deepEqual(fields.slice(0, 3), keyFields);
+  assert.ok(
+    fields.every(f => /^[a-zA-Z][a-zA-Z0-9_-]*$/.test(f)),
+    "invalid header",
+  );
   const rows = new Map<string, Row>();
   for (const line of lines) {
     const cells = line.split(",");
     assert.equal(cells.length, fields.length);
     const row = Object.fromEntries(fields.map((field, i) => [field, cells[i]]));
+    if (view === "control" && row.control_outcome) {
+      for (const field of fields) if (field.startsWith("control_")) row[field.slice("control_".length)] = row[field];
+    }
     const id = key(row);
+    assert.match(id, /^[A-Z]{2}\/[a-z0-9-]+\/(owner|renter)$/);
     assert.ok(!rows.has(id), `duplicate ${id}`);
     rows.set(id, row);
   }
@@ -76,6 +99,65 @@ function value(row: Row, field: string) {
   const cell = row[field];
   assert.ok(cell?.trim() && Number.isFinite(Number(cell)), `${key(row)} missing ${field}`);
   return Number(cell);
+}
+
+// These launch worksheet examples have individual assertions in p736 and p882
+// tighter than the regional component limits. Read their independent amounts
+// from the pinned worksheet, never from the table being overlaid.
+const pinnedCells: Record<string, string[]> = {
+  "AK/mfj-senior-retired/renter": ["sales"],
+  "TX/single/renter": ["sales"],
+  "AZ/mfj-senior-retired/renter": ["sales"],
+  "CA/mfj-senior-retired/owner": ["sales"],
+  "HI/single/owner": ["hi-temporary-disability"],
+  "IA/single-senior-working-pension/renter": ["county-income", "city-income"],
+  "IN/single/owner": ["county-income", "default-county-income", "sales", "state_gasoline"],
+  "IN/mfj-senior-working/owner": [
+    "in-acs-property-before-relief",
+    "property",
+    "county-income",
+    "default-county-income",
+  ],
+  "IN/mfj-senior-working/renter": ["county-income", "default-county-income"],
+  "KS/hoh-child-care/owner": ["ks-homestead-no-prior-eitc", "ks-homestead-eitc-over-cutoff"],
+  "KS/hoh-eitc-two-children/owner": ["ks-homestead-no-prior-eitc", "ks-homestead-max-prior-eitc"],
+  "MO/mfj-high-itemizing/owner": ["city-income", "mo-st-louis-earnings-tax", "default-city-income"],
+  "MO/mfj-high-itemizing/renter": ["mo-st-louis-earnings-tax"],
+  "NE/single/owner": ["ne-community-college-credit"],
+  "NM/mfj-eitc-two-children/owner": ["nm-county-rebate-gross-wages", "nm-county-rebate-after-section125"],
+};
+
+function originalHandBytes() {
+  const bytes = fs.readFileSync(new URL("p736-hand.csv", sources));
+  assert.equal(createHash("sha256").update(bytes).digest("hex"), originalHandDigest, "changed original worksheet");
+  return bytes;
+}
+
+let originalWorksheets: Map<string, Row> | undefined;
+function originalWorksheet(id: string) {
+  originalWorksheets ??= parseTable(originalHandBytes().toString());
+  const row = originalWorksheets.get(id);
+  assert.ok(row, `missing original worksheet ${id}`);
+  return row;
+}
+
+function matchesPinnedCells(id: string, sheet: Row) {
+  const [state, profile, tenure] = id.split("/");
+  if (id === "WA/single/owner") {
+    const field = "wa-workers-compensation-employee";
+    return Number(sheet[field]).toFixed(2) === value(originalWorksheet(id), field).toFixed(2);
+  }
+  const fields = [...(pinnedCells[id] ?? [])];
+  if (state === "MI") fields.push("city-income", "default-city-income");
+  // Keep the competing calculations, while permitting a resolved claim in the originally blank cell.
+  if (
+    state === "NM" &&
+    ["single-eitc", "hoh-eitc-two-children", "hoh-child-care", "mfj-eitc-two-children"].includes(profile)
+  ) {
+    fields.push("nm-line14-gross-wages", "nm-line14-after-section125");
+    if (tenure === "renter") fields.push("nm-county-low-income-property-rebate");
+  }
+  return fields.every(field => sheet[field] === originalWorksheet(id)[field]);
 }
 
 export function validateExclusions(exclusions: Record<string, readonly [string, string]>) {
@@ -90,6 +172,7 @@ export function* comparisons(
   hand = readTable("hand"),
   cases: Iterable<YieldOf<ReturnType<typeof launchCases>>> = launchCases(),
   supplementalOracle = new Map([...readTable("west-policyengine"), ...readTable("midwest-policyengine")]),
+  staged = false,
 ) {
   validateExclusions({ ...separatePayrollPrograms, ...separateCredits, ...deferredWorksheetCredits });
   for (const [id, { reason, sources }] of Object.entries(oracleLimitations)) {
@@ -145,7 +228,7 @@ export function* comparisons(
     const programDeltas = Object.entries(payrollPrograms[state] ?? {}).map(([id, name]) => line(id) - pe(name));
     const worstPayrollProgram = Math.max(0, ...programDeltas.map(Math.abs));
     const localCharges = sum(lines.filter(l => l.category === "local-income"));
-    const occupationalLocality = state === "CO" || state === "KY";
+    const occupationalLocality = occupationalLocalities.has(state);
     const localWage = localIncome.has(state)
       ? (occupationalLocality ? 0 : localCharges) - pe("local_income_tax_before_refundable_credits")
       : 0;
@@ -211,13 +294,17 @@ export function* comparisons(
     let handDelta: number | undefined;
     const worksheetTotals: number[] = [];
     const defaultComponents: number[] = [];
+    let regionalReturn: RegionalReturn | undefined;
     let handDifferences: Record<string, number> = {};
-    if (sheet && handStates.has(state)) {
+    if (sheet && (staged || handStates.has(state))) {
       // Sign every component as tax. Match each excluded program to its own independent cell,
       // even when the worksheet expects zero. A missing cell provides no evidence.
       const requiredPayroll = Object.keys(separatePayrollPrograms).filter(id =>
         id.startsWith(`${state.toLowerCase()}-`),
       );
+      // Unrepresented state payroll is still a line-by-line worksheet obligation, including zeros.
+      if (staged && !statePayroll.has(state))
+        for (const l of separatePayroll) if (!requiredPayroll.includes(l.id)) requiredPayroll.push(l.id);
       const worksheetLines: [string, string][] = [
         ["sales", "sales"],
         ["property", "property"],
@@ -233,7 +320,8 @@ export function* comparisons(
         const found = lines.filter(l => l.id === id);
         crossChecks.push([id, found.length === 1 ? sum(found) : NaN]);
       }
-      if (regionalHandStates.has(state)) {
+      const regional = regionalHandStates.has(state) && !(staged && !input.county && statewideHandStates.has(state));
+      if (regional) {
         for (const id of ["county-income", "city-income"]) {
           const statewideLines = statewideHandStates.has(state) ? defaultTax?.lines : lines;
           const found = statewideLines?.filter(l => l.id === id) ?? [];
@@ -261,7 +349,8 @@ export function* comparisons(
           Number.isFinite(Number(sheet[rebate])) &&
           (!priced || credits?.some(c => c.programId === rebate)));
       const supplemental = supplementalOracle.get(id);
-      const needsSupplement = state === "NM" || statewideHandStates.has(state);
+      const fullReturn = staged && supplemental && "tax_unit_itemizes" in supplemental;
+      const needsSupplement = state === "NM" || (statewideHandStates.has(state) && !!input.county);
       if (supplemental) assert.equal(supplemental.digest, digest, id);
       if (
         resolvedRebate &&
@@ -321,7 +410,7 @@ export function* comparisons(
             (localIncome.has(state) ? peLocalCharges : alignedLocal) -
             localRefund;
           assert.ok(Math.abs(result.tax.netYearlyTax - expected - delta - handDelta) < 0.01, id);
-          if (regionalHandStates.has(state)) {
+          if (regional) {
             // Replace PE's payroll, local charges and line 14 credit with their signed worksheet amounts.
             const payrollAdjustment = crossCheckedPayroll.length
               ? crossCheckedPayroll.reduce((n, field) => n + value(sheet, field), 0) - pe("employee_state_payroll_tax")
@@ -351,17 +440,18 @@ export function* comparisons(
                 : alignedIncome;
             const statewide = statewideHandStates.has(state) ? defaultTax : result.tax;
             const defaultExpected = otherTaxes + defaultIncome + defaultLocal;
-            worksheetTotals.push(statewide?.status === "complete" ? statewide.netYearlyTax - defaultExpected : NaN);
+            if (!fullReturn)
+              worksheetTotals.push(statewide?.status === "complete" ? statewide.netYearlyTax - defaultExpected : NaN);
           }
           if (localIncome.has(state)) {
             worksheetTotals.push(result.tax.netYearlyTax - (expected - peLocalCharges + alignedLocal));
           }
-          if (input.county) {
+          if (input.county && !fullReturn) {
             // Default income lines include the effects of the statewide remittance, elections and credits.
             // Payroll, property, sales and fuel retain their common independent expectations.
             const defaultLines = ["federal-income", "state-income", "county-income", "city-income"];
             const defaultSheet =
-              supplemental && statewideHandStates.has(state)
+              supplemental && (staged || statewideHandStates.has(state))
                 ? {
                     ...sheet,
                     "default-federal-income": supplemental.income_tax,
@@ -377,7 +467,12 @@ export function* comparisons(
               const refund = value(defaultSheet, "default-local-refund");
               defaultComponents.push(-sum(defaultTax.lines.filter(l => l.category === "refundable-credit")) - refund);
               const defaultIncome = defaultLines.reduce((n, id) => n + value(defaultSheet, `default-${id}`), -refund);
-              worksheetTotals.push(defaultTax.netYearlyTax - (defaultIncome + otherTaxes));
+              const signed = defaultTax.netYearlyTax - (defaultIncome + otherTaxes);
+              worksheetTotals.push(signed);
+              if (supplemental) {
+                const [federal, stateTax, county, city, localRefund] = defaultComponents;
+                regionalReturn = { federal, stateTax, county, city, localRefund, delta: signed };
+              }
             } else {
               worksheetTotals.push(NaN);
             }
@@ -385,7 +480,14 @@ export function* comparisons(
         }
       }
     }
+    // A missing Kansas refundable award must not collapse to a summed zero.
+    const exactAward =
+      state !== "KS" ||
+      refundableCredits?.find(c => c.programId === "ks-homestead-deferred")?.amount ===
+        Number(sheet?.["ks-homestead-deferred"]);
     yield {
+      staged,
+      worksheetControls: !staged || (exactAward && !!sheet && matchesPinnedCells(id, sheet)),
       id,
       state,
       profile,
@@ -403,6 +505,7 @@ export function* comparisons(
       additionalMedicare,
       statePayrollTax,
       worstPayrollProgram,
+      regionalReturn,
       handComponents: [...Object.values(handDifferences), ...defaultComponents],
       handDifferences,
       federalBeforeRefund: federal + federalRefund,
@@ -440,16 +543,39 @@ export function worksheetTotalDifference(totals: number[]) {
     );
 }
 
+function withinRegionalLimit(state: string, field: string, difference: number) {
+  const amount = Math.abs(difference);
+  if (!midwestHandStates.has(state)) return amount < 0.01;
+  if (state === "MO" && field === "default-city-income") return amount <= 9.53;
+  // Midwest also checks these lines directly against the tax result with a strict bound.
+  const direct = [
+    "sales",
+    "property",
+    "federal_gasoline",
+    "state_gasoline",
+    "county-income",
+    "city-income",
+    state === "MN" ? "mn-other-payroll" : `${state.toLowerCase()}-other-worker-payroll`,
+  ];
+  return direct.includes(field) ? amount < 0.01 : amount <= 0.01;
+}
+
 export function acceptsRun(
   run: Differences & {
     id?: string;
+    staged?: boolean;
+    worksheetControls?: boolean;
+    state?: string;
+    handDifferences?: Record<string, number>;
+    comparable?: Differences;
+    statewide?: Differences;
     complete: boolean;
     handDelta?: number;
     worksheetTotals: number[];
     handComponents: number[];
   },
 ) {
-  const limitation = run.id && oracleLimitations[run.id];
+  const limitation = !run.staged && run.id && oracleLimitations[run.id];
   const stateDifference = limitation ? limitation.beforeRefund - limitation.refund : 0;
   const residual = limitation
     ? {
@@ -459,9 +585,24 @@ export function acceptsRun(
         stateBeforeRefund: run.stateBeforeRefund - limitation.beforeRefund,
         stateRefund: run.stateRefund - limitation.refund,
       }
-    : run;
+    : (run.comparable ?? run);
+  // Repeat the original first-wave, West and Midwest controls on the actual staged cells.
+  // The Midwest permits the documented Missouri city approximation. PE income components
+  // on a second return are checked separately from these hand components.
+  if (run.staged && run.state && handStates.has(run.state)) {
+    if (!run.worksheetControls) return false;
+    const state = run.state;
+    if (!regionalHandStates.has(state)) {
+      if (!run.handComponents.every(d => Math.abs(d) < 0.01) || !(Math.abs(run.handDelta ?? NaN) < 0.01)) return false;
+    } else if (
+      !run.handDifferences ||
+      !Object.entries(run.handDifferences).every(([field, d]) => withinRegionalLimit(state, field, d))
+    )
+      return false;
+  }
   return (
     run.complete &&
+    (!run.statewide || modeledAgreement(run.statewide)) &&
     modeledAgreement(residual) &&
     run.handDelta !== undefined &&
     run.handComponents.every(diff => Math.abs(diff) <= tolerance) &&
@@ -470,11 +611,29 @@ export function acceptsRun(
   );
 }
 
-type Comparison = YieldOf<ReturnType<typeof comparisons>>;
+// Legacy supplements captured only net federal and state income. Never invent a
+// refund split or other PE components that the original capture did not measure.
+type RegionalReturn = Record<"federal" | "stateTax" | "county" | "city" | "localRefund" | "delta", number>;
+export type Comparison = YieldOf<ReturnType<typeof comparisons>> & {
+  comparable?: Differences;
+  attribution?: string;
+  statewideAttribution?: string;
+  rawRegional?: RegionalReturn;
+  rawStatewide?: Differences;
+  statewide?: Differences;
+};
 
-export function evidencedJurisdictions(launch: PublicationProfilesFile, runs: Iterable<Comparison> = comparisons()) {
+export function evidencedJurisdictions(
+  launch: PublicationProfilesFile,
+  runs: Iterable<Comparison> = activeComparisons(launch),
+) {
   const passing = new Set<string>();
-  for (const run of runs) if (acceptsRun(run)) passing.add(run.id);
+  const seen = new Set<string>();
+  for (const run of runs) {
+    assert.ok(!seen.has(run.id), `duplicate ${run.id}`);
+    seen.add(run.id);
+    if (acceptsRun(run)) passing.add(run.id);
+  }
   return new Set(
     jurisdictionSchema.options.filter(
       code =>
@@ -484,4 +643,410 @@ export function evidencedJurisdictions(launch: PublicationProfilesFile, runs: It
         ),
     ),
   );
+}
+
+type Table = Map<string, Row>;
+export function captures() {
+  const supplements = readTable("west-policyengine");
+  for (const [id, row] of readTable("midwest-policyengine")) {
+    assert.ok(!supplements.has(id), `duplicate supplement ${id}`);
+    supplements.set(id, row);
+  }
+  return { oracle: readTable("policyengine"), hand: readTable("hand"), supplement: supplements };
+}
+export type Captures = ReturnType<typeof captures>;
+
+export function selected(tables: Captures, states: ReadonlySet<string>) {
+  const filter = (table: Table) => new Map([...table].filter(([, r]) => states.has(r.state)));
+  return { oracle: filter(tables.oracle), hand: filter(tables.hand), supplement: filter(tables.supplement) };
+}
+
+function checkKeys(rows: Table, keys: Set<string>, label: string) {
+  assert.deepEqual(new Set(rows.keys()), keys, `missing or extra ${label} keys`);
+}
+
+// Replace a single absolute line in the pinned return. Rebuild every aggregate containing it
+// before running the original comparisons (including all worksheet substitutions) again.
+export function replaceLine(row: Row, sheet: Row, finding: Finding) {
+  const field = finding.line;
+  assert.equal(key(row), finding.id, "wrong finding case");
+  const original = value(row, field);
+  assert.equal(original, finding.modeled, `stale PE formula ${finding.id} ${field}`);
+  const replacement = value(sheet, finding.replacement);
+  const change = replacement - original;
+  assert.ok(change !== 0, "empty PE replacement");
+  const adjust = (name: string, sign = 1) => {
+    row[name] = String(value(row, name) + change * sign);
+  };
+  const program = Object.values(creditPrograms[row.state] ?? {}).includes(field);
+  if (Object.values(payrollPrograms[row.state] ?? {}).includes(field)) adjust("employee_state_payroll_tax");
+  else if (field === "eitc") {
+    adjust("income_tax_refundable_credits");
+    adjust("income_tax", -1);
+  } else if (field === "income_tax_refundable_credits") adjust("income_tax", -1);
+  else if (field === "state_refundable_credits") adjust("state_income_tax", -1);
+  else if (field === "vt_renter_credit") adjust("state_property_tax_refunds");
+  else if (field === "nj_anchor") adjust("nj_property_tax_relief");
+  else if (program && field !== "wa_senior_disabled_property_tax_exemption") {
+    adjust("state_refundable_credits");
+    adjust("state_income_tax", -1);
+  } else
+    assert.ok(
+      [
+        "income_tax",
+        "state_income_tax",
+        "employee_state_payroll_tax",
+        "local_income_tax_before_refundable_credits",
+        "local_occupational_tax",
+        "household_refundable_local_tax_credits",
+        "state_property_tax_refunds",
+        "nj_property_tax_relief",
+        "tn_elderly_property_tax_relief",
+        "wa_senior_disabled_property_tax_exemption",
+      ].includes(field),
+      `unmapped PE line ${field}`,
+    );
+  row[field] = String(replacement);
+}
+
+function differences(run: Comparison): Differences {
+  return Object.fromEntries(differenceFields.map(k => [k, run[k]])) as Differences;
+}
+
+type Case = YieldOf<ReturnType<typeof launchCases>>;
+export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
+  const { state, profile, tenure } = sample.input;
+  const id = [state, profile, tenure].join("/");
+  const sheet = tables.hand.get(id);
+  const oracle = tables.oracle.get(id);
+  const supplement = tables.supplement.get(id);
+  assert.ok(oracle && sheet, id);
+  const one = (row?: Row) => new Map<string, Row>(row ? [[id, row]] : []);
+  const compare = (row: Row, hand: Row, entry: Case, extra?: Row): Comparison => {
+    const [result] = comparisons(one(row), one(hand), [entry], one(extra), true);
+    return result;
+  };
+  const raw = compare(oracle, sheet, sample, supplement);
+  const aligned = { ...oracle };
+  const statewide = supplement && { ...supplement };
+  const findings = evidence.findings.filter(f => f.id === id);
+  for (const finding of findings) {
+    const row = finding.view === "aligned" ? aligned : statewide;
+    assert.ok(row && (finding.view === "aligned" || sample.input.county), `orphan finding ${id}`);
+    replaceLine(row, sheet, finding);
+  }
+  const result = findings.length ? compare(aligned, sheet, sample, statewide) : raw;
+  const names = (view: Finding["view"]) =>
+    [...new Set(findings.filter(f => f.view === view).map(f => f.finding))].join("+");
+  const run: Comparison = {
+    ...result,
+    ...differences(raw),
+    comparable: differences(result),
+    rawRegional: raw.regionalReturn,
+    attribution: names("aligned"),
+    statewideAttribution: names("statewide"),
+  };
+  if (state === "MI") {
+    // The Midwest test also pins the signed residual to cents. Replay the original
+    // sheet against the same raw return so a reviewed PE correction stays separate.
+    const control = compare(oracle, originalWorksheet(id), sample);
+    run.worksheetControls &&=
+      worksheetTotalDifference(raw.worksheetTotals)?.toFixed(2) ===
+      worksheetTotalDifference(control.worksheetTotals)?.toFixed(2);
+  }
+  if (evidence.supplement === "supplement.csv" && sample.input.county) {
+    const home = sample.defaultResult;
+    assert.ok(home && supplement && statewide && sample.input.county, id);
+    const county = value(sheet, "default-county-income");
+    const city = value(sheet, "default-city-income");
+    const local = county + city;
+    const paid = sheet["default-local-payment"] ? value(sheet, "default-local-payment") : local;
+    const statePaid = value(sheet, "default-state-payment");
+    const payment = paid + statePaid;
+    // Mirror oracle.py statewide_inputs. Reconstructing the split from the total
+    // alone loses transfers between remittances, even with a fresh digest.
+    assert.ok(
+      [county, city, paid, statePaid].every(n => n >= 0) && paid === Math.min(local, payment),
+      `invalid payment split ${id}`,
+    );
+    if (supplement.statewideDigest) {
+      const payload = [sample.digest, ...[county, city, paid, statePaid].map(n => n.toFixed(4))].join("|");
+      assert.equal(
+        supplement.statewideDigest,
+        createHash("sha256").update(payload).digest("hex"),
+        `stale statewide inputs ${id}`,
+      );
+    }
+    // The oracle supplies both remittances and both gross charges as inputs.
+    // Check the raw columns even where payments are capped or PE omits local tax.
+    const captured = (field: string, amount: number) => Math.abs(value(supplement, field) - amount) < 0.01;
+    assert.ok(captured("local_income_tax", paid), `${id} local payment`);
+    assert.ok(captured("state_withheld_income_tax", statePaid), `${id} state payment`);
+    const occupational = occupationalLocalities.has(state);
+    assert.ok(
+      captured("local_income_tax_before_refundable_credits", occupational ? 0 : local) &&
+        captured("local_occupational_tax", occupational ? local : 0),
+      `${id} local charge`,
+    );
+    const refund = value(sheet, "default-local-refund");
+    const input = { ...sample.input, county: null, localPayment: local, incomeTaxPayment: payment };
+    const entry = { ...sample, input, result: home };
+    const defaultSheet = {
+      ...sheet,
+      "county-income": sheet["default-county-income"],
+      "city-income": sheet["default-city-income"],
+    };
+    const homeRaw = compare(supplement, defaultSheet, entry);
+    const homeRun = findings.some(f => f.view === "statewide") ? compare(statewide, defaultSheet, entry) : homeRaw;
+    run.rawStatewide = differences(homeRaw);
+    run.statewide = differences(homeRun);
+    assert.ok(
+      home.incomeTax.status === "complete" && homeRun.complete && homeRun.handDelta !== undefined,
+      `missing default ${id}`,
+    );
+    const { federal, elections, estimatedStateLocalIncomeTaxPaid } = home.incomeTax.value;
+    assert.ok(Math.abs(estimatedStateLocalIncomeTaxPaid.value - payment) < 0.01, `statewide remittance ${id}`);
+    assert.equal(
+      value(supplement, "tax_unit_itemizes"),
+      Number(elections.federal !== "standard"),
+      `statewide election ${id}`,
+    );
+    // Both aligned and default signed totals must stand independently. A passing substitution
+    // cannot cancel a material error in a raw statewide component.
+    run.handComponents.push(
+      ...homeRun.handComponents,
+      federal.deduction - value(supplement, "taxable_income_deductions"),
+      federal.taxableIncome - value(supplement, "taxable_income"),
+      value(statewide, "household_refundable_local_tax_credits") - refund,
+    );
+    if (elections.federal !== "standard")
+      run.handComponents.push(federal.allowedSalt - value(supplement, "salt_deduction"));
+    // The PE net and the substituted worksheet net must both pass. Positive refunds
+    // lower expected tax, so replacing a PE refund adds (hand - PE) to app-minus-PE.
+    let refundChange = refund - value(statewide, "household_refundable_local_tax_credits");
+    if (state === "VT") {
+      const creditChange = value(sheet, "default-vt-renter-credit") - value(statewide, "vt_renter_credit");
+      run.handComponents.push(creditChange);
+      refundChange += creditChange;
+    }
+    const net = homeRun.delta + homeRun.handDelta;
+    const substituted = homeRun.worksheetTotals.length ? homeRun.worksheetTotals : [net];
+    run.worksheetTotals.push(net, ...homeRun.worksheetTotals, ...substituted.map(delta => delta + refundChange));
+  }
+  return run;
+}
+
+function originalCapture(e: Evidence) {
+  return (
+    handStates.has(e.state) &&
+    e.hand === "p736-hand" &&
+    e.oracle === "p736-policyengine" &&
+    e.supplement !== "supplement.csv" &&
+    !e.facts.length &&
+    !e.findings.length
+  );
+}
+
+function requireReview(e: Evidence, digest: string) {
+  if (originalCapture(e)) {
+    originalHandBytes();
+    return;
+  }
+  const pin = reviewedCaptures[e.state];
+  assert.ok(pin && pin.digest === digest, `missing or stale independent capture review ${e.state}`);
+  assert.match(
+    pin.review,
+    /^https:\/\/github\.com\/yuorme\/tax-visualizer\/pull\/\d+#(?:issuecomment-|pullrequestreview-)\d+$/,
+  );
+}
+
+export function evaluateState(
+  evidence: Evidence,
+  launch: PublicationProfilesFile,
+  base: Captures,
+  root = statesDir,
+  data?: UsYearData,
+  checkDigest = true,
+  sourceRoot = sources,
+) {
+  const { state } = evidence;
+  const states = selectStates([state]);
+  const directory = path.join(root, state);
+  const staged = withFacts(launch, evidence);
+  const cases = [...launchCases(states, staged, data)];
+  const keys = new Set(cases.map(({ input: r }) => [r.state, r.profile, r.tenure].join("/")));
+  assert.equal(cases.length, 30, `${state} launch cases`);
+  assert.equal(keys.size, 30, "duplicate launch key");
+  const tables = selected(base, states);
+  const required = new Set(
+    cases.filter(c => c.input.county || state === "NM").map(({ input: r }) => [state, r.profile, r.tenure].join("/")),
+  );
+  assert.equal(!!evidence.supplement, !!required.size, `missing or orphan supplement ${state}`);
+  if (evidence.supplement === "p736-west-policyengine") assert.ok(["CO", "NM", "OR"].includes(state));
+  if (evidence.supplement === "p736-midwest-policyengine") assert.ok(["IN", "MO"].includes(state));
+  const covered = new Set(evidence.coverage.flatMap(c => c.fields));
+  const hash = createHash("sha256");
+  const { digest, ...manifest } = evidence;
+  hash.update(JSON.stringify(manifest));
+  const extracts = new Map<string, Buffer>();
+  for (const source of [
+    ...evidence.coverage,
+    ...evidence.probes.map(p => p.source),
+    ...evidence.facts.map(f => f.source),
+    ...evidence.findings.map(f => f.publisher),
+  ]) {
+    let bytes = extracts.get(source.file);
+    if (!bytes) {
+      const file = new URL(source.file, sourceRoot);
+      const stat = fs.lstatSync(file);
+      assert.ok(stat.isFile() && stat.size > 0, `expected nonempty regular file ${source.file}`);
+      bytes = fs.readFileSync(file);
+      extracts.set(source.file, bytes);
+      hash.update(JSON.stringify([source.file, createHash("sha256").update(bytes).digest("hex")]));
+    }
+    // Legacy citations are descriptive. New worksheets must point to actual cached text.
+    if (evidence.hand === "hand.csv")
+      assert.ok(bytes.includes(source.line), `unknown locator in ${source.file}: ${source.line}`);
+  }
+  const worksheet = path.join(directory, "worksheet.py");
+  if (fs.existsSync(worksheet)) {
+    assert.equal(evidence.hand, "hand.csv", "orphan worksheet");
+    hash.update(createHash("sha256").update(fs.readFileSync(worksheet)).digest("hex"));
+  }
+  for (const name of ["oracle", "hand", "supplement"] as const) {
+    const ref = evidence[name];
+    const rows = tables[name];
+    if (ref?.endsWith(".csv")) {
+      const changes = parseTable(fs.readFileSync(path.join(directory, ref), "utf8"));
+      assert.ok(changes.size, `empty ${ref}`);
+      // Existing hand/PE rows may be referenced unchanged. A new default return has its own schema.
+      if (name === "supplement") rows.clear();
+      for (const [id, row] of changes) {
+        if (evidence.oracle === evidence.supplement && name !== "hand") {
+          // One supplement may carry changed aligned lines as well as the full default return.
+          const prefix = "aligned-";
+          const subset = Object.entries(row).filter(
+            ([field]) => keyFields.includes(field) || field.startsWith(prefix) === (name === "oracle"),
+          );
+          if (name === "oracle" && !row["aligned-digest"]) continue;
+          rows.set(id, Object.fromEntries(subset.map(([k, v]) => [k.replace(/^aligned-/, ""), v])));
+        } else rows.set(id, row);
+        // A new oracle capture is for changed inputs only. Keep the original modeled result on an
+        // unchanged digest, including any mismatch that still needs a reviewed line replacement.
+        if (name === "oracle" && rows.get(id)?.digest === base.oracle.get(id)?.digest)
+          assert.deepEqual(rows.get(id), base.oracle.get(id), `rewritten pinned result ${id}`);
+      }
+    }
+    checkKeys(rows, name === "supplement" ? required : keys, name);
+    for (const [id, row] of [...rows].sort()) {
+      assert.equal(key(row), id);
+      if (name !== "hand") {
+        assert.match(row.digest, /^[a-f0-9]{64}$/);
+        if (name === "supplement" && ref === "supplement.csv" && state !== "NM")
+          assert.match(row.statewideDigest, /^[a-f0-9]{64}$/, `missing statewide input digest ${id}`);
+        if (name === "oracle" || (ref === "supplement.csv" && state !== "NM")) {
+          const template = base.oracle.values().next().value;
+          assert.ok(template, "missing pinned schema");
+          for (const field of Object.keys(template)) assert.ok(row[field], `${id} missing ${field}`);
+        }
+      }
+      for (const [field, cell] of Object.entries(row)) {
+        if (
+          keyFields.includes(field) ||
+          (name !== "hand" && field === "digest") ||
+          (name === "supplement" && field === "statewideDigest")
+        )
+          continue;
+        if (name === "hand" && cell === "") continue;
+        assert.match(cell, /^-?\d+\.\d{4}$/, `${id} malformed ${field}`);
+        if (name === "hand") assert.ok(covered.has(field), `${id} unsourced ${field}`);
+      }
+      hash.update(
+        JSON.stringify(
+          Object.entries(row)
+            .filter(([, v]) => v !== "")
+            .sort(),
+        ),
+      );
+    }
+  }
+  const lines = new Set<string>();
+  const replacements = new Set<string>();
+  for (const f of evidence.findings) {
+    const key = [f.id, f.view, f.line].join("/");
+    assert.ok(keys.has(f.id) && !lines.has(key), `duplicate or unknown finding ${key}`);
+    const cell = [f.id, f.view, f.replacement].join("/");
+    assert.ok(!replacements.has(cell), `duplicate replacement ${cell}`);
+    replacements.add(cell);
+    lines.add(key);
+  }
+  const runs = cases.map(sample => scoreCase(sample, tables, evidence));
+  for (const run of runs) {
+    // Pin attribution to the exact raw observation as well as the captured inputs, regardless of cause.
+    hash.update(
+      JSON.stringify([
+        run.id,
+        differences(run),
+        run.rawStatewide,
+        run.rawRegional,
+        run.gaps,
+        run.handDifferences,
+        run.worksheetTotals,
+      ]),
+    );
+    if (
+      run.rawRegional &&
+      (Math.abs(run.rawRegional.stateTax) > tolerance || Math.abs(run.rawRegional.federal) > tolerance)
+    )
+      assert.ok(run.statewideAttribution, `missing attribution ${run.id} statewide`);
+    for (const [view, raw] of [
+      ["aligned", run],
+      ["statewide", run.rawStatewide],
+    ] as const)
+      if (raw && !modeledAgreement(raw) && run.complete)
+        assert.ok(
+          evidence.findings.some(f => f.id === run.id && f.view === view),
+          `missing attribution ${run.id} ${view}`,
+        );
+  }
+  for (const probe of evidence.probes) {
+    const i = runs.findIndex(r => r.id === probe.id);
+    assert.ok(i >= 0, `unknown probe ${probe.id}`);
+    const run = runs[i];
+    const tax = cases[i].result.tax;
+    assert.ok(
+      tax.status === "complete" && run.handDelta !== undefined && run.comparable,
+      `incomplete probe ${probe.id}`,
+    );
+    const expected = tax.netYearlyTax - run.comparable.delta - run.handDelta;
+    assert.ok(Math.abs(probe.signedUSD - expected) < 0.01, `wrong signed probe ${probe.id}`);
+  }
+  const computed = hash.digest("hex");
+  if (checkDigest) assert.equal(digest, computed, `stale evidence ${state}`);
+  if (launch.acceptance.verifiedJurisdictions.some(code => code === `US-${state}`)) requireReview(evidence, computed);
+  return { launch: staged, runs, tables, digest: computed };
+}
+
+// Unsubmitted states keep the original ledger. Declaration alone cannot create comparison evidence.
+export function* activeComparisons(
+  launch: PublicationProfilesFile,
+  states?: ReadonlySet<string>,
+  base = captures(),
+  root = statesDir,
+  data = loadYear(launch.year),
+) {
+  const remaining = new Set(
+    jurisdictionSchema.options.map(code => code.slice(3)).filter(s => !states || states.has(s)),
+  );
+  for (const code of launch.acceptance.verifiedJurisdictions) {
+    const state = code.slice(3);
+    if (!remaining.delete(state)) continue;
+    const result = evaluateState(readEvidence(state, root), launch, base, root, data);
+    assert.deepEqual(result.launch.profiles, launch.profiles, `stale publication claims ${state}`);
+    yield* result.runs;
+  }
+  if (remaining.size) {
+    const tables = selected(base, remaining);
+    yield* comparisons(tables.oracle, tables.hand, launchCases(remaining, launch, data), tables.supplement);
+  }
 }

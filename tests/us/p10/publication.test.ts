@@ -6,6 +6,7 @@ import { loadYear } from "../../../src/us/data/load.ts";
 import {
   type PublicationEdit,
   type PublicationProfilesFile,
+  publicationProfilesFileSchema,
   publicationStatusFileSchema,
   type UsYearData,
 } from "../../../src/us/data/schema.ts";
@@ -611,4 +612,54 @@ test("the editor scan reads only the input modules, without comments, and covers
     editorBlockers(rent, `${without} dependentCare monthlyQualifyingRent`).map(b => [b.path, b.profiles]),
     [["household.qualifyingRentMonths", ["edit:rent"]]],
   );
+});
+
+test("claim facts follow a single return while bill entries stay with the home and editor", () => {
+  const candidate = structuredClone(launch);
+  const single = candidate.profiles.find(p => p.id === "single");
+  assert.ok(single);
+  single.caseFacts = [
+    {
+      jurisdiction: "US-NE",
+      tenure: "owner",
+      filingUnit: { neForm7203ReservedAmount: 0 },
+      homeOverrides: { home: "US-NE", year: 2026, nePtcQualifiedPaid: 37 },
+    },
+    {
+      jurisdiction: "US-NE",
+      tenure: "owner",
+      edit: "property-bill",
+      homeOverrides: { home: "US-NE", year: 2026, nePtcQualifiedPaid: 100 },
+    },
+  ];
+  const parsed = publicationProfilesFileSchema.parse(candidate).profiles.find(p => p.id === "single");
+  assert.ok(parsed);
+  const owner = profileScenario(parsed, "owner", "US-NE");
+  assert.equal(owner.homeOverrides?.nePtcQualifiedPaid, 37);
+  assert.equal(owner.filingUnit.neForm7203ReservedAmount, 0);
+  const otherHome = profileScenario(parsed, "owner", "US-TX", "US-NE");
+  assert.equal(otherHome.homeOverrides, undefined);
+  assert.equal(otherHome.filingUnit.neForm7203ReservedAmount, 0);
+  assert.equal(profileScenario(parsed, "renter", "US-NE").filingUnit.neForm7203ReservedAmount, undefined);
+  assert.equal(profileScenario(parsed, "owner", "US-TX").filingUnit.neForm7203ReservedAmount, undefined);
+  const entry = editedScenario(owner, edit("ne-ptc-qualified-paid"));
+  assert.ok(!("invalid" in entry));
+  assert.equal(entry.homeOverrides?.nePtcQualifiedPaid, 259);
+  assert.equal(owner.homeOverrides?.nePtcQualifiedPaid, 37);
+  const check = checkJurisdiction(
+    data,
+    { ...candidate, editableInputs: { profiles: ["single"], edits: [edit("property-bill")] } },
+    "US-NE",
+  );
+  assert.ok(check.runs.some(r => r.view === "edit:property-bill"));
+  assert.deepEqual(
+    check.findings.filter(f => f.view === "edit:property-bill"),
+    [],
+  );
+  single.caseFacts[0].filingUnit = { laOtherFamilyIncome: 0 };
+  assert.throws(() => publicationProfilesFileSchema.parse(candidate), /jurisdiction-specific/);
+  single.caseFacts[0].filingUnit = { neForm7203ReservedAmount: 0 };
+  assert.ok(single.caseFacts[0].homeOverrides);
+  single.caseFacts[0].homeOverrides.home = "US-TX";
+  assert.throws(() => publicationProfilesFileSchema.parse(candidate), /wrong home/);
 });

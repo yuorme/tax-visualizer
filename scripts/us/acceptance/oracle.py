@@ -1,11 +1,15 @@
 """Read export.ts JSON lines on stdin. Emit independently calculated 2026 liabilities."""
 
+import argparse
 import csv
+import hashlib
 import json
 import math
 import os
 import sys
 from copy import deepcopy
+from functools import cache
+from worksheet import KEY, keyed
 from importlib.metadata import version
 
 
@@ -14,13 +18,21 @@ def offline(event, args):
         raise RuntimeError(f"Offline comparison attempted {event}")
 
 
-sys.addaudithook(offline)
-os.environ["HF_HUB_OFFLINE"] = "1"
-for package, pin in (("policyengine-us", "2.162.1"), ("policyengine-core", "3.39.0")):
-    if version(package) != pin:
-        raise RuntimeError(f"Use {package}=={pin}")
+@cache
+def simulation_type():
+    # Input validation and tests can run offline without installing the model.
+    sys.addaudithook(offline)
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    for package, pin in (("policyengine-us", "2.162.1"), ("policyengine-core", "3.39.0")):
+        if version(package) != pin:
+            raise RuntimeError(f"Use {package}=={pin}")
 
-from policyengine_us import Simulation
+    from policyengine_us import Simulation
+    return Simulation
+
+
+def simulate(situation):
+    return simulation_type()(situation=situation)
 
 
 def add_household(situation, row):
@@ -135,10 +147,18 @@ def add_household(situation, row):
     return key
 
 
-def capture(rows):
+def capture(rows, statewide=False):
     situation = {k: {} for k in ("people", "marital_units", "tax_units", "spm_units", "families", "households")}
     keys = [add_household(situation, row) for row in rows]
-    sim = Simulation(situation=situation)
+    if statewide:
+        for key, row in zip(keys, rows, strict=True):
+            # Supply the benchmark charges and payments. Credits and refunds stay PE outputs.
+            # The hand replacements are evaluated separately in scoreCase.
+            unit = situation["tax_units"][key]
+            occupational = row["state"] in {"KY", "CO"}
+            unit["local_occupational_tax"] = {2026: row["localPayment"] if occupational else 0}
+            unit["local_income_tax_before_refundable_credits"] = {2026: 0 if occupational else row["localPayment"]}
+    sim = simulate(situation)
     # Idaho's senior examples report no Part B premiums on 39R. PE imputes them even
     # at zero entered premiums. Supplying one flag defaults all peers to false, so
     # preserve PE's own enrollment for everyone outside these eight comparisons.
@@ -149,7 +169,7 @@ def capture(rows):
         enrolled = sim.calculate("medicare_part_b_enrolled", 2026)
         for person, default in zip(sim.populations["person"].ids, enrolled, strict=True):
             situation["people"][person]["medicare_part_b_enrolled"] = {2026: person not in no_part_b and bool(default)}
-        sim = Simulation(situation=situation)
+        sim = simulate(situation)
     # Virginia permits either EITC election. When both give the same tax, the launch
     # household claims the refundable option. Price both PE elections before breaking its tie.
     va_keys = [key for key, row in zip(keys, rows, strict=True) if row["state"] == "VA"]
@@ -160,7 +180,7 @@ def capture(rows):
         for key in va_keys:
             i = units[key]
             situation["tax_units"][key]["va_claims_refundable_eitc"] = {2026: bool(ref[i] <= nonref[i])}
-        sim = Simulation(situation=situation)
+        sim = simulate(situation)
     columns = (
         "adjusted_gross_income", "taxable_income", "income_tax", "income_tax_refundable_credits", "eitc",
         "state_income_tax", "state_refundable_credits", "local_income_tax_before_refundable_credits",
@@ -179,11 +199,14 @@ def capture(rows):
         "nj_employee_temporary_disability_insurance_contribution", "nj_employee_family_leave_insurance_contribution",
         "nj_employee_unemployment_insurance_contribution", "nj_employee_workforce_fund_contribution",
     )
+    if statewide:
+        columns += ("tax_unit_itemizes", "taxable_income_deductions", "salt_deduction")
     values = {name: sim.calculate(name, 2026, map_to="household") for name in columns}
     index = {key: i for i, key in enumerate(sim.populations["household"].ids)}
     counties = sim.calculate("county_str", 2026)
     out = csv.writer(sys.stdout, lineterminator="\n")
-    out.writerow(("state", "profile", "tenure", "digest", *columns))
+    identifiers = (*KEY, "digest", "statewideDigest") if statewide else (*KEY, "digest")
+    out.writerow((*identifiers, *columns))
     for key, row in zip(keys, rows, strict=True):
         i = index[key]
         if row["county"] and counties[i] != row["county"]:
@@ -195,11 +218,11 @@ def capture(rows):
         amounts = [float(values[name][index[key]]) for name in columns]
         if not all(map(math.isfinite, amounts)):
             raise ValueError(f"Non-finite oracle value at {key}")
-        out.writerow((*(row[k] for k in ("state", "profile", "tenure", "digest")), *(f"{v:.4f}" for v in amounts)))
+        out.writerow((*(row[k] for k in identifiers), *(f"{v:.4f}" for v in amounts)))
 
 
 def preliminary_payments(situation, year):
-    sim = Simulation(situation=situation)
+    sim = simulate(situation)
     taxes = sim.calculate("state_income_tax", year)
     return {key: max(0, math.floor(float(tax) + .5))
             for key, tax in zip(sim.populations["tax_unit"].ids, taxes, strict=True)}
@@ -207,7 +230,7 @@ def preliminary_payments(situation, year):
 
 def capture_supplement(rows, worksheet, region):
     """Price income taxes with statewide local payments; also isolate West's NM rebate."""
-    hand = {(r["state"], r["profile"], r["tenure"]): r for r in csv.DictReader(worksheet)}
+    hand = keyed(csv.DictReader(worksheet))
     states = ("CO", "NM", "OR") if region == "--west" else ("IN", "MO")
     # A blank county or city amount supplies no statewide payment to reprice.
     rows = [r for r in rows if r["state"] in states and
@@ -244,7 +267,7 @@ def capture_supplement(rows, worksheet, region):
                 payment = unit["state_withheld_income_tax"][year] + statewide[key] - aligned[key]
                 unit["state_withheld_income_tax"] = {year: max(0, payment)}
 
-    sim = Simulation(situation=situation)
+    sim = simulate(situation)
     columns = ("income_tax", "state_income_tax")
     if region == "--west":
         columns += ("nm_low_income_comprehensive_tax_rebate",)
@@ -257,10 +280,43 @@ def capture_supplement(rows, worksheet, region):
                       *(f"{v[index[key]]:.4f}" for v in amounts)))
 
 
+def statewide_inputs(inputs, worksheet):
+    hand = keyed(csv.DictReader(worksheet))
+    for row in inputs:
+        if not row["county"]:
+            raise ValueError(f"No substituted locality for {row['state']}")
+        key = tuple(row[k] for k in KEY)
+        sheet = hand.pop(key)
+        # The worksheet supplies remittances, never the final liability or a fitted difference.
+        def amount(field):
+            value = float(sheet["default-" + field])
+            if not math.isfinite(value) or value < 0:
+                raise ValueError(f"Invalid {key} {field}")
+            return value
+        local = amount("county-income") + amount("city-income")
+        paid = amount("local-payment") if sheet.get("default-local-payment") else local
+        if paid != min(local, paid + amount("state-payment")):
+            raise ValueError(f"Invalid payment split at {key}")
+        # Keep the original case digest and separately bind the actual payment inputs.
+        state_paid = amount("state-payment")
+        amounts = (amount("county-income"), amount("city-income"), paid, state_paid)
+        payload = "|".join([row["digest"], *(f"{v:.4f}" for v in amounts)])
+        yield {**row, "localPayment": local, "incomeTaxPayment": paid + state_paid,
+               "statewideDigest": hashlib.sha256(payload.encode("ascii")).hexdigest()}
+    if hand:
+        raise ValueError(f"Orphan worksheet: {next(iter(hand))}")
+
+
 if __name__ == "__main__":
-    inputs = [json.loads(line) for line in sys.stdin]
-    if sys.argv[1:2] in (["--west"], ["--midwest"]):
-        with open(sys.argv[2], newline="") as worksheet:
-            capture_supplement(inputs, worksheet, sys.argv[1])
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    for flag in ("west", "midwest", "supplement"):
+        mode.add_argument("--" + flag, type=argparse.FileType("r"))
+    args = parser.parse_args()
+    inputs = list(keyed(map(json.loads, sys.stdin)).values())
+    if args.west or args.midwest:
+        capture_supplement(inputs, args.west or args.midwest, "--west" if args.west else "--midwest")
+    elif args.supplement:
+        capture(list(statewide_inputs(inputs, args.supplement)), statewide=True)
     else:
         capture(inputs)

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
-import { launchCases } from "../../../scripts/us/acceptance/cases.ts";
+import { controlProfiles, launchCases } from "../../../scripts/us/acceptance/cases.ts";
 import {
   acceptsRun,
   comparisons,
@@ -19,8 +19,9 @@ import { acceptanceBlocker } from "../../../src/us/publication/status.ts";
 
 test("each home is priced against its pinned signed liabilities and the hand worksheet inventory", () => {
   const inventory = readTable("triage");
-  const launch = loadProfiles(2026);
-  const results = [...comparisons()];
+  // Preserve the pending inventory and raw controls even after the integrator approves a state.
+  const launch = controlProfiles();
+  const results = [...comparisons(undefined, undefined, launchCases(undefined, launch))];
   const worksheets = readTable("hand");
   for (const result of results) {
     assert.equal(worksheets.has(result.id), handStates.has(result.state), result.id);
@@ -130,7 +131,7 @@ test("a declared jurisdiction retains the acceptance blocker if its oracle row i
 });
 
 function launchCase(state: string, tenure: string) {
-  for (const run of launchCases()) {
+  for (const run of launchCases(new Set([state]), controlProfiles())) {
     if (run.input.state === state && run.input.profile === "single" && run.input.tenure === tenure) return run;
   }
 }
