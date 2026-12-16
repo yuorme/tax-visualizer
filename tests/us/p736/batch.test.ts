@@ -765,3 +765,74 @@ test("R2 B1 CO binds both remittances and the occupational charge to the raw cap
   signStatewideInputs(pe, sheet);
   assert.throws(compare, /payment split/);
 });
+
+test("R2 B2 KS requires the exact refundable homestead award, including zero", () => {
+  const entry = sample("KS");
+  const tables = structuredClone(selected(ctx.base, new Set(["KS"])));
+  const sheet = required(tables.hand.get("KS/single/owner"));
+  const passes = () => acceptsRun(scoreCase(entry, tables, { ...manifest, state: "KS" }));
+  assert.equal(sheet["ks-homestead-deferred"], "0.0000");
+  assert.ok(passes());
+  sheet["ks-homestead-deferred"] = "0.0001";
+  assert.ok(!passes());
+  sheet["ks-homestead-deferred"] = "0.0000";
+  const election = entry.result.incomeTax;
+  assert.equal(election.status, "complete");
+  for (const tax of election.value.stateTaxes) {
+    tax.refundableCredits = tax.refundableCredits.filter(c => c.programId !== "ks-homestead-deferred");
+  }
+  assert.ok(!passes(), "absence of the award is not a zero");
+});
+
+for (const [id, fields] of Object.entries({
+  "AK/mfj-senior-retired/renter": ["sales"],
+  "TX/single/renter": ["sales"],
+  "WA/single/owner": ["wa-workers-compensation-employee"],
+  "AZ/mfj-senior-retired/renter": ["sales"],
+  "CA/mfj-senior-retired/owner": ["sales"],
+  "HI/single/owner": ["hi-temporary-disability"],
+  "IA/single-senior-working-pension/renter": ["county-income", "city-income"],
+  "IN/single/owner": ["county-income", "default-county-income", "sales", "state_gasoline"],
+  "IN/mfj-senior-working/owner": [
+    "property",
+    "in-acs-property-before-relief",
+    "county-income",
+    "default-county-income",
+  ],
+  "IN/mfj-senior-working/renter": ["county-income", "default-county-income"],
+  "MI/single/owner": ["city-income", "default-city-income"],
+  "MO/mfj-high-itemizing/owner": ["city-income", "mo-st-louis-earnings-tax", "default-city-income"],
+  "MO/mfj-high-itemizing/renter": ["mo-st-louis-earnings-tax"],
+  "NE/single/owner": ["ne-community-college-credit"],
+})) {
+  test(`R2 B2 staged ${id} keeps each pinned worksheet amount`, () => {
+    const [state, profile, tenure] = id.split("/");
+    const states = new Set([state]);
+    const entry = required(
+      [...launchCases(states, controls.launch, ctx.data)].find(
+        c => c.input.profile === profile && c.input.tenure === tenure,
+      ),
+    );
+    const tables = structuredClone(selected(ctx.base, states));
+    const sheet = required(tables.hand.get(id));
+    const passes = () => acceptsRun(scoreCase(entry, tables, { ...manifest, state }));
+    assert.ok(passes());
+    for (const field of fields) {
+      const original = sheet[field];
+      // Washington checks the rounded cent. Other pinned cells use four decimals.
+      sheet[field] = (Number(original) - (state === "WA" ? 0.002 : 0.0001)).toFixed(4);
+      assert.ok(!passes(), field);
+      sheet[field] = original;
+    }
+  });
+}
+
+test("R2 B2 MI keeps its signed worksheet residual to the cent", () => {
+  const entry = sample("MI");
+  const tables = structuredClone(selected(ctx.base, new Set(["MI"])));
+  const sheet = required(tables.hand.get("MI/single/owner"));
+  const passes = () => acceptsRun(scoreCase(entry, tables, { ...manifest, state: "MI" }));
+  assert.ok(passes());
+  for (const field of ["sales", "property"]) sheet[field] = (Number(sheet[field]) + 0.009).toFixed(4);
+  assert.ok(!passes());
+});

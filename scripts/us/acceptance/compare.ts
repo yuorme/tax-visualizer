@@ -101,6 +101,65 @@ function value(row: Row, field: string) {
   return Number(cell);
 }
 
+// These launch worksheet examples have individual assertions in p736 and p882
+// tighter than the regional component limits. Read their independent amounts
+// from the pinned worksheet, never from the table being overlaid.
+const pinnedCells: Record<string, string[]> = {
+  "AK/mfj-senior-retired/renter": ["sales"],
+  "TX/single/renter": ["sales"],
+  "AZ/mfj-senior-retired/renter": ["sales"],
+  "CA/mfj-senior-retired/owner": ["sales"],
+  "HI/single/owner": ["hi-temporary-disability"],
+  "IA/single-senior-working-pension/renter": ["county-income", "city-income"],
+  "IN/single/owner": ["county-income", "default-county-income", "sales", "state_gasoline"],
+  "IN/mfj-senior-working/owner": [
+    "in-acs-property-before-relief",
+    "property",
+    "county-income",
+    "default-county-income",
+  ],
+  "IN/mfj-senior-working/renter": ["county-income", "default-county-income"],
+  "KS/hoh-child-care/owner": ["ks-homestead-no-prior-eitc", "ks-homestead-eitc-over-cutoff"],
+  "KS/hoh-eitc-two-children/owner": ["ks-homestead-no-prior-eitc", "ks-homestead-max-prior-eitc"],
+  "MO/mfj-high-itemizing/owner": ["city-income", "mo-st-louis-earnings-tax", "default-city-income"],
+  "MO/mfj-high-itemizing/renter": ["mo-st-louis-earnings-tax"],
+  "NE/single/owner": ["ne-community-college-credit"],
+  "NM/mfj-eitc-two-children/owner": ["nm-county-rebate-gross-wages", "nm-county-rebate-after-section125"],
+};
+
+function originalHandBytes() {
+  const bytes = fs.readFileSync(new URL("p736-hand.csv", sources));
+  assert.equal(createHash("sha256").update(bytes).digest("hex"), originalHandDigest, "changed original worksheet");
+  return bytes;
+}
+
+let originalWorksheets: Map<string, Row> | undefined;
+function originalWorksheet(id: string) {
+  originalWorksheets ??= parseTable(originalHandBytes().toString());
+  const row = originalWorksheets.get(id);
+  assert.ok(row, `missing original worksheet ${id}`);
+  return row;
+}
+
+function matchesPinnedCells(id: string, sheet: Row) {
+  const [state, profile, tenure] = id.split("/");
+  if (id === "WA/single/owner") {
+    const field = "wa-workers-compensation-employee";
+    return Number(sheet[field]).toFixed(2) === value(originalWorksheet(id), field).toFixed(2);
+  }
+  const fields = [...(pinnedCells[id] ?? [])];
+  if (state === "MI") fields.push("city-income", "default-city-income");
+  // Keep the competing calculations, while permitting a resolved claim in the originally blank cell.
+  if (
+    state === "NM" &&
+    ["single-eitc", "hoh-eitc-two-children", "hoh-child-care", "mfj-eitc-two-children"].includes(profile)
+  ) {
+    fields.push("nm-line14-gross-wages", "nm-line14-after-section125");
+    if (tenure === "renter") fields.push("nm-county-low-income-property-rebate");
+  }
+  return fields.every(field => sheet[field] === originalWorksheet(id)[field]);
+}
+
 export function validateExclusions(exclusions: Record<string, readonly [string, string]>) {
   for (const [component, [reason, source]] of Object.entries(exclusions)) {
     assert.ok(reason.trim(), `missing exclusion reason for ${component}`);
@@ -421,8 +480,14 @@ export function* comparisons(
         }
       }
     }
+    // A missing Kansas refundable award must not collapse to a summed zero.
+    const exactAward =
+      state !== "KS" ||
+      refundableCredits?.find(c => c.programId === "ks-homestead-deferred")?.amount ===
+        Number(sheet?.["ks-homestead-deferred"]);
     yield {
       staged,
+      worksheetControls: !staged || (exactAward && !!sheet && matchesPinnedCells(id, sheet)),
       id,
       state,
       profile,
@@ -499,6 +564,7 @@ export function acceptsRun(
   run: Differences & {
     id?: string;
     staged?: boolean;
+    worksheetControls?: boolean;
     state?: string;
     handDifferences?: Record<string, number>;
     comparable?: Differences;
@@ -524,6 +590,7 @@ export function acceptsRun(
   // The Midwest permits the documented Missouri city approximation. PE income components
   // on a second return are checked separately from these hand components.
   if (run.staged && run.state && handStates.has(run.state)) {
+    if (!run.worksheetControls) return false;
     const state = run.state;
     if (!regionalHandStates.has(state)) {
       if (!run.handComponents.every(d => Math.abs(d) < 0.01) || !(Math.abs(run.handDelta ?? NaN) < 0.01)) return false;
@@ -679,6 +746,14 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
     attribution: names("aligned"),
     statewideAttribution: names("statewide"),
   };
+  if (state === "MI") {
+    // The Midwest test also pins the signed residual to cents. Replay the original
+    // sheet against the same raw return so a reviewed PE correction stays separate.
+    const control = compare(oracle, originalWorksheet(id), sample);
+    run.worksheetControls &&=
+      worksheetTotalDifference(raw.worksheetTotals)?.toFixed(2) ===
+      worksheetTotalDifference(control.worksheetTotals)?.toFixed(2);
+  }
   if (evidence.supplement === "supplement.csv" && sample.input.county) {
     const home = sample.defaultResult;
     assert.ok(home && supplement && statewide && sample.input.county, id);
@@ -774,8 +849,7 @@ function originalCapture(e: Evidence) {
 
 function requireReview(e: Evidence, digest: string) {
   if (originalCapture(e)) {
-    const bytes = fs.readFileSync(new URL("p736-hand.csv", sources));
-    assert.equal(createHash("sha256").update(bytes).digest("hex"), originalHandDigest, "changed original worksheet");
+    originalHandBytes();
     return;
   }
   const pin = reviewedCaptures[e.state];
