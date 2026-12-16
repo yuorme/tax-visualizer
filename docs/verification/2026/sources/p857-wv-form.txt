@@ -1,0 +1,270 @@
+Title: 2025
+URL: https://tax.wv.gov/Documents/PIT/2025/it140.PersonalIncomeTaxFormsAndInstructions.2025.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: 6383bf9748fde18c0469b0eb1b836f4ff6999a2c541bf4e909502a8b3132e0b0
+PDF pages: 5,30-31,36-37 of 56
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 56 ---
+
+P 4 0 2 0 2 5 0 3 W
+*P40202503W*
+W
+–3–
+Schedule
+M
+Form IT-140
+MODIFICATIONS TO
+ADJUSTED GROSS INCOME 2025
+Modifications Decreasing Federal Adjusted Gross Income Column A (You) Column B (Spouse)
+29 Interest or dividends received on United States or West Virginia obligations, or
+allowance for government obligation income, included in federal adjusted gross income
+but exempt from state tax  29 .00 .00
+30 Total amount of any benefit (including survivorship annuities) received from certain
+federal retirement systems by retired federal law enforcement officers ........................ 30 .00 .00
+31 Total amount of any benefit (including survivorship annuities) received from WV
+state or local police, deputy sheriffs’ or firemen’s retirement system, excluding PERS
+– see page 26  31 .00 .00
+32 Military Retirement Modification ..................................................................................... 32 .00 .00
+33 Other Retirement Modification Column A (You) Column B (Spouse)
+(a) West Virginia Teachers’ and
+Public Employees’ Retirement .00 .00
+33
+Add lines 33 (a) and (b) If that sum is greater than
+$2,000, enter $2,000
+(b) Federal Retirement Systems
+(Title 4 USC §111) .00 .00 .00 .00
+34 Social Security Benefits
+.00 .00
+34
+Multiply 34(c) by 065 if your Federal AGI exceeds
+$ 50,000 for SINGLE or MARRIED SEPARATE filers
+$100,000 for MARRIED JOINT filers
+Enter 34(c) on Line 34 below
+(a) TOTAL Social Security Benefits
+(b) Benefits exempt for Federal tax
+purposes .00 .00
+(c) Benefits taxable for Federal tax
+purposes (line a minus line b)  .00 .00 .00 .00
+35 Certain assets held by subchapter S Corporation bank 35 .00 .00
+36 Certain Active Duty Military pay (See instructions on page 20) 
+If not domiciled in WV, complete Part II of Schedule A instead 36 .00 .00
+37 Active Military Separation (see instructions on page 20)
+Must enclose military orders and discharge papers  37 .00 .00
+38 Refunds of state and local income taxes received and reported as income to the IRS  38 .00 .00
+39 Contributions to the West Virginia Prepaid Tuition/Savings Plan Trust Funds
+Annual Statement must be included ............................................................................... 39 .00 .00
+40 Railroad Retirement Board Income received  40 .00 .00
+41 Long-Term Care Insurance  41 .00 .00
+42 IRC 1341 Repayments  42 .00 .00
+43 ABLE Act
+Annual Statement must be included  43 .00 .00
+44 West Virginia Jumpstart Savings Program deposits made (not to exceed $25,000)
+Annual Statement must be included 44 .00 .00
+45 PBGC Modification .....................
+.00 .00(a) retirement benefits that would have been
+paid from your employer-provided plan
+45
+Subtract line 45 (b) from (a)
+.00 .00 .00 .00
+(b) retirement benefits actually received
+from PBGC
+46 Gambling losses (cannot be greater than your gambling winnings)  46 .00 .00
+This line is intentionally left blank Do no use unless directed .00 .00
+Continues on next page
+
+--- PDF page 30 of 56 ---
+
+28 — 2025 West Virginia Personal Income Tax Information and Instructions tax.wv.gov
+EXAMPLE OF SENIOR CITIZEN DEDUCTION CALCULATION
+John Doe, age 69, and Mary Doe, age 65, file a joint tax return In 2025, they received the following income
+John Mary
+West Virginia Police Retirement 7,000 0
+IRA Distributions 4,000 1,000
+Wages and Salaries 0 10,000
+Interest (jointly held) 1,500 1,500
+US Savings Bond Interest 500 500
+TOTAL INCOME 13,000 13,000
+Their federal adjusted gross income which they report on line 1 of their West Virginia IT-140 is $26,000 Property which
+John and Mary hold jointly is split between them according to their percentage of ownership In this case, each taxpayer
+owned 50% of the joint income
+1 Mr Doe’s total income is $13,000 He claimed no deductions on lines 35 through 46 He enters the maximum amount
+of $8,000 in column (c)
+2 Mrs Doe’s total income is $13,000 She claims no deductions on lines 35 through 46 and enters the maximum
+amount of $8,000 in column (c)
+3 Mr Doe reported his police pension on line 31 and his share of their joint savings bond interest on line 29 He enters
+$7,500 in column (d)
+4 Mrs Doe reported her share of the joint savings bond interest on line 29 of Schedule M Therefore, she enters $500
+in column(d)
+5 Mr and Mrs Doe each subtract column (d) from column (c) to determine their senior citizen deduction
+6 Therefore, Mr Doe enters $500 in column A and Mrs Doe enters $7,500 in column B
+(a)
+Year of
+birth
+(65 or older)
+(b)
+Year of
+disability
+(c)
+Income not included
+in lines 35 to 46
+(NOT TO EXCEED $8000)
+(d)
+Add
+lines 29
+through 34
+Subtract line 47 column (d) from (c)
+(If less than zero, enter zero)
+49
+You 1956 8000 .00 7500 .00 500 .00
+Spouse 1960 8000 .00 500 .00 7500 .00
+LINE 48 SURVIVING SPOUSE DEDUCTION - The surviving spouse may claim a one-time subtraction from his/her income of up to
+$8,000 for the taxable year following the year of the spouse’s death if all of the following conditions are met:
+• The decedent was 65 years of age or older OR was certified as permanently and totally disabled prior to his death
+• The surviving spouse did not remarry before the end of the taxable year
+• The total deductions from income shown on lines 29 through 34 and line 49 of Schedule M are less than $8,000
+• If under $8,000, enter only the difference on the Surviving Spouse Line
+• The combined total of Line 49 and 50 can not exceed $8,000
+LINE 49 Add lines 29 through 50 for each column and enter the results here
+LINE 50 TOTAL SUBTRACTIONS - Add Columns A and B from line 51 Enter here and on line 3 of Form IT-140
+
+--- PDF page 31 of 56 ---
+
+tax.wv.gov 2025 Personal Income Tax Information and Instructions — 29
+INCREASING FEDERAL ADJUSTED GROSS INCOME (ADDITIONS TO INCOME)
+LINE 51 INTEREST OR DIVIDEND INCOME ON FEDERAL OBLIGATIONS - Enter amount of any interest or dividend income
+(received by or credited to you during the taxable year) on bonds or securities of any United States authority, commission which
+the laws of the United States exempt from federal income tax but not from state income tax
+LINE 52 INTEREST OR DIVIDEND ON STATE OR LOCAL BONDS (OTHER THAN WEST VIRGINIA) - Enter the amount of any
+interest or dividend income on state and local bonds (other than West Virginia and its political subdivisions) received by or
+credited to you See Technical Assistance Advisory 1993-002 for more information
+LINE 53 INTEREST ON MONEY BORROWED TO PURCHASE BONDS EARNING EXEMPT WEST VIRGINIA INCOME - Enter
+the amount of any interest deducted, as a business expense or otherwise, from your federal adjusted gross income in connection
+with money borrowed to purchase or carry bonds or securities Income from which is exempt from West Virginia income tax
+LINE 54 LUMP SUM PENSION DISTRIBUTIONS - Enter the amount of any qualifying 402(e) lump sum distributions not included in
+your federal adjusted gross income that was separately reported and taxed on federal Form 4972
+LINE 55 OTHER INCOME EXCLUDED FROM FEDERAL ADJUSTED GROSS INCOME BUT SUBJECT TO STATE TAX West
+Virginia income tax is based on federal adjusted gross income However, certain income must be added back For example;
+income deducted under Section 199 of the Internal Revenue Code Enclose Schedule K-1(s)
+LINE 56 WITHDRAWALS FROM A PREPAID TUITION/SAVINGS PLAN NOT USED FOR PAYMENT OF QUALIFYING
+EXPENSES Enter the amount of the West Virginia Prepaid Tuition/Smart 529 withdrawal that was NOT used for qualifying
+educational expense if you previously deducted these contributions
+LINE 57 ABLE ACT ADDITIONS Enter any amount withdrawn from an ABLE account that was not used for qualified disability expenses
+pursuant to 11-21-12j(b)
+LINE 58 WEST VIRGINIA JUMPSTART ADDITIONS West Virginia Jumpstart Savings Program withdrawals not used for qualifying
+expenses
+LINE 59 TOTAL ADDITIONS Add lines 53 through 60 Enter the result here and on line 2 of Form IT-140
+WEST VIRGINIA LOW-INCOME EARNED INCOME EXCLUSION WORKSHEET
+You may be eligible to claim the low-income exclusion if you received earned income (see definition) during the taxable year
+and:
+1 Your filing status is single, married filing jointly, head of household or widow(er) with a dependent child and your
+federal adjusted gross income is $10,000 or less; or
+2 Your filing status is married filing separately and your federal adjusted gross income is $5,000 or less
+This exclusion may be taken even if you are claimed as a dependent on someone else’s return
+EARNED INCOME includes wages, salaries, tips, and other employee compensation Earned income also includes any net
+taxable earnings from self-employment reported on the federal Schedule C
+EARNED INCOME does NOT include interest, dividends, and retirement income in the form of pensions or annuities and any
+other income that is not employee compensation Earned income does not include income received for services provided by an
+individual while he or she is an inmate at a penal institution
+A Enter your Federal Adjusted Gross income from line 1 of Form IT-140 
+A .00
+STOP If Line A is greater than $10,000 ($5,000 if married filing separate
+returns), you are not eligible for the exclusion. STOP HERE
+B List the source and amount of your earned income Enter the total amount on Line B
+____________________________________________________________________________
+____________________________________________________________________________ B .00
+C. Maximum exclusion. Enter $5,000 if your filing status is married filing separately; otherwise
+enter $10,000 C .00
+D Enter the smaller of the amounts shown on Line A, Line B, or Line C here and on Line 5 of
+Form IT-140 D .00
+
+--- PDF page 36 of 56 ---
+
+34 — 2025 West Virginia Personal Income Tax Information and Instructions tax.wv.gov
+SENIOR CITIZENS TAX CREDIT INFORMATION
+If you received a WV SCTC-A in the mail from the West Virginia Tax Division for the Homestead Exemption program administered
+at the county level, you may be entitled to claim a refundable state income tax credit The credit is based on the amount of ad
+valorem property taxes paid (Class II) on the first $20,000, or portion thereof, of the taxable assessed value over the $20,000
+Homestead Exemption
+The refundable income tax credit eligibility is restricted to those who participate in the Homestead Exemption Program through
+the County Assessor’s office, do not claim the Disabled Veteran's Property Tax Credit, and meet the following criteria:
+You must owe and pay a property tax liability on the homestead exemption eligible home (ie the assessed value of the eligible
+home must be greater than $20,000 prior to the application of the homestead exemption) and;
+Your household income must meet the low-income test Complete Part II of Form SCTC-A to determine your household income
+for the year
+If you were NOT required to file a federal tax return, do not include social security benefits when calculating your
+household income.
+INCOME WORKSHEET
+A Wages, salaries, tips received A __________________________
+B Interest and dividend income B __________________________
+C Alimony received C __________________________
+D Taxable pensions and annuities D __________________________
+E Unemployment compensation E __________________________
+F Other income (include capital gains, gambling winnings, farm income, etc) F __________________________
+G Add lines A through F G __________________________
+H Adjustments to income (i e alimony paid, IRA, etc) H __________________________
+I Line G minus line H (calculated Federal Adjusted Gross Income) I __________________________
+Compare the amount of your household income to the maximum income which corresponds to the number of people in your household
+as listed in the table on Form WV SCTC-A If your income is equal to or less than the maximum income, you are eligible to claim the
+credit
+# OF PEOPLE IN
+HOUSEHOLD 150% OF POVERTY GUIDELINES # OF PEOPLE IN
+HOUSEHOLD 150% OF POVERTY GUIDELINES
+1 $23,475 3 $39,975
+2 $31,725 4 $48,225
+**FOR EACH ADDITIONAL PERSON, ADD $8,250
+INSTRUCTIONS
+1 Complete Part I of Form SCTC-A by entering your social security number, your spouse’s social security number (if filing jointly) and
+the number of people living in your household If the Prime or Spouse are deceased, please enter the date of death Only include the
+date of death if it is within the current tax year
+2 If you are due a refund and would like it direct deposited, enter the banking information
+3 Complete Part II of the SCTC-A Check YES if you are required to file a federal return or NO if you are not required to file a federal
+return Complete the lines under the box you checked to determine your household income
+IF YOU ARE REQUIRED TO FILE A FEDERAL RETURN:
+4 List Allowable Credit amount from Line 2, Part III of Form SCTC-A on Form IT-140, line 18
+5 Complete your West Virginia return according to the instructions given in the SCTC-A
+6 Be sure to submit the original Form SCTC-A from the Tax Division with your completed West Virginia return (Form IT-140) SCTC-A
+forms created by a tax preparer will result in denial of the credit No substitute SCTC-A's will be accepted.
+IF YOU ARE NOT REQUIRED TO FILE A FEDERAL RETURN:
+7 Sign and date the original Form SCTC-A you received from the Tax Division and mail it to the address at the bottom of the SCTC
+instructions
+If you later determine that you are required to file an Individual Income Tax return, form IT-140 MUST be marked and completed
+as an amended return Be sure to enter the amount of Senior Citizen Tax Credit refund originally received on Line 11 of the IT-
+140 to prevent processing delays
+
+--- PDF page 37 of 56 ---
+
+tax.wv.gov 2025 Personal Income Tax Information and Instructions — 35
+2025 TAX RATE SCHEDULES
+RATE SCHEDULE I
+Use this schedule if you checked 1 (Single), 2 (Head of household), 3 (Married filing joint), or 5 (Widow[er] with
+dependent child) under “FILING STATUS”
+Less than $10,000222% of the taxable income
+At least – But less than –
+$10,000 $25,000 $22200 plus 296% of excess over $10,000
+$25,000 $40,000 $66600 plus 333% of excess over $25,000
+$40,000 $60,000 $1,16550 plus 444% of excess over $40,000
+$60,000 $2,05350 plus 482% of excess over $60,000
+EXAMPLE
+With a taxable income of $117,635
+$ 57,63500 Income in excess of $60,000
+x 0482 Tax Rate $60,000 and above
+$ 2,77801 Tax on excess of $57,635
++ 2,05350 Tax on $60,000
+$ 4,83151 Total Tax on $117,635 (Round to nearest whole dollar)
+RATE SCHEDULE II
+Use this schedule if you checked box 4 (Married filing separately) under “FILING STATUS”
+Less than $5,000  222% of the taxable income
+At least – But less than –
+$ 5,000 $12,500 $11100 plus 296% of excess over $5,000
+$12,500 $20,000 $333 plus 333% of excess over $12,500
+$20,000 $30,000 $58275 plus 444% of excess over $20,000
+$30,000 $1,02675 plus 482% of excess over $30,000
+EXAMPLE
+With a taxable income of $118,460
+$ 88,46000 Income in excess of $30,000
+x 0482 Tax Rate $30,000 and above
+$ 4,26377 Tax on excess of $88,460
++ 1,02675 Tax on $30,000
+$ 5,29052 Total Tax on $118,460 (Round to nearest whole dollar)

@@ -6,7 +6,12 @@ import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior-residences.ts";
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
 import { hasBenefitStatements } from "../federal/seniors.ts";
-import { retirementGap as saRetirementGap, uncertainPension } from "../state/base/regions/sa/retirement.ts";
+import {
+  retirementGap as saRetirementGap,
+  uncertainPension,
+  wvBillFloor,
+  wvHomestead,
+} from "../state/base/regions/sa/retirement.ts";
 import {
   familyIncomeGap,
   missingFamilyIncome,
@@ -159,7 +164,7 @@ export function resolveSeniorProperty(
   }
   if (data.jurisdiction === "US-MN" && inputs.mnHomesteadRefundReceived && bill.origin === "User-entered")
     return inputs;
-  if ((data.jurisdiction === "US-DE" || data.jurisdiction === "US-MD") && bill.origin === "User-entered")
+  if (["US-DE", "US-MD", "US-VA", "US-WV"].includes(data.jurisdiction) && bill.origin === "User-entered")
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   const residence = assumedOwnerResidence(scenario, data.jurisdiction);
   let schoolEligible: boolean | undefined = false;
@@ -238,6 +243,8 @@ export function resolveSeniorProperty(
       taxable[0] = Math.max(0, taxable[0] - number(program.params, "homestead-exemption", "USD"));
     if (data.jurisdiction === "US-MS")
       taxable[0] = Math.max(0, taxable[0] - number(program.params, "additional-exemption", "USD"));
+    const wv = data.jurisdiction === "US-WV" && wvHomestead(scenario.filingUnit, program.params, inputs) === true;
+    if (wv) taxable[0] = Math.max(0, taxable[0] - number(program.params, "exemption", "USD"));
     const credit =
       data.jurisdiction === "US-CT" && residence.priorRefundIncome !== undefined
         ? ctRelief(
@@ -265,6 +272,10 @@ export function resolveSeniorProperty(
       ...inputs,
       propertyReliefAlreadyIncluded: true,
       seniorLaunchParcel: true,
+      ...(wv && {
+        wvSctcTax:
+          (Math.min(taxable[0], number(program.params, "credit-base", "USD")) * residence.levies[0].mills) / 1000,
+      }),
       ...(ks && {
         ksHomestead: {
           federalEitcReceived: 0,
@@ -542,7 +553,7 @@ export function priceSeniorElection(
       }),
     );
   if (data.jurisdiction === "US-MO") return priceMissouriElection(scenario, inputs, price);
-  if (["US-DE", "US-MD", "US-GA", "US-NC", "US-SC"].includes(data.jurisdiction))
+  if (["US-DE", "US-MD", "US-GA", "US-NC", "US-SC", "US-VA", "US-WV"].includes(data.jurisdiction))
     return priceSouthAtlantic(scenario, data, inputs, price);
   if (!["US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction)) return price(inputs);
   const { adults, filingStatus } = scenario.filingUnit;
@@ -650,7 +661,7 @@ export function priceSeniorElection(
   return baseline;
 }
 
-// DE can switch filing methods and MD recomputes the smaller 13D column. Search by
+// DE and VA can switch filing methods. MD and WV cap individual exclusions. Search by
 // recipient dollars so a switch cannot change the search coordinates. Hold other
 // unknowns (including a small RTC payment) fixed while bracketing each federal step.
 function mixedPensionRange(
@@ -735,7 +746,7 @@ function priceSouthAtlantic(
     if (retirement) {
       const last = price({ ...facts, saRetirementBound: "maximum" });
       if (last.status === "incomplete") return last;
-      const midAtlantic = data.jurisdiction === "US-DE" || data.jurisdiction === "US-MD";
+      const midAtlantic = ["US-DE", "US-MD", "US-VA", "US-WV"].includes(data.jurisdiction);
       if (midAtlantic) {
         const least = price({ ...facts, saRetirementBound: "minimum" });
         if (least.status === "incomplete") return least;
@@ -789,13 +800,15 @@ function priceSouthAtlantic(
   if (full.status === "incomplete") return full;
   if (!gross) return baseline;
   // Large bills usually exceed the tolerance at the endpoints alone.
-  const zero = range(0);
-  if (zero.status === "incomplete") return zero;
+  const floor = wvBillFloor(data, scenario.filingUnit, inputs, bill.value);
+  if (floor === bill.value) return baseline;
+  const minimum = range(floor);
+  if (minimum.status === "incomplete") return minimum;
   // Within a single rounded state property deduction the preliminary payment is fixed.
   // Federal tax cannot rise as the deductible bill increases. Bound the signed total
   // with opposite endpoints and refine only if an interior step could alter the range.
   const end = Math.floor(bill.value * 100);
-  for (let start = 0; start <= end; ) {
+  for (let start = Math.round(floor * 100); start <= end; ) {
     const last = Math.min(end, Math.round(start / 100) * 100 + 49);
     const intervals = [[start, last]];
     while (intervals.length) {

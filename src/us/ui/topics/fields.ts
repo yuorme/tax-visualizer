@@ -339,6 +339,7 @@ export function fieldsFor(
         if (n !== undefined) {
           s.homeOverrides ??= { home: s.home, year: s.year };
           if (key === "annualPropertyBill" && n !== s.homeOverrides.annualPropertyBill) {
+            delete s.homeOverrides.wvSctcTax;
             delete s.homeOverrides.ksHomestead?.eligibleGeneralPropertyTax;
             delete s.homeOverrides.ksHomestead?.deductiblePropertyTaxPaid;
             delete s.homeOverrides.ksHomestead?.timelyPaidTax;
@@ -347,6 +348,7 @@ export function fieldsFor(
         } else if (s.homeOverrides) {
           delete s.homeOverrides[key];
           if (key === "annualPropertyBill") {
+            delete s.homeOverrides.wvSctcTax;
             delete s.homeOverrides.propertyReliefAlreadyIncluded;
             delete s.homeOverrides.ksPriorYearRefundReceived;
             delete s.homeOverrides.ksPriorYearRefundAwarded;
@@ -655,6 +657,7 @@ export function fieldsFor(
             s.homeOverrides.dcScheduleH = { claimantId: saved.claimantId, claimantAge: saved.claimantAge };
           }
           delete s.homeOverrides?.dcDisabledOwner;
+          delete s.homeOverrides?.wvSctcTax;
           delete s.homeOverrides?.annualPropertyBill;
           delete s.homeOverrides?.propertyReliefAlreadyIncluded;
         }
@@ -663,6 +666,7 @@ export function fieldsFor(
         s.tenure = next;
         if (s.tenure === "renter") {
           delete s.household.annualMortgageInterest;
+          delete s.homeOverrides?.wvSctcTax;
           delete s.homeOverrides?.annualPropertyBill;
           delete s.filingUnit.okPropertyClaim;
           delete s.homeOverrides?.ksHomestead;
@@ -1009,6 +1013,16 @@ export function fieldsFor(
       const parcel = s.filingUnit.adults.some(outsideWorkingAgeCoverage) && seniorResidenceExample(s.home);
       if (s.homeOverrides?.annualPropertyBill !== undefined) {
         const o = s.homeOverrides;
+        if (s.home === "US-WV")
+          numeric(
+            "wvSctcTax",
+            "West Virginia SCTC-A tax (USD)",
+            "money",
+            o.wvSctcTax,
+            undefined,
+            v => setOptional(o, "wvSctcTax", v),
+            "Enter the tax paid on the first taxable assessment shown on SCTC-A after the homestead exemption, before the income test. Enter zero if unenrolled. Eligibility requires age 65 by June 30 of the tax year or qualifying disability on the prior assessment.",
+          );
         choice(
           "relief",
           "Property relief included in bill",
@@ -1029,7 +1043,7 @@ export function fieldsFor(
             (s.home === "US-KS"
               ? " The estimate assumes general tax was paid timely when the possible refund difference is immaterial. Exclude specials from the eligible payment."
               : "") +
-            (["US-DE", "US-MD", "US-GA", "US-NC", "US-SC"].includes(s.home)
+            (["US-DE", "US-MD", "US-GA", "US-NC", "US-SC", "US-VA", "US-WV"].includes(s.home)
               ? ` We use the gross bill only when the annual tax range including pension and deduction effects is at most $${materiality.annualTaxUsd}. Otherwise enter the bill after relief.`
               : s.home === "US-DC"
                 ? ` A gross bill of $${materiality.annualTaxUsd} or less is used as the net bill if the combined uncertainty stays within that limit.`
@@ -1641,6 +1655,16 @@ export function fieldsFor(
           "Enter the actual amount received this year, including zero. Personal senior or blind claims need both receipts when relief depends on them. Launch examples assume zero.",
         );
     }
+    if ((s.home === "US-WV" || view.destination === "US-WV") && s.tenure === "owner")
+      numeric(
+        "wvHeptcOtherIncome",
+        "West Virginia other household receipts (USD)",
+        "money",
+        s.filingUnit.wvHeptcOtherIncome,
+        undefined,
+        v => setOptional(s.filingUnit, "wvHeptcOtherIncome", v),
+        "Enter the HEPTC-1 total for tax-exempt interest, workers’ compensation, earnings replacement insurance, SSI, other untaxed benefits absent from your Social Security entries and income of separate filers living with you. Enter zero if none. Launch examples assume zero.",
+      );
     if ((s.home === "US-MD" || view.destination === "US-MD") && adults.some(a => a.annualQualifyingPension))
       choice(
         "mdPensionDisability",
@@ -1864,6 +1888,8 @@ export function fieldsFor(
             delete adult.paPension;
             delete adult.nyAfterBirthday;
             if (s.seniorResidence && rounded) {
+              adult.vaPension = "unclassified";
+              adult.wvPension = "unclassified";
               adult.dePension = "unclassified";
               adult.mdPension = "unclassified";
               adult.ctPension = "unclassified";
@@ -1939,6 +1965,57 @@ export function fieldsFor(
           },
           "Enter the part of the taxable railroad pension reported as disability wages, or zero if none. Include it in annual qualifying pension only once. Leave it out of employment wages and the separate Box 7 minus Box 8 amount.",
         );
+      if (s.home === "US-VA" || view.destination === "US-VA") {
+        numeric(
+          `vaDisabilityIncome-${n}`,
+          `Earner ${n} Virginia disability pay (USD)`,
+          "money",
+          adult.vaDisabilityIncome,
+          undefined,
+          v => setOptional(adult, "vaDisabilityIncome", v),
+          "Enter qualifying permanent and total disability pay before mandatory retirement already included in taxable wages or ordinary payments in lieu of wages. Exclude Social Security and other exempt benefits. Enter zero if none. Launch examples assume zero.",
+        );
+        numeric(
+          `vaFuneralPremium-${n}`,
+          `Earner ${n} Virginia prepaid funeral insurance (USD)`,
+          "money",
+          adult.vaFuneralPremium,
+          undefined,
+          v => setOptional(adult, "vaFuneralPremium", v),
+          "Enter annual premiums paid for a prepaid funeral insurance policy covering this earner. Exclude reimbursements and amounts already deducted or credited elsewhere. Leave blank for none. Enter health premiums separately.",
+        );
+      }
+      if (s.home === "US-WV" || view.destination === "US-WV") {
+        choice(
+          `wvDisabled-${n}`,
+          `Earner ${n} West Virginia disability`,
+          adult.wvDisabled?.toString(),
+          s.seniorResidence ? "No" : "Unconfirmed",
+          [
+            ["true", "Yes"],
+            ["false", "No"],
+          ],
+          v => setOptional(adult, "wvDisabled", v ? v === "true" : undefined),
+          "Select Yes for certified permanent and total disability on Schedule M. The illustrative home assumes certification by the prior assessment. Legal blindness alone does not qualify.",
+          true,
+        );
+        if (s.filingUnit.adults.length === 1)
+          choice(
+            `wvSurvivor-${n}`,
+            "West Virginia surviving spouse",
+            adult.wvSurvivor,
+            s.seniorResidence ? "None" : "Unconfirmed",
+            [
+              ["none", "None"],
+              ["first-qualified", "First year, eligible decedent"],
+              ["first", "First year, other decedent"],
+              ["second", "Second year"],
+            ],
+            v => setOptional(adult, "wvSurvivor", (v as typeof adult.wvSurvivor) || undefined),
+            "Count tax years after death while unmarried. For the first year, the decedent must have met the Schedule M senior age or permanent and total disability test before death.",
+            true,
+          );
+      }
       if (s.home === "US-DE" || view.destination === "US-DE")
         choice(
           `deDisabled-${n}`,
@@ -2013,6 +2090,8 @@ export function fieldsFor(
           ["US-ME", "mePension"],
           ["US-MA", "maPension"],
           ["US-VT", "vtPension"],
+          ["US-VA", "vaPension"],
+          ["US-WV", "wvPension"],
           ["US-DE", "dePension"],
           ["US-MD", "mdPension"],
           ["US-GA", "gaPension"],
@@ -2034,6 +2113,8 @@ export function fieldsFor(
           if (s.home !== state && view.destination !== state && !adult[key]) continue;
           const portion = key === "ksPension" ? "ksExemptPension" : key === "nePension" ? "neExemptPension" : undefined;
           const regional =
+            key === "vaPension" ||
+            key === "wvPension" ||
             key === "dePension" ||
             key === "mdPension" ||
             key === "ctPension" ||
@@ -2105,6 +2186,12 @@ export function fieldsFor(
               ["ineligible", "IRA or ineligible plan"],
               ["public-safety", "Eligible public safety employee"],
               ["ranger", "Eligible retired ranger"],
+            );
+          if (state === "US-VA") options.push(["exempt", "Fully exempt retirement payment"]);
+          if (state === "US-WV")
+            options.push(
+              ["public", "Eligible federal, WV teacher or PERS plan"],
+              ["public-safety", "Exempt police or fire plan"],
             );
           if (regional)
             options.push([
@@ -2178,6 +2265,9 @@ export function fieldsFor(
                 : state === "US-MD"
                   ? " Use an eligible employee plan for Worksheet 13A, excluding IRAs. Military includes qualifying survivor benefits. Public safety and ranger choices require qualifying service."
                   : "") +
+              (state === "US-VA"
+                ? " Military includes qualifying survivor benefits. Use exempt only for a fully exempt payment such as Medal of Honor military retirement."
+                : "") +
               (state === "US-NC"
                 ? " Bailey covers qualifying vested government plans as of August 12, 1989. Military requires 20 years of service or Chapter 61 medical retirement, including eligible survivor plans. Select only one exclusion."
                 : state === "US-SC"

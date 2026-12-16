@@ -86,6 +86,7 @@ function filed(
   const column = year.jurisdictions.find(j => j.jurisdiction === home);
   assert.ok(column);
   input.data = column;
+  if (home === "US-VA") for (const a of input.filingUnit.adults) a.vaDisabilityIncome = 0;
   const federal = input.federal.pass === "final" ? input.federal.lines : input.federal.linesBeforeIncomeTaxSalt;
   federal.additionalLines = { ...federal.additionalLines, ...lines };
   return input;

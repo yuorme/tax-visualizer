@@ -25,6 +25,8 @@ function renter(home: Jurisdiction = "US-TX", wages = 120000) {
   s.tenure = "renter";
   const a = s.filingUnit.adults[0];
   const lower = wages === 82000;
+  if (home === "US-WV") Object.assign(a, { wvDisabled: false, wvSurvivor: "none" });
+  if (home === "US-VA") a.vaDisabilityIncome = 0;
   a.age = lower ? 63 : 62;
   a.socialSecurityBenefits = { gross: 1000, taxable: 0, nontaxable: lower ? -7000 : -6000 };
   s.filingUnit.excessBenefitRepayment = { includedInPriorIncome: 5000, priorTaxDecrease: lower ? 1000 : 1050 };

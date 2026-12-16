@@ -72,7 +72,7 @@ async function exercise(page) {
   async function fits() {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Viewport overflow");
   }
-  for (const home of ["US-DE", "US-MD", "US-GA", "US-NC", "US-SC", "US-NY", "US-PA"]) {
+  for (const home of ["US-DE", "US-MD", "US-GA", "US-NC", "US-SC", "US-VA", "US-WV", "US-NY", "US-PA"]) {
     const pension = `${home.slice(3).toLowerCase()}Pension`;
     const senior = structuredClone(owner);
     senior.home = home;
@@ -166,6 +166,33 @@ async function exercise(page) {
       await field("annualQualifyingPension-1").blur();
       assert.equal((await share()).filingUnit.adults[0].ncPension, "unclassified");
       await select("ncPension-1", "ordinary");
+    }
+    if (home === "US-VA") {
+      await fill("vaDisabilityIncome-1", 1000);
+      await field("vaDisabilityIncome-1").blur();
+      assert.equal((await share()).filingUnit.adults[0].vaDisabilityIncome, 1000);
+    }
+    if (home === "US-WV") {
+      await select("wvDisabled-1", "false");
+      await select("wvSurvivor-1", "second");
+      assert.equal((await share()).filingUnit.adults[0].wvSurvivor, "second");
+      assert.equal((await share()).filingUnit.adults[0].wvDisabled, false);
+      await topic("Home");
+      await level("Advanced");
+      await select("tenure", "owner");
+      await fill("annualPropertyBill", 1500);
+      await field("annualPropertyBill").blur();
+      await fill("wvSctcTax", 200);
+      await field("wvSctcTax").blur();
+      assert.equal((await share()).homeOverrides.wvSctcTax, 200);
+      await topic("Retirement");
+      await fill("wvHeptcOtherIncome", 10000);
+      await field("wvHeptcOtherIncome").blur();
+      assert.equal((await share()).filingUnit.wvHeptcOtherIncome, 10000);
+      await topic("Home");
+      await level("Advanced");
+      await fits();
+      await select("tenure", "renter");
     }
     if (home === "US-DE") {
       await select("deDisabled-1", "false");

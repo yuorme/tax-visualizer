@@ -1,4 +1,4 @@
-import { attainedAge } from "../../../../../contracts/household.ts";
+import { attainedAge, federallyClaimable } from "../../../../../contracts/household.ts";
 import type { StateTaxBase } from "../../../../../contracts/stages.ts";
 import { rows } from "../../../../federal/parameters.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
@@ -23,6 +23,7 @@ import { retirement } from "./retirement.ts";
 import { delawareAdjustments, retirementColumns } from "./seniors.ts";
 import { careWageAdditions } from "./south-carolina-care.ts";
 import { virginiaCareDeduction } from "./virginia-care.ts";
+import { virginiaRetirement, westVirginiaRetirement } from "./virginia-retirement.ts";
 
 const conforming = { section125: true, traditional401k: true, roth401k: false };
 
@@ -430,7 +431,7 @@ export function southCarolina(context: BaseRuleContext): readonly StateTaxBase[]
   ];
 }
 
-export function virginia(context: BaseRuleContext, claimAge = true): readonly StateTaxBase[] {
+export function virginia(context: BaseRuleContext, claimAge = true, election?: number): readonly StateTaxBase[] {
   const income = ordinary(context, true);
   const { input, program } = context;
   const p = program.params;
@@ -475,7 +476,13 @@ export function virginia(context: BaseRuleContext, claimAge = true): readonly St
   const ageLines: Record<string, number> = {};
   let ageDeduction = 0;
   let ageExemptions = 0;
-  if (claimAge && p["age-deduction"]) {
+  if (program.program === "va-resident-base-v2") {
+    const adjusted = virginiaRetirement(context, claimAge, election);
+    deduction += adjusted.premium;
+    Object.assign(ageLines, adjusted.lines);
+    ageDeduction = adjusted.total;
+    ageExemptions = adjusted.exemptions;
+  } else if (claimAge && p["age-deduction"]) {
     const age = group(p["age-deduction"], "age-deduction");
     const eligible = input.filingUnit.adults.filter(a => attainedAge(a) >= number(age, "minimum-age", "years"));
     if (eligible.length) {
@@ -518,9 +525,14 @@ export function virginia(context: BaseRuleContext, claimAge = true): readonly St
   const base = rule
     ? applyCareRange(context, rule.params, virginiaCareDeduction(context, rule.params), build)
     : build(0);
+  const mask = ageLines.disabilityElection;
   return [
     ageExemptions
-      ? { ...base, unitId: `${base.unitId}:age`, returnLines: { ...base.returnLines, claimsAge: 1 } }
+      ? {
+          ...base,
+          unitId: `${base.unitId}:age${mask ? `:disability-${mask}` : ""}`,
+          returnLines: { ...base.returnLines, claimsAge: 1 },
+        }
       : base,
   ];
 }
@@ -544,17 +556,23 @@ export function westVirginia(context: BaseRuleContext): readonly StateTaxBase[] 
         )
       : 0;
   const perPerson = number(p, "per-person-exemption", "USD/year");
+  const modifications =
+    program.program === "wv-resident-base-v2" ? westVirginiaRetirement(context, exclusion) : undefined;
+  const subtractions = exclusion + (modifications?.total ?? 0);
   return [
     makeBase(
       input,
       {
         ...income,
-        taxableStartingIncome: income.adjustedGrossIncome - exclusion,
-        subtractions: income.subtractions + exclusion,
+        taxableStartingIncome: income.adjustedGrossIncome - subtractions,
+        subtractions: income.subtractions + subtractions,
         deduction: byStatus(p, "standard-deduction", status),
-        exemptions: dependentExemptions(input, perPerson, perPerson),
+        exemptions:
+          modifications && input.filingUnit.adults.some(federallyClaimable)
+            ? number(p, "dependent-filer-exemption", "USD/year")
+            : dependentExemptions(input, perPerson, perPerson) + (modifications?.exemption ?? 0),
       },
-      { lowIncomeEarnedIncomeExclusion: exclusion },
+      { lowIncomeEarnedIncomeExclusion: exclusion, ...modifications?.lines },
     ),
   ];
 }
