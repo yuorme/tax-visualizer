@@ -65,7 +65,9 @@ test(`${label} files match collector commit e5c15f6 byte for byte, except review
       const seniors = file.path.endsWith("/GA.yaml") || file.path.endsWith("/NC.yaml");
       assert.equal(
         file.change,
-        reviewed + (care ? "; #765 dependent care" : "") + (seniors ? "; #843 seniors" : ""),
+        reviewed +
+          (care ? "; #765 dependent care" : "") +
+          (seniors ? "; #843 seniors" : file.path.endsWith("/DE.yaml") ? "; #856 seniors" : ""),
         file.path,
       );
       changed.push(file.path);

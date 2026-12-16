@@ -16,6 +16,7 @@ import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts"
 import { CoverageError, covered, number } from "./federal/parameters.ts";
 import { type ScoredElection, selectElection } from "./household/elections.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
+import { neMedicalWorkers } from "./household/midwest-seniors.ts";
 import {
   checkSeniorRebates,
   priceSeniorElection,
@@ -143,7 +144,7 @@ function calculateBar(
     scenario.homeOverrides?.propertyReliefAlreadyIncluded === false;
   const ownerRelief = senior || grossWisconsin || ["US-GA", "US-NC", "US-SC"].includes(jurisdiction);
   const seniorProgram =
-    ownerRelief || jurisdiction === "US-CA" || jurisdiction === "US-CO" || jurisdiction === "US-MO"
+    ownerRelief || ["US-CA", "US-CO", "US-HI", "US-MO"].includes(jurisdiction)
       ? seniorHouseholdProgram(data, filingUnit)
       : undefined;
   const freezeAge =
@@ -154,6 +155,12 @@ function calculateBar(
   const mayHaveOwnerRelief =
     freezeAge === undefined
       ? ownerRelief ||
+        (jurisdiction === "US-HI" &&
+          seniorProgram &&
+          (!scenario.seniorResidence ||
+            filingUnit.adults.some(
+              a => a.hiDisability || a.age >= number(seniorProgram.params, "first-county-age", "years"),
+            ))) ||
         // The working-age launch proxy assumes no base transfer. An explicit gross bill
         // overrides that assumption and is always repriced in priceWestReturn.
         (jurisdiction === "US-CA" &&
@@ -251,7 +258,10 @@ function calculateBar(
         : priceSeniorElection(scenario, data, inputs, federalData, jurisdictionInputs =>
             selectElection({
               scenario,
-              workers: workers.value,
+              workers:
+                jurisdiction === "US-NE"
+                  ? neMedicalWorkers(scenario, workers.value, jurisdictionInputs)
+                  : workers.value,
               quantities,
               jurisdictionInputs,
               data,
@@ -410,11 +420,12 @@ export function calculateHousehold(raw: UsScenario, data: UsYearData, options: H
     }
   }
   const overrideClaim = options.ksHomestead?.year === scenario.year ? options.ksHomestead.claim : undefined;
-  const { ksPriorYearRefundAwarded, ksRefundAdvance } = scenario.homeOverrides ?? {};
+  const { ksPriorYearRefundAwarded, ksRefundAdvance, ksHomestead } = scenario.homeOverrides ?? {};
   const ksClaim =
     scenario.home === "US-KS" &&
-    (overrideClaim || ksPriorYearRefundAwarded !== undefined || ksRefundAdvance !== undefined)
+    (overrideClaim || ksHomestead || ksPriorYearRefundAwarded !== undefined || ksRefundAdvance !== undefined)
       ? ksClaimSchema.parse({
+          ...ksHomestead,
           ...(ksPriorYearRefundAwarded !== undefined && { priorYearRefundAwarded: ksPriorYearRefundAwarded }),
           ...(ksRefundAdvance !== undefined && { refundAdvance: ksRefundAdvance }),
           ...overrideClaim,

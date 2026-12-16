@@ -1,0 +1,1552 @@
+Title: 2026 Individual Income Tax Instruction Booklet Rev. 9-2-26
+URL: https://www.ksrevenue.gov/pdf/ip26.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: 7d93bff727570552760dde312b7d8e6fc1bbce66972799144af3855edcf06f5c
+Publication date modified: 2026-10-20
+PDF pages: 6-19 of 36
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 36 ---
+
+Page 6
+K-40 Instructions
+TAXPAYER INFORMATION
+Complete all information at the top of the K-40 by printing neatly.
+If your name or address changed, or if you are filing with or for a
+deceased taxpayer, indicate so by marking the appropriate boxes.
+AMENDED RETURN
+If you are filing an amended return for 2026, mark the box that
+states the reason. Note: You cannot amend to change your filing
+status from “joint” to “separate” after the due date of the return.
+FILING STATUS
+Your Kansas filing status must be the same as your federal filing
+status. If your federal filing status is Qualifying Widow(er) with
+Dependent Child, check the Head of Household box. If you and
+your spouse file a joint federal return, you must file a joint Kansas
+return, even if one of you is a nonresident. If you each file separate
+federal returns, you must file separate Kansas returns.
+RESIDENCY STATUS
+Check the appropriate box for your residency status (see page 3
+for definitions). If you mark the Part-year resident box, enter the
+dates that you lived in Kansas and complete Schedule S, Part B.
+Nonresidents must also complete Part B of Schedule S.
+EXEMPTIONS AND DEPENDENTS
+If your filing status is married filing joint, check the box to indicate
+filing status, enter 2 in the box for the number of exemptions and
+$18,320 in the amount box.
+If your filing status is single, married filing separate or head of
+household, check the box to indicate filing status, enter one in the
+box for number of exemptions and $9,160 in the amount box.
+If your filing status is Head of Household, you are allowed an
+additional exemption of $2,320. Enter $2,320 in the amount box. If
+not, leave blank.
+Enter the number of dependents claimed on your federal return.
+Multiply that number by $2,320 and enter that total in the amount
+box. If you are claimed as a dependent by another taxpayer, enter
+“0” in the number of dependents box.
+ADDITIONAL EXEMPTIONS
+Dependent Children
+Enter the number of children you may claim as a dependent who
+were born in this tax year in the first box, multiply by $2,320 and
+enter result in the space provided.
+Stillborn Births
+An exemption is allowed for the parent(s) of a child who is stillborn
+during this tax year. An exemption of $2,320 is allowed for the birth of
+a child that does not result in a live birth (known as a stillbirth). Enter
+the total number of exemptions in the first box, multiply by $2,320
+and enter result in the space provided.
+Disabled Veteran
+Any individual who has been honorably discharged from active
+service in any branch of the armed forces of the United States and
+who is certified by the United States department of veterans affairs
+or its successor to be in receipt of disability compensation at the
+100% rate, if the disability is permanent and was sustained through
+military action or accident or resulted from disease contracted
+while in such active service, such individual shall be allowed an
+additional Kansas exemption of $2,320 for tax year 2025 and all tax
+years thereafter. Enter the number of disabled veterans, multiply by
+$2,320 and enter result in the space provided.
+Sum the number of exemptions and enter in the Total Kansas
+Exemptions box.
+Sum the exemption dollar amounts and enter the result in the Total
+Kansas Exemption Amount box.
+In the spaces provided, enter the name, date of birth, relationship,
+and Social Security number of each person you claimed as a
+dependent (do not include you or your spouse). If additional space
+is needed, enclose a separate schedule.
+INCOME
+LINES 1 through 3: Complete these line items as indicated on
+Form K-40. If any are negative numbers, shade the minus [–] sign in
+the box to the left of the negative number. Note: Many taxpayers will
+not have modifications. If you do not, skip line 2 and enter amount
+from line 1 on line 3. If, however, you have income that is taxable at
+the federal level but not taxable to Kansas, or income that is exempt
+from federal but taxable to Kansas, you must complete Part A of
+Schedule S.
+DEDUCTIONS
+LINE 4 (Standard deduction or itemized deductions): If you did
+not itemize your deductions on your federal return, you may choose
+to itemize your deductions or claim the standard deduction on your
+Kansas return whichever is to your advantage. If you itemized on your
+federal return, you may either itemize or take the standard deduction
+on your Kansas return, whichever is to your advantage. If you are
+married and file separate returns, you and your spouse must use
+the same method of claiming deductions – if one of you itemize, the
+other must also itemize.
+Kansas Standard Deduction
+The following amounts will be the standard deduction for most
+people to enter on line 4:
+Single......................................................... $3,605
+Married Filing Joint .................................... $8,240
+Head of Household .................................... $6,180
+Married Filing Separate ............................. $4,120
+If you or your spouse is over 65 and/or blind, complete
+WORKSHEET for Standard Deduction for People 65 or Older and/
+or Blind, to determine your standard deduction.
+WORKSHEET - Standard Deduction for People 65 or Older and/or Blind
+Check if: You were 65 or older o Blind o
+Spouse was 65 or older o Blind o
+Filing status: Boxes checked: Enter on line 4:
+Single 1 $ 4,455
+2 $ 5,305
+Married Filing Joint 1 $ 8,940
+2 $ 9,640
+3 $10,340
+4 $11,040
+Married Filing Separate 1 $ 4,820
+2 $ 5,520
+3 $ 6,220
+4 $ 6,920
+Head of Household 1 $ 7,030
+2 $ 7,880
+
+--- PDF page 7 of 36 ---
+
+Page 7
+Kansas Itemized Deductions
+You may itemize your deductions on your Kansas return even
+if you did not itemize your deductions on your federal return. To
+compute your Kansas itemized deductions you must complete
+Kansas Schedule A.
+LINE 5 (Exemption allowance): From Total Kansas Exemption
+Amount, front of form K-40.
+LINE 6 (Total deductions): Add lines 4 and 5 and enter result.
+LINE 7 (Taxable income): Subtract line 6 from line 3; if less than
+zero, enter 0.
+TAX COMPUTATION
+LINE 8 (Tax): If line 7 is $100,000 or less, use the Tax Tables
+beginning on page 27 to find the amount of your tax. If line 7 is
+more than $100,000, you will need to use the Tax Computation
+Worksheet on page 34 to compute your tax.
+If you are filing as a resident, skip lines 9 and 10 and proceed
+to line 11. If you are filing as a nonresident, you must complete
+Part B of Schedule S.
+LINE 9 (Nonresident percentage): Enter the percentage from
+Schedule S, line B23. If 100%, enter 100.0000.
+LINE 10 (Nonresident tax): Multiply line 8 by the percentage on
+line 9 and enter the result on line 10.
+LINE 11 (Kansas tax on lump sum distributions): If you
+received income from a lump sum distribution and there was a
+federal tax imposed on this income in accordance with federal IRC
+Section 402(e), then you are subject to Kansas tax on your lump
+sum distribution. If you are a resident, enter 13% of the federal tax
+on your lump sum distribution (from federal Form 4972) on line 11.
+If a nonresident, leave line 11 blank.
+If you are paying federal tax on a lump sum distribution received
+from the Kansas Public Employees’ Retirement System (KPERS),
+prorate the federal tax. Divide the Kansas taxable portion of the
+distribution (accumulated interest plus contributions made since July
+1, 1984 that have not been previously added back on your Kansas
+income tax returns) by the total portion of the distribution.
+LINE 12 (Total income tax): If you are filing as a resident, add
+lines 8 and 11 and enter result on line 12. If you are filing this return
+as a nonresident, enter the amount from line 10 on line 12.
+CREDITS
+LINE 13 (Credit for taxes paid to other states): If you paid
+income tax to another state, you may be eligible for a credit against
+your Kansas tax liability. If you had income from a state that has no
+state income tax, make no entry on line 13.
+If you are eligible for a tax credit paid to another state, the credit
+amount cannot exceed the tax liability shown on the other state’s tax
+return and the income derived from the other state must be included
+in your Kansas adjusted gross income (KAGI), line 3 of Form K-40.
+The tax liability is NOT the amount of tax withheld for the other state.
+Important—To receive a credit for taxes paid to another state, you
+must enclose a copy of the other state(s) tax return and supporting
+schedules with Form K-40. Copies of the other state’s W-2 forms
+are NOT acceptable.
+The amount of income tax paid to another state by an S corporation
+or partnership that is included in Kansas adjusted gross income of a
+resident individual, resident estate or resident trust who is a member,
+shareholder, or partner of such, S corporation or partnership, shall
+be considered income tax paid to another state by such resident
+individual, resident estate, or resident trust.
+Foreign Tax Credit. As used in this section, state means any
+state of the United States, District of Columbia, Puerto Rico, any
+territory or possession of the United States and any foreign country
+or political subdivision of a foreign country. The Kansas credit for
+foreign taxes is first limited to the difference between the actual tax
+paid to the foreign country and the foreign tax credit allowed on your
+federal return. If you claimed the foreign tax paid as an itemized
+deduction on your federal return, no credit is allowed in this section.
+Important—If claiming a foreign tax credit, and you completed federal
+Form 1116, enclose a copy with your Kansas return.
+Worksheet for Foreign Tax Credit
+2026 tax paid to the foreign country ..................... $ ______________
+LESS: Federal foreign tax credit allowed.............. $ ______________
+EQUALS: Kansas foreign tax limitation. Enter this
+amount on line 1 of the other state’s tax credit
+worksheet for your Kansas residency status ........ $ ______________
+Taxes Paid to Other States by Kansas Residents
+If you are a Kansas resident you may claim this credit if: 1) your
+KAGI (line 3) includes income earned in the other state(s); and 2)
+you were required to pay income tax to the other state(s) on that
+income. Important—Your credit is NOT the amount of tax withheld in
+the other state(s); it is determined from the “Worksheet for Residents”
+that follows. Complete the tax return(s) for the other state(s) and
+the income or earnings tax return filed with any local jurisdiction. If
+a return was not required for the local jurisdiction, complete a local
+return showing the amount of tax paid to the local jurisdiction and
+include it with your K-40 before using the worksheet.
+The amount of income tax paid to another state includes tax paid
+to that state and to any local political subdivision.
+If you paid taxes to more than one state, complete a worksheet
+for each state, combine the results, and enter the total on line 13 of
+your Form K-40.
+Worksheet for Residents
+1. 2026 income tax that was actually paid to the
+other state (including political subdivisions
+thereof) ........................................................... $ ______________
+2. Total Kansas income tax (line 12, Form K-40) $ ______________
+3. Total income derived from other state and
+included in KAGI ............................................. $ ______________
+4. KAGI (line 3, Form K-40) ................................ $ ______________
+5. Percentage limitation (divide line 3 by line 4) ____________ %
+6. Maximum credit allowable (multiply line 2 by
+line 5) .............................................................. $ ______________
+7. Credit for taxes paid to the other state. Enter
+the lesser of line 1 or line 6 here and on line
+13, Form K-40. ................................................ $ ______________
+Taxes Paid to Other States by Part-Year
+Residents that file as Nonresidents
+If filing as a nonresident of Kansas you may claim this income
+tax credit if:
+• you were a Kansas resident for part of the year;
+• your total income reported to Kansas includes income earned in
+the other state while you were a Kansas resident; and,
+• you were required to pay taxes on that other state’s income.
+Complete the following worksheet to determine your credit. If
+your credit is based on taxes paid to more than one state, complete
+a worksheet for each state, combine the results, and enter the total
+on line 13, Form K-40.
+
+--- PDF page 8 of 36 ---
+
+Worksheet for Part-Year Residents filing as Nonresidents
+1. 2026 tax that was paid to the other state ............ $ _____________
+2. Total income tax (line 12, Form K-40) ................ $ _____________
+3. Other state’s adjusted source income.
+(In many states the adjusted source income
+is reported on an income allocation schedule,
+which should show the amount to enter here) ..... $ _____________
+4. Modified Kansas source income (line B21,
+Part B of Schedule S) ......................................... $ _____________
+5. Income earned in the other state while a
+Kansas resident (amount of adjusted source
+income in the other state for which you are
+taking a tax credit and included in your
+Kansas adjusted gross income KAGI) ................ $ _____________
+6. Percentage limitation (divide line 5 by line 3) ..... ___________ %
+7. Other state’s tax applicable to income
+reported to Kansas (multiply line 1 by line 6) ...... $ _____________
+8. Percentage limitation (divide line 5 by line 4) ..... ___________ %
+9. Maximum credit allowable (multiply line 2 by
+line 8) .................................................................. $ _____________
+10. Credit for taxes paid to the other state (enter
+the lesser of line 7 or line 9; enter also on
+line 13, Form K-40) ............................................. $ _____________
+Individuals claiming any of the following income tax credits must
+have a valid Social Security Number (SSN) for the entire year in
+which tax credits are claimed. A valid SSN is also required for each
+individual being claimed as a dependent, and spouse if married
+filing joint.
+LINE 14 (Credit for child and dependent care expenses): This
+credit is available to residents only - nonresidents and part-year
+residents are not eligible. Multiply amount of credit allowed on (federal
+Form 2441) by 50% and enter the result on line 14.
+LINE 15 (Other credits): Enter the total of all tax credits for which
+you are eligible. In claiming credits, you must complete and enclose
+the applicable schedule(s) with your Form K-40.
+Apprenticeship Credit ............................................................................ K-24
+Affordable Housing Tax Credit ............................................................... K-25
+Aviation / Aerospace Tax Credit ............................................................. K-26
+Kansas Housing Investor Credit ............................................................ K-27
+Attracting Powerful Economic Expansion Tax Credit............................. K-28
+Short Line Railroad Tax Credit............................................................... K-29
+Angel Investor Credit ............................................................................. K-30
+Center for Entrepreneurship Credit ....................................................... K-31
+Business and Job Development (for carry forward use only) ....................... K-34
+Historic Preservation Credit ................................................................... K-35
+Disabled Access Credit ......................................................................... K-37
+Eisenhower Foundation Credit .............................................................. K-43
+Disability Employment Credit................................................................. K-44
+Friends of Cedar Crest Association Credit ............................................ K-46
+Adoption Credit ...................................................................................... K-47
+Technology Enabled Fiduciary Financial Institutions Credit .................. K-48
+Research and Development Credit ....................................................... K-53
+Venture and Local Seed Capital Credit (for carry forward use only) ............. K-55
+Child Daycare Assistance Credit ............................................................ K-56
+High Performance Incentive Program (HPIP) Credit ............................. K-59
+Community Service Contribution Credit ................................................ K-60
+Individual Development Account Credit................................................. K-68
+Kansas Targeted Employment Credit .................................................... K-69
+Low Income Student Scholarship Credit ............................................... K-70
+Storage and Blending Equipment Credit (for carry forward use only) ........... K-82
+Electric Cogeneration Facility Credit (for carry forward use only) ................. K-83
+Kansas Community College and Technical College Contribution Credit .. K-84
+Owners Promoting Employment Across Kansas (PEAK) Credit ........... K-88
+Rural Opportunity Zone Credit............................................................... K-89
+Teacher’s Purchases of School and Classroom Supplies Tax Credit .... K-91
+Commercial Restoration and Preservation Credit ................................. K-92
+Kansas Workforce Retention Credit ...................................................... K-93
+Kansas Pregnancy Resource Act Credit ............................................... K-94
+Ethanol Retailer Tax Credit ................................................................... K-101
+Lockable Gun and Ammunition Storage Credit .................................... K-102
+LINE 16 (Subtotal): Subtract lines 13, 14 and 15 from line 12
+and enter the result.
+LINE 17 (Earned income tax credit (EITC)): This credit is for
+residents only – not part-year residents or nonresidents – and is a
+percentage of the federal EITC. Complete the following worksheet
+to determine your Kansas credit amount. Important—If you choose
+to have the IRS compute your federal EITC and do not receive the
+information from the IRS before the deadline to file your Kansas
+return, you should complete Form K-40 without the credit and pay
+any amount you owe. Once the IRS sends you the completed EITC
+figures, you may then file an amended Kansas return to claim the
+credit. See Amending Your Return on page 5.
+Earned Income Tax Credit (EITC) Worksheet
+1. Federal EITC (from your federal tax return) .. $ ______________
+2. Kansas EITC (multiply line 1 by 17%) ........... $ ______________
+3. Enter amount from line 16 of Form K-40 ....... $ ______________
+4. Total (subtract line 3 from line 2) ................... $ ______________
+If line 4 is a positive figure, enter the amount from line 3 above on line 17
+of Form K-40. Then enter amount from line 4 on line 22 of Form K-40.
+If line 4 is a negative figure, enter the amount from line 2 above on line 17
+of Form K-40. Then enter zero (0) on line 22 of Form K-40.
+LINE 18 (Total tax balance): Subtract line 17 from line 16 and
+enter result (cannot be less than zero).
+WITHHOLDING AND PAYMENTS
+LINE 19 (Kansas income tax withheld): Add the Kansas
+withholding amounts shown on your W-2 forms and/or 1099 forms
+and enter the total on line 19. The Department of Revenue does not
+require that you enclose copies of W-2s or 1099s with Form K-40,
+but reserves the right to request them at a later date.
+If you have not received a W-2 form from your employer by January
+31, or if the form you received is incorrect, contact your employer.
+LINE 20 (Estimated tax paid): Enter the total of your 2026
+estimated tax payments plus any 2025 overpayment you had credited
+forward to 2026.
+LINE 21 (Amount paid with Kansas extension): Enter the
+amount paid with your request for an extension of time to file.
+LINE 22 (Refundable portion of earned income tax credit
+(EITC)): If you have a refundable credit amount shown on line 4 of
+your EITC Worksheet, enter that amount on line 22.
+LINE 23 (Refundable portion of tax credits): Enter the
+refundable portion of all other tax credits. Enclose a copy of the
+schedule(s) with your return.
+LINE 24 (Payments remitted with original return): Use this line
+ONLY if you are filing an amended K-40 for the 2026 tax year. Enter
+the amount of money you remitted to the Department of Revenue
+with your original 2026 return. Also include the amount of a pending
+debit transaction you may have scheduled with your original return.
+LINE 25 (Credit for taxes paid on the K-120S): Enter the “Kansas
+tax at 5.58%” paid on your behalf by each electing pass through entity
+in which you are a partner, shareholder or member. This amount can
+be found on Form K-9, Statement of Partnership or S Corporation
+Tax Paid, Part C. Enclose all form K-9’s with the filing of your Kansas
+individual income tax return.
+Page 8
+
+--- PDF page 9 of 36 ---
+
+Page 9
+LINE 26 (Overpayment from original return): Use this line ONLY
+if you are filing an amended K-40 for the 2026 tax year. Enter the
+amount of overpayment shown on your original return. Since the
+amount on this line had been either refunded or credited forward, this
+will be a subtraction entry. Negative numbers will not be accepted.
+LINE 27 (Total refundable credits): Add lines 19 through 25 and
+subtract line 26. Enter result on line 27.
+BALANCE DUE
+LINE 28 (Underpayment): If your tax balance on line 18 is greater
+than your total credits on line 27, enter the difference on line 28.
+If the amount on line 28 is not paid by the due date, penalty and
+interest will be added (see rules outlined for lines 29 and 30).
+Extension of Time to File Your Return. Interest is due on any
+delinquent tax balance, even if you have been granted an extension
+of time to file the return. If 90% of your tax liability is paid on or before
+the original due date of your return, an automatic extension is applied
+and no penalty is assessed.
+LINE 29 (Interest): Using the amount on line 28, compute interest
+at .6667% per month or 8% per annum (or portion thereof) from the
+original due date of the return.
+LINE 30 (Penalty): Using the amount on line 28, compute penalty
+at 1% per month (or fraction thereof) from the original due date of
+the return. The maximum penalty is 24%.
+LINE 31 (Estimated tax penalty): An estimated tax penalty may
+be due if the total of your withholding (line 19 and tax credits lines 22
+and 23) subtracted from line 18 is $500 or more. Complete Schedule
+K-210 to determine the penalty amount to enter on line 31. There are
+two exceptions: 1) if withholdings and/or estimated payments (lines
+19 and 20) equal or exceed 100% of the prior year’s tax liability (line
+19 from last year’s return) or, 2) if your withholdings and/or estimated
+payments (lines 19 and 20) equal or exceed 90% of this year’s total
+income tax (line 18). Important—If at least two-thirds of your income
+is from farming or fishing, mark an “X” in the box on line 31. The
+K-210 is available on our website at ksrevenue.gov.
+LINE 32 (Amount you owe): Add lines 28 through 31 and enter
+the total on line 32. This amount should be paid in full with the
+return. A balance due of less than $5 need not be paid. You may
+make a donation to any or all of the contribution programs on lines
+35 through 42, even if you have a balance due. Just add these
+amounts to your tax and write one check for the total of tax due and
+your contribution(s).
+The Department of Revenue offers three options to pay your Kansas
+income tax: credit card, direct payment, or check/money order.
+Credit Card
+Payment by credit card is available online through third-party
+vendors. Visit our Electronic Services website at https://www.
+ksrevenue.gov/taxpayment.html for a current list of vendors
+authorized to accept individual income tax payments for Kansas. A
+convenience fee, based on the amount of tax you are paying, will
+be charged.
+Direct Payment
+If you choose WebFile or IRS e-File to file your Kansas return,
+Direct Payment is an option during the filing process to pay your
+balance due. Electronic payments can also be made if you file a
+paper return by calling 785-368-8222; or log into our KDOR Customer
+Service Center at https://www.ksrevenue.gov/eservices.html for
+an online transaction.
+When you select Direct Payment and provide your bank routing
+number and account number, you are authorizing the Department
+of Revenue to initiate an electronic payment from your account for
+payment of your balance due. Direct Payment allows you to file now,
+pay later – For example, if you file your return on March 20 and elect
+Direct Payment, you can have your bank account debited on the due
+date (see When to File on page 4).
+With Direct Payment, you are also assured that your payment
+is made on time. Direct payment authorizations on returns filed by
+midnight of the due date (see page 4) are considered to be timely
+paid. Important—You should check with your financial institution to
+be sure they allow an electronic debit (withdrawal) from your account.
+Direct Payment saves time – no check to write and no voucher to
+complete and mail. If you need to revoke this payment authorization,
+you must notify the Department of Revenue at 785-368-8222 by 4:00
+PM, two business days before the scheduled payment date.
+Check or Money Order
+If you choose to pay by check or money order, you must complete
+and submit Form K-40V with your payment. Write the last 4
+digits of your Social Security number on your check or money order
+(example: XXX-XX-1234), ensure it contains a valid telephone
+number, and make it payable to Kansas Income Tax. If making a
+payment for someone else (i.e., daughter, son, parent), write that
+person’s name, telephone number, and last 4 digits of their Social
+Security number (as shown in the example above) on the check. DO
+NOT send cash. DO NOT staple or tape your payment to the K-40V
+or K-40 – instead, enclose it loosely with your return.
+Returned checks: A fee of $30.00 plus costs for a registered letter
+will be charged on all returned checks.
+OVERPAYMENT
+LINE 33 (Overpayment): If your tax balance, line 18, is less than
+your total credits, line 27, enter the difference on line 33. Note: An
+overpayment less than $5 will not be refunded but may be carried
+forward as a credit to next year’s return (line 34), or contributed to
+any of the donation programs on lines 35 through 42.
+LINE 34 (Credit forward): Enter the portion of line 33 you wish
+to have applied to your 2027 Kansas estimated income tax (must be
+$1 or more). If the amount is less than $5, you may carry it forward
+to 2027 as an additional credit, even if you do not make estimated
+tax payments. Additionally, you may make voluntary contributions to
+any of the donation programs listed on lines 35 through 42 – see the
+following instructions. Your contribution(s) will reduce your refund
+or increase the amount you owe.
+EXAMINATION ADJUSTMENT: If your overpayment is decreased
+due to an adjustment to your return, any contributions you have made
+will be reduced by that amount. If your overpayment is increased, your
+contribution amount(s) will remain the same.
+LINE 35 (Chickadee checkoff): Contributions to the Chickadee
+Checkoff Program are allocated to programs focused on species,
+habitat, outreach, and education. These programs allow us to address
+multiple objectives within our State Wildlife Action Plan. Specific
+projects include:
+• Assess and monitor populations of Kansas Species of Greatest
+Conservation Need.
+• Assess impacts of development actions on endangered species.
+• Fund experiential learning opportunities for elementary, middle,
+and high school students.
+• Preparation and publication of education materials
+• Support citizen science and watchable wildlife opportunities
+• To contribute, enter $1 or more on line 35.
+• For more information visit https://chickadeecheckoff.com/
+
+--- PDF page 10 of 36 ---
+
+LINE 36 (Meals on Wheels contribution program for senior
+citizens): Contributions are used solely for the purpose of funding the
+senior citizens Meals On Wheels program. The meals are prepared
+by a dietary staff and delivered by volunteers. The objective of
+the program is to prevent deterioration of the elderly and disabled
+individuals in the community, thus making it possible for them to
+live independently in their own homes for as long as possible. The
+friendly visit with the volunteers is socially helpful and daily visits are
+important in case of an emergency situation. To contribute, enter $1
+or more on line 36.
+LINE 37 (Kansas breast cancer research fund): This fund is
+devoted to ending suffering and death from breast cancer. Every
+dollar collected stays in Kansas to bring the latest in prevention, early
+detection, diagnosis, and treatment. Research is conducted at the
+University of Kansas Cancer Center. With hopes of finding a cure,
+these donations are used to help save lives and significantly enhance
+the health of Kansans living with breast cancer. To contribute, enter
+$1 or more on line 37.
+LINE 38 (Military emergency relief fund): Contributions will be
+used to help military families with the cost of food, housing, utilities
+and medical services incurred while a member of the family is on
+active military duty. To contribute, enter $1 or more on line 38.
+LINE 39 (Kansas hometown heroes fund): All contributions
+are used solely for the purpose of advocating and assisting Kansas
+Veterans, dependents and survivors ensuring they receive all federal
+and state benefits they have earned. To contribute, enter $1 or more
+on line 39.
+LINE 40 (Kansas creative arts industry fund): The creative arts
+industry makes a significant impact on communities across Kansas
+every day. All money generated from this fund helps the Kansas
+Creative Arts Industries Commission (KCAIC) support this important
+industry. Together, the KCAIC and Kansas arts organizations are
+leveraging the creative arts to grow the Kansas economy, create
+jobs and better the state. To contribute, enter $1 or more on line 40.
+LINE 41 (School district contribution fund): Contributions to
+this fund help finance education for students in school districts across
+Kansas. Your donation of $1 or more will go to the school district of
+your choice by entering the three-digit school district number in the
+spaces provided in line 41. Visit our website at ksrevenue.gov for
+a list of school districts within Kansas.
+LINE 42 (Kansas Historic Site contribution fund): The funds for
+each Kansas Historic site are used for the operation, maintenance,
+and preservation of the site. Contributions to this fund are allocated
+accordingly based on the taxpayer’s choosing. To contribute, enter
+$1 or more on line 42 and also indicate the appropriate historic site
+number ____. (See corresponding number next to each historic site
+listed below and enter the number for the historic site you wish your
+donation to be credited towards here). For a complete list of Kansas
+Historic Sites see below. For a detailed description of each historic
+site, follow link. https://www.ksrevenue.gov/hsdescription.html
+1. Constitution Hall ............................................Lecompton, Douglas County
+2. Cottonwood Ranch.............................................Studley, Sheridan County
+3. First Territorial Capitol ..........................................Fort Riley, Geary County
+4. Fort Hays....................................................................... Hays, Ellis County
+5. Goodnow House ..................................................Manhattan, Riley County
+6. Grinter Place ...............................................Kansas City, Wyandotte County
+7. Hollenberg Pony Express Station ................ Hanover, Washington County
+8. John Brown Museum ......................................Osawatomie, Miami County
+9. Kaw Mission State Historic Site .................... Council Grove, Morris County
+10. Last Chance Store State Historic Site .......... Council Grove, Morris County
+11. Marais des Cygnes Massacre .............. Trading Post vicinity, Linn County
+12. Mine Creek Civil War Battlefield ............. Pleasanton vicinity, Linn County
+13. Pawnee Indian Museum ........................ Republic vicinity, Republic County
+14. Pawnee Rock State Historic Site ................ Pawnee Rock, Barton County
+15. Red Rocks, home of the William Allen White Family........ Emporia, Lyon County
+16. Shawnee Indian Mission........................................Fairway, Johnson County
+17. Charles Curtis House State Historic Site ........... Topeka, Shawnee County
+LINE 43 (Refund): Add lines 34 through 42 and subtract from line
+33. This is your refund amount. If line 43 is less than $5 it will not be
+refunded, however, you may carry it forward to be applied to your
+2026 Kansas income tax liability (enter the amount on line 34). If you
+carry it forward, remember to claim it as an estimated payment on
+your 2026 return. Or, you may apply a refund less than $5 to one of
+the donation programs on lines 35 through 42.
+If you file a paper K-40, you need to allow 16 weeks from the
+date you mail it to receive your refund. Errors, inaccurate forms,
+photocopied forms, or incomplete information will delay processing
+even longer. For a fast refund – file electronically! See back cover.
+Refund Set-off Program
+Kansas law provides that if you owe any delinquent debt (state
+or federal tax, child support, student loans, etc.) to a Kansas state
+agency, municipality, municipal court or district court; to the IRS; or,
+to the Missouri Department of Revenue, your income tax refund will
+be applied (set-off) to that delinquent debt. The set-off process will
+cause a 10 to 12 week delay to any remaining refund.
+Unless the debt is a Kansas tax debt, the Kansas Department
+of Revenue will not have access to who the debt is owed to or how
+much is owed. You must contact the debtor setoff department at
+785-296-4628 for that information.
+SIGNATURE(S)
+Signature: Your income tax return must be signed. You will not
+receive your refund if your return is not signed. Both taxpayers must
+sign a joint return even if only one had income. If the return is
+prepared by someone other than you, the preparer should also sign
+in the space provided.
+Returns filed on behalf of a decedent must be signed by the
+executor/executrix. If it is a joint return filed by the surviving spouse,
+indicate on the spouse’s signature line “Deceased” and the date of
+death. If a refund is due, enclose the required documents (see
+instructions for Deceased Taxpayers on page 5).
+Preparer authorization box: It may be necessary for the
+Department of Revenue to contact you with questions. By marking
+the box above the signature line, you are authorizing the director or
+director’s designee to discuss your return and enclosures with your
+tax preparer. If a paid preparer is completing your return, they must
+sign and provide their Preparer Tax Identification Number (PTIN).
+Mailing your return: Before mailing your income tax return, be
+sure you have:
+ completed all required information on the return;
+ written your numbers legibly in the spaces provided;
+ enclose Schedule S if you have a modification on line 2, if
+you filed as a nonresident or part-year resident
+ enclose Schedule A if you itemized your deductions for
+Kansas;
+ enclose Form K-40V if you are making a tax payment; and,
+ signed your return.
+NOTE: If your K-40 is filed with a Kansas address, do not include
+a copy of your federal return; however, keep a copy of it in case the
+Kansas Department of Revenue requests it at a later date. If your
+K-40 shows an address other than Kansas, you must enclose a
+copy of your federal return (1040, applicable Schedules A-F and
+Schedules 1-3).
+Page 10
+
+--- PDF page 11 of 36 ---
+
+PART A – MODIFICATIONS TO FEDERAL ADJUSTED
+GROSS INCOME
+Additions to Federal Adjusted Gross Income (AGI)
+If you have income that is not taxed or included on your federal return
+but is taxable to Kansas, complete lines A1 through A8.
+LINE A1: Enter interest income received, credited or earned during the
+taxable year from any state or municipal obligations such as bonds and
+mutual funds. Reduce the income by any related expenses (management
+or trustee fees, etc.) directly incurred in purchasing the state or political
+subdivision obligations. Do not include interest income on obligations
+of the state of Kansas or any Kansas political subdivision issued after
+12/31/87 or the following bonds exempt by Kansas law: Board of Regents
+Bonds for Kansas colleges and universities; Electrical Generation
+Revenue Bonds; Industrial Revenue Bonds; Kansas Highway Bonds;
+Kansas Turnpike Authority Bonds; and, Urban Renewal Bonds.
+If you are a shareholder in a fund that invests in both Kansas and other
+states’ bonds, only the Kansas bonds are exempt. Use the information
+provided by your fund administrator to determine the amount of taxable
+(non-Kansas) bond interest to enter here.
+LINE A2: Individuals affected are state employees, teachers, school
+district employees and other regular and special members of the Kansas
+Public Employees’ Retirement System (KPERS); and regular and special
+members of the Kansas Police and Firemen’s Retirement System, as
+well as members of the Justice and Judges Retirement System. Current
+employees: Enter amount you contributed from your salary to KPERS
+as shown on your W-2 form, typically box 14. Retired employees: If you
+are receiving KPERS retirement checks, the amount of your retirement
+income is subtracted on line A14. Make no entry on this line unless you
+also made contributions to KPERS during 2026 (for example, you retired
+during 2026). Lump Sum Distributions: If you received a lump sum KPERS
+distribution during 2026, include on line A2 your 2026 KPERS contributions
+and follow the instructions for line A25.
+LINE A3: If you have a Kansas expensing recapture amount from
+Schedule K-120EX, enter the amount on line A3 and enclose a copy of
+your completed K-120EX and federal Form 4562.
+LINE A4: Enter the amount of any charitable contribution claimed on
+your federal return used to compute Low Income Student Scholarship
+credit on Schedule K-70.
+LINE A5: Business interest expense carryforward deduction.
+(I.R.C. § 163(j)). Enter the amount of any interest expense paid or accrued
+in a previous tax year but allowed as a federal deduction pursuant to
+IRC §163 in the current tax year. Interest expense is considered paid
+or accrued only in the first taxable year the deduction would have been
+allowable if the limitation of IRC §163(j) did not exist.
+LINE A6: Unqualified withdrawals from first-time home buyer
+savings account. For all taxable years beginning after December 31,
+2021, enter the amount of any contributions to, or earnings from, a first-
+time home buyers savings account if distributions from the account were
+not used to pay for expenses or transactions authorized pursuant to K.S.A.
+58-4904, and amendments thereto, or were not held for the minimum
+length of time required pursuant to K.S.A. 58-4904, and amendments
+thereto. Contributions to, or earnings from, such account shall also
+include any amount resulting from the account holder not designating a
+surviving payable on death beneficiary pursuant to K.S.A. 58-4904(e),
+and amendments thereto.
+LINE A7: Unqualified withdrawals from an Adoption Savings
+Account. Enter on line A7, as an addition modification, the amount of
+any contributions to, or earnings from, an adoption savings account
+if distributions from the account were not used to pay for expenses
+or transactions authorized by law or were not held for the minimum
+length of time as required by K.S.A. 38-2504, and amendments
+thereto. Contributions to, or earnings from, such account shall also
+include any amount resulting from the account holder not designating
+a surviving payable on death beneficiary pursuant to K.S.A. 38-2504,
+and amendments thereto.
+LINE A8: Enter amounts for the following additions.
+• Federal Income Tax Refund. Generally, there will be no entry for this
+unless you amended your federal return for a prior year due to carry
+back of an investment credit or a net operating loss which resulted in
+you receiving a federal income tax refund in 2026 for that prior year.
+• Partnership, S Corporation or Fiduciary Adjustments. If you
+received income from a partnership, S corporation, joint venture,
+syndicate, estate or trust, enter your proportionate share of any
+required addition adjustments. The partnership, S Corporation, or
+trustee will provide you with the necessary information to determine
+these amounts.
+• Community Service Contribution Credit. Charitable contributions
+claimed on your federal return or your Kansas Schedule A used to
+compute the community service contribution credit on Schedule K-60.
+• A Qualified Tuition Program (as defined under IRC Section 529).
+Enter amount of any “nonqualified withdrawal”.
+• Amortization – Energy Credits. Allowable amortization deduction
+claimed on the federal return relating to credit Schedule K-73, K-77,
+K-79, K-82, or K-83 and amounts claimed in determining federal AGI
+on carbon dioxide recapture, sequestration or utilization machinery
+and equipment, or waste heat utilization system property.
+• Ad Valorem or Property Taxes. Ad Valorem or property taxes
+paid by a nonresident of Kansas to a state or local government
+outside Kansas, when the law of such state does not allow a Kansas
+resident to claim a deduction of ad valorem or property taxes paid
+to a Kansas political subdivision in determining taxable income to
+the extent they are claimed as an itemized deduction for federal
+income tax purposes.
+• Abortion Expenses. Total amount of credit(s) allowed on your
+federal return that includes coverage of, reimbursement for, or credit/
+partial credit for, abortion or abortion expenses.
+LINE A9: Add lines A1 through A8 and enter result on line A9.
+Subtractions from Federal Adjusted Gross Income (AGI)
+If you have items of income that are taxable on your federal return but
+not to Kansas, then complete lines A10 through A25.
+LINE A10: Social Security Benefits. Enter from Line 1 of Form K-40
+the amount of social security benefits received in 2026 under the Social
+Security Act (including SSI) to the extent these benefits are included in
+your federal AGI. Do not make an entry if your social security benefit is
+not subject to federal income tax.
+LINE A11: KPERS Lump dum distributions exempt from Kansas
+Income Tax. Enter amounts withdrawn from a qualified retirement account
+and include any earnings thereon to the extent that amounts withdrawn
+were: 1) originally received as a KPERS lump sum payment at retirement
+and rolled over into a qualified retirement account, and 2) included in your
+federal AGI (line 1 of Form K-40). Do not make an entry if the amount
+withdrawn consists of income originally received from retirement annuity
+contracts purchased for faculty and others employed by the State Board
+of Regents or by educational institutions under its management with either
+their direct contributions or through salary reduction plans or, a pension
+received from any Kansas first class city that is not covered by KPERS.
+LINE A12: Interest on U.S. Government obligations. Enter interest
+or dividend income received from obligations or securities of any authority,
+commission or instrumentality of the United States and its possessions
+that was included in your federal AGI. This includes U.S. Savings Bonds,
+U.S. Treasury Bills, and the Federal Land Bank. You must reduce the
+interest amount by any related expenses (management or trustee fees,
+etc.) directly incurred in the purchase of these securities. If you are
+Schedule S Instructions
+Page 11
+
+--- PDF page 12 of 36 ---
+
+a shareholder in a mutual fund investing in both exempt and taxable
+federal obligations, you may subtract only that portion of the distribution
+attributable to the exempt federal obligations. Retain a schedule showing
+the name of each U.S. Government obligation interest deduction claimed,
+as it may be requested by the Department of Revenue at a later date.
+Interest from the following are taxable to Kansas and may not be
+entered on this line: Federal National Mortgage Association (FNMA);
+Government National Mortgage Association (GNMA); Federal Home Loan
+Mortgage Corporation (FHLMC).
+LINE A13: State or local Income Tax refund. Enter any state or local
+income tax refund included as income on your federal return.
+LINE A14: Retirement benefits specifically exempt from Kansas
+Income Tax. If you are receiving retirement benefits/pay, report on this
+line benefits exempt from Kansas income tax (do not include Social
+Security benefits). For example, KPERS retirement benefits are subject
+to federal income tax, but exempt from Kansas income tax. You must
+make a specific entry on Schedule S to report these exempt benefits.
+Enter total amount of benefits received from the following plans that was
+included in your federal AGI. Do not enclose copies of the 1099R forms,
+instead keep copies for your records for verification by the Department
+of Revenue at a later date.
+• Federal Civil Service Retirement or Disability Fund payments and
+any other amounts received as retirement benefits from employment
+by the federal government or for service in the United States Armed
+Forces including Thrift Savings Plans.
+• Retirement plans administered by the U.S. Railroad Retirement
+Board, including U.S. Railroad Retirement Benefits, tier I, tier II, dual
+vested benefits, and supplemental annuities
+• Kansas Public Employees’ Retirement (KPERS) annuities
+• Kansas Police and Firemen’s Retirement System pensions
+• Distributions from Police and Fire Department retirement plans for
+the city of Overland Park, Kansas
+• Kansas Teachers’ Retirement annuities
+• Kansas Highway Patrol pensions
+• Kansas Justices and Judges Retirement System annuities
+• Board of Public Utilities pensions
+• Income from retirement annuity contracts purchased for faculty and
+others employed by the State Board of Regents or by educational
+institutions under its management with either their direct contributions
+or through salary reduction plans
+• Amounts received by retired employees of Washburn University as
+retirement and pension benefits under the university’s retirement plan
+• Certain pensions received from Kansas first class cities that are not
+covered by KPERS
+LINE A15: Military compensation of a nonresident
+servicemember. Enter amount of military compensation earned
+in tax year 2026 only if you are a nonresident of Kansas. See
+MILITARY PERSONNEL, herein. Also enter any Kansas income for
+services performed by a non-military spouse of a nonresident military
+service member when the spouse resides in Kansas solely because
+the service member is stationed in Kansas under military orders.
+LINE A16: Enter Contributions deposited into a Kansas 529
+Education Savings Account (Learning Quest, Quest529, or the
+Schwab 529 Education Savings Plan) or a qualified tuition program
+(as defined under IRC Section 529) established by another state, up
+to $3,000 per beneficiary; or $6,000 per beneficiary if your filing status
+is married filing joint. You may have your direct deposit refund sent
+directly to your Kansas 529 education savings account. Visit https://
+treasurer.ks.gov/learn_quest.html for details about saving money for
+education.
+LINE A17: Armed forces recruitment, sign-up, or retention
+bonus. Enter amounts of a recruitment, sign up or retention bonus
+received as incentive to join, enlist or remain in the armed forces
+(including Kansas Army and Air National Guard), to the extent
+they are included in federal AGI. Also enter amounts received for
+repayment of education or student loans incurred by you or for which
+you are obligated that you received as a result of your service in the
+armed forces of the United States, to the extent they are included
+in federal AGI.
+LINE A18: 951A of the Federal Internal Revenue Code. For all
+taxable years commencing after December 31, 2020, enter 100% of
+income under section 951A of the federal internal revenue code of
+1986, that is included in federal taxable income before any deductions
+allowed under section 250(a)(1)(B) of such code.
+LINE A19: Disallowed business interest deduction. (I.R.C. §
+163(j)). For all taxable years commencing after December 31, 2020,
+the amount of any interest expense paid or accrued in the current
+taxable year and disallowed as a deduction pursuant to section
+163(j) of the federal internal revenue code. An interest expense is
+considered paid or accrued only in the first taxable year the deduction
+would have been allowable pursuant to section 163 of the federal
+internal revenue code if the limitation pursuant to section 163(j) of
+the federal internal revenue code did not exist.
+LINE A20: Disallowed business meal expenses (I.R.C. § 274).
+For taxable years commencing after December 31, 2020, enter
+the amount disallowed as a deduction from federal taxable income
+pursuant to section 274 of the federal internal revenue code of 1986
+for meal expenditures shall be allowed to the extent such expense
+was deductible for determining federal income tax and was allowed
+and in effect on December 31, 2017.
+LINE A21: Contributions to an Achieving a Better Life
+Experience (ABLE) Account. Enter contributions deposited to an
+ABLE account established under the Kansas ABLE savings program
+or a qualified ABLE program established and maintained by another
+state or agency or instrumentality thereof (as defined under I.R.C. §
+529A) up to $3,000 per beneficiary; or $6,000 per beneficiary if your
+filing status is married filing joint. For all taxable years beginning after
+December 31, 2022, contributions made to a qualified tuition program
+account or a qualified ABLE program account on and after January
+1 but prior to the date required for filing a return of the successive
+taxable year may be elected by the taxpayer to apply to the prior
+taxable year if such election is made at the time of filing the return.
+No contribution shall be used as a modification pursuant to this
+paragraph in more than one taxable year. For details about ABLE
+saving accounts for qualified disability expenses, please visit Kansas
+ABLE Saving Plans at https://savewithable.com/ks/home.html.
+LINE A22: Kansas Expensing Deduction. Enter the amount
+of your Kansas expensing deduction from Schedule K-120EX and
+enclose a copy of your completed K-120EX and federal Form(s) 4562.
+Also enclose any schedule necessary to enable the Department
+of Revenue to reconcile the federal Form 4562 amounts to the
+expensing claimed on the K-120EX. Important - the deduction must
+qualify under I.R.C. § 168: Modified Accelerated Cost Recovery
+System (MACRS).
+LINE A23: Qualified Contributions to a First-time Home Buyer
+Saving Account. For all taxable years beginning after December
+31, 2021, enter (1) the amount contributed to a first-time home buyer
+savings account pursuant to K.S.A. 58-4903, and amendments
+thereto, in an amount not to exceed $3,000 for an individual or $6,000
+for a married couple filing a joint return; or (2) amounts received
+as income earned from assets in a first-time home buyer savings
+account. For all taxable years beginning after December 31, 2022,
+contributions made to a first-time home buyer savings account on
+and after January 1 but prior to the date required for filing a return of
+the successive taxable year may be elected by the taxpayer to apply
+to the prior taxable year if such election is made at the time of filing
+the return. No contribution shall be used as a modification in more
+than one taxable year. Enclose Kansas Schedule FHBS.
+LINE A24: Qualified Contributions to an Adoption Savings
+Account. Enter on line A24, as a subtraction modification, the
+amount contributed to an adoption savings account, in an amount not
+to exceed $6,000 for an individual or $12,000 for a married couple
+filing a joint return, per account, and amounts received as income
+earned from assets in an adoption savings account.
+Page 12
+
+--- PDF page 13 of 36 ---
+
+LINE A25: Enter a total of the following subtractions from your
+federal AGI. You may not subtract the amount of your income
+reported to another state.
+• Kansas Venture Capital, Inc. Dividends. Dividend income
+received from Kansas Venture Capital, Inc.
+• KPERS Lump Sum Distributions. Employees who terminated
+KPERS employment after 7/1/84, and elect to receive their
+contributions in a lump sum distribution will report their taxable
+contributions on their federal return. Subtract the amount of
+the withdrawn accumulated contributions or partial lump-sum
+payment(s) to the extent either is included in federal AGI.
+• Partnership, S Corporation, or Fiduciary Adjustments. The
+proportionate share of any required subtraction adjustments on
+income received from a partnership, S corporation, joint venture,
+syndicate, trust or estate. The partnership, S corporation, or trustee
+will provide you with information to determine this amount.
+• S Corporation Privilege Adjustment. If you are a shareholder
+in a bank, savings and loan, or other financial institution that is
+organized as an S corporation, enter the portion of any income
+received that was not distributed as a dividend. This income
+has already been taxed on the privilege tax return filed by the S
+corporation financial institution.
+• Sale of Kansas Turnpike Bonds. Gain from the sale of Kansas
+turnpike bonds that was included in your federal AGI.
+• Electrical Generation Revenue Bonds. Gain from the sale of
+electrical generation revenue bonds, included in your federal AGI.
+• Native American Indian Reservation Income. Income earned
+on a reservation by a native American Indian residing on his or
+her tribal reservation, to the extent it is included in federal AGI.
+• Amortization – Energy Credits. Allowable amortization deduction
+relating to credit schedule K-73, K-77, K-79, K-82 or K-83, and
+the allowable amortization deduction for carbon dioxide capture,
+sequestration or utilization machinery and equipment, or waste
+heat utilization system property. Note: 55% of the amortization
+costs may be subtracted in the first year and 5% for each of the
+succeeding nine years.
+• Organ Donor Expenses. Unreimbursed travel, lodging, and
+medical expenditures incurred by you or your dependent, while
+living, for the donation of human organ(s) to another person for
+transplant; to the extent that the expenditures are included in your
+federal AGI. This subtraction modification cannot exceed $5,000.
+See NOTICE 14-03 for more information.
+• Exclusion of compensation fraudulently obtained by another
+person. An individual whose identity has been fraudulently used to
+obtain unemployment compensation, or other compensation, which
+was never received by the individual, but has been included in the
+individuals compensation of federal adjusted income, may subtract
+the compensation included in federal adjusted gross income.
+LINE A26: Add lines A10 through A25 and enter result.
+LINE A27: Subtract line A26 from line A9 and enter the result
+here and on line 2 of Form K-40. If line A27 is larger than line A9 (or
+if line A9 is zero), enter the result on line 2 of Form K-40 and mark
+the box to the left to indicate it is a negative amount.
+PART B – INCOME ALLOCATION FOR
+NONRESIDENTS AND PART-YEAR RESIDENTS
+If you are filing as a nonresident or part-year resident, complete
+this section to determine what percent of your total income from all
+sources and states is from Kansas sources.
+Income
+LINES B1 through B11: In the left-hand column, enter the
+amounts from your 2026 federal return. In the right-hand column
+enter amounts from Kansas sources.
+A part-year resident electing to file as a nonresident must
+include as income subject to Kansas income tax, unemployment
+compensation derived from sources in Kansas, any items of income,
+gain or loss, or deduction received while a Kansas resident (whether
+or not items were from Kansas sources), and any income derived
+from Kansas sources while a nonresident of Kansas.
+Kansas source income includes all income earned while a Kansas
+resident; income from services performed in Kansas, Kansas
+lottery, pari-mutuel, casino and gambling winnings; income from
+real or tangible personal property located in Kansas; income from
+a business, trade, profession or occupation operating in Kansas,
+including partnerships and S corporations; income from a resident
+estate or trust, or from a nonresident estate or trust that received
+income from Kansas sources; and, unemployment compensation
+derived from sources in Kansas.
+Income received by a nonresident from Kansas sources does
+NOT include income from annuities, interest, dividends, or gains from
+the sale or exchange of intangible property (such as bank accounts,
+stocks or bonds) unless earned by a business, trade, profession or
+occupation carried on in Kansas; amounts received by nonresident
+individuals as retirement benefits or pensions, even if the benefit or
+pension was “earned” while the individual was a resident of Kansas.
+This rule also applies to amounts received by nonresidents from
+401k, 403b, 457s, IRAs, etc.; compensation paid by the United
+States for service in the armed forces of the U.S., performed during
+an induction period; and, qualified disaster relief payments under
+federal IRC Section 139.
+LINE B12: Add lines B1 through B11 and enter result.
+Adjustments to Income
+In the Federal column enter adjustments to income as shown
+on your federal return. Federal adjustments are allowed to Kansas
+source income only as they apply to income related to Kansas. To
+support entries on lines B13 through B17, enclose a separate sheet
+with your calculations for amounts entered as Kansas source income.
+NOTE: The instructions for the following lines apply to the Amount
+from Kansas Sources column only.
+LINE B13: Enter any IRA payments applicable to particular items
+of Kansas source income.
+LINE B14: Enter only those penalties for early withdrawal
+assessed during Kansas residency.
+LINE B15: Prorate the alimony paid amount claimed on your
+federal return by the ratio of the payer’s Kansas source income
+divided by the payer’s total income.
+LINE B16: Enter only those moving expenses for members of the
+armed forces incurred in 2026 for a move into Kansas.
+LINE B17: Enter total of all other allowed Federal Adjustments*
+including, but not limited to those in the following list.
+• One-half of Self-Employment Tax Deduction – the portion of the
+federal deduction applicable to self-employment income earned
+in Kansas.
+• Self-Employed Health Insurance Deduction – payments for health
+insurance on yourself, your spouse, and dependents applicable to
+self-employment income earned in Kansas.
+• Student Loan Interest Deduction – interest payments made while
+a Kansas resident.
+• Self-employed SEP, SIMPLE and qualified plans – amount of the
+federal deduction applicable to income earned in Kansas.
+• Business expenses for Reservists, Artists and fee-basis government
+officials – the portion of the federal deduction applicable to income
+earned in Kansas.
+• Health Savings Account Deduction – the portion of the federal
+deduction applicable to income earned in Kansas.
+Page 13
+
+--- PDF page 14 of 36 ---
+
+Kansas Schedule A Instructions
+• Educator Expenses – the portion of the federal deduction applicable
+to income earned in Kansas.
+* This is the list of allowed federal adjustments as of publication of these
+instructions (in addition to those on lines B13 through B16). You may enter
+on line B17 any federal adjustment allowed by federal law for tax year 2026
+(not already entered on lines B13 through B16).
+LINE B18: Add lines B13 through B17 and enter result.
+LINE B19: Subtract line B18 from B12 and enter result.
+LINE B20: Enter the net modifications from Schedule S, Part A
+that are applicable to Kansas source income. If this is a negative
+amount, shade the minus (–) in the box to the left of line B20.
+LINE B21: If line B20 is a positive amount, add lines B19 and
+B20. If line B20 is a negative amount, subtract line B20 from line
+B19. Enter the result on line B21.
+LINE B22: Enter amount from line 3, Form K-40.
+Nonresident Allocation Percentage
+LINE B23: Divide line B21 by line B22. Round the result to the
+fourth decimal place; not to exceed 100.0000. Enter the result here
+and on line 9 of Form K-40.
+CAUTION: References to the federal form numbers listed on
+the Kansas forms K-40, Schedule S and Schedule A may have
+changed. Do not rely solely upon referenced numbers for calculating
+your Kansas Itemized Deductions. Please look at the requested
+information and locate this on your federal form(s) to ensure accurate
+calculation and to avoid any processing delays.
+Itemized Deduction Computation
+Individual taxpayers may choose to either itemize their individual
+nonbusiness deductions or claim a standard deduction. If your
+Kansas itemized deductions are greater than the Kansas standard
+deduction for your filing status, it will be to your advantage to complete
+and file Kansas Schedule A. If the Kansas standard deduction for
+your filing status is greater than the amount of Kansas itemized
+deductions you can substantiate, it is to your advantage to claim the
+Kansas standard deduction.
+Use Kansas Schedule A, Kansas Itemized Deductions Schedule
+to calculate your Kansas itemized deductions. Your Kansas itemized
+deductions may be different from your federal itemized deductions
+as some federal deductions are not allowed on your Kansas return.
+MEDICAL AND DENTAL EXPENSES
+Skip lines 1 through 4 if you are not deducting medical and dental
+expenses.
+Kansas allows 100% of the expenses for medical care allowable
+as deductions in section 213 of the federal internal revenue code.
+Medical care means amounts paid for the following:
+• diagnosis, cure, mitigation, treatment, or prevention of disease, or
+for the purpose of affecting any structure or function of the body,
+• transportation primarily for and essential to medical care,
+• qualified long-term care services as defined in section 7702B(c)
+of the internal revenue code, or
+• insurance covering medical care or for any qualified long-term care
+insurance contract as defined in section 7702B(b) of the internal
+revenue code.
+Line 1: (Medical and dental expenses). If you filed federal
+Schedule A and entered an amount on line 1 of federal Schedule
+A, enter that amount on line 1 of Kansas Schedule A. If you did not
+file federal Schedule A, enter the total of your medical and dental
+expenses after you reduce these expenses by any payments received
+by you from insurance or other sources. Include amounts you paid
+for doctors, dentists, nurses, hospitals, prescription medicines
+and drugs or insulin. Also include the total amount you paid for
+insurance premiums for medical and dental care, amounts paid for
+transportation and lodging, and other expenses such as hearing aids,
+dentures, eyeglasses, and contact lenses.
+If your insurance company paid your doctor or dentist directly for
+part of your medical expenses and you paid only the amount that
+remained, include in your medical expenses ONLY the amount you
+paid. Do not include insurance premiums paid by your employer.
+In general, you can include medical and dental bills you paid in
+2026 for yourself and your spouse and all dependents you claim on
+your return.
+Federal Publication 502, Medical and Dental Expenses, describes
+the types of expenses you can and cannot deduct in greater detail.
+Line 2: (Federal adjusted gross income). Enter the amount from
+Federal Form 1040 or 1040-SR, line 11b.
+Line 3: (Federal limitation). Multiply line 2 by 7.5%.
+Line 4: (Total medical and dental expenses). Subtract line 3
+from line 1. If line 3 is greater than line 1, enter zero.
+TAXES YOU PAID
+Skip lines 5 through 7 if you are not deducting taxes you paid.
+Kansas allows 100% of the amount of taxes on real and personal
+property as provided in section 164(a) of the federal internal revenue
+code. In general, you may deduct state and local real property taxes
+as well as state and local personal property taxes.
+The $40,000 ($20,000 if married filing separate) federal cap on
+the itemized deduction for state and local taxes calculated on federal
+form 1040, Schedule A, line 5e, does not apply for Kansas purposes.
+Taxpayers may deduct all state and local real estate and property
+taxes paid, independent of the federal dollar limitation.
+Line 5: (State and local real estate taxes). Enter on line 5 the
+state and local taxes you paid on real estate you own that wasn’t
+used for business, but only if the taxes are assessed uniformly at
+a like rate on all real property throughout the community, and the
+proceeds are used for general community or governmental purposes.
+Federal Publication 530, Tax Information for Homeowners, explains
+the deductions homeowners can and cannot take.
+If your mortgage payments include your real estate taxes, you can
+include only the amount the mortgage company actually paid to the
+taxing authority in 2026.
+Line 6: (State and local personal property taxes). Enter on line
+6 the state and local personal property taxes you paid, but only if the
+taxes were based on value alone and were imposed on a yearly basis.
+See federal instructions for Schedule A for additional information.
+Example. You paid a yearly fee for the registration of your car.
+Part of the fee was based on the car’s value and part was based on
+its weight. You can deduct only the part of the fee that was based
+on the car’s value.
+Line 7: (Total taxes you paid) Add lines 5 and 6 and enter result
+on line 7.
+Page 14
+
+--- PDF page 15 of 36 ---
+
+Page 15
+INTEREST YOU PAID
+Skip lines 8 and 9 if you are not deducting interest you paid.
+Kansas allows 100% of the qualified residence interest paid as
+provided in section 163(h) of the federal internal revenue code with
+respect to any qualified residence. You cannot deduct personal
+interest. However, you can deduct qualified home mortgage interest.
+A home mortgage is any loan that is secured by your main home
+or second home, regardless of how the loan is labeled. It includes
+first and second mortgages, home equity loans, and refinanced
+mortgages.
+Federal Publication 530, Tax Information for Homeowners,
+explains the deductions homeowners can and cannot take.
+Line 8: (Home mortgage interest and points checkbox). If you
+didn’t use all of your home mortgage loans to buy, build or improve
+your home check the box. See federal instructions for Schedule A
+for additional information.
+Line 8a: (Home mortgage interest and points reported to you
+on federal Form 1098). Enter the home mortgage interest and points
+reported to you on Federal Form 1098, Mortgage Interest Statement
+unless one or more of the limits on home mortgage interest apply to
+you. See federal instructions for Schedule A for additional information.
+Line 8b: (Home mortgage interest not reported to you on Form
+1098). Enter the home mortgage interest you paid to a recipient who
+didn’t provide you with a Federal Form 1098. If the recipient was
+the person from whom you bought the home, enter the person’s
+name, address and social security number (SSN) if an individual, or
+employer identification number (EIN) in the space provided.
+Line 8c: (Points not reported to you on Form 1098). Points are
+shown on your settlement statement. Points you paid only to borrow
+money are generally deductible over the life of the loan. See Federal
+Publication 936, Home Mortgage Interest Deduction to compute the
+amount you can deduct and for more information.
+Line 8d: (Mortgage insurance premiums) Enter the qualified
+mortgage insurance premiums you paid under a mortgage insurance
+contract issued after December 31, 2006, in connection with home
+acquisition debt that was secured by your first or second home. Box
+5 of Form 1098 shows the amount of premiums you paid in 2026. If
+you and at least one other person (other than your spouse if filing
+jointly) were liable for and paid the premiums in connection with
+the loan, and the premiums were reported on the other person’s
+Form 1098, report your share of the premiums on line 8d. Refer to
+federal Schedule A instructions for mortgage insurance premiums
+for additional information.
+Line 9: (Total interest you paid). Add lines 8a through 8d and
+enter result on line 9.
+GIFTS TO CHARITY
+Skip lines 10 through 13 if you are not deducting gifts you made
+to a charity.
+Kansas allows 100% of the charitable contributions that qualify
+as deductions in section 170 of the federal internal revenue code.
+You can deduct contributions or gifts you gave to organizations that
+are religious, charitable, educational, scientific, or literary in purpose.
+You may also deduct what you gave to organizations that work to
+prevent cruelty to children or animals. See Federal Publication 526,
+Charitable Contributions for limitations and other details.
+You may deduct contributions that are cash, property, or out-
+of-pocket expenses you paid to do volunteer work for qualified
+organizations. You can deduct a gift of $250 or more only if you have
+a contemporaneous written acknowledgment from the charitable
+organization showing the amount of any money contributed, a
+description (but not value) of any property donated and whether the
+organization did or didn’t give you any goods or services in return for
+your contribution. To be contemporaneous, you must get the written
+acknowledgment from the charitable organization by the date you file
+your return or the due date (including extensions) for filing your return,
+whichever is earlier. Be sure to keep records of all your contributions,
+including pay statements if you made cash contributions through
+payroll deductions, receipts, written statements from organizations,
+and any appraisals or other required documentation. Unless directed
+otherwise, keep all statements and other documentation with your
+tax records as we may request to see them at a later time.
+In general, you may not deduct contributions to charitable
+organizations, to the extent that you receive a state tax credit in return
+for your contribution. You may not deduct political contributions or
+dues you paid to fraternal orders or similar groups or the value of
+services you performed or benefits you received in connection with
+your contribution. You may not deduct any amount paid to or for the
+benefit of a college or university in exchange for the right to purchase
+tickets to an athletic event in the college or university’s stadium. See
+Federal Publication 526, Charitable Contributions, for more details.
+Line 10: (Gifts by cash or check). Enter on line 10 the total value of
+gifts you made in cash or by check (including out-of-pocket expenses),
+unless a limit on deducting gifts applies to you. See Federal Publication
+526, Charitable Contributions, for more details. For any contribution
+made in cash, regardless of the amount, you must maintain as a
+record of the contribution a bank record (such as a canceled check or
+credit card statement) or a written record from the charity. The written
+record must include the name of the charity, date, and amount of the
+contribution. If you made contributions through payroll deduction, see
+Federal Publication 526, Charitable Contributions, for information on
+the records you must keep. Don’t attach the record to your tax return.
+Instead, keep it with your other tax records.
+Line 11: (Gifts other than by cash or check) Enter the total value
+of your contributions of property other than by cash or check, unless
+a limit on deducting gifts applies to you. See Federal Publication
+526, Charitable Contributions for more information. Retain federal
+form 8283 if you made non-cash contributions in excess of $500, as
+it may be requested by the Department of Revenue at a later date.
+Line 12: (Carryover from prior year) You may have contributions
+that you couldn’t deduct in an earlier year because they exceeded
+the limits on the amount you could deduct. In most cases, you have
+5 years to use contributions that were limited in an earlier year. The
+same limits apply this year to your carryover amounts as applied to
+those amounts in the earlier year. After applying those limits, enter
+the amount of your carryover that you are allowed to deduct this year.
+See Federal Publication 526, Charitable Contributions for details.
+Line 13: (Total gifts to charity) Add lines 10 through line 12 and
+enter result on line 13.
+TOTAL KANSAS ITEMIZED DEDUCTIONS
+Line 14: (Total Kansas itemized deductions). Add lines 4, 7, 9
+and 13. Enter result here and on line 4, form K-40.
+CAUTION: References to the federal form numbers listed on
+the Kansas forms K-40, Schedule S and Schedule A may have
+changed. Do not rely solely upon referenced numbers for calculating
+your Kansas Itemized Deductions. Please look at the requested
+information and locate this on your federal form(s) to ensure accurate
+calculation and to avoid any processing delays.
+
+--- PDF page 16 of 36 ---
+
+THIS PAGE LEFT BLANKPage 16
+
+--- PDF page 17 of 36 ---
+
+Name as shown on Form K-40 Social Security Number
+CURRENT AND PRIOR YEAR INFORMATION
+1. Amount from line 18, 2026 Form K-40 ..........................................................................
+2. Multiply line 1 by 90% (farmers and fishers multiply by 66 2/3%) .................................
+3. Prior year’s tax liability (from line 18, 2025 Form K-40) ................................................
+4. Enter the total amount of your 2026 Kansas income tax withheld ................................
+PART I – EXCEPTIONS TO THE PENALTY
+5. Cumulative total of your 2026 withholding ..........................
+6. Cumulative timely paid estimated tax payments from
+January through each payment due date ...........................
+7. Cumulative total of the credit for taxes paid on the K-120S
+(line 25 of the K-40) ............................................................
+8. Total amount withheld, timely paid estimated payments,
+and credit for taxes paid on K-120S (add lines 5, 6, and 7)
+9. Exception 1 – Cumulative amount from either line 2 or line 3,
+whichever is less ................................................................
+10. Exception 2 – Tax on annualized 2026 income; enclose
+computation. (Farmers/fishers use line 10b) ..........................
+PART II – FIGURING THE PENALTY
+11. Amount of underpayment. Enter the sum of line 9
+less line 8, line 10a less line 8, or, line 10b less line 8
+whichever is applicable ......................................................
+12. Due date of each installment .............................................
+13. Number of days from the due date of the installment to the
+due date of the next installment or 12/31/26, whichever is
+earlier. If paid late, see instructions ...................................
+14. Number of days from 1/15/27 to date paid or 4/15/27, whichever
+is earlier. If paid late, see instructions................................
+15. Line 13 X 8% X amount on line 11 ................................
+365
+16. Line 14 X 8% X amount on line 11 ................................
+365
+17. Penalty (add lines 15 and 16)............................................
+18. Total penalty. Add amounts on line 17 and enter the total here and on line 31, Estimated Tax Penalty,
+on the back of Form K-40 .....................................................................................................................
+NOTE: If any due date falls on a Saturday, Sunday, or legal holiday, substitute the next regular work day.
+2026
+KANSAS UNDERPAYMENT OF ESTIMATED TAX
+(INDIVIDUAL INCOME TAX)
+K-210
+1
+2
+3
+4
+11
+12
+13
+14
+15
+16
+17
+18
+4/15/26 6/15/26 9/15/26 1/15/27
+61 92 107
+15
+5
+6
+7
+8
+9
+10a
+10b
+25% of line 2 or 3 50% of line 2 or 3 75% of line 2 or 3 100% of line 2 or 3
+22.5% of tax 45% of tax 67.5% of tax 90% of tax
+66.66% of tax
+1/1/26 - 4/15/26 1/1/26 - 6/15/26 1/1/26 - 9/15/26 1/1/26 - 1/15/27
+25% of line 4 50% of line 4 75% of line 4 100% of line 4
+180026
+Attach
+25% of tax 50% of tax 75% of tax 100% of tax
+(Rev. 7-10-26)
+
+--- PDF page 18 of 36 ---
+
+INSTRUCTIONS FOR SCHEDULE K-210
+If any due date falls on a Saturday, Sunday, or legal holiday, substitute the next regular work day.
+WHO MAY USE THIS SCHEDULE
+If you are an individual taxpayer (including farmer or fisher),
+use this schedule to determine if your income tax was fully paid
+throughout the year by withholding and/or estimated tax payments.
+If your 2026 tax due (line 18 of Form K-40, less withholding and tax
+credits (excluding estimated tax payments made) is $500 or more,
+you may be subject to an underpayment of estimated tax penalty
+and must complete this form.
+Taxpayers (other than farmers or fishers) are not required to
+make a payment for the January 15th quarter if a Form K-40 was
+filed and the tax was paid in full on or before January 31, 2027.
+Farmers and Fishers: If at least two-thirds of your annual
+gross income is from farming or fishing and you filed Form K-40
+and paid the tax on or before March 1, 2027, you may be exempt
+from any penalty for underpayment of estimated tax. If exempt,
+write “Exempt–farmer/fisher” on line 1 and do not complete the
+rest of this schedule. If you meet this gross income test, but you
+did not file a return and pay the tax on or before March 1, 2027,
+you must use this schedule to determine if you owe a penalty for
+underpayment of estimated tax.
+COMPLETING THIS SCHEDULE
+Enter your name and your Social Security number in the space
+provided at the top of this schedule.
+LINES 1 through 4: Complete these lines based on information
+on your income tax return for this tax year and last tax year.
+If you did not file an income tax return for the prior tax year, or if you
+did file a return but your income tax balance (line 18, Form K-40) was
+zero, then enter zero on line 3 of this schedule.
+PART I – EXCEPTIONS TO THE PENALTY
+You are NOT subject to a penalty if your 2026 tax payments
+(line 8) equal or exceed the amounts for one of the exceptions
+(lines 9 or 10a or 10b) for the same payment period.
+LINE 5: Multiply the amount on line 4 by the percentage shown
+in each column of line 5.
+LINE 6: Enter the cumulative amount of timely paid estimated tax
+payment made in each quarter. For example, Column 3 will be the
+total of your estimated tax payments made from January 1 through
+September 15, 2026.
+LINE 7: Multiply the amount from line 25 of the K-40 by the
+percentage shown in each column of line 7.
+LINE 8: For each column, add lines 5, 6, and 7 and enter the
+result on line 8.
+LINE 9: Exception 1 applies if the amount on line 8 of a column
+equals or exceeds the amount on line 9 for the same column. Multiply
+line 2 or 3 (whichever is less) by the percentages shown in each
+column of line 9. If the amount on line 8 (for each column) is equal
+to or greater than the amount on line 9 (for each column) – no
+penalty is due and no further entries are required.
+LINE 10: Exception 2 applies if your 2026 tax payments equal or
+exceeds 90% (66 2/3% for farmers and fishers) of the tax on your
+annualized income for these 2026 periods:
+January 1 – March 31 Multiply income by 4
+January 1 – May 31 Multiply income by 2.4
+January 1 – August 31 Multiply income by 1.5
+January 1 – December 31 Multiply income by 1
+This exception applies if the amount on line 8 exceeds the amount
+on line 10a or 10b (as applicable). If you are a farmer or fisher, you
+will only complete the last column on line 10b.
+For example, to figure the first column, total your income from
+January 1 to March 31, 2026 and multiply by 4. Subtract your
+deductions (standard or itemized) and your exemption allowance
+amount. Using this net annualized income figure, compute the tax.
+Multiply the tax by the percentage rate in the first column.
+Repeat these instructions for the remaining three columns, using
+the multiplication factors given above to annualize the income
+for that period. Enclose a schedule showing your computation of
+annualized income and tax amounts. If the amount on line 8 (for
+each column) is equal to or greater than the amount on line
+10a (for each column), or line 10b, for farmers or fishers – no
+penalty is due and no further entries are required.
+PART II – FIGURING THE PENALTY
+LINE 11: Enter on line 11 the amount of underpayment of tax,
+which is the lesser of one of the following computations:
+• Line 9 less line 8; or,
+• Line 10a less line 8; or,
+• Line 10b less line 8
+LINE 12: This line contains the due date of each installment for
+a calendar year taxpayer.
+LINE 13: The number of days on line 13 are precomputed for
+a calendar year taxpayer that made timely payments. If you did
+not make timely payments, you should disregard the precomputed
+number of days on line 13 and compute the number of days on
+each quarter to the date paid.
+EXAMPLE: If you paid the 6/15/26 installment on 6/28/26
+the number of days to enter on line 13, column 2 will be
+computed from 6/15/26 to 6/28/26, which equals 13 days. If
+you then paid the next quarter timely at 9/15/26, the number
+of days will be from 9/15/26 to 1/15/27, which equals the 122
+days (107 already entered + 15).
+LINE 14: The penalty rate begins in column 3 for a calendar
+year taxpayer, therefore no entry is required in columns 1 and 2.
+The 15 days in the 3rd column are from 1/1/27 to 1/15/27. If you did
+not make timely payments, you should disregard the precomputed
+number of days on line 14 and compute the number of days on
+each quarter to the date paid.
+• If you file your return prior to 1/15/27, enter in the third
+column the number of days from 1/1/26 to the date filed and
+disregard the precomputed number of days (15) entered on
+line 14.
+• The fourth column must be completed by you. Enter the
+number of days from 1/15/27 to the date the return was
+filed and paid.
+LINES 15 and 16: Penalty is computed to 12/31/26 at 8% and
+from 1/1/27 to the date the tax was paid or 4/15/27, whichever is
+earlier, at 8%.
+LINE 17: For each column, add lines 15 and 16 and enter the
+result on line 17.
+LINE 18: Add the amounts on line 17 together and enter the
+result on line 18. Also enter this amount on Form K-40, line 31,
+Estimated Tax Penalty.
+
+--- PDF page 19 of 36 ---
+
+Mail to: Kansas Income Tax, Kansas Dept. of Revenue
+PO Box 750260, Topeka, KS 66699-0260
+K- 40
+DO NOT STAPLE
+(Rev. 7-20-26)
+2026
+KANSAS INDIVIDUAL INCOME TAX 114526
+If your name or address has changed since last year, mark an “X” in this box.
+Your First Name Initial Last Name
+not
+rn)
+rt B)_ _ / _ _ / _ _ _ _ _ _ /_ _ / _ _ _ _) to
+Single,
+ight
+x to the right. If
+by
+00
+00
+.
+00
+00
+00
+00
+00
+00
+Office use only
+___ ___ ___ ___ ___ ___ ___ ___ ___
+___ ___ ___ ___ ___ ___ ___ ___ ___
+___ ___ ___ ___ ___ ___ ___ ___ ______ ___ / ___ ___ / ___ ___ ___ ___
+___ ___ / ___ ___ / ___ ___ ___ ___
+___ ___ / ___ ___ / ___ ___ ___ ___
+___ ___ / ___ ___ / ___ ___ ___ ___
+___ ___ / ___ ___ / ___ ___ ___ ___
+___ ___ / ___ ___ / ___ ___ ___ ___
+___ ___ ___ ___ ___ ___ ___ ___ ___
+___ ___ ___ ___ ___ ___ ___ ___ ___
+___ ___ ___ ___ ___ ___ ___ ___ ___
+___ ___ ___ ___ ___ ___ ___ ___ ___
+___ ___ ___ ___ ___ ___ ___ ___ ___
+___ ___ ___ ___
+___ ___ ___ ___
+Page 1 of 2
+___ ___ ___ - ___ ___ ___ - ___ ___ ___ ___
+Spouse’s First Name Initial Last Name
+Mailing Address (Number and Street, including Rural Route) School District No.
+City, Town, or Post Office State Zip Code County Abbreviation
+Enter the first four letters of your last name.
+Use ALL CAPITAL letters.
+Your Social
+Security Number
+Enter the first four letters of your spouse’s
+last name. Use ALL CAPITAL letters.
+Spouse’s Social
+Security Number
+If taxpayer (or spouse if filing joint) died during this tax year, mark an “X” in this box.
+Daytime
+Telephone
+Number
+Amended
+Return
+(Mark ONE)
+If this is an AMENDED 2026 Kansas return mark one of the following boxes:
+Amended affects Kansas only Amended Federal tax return Adjustment by the IRS
+Filing Status
+(Mark ONE) Single Married filing joint
+(Even if only one had income) Married filing separate Head of household (Do
+mark if filing a joint retu
+Residency
+Status
+(Mark ONE)
+Resident Part-year resident from
+(Complete Sch. S, Part B
+Nonresident
+(Complete Sch. S, Pa
+Check
+One Box
+(This selection
+must match your
+Filing Status
+from above)
+Married individuals filing a joint return, check the box to the left, enter “2” in the
+box to the right and enter $18,320 in the currency box.
+OR
+Married individuals filing a separate return, individuals with a filing status of
+or Head of Household, check the box to the left, enter “1” in the box to the r
+and $9,160 in the currency box.
+If Filing Status above is Head of Household, enter $2,320 in the currency bo not, leave blank
+Exemptions
+and
+Dependents
+Enter the number of individuals you may claim as a dependent in the first
+box, multiply by $2,320 and enter total in the currency box to the right. Do
+NOT include yourself or your spouse. X $2,320 =
+Additional Exemptions
+Enter the number of children you may claim as a dependent who were
+born in this tax year in the first box, multiply by $2,320 and enter total in the
+currency box to the right. X $2,320 =
+An additional exemption is allowed for the parent(s) of a child who is
+stillborn during this tax year. Enter the total number of exemptions in
+the first box, multiply by $2,320 and enter total in the currency box to
+the right.
+X $2,320 =
+Disabled Veteran Personal Exemption allowance. In the first box, enter the
+total number of disabled veterans being claimed including yourself. Multiply
+$2,320 and enter total in the currency box to the right.
+X $2,320 =
+Total Kansas Exemptions Total Kansas
+Exemption Amount
+Add all amounts and enter result in the Total Kansas Exemption Amount Box. Also enter this same amount on page 2, line 5 of this form.
+Enter the requested information for all persons claimed as dependents. Do NOT include you or your spouse. Enclose separate schedule if necessary.
+Name (please print) Date of Birth (MM/DD/YYYY) Relationship Social Security Number

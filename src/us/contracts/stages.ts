@@ -78,6 +78,7 @@ export interface JurisdictionInputs {
     wageOverride?: { percent: number; wageTax: number; retirementTax: number };
     evidence: Evidence;
   };
+  mdLaunchRtc?: boolean;
   marylandLocality?: NonNullable<UsScenario["homeOverrides"]>["marylandLocality"];
   miFarmland?: NonNullable<UsScenario["homeOverrides"]>["miFarmland"];
   miHomesteadTaxableValueExcludingFarmland?: number;
@@ -99,6 +100,7 @@ export interface JurisdictionInputs {
   /** The bill comes from an explicit, already relieved senior launch parcel. */
   seniorLaunchParcel?: true;
   ordinaryPrivatePension?: boolean;
+  neAssumeQualifiedService?: boolean;
   northeastLaunchClaims?: true;
   /** Common facts or a fully repriced endpoint of the missing refundable claims. */
   northeastClaimBound?: "common" | "minimum" | "maximum";
@@ -124,7 +126,9 @@ export interface JurisdictionInputs {
   /** Endpoints for comparing fully priced elections when the household lacks the actual facts. */
   pensionFullyExempt?: true;
   /* A numeric bound is an intermediate additional pension subtraction, in whole dollars. */
-  saRetirementBound?: "ordinary" | "maximum" | number;
+  saRetirementBound?: "minimum" | "ordinary" | "maximum" | number;
+  /** Trial exclusions by recipient for a mix of taxable and exempt DE/MD pensions. */
+  saPensionExclusions?: readonly number[];
   southCentralPensions?: Record<string, "ordinary" | "railroad" | "military" | "taxable">;
   /** Part of an unclassified payment that is fully exempt, before applying recipient limits. */
   southCentralExemptShare?: Record<string, number>;
@@ -133,6 +137,8 @@ export interface JurisdictionInputs {
   orPensionCase?: "credit-limit" | "younger-only";
   /** Interior probes of missing Oregon expenses and pre-1991 service, between the two filed endpoints. */
   orMedicalFraction?: number;
+  /** Share of unclassified pension distributions exempt on N-11 line 13 during repricing. */
+  hiPensionFraction?: number;
   orServiceFraction?: number;
   mtMaximum2ec?: number;
   utRenterClaim?: { priorIncome: number; priorQualifyingRent: number; survivingSpouse?: boolean };

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import workingAgeCoverage from "../../../data/us/working-age-coverage.json" with { type: "json" };
+import { ksClaimSchema } from "./kansas.ts";
 import { filingStatusSchema, jurisdictionSchema, nonnegativeSchema, percentSchema, taxYearSchema } from "./values.ts";
 
 // Each entry covers this recipient's annual benefits of one kind. Gross is before Medicare
@@ -38,10 +39,20 @@ const workerSchema = z.strictObject({
   dcGovernmentSurvivorBenefits: nonnegativeSchema.optional(),
   gaRetirementDisability: z.boolean().optional(),
   // Each choice classifies the recipient's entire taxable pension for that particular return.
+  hiDisability: z.boolean().optional(),
+  hiPresenceMonths: nonnegativeSchema.int().max(12).optional(),
+  hiExemptPension: nonnegativeSchema.optional(),
   mePension: z.enum(["ordinary", "ineligible", "military", "railroad"]).optional(),
   maPension: z.enum(["ordinary", "exempt", "reciprocal", "military", "railroad"]).optional(),
   vtVeteran: z.boolean().optional(),
   vtPension: z.enum(["ordinary", "csrs", "other", "military", "railroad"]).optional(),
+  dePension: z.enum(["unclassified", "ordinary", "ineligible", "military", "railroad"]).optional(),
+  deDisabled: z.boolean().optional(),
+  // Form 502SU code h, personal cost remaining after any federal §213 allowance.
+  mdReaderExpenses: nonnegativeSchema.optional(),
+  mdPension: z
+    .enum(["unclassified", "ordinary", "ineligible", "military", "railroad", "public-safety", "ranger"])
+    .optional(),
   gaPension: z.enum(["unclassified", "ordinary", "military", "railroad", "veteran-survivor"]).optional(),
   ncPension: z.enum(["unclassified", "ordinary", "military", "railroad", "bailey"]).optional(),
   // SC Schedule ADJ line g for a combined ordinary and military pension.
@@ -66,6 +77,13 @@ const workerSchema = z.strictObject({
   // Part of the taxable railroad pension reported on Form 1040 line 1h, outside covered employment.
   idRailroadDisabilityWages: nonnegativeSchema.optional(),
   idPension: z.enum(["ordinary", "public", "public-disabled", "military", "military-qualified", "railroad"]).optional(),
+  ksExemptPension: nonnegativeSchema.optional(),
+  neExemptPension: nonnegativeSchema.optional(),
+  neRetiredPublicSafety: z.boolean().optional(),
+  // Schedule I line 39, after removing premiums already excluded from federal income.
+  neEligibleHealthPremium: nonnegativeSchema.optional(),
+  ksPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
+  nePension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
   mnPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
   wiPension: z.enum(["ordinary", "public", "military", "railroad"]).optional(),
   // Part of line 1z already reported, meeting Schedule M1R's disability tests.
@@ -128,6 +146,8 @@ const workerSchema = z.strictObject({
 });
 
 export function clearSouthAtlanticPension(adult: z.infer<typeof workerSchema>) {
+  delete adult.dePension;
+  delete adult.mdPension;
   delete adult.gaPension;
   delete adult.ncPension;
   delete adult.scPension;
@@ -136,6 +156,7 @@ export function clearSouthAtlanticPension(adult: z.infer<typeof workerSchema>) {
 
 // Older drafts and links could retain a hidden election after a numeric zero.
 const savedWorker = workerSchema.transform(adult => {
+  if (!adult.legallyBlind) delete adult.mdReaderExpenses;
   if (!Math.round(adult.annualQualifyingPension ?? 0)) clearSouthAtlanticPension(adult);
   return adult;
 });
@@ -328,6 +349,9 @@ export const filingUnitSchema = z
     vtVeteran: z.boolean().optional(),
     meDisabledVeteran: z.boolean().optional(),
     maTaxableRental: z.boolean().optional(),
+    mdPensionDisability: z.boolean().optional(),
+    mdRtcEligible: z.boolean().optional(),
+    mdRtcIncome: nonnegativeSchema.optional(),
     maAssessedValue: nonnegativeSchema.optional(),
     maWaterSewer: nonnegativeSchema.optional(),
     maAdditionalIncome: nonnegativeSchema.optional(),
@@ -416,6 +440,8 @@ export const filingUnitSchema = z
           age: nonnegativeSchema.int(),
           eligibleSsn: z.boolean(),
           idFoodMonths: nonnegativeSchema.int().max(12).optional(),
+          hiPresenceMonths: nonnegativeSchema.int().max(12).optional(),
+          hiGestationPresence: z.boolean().optional(),
           monthsInHome: nonnegativeSchema.int().max(12),
           // Highest eligible R-10614 rating for this child. Zero confirms no qualifying certificate.
           laCertifiedCareStars: z.int().min(0).max(5).optional(),
@@ -511,6 +537,28 @@ export const filingUnitSchema = z
           message: "Railroad disability wages must be part of this earner's taxable railroad pension",
         });
       if (
+        adult.neEligibleHealthPremium !== undefined &&
+        adult.annualHealthPremium !== undefined &&
+        adult.neEligibleHealthPremium > adult.annualHealthPremium
+      )
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "neEligibleHealthPremium"],
+          message: "Eligible premiums cannot exceed this earner's health premiums",
+        });
+      for (const [key, kind] of [
+        ["ksExemptPension", "ksPension"],
+        ["neExemptPension", "nePension"],
+      ] as const) {
+        const value = adult[key];
+        if (value !== undefined && (adult[kind] || value > (adult.annualQualifyingPension ?? 0)))
+          ctx.addIssue({
+            code: "custom",
+            path: ["adults", i, key],
+            message: "Enter only the exempt portion of this earner's pension or classify the entire amount",
+          });
+      }
+      if (
         adult.scMilitaryPortion !== undefined &&
         (adult.scPension !== "ordinary" || adult.scMilitaryPortion > (adult.annualQualifyingPension ?? 0))
       )
@@ -531,6 +579,12 @@ export const filingUnitSchema = z
       ctx.addIssue({ code: "custom", path: ["adults"], message: "adult count must match filing status" });
     const ids = [...u.adults, ...u.dependents].map(p => p.id);
     for (const [i, adult] of u.adults.entries()) {
+      if ((adult.hiExemptPension ?? 0) > (adult.annualQualifyingPension ?? 0))
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "hiExemptPension"],
+          message: "The Hawaii exemption cannot exceed this earner's taxable pension",
+        });
       if ((adult.dcGovernmentSurvivorBenefits ?? 0) > (adult.annualQualifyingPension ?? 0))
         ctx.addIssue({
           code: "custom",
@@ -655,6 +709,7 @@ export const homeOverridesSchema = z
     // Older links asked about receipts. No check may mean the entire award repaid an advance.
     ksPriorYearRefundReceived: z.boolean().optional(),
     ksRefundAdvance: moneyInCents.optional(),
+    ksHomestead: ksClaimSchema.optional(),
     // Complete Iowa claims paid this year, including claims on a previous home.
     iaRentReceipts: z
       .array(
@@ -872,7 +927,8 @@ export const homeOverridesSchema = z
       ctx.addIssue({ code: "custom", message: "DC has no county/city override" });
     }
     if (
-      (o.ksPriorYearRefundAwarded !== undefined ||
+      (o.ksHomestead !== undefined ||
+        o.ksPriorYearRefundAwarded !== undefined ||
         o.ksPriorYearRefundReceived !== undefined ||
         o.ksRefundAdvance !== undefined) &&
       o.home !== "US-KS"
@@ -969,12 +1025,11 @@ export const scenarioSchema = z
     }
     if (
       s.tenure === "renter" &&
-      (s.homeOverrides?.ksPriorYearRefundAwarded !== undefined ||
+      (s.homeOverrides?.ksHomestead !== undefined ||
+        s.homeOverrides?.ksPriorYearRefundAwarded !== undefined ||
         s.homeOverrides?.ksPriorYearRefundReceived !== undefined)
     )
       ctx.addIssue({ code: "custom", message: "Kansas property tax refund history requires owner tenure" });
-    if (s.tenure === "renter" && s.homeOverrides?.nePtcQualifiedPaid !== undefined)
-      ctx.addIssue({ code: "custom", message: "A Nebraska Form PTC payment requires owner tenure" });
     if (s.tenure === "renter" && s.homeOverrides?.mnHomesteadRefundReceived)
       ctx.addIssue({ code: "custom", message: "Minnesota homeowner refund requires owner tenure" });
     if (s.tenure === "renter" && s.household.annualMortgageInterest !== undefined) {

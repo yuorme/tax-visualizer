@@ -307,7 +307,20 @@ def kansas_credits(unit, wages, bill, rates):
     max_prior = (649, 4328, 7152, 8046)[min(3, len(children))]
     no_prior, full_prior = k40h(0), k40h(max_prior)
     over_cutoff = k40h(max(0, rates[-1][0] + 1 - whole(income)))
-    senior = any(a["age"] >= 65 for a in adults)
+    senior = any(a["age"] >= 66 for a in adults)
+    if senior:
+        # p852 launch parcel. No EITC receipts. One household chooses one form.
+        pt = whole(bill * .75) if wages + receipts <= 25968 else 0
+        svr = max(0, whole(bill) - 2600) if max(a["age"] for a in adults) >= 67 and kansas_agi <= 59436 else 0
+        winner = max(no_prior, pt, svr)
+        return {
+            "ks-homestead-deferred": no_prior if winner == no_prior else 0,
+            "ks-homestead-no-prior-eitc": no_prior,
+            "ks-homestead-max-prior-eitc": full_prior,
+            "ks-homestead-eitc-over-cutoff": over_cutoff,
+            "ks-safesr-deferred": pt if pt > no_prior and pt >= svr else 0,
+            "ks-svr-deferred": svr if svr > max(no_prior, pt) else 0,
+        }
     return {
         "ks-homestead-deferred": no_prior if no_prior == over_cutoff else None,
         "ks-homestead-no-prior-eitc": no_prior,
@@ -350,6 +363,11 @@ def midwest_rows(inputs):
                 bill = (68000 - 10000 - 8000) * .060
             elif state == "IA":
                 bill = (100000 - 4850) * .010 + (100000 - 6500 - 4850) * .010
+            elif state == "KS":
+                bill = 25000 * .120
+            elif state == "NE":
+                # 2024 income of $70,000 exceeds both 2025 Form 458 ceilings.
+                bill = float(valuation * total_levy / 100) - round(float(valuation * nonagland_rate), 2) - 800
             elif state == "MN":
                 # 2025 M1PR lines 16–18, assumed timely receipt against this bill.
                 gross_bill = 200000 * .020

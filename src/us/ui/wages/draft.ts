@@ -29,6 +29,8 @@ export function wholeDollarScenario(raw: UsScenario): UsScenario {
       adult.annualQualifyingPension !== undefined &&
       adult.ohRetirementIncome === undefined &&
       adult.dcGovernmentSurvivorBenefits === undefined &&
+      adult.ksExemptPension === undefined &&
+      adult.neExemptPension === undefined &&
       adult.ndPensionExclusions === undefined
     ) {
       adult.annualQualifyingPension = Math.round(adult.annualQualifyingPension);

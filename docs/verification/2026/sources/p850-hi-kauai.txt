@@ -1,0 +1,119 @@
+Title: Kauai home exemption conditions
+URL: https://www.kauai.gov/files/assets/public/v/1/finance/rpa/2027-tax-relief-exemption-forms/claim-for-home-exemption-form-_-rev.-_-3.24.2026-fillable-lc.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: 141ca10992e11961e7da0ad48a50671592fd9d0ebd53762910da33d906d1aeb3
+Publication date modified: 2026-03-24
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+REAL PROPERTY ASSESSMENT REAL PROPERTY COLLECTION
+• (808) 241-4224 (main) • (808) 241-6252 (fax) • (808) 241-4272 (main) • (808) 241-6499 (fax)
+• rpassessment@kauai.gov (email) • rpc@kauai.gov (email)
+• 4444 Rice Street, Suite 454 • Līhu‘e, Hawai‘i 96766 • 4444 Rice Street, Suite 463 • Līhu‘e, Hawai‘i 96766
+www.kauai.gov or www.kauaipropertytax.com (website)
+An Equal Opportunity Employer Rev 3.24.2026
+I attest by initials below
+CLAIM FOR HOME EXEMPTION
+FILING DEADLINE SEPTEMBER 30TH
+Per § 4-2.2. of the Kauaʻi County Code, a fee will be assessed for requested document copies.
+I attest by initials, that statements below are true:
+*I occupy this property as my ‘principal residence’ for at least 271 days from October 1 through September 30 of every
+year; and
+*I understand that I'm required to file a 2025 State of Hawai‘i Residential Income Tax Return (N-11), with a Kauaʻi County
+Address; and
+*I am providing Proof of Residency & Age: Valid Hawaiʻi State Issued Driver’s License; Hawaiʻi State ID; Resident Alien
+Green Card with residency claimed ONLY in Hawaiʻi and a current Kauaʻi Address; or
+*Military Orders indicating assigned station in Hawaiʻi.
+I. HOME EXEMPTION is hereby claimed from Real Property Tax by:
+Owner One Owner Two
+Print Name Print Name
+Social Security Number Social Security Number
+Date of Birth Date of Birth
+Contact Phone Contact Phone
+Email Email
+Situs Address
+Mailing Address
+II. PROPERTY ATTRIBUTES
+A. How many dwellings are located on this parcel? _______ . Total number of living units on this parcel: ________
+B. If more than one dwelling/living unit, indicate the approximate year built of the dwelling/living unit you occupy _____
+C. Is any portion of the property you reside on used as a rental or business? Yes: Sq ft ______ Approx. days of year?_____ or No
+D.
+Do you have a home exemption on any other property, anywhere else? Yes No
+If Yes, indicated the State / Tax Key / Parcel Identification #:
+This is an authorization to cancel my previous Kauaʻi Island exemption and apply it to this new parcel.
+III. CERTIFICATION (Initial all for processing)
+Any person who has been allowed an exemption has a duty to report to the Assessor within 30 days after they cease to qualify for such exemption. Failure to
+submit such a report shall be the cause of disqualification and penalty of up to $200 for each year.
+** 2025 STATE OF HAWAIʻI INCOME TAX RETURNS WILL BE AUDITED. FAILURE TO FILE MAY RESULT IN AN AUTOMATIC DISALLOWANCE.**
+A.
+I own and occupy this property as my principal home as of the assessment date; Claiming the property as owned and
+occupied as your principal home certifies that you are not claiming any other home on Kauaʻi, in the state of Hawai‘i, in
+another state or in another country. ______ Initial
+B. My ownership is recorded at the Bureau of Conveyances in Honolulu on or before SEPT 30 preceding the tax year for which
+the exemption is claimed; ____ __Initial
+C. I am filing a claim for home exemption and submitting it to the Real Property Assessment Section on or before SEPT 30
+preceding the tax year for which the exemption is claimed. ______ Initial
+D. I certify that as of the date of this application my Kauaʻi Property taxes are current. _______ Initial
+OWNER’S SIGNATURE DATED OWNER’S SIGNATURE DATED
+(For Official Use)
+Tax Class # ___________ Total Bldgs. # _____________ Total Living Units # ____________ Owner-Occupied Bldgs.# __________
+Approval pending: ☐ Recordation ☐ Building ☐ Tax Delinquency ☐ Other: _______________________________________
+Received by: __________________________________________________________ Dated: _______________ Effective _______________(tax year) Assessment
+
+--- PDF page 2 of 2 ---
+
+REAL PROPERTY ASSESSMENT REAL PROPERTY COLLECTION
+• (808) 241-4224 (main) • (808) 241-6252 (fax) • (808) 241-4272 (main) • (808) 241-6499 (fax)
+• rpassessment@kauai.gov (email) • rpc@kauai.gov (email)
+• 4444 Rice Street, Suite 454 • Līhu‘e, Hawai‘i 96766 • 4444 Rice Street, Suite 463 • Līhu‘e, Hawai‘i 96766
+www.kauai.gov or www.kauaipropertytax.com (website)
+An Equal Opportunity Employer Rev 3.24.2026
+County of Kauaʻi
+Real Property Division
+Home Exemption Administrative Rules & Policy
+Summary
+Documentation No: RPA 004
+Revision Level: 09-23-21
+Administrative Rules of the Director of Finance Relating to Home Exemptions
+Section 5A-11.4 of the Kauaʻi County Code 1987, as amended
+Scope/Purpose. These rules are further intended to ensure that the referenced provisions are applied in a uniform and equitable
+manner.
+Eligibility for Home Exemption. An owner is entitled to a home exemption if the following requirements are met:
+ The property is owned and occupied as of the assessment date;
+ The owner's ownership is recorded at the Bureau of Conveyances in Honolulu on/or before September 30
+preceding the tax year for which the exemption is claimed;
+ The owner files a claim for the home exemption and submits it to the Real Property Division on/or before September 30
+preceding the tax year for which the exemption is claimed;
+ The owner files an income tax return as a resident of the State of Hawai‘i with a reported address within the County of Kauaʻi
+the year prior to the effective date of the exemption. Non- resident and part-year resident State of Hawai‘i income tax returns
+do not qualify for the home exemption;
+ The owner may not hold a homeowner's exemption or claim a principal home on any other property, whether on Kauaʻi, in
+the State of Hawai‘i, in another state, or in another country. Possession of multiple homeowners' exemptions for any given
+tax year shall result in the revocation of all homeowners' exemptions within the County of Kauaʻi for those periods in which
+the multiple homeowners' exemptions were held. Adjustments and rollback taxes due to the loss or denial of an exemption
+shall be imposed in accordance to K.C.C. Sec. 5A-11.1(e) and 5A-3.4. Property owners may reapply for a homeowner
+exemption in the tax year following the revocation;
+ In the event that a married couple are living separate and apart in the State of Hawai‘i, the qualified exemption may be split
+in half for a maximum period of two years; and
+ Property taxes related to this parcel are considered current. No home exemption shall be allowed if taxes on the property are
+delinquent unless the taxpayer has entered into a payment agreement with the Director and the taxpayer meets the terms
+of said agreement.
+Criteria for determination of “principal” home or residence. In addition to all other applicable requirements of K.C.C. Sec. 5A-11.4
+and its implementing administrative rules, the Director will rely on the following criteria to determine whether real property is being
+used as the owner's “principal" home or residence:
+ The address used for Hawai‘i residential tax returns, driver's license, car and voter registration, bills and correspondence;
+and
+ Presentation of a valid Hawai‘i Driver’s License or Hawai‘i State ID; and
+ Amount of time used at this residence, which shall be based on a more than 270 calendar days per year (the calendar year
+shall begin on the date of assessment, October 1, and end on September 30 of the following year).
+All requested forms shall be due within fifteen days of being mailed to the owner's last known address, unless otherwise provided by
+law. It is the owner's responsibility to keep the Real Property Division current as to the owner's last known address.
+Forms. To determine whether an owner qualifies or, if already received, continues to qualify for an exemption pursuant to K.C.C.
+Sec. 5A-11.4, the Director may require an owner to complete a form that requests information relevant to the exemption and/or
+to produce relevant documents. Should the owner fail to complete the form entirely or fail to provide the requested documents or
+fail to respond, the Director may refuse to permit the exemption or, if applicable, disallow the exemption. After reviewing
+the form or documents, the Director may require the owner to provide additional information, if the Director deems it
+necessary to determine if the owner qualifies or continues to qualify for the exemption.

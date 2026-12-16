@@ -440,6 +440,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
     }),
     ...(overrides?.dcScheduleH &&
       Object.values(overrides.dcScheduleH).some(v => v !== undefined) && { dcScheduleH: overrides.dcScheduleH }),
+    ...(data.jurisdiction === "US-MD" && residence && scenario.tenure === "renter" && { mdLaunchRtc: true }),
     ...(overrides?.marylandLocality && { marylandLocality: overrides.marylandLocality }),
     ...(overrides?.mnPaidLeaveWithheld !== undefined && { mnPaidLeaveWithheld: overrides.mnPaidLeaveWithheld }),
     ...(overrides?.mnPaidLeaveEmployerPickup !== undefined && {
@@ -490,7 +491,9 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
     ...(scenario.seniorResidence &&
       ["US-ME", "US-MA", "US-VT"].includes(data.jurisdiction) && { northeastLaunchClaims: true as const }),
     ...(scenario.seniorResidence &&
-      ["US-AZ", "US-ID", "US-NM", "US-CA", "US-OR"].includes(data.jurisdiction) && { westLaunchClaims: true as const }),
+      ["US-AZ", "US-ID", "US-NM", "US-CA", "US-OR", "US-HI"].includes(data.jurisdiction) && {
+        westLaunchClaims: true as const,
+      }),
     ...(data.jurisdiction === "US-IA" && {
       iaRentReceipts: overrides?.iaRentReceipts,
       iaPriorRentIncome: residence?.priorRefundIncome,
@@ -595,9 +598,10 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
         ),
       };
   }
-  if (data.jurisdiction === "US-NE" && quantities.tenure === "owner") {
+  if (data.jurisdiction === "US-NE") {
     const paid = overrides?.nePtcQualifiedPaid;
     if (paid !== undefined) return { ...inputs, nePtcQualifiedPaid: entered(paid, "USD/year") };
+    if (quantities.tenure !== "owner") return inputs;
     const example = neLaunchPtcPayment(data.housing.medianOwnerValue, data.housingCredits);
     if (
       scenario.seniorResidence === "launch-2026" &&

@@ -1,0 +1,7 @@
+Title: Maryland Pension Exclusion
+URL: https://services.marylandcomptroller.gov/taxes/en/maryland-pension-exclusion?id=kb_article_view&sys_kb_id=c005cb361b97d290168d6424604bcb01
+Fetched: 2026-12-15
+Manual extract from the rendered Comptroller article, immediately below the opening paragraph.
+The HTML alone contains the portal shell. No original document hash is available.
+
+*For calendar year 2025. For calendar year 2026, the maximum pension exclusion is $40,600.

@@ -57,7 +57,7 @@ test("Midwest batch 1 import hashes match the #596 review and #603 Kansas worksh
     if (actual !== file.sha256) {
       const reason =
         file.path === "data/us/2026/midwest/KS.yaml"
-          ? "#596 review, #603 K-40 worksheet, #669 care credits, #810 homestead refund and #823 K-40H advance default"
+          ? "#596 review, #603 K-40 worksheet, #669 care credits, #810 homestead refund and #823 K-40H advance default, #852 senior returns"
           : file.path.endsWith("/IL.yaml")
             ? "#596 review; #813 senior returns"
             : "#596 review";
@@ -486,11 +486,11 @@ test("KS uses the printed $87 subtraction at $100,010 on K-40 line 7", () => {
   );
 });
 
-test("KS preserves the published 2026 K-40SVR limits in the deferred inventory", () => {
+test("KS applies the published 2026 K-40SVR limits", () => {
   const reference = references.KS.propertyTaxRelief;
   const relief = program(column("US-KS").housingCredits, "ks-svr-deferred");
-  assert.equal(relief.program, "deferred-credit-parameters");
-  assert.equal(relief.params["not-yet-modelled"], true);
+  assert.equal(relief.program, "ks-svr-v1");
+  assert.equal(relief.params["paid-separately"], true);
   assert.ok(relief.evidence.sources.includes(reference.source));
   assert.equal(pilotAmount(relief.params["income-ceiling"]), reference.incomeCeiling);
   assert.equal(pilotAmount(relief.params["base-year-property-value-ceiling"]), reference.baseYearPropertyValueCeiling);

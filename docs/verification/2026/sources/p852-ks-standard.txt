@@ -1,0 +1,36 @@
+Title: 2026 Kansas Statutes
+URL: https://www.kslegislature.gov/media/statute/079_000_0000_chapter/079_032_0000_article/079_032_0119_section/079_032_0119_k.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: b814f955885faa179dcaf3cd1463a0a10cc29bab8b75278c8ad73dcc8899815b
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+2026 Kansas Statutes
+79-32,119. Kansas standard deduction of an individual. (a) The Kansas standard deduction of an individual,
+including a husband and wife who are either both residents or who file a joint return as if both were residents,
+shall be equal to the sum of the standard deduction amount allowed pursuant to this section, and the additional
+standard deduction amount allowed pursuant to this section for each such deduction allowable to such individual
+or to such husband and wife under the federal internal revenue code.
+(b) For tax year 1998, and all tax years thereafter, the additional standard deduction amount shall be as follows:
+Single individual and head of household filing status, $850; and married filing status, $700.
+(c) (1) For tax years 2021 through 2023, the standard deduction amount of an individual, including husband and
+wife who are either both residents or who file a joint return as if both were residents, shall be as follows: Single
+individual filing status, $3,500; married filing status, $8,000; and head of household filing status, $6,000.
+(2) For tax year 2024, and all tax years thereafter, the standard deduction amount of an individual, including
+husband and wife who are either both residents or who file a joint return as if both were residents, shall be as
+follows: Single individual filing status, $3,605; married filing status, $8,240; and head of household filing status,
+$6,180.
+(d) For purposes of this section, the federal standard deduction allowable to a husband and wife filing separate
+Kansas income tax returns shall be determined on the basis that separate federal returns were filed, and the
+federal standard deduction of a husband and wife filing a joint Kansas income tax return shall be determined on
+the basis that a joint federal income tax return was filed.
+History: L. 1967, ch. 497, § 12; L. 1977, ch. 344, § 1; L. 1978, ch. 405, § 4; L. 1988, ch. 381, § 5; L. 1989, ch.
+303, § 2; L. 1992, ch. 280, § 56; L. 1998, ch. 130, § 20; L. 2012, ch. 135, § 14; L. 2013, ch. 135, § 11; L. 2021,
+ch. 93, § 9; L. 2024, ch. 1, § 19 (Special Session); June 27.
+Law Review and Bar Journal References:
+"Survey of Kansas Law: Taxation," R. Chris Robe, 27 K.L.R. 313, 318, 319 (1979).
+Source or prior law:
+79-3206.

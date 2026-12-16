@@ -1,0 +1,76 @@
+Title: Article - Tax - General, Section 10-208
+URL: https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-208.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: 92c11bf31cfea70f26ba92745b9c3d7012df913aacb504f87d4b4b689dec73d7
+Publication date modified: 2025-12-20
+PDF pages: 1-2 of 60
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 60 ---
+
+- 1 -
+Article - Tax - General
+[Previous][Next]
+§10–208. IN EFFECT
+(a) In addition to the modification under § 10–207 of this subtitle, the
+amounts under this section are subtracted from the federal adjusted gross income of
+a resident to determine Maryland adjusted gross income.
+(b) The subtraction under subsection (a) of this section includes an amount
+equal to:
+(1) $12,000, if during the taxable year the taxpayer adopts a child
+who the State determines is a child with a special need, as described in § 473(c)(1)
+and (2) of the Social Security Act, and the adoption is made through a private,
+nonprofit, licensed adoption agency or a public child welfare agency; and
+(2) $10,000, if during the taxable year the taxpayer adopts a child
+without a special need as provided under item (1) of this subsection.
+(c) (1) The subtraction under subsection (a) of this section includes
+expenses that a blind individual or an employer of a blind individual incurs in
+providing a human or mechanical reader for the individual, if the individual has
+permanent impairment of both eyes with central visual acuity:
+(i) of 20/200 or less in the better eye, with corrective glasses;
+or
+(ii) of more than 20/200 if there is a field defect in which the
+peripheral field is limited so that the widest diameter of visual field subtends an
+angular distance no greater than 20 degrees on the better eye.
+(2) The total amount of the reading service expenses under
+paragraph (1) of this subsection may not exceed:
+(i) $1,000 of expenses that an employer incurs for a reader
+used in the course of a blind individual’s employment; and
+(ii) to the extent that an expense is not allowed as a medical
+expense under § 213 of the Internal Revenue Code, $5,000 of the expenses that a blind
+individual incurs for personal use or use in employment.
+(d) (1) In this subsection:
+
+--- PDF page 2 of 60 ---
+
+- 2 -
+(i) “enhanced agricultural management equipment” means:
+1. a planter or drill that:
+A. is commonly known as a “no–till” planter or drill;
+and
+B. is designed to minimize the disturbance of the soil in
+planting crops;
+2. liquid manure soil injection equipment that is
+designed to inject manure into the soil to reduce nutrient runoff;
+3. a deep no–till ripper that does not invert the soil
+profile and is used to address compaction in high residue cropping systems;
+4. poultry or livestock manure spreading equipment
+used by a farm owner or tenant on farmland in accordance with a nutrient
+management plan prepared by an individual licensed by the Secretary of Agriculture
+in accordance with Title 8, Subtitle 8 of the Agriculture Article if the manure
+spreading equipment is used:
+A. to spread poultry manure and bedding from normal
+poultry production with a capability of being calibrated to 1 ton per acre; or
+B. to apply solid or liquid livestock waste;
+5. vertical tillage equipment used to incorporate
+livestock manure or poultry litter into the soil;
+6. a global positioning system device used for
+management of agricultural nutrient applications; and
+7. an integrated optical sensing and nutrient
+application system that measures crop status and applies the crop’s nitrogen
+requirements at variable rates based on predicted in–season yield potential for the
+crop and the predicted responsiveness of the crop to additional nitrogen; and
+(ii) “enhanced agricultural management equipment” includes
+equipment that attaches to or is pulled by equipment listed in item (i) of this
+paragraph.

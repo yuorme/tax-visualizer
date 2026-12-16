@@ -1,0 +1,32 @@
+Title: 2025 Household Income Table
+URL: https://revenue.nebraska.gov/sites/default/files/doc/pad/homestead/2025%20Homestead%20Income%20Table.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: 5e9a08b918b419d43097dd7d7200f8ca27049663ddc841b62782a6d34bef7bfe
+Publication date modified: 2025-01-02
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+2025 Household Income Table
+• Table subject to change
+• Income based on 2024 income sources.
+Household Income Table
+Over Age 65 Percentage
+of Relief
+Disabled Veterans & Disabled Individuals
+Single Married or
+Closely Related Single Married, closely related,
+or widowed
+$ 0 — 36,000.99 $ 0 — 42,300.99 100% $ 0 — 40,600.99 $ 0 — 46,500.99
+36,001 — 37,900.99 42,301 — 44,600.99 90% 40,601 — 42,400.99 46,501 — 48,700.99
+37,901 — 39,800.99 44,601 — 46,900.99 80% 42,401 — 44,300.99 48,701 — 51,000.99
+39,801 — 41,600.99 46,901 — 49,100.99 70% 44,301 — 46,200.99 51,001 — 53,300.99
+41,601 — 43,500.99 49,101 — 51,400.99 60% 46,201 — 48,100.99 53,301 — 55,600.99
+43,501 — 45,400.99 51,401 — 53,700.99 50% 48,101 — 49,900.99 55,601 — 57,800.99
+45,401 — 47,300.99 53,701 — 56,000.99 40% 49,901 — 51,800.99 57,801 — 60,100.99
+47,301 — 49,100.99 56,001 — 58,200.99 30% 51,801 — 53,700.99 60,101 — 62,400.99
+49,101 — 51,000.99 58,201 — 60,500.99 20% 53,701 — 55,600.99 62,401 — 64,700.99
+51,001 — 52,900.99 60,501 — 62,800.99 10% 55,601 — 57,400.99 64,701 — 67,000.99
+52,901 and over 62,801 and over 0% 57,401 and over 67,001 and over
