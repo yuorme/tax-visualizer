@@ -1,20 +1,8 @@
-import type { StateContext } from "../../../../../contracts/stages.ts";
 import { program as federalProgram } from "../../../../federal/parameters.ts";
-import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { coloradoRetirement } from "../../../co/retirement.ts";
 import { montanaPropertyExpenseAddback } from "../../../credits/regions/w/housing.ts";
 import { montanaSubtractions } from "../../../mt/retirement.ts";
-import {
-  amount,
-  byStatus,
-  CoverageError,
-  conformWages,
-  excess,
-  federalLines,
-  group,
-  makeBase,
-  number,
-} from "../../shared.ts";
+import { amount, byStatus, conformWages, excess, federalLines, group, makeBase, number } from "../../shared.ts";
 import type { StateBaseFormula } from "../../types.ts";
 import {
   cashGiftDeduction,
@@ -58,59 +46,6 @@ export const montana: StateBaseFormula = context => {
     ),
   ];
 };
-
-/** Schedule A line 5a excludes flat occupational privilege taxes.
- * The levy inventory supplies the default split for mixed income taxes and fees. */
-export function coloradoDeductibleLocalTax({
-  data,
-  workers,
-  jurisdictionInputs,
-  localIncomeTax: billed,
-}: Pick<StateContext, "data" | "workers" | "jurisdictionInputs"> & { localIncomeTax: number }): number {
-  const local = data.localIncome;
-  const areas = local.status === "available" ? (local.population?.areas ?? []) : [];
-  const paCityIncomeTax = jurisdictionInputs.paCityIncomeTaxPercentOfGross;
-  if (!billed || (!areas.length && paCityIncomeTax === undefined)) return billed;
-  const gross = decimalSum(...workers.map(w => w.grossAnnualWages));
-  const components = [];
-  for (const component of ["city", "county"] as const) {
-    const rate = jurisdictionInputs[`${component}EffectivePercentOfGross`];
-    if (rate.status === "inapplicable" || (rate.status === "available" && rate.value === 0)) continue;
-    // A PA city entry represents the filed income tax unless the household supplies the split.
-    if (
-      component === "city" &&
-      data.jurisdiction === "US-PA" &&
-      rate.status === "available" &&
-      rate.origin === "User-entered"
-    ) {
-      components.push(decimalProduct(gross, paCityIncomeTax ?? rate.value, 0.01));
-      continue;
-    }
-    const levies = areas.flatMap(area =>
-      area.levies.filter(levy => levy.component === component).map(levy => ({ levy, residents: area.residents })),
-    );
-    const isOccupational = ({ levy }: (typeof levies)[number]) => levy.statutoryBase.kind === "per-worker";
-    let share = 1;
-    if (levies.some(isOccupational)) {
-      if (levies.every(isOccupational)) continue;
-      // A mixed component uses the same resident-weighted benchmark dollars as its effective rate.
-      let income = 0;
-      let total = 0;
-      for (const row of levies) {
-        const tax = row.levy.annualTaxAtBenchmark;
-        if (tax.status !== "available" || row.residents.status !== "available")
-          throw new CoverageError("localIncome.population", "Missing weights for the deductible share of local tax");
-        const weighted = tax.value * row.residents.value;
-        total += weighted;
-        if (!isOccupational(row)) income += weighted;
-      }
-      if (!total) throw new CoverageError("localIncome.population", "No benchmark tax to apportion the local payment");
-      share = income / total;
-    }
-    components.push(decimalProduct(gross, amount(rate, component), 0.01, share));
-  }
-  return decimalSum(...components);
-}
 
 /** DR 0104 line 1 retains losses that the federal taxable-income line floors at zero. */
 function coloradoFederalStart(federal: ReturnType<typeof federalLines>) {

@@ -1,0 +1,27 @@
+{
+  "_comment": "Hand-computed from the 2026 Form 1040 tax rate schedules and Publication 915; see docs/verification/2026/us/p790.md.",
+  "single": {
+    "withoutDeduction": 18998,
+    "withDeduction": 17812,
+    "creditJustAboveTie": 17811.99,
+    "credit1500": 17498,
+    "standardCredit1500": 18434,
+    "boundaryDeduction": 18277.9976,
+    "tableBoundary": 4555,
+    "largeDeduction": 5755,
+    "recoveryProxy": 18734,
+    "refundableCredit": -577
+  },
+  "joint": {
+    "withoutDeduction": 12524,
+    "offsetDeduction": 11863.9978,
+    "eachSpouseDeduction": 11504,
+    "eachSpouseCredit": 10524,
+    "bothNegativeDeduction": 11753.9978
+  },
+  "texas": {
+    "withoutDeduction": 18914,
+    "deduction": 17735,
+    "credit": 17414
+  }
+}

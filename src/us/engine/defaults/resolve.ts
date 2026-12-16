@@ -100,6 +100,8 @@ function moneyCents(value: number): bigint {
 
 // The returned bounds are for the joint return, even when the taxable amount was allocated between recipients.
 function netBenefitCents(scenario: UsScenario, federal: FederalData, otherIncome: bigint) {
+  // A previously taxed part of a combined excess proves zero positive net benefits for the IRS table.
+  if (scenario.filingUnit.excessBenefitRepayment?.includedInPriorIncome) return { minimum: 0n, maximum: 0n };
   let taxable = 0n;
   let known = 0n;
   let unknown = 0n;
@@ -489,6 +491,14 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
         (overrides?.annualPropertyBill === undefined && scenario.household.homeValue === undefined)) && {
         wiLaunchClaims: true as const,
       }),
+    ...(["US-NY", "US-PA"].includes(data.jurisdiction) &&
+      scenario.seniorResidence === "launch-2026" &&
+      !overrides?.pa1000 &&
+      (quantities.tenure === "owner"
+        ? overrides?.annualPropertyBill === undefined && scenario.household.homeValue === undefined
+        : quantities.rentBasis === "acs-gross-rent-proxy" &&
+          scenario.household.qualifyingRentMonths === undefined &&
+          scenario.housingSubsidyStatus !== "subsidized") && { northeastLaunchClaims: true as const }),
     ...(scenario.seniorResidence &&
       ["US-ME", "US-MA", "US-VT"].includes(data.jurisdiction) && { northeastLaunchClaims: true as const }),
     ...(scenario.seniorResidence &&

@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: il-base
-        program: il-resident-income-v2
+        program: il-resident-income-v3
         stage: state-base
         effective:
           from: 2026-01-01
@@ -21,6 +21,7 @@ incomeTax:
           sources:
             - p4-mw-il-base
             - p4-mw-il-exemption
+            - p790-il-m
           vintage: "2026"
           basis: published
           estimated: false
@@ -34,6 +35,12 @@ incomeTax:
             unit: USD/year
             evidence: *a1
           itemized-allowed: false
+          # Schedule M line 15 follows the federal threshold, including on standalone filed returns.
+          prior-year-repayment-threshold:
+            status: available
+            value: 3000
+            unit: USD/year
+            evidence: {sources: [p783-irs-p915, p790-il-m], vintage: "2026", basis: published, estimated: false}
           personal-exemption:
             status: available
             value: 2925

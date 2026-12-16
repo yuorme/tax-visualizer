@@ -10,6 +10,7 @@ import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { iowaResidentProgram } from "../household/iowa-surtax.ts";
 import { northDakotaPropertyTax } from "../household/north-dakota.ts";
 import { ohioLocalReturn } from "../state/base/regions/mw/ohio.ts";
+import { paRetirementEit } from "../state/local-income.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import { michiganCityTax } from "./michigan-city.ts";
 import { product, spendingAtRate } from "./resolve.ts";
@@ -113,6 +114,17 @@ export function calculateDefaultTaxes({
     origin: "User-entered",
     estimated: false,
   };
+  const cityTax = () => {
+    const tax = localTax(
+      inputs.cityEffectivePercentOfGross,
+      data.jurisdiction === "US-PA"
+        ? "City rate on wages plus income tax on locally taxable retirement pay. Unspecified retirement follows Act 32 within tolerance. Worker fees apply only to wages."
+        : "Household gross wages × city effective percent of gross / 100; district contributions occur once.",
+    );
+    if (tax.status !== "available") return tax;
+    const eit = paRetirementEit(data, inputs, scenario.filingUnit);
+    return eit ? { ...tax, value: decimalSum(tax.value, eit) } : tax;
+  };
   const localTax = (
     rate: typeof inputs.countyEffectivePercentOfGross,
     derivation: string,
@@ -146,10 +158,7 @@ export function calculateDefaultTaxes({
       inputs.miCityTax?.tax ??
         michiganCityTax({ scenario, data, quantities, inputs })?.tax ??
         ohioLocalReturn(scenario, data, quantities, "municipal") ??
-        localTax(
-          inputs.cityEffectivePercentOfGross,
-          "Household gross wages × city effective percent of gross / 100; district contributions occur once.",
-        ),
+        cityTax(),
     ),
     line(
       identity("property", "property"),

@@ -1,0 +1,404 @@
+Title: CT-1040 instructions, CRC and Tier 1
+URL: https://portal.ct.gov/-/media/drs/forms/2026/income/2026-ct-1040-instructions_1226.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: a6e719b6ecfb6f7404c6e357a2df43efd16807615105d510245c885c2c07858a
+Publication date modified: 2026-11-16
+PDF pages: 3-4,9 of 28
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/26) Page 3 of 28
+(C) may claim a tax credit against their income tax liability by
+completing Schedule CT-1040 REC, Real Estate Conveyance
+Tax Credit Schedule – Used for Purposes of Completing Form
+CT-1040. Schedule CT‑1040 REC must be completed in its
+entirety and submitted with Form CT-1040, Connecticut
+Resident Income Tax Return. For more information, see
+Taxpayer Services Special Bulletin 2024‑5.
+Enter the amount from Schedule CT-IT Credit, Income Tax
+Credit Summary, Part 1, Line 10.
+Use Schedule CT‑IT Credit to claim the Research and Development
+Expenditures Credit, ABLE Account Tax Credit, the Birth of a
+Stillborn Child Tax Credit, Employer CHET Contributions Tax
+Credit, Individual Coverage Health Reimbursement Arrangement
+Credit, Angel Investor Tax Credit, Real Estate Conveyance Tax
+Credit, Accredited Theater Production Tax Credit, University of
+Connecticut Incentive Program Tax Credit, Workforce Housing
+Opportunity Development Tax Credit, or to claim the credit for a
+prior year alternative minimum tax from Form CT‑8801, Credit
+for Prior Year Connecticut Minimum Tax for Individuals, Trusts,
+and Estates.
+Do not use Schedule CT-IT Credit to report any PE Tax Credit.
+If you have any PE Tax credit, use Schedule CT-PE,
+Pass‑Through Entity Tax Credit.
+Line 14: Connecticut Income Tax
+Subtract Line 13 from Line 12 and enter the result. If less
+than zero, enter “0.”
+Line 15: Individual Use Tax
+Complete the Connecticut Individual Use Tax Worksheet
+on Page 28, then complete and attach Schedule 4 on Page 4
+of Form CT‑1040. Enter on Line 15 the total use tax due as
+reported on Schedule 4, Line 69. You must enter “0” if no
+Connecticut use tax is due; otherwise you have not filed a use
+tax return. Failure to report use tax due on Line 15 and
+include that amount in Line 16 may subject you to a penalty
+of up to $5,000, imprisonment for up to 5 years, or both.
+See Page 15 for more information on the use tax.
+Line 16 and Line 17
+Add Line 14 and Line 15. Enter the total on Line 16 and Line 17.
+Payments
+Line 18: Connecticut Tax Withheld
+For each federal Form W‑2 or 1099 where Connecticut income
+tax was withheld, enter the following on Lines 18a through 18e.
+Column A: Enter the Employer Identification Number or Payer
+Identification Number.
+Column B: Enter the amount of Connecticut wages, tips, etc.
+Column C: Enter the amount of Connecticut income tax withheld.
+You must complete all columns or your Connecticut
+withholding will be disallowed. Do not include tax withheld
+for other states or federal income tax withholding.
+If you have more than five federal Forms W‑2 or 1099 showing
+Connecticut income tax withheld, you must complete and
+attach Supplemental Schedule CT-1040WH, Connecticut
+Income Tax Withholding. Enter on Supplemental Schedule
+CT‑1040WH only Connecticut income tax withholding
+amounts not previously reported on Form CT‑1040. Enter
+the total from Supplemental Schedule CT‑1040WH, Line 3,
+on Line 18f, Column C.
+Add all entries in Column C (including the additional amount
+from Supplemental Schedule CT‑1040WH) and enter the total
+Connecticut income tax withheld on Line 18.
+Do not send copies of Forms W-2 or 1099. Keep these for
+your records. DRS may request them at a later date.
+When filing Form CT-8379, Nonobligated Spouse Claim,
+attach all Forms W‑2 and 1099, and Schedules CT K‑1 and
+CT‑1041 K‑1.
+Line 19: All 2026 Estimated Tax Payments
+Enter the total of all Connecticut estimated tax payments,
+advance tax payments, and any overpayments of Connecticut
+income tax applied from a prior year. Include any 2026 estimated
+payments made in 2027. Do not include any refunds received.
+Line 20: Payments Made With Form CT-1040 EXT
+If you filed Form CT-1040 EXT, Application for Extension
+of Time to File, enter the amount you paid with that form.
+Line 20a: Connecticut Earned Income Tax Credit
+A Connecticut resident taxpayer may claim an earned income
+tax credit (CT EITC) against the Connecticut income tax due
+for the taxable year. The amount of the CT EITC is 40% of the
+earned income credit claimed and allowed on the federal income
+tax return for the same taxable year. Any taxpayer eligible for
+CT EITC that has at least one qualifying child for federal income
+tax purposes for the same taxable year, is eligible to receive an
+additional two hundred fifty dollars ($250).
+If the CT EITC exceeds the taxpayer’s Connecticut income
+tax liability, the excess is considered an overpayment and
+will be refunded without interest.
+Complete Schedule CT-EITC, Connecticut Earned Income
+Tax Credit, to calculate your earned income tax credit. Enter
+the amount from Schedule CT‑EITC, Line 16.
+You must attach a copy of your schedule or the credit will
+be disallowed.
+Line 20b: Claim of Right Credit
+If you have claim of right income for federal tax purposes and
+are claiming the federal claim of right credit on your 2026
+federal return, you may also be entitled to a claim of right
+credit for Connecticut income tax purposes.
+If during your 2026 taxable year you had to repay income
+you included in your Connecticut adjusted gross income for
+an earlier taxable year, and the amount you repaid is more
+than $3,000, you may be able to claim a credit against your
+Connecticut income tax for your 2026 taxable year. If you are
+eligible for the Connecticut claim of right credit, complete
+3
+Copy 1 For State, City, or Local Tax Department
+Wage and Tax
+Statement
+Department of the Treasury - Internal Revenue Service
+16 State wages, tips, etc. 17 State income tax 18 Local wages, tips, etc. 19 Local income tax 20 Locality name
+f Employee’s address and ZIP code
+15 State Employer's state ID number
+D Control number
+1 Wages, tips, other compensation 2 Federal income tax withheld
+4 Social security tax withheld
+6 Medicare tax withheld
+3 Social security wages
+5 Medicare wages and tips
+7 Social security tips 8 Allocated tips
+10 Dependent care benefits9
+11 Nonqualified plans 12a
+13
+14 Other
+c Employer's name, address, and ZIP code
+e Employee's first name and initial Last name
+a Employee’s social security number
+OMB No. 1545-0008
+W-2 2026
+2026 22222
+C
+o
+d
+e
+12bC
+o
+d
+e
+12cC
+o
+d
+e
+12dC
+o
+d
+e
+Statutory
+employee
+Retirement
+plan
+Third-party
+sick pay
+Form
+Suff.
+b Employer identification number (EIN)
+XX-XXXXXXX
+Enter the number from Box b in
+Column A of Form CT -1040.
+Box 15 must show CT to
+be claimed as Connecti-
+cut withholding.
+Enter the amount from
+Box 16 in Column B
+of Form CT -1040.
+XXX.00 XXX.00CTCT
+Enter the amount from Box 17
+(in whole dollars) in Column C
+of Form CT -1040.
+
+--- PDF page 4 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/26) Page 4 of 28
+Form CT-1040 CRC, Claim of Right Credit, to claim a credit
+equal to the Connecticut income tax you would not have had
+to pay if the repaid amount had not been included in your
+Connecticut adjusted gross income in the earlier taxable year.
+You are eligible for the Connecticut claim of right credit if
+you meet all of the following conditions:
+• You were a resident, nonresident, or part‑year resident
+individual who included income in Connecticut adjusted
+gross income for an earlier taxable year(s) of receipt. A
+trust or estate is not eligible to claim relief for Connecticut
+income tax purposes;
+• You were required to repay the income during your 2026
+taxable year (year of repayment);
+• The amount of the repayment exceeds $3,000; and
+• You determined your federal income tax liability for
+the year of repayment under IRC § 1341(a)(4) (see
+Exceptions) or IRC § 1341(a)(5).
+If the claim of right credit exceeds your Connecticut income
+tax liability, the excess is considered an overpayment and
+will be refunded.
+Complete Form CT-1040 CRC, Claim of Right Credit, to
+calculate your claim of right credit. Enter the amount from
+Form CT‑1040 CRC, Line 6.
+Line 20c: Pass-Through Entity Tax Credit
+If you are a partner or a member of a PE required to pay the
+Connecticut PE Tax, or if you are a beneficiary of a trust
+or estate that is a member of such PE, and you receive a
+Schedule CT K‑1 or a Schedule CT‑1041 K‑1 reporting an
+amount of PE Tax Credit, then you must complete Schedule
+CT-PE, Pass-Through Entity Tax Credit. Enter the amount
+from Schedule CT‑PE, Line 1.
+You must attach a copy of Schedule CT-PE or the
+credit will be disallowed.
+Do not send copies of Schedules CT K‑1 and CT‑1041 K‑1,
+but keep them for your records. DRS may request them at a
+later date.
+Line 20d: Historic Homes Rehabilitation Tax Credit
+Enter the amount received from your Historic Homes Rehabilitation
+Tax Credit Voucher and submit a copy of the voucher you received
+from the Department of Economic and Community Development
+with your Connecticut income tax return.
+All tax credit vouchers shall be issued by The Department of
+Economic and Community Development to those eligible that
+are (1) owners rehabilitating historic homes; or (2) taxpayers
+making contributions to qualified rehabilitation expenditures
+on historic homes.
+Line 20e: Licensed Family Child Care Home Credit
+Enter $500 if you are an owner of a licensed family child care
+home as described in Conn. Gen. Stat. § 19a‑77 and are licensed
+under Conn. Gen. Stat. § 19a‑87b.
+Line 20f: Farm Investment Property Tax Credit
+Complete Form CT-FIP, Farm Investment Property Tax Credit,
+to calculate your farm investment property tax credit. Enter the
+amount from Form CT‑FIP, Part 1, Line 4.
+Line 20g: Exchange of Research and Development
+Expenditures Tax Credit
+Complete Form CT-QSB XCH, Exchange of Research and
+Development Expenditures Tax Credit, to calculate your
+total Research and Development Expenditures Tax Credit
+to be issued in the form of a refund. Enter the amount from
+Form CT‑QSB XCH, Line 4.
+Line 21: Total Payments and Refundable Credits
+Add Lines 18, 19, 20, 20a, 20b, 20c, 20d, 20e, 20f, and 20g
+and enter the total. This is the total of your Connecticut tax
+payments and refundable credits.
+Overpayment
+Line 22: Overpayment
+If Line 21 is greater than Line 17, subtract Line 17 from
+Line 21 and enter the result. This is your overpayment.
+To properly allocate your overpayment, go to Lines 23 through 25.
+If Line 21 is less than Line 17, you have an amount due. Go
+to Line 26.
+If you were required to make estimated income tax payments,
+but you did not pay enough tax through withholding, estimated
+payments, or both, by any installment due date, or if any PE
+Tax Credit reported to you on Schedule CT K‑1, Part 4, Line 1,
+or Schedule CT‑1041 K‑1, Part 4, Line 1, is not sufficient to
+cover your tax liability, your overpayment may be reduced
+by the interest due on the underpayment of estimated tax. See
+Form CT-2210, Underpayment of Estimated Income Tax by
+Individuals, Trusts, and Estates.
+Line 23: Amount of Line 22 You Want Applied to
+Your 2027 Estimated Tax
+Enter the amount of your 2026 overpayment you want
+applied to your 2027 estimated Connecticut income tax. It
+will be treated as estimated tax paid on April 15, 2027, if
+your return is filed on time or if you filed a timely request
+for extension and your return is filed within the extension
+period. Payments received after April 15, 2027, will be
+applied as of the date of receipt. Your request to apply this
+amount to your 2027 estimated income tax is irrevocable.
+Line 24: CHET Contribution from Schedule CT-CHET
+Complete and attach Schedule CT-CHET, Connecticut
+Higher Education Trust (CHET) 529 College Savings Plan
+Contribution, to contribute all or part of your Connecticut
+individual income tax overpayment (Line 22). Enter the total
+contributions as reported on Schedule CT‑CHET, Line 4. Your
+contribution is irrevocable.
+Line 24a: Total Contributions to Designated Charities
+You may make a contribution on this return only if you are
+entitled to a refund of an overpayment. Your contribution is
+limited to your refund amount. Complete and attach Schedule 5
+on Page 4 of Form CT‑1040. Enter the total contributions
+as reported on Schedule 5, Line 70. Your contribution is
+irrevocable.
+You may also make direct contributions by following the
+instructions on Page 18.
+Line 25: Refund
+Subtract Lines 23, 24, and 24a from Line 22 and enter the
+result. This is the amount of your refund.
+There are two refund options available:
+4
+
+--- PDF page 9 of 28 ---
+
+Form CT-1040 Instructions (Rev. 12/26) Page 9 of 28
+Your Social Security benefits are partially exempt from
+Connecticut income tax if your federal adjusted gross income
+is above the threshold for your filing status.
+If you used the worksheets in the instructions to federal
+Forms 1040 and 1040‑SR to calculate the amount of taxable
+Social Security benefits, complete the Social Security Benefit
+Adjustment Worksheet, on Page 24, and enter the amount from
+Line F on Line 41.
+You may use the online Social Security Benefit
+Adjustment Calculator by visiting myconneCT at
+portal.ct.gov/DRS-myconneCT. Below the Individuals
+panel on the myconneCT homepage, select View Tax
+Calculators, then select Social Security Benefit Calculator.
+If you are using a worksheet not from a federal publication,
+such as one you printed from a tax preparation program on
+your computer or one given to you by your tax preparer, you
+should verify that the line references from these worksheets
+are the same as the equivalent federal publication to be certain
+you are using the proper amounts.
+Line 42: Refunds of State and Local Income Taxes
+Enter the amount of taxable refunds of state and local income
+taxes reported on federal Form 1040, Schedule 1, Line 1,
+or federal Form 1040‑SR, Schedule 1, Line 1. If federal
+Form 1040, Schedule 1, Line 1, or federal Form 1040‑SR,
+Schedule 1, Line 1, is blank, enter “0.”
+Line 43: Tier 1 and Tier 2 Railroad Retirement
+Benefits and Supplemental Annuities
+If you received Tier 1 or Tier 2 (or both) railroad retirement
+benefits or supplemental annuities during 2026, you may
+deduct the amount included in your federal adjusted
+gross income, but only to the extent the benefits were not
+already subtracted on Line 41. Enter the amount of Tier 1
+and Tier 2 railroad retirement benefits reported on federal
+Form 1040, Line 5b, or federal Form 1040‑SR, Line 5b.
+Likewise, enter the amount of railroad unemployment
+benefits, including sickness benefits paid by the Railroad
+Retirement Board (RRB) in lieu of unemployment benefits,
+to the extent included in your federal adjusted gross income.
+However, do not enter sickness benefit paid by the RRB
+resulting from an on‑the‑job injury because these benefits
+are not included in your federal adjusted gross income.
+Line 44: Military or Commissioned Corps of the
+Public Health Service Retirement Pay
+Subtract income received as military retirement pay, to the
+extent included in federal adjusted gross income, if you are a
+retired member of the armed forces of the United States, the
+National Guard (retired military member), or commissioned
+corps of the Public Health Service as defined in Section
+101 of Title 10 of the United States Code, or if you are
+a beneficiary receiving survivor benefits under an option
+or election made by a deceased retired military member.
+Payments received by a former spouse of a retired military
+member, under a final decree of divorce, dissolution,
+annulment, or legal separation or a court ordered, ratified, or
+approved property settlement incident to a decree dividing
+military retirement pay, do not qualify for the military
+retirement pay exclusion.
+Line 45: 50% of Connecticut Teachers’ Retirement
+Pay
+Subtract 50% of the income received from the Connecticut
+Teachers’ Retirement System, provided you properly included
+such income in federal adjusted gross income for federal
+income tax purposes. You must have received a Form 1099‑R
+from the Connecticut Teachers’ Retirement Board to be
+eligible for the subtraction modification. See Special Notice
+2022(4), 2022 Legislative Changes Affecting the Income Tax.
+Line 46: Beneficiary’s Share of Connecticut
+Fiduciary Adjustment
+If you have any income from an estate or trust, your share
+of any Connecticut modifications (that is, your share of the
+Connecticut fiduciary adjustment) that applies to the income
+will be shown on Form CT‑1041, Schedule CT-1041B, Part 1,
+Column 5. Your share of these modifications should be
+provided to you by the fiduciary on Schedule CT‑1041 K‑1.
+If your share of these modifications is an amount less than
+zero, enter the amount on this line. If the amount is greater
+than zero, enter the amount on Line 34.
+If you are a beneficiary of more than one trust or estate, and
+the net amount of all modifications is less than zero, then enter
+the net amount on this line.
+Line 47: Gain on Sale of Connecticut State and
+Local Government Bonds
+Enter the total of all gains from the sale or exchange of notes,
+bonds, or other obligations of the State of Connecticut or
+its municipalities used to determine gain (loss) for federal
+income tax purposes.
+Line 48: Connecticut Higher Education Trust
+(CHET) Contributions
+Enter your CHET contributions, the modification cannot
+exceed the maximum allowable contribution. The maximum
+CHET contribution that may be subtracted is the lesser
+of (1) the amount of contributions to all CHET accounts
+during the taxable year; or (2)(A) $5,000 for each individual
+taxpayer (including individuals whose filing status on their
+Connecticut income tax return is single, head of household,
+filing separately, or (B) $10,000 for individuals whose filing
+status on their Connecticut income tax return is filing jointly
+or qualifying surviving spouse.
+If your CHET contribution during the taxable year exceeds
+the maximum CHET contribution, the excess may be carried
+forward for the five succeeding taxable years. The CHET
+carryforward amount subtracted from federal adjusted gross
+income in the succeeding taxable years can not exceed the
+maximum CHET contribution limitations above. CHET
+contributions made in the current taxable year should be used
+before using any carryover from prior years.
+See Special Notice 2006(11), 2006 Legislative Changes
+Affecting the Income Tax.

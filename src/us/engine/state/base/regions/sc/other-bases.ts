@@ -267,7 +267,14 @@ function mississippiAmounts(context: BaseRuleContext) {
     );
   }
   const itemized = components
-    ? highIncomeItemized(context, components.medical + components.charity + components.property + components.mortgage)
+    ? highIncomeItemized(
+        context,
+        (context.repaymentItemization ?? 0) +
+          components.medical +
+          components.charity +
+          components.property +
+          components.mortgage,
+      )
     : undefined;
   let filingStatus: StateFilingStatus =
     federalStatus === "head-of-household" && !residentDependent ? "single" : federalStatus;
@@ -285,7 +292,10 @@ function mississippiAmounts(context: BaseRuleContext) {
       (() => {
         const computed = covered(() => {
           const c = federalComponents(context);
-          return highIncomeItemized(context, c.medical + c.charity + c.property + c.mortgage);
+          return highIncomeItemized(
+            context,
+            (context.repaymentItemization ?? 0) + c.medical + c.charity + c.property + c.mortgage,
+          );
         });
         return computed.status === "complete" ? computed.value : undefined;
       })();

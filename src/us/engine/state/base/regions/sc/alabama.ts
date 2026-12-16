@@ -157,6 +157,7 @@ export const alabama: StateBaseFormula = context => {
     const gifts = amount(input.quantities.annualCharitableGifts, "gifts");
     const charity = Math.round(Math.max(0, decimalSum(gifts, -giftFloor)));
     deduction =
+      (context.repaymentItemization ?? 0) +
       fica +
       occupational +
       property +

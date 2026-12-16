@@ -449,7 +449,7 @@ export function virginia(context: BaseRuleContext, claimAge = true): readonly St
     const cappedTax =
       limited || sales ? Math.min(payment, saltCap(context), byStatus(p, "sales-income-salt-cap", status)) : payment;
     const tax = p["whole-dollar-line-5a"] ? Math.round(cappedTax) : cappedTax;
-    const total = c.medical + c.charity + c.mortgage + c.property + tax;
+    const total = c.medical + c.charity + c.mortgage + c.property + tax + (context.repaymentItemization ?? 0);
     const result = limitedItemized(
       total,
       c.medical,

@@ -6,6 +6,7 @@ import { deductions } from "./deductions.ts";
 import { byStatus, CoverageError, covered, number, program, validateWorkerIds } from "./parameters.ts";
 import { calculateFederalPayroll } from "./payroll.ts";
 import {
+  excessBenefitRepayment,
   legacySeniorProgram,
   type NontaxableBenefitBound,
   seniorProgram,
@@ -20,6 +21,7 @@ export { calculateWageBases } from "./wages.ts";
 export const federalCoverage = {
   assumptions: [
     "Senior returns cover wages, taxable qualified pensions, Social Security and equivalent tier 1 benefits. Omitted statements mean no benefits of that kind. Schedule R assumes no line 13b benefits or disability retirement income.",
+    "A negative combined Box 5 uses the entered part included in earlier years' income and the earlier years' tax decrease. Publication 915 takes the smaller tax of the Schedule A deduction and the I.R.C. 1341 credit, which is available with the standard deduction and is compared after all other credits.",
     "Every household member has a timely TIN; eligibleSsn means an employment-valid SSN issued before the deadline, otherwise a timely ITIN.",
     "Adults are assumed independent unless claimability is established. Form 8880 assumes adults are nonstudents unless the household reports full-time enrollment. A contributor's deemed care month with no reason requires a student answer if it changes the credit (#696). Distributions are limited to entered qualifying pensions.",
     "Current-year employer FICA wages proxy for prior-year Roth catch-up testing; over-limit entries allocate traditional contributions first, move mandatory catch-up to Roth, then accept entered Roth up to the remaining limit.",
@@ -71,132 +73,179 @@ export const calculateFederal = (
         "Confirm federal claimability separately from the Ohio exemption (#664)",
       );
     const wages = totalIncomeWages(workers);
+    // Employer disability retirement is already included in gross pension receipts. Form 1040 line 1h
+    // changes earned income through minimum retirement age without changing AGI or the payroll ledger.
+    const earnedIncome = decimalSum(
+      wages,
+      ...filingUnit.adults.map(a => {
+        if ((a.nyDisabilityPay || a.nyDisabilityLine5) && a.disabilityLine1h === undefined)
+          throw new CoverageError(
+            "disabilityLine1h",
+            "Enter disability pay through minimum retirement age on Form 1040 line 1h, or zero (#696)",
+          );
+        if (a.disabilityLine1h && !a.disabilityPayrollExempt)
+          throw new CoverageError(
+            "disabilityPayrollExempt",
+            "Confirm disability pay is exempt from payroll taxes. Taxable sick pay needs separate payroll facts (#696)",
+          );
+        return a.disabilityLine1h ?? 0;
+      }),
+    );
     const wagesAndPensions = decimalSum(wages, ...filingUnit.adults.map(a => a.annualQualifyingPension ?? 0));
     const baseAgi = decimalSum(
       wagesAndPensions,
       taxableSocialSecurityBenefits(filingUnit, data),
       candidate.taxablePropertyTaxRecovery ?? 0,
     );
-    const returnScenario = { ...scenario, filingUnit };
-    const proxy = deductions(returnScenario, candidate, baseAgi, data, filingUnit.filingStatus, workers);
-    const agi = proxy.propertyTaxRecovery ? decimalSum(baseAgi, proxy.propertyTaxRecovery) : baseAgi;
-    const deduction = proxy.propertyTaxRecovery
-      ? deductions(
-          returnScenario,
-          { ...candidate, priorYearPropertyTaxRefund: 0 },
-          agi,
-          data,
-          filingUnit.filingStatus,
-          workers,
-        )
-      : proxy;
-    // Keep fractional cents through the recovery and its offsetting deduction at tax-table boundaries.
-    const enhanced = deduction.senior?.enhanced ?? 0;
-    const taxableIncome = Math.max(
-      0,
-      proxy.propertyTaxRecovery || enhanced
-        ? decimalSum(baseAgi, proxy.propertyTaxRecovery, -deduction.deduction, -enhanced)
-        : agi - deduction.deduction,
-    );
-    const regular = regularIncomeTax(taxableIncome, filingUnit.filingStatus, data);
-    const amt = program(data, "incomeTax", "us-federal-amt-v1", filingUnit.filingStatus).params;
-    // Form 6251 line 2b removes taxable property-tax recoveries from regular AGI.
-    // Form 6251 adds back both the standard deduction and the Schedule 1-A senior deduction.
-    const amti =
-      decimalSum(agi, -(candidate.taxablePropertyTaxRecovery ?? 0), -proxy.propertyTaxRecovery) -
-      deduction.amtDeduction;
-    const amtExemption = Math.max(
-      0,
-      byStatus(amt, "exemption", filingUnit.filingStatus) -
-        Math.max(0, amti - byStatus(amt, "exemption-phaseout-start", filingUnit.filingStatus)) *
-          number(amt, "exemption-phaseout-rate", "fraction"),
-    );
-    const amtTaxableExcess = Math.max(0, amti - amtExemption);
-    const amtRateBoundary = number(amt, "upper-rate-start", "USD/year");
-    const tentativeMinimumTax =
-      Math.min(amtTaxableExcess, amtRateBoundary) * number(amt, "lower-rate", "fraction") +
-      Math.max(0, amtTaxableExcess - amtRateBoundary) * number(amt, "upper-rate", "fraction");
-    const alternativeMinimumTax = Math.max(0, tentativeMinimumTax - regular);
-    const taxBeforeCredits = regular + alternativeMinimumTax;
-    const earned = earnedIncomeCredit(filingUnit, wages, agi, data);
-    const employeeFica = () => {
-      const payroll = calculateFederalPayroll({ filingUnit, workers, data });
-      // Schedule 8812 line 21 consumes only these employee taxes, not unrelated payroll programs.
-      return ["federal-social-security", "federal-medicare", "federal-additional-medicare"].reduce((sum, id) => {
-        const line = payroll.find(line => line.id === id);
-        if (!line || (line.status !== "calculated" && line.status !== "estimated")) {
-          throw new CoverageError(id, line && "reason" in line ? line.reason : "Payroll amount unavailable");
+    const federalReturn = (repaymentDeduction: number) => {
+      const returnScenario = { ...scenario, filingUnit };
+      // The recovery proxy stands in for the prior-year return, which had no current repayment deduction.
+      const proxy = deductions(returnScenario, candidate, baseAgi, data, filingUnit.filingStatus, workers);
+      const agi = proxy.propertyTaxRecovery ? decimalSum(baseAgi, proxy.propertyTaxRecovery) : baseAgi;
+      const deduction =
+        proxy.propertyTaxRecovery || repaymentDeduction
+          ? deductions(
+              returnScenario,
+              { ...candidate, priorYearPropertyTaxRefund: 0 },
+              agi,
+              data,
+              filingUnit.filingStatus,
+              workers,
+              repaymentDeduction,
+            )
+          : proxy;
+      // Keep fractional cents through the recovery and its offsetting deduction at tax-table boundaries.
+      const enhanced = deduction.senior?.enhanced ?? 0;
+      const taxableIncome = Math.max(
+        0,
+        proxy.propertyTaxRecovery || enhanced || repaymentDeduction
+          ? decimalSum(baseAgi, proxy.propertyTaxRecovery, -deduction.deduction, -enhanced)
+          : agi - deduction.deduction,
+      );
+      const regular = regularIncomeTax(taxableIncome, filingUnit.filingStatus, data);
+      const amt = program(data, "incomeTax", "us-federal-amt-v1", filingUnit.filingStatus).params;
+      // Form 6251 line 2b removes taxable property-tax recoveries from regular AGI.
+      // Form 6251 adds back both the standard deduction and the Schedule 1-A senior deduction.
+      const amti =
+        decimalSum(agi, -(candidate.taxablePropertyTaxRecovery ?? 0), -proxy.propertyTaxRecovery) -
+        deduction.amtDeduction;
+      const amtExemption = Math.max(
+        0,
+        byStatus(amt, "exemption", filingUnit.filingStatus) -
+          Math.max(0, amti - byStatus(amt, "exemption-phaseout-start", filingUnit.filingStatus)) *
+            number(amt, "exemption-phaseout-rate", "fraction"),
+      );
+      const amtTaxableExcess = Math.max(0, amti - amtExemption);
+      const amtRateBoundary = number(amt, "upper-rate-start", "USD/year");
+      const tentativeMinimumTax =
+        Math.min(amtTaxableExcess, amtRateBoundary) * number(amt, "lower-rate", "fraction") +
+        Math.max(0, amtTaxableExcess - amtRateBoundary) * number(amt, "upper-rate", "fraction");
+      const alternativeMinimumTax = Math.max(0, tentativeMinimumTax - regular);
+      const taxBeforeCredits = regular + alternativeMinimumTax;
+      const earned = earnedIncomeCredit(filingUnit, earnedIncome, agi, data);
+      const employeeFica = () => {
+        const payroll = calculateFederalPayroll({ filingUnit, workers, data });
+        // Schedule 8812 line 21 consumes only these employee taxes, not unrelated payroll programs.
+        return ["federal-social-security", "federal-medicare", "federal-additional-medicare"].reduce((sum, id) => {
+          const line = payroll.find(line => line.id === id);
+          if (!line || (line.status !== "calculated" && line.status !== "estimated")) {
+            throw new CoverageError(id, line && "reason" in line ? line.reason : "Payroll amount unavailable");
+          }
+          return sum + line.amount;
+        }, 0);
+      };
+      const care = form2441(filingUnit, workers, agi, taxBeforeCredits, data);
+      const afterCare = taxBeforeCredits - (care?.dependentCareCredit ?? 0);
+      // Schedule R takes the liability after care. Education, Form 8880 and Schedule 8812 follow.
+      const elderlyCredit = deduction.senior?.elderlyCredit(afterCare, nontaxableBenefitBound) ?? 0;
+      const educationCredit = Math.min(afterCare - elderlyCredit, filingUnit.nonrefundableEducationCredit ?? 0);
+      const credits = federalCredits(
+        filingUnit,
+        workers,
+        agi,
+        afterCare - elderlyCredit - educationCredit,
+        earned,
+        employeeFica,
+        data,
+        earnedIncome,
+      );
+      const nonrefundableCredits =
+        (care?.dependentCareCredit ?? 0) +
+        elderlyCredit +
+        educationCredit +
+        credits.saversCredit +
+        credits.childTaxCredit;
+      const refundableAmericanOpportunityCredit = filingUnit.refundableAmericanOpportunityCredit ?? 0;
+      const refundableCredits = earned + credits.additionalChildTaxCredit + refundableAmericanOpportunityCredit;
+      return {
+        adjustedGrossIncome: agi,
+        modifiedAdjustedGrossIncome: agi,
+        taxableIncome,
+        deduction: deduction.deduction,
+        allowedSalt: deduction.allowedSalt,
+        regularIncomeTax: regular,
+        alternativeMinimumTax,
+        taxBeforeCredits,
+        nonrefundableCredits,
+        earnedIncomeCredit: earned,
+        childTaxCredit: credits.childTaxCredit,
+        additionalChildTaxCredit: credits.additionalChildTaxCredit,
+        otherRefundableCredits: refundableAmericanOpportunityCredit,
+        netIncomeTax: taxBeforeCredits - nonrefundableCredits - refundableCredits,
+        additionalLines: {
+          ...(deduction.senior && {
+            additionalStandardDeduction:
+              candidate.elections.federal === "standard" ? deduction.senior.additionalStandard : 0,
+            enhancedSeniorDeduction: enhanced,
+            elderlyCredit,
+          }),
+          ...(educationCredit && { nonrefundableEducationCredit: educationCredit }),
+          ...(refundableAmericanOpportunityCredit && { refundableAmericanOpportunityCredit }),
+          ...(candidate.priorYearPropertyTaxRefund && { schedule1Line8z: proxy.propertyTaxRecovery }),
+          federalIncomeWages: wages,
+          earnedIncome,
+          saltCap: deduction.saltCap,
+          medicalDeduction: deduction.medicalDeduction,
+          ...(deduction.excludedPremiums && { excludedMedicalPremiums: deduction.excludedPremiums }),
+          charityDeduction: deduction.charityDeduction,
+          mortgageDeduction: deduction.mortgageDeduction,
+          itemizedBeforeLimitation: deduction.itemizedBeforeLimitation,
+          section68Reduction: deduction.section68Reduction,
+          alternativeMinimumTaxableIncome: amti,
+          amtExemption,
+          amtTaxableExcess,
+          tentativeMinimumTax,
+          ...credits,
+          ...care,
+          // Schedule 3-A: no opted-out/disallowed benefit under the explicit common-case assumption.
+          schedule3aDisallowedBenefit: 0,
+        },
+      };
+    };
+    const repayment = excessBenefitRepayment(filingUnit, data);
+    if (!repayment) return federalReturn(0);
+    // Publication 915: tax is the smaller of method 1 (Schedule A deduction) and method 2 (the tax without
+    // it, less the I.R.C. 1341 credit on Schedule 3 line 13z); a tie takes the deduction. Only an itemized
+    // candidate can take the deduction. Method 2 is available with either election.
+    const withoutDeduction = federalReturn(0);
+    const repaymentLines = { excessBenefitRepayment: repayment.deduction };
+    const credited = {
+      ...withoutDeduction,
+      netIncomeTax: withoutDeduction.netIncomeTax - repayment.credit,
+      additionalLines: { ...withoutDeduction.additionalLines, ...repaymentLines, claimOfRightCredit: repayment.credit },
+    };
+    if (candidate.elections.federal === "standard") return credited;
+    const deducted = federalReturn(repayment.deduction);
+    return deducted.netIncomeTax <= credited.netIncomeTax
+      ? {
+          ...deducted,
+          additionalLines: {
+            ...deducted.additionalLines,
+            ...repaymentLines,
+            claimOfRightDeduction: repayment.deduction,
+          },
         }
-        return sum + line.amount;
-      }, 0);
-    };
-    const care = form2441(filingUnit, workers, agi, taxBeforeCredits, data);
-    const afterCare = taxBeforeCredits - (care?.dependentCareCredit ?? 0);
-    // Schedule R takes the liability after care. Education, Form 8880 and Schedule 8812 follow.
-    const elderlyCredit = deduction.senior?.elderlyCredit(afterCare, nontaxableBenefitBound) ?? 0;
-    const educationCredit = Math.min(afterCare - elderlyCredit, filingUnit.nonrefundableEducationCredit ?? 0);
-    const credits = federalCredits(
-      filingUnit,
-      workers,
-      agi,
-      afterCare - elderlyCredit - educationCredit,
-      earned,
-      employeeFica,
-      data,
-      wages,
-    );
-    const nonrefundableCredits =
-      (care?.dependentCareCredit ?? 0) +
-      elderlyCredit +
-      educationCredit +
-      credits.saversCredit +
-      credits.childTaxCredit;
-    const refundableAmericanOpportunityCredit = filingUnit.refundableAmericanOpportunityCredit ?? 0;
-    const refundableCredits = earned + credits.additionalChildTaxCredit + refundableAmericanOpportunityCredit;
-    return {
-      adjustedGrossIncome: agi,
-      modifiedAdjustedGrossIncome: agi,
-      taxableIncome,
-      deduction: deduction.deduction,
-      allowedSalt: deduction.allowedSalt,
-      regularIncomeTax: regular,
-      alternativeMinimumTax,
-      taxBeforeCredits,
-      nonrefundableCredits,
-      earnedIncomeCredit: earned,
-      childTaxCredit: credits.childTaxCredit,
-      additionalChildTaxCredit: credits.additionalChildTaxCredit,
-      otherRefundableCredits: refundableAmericanOpportunityCredit,
-      netIncomeTax: taxBeforeCredits - nonrefundableCredits - refundableCredits,
-      additionalLines: {
-        ...(deduction.senior && {
-          additionalStandardDeduction:
-            candidate.elections.federal === "standard" ? deduction.senior.additionalStandard : 0,
-          enhancedSeniorDeduction: enhanced,
-          elderlyCredit,
-        }),
-        ...(educationCredit && { nonrefundableEducationCredit: educationCredit }),
-        ...(refundableAmericanOpportunityCredit && { refundableAmericanOpportunityCredit }),
-        ...(candidate.priorYearPropertyTaxRefund && { schedule1Line8z: proxy.propertyTaxRecovery }),
-        federalIncomeWages: wages,
-        earnedIncome: wages,
-        saltCap: deduction.saltCap,
-        medicalDeduction: deduction.medicalDeduction,
-        ...(deduction.excludedPremiums && { excludedMedicalPremiums: deduction.excludedPremiums }),
-        charityDeduction: deduction.charityDeduction,
-        mortgageDeduction: deduction.mortgageDeduction,
-        itemizedBeforeLimitation: deduction.itemizedBeforeLimitation,
-        section68Reduction: deduction.section68Reduction,
-        alternativeMinimumTaxableIncome: amti,
-        amtExemption,
-        amtTaxableExcess,
-        tentativeMinimumTax,
-        ...credits,
-        ...care,
-        // Schedule 3-A: no opted-out/disallowed benefit under the explicit common-case assumption.
-        schedule3aDisallowedBenefit: 0,
-      },
-    };
+      : credited;
   });
 
 /** Breaks the first-pass SALT dependency explicitly; sales/property SALT remain available to that election. */

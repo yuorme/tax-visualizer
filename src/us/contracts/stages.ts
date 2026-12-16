@@ -109,11 +109,13 @@ export interface JurisdictionInputs {
   northeastLaunchClaims?: true;
   /** Common facts or a fully repriced endpoint of the missing refundable claims. */
   northeastClaimBound?: "common" | "minimum" | "maximum";
+  paExcludeLocalPension?: boolean;
   northeastPensionBound?: "taxable" | "exempt";
   wiRestrictedRetirement?: boolean;
   wiMaximumTransport?: boolean;
   wiSeparateHeat?: boolean;
   wiNoHomestead?: boolean;
+  wiHomesteadRepaymentBound?: number | "unbounded";
   wiDisabledClaim?: boolean;
   wiPropertyTaxPaid?: number;
   /** Household and filed-line comparisons set these only while pricing missing facts. */

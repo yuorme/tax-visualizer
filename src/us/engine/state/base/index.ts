@@ -2,7 +2,7 @@ import { federallyClaimable, outsideWorkingAgeCoverage } from "../../../contract
 import type { StateBaseCalculator, StateBaseInput, StateTaxBase } from "../../../contracts/stages.ts";
 import type { Covered } from "../../../contracts/values.ts";
 import { validateWorkerIds } from "../../federal/parameters.ts";
-import { taxableBenefitTotal } from "../../federal/seniors.ts";
+import { checkedTaxableBenefits, checkRepaymentBasis, socialSecurityMaxTaxableRate } from "../../federal/seniors.ts";
 import { iowaResidentProgram } from "../../household/iowa-surtax.ts";
 import { seniorHouseholdProgram } from "../../household/senior-property.ts";
 import { createStateCreditCalculator } from "../credits/index.ts";
@@ -21,6 +21,7 @@ import { rules as southCentral } from "./regions/sc/index.ts";
 import { residentIncome, southCentralRetirement as retirementPrograms } from "./regions/sc/retirement.ts";
 import { rules as west } from "./regions/w/index.ts";
 import { westPensionType } from "./regions/w/retirement.ts";
+import { resolveRepayment } from "./repayments.ts";
 import { byStatus, CoverageError, covered, federalLines, makeBase, number, requireElection } from "./shared.ts";
 import type {
   BaseRuleContext,
@@ -70,6 +71,7 @@ const verifiedBenefitBases = new Set([
   ...retirementBases,
   "dc-resident-base-2026-v3",
   "il-resident-income-v2",
+  "il-resident-income-v3",
   "ia-resident-income-v4",
   "mo-combined-return-v2",
   "verified-zero",
@@ -81,6 +83,8 @@ const verifiedBenefitBases = new Set([
   "nd-resident-income-v3",
   "nj-gross-income-wage-base",
   "pa-gross-compensation",
+  "ny-resident-base-v2",
+  "pa-resident-base-v2",
 ]);
 
 function verifiedZero(input: StateBaseInput): readonly StateTaxBase[] {
@@ -108,6 +112,18 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
         "State and federal passes must agree; preliminary federal subtraction must be zero",
       );
     }
+    const limits = input.data.federalBenefitLimits;
+    const rate =
+      (options.federalData && socialSecurityMaxTaxableRate(options.federalData)) ??
+      (limits && number(limits, "upper-rate", "fraction"));
+    const taxable = checkedTaxableBenefits(input.filingUnit, rate);
+    const lines = federalLines(input).additionalLines;
+    const basis = Math.max(
+      input.filingUnit.excessBenefitRepayment?.includedInPriorIncome ?? 0,
+      lines.claimOfRightDeduction ?? 0,
+      lines.excessBenefitRepayment ?? 0,
+    );
+    if (basis) checkRepaymentBasis(input.filingUnit, basis);
     checkDeferredCare(input, options.federalData);
     const set = input.data.incomeTax.base;
     if (set.status === "missing") throw new CoverageError("incomeTax.base", set.reason);
@@ -202,6 +218,8 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
         set.status === "available" &&
         set.programs.some(p =>
           [
+            "ny-resident-base-v2",
+            "pa-resident-base-v2",
             "me-resident-base-v2",
             "ma-resident-base-v2",
             "vt-resident-base-v2",
@@ -209,6 +227,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
             ...retirementBases,
             "dc-resident-base-2026-v3",
             "il-resident-income-v2",
+            "il-resident-income-v3",
             "ia-resident-income-v4",
             "mo-combined-return-v2",
             ...midwestRetirement,
@@ -245,7 +264,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       if (rule !== "component") bases.push({ program, rule });
     }
     if (bases.length !== 1) throw new CoverageError("incomeTax.base", "Expected exactly one applicable base rule");
-    if (taxableBenefitTotal(input.filingUnit) > 0 && !verifiedBenefitBases.has(bases[0].program.program)) {
+    if (taxable > 0 && !verifiedBenefitBases.has(bases[0].program.program)) {
       const issue = input.data.jurisdiction === "US-ND" ? "#703" : "#724";
       throw new CoverageError(
         "filingUnit.adults",
@@ -263,6 +282,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       throw new CoverageError("deductionAllocation", "Spouse allocation requires separate filing on one return");
     }
     const context: BaseRuleContext = { input, options, programs, program: bases[0].program };
+    resolveRepayment(context, rule);
     if (context.program.program === "de-resident-base-v2" || context.program.program === "md-resident-base-v2")
       return { rule, context: filedAtlanticContext(context, rule, direct) };
     if (typeof rule === "function" && midwestRetirement.includes(context.program.program))

@@ -1,3 +1,4 @@
+import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import type { UsScenario } from "../../contracts/household.ts";
 import type {
   DeductionCandidate,
@@ -29,7 +30,7 @@ import {
   mississippiNewbornResidenceGap,
   mississippiNewbornResidenceMateriality,
 } from "../state/base/regions/sc/other-bases.ts";
-import { coloradoDeductibleLocalTax as apportionLocalIncomeTax } from "../state/base/regions/w/taxable.ts";
+import { repaymentDeductionGap } from "../state/base/repayments.ts";
 import {
   type CreditRegistry,
   createStateCreditCalculator,
@@ -40,6 +41,7 @@ import { ndMarriageGap, ndMarriageWorksheet, ndMarriageWorksheetV2 } from "../st
 import { marylandLocalTaxes } from "../state/credits/regions/sa/maryland-local.ts";
 import { careElectionOutcome, isSouthCentralCareGap } from "../state/credits/regions/sc/care-outcomes.ts";
 import { calculateFederalSubtraction } from "../state/federal-deduction/index.ts";
+import { apportionLocalIncomeTax } from "../state/local-income.ts";
 import { invariantAcrossNdPensionClassifications, ndPensionClassification } from "../state/north-dakota-pension.ts";
 import { calculateStateSchedule } from "../state/schedules/index.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
@@ -63,6 +65,7 @@ interface ElectionInputs extends Inputs {
   deductibleLocalTax: number;
   deductibleRealPropertyTax: DeductionCandidate["deductibleRealPropertyTax"];
   mississippiNewbornFullYear?: boolean;
+  applyStateRepayment?: boolean;
 }
 
 type EstimatedPayment = Extract<DeductionCandidate["estimatedStateLocalIncomeTaxPaid"], { status: "complete" }>;
@@ -516,6 +519,7 @@ function* finishRoute(
         itemizedIncomeOrSalesTax,
         localIncomeTaxPaid: inputs.deductibleLocalTax,
         mississippiNewbornFullYear: inputs.mississippiNewbornFullYear,
+        applyStateRepayment: inputs.applyStateRepayment,
       },
       candidate,
     );
@@ -633,6 +637,7 @@ function* scorePair(
       itemizedIncomeOrSalesTax,
       localIncomeTaxPaid: inputs.deductibleLocalTax,
       mississippiNewbornFullYear: inputs.mississippiNewbornFullYear,
+      applyStateRepayment: inputs.applyStateRepayment,
     });
     if (result.status === "complete") groups.push({ first, candidates: result.value });
     else if (result.gaps.every(gap => gap.path === "elections.state")) deferred.push(state);
@@ -659,6 +664,17 @@ function* scoreFederal(inputs: ElectionInputs, federal: ElectionPair["federal"])
   if (inputs.data.jurisdiction === "US-HI") yield* scorePair(inputs, federal, !federalUsesSalesTax);
 }
 
+function betterElection(next: ScoredElection, current?: ScoredElection) {
+  if (!current) return true;
+  if (next.score !== current.score) return next.score < current.score;
+  // Pub. 915 prefers method 1 on equal federal tax. Preserve the order of all other ties.
+  return (
+    next.federal.netIncomeTax === current.federal.netIncomeTax &&
+    !!next.federal.additionalLines.claimOfRightDeduction &&
+    current.federal.additionalLines.claimOfRightCredit !== undefined
+  );
+}
+
 function bestElection(inputs: ElectionInputs, stateRoutes?: ScoredElection[]) {
   let winner: ScoredElection | undefined;
   const byFederal: Partial<Record<ElectionPair["federal"], ScoredElection>> = {};
@@ -671,8 +687,8 @@ function bestElection(inputs: ElectionInputs, stateRoutes?: ScoredElection[]) {
         inputs.jurisdictionInputs.moAudit?.routes?.push(result.value);
         if (federal === "standard") stateRoutes?.push(result.value);
         const current = byFederal[federal];
-        if (!current || result.value.score < current.score) byFederal[federal] = result.value;
-        if (!winner || result.value.score < winner.score) winner = result.value;
+        if (betterElection(result.value, current)) byFederal[federal] = result.value;
+        if (betterElection(result.value, winner)) winner = result.value;
       }
     }
   }
@@ -772,6 +788,19 @@ export function selectElection(inputs: Inputs): Covered<ScoredElection> {
   };
   const initial = bestElection(electionInputs);
   const { winner, gaps } = initial;
+  if (gaps.length && gaps.every(g => g.reason === repaymentDeductionGap)) {
+    // A losing itemization may change without moving the elected return. Recompute the SALT payment too.
+    const without = bestElection({ ...electionInputs, applyStateRepayment: false });
+    const withClaim = bestElection({ ...electionInputs, applyStateRepayment: true });
+    if (
+      !without.gaps.length &&
+      !withClaim.gaps.length &&
+      without.winner &&
+      withClaim.winner &&
+      Math.abs(decimalSum(without.winner.score, -withClaim.winner.score)) <= materiality.annualTaxUsd
+    )
+      return { status: "complete", value: without.winner };
+  }
   if (gaps.length && gaps.every(isSouthCentralCareGap)) {
     const resolved = careElectionOutcome(electionInputs, (filingUnit, stateRoutes) =>
       bestElection({ ...electionInputs, scenario: { ...inputs.scenario, filingUnit } }, stateRoutes),

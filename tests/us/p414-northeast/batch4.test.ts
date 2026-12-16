@@ -60,7 +60,7 @@ test("Northeast batch 4 pins every PA collector import and the exact reviewed-ch
   assert.deepEqual(changed, [
     [
       "data/us/2026/northeast/PA.yaml",
-      "2026 PTRR schedule and eligibility, Schedule SP qualifying relationships and Schedule DC eligibility and chart cap",
+      "2026 PTRR schedule and eligibility, Schedule SP qualifying relationships and Schedule DC eligibility and chart cap and https://github.com/yuorme/tax-visualizer/issues/858 (senior returns)",
     ],
   ]);
   for (const kind of packetKinds) assert.ok(paths.has(`tests/us/p4-ne/packets/PA-${kind}.json`));
@@ -268,7 +268,7 @@ function descendantReturn(descendantRelationship: "grandchild" | "other-descenda
     status: "head-of-household",
     wages: [16000],
     dependents: [child(8, { relationship: "descendant" })],
-    overrides: suppliedLocal,
+    overrides: { ...suppliedLocal, pa1000: { widowedDuringYear: false, permanentlyDisabledUnableToWork: false } },
   });
   scenario.filingUnit.paDescendantRelationships = { [scenario.filingUnit.dependents[0].id]: descendantRelationship };
   scenario.filingUnit.adults[0].age = 64;

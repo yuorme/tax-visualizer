@@ -4,6 +4,7 @@ import { parseScenario, type UsScenario } from "../../../src/us/contracts/househ
 import type { StateIncomeTax } from "../../../src/us/contracts/stages.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateFederal } from "../../../src/us/engine/federal/index.ts";
+import { seniorReturn } from "../../../src/us/engine/federal/seniors.ts";
 import { selectElection } from "../../../src/us/engine/household/elections.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
@@ -252,6 +253,17 @@ test("Texas election replay leaves standard complete when the best feasible Sche
 
   // The old zero endpoint gave a $7.50 credit and priced the itemized candidate below the review's $7 benchmark.
   s.filingUnit.adults[0].socialSecurityBenefits.nontaxable = 0;
+  const invalid = calculateFederal(itemizedInput);
+  assert.equal(invalid.status, "incomplete");
+  assert.match(invalid.gaps[0].reason, /combined Box 5/);
+  // Exercise that counterfactual directly on Schedule R. At $200 net, §86 allows only $170 on line 6b.
+  const worksheet = seniorReturn(s.filingUnit, federal, worstItemized.adjustedGrossIncome, workers);
+  assert.ok(worksheet);
+  assert.equal(worksheet.elderlyCredit(worstItemized.taxBeforeCredits), 7.5);
+  assert.equal(worstItemized.taxBeforeCredits - worksheet.elderlyCredit(worstItemized.taxBeforeCredits), 6.5);
+  // Hold AGI and the zero Schedule R benefit line fixed on a valid return.
+  s.filingUnit.adults[0].grossAnnualWages += 200;
+  s.filingUnit.adults[0].socialSecurityBenefits.taxable = 0;
   assert.equal(calculate(s, itemized, federal).netIncomeTax, 6.5);
 });
 
@@ -320,6 +332,8 @@ test("credits gap on positive household-income awards with the applicable issue 
   ] as const) {
     const s = householdScenario(home, 64, wages);
     s.household.monthlyQualifyingRent = 400;
+    if (home === "US-NY")
+      Object.assign(s.filingUnit, { nyTaxableRental: true, nyResidenceMonths: 12, nyRealPropertyValue: 0 });
     if (home === "US-OK") s.filingUnit.okEitcReceived = { federal: 0, oklahoma: 0 };
     const filed = filedStateInput(s);
     const schedule = complete(calculateStateSchedule(filed));
