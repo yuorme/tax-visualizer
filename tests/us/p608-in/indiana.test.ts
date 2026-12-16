@@ -443,6 +443,14 @@ for (const [status, wages, birthdayAdult] of [
     if (status === "married-filing-jointly") scenario.filingUnit.adults[0].gaRetirementDisability = false;
     // Confirm the filing household's wages are the full AZ 140PTC line 10, with no other residents.
     scenario.filingUnit.azPtcHouseholdIncome = wages.reduce<number>((sum, wage) => sum + wage, 0);
+    // Zero current rent leaves Connecticut's prior-year disability or survivor payment unknown.
+    const ct = calculateHousehold(scenario, {
+      ...year,
+      jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-CT"),
+    }).results[0];
+    assert.equal(ct.incomeTax.status, "incomplete");
+    assert.ok(ct.incomeTax.gaps.some(gap => gap.path === "ctRenterGrant"));
+    scenario.filingUnit.ctRenterGrant = 0;
     const { results } = calculateHousehold(scenario, year);
     const claimStates = ["US-CA", "US-OR", "US-CO", "US-ID", "US-IA", "US-MO", "US-MT", "US-UT"];
     // Hold prior claims fixed in these destinations while preserving the original personal cases elsewhere.
@@ -458,6 +466,8 @@ for (const [status, wages, birthdayAdult] of [
       const { jurisdiction, tax } = claimed.find(r => r.jurisdiction === row.jurisdiction) ?? row;
       if (
         [
+          "US-CT",
+          "US-RI",
           "US-NY",
           "US-PA",
           "US-AL",
