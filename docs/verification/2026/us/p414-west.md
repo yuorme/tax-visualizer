@@ -725,3 +725,17 @@ uses the assumed transferred California base after the homeowners' exemption and
 assessment. Neither state counts a repayable deferral as a credit.
 
 [senior-west]: ../../../../tests/us/p736/west_worksheet.py
+
+## Hawaii senior and blind returns
+
+[Hawaii N-11, Schedule X and N-311](p850.md) add eight signed returns. The [West worksheet][senior-west]
+rebuilds the Honolulu bill from the two assessment rolls. The other 22 Hawaii cases retain their results.
+
+| Hawaii 2026 | State rent / own | Annual renter | Annual owner |
+| --- | ---: | ---: | ---: |
+| Single retired | −270 / −170 | 621.46 | 2,821.46 |
+| Joint retired | −380 / −180 | 977.67 | 3,277.67 |
+| Single working | 5,710 / 5,710 | 36,469.34 | 38,569.34 |
+| Joint working | 949 / 949 | 11,221.42 | 13,321.42 |
+
+All 30 pass the comparison. Publication sign-off remains with [#736](https://github.com/yuorme/tax-visualizer/issues/736).

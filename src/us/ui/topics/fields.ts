@@ -500,6 +500,30 @@ export function fieldsFor(
       );
     for (const [i, adult] of adults.entries()) {
       const n = i + 1;
+      if (s.home === "US-HI" || view.destination === "US-HI") {
+        numeric(
+          `hiAdultPresenceMonths-${n}`,
+          `Earner ${n} months in Hawaii`,
+          "months",
+          adult.hiPresenceMonths,
+          undefined,
+          v => setOptional(adult, "hiPresenceMonths", v),
+          "Count physical presence for Schedule X and N-311, even if Hawaii remained your legal home while away. Add up all stays and round the total up to whole months. Launch examples assume full-year presence.",
+        );
+        choice(
+          `hiDisability-${n}`,
+          `Earner ${n} Hawaii disability certification`,
+          adult.hiDisability?.toString(),
+          s.seniorResidence && !adult.legallyBlind ? "No" : "Unknown",
+          [
+            ["true", "Yes"],
+            ["false", "No"],
+          ],
+          v => setOptional(adult, "hiDisability", v === "" ? undefined : v === "true"),
+          "Has Hawaii certified blindness, deafness or total disability on Form N-172? The return uses the larger eligible exemption. An unknown certification uses ordinary exemptions when the difference is immaterial.",
+          true,
+        );
+      }
       if ((s.home === "US-CA" || view.destination === "US-CA") && outsideWorkingAgeCoverage(adult))
         choice(
           `caSeniorHead-${n}`,
@@ -550,6 +574,33 @@ export function fieldsFor(
         v => setOptional(s.filingUnit, "nmMedical", v),
         "Include full qualifying long-term care premiums even if federally capped. Exclude guide dogs and separately entered premiums. After-tax premiums are added automatically. Keep the federal amount above.",
       );
+    if (s.home === "US-HI" || view.destination === "US-HI") {
+      for (const [i, dependent] of s.filingUnit.dependents.entries()) {
+        numeric(
+          `hiPresenceMonths-${i + 1}`,
+          `Dependent ${i + 1} months in Hawaii`,
+          "months",
+          dependent.hiPresenceMonths,
+          undefined,
+          v => setOptional(dependent, "hiPresenceMonths", v),
+          "Add up physical presence at all Hawaii addresses for Schedule X and N-311 and round the total up to whole months. For newborns count only time after birth here.",
+        );
+        if (!dependent.age)
+          choice(
+            `hiGestationPresence-${i + 1}`,
+            `Dependent ${i + 1} Hawaii pregnancy and newborn presence`,
+            dependent.hiGestationPresence?.toString(),
+            s.seniorResidence ? "Yes" : "Unknown",
+            [
+              ["true", "Yes"],
+              ["false", "No"],
+            ],
+            v => setOptional(dependent, "hiGestationPresence", v === "" ? undefined : v === "true"),
+            "For N-311, did the mother's time in Hawaii during pregnancy plus the child's time here after birth exceed nine months this year?",
+            true,
+          );
+      }
+    }
     if (s.home === "US-ID" || view.destination === "US-ID") {
       for (const [i, person] of [...adults, ...s.filingUnit.dependents].entries()) {
         const label = i < adults.length ? `Earner ${i + 1}` : `Dependent ${i + 1 - adults.length}`;
@@ -795,7 +846,18 @@ export function fieldsFor(
     }
     if (s.tenure === "owner") {
       shared("homeValue", "Home value (USD)");
-      if (s.home === "US-CA" || view.destination === "US-CA") {
+      if (s.home === "US-HI" || view.destination === "US-HI") {
+        numeric(
+          "monthlyQualifyingRent",
+          "Monthly qualifying rent before purchase (USD)",
+          "money",
+          s.household.monthlyQualifyingRent,
+          undefined,
+          n => setOptional(s.household, "monthlyQualifyingRent", n),
+          "Hawaii Schedule X counts your rent on fully taxable homes earlier this year. Exclude services, land rent, utilities, deductions and subsidies. Enter zero if none qualifies.",
+        );
+        shared("qualifyingRentMonths", "Qualifying rental months", "months");
+      } else if (s.home === "US-CA" || view.destination === "US-CA") {
         numeric(
           "monthlyQualifyingRent",
           "California mobile-home pad rent per month (USD)",
@@ -913,7 +975,12 @@ export function fieldsFor(
         s.household.monthlyQualifyingRent,
         inputs?.dcLaunchLease ?? q?.monthlyQualifyingRent,
         n => setOptional(s.household, "monthlyQualifyingRent", n),
-        (example ? `2026 senior launch example (#794). ${example}` : "") + workingAgeHint + mtReceiptHint,
+        (example ? `2026 senior launch example (#794). ${example}` : "") +
+          workingAgeHint +
+          mtReceiptHint +
+          (s.home === "US-HI" || view.destination === "US-HI"
+            ? " Hawaii Schedule X uses only your share of rent on fully taxable homes. Exclude utilities, parking, services, land rent, deductions and subsidies. Enter zero if none qualifies."
+            : ""),
       );
       shared("qualifyingRentMonths", "Qualifying rental months", "months");
       const subsidies: [NonNullable<UsScenario["housingSubsidyStatus"]>, string][] = [
@@ -1270,6 +1337,7 @@ export function fieldsFor(
         set(raw) {
           if (raw === "") {
             delete adult.annualQualifyingPension;
+            delete adult.hiExemptPension;
             delete adult.dcGovernmentSurvivorBenefits;
             delete adult.miCityQualifiedPension;
             delete adult.ohRetirementIncome;
@@ -1314,6 +1382,8 @@ export function fieldsFor(
               pensionId,
               "Include the railroad disability amount in the taxable pension or clear both.",
             );
+          if (rounded < (adult.hiExemptPension ?? 0))
+            throw new FieldError(pensionId, "Reduce the Hawaii exemption first or clear the pension to reset both.");
           if (rounded < (adult.dcGovernmentSurvivorBenefits ?? 0))
             throw new FieldError(
               pensionId,
@@ -1332,6 +1402,21 @@ export function fieldsFor(
           adult.annualQualifyingPension = rounded;
         },
       });
+      if (pension && (s.home === "US-HI" || view.destination === "US-HI" || adult.hiExemptPension !== undefined))
+        numeric(
+          `hiExemptPension-${n}`,
+          `Earner ${n} Hawaii exempt pension (USD)`,
+          "money",
+          adult.hiExemptPension,
+          undefined,
+          value => {
+            if (!adult.annualQualifyingPension) return;
+            if ((value ?? 0) > adult.annualQualifyingPension)
+              throw new Error("The exemption cannot exceed this earner’s pension.");
+            setOptional(adult, "hiExemptPension", value);
+          },
+          "Enter the exempt part of the federally taxable pension on Hawaii N-11 line 13. Include qualifying public, military, railroad and employer-funded payments. Use Schedule J for mixed plans and rollovers. Enter zero for employee-funded IRA or 401(k) payments. Launch examples assume full employer funding. Immaterial unknowns stay taxable.",
+        );
       if (
         pension &&
         (s.home === "US-DC" || view.destination === "US-DC" || adult.dcGovernmentSurvivorBenefits !== undefined)

@@ -7,6 +7,7 @@ import { number } from "../../federal/parameters.ts";
 import { westPensionType } from "../base/regions/w/retirement.ts";
 
 const claims = new Set([
+  "hiDisability",
   "caSeniorHead",
   "caRenterEligible",
   "orMedical",
@@ -31,6 +32,16 @@ export function westGrossBill(data: JurisdictionData, unit: FilingUnit, inputs: 
   if (unit.adults.some(outsideWorkingAgeCoverage)) return bill;
   if (data.jurisdiction === "US-OR") return unit.adults.some(a => a.orSevereDisability) ? bill : undefined;
   if (!inputs.westLaunchClaims) return bill;
+  if (data.jurisdiction === "US-HI") {
+    // The ordinary wage examples assume no county claim. Stop using that assumption
+    // at the first county age increase, even before an N-11 age box is available.
+    const rule =
+      data.housingCredits.status === "available" &&
+      data.housingCredits.programs.find(p => p.program === "hi-low-income-renter-credit-v2");
+    if (rule && unit.adults.some(a => a.hiDisability || a.age >= number(rule.params, "first-county-age", "years")))
+      return bill;
+    return;
+  }
   const program =
     data.housingCredits.status === "available" && data.housingCredits.programs.find(p => p.params["transfer-age"]);
   if (program && unit.adults.some(a => a.age >= number(program.params, "transfer-age", "years"))) return bill;
@@ -102,7 +113,36 @@ export function priceWestReturn<T>(
   // next table row. With federal tax fixed, the state chart is monotone between
   // retirement-credit limits. Split only intervals that cross a federal step.
   function interior(v: JurisdictionInputs, reason: CoverageGap) {
-    if (!household || jurisdiction !== "US-OR" || (!pension && !service && gap?.path !== "orMedical")) return;
+    if (!household) return;
+    if (jurisdiction === "US-HI" && pension) {
+      // Within one federal tax row the state liability falls with the exempt share.
+      // Check both sides of federal table steps for each disability election.
+      const inspect = household;
+      for (const bound of ["minimum", "maximum"] as const) {
+        const probe = (hiPensionFraction: number) => price({ ...v, westRetirementBound: bound, hiPensionFraction });
+        const a = probe(0),
+          b = probe(1);
+        if (a.status === "incomplete") return a;
+        if (b.status === "incomplete") return b;
+        function split(left: T, right: T, lo: number, hi: number): Covered<T> | undefined {
+          const l = inspect(left),
+            r = inspect(right);
+          if (l.federalTax === r.federalTax || Math.abs(l.subtractions - r.subtractions) <= 1) return;
+          const mid = (lo + hi) / 2;
+          if (mid === lo || mid === hi) return;
+          const result = probe(mid);
+          if (result.status === "incomplete") return result;
+          return (
+            compare(v, reason, result) ?? split(left, result.value, lo, mid) ?? split(result.value, right, mid, hi)
+          );
+        }
+        const result = split(a.value, b.value, 0, 1);
+        if (result) return result;
+        if (!gap) break;
+      }
+      return;
+    }
+    if (jurisdiction !== "US-OR" || (!pension && !service && gap?.path !== "orMedical")) return;
     const inspect = household;
     function split(
       key: "orServiceFraction" | "orMedicalFraction",

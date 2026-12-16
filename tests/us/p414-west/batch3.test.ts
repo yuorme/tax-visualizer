@@ -80,7 +80,12 @@ for (const [age, months, food, rent] of [
 ] as const) {
   test(`West batch 3 Hawaii food and renter credits at age ${age} with ${months}-month presence`, () => {
     const scenario = lowIncomeRenter("US-HI");
-    Object.assign(scenario.filingUnit.dependents[0], { age, monthsInHome: months });
+    Object.assign(scenario.filingUnit.dependents[0], {
+      age,
+      monthsInHome: months,
+      hiPresenceMonths: months,
+      hiGestationPresence: age === 0,
+    });
     const lines = stateReturnLines(scenario);
     assert.equal(lines["credit:hi-refundable-food-excise:applied"], food);
     assert.equal(lines["credit:hi-low-income-renter-credit:applied"], rent);

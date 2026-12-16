@@ -1,5 +1,5 @@
 import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
-import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
+import { attainedAge, federallyClaimable, outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import type { StateBaseInput } from "../../../../../contracts/stages.ts";
 import type { Program } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
@@ -28,7 +28,7 @@ import {
   taxableWages,
   zeroPropertyBase,
 } from "./common.ts";
-import { section24Dependent } from "./income.ts";
+import { hawaiiAdults, hawaiiPresent, section24Dependent } from "./income.ts";
 import { ptapBenefit } from "./ptap.ts";
 
 type HousingInput = Pick<CreditInput, "filingUnit" | "workers" | "federal" | "quantities" | "jurisdictionInputs">;
@@ -120,21 +120,44 @@ export const housingCredits: CreditRegistry = {
   "hi-low-income-renter-credit": {
     order: 120,
     scope: "filing-unit",
-    calculate: ({ input }, { params: p }) => {
-      if (input.quantities.tenure !== "renter") return { amount: 0 };
+    calculate: ({ input }, { params: p, program }) => {
+      const updated = program === "hi-low-income-renter-credit-v2";
+      const owner = input.quantities.tenure === "owner";
+      if (updated ? input.filingUnit.adults.some(federallyClaimable) : owner) return { amount: 0 };
       const evidence = payrollEvidence(input);
       if (Math.round(input.base.adjustedGrossIncome) >= number(p, "agi-limit-exclusive", "USD/year"))
         return { amount: 0, evidence };
+      const months = input.quantities.qualifyingRentMonths;
+      if (updated && months.status === "available" && !months.value) return { amount: 0, evidence };
+      const limit = number(p, "presence-months-over", "months");
+      // Schedule X line 2 stops the claim before rent or dependent details are needed.
+      if (
+        updated &&
+        input.filingUnit.adults.every(a => a.hiPresenceMonths !== undefined && a.hiPresenceMonths <= limit)
+      )
+        return { amount: 0, evidence };
+      if (updated && input.quantities.rentBasis === "acs-gross-rent-proxy") {
+        if (
+          !input.jurisdictionInputs.westLaunchClaims ||
+          (months.status === "available" && months.origin === "User-entered")
+        )
+          throw new CoverageError(
+            "monthlyQualifyingRent",
+            "Enter net Schedule X rent for fully taxable units, including before buying a home (#794)",
+          );
+        if (owner) return { amount: 0, evidence };
+      }
       const rent = Math.round(
         amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"),
       );
       if (rent <= number(p, "rent-minimum-exclusive", "USD/year")) return { amount: 0, evidence };
+      const adults = updated ? hawaiiAdults(input, limit) : input.filingUnit.adults;
       const count =
-        input.filingUnit.adults.length +
+        adults.length +
         input.filingUnit.dependents.filter(
-          d => section24Dependent(d) && d.monthsInHome > number(p, "presence-months-over", "months"),
+          d => section24Dependent(d) && (updated ? hawaiiPresent(input, d, limit) : d.monthsInHome > limit),
         ).length +
-        input.filingUnit.adults.filter(a => a.age >= number(p, "extra-exemption-age-from", "years")).length;
+        adults.filter(a => (updated ? attainedAge(a) : a.age) >= number(p, "extra-exemption-age-from", "years")).length;
       return { amount: count * number(p, "per-qualified-person", "USD/year"), evidence };
     },
   },
