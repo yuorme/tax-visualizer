@@ -278,6 +278,11 @@ test("all 51 jurisdictions report their modeled awards or the deferred program f
       },
     });
     if (jurisdiction === "US-UT") s.seniorResidence = "launch-2026"; // No qualifying prior-year rent.
+    if (jurisdiction === "US-HI") {
+      Object.assign(s.filingUnit.adults[0], { hiDisability: false, hiPresenceMonths: 12 });
+      s.filingUnit.dependents[0].hiPresenceMonths = 12;
+      s.household.monthlyQualifyingRent = 0;
+    }
     s.filingUnit.ohPriorLumpSumRetirementCredit = false;
     const result = () => calculateHousehold(s, data).results[0];
     const baseline = result();
@@ -386,6 +391,11 @@ for (const probe of golden.stateCareProbes) {
           ...(["US-PA", "US-OH"].includes(jurisdiction) && overrides),
         },
       });
+      if (jurisdiction === "US-HI") {
+        Object.assign(s.filingUnit.adults[0], { hiDisability: false, hiPresenceMonths: 12 });
+        s.filingUnit.dependents[0].hiPresenceMonths = 12;
+        s.household.monthlyQualifyingRent = 0;
+      }
       s.filingUnit.ohPriorLumpSumRetirementCredit = false;
       const baseline = calculateHousehold(s, data).results[0];
       s.filingUnit.dependentCare = {

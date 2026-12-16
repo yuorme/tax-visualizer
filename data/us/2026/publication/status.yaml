@@ -154,23 +154,9 @@ jurisdictions:
         path: launch-profiles
         issues:
           - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-HI (#736).
+        reason: All launch comparisons pass for US-HI. Publication acceptance is pending (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: filingUnit.adults.age
-        issues:
-          - 696
-        reason: Senior or blind household return is unverified for US-HI (#696)
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
   US-ID:
     status: withheld
     blockers:

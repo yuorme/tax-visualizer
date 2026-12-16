@@ -1,0 +1,11 @@
+Title: Kauai income relief
+URL: https://www.kauai.gov/Government/Departments-Agencies/Finance/Real-Property-Tax/Assessment/Stay-Informed
+Fetched: 2026-12-15
+SHA-256 of the original: 463ce2edf55652048638e9a62d88efe805c77379e8f8a0e6cb55511248b9a85d
+Selected paragraphs via fetch-source htmlToText after removing the enclosing form tags.
+================================================================================
+
+- Very Low-Income Tax Credit – owner-occupied properties with current Home Exemption and all titleholders who have a combined GROSS INCOME not exceeding 50% Kaua‘i Median Household Income, may be eligible for property tax relief, limiting total real property taxes to 3% of the GROSS INCOME or Minimum Tax, whichever is higher.
+- Additional Home Exemption for Low Income – owner-occupied properties with a current Home Exemption where the combined GROSS INCOME is at or below 80% of the Kaua‘i Median Household Income as determined annually by the department of Housing and Urban Development.
+- Home Preservation Tax Limitation – owner-occupants with property value of $1,000,000 or more after deducting exemptions, gross income of ALL titleholders does not exceed $200,000 documented by Federal Internal Revenue Income Tax Return and State of Hawai‘i Income Tax Return, taxes are computed at the higher of 3% of total gross income or $500.
+HOME PRESERVATION TAX LIMITATION - owner-occupants whose home exemption has been in effect for a minimum of 10 years, does not own any other properties, with a property net taxable value of $1,000,000 or more, and gross income of ALL titleholders does not exceed $200,000 documented by Federal Internal Revenue Income Tax Return and State of Hawai‘i Income Tax Return, taxes are computed at 3% of total gross income.
