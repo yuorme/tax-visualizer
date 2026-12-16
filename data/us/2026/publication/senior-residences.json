@@ -112,6 +112,21 @@
       "owner": "Assume approved age relief on the 2025 roll paid in 2026, unchanged $25,000 assessment at 80 mills. Exempt $7,500 instead of the regular credit.",
       "renter": "Private rent with no direct levy. Assume qualified retirement payments."
     },
+    "US-DE": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 200000, "mills": 6 }, { "taxableValue": 200000, "mills": 4 }],
+      "sources": ["p856-de-school", "p856-de-application", "p4-sa-de-law-base"],
+      "owner": "Long-held principal home since 2012, 65 by June 30, paid up and approved by April 30. School tax is $1,200 of $2,000. The capped $500 credit leaves $1,500. No other relief. Resident-qualified private pensions.",
+      "renter": "Private renter, no direct property tax. Resident-qualified private pensions."
+    },
+    "US-MD": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 300000, "mills": 10 }],
+      "priorRefundIncome": 40000,
+      "sources": ["p414-md-owner-statute", "p414-md-renter-application", "p414-md-renter-statute"],
+      "owner": "Approved principal home at $300,000 and 10 mills, unchanged assessment, assets below the ceiling and $40,000 prior household income. The $420 credit leaves $2,580. No local supplement. Ordinary employee pensions.",
+      "renter": "Full-year taxable private lease, eligible assets, no subsidy, other residents or income. Current gross wages, pensions and benefits proxy prior income. ACS rent proxies eligible rent. Ordinary employee pensions."
+    },
     "US-GA": {
       "ordinaryPrivatePension": true,
       "levies": [{ "taxableValue": 96000, "mills": 10 }, { "taxableValue": 90000, "mills": 15 }],

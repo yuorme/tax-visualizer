@@ -1,3 +1,5 @@
+import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
+import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import { type Fields, program as federalProgram } from "../../../../federal/parameters.ts";
 import { earnedIncomeCredit } from "../../../../federal/tables.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
@@ -176,6 +178,28 @@ export const child: CreditDefinition = {
   },
 };
 
+// 502CR Part M offsets only the remaining state liability, after the other personal credits.
+export const senior: CreditDefinition = {
+  order: 40,
+  scope: "filing-unit",
+  calculate: ({ input }, { params }) => {
+    const { adults, filingStatus } = input.filingUnit;
+    const count = adults.filter(a => a.age >= number(params, "minimum-age", "years")).length;
+    if (!count) return { amount: 0 };
+    const joint = filingStatus === "married-filing-jointly";
+    const head = filingStatus === "head-of-household";
+    const cap = number(params, joint || head ? "joint-head-agi-cap" : "individual-agi-cap", "USD/year");
+    if (Math.round(federalLines(input).adjustedGrossIncome) > cap) return { amount: 0 };
+    return {
+      amount: number(
+        params,
+        head || (joint && count === adults.length) ? "joint-head-credit" : "individual-credit",
+        "USD/year",
+      ),
+    };
+  },
+};
+
 export const owner: CreditDefinition = propertyBillCredit(
   130,
   (input, program) => {
@@ -205,7 +229,7 @@ export const owner: CreditDefinition = propertyBillCredit(
         ...resolvedEvidence(input.quantities.homeValue, input.jurisdictionInputs.annualOwnerTax),
         ...assumption(
           program,
-          "Ordinary owner meets the unrepresented asset test; current wages proxy prior-year gross household income and common home value proxies taxable assessment. Award is bill relief, counted once only when the bill excludes it.",
+          "Ordinary owner meets the unrepresented asset test; gross wages, pensions and benefits proxy prior-year household income and common home value proxies taxable assessment. Award is bill relief, counted once only when the bill excludes it.",
         ),
       ],
     };
@@ -218,40 +242,92 @@ export const renter: CreditDefinition = {
   scope: "filing-unit",
   refundability: () => true,
   calculate: ({ input }, program) => {
-    if (input.quantities.tenure !== "renter") return { amount: 0 };
     const { params } = program;
     const lookback = number(params, "eligibility-age-lookback", "years");
-    const older = input.filingUnit.adults.some(a => a.age - lookback >= number(params, "minimum-age", "years"));
+    const unit = input.filingUnit;
+    // The original wage-only program uses the household income proxy at every age.
+    const personalClaims = program.program === "md-renters-credit-v2";
+    const eligible = personalClaims ? unit.mdRtcEligible : undefined;
+    const priorIncome = personalClaims ? unit.mdRtcIncome : undefined;
+    const personal = eligible !== undefined || priorIncome !== undefined;
+    // RTC-1 is paid for last year's lease. A current owner has no assumed lease,
+    // but can enter the same prior claim and rent as a continuing tenant.
+    const owner = input.quantities.tenure === "owner";
+    if (owner && !personal) return { amount: 0 };
+    const age = number(params, "minimum-age", "years");
+    const ageEligible = unit.adults.some(a => a.age - lookback >= age);
+    const seniorClaim = personalClaims && (ageEligible || unit.adults.some(outsideWorkingAgeCoverage));
+    const older = eligible === true || (ageEligible && eligible !== false);
     const subsidized = input.quantities.housingSubsidyStatus === "subsidized";
-    if (!older && subsidized) return { amount: 0 };
-    const priorResidents = input.filingUnit.dependents.filter(d => d.age >= lookback && d.monthsInHome > 0);
+    const priorResidents = unit.dependents.filter(d => d.age >= lookback && d.monthsInHome > 0);
     const residentChildren = dependents(input).filter(
       d =>
         d.age - lookback >= 0 &&
         d.age - lookback < number(params, "dependent-age-under", "years") &&
         d.monthsInHome > 0,
     );
-    const income = housingIncome(input);
-    if (!older) {
-      if (!residentChildren.length) return { amount: 0 };
-      const householdSize = input.filingUnit.adults.length + priorResidents.length;
-      const incomeLimit =
-        number(params, "income-first-person", "USD/year") +
-        (householdSize - 1) * number(params, "income-additional-person", "USD/year");
-      if (income.compare(decimal(incomeLimit)) >= 0n) return { amount: 0 };
-    }
+    // Chart 2 is an independent way to qualify for the same payment. An entered
+    // family lease needs prior income even after No to the senior/disability route.
+    const family = !subsidized && residentChildren.length > 0 && unit.adults.some(a => a.age - lookback < age);
+    const claim = personal || (seniorClaim && !input.jurisdictionInputs.mdLaunchRtc);
+    const income = priorIncome !== undefined ? decimal(priorIncome) : claim ? decimal(0) : housingIncome(input);
+    const householdSize = unit.adults.length + priorResidents.length;
+    const incomeLimit =
+      number(params, "income-first-person", "USD/year") +
+      (householdSize - 1) * number(params, "income-additional-person", "USD/year");
+    const chart2 = family && income.compare(decimal(incomeLimit)) < 0n;
+    // Keep the working-age estimate when no RTC-1 facts are supplied. Before
+    // granting a family award on an actual lease, confirm last year's income.
+    const needsIncome =
+      priorIncome === undefined &&
+      (claim || (personalClaims && chart2 && input.quantities.rentBasis === "actual-qualifying-rent"));
+    const needsSubsidy = owner && eligible !== true && chart2 && input.quantities.housingSubsidyStatus === "unknown";
+    // If the family already qualifies, the answer to the other route cannot change the award.
+    const needsRoute = claim && eligible === undefined && !(chart2 && residentChildren.some(d => d.eligibleSsn));
+    if (!older && !needsRoute && !chart2) return { amount: 0 };
     const months = input.quantities.qualifyingRentMonths;
     if (months.status === "available" && months.value < number(params, "minimum-rental-months", "months"))
       return { amount: 0 };
+    if (owner && input.quantities.rentBasis !== "actual-qualifying-rent")
+      throw new CoverageError("monthlyQualifyingRent", "Enter the prior year's qualifying RTC-1 rent or zero (#794)");
     const rent = amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent");
-    const award = housingAward(
-      decimal(rent).scaleBy(number(params, "rent-property-tax-percent", "percent"), 100),
-      contribution(params, income),
-      decimal(number(params, "minimum-credit", "USD/year")),
-    );
+    const possible = decimal(rent).scaleBy(number(params, "rent-property-tax-percent", "percent"), 100);
+    const minimum = decimal(number(params, "minimum-credit", "USD/year"));
+    if (needsIncome || needsRoute || needsSubsidy) {
+      const maximum = Math.min(
+        number(params, "maximum", "USD/year"),
+        housingAward(possible, needsIncome ? decimal(0) : contribution(params, income), minimum),
+      );
+      if (maximum > materiality.annualTaxUsd) {
+        if (subsidized && ageEligible && eligible === undefined)
+          throw new CoverageError(
+            "quantities.housingSubsidyStatus",
+            "Confirm subsidized RTC-1 lease eligibility and actual occupancy rent (#794)",
+          );
+        if (needsIncome)
+          throw new CoverageError("mdRtcIncome", "Enter prior household income for Maryland RTC-1 (#794)");
+        if (needsSubsidy)
+          throw new CoverageError(
+            "quantities.housingSubsidyStatus",
+            "Confirm the prior RTC-1 lease subsidy status (#794)",
+          );
+        throw new CoverageError("mdRtcEligible", "Confirm Maryland RTC-1 senior or disability eligibility (#794)");
+      }
+      // A small claim and a small pension can be material together. The election
+      // comparison pairs full rent relief with the largest pension exclusion.
+      return {
+        amount: input.jurisdictionInputs.saRetirementBound === "maximum" ? maximum : 0,
+        assumption: "Assume no RTC-1 payment when the unconfirmed claim is immaterial.",
+      };
+    }
+    const award = housingAward(possible, contribution(params, income), minimum);
     if (award > 0 && months.status !== "available")
       throw new CoverageError("quantities.qualifyingRentMonths", months.reason);
-    if (subsidized && (award > 0 || input.quantities.rentBasis !== "actual-qualifying-rent"))
+    if (
+      subsidized &&
+      (eligible !== true || input.quantities.rentBasis !== "actual-qualifying-rent") &&
+      (award > 0 || input.quantities.rentBasis !== "actual-qualifying-rent")
+    )
       throw new CoverageError(
         "quantities.housingSubsidyStatus",
         "An older subsidized renter needs actual occupancy rent and taxable-property eligibility to establish the credit",
@@ -268,7 +344,9 @@ export const renter: CreditDefinition = {
         ...resolvedEvidence(input.jurisdictionInputs.annualQualifyingRent, input.quantities.qualifyingRentMonths),
         ...assumption(
           program,
-          "Ordinary renter meets the unrepresented asset/lease/taxable-property tests. Current gross wages, rent and residence months proxy the prior year; age-known birth-year children are excluded from that household. Unknown subsidy status assumes unsubsidized. " +
+          (personal
+            ? "Entered RTC-1 facts and qualifying rent. "
+            : "Ordinary renter meets the unrepresented asset/lease/taxable-property tests. Gross wages, pensions, benefits, rent and residence months proxy the prior year; age-known birth-year children are excluded from that household. Unknown subsidy status assumes unsubsidized. ") +
             (input.quantities.rentBasis === "acs-gross-rent-proxy"
               ? "ACS gross rent is an estimated qualifying-rent proxy and may include utilities; utility adjustments are unavailable."
               : "Entered qualifying rent excludes utilities and subsidies paid for the applicant."),

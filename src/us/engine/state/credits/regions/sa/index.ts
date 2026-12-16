@@ -1,7 +1,7 @@
 import type { CreditInput, CreditRegistry } from "../../types.ts";
 import { georgiaCare } from "./care.ts";
 import { delawareCare, eitc as delawareEitc, personal } from "./delaware.ts";
-import { child, dependentCare, eitc as marylandEitc, owner, povertyCredit, renter } from "./maryland.ts";
+import { child, dependentCare, eitc as marylandEitc, owner, povertyCredit, renter, senior } from "./maryland.ts";
 import {
   georgiaChild,
   georgiaItemizer,
@@ -39,6 +39,9 @@ export const credits: CreditRegistry = {
   "md-poverty-credit-v1": povertyCredit,
   "md-dependent-care-v1": dependentCare,
   "md-child-credit-v1": child,
+  "md-senior-credit-v2": senior,
+  "md-homeowners-credit-v2": owner,
+  "md-renters-credit-v2": renter,
   "md-homeowners-credit-v1": owner,
   "md-renters-credit-v1": renter,
   "nc-ordinary-wage-credit-default-v1": ordinaryDefault,

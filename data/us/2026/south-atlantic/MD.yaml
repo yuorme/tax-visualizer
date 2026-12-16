@@ -8,7 +8,7 @@ incomeTax:
     status: available
     programs:
       - id: md-resident-base
-        program: md-resident-base-v1
+        program: md-resident-base-v2
         stage: state-base
         effective: &a3
           from: 2026-01-01
@@ -162,6 +162,17 @@ incomeTax:
             value: 65
             unit: years
             evidence: { sources: [p606-md-dependent-exemption], vintage: "2026", basis: published, estimated: false }
+          additional-exemption: { status: available, value: 1000, unit: USD/year, evidence: *a2 }
+          personal-reader-limit:
+            status: available
+            value: 5000
+            unit: USD/year
+            evidence: { sources: [p856-md-reader, p856-md-booklet], vintage: "2026", basis: published, estimated: false }
+          pension-maximum: { status: available, value: 40600, unit: USD/year, evidence: &pension { sources: [p856-md-pension, p856-md-retirement, p856-md-changes, p856-md-booklet], vintage: "2026", basis: published, estimated: false } }
+          special-service-age: { status: available, value: 55, unit: years, evidence: *pension }
+          military-limit: { status: available, value: 20000, unit: USD/year, evidence: *pension }
+          early-military-limit: { status: available, value: 12500, unit: USD/year, evidence: *pension }
+          service-limit: { status: available, value: 15000, unit: USD/year, evidence: *pension }
           filing-threshold:
             fields:
               single: { status: available, value: 16100, unit: USD/year, evidence: &filing {
@@ -97036,46 +97047,40 @@ incomeTax:
           collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
             zero statutory benefit."
       - id: md-senior-credit
-        program: md-senior-credit-v1
+        program: md-senior-credit-v2
         stage: state-credit
         effective:
           from: 2026-01-01
           through: 2026-12-31
-        evidence: *a4012
+        evidence: &senior { sources: [p856-md-senior, p856-md-march, p856-md-september], vintage: "2026", basis: published, estimated: false }
         filingStatuses: *a4011
         params:
           minimum-age:
             status: available
             value: 65
             unit: years
-            evidence: *a4012
+            evidence: *senior
           individual-credit:
             status: available
             value: 1000
             unit: USD/year
-            evidence: *a4012
+            evidence: *senior
           joint-head-credit:
             status: available
             value: 1750
             unit: USD/year
-            evidence: *a4012
+            evidence: *senior
           individual-agi-cap:
             status: available
             value: 100000
             unit: USD/year
-            evidence: *a4012
+            evidence: *senior
           joint-head-agi-cap:
             status: available
             value: 150000
             unit: USD/year
-            evidence: *a4012
+            evidence: *senior
           refundable: false
-          rule: Joint credit1000 if only one spouse65+; ordinary age65+ senior facts outside launch age scope.
-          modelled-at-launch: false
-          not-modelled-reason: Specific expenses, certification, occupation, assets or senior facts not supplied by
-            launch contract.
-          collection-decision: "User standing rule #425: retain statutory parameters; missing launch inputs do not imply
-            zero statutory benefit."
       - id: md-student-loan-debt-relief-credit
         program: md-student-loan-debt-relief-credit-v1
         stage: state-credit
@@ -97236,7 +97241,7 @@ housingCredits:
   status: available
   programs:
     - id: md-homeowners-credit
-      program: md-homeowners-credit-v1
+      program: md-homeowners-credit-v2
       stage: housing-credit
       effective: *a3
       evidence: &a4021
@@ -97248,6 +97253,8 @@ housingCredits:
         estimated: false
       filingStatuses: *a4008
       params:
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Maryland Homeowners’ Tax Credit and local relief
         household-income-cap:
           status: available
           value: 60000
@@ -97312,12 +97319,14 @@ housingCredits:
         default-policy: Conservatively ineligible where asset facts are unavailable. Program reduces bill; avoid
           subtracting twice if using actual net property bill or ACS effective owner rate.
     - id: md-renters-credit
-      program: md-renters-credit-v1
+      program: md-renters-credit-v2
       stage: housing-credit
       effective: *a3
       evidence: *a4021
       filingStatuses: *a4008
       params:
+        # RTC-1 p. 3. SDAT sends a separate check for the prior year's rent.
+        paid-separately: true
         maximum:
           status: available
           value: 1000
@@ -97331,8 +97340,8 @@ housingCredits:
         unknown-subsidy-eligibility-default: false
         under-sixty-eligibility: Dependent under18 in household and prior-year household income under applicable
           poverty guideline; not public/subsidized housing; additional tests in application.
-        default-policy: "Gross ACS rent is a proxy and may contain utilities. No rent/subsidy/asset breakdown:
-          conservatively assume not eligible until supported; max is not automatic credit."
+        default-policy: Senior examples assume a qualifying lease and current gross receipts as prior income.
+          Personal senior claims use entered RTC-1 facts.
 localIncome:
   basicEffectivePercentOfGross:
     evidence:
