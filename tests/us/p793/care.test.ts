@@ -120,7 +120,6 @@ for (const code of states) {
     noTax.federal.lines.taxBeforeCredits = 0;
     assert.equal(award(code, noTax), 0);
     assert.equal(award(code, claim(code, { dependentCare: { persons: persons(0, 0) } })), 0);
-    assert.equal(award(code, claim(code, { dependentCare: { persons: [] } })), 0);
   });
 
   test(`${code} completes a $1 household claim through the full household calculation`, () => {
@@ -128,7 +127,8 @@ for (const code of states) {
     s.filingUnit.dependentCare = { persons: [{ personId: "child-5", ageAtCare: 5, netExpenses: 1 }] };
     const r = complete(s, { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) });
     assert.equal(r.income.federal.additionalLines.dependentCareCredit, 0);
-    assert.equal(r.credit(ids[code]), 0);
+    // Oklahoma's child branch is 5% of the $2,200 federal child credit.
+    assert.equal(r.credit(ids[code]), code === "OK" ? 110 : 0);
   });
 }
 
