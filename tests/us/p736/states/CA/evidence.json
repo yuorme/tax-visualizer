@@ -1,0 +1,202 @@
+{
+  "year": 2026,
+  "state": "CA",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "p736-hand",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-w-irs-2025.txt",
+      "line": "Schedule A optional sales tax table, California columns, 7.25% heading rate, by income band and family size",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the 2025 IRS spending proxy in 2026. Include gross Social Security and other launch receipts under the Schedule A table income instructions. Divide the cell by the heading rate and apply the January 2026 combined rate.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "January 2026 table, California row, 8.99% combined rate"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "2025 ACS B25077, B25090 and B25082, FIPS 06",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Estimate the ordinary owner bill as median home value times aggregate property tax divided by aggregate housing value. The renter pays zero direct property tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "VM-2, California row, rural and urban vehicle miles by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "VM-4 sheets 1 and 2, California rows, passenger cars and light trucks by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "DL-201, California row, 2024 licensed driver count"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "2023 vehicle counts, distance travelled and fuel consumption for passenger cars and light trucks",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the distance-weighted 9.0 L/100 km proxy with FHWA passenger-vehicle miles per licensed driver and one driver per launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "January and July 2026, federal row E4, $0.184 per gallon including the LUST fee"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Rev. Proc. 2025-32, 2026 marginal schedules and standard deductions"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-tax-table.txt",
+      "line": "2026 tax table, $40,650–$40,700 row, including joint filers with $40,650 taxable income"
+    },
+    {
+      "fields": ["employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "2026 employee FICA, 6.2% Social Security and 1.45% Medicare"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p791-irs-915.txt",
+      "line": "IRS Pub. 915, Worksheet 1 for taxable Social Security and joint filing income thresholds"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-schedule-1a.txt",
+      "line": "Part V, enhanced deduction per qualifying senior and joint MAGI threshold"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-w-ca-fuel.txt",
+      "line": "Motor vehicle fuel rate, 61.2 cents through June 30 and 63.4 cents starting July 1, 2026"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-w-ca-fuel-fees.txt",
+      "line": "Underground Storage Tank Maintenance Fee, $0.020 per gallon"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-w-ca-spill.txt",
+      "line": "CDTFA L-1029, $0.096 per barrel through June 30 and $0.099 starting July 1",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use full pass-through of the published per-barrel fee at 42 gallons per barrel alongside the fuel and storage tank charges.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p841-ca-transfer.txt",
+      "line": "Proposition 19, transfer of base-year value for qualifying owner age 55 or older",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the approved equal-value transfer at a $200,000 factored base and 10 mills, with no add-ons or postponement. Subtract the homeowners' exemption to price the $1,930 net bill.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p841-ca-home.txt",
+      "line": "Homeowners' exemption, $7,000 for a qualifying principal residence on January 1"
+    },
+    {
+      "fields": ["property"],
+      "file": "p841-ca-postpone.txt",
+      "line": "2026–27 Property Tax Postponement application, separate from the homeowner exemption"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund"
+      ],
+      "file": "p4-w-ca-local-irs.txt",
+      "line": "IRS Chief Counsel memorandum citing California Revenue and Taxation Code §17041.5, local personal income tax prohibition",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the zero local wage-tax benchmark into 2026 and assume no related local wage-tax refund for the launch households.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ca-state-disability", "employee_state_payroll_tax"],
+      "file": "p4-w-ca-payroll.txt",
+      "line": "EDD 2026 SDI row, 1.3% without a taxable wage cap; SDI funds disability and Paid Family Leave"
+    },
+    {
+      "fields": ["ca-state-disability", "employee_state_payroll_tax"],
+      "file": "p4-w-ca-wages.txt",
+      "line": "DE 231EB, pages 2–4, cafeteria-plan health and retirement salary reduction treatment"
+    },
+    {
+      "fields": ["ca-other-employee-payroll-zero"],
+      "file": "p4-w-ca-payroll-overview.txt",
+      "line": "Unemployment Insurance and Employment Training Tax are employer paid; Paid Family Leave is covered by SDI"
+    },
+    {
+      "fields": ["ca-state-disability"],
+      "file": "p4-fed-kff.txt",
+      "line": "2025 worker contributions, $1,672 single and $7,471 family",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the national survey contribution for launch workers with no premium override. For example, the single worker pays 1.3% × ($60,000 − $1,672) = $758.264 of SDI.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-w-ca-indexing.txt",
+      "line": "2026 Schedule Y, $11,800 joint standard deduction and $158 personal exemption credit"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-w-ca-return.txt",
+      "line": "Form 540, senior and personal exemption boxes and renter credit line"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p841-ca-military.txt",
+      "line": "Schedule CA (540), Part I Section A line 6, subtract taxable Social Security"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-w-ca-taxtable.txt",
+      "line": "Joint table row $43,200–$43,300, $635 before exemption credits"
+    }
+  ],
+  "probes": [
+    {
+      "id": "CA/mfj-senior-working/owner",
+      "source": {
+        "file": "p4-w-ca-payroll.txt",
+        "line": "2026 SDI contribution rate and removal of the wage ceiling"
+      },
+      "calculation": "Joint wages are $55,000, the worker elected zero health premium, and $25,500 of $30,000 gross Social Security is federally taxable. Deduct the $33,850 standard and $6,000 enhanced amounts from $80,500 to leave $40,650. The bracket benchmark is $2,480 + 12% × ($40,650 − $24,800) = $4,382 federal, compared with $4,385 from the IRS table. FICA is $55,000 × 7.65% = $4,207.50. California removes Social Security. On $55,000 − $11,800 = $43,200, Schedule Y gives $229.12 + 2% × ($43,200 − $22,912) − 3 × $158 = $160.88, compared with $161 using the return table. The owner has no renter credit and pays zero local income tax. SDI is 1.3% × $55,000 = $715 including Paid Family Leave. UI and ETT add zero. The two-person $80,000–under-$90,000 IRS cell gives $1,015 × 8.99 / 7.25 = $1,258.6000 sales. The assumed bill is ($200,000 − $7,000) × .010 = $1,930. The two drivers give 2 × 10,139.351828 miles × 1.609344 × .09 / 3.785411784 = 775.922693 gallons. Federal fuel is $142.7698. California fuel is $500.7899 using 181 days at .612 + .020 + .096/42 and 184 days at .634 + .020 + .099/42. Add all charges once for the signed bracket benchmark.",
+      "signedUSD": 13297.5397
+    }
+  ],
+  "digest": "c22ef3cbd1eb53d72f49a06600dd0247a9c6e502d536c42a221dd0b4efa597e7"
+}
