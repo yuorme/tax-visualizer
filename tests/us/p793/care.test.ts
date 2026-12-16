@@ -241,3 +241,72 @@ test("WV uses the filed $700 credit over stale nonreceipt on both passes", () =>
     assert.equal(award("WV", { ...pass, federalCareSource: "household" }), 0);
   }
 });
+
+const legacyAward = { MS: 175, OK: 140, WV: 350 };
+const smallAward = { MS: 1, OK: 1, WV: 2 };
+for (const code of states) {
+  for (const [calculator, run] of [
+    ["default", calculateStateCredits],
+    ["federal", withFederal],
+  ] as const) {
+    for (const pass of ["final", "preliminary"]) {
+      const stage = (input: Input) => (pass === "final" ? input : preliminary(input));
+      const name = `${code} ${calculator} ${pass}`;
+      test(`${name} prices both mixed claim endpoints from the known legacy subtotal`, () => {
+        assert.equal(award(code, stage(mixed(code, 2000, 1)), run), legacyAward[code]);
+        assert.equal(award(code, stage(mixed(code, 2000, firstMaterial[code] - 1)), run), legacyAward[code]);
+        missing(stage(mixed(code, 2000, firstMaterial[code])), run);
+        const limited = mixed(code, 2000, 501);
+        assert.ok(limited.filingUnit.paScheduleDC);
+        limited.filingUnit.paScheduleDC.earnedIncomeLimit = 10;
+        assert.equal(award(code, stage(limited), run), smallAward[code]);
+      });
+
+      test(`${name} excludes self-supporting DC recipients before summing and counting`, () => {
+        for (const age of [5, 14]) {
+          const input = mixed(code, 10, 621);
+          Object.assign(input.filingUnit.dependents[0], {
+            age,
+            providedOverHalfOwnSupport: true,
+            childTaxCreditQualifyingChild: false,
+            eitcQualifyingChild: false,
+          });
+          assert.equal(award(code, stage(input), run), smallAward[code]);
+          assert.ok(input.filingUnit.paScheduleDC);
+          input.filingUnit.paScheduleDC.qualifyingExpenses = [2011];
+          input.filingUnit.paScheduleDC.excludedDependentCareBenefits = 3000;
+          assert.equal(award(code, stage(input), run), 0);
+        }
+      });
+
+      test(`${name} checks ordinary DC residence and retains the newborn exception`, () => {
+        const input = mixed(code, 10, 621);
+        const child = input.filingUnit.dependents[0];
+        child.okSalesResident = true;
+        child.monthsInHome = 6;
+        assert.equal(award(code, stage(input), run), smallAward[code]);
+        child.monthsInHome = 7;
+        missing(stage(input), run);
+        child.age = 0;
+        child.monthsInHome = 1;
+        missing(stage(input), run);
+      });
+
+      test(`${name} caps a complete claim at the capable nonstudent spouse's wages`, () => {
+        for (const wages of [
+          [49997, 1],
+          [1, 49997],
+        ]) {
+          const options = { income: 49998, wages, status: "married-filing-jointly" as const, childAges: [5] };
+          const care = { dependentCare: { persons: persons(621) } };
+          assert.equal(award(code, stage(claim(code, care, {}, options)), run), 0);
+          missing(stage(claim(code, care, { careNetExpenses: 621 }, options)), run);
+          const student = claim(code, care, {}, options);
+          student.filingUnit.adults[wages.indexOf(1)].careFullTimeStudent = true;
+          if (run === calculateStateCredits) missing(stage(student), run);
+          else assert.equal(award(code, stage(student), run), { MS: 54, OK: 43, WV: 109 }[code]);
+        }
+      });
+    }
+  }
+}

@@ -1,4 +1,10 @@
-import { applicableCareRate, form2441, netCareExpense, section21Expenses } from "../../federal/care.ts";
+import {
+  applicableCareRate,
+  careEarningsBounds,
+  form2441,
+  netCareExpense,
+  section21Expenses,
+} from "../../federal/care.ts";
 import { type Fields, program } from "../../federal/parameters.ts";
 import { decimalSum } from "../../wage-arithmetic.ts";
 import { roundProduct } from "../federal-deduction/rounding.ts";
@@ -23,19 +29,26 @@ export function claimedCareRange(env: CreditEnvironment, stateParams: Fields): r
     : standaloneParams;
   if (hasForm2441Lines(lines)) return [0, partialCareMaximum(env, p)];
 
-  // A shared claim already identifies all work-related payments. Otherwise each paid DC child
-  // could add one recipient and all their payments, even when the legacy subtotal is zero.
-  const unsorted = unit.dependentCare
-    ? []
-    : unit.dependents
-        .map(child => decimalSum(...(child.dcChildCare?.payments ?? []).map(payment => payment.amountPaid)))
-        .filter(total => total > 0);
   const saved = p
     ? section21Expenses(unit, p)
     : (unit.dependentCare?.persons.map(netCareExpense) ?? unit.paScheduleDC?.qualifyingExpenses ?? []);
-  const expenses = [...saved, ...unsorted];
-  if (!expenses.some(amount => amount > 0)) return [0, 0];
-  if (federalData && !unsorted.length) {
+  // Even an ineligible child's unsorted payments prevent form2441 from taking the exact-claim path.
+  if (!unit.dependentCare && unit.dependents.some(d => d.dcChildCare?.payments?.some(pay => pay.amountPaid > 0))) {
+    // Old DC records do not establish incapacity. Age alone cannot exclude the recipient.
+    const extra = unit.dependents.flatMap(child => {
+      if (child.providedOverHalfOwnSupport) return [];
+      if (p && child.age > 0 && child.monthsInHome <= number(p, "ordinary-half-year-months", "months")) return [];
+      const total = decimalSum(...(child.dcChildCare?.payments ?? []).map(payment => payment.amountPaid));
+      return total > 0 ? [total] : [];
+    });
+    const upper = partialCareMaximum(env, p, [...saved, ...extra]);
+    if (!p || !unit.paScheduleDC?.receivedFederalCredit) return [0, upper];
+    const earnings =
+      unit.paScheduleDC.earnedIncomeLimit ?? careEarningsBounds(unit, input.workers, saved.length, p).lower;
+    return [partialCareMaximum(env, p, saved, earnings), upper];
+  }
+  if (!saved.some(amount => amount > 0)) return [0, 0];
+  if (federalData) {
     const form = form2441(
       unit,
       input.workers,
@@ -47,14 +60,19 @@ export function claimedCareRange(env: CreditEnvironment, stateParams: Fields): r
     const award = form?.dependentCareCredit ?? 0;
     return [award, award];
   }
-  return [0, partialCareMaximum(env, p, expenses)];
+  return [0, partialCareMaximum(env, p, saved)];
 }
 
 /**
  * A tentative credit or expense basis cannot establish line 11. Filed recipients may be absent from a saved list,
  * so only a claim without Form 2441 lines bounds line 2: at most its recipients and payments can qualify.
  */
-function partialCareMaximum(env: CreditEnvironment, p: Fields | undefined, claim?: readonly number[]) {
+function partialCareMaximum(
+  env: CreditEnvironment,
+  p: Fields | undefined,
+  claim?: readonly number[],
+  earningsLimit?: number,
+) {
   const { input } = env;
   const unit = input.filingUnit;
   const federal = federalLines(input);
@@ -63,13 +81,14 @@ function partialCareMaximum(env: CreditEnvironment, p: Fields | undefined, claim
   const count = lines.careQualifyingPersons ?? claim?.length;
   const careNetExpenses = lines.careNetExpenses ?? (claim && decimalSum(...claim));
   if ([count, careExpenseBasis, careEarnedIncomeLimit, careNetExpenses].includes(0)) return 0;
-  const savedEarnings = careEarnedIncomeLimit ?? unit.paScheduleDC?.earnedIncomeLimit;
+  const savedEarnings = careEarnedIncomeLimit ?? unit.paScheduleDC?.earnedIncomeLimit ?? earningsLimit;
   const awardLimit = Math.min(federal.taxBeforeCredits, lines.careTentativeCredit ?? Infinity);
   const expenseLimit = Math.min(careExpenseBasis ?? Infinity, Math.round(careNetExpenses ?? Infinity));
   if (!awardLimit || savedEarnings === 0) return 0;
 
   // A partial filed claim may omit an incapable spouse. Only declared months limit that possibility.
-  const earnings = savedEarnings ?? maximumCareEarnings(env, count ?? 2, p, false);
+  const completeClaim = claim !== undefined && unit.dependentCare !== undefined;
+  const earnings = savedEarnings ?? maximumCareEarnings(env, count ?? 2, p, completeClaim);
   const basis = Math.min(expenseLimit, earnings);
   if (!p || !basis) return Math.min(awardLimit, basis);
 
