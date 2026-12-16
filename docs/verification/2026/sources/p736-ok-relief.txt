@@ -1,0 +1,23 @@
+Title: Oklahoma Statutes, Title 68, Sales Tax Relief Act
+Publisher: Oklahoma Legislature
+URL: https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os68.pdf
+Fetched: 2026-12-16
+SHA-256 of the original: bb2890857cdcb6657864ee29fa79eae59966a810563de329932d9a1e5067dadb
+PDF pages: 1634-1636 of 1698. Selected provisions summarized below.
+
+Section 5011(C), page 1634. Full-year resident and domiciliary. Starting in 2005 the
+ordinary maximum is $20,000. The $50,000 maximum applies with an allowable exemption
+beyond self and spouse, a qualifying disability or age 65 or older at year-end.
+
+Section 5011(D), pages 1634-1635. Multiply $40 by allowable personal exemptions.
+Exclude additional age and blindness exemptions and exemptions for a person convicted
+of a felony in corrections custody or a person residing outside Oklahoma during any
+part of the claim year.
+
+Section 5012, page 1635. The test covers the "gross amount of income of every type,
+regardless of the source, received by all persons occupying the same household".
+Both taxable and nontaxable receipts count, including pensions, Social Security and
+assistance. Gifts are excluded.
+
+Section 5013(A), page 1636. A claimant may apply the relief against Oklahoma income
+tax. Excess relief is refundable.
