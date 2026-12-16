@@ -1,6 +1,6 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { attainedAge, type FilingUnit } from "../../contracts/household.ts";
-import type { JurisdictionInputs } from "../../contracts/stages.ts";
+import type { JurisdictionInputs, WorkerWageBases } from "../../contracts/stages.ts";
 import type { CoverageGap, Covered } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { covered, group, number, program } from "../federal/parameters.ts";
@@ -8,7 +8,7 @@ import { benefitStatements, hasBenefitStatements } from "../federal/seniors.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 
 type Facts = JurisdictionInputs;
-type Variation = { gap: CoverageGap; apply: ((facts: Facts) => Facts)[] };
+type Variation = { gap: CoverageGap; apply: Iterable<(facts: Facts) => Facts>; stopAtMaterial?: boolean };
 
 export function variation(path: string, reason: string, ...alternatives: Partial<Facts>[]): Variation {
   return { gap: { path, reason }, apply: alternatives.map(change => facts => ({ ...facts, ...change })) };
@@ -29,7 +29,7 @@ export function compareClaims<T>(
   let low = scores[0],
     high = low;
   const gaps = new Map<string, CoverageGap>();
-  for (const { gap, apply } of changes) {
+  for (const { gap, apply, stopAtMaterial } of changes) {
     const count = variants.length;
     for (const change of apply)
       for (let i = 0; i < count; i++) {
@@ -42,6 +42,9 @@ export function compareClaims<T>(
         if (value !== scores[i]) gaps.set(gap.path, gap);
         low = Math.min(low, value);
         high = Math.max(high, value);
+        // A gross assessment can be large. Stop once the signed range proves a gap.
+        if (stopAtMaterial && decimalSum(high, -low) > materiality.annualTaxUsd)
+          return { status: "incomplete", gaps: [...gaps.values()] };
       }
   }
   return decimalSum(high, -low) > materiality.annualTaxUsd
@@ -163,7 +166,7 @@ export function minnesotaClaims(unit: FilingUnit, owner: boolean, inputs: Facts)
 
 // The ledger adds the charge outside the election. An interior dollar can
 // move an itemized deduction into a cheaper tax-table row before the next bill.
-export function smallBill(inputs: Facts): Variation[] {
+export function smallBill(inputs: Facts, repriceGross = false): Variation[] {
   const bill = inputs.annualOwnerTax;
   if (
     inputs.propertyReliefAlreadyIncluded ||
@@ -171,20 +174,62 @@ export function smallBill(inputs: Facts): Variation[] {
     bill.status !== "available" ||
     bill.origin !== "User-entered" ||
     bill.value <= 0 ||
-    bill.value > materiality.annualTaxUsd
+    (!repriceGross && bill.value > materiality.annualTaxUsd)
   )
     return [];
-  const amounts = Array.from({ length: Math.ceil(bill.value) }, (_, value) => ({ annualOwnerTax: { ...bill, value } }));
-  return [variation("annualPropertyBill", "Enter the property bill after relief under Home (#794)", ...amounts)];
+  // Price zero against the gross baseline first, then each interior payment.
+  const apply = function* () {
+    for (let n = 0; n < bill.value; n++) {
+      const value = n;
+      yield (facts: Facts) => ({ ...facts, annualOwnerTax: { ...bill, value } });
+    }
+  };
+  return [
+    {
+      gap: { path: "annualPropertyBill", reason: "Enter the property bill after relief under Home (#794)" },
+      apply: apply(),
+      stopAtMaterial: repriceGross,
+    },
+  ];
 }
 
-export function retirementBounds(unit: FilingUnit, inputs: Facts, mn: boolean) {
+// Only the documented launch assessment is known to predate the payment year.
+export function neHomesteadAge(unit: FilingUnit, data: JurisdictionData, lag = 0) {
+  const h = data.housingCredits;
+  const ptc = h.status === "available" && h.programs.find(p => p.program === "ne-form-ptc-v1");
+  return !!ptc && unit.adults.some(a => a.age - 1 - lag >= number(ptc.params, "homestead-age", "years"));
+}
+
+export function retirementBounds(unit: FilingUnit, inputs: Facts, state: string, workers?: readonly WorkerWageBases[]) {
+  const mn = state === "US-MN";
   const { adults } = unit;
   const changes: Variation[] = [];
   let common: Facts = { ...inputs, midwestClaimBound: true };
-  if (!inputs.ordinaryPrivatePension) {
+  if (state === "US-NE") {
+    const missing = adults.filter(
+      a =>
+        a.neRetiredPublicSafety !== false &&
+        (a.neRetiredPublicSafety === undefined || a.neEligibleHealthPremium === undefined) &&
+        (workers?.find(w => w.workerId === a.id)?.healthPremiumTreatment ?? a.healthPremiumTreatment) === "after-tax",
+    );
+    if (missing.length) {
+      const service = missing.some(a => a.neRetiredPublicSafety === undefined);
+      changes.push(
+        variation(
+          service ? "neRetiredPublicSafety" : "neEligibleHealthPremium",
+          service
+            ? "Confirm qualifying retired firefighter or law enforcement service on Retirement (#696)"
+            : "Enter eligible premiums after federal exclusions on Retirement (#696)",
+          { neAssumeQualifiedService: true },
+        ),
+      );
+    }
+  }
+  if (state === "US-KS" || state === "US-NE" || !inputs.ordinaryPrivatePension) {
     for (const a of adults) {
-      if (!a.annualQualifyingPension || (mn ? a.mnPension : a.wiPension)) continue;
+      const kind = state === "US-KS" ? a.ksPension : state === "US-NE" ? a.nePension : mn ? a.mnPension : a.wiPension;
+      const portion = state === "US-KS" ? a.ksExemptPension : state === "US-NE" ? a.neExemptPension : undefined;
+      if (!a.annualQualifyingPension || kind || portion !== undefined) continue;
       common = { ...common, midwestPensions: { ...common.midwestPensions, [a.id]: "ordinary" } };
       const kinds = mn ? (["military", "railroad", "public"] as const) : (["military"] as const);
       changes.push({
@@ -193,6 +238,15 @@ export function retirementBounds(unit: FilingUnit, inputs: Facts, mn: boolean) {
       });
     }
   }
+  if (state === "US-KS" && changes.length)
+    changes.push(
+      variation(
+        "ksPropertyClaim",
+        "Supply Kansas refund history and receipts (#794)",
+        { ksSettlementBound: "least" },
+        { ksSettlementBound: "greatest" },
+      ),
+    );
   if (mn && benefitStatements(unit).some(b => b.nontaxable === undefined)) {
     common = { ...common, mnMaximumBox5: false, mnMarriageBound: "minimum" };
     changes.push(variation("nontaxable", benefitReason, { mnMaximumBox5: true }));

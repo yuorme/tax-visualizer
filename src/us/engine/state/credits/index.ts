@@ -10,6 +10,7 @@ import type { FederalData } from "../../../data/schema.ts";
 import { covered, type Program, validateWorkerIds } from "../../federal/parameters.ts";
 import { hasBenefitStatements } from "../../federal/seniors.ts";
 import { decimalSum, totalIncomeWages } from "../../wage-arithmetic.ts";
+import { kansasPropertyPayment } from "../ks/property.ts";
 import { compareClaims, minnesotaClaims, wisconsinClaims } from "../midwest-claims.ts";
 import { priceNortheast } from "../northeast.ts";
 import { priceWestReturn } from "../west/bounds.ts";
@@ -116,11 +117,13 @@ export function propertyTaxForDeductions(
     }
     const gross = input.jurisdictionInputs.annualOwnerTax;
     const paid =
-      input.data.jurisdiction === "US-WI" && input.quantities.tenure === "owner"
-        ? input.jurisdictionInputs.wiPropertyTaxPaid
-        : input.data.jurisdiction === "US-DC"
-          ? input.jurisdictionInputs.dcPropertyTaxPaid
-          : undefined;
+      input.data.jurisdiction === "US-KS" && input.quantities.tenure === "owner"
+        ? kansasPropertyPayment(input.jurisdictionInputs)
+        : input.data.jurisdiction === "US-WI" && input.quantities.tenure === "owner"
+          ? input.jurisdictionInputs.wiPropertyTaxPaid
+          : input.data.jurisdiction === "US-DC"
+            ? input.jurisdictionInputs.dcPropertyTaxPaid
+            : undefined;
     if (paid !== undefined)
       return { status: "available", unit: "USD/year", origin: "User-entered", estimated: false, value: paid } as const;
     const set = input.data.housingCredits;

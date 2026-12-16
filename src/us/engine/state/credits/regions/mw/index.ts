@@ -1,5 +1,6 @@
 import { iowaRentReimbursement, iowaSeniorCredit } from "../../../ia/senior-credits.ts";
 import { kansasHomestead } from "../../../ks/homestead.ts";
+import { kansasRefund } from "../../../ks/refunds.ts";
 import { missouriPropertyCredit } from "../../../mo/property-credit.ts";
 import { neFormPtc } from "../../../ne/ptc.ts";
 import type { CreditInput, CreditRegistry } from "../../types.ts";
@@ -18,6 +19,9 @@ import { worksheetCredits } from "./worksheets.ts";
 export const credits: CreditRegistry = {
   "ne-form-ptc-v1": neFormPtc,
   "ks-homestead-v1": kansasHomestead,
+  "ks-homestead-v2": kansasRefund,
+  "ks-safesr-v1": kansasRefund,
+  "ks-svr-v1": kansasRefund,
   "ia-elder-blind-and-low-income-v1": iowaSeniorCredit,
   "ia-rent-reimbursement-v1": iowaRentReimbursement,
   "mo-property-tax-credit-v1": missouriPropertyCredit,

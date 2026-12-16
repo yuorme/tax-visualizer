@@ -479,6 +479,8 @@ profiles:
           eligibleSsn: true
           grossAnnualWages: 0
           annualQualifyingPension: 20000
+          ksPension: ordinary
+          nePension: ordinary
           miCityQualifiedPension: true
           socialSecurityBenefits: { gross: 24000, taxable: 3500, nontaxable: 20500 }
       dependents: []
@@ -502,6 +504,8 @@ profiles:
           eligibleSsn: true
           grossAnnualWages: 0
           annualQualifyingPension: 18000
+          ksPension: ordinary
+          nePension: ordinary
           miCityQualifiedPension: true
           socialSecurityBenefits: { gross: 24000, taxable: 6660, nontaxable: 17340 }
         - id: adult-2
@@ -509,6 +513,8 @@ profiles:
           eligibleSsn: true
           grossAnnualWages: 0
           annualQualifyingPension: 12000
+          ksPension: ordinary
+          nePension: ordinary
           miCityQualifiedPension: true
           socialSecurityBenefits: { gross: 16000, taxable: 4440, nontaxable: 11560 }
       dependents: []
@@ -532,6 +538,8 @@ profiles:
           grossAnnualWages: 100000
           annualHealthPremium: 0
           annualQualifyingPension: 20000
+          ksPension: ordinary
+          nePension: ordinary
           miCityQualifiedPension: true
           # Ordinary private employer plan. The ND-1 editor's "No qualifying exclusions" choice.
           ndPensionExclusions: {}

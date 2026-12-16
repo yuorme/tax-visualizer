@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: ne-base
-        program: ne-adjusted-gross-income-deductions
+        program: ne-resident-income-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -19,6 +19,9 @@ incomeTax:
           - married-filing-separately
         evidence: &a2
           sources:
+            - p852-ne-law
+            - p852-ne-adjustments
+            - p4-mw-ne-return
             - p4-mw-ne-estimated
             - p4-mw-ne-book
           vintage: 2026; 2025
@@ -30,6 +33,18 @@ incomeTax:
           starting-point: federal-agi
           section125: follows-federal-w2
           traditional401k: follows-federal-w2
+          senior-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: &senior
+              sources: [p4-mw-ne-estimated, p4-mw-ne-return, p852-ne-adjustments, p852-ne-law]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          retired-public-safety-age: {status: available, value: 60, unit: years, evidence: *senior}
+          unmarried-additional: {status: available, value: 2050, unit: USD/year, evidence: *senior}
+          married-additional: {status: available, value: 1700, unit: USD/year, evidence: *senior}
           standard-deduction:
             fields:
               single:
@@ -1042,6 +1057,19 @@ housingCredits:
           value: 1
           unit: fraction
           evidence: *a16
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Nebraska Form 458 homestead exemption and bill credits
+        homestead-age:
+          status: available
+          value: 65
+          unit: years
+          evidence: &homestead
+            sources: [p852-ne-458, p852-ne-table, p852-ne-homestead]
+            vintage: "2025 roll and 2026 application age"
+            basis: published
+            estimated: false
+        single-no-relief-from: {status: available, value: 52901, unit: USD/year, evidence: *homestead}
+        joint-no-relief-from: {status: available, value: 62801, unit: USD/year, evidence: *homestead}
         launch-college-levy:
           status: available
           value: 0.0002

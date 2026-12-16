@@ -1,0 +1,30 @@
+{
+  "US-KS": {
+    "launch": {
+      "single-senior-retired": { "owner": [-68, 4144.04], "renter": [332, 1544.04] },
+      "mfj-senior-retired": { "owner": [-295, 4580.94], "renter": [105, 1980.94] },
+      "single-senior-working-pension": { "owner": [5849, 39676.21], "renter": [5849, 36676.21] },
+      "mfj-senior-working": { "owner": [1042, 14574.62], "renter": [1442, 11974.62] }
+    },
+    "blind": 9344,
+    "itemized": [4361, 1543, 14789],
+    "single": [3605, 4455, 5305],
+    "joint": [8240, 8940, 9640, 10340, 11040],
+    "refunds": [700, 35, 0, 1502, 400, 0],
+    "pensions": [0, 12000, 20000, 32000]
+  },
+  "US-NE": {
+    "launch": {
+      "single-senior-retired": { "owner": [-52, 4483.51], "renter": [0, 1015.5] },
+      "mfj-senior-retired": { "owner": [-52, 5045.94], "renter": [0, 1577.93] },
+      "single-senior-working-pension": { "owner": [4435, 38514.61], "renter": [4487, 35046.59] },
+      "mfj-senior-working": { "owner": [759, 14501.47], "renter": [811, 11033.46] }
+    },
+    "blind": 8704,
+    "itemized": [4397, 1246, 14528],
+    "single": [8850, 10900, 12950],
+    "joint": [17700, 19400, 21100, 22800, 24500],
+    "ptc": [52, 0],
+    "pensions": [0, 12000, 20000, 32000]
+  }
+}

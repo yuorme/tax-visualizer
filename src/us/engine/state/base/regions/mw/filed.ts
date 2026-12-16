@@ -3,10 +3,12 @@ import { decimalSum } from "../../../../wage-arithmetic.ts";
 import {
   compareClaims,
   minnesotaClaims,
+  neHomesteadAge,
   retirementBounds,
   smallBill,
   wisconsinClaims,
 } from "../../../midwest-claims.ts";
+import { federalLines } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseFormula } from "../../types.ts";
 import { filedTax } from "../sc/filed.ts";
 
@@ -18,11 +20,26 @@ export function filedMidwestContext(context: BaseRuleContext, rule: StateBaseFor
   if (facts.midwestClaimBound) return context;
   const mn = program.program === "mn-resident-income-v2";
   const owner = quantities.tenure === "owner";
-  const { common, changes } = retirementBounds(filingUnit, facts, mn);
+  const { common, changes } = retirementBounds(filingUnit, facts, data.jurisdiction, input.workers);
+  // On a filed itemized return, uncapped SALT less line 5a fixes the property
+  // payment in this single-home model. The household path instead re-elects at
+  // every possible payment because neither federal line is fixed there.
+  const lines = federalLines(input);
+  const line5a = context.options.itemizedIncomeOrSalesTax;
+  const confirmed =
+    input.pass === "final" &&
+    input.elections.federal !== "standard" &&
+    line5a !== undefined &&
+    lines.allowedSalt < lines.additionalLines.saltCap &&
+    facts.annualOwnerTax.status === "available" &&
+    decimalSum(lines.allowedSalt, -line5a) === facts.annualOwnerTax.value;
+  const ne = !confirmed && owner && data.jurisdiction === "US-NE" && neHomesteadAge(filingUnit, data);
+  const compareBill = mn || ne;
   if (mn && owner) changes.unshift(...smallBill(facts));
+  if (ne) changes.push(...smallBill(facts, true));
   if (!changes.length) return context;
   if (mn) changes.push(...minnesotaClaims(filingUnit, owner, facts));
-  else {
+  else if (data.jurisdiction === "US-WI") {
     const wi = wisconsinClaims(filingUnit, owner, data, facts);
     if (wi.status === "incomplete") throw new CoverageError(wi.gaps[0].path, wi.gaps[0].reason);
     changes.push(...wi.value);
@@ -35,7 +52,7 @@ export function filedMidwestContext(context: BaseRuleContext, rule: StateBaseFor
         const candidate = { ...context, input: { ...input, jurisdictionInputs } };
         return { candidate, tax: filedTax(candidate, rule(candidate)) };
       }),
-    ({ tax }, { annualOwnerTax: bill }) => decimalSum(tax, mn && bill.status === "available" ? bill.value : 0),
+    ({ tax }, { annualOwnerTax: bill }) => decimalSum(tax, compareBill && bill.status === "available" ? bill.value : 0),
   );
   if (result.status === "incomplete") throw new CoverageError(result.gaps[0].path, result.gaps[0].reason);
   return result.value.candidate;

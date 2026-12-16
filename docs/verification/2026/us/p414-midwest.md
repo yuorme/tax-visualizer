@@ -94,6 +94,16 @@ income tax, individual ledger lines, net and known yearly totals, ranking eligib
 
 ### Kansas probes and schedule supplement
 
+The [2026 senior worksheet](p852.md) adds the following signed full returns. It checks the final
+K-40 table against the earlier supplement. Owner amounts include the largest separate claim once.
+
+| Kansas household | Renter | Owner | Claim |
+| --- | ---: | ---: | --- |
+| Single retired | $1,544.04 | $4,144.04 | K-40SVR $400 |
+| Joint retired | $1,980.94 | $4,580.94 | K-40SVR $400 |
+| Single working with pension | $36,676.21 | $39,676.21 | $0 |
+| Joint working | $11,974.62 | $14,574.62 | K-40SVR $400 |
+
 - The K-40 line 8 table uses inclusive upper bounds. The nonjoint rows at $22,999/$23,000/$23,001 give
   $1,195/$1,195/$1,197. The joint rows at $45,999/$46,000/$46,001 give $2,391/$2,391/$2,393.
   At $100,000 the last table row gives $5,491 nonjoint and $5,404 joint. At $100,001 the brackets give
@@ -119,7 +129,7 @@ income tax, individual ledger lines, net and known yearly totals, ranking eligib
 - Notice 25-08 sunsets the K-40 food sales tax credit after 2024. The old $30,615 AGI ceiling is historical.
   A head of household with one child at $30,614, $30,615 or $30,616 gets $553 of gross tax from the
   $10,601–$10,650 row and $570 of Kansas EITC, for −$17 with zero food credit in each case. [Notice 25-08][ks-food]
-- The deferred K-40SVR refund uses a $59,436 household KAGI limit and $350,000 base-year homestead value limit.
+- The K-40SVR refund uses a $59,436 household KAGI limit and $350,000 base-year homestead value limit.
   It pays claim-year property tax minus base-year property tax, rounded to the nearest dollar. The program covers
   qualifying seniors, disabled veterans and surviving spouses and is exclusive with K-40H and SAFESR.
   [2026 KDOR presentation][ks-presentation] · [K-40SVR][ks-svr] · [K.S.A. 79-4508a][ks-svr-law]
@@ -633,6 +643,16 @@ subtractions, combined income tax, ledger amounts, yearly totals, ranking eligib
   · [Statutory table][mo-ptc-law]
 
 ### Nebraska probes and supplements
+
+The [2026 senior worksheet](p852.md) uses a 2025 Lincoln bill paid in 2026. The school credit reduces the
+bill. All four owners claim $52 on Form PTC. The federal liability limit clears both retirees’ resident tax.
+
+| Nebraska household | Renter | Owner |
+| --- | ---: | ---: |
+| Single retired | $1,015.50 | $4,483.51 |
+| Joint retired | $1,577.93 | $5,045.94 |
+| Single working with pension | $35,046.59 | $38,514.61 |
+| Joint working | $11,033.46 | $14,501.47 |
 
 - The tests cover all four published schedule columns at each cutoff, the standard deduction floors and the
   $176 credit per taxpayer, spouse and dependent. Form 1040N line 15 uses the schedule for electronic filing.
