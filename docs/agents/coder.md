@@ -9,6 +9,7 @@ Before you start:
 - In the first round, follow AGENTS.md's Validation section and run `check:auto` against the PR base once before
   pushing; reviewers rely on CI for the same head rather than rerunning it. In a fix round, first merge
   `origin/<base>` (if behind) as its own commit before making fix edits.
+- Local US checks skip browser specs. CI runs them. Run `npm run e2e:country-links` pre-push only if UI changes need it.
 - For US engine changes, follow the [US engine checklist](us-engine.md) before opening the pull request.
 
 While working:

@@ -33,7 +33,7 @@ open dist/index.html
 | `npm test` | Data validation, golden results and published reference values |
 | `npm run check:auto [-- <base> <head>]` | Runs the check for the changed paths, counting non-Markdown `docs/verification/<year>/sources/p<digit>*` captures as US paths. Defaults to `origin/main HEAD`. CI uses the same scopes for PRs and runs the full suite on every push to `main` |
 | `npm run check` | Full lint, typecheck, Node tests, build, inventory and browser smoke |
-| `npm run check:us` | Full lint, typecheck, build and inventory with US and cross-country Node tests |
+| `npm run check:us` | Lint, typecheck, US and cross-country Node tests, build and inventory. CI runs browser specs |
 | `npm run check:ca` | Full lint, typecheck, build and inventory with Canadian and cross-country Node tests and smoke |
 | `npm run test:shard -- timings` | Times every Node test file and rewrites `scripts/test-shard-timings.json`, which CI uses to balance its Node test shards. Refresh it when CI's Node shards finish far apart or new slow suites land; files not yet timed weigh the mean |
 | `npm run e2e:country-links [-- <shard>\|--plan\|timings]` | Runs all US and country-link browser specs serially by default, or one balanced CI shard (`e2e-features-1`–`e2e-features-3`). Pass `--plan` to print the shard split, or `timings` to refresh `scripts/e2e-shard-timings.json` |
