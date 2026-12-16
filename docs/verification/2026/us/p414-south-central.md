@@ -732,3 +732,25 @@ The [new tests](../../../../tests/us/p836/returns.test.ts) check the annual amou
 [ar-sales]: ../sources/p584-ar-sales-rates.txt
 [ar-payment]: ../sources/p584-ar-act307.txt
 [ar-homestead]: ../sources/p4-sc-ar-homestead.txt
+
+## Kentucky, Louisiana and Oklahoma senior acceptance
+
+Each [2026 senior worksheet](p849.md) adds federal income, employee payroll, resident income after refunds,
+local wages, general sales and gasoline tax. Owners add the approved parcel payment. The [new golden
+returns](../../../../tests/us/p849/returns.json) use the statewide defaults. Amounts are signed USD.
+The previous [#696](https://github.com/yuorme/tax-visualizer/issues/696) guard withheld all 24 totals.
+
+| State | Profile | State tax | Renter before → after | Owner before → after |
+| --- | --- | ---: | ---: | ---: |
+| KY | Single retired | 0 | incomplete → 923.47 | incomplete → 2,523.47 |
+| KY | Joint retired | 0 | incomplete → 1,434.94 | incomplete → 3,034.94 |
+| KY | Single working | 3,342 | incomplete → 35,387.87 | incomplete → 36,987.87 |
+| KY | Joint working | 1,767 | incomplete → 12,745.54 | incomplete → 14,345.54 |
+| LA | Single retired | 0 | incomplete → 1,306.77 | incomplete → 2,806.77 |
+| LA | Joint retired | 0 | incomplete → 1,942.23 | incomplete → 3,442.23 |
+| LA | Single working | 2,845 | incomplete → 33,878.46 | incomplete → 35,378.46 |
+| LA | Joint working | 880 | incomplete → 11,489.55 | incomplete → 12,989.55 |
+| OK | Single retired | −40 | incomplete → 1,265.53 | incomplete → 2,865.53 |
+| OK | Joint retired | 0 | incomplete → 2,007.06 | incomplete → 3,607.06 |
+| OK | Single working | 4,404 | incomplete → 35,379.13 | incomplete → 36,979.13 |
+| OK | Joint working | 1,385 | incomplete → 12,053.01 | incomplete → 13,653.01 |

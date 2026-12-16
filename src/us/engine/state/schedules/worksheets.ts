@@ -76,7 +76,17 @@ export function addbackTax(p: Program, input: ScheduleInput): Amounts {
 export function annualMarginalTax(p: Program, input: ScheduleInput): number {
   const params = p.params;
   let income = input.base.taxableIncome;
-  if (params["federal-return-required-for-tax"] === true) {
+  if (p.program === "la-resident-schedule-v2") {
+    // IT-540 line 13. Gross income in scope is wages, taxable retirement and line 6b.
+    // Chart A counts age but never blindness or the enhanced Schedule 1-A deduction.
+    const status = input.filingUnit.filingStatus;
+    const age = number(params["filing-age"], "years");
+    const seniors = input.filingUnit.adults.filter(a => attainedAge(a) >= age).length;
+    const threshold =
+      number(fields(params["independent-under65-wages-only-filing-threshold"])[status]) +
+      seniors * number(fields(params["age-increment"])[status]);
+    if (returnLine(input.base.returnLines, "federalGrossIncome") < threshold) return 0;
+  } else if (params["federal-return-required-for-tax"] === true) {
     // P3 has no mandatory-filing flag. Use the collector's independent under-65 wage-only threshold.
     if (input.filingUnit.adults.some(outsideWorkingAgeCoverage))
       throw new ScheduleGap("Federal mandatory-filing test for a senior or blind filer needs verification (#696)");

@@ -48,6 +48,7 @@ function primaryTax(p: Program, input: ScheduleInput, m1Return: boolean): number
       return round(
         Math.max(0, income - number(fields(params["zero-tax-band"])[input.base.filingStatus])) * rate(params.rate),
       );
+    case "la-resident-schedule-v2":
     case "us-marginal-brackets":
       return annualMarginalTax(p, input);
     case "wi-form-one-schedule-v1": {

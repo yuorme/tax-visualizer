@@ -1,0 +1,380 @@
+Title: Oklahoma 2026 ad valorem rules
+URL: https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/rules-and-policies/agency-rules/2026/Chapter_10_Ad_Valorem_2026.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: 69da754d6db0faaba9bae8746b68b2653720671c6b650f83410ed3ccb32f55aa
+Publication date modified: 2026-07-17
+PDF pages: 10-17 of 101
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 10 of 101 ---
+
+OAC 710:10 OKLAHOMA TAX COMMISSION
+2
+OR PERSONAL PROPERTY OR BOTH IN (insert applicable county name)
+FOR THE (insert applicable year) ASSESSMENT YEAR.
+(2) The assessor must conduct at least three (3) public meetings in the county
+prior to the date the assessment ratio decrease is to take effect. The last of
+the three (3) meetings must be held at least 30 days prior to the date any
+assessment percentage decrease is implemented.
+(A) Notice of the meetings must be posted in the offices of the county
+assessor, county treasurer, county commissioners, county clerk and other
+public places within the county.
+(B) The assessor must attend all public meetings to answer questions
+about the proposed decrease in assessment ratio and any possible
+effects on budgets of any ad valorem taxing jurisdiction
+(d) All other property which is assessed by the State Board of Equalization shall
+be assessed at the percentage of its fair cash value at which it was assessed on
+January 1, 1996, as provided for in Article X, Section 8(A)(3) of the Oklahoma
+Constitution.
+[Source: Added at 14 Ok Reg 2670, eff 6-26-97; Amended at 15 Ok Reg 3451, eff 7-11-98; Amended
+at 33 Ok Reg 1060, eff 8-15-16]
+710:10-1-3. Procedures for implementation of the ad valorem valuation
+limitation
+(a) Application of limitation. Pursuant to Article X, Section 8B of the
+Oklahoma Constitution and 68 O.S. §2817.1, the fair cash value of any parcel of
+locally assessed real property which constitutes homestead property or
+agricultural land shall not increase by more than 3% in any taxable year. The fair
+cash value of all other locally assessed real property shall not increase by more
+than 5%. The limitation on valuation increases set forth in this subsection do not
+apply in any year when the title of the property is transferred, changed, or
+conveyed to another person, or if improvements are made to the property unless
+subject to provisions of subsection (j) of this Section. [See: 68 O.S. § 2802.1]
+(b) Implementation of limitation. The county assessor will implement the
+limitation by annually comparing the fair cash value with the constitutionally-
+limited value. County assessors should continue to determine fair cash value on
+an annual basis. The limitation does not accumulate. In the event that a final fair
+cash value of a property changes as the result of a protest with the county
+assessor, County Board of Equalization, applicable court action, or action by the
+County Board of Tax Roll Corrections, the applicable valuation limitation shall
+apply to that property's final taxable value, as determined using accepted
+appraisal methodology for subsequent years.
+(c) Rights of taxpayers. Taxpayers shall continue to have all rights of protest
+with respect to the valuation and assessment of property as currently specified
+by statute. If the taxpayer demonstrates to the satisfaction of the county assessor
+or county board of equalization that the fair cash value is below the
+
+--- PDF page 11 of 101 ---
+
+OAC 710:10 OKLAHOMA TAX COMMISSION
+3
+constitutionally-limited value, it is appropriate for the county assessor to lower
+the property to that value. The limitation would then be applied annually to that
+value if all other conditions of the limitation on increases of fair cash value in
+Article 10, Section 8B, Oklahoma Constitution, are met.
+(d) Review of valuation for error. The county assessor should review the
+valuation of the property for clerical errors, incorrect physical characteristics, or
+other material error affecting valuation in order to protect the taxpayer. This
+review should not include a revaluation of the property because it is below fair
+cash value.
+(e) Duration of limitation. The annual valuation limitation is valid on the
+property as long as title to the property is not transferred, changed, or conveyed.
+[See: Article 10, Section 8B, Oklahoma Constitution & 68 O.S. §§ 2802.1 & 2817.1]
+(f) Physical improvements on limited property. In the event that physical
+improvements are made to the limited property, the improvement shall be
+valued in the same manner as the improvements are presently valued.
+Examples of physical improvements may include, but are not limited to, a room
+addition, additional square footage, a garage, out buildings, enclosed garage, or
+similar improvements. This additional valuation shall be added to the limited
+value of the property before the construction occurred. For example, if the
+improvements added $5,000 in fair cash value to the property, it would be
+increased by that amount. The property may increase up to the applicable
+valuation limitation in addition to the increased amount added by the
+improvement. The new total value continues to be limited as long as the title of
+the property remains the same. Physical additions or changes that are
+considered normal maintenance such as certain normal repairs, minor re-
+modeling, roof repair or installation, minor energy efficiency improvements, or
+retro fit improvements such as wheelchair ramps providing access to the
+property are not generally considered physical improvements affecting the
+limited value. [See: 68 O.S. §§ 2802.1, 2817.1]
+(g) Effect of conveyance of property. If title to the property is transferred or
+conveyed, the parcel of real property shall be assessed at fair cash value as set
+forth by Section 8 of Article X of the Oklahoma Constitution. This valuation is to
+be based upon current market value standards rather than simply placing the
+property on at its sale price, and it is the responsibility of the county assessor to
+value the property at fair cash value consistent with applicable statutes and ad
+valorem rules. Any sale occurring during the course of a given calendar year shall
+be valued at fair cash value as specified by statute for the following tax year. The
+county assessor shall continue to be responsible for making valuation changes to
+surrounding properties based on current sales information of comparable
+property within the constitutional limitations specified for non-sold properties.
+[See: 68 O.S. § 2802.1]
+(h) Omitted property. While accomplishing statutorily mandated duties, the
+county assessor or a deputy will discover unassessed improvements on real
+
+--- PDF page 12 of 101 ---
+
+OAC 710:10 OKLAHOMA TAX COMMISSION
+4
+property. A house and outbuildings, for example, could be on the assessment
+rolls, but a detached garage, second dwelling, or barn, previously unassessed,
+could be discovered. This additional property must be treated as if it was new
+construction and the county assessor should proceed to establish the fair cash
+value of the discovered property. It should be added to the assessment rolls, and
+proper notice provided. The original property will still be subject to the
+applicable valuation limitation, but the additional structure will not be subject to
+the valuation limitation, for that year only. This additional property was not on
+the assessment rolls before, and is to be placed on the assessment rolls at fair
+cash value.
+(i) Clerical errors. When a property has been incorrectly entered on the
+assessment rolls as a result of clerical or data entry error, any error should be
+corrected. Clerical errors, however, are not to be used for general revaluation of
+the property, except that when the error results in a substantial impact on the
+value of the property, it should be corrected when discovered and proper notice
+provided to the taxpayer. For example, a residence that has been incorrectly
+entered as 1,000 square feet, instead of 2,000 feet, because of a clerical error
+should be corrected. The clerical error must be a mistake of fact, and the change
+must reflect the actual physical characteristics of the property itself. Clerical
+errors of this nature are not subject to the applicable valuation limitation.
+(j) Adjustment of damaged properties. In valuing property damaged by
+natural causes, flood, storms, fires, or other disasters, the county assessor shall
+adjust the value of such properties. When the damage has been repaired, or the
+property fully restored to its previous usage, the improvements made must be
+disregarded for purposes of determining the maximum amount of fair cash
+value subject to ad valorem taxation pursuant to Section 8B of Article 10 of the
+Oklahoma Constitution unless the improvements increase the square footage.
+The valuation limitation outlined in subsection (a) of this Section applies to the
+restoration of the damaged property to the extent the square footage is the
+same as the original property. However, the limitation does not apply to any
+improvements constituting increases in square footage to the original property.
+[See: 68 O.S. §§ 2802.1, and 2817.1]
+[Source: Added at 14 Ok Reg 2670, eff 6-26-97; Amended at 15 Ok Reg 3451, eff 7-11-98; Amended
+at 18 Ok Reg 2796, eff 6-25-01; Amended at 19 Ok Reg 1205, eff 5-11-02; Amended at 32 Ok Reg
+1335, eff 8-27-15; Amended at 40 Ok Reg 1250, eff 8-11-23]
+710:10-1-4. Limitation of the fair cash value on homestead property of
+qualified owners; and additional homestead exemption
+(a) The procedures and requirements set out in this Section shall be used to
+implement the limitation of the valuation on homestead property of qualified
+owners for ad valorem purposes and the additional homestead exemption:
+(b) For purposes of qualifying for the senior valuation limitation and/or the
+additional homestead exemption "gross household income" means the gross
+
+--- PDF page 13 of 101 ---
+
+OAC 710:10 OKLAHOMA TAX COMMISSION
+5
+amount of income of every type, regardless of the source, received by all
+persons occupying the same household, whether such income was taxable or
+nontaxable for federal or state income tax purposes, including pensions,
+annuities, federal Social Security, unemployment payments, public assistance
+payments, alimony, support money, workers' compensation, loss-of-time
+insurance payments, capital gains and any other type of income received, and
+excluding gifts. The term "gross household income" shall not include any
+veterans' disability compensation payments, or the amount of any federal
+stimulus or relief payments related to the COVID-19 virus.
+(c) "Senior valuation limitation" means the implementation of Oklahoma
+Constitution, Article 10, Section 8C, which directed county assessors to limit the
+fair cash value of the homestead property of any qualified person who has made
+proper application. The applicant's property must be a valid homestead
+property, with proper evidence of a homestead or an application made in 1997 or
+subsequent years. As with any homestead, the general statutes for homestead
+qualification apply to the limitation. Only one homestead, and by extension, only
+one limitation is permitted in any one year. The limitation applies only to the
+occupied homestead property and may not be applied to non-homestead
+property. [See: 68 O.S. §§ 2888, 2889, 2890, 2893].
+(1) Relationship to exemptions and other programs. The senior valuation
+limitation is available to qualified owners in addition to participation in the
+circuit breaker and additional homestead exemption. Availability of the
+senior valuation limitation is not dependent upon the county's compliance
+status with the State Board of Equalization.
+(2) Qualified owner. The taxpayer must be at least 65 the year before the
+senior valuation limitation is approved, and the applicant's total household
+annual income for the previous year must not exceed the amount as provided
+in the Oklahoma Constitution, Article 10, Section 8C. The income threshold
+for the gross household income from all sources for an individual head of
+household under this Section shall not exceed the amount determined by the
+United States Department of Housing and Urban Development to be the
+estimated median income for the preceding year for the county or
+metropolitan statistical area which includes such county. The Tax
+Commission shall provide this information to each county assessor each year,
+as soon as it is available.
+(3) Application; qualification; duties of assessor; right of appeal. In order to
+be eligible for the senior valuation limitation, the individual must apply at the
+county assessor's office by completing form OTC 994, Application for Property
+Valuation Limitation and Additional Homestead Exemption. The application
+must be made between January 1 and March 15. The limitation will be in
+effect for the tax year in which the application is made and approved, based
+on the current year valuation.
+
+--- PDF page 14 of 101 ---
+
+OAC 710:10 OKLAHOMA TAX COMMISSION
+6
+(A) For the limitation to be valid, form OTC 994, Application for Property
+Valuation Limitation and Additional Homestead Exemption, must be
+completed in its entirety as to income, age, ownership, and other
+information.
+(B) The county assessor has the right and duty to review the information
+provided, ask any necessary questions, request documentation of age,
+income, or other information.
+(C) The county assessor shall deny any application that is inaccurate,
+incomplete, inadequately documented, or otherwise invalid pursuant to
+this Section.
+(D) The county assessor may request assistance from the Oklahoma Tax
+Commission in determination of income qualifications under 68 O.S. §
+2890.
+(E) The taxpayer may appeal any denial of a senior valuation limitation
+application by the county assessor to the county board of equalization in
+the same manner as an appeal of the denial of a homestead exemption.
+(4) Review of valuation for error. The county assessor should review the
+valuation of the property for clerical errors, incorrect physical characteristics,
+or other material error affecting valuation in order to protect the taxpayer.
+This review shall not include a revaluation of the property solely because it
+may be below fair cash value.
+(5) Physical improvements to property. If a physical improvement is made
+to the property, such as a room addition, additional square footage, garage,
+out buildings, enclosed garage, or similar improvement, the improvement
+shall be valued in the same manner as these improvements are presently
+valued. This additional valuation shall be added to the limited value of the
+property before the construction occurred. If improvements are added to the
+property, the fair cash value shall be increased by the amount attributable to
+the addition. The new total value is then limited again, so long as the owner
+and property remain qualified. Physical additions or changes that are
+considered normal maintenance, such as normal repairs, minor re-modeling,
+roof repair or insulation, minor energy efficiency improvements, or retro fit
+improvements such as wheelchair ramps to provide access to the property,
+are not generally considered physical improvements affecting the valuation
+limitation.
+(6) Duration of, and conditions which terminate the limitation. The senior
+valuation limitation is valid on the property as long as the taxpayer owns and
+occupies the property and title to the property is not transferred, changed, or
+otherwise modified. If the taxpayer fails to own and occupy the property or if
+title to the property is transferred, changed, or conveyed to another person,
+the senior valuation limitation shall expire. It is then the responsibility of the
+county assessor to value the property at fair cash value consistent with
+constitutional provisions, statutes and applicable rules. If the person's gross
+
+--- PDF page 15 of 101 ---
+
+OAC 710:10 OKLAHOMA TAX COMMISSION
+7
+household income from all sources exceeds the amount provided in the
+Oklahoma Constitution, Article 10, Section 8C, the senior valuation limitation
+shall expire and the value of the property shall be subject to the three percent
+limitation increase for that year.
+(7) Instances in which tax amount may increase, despite limitation. The
+senior valuation limitation applies to the valuation, however; tax increases
+may occur under the specific situations outlined as follows:
+(A) If an additional millage such as a bond issue or other levy is added;
+(B) If judgment is rendered against the county and a judicial order directs
+an additional levy; or,
+(C) If the county voters adopt a measure increasing the assessment
+percentage within the county under the authority of Section 8, Article 10,
+of the Oklahoma Constitution.
+(8) Additional homestead exemption. "Additional homestead exemption"
+means an exemption in addition to the amount of the homestead
+exemption authorized and allowed in Section 2889 of Title 68, to the extent
+of One Thousand Dollars ($1,000.00) of the assessed valuation on each
+homestead of heads of households whose gross household income from all
+sources for the preceding calendar year did not exceed Thirty Thousand
+Dollars ($30,000.00).
+(A) To qualify for the additional homestead exemption, the individual
+must apply at the county assessor's office by completing form OTC 994,
+Application for Property Valuation Limitation and Additional Homestead
+Exemption.
+(B) The application must be made on or before March 15 or within thirty
+(30) days of taxpayer's receipt of a County Assessor Notice of Increase in
+Valuation of Real Property form (OTC 926) whichever is later. [68 O.S. §
+2890(C)].
+[Source: Added at 14 Ok Reg 2670, eff 6-26-97; Amended at 15 Ok Reg 3451, eff 7-11-98; Amended
+at 18 Ok Reg 2796, eff 6-25-01; Amended at 22 Ok Reg 1519, eff 6-11-05; Amended at 32 Ok Reg
+1335, eff 8-27-15; Amended at 34 Ok Reg 2040, eff 9-11-17; Amended at 39 Ok Reg 2242, eff 9-11-22;
+Amended at 41 Ok Reg 1622, eff 8-11-24]
+SUBCHAPTER 2. BUSINESS PERSONAL PROPERTY VALUATION SCHEDULES
+710:10-2-1. General provisions
+(a) Purpose. The provisions of this Subchapter have been adopted, pursuant to
+68 O.S. § 2875(D)(4), to provide information regarding the schedules of values of
+personal property given to county assessors to assist in the assessment of
+personal property.
+(b) Schedules of values. Schedules of values are intended only to provide the
+user with an approximation of value for the personalty "typical" for the class, not
+an absolute value.
+
+--- PDF page 16 of 101 ---
+
+OAC 710:10 OKLAHOMA TAX COMMISSION
+8
+(c) Schedules of trending and depreciation. Trending schedules are used to
+adjust historical cost to a current estimated replacement cost new. Depreciation
+schedules are used to estimate normal depreciation as applied to replacement
+cost new to estimate current value of the asset. The factors or percentages used
+are taken from Marshall and Swift Valuation Service, a national valuation service
+contracted by the Division to provide values and schedules of trending and
+depreciation for real and personal property. This service is updated on a monthly
+basis.
+(d) Caveat. Nothing in this Subchapter, nor any other guidelines, procedures,
+or rates provided to assessors by the Oklahoma Tax Commission Ad Valorem
+Division ("Division") is intended to relieve property owners or assessing officials of
+their obligations by law to report, value, or assess personal property at its fair cash
+value. Though the schedule of values referred to in this Subchapter are typical
+values for business personal property, actual value of any particular asset may be
+affected by conditions or use.
+(e) Disclosure. A copy of the "Business Personal Property Valuation Schedule"
+may be obtained by accessing the Tax Commission website at www.tax.ok.gov.
+(f) Surveys. Individuals and organizations who wish to participate in surveys
+conducted by the Ad Valorem Division may notify the Division by emailing
+mandy.wilkerson@tax.ok.gov.
+[Source: Added at 22 Ok Reg 2241, eff 6-25-05]
+710:10-2-2. Agricultural and other equipment
+(a) Agricultural related equipment. The term "agricultural related
+equipment" includes, but is not limited to: balers, combines, cotton pickers and
+strippers, forage harvesters, mower conditioners, sweepers and brooms, tractors,
+and windrowers.
+(b) Business related equipment. "Business related equipment" includes, but is
+not limited to: computers, computer components, copiers, facsimile machines,
+office equipment, office furniture, office machines, printers, including
+peripherals, safes, and typewriters.
+(c) Industrial related equipment. "Industrial related equipment" includes, but
+is not limited to: air equipment, asphalt distributors and finishers, compaction
+equipment, cranes, crawlers, loaders, crushing equipment, ditchers (trenchers),
+excavators (hydraulic and mechanical), forestry equipment, generator sets,
+motor graders, motor scrapers, pavement millers, pumps, reclaimers/stabilizers,
+skid steer loaders, sweepers/brooms, tractor (backhoes), tractor (crawlers),
+tractor (wheel), and wheel loaders.
+(d) Petroleum related equipment. "Petroleum related equipment" includes,
+but is not limited to: cable tool rigs, casing and tubing, crude oil, drill pipe,
+drilling rigs, gas compressors, meters, natural gas, pipeline costs, tanks, and
+valves.
+(e) Exploration related equipment. All taxable personal property used in the
+
+--- PDF page 17 of 101 ---
+
+OAC 710:10 OKLAHOMA TAX COMMISSION
+9
+exploration of oil, natural gas, or other minerals, including drilling equipment
+and rigs shall be assessed annually at its fair cash value, based upon the value
+set by the first Hadco International monthly bulletin published for the current
+tax year and such other available relevant and reliable market data, if any,
+concerning the fair cash value of property of the same kind, using the
+appropriate depth rating assigned to the drawworks by its manufacturer and
+actual condition of the rig. [See: 68 O.S. § 2817(L)]
+(f) Miscellaneous equipment. "Miscellaneous equipment" means, but is not
+limited to, coin changers, food merchandisers, game machines, golf cars,
+industrial motors, organs, phonographs, pianos, and vending machines.
+[Source: Added at 22 Ok Reg 2242, eff 6-25-05; Amended at 38 Ok Reg 1510, eff 9-1-21; Amended
+at 40 Ok Reg 1250, eff 8-11-23]
+710:10-2-3. Business related equipment [REVOKED]
+[Source: Added at 22 Ok Reg 2242, eff 6-25-05; Revoked at 38 Ok Reg 1510, eff 9-1-21]
+710:10-2-4. Industrial related equipment [REVOKED]
+[Source: Added at 22 Ok Reg 2242, eff 6-25-05; Revoked at 38 Ok Reg 1510, eff 9-1-21]
+710:10-2-5. Petroleum related equipment [REVOKED]
+[Source: Added at 22 Ok Reg 2242, eff 6-25-05; Amended at 19 Ok Reg 2029, eff 7-1-08;
+Amended at 28 Ok Reg 763, eff 4-12-11 (emergency); Amended at 29 Ok Reg 516, eff 5-11-12;
+Revoked at 38 Ok Reg 1510, eff 9-1-21]
+710:10-2-6. Other equipment
+(a) Miscellaneous equipment. "Miscellaneous equipment" means, but is not
+limited to, coin changers, food merchandisers, game machines, golf cars, and
+vending machines.
+(b) Sources. The Division utilizes a national valuation service to provide tables
+of values for personal property, depreciation schedules, and trending tables for
+historical cost of the various industries. The current service prescribed by the
+Division is the Marshall and Swift Valuation Service. This service is contracted
+yearly and updated on a monthly basis.
+[Source: Added at 22 Ok Reg 2242, eff 6-25-05; Revoked at 38 Ok Reg 1510, eff 9-1-21; Added at 39
+Ok Reg 2242, eff 9-11-22]
+SUBCHAPTER 3. EQUALIZATION STUDY
+PART 1. GENERAL PROVISIONS
+710:10-3-1. Purpose of the equalization study
+(a) The equalization study set forth in this Subchapter is mandated by law
+pursuant to 68 O.S. §2865(a) of the Ad Valorem Tax Code. The purpose of this
+study is to collect and analyze data for the purpose of formulating

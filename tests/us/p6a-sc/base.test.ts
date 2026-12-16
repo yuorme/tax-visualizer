@@ -53,10 +53,13 @@ test("South Central imports load through production and retain their hashes and 
       ...data.jurisdictions.flatMap(j =>
         j.incomeTax.base.status === "available" ? j.incomeTax.base.programs.map(p => p.program) : [],
       ),
-      // The frozen imports predate the #836 resident returns.
+      // The frozen imports predate the #836 and #849 resident returns.
       "al-resident-base-v2",
       "ar-resident-base-v2",
       "ms-resident-base-v2",
+      "ky-resident-base-v2",
+      "la-resident-base-v2",
+      "ok-resident-base-v2",
     ].sort(),
     Object.keys(rules).sort(),
   );
