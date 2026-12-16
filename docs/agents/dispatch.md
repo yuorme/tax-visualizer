@@ -25,8 +25,8 @@ All sessions on the host share two slots for `npm run check`, `check:us`, `check
 Count `check:auto` once when it selects any of these. Docs and targeted checks need no slot.
 Before starting a suite, claim one slot by creating `/tmp/tax-visualizer-check-1` or `/tmp/tax-visualizer-check-2`
 with atomic `mkdir` (no `-p`). Record the session and PID inside. If both are occupied, defer until a slot
-is released. The holder removes its record and directory on exit, including failure. Reclaim a stale slot
-only after confirming the holder and its suite have stopped.
+is released. The holder removes its record and directory on exit, including failure. Only one designated session
+per host may reclaim stale slots after rechecking that the recorded PID and its suite have stopped.
 
 ## Dispatching agy
 

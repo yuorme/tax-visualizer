@@ -14,10 +14,10 @@ Steps:
    input or mutation) on the new head. Then review any base changes since the last reviewed head that touch files,
    inputs or outputs the pull request relies on (plus any conflict resolutions in the merge), then diff from the
    pre-fix `origin/<base>` merge commit when present (else the last reviewed head) to HEAD and probe what it touches.
-   CI passed on this head: run the targeted tests (touched files and directories), then the mutation tests of step 6.
+   If CI passed on this head, run only targeted tests for touched files and directories, then step 6's mutation tests.
    CI pending: wait up to 15 minutes, then treat it as missing. CI failed: block; a local pass never clears it.
-   CI missing: reserve a [host slot](dispatch.md#local-validation) for full suites.
-   Run `npm run check:auto -- origin/<base> HEAD` per AGENTS.md's Validation. A failure blocks.
+   Only if CI is missing, reserve a [host slot](dispatch.md#local-validation) for a full suite, run `npm ci`
+   for non-docs scopes and run `npm run check:auto -- origin/<base> HEAD` per AGENTS.md. A fallback failure blocks.
    File new test gaps elsewhere as follow-up issues unless they hide a wrong value.
 3. Check the rules in AGENTS.md:
    - For US engine work, verify the [US engine checklist](us-engine.md), including the worked calculation per state.
