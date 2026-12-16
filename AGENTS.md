@@ -14,6 +14,7 @@ verification work in `docs/verification/`.
 - `npm run check:auto` — selects the PR's check as described under Validation.
 - `npm run check:us` and `npm run check:ca` — full lint, typecheck, build and inventory with country-specific
   Node tests. Both run cross-country tests. Canada also runs browser smoke.
+  Local US checks skip browser specs. CI runs them.
 - `npm run check` — full suite for shared changes.
 - `npm run format` — apply Biome's formatting and safe lint fixes. `npm run lint` also fails Markdown prose lines
   over 120 characters.
