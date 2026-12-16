@@ -67,6 +67,12 @@ const workerSchema = z.strictObject({
   vtPension: z.enum(["ordinary", "csrs", "other", "military", "railroad"]).optional(),
   dePension: z.enum(["unclassified", "ordinary", "ineligible", "military", "railroad"]).optional(),
   deDisabled: z.boolean().optional(),
+  vaDisabilityIncome: nonnegativeSchema.optional(),
+  vaFuneralPremium: nonnegativeSchema.optional(),
+  vaPension: z.enum(["unclassified", "ordinary", "military", "railroad", "exempt"]).optional(),
+  wvPension: z.enum(["unclassified", "ordinary", "military", "railroad", "public", "public-safety"]).optional(),
+  wvDisabled: z.boolean().optional(),
+  wvSurvivor: z.enum(["none", "first-qualified", "first", "second"]).optional(),
   // Form 502SU code h, personal cost remaining after any federal §213 allowance.
   mdReaderExpenses: nonnegativeSchema.optional(),
   mdPension: z
@@ -165,6 +171,8 @@ const workerSchema = z.strictObject({
 });
 
 export function clearSouthAtlanticPension(adult: z.infer<typeof workerSchema>) {
+  delete adult.vaPension;
+  delete adult.wvPension;
   delete adult.dePension;
   delete adult.mdPension;
   delete adult.gaPension;
@@ -378,6 +386,7 @@ export const filingUnitSchema = z
     nyResidenceMonths: nonnegativeSchema.int().max(12).optional(),
     nyRealPropertyValue: nonnegativeSchema.optional(),
     maTaxableRental: z.boolean().optional(),
+    wvHeptcOtherIncome: nonnegativeSchema.optional(),
     mdPensionDisability: z.boolean().optional(),
     mdRtcEligible: z.boolean().optional(),
     mdRtcIncome: nonnegativeSchema.optional(),
@@ -749,6 +758,7 @@ export const homeOverridesSchema = z
     home: jurisdictionSchema,
     year: taxYearSchema,
     annualPropertyBill: nonnegativeSchema.optional(),
+    wvSctcTax: nonnegativeSchema.optional(),
     nePtcQualifiedPaid: nonnegativeSchema.int().optional(),
     // Statutory rates for one full-year district and one municipality of residence and work.
     ohSchoolDistrict: z

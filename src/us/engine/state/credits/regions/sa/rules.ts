@@ -95,6 +95,12 @@ export const southCarolinaEitc: CreditDefinition = {
   }),
 };
 
+function virginiaBase(input: CreditEnvironment["input"]) {
+  const base = input.data.incomeTax.base;
+  const current = base.status === "available" && base.programs.some(p => p.program === "va-resident-base-v2");
+  return companion(input, "base", current ? "va-resident-base-v2" : "va-resident-base-v1");
+}
+
 export const virginiaSpouse: CreditDefinition = {
   order: 10,
   scope: "filing-unit",
@@ -102,13 +108,13 @@ export const virginiaSpouse: CreditDefinition = {
   calculate: ({ input }, { params }) => {
     const taxable = input.base.taxableIncome;
     if (taxable <= number(params, "joint-taxable-income-must-exceed", "USD/year")) return { amount: 0 };
-    const base = companion(input, "base", "va-resident-base-v1");
+    const base = virginiaBase(input);
     const lower = Math.min(
       ...input.workers.map(
         w =>
-          Math.round(w.federalIncomeWages) -
+          (input.base.returnLines[`virginiaAgi:${w.workerId}`] ??
+            Math.round(w.federalIncomeWages) - (input.base.returnLines[`ageDeduction:${w.workerId}`] ?? 0)) -
           number(base.params, "per-person-exemption", "USD/year") -
-          (input.base.returnLines[`ageDeduction:${w.workerId}`] ?? 0) -
           (input.base.returnLines[`ageExemption:${w.workerId}`] ?? 0),
       ),
     );
@@ -163,11 +169,7 @@ function independentVirginiaElection(environment: CreditEnvironment, params: Fie
         "Both independent Virginia liabilities are needed for the low-income credit election",
       );
     // Schedule ADJ lines 12–17: one CLI claimant, capped by that return's liability.
-    const personal = positive(
-      companion(input, "base", "va-resident-base-v1").params,
-      "per-person-exemption",
-      "USD/year",
-    );
+    const personal = positive(virginiaBase(input).params, "per-person-exemption", "USD/year");
     const perPerson = number(params, "low-income-per-person", "USD/year");
     const amounts = units.map(({ base, schedule }) =>
       Math.min(schedule.taxBeforeCredits, (base.exemptions / personal) * perPerson),

@@ -69,6 +69,9 @@ function priceOwner(column: JurisdictionData, interest: number, owner: Owner) {
         : { countyEffectivePercentOfGross: owner.countyPercent, cityEffectivePercentOfGross: 0 }),
     },
   });
+  if (column.jurisdiction === "US-VA") for (const a of scenario.filingUnit.adults) a.vaDisabilityIncome = 0;
+  if (column.jurisdiction === "US-WV")
+    for (const a of scenario.filingUnit.adults) Object.assign(a, { wvDisabled: false, wvSurvivor: "none" });
   if (column.jurisdiction === "US-OR") for (const a of scenario.filingUnit.adults) a.orSevereDisability = false;
   if (column.jurisdiction === "US-HI") for (const a of scenario.filingUnit.adults) a.hiDisability = false;
   if (column.jurisdiction === "US-UT") scenario.seniorResidence = "launch-2026"; // No qualifying prior-year rent.
@@ -466,14 +469,14 @@ test("IN Clark County proxy overpays by 1.95¢ and lowers federal tax by $11", (
 // https://github.com/yuorme/tax-visualizer/issues/612
 // This separate high-income worksheet case is above the federal table ceiling.
 test("VA Schedule A rounds line 5a before the itemized worksheet", () => {
-  const bar = calculateHome(
-    household("US-VA", {
-      wages: [548001],
-      tenure: "owner",
-      entries: { annualMortgageInterest: 18000 },
-      overrides: { annualPropertyBill: 4444 },
-    }),
-  );
+  const scenario = household("US-VA", {
+    wages: [548001],
+    tenure: "owner",
+    entries: { annualMortgageInterest: 18000 },
+    overrides: { annualPropertyBill: 4444 },
+  });
+  scenario.filingUnit.adults[0].vaDisabilityIncome = 0;
+  const bar = calculateHome(scenario);
   const income = complete(bar.incomeTax);
   assert.equal(income.federal.additionalLines.saltCap, 27499.7);
   assert.equal(income.stateReturn.bases[0].returnLines.itemizedReductionRatio, 0.124);

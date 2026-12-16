@@ -38,7 +38,8 @@ export function seniorResidenceExample(jurisdiction: Jurisdiction) {
 
 export function assumedSeniorResidence(scenario: UsScenario, jurisdiction: Jurisdiction) {
   if (scenario.seniorResidence !== "launch-2026") return;
-  return scenario.filingUnit.adults.some(outsideWorkingAgeCoverage)
+  return scenario.filingUnit.adults.some(outsideWorkingAgeCoverage) ||
+    (jurisdiction === "US-WV" && scenario.filingUnit.adults.some(a => a.wvDisabled))
     ? parcels[jurisdiction]
     : workingAgeClaims[jurisdiction];
 }
@@ -50,7 +51,10 @@ export function assumedOwnerResidence(scenario: UsScenario, jurisdiction: Jurisd
   const oldest = Math.max(...adults.map(a => a.age));
   const { from, through } = residences.ownerAgeAtYearEnd;
   // Delaware's current-year school credit is tested separately from the parcel.
-  const eligible = jurisdiction === "US-DE" || oldest >= from;
+  const eligible =
+    jurisdiction === "US-DE" ||
+    oldest >= from ||
+    (jurisdiction === "US-WV" && adults.some(a => a.wvDisabled || a.januaryFirstBirthday));
   return eligible && oldest <= through && !adults.some(a => a.legallyBlind)
     ? assumedSeniorResidence(scenario, jurisdiction)
     : undefined;
