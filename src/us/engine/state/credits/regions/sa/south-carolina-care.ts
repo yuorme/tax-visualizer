@@ -1,10 +1,15 @@
-import { applicableCareRate, creditExpenseBounds } from "../../../../federal/care.ts";
+import {
+  applicableCareRate,
+  careExpenseLimit,
+  creditExpenseBounds,
+  section21Expenses,
+} from "../../../../federal/care.ts";
 import { type Fields, group } from "../../../../federal/parameters.ts";
 import { scCareEarnings } from "../../../base/regions/sa/south-carolina-care.ts";
 import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
 import { calculateStateSchedule } from "../../../schedules/index.ts";
 import { compatibleCareClaim, hasForm2441Lines } from "../../form-2441-match.ts";
-import { CoverageError, federalLines, number, percentage } from "../../shared.ts";
+import { byStatus, CoverageError, federalLines, number, percentage } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment } from "../../types.ts";
 
 import { expenseBasis } from "./care.ts";
@@ -18,19 +23,32 @@ function scExpenseBasis(env: CreditEnvironment, worksheet: Fields): Range {
   const { input } = env;
   const federal = federalLines(input);
   const lines = federal.additionalLines;
-  if (
-    !hasForm2441Lines(lines) ||
-    lines.careExpenseBasis !== undefined ||
-    lines.careEarnedIncomeLimit !== undefined ||
-    lines.careQualifyingPersons === 0
-  )
+  const unit = input.filingUnit;
+  const household = input.federalCareSource === "household" || !hasForm2441Lines(lines);
+  if (lines.careQualifyingPersons === 0 || (!household && lines.careExpenseBasis !== undefined))
     return expenseBasis(env, worksheet);
+  if (household) {
+    if (!unit.dependentCare || unit.dependentCare.deemedEarningsMonths) return expenseBasis(env, worksheet);
+    // A generated line 6 is not independent evidence of who claimed a shared month.
+    const expenses = section21Expenses(unit, worksheet);
+    const { expenseLimit } = careExpenseLimit(unit, expenses, worksheet);
+    const { lower, upper } = scCareEarnings(unit, input.workers, expenses.length, worksheet);
+    return [Math.min(expenseLimit, lower), Math.min(expenseLimit, upper)];
+  }
   const saved = compatibleCareClaim(env, worksheet);
   const count = lines.careQualifyingPersons ?? saved?.count;
-  const unit = input.filingUnit;
-  const { lower, upper } = scCareEarnings(unit, input.workers, count, worksheet);
-  const limit = saved && unit.paScheduleDC?.earnedIncomeLimit;
+  const current = saved ? unit : { ...unit, dependentCare: undefined, paScheduleDC: undefined };
+  const { lower, upper } = scCareEarnings(current, input.workers, count, worksheet);
+  const limit = lines.careEarnedIncomeLimit ?? current.paScheduleDC?.earnedIncomeLimit;
   const excluded = lines.careExcludedBenefits ?? saved?.excluded;
+  const { careWageAddition = 0, maxCareWageAddition = careWageAddition } = input.base.returnLines;
+  // A positive addback is exactly the portion above the state exclusion limit.
+  const base = input.data.incomeTax.base;
+  const rule = base.status === "available" && base.programs.find(p => p.id === "sc-agi-sciad-base");
+  if (!rule) throw new CoverageError("sc-agi-sciad-base", "The South Carolina exclusion limit is required.");
+  const stateLimit = byStatus(rule.params, "care-exclusion-limit", unit.filingStatus);
+  const minExcluded = excluded ?? (careWageAddition ? stateLimit + careWageAddition : 0);
+  const maxExcluded = excluded ?? Math.min(limit ?? upper, stateLimit + maxCareWageAddition);
   const net = lines.careNetExpenses ?? saved?.net;
   const one = number(worksheet, "expense-limit-one-person", "USD/year");
   const many = number(worksheet, "expense-limit-two-or-more-persons", "USD/year");
@@ -40,17 +58,17 @@ function scExpenseBasis(env: CreditEnvironment, worksheet: Fields): Range {
     filedLow,
     Math.min(
       Math.round(net ?? 0),
-      Math.max(limit ?? lower, excluded ?? 0),
-      (count === undefined || count <= 1 ? one : many) - (excluded ?? limit ?? upper),
+      Math.max(limit ?? lower, minExcluded),
+      (count === undefined || count <= 1 ? one : many) - maxExcluded,
     ),
   );
   const high = Math.min(
     filedHigh,
     Math.round(net ?? Infinity),
     limit ?? upper,
-    Math.max(0, (count === 1 ? one : many) - (excluded ?? 0)),
+    Math.max(0, (count === 1 ? one : many) - minExcluded),
   );
-  if (low > high)
+  if (minExcluded > maxExcluded || low > high)
     throw new CoverageError(
       "dependentCare",
       "Reconcile the Form 2441 expense and credit lines. See https://github.com/yuorme/tax-visualizer/issues/669.",

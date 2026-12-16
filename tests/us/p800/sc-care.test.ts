@@ -6,7 +6,7 @@ import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
 import { calculateStateCredits } from "../../../src/us/engine/state/credits/index.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { type Fixture, input as stage, complete as value } from "../p6c-sc/helpers.ts";
-import { child, complete, household, year } from "../p414-south-central/production.ts";
+import { child, complete, household, incomplete, year } from "../p414-south-central/production.ts";
 
 const scData = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-SC") };
 
@@ -320,6 +320,7 @@ test("Household completions verify both student allocations and the no-month res
   assert.equal(tax(50, 12, 200, 5900, 0), 2539);
   assert.equal(tax(50, 12, 200, 5900, 900), 2546);
   assert.equal(tax(1000, 0, 700, 1000, 0), 2450);
+  assert.equal(tax(5800, 0, 700, 5800, 800), 2493);
 });
 
 test("Saved net expenses can establish the reduced ceiling when only line 6 and count are filed", () => {
@@ -349,4 +350,111 @@ test("Filed earnings alone and compatible legacy earnings give the same $700 bas
 test("With excluded benefits filed, unknown student months can still change line 6", () => {
   const input = joint(2000, 1000, { careExcludedBenefits: 0 });
   for (const pass of passes(input)) expectGap(pass, "dependentCare");
+});
+
+test("Conflicting saved expenses invalidate the whole claim on both filed passes", () => {
+  const input = joint(100, 1000, { careNetExpenses: 2000, careExcludedBenefits: 0 });
+  assert.ok(input.filingUnit.dependentCare);
+  input.filingUnit.dependentCare.deemedEarningsMonths = [];
+  for (const pass of passes(input)) expectGap(pass, "dependentCare");
+  assert.equal(input.federal.pass, "final");
+  const lines = input.federal.lines.additionalLines;
+  for (const line of ["careTentativeCredit", "dependentCareCredit"]) {
+    input.federal.lines.additionalLines = { ...lines, [line]: 700 };
+    for (const pass of passes(input)) assert.equal(runState(pass).credits.netIncomeTax, 2359);
+  }
+});
+
+test("Filed tentative credit fixes $2,359 despite stale no-month evidence", () => {
+  const input = joint(100, 1000, { careNetExpenses: 2000, careExcludedBenefits: 0, careTentativeCredit: 700 });
+  assert.ok(input.filingUnit.dependentCare);
+  input.filingUnit.dependentCare.deemedEarningsMonths = [];
+  for (const pass of passes(input)) assert.equal(runState(pass).credits.netIncomeTax, 2359);
+  delete input.filingUnit.dependentCare;
+  for (const pass of passes(input)) assert.equal(runState(pass).credits.netIncomeTax, 2359);
+});
+
+test("Stale months and exclusion cannot cap the wage addition either", () => {
+  const input = joint(200, 1000, { careNetExpenses: 100, careExpenseBasis: 100 });
+  assert.ok(input.filingUnit.dependentCare);
+  input.filingUnit.dependentCare.deemedEarningsMonths = [];
+  input.filingUnit.dependentCare.excludedDependentCareBenefits = 0;
+  for (const pass of passes(input)) expectGap(pass, "excludedDependentCareBenefits");
+});
+
+test("A potentially competing student leaves line 6 open on both passes", () => {
+  const input = joint(2000, 1000, { careExcludedBenefits: 0 });
+  input.filingUnit.adults[1].careFullTimeStudent = true;
+  for (const pass of passes(input)) expectGap(pass, "dependentCare");
+  input.filingUnit.adults[0].careFullTimeStudent = false;
+  for (const pass of passes(input)) assert.equal(runState(pass).credits.netIncomeTax, 2359);
+  delete input.filingUnit.dependentCare;
+  delete input.filingUnit.adults[0].careFullTimeStudent;
+  for (const pass of passes(input)) expectGap(pass, "dependentCare");
+});
+
+test("Household student months can go to either spouse, spanning $2,359 to $2,429", () => {
+  const s = household("US-SC", {
+    wages: [100000, 1000],
+    status: "married-filing-jointly",
+    dependents: [child(8), child(10)],
+    tenure: "renter",
+  });
+  s.filingUnit.adults[1].careFullTimeStudent = true;
+  s.filingUnit.dependentCare = {
+    persons: [
+      { personId: "child-8", ageAtCare: 8, netExpenses: 2000 },
+      { personId: "child-10", ageAtCare: 10, netExpenses: 0 },
+    ],
+    excludedDependentCareBenefits: 0,
+  };
+  assert.ok(incomplete(s, scData).some(g => g.path === "dependentCare"));
+  s.filingUnit.adults[0].careFullTimeStudent = true;
+  for (const [workerId, tax] of [
+    ["adult-0", 2429],
+    ["adult-1", 2359],
+  ] as const) {
+    s.filingUnit.dependentCare.deemedEarningsMonths = studentMonths(5).map(m => ({
+      ...m,
+      workerId,
+      actualEarnedIncome: 0,
+    }));
+    assert.equal(complete(s, scData).income.stateTaxes[0].netIncomeTax, tax);
+  }
+});
+
+for (const source of ["saved", "filed", "legacy"] as const) {
+  test(`An $800 first W-2 addition and ${source} earnings fix line 6 at $200`, () => {
+    const input = joint(700, 5800, source === "filed" ? { careEarnedIncomeLimit: 5800 } : {});
+    input.filingUnit.scFirstSpouseCareWageAddition = 800;
+    assert.ok(input.filingUnit.dependentCare);
+    if (source === "saved") input.filingUnit.dependentCare.deemedEarningsMonths = [];
+    else delete input.filingUnit.dependentCare;
+    if (source === "legacy")
+      input.filingUnit.paScheduleDC = {
+        qualifyingExpenses: [700, 0],
+        earnedIncomeLimit: 5800,
+        receivedFederalCredit: true,
+      };
+    for (const pass of passes(input)) {
+      const { base, credits } = runState(pass);
+      assert.equal(base.additions, 800);
+      assert.equal(credits.returnLines["credit:sc-dependent-care:applied"], 14);
+      assert.equal(credits.netIncomeTax, 2493);
+    }
+  });
+}
+
+test("One-person monthly floor keeps the maximum below the SC exclusion limit", () => {
+  const input = joint(0, 2000, { careQualifyingPersons: 1, careExpenseBasis: 0 });
+  delete input.filingUnit.dependentCare;
+  for (const pass of passes(input)) assert.equal(runState(pass).base.returnLines.maxCareWageAddition, undefined);
+});
+
+test("Twelve possible deemed months absorb one month of annual pay", () => {
+  const input = joint(0, 1000, { careExpenseBasis: 0 });
+  for (const pass of passes(input)) {
+    const [base] = value(calculateStateBase(pass));
+    assert.equal(base.returnLines.maxCareWageAddition, 1500);
+  }
 });
