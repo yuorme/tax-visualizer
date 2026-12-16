@@ -228,6 +228,17 @@ test("the automatic check dispatches each scope and propagates the selected comm
   }
 });
 
+test("the local US check runs Node and inventory checks without launching browser specs", () => {
+  const { scripts } = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  assert.deepEqual(scripts["check:us"].split(" && "), [
+    "npm run lint",
+    "npm run typecheck",
+    "npm run test:shard -- all us",
+    "npm run build",
+    "npm run e2e:inventory",
+  ]);
+});
+
 test("a newline in an allowed Markdown filename does not split it into unrelated paths", t => {
   const f = fixture(t);
   f.write("docs/first\nsecond.md");
