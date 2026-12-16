@@ -123,6 +123,7 @@ export interface JurisdictionInputs {
   okMaximumRefund?: boolean;
   neAssumeQualifiedService?: boolean;
   njUseFreezeFloor?: boolean;
+  njTaxableRecovery?: number;
   northeastLaunchClaims?: true;
   /** Common facts or a fully repriced endpoint of the missing refundable claims. */
   northeastClaimBound?: "common" | "minimum" | "maximum";

@@ -4,7 +4,9 @@ import { parseScenario, type UsScenario } from "../../../src/us/contracts/househ
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateBase, stateBaseCandidates } from "../../../src/us/engine/state/base/index.ts";
 import { njPensionLimit, njRetirement } from "../../../src/us/engine/state/base/regions/ne/new-jersey.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { njExample, njPayments } from "../../../src/us/engine/state/credits/regions/ne/new-jersey.ts";
+import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
@@ -12,6 +14,7 @@ import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { complete as covered, inputFor } from "../p6a-ne/helpers.ts";
 import { complete, household, year } from "../p414-midwest/production.ts";
 import g from "./returns.json" with { type: "json" };
+import review from "./review.json" with { type: "json" };
 
 const profiles = loadProfiles(2026).profiles;
 const code = "US-NJ";
@@ -42,10 +45,16 @@ function filed(s: UsScenario, preliminary = false) {
     wages: s.filingUnit.adults.map(a => a.grossAnnualWages),
     status: s.filingUnit.filingStatus,
     tenure: s.tenure,
+    ownerTax: s.homeOverrides?.annualPropertyBill,
     rent: (s.household.monthlyQualifyingRent ?? 0) * 12,
     preliminary,
   });
-  return { ...fixture, data: nj, filingUnit: s.filingUnit };
+  return {
+    ...fixture,
+    data: nj,
+    filingUnit: s.filingUnit,
+    quantities: { ...fixture.quantities, housingSubsidyStatus: s.housingSubsidyStatus ?? ("unknown" as const) },
+  };
 }
 
 for (const [name, expected] of Object.entries(g.launch)) {
@@ -57,16 +66,26 @@ for (const [name, expected] of Object.entries(g.launch)) {
       const owner = tenure === "owner";
       for (let i = 0; i < s.filingUnit.adults.length; i++) {
         const r = result(s);
+        const prior = review.priorDeduction[name as keyof typeof review.priorDeduction];
         const b = r.income.stateReturn.bases[0];
         assert.equal(b.adjustedGrossIncome, expected[0]);
         assert.equal(r.income.elections.federal, "standard");
         assert.equal(r.tax("property"), owner ? 9000 : 0);
-        assert.equal(r.credit("nj-anchor-prior-year-proxy"), owner ? 1500 : 700);
+        assert.equal(r.credit("nj-anchor-prior-year-proxy"), owner ? 1550 : 700);
         assert.equal(r.credit("nj-senior-property-programs"), owner ? 2187.5 : 0);
         assert.equal(r.credit("nj-property-tax-election"), name.endsWith("retired") ? 50 : 0);
         if (expected[0]) assert.equal(b.returnLines.propertyTaxDeduction, g.worksheetH[owner ? 2 : 3]);
-        assert.ok(Math.abs(r.income.stateTaxes[0].netIncomeTax - expected[owner ? 1 : 2]) < 1e-7);
-        assert.equal(Number(r.bar.tax.netYearlyTax?.toFixed(2)), expected[owner ? 3 : 4]);
+        assert.ok(Math.abs(r.income.stateTaxes[0].netIncomeTax - (owner ? prior[0] : expected[2])) < 1e-7);
+        assert.equal(Number(r.bar.tax.netYearlyTax?.toFixed(2)), owner ? prior[1] : expected[4]);
+        if (owner) {
+          // Preserve the original comparison for a household that already claimed the prior credit.
+          const paid = structuredClone(s);
+          paid.filingUnit.njPropertyPayments = 3687.5;
+          paid.filingUnit.njTaxableRecovery = 0;
+          const original = result(paid);
+          assert.equal(original.income.stateTaxes[0].netIncomeTax, expected[1]);
+          assert.equal(Number(original.bar.tax.netYearlyTax?.toFixed(2)), expected[3]);
+        }
         s.filingUnit.adults.reverse();
       }
     });
@@ -93,7 +112,7 @@ test("NJ joint itemizer in both orders", () => {
   s.tenure = "owner";
   s.household = { annualMortgageInterest: 40000, annualMiles: 0, annualTaxableSpending: 0 };
   s.homeOverrides = { home: code, year: 2026, annualPropertyBill: 8000, propertyReliefAlreadyIncluded: true };
-  Object.assign(s.filingUnit, { njWorksheetH: 5000, njPropertyPayments: 1000 });
+  Object.assign(s.filingUnit, { njWorksheetH: 5000, njPropertyPayments: 1000, njTaxableRecovery: 1000 });
   const [earner, b] = s.filingUnit.adults;
   Object.assign(b, { age: 65, legallyBlind: true });
   for (let i = 0; i < 2; i++) {
@@ -192,7 +211,9 @@ test("NJ saved pensions", () => {
   const s = personal([120000]);
   const a = s.filingUnit.adults[0];
   a.annualQualifyingPension = 10;
+  a.njGrossPension = 10;
   assert.equal(base(s).adjustedGrossIncome, 120006);
+  delete a.njGrossPension;
   a.annualQualifyingPension = 20000;
   gap(parseScenario(s), /njTaxablePension/);
   for (const preliminary of [false, true]) {
@@ -254,7 +275,13 @@ test("NJ payment years and limits", () => {
   const example = njExample();
   const pay = (changes: Partial<typeof example>, age = 70, owner = true) =>
     njPayments(anchor.params, senior.params, { ...example, ...changes }, age, owner);
-  assert.deepEqual(Object.values(pay({})), g.owner);
+  assert.deepEqual(Object.values(pay({ ownerCreditClaimed: true })), g.owner);
+  assert.deepEqual(Object.values(pay({})), [1550, 500, 1687.5]);
+  assert.equal(pay({ gross2024: 150001 }).stay, review.reducedStay);
+  assert.equal(pay({ tenantCreditClaimed: false }, 70, false).anchor, 750);
+  assert.equal(pay({ priorDisability: true }, 55).freeze, 500);
+  assert.equal(pay({ priorDisability: true }, 55).anchor, 1500);
+  assert.equal(pay({ priorDisability: true }, 55).stay, 0);
   assert.deepEqual(
     [
       pay({}, 65, false).anchor,
@@ -268,8 +295,10 @@ test("NJ payment years and limits", () => {
     [150001, 1000],
     [250000, 1000],
     [250001, 0],
-  ])
-    assert.equal(pay({ gross2025 }).anchor, expected);
+  ]) {
+    assert.equal(pay({ gross2025, ownerCreditClaimed: true }).anchor, expected);
+    assert.equal(pay({ gross2025 }).anchor, expected ? expected + 50 : 0);
+  }
   assert.equal(pay({ baseTax: 400 }).anchor, 400);
   assert.equal(pay({ income2024: 168268, income2025: 172475 }, 66).freeze, g.freeze[0]);
   for (const changes of [{ income2024: 168269 }, { income2025: 172476 }, { tax2025: 8000 }, { tax2025: 7999 }])
@@ -298,9 +327,9 @@ test("NJ saved claims and bills", () => {
   gap(s, /annualPropertyBill/);
   delete s.household.homeValue;
   s.homeOverrides = { home: code, year: 2026, annualPropertyBill: 9000, propertyReliefAlreadyIncluded: false };
-  gap(s, /annualPropertyBill/);
+  gap(s, /njPropertyPayments/);
   s.homeOverrides.annualPropertyBill = 5;
-  gap(s, /annualPropertyBill/);
+  gap(s, /njPropertyPayments/);
   s.homeOverrides.annualPropertyBill = 9000;
   s.homeOverrides.propertyReliefAlreadyIncluded = true;
   gap(s, /njPropertyPayments/);
@@ -310,9 +339,10 @@ test("NJ saved claims and bills", () => {
   assert.equal(base(s).returnLines.propertyTaxDeduction, 8000);
   assert.equal(result(s).credit("nj-anchor-prior-year-proxy"), g.claims[1]);
   s.filingUnit.njWorksheetH = 9500;
-  gap(s, /njWorksheetH/);
+  assert.equal(base(s).returnLines.propertyTaxDeduction, 9500);
   delete s.filingUnit.njWorksheetH;
   s.filingUnit.njPropertyPayments = 1000;
+  s.filingUnit.njTaxableRecovery = 0;
   for (const bill of [0, 5, 15]) {
     s.homeOverrides.annualPropertyBill = bill;
     assert.equal(result(s).tax("property"), bill);
@@ -332,8 +362,20 @@ test("NJ editor and reload", () => {
   field("njPropertyPayments")("1000");
   field("njSpecialExclusion", "Retirement")("false");
   field("annualQualifyingPension-1", "Retirement")("20000");
+  field("njTaxableRecovery")("125");
+  field("njGrossPension-1", "Retirement")("25000");
   field("njTaxablePension-1", "Retirement")("12000");
+  for (const id of ["njPriorDisability", "njDisabled", "njPensionDisability"]) field(`${id}-1`, "Retirement")("true");
   const u = parseScenario(s).filingUnit;
+  const [a] = u.adults;
+  assert.deepEqual(
+    [u.njTaxableRecovery, a.njGrossPension, a.njDisabled, a.njPriorDisability, a.njPensionDisability],
+    [125, 25000, true, true, true],
+  );
+  const staleRecovery = field("njTaxableRecovery");
+  field("njPropertyPayments")("500");
+  staleRecovery("125");
+  assert.equal(parseScenario(s).filingUnit.njTaxableRecovery, undefined);
   assert.deepEqual(
     [u.njWorksheetH, u.njPropertyPayments, u.njSpecialExclusion, u.adults[0].njTaxablePension],
     [8000, 1000, false, 12000],
@@ -342,9 +384,13 @@ test("NJ editor and reload", () => {
   const stale = field("njTaxablePension-1", "Retirement");
   field("annualQualifyingPension-1", "Retirement")("30000");
   stale("12000");
+  assert.equal(parseScenario(s).filingUnit.adults[0].njGrossPension, undefined);
   assert.equal(parseScenario(s).filingUnit.adults[0].njTaxablePension, "unclassified");
   field("annualQualifyingPension-1", "Retirement")("");
   assert.equal(parseScenario(s).filingUnit.adults[0].njTaxablePension, undefined);
+  s.tenure = "renter";
+  field("njTaxableRental")("false");
+  assert.equal(parseScenario(s).filingUnit.njTaxableRental, false);
 });
 
 test("NJ Worksheet D care wages follow the recipient", () => {
@@ -367,4 +413,299 @@ test("NJ Worksheet D care wages follow the recipient", () => {
   u.adults.reverse();
   u.njFirstWorkerExcludedCareBenefits = 500;
   assert.equal(calc(), g.care[2]);
+});
+
+function owner(wages: number[], bill: number, h?: number, age = 70) {
+  const s = personal(wages, age);
+  s.tenure = "owner";
+  delete s.household.monthlyQualifyingRent;
+  s.homeOverrides = { home: code, year: 2026, annualPropertyBill: bill, propertyReliefAlreadyIncluded: true };
+  s.filingUnit.njWorksheetH = h;
+  return s;
+}
+function filedCredit(s: UsScenario, pass: boolean) {
+  const input = filed(parseScenario(s), pass);
+  const [
+    {
+      bases: [base],
+    },
+  ] = covered(stateBaseCandidates(input));
+  const schedule = covered(calculateStateSchedule({ ...input, base }));
+  return createStateCreditCalculator({ federalData: year.federal })({ ...input, base, schedule });
+}
+const signed = (s: UsScenario) => Number(result(s).bar.tax.netYearlyTax?.toFixed(2));
+function checkBases(s: UsScenario, check: (b: ReturnType<typeof base>) => void) {
+  for (const variant of [s, parseScenario(s)]) {
+    check(base(variant));
+    for (const preliminary of [true, false]) {
+      const f = filed(variant, preliminary);
+      check(covered(calculateStateBase(f))[0]);
+      for (const c of covered(stateBaseCandidates(f))) check(c.bases[0]);
+    }
+  }
+}
+
+test("NJ disability, line 8 and pension eligibility are independent", () => {
+  const s = personal([0], 60);
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, {
+    annualQualifyingPension: 120000,
+    njTaxablePension: 120000,
+    njDisabled: true,
+    njPensionDisability: true,
+  });
+  checkBases(s, b => {
+    assert.equal(b.returnLines.pensionExclusion, review.disability[0]);
+    assert.equal(b.exemptions, review.disability[1]);
+  });
+  assert.equal(result(s).income.stateTaxes[0].netIncomeTax, review.disability[2]);
+  a.legallyBlind = true;
+  assert.equal(base(s).exemptions, 2000);
+  a.legallyBlind = false;
+  a.njPensionDisability = false;
+  assert.equal(base(s).returnLines.pensionExclusion, 0);
+  a.njDisabled = false;
+  a.njPensionDisability = true;
+  assert.equal(base(s).exemptions, 1000);
+  assert.equal(base(s).returnLines.pensionExclusion, 45000);
+});
+test("NJ disabled IRA recipient follows either spouse", () => {
+  const s = personal([80000, 0], 50);
+  Object.assign(s.filingUnit.adults[1], {
+    annualQualifyingPension: 20000,
+    njTaxablePension: 20000,
+    njDisabled: true,
+    njPensionDisability: true,
+  });
+  for (let i = 0; i < 2; i++) {
+    checkBases(s, b => {
+      assert.equal(b.adjustedGrossIncome, 80000);
+      assert.equal(b.exemptions, 3000);
+    });
+    assert.equal(signed(s), review.disability[3]);
+    s.filingUnit.adults.reverse();
+  }
+});
+test("NJ disability qualifies for HW and prior SSDI or railroad requires actual PTR cash", () => {
+  for (const key of ["socialSecurityBenefits", "railroadEquivalentBenefits"] as const) {
+    const s = owner([0], 8500, 8000, 55);
+    const a = s.filingUnit.adults[0];
+    a[key] = { gross: 8000, taxable: 0, nontaxable: 8000 };
+    delete s.filingUnit.njPropertyPayments;
+    gap(parseScenario(s), /njPropertyPayments/);
+    a.njDisabled = true;
+    a.njPriorDisability = true;
+    gap(s, /njPropertyPayments/);
+    for (const pass of [true, false]) {
+      const missing = filedCredit(s, pass);
+      assert.equal(missing.status, "incomplete");
+      assert.equal(missing.gaps[0].path, "njPropertyPayments");
+    }
+    s.filingUnit.njPropertyPayments = 2000;
+    s.filingUnit.njTaxableRecovery = 0;
+    assert.equal(signed(parseScenario(s)), review.disability[4]);
+    for (const pass of [true, false]) {
+      assert.equal(covered(filedCredit(s, pass)).netIncomeTax, -2050);
+      const choices = [...covered(stateBaseCandidates(filed(s, pass)))];
+      assert.equal(choices.length, 1);
+      assert.equal(choices[0].bases[0].returnLines.propertyTaxCreditElected, 1);
+    }
+  }
+});
+test("NJ exempt rental, taxable subsidized rental and unknown proxy", () => {
+  for (const blind of [false, true]) {
+    const s = personal([0], blind ? 50 : 70);
+    s.filingUnit.adults[0].legallyBlind = blind;
+    delete s.household.monthlyQualifyingRent;
+    s.housingSubsidyStatus = "subsidized";
+    s.filingUnit.njTaxableRental = false;
+    assert.equal(signed(parseScenario(s)), 0);
+    s.household.monthlyQualifyingRent = 1000;
+    checkBases(s, b => assert.equal(b.returnLines.propertyTaxCreditElected, undefined));
+    for (const pass of [true, false]) assert.equal(covered(filedCredit(s, pass)).netIncomeTax, 0);
+    s.filingUnit.njTaxableRental = true;
+    assert.equal(signed(s), -50);
+    delete s.filingUnit.njTaxableRental;
+    delete s.household.monthlyQualifyingRent;
+    s.housingSubsidyStatus = "unknown";
+    gap(s, /njTaxableRental/);
+    s.household.monthlyQualifyingRent = 0;
+    assert.equal(signed(s), 0);
+  }
+});
+test("NJ PAS can exceed current bill, subject to H cap", () => {
+  const s = owner([120000], 8000, 9500);
+  for (const h of [9500, 18000]) {
+    s.filingUnit.njWorksheetH = h;
+    const expected = Math.min(h, 15000);
+    assert.equal(base(parseScenario(s)).returnLines.propertyTaxDeduction, expected);
+    for (const pass of [true, false]) {
+      const f = filed(s, pass);
+      assert.equal(covered(calculateStateBase(f))[0].taxableIncome, 118000);
+      assert.equal([...covered(stateBaseCandidates(f))][0].bases[0].returnLines.propertyTaxDeduction, expected);
+    }
+    if (h === 9500) assert.equal(signed(s), review.property[0]);
+  }
+});
+test("NJ filed tiny Worksheet H needs no unrelated federal parameters", () => {
+  const s = owner([80000], 5);
+  checkBases(s, b => assert.equal(b.adjustedGrossIncome, 80000));
+  assert.equal(result(s).credit("nj-property-tax-election"), 50);
+  assert.ok(s.homeOverrides);
+  s.homeOverrides.annualPropertyBill = 9000;
+  for (const calc of [calculateStateBase, stateBaseCandidates]) {
+    const r = calc(filed(s));
+    assert.equal(r.status, "incomplete");
+    assert.equal(r.gaps[0].path, "njWorksheetH");
+  }
+});
+test("NJ municipal wage floor applies to both spouses", () => {
+  const s = owner([120000], 9000, 9000);
+  assert.ok(s.homeOverrides);
+  s.homeOverrides.propertyReliefAlreadyIncluded = false;
+  assert.equal(signed(parseScenario(s)), review.property[1]);
+  const j = owner([5000, 5000], 9000, 9000);
+  assert.ok(j.homeOverrides);
+  j.homeOverrides.propertyReliefAlreadyIncluded = false;
+  gap(j, /annualPropertyBill/);
+  j.filingUnit.adults[1].grossAnnualWages++;
+  assert.equal(result(j).tax("property"), 9000);
+});
+test("NJ claimable retired nonfiler is a known zero", () => {
+  const s = personal([0], 70);
+  Object.assign(s.filingUnit.adults[0], {
+    claimableAsDependent: true,
+    annualQualifyingPension: 2000,
+    njTaxablePension: 2000,
+  });
+  checkBases(s, b => assert.equal(b.adjustedGrossIncome, 0));
+  assert.equal(signed(s), review.property[2]);
+});
+test("NJ basis recovery can exceed federal taxable annuity on either pass", () => {
+  const s = personal([9090], 60);
+  const a = s.filingUnit.adults[0];
+  a.annualQualifyingPension = 900;
+  for (const gross of [1000, undefined]) {
+    a.njGrossPension = gross;
+    gap(parseScenario(s), /njTaxablePension/);
+    for (const pass of [true, false])
+      for (const calc of [calculateStateBase, stateBaseCandidates]) {
+        const r = calc(filed(s, pass), { federalData: year.federal });
+        assert.equal(r.status, "incomplete");
+        assert.equal(r.gaps[0].path, "njTaxablePension");
+      }
+  }
+  a.njTaxablePension = 900;
+  assert.equal(signed(s), review.basis[0]);
+  a.njTaxablePension = 1000;
+  assert.equal(signed(s), review.basis[1]);
+  checkBases(s, b => assert.equal(b.adjustedGrossIncome, 10090));
+  for (const pass of [true, false]) {
+    const high = covered(filedCredit(s, pass)).netIncomeTax;
+    a.njTaxablePension = 900;
+    assert.equal(high - covered(filedCredit(s, pass)).netIncomeTax, 127);
+    a.njTaxablePension = 1000;
+  }
+});
+test("NJ recovery follows prior tax benefit across both current elections and moves", () => {
+  for (const joint of [true, false]) {
+    const s = joint ? owner([90000, 0], 8000, 5000, 40) : owner([110000], 8000, 8000, 66);
+    if (joint) Object.assign(s.filingUnit.adults[1], { age: 65, legallyBlind: true });
+    s.household.annualMortgageInterest = 40000;
+    const cash = joint ? 1000 : 1500;
+    s.filingUnit.njPropertyPayments = cash;
+    gap(parseScenario(s), /njTaxableRecovery/);
+    for (const recovery of [0, cash]) {
+      s.filingUnit.njTaxableRecovery = recovery;
+      assert.equal(signed(parseScenario(s)), review.recovery[(joint ? 0 : 2) + Number(recovery > 0)]);
+      assert.equal(result(s).income.federal.additionalLines.schedule1Line8z, recovery);
+    }
+    s.household.annualMortgageInterest = 0;
+    assert.equal(result(s).income.elections.federal, "standard");
+    assert.equal(result(s).income.federal.additionalLines.schedule1Line8z, cash);
+    s.tenure = "renter";
+    s.household = { annualMiles: 0, annualTaxableSpending: 0, monthlyQualifyingRent: 0 };
+    delete s.homeOverrides;
+    assert.equal(result(s).income.federal.additionalLines.schedule1Line8z, cash);
+    s.filingUnit.njTaxableRecovery = cash + 1;
+    gap(s, /njTaxableRecovery/);
+  }
+});
+test("NJ percentage tier uses gross for Worksheet D", () => {
+  const s = personal([3000], 62);
+  Object.assign(s.filingUnit.adults[0], { annualQualifyingPension: 112000, njTaxablePension: 112000 });
+  checkBases(s, b =>
+    assert.deepEqual(
+      [b.returnLines.pensionExclusion, b.returnLines.otherRetirementExclusion, b.adjustedGrossIncome],
+      review.worksheetD,
+    ),
+  );
+});
+test("NJ a changed rental cannot reuse the taxable launch claim", () => {
+  const s = personal([0], 70);
+  s.seniorResidence = "launch-2026";
+  delete s.filingUnit.njPropertyPayments;
+  delete s.household.monthlyQualifyingRent;
+  s.filingUnit.njTaxableRental = false;
+  gap(s, /njPropertyPayments/);
+  s.filingUnit.njPropertyPayments = 0;
+  assert.equal(signed(s), 0);
+});
+test("NJ prior disability follows either owner independently of age and current disability", () => {
+  const s = owner([0, 0], 8500, 8000, 55);
+  const a = s.filingUnit.adults[1];
+  a.njPriorDisability = true;
+  for (let order = 0; order < 2; order++) {
+    delete s.filingUnit.njPropertyPayments;
+    gap(parseScenario(s), /njPropertyPayments/);
+    s.filingUnit.njPropertyPayments = 2000;
+    assert.equal(signed(s), 6500);
+    a.njDisabled = true;
+    assert.equal(signed(s), 6450);
+    a.njDisabled = false;
+    s.filingUnit.adults.reverse();
+  }
+});
+test("NJ filed invalid recovery or gross cannot bypass validation with all other facts supplied", () => {
+  const s = owner([80000], 5000, 5000);
+  s.filingUnit.njPropertyPayments = 50;
+  s.filingUnit.njTaxableRecovery = 51;
+  for (const path of ["njTaxableRecovery", "njTaxablePension"]) {
+    gap(parseScenario(s), new RegExp(path));
+    for (const pass of [true, false])
+      for (const calc of [calculateStateBase, stateBaseCandidates]) {
+        const r = calc(filed(s, pass));
+        assert.equal(r.status, "incomplete");
+        assert.equal(r.gaps[0].path, path);
+      }
+    s.filingUnit.njTaxableRecovery = 0;
+    Object.assign(s.filingUnit.adults[0], {
+      annualQualifyingPension: 900,
+      njGrossPension: 1000,
+      njTaxablePension: 1001,
+    });
+  }
+});
+
+test("NJ distribution can remain taxable after federal pay falls to zero", () => {
+  const s = personal([9090], 60);
+  const a = s.filingUnit.adults[0];
+  a.njGrossPension = 1000;
+  gap(parseScenario(s), /njTaxablePension/);
+  a.njTaxablePension = 1000;
+  checkBases(s, b => assert.equal(b.adjustedGrossIncome, 10090));
+  const fields = fieldsFor("Retirement", s, viewSchema.parse({}));
+  assert.ok(fields.some(f => f.id === "njGrossPension-1"));
+  assert.ok(fields.some(f => f.id === "njTaxablePension-1"));
+});
+
+test("NJ prior disability is unresolved for a nonworking 64-year-old beneficiary", () => {
+  const s = owner([0], 8500, 8000, 64);
+  const a = s.filingUnit.adults[0];
+  a.socialSecurityBenefits = { gross: 8000, taxable: 0, nontaxable: 8000 };
+  delete s.filingUnit.njPropertyPayments;
+  gap(parseScenario(s), /njPropertyPayments/);
+  a.njPriorDisability = true;
+  s.filingUnit.njPropertyPayments = 2000;
+  assert.equal(signed(s), 6500);
 });

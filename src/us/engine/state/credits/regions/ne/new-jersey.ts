@@ -30,23 +30,26 @@ export function njPayments(
 ) {
   const senior = number(p, "staynj-age-minimum", "years");
   const prior = age - 1 >= senior;
+  const unclaimedCredit = (claimed: boolean) =>
+    prior && !claimed ? number(anchor, "unclaimed-property-credit", "USD/year") : 0;
   if (!owner)
     return {
       anchor:
         facts.gross2025 <= number(anchor, "tenant-income-through", "USD/year")
           ? prior
-            ? number(p, "anchor-age65-tenant", "USD/year")
+            ? number(p, "anchor-age65-tenant", "USD/year") + unclaimedCredit(facts.tenantCreditClaimed)
             : number(anchor, "tenant-award", "USD/year")
           : 0,
       freeze: 0,
       stay: 0,
     };
   const eligible =
-    prior &&
+    (prior || facts.priorDisability) &&
     facts.income2024 <= number(p, "senior-freeze-income-2024", "USD/year") &&
     facts.income2025 <= number(p, "senior-freeze-income-2025", "USD/year");
   const freeze = eligible ? Math.max(0, facts.tax2025 - facts.baseTax) : 0;
-  const payment = Math.min(ownerCap(anchor, facts.gross2025), facts.tax2025 - freeze);
+  const award = ownerCap(anchor, facts.gross2025);
+  const payment = award ? Math.min(award + unclaimedCredit(facts.ownerCreditClaimed), facts.tax2025 - freeze) : 0;
   let stay = 0;
   if (age - 2 >= senior && facts.income2024 < number(p, "staynj-original-income-below", "USD/year")) {
     const previous = ownerCap(anchor, facts.gross2024);
@@ -74,8 +77,23 @@ export function njPriorPayments(input: CreditInput, portion: "anchor" | "senior"
     return portion === "anchor"
       ? { amount: 0 }
       : { amount: u.njPropertyPayments, assumption: "Entered combined ANCHOR, Senior Freeze and Stay NJ payment." };
-  if (!u.adults.some(outsideWorkingAgeCoverage)) return;
   const owner = input.quantities.tenure === "owner";
+  const base = input.data.incomeTax.base;
+  const nj = base.status === "available" && base.programs.find(p => p.program === "nj-resident-base-v2");
+  // Nonworkers and early beneficiaries may have received SSDI/RRD. A prior claim can also have ended.
+  const possiblePtr =
+    owner &&
+    u.adults.some(
+      a =>
+        a.njPriorDisability ??
+        (a.njDisabled ||
+          a.njPensionDisability ||
+          (nj &&
+            (!a.grossAnnualWages || a.age < number(nj.params, "pension-age", "years")) &&
+            (a.socialSecurityBenefits?.gross || a.railroadEquivalentBenefits?.gross))),
+    );
+  if (!possiblePtr && !u.adults.some(a => outsideWorkingAgeCoverage(a) || a.njDisabled || a.njPensionDisability))
+    return;
   const j = input.jurisdictionInputs;
   if (!(owner ? j.seniorLaunchParcel : j.northeastLaunchClaims))
     throw new CoverageError(
@@ -86,7 +104,7 @@ export function njPriorPayments(input: CreditInput, portion: "anchor" | "senior"
   const rule = set.status === "available" && set.programs.find(p => p.id === "nj-senior-property-programs");
   const anchor = set.status === "available" && set.programs.find(p => p.program === "nj-pas-payments-v2");
   if (!rule || !anchor) throw new CoverageError("nj-senior-property-programs", "Missing NJ payment parameters");
-  const example = njExample();
+  const example = { ...njExample(), priorDisability: u.adults.some(a => a.njPriorDisability) };
   const award = njPayments(anchor.params, rule.params, example, Math.max(...u.adults.map(a => a.age)), owner);
   return {
     amount: portion === "anchor" ? award.anchor : decimalSum(award.freeze, award.stay),

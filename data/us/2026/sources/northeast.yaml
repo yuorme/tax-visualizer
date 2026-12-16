@@ -1224,3 +1224,17 @@ p860-nj-stay:
   url: https://www.nj.gov/treasury/taxation/pdf/help/resources-property-relief-filing-events-event-flyer-english.pdf
   retrievedOn: 2026-12-16
   publicationStatus: final
+p860-nj-resident:
+  label: NJ-1040 lines 6–8, 20a, 28 and Worksheet H
+  publisher: New Jersey Division of Taxation
+  vintage: "2026"
+  url: https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf
+  retrievedOn: 2026-12-16
+  publicationStatus: final
+p860-nj-anchor:
+  label: ANCHOR payment calculation and unclaimed property tax credit
+  publisher: New Jersey Division of Taxation
+  vintage: "2025"
+  url: https://www.nj.gov/treasury/taxation/anchor/calculated.shtml
+  retrievedOn: 2026-12-16
+  publicationStatus: final

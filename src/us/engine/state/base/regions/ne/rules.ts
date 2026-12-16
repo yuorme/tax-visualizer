@@ -1,3 +1,4 @@
+import { federallyClaimable } from "../../../../../contracts/household.ts";
 import { calculateFederalPayroll } from "../../../../federal/payroll.ts";
 import { newJerseyPropertyCredit, newJerseyPropertyTaxPaid } from "../../../credits/regions/ne/housing.ts";
 import { massachusettsExclusions } from "../../care-coverage.ts";
@@ -339,6 +340,18 @@ const newJerseyBase: StateBaseFormula = ({ input, program, options }) => {
   const jointOrHead =
     input.filingUnit.filingStatus === "married-filing-jointly" || input.filingUnit.filingStatus === "head-of-household";
   const threshold = number(p, `filing-threshold-${jointOrHead ? "joint-head" : "single-separate"}`, "USD/year");
+  if (
+    retirement &&
+    unit.adults.some(federallyClaimable) &&
+    (unit.filingStatus !== "single" ||
+      unit.dependents.length ||
+      unit.dependentCare ||
+      unit.paScheduleDC ||
+      income.adjustedGrossIncome > threshold ||
+      federalLines(input).earnedIncomeCredit ||
+      input.workers.some(w => w.grossAnnualWages))
+  )
+    throw new CoverageError("claimableAsDependent", "Resident dependent-filer treatment needs verification (#664)");
   return [
     makeBase(
       input,

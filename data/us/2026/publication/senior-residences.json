@@ -48,11 +48,12 @@
       "ordinaryPrivatePension": true,
       "levies": [{ "taxableValue": 450000, "mills": 20 }],
       "njClaims": {
+        "ownerCreditClaimed": false, "tenantCreditClaimed": true, "priorDisability": false,
         "tax2024": 8000, "tax2025": 8500, "baseTax": 8000,
         "income2024": 60000, "income2025": 60000, "gross2024": 40000, "gross2025": 40000
       },
-      "sources": ["p860-nj-budget", "p4-ne-fix-nj-anchor", "p4-ne-fix-nj-freeze", "p4-ne-fix-nj-staynj"],
-      "owner": "Full-year owner since 2020. Assume $9,000 paid after local deductions, $8,000 Freeze base and 2024 tax, $8,500 in 2025, $60,000 PAS income and $40,000 NJ gross both years. Prior relief is paid separately.",
+      "sources": ["p860-nj-anchor", "p860-nj-resident", "p860-nj-budget", "p4-ne-fix-nj-anchor", "p4-ne-fix-nj-freeze", "p4-ne-fix-nj-staynj"],
+      "owner": "Full-year owner since 2020. Assume $9,000 paid after local deductions, $8,000 Freeze base and 2024 tax, $8,500 in 2025, $60,000 PAS income and $40,000 NJ gross both years. The 2025 deduction leaves the prior credit payable with ANCHOR. No prior federal tax benefit.",
       "renter": "Assume a taxable private rental on October 1, 2025 and $40,000 NJ gross income. ANCHOR excludes the separately claimed property tax credit."
     },
     "US-CT": {

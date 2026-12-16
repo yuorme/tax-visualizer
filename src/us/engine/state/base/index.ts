@@ -169,6 +169,8 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
         set.status === "available" &&
         set.programs.some(p => p.program === "wv-resident-base-v2")
       ) &&
+      // NJ checks the actual income remaining after line 28 before blocking a dependent return.
+      !(set.status === "available" && set.programs.some(p => p.program === "nj-resident-base-v2")) &&
       // Delaware, Maryland and Virginia test the income left after guaranteed exclusions in filedAtlanticContext.
       !(
         set.status === "available" &&

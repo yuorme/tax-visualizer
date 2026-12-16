@@ -300,7 +300,7 @@ household column, and the TDI/TCI wage cap.
   [MA Form 1 table][ma-table] · [IRS residence definition][ma-residence] · [MA Schedule CB][ma-senior]
 - **NJ property-tax election.** N.J.S.A. 54A:3A-20(a) permits eligible residents to elect the credit in place
   of the deduction. For a $33,000 head of household with a newborn, $2,500 of exemptions and $2,780 of
-  qualifying rent, the $500 rent equivalent reduces taxable income from $30,500 to $30,000. The 2025
+  qualifying rent, the $500 rent equivalent reduces taxable income from $30,500 to $30,000. The 2026
   Worksheet H compares $464 of table tax with $455 before other credits and points to the $50 credit.
   That election produces −$586 after the $1,000 child credit. The 2026 child credit depends on NJ taxable
   income, so the legal deduction raises it to $1,250 and produces −$795 on the same basis, before shared
@@ -313,7 +313,7 @@ household column, and the TDI/TCI wage cap.
   the prior claim year, including tenure and income. For example, a wage-only owner with current $150,000
   income and prior $250,001 income receives $1,500 in production and zero under the prior-year rules.
   [Batch 14c](p860.md) uses historical claims for senior examples and accepts personal payments for
-  ANCHOR, Senior Freeze and Stay NJ. Prior owner payments enter the federal recovery worksheet.
+  ANCHOR, Senior Freeze and Stay NJ. Use the taxable part of actual payments on Schedule 1.
   The 2027 payment bands remain outside the 2026 totals. [NJ ANCHOR][nj-anchor] ·
   [NJ Stay NJ][nj-stay] · [NJ Senior Freeze][nj-freeze]
 - **RI resident table and housing.** The engine uses the continuous schedule below $100,000. At the
@@ -339,7 +339,7 @@ household column, and the TDI/TCI wage cap.
 [ma-senior]: ../sources/p4-ne-fix-ma-senior-2026.txt
 [ma-residence]: ../sources/p6c-ne-r1-irs-residence.txt
 [nj-schedules]: ../sources/p4-ne-nj-estimated-2026.txt
-[nj-worksheet]: ../sources/p4-ne-nj-resident-2025.txt
+[nj-worksheet]: ../sources/p860-nj-resident.txt
 [nj-property-election]: ../sources/p414-nj-property-election-law.txt
 [nj-wages]: ../sources/p4-ne-nj-cafeteria.txt
 [nj-payroll]: ../sources/p4-ne-nj-ui-2026.txt
@@ -695,7 +695,7 @@ the property election and prior payments. The owner total includes the separate 
 
 | State | Profile | NJ line 29 | Renter state | Owner state | Renter total | Owner total |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| NJ | Single retired | 0 | −750 | −3,737.50 | 216.93 | 6,229.43 |
-| NJ | Joint retired | 0 | −750 | −3,737.50 | 740.20 | 6,752.70 |
-| NJ | Single working | 112,500 | 3,953.21 | 715.50 | 35,016.01 | 40,778.29 |
-| NJ | Joint working | 55,000 | 69 | −2,987.50 | 10,619.06 | 16,562.56 |
+| NJ | Single retired | 0 | −750 | −3,787.50 | 216.93 | 6,179.43 |
+| NJ | Joint retired | 0 | −750 | −3,787.50 | 740.20 | 6,702.70 |
+| NJ | Single working | 112,500 | 3,953.21 | 665.50 | 35,016.01 | 40,728.29 |
+| NJ | Joint working | 55,000 | 69 | −3,037.50 | 10,619.06 | 16,512.56 |

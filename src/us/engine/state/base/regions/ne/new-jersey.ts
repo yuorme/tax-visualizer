@@ -28,16 +28,20 @@ export function njRetirement(input: StateBaseInput, p: Fields, wages: number) {
   const senior = number(p, "senior-age", "years");
   const amounts = unit.adults.map(a => {
     const older = a.age >= age;
-    const pension = a.annualQualifyingPension
-      ? typeof a.njTaxablePension === "number"
-        ? a.njTaxablePension
-        : facts.northeastPensionBound === "exempt"
-          ? 0
-          : a.annualQualifyingPension
-      : 0;
+    const federal = a.annualQualifyingPension ?? 0;
+    const pension =
+      federal || a.njGrossPension
+        ? typeof a.njTaxablePension === "number"
+          ? a.njTaxablePension
+          : facts.northeastPensionBound === "exempt"
+            ? 0
+            : facts.northeastPensionBound === "taxable"
+              ? (a.njGrossPension ?? federal)
+              : federal
+        : 0;
     const worker = input.workers.find(w => w.workerId === a.id);
     const pay = worker ? decimalSum(worker.grossAnnualWages, -worker.traditional401kReduction) : 0;
-    return { older, pension, pay, eligible: older || a.legallyBlind };
+    return { older, pension, pay, eligible: older || a.legallyBlind || a.njPensionDisability };
   });
   const total = Math.round(decimalSum(...amounts.map(a => a.pension)));
   const eligible = Math.round(decimalSum(...amounts.map(a => (a.eligible ? a.pension : 0))));
@@ -66,7 +70,10 @@ export function njRetirement(input: StateBaseInput, p: Fields, wages: number) {
       other += number(p, `special-${category}`, "USD/year");
     }
   }
-  const boxes = unit.adults.reduce((n, a) => n + Number(a.age >= senior) + Number(!!a.legallyBlind), 0);
+  const boxes = unit.adults.reduce(
+    (n, a) => n + Number(a.age >= senior) + Number(!!(a.legallyBlind || a.njDisabled)),
+    0,
+  );
   return {
     taxablePension: total,
     pensionExclusion,
@@ -89,14 +96,38 @@ function careWages(u: FilingUnit, age: number) {
   return [Math.max(0, taxable - (younger ?? taxable)), Math.min(taxable, older ?? taxable)];
 }
 
+const pensionGap = { path: "njTaxablePension", reason: "Enter NJ line 20a after basis recovery, or zero (#696)" };
+const recoveryGap = {
+  path: "njTaxableRecovery",
+  reason: "Enter the federally taxable part of NJ prior payments, or zero (#794)",
+};
+
+function invalidAmounts(u: FilingUnit, unbounded: boolean) {
+  // Federal taxable payments can be below line 20a after NJ finishes recovering basis.
+  if (
+    unbounded ||
+    u.adults.some(
+      a =>
+        a.njGrossPension !== undefined &&
+        a.njGrossPension <
+          Math.max(a.annualQualifyingPension ?? 0, typeof a.njTaxablePension === "number" ? a.njTaxablePension : 0),
+    )
+  )
+    return pensionGap;
+  if ((u.njTaxableRecovery ?? 0) > (u.njPropertyPayments ?? 0)) return recoveryGap;
+}
+
 // Keep the pension and special-exclusion uncertainties together. Both can change
 // line 29, refundable credits, the Worksheet H winner and the federal election.
 function uncertain(u: FilingUnit, p: Fields, facts: JurisdictionInputs) {
-  const pension = u.adults.some(
+  const unknown = u.adults.filter(
     a =>
-      a.annualQualifyingPension &&
-      (a.njTaxablePension === "unclassified" || (!facts.ordinaryPrivatePension && a.njTaxablePension === undefined)),
+      (a.annualQualifyingPension || a.njGrossPension) &&
+      (a.njTaxablePension === "unclassified" ||
+        ((!facts.ordinaryPrivatePension || a.njGrossPension !== undefined) && a.njTaxablePension === undefined)),
   );
+  const pension = unknown.length > 0;
+  const unbounded = unknown.some(a => a.njGrossPension === undefined);
   const special =
     u.njSpecialExclusion === undefined &&
     !hasBenefitStatements(u) &&
@@ -107,9 +138,16 @@ function uncertain(u: FilingUnit, p: Fields, facts: JurisdictionInputs) {
     u.njWorksheetH === undefined &&
     bill.status === "available" &&
     bill.value > 0 &&
-    u.adults.some(a => a.age >= number(p, "senior-age", "years") || a.legallyBlind);
+    u.adults.some(
+      a =>
+        a.age >= number(p, "senior-age", "years") ||
+        a.legallyBlind ||
+        a.njDisabled ||
+        a.njPensionDisability ||
+        a.njPriorDisability,
+    );
   const [min, max] = careWages(u, number(p, "pension-age", "years"));
-  return { pension, special, worksheet, care: min !== max };
+  return { pension, unbounded, special, worksheet, care: min !== max };
 }
 export function priceNj<T>(
   u: FilingUnit,
@@ -117,50 +155,59 @@ export function priceNj<T>(
   facts: JurisdictionInputs,
   price: (j: JurisdictionInputs) => Covered<T>,
   score: (v: T) => number,
+  household = false,
 ): Covered<T> {
   if (facts.northeastClaimBound) return price(facts);
-  const { pension, special, worksheet, care } = uncertain(u, p, facts);
-  const common = { ...facts, northeastClaimBound: "common" as const };
+  const { pension, unbounded, special, worksheet, care } = uncertain(u, p, facts);
+  const invalid = invalidAmounts(u, unbounded);
+  if (invalid) return { status: "incomplete", gaps: [invalid] };
+  const cash = u.njPropertyPayments;
+  const recovery = household && cash && u.njTaxableRecovery === undefined;
+  const common = {
+    ...facts,
+    northeastClaimBound: "common" as const,
+    ...(household &&
+      (cash !== undefined || facts.seniorLaunchParcel) && { njTaxableRecovery: u.njTaxableRecovery ?? 0 }),
+  };
   const result = price(common);
-  if (result.status === "incomplete" || (!pension && !special && !worksheet && !care)) return result;
+  if (result.status === "incomplete" || (!pension && !special && !worksheet && !care && !recovery)) return result;
   let low = score(result.value),
     high = low;
-  for (const floor of worksheet ? [false, true] : [false]) {
-    for (const exempt of pension ? [true, false] : [false]) {
-      for (const extra of special || care ? [true, false] : [false]) {
-        if (!extra && !exempt && !floor) continue;
-        const trial = price({
-          ...facts,
-          njUseFreezeFloor: floor,
-          northeastPensionBound: exempt ? "exempt" : undefined,
-          northeastClaimBound: extra ? "maximum" : "common",
+  const variants: JurisdictionInputs[] = [common];
+  function vary(change: Partial<JurisdictionInputs>) {
+    variants.push(...variants.map(v => ({ ...v, ...change })));
+  }
+  if (worksheet) vary({ njUseFreezeFloor: true });
+  if (recovery) vary({ njTaxableRecovery: cash });
+  if (special || care) vary({ northeastClaimBound: "maximum" });
+  if (pension) {
+    const original = variants.slice();
+    for (const northeastPensionBound of ["taxable", "exempt"] as const)
+      variants.push(...original.map(v => ({ ...v, northeastPensionBound })));
+  }
+  for (const variant of variants.slice(1)) {
+    const trial = price(variant);
+    if (trial.status === "incomplete") return trial;
+    const total = score(trial.value);
+    low = Math.min(low, total);
+    high = Math.max(high, total);
+    if (decimalSum(high, -low) > materiality.annualTaxUsd) {
+      const gaps = [];
+      if (pension) gaps.push(pensionGap);
+      if (recovery) gaps.push(recoveryGap);
+      if (worksheet)
+        gaps.push({ path: "njWorksheetH", reason: "Enter the NJ Worksheet H tax after Senior Freeze (#794)" });
+      if (special)
+        gaps.push({
+          path: "njSpecialExclusion",
+          reason: "Confirm NJ Worksheet D special exclusion eligibility (#696)",
         });
-        if (trial.status === "incomplete") return trial;
-        const total = score(trial.value);
-        low = Math.min(low, total);
-        high = Math.max(high, total);
-        if (decimalSum(high, -low) > materiality.annualTaxUsd) {
-          const gaps = [];
-          if (pension)
-            gaps.push({
-              path: "njTaxablePension",
-              reason: "Enter each NJ taxable pension before exclusions, or zero (#696)",
-            });
-          if (worksheet)
-            gaps.push({ path: "njWorksheetH", reason: "Enter the NJ Worksheet H tax after Senior Freeze (#794)" });
-          if (special)
-            gaps.push({
-              path: "njSpecialExclusion",
-              reason: "Confirm NJ Worksheet D special exclusion eligibility (#696)",
-            });
-          if (care)
-            gaps.push({
-              path: "njFirstWorkerExcludedCareBenefits",
-              reason: "Allocate joint NJ care wages for Worksheet D (#700)",
-            });
-          return { status: "incomplete", gaps };
-        }
-      }
+      if (care)
+        gaps.push({
+          path: "njFirstWorkerExcludedCareBenefits",
+          reason: "Allocate joint NJ care wages for Worksheet D (#700)",
+        });
+      return { status: "incomplete", gaps };
     }
   }
   return result;
@@ -170,9 +217,31 @@ export function priceNj<T>(
 export function filedNjContext(context: BaseRuleContext, rule: StateBaseRuleWithCandidates) {
   const { input, program } = context;
   if (input.jurisdictionInputs.northeastClaimBound) return context;
-  const { pension, special, worksheet, care } = uncertain(input.filingUnit, program.params, input.jurisdictionInputs);
+  const { pension, unbounded, special, worksheet, care } = uncertain(
+    input.filingUnit,
+    program.params,
+    input.jurisdictionInputs,
+  );
+  const invalid = invalidAmounts(input.filingUnit, unbounded);
+  if (invalid) throw new CoverageError(invalid.path, invalid.reason);
   if (!pension && !special && !worksheet && !care) return context;
   const credits = createStateCreditCalculator({ federalData: context.options.federalData });
+  // The refundable NJ EITC depends only on the fixed federal lines, so it cancels from
+  // every comparison. A standalone Worksheet H need not reconstruct federal age limits.
+  const income = input.data.incomeTax;
+  const data =
+    income.credits.status === "available"
+      ? {
+          ...input.data,
+          incomeTax: {
+            ...income,
+            credits: {
+              ...income.credits,
+              programs: income.credits.programs.filter(c => c.program !== "nj-earned-income"),
+            },
+          },
+        }
+      : input.data;
   const result = priceNj(
     input.filingUnit,
     program.params,
@@ -186,7 +255,7 @@ export function filedNjContext(context: BaseRuleContext, rule: StateBaseRuleWith
       } of rule.candidates(next)) {
         const schedule = calculateStateSchedule({ ...variant, base });
         if (schedule.status === "incomplete") return schedule;
-        const tax = credits({ ...variant, base, schedule: schedule.value });
+        const tax = credits({ ...variant, data, base, schedule: schedule.value });
         if (tax.status === "incomplete") return tax;
         total = Math.min(total, tax.value.netIncomeTax);
       }

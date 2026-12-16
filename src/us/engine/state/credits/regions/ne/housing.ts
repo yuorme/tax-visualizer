@@ -23,8 +23,7 @@ export function newJerseyPropertyTaxPaid(input: PropertyInput, program: Program)
     const j = input.jurisdictionInputs;
     const eligible =
       input.filingUnit.njWorksheetH ?? (j.seniorLaunchParcel ? njExample().baseTax : j.njUseFreezeFloor ? 0 : payment);
-    if (Math.round(eligible) > Math.round(payment))
-      throw new CoverageError("njWorksheetH", "Check eligible NJ tax against the bill (#794)");
+    // Worksheet H expressly uses the PAS-1 base even after a decline in the current bill.
     return Math.round(eligible);
   }
   return Math.round(payment);
@@ -41,11 +40,28 @@ export function newJerseyPropertyCredit(input: PropertyInput, program: Program):
     Math.round(input.base.adjustedGrossIncome) <= number(params, `filing-threshold-${suffix}`, "USD/year") &&
     !(
       program.program === "nj-worksheet-h-v2" &&
-      input.filingUnit.adults.some(a => a.legallyBlind || a.age >= number(params, "senior-age", "years"))
+      input.filingUnit.adults.some(
+        a => a.legallyBlind || a.njDisabled || a.age >= number(params, "senior-age", "years"),
+      )
     )
   )
     return 0;
   if (housingPayment(input) <= 0) return 0;
+  if (program.program === "nj-worksheet-h-v2" && input.quantities.tenure === "renter") {
+    const { njTaxableRental } = input.filingUnit;
+    if (njTaxableRental === false) return 0;
+    // An entered qualifying rent establishes eligibility. ACS rent alone cannot establish taxability.
+    if (
+      njTaxableRental === undefined &&
+      input.quantities.rentBasis === "acs-gross-rent-proxy" &&
+      !input.jurisdictionInputs.northeastLaunchClaims &&
+      (input.quantities.housingSubsidyStatus === "subsidized" ||
+        input.filingUnit.adults.some(
+          a => a.njDisabled || a.legallyBlind || a.age >= number(params, "senior-age", "years"),
+        ))
+    )
+      throw new CoverageError("njTaxableRental", "Confirm that the NJ rental was subject to property tax (#794)");
+  }
   return number(
     params,
     input.base.filingStatus === "married-filing-separately" ? "same-home-separate-credit" : "credit",
@@ -76,6 +92,7 @@ const njAnchor: CreditComponentDefinition = {
     // Explicit collector proxy: current household facts stand in for prior-year income and tenure.
     const income = Math.round(input.base.adjustedGrossIncome);
     if (input.quantities.tenure === "renter") {
+      if (input.filingUnit.njTaxableRental === false) return { amount: 0 };
       if (income > number(params, "tenant-income-through", "USD/year")) return { amount: 0 };
       return {
         amount:

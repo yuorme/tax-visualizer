@@ -166,7 +166,7 @@ export function deductions(
     positive(limitation, "denominator", "count");
   const deduction = itemizedBeforeLimitation - section68Reduction;
   let propertyTaxRecovery = 0;
-  if (candidate.priorYearPropertyTaxRefund) {
+  if (candidate.priorYearPropertyTaxRefund && candidate.taxablePropertyTaxRecovery === undefined) {
     // Pub. 525 Worksheets 2a and 2 use the proxy return before the recovery enters AGI.
     const refund = Math.min(candidate.priorYearPropertyTaxRefund, propertyTax);
     const refundAfterSaltCap = decimalSum(refund, -totalSalt, allowedSalt);

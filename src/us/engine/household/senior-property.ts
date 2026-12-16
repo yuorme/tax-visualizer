@@ -332,6 +332,14 @@ export function resolveSeniorProperty(
     !scenario.filingUnit.adults.some(a => a.age - 1 >= number(program.params, "municipal-senior-age", "years"))
   )
     return inputs;
+  // Wages alone can disqualify the household even when all pension and benefit income is excluded.
+  if (
+    program.program === "nj-pas-payments-v2" &&
+    bill.origin === "User-entered" &&
+    decimalSum(...scenario.filingUnit.adults.map(a => a.grossAnnualWages)) >
+      number(program.params, "municipal-income-limit", "USD/year")
+  )
+    return inputs;
   // Keep the gross flag until the full election can price relief and deductions together.
   if (bill.origin === "User-entered" && ["US-CA", "US-OR", "US-HI", "US-NE"].includes(data.jurisdiction)) return inputs;
   // Schedule 2EC and the South Central itemized deductions need a full return comparison below.
@@ -399,7 +407,7 @@ export function priceSeniorElection(
   }
   if (data.jurisdiction === "US-NJ" && data.incomeTax.base.status === "available") {
     const program = data.incomeTax.base.programs.find(p => p.program === "nj-resident-base-v2");
-    if (program) return priceNj(scenario.filingUnit, program.params, inputs, price, v => v.score);
+    if (program) return priceNj(scenario.filingUnit, program.params, inputs, price, v => v.score, true);
   }
   if (["US-ME", "US-MA", "US-VT", "US-NY", "US-PA", "US-CT", "US-RI"].includes(data.jurisdiction)) {
     const set = data.incomeTax.base;
