@@ -21,6 +21,7 @@ export { calculateWageBases } from "./wages.ts";
 export const federalCoverage = {
   assumptions: [
     "Senior returns cover wages, taxable qualified pensions, Social Security and equivalent tier 1 benefits. Omitted statements mean no benefits of that kind. Schedule R assumes no line 13b benefits or disability retirement income.",
+    "A negative combined Box 5 uses the entered part included in earlier years' income and the earlier years' tax decrease. Publication 915 takes the smaller tax of the Schedule A deduction and the I.R.C. 1341 credit, which is available with the standard deduction and is compared after all other credits.",
     "Every household member has a timely TIN; eligibleSsn means an employment-valid SSN issued before the deadline, otherwise a timely ITIN.",
     "Adults are assumed independent unless claimability is established. Form 8880 assumes adults are nonstudents unless the household reports full-time enrollment. A contributor's deemed care month with no reason requires a student answer if it changes the credit (#696). Distributions are limited to entered qualifying pensions.",
     "Current-year employer FICA wages proxy for prior-year Roth catch-up testing; over-limit entries allocate traditional contributions first, move mandatory catch-up to Roth, then accept entered Roth up to the remaining limit.",
