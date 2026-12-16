@@ -24,7 +24,8 @@ Both publications remain withheld for independent review and activation by the [
   and multiply by the January 2026 population-weighted general rate (NC 7.00%, SC 7.49%). This is a
   statewide spending estimate for the launch inputs. A county-specific rate, including Mecklenburg's
   July increase, would describe a different sales-tax input. Worker premiums use the KFF national
-  benchmark ($1,672 single, $7,471 family) and the launch override where supplied. [IRS tables](../sources/p4-mw-irs-2025.txt) ·
+  benchmark ($1,672 single, $7,471 family) and the launch override where supplied.
+  [IRS tables](../sources/p4-mw-irs-2025.txt) ·
   [IRS income instructions](../sources/p4-sa-irs-cells.txt) · [KFF Figure D](../sources/p4-fed-kff.txt) ·
   [January rates](../sources/p4-mw-sales-2026.txt) · [NC county rates](../sources/p4-sa-nc-sales.txt)
 - **Ordinary owner property.** Use the 2025 ACS median owner value multiplied by aggregate owner
@@ -50,7 +51,8 @@ Both publications remain withheld for independent review and activation by the [
   120,403,936,800 ÷ 8,151,045 = 14,771.595151 miles in NC and 56,096,647,000 ÷ 4,151,939 =
   13,510.951630 miles in SC per adult. Multiply by 1.609344 to convert miles to kilometres. Apply the
   NRCan distance-weighted estimate of 9.0 L/100 km and divide by 3.785411784 L/US gallon. This gives
-  565.2046 NC gallons and 516.9686 SC gallons per adult before scaling by adult count. [VM-2](../sources/p4-mw-fhwa-vm2-2024.txt) ·
+  565.2046 NC gallons and 516.9686 SC gallons per adult before scaling by adult count.
+  [VM-2](../sources/p4-mw-fhwa-vm2-2024.txt) ·
   [VM-4](../sources/p4-mw-fhwa-vm4-2024.txt) · [DL-201](../sources/p4-mw-fhwa-drivers-2024.txt) ·
   [NRCan passenger transport table](../sources/nrcan-passenger-transportation-variables.txt)
 - **Gasoline levies.** Federal is $0.183 plus the $0.001 tank fee per gallon (EIA E4). For NC, charge
@@ -59,7 +61,8 @@ Both publications remain withheld for independent review and activation by the [
   For SC, apply $0.2800 user fee + $0.0025 inspection + $0.0050 environmental per gallon throughout
   2026. Gasoline bearing the user fee is sales-tax exempt. Fuel is spread uniformly over the year for
   the NC day weighting. [EIA workbook](../sources/p4-sa-eia-fuel.txt) · [NC rate](../sources/p4-sa-nc-fuel.txt) ·
-  [NC inspection statute](../sources/p736-nc-sc-nc-law.txt) · [NC suspension notice](../sources/p4-sa-nc-suspension.txt) ·
+  [NC inspection statute](../sources/p736-nc-sc-nc-law.txt) ·
+  [NC suspension notice](../sources/p4-sa-nc-suspension.txt) ·
   [SC fee schedule](../sources/p4-sa-sc-fuel.txt) · [SC sales treatment](../sources/p736-nc-sc-sc-law.txt)
 
 ## Annual returns and explicit zeros
@@ -68,7 +71,8 @@ All households file as full-year residents with private-sector employment where 
 and city household wage taxes are $0 under the published local tax inventory and enabling laws. Employer
 UI contributions cannot be withheld from employees in either state. Private employment here has no
 separate mandatory employee leave, disability or transit contribution. The worksheets keep the two
-local lines and the state employee-program line explicit. [NC §§153A-146, 160A-206 and 96-9.2](../sources/p736-nc-sc-nc-law.txt) ·
+local lines and the state employee-program line explicit.
+[NC §§153A-146, 160A-206 and 96-9.2](../sources/p736-nc-sc-nc-law.txt) ·
 [SC §§6-1-310, 6-1-315 and 41-31-310](../sources/p736-nc-sc-sc-law.txt) ·
 [CRS leave inventory](../sources/p4-mw-leave-inventory.txt) · [DOL disability inventory](../sources/p4-w-dol-tdi.txt)
 
