@@ -3,7 +3,7 @@ import type { FilingUnit, UsScenario } from "../../contracts/household.ts";
 import type { WorkerWageBases } from "../../contracts/stages.ts";
 import { assumedSeniorResidence } from "../../data/senior-residences.ts";
 import { number, type Program } from "../federal/parameters.ts";
-import { hasBenefitStatements } from "../federal/seniors.ts";
+import { hasBenefitStatements, missingDisabilityWages } from "../federal/seniors.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { unknownIndianaPension } from "../state/base/regions/mw/indiana.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
@@ -11,8 +11,7 @@ import { decimalSum } from "../wage-arithmetic.ts";
 type Result = Omit<HouseholdJurisdictionResult, "healthCost">;
 type Adult = FilingUnit["adults"][number];
 
-function classifications(a: Adult, ordinary?: boolean): Adult[] {
-  const unknown = unknownIndianaPension(a, ordinary);
+function classifications(a: Adult, unknown: boolean): Adult[] {
   const parts = a.inPension === "unclassified" ? undefined : a.inPension;
   const choices: Adult[] = unknown
     ? [
@@ -20,7 +19,13 @@ function classifications(a: Adult, ordinary?: boolean): Adult[] {
         { ...a, inPension: { military: a.annualQualifyingPension } },
       ]
     : [a];
-  if (!unknown && !parts?.disability) return choices;
+  if (a.disabilityLine1h !== undefined) {
+    // No and unanswered both leave the payroll-taxable portion unknown.
+    if (a.disabilityLine1h && !a.disabilityPayrollExempt)
+      return choices.map(choice => ({ ...choice, disabilityPayrollExempt: true }));
+    return choices;
+  }
+  if (!unknown && !missingDisabilityWages(a)) return choices;
   // IT-2440 is capped by week. The federal payment can include the excess,
   // but not amounts already identified as other kinds of retirement income.
   const pay = Math.min(
@@ -33,18 +38,15 @@ function classifications(a: Adult, ordinary?: boolean): Adult[] {
       -(parts?.survivor ?? 0),
     ),
   );
-  if (a.disabilityLine1h === undefined) {
-    if (!unknown) choices[0] = { ...a, disabilityLine1h: 0 };
-    choices.push({
+  return [
+    ...choices.map(choice => ({ ...choice, disabilityLine1h: 0 })),
+    {
       ...a,
-      inPension: unknown ? { disability: pay } : parts,
+      ...(unknown && { inPension: { disability: pay } }),
       disabilityLine1h: pay,
       disabilityPayrollExempt: true,
-    });
-  } else if (a.disabilityLine1h && a.disabilityPayrollExempt === undefined) {
-    return choices.map(choice => ({ ...choice, disabilityPayrollExempt: true }));
-  }
-  return choices;
+    },
+  ];
 }
 
 // Vary only payroll bases. The pension is already in AGI, and line 1h supplies
@@ -55,12 +57,8 @@ function payrollTrial(adults: Adult[], original: Adult[], workers: readonly Work
     const i = adults.findIndex(a => a.id === w.workerId);
     const a = original[i];
     const pay = adults[i].disabilityLine1h;
-    if (
-      !pay ||
-      a.disabilityPayrollExempt ||
-      !(a.disabilityLine1h || (a.inPension && a.inPension !== "unclassified" && a.inPension.disability))
-    )
-      return w;
+    // The trial can be the first evidence of disability in an unclassified pension.
+    if (!pay || a.disabilityPayrollExempt) return w;
     changed = true;
     return {
       ...w,
@@ -71,18 +69,21 @@ function payrollTrial(adults: Adult[], original: Adult[], workers: readonly Work
   return changed ? wages : undefined;
 }
 
-// Price each spouse independently and re-elect both Lake and federal deductions.
-export function priceIndianaBounds(
+// Federal disability facts follow the worker to every destination. Only Indiana
+// combines those bounds with its pension classifications and Lake election.
+export function pricePensionBounds(
   scenario: UsScenario,
+  destination: UsScenario["home"],
   workers: readonly WorkerWageBases[],
   housing: Program | undefined,
   price: (s: UsScenario, trialWorkers?: WorkerWageBases[]) => Result,
 ) {
   const { filingUnit, homeOverrides } = scenario;
-  const ordinary = assumedSeniorResidence(scenario, "US-IN")?.ordinaryPrivatePension;
-  const choices = filingUnit.adults.map(a => classifications(a, ordinary));
-  const owner =
-    scenario.home === "US-IN" && scenario.tenure === "owner" ? homeOverrides?.annualPropertyBill : undefined;
+  const indiana = destination === "US-IN";
+  const ordinary = indiana && assumedSeniorResidence(scenario, destination)?.ordinaryPrivatePension;
+  const choices = filingUnit.adults.map(a => classifications(a, indiana && unknownIndianaPension(a, ordinary)));
+  const indianaOwner = indiana && scenario.home === destination && scenario.tenure === "owner";
+  const owner = indianaOwner ? homeOverrides?.annualPropertyBill : undefined;
   const gross = owner && homeOverrides?.propertyReliefAlreadyIncluded === false;
   // The working launch example assumes no disability, including when editing
   // the gross payment. Form 43708 tests the survivor's age on the prior roll.
@@ -98,11 +99,7 @@ export function priceIndianaBounds(
         !a.annualQualifyingPension &&
         a.age - 1 < number(housing.params, "prior-year-survivor-age", "years"),
     );
-  const unverified =
-    scenario.home === "US-IN" &&
-    scenario.tenure === "owner" &&
-    owner === undefined &&
-    homeOverrides?.inLakeResidentialCreditClaimed;
+  const unverified = indianaOwner && owner === undefined && homeOverrides?.inLakeResidentialCreditClaimed;
   const lake = unverified || (owner && homeOverrides?.inLakeResidentialCreditClaimed === undefined);
   if (!gross && !lake && choices.every((list, i) => list.length === 1 && list[0] === filingUnit.adults[i])) return;
   let low = Infinity,

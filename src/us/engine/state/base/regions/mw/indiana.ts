@@ -217,12 +217,9 @@ export const indianaResident: StateBaseFormula = context => {
   const unit = input.filingUnit;
   if (program.program !== retirementProgram) return [filedBase(context)];
   const missing = unit.adults.find(a => unknownIndianaPension(a, facts.ordinaryPrivatePension));
-  const personal =
-    input.quantities.tenure === "owner" &&
-    bill.status === "available" &&
-    bill.origin === "User-entered" &&
-    bill.value > 0;
-  const gross = personal && !facts.propertyReliefAlreadyIncluded;
+  const ownerBill = input.quantities.tenure === "owner" && bill.status === "available" && bill.value > 0;
+  const personal = ownerBill && bill.origin === "User-entered";
+  const gross = ownerBill && !facts.propertyReliefAlreadyIncluded;
   const unverified = facts.inLakeResidentialCreditClaimed && bill.status === "available" && bill.origin === "Default";
   const lake = unverified || (personal && facts.inLakeResidentialCreditClaimed === undefined);
   // The assumed bill establishes a deduction but cannot establish a Lake payment.

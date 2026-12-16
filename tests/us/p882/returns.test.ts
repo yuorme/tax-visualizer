@@ -218,7 +218,9 @@ test("IN saved pensions", () => {
   const s = personal([50000]);
   const a = s.filingUnit.adults[0];
   a.annualQualifyingPension = 200;
+  a.disabilityPayrollExempt = true;
   assert.equal(base(s).taxableIncome, g.saved[0]);
+  delete a.disabilityPayrollExempt;
   a.annualQualifyingPension = 1000;
   gap(s, /inPension/);
   s.seniorResidence = "launch-2026";

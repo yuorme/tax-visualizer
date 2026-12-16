@@ -14,8 +14,9 @@ import { createHouseholdDefaultsResolver, resolveJurisdictionInputs } from "./de
 import { calculateDefaultTaxes } from "./defaults/taxes.ts";
 import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts";
 import { CoverageError, covered, number } from "./federal/parameters.ts";
+import { missingDisabilityWages } from "./federal/seniors.ts";
 import { type ScoredElection, selectElection } from "./household/elections.ts";
-import { priceIndianaBounds } from "./household/indiana.ts";
+import { pricePensionBounds } from "./household/indiana.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
 import { neMedicalWorkers } from "./household/midwest-seniors.ts";
 import {
@@ -141,9 +142,13 @@ function calculateBar(
   const { filingUnit } = scenario;
   const { jurisdiction } = data;
   const senior = filingUnit.adults.some(outsideWorkingAgeCoverage);
-  if (jurisdiction === "US-IN" && quantities.workers.status === "complete") {
-    const priced = priceIndianaBounds(
+  const uncertainDisability = filingUnit.adults.some(
+    a => missingDisabilityWages(a) || (a.disabilityLine1h && !a.disabilityPayrollExempt),
+  );
+  if ((jurisdiction === "US-IN" || uncertainDisability) && quantities.workers.status === "complete") {
+    const priced = pricePensionBounds(
       scenario,
+      jurisdiction,
       quantities.workers.value,
       seniorHouseholdProgram(data, filingUnit),
       (variant, workers) =>
@@ -153,6 +158,7 @@ function calculateBar(
           data,
           workers ? { ...quantities, workers: { status: "complete", value: workers } } : quantities,
           actual,
+          ksHomestead,
         ),
     );
     if (priced) return priced;

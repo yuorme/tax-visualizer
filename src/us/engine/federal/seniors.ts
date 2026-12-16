@@ -12,6 +12,11 @@ import { byStatus, CoverageError, covered, type Fields, group, number, program }
 export const legacySeniorProgram = "us-federal-senior-return-v1";
 export const seniorProgram = "us-federal-senior-return-v2";
 
+export function missingDisabilityWages(a: FilingUnit["adults"][number]) {
+  const indiana = a.inPension && a.inPension !== "unclassified" && a.inPension.disability;
+  return a.disabilityLine1h === undefined && !!(a.nyDisabilityPay || a.nyDisabilityLine5 || indiana);
+}
+
 export function socialSecurityMaxTaxableRate(data: FederalData) {
   if (data.incomeTax.status !== "available") return;
   const rule = data.incomeTax.programs.find(p => p.program === seniorProgram);

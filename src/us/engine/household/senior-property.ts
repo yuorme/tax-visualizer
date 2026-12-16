@@ -133,7 +133,7 @@ export function resolveSeniorProperty(
     !indianaDisability &&
     !scenario.filingUnit.adults.some(({ age, legallyBlind }) => outsideWorkingAgeCoverage({ age, legallyBlind }))
   )
-    return inputs;
+    return { ...inputs, propertyReliefAlreadyIncluded: true };
   // The working-age wage preset assumes no disability claim. An explicit
   // disability fact or retirement income supersedes that assumption.
   if (

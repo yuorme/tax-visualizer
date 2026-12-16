@@ -171,6 +171,7 @@ for (const unclassified of [undefined, "unclassified"] as const) {
   test(`IN ${unclassified} $200 pension stays within $9 in Adams`, () => {
     const { s, a } = personal(65, 50000, 200);
     a.inPension = unclassified;
+    a.disabilityPayrollExempt = true;
     signed(s, g.small[0]);
     for (const preliminary of [true, false]) checkFiled(filed(s, preliminary), 48200);
     a.inPension = { military: 200 };
