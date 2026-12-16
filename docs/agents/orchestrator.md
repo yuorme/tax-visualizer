@@ -76,6 +76,7 @@ Reading results:
 - Log repo, issue, PR when open, job ID, agent/provider, role, model, effort and round. Log per-job tokens
   separately from cumulative resume totals and cache reads. Auto-compaction comes without warning. After each
   merge, split or decision, append to the retro draft and dispatch log. Refresh handoff notes after each dispatch round.
+- At each merge, check the merged PR count against the [full retro cadence](retros.md#milestone-retros).
 - Batch approved research PRs that conflict only in `sources/INDEX.md`. Queue once the batch contains each reviewed
   head with its own files unchanged and every added index row present.
 - Record [CI times and threshold breaches](retros.md#recording-ci-times) for each final head.
@@ -95,6 +96,4 @@ Report to the user per issue: outcome, pull request, open blockers, anything wai
 When one issue needs another's unmerged work, branch from that branch (stacked), open the pull request against it
 (GitHub retargets it to `main` when the parent merges), and name the stack parent in "Blocked by". Dispatch and review
 may run early, but hold a stacked child out of the merge queue (no `gh pr merge`, `--auto` or update-branch) until its
-parent has merged and the child targets `main`.
-
-See [Splitting collection](data-collector.md#splitting-collection) and [Milestone retros](retros.md).
+parent has merged and the child targets `main`. See [Splitting collection](data-collector.md#splitting-collection).
