@@ -118,7 +118,7 @@ export function calculateDefaultTaxes({
     const tax = localTax(
       inputs.cityEffectivePercentOfGross,
       data.jurisdiction === "US-PA"
-        ? "City rate on wages plus earned income tax on PA taxable retirement compensation. Worker fees apply only to wages."
+        ? "City rate on wages plus income tax on locally taxable retirement pay. Unspecified retirement follows Act 32 within tolerance. Worker fees apply only to wages."
         : "Household gross wages × city effective percent of gross / 100; district contributions occur once.",
     );
     if (tax.status !== "available") return tax;

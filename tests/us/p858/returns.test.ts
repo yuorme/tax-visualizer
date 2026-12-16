@@ -252,7 +252,7 @@ test("NY IT-214 eligibility and tiers", () => {
     adultAge: 64,
     entries: { monthlyQualifyingRent: 450, qualifyingRentMonths: 12 },
   });
-  s.filingUnit.nyTaxableRental = true;
+  Object.assign(s.filingUnit, { nyTaxableRental: true, nyResidenceMonths: 12, nyRealPropertyValue: 0 });
   const a = s.filingUnit.adults[0];
   a.legallyBlind = true;
   assert.equal(property(s), 75);
@@ -277,7 +277,7 @@ test("NY IT-214 eligibility and tiers", () => {
   s.filingUnit.dependents[0].otherDependentCreditEligible = false;
   assert.equal(property(s), 75);
   const j = household("US-NY", { wages: [3000, 0], status: joint, entries: { monthlyQualifyingRent: 400 } });
-  j.filingUnit.nyTaxableRental = true;
+  Object.assign(j.filingUnit, { nyTaxableRental: true, nyResidenceMonths: 12, nyRealPropertyValue: 0 });
   Object.assign(j.filingUnit.adults[1], { age: 64, januaryFirstBirthday: true });
   for (let i = 0; i < 2; i++) {
     assert.equal(property(j), 375);
@@ -290,6 +290,7 @@ test("NY IT-214 eligibility and tiers", () => {
     entries: { homeValue: 85000 },
     overrides: { annualPropertyBill: 275 },
   });
+  Object.assign(o.filingUnit, { nyResidenceMonths: 12, nyRealPropertyValue: 85000 });
   assert.equal(property(o), 0);
   assert.ok(o.homeOverrides);
   o.homeOverrides.annualPropertyBill = 276;
@@ -318,6 +319,7 @@ test("NY household and itemization", () => {
     entries: { homeValue: 85000, annualMortgageInterest: 9000 },
     overrides: { annualPropertyBill: 1000 },
   });
+  Object.assign(o.filingUnit, { nyResidenceMonths: 12, nyRealPropertyValue: 85000 });
   assert.equal(result(o).income.elections.federal, "standard");
   assert.equal(base(o).returnLines.realEstateTaxDeduction, ny.propertyDeduction);
   const high = household("US-NY", {
@@ -370,15 +372,18 @@ test("PA retirement and split", () => {
   for (let n = 0; n < 2; n++) {
     assert.equal(result(s).credit("pa-tax-forgiveness"), 200);
     b.paPension = "taxable";
+    b.paLocalTaxablePension = 30000;
     assert.equal(result(s).credit("pa-tax-forgiveness"), 0);
     assert.equal(
       result(s).income.stateTaxes.reduce((t, v) => t + v.netIncomeTax, 0),
       1121,
     );
+    delete b.paLocalTaxablePension;
     b.paPension = "railroad";
     s.filingUnit.adults.reverse();
   }
   b.paPension = "taxable";
+  b.paLocalTaxablePension = 30000;
   const candidates = [...covered(stateBaseCandidates(filed(s, 63500)))];
   assert.equal(candidates[0].bases[0].taxableIncome, 36500);
   assert.deepEqual(

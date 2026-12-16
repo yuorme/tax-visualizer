@@ -30,14 +30,26 @@ export function newYorkPropertyCredit(
   if (resident && input.filingUnit.adults.some(federallyClaimable)) return { amount: 0 };
   const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome));
   if (income > number(params, "agi-maximum", "USD/year")) return { amount: 0 };
+  const unit = input.filingUnit;
+  const minimum = number(params, "same-residence-minimum-months", "months");
+  const maximum = number(params, "property-value-maximum", "USD");
+  if (resident && ((unit.nyResidenceMonths ?? minimum) < minimum || (unit.nyRealPropertyValue ?? 0) > maximum))
+    return { amount: 0 };
   let tax: number;
   if (input.quantities.tenure === "owner") {
-    if (amount(input.quantities.homeValue, "quantities.homeValue") > number(params, "property-value-maximum", "USD"))
+    const home = input.quantities.homeValue;
+    // A statewide default cannot establish the value of a personal parcel.
+    if (
+      (!resident ||
+        input.jurisdictionInputs.northeastLaunchClaims ||
+        (home.status === "available" && home.origin === "User-entered")) &&
+      amount(home, "quantities.homeValue") > maximum
+    )
       return { amount: 0 };
     tax = Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
   } else {
     const months = amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths");
-    if (months < number(params, "same-residence-minimum-months", "months")) return { amount: 0 };
+    if (months < minimum) return { amount: 0 };
     const rent = Math.round(
       amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"),
     );
@@ -66,6 +78,12 @@ export function newYorkPropertyCredit(
       "nyTaxableRental",
       "Confirm the rental was outside public housing and not fully tax exempt (IT-214 line 5, #794)",
     );
+  if (resident && award && !input.jurisdictionInputs.northeastLaunchClaims) {
+    if (unit.nyResidenceMonths === undefined)
+      throw new CoverageError("nyResidenceMonths", "Enter months in one NY residence for IT-214 (#794)");
+    if (unit.nyRealPropertyValue === undefined)
+      throw new CoverageError("nyRealPropertyValue", "Enter the value of all real property owned for IT-214 (#794)");
+  }
   return {
     amount: award,
     evidence:
@@ -99,6 +117,17 @@ export const newYorkCredits: CreditRegistry = {
         : 0;
       return { amount: credit };
     },
+  },
+  // IT-215 line 14 takes the full entry on IT-201 line 40, even when line 39 is zero.
+  "ny-earned-income-v2": {
+    order: 100,
+    scope: "filing-unit",
+    calculate: (environment, { params }) => ({
+      amount: Math.max(
+        0,
+        Math.round(federalEitc(environment, params)) - requiredCredit(environment.entitlements, "ny-household"),
+      ),
+    }),
   },
   "ny-earned-income": {
     order: 100,

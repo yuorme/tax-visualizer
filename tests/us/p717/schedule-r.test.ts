@@ -332,7 +332,8 @@ test("credits gap on positive household-income awards with the applicable issue 
   ] as const) {
     const s = householdScenario(home, 64, wages);
     s.household.monthlyQualifyingRent = 400;
-    if (home === "US-NY") s.filingUnit.nyTaxableRental = true;
+    if (home === "US-NY")
+      Object.assign(s.filingUnit, { nyTaxableRental: true, nyResidenceMonths: 12, nyRealPropertyValue: 0 });
     if (home === "US-OK") s.filingUnit.okEitcReceived = { federal: 0, oklahoma: 0 };
     const filed = filedStateInput(s);
     const schedule = complete(calculateStateSchedule(filed));

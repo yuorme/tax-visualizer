@@ -130,6 +130,12 @@ async function exercise(page) {
       assert.equal(draft().filingUnit.adults[0].nyExemptPension, undefined);
       await topic("Home");
       await level("Advanced");
+      await fill("nyResidenceMonths", 6);
+      await field("nyResidenceMonths").blur();
+      await fill("nyRealPropertyValue", 0);
+      await field("nyRealPropertyValue").blur();
+      assert.equal((await share()).filingUnit.nyResidenceMonths, 6);
+      assert.equal((await share()).filingUnit.nyRealPropertyValue, 0);
       await select("nyTaxableRental", "false");
       assert.equal((await share()).filingUnit.nyTaxableRental, false);
       await fits();
@@ -138,6 +144,9 @@ async function exercise(page) {
       await fill("paTaxablePension-1", 4000);
       await field("paTaxablePension-1").blur();
       assert.equal((await share()).filingUnit.adults[0].paTaxablePension, 4000);
+      await fill("paLocalTaxablePension-1", 0);
+      await field("paLocalTaxablePension-1").blur();
+      assert.equal((await share()).filingUnit.adults[0].paLocalTaxablePension, 0);
       await topic("Home");
       await level("Advanced");
       await fill("householdIncomeLine13", 70000);

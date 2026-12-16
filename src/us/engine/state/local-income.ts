@@ -12,10 +12,21 @@ export function paRetirementCompensation(a: FilingUnit["adults"][number], facts:
     : 0;
 }
 
-// Act 32 follows PA compensation. No additional per-worker levy is due on a distribution.
+export function missingPaLocalPension(unit: FilingUnit, facts: JurisdictionInputs) {
+  return unit.adults.some(a => a.paLocalTaxablePension === undefined && paRetirementCompensation(a, facts) > 0);
+}
+
+// Act 32 follows state compensation. Philadelphia §104 excludes qualifying periodic payments.
+// A rate alone cannot distinguish the two. Price the missing portion separately from worker fees.
 export function paRetirementEit(data: StateContext["data"], jurisdictionInputs: JurisdictionInputs, unit: FilingUnit) {
   if (data.jurisdiction !== "US-PA") return 0;
-  const taxable = decimalSum(...unit.adults.map(a => paRetirementCompensation(a, jurisdictionInputs)));
+  const taxable = decimalSum(
+    ...unit.adults.map(
+      a =>
+        a.paLocalTaxablePension ??
+        (jurisdictionInputs.paExcludeLocalPension ? 0 : paRetirementCompensation(a, jurisdictionInputs)),
+    ),
+  );
   return taxable ? incomeComponent(data, jurisdictionInputs, "city", taxable) : 0;
 }
 

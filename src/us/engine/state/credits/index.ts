@@ -40,7 +40,7 @@ export const stateCreditCoverage = {
     "Eligible-SSN flags otherwise mean timely ITINs where a state permits them; dependent qualification flags attest to all unrepresented qualifying-child facts.",
     "Deferred care programs use the entered payments, benefits and household facts. Nebraska’s parent credit can require a coverage gap even with no expenses (#669).",
     "CA launch renters occupy ordinary taxable property and claim no homeowners exemption or possessory-interest tax.",
-    "Owners occupy one principal home all year; qualifying rental months concern one principal residence. No other household members, separately owned property or special assessments. NY renters confirm IT-214 line 5 for a positive claim.",
+    "Assume one principal home, no other household members or special assessments. For a personal IT-214 award, confirm months at one NY residence and the value of all real property owned. Renters also confirm line 5.",
     "NY qualifying rent is the out-of-pocket adjusted rent from the common housing inputs; ACS gross rent remains an estimated proxy. Owner taxes are already net of STAR; no additional STAR award is manufactured.",
     "DC Schedule H requires full-year ownership or tenancy. DC tenants who moved can enter prior rental months. Subsidized tenants need a taxable private rental and their annual supplement. The general child-credit default is an estimated zero pending final forms.",
   ],

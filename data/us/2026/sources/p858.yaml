@@ -50,7 +50,21 @@ p858-ny-it221:
 p858-ny-it221i:
   label: IT-221 instructions, line 11 proration
   publisher: New York State Department of Taxation and Finance
-  vintage: "2025"
-  url: https://www.tax.ny.gov/pdf/current_forms/it/it221i.pdf
+  vintage: "2026"
+  url: https://www.tax.ny.gov/forms/current-forms/it/it221i.htm
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p858-ny-table:
+  label: IT-201 resident tax table
+  publisher: New York State Department of Taxation and Finance
+  vintage: "2026"
+  url: https://www.tax.ny.gov/pit/file/tax-tables/it201i-2026.htm
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p858-ny-it215:
+  label: IT-215 earned income credit
+  publisher: New York State Department of Taxation and Finance
+  vintage: "2026"
+  url: https://www.tax.ny.gov/pdf/current_forms/it/it215_fill_in.pdf
   retrievedOn: "2026-12-15"
   publicationStatus: final

@@ -49,6 +49,10 @@ const workerSchema = z.strictObject({
   nyIneligiblePension: nonnegativeSchema.optional(),
   nyDisabilityLine5: nonnegativeSchema.optional(),
   nyDisabilityPay: nonnegativeSchema.optional(),
+  nyDisabilityOverlap: nonnegativeSchema.optional(),
+  disabilityLine1h: nonnegativeSchema.optional(),
+  disabilityPayrollExempt: z.boolean().optional(),
+  paLocalTaxablePension: nonnegativeSchema.optional(),
   paTaxablePension: nonnegativeSchema.optional(),
   nyPension: z.enum(["ordinary", "exempt", "railroad", "military", "ineligible", "unclassified"]).optional(),
   // Own qualifying payments received after the line 29 birthday, before the individual cap.
@@ -371,6 +375,8 @@ export const filingUnitSchema = z
     vtVeteran: z.boolean().optional(),
     meDisabledVeteran: z.boolean().optional(),
     nyTaxableRental: z.boolean().optional(),
+    nyResidenceMonths: nonnegativeSchema.int().max(12).optional(),
+    nyRealPropertyValue: nonnegativeSchema.optional(),
     maTaxableRental: z.boolean().optional(),
     mdPensionDisability: z.boolean().optional(),
     mdRtcEligible: z.boolean().optional(),
@@ -621,6 +627,23 @@ export const filingUnitSchema = z
       const pension = adult.annualQualifyingPension ?? 0;
       const exempt = adult.nyExemptPension ?? 0;
       const ineligible = adult.nyIneligiblePension ?? 0;
+      const paCompensation = adult.paPension === "taxable" ? pension : (adult.paTaxablePension ?? 0);
+      if (
+        adult.paLocalTaxablePension !== undefined &&
+        (!(adult.paPension === "ordinary" || adult.paPension === "taxable") ||
+          adult.paLocalTaxablePension > paCompensation)
+      )
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "paLocalTaxablePension"],
+          message: "Enter only the locally taxable part of PA retirement compensation",
+        });
+      if ((adult.disabilityLine1h ?? 0) > (adult.nyDisabilityPay ?? pension))
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "disabilityLine1h"],
+          message: "Include line 1h disability payments in total retirement pay",
+        });
       if (adult.paTaxablePension !== undefined && (adult.paPension !== "ordinary" || adult.paTaxablePension > pension))
         ctx.addIssue({
           code: "custom",
@@ -638,6 +661,8 @@ export const filingUnitSchema = z
         });
       if (
         (adult.nyDisabilityPay ?? 0) > pension - exempt ||
+        (adult.nyDisabilityOverlap !== undefined &&
+          (adult.nyPension !== "ordinary" || adult.nyDisabilityOverlap > pension - exempt - ineligible)) ||
         (adult.nyDisabilityLine5 ?? 0) > (adult.nyDisabilityPay ?? pension - exempt) ||
         ((adult.nyDisabilityLine5 !== undefined || adult.nyDisabilityPay !== undefined) &&
           adult.nyPension !== "ordinary" &&

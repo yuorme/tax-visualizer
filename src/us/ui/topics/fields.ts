@@ -637,7 +637,11 @@ export function fieldsFor(
       ],
       v => {
         const next = v === "renter" ? "renter" : "owner";
-        if (next !== s.tenure) delete s.filingUnit.nyTaxableRental;
+        if (next !== s.tenure) {
+          delete s.filingUnit.nyTaxableRental;
+          delete s.filingUnit.nyResidenceMonths;
+          delete s.filingUnit.nyRealPropertyValue;
+        }
         if (s.home === "US-PA" && next !== s.tenure) {
           delete s.homeOverrides?.pa1000?.qualifyingRentPaid;
           delete s.homeOverrides?.pa1000?.qualifyingPropertyTaxPaid;
@@ -1282,6 +1286,26 @@ export function fieldsFor(
           "Select No for a tax-exempt landlord or any federal or state rent subsidy.",
         );
     }
+    if (includes("US-NY")) {
+      numeric(
+        "nyResidenceMonths",
+        "NY months in one residence",
+        "months",
+        unit.nyResidenceMonths,
+        undefined,
+        v => setOptional(unit, "nyResidenceMonths", v),
+        "For IT-214, count the longest time you lived in the same New York residence during the year.",
+      );
+      numeric(
+        "nyRealPropertyValue",
+        "NY claim, total real property value (USD)",
+        "money",
+        unit.nyRealPropertyValue,
+        undefined,
+        v => setOptional(unit, "nyRealPropertyValue", v),
+        "For IT-214, enter the current market value of all real property owned, including your home, other buildings and land. Renters with no property enter zero.",
+      );
+    }
     if (includes("US-NY") && s.tenure === "renter")
       choice(
         "nyTaxableRental",
@@ -1683,7 +1707,11 @@ export function fieldsFor(
             delete adult.nyIneligiblePension;
             delete adult.nyDisabilityPay;
             delete adult.nyDisabilityLine5;
+            delete adult.nyDisabilityOverlap;
             delete adult.paTaxablePension;
+            delete adult.paLocalTaxablePension;
+            delete adult.disabilityLine1h;
+            delete adult.disabilityPayrollExempt;
             delete adult.nyPension;
             delete adult.nyAfterBirthday;
             delete adult.paPension;
@@ -1758,7 +1786,11 @@ export function fieldsFor(
             delete adult.nyIneligiblePension;
             delete adult.nyDisabilityPay;
             delete adult.nyDisabilityLine5;
+            delete adult.nyDisabilityOverlap;
             delete adult.paTaxablePension;
+            delete adult.paLocalTaxablePension;
+            delete adult.disabilityLine1h;
+            delete adult.disabilityPayrollExempt;
             delete adult.nyPension;
             delete adult.paPension;
             delete adult.nyAfterBirthday;
@@ -2027,13 +2059,17 @@ export function fieldsFor(
               // Pending fields were bound before applying this batch's amount edit.
               if ((regional || portion) && adult.annualQualifyingPension !== pension) return;
               if (v && portion) delete adult[portion];
-              if (key === "paPension" && v !== "ordinary") delete adult.paTaxablePension;
+              if (key === "paPension" && v !== adult.paPension) {
+                delete adult.paTaxablePension;
+                delete adult.paLocalTaxablePension;
+              }
               if (key === "nyPension" && v !== adult.nyPension) {
                 delete adult.nyAfterBirthday;
                 delete adult.nyExemptPension;
                 delete adult.nyIneligiblePension;
                 delete adult.nyDisabilityPay;
                 delete adult.nyDisabilityLine5;
+                delete adult.nyDisabilityOverlap;
               }
               if (key === "scPension" && v !== "ordinary") delete adult.scMilitaryPortion;
               if (key === "orPension" && v !== "federal") {
@@ -2128,15 +2164,40 @@ export function fieldsFor(
             "Enter the sum of IT-221 lines 2 through 4 before the income limit. Enter zero if ineligible. Permanent total disability at retirement and the employer retirement age test apply.",
           ],
           [
+            "disabilityLine1h",
+            "Federal disability pay on Form 1040 line 1h",
+            "Enter taxable employer disability retirement through minimum retirement age, or zero after that age. Include it in the pension total only once, outside payroll wages.",
+          ],
+          [
+            "nyDisabilityOverlap",
+            "NY disability exclusion also eligible for line 29",
+            "Enter the part of this earner’s IT-221 line 11 already in qualifying line 29 payments before the cap. Enter zero for separate payments.",
+          ],
+          [
+            "paLocalTaxablePension",
+            "PA locally taxable retirement pay",
+            "Enter the part of PA taxable compensation subject to local income tax. Act 32 generally uses PA compensation. Exclude qualifying periodic retirement payments in Philadelphia. Enter zero if fully excluded.",
+          ],
+          [
             "paTaxablePension",
             "PA taxable portion",
-            "Enter taxable compensation after cost recovery, including taxable deferred compensation. The balance is exempt. Only the taxable portion adds to local earned income.",
+            "Enter taxable compensation after cost recovery, including taxable deferred compensation. The balance is exempt. Enter the local amount separately.",
           ],
         ] as const) {
-          const active = () =>
-            key === "paTaxablePension"
-              ? adult.paPension === "ordinary"
-              : adult.nyPension === "ordinary" || (key.startsWith("nyDisability") && adult.nyPension === "ineligible");
+          const active = () => {
+            if (key === "paLocalTaxablePension") return adult.paPension === "taxable" || !!adult.paTaxablePension;
+            if (key === "paTaxablePension") return adult.paPension === "ordinary";
+            if (key === "disabilityLine1h")
+              return (
+                adult.nyPension === "ordinary" ||
+                adult.nyPension === "ineligible" ||
+                adult.disabilityLine1h !== undefined
+              );
+            if (key === "nyDisabilityOverlap") return adult.nyPension === "ordinary" && !!adult.nyDisabilityLine5;
+            return (
+              adult.nyPension === "ordinary" || (key.startsWith("nyDisability") && adult.nyPension === "ineligible")
+            );
+          };
           if (!active()) continue;
           numeric(
             key + "-" + n,
@@ -2147,11 +2208,32 @@ export function fieldsFor(
             v => {
               if (!active() || adult.annualQualifyingPension !== pension) return;
               if (v !== undefined && v > pension) throw new Error("The portion cannot exceed the pension.");
+              if (key === "paTaxablePension" && v !== adult[key]) delete adult.paLocalTaxablePension;
+              if (key === "disabilityLine1h" && v !== adult[key]) delete adult.disabilityPayrollExempt;
+              if ((key === "nyDisabilityPay" || key === "nyDisabilityLine5") && v !== adult[key])
+                delete adult.nyDisabilityOverlap;
               setOptional(adult, key, v);
             },
             hint,
           );
         }
+        if (adult.disabilityLine1h)
+          choice(
+            `disabilityPayrollExempt-${n}`,
+            `Earner ${n} disability pay exempt from payroll taxes`,
+            adult.disabilityPayrollExempt?.toString(),
+            "Unconfirmed",
+            [
+              ["true", "Yes"],
+              ["false", "No"],
+            ],
+            v => {
+              if (adult.disabilityLine1h)
+                setOptional(adult, "disabilityPayrollExempt", v === "" ? undefined : v === "true");
+            },
+            "Confirm the payroll exclusion, for example when all payments were after six full calendar months following the last month worked.",
+            true,
+          );
       }
       if (pension && adult.nyPension === "ordinary")
         numeric(
@@ -2165,7 +2247,7 @@ export function fieldsFor(
             if (v !== undefined && v > pension) throw new Error("Include these payments in the annual pension.");
             setOptional(adult, "nyAfterBirthday", v);
           },
-          "If you reached age 59½ during the year, enter only qualifying private payments after that birthday. Exclude amounts already claimed on IT-221. Enter zero if you reached it later. Leave blank for a full year above the qualifying age.",
+          "If you reached age 59½ during the year, enter only qualifying private payments after that birthday. Include overlap with IT-221 and identify it separately. Enter zero if you reached it later. Leave blank for a full year above the qualifying age.",
         );
       if (pension && adult.scPension === "ordinary")
         numeric(

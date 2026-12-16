@@ -4,6 +4,7 @@ import type { JurisdictionInputs } from "../../contracts/stages.ts";
 import type { Covered, Jurisdiction } from "../../contracts/values.ts";
 import { benefitStatements } from "../federal/seniors.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
+import { missingPaLocalPension } from "./local-income.ts";
 
 export type PensionKey = "mePension" | "maPension" | "vtPension" | "nyPension" | "paPension";
 const pensionKeys: Partial<Record<Jurisdiction, PensionKey>> = {
@@ -33,16 +34,37 @@ export function missingNyPayments(u: FilingUnit, inputs: JurisdictionInputs, age
   );
 }
 
+function possibleDisability(a: FilingUnit["adults"][number], age?: number) {
+  if (
+    age === undefined ||
+    a.age >= age ||
+    (a.nyPension && !["ordinary", "ineligible", "unclassified"].includes(a.nyPension)) ||
+    a.nyDisabilityPay === 0 ||
+    a.nyDisabilityLine5 !== undefined
+  )
+    return 0;
+  return a.nyDisabilityPay ?? decimalSum(a.annualQualifyingPension ?? 0, -(a.nyExemptPension ?? 0));
+}
+
 export function missingNyDisability(u: FilingUnit, age?: number) {
+  return u.adults.some(a => possibleDisability(a, age) > 0);
+}
+
+// A zero NY liability does not bound the federal and state refundable credits. For a household
+// also price the pre-retirement, payroll-exempt endpoint. Filed returns already supply federal lines.
+export function nyDisabilityScenario(s: UsScenario, age: number) {
+  const adults = s.filingUnit.adults.map(a => {
+    const pay = possibleDisability(a, age);
+    return pay && a.disabilityLine1h === undefined ? { ...a, disabilityLine1h: pay, disabilityPayrollExempt: true } : a;
+  });
+  return { ...s, filingUnit: { ...s.filingUnit, adults } };
+}
+
+export function missingNyOverlap(unit: FilingUnit, age?: number) {
   return (
     age !== undefined &&
-    u.adults.some(
-      a =>
-        a.age < age &&
-        (a.nyPension === "ordinary" || a.nyPension === "ineligible") &&
-        (a.annualQualifyingPension ?? 0) > (a.nyExemptPension ?? 0) &&
-        a.nyDisabilityPay !== 0 &&
-        a.nyDisabilityLine5 === undefined,
+    unit.adults.some(
+      a => a.age < age && a.nyPension === "ordinary" && a.nyDisabilityLine5 && a.nyDisabilityOverlap === undefined,
     )
   );
 }
@@ -60,6 +82,13 @@ export function vermontVeterans(u: FilingUnit) {
   const minimum = confirmed || Number(!!u.vtVeteran && unanswered > 0);
   return { minimum, maximum: u.vtVeteran === false ? confirmed : confirmed + unanswered };
 }
+
+const reasons: Record<string, string> = {
+  paLocalTaxablePension: "Enter locally taxable retirement pay after Philadelphia exclusions (#696)",
+  nyDisabilityOverlap: "Enter the IT-221 exclusion also eligible for line 29 (#696)",
+  nyDisabilityLine5: "Enter IT-221 line 5 or zero if ineligible and identify federal disability pay (#696)",
+  nyAfterBirthday: "Enter qualifying payments received after the NY half birthday (#696)",
+};
 
 // Higher net benefits reduce all three refundable claims and Maine's pension deduction.
 // Reprice the complete election at both ends, including the cash property bill outside its score.
@@ -81,6 +110,8 @@ export function priceNortheast<T>(
   const pension = unresolvedPension(u, inputs, key);
   const payments = missingNyPayments(u, inputs, nyAge);
   const disability = missingNyDisability(u, disabilityAge);
+  const overlap = missingNyOverlap(u, disabilityAge);
+  const local = code === "US-PA" && missingPaLocalPension(u, inputs);
   const bill = inputs.annualOwnerTax;
   const gross =
     household?.home === code &&
@@ -115,17 +146,21 @@ export function priceNortheast<T>(
     ...(pension && { ordinaryPrivatePension: true }),
   };
   const baseline = price(common);
-  if (baseline.status === "incomplete" || (!pension && !payments && !disability && !gross && !claims.length))
+  if (
+    baseline.status === "incomplete" ||
+    (!pension && !payments && !disability && !overlap && !local && !gross && !claims.length)
+  )
     return baseline;
   const variants: JurisdictionInputs[] = [common];
-  if (pension || payments || disability) {
+  if (pension || payments || disability || overlap) {
     variants.push({ ...inputs, northeastPensionBound: "exempt", northeastClaimBound: "common" });
     if (code === "US-ME" || code === "US-NY" || code === "US-PA")
       variants.push({ ...inputs, northeastPensionBound: "taxable", northeastClaimBound: "common" });
   }
+  if (local) variants.push(...variants.map(v => ({ ...v, paExcludeLocalPension: true })));
   if (gross) variants.push(...variants.map(v => ({ ...v, annualOwnerTax: { ...bill, value: 0 } })));
   // A small PA-1000 range can combine with a pension or bill difference.
-  if (claims.length || (code === "US-PA" && (pension || gross)))
+  if (claims.length || (code === "US-PA" && (pension || local || gross)))
     variants.push(
       ...variants.flatMap(v => [
         { ...v, northeastClaimBound: "minimum" as const },
@@ -147,6 +182,8 @@ export function priceNortheast<T>(
         ...(pension ? [key] : []),
         ...(payments ? ["nyAfterBirthday"] : []),
         ...(disability ? ["nyDisabilityLine5"] : []),
+        ...(overlap ? ["nyDisabilityOverlap"] : []),
+        ...(local ? ["paLocalTaxablePension"] : []),
         ...(gross ? ["annualPropertyBill"] : []),
         ...claims,
       ];
@@ -155,13 +192,8 @@ export function priceNortheast<T>(
         gaps: paths.map(path => ({
           path,
           reason:
-            path === "nyDisabilityLine5"
-              ? "Enter IT-221 line 5 or zero if ineligible (#696)"
-              : path === "nyAfterBirthday"
-                ? "Enter qualifying payments received after the NY half birthday (#696)"
-                : path === key
-                  ? "Identify the pension class (#696)"
-                  : `Confirm ${path} for the state return (#794)`,
+            reasons[path] ??
+            (path === key ? "Identify the pension class (#696)" : `Confirm ${path} for the state return (#794)`),
         })),
       };
     }

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
@@ -8,8 +9,9 @@ import { createStateCreditCalculator } from "../../../src/us/engine/state/credit
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { wholeDollarScenario } from "../../../src/us/ui/wages/draft.ts";
 import { entry, input, complete as unwrap } from "../p6c-sc/helpers.ts";
-import { complete, household, year } from "../p414-midwest/production.ts";
+import { child, complete, household, year } from "../p414-midwest/production.ts";
 import golden from "./review.json" with { type: "json" };
+import round2 from "./round2.json" with { type: "json" };
 
 const ny = "US-NY",
   pa = "US-PA";
@@ -95,6 +97,7 @@ for (const path of ["household", "saved", "filed"]) {
         const s = household(pa, { wages: [wages], adultAge: 70, entries: noRent, overrides: local });
         Object.assign(s.filingUnit.adults[0], {
           annualQualifyingPension: pension,
+          paLocalTaxablePension: taxable,
           ...(mixed ? { paPension: "ordinary", paTaxablePension: taxable } : { paPension: "taxable" }),
         });
         if (path === "filed") {
@@ -114,7 +117,7 @@ for (const path of ["household", "saved", "filed"]) {
     Object.assign(a, { annualQualifyingPension: 14000, nyPension: "ordinary", legallyBlind: true });
     if (path === "filed") assert.equal(calculateStateBase(filed(s, 14000)).status, "incomplete");
     else gap(restore(s), /nyDisability/);
-    Object.assign(a, { nyDisabilityLine5: golden.nyDisability[0] });
+    Object.assign(a, { nyDisabilityLine5: golden.nyDisability[0], disabilityLine1h: 0 });
     if (path === "filed") {
       const x = filed(s, 14000);
       assert.equal(unwrap(calculateStateBase(x))[0].taxableIncome, golden.nyDisability[1]);
@@ -127,7 +130,7 @@ for (const path of ["household", "saved", "filed"]) {
     if (path === "filed") assert.equal(credits(filed(s, 3000)).status, "incomplete");
     else gap(restore(s), /nyTaxableRental/);
     for (const taxable of [false, true]) {
-      Object.assign(s.filingUnit, { nyTaxableRental: taxable });
+      Object.assign(s.filingUnit, { nyTaxableRental: taxable, nyResidenceMonths: 12, nyRealPropertyValue: 0 });
       assert.equal(
         path === "filed" ? unwrap(credits(filed(s, 3000))).netIncomeTax : total(restore(s)),
         golden.nyRental[Number(taxable)],
@@ -304,7 +307,12 @@ test("PA taxable distribution affects EIT and Schedule A but leaves fee, FICA an
     overrides: { annualPropertyBill: 1000, cityEffectivePercentOfGross: 1.1, paCityIncomeTaxPercentOfGross: 1 },
   });
   const a = s.filingUnit.adults[0];
-  Object.assign(a, { annualQualifyingPension: 30000, paPension: "ordinary", paTaxablePension: 15000 });
+  Object.assign(a, {
+    annualQualifyingPension: 30000,
+    paPension: "ordinary",
+    paTaxablePension: 15000,
+    paLocalTaxablePension: 15000,
+  });
   const r = complete(saved(s), data(s));
   assert.equal(r.tax("city-income"), 700);
   assert.equal(r.tax("pa-employee-unemployment"), 50000 * (0.07 / 100));
@@ -328,6 +336,7 @@ test("PA mixed spouse on split Schedule SP, with the worker order reversed", () 
     annualQualifyingPension: 30000,
     paPension: "ordinary",
     paTaxablePension: 15000,
+    paLocalTaxablePension: 15000,
   });
   for (let n = 0; n < 2; n++) {
     const r = saved(s);
@@ -354,6 +363,7 @@ test("PA split working credit follows taxable compensation including the mixed a
     annualQualifyingPension: 4000,
     paPension: "ordinary",
     paTaxablePension: 2000,
+    paLocalTaxablePension: 2000,
   });
   const x = filed(saved(s), 25000);
   x.federal.lines = { ...x.federal.lines, earnedIncomeCredit: 664 };
@@ -376,4 +386,254 @@ test("NY fully exempt and ineligible portions leave less than the private cap", 
   });
   assert.equal(unwrap(calculateStateBase(filed(saved(s), 120000)))[0].subtractions, 23000);
   assert.equal(complete(saved(s), data(s)).income.stateReturn.bases[0].taxableIncome, 89000);
+});
+
+for (const path of ["household", "saved", "filed", "candidate"]) {
+  const restore = (s: UsScenario) => (path === "saved" ? saved(s) : s);
+  const direct = path === "filed" || path === "candidate";
+  function state(x: ReturnType<typeof filed>) {
+    const base =
+      path === "candidate" ? [...unwrap(stateBaseCandidates(x))][0].bases[0] : unwrap(calculateStateBase(x))[0];
+    const schedule = unwrap(calculateStateSchedule({ ...x, base }));
+    return {
+      base,
+      tax: unwrap(createStateCreditCalculator({ federalData: year.federal })({ ...x, base, schedule })).netIncomeTax,
+    };
+  }
+  test("IT-215 line 14 and federal line 1h " + path, () => {
+    const s = household(ny, { wages: [0], adultAge: 55, entries: noRent });
+    const a = s.filingUnit.adults[0];
+    Object.assign(a, {
+      legallyBlind: true,
+      annualQualifyingPension: 9000,
+      nyPension: "ordinary",
+      nyDisabilityPay: 9000,
+      nyDisabilityLine5: 5200,
+      disabilityLine1h: 9000,
+      disabilityPayrollExempt: true,
+    });
+    if (direct) {
+      const x = filed(s, 9000);
+      x.federal.lines = { ...x.federal.lines, earnedIncomeCredit: round2.eic.federal };
+      assert.equal(state(x).tax, -round2.eic.ny);
+    } else {
+      const r = restore(s);
+      assert.equal(total(r), round2.eic.total);
+      const ret = complete(r, data(r)).income.federal;
+      assert.equal(ret.earnedIncomeCredit, round2.eic.federal);
+      assert.equal(ret.adjustedGrossIncome, 9000);
+      assert.equal(ret.additionalLines.earnedIncome, 9000);
+      Object.assign(a, { disabilityPayrollExempt: undefined });
+      gap(restore(s), /disabilityPayrollExempt/);
+      Object.assign(a, { disabilityLine1h: undefined });
+      gap(restore(s), /disabilityLine1h/);
+      Object.assign(a, { disabilityLine1h: 0 });
+      assert.equal(total(restore(s)), 0);
+    }
+  });
+  test("IT-221 overlap with line 29 " + path, () => {
+    const s = household(ny, { wages: [0], adultAge: 61, entries: noRent });
+    const a = s.filingUnit.adults[0];
+    Object.assign(a, {
+      annualQualifyingPension: 18000,
+      nyPension: "ordinary",
+      nyIneligiblePension: 11000,
+      nyDisabilityPay: 7000,
+      nyDisabilityLine5: 5200,
+      nyDisabilityOverlap: 2200,
+      disabilityLine1h: 0,
+    });
+    const r = restore(s);
+    const result = direct ? state(filed(r, 18000)) : undefined;
+    const base = result?.base ?? complete(r, data(r)).income.stateReturn.bases[0];
+    assert.equal(base.subtractions, round2.overlap.subtraction);
+    assert.equal(base.taxableIncome, 3000);
+    assert.equal(result ? result.tax : total(r), result ? round2.overlap.state : round2.overlap.total);
+    Object.assign(a, { nyDisabilityOverlap: 0 });
+    assert.equal(
+      direct
+        ? state(filed(s, 18000)).base.subtractions
+        : complete(restore(s), data(s)).income.stateReturn.bases[0].subtractions,
+      9200,
+    );
+    Object.assign(a, { nyDisabilityOverlap: undefined });
+    if (direct)
+      assert.match(
+        JSON.stringify(
+          path === "candidate" ? stateBaseCandidates(filed(s, 18000)) : calculateStateBase(filed(s, 18000)),
+        ),
+        /nyDisabilityOverlap/,
+      );
+    else gap(restore(s), /nyDisabilityOverlap/);
+  });
+  for (const tenure of ["owner", "renter"] as const)
+    test("IT-214 residence and all property " + tenure + " " + path, () => {
+      const owner = tenure === "owner";
+      const s = household(ny, {
+        wages: [0],
+        adultAge: 70,
+        tenure,
+        entries: owner ? { homeValue: 80000 } : { monthlyQualifyingRent: 400 },
+        overrides: owner ? { annualPropertyBill: 1000 } : {},
+      });
+      Object.assign(s.filingUnit.adults[0], { annualQualifyingPension: 3000, nyPension: "ordinary" });
+      const bill = owner ? 1000 : 0;
+      const amount = () => (direct ? state(filed(s, 3000)).tax + bill : total(restore(s)));
+      Object.assign(s.filingUnit, {
+        nyTaxableRental: true,
+        nyResidenceMonths: owner ? 5 : 12,
+        nyRealPropertyValue: owner ? 80000 : 100000,
+      });
+      assert.equal(amount(), round2[tenure][0]);
+      if (owner && direct) {
+        const x = filed(s, 3000);
+        const itemized = { ...x, elections: { ...x.elections, state: "itemized" as const } };
+        assert.equal(unwrap(calculateStateBase(itemized))[0].returnLines.realEstateTaxDeduction, bill);
+      }
+      Object.assign(s.filingUnit, { nyResidenceMonths: 6, nyRealPropertyValue: 85000 });
+      assert.equal(amount(), round2[tenure][1]);
+      Object.assign(s.filingUnit, { nyRealPropertyValue: 85001 });
+      assert.equal(amount(), bill);
+      for (const key of ["nyResidenceMonths", "nyRealPropertyValue"]) {
+        Object.assign(s.filingUnit, { nyResidenceMonths: 6, nyRealPropertyValue: 85000, [key]: undefined });
+        if (direct) assert.match(JSON.stringify(credits(filed(s, 3000))), new RegExp(key));
+        else gap(restore(s), new RegExp(key));
+      }
+    });
+  test("Philadelphia periodic retirement " + path, () => {
+    const s = household(pa, {
+      wages: [50000],
+      adultAge: 70,
+      entries: noRent,
+      overrides: { cityEffectivePercentOfGross: 3.735, countyEffectivePercentOfGross: 0 },
+    });
+    const a = s.filingUnit.adults[0];
+    Object.assign(a, {
+      annualQualifyingPension: 30000,
+      paPension: "ordinary",
+      paTaxablePension: 15000,
+      paLocalTaxablePension: 0,
+    });
+    const r = restore(s);
+    if (direct) {
+      assert.equal(state(filed(r, 80000)).tax, round2.phila.state);
+      Object.assign(a, { paLocalTaxablePension: undefined });
+      const x = filed(s, 80000);
+      assert.match(
+        JSON.stringify(path === "candidate" ? stateBaseCandidates(x) : calculateStateBase(x)),
+        /paLocalTaxablePension/,
+      );
+    } else {
+      assert.equal(total(r), round2.phila.total);
+      const result = complete(r, data(r));
+      assert.equal(result.tax("city-income"), round2.phila.city);
+      assert.equal(result.income.estimatedStateLocalIncomeTaxPaid.value, round2.phila.city + round2.phila.state);
+      assert.ok(r.homeOverrides);
+      const owner = {
+        ...r,
+        tenure: "owner" as const,
+        household: { annualMortgageInterest: 30000, annualMiles: 0, annualTaxableSpending: 0 },
+        homeOverrides: { ...r.homeOverrides, annualPropertyBill: 1000 },
+      };
+      const itemized = complete(owner, data(owner)).income;
+      assert.equal(itemized.elections.federal, "itemized-income-tax");
+      assert.equal(itemized.estimatedStateLocalIncomeTaxPaid.value, round2.phila.payment);
+      assert.equal(itemized.federal.allowedSalt, round2.phila.payment + 1000);
+      Object.assign(a, { paLocalTaxablePension: undefined });
+      gap(restore(s), /paLocalTaxablePension/);
+    }
+  });
+}
+
+test("NY unconfirmed disability changes EIC even when no NY tax remains", () => {
+  const s = household(ny, { wages: [0], adultAge: 55, entries: noRent });
+  Object.assign(s.filingUnit.adults[0], { annualQualifyingPension: 9000, nyPension: "ordinary", legallyBlind: true });
+  gap(saved(s), /nyDisability/);
+  delete s.filingUnit.adults[0].nyPension;
+  gap(saved(s), /nyPension/);
+});
+
+test("NY line 1h on either spouse counts toward the work-related care limit without payroll", () => {
+  const s = household(ny, {
+    wages: [0, 5000],
+    status: "married-filing-jointly",
+    adultAge: 55,
+    entries: noRent,
+    dependents: [child(6)],
+  });
+  Object.assign(s.filingUnit.adults[0], {
+    annualQualifyingPension: 9000,
+    nyPension: "ordinary",
+    nyDisabilityPay: 9000,
+    nyDisabilityLine5: 5200,
+    disabilityLine1h: 2000,
+    disabilityPayrollExempt: true,
+  });
+  s.filingUnit.dependentCare = {
+    persons: [{ personId: s.filingUnit.dependents[0].id, ageAtCare: 6, netExpenses: 3000 }],
+    excludedDependentCareBenefits: 0,
+  };
+  for (let i = 0; i < 2; i++) {
+    const r = complete(saved(s), data(s));
+    assert.equal(r.income.federal.additionalLines.careExpenseBasis, round2.care.basis);
+    assert.equal(r.income.federal.additionalLines.earnedIncome, round2.care.earnings);
+    assert.equal(r.income.federal.additionalChildTaxCredit, round2.care.actc);
+    assert.equal(r.tax("federal-social-security"), round2.care.socialSecurity);
+    assert.equal(r.credit("ny-dependent-care-2026"), round2.care.credit);
+    s.filingUnit.adults.reverse();
+  }
+});
+
+test("PA local compensation uncertainty combines with the rebate in both orders", () => {
+  const s = household(pa, {
+    wages: [0, 0],
+    status: "married-filing-jointly",
+    adultAge: 70,
+    overrides: { ...local, pa1000: { qualifyingRentPaid: 60 } },
+  });
+  const [a, b] = s.filingUnit.adults;
+  Object.assign(a, { annualQualifyingPension: 300, paPension: "taxable" });
+  Object.assign(b, { annualQualifyingPension: 5000, paPension: "taxable", paLocalTaxablePension: 0 });
+  for (let i = 0; i < 2; i++) {
+    a.annualQualifyingPension = 300;
+    assert.equal(total(saved(s)), 3);
+    a.annualQualifyingPension = 301;
+    gap(saved(s), /paLocalTaxablePension/);
+    assert.equal(calculateStateBase(filed(s, 5301)).status, "incomplete");
+    s.filingUnit.adults.reverse();
+  }
+});
+
+test("NY resident table first bracket, all printed bands and filing columns", () => {
+  const source = readFileSync(
+    new URL("../../../docs/verification/2026/sources/p858-ny-table.txt", import.meta.url),
+    "utf8",
+  );
+  const rows = source
+    .split("## New York City Tax Table")[0]
+    .split("\n")
+    .filter(line => /^\d[\d,]* \| [\d,]+ \| [\d,]+ \| [\d,]+ \| [\d,]+$/.test(line))
+    .map(line => line.replaceAll(",", "").split(" | ").map(Number));
+  for (const [status, limit, column] of [
+    ["single", 8500, 2],
+    ["married-filing-jointly", 17150, 3],
+    ["head-of-household", 12800, 4],
+  ] as const) {
+    const x = filed(
+      household(ny, { status, wages: status === "married-filing-jointly" ? [30000, 0] : [30000], entries: noRent }),
+      30000,
+    );
+    const [base] = unwrap(calculateStateBase(x));
+    let next = 0;
+    for (const row of rows) {
+      if (row[0] >= limit) break;
+      assert.equal(row[0], next);
+      next = row[1];
+      for (const taxableIncome of [row[0], row[1] - 1]) {
+        const tax = unwrap(calculateStateSchedule({ ...x, base: { ...base, taxableIncome } }));
+        assert.equal(tax.taxBeforeCredits, row[column], status + " " + taxableIncome);
+      }
+    }
+    assert.equal(next, limit);
+  }
 });

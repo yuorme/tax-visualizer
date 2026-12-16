@@ -12,9 +12,10 @@ import {
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { createStateCreditCalculator } from "../../../credits/index.ts";
 import { massachusettsLowIncome } from "../../../credits/regions/ne/common.ts";
-import { paRetirementEit } from "../../../local-income.ts";
+import { missingPaLocalPension, paRetirementEit } from "../../../local-income.ts";
 import {
   missingNyDisability,
+  missingNyOverlap,
   missingNyPayments,
   nyPaymentWindow,
   type PensionKey,
@@ -78,7 +79,15 @@ export function filedRetirement(formula: StateBaseFormula, key: PensionKey): Sta
     const benefits = key === "mePension" && benefitStatements(input.filingUnit).some(b => b.nontaxable === undefined);
     const ny = key === "nyPension";
     const disabilityAge = ny ? number(context.program.params, "disability-age-under", "years") : undefined;
-    if (!unknown && !benefits && !partial && !missingNyDisability(input.filingUnit, disabilityAge))
+    const local = key === "paPension" && missingPaLocalPension(input.filingUnit, j);
+    if (
+      !unknown &&
+      !benefits &&
+      !partial &&
+      !local &&
+      !missingNyOverlap(input.filingUnit, disabilityAge) &&
+      !missingNyDisability(input.filingUnit, disabilityAge)
+    )
       return formula(context);
     if (ny || key === "paPension") {
       // Hold the supplied federal lines and deduction pair fixed. Reconcile the
@@ -310,13 +319,23 @@ export function newYorkSubtraction(input: StateBaseInput, params: Fields) {
     const line5 = pay ? Math.round(a.nyDisabilityLine5 ?? (best ? limit : 0)) : 0;
     if (line5 > Math.round(limit))
       throw new CoverageError("nyDisabilityLine5", "Check IT-221 line 5 against the weekly limit");
-    return { exempt, remaining, eligible, line5, pay: line5 ? pay : 0 };
+    return { exempt, remaining, eligible, line5, pay: line5 ? pay : 0, overlap: a.nyDisabilityOverlap };
   });
   const totalPay = decimalSum(...portions.map(p => p.pay));
   const allowed = Math.max(0, decimalSum(...portions.map(p => p.line5), -excess));
   const amounts = portions.map(p => {
     const disability = totalPay ? Math.round((allowed * p.pay) / totalPay) : 0;
-    return decimalSum(p.exempt, Math.min(cap, p.remaining, decimalSum(p.eligible, disability)));
+    // S-124 is already deducted. Only the part of line 29 outside that same payment is additional.
+    // If the pay is mixed, price both feasible intersections before applying this recipient's cap.
+    const least = Math.max(0, decimalSum(disability, p.eligible, -p.remaining));
+    const most = Math.min(disability, p.eligible);
+    const shared = p.overlap ?? (best ? least : most);
+    if (shared < least || shared > most)
+      throw new CoverageError(
+        "nyDisabilityOverlap",
+        "Check the overlap of IT-221 line 11 and eligible line 29 payments (#696)",
+      );
+    return decimalSum(p.exempt, Math.min(cap, p.remaining, decimalSum(p.eligible, disability, -shared)));
   });
   return Math.round(taxableBenefitTotal(input.filingUnit)) + Math.round(decimalSum(...amounts));
 }

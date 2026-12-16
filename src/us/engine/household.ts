@@ -256,9 +256,9 @@ function calculateBar(
     incomeTax =
       incomeGaps.length && !ptcOnly
         ? { status: "incomplete", gaps: incomeGaps }
-        : priceSeniorElection(scenario, data, inputs, federalData, jurisdictionInputs =>
+        : priceSeniorElection(scenario, data, inputs, federalData, (jurisdictionInputs, variant = scenario) =>
             selectElection({
-              scenario,
+              scenario: variant,
               workers:
                 jurisdiction === "US-NE"
                   ? neMedicalWorkers(scenario, workers.value, jurisdictionInputs)
