@@ -19,6 +19,8 @@ function applicant(claim: Claim, tenure: UsScenario["tenure"] = "renter") {
 }
 const rentClaim: Claim = {
   claimantAge: 65,
+  permanentlyDisabledUnableToWork: false,
+  widowedDuringYear: false,
   householdIncomeLine13: 8000,
   qualifyingRentPaid: 5000,
   landlordPaidTaxOrPilt: true,
@@ -127,7 +129,7 @@ function careHousehold(agi: number, qualifyingExpenses: number[], options: Parti
     status: joint ? "married-filing-jointly" : "head-of-household",
     wages: joint ? [agi - spouseWages, spouseWages] : [agi],
     dependents: qualifyingExpenses.map((_, i) => child(2 + i)),
-    overrides: locals,
+    overrides: { ...locals, pa1000: { permanentlyDisabledUnableToWork: false } },
   });
   scenario.filingUnit.paScheduleDC = { qualifyingExpenses, receivedFederalCredit: true, ...options };
   return scenario;
@@ -196,7 +198,7 @@ test("PA Schedule DC caps the statutory credit by PA taxable income and the numb
       wages,
       traditional401k: deferral,
       dependents: ages.map(age => child(age)),
-      overrides: locals,
+      overrides: { ...locals, pa1000: { permanentlyDisabledUnableToWork: false } },
     });
     scenario.filingUnit.paScheduleDC = { qualifyingExpenses: expenses, receivedFederalCredit: true };
     assert.equal(award(scenario, dc), expected, JSON.stringify({ wages, ages, expenses }));
@@ -227,7 +229,7 @@ test("Schedule SP reads the qualifying relationship from data and asks only when
     status: "head-of-household",
     wages: [16000],
     dependents: [child(8, { relationship: "descendant" })],
-    overrides: { ...locals, pa1000: { widowedDuringYear: false } },
+    overrides: { ...locals, pa1000: { widowedDuringYear: false, permanentlyDisabledUnableToWork: false } },
   });
   scenario.filingUnit.adults[0].age = 64;
   assert.ok(incomplete(scenario, data).some(gap => gap.path.includes("paDescendantRelationships")));

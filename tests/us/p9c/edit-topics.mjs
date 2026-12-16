@@ -116,13 +116,27 @@ async function exercise(page) {
     assert.equal((await share()).filingUnit.adults[0][pension], "unclassified");
     await select(`${pension}-1`, "ordinary");
     if (home === "US-NY") {
+      await fill("nyExemptPension-1", 2000);
+      await field("nyExemptPension-1").blur();
+      await fill("nyDisabilityLine5-1", 0);
+      await field("nyDisabilityLine5-1").blur();
+      assert.equal((await share()).filingUnit.adults[0].nyExemptPension, 2000);
       await fill("nyAfterBirthday-1", 6000);
       await field("nyAfterBirthday-1").blur();
       assert.equal((await share()).filingUnit.adults[0].nyAfterBirthday, 6000);
       await select("nyPension-1", "exempt");
       assert.equal(draft().filingUnit.adults[0].nyAfterBirthday, undefined);
+      assert.equal(draft().filingUnit.adults[0].nyExemptPension, undefined);
+      await topic("Home");
+      await level("Advanced");
+      await select("nyTaxableRental", "false");
+      assert.equal((await share()).filingUnit.nyTaxableRental, false);
+      await fits();
     }
     if (home === "US-PA") {
+      await fill("paTaxablePension-1", 4000);
+      await field("paTaxablePension-1").blur();
+      assert.equal((await share()).filingUnit.adults[0].paTaxablePension, 4000);
       await topic("Home");
       await level("Advanced");
       await fill("householdIncomeLine13", 70000);

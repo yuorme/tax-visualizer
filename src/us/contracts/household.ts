@@ -38,7 +38,12 @@ const workerSchema = z.strictObject({
   // D-40 line 12, before the age test. Zero confirms the entire pension is ordinary taxable income.
   dcGovernmentSurvivorBenefits: nonnegativeSchema.optional(),
   gaRetirementDisability: z.boolean().optional(),
-  // Each choice classifies the recipient's entire taxable pension for that particular return.
+  // Ordinary NY and PA payments may include these separately classified portions.
+  nyExemptPension: nonnegativeSchema.optional(),
+  nyIneligiblePension: nonnegativeSchema.optional(),
+  nyDisabilityLine5: nonnegativeSchema.optional(),
+  nyDisabilityPay: nonnegativeSchema.optional(),
+  paTaxablePension: nonnegativeSchema.optional(),
   nyPension: z.enum(["ordinary", "exempt", "railroad", "military", "ineligible", "unclassified"]).optional(),
   // Own qualifying payments received after the line 29 birthday, before the individual cap.
   nyAfterBirthday: nonnegativeSchema.optional(),
@@ -342,6 +347,7 @@ export const filingUnitSchema = z
     // Older saves recorded one service answer for the entire return.
     vtVeteran: z.boolean().optional(),
     meDisabledVeteran: z.boolean().optional(),
+    nyTaxableRental: z.boolean().optional(),
     maTaxableRental: z.boolean().optional(),
     maAssessedValue: nonnegativeSchema.optional(),
     maWaterSewer: nonnegativeSchema.optional(),
@@ -572,7 +578,37 @@ export const filingUnitSchema = z
       ctx.addIssue({ code: "custom", path: ["adults"], message: "adult count must match filing status" });
     const ids = [...u.adults, ...u.dependents].map(p => p.id);
     for (const [i, adult] of u.adults.entries()) {
-      if ((adult.nyAfterBirthday ?? 0) > (adult.annualQualifyingPension ?? 0))
+      const pension = adult.annualQualifyingPension ?? 0;
+      const exempt = adult.nyExemptPension ?? 0;
+      const ineligible = adult.nyIneligiblePension ?? 0;
+      if (adult.paTaxablePension !== undefined && (adult.paPension !== "ordinary" || adult.paTaxablePension > pension))
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "paTaxablePension"],
+          message: "Enter the PA taxable portion of a mixed pension",
+        });
+      if (
+        (adult.nyExemptPension !== undefined || adult.nyIneligiblePension !== undefined) &&
+        (adult.nyPension !== "ordinary" || exempt + ineligible > pension)
+      )
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "nyExemptPension"],
+          message: "NY portions must fit inside a mixed pension",
+        });
+      if (
+        (adult.nyDisabilityPay ?? 0) > pension - exempt ||
+        (adult.nyDisabilityLine5 ?? 0) > (adult.nyDisabilityPay ?? pension - exempt) ||
+        ((adult.nyDisabilityLine5 !== undefined || adult.nyDisabilityPay !== undefined) &&
+          adult.nyPension !== "ordinary" &&
+          adult.nyPension !== "ineligible")
+      )
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "nyDisabilityLine5"],
+          message: "Check disability pay and IT-221 line 5 against the nonexempt pension",
+        });
+      if ((adult.nyAfterBirthday ?? 0) + exempt + ineligible > pension)
         ctx.addIssue({
           code: "custom",
           path: ["adults", i, "nyAfterBirthday"],

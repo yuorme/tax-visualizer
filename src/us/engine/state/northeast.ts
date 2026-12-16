@@ -3,6 +3,7 @@ import type { FilingUnit, UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs } from "../../contracts/stages.ts";
 import type { Covered, Jurisdiction } from "../../contracts/values.ts";
 import { benefitStatements } from "../federal/seniors.ts";
+import { decimalSum } from "../wage-arithmetic.ts";
 
 export type PensionKey = "mePension" | "maPension" | "vtPension" | "nyPension" | "paPension";
 const pensionKeys: Partial<Record<Jurisdiction, PensionKey>> = {
@@ -28,6 +29,20 @@ export function missingNyPayments(u: FilingUnit, inputs: JurisdictionInputs, age
         a.nyAfterBirthday === undefined &&
         (a.nyPension === "ordinary" || (!a.nyPension && inputs.ordinaryPrivatePension)) &&
         nyPaymentWindow(a, age) === "partial",
+    )
+  );
+}
+
+export function missingNyDisability(u: FilingUnit, age?: number) {
+  return (
+    age !== undefined &&
+    u.adults.some(
+      a =>
+        a.age < age &&
+        (a.nyPension === "ordinary" || a.nyPension === "ineligible") &&
+        (a.annualQualifyingPension ?? 0) > (a.nyExemptPension ?? 0) &&
+        a.nyDisabilityPay !== 0 &&
+        a.nyDisabilityLine5 === undefined,
     )
   );
 }
@@ -59,11 +74,13 @@ export function priceNortheast<T>(
   score: (v: T) => number,
   household?: UsScenario,
   nyAge?: number,
+  disabilityAge?: number,
 ): Covered<T> {
   const key = pensionKeys[code];
   if (!key || inputs.northeastClaimBound) return price(inputs);
   const pension = unresolvedPension(u, inputs, key);
   const payments = missingNyPayments(u, inputs, nyAge);
+  const disability = missingNyDisability(u, disabilityAge);
   const bill = inputs.annualOwnerTax;
   const gross =
     household?.home === code &&
@@ -76,6 +93,7 @@ export function priceNortheast<T>(
   const personal = !inputs.northeastLaunchClaims;
   if (code !== "US-PA" && code !== "US-NY" && benefitStatements(u).some(b => b.nontaxable === undefined))
     claims.push("nontaxable");
+
   if (code === "US-ME" && personal && u.meDisabledVeteran === undefined) claims.push("meDisabledVeteran");
   if (code === "US-VT") {
     if (tenure === "renter" && personal && subsidy !== "subsidized" && subsidy !== "unsubsidized")
@@ -97,15 +115,17 @@ export function priceNortheast<T>(
     ...(pension && { ordinaryPrivatePension: true }),
   };
   const baseline = price(common);
-  if (baseline.status === "incomplete" || (!pension && !payments && !gross && !claims.length)) return baseline;
+  if (baseline.status === "incomplete" || (!pension && !payments && !disability && !gross && !claims.length))
+    return baseline;
   const variants: JurisdictionInputs[] = [common];
-  if (pension || payments) {
+  if (pension || payments || disability) {
     variants.push({ ...inputs, northeastPensionBound: "exempt", northeastClaimBound: "common" });
     if (code === "US-ME" || code === "US-NY" || code === "US-PA")
       variants.push({ ...inputs, northeastPensionBound: "taxable", northeastClaimBound: "common" });
   }
   if (gross) variants.push(...variants.map(v => ({ ...v, annualOwnerTax: { ...bill, value: 0 } })));
-  if (claims.length)
+  // A small PA-1000 range can combine with a pension or bill difference.
+  if (claims.length || (code === "US-PA" && (pension || gross)))
     variants.push(
       ...variants.flatMap(v => [
         { ...v, northeastClaimBound: "minimum" as const },
@@ -122,10 +142,11 @@ export function priceNortheast<T>(
     const value = total(result.value, j);
     low = Math.min(low, value);
     high = Math.max(high, value);
-    if (high - low > materiality.annualTaxUsd) {
+    if (decimalSum(high, -low) > materiality.annualTaxUsd) {
       const paths = [
         ...(pension ? [key] : []),
         ...(payments ? ["nyAfterBirthday"] : []),
+        ...(disability ? ["nyDisabilityLine5"] : []),
         ...(gross ? ["annualPropertyBill"] : []),
         ...claims,
       ];
@@ -134,11 +155,13 @@ export function priceNortheast<T>(
         gaps: paths.map(path => ({
           path,
           reason:
-            path === "nyAfterBirthday"
-              ? "Enter qualifying payments received after the NY half birthday (#696)"
-              : path === key
-                ? "Identify the pension class (#696)"
-                : `Confirm ${path} for the state return (#794)`,
+            path === "nyDisabilityLine5"
+              ? "Enter IT-221 line 5 or zero if ineligible (#696)"
+              : path === "nyAfterBirthday"
+                ? "Enter qualifying payments received after the NY half birthday (#696)"
+                : path === key
+                  ? "Identify the pension class (#696)"
+                  : `Confirm ${path} for the state return (#794)`,
         })),
       };
     }

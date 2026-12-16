@@ -487,7 +487,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
         (overrides?.annualPropertyBill === undefined && scenario.household.homeValue === undefined)) && {
         wiLaunchClaims: true as const,
       }),
-    ...(data.jurisdiction === "US-PA" &&
+    ...(["US-NY", "US-PA"].includes(data.jurisdiction) &&
       scenario.seniorResidence === "launch-2026" &&
       !overrides?.pa1000 &&
       (quantities.tenure === "owner"

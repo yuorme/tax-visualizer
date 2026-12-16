@@ -17,6 +17,8 @@ incomeTax:
             - p4-ne-ny-estimated-2026
             - p858-ny-it201i
             - p858-ny-it225i
+            - p858-ny-it221
+            - p858-ny-it221i
             - p858-ny-form
           vintage: "2026"
           basis: published
@@ -31,6 +33,9 @@ incomeTax:
             included. NYC public employee cafeteria add-back outside private-sector scope.
           pension-age: { status: available, value: 59.5, unit: years, evidence: &ny-pension { sources: [p858-ny-it201i, p858-ny-it225i], vintage: "2026 IT-201 line 29", basis: published, estimated: false } }
           pension-cap: { status: available, value: 20000, unit: USD/year, evidence: *ny-pension }
+          disability-age-under: { status: available, value: 65, unit: years, evidence: *ny-pension }
+          disability-phaseout: { status: available, value: 15000, unit: USD/year, evidence: &ny-disability { sources: [p858-ny-it221], vintage: "2026 IT-221 lines 2 and 8", basis: published, estimated: false } }
+          disability-weekly: { status: available, value: 100, unit: USD/week, evidence: *ny-disability }
           wage-conformity-source: p4-ne-ny-wage-exclusions
           standard-single:
             status: available

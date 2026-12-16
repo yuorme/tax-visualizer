@@ -29,7 +29,6 @@ import {
   mississippiNewbornResidenceGap,
   mississippiNewbornResidenceMateriality,
 } from "../state/base/regions/sc/other-bases.ts";
-import { coloradoDeductibleLocalTax as apportionLocalIncomeTax } from "../state/base/regions/w/taxable.ts";
 import {
   type CreditRegistry,
   createStateCreditCalculator,
@@ -40,6 +39,7 @@ import { ndMarriageGap, ndMarriageWorksheet, ndMarriageWorksheetV2 } from "../st
 import { marylandLocalTaxes } from "../state/credits/regions/sa/maryland-local.ts";
 import { careElectionOutcome, isSouthCentralCareGap } from "../state/credits/regions/sc/care-outcomes.ts";
 import { calculateFederalSubtraction } from "../state/federal-deduction/index.ts";
+import { apportionLocalIncomeTax } from "../state/local-income.ts";
 import { invariantAcrossNdPensionClassifications, ndPensionClassification } from "../state/north-dakota-pension.ts";
 import { calculateStateSchedule } from "../state/schedules/index.ts";
 import { decimalSum } from "../wage-arithmetic.ts";

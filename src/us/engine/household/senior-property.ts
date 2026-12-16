@@ -295,7 +295,12 @@ export function priceSeniorElection(
       data.jurisdiction === "US-NY" &&
       set.status === "available" &&
       set.programs.find(p => p.program === "ny-resident-base-v2");
-    const age = ny && covered(() => number(ny.params, "pension-age", "years"));
+    const age =
+      ny &&
+      covered(() => ({
+        pension: number(ny.params, "pension-age", "years"),
+        disability: number(ny.params, "disability-age-under", "years"),
+      }));
     if (age && age.status === "incomplete") return age;
     return priceNortheast(
       data.jurisdiction,
@@ -306,7 +311,8 @@ export function priceSeniorElection(
       price,
       v => v.score,
       scenario,
-      age ? age.value : undefined,
+      age ? age.value.pension : undefined,
+      age ? age.value.disability : undefined,
     );
   }
   if (["US-WI", "US-MN", "US-KS", "US-NE"].includes(data.jurisdiction))

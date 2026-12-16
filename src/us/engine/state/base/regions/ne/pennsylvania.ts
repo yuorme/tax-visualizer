@@ -1,7 +1,8 @@
 import { decimalSum } from "../../../../wage-arithmetic.ts";
+import { paRetirementCompensation } from "../../../local-income.ts";
 import { CoverageError, conformWages, makeBase, number, requireElection } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseFormula, StateBaseRuleWithCandidates } from "../../types.ts";
-import { classification, filedRetirement } from "./retirement.ts";
+import { filedRetirement } from "./retirement.ts";
 
 const compensation: StateBaseFormula = ({ input, options, program }: BaseRuleContext) => {
   requireElection(input.elections.state, ["no-deduction"]);
@@ -11,14 +12,13 @@ const compensation: StateBaseFormula = ({ input, options, program }: BaseRuleCon
   function compensationFor(workers: typeof input.workers) {
     const income = conformWages({ ...input, workers }, conformity, "gross-wages");
     if (program.program === "pa-resident-base-v2") {
-      const taxable = input.filingUnit.adults.filter(
-        a =>
-          a.annualQualifyingPension &&
-          workers.some(w => w.workerId === a.id) &&
-          classification(input.jurisdictionInputs, a.paPension) === "taxable",
+      const taxable = decimalSum(
+        ...input.filingUnit.adults
+          .filter(a => workers.some(w => w.workerId === a.id))
+          .map(a => paRetirementCompensation(a, input.jurisdictionInputs)),
       );
-      if (taxable.length) {
-        income.additions = decimalSum(...taxable.map(a => a.annualQualifyingPension ?? 0));
+      if (taxable) {
+        income.additions = taxable;
         income.adjustedGrossIncome = Math.round(
           decimalSum(income.additions, ...workers.flatMap(w => [w.grossAnnualWages, -w.section125Reduction])),
         );

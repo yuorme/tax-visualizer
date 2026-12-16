@@ -25,6 +25,8 @@ export function newYorkPropertyCredit(
   params: Fields,
 ) {
   const resident = params["senior-household-program"] !== undefined;
+  const rental = resident && input.quantities.tenure === "renter";
+  if (rental && input.filingUnit.nyTaxableRental === false) return { amount: 0 };
   if (resident && input.filingUnit.adults.some(federallyClaimable)) return { amount: 0 };
   const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome));
   if (income > number(params, "agi-maximum", "USD/year")) return { amount: 0 };
@@ -49,11 +51,23 @@ export function newYorkPropertyCredit(
     person => (resident ? attainedAge(person) : person.age) >= number(params, "senior-age-from", "years"),
   );
   const credit = upperRow(params, senior ? "senior-credit-table" : "under-65-credit-table", income);
+  const award =
+    share && credit && tax > roundShare(income, number(share, "rate", "percent"), 100)
+      ? number(credit, "amount", "USD/year")
+      : 0;
+  // Every positive IT-214 table entry exceeds the materiality limit.
+  if (
+    award &&
+    rental &&
+    input.filingUnit.nyTaxableRental === undefined &&
+    !input.jurisdictionInputs.northeastLaunchClaims
+  )
+    throw new CoverageError(
+      "nyTaxableRental",
+      "Confirm the rental was outside public housing and not fully tax exempt (IT-214 line 5, #794)",
+    );
   return {
-    amount:
-      share && credit && tax > roundShare(income, number(share, "rate", "percent"), 100)
-        ? number(credit, "amount", "USD/year")
-        : 0,
+    amount: award,
     evidence:
       input.quantities.tenure === "owner"
         ? resolvedEvidence(input.quantities.homeValue, input.jurisdictionInputs.annualOwnerTax)

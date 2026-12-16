@@ -252,6 +252,7 @@ test("NY IT-214 eligibility and tiers", () => {
     adultAge: 64,
     entries: { monthlyQualifyingRent: 450, qualifyingRentMonths: 12 },
   });
+  s.filingUnit.nyTaxableRental = true;
   const a = s.filingUnit.adults[0];
   a.legallyBlind = true;
   assert.equal(property(s), 75);
@@ -276,6 +277,7 @@ test("NY IT-214 eligibility and tiers", () => {
   s.filingUnit.dependents[0].otherDependentCreditEligible = false;
   assert.equal(property(s), 75);
   const j = household("US-NY", { wages: [3000, 0], status: joint, entries: { monthlyQualifyingRent: 400 } });
+  j.filingUnit.nyTaxableRental = true;
   Object.assign(j.filingUnit.adults[1], { age: 64, januaryFirstBirthday: true });
   for (let i = 0; i < 2; i++) {
     assert.equal(property(j), 375);
@@ -386,7 +388,7 @@ test("PA retirement and split", () => {
 });
 test("PA eligibility and line 13", () => {
   const claim = { householdIncomeLine13: 8000, qualifyingRentPaid: 5000, landlordPaidTaxOrPilt: true };
-  const s = applicant({ ...claim, widowedDuringYear: false }, false, 64);
+  const s = applicant({ ...claim, widowedDuringYear: false, permanentlyDisabledUnableToWork: false }, false, 64);
   const a = s.filingUnit.adults[0];
   a.januaryFirstBirthday = true;
   assert.equal(rebate(s), 0);
@@ -397,7 +399,16 @@ test("PA eligibility and line 13", () => {
     ["permanentlyDisabledUnableToWork", 18],
   ] as const) {
     for (const delta of [-1, 0])
-      assert.equal(rebate(applicant({ ...claim, [key]: true }, false, age + delta)), delta ? 0 : 1000);
+      assert.equal(
+        rebate(
+          applicant(
+            { ...claim, permanentlyDisabledUnableToWork: false, widowedDuringYear: false, [key]: true },
+            false,
+            age + delta,
+          ),
+        ),
+        delta ? 0 : 1000,
+      );
   }
   const j = household("US-PA", { wages: [8000, 0], status: joint, overrides: { pa1000: claim } });
   j.filingUnit.adults[1].age = 65;

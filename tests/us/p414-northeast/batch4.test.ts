@@ -268,7 +268,7 @@ function descendantReturn(descendantRelationship: "grandchild" | "other-descenda
     status: "head-of-household",
     wages: [16000],
     dependents: [child(8, { relationship: "descendant" })],
-    overrides: { ...suppliedLocal, pa1000: { widowedDuringYear: false } },
+    overrides: { ...suppliedLocal, pa1000: { widowedDuringYear: false, permanentlyDisabledUnableToWork: false } },
   });
   scenario.filingUnit.paDescendantRelationships = { [scenario.filingUnit.dependents[0].id]: descendantRelationship };
   scenario.filingUnit.adults[0].age = 64;

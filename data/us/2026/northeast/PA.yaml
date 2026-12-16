@@ -16,6 +16,7 @@ incomeTax:
           sources:
             - p4-ne-pa-base
             - p858-pa-retirement
+            - p4-pa-act32-faq
           vintage: current guide
           basis: published
           estimated: false
@@ -25,6 +26,11 @@ incomeTax:
           - married-filing-jointly
           - married-filing-separately
         params:
+          federal-benefit-upper-rate:
+            status: available
+            value: 0.85
+            unit: fraction
+            evidence: {sources: [p4-fed-irs-p505-worksheets], vintage: "2026", basis: published, estimated: false}
           starting-point: PA taxable gross compensation. Qualified Section125 health premium salary reductions excluded
             to extent federally excluded; traditional401k and Roth401k deferrals included. No standard or
             general itemized deduction; no general mortgage-interest, medical or cash-charity deduction.
