@@ -9,7 +9,8 @@
     "boundaryDeduction": 18277.9976,
     "tableBoundary": 4555,
     "largeDeduction": 5755,
-    "recoveryProxy": 18734
+    "recoveryProxy": 18734,
+    "refundableCredit": -577
   },
   "joint": {
     "withoutDeduction": 12524,

@@ -294,3 +294,14 @@ test("the prior-year property-tax recovery proxy excludes the current repayment 
   assert.equal(result.adjustedGrossIncome, 130400);
   assert.equal(result.netIncomeTax, golden.single.recoveryProxy);
 });
+
+test("a credit above the tax is refunded as a payment", () => {
+  const s = scenario([30000]);
+  s.filingUnit.adults[0].age = 62;
+  s.filingUnit.adults[0].socialSecurityBenefits = repayment(-5000);
+  s.filingUnit.excessBenefitRepayment = { includedInPriorIncome: 5000, priorTaxDecrease: 2000 };
+  const result = lines(s, "standard");
+  assert.equal(result.taxableIncome, 13900);
+  assert.equal(result.earnedIncomeCredit, 0);
+  assert.equal(result.netIncomeTax, golden.single.refundableCredit);
+});
