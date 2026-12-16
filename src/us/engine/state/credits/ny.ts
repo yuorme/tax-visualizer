@@ -1,4 +1,6 @@
+import { attainedAge, federallyClaimable } from "../../../contracts/household.ts";
 import type { Fields } from "../../federal/parameters.ts";
+import { roundShare } from "../federal-deduction/rounding.ts";
 import { newYorkCare } from "./regions/ne/new-york-care.ts";
 import {
   amount,
@@ -22,16 +24,32 @@ export function newYorkPropertyCredit(
   input: Pick<CreditInput, "federal" | "quantities" | "jurisdictionInputs" | "filingUnit">,
   params: Fields,
 ) {
+  const resident = params["senior-household-program"] !== undefined;
+  const rental = resident && input.quantities.tenure === "renter";
+  if (rental && input.filingUnit.nyTaxableRental === false) return { amount: 0 };
+  if (resident && input.filingUnit.adults.some(federallyClaimable)) return { amount: 0 };
   const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome));
   if (income > number(params, "agi-maximum", "USD/year")) return { amount: 0 };
+  const unit = input.filingUnit;
+  const minimum = number(params, "same-residence-minimum-months", "months");
+  const maximum = number(params, "property-value-maximum", "USD");
+  if (resident && ((unit.nyResidenceMonths ?? minimum) < minimum || (unit.nyRealPropertyValue ?? 0) > maximum))
+    return { amount: 0 };
   let tax: number;
   if (input.quantities.tenure === "owner") {
-    if (amount(input.quantities.homeValue, "quantities.homeValue") > number(params, "property-value-maximum", "USD"))
+    const home = input.quantities.homeValue;
+    // A statewide default cannot establish the value of a personal parcel.
+    if (
+      (!resident ||
+        input.jurisdictionInputs.northeastLaunchClaims ||
+        (home.status === "available" && home.origin === "User-entered")) &&
+      amount(home, "quantities.homeValue") > maximum
+    )
       return { amount: 0 };
     tax = Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
   } else {
     const months = amount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths");
-    if (months < number(params, "same-residence-minimum-months", "months")) return { amount: 0 };
+    if (months < minimum) return { amount: 0 };
     const rent = Math.round(
       amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"),
     );
@@ -40,15 +58,34 @@ export function newYorkPropertyCredit(
     tax = Math.round(rent * percentage(params, "rent-tax-equivalent"));
   }
   const share = upperRow(params, "income-share-table", income);
-  const senior = [...input.filingUnit.adults, ...input.filingUnit.dependents].some(
-    person => person.age >= number(params, "senior-age-from", "years"),
+  const dependents = resident ? claimedDependents(input) : input.filingUnit.dependents;
+  const senior = [...input.filingUnit.adults, ...dependents].some(
+    person => (resident ? attainedAge(person) : person.age) >= number(params, "senior-age-from", "years"),
   );
   const credit = upperRow(params, senior ? "senior-credit-table" : "under-65-credit-table", income);
+  const award =
+    share && credit && tax > roundShare(income, number(share, "rate", "percent"), 100)
+      ? number(credit, "amount", "USD/year")
+      : 0;
+  // Every positive IT-214 table entry exceeds the materiality limit.
+  if (
+    award &&
+    rental &&
+    input.filingUnit.nyTaxableRental === undefined &&
+    !input.jurisdictionInputs.northeastLaunchClaims
+  )
+    throw new CoverageError(
+      "nyTaxableRental",
+      "Confirm the rental was outside public housing and not fully tax exempt (IT-214 line 5, #794)",
+    );
+  if (resident && award && !input.jurisdictionInputs.northeastLaunchClaims) {
+    if (unit.nyResidenceMonths === undefined)
+      throw new CoverageError("nyResidenceMonths", "Enter months in one NY residence for IT-214 (#794)");
+    if (unit.nyRealPropertyValue === undefined)
+      throw new CoverageError("nyRealPropertyValue", "Enter the value of all real property owned for IT-214 (#794)");
+  }
   return {
-    amount:
-      share && credit && tax > Math.round(income * percentage(share, "rate"))
-        ? number(credit, "amount", "USD/year")
-        : 0,
+    amount: award,
     evidence:
       input.quantities.tenure === "owner"
         ? resolvedEvidence(input.quantities.homeValue, input.jurisdictionInputs.annualOwnerTax)
@@ -80,6 +117,17 @@ export const newYorkCredits: CreditRegistry = {
         : 0;
       return { amount: credit };
     },
+  },
+  // IT-215 line 14 takes the full entry on IT-201 line 40, even when line 39 is zero.
+  "ny-earned-income-v2": {
+    order: 100,
+    scope: "filing-unit",
+    calculate: (environment, { params }) => ({
+      amount: Math.max(
+        0,
+        Math.round(federalEitc(environment, params)) - requiredCredit(environment.entitlements, "ny-household"),
+      ),
+    }),
   },
   "ny-earned-income": {
     order: 100,
@@ -130,6 +178,11 @@ export const newYorkCredits: CreditRegistry = {
       // IT-213 line 8 is entered in whole dollars BEFORE subtraction on line 9.
       return { amount: Math.max(0, full - Math.round(steps * number(params, "reduction-per-step", "USD/year"))) };
     },
+  },
+  "ny-real-property-credit-v2": {
+    order: 120,
+    scope: "filing-unit",
+    calculate: ({ input }, { params }) => newYorkPropertyCredit(input, params),
   },
   "ny-real-property-credit": {
     order: 120,

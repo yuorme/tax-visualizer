@@ -1,6 +1,7 @@
 import type { WorkerWageBases } from "../../../../../contracts/stages.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
+import { paRetirementCompensation } from "../../../local-income.ts";
 import {
   CoverageError,
   federalEitcCredit,
@@ -48,12 +49,21 @@ function paFormEntry(amounts: number[]): number {
 }
 
 /** PA taxable compensation excludes Section 125 premiums and includes traditional deferrals. */
-function paTaxableWages(workers: readonly WorkerWageBases[]): number {
-  return paFormEntry(workers.flatMap(worker => [worker.grossAnnualWages, -worker.section125Reduction]));
+function paCompensation(input: CreditInput, workers: readonly WorkerWageBases[]): number {
+  const retirement =
+    workers.length === input.workers.length && input.base.returnLines.paTaxableRetirement !== undefined
+      ? [input.base.returnLines.paTaxableRetirement]
+      : input.filingUnit.adults
+          .filter(a => workers.some(w => w.workerId === a.id))
+          .map(a => paRetirementCompensation(a, input.jurisdictionInputs));
+  return paFormEntry([
+    ...workers.flatMap(worker => [worker.grossAnnualWages, -worker.section125Reduction]),
+    ...retirement,
+  ]);
 }
 
-function paEligibilityColumn(workers: readonly WorkerWageBases[]): number {
-  return paTaxableWages(workers) + paFormEntry(workers.map(worker => worker.section125Reduction));
+function paEligibilityColumn(input: CreditInput, workers: readonly WorkerWageBases[]): number {
+  return paCompensation(input, workers) + paFormEntry(workers.map(worker => worker.section125Reduction));
 }
 
 function paForgiveness(input: CreditInput, params: Fields, dependents: number): number {
@@ -62,11 +72,16 @@ function paForgiveness(input: CreditInput, params: Fields, dependents: number): 
     number(params, married ? "married-full-income-cap" : "unmarried-full-income-cap", "USD/year") +
     dependents * number(params, "per-dependent-child", "USD/year");
   // Schedule SP uses one column on a joint return and separate spouse columns on split returns.
-  const income =
+  // Older standalone split lines may supply only the combined retirement addition.
+  const filedOnly =
+    input.base.returnLines.paTaxableRetirement &&
+    !input.filingUnit.adults.some(a => paRetirementCompensation(a, input.jurisdictionInputs));
+  const eligibility =
     input.base.filingStatus === "married-filing-separately"
-      ? input.workers.reduce((sum, worker) => sum + paEligibilityColumn([worker]), 0)
-      : paEligibilityColumn(input.workers);
-  const steps = Math.ceil(Math.max(0, income - cap) / positive(params, "phaseout-step", "USD/year"));
+      ? input.workers.reduce((sum, worker) => sum + paEligibilityColumn(input, [worker]), 0) +
+        (filedOnly ? Math.round(input.base.returnLines.paTaxableRetirement) : 0)
+      : paEligibilityColumn(input, input.workers);
+  const steps = Math.ceil(Math.max(0, eligibility - cap) / positive(params, "phaseout-step", "USD/year"));
   return roundedPercentOf(
     input.schedule.taxBeforeCredits,
     Math.max(0, 100 - steps * number(params, "reduction-per-step", "percent")),
@@ -261,10 +276,10 @@ export const incomeCredits: CreditRegistry = {
     calculate: (environment, program) => {
       const { input } = environment;
       if (input.base.filingStatus === "married-filing-separately") {
-        // With one flat rate and the same forgiveness percentage, the larger PA wage base has the
+        // With one flat rate and the same forgiveness percentage, the larger PA compensation base has the
         // greater tax otherwise due. Use the first federal adult when the taxable bases tie.
         const claimant = input.workers.reduce((best, worker) => {
-          const difference = paTaxableWages([worker]) - paTaxableWages([best]);
+          const difference = paCompensation(input, [worker]) - paCompensation(input, [best]);
           return difference > 0 || (difference === 0 && worker.workerId === input.filingUnit.adults[0].id)
             ? worker
             : best;

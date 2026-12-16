@@ -491,6 +491,14 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
         (overrides?.annualPropertyBill === undefined && scenario.household.homeValue === undefined)) && {
         wiLaunchClaims: true as const,
       }),
+    ...(["US-NY", "US-PA"].includes(data.jurisdiction) &&
+      scenario.seniorResidence === "launch-2026" &&
+      !overrides?.pa1000 &&
+      (quantities.tenure === "owner"
+        ? overrides?.annualPropertyBill === undefined && scenario.household.homeValue === undefined
+        : quantities.rentBasis === "acs-gross-rent-proxy" &&
+          scenario.household.qualifyingRentMonths === undefined &&
+          scenario.housingSubsidyStatus !== "subsidized") && { northeastLaunchClaims: true as const }),
     ...(scenario.seniorResidence &&
       ["US-ME", "US-MA", "US-VT"].includes(data.jurisdiction) && { northeastLaunchClaims: true as const }),
     ...(scenario.seniorResidence &&

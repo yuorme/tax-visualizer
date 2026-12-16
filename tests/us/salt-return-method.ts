@@ -212,6 +212,7 @@ export function residentScheduleTax(
       }
       case "or-schedule-single":
       case "brackets-with-published-base-tax":
+      case "ny-schedule-recapture-v2":
       case "ny-schedule-recapture":
       case "me-brackets-surcharge":
       case "va-resident-schedule-v1":

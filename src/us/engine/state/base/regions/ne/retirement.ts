@@ -10,7 +10,18 @@ import {
   taxableBenefitTotal,
 } from "../../../../federal/seniors.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
+import { createStateCreditCalculator } from "../../../credits/index.ts";
 import { massachusettsLowIncome } from "../../../credits/regions/ne/common.ts";
+import { missingPaLocalPension, paRetirementEit } from "../../../local-income.ts";
+import {
+  missingNyDisability,
+  missingNyOverlap,
+  missingNyPayments,
+  nyPaymentWindow,
+  type PensionKey,
+  priceNortheast,
+  unresolvedPension,
+} from "../../../northeast.ts";
 import { calculateStateSchedule } from "../../../schedules/index.ts";
 import { CoverageError, federalLines, number, positive } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseFormula } from "../../types.ts";
@@ -55,50 +66,101 @@ export function netBenefits(input: Pick<StateBaseInput, "filingUnit" | "data">, 
   return { minimum: decimalSum(maximum, -repayment / 100), maximum, recipients, repayment };
 }
 
-// The standalone base has no election scorer. Compare the filed schedule on the same deduction pair.
-export function filedRetirement(
-  formula: StateBaseFormula,
-  key: "mePension" | "maPension" | "vtPension",
-): StateBaseFormula {
+// Keep the filed deduction pair fixed when comparing retirement treatments.
+export function filedRetirement(formula: StateBaseFormula, key: PensionKey): StateBaseFormula {
   return context => {
     const { input } = context;
     const j = input.jurisdictionInputs;
     if (j.northeastClaimBound) return formula(context);
-    const unknown =
-      !j.ordinaryPrivatePension && input.filingUnit.adults.some(a => a.annualQualifyingPension && !a[key]);
+    const unknown = unresolvedPension(input.filingUnit, j, key);
+    const partial =
+      key === "nyPension" &&
+      missingNyPayments(input.filingUnit, j, number(context.program.params, "pension-age", "years"));
     const benefits = key === "mePension" && benefitStatements(input.filingUnit).some(b => b.nontaxable === undefined);
-    if (!unknown && !benefits) return formula(context);
+    const ny = key === "nyPension";
+    const disabilityAge = ny ? number(context.program.params, "disability-age-under", "years") : undefined;
+    const local = key === "paPension" && missingPaLocalPension(input.filingUnit, j);
+    if (
+      !unknown &&
+      !benefits &&
+      !partial &&
+      !local &&
+      !missingNyOverlap(input.filingUnit, disabilityAge) &&
+      !missingNyDisability(input.filingUnit, disabilityAge)
+    )
+      return formula(context);
+    if (ny || key === "paPension") {
+      // Hold the supplied federal lines and deduction pair fixed. Reconcile the
+      // selected units together so refundable credits enter the score only once.
+      const result = priceNortheast(
+        input.data.jurisdiction,
+        input.filingUnit,
+        input.quantities.tenure,
+        input.quantities.housingSubsidyStatus,
+        j,
+        facts => {
+          const variant = { ...input, jurisdictionInputs: facts };
+          const bases = formula({ ...context, input: variant });
+          const selectedUnits = bases.map(base => {
+            const schedule = calculateStateSchedule({ ...variant, base });
+            if (schedule.status === "incomplete")
+              throw new CoverageError(schedule.gaps[0].path, schedule.gaps[0].reason);
+            return { base, schedule: schedule.value };
+          });
+          const credits = createStateCreditCalculator({ federalData: context.options.federalData, selectedUnits });
+          let total = paRetirementEit(input.data, facts, input.filingUnit);
+          for (const unit of selectedUnits) {
+            const tax = credits({ ...variant, ...unit });
+            if (tax.status === "incomplete") return tax;
+            total = decimalSum(total, tax.value.netIncomeTax);
+          }
+          return { status: "complete", value: { bases, total } };
+        },
+        v => v.total,
+        undefined,
+        ny ? number(context.program.params, "pension-age", "years") : undefined,
+        disabilityAge,
+      );
+      if (result.status === "incomplete") throw new CoverageError(result.gaps[0].path, result.gaps[0].reason);
+      return result.value.bases;
+    }
     const compute = (facts: JurisdictionInputs) =>
       formula({ ...context, input: { ...input, jurisdictionInputs: facts } });
-    const common = compute({ ...j, ordinaryPrivatePension: true });
+    const common = compute({ ...j, ordinaryPrivatePension: true, northeastClaimBound: "common" });
     const taxes = [
       common,
       compute({ ...j, northeastPensionBound: "exempt", northeastClaimBound: "maximum" }),
       compute({ ...j, northeastPensionBound: "taxable", northeastClaimBound: "minimum" }),
-    ].map(([base]) => {
-      const scheduled = calculateStateSchedule({ ...input, base });
-      if (scheduled.status === "incomplete") throw new CoverageError(scheduled.gaps[0].path, scheduled.gaps[0].reason);
-      const schedule = scheduled.value;
-      const credits = input.data.incomeTax.credits;
-      const lowIncome =
-        key === "maPension" &&
-        credits.status === "available" &&
-        credits.programs.find(c => c.program === "ma-low-income" && c.filingStatuses.includes(base.filingStatus));
-      const reduction = lowIncome
-        ? massachusettsLowIncome({ base, schedule, filingUnit: input.filingUnit }, lowIncome.params).amount
-        : 0;
-      return schedule.taxBeforeCredits - reduction;
-    });
+    ].map(bases =>
+      bases.reduce((sum, base) => {
+        const scheduled = calculateStateSchedule({ ...input, base });
+        if (scheduled.status === "incomplete")
+          throw new CoverageError(scheduled.gaps[0].path, scheduled.gaps[0].reason);
+        const schedule = scheduled.value;
+        const credits = input.data.incomeTax.credits;
+        const lowIncome =
+          key === "maPension" &&
+          credits.status === "available" &&
+          credits.programs.find(c => c.program === "ma-low-income" && c.filingStatuses.includes(base.filingStatus));
+        const reduction = lowIncome
+          ? massachusettsLowIncome({ base, schedule, filingUnit: input.filingUnit }, lowIncome.params).amount
+          : 0;
+        return sum + schedule.taxBeforeCredits - reduction;
+      }, 0),
+    );
     if (Math.max(...taxes) - Math.min(...taxes) > materiality.annualTaxUsd)
-      throw new CoverageError(unknown ? key : "nontaxable", "Confirm pension class and net benefit amounts (#696)");
+      throw new CoverageError(
+        unknown ? key : partial ? "nyAfterBirthday" : "nontaxable",
+        "Confirm pension class and net benefit amounts (#696)",
+      );
     return common;
   };
 }
 
-function classification(inputs: JurisdictionInputs, kind?: string) {
-  if (kind) return kind;
-  if (inputs.ordinaryPrivatePension) return "ordinary";
+export function classification(inputs: JurisdictionInputs, kind?: string) {
+  if (kind && kind !== "unclassified") return kind;
   if (inputs.northeastPensionBound) return inputs.northeastPensionBound;
+  if (inputs.ordinaryPrivatePension) return "ordinary";
   throw new CoverageError("annualQualifyingPension", "Classify each pension for this state (#696)");
 }
 
@@ -217,4 +279,63 @@ export function vermontSubtraction(context: BaseRuleContext) {
     partial(eligible, joint ? "retirement-limit-joint" : "retirement-limit-other", "retirement-width") +
     partial(military, "military-limit", "military-width")
   );
+}
+
+// IT-201 lines 26, 27 and 29. IT-221 lines 5–11 reduce the joint disability
+// exclusion by excess FAGI, then allocate by disability pay (line 1).
+export function newYorkSubtraction(input: StateBaseInput, params: Fields) {
+  const age = number(params, "pension-age", "years");
+  const cap = number(params, "pension-cap", "USD/year");
+  const disabilityAge = number(params, "disability-age-under", "years");
+  const weekly = number(params, "disability-weekly", "USD/week");
+  const excess = Math.max(
+    0,
+    Math.round(federalLines(input).adjustedGrossIncome) - number(params, "disability-phaseout", "USD/year"),
+  );
+  const best = input.jurisdictionInputs.northeastPensionBound === "exempt";
+  const portions = input.filingUnit.adults.map(a => {
+    const pension = a.annualQualifyingPension ?? 0;
+    const kind = pension
+      ? classification(
+          input.jurisdictionInputs,
+          a.nyPension ?? (input.jurisdictionInputs.ordinaryPrivatePension ? "ordinary" : undefined),
+        )
+      : "taxable";
+    const ordinary = kind === "ordinary";
+    const exempt = ordinary ? (a.nyExemptPension ?? 0) : kind === "ineligible" || kind === "taxable" ? 0 : pension;
+    const remaining = decimalSum(pension, -exempt);
+    const privatePay = ordinary ? decimalSum(remaining, -(a.nyIneligiblePension ?? 0)) : 0;
+    const window = nyPaymentWindow(a, age);
+    const eligible =
+      window === "none" ? 0 : window === "all" ? privatePay : (a.nyAfterBirthday ?? (best ? privatePay : 0));
+    if (eligible > privatePay || privatePay < 0)
+      throw new CoverageError("nyAfterBirthday", "Check NY private pension amounts");
+    const pay = a.age < disabilityAge && (ordinary || kind === "ineligible") ? (a.nyDisabilityPay ?? remaining) : 0;
+    // The worksheet handles short weeks. Bound an absent line 5 by all weekly payments possible this year.
+    const weeks = Math.ceil(
+      (Date.UTC(input.data.year + 1, 0, 1) - Date.UTC(input.data.year, 0, 1)) / (7 * 24 * 60 * 60 * 1000),
+    );
+    const limit = Math.min(pay, weeks * weekly);
+    const line5 = pay ? Math.round(a.nyDisabilityLine5 ?? (best ? limit : 0)) : 0;
+    if (line5 > Math.round(limit))
+      throw new CoverageError("nyDisabilityLine5", "Check IT-221 line 5 against the weekly limit");
+    return { exempt, remaining, eligible, line5, pay: line5 ? pay : 0, overlap: a.nyDisabilityOverlap };
+  });
+  const totalPay = decimalSum(...portions.map(p => p.pay));
+  const allowed = Math.max(0, decimalSum(...portions.map(p => p.line5), -excess));
+  const amounts = portions.map(p => {
+    const disability = totalPay ? Math.round((allowed * p.pay) / totalPay) : 0;
+    // S-124 is already deducted. Only the part of line 29 outside that same payment is additional.
+    // If the pay is mixed, price both feasible intersections before applying this recipient's cap.
+    const least = Math.max(0, decimalSum(disability, p.eligible, -p.remaining));
+    const most = Math.min(disability, p.eligible);
+    const shared = p.overlap ?? (best ? least : most);
+    if (shared < least || shared > most)
+      throw new CoverageError(
+        "nyDisabilityOverlap",
+        "Check the overlap of IT-221 line 11 and eligible line 29 payments (#696)",
+      );
+    return decimalSum(p.exempt, Math.min(cap, p.remaining, decimalSum(p.eligible, disability, -shared)));
+  });
+  return Math.round(taxableBenefitTotal(input.filingUnit)) + Math.round(decimalSum(...amounts));
 }
