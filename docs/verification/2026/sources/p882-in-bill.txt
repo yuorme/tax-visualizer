@@ -1,0 +1,134 @@
+Title: Indiana DLGF 2025 pay 2026 bill order
+URL: https://www.in.gov/dlgf/files/2025-presentations/250723-Bolser-Presentation-Auditor-Conference.pdf
+Fetched: 2026-12-16
+SHA-256 of the original: f283bd8df48bdcbfe9fcadd07fcb7a0dca318081b9b5039e6cccd29167640bce
+Publication date modified: 2025-08-15
+PDF pages: 63-74 of 89
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 63 of 89 ---
+
+Order of Operations - Example
+Deductions
+Credits
+2025 Pay 2026 Amount
+Gross Assessed Value $500,000
+Standard Homestead Deduction $48,000
+Supplemental Homestead Deduction $180,800 (40% of AV)
+Veteran with Service-Connected Disability $24,960
+Total Deductions $253,760
+Net Assessed Value $246,240
+(NAV/100) * Total Tax Rate = Gross Property Tax Liability E.g., $2,462.40 * $1.50 = $3,693.60
+Over 65, Blind/Disabled Credits (New) $150, $125
+Supplemental Homestead Credit (New) Lesser of $300 or Property tax liability for the year * 0.1
+Over 65 Circuit Breaker Credit (can’t be less than $0) Property tax liability for the year – (Property tax
+liability for previous year *1.02) (E.g., $475.60)
+Homestead Property Tax Replacement Credit (IC 6-3.6-6-3.1) (New) E.g., $177.40
+Total Tax Liability $2,465.60
+63
+
+--- PDF page 64 of 89 ---
+
+Tax Bill Calculation - Examples
+64
+
+--- PDF page 65 of 89 ---
+
+Tax Bill Calculation – 2025 Pay 2026 Example
+• Calculate a 2025 Pay 2026 tax bill based on the following information:
+• 2024 Pay 2025 Tax Liability - $2,092.48
+• 2025 Pay 2026 Gross Assessment - $226,700
+• Deductions & Credits – Homestead & Over 65
+• Tax Rate - $2.17
+• Find the 2025 Pay 2026 Total Tax Liability
+65
+
+--- PDF page 66 of 89 ---
+
+Tax Bill Calculation – 2025 Pay 2026 Example
+• Step 1 – find the Total Deductions
+• $226,700 - $48000 = $178,700
+• $178,700 x 0.40 = $71,480
+• $48,000 + $71,480 = $119,480
+• Step 2 – find the NAV
+• $226,700 - $119,480 = $107,220
+66
+
+--- PDF page 67 of 89 ---
+
+Tax Bill Calculation – 2025 Pay 2026 Example
+• Step 3 – find the Gross Tax Liability
+• $107,220 / 100 = $1,072,20 * $2.17 = $2,326.67
+67
+
+--- PDF page 68 of 89 ---
+
+Tax Bill Calculation – 2025 Pay 2026 Example
+• Step 4 – apply credits
+• Property Tax Cap Credit
+• Over 65 Credit
+• Supplemental Homestead Credit
+• Over 65 Circuit breaker Credit
+68
+
+--- PDF page 69 of 89 ---
+
+Tax Bill Calculation – 2025 Pay 2026 Example
+• Step 4 – apply credits
+• Property Tax Cap/Circuit Breaker Credit (Gross Tax Liability – Circuit Breaker)
+• Gross Tax Liability: $2,326.67
+• Circuit Breaker: $226,700 (GAV) * 0.01 (1% CB) = $2,267
+• Circuit Breaker Credit: $2,326.67 - $2,267 = $59.67
+69
+
+--- PDF page 70 of 89 ---
+
+Tax Bill Calculation – 2025 Pay 2026 Example
+• Step 4 – apply credits
+• Over 65 Credit: $150
+70
+
+--- PDF page 71 of 89 ---
+
+Tax Bill Calculation – 2025 Pay 2026 Example
+• Step 4 – apply credits
+• Supplemental Homestead Credit
+• Gross Tax Liability: $2,326.67
+• Circuit Breaker Credit: $59.67
+• Over 65 Credit: $150
+• $2,326.67 - $59.67 - $150 = $2,117
+• $2,117 x 0.10 (10%) = $211.70 ($300 maximum)
+71
+
+--- PDF page 72 of 89 ---
+
+Tax Bill Calculation – 2025 Pay 2026 Example
+• Step 4 – apply credits
+• Over 65 Circuit Breaker Credit
+• 2024 Pay 2025 Tax Liability: $2,092.48
+• 2% Growth: $2,092.48 * 1.02 = $2,134.33 (Over 65 CB Cap)
+• 2025 Pay 2026 Tax Liability (post Suppl Hmstd Credit): $1,905.30
+• $2,117 – 211.70 = $1,905.30
+• If Over 65 CB Cap is greater than 2025 Pay 2026 Tax Liability (post Suppl. Hmstd.
+Credit), then the difference is applied as a credit.
+• Liability does not exceed 2% increase year-over-year.
+72
+
+--- PDF page 73 of 89 ---
+
+Tax Bill Calculation – 2025 Pay 2026 Example
+73
+
+--- PDF page 74 of 89 ---
+
+Tax Bill Calculation – 2026 Pay 2027 Example
+• Calculate a 2026 Pay 2027 tax bill based on the following information:
+• 2025 Pay 2026 Tax Liability - $1,905.30
+• 2026 Pay 2027 Gross Assessment - $240,300
+• Deductions & Credits – Homestead & Over 65
+• Remember, Homestead Deduction decreases to $40,000 and the Supplemental
+Homestead Deduction increases to 46%.
+• Tax Rate - $2.17
+• Find the 2026 Pay 2027 Total Tax Liability
+74

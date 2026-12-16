@@ -44,6 +44,14 @@
     }
   },
   "jurisdictions": {
+    "US-IN": {
+      "ordinaryPrivatePension": true,
+      "levies": [{ "taxableValue": 107220, "mills": 21.7, "ceiling": 2267 }],
+      "billCredit": 361.7,
+      "sources": ["p882-in-bill", "p882-in-property", "p414-in-2026-return"],
+      "owner": "Assume the DLGF example with an approved over-65 claim. From $2,267 after the tax cap subtract $150 and $211.70 supplemental credit. The $2,092.48 prior bill leaves the 2% limit nonbinding. No other relief or Lake claim. Ordinary private pensions.",
+      "renter": "Full-year taxable private rental with no direct property tax. Ordinary private pensions."
+    },
     "US-NJ": {
       "ordinaryPrivatePension": true,
       "levies": [{ "taxableValue": 450000, "mills": 20 }],

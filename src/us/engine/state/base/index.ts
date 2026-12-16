@@ -81,6 +81,7 @@ const verifiedBenefitBases = new Set([
   "ca-resident-base-v2",
   "fl-no-income-base-v1",
   "in-resident-income-v3",
+  "in-resident-income-v4",
   "ma-wage-base",
   "ma-care-wage-base-v1",
   "nd-resident-income-v3",
@@ -160,6 +161,14 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     } else if (
       claimable &&
       !ohio &&
+      // Schedule 3 still grants the adult boxes. A dependent cannot claim other dependents.
+      !(
+        set.status === "available" &&
+        set.programs.some(p => p.program === "in-resident-income-v4") &&
+        !input.filingUnit.dependents.length &&
+        !input.filingUnit.dependentCare &&
+        !federalLines(input).earnedIncomeCredit
+      ) &&
       // WV grants a specific dependent exemption after Schedule M on a single return.
       !(
         input.filingUnit.filingStatus === "single" &&
@@ -239,6 +248,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
         set.status === "available" &&
         set.programs.some(p =>
           [
+            "in-resident-income-v4",
             "nj-resident-base-v2",
             "ny-resident-base-v2",
             "pa-resident-base-v2",

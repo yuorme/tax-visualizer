@@ -8,6 +8,7 @@ import { calculateFederalPayroll } from "./payroll.ts";
 import {
   excessBenefitRepayment,
   legacySeniorProgram,
+  missingDisabilityWages,
   type NontaxableBenefitBound,
   seniorProgram,
   taxableSocialSecurityBenefits,
@@ -78,7 +79,7 @@ export const calculateFederal = (
     const earnedIncome = decimalSum(
       wages,
       ...filingUnit.adults.map(a => {
-        if ((a.nyDisabilityPay || a.nyDisabilityLine5) && a.disabilityLine1h === undefined)
+        if (missingDisabilityWages(a))
           throw new CoverageError(
             "disabilityLine1h",
             "Enter disability pay through minimum retirement age on Form 1040 line 1h, or zero (#696)",

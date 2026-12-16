@@ -28,8 +28,26 @@ const workerSchema = z.strictObject({
   januaryFirstBirthday: z.boolean().optional(),
   // Meets the legal blindness test at year end. Older wage scenarios assumed no blindness.
   legallyBlind: z.boolean().optional(),
+  // Schedule 2 taxable portions. An empty allocation confirms an ordinary pension.
+  inPension: z
+    .union([
+      z.literal("unclassified"),
+      z.strictObject({
+        military: nonnegativeSchema.optional(),
+        railroad: nonnegativeSchema.optional(),
+        railroadExtra: nonnegativeSchema.optional(),
+        civil: nonnegativeSchema.optional(),
+        survivor: nonnegativeSchema.optional(),
+        // IT-2440 lines 1 minus 3, after applying the weekly limit.
+        disability: nonnegativeSchema.optional(),
+      }),
+    ])
+    .optional(),
   inElderlyClaim: z
-    .strictObject({ residentMonths: nonnegativeSchema.int().max(12), prisonDays: nonnegativeSchema.int().max(366) })
+    .strictObject({
+      residentMonths: nonnegativeSchema.int().max(12).optional(),
+      prisonDays: nonnegativeSchema.int().max(366).optional(),
+    })
     .optional(),
   eligibleSsn: z.boolean(),
   // Federally taxable periodic qualified retirement payments, including individual retirement annuities,
@@ -201,6 +219,7 @@ const savedWorker = workerSchema.transform(adult => {
   if (!adult.annualQualifyingPension) {
     // A filed NJ amount stands on its own even after federal taxable pay reaches zero.
     if (!adult.njGrossPension && adult.njTaxablePension === "unclassified") delete adult.njTaxablePension;
+    delete adult.inPension;
     delete adult.miPension;
     delete adult.ohLumpSum;
   }
@@ -695,6 +714,22 @@ export const filingUnitSchema = z
     const ids = [...u.adults, ...u.dependents].map(p => p.id);
     for (const [i, adult] of u.adults.entries()) {
       const pension = adult.annualQualifyingPension ?? 0;
+      const allocation = adult.inPension;
+      if (allocation && allocation !== "unclassified") {
+        const parts = [
+          allocation.military,
+          allocation.railroad,
+          allocation.civil,
+          allocation.survivor,
+          allocation.disability,
+        ];
+        if (parts.reduce<number>((total, v) => total + Math.round((v ?? 0) * 100), 0) > Math.round(pension * 100))
+          ctx.addIssue({
+            code: "custom",
+            path: ["adults", i, "inPension"],
+            message: "Indiana pension portions cannot exceed taxable retirement income",
+          });
+      }
       const exempt = adult.nyExemptPension ?? 0;
       const ineligible = adult.nyIneligiblePension ?? 0;
       const paCompensation = adult.paPension === "taxable" ? pension : (adult.paTaxablePension ?? 0);

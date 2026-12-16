@@ -12,6 +12,7 @@ import { federalTaxable, ohio, personalExemptions, wisconsin, wisconsinResident 
 export const rules: StateBaseRegistry = {
   "in-resident-income-v2": indianaResident,
   "in-resident-income-v3": indianaResident,
+  "in-resident-income-v4": indianaResident,
   "ia-resident-income-v2": iowaAgeBased,
   "ia-resident-income-v3": iowa,
   "ia-resident-income-v4": iowa,

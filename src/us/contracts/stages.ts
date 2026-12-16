@@ -67,6 +67,7 @@ export interface JurisdictionInputs {
   dcMaximumScheduleH?: true;
   dcLaunchLease?: ResolvedInput<"USD/month">;
   dcScheduleH?: NonNullable<UsScenario["homeOverrides"]>["dcScheduleH"];
+  inCountyFips?: string;
   inLakeResidentialCreditClaimed?: boolean;
   inCountyTax?: {
     tax: ResolvedInput<"USD/year">;

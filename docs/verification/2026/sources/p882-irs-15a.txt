@@ -1,0 +1,243 @@
+Title: IRS 2026 Publication 15-A sick pay and payroll taxes
+URL: https://www.irs.gov/pub/irs-prior/p15a--2026.pdf
+Fetched: 2026-12-16
+SHA-256 of the original: 3486cf0ad83401494aa57c688ffb411346ef399bd8202317c1eb3e6d41575c2e
+Publication date modified: 2025-12-16
+PDF pages: 16-17 of 28
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 16 of 28 ---
+
+on a discretionary or occasional basis with merely an in-
+tention to aid particular employees in time of need.
+You have a sick pay plan or system if the plan is in writ-
+ing or is otherwise made known to employees, such as by
+a bulletin board notice or your long and established prac-
+tice. Some indications that you have a sick pay plan or
+system include references to the plan or system in the
+contract of employment, employer contributions to a plan,
+or segregated accounts for the payment of benefits. Con-
+tributions to a sick pay plan through a cafeteria plan (by di-
+rect employer contributions or salary reduction) are em-
+ployer contributions unless they are after-tax employee
+contributions (that is, included in taxable wages).
+Definition of “employer.” The “employer” for whom the
+employee normally works, a term used in the following dis-
+cussion, is either the employer for whom the employee
+was working at the time that the employee became sick or
+disabled or the last employer for whom the employee
+worked before becoming sick or disabled, if that employer
+made contributions to the sick pay plan on behalf of the
+sick or disabled employee.
+Third-Party Payers of Sick Pay
+Employer’s agent. An employer’s agent is a third party
+that bears no insurance risk and is reimbursed on a
+cost-plus-fee basis for payment of sick pay and similar
+amounts. A third party may be your agent even if the third
+party is responsible for determining which employees are
+eligible to receive payments. For example, if a third party
+provides administrative services only, the third party is
+your agent. If the third party is paid an insurance premium
+and isn’t reimbursed on a cost-plus-fee basis, the third
+party isn’t your agent. Whether an insurance company or
+other third party is your agent depends on the terms of
+their agreement with you.
+A third party that makes payments of sick pay as your
+agent isn’t considered the employer and generally has no
+responsibility for employment taxes. This responsibility re-
+mains with you. However, under an exception to this rule,
+the parties may enter into an agreement that makes the
+third-party agent responsible for employment taxes. In this
+situation, the third-party agent should use its own name
+and employer identification number (EIN) (rather than your
+name and EIN) for the responsibilities that it has assumed.
+Third party not employer’s agent. A third party that
+makes payments of sick pay other than as an agent of the
+employer is liable for federal income tax withholding (if re-
+quested by the employee) and the employee part of the
+social security and Medicare taxes.
+The third party is also liable for the employer part of
+the social security and Medicare taxes, and the FUTA tax,
+unless the third party transfers this liability to the employer
+for whom the employee normally works. This liability is
+transferred if the third party takes the following steps.
+1. Withholds the employee part of social security and
+Medicare taxes from the sick pay payments.
+2. Makes timely deposits of the employee part of social
+security and Medicare taxes.
+3. Notifies the employer for whom the employee nor-
+mally works of the payments on which employee
+taxes were withheld and deposited. The third party
+must notify the employer within the time required for
+the third party’s deposit of the employee part of the
+social security and Medicare taxes. For instance, if
+the third party is a monthly schedule depositor, it must
+notify the employer by the 15th day of the month fol-
+lowing the month in which the sick pay payment is
+made because that is the day by which the deposit is
+required to be made. The third party should notify the
+employer as soon as information on payments is avail-
+able so that an employer can make electronic depos-
+its timely. For multiemployer plans, see the special
+rule discussed next.
+Multiemployer plan timing rule. A special rule ap-
+plies to sick pay payments made to employees by a
+third-party insurer under an insurance contract with a mul-
+tiemployer plan established under a collectively bargained
+agreement. If the third-party insurer making the payments
+complies with steps 1 and 2, earlier, and gives the plan
+(rather than the employer) the required timely notice de-
+scribed in step 3, earlier, then the plan (not the third-party
+insurer) must pay the employer part of the social security
+and Medicare taxes, and the FUTA tax. Similarly, if within
+6 business days of the plan’s receipt of notification, the
+plan gives notice to the employer for whom the employee
+normally works, the employer (not the plan) must pay the
+employer part of the social security and Medicare taxes,
+and the FUTA tax.
+Reliance on information supplied by the employer. A
+third party that pays sick pay should request information
+from the employer to determine amounts that aren’t sub-
+ject to employment taxes. Unless the third party has rea-
+son not to believe the information, it may rely on that infor-
+mation for the following items.
+• The total wages paid to the employee during the cal-
+endar year.
+• The last month in which the employee worked for the
+employer.
+• The employee contributions to the sick pay plan made
+with after-tax dollars.
+The third party shouldn’t rely on statements regarding
+these items made by the employee.
+Social Security, Medicare, and FUTA
+Taxes on Sick Pay
+Employer. If you pay sick pay to your employee, you
+must generally withhold employee social security and
+Medicare taxes from the sick pay. You must timely deposit
+employee and employer social security and Medicare
+taxes, and FUTA tax. There are no special deposit rules
+for sick pay. See section 11 of Pub. 15 for more informa-
+tion on the deposit rules.
+16 Publication 15-A (2026)
+
+--- PDF page 17 of 28 ---
+
+Amounts not subject to social security, Medicare, or
+FUTA tax. The following payments, whether made by the
+employer or a third party, aren’t subject to social security,
+Medicare, or FUTA tax (different rules apply to federal in-
+come tax withholding).
+• Payments after an employee’s death or disability
+retirement. Social security, Medicare, and FUTA
+taxes don’t apply to amounts paid under a definite
+plan or system, as defined under Sick Pay Plan, earlier
+in this section, on or after the termination of the em-
+ployment relationship because of death or disability
+retirement. However, even if there is a definite plan or
+system, amounts paid to a former employee are sub-
+ject to social security, Medicare, and FUTA taxes if
+they would have been paid even if the employment re-
+lationship hadn’t terminated because of death or disa-
+bility retirement. For example, a payment to a disabled
+former employee for unused vacation time would have
+been made whether or not the employee retired on
+disability. Therefore, the payment is wages and is sub-
+ject to social security, Medicare, and FUTA taxes.
+• Payments after calendar year of employee’s
+death. Sick pay paid to the employee’s estate or sur-
+vivor after the calendar year of the employee’s death
+isn’t subject to social security, Medicare, or FUTA tax.
+Also, see Amounts not subject to federal income tax
+withholding, later in this section.
+Example. Sandra became entitled to sick pay on
+November 17, 2025, and died on December 31, 2025.
+On January 2, 2026, Sandra’s sick pay for the period
+from December 24 through December 31, 2025, was
+paid to Sandra’s surviving spouse. The payment isn’t
+subject to social security, Medicare, or FUTA tax.
+• Payments to an employee entitled to disability in-
+surance benefits. Payments to an employee when
+the employee is entitled to disability insurance benefits
+under section 223(a) of the Social Security Act aren’t
+subject to social security and Medicare taxes. This
+rule applies only if the employee became entitled to
+the Social Security Act benefits before the calendar
+year in which the payments are made and the em-
+ployee performs no services for the employer during
+the period for which the payments are made. However,
+these payments are subject to FUTA tax.
+• Payments that exceed the applicable wage base
+limits. Social security and FUTA taxes don’t apply to
+payments of sick pay that, when combined with the
+regular wages and sick pay previously paid to the em-
+ployee during the year, exceed the applicable wage
+base limits. Because there is no Medicare tax wage
+base limit, this exception doesn’t apply to Medicare
+tax. For 2026, the social security tax wage base limit is
+$184,500 and the FUTA tax wage base limit is $7,000.
+Example. If an employee receives $177,500 in wa-
+ges from an employer in 2026 and also receives
+$10,000 of sick pay, only the first $7,000 ($184,500 –
+$177,500) of the sick pay is subject to social security
+tax. All of the sick pay is subject to Medicare tax. None
+of the sick pay is subject to FUTA tax. See Example of
+Figuring and Reporting Sick Pay, later in this section.
+• Payments after 6 months absence from work. So-
+cial security, Medicare, and FUTA taxes don’t apply to
+sick pay paid more than 6 calendar months after the
+last calendar month in which the employee worked.
+Example 1. Ralph’s last day of work before becom-
+ing entitled to receive sick pay was December 5, 2025.
+Ralph was paid sick pay for 9 months before returning
+to work on September 11, 2026. Sick pay paid to
+Ralph after June 30, 2026, isn’t subject to social se-
+curity, Medicare, or FUTA tax.
+Example 2. The facts are the same as in Exam-
+ple 1, except that Ralph worked 1 day during the
+9-month period on February 6, 2026. Because the
+6-month period begins again in March, only the sick
+pay paid to Ralph after August 31, 2026, is exempt
+from social security, Medicare, and FUTA taxes.
+• Payments attributable to employee contributions.
+Social security, Medicare, and FUTA taxes don’t apply
+to payments, or parts of payments, attributable to em-
+ployee contributions to a sick pay plan made with af-
+ter-tax dollars. Contributions to a sick pay plan made
+on behalf of employees with employees’ pre-tax dol-
+lars under a cafeteria plan are employer contribu-
+tions.
+Group policy. If both the employer and the em-
+ployee contributed to the sick pay plan under a group
+insurance policy, figure the taxable sick pay by multi-
+plying total sick pay by the percentage of the policy’s
+cost that was contributed by the employer for the 3
+policy years before the calendar year in which the sick
+pay is paid. If the policy has been in effect fewer than 3
+years, use the cost for the policy years in effect or, if in
+effect less than 1 year, a reasonable estimate of the
+cost for the first policy year.
+Example. Alan is employed by Edgewood Corpora-
+tion. Because of an illness, Alan was absent from work
+for 3 months during 2026. Key Insurance Company
+paid Alan $2,000 sick pay for each month of absence
+under a policy paid for by contributions from both
+Edgewood and its employees. All of the employees’
+contributions were paid with after-tax dollars. For the 3
+policy years before 2026, Edgewood paid 70% of the
+policy’s cost and its employees paid 30%. Because
+70% of the sick pay paid under the policy is due to
+Edgewood’s contributions, $1,400 ($2,000 × 70%) of
+each payment made to Alan is taxable sick pay. The
+remaining $600 of each payment that is due to em-
+ployee contributions isn’t taxable sick pay and isn’t
+subject to employment taxes. Also, see Example of
+Figuring and Reporting Sick Pay, later in this section.
+Income Tax Withholding on Sick Pay
+The requirements for federal income tax withholding on
+sick pay and the methods for figuring it differ depending
+on whether the sick pay is paid by:
+• The employer,
+• An agent of the employer (defined earlier in this sec-
+tion), or
+Publication 15-A (2026) 17

@@ -31,22 +31,33 @@ export function indianaUnifiedElderlyCredit(
   const months = number(params, "minimum-residency-months", "months");
   const days = number(params, "incarceration-days-disqualify-at", "days");
   // IC 6-3-3-9(b)(3), (c): either spouse supplies the age qualification; the claimant meets the other tests.
-  const hasClaimant = adults.some(
-    ({ inElderlyClaim: facts }) => facts && facts.residentMonths >= months && facts.prisonDays < days,
-  );
-  const bothSenior = filingStatus === "married-filing-jointly" && adults.every(adult => adult.age >= age);
-  const unknown = adults.find(adult => !adult.inElderlyClaim);
-  if (unknown && (!hasClaimant || bothSenior))
+  // Missing answers can only move the award up. Compare the two attainable
+  // endpoints, since residence also chooses Table A independently of incarceration.
+  function award(eligible: boolean) {
+    const resident = ({ inElderlyClaim: f }: (typeof adults)[number]) =>
+      f?.residentMonths === undefined ? eligible : f.residentMonths >= months;
+    const claimant = adults.some(
+      a => resident(a) && (a.inElderlyClaim?.prisonDays === undefined ? eligible : a.inElderlyClaim.prisonDays < days),
+    );
+    if (!claimant) return 0;
+    const both = filingStatus === "married-filing-jointly" && adults.every(a => a.age >= age && resident(a));
+    const value = table(params, both ? "joint-both-elderly" : "one-elderly")[tier];
+    if (value === undefined) throw new CoverageError("in-elderly", "Missing award for the applicable income tier");
+    return value;
+  }
+  const low = award(false);
+  if (low !== award(true)) {
+    const unknown = adults.find(
+      a =>
+        a.inElderlyClaim?.residentMonths === undefined ||
+        (a.inElderlyClaim.residentMonths >= months && a.inElderlyClaim.prisonDays === undefined),
+    );
     throw new CoverageError(
-      `${unknown.id}.inElderlyClaim`,
+      unknown?.id + ".inElderlyClaim",
       "Schedule 5 requires residence and incarceration to determine the household credit (#696)",
     );
-  if (!hasClaimant) return 0;
-  // Once there is a claimant, IT-40 Table A tests the age and residence of both spouses.
-  const both = bothSenior && adults.every(({ inElderlyClaim: facts }) => facts && facts.residentMonths >= months);
-  const award = table(params, both ? "joint-both-elderly" : "one-elderly")[tier];
-  if (award === undefined) throw new CoverageError("in-elderly", "Missing award for the applicable income tier");
-  return award;
+  }
+  return low;
 }
 
 export const indianaCredits: CreditRegistry = {
