@@ -226,8 +226,12 @@ try {
         ["US-AR", "military"],
         ["US-AR", "taxable"],
         ["US-MS", "taxable"],
+        ["US-KY", 3000],
+        ["US-LA", 3000],
+        ["US-OK", 3000],
       ]) {
-        const pension = `${home.slice(3).toLowerCase()}Pension`;
+        const portion = typeof kind === "number";
+        const pension = `${home.slice(3).toLowerCase()}${portion ? "Exempt" : ""}Pension`;
         const senior = structuredClone(owner);
         Object.assign(senior, {
           home,
@@ -239,13 +243,17 @@ try {
         Object.assign(senior.filingUnit.adults[0], {
           age: kind === "taxable" ? 58 : 70,
           annualQualifyingPension: 10000,
-          [pension]: "ordinary",
+          [pension]: portion ? 0 : "ordinary",
         });
         await open(senior);
         await page.locator("#us-estimate .us-total").waitFor();
         await page.selectOption("#us-topic", "Retirement");
         await page.selectOption("#us-level", "Advanced");
-        await page.selectOption(`#us-topic-${pension}-1`, kind);
+        if (portion) {
+          const field = page.locator(`#us-topic-${pension}-1`);
+          await field.fill(String(kind));
+          await field.press("Tab");
+        } else await page.selectOption(`#us-topic-${pension}-1`, kind);
         await page.waitForFunction(
           ([key, expected]) =>
             JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")).filingUnit.adults[0][key] === expected,

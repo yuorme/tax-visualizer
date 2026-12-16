@@ -2,7 +2,9 @@ import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts
 import type { StateTaxBase } from "../../../../../contracts/stages.ts";
 import type { StateFilingStatus } from "../../../../../contracts/values.ts";
 import type { JurisdictionData } from "../../../../../data/schema.ts";
+import { benefitStatements } from "../../../../federal/seniors.ts";
 import { splitCandidates } from "../../../../household/split-candidates.ts";
+import { decimalSum, totalIncomeWages } from "../../../../wage-arithmetic.ts";
 import { createStateCreditCalculator } from "../../../credits/index.ts";
 import { calculateStateSchedule } from "../../../schedules/index.ts";
 import {
@@ -34,6 +36,37 @@ export const louisiana: StateBaseFormula = context => {
   const { input, program } = context;
   requireElection(input.elections.state, ["standard"]);
   const federal = federalLines(input);
+  const resident = program.program === "la-resident-base-v2";
+  const income = resident ? residentIncome(context).income : wageIncome(input);
+  const { filingUnit: unit } = input;
+  const benefits = benefitStatements(unit);
+  const wagesAndPensions = decimalSum(
+    totalIncomeWages(input.workers),
+    ...unit.adults.map(a => a.annualQualifyingPension ?? 0),
+  );
+  // Chart A counts taxable benefits before above-the-line adjustments. Schedule E 49E
+  // uses gross family receipts instead, including income outside this filing unit.
+  const federalGrossIncome = Math.max(
+    decimalSum(wagesAndPensions, ...benefits.map(b => b.taxable)),
+    federal.adjustedGrossIncome,
+    finiteAmount(federal.additionalLines.federalGrossIncome ?? 0, "federalGrossIncome"),
+  );
+  if (resident && !input.jurisdictionInputs.laOverFamilyLimit && unit.adults.some(a => a.laHomeAdaptations)) {
+    const family = decimalSum(
+      federalGrossIncome,
+      ...benefits.map(b => decimalSum(b.gross, -b.taxable)),
+      unit.laOtherFamilyIncome ?? 0,
+    );
+    if (family <= number(program.params, "adaptation-family-limit", "USD/year")) {
+      const cap = number(program.params, "adaptation-maximum", "USD/year");
+      const deduction = decimalSum(...unit.adults.map(a => Math.min(cap, a.laHomeAdaptations ?? 0)));
+      income.subtractions = decimalSum(income.subtractions, deduction);
+      income.adjustedGrossIncome = Math.max(
+        0,
+        Math.round(decimalSum(federal.adjustedGrossIncome, -income.subtractions)),
+      );
+    }
+  }
   const medical =
     input.elections.federal === "standard"
       ? 0
@@ -44,7 +77,7 @@ export const louisiana: StateBaseFormula = context => {
     makeBase(
       input,
       {
-        ...wageIncome(input),
+        ...income,
         deduction: standard(context) + medical,
         exemptions: dependentExemptions(
           input,
@@ -52,7 +85,7 @@ export const louisiana: StateBaseFormula = context => {
           number(program.params, "personal-exemption", "USD/year"),
         ),
       },
-      { excessMedicalDeduction: medical },
+      { excessMedicalDeduction: medical, ...(resident && { federalGrossIncome }) },
     ),
   ];
 };
@@ -61,6 +94,12 @@ export const oklahoma: StateBaseFormula = context => {
   const { input, program } = context;
   const election = input.elections.federal === "standard" ? "standard" : "itemized";
   requireElection(input.elections.state, [election]);
+  const resident = program.program === "ok-resident-base-v2" ? residentIncome(context) : undefined;
+  const eligible =
+    resident &&
+    Math.round(federalLines(input).adjustedGrossIncome) <=
+      byStatus(program.params, "special-federal-agi-limit", input.filingUnit.filingStatus);
+  const extra = resident?.people.reduce((sum, p) => sum + p.boxes - Number(p.senior && !eligible), 0) ?? 0;
   let deduction = standard(context);
   let lines = {};
   if (election === "itemized") {
@@ -89,13 +128,15 @@ export const oklahoma: StateBaseFormula = context => {
     makeBase(
       input,
       {
-        ...wageIncome(input),
+        ...(resident?.income ?? wageIncome(input)),
         deduction,
-        exemptions: dependentExemptions(
-          input,
-          number(program.params, "dependent-exemption", "USD/year"),
-          number(program.params, "personal-exemption", "USD/year"),
-        ),
+        exemptions:
+          extra * number(program.params, "personal-exemption", "USD/year") +
+          dependentExemptions(
+            input,
+            number(program.params, "dependent-exemption", "USD/year"),
+            number(program.params, "personal-exemption", "USD/year"),
+          ),
       },
       lines,
     ),

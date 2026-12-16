@@ -100,6 +100,11 @@ export interface JurisdictionInputs {
   /** The bill comes from an explicit, already relieved senior launch parcel. */
   seniorLaunchParcel?: true;
   ordinaryPrivatePension?: boolean;
+  /** Price the ineligible 49E outcome when other family receipts are unknown. */
+  laOverFamilyLimit?: boolean;
+  okLaunchClaims?: boolean;
+  /** Include the upper 538-H bound when comparing unresolved deductions or payments. */
+  okMaximumRefund?: boolean;
   neAssumeQualifiedService?: boolean;
   northeastLaunchClaims?: true;
   /** Common facts or a fully repriced endpoint of the missing refundable claims. */

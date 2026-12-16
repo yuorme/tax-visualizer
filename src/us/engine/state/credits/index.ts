@@ -1,3 +1,4 @@
+import { outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
 import type {
   AppliedCredit,
   JurisdictionInputs,
@@ -302,6 +303,15 @@ export function createStateCreditCalculator(
         const claimant =
           component.scope === "state-unit" || input.base.adultIds.includes(input.filingUnit.adults[0].id);
         const result = claimant ? component.calculate(environment, trackedProgram) : { amount: 0 };
+        // Keep the legacy wage ledger only after bounding the disability alternative.
+        if (
+          program.program === "ok-538-h-v1" &&
+          !result.amount &&
+          !result.assumption &&
+          !input.filingUnit.okPropertyClaim &&
+          !input.filingUnit.adults.some(outsideWorkingAgeCoverage)
+        )
+          continue;
         const bill = result.deferredPropertyBill;
         const entitlement = bill
           ? bill.entitlement.status === "complete"

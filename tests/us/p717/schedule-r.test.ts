@@ -342,7 +342,19 @@ test("credits gap on positive household-income awards with the applicable issue 
       const household = calculateHousehold(s, singleState(filed.data)).results[0].incomeTax;
       const standalone = credits({ ...filed, schedule });
       if (issue) {
-        for (const result of [household, standalone]) {
+        // $19,000 plus gross benefits exceeds the 538-S ordinary limit, even with zero taxable benefits.
+        assert.equal(award(complete(household).stateTaxes[0]), 0);
+        assert.equal(award(complete(standalone)), 0);
+        const archived = structuredClone(filed.data);
+        const set = archived.incomeTax.credits;
+        assert.equal(set.status, "available");
+        const old = set.programs.find(p => p.id === programId);
+        assert.ok(old);
+        old.program = "ok-sales-tax-relief-receipts";
+        for (const result of [
+          calculateHousehold(s, singleState(archived)).results[0].incomeTax,
+          credits({ ...filed, data: archived, schedule }),
+        ]) {
           assert.equal(result.status, "incomplete", kind);
           assert.ok(
             result.gaps.some(gap => gap.path === programId && gap.reason.includes(issue)),

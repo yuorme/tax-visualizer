@@ -5,6 +5,8 @@ import type { Program } from "../../federal/parameters.ts";
 /** Extra election facts and shared federal data absent from P3; amounts are annual USD, in adult order. */
 export interface StateBaseOptions {
   filing?: "federal-unit" | "separate-on-one-return" | "independent-returns";
+  /** Kentucky 740 line 5 for each adult ID, before Schedule M. Must reconcile to the joint federal AGI. */
+  kyFederalAgiByAdult?: Readonly<Record<string, number>>;
   deductionAllocation?: readonly number[];
   /** IT-196 line 5, before SALT caps. Defaults to zero when no payment estimate is supplied. */
   itemizedIncomeOrSalesTax?: number;

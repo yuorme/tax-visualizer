@@ -262,7 +262,10 @@ test("a home bill does not resolve the Texas school ceiling in a destination col
   assert.equal(texas?.tax.netYearlyTax, null);
   assert.equal(texas?.tax.lines.find(l => l.id === "property")?.status, "missing");
   assert.match(JSON.stringify(texas?.incomeTax), /school homestead exemption, tax ceiling/);
-  assert.match(JSON.stringify(rows.find(r => r.jurisdiction === "US-OK")?.incomeTax), /unverified for US-OK/);
+  const oklahoma = rows.find(r => r.jurisdiction === "US-OK");
+  assert.equal(oklahoma?.tax.netYearlyTax, null);
+  assert.equal(oklahoma?.inputs.annualOwnerTax.status, "missing");
+  assert.match(oklahoma.inputs.annualOwnerTax.reason, /Oklahoma senior freeze and regular and additional homestead/);
 });
 
 test("a Texas owner can resolve the gross bill with an actual net bill, including zero", () => {

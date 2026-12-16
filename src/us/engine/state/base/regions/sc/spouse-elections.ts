@@ -1,4 +1,5 @@
 import type { FilingUnit } from "../../../../../contracts/household.ts";
+import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { arkansasLowIncomeTax } from "../../../schedules/arkansas.ts";
 import { ScheduleGap } from "../../../schedules/parameters.ts";
 import {
@@ -262,11 +263,48 @@ export const arkansas: StateBaseRuleWithCandidates = {
   },
 };
 
+function kentuckyColumns(context: BaseRuleContext, resident: ReturnType<typeof residentIncome>) {
+  const { input, options } = context;
+  const { adults } = input.filingUnit;
+  if (input.filingUnit.filingStatus !== "married-filing-jointly")
+    throw new CoverageError("filing", "Separate on one return requires a federal joint unit");
+  const filed = options.kyFederalAgiByAdult;
+  const benefits = adults.map(a =>
+    decimalSum(a.socialSecurityBenefits?.taxable ?? 0, a.railroadEquivalentBenefits?.taxable ?? 0),
+  );
+  const columns = adults.map((a, i) =>
+    filed
+      ? filed[a.id]
+      : decimalSum(
+          input.workers.find(w => w.workerId === a.id)?.federalIncomeWages ?? 0,
+          a.annualQualifyingPension ?? 0,
+          benefits[i],
+        ),
+  );
+  if (
+    columns.some(v => !Number.isFinite(v)) ||
+    Math.round(decimalSum(...columns)) !== Math.round(federalLines(input).adjustedGrossIncome)
+  )
+    throw new CoverageError(
+      "kyFederalAgiByAdult",
+      "Allocate federal AGI including adjustments to each spouse on Kentucky 740 line 5 (#696)",
+    );
+  return columns.map((agi, i) => ({
+    hasIncome:
+      agi > 0 ||
+      !!adults[i].annualQualifyingPension ||
+      benefits[i] > 0 ||
+      input.workers.some(w => w.workerId === adults[i].id && w.federalIncomeWages > 0),
+    income: Math.round(decimalSum(agi, -benefits[i], -resident.people[i].exclusion)),
+  }));
+}
+
 export const kentucky = fixedCandidates(context => {
   const { input, program, options } = context;
   requireElection(input.elections.state, ["standard", "itemized"]);
   const p = program.params;
-  const income = wageIncome(input);
+  const resident = program.program === "ky-resident-base-v2" ? residentIncome(context) : undefined;
+  const income = resident?.income ?? wageIncome(input);
   const deduction =
     input.elections.state === "standard"
       ? number(p, "standard-deduction-per-return", "USD/year")
@@ -277,13 +315,16 @@ export const kentucky = fixedCandidates(context => {
     const base = makeBase(input, { ...income, deduction, exemptions: exemption(context) });
     return [{ ...base, filingStatus: base.filingStatus === "head-of-household" ? "single" : base.filingStatus }];
   }
-  const incomes = reconciledSpouseIncomes(input);
-  if (!bothHaveIncome(input))
+  const columns = resident && kentuckyColumns(context, resident);
+  const incomes = columns?.map(c => c.income) ?? reconciledSpouseIncomes(input, income.adjustedGrossIncome);
+  // Status 2 tests income before the per-recipient Schedule M subtractions.
+  if (!(columns ? columns.every(c => c.hasIncome) : bothHaveIncome(input)))
     throw new UnavailableSpouseSplit(
       "filing",
       "Kentucky combined separate filing requires both spouses to have income",
     );
-  if (input.elections.state === "itemized" && deduction > 0 && income.adjustedGrossIncome === 0)
+  const total = incomes.reduce((sum, agi) => sum + Math.max(0, agi), 0);
+  if (input.elections.state === "itemized" && deduction > 0 && total === 0)
     throw new UnavailableSpouseSplit(
       "deductionAllocation",
       "Kentucky needs actual payment ownership when both AGI columns round to zero",
@@ -292,7 +333,7 @@ export const kentucky = fixedCandidates(context => {
     input.elections.state === "standard"
       ? number(p, "separate-combined-standard-per-spouse", "USD/year")
       : deduction > 0
-        ? Math.round((deduction * agi) / income.adjustedGrossIncome)
+        ? Math.round((deduction * Math.max(0, agi)) / total)
         : 0,
   );
   return splitBases(context, incomes, requireAllocation(options, shares, true));
