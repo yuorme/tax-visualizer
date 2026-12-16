@@ -1,7 +1,16 @@
 import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
-import { attainedAge, federallyClaimable, outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
+import {
+  attainedAge,
+  federallyClaimable,
+  outsideWorkingAgeCoverage,
+  type UsScenario,
+} from "../../../../../contracts/household.ts";
 import type { StateBaseInput } from "../../../../../contracts/stages.ts";
+import type { ResolvedInput } from "../../../../../contracts/values.ts";
+import type { FederalData } from "../../../../../data/schema.ts";
+import { calculateFederal } from "../../../../federal/index.ts";
 import type { Program } from "../../../../federal/parameters.ts";
+import { benefitStatements, minimumBox5AtRate, taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import {
@@ -15,7 +24,7 @@ import {
   requiredCredit,
   rows,
 } from "../../shared.ts";
-import type { CreditInput, CreditRegistry } from "../../types.ts";
+import type { CreditInput, CreditRegistry, PropertyBillReliefInput } from "../../types.ts";
 import {
   alreadyRelieved,
   arrayNumber,
@@ -114,6 +123,67 @@ export function montanaPropertyExpenseAddback(input: StateBaseInput): number {
   // The state deduction pass already receives the bill after PTAP.
   const award = montanaElderlyCredit(input, credit, earnedCredit, () => ownerBill(input));
   return award.amount > 0 ? Math.round(Math.min(ownerBill(input), federal.allowedSalt)) : 0;
+}
+
+// The deduction pass has the household's election inputs. A filed return fixes the federal lines.
+type WyomingInput = PropertyBillReliefInput &
+  Partial<Pick<CreditInput, "data" | "federal" | "federalCareSource">> & {
+    scenario?: UsScenario;
+    federalData?: FederalData;
+    eligibleGeneralSalesTax?: ResolvedInput<"USD/year">;
+    localIncomeTax?: number;
+  };
+
+function wyomingTaxSpread(input: WyomingInput, maximum: number, minimum: number) {
+  const { scenario, federalData, eligibleGeneralSalesTax, quantities, jurisdictionInputs } = input;
+  const range = quantities.spendingRange;
+  const rate = jurisdictionInputs.combinedSalesPercent;
+  const bill = jurisdictionInputs.annualOwnerTax;
+  // Sales and net property tax both rise with net benefits. A mixed-ID applicant can also lose the whole refund.
+  const sales = (cell: number) =>
+    range && rate.status === "available" ? (cell / range.headingRate) * (rate.value / 100) : 0;
+  const low = range ? sales(Math.min(...range.cells)) : 0;
+  const high = range ? sales(Math.max(...range.cells)) : 0;
+  const grossSpread = decimalSum(maximum, -minimum, high, -low);
+  if (!scenario || !federalData || eligibleGeneralSalesTax?.status !== "available" || bill.status !== "available")
+    return grossSpread;
+
+  // Wyoming has no state income tax. Re-elect federal deductions at each endpoint, including any fixed sales override.
+  const federalTax = (refund: number, salesTax: number) => {
+    let best = Infinity;
+    for (const federal of ["standard", "itemized-income-tax", "itemized-sales-tax"] as const) {
+      const result = calculateFederal({
+        scenario,
+        data: federalData,
+        workers: input.workers,
+        filingUnit: input.filingUnit,
+        candidate: {
+          elections: { federal, state: "no-deduction" },
+          eligibleGeneralSalesTax:
+            range && eligibleGeneralSalesTax.origin === "Default"
+              ? { ...eligibleGeneralSalesTax, value: salesTax }
+              : eligibleGeneralSalesTax,
+          deductibleRealPropertyTax: { ...bill, value: propertyTaxAfterRelief(bill.value, refund) },
+          estimatedStateLocalIncomeTaxPaid: {
+            status: "complete",
+            value: {
+              value: input.localIncomeTax ?? 0,
+              unit: "USD/year",
+              estimated: true,
+              method: "preliminary-liabilities-federal-subtraction-disabled",
+              evidence: [],
+            },
+          },
+        },
+      });
+      if (result.status === "incomplete") return;
+      best = Math.min(best, result.value.netIncomeTax);
+    }
+    return best;
+  };
+  const before = federalTax(maximum, low);
+  const after = federalTax(minimum, high);
+  return before === undefined || after === undefined ? grossSpread : Math.abs(decimalSum(grossSpread, after, -before));
 }
 
 export const housingCredits: CreditRegistry = {
@@ -260,35 +330,79 @@ export const housingCredits: CreditRegistry = {
     }
     return { amount: total, evidence };
   }),
-  "wy-property-tax-refund": propertyBillCredit(120, (input, { params: p }) => {
+  "wy-property-tax-refund": propertyBillCredit(120, (input: WyomingInput, { params: p }) => {
     if (input.quantities.tenure !== "owner" || alreadyRelieved(input)) return { amount: 0 };
     const adults = input.filingUnit.adults;
     if (!adults.some(a => a.eligibleSsn)) return { amount: 0 };
-    // The annual income report includes each adult's taxable wages and pension.
-    // A potentially payable refund with benefit statements still needs the separate benefits check.
-    const income = Math.round(decimalSum(taxableWages(input), ...adults.map(a => a.annualQualifyingPension ?? 0)));
+    const unit = input.filingUnit;
+    const statements = benefitStatements(unit);
+    const taxable = taxableBenefitTotal(unit);
+    // Form 1040 total income includes at least filed AGI (e.g. interest) and the modeled taxable receipts.
+    const filed = input.federal && federalLines({ federal: input.federal });
+    const taxableIncome = Math.max(
+      filed?.adjustedGrossIncome ?? input.adjustedGrossIncome,
+      decimalSum(taxableWages(input), ...adults.map(a => a.annualQualifyingPension ?? 0), taxable),
+    );
+    // Pub. 915 nets both spouses before applying the statutory cap, including line 6b rounding.
+    const missing = statements.some(b => b.nontaxable === undefined);
+    const excess =
+      unit.excessBenefitRepayment?.includedInPriorIncome ||
+      filed?.additionalLines.excessBenefitRepayment ||
+      filed?.additionalLines.claimOfRightDeduction;
+    const assumed = excess
+      ? 0
+      : Math.max(0, decimalSum(...statements.map(b => b.nontaxable ?? decimalSum(b.gross, -b.taxable))));
+    const known = statements.some(b => !b.taxable && b.nontaxable === undefined)
+      ? 0
+      : decimalSum(...statements.map(b => b.nontaxable ?? 0));
+    const limits = input.data?.federalBenefitLimits;
+    const net =
+      missing && taxable && limits
+        ? minimumBox5AtRate(taxable, decimalSum(taxable, assumed), number(limits, "upper-rate", "fraction"))
+        : 0;
+    const minimum = excess ? 0 : Math.max(0, known, decimalSum(net, -taxable));
+    const floor = Math.round(decimalSum(taxableIncome, minimum));
     const evidence = payrollEvidence(input);
     const counties = rows(p["county-weights-and-limits"], "county-weights-and-limits").filter(
-      county => income <= number(county, "reduced-refund-income-through", "USD/year"),
+      county => floor <= number(county, "reduced-refund-income-through", "USD/year"),
     );
     if (!counties.length) return { amount: 0, evidence };
     const bill = ownerBill(input);
-    if (bill > 0 && adults.some(a => !a.eligibleSsn))
-      throw new CoverageError(
-        "filingUnit.adults",
-        "Wyoming requires the property refund applicant's SSN; the applicant is unidentified on this mixed-ID return",
-      );
-    let total = 0;
-    for (const county of counties) {
-      const multiplier =
-        income <= number(county, "full-refund-income-through", "USD/year")
-          ? 1
-          : number(p, "upper-tier-multiplier", "fraction");
-      total +=
-        Math.min(bill * number(p, "fraction-of-bill", "fraction"), number(county, "refund-cap", "USD/year")) *
-        multiplier *
-        number(county, "weight", "fraction");
+    function refund(income: number) {
+      let total = 0;
+      for (const county of counties) {
+        if (income > number(county, "reduced-refund-income-through", "USD/year")) continue;
+        const multiplier =
+          income <= number(county, "full-refund-income-through", "USD/year")
+            ? 1
+            : number(p, "upper-tier-multiplier", "fraction");
+        total +=
+          Math.min(bill * number(p, "fraction-of-bill", "fraction"), number(county, "refund-cap", "USD/year")) *
+          multiplier *
+          number(county, "weight", "fraction");
+      }
+      return Math.min(bill, total);
     }
-    return { amount: Math.min(bill, total), evidence };
+    const maximum = refund(floor);
+    const mixed = adults.some(a => !a.eligibleSsn);
+    const amount = refund(Math.round(decimalSum(taxableIncome, assumed)));
+    const least = mixed ? 0 : amount;
+    // Household credits follow the deduction pass, which already priced the combined annual effect.
+    if (
+      maximum > least &&
+      (!filed || input.federalCareSource !== "household") &&
+      wyomingTaxSpread(input, maximum, least) > materiality.annualTaxUsd
+    ) {
+      if (mixed)
+        throw new CoverageError(
+          "filingUnit.adults",
+          "Wyoming requires the property refund applicant's SSN; the applicant is unidentified on this mixed-ID return",
+        );
+      throw new CoverageError("wy-property-tax-refund", "Missing net benefits can change the Wyoming refund (#724)");
+    }
+    const assumptions = [];
+    if (mixed && maximum) assumptions.push("The eligible SSN holder applies for the Wyoming refund.");
+    if (maximum !== amount) assumptions.push("Wyoming assumes no unreported benefit repayments.");
+    return { amount, evidence, assumption: assumptions.join(" ") || undefined };
   }),
 };
