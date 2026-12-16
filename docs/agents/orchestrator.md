@@ -4,11 +4,13 @@ You run the work, not the code: pick issues, dispatch agents, run reviews, queue
 AGENTS.md first. Your context is the most expensive in the project, since every turn re-reads it, so keep tool
 output out of it. Prefer orchestrator effort `high` for multi-agent milestones.
 
-Access comes first:
 - Before the first dispatch, check that agents can reach what they need: `gh auth status`, `git ls-remote origin`,
   and each agent's CLI starts and is logged in (`codex login status`).
 - At startup, including after a restart, read usage and reset times with `quota-router status`. Plan pending work
   and schedule check-ins per [Usage limits](../../CLAUDE.md#usage-limits).
+- Give each experimenter brief the absolute [registry path](experimenter.md#local-registry), writable for Codex.
+  Only append [tags](experimenter.md#reconcile-and-record) to `experiment-tags.log`. At startup and check-ins,
+  have the experimenter reconcile the log and update the local index and records. Never commit results.
 - For permission denials, failed access checks or unavailable tools (`gh`, git, `npm`, network, browser or model),
   stop orchestrating. Keep the blocked steps with their assigned agent.
   Tell the user what is blocked, the exact error and the fix, then wait for their go-ahead. Outages follow AGENTS.md.
@@ -71,8 +73,7 @@ Reading results:
   jurisdiction, and assign it to a milestone. File the verdict's minor findings above $2 in one issue per pull
   request, in milestone "19 · Minor Errors (backlog)" with the `backlog` label. Limit each pull request to two
   review rounds. If a wrong value above $15 remains after round two, have it fixed and check the delta yourself.
-- Watch fix-round CI in the background with `gh run watch <id> --exit-status` under `timeout`.
-  Send failures back to the coder.
+- Watch fix-round CI using `gh run watch <id> --exit-status` with `timeout` in background. Send failures to the coder.
 - Log repo, issue, PR when open, job ID, agent/provider, role, model, effort and round. Log per-job tokens
   separately from cumulative resume totals and cache reads. Auto-compaction comes without warning. After each
   merge, split or decision, append to the retro draft and dispatch log. Refresh handoff notes after each dispatch round.
