@@ -396,6 +396,22 @@ function calculateBar(
       ),
     );
   } else {
+    // A failed Wisconsin assessment comparison leaves the entered gross bill
+    // available to Home, but its net charge is unknown for the ledger.
+    if (jurisdiction === "US-WI" && explicitGrossBill && inputs.annualOwnerTax.status === "available") {
+      const gap = incomeTax.gaps.find(g => g.path === "annualPropertyBill");
+      if (gap) {
+        const index = lines.findIndex(line => line.id === "property");
+        lines[index] = {
+          kind: "tax",
+          id: "property",
+          category: "property",
+          jurisdiction,
+          status: "missing",
+          reason: gap.reason,
+        };
+      }
+    }
     const payment = inputs.nePtcQualifiedPaid;
     if (payment?.status === "missing" && !incomeTax.gaps.some(gap => gap.path === "nePtcQualifiedPaid"))
       incomeTax = {

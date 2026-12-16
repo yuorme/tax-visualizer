@@ -1,0 +1,31 @@
+{
+  "launchGrossBill": {
+    "US-CT": {
+      "single": {
+        "federalIncomeTax": 4819,
+        "stateIncomeTax": 1980,
+        "propertyTax": 6000,
+        "creditId": "ct-property-tax-credit",
+        "creditAmount": 255,
+        "netYearlyTax": 18517.74
+      },
+      "mfj-two-children": {
+        "federalIncomeTax": 2343,
+        "stateIncomeTax": 3133,
+        "propertyTax": 6000,
+        "creditId": "ct-property-tax-credit",
+        "creditAmount": 165,
+        "netYearlyTax": 20587.13
+      }
+    }
+  },
+  "wiGrossBlockers": ["single/owner", "mfj-two-children/owner"],
+  "wiSample": { "gross": 2075, "net": 1695, "school": 203, "netYearlyTax": 13730.58 },
+  "wiRange": [
+    { "income": 24679, "bill": 15, "netYearlyTax": 3916.53 },
+    { "income": 24679, "bill": 16, "netYearlyTax": 3917.53 },
+    { "income": 24679, "bill": 17, "netYearlyTax": null },
+    { "income": 24680, "bill": 16, "netYearlyTax": 3917.61 },
+    { "income": 24680, "bill": 17, "netYearlyTax": null }
+  ]
+}

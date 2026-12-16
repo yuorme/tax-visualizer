@@ -1175,12 +1175,18 @@ export function fieldsFor(
       const bill = inputs?.annualOwnerTax;
       scoped(
         "annualPropertyBill",
-        "Actual annual property tax bill (USD)",
+        s.home === "US-CT"
+          ? "Final annual property tax after all bill relief (USD)"
+          : s.home === "US-WI"
+            ? "Annual property tax after assessor credits (USD)"
+            : "Actual annual property tax bill (USD)",
         bill,
         (parcel && !inputs?.seniorLaunchParcel ? `2026 senior launch example (#794). ${parcel.owner}` : "") +
-          (s.home === "US-WI"
-            ? " Enter the Schedule H assessment net of assessor credits, including any separately received lottery and gaming credit."
-            : "") +
+          (s.home === "US-CT"
+            ? " Enter the final bill after all property tax relief, including the Connecticut Circuit Breaker credit, local freezes and any personal exemptions or abatements. Choose Yes for relief included. Use the amount before the Schedule 3 income tax credit. Enter any prior renter grant separately."
+            : s.home === "US-WI"
+              ? " Enter the net property tax for Schedule H after the school levy, first dollar and lottery and gaming credits. Subtract any separately received lottery and gaming credit once. Select Yes for property relief."
+              : "") +
           workingAgeHint +
           mtReceiptHint,
       );
@@ -1264,7 +1270,11 @@ export function fieldsFor(
             if (v === "") delete o.propertyReliefAlreadyIncluded;
             else o.propertyReliefAlreadyIncluded = v === "true";
           },
-          "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied." +
+          (s.home === "US-CT"
+            ? "Choose Yes for the final bill after all property tax relief, including the Circuit Breaker credit, local freezes and personal exemptions or abatements. The estimate treats this amount as paid and does not subtract bill relief again."
+            : s.home === "US-WI"
+              ? `Choose Yes for the net assessment after assessor credits. If you choose No, we use the entered bill only when possible annual totals differ by at most $${materiality.annualTaxUsd}.`
+              : "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied.") +
             (s.home === "US-NE"
               ? ` Enter the net bill after Form 458. A gross bill is treated as paid without relief only if the combined annual tax range after deductions is at most $${materiality.annualTaxUsd}.`
               : "") +
