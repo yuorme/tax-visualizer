@@ -421,7 +421,9 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
     overrides?.annualPropertyBill !== undefined && (overrides.propertyReliefAlreadyIncluded ?? true);
   const inputs = {
     ...(overrides?.inCountyFips && { inCountyFips: overrides.inCountyFips }),
-    ...(overrides?.inLakeResidentialCreditClaimed && { inLakeResidentialCreditClaimed: true }),
+    ...(overrides?.inLakeResidentialCreditClaimed !== undefined && {
+      inLakeResidentialCreditClaimed: overrides.inLakeResidentialCreditClaimed,
+    }),
     ...(overrides?.pa1000 && { pa1000: overrides.pa1000 }),
     ...(overrides?.miFarmland && { miFarmland: overrides.miFarmland }),
     ...(overrides?.miHomesteadTaxableValueExcludingFarmland !== undefined && {
@@ -538,10 +540,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
     ),
   };
   // CT-40 must see the same net payment as IT-40 and Schedule A.
-  if (
-    data.jurisdiction === "US-IN" &&
-    scenario.filingUnit.adults.some(({ age, legallyBlind }) => outsideWorkingAgeCoverage({ age, legallyBlind }))
-  )
+  if (data.jurisdiction === "US-IN")
     Object.assign(
       inputs,
       resolveSeniorProperty(scenario, data, inputs, seniorHouseholdProgram(data, scenario.filingUnit)),

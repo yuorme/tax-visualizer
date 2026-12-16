@@ -78,7 +78,8 @@ export const calculateFederal = (
     const earnedIncome = decimalSum(
       wages,
       ...filingUnit.adults.map(a => {
-        if ((a.nyDisabilityPay || a.nyDisabilityLine5) && a.disabilityLine1h === undefined)
+        const indianaDisability = a.inPension && a.inPension !== "unclassified" && a.inPension.disability;
+        if ((a.nyDisabilityPay || a.nyDisabilityLine5 || indianaDisability) && a.disabilityLine1h === undefined)
           throw new CoverageError(
             "disabilityLine1h",
             "Enter disability pay through minimum retirement age on Form 1040 line 1h, or zero (#696)",

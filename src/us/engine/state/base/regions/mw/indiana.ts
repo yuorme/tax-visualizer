@@ -119,6 +119,7 @@ function residentLines(
   rule: Program,
   agi: number,
   benefits = 0,
+  priceAssumedPayment = false,
 ) {
   // Schedule 3 line 5 tests Form IT-40 line 1 (federal AGI) before Schedule 2 deductions.
   const exempt = exemptions(unit, rule, agi);
@@ -131,11 +132,6 @@ function residentLines(
   let lakeCredit = 0;
   // The claim attests where the principal-home bill was paid. CT-40 uses the separate January 1 county.
   if (inputs.inLakeResidentialCreditClaimed) {
-    if (renter || inputs.annualOwnerTax.status !== "available" || inputs.annualOwnerTax.origin !== "User-entered")
-      throw new CoverageError(
-        "annualPropertyBill",
-        "Schedule 5 line 7 requires actual property tax paid on the Lake County home",
-      );
     const credit = itemizationCredit(data.incomeTax.credits, "in-lake-residential-credit", unit.filingStatus);
     if (!credit) throw new CoverageError("in-lake-county", "Missing Lake County worksheet");
     const p = credit.params;
@@ -147,7 +143,15 @@ function residentLines(
         ? number(p, "maximum", "USD/year")
         : Math.round(decimalProduct(Math.max(0, headroom), number(p, "phaseout-headroom-fraction", "fraction"))),
     );
-    if (lakeCredit > 0) housing = 0;
+    if (lakeCredit > 0) {
+      if (
+        renter ||
+        inputs.annualOwnerTax.status !== "available" ||
+        (!priceAssumedPayment && inputs.annualOwnerTax.origin !== "User-entered")
+      )
+        throw lakePaymentGap();
+      housing = 0;
+    }
   }
   return {
     exempt,
@@ -159,7 +163,14 @@ function residentLines(
   };
 }
 
-function filedBase(context: BaseRuleContext) {
+function lakePaymentGap() {
+  return new CoverageError(
+    "annualPropertyBill",
+    "Schedule 5 line 7 requires actual property tax paid on the Lake County home (#794)",
+  );
+}
+
+function filedBase(context: BaseRuleContext, priceAssumedPayment = false) {
   const { input, program } = context;
   requireElection(input.elections.state, ["no-deduction"]);
   const benefits = benefitPrograms.includes(program.program) ? Math.round(taxableBenefitTotal(input.filingUnit)) : 0;
@@ -171,12 +182,32 @@ function filedBase(context: BaseRuleContext) {
     program,
     income(context).adjustedGrossIncome,
     benefits,
+    priceAssumedPayment,
   );
   const result = base(context, lines.standard, lines.exempt, lines.housing + lines.deductions);
   if (benefits > 0) result.returnLines = { ...result.returnLines, socialSecurityDeduction: benefits };
   if (input.jurisdictionInputs.inLakeResidentialCreditClaimed)
     result.returnLines = { ...result.returnLines, lakeResidentialCredit: lines.lakeCredit };
   return result;
+}
+
+export function lakeGap() {
+  return new CoverageError(
+    "inLakeResidentialCreditClaimed",
+    "Confirm whether the principal-home bill was paid to Lake County (#794)",
+  );
+}
+
+function filedCost(context: BaseRuleContext) {
+  const { input, program } = context;
+  const facts = input.jurisdictionInputs;
+  const base = filedBase(context, true);
+  const rate = facts.countyEffectivePercentOfGross;
+  const county =
+    rate.status === "available" && rate.origin === "User-entered"
+      ? 0
+      : average(countyLiabilities(input.data, program, base.taxableIncome, facts.inCountyFips));
+  return filedTax(context, [base]) + county;
 }
 
 export const indianaResident: StateBaseFormula = context => {
@@ -186,14 +217,23 @@ export const indianaResident: StateBaseFormula = context => {
   const unit = input.filingUnit;
   if (program.program !== retirementProgram) return [filedBase(context)];
   const missing = unit.adults.find(a => unknownIndianaPension(a, facts.ordinaryPrivatePension));
-  const gross =
+  const personal =
     input.quantities.tenure === "owner" &&
-    !facts.propertyReliefAlreadyIncluded &&
-    unit.adults.some(({ age, legallyBlind }) => outsideWorkingAgeCoverage({ age, legallyBlind })) &&
     bill.status === "available" &&
+    bill.origin === "User-entered" &&
     bill.value > 0;
+  const gross = personal && !facts.propertyReliefAlreadyIncluded;
+  const unverified = facts.inLakeResidentialCreditClaimed && bill.status === "available" && bill.origin === "Default";
+  const lake = unverified || (personal && facts.inLakeResidentialCreditClaimed === undefined);
+  // The assumed bill establishes a deduction but cannot establish a Lake payment.
+  if (unverified)
+    context = {
+      ...context,
+      input: { ...input, jurisdictionInputs: { ...facts, inLakeResidentialCreditClaimed: false } },
+    };
   const result = filedBase(context);
-  if (!missing && !gross) return [result];
+  if (unverified) result.returnLines = { ...result.returnLines, lakeResidentialCredit: 0 };
+  if (!missing && !gross && !lake) return [result];
   // Filed federal lines are fixed. Price the state and county spread together, including Lake.
   const costs = [];
   for (const exempt of missing ? [false, true] : [false]) {
@@ -203,22 +243,26 @@ export const indianaResident: StateBaseFormula = context => {
         : a,
     );
     for (const paid of gross ? [bill, { ...bill, value: 0 }] : [bill]) {
-      const trial = {
-        ...context,
-        input: { ...input, filingUnit: { ...unit, adults }, jurisdictionInputs: { ...facts, annualOwnerTax: paid } },
-      };
-      const base = filedBase(trial);
-      const rate = facts.countyEffectivePercentOfGross;
-      const counties =
-        rate.status === "available" && rate.origin === "User-entered"
-          ? []
-          : countyLiabilities(input.data, program, base.taxableIncome, facts.inCountyFips);
-      const county = counties.length ? average(counties) : 0;
-      costs.push(filedTax(trial, [base]) + county + (gross && paid.status === "available" ? paid.value : 0));
+      const cost = (claim: boolean | undefined) =>
+        filedCost({
+          ...context,
+          input: {
+            ...input,
+            filingUnit: { ...unit, adults },
+            jurisdictionInputs: { ...facts, annualOwnerTax: paid, inLakeResidentialCreditClaimed: claim },
+          },
+        });
+      const payment = gross && paid.status === "available" ? paid.value : 0;
+      const ordinary = cost(lake ? false : facts.inLakeResidentialCreditClaimed);
+      costs.push(ordinary + payment);
+      // Eligibility permits the deduction instead, even if the credit is positive.
+      if (lake) costs.push(Math.min(ordinary, cost(true)) + payment);
     }
   }
   if (Math.max(...costs) - Math.min(...costs) > materiality.annualTaxUsd) {
     if (missing) throw pensionGap(missing);
+    if (unverified) throw lakePaymentGap();
+    if (lake && !gross) throw lakeGap();
     throw new CoverageError("annualPropertyBill", "Enter the Indiana property bill after relief (#794)");
   }
   return [result];

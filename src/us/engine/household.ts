@@ -25,7 +25,7 @@ import {
   seniorHouseholdProgram,
 } from "./household/senior-property.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
-import { pensionGap, unknownIndianaPension } from "./state/base/regions/mw/indiana.ts";
+import { lakeGap, pensionGap, unknownIndianaPension } from "./state/base/regions/mw/indiana.ts";
 import { type KansasClaim, ksClaimSchema } from "./state/ks/homestead.ts";
 import { paRetirementEit } from "./state/local-income.ts";
 import { moBillFullyRefundable } from "./state/mo/property-credit.ts";
@@ -141,9 +141,19 @@ function calculateBar(
   const { filingUnit } = scenario;
   const { jurisdiction } = data;
   const senior = filingUnit.adults.some(outsideWorkingAgeCoverage);
-  if (jurisdiction === "US-IN") {
-    const priced = priceIndianaBounds(scenario, variant =>
-      calculateBar(variant, federalData, data, quantities, actual),
+  if (jurisdiction === "US-IN" && quantities.workers.status === "complete") {
+    const priced = priceIndianaBounds(
+      scenario,
+      quantities.workers.value,
+      seniorHouseholdProgram(data, filingUnit),
+      (variant, workers) =>
+        calculateBar(
+          variant,
+          federalData,
+          data,
+          workers ? { ...quantities, workers: { status: "complete", value: workers } } : quantities,
+          actual,
+        ),
     );
     if (priced) return priced;
   }
@@ -233,6 +243,14 @@ function calculateBar(
     if (jurisdiction === "US-IN") {
       const missing = filingUnit.adults.find(a => unknownIndianaPension(a, inputs.ordinaryPrivatePension));
       if (missing) throw pensionGap(missing);
+      if (
+        scenario.tenure === "owner" &&
+        bill.status === "available" &&
+        bill.origin === "User-entered" &&
+        bill.value > 0 &&
+        inputs.inLakeResidentialCreditClaimed === undefined
+      )
+        throw lakeGap();
     }
     if (seniorProgram) return checkSeniorRebates(scenario, data, seniorProgram);
     if (!senior || jurisdiction === "US-ND") return;

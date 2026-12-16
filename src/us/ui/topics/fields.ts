@@ -396,6 +396,7 @@ export function fieldsFor(
           s.homeOverrides ??= { home: s.home, year: s.year };
           if (key === "annualPropertyBill" && n !== s.homeOverrides.annualPropertyBill) {
             delete s.homeOverrides.wvSctcTax;
+            delete s.homeOverrides.inLakeResidentialCreditClaimed;
             delete s.homeOverrides.ksHomestead?.eligibleGeneralPropertyTax;
             delete s.homeOverrides.ksHomestead?.deductiblePropertyTaxPaid;
             delete s.homeOverrides.ksHomestead?.timelyPaidTax;
@@ -1229,7 +1230,7 @@ export function fieldsFor(
             "inLakeResidentialCreditClaimed",
             "Indiana tax paid on a Lake County home",
             o.inLakeResidentialCreditClaimed?.toString(),
-            "No claim",
+            "Unconfirmed",
             [
               ["true", "Yes"],
               ["false", "No"],

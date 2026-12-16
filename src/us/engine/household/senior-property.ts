@@ -119,9 +119,18 @@ export function resolveSeniorProperty(
     bill.value === 0
   )
     return inputs;
-  // The federal January 1 rule alone does not establish a prior Indiana property claim.
+  // A gross Indiana bill can omit disability or surviving-spouse relief at working age.
+  // Only the unedited wage estimate assumes neither. A January 1 birthday alone
+  // does not establish a claim on the preceding year's roll.
+  const indianaDisability =
+    data.jurisdiction === "US-IN" &&
+    scenario.filingUnit.adults.some(
+      a => a.disabilityLine1h || (a.inPension && a.inPension !== "unclassified" && a.inPension.disability),
+    );
   if (
     data.jurisdiction === "US-IN" &&
+    bill.origin === "Default" &&
+    !indianaDisability &&
     !scenario.filingUnit.adults.some(({ age, legallyBlind }) => outsideWorkingAgeCoverage({ age, legallyBlind }))
   )
     return inputs;
@@ -177,7 +186,7 @@ export function resolveSeniorProperty(
     bill.origin === "User-entered"
   )
     return { ...inputs, propertyReliefAlreadyIncluded: true };
-  const residence = assumedOwnerResidence(scenario, data.jurisdiction);
+  const residence = indianaDisability ? undefined : assumedOwnerResidence(scenario, data.jurisdiction);
   let schoolEligible: boolean | undefined = false;
   if (residence && data.jurisdiction === "US-DE") {
     const age = number(program.params, "school-age", "years");

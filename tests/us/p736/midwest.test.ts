@@ -9,6 +9,8 @@ import {
   worksheetTotalDifference,
 } from "../../../scripts/us/acceptance/compare.ts";
 import { midwestHandStates } from "../../../scripts/us/acceptance/scope.ts";
+import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { household, year } from "../p414-midwest/production.ts";
 import golden from "../p812/mi-city-golden.json" with { type: "json" };
 
 const launches = [...launchCases()].filter(({ input }) => midwestHandStates.has(input.state));
@@ -221,15 +223,27 @@ test("Michigan city returns and both signed totals match the independent househo
   }
 });
 
-test("Indiana includes both CT-40 calculations on the verified senior parcel", () => {
-  const { sheet, run } = fixture("IN/mfj-senior-working/owner");
-  assert.equal(sheet["in-acs-property-before-relief"], "1956.3457");
-  assert.equal(sheet.property, "1905.3000");
-  assert.equal(sheet["county-income"], "802.0000");
-  assert.equal(sheet["default-county-income"], "878.4955");
-  assert.ok(acceptsRun(run()));
-  for (const field of ["property", "county-income", "default-county-income"])
-    assert.ok(!acceptsRun(run({ ...sheet, [field]: "" })));
+test("Indiana omits both county calculations when the senior owner's paid bill is unknown", () => {
+  const { sheet: launch, sample, run } = fixture("IN/mfj-senior-working/owner");
+  const personal = household("US-IN", {
+    wages: sample.input.filingUnit.adults.map(a => a.grossAnnualWages),
+    status: "married-filing-jointly",
+    tenure: "owner",
+  });
+  personal.filingUnit = structuredClone(sample.input.filingUnit);
+  const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-IN") };
+  const defaultTax = calculateHousehold(personal, data).results[0].tax;
+  personal.homeOverrides = { home: "US-IN", year: 2026, inCountyFips: "001" };
+  const result = calculateHousehold(personal, data).results[0];
+  const sheet = { ...launch, property: "", "county-income": "", "default-county-income": "" };
+  assert.equal(launch["in-acs-property-before-relief"], "1956.3457");
+  for (const field of ["property", "county-income", "default-county-income"] as const) {
+    assert.equal(sheet[field], "");
+    const tax = field === "default-county-income" ? defaultTax : result.tax;
+    assert.equal(tax.lines.find(l => l.id === field.replace("default-", ""))?.status, "missing");
+    assert.equal(tax.netYearlyTax, null);
+  }
+  assert.equal(run(sheet, statewide, { ...sample, result, defaultTax }).complete, false);
   const renter = fixture("IN/mfj-senior-working/renter");
   assert.equal(renter.sheet["county-income"], "784.0000");
   assert.equal(renter.sheet["default-county-income"], "859.4229");

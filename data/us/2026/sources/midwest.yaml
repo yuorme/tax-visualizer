@@ -2099,3 +2099,10 @@ p882-in-property:
   vintage: "2026"
   retrievedOn: 2026-12-16
   publicationStatus: final
+p882-in-survivor:
+  label: Indiana DLGF Form 43708 senior and surviving spouse credits
+  publisher: Indiana Department of Local Government Finance
+  url: https://www.in.gov/dA/0fb2d531c3/SF-43708-R19-Over-65-Credits-SECURED-2.pdf?language_id=1
+  vintage: "2026"
+  retrievedOn: 2026-12-16
+  publicationStatus: final
