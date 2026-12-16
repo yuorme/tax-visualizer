@@ -21,3 +21,28 @@ assistance. Gifts are excluded.
 
 Section 5013(A), page 1636. A claimant may apply the relief against Oklahoma income
 tax. Excess relief is refundable.
+
+Publisher: Oklahoma Tax Commission
+Title: Chapter 50. Income, 2026
+URL: https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/rules-and-policies/agency-rules/2026/Chapter50-Income-2026.pdf
+Fetched: 2026-12-16
+SHA-256 of the original: ddf62be2127c3c7b36fa6ab2f13877331d88d51d40507d7adefcc99d57fae00c
+OAC 710:50-15-96(a)-(e), printed pages 71-72 (PDF pages 81-82). Summary.
+
+(a)-(b) Full-year Oklahoma residents and domiciliaries may claim $40 per
+allowable personal exemption.
+(c) Include income received by everyone in the household regardless of
+taxability. Exclude gifts and deferred income. The examples do not specify
+how to value health coverage exchanged for a section 125 salary reduction.
+(d) applies only to 2004. Under (e), from 2005 the limit is $20,000, or
+$50,000 with an exemption beyond self and spouse, age 65 or older or a
+physical disability that substantially impedes employment.
+
+Publisher: Internal Revenue Service
+Title: Employer-Provided Health Coverage Informational Reporting Requirements
+URL: https://www.irs.gov/newsroom/employer-provided-health-coverage-informational-reporting-requirements-questions-and-answers
+Fetched: 2026-12-16
+SHA-256 of the original: 2ebe4ec1eeb25c783f20c4c5d517c0ba277c208262201dc16e378e624d85248c
+Questions 1, 6 and 7. Summary. W-2 box 12 code DD generally includes both
+employer and employee shares of the cost. This disclosure alone does not
+make otherwise excluded coverage taxable.
