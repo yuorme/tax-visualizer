@@ -1,6 +1,7 @@
-import { attainedAge, type FilingUnit } from "../../../../../contracts/household.ts";
+import { attainedAge, type FilingUnit, outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
+import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import {
   CoverageError,
   earnedIncome,
@@ -35,10 +36,37 @@ function residentChild(input: CreditInput, child: Dependent, params: Fields): bo
   );
 }
 
+function personalAmount(input: CreditInput, params: Fields, ids: readonly string[]) {
+  return input.filingUnit.adults
+    .filter(a => ids.includes(a.id))
+    .reduce(
+      (sum, a) =>
+        sum +
+        (a.age >= number(params, "minimum-age", "years") ? number(params, "age65-amount", "USD/year") : 0) +
+        (a.legallyBlind ? number(params, "blind-amount", "USD/year") : 0),
+      0,
+    );
+}
+
+export const kentuckyPersonal: CreditComponentDefinition = {
+  order: 20,
+  scope: "state-unit",
+  calculate: ({ input }, { params }) => ({ amount: personalAmount(input, params, input.base.adultIds) }),
+};
+
+// Schedule ITC belongs to each spouse. Line 19 pools the two nonnegative remainders.
+export function kentuckyRoom(input: CreditInput, ids: readonly string[], tax: number) {
+  if (!input.filingUnit.adults.some(outsideWorkingAgeCoverage)) return tax;
+  const credits = input.data.incomeTax.credits;
+  const itc = credits.status === "available" && credits.programs.find(p => p.program === "ky-personal-v1");
+  if (!itc) throw new CoverageError("ky-personal", "Missing Schedule ITC personal credit");
+  return Math.max(0, tax - personalAmount(input, itc.params, ids));
+}
+
 export const familySize: CreditComponentDefinition = {
   order: 30,
   scope: "state-unit",
-  calculate: ({ input }, { params }) => {
+  calculate: ({ input, selectedUnits }, { params, program }) => {
     // KY follows section 152(c), including resident children released to the noncustodial parent.
     const family = Math.min(
       number(params, "family-size-maximum", "count"),
@@ -56,8 +84,20 @@ export const familySize: CreditComponentDefinition = {
     const band = rows(params.bands, "bands").find(
       row => income <= Math.round(threshold * number(row, "income-through-multiple-of-threshold", "multiplier")),
     );
+    if (!band) return { amount: 0 };
+    const rate = percentage(band, "credit-percent-of-state-tax");
+    if (program !== "ky-family-size-v2" || !input.filingUnit.adults.some(outsideWorkingAgeCoverage))
+      return { amount: Math.round(input.schedule.taxBeforeCredits * rate) };
+    const own = kentuckyRoom(input, input.base.adultIds, input.schedule.taxBeforeCredits);
+    if (input.base.adultIds.length === input.filingUnit.adults.length) return { amount: roundProduct(own, rate) };
+    const other = selectedUnits?.find(u => u.base.unitId !== input.base.unitId);
+    if (!other) throw new CoverageError("selectedUnits", "Form 740 line 19 needs both columns");
+    const remaining = kentuckyRoom(input, other.base.adultIds, other.schedule.taxBeforeCredits);
+    const credit = roundProduct(own + remaining, rate);
     return {
-      amount: band ? Math.round(input.schedule.taxBeforeCredits * percentage(band, "credit-percent-of-state-tax")) : 0,
+      amount: input.base.adultIds.includes(input.filingUnit.adults[0].id)
+        ? Math.min(own, credit)
+        : Math.max(0, credit - remaining),
     };
   },
 };
