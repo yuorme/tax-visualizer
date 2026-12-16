@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { filingUnitSchema, householdEntriesSchema } from "../contracts/household.ts";
+import { filingUnitSchema, homeOverridesSchema, householdEntriesSchema } from "../contracts/household.ts";
 import {
   type Datum,
   datumSchema,
@@ -516,6 +516,33 @@ export type UsYearData = z.infer<typeof yearDataSchema>;
 
 // Publication check (#434). Launch households are entered inputs, not tax parameters. Each profile is computed
 // for every listed tenure with each jurisdiction as home, and again as a non-home column.
+// A state may supply claim facts for one launch case. No changes to the shared family, wages or tenure.
+const unit = filingUnitSchema.shape;
+export const publicationCaseSchema = z
+  .strictObject({
+    jurisdiction: jurisdictionSchema,
+    tenure: z.enum(["owner", "renter"]),
+    homeOverrides: homeOverridesSchema.optional(),
+    edit: z.string().min(1).optional(),
+    filingUnit: z.strictObject(unit).omit({ adults: true, dependents: true }).partial().optional(),
+    adults: z.record(identifierSchema, unit.adults.element.in.partial()).optional(),
+    dependents: z.record(identifierSchema, z.strictObject(unit.dependents.element.shape).partial()).optional(),
+  })
+  .superRefine((facts, ctx) => {
+    if (facts.edit && (facts.adults || facts.dependents || facts.filingUnit))
+      ctx.addIssue({ code: "custom", message: "editor claims are home-only" });
+    if (facts.homeOverrides && facts.homeOverrides.home !== facts.jurisdiction)
+      ctx.addIssue({ code: "custom", message: "wrong home for claim" });
+    const prefix = facts.jurisdiction.slice(3).toLowerCase();
+    const keys = [
+      facts.filingUnit ?? {},
+      ...Object.values(facts.adults ?? {}),
+      ...Object.values(facts.dependents ?? {}),
+    ].flatMap(o => Object.keys(o));
+    if (keys.some(k => !k.startsWith(prefix) || !/[A-Z]/.test(k[2])) || (!keys.length && !facts.homeOverrides))
+      ctx.addIssue({ code: "custom", message: "expected jurisdiction-specific claim facts" });
+  });
+
 export const publicationProfileSchema = z.strictObject({
   id: identifierSchema,
   label: z.string().min(1),
@@ -526,6 +553,7 @@ export const publicationProfileSchema = z.strictObject({
   household: householdEntriesSchema,
   // Merged into household for owners only (mortgage interest is an owner entry).
   ownerHousehold: householdEntriesSchema.optional(),
+  caseFacts: z.array(publicationCaseSchema).optional(),
   ksPriorYearRefundAwarded: z.boolean().optional(),
   seniorResidence: z.literal("launch-2026").optional(),
 });
@@ -604,6 +632,24 @@ export const publicationProfilesFileSchema = z
   .superRefine((file, ctx) => {
     const ids = file.profiles.map(p => p.id);
     if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", path: ["profiles"], message: "duplicate id" });
+    for (const profile of file.profiles) {
+      const seen = new Set<string>();
+      for (const facts of profile.caseFacts ?? []) {
+        const id = [facts.jurisdiction, profile.id, facts.tenure, facts.edit].join("/");
+        if (
+          seen.has(id) ||
+          !profile.tenures.includes(facts.tenure) ||
+          (facts.edit &&
+            (!file.editableInputs.profiles.includes(profile.id) ||
+              !file.editableInputs.edits.some(e => e.id === facts.edit))) ||
+          (["adults", "dependents"] as const).some(group =>
+            Object.keys(facts[group] ?? {}).some(key => !profile.filingUnit[group].some(p => p.id === key)),
+          )
+        )
+          ctx.addIssue({ code: "custom", message: `duplicate or unknown case or person in ${id}` });
+        seen.add(id);
+      }
+    }
     for (const id of file.editableInputs.profiles)
       if (!ids.includes(id))
         ctx.addIssue({ code: "custom", path: ["editableInputs", "profiles"], message: `unknown profile ${id}` });
