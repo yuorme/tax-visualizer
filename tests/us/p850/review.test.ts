@@ -9,7 +9,7 @@ import g from "./review.json" with { type: "json" };
 
 function person(wages: number, age = 65) {
   const s = household("US-HI", { wages: [wages], adultAge: age, entries: { monthlyQualifyingRent: 0 } });
-  s.filingUnit.adults[0].hiDisability = false;
+  Object.assign(s.filingUnit.adults[0], { hiDisability: false, hiPresenceMonths: 12 });
   return s;
 }
 

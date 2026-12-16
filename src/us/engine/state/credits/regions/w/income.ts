@@ -34,15 +34,28 @@ import {
 
 export { section24Dependent };
 
-// Living with a full-year resident can establish presence. Time elsewhere in
-// Hawaii counts too. N-311 alone includes qualifying time before birth.
+// Domicile does not establish physical presence. Both forms list spouses separately.
+export function hawaiiAdults(input: CreditInput, limit: number) {
+  return input.filingUnit.adults.filter(a => {
+    if (a.hiPresenceMonths !== undefined) return a.hiPresenceMonths > limit;
+    if (input.jurisdictionInputs.westLaunchClaims) return true;
+    throw new CoverageError(
+      "hiAdultPresenceMonths",
+      "Enter each adult’s months physically present in Hawaii for Schedule X and N-311 (#696)",
+    );
+  });
+}
+
+// Time elsewhere in Hawaii counts too. N-311 alone includes qualifying time before birth.
 export function hawaiiPresent(
   input: CreditInput,
   d: CreditInput["filingUnit"]["dependents"][number],
   limit: number,
   newborn = false,
 ) {
-  if ((d.hiPresenceMonths ?? d.monthsInHome) > limit) return true;
+  // Months in the same household can include a stay on the mainland.
+  const months = d.hiPresenceMonths ?? (input.jurisdictionInputs.westLaunchClaims ? d.monthsInHome : undefined);
+  if (months !== undefined && months > limit) return true;
   if (newborn) {
     if (d.hiGestationPresence !== undefined) return d.hiGestationPresence;
     if (!input.jurisdictionInputs.westLaunchClaims)
@@ -52,7 +65,7 @@ export function hawaiiPresent(
       );
     return true;
   }
-  if (d.hiPresenceMonths === undefined && !input.jurisdictionInputs.westLaunchClaims)
+  if (months === undefined)
     throw new CoverageError(
       "hiPresenceMonths",
       "Enter months physically present in Hawaii, including other addresses (#696)",
@@ -181,11 +194,12 @@ export const incomeCredits: CreditRegistry = {
       const rate = arrayNumber(p, key, index, "USD/year", bands);
       const evidence = payrollEvidence(input);
       if (!rate) return { amount: 0, evidence };
+      const limit = number(p, "presence-months-over", "months");
+      const adults = updated ? hawaiiAdults(input, limit) : input.filingUnit.adults;
       const count =
-        input.filingUnit.adults.length +
+        adults.length +
         claimedDependents(input).filter(d => {
           const newborn = d.age === number(p, "birth-year-age", "years");
-          const limit = number(p, "presence-months-over", "months");
           return updated ? hawaiiPresent(input, d, limit, newborn) : newborn || d.monthsInHome > limit;
         }).length;
       return { evidence, amount: count * rate };

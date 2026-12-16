@@ -28,7 +28,7 @@ import {
   taxableWages,
   zeroPropertyBase,
 } from "./common.ts";
-import { hawaiiPresent, section24Dependent } from "./income.ts";
+import { hawaiiAdults, hawaiiPresent, section24Dependent } from "./income.ts";
 import { ptapBenefit } from "./ptap.ts";
 
 type HousingInput = Pick<CreditInput, "filingUnit" | "workers" | "federal" | "quantities" | "jurisdictionInputs">;
@@ -129,6 +129,13 @@ export const housingCredits: CreditRegistry = {
         return { amount: 0, evidence };
       const months = input.quantities.qualifyingRentMonths;
       if (updated && months.status === "available" && !months.value) return { amount: 0, evidence };
+      const limit = number(p, "presence-months-over", "months");
+      // Schedule X line 2 stops the claim before rent or dependent details are needed.
+      if (
+        updated &&
+        input.filingUnit.adults.every(a => a.hiPresenceMonths !== undefined && a.hiPresenceMonths <= limit)
+      )
+        return { amount: 0, evidence };
       if (updated && input.quantities.rentBasis === "acs-gross-rent-proxy") {
         if (
           !input.jurisdictionInputs.westLaunchClaims ||
@@ -144,15 +151,13 @@ export const housingCredits: CreditRegistry = {
         amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"),
       );
       if (rent <= number(p, "rent-minimum-exclusive", "USD/year")) return { amount: 0, evidence };
-      const limit = number(p, "presence-months-over", "months");
+      const adults = updated ? hawaiiAdults(input, limit) : input.filingUnit.adults;
       const count =
-        input.filingUnit.adults.length +
+        adults.length +
         input.filingUnit.dependents.filter(
           d => section24Dependent(d) && (updated ? hawaiiPresent(input, d, limit) : d.monthsInHome > limit),
         ).length +
-        input.filingUnit.adults.filter(
-          a => (updated ? attainedAge(a) : a.age) >= number(p, "extra-exemption-age-from", "years"),
-        ).length;
+        adults.filter(a => (updated ? attainedAge(a) : a.age) >= number(p, "extra-exemption-age-from", "years")).length;
       return { amount: count * number(p, "per-qualified-person", "USD/year"), evidence };
     },
   },

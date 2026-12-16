@@ -13,10 +13,10 @@ import g from "./returns.json" with { type: "json" };
 const home = "US-HI";
 const joint = "married-filing-jointly";
 const profiles = loadProfiles(2026).profiles;
-// Unless under test, confirm no N-172 claim and no earlier rental on an owner return.
+// Unless under test, confirm full-year presence, no N-172 claim and no earlier rental on an owner return.
 function resident(options: Parameters<typeof household>[1]) {
   const s = household(home, options);
-  for (const a of s.filingUnit.adults) a.hiDisability = false;
+  for (const a of s.filingUnit.adults) Object.assign(a, { hiDisability: false, hiPresenceMonths: 12 });
   if (s.tenure === "owner") s.household.monthlyQualifyingRent = 0;
   return s;
 }
@@ -191,6 +191,7 @@ test("HI Schedule X and N-311 boundaries", () => {
     child(2, { monthsInHome: 9, hiPresenceMonths: 9 }),
     child(3, {
       monthsInHome: 10,
+      hiPresenceMonths: 10,
       eligibleSsn: false,
       childTaxCreditQualifyingChild: false,
       otherDependentCreditEligible: true,

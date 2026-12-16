@@ -39,6 +39,7 @@ const workerSchema = z.strictObject({
   gaRetirementDisability: z.boolean().optional(),
   // Each choice classifies the recipient's entire taxable pension for that particular return.
   hiDisability: z.boolean().optional(),
+  hiPresenceMonths: nonnegativeSchema.int().max(12).optional(),
   hiExemptPension: nonnegativeSchema.optional(),
   mePension: z.enum(["ordinary", "ineligible", "military", "railroad"]).optional(),
   maPension: z.enum(["ordinary", "exempt", "reciprocal", "military", "railroad"]).optional(),

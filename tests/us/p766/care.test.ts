@@ -59,7 +59,10 @@ for (const state of ["US-HI", "US-RI"] as const) {
       tenure: "owner",
       overrides: { annualPropertyBill: 0 },
     });
-    if (state === "US-HI") s.filingUnit.adults[0].hiDisability = false;
+    if (state === "US-HI") {
+      Object.assign(s.filingUnit.adults[0], { hiDisability: false, hiPresenceMonths: 12 });
+      s.filingUnit.dependents[0].hiPresenceMonths = 12;
+    }
     const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === state) };
     const person = { personId: "child-5", ageAtCare: 5, netExpenses: 3000, incapableOfSelfCare: false };
     s.filingUnit.dependentCare = { persons: [person] };
@@ -75,7 +78,7 @@ for (const state of ["US-HI", "US-RI"] as const) {
     assert.equal(award(), golden.ordinary[state]);
     person.ageAtCare = dependent.age = 0;
     dependent.monthsInHome = 1;
-    if (state === "US-HI") dependent.hiGestationPresence = true;
+    if (state === "US-HI") Object.assign(dependent, { hiPresenceMonths: 1, hiGestationPresence: true });
     person.incapableOfSelfCare = false;
     assert.equal(award(), golden.ordinary[state]);
     person.netExpenses = 0;

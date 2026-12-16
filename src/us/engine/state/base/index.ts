@@ -105,14 +105,28 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     const set = input.data.incomeTax.base;
     if (set.status === "missing") throw new CoverageError("incomeTax.base", set.reason);
     const ohio = set.status === "available" && set.programs.some(p => p.program === "oh-resident-income-v2");
-    const singleHawaiiDependent =
-      set.status === "available" &&
-      set.programs.some(p => p.program === "hi-resident-base-v2") &&
-      input.filingUnit.filingStatus === "single" &&
-      !input.filingUnit.dependents.length &&
-      !input.filingUnit.dependentCare &&
-      !federalLines(input).earnedIncomeCredit;
-    if (input.filingUnit.adults.some(federallyClaimable) && !ohio && !singleHawaiiDependent) {
+    const claimable = input.filingUnit.adults.some(federallyClaimable);
+    if (claimable && set.status === "available" && set.programs.some(p => p.program === "hi-resident-base-v2")) {
+      // Pub. 501 permits both spouses to be claimable when filing jointly only to recover withholding.
+      // N-11 then uses the dependent deduction and neither adult receives exemptions or credits.
+      const { adults, filingStatus, dependents, dependentCare } = input.filingUnit;
+      const lines = federalLines(input);
+      // The household search also tries losing itemizations. Check the standard return
+      // there and always check the actual election when given filed lines.
+      const trial = !direct && input.elections.federal !== "standard";
+      const refundOnly =
+        filingStatus === "married-filing-jointly" &&
+        adults.every(federallyClaimable) &&
+        (trial || lines.netIncomeTax === 0);
+      if (
+        (filingStatus !== "single" && !refundOnly) ||
+        dependents.length ||
+        dependentCare?.persons.length ||
+        dependentCare?.excludedDependentCareBenefits ||
+        lines.earnedIncomeCredit
+      )
+        throw new CoverageError("claimableAsDependent", "Verify Hawaii dependent-filer eligibility (#696)");
+    } else if (claimable && !ohio) {
       // Without care additions these three bases start no higher than federal
       // AGI. SC's full SCIAD covers this range before its phaseout starts.
       const base = set.status === "available" && set.programs.find(p => retirementBases.has(p.program));

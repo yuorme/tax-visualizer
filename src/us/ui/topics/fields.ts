@@ -500,7 +500,16 @@ export function fieldsFor(
       );
     for (const [i, adult] of adults.entries()) {
       const n = i + 1;
-      if (s.home === "US-HI" || view.destination === "US-HI")
+      if (s.home === "US-HI" || view.destination === "US-HI") {
+        numeric(
+          `hiAdultPresenceMonths-${n}`,
+          `Earner ${n} months in Hawaii`,
+          "months",
+          adult.hiPresenceMonths,
+          undefined,
+          v => setOptional(adult, "hiPresenceMonths", v),
+          "Count physical presence for Schedule X and N-311, even if Hawaii remained your legal home while away. Add up all stays and round the total up to whole months. Launch examples assume full-year presence.",
+        );
         choice(
           `hiDisability-${n}`,
           `Earner ${n} Hawaii disability certification`,
@@ -514,6 +523,7 @@ export function fieldsFor(
           "Has Hawaii certified blindness, deafness or total disability on Form N-172? The return uses the larger eligible exemption. An unknown certification uses ordinary exemptions when the difference is immaterial.",
           true,
         );
+      }
       if ((s.home === "US-CA" || view.destination === "US-CA") && outsideWorkingAgeCoverage(adult))
         choice(
           `caSeniorHead-${n}`,
@@ -573,7 +583,7 @@ export function fieldsFor(
           dependent.hiPresenceMonths,
           undefined,
           v => setOptional(dependent, "hiPresenceMonths", v),
-          "Count physical presence at all Hawaii addresses for Schedule X and N-311. For newborns count only time after birth here.",
+          "Add up physical presence at all Hawaii addresses for Schedule X and N-311 and round the total up to whole months. For newborns count only time after birth here.",
         );
         if (!dependent.age)
           choice(

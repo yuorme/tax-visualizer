@@ -15,7 +15,7 @@ function renter(home: "US-NM" | "US-HI" | "US-WA") {
   s.tenure = "renter";
   s.household = { annualTaxableSpending: 0, annualMiles: 0, monthlyQualifyingRent: 1500, qualifyingRentMonths: 12 };
   for (const adult of s.filingUnit.adults) {
-    if (home === "US-HI") adult.hiDisability = false;
+    if (home === "US-HI") Object.assign(adult, { hiDisability: false, hiPresenceMonths: 12 });
     adult.traditional401kAnnual = 0;
     adult.roth401kAnnual = 0;
   }
@@ -24,6 +24,7 @@ function renter(home: "US-NM" | "US-HI" | "US-WA") {
       ? child("child")
       : child("student", { age: 23, fullTimeStudent: true, childTaxCreditQualifyingChild: false }),
   ];
+  if (home === "US-HI") s.filingUnit.dependents[0].hiPresenceMonths = 12;
   return s;
 }
 

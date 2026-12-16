@@ -269,12 +269,14 @@ async function checkWestSeniorDrafts(page) {
       await enter("orMedical", 0);
       assert.equal(draft().adults[0].orMedical, 0);
     }
+    if (home === "US-HI") await enter("hiPresenceMonths", 8, "hiAdultPresenceMonths-1");
     await page.reload();
     await page.locator("#us-estimate .us-total").waitFor();
     assert.equal(await page.inputValue("#us-home"), home);
     await page.locator("#us-region-plot .us-bar-code").first().waitFor();
     assert.deepEqual(await page.locator("#us-region-plot .us-bar-code").allTextContents(), groups.West.split(" "));
     assert.equal(draft().adults[0][claim], true);
+    if (home === "US-HI") assert.equal(draft().adults[0].hiPresenceMonths, 8);
     if (home === "US-HI") assert.notEqual(await page.locator("#us-estimate .us-total").textContent(), initial);
     if (home === "US-CA") {
       assert.equal(draft().caRenterEligible, false);
