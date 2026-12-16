@@ -45,6 +45,18 @@ export function validateYear(raw: unknown): UsYearData {
       `US data failed validation:\n${result.error.issues.map(i => `  ${i.path.join(".")}: ${i.message}`).join("\n")}`,
     );
   const year = result.data;
+  const income = year.federal.incomeTax;
+  const benefits =
+    income.status === "available" &&
+    income.programs.find(p => p.program === "us-federal-senior-return-v2")?.params["social-security-taxability"];
+  if (benefits && typeof benefits === "object" && "fields" in benefits) {
+    const limits = Object.fromEntries(
+      Object.entries(benefits.fields).filter(
+        ([key]) => key === "upper-rate" || key === "prior-year-repayment-threshold",
+      ),
+    );
+    for (const column of year.jurisdictions) column.federalBenefitLimits = limits;
+  }
   const hiPayroll = year.jurisdictions.find(j => j.jurisdiction === "US-HI")?.employeePayroll;
   if (hiPayroll?.status === "available") {
     const programs = hiPayroll.programs.filter(p => p.id === "hi-prepaid-health-premium-limit");

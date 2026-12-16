@@ -3,8 +3,8 @@ import { attainedAge, type FilingUnit } from "../../contracts/household.ts";
 import type { JurisdictionInputs, WorkerWageBases } from "../../contracts/stages.ts";
 import type { CoverageGap, Covered } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
-import { covered, group, number, program } from "../federal/parameters.ts";
-import { benefitStatements, hasBenefitStatements } from "../federal/seniors.ts";
+import { CoverageError, covered, group, number, program } from "../federal/parameters.ts";
+import { benefitStatements, hasBenefitStatements, minimumBox5AtRate, taxableBenefitTotal } from "../federal/seniors.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 
 type Facts = JurisdictionInputs;
@@ -52,6 +52,21 @@ export function compareClaims<T>(
     : baseline;
 }
 
+// Schedule H can subtract up to Box 4 (gross less net), including amounts
+// beyond this year's receipts. A missing split with zero taxable has no floor.
+function maximumHomesteadRepayment(unit: FilingUnit, data: JurisdictionData) {
+  const statements = benefitStatements(unit);
+  const gross = decimalSum(...statements.map(b => b.gross));
+  const taxable = taxableBenefitTotal(unit);
+  const knownNet = decimalSum(taxable, ...statements.map(b => b.nontaxable ?? 0));
+  if (statements.every(b => b.nontaxable !== undefined)) return decimalSum(gross, -knownNet);
+  const open = statements.some(b => !b.taxable && b.nontaxable === undefined);
+  if (open && !taxable) return Infinity;
+  const limits = data.federalBenefitLimits;
+  const floor = limits ? minimumBox5AtRate(taxable, gross, number(limits, "upper-rate", "fraction")) : taxable;
+  return decimalSum(gross, -Math.max(floor, open ? 0 : knownNet));
+}
+
 export function wisconsinClaims(
   unit: FilingUnit,
   owner: boolean,
@@ -64,6 +79,16 @@ export function wisconsinClaims(
     const housing = data.housingCredits;
     const h = housing.status === "available" && housing.programs.find(p => p.program === "wi-homestead-v2");
     if (!h) return changes;
+    const repayment = maximumHomesteadRepayment(unit, data);
+    const path = "wiPriorHomesteadRepayment";
+    if ((unit.wiPriorHomesteadRepayment ?? 0) > repayment)
+      throw new CoverageError(path, "Prior Schedule H benefits repaid cannot exceed total benefit repayments");
+    if (repayment > 0 && unit.wiPriorHomesteadRepayment === undefined)
+      changes.push(
+        variation(path, "Benefits repaid from prior Wisconsin homestead claims can change Schedule H (#866)", {
+          wiHomesteadRepaymentBound: Number.isFinite(repayment) ? repayment : "unbounded",
+        }),
+      );
     const { adults } = unit;
     const blind = adults.some(a => a.legallyBlind);
     const age = number(h.params, "unearned-eligibility-age", "years");

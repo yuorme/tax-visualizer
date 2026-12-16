@@ -1,0 +1,296 @@
+Title: Arizona ITP 16-1 claim of right procedure
+URL: https://azdor.gov/sites/default/files/2023-03/PROCEDURES_INDIV_2016_ITP16-1.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: 043bc09f24897906fc1f0420c1c16917d2158a8dfeefefe4c3e972941c1b9da2
+Publication date modified: 2026-03-12
+PDF pages: all 7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 7 ---
+
+O eD
+DD
+CLNA a
+r
+9s
+unWdd
+e
+orhars
+ntrn
+S
+mgnanre
+irpeo
+aryxr
+a
+tmhfata
+peoha
+opam
+auoTa
+oehtl
+a
+phe
+cpetn
+sothpdo
+mdtned
+oaeudy,
+Sooes
+ee§
+aacr
+cp4v
+ormoe
+a
+w2eD0 r
+STATE OF ARIZONA
+Department of Revenue
+Douglas A. Ducey
+Governor
+ARIZONA INDIVIDUAL INCOME TAX PROCEDURE David BriantITP 16-1 Director
+(Supersedes ITP 95-1)
+Procedure for Individuals Who Restore Substantial Amounts
+Held Under a Claim oof Right
+ISSUE:
+How does an individual who restores a substantial amount held under a claim of right
+compute his or her Arizona income tax liability for the year in which the amounts are
+restored (repaid)?
+DISCUSSION:
+Generally, under the claim of right doctrine, a taxpayer must include in gross income any
+income to which the taxpayer has an apparent unrestricted right. Such income must be
+included in the year received even though the taxpayer may be required to repay that
+income in a later taxable year.
+For federal income tax purposes, there are two different methods to compute the tax for
+the year in which amounts held under a claim of right are required to be repaid. A
+taxpayer may take a deduction for the repayment of an amount held undeer a claim of right
+or claim a "credit." The credit is equal to the amount of tax for the prioor year that was
+attributable to the inclusion of the repaid amount. The taxpayeer must use the method that
+results in the lesser amount of tax.
+The Arizona provisions are different from the federal provisions.
+For Arizona income tax purposes, the taxpayer may not take a deduction, but must claim a
+"credit" foor the Arizona tax paid for the prior year that was attributable to the inclusion of
+the repaid amount. When the taxpayer has taken a deduction for federal income tax
+purposes, the taxpayer must add the amount deducted to his or her Arizona gross income.
+In the case of a cash basis taxpayer, the provisions of Arizona Revised Statute
+(A.R.S.) § 43-1029 apply to the taxable year in which the item of income included in a
+prior year under a claim of right is actually repaid. In the case of an accrual basis
+taxpayer, the provisions of A.R.S. § 43-1029 apply to thee taxable year in which the
+obligation for the repayment of the item included in a prior year under a claim of right
+properly accrues.
+1600 West Monroe Street – Division Code: 3, Phoenix AZ 85007-2650 www.azdor.gov
+
+--- PDF page 2 of 7 ---
+
+ARIZONA INCOME TAX PROCEDURE
+ITP 16-1
+(Supersedes ITP 95-1)
+Page 2 of 7
+Since the adjustment is made for the year of repayment, the return for the prior year in
+which the income item was received is not reopened and there is no allowance for interest
+on the tax paid for the earlier year. However, since the restoration will have the effect of
+negating the income that was included in a prior year under a claim of right, any net
+operating loss or capital loss that would have existed had the income not been included
+will be established. Such losses are to be utilized in calculating the tax decrease for the
+taxable year in which the amounts were included and the tax decrease for taxable years to
+which the losses could have been carried. Any remaining loss is to be carried forward and
+applied to taxable years subsequent to the year of restoration.
+PROCEDURE:
+Requirements
+An individual must compute his or her Arizona income tax under A.R.S. § 43-1029 when:
+1. The taxpayer included an item of income in the gross income of a prior
+taxable year (or years) because it appeared that the taxpayer had
+an unrestricted right to the item.
+2. After the close of the prior taxable year (or years) it was established
+that the taxpayer did not have an unrestricted right to all or part of the
+item.
+3. A deduction for the repayment is allowable under the Internal
+Revenue Code or Title 43 of the Arizona Revised Statutes. For
+example, the repayment may constitute a deductible trade or business
+expense, profit seeking expense, or a deductible loss.
+4. The amount of the deduction exceeds $3,000.
+The Arizona provision does not apply to any deduction that is allowable with respect to:
+1. An item that was included in gross income by reason of the sale or
+other disposition of stock in trade of the taxpayer; or
+2. Other property of a kind that would properly have been included in
+the inventory of the taxpayer on hand at the close of the prior
+taxable year; or
+3. Property held by the taxpayer primarily for sale to customers in
+the ordinary course of the taxpayer's trade or business.
+
+--- PDF page 3 of 7 ---
+
+ARIZONA INCOME TAX PROCEDURE
+ITP 16-1
+(Supersedes ITP 95-1)
+Page 3 of 7
+Tax Computation
+When a taxpayer is required to compute his or her tax under A.R.S. § 43-1029, the Arizona
+income tax is the tax for the taxable year less the Arizona income tax decrease for the
+prior taxable year (or years) which would result solely from the exclusion of such item (or
+portion thereof) from gross income for the prior taxable year (or years).
+When computing the amount of decrease in tax for a prior taxable year (or years) resulting
+from the exclusion from gross income of the income included under a claim of right, the
+taxpayer must first ascertain the amount of tax previously determined for the taxpayer for
+such prior taxable year (or years).
+The tax previously determined is the sum of the amounts shown by the taxpayer on the
+taxpayer’s return (or returns), plus any amounts which have been previously assessed
+(or collected without assessment) as deficiencies or which appropriately should be
+assessed or collected, reduced by the amount of any refunds or credits which have
+previously been made or which appropriately should be made.
+After the taxpayer has ascertained the tax previously determined, the taxpayer must
+then determine the decrease in tax, if any, resulting from the exclusion from gross income
+of all or that portion of the income included under a claim of right to which the
+deduction is attributable.
+The following examples will illustrate how a taxpayer computes the decrease in tax for a
+prior taxable year (or years).
+Example (1):
+For the taxable year 2013, a single individual had Arizona taxable income of
+$35,000 consisting entirely of sales commissions on which he paid Arizona
+income tax of $1,028 (there were no tax credits for the year). In 2016, it was
+determined that the commissions were erroneously computed for 2013.
+Accordingly, the taxpayer pays back $10,000 of the commissions.
+The taxpayer's taxable income for 2016, without regard to the $10,000
+repayment, was $12,000. The tax on $12,000 is $317. Therefore, the
+taxpayer enters $317 on his 2016 Arizona income tax return on the line for
+computing the 2016 tax.
+
+--- PDF page 4 of 7 ---
+
+ARIZONA INCOME TAX PROCEDURE
+ITP 16-1
+(Supersedes ITP 95-1)
+Page 4 of 7
+Under A.R.S. § 43-1029, this taxpayer computes the decrease in tax for 2013
+as follows:
+Tax Paid in 2013 on $35,000 $1,028
+Tax Payable in 2013 on $25,000 692
+Decrease in prior year’s tax $ 336
+The $336 is treated as having been paid on the last day prescribed by law for
+the payment of the tax for 2016. Therefore, the excess of $19 ($336 - $317)
+may be refunded to the taxpayer.
+Example (2):
+Facts:
+For the taxable year 2010, a single individual had Arizona taxable income of
+$65,000 consisting of the following:
+Capital gain $90,000
+Capital loss <30,000>
+Ordinary income 15,000
+Itemized deductions <8,000>
+Personal exemption <2,000>
+Taxable income $65,000
+On the taxable income of $65,000, the taxpayer paid Arizona income tax of
+$2,167 (there were no tax credits for the year).
+In taxable year 2015 the taxpayer is required to restore the $90,000 capital
+gain. The taxpayer's taxable income for 2015, without regard to the $90,000
+repayment, was $50,000.
+Due to the restoration of the 2010 capital gain, this taxpayer has a $30,000
+capital loss for the 2010 taxable year. Therefore, when this taxpayer
+computes the decrease in tax, he must compute a tax decrease for taxable
+years 2011, 2012, 2013, and 2014. (For simplicity, the example assumes no
+capital gains in subsequent years and the same amount of ordinary income
+
+--- PDF page 5 of 7 ---
+
+ARIZONA INCOME TAX PROCEDURE
+ITP 16-1
+(Supersedes ITP 95-1)
+Page 5 of 7
+in each year.) Since the capital loss must be carried over to the same extent
+and in the same manner as provided for federal income tax purposes, the
+taxpayer must apply $3,000 of the loss carryover to each prior taxable year
+(2010, 2011, 2012, 2013, and 2014 and $3,000 to the current taxable year
+2015. The remaining $12,000 of capital loss must be carried forward and
+utilized for taxable year 2016 and succeeding taxable years.
+For each of the taxable years 2011, 2012, 2013, and 2014, the taxpayer
+had taxable income of $40,000. For each of these years, the taxpayer's
+Arizona income tax was $1,196.
+Since the taxpayer will apply $3,000 of the capital loss carryover to 2015, the
+taxpayer will compute the 2015 tax, as follows:
+Tax (using 2015 tax table X) on $47,000
+($50,000 less $3,000 2010 capital loss carryover) $ 1,429
+Therefore, the taxpayer enters $1,429 on his 2015 Arizona income tax return
+on the line for computing the 2015 tax.
+Under A.R.S. § 43-1029, this taxpayer computes the decrease in tax for
+2010, 2011, 2012, 2013, and 2014, as follows:
+Tax paid in 2010 on $65,000 $ 2,167
+Tax payable in 2010 on $2,000 ($15,000
+ordinary income, less $3,000 capital loss,
+less $10,000 personal
+itemized deductions)
+exemption and $ 52 $ 2,115
+Tax paid in 2011 on $40,000 $ 1,196
+Tax payable in 2011 on $37,000 $ 1,095 $ 101
+Tax paid in 2012 on $40,000 $ 1,196
+Tax payable in 2012 on $37,000 $ 1,095 $ 101
+Tax paid in 2013 on $40,000 $ 1,196
+Tax payable in 2013 on $37,000 $ 1,095 $ 101
+Tax paid in 2014 on $40,000 $ 1,196
+Tax payable in 2014 on $37,000 $ 1,095 $ 101
+Total Decrease in prior years’ tax $ 2,519
+
+--- PDF page 6 of 7 ---
+
+ARIZONA INCOME TAX PROCEDURE
+ITP 16-1
+(Supersedes ITP 95-1)
+Page 6 of 7
+The $2,519 is treated as having been paid on the last day prescribed by law
+for the payment of the tax for 2015. Therefore, the excess of $1,090
+($2,519 - $1,429) may be refunded to the taxpayer.
+How to report the decrease in tax from a prior year’s return:
+For amounts repaid in taxable years beginning after December 31, 2015:
+• Complete and include the department’s Claim of Right Form for each prior
+tax year that included income that was repaid during the current tax year.
+This form is available on the department’s website and can be downloaded
+from the Forms page for the tax return you are filing (individual or fiduciary).
+Use the Claim of Right Form for the year in which the amount is repaid (and
+the credit is claimed), not the form for the year the income was reported. Be
+sure to use the correct Claim of Right Form for the tax return you are filing.
+• A line is provided on the tax return to report the claim of right credit amount.
+• For information on how to complete a Claim of Right Form and how to report
+the claim of right credit, see the specific instructions for the Claim of Right
+Form you are filing (Individual or Fiduciary).
+For amounts repaid in taxable years beginning before December 31, 2015:
+• Complete and include your own schedule showing (1) each prior taxable year
+that included an amount repaid during the current tax year and (2) the
+computation for the decrease in tax for each prior tax year.
+• On the tax return in which you are claiming the claim of right credit, write
+“A.R.S. 43-1029” on the line identified as Total Payments and refundable
+credits and enter the total amount of the decrease (claim of right credit) next
+to it.
+• Include the claim of right credit amount in the total amount entered for Total
+payments and refundable credits.
+APPLICABLE LAW:
+A.R.S. § 43-1001(1) provides that the Arizona adjusted gross income of a resident
+individual is the federal adjusted gross income subject to the modifications specified in
+A.R.S. §§ 43-1021 and 43-1022.
+A.R.S. § 43-1021(12) requires an addition for the deduction referred to in Internal Revenue
+Code (IRC) § 1341(a)(4) for restoration of a substantial amount held under a claim of
+right.
+A.R.S. § 43-1021(13) requires an addition for the amount by which a net operating loss
+
+--- PDF page 7 of 7 ---
+
+ARIZONA INCOME TAX PROCEDURE
+ITP 16-1
+(Supersedes ITP 95-1)
+Page 7 of 7
+carryover or capital loss carryover allowable pursuant to IRC § 1341(b)(5) exceeds the
+net operating loss carryover or capital loss carryover allowable pursuant to A.R.S.
+§ 43-1029(F).
+A.R.S. § 43-1022(16) provides a subtraction for the amount by which a net operating loss
+carryover or capital loss carryover allowable pursuant to A.R.S. § 43-1029(F) exceeds the
+net operating loss carryover or capital loss carryover allowable pursuant to I.R.C. §
+1341(b)(5).
+A.R.S. § 43-1029 provides for the computation of the Arizona income tax where a taxpayer
+restores a substantial amount held under a claim of right.
+I.R.C. § 1341 provides for the computation of the federal income tax where a taxpayer
+restores a substantial amount held under a claim of right.
+Grant Nülle, Deputy Director
+Signed: September 13, 2016
+Explanatory Notice
+The purpose of a tax procedure is to provide procedural guidance to the general public and
+to Department personnel. A tax procedure is a written statement issued by the Department
+to assist in the implementation of tax laws, administrative rules, and tax rulings by
+delineating procedures to be followed in order to achieve compliance with the law. Relevant
+statute, case law, or administrative rules, as well as a subsequent procedure, may modify
+or negate any or all of the provisions of any tax procedure. See GTP 96-1 for more detailed
+information regarding documents issued by the Department of Revenue.
