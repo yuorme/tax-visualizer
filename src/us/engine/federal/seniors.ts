@@ -132,22 +132,59 @@ export function taxableSocialSecurityBenefits(unit: FilingUnit, data: FederalDat
   if (data.incomeTax.status !== "available" || !data.incomeTax.programs.some(rule => rule.program === seniorProgram))
     throw new CoverageError("filingUnit.adults", "Benefit statements require current federal data (#717)");
   const taxable = decimalSum(...statements.map(b => b.taxable));
-  // Positive filed line 6b requires positive combined net benefits. With zero on line 6b,
-  // gross bounds Box 5 only from above: a prior-year repayment can exceed any gross amount.
-  if (!taxable && statements.some(b => b.nontaxable === undefined || b.nontaxable < 0)) {
-    const params = program(data, "incomeTax", seniorProgram, unit.filingStatus).params;
-    const ss = group(params["social-security-taxability"], "social-security-taxability");
-    const threshold = number(ss, "prior-year-repayment-threshold", "USD/year");
-    if (
-      statements.some(b => b.nontaxable === undefined) ||
-      -decimalSum(...statements.map(b => b.nontaxable ?? 0)) > threshold
-    )
-      throw new CoverageError(
-        "filingUnit.adults",
-        "Excess benefit repayments require prior-year taxable amounts and tax paid (#790)",
-      );
-  }
+  // Publication 915: a negative combined Box 5 leaves no taxable benefits.
+  if (taxable && statements.every(b => b.nontaxable !== undefined) && combinedBox5(statements) <= 0)
+    throw new CoverageError("filingUnit.adults", "Enter zero taxable benefits when combined Box 5 is not positive");
   return taxable;
+}
+
+function combinedBox5(statements: ReturnType<typeof benefitStatements>) {
+  return decimalSum(...statements.map(b => decimalSum(b.taxable, b.nontaxable ?? 0)));
+}
+
+/**
+ * Publication 915 "Repayments More Than Gross Benefits". Returns the Schedule A deduction and the I.R.C. 1341
+ * credit when the repayment previously included in income exceeds the threshold; otherwise tax is unchanged.
+ * Call after taxableSocialSecurityBenefits, which checks line 6b against combined Box 5.
+ */
+export function excessBenefitRepayment(unit: FilingUnit, data: FederalData) {
+  const statements = benefitStatements(unit);
+  const claim = unit.excessBenefitRepayment;
+  // Positive line 6b requires positive combined Box 5, so nothing was repaid on net.
+  const taxable = taxableBenefitTotal(unit);
+  const unknownKind = (adult: FilingUnit["adults"][number]) =>
+    benefitKinds.find(k => adult[k] && adult[k].nontaxable === undefined);
+  const missing = taxable ? -1 : unit.adults.findIndex(unknownKind);
+  const repaid = taxable || !statements.length ? 0 : Math.max(0, -combinedBox5(statements));
+  if (missing < 0 && (claim?.includedInPriorIncome ?? 0) > repaid)
+    throw new CoverageError(
+      "filingUnit.excessBenefitRepayment.includedInPriorIncome",
+      "The repayment included in earlier years' income cannot exceed the negative combined Box 5",
+    );
+  if (!statements.length && !claim) return;
+  const params = program(data, "incomeTax", seniorProgram, unit.filingStatus).params;
+  const ss = group(params["social-security-taxability"], "social-security-taxability");
+  const threshold = number(ss, "prior-year-repayment-threshold", "USD/year");
+  // The deduction is the part of the negative Box 5 included in earlier income; at or below the threshold
+  // it is a suspended miscellaneous itemized deduction, so neither the deduction nor the credit applies.
+  if (claim ? claim.includedInPriorIncome <= threshold : missing < 0 && repaid <= threshold) return;
+  if (missing >= 0) {
+    throw new CoverageError(
+      `filingUnit.adults[${missing}].${unknownKind(unit.adults[missing])}.nontaxable`,
+      "Enter net benefits after repayments to check for an excess repayment previously included in income (#865)",
+    );
+  }
+  if (!claim)
+    throw new CoverageError(
+      "filingUnit.excessBenefitRepayment.includedInPriorIncome",
+      "Enter the part of the excess benefit repayment included in earlier years' income (#865)",
+    );
+  if (claim.priorTaxDecrease === undefined)
+    throw new CoverageError(
+      "filingUnit.excessBenefitRepayment.priorTaxDecrease",
+      "Enter the decrease in earlier years' tax from excluding the repaid benefits (#865)",
+    );
+  return { deduction: claim.includedInPriorIncome, credit: claim.priorTaxDecrease };
 }
 
 export function seniorReturn(

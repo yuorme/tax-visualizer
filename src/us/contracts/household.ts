@@ -395,6 +395,12 @@ export const filingUnitSchema = z
     refundableAmericanOpportunityCredit: nonnegativeSchema.int().optional(),
     // Filed Form 8863 line 19, carried to Schedule 3 line 3.
     nonrefundableEducationCredit: nonnegativeSchema.int().optional(),
+    // Publication 915 "Repayments More Than Gross Benefits" for a negative combined Box 5 on this return: the
+    // part included in earlier years' gross income (the Schedule A deduction) and the total decrease in those
+    // years' tax from excluding it (the I.R.C. 1341 credit, method 2 step c; enter zero for none).
+    excessBenefitRepayment: z
+      .strictObject({ includedInPriorIncome: statementAmount, priorTaxDecrease: statementAmount.optional() })
+      .optional(),
     defaultPremiumPayerId: z.string().min(1).optional(),
     adults: z.array(savedWorker).min(1).max(2),
     // Schedule N lists children living apart. They do not become federal dependents.

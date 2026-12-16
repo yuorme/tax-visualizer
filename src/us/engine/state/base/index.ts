@@ -197,6 +197,15 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       if (rule !== "component") bases.push({ program, rule });
     }
     if (bases.length !== 1) throw new CoverageError("incomeTax.base", "Expected exactly one applicable base rule");
+    // Federal taxable income, adopted federal itemized deductions and state claim-of-right rules can carry it.
+    if (
+      federalLines(input).additionalLines.excessBenefitRepayment &&
+      !["verified-zero", "fl-no-income-base-v1"].includes(bases[0].program.program)
+    )
+      throw new CoverageError(
+        "filingUnit.excessBenefitRepayment",
+        "State treatment of the federal deduction or credit for repaid benefits is unverified for this destination (#866)",
+      );
     if (taxableBenefitTotal(input.filingUnit) > 0 && !verifiedBenefitBases.has(bases[0].program.program)) {
       const issue = input.data.jurisdiction === "US-ND" ? "#703" : "#724";
       throw new CoverageError(
