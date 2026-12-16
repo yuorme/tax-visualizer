@@ -1,0 +1,246 @@
+{
+  "year": 2026,
+  "state": "HI",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "p736-hand",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-w-irs-2025.txt",
+      "line": "Schedule A optional sales tax table, Hawaii columns, 4.00% heading rate, by income band and family size",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the 2025 IRS spending proxy in 2026. Include gross Social Security and other launch receipts under the Schedule A table income instructions. Divide the cell by the heading rate and apply the January 2026 combined rate.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "January 2026 table, Hawaii row, 4.50% combined rate"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "2025 ACS B25077, B25090 and B25082, FIPS 15",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Estimate the ordinary owner bill as median home value times aggregate property tax divided by aggregate housing value. The renter pays zero direct property tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "VM-2, Hawaii row, rural and urban vehicle miles by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "VM-4 sheets 1 and 2, Hawaii rows, passenger cars and light trucks by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "DL-201, Hawaii row, 2024 licensed driver count"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "2023 vehicle counts, distance travelled and fuel consumption for passenger cars and light trucks",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the distance-weighted 9.0 L/100 km proxy with FHWA passenger-vehicle miles per licensed driver and one driver per launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "January and July 2026, federal row E4, $0.184 per gallon including the LUST fee"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Rev. Proc. 2025-32, 2026 marginal schedules and standard deductions"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-tax-table.txt",
+      "line": "2026 tax table, $40,650–$40,700 row, including joint filers with $40,650 taxable income"
+    },
+    {
+      "fields": ["employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "2026 employee FICA, 6.2% Social Security and 1.45% Medicare"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p791-irs-915.txt",
+      "line": "IRS Pub. 915, Worksheet 1 for taxable Social Security and joint filing income thresholds"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-schedule-1a.txt",
+      "line": "Part V, enhanced deduction per qualifying senior and joint MAGI threshold"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-w-irs-2025.txt",
+      "line": "Hawaii footnote 6, general excise tax treated as sales tax for the table",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 4.50% retail pass-through on the launch spending proxy.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-w-hi-fuel.txt",
+      "line": "DOTAX fuel tax guidance, $0.16 state gasoline excise and $1.05 per 42-gallon barrel of petroleum",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use full pass-through of the barrel tax. The worksheet prices the statewide fuel line and excludes county fuel charges.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund"
+      ],
+      "file": "p4-w-hi-2026.txt",
+      "line": "DOTAX Outline of the Hawaii Tax System, individual income tax and county GET, fuel, lodging and property provisions",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Infer zero local wage tax and zero related local refunds for these launch households from the official tax inventory.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["hi-temporary-disability", "employee_state_payroll_tax"],
+      "file": "p770-hi-hrs-392-3.txt",
+      "line": "HRS §392-3, TDI wages and incorporation of §383-11 exclusions"
+    },
+    {
+      "fields": ["hi-temporary-disability", "employee_state_payroll_tax"],
+      "file": "p770-hi-hrs-383-11.txt",
+      "line": "HRS §383-11(1)(C), employer-plan medical and hospitalization exclusion"
+    },
+    {
+      "fields": ["hi-temporary-disability", "employee_state_payroll_tax"],
+      "file": "p4-w-hi-tdi.txt",
+      "line": "2026 DLIR items 1 and 3 and footnote 3, $1,500.21 weekly wage base, 0.5%, $7.50 weekly limit and half-plan premium limit",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume 52 equal paid weeks and a half-plan premium at least as high as the calculated wage-based charge. Deduct qualifying Section 125 medical premiums from wages. Retain after-tax health and ordinary retirement deferrals in the TDI base.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["hi-prepaid-health-premium-limit", "hi-prepaid-health-worker-premium"],
+      "file": "p777-hi-phc.txt",
+      "line": "HRS §393-13, employee-only health premium limited to half the plan premium and 1.5% of wages",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use KFF worker contributions for launch households without overrides and apply the employee-only wage cap for covered workers. Assume the survey contribution already reflects the half-plan cost and applicable employer dependent share. The employee health premium has its own worksheet check and contributes zero directly to tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["hi-prepaid-health-worker-premium"],
+      "file": "p4-w-hi-tdi.txt",
+      "line": "DLIR item 4 and footnote 4, 20 hours per week and $1,387 minimum monthly wage for mandatory PHC coverage"
+    },
+    {
+      "fields": ["hi-prepaid-health-worker-premium"],
+      "file": "p4-w-hi-phc-dependent.txt",
+      "line": "DLIR PHC FAQ, employee-only limit and distinction between section 7(a) and 7(b) dependent coverage"
+    },
+    {
+      "fields": ["hi-prepaid-health-worker-premium"],
+      "file": "p4-fed-kff.txt",
+      "line": "2025 worker contribution table, $1,672 single and $7,471 family before applying the Hawaii employee-only cap"
+    },
+    {
+      "fields": ["property"],
+      "file": "p850-hi-home26.txt",
+      "line": "Honolulu Real Property Assessment Division, 2025–26 home exemption filing and age dates",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the approved $160,000 exemption on each roll for the $760,000 Honolulu principal home. Assume $90,000 titleholder income in each lookback year and no income or special disability credit. At 3% of income, $2,700 exceeds the $2,100 bill even before testing the credit's income ceiling. County credit source archival is tracked in #861.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p850-hi-home.txt",
+      "line": "Honolulu 2026–27 home exemption table, $160,000 for a qualifying owner age 65 or older"
+    },
+    {
+      "fields": ["property"],
+      "file": "p850-hi-rates.txt",
+      "line": "FY 2025–26 Honolulu residential levy, $3.50 per $1,000"
+    },
+    {
+      "fields": ["property"],
+      "file": "p850-hi-rate27.txt",
+      "line": "FY 2026–27 Honolulu residential levy, $3.50 per $1,000"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-w-hi-2026.txt",
+      "line": "DOTAX 2026 individual standard deductions and $1,144 personal exemption"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-w-hi-act46.txt",
+      "line": "Act 46, 2026 standard deduction, marginal thresholds and rates"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-w-hi-2025.txt",
+      "line": "N-11 instructions, lines 13 and 14 for qualifying employer-funded pension and taxable Social Security"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p850-hi-exempt.txt",
+      "line": "HRS §235-54, personal exemptions and additional senior exemptions"
+    },
+    {
+      "fields": ["state_refundable_credits"],
+      "file": "p4-w-hi-food.txt",
+      "line": "N-311, federal AGI bands and qualified exemptions for the refundable food/excise credit"
+    },
+    {
+      "fields": ["state_refundable_credits"],
+      "file": "p4-w-hi-schedule-x.txt",
+      "line": "Schedule X Part I, Hawaii AGI and actual taxable-housing rent for the refundable renter credit"
+    }
+  ],
+  "probes": [
+    {
+      "id": "HI/single/owner",
+      "source": {
+        "file": "p4-w-hi-tdi.txt",
+        "line": "DLIR 2026 items 1, 3 and 4, and footnotes 3 and 4"
+      },
+      "calculation": "The $60,000 worker earns $5,000 monthly. The employee-only PHC wage cap reduces the $1,672 KFF premium to 1.5% × $60,000 = $900. The health premium contributes zero as a direct tax charge and reduces Section 125 wages to $59,100. For TDI, $59,100 / 52 = $1,136.5385 is below the weekly base and 0.5% of that is below $7.50. Under the half-plan-cost assumption TDI is $295.50 annually. Federal income tax is $1,240 + 12% × ($59,100 − $16,100 − $12,400) = $4,912 and FICA is $59,100 × 7.65% = $4,521.15. Hawaii taxable income is $59,100 − $8,000 − $1,144 = $49,956. The unrounded marginal slices through $48,000 yield $2,539.20; add 7.6% × $1,956 for $2,687.856. No food or renter credit applies. The one-person IRS cell gives $709 × 4.50 / 4.00 = $797.6250 sales. The ACS bill is $901,500 × $967,119,900 / $323,358,878,800 = $2,696.2568. One driver gives 10,550.286557 miles × 1.609344 × .09 / 3.785411784 = 403.684915 gallons, yielding $74.2780 federal and $74.6817 state gasoline. Sum tax, TDI, sales, property and fuel once. Local wage tax is zero.",
+      "signedUSD": 16059.3475
+    },
+    {
+      "id": "HI/mfj-senior-retired/owner",
+      "source": {
+        "file": "p4-w-hi-food.txt",
+        "line": "N-311 two-person household at federal AGI $40,000–under-$50,000"
+      },
+      "calculation": "The $30,000 employer-funded pension plus half of $40,000 Social Security gives $50,000 provisional income. Taxable Social Security is $6,000 + 85% × ($50,000 − $44,000) = $11,100. Federal AGI of $41,100 is below the combined $35,500 standard and $12,000 enhanced deductions. Hawaii excludes the pension and federally taxable benefits. Food credit is $90 × 2 = $180 at federal AGI $41,100. The owner has no qualifying rent, so the signed state income tax is −$180. Wages, FICA, TDI, PHC premium and local wage tax are zero. Honolulu bills half of ($760,000 − $160,000) × .0035 on each roll, totaling $2,100, with no local income-based credit under the launch facts. The two-person $70,000–under-$80,000 IRS cell gives $942 × 4.50 / 4.00 = $1,059.75 sales. Fuel for two drivers gives $148.5560 federal and $149.3634 state. Add property, sales and fuel, then subtract the food credit once.",
+      "signedUSD": 3277.6694
+    }
+  ],
+  "digest": "d9220282c46a414c7ea7e636c8d85f338cded8a739f03c2e56e338d38356ec21"
+}

@@ -1,0 +1,216 @@
+{
+  "year": 2026,
+  "state": "WA",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "p736-hand",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-w-irs-2025.txt",
+      "line": "Schedule A optional sales tax table, Washington columns, 6.50% heading rate, by income band and family size",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the 2025 IRS spending proxy in 2026. Include gross Social Security and other launch receipts under the Schedule A table income instructions. Divide the cell by the heading rate and apply the January 2026 combined rate.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "January 2026 table, Washington row, 9.51% combined rate"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "2025 ACS B25077, B25090 and B25082, FIPS 53",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Estimate the ordinary owner bill as median home value times aggregate property tax divided by aggregate housing value. The renter pays zero direct property tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "VM-2, Washington row, rural and urban vehicle miles by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "VM-4 sheets 1 and 2, Washington rows, passenger cars and light trucks by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "DL-201, Washington row, 2024 licensed driver count"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "2023 vehicle counts, distance travelled and fuel consumption for passenger cars and light trucks",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the distance-weighted 9.0 L/100 km proxy with FHWA passenger-vehicle miles per licensed driver and one driver per launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "January and July 2026, federal row E4, $0.184 per gallon including the LUST fee"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Rev. Proc. 2025-32, 2026 marginal schedules and standard deductions"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-tax-table.txt",
+      "line": "2026 tax table, $40,650–$40,700 row, including joint filers with $40,650 taxable income"
+    },
+    {
+      "fields": ["employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "2026 employee FICA, 6.2% Social Security and 1.45% Medicare"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p791-irs-915.txt",
+      "line": "IRS Pub. 915, Worksheet 1 for taxable Social Security and joint filing income thresholds"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-schedule-1a.txt",
+      "line": "Part V, enhanced deduction per qualifying senior and joint MAGI threshold"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-w-wa-fuel-law.txt",
+      "line": "RCW 82.38.030, cumulative gasoline excise and July 1 escalation"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-w-eia-2026.txt",
+      "line": "January and July 2026 Washington rows, column B gasoline and column L oil spill fees per barrel"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-w-wa-hazsub.txt",
+      "line": "Hazardous substance tax, $1.48 per barrel before July and $1.49 after July 1, 2026"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-w-wa-petroleum-tax.txt",
+      "line": "Petroleum Products Tax, 0.3% of wholesale value",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume full pass-through of the per-barrel fees and use 0.3% of the King County wholesale forecast for the petroleum products tax. Exclude border fees from the statewide fuel price.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-w-wa-wholesale-price.txt",
+      "line": "March 2026 King County forecast table, 2026 gasoline wholesale price $3.13 per gallon"
+    },
+    {
+      "fields": ["property", "wa_senior_disabled_property_tax_exemption"],
+      "file": "p4-w-wa-property-2026.txt",
+      "line": "DOR collection-year comparison, tier 1 exemption and distinct rules beginning with 2027 collections",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume approved 2026 lowest-tier relief, $30,000 prior disposable income, a $300,000 frozen assessment against $400,000 current value, 6 surviving regular mills and no deferral. The $720 property bill already reflects the exemption.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["property", "wa_senior_disabled_property_tax_exemption"],
+      "file": "p4-w-wa-property-law.txt",
+      "line": "RCW 84.36.381, exemption from excess and state part 2 levies and the tier 1 regular levy base"
+    },
+    {
+      "fields": ["property", "wa_senior_disabled_property_tax_exemption"],
+      "file": "p4-w-wa-property-thresholds.txt",
+      "line": "DOR county thresholds for 2024–2026 collections"
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p4-w-wa-local-law.txt",
+      "line": "RCW 1.90.100, personal income tax prohibition for counties, cities and other local jurisdictions"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-w-wa-income.txt",
+      "line": "DOR personal income tax, no ordinary state wage tax for tax year 2026"
+    },
+    {
+      "fields": ["wa-ui-employee-zero"],
+      "file": "p4-mw-ui-financing.txt",
+      "line": "US DOL comparison chapter 2, Financing and Employee Contributions; Washington UI funded by employers"
+    },
+    {
+      "fields": ["wa-workers-compensation-employee"],
+      "file": "p4-w-wa-wc-rates.txt",
+      "line": "2026 hourly rates, risk class 4904, worker column .10070 and accident fund .0209 on employer side",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the clerical class, 2,080 annual hours and experience factor 1.0 for each employed adult. Use the worker share only and keep it separate from the PolicyEngine payroll aggregate.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["wa-workers-compensation-employee"],
+      "file": "p4-w-wa-wc-share.txt",
+      "line": "How rates are calculated, employees share Medical Aid, Stay at Work and Supplemental Pension costs equally with employers; employers pay the accident premium"
+    },
+    {
+      "fields": ["wa_employee_paid_leave_contribution", "employee_state_payroll_tax"],
+      "file": "p4-w-wa-pfml.txt",
+      "line": "2026 premiums, 1.13% × 71.43% of gross non-tipped wages up to the $184,500 per-worker cap"
+    },
+    {
+      "fields": ["wa_employee_long_term_care_contribution", "employee_state_payroll_tax"],
+      "file": "p4-w-wa-cares.txt",
+      "line": "WA Cares payroll deduction at 0.58% without a Social Security cap",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the launch assumption of ordinary covered non-tipped employment with no approved exemption or employer pickup. PFML and WA Cares are both already in the PolicyEngine aggregate.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state_refundable_credits"],
+      "file": "p4-w-wa-wftc-law.txt",
+      "line": "RCW 82.08.0206, Working Families Tax Credit, federal EITC eligibility and inflation adjustment"
+    },
+    {
+      "fields": ["state_refundable_credits"],
+      "file": "p4-w-wa-wftc-eta.txt",
+      "line": "ETA 3240.2026 table gives tax-year 2025 maxima, minimum and phaseout rates",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Project the 2025 maxima into 2026 with Seattle CPI-W and round to the nearest $5. Keep the minimum and apply the federal EITC eligibility ceiling.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state_refundable_credits"],
+      "file": "p4-w-wa-wftc-cpi.txt",
+      "line": "Seattle CPI-W, the two complete September–August windows used for the 2026 projection"
+    }
+  ],
+  "probes": [
+    {
+      "id": "WA/mfj-senior-working/owner",
+      "source": {
+        "file": "p4-w-wa-wc-rates.txt",
+        "line": "2026 risk class 4904, employee rate $0.10070 per hour"
+      },
+      "calculation": "Joint wages of $55,000 plus $25,500 taxable Social Security give $80,500 AGI. Subtract $33,850 standard and $6,000 enhanced, leaving $40,650. The federal bracket benchmark is $2,480 + 12% × ($40,650 − $24,800) = $4,382, compared with $4,385 from the IRS table. FICA is $4,207.50. One worker pays 1.13% × 71.43% × $55,000 = $443.93745 PFML and .58% × $55,000 = $319 WA Cares. Add these once through the modeled employee payroll amount. L&I adds 2,080 × (.0099 + .0003 + .1912)/2 = $209.456. Accident fund and UI add zero employee cost. This joint household has no federal EITC or WA Working Families Tax Credit. State and local wage income tax are zero. The two-person $80,000–under-$90,000 IRS cell gives $1,084 × 9.51 / 6.50 = $1,585.9754 sales. The approved tier 1 exemption leaves ($300,000 × 40%) × .006 = $720 property tax with no separate refund. For two drivers, 2 × 9,066.395436 miles × 1.609344 × .09 / 3.785411784 = 693.813774 gallons. Federal fuel is $127.6617. State fuel is $420.0930 using 181 days at .554 + 1.53/42 and 184 days at .565 + 1.54/42, plus .003 × $3.13 in both periods. Add the net bill once.",
+      "signedUSD": 12415.6236
+    }
+  ],
+  "digest": "15540be862a0545240f571def457b9617083d9df7f0b7503ccdc1ebb777f898a"
+}
