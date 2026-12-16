@@ -332,14 +332,27 @@ export function resolveSeniorProperty(
     !scenario.filingUnit.adults.some(a => a.age - 1 >= number(program.params, "municipal-senior-age", "years"))
   )
     return inputs;
-  // Wages alone can disqualify the household even when all pension and benefit income is excluded.
-  if (
-    program.program === "nj-pas-payments-v2" &&
-    bill.origin === "User-entered" &&
-    decimalSum(...scenario.filingUnit.adults.map(a => a.grossAnnualWages)) >
-      number(program.params, "municipal-income-limit", "USD/year")
-  )
-    return inputs;
+  if (program.program === "nj-pas-payments-v2" && bill.origin === "User-entered") {
+    // PTD counts private distributions before basis recovery. Where the payer is unknown, even
+    // the maximum public pension exclusion may leave enough line 20a income to disqualify.
+    const { adults } = scenario.filingUnit;
+    const wages = decimalSum(...adults.map(a => a.grossAnnualWages));
+    const pensions = decimalSum(
+      ...adults.map(a => {
+        const taxable = typeof a.njTaxablePension === "number" ? a.njTaxablePension : 0;
+        return inputs.ordinaryPrivatePension
+          ? Math.max(taxable, a.njGrossPension ?? 0, a.annualQualifyingPension ?? 0)
+          : taxable;
+      }),
+    );
+    const maximum = inputs.ordinaryPrivatePension
+      ? 0
+      : adults.length * number(program.params, "municipal-public-pension-maximum", "USD/year");
+    if (
+      decimalSum(wages, Math.max(0, pensions - maximum)) > number(program.params, "municipal-income-limit", "USD/year")
+    )
+      return inputs;
+  }
   // Keep the gross flag until the full election can price relief and deductions together.
   if (bill.origin === "User-entered" && ["US-CA", "US-OR", "US-HI", "US-NE"].includes(data.jurisdiction)) return inputs;
   // Schedule 2EC and the South Central itemized deductions need a full return comparison below.

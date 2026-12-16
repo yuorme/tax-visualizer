@@ -347,9 +347,7 @@ const newJerseyBase: StateBaseFormula = ({ input, program, options }) => {
       unit.dependents.length ||
       unit.dependentCare ||
       unit.paScheduleDC ||
-      income.adjustedGrossIncome > threshold ||
-      federalLines(input).earnedIncomeCredit ||
-      input.workers.some(w => w.grossAnnualWages))
+      income.adjustedGrossIncome > threshold)
   )
     throw new CoverageError("claimableAsDependent", "Resident dependent-filer treatment needs verification (#664)");
   return [

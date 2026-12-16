@@ -6,6 +6,8 @@ import type { Fields } from "../../../../federal/parameters.ts";
 import { hasBenefitStatements } from "../../../../federal/seniors.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { createStateCreditCalculator } from "../../../credits/index.ts";
+import { unconfirmedNjRental } from "../../../credits/regions/ne/housing.ts";
+import { possiblePriorFreeze } from "../../../credits/regions/ne/new-jersey.ts";
 import { roundShare } from "../../../federal-deduction/rounding.ts";
 import { calculateStateSchedule } from "../../../schedules/index.ts";
 import { CoverageError, number } from "../../shared.ts";
@@ -30,15 +32,13 @@ export function njRetirement(input: StateBaseInput, p: Fields, wages: number) {
     const older = a.age >= age;
     const federal = a.annualQualifyingPension ?? 0;
     const pension =
-      federal || a.njGrossPension
-        ? typeof a.njTaxablePension === "number"
-          ? a.njTaxablePension
-          : facts.northeastPensionBound === "exempt"
-            ? 0
-            : facts.northeastPensionBound === "taxable"
-              ? (a.njGrossPension ?? federal)
-              : federal
-        : 0;
+      typeof a.njTaxablePension === "number"
+        ? a.njTaxablePension
+        : facts.northeastPensionBound === "exempt"
+          ? 0
+          : facts.northeastPensionBound === "taxable"
+            ? (a.njGrossPension ?? federal)
+            : federal;
     const worker = input.workers.find(w => w.workerId === a.id);
     const pay = worker ? decimalSum(worker.grossAnnualWages, -worker.traditional401kReduction) : 0;
     return { older, pension, pay, eligible: older || a.legallyBlind || a.njPensionDisability };
@@ -144,7 +144,7 @@ function uncertain(u: FilingUnit, p: Fields, facts: JurisdictionInputs) {
         a.legallyBlind ||
         a.njDisabled ||
         a.njPensionDisability ||
-        a.njPriorDisability,
+        possiblePriorFreeze(a),
     );
   const [min, max] = careWages(u, number(p, "pension-age", "years"));
   return { pension, unbounded, special, worksheet, care: min !== max };
@@ -177,7 +177,8 @@ export function priceNj<T>(
   function vary(change: Partial<JurisdictionInputs>) {
     variants.push(...variants.map(v => ({ ...v, ...change })));
   }
-  if (worksheet) vary({ njUseFreezeFloor: true });
+  // A previous PAS assessment can exceed this year's bill. Above the cap the election is unchanged.
+  if (worksheet) variants.push({ ...common, njFreezeBound: "floor" }, { ...common, njFreezeBound: "cap" });
   if (recovery) vary({ njTaxableRecovery: cash });
   if (special || care) vary({ northeastClaimBound: "maximum" });
   if (pension) {
@@ -224,7 +225,7 @@ export function filedNjContext(context: BaseRuleContext, rule: StateBaseRuleWith
   );
   const invalid = invalidAmounts(input.filingUnit, unbounded);
   if (invalid) throw new CoverageError(invalid.path, invalid.reason);
-  if (!pension && !special && !worksheet && !care) return context;
+  if (!pension && !special && !worksheet && !care && !unconfirmedNjRental(input)) return context;
   const credits = createStateCreditCalculator({ federalData: context.options.federalData });
   // The refundable NJ EITC depends only on the fixed federal lines, so it cancels from
   // every comparison. A standalone Worksheet H need not reconstruct federal age limits.

@@ -1210,6 +1210,13 @@ p860-nj-local:
   url: https://www.nj.gov/treasury/taxation/pdf/lpt/ptbenefitsbrochure.pdf
   retrievedOn: 2026-12-16
   publicationStatus: final
+p860-nj-ptd:
+  label: New Jersey property tax deduction income guidelines, pages 2–3 and example 17
+  publisher: New Jersey Division of Taxation
+  vintage: "2026"
+  url: https://www.nj.gov/treasury/taxation/pdf/lpt/incomeguidelines.pdf
+  retrievedOn: 2026-12-16
+  publicationStatus: final
 p860-nj-law:
   label: New Jersey P.L. 2024 c.88 Stay NJ
   publisher: New Jersey Legislature

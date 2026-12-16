@@ -21,6 +21,15 @@ nj-anchor-prior-year-proxy:
       vintage: "2026"
       basis: published
       estimated: false
+  municipal-public-pension-maximum:
+    status: available
+    value: 49824
+    unit: USD/year
+    evidence:
+      sources: [p860-nj-ptd]
+      vintage: "2026"
+      basis: published
+      estimated: false
   unclaimed-property-credit:
     status: available
     value: 50

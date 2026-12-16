@@ -345,6 +345,7 @@ test("NJ saved claims and bills", () => {
   s.filingUnit.njTaxableRecovery = 0;
   for (const bill of [0, 5, 15]) {
     s.homeOverrides.annualPropertyBill = bill;
+    s.filingUnit.njWorksheetH = bill;
     assert.equal(result(s).tax("property"), bill);
     assert.equal(result(s).credit("nj-senior-property-programs"), g.claims[0]);
     assert.equal(result(s).credit("nj-property-tax-election"), bill ? 50 : 0);
@@ -548,11 +549,12 @@ test("NJ PAS can exceed current bill, subject to H cap", () => {
   }
 });
 test("NJ filed tiny Worksheet H needs no unrelated federal parameters", () => {
-  const s = owner([80000], 5);
+  const s = owner([80000], 5, 5);
   checkBases(s, b => assert.equal(b.adjustedGrossIncome, 80000));
   assert.equal(result(s).credit("nj-property-tax-election"), 50);
   assert.ok(s.homeOverrides);
   s.homeOverrides.annualPropertyBill = 9000;
+  delete s.filingUnit.njWorksheetH;
   for (const calc of [calculateStateBase, stateBaseCandidates]) {
     const r = calc(filed(s));
     assert.equal(r.status, "incomplete");
@@ -708,4 +710,137 @@ test("NJ prior disability is unresolved for a nonworking 64-year-old beneficiary
   a.njPriorDisability = true;
   s.filingUnit.njPropertyPayments = 2000;
   assert.equal(signed(s), 6500);
+});
+
+test("NJ blank Worksheet H spans the PAS cap even on a small current bill", () => {
+  for (const bill of [5, 700]) {
+    const s = owner([80000], bill);
+    for (const variant of [s, parseScenario(s)]) {
+      gap(variant, /njWorksheetH/);
+      for (const pass of [true, false])
+        for (const calc of [calculateStateBase, stateBaseCandidates]) {
+          const r = calc(filed(variant, pass));
+          assert.equal(r.status, "incomplete");
+          assert.equal(r.gaps[0].path, "njWorksheetH");
+        }
+    }
+    s.filingUnit.njWorksheetH = 2000;
+    assert.equal(base(s).returnLines.propertyTaxDeduction, 2000);
+    if (bill === 700) assert.equal(signed(parseScenario(s)), 17134.4);
+  }
+  assert.equal(signed(owner([0], 5)), -45);
+});
+
+test("NJ work at 64 cannot resolve prior SSDI or railroad Freeze payments", () => {
+  for (const key of ["socialSecurityBenefits", "railroadEquivalentBenefits"] as const) {
+    const s = owner([5000], 8500, 8000, 64);
+    const a = s.filingUnit.adults[0];
+    a[key] = { gross: 8000, taxable: 0, nontaxable: 8000 };
+    a.njDisabled = a.njPensionDisability = false;
+    delete s.filingUnit.njPropertyPayments;
+    gap(s, /njPropertyPayments/);
+    gap(parseScenario(s), /njPropertyPayments/);
+    for (const pass of [true, false]) {
+      const r = filedCredit(s, pass);
+      assert.equal(r.status, "incomplete");
+      assert.equal(r.gaps[0].path, "njPropertyPayments");
+    }
+    s.filingUnit.njPropertyPayments = 2000;
+    s.filingUnit.njTaxableRecovery = 0;
+    assert.equal(signed(parseScenario(s)), 6386.75);
+    for (const pass of [true, false]) assert.equal(covered(filedCredit(s, pass)).netIncomeTax, -2154);
+  }
+});
+
+test("NJ working-age proxy rent needs affirmative taxability for Worksheet H", () => {
+  const s = personal([80000], 40);
+  delete s.household.monthlyQualifyingRent;
+  gap(s, /njTaxableRental/);
+  gap(parseScenario(s), /njTaxableRental/);
+  for (const pass of [true, false]) {
+    const f = filed(s, pass);
+    const proxy = {
+      ...f,
+      quantities: { ...f.quantities, rentBasis: "acs-gross-rent-proxy" as const },
+      jurisdictionInputs: {
+        ...f.jurisdictionInputs,
+        annualQualifyingRent: { ...f.jurisdictionInputs.annualQualifyingRent, value: 22620 },
+      },
+    };
+    for (const calc of [calculateStateBase, stateBaseCandidates]) {
+      const r = calc(proxy);
+      assert.equal(r.status, "incomplete");
+      assert.equal(r.gaps[0].path, "njTaxableRental");
+    }
+    s.filingUnit.njTaxableRental = false;
+    assert.equal([...covered(stateBaseCandidates(proxy))][0].bases[0].returnLines.propertyTaxDeduction, undefined);
+    delete s.filingUnit.njTaxableRental;
+  }
+  s.filingUnit.njTaxableRental = false;
+  assert.equal(signed(parseScenario(s)), 18330.4);
+  s.filingUnit.njTaxableRental = true;
+  assert.equal(signed(s), 18069.4);
+  s.filingUnit.adults[0].grossAnnualWages = 0;
+  delete s.filingUnit.njTaxableRental;
+  assert.equal(signed(s), 0);
+  delete s.filingUnit.njPropertyPayments;
+  gap(parseScenario(s), /njTaxableRental/);
+  s.filingUnit.njTaxableRental = true;
+  assert.equal(signed(s), -450);
+});
+
+test("NJ explicit line 20a survives blank gross and zero federal pension", () => {
+  const s = personal([9090], 60);
+  const a = s.filingUnit.adults[0];
+  for (const federal of [0, undefined]) {
+    a.annualQualifyingPension = federal;
+    a.njTaxablePension = 1000;
+    checkBases(s, b => assert.equal(b.adjustedGrossIncome, 10090));
+    assert.equal(signed(parseScenario(s)), -30.8);
+    for (const pass of [true, false]) {
+      const tax = covered(filedCredit(s, pass)).netIncomeTax;
+      a.njTaxablePension = 0;
+      assert.equal(tax - covered(filedCredit(s, pass)).netIncomeTax, 127);
+      a.njTaxablePension = 1000;
+    }
+  }
+  const edit = (id: string, value: string) => {
+    const f = fieldsFor("Retirement", s, viewSchema.parse({})).find(f => f.id === id);
+    assert.ok(f?.set);
+    f.set(value);
+  };
+  delete a.njTaxablePension;
+  edit("njTaxablePension-1", "1000");
+  edit("njGrossPension-1", "1100");
+  edit("njGrossPension-1", "");
+  edit("annualQualifyingPension-1", "0");
+  edit("annualQualifyingPension-1", "");
+  assert.equal(parseScenario(s).filingUnit.adults[0].njTaxablePension, 1000);
+});
+
+test("NJ pension alone can rule out municipal relief on a gross bill", () => {
+  const s = owner([0], 9000, 9000);
+  assert.ok(s.homeOverrides);
+  s.homeOverrides.propertyReliefAlreadyIncluded = false;
+  Object.assign(s.filingUnit.adults[0], { annualQualifyingPension: 120000, njTaxablePension: 120000 });
+  assert.equal(signed(s), 27444);
+  assert.equal(signed(parseScenario(s)), 27444);
+  checkBases(s, b => assert.equal(b.adjustedGrossIncome, 75000));
+  const a = s.filingUnit.adults[0];
+  a.annualQualifyingPension = 0;
+  a.njTaxablePension = 59824;
+  gap(s, /annualPropertyBill/);
+  a.njTaxablePension++;
+  assert.equal(result(parseScenario(s)).tax("property"), 9000);
+});
+
+test("NJ claimed working retiree owes payroll only and cannot receive NJEITC", () => {
+  for (const key of ["claimableAsDependent", "ohExemptionAllowableToAnother"] as const) {
+    const s = personal([400], 70);
+    Object.assign(s.filingUnit.adults[0], { [key]: true, annualQualifyingPension: 2000, njTaxablePension: 2000 });
+    checkBases(s, b => assert.equal(b.adjustedGrossIncome, 0));
+    assert.equal(signed(parseScenario(s)), 33.98);
+    assert.equal(result(s).credit("nj-earned-income"), 0);
+    for (const pass of [true, false]) assert.equal(covered(filedCredit(s, pass)).netIncomeTax, 0);
+  }
 });

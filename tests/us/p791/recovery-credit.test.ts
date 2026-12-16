@@ -12,6 +12,7 @@ const year = loadYear(2026);
 function newJerseyOwner() {
   const s = scenario([26800]);
   s.home = "US-NJ";
+  s.filingUnit.adults[0].njPriorDisability = false;
   s.filingUnit.adults[0].age = 62;
   s.household.annualMortgageInterest = 15470;
   s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: 1200, propertyReliefAlreadyIncluded: false };

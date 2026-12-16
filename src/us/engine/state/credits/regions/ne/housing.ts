@@ -21,12 +21,29 @@ export function newJerseyPropertyTaxPaid(input: PropertyInput, program: Program)
     return roundedPercentOf(payment, number(program.params, "rent-equivalent-percent", "percent"));
   if (program.program === "nj-worksheet-h-v2") {
     const j = input.jurisdictionInputs;
-    const eligible =
-      input.filingUnit.njWorksheetH ?? (j.seniorLaunchParcel ? njExample().baseTax : j.njUseFreezeFloor ? 0 : payment);
+    if (j.njFreezeBound === "floor") return 0;
+    if (j.njFreezeBound === "cap") return number(program.params, "deduction-cap", "USD/year");
+    const eligible = input.filingUnit.njWorksheetH ?? (j.seniorLaunchParcel ? njExample().baseTax : payment);
     // Worksheet H expressly uses the PAS-1 base even after a decline in the current bill.
     return Math.round(eligible);
   }
   return Math.round(payment);
+}
+
+// Entered qualifying rent and the taxable launch example establish eligibility. ACS rent alone cannot.
+export function unconfirmedNjRental(input: Omit<PropertyInput, "base">) {
+  return (
+    input.quantities.tenure === "renter" &&
+    input.filingUnit.njTaxableRental === undefined &&
+    input.quantities.rentBasis === "acs-gross-rent-proxy" &&
+    !input.jurisdictionInputs.northeastLaunchClaims
+  );
+}
+
+function taxableRental(input: PropertyInput) {
+  if (unconfirmedNjRental(input))
+    throw new CoverageError("njTaxableRental", "Confirm that the NJ rental was subject to property tax (#794)");
+  return input.filingUnit.njTaxableRental !== false;
 }
 
 /** Worksheet H's credit entitlement, independent of which column is being evaluated. */
@@ -47,21 +64,8 @@ export function newJerseyPropertyCredit(input: PropertyInput, program: Program):
   )
     return 0;
   if (housingPayment(input) <= 0) return 0;
-  if (program.program === "nj-worksheet-h-v2" && input.quantities.tenure === "renter") {
-    const { njTaxableRental } = input.filingUnit;
-    if (njTaxableRental === false) return 0;
-    // An entered qualifying rent establishes eligibility. ACS rent alone cannot establish taxability.
-    if (
-      njTaxableRental === undefined &&
-      input.quantities.rentBasis === "acs-gross-rent-proxy" &&
-      !input.jurisdictionInputs.northeastLaunchClaims &&
-      (input.quantities.housingSubsidyStatus === "subsidized" ||
-        input.filingUnit.adults.some(
-          a => a.njDisabled || a.legallyBlind || a.age >= number(params, "senior-age", "years"),
-        ))
-    )
-      throw new CoverageError("njTaxableRental", "Confirm that the NJ rental was subject to property tax (#794)");
-  }
+  if (program.program === "nj-worksheet-h-v2" && input.quantities.tenure === "renter" && !taxableRental(input))
+    return 0;
   return number(
     params,
     input.base.filingStatus === "married-filing-separately" ? "same-home-separate-credit" : "credit",
@@ -88,18 +92,15 @@ const njElection: CreditComponentDefinition = {
 const njAnchor: CreditComponentDefinition = {
   order: 140,
   scope: "filing-unit",
-  calculate: ({ input }, { params }) => {
+  calculate: ({ input }, { params, program }) => {
     // Explicit collector proxy: current household facts stand in for prior-year income and tenure.
     const income = Math.round(input.base.adjustedGrossIncome);
     if (input.quantities.tenure === "renter") {
       if (input.filingUnit.njTaxableRental === false) return { amount: 0 };
       if (income > number(params, "tenant-income-through", "USD/year")) return { amount: 0 };
-      return {
-        amount:
-          amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent") > 0
-            ? number(params, "tenant-award", "USD/year")
-            : 0,
-      };
+      if (housingPayment(input) <= 0 || (program === "nj-pas-payments-v2" && !taxableRental(input)))
+        return { amount: 0 };
+      return { amount: number(params, "tenant-award", "USD/year") };
     }
     if (input.jurisdictionInputs.propertyReliefAlreadyIncluded) return { amount: 0 };
     const maximum =

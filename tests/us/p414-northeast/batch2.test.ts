@@ -642,7 +642,9 @@ test("MA, NJ and RI employee premiums use each program's whole-dollar wage cap a
     near(result.tax("ma-pfml-medical"), Math.min(wages, 184500) * 0.0028, "MA PFML medical");
   }
   for (const wages of [...adjacent(44800), ...adjacent(171100)]) {
-    const result = stateResult(household("US-NJ", { wages: [wages], traditional401k: 1000 }));
+    const scenario = household("US-NJ", { wages: [wages], traditional401k: 1000 });
+    scenario.filingUnit.njTaxableRental = true;
+    const result = stateResult(scenario);
     near(result.tax("nj-temporary-disability"), Math.min(wages, 171100) * 0.0019, "NJ TDI");
     near(result.tax("nj-family-leave"), Math.min(wages, 171100) * 0.0023, "NJ FLI");
     near(result.tax("nj-unemployment"), Math.min(wages, 44800) * 0.003825, "NJ UI");

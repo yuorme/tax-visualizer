@@ -2007,7 +2007,7 @@ export function fieldsFor(
             `${key}-${n}`,
             `Earner ${n} New Jersey ${label}`,
             adult[key]?.toString(),
-            "No claim",
+            key === "njPriorDisability" ? "Unconfirmed" : "No claim",
             [
               ["true", "Yes"],
               ["false", "No"],
@@ -2041,6 +2041,10 @@ export function fieldsFor(
         hint: pensionHint,
         set(raw) {
           if (raw === "") {
+            if (adult.annualQualifyingPension) {
+              delete adult.njTaxablePension;
+              delete adult.njGrossPension;
+            }
             delete adult.annualQualifyingPension;
             delete adult.hiExemptPension;
             delete adult.dcGovernmentSurvivorBenefits;
@@ -2077,8 +2081,6 @@ export function fieldsFor(
             delete adult.msPension;
             delete adult.kyExemptPension;
             delete adult.laExemptPension;
-            delete adult.njTaxablePension;
-            delete adult.njGrossPension;
             delete adult.okExemptPension;
             delete adult.azPension;
             delete adult.idPension;
@@ -2126,9 +2128,11 @@ export function fieldsFor(
             );
           // A class describes the whole payment, including any SC military portion.
           // Read the live amount because a field can be reused across successive edits.
-          if (!rounded || rounded !== adult.annualQualifyingPension) {
+          if (rounded !== (adult.annualQualifyingPension ?? 0)) {
             delete adult.njTaxablePension;
             delete adult.njGrossPension;
+          }
+          if (!rounded || rounded !== adult.annualQualifyingPension) {
             delete adult.miPension;
             delete adult.ohLumpSum;
             delete adult.ksPension;
@@ -2320,25 +2324,24 @@ export function fieldsFor(
           undefined,
           v => {
             if (adult.annualQualifyingPension !== pension) return;
-            if (v !== adult.njGrossPension) delete adult.njTaxablePension;
             setOptional(adult, "njGrossPension", v);
           },
-          "Enter the gross distribution if federal taxable pay is zero or NJ line 20a is unknown. Federal taxable pay alone does not bound NJ income.",
+          "Enter the gross distribution if NJ line 20a is unknown. Federal taxable pay alone does not bound NJ income.",
         );
-        if (pension || adult.njGrossPension)
-          numeric(
-            `njTaxablePension-${n}`,
-            `Earner ${n} NJ taxable pension (USD)`,
-            "money",
-            adult.njTaxablePension === "unclassified" ? undefined : adult.njTaxablePension,
-            undefined,
-            v => {
-              if (adult.annualQualifyingPension !== pension) return;
-              if (v === undefined && s.seniorResidence) adult.njTaxablePension = "unclassified";
-              else setOptional(adult, "njTaxablePension", v);
-            },
-            "Enter NJ-1040 line 20a before retirement exclusions, after recovering NJ basis. Exclude military and railroad pensions. Enter zero for fully exempt payments. Launch examples assume an ordinary private pension.",
-          );
+        numeric(
+          `njTaxablePension-${n}`,
+          `Earner ${n} NJ taxable pension (USD)`,
+          "money",
+          adult.njTaxablePension === "unclassified" ? undefined : adult.njTaxablePension,
+          undefined,
+          v => {
+            if (adult.annualQualifyingPension !== pension) return;
+            if (v === undefined && s.seniorResidence && (pension || adult.njGrossPension))
+              adult.njTaxablePension = "unclassified";
+            else setOptional(adult, "njTaxablePension", v);
+          },
+          "Enter NJ-1040 line 20a before retirement exclusions, after recovering NJ basis. Exclude military and railroad pensions. Enter zero for fully exempt payments. Launch examples assume an ordinary private pension.",
+        );
       }
       if (pension) {
         for (const [state, key, description] of [

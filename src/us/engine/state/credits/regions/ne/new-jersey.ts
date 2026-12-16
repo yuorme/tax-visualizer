@@ -1,4 +1,4 @@
-import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
+import { type FilingUnit, outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import { seniorResidenceExample } from "../../../../../data/senior-residences.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
@@ -71,6 +71,11 @@ export function njPayments(
   return { anchor: payment, freeze, stay };
 }
 
+// Neither current wages nor current disability status rules out a prior SSDI or railroad award.
+export function possiblePriorFreeze(a: FilingUnit["adults"][number]) {
+  return a.njPriorDisability ?? !!(a.socialSecurityBenefits?.gross || a.railroadEquivalentBenefits?.gross);
+}
+
 export function njPriorPayments(input: CreditInput, portion: "anchor" | "senior"): CreditResult | undefined {
   const u = input.filingUnit;
   if (u.njPropertyPayments !== undefined)
@@ -78,20 +83,7 @@ export function njPriorPayments(input: CreditInput, portion: "anchor" | "senior"
       ? { amount: 0 }
       : { amount: u.njPropertyPayments, assumption: "Entered combined ANCHOR, Senior Freeze and Stay NJ payment." };
   const owner = input.quantities.tenure === "owner";
-  const base = input.data.incomeTax.base;
-  const nj = base.status === "available" && base.programs.find(p => p.program === "nj-resident-base-v2");
-  // Nonworkers and early beneficiaries may have received SSDI/RRD. A prior claim can also have ended.
-  const possiblePtr =
-    owner &&
-    u.adults.some(
-      a =>
-        a.njPriorDisability ??
-        (a.njDisabled ||
-          a.njPensionDisability ||
-          (nj &&
-            (!a.grossAnnualWages || a.age < number(nj.params, "pension-age", "years")) &&
-            (a.socialSecurityBenefits?.gross || a.railroadEquivalentBenefits?.gross))),
-    );
+  const possiblePtr = u.adults.some(a => a.njPriorDisability || (owner && possiblePriorFreeze(a)));
   if (!possiblePtr && !u.adults.some(a => outsideWorkingAgeCoverage(a) || a.njDisabled || a.njPensionDisability))
     return;
   const j = input.jurisdictionInputs;

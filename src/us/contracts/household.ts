@@ -199,8 +199,8 @@ export function clearSouthAtlanticPension(adult: z.infer<typeof workerSchema>) {
 const savedWorker = workerSchema.transform(adult => {
   if (!adult.legallyBlind) delete adult.mdReaderExpenses;
   if (!adult.annualQualifyingPension) {
-    // A positive gross distribution can still have zero federal taxable pay.
-    if (!adult.njGrossPension) delete adult.njTaxablePension;
+    // A filed NJ amount stands on its own even after federal taxable pay reaches zero.
+    if (!adult.njGrossPension && adult.njTaxablePension === "unclassified") delete adult.njTaxablePension;
     delete adult.miPension;
     delete adult.ohLumpSum;
   }
