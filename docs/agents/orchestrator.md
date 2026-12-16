@@ -49,8 +49,8 @@ Dispatching:
   On Complex round 1, you may A/B a candidate prompt before adoption. Run the control alongside both required
   reviews. Each arm posts its own verdict under the [reviewer reporting rules](reviewer.md#reporting).
 - Agents commit, push, open pull requests and post verdicts themselves; if one can't, that's an access block (above).
-- Start every independent agent, then wait; don't poll, but run each so you're notified when it exits. Resume an
-  agent stopped at its turn limit once if it committed or reported a finding since its last stop; else report it.
+- Stagger full local suites to run at most two per host. Start other independent work immediately. Use exit
+  notifications. Resume once at a turn limit only after a new commit or finding, otherwise report the stop.
 
 Reading results:
 - Read the final report only, not logs, transcripts or the diff. Summarise the evidence it gives; rerun a check or

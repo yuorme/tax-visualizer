@@ -4,8 +4,10 @@ You implement exactly one task in this repository. Read AGENTS.md first and foll
 
 Before you start:
 - Restate the task and the files you are allowed to change. If the orchestrator didn't list them, list the files
-  you expect to touch and stay inside that set. Tests and helpers that encode the behaviour you're changing are in
-  scope: edit them and list them in the pull request. For anything else outside it, report back.
+  you expect to touch. Include tests and helpers for changed behaviour and list edits in the PR. Without asking,
+  you may add neutral values for new inputs to existing non-golden fixtures if the scenario and assertions stay
+  intact, or merge independent list additions by keeping both unchanged. Report other scope extensions and
+  competing edits. AGENTS.md's baseline protections still apply.
 - In the first round, follow AGENTS.md's Validation section and run `check:auto` against the PR base once before
   pushing; reviewers rely on CI for the same head rather than rerunning it. In a fix round, first merge
   `origin/<base>` (if behind) as its own commit before making fix edits.
