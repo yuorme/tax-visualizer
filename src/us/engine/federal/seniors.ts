@@ -89,12 +89,7 @@ export function minCombinedBox5(unit: FilingUnit, data?: FederalData, agi?: numb
   const taxable = taxableBenefitTotal(unit);
   const rate = data && socialSecurityMaxTaxableRate(data);
   if (!data || !rate || taxable <= 0) return 0;
-  const maximum = Math.max(
-    0,
-    decimalSum(
-      ...benefitStatements(unit).map(b => (b.nontaxable === undefined ? b.gross : decimalSum(b.taxable, b.nontaxable))),
-    ),
-  );
+  const maximum = Math.max(0, maximumBox5(benefitStatements(unit)));
   const worksheet = covered(() => {
     const params = program(data, "incomeTax", seniorProgram, unit.filingStatus).params;
     return benefitWorksheet(group(params["social-security-taxability"], "social-security-taxability"), unit);
@@ -131,23 +126,84 @@ export function taxableSocialSecurityBenefits(unit: FilingUnit, data: FederalDat
   if (!statements.length) return 0;
   if (data.incomeTax.status !== "available" || !data.incomeTax.programs.some(rule => rule.program === seniorProgram))
     throw new CoverageError("filingUnit.adults", "Benefit statements require current federal data (#717)");
-  const taxable = decimalSum(...statements.map(b => b.taxable));
-  // Positive filed line 6b requires positive combined net benefits. With zero on line 6b,
-  // gross bounds Box 5 only from above: a prior-year repayment can exceed any gross amount.
-  if (!taxable && statements.some(b => b.nontaxable === undefined || b.nontaxable < 0)) {
-    const params = program(data, "incomeTax", seniorProgram, unit.filingStatus).params;
-    const ss = group(params["social-security-taxability"], "social-security-taxability");
-    const threshold = number(ss, "prior-year-repayment-threshold", "USD/year");
-    if (
-      statements.some(b => b.nontaxable === undefined) ||
-      -decimalSum(...statements.map(b => b.nontaxable ?? 0)) > threshold
-    )
-      throw new CoverageError(
-        "filingUnit.adults",
-        "Excess benefit repayments require prior-year taxable amounts and tax paid (#790)",
-      );
-  }
+  return checkedTaxableBenefits(unit, socialSecurityMaxTaxableRate(data));
+}
+
+// For an omitted split, gross is the most that could remain after repayments.
+function maximumBox5(statements: ReturnType<typeof benefitStatements>) {
+  return decimalSum(
+    ...statements.map(b => (b.nontaxable === undefined ? b.gross : decimalSum(b.taxable, b.nontaxable))),
+  );
+}
+
+export function checkedTaxableBenefits(unit: FilingUnit, rate?: number) {
+  const taxable = taxableBenefitTotal(unit);
+  if (!taxable) return 0;
+  const maximum = maximumBox5(benefitStatements(unit));
+  if (maximum <= 0)
+    throw new CoverageError("filingUnit.adults", "Enter zero taxable benefits when combined Box 5 is not positive");
+  if (rate !== undefined && leastTaxable(taxable) > decimalProduct(rate, maximum))
+    throw new CoverageError("filingUnit.adults", "Taxable benefits exceed the statutory limit on combined Box 5");
   return taxable;
+}
+
+/** An omitted split can conceal a larger excess unless positive line 6b rules it out. */
+export function checkRepaymentBasis(unit: FilingUnit, basis: number) {
+  const statements = benefitStatements(unit);
+  const taxable = taxableBenefitTotal(unit);
+  if (!taxable && statements.some(b => b.nontaxable === undefined)) return;
+  const repaid = taxable ? 0 : Math.max(0, -maximumBox5(statements));
+  if (basis > repaid)
+    throw new CoverageError(
+      "filingUnit.excessBenefitRepayment.includedInPriorIncome",
+      "The repayment included in earlier years' income cannot exceed the negative combined Box 5",
+    );
+  return repaid;
+}
+
+export function repaymentThreshold(data: FederalData, unit: FilingUnit) {
+  const params = program(data, "incomeTax", seniorProgram, unit.filingStatus).params;
+  const ss = group(params["social-security-taxability"], "social-security-taxability");
+  return number(ss, "prior-year-repayment-threshold", "USD/year");
+}
+
+/**
+ * Publication 915 "Repayments More Than Gross Benefits". Returns the Schedule A deduction and the I.R.C. 1341
+ * credit when the repayment previously included in income exceeds the threshold; otherwise tax is unchanged.
+ * Call after taxableSocialSecurityBenefits, which checks line 6b against combined Box 5.
+ */
+export function excessBenefitRepayment(unit: FilingUnit, data: FederalData) {
+  const statements = benefitStatements(unit);
+  const claim = unit.excessBenefitRepayment;
+  if (!statements.length && !claim) return;
+  const repaid = checkRepaymentBasis(unit, claim?.includedInPriorIncome ?? 0);
+  const threshold = repaymentThreshold(data, unit);
+  if (claim && claim.priorTaxDecrease !== undefined && claim.priorTaxDecrease < 0)
+    throw new CoverageError("filingUnit.excessBenefitRepayment.priorTaxDecrease", "Enter a nonnegative tax decrease");
+  // The deduction is the part of the negative Box 5 included in earlier income; at or below the threshold
+  // it is a suspended miscellaneous itemized deduction, so neither the deduction nor the credit applies.
+  if (claim ? claim.includedInPriorIncome <= threshold : repaid !== undefined && repaid <= threshold) return;
+  // A positive included part attests a combined excess even if individual net amounts are missing.
+  if (!claim && repaid === undefined) {
+    const unknownKind = (adult: FilingUnit["adults"][number]) =>
+      benefitKinds.find(k => adult[k] && adult[k].nontaxable === undefined);
+    const missing = unit.adults.findIndex(unknownKind);
+    throw new CoverageError(
+      `filingUnit.adults[${missing}].${unknownKind(unit.adults[missing])}.nontaxable`,
+      "Enter net benefits after repayments to check for an excess repayment previously included in income (#865)",
+    );
+  }
+  if (!claim)
+    throw new CoverageError(
+      "filingUnit.excessBenefitRepayment.includedInPriorIncome",
+      "Enter the part of the excess benefit repayment included in earlier years' income (#865)",
+    );
+  if (claim.priorTaxDecrease === undefined)
+    throw new CoverageError(
+      "filingUnit.excessBenefitRepayment.priorTaxDecrease",
+      "Enter the decrease in earlier years' tax from excluding the repaid benefits (#865)",
+    );
+  return { deduction: claim.includedInPriorIncome, credit: claim.priorTaxDecrease };
 }
 
 export function seniorReturn(
@@ -202,6 +258,8 @@ export function seniorReturn(
     enhanced,
     elderlyCredit(taxLimit: number, bound?: NontaxableBenefitBound) {
       if (!creditBase || !taxLimit) return 0;
+      // A net repayment leaves no positive line 13a, even with a missing recipient split.
+      const netRepayment = (unit.excessBenefitRepayment?.includedInPriorIncome ?? 0) > 0;
       let known = 0;
       let totalTaxable = 0;
       let unknownMaximum = 0;
@@ -230,7 +288,7 @@ export function seniorReturn(
       }
       const rate = number(credit, "credit-rate", "fraction");
       const applied = (unknown: number) => {
-        const line13a = Math.max(0, decimalSum(known, unknown));
+        const line13a = netRepayment ? 0 : Math.max(0, decimalSum(known, unknown));
         return Math.min(taxLimit, decimalProduct(Math.max(0, decimalSum(creditBase, -line13a)), rate));
       };
       const highestCredit = applied(unknownMinimum);

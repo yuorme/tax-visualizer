@@ -1,0 +1,31 @@
+Title: MCL 206.265
+URL: https://www.legislature.mi.gov/documents/mcl/pdf/mcl-206-265.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: 178b9ac0dbdea8be7319bc53b9124a74b0e775da311330b38f1a698b253fb71b
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+INCOME TAX ACT OF 1967 (EXCERPT)
+Act 281 of 1967
+206.265 Credit against tax; determining amount; eligibility; limitation; refund.
+Sec. 265.
+(1) For the 1989 tax year and each tax year after 1989, a taxpayer may credit against the tax
+imposed by this part for the tax year an amount equal to the tax paid in any prior tax year
+attributable to income received by the taxpayer in any prior tax year and repaid by the
+taxpayer during the tax year if the taxpayer is eligible for a deduction or credit against his or
+her federal tax liability pursuant to section 1341 of the internal revenue code based on the
+repayment for the tax year. A credit under this section for a tax year is allowed only if the
+repayment for which a deduction or credit was taken pursuant to section 1341 of the internal
+revenue code is not deducted in calculating the taxpayer's adjusted gross income for the tax
+year.
+(2) If the credit allowed under this section exceeds the tax liability of the taxpayer for the
+tax year, that portion of the credit that exceeds the tax liability shall be refunded.
+History: Add. 1993, Act 128, Imd. Eff. July 22, 1993 ;-- Am. 1998, Act 19, Imd. Eff. Mar. 12, 1998 ;--
+Am. 2011, Act 38, Eff. Jan. 1, 2012
+Compiler's Notes: Enacting section 1 of Act 19 of 1998 provides:“This amendatory act is effective for tax
+years beginning after 1988.”
+Rendered Monday, December 7, 2026 Page 1 of 1 Michigan Compiled Laws Complete Through PA 114 of 2026
+Courtesy of legislature.mi.gov

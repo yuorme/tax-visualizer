@@ -95,7 +95,13 @@ function california({ input, program }: BaseRuleContext): readonly StateTaxBase[
   ];
 }
 
-function newYork({ input, program, programs, options }: BaseRuleContext): readonly StateTaxBase[] {
+function newYork({
+  input,
+  program,
+  programs,
+  options,
+  repaymentItemization = 0,
+}: BaseRuleContext): readonly StateTaxBase[] {
   const p = program.params;
   const status = suffix[input.filingUnit.filingStatus];
   requireElection(input.elections.state, ["standard", "itemized"]);
@@ -148,7 +154,12 @@ function newYork({ input, program, programs, options }: BaseRuleContext): readon
     ownerCredit ? newYorkPropertyCredit(input, ownerCredit.params).amount : 0,
   );
   const total =
-    medical + charity + tax + property + Math.round(amount(input.quantities.annualMortgageInterest, "mortgage"));
+    medical +
+    charity +
+    tax +
+    property +
+    Math.round(amount(input.quantities.annualMortgageInterest, "mortgage")) +
+    repaymentItemization;
   const line40 = limitedItemized(
     total,
     medical,

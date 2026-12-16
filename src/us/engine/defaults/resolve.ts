@@ -100,6 +100,8 @@ function moneyCents(value: number): bigint {
 
 // The returned bounds are for the joint return, even when the taxable amount was allocated between recipients.
 function netBenefitCents(scenario: UsScenario, federal: FederalData, otherIncome: bigint) {
+  // A previously taxed part of a combined excess proves zero positive net benefits for the IRS table.
+  if (scenario.filingUnit.excessBenefitRepayment?.includedInPriorIncome) return { minimum: 0n, maximum: 0n };
   let taxable = 0n;
   let known = 0n;
   let unknown = 0n;

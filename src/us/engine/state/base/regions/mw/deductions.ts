@@ -158,7 +158,8 @@ export const minnesota: StateBaseFormula = context => {
 export const nebraska: StateBaseFormula = context => {
   const { input, program } = context;
   requireElection(input.elections.state, ["standard", "itemized"]);
-  const { standard, subtraction } = plainsReturn(context);
+  const { standard, subtraction: retirement } = plainsReturn(context);
+  const subtraction = retirement + Math.round(context.repaymentSubtraction ?? 0);
   if (input.elections.federal === "standard") {
     requireElection(input.elections.state, ["standard"]);
     return [base(context, standard, number(program.params, "personal-exemption-deduction", "USD/year"), subtraction)];
