@@ -2,6 +2,7 @@ import materiality from "../../../../../../../data/us/materiality.json" with { t
 import { attainedAge, federallyClaimable, outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import type { StateBaseInput } from "../../../../../contracts/stages.ts";
 import type { Program } from "../../../../federal/parameters.ts";
+import { benefitStatements } from "../../../../federal/seniors.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import {
@@ -264,9 +265,15 @@ export const housingCredits: CreditRegistry = {
     if (input.quantities.tenure !== "owner" || alreadyRelieved(input)) return { amount: 0 };
     const adults = input.filingUnit.adults;
     if (!adults.some(a => a.eligibleSsn)) return { amount: 0 };
-    // The annual income report includes each adult's taxable wages and pension.
-    // A potentially payable refund with benefit statements still needs the separate benefits check.
-    const income = Math.round(decimalSum(taxableWages(input), ...adults.map(a => a.annualQualifyingPension ?? 0)));
+    // The annual income report includes each adult's taxable wages, pension and known Social Security/railroad benefits.
+    // Any remaining positive award with benefit statements still triggers the #724 benefits guard.
+    const income = Math.round(
+      decimalSum(
+        taxableWages(input),
+        ...adults.map(a => a.annualQualifyingPension ?? 0),
+        ...benefitStatements(input.filingUnit).flatMap(b => [b.taxable, Math.max(0, b.nontaxable ?? 0)]),
+      ),
+    );
     const evidence = payrollEvidence(input);
     const counties = rows(p["county-weights-and-limits"], "county-weights-and-limits").filter(
       county => income <= number(county, "reduced-refund-income-through", "USD/year"),
