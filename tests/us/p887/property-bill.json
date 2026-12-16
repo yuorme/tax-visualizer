@@ -1,0 +1,40 @@
+{
+  "launchGrossBill": {
+    "US-CT": {
+      "single": {
+        "federalIncomeTax": 4819,
+        "stateIncomeTax": 1980,
+        "propertyTax": 6000,
+        "creditId": "ct-property-tax-credit",
+        "creditAmount": 255,
+        "netYearlyTax": 18517.74
+      },
+      "mfj-two-children": {
+        "federalIncomeTax": 2343,
+        "stateIncomeTax": 3133,
+        "propertyTax": 6000,
+        "creditId": "ct-property-tax-credit",
+        "creditAmount": 165,
+        "netYearlyTax": 20587.13
+      }
+    },
+    "US-WI": {
+      "single": {
+        "federalIncomeTax": 4819,
+        "stateIncomeTax": 1687,
+        "propertyTax": 6000,
+        "creditId": "wi-school-property-credit",
+        "creditAmount": 300,
+        "netYearlyTax": 17938.58
+      },
+      "mfj-two-children": {
+        "federalIncomeTax": 2343,
+        "stateIncomeTax": 2467,
+        "propertyTax": 6000,
+        "creditId": "wi-school-property-credit",
+        "creditAmount": 300,
+        "netYearlyTax": 19573.18
+      }
+    }
+  }
+}

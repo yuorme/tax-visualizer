@@ -15,3 +15,17 @@ ct-property-tax-credit:
     value: 1
     unit: count
     evidence: *motor
+  # Launch-profile working-age owner assumption (#794): no Connecticut disability, survivor or local relief on an entered gross bill.
+  working-age-launch-gross-bill-relief:
+    status: available
+    value: 0
+    unit: USD/year
+    evidence:
+      sources:
+        - p4-ne-fix-ct-circuit-breaker-law
+        - p4-ne-fix-ct-relief-opm-letter
+        - p859-ct-instructions
+      vintage: "2026"
+      basis: derived
+      estimated: true
+      derivation: "Working-age launch owner assumes no Connecticut disability, surviving-spouse or local property tax relief on an entered gross bill (#794)."

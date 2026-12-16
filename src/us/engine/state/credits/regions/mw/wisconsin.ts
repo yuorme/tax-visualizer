@@ -117,8 +117,23 @@ export const wisconsinCredits: CreditRegistry = {
     order: 20,
     scope: "filing-unit",
     calculate: ({ input }, { params }) => {
-      const payment = housingPayment(input);
-      if (!payment) return { amount: 0 };
+      const grossLaunch = input.quantities.tenure === "owner" && input.jurisdictionInputs.workingLaunchGrossBill;
+      const launchRelief = grossLaunch ? number(params, "working-age-launch-gross-bill-relief", "USD/year") : 0;
+      const launchDatum = grossLaunch ? params["working-age-launch-gross-bill-relief"] : undefined;
+      const assumption =
+        launchDatum &&
+        typeof launchDatum === "object" &&
+        "status" in launchDatum &&
+        launchDatum.status === "available" &&
+        launchDatum.evidence.derivation
+          ? launchDatum.evidence.derivation
+          : undefined;
+      const rawPayment = housingPayment(input);
+      const payment =
+        grossLaunch && input.jurisdictionInputs.wiPropertyTaxPaid === undefined
+          ? Math.max(0, Math.round(rawPayment - launchRelief))
+          : rawPayment;
+      if (!payment) return { amount: 0, ...(assumption && { assumption }) };
       // Column 2 of the school table uses the rent band midpoint, capped at the same maximum.
       if (separateHeat(input)) {
         const width = number(params, "rent-band", "USD/year");
@@ -136,6 +151,7 @@ export const wisconsinCredits: CreditRegistry = {
               "USD/year",
             ),
           ),
+          ...(assumption && { assumption }),
         };
       }
       const key = input.quantities.tenure === "renter" ? "renter-table" : "owner-table";
@@ -145,6 +161,7 @@ export const wisconsinCredits: CreditRegistry = {
           input.base.filingStatus === "married-filing-separately"
             ? Math.min(credit, number(params, "separate-maximum", "USD/year"))
             : credit,
+        ...(assumption && { assumption }),
       };
     },
   },
@@ -244,6 +261,11 @@ export const wisconsinCredits: CreditRegistry = {
                 residents * number(params, "dependent-income-deduction", "USD/year"),
             );
       if (income >= number(params, "household-income-exclusive-maximum", "USD/year")) return { amount: 0 };
+      if (input.quantities.tenure === "owner" && input.jurisdictionInputs.workingLaunchGrossBill)
+        throw new CoverageError(
+          "annualPropertyBill",
+          "Enter the net Wisconsin assessment after assessor credits (#794)",
+        );
       const payment = housingPayment(input, true);
       const tax =
         input.quantities.tenure === "owner"

@@ -1,5 +1,5 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
-import { type FilingUnit, outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
+import { attainedAge, type FilingUnit, outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs } from "../../contracts/stages.ts";
 import type { CoverageGap, Covered } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
@@ -150,6 +150,28 @@ export function resolveSeniorProperty(
     )
   )
     return inputs;
+  // Working-age launch wage owners in CT and WI assume no disability/survivor or
+  // assessor-credit reduction on a material entered gross bill (#794).
+  // Any retirement income, disability fact, prior grant or age cutoff supersedes this.
+  if (
+    (data.jurisdiction === "US-CT" || data.jurisdiction === "US-WI") &&
+    scenario.seniorResidence === "launch-2026" &&
+    bill.origin === "User-entered" &&
+    bill.value > materiality.annualTaxUsd &&
+    !hasBenefitStatements(scenario.filingUnit) &&
+    !(data.jurisdiction === "US-CT" && scenario.filingUnit.ctRenterGrant) &&
+    !(data.jurisdiction === "US-WI" && scenario.filingUnit.wiHomesteadDisabled) &&
+    scenario.filingUnit.adults.every(
+      a =>
+        a.grossAnnualWages > 0 &&
+        !outsideWorkingAgeCoverage(a) &&
+        !a.annualQualifyingPension &&
+        (data.jurisdiction === "US-CT"
+          ? a.age - 1 < number(program.params, "surviving-spouse-age", "years")
+          : attainedAge(a) < number(program.params, "unearned-eligibility-age", "years")),
+    )
+  )
+    return { ...inputs, workingLaunchGrossBill: true };
   // GA and NC test age on January 1 of the assessment year. SC uses the preceding December 31.
   if (["US-GA", "US-NC", "US-SC"].includes(data.jurisdiction)) {
     const prior = data.jurisdiction === "US-SC";

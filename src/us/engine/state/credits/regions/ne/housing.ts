@@ -124,6 +124,17 @@ export const housingCredits: CreditRegistry = {
     order: 20,
     scope: "state-unit",
     calculate: ({ input }, { params }) => {
+      const grossLaunch = input.quantities.tenure === "owner" && input.jurisdictionInputs.workingLaunchGrossBill;
+      const launchRelief = grossLaunch ? number(params, "working-age-launch-gross-bill-relief", "USD/year") : 0;
+      const launchDatum = grossLaunch ? params["working-age-launch-gross-bill-relief"] : undefined;
+      const assumption =
+        launchDatum &&
+        typeof launchDatum === "object" &&
+        "status" in launchDatum &&
+        launchDatum.status === "available" &&
+        launchDatum.evidence.derivation
+          ? launchDatum.evidence.derivation
+          : undefined;
       const vehicles = input.jurisdictionInputs.ctVehiclePropertyTaxPaid ?? [];
       if (!vehicles.length && input.quantities.tenure !== "owner") return { amount: 0 };
       const income = Math.round(input.base.adjustedGrossIncome);
@@ -136,7 +147,7 @@ export const housingCredits: CreditRegistry = {
           ),
       );
       const reductionPercent = steps * number(params, "phaseout-per-step", "percent");
-      if (reductionPercent >= 100) return { amount: 0 };
+      if (reductionPercent >= 100) return { amount: 0, ...(assumption && { assumption }) };
       const maximum = number(params, "maximum-credit", "USD/year");
       let paid = 0;
       if (vehicles.length) {
@@ -149,10 +160,15 @@ export const housingCredits: CreditRegistry = {
           .reduce((sum, tax) => sum + Math.round(tax), 0);
       }
       if (input.quantities.tenure === "owner" && paid < maximum)
-        paid += Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
+        paid += Math.max(
+          0,
+          Math.round(
+            amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax") - launchRelief,
+          ),
+        );
       // Schedule 3 reduces the smaller of tax paid and maximum; liability caps it AFTER phase-out.
       const full = Math.min(paid, maximum);
-      return { amount: full - roundedPercentOf(full, reductionPercent) };
+      return { amount: full - roundedPercentOf(full, reductionPercent), ...(assumption && { assumption }) };
     },
   },
   "me-property-fairness": {

@@ -74,14 +74,6 @@ jurisdictions:
         reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-CT (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: annualPropertyBill
-        issues:
-          - 794
-        reason: Enter the final property bill after relief (#794)
-        profiles:
-          - mfj-two-children/owner
-          - single/owner
   US-DE:
     status: withheld
     blockers:
@@ -679,22 +671,6 @@ jurisdictions:
         reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-WI (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: annualPropertyBill
-        issues:
-          - 794
-        reason: Enter the net Wisconsin assessment after assessor credits (#794)
-        profiles:
-          - mfj-two-children/owner
-          - single/owner
-      - check: complete
-        path: property
-        issues:
-          - 794
-        reason: Enter the net Wisconsin assessment after assessor credits (#794)
-        profiles:
-          - mfj-two-children/owner
-          - single/owner
   US-WY:
     status: withheld
     blockers:
