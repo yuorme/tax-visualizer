@@ -13,6 +13,7 @@ import { pilotRules } from "./pilot.ts";
 import { filedMidwestContext } from "./regions/mw/filed.ts";
 import { rules as midwest } from "./regions/mw/index.ts";
 import { rules as northeast } from "./regions/ne/index.ts";
+import { filedNjContext } from "./regions/ne/new-jersey.ts";
 import { rules as southAtlantic } from "./regions/sa/index.ts";
 import { retirementBases } from "./regions/sa/retirement.ts";
 import { filedAtlanticContext } from "./regions/sa/seniors.ts";
@@ -84,6 +85,7 @@ const verifiedBenefitBases = new Set([
   "ma-care-wage-base-v1",
   "nd-resident-income-v3",
   "nj-gross-income-wage-base",
+  "nj-resident-base-v2",
   "pa-gross-compensation",
   "ny-resident-base-v2",
   "pa-resident-base-v2",
@@ -167,6 +169,8 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
         set.status === "available" &&
         set.programs.some(p => p.program === "wv-resident-base-v2")
       ) &&
+      // NJ checks the actual income remaining after line 28 before blocking a dependent return.
+      !(set.status === "available" && set.programs.some(p => p.program === "nj-resident-base-v2")) &&
       // Delaware, Maryland and Virginia test the income left after guaranteed exclusions in filedAtlanticContext.
       !(
         set.status === "available" &&
@@ -235,6 +239,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
         set.status === "available" &&
         set.programs.some(p =>
           [
+            "nj-resident-base-v2",
             "ny-resident-base-v2",
             "pa-resident-base-v2",
             "ct-resident-base-v2",
@@ -303,6 +308,8 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     }
     const context: BaseRuleContext = { input, options, programs, program: bases[0].program };
     resolveRepayment(context, rule);
+    if (context.program.program === "nj-resident-base-v2" && typeof rule !== "function")
+      return { rule, context: filedNjContext(context, rule) };
     if (
       ["de-resident-base-v2", "md-resident-base-v2", "va-resident-base-v2", "wv-resident-base-v2"].includes(
         context.program.program,

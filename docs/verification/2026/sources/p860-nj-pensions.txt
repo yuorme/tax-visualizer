@@ -1,0 +1,160 @@
+Title: New Jersey pension income
+URL: https://www.nj.gov/treasury/taxation/njit6.shtml
+Fetched: 2026-12-16
+SHA-256 of the original: 9b80690ccc3a00b2a1ebf1432ba5c38f5489573918ebf7811d3f6d0f3e49cd85
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# [image: State of New Jersey Seal] Official Site of The State of New Jersey
+
+Governor Mikie Sherrill • Lt. Governor Shirley U. Emehelu
+
+- Translate
+
+Translation Disclaimer
+
+- NJ.gov
+- Services
+- Agencies
+- Frequently Asked Questions
+- Get Updates
+- Search
+
+##### Please be advised that DORES has received the following notification from the New Jersey Cybersecurity & Communications Integration Cell (NJCCIC).
+
+###### It has been reported that phishing emails are being sent by external parties to other external recipients while disguising the sender address to appear as though the emails originate from the Department of Treasury. Please exercise caution when opening emails claiming to be from the Department of Treasury and verify the sender's email address before responding, clicking links, or opening attachments.
+
+## [image: Taxation Department Logo] Division of Taxation
+
+### Retirement Income
+
+If you are a New Jersey resident, your pensions, annuities, and certain IRA withdrawals are taxable and must be reported on your New Jersey tax return. However, the taxable amount you report for federal tax purposes may not be the same as the amount you report for New Jersey purposes. This is because you may have to calculate the taxable amount for your New Jersey return differently than you do for your federal return.
+
+If you are a nonresident, your pension, annuity, and IRA income is not subject to New Jersey Income Tax.
+
+See Tax Topic Bulletin GIT-1&2 , Retirement Income, for more information.
+
+Nontaxable Retirement Income
+
+The following benefits are not taxable and should not be reported as pension income:
+
+- Social Security and Railroad Retirement benefits;
+- Pension payments received because of permanent and total disability before age 65. However, the year you reach age 65, your disability pension is treated as ordinary pension income and must be reported;
+- Military pensions and survivor's benefit payments, regardless of your age or disability status. Military pensions are those resulting from service in the Army, Navy, Air Force, Marine Corps, or Coast Guard. However, civil service pensions and annuities are taxable, even if they are based on credit for military service. Most military pensions and survivor's benefit payments are received from the U.S. Defense Finance and Accounting Service, while a civil service annuity is received through the U.S. Office of Personnel Management.
+
+Taxable Retirement Income
+
+Taxable pensions include all state and local government, teachers', and federal pensions, as well as employee pensions and annuities from the private sector and Keogh plans. Amounts received as "early retirement benefits" and amounts reported as pension on Schedule NJK-1, Partnership Return Form NJ-1065, are also taxable. However, if you (and/or your spouse/civil union partner if filing jointly) were 62 or older or disabled, you may be able to use the retirement exclusions to reduce your taxable income.
+
+Retirement plans are either noncontributory or contributory. The amounts you report depend on the type of plan you have.
+
+Withdrawals from an IRA (Individual Retirement Account) are calculated differently than pensions and annuities. GIT-2
+
+Noncontributory Plans
+If you were not required to contribute to your retirement plan while you were working, it is a noncontributory plan. All the amounts you receive from that plan are fully taxable.
+
+Contributory Plans (Other Than IRAs)
+If you were required to contribute to your retirement plan, it is a contributory plan. Contributions are usually made through payroll deductions, and, in general, have already been taxed. Your contributions are not taxed when withdrawn. However, any employer contributions and earnings that have not been taxed must be reported.
+
+You will need to determine the taxable and excludable parts of your distribution. There are two methods you can use to calculate these amounts: Three-Year Rule Method and General Rule Method. If you use the Three-year Rule Method, your pension is not reported as taxable income until the payments you receive from the plan equal the amount you contributed. Once you have received an amount equal to your contributions, all payments from the pension plan are fully taxable. If you use the General Rule Method, part of your pension or annuity payment is taxable and part is excluded from your income every year. If you are filing a resident return, you must report both the taxable and excludable portions of your distribution on the separate lines provided for that purpose on Form NJ-1040.
+
+Last Updated: Tuesday, 03/31/26
+
+[image: Biz Mobile Solutions]
+[image: Public Private Partnership P3]
+[image: Get Covered NJ]
+[image: NJFinLit]
+
+### Division of Taxation
+
+##### Filing and Payments
+
+- File, Pay, and Manage Your Taxes
+- New Jersey Tax Portal
+- Forms and Instructions
+
+##### I am a(n)
+
+- Individual
+- Business
+- Nonprofit
+- Estate or Executor/Administrator
+- Tax Professional
+- U.S. Military Personnel/Veteran
+
+##### I Need To
+
+- Manage My Taxes
+- Check Refund Status
+- Respond to a Notice
+- Update My Information
+- Request a Payment Plan
+- Upload Requested Documents
+- Get a Copy of My Tax Return
+- Request an Inheritance Tax Waiver
+- Get Help and Support
+- Frequently Asked Questions
+- Office of the Taxpayer Advocate
+- Tax Resources
+- Events and Community Relations
+- Schedule an Appointment
+- Publications and Guidance
+- Audits and Collections
+- Explore Tax Information
+- Latest News and Updates
+- Property Tax Relief Programs
+- Disaster Relief
+- Tax Laws and Regulations
+- NJ Tax Alert
+- Fraud Prevention
+- Public Auctions
+
+##### Tax Types
+
+- Individual Income Tax
+- Sales and Use Tax
+- Corporation Business Tax
+- Partnerships
+- Employer Withholding (Payroll) Taxes
+- Pass-Through Business Alternative Income Tax (PTE/BAIT)
+- Inheritance and Estate Tax
+- Local Property Tax Administration
+- More Tax Types
+
+##### About Us
+
+##### Contact Us
+
+### Treasury
+
+- State Treasurer - Aaron Binder
+- Treasury Home
+- Legal Notices
+- Press Releases
+- Moderation Policy
+- Job Opportunities
+- Financial Wellness Education
+- Contact Treasury
+
+### Statewide
+
+- Governor Mikie Sherrill
+- Lt. Governor Shirley U. Emehelu
+- NJ.gov
+- Services
+- Agencies
+- FAQs
+- Contact Us
+- Privacy Notice
+- Legal Statement & Disclaimers
+- Accessibility Statement
+
+[image: Digital NJ Logo (the letters N and J with the sillouette of the state of New Jersey knocked out)]
+
+[image: Open Public Records Act (OPRA)]
+[image: My New Jersey Portal]
+Copyright © State of New Jersey, 1996- Department of the Treasury
+Division of Taxation
+PO Box 281
+Trenton, NJ 08695-0281
+Site Maintained by Division of Revenue and Enterprise Services

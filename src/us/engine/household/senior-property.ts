@@ -6,6 +6,7 @@ import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior-residences.ts";
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
 import { hasBenefitStatements } from "../federal/seniors.ts";
+import { priceNj } from "../state/base/regions/ne/new-jersey.ts";
 import {
   retirementGap as saRetirementGap,
   uncertainPension,
@@ -331,6 +332,27 @@ export function resolveSeniorProperty(
     !scenario.filingUnit.adults.some(a => a.age - 1 >= number(program.params, "municipal-senior-age", "years"))
   )
     return inputs;
+  if (program.program === "nj-pas-payments-v2" && bill.origin === "User-entered") {
+    // PTD counts private distributions before basis recovery. Where the payer is unknown, even
+    // the maximum public pension exclusion may leave enough line 20a income to disqualify.
+    const { adults } = scenario.filingUnit;
+    const wages = decimalSum(...adults.map(a => a.grossAnnualWages));
+    const pensions = decimalSum(
+      ...adults.map(a => {
+        const taxable = typeof a.njTaxablePension === "number" ? a.njTaxablePension : 0;
+        return inputs.ordinaryPrivatePension
+          ? Math.max(taxable, a.njGrossPension ?? 0, a.annualQualifyingPension ?? 0)
+          : taxable;
+      }),
+    );
+    const maximum = inputs.ordinaryPrivatePension
+      ? 0
+      : adults.length * number(program.params, "municipal-public-pension-maximum", "USD/year");
+    if (
+      decimalSum(wages, Math.max(0, pensions - maximum)) > number(program.params, "municipal-income-limit", "USD/year")
+    )
+      return inputs;
+  }
   // Keep the gross flag until the full election can price relief and deductions together.
   if (bill.origin === "User-entered" && ["US-CA", "US-OR", "US-HI", "US-NE"].includes(data.jurisdiction)) return inputs;
   // Schedule 2EC and the South Central itemized deductions need a full return comparison below.
@@ -395,6 +417,10 @@ export function priceSeniorElection(
     return compareClaims(common, changes, price, (v, f) =>
       decimalSum(v.score, f.annualOwnerTax.status === "available" ? f.annualOwnerTax.value : 0),
     );
+  }
+  if (data.jurisdiction === "US-NJ" && data.incomeTax.base.status === "available") {
+    const program = data.incomeTax.base.programs.find(p => p.program === "nj-resident-base-v2");
+    if (program) return priceNj(scenario.filingUnit, program.params, inputs, price, v => v.score, true);
   }
   if (["US-ME", "US-MA", "US-VT", "US-NY", "US-PA", "US-CT", "US-RI"].includes(data.jurisdiction)) {
     const set = data.incomeTax.base;

@@ -45,6 +45,7 @@ test("eight jurisdictions and every pinned collector base program are inventorie
     [
       ...collectorRules,
       "ct-resident-base-v2",
+      "nj-resident-base-v2",
       "ri-resident-base-v2",
       "pa-resident-base-v2",
       "ma-care-wage-base-v1",

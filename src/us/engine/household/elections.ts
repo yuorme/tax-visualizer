@@ -464,13 +464,15 @@ function priceRoute(
       candidate: {
         elections: first.elections,
         eligibleGeneralSalesTax,
-        taxablePropertyTaxRecovery: inputs.jurisdictionInputs.mnPriorYearPropertyTaxRefund?.federallyTaxableAmount,
+        taxablePropertyTaxRecovery:
+          inputs.jurisdictionInputs.njTaxableRecovery ??
+          inputs.jurisdictionInputs.mnPriorYearPropertyTaxRefund?.federallyTaxableAmount,
         deductibleRealPropertyTax: inputs.deductibleRealPropertyTax,
         estimatedStateLocalIncomeTaxPaid: payment,
-        priorYearPropertyTaxRefund: preliminary.value.reduce(
-          (sum, unit) => sum + (unit.returnLines.priorYearPropertyTaxRefund ?? 0),
-          0,
-        ),
+        priorYearPropertyTaxRefund:
+          inputs.jurisdictionInputs.njTaxableRecovery !== undefined
+            ? (scenario.filingUnit.njPropertyPayments ?? 0)
+            : preliminary.value.reduce((sum, unit) => sum + (unit.returnLines.priorYearPropertyTaxRefund ?? 0), 0),
       },
     },
     inputs.nontaxableBenefitBound,
@@ -602,7 +604,9 @@ function* scorePair(
         candidate: {
           elections,
           eligibleGeneralSalesTax,
-          taxablePropertyTaxRecovery: inputs.jurisdictionInputs.mnPriorYearPropertyTaxRefund?.federallyTaxableAmount,
+          taxablePropertyTaxRecovery:
+            inputs.jurisdictionInputs.njTaxableRecovery ??
+            inputs.jurisdictionInputs.mnPriorYearPropertyTaxRefund?.federallyTaxableAmount,
           deductibleRealPropertyTax: inputs.deductibleRealPropertyTax,
         },
       },

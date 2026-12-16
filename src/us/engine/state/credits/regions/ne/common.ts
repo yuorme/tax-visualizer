@@ -1,4 +1,4 @@
-import type { FilingUnit } from "../../../../../contracts/household.ts";
+import { type FilingUnit, federallyClaimable } from "../../../../../contracts/household.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { program as federalProgram } from "../../../../federal/parameters.ts";
 import { earnedIncomeCredit } from "../../../../federal/tables.ts";
@@ -79,6 +79,7 @@ export function extendedEitc(
 /** NJ-1040's age-only route uses the national childless maximum, rather than a hypothetical table award. */
 export function newJerseyEitcBase(environment: CreditEnvironment, params: Fields): number {
   const { input, federalData } = environment;
+  if (input.filingUnit.adults.some(federallyClaimable)) return 0;
   const allowed = federalLines(input).earnedIncomeCredit;
   if (allowed > 0 || qualifyingChildren(input).length) return allowed;
   if (

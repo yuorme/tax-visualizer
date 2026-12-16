@@ -213,7 +213,7 @@ function resolveTableSpending(
   const initial = bounds(0);
   const cellBounds = new Map<number, ReturnType<typeof bounds>>();
   const hasRecovery =
-    scenario.tenure === "owner" &&
+    (scenario.tenure === "owner" || (home.jurisdiction === "US-NJ" && !!scenario.filingUnit.njTaxableRecovery)) &&
     home.housingCredits.status === "available" &&
     home.housingCredits.programs.some(p => p.params["federal-treatment"] === "prior-year-property-tax-recovery");
   const boundsForCell = (cell: number) => {
@@ -497,14 +497,17 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
         (overrides?.annualPropertyBill === undefined && scenario.household.homeValue === undefined)) && {
         wiLaunchClaims: true as const,
       }),
-    ...(["US-NY", "US-PA", "US-CT", "US-RI"].includes(data.jurisdiction) &&
+    ...(["US-NY", "US-PA", "US-CT", "US-RI", "US-NJ"].includes(data.jurisdiction) &&
       scenario.seniorResidence === "launch-2026" &&
       !overrides?.pa1000 &&
       (quantities.tenure === "owner"
         ? overrides?.annualPropertyBill === undefined && scenario.household.homeValue === undefined
         : quantities.rentBasis === "acs-gross-rent-proxy" &&
           scenario.household.qualifyingRentMonths === undefined &&
-          scenario.housingSubsidyStatus !== "subsidized") && { northeastLaunchClaims: true as const }),
+          scenario.housingSubsidyStatus !== "subsidized" &&
+          (data.jurisdiction !== "US-NJ" || scenario.filingUnit.njTaxableRental !== false)) && {
+        northeastLaunchClaims: true as const,
+      }),
     ...(scenario.seniorResidence &&
       ["US-ME", "US-MA", "US-VT"].includes(data.jurisdiction) && { northeastLaunchClaims: true as const }),
     ...(scenario.seniorResidence &&

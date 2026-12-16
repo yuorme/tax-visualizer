@@ -1,0 +1,14 @@
+{
+  "priorDeduction": {
+    "single-senior-retired": [-3787.5, 6179.43],
+    "mfj-senior-retired": [-3787.5, 6702.7],
+    "single-senior-working-pension": [665.5, 40728.29],
+    "mfj-senior-working": [-3037.5, 16512.56]
+  },
+  "disability": [45000, 2000, 2542, 15830.4, 6450],
+  "basis": [-157.8, -30.8],
+  "property": [39058.6, 40090.45, 0],
+  "recovery": [19706.4, 19826.4, 26233.15, 26585.15],
+  "worksheetD": [42000, 1125, 71875],
+  "reducedStay": 2062.5
+}
