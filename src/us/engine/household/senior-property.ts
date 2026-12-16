@@ -1,5 +1,5 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
-import type { FilingUnit, UsScenario } from "../../contracts/household.ts";
+import { type FilingUnit, outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs } from "../../contracts/stages.ts";
 import type { CoverageGap, Covered } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
@@ -7,7 +7,12 @@ import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
 import { hasBenefitStatements } from "../federal/seniors.ts";
 import { retirementGap as saRetirementGap, uncertainPension } from "../state/base/regions/sa/retirement.ts";
-import { pensionChoices } from "../state/base/regions/sc/retirement.ts";
+import {
+  familyIncomeGap,
+  missingFamilyIncome,
+  pensionChoices,
+  southCentralRetirement,
+} from "../state/base/regions/sc/retirement.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
 import { contribution, decimal, housingAward } from "../state/credits/regions/sa/maryland-housing.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
@@ -105,6 +110,22 @@ export function resolveSeniorProperty(
     inputs.propertyReliefAlreadyIncluded ||
     bill.status !== "available" ||
     bill.value === 0
+  )
+    return inputs;
+  // The working-age wage preset assumes no disability claim. An explicit
+  // disability fact or retirement income supersedes that assumption.
+  if (
+    ["US-KY", "US-LA", "US-OK"].includes(data.jurisdiction) &&
+    scenario.seniorResidence === "launch-2026" &&
+    !hasBenefitStatements(scenario.filingUnit) &&
+    scenario.filingUnit.adults.every(
+      a => a.grossAnnualWages && !outsideWorkingAgeCoverage(a) && !a.annualQualifyingPension,
+    ) &&
+    !(data.jurisdiction === "US-LA" && scenario.filingUnit.adults.some(a => a.laHomeAdaptations)) &&
+    !(
+      data.jurisdiction === "US-OK" &&
+      (scenario.filingUnit.okPropertyClaim === "eligible" || scenario.filingUnit.okSalesClaim === "disability")
+    )
   )
     return inputs;
   // GA and NC test age on January 1 of the assessment year. SC uses the preceding December 31.
@@ -207,6 +228,14 @@ export function resolveSeniorProperty(
     const taxable = residence.alPriorIncome
       ? alabamaHomestead(program, residence.alPriorIncome, values[0], values[1])
       : values;
+    if (
+      data.jurisdiction === "US-KY" ||
+      data.jurisdiction === "US-LA" ||
+      (data.jurisdiction === "US-OK" &&
+        residence.priorRefundIncome !== undefined &&
+        residence.priorRefundIncome <= number(program.params, "additional-income-limit", "USD/year"))
+    )
+      taxable[0] = Math.max(0, taxable[0] - number(program.params, "homestead-exemption", "USD"));
     if (data.jurisdiction === "US-MS")
       taxable[0] = Math.max(0, taxable[0] - number(program.params, "additional-exemption", "USD"));
     const wv = data.jurisdiction === "US-WV";
@@ -280,7 +309,10 @@ export function resolveSeniorProperty(
   // Keep the gross flag until the full election can price relief and deductions together.
   if (bill.origin === "User-entered" && ["US-CA", "US-OR", "US-HI", "US-NE"].includes(data.jurisdiction)) return inputs;
   // Schedule 2EC and the South Central itemized deductions need a full return comparison below.
-  if (bill.origin === "User-entered" && ["US-MT", "US-AL", "US-AR", "US-MS"].includes(data.jurisdiction))
+  if (
+    bill.origin === "User-entered" &&
+    ["US-MT", "US-AL", "US-AR", "US-MS", "US-KY", "US-LA", "US-OK"].includes(data.jurisdiction)
+  )
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
     if (["US-TX", "US-MN", "US-WI"].includes(data.jurisdiction)) return inputs;
@@ -328,11 +360,9 @@ export function priceSeniorElection(
     );
   if (["US-WI", "US-MN", "US-KS", "US-NE"].includes(data.jurisdiction))
     return priceMidwest(scenario, data, inputs, federal, price);
-  if (["US-AL", "US-AR", "US-MS"].includes(data.jurisdiction)) {
+  if (Array.from(southCentralRetirement.values()).includes(data.jurisdiction)) {
     const set = data.incomeTax.base;
-    const program =
-      set.status === "available" &&
-      set.programs.find(p => ["al-resident-base-v2", "ar-resident-base-v2", "ms-resident-base-v2"].includes(p.program));
+    const program = set.status === "available" && set.programs.find(p => southCentralRetirement.has(p.program));
     if (!program) return price(inputs);
     const bounds = covered(() => pensionChoices(scenario.filingUnit, inputs, program));
     if (bounds.status === "incomplete") return bounds;
@@ -345,8 +375,13 @@ export function priceSeniorElection(
       bill.value > 0
         ? bill.value
         : 0;
-    if (!gross && bounds.value.length === 1) return price(inputs);
+    // Household pricing has resolved the bill and pension choice. Keep the editor's
+    // original gross flag and avoid treating this as a new standalone filed return.
+    const family = missingFamilyIncome(scenario.filingUnit, data.jurisdiction);
+    if (!gross && !family && bounds.value.length === 1)
+      return price({ ...inputs, southCentralPensions: bounds.value[0] });
     const gaps: CoverageGap[] = [];
+    if (family) gaps.push(familyIncomeGap);
     if (bounds.value.length > 1)
       gaps.push({ path: "annualQualifyingPension", reason: "Identify the pension type for each recipient (#696)" });
     if (gross) gaps.push({ path: "annualPropertyBill", reason: "Enter the final bill after homestead relief (#794)" });
@@ -364,6 +399,17 @@ export function priceSeniorElection(
       function evaluate(facts: JurisdictionInputs): Covered<ScoredElection> {
         const result = price(facts);
         if (result.status === "incomplete") return result;
+        if (family) {
+          const without = price({ ...facts, laOverFamilyLimit: true });
+          if (without.status === "incomplete") return without;
+          low = Math.min(low, without.value.score + value);
+          high = Math.max(high, without.value.score + value);
+        }
+        if (data.jurisdiction === "US-OK" && scenario.tenure === "owner") {
+          const maximum = price({ ...facts, okMaximumRefund: true });
+          if (maximum.status === "incomplete") return maximum;
+          low = Math.min(low, maximum.value.score + value);
+        }
         common ??= result;
         const total = result.value.score + value;
         low = Math.min(low, total);

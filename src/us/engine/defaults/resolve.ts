@@ -483,6 +483,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
       overrides?.annualPropertyBill !== undefined && {
         wvSctcTax: overrides.wvSctcTax,
       }),
+    ...(residence && data.jurisdiction === "US-OK" && { okLaunchClaims: true }),
     ...(data.jurisdiction === "US-MN" &&
       scenario.seniorResidence === "launch-2026" && {
         mnDisabledClaim: false,
