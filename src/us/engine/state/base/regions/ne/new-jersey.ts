@@ -1,0 +1,199 @@
+import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
+import type { FilingUnit } from "../../../../../contracts/household.ts";
+import type { JurisdictionInputs, StateBaseInput } from "../../../../../contracts/stages.ts";
+import type { Covered, StateFilingStatus } from "../../../../../contracts/values.ts";
+import type { Fields } from "../../../../federal/parameters.ts";
+import { hasBenefitStatements } from "../../../../federal/seniors.ts";
+import { decimalSum } from "../../../../wage-arithmetic.ts";
+import { createStateCreditCalculator } from "../../../credits/index.ts";
+import { roundShare } from "../../../federal-deduction/rounding.ts";
+import { calculateStateSchedule } from "../../../schedules/index.ts";
+import { CoverageError, number } from "../../shared.ts";
+import type { BaseRuleContext, StateBaseRuleWithCandidates } from "../../types.ts";
+
+export function njPensionLimit(p: Fields, status: StateFilingStatus, gross: number, basis: number) {
+  const suffix =
+    status === "married-filing-jointly" ? "joint" : status === "married-filing-separately" ? "separate" : "other";
+
+  if (gross <= number(p, "pension-full", "USD/year")) return number(p, `pension-cap-${suffix}`, "USD/year");
+  if (gross > number(p, "pension-upper", "USD/year")) return 0;
+  const band = gross <= number(p, "pension-middle", "USD/year") ? "middle" : "upper";
+  return roundShare(basis, number(p, `${band}-${suffix}`, "percent"), 100);
+}
+
+// NJ-1040 lines 20a, 27 and 28. Social Security and railroad equivalents never enter gross wages.
+export function njRetirement(input: StateBaseInput, p: Fields, wages: number) {
+  const { filingUnit: unit, jurisdictionInputs: facts } = input;
+  const age = number(p, "pension-age", "years");
+  const senior = number(p, "senior-age", "years");
+  const amounts = unit.adults.map(a => {
+    const older = a.age >= age;
+    const pension = a.annualQualifyingPension
+      ? typeof a.njTaxablePension === "number"
+        ? a.njTaxablePension
+        : facts.northeastPensionBound === "exempt"
+          ? 0
+          : a.annualQualifyingPension
+      : 0;
+    const worker = input.workers.find(w => w.workerId === a.id);
+    const pay = worker ? decimalSum(worker.grossAnnualWages, -worker.traditional401kReduction) : 0;
+    return { older, pension, pay, eligible: older || a.legallyBlind };
+  });
+  const total = Math.round(decimalSum(...amounts.map(a => a.pension)));
+  const eligible = Math.round(decimalSum(...amounts.map(a => (a.eligible ? a.pension : 0))));
+  const gross = wages + total;
+  const joint = unit.filingStatus === "married-filing-jointly";
+  const limit = (basis: number) => njPensionLimit(p, unit.filingStatus, gross, basis);
+  // GIT-1 & 2 p.21 applies the percentage to only the qualifying spouse's receipts.
+  const pensionExclusion = Math.min(eligible, limit(eligible));
+  let other = 0;
+  if (amounts.some(a => a.older)) {
+    // Worksheet D starts from line 27 instead. The earnings gate is joint, the unused
+    // exclusion can shelter only income belonging to a recipient who meets the age test.
+    if (wages <= number(p, "earned-limit", "USD/year") && limit(gross) > pensionExclusion) {
+      const both = amounts.every(a => a.older);
+      const older = amounts.filter(a => a.older);
+      const [minimum, maximum] = careWages(unit, age);
+      const assigned = facts.northeastClaimBound === "maximum" ? maximum : minimum;
+      const ownWages = both ? wages : Math.round(decimalSum(older[0].pay, assigned));
+      const ownPension = Math.round(decimalSum(...older.map(a => a.pension)));
+      const remaining = ownWages + Math.max(0, ownPension - Math.min(ownPension, limit(ownPension)));
+      other = Math.min(remaining, limit(gross) - pensionExclusion);
+    }
+    // Employer nonparticipation is a distinct exclusion even above the income cliff.
+    if (!hasBenefitStatements(unit) && (unit.njSpecialExclusion ?? facts.northeastClaimBound === "maximum")) {
+      const category = joint || unit.filingStatus === "head-of-household" ? "joint-head" : "single-separate";
+      other += number(p, `special-${category}`, "USD/year");
+    }
+  }
+  const boxes = unit.adults.reduce((n, a) => n + Number(a.age >= senior) + Number(!!a.legallyBlind), 0);
+  return {
+    taxablePension: total,
+    pensionExclusion,
+    otherRetirementExclusion: other,
+    additionalExemptions: boxes * number(p, "exemption-per-box", "USD/year"),
+  };
+}
+
+// Bound the older spouse's part of line 15 from the two W-2 exclusion amounts.
+// Where a payment is entirely taxable in NJ, a known split fixes both endpoints.
+function careWages(u: FilingUnit, age: number) {
+  const taxable = u.njTaxableCareBenefits ?? 0;
+  const [a, b] = u.adults;
+  if (!taxable || !b || a.age >= age === b.age >= age) return [0, 0];
+  const total = (u.dependentCare ?? u.paScheduleDC)?.excludedDependentCareBenefits;
+  const first = u.njFirstWorkerExcludedCareBenefits;
+  const second = total !== undefined && first !== undefined ? Math.max(0, total - first) : undefined;
+  const older = a.age >= age ? first : second;
+  const younger = a.age >= age ? second : first;
+  return [Math.max(0, taxable - (younger ?? taxable)), Math.min(taxable, older ?? taxable)];
+}
+
+// Keep the pension and special-exclusion uncertainties together. Both can change
+// line 29, refundable credits, the Worksheet H winner and the federal election.
+function uncertain(u: FilingUnit, p: Fields, facts: JurisdictionInputs) {
+  const pension = u.adults.some(
+    a =>
+      a.annualQualifyingPension &&
+      (a.njTaxablePension === "unclassified" || (!facts.ordinaryPrivatePension && a.njTaxablePension === undefined)),
+  );
+  const special =
+    u.njSpecialExclusion === undefined &&
+    !hasBenefitStatements(u) &&
+    u.adults.some(a => a.age >= number(p, "pension-age", "years"));
+  const bill = facts.annualOwnerTax;
+  const worksheet =
+    !facts.seniorLaunchParcel &&
+    u.njWorksheetH === undefined &&
+    bill.status === "available" &&
+    bill.value > 0 &&
+    u.adults.some(a => a.age >= number(p, "senior-age", "years") || a.legallyBlind);
+  const [min, max] = careWages(u, number(p, "pension-age", "years"));
+  return { pension, special, worksheet, care: min !== max };
+}
+export function priceNj<T>(
+  u: FilingUnit,
+  p: Fields,
+  facts: JurisdictionInputs,
+  price: (j: JurisdictionInputs) => Covered<T>,
+  score: (v: T) => number,
+): Covered<T> {
+  if (facts.northeastClaimBound) return price(facts);
+  const { pension, special, worksheet, care } = uncertain(u, p, facts);
+  const common = { ...facts, northeastClaimBound: "common" as const };
+  const result = price(common);
+  if (result.status === "incomplete" || (!pension && !special && !worksheet && !care)) return result;
+  let low = score(result.value),
+    high = low;
+  for (const floor of worksheet ? [false, true] : [false]) {
+    for (const exempt of pension ? [true, false] : [false]) {
+      for (const extra of special || care ? [true, false] : [false]) {
+        if (!extra && !exempt && !floor) continue;
+        const trial = price({
+          ...facts,
+          njUseFreezeFloor: floor,
+          northeastPensionBound: exempt ? "exempt" : undefined,
+          northeastClaimBound: extra ? "maximum" : "common",
+        });
+        if (trial.status === "incomplete") return trial;
+        const total = score(trial.value);
+        low = Math.min(low, total);
+        high = Math.max(high, total);
+        if (decimalSum(high, -low) > materiality.annualTaxUsd) {
+          const gaps = [];
+          if (pension)
+            gaps.push({
+              path: "njTaxablePension",
+              reason: "Enter each NJ taxable pension before exclusions, or zero (#696)",
+            });
+          if (worksheet)
+            gaps.push({ path: "njWorksheetH", reason: "Enter the NJ Worksheet H tax after Senior Freeze (#794)" });
+          if (special)
+            gaps.push({
+              path: "njSpecialExclusion",
+              reason: "Confirm NJ Worksheet D special exclusion eligibility (#696)",
+            });
+          if (care)
+            gaps.push({
+              path: "njFirstWorkerExcludedCareBenefits",
+              reason: "Allocate joint NJ care wages for Worksheet D (#700)",
+            });
+          return { status: "incomplete", gaps };
+        }
+      }
+    }
+  }
+  return result;
+}
+
+// For supplied federal lines, price both Worksheet H columns before comparing tax.
+export function filedNjContext(context: BaseRuleContext, rule: StateBaseRuleWithCandidates) {
+  const { input, program } = context;
+  if (input.jurisdictionInputs.northeastClaimBound) return context;
+  const { pension, special, worksheet, care } = uncertain(input.filingUnit, program.params, input.jurisdictionInputs);
+  if (!pension && !special && !worksheet && !care) return context;
+  const credits = createStateCreditCalculator({ federalData: context.options.federalData });
+  const result = priceNj(
+    input.filingUnit,
+    program.params,
+    input.jurisdictionInputs,
+    facts => {
+      const variant = { ...input, jurisdictionInputs: facts };
+      const next = { ...context, input: variant };
+      let total = Infinity;
+      for (const {
+        bases: [base],
+      } of rule.candidates(next)) {
+        const schedule = calculateStateSchedule({ ...variant, base });
+        if (schedule.status === "incomplete") return schedule;
+        const tax = credits({ ...variant, base, schedule: schedule.value });
+        if (tax.status === "incomplete") return tax;
+        total = Math.min(total, tax.value.netIncomeTax);
+      }
+      return { status: "complete", value: { total, next } };
+    },
+    v => v.total,
+  );
+  if (result.status === "incomplete") throw new CoverageError(result.gaps[0].path, result.gaps[0].reason);
+  return result.value.next;
+}

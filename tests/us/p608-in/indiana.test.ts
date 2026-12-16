@@ -453,6 +453,20 @@ for (const [status, wages, birthdayAdult] of [
     assert.equal(ct.incomeTax.status, "incomplete");
     assert.ok(ct.incomeTax.gaps.some(gap => gap.path === "ctRenterGrant"));
     scenario.filingUnit.ctRenterGrant = 0;
+    // A January 1 birthday alone establishes neither prior NJ payments nor employer nonparticipation.
+    const nj = () =>
+      calculateHousehold(scenario, {
+        ...year,
+        jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-NJ"),
+      }).results[0].incomeTax;
+    const missingPayment = nj();
+    assert.equal(missingPayment.status, "incomplete");
+    assert.ok(missingPayment.gaps.some(gap => gap.path === "njPropertyPayments"));
+    scenario.filingUnit.njPropertyPayments = 0;
+    const missingExclusion = nj();
+    assert.equal(missingExclusion.status, "incomplete");
+    assert.ok(missingExclusion.gaps.some(gap => gap.path === "njSpecialExclusion"));
+    scenario.filingUnit.njSpecialExclusion = false;
     const { results } = calculateHousehold(scenario, year);
     const claimStates = ["US-CA", "US-OR", "US-CO", "US-ID", "US-IA", "US-MO", "US-MT", "US-UT"];
     // Hold prior claims fixed in these destinations while preserving the original personal cases elsewhere.
@@ -469,6 +483,7 @@ for (const [status, wages, birthdayAdult] of [
       if (
         [
           "US-CT",
+          "US-NJ",
           "US-RI",
           "US-NY",
           "US-PA",

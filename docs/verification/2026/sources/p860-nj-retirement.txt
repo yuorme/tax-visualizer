@@ -1,0 +1,230 @@
+Title: New Jersey retirement income exclusions
+URL: https://www.nj.gov/treasury/taxation/njit7.shtml
+Fetched: 2026-12-16
+SHA-256 of the original: 4387631004472bf75c48926a5959cbd49f030655e40f6825895d1d4d38686dd6
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# [image: State of New Jersey Seal] Official Site of The State of New Jersey
+
+Governor Mikie Sherrill • Lt. Governor Shirley U. Emehelu
+
+- Translate
+
+Translation Disclaimer
+
+- NJ.gov
+- Services
+- Agencies
+- Frequently Asked Questions
+- Get Updates
+- Search
+
+##### Please be advised that DORES has received the following notification from the New Jersey Cybersecurity & Communications Integration Cell (NJCCIC).
+
+###### It has been reported that phishing emails are being sent by external parties to other external recipients while disguising the sender address to appear as though the emails originate from the Department of Treasury. Please exercise caution when opening emails claiming to be from the Department of Treasury and verify the sender's email address before responding, clicking links, or opening attachments.
+
+## [image: Taxation Department Logo] Division of Taxation
+
+### Retirement Income Exclusions
+
+You worked hard during your career to provide income through your retirement. The State of New Jersey offers some retirement income exclusions you may qualify to use that can reduce your taxable income. The current income limit for a Retirement Income Exclusion is $150,000.
+
+Back In Your Pocket: Retirement Income Tax Exclusion
+
+- Pension Exclusion
+- Other Retirement Income Exclusion
+- Special Exclusion
+- Tax Year 2020 and Prior
+
+#### Pension Exclusion
+
+##### You can exclude all or part of the pension income reported if you meet the following qualifications:
+
+- You (and/or your spouse/civil union partner, if filing jointly) were 62 or older or disabled as defined by Social Security guidelines on the last day of the tax year (December 31 for calendar year filers); and
+- Your total income for the entire year was $150,000 or less.
+
+When you and your spouse/civil union partner file a joint return and only one of you is 62 or older or disabled, you can still claim the maximum pension exclusion. However, you can exclude only the pension, annuity, or IRA withdrawal of the qualified spouse/civil union partner.
+
+If you qualify, you can claim the lesser of your actual taxable pension income or the maximum pension exclusion amount for your filing status and gross income.
+
+##### Total Income of $100,000 or Less
+
+If your total income is $100,000 or less, you can exclude reported taxable pension, annuity, and IRA withdrawals up to the maximum amount for your filing status listed below.
+
+Total Income | Married/CU Couple, Filing Joint Return | Married/CU Partner, Filing Separate Return | Single, or Head of Household, or Qualifying Widow(er)/Surviving CU Partner
+$1- $100,000 | $100,000 | $50,000 | $75,000
+
+##### Total Income of $100,001 - $150,000
+
+If your total income is $100,001, but not more than $150,000, you can exclude a percentage of your reported taxable pension, annuity, and IRA withdrawals.
+
+Use the chart below to determine your exclusion amount. Multiply your taxable pension found on Line 20a of the 2026 NJ-1040, by the percentage listed next to your 2026 filing status.
+
+Total Income | % of Taxable Pension | Filing Status
+$100,001 - $125,000 | 50 % | Married filing jointly
+25 % | Married filing separately
+37.5 % | Single/head of household/qualifying widow(er)
+$125,001 - $150,000 | 25 % | Married filing jointly
+12.5 % | Married filing separately
+18.75 % | Single/head of household/qualifying widow(er)
+$150,001 or more | Not eligible for a pension exclusion
+
+#### Other Retirement Income Exclusion
+
+Complete Worksheet D in the NJ-1040 instructions to determine whether or not you qualify to take the Other Retirement Income Exclusion, and, if so, to calculate the amount to include on the tax return. (Part-year residents must use Worksheet E for their calculation. Non-residents must use the Other Retirement Income Worksheet in the NJ-1040-NR.)
+
+You should only complete the worksheet if:
+
+- You (and/or your spouse/civil union partner, if filing jointly) were 62 or older on the last day of the tax year; and
+- Your total income for the entire year was $150,000 or less; and
+- Your income from wages, net profits from business, distributive share of partnership income, and net pro rata share of S corporation income totals $3,000 or less.
+
+#### Special Exclusion
+
+This exclusion is for taxpayers who cannot receive Social Security or Railroad Retirement benefits. Very few taxpayers are eligible to use the special exclusion, since most taxpayers qualify for those benefits. If you do qualify, you can claim this benefit even if you used your maximum pension exclusion.
+
+- You (and/or your spouse/civil union partner, if filing jointly) were 62 or older on the last day of the tax year; and
+- You (and your spouse/civil union partner, if filing jointly) cannot receive Social Security or Railroad Retirement benefits, but you would have been eligible for benefits if you had fully participated in either program. (Some people cannot participate in these benefit programs because their employer did not participate in them.)
+
+You must claim the special exclusion on the Other Retirement Income Exclusion line on the return, along with any unclaimed pension exclusion you may be claiming. Add the special exclusion amount to any amount of unclaimed pension exclusion to arrive at the total for this line. Full-year residents should complete Worksheet D in the NJ-1040 instructions to calculate their Other Retirement Income Exclusion amount to report. Part-year residents must use Worksheet E. (Non-residents must use the Other Retirement Income Worksheet in the NJ-1040-NR.)
+
+#### Tax Year 2020 and Prior
+
+You qualify for the pension exclusion if:
+
+- You (and/or your spouse/civil union partner, if filing jointly) were 62 or older or disabled as defined by Social Security guidelines on the last day of the tax year (December 31 for calendar year filers); and
+- Your total income for the entire year was $100,000 or less.
+
+If you qualify, you can claim the lesser of your actual taxable pension income or the maximum pension exclusion amount for your filing status (see chart below).
+
+When you and your spouse/civil union partner file a joint return and only one of you is 62 or older or disabled, you can still claim the maximum pension exclusion. However, you can exclude only the pension, annuity, or IRA withdrawal of the qualified spouse/civil union partner.
+
+Tax Year | Married/CU Couple, Filing Joint Return | Married/CU Partner, Filing Separate Return | Single, or Head of Household, or Qualifying Widow(er)/Surviving CU Partner
+2020 | $100,000 | $50,000 | $75,000
+2019 | $80,000 | $40,000 | $60,000
+2018 | $60,000 | $30,000 | $45,000
+2017 | $40,000 | $20,000 | $30,000
+2016 and prior | $20,000 | $10,000 | $15,000
+
+*Chart reflects the scheduled increases in the Retirement Income Exclusion amount, occurring over a four-year period, beginning with Tax Year 2017.
+
+You may be able to exclude other types of income (wages, interest, dividends, etc.) from your total income. There are two parts to these exclusions, and each part has different eligibility requirements:
+
+Unclaimed Pension Exclusion. If you did not use the maximum pension exclusion amount for your filing status, you qualify to use the unclaimed portion if:
+
+- You (and/or your spouse/civil union partner, if filing jointly) were 62 or older on the last day of the tax year; and
+- Your total income for the entire year was $100,000 or less; and
+- Your income from wages, net profits from business, distributive share of partnership income, and net pro rata share of S corporation income totals $3,000 or less.
+
+When you and your spouse/civil union partner file a joint return and only one of you is 62 or older, you can exclude only the income of the qualified spouse/civil union partner.
+
+Special Exclusion. This exclusion is for taxpayers who cannot receive Social Security or Railroad Retirement benefits. Since most taxpayers qualify for those benefits, few taxpayers are eligible to use the special exclusion. If you qualify, you can claim this benefit even if you used your maximum pension exclusion. You qualify if:
+
+- You (and/or your spouse/civil union partner, if filing jointly) were 62 or older on the last day of the tax year; and
+- You (and your spouse/civil union partner, if filing jointly) cannot receive Social Security or Railroad Retirement benefits, but you would have been eligible for benefits if you had fully participated in either program.
+
+The special exclusion is claimed on the Other Retirement Income Exclusion line on the return, along with any unclaimed pension exclusion you may be claiming. You must add the special exclusion amount to any amount of unclaimed pension exclusion to arrive at the total for this line. Full-year residents should complete Worksheet D in the NJ-1040 instructions to calculate their Other Retirement Income Exclusion amount to report. Part-year residents must use Worksheet E. (Non-residents must use the Other Retirement Income Worksheet in the NJ-1040-NR.)
+
+See the NJ-1040 instructions or Tax Topic Bulletin, GIT-1 & 2 Retirement Income , for more information.
+
+Last Updated: Wednesday, 12/09/26
+
+[image: Biz Mobile Solutions]
+[image: Public Private Partnership P3]
+[image: Get Covered NJ]
+[image: NJFinLit]
+
+### Division of Taxation
+
+##### Filing and Payments
+
+- File, Pay, and Manage Your Taxes
+- New Jersey Tax Portal
+- Forms and Instructions
+
+##### I am a(n)
+
+- Individual
+- Business
+- Nonprofit
+- Estate or Executor/Administrator
+- Tax Professional
+- U.S. Military Personnel/Veteran
+
+##### I Need To
+
+- Manage My Taxes
+- Check Refund Status
+- Respond to a Notice
+- Update My Information
+- Request a Payment Plan
+- Upload Requested Documents
+- Get a Copy of My Tax Return
+- Request an Inheritance Tax Waiver
+- Get Help and Support
+- Frequently Asked Questions
+- Office of the Taxpayer Advocate
+- Tax Resources
+- Events and Community Relations
+- Schedule an Appointment
+- Publications and Guidance
+- Audits and Collections
+- Explore Tax Information
+- Latest News and Updates
+- Property Tax Relief Programs
+- Disaster Relief
+- Tax Laws and Regulations
+- NJ Tax Alert
+- Fraud Prevention
+- Public Auctions
+
+##### Tax Types
+
+- Individual Income Tax
+- Sales and Use Tax
+- Corporation Business Tax
+- Partnerships
+- Employer Withholding (Payroll) Taxes
+- Pass-Through Business Alternative Income Tax (PTE/BAIT)
+- Inheritance and Estate Tax
+- Local Property Tax Administration
+- More Tax Types
+
+##### About Us
+
+##### Contact Us
+
+### Treasury
+
+- State Treasurer - Aaron Binder
+- Treasury Home
+- Legal Notices
+- Press Releases
+- Moderation Policy
+- Job Opportunities
+- Financial Wellness Education
+- Contact Treasury
+
+### Statewide
+
+- Governor Mikie Sherrill
+- Lt. Governor Shirley U. Emehelu
+- NJ.gov
+- Services
+- Agencies
+- FAQs
+- Contact Us
+- Privacy Notice
+- Legal Statement & Disclaimers
+- Accessibility Statement
+
+[image: Digital NJ Logo (the letters N and J with the sillouette of the state of New Jersey knocked out)]
+
+[image: Open Public Records Act (OPRA)]
+[image: My New Jersey Portal]
+Copyright © State of New Jersey, 1996- Department of the Treasury
+Division of Taxation
+PO Box 281
+Trenton, NJ 08695-0281
+Site Maintained by Division of Revenue and Enterprise Services

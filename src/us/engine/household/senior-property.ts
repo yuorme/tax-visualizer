@@ -6,6 +6,7 @@ import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior-residences.ts";
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
 import { hasBenefitStatements } from "../federal/seniors.ts";
+import { priceNj } from "../state/base/regions/ne/new-jersey.ts";
 import {
   retirementGap as saRetirementGap,
   uncertainPension,
@@ -395,6 +396,10 @@ export function priceSeniorElection(
     return compareClaims(common, changes, price, (v, f) =>
       decimalSum(v.score, f.annualOwnerTax.status === "available" ? f.annualOwnerTax.value : 0),
     );
+  }
+  if (data.jurisdiction === "US-NJ" && data.incomeTax.base.status === "available") {
+    const program = data.incomeTax.base.programs.find(p => p.program === "nj-resident-base-v2");
+    if (program) return priceNj(scenario.filingUnit, program.params, inputs, price, v => v.score);
   }
   if (["US-ME", "US-MA", "US-VT", "US-NY", "US-PA", "US-CT", "US-RI"].includes(data.jurisdiction)) {
     const set = data.incomeTax.base;

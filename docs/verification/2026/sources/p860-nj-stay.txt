@@ -1,0 +1,61 @@
+Title: New Jersey 2024 property relief and Stay NJ
+URL: https://www.nj.gov/treasury/taxation/pdf/help/resources-property-relief-filing-events-event-flyer-english.pdf
+Fetched: 2026-12-16
+SHA-256 of the original: 1f16b7c3f0dd48560b0da6801d695c34fc6464f49db0cca0ef7e2db927a4762b
+Publication date modified: 2025-04-23
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+!u
+New Jersey
+Property Tax Relief
+Filing Event
+Date:
+Time:
+Location:
+For Senior Homeowners and Renters Age
+65 and Over or Receiving Federal Social
+Security Disability Benefits.
+Don't miss your chance to meet
+with a Division representative.
+Representatives on site to assist
+you with filing your 2024 PAS-1
+application.
+Electronic or paper application
+filing assistance available.
+Eligibility requirements, including income limits, and
+benefits available for all property tax relief programs
+are subject to change by the State Budget.
+For event & location details,
+scan the QR code or visit:
+bit.lY-INJTaxEvents
+O ·
+SENIOR FREEZE
+NJ residents born before 1959 or permanently
+disabled residents receiving Social Security
+disability payments as of 12/31/23 may be eligible if:
+• You owned and lived in your home (or leased a
+site in a mobile home park and lived in your
+mobile home) in 2020 and through December
+31 , 2024;
+• Your property was subject to property taxes (site
+fees); and
+• You meet the 2023 and 2024 income limits:
+• 2023 - $163,050 or less
+• 2024 - $168,268 or less
+Affordable NJ Communities for
+Homeowners &. Renters
+Property Tax Relief For:
+• Homeowners Earning $250K or Less
+• Renters Earning $150K or Less
+• Age 65 or over in 2024
+• 2024 income below $500,000
+• Owned and lived in your home for all of 2024
+Stay NJ benefits are calculated after ANCHOR and Senior
+Freeze benefits are determined. Ifyou qualify for all three
+programs, the Stay NJ benefit will be 50% of your property
+taxes (up to $13,000) minus any payments received through
+ANCHOR and Senior Freeze (2024 benefit cap of $6,500).

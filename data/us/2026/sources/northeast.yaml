@@ -1175,3 +1175,52 @@ p601-irs-recovery-worksheets:
   url: https://www.irs.gov/pub/irs-pdf/p525.pdf
   retrievedOn: 2026-12-05
   publicationStatus: final
+p860-nj-retirement:
+  label: New Jersey retirement income exclusions
+  publisher: New Jersey Division of Taxation
+  vintage: "2026"
+  url: https://www.nj.gov/treasury/taxation/njit7.shtml
+  retrievedOn: 2026-12-16
+  publicationStatus: final
+p860-nj-pensions:
+  label: New Jersey pension income
+  publisher: New Jersey Division of Taxation
+  vintage: "2026"
+  url: https://www.nj.gov/treasury/taxation/njit6.shtml
+  retrievedOn: 2026-12-16
+  publicationStatus: final
+p860-nj-git:
+  label: New Jersey Retirement Income GIT-1 and 2
+  publisher: New Jersey Division of Taxation
+  vintage: "2026"
+  url: https://www.nj.gov/treasury/taxation/pdf/pubs/tgi-ee/git1%262.pdf
+  retrievedOn: 2026-12-16
+  publicationStatus: final
+p860-nj-budget:
+  label: The State of New Jersey
+  publisher: New Jersey Office of Management and Budget
+  vintage: "2026"
+  url: https://www.nj.gov/treasury/omb/publications/26budget/FY2026-Budget-Detail-Full.pdf
+  retrievedOn: 2026-12-02
+  publicationStatus: final
+p860-nj-local:
+  label: New Jersey senior and disabled property deduction
+  publisher: New Jersey Division of Taxation
+  vintage: "2026"
+  url: https://www.nj.gov/treasury/taxation/pdf/lpt/ptbenefitsbrochure.pdf
+  retrievedOn: 2026-12-16
+  publicationStatus: final
+p860-nj-law:
+  label: New Jersey P.L. 2024 c.88 Stay NJ
+  publisher: New Jersey Legislature
+  vintage: "2024"
+  url: https://pub.njleg.state.nj.us/Bills/2024/PL24/88_.HTM
+  retrievedOn: 2026-12-16
+  publicationStatus: final
+p860-nj-stay:
+  label: New Jersey 2024 property relief and Stay NJ
+  publisher: New Jersey Division of Taxation
+  vintage: "2024 PAS-1"
+  url: https://www.nj.gov/treasury/taxation/pdf/help/resources-property-relief-filing-events-event-flyer-english.pdf
+  retrievedOn: 2026-12-16
+  publicationStatus: final

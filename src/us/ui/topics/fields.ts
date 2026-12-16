@@ -1244,6 +1244,27 @@ export function fieldsFor(
         );
       });
     }
+    if (includes("US-NJ")) {
+      numeric(
+        "njPropertyPayments",
+        "New Jersey prior property payments (USD)",
+        "money",
+        unit.njPropertyPayments,
+        undefined,
+        v => setOptional(unit, "njPropertyPayments", v),
+        "Enter ANCHOR, Senior Freeze and Stay NJ received this year, or zero. Leave out the NJ-1040 property credit. Assume the same tenure in the claim years. Enter the current bill after municipal deductions and before these payments.",
+      );
+      if (s.tenure === "owner")
+        numeric(
+          "njWorksheetH",
+          "New Jersey Worksheet H line 1 (USD)",
+          "money",
+          unit.njWorksheetH,
+          undefined,
+          v => setOptional(unit, "njWorksheetH", v),
+          "Enter your eligible tax, generally the base-year tax for Senior Freeze recipients. Use the current qualifying bill without a freeze.",
+        );
+    }
     if (includes("US-CT")) {
       numeric(
         "ctRenterGrant",
@@ -1609,6 +1630,19 @@ export function fieldsFor(
     });
   } else if (topic === "Retirement") {
     const unit = s.filingUnit;
+    if (s.home === "US-NJ" || view.destination === "US-NJ")
+      choice(
+        "njSpecialExclusion",
+        "New Jersey special exclusion",
+        unit.njSpecialExclusion?.toString(),
+        "Unknown",
+        [
+          ["true", "Yes"],
+          ["false", "No"],
+        ],
+        v => setOptional(unit, "njSpecialExclusion", v === "" ? undefined : v === "true"),
+        "Choose Yes only if neither spouse can receive Social Security or railroad retirement because an employer did not participate, and participation would have qualified you.",
+      );
     if (s.home === "US-LA" || view.destination === "US-LA") {
       for (const [i, a] of adults.entries()) {
         numeric(
@@ -1984,6 +2018,7 @@ export function fieldsFor(
             delete adult.msPension;
             delete adult.kyExemptPension;
             delete adult.laExemptPension;
+            delete adult.njTaxablePension;
             delete adult.okExemptPension;
             delete adult.azPension;
             delete adult.idPension;
@@ -2032,6 +2067,7 @@ export function fieldsFor(
           // A class describes the whole payment, including any SC military portion.
           // Read the live amount because a field can be reused across successive edits.
           if (!rounded || rounded !== adult.annualQualifyingPension) {
+            delete adult.njTaxablePension;
             delete adult.miPension;
             delete adult.ohLumpSum;
             delete adult.ksPension;
@@ -2058,6 +2094,7 @@ export function fieldsFor(
               adult.wvPension = "unclassified";
               adult.dePension = "unclassified";
               adult.mdPension = "unclassified";
+              adult.njTaxablePension = "unclassified";
               adult.ctPension = "unclassified";
               adult.riPension = "unclassified";
               adult.nyPension = "unclassified";
@@ -2248,6 +2285,20 @@ export function fieldsFor(
               " Enter the fully exempt portion, or zero for an ordinary pension. The state limit applies separately to the remainder. Launch examples assume zero.",
           );
         }
+        if (s.home === "US-NJ" || view.destination === "US-NJ" || adult.njTaxablePension !== undefined)
+          numeric(
+            `njTaxablePension-${n}`,
+            `Earner ${n} NJ taxable pension (USD)`,
+            "money",
+            adult.njTaxablePension === "unclassified" ? undefined : adult.njTaxablePension,
+            undefined,
+            v => {
+              if (adult.annualQualifyingPension !== pension) return;
+              if (v === undefined && s.seniorResidence) adult.njTaxablePension = "unclassified";
+              else setOptional(adult, "njTaxablePension", v);
+            },
+            "Enter NJ-1040 line 20a before retirement exclusions, after recovering NJ basis. Exclude military and railroad pensions. Enter zero for fully exempt payments. Launch examples assume an ordinary private pension.",
+          );
         for (const [state, key] of [
           ["US-CT", "ctPension"],
           ["US-RI", "riPension"],

@@ -54,6 +54,7 @@ const workerSchema = z.strictObject({
   disabilityPayrollExempt: z.boolean().optional(),
   paLocalTaxablePension: nonnegativeSchema.optional(),
   paTaxablePension: nonnegativeSchema.optional(),
+  njTaxablePension: z.union([nonnegativeSchema, z.literal("unclassified")]).optional(),
   ctPension: z.enum(["ordinary", "ira", "teacher", "military", "railroad", "taxable", "unclassified"]).optional(),
   riPension: z.enum(["ordinary", "ira", "military", "railroad", "unclassified"]).optional(),
   nyPension: z.enum(["ordinary", "exempt", "railroad", "military", "ineligible", "unclassified"]).optional(),
@@ -193,6 +194,7 @@ export function clearSouthAtlanticPension(adult: z.infer<typeof workerSchema>) {
 const savedWorker = workerSchema.transform(adult => {
   if (!adult.legallyBlind) delete adult.mdReaderExpenses;
   if (!adult.annualQualifyingPension) {
+    delete adult.njTaxablePension;
     delete adult.miPension;
     delete adult.ohLumpSum;
   }
@@ -394,6 +396,9 @@ export const filingUnitSchema = z
     orRetirementHouseholdIncome: z.number().optional(),
     azSharedHome: z.boolean().optional(),
     // Maine pays deferred tax to the municipality. It is absent from the owner's cash bill.
+    njSpecialExclusion: z.boolean().optional(),
+    njPropertyPayments: nonnegativeSchema.optional(),
+    njWorksheetH: nonnegativeSchema.optional(),
     ctRenterGrant: nonnegativeSchema.optional(),
     ctRailroadRemainder: nonnegativeSchema.optional(),
     riPropertyClaim: z.enum(["eligible", "disabled", "ineligible"]).optional(),

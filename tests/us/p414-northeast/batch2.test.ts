@@ -67,7 +67,7 @@ test("Northeast batch 2 pins every collector import and the exact reviewed-chang
           ? "Massachusetts Form 1 line 46, https://github.com/yuorme/tax-visualizer/issues/669 and #838 senior returns"
           : file.path.endsWith("/RI.yaml")
             ? "Rhode Island Schedule I, https://github.com/yuorme/tax-visualizer/issues/766 and #859 senior returns"
-            : "#599 review and #601 resident table and https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets)",
+            : "#599 review and #601 resident table and https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets) and #860 senior returns",
         file.path,
       );
       changed.push(file.path);
@@ -532,7 +532,7 @@ test("NJ ANCHOR proxy cutoffs, payments and Stay NJ payment-year boundaries", ()
       ownerTax: 15000,
       propertyElection: 0,
     }),
-    undefined,
+    0, // The active program now proves no payment for this younger worker.
   );
 });
 

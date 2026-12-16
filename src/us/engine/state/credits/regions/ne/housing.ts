@@ -4,9 +4,10 @@ import { roundShare } from "../../../federal-deduction/rounding.ts";
 import { amount, CoverageError, federalLines, number, positive, rows } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditInput, CreditRegistry } from "../../types.ts";
 import { claimed, roundedPercentOf, statusSuffix } from "./common.ts";
+import { njExample, njPriorPayments } from "./new-jersey.ts";
 import { fairnessIncome } from "./seniors.ts";
 
-type PropertyInput = Pick<CreditInput, "base" | "quantities" | "jurisdictionInputs">;
+type PropertyInput = Pick<CreditInput, "base" | "quantities" | "jurisdictionInputs" | "filingUnit">;
 
 function housingPayment(input: PropertyInput): number {
   const key = input.quantities.tenure === "owner" ? "annualOwnerTax" : "annualQualifyingRent";
@@ -16,9 +17,17 @@ function housingPayment(input: PropertyInput): number {
 /** Whole-dollar line 40a, including the tenant's rent equivalent. */
 export function newJerseyPropertyTaxPaid(input: PropertyInput, program: Program): number {
   const payment = housingPayment(input);
-  return input.quantities.tenure === "owner"
-    ? Math.round(payment)
-    : roundedPercentOf(payment, number(program.params, "rent-equivalent-percent", "percent"));
+  if (input.quantities.tenure === "renter")
+    return roundedPercentOf(payment, number(program.params, "rent-equivalent-percent", "percent"));
+  if (program.program === "nj-worksheet-h-v2") {
+    const j = input.jurisdictionInputs;
+    const eligible =
+      input.filingUnit.njWorksheetH ?? (j.seniorLaunchParcel ? njExample().baseTax : j.njUseFreezeFloor ? 0 : payment);
+    if (Math.round(eligible) > Math.round(payment))
+      throw new CoverageError("njWorksheetH", "Check eligible NJ tax against the bill (#794)");
+    return Math.round(eligible);
+  }
+  return Math.round(payment);
 }
 
 /** Worksheet H's credit entitlement, independent of which column is being evaluated. */
@@ -28,7 +37,14 @@ export function newJerseyPropertyCredit(input: PropertyInput, program: Program):
     input.base.filingStatus === "single" || input.base.filingStatus === "married-filing-separately"
       ? "single-separate"
       : "joint-head";
-  if (Math.round(input.base.adjustedGrossIncome) <= number(params, `filing-threshold-${suffix}`, "USD/year")) return 0;
+  if (
+    Math.round(input.base.adjustedGrossIncome) <= number(params, `filing-threshold-${suffix}`, "USD/year") &&
+    !(
+      program.program === "nj-worksheet-h-v2" &&
+      input.filingUnit.adults.some(a => a.legallyBlind || a.age >= number(params, "senior-age", "years"))
+    )
+  )
+    return 0;
   if (housingPayment(input) <= 0) return 0;
   return number(
     params,
@@ -50,6 +66,38 @@ const njElection: CreditComponentDefinition = {
         "NJ property tax requires the Worksheet H candidate from the state base (0 deduction, 1 credit)",
       );
     return { amount: election ? credit : 0 };
+  },
+};
+
+const njAnchor: CreditComponentDefinition = {
+  order: 140,
+  scope: "filing-unit",
+  calculate: ({ input }, { params }) => {
+    // Explicit collector proxy: current household facts stand in for prior-year income and tenure.
+    const income = Math.round(input.base.adjustedGrossIncome);
+    if (input.quantities.tenure === "renter") {
+      if (income > number(params, "tenant-income-through", "USD/year")) return { amount: 0 };
+      return {
+        amount:
+          amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent") > 0
+            ? number(params, "tenant-award", "USD/year")
+            : 0,
+      };
+    }
+    if (input.jurisdictionInputs.propertyReliefAlreadyIncluded) return { amount: 0 };
+    const maximum =
+      income <= number(params, "owner-full-income-through", "USD/year")
+        ? number(params, "owner-full-cap", "USD/year")
+        : income <= number(params, "owner-reduced-income-through", "USD/year")
+          ? number(params, "owner-reduced-cap", "USD/year")
+          : 0;
+    if (maximum === 0) return { amount: 0 };
+    return {
+      amount: Math.min(
+        maximum,
+        Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax")),
+      ),
+    };
   },
 };
 
@@ -175,35 +223,16 @@ export const housingCredits: CreditRegistry = {
     },
   },
   "nj-property-tax-election": njElection,
-  "nj-anchor-prior-year-proxy": {
-    order: 140,
+  "nj-worksheet-h-v2": njElection,
+  "nj-anchor-prior-year-proxy": njAnchor,
+  "nj-senior-payments-v1": {
+    order: 150,
     scope: "filing-unit",
-    calculate: ({ input }, { params }) => {
-      // Explicit collector proxy: current household facts stand in for prior-year income and tenure.
-      const income = Math.round(input.base.adjustedGrossIncome);
-      if (input.quantities.tenure === "renter") {
-        if (income > number(params, "tenant-income-through", "USD/year")) return { amount: 0 };
-        return {
-          amount:
-            amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent") > 0
-              ? number(params, "tenant-award", "USD/year")
-              : 0,
-        };
-      }
-      if (input.jurisdictionInputs.propertyReliefAlreadyIncluded) return { amount: 0 };
-      const maximum =
-        income <= number(params, "owner-full-income-through", "USD/year")
-          ? number(params, "owner-full-cap", "USD/year")
-          : income <= number(params, "owner-reduced-income-through", "USD/year")
-            ? number(params, "owner-reduced-cap", "USD/year")
-            : 0;
-      if (maximum === 0) return { amount: 0 };
-      return {
-        amount: Math.min(
-          maximum,
-          Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax")),
-        ),
-      };
-    },
+    calculate: ({ input }) => njPriorPayments(input, "senior") ?? { amount: 0 },
+  },
+  "nj-pas-payments-v2": {
+    ...njAnchor,
+    calculate: (environment, program) =>
+      njPriorPayments(environment.input, "anchor") ?? njAnchor.calculate(environment, program),
   },
 };

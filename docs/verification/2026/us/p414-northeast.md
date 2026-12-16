@@ -309,12 +309,12 @@ household column, and the TDI/TCI wage cap.
   [NJ child credit law][nj-child]
 - **NJ resident tax table.** NJ-1040 line 43 uses $50 table rows below $100,000 and the rate schedules
   beginning at $100,000. [NJ resident instructions][nj-worksheet] · [Verified midpoints](p601-nj.md#nj-1040-line-43)
-- **NJ program timing and eligibility.** ANCHOR uses current household facts as an estimated stand-in for
+- **NJ program timing and eligibility.** Working-age ANCHOR uses current household facts as a proxy for
   the prior claim year, including tenure and income. For example, a wage-only owner with current $150,000
   income and prior $250,001 income receives $1,500 in production and zero under the prior-year rules.
-  Stay NJ and Senior Freeze require historical income, ownership and bills, plus age or disability
-  qualifications. The payment-year bands and older income thresholds are preserved along with the
-  dependent-care shares and wounded-warrior caregiver credit. [NJ ANCHOR][nj-anchor] ·
+  [Batch 14c](p860.md) uses historical claims for senior examples and accepts personal payments for
+  ANCHOR, Senior Freeze and Stay NJ. Prior owner payments enter the federal recovery worksheet.
+  The 2027 payment bands remain outside the 2026 totals. [NJ ANCHOR][nj-anchor] ·
   [NJ Stay NJ][nj-stay] · [NJ Senior Freeze][nj-freeze]
 - **RI resident table and housing.** The engine uses the continuous schedule below $100,000. At the
   draft table's $25,300 example it returns $948.75 on a published $950 entry. The draft cutoff and $50
@@ -686,3 +686,16 @@ grant. RI household income exceeds the 1040H ceiling in every launch case.
 | RI | Joint retired | 16,440 | 0 | 0 | 1,292.27 | 5,063.07 |
 | RI | Single working | 140,400 | 5,067.13 | 5,067.13 | 36,447.02 | 40,217.82 |
 | RI | Joint working | 55,000 | 828.75 | 828.75 | 11,359.52 | 15,130.32 |
+
+## Batch 14c senior acceptance rows
+
+[New Jersey hand calculations and assumptions](p860.md) cover both tenures. Each signed annual USD total
+was incomplete under [#696](https://github.com/yuorme/tax-visualizer/issues/696). State figures include
+the property election and prior payments. The owner total includes the separate $9,000 current bill.
+
+| State | Profile | NJ line 29 | Renter state | Owner state | Renter total | Owner total |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| NJ | Single retired | 0 | −750 | −3,737.50 | 216.93 | 6,229.43 |
+| NJ | Joint retired | 0 | −750 | −3,737.50 | 740.20 | 6,752.70 |
+| NJ | Single working | 112,500 | 3,953.21 | 715.50 | 35,016.01 | 40,778.29 |
+| NJ | Joint working | 55,000 | 69 | −2,987.50 | 10,619.06 | 16,562.56 |

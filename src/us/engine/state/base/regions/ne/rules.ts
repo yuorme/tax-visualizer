@@ -24,6 +24,7 @@ import type {
 } from "../../types.ts";
 
 import { connecticutSubtraction, rhodeIslandSubtraction } from "./ct-ri.ts";
+import { njRetirement } from "./new-jersey.ts";
 import { additionalStandard, maineSubtraction, massachusettsAdjustments, vermontSubtraction } from "./retirement.ts";
 
 const conforming = { section125: true, traditional401k: true, roth401k: false };
@@ -310,6 +311,19 @@ const newJerseyBase: StateBaseFormula = ({ input, program, options }) => {
     );
   income.additions += taxable ?? 0;
   income.adjustedGrossIncome += taxable ?? 0;
+  const retirement =
+    program.program === "nj-resident-base-v2"
+      ? njRetirement(input, p, Math.round(income.adjustedGrossIncome))
+      : undefined;
+  if (retirement) {
+    const excluded = retirement.pensionExclusion + retirement.otherRetirementExclusion;
+    income.additions += retirement.taxablePension;
+    income.subtractions += excluded;
+    income.adjustedGrossIncome = Math.max(
+      0,
+      Math.round(income.adjustedGrossIncome) + retirement.taxablePension - excluded,
+    );
+  }
   const taxablePremiums = input.workers.reduce((sum, w) => sum + w.section125Reduction, 0);
   const medical = Math.round(
     excess(
@@ -328,8 +342,13 @@ const newJerseyBase: StateBaseFormula = ({ input, program, options }) => {
   return [
     makeBase(
       input,
-      { ...income, deduction: medical + number(p, "standard-deduction", "USD/year"), exemptions },
       {
+        ...income,
+        deduction: medical + number(p, "standard-deduction", "USD/year"),
+        exemptions: exemptions + (retirement?.additionalExemptions ?? 0),
+      },
+      {
+        ...retirement,
         medicalDeduction: medical,
         belowFilingThreshold: income.adjustedGrossIncome <= threshold ? 1 : 0,
         grossIncomeFilingThreshold: threshold,
@@ -348,7 +367,9 @@ export const newJersey: StateBaseRuleWithCandidates = {
     // A base-only projection still supplies line 39. P6c propagates a missing housing collection before scoring.
     if (housing.status !== "available") return [ordinary];
     const programs = housing.programs.filter(
-      p => p.program === "nj-property-tax-election" && p.filingStatuses.includes(base.filingStatus),
+      p =>
+        (p.program === "nj-property-tax-election" || p.program === "nj-worksheet-h-v2") &&
+        p.filingStatuses.includes(base.filingStatus),
     );
     if (programs.length !== 1) throw new CoverageError("nj-property-tax-election", "Expected one housing election");
     const [program] = programs;
@@ -372,7 +393,7 @@ export const newJersey: StateBaseRuleWithCandidates = {
       number(program.params, "deduction-cap", "USD/year"),
     );
     // Worksheet H lists column A first and gives it precedence on an exact tie.
-    return [
+    const choices: StateBaseCandidate[] = [
       {
         filing: "federal-unit",
         bases: [
@@ -396,5 +417,6 @@ export const newJersey: StateBaseRuleWithCandidates = {
         ],
       },
     ];
+    return base.returnLines.belowFilingThreshold ? choices.slice(1) : choices;
   },
 };

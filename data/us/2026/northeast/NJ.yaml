@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: nj-gross-income-wage-base
-        program: nj-gross-income-wage-base
+        program: nj-resident-base-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -15,6 +15,10 @@ incomeTax:
         evidence:
           sources:
             - p4-ne-nj-estimated-2026
+            - p860-nj-git
+            - p860-nj-pensions
+            - p860-nj-retirement
+            - p4-ne-nj-resident-2025
             - p4-ne-nj-wage-base
             - p4-ne-nj-cafeteria
           vintage: 2026; 2025; 2003 bulletin, current
@@ -29,6 +33,40 @@ incomeTax:
           starting-point: NJ gross wages, not federal AGI. Ordinary Section125 salary-reduction health benefits
             included; traditional401k excluded as federal. Roth401k not excluded. General standard/itemized
             deductions unavailable; no general mortgage-interest or cash-charity deduction.
+          senior-age: &seniorAge
+            status: available
+            value: 65
+            unit: years
+            evidence: &boxes
+              sources: [p4-ne-nj-estimated-2026, p4-ne-nj-property-overview]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          exemption-per-box: { status: available, value: 1000, unit: USD/year, evidence: *boxes }
+          pension-age:
+            status: available
+            value: 62
+            unit: years
+            evidence: &retirement
+              sources: [p860-nj-retirement, p860-nj-pensions, p860-nj-git]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          pension-full: { status: available, value: 100000, unit: USD/year, evidence: *retirement }
+          pension-middle: { status: available, value: 125000, unit: USD/year, evidence: *retirement }
+          pension-upper: { status: available, value: 150000, unit: USD/year, evidence: *retirement }
+          pension-cap-joint: { status: available, value: 100000, unit: USD/year, evidence: *retirement }
+          pension-cap-separate: { status: available, value: 50000, unit: USD/year, evidence: *retirement }
+          pension-cap-other: { status: available, value: 75000, unit: USD/year, evidence: *retirement }
+          earned-limit: { status: available, value: 3000, unit: USD/year, evidence: *retirement }
+          middle-joint: { status: available, value: 50, unit: percent, evidence: *retirement }
+          middle-separate: { status: available, value: 25, unit: percent, evidence: *retirement }
+          middle-other: { status: available, value: 37.5, unit: percent, evidence: *retirement }
+          upper-joint: { status: available, value: 25, unit: percent, evidence: *retirement }
+          upper-separate: { status: available, value: 12.5, unit: percent, evidence: *retirement }
+          upper-other: { status: available, value: 18.75, unit: percent, evidence: *retirement }
+          special-joint-head: { status: available, value: 6000, unit: USD/year, evidence: *retirement }
+          special-single-separate: { status: available, value: 3000, unit: USD/year, evidence: *retirement }
           standard-deduction:
             status: available
             value: 0
@@ -1404,7 +1442,7 @@ housingCredits:
   status: available
   programs:
     - id: nj-property-tax-election
-      program: nj-property-tax-election
+      program: nj-worksheet-h-v2
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -1422,6 +1460,7 @@ housingCredits:
         - married-filing-jointly
         - married-filing-separately
       params:
+        senior-age: *seniorAge
         deduction-cap:
           status: available
           value: 15000
@@ -1482,7 +1521,7 @@ housingCredits:
           greater tax savings or credit once; property deduction is a state-base election, not a second ledger
           credit. Unsubsidized full-year ordinary home; spouse allocation per return rules.
     - id: nj-anchor-prior-year-proxy
-      program: nj-anchor-prior-year-proxy
+      program: nj-pas-payments-v2
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -1490,12 +1529,15 @@ housingCredits:
       evidence:
         sources:
           - p4-ne-fix-nj-anchor
+          - p860-nj-budget
+          - p4-ne-fix-nj-staynj
+          - p4-ne-fix-nj-freeze
           - p601-nj-anchor-recovery
           - p601-irs-recovery-worksheets
         vintage: 2025 benefit facts
         basis: derived
         estimated: true
-        derivation: Current NJ gross income, tenure and age stand in for the 2025 ANCHOR claim. Current federal
+        derivation: Working-age ANCHOR uses current income and tenure. Senior examples use prior PAS claims (#794). Current federal
           elections, deductions and SALT before recovery stand in for the earlier return. For owners, include
           the portion of the refund that yielded a deduction under Pub. 525 Worksheets 2a and 2 in federal income.
       filingStatuses:
@@ -1504,6 +1546,9 @@ housingCredits:
         - married-filing-jointly
         - married-filing-separately
       params:
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: NJ municipal senior, disability and veteran deductions
+        paid-separately: true
         federal-treatment: prior-year-property-tax-recovery
         owner-full-income-through:
           status: available
@@ -1583,18 +1628,20 @@ housingCredits:
             derivation: Published2025 ANCHOR schedule applied to2026 current household facts as a timing proxy; actual
               benefit uses2025 NJ gross income, tenure and age. Under65 owner1500/1000 and tenant450 are
               published, not inferred from appropriations. Do not duplicate same-year bill relief.
-        rule: Under65 ordinary household. Owner award no more than qualifying property taxes paid; tenant flat award.
-          Prior-year NJ gross income and principal-residence tenure determine eligibility;2026 proxy
-          explicitly estimated. Exclude senior250 supplement, StayNJ and SeniorFreeze in ordinary under65
-          non-disabled scope. Do not subtract if bill already nets same award.
+        rule: Pay prior ANCHOR once. Exclude the separately elected property tax credit.
     - id: nj-senior-property-programs
-      program: nj-senior-property-programs
+      program: nj-senior-payments-v1
       stage: housing-credit
       effective:
         from: 2026-01-01
         through: 2026-12-31
       evidence:
         sources:
+          - p860-nj-budget
+          - p860-nj-local
+          - p860-nj-law
+          - p860-nj-stay
+          - p601-nj-anchor-recovery
           - p4-ne-fix-nj-anchor
           - p4-ne-fix-nj-freeze
           - p4-ne-fix-nj-staynj
@@ -1607,13 +1654,14 @@ housingCredits:
         - married-filing-jointly
         - married-filing-separately
       params:
+        # Only the 2024 homeowner award used in the Stay NJ offset has this increase.
         anchor-age65-supplement:
           status: available
           value: 250
           unit: USD/year
           evidence:
             sources:
-              - p4-ne-fix-nj-anchor
+              - p860-nj-budget
               - p4-ne-fix-nj-freeze
               - p4-ne-fix-nj-staynj
             vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
@@ -1667,16 +1715,24 @@ housingCredits:
             vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
             basis: published
             estimated: false
+        staynj-original-income-below:
+          status: available
+          value: 500000
+          unit: USD/year
+          evidence:
+            sources: [p860-nj-law, p860-nj-stay]
+            vintage: "2024 PAS-1"
+            basis: published
+            estimated: false
         staynj-original-property-share:
           status: available
           value: 50
           unit: percent
           evidence:
             sources:
-              - p4-ne-fix-nj-anchor
-              - p4-ne-fix-nj-freeze
-              - p4-ne-fix-nj-staynj
-            vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+              - p860-nj-law
+              - p860-nj-stay
+            vintage: "2024 PAS-1"
             basis: published
             estimated: false
         staynj-original-cap:
@@ -1685,10 +1741,9 @@ housingCredits:
           unit: USD/year
           evidence:
             sources:
-              - p4-ne-fix-nj-anchor
-              - p4-ne-fix-nj-freeze
-              - p4-ne-fix-nj-staynj
-            vintage: 2025 benefit facts; 2025 benefit paid2026; 2026/2027 payment-year guidance
+              - p860-nj-law
+              - p860-nj-stay
+            vintage: "2024 PAS-1"
             basis: published
             estimated: false
         staynj-2026-payment-fraction:
@@ -1796,10 +1851,9 @@ housingCredits:
           principal-home ownership sinceDec31,2022,65+ or eligible disability. StayNJ net of
           ANCHOR/Freeze/other same-year property relief and taxes, age65+, excludes mobile homes/renters.
           Future2026-income indexed Freeze limit not published; no invented value.
-        modelled-at-launch: false
-        not-yet-modelled: true
-        launch-assumption: No qualifying care expenses or narrow-population facts supplied at launch; no credit is
-          computed. Retain statutory parameters for future implementation.
+        refundable: true
+        paid-separately: true
+        federal-treatment: prior-year-property-tax-recovery
 localIncome:
   basicEffectivePercentOfGross:
     evidence:
