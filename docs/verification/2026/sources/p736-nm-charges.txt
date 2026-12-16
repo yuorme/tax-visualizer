@@ -1,0 +1,15 @@
+Title: New Mexico quarterly employee assessment and gasoline exemption
+Fetched: 2026-12-16
+
+Workers' Compensation Administration, FAQs
+URL: https://www.workerscomp.nm.gov/faqs/
+SHA-256 of the original HTML: dd0feaf05aaa8c8347bab679671c00e56f1dd1bd5ca6b710651e10204890994f
+Quarterly assessment (summary)
+Count covered employees working on the last working day of each quarter.
+Total $4.80 per employee | worker $2.25 | employer $2.55
+
+Taxation and Revenue Department, July 2023 GRT Filers Kit
+URL: https://www.tax.newmexico.gov/wp-content/uploads/2023/08/July-2023_GRT-Filers-Kit.pdf
+SHA-256 of the original PDF: ce632eaa911e2fccb511c1ddde0bf77c9dc71789ffb3136f582e26c78f6835bc
+PDF p. 2, Section 7-9-26 NMSA 1978 (summary)
+Receipts from gasoline already subject to the separate New Mexico tax are exempt from gross receipts tax.
