@@ -470,6 +470,7 @@ for (const [status, wages, birthdayAdult] of [
           "US-OK",
           "US-IA",
           "US-IL",
+          "US-MI",
           "US-MO",
           "US-IN",
           "US-ND",
@@ -514,6 +515,14 @@ for (const [status, wages, birthdayAdult] of [
       assert.equal(tax.status, "incomplete", jurisdiction);
       assert.equal(tax.eligibleForRanking, false, jurisdiction);
       assert.equal(tax.netYearlyTax, null, jurisdiction);
+      if (jurisdiction === "US-OH") {
+        assert.ok(
+          tax.gaps.some(g => g.reason.includes("#420")),
+          JSON.stringify(tax.gaps),
+        );
+        assert.ok(tax.gaps.every(g => !g.reason.includes("#696")));
+        continue;
+      }
       assert.ok(
         tax.gaps.some(g => g.reason.includes("#696")),
         jurisdiction,

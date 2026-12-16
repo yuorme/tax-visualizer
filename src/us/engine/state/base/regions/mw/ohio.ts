@@ -7,6 +7,7 @@ import {
 import type { SharedHouseholdQuantities, WorkerWageBases } from "../../../../../contracts/stages.ts";
 import type { Evidence, ResolvedInput } from "../../../../../contracts/values.ts";
 import type { JurisdictionData } from "../../../../../data/schema.ts";
+import { assumedSeniorResidence } from "../../../../../data/senior-residences.ts";
 import {
   amount,
   CoverageError,
@@ -17,6 +18,7 @@ import {
   number,
   rows,
 } from "../../../../federal/parameters.ts";
+import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { decimalProduct, decimalSum, totalIncomeWages } from "../../../../wage-arithmetic.ts";
 import { combineEvidence, trackEvidence } from "../../../credits/evidence.ts";
 import { section24Dependent } from "../../../credits/shared.ts";
@@ -58,14 +60,33 @@ function classifiedPayrollPremiums(split: FilingUnit["ohMedicalPremiums"], payro
   return fromPayroll;
 }
 
+// Only the declared example supplies missing classification and history. Never overwrite personal answers.
+export function ohioFacts(unit: FilingUnit, launch?: boolean): FilingUnit {
+  if (!launch) return unit;
+  return {
+    ...unit,
+    ohPriorLumpSumRetirementCredit: unit.ohPriorLumpSumRetirementCredit ?? false,
+    ohPriorLumpSumDistributionCredit: unit.ohPriorLumpSumDistributionCredit ?? false,
+    adults: unit.adults.map(a => ({ ...a, ohRetirementIncome: a.ohRetirementIncome ?? a.annualQualifyingPension })),
+  };
+}
+
 function residentLines(
   unit: FilingUnit,
   workers: readonly WorkerWageBases[],
   quantities: SharedHouseholdQuantities,
   agi: number,
   params: Fields,
+  benefits = 0,
 ) {
-  if (unit.adults.some(a => a.annualQualifyingPension && a.ohRetirementIncome === undefined))
+  // For the senior private-pension model, line 2 eligibility changes credits only.
+  // A separately identified survivor plan still needs confirmation of Ohio taxability.
+  const senior = unit.adults.some(outsideWorkingAgeCoverage);
+  if (
+    unit.adults.some(
+      a => a.annualQualifyingPension && a.ohRetirementIncome === undefined && (!senior || a.iaSurvivorPensions?.length),
+    )
+  )
     throw new CoverageError("ohRetirementIncome", "Confirm the pension is ordinary private income taxable in Ohio");
   const premiums = decimalSum(
     ...workers.map(w => (w.healthPremiumTreatment === "after-tax" ? amount(w.healthPremium, "healthPremium") : 0)),
@@ -86,7 +107,8 @@ function residentLines(
   const line4 = Math.round(decimalSum(other, -fromOther, -line3FromOther));
   const floor = Math.round(decimalProduct(Math.max(0, agi), number(params, "medical-floor", "fraction")));
   const medical = Math.round(line1) + Math.round(line2) + Math.max(0, line3 + line4 - floor);
-  const magi = agi - medical;
+  // Line 47 uses federal AGI. Lines 19–20 reduce Ohio AGI before its exemption and credit tests.
+  const magi = agi - benefits - medical;
   let exemptions = 0;
   if (magi < number(params, "exemption-disallowed-at", "USD/year")) {
     const tier = rows(params["exemption-tiers"], "exemption-tiers").find(row =>
@@ -103,7 +125,11 @@ function residentLines(
 export const ohioResident: StateBaseFormula = context => {
   const { input, program } = context;
   requireElection(input.elections.state, ["no-deduction"]);
-  if (context.options.federalData && input.filingUnit.adults.some(outsideWorkingAgeCoverage))
+  if (
+    program.program === "oh-resident-income-v2" &&
+    context.options.federalData &&
+    input.filingUnit.adults.some(outsideWorkingAgeCoverage)
+  )
     throw new CoverageError("filingUnit.adults.age", "Ohio senior or blind household return needs verification (#696)");
   if (context.options.federalData && input.filingUnit.adults.some(federallyClaimable)) {
     const status = input.filingUnit.filingStatus;
@@ -134,14 +160,18 @@ export const ohioResident: StateBaseFormula = context => {
         "Federal dependent-filer deduction or credit eligibility needs verification (#664)",
       );
   }
+  const benefits = Math.round(taxableBenefitTotal(input.filingUnit));
   const lines = residentLines(
-    input.filingUnit,
+    ohioFacts(input.filingUnit, input.jurisdictionInputs.ordinaryPrivatePension),
     input.workers,
     input.quantities,
     income(context).adjustedGrossIncome,
     program.params,
+    benefits,
   );
-  return [base(context, number(program.params, "standard-deduction", "USD/year"), lines.exemptions, lines.medical)];
+  return [
+    base(context, number(program.params, "standard-deduction", "USD/year"), lines.exemptions, benefits + lines.medical),
+  ];
 };
 
 export function ohioLocalReturn(
@@ -150,7 +180,25 @@ export function ohioLocalReturn(
   quantities: SharedHouseholdQuantities,
   kind: "district" | "municipal",
 ): ResolvedInput<"USD/year"> | undefined {
-  if (data.jurisdiction !== "US-OH" || data.jurisdiction !== scenario.home) return undefined;
+  if (data.jurisdiction !== "US-OH") return undefined;
+  const home = data.jurisdiction === scenario.home;
+  // With no wages, a traditional district or an AGI municipality can still tax pension income.
+  const overrides = home ? scenario.homeOverrides : undefined;
+  const entered =
+    kind === "district"
+      ? (overrides?.ohSchoolDistrict ?? overrides?.countyEffectivePercentOfGross)
+      : (overrides?.ohMunicipalRatePercent ?? overrides?.cityEffectivePercentOfGross);
+  if (
+    entered === undefined &&
+    data.localIncome.status === "missing" &&
+    scenario.filingUnit.adults.some(a => a.annualQualifyingPension)
+  )
+    return {
+      status: "missing",
+      unit: "USD/year",
+      reason: `Ohio pension income needs the ${kind === "district" ? "school district" : "municipal"} base and rate (#420)`,
+    };
+  if (!home) return undefined;
   const district = scenario.homeOverrides?.ohSchoolDistrict;
   const rate = kind === "district" ? district?.ratePercent : scenario.homeOverrides?.ohMunicipalRatePercent;
   if (rate === undefined) return undefined;
@@ -158,14 +206,19 @@ export function ohioLocalReturn(
   const used = new Set<Evidence>();
   const result = covered(() => {
     const rules = data.incomeTax.base;
-    const rule = rules.status === "available" && rules.programs.find(p => p.program === "oh-resident-income-v2");
+    const rule =
+      rules.status === "available" &&
+      rules.programs.find(p => ["oh-resident-income-v2", "oh-resident-income-v3"].includes(p.program));
     if (!rule) throw new CoverageError("ohLocalReturn", "Ohio resident return parameters are missing");
     const params = trackEvidence(rule, used).params;
     const resolved = trackEvidence(quantities, used);
     if (resolved.workers.status === "incomplete")
       throw new CoverageError("workers", "Ohio local returns need accepted wage bases");
     const workers = resolved.workers.value;
-    const unit = scenario.filingUnit;
+    const unit = ohioFacts(
+      scenario.filingUnit,
+      assumedSeniorResidence(scenario, data.jurisdiction)?.ordinaryPrivatePension,
+    );
     const filedTax = (taxable: number) => Math.round(decimalProduct(Math.max(0, taxable), rate, 0.01));
     const municipal = scenario.homeOverrides?.ohMunicipalBase;
     if (kind === "municipal" && !municipal)
@@ -188,8 +241,9 @@ export function ohioLocalReturn(
       return filedTax(Math.round(decimalSum(...wages)));
     }
     const wages = totalIncomeWages(workers);
-    const agi = Math.round(decimalSum(wages, ...unit.adults.map(a => a.annualQualifyingPension ?? 0)));
-    const { magi, exemptions } = residentLines(unit, workers, resolved, agi, params);
+    const benefits = taxableBenefitTotal(unit);
+    const agi = Math.round(decimalSum(wages, benefits, ...unit.adults.map(a => a.annualQualifyingPension ?? 0)));
+    const { magi, exemptions } = residentLines(unit, workers, resolved, agi, params, Math.round(benefits));
     if (kind === "municipal" && municipal?.kind === "ohio-agi") {
       const cutoffs = group(params["municipal-agi-cutoffs"], "municipal-agi-cutoffs");
       if (!municipal.municipality || !Object.hasOwn(cutoffs, municipal.municipality))

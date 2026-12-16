@@ -42,6 +42,8 @@ export const rules: StateBaseRegistry = {
   "ne-adjusted-gross-income-deductions": nebraska,
   "agi-less-income-tiered-exemptions-and-medical": ohio,
   "oh-resident-income-v2": ohioResident,
+  "oh-resident-income-v3": ohioResident,
+  "mi-resident-income-v2": personalExemptions,
   "wi-resident-income-v2": wisconsinResident,
   "wi-agi-sliding-standard-deduction": wisconsin,
 };

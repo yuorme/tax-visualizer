@@ -11,6 +11,7 @@ import { covered, type Program, validateWorkerIds } from "../../federal/paramete
 import { hasBenefitStatements } from "../../federal/seniors.ts";
 import { decimalSum, totalIncomeWages } from "../../wage-arithmetic.ts";
 import { kansasPropertyPayment } from "../ks/property.ts";
+import { claimBounds } from "../mi-oh-claims.ts";
 import { compareClaims, minnesotaClaims, wisconsinClaims } from "../midwest-claims.ts";
 import { priceNortheast } from "../northeast.ts";
 import { priceWestReturn } from "../west/bounds.ts";
@@ -433,6 +434,15 @@ export function createStateCreditCalculator(
     }
     if (facts.midwestClaimBound || input.base.returnLines.wiRestrictedRetirement) return calculate(input);
     const owner = quantities.tenure === "owner";
+    if (data.jurisdiction === "US-MI" || data.jurisdiction === "US-OH") {
+      const { common, changes } = claimBounds(filingUnit, facts, data.jurisdiction === "US-MI", owner, "credits");
+      return compareClaims(
+        common,
+        changes,
+        jurisdictionInputs => calculate({ ...input, jurisdictionInputs }),
+        tax => tax.netIncomeTax,
+      );
+    }
     if (data.jurisdiction === "US-MN") {
       const changes = minnesotaClaims(filingUnit, owner, facts);
       return compareClaims(

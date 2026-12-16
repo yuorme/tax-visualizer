@@ -1,0 +1,6 @@
+Title: 2026 pension limits
+URL: https://www.michigan.gov/ors/public-act-4-of-2023-faq
+Fetched: 2026-12-15
+Extraction: fetch-source returned HTTP 403. Figures checked via web retrieval, no download hash.
+
+2026 phase-in complete. Single $67,610. Joint $135,220.
