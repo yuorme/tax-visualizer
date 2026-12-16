@@ -1,0 +1,266 @@
+{
+  "year": 2026,
+  "state": "SC",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "hand.csv",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "South Carolina | 2 | 6.00%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Reuse 2025 IRS spending cells for 2026. Select by annual household cash income and family size, then divide by the published table rate.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "South Carolina | 6.00% | 17 | 1.49% | 3.00% | 7.49% | 19",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the January population-weighted statewide rate to the inferred taxable spending.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-fed-kff.txt",
+      "line": "for covered workers are $1,672 for single\ncoverage and $7,471 for family coverage",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use national average worker contributions for the qualifying Section 125 plan, subject to the fixture's wages and premium overrides.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "South Carolina | 7,282",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty travel divided by 2024 licensed drivers for each launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "South Carolina | 0.40",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty travel divided by 2024 licensed drivers for each launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "South Carolina | 868,587",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty travel divided by 2024 licensed drivers for each launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 9.1",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the Canadian passenger vehicle efficiency proxy of 9.0 L per 100 km, weighted by fleet travel.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US45|306200|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the 2025 ACS aggregate owner tax-to-value ratio to the 2025 ACS median owner value for the ordinary 2026 owner fixture. Renters pay no direct bill.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US45|3044687600|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US45|677545626500|"
+    },
+    {
+      "fields": ["sc-employee-program-default"],
+      "file": "p4-mw-leave-inventory.txt",
+      "line": "State-Run Family Leave, Medical Leave, and Temporary Disability",
+      "estimate": {
+        "estimated": true,
+        "derivation": "No mandatory private-sector worker leave or disability insurance charge in the cited program inventories and no employee transit program for these fixtures.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sc-employee-program-default"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "Currently, six states operate TDI programs"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-sa-sc-sales.txt",
+      "line": "statewide Sales &​ Use Tax rate is 6%"
+    },
+    {
+      "fields": ["sales", "state_gasoline"],
+      "file": "p736-nc-sc-sc-law.txt",
+      "line": "Retail gasoline is exempt from sales tax when its price includes the motor fuel user fee."
+    },
+    {
+      "fields": ["property", "sc-homestead-tax-excluded"],
+      "file": "p843-sc-home.txt",
+      "line": "A homestead exemption applicable to the first $50,000"
+    },
+    {
+      "fields": ["property", "sc-homestead-supplement"],
+      "file": "p736-nc-sc-sc-law.txt",
+      "line": "117.220(B): The additional exemption is $25,000."
+    },
+    {
+      "fields": ["sc-homestead-supplement"],
+      "file": "p736-nc-sc-sc-law.txt",
+      "line": "must have qualified under § 12-37-250 in property tax year 2025"
+    },
+    {
+      "fields": ["sc-homestead-supplement"],
+      "file": "p843-sc-supplement.txt",
+      "line": "increasing the total exemption amount to $75,000"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-sc-fuel.txt",
+      "line": "the Motor Fuel User Fee is $0.28 per gallon"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-sc-fuel.txt",
+      "line": "$0.0050 per gallon of petroleum product except LP gas"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-sc-fuel.txt",
+      "line": "$0.0025 per gallon of petroleum product except LP gas"
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p736-nc-sc-sc-law.txt",
+      "line": "South Carolina Average Local Income Tax Rate | None."
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p736-nc-sc-sc-law.txt",
+      "line": "§ 6-1-310: Local jurisdictions need General Assembly authorization"
+    },
+    {
+      "fields": ["sc-employee-program-default"],
+      "file": "p736-nc-sc-sc-law.txt",
+      "line": "§ 41-31-310: The employer owes unemployment contributions"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sa-sc-changes.txt",
+      "line": "The SCIAD is based on the federal filing status"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sa-sc-changes.txt",
+      "line": "$30,000 or more (5.21% times taxable income) minus $966"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sa-fix-sc-instructions.txt",
+      "line": "South Carolina dependent exemption amount 1. $5,040",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use published 2026 law, tables and the November 2026 developer instructions for the return lines pending final instructions.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sa-fix-sc-table.txt",
+      "line": "2026 South Carolina Individual Income Tax Tables"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sa-fix-sc-instructions.txt",
+      "line": "Line d: Social Security and/or railroad retirement if taxed on your federal return"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sa-fix-sc-instructions.txt",
+      "line": "$10,000 on qualified retirement income from their own plan."
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p791-usc-86.txt",
+      "line": "$44,000"
+    },
+    {
+      "fields": ["sc-capped-eitc"],
+      "file": "p765-sc-return.txt",
+      "line": "limited to $200."
+    },
+    {
+      "fields": ["sc-capped-eitc"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Maximum Amount of Credit $4,427 $7,316 $8,231 $664"
+    },
+    {
+      "fields": ["sc-dependent-care"],
+      "file": "p765-sc-return.txt",
+      "line": "The maximum credit allowed is $210 for one child or $420 for two or more children."
+    },
+    {
+      "fields": ["sc-dependent-care"],
+      "file": "p765-sc-conformity.txt",
+      "line": "5,000"
+    },
+    {
+      "fields": ["sc-two-wage-earner"],
+      "file": "p765-sc-return.txt",
+      "line": "The credit is computed at .007 of the lesser of $50,000"
+    },
+    {
+      "fields": ["sc-other-credits", "state-refund"],
+      "file": "p4-sa-fix-sc-instructions.txt",
+      "line": "Line 22: Other refundable credits"
+    },
+    {
+      "fields": ["sc-other-credits"],
+      "file": "p4-sa-fix-sc-credit-inventory.txt",
+      "line": "Nonrefundable Tax Credits"
+    }
+  ],
+  "probes": [
+    {
+      "id": "SC/single-senior-retired/owner",
+      "source": {
+        "file": "p736-nc-sc-sc-law.txt",
+        "line": "117.220(B): The additional exemption is $25,000."
+      },
+      "calculation": "0 federal, state and payroll + (300000 - 50000 - 25000) × .04 × .150 + 604 × 7.49 / 6 + 95.1222 federal fuel + 148.6285 SC fuel, with zero state refund and local charges.",
+      "signedUSD": 2347.744
+    }
+  ],
+  "digest": "58d6f6ad26cf219520ddf6752e6c970ca8ff5a6fd41946ee3d90721af0ba14d8"
+}
