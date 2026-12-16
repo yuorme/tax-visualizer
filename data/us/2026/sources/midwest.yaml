@@ -2015,3 +2015,66 @@ p834-deferral:
   vintage: "2026"
   retrievedOn: 2026-12-14
   publicationStatus: final
+p852-ks-k40:
+  label: "2026 Individual Income Tax Instruction Booklet Rev. 9-2-26"
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/pdf/ip26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-15
+  publicationStatus: final
+p852-ks-pt:
+  label: "2026 - Kansas Property Tax Relief Claim for Low Income Seniors - K-40PT - Revised 7-20-26"
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/pdf/k-40pt26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-15
+  publicationStatus: final
+p852-ks-standard:
+  label: "2026 Kansas Statutes"
+  publisher: Kansas Legislature
+  url: https://www.kslegislature.gov/media/statute/079_000_0000_chapter/079_032_0000_article/079_032_0119_section/079_032_0119_k.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-15
+  publicationStatus: final
+p852-ks-svr:
+  label: "2026 K-40SVR - Kansas Property Tax Relief Claim for Seniors and Disabled Veterans - Revised 7-20-26"
+  publisher: Kansas Department of Revenue
+  url: https://www.ksrevenue.gov/pdf/k-40svr26.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-15
+  publicationStatus: final
+p852-ne-458:
+  label: "FORM 458"
+  publisher: Nebraska Department of Revenue
+  url: https://revenue.nebraska.gov/sites/default/files/doc/pad/homestead/2025_Form_458.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-15
+  publicationStatus: final
+p852-ne-adjustments:
+  label: "2026 Form 1040N Schedules I - II - III"
+  publisher: Nebraska Department of Revenue
+  url: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_1040n_schs.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-15
+  publicationStatus: final
+p852-ne-homestead:
+  label: "Nebraska Homestead Exemption Information Guide"
+  publisher: Nebraska Department of Revenue
+  url: https://revenue.nebraska.gov/sites/default/files/doc/pad/homestead/Homestead%20Exemption%20Information%20Guide.pdf
+  vintage: "2026"
+  retrievedOn: 2026-12-15
+  publicationStatus: final
+p852-ne-law:
+  label: "NEBRASKA LEGISLATURE"
+  publisher: Nebraska Legislature
+  url: https://www.nebraskalegislature.gov/laws/statutes.php?statute=77-2716
+  vintage: "2026"
+  retrievedOn: 2026-12-15
+  publicationStatus: final
+p852-ne-table:
+  label: "2025 Household Income Table"
+  publisher: Nebraska Department of Revenue
+  url: https://revenue.nebraska.gov/sites/default/files/doc/pad/homestead/2025%20Homestead%20Income%20Table.pdf
+  vintage: "2025"
+  retrievedOn: 2026-12-15
+  publicationStatus: final

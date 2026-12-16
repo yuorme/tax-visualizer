@@ -1,0 +1,98 @@
+Title: 2026 Form 1040N Schedules I - II - III
+URL: https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_1040n_schs.pdf
+Fetched: 2026-12-15
+SHA-256 of the original: eeaec4a4a380a362d45dcd2dc7a51b2d49affdb0dd0ca9149c951f1a27bb133c
+Publication date modified: 2026-10-15
+PDF pages: 2 of 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 4 ---
+
+Part B — Adjustments Decreasing Federal AGI
+16 State income tax refund deduction. Enter line 1, Schedule 1, Federal Form 1040 or 1040-SR ............................................... 16
+17 U.S. government obligations exempt for state purposes (list below or attach schedule)
+a List type: b Amount: $
+Total U.S. government obligations exempt for state purposes. Enter total of lines 17b ....................................................... 17
+18 List fund name, total dividend, and percent of regulated investment company dividends from
+a U.S. obligation:
+b Total dividend: $ x c . % = d $
+Total regulated investment company dividends. Enter total of lines 18d .............................................................................. 18
+19 Total U.S. government obligations. Enter total of lines 17 and 18 ............................................................................................ 19
+20 Benefits paid by the Railroad Retirement Board (RRB) included in the federal AGI. Attach all Forms 1099 & W-2 from the RRB.
+a List type: b Amount: $
+Total benefits paid by the RRB included in federal AGI. Enter total of lines 20b .................................................................. 20
+21 Special capital gains/extraordinary dividend deduction [attach Form 4797N; a copy of Federal Schedule D;
+and Form 8949 (or Federal Schedule B when claiming extraordinary dividend deduction)] (see instructions) ........................ 21
+22 Nebraska College Savings Program contribution (see instructions)......................................................................................... 22
+23 Employer contribution to the Nebraska Educational Savings Plan (see instructions) .............................................................. 23
+24 Nebraska Enable plan contributions. List the account number and annual contribution amount for each
+account you contributed to during this tax year (list below or attach schedule)
+a Account Number: b Amount: $
+Enter total Nebraska Enable plan contributions. ................................................................................................................... 24
+25 Qualified contributions made under the Give to Enable Support Act for the Give to Enable Support Program.
+List the tax ID/SSN, the first and last name used on the Donor Form for the Donation and each amount if multiple
+donations were made (list below or attach schedule).
+Tax ID/SSN
+First Name Last Name Amount 25
+26 S corp and LLC Non-Nebraska income (attach Federal schedules K-1 and Nebraska Schedules K-1N) ............................... 26
+27 Nonresident military servicemember active duty pay (attach active duty Form W-2, identifying the income as
+attributable to another state, see instructions) .......................................................................................................................... 27
+28 Income earned by a Native American Indian in Indian country ................................................................................................ 28
+29 Claim of right repayment........................................................................................................................................................... 29
+30 Nebraska NOL carryforward (attach the Nebraska NOL Worksheet for each loss year claimed on this line) .................................. 30
+31 Nebraska agricultural revenue bond interest ............................................................................................................................ 31
+32 Interest from federally taxable Nebraska Investment Finance Association (NIFA) bonds ........................................................ 32
+33 Interest from federally taxable Build America Bonds issued by Nebraska governmental units ................................................ 33
+34 Social Security included in Federal AGI (see instructions) ....................................................................................................... 34
+35 Military retirement benefits (Attach supporting documentation, see instructions) ........................................................................ 35
+36 Dividends received or deemed to be received from corporations not subject to the IRC (Attach supporting documentation) ... 36
+37 Segal AmeriCorps Education Award (attach Form 1099-MISC, see instructions) .................................................................... 37
+38 Cancer benefits received from the Firefighter Cancer Benefits Act (Attach supporting documentation, see instructions) .......... 38
+39 Health insurance premiums paid by retired law enforcement officers and professional firefighters (see instructions) ............... 39
+40 Interest from federally taxable bonds issued under the Nebraska Highway Bond Act .............................................................. 40
+41 Civil Service Retirement annuities received for being employed by federal gov't (Documentation needed - see instructions) .... 41
+42 Interest and principal balance of medical debt discharged under the Medical Debt Relief Act. ................................................ 42
+43 Contributions made to the Medical Debt Relief Fund................................................................................................................ 43
+44 Nebraska National Guard income exclusion included in Federal AGI (see instructions) .......................................................... 44
+45 Relocation Incentive Act employee wage exclusion (see instructions)
+Enter MMDDYYYY moved into Nebraska .................................................................................. 45
+46 Gain on the sale or exchange of bullion .................................................................................................................................... 46
+47 Nebraska deduction for qualified property/qualified improvement property (see instructions)................................................. 47
+48 Nebraska deduction for research or experimental expenditures (see instructions) .................................................................. 48
+49 Total adjustments decreasing federal AGI (total lines 16 and 19 through 48). Enter here and on line 13, Form 1040N ......... 49
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+00
+Form 1040N Schedule I (2026)
+00
+00
+00
+00
+00
+00
+00

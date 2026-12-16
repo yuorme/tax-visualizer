@@ -597,9 +597,10 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
         ),
       };
   }
-  if (data.jurisdiction === "US-NE" && quantities.tenure === "owner") {
+  if (data.jurisdiction === "US-NE") {
     const paid = overrides?.nePtcQualifiedPaid;
     if (paid !== undefined) return { ...inputs, nePtcQualifiedPaid: entered(paid, "USD/year") };
+    if (quantities.tenure !== "owner") return inputs;
     const example = neLaunchPtcPayment(data.housing.medianOwnerValue, data.housingCredits);
     if (
       scenario.seniorResidence === "launch-2026" &&

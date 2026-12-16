@@ -579,7 +579,7 @@ function* scorePair(
     data,
     quantities,
     jurisdictionInputs:
-      data.jurisdiction === "US-DC"
+      data.jurisdiction === "US-DC" || data.jurisdiction === "US-KS"
         ? jurisdictionInputs
         : { ...jurisdictionInputs, annualOwnerTax: inputs.deductibleRealPropertyTax },
   };
