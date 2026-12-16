@@ -6,8 +6,8 @@
     {
       "path": "data/us/2026/south-atlantic/MD.yaml",
       "sha256": "4029aa4f8af0c1c96cfa8be8ee964a076fa33d69e3a0e90c82e2d37a912e909f",
-      "productionSha256": "3039a9a796c355bb2bcd41bc37ae21996b5367712a04156a83759d01d5f0ada4",
-      "change": "#606 review, #612 return rules, #645 poverty boundary and #669 dependent care"
+      "productionSha256": "c499d56f414804d4d559e848790609cdad995c94bf9edc859ddb3b5ce5bc1a91",
+      "change": "#606 review, #612 return rules, #645 poverty boundary and #669 dependent care; #856 seniors"
     },
     {
       "path": "data/us/2026/south-atlantic/SC.yaml",

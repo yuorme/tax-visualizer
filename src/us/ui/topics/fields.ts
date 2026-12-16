@@ -1024,7 +1024,7 @@ export function fieldsFor(
             (s.home === "US-KS"
               ? " The estimate assumes general tax was paid timely when the possible refund difference is immaterial. Exclude specials from the eligible payment."
               : "") +
-            (["US-GA", "US-NC", "US-SC"].includes(s.home)
+            (["US-DE", "US-MD", "US-GA", "US-NC", "US-SC"].includes(s.home)
               ? ` We use the gross bill only when the annual tax range including pension and deduction effects is at most $${materiality.annualTaxUsd}. Otherwise enter the bill after relief.`
               : s.home === "US-DC"
                 ? ` A gross bill of $${materiality.annualTaxUsd} or less is used as the net bill if the combined uncertainty stays within that limit.`
@@ -1106,6 +1106,10 @@ export function fieldsFor(
         }
       }
     }
+    const unit = s.filingUnit;
+    const includes = (state: UsScenario["home"]) => s.home === state || view.destination === state;
+    const mdPriorLease =
+      s.tenure === "owner" && includes("US-MD") && (unit.mdRtcEligible !== undefined || unit.mdRtcIncome !== undefined);
     if (s.tenure === "renter") {
       const example = s.filingUnit.adults.some(outsideWorkingAgeCoverage) && seniorResidenceExample(s.home)?.renter;
       numeric(
@@ -1123,6 +1127,8 @@ export function fieldsFor(
             : ""),
       );
       shared("qualifyingRentMonths", "Qualifying rental months", "months");
+    }
+    if (s.tenure === "renter" || mdPriorLease) {
       const subsidies: [NonNullable<UsScenario["housingSubsidyStatus"]>, string][] = [
         ["unknown", "Unknown"],
         ["subsidized", "Subsidized"],
@@ -1130,7 +1136,7 @@ export function fieldsFor(
       ];
       choice(
         "subsidy",
-        "Housing subsidy",
+        mdPriorLease ? "Maryland prior rental subsidy" : "Housing subsidy",
         s.housingSubsidyStatus,
         inputs?.dcLaunchLease
           ? "Unsubsidized"
@@ -1143,12 +1149,50 @@ export function fieldsFor(
         },
       );
     }
-    const unit = s.filingUnit;
-    const includes = (state: UsScenario["home"]) => s.home === state || view.destination === state;
     const yesNo: [string, string][] = [
       ["true", "Yes"],
       ["false", "No"],
     ];
+    if (includes("US-MD")) {
+      choice(
+        "mdRtcEligible",
+        "Maryland RTC-1 senior or disability eligibility",
+        unit.mdRtcEligible?.toString(),
+        s.tenure === "owner"
+          ? mdPriorLease
+            ? "Unknown"
+            : "No prior rental"
+          : assumedSeniorResidence(s, "US-MD")
+            ? "Qualifying lease"
+            : "Unknown",
+        yesNo,
+        v => setOptional(unit, "mdRtcEligible", v ? v === "true" : undefined),
+        "Choose Yes for a qualifying prior-year senior or disability claim meeting the asset, residency, lease and taxable-property tests. No still checks younger families with children using prior income and subsidy status. Use prior-year rent and months excluding subsidies and utilities, even if you now own. Enter zero rent for no claim.",
+        true,
+      );
+      if (unit.mdRtcEligible !== false || unit.dependents.length)
+        numeric(
+          "mdRtcIncome",
+          "Maryland RTC-1 prior household income (USD)",
+          "money",
+          unit.mdRtcIncome,
+          undefined,
+          v => setOptional(unit, "mdRtcIncome", v),
+          "Enter total prior gross household income, including pensions, Social Security and railroad benefits. Enter zero for none.",
+        );
+      if (mdPriorLease && !includes("US-CA") && !includes("US-HI")) {
+        numeric(
+          "monthlyQualifyingRent",
+          "Maryland prior monthly qualifying rent (USD)",
+          "money",
+          s.household.monthlyQualifyingRent,
+          undefined,
+          v => setOptional(s.household, "monthlyQualifyingRent", v),
+          "Enter prior-year occupancy rent excluding utilities and subsidies. Enter zero for no claim.",
+        );
+        shared("qualifyingRentMonths", "Maryland prior qualifying rental months", "months");
+      }
+    }
     if (includes("US-VT")) {
       adults.forEach((adult, i) => {
         const previous = unit.vtVeteran === false || adults.length === 1 ? unit.vtVeteran : undefined;
@@ -1416,6 +1460,20 @@ export function fieldsFor(
         gallons?.status === "complete" ? round(gallons.value, 2) : (gallons?.gaps.map(g => g.reason).join(" ") ?? ""),
     });
   } else if (topic === "Retirement") {
+    if ((s.home === "US-MD" || view.destination === "US-MD") && adults.some(a => a.annualQualifyingPension))
+      choice(
+        "mdPensionDisability",
+        "Maryland pension disability",
+        s.filingUnit.mdPensionDisability?.toString(),
+        assumedSeniorResidence(s, "US-MD") ? "No" : "Unconfirmed",
+        [
+          ["true", "Yes"],
+          ["false", "No"],
+        ],
+        v => setOptional(s.filingUnit, "mdPensionDisability", v ? v === "true" : undefined),
+        "Select Yes if either spouse meets the total disability and certification requirements of Maryland Worksheet 13A.",
+        true,
+      );
     if ((s.home === "US-OR" || view.destination === "US-OR") && adults.some(a => a.annualQualifyingPension))
       numeric(
         "orRetirementHouseholdIncome",
@@ -1449,6 +1507,16 @@ export function fieldsFor(
           undefined,
           v => setOptional(adult, "mnDisabilityIncome", v),
           "Enter qualifying disability pay already in taxable wages for a permanently and totally disabled filer. Leave blank if none.",
+        );
+      if (adult.legallyBlind && (s.home === "US-MD" || view.destination === "US-MD"))
+        numeric(
+          `mdReaderExpenses-${n}`,
+          `Earner ${n} Maryland reader expenses (USD)`,
+          "money",
+          adult.mdReaderExpenses,
+          undefined,
+          v => setOptional(adult, "mdReaderExpenses", v),
+          "Enter qualifying personal human or mechanical reader costs for home or work under Form 502SU code h. Exclude employer costs and expenses allowed as federal medical deductions. Blank means zero.",
         );
       if (adult.legallyBlind && (s.home === "US-WI" || view.destination === "US-WI"))
         numeric(
@@ -1490,8 +1558,8 @@ export function fieldsFor(
       const pensionId = `annualQualifyingPension-${n}`;
       const pensionHint =
         "Federally taxable periodic qualified retirement payments, including individual retirement annuities, with no early-distribution penalty. Leave blank for the default of $0." +
-        (["US-GA", "US-NC", "US-SC"].some(state => s.home === state || view.destination === state)
-          ? " Changing the amount clears this earner’s Georgia, North Carolina and South Carolina pension types and any South Carolina military portion."
+        (["US-DE", "US-MD", "US-GA", "US-NC", "US-SC"].some(state => s.home === state || view.destination === state)
+          ? " Changing the amount clears this earner’s Delaware, Maryland, Georgia, North Carolina and South Carolina pension types and any South Carolina military portion."
           : "") +
         (s.home === "US-DC" || view.destination === "US-DC"
           ? ` DC launch examples assume ordinary pensions. For personal estimates, enter the government survivor portion if it can affect annual tax by more than $${materiality.annualTaxUsd}. Otherwise an unclassified pension is treated as ordinary.`
@@ -1595,6 +1663,8 @@ export function fieldsFor(
             delete adult.paPension;
             delete adult.nyAfterBirthday;
             if (s.seniorResidence && rounded) {
+              adult.dePension = "unclassified";
+              adult.mdPension = "unclassified";
               adult.nyPension = "unclassified";
               adult.paPension = "unclassified";
               adult.gaPension = "unclassified";
@@ -1666,6 +1736,20 @@ export function fieldsFor(
           },
           "Enter the part of the taxable railroad pension reported as disability wages, or zero if none. Include it in annual qualifying pension only once. Leave it out of employment wages and the separate Box 7 minus Box 8 amount.",
         );
+      if (s.home === "US-DE" || view.destination === "US-DE")
+        choice(
+          `deDisabled-${n}`,
+          `Earner ${n} Delaware disability`,
+          adult.deDisabled?.toString(),
+          "Unconfirmed",
+          [
+            ["true", "Yes"],
+            ["false", "No"],
+          ],
+          v => setOptional(adult, "deDisabled", v ? v === "true" : undefined),
+          "Select Yes for total and permanent disability on PIT-RES line 11. Legal blindness alone does not establish eligibility.",
+          true,
+        );
       if (
         (s.home === "US-GA" || view.destination === "US-GA") &&
         (pension || adult.grossAnnualWages || adult.legallyBlind || adult.gaRetirementDisability !== undefined)
@@ -1690,6 +1774,8 @@ export function fieldsFor(
           ["US-ME", "mePension"],
           ["US-MA", "maPension"],
           ["US-VT", "vtPension"],
+          ["US-DE", "dePension"],
+          ["US-MD", "mdPension"],
           ["US-GA", "gaPension"],
           ["US-NC", "ncPension"],
           ["US-SC", "scPension"],
@@ -1709,6 +1795,8 @@ export function fieldsFor(
           if (s.home !== state && view.destination !== state && !adult[key]) continue;
           const portion = key === "ksPension" ? "ksExemptPension" : key === "nePension" ? "neExemptPension" : undefined;
           const regional =
+            key === "dePension" ||
+            key === "mdPension" ||
             key === "nyPension" ||
             key === "paPension" ||
             key === "gaPension" ||
@@ -1719,15 +1807,19 @@ export function fieldsFor(
               ? "Private, disability or mixed pensions"
               : state === "US-PA"
                 ? "Eligible plan or mixed pensions"
-                : state === "US-MS"
-                  ? "Exempt retirement payment"
-                  : state === "US-AR"
-                    ? "Eligible pension or IRA"
-                    : state === "US-ME"
-                      ? "Eligible ordinary pension"
-                      : state === "US-SC"
-                        ? "Own ordinary or mixed military and ordinary plans"
-                        : "Ordinary taxable pension";
+                : state === "US-DE"
+                  ? "Eligible ordinary retirement income"
+                  : state === "US-MD"
+                    ? "Qualified employee plan"
+                    : state === "US-MS"
+                      ? "Exempt retirement payment"
+                      : state === "US-AR"
+                        ? "Eligible pension or IRA"
+                        : state === "US-ME"
+                          ? "Eligible ordinary pension"
+                          : state === "US-SC"
+                            ? "Own ordinary or mixed military and ordinary plans"
+                            : "Ordinary taxable pension";
           const options: [string, string][] = [["ordinary", ordinary]];
           if (state !== "US-MS") {
             options.push(["railroad", regional ? "Railroad Retirement Act pension" : "Railroad pension"]);
@@ -1758,6 +1850,13 @@ export function fieldsFor(
             options.push(
               ["csrs", "Civil Service Retirement System"],
               ["other", "Other qualifying public plan outside Social Security"],
+            );
+          if (state === "US-DE") options.push(["ineligible", "Ineligible distribution or domicile"]);
+          if (state === "US-MD")
+            options.push(
+              ["ineligible", "IRA or ineligible plan"],
+              ["public-safety", "Eligible public safety employee"],
+              ["ranger", "Eligible retired ranger"],
             );
           if (regional)
             options.push([
@@ -1822,6 +1921,11 @@ export function fieldsFor(
                 : state === "US-SC"
                   ? "For mixed ordinary and military plans, also enter the military portion. Leave other combinations unclassified."
                   : "Classify the entire pension for this state. Leave mixed payments unclassified.") +
+              (state === "US-DE"
+                ? " Ordinary covers employer pensions and age-eligible qualified distributions. For age 60 or older, confirm three years of Delaware domicile for an eligible choice, including military. Otherwise choose ineligible."
+                : state === "US-MD"
+                  ? " Use an eligible employee plan for Worksheet 13A, excluding IRAs. Military includes qualifying survivor benefits. Public safety and ranger choices require qualifying service."
+                  : "") +
               (state === "US-NC"
                 ? " Bailey covers qualifying vested government plans as of August 12, 1989. Military requires 20 years of service or Chapter 61 medical retirement, including eligible survivor plans. Select only one exclusion."
                 : state === "US-SC"

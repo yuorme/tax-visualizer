@@ -254,7 +254,7 @@ the refund. The original direct-base family rejection now verifies both taxable 
   carry-forward estimates.
 - Delaware's paid-leave line assumes a covered employer that withholds the maximum 50% share; the Wilmington share is a
   statewide average; the table limit is carried from the 2025 table.
-- Delaware's §1106(b)(2) low-income subtraction is unmodeled. Its age provision overlaps the contract. For example,
+- [Delaware's senior worksheet](p856.md) now includes the §1106(b)(2) low-income subtraction. For example,
   a 62-year-old single adult with $2,400 in wages meets the age, earned-income and AGI limits for the $2,000
   subtraction. The $3,250 standard deduction already reduces taxable income to zero in that case.
   [Delaware Code §1106(b)(2)][de-base]
@@ -537,8 +537,23 @@ where allocation can be established. [Form 760 instructions][va-resident] ·
 - West Virginia's 2026 table and its municipal fees (52 weeks per worker) are collector estimates; Virginia's 2026
   Schedule A and Form 760 instructions are draft early releases.
 - The original batch excluded age-based items. The [2026 senior worksheet](p843.md) adds South Carolina's
-  retirement and age deductions. The other states' senior returns remain under
+  retirement and age deductions. [Maryland](p856.md) now covers seniors. Virginia and West Virginia remain under
   [#696](https://github.com/yuorme/tax-visualizer/issues/696).
+
+### Delaware and Maryland senior acceptance
+
+Each pair gives signed renter / owner annual USD. All 16 were incomplete before this change.
+[Full arithmetic and assumptions](p856.md) and the [regressions](../../../../tests/us/p856/returns.test.ts)
+cover both spouses, January 1, blind boxes, pension type, personal claims and both deduction elections.
+The single Maryland retiree receives $1,000 on RTC-1, exceeding the other taxes by $179.48.
+The regional hand CSV remains pending under [#736](https://github.com/yuorme/tax-visualizer/issues/736).
+
+| Profile | DE | MD |
+| --- | ---: | ---: |
+| Single retired | 151.86 / 1,651.86 | −179.48 / 3,400.52 |
+| Joint retired | 303.71 / 1,803.71 | 1,335.05 / 3,915.05 |
+| Single working | 35,207.31 / 36,707.31 | 37,640.42 / 40,220.42 |
+| Joint working | 10,891.90 / 12,391.90 | 12,402.57 / 14,982.57 |
 
 ### Georgia, North Carolina and South Carolina senior acceptance
 
