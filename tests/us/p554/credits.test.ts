@@ -15,6 +15,7 @@ function renter(home: "US-NM" | "US-HI" | "US-WA") {
   s.tenure = "renter";
   s.household = { annualTaxableSpending: 0, annualMiles: 0, monthlyQualifyingRent: 1500, qualifyingRentMonths: 12 };
   for (const adult of s.filingUnit.adults) {
+    if (home === "US-HI") Object.assign(adult, { hiDisability: false, hiPresenceMonths: 12 });
     adult.traditional401kAnnual = 0;
     adult.roth401kAnnual = 0;
   }
@@ -23,6 +24,7 @@ function renter(home: "US-NM" | "US-HI" | "US-WA") {
       ? child("child")
       : child("student", { age: 23, fullTimeStudent: true, childTaxCreditQualifyingChild: false }),
   ];
+  if (home === "US-HI") s.filingUnit.dependents[0].hiPresenceMonths = 12;
   return s;
 }
 
@@ -102,7 +104,15 @@ for (const [claimed, age, months, food, rent] of [
 ] as const) {
   test(`HI age ${age}, ${months} months, dependent claim ${claimed}`, () => {
     const s = renter("US-HI");
-    s.filingUnit.dependents = [child("child", { age, monthsInHome: months, childTaxCreditQualifyingChild: claimed })];
+    s.filingUnit.dependents = [
+      child("child", {
+        age,
+        monthsInHome: months,
+        hiPresenceMonths: months,
+        hiGestationPresence: age === 0,
+        childTaxCreditQualifyingChild: claimed,
+      }),
+    ];
     const expected = { "hi-refundable-food-excise": food, "hi-low-income-renter-credit": rent };
     assert.deepEqual(result(s, Object.keys(expected)).credits, expected);
   });

@@ -40,6 +40,7 @@ export type {
 } from "./types.ts";
 
 const westRetirementBases = new Set([
+  "hi-resident-base-v2",
   "ca-resident-base-v3",
   "or-resident-base-v2",
   "az-resident-base-v2",
@@ -109,7 +110,28 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     const set = input.data.incomeTax.base;
     if (set.status === "missing") throw new CoverageError("incomeTax.base", set.reason);
     const ohio = set.status === "available" && set.programs.some(p => p.program === "oh-resident-income-v2");
-    if (input.filingUnit.adults.some(federallyClaimable) && !ohio) {
+    const claimable = input.filingUnit.adults.some(federallyClaimable);
+    if (claimable && set.status === "available" && set.programs.some(p => p.program === "hi-resident-base-v2")) {
+      // Pub. 501 permits both spouses to be claimable when filing jointly only to recover withholding.
+      // N-11 then uses the dependent deduction and neither adult receives exemptions or credits.
+      const { adults, filingStatus, dependents, dependentCare } = input.filingUnit;
+      const lines = federalLines(input);
+      // The household search also tries losing itemizations. Check the standard return
+      // there and always check the actual election when given filed lines.
+      const trial = !direct && input.elections.federal !== "standard";
+      const refundOnly =
+        filingStatus === "married-filing-jointly" &&
+        adults.every(federallyClaimable) &&
+        (trial || lines.netIncomeTax === 0);
+      if (
+        (filingStatus !== "single" && !refundOnly) ||
+        dependents.length ||
+        dependentCare?.persons.length ||
+        dependentCare?.excludedDependentCareBenefits ||
+        lines.earnedIncomeCredit
+      )
+        throw new CoverageError("claimableAsDependent", "Verify Hawaii dependent-filer eligibility (#696)");
+    } else if (claimable && !ohio) {
       // Without care additions these three bases start no higher than federal
       // AGI. SC's full SCIAD covers this range before its phaseout starts.
       const base = set.status === "available" && set.programs.find(p => retirementBases.has(p.program));
@@ -243,8 +265,8 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     return (
       !input.jurisdictionInputs.westPricing &&
       input.data.incomeTax.base.status === "available" &&
-      input.data.incomeTax.base.programs.some(
-        p => p.program === "ca-resident-base-v3" || p.program === "or-resident-base-v2",
+      input.data.incomeTax.base.programs.some(p =>
+        ["hi-resident-base-v2", "ca-resident-base-v3", "or-resident-base-v2"].includes(p.program),
       )
     );
   }
@@ -255,9 +277,17 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     if (
       !gross &&
       (raw.status === "complete" ||
-        !raw.gaps.some(g => ["annualQualifyingPension", "orMedical", "orPriorService"].includes(g.path)))
+        !raw.gaps.some(g =>
+          ["annualQualifyingPension", "hiDisability", "orMedical", "orPriorService"].includes(g.path),
+        ))
     )
       return raw;
+    // Either pension endpoint can make the filed itemization smaller than standard.
+    const unknownHawaiiShare =
+      input.data.jurisdiction === "US-HI" &&
+      raw.status === "incomplete" &&
+      raw.gaps.some(g => g.path === "annualQualifyingPension");
+    let filedItemization: Covered<readonly StateTaxBase[]> | undefined;
     const outcome = priceWestReturn<{ bases: readonly StateTaxBase[]; tax: number }>(
       input.data,
       input.filingUnit,
@@ -265,13 +295,23 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       jurisdictionInputs => {
         let variant = { ...input, jurisdictionInputs };
         let bases = rawBase(variant, options);
-        // A smaller hypothetical bill can switch OR-40 line 18 back to standard.
+        // Price a fallback only inside the comparison. The caller's credit calculation
+        // still needs a legal base matching the filed election and original bill.
+        if (
+          unknownHawaiiShare &&
+          input.elections.state === "itemized" &&
+          jurisdictionInputs.annualOwnerTax === input.jurisdictionInputs.annualOwnerTax &&
+          filedItemization?.status !== "complete"
+        )
+          filedItemization = bases;
+        // A smaller hypothetical bill or different Hawaii AGI can require standard.
         // Keep the filed federal lines and reject an illegal original election as usual.
         if (
-          gross &&
-          input.data.jurisdiction === "US-OR" &&
-          jurisdictionInputs.annualOwnerTax.status === "available" &&
-          jurisdictionInputs.annualOwnerTax.value < gross.value &&
+          ((gross &&
+            jurisdictionInputs.annualOwnerTax.status === "available" &&
+            jurisdictionInputs.annualOwnerTax.value < gross.value &&
+            input.data.jurisdiction !== "US-CA") ||
+            unknownHawaiiShare) &&
           input.elections.state === "itemized" &&
           bases.status === "incomplete" &&
           bases.gaps.some(g => g.path === "elections.state")
@@ -293,7 +333,8 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       },
       r => r.tax,
     );
-    return outcome.status === "incomplete" ? outcome : { status: "complete", value: outcome.value.bases };
+    if (outcome.status === "incomplete") return outcome;
+    return filedItemization ?? { status: "complete", value: outcome.value.bases };
   };
 
   const candidates = (

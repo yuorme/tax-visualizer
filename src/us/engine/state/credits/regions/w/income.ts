@@ -1,4 +1,4 @@
-import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
+import { federallyClaimable, outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import { missing, product } from "../../../../defaults/resolve.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundPercent, roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
@@ -33,6 +33,45 @@ import {
 } from "./common.ts";
 
 export { section24Dependent };
+
+// Domicile does not establish physical presence. Both forms list spouses separately.
+export function hawaiiAdults(input: CreditInput, limit: number) {
+  return input.filingUnit.adults.filter(a => {
+    if (a.hiPresenceMonths !== undefined) return a.hiPresenceMonths > limit;
+    if (input.jurisdictionInputs.westLaunchClaims) return true;
+    throw new CoverageError(
+      "hiAdultPresenceMonths",
+      "Enter each adult’s months physically present in Hawaii for Schedule X and N-311 (#696)",
+    );
+  });
+}
+
+// Time elsewhere in Hawaii counts too. N-311 alone includes qualifying time before birth.
+export function hawaiiPresent(
+  input: CreditInput,
+  d: CreditInput["filingUnit"]["dependents"][number],
+  limit: number,
+  newborn = false,
+) {
+  // Months in the same household can include a stay on the mainland.
+  const months = d.hiPresenceMonths ?? (input.jurisdictionInputs.westLaunchClaims ? d.monthsInHome : undefined);
+  if (months !== undefined && months > limit) return true;
+  if (newborn) {
+    if (d.hiGestationPresence !== undefined) return d.hiGestationPresence;
+    if (!input.jurisdictionInputs.westLaunchClaims)
+      throw new CoverageError(
+        "hiGestationPresence",
+        "Confirm Hawaii presence during pregnancy and after birth for N-311 (#696)",
+      );
+    return true;
+  }
+  if (months === undefined)
+    throw new CoverageError(
+      "hiPresenceMonths",
+      "Enter months physically present in Hawaii, including other addresses (#696)",
+    );
+  return false;
+}
 
 function exemptionCount(input: CreditInput): number {
   return input.filingUnit.adults.length + input.filingUnit.dependents.filter(section24Dependent).length;
@@ -142,7 +181,9 @@ export const incomeCredits: CreditRegistry = {
   "hi-refundable-food-excise": {
     order: 110,
     scope: "filing-unit",
-    calculate: ({ input }, { params: p }) => {
+    calculate: ({ input }, { params: p, program }) => {
+      const updated = program === "hi-refundable-food-excise-v2";
+      if (updated && input.filingUnit.adults.some(federallyClaimable)) return { amount: 0 };
       // N-311 line 7 includes the final zero-award band, even when all three arrays are cut short together.
       const bands = number(p, "income-band-count", "count");
       const starts = datumArray(p, "income-band-from", bands);
@@ -150,18 +191,18 @@ export const incomeCredits: CreditRegistry = {
         input.base.filingStatus === "single" ? "single-per-qualified-person" : "joint-hoh-per-qualified-person";
       const income = Math.max(0, federalAgi(input));
       const index = starts.findLastIndex((_v, i) => income >= arrayNumber(p, "income-band-from", i, "USD/year"));
+      const rate = arrayNumber(p, key, index, "USD/year", bands);
+      const evidence = payrollEvidence(input);
+      if (!rate) return { amount: 0, evidence };
+      const limit = number(p, "presence-months-over", "months");
+      const adults = updated ? hawaiiAdults(input, limit) : input.filingUnit.adults;
       const count =
-        input.filingUnit.adults.length +
-        input.filingUnit.dependents.filter(
-          d =>
-            section24Dependent(d) &&
-            (d.age === number(p, "birth-year-age", "years") ||
-              d.monthsInHome > number(p, "presence-months-over", "months")),
-        ).length;
-      return {
-        evidence: payrollEvidence(input),
-        amount: count * arrayNumber(p, key, index, "USD/year", bands),
-      };
+        adults.length +
+        claimedDependents(input).filter(d => {
+          const newborn = d.age === number(p, "birth-year-age", "years");
+          return updated ? hawaiiPresent(input, d, limit, newborn) : newborn || d.monthsInHome > limit;
+        }).length;
+      return { evidence, amount: count * rate };
     },
   },
   "id-food-credit": {
