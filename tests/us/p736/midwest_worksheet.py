@@ -361,6 +361,10 @@ def midwest_rows(inputs):
             # These are the p813 launch parcels, before any income-return property credit.
             if state == "IL":
                 bill = (68000 - 10000 - 8000) * .060
+            elif state == "MI":
+                bill = 100000 * .030
+            elif state == "OH":
+                bill = (200000 - 29000) * .015
             elif state == "IA":
                 bill = (100000 - 4850) * .010 + (100000 - 6500 - 4850) * .010
             elif state == "KS":
@@ -427,7 +431,7 @@ def midwest_rows(inputs):
             college = valuation * college_levy / 100
             applied_credit = valuation * nonagland_rate * college_levy / total_levy
             expected["ne-community-college-credit"] = whole(college - applied_credit)
-        elif state == "OH" and gross:
+        elif state == "OH" and (gross or any(a.get("annualQualifyingPension") for a in unit["adults"])):
             # #420: launch defaults have no municipality or school-district rate.
             expected["county-income"] = expected["city-income"] = None
         expected.setdefault("default-county-income", expected["county-income"])

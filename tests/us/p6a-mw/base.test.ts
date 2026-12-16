@@ -65,6 +65,7 @@ test("P6a-mw fixture hashes, production loader and every collector base program"
   expected.push("in-resident-income-v3"); // IT-40 Schedule 2 line 5 Social Security and Tier 1 railroad deduction.
   expected.push("nd-resident-income-v2"); // ND-1 senior deductions and pension classifications.
   expected.push("nd-resident-income-v3"); // ND-1 Social Security and Railroad Tier 1 benefit exclusions.
+  expected.push("mi-resident-income-v2", "oh-resident-income-v3"); // #870 senior returns.
   expected.push("oh-resident-income-v2"); // Filed Ohio medical lines and dependent filers postdate the collector.
   expected.push("ks-resident-income-v2", "ne-resident-income-v2"); // #852 senior returns.
   expected.push("mn-resident-income-v2", "wi-resident-income-v3"); // #834 senior returns.

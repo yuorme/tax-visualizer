@@ -5,8 +5,8 @@
     {
       "path": "data/us/2026/midwest/MI.yaml",
       "sha256": "20e8192088738e1dd91a65a9586c87ceaa5b5fb8e87166b0e1ddf6bba6440c02",
-      "productionSha256": "0e5e7e714d7e830ca777ed8905e0bbb9688b0ecf10c3cdc1d11371256c696636",
-      "change": "Production review: Keep MI-1040 whole-dollar tax before federal SALT, derive the rounded city proxy, and record the special exemption, heating limits and farmland cap. Activate farmland and heating worksheets and qualify the disability exemption. Add the #812 resident city schedules."
+      "productionSha256": "ace9825a83abc2352c92f47289dda993aafad477865a11f52472dab6d46d2fcf",
+      "change": "Production review: Keep MI-1040 whole-dollar tax before federal SALT, derive the rounded city proxy, and record the special exemption, heating limits and farmland cap. Activate farmland and heating worksheets and qualify the disability exemption. Add the #812 resident city schedules. #870 senior returns."
     },
     {
       "path": "data/us/2026/midwest/MO.yaml",

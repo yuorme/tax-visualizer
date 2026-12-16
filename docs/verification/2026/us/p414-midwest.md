@@ -545,6 +545,10 @@ subtractions, combined income tax, ledger amounts, yearly totals, ranking eligib
 
 ### Michigan probes and supplements
 
+The [2026 senior and blind worksheet](p870.md#michigan) adds eight signed returns. The four workers pass
+the pinned comparison. [Four retiree differences](p870.md#evidence-and-limits) remain under
+[#736](https://github.com/yuorme/tax-visualizer/issues/736).
+
 - The exemption floor is $5,900 single and $17,700 for two adults and one dependent. Single wages $5,911
   and $5,912 give tax of $0 and $1. The 30% EITC share gives $1,328 on $4,427 federal EITC at $20,000 with one
   qualifying child. On $349 of state tax, the refund brings the state line to −$979. [Michigan return][mi-rounding]
@@ -1004,6 +1008,9 @@ retained ratio from Wisconsin's prior worksheet until the supplemental Schedule 
 
 This section records the historical batch-5 import and its engine findings at the time.
 For current Ohio behavior and verified corrections, see the [#633 Ohio follow-up](p633-oh.md).
+The [2026 senior and blind worksheet](p870.md#ohio) adds eight returns with entered zero local rates.
+Default municipal and district comparisons remain incomplete under
+[#420](https://github.com/yuorme/tax-visualizer/issues/420), including pension-only households.
 
 The 2026 import pins 25 collector files at `efff0289f6e0ef995427ae7349f2783f4ba0cbca`. Twelve Ohio extracts,
 three Ohio packets and nine shared extracts match the collector bytes. The Ohio column records both original

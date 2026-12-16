@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: oh-base
-        program: oh-resident-income-v2
+        program: oh-resident-income-v3
         stage: state-base
         effective:
           from: 2026-01-01
@@ -19,6 +19,7 @@ incomeTax:
           - married-filing-separately
         evidence: &a1
           sources:
+            - p633-oh-medical-law
             - p4-mw-oh-exemption-law
             - p414-oh-hb96-exemptions
             - p4-mw-oh-book
@@ -193,7 +194,7 @@ incomeTax:
           refundable: false
           ordering: Before joint filing credit and EITC.
       - id: oh-joint-credit
-        program: oh-joint-credit-v2
+        program: oh-joint-credit-v3
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -340,7 +341,7 @@ incomeTax:
           calculation: "MAGI below $20,000: federal Form 2441 line 9c (before federal tax limit). MAGI $20,000 through
             $39,999: 25% of federal Form 2441 line 11 (allowed credit). At $40,000 no credit."
       - id: oh-senior
-        program: oh-senior-credit-v1
+        program: oh-senior-credit-v2
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -373,9 +374,71 @@ incomeTax:
             unit: USD/year
             evidence: *a11
           refundable: false
+          first-age: &firstAge {status: available, value: 46, unit: years, evidence: {sources: [p870-oh-lump, p414-oh-retirement-law], vintage: "2026", basis: published, estimated: true, derivation: Use draft Table 1 pending final instructions.}}
+          life-multiples: &multiples
+            - {status: available, value: 36.8, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 35.9, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 34.9, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 34.0, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 33.1, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 32.2, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 31.3, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 30.4, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 29.5, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 28.6, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 27.7, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 26.8, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 25.9, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 25.0, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 24.2, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 23.3, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 22.5, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 21.6, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 20.8, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 20.0, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 19.2, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 18.4, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 17.6, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 16.8, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 16.0, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 15.3, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 14.6, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 13.9, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 13.2, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 12.5, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 11.9, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 11.2, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 10.6, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 10.0, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 9.5, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 8.9, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 8.4, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 7.9, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 7.4, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 6.9, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 6.5, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 6.1, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 5.7, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 5.3, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 5.0, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 4.7, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 4.4, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 4.1, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 3.9, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 3.7, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 3.4, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 3.2, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 3.0, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 2.8, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 2.7, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 2.5, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 2.3, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 2.1, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 1.9, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
+            - {status: available, value: 1.8, unit: years, evidence: {sources: [p870-oh-lump], vintage: "2026", basis: published, estimated: true, derivation: Draft Table 1.}}
           eligibility: One amount per return; unavailable after election of lump-sum distribution credit.
       - id: oh-retirement
-        program: oh-retirement-income-v1
+        program: oh-retirement-income-v2
         stage: state-credit
         effective:
           from: 2026-01-01
@@ -392,6 +455,8 @@ incomeTax:
             value: 100000
             unit: USD/year
             evidence: *a11
+          first-age: *firstAge
+          life-multiples: *multiples
           retirement-income-through:
             - status: available
               value: 500
@@ -646,9 +711,13 @@ housingCredits:
         vintage: "2025"
         basis: carry-forward
         estimated: true
-        derivation: "Under-65 nondisabled ordinary wage household: age/disability homestead programs and business
-          credits do not apply. Carry final inventory to 2026."
+        derivation: No separate refundable state credit. Local homestead relief reduces the paid property bill.
       params:
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Ohio homestead exemption
+        homestead-age: {status: available, value: 65, unit: years, evidence: &ohHome {sources: [p870-oh-home, p870-oh-income, p870-oh-limits], vintage: "2025 payable 2026", basis: published, estimated: false}}
+        income-limit: {status: available, value: 40000, unit: USD/year, evidence: *ohHome}
+        exempt-value: {status: available, value: 29000, unit: USD, evidence: *ohHome}
         amount:
           status: available
           value: 0
