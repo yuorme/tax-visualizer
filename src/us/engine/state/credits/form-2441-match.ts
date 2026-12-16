@@ -9,7 +9,7 @@ import { type Fields, group, number, program } from "../../federal/parameters.ts
 import { decimalSum } from "../../wage-arithmetic.ts";
 import { roundProduct } from "../federal-deduction/rounding.ts";
 import { CoverageError, federalLines } from "./shared.ts";
-import type { CreditEnvironment, CreditInput } from "./types.ts";
+import type { CreditEnvironment, CreditInput, CreditResult } from "./types.ts";
 
 /** A standalone return can carry a partial Form 2441 without the underlying household claim. */
 export function hasForm2441Lines(lines: Record<string, number>) {
@@ -69,18 +69,19 @@ export function reportedCareCredit(input: CreditInput) {
   return input.filingUnit.paScheduleDC?.receivedFederalCredit === false ? 0 : line;
 }
 
-/** Largest possible current-year line 11 given the available federal lines. */
-export function filedCareUpperBound({ input, federalData }: CreditEnvironment) {
-  const federal = federalLines(input);
-  const lines = federal.additionalLines;
+/** Largest possible line 6. An unknown recipient count still has the multiple-person ceiling. */
+export function filedCareBasisLimit(
+  input: Pick<CreditInput, "federal" | "filingUnit">,
+  federalData?: CreditEnvironment["federalData"],
+) {
+  const lines = federalLines(input).additionalLines;
   if (lines.careQualifyingPersons === 0) return 0;
-  const taxLimit = Math.min(federal.taxBeforeCredits, lines.careTentativeCredit ?? Infinity);
   const expenseLimit = Math.min(
     lines.careExpenseBasis ?? Infinity,
     Math.round(lines.careNetExpenses ?? Infinity),
     lines.careEarnedIncomeLimit ?? Infinity,
   );
-  if (!taxLimit || !expenseLimit || !federalData) return Math.min(taxLimit, expenseLimit);
+  if (!expenseLimit || !federalData) return expenseLimit;
   const status = input.filingUnit.filingStatus;
   const params = program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", status).params;
   const cap = number(
@@ -88,7 +89,18 @@ export function filedCareUpperBound({ input, federalData }: CreditEnvironment) {
     lines.careQualifyingPersons === 1 ? "expense-limit-one-person" : "expense-limit-two-or-more-persons",
     "USD/year",
   );
-  const basis = Math.min(expenseLimit, Math.max(0, cap - (lines.careExcludedBenefits ?? 0)));
+  return Math.min(expenseLimit, Math.max(0, cap - (lines.careExcludedBenefits ?? 0)));
+}
+
+/** Largest possible current-year line 11 given the available federal lines. */
+export function filedCareUpperBound({ input, federalData }: CreditEnvironment) {
+  const federal = federalLines(input);
+  const taxLimit = Math.min(federal.taxBeforeCredits, federal.additionalLines.careTentativeCredit ?? Infinity);
+  if (!taxLimit) return 0;
+  const basis = filedCareBasisLimit(input, federalData);
+  if (!basis || !federalData) return Math.min(taxLimit, basis);
+  const status = input.filingUnit.filingStatus;
+  const params = program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", status).params;
   const rate = applicableCareRate(Math.round(federal.adjustedGrossIncome), status, params);
   return Math.min(taxLimit, roundProduct(basis, rate));
 }
@@ -103,31 +115,56 @@ export function federalCareLine(
   const filed = federal.additionalLines[line];
   if (Number.isFinite(filed)) return filed;
   if (line === "dependentCareCredit" && !federal.taxBeforeCredits) return 0;
-  const { careTentativeCredit, dependentCareCredit } = federal.additionalLines;
+  const { careTentativeCredit, dependentCareCredit, careExpenseBasis } = federal.additionalLines;
   if (line === "dependentCareCredit" && Number.isFinite(careTentativeCredit))
     return Math.min(careTentativeCredit, federal.taxBeforeCredits);
+  if (!filedCareBasisLimit(input, federalData)) return 0;
   const unit = input.filingUnit;
+  if (careExpenseBasis !== undefined && federalData) {
+    const rule = program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);
+    const rate = applicableCareRate(Math.round(federal.adjustedGrossIncome), unit.filingStatus, rule.params);
+    const tentative = roundProduct(careExpenseBasis, rate);
+    return line === "careTentativeCredit" ? tentative : Math.min(tentative, federal.taxBeforeCredits);
+  }
   const payments = unit.dependentCare?.persons.map(netCareExpense) ?? unit.paScheduleDC?.qualifyingExpenses;
   // An allowed credit below the liability cap recovers the tentative line on a claimed return.
   if (
     line === "careTentativeCredit" &&
     unit.paScheduleDC?.receivedFederalCredit !== false &&
+    dependentCareCredit > 0 &&
     dependentCareCredit < federal.taxBeforeCredits
   )
     return dependentCareCredit;
-  if (!payments?.length && !hasForm2441Lines(federal.additionalLines)) return 0;
-  if (payments?.length && !payments.some(amount => amount > 0)) return 0;
-  if (payments?.length && federalData) {
+  const partial = hasForm2441Lines(federal.additionalLines);
+  if (!partial && !payments?.some(amount => amount > 0)) return 0;
+  if (payments?.length && federalData && (!partial || line === "careTentativeCredit")) {
     // Form 2441 uses careEarnedIncomeLimit's bounds, the lower earner and the section 129 ceiling.
     const possible = form2441(unit, input.workers, federal.adjustedGrossIncome, federal.taxBeforeCredits, federalData);
     // Form 2441N asks for the allowable amount even when the filer received no federal credit.
-    if (line === "careTentativeCredit") return possible?.careTentativeCredit ?? 0;
-    if (!possible?.dependentCareCredit) return 0;
+    if (!possible) return 0;
+    if (line === "careTentativeCredit" && possible.careTentativeCredit !== undefined)
+      return possible.careTentativeCredit;
+    if (line === "dependentCareCredit" && !possible.dependentCareCredit) return 0;
   }
   throw new CoverageError(
     "dependentCare",
     `The state return needs the federal Form 2441 reference amount. See https://github.com/yuorme/tax-visualizer/issues/${issue}.`,
   );
+}
+
+/** Leave an unknown entitlement to the ledger so exhausted state liability can still establish zero. */
+export function nonrefundableCareMatch(
+  env: CreditEnvironment,
+  line: "dependentCareCredit" | "careTentativeCredit",
+  rate: number,
+): CreditResult {
+  try {
+    return { amount: roundProduct(federalCareLine(env, line), rate) };
+  } catch (error) {
+    if (!(error instanceof CoverageError) || !["dependentCare", "deemedEarningsMonths"].includes(error.path))
+      throw error;
+    return { amount: 0, unresolvedEntitlement: { path: error.path, reason: error.message } };
+  }
 }
 
 /** Largest earned-income limit attainable on Form 2441, including when a standalone caller only has annual pay. */

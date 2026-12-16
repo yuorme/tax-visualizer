@@ -3,6 +3,7 @@ import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts
 import { type Fields, program as federalProgram } from "../../../../federal/parameters.ts";
 import { earnedIncomeCredit } from "../../../../federal/tables.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
+import { federalCareLine } from "../../form-2441-match.ts";
 import {
   amount,
   CoverageError,
@@ -16,7 +17,7 @@ import {
   requiredCredit,
   resolvedEvidence,
 } from "../../shared.ts";
-import type { CreditDefinition, CreditEnvironment, CreditInput } from "../../types.ts";
+import type { CreditDefinition, CreditEnvironment } from "../../types.ts";
 import { assumption, dependents, familySize, poverty } from "./common.ts";
 import { contribution, decimal, housingAward, housingIncome } from "./maryland-housing.ts";
 
@@ -118,13 +119,14 @@ export const povertyCredit: CreditDefinition = {
 };
 
 /** Form 502CR Part B multiplies federal line 11 by a single decimal from the FAGI chart. */
-function careAward(input: CreditInput, params: Fields) {
+function careAward(env: CreditEnvironment, params: Fields) {
+  const { input } = env;
   const lines = federalLines(input);
-  const allowed = lines.additionalLines.dependentCareCredit;
-  if (!allowed || input.filingUnit.paScheduleDC?.receivedFederalCredit === false) return 0;
+  if (input.filingUnit.paScheduleDC?.receivedFederalCredit === false) return 0;
   const status = input.filingUnit.filingStatus === "married-filing-jointly" ? "joint" : "individual";
   const income = Math.round(lines.adjustedGrossIncome);
   if (income > number(params, `${status}-eligibility-cap`, "USD/year")) return 0;
+  const allowed = federalCareLine(env, "dependentCareCredit");
   const excess = Math.max(0, income - number(params, `${status}-phaseout-start`, "USD/year"));
   const steps = Math.ceil(excess / positive(params, `${status}-phaseout-step`, "USD/year"));
   const reduction = decimalProduct(steps, percentage(params, "reduction-per-step-percent-of-tentative-credit"));
@@ -138,8 +140,8 @@ export const dependentCare: CreditDefinition = {
       order: 30,
       scope: "filing-unit",
       refundability: () => false,
-      calculate: ({ input }, { params }) => ({
-        amount: Math.min(input.schedule.taxBeforeCredits, careAward(input, params)),
+      calculate: (env, { params }) => ({
+        amount: Math.min(env.input.schedule.taxBeforeCredits, careAward(env, params)),
       }),
     },
     {
@@ -147,7 +149,8 @@ export const dependentCare: CreditDefinition = {
       order: 115,
       scope: "filing-unit",
       refundability: () => true,
-      calculate: ({ input }, { params }) => {
+      calculate: (env, { params }) => {
+        const { input } = env;
         const status = input.filingUnit.filingStatus === "married-filing-jointly" ? "joint" : "individual";
         if (
           Math.round(federalLines(input).adjustedGrossIncome) >
@@ -155,7 +158,7 @@ export const dependentCare: CreditDefinition = {
         )
           return { amount: 0 };
         // Worksheet 21B subtracts line 21 tax before EITC, poverty and personal credits.
-        return { amount: Math.max(0, careAward(input, params) - input.schedule.taxBeforeCredits) };
+        return { amount: Math.max(0, careAward(env, params) - input.schedule.taxBeforeCredits) };
       },
     },
   ],

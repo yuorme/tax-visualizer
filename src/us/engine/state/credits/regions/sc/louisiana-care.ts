@@ -30,6 +30,17 @@ function computedForm({ input, federalData }: CreditEnvironment, expenses?: read
   );
 }
 
+function computedTentative(env: CreditEnvironment, expenses?: readonly number[]) {
+  const form = computedForm(env, expenses);
+  if (!form) return 0;
+  if (form.careTentativeCredit === undefined)
+    throw new CoverageError(
+      "careTentativeCredit",
+      "Louisiana needs the unreduced credit for qualifying children. See https://github.com/yuorme/tax-visualizer/issues/669.",
+    );
+  return form.careTentativeCredit;
+}
+
 function refundableBasis(env: CreditEnvironment, params: Fields) {
   const { input, federalData } = env;
   const unit = input.filingUnit;
@@ -55,13 +66,13 @@ function refundableBasis(env: CreditEnvironment, params: Fields) {
       allChildren = eligible.length === persons.length;
       const expenses = eligible.map(netCareExpense);
       if (federalData && (!allChildren || (lines.careTentativeCredit === undefined && basis === undefined)))
-        return { credit: computedForm(env, expenses)?.careTentativeCredit ?? 0 };
+        return { credit: computedTentative(env, expenses) };
       if (basis !== undefined) basis = Math.min(basis, Math.round(decimalSum(...expenses)));
     } else unnamedRecipients = Math.max(0, lines.careQualifyingPersons - persons.length);
   }
   let credit = lines.careTentativeCredit;
   if (credit === undefined) {
-    if (unit.paScheduleDC && federalData) credit = computedForm(env)?.careTentativeCredit ?? 0;
+    if (unit.paScheduleDC && federalData) credit = computedTentative(env);
     else if (basis === 0 || lines.careNetExpenses === 0) credit = 0;
     else if (federalData && basis !== undefined) {
       const rule = program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);

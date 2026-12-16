@@ -1,19 +1,12 @@
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
-import { federalCareLine } from "../../form-2441-match.ts";
+import { federalCareLine, nonrefundableCareMatch } from "../../form-2441-match.ts";
 import { CoverageError, claimedDependents, federalLines, number, positive } from "../../shared.ts";
 import type { CreditEnvironment, CreditRegistry } from "../../types.ts";
 
-// A missing federal line cannot change a nonrefundable award once earlier credits exhaust the tax.
 function nonrefundableMatch(env: CreditEnvironment, rate: number) {
   if (env.input.filingUnit.paScheduleDC?.receivedFederalCredit === false) return { amount: 0 };
-  try {
-    return { amount: roundProduct(federalCareLine(env, "dependentCareCredit"), rate) };
-  } catch (error) {
-    if (!(error instanceof CoverageError) || !["dependentCare", "deemedEarningsMonths"].includes(error.path))
-      throw error;
-    return { amount: 0, unresolvedEntitlement: { path: error.path, reason: error.message } };
-  }
+  return nonrefundableCareMatch(env, "dependentCareCredit", rate);
 }
 
 export const plainsCareCredits: CreditRegistry = {
@@ -41,8 +34,6 @@ export const plainsCareCredits: CreditRegistry = {
             env.input.base.filingStatus === "married-filing-separately"
           )
             return { amount: 0 };
-          const lines = federalLines(env.input).additionalLines;
-          if (lines.dependentCareCredit === undefined && lines.careExpenseBasis === 0) return { amount: 0 };
           return nonrefundableMatch(env, number(params, "nonrefundable-federal-rate", "fraction"));
         },
       },

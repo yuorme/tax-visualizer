@@ -195,11 +195,18 @@ export const pennsylvaniaCredits: CreditRegistry = {
         return { amount: 0 };
       const persons = lines.careQualifyingPersons === 1 ? "one" : "two-plus";
       const cap = number(params, `expense-cap-${persons}`, "USD/year");
-      const basis = Math.min(
-        Math.round(lines.careNetExpenses),
-        lines.careEarnedIncomeLimit,
-        Math.max(0, cap - lines.careExcludedBenefits),
-      );
+      const basis =
+        lines.careExpenseBasis ??
+        Math.min(
+          Math.round(lines.careNetExpenses),
+          lines.careEarnedIncomeLimit,
+          Math.max(0, cap - lines.careExcludedBenefits),
+        );
+      if (!Number.isFinite(basis))
+        throw new CoverageError(
+          "careExpenseBasis",
+          "Schedule DC needs the Form 2441 expense basis. See https://github.com/yuorme/tax-visualizer/issues/693.",
+        );
       const excess = Math.max(
         0,
         Math.round(federal.adjustedGrossIncome) - number(params, "federal-full-rate-agi-through", "USD/year"),

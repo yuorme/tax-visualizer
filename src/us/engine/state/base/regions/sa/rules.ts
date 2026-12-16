@@ -1,6 +1,7 @@
 import { attainedAge, federallyClaimable } from "../../../../../contracts/household.ts";
 import type { StateTaxBase } from "../../../../../contracts/stages.ts";
 import { rows } from "../../../../federal/parameters.ts";
+import { filedCareBasisLimit, hasForm2441Lines } from "../../../credits/form-2441-match.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import { applyCareRange } from "../../care-deductions.ts";
 import {
@@ -245,9 +246,19 @@ export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
   const lesser = retirement
     ? Math.max(0, Math.min(...retirement.columns.map(c => c.agi)))
     : Math.min(...input.workers.map(w => w.federalIncomeWages));
-  const care = context.programs.some(rule => rule.program === "md-dependent-care-subtraction-v2")
-    ? (federalLines(input).additionalLines.careExpenseBasis ?? 0)
-    : 0;
+  const worksheet = federalLines(input).additionalLines;
+  const subtractCare = context.programs.some(rule => rule.program === "md-dependent-care-subtraction-v2");
+  if (
+    subtractCare &&
+    hasForm2441Lines(worksheet) &&
+    worksheet.careExpenseBasis === undefined &&
+    filedCareBasisLimit(input, context.options.federalData) > 0
+  )
+    throw new CoverageError(
+      "careExpenseBasis",
+      "Maryland Form 502 needs Form 2441 line 6 for the care subtraction. See https://github.com/yuorme/tax-visualizer/issues/693.",
+    );
+  const care = subtractCare ? (worksheet.careExpenseBasis ?? 0) : 0;
   let twoIncome = joint ? Math.round(Math.min(lesser, number(p, "two-income-subtraction-cap", "USD/year"))) : 0;
   if (joint && care > 0) {
     // Worksheet 13D attributes line 9 to its payer. The lowest line 14 charges it all to the lower earner.

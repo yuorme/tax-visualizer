@@ -14,6 +14,7 @@ import type {
 } from "../../contracts/stages.ts";
 import type { CoverageGap, Covered, Evidence, FilingStatus, ResolvedInput } from "../../contracts/values.ts";
 import type { FederalData } from "../../data/schema.ts";
+import { careEarnings, deemedCareAdults } from "../federal/care.ts";
 import { calculateFederal, calculateFederalProvisional } from "../federal/index.ts";
 import { CoverageError, covered, group, number, positive, program, rows } from "../federal/parameters.ts";
 import type { NontaxableBenefitBound } from "../federal/seniors.ts";
@@ -722,6 +723,33 @@ function sameElectionOutcome(a: ScoredElection, b: ScoredElection): boolean {
   );
 }
 
+// A higher-tax itemization may need line 9a even though standard line 11 is fixed. For one
+// wageless qualifying spouse, the month count exhausts the possible earnings on these returns.
+function sameWinnerAcrossCareMonths(inputs: ElectionInputs, winner: ScoredElection) {
+  if (!["US-KS", "US-NE", "US-NM", "US-OH", "US-MD", "US-DC"].includes(inputs.data.jurisdiction)) return false;
+  const unit = inputs.scenario.filingUnit;
+  const care = unit.dependentCare;
+  if (!care || care.deemedEarningsMonths || unit.adults.length !== 2) return false;
+  const { eligible } = deemedCareAdults(unit);
+  if (eligible.length !== 1) return false;
+  const [adult] = eligible;
+  const worker = inputs.workers.find(w => w.workerId === adult.id);
+  if (!worker || careEarnings(unit, worker) !== 0) return false;
+  const rule = program(inputs.federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus);
+  const first = adult.careFullTimeStudent ? number(rule.params, "full-time-student-minimum-months", "months") : 1;
+  for (let count = first; count <= 12; count++) {
+    const deemedEarningsMonths = Array.from({ length: count }, (_, i) => ({
+      workerId: adult.id,
+      month: i + 1,
+      reason: adult.careFullTimeStudent ? ("student" as const) : ("incapable" as const),
+    }));
+    const filingUnit = { ...unit, dependentCare: { ...care, deemedEarningsMonths } };
+    const run = bestElection({ ...inputs, scenario: { ...inputs.scenario, filingUnit } });
+    if (run.gaps.length || !run.winner || !sameElectionOutcome(winner, run.winner)) return false;
+  }
+  return true;
+}
+
 function resolveNdMarriageV3(
   inputs: ElectionInputs,
   initial: ReturnType<typeof bestElection>,
@@ -788,6 +816,13 @@ export function selectElection(inputs: Inputs): Covered<ScoredElection> {
   };
   const initial = bestElection(electionInputs);
   const { winner, gaps } = initial;
+  if (
+    winner &&
+    gaps.length &&
+    gaps.every(g => g.path === "deemedEarningsMonths") &&
+    sameWinnerAcrossCareMonths(electionInputs, winner)
+  )
+    return { status: "complete", value: winner };
   // A Virginia dependent can itemize away both income taxes. With no EITC,
   // the unresolved standard deduction cannot improve on that zero.
   if (

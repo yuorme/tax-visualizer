@@ -60,7 +60,8 @@ function oregon({ input, federalData }: CreditEnvironment, params: Fields) {
       "or-working-family-dependent-care",
       "Confirm school-related care and complete Oregon's student worksheet if applicable.",
     );
-  const lines = careWorksheet(input, federalData, ["careNetExpenses", "careEarnedIncomeLimit"]);
+  // Oregon recomputes the earnings limit below, excluding student supplements.
+  const lines = careWorksheet(input, federalData, ["careNetExpenses"]);
   if (!lines.careNetExpenses && !excluded) return 0;
   if (!care?.persons.length || !federalData)
     careGap("or-working-family-dependent-care", "Identify the qualifying people and expenses for Schedule OR-WFHDC.");

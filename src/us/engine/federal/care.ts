@@ -96,6 +96,13 @@ export function careEarnings(unit: FilingUnit, worker: WorkerWageBases) {
   return decimalSum(worker.federalIncomeWages, unit.adults.find(a => a.id === worker.workerId)?.disabilityLine1h ?? 0);
 }
 
+export function deemedCareAdults(unit: FilingUnit) {
+  const incapable = new Set(
+    unit.dependentCare?.persons.filter(p => p.incapableOfSelfCare && p.residenceTestMet !== false).map(p => p.personId),
+  );
+  return { incapable, eligible: unit.adults.filter(a => a.careFullTimeStudent || incapable.has(a.id)) };
+}
+
 export function careEarningsBounds(
   unit: FilingUnit,
   workers: readonly WorkerWageBases[],
@@ -110,10 +117,7 @@ export function careEarningsBounds(
     personCount === 1 ? "one-person" : "two-or-more-persons",
     "USD/month",
   );
-  const incapable = new Set(
-    care?.persons.filter(p => p.incapableOfSelfCare && p.residenceTestMet !== false).map(p => p.personId),
-  );
-  const eligible = unit.adults.filter(a => a.careFullTimeStudent || incapable.has(a.id));
+  const { incapable, eligible } = deemedCareAdults(unit);
   const limits = workers.map(worker => {
     const earnings = careEarnings(unit, worker);
     if (months)
@@ -142,6 +146,16 @@ export function careEarningsBounds(
   return { lower, upper };
 }
 
+function missingMonths(unit: FilingUnit, issue: number) {
+  return new CoverageError(
+    "deemedEarningsMonths",
+    (unit.dependentCare?.deemedEarningsMonths
+      ? "Complete the monthly pay or month reason that affects the care expense basis."
+      : "Enter the full list of qualifying student or incapacity months to determine the care expense basis.") +
+      ` See https://github.com/yuorme/tax-visualizer/issues/${issue}.`,
+  );
+}
+
 export function careEarnedIncomeLimit(
   unit: FilingUnit,
   workers: readonly WorkerWageBases[],
@@ -152,14 +166,7 @@ export function careEarnedIncomeLimit(
   issue = 669,
 ) {
   const { lower, upper } = careEarningsBounds(unit, workers, personCount, params, reason);
-  if (Math.min(lower, expenseLimit) !== Math.min(upper, expenseLimit))
-    throw new CoverageError(
-      "deemedEarningsMonths",
-      (unit.dependentCare?.deemedEarningsMonths
-        ? "Complete the monthly pay or month reason that affects the care expense basis."
-        : "Enter the full list of qualifying student or incapacity months to determine the care expense basis.") +
-        ` See https://github.com/yuorme/tax-visualizer/issues/${issue}.`,
-    );
+  if (Math.min(lower, expenseLimit) !== Math.min(upper, expenseLimit)) throw missingMonths(unit, issue);
   // When the expense ceiling binds, the lower bound suffices. States with a different ceiling check their own basis.
   return lower;
 }
@@ -195,18 +202,24 @@ export function form2441(
   const expenses = eligibleExpenses ?? section21Expenses(unit, params);
   if (!expenses.length) return;
   const { netExpenses, excluded, expenseLimit } = careExpenseLimit(unit, expenses, params);
-  const earnings =
-    legacy?.earnedIncomeLimit ?? careEarnedIncomeLimit(unit, workers, expenses.length, params, expenseLimit);
-  const basis = Math.min(expenseLimit, earnings);
+  const saved = legacy?.earnedIncomeLimit;
+  const { lower, upper } =
+    saved === undefined ? careEarningsBounds(unit, workers, expenses.length, params) : { lower: saved, upper: saved };
+  const basis = Math.min(expenseLimit, lower);
+  const maximumBasis = Math.min(expenseLimit, upper);
   const rate = applicableCareRate(Math.round(agi), unit.filingStatus, params);
   const tentative = Math.round(decimalProduct(basis, rate));
+  const maximumTentative = Math.round(decimalProduct(maximumBasis, rate));
+  // Lines 6, 9a and 11 are monotone. Rounding or the liability limit can settle a later line first.
+  const allowed = Math.min(tax, tentative);
+  if (allowed !== Math.min(tax, maximumTentative)) throw missingMonths(unit, 669);
   return {
     careQualifyingPersons: expenses.length,
     careNetExpenses: netExpenses,
     careExcludedBenefits: excluded,
-    careEarnedIncomeLimit: earnings,
-    careExpenseBasis: basis,
-    careTentativeCredit: tentative,
-    dependentCareCredit: Math.min(tax, tentative),
+    ...(lower === upper && { careEarnedIncomeLimit: lower }),
+    ...(basis === maximumBasis && { careExpenseBasis: basis }),
+    ...(tentative === maximumTentative && { careTentativeCredit: tentative }),
+    dependentCareCredit: allowed,
   };
 }

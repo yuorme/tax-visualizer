@@ -5,6 +5,7 @@ import { type Fields, program as federalProgram } from "../../federal/parameters
 import { earnedIncomeCredit, eitcTableAmount } from "../../federal/tables.ts";
 import { decimalProduct, decimalSum } from "../../wage-arithmetic.ts";
 import { dcBillReason, needsDcNetBill } from "../dc/property.ts";
+import { nonrefundableCareMatch } from "./form-2441-match.ts";
 import {
   amount,
   byStatus,
@@ -229,8 +230,13 @@ export const districtCredits: CreditRegistry = {
     scope: "state-unit",
     calculate: (environment, { params }) => {
       const { input } = environment;
-      const tentative = federalLines(input).additionalLines.careTentativeCredit ?? 0;
-      const award = Math.round(decimalProduct(tentative, percentage(params, "federal-credit-percent")));
+      const match = nonrefundableCareMatch(
+        environment,
+        "careTentativeCredit",
+        percentage(params, "federal-credit-percent"),
+      );
+      if (match.unresolvedEntitlement) return match;
+      const award = match.amount;
       // D-40 line 21 permits any split on one return. Fill the first spouse's liability, then the other's.
       if (!award || input.base.adultIds.length === input.filingUnit.adults.length) return { amount: award };
       const firstAdult = input.filingUnit.adults[0].id;
