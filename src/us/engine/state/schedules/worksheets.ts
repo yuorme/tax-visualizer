@@ -27,11 +27,33 @@ export function recaptureTax(p: Program, input: ScheduleInput): Amounts {
   const params = p.params;
   const income = input.base.taxableIncome;
   const agi = input.base.adjustedGrossIncome;
-  const scheduleTax = bracketTax(params.brackets, income);
+  // The IT-201 table matches the midpoint of every first-bracket band, including its three short rows.
+  const rule = rows(params["recapture-rules"]).find(rule => income <= number(rule["taxable-through"]));
+  let basis = income;
+  if (
+    p.program === "ny-schedule-recapture-v2" &&
+    input.filingUnit.adults.some(a => a.annualQualifyingPension) &&
+    income < number(rows(params.brackets)[1].from) &&
+    rule &&
+    agi <= number(rule["agi-over"])
+  ) {
+    const table = fields(params["first-bracket-table"]);
+    const first = number(table["zero-through-exclusive"]);
+    const second = number(table["second-through-exclusive"]);
+    const width = number(table.width);
+    basis =
+      income < first
+        ? first / 2
+        : income < second
+          ? (first + second) / 2
+          : income < width
+            ? (second + width) / 2
+            : midpoint(income, width);
+  }
+  const scheduleTax = bracketTax(params.brackets, basis);
   if (agi > number(params["agi-flat-tax-over"])) {
     return { scheduleTax, recapture: income * rate(params["agi-flat-tax-rate"]) - scheduleTax, surcharges: 0 };
   }
-  const rule = rows(params["recapture-rules"]).find(rule => income <= number(rule["taxable-through"]));
   if (!rule || agi <= number(rule["agi-over"])) return { scheduleTax, recapture: 0, surcharges: 0 };
   const width = number(params["recapture-width"]);
   if (width <= 0) throw new ScheduleGap("Recapture width must be positive");

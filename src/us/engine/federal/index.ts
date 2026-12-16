@@ -73,6 +73,24 @@ export const calculateFederal = (
         "Confirm federal claimability separately from the Ohio exemption (#664)",
       );
     const wages = totalIncomeWages(workers);
+    // Employer disability retirement is already included in gross pension receipts. Form 1040 line 1h
+    // changes earned income through minimum retirement age without changing AGI or the payroll ledger.
+    const earnedIncome = decimalSum(
+      wages,
+      ...filingUnit.adults.map(a => {
+        if ((a.nyDisabilityPay || a.nyDisabilityLine5) && a.disabilityLine1h === undefined)
+          throw new CoverageError(
+            "disabilityLine1h",
+            "Enter disability pay through minimum retirement age on Form 1040 line 1h, or zero (#696)",
+          );
+        if (a.disabilityLine1h && !a.disabilityPayrollExempt)
+          throw new CoverageError(
+            "disabilityPayrollExempt",
+            "Confirm disability pay is exempt from payroll taxes. Taxable sick pay needs separate payroll facts (#696)",
+          );
+        return a.disabilityLine1h ?? 0;
+      }),
+    );
     const wagesAndPensions = decimalSum(wages, ...filingUnit.adults.map(a => a.annualQualifyingPension ?? 0));
     const baseAgi = decimalSum(
       wagesAndPensions,
@@ -124,7 +142,7 @@ export const calculateFederal = (
         Math.max(0, amtTaxableExcess - amtRateBoundary) * number(amt, "upper-rate", "fraction");
       const alternativeMinimumTax = Math.max(0, tentativeMinimumTax - regular);
       const taxBeforeCredits = regular + alternativeMinimumTax;
-      const earned = earnedIncomeCredit(filingUnit, wages, agi, data);
+      const earned = earnedIncomeCredit(filingUnit, earnedIncome, agi, data);
       const employeeFica = () => {
         const payroll = calculateFederalPayroll({ filingUnit, workers, data });
         // Schedule 8812 line 21 consumes only these employee taxes, not unrelated payroll programs.
@@ -149,7 +167,7 @@ export const calculateFederal = (
         earned,
         employeeFica,
         data,
-        wages,
+        earnedIncome,
       );
       const nonrefundableCredits =
         (care?.dependentCareCredit ?? 0) +
@@ -185,7 +203,7 @@ export const calculateFederal = (
           ...(refundableAmericanOpportunityCredit && { refundableAmericanOpportunityCredit }),
           ...(candidate.priorYearPropertyTaxRefund && { schedule1Line8z: proxy.propertyTaxRecovery }),
           federalIncomeWages: wages,
-          earnedIncome: wages,
+          earnedIncome,
           saltCap: deduction.saltCap,
           medicalDeduction: deduction.medicalDeduction,
           ...(deduction.excludedPremiums && { excludedMedicalPremiums: deduction.excludedPremiums }),

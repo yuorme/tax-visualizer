@@ -1,15 +1,41 @@
+import { decimalSum } from "../../../../wage-arithmetic.ts";
+import { paRetirementCompensation } from "../../../local-income.ts";
 import { CoverageError, conformWages, makeBase, number, requireElection } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseFormula, StateBaseRuleWithCandidates } from "../../types.ts";
+import { filedRetirement } from "./retirement.ts";
 
-const calculate: StateBaseFormula = ({ input, options, program }: BaseRuleContext) => {
+const compensation: StateBaseFormula = ({ input, options, program }: BaseRuleContext) => {
   requireElection(input.elections.state, ["no-deduction"]);
   const conformity = { section125: true, traditional401k: false, roth401k: false };
-  const income = conformWages(input, conformity, "gross-wages");
-  const combined = makeBase(input, {
-    ...income,
-    deduction: number(program.params, "standard-deduction", "USD/year"),
-    exemptions: number(program.params, "personal-dependent-exemption", "USD/year"),
-  });
+  // Qualified retirement, railroad and Social Security are outside the compensation class.
+  // Include only amounts the earner identified as fully PA-taxable after cost recovery.
+  function compensationFor(workers: typeof input.workers) {
+    const income = conformWages({ ...input, workers }, conformity, "gross-wages");
+    if (program.program === "pa-resident-base-v2") {
+      const taxable = decimalSum(
+        ...input.filingUnit.adults
+          .filter(a => workers.some(w => w.workerId === a.id))
+          .map(a => paRetirementCompensation(a, input.jurisdictionInputs)),
+      );
+      if (taxable) {
+        income.additions = taxable;
+        income.adjustedGrossIncome = Math.round(
+          decimalSum(income.additions, ...workers.flatMap(w => [w.grossAnnualWages, -w.section125Reduction])),
+        );
+      }
+    }
+    return income;
+  }
+  const income = compensationFor(input.workers);
+  const combined = makeBase(
+    input,
+    {
+      ...income,
+      deduction: number(program.params, "standard-deduction", "USD/year"),
+      exemptions: number(program.params, "personal-dependent-exemption", "USD/year"),
+    },
+    income.additions ? { paTaxableRetirement: income.additions } : {},
+  );
   if (options.filing !== "separate-on-one-return") {
     return [
       {
@@ -31,7 +57,7 @@ const calculate: StateBaseFormula = ({ input, options, program }: BaseRuleContex
   const spouses = input.filingUnit.adults.map(adult => {
     const worker = input.workers.find(w => w.workerId === adult.id);
     if (!worker) throw new CoverageError("workers", "Missing adult wage base");
-    return conformWages({ ...input, workers: [worker] }, conformity, "gross-wages");
+    return compensationFor([worker]);
   });
   return input.filingUnit.adults.map((adult, i) => ({
     ...combined,
@@ -50,6 +76,8 @@ const calculate: StateBaseFormula = ({ input, options, program }: BaseRuleContex
     },
   }));
 };
+
+const calculate = filedRetirement(compensation, "paPension");
 
 /** The API's split selector groups two actual PA returns; it does not assert a PA combined-return form. */
 export const pennsylvania: StateBaseRuleWithCandidates = {

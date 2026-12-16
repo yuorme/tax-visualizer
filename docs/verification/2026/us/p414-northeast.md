@@ -650,3 +650,21 @@ The prior [#696](https://github.com/yuorme/tax-visualizer/issues/696) guard supp
 | VT | JR | #696 gap | 5,203.35 | 1,152.83 |
 | VT | SW | #696 gap | 40,922.93 | 36,922.93 |
 | VT | JW | #696 gap | 15,623.30 | 11,623.30 |
+
+## Batch 14a senior acceptance rows
+
+[Independent worksheets](p858.md) for [#858](https://github.com/yuorme/tax-visualizer/issues/858).
+SR and JR are the single and joint retirees. SW and JW are the working single and joint households.
+The [#696](https://github.com/yuorme/tax-visualizer/issues/696) guard previously withheld both tenures.
+All 16 signed annual USD totals agree to the cent, including Pennsylvania's $380 retired household rebates.
+
+| State | Profile | Before both | Owner | Renter |
+| --- | --- | --- | ---: | ---: |
+| NY | SR | #696 gap | 3,801.12 | 1,051.12 |
+| NY | JR | #696 gap | 4,265.12 | 1,515.12 |
+| NY | SW | #696 gap | 39,977.00 | 37,227.00 |
+| NY | JW | #696 gap | 15,652.18 | 12,902.18 |
+| PA | SR | #696 gap | 3,508.45 | 508.45 |
+| PA | JR | #696 gap | 3,995.38 | 995.38 |
+| PA | SW | #696 gap | 38,029.42 | 35,029.42 |
+| PA | JW | #696 gap | 15,606.85 | 12,606.85 |

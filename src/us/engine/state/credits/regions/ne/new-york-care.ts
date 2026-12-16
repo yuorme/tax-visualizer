@@ -1,5 +1,5 @@
 import { type FilingUnit, federallyClaimable } from "../../../../../contracts/household.ts";
-import { netCareExpense } from "../../../../federal/care.ts";
+import { careEarnings, netCareExpense } from "../../../../federal/care.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
@@ -75,7 +75,7 @@ export const newYorkCare: CreditRegistry = {
       const unit = input.filingUnit;
       if (unit.adults.some(federallyClaimable)) return { amount: 0 };
       // Section 606(c-2)(2)(C),(D) defines actual employee compensation, including for students.
-      const earnings = Math.round(Math.min(...input.workers.map(w => w.federalIncomeWages)));
+      const earnings = Math.round(Math.min(...input.workers.map(w => careEarnings(unit, w))));
       const agi = Math.round(input.base.adjustedGrossIncome);
       const age = number(params, "qualifying-child-age-under", "years");
       const halfYear = number(params, "ordinary-half-year-months", "months");
