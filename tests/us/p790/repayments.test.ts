@@ -183,17 +183,17 @@ test("either spouse's repayment qualifies for the deduction or the credit", () =
   }
 });
 
-test("an unknown zero-taxable Box 5 needs Box 5 unless the deduction is at most $3,000", () => {
+test("an unknown zero-taxable Box 5 needs the split only without a prior inclusion", () => {
   const unknown = (claim?: Claim) => {
     const s = single(undefined, claim);
     s.filingUnit.adults[0].socialSecurityBenefits = { gross: 1000, taxable: 0 };
     return s;
   };
   gap(unknown(), "filingUnit.adults[0].socialSecurityBenefits.nontaxable", box5Gap);
-  gap(
-    unknown({ includedInPriorIncome: 3000.01, priorTaxDecrease: 0 }),
-    "filingUnit.adults[0].socialSecurityBenefits.nontaxable",
-    box5Gap,
+  gap(unknown({ includedInPriorIncome: 3000.01 }), "filingUnit.excessBenefitRepayment.priorTaxDecrease", decreaseGap);
+  near(
+    lines(unknown({ includedInPriorIncome: 3000.01, priorTaxDecrease: 0 })).netIncomeTax,
+    golden.single.boundaryDeduction,
   );
   assert.equal(lines(unknown({ includedInPriorIncome: 3000 })).netIncomeTax, golden.single.withoutDeduction);
   // The path names the spouse and benefit kind whose split is missing.
@@ -257,7 +257,16 @@ test("state income tax destinations report the unverified state treatment", () =
     // Washington's paid-leave premium adds to the state-tax election, so only FL and NV match Texas exactly.
     if (home !== "US-WA") assert.equal(federalIncome(result), golden.texas.credit, home);
   }
-  for (const home of ["US-IN", "US-CO", "US-SC", "US-CA"] as const) {
+  for (const home of ["US-IN", "US-SC", "US-CA", "US-CO"] as const) {
+    const { incomeTax } = texas(home, claim);
+    assert.ok(
+      incomeTax.status === "complete" ||
+        (home === "US-CO" && incomeTax.gaps.every(g => g.path === "coPropertyRentHeat")),
+      home,
+    );
+    if (incomeTax.status === "complete") assert.equal(incomeTax.value.federal.additionalLines.claimOfRightCredit, 1500);
+  }
+  for (const home of ["US-CT", "US-UT"] as const) {
     const { incomeTax, tax } = texas(home, claim);
     assert.equal(tax.netYearlyTax, null, home);
     assert.ok(

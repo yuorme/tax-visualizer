@@ -59,7 +59,7 @@ test("Midwest batch 1 import hashes match the #596 review and #603 Kansas worksh
         file.path === "data/us/2026/midwest/KS.yaml"
           ? "#596 review, #603 K-40 worksheet, #669 care credits, #810 homestead refund and #823 K-40H advance default, #852 senior returns"
           : file.path.endsWith("/IL.yaml")
-            ? "#596 review; #813 senior returns"
+            ? "#596 review; #813 senior returns, #790 Schedule M line 15"
             : "#596 review";
       assert.equal("change" in file ? file.change : undefined, reason, file.path);
       changed.push(file.path);

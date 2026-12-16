@@ -16,6 +16,7 @@ export const rules: StateBaseRegistry = {
   "ia-resident-income-v3": iowa,
   "ia-resident-income-v4": iowa,
   "il-resident-income-v2": personalExemptions,
+  "il-resident-income-v3": personalExemptions,
   "mo-combined-return-v2": missouri,
   "federal-taxable-income-with-iowa-adjustments": federalTaxable,
   "agi-less-personal-exemptions": personalExemptions,
