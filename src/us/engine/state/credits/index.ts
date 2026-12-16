@@ -411,9 +411,9 @@ export function createStateCreditCalculator(
     });
   return input => {
     const { jurisdictionInputs: facts, filingUnit, data, quantities } = input;
-    if (["US-ME", "US-MA", "US-VT", "US-RI"].includes(data.jurisdiction))
+    if (["US-ME", "US-MA", "US-VT", "US-RI", "US-CT"].includes(data.jurisdiction))
       return priceNortheast(
-        data.jurisdiction,
+        data,
         filingUnit,
         quantities.tenure,
         quantities.housingSubsidyStatus,

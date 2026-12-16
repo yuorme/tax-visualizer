@@ -140,7 +140,7 @@ function calculateBar(
   const { jurisdiction } = data;
   const senior = filingUnit.adults.some(outsideWorkingAgeCoverage);
   const explicitGrossBill =
-    ["US-WI", "US-KY", "US-LA", "US-OK"].includes(jurisdiction) &&
+    ["US-WI", "US-KY", "US-LA", "US-OK", "US-CT"].includes(jurisdiction) &&
     scenario.home === jurisdiction &&
     scenario.homeOverrides?.propertyReliefAlreadyIncluded === false;
   const riDisabilityRelief =
@@ -384,6 +384,13 @@ function calculateBar(
     if (deduction.incomeTax.status === "incomplete" || lakeElectionTax(deduction.tax.lines) < lakeElectionTax(lines))
       return deduction;
   }
+  // A trial payment is net for the election only. Keep the user's original
+  // answer on a Connecticut or Rhode Island bill, including a fully offset one.
+  const pricedGrossBill =
+    (jurisdiction === "US-CT" || jurisdiction === "US-RI") &&
+    raw.annualOwnerTax.status === "available" &&
+    raw.annualOwnerTax.origin === "User-entered" &&
+    !raw.propertyReliefAlreadyIncluded;
   return {
     jurisdiction,
     // Keep the entered gross assessment visible to the editor. The property
@@ -391,7 +398,9 @@ function calculateBar(
     inputs:
       explicitGrossBill && inputs.annualOwnerTax.status === "missing"
         ? { ...inputs, annualOwnerTax: raw.annualOwnerTax }
-        : inputs,
+        : pricedGrossBill
+          ? { ...inputs, propertyReliefAlreadyIncluded: false }
+          : inputs,
     incomeTax,
     selectedElections:
       incomeTax.status === "complete" ? { status: "complete" as const, value: incomeTax.value.elections } : incomeTax,

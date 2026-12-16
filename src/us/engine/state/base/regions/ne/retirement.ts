@@ -87,6 +87,7 @@ export function filedRetirement(formula: StateBaseFormula, key: PensionKey): Sta
     const local = key === "paPension" && missingPaLocalPension(input.filingUnit, j);
     if (
       !(key === "ctPension" && input.filingUnit.adults.some(a => a.railroadEquivalentBenefits?.taxable)) &&
+      !(ctOrRi && input.quantities.tenure === "owner" && !j.propertyReliefAlreadyIncluded) &&
       !unknown &&
       !benefits &&
       !partial &&
@@ -99,7 +100,7 @@ export function filedRetirement(formula: StateBaseFormula, key: PensionKey): Sta
       // Hold the supplied federal lines and deduction pair fixed. Reconcile the
       // selected units together so refundable credits enter the score only once.
       const result = priceNortheast(
-        input.data.jurisdiction,
+        input.data,
         input.filingUnit,
         input.quantities.tenure,
         input.quantities.housingSubsidyStatus,

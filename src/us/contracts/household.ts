@@ -397,6 +397,8 @@ export const filingUnitSchema = z
     ctRenterGrant: nonnegativeSchema.optional(),
     ctRailroadRemainder: nonnegativeSchema.optional(),
     riPropertyClaim: z.enum(["eligible", "disabled", "ineligible"]).optional(),
+    riAdditionalMember: z.boolean().optional(),
+    riLandRent: nonnegativeSchema.optional(),
     riAdditionalIncome: nonnegativeSchema.optional(),
     riEligibleTax: nonnegativeSchema.optional(),
     riEligibleRent: nonnegativeSchema.optional(),

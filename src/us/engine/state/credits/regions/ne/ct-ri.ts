@@ -3,7 +3,7 @@ import { seniorResidenceExample } from "../../../../../data/senior-residences.ts
 import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { netBenefits } from "../../../base/regions/ne/retirement.ts";
-import { ctRelief } from "../../../northeast.ts";
+import { ctRelief, riLandEquivalent, riMultipleResidents } from "../../../northeast.ts";
 import { amount, CoverageError, federalLines, number, rows } from "../../shared.ts";
 import type { CreditComponentDefinition } from "../../types.ts";
 import { roundedPercentOf } from "./common.ts";
@@ -13,17 +13,20 @@ export const ctRenter: CreditComponentDefinition = {
   scope: "filing-unit",
   calculate({ input }, { params }) {
     const u = input.filingUnit;
-    if (input.quantities.tenure !== "renter") return { amount: 0 };
+    // The payment relates to last year's rental, even after a home purchase.
     if (u.ctRenterGrant !== undefined) return { amount: u.ctRenterGrant };
+    if (input.quantities.tenure !== "renter") return { amount: 0 };
     if (input.jurisdictionInputs.northeastLaunchClaims) {
       const residence = seniorResidenceExample("US-CT");
       if (residence?.priorRefundIncome !== undefined && u.adults.some(outsideWorkingAgeCoverage))
         return { amount: ctRelief(params, u, residence.priorRefundIncome), assumption: residence.renter };
       return { amount: 0 };
     }
-    // Prior disability and survivor awards can be entered at any age. A current
-    // Social Security statement alone is not evidence of either prior-year claim.
-    if (u.adults.some(outsideWorkingAgeCoverage))
+    // Section 12-170d tests the survivor's age at the end of the rental year.
+    // Current wages do not establish last year's income or survivor status.
+    if (
+      u.adults.some(a => outsideWorkingAgeCoverage(a) || a.age - 1 >= number(params, "surviving-spouse-age", "years"))
+    )
       throw new CoverageError(
         "ctRenterGrant",
         "Enter the Connecticut prior-year renter grant received, or zero, including any disability or survivor claim (#794)",
@@ -67,8 +70,8 @@ export const riProperty: CreditComponentDefinition = {
       r => income <= number(r, "income-through", "USD/year"),
     );
     if (!band) throw new CoverageError("income-share-through", "Missing RI-1040H income band");
-    const people = u.adults.length + u.dependents.filter(d => d.monthsInHome > 0).length;
-    const share = roundedPercentOf(income, number(band, people === 1 ? "one-person" : "two-plus-persons", "percent"));
+    const multiple = riMultipleResidents(u) ?? (best && !launch);
+    const share = roundedPercentOf(income, number(band, multiple ? "two-plus-persons" : "one-person", "percent"));
     const owner = input.quantities.tenure === "owner";
     const paid = owner
       ? amount(j.annualOwnerTax, "annualOwnerTax")
@@ -76,18 +79,16 @@ export const riProperty: CreditComponentDefinition = {
     const entered = owner ? u.riEligibleTax : u.riEligibleRent;
     const proxy = !owner && input.quantities.rentBasis === "acs-gross-rent-proxy";
     if (proxy && !launch && entered === undefined && best) return { amount: number(p, "credit-cap", "USD/year") };
-    if (
-      owner &&
-      entered !== undefined &&
-      entered > paid &&
-      j.annualOwnerTax.status === "available" &&
-      j.annualOwnerTax.value
-    )
-      throw new CoverageError("riEligibleTax", "Eligible property taxes exceed the owner bill");
-    const eligible = Math.round(entered ?? paid);
-    const tax = owner
-      ? Math.min(eligible, Math.round(paid))
-      : roundedPercentOf(eligible, number(p, "rent-tax-equivalent", "percent"));
+    // RI-1040H page 3 adds the rented-land equivalent only to line 2.
+    const land = owner ? riLandEquivalent(u, p) : 0;
+    const limit = decimalSum(paid, land);
+    if (owner && entered !== undefined && (entered > limit || entered < land))
+      throw new CoverageError(
+        "riEligibleTax",
+        "Check RI-1040H line 2 against the property bill and qualifying land rent",
+      );
+    const eligible = Math.round(entered ?? limit);
+    const tax = owner ? eligible : roundedPercentOf(eligible, number(p, "rent-tax-equivalent", "percent"));
     const credit = Math.min(number(p, "credit-cap", "USD/year"), Math.max(0, tax - share));
     if (proxy && !launch && entered === undefined && j.northeastClaimBound === "minimum") return { amount: 0 };
     return {

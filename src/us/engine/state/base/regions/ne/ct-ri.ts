@@ -12,29 +12,41 @@ function ctBenefits(input: StateBaseInput, p: Fields, agi: number) {
   if (!taxable || agi < number(p, "social-threshold", "USD/year")) return taxable;
   const facts = input.jurisdictionInputs;
   const bounds = netBenefits(input);
-  const net = Math.round(facts.northeastBenefitBound === "low" ? bounds.minimum : bounds.maximum);
   // CT-1040 page 24, A–F. Supported filing units use federal worksheet line 9.
-  const excess =
-    agi - taxable + roundProduct(net, number(p, "social-weight", "fraction")) - number(p, "social-base", "USD/year");
-  const retained = Math.min(
-    taxable,
-    roundShare(Math.max(0, Math.min(net, excess)), number(p, "social-retained", "percent"), 100),
-  );
+  function retainedAt(amount: number) {
+    const net = Math.round(amount);
+    const excess =
+      agi - taxable + roundProduct(net, number(p, "social-weight", "fraction")) - number(p, "social-base", "USD/year");
+    return Math.min(
+      taxable,
+      roundShare(Math.max(0, Math.min(net, excess)), number(p, "social-retained", "percent"), 100),
+    );
+  }
+  const low = retainedAt(bounds.minimum);
+  const high = retainedAt(bounds.maximum);
+  const retained = facts.northeastBenefitBound === "low" ? low : high;
   const railroad = Math.round(
     decimalSum(...input.filingUnit.adults.map(a => a.railroadEquivalentBenefits?.taxable ?? 0)),
   );
-  if (!railroad || !retained) return taxable - retained;
+  if (!railroad) return taxable - retained;
   if (railroad === taxable) return taxable;
-  // Line 43 excludes only the part not already removed on line 41.
+  // A supplied line 43 fixes the railroad portion retained after line 41.
+  // The remaining portion must fit within taxable SSA at both feasible ends.
+  const entered = input.filingUnit.ctRailroadRemainder;
+  if (entered !== undefined) {
+    const remainder = Math.round(entered);
+    const minimum = Math.max(low, remainder);
+    const maximum = Math.min(high, remainder + taxable - railroad);
+    if (remainder > railroad || minimum > maximum)
+      throw new CoverageError(
+        "ctRailroadRemainder",
+        "Check CT line 43 against railroad benefits remaining after line 41",
+      );
+    return taxable - (facts.northeastBenefitBound === "low" ? minimum : maximum) + remainder;
+  }
   const least = Math.max(0, railroad - (taxable - retained));
   const most = Math.min(railroad, retained);
-  const remainder = input.filingUnit.ctRailroadRemainder ?? (facts.northeastClaimBound === "maximum" ? most : least);
-  if (remainder < least || remainder > most)
-    throw new CoverageError(
-      "ctRailroadRemainder",
-      "Check CT line 43 against railroad benefits remaining after line 41",
-    );
-  return taxable - retained + Math.round(remainder);
+  return taxable - retained + (facts.northeastClaimBound === "maximum" ? most : least);
 }
 
 export function connecticutSubtraction(input: StateBaseInput, p: Fields) {

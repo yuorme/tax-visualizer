@@ -1245,16 +1245,15 @@ export function fieldsFor(
       });
     }
     if (includes("US-CT")) {
-      if (s.tenure === "renter")
-        numeric(
-          "ctRenterGrant",
-          "Connecticut renter grant received (USD)",
-          "money",
-          unit.ctRenterGrant,
-          undefined,
-          v => setOptional(unit, "ctRenterGrant", v),
-          "Enter the final payment for prior-year rent and utilities after any reductions, including disability or survivor relief. Enter zero for no grant. An unedited launch rental uses the assumed prior claim.",
-        );
+      numeric(
+        "ctRenterGrant",
+        "Connecticut renter grant received (USD)",
+        "money",
+        unit.ctRenterGrant,
+        undefined,
+        v => setOptional(unit, "ctRenterGrant", v),
+        "Enter the final payment for prior-year rent and utilities, including disability or survivor relief, even if you now own. Enter zero for no grant. An unedited launch rental uses the assumed prior claim. Owners default to no prior grant.",
+      );
       if (
         adults.some(a => a.railroadEquivalentBenefits?.taxable) &&
         adults.some(a => a.socialSecurityBenefits?.taxable)
@@ -1298,15 +1297,36 @@ export function fieldsFor(
         "Include other residents’ income, untaxed pension amounts, assistance and other unreported line 32 receipts. Enter zero if none.",
       );
       const owner = s.tenure === "owner";
+      choice(
+        "riAdditionalMember",
+        "Other RI-1040H household members",
+        unit.riAdditionalMember?.toString(),
+        s.seniorResidence ? "No" : "Unknown",
+        yesNo,
+        v => setOptional(unit, "riAdditionalMember", v === "" ? undefined : v === "true"),
+        "Did anyone outside this return share your household during the year, even with no income? Exclude contracted tenants and boarders. We already count both spouses and listed dependents who lived with you.",
+      );
+      if (owner)
+        numeric(
+          "riLandRent",
+          "RI-1040H annual rent for land under your home (USD)",
+          "money",
+          unit.riLandRent,
+          undefined,
+          v => setOptional(unit, "riLandRent", v),
+          "Enter qualifying land rent after assistance if you own a taxable home or trailer on leased land. Leave blank for no land rent. This affects line 2 only.",
+        );
       const key = owner ? "riEligibleTax" : "riEligibleRent";
       numeric(
         key,
-        owner ? "RI-1040H eligible property tax (USD)" : "RI-1040H eligible annual rent (USD)",
+        owner ? "RI-1040H line 2 including land rent equivalent (USD)" : "RI-1040H eligible annual rent (USD)",
         "money",
         unit[key],
         undefined,
         v => setOptional(unit, key, v),
-        "Enter only your household’s share after public assistance. Exclude furnishings and utilities. Blank with an eligible claim confirms the full entered payment.",
+        owner
+          ? "Enter line 2 after ownership and aid adjustments, including the land rent equivalent. Leave blank to use the full property bill plus the qualifying land rent equivalent."
+          : "Enter only your household’s share after public assistance. Exclude furnishings and utilities. Blank with an eligible claim confirms the full entered payment.",
       );
     }
     if (includes("US-ME")) {

@@ -165,7 +165,10 @@ export function resolveSeniorProperty(
   }
   if (data.jurisdiction === "US-MN" && inputs.mnHomesteadRefundReceived && bill.origin === "User-entered")
     return inputs;
-  if (["US-DE", "US-MD", "US-VA", "US-WV"].includes(data.jurisdiction) && bill.origin === "User-entered")
+  if (
+    ["US-DE", "US-MD", "US-VA", "US-WV", "US-CT", "US-RI"].includes(data.jurisdiction) &&
+    bill.origin === "User-entered"
+  )
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   const residence = assumedOwnerResidence(scenario, data.jurisdiction);
   let schoolEligible: boolean | undefined = false;
@@ -353,8 +356,6 @@ export function resolveSeniorProperty(
         "US-VT",
         "US-NY",
         "US-PA",
-        "US-CT",
-        "US-RI",
       ].includes(data.jurisdiction)
     )
       return { ...inputs, propertyReliefAlreadyIncluded: true };
@@ -409,7 +410,7 @@ export function priceSeniorElection(
       }));
     if (age && age.status === "incomplete") return age;
     return priceNortheast(
-      data.jurisdiction,
+      data,
       scenario.filingUnit,
       scenario.tenure,
       scenario.housingSubsidyStatus,

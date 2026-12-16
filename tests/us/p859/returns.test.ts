@@ -3,6 +3,7 @@ import test from "node:test";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateBase, stateBaseCandidates } from "../../../src/us/engine/state/base/index.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { ctRelief } from "../../../src/us/engine/state/northeast.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
@@ -11,6 +12,7 @@ import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { complete as covered, input } from "../p6c-sc/helpers.ts";
 import { child, complete, household, year } from "../p414-midwest/production.ts";
 import golden from "./returns.json" with { type: "json" };
+import review from "./review.json" with { type: "json" };
 
 const profiles = loadProfiles(2026).profiles;
 const data = (s: UsScenario) => ({ ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) });
@@ -42,6 +44,7 @@ function filed(s: UsScenario, income: number) {
       tenure: s.tenure,
       homeValue: s.household.homeValue,
       ownerTax: s.homeOverrides?.annualPropertyBill,
+      annualRent: (s.household.monthlyQualifyingRent ?? 0) * 12,
     },
     year,
   );
@@ -130,6 +133,11 @@ for (const code of ["US-CT", "US-RI"] as const) {
       const s = household(code, { status: joint, wages: [80000, 0], adultAge: 68 });
       s.filingUnit.adults[i].claimableAsDependent = true;
       gap(s, /dependent/i);
+      const f = filed(parseScenario(s), 80000);
+      for (const r of [calculateStateBase(f), stateBaseCandidates(f)]) {
+        assert.equal(r.status, "incomplete");
+        assert.equal(r.gaps[0].path, "claimableAsDependent");
+      }
     }
   });
   test(`${code} saved claims and owner overrides`, () => {
@@ -152,10 +160,12 @@ for (const code of ["US-CT", "US-RI"] as const) {
     assert.equal(result(s).tax("property"), 600);
     bill.propertyReliefAlreadyIncluded = false;
     gap(s, /annualPropertyBill/);
-    for (const amount of [0, 15, 16]) {
+    for (const amount of [0, 15, 16, 26]) {
       bill.annualPropertyBill = amount;
-      if (amount === 16) gap(s, /annualPropertyBill/);
+      if (amount === 26 || (amount === 16 && code === "US-RI")) gap(s, /annualPropertyBill/);
       else assert.equal(result(s).tax("property"), amount);
+      if (code === "US-CT" && (amount === 0 || amount === 16))
+        assert.equal(cents(result(parseScenario(s)).bar.tax.netYearlyTax), amount ? 17376 : 17366);
     }
     delete s.seniorResidence;
     delete s.homeOverrides;
@@ -219,6 +229,240 @@ for (const code of ["US-CT", "US-RI"] as const) {
 
 function subtraction(s: UsScenario, agi: number) {
   return covered(calculateStateBase(filed(s, agi)))[0].subtractions;
+}
+
+const credits = createStateCreditCalculator({ federalData: year.federal });
+function filedCredit(s: UsScenario, income: number, liability = 0) {
+  const f = filed(s, income);
+  f.jurisdictionInputs.propertyReliefAlreadyIncluded = s.homeOverrides?.propertyReliefAlreadyIncluded ?? true;
+  return credits({ ...f, schedule: { ...f.schedule, taxBeforeCredits: liability, scheduleTax: liability } });
+}
+const saved = (s: UsScenario) => parseScenario(JSON.parse(JSON.stringify(s)));
+function edit(s: UsScenario, id: string, value: string) {
+  const field = fieldsFor("Home", s, view).find(f => f.id === id);
+  assert.ok(field?.set, id);
+  field.set(value);
+}
+
+test("CT prior December survivor age and younger disability payment", () => {
+  const s = household("US-CT", { wages: [30000], adultAge: 50 });
+  const a = s.filingUnit.adults[0];
+  a.januaryFirstBirthday = true;
+  assert.equal(result(saved(s)).credit("ct-senior-disabled-renter"), 0);
+  a.age = 51;
+  gap(saved(s), /ctRenterGrant/);
+  a.age = 40;
+  s.filingUnit.ctRenterGrant = 500;
+  assert.equal(result(saved(s)).credit("ct-senior-disabled-renter"), 500);
+  assert.equal(covered(filedCredit(s, 30000)).netIncomeTax, -500);
+});
+
+for (const path of ["household", "saved", "filed", "editor"])
+  test(`CT survivor renter needs the prior payment, ${path}`, () => {
+    const s = household("US-CT", { wages: [30000], adultAge: 55 });
+    if (path === "editor") {
+      edit(s, "ctRenterGrant", "0");
+      assert.equal(result(saved(s)).bar.tax.netYearlyTax, 4229);
+      edit(s, "ctRenterGrant", "");
+    }
+    if (path === "filed") {
+      const tax = filedCredit(saved(s), 30000);
+      assert.equal(tax.status, "incomplete");
+      assert.equal(tax.gaps[0].path, "ctRenterGrant");
+    } else gap(path === "household" ? s : saved(s), /ctRenterGrant/);
+  });
+
+test("RI net tax and line 2 can establish a fixed total even with a gross bill", () => {
+  const s = household("US-RI", {
+    wages: [0],
+    adultAge: 70,
+    tenure: "owner",
+    overrides: { annualPropertyBill: 500, propertyReliefAlreadyIncluded: false },
+  });
+  Object.assign(s.filingUnit, { riPropertyClaim: "eligible", riAdditionalIncome: 0 });
+  assert.equal(result(saved(s)).bar.tax.netYearlyTax, 0);
+  assert.equal(covered(filedCredit(s, 0)).netIncomeTax, -500);
+  s.filingUnit.riLandRent = 900;
+  s.filingUnit.riEligibleTax = 680;
+  assert.equal(result(saved(s)).bar.tax.netYearlyTax, -180);
+  s.filingUnit.riEligibleTax = 650;
+  gap(saved(s), /annualPropertyBill/);
+  assert.equal(filedCredit(s, 0).status, "incomplete");
+});
+
+for (const home of ["US-CT", "US-RI"] as const)
+  test(`${home} gross bill stays marked gross in the editor after pricing`, () => {
+    const s = household(home, {
+      wages: [60000],
+      adultAge: home === "US-CT" ? 35 : 70,
+      tenure: "owner",
+      overrides: { annualPropertyBill: 6000, propertyReliefAlreadyIncluded: false },
+    });
+    for (const bill of [6000, 10]) {
+      assert.ok(s.homeOverrides);
+      s.homeOverrides.annualPropertyBill = bill;
+      const bar = calculateHousehold(saved(s), data(s)).results[0];
+      assert.equal(bar.inputs.propertyReliefAlreadyIncluded, false);
+      assert.equal(bar.tax.eligibleForRanking, bill === 10);
+    }
+  });
+
+test("CT line 43 also limits the high endpoint when SSA is the smaller share", () => {
+  const s = household("US-CT", { wages: [80000], adultAge: 70 });
+  Object.assign(s.filingUnit.adults[0], {
+    socialSecurityBenefits: { gross: 1000, taxable: 500 },
+    railroadEquivalentBenefits: { gross: 10000, taxable: 8000 },
+  });
+  s.filingUnit.ctRenterGrant = 0;
+  s.filingUnit.ctRailroadRemainder = 2000;
+  assert.equal(subtraction(saved(s), 88500), 8000);
+  assert.equal(base(s).adjustedGrossIncome, 80500);
+  s.filingUnit.ctRailroadRemainder = 1999;
+  gap(s, /ctRailroadRemainder/);
+});
+
+for (const [age, wage, bill, total] of review.ct.grants) {
+  for (const path of ["household", "saved", "filed", "editor"])
+    test(`CT prior grant at ${age} with bill ${bill}, ${path}`, () => {
+      const s = household("US-CT", {
+        wages: [wage],
+        adultAge: age,
+        tenure: bill ? "owner" : "renter",
+        overrides: bill ? { annualPropertyBill: bill } : {},
+      });
+      if (path === "editor") edit(s, "ctRenterGrant", "500");
+      else s.filingUnit.ctRenterGrant = 500;
+      if (path === "filed") {
+        const tax = covered(filedCredit(saved(s), wage));
+        assert.equal(tax.netIncomeTax, -500);
+        assert.equal(tax.returnLines.incomeTaxAfterCredits, 0);
+        return;
+      }
+      const r = result(path === "household" ? s : saved(s));
+      assert.equal(r.credit("ct-senior-disabled-renter"), 500);
+      assert.equal(cents(r.bar.tax.netYearlyTax), total);
+      if (path === "editor") {
+        edit(s, "ctRenterGrant", "");
+        assert.equal(saved(s).filingUnit.ctRenterGrant, undefined);
+      }
+    });
+}
+
+for (const [wage, gross, net, total] of review.ct.survivors) {
+  for (const path of ["household", "saved", "filed"])
+    test(`CT survivor gross ${gross}, ${path}`, () => {
+      const s = household("US-CT", {
+        wages: [wage],
+        adultAge: 55,
+        tenure: "owner",
+        overrides: { annualPropertyBill: gross, propertyReliefAlreadyIncluded: false },
+      });
+      if (path === "filed") assert.equal(filedCredit(s, wage, 1000).status, "incomplete");
+      else gap(path === "saved" ? saved(s) : s, /annualPropertyBill/);
+      s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: net, propertyReliefAlreadyIncluded: true };
+      assert.equal(cents(result(saved(s)).bar.tax.netYearlyTax), total);
+      assert.equal(covered(filedCredit(s, wage, 1000)).returnLines["credit:ct-property-tax-credit:applied"], 300);
+    });
+}
+
+for (const [age, wage, total] of review.ct.offset) {
+  for (const path of ["household", "saved", "filed"])
+    test(`CT Schedule 3 fully offsets gross at ${wage}, ${path}`, () => {
+      const s = household("US-CT", {
+        wages: [wage],
+        adultAge: age,
+        tenure: "owner",
+        overrides: { annualPropertyBill: 16, propertyReliefAlreadyIncluded: false },
+      });
+      if (path === "filed") {
+        const applied = covered(filedCredit(s, wage, 1000)).returnLines;
+        assert.equal(applied["credit:ct-property-tax-credit:applied"], 16);
+        assert.equal(filedCredit(s, wage, 0).status, "incomplete");
+        return;
+      }
+      assert.equal(cents(result(path === "saved" ? saved(s) : s).bar.tax.netYearlyTax), total);
+      assert.ok(s.homeOverrides);
+      s.homeOverrides.ctVehiclePropertyTaxPaid = [300];
+      gap(s, /annualPropertyBill/);
+    });
+}
+
+for (const path of ["household", "saved", "filed", "candidates"])
+  test(`CT line 43 constrains both repayment endpoints, ${path}`, () => {
+    const s = household("US-CT", { wages: [80000], adultAge: 70 });
+    Object.assign(s.filingUnit.adults[0], {
+      socialSecurityBenefits: { gross: 6002, taxable: 5101 },
+      railroadEquivalentBenefits: { gross: 4000, taxable: 3400 },
+    });
+    s.filingUnit.ctRenterGrant = 0;
+    s.filingUnit.ctRailroadRemainder = 2501;
+    const f = filed(saved(s), 88501);
+    if (path === "filed") assert.equal(subtraction(s, 88501), 8501);
+    else if (path === "candidates") assert.equal([...covered(stateBaseCandidates(f))][0].bases[0].subtractions, 8501);
+    else assert.equal(cents(result(path === "saved" ? saved(s) : s).bar.tax.netYearlyTax), review.ct.railroad);
+    s.filingUnit.ctRailroadRemainder = 2502;
+    gap(s, /ctRailroadRemainder/);
+    assert.equal(calculateStateBase(filed(s, 88501)).status, "incomplete");
+  });
+
+for (const path of ["household", "saved", "filed", "editor"]) {
+  test(`RI household members outside the return, ${path}`, () => {
+    const s = household("US-RI", { wages: [15000], adultAge: 66, entries: { monthlyQualifyingRent: 500 } });
+    const u = s.filingUnit;
+    Object.assign(u, { riPropertyClaim: "eligible", riAdditionalIncome: 0, riEligibleRent: 6000 });
+    for (const [extra, expected] of [
+      [true, review.ri.sibling],
+      [false, review.ri.alone],
+    ] as const) {
+      if (path === "editor") edit(s, "riAdditionalMember", String(extra));
+      else u.riAdditionalMember = extra;
+      if (path === "filed") assert.equal(covered(filedCredit(saved(s), 15000)).netIncomeTax, -expected[0]);
+      else {
+        const r = result(path === "household" ? s : saved(s));
+        assert.deepEqual([r.credit("ri-elderly-disabled-property"), cents(r.bar.tax.netYearlyTax)], expected);
+      }
+    }
+    if (path === "editor") edit(s, "riAdditionalMember", "");
+    else delete u.riAdditionalMember;
+    if (path === "filed") assert.equal(filedCredit(s, 15000).status, "incomplete");
+    else gap(saved(s), /riAdditionalMember/);
+    u.dependents = [child(20, { monthsInHome: 1, otherDependentCreditEligible: false })];
+    assert.equal(covered(filedCredit(saved(s), 15000)).netIncomeTax, -450);
+    assert.equal(result(s).credit("ri-elderly-disabled-property"), 450);
+    u.dependents[0].monthsInHome = 0;
+    gap(s, /riAdditionalMember/);
+  });
+
+  test(`RI owner on rented land and eligible-tax limit, ${path}`, () => {
+    const s = household("US-RI", {
+      wages: [0],
+      adultAge: 70,
+      tenure: "owner",
+      overrides: { annualPropertyBill: 500 },
+    });
+    const u = s.filingUnit;
+    Object.assign(u, { riPropertyClaim: "eligible", riAdditionalIncome: 0, riEligibleTax: 680 });
+    if (path === "editor") edit(s, "riLandRent", "900");
+    else u.riLandRent = 900;
+    if (path === "filed") assert.equal(covered(filedCredit(saved(s), 0)).netIncomeTax, -680);
+    else {
+      const r = result(path === "household" ? s : saved(s));
+      assert.equal(r.tax("property"), 500);
+      assert.deepEqual([r.credit("ri-elderly-disabled-property"), cents(r.bar.tax.netYearlyTax)], review.ri.land);
+    }
+    delete u.riEligibleTax;
+    assert.equal(result(s).credit("ri-elderly-disabled-property"), 680);
+    u.riEligibleTax = 681;
+    gap(saved(s), /riEligibleTax/);
+    assert.equal(filedCredit(s, 0).status, "incomplete");
+    if (path === "editor") edit(s, "riLandRent", "");
+    else delete u.riLandRent;
+    u.riEligibleTax = 501;
+    gap(saved(s), /riEligibleTax/);
+    assert.ok(s.homeOverrides);
+    s.homeOverrides.annualPropertyBill = 0;
+    gap(s, /riEligibleTax/);
+  });
 }
 
 test("CT pension bands and special pay", () => {
@@ -313,6 +557,8 @@ test("CT Schedule 3 and prior relief", () => {
   s.filingUnit.ctRenterGrant = 175;
   assert.equal(grant(), 175);
   s.tenure = "owner";
+  assert.equal(grant(), 175);
+  delete s.filingUnit.ctRenterGrant;
   assert.equal(grant(), 0);
   assert.equal(result(s).credit("ct-property-tax-credit"), 0);
   a.grossAnnualWages = 49500;
@@ -336,6 +582,11 @@ test("CT Schedule 3 and prior relief", () => {
   }
   assert.equal(ctRelief(owner, s.filingUnit, 30000, 1500), 450);
   assert.equal(ctRelief(owner, s.filingUnit, 30000, 500), 250);
+  const couple = household("US-CT", { wages: [0, 0], status: joint, adultAge: 66 });
+  for (const [income, credit, rebate] of review.ct.married) {
+    assert.equal(ctRelief(owner, couple.filingUnit, income, 5000), credit);
+    assert.equal(ctRelief(renter, couple.filingUnit, income), rebate);
+  }
 });
 
 test("RI Schedule M recipients and limits", () => {
@@ -410,6 +661,7 @@ test("RI 1040H eligibility and bands", () => {
       [2, two],
     ]) {
       u.dependents = members === 1 ? [] : [child(1)];
+      u.riAdditionalMember = false;
       u.riEligibleTax = share + 100;
       assert.equal(credit(), 100);
     }
