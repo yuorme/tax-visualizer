@@ -1894,7 +1894,7 @@ export function fieldsFor(
           },
           "Enter the part of the taxable railroad pension reported as disability wages, or zero if none. Include it in annual qualifying pension only once. Leave it out of employment wages and the separate Box 7 minus Box 8 amount.",
         );
-      if (s.home === "US-VA" || view.destination === "US-VA")
+      if (s.home === "US-VA" || view.destination === "US-VA") {
         numeric(
           `vaDisabilityIncome-${n}`,
           `Earner ${n} Virginia disability pay (USD)`,
@@ -1904,6 +1904,16 @@ export function fieldsFor(
           v => setOptional(adult, "vaDisabilityIncome", v),
           "Enter qualifying permanent and total disability pay before mandatory retirement already included in taxable wages or ordinary payments in lieu of wages. Exclude Social Security and other exempt benefits. Enter zero if none. Launch examples assume zero.",
         );
+        numeric(
+          `vaFuneralPremium-${n}`,
+          `Earner ${n} Virginia prepaid funeral insurance (USD)`,
+          "money",
+          adult.vaFuneralPremium,
+          undefined,
+          v => setOptional(adult, "vaFuneralPremium", v),
+          "Enter annual premiums paid for a prepaid funeral insurance policy covering this earner. Exclude reimbursements and amounts already deducted or credited elsewhere. Leave blank for none. Enter health premiums separately.",
+        );
+      }
       if (s.home === "US-WV" || view.destination === "US-WV") {
         choice(
           `wvDisabled-${n}`,

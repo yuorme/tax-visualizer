@@ -56,7 +56,9 @@ export function wvBillFloor(data: JurisdictionData, unit: FilingUnit, facts: Jur
   if (housing.status !== "available") return 0;
   const program = housing.programs.find(p => p.program === "wv-senior-citizens-property-tax-credit-v2");
   if (!program) return 0;
-  return wvHomestead(unit, program.params, facts) === false ? gross : Math.min(gross, facts.wvSctcTax ?? 0);
+  // Zero explicitly means no enrollment. An omitted answer leaves relief unresolved.
+  if (facts.wvSctcTax === 0 || wvHomestead(unit, program.params, facts) === false) return gross;
+  return Math.min(gross, facts.wvSctcTax ?? 0);
 }
 
 // Both household elections and returns with fixed federal lines compare the same missing facts.

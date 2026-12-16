@@ -156,12 +156,19 @@ export function filedAtlanticContext(
     const agi = Math.round(federalLines(input).adjustedGrossIncome);
     const single = input.filingUnit.filingStatus === "single";
     const de = input.data.jurisdiction === "US-DE";
+    function virginiaMayOweTax() {
+      if (!single || typeof rule === "function") return true;
+      const [base] = rule.calculate(least);
+      if (base.returnLines.belowFilingThreshold) return false;
+      // Form 760 line 10 is independent of the dependent standard deduction limit.
+      // Prove zero before counting any personal exemption or credit.
+      return base.election !== "itemized" || base.adjustedGrossIncome > base.deduction;
+    }
     // PIT-RES line 11 applies once on a single return. Form 502 status 6 uses
     // the ordinary single filing floor without the senior increment.
     const positive =
       input.data.jurisdiction === "US-VA"
-        ? !single ||
-          agi - virginiaRetirement(least, true).total >= byStatus(context.program.params, "filing-threshold", "single")
+        ? virginiaMayOweTax()
         : single
           ? de
             ? agi > delawareAdjustments(least).total
@@ -180,7 +187,7 @@ export function filedAtlanticContext(
   const gap =
     retirementGap(input.filingUnit, input.data, input.jurisdictionInputs) ??
     (allocation
-      ? { path: "incomeAllocation", reason: "Identify each spouse’s share of other filed income (#696)" }
+      ? { path: "incomeAllocation", reason: "Identify each spouse’s share of other filed income or losses (#696)" }
       : undefined);
   const { annualOwnerTax: bill, propertyReliefAlreadyIncluded: net } = input.jurisdictionInputs;
   const gross =
@@ -238,7 +245,9 @@ export function filedAtlanticContext(
         second - threshold,
         second - threshold + 1,
       ]);
-      for (const share of shares) if (share > 0 && share <= allocation) taxes.push(price(bound, bill, share));
+      for (const share of shares)
+        if (share && share >= Math.min(0, allocation) && share <= Math.max(0, allocation))
+          taxes.push(price(bound, bill, share));
     }
   }
   if (gap && Math.max(...taxes) - Math.min(...taxes) > materiality.annualTaxUsd)

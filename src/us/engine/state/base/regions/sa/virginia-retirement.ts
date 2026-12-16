@@ -93,13 +93,14 @@ export function virginiaRetirement(context: BaseRuleContext, claim: boolean, ele
     const deduction = ageAmount + pay;
     const worker = input.workers.find(w => w.workerId === a.id);
     if (
-      worker?.healthPremiumTreatment === "after-tax" &&
+      (worker?.healthPremiumTreatment === "after-tax" || a.vaFuneralPremium) &&
       attainedAge(a) >= number(program.params, "premium-age", "years") &&
       wage >= number(program.params, "premium-earned-minimum", "USD/year") &&
       federal.adjustedGrossIncome <= number(program.params, "premium-agi-limit", "USD/year")
     ) {
-      const paid = amount(worker.healthPremium, "healthPremium");
-      const allowed = Math.round(excess(paid, used));
+      const paid = worker?.healthPremiumTreatment === "after-tax" ? amount(worker.healthPremium, "healthPremium") : 0;
+      // Code 114 also covers the payer's own policy, outside the federal medical pool.
+      const allowed = Math.round(decimalSum(excess(paid, used), a.vaFuneralPremium ?? 0));
       used = excess(used, paid);
       premium += allowed;
       lines[`premiumDeduction:${a.id}`] = allowed;
@@ -129,7 +130,9 @@ export function unallocatedIncome({ input }: BaseRuleContext) {
     ...input.filingUnit.adults.map(a => a.annualQualifyingPension ?? 0),
     taxableBenefitTotal(input.filingUnit),
   );
-  return excess(Math.round(federalLines(input).adjustedGrossIncome), Math.round(reported));
+  const residual = Math.round(federalLines(input).adjustedGrossIncome) - Math.round(reported);
+  // Form 760 separates losses and adjustments too. Schedule M only adds other receipts.
+  return input.data.jurisdiction === "US-VA" ? residual : Math.max(0, residual);
 }
 
 export function westVirginiaRetirement(context: BaseRuleContext, earnedExclusion: number) {

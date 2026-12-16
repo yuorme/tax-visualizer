@@ -68,6 +68,7 @@ const workerSchema = z.strictObject({
   dePension: z.enum(["unclassified", "ordinary", "ineligible", "military", "railroad"]).optional(),
   deDisabled: z.boolean().optional(),
   vaDisabilityIncome: nonnegativeSchema.optional(),
+  vaFuneralPremium: nonnegativeSchema.optional(),
   vaPension: z.enum(["unclassified", "ordinary", "military", "railroad", "exempt"]).optional(),
   wvPension: z.enum(["unclassified", "ordinary", "military", "railroad", "public", "public-safety"]).optional(),
   wvDisabled: z.boolean().optional(),

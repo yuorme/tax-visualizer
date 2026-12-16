@@ -11,6 +11,7 @@ import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { inputFor, complete as value } from "../p6a-sa/helpers.ts";
 import { complete, household, year } from "../p414-midwest/production.ts";
 import g from "./review.json" with { type: "json" };
+import round2 from "./round2.json" with { type: "json" };
 
 const opts = { federalData: year.federal };
 function sample(home: "US-VA" | "US-WV", age: number, ...wages: number[]) {
@@ -38,13 +39,15 @@ function missing(s: UsScenario, path: RegExp) {
     assert.match(JSON.stringify(r.incomeTax), path);
   }
 }
-function filed(s: UsScenario, preliminary: boolean, extra = 0) {
+function filed(s: UsScenario, preliminary: boolean, extra = 0, itemize = false) {
   const adults = s.filingUnit.adults;
   const input = inputFor({
     jurisdiction: s.home,
     wages: adults.map(a => a.grossAnnualWages),
     premiums: adults.map(a => a.annualHealthPremium ?? 0),
     afterTax: true,
+    medical: s.household.annualUnreimbursedMedical,
+    ...(itemize && { federalElection: "itemized-sales-tax", stateElection: "itemized" }),
     preliminary,
     ownerTax: s.homeOverrides?.annualPropertyBill,
   });
@@ -300,15 +303,33 @@ test("VA 114 excludes the federally deducted portion and follows the payer", () 
     for (const b of bases(input)) assert.equal(b.returnLines["premiumDeduction:adult-0"], 2250);
   }
 });
-test("WV material gross bill on filed and saved returns, zero and positive receipts", () => {
+test("WV material gross bill on filed and saved returns, positive and unknown receipts", () => {
   const s = owner(70, 20000, 216, 200);
   assert.ok(s.homeOverrides);
   s.homeOverrides.propertyReliefAlreadyIncluded = false;
   missing(s, /annualPropertyBill/);
   for (const p of [true, false]) filedGap(filed(s, p), /annualPropertyBill/);
-  s.homeOverrides.wvSctcTax = 0;
+  delete s.homeOverrides.wvSctcTax;
+  missing(s, /wvSctcTax/);
+  for (const p of [true, false]) filedGap(filed(s, p), /wvSctcTax/);
+  s.filingUnit.adults[0].grossAnnualWages = 50000;
   missing(s, /annualPropertyBill/);
   for (const p of [true, false]) filedGap(filed(s, p), /annualPropertyBill/);
+});
+test("WV zero SCTC-A confirms the gross bill even for an eligible owner", () => {
+  const [bill, tax, signed] = round2.wvUnenrolled;
+  const s = owner(70, 20000, bill, 0);
+  assert.ok(s.homeOverrides);
+  s.homeOverrides.propertyReliefAlreadyIncluded = false;
+  total(s, signed);
+  assert.equal(run(s).tax("property"), bill);
+  for (const p of [true, false]) assert.equal(value(credits(filed(s, p))).netIncomeTax, tax);
+  // No enrollment still permits the independent HEPTC.
+  s.homeOverrides.annualPropertyBill = 1200;
+  assert.equal(run(s).credit("wv-homestead-excess-property-tax-credit"), 400);
+  for (const p of [true, false]) assert.equal(value(credits(filed(s, p))).netIncomeTax, tax - 400);
+  s.seniorResidence = "launch-2026";
+  total(s, signed + 1200 - bill - 400);
 });
 test("WV ineligible January birthday cannot reduce a gross bill", () => {
   const s = owner(64, 20000, 2000, 200);
@@ -339,4 +360,100 @@ test("WV omitted disability on a wage-only return remains material after a negat
   delete s.filingUnit.adults[0].wvDisabled;
   missing(s, /wvDisabled/);
   for (const p of [false, true]) filedGap(filed(s, p), /wvDisabled/);
+});
+
+test("VA joint filed losses need a spouse allocation only when material", () => {
+  const [taxable, endpoint, balanced] = round2.vaLoss;
+  const s = sample("US-VA", 68, 50000, 50000);
+  for (const p of [true, false]) {
+    const input = filed(s, p, -40000);
+    filedGap(input, /incomeAllocation/);
+    const separate = calculateStateBase(input, { ...opts, filing: "independent-returns" });
+    assert.equal(separate.status, "incomplete");
+    assert.match(JSON.stringify(separate), /incomeAllocation/);
+    input.jurisdictionInputs.saRetirementBound = "ordinary";
+    for (const share of [0, -20000, -40000]) {
+      input.jurisdictionInputs.vaFirstOtherIncome = share;
+      for (const b of bases(input)) assert.equal(b.taxableIncome, taxable);
+      assert.equal(value(credits(input)).netIncomeTax, share === -20000 ? balanced : endpoint);
+    }
+    for (const b of bases(filed(s, p, -1))) assert.equal(b.taxableIncome, 79039);
+  }
+});
+
+test("VA claimable itemizer owes only payroll when medical expenses exhaust income", () => {
+  const [federal, deduction, signed] = round2.vaDependent;
+  const s = sample("US-VA", 40, 12000);
+  s.filingUnit.adults[0].claimableAsDependent = true;
+  // inputFor computes the federal credit before the dependent flag is copied over.
+  function dependent(p: boolean, itemize: boolean) {
+    const input = filed(s, p, 0, itemize);
+    federalLines(input).earnedIncomeCredit = 0;
+    return input;
+  }
+  s.household.annualUnreimbursedMedical = 21000;
+  total(s, signed);
+  for (const p of [true, false]) {
+    const input = dependent(p, true);
+    assert.equal(federalLines(input).additionalLines.medicalDeduction, federal);
+    for (const b of bases(input)) {
+      assert.equal(b.deduction, deduction);
+      assert.equal(b.taxableIncome, 0);
+    }
+    filedGap(dependent(p, false), /claimableAsDependent/);
+  }
+  s.household.annualUnreimbursedMedical = 13200;
+  total(s, signed);
+  s.household.annualUnreimbursedMedical = 12000;
+  missing(s, /claimableAsDependent/);
+  for (const p of [true, false]) filedGap(dependent(p, true), /claimableAsDependent/);
+});
+
+test("VA code 114 covers the payer's prepaid funeral policy separately from medical premiums", () => {
+  const [taxable, tax, signed] = round2.vaFuneral;
+  const s = sample("US-VA", 66, 30000);
+  const a = s.filingUnit.adults[0];
+  a.vaFuneralPremium = 5000;
+  total(s, signed);
+  for (const p of [true, false]) {
+    const input = filed(s, p);
+    for (const b of bases(input)) assert.equal(b.taxableIncome, taxable);
+    assert.equal(value(credits(input)).netIncomeTax, tax);
+  }
+  a.vaFuneralPremium = 4999.5;
+  assert.equal(run(s).income.stateReturn.bases[0].taxableIncome, taxable);
+  a.vaFuneralPremium = 5000;
+  a.age = 65;
+  assert.equal(run(s).income.stateReturn.bases[0].taxableIncome, 7520);
+  a.age = 66;
+  Object.assign(a, { annualHealthPremium: 1000, healthPremiumTreatment: "after-tax" });
+  assert.equal(run(s).income.stateReturn.bases[0].taxableIncome, taxable - 1000);
+  s.household.annualUnreimbursedMedical = 21000;
+  for (const p of [true, false])
+    for (const b of bases(filed(s, p, 0, true))) assert.equal(b.returnLines["premiumDeduction:adult-0"], 5000);
+});
+
+test("VA funeral premium editor follows the payer on separate returns and clears on request", () => {
+  for (const wages of [
+    [25000, 5000],
+    [5000, 25000],
+  ]) {
+    const s = sample("US-VA", 66, ...wages);
+    const fields = fieldsFor("Retirement", s, viewSchema.parse({ destination: s.home }));
+    const premiums = fields.filter(f => f.id.startsWith("vaFuneralPremium-"));
+    assert.equal(premiums.length, 2);
+    for (const f of premiums) {
+      assert.ok(f.set);
+      f.set("5000");
+    }
+    for (const p of [true, false]) {
+      const split = value(calculateStateBase(filed(saved(s), p), { ...opts, filing: "independent-returns" }));
+      assert.deepEqual(
+        split.map(b => b.deduction),
+        wages.map(w => (w === 25000 ? 13750 : 8750)),
+      );
+    }
+    for (const f of premiums) f.set?.("");
+    for (const a of saved(s).filingUnit.adults) assert.equal(a.vaFuneralPremium, undefined);
+  }
 });
