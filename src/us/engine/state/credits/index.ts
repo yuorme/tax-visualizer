@@ -73,7 +73,6 @@ const benefitsSensitiveCredits = new Set([
   "ok-sales-tax-relief-511-eic",
   "ok-sales-tax-relief-receipts",
   "wa-senior-property-exemption",
-  "wy-property-tax-refund",
 ]);
 
 function checkBenefitsSensitiveCredit(

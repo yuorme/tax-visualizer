@@ -265,18 +265,21 @@ export const housingCredits: CreditRegistry = {
     if (input.quantities.tenure !== "owner" || alreadyRelieved(input)) return { amount: 0 };
     const adults = input.filingUnit.adults;
     if (!adults.some(a => a.eligibleSsn)) return { amount: 0 };
-    // The annual income report includes each adult's taxable wages, pension and known Social Security/railroad benefits.
-    // Any remaining positive award with benefit statements still triggers the #724 benefits guard.
-    const income = Math.round(
-      decimalSum(
-        taxableWages(input),
-        ...adults.map(a => a.annualQualifyingPension ?? 0),
-        ...benefitStatements(input.filingUnit).flatMap(b => [b.taxable, Math.max(0, b.nontaxable ?? 0)]),
-      ),
+    // Pub. 915 nets both spouses' signed Box 5 amounts before Wyoming adds line 6a less 6b.
+    const statements = benefitStatements(input.filingUnit);
+    const taxableIncome = decimalSum(
+      taxableWages(input),
+      ...adults.map(a => a.annualQualifyingPension ?? 0),
+      ...statements.map(b => b.taxable),
     );
+    // An omitted zero-taxable statement could repay the entire joint nontaxable balance.
+    const minimum = statements.some(b => b.taxable === 0 && b.nontaxable === undefined)
+      ? 0
+      : Math.max(0, decimalSum(...statements.map(b => b.nontaxable ?? 0)));
+    const floor = Math.round(decimalSum(taxableIncome, minimum));
     const evidence = payrollEvidence(input);
     const counties = rows(p["county-weights-and-limits"], "county-weights-and-limits").filter(
-      county => income <= number(county, "reduced-refund-income-through", "USD/year"),
+      county => floor <= number(county, "reduced-refund-income-through", "USD/year"),
     );
     if (!counties.length) return { amount: 0, evidence };
     const bill = ownerBill(input);
@@ -285,17 +288,32 @@ export const housingCredits: CreditRegistry = {
         "filingUnit.adults",
         "Wyoming requires the property refund applicant's SSN; the applicant is unidentified on this mixed-ID return",
       );
-    let total = 0;
-    for (const county of counties) {
-      const multiplier =
-        income <= number(county, "full-refund-income-through", "USD/year")
-          ? 1
-          : number(p, "upper-tier-multiplier", "fraction");
-      total +=
-        Math.min(bill * number(p, "fraction-of-bill", "fraction"), number(county, "refund-cap", "USD/year")) *
-        multiplier *
-        number(county, "weight", "fraction");
+    function refund(income: number) {
+      let total = 0;
+      for (const county of counties) {
+        if (income > number(county, "reduced-refund-income-through", "USD/year")) continue;
+        const multiplier =
+          income <= number(county, "full-refund-income-through", "USD/year")
+            ? 1
+            : number(p, "upper-tier-multiplier", "fraction");
+        total +=
+          Math.min(bill * number(p, "fraction-of-bill", "fraction"), number(county, "refund-cap", "USD/year")) *
+          multiplier *
+          number(county, "weight", "fraction");
+      }
+      return Math.min(bill, total);
     }
-    return { amount: Math.min(bill, total), evidence };
+    const maximum = refund(floor);
+    if (!statements.some(b => b.nontaxable === undefined)) return { amount: maximum, evidence };
+
+    const assumed = Math.max(0, decimalSum(...statements.map(b => b.nontaxable ?? decimalSum(b.gross, -b.taxable))));
+    const amount = refund(Math.round(decimalSum(taxableIncome, assumed)));
+    if (maximum - amount > materiality.annualTaxUsd)
+      throw new CoverageError("wy-property-tax-refund", "Missing net benefits can change the Wyoming refund (#724)");
+    return {
+      amount,
+      evidence,
+      assumption: "Wyoming assumes no repayments for benefits with an omitted nontaxable amount.",
+    };
   }),
 };
