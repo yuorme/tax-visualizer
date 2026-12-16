@@ -187,8 +187,11 @@ async function exercise(page, width, theme) {
 async function checkWestSeniorDrafts(page) {
   const fits = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const draft = () => JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft")).filingUnit;
-  for (const home of ["US-CA", "US-OR"]) {
-    const pension = `${home.slice(3).toLowerCase()}Pension`;
+  for (const [home, pension, type, claim] of [
+    ["US-CA", "caPension", "military", "caSeniorHead"],
+    ["US-OR", "orPension", "federal", "orSevereDisability"],
+    ["US-HI", "hiExemptPension", 7000, "hiDisability"],
+  ]) {
     const scenario = {
       home,
       residenceAndWork: "full-year-same-jurisdiction",
@@ -204,12 +207,13 @@ async function checkWestSeniorDrafts(page) {
           {
             id: "adult-1",
             age: 70,
-            ...(home === "US-CA" ? { caSeniorHead: false } : { legallyBlind: true, orSevereDisability: false }),
+            ...(home !== "US-CA" && { legallyBlind: true }),
+            [claim]: false,
             eligibleSsn: true,
             grossAnnualWages: 60000,
             annualHealthPremium: 0,
             annualQualifyingPension: 10000,
-            [pension]: "ordinary",
+            [pension]: home === "US-HI" ? 0 : "ordinary",
           },
         ],
       },
@@ -222,8 +226,12 @@ async function checkWestSeniorDrafts(page) {
     await page.selectOption("#us-topic", "Retirement");
     await page.selectOption("#us-level", "Advanced");
 
-    const type = home === "US-CA" ? "military" : "federal";
-    await page.selectOption(`#us-topic-${pension}-1`, type);
+    const initial = await page.locator("#us-estimate .us-total").textContent();
+    if (home === "US-HI") {
+      const field = page.locator(`#us-topic-${pension}-1`);
+      await field.fill(String(type));
+      await field.blur();
+    } else await page.selectOption(`#us-topic-${pension}-1`, type);
     await page.waitForFunction(
       ([key, value]) =>
         JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")).filingUnit.adults[0][key] === value,
@@ -245,7 +253,6 @@ async function checkWestSeniorDrafts(page) {
     await fits();
     await page.selectOption("#us-topic", "Household");
     await page.selectOption("#us-level", "Advanced");
-    const claim = home === "US-CA" ? "caSeniorHead" : "orSevereDisability";
     await page.selectOption(`#us-topic-${claim}-1`, "true");
     await page.waitForFunction(
       key => JSON.parse(new URLSearchParams(location.hash.slice(1)).get("draft")).filingUnit.adults[0][key] === true,
@@ -262,12 +269,15 @@ async function checkWestSeniorDrafts(page) {
       await enter("orMedical", 0);
       assert.equal(draft().adults[0].orMedical, 0);
     }
+    if (home === "US-HI") await enter("hiPresenceMonths", 8, "hiAdultPresenceMonths-1");
     await page.reload();
     await page.locator("#us-estimate .us-total").waitFor();
     assert.equal(await page.inputValue("#us-home"), home);
     await page.locator("#us-region-plot .us-bar-code").first().waitFor();
     assert.deepEqual(await page.locator("#us-region-plot .us-bar-code").allTextContents(), groups.West.split(" "));
     assert.equal(draft().adults[0][claim], true);
+    if (home === "US-HI") assert.equal(draft().adults[0].hiPresenceMonths, 8);
+    if (home === "US-HI") assert.notEqual(await page.locator("#us-estimate .us-total").textContent(), initial);
     if (home === "US-CA") {
       assert.equal(draft().caRenterEligible, false);
       await page.selectOption("#us-topic", "Household");

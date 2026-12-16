@@ -438,6 +438,7 @@ for (const [status, wages, birthdayAdult] of [
     assert.equal(ok.incomeTax.status, "incomplete");
     assert.ok(ok.incomeTax.gaps.some(gap => gap.path === "okSalesClaim"));
     scenario.filingUnit.okSalesClaim = "ordinary";
+    for (const adult of scenario.filingUnit.adults) Object.assign(adult, { hiDisability: false, hiPresenceMonths: 12 });
     // The younger wage earner does not claim Georgia's disability exclusion.
     if (status === "married-filing-jointly") scenario.filingUnit.adults[0].gaRetirementDisability = false;
     // Confirm the filing household's wages are the full AZ 140PTC line 10, with no other residents.
@@ -471,6 +472,7 @@ for (const [status, wages, birthdayAdult] of [
           "US-DC",
           "US-AZ",
           "US-CA",
+          "US-HI",
           "US-OR",
           "US-ID",
           "US-NM",

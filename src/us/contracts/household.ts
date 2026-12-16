@@ -44,6 +44,9 @@ const workerSchema = z.strictObject({
   okExemptPension: nonnegativeSchema.optional(),
   gaRetirementDisability: z.boolean().optional(),
   // Each choice classifies the recipient's entire taxable pension for that particular return.
+  hiDisability: z.boolean().optional(),
+  hiPresenceMonths: nonnegativeSchema.int().max(12).optional(),
+  hiExemptPension: nonnegativeSchema.optional(),
   mePension: z.enum(["ordinary", "ineligible", "military", "railroad"]).optional(),
   maPension: z.enum(["ordinary", "exempt", "reciprocal", "military", "railroad"]).optional(),
   vtVeteran: z.boolean().optional(),
@@ -429,6 +432,8 @@ export const filingUnitSchema = z
           // Domicile can differ from months spent with the filer, e.g. an adult child living elsewhere.
           okSalesResident: z.boolean().optional(),
           idFoodMonths: nonnegativeSchema.int().max(12).optional(),
+          hiPresenceMonths: nonnegativeSchema.int().max(12).optional(),
+          hiGestationPresence: z.boolean().optional(),
           monthsInHome: nonnegativeSchema.int().max(12),
           // Highest eligible R-10614 rating for this child. Zero confirms no qualifying certificate.
           laCertifiedCareStars: z.int().min(0).max(5).optional(),
@@ -550,6 +555,12 @@ export const filingUnitSchema = z
       ctx.addIssue({ code: "custom", path: ["adults"], message: "adult count must match filing status" });
     const ids = [...u.adults, ...u.dependents].map(p => p.id);
     for (const [i, adult] of u.adults.entries()) {
+      if ((adult.hiExemptPension ?? 0) > (adult.annualQualifyingPension ?? 0))
+        ctx.addIssue({
+          code: "custom",
+          path: ["adults", i, "hiExemptPension"],
+          message: "The Hawaii exemption cannot exceed this earner's taxable pension",
+        });
       if ((adult.dcGovernmentSurvivorBenefits ?? 0) > (adult.annualQualifyingPension ?? 0))
         ctx.addIssue({
           code: "custom",
