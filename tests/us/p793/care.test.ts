@@ -159,3 +159,85 @@ test("OK uses the two-person deemed-earnings floor for two filed or entered reci
     missing(deemed(2, lines));
   }
 });
+
+function mixed(code: State, legacy: number, ...payments: number[]) {
+  const input = claim(
+    code,
+    { paScheduleDC: { qualifyingExpenses: [legacy], receivedFederalCredit: true } },
+    {},
+    {
+      income: 49998,
+      childAges: [5],
+    },
+  );
+  input.filingUnit.dependents[0].dcChildCare = {
+    birthMonth: 1,
+    receivedDistrictSubsidy: false,
+    claimedByAnotherTaxpayer: false,
+    payments: payments.map(payment),
+  };
+  return input;
+}
+
+for (const code of states) {
+  test(`${code} bounds mixed DC payments on both passes`, () => {
+    for (const run of [calculateStateCredits, withFederal]) {
+      const tiny = mixed(code, 1, 1);
+      assert.equal(award(code, tiny, run), 0);
+      assert.equal(award(code, preliminary(tiny), run), 0);
+      missing(mixed(code, 1, firstMaterial[code] - 2, 1), run);
+    }
+  });
+
+  test(`${code} includes unsorted payments even with a zero Schedule DC subtotal`, () => {
+    const input = mixed(code, 0, 501);
+    for (const run of [calculateStateCredits, withFederal]) {
+      missing(input, run);
+      missing(preliminary(input), run);
+    }
+  });
+
+  test(`${code} uses age during care and allows incapacity at age 13`, () => {
+    const care = (ageAtCare: number, incapableOfSelfCare: boolean) =>
+      claim(
+        code,
+        { dependentCare: { persons: [{ personId: "child-0", ageAtCare, incapableOfSelfCare, netExpenses: 621 }] } },
+        {},
+        { income: 49600, childAges: [13] },
+      );
+    const ineligible = care(13, false);
+    assert.equal(award(code, ineligible), 0);
+    assert.equal(award(code, preliminary(ineligible)), 0);
+    assert.equal(award(code, ineligible, withFederal), 0);
+    missing(care(12, false));
+    missing(care(13, true));
+  });
+}
+
+test("WV applies the one-person ceiling unless a second qualifying person is present even at zero cost", () => {
+  const capped = (recipients: Care["persons"]) =>
+    claim(
+      "WV",
+      {
+        dependentCare: { persons: recipients, excludedDependentCareBenefits: 3000 },
+      },
+      {},
+      { income: 49760 },
+    );
+  assert.equal(award("WV", capped(persons(2011))), 0);
+  missing(capped(persons(2011, 0)));
+  assert.equal(award("WV", capped(persons(2011, 0)), withFederal), 352);
+});
+
+test("WV uses the filed $700 credit over stale nonreceipt on both passes", () => {
+  const input = claim(
+    "WV",
+    { paScheduleDC: { qualifyingExpenses: [2000], receivedFederalCredit: false } },
+    { dependentCareCredit: 700 },
+  );
+  for (const pass of [input, preliminary(input)]) {
+    assert.equal(award("WV", pass), 350);
+    assert.equal(award("WV", { ...pass, federalCareSource: "filed" }), 350);
+    assert.equal(award("WV", { ...pass, federalCareSource: "household" }), 0);
+  }
+});

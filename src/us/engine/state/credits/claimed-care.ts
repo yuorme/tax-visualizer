@@ -1,8 +1,8 @@
-import { applicableCareRate, form2441, netCareExpense } from "../../federal/care.ts";
+import { applicableCareRate, form2441, netCareExpense, section21Expenses } from "../../federal/care.ts";
 import { type Fields, program } from "../../federal/parameters.ts";
 import { decimalSum } from "../../wage-arithmetic.ts";
 import { roundProduct } from "../federal-deduction/rounding.ts";
-import { hasForm2441Lines, maximumCareEarnings } from "./form-2441-match.ts";
+import { hasForm2441Lines, maximumCareEarnings, reportedCareCredit } from "./form-2441-match.ts";
 import { CoverageError, federalLines, number } from "./shared.ts";
 import type { CreditEnvironment } from "./types.ts";
 
@@ -12,33 +12,50 @@ export function claimedCareRange(env: CreditEnvironment, stateParams: Fields): r
   const unit = input.filingUnit;
   const federal = federalLines(input);
   const lines = federal.additionalLines;
-  if (unit.paScheduleDC?.receivedFederalCredit === false) return [0, 0];
-  const claimed = lines.dependentCareCredit;
+  const claimed = reportedCareCredit(input);
   if (claimed !== undefined) return [claimed, claimed];
   if (!federal.taxBeforeCredits) return [0, 0];
 
-  if (!hasForm2441Lines(lines)) {
-    const expenses = unit.dependentCare?.persons.map(netCareExpense) ?? unit.paScheduleDC?.qualifyingExpenses;
-    if (!expenses?.some(amount => amount > 0)) return [0, 0];
-    if (federalData) {
-      const form = form2441(unit, input.workers, federal.adjustedGrossIncome, federal.taxBeforeCredits, federalData);
-      const award = form?.dependentCareCredit ?? 0;
-      return [award, award];
-    }
-    // Form 2441 asks which saved DC payments were work-related before a legacy claim can be complete.
-    const unsorted =
-      !unit.dependentCare && unit.dependents.some(d => d.dcChildCare?.payments?.some(p => p.amountPaid > 0));
-    return [0, partialCareMaximum(env, stateParams, unsorted ? undefined : expenses)];
+  const worksheet = stateParams["federal-worksheet"];
+  const standaloneParams = typeof worksheet === "object" && "fields" in worksheet ? worksheet.fields : undefined;
+  const p = federalData
+    ? program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params
+    : standaloneParams;
+  if (hasForm2441Lines(lines)) return [0, partialCareMaximum(env, p)];
+
+  // A shared claim already identifies all work-related payments. Otherwise each paid DC child
+  // could add one recipient and all their payments, even when the legacy subtotal is zero.
+  const unsorted = unit.dependentCare
+    ? []
+    : unit.dependents
+        .map(child => decimalSum(...(child.dcChildCare?.payments ?? []).map(payment => payment.amountPaid)))
+        .filter(total => total > 0);
+  const saved = p
+    ? section21Expenses(unit, p)
+    : (unit.dependentCare?.persons.map(netCareExpense) ?? unit.paScheduleDC?.qualifyingExpenses ?? []);
+  const expenses = [...saved, ...unsorted];
+  if (!expenses.some(amount => amount > 0)) return [0, 0];
+  if (federalData && !unsorted.length) {
+    const form = form2441(
+      unit,
+      input.workers,
+      federal.adjustedGrossIncome,
+      federal.taxBeforeCredits,
+      federalData,
+      saved,
+    );
+    const award = form?.dependentCareCredit ?? 0;
+    return [award, award];
   }
-  return [0, partialCareMaximum(env, stateParams)];
+  return [0, partialCareMaximum(env, p, expenses)];
 }
 
 /**
  * A tentative credit or expense basis cannot establish line 11. Filed recipients may be absent from a saved list,
  * so only a claim without Form 2441 lines bounds line 2: at most its recipients and payments can qualify.
  */
-export function partialCareMaximum(env: CreditEnvironment, stateParams: Fields, claim?: readonly number[]) {
-  const { input, federalData } = env;
+function partialCareMaximum(env: CreditEnvironment, p: Fields | undefined, claim?: readonly number[]) {
+  const { input } = env;
   const unit = input.filingUnit;
   const federal = federalLines(input);
   const lines = federal.additionalLines;
@@ -51,11 +68,6 @@ export function partialCareMaximum(env: CreditEnvironment, stateParams: Fields, 
   const expenseLimit = Math.min(careExpenseBasis ?? Infinity, Math.round(careNetExpenses ?? Infinity));
   if (!awardLimit || savedEarnings === 0) return 0;
 
-  const worksheet = stateParams["federal-worksheet"];
-  const standaloneParams = typeof worksheet === "object" && "fields" in worksheet ? worksheet.fields : undefined;
-  const p = federalData
-    ? program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params
-    : standaloneParams;
   // A partial filed claim may omit an incapable spouse. Only declared months limit that possibility.
   const earnings = savedEarnings ?? maximumCareEarnings(env, count ?? 2, p, false);
   const basis = Math.min(expenseLimit, earnings);
