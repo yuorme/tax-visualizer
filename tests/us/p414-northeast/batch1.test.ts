@@ -59,7 +59,7 @@ test("Northeast batch 1 pins every collector import and the exact reviewed-chang
         file.change,
         file.path.endsWith("/ME.yaml")
           ? "https://github.com/yuorme/tax-visualizer/issues/669 (dependent-care worksheets) and #838 senior returns"
-          : "#598, #597 (Schedule 3 vehicle tax credit description)",
+          : "#598, #597 (Schedule 3 vehicle tax credit description) and #859 senior returns",
         file.path,
       );
       changed.push(file.path);

@@ -305,10 +305,10 @@ export function createStateCreditCalculator(
         const result = claimant ? component.calculate(environment, trackedProgram) : { amount: 0 };
         // Keep the legacy wage ledger only after bounding the disability alternative.
         if (
-          program.program === "ok-538-h-v1" &&
+          ((program.program === "ok-538-h-v1" && !input.filingUnit.okPropertyClaim) ||
+            (program.program === "ri-1040h-v1" && !input.filingUnit.riPropertyClaim)) &&
           !result.amount &&
           !result.assumption &&
-          !input.filingUnit.okPropertyClaim &&
           !input.filingUnit.adults.some(outsideWorkingAgeCoverage)
         )
           continue;
@@ -411,7 +411,7 @@ export function createStateCreditCalculator(
     });
   return input => {
     const { jurisdictionInputs: facts, filingUnit, data, quantities } = input;
-    if (["US-ME", "US-MA", "US-VT"].includes(data.jurisdiction))
+    if (["US-ME", "US-MA", "US-VT", "US-RI"].includes(data.jurisdiction))
       return priceNortheast(
         data.jurisdiction,
         filingUnit,

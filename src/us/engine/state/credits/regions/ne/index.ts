@@ -1,5 +1,6 @@
 import type { CreditInput, CreditRegistry } from "../../types.ts";
 import { careCredits } from "./care.ts";
+import { ctRenter, riProperty } from "./ct-ri.ts";
 import { housingCredits } from "./housing.ts";
 import { incomeCredits } from "./income.ts";
 import { maineCare } from "./maine-care.ts";
@@ -19,6 +20,8 @@ export const credits: CreditRegistry = {
   ...maineCare,
   "ri-schedule-i-care-v1": rhodeIslandCare,
   ...housingCredits,
+  "ct-renter-grant-v1": ctRenter,
+  "ri-1040h-v1": riProperty,
   ...pennsylvaniaCredits,
   ...vermontCredits,
   "me-earned-income-v2": incomeCredits["me-earned-income"],

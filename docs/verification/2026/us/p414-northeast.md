@@ -121,8 +121,8 @@ repealed I&D rate, property relief cap and ACS owner rate.
   2026 law support the estimated indexed amounts. The final 2026 fairness worksheet is still needed
   to confirm them. The child-care expense percentages and limits, adult-care order of operations,
   student-loan credit and senior/disabled-veteran fairness provisions are retained in the import.
-- CT's prior resident form supplies the one-vehicle limit for nonjoint filers and the two-vehicle limit
-  for joint filers, carried forward to 2026. Schedule 3 combines eligible vehicle payments with any qualifying
+- CT's [2026 instructions](../sources/p859-ct-instructions.txt) confirm one vehicle for nonjoint filers
+  and two for joint filers. Schedule 3 combines eligible vehicle payments with any qualifying
   home bill. The engine-only vehicle input gives a renter who paid $300 at $40,000 single AGI a $300 credit.
   The [verification note](p597.md) explains the open question about yearly vehicle tax costs. The collector also retains
   data for stillbirth, licensed family child-care homes, minimum-tax carryforward and senior/disabled
@@ -319,8 +319,9 @@ household column, and the TDI/TCI wage cap.
 - **RI resident table and housing.** The engine uses the continuous schedule below $100,000. At the
   draft table's $25,300 example it returns $948.75 on a published $950 entry. The draft cutoff and $50
   width are retained. RI-1040H requires age/disability, other household income and qualifying housing
-  facts. The engine skips the program and the test preserves the $600 owner example and $715 renter
-  cap. Final Rhode Island resident schedules, property relief and lead forms remain open. The collector
+  facts. [Batch 14b](p859.md) computes the $600 owner example and $715 renter cap.
+  The final property and lead forms remain open under [#696](https://github.com/yuorme/tax-visualizer/issues/696).
+  The collector
   also retains the nonrefundable dependent-care share and lead mitigation/abatement caps.
   [RI draft resident tax table][ri-table] · [RI draft RI-1040H][ri-housing]
 
@@ -668,3 +669,20 @@ All 16 signed annual USD totals agree to the cent, including Pennsylvania's $380
 | PA | JR | #696 gap | 3,995.38 | 995.38 |
 | PA | SW | #696 gap | 38,029.42 | 35,029.42 |
 | PA | JW | #696 gap | 15,606.85 | 12,606.85 |
+
+## Batch 14b senior acceptance rows
+
+[Hand calculations and assumed claims](p859.md) cover both tenures. Each signed annual total in USD was
+incomplete under [#696](https://github.com/yuorme/tax-visualizer/issues/696). CT renters receive a separate
+grant. RI household income exceeds the 1040H ceiling in every launch case.
+
+| State | Profile | State AGI | Renter state | Owner state | Renter total | Owner total |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| CT | Single retired | 0 | −500 | 0 | 414.01 | 5,164.01 |
+| CT | Joint retired | 0 | −700 | 0 | 695.02 | 5,395.02 |
+| CT | Single working | 126,000 | 6,185 | 6,685 | 37,050.77 | 41,800.77 |
+| CT | Joint working | 55,000 | 389 | 789 | 10,692.52 | 15,092.52 |
+| RI | Single retired | 0 | 0 | 0 | 842.13 | 4,612.93 |
+| RI | Joint retired | 16,440 | 0 | 0 | 1,292.27 | 5,063.07 |
+| RI | Single working | 140,400 | 5,067.13 | 5,067.13 | 36,447.02 | 40,217.82 |
+| RI | Joint working | 55,000 | 828.75 | 828.75 | 11,359.52 | 15,130.32 |

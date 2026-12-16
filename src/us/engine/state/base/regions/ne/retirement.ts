@@ -60,7 +60,10 @@ export function netBenefits(input: Pick<StateBaseInput, "filingUnit" | "data">, 
     base.programs.find(p => p.filingStatuses.includes(unit.filingStatus) && p.params["federal-benefit-upper-rate"]);
   const rate =
     (data && socialSecurityMaxTaxableRate(data)) ||
-    (rule && positive(rule.params, "federal-benefit-upper-rate", "fraction"));
+    (rule && positive(rule.params, "federal-benefit-upper-rate", "fraction")) ||
+    ((input.data.jurisdiction === "US-CT" || input.data.jurisdiction === "US-RI") &&
+      input.data.federalBenefitLimits &&
+      positive(input.data.federalBenefitLimits, "upper-rate", "fraction"));
   const floor = rate ? minimumBox5AtRate(taxableBenefitTotal(unit), maximum, rate) : 0;
   const repayment = Math.min(room, Math.max(0, Math.round((maximum - floor) * 100)));
   return { minimum: decimalSum(maximum, -repayment / 100), maximum, recipients, repayment };
@@ -76,11 +79,14 @@ export function filedRetirement(formula: StateBaseFormula, key: PensionKey): Sta
     const partial =
       key === "nyPension" &&
       missingNyPayments(input.filingUnit, j, number(context.program.params, "pension-age", "years"));
-    const benefits = key === "mePension" && benefitStatements(input.filingUnit).some(b => b.nontaxable === undefined);
+    const ctOrRi = key === "ctPension" || key === "riPension";
+    const benefits =
+      (key === "mePension" || ctOrRi) && benefitStatements(input.filingUnit).some(b => b.nontaxable === undefined);
     const ny = key === "nyPension";
     const disabilityAge = ny ? number(context.program.params, "disability-age-under", "years") : undefined;
     const local = key === "paPension" && missingPaLocalPension(input.filingUnit, j);
     if (
+      !(key === "ctPension" && input.filingUnit.adults.some(a => a.railroadEquivalentBenefits?.taxable)) &&
       !unknown &&
       !benefits &&
       !partial &&
@@ -89,7 +95,7 @@ export function filedRetirement(formula: StateBaseFormula, key: PensionKey): Sta
       !missingNyDisability(input.filingUnit, disabilityAge)
     )
       return formula(context);
-    if (ny || key === "paPension") {
+    if (ny || key === "paPension" || ctOrRi) {
       // Hold the supplied federal lines and deduction pair fixed. Reconcile the
       // selected units together so refundable credits enter the score only once.
       const result = priceNortheast(

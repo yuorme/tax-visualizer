@@ -1,0 +1,35 @@
+p859-ct-instructions:
+  label: "Form CT-1040: Connecticut Resident Income Tax Return Instructions"
+  publisher: Connecticut Department of Revenue Services
+  vintage: "2026"
+  url: https://portal.ct.gov/-/media/drs/forms/2026/income/2026-ct-1040-instructions_1226.pdf
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p859-ct-renter:
+  label: "Chapter 204a - Property Tax Relief for Elderly Homeowners and Renters and Persons with Permanent Total Disability"
+  publisher: Connecticut General Assembly
+  vintage: "2026"
+  url: https://prdext3.cga.ct.gov/2026/sup/chap_204a.htm
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p859-ri-instructions:
+  label: "2026 1040R Instructions_12072026 - FINAL_Layout 1"
+  publisher: Rhode Island Division of Taxation
+  vintage: "2026"
+  url: https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-12/2026%201040R%20Instructions_FINAL.pdf
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p859-ri-local:
+  label: "Property Tax Exemptions"
+  publisher: Town of Barrington
+  vintage: "2026"
+  url: https://barrington.ri.gov/471/Property-Tax-Exemptions
+  retrievedOn: "2026-12-15"
+  publicationStatus: final
+p859-ri-social:
+  label: "Social Security Worksheet_Layout 1"
+  publisher: Rhode Island Division of Taxation
+  vintage: "2026"
+  url: https://tax.ri.gov/sites/g/files/xkgbur541/files/2026-11/Social%20Security%20Worksheet_d.pdf
+  retrievedOn: "2026-12-15"
+  publicationStatus: draft

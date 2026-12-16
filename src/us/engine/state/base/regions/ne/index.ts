@@ -8,6 +8,8 @@ export const rules: StateBaseRegistry = {
   "me-resident-base-v2": filedRetirement(maine, "mePension"),
   "ma-resident-base-v2": filedRetirement(massachusettsCareBase, "maPension"),
   "vt-resident-base-v2": filedRetirement(vermont, "vtPension"),
+  "ct-resident-base-v2": filedRetirement(connecticut, "ctPension"),
+  "ri-resident-base-v2": filedRetirement(rhodeIsland, "riPension"),
   "ct-agi-exemption": connecticut,
   "me-agi-deduction-exemption": maine,
   "ma-wage-base": massachusetts,

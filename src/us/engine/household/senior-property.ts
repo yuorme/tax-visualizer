@@ -18,7 +18,7 @@ import { contribution, decimal, housingAward } from "../state/credits/regions/sa
 import { dcIncomeBounds } from "../state/dc/income.ts";
 import { neHomesteadAge } from "../state/midwest-claims.ts";
 import { priceMissouriElection } from "../state/mo/retirement.ts";
-import { nyDisabilityScenario, priceNortheast } from "../state/northeast.ts";
+import { ctRelief, nyDisabilityScenario, priceNortheast } from "../state/northeast.ts";
 import { priceWestReturn } from "../state/west/bounds.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import type { ScoredElection } from "./elections.ts";
@@ -239,17 +239,24 @@ export function resolveSeniorProperty(
     if (data.jurisdiction === "US-MS")
       taxable[0] = Math.max(0, taxable[0] - number(program.params, "additional-exemption", "USD"));
     const credit =
-      data.jurisdiction === "US-DE"
-        ? schoolRelief(program, (taxable[0] * residence.levies[0].mills) / 1000, schoolEligible)
-        : data.jurisdiction === "US-MD" && residence.priorRefundIncome !== undefined
-          ? housingAward(
-              decimal((taxable[0] * residence.levies[0].mills) / 1000),
-              contribution(program.params, decimal(residence.priorRefundIncome)),
-              decimal(number(program.params, "minimum-credit", "USD/year")),
-            )
-          : data.jurisdiction === "US-AR"
-            ? number(program.params, "payment-year-credit", "USD/year")
-            : (residence.billCredit ?? 0);
+      data.jurisdiction === "US-CT" && residence.priorRefundIncome !== undefined
+        ? ctRelief(
+            program.params,
+            scenario.filingUnit,
+            residence.priorRefundIncome,
+            (taxable[0] * residence.levies[0].mills) / 1000,
+          )
+        : data.jurisdiction === "US-DE"
+          ? schoolRelief(program, (taxable[0] * residence.levies[0].mills) / 1000, schoolEligible)
+          : data.jurisdiction === "US-MD" && residence.priorRefundIncome !== undefined
+            ? housingAward(
+                decimal((taxable[0] * residence.levies[0].mills) / 1000),
+                contribution(program.params, decimal(residence.priorRefundIncome)),
+                decimal(number(program.params, "minimum-credit", "USD/year")),
+              )
+            : data.jurisdiction === "US-AR"
+              ? number(program.params, "payment-year-credit", "USD/year")
+              : (residence.billCredit ?? 0);
     const value = residence.levies.reduce(
       (sum, levy, i) => sum + Math.min((taxable[i] * levy.mills) / 1000, levy.ceiling ?? Infinity),
       0,
@@ -325,6 +332,8 @@ export function resolveSeniorProperty(
         "US-VT",
         "US-NY",
         "US-PA",
+        "US-CT",
+        "US-RI",
       ].includes(data.jurisdiction)
     )
       return { ...inputs, propertyReliefAlreadyIncluded: true };
@@ -353,7 +362,7 @@ export function priceSeniorElection(
   federal: FederalData,
   price: (inputs: JurisdictionInputs, variant?: UsScenario) => Covered<ScoredElection>,
 ): Covered<ScoredElection> {
-  if (["US-ME", "US-MA", "US-VT", "US-NY", "US-PA"].includes(data.jurisdiction)) {
+  if (["US-ME", "US-MA", "US-VT", "US-NY", "US-PA", "US-CT", "US-RI"].includes(data.jurisdiction)) {
     const set = data.incomeTax.base;
     const ny =
       data.jurisdiction === "US-NY" &&
