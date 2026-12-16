@@ -1,7 +1,8 @@
 import { attainedAge } from "../../../../../contracts/household.ts";
 import { byStatus, group, program } from "../../../../federal/parameters.ts";
-import { benefitStatements, seniorProgram, taxableBenefitTotal } from "../../../../federal/seniors.ts";
+import { seniorProgram, taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
+import { michiganNet } from "../../../mi-oh-claims.ts";
 import { CoverageError, excess, number } from "../../shared.ts";
 import type { BaseRuleContext } from "../../types.ts";
 import { income } from "./common.ts";
@@ -23,12 +24,8 @@ function elderlyAmount(context: BaseRuleContext) {
   const over = excess(income(context).adjustedGrossIncome, byStatus(r, "income-from", unit.filingStatus));
   const available = excess(initial, decimalProduct(over, number(r, "income-reduction", "fraction")));
   if (!available) return 0;
-  const statements = benefitStatements(unit);
-  const bound = context.input.jurisdictionInputs.miNetBenefits;
-  if (!bound && statements.some(b => b.nontaxable === undefined && b.gross > b.taxable))
-    throw new CoverageError("nontaxable", "Enter net benefits for the Michigan section 22 subtraction (#724)");
-  const net = decimalSum(...statements.map(b => b.nontaxable ?? (bound === "gross" ? b.gross - b.taxable : 0)));
-  return Math.round(excess(available, Math.max(0, net)));
+  const net = michiganNet(context.input, federal, income(context).adjustedGrossIncome);
+  return Math.round(excess(available, net));
 }
 
 export function michiganRetirement(context: BaseRuleContext, personal: number) {
@@ -76,7 +73,7 @@ export function michiganRetirement(context: BaseRuleContext, personal: number) {
       ? amount("uncovered")
       : number(p, "both-uncovered", "USD/year");
   const unrestricted =
-    !first && age >= number(p, "unrestricted-age", "years")
+    !first && adults.some(a => attainedAge(a) >= number(p, "unrestricted-age", "years"))
       ? excess(allowance, special + (third && !uncovered ? personal : 0))
       : 0;
   return (

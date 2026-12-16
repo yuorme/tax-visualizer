@@ -1,10 +1,10 @@
 import { attainedAge } from "../../../../../contracts/household.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
-import { benefitStatements } from "../../../../federal/seniors.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
+import { michiganNet } from "../../../mi-oh-claims.ts";
 import { amount, byStatus, CoverageError, federalLines, number, positive, requiredCredit, rows } from "../../shared.ts";
-import type { CreditInput, CreditRegistry } from "../../types.ts";
+import type { CreditEnvironment, CreditInput, CreditRegistry } from "../../types.ts";
 import { afterTaxPremiums, dependents } from "./helpers.ts";
 
 export function rent(input: CreditInput): number {
@@ -21,19 +21,11 @@ function ownerTax(input: CreditInput): number {
   return Math.round(amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
 }
 
-function michiganResources(input: CreditInput) {
-  const statements = benefitStatements(input.filingUnit);
+function michiganResources(input: CreditInput, federal: CreditEnvironment["federalData"]) {
   const adjustment = decimalSum(input.filingUnit.miOtherReceipts ?? 0, -(input.filingUnit.miAdditionalPremiums ?? 0));
   const agi = Math.round(federalLines(input).adjustedGrossIncome);
-  const premiums = Math.round(afterTaxPremiums(input));
-  const bound = input.jurisdictionInputs.miNetBenefits;
-  if (!bound && statements.some(b => b.nontaxable === undefined && b.gross > b.taxable))
-    throw new CoverageError(
-      "nontaxable",
-      "Enter net nontaxable Social Security and railroad benefits for Michigan household resources (#724)",
-    );
-  const net = decimalSum(...statements.map(b => b.nontaxable ?? (bound === "gross" ? b.gross - b.taxable : 0)));
-  return Math.max(0, agi + Math.round(Math.max(0, net)) + Math.round(adjustment) - premiums);
+  const net = michiganNet(input, federal, agi);
+  return Math.max(0, agi + Math.round(net) + Math.round(adjustment) - Math.round(afterTaxPremiums(input)));
 }
 
 function heatingTableAmount(params: Fields, key: string, exemptions: number, increment?: string) {
@@ -48,10 +40,10 @@ export const housingCredits: CreditRegistry = {
   "mi-home-heating-credit": {
     order: 120,
     scope: "filing-unit",
-    calculate: ({ input }, { params }) => {
+    calculate: ({ input, federalData }, { params }) => {
       const claim = input.jurisdictionInputs.miHomeHeating;
       if (!claim) return { amount: 0 };
-      const income = michiganResources(input);
+      const income = michiganResources(input, federalData);
       const { exemptions } = claim;
       const ceiling = heatingTableAmount(params, "standard-income-ceilings", exemptions, "additional-exemption-income");
       let standard = 0;
@@ -84,11 +76,14 @@ export const housingCredits: CreditRegistry = {
   "mi-farmland-preservation-credit": {
     order: 130,
     scope: "filing-unit",
-    calculate: ({ input, applied }, { params }) => {
+    calculate: ({ input, applied, federalData }, { params }) => {
       const claim = input.jurisdictionInputs.miFarmland;
       if (!claim) return { amount: 0 };
       const agreementTax = Math.round(claim.agreementTax);
-      const contribution = roundProduct(michiganResources(input), number(params, "income-floor-rate", "fraction"));
+      const contribution = roundProduct(
+        michiganResources(input, federalData),
+        number(params, "income-floor-rate", "fraction"),
+      );
       const remainingTax =
         agreementTax +
         Math.round(claim.otherEligibleTax) -
@@ -110,14 +105,14 @@ export const housingCredits: CreditRegistry = {
   "mi-homestead-circuit-breaker": {
     order: 120,
     scope: "filing-unit",
-    calculate: ({ input }, { params, program }) => {
+    calculate: ({ input, federalData }, { params, program }) => {
       const current = program === "mi-homestead-v2";
       const { adults, miPreviousMonthlyRent } = input.filingUnit;
-      const senior = current && adults.some(a => a.age >= number(params, "senior-age", "years"));
+      const senior = current && adults.some(a => attainedAge(a) >= number(params, "senior-age", "years"));
       const blind = current ? adults.filter(a => a.legallyBlind).length : 0;
       const full = blind || (current && adults.some(a => a.miSpecialExemption));
       const owner = input.quantities.tenure === "owner";
-      const income = michiganResources(input);
+      const income = michiganResources(input, federalData);
       const steps = Math.ceil(
         Math.max(0, income - number(params, "phaseout-start", "USD/year")) /
           positive(params, "phaseout-step", "USD/year"),
@@ -127,7 +122,7 @@ export const housingCredits: CreditRegistry = {
         decimalSum(1, -decimalProduct(steps, number(params, "phaseout-fraction-per-step", "fraction"))),
       );
       const maximum = number(params, "maximum", "USD/year");
-      if (!remaining && (owner || !senior)) return { amount: 0 };
+      if (!remaining) return { amount: 0 };
       let tax: number;
       let alternate = 0;
       let blindCredit = 0;
@@ -148,7 +143,7 @@ export const housingCredits: CreditRegistry = {
       } else {
         const paid = rent(input);
         tax = roundProduct(paid, number(params, "rent-tax-fraction", "fraction"));
-        if (senior) {
+        if (senior && !input.jurisdictionInputs.miNoAlternateRent) {
           const previous =
             miPreviousMonthlyRent === undefined
               ? paid
@@ -174,8 +169,19 @@ export const housingCredits: CreditRegistry = {
           : Math.max(rate, decimalSum(1, -decimalProduct(bands, number(params, "senior-reduction", "fraction"))));
       }
       const regular = roundProduct(Math.max(0, tax - roundProduct(income, floor)), rate);
+      const assistance = current
+        ? Math.round(
+            (input.jurisdictionInputs.miAllReceiptsAssistance
+              ? input.filingUnit.miOtherReceipts
+              : input.filingUnit.miPublicAssistance) ?? 0,
+          )
+        : 0;
+      const capped = Math.min(maximum, Math.max(regular, blindCredit));
+      // MCL 206.520(7) caps the reduction at the aid received, even when the credit exceeds resources.
+      const prorated = !assistance ? capped : income ? roundShare(capped, Math.max(0, income - assistance), income) : 0;
+      const line42 = Math.max(capped - assistance, prorated);
+      const phased = roundProduct(line42, remaining);
       // Worksheet 5 compares the rent excess with the already phased regular award.
-      const phased = roundProduct(Math.min(maximum, Math.max(regular, blindCredit)), remaining);
       return { amount: Math.min(maximum, Math.max(phased, alternate)) };
     },
   },

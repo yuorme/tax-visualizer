@@ -290,7 +290,10 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     resolveRepayment(context, rule);
     if (context.program.program === "de-resident-base-v2" || context.program.program === "md-resident-base-v2")
       return { rule, context: filedAtlanticContext(context, rule, direct) };
-    if (typeof rule === "function" && midwestRetirement.includes(context.program.program))
+    if (
+      typeof rule === "function" &&
+      (midwestRetirement.includes(context.program.program) || context.program.program === "mi-resident-income-v2")
+    )
       return { rule, context: filedMidwestContext(context, rule) };
     return {
       rule,

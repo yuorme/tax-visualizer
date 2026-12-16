@@ -79,7 +79,14 @@ function residentLines(
   params: Fields,
   benefits = 0,
 ) {
-  if (unit.adults.some(a => a.annualQualifyingPension && a.ohRetirementIncome === undefined))
+  // For the senior private-pension model, line 2 eligibility changes credits only.
+  // A separately identified survivor plan still needs confirmation of Ohio taxability.
+  const senior = unit.adults.some(outsideWorkingAgeCoverage);
+  if (
+    unit.adults.some(
+      a => a.annualQualifyingPension && a.ohRetirementIncome === undefined && (!senior || a.iaSurvivorPensions?.length),
+    )
+  )
     throw new CoverageError("ohRetirementIncome", "Confirm the pension is ordinary private income taxable in Ohio");
   const premiums = decimalSum(
     ...workers.map(w => (w.healthPremiumTreatment === "after-tax" ? amount(w.healthPremium, "healthPremium") : 0)),

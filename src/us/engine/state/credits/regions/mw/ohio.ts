@@ -2,7 +2,7 @@ import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { ohioExemptions, ohioFacts } from "../../../base/regions/mw/ohio.ts";
 import { CoverageError, federalLines, number, requiredCredit, rows } from "../../shared.ts";
-import type { CreditRegistry } from "../../types.ts";
+import type { CreditInput, CreditRegistry } from "../../types.ts";
 
 function multiple(params: Fields, age: number) {
   const table = params["life-multiples"];
@@ -12,18 +12,54 @@ function multiple(params: Fields, age: number) {
   return number({ multiple: table[index] }, "multiple", "years");
 }
 
+function creditFacts(input: CreditInput) {
+  const f = input.jurisdictionInputs;
+  const unit = ohioFacts(input.filingUnit, f.ordinaryPrivatePension);
+  const prior = unit.ohPriorLumpSumRetirementCredit ?? f.ohPriorRetirementBound;
+  return {
+    ...unit,
+    ohPriorLumpSumRetirementCredit: prior,
+    ohPriorLumpSumDistributionCredit: unit.ohPriorLumpSumDistributionCredit ?? f.ohPriorDistributionBound,
+    ohAnnualLumpSumCarryforward:
+      unit.ohAnnualLumpSumCarryforward ??
+      (f.ohPriorRetirementBound ? (f.ohMaximumCarry ? input.schedule.taxBeforeCredits : 0) : undefined),
+    adults: unit.adults.map(a => ({
+      ...a,
+      ohRetirementIncome:
+        a.ohRetirementIncome ??
+        (f.ohRetirementBound === "full" ? a.annualQualifyingPension : f.ohRetirementBound === "none" ? 0 : undefined),
+    })),
+  };
+}
+
+function retirementRecipients(unit: ReturnType<typeof creditFacts>) {
+  return unit.adults.filter(a => a.ohLumpSum === "retirement" || a.ohLumpSum === "both");
+}
+
+function belowLimit(input: CreditInput, params: Fields) {
+  return (
+    input.base.adjustedGrossIncome - input.base.exemptions <
+    number(params, "income-less-exemptions-through-exclusive", "USD/year")
+  );
+}
+
 const annual: CreditRegistry = {
   "oh-annual-lump-sum-carryforward-v1": {
     order: 3,
     scope: "filing-unit",
     calculate: ({ input }) => {
-      const unit = ohioFacts(input.filingUnit, input.jurisdictionInputs.ordinaryPrivatePension);
+      const unit = creditFacts(input);
       if (unit.ohPriorLumpSumRetirementCredit === undefined && input.schedule.taxBeforeCredits > 0)
         throw new CoverageError(
           "ohPriorLumpSumRetirementCredit",
           "Confirm prior retirement election history for the annual carryforward (#664)",
         );
-      if (!unit.ohPriorLumpSumRetirementCredit) return { amount: 0 };
+      if (!unit.ohPriorLumpSumRetirementCredit || !input.schedule.taxBeforeCredits) return { amount: 0 };
+      // Division (E) replaces the annual carry. Above the current election limit (D) still applies.
+      const credits = input.data.incomeTax.credits;
+      const current =
+        credits.status === "available" && credits.programs.find(p => p.program === "oh-retirement-income-v2");
+      if (current && retirementRecipients(unit).length && belowLimit(input, current.params)) return { amount: 0 };
       if (unit.ohAnnualLumpSumCarryforward === undefined)
         throw new CoverageError(
           "ohAnnualLumpSumCarryforward",
@@ -36,12 +72,9 @@ const annual: CreditRegistry = {
     order: 2,
     scope: "filing-unit",
     calculate: ({ input }, { params, program }) => {
-      const unit = ohioFacts(input.filingUnit, input.jurisdictionInputs.ordinaryPrivatePension);
-      if (
-        input.base.adjustedGrossIncome - input.base.exemptions >=
-          number(params, "income-less-exemptions-through-exclusive", "USD/year") ||
-        unit.ohPriorLumpSumRetirementCredit
-      )
+      const unit = creditFacts(input);
+      const recipients = program === "oh-retirement-income-v2" ? retirementRecipients(unit) : [];
+      if (!belowLimit(input, params) || (unit.ohPriorLumpSumRetirementCredit && !recipients.length))
         return { amount: 0 };
       const limits = params["retirement-income-through"];
       const amounts = params.amounts;
@@ -51,21 +84,33 @@ const annual: CreditRegistry = {
         const tier = limits.findIndex(limit => value <= number({ limit }, "limit", "USD/year"));
         return number({ award: amounts[tier < 0 ? limits.length : tier] }, "award", "USD/year");
       };
-      const recipients = (program === "oh-retirement-income-v2" ? unit.adults : []).filter(
-        a => a.ohLumpSum === "retirement" || a.ohLumpSum === "both",
-      );
       if (recipients.length) {
         if (unit.ohPriorLumpSumRetirementCredit === undefined)
           throw new CoverageError("ohPriorLumpSumRetirementCredit", "Confirm line 3 election history (#664)");
-        let total = 0;
-        for (const a of recipients) {
-          if (!a.ohRetirementIncome || a.ohRetirementIncome > (a.annualQualifyingPension ?? 0))
+        const claims = recipients.map(a => {
+          if (a.ohRetirementIncome === undefined || a.ohRetirementIncome > (a.annualQualifyingPension ?? 0))
             throw new CoverageError("ohRetirementIncome", "Enter the recipient's taxable retirement amount (#664)");
           const years = multiple(params, a.age);
-          const average = Math.round(Math.round(a.ohRetirementIncome) / years);
-          total += Math.round(decimalProduct(awardFor(average), years));
+          // Compare the §5747.055(C)(2) quotient before rounding the resulting dollar award.
+          const award = awardFor(Math.round(a.ohRetirementIncome) / years);
+          return { award, value: (carry = award) => Math.round(decimalProduct(Math.min(award, carry), years)) };
+        });
+        if (!unit.ohPriorLumpSumRetirementCredit) return { amount: claims.reduce((sum, c) => sum + c.value(), 0) };
+        const carry = unit.ohAnnualLumpSumCarryforward;
+        if (carry === undefined)
+          throw new CoverageError(
+            "ohAnnualLumpSumCarryforward",
+            "Enter the original worksheet carryforward for the second election (#664)",
+          );
+        const [first, second] = claims;
+        if (!second) return { amount: first.value(carry) };
+        // A joint save has one annual carry. Enumerate dollar allocations up to each award.
+        // Once both recipients reach their caps, assigning the excess cannot change either line.
+        const scores = [];
+        for (let n = 0; n <= Math.min(carry, Math.max(first.award, second.award)); n++) {
+          scores.push(first.value(n) + second.value(carry - n), first.value(carry - n) + second.value(n));
         }
-        return { amount: total };
+        return { amount: input.jurisdictionInputs.ohMaximumAllocation ? Math.max(...scores) : Math.min(...scores) };
       }
       const firstLimit = number({ limit: limits[0] }, "limit", "USD/year");
       const maximum = decimalSum(...unit.adults.map(a => a.annualQualifyingPension ?? 0));
@@ -93,7 +138,7 @@ const annual: CreditRegistry = {
     order: 4,
     scope: "filing-unit",
     calculate: ({ input }, { params, program }) => {
-      const unit = ohioFacts(input.filingUnit, input.jurisdictionInputs.ordinaryPrivatePension);
+      const unit = creditFacts(input);
       if (
         input.base.adjustedGrossIncome - input.base.exemptions >=
           number(params, "income-less-exemptions-through-exclusive", "USD/year") ||

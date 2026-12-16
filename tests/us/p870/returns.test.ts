@@ -164,8 +164,9 @@ test("MI tiers and benefits", () => {
   for (const [age, taxable] of mi.tiers) assert.equal(base(single("US-MI", 50000, age)).taxableIncome, taxable);
   const s = single("US-MI", 50000, 66);
   const a = s.filingUnit.adults[0];
-  a.januaryFirstBirthday = true;
   assert.equal(base(s).taxableIncome, 44100);
+  a.januaryFirstBirthday = true;
+  assert.equal(base(s).taxableIncome, 30000);
   Object.assign(a, { miCityQualifiedPension: true, miPension: "ordinary", annualQualifyingPension: 70000 });
   assert.equal(base(s).subtractions, mi.pension[0]);
   a.miPension = "public";
@@ -230,8 +231,9 @@ test("MI homestead tables", () => {
   const a = s.filingUnit.adults[0];
   assert.equal(homestead(s), 1008);
   a.age = 64;
-  a.januaryFirstBirthday = true;
   assert.equal(homestead(s), 720);
+  a.januaryFirstBirthday = true;
+  assert.equal(homestead(s), 1008);
   a.legallyBlind = true;
   assert.equal(homestead(s), 1200);
   a.legallyBlind = false;
@@ -260,6 +262,7 @@ test("MI owners and resource limits", () => {
   b.filingUnit.miAdditionalPremiums = 4000;
   assert.equal(homestead(b), mi.resources[1]);
   b.filingUnit.miOtherReceipts = 4000;
+  b.filingUnit.miPublicAssistance = 0;
   assert.equal(homestead(b), mi.resources[0]);
   delete a.socialSecurityBenefits.nontaxable;
   gap(b, /nontaxable/);
@@ -267,7 +270,9 @@ test("MI owners and resource limits", () => {
 test("MI rent alternate and heating", () => {
   const s = single("US-MI", 40000);
   s.household.monthlyQualifyingRent = 1500;
+  set(s, "miNoMove", "true");
   assert.equal(homestead(s), mi.alternate[0]);
+  set(s, "miNoMove", "false");
   set(s, "miPreviousMonthlyRent", "1200");
   assert.equal(homestead(s), mi.alternate[1]);
   s.filingUnit.adults[0].age = 64;

@@ -1625,16 +1625,34 @@ export function fieldsFor(
         );
     }
     if (michigan) {
-      if (s.tenure === "renter")
-        numeric(
-          "miPreviousMonthlyRent",
-          "Michigan former monthly rent (USD)",
-          "money",
-          s.filingUnit.miPreviousMonthlyRent,
-          undefined,
-          v => setOptional(s.filingUnit, "miPreviousMonthlyRent", v),
-          "If you moved between rentals in the last two years, enter the final monthly payment at the previous home. Blank assumes no move.",
+      if (s.tenure === "renter") {
+        choice(
+          "miNoMove",
+          "Michigan rental history",
+          s.filingUnit.miNoMove?.toString() ?? (s.filingUnit.miPreviousMonthlyRent !== undefined ? "false" : undefined),
+          assumedSeniorResidence(s, "US-MI") ? "No move" : "Unconfirmed",
+          [
+            ["true", "No move"],
+            ["false", "Moved between rentals"],
+          ],
+          v => {
+            setOptional(s.filingUnit, "miNoMove", v ? v === "true" : undefined);
+            if (v !== "false") delete s.filingUnit.miPreviousMonthlyRent;
+          },
+          "Count moves between rental homes in the last two years. Confirm no move or enter the previous rent when the alternate credit depends on it.",
+          true,
         );
+        if (!s.filingUnit.miNoMove)
+          numeric(
+            "miPreviousMonthlyRent",
+            "Michigan former monthly rent (USD)",
+            "money",
+            s.filingUnit.miPreviousMonthlyRent,
+            undefined,
+            v => setOptional(s.filingUnit, "miPreviousMonthlyRent", v),
+            "Enter the final monthly payment at the previous rental home. A lower payment can reduce the alternate credit.",
+          );
+      }
       for (const key of ["miOtherReceipts", "miAdditionalPremiums"] as const)
         numeric(
           key,
@@ -1644,8 +1662,26 @@ export function fieldsFor(
           "money",
           s.filingUnit[key],
           undefined,
-          v => setOptional(s.filingUnit, key, v),
+          v => {
+            if (key === "miOtherReceipts" && (v ?? 0) < (s.filingUnit.miPublicAssistance ?? 0))
+              throw new FieldError(key, "Reduce the included public assistance first.");
+            setOptional(s.filingUnit, key, v);
+          },
           "Include other MI-1040CR receipts and deductible premiums such as Medicare only once. The estimate already counts entered net benefits and subtracts after-tax payroll premiums. Blank assumes zero.",
+        );
+      if (s.filingUnit.miOtherReceipts)
+        numeric(
+          "miPublicAssistance",
+          "Michigan public assistance included in receipts (USD)",
+          "money",
+          s.filingUnit.miPublicAssistance,
+          undefined,
+          v => {
+            if ((v ?? 0) > (s.filingUnit.miOtherReceipts ?? 0))
+              throw new FieldError("miPublicAssistance", "Include assistance in other Michigan receipts first.");
+            setOptional(s.filingUnit, "miPublicAssistance", v);
+          },
+          "Enter MI-1040CR line 27 FIP and other reportable public assistance, or zero. Worksheet 4 reduces the regular credit by this share of resources.",
         );
     }
     if ((s.home === "US-MD" || view.destination === "US-MD") && adults.some(a => a.annualQualifyingPension))
@@ -2381,7 +2417,7 @@ export function fieldsFor(
               throw new FieldError(`ohRetirementIncome-${n}`, "Include the retirement amount in the pension total.");
             setOptional(adult, "ohRetirementIncome", v);
           },
-          "Enter the amount received on retirement, including zero, to confirm an ordinary private pension fully taxable in Ohio. Senior examples assume the whole amount qualifies.",
+          "Enter the amount received on retirement, including zero, for a fully taxable private pension. Senior examples assume the whole amount qualifies. On personal senior returns a blank uses that assumption only within the annual tax tolerance.",
         );
         choice(
           `ohLumpSum-${n}`,
@@ -2394,7 +2430,7 @@ export function fieldsFor(
             ["both", "Both"],
           ],
           v => setOptional(adult, "ohLumpSum", v ? (v as typeof adult.ohLumpSum) : undefined),
-          "Only for a qualified total distribution included in taxable pension income. Line 3 requires retirement and line 5 requires age 65. Each replaces the corresponding annual award now and in future years.",
+          "Only for a qualified total distribution included in taxable pension income. Line 3 requires retirement and line 5 requires age 65. Each replaces its annual award. After a prior retirement election select line 3 only for a qualifying second election under R.C. 5747.055(E).",
           true,
         );
       }

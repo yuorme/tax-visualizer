@@ -1,6 +1,44 @@
-Title: Real property homestead means test
-URL: https://tax.ohio.gov/help-center/faqs/real-property-tax-homestead-means-testing
+Title: Ohio Tax Expenditure Report 2026-2027
+URL: https://archives.obm.ohio.gov/Files/Budget_and_Planning/Operating_Budget/Fiscal_Years_2026-2027/Tax%20Expenditure%20Report%202026-2027.pdf
 Fetched: 2026-12-15
-Extraction: fetch-source returned HTTP 404. Figures checked via web retrieval, no download hash.
+SHA-256 of the original: 872b96cad4d76a88d4874e4e2b79287a11dfbc72dfb9c82dc24024ef2cecf254
+Publication date modified: 2024-12-19
+PDF pages: 108 of 110
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
 
-Tax year 2025 real property, paid in 2026. Maximum market value deduction $29,000. Income threshold $40,000.
+--- PDF page 108 of 110 ---
+
+Page 108 of 110 Ohio Department of Taxation - Tax Analysis Division
+Tax Expenditure Report
+contain values representative of either the Public and Educational or the Charitable and Public Worship
+categories. As a result, it was determined that “graveyards and cemeteries” would be placed in the “Other
+exemptions” category for purposes of this report. The “Other exemptions” category includes items that the
+county auditors were unable classify.
+Property Tax Exemption Reimbursement by the GRF
+The state reimburses local governments and school districts for the full amounts of two credits (when
+applicable) and the homestead exemption. Since 1971, a 10% credit has applied to each taxpayer’s real
+property tax bill. In 2005, as part of a broader series of tax reforms, the General Assembly limited the 10%
+credit to all real property not intended primarily for use in a business activity. The state reimburses local
+governments and schools for the cost of this credit, now called the non-business credit. In addition, since
+the 1979 tax year, a 2.5% credit, called the owner occupancy credit, of real property taxes has been available
+to homesteads – meaning a dwelling plus up to one acre occupied by the homeowner. The state reimburses
+local governments and schools for the cost of this credit. These two credits do not apply to new local levies
+or replacement local levies passed after Sept. 29, 2013; they will continue to apply only to existing and
+renewed levies.
+The homestead exemption dates to 1971. Eligibility for new exemptions is limited to qualifying taxpayers by
+age and modified Ohio adjusted gross income. The income threshold is adjusted annually for inflation as is
+the amount of the benefit. For tax year 2025, the income threshold is $40,000. Each qualified homeowner
+receives a credit equal to the taxes that would otherwise be charged on up, for tax year 2025, $29,000 of true
+value (meaning, $10,150 in taxable value) of the homestead. Surviving spouses of a public service officer
+killed in the line of duty and veterans who have received a 100% permanent total disability rating or a total
+disability rating for a service-connected disability or combination of service-connected disabilities are
+exempt from this income threshold and are eligible to receive a homestead credit value of $58,000 of true
+value, for tax year 2025.
+Aggregate true value of real property exempted
+10.01 Charitable and public worship exemptions
+R.C. 5709 et seq (e.g. R.C. 5709.07 & 5709.12); Use codes 680-685.
+(Dollars in millions)
+Total: CY 2020 CY 2021 CY 2022 CY 2023
+$36,768.9 $38,475.4 $39,325.3 $42,567.6
+Data Source Code: A, B

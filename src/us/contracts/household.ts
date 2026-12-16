@@ -279,6 +279,8 @@ export const filingUnitSchema = z
         line3IncludedInOtherMedical: nonnegativeSchema.optional(),
       })
       .optional(),
+    miNoMove: z.boolean().optional(),
+    miPublicAssistance: nonnegativeSchema.optional(),
     miPreviousMonthlyRent: nonnegativeSchema.optional(),
     miOtherReceipts: nonnegativeSchema.optional(),
     miAdditionalPremiums: nonnegativeSchema.optional(),
@@ -562,6 +564,18 @@ export const filingUnitSchema = z
       )
         ctx.addIssue({ code: "custom", message: "Each deemed month must identify one spouse on a joint return" });
     }
+    if ((u.miPublicAssistance ?? 0) > (u.miOtherReceipts ?? 0))
+      ctx.addIssue({
+        code: "custom",
+        path: ["miPublicAssistance"],
+        message: "Include public assistance in Michigan household receipts",
+      });
+    if (u.miNoMove && u.miPreviousMonthlyRent !== undefined)
+      ctx.addIssue({
+        code: "custom",
+        path: ["miPreviousMonthlyRent"],
+        message: "Former rent requires a move between rentals",
+      });
     const split = u.ohMedicalPremiums;
     if (split && (split.federalEligibleLine1 ?? 0) > split.withoutMedicareOrEmployerPlan)
       ctx.addIssue({ code: "custom", message: "Federal eligible line 1 premiums exceed the amount paid" });
