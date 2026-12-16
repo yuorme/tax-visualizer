@@ -51,7 +51,7 @@ Dispatching:
   On Complex round 1, you may A/B a candidate prompt before adoption. Run the control alongside both required
   reviews. Each arm posts its own verdict under the [reviewer reporting rules](reviewer.md#reporting).
 - Agents commit, push, open pull requests and post verdicts themselves; if one can't, that's an access block (above).
-- Stagger full local suites to run at most two per host. Start other independent work immediately. Use exit
+- Limit [full local suites](dispatch.md#local-validation) to two per host. Start other independent work now. Use exit
   notifications instead of polling. Resume once at a turn limit only after a new commit or finding. Else report it.
 
 Reading results:
@@ -73,7 +73,7 @@ Reading results:
   review rounds. If a wrong value above $15 remains after round two, have it fixed and check the delta yourself.
 - Watch fix-round CI in the background with `gh run watch <id> --exit-status` under `timeout`.
   Send failures back to the coder.
-- Key each dispatch by repo, issue, PR when opened, job ID, role, model, effort and round. Log incremental tokens
+- Log repo, issue, PR when open, job ID, agent/provider, role, model, effort and round. Log per-job tokens
   separately from cumulative resume totals and cache reads. Auto-compaction comes without warning. After each
   merge, split or decision, append to the retro draft and dispatch log. Refresh handoff notes after each dispatch round.
 - Batch approved research PRs that conflict only in `sources/INDEX.md`. Queue once the batch contains each reviewed
@@ -86,7 +86,7 @@ checkouts (except `rev-codex`) and PRs awaiting `needs-human` merge. Keep unfini
 follow-ups. At session start, inspect leftover worktrees and clean only confirmed finished ones (except `rev-codex`),
 and check `gh pr list --json number,isDraft,headRefOid,updatedAt,comments` for pull requests missing any required
 current-head verdict comment (both in a pair) and drafts untouched for a day; act on or report each.
-See [Worktree lifecycle](../../README.md#worktree-lifecycle) and [merge procedures](merge.md).
+See [Worktree lifecycle](../../README.md#worktree-lifecycle). Follow AGENTS.md and [merge procedures](merge.md).
 
 Report to the user per issue: outcome, pull request, open blockers, anything waiting on them; keep it short.
 

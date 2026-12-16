@@ -16,7 +16,8 @@ Steps:
    pre-fix `origin/<base>` merge commit when present (else the last reviewed head) to HEAD and probe what it touches.
    CI passed on this head: run the targeted tests (touched files and directories), then the mutation tests of step 6.
    CI pending: wait up to 15 minutes, then treat it as missing. CI failed: block; a local pass never clears it.
-   CI missing: run `npm run check:auto -- origin/<base> HEAD` per AGENTS.md's Validation; a failure blocks.
+   CI missing: reserve a [host slot](dispatch.md#local-validation) for full suites.
+   Run `npm run check:auto -- origin/<base> HEAD` per AGENTS.md's Validation. A failure blocks.
    File new test gaps elsewhere as follow-up issues unless they hide a wrong value.
 3. Check the rules in AGENTS.md:
    - For US engine work, verify the [US engine checklist](us-engine.md), including the worked calculation per state.

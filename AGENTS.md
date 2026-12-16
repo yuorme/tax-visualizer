@@ -2,8 +2,7 @@
 
 This static household tax comparison app builds to one self-contained HTML file. See README.md for layout,
 [commands](docs/agents/commands.md) for common tasks, GitHub Issues for work, `docs/SCOPE.md` for decisions
-and `docs/verification/` for evidence. Claude Code loads these shared rules through `CLAUDE.md`.
-Role files are in `docs/agents/`. Tool notes appear below.
+and `docs/verification/` for evidence. Claude Code loads these rules via `CLAUDE.md`. Roles live in `docs/agents/`.
 
 ## Validation
 Run `node scripts/check-scope.mjs origin/<base> HEAD` to include committed, staged, unstaged and untracked changes.

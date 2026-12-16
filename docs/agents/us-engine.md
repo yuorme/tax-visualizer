@@ -1,14 +1,18 @@
 # US engine checklist
 
-For each changed rule, check the published form and instructions for:
+Before review and after each fix, run all applicable probes below for every changed rule. Check the published
+form and instructions against each result.
 
 - The income measure used on the eligibility or phaseout line.
-- Age cutoffs (probe January 1 and adjacent birthdays) and how residence counts a newborn's time at home.
+- How the birth year affects eligibility and how the residence test counts a newborn's time in the household.
+  Probe January 1 and adjacent birthdays at age cutoffs.
 - Which dependents qualify with an ITIN and which need an SSN.
 - Whether the limit uses the spouses' combined liability.
-- Whether the evidence establishes a zero. Before review and after fixes, compare blanks with explicit zero or No
-  and a qualifying value. Run applicable cases through household and filed paths, including stale saved answers
-  that contradict filed lines. Check which facts control and whether a known total was withheld.
+- Compare blanks with explicit zero or No and a qualifying value. Run cases through household and applicable
+  filed paths, including stale saved answers that contradict filed lines. Check which facts control and whether
+  a known total was withheld.
+- Whether the evidence establishes a zero. Record an unmodelled or unverified case as a coverage gap, except
+  where the $15 rule in the next item applies.
 - US-only pull requests: whether the missing facts, taken together, can move a launch-profile household's total
   yearly tax by more than $15 across their possible values (one household, jurisdiction and year; assumptions that
   are each $15 or less still count together). If not, assume the common case, compute it and disclose it in the
@@ -35,7 +39,8 @@ reviewer.md step 7's $2 test.
 Request changes only for blocking findings. Measure each dollar finding by the absolute difference in the signed
 annual total tax (USD) that it makes to a supported household in one jurisdiction and tax year
 ([definition and launch profiles](../SCOPE.md#us-launch-scope); married filing separately is not one). This replaces
-the data and dollar tests in reviewer.md steps 3 and 7. Test the combined effect. Findings and
+step 3's "data error always blocks" and step 7's $2 and any-amount tests. All other [reviewer](reviewer.md)
+checks still apply, including sources and estimate flags. Test the combined effect. Findings and
 common-case assumptions that each come to $15 or less but together move one household, jurisdiction and year by more
 than $15 count as one finding above $15. A dollar finding that cannot exceed $15 is minor; one that can is blocking
 if listed below, otherwise should-fix. List minor findings above $2 (including a disclosed common-case assumption

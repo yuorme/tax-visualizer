@@ -41,9 +41,10 @@ Use `quota-router status` for usage and reset times at startup, after restarts a
 If the binary is missing or the planner exits 2, pause dispatch and run `quota-router doctor`. Report its output
 or the exact error to the user and ask how to proceed. Dispatch requires a `run` decision from the planner.
 
-Record the ID from `quota-router log-job start --provider P --model M --role R` in the dispatch log. Close completed,
-failed and cancelled jobs with `quota-router log-job end <id>` (add `--tokens N` when known). At check-ins run
-`quota-router advise` and re-plan hot/cold reroutes with the same limits and review exclusions.
+Log the ID from `quota-router log-job start --provider P --model M --role R`, cumulative totals and cache reads
+in the dispatch log. Close completed, failed and cancelled jobs with `quota-router log-job end <id>`. Add
+`--tokens N` for this job's increment only when known. At check-ins run `quota-router advise` and re-plan hot/cold
+reroutes with the same limits and review exclusions.
 
 ## Permissions
 `.claude/settings.json` allows `gh pr merge *`. If auto mode denies a merge, the rule is missing: tell the user rather

@@ -3,15 +3,19 @@
 You implement exactly one task in this repository. Read AGENTS.md first and follow its rules.
 
 Before you start:
-- Restate the task and the files you are allowed to change. If the orchestrator didn't list them, list the files
-  you expect to touch. Include tests and helpers for changed behaviour and list edits in the PR. Without asking,
-  you may add neutral values for new inputs to existing non-golden fixtures if the scenario and assertions stay
-  intact, or merge independent list additions by keeping both unchanged. Report other scope extensions and
-  competing edits before changing them. AGENTS.md's baseline protections still apply.
-- In the first round, follow AGENTS.md's Validation section and run `check:auto` against the PR base once before
-  pushing. For fixes and takeovers, merge `origin/<base>` first if behind, in its own commit. On takeover,
-  compare `git diff --name-status origin/<base>...HEAD` with the owned files. Inspect unexpected diffs and
-  resolve deletions or reverted edits with the owner before continuing.
+- Restate the task and owned files. If none were listed, declare them first. Include tests and helpers for the
+  behaviour you change and list edits in the PR. Stay within that set. Follow AGENTS.md's ownership rules across
+  sessions and open PRs. Never edit another agent's exclusively owned file, even for a neutral fixture change.
+- In owned non-golden fixtures you may add neutral values for new inputs if the scenario and assertions stay intact.
+  During a base merge only, you may reconcile a list conflict by retaining both independent additions unchanged
+  if neither side modifies existing entries, order is immaterial and ownership permits it. Preserve baseline locks.
+  Stop for agreement with the orchestrator and affected owners before other scope changes or competing edits.
+- For takeovers, fetch and save the last pushed branch SHA before any edits or merges. For fixes and takeovers,
+  merge `origin/<base>` first if behind, in its own commit. Before pushing a takeover, inspect the content diff
+  `git diff <saved-sha> HEAD` for lost or partially reverted work, even if the file now matches the base.
+  Also compare `git diff --name-status origin/<base>...HEAD` with ownership. Resolve surprises with the owner.
+- In the first round follow AGENTS.md's Validation and run `check:auto` against the PR base once before pushing.
+  Reviewers rely on CI for that head. Reserve a [host slot](dispatch.md#local-validation) for full local suites.
 - Local US checks skip browser specs. CI runs them. Run `npm run e2e:country-links` pre-push only if UI changes need it.
 - For US engine changes, follow the [US engine checklist](us-engine.md) before opening the pull request.
 

@@ -19,6 +19,15 @@ command for issue work or reviews; `/codex:rescue` is for an ad-hoc second opini
 
 When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash call so its exit wakes the session.
 
+## Local validation
+
+All sessions on the host share two slots for `npm run check`, `check:us`, `check:ca` and `npm test`.
+Count `check:auto` once when it selects any of these. Docs and targeted checks need no slot.
+Before starting a suite, claim one slot by creating `/tmp/tax-visualizer-check-1` or `/tmp/tax-visualizer-check-2`
+with atomic `mkdir` (no `-p`). Record the session and PID inside. If both are occupied, defer until a slot
+is released. The holder removes its record and directory on exit, including failure. Reclaim a stale slot
+only after confirming the holder and its suite have stopped.
+
 ## Dispatching agy
 
 Give the agent a writable scratch directory and a focused diff or file list. Use single commands and inspect

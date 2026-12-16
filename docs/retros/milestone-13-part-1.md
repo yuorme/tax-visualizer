@@ -19,7 +19,7 @@ are outside all merge statistics.
 | Median reported fixer tokens per PR | 347.5k | 56 with separate fix figures, including integration |
 | Median tokens per reviewer verdict | 185.5k | 142 with individual figures |
 | Single first review | 154k median, 4.54M total | 31 of 40 singles |
-| Paired first review | 546k median, 19.65M total | 25 of 32 pairs with both figures |
+| Paired first review | 546k median, 18.50M total | 25 of 32 pairs with both figures |
 
 The pair median was 3.5 times the single median. Pairs handled larger changes and several ran full local
 suites. That comparison cannot predict the savings on the same work. #709 and #716 had three and four
@@ -39,8 +39,9 @@ resume, so the per-PR figures above are better for planning a whole change.
 Each cumulative resume counts once at its last reading. Incremental segments and fresh jobs add together.
 #709, #716 and #719 combine coding and fixes (*). #746 has only the takeover figure and #754 only a partial
 fix figure. Role medians per PR omit combined and partial cells. #772 includes the shared stack
-repair and recapture for #778 and #785. #780 includes the joint integration with #779. #842's Neon job shows
-2.80M in the export vs 1.65M in the handoff. The table uses the export, which may include the interrupted run twice.
+repair and recapture for #778 and #785. #780 includes the joint integration with #779. For #842 the handoff
+reports 1.15M before interruption and 1.65M cumulative after resume. We count 1.65M once. The 2.80M export
+is consistent with counting the first reading twice.
 
 ## Reading the dispatch tables
 
@@ -185,7 +186,7 @@ in the run log. The switch to Astra 6.3 coincided with changes in reviewer mix, 
 | #844 | #841 | E | Bh417 | Bh321+264 | Sx416+Sh277 / Sh373 | 2D | 9:45 |
 | #837 | #834 | E | Bh393+29 | Bh324+221+Bm25 | Sx323+Gh2057 / Sh297 | 2D | 8:58 |
 | #847 | #843 | E | Bh392 | Bh255+240 | Sx383+Sh303 / Sh257 | 2D | 9:25 |
-| #842 | #838 | E | Bh476 | Bh251+240+46 | Sx367+Gh2801 / Sh340 | 2D | 10:27 |
+| #842 | #838 | E | Bh476 | Bh251+240+46 | Sx367+Gh1650 / Sh340 | 2D | 10:27 |
 
 | PR | What changed after review, in round order |
 | --- | --- |
@@ -339,8 +340,8 @@ Waits overlapped active work, so adding them would overstate elapsed time lost.
   Neon restored all four in `237d9a35` before merge. #747 described four deletions. On December 10 the
   #754 fix waited roughly eight hours from the first hold until dispatch. #751 switched from Neon to Opus.
 - **December 12–14.** #773 waited about nine hours for the launch assumption decision. #769 and #772 each
-  received the second first-round verdict after round two. Their stacks needed another 131k and 225k of
-  fixes, plus a 64k recapture on #772's stack. After #824 the handoff recorded about 5h45 until the next
+  received the second first-round verdict after round two. Fixes following those verdicts used 131k and 225k
+  respectively, plus a 64k recapture on #772's stack. After #824 the handoff recorded about 5h45 until the next
   provider check-in. Earlier idle time after #815 ended when the coding cap changed.
 - **December 14–15.** Three failed Neon runs on #702 spent 1.55M with only cached sources. #825 lost a
   first attempt to a scratch-path denial. A quota reset interrupted #819. Two Neon reviews (#837 and #842)
@@ -372,23 +373,23 @@ last every time, median 13m24s. Filed #884.
 ## Process changes in this PR
 
 1. **Define fixture scope up front.** Four stops on #874, #878 and open #883 involved independent list additions
-   or neutral inputs. Include shared fixtures and registries in briefs. Allow those two edits when the scenario,
-   assertions and baselines stay intact. Keep other extensions subject to review.
+   or neutral inputs. Assign fixtures and registries up front. Limit neutral edits to owned non-golden fixtures
+   and independent list resolutions to base merges. Preserve ownership, assertions and baselines.
 2. **Probe missing inputs before review and after fixes.** All 18 senior batches got second-round requests.
    Extend the US checklist to January 1 and adjacent birthdays, blank vs zero, stale saved facts against filed
    lines and withheld answers within the existing $15 rule.
 3. **Stagger local suites.** Cap full suites at two per host. Three drove
    load to 170 and eight stalled for about an hour. Keep light work parallel.
-4. **Check takeover diffs.** Fold takeover into the fix-round base merge and inspect unexpected changes against
-   ownership. #746 lost three files and edits in a fourth, including a golden fixture.
+4. **Check takeover diffs.** Inspect changes since the last pushed head and check file ownership against
+   the base. #746 lost three files and edits in a fourth, including a golden fixture.
 5. **Size issues in code.** The 15 title-based candidates yielded only four closures under $2 (#533, #539,
    #565, #695). Eleven stayed open. Check reachable inputs and combined annual impact before downgrading.
-6. **Collect both required verdicts before fixing.** Late second arms on #769 and #772 led to 356k of additional
-   fix work. Use the same head for both so the fix can address both sets of findings together.
+6. **Collect both required verdicts before fixing.** On #769 and #772, fixes after the late verdicts used 356k
+   tokens. The avoidable share is unknown. Review one head so both sets of findings can be addressed together.
 7. **Check agy access before retrying.** Three failed runs cost 1.55M on #702. Include a writable scratch
    path and scoped file list. Probe a denied operation before another full dispatch.
 8. **Link job and PR records.** Eight author rows lack any figure and #842's two sources differ by 1.15M.
-   Extend the existing dispatch log with repository, issue, PR, job ID and incremental vs cumulative counts.
+   Extend the existing dispatch log with repository, issue, PR and job ID. Keep provider, increments and resume totals.
 
 The shared instructions now total 200 lines. Commands, launch details and merge procedures moved to linked
 references. The US review criteria live with the checklist and the data split with the collector role.
