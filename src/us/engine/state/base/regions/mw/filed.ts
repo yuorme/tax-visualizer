@@ -35,7 +35,8 @@ export function filedMidwestContext(context: BaseRuleContext, rule: StateBaseFor
     decimalSum(lines.allowedSalt, -line5a) === facts.annualOwnerTax.value;
   const ne = !confirmed && owner && data.jurisdiction === "US-NE" && neHomesteadAge(filingUnit, data);
   const compareBill = mn || ne;
-  if (compareBill && owner) changes.push(...smallBill(facts, ne));
+  if (mn && owner) changes.unshift(...smallBill(facts));
+  if (ne) changes.push(...smallBill(facts, true));
   if (!changes.length) return context;
   if (mn) changes.push(...minnesotaClaims(filingUnit, owner, facts));
   else if (data.jurisdiction === "US-WI") {

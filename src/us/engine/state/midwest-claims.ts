@@ -8,7 +8,7 @@ import { benefitStatements, hasBenefitStatements } from "../federal/seniors.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 
 type Facts = JurisdictionInputs;
-type Variation = { gap: CoverageGap; apply: Iterable<(facts: Facts) => Facts> };
+type Variation = { gap: CoverageGap; apply: Iterable<(facts: Facts) => Facts>; stopAtMaterial?: boolean };
 
 export function variation(path: string, reason: string, ...alternatives: Partial<Facts>[]): Variation {
   return { gap: { path, reason }, apply: alternatives.map(change => facts => ({ ...facts, ...change })) };
@@ -29,7 +29,7 @@ export function compareClaims<T>(
   let low = scores[0],
     high = low;
   const gaps = new Map<string, CoverageGap>();
-  for (const { gap, apply } of changes) {
+  for (const { gap, apply, stopAtMaterial } of changes) {
     const count = variants.length;
     for (const change of apply)
       for (let i = 0; i < count; i++) {
@@ -43,11 +43,7 @@ export function compareClaims<T>(
         low = Math.min(low, value);
         high = Math.max(high, value);
         // A gross assessment can be large. Stop once the signed range proves a gap.
-        if (
-          gap.path === "annualPropertyBill" &&
-          gap === changes.at(-1)?.gap &&
-          decimalSum(high, -low) > materiality.annualTaxUsd
-        )
+        if (stopAtMaterial && decimalSum(high, -low) > materiality.annualTaxUsd)
           return { status: "incomplete", gaps: [...gaps.values()] };
       }
   }
@@ -192,6 +188,7 @@ export function smallBill(inputs: Facts, repriceGross = false): Variation[] {
     {
       gap: { path: "annualPropertyBill", reason: "Enter the property bill after relief under Home (#794)" },
       apply: apply(),
+      stopAtMaterial: repriceGross,
     },
   ];
 }
