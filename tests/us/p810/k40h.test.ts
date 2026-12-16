@@ -85,7 +85,9 @@ test("Adult qualification applies for the whole year and only one household clai
   const filed = { federalEitcReceived: 0, wagesOrKansasAgi: 6000 };
   unit.filingUnit.adults[0].age = 55;
   assert.equal(award(price(unit, filed)), 0);
-  assert.equal(award(price(unit, { ...filed, disabilityVeteranOrSurvivorQualification: true })), 700);
+  const disability = { ...filed, disabilityVeteranOrSurvivorQualification: true };
+  assert.match(JSON.stringify(price(unit, disability).incomeTax), /svrQualification/);
+  assert.equal(award(price(unit, { ...disability, svrQualification: "none" })), 700);
   unit.filingUnit.adults[0].age = 56;
   assert.equal(award(price(unit, filed)), 700);
   for (const otherClaimFiled of ["K-40PT", "K-40SVR"] as const) {

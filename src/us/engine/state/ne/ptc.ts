@@ -52,7 +52,8 @@ export const neFormPtc: CreditComponentDefinition = {
   order: 120,
   scope: "filing-unit",
   calculate: ({ input }, { params }) => {
-    if (input.quantities.tenure !== "owner") return { amount: 0 };
+    // A payment from closing escrow can reach the treasurer after the seller starts renting.
+    if (input.quantities.tenure !== "owner" && !input.jurisdictionInputs.nePtcQualifiedPaid) return { amount: 0 };
     const paid = input.jurisdictionInputs.nePtcQualifiedPaid ?? unknownPtcPayment;
     if (paid.status !== "available") throw new CoverageError("nePtcQualifiedPaid", paid.reason);
     return {

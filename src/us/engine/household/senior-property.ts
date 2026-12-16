@@ -6,13 +6,16 @@ import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior-residences.ts";
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
 import { hasBenefitStatements } from "../federal/seniors.ts";
-import { retirementGap as saRetirementGap } from "../state/base/regions/sa/retirement.ts";
+import { retirementGap as saRetirementGap, uncertainPension } from "../state/base/regions/sa/retirement.ts";
 import { pensionChoices } from "../state/base/regions/sc/retirement.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
+import { contribution, decimal, housingAward } from "../state/credits/regions/sa/maryland-housing.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
+import { neHomesteadAge } from "../state/midwest-claims.ts";
 import { priceMissouriElection } from "../state/mo/retirement.ts";
 import { priceNortheast } from "../state/northeast.ts";
 import { priceWestReturn } from "../state/west/bounds.ts";
+import { decimalSum } from "../wage-arithmetic.ts";
 import type { ScoredElection } from "./elections.ts";
 import { priceMidwest } from "./midwest-seniors.ts";
 
@@ -80,6 +83,15 @@ export function alabamaHomestead(
   return [Math.max(0, county - amount), Math.max(0, school - (low ? amount : 0))];
 }
 
+export function schoolRelief(program: Program, school: number, eligible: boolean) {
+  return eligible
+    ? Math.min(
+        number(program.params, "school-maximum", "USD/year"),
+        school * number(program.params, "school-rate", "fraction"),
+      )
+    : 0;
+}
+
 export function resolveSeniorProperty(
   scenario: UsScenario,
   data: JurisdictionData,
@@ -126,10 +138,35 @@ export function resolveSeniorProperty(
   }
   if (data.jurisdiction === "US-MN" && inputs.mnHomesteadRefundReceived && bill.origin === "User-entered")
     return inputs;
+  if ((data.jurisdiction === "US-DE" || data.jurisdiction === "US-MD") && bill.origin === "User-entered")
+    return { ...inputs, propertyReliefAlreadyIncluded: true };
   const residence = assumedOwnerResidence(scenario, data.jurisdiction);
+  let schoolEligible: boolean | undefined = false;
+  if (residence && data.jurisdiction === "US-DE") {
+    const age = number(program.params, "school-age", "years");
+    const { adults } = scenario.filingUnit;
+    schoolEligible = adults.some(a => a.age > age || (a.age === age && a.januaryFirstBirthday));
+    // An owner turning the qualifying age this year might have done so after June 30.
+    if (!schoolEligible && adults.some(a => a.age === age)) schoolEligible = undefined;
+  }
+  // Kansas claims settle separately. A personal Nebraska payment can include the current
+  // assessment. Only the example is known to cover the previous assessment exclusively.
+  const ks = data.jurisdiction === "US-KS";
+  const ne = data.jurisdiction === "US-NE";
+  if (ks && (inputs.ksHomestead || bill.origin === "User-entered" || scenario.household.homeValue !== undefined))
+    return inputs;
+  const neEligible = (lag: number) => ne && neHomesteadAge(scenario.filingUnit, data, lag);
   // An entered value or DP-8 parcel identifies a different property from the example.
   if (
     residence &&
+    (!neEligible(1) ||
+      (residence.priorRefundIncome ?? 0) >=
+        number(
+          program.params,
+          scenario.filingUnit.adults.length > 1 ? "joint-no-relief-from" : "single-no-relief-from",
+          "USD/year",
+        )) &&
+    schoolEligible !== undefined &&
     !inputs.mnHomesteadRefundReceived &&
     !inputs.mnPriorYearPropertyTaxRefund &&
     (data.jurisdiction !== "US-CO" ||
@@ -173,9 +210,17 @@ export function resolveSeniorProperty(
     if (data.jurisdiction === "US-MS")
       taxable[0] = Math.max(0, taxable[0] - number(program.params, "additional-exemption", "USD"));
     const credit =
-      data.jurisdiction === "US-AR"
-        ? number(program.params, "payment-year-credit", "USD/year")
-        : (residence.billCredit ?? 0);
+      data.jurisdiction === "US-DE"
+        ? schoolRelief(program, (taxable[0] * residence.levies[0].mills) / 1000, schoolEligible)
+        : data.jurisdiction === "US-MD" && residence.priorRefundIncome !== undefined
+          ? housingAward(
+              decimal((taxable[0] * residence.levies[0].mills) / 1000),
+              contribution(program.params, decimal(residence.priorRefundIncome)),
+              decimal(number(program.params, "minimum-credit", "USD/year")),
+            )
+          : data.jurisdiction === "US-AR"
+            ? number(program.params, "payment-year-credit", "USD/year")
+            : (residence.billCredit ?? 0);
     const value = residence.levies.reduce(
       (sum, levy, i) => sum + Math.min((taxable[i] * levy.mills) / 1000, levy.ceiling ?? Infinity),
       0,
@@ -184,6 +229,19 @@ export function resolveSeniorProperty(
       ...inputs,
       propertyReliefAlreadyIncluded: true,
       seniorLaunchParcel: true,
+      ...(ks && {
+        ksHomestead: {
+          federalEitcReceived: 0,
+          refundAdvance: 0,
+          eligibleSocialSecurityAndSsi: decimalSum(
+            ...scenario.filingUnit.adults.map(a => a.socialSecurityBenefits?.gross ?? 0),
+          ),
+          svrBaseYear: residence.ksBaseYear,
+          eligibleGeneralPropertyTax: value,
+          svrQualification: "none",
+          timelyPaidTax: value,
+        },
+      }),
       ...(residence.vtHomestead && { vtHomestead: { ...residence.vtHomestead } }),
       ...(residence.nhHomesteadRelief && {
         nhHomesteadRelief: { ...residence.nhHomesteadRelief },
@@ -196,11 +254,15 @@ export function resolveSeniorProperty(
           basis: "derived",
           vintage: "2026 launch parcel",
           estimated: true,
-          derivation: `Assumed senior residence (#794). ${residence.owner}`,
+          derivation:
+            data.jurisdiction === "US-DE" && !schoolEligible
+              ? "Assumed senior residence (#794). Long-held principal home. No owner reached the school credit age by June 30. No other relief."
+              : `Assumed senior residence (#794). ${residence.owner}`,
         },
       },
     };
   }
+  if (ks || (ne && !neEligible(0))) return inputs;
   // Nevada repealed the age-based rebate. NRS 361.085 still exempts a blind owner's property.
   if (data.jurisdiction === "US-NV" && !scenario.filingUnit.adults.some(a => a.legallyBlind)) return inputs;
   // Juneau uses actual age on December 31 of the preceding year for the assessment exemption.
@@ -210,7 +272,7 @@ export function resolveSeniorProperty(
   )
     return inputs;
   // Keep the gross flag until the full election can price relief and deductions together.
-  if (bill.origin === "User-entered" && ["US-CA", "US-OR", "US-HI"].includes(data.jurisdiction)) return inputs;
+  if (bill.origin === "User-entered" && ["US-CA", "US-OR", "US-HI", "US-NE"].includes(data.jurisdiction)) return inputs;
   // Schedule 2EC and the South Central itemized deductions need a full return comparison below.
   if (bill.origin === "User-entered" && ["US-MT", "US-AL", "US-AR", "US-MS"].includes(data.jurisdiction))
     return { ...inputs, propertyReliefAlreadyIncluded: true };
@@ -258,7 +320,7 @@ export function priceSeniorElection(
       v => v.score,
       scenario,
     );
-  if (data.jurisdiction === "US-WI" || data.jurisdiction === "US-MN")
+  if (["US-WI", "US-MN", "US-KS", "US-NE"].includes(data.jurisdiction))
     return priceMidwest(scenario, data, inputs, federal, price);
   if (["US-AL", "US-AR", "US-MS"].includes(data.jurisdiction)) {
     const set = data.incomeTax.base;
@@ -392,7 +454,8 @@ export function priceSeniorElection(
       }),
     );
   if (data.jurisdiction === "US-MO") return priceMissouriElection(scenario, inputs, price);
-  if (["US-GA", "US-NC", "US-SC"].includes(data.jurisdiction)) return priceSouthAtlantic(scenario, data, inputs, price);
+  if (["US-DE", "US-MD", "US-GA", "US-NC", "US-SC"].includes(data.jurisdiction))
+    return priceSouthAtlantic(scenario, data, inputs, price);
   if (!["US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction)) return price(inputs);
   const { adults, filingStatus } = scenario.filingUnit;
   const program =
@@ -499,6 +562,50 @@ export function priceSeniorElection(
   return baseline;
 }
 
+// DE can switch filing methods and MD recomputes the smaller 13D column. Search by
+// recipient dollars so a switch cannot change the search coordinates. Hold other
+// unknowns (including a small RTC payment) fixed while bracketing each federal step.
+function mixedPensionRange(
+  limits: number[],
+  price: (bound: "minimum" | "maximum", amounts: number[]) => Covered<ScoredElection>,
+  retirement: CoverageGap,
+  min: number,
+  max: number,
+): Covered<{ min: number; max: number }> {
+  for (const bound of ["minimum", "maximum"] as const) {
+    const trials = new Map<string, ScoredElection>();
+    const trial = (amounts: number[]): Covered<ScoredElection> => {
+      const key = amounts.join(",");
+      const cached = trials.get(key);
+      if (cached) return { status: "complete", value: cached };
+      const result = price(bound, amounts);
+      if (result.status === "complete") trials.set(key, result.value);
+      return result;
+    };
+    const pending = [[limits.map(() => 0), limits]];
+    while (pending.length) {
+      const pair = pending.pop();
+      if (!pair) break;
+      const [lo, hi] = pair;
+      const left = trial(lo);
+      if (left.status === "incomplete") return left;
+      const right = trial(hi);
+      if (right.status === "incomplete") return right;
+      min = Math.min(min, left.value.score, right.value.score);
+      max = Math.max(max, left.value.score, right.value.score);
+      if (max - min > materiality.annualTaxUsd) return { status: "incomplete", gaps: [retirement] };
+      if (left.value.federal.netIncomeTax === right.value.federal.netIncomeTax) continue;
+      const widths = hi.map((v, i) => v - lo[i]);
+      const i = widths.indexOf(Math.max(...widths));
+      if (widths.reduce((a, b) => a + b, 0) <= 1) continue;
+      const mid = lo[i] + Math.floor(widths[i] / 2);
+      if (mid >= hi[i] || mid + 1 <= mid) continue;
+      pending.push([lo, hi.with(i, mid)], [lo.with(i, mid + 1), hi]);
+    }
+  }
+  return { status: "complete", value: { min, max } };
+}
+
 // A filed bill fixes the property ledger. An explicitly gross bill can range from zero to
 // the amount entered. The winning election includes both SALT passes but excludes that ledger.
 function priceSouthAtlantic(
@@ -540,7 +647,32 @@ function priceSouthAtlantic(
     if (retirement) {
       const last = price({ ...facts, saRetirementBound: "maximum" });
       if (last.status === "incomplete") return last;
-      const intervals = [[first.value, last.value]];
+      const midAtlantic = data.jurisdiction === "US-DE" || data.jurisdiction === "US-MD";
+      if (midAtlantic) {
+        const least = price({ ...facts, saRetirementBound: "minimum" });
+        if (least.status === "incomplete") return least;
+        min = Math.min(min, least.value.score, last.value.score);
+        max = Math.max(max, least.value.score, last.value.score);
+        if (max - min > materiality.annualTaxUsd) return { status: "incomplete", gaps: [retirement] };
+        if (
+          retirement.path === "annualQualifyingPension" &&
+          least.value.federal.netIncomeTax !== last.value.federal.netIncomeTax
+        ) {
+          const limits = scenario.filingUnit.adults.map(a =>
+            uncertainPension(a, data.jurisdiction, facts) ? Math.round(a.annualQualifyingPension ?? 0) : 0,
+          );
+          const mixed = mixedPensionRange(
+            limits,
+            (saRetirementBound, saPensionExclusions) => price({ ...facts, saRetirementBound, saPensionExclusions }),
+            retirement,
+            min,
+            max,
+          );
+          if (mixed.status === "incomplete") return mixed;
+          ({ min, max } = mixed.value);
+        }
+      }
+      const intervals = midAtlantic ? [] : [[first.value, last.value]];
       while (intervals.length) {
         const pair = intervals.pop();
         if (!pair) break;

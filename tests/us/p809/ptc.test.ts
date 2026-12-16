@@ -8,6 +8,7 @@ import { neLaunchPtcPayment } from "../../../src/us/engine/state/ne/ptc.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { input as creditInput, entry } from "../p6c-mw/helpers.ts";
+import seniors from "../p852/returns.json" with { type: "json" };
 import golden from "./ptc-golden.json" with { type: "json" };
 
 const year = loadYear(2026);
@@ -43,7 +44,7 @@ test("Form PTC priced launch returns at both tenures, including both Schedule A 
   }
 });
 
-test("All fifteen owner fixtures have parcel evidence, including returns blocked by care and senior rules", () => {
+test("All fifteen owners have parcel evidence, including priced seniors and returns blocked by care", () => {
   for (const p of profiles) {
     const s = launch(p.id);
     const r = result(s);
@@ -52,12 +53,15 @@ test("All fifteen owner fixtures have parcel evidence, including returns blocked
     assert.equal(paid.value, golden.launchPaid);
     assert.match(paid.evidence.derivation ?? "", /Lincoln District 1.*Southeast Community College/);
     if (p.id in golden.returns) continue;
+    if (p.id.includes("senior")) {
+      const launchCases = seniors["US-NE"].launch;
+      const { owner, renter } = launchCases[p.id as keyof typeof launchCases];
+      matches(s, golden.launchPaid, owner[0], owner[1]);
+      matches(launch(p.id, "renter"), 0, renter[0], renter[1]);
+      continue;
+    }
     assert.equal(r.incomeTax.status, "incomplete");
-    assert.ok(
-      r.incomeTax.gaps.some(
-        g => g.path === (p.id.includes("senior") ? "filingUnit.adults.age" : "ne-childcare-parent"),
-      ),
-    );
+    assert.ok(r.incomeTax.gaps.some(g => g.path === "ne-childcare-parent"));
   }
   for (const [id, [os, ot, rs, rt]] of Object.entries(golden.noCareReservation)) {
     const owner = launch(id),
@@ -76,7 +80,12 @@ test("Filed line 2a supersedes the launch parcel, including zero and the complet
     const away = changeHome(s, "US-IA");
     assert.equal(away.homeOverrides, undefined);
     assert.throws(() => parseScenario({ ...away, homeOverrides: { ...s.homeOverrides, home: away.home } }));
-    assert.throws(() => parseScenario({ ...s, tenure: "renter" }));
+    assert.throws(() =>
+      parseScenario({ ...s, tenure: "renter", homeOverrides: { ...s.homeOverrides, annualPropertyBill: 1 } }),
+    );
+    const former = parseScenario({ ...launch("single", "renter"), homeOverrides: s.homeOverrides });
+    const renter = golden.returns.single;
+    matches(former, paid, renter[2] - paid, renter[3] - paid);
     assert.throws(() => parseScenario({ ...s, homeOverrides: { ...s.homeOverrides, nePtcQualifiedPaid: -1 } }));
     const comparison = calculateHousehold(away, {
       ...year,

@@ -20,6 +20,7 @@ import {
 import type { BaseRuleContext, StateBaseRuleWithCandidates } from "../../types.ts";
 import { categories, federalItemized, federalParameters, saltCap, taxPayment } from "./itemized.ts";
 import { retirement } from "./retirement.ts";
+import { delawareAdjustments, retirementColumns } from "./seniors.ts";
 import { careWageAdditions } from "./south-carolina-care.ts";
 import { virginiaCareDeduction } from "./virginia-care.ts";
 
@@ -63,28 +64,37 @@ export function florida({ input, program }: BaseRuleContext): readonly StateTaxB
 }
 
 export function delaware(context: BaseRuleContext): readonly StateTaxBase[] {
-  const income = ordinary(context);
+  const initial = ordinary(context);
   const { input, program, options } = context;
+  const adjustment = program.program === "de-resident-base-v2" ? delawareAdjustments(context) : undefined;
+  const income = {
+    ...initial,
+    adjustedGrossIncome: initial.adjustedGrossIncome - (adjustment?.total ?? 0),
+    subtractions: initial.subtractions + (adjustment?.total ?? 0),
+  };
   const itemized = input.elections.state === "itemized" ? federalItemized(context) : undefined;
   if (options.filing === "separate-on-one-return") {
     if (input.filingUnit.filingStatus !== "married-filing-jointly") {
       throw new CoverageError("filing", "Delaware combined-separate requires a federal joint household");
     }
-    const incomes = input.filingUnit.adults.map(adult =>
-      Math.round(input.workers.find(w => w.workerId === adult.id)?.federalIncomeWages ?? 0),
-    );
+    const incomes =
+      adjustment?.columns.map(c => c.income) ??
+      input.filingUnit.adults.map(adult =>
+        Math.round(input.workers.find(w => w.workerId === adult.id)?.federalIncomeWages ?? 0),
+      );
     incomes[0] += income.adjustedGrossIncome - incomes.reduce((sum, value) => sum + value, 0);
     const standard = itemized ? 0 : byStatus(program.params, "standard-deduction", "married-filing-separately");
-    const combinedDeduction = itemized?.deduction ?? standard * incomes.length;
+    const standards = incomes.map((_, i) => standard + (adjustment?.columns[i].extra ?? 0));
+    const combinedDeduction = itemized?.deduction ?? standards.reduce((a, b) => a + b, 0);
+    const weights = incomes.map(amount => Math.max(0, amount));
+    const denominator = weights.reduce((a, b) => a + b, 0);
     // PIT-RES line 13 uses the full income ratio; reconcile whole-dollar shares to the one combined deduction.
     // With no income, equal shares are immaterial to taxable income because each spouse already has a zero base.
     const first = itemized
       ? Math.round(
-          income.adjustedGrossIncome > 0
-            ? (combinedDeduction * incomes[0]) / income.adjustedGrossIncome
-            : combinedDeduction / incomes.length,
+          denominator > 0 ? (combinedDeduction * weights[0]) / denominator : combinedDeduction / incomes.length,
         )
-      : standard;
+      : standards[0];
     let deductions = [first, combinedDeduction - first];
     if (
       options.deductionAllocation &&
@@ -94,7 +104,7 @@ export function delaware(context: BaseRuleContext): readonly StateTaxBase[] {
           return share === undefined || !Number.isInteger(share) || share < 0;
         }) ||
         options.deductionAllocation.reduce((sum, share) => sum + share, 0) !== combinedDeduction ||
-        (!itemized && options.deductionAllocation.some(share => share !== standard)))
+        (!itemized && options.deductionAllocation.some((share, i) => share !== standards[i])))
     ) {
       throw new CoverageError(
         "deductionAllocation",
@@ -111,6 +121,7 @@ export function delaware(context: BaseRuleContext): readonly StateTaxBase[] {
           {
             ...income,
             adjustedGrossIncome: incomes[i],
+            subtractions: adjustment?.columns[i].subtraction ?? income.subtractions,
             deduction: deductions[i],
             exemptions: number(program.params, "personal-exemption-deduction", "USD/year"),
           },
@@ -132,10 +143,12 @@ export function delaware(context: BaseRuleContext): readonly StateTaxBase[] {
       input,
       {
         ...income,
-        deduction: itemized?.deduction ?? byStatus(program.params, "standard-deduction", input.filingUnit.filingStatus),
+        deduction:
+          itemized?.deduction ??
+          byStatus(program.params, "standard-deduction", input.filingUnit.filingStatus) + (adjustment?.extra ?? 0),
         exemptions: number(program.params, "personal-exemption-deduction", "USD/year"),
       },
-      itemized?.lines,
+      { ...itemized?.lines, ...adjustment?.lines },
     ),
   ];
 }
@@ -226,7 +239,11 @@ export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
   const agi = Math.round(federalLines(input).adjustedGrossIncome);
   const status = input.filingUnit.filingStatus;
   const joint = status === "married-filing-jointly";
-  const lesser = Math.min(...input.workers.map(w => w.federalIncomeWages));
+  const retirement = program.program === "md-resident-base-v2" ? retirementColumns(context) : undefined;
+  const excluded = retirement?.total ?? 0;
+  const lesser = retirement
+    ? Math.max(0, Math.min(...retirement.columns.map(c => c.agi)))
+    : Math.min(...input.workers.map(w => w.federalIncomeWages));
   const care = context.programs.some(rule => rule.program === "md-dependent-care-subtraction-v2")
     ? (federalLines(input).additionalLines.careExpenseBasis ?? 0)
     : 0;
@@ -235,7 +252,7 @@ export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
     // Worksheet 13D attributes line 9 to its payer. The lowest line 14 charges it all to the lower earner.
     // Even with an optimal allocation, the lower column cannot exceed half the remaining combined income.
     const minimum = Math.min(twoIncome, Math.max(0, Math.round(lesser) - care));
-    twoIncome = Math.min(twoIncome, Math.max(0, Math.floor((agi - care) / 2)));
+    twoIncome = Math.min(twoIncome, Math.max(0, Math.floor((agi - excluded - care) / 2)));
     if (minimum !== twoIncome)
       throw new CoverageError(
         "mdDependentCarePayer",
@@ -255,7 +272,10 @@ export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
           d.age >= number(p, "minimum-dependent-age-for-extra-exemption", "years"),
       ).length
     : 0;
-  const exemptions = dependentExemptions(input, perPerson, perPerson) + olderDependents * perPerson;
+  const exemptions =
+    dependentExemptions(input, perPerson, perPerson) +
+    olderDependents * perPerson +
+    (retirement ? retirement.boxes * number(p, "additional-exemption", "USD/year") : 0);
   let filingLines = {};
   if (p["filing-threshold"]) {
     const olderAdults = input.filingUnit.adults.filter(
@@ -283,12 +303,22 @@ export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
       input,
       {
         ...income,
-        adjustedGrossIncome: income.adjustedGrossIncome - care - twoIncome,
-        subtractions: income.subtractions + care + twoIncome,
+        adjustedGrossIncome: income.adjustedGrossIncome - excluded - care - twoIncome,
+        subtractions: income.subtractions + excluded + care + twoIncome,
         deduction,
         exemptions,
       },
-      { ...lines, ...filingLines, twoIncomeSubtraction: twoIncome, ...(care && { dependentCareSubtraction: care }) },
+      {
+        ...lines,
+        ...filingLines,
+        ...(retirement && {
+          taxableBenefitsExcluded: retirement.benefits,
+          pensionExclusion: excluded - retirement.benefits - retirement.reader,
+          readerSubtraction: retirement.reader,
+        }),
+        twoIncomeSubtraction: twoIncome,
+        ...(care && { dependentCareSubtraction: care }),
+      },
     ),
   ];
 }

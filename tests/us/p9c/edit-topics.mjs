@@ -72,7 +72,7 @@ async function exercise(page) {
   async function fits() {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Viewport overflow");
   }
-  for (const home of ["US-GA", "US-NC", "US-SC"]) {
+  for (const home of ["US-DE", "US-MD", "US-GA", "US-NC", "US-SC"]) {
     const pension = `${home.slice(3).toLowerCase()}Pension`;
     const senior = structuredClone(owner);
     senior.home = home;
@@ -93,6 +93,7 @@ async function exercise(page) {
         grossAnnualWages: 60000,
         annualHealthPremium: 0,
         annualQualifyingPension: 10000,
+        ...(home === "US-MD" && { legallyBlind: true }),
         [pension]: "ordinary",
       },
     ];
@@ -124,6 +125,35 @@ async function exercise(page) {
       await field("annualQualifyingPension-1").blur();
       assert.equal((await share()).filingUnit.adults[0].ncPension, "unclassified");
       await select("ncPension-1", "ordinary");
+    }
+    if (home === "US-DE") {
+      await select("deDisabled-1", "false");
+      assert.equal((await share()).filingUnit.adults[0].deDisabled, false);
+    }
+    if (home === "US-MD") {
+      await select("mdPensionDisability", "false");
+      assert.equal((await share()).filingUnit.mdPensionDisability, false);
+      await fill("mdReaderExpenses-1", 5000);
+      await field("mdReaderExpenses-1").blur();
+      assert.equal((await share()).filingUnit.adults[0].mdReaderExpenses, 5000);
+      await topic("Home");
+      await level("Advanced");
+      await select("mdRtcEligible", "true");
+      await fill("mdRtcIncome", 44000);
+      await field("mdRtcIncome").blur();
+      const claim = (await share()).filingUnit;
+      assert.equal(claim.mdRtcEligible, true);
+      assert.equal(claim.mdRtcIncome, 44000);
+      await select("tenure", "owner");
+      await fill("annualPropertyBill", 1500);
+      await field("annualPropertyBill").blur();
+      assert.equal(await field("monthlyQualifyingRent").inputValue(), "800");
+      assert.equal((await share()).filingUnit.mdRtcIncome, 44000);
+      await select("subsidy", "subsidized");
+      assert.equal((await share()).housingSubsidyStatus, "subsidized");
+      await fits();
+      await select("tenure", "renter");
+      await fits();
     }
     if (home === "US-GA") {
       await select("gaRetirementDisability-1", "false");

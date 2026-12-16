@@ -15,6 +15,7 @@ import { rules as midwest } from "./regions/mw/index.ts";
 import { rules as northeast } from "./regions/ne/index.ts";
 import { rules as southAtlantic } from "./regions/sa/index.ts";
 import { retirementBases } from "./regions/sa/retirement.ts";
+import { filedAtlanticContext } from "./regions/sa/seniors.ts";
 import { filedPensionContext } from "./regions/sc/filed.ts";
 import { rules as southCentral } from "./regions/sc/index.ts";
 import { rules as west } from "./regions/w/index.ts";
@@ -52,9 +53,14 @@ const westRetirementBases = new Set([
 ]);
 
 const southCentralRetirement = ["al-resident-base-v2", "ar-resident-base-v2", "ms-resident-base-v2"];
-const verifiedBenefitBases = new Set([
+const midwestRetirement = [
   "mn-resident-income-v2",
   "wi-resident-income-v3",
+  "ks-resident-income-v2",
+  "ne-resident-income-v2",
+];
+const verifiedBenefitBases = new Set([
+  ...midwestRetirement,
   ...southCentralRetirement,
   ...westRetirementBases,
   "me-resident-base-v2",
@@ -126,7 +132,15 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
         lines.earnedIncomeCredit
       )
         throw new CoverageError("claimableAsDependent", "Verify Hawaii dependent-filer eligibility (#696)");
-    } else if (claimable && !ohio) {
+    } else if (
+      claimable &&
+      !ohio &&
+      // Delaware and Maryland test the income left after guaranteed exclusions in filedAtlanticContext.
+      !(
+        set.status === "available" &&
+        set.programs.some(p => p.program === "md-resident-base-v2" || p.program === "de-resident-base-v2")
+      )
+    ) {
       // Without care additions these three bases start no higher than federal
       // AGI. SC's full SCIAD covers this range before its phaseout starts.
       const base = set.status === "available" && set.programs.find(p => retirementBases.has(p.program));
@@ -184,8 +198,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
             "il-resident-income-v2",
             "ia-resident-income-v4",
             "mo-combined-return-v2",
-            "mn-resident-income-v2",
-            "wi-resident-income-v3",
+            ...midwestRetirement,
           ].includes(p.program),
         )
       ) &&
@@ -246,10 +259,9 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
       throw new CoverageError("deductionAllocation", "Spouse allocation requires separate filing on one return");
     }
     const context: BaseRuleContext = { input, options, programs, program: bases[0].program };
-    if (
-      typeof rule === "function" &&
-      ["mn-resident-income-v2", "wi-resident-income-v3"].includes(context.program.program)
-    )
+    if (context.program.program === "de-resident-base-v2" || context.program.program === "md-resident-base-v2")
+      return { rule, context: filedAtlanticContext(context, rule, direct) };
+    if (typeof rule === "function" && midwestRetirement.includes(context.program.program))
       return { rule, context: filedMidwestContext(context, rule) };
     return {
       rule,

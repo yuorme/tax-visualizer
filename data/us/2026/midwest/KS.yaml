@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: ks-base
-        program: agi-less-deductions-and-status-exemptions
+        program: ks-resident-income-v2
         stage: state-base
         effective:
           from: 2026-01-01
@@ -19,6 +19,8 @@ incomeTax:
           - married-filing-separately
         evidence: &a2
           sources:
+            - p852-ks-standard
+            - p852-ks-k40
             - p4-mw-ks-estimated
             - p4-mw-ks-faq
             - p4-mw-ks-exemption
@@ -29,6 +31,17 @@ incomeTax:
           starting-point: federal-adjusted-gross-income
           section125: follows-federal-w2
           traditional401k: follows-federal-w2
+          senior-age:
+            status: available
+            value: 65
+            unit: years
+            evidence: &senior
+              sources: [p852-ks-k40, p852-ks-standard]
+              vintage: "2026"
+              basis: published
+              estimated: false
+          unmarried-additional: {status: available, value: 850, unit: USD/year, evidence: *senior}
+          married-additional: {status: available, value: 700, unit: USD/year, evidence: *senior}
           standard-deduction:
             fields:
               single:
@@ -536,7 +549,7 @@ housingCredits:
           evidence: *a9
     # Stable ledger and acceptance worksheet key from the original inventory.
     - id: ks-homestead-deferred
-      program: ks-homestead-v1
+      program: ks-homestead-v2
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -554,6 +567,8 @@ housingCredits:
       params:
         refundable: true
         paid-separately: true
+        senior-household-program: net-owner-bill-v1
+        owner-relief-description: Kansas property refund advance
         property-value-ceiling: {status: available, value: 350000, unit: USD, evidence: *k40h}
         maximum: {status: available, value: 700, unit: USD/year, evidence: *k40h}
         minimum-award: {status: available, value: 5, unit: USD/year, evidence: *k40h}
@@ -643,7 +658,7 @@ housingCredits:
               agi-through: {status: available, value: 44431, unit: USD/year, evidence: *k40h}
               share: {status: available, value: 0.05, unit: fraction, evidence: *k40h}
     - id: ks-safesr-deferred
-      program: deferred-credit-parameters
+      program: ks-safesr-v1
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -656,13 +671,12 @@ housingCredits:
       evidence: &a10
         sources:
           - p4-mw-r1-ks-2026-presentation
-          - p4-mw-r1-ks-refunds
-        vintage: 2026; 2025
+          - p852-ks-pt
+        vintage: "2026"
         basis: published
         estimated: false
       params:
-        not-yet-modelled: true
-        launch-treatment: Excluded from launch estimate; preserve official parameters for later modelling.
+        paid-separately: true
         income-ceiling:
           status: available
           value: 25968
@@ -676,7 +690,7 @@ housingCredits:
         property-value-ceiling:
           status: available
           value: 350000
-          unit: USD/year
+          unit: USD
           evidence: *a10
         tax-refund-rate:
           status: available
@@ -687,7 +701,7 @@ housingCredits:
         eligibility: DOR 2026 conference published ceiling; timely paid principal-home property tax; full-year
           resident; mutually exclusive with homestead refund.
     - id: ks-svr-deferred
-      program: deferred-credit-parameters
+      program: ks-svr-v1
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -700,13 +714,12 @@ housingCredits:
       evidence: &svr
         sources:
           - p4-mw-r1-ks-2026-presentation
-          - p596-ks-svr-form
-        vintage: 2026; 2025
+          - p852-ks-svr
+        vintage: "2026"
         basis: published
         estimated: false
       params:
-        not-yet-modelled: true
-        launch-treatment: Excluded from launch estimate; requires claimant eligibility and base-year property facts.
+        paid-separately: true
         income-ceiling:
           status: available
           value: 59436
