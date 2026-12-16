@@ -372,6 +372,8 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
 export const jurisdictionDataSchema = z
   .strictObject({
     jurisdiction: jurisdictionSchema,
+    // Copied from the year's federal worksheet for standalone filed state returns.
+    federalBenefitLimits: z.record(identifierSchema, parameterSchema).optional(),
     name: z.string().min(1),
     year: taxYearSchema,
     incomeTax: z.strictObject({

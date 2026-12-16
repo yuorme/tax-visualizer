@@ -308,7 +308,8 @@ export const kentucky = fixedCandidates(context => {
   const deduction =
     input.elections.state === "standard"
       ? number(p, "standard-deduction-per-return", "USD/year")
-      : Math.round(amount(input.quantities.annualMortgageInterest, "mortgage")) +
+      : (context.repaymentItemization ?? 0) +
+        Math.round(amount(input.quantities.annualMortgageInterest, "mortgage")) +
         Math.round(amount(input.quantities.annualCharitableGifts, "gifts"));
   if (options.filing !== "separate-on-one-return") {
     const base = makeBase(input, { ...income, deduction, exemptions: exemption(context) });

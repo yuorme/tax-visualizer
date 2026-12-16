@@ -41,6 +41,8 @@ export const arizona: StateBaseFormula = context => {
   const p = program.params;
   requireElection(input.elections.state, ["standard", "itemized"]);
   const income = conformWages(input, conforming);
+  income.additions += context.repaymentAddition ?? 0;
+  income.adjustedGrossIncome += context.repaymentAddition ?? 0;
   const retired = retirement(context, income.adjustedGrossIncome);
   let deduction: number;
   if (input.elections.state === "standard") {
@@ -193,6 +195,7 @@ export const hawaii: StateBaseFormula = context => {
         ? electedTax(context)
         : 0;
     const total =
+      (context.repaymentItemization ?? 0) +
       medical +
       charity +
       Math.round(tax) +
@@ -243,7 +246,7 @@ export const oregon: StateBaseFormula = context => {
   );
   const medicalFloor = Math.round(income.adjustedGrossIncome * number(p, "medical-floor", "fraction"));
   const charity = cashGifts(context, "cash-charity-floor");
-  const total = taxes + mortgage + excess(medical, medicalFloor) + charity;
+  const total = taxes + mortgage + excess(medical, medicalFloor) + charity + (context.repaymentItemization ?? 0);
   const itemized =
     federal.section68Reduction > 0
       ? // OR-17's section 68 worksheet rounds its tax-removal ratio and removed tax separately.

@@ -17,6 +17,8 @@ export interface StateBaseOptions {
    * newborn as a full-year resident. Household pricing sets it only to compare both readings.
    */
   mississippiNewbornFullYear?: boolean;
+  /** Household replay only. Both passes must use the same treatment of state itemization. */
+  applyStateRepayment?: boolean;
 }
 
 export interface BaseRuleContext {
@@ -24,6 +26,9 @@ export interface BaseRuleContext {
   options: StateBaseOptions;
   program: Program;
   programs: readonly Program[];
+  repaymentAddition?: number;
+  repaymentSubtraction?: number;
+  repaymentItemization?: number;
 }
 
 export type StateBaseFormula = (context: BaseRuleContext) => readonly StateTaxBase[];
