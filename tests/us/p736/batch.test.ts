@@ -367,6 +367,13 @@ test("A1 a copied NC result and an Alaska citation cannot establish independent 
   // Deliberately counterfeit the independent worksheet with the engine's own line amounts.
   const rows = new Map<string, Row>();
   const fields = new Set(["state-refund", "nc-circuit-breaker-deferred"]);
+  const parcelAndCreditFields = [
+    "nc-homestead-tax-excluded",
+    "nc-dependent-care-repealed",
+    "nc-historic-home-rehabilitation-credit",
+    "nc-ordinary-wage-credit-default",
+  ];
+  const committed = parseTable(fs.readFileSync(path.join(statesDir, "NC", "hand.csv"), "utf8"));
   let signedUSD = 0;
   for (const entry of launchCases(new Set(["NC"]), controls.launch, ctx.data)) {
     const { state, profile, tenure } = entry.input;
@@ -380,6 +387,10 @@ test("A1 a copied NC result and an Alaska citation cannot establish independent 
       .reduce((sum, credit) => sum + credit.amount, 0)
       .toFixed(4);
     row["nc-circuit-breaker-deferred"] = "0.0000";
+    for (const field of parcelAndCreditFields) {
+      row[field] = required(committed.get(id)?.[field]);
+      fields.add(field);
+    }
     for (const line of tax.lines) {
       if (
         [

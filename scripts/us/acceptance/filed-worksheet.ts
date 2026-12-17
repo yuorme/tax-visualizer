@@ -1,6 +1,7 @@
 import type { TaxLine } from "../../../src/us/contracts/stages.ts";
 import type { launchCases } from "./cases.ts";
 import type { Row } from "./compare.ts";
+import homesteadParcels from "./homestead-parcels.json" with { type: "json" };
 import { localIncome } from "./scope.ts";
 
 type Case = ReturnType<typeof launchCases> extends Iterable<infer T> ? T : never;
@@ -23,6 +24,7 @@ const exactCredits: Record<string, string[]> = {
     "ma-residential-improvement-credits",
     "ma-senior-circuit-breaker",
   ],
+  NC: ["nc-dependent-care-repealed", "nc-historic-home-rehabilitation-credit", "nc-ordinary-wage-credit-default"],
   RI: ["ri-elderly-disabled-property", "ri-residential-lead-credit"],
   SC: ["sc-capped-eitc", "sc-dependent-care", "sc-two-wage-earner"],
 };
@@ -51,9 +53,14 @@ export function filedWorksheet(
   tolerance: number,
   prefix = "",
 ) {
-  const { state, seniorResidence, tenure } = input;
+  const { state, profile, seniorResidence, tenure } = input;
   const stateField = `${prefix}${state === "OR" ? "or-net" : "state-income"}`;
-  if (!Object.hasOwn(sheet, stateField) && !declaredFields.has(stateField) && (prefix || !requiredReturns.has(state)))
+  if (
+    state !== "OR" &&
+    !Object.hasOwn(sheet, stateField) &&
+    !declaredFields.has(stateField) &&
+    (prefix || !requiredReturns.has(state))
+  )
     return;
   const { tax, incomeTax } = result;
   if (tax.status !== "complete" || incomeTax.status !== "complete") return;
@@ -61,12 +68,12 @@ export function filedWorksheet(
   const cell = (field: string) => numeric(sheet[field]);
   const pe = (field: string) => numeric(oracle[field]);
   const actual = (id: string) => taxAmount(tax.lines.find(line => line.id === id));
-  const failures: string[] = [];
+  const failures = new Set<string>();
   const check = (field: string, amount: number, limit = 0, inclusive = false) => {
     const expected = cell(field);
     const diff = Math.abs(amount - expected);
     const within = limit === 0 || inclusive ? diff <= limit : diff < limit;
-    if (!within) failures.push(field);
+    if (!within) failures.add(field);
     return expected;
   };
   const stateLimit = { MA: 0.01, RI: 2, NC: 0, SC: 0, VA: 2, OR: 0 }[state] ?? tolerance;
@@ -79,21 +86,19 @@ export function filedWorksheet(
   const payroll = tax.lines.filter(line => line.category === "employee-payroll" && line.jurisdiction !== "US");
   const payrollIds = new Set([...(requiredPayroll[state] ?? []), ...payroll.map(line => line.id)]);
   const premiums = [...payrollIds].map(id => check(id, actual(id), chargeLimit, !exactCharges.has(state)));
-  const { stateTaxes, federal } = incomeTax.value;
+  const { stateTaxes, federal, estimatedStateLocalIncomeTaxPaid, stateReturn } = incomeTax.value;
   const refunds = stateTaxes.flatMap(tax => tax.refundableCredits);
-  const credits = [...refunds, ...stateTaxes.flatMap(tax => tax.nonrefundableCredits)];
-  const award = (id: string) => credits.filter(c => c.programId === id).reduce((sum, c) => sum + c.amount, 0);
+  const offsets = stateTaxes.flatMap(tax => tax.nonrefundableCredits);
+  const credits = [...refunds, ...offsets];
+  const total = (awards: typeof credits) => awards.reduce((sum, c) => sum + c.amount, 0);
+  const award = (id: string, awards = credits) => total(awards.filter(c => c.programId === id));
   const refundField = `${prefix}state-refund`;
   if (
     Object.hasOwn(sheet, refundField) ||
     declaredFields.has(refundField) ||
     (!prefix && ["MA", "RI", "NC", "SC"].includes(state))
   )
-    check(
-      refundField,
-      refunds.reduce((sum, c) => sum + c.amount, 0),
-      state === "RI" ? 1 : 0,
-    );
+    check(refundField, total(refunds), state === "RI" ? 1 : 0);
   for (const id of exactCredits[state] ?? []) check(id, award(id));
   if (state === "MA") check("ma-ui-worker-zero", 0);
   if (state === "RI") {
@@ -101,31 +106,57 @@ export function filedWorksheet(
     check("ri-municipal-credit", (tenure === "owner" && seniorResidence?.billCredit) || 0);
   }
   if (state === "NC") check("nc-circuit-breaker-deferred", 0);
-  if (state === "SC")
-    check("sc-homestead-supplement", (tenure === "owner" && seniorResidence?.priorEligibilityCredit) || 0);
+  if (state === "SC") check("sc-other-credits", total(offsets.filter(c => !exactCredits.SC.includes(c.programId))));
+
+  if (state === "NC" || state === "SC") {
+    const levy = tenure === "owner" ? seniorResidence?.levies[0] : undefined;
+    const gross = levy ? (homesteadParcels[state].grossAssessedValue * levy.mills) / 1000 : 0;
+    const afterBaseExemption = levy ? (levy.taxableValue * levy.mills) / 1000 : 0;
+    const exclusion = check(`${state.toLowerCase()}-homestead-tax-excluded`, gross - afterBaseExemption);
+    const supplement =
+      state === "SC" ? check("sc-homestead-supplement", (levy && seniorResidence?.priorEligibilityCredit) || 0) : 0;
+    // The parcel charge in the signed total is already net of both worksheet amounts.
+    if (levy) check("property", gross - exclusion - supplement, 0.01);
+  }
+  if (state === "OR") {
+    const exemptionField = `${prefix}or-exemption`;
+    const exemption = check(exemptionField, award("or-personal-exemption-credit", offsets));
+    if (exemption !== total(offsets)) failures.add(exemptionField);
+    check("or-eic", award("or-earned-income-credit", refunds));
+    check("or-kids", award("or-kids-credit", refunds));
+    check("or-wfhdc", award("or-working-family-dependent-care", refunds));
+    check("or-federal-subtraction", stateReturn.bases[0]?.federalTaxSubtraction ?? NaN);
+    const local = cell(`${prefix}county-income`) + cell(`${prefix}city-income`);
+    check(`${prefix}state-payment`, estimatedStateLocalIncomeTaxPaid.value - local, 0.01);
+  }
+  if (state === "VA") {
+    check("va-refundable-eitc", award("va-low-income-credit-election:refundable", refunds));
+    check("va-low-income-credit", award("va-low-income-credit-election:nonrefundable", offsets));
+    check("va-local-housing-refund", award("va-ordinary-housing-relief-default", offsets));
+  }
 
   const localRefundField = `${prefix}local-refund`;
   const localRefund =
-    Object.hasOwn(sheet, localRefundField) || declaredFields.has(localRefundField)
+    Object.hasOwn(sheet, localRefundField) || declaredFields.has(localRefundField) || (state === "OR" && prefix)
       ? check(
           localRefundField,
           -tax.lines
             .filter(line => line.category === "refundable-credit")
             .reduce((sum, line) => sum + taxAmount(line), 0),
-          tolerance,
+          state === "OR" ? 0 : tolerance,
           true,
         )
       : localIncome.has(state)
         ? pe("household_refundable_local_tax_credits")
         : 0;
   const federalField = `${prefix}federal-itemized-net`;
-  const federalIncome = sheet[federalField]?.trim()
-    ? check(federalField, federal.netIncomeTax, 0.01)
-    : pe("income_tax");
+  const requiresFederal = state === "OR" && profile.endsWith("-high-itemizing");
+  const federalIncome =
+    requiresFederal || sheet[federalField]?.trim() ? check(federalField, federal.netIncomeTax, 0.01) : pe("income_tax");
   const expected = [federalIncome, ...ficaFields.map(pe), netState, ...charges, ...premiums].reduce(
     (sum, amount) => sum + amount,
     -localRefund,
   );
   // State credits and parcel relief are already reflected in the net worksheet charges above.
-  return { failures, delta: tax.netYearlyTax - expected };
+  return { failures: [...failures], delta: tax.netYearlyTax - expected };
 }
