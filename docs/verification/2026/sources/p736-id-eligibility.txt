@@ -1,0 +1,11 @@
+Title: Idaho State Tax Commission, Want your property taxes reduced? See if you qualify
+URL: https://tax.idaho.gov/pressrelease/want-your-property-taxes-reduced-see-if-you-qualify/
+Fetched: 2026-12-16
+SHA-256 of the original: 3392ac9d87648d03894911af25c6f4a0821381587284bba99bd5c0e30ce2e195
+Extraction: Selected HTML text, tags removed and entities decoded.
+
+BOISE, Idaho — March 5, 2026 — You might qualify for some property tax relief. Idaho’s Property Tax Reduction program reduces property taxes on an eligible homeowner’s primary Idaho residence and up to one acre of land by as much as $1,500.
+You own and occupy your home or mobile home, and the value doesn’t exceed a limit set by law that will be calculated in June 2026.
+Your total 2025 income, after deducting medical expenses, was $39,130 or less.
+You’re any of the following as of January 1, 2026:
+65 or older
