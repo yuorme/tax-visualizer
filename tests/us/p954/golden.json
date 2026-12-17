@@ -1,0 +1,36 @@
+{
+  "single": [
+    {
+      "wages": 18149,
+      "benefits": { "gross": 24000, "taxable": 2574.5, "nontaxable": 21425.5 },
+      "agi": 20723.5,
+      "below": 1,
+      "schedule": 0,
+      "allegany": { "county": 0, "city": 0, "payment": 0, "annual": 4788.92, "withoutBenefits": 4574.92 },
+      "default": { "county": 0, "city": 0, "payment": 0, "annual": 4788.92, "withoutBenefits": 4574.92 }
+    },
+    {
+      "wages": 18150,
+      "benefits": { "gross": 24000, "taxable": 2575, "nontaxable": 21425 },
+      "agi": 20725,
+      "below": 0,
+      "schedule": 450,
+      "allegany": { "county": 338, "city": 0, "payment": 338, "annual": 5127, "withoutBenefits": 4913 },
+      "default": {
+        "county": 465.3002157106765,
+        "city": 48.189107950637,
+        "payment": 513.4893236613135,
+        "annual": 5302.49,
+        "withoutBenefits": 5088.49
+      }
+    }
+  ],
+  "joint": { "wages": [16000, 16850], "pension": 1000, "care": 1000, "twoIncome": 1200, "agi": 30650, "schedule": 576 },
+  "refund": {
+    "wages": 22000,
+    "benefits": { "gross": 14600, "taxable": 2150, "nontaxable": 12450 },
+    "federalEic": 4381,
+    "stateRefund": 1971,
+    "supplement": 1104
+  }
+}
