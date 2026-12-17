@@ -93,10 +93,14 @@ The old `floor_ky=False` control reproduces the annual differences above.
 Only four aligned input digests changed. Checked both sets of payments and digests against
 PolicyEngine US 2.162.1 and core 3.39.0. The fresh raw comparison has zero mismatches.
 The [full export and recapture](p736.md#reproduce-the-comparison) reproduced every other PE row
-and all 870 hand rows byte for byte. The four raw annual differences now range from +$0.04 to +$0.32.
-Only the numeric comparison fields are refreshed in the shared ledger. Its old `ky-gifts` labels
-await [#736](https://github.com/yuorme/tax-visualizer/issues/736). The stock preview still lacks
-all 30 Kentucky hand rows and reports no other blockers.
+and all 870 hand rows byte for byte. With the corrected payments, the raw annual differences
+for single high owners and renters are +$0.31 and +$0.32. Both joint high differences are +$0.04.
+These are within $15. For example, the single owner's $8,919 state tax exceeds the raw
+PolicyEngine liability of $8,918.6875 by $0.3125. Both calculations apply the same charitable floor.
+The [report](../../../../scripts/us/acceptance/report.ts) therefore returns `within` and empty
+`cause` and `finding` for all four rows. Remove the obsolete `b` / `ky-gifts` attribution.
+The stock preview still lacks all 30 Kentucky hand rows and reports no other blockers.
+The separate `acceptance` field remains `fail` pending [#736](https://github.com/yuorme/tax-visualizer/issues/736).
 
 All 30 aligned, 30 statewide, 30 Kansas-home comparison columns and 58 editor results match
 the independent return to cents. The scratch scorer accepts 22 of 30, worst signed difference
