@@ -8,7 +8,8 @@ No existing golden inputs or expectations changed.
 
 [Tax-General §10-805(a)](../sources/p606-md-filing-requirement.txt#L15-L24) and
 [Form 502 Instruction 1](../sources/p612-md-filing.txt#L116-L155) exclude federally included Social Security
-and railroad retirement benefits. For the modeled income sources, start with the federal AGI for the current pass.
+and railroad retirement benefits. Start with the current pass's filed federal gross income when supplied.
+Otherwise use federal AGI, which includes all modeled household income before Maryland subtractions.
 Remove the taxable Social Security and equivalent Tier 1 amounts for both recipients and any separately reported
 railroad pension. Nontaxable benefits never entered AGI. Ordinary pension, care and two-income subtractions
 come after this comparison. Keep federal AGI intact for other worksheets.
@@ -67,6 +68,54 @@ after the standard, age and senior deductions. No childless EIC applies at 70.
 
 The existing county assumptions, FY27 match and carried table estimates remain subject to
 [#908](https://github.com/yuorme/tax-visualizer/issues/908) and [#736](https://github.com/yuorme/tax-visualizer/issues/736).
+
+## Round 1 review households
+
+The [review cases](../../../../tests/us/p954/review.test.ts) use
+[independent totals](../../../../tests/us/p954/review.json) with no spending, property tax or miles.
+All amounts below are signed annual USD. Payroll is 7.65% of wages.
+
+### Allegany single senior with a deductible IRA contribution
+
+Age 70, $19,000 wages and $24,000 Social Security. After a $2,000 IRA deduction,
+[Publication 915 Worksheet 1](../sources/p791-irs-915.txt) gives ($17,000 + $12,000 − $25,000) / 2 =
+$2,000 taxable benefits. Gross income is $21,000 and AGI is $19,000. Instruction 1(a–b) leaves
+$21,000 − $2,000 = $19,000 for filing, above $18,150. Both federal and net state income tax are zero.
+Maryland taxable income is $19,000 − $2,000 − $3,400 − $4,200 = $9,400. The senior credit absorbs the
+[$395 schedule tax](../sources/p4-sa-fix-md-complete-tables.txt#L252). Allegany charges
+round($9,400 × 3.20%) = $301. The corrected total is $1,453.50 payroll + $301 = **+$1,754.50**.
+Previously the calculation stopped at +$1,453.50. At $17,000 wages with no IRA deduction, AGI stays
+$19,000 but filing income is $17,000. Both passes still give only **+$1,300.50** payroll.
+
+### Montgomery joint owners with a five-year-old
+
+The spouses are 70 and 40. Wages are $31,849 + $2,000 = $33,849. With $24,000 Social Security, provisional
+income is $45,849. Taxable benefits are $6,000 + 85% × $1,849 = $6,924.50. Federal AGI is $40,773.50.
+Removing taxable benefits puts filing income $1 below $33,850. Charging all $2,000 care to the lower
+earner leaves $0 on Worksheet 13D. Charging it to the higher earner allows $1,200. Both give zero
+state and local liability before credits and zero preliminary payment. The base keeps the upper endpoint
+for line 14. Neither refundable credit depends on that choice.
+
+- [Federal deductions](p672-seniors.md) leave $40,773.50 − $32,200 − $1,650 − $6,000 = $923.50.
+  The [tax table](../sources/p4-fed-irs-draft-tables.txt#L1007) gives $91. The
+  [Form 2441](p661-federal-care.md) credit of $2,000 × 37% is limited to $91 and absorbs that tax.
+  The [refundable child credit](../sources/p4-fed-irs-inflation.txt#L460-L463) reaches $1,700.
+  The [joint EIC](../sources/p4-fed-irs-inflation.txt#L486-L490) is
+  round($4,427 − ($40,775 − $31,160) × 15.98%) = $2,891. Net federal tax is −$4,591.
+- The state EIC is round($2,891 × 45%) = $1,301. The
+  [refundable care credit](../sources/p4-sa-fix-md-care-law.txt#L95-L102) is round($91 × 32%) = $29.
+  Montgomery adds round($1,301 × 56%) = $729. The previously withheld total is
+  $2,589.4485 − $4,591 − $1,301 − $29 − $729 = **−$4,060.55**.
+- Adding $1 of filed gross while holding AGI fixed reaches the floor. Taxable income then ranges from
+  $13,199 to $14,399. The [state table](../sources/p4-sa-fix-md-complete-tables.txt#L341-L366) gives
+  $573 to $630 before credits. This changes the refundable EIC, so the payer question still matters.
+
+### Allegany single senior with $1 of pension
+
+At $18,149 wages, both a missing pension kind and an explicit unclassified answer leave the annual total
+unknown. Railroad treatment gives **+$1,388.40** payroll alone. Ordinary treatment reaches the filing floor.
+The pension exclusion leaves $10,549 taxable, so round($10,549 × 3.20%) adds $338 to give **+$1,726.40**.
+Both outcomes and the $338 uncertainty are unchanged.
 
 ## Acceptance
 

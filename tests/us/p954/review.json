@@ -1,0 +1,20 @@
+{
+  "filed": [
+    { "wages": 19000, "gross": 21000, "below": 0, "schedule": 395, "county": 301, "annual": 1754.5 },
+    { "wages": 17000, "gross": 19000, "below": 1, "schedule": 0, "county": 0, "annual": 1300.5 }
+  ],
+  "joint": {
+    "wages": [31849, 2000],
+    "benefits": { "gross": 24000, "taxable": 6924.5, "nontaxable": 17075.5 },
+    "agi": 40773.5,
+    "expenses": 2000,
+    "federalCare": 91,
+    "federalEic": 2891,
+    "federalNet": -4591,
+    "stateEic": 1301,
+    "stateCare": 29,
+    "supplement": 729,
+    "annual": -4060.55
+  },
+  "pension": { "wages": 18149, "pension": 1, "ordinary": 1726.4, "railroad": 1388.4 }
+}

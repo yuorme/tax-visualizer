@@ -17,6 +17,7 @@ import {
   dependentExemptions,
   excess,
   federalLines,
+  finiteAmount,
   group,
   limitedItemized,
   makeBase,
@@ -282,6 +283,33 @@ export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
   );
 }
 
+function marylandFilingLines({ input, program }: BaseRuleContext) {
+  const p = program.params;
+  if (!p["filing-threshold"]) return;
+  const status = input.filingUnit.filingStatus;
+  const olderAdults = input.filingUnit.adults.filter(a => attainedAge(a) >= number(p, "filing-threshold-age", "years"));
+  const threshold =
+    byStatus(p, "filing-threshold", status) +
+    olderAdults.length * byStatus(p, "aged-filing-threshold-increment", status);
+  // Form 502 Instruction 1(a–b) starts before federal adjustments. The household
+  // model has no above-the-line deductions, but filed gross income can exceed AGI.
+  const federal = federalLines(input);
+  const filedGross = federal.additionalLines.federalGrossIncome;
+  const facts = input.jurisdictionInputs;
+  const railroadPensions = input.filingUnit.adults.map(a =>
+    a.mdPension === "railroad" ||
+    (facts.saRetirementBound === "maximum" && uncertainPension(a, input.data.jurisdiction, facts))
+      ? -(a.annualQualifyingPension ?? 0)
+      : 0,
+  );
+  const gross = decimalSum(
+    filedGross === undefined ? federal.adjustedGrossIncome : finiteAmount(filedGross, "federalGrossIncome"),
+    -taxableBenefitTotal(input.filingUnit),
+    ...railroadPensions,
+  );
+  return { filingThreshold: threshold, belowFilingThreshold: Math.round(gross) < threshold ? 1 : 0 };
+}
+
 function marylandBase(context: BaseRuleContext, care: number): readonly StateTaxBase[] {
   const income = ordinary(context, false, true);
   const { input, program } = context;
@@ -289,6 +317,7 @@ function marylandBase(context: BaseRuleContext, care: number): readonly StateTax
   const agi = Math.round(federalLines(input).adjustedGrossIncome);
   const status = input.filingUnit.filingStatus;
   const joint = status === "married-filing-jointly";
+  const filingLines = marylandFilingLines(context);
   const retirement = program.program === "md-resident-base-v2" ? retirementColumns(context) : undefined;
   const excluded = retirement?.total ?? 0;
   const lesser = retirement
@@ -300,7 +329,9 @@ function marylandBase(context: BaseRuleContext, care: number): readonly StateTax
     // Even with an optimal allocation, the lower column cannot exceed half the remaining combined income.
     const minimum = Math.min(twoIncome, Math.max(0, Math.round(lesser) - care));
     twoIncome = Math.min(twoIncome, Math.max(0, Math.floor((agi - excluded - care) / 2)));
-    if (minimum !== twoIncome)
+    // Below the filing floor both liabilities are zero. The refundable credits
+    // use federal amounts and tax before credits, independent of line 14.
+    if (minimum !== twoIncome && !filingLines?.belowFilingThreshold)
       throw new CoverageError(
         "mdDependentCarePayer",
         "Worksheet 13D requires each spouse's share of care expenses (https://github.com/yuorme/tax-visualizer/issues/669).",
@@ -323,30 +354,6 @@ function marylandBase(context: BaseRuleContext, care: number): readonly StateTax
     dependentExemptions(input, perPerson, perPerson) +
     olderDependents * perPerson +
     (retirement ? retirement.boxes * number(p, "additional-exemption", "USD/year") : 0);
-  let filingLines = {};
-  if (p["filing-threshold"]) {
-    const olderAdults = input.filingUnit.adults.filter(
-      a => attainedAge(a) >= number(p, "filing-threshold-age", "years"),
-    );
-    const threshold =
-      byStatus(p, "filing-threshold", status) +
-      olderAdults.length * byStatus(p, "aged-filing-threshold-increment", status);
-    // Form 502 Instruction 1(b): remove only federally included Social Security and
-    // railroad benefits before rounding gross income. Ordinary MD subtractions come later.
-    const facts = input.jurisdictionInputs;
-    const railroadPensions = input.filingUnit.adults.map(a =>
-      a.mdPension === "railroad" ||
-      (facts.saRetirementBound === "maximum" && uncertainPension(a, input.data.jurisdiction, facts))
-        ? -(a.annualQualifyingPension ?? 0)
-        : 0,
-    );
-    const gross = decimalSum(
-      federalLines(input).adjustedGrossIncome,
-      -taxableBenefitTotal(input.filingUnit),
-      ...railroadPensions,
-    );
-    filingLines = { filingThreshold: threshold, belowFilingThreshold: Math.round(gross) < threshold ? 1 : 0 };
-  }
   let deduction = byStatus(p, "standard-deduction", status);
   let lines = {};
   if (input.elections.state === "itemized") {
