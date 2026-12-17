@@ -248,8 +248,15 @@ test("KY combined", () => {
   const tiny = inputFor({ jurisdiction: "US-KY", wages: [0.1, 0.1], gifts: 100, stateElection: "itemized" });
   tiny.data = input.data;
   tiny.filingUnit.adults[0].age = 70;
-  assert.equal(calculateStateBase(tiny, opts).status, "incomplete");
-  assert.equal([...unpack(stateBaseCandidates(tiny, { federalData: year.federal }))].length, 1);
+  // Both line 9 amounts round to zero, so no part of the gift needs an owner.
+  assert.deepEqual(
+    unpack(calculateStateBase(tiny, opts)).map(b => [b.adjustedGrossIncome, b.deduction, b.taxableIncome]),
+    [
+      [0, 0, 0],
+      [0, 0, 0],
+    ],
+  );
+  assert.equal([...unpack(stateBaseCandidates(tiny, { federalData: year.federal }))].length, 2);
 });
 
 test("KY personal and family", () => {

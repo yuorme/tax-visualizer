@@ -1,3 +1,4 @@
+import kyItemized from "../../../../../../../data/us/2026/south-central/ky-itemized.json" with { type: "json" };
 import type { FilingUnit } from "../../../../../contracts/household.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { arkansasLowIncomeTax } from "../../../schedules/arkansas.ts";
@@ -8,7 +9,6 @@ import {
   CoverageError,
   dependentExemptions,
   federalLines,
-  group,
   makeBase,
   number,
   requireElection,
@@ -16,7 +16,6 @@ import {
 import type { BaseRuleContext, StateBaseRuleWithCandidates } from "../../types.ts";
 import {
   bothHaveIncome,
-  federalParameters,
   medicalDeduction,
   reconciledSpouseIncomes,
   requireAllocation,
@@ -301,13 +300,18 @@ function kentuckyColumns(context: BaseRuleContext, resident: ReturnType<typeof r
   }));
 }
 
-// One Schedule A uses Kentucky AGI for §170, even if the federal return takes the standard deduction.
-function kentuckyCashGifts(context: BaseRuleContext, gifts: number, agi: number) {
-  if (!gifts || agi <= 0) return 0;
-  const charity = group(federalParameters(context, "us-federal-itemized-deductions-v1").charity, "charity");
-  const ceiling = decimalProduct(agi, number(charity, "cash-agi-ceiling-rate", "fraction"));
-  const floor = decimalProduct(agi, number(charity, "itemized-agi-floor-rate", "fraction"));
-  return Math.round(Math.max(0, decimalSum(Math.min(gifts, ceiling), -floor)));
+// One Kentucky Schedule A applies §170, then §68, even when the federal election is standard.
+function kentuckyItemized({ input, repaymentItemization }: BaseRuleContext, agi: number) {
+  const { charity, limitation } = kyItemized;
+  const gifts = amount(input.quantities.annualCharitableGifts, "gifts");
+  const base = Math.max(0, agi);
+  const ceiling = decimalProduct(base, charity.cashCeilingRate);
+  const floor = decimalProduct(base, charity.floorRate);
+  const allowed = Math.round(Math.max(0, decimalSum(Math.min(gifts, ceiling), -floor)));
+  const interest = Math.round(amount(input.quantities.annualMortgageInterest, "mortgage"));
+  const total = (repaymentItemization ?? 0) + interest + allowed;
+  const excess = Math.max(0, agi - limitation.threshold[input.filingUnit.filingStatus]);
+  return total - Math.round((Math.min(total, excess) * limitation.numerator) / limitation.denominator);
 }
 
 export const kentucky = fixedCandidates(context => {
@@ -320,13 +324,10 @@ export const kentucky = fixedCandidates(context => {
   const columns = split && resident ? kentuckyColumns(context, resident) : undefined;
   // Form 740 line 9 is rounded by column on a combined separate return.
   const agi = columns ? columns[0].income + columns[1].income : income.adjustedGrossIncome;
-  const gifts = input.elections.state === "itemized" ? amount(input.quantities.annualCharitableGifts, "gifts") : 0;
   const deduction =
     input.elections.state === "standard"
       ? number(p, "standard-deduction-per-return", "USD/year")
-      : (context.repaymentItemization ?? 0) +
-        Math.round(amount(input.quantities.annualMortgageInterest, "mortgage")) +
-        kentuckyCashGifts(context, gifts, agi);
+      : kentuckyItemized(context, agi);
   if (!split) {
     const base = makeBase(input, { ...income, deduction, exemptions: exemption(context) });
     return [{ ...base, filingStatus: base.filingStatus === "head-of-household" ? "single" : base.filingStatus }];
@@ -339,16 +340,11 @@ export const kentucky = fixedCandidates(context => {
       "Kentucky combined separate filing requires both spouses to have income",
     );
   const total = incomes.reduce((sum, agi) => sum + Math.max(0, agi), 0);
-  // A payment still needs an owner when the combined form has no income shares, even if capped to zero.
-  if (input.elections.state === "itemized" && total === 0 && (deduction > 0 || gifts > 0))
-    throw new UnavailableSpouseSplit(
-      "deductionAllocation",
-      "Kentucky needs actual payment ownership when both AGI columns round to zero",
-    );
+  // With no positive line 9 income neither column can use an itemized deduction.
   const shares = incomes.map(agi =>
     input.elections.state === "standard"
       ? number(p, "separate-combined-standard-per-spouse", "USD/year")
-      : deduction > 0
+      : total > 0 && deduction > 0
         ? Math.round((deduction * Math.max(0, agi)) / total)
         : 0,
   );

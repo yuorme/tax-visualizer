@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import kyItemized from "../../../data/us/2026/south-central/ky-itemized.json" with { type: "json" };
+import { group, number, program } from "../../../src/us/engine/federal/parameters.ts";
 import { calculateStateBase, stateBaseCandidates } from "../../../src/us/engine/state/base/index.ts";
+import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { editedScenario, profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { inputFor, complete as unpack } from "../p6a-sc/helpers.ts";
@@ -12,6 +15,7 @@ assert.ok(ky);
 const data = { ...year, jurisdictions: [ky] };
 const options = { federalData: year.federal };
 const launch = loadProfiles(2026);
+const lawrenceburg = { cityEffectivePercentOfGross: 0, countyEffectivePercentOfGross: 0 };
 
 for (const row of [...golden.launch, ...golden.edits]) {
   test(`KY Schedule A: ${row.profile} ${row.tenure}`, () => {
@@ -25,8 +29,7 @@ for (const row of [...golden.launch, ...golden.edits]) {
       aligned.homeOverrides = {
         home: "US-KY",
         year: 2026,
-        countyEffectivePercentOfGross: 0,
-        cityEffectivePercentOfGross: 0,
+        ...lawrenceburg,
       };
       const { bar, income, tax } = complete(aligned, data);
       assert.equal(tax("state-income"), row.state);
@@ -44,6 +47,151 @@ for (const row of [...golden.launch, ...golden.edits]) {
     assert.equal(Number(bar.tax.netYearlyTax?.toFixed(2)), row.home);
   });
 }
+
+test("Kentucky standalone Schedule A parameters track the adopted federal limits", () => {
+  const { charity, limitation } = kyItemized;
+  for (const status of ["single", "head-of-household", "married-filing-jointly"] as const) {
+    const p = program(year.federal, "incomeTax", "us-federal-itemized-deductions-v1", status).params;
+    const gifts = group(p.charity, "charity");
+    const limit = group(p["high-income-limitation"], "high-income-limitation");
+    assert.equal(charity.cashCeilingRate, number(gifts, "cash-agi-ceiling-rate", "fraction"));
+    assert.equal(charity.floorRate, number(gifts, "itemized-agi-floor-rate", "fraction"));
+    assert.equal(limitation.numerator, number(limit, "numerator", "count"));
+    assert.equal(limitation.denominator, number(limit, "denominator", "count"));
+    assert.equal(
+      limitation.threshold[status],
+      number(group(limit["taxable-income-threshold"], "threshold"), status, "USD/year"),
+    );
+  }
+});
+
+test("Kentucky applies §68 after the gift floor, with federal SALT already capped", () => {
+  const row = golden.highIncome;
+  for (const overrides of [lawrenceburg, undefined]) {
+    const s = household("US-KY", { wages: [row.wages], entries: { annualCharitableGifts: row.gifts }, overrides });
+    const { bar, income, tax } = complete(s, data);
+    assert.equal(income.stateReturn.bases[0].deduction, row.deduction);
+    assert.equal(tax("state-income"), row.state);
+    assert.equal(tax("federal-income"), row.federal);
+    assert.equal(Number(bar.tax.netYearlyTax?.toFixed(2)), overrides ? row.aligned : row.home);
+  }
+});
+
+test("Kentucky §68 limits interest as well as gifts, starting at the first rounded dollar", () => {
+  for (const [wages, gifts, expected] of [
+    [640600, 0, 10000],
+    [640609, 0, 10000],
+    [640610, 0, 9999],
+    [650600, 8253, 14459],
+  ]) {
+    for (const status of ["single", "head-of-household"] as const) {
+      const input = inputFor({
+        jurisdiction: "US-KY",
+        wages: [wages],
+        status,
+        dependents: status === "single" ? 0 : 1,
+        mortgage: 10000,
+        gifts,
+        stateElection: "itemized",
+      });
+      input.data = ky;
+      assert.equal(unpack(calculateStateBase(input))[0].deduction, expected);
+    }
+  }
+});
+
+test("Kentucky measures the §68 excess after the Schedule M pension subtraction", () => {
+  const input = inputFor({ jurisdiction: "US-KY", wages: [640600], mortgage: 10000, stateElection: "itemized" });
+  input.data = ky;
+  input.filingUnit.adults[0].annualQualifyingPension = 20000;
+  assert.equal(input.federal.pass, "final");
+  input.federal.lines.adjustedGrossIncome = 660600;
+  assert.equal(unpack(calculateStateBase(input))[0].deduction, 10000);
+});
+
+test("Kentucky applies the joint §68 threshold before dividing one Schedule A", () => {
+  const input = inputFor({
+    jurisdiction: "US-KY",
+    wages: [400000, 400000],
+    mortgage: 37000,
+    gifts: 4000,
+    stateElection: "itemized",
+  });
+  input.data = ky;
+  const [joint, split] = [...unpack(stateBaseCandidates(input, options))];
+  assert.equal(joint.bases[0].deduction, 35308);
+  assert.deepEqual(
+    split.bases.map(b => b.deduction),
+    [17654, 17654],
+  );
+});
+
+test("Standalone Kentucky itemization works in both passes without federal data", () => {
+  const wages = [97100];
+  const entries = { annualCharitableGifts: 4375, annualMortgageInterest: 4510 };
+  for (const preliminary of [true, false]) {
+    const input = inputFor({
+      jurisdiction: "US-KY",
+      wages,
+      gifts: 4375,
+      mortgage: 4510,
+      stateElection: "itemized",
+      preliminary,
+    });
+    for (const column of [input.data, ky]) {
+      input.data = column;
+      const [base] = unpack(calculateStateBase(input));
+      assert.equal(base.deduction, 8400);
+      // The collector fixture only contains the base. Price both bases with the published schedule.
+      assert.equal(unpack(calculateStateSchedule({ ...input, data: ky, base })).taxBeforeCredits, 3105);
+    }
+  }
+  for (const overrides of [lawrenceburg, undefined]) {
+    const { bar, income, tax } = complete(household("US-KY", { wages, entries, tenure: "owner", overrides }), data);
+    assert.equal(income.elections.federal, "standard");
+    assert.equal(income.elections.state, "itemized");
+    assert.equal(tax("state-income"), 3105);
+    assert.equal(Number(bar.tax.netYearlyTax?.toFixed(2)), overrides ? 24628.72 : 26226.64);
+  }
+});
+
+test("Neither spouse can use mortgage interest when both Kentucky income shares round to zero", () => {
+  const input = inputFor({ jurisdiction: "US-KY", wages: [0.1, 0.1], mortgage: 10000, stateElection: "itemized" });
+  input.data = ky;
+  const bases = unpack(calculateStateBase(input, { filing: "separate-on-one-return" }));
+  assert.deepEqual(
+    bases.map(b => b.taxableIncome),
+    [0, 0],
+  );
+});
+
+test("Excluded pensions leave zero Kentucky bases without a payment owner", () => {
+  const wages = [0, 0];
+  const status = "married-filing-jointly";
+  for (const preliminary of [true, false]) {
+    const input = inputFor({ jurisdiction: "US-KY", wages, gifts: 2000, stateElection: "itemized", preliminary });
+    input.data = ky;
+    for (const adult of input.filingUnit.adults) adult.annualQualifyingPension = 20000;
+    const f = input.federal;
+    const lines = f.pass === "final" ? f.lines : f.linesBeforeIncomeTaxSalt;
+    lines.adjustedGrossIncome = 40000;
+    const bases = unpack(calculateStateBase(input, { ...options, filing: "separate-on-one-return" }));
+    assert.deepEqual(
+      bases.map(b => [b.adjustedGrossIncome, b.deduction, b.taxableIncome]),
+      [
+        [0, 0, 0],
+        [0, 0, 0],
+      ],
+    );
+  }
+  for (const overrides of [lawrenceburg, undefined]) {
+    const s = household("US-KY", { wages, status, entries: { annualCharitableGifts: 2000 }, overrides });
+    for (const adult of s.filingUnit.adults) adult.annualQualifyingPension = 20000;
+    const { bar, tax } = complete(s, data);
+    assert.equal(tax("state-income"), 0);
+    assert.equal(bar.tax.netYearlyTax, 583);
+  }
+});
 
 for (const { agi, gift, allowed } of golden.limits) {
   test(`KY gift $${gift} at $${agi} AGI, both passes`, () => {

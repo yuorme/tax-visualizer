@@ -1,0 +1,17 @@
+{
+  "charity": {
+    "sources": ["p4-sc-ky-efile", "p4-sc-ky-schedule-a", "p4-fed-usc-170"],
+    "cashCeilingRate": 0.6,
+    "floorRate": 0.005
+  },
+  "limitation": {
+    "sources": ["p4-sc-ky-efile", "p4-fed-usc-68", "p4-fed-irs-inflation"],
+    "numerator": 2,
+    "denominator": 37,
+    "threshold": {
+      "single": 640600,
+      "head-of-household": 640600,
+      "married-filing-jointly": 768700
+    }
+  }
+}

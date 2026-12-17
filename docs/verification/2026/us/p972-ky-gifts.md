@@ -7,25 +7,35 @@ the data. This supersedes the gift treatment in [p6a-sc](p6a-sc.md), [p849](p849
 ## Authority and order
 
 [2026 Kentucky Acts ch. 161 §§6–7, pp. 9, 12–13](https://apps.legislature.ky.gov/law/acts/26RS/documents/0161.pdf#page=9),
+the [cached enacted text](../sources/p972-ky-acts-ch161.txt),
 the [codified KRS 141.010(21), 141.019(2) and 141.0101](../sources/p736-de-ky-ky.txt) and
 [KY-1345 pp. 5–6](../sources/p4-sc-ky-efile.txt) apply the December 31, 2025 IRC for tax years
 beginning January 1, 2026. The July effective date of the amendments does not split the tax year.
-The exceptions leave §170 intact. [IRC §170(b)(1)(G)–(I)](../sources/p4-fed-usc-170.txt#L154)
+The exceptions leave §§170 and 68 intact. [IRC §170(b)(1)(G)–(I)](../sources/p4-fed-usc-170.txt#L154)
 limits qualifying cash to 60% of the contribution base, then applies the 0.5% floor to gifts otherwise
-allowed. PL 119-21 §70425 applies after 2025. Both rates come from the year's federal itemization data.
+allowed. PL 119-21 §70425 applies after 2025. The
+[Kentucky parameters](../../../../data/us/2026/south-central/ky-itemized.json) provide both limits
+and the §68 terms to standalone filed calls. A test compares them with the
+adopted federal parameters for every supported filing status.
 
 The carried [Schedule A, pp. 1–4](../sources/p4-sc-ky-schedule-a.txt) allows Kentucky-only itemization.
 Its contribution instructions use Kentucky AGI before any Kentucky NOL deduction. For supported
 current-year public charity cash gifts with no NOL or carryovers, use [740 line 9](../sources/p4-sc-ky-return.txt)
 after Schedule M. Sum the two separately rounded line 9 amounts on a combined separate return.
-At nonpositive AGI the deduction is zero. Otherwise subtract the floor from the smaller of cash and
+At nonpositive AGI the gift deduction is zero. Otherwise subtract the floor from the smaller of cash and
 ceiling, clamp at zero and round the result once to whole dollars, half up. The 2025 form predates the
 floor. This carries its whole-dollar contribution line convention into 2026.
 
-Lines 6, 11 and 14 feed line 15. For married filers both spouses must itemize together. The modeled
-single Schedule A option uses lines 16–20 to divide that total by line 9 income shares, rounding each
-product independently. The alternative of two schedules with actual payment ownership requires
-separate facts. If both columns round to zero with a payment to allocate, the joint option remains.
+Lines 6, 11 and 14 feed line 15. [IRC §68(a)–(b)](../sources/p4-fed-usc-68.txt#L22) applies last.
+Take the smaller of the otherwise allowable total and the positive excess of income before those
+deductions over the [top bracket threshold](../sources/p4-fed-irs-inflation.txt#L311). Subtract
+2/37 of that smaller amount, rounded to whole dollars. For the modeled Kentucky return the income
+measure is line 9 after Schedule M. Use $640,600 single or head of household and $768,700 joint.
+
+For married filers both spouses must itemize together. On the carried single Schedule A, apply
+the joint threshold once before lines 16–20 divide the allowed total by line 9 income shares,
+rounding each product independently. If neither column has positive income, use zero deductible
+shares. No allocation can reduce either tax. The two-income eligibility test still precedes this step.
 Compare the joint result with separate columns and the $3,360 standard deduction per eligible return
 or separate column. The tax rate is 3.5% on each column, rounded to dollars.
 
@@ -37,8 +47,8 @@ expected amounts change across those three cases. Inputs, assertions and toleran
 
 The [collector manifest](../../../../tests/us/p414-south-central/imports.json) retains its original
 source hash. Recomputed only the Kentucky production hash with `shasum -a 256 data/us/2026/south-central/KY.yaml`
-after checking that the YAML diff adds the §170 source and describes the Kentucky AGI calculation.
-No numeric data changed.
+after checking that the YAML diff adds the §§170 and 68 sources and describes the calculation.
+The YAML's numeric parameters are unchanged.
 
 - `ky-itemized-categories` has $100,000 AGI. Interest $10,000 plus $5,000 less $500 gives $14,500
   and $85,500 taxable. The medical and property expenses remain excluded.
@@ -48,6 +58,13 @@ No numeric data changed.
 - `KY combined` has $30,000 wages and $45,110 pension less $4,000 exempt and
   [Schedule P's $31,110 exclusion](../sources/p849-ky-p.txt). The floor is $200 on $40,000.
   Divide $7,800 in the ratio 3 to 1 for $5,850 and $1,950.
+
+The [p849 combined filing test](../../../../tests/us/p849/returns.test.ts) also had two assertions
+for a sub-dollar case. Each spouse earns $0.10 and qualifies for a separate column, but each
+line 9 rounds to zero. The $100 gift has a zero ceiling. Both columns have zero deduction,
+taxable income and tax. Requiring payment ownership had incorrectly suppressed the separate
+candidate. The filed result now completes and both candidates remain. Even $10,000 of mortgage
+interest cannot reduce either spouse's zero tax in the separate interest probe.
 
 The [new fixtures](../../../../tests/us/p972/golden.json) straddle $500 and $60,000 at $100,000
 AGI. For $8,000 at $100,100 AGI the net is $7,499.50, moving by half a cent per dollar of AGI.
@@ -80,6 +97,39 @@ $442,529 gives $30,000 − $2,212.645 rounded to $27,787. With $36,000 or zero i
 is $13,256 or $14,516. The $77 increase saves 24% federally, leaving $58.52. The $8,000 edits
 give $7,708 at $58,328 and $7,537 at $92,529. State taxes rise from $1,761 to $1,772 and
 $2,959 to $2,975. Federal standard stays selected, so the full $11 and $16 reach both tenures.
+
+## Round 1 signed annual checks
+
+These households have zero spending and miles. Use the [#904 local and property worksheet](p736-de-ky.md),
+the [2026 brackets](../sources/p4-fed-irs-inflation.txt) and the [federal tax table](../sources/p672-tax-table.txt).
+Lawrenceburg charges no occupational tax. The statewide view adds 1.15759832494% county and
+0.48804476415% city on wages.
+
+- Single renter, $900,000 wages and $100,000 gifts. The $4,500 floor leaves $95,500, below
+  the $259,400 excess. Subtract $95,500 × 2/37 rounded to $5,162. The $90,338 deduction leaves
+  $809,662 taxable. At 3.5%, tax rises from $28,157.50 rounded to $28,158 to $28,338.17 rounded to
+  $28,338. [Federal SALT](../sources/p4-fed-usc-164.txt) stays capped at $10,000 because 30% of
+  $395,000 exceeds the $30,400 reduction needed to reach the minimum from $40,400. Federal taxable income
+  is $900,000 − $105,500 × 35/37 = $800,202.7027. Tax is $192,979.25 + 37% of the excess over
+  $640,600 = $252,032.25. Add $11,439 Social Security, $13,050 Medicare and $6,300 additional
+  Medicare plus Kentucky tax. Lawrenceburg moves from +$310,979.25 to **+$311,159.25**.
+  Add $14,810.787802 for statewide, moving from +$325,790.04 to **+$325,970.04**.
+- Single owner, $97,100 wages. The $4,375 gift less $485.50 rounds to $3,890. Add $4,510
+  interest for $8,400. Kentucky tax is $88,700 × 3.5% = $3,104.50 rounded to $3,105.
+  The federal standard deduction and nonitemizer gift leave $97,100 − $16,100 − $1,000 =
+  $80,000 taxable. Add $12,318 table tax, $7,428.15 FICA, $1,777.574447 property tax and
+  Kentucky tax for **+$24,628.72**, or **+$26,226.64** with $1,597.919440 local tax.
+  The household totals hold. The one-argument filed call formerly stopped for missing federal data.
+- Joint renters, $20,000 ordinary pension per spouse, no wages and $2,000 gifts. Both pensions
+  fall below the $31,110 per-person Kentucky exclusion. Both gift shares and taxes are zero.
+  Federal taxable income is $40,000 − $32,200 − $2,000 = $5,800, giving **+$583.00** table
+  tax in both views. The household totals hold. Both filed passes now complete without ownership.
+
+With $10,000 interest, excesses of $0, $9 and $10 produce reductions of $0, $0 and $1.
+At $650,600 a gift of $8,253 less $3,253 gives $5,000. The $10,000 excess limits the reduction
+to $541, leaving $14,459. At $660,600 federal AGI, removing a $20,000 pension leaves no excess.
+For spouses earning $400,000 each, a $4,000 gift meets the floor exactly. The $37,000 interest
+is reduced by $31,300 × 2/37 rounded to $1,692, leaving $35,308 or $17,654 each.
 
 ## Acceptance replay
 

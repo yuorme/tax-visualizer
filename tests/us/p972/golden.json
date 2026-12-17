@@ -11,6 +11,15 @@
     { "profile": "mfj-two-children", "tenure": "owner", "state": 2975, "home": 17251.62 },
     { "profile": "mfj-two-children", "tenure": "renter", "state": 2975, "home": 15474.05 }
   ],
+  "highIncome": {
+    "wages": 900000,
+    "gifts": 100000,
+    "deduction": 90338,
+    "state": 28338,
+    "federal": 252032.25,
+    "aligned": 311159.25,
+    "home": 325970.04
+  },
   "limits": [
     { "agi": 100000, "gift": 0, "allowed": 0 },
     { "agi": 100000, "gift": 499, "allowed": 0 },
