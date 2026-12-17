@@ -3,7 +3,7 @@ import { attainedAge, federallyClaimable } from "../../../../../contracts/househ
 import type { StateTaxBase } from "../../../../../contracts/stages.ts";
 import { rows } from "../../../../federal/parameters.ts";
 import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
-import { decimalSum } from "../../../../wage-arithmetic.ts";
+import { decimalProduct, decimalSum, totalIncomeWages } from "../../../../wage-arithmetic.ts";
 import { filedCareBasisRange, hasForm2441Lines } from "../../../credits/form-2441-match.ts";
 import { createStateCreditCalculator } from "../../../credits/index.ts";
 import { marylandLocalTaxes } from "../../../credits/regions/sa/maryland-local.ts";
@@ -11,6 +11,7 @@ import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import { calculateStateSchedule } from "../../../schedules/index.ts";
 import { applyCareRange } from "../../care-deductions.ts";
 import {
+  amount,
   byStatus,
   CoverageError,
   conformWages,
@@ -260,17 +261,7 @@ export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
     for (let i = low; i <= high; i++) {
       const basis = i === low ? high : i - 1;
       const [base] = marylandBase(context, basis);
-      const schedule = calculateStateSchedule({ ...input, base });
-      if (schedule.status === "incomplete") throw new CoverageError(schedule.gaps[0].path, schedule.gaps[0].reason);
-      const stage = { ...input, base, schedule: schedule.value };
-      const tax = calculate(stage);
-      if (tax.status === "incomplete") throw new CoverageError(tax.gaps[0].path, tax.gaps[0].reason);
-      const state = marylandLocalTaxes(stage, federalData, tax.value);
-      const total =
-        state.netIncomeTax +
-        (state.returnLines.countyIncomeTax ?? 0) +
-        (state.returnLines.cityIncomeTax ?? 0) -
-        (state.localSupplement?.amount ?? 0);
+      const total = marylandSettlement(input, base, federalData, calculate);
       least = Math.min(least, total);
       highest = Math.max(highest, total);
       if (highest - least > materiality.annualTaxUsd) break;
@@ -280,6 +271,33 @@ export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
   throw new CoverageError(
     "careExpenseBasis",
     "Maryland Form 502 needs Form 2441 line 6 for the care subtraction. See https://github.com/yuorme/tax-visualizer/issues/693.",
+  );
+}
+
+function marylandSettlement(
+  input: BaseRuleContext["input"],
+  base: StateTaxBase,
+  federalData: NonNullable<BaseRuleContext["options"]["federalData"]>,
+  calculate = createStateCreditCalculator({ federalData }),
+) {
+  const schedule = calculateStateSchedule({ ...input, base });
+  if (schedule.status === "incomplete") throw new CoverageError(schedule.gaps[0].path, schedule.gaps[0].reason);
+  const stage = { ...input, base, schedule: schedule.value };
+  const tax = calculate(stage);
+  if (tax.status === "incomplete") throw new CoverageError(tax.gaps[0].path, tax.gaps[0].reason);
+  const state = marylandLocalTaxes(stage, federalData, tax.value);
+  return (
+    state.netIncomeTax +
+    (state.returnLines.countyIncomeTax ?? 0) +
+    (state.returnLines.cityIncomeTax ?? 0) -
+    (state.localSupplement?.amount ?? 0)
+  );
+}
+
+function missingMarylandGross() {
+  return new CoverageError(
+    "federalGrossIncome",
+    "Enter federal gross income before adjustments for Maryland Form 502 Instruction 1 (#696).",
   );
 }
 
@@ -307,7 +325,22 @@ function marylandFilingLines({ input, program }: BaseRuleContext) {
     -taxableBenefitTotal(input.filingUnit),
     ...railroadPensions,
   );
-  return { filingThreshold: threshold, belowFilingThreshold: Math.round(gross) < threshold ? 1 : 0 };
+  const below = Math.round(gross) < threshold;
+  // Filed wages can be stale or a deduction can explain why they exceed AGI.
+  // Only an omitted line with receipts on the other side of the floor needs a trial.
+  const missingGross =
+    below &&
+    filedGross === undefined &&
+    input.federalCareSource !== "household" &&
+    Math.round(
+      decimalSum(
+        Math.max(totalIncomeWages(input.workers), federal.additionalLines.federalIncomeWages ?? 0),
+        ...input.filingUnit.adults.map(a => a.annualQualifyingPension ?? 0),
+        ...railroadPensions,
+        federal.additionalLines.schedule1Line8z ?? 0,
+      ),
+    ) >= threshold;
+  return { lines: { filingThreshold: threshold, belowFilingThreshold: Number(below) }, missingGross };
 }
 
 function marylandBase(context: BaseRuleContext, care: number): readonly StateTaxBase[] {
@@ -317,7 +350,7 @@ function marylandBase(context: BaseRuleContext, care: number): readonly StateTax
   const agi = Math.round(federalLines(input).adjustedGrossIncome);
   const status = input.filingUnit.filingStatus;
   const joint = status === "married-filing-jointly";
-  const filingLines = marylandFilingLines(context);
+  const filing = marylandFilingLines(context);
   const retirement = program.program === "md-resident-base-v2" ? retirementColumns(context) : undefined;
   const excluded = retirement?.total ?? 0;
   const lesser = retirement
@@ -331,7 +364,8 @@ function marylandBase(context: BaseRuleContext, care: number): readonly StateTax
     twoIncome = Math.min(twoIncome, Math.max(0, Math.floor((agi - excluded - care) / 2)));
     // Below the filing floor both liabilities are zero. The refundable credits
     // use federal amounts and tax before credits, independent of line 14.
-    if (minimum !== twoIncome && !filingLines?.belowFilingThreshold)
+    if (minimum !== twoIncome && filing?.missingGross) throw missingMarylandGross();
+    if (minimum !== twoIncome && !filing?.lines.belowFilingThreshold)
       throw new CoverageError(
         "mdDependentCarePayer",
         "Worksheet 13D requires each spouse's share of care expenses (https://github.com/yuorme/tax-visualizer/issues/669).",
@@ -366,29 +400,51 @@ function marylandBase(context: BaseRuleContext, care: number): readonly StateTax
     deduction = Math.max(0, itemized.deduction - reduction);
     lines = { ...itemized.lines, itemizedReduction: reduction };
   }
-  return [
-    makeBase(
-      input,
-      {
-        ...income,
-        adjustedGrossIncome: income.adjustedGrossIncome - excluded - care - twoIncome,
-        subtractions: income.subtractions + excluded + care + twoIncome,
-        deduction,
-        exemptions,
-      },
-      {
-        ...lines,
-        ...filingLines,
-        ...(retirement && {
-          taxableBenefitsExcluded: retirement.benefits,
-          pensionExclusion: excluded - retirement.benefits - retirement.reader,
-          readerSubtraction: retirement.reader,
-        }),
-        twoIncomeSubtraction: twoIncome,
-        ...((care || hasForm2441Lines(federalLines(input).additionalLines)) && { dependentCareSubtraction: care }),
-      },
-    ),
-  ];
+  const base = makeBase(
+    input,
+    {
+      ...income,
+      adjustedGrossIncome: income.adjustedGrossIncome - excluded - care - twoIncome,
+      subtractions: income.subtractions + excluded + care + twoIncome,
+      deduction,
+      exemptions,
+    },
+    {
+      ...lines,
+      ...filing?.lines,
+      ...(retirement && {
+        taxableBenefitsExcluded: retirement.benefits,
+        pensionExclusion: excluded - retirement.benefits - retirement.reader,
+        readerSubtraction: retirement.reader,
+      }),
+      twoIncomeSubtraction: twoIncome,
+      ...((care || hasForm2441Lines(federalLines(input).additionalLines)) && { dependentCareSubtraction: care }),
+    },
+  );
+  if (filing?.missingGross) {
+    const { federalData } = context.options;
+    if (!federalData) throw missingMarylandGross();
+    const required = { ...base, returnLines: { ...base.returnLines, belowFilingThreshold: 0 } };
+    const facts = input.jurisdictionInputs;
+    // Named localities settle on the return. Only the filing-required alternative
+    // can incur the separate statewide benchmark.
+    const benchmark = facts.marylandLocality
+      ? 0
+      : decimalProduct(
+          decimalSum(...input.workers.map(w => w.grossAnnualWages)),
+          decimalSum(
+            amount(facts.countyEffectivePercentOfGross, "countyEffectivePercentOfGross"),
+            amount(facts.cityEffectivePercentOfGross, "cityEffectivePercentOfGross"),
+          ),
+        ) / 100;
+    const change = decimalSum(
+      marylandSettlement(input, required, federalData),
+      benchmark,
+      -marylandSettlement(input, base, federalData),
+    );
+    if (Math.abs(change) > materiality.annualTaxUsd) throw missingMarylandGross();
+  }
+  return [base];
 }
 
 export function northCarolina(context: BaseRuleContext): readonly StateTaxBase[] {

@@ -2,17 +2,33 @@
 
 [Issue #954](https://github.com/yuorme/tax-visualizer/issues/954) affects 2026, the only Maryland year in the app.
 The [cases](../../../../tests/us/p954/filing.test.ts) use [expectations](../../../../tests/us/p954/golden.json).
-No existing golden inputs or expectations changed.
+No golden from main changed. Round 2 corrects one new 2026 Maryland case (10 numeric fields) in
+[review.json](../../../../tests/us/p954/review.json). The separate head-of-household refund case is unchanged.
 
 ## Filing income
 
 [Tax-General §10-805(a)](../sources/p606-md-filing-requirement.txt#L15-L24) and
 [Form 502 Instruction 1](../sources/p612-md-filing.txt#L116-L155) exclude federally included Social Security
 and railroad retirement benefits. Start with the current pass's filed federal gross income when supplied.
-Otherwise use federal AGI, which includes all modeled household income before Maryland subtractions.
+The household calculation has no above-the-line adjustments, so federal AGI includes all modeled gross income.
 Remove the taxable Social Security and equivalent Tier 1 amounts for both recipients and any separately reported
 railroad pension. Nontaxable benefits never entered AGI. Ordinary pension, care and two-income subtractions
 come after this comparison. Keep federal AGI intact for other worksheets.
+
+For a standalone filed pass with no gross line, AGI after exclusions at or above the floor suffices.
+Below the floor, check the receipts available in the wage and retirement model. Take the higher of the
+filed wage line and the workers’ federal income wages, add nonrailroad taxable pensions and the reported
+Schedule 1 line 8z recovery. Taxable benefits cancel from gross. Round only the combined amount.
+If both measures are below the floor the supported receipts cannot change filing. A caller with additional
+gross receipts outside these inputs must supply `additionalLines.federalGrossIncome`.
+
+If the two measures straddle the floor, the difference might reflect stale wages or a deduction.
+Compare the two settlements with fixed federal lines, including refundable credits and local tax.
+An unresolved payer split on the filing-required alternative or a difference over $15 requires the gross
+line first ([#696](https://github.com/yuorme/tax-visualizer/issues/696)). When the difference is immaterial
+retain the AGI result. For example, with $20,000 wages and $17,000 AGI the state senior credit clears tax.
+County and city rates of 0.05% and 0.025% give $15 together. Changing the city rate to 0.03% gives $16
+and requires gross. The older stale-wage fixtures use zero local rates and have zero net state tax either way.
 
 Use the [whole-dollar convention](../sources/p612-md-filing.txt#L35-L37) on the remaining income.
 Filed AGI of $20,724.24 or $20,724.25 less $2,574.75 gives $18,149.49 or $18,149.50, on opposite sides
@@ -69,7 +85,7 @@ after the standard, age and senior deductions. No childless EIC applies at 70.
 The existing county assumptions, FY27 match and carried table estimates remain subject to
 [#908](https://github.com/yuorme/tax-visualizer/issues/908) and [#736](https://github.com/yuorme/tax-visualizer/issues/736).
 
-## Round 1 review households
+## Review households
 
 The [review cases](../../../../tests/us/p954/review.test.ts) use
 [independent totals](../../../../tests/us/p954/review.json) with no spending, property tax or miles.
@@ -84,31 +100,57 @@ $21,000 − $2,000 = $19,000 for filing, above $18,150. Both federal and net sta
 Maryland taxable income is $19,000 − $2,000 − $3,400 − $4,200 = $9,400. The senior credit absorbs the
 [$395 schedule tax](../sources/p4-sa-fix-md-complete-tables.txt#L252). Allegany charges
 round($9,400 × 3.20%) = $301. The corrected total is $1,453.50 payroll + $301 = **+$1,754.50**.
-Previously the calculation stopped at +$1,453.50. At $17,000 wages with no IRA deduction, AGI stays
+With gross omitted, `e77e2b48` reported +$1,453.50. Now both passes request gross income because $17,000
+from AGI and $19,000 from wages straddle the floor. At $17,000 wages with no IRA deduction, AGI stays
 $19,000 but filing income is $17,000. Both passes still give only **+$1,300.50** payroll.
 
 ### Montgomery joint owners with a five-year-old
 
-The spouses are 70 and 40. Wages are $31,849 + $2,000 = $33,849. With $24,000 Social Security, provisional
-income is $45,849. Taxable benefits are $6,000 + 85% × $1,849 = $6,924.50. Federal AGI is $40,773.50.
-Removing taxable benefits puts filing income $1 below $33,850. Charging all $2,000 care to the lower
-earner leaves $0 on Worksheet 13D. Charging it to the higher earner allows $1,200. Both give zero
-state and local liability before credits and zero preliminary payment. The base keeps the upper endpoint
-for line 14. Neither refundable credit depends on that choice.
+The spouses are 70 and 40. Wages are $31,849 + $2,000 = $33,849. On
+[IRS Worksheet 1, lines 1–19](../sources/p791-irs-915.txt#L277-L314), half of $24,000 plus wages
+gives $45,849. The excess over $32,000 is $13,849. Only the first $12,000 gets the 50% rate.
+The remaining $1,849 gets 85%. The sum $6,000 + $1,571.65 = **$7,571.65** is below the $20,400 cap.
+That leaves $16,428.35 nontaxable and $41,420.65 federal AGI. Round 1 mistakenly used 50% throughout,
+giving $6,924.50 taxable. Correcting this input and its dependent amounts moves the golden from
+−$4,060.55 to **−$3,903.55**, a +$157 change. The engine accepts the supplied taxable amount in both versions.
 
-- [Federal deductions](p672-seniors.md) leave $40,773.50 − $32,200 − $1,650 − $6,000 = $923.50.
-  The [tax table](../sources/p4-fed-irs-draft-tables.txt#L1007) gives $91. The
-  [Form 2441](p661-federal-care.md) credit of $2,000 × 37% is limited to $91 and absorbs that tax.
+Removing taxable benefits leaves $33,849, one dollar below $33,850. Charging all $2,000 care to the lower
+earner leaves $0 on Worksheet 13D. Charging it to the higher earner allows $1,200. Both give zero
+state and local liability before credits and zero preliminary payment.
+
+- [Federal deductions](p672-seniors.md) leave $41,420.65 − $32,200 − $1,650 − $6,000 = $1,570.65.
+  The [tax table](../sources/p4-fed-irs-draft-tables.txt#L1054) gives $156. The
+  [Form 2441](p661-federal-care.md) credit of $2,000 × 36% is limited to $156 and absorbs that tax.
   The [refundable child credit](../sources/p4-fed-irs-inflation.txt#L460-L463) reaches $1,700.
   The [joint EIC](../sources/p4-fed-irs-inflation.txt#L486-L490) is
-  round($4,427 − ($40,775 − $31,160) × 15.98%) = $2,891. Net federal tax is −$4,591.
-- The state EIC is round($2,891 × 45%) = $1,301. The
-  [refundable care credit](../sources/p4-sa-fix-md-care-law.txt#L95-L102) is round($91 × 32%) = $29.
-  Montgomery adds round($1,301 × 56%) = $729. The previously withheld total is
-  $2,589.4485 − $4,591 − $1,301 − $29 − $729 = **−$4,060.55**.
-- Adding $1 of filed gross while holding AGI fixed reaches the floor. Taxable income then ranges from
-  $13,199 to $14,399. The [state table](../sources/p4-sa-fix-md-complete-tables.txt#L341-L366) gives
-  $573 to $630 before credits. This changes the refundable EIC, so the payer question still matters.
+  round($4,427 − ($41,425 − $31,160) × 15.98%) = $2,787. Net federal tax is −$4,487.
+- The state EIC is round($2,787 × 45%) = $1,254. The
+  [refundable care credit](../sources/p4-sa-fix-md-care-law.txt#L95-L102) is round($156 × 32%) = $50.
+  Montgomery adds round($1,254 × 56%) = $702. At **both** endpoints the total is
+  $2,589.4485 − $4,487 − $1,254 − $50 − $702 = **−$3,903.55**.
+
+### Same family with $1 more wages and a $1 IRA deduction
+
+Gross is $41,421.65. Worksheet 1 line 7 offsets the extra wage dollar, keeping taxable benefits,
+AGI and federal tax fixed. Filing income is now $33,850. Omitting gross previously gave
+$2,589.525 − $4,487 − $2,006 = **−$3,903.48**. Both passes now request gross. Supplying it
+requires the payer split because the two possible refunds differ by $89.
+
+Form 502 leaves $41,421 − $7,572 − $2,000 − $6,850 − $10,600 = $14,399 before line 14.
+Use the [state table](../sources/p4-sa-fix-md-complete-tables.txt#L341-L367). The nonrefundable
+EIC clears state tax. The local EIC clears county tax. The refundable EIC is $1,254 less the schedule
+tax and the care refund is zero because that tax exceeds $50.
+
+| Line 14 | Taxable | Schedule | State refund | County match | Signed annual USD | Prior excess refund |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| $0 | $14,399 | $630 | $624 | $349 | −$2,870.48 | $1,033 |
+| $1,200 | $13,199 | $573 | $681 | $381 | −$2,959.48 | $944 |
+
+The [endpoint helper](../../../../tests/us/p954/returns.ts) supplies each line 14 to the schedule and
+credit stages because the household input has no payer field. The tests independently assert the gap
+on the unresolved return. In a second probe with $33,850 wages, no benefits and $13,400 deductions,
+the larger subtraction alone would hide the risk. Taxable income ranges from zero to $1,000, changing
+the EIC by the [$21 schedule tax](../sources/p4-sa-fix-md-complete-tables.txt#L119).
 
 ### Allegany single senior with $1 of pension
 
@@ -116,6 +158,26 @@ At $18,149 wages, both a missing pension kind and an explicit unclassified answe
 unknown. Railroad treatment gives **+$1,388.40** payroll alone. Ordinary treatment reaches the filing floor.
 The pension exclusion leaves $10,549 taxable, so round($10,549 × 3.20%) adds $338 to give **+$1,726.40**.
 Both outcomes and the $338 uncertainty are unchanged.
+
+## Reproduce the review rows
+
+Run from the PR root after `fnm exec --using=26 npm ci`. Both runs use the same probe and corrected
+inputs. The probe also runs the original benefit split separately and shows the unchanged above-floor
+payer controls for [#669](https://github.com/yuorme/tax-visualizer/issues/669). Those controls use
+$33,850 wages without the IRA deduction, $7,572.50 taxable benefits and $41,422.50 AGI.
+
+```sh
+set -eu
+old=$(mktemp -d)
+git archive e77e2b48 src scripts tests/us data package.json tsconfig.json | tar -x -C "$old"
+ln -s "$PWD/node_modules" "$old/node_modules"
+cp tests/us/p954/returns.ts tests/us/p954/replay.ts tests/us/p954/review.json "$old/tests/us/p954/"
+echo e77e2b48
+(cd "$old" && fnm exec --using=26 node --import tsx tests/us/p954/replay.ts)
+echo current
+fnm exec --using=26 node --import tsx tests/us/p954/replay.ts
+fnm exec --using=26 node --import tsx --test --test-isolation=none tests/us/p954/*.test.ts
+```
 
 ## Acceptance
 

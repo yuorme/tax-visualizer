@@ -5,16 +5,16 @@
   ],
   "joint": {
     "wages": [31849, 2000],
-    "benefits": { "gross": 24000, "taxable": 6924.5, "nontaxable": 17075.5 },
-    "agi": 40773.5,
+    "benefits": { "gross": 24000, "taxable": 7571.65, "nontaxable": 16428.35 },
+    "agi": 41420.65,
     "expenses": 2000,
-    "federalCare": 91,
-    "federalEic": 2891,
-    "federalNet": -4591,
-    "stateEic": 1301,
-    "stateCare": 29,
-    "supplement": 729,
-    "annual": -4060.55
+    "federalCare": 156,
+    "federalEic": 2787,
+    "federalNet": -4487,
+    "stateEic": 1254,
+    "stateCare": 50,
+    "supplement": 702,
+    "annual": -3903.55
   },
   "pension": { "wages": 18149, "pension": 1, "ordinary": 1726.4, "railroad": 1388.4 }
 }
