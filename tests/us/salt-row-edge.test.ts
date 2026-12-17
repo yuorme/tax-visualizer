@@ -218,14 +218,19 @@ for (const column of year.jurisdictions) {
       // $80,013 less $1,000 personal and $2,000 paid property tax. Weight the 92 filed CT-40 amounts on $77,013.
       owner = { ...singleOwner, filedCountyPayment: 9_418_095_790 / 6_973_333 };
     }
+    if (column.jurisdiction === "US-PA") {
+      // Filed resident-dollars on $80,013 plus full Philadelphia withholding. See p961-pa.md.
+      const wageTax = (80013 * (3.74 * 181 + 3.735 * 184)) / 36500;
+      owner = { ...singleOwner, filedCountyPayment: (11_356_467_670 + 1_574_281 * wageTax) / 13_059_432 };
+    }
     if (column.jurisdiction === "US-OH" && column.localIncome.status === "missing") {
       // #420 owns the district default. Enter Arcadia's filed SDIT as an effective gross rate.
       owner = arcadiaOwner(column);
     }
     const gap = paymentGaps[column.jurisdiction];
     for (const [side, result] of straddle(column, owner, edge).entries()) {
-      // PA-40 rounds to $2,456. Add the weighted EIT at $80,013 and exclude the $41.91 of LST.
-      if (column.jurisdiction === "US-PA") near(result.expectedPayment, 3686.285287584387, "PA income tax payment");
+      // PA-40 rounds to $2,456. Add the weighted EIT and Wage Tax and exclude the $39.28 of weekly LST.
+      if (column.jurisdiction === "US-PA") near(result.expectedPayment, 3686.0923103687683, "PA income tax payment");
       assertReturn(result, owner, side === 0 ? lowerTax : upperTax, gap?.payment[side], gap?.federalTax[side]);
     }
   });
@@ -250,8 +255,8 @@ test("PA rounds each EIT return before weighting and preserves the homeowner's f
   const income = complete(bar.incomeTax);
   assert.equal(income.federal.regularIncomeTax, lowerTax);
   assert.equal(income.elections.federal, "itemized-income-tax");
-  near(income.estimatedStateLocalIncomeTaxPaid.value, 3745.049962756127, "PA-40, employee UC and weighted EIT");
-  near(income.federal.taxableIncome, 54999.95003724387, "federal taxable income");
+  near(income.estimatedStateLocalIncomeTaxPaid.value, 3745.221059176676, "PA-40, employee UC and weighted EIT");
+  near(income.federal.taxableIncome, 54999.77894082332, "federal taxable income");
 });
 
 test("OH Athens SD 100 rounding gap moves the federal tax table by one row (#633)", () => {

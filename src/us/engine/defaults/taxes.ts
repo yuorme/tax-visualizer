@@ -7,10 +7,11 @@ import type {
 } from "../../contracts/stages.ts";
 import type { Evidence, ResolvedInput } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
+import { covered } from "../federal/parameters.ts";
 import { iowaResidentProgram } from "../household/iowa-surtax.ts";
 import { northDakotaPropertyTax } from "../household/north-dakota.ts";
 import { ohioLocalReturn } from "../state/base/regions/mw/ohio.ts";
-import { paRetirementEit } from "../state/local-income.ts";
+import { paLocalWages, paRetirementEit } from "../state/local-income.ts";
 import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
 import { michiganCityTax } from "./michigan-city.ts";
 import { product, spendingAtRate } from "./resolve.ts";
@@ -92,6 +93,55 @@ function fuelLine(
   };
 }
 
+function paCityTax({
+  data,
+  quantities,
+  scenario,
+  inputs,
+}: Omit<DefaultTaxesInput, "federal">): { tax: ResolvedInput<"USD/year">; refund?: TaxLine } | undefined {
+  const rate = inputs.cityEffectivePercentOfGross;
+  if (data.jurisdiction !== "US-PA" || rate.status !== "available" || rate.origin !== "Default") return;
+  const { workers } = quantities;
+  const local =
+    workers.status === "incomplete"
+      ? workers
+      : covered(() => {
+          const { filingUnit } = scenario;
+          const { eit, wage, lst, refund } = paLocalWages({
+            data,
+            workers: workers.value,
+            filingUnit,
+            jurisdictionInputs: inputs,
+          });
+          return { bill: decimalSum(eit, wage, lst, paRetirementEit(data, inputs, filingUnit)), refund };
+        });
+  if (local.status === "incomplete")
+    return { tax: { status: "missing", unit: "USD/year", reason: local.gaps.map(g => g.reason).join("; ") } };
+  const { bill, refund } = local.value;
+  return {
+    tax: {
+      ...rate,
+      unit: "USD/year",
+      value: bill,
+      assumption:
+        "Resident-weighted EIT on PA compensation, Philadelphia withholding on gross pay and weekly Local Services Tax for each full-year worker after income exemptions. Locally taxable retirement pay adds only income tax (#909).",
+    },
+    refund: refund
+      ? {
+          kind: "tax",
+          jurisdiction: data.jurisdiction,
+          category: "refundable-credit",
+          id: "pa-philadelphia-wage-refund",
+          status: "estimated",
+          amount: -refund,
+          evidence: [rate.evidence],
+          assumption:
+            "Assumes eligible workers obtain Schedule SP approval and petition Philadelphia for a Wage Tax refund after withholding (#909).",
+        }
+      : undefined,
+  };
+}
+
 /** P8b adds these lines once; premiums are health costs and renter credits belong to P6c. */
 export function calculateDefaultTaxes({
   scenario: raw,
@@ -114,6 +164,7 @@ export function calculateDefaultTaxes({
     origin: "User-entered",
     estimated: false,
   };
+  const pa = paCityTax({ data, quantities, scenario, inputs });
   const cityTax = (): ResolvedInput<"USD/year"> => {
     const rate = inputs.cityEffectivePercentOfGross;
     // Both Missouri cities exclude qualified deferrals and cafeteria premiums (RSMo 92.113).
@@ -172,8 +223,10 @@ export function calculateDefaultTaxes({
       inputs.miCityTax?.tax ??
         michiganCityTax({ scenario, data, quantities, inputs })?.tax ??
         ohioLocalReturn(scenario, data, quantities, "municipal") ??
+        pa?.tax ??
         cityTax(),
     ),
+    ...(pa?.refund ? [pa.refund] : []),
     line(
       identity("property", "property"),
       data.jurisdiction === "US-ND"

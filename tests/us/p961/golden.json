@@ -1,0 +1,78 @@
+{
+  "returns": [
+    {
+      "profile": "mfj-high-itemizing",
+      "edit": null,
+      "eit": 4810.15332948631,
+      "wage": 2027.4459870591,
+      "lst": 78.55706752943,
+      "refund": 0,
+      "payment": 20738.59931654541,
+      "owner": 124604.99911418188,
+      "renter": 130759.67412845099,
+      "column": { "owner": 126829.7417497496, "renter": 131152.7220498429 }
+    },
+    {
+      "profile": "mfj-two-children",
+      "edit": "traditional-401k",
+      "eit": 1005.64906283826,
+      "wage": 450.5435526798,
+      "lst": 78.55706752943,
+      "refund": 0,
+      "payment": 4297.19261551806,
+      "owner": 15821.59458497026,
+      "renter": 12551.4301300612
+    },
+    {
+      "profile": "mfj-two-children",
+      "edit": "health-premium",
+      "eit": 1086.99896840843,
+      "wage": 450.5435526798,
+      "lst": 78.55706752943,
+      "refund": 0,
+      "payment": 4607.54252108823,
+      "owner": 20534.50265720709,
+      "renter": 17264.33820229804
+    },
+    {
+      "profile": "hoh-eitc-two-children",
+      "edit": null,
+      "eit": 179.52903143108,
+      "wage": 108.13045264315,
+      "lst": 38.69437191143,
+      "refund": 64.73337687447,
+      "payment": 287.65948407423,
+      "owner": -3838.68225913957,
+      "renter": -7108.84671404862,
+      "column": { "owner": -1360.51230190601, "renter": -7040.8013807306 },
+      "noPetition": { "owner": -3773.9488822651, "renter": -7044.11333717416 }
+    },
+    {
+      "profile": "mfj-eitc-two-children",
+      "edit": null,
+      "eit": 223.0103855206,
+      "wage": 126.15219475034,
+      "lst": 38.69437191143,
+      "refund": 75.52227302021,
+      "payment": 349.16258027094,
+      "owner": -4395.66375224841,
+      "renter": -7665.82820715747,
+      "column": { "owner": -1853.49757960078, "renter": -7533.78665842537 },
+      "noPetition": { "owner": -4320.1414792282, "renter": -7590.30593413726 }
+    }
+  ],
+  "workers": [
+    { "pay": 0, "filedDollars": 0, "serviceCents": 0 },
+    { "pay": 8750, "filedDollars": 1226083175, "serviceCents": 2946562820, "refund": 23.60071031882 },
+    { "pay": 8751, "filedDollars": 1226083175, "serviceCents": 2946562820 },
+    { "pay": 11999, "filedDollars": 1680162390, "serviceCents": 2972961820 },
+    { "pay": 12000, "filedDollars": 1703458350, "serviceCents": 49385537876 },
+    { "pay": 15599, "filedDollars": 2214435353, "serviceCents": 49385537876 },
+    { "pay": 15600, "filedDollars": 2214508210, "serviceCents": 50525799276 },
+    { "pay": 15999, "filedDollars": 2271318998, "serviceCents": 50525799276 },
+    { "pay": 16000, "filedDollars": 2271318998, "serviceCents": 50532651876 },
+    { "pay": 24499, "filedDollars": 3477342682, "serviceCents": 50532651876 },
+    { "pay": 24500, "filedDollars": 3478468975, "serviceCents": 51295534076 },
+    { "pay": 75000, "filedDollars": 10647320913, "serviceCents": 51295534076 }
+  ]
+}
