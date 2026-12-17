@@ -11,7 +11,7 @@ import { iowaResidentProgram } from "../household/iowa-surtax.ts";
 import { northDakotaPropertyTax } from "../household/north-dakota.ts";
 import { ohioLocalReturn } from "../state/base/regions/mw/ohio.ts";
 import { paRetirementEit } from "../state/local-income.ts";
-import { decimalSum } from "../wage-arithmetic.ts";
+import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
 import { michiganCityTax } from "./michigan-city.ts";
 import { product, spendingAtRate } from "./resolve.ts";
 
@@ -114,9 +114,23 @@ export function calculateDefaultTaxes({
     origin: "User-entered",
     estimated: false,
   };
-  const cityTax = () => {
+  const cityTax = (): ResolvedInput<"USD/year"> => {
+    const rate = inputs.cityEffectivePercentOfGross;
+    // Both Missouri cities exclude qualified deferrals and cafeteria premiums (RSMo 92.113).
+    // A household override already expresses the effective tax as a percentage of gross.
+    if (data.jurisdiction === "US-MO" && rate.status === "available" && rate.origin === "Default") {
+      const { workers } = quantities;
+      if (workers.status === "incomplete")
+        return { status: "missing", unit: "USD/year", reason: workers.gaps.map(g => g.reason).join("; ") };
+      return product(
+        [{ ...wages, value: totalIncomeWages(workers.value) }, rate],
+        "USD/year",
+        1 / 100,
+        "Kansas City and St. Louis apply the weighted city rate to wages after §125 premiums and traditional 401(k) deferrals. Roth contributions remain taxable.",
+      );
+    }
     const tax = localTax(
-      inputs.cityEffectivePercentOfGross,
+      rate,
       data.jurisdiction === "US-PA"
         ? "City rate on wages plus income tax on locally taxable retirement pay. Unspecified retirement follows Act 32 within tolerance. Worker fees apply only to wages."
         : "Household gross wages × city effective percent of gross / 100; district contributions occur once.",

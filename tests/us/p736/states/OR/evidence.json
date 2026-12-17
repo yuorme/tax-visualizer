@@ -1,0 +1,663 @@
+{
+  "year": 2026,
+  "state": "OR",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "hand.csv",
+  "supplement": "p736-west-policyengine",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-w-or-sales-zero.txt",
+      "line": "Oregon doesn't have a general sales or use/transaction tax."
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Oregon | 0.00% | 46 | 0.00%"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US41|507900",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Ordinary owner estimate from 2025 ACS B25077 times B25090 / B25082. No renter bill.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US41|4950964800"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US41|619524101000"
+    },
+    {
+      "fields": ["property"],
+      "file": "p841-or-deferral.txt",
+      "line": "you can borrow from the State of Oregon",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use p841's assumed senior roll of $150,000 at 12 mills, no special assessments, veteran exemption or loan. Financing would leave the tax intact.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Oregon | 4,231 | 159 | 4,571"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Oregon | 0.19 | 53.77 | 16.45"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Oregon | 0.24 | 70.07 | 16.70"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "3,146,632 | 3,180,684"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "On−Road Average Fuel Consumption (L/100 km)",
+      "estimate": {
+        "estimated": true,
+        "derivation": "One driver per adult. Apply the 2023 car and light truck stock × distance weighted proxy of 9.0 L/100 km to Oregon passenger miles per licensed driver.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-fed-eia-gasoline.txt",
+      "line": "Federal | 18.40"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-w-eia-2026.txt",
+      "line": "A46=Oregon[4] | B46=0.4 | D46=0.4"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-w-or-load-fee.txt",
+      "line": "up/Load fees 0.1¢",
+      "estimate": {
+        "estimated": true,
+        "derivation": "ODOT Table 1. Add the $0.001 equivalent at full pass-through to $0.40 excise, excluding local options.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund"
+      ],
+      "file": "p4-w-or-local.txt",
+      "line": "2026 | $128,000 | $205,000",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Baker residence and worksite lie outside the covered districts. The $75,000 benchmark is below Metro and Multnomah thresholds. No local refundable award in the West inventory.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund"
+      ],
+      "file": "p4-w-or-local.txt",
+      "line": "1.5% on Multnomah County taxable income over $125,000"
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p4-w-or-arts.txt",
+      "line": "New tax rates: $50 for single filers"
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p4-w-or-eugene.txt",
+      "line": "the city at a rate of 0.0044 of employee’s wages."
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p4-w-or-places.txt",
+      "line": "162|41|000|23850|Eugene city|178618"
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p4-w-or-places.txt",
+      "line": "162|41|000|59000|Portland city|635109"
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p4-w-population-west.txt",
+      "line": "040|41|000|Oregon|Oregon|4273586",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Weight Portland $50 and Eugene $330 by Census population. Divide by $75,000 and apply the benchmark rate to household gross wages.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["or-paid-family-medical-leave", "review-or-leave", "or-statewide-transit"],
+      "file": "p4-fed-kff.txt",
+      "line": "for covered workers are $1,672 for single",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the KFF single or $7,471 family employee election for the highest earner, capped at wages, except explicit zero elections. Launch premiums are pre-tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["or-paid-family-medical-leave", "review-or-leave"],
+      "file": "p777-or-payroll.txt",
+      "line": "the employee under the IRC Section 125 Plan."
+    },
+    {
+      "fields": ["or-paid-family-medical-leave", "review-or-leave"],
+      "file": "p4-w-or-paidleave.txt",
+      "line": "$184,500 for 2026."
+    },
+    {
+      "fields": ["or-paid-family-medical-leave", "review-or-leave"],
+      "file": "p4-w-or-paidleave.txt",
+      "line": "Employees pay 60% of the contribution rate."
+    },
+    {
+      "fields": ["or-statewide-transit"],
+      "file": "p4-w-or-transit.txt",
+      "line": "Please continue to withhold at the rate of one-tenth of 1 percent or .001."
+    },
+    {
+      "fields": ["or-statewide-transit"],
+      "file": "p4-w-or-withholding.txt",
+      "line": "(section 125 plans), retirement plans (section 401k,"
+    },
+    {
+      "fields": ["or-workers-benefit-fund"],
+      "file": "p4-w-or-wbf.txt",
+      "line": "In 2026, the WBF assessment is 1.8 cents per hour worked"
+    },
+    {
+      "fields": ["or-workers-benefit-fund"],
+      "file": "p4-w-or-wbf-detail.txt",
+      "line": "must be based on 40 hours per week",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Conditional only. Assume 52 weekly periods at the untracked flat rate and employee half. Actual hours and use of this method are unconfirmed. See the tracked-hours alternatives in p736-or.md. Keep Oregon unsigned.",
+        "issue": 906
+      }
+    },
+    {
+      "fields": ["employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "of social security tax on taxable wages is 6.2% each"
+    },
+    {
+      "fields": ["additional_medicare_tax"],
+      "file": "p736-irs-8959.txt",
+      "line": "Married filing jointly | $250,000"
+    },
+    {
+      "fields": ["or-federal-subtraction"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Heads of Households (§ 1(j)(2)(B)) $24,150"
+    },
+    {
+      "fields": ["or-federal-subtraction"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "maximum amount of the credit allowed under § 24(a) is $2,200."
+    },
+    {
+      "fields": ["or-federal-subtraction"],
+      "file": "p672-standard-deduction.txt",
+      "line": "$1,650, but can increase to $2,050"
+    },
+    {
+      "fields": ["or-federal-subtraction"],
+      "file": "p672-schedule-1a.txt",
+      "line": "43 Enhanced deduction for seniors."
+    },
+    {
+      "fields": ["or-federal-subtraction"],
+      "file": "p791-irs-915.txt",
+      "line": "Worksheet 1. Figuring Your Taxable Benefits"
+    },
+    {
+      "fields": ["or-federal-subtraction"],
+      "file": "p672-tax-table.txt",
+      "line": "80,300 80,350 12,384 9,143"
+    },
+    {
+      "fields": ["or-federal-subtraction"],
+      "file": "p4-w-or-2025.txt",
+      "line": "credits (other than EITC)."
+    },
+    {
+      "fields": ["or-federal-subtraction"],
+      "file": "p4-w-or-withholding.txt",
+      "line": "wages ≥ $140,000 and <$145,000 = $1,750"
+    },
+    {
+      "fields": [
+        "or-net",
+        "default-or-net",
+        "state-payment",
+        "default-state-payment",
+        "or-exemption",
+        "default-or-exemption"
+      ],
+      "file": "p4-w-or-basic-facts.txt",
+      "line": "2026 TAX YEAR RATE SCHEDULE",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the 2026 chart including below $50,000 pending the final OR-40 table. OR-40 line 10 is zero for preliminary payments. Apply the limited federal liability only on the final return.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "or-net",
+        "default-or-net",
+        "state-payment",
+        "default-state-payment",
+        "or-exemption",
+        "default-or-exemption"
+      ],
+      "file": "p4-w-or-basic-facts.txt",
+      "line": "$4,685 for head-of-household returns."
+    },
+    {
+      "fields": [
+        "or-net",
+        "default-or-net",
+        "state-payment",
+        "default-state-payment",
+        "or-exemption",
+        "default-or-exemption"
+      ],
+      "file": "p4-w-or-basic-facts.txt",
+      "line": "This credit is indexed for inflation and is $263 in 2026."
+    },
+    {
+      "fields": [
+        "or-net",
+        "default-or-net",
+        "state-payment",
+        "default-state-payment",
+        "or-exemption",
+        "default-or-exemption"
+      ],
+      "file": "p4-w-or-2025.txt",
+      "line": "If your federal AGI is more than $200,000 ($100,000 if"
+    },
+    {
+      "fields": [
+        "or-net",
+        "default-or-net",
+        "state-payment",
+        "default-state-payment",
+        "or-exemption",
+        "default-or-exemption"
+      ],
+      "file": "p414-or-a.txt",
+      "line": "Line 5. State and local income taxes."
+    },
+    {
+      "fields": [
+        "or-net",
+        "default-or-net",
+        "state-payment",
+        "default-state-payment",
+        "or-exemption",
+        "default-or-exemption"
+      ],
+      "file": "p4-fed-irs-p505.txt",
+      "line": "contributions that are more than 0.5% of your"
+    },
+    {
+      "fields": ["state-payment", "default-state-payment"],
+      "file": "p4-fed-usc-164.txt",
+      "line": "State and local, and foreign, income, war profits, and excess profits taxes.",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use nonnegative preliminary tax plus mandatory Paid Leave and transit for Schedule A income itemizers only, with local payment separate as in p545. Exclude WBF.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state-payment", "default-state-payment"],
+      "file": "p4-fed-irs-salt-correction.txt",
+      "line": "For 2026, the limit is $40,400"
+    },
+    {
+      "fields": ["or-eic"],
+      "file": "p736-ok-tables.txt",
+      "line": "34,500 34,550 0 2,728 5,076 5,991"
+    },
+    {
+      "fields": ["or-eic"],
+      "file": "p4-w-or-2026-legislation.txt",
+      "line": "increased from 9 to 14 percent"
+    },
+    {
+      "fields": ["or-kids"],
+      "file": "p414-or-published-kids.txt",
+      "line": "the credit amount is $1,050 per qualifying child"
+    },
+    {
+      "fields": ["or-wfhdc"],
+      "file": "p4-w-or-fpl-2026.txt",
+      "line": "2 | $21,640"
+    },
+    {
+      "fields": ["or-wfhdc"],
+      "file": "p4-w-or-fpl-2026.txt",
+      "line": "4 | $33,000"
+    },
+    {
+      "fields": ["or-wfhdc"],
+      "file": "p669-or-rule.txt",
+      "line": "Employment-related expenses must be paid by the taxpayer claiming the credit."
+    },
+    {
+      "fields": ["or-wfhdc"],
+      "file": "p669-or-wfhdc.txt",
+      "line": "22. Enter the smallest amount from lines 18, 19, 20, or 21",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the prior form sequence to the 2026 statutory bands and HHS guidelines for the two stated expense claims. Confirm against the final schedule.",
+        "issue": 669
+      }
+    },
+    {
+      "fields": ["or-wfhdc"],
+      "file": "p736-or-wfhdc.txt",
+      "line": "150% 160% 50% 48% 45% 28%"
+    },
+    {
+      "fields": ["or-wfhdc"],
+      "file": "p736-or-wfhdc.txt",
+      "line": "300% - 0% 0% 0% 0%"
+    },
+    {
+      "fields": ["or-net", "default-or-net"],
+      "file": "p4-w-or-narrow-credits.txt",
+      "line": "($15,000 if married filing jointly), and"
+    },
+    {
+      "fields": ["or-eic"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$51,593 $58,629 $62,974 $19,540"
+    },
+    {
+      "fields": ["or-eic"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$58,863 $65,899 $70,244 $26,820"
+    },
+    {
+      "fields": ["or-federal-subtraction"],
+      "file": "p736-or-wfhdc.txt",
+      "line": "43,000 – 150,000 .35 43,000 – 75,000 .35"
+    },
+    {
+      "fields": ["or-federal-subtraction"],
+      "file": "p736-or-wfhdc.txt",
+      "line": "33,000 – 35,000 .40 33,000 – 35,000 .40"
+    },
+    {
+      "fields": ["federal-itemized-net", "default-federal-itemized-net"],
+      "file": "p4-fed-irs-ctc.txt",
+      "line": "Married filing jointly—$400,000"
+    },
+    {
+      "fields": ["federal-itemized-net", "default-federal-itemized-net"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$35,932 plus 24% of the excess"
+    },
+    {
+      "fields": ["federal-itemized-net", "default-federal-itemized-net"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$41,024 plus 32% of"
+    }
+  ],
+  "probes": [
+    {
+      "id": "OR/mfj-no-children/owner",
+      "source": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "$70,000 − $7,471 + $50,000 = $112,529. Federal brackets on $80,329 give $9,143.48. After the $8,750 federal subtraction and $5,820 standard, Oregon brackets on $97,959 less two exemptions give $7,407.4125. Add $8,608.4685 FICA, $675.174 leave, $112.529 transit, conditional $37.44 WBF, $4,058.9140 property, $142.0273 and $309.5269 gasoline. Sales and Baker local lines are zero.",
+      "signedUSD": 30494.9722
+    }
+  ],
+  "findings": [
+    {
+      "id": "OR/hoh-one-child/owner",
+      "view": "aligned",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 55000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (55000 − 7471) = $285.174 in both locations.",
+      "modeled": 330,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/780#issuecomment-7651464467"
+    },
+    {
+      "id": "OR/hoh-one-child/renter",
+      "view": "aligned",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 55000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (55000 − 7471) = $285.174 in both locations.",
+      "modeled": 330,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/780#issuecomment-7651464467"
+    },
+    {
+      "id": "OR/hoh-eitc-two-children/owner",
+      "view": "aligned",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 24000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (24000 − 7471) = $99.174 in both locations.",
+      "modeled": 144,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/780#issuecomment-7651464467"
+    },
+    {
+      "id": "OR/hoh-eitc-two-children/renter",
+      "view": "aligned",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 24000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (24000 − 7471) = $99.174 in both locations.",
+      "modeled": 144,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/780#issuecomment-7651464467"
+    },
+    {
+      "id": "OR/hoh-child-care/owner",
+      "view": "aligned",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 42000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (42000 − 7471) = $207.174 in both locations.",
+      "modeled": 252,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/780#issuecomment-7651464467"
+    },
+    {
+      "id": "OR/hoh-child-care/renter",
+      "view": "aligned",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 42000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (42000 − 7471) = $207.174 in both locations.",
+      "modeled": 252,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/780#issuecomment-7651464467"
+    },
+    {
+      "id": "OR/mfj-no-children/owner",
+      "view": "aligned",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 70000 + 50000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (70000 + 50000 − 7471) = $675.174 in both locations.",
+      "modeled": 720,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/780#issuecomment-7651464467"
+    },
+    {
+      "id": "OR/mfj-no-children/renter",
+      "view": "aligned",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 70000 + 50000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (70000 + 50000 − 7471) = $675.174 in both locations.",
+      "modeled": 720,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/780#issuecomment-7651464467"
+    },
+    {
+      "id": "OR/mfj-two-children/owner",
+      "view": "aligned",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 60000 + 40000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (60000 + 40000 − 7471) = $555.174 in both locations.",
+      "modeled": 600,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/780#issuecomment-7651464467"
+    },
+    {
+      "id": "OR/mfj-two-children/renter",
+      "view": "aligned",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 60000 + 40000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (60000 + 40000 − 7471) = $555.174 in both locations.",
+      "modeled": 600,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/780#issuecomment-7651464467"
+    },
+    {
+      "id": "OR/mfj-child-care/owner",
+      "view": "aligned",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 65000 + 45000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (65000 + 45000 − 7471) = $615.174 in both locations.",
+      "modeled": 660,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/780#issuecomment-7651464467"
+    },
+    {
+      "id": "OR/mfj-child-care/renter",
+      "view": "aligned",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 65000 + 45000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (65000 + 45000 − 7471) = $615.174 in both locations.",
+      "modeled": 660,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/780#issuecomment-7651464467"
+    },
+    {
+      "id": "OR/mfj-eitc-two-children/owner",
+      "view": "aligned",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 28000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (28000 − 7471) = $123.174 in both locations.",
+      "modeled": 168,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/780#issuecomment-7651464467"
+    },
+    {
+      "id": "OR/mfj-eitc-two-children/renter",
+      "view": "aligned",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 28000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (28000 − 7471) = $123.174 in both locations.",
+      "modeled": 168,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/780#issuecomment-7651464467"
+    }
+  ],
+  "digest": "48a38fc64955fba6bc8ecdae4e4846e217b6fce53ee3473d79719e45f5cb2b75"
+}
