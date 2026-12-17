@@ -92,6 +92,12 @@ The old `floor_ky=False` control reproduces the annual differences above.
 
 Only four aligned input digests changed. Checked both sets of payments and digests against
 PolicyEngine US 2.162.1 and core 3.39.0. The fresh raw comparison has zero mismatches.
+The [full export and recapture](p736.md#reproduce-the-comparison) reproduced every other PE row
+and all 870 hand rows byte for byte. The four raw annual differences now range from +$0.04 to +$0.32.
+Only the numeric comparison fields are refreshed in the shared ledger. Its old `ky-gifts` labels
+await [#736](https://github.com/yuorme/tax-visualizer/issues/736). The stock preview still lacks
+all 30 Kentucky hand rows and reports no other blockers.
+
 All 30 aligned, 30 statewide, 30 Kansas-home comparison columns and 58 editor results match
 the independent return to cents. The scratch scorer accepts 22 of 30, worst signed difference
 +$2.60 on joint working seniors, with a separate filed worksheet maximum of +$3.00 on the renter.
