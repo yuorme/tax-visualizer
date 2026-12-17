@@ -23,6 +23,29 @@ const saved = (s: UsScenario) => parseScenario(JSON.parse(JSON.stringify(s)));
 const cents = (n: number | null) => Number(n?.toFixed(2));
 const credits = createStateCreditCalculator({ federalData: year.federal });
 
+function pensionWithCare() {
+  const s = household("US-DC", {
+    wages: [25000, 26775],
+    status: "married-filing-jointly",
+    dependents: [child(4)],
+    entries: { monthlyQualifyingRent: 1200, qualifyingRentMonths: 12 },
+    overrides: {
+      dcScheduleH: { eligibleClaimantIds: ["adult-0", "adult-1"], rentShare: { id: "adult-0", monthly: 600 } },
+    },
+  });
+  Object.assign(s.filingUnit.adults[1], { age: 62, annualQualifyingPension: 250 });
+  s.filingUnit.dependentCare = {
+    persons: [
+      {
+        personId: "child-4",
+        ageAtCare: 4,
+        netExpenses: [{ serviceMonth: 8, qualifiedDcFacility: true, amountPaid: 1 }],
+      },
+    ],
+  };
+  return s;
+}
+
 function assertGap(s: UsScenario, path: string) {
   for (const variant of [s, saved(s)]) {
     const bar = calculateHousehold(variant, dcOnly).results[0];
@@ -59,6 +82,10 @@ function filedInput(s: UsScenario, overrideData = dcOnly) {
 function filedReturn(s: UsScenario, overrideData = dcOnly, additionalLines?: Record<string, number>) {
   const baseInput = filedInput(s, overrideData);
   if (additionalLines) baseInput.federal.lines = { ...baseInput.federal.lines, additionalLines };
+  return priceFiled(baseInput);
+}
+
+function priceFiled(baseInput: ReturnType<typeof filedInput>) {
   const base = calculateStateBase(baseInput);
   assert.equal(base.status, "complete");
   const schedule = calculateStateSchedule({ ...baseInput, base: base.value[0] });
@@ -101,6 +128,92 @@ function dcRenter(
   if (options.subsidy !== undefined) s.housingSubsidyStatus = options.subsidy;
   return parseScenario(s);
 }
+
+test("DC combined filed range includes pension and ELC even with zero H", () => {
+  const s = pensionWithCare();
+  const expected = golden.combinedRanges.pensionElc;
+  for (const [benefits, birthMonth, net] of [
+    [0, 9, expected.high],
+    [250, 10, expected.low],
+  ]) {
+    const known = saved(s);
+    known.filingUnit.adults[1].dcGovernmentSurvivorBenefits = benefits;
+    known.filingUnit.dependents[0].dcChildCare = {
+      birthMonth,
+      claimedByAnotherTaxpayer: false,
+      receivedDistrictSubsidy: false,
+    };
+    const out = filedReturn(known);
+    assert.equal(out.status, "complete");
+    assert.equal(out.value.netIncomeTax, net);
+    assert.equal(filedScheduleH(known), 0);
+    delete known.filingUnit.dependents[0].dcChildCare;
+    assert.equal(filedScheduleH(known), 0);
+  }
+  assertGap(s, "annualQualifyingPension");
+  assert.equal(filedScheduleH(s), "annualQualifyingPension");
+  s.housingSubsidyStatus = "unsubsidized";
+  assert.equal(filedScheduleH(s), "annualQualifyingPension");
+  assert.ok(s.homeOverrides?.dcScheduleH);
+  s.homeOverrides.dcScheduleH.taxablePrivateRental = false;
+  assert.equal(filedScheduleH(s), "annualQualifyingPension");
+});
+
+function formerOwner() {
+  const s = dcRenter(80050, 1006, {
+    age: 70,
+    months: 6,
+    dcScheduleH: { finalDcRentalMonths: 6, priorDcOwnerMonths: 6 },
+  });
+  assert.ok(s.homeOverrides);
+  s.homeOverrides.propertyReliefAlreadyIncluded = false;
+  s.homeOverrides.annualPropertyBill = 2;
+  return { ...s, homeOverrides: s.homeOverrides };
+}
+
+test("DC combined filed cutoff at $15.00 and $15.01 with Schedule H and former bill", () => {
+  const direct = filedInput(formerOwner());
+  direct.jurisdictionInputs.propertyReliefAlreadyIncluded = false;
+  const bill = direct.jurisdictionInputs.annualOwnerTax;
+  assert.equal(bill.status, "available");
+  const high = priceFiled(direct);
+  assert.equal(high.status, "complete");
+  assert.equal(high.value.netIncomeTax, golden.combinedRanges.filedBill.highDC);
+  direct.jurisdictionInputs.annualOwnerTax = { ...bill, value: 2.01 };
+  const over = priceFiled(direct);
+  assert.equal(over.status, "incomplete");
+  assert.equal(over.gaps[0].path, "annualPropertyBill");
+  direct.jurisdictionInputs.propertyReliefAlreadyIncluded = true;
+  assert.equal(priceFiled(direct).status, "complete");
+});
+
+test("DC combined filed range includes partial line 21 and ELC with fixed pension and H", () => {
+  const s = pensionWithCare();
+  s.filingUnit.adults[1].dcGovernmentSurvivorBenefits = 0;
+  const partial = { careQualifyingPersons: 1, careNetExpenses: 130 };
+  const result = filedReturn(s, dcOnly, partial);
+  assert.equal(result.status, "incomplete");
+  assert.equal(result.gaps[0].path, "dcChildCare");
+  assert.equal(filedReturn(s, dcOnly, { ...partial, careNetExpenses: 125 }).status, "complete");
+  assert.equal(filedReturn(s, dcOnly, { ...partial, careTentativeCredit: 0 }).status, "complete");
+});
+
+test("DC combined owner range includes January age and ELC on both paths", () => {
+  const s = household("US-DC", {
+    wages: [80050],
+    tenure: "owner",
+    dependents: [child(4)],
+    overrides: { annualPropertyBill: 2416 },
+  });
+  Object.assign(s.filingUnit.adults[0], { age: 69, januaryFirstBirthday: true });
+  s.filingUnit.dependentCare = pensionWithCare().filingUnit.dependentCare;
+  assertGap(s, "dcScheduleH.claimantAge");
+  assert.equal(filedScheduleH(s), "dcScheduleH.claimantAge");
+  assert.ok(s.homeOverrides);
+  s.homeOverrides.annualPropertyBill = 2415;
+  assert.equal(filedScheduleH(s), 0);
+  assert.equal(complete(s, dcOnly).credit("dc-schedule-h"), 0);
+});
 
 test("US-DC publication check clears qualifyingRentMonths and leaves only #928 housingSubsidyStatus plus #736", () => {
   const result = checkJurisdiction(year, launch, "US-DC");

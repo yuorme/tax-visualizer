@@ -5,6 +5,10 @@
     "taxExempt": { "credit": 0, "total": 12519.89 },
     "titleIII500": { "credit": 904, "total": 11615.89 }
   },
+  "combinedRanges": {
+    "pensionElc": { "high": 193, "low": 177 },
+    "filedBill": { "highDC": 3326, "lowDC": 3313 }
+  },
   "materiality": {
     "wholeDollar15": { "credit": 0, "total": 9551.9125, "confirmedCredit": 15, "confirmedTotal": 9536.9125 },
     "wholeDollar16Confirmed": { "credit": 16, "total": 9534 },
