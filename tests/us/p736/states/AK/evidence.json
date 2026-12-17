@@ -1,0 +1,156 @@
+{
+  "year": 2026,
+  "state": "AK",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "p736-hand",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-w-ak-bls-manifest.txt",
+      "line": "Interview FINCBTXM and Diary FINCBEFM, separate FINLWT21-weighted annualized selected UCC costs; p771 assumes no Juneau sales card or hardship claim",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry nominal 2024 survey costs into 2026, sum the separate Interview and Diary weighted means after removing included tax, and apply the January Alaska rate by household-size and gross-income band.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-w-ak-source-sales-rates.txt",
+      "line": "July 2024 combined rates and Census populations, including zero-rate states and DC, yield the included-tax fraction of 0.07479120784589662"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-w-ak-sales.txt",
+      "line": "DCRA municipal sales-tax inventory and selected categories in the BLS spending proxy"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "January 2026 table, Alaska row, 1.82% weighted local rate"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "2025 ACS B25077, B25090 and B25082, FIPS 02, median value times the aggregate tax-to-value ratio",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the survey's taxes paid to estimate the default owner's annual bill. Renters have zero direct property tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "VM-2, Alaska row, rural and urban road-class mileage"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "VM-4 sheets 1 and 2, Alaska row, passenger-car and light-truck shares by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "DL-201, Alaska row, 2024 licensed driver count"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "2023 vehicle count, distance travelled and on-road motor gasoline consumption for cars and light trucks",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the distance-weighted 9.0 L/100 km proxy on 2024 passenger miles per licensed driver, one driver per launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "January and July 2026, federal gasoline E4 and Alaska total state gasoline in column D"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-w-ak-fuel.txt",
+      "line": "2026 motor fuel tax and surcharge, $0.08 + $0.0095 per gallon"
+    },
+    {
+      "fields": ["property"],
+      "file": "p771-ak-senior.txt",
+      "line": "Senior Citizen Real Property Tax Exemption, preceding December 31 age test and first $150,000 of assessed value",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the p771 assumed $300,000 Juneau senior parcel with a qualified $150,000 exemption and 9.92 mills. Carry the resulting $1,488 bill in the senior owner profiles.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p771-ak-levy.txt",
+      "line": "2026 levy table, 9.92 mills for full roaded and fire service"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p771-ak-hardship.txt",
+      "line": "2026 Senior Citizen Sales Tax Hardship Rebate, unclaimed under the launch facts"
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p4-w-ak-income.txt",
+      "line": "Alaska DCRA Tax Facts, personal income tax and enumerated local levies",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Price the local wage-tax benchmark at zero from the DCRA inventory of municipal levies and the absence of a personal state income tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ak-other-employee-programs-zero"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "DOL state disability insurance inventory, list of states with TDI",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use zero for other statutory employee payroll programs in the launch case. Alaska employee UI is modeled separately.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Rev. Proc. 2025-32, unmarried individuals' 2026 marginal rates and standard deduction"
+    },
+    {
+      "fields": ["income_tax", "employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-kff.txt",
+      "line": "Worker contribution of $1,672 for single coverage, treated as Section 125 in the single working launch profile"
+    },
+    {
+      "fields": ["employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "2026 Pub. 15, employee rates of 6.2% for Social Security and 1.45% for Medicare"
+    },
+    {
+      "fields": ["employee_state_payroll_tax"],
+      "file": "p4-w-ak-ui-wages.txt",
+      "line": "2026 employee row, 0.50% up to $54,200, and qualified retirement-plan exclusions; handbook Section 125 cafeteria-plan exclusion"
+    },
+    {
+      "fields": ["employee_state_payroll_tax"],
+      "file": "p4-w-ak-ui-handbook.txt",
+      "line": "Wages and Exclusions, Section 125 Cafeteria Plans"
+    }
+  ],
+  "probes": [
+    {
+      "id": "AK/single/owner",
+      "source": {
+        "file": "p4-w-ak-ui.txt",
+        "line": "2026 taxable wage base $54,200 and employee rate 0.50%"
+      },
+      "calculation": "The $60,000 worker has $58,328 after the $1,672 Section 125 premium. Federal tax on $42,228 is $1,240 + 12% × $29,828 = $4,819.36. Employee FICA is 7.65% × $58,328 = $4,462.092. Alaska UI is 0.50% × min($58,328, $54,200) = $271. For the one-person $50,000–$74,999 BLS cell, separately weighted Interview ($6,211.3429) and Diary ($8,224.7221) means after removing embedded tax give $14,436.0650 × 1.82% = $262.7364 sales. The ACS bill is $385,100 × $688,738,800 / $78,571,993,800 = $3,375.6724. The FHWA/NRCan proxy gives 357.867382 gallons × ($0.184 + $0.0895) = $65.8476 + $32.0291. Add each charge once. County and city income tax and other employee payroll are zero.",
+      "signedUSD": 13288.7375
+    }
+  ],
+  "digest": "b3fff9eb4a56ca27a67b395cff11c70f44da32f667ea757124ff9643057a3757"
+}
