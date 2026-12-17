@@ -1,11 +1,19 @@
 import materiality from "../../../../../data/us/materiality.json" with { type: "json" };
 import { attainedAge, outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
-import type { Evidence } from "../../../contracts/values.ts";
-import { type Fields, program as federalProgram } from "../../federal/parameters.ts";
+import type { StateBaseInput } from "../../../contracts/stages.ts";
+import type { Covered, Evidence } from "../../../contracts/values.ts";
+import type { dcElectionRange } from "../../defaults/resolve.ts";
+import { type Fields, program as federalProgram, type Program } from "../../federal/parameters.ts";
+import { calculateFederalPayroll } from "../../federal/payroll.ts";
 import { earnedIncomeCredit, eitcTableAmount } from "../../federal/tables.ts";
+import type { ScoredElection, selectElection } from "../../household/elections.ts";
 import { decimalProduct, decimalSum } from "../../wage-arithmetic.ts";
+import { pilotRules } from "../base/pilot.ts";
+import { dcIncomeBounds, disabilityGap, pensionGap } from "../dc/income.ts";
 import { dcBillReason, needsDcNetBill } from "../dc/property.ts";
-import { nonrefundableCareMatch } from "./form-2441-match.ts";
+import { roundProduct } from "../federal-deduction/rounding.ts";
+import { calculateStateSchedule } from "../schedules/index.ts";
+import { federalCareLine, filedCareBasisRange, nonrefundableCareMatch } from "./form-2441-match.ts";
 import {
   amount,
   byStatus,
@@ -13,6 +21,7 @@ import {
   earnedIncome,
   federalEitc,
   federalLines,
+  itemizationCredit,
   number,
   percentage,
   qualifyingChildren,
@@ -20,7 +29,7 @@ import {
   rows,
   section24Dependent,
 } from "./shared.ts";
-import type { CreditInput, CreditRegistry } from "./types.ts";
+import type { CreditEnvironment, CreditInput, CreditRegistry } from "./types.ts";
 
 // Pre-launch US coverage policy. This is a bound on uncertainty, independent of the statutory credit cap.
 const elcMateriality = materiality.annualTaxUsd;
@@ -224,6 +233,295 @@ function januaryGap() {
   );
 }
 
+function scheduleElc(input: CreditInput, params: Fields) {
+  const { base, filingUnit } = input;
+  const excluded = (filingUnit.dependentCare ?? filingUnit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
+  if (!excluded && !filingUnit.dependentCare?.persons.length && !filingUnit.dependents.some(child => child.dcChildCare))
+    return { amount: 0, minimum: 0, maximum: 0 };
+  const taxable = base.returnLines.separateOnOneReturn
+    ? base.returnLines.combinedAdjustedGrossIncome - base.returnLines.combinedDeduction
+    : base.taxableIncome;
+  if (taxable > byStatus(params, "keeping-care-income-limit", filingUnit.filingStatus))
+    return { amount: 0, minimum: 0, maximum: 0 };
+  const testMonth = monthEnd(params, "age-test-date");
+  const lastPreKMonth = monthEnd(params, "pre-k-eligible-expenses-through");
+  const maximum = number(params, "keeping-care-maximum", "USD/year");
+  const ageLimit = number(params, "keeping-care-age-under", "years");
+  const preKAge = number(params, "pre-k-minimum-age", "years");
+  const lastService = (age: number) => (age >= preKAge ? lastPreKMonth : 12);
+  const employerGap = () =>
+    new CoverageError(
+      "dcChildCare.employerBenefits",
+      "Schedule ELC needs the eligible payments behind the employer benefit. See #679 (https://github.com/yuorme/tax-visualizer/issues/679).",
+    );
+  let total = 0;
+  let guaranteedAward = 0;
+  let possibleAward = 0;
+  let knownExpenses = 0;
+  let possibleExpenses = 0;
+  let knownCap = 0;
+  let possibleCap = 0;
+  const childFactsGap = () =>
+    new CoverageError("dcChildCare", "Enter the child's birth month, subsidy and claimant facts for Schedule ELC");
+  for (const child of filingUnit.dependents) {
+    const care = child.dcChildCare;
+    if (!section24Dependent(child) || care?.claimedByAnotherTaxpayer || care?.receivedDistrictSubsidy) continue;
+    const birthMonth = care?.birthMonth ?? 1;
+    const age = child.age - Number(birthMonth > testMonth);
+    const youngest = care ? age : child.age - 1;
+    if (youngest >= ageLimit) continue;
+
+    const shared = filingUnit.dependentCare?.persons.find(p => p.personId === child.id)?.netExpenses;
+    const payments = Array.isArray(shared) ? shared : care?.payments;
+    // A federal work-related amount (including zero) places no ceiling on District facility payments.
+    if (!payments && excluded && !care && shared === undefined) throw employerGap();
+    if (!payments && (care || shared !== undefined)) {
+      if (!care) throw childFactsGap();
+      throw new CoverageError(
+        "dcChildCare.payments",
+        "Itemize the child's care payments by service month and facility",
+      );
+    }
+    const firstService = child.age === 0 ? birthMonth : 1;
+    const upper = elcExpenses(payments ?? [], lastService(youngest), firstService);
+    const award = Math.min(maximum, upper);
+    possibleExpenses += upper;
+    possibleCap += maximum;
+    possibleAward += award;
+    if (care) {
+      knownExpenses += upper;
+      knownCap += maximum;
+      guaranteedAward += award;
+      total += award;
+    } else if (age < ageLimit) {
+      total += Math.min(maximum, elcExpenses(payments ?? [], lastService(age), firstService));
+    }
+  }
+  // The form caps each column. Under §47-1806.15(b)(2) an additional eligible child can also
+  // raise the cap on another child's expenses. Bound changes under both readings pending #690.
+  const pooledMinimum = Math.min(knownExpenses, knownCap);
+  const uncertainty = (benefit: number) =>
+    Math.max(
+      Math.min(possibleAward + benefit, possibleCap) - guaranteedAward,
+      Math.min(possibleExpenses + benefit, possibleCap) - pooledMinimum,
+    );
+  if (uncertainty(0) > elcMateriality) throw childFactsGap();
+  // The unallocated benefit is a single household amount.
+  const spread = uncertainty(excluded);
+  if (spread > elcMateriality) throw employerGap();
+  return { amount: total, minimum: guaranteedAward, maximum: guaranteedAward + spread };
+}
+
+// Line 21 is one match against both spouses' liability. A partial Form 2441 can leave a
+// range even after the credit ledger accepts its lower endpoint.
+function filedCareRange(env: CreditEnvironment) {
+  const { input } = env;
+  const care = itemizationCredit(input.data.incomeTax.credits, "dc-dependent-care-v1", input.base.filingStatus);
+  if (!care || !env.entitlements.has(care.program)) return [0, 0];
+  const rate = percentage(care.params, "federal-credit-percent");
+  try {
+    const match = roundProduct(federalCareLine(env, "careTentativeCredit"), rate);
+    return [match, match];
+  } catch (error) {
+    if (!(error instanceof CoverageError) || error.path !== "dependentCare") throw error;
+    const minimum = nonrefundableCareMatch(env, "careTentativeCredit", rate).amount;
+    const [, high] = filedCareBasisRange(input, env.federalData);
+    const maximum = federalCareLine(env, "careTentativeCredit", undefined, high);
+    return [minimum, roundProduct(maximum, rate)];
+  }
+}
+
+// Schedule H runs last, including when a known zero is returned. Check the whole D-40 here so a
+// resolved housing question cannot short-circuit the other credits or the Schedule I alternatives.
+function checkDistrictRange(env: CreditEnvironment, housing: Program, award: HousingAward) {
+  const { input } = env;
+  const housingSpread = (award.maximum ?? award.amount) - award.amount;
+  // A fixed H cannot widen the household election range. Avoid attributing unrelated
+  // child-care sources to it. Filed returns still need the complete comparison below.
+  if (input.federalCareSource === "household" && !housingSpread) return;
+  const elc = itemizationCredit(
+    input.data.incomeTax.credits,
+    "dc-keeping-child-care-affordable-credit-v1",
+    input.base.filingStatus,
+  );
+  const care = (base: CreditInput["base"]) =>
+    elc && env.entitlements.has(elc.program) ? scheduleElc({ ...input, base }, elc.params) : { minimum: 0, maximum: 0 };
+  const current = care(input.base);
+  if (award.error && housingSpread + current.maximum - current.minimum > materiality.annualTaxUsd) throw award.error;
+
+  // Household candidates have their own complete election scores. A filed D-40 holds the federal
+  // lines, deduction election and Calculation J allocation fixed for every income reading.
+  const set = input.data.incomeTax.base;
+  if (input.federalCareSource === "household" || set.status !== "available") return;
+  const program = set.programs.find(p => p.program === "dc-resident-base-2026-v3");
+  if (!program) return;
+  const variants = dcIncomeBounds(input.filingUnit, input.jurisdictionInputs, program.params);
+  const bill = input.jurisdictionInputs.annualOwnerTax;
+  if (
+    bill.status === "available" &&
+    bill.origin === "User-entered" &&
+    bill.value > 0 &&
+    // A direct filer can replace the resolved bill with a different, confirmed net payment.
+    (!input.jurisdictionInputs.propertyReliefAlreadyIncluded ||
+      ("dcGrossBill" in input.jurisdictionInputs && input.jurisdictionInputs.dcGrossBill === bill.value)) &&
+    (input.jurisdictionInputs.dcDisabledOwner || input.filingUnit.adults.some(outsideWorkingAgeCoverage))
+  ) {
+    variants.push(
+      ...variants.map(v => ({
+        inputs: { ...v.inputs, annualOwnerTax: { ...bill, value: 0 } },
+        gap: { path: "annualPropertyBill", reason: dcBillReason },
+      })),
+    );
+  }
+  if (variants.length === 1 && !housingSpread && current.minimum === current.maximum) return;
+  const [minMatch, maxMatch] = filedCareRange(env);
+  const rule = pilotRules[program.program];
+  if (typeof rule !== "object") throw new CoverageError(program.id, "Missing DC resident base");
+  const split = input.base.returnLines.separateOnOneReturn;
+  const first = input.base.deduction;
+  const options = split
+    ? {
+        filing: "separate-on-one-return" as const,
+        deductionAllocation: [first, input.base.returnLines.combinedDeduction - first],
+      }
+    : {};
+  const scheduleTax = (inputs: CreditInput["jurisdictionInputs"]) => {
+    const baseInput: StateBaseInput = {
+      ...input,
+      jurisdictionInputs: inputs,
+      ...(input.federal.pass === "final"
+        ? { pass: "final", federal: input.federal, federalTaxSubtraction: input.base.federalTaxSubtraction }
+        : { pass: "preliminary", federal: input.federal, federalTaxSubtraction: 0 }),
+    };
+    const bases = rule.calculate({ input: baseInput, options, program, programs: set.programs });
+    const tax = bases.reduce((sum, base) => {
+      const schedule = calculateStateSchedule({ ...baseInput, base });
+      if (schedule.status === "incomplete") throw new CoverageError(schedule.gaps[0].path, schedule.gaps[0].reason);
+      return sum + schedule.value.taxBeforeCredits;
+    }, 0);
+    return { tax, base: bases[0] };
+  };
+  let low = Infinity;
+  let high = -Infinity;
+  for (const { inputs, gap } of variants) {
+    const { tax, base } =
+      gap || split ? scheduleTax(inputs) : { tax: input.schedule.taxBeforeCredits, base: input.base };
+    const elcAward = gap ? care(base) : current;
+    const property = inputs.annualOwnerTax.status === "available" ? inputs.annualOwnerTax.value : 0;
+    const h = inputs.annualOwnerTax === bill ? award : scheduleH({ ...input, jurisdictionInputs: inputs }, housing);
+    // Apply line 21 once against combined liability. Both refundable credits may make the total negative.
+    low = Math.min(low, decimalSum(property, Math.max(0, tax - maxMatch), -(h.maximum ?? h.amount), -elcAward.maximum));
+    high = Math.max(high, decimalSum(property, Math.max(0, tax - minMatch), -h.amount, -elcAward.minimum));
+    if (decimalSum(high, -low) > materiality.annualTaxUsd) {
+      if (gap) throw new CoverageError(gap.path, gap.reason);
+      if (housingSpread && award.error) throw award.error;
+      throw new CoverageError(
+        "dcChildCare",
+        "Confirm Schedule ELC eligibility and the Form 2441 amount for D-40 line 21",
+      );
+    }
+  }
+}
+
+type ElectionInputs = Parameters<typeof selectElection>[0];
+
+function districtGap({ jurisdictionInputs: state, quantities, scenario }: ElectionInputs) {
+  if ("dcGrossBill" in state && state.annualOwnerTax.status === "available" && !state.annualOwnerTax.value)
+    return { path: "annualPropertyBill", reason: dcBillReason };
+  if (state.pensionFullyExempt) return pensionGap;
+  if (
+    Array.isArray(state.dcDisabilityClaimants) &&
+    state.dcDisabilityClaimants.length &&
+    !Array.isArray(scenario.homeOverrides?.dcDisabilityClaimants)
+  )
+    return disabilityGap;
+  if (quantities.spendingRange)
+    return { path: "annualTaxableSpending", reason: "Confirm annual spending or the benefit split (#788)" };
+  return {
+    path: "deemedEarningsMonths",
+    reason: "Complete the monthly earnings for the dependent care credit (#669)",
+  };
+}
+
+// The outer household loops vary payroll, Schedule I and the net bill. Within each such
+// trial, compare the winning return at every care basis and each refundable-credit endpoint.
+// Never use a losing election or add an independently computed care spread to a winner.
+export function dcHouseholdElection(
+  inputs: ElectionInputs,
+  range: ReturnType<typeof dcElectionRange>,
+  price: (inputs: ElectionInputs, recordMinimum?: (score: number) => void) => Covered<ScoredElection>,
+): Covered<ScoredElection> {
+  const { jurisdictionInputs: state, quantities, scenario, data, federalData, workers } = inputs;
+  if (
+    data.housingCredits.status !== "available" ||
+    !data.housingCredits.programs.some(p => p.program === "dc-schedule-h-v2")
+  )
+    return price(inputs);
+  const unit = scenario.filingUnit;
+  const bill = state.annualOwnerTax.status === "available" ? state.annualOwnerTax.value : 0;
+  const payroll = range.payroll
+    ? calculateFederalPayroll({ filingUnit: unit, workers, data: federalData }).map(line => line.amount ?? 0)
+    : [];
+  const spending = quantities.spendingRange;
+  const rate = state.combinedSalesPercent;
+  // Retain the IRS heading as a common denominator so an exact materiality tie stays exact.
+  const scale = spending ? decimalProduct(100, spending.headingRate) : 1;
+  const cells = spending && rate.status === "available" ? spending.cells : [0];
+  let commonMinimum: number | undefined;
+  const common = price(inputs, score => {
+    commonMinimum = score;
+  });
+  if (common.status === "incomplete") return common;
+  for (const cell of cells) {
+    const sales = spending && rate.status === "available" ? decimalProduct(cell, rate.value) : 0;
+    const deduction = inputs.eligibleGeneralSalesTax;
+    const trial =
+      spending && deduction.status === "available" && deduction.origin === "Default"
+        ? { ...inputs, eligibleGeneralSalesTax: { ...deduction, value: sales / scale } }
+        : inputs;
+    const include = (score: number) => {
+      const total = decimalSum(decimalProduct(decimalSum(score, bill, ...payroll), scale), sales);
+      range.low = Math.min(range.low, total);
+      range.high = Math.max(range.high, total);
+    };
+    let careMinimum = trial === inputs ? commonMinimum : undefined;
+    const election =
+      trial === inputs
+        ? common
+        : price(trial, score => {
+            careMinimum = score;
+          });
+    if (election.status === "incomplete") return election;
+    include(election.value.score);
+    if (careMinimum !== undefined) include(careMinimum);
+    if (!state.dcMaximumScheduleH) {
+      // A missing declaration can leave the January service window in the displayed ELC
+      // amount even though the minimum award is zero.
+      const elc =
+        unit.dependents.some(child => !child.dcChildCare) &&
+        election.value.stateTaxes.some(t =>
+          t.refundableCredits.some(c => c.programId === "dc-keeping-child-care-affordable-credit" && c.amount > 0),
+        );
+      if (elc) {
+        const jurisdictionInputs = { ...state, dcMinimumElc: true };
+        const minimum = price({ ...trial, jurisdictionInputs }, include);
+        if (minimum.status === "incomplete") return minimum;
+        include(minimum.value.score);
+      }
+      // The outer Schedule I / bill loop already requests the maximum when it has alternatives.
+      // Care, payroll and sales can vary even when that loop only visits the common return.
+      if (careMinimum !== undefined || range.payroll || spending) {
+        const maximum = price({ ...trial, jurisdictionInputs: { ...state, dcMaximumScheduleH: true } }, include);
+        if (maximum.status === "incomplete") return maximum;
+        include(maximum.value.score);
+      }
+    }
+    if (decimalSum(range.high, -range.low) > decimalProduct(materiality.annualTaxUsd, scale))
+      return { status: "incomplete", gaps: [districtGap(inputs)] };
+  }
+  return common;
+}
+
 export const districtCredits: CreditRegistry = {
   "dc-dependent-care-v1": {
     order: 21,
@@ -365,84 +663,9 @@ export const districtCredits: CreditRegistry = {
     order: 110,
     scope: "filing-unit",
     calculate: ({ input }, { params }) => {
-      const { base, filingUnit } = input;
-      const excluded = (filingUnit.dependentCare ?? filingUnit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
-      if (
-        !excluded &&
-        !filingUnit.dependentCare?.persons.length &&
-        !filingUnit.dependents.some(child => child.dcChildCare)
-      )
-        return { amount: 0 };
-      const taxable = base.returnLines.separateOnOneReturn
-        ? base.returnLines.combinedAdjustedGrossIncome - base.returnLines.combinedDeduction
-        : base.taxableIncome;
-      if (taxable > byStatus(params, "keeping-care-income-limit", filingUnit.filingStatus)) return { amount: 0 };
-      const testMonth = monthEnd(params, "age-test-date");
-      const lastPreKMonth = monthEnd(params, "pre-k-eligible-expenses-through");
-      const maximum = number(params, "keeping-care-maximum", "USD/year");
-      const ageLimit = number(params, "keeping-care-age-under", "years");
-      const preKAge = number(params, "pre-k-minimum-age", "years");
-      const lastService = (age: number) => (age >= preKAge ? lastPreKMonth : 12);
-      const employerGap = () =>
-        new CoverageError(
-          "dcChildCare.employerBenefits",
-          "Schedule ELC needs the eligible payments behind the employer benefit. See #679 (https://github.com/yuorme/tax-visualizer/issues/679).",
-        );
-      let total = 0;
-      let guaranteedAward = 0;
-      let possibleAward = 0;
-      let knownExpenses = 0;
-      let possibleExpenses = 0;
-      let knownCap = 0;
-      let possibleCap = 0;
-      const childFactsGap = () =>
-        new CoverageError("dcChildCare", "Enter the child's birth month, subsidy and claimant facts for Schedule ELC");
-      for (const child of filingUnit.dependents) {
-        const care = child.dcChildCare;
-        if (!section24Dependent(child) || care?.claimedByAnotherTaxpayer || care?.receivedDistrictSubsidy) continue;
-        const birthMonth = care?.birthMonth ?? 1;
-        const age = child.age - Number(birthMonth > testMonth);
-        const youngest = care ? age : child.age - 1;
-        if (youngest >= ageLimit) continue;
-
-        const shared = filingUnit.dependentCare?.persons.find(p => p.personId === child.id)?.netExpenses;
-        const payments = Array.isArray(shared) ? shared : care?.payments;
-        // A federal work-related amount (including zero) places no ceiling on District facility payments.
-        if (!payments && excluded && !care && shared === undefined) throw employerGap();
-        if (!payments && (care || shared !== undefined)) {
-          if (!care) throw childFactsGap();
-          throw new CoverageError(
-            "dcChildCare.payments",
-            "Itemize the child's care payments by service month and facility",
-          );
-        }
-        const firstService = child.age === 0 ? birthMonth : 1;
-        const upper = elcExpenses(payments ?? [], lastService(youngest), firstService);
-        const award = Math.min(maximum, upper);
-        possibleExpenses += upper;
-        possibleCap += maximum;
-        possibleAward += award;
-        if (care) {
-          knownExpenses += upper;
-          knownCap += maximum;
-          guaranteedAward += award;
-          total += award;
-        } else if (age < ageLimit) {
-          total += Math.min(maximum, elcExpenses(payments ?? [], lastService(age), firstService));
-        }
-      }
-      // The form caps each column. Under §47-1806.15(b)(2) an additional eligible child can also
-      // raise the cap on another child's expenses. Bound changes under both readings pending #690.
-      const pooledMinimum = Math.min(knownExpenses, knownCap);
-      const uncertainty = (benefit: number) =>
-        Math.max(
-          Math.min(possibleAward + benefit, possibleCap) - guaranteedAward,
-          Math.min(possibleExpenses + benefit, possibleCap) - pooledMinimum,
-        );
-      if (uncertainty(0) > elcMateriality) throw childFactsGap();
-      // The unallocated benefit is a single household amount.
-      if (uncertainty(excluded) > elcMateriality) throw employerGap();
-      return { amount: total };
+      const award = scheduleElc(input, params);
+      if ("dcMinimumElc" in input.jurisdictionInputs) return { amount: award.minimum };
+      return { amount: input.jurisdictionInputs.dcMaximumScheduleH ? award.maximum : award.amount };
     },
   },
   "dc-schedule-h-v1": {
@@ -498,110 +721,146 @@ export const districtCredits: CreditRegistry = {
   "dc-schedule-h-v2": {
     order: 120,
     scope: "filing-unit",
-    calculate: ({ input }, { params, effective }) => {
-      const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome));
-      const facts = input.jurisdictionInputs.dcScheduleH;
-      const claimants = matchingClaimants(input);
-      if (input.quantities.tenure === "owner" && needsDcNetBill(input.filingUnit, input.jurisdictionInputs))
-        throw new CoverageError("annualPropertyBill", dcBillReason);
-      const renter = input.quantities.tenure === "renter";
-      if (renter && facts?.taxablePrivateRental === false) return { amount: 0 };
-      const ordinaryCap = number(params, "non-senior-income-cap", "USD/year");
-      if (income > number(params, "senior-income-cap", "USD/year")) return { amount: 0 };
-      const senior = scheduleHSenior(input, params, claimants);
-      if (senior === null) return { amount: 0 };
-      if (senior === false && income > ordinaryCap) return { amount: 0 };
-      const entireYear = Number(effective.through.slice(5, 7)) - Number(effective.from.slice(5, 7)) + 1;
-      const evidence: Evidence[] = [];
-      const readHousingAmount: typeof amount = (field, path) => {
-        evidence.push(...resolvedEvidence(field));
-        return amount(field, path);
-      };
-      const band = rows(params["income-contribution-bands"], "income-contribution-bands").findLast(
-        row => income >= number(row, "from", "USD/year"),
-      );
-      if (!band) throw new CoverageError("income-contribution-bands", "No applicable Schedule H income band");
-      const ordinaryRate = percentage(band, "rate");
-      const seniorRate = senior === false ? ordinaryRate : percentage(params, "senior-income-contribution-rate");
-      const maximum = number(params, "maximum", "USD/year");
-      const supplement = renter ? Math.round(facts?.annualRentalSupplement ?? 0) : 0;
-      const award = (tax: number, rate: number) => {
-        const excess = decimalSum(tax, -decimalProduct(income, rate));
-        return Math.max(0, Math.round(Math.min(maximum, excess)) - supplement);
-      };
-      const rentTax = (rent: number) =>
-        Math.round(decimalProduct(Math.round(rent), percentage(params, "rent-property-tax-percent")));
-      if (renter) {
-        if (supplement >= maximum) return { amount: 0 };
-        const monthly = input.quantities.monthlyQualifyingRent;
-        if (monthly.status === "available" && monthly.origin === "User-entered") {
-          // Even a full qualifying year at the final lease cannot pay more than this.
-          const lowestRate = senior === true || income > ordinaryCap ? seniorRate : Math.min(ordinaryRate, seniorRate);
-          if (!award(rentTax(decimalProduct(monthly.value, entireYear)), lowestRate)) return { amount: 0 };
-        }
-      }
-      // The owner bill is net of bill relief. Schedule H is a separate income-tax refund.
-      const rent = renter
-        ? scheduleHRent(input, entireYear, params["annualize-final-dc-lease"] === true, readHousingAmount)
-        : 0;
-      const tax = renter
-        ? rentTax(rent)
-        : Math.round(readHousingAmount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
-      const ordinary = (value: number) => (income > ordinaryCap ? 0 : award(value, ordinaryRate));
-      const uncertain = (common: number, other: number, error: CoverageError) => {
-        if (Math.abs(common - other) > materiality.annualTaxUsd) throw error;
-        return { amount: input.jurisdictionInputs.dcMaximumScheduleH ? Math.max(common, other) : common, evidence };
-      };
-      const payers = facts?.eligibleClaimantIds;
-      const seniorAward = senior === false ? ordinary(tax) : award(tax, seniorRate);
-      // A named adult may have no payment at all. Include zero even when both age readings pay the cap.
-      if (!payers && claimants.length < input.filingUnit.adults.length)
-        return uncertain(
-          0,
-          seniorAward,
-          new CoverageError(
-            "dcScheduleH.eligibleClaimantIds",
-            "Confirm the selected claimant owned the home of record or paid the qualifying rent (#702)",
-          ),
-        );
-      if (
-        rent &&
-        !input.jurisdictionInputs.dcLaunchLease &&
-        input.filingUnit.adults.length > 1 &&
-        payers?.length !== 1
-      ) {
-        const share = facts?.rentShare;
-        const first = decimalProduct(share?.monthly ?? 0, entireYear);
-        const minimum = number(params, "senior-minimum-age", "years");
-        const ownAward = (a: (typeof claimants)[number], annual: number, january: boolean) => {
-          const own = rentTax(annual);
-          return (january ? attainedAge(a) : a.age) >= minimum ? award(own, seniorRate) : ordinary(own);
-        };
-        if (!share || !payers?.includes(share.id) || first > rent) {
-          const both = claimants.length === 2 && claimants.every(a => payers?.includes(a.id));
-          const guaranteed = both
-            ? minimumLeaseAward(
-                rent,
-                v => ownAward(claimants[0], v, false),
-                v => ownAward(claimants[1], v, false),
-              )
-            : 0;
-          return uncertain(
-            guaranteed,
-            Math.max(...claimants.map(a => ownAward(a, rent, true))),
-            new CoverageError(
-              "dcScheduleH.rentShare",
-              "Identify the rent payer or enter each spouse’s share of the final rent (#794)",
-            ),
-          );
-        }
-        // §47-1806.06(b)(8) permits one claim. Compare awards after assigning each payer's own rent.
-        const best = (january: boolean) =>
-          Math.max(...claimants.map(a => ownAward(a, a.id === share.id ? first : decimalSum(rent, -first), january)));
-        return uncertain(best(false), best(true), januaryGap());
-      }
-      if (senior instanceof CoverageError) return uncertain(ordinary(tax), seniorAward, senior);
-      return { amount: seniorAward, evidence };
+    calculate: (env, program) => {
+      const award = scheduleH(env.input, program);
+      checkDistrictRange(env, program, award);
+      const amount = env.input.jurisdictionInputs.dcMaximumScheduleH ? (award.maximum ?? award.amount) : award.amount;
+      return { amount, evidence: award.evidence };
     },
   },
 };
+
+interface HousingAward {
+  amount: number;
+  maximum?: number;
+  error?: CoverageError;
+  evidence?: Evidence[];
+}
+
+function scheduleH(input: CreditInput, { params, effective }: Program): HousingAward {
+  const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome));
+  const facts = input.jurisdictionInputs.dcScheduleH;
+  const claimants = matchingClaimants(input);
+  if (input.quantities.tenure === "owner" && needsDcNetBill(input.filingUnit, input.jurisdictionInputs))
+    throw new CoverageError("annualPropertyBill", dcBillReason);
+  const renter = input.quantities.tenure === "renter";
+  if (renter && facts?.taxablePrivateRental === false) return { amount: 0 };
+  const ordinaryCap = number(params, "non-senior-income-cap", "USD/year");
+  if (income > number(params, "senior-income-cap", "USD/year")) return { amount: 0 };
+  const senior = scheduleHSenior(input, params, claimants);
+  if (senior === null) return { amount: 0 };
+  if (senior === false && income > ordinaryCap) return { amount: 0 };
+  const entireYear = Number(effective.through.slice(5, 7)) - Number(effective.from.slice(5, 7)) + 1;
+  const evidence: Evidence[] = [];
+  const readHousingAmount: typeof amount = (field, path) => {
+    evidence.push(...resolvedEvidence(field));
+    return amount(field, path);
+  };
+  const band = rows(params["income-contribution-bands"], "income-contribution-bands").findLast(
+    row => income >= number(row, "from", "USD/year"),
+  );
+  if (!band) throw new CoverageError("income-contribution-bands", "No applicable Schedule H income band");
+  const ordinaryRate = percentage(band, "rate");
+  const seniorRate = senior === false ? ordinaryRate : percentage(params, "senior-income-contribution-rate");
+  const maximum = number(params, "maximum", "USD/year");
+  const supplement = renter ? Math.round(facts?.annualRentalSupplement ?? 0) : 0;
+  const award = (tax: number, rate: number) => {
+    const excess = decimalSum(tax, -decimalProduct(income, rate));
+    return Math.max(0, Math.round(Math.min(maximum, excess)) - supplement);
+  };
+  const rentTax = (rent: number) =>
+    Math.round(decimalProduct(Math.round(rent), percentage(params, "rent-property-tax-percent")));
+  const uncertain = (common: number, other: number, error: CoverageError) => {
+    if (Math.abs(common - other) > materiality.annualTaxUsd) throw error;
+    return { amount: common, maximum: Math.max(common, other), error, evidence };
+  };
+  const ordinary = (value: number) => (income > ordinaryCap ? 0 : award(value, ordinaryRate));
+  const payers = facts?.eligibleClaimantIds;
+  const sharedLease =
+    renter && !input.jurisdictionInputs.dcLaunchLease && input.filingUnit.adults.length > 1 && payers?.length !== 1;
+  const ownAward = (a: (typeof claimants)[number], annual: number, january: boolean) => {
+    const own = rentTax(annual);
+    const minimum = number(params, "senior-minimum-age", "years");
+    return (january ? attainedAge(a) : a.age) >= minimum ? award(own, seniorRate) : ordinary(own);
+  };
+  // One claim per return. Apply the same confirmed payer shares to the upper bound and the award.
+  const sharedAward = (rent: number) => {
+    const share = facts?.rentShare;
+    if (!sharedLease || !share || !payers?.includes(share.id)) return;
+    const first = decimalProduct(share.monthly, entireYear);
+    if (first > rent) return;
+    return (january: boolean) =>
+      Math.max(...claimants.map(a => ownAward(a, a.id === share.id ? first : decimalSum(rent, -first), january)));
+  };
+  let maxRentAward: number | undefined;
+  if (renter) {
+    if (supplement >= maximum) return { amount: 0 };
+    if (facts?.annualRentalSupplement !== undefined) maxRentAward = maximum - supplement;
+    const monthly = input.quantities.monthlyQualifyingRent;
+    if (monthly.status === "available" && monthly.origin === "User-entered") {
+      // Even a full qualifying year at the final lease cannot pay more than this.
+      const lowestRate = senior === true || income > ordinaryCap ? seniorRate : Math.min(ordinaryRate, seniorRate);
+      const annual = decimalProduct(monthly.value, entireYear);
+      const byRent = sharedAward(annual)?.(true) ?? award(rentTax(annual), lowestRate);
+      if (!byRent) return { amount: 0 };
+      maxRentAward = maxRentAward === undefined ? byRent : Math.min(maxRentAward, byRent);
+    }
+  }
+  // The owner bill is net of bill relief. Schedule H is a separate income-tax refund.
+  let rent = 0;
+  if (renter) {
+    try {
+      rent = scheduleHRent(input, entireYear, params["annualize-final-dc-lease"] === true, readHousingAmount);
+    } catch (error) {
+      if (
+        maxRentAward !== undefined &&
+        error instanceof CoverageError &&
+        (error.path === "quantities.housingSubsidyStatus" ||
+          error.path === "quantities.monthlyQualifyingRent" ||
+          (facts?.priorDcOwnerMonths !== undefined &&
+            (error.path === "dcScheduleH.priorDcRentalMonths" ||
+              (error.path === "dcScheduleH.finalDcRentalMonths" && params["annualize-final-dc-lease"] === true))))
+      )
+        return uncertain(0, maxRentAward, error);
+      throw error;
+    }
+  }
+  const tax = renter
+    ? rentTax(rent)
+    : Math.round(readHousingAmount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
+  const seniorAward = senior === false ? ordinary(tax) : award(tax, seniorRate);
+  // A named adult may have no payment at all. Include zero even when both age readings pay the cap.
+  if (!payers && claimants.length < input.filingUnit.adults.length)
+    return uncertain(
+      0,
+      seniorAward,
+      new CoverageError(
+        "dcScheduleH.eligibleClaimantIds",
+        "Confirm the selected claimant owned the home of record or paid the qualifying rent (#702)",
+      ),
+    );
+  if (rent && sharedLease) {
+    const best = sharedAward(rent);
+    if (!best) {
+      const both = claimants.length === 2 && claimants.every(a => payers?.includes(a.id));
+      const guaranteed = both
+        ? minimumLeaseAward(
+            rent,
+            v => ownAward(claimants[0], v, false),
+            v => ownAward(claimants[1], v, false),
+          )
+        : 0;
+      return uncertain(
+        guaranteed,
+        Math.max(...claimants.map(a => ownAward(a, rent, true))),
+        new CoverageError(
+          "dcScheduleH.rentShare",
+          "Identify the rent payer or enter each spouse’s share of the final rent (#794)",
+        ),
+      );
+    }
+    return uncertain(best(false), best(true), januaryGap());
+  }
+  if (senior instanceof CoverageError) return uncertain(ordinary(tax), seniorAward, senior);
+  return { amount: seniorAward, evidence };
+}

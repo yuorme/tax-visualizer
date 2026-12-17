@@ -97,7 +97,7 @@ jurisdictions:
       - check: complete
         path: quantities.housingSubsidyStatus
         issues:
-          - 794
+          - 928
         reason: Enter the rental supplement and whether the property is a taxable private rental (#702)
         profiles:
           - hoh-child-care/renter
@@ -105,13 +105,6 @@ jurisdictions:
           - hoh-one-child/renter
           - mfj-eitc-two-children/renter
           - single-eitc/renter
-          - single/renter
-      - check: complete
-        path: quantities.qualifyingRentMonths
-        issues:
-          - 794
-        reason: Enter the final lease and earlier DC housing history (#702)
-        profiles:
           - single/renter
   US-FL:
     status: withheld

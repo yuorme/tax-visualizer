@@ -1061,8 +1061,8 @@ export function fieldsFor(
               }
             },
             key === "annualRentalSupplement"
-              ? "Enter the annual rent supplement, including zero if none."
-              : "Enter full DC months in each home, including zero for no earlier months. Use the final lease for monthly qualifying rent.",
+              ? "Enter annual rental supplements under Title III of the DC Rental Housing Act, subtracted after the credit cap. Enter zero for Housing Choice Vouchers or other non-Title-III assistance, and enter only your out-of-pocket rent in monthly qualifying rent."
+              : "Schedule H requires full-year qualifying DC renting or owning. Enter full DC months in each home, including zero for no earlier months. A final DC lease after earlier DC renting or ownership is annualized from monthly qualifying rent.",
           );
         }
         choice(
@@ -1075,6 +1075,7 @@ export function fieldsFor(
             ["false", "No"],
           ],
           v => setOptional(facts(), "taxablePrivateRental", v ? v === "true" : undefined),
+          "Public housing and rentals exempt from DC real property tax (such as government, religious or nonprofit housing) do not qualify for Schedule H. Choose Yes only for a taxable private rental.",
         );
       }
       if (s.tenure === "owner" || claim?.priorDcOwnerMonths) {
@@ -1379,6 +1380,9 @@ export function fieldsFor(
         (example ? `2026 senior launch example (#794). ${example}` : "") +
           workingAgeHint +
           mtReceiptHint +
+          (s.home === "US-DC"
+            ? " For DC Schedule H, enter only your out-of-pocket rent paid under the final DC lease, excluding housing vouchers or agency payments. Leave blank for the ACS benchmark on an unsubsidized working-age rental."
+            : "") +
           (s.home === "US-HI" || view.destination === "US-HI"
             ? " Hawaii Schedule X uses only your share of rent on fully taxable homes. Exclude utilities, parking, services, land rent, deductions and subsidies. Enter zero if none qualifies."
             : ""),
@@ -1404,6 +1408,9 @@ export function fieldsFor(
           if (v === "subsidized" || v === "unsubsidized" || v === "unknown") s.housingSubsidyStatus = v;
           else delete s.housingSubsidyStatus;
         },
+        s.home === "US-DC" && !mdPriorLease
+          ? `For DC Schedule H, choose Unsubsidized for a taxable private rental with no housing assistance, or Subsidized and confirm taxable private rental, your out-of-pocket rent paid and any Title III supplement (enter zero for vouchers). If possible totals differ by at most $${materiality.annualTaxUsd}, assume no Schedule H credit.`
+          : undefined,
       );
     }
     const yesNo: [string, string][] = [
