@@ -1,0 +1,25 @@
+Title: 26 U.S.C. § 3306: Definitions
+URL: https://uscode.house.gov/us/usc/t26/s3306/
+Fetched: 2026-12-17
+SHA-256 of the original: dc94bdcf68959ac457be4b257698831090e3cea2777592d7d20a57848db8997f
+Selected with scripts/fetch-source.ts, section 3306(b) opening, (2)(A)-(B), (5)(G) and (r)(1)(A).
+================================================================================
+
+26 U.S.C. 3306: Definitions26Text contains those laws in effect through Public Law 119-154 (December 2, 2026).
+(b) Wages
+
+For purposes of this chapter, the term “wages” means all remuneration for employment, including the cash value of all remuneration (including benefits) paid in any medium other than cash; except that such term shall not include⁠—
+(2) the amount of any payment (including any amount paid by an employer for insurance or annuities, or into a fund, to provide for any such payment) made to, or on behalf of, an employee or any of his dependents under a plan or system established by an employer which makes provision for his employees generally (or for his employees generally and their dependents) or for a class or classes of his employees (or for a class or classes of his employees and their dependents), on account of⁠—
+
+(A) sickness or accident disability (but, in the case of payments made to an employee or any of his dependents, this subparagraph shall exclude from the term “wages” only payments which are received under a workmen’s compensation law), or
+
+(B) medical or hospitalization expenses in connection with sickness or accident disability, or
+(5) any payment made to, or on behalf of, an employee or his beneficiary⁠—
+(G) under a cafeteria plan (within the meaning of section 125) if such payment would not be treated as wages without regard to such plan and it is reasonable to believe that (if section 125 applied for purposes of this section) section 125 would not treat any wages as constructively received, or
+(r) Treatment of certain deferred compensation and salary reduction arrangements
+
+(1) Certain employer contributions treated as wages
+
+Nothing in any paragraph of subsection (b) (other than paragraph (1)) shall exclude from the term “wages”⁠—
+
+(A) any employer contribution under a qualified cash or deferred arrangement (as defined in section 401(k)) to the extent not included in gross income by reason of section 402(e)(3), or
