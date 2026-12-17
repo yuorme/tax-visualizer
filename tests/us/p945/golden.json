@@ -1,0 +1,85 @@
+{
+  "launch": {
+    "single-eitc/owner": [1, 0, 1774.9981],
+    "single-eitc/renter": [1, 0, 1242.0425],
+    "single-high-itemizing/owner": [1, 12774, 85764.2364],
+    "single-high-itemizing/renter": [1, 12774, 93527.2058],
+    "mfj-high-itemizing/owner": [2, 19104, 122301.0818],
+    "mfj-high-itemizing/renter": [2, 19104, 130313.3556]
+  },
+  "edits": {
+    "single/owner": {
+      "taxable-spending": 14164.6231,
+      "sales-rate": 13290.1231,
+      "county-rate": 13594.8981,
+      "city-rate": 13875.6256,
+      "charitable-gifts": 12874.8981,
+      "medical-expenses": 12994.8981,
+      "health-premium": 13455.9194,
+      "driving-distance": 13039.0988,
+      "no-gasoline": 12728.5951,
+      "traditional-401k": 11309.1947,
+      "roth-401k": 12994.8981,
+      "home-value": 14511.4144,
+      "mortgage-interest": 12814.8981,
+      "property-bill": 18168.9425,
+      "property-bill-before-relief": 18168.9425
+    },
+    "single/renter": {
+      "taxable-spending": 13338.6675,
+      "sales-rate": 12464.1675,
+      "county-rate": 12768.9425,
+      "city-rate": 13049.67,
+      "charitable-gifts": 12048.9425,
+      "medical-expenses": 12168.9425,
+      "health-premium": 12629.9638,
+      "driving-distance": 12213.1432,
+      "no-gasoline": 11902.6395,
+      "traditional-401k": 10483.2391,
+      "roth-401k": 12168.9425,
+      "rent": 12168.9425,
+      "housing-subsidy": 12168.9425
+    },
+    "mfj-two-children/owner": {
+      "taxable-spending": 15869.575,
+      "sales-rate": 15764.575,
+      "county-rate": 16263.295,
+      "city-rate": 16724.7501,
+      "charitable-gifts": 15023.295,
+      "medical-expenses": 15263.295,
+      "health-premium": 17156.9065,
+      "driving-distance": 15041.1927,
+      "no-gasoline": 14730.689,
+      "traditional-401k": 11419.8884,
+      "roth-401k": 15263.295,
+      "home-value": 16779.8113,
+      "mortgage-interest": 15263.295,
+      "property-bill": 19437.3394,
+      "property-bill-before-relief": 19437.3394,
+      "premium-payer": 15263.295
+    },
+    "mfj-two-children/renter": {
+      "taxable-spending": 15043.6194,
+      "sales-rate": 14938.6194,
+      "county-rate": 15437.3394,
+      "city-rate": 15898.7945,
+      "charitable-gifts": 14197.3394,
+      "medical-expenses": 14437.3394,
+      "health-premium": 16330.9509,
+      "driving-distance": 14215.2372,
+      "no-gasoline": 13904.7334,
+      "traditional-401k": 10593.9328,
+      "roth-401k": 14437.3394,
+      "rent": 14437.3394,
+      "housing-subsidy": 14437.3394,
+      "premium-payer": 14437.3394
+    }
+  },
+  "coverage": [[0, 0], [1, 0.37062446306091384], [26, 9.63623603958376], [52, 19.27247207916752]],
+  "wages": [
+    [[0, 0], 0],
+    [[0, 150000], 19.27247207916752],
+    [[75000, 75000], 38.54494415833504],
+    [[150000, 0], 19.27247207916752]
+  ]
+}

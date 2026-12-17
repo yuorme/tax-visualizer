@@ -38,7 +38,7 @@ const returnRuleReviews: Record<string, string> = {
   "data/us/2026/south-atlantic/SC.yaml": "#606 review; #765 dependent care; #843 seniors",
   "data/us/2026/south-atlantic/MD.yaml":
     "#606 review, #612 return rules, #645 poverty boundary and #669 dependent care; #856 seniors",
-  "data/us/2026/south-atlantic/WV.yaml": "#606 review; #764 RECAP care; #857 seniors",
+  "data/us/2026/south-atlantic/WV.yaml": "#606 review; #764 RECAP care; #857 seniors; #945 city worker-weeks",
   "data/us/2026/south-atlantic/VA.yaml": "#606 review, #612 return rules and #767 dependent care; #857 seniors",
 };
 const fileDigest = (file: string) =>
@@ -264,7 +264,9 @@ for (const expected of golden.probes as Probe[]) {
     const gross = expected.wages.reduce((a, b) => a + b, 0);
     const local = localPercent(expected.home);
     near(result.tax("county-income"), expected.refundOnly ? 0 : (local.county / 100) * gross, "county income tax");
-    near(result.tax("city-income"), expected.refundOnly ? 0 : (local.city / 100) * gross, "city income tax");
+    // Each WV probe has one wage earner, including the joint cases with a nonworking spouse.
+    const city = expected.home === "WV" ? 19.27247207916752 : (local.city / 100) * gross;
+    near(result.tax("city-income"), expected.refundOnly ? 0 : city, "city income tax");
     if (expected.refundOnly) assertMarylandRefundOnly(result, expected, gross);
     // None of the four deducts federal income tax, so the yearly total is FICA, federal and state tax, the local
     // lines and any entered property bill.

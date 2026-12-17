@@ -15,6 +15,7 @@ import { paLocalWages, paRetirementEit } from "../state/local-income.ts";
 import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
 import { michiganCityTax } from "./michigan-city.ts";
 import { product, spendingAtRate } from "./resolve.ts";
+import { wvServiceFees } from "./west-virginia.ts";
 
 export interface DefaultTaxesInput {
   scenario: UsScenario;
@@ -170,6 +171,8 @@ export function calculateDefaultTaxes({
   const pa = paCityTax({ data, quantities, scenario, inputs });
   const cityTax = (): ResolvedInput<"USD/year"> => {
     const rate = inputs.cityEffectivePercentOfGross;
+    if (data.jurisdiction === "US-WV" && rate.status === "available" && rate.origin === "Default")
+      return wvServiceFees(data, scenario.filingUnit.adults);
     // Both Missouri cities exclude qualified deferrals and cafeteria premiums (RSMo 92.113).
     // A household override already expresses the effective tax as a percentage of gross.
     if (data.jurisdiction === "US-MO" && rate.status === "available" && rate.origin === "Default") {
