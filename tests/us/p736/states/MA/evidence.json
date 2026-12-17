@@ -1,0 +1,336 @@
+{
+  "year": 2026,
+  "state": "MA",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "hand.csv",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Massachusetts | 4 | 6.25%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry 2025 IRS optional sales-tax cells to 2026. Select by household receipts and family size.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Massachusetts | 6.25%"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-fed-kff.txt",
+      "line": "for covered workers are $1,672 for single\ncoverage and $7,471 for family coverage",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use national mean worker premiums under Section 125, limited to the fixture wages and subject to explicit overrides.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Massachusetts | 688",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty travel per licensed driver for each launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Massachusetts | 0.36 | 67.85"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Massachusetts | 0.33 | 77.84"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Massachusetts | 1,596,999"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 9.1",
+      "estimate": {
+        "estimated": true,
+        "derivation": "The Canadian distance-weighted passenger-fleet proxy rounds to 9.0 L/100 km.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "A30=Massachusetts",
+      "estimate": {
+        "estimated": true,
+        "derivation": "January and July gasoline column D have equal rates and include applicable per-gallon fees. Apply that rate throughout 2026.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US25|12879992300|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the ACS aggregate property-tax to aggregate value ratio to the median value for ordinary owners. Renters pay no direct bill.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US25|1368115191800|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US25|626900|"
+    },
+    {
+      "fields": ["state-income", "ma-senior-circuit-breaker"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US25|1962|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 12 times the ACS median monthly gross rent. Treat it as qualifying occupancy rent, with no subsidy or separately paid utilities in the senior fixture.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ma-earned-income"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Maximum Amount of Credit $4,427 $7,316 $8,231 $664",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Approximate the 2026 federal EIC table from the published parameters and $50 band midpoints.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ma-earned-income"],
+      "file": "p4-fed-usc-32.txt",
+      "line": "15.98"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-ne-ma-sales.txt",
+      "line": "6.25% of the sales price or rental charge"
+    },
+    {
+      "fields": ["sales", "state_gasoline"],
+      "file": "p736-ma-ri-ma-fuel-ui.txt",
+      "line": "Motor fuels subject to the motor fuels excise are exempt"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p736-ma-ri-ma-fuel-ui.txt",
+      "line": "Gasoline and diesel: $0.24 per gallon"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p736-ma-ri-ma-fuel-ui.txt",
+      "line": "The delivery fee goes from $343.93 to $355.19"
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p4-ne-fix-ma-local-report.txt",
+      "line": "Local income taxes are prohibited",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply Methuen's statewide description and the Census government receipts check to both levels of local government.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p4-ne-fix-census-local-tax.txt",
+      "line": "MA22134838-22134838=0"
+    },
+    {
+      "fields": ["ma-pfml-family", "ma-pfml-medical"],
+      "file": "p4-ne-ma-pfml-2026.txt",
+      "line": "0.18% of eligible wages",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume employers withhold the maximum allowed employee family and medical shares for the launch workers.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ma-pfml-family", "ma-pfml-medical"],
+      "file": "p4-ne-ma-pfml-2026.txt",
+      "line": "0.28% of eligible wages"
+    },
+    {
+      "fields": ["ma-pfml-family", "ma-pfml-medical"],
+      "file": "p4-ne-fix-ma-pfml-wages.txt",
+      "line": "Employee payments to a cafeteria plan are subject to PFML contributions"
+    },
+    {
+      "fields": ["ma-pfml-family", "ma-pfml-medical"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "$184,500"
+    },
+    {
+      "fields": ["ma-ui-worker-zero"],
+      "file": "p736-ma-ri-ma-fuel-ui.txt",
+      "line": "Employers may not deduct their unemployment contributions"
+    },
+    {
+      "fields": ["property", "ma-senior-circuit-breaker", "state-refund"],
+      "file": "p838-ma-cb.txt",
+      "line": "Real estate taxes paid in calendar year 2026",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the p838 hypothetical one-acre senior parcel at $500,000 and ten mills, without an abatement or water/sewer charges.",
+        "issue": 696
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p838-ma-local.txt",
+      "line": "Clause 41C"
+    },
+    {
+      "fields": ["ma-senior-circuit-breaker", "state-refund"],
+      "file": "p838-ma-cb.txt",
+      "line": "18 Enter total amount of rent paid for your principal residence in 2026"
+    },
+    {
+      "fields": ["ma-senior-circuit-breaker", "state-refund"],
+      "file": "p838-ma-cb.txt",
+      "line": "Multiply line 9 by 10%"
+    },
+    {
+      "fields": ["ma-senior-circuit-breaker", "state-refund"],
+      "file": "p4-ne-fix-ma-senior-2026.txt",
+      "line": "cannot exceed $1,371,000"
+    },
+    {
+      "fields": ["ma-senior-circuit-breaker", "state-refund"],
+      "file": "p4-ne-fix-ma-senior-2026.txt",
+      "line": "$2,890"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p838-ma-form.txt",
+      "line": "enter in line 4 the taxable amount reported"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p838-ma-form.txt",
+      "line": "contributions, up to a maximum of $2,000"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-ne-ma-exemptions.txt",
+      "line": "Head of household | $6,800"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-ne-ma-exemptions.txt",
+      "line": "You're allowed a $700 exemption"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-ne-ma-rent.txt",
+      "line": "The rental deduction cannot be more than $4,000"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p838-ma-form.txt",
+      "line": "Line 22. 5% Tax (from tax table)",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the 2025 Form 1 tax-table band convention with the draft 2026 instructions and unchanged 5% rate.",
+        "issue": 696
+      }
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-ne-ma-rates-2026.txt",
+      "line": "Withholding | Wages | 5.00% Tax year 2026"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-ne-ma-conformity-2026.txt",
+      "line": "0.5 percent floor"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-ne-ma-charity-irc2024.txt",
+      "line": "percent of the taxpayer’s contribution base",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the January 2024 Code cash-gift limitation interpretation from p4-ne. Launch gifts are below the cap.",
+        "issue": 696
+      }
+    },
+    {
+      "fields": ["ma-low-income", "state-income"],
+      "file": "p4-ne-ma-no-tax.txt",
+      "line": "Head of household | $14,400 | + | $1,000"
+    },
+    {
+      "fields": ["ma-low-income", "state-income"],
+      "file": "p4-ne-ma-no-tax.txt",
+      "line": "Head of household | $25,200 | + | $1,750"
+    },
+    {
+      "fields": ["ma-low-income", "state-income"],
+      "file": "p4-ne-ma-form-instructions-2025.txt",
+      "line": "is an alternative tax calculation"
+    },
+    {
+      "fields": ["ma-earned-income", "state-refund"],
+      "file": "p4-ne-ma-eitc.txt",
+      "line": "40% of the federal EITC"
+    },
+    {
+      "fields": ["ma-child-family", "state-refund"],
+      "file": "p4-ne-ma-child.txt",
+      "line": "$440 for each such individual"
+    },
+    {
+      "fields": ["ma-conservation-land-donation"],
+      "file": "p4-ne-fix-ma-credit-law.txt",
+      "line": "A taxpayer making a qualified donation of certified land"
+    },
+    {
+      "fields": ["ma-community-investment"],
+      "file": "p4-ne-fix-ma-community-credit.txt",
+      "line": "Qualified Investment, a cash contribution made to a specific community partner"
+    },
+    {
+      "fields": ["ma-residential-improvement-credits"],
+      "file": "p4-ne-fix-ma-residential-credits.txt",
+      "line": "Qualified expenses you paid to bring a failed system into full compliance"
+    }
+  ],
+  "probes": [
+    {
+      "id": "MA/single-senior-working-pension/renter",
+      "source": {
+        "file": "p838-ma-form.txt",
+        "line": "contributions, up to a maximum of $2,000"
+      },
+      "signedUSD": 36015.1168,
+      "calculation": "Federal income 21439.7598 and FICA 7650, MA Form 1 tax .05*(120000-2000-4400-700-4000) = 5445, PFML 180+280, sales 816, and fuel 81.8152+122.5418. CB income 143300 exceeds the single ceiling. Property and local tax are zero."
+    }
+  ],
+  "digest": "063c623a25fd1ce4480e1fbd6181054413bb1c7c36c69e9848721088fd496708"
+}
