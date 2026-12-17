@@ -24,7 +24,13 @@ import {
   selected,
 } from "../../../scripts/us/acceptance/compare.ts";
 import { csv, report, reportRow } from "../../../scripts/us/acceptance/report.ts";
-import { type Evidence, evidenceSchema, readEvidence, withFacts } from "../../../scripts/us/acceptance/scope.ts";
+import {
+  type Evidence,
+  evidenceSchema,
+  readEvidence,
+  statesDir,
+  withFacts,
+} from "../../../scripts/us/acceptance/scope.ts";
 import { publicationProfilesFileSchema } from "../../../src/us/data/schema.ts";
 import { profilesPath, statusPath } from "../../../src/us/publication/load.ts";
 import { acceptanceBlocker, jurisdictionStatus } from "../../../src/us/publication/status.ts";
@@ -564,6 +570,20 @@ test("B1 NY statewide refund combines with a federal difference on the same retu
   );
 });
 
+test("a separately filed statewide net return must pass its own worksheet gate", () => {
+  const { sheet, pe, compare } = statewideFixture("NY");
+  sheet["default-state-income"] = pe.state_income_tax;
+  sheet["ny-paid-family-leave"] = pe.ny_employee_paid_family_leave_contribution;
+  sheet["ny-disability"] = pe.ny_employee_disability_benefits_contribution;
+  const control = compare();
+  assert.ok(acceptsRun(control), JSON.stringify(control.filedWorksheets));
+  sheet["default-state-income"] = (Number(pe.state_income_tax) + 25).toFixed(4);
+  const changed = compare();
+  assert.deepEqual(changed.rawStatewide, control.rawStatewide);
+  assert.deepEqual(changed.filedWorksheets?.statewide?.failures, ["default-state-income"]);
+  assert.equal(acceptsRun(changed), false);
+});
+
 test("B1 Vermont substitutes the reviewed statewide award once and combines the remaining hand difference", () => {
   const { sheet, pe, compare } = statewideFixture("VT");
   const original = compare();
@@ -693,6 +713,37 @@ test("B2 refreshing an AK overlay digest still leaves the changed case blocked",
   assert.equal(summary(result).pass, 29);
   assert.equal(result.passing, false);
   assert.equal(summary(result).exceptions[0].id, id);
+});
+
+test("a freshly digested filed return with the wrong net state tax blocks preview and promotion", t => {
+  const state = "NC";
+  const id = "NC/single/owner";
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "p956-nc-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const folder = path.join(root, state);
+  fs.cpSync(path.join(statesDir, state), folder, { recursive: true });
+  const before = preview(state, ctx, root);
+  assert.equal(summary(before).pass, 30);
+
+  const worksheet = path.join(folder, "hand.csv");
+  const rows = parseTable(fs.readFileSync(worksheet, "utf8"));
+  const original = required(rows.get(id));
+  rows.set(id, { ...original, "state-income": (Number(original["state-income"]) + 25).toFixed(4) });
+  fs.writeFileSync(worksheet, csv(rows));
+  const digest = required(preview(state, ctx, root, false).digest);
+  assert.notEqual(digest, before.digest);
+  const evidence = readEvidence(state, root);
+  fs.writeFileSync(path.join(folder, "evidence.json"), JSON.stringify({ ...evidence, digest }));
+
+  const changed = summary(preview(state, ctx, root));
+  assert.equal(changed.pass, 29);
+  assert.equal(changed.rawMismatch, summary(before).rawMismatch);
+  assert.deepEqual(
+    changed.exceptions.map(e => e.id),
+    [id],
+  );
+  assert.match(changed.exceptions[0].reason, /state-income/);
+  assert.throws(() => promote(ctx, new Map([[state, digest]]), root), /blocked NC/);
 });
 
 function signStatewideInputs(pe: Row, sheet: Row) {

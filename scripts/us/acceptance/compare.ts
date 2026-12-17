@@ -6,6 +6,7 @@ import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import type { PublicationProfilesFile, UsYearData } from "../../../src/us/data/schema.ts";
 import { launchCases, selectStates } from "./cases.ts";
+import { filedWorksheet } from "./filed-worksheet.ts";
 import {
   creditCrossChecks,
   creditPrograms,
@@ -573,6 +574,7 @@ export function acceptsRun(
     handDelta?: number;
     worksheetTotals: number[];
     handComponents: number[];
+    filedWorksheets?: FiledWorksheets;
   },
 ) {
   const limitation = !run.staged && run.id && oracleLimitations[run.id];
@@ -607,13 +609,17 @@ export function acceptsRun(
     run.handDelta !== undefined &&
     run.handComponents.every(diff => Math.abs(diff) <= tolerance) &&
     Math.abs(residual.delta + run.handDelta) <= tolerance &&
-    run.worksheetTotals.every(total => Math.abs(total) <= tolerance)
+    run.worksheetTotals.every(total => Math.abs(total) <= tolerance) &&
+    Object.values(run.filedWorksheets ?? {}).every(
+      sheet => !sheet.failures.length && Math.abs(sheet.delta) <= tolerance,
+    )
   );
 }
 
 // Legacy supplements captured only net federal and state income. Never invent a
 // refund split or other PE components that the original capture did not measure.
 type RegionalReturn = Record<"federal" | "stateTax" | "county" | "city" | "localRefund" | "delta", number>;
+type FiledWorksheets = Partial<Record<Finding["view"], NonNullable<ReturnType<typeof filedWorksheet>>>>;
 export type Comparison = YieldOf<ReturnType<typeof comparisons>> & {
   comparable?: Differences;
   attribution?: string;
@@ -621,6 +627,7 @@ export type Comparison = YieldOf<ReturnType<typeof comparisons>> & {
   rawRegional?: RegionalReturn;
   rawStatewide?: Differences;
   statewide?: Differences;
+  filedWorksheets?: FiledWorksheets;
 };
 
 export function evidencedJurisdictions(
@@ -746,6 +753,22 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
     attribution: names("aligned"),
     statewideAttribution: names("statewide"),
   };
+  const declaredFields = new Set(evidence.coverage.flatMap(locator => locator.fields));
+  const alignedWorksheet = filedWorksheet(sample, sheet, aligned, declaredFields, tolerance);
+  if (alignedWorksheet) run.filedWorksheets = { aligned: alignedWorksheet };
+  if (sample.defaultResult && statewide) {
+    // Legacy statewide captures supply net income only. The same workers carry over the aligned FICA.
+    const home = { ...sample, result: sample.defaultResult };
+    const statewideWorksheet = filedWorksheet(
+      home,
+      sheet,
+      { ...aligned, ...statewide },
+      declaredFields,
+      tolerance,
+      "default-",
+    );
+    if (statewideWorksheet) run.filedWorksheets = { ...run.filedWorksheets, statewide: statewideWorksheet };
+  }
   if (state === "MI") {
     // The Midwest test also pins the signed residual to cents. Replay the original
     // sheet against the same raw return so a reviewed PE correction stays separate.
