@@ -6,7 +6,7 @@ import type { Fields } from "../../../../federal/parameters.ts";
 import { hasBenefitStatements } from "../../../../federal/seniors.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { createStateCreditCalculator } from "../../../credits/index.ts";
-import { unconfirmedNjRental } from "../../../credits/regions/ne/housing.ts";
+import { njLevyInputs, unconfirmedNjRental } from "../../../credits/regions/ne/housing.ts";
 import { possiblePriorFreeze } from "../../../credits/regions/ne/new-jersey.ts";
 import { roundShare } from "../../../federal-deduction/rounding.ts";
 import { calculateStateSchedule } from "../../../schedules/index.ts";
@@ -133,11 +133,13 @@ function uncertain(u: FilingUnit, p: Fields, facts: JurisdictionInputs) {
     !hasBenefitStatements(u) &&
     u.adults.some(a => a.age >= number(p, "pension-age", "years"));
   const bill = facts.annualOwnerTax;
+  const net = facts.propertyReliefAlreadyIncluded && bill.status === "available" && bill.origin === "User-entered";
+  const embedded = net && facts.njEmbeddedRelief === undefined && u.njPropertyPayments !== 0;
   const worksheet =
     !facts.seniorLaunchParcel &&
     u.njWorksheetH === undefined &&
     bill.status === "available" &&
-    bill.value > 0 &&
+    (bill.value > 0 || embedded || (net && (facts.njEmbeddedRelief ?? 0) > 0)) &&
     u.adults.some(
       a =>
         a.age >= number(p, "senior-age", "years") ||
@@ -147,7 +149,7 @@ function uncertain(u: FilingUnit, p: Fields, facts: JurisdictionInputs) {
         possiblePriorFreeze(a),
     );
   const [min, max] = careWages(u, number(p, "pension-age", "years"));
-  return { pension, unbounded, special, worksheet, care: min !== max };
+  return { pension, unbounded, special, worksheet, embedded, care: min !== max };
 }
 export function priceNj<T>(
   u: FilingUnit,
@@ -158,7 +160,7 @@ export function priceNj<T>(
   household = false,
 ): Covered<T> {
   if (facts.northeastClaimBound) return price(facts);
-  const { pension, unbounded, special, worksheet, care } = uncertain(u, p, facts);
+  const { pension, unbounded, special, worksheet, embedded, care } = uncertain(u, p, facts);
   const invalid = invalidAmounts(u, unbounded);
   if (invalid) return { status: "incomplete", gaps: [invalid] };
   const cash = u.njPropertyPayments;
@@ -169,8 +171,9 @@ export function priceNj<T>(
     ...(household &&
       (cash !== undefined || facts.seniorLaunchParcel) && { njTaxableRecovery: u.njTaxableRecovery ?? 0 }),
   };
-  const result = price(common);
-  if (result.status === "incomplete" || (!pension && !special && !worksheet && !care && !recovery)) return result;
+  const result = price(njLevyInputs(common));
+  if (result.status === "incomplete" || (!pension && !special && !worksheet && !care && !recovery && !embedded))
+    return result;
   let low = score(result.value),
     high = low;
   const variants: JurisdictionInputs[] = [common];
@@ -179,6 +182,9 @@ export function priceNj<T>(
   }
   // A previous PAS assessment can exceed this year's bill. Above the cap the election is unchanged.
   if (worksheet) variants.push({ ...common, njFreezeBound: "floor" }, { ...common, njFreezeBound: "cap" });
+  // Unknown prior income cannot establish the award. Explicit payments include
+  // any Stay NJ, and bound how much of that total the bill can already reflect.
+  if (embedded) vary({ njEmbeddedRelief: cash ?? number(p, "owner-anchor-maximum", "USD/year") });
   if (recovery) vary({ njTaxableRecovery: cash });
   if (special || care) vary({ northeastClaimBound: "maximum" });
   if (pension) {
@@ -187,7 +193,7 @@ export function priceNj<T>(
       variants.push(...original.map(v => ({ ...v, northeastPensionBound })));
   }
   for (const variant of variants.slice(1)) {
-    const trial = price(variant);
+    const trial = price(njLevyInputs(variant));
     if (trial.status === "incomplete") return trial;
     const total = score(trial.value);
     low = Math.min(low, total);
@@ -198,6 +204,11 @@ export function priceNj<T>(
       if (recovery) gaps.push(recoveryGap);
       if (worksheet)
         gaps.push({ path: "njWorksheetH", reason: "Enter the NJ Worksheet H tax after Senior Freeze (#794)" });
+      if (embedded)
+        gaps.push({
+          path: "njEmbeddedRelief",
+          reason: "Enter ANCHOR and Stay NJ included in the bill, or zero (#794)",
+        });
       if (special)
         gaps.push({
           path: "njSpecialExclusion",
@@ -218,14 +229,15 @@ export function priceNj<T>(
 export function filedNjContext(context: BaseRuleContext, rule: StateBaseRuleWithCandidates) {
   const { input, program } = context;
   if (input.jurisdictionInputs.northeastClaimBound) return context;
-  const { pension, unbounded, special, worksheet, care } = uncertain(
+  const { pension, unbounded, special, worksheet, embedded, care } = uncertain(
     input.filingUnit,
     program.params,
     input.jurisdictionInputs,
   );
   const invalid = invalidAmounts(input.filingUnit, unbounded);
   if (invalid) throw new CoverageError(invalid.path, invalid.reason);
-  if (!pension && !special && !worksheet && !care && !unconfirmedNjRental(input)) return context;
+  if (!pension && !special && !worksheet && !embedded && !care && !unconfirmedNjRental(input))
+    return { ...context, input: { ...input, jurisdictionInputs: njLevyInputs(input.jurisdictionInputs) } };
   const credits = createStateCreditCalculator({ federalData: context.options.federalData });
   // The refundable NJ EITC depends only on the fixed federal lines, so it cancels from
   // every comparison. A standalone Worksheet H need not reconstruct federal age limits.

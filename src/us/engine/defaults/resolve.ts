@@ -552,6 +552,11 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
         ? { ...residence.utRenterClaim, priorQualifyingRent: residence.utOwnerPriorQualifyingRent }
         : residence?.utRenterClaim,
     propertyReliefAlreadyIncluded,
+    ...(data.jurisdiction === "US-NJ" &&
+      propertyReliefAlreadyIncluded &&
+      overrides?.njEmbeddedRelief !== undefined && {
+        njEmbeddedRelief: overrides.njEmbeddedRelief,
+      }),
     annualQualifyingRent: product(
       [quantities.monthlyQualifyingRent, quantities.qualifyingRentMonths],
       "USD/year",

@@ -1,0 +1,22 @@
+{
+  "owners": [
+    { "id": "single", "amount": 0, "taxable": 52528, "tax": 1410, "annual": 18154.38 },
+    { "id": "single", "amount": 1000, "taxable": 51528, "tax": 1354, "annual": 18098.38 },
+    { "id": "single", "amount": 1500, "taxable": 51028, "tax": 1327, "annual": 18071.38 },
+    { "id": "mfj-two-children", "amount": 0, "taxable": 83529, "tax": 1840, "annual": 19750.9 },
+    { "id": "mfj-two-children", "amount": 1000, "taxable": 82529, "tax": 1785, "annual": 19695.9 },
+    { "id": "mfj-two-children", "amount": 1500, "taxable": 82029, "tax": 1757, "annual": 19667.9 }
+  ],
+  "elections": [
+    { "net": 0, "included": 0, "tax": 1769, "credit": 0, "deduction": null },
+    { "net": 0, "included": 850, "tax": 1769, "credit": 50, "deduction": 0 },
+    { "net": 350.2, "included": 500.29, "tax": 1769, "credit": 50, "deduction": 0 },
+    { "net": 350.2, "included": 500.3, "tax": 1719, "credit": 0, "deduction": 851 },
+    { "net": 401, "included": 500, "tax": 1716, "credit": 0, "deduction": 901 },
+    { "net": 13999, "included": 1000, "tax": 940, "credit": 0, "deduction": 14999 },
+    { "net": 14000, "included": 1000, "tax": 940, "credit": 0, "deduction": 15000 },
+    { "net": 14001, "included": 1000, "tax": 940, "credit": 0, "deduction": 15000 }
+  ],
+  "itemizer": { "pas": 5000, "taxable": 81000, "njTax": 1702, "federal": 3671, "annual": 19826.4 },
+  "blank": { "immaterialBill": 14701, "immaterialTax": 954, "materialBill": 14700, "cappedTax": 940 }
+}

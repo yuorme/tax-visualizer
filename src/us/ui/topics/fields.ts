@@ -395,6 +395,7 @@ export function fieldsFor(
         if (n !== undefined) {
           s.homeOverrides ??= { home: s.home, year: s.year };
           if (key === "annualPropertyBill" && n !== s.homeOverrides.annualPropertyBill) {
+            delete s.homeOverrides.njEmbeddedRelief;
             delete s.homeOverrides.wvSctcTax;
             delete s.homeOverrides.inLakeResidentialCreditClaimed;
             delete s.homeOverrides.ksHomestead?.eligibleGeneralPropertyTax;
@@ -405,6 +406,7 @@ export function fieldsFor(
         } else if (s.homeOverrides) {
           delete s.homeOverrides[key];
           if (key === "annualPropertyBill") {
+            delete s.homeOverrides.njEmbeddedRelief;
             delete s.homeOverrides.wvSctcTax;
             delete s.homeOverrides.inLakeResidentialCreditClaimed;
             delete s.homeOverrides.propertyReliefAlreadyIncluded;
@@ -873,6 +875,7 @@ export function fieldsFor(
           delete s.homeOverrides?.ksPriorYearRefundReceived;
           delete s.homeOverrides?.ksPriorYearRefundAwarded;
           delete s.homeOverrides?.ksRefundAdvance;
+          delete s.homeOverrides?.njEmbeddedRelief;
           delete s.homeOverrides?.propertyReliefAlreadyIncluded;
           delete s.homeOverrides?.mnHomesteadRefundReceived;
         }
@@ -1270,6 +1273,7 @@ export function fieldsFor(
           v => {
             if (v === "") delete o.propertyReliefAlreadyIncluded;
             else o.propertyReliefAlreadyIncluded = v === "true";
+            if (v === "false") delete o.njEmbeddedRelief;
           },
           (s.home === "US-CT"
             ? "Choose Yes for the final bill after all property tax relief, including the Circuit Breaker credit, local freezes and personal exemptions or abatements. The estimate treats this amount as paid and does not subtract bill relief again."
@@ -1297,6 +1301,23 @@ export function fieldsFor(
               ? ` For a gross ${s.home === "US-TX" ? "Texas " : ""}bill of $${materiality.annualTaxUsd} or less, the estimate uses the entered bill with no additional relief.`
               : ""),
         );
+        if (s.home === "US-NJ" && o.propertyReliefAlreadyIncluded !== false)
+          numeric(
+            "njEmbeddedRelief",
+            "ANCHOR and Stay NJ included in bill (USD)",
+            "money",
+            o.njEmbeddedRelief,
+            undefined,
+            value => {
+              if (
+                s.tenure === "owner" &&
+                o.annualPropertyBill !== undefined &&
+                o.propertyReliefAlreadyIncluded !== false
+              )
+                setOptional(o, "njEmbeddedRelief", value);
+            },
+            "Enter only the ANCHOR and Stay NJ benefits already subtracted from your bill, or zero for none. Include them in any total prior payments you enter. We restore the levy for deductions and count the payment once. Blank assumes zero only when the effect is immaterial.",
+          );
         if (s.home === "US-KS") {
           const claim = () => {
             o.ksHomestead ??= {};
@@ -1522,7 +1543,7 @@ export function fieldsFor(
           unit.njWorksheetH,
           undefined,
           v => setOptional(unit, "njWorksheetH", v),
-          "Enter your eligible tax, generally the base-year tax for Senior Freeze recipients. Use the current qualifying bill without a freeze.",
+          "Enter your eligible tax, generally the base-year tax for Senior Freeze recipients. Without a freeze, use the qualifying levy before ANCHOR and Stay NJ.",
         );
     }
     if (includes("US-CT")) {
@@ -3246,6 +3267,7 @@ export function applyTopicPending(
     if (
       [
         "relief",
+        "njEmbeddedRelief",
         "ksPriorYearRefundAwarded",
         "ksRefundAdvance",
         "eligibleGeneralPropertyTax",
