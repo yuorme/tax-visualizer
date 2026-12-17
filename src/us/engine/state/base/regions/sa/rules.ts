@@ -2,6 +2,8 @@ import materiality from "../../../../../../../data/us/materiality.json" with { t
 import { attainedAge, federallyClaimable } from "../../../../../contracts/household.ts";
 import type { StateTaxBase } from "../../../../../contracts/stages.ts";
 import { rows } from "../../../../federal/parameters.ts";
+import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
+import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { filedCareBasisRange, hasForm2441Lines } from "../../../credits/form-2441-match.ts";
 import { createStateCreditCalculator } from "../../../credits/index.ts";
 import { marylandLocalTaxes } from "../../../credits/regions/sa/maryland-local.ts";
@@ -24,7 +26,7 @@ import {
 } from "../../shared.ts";
 import type { BaseRuleContext, StateBaseRuleWithCandidates } from "../../types.ts";
 import { categories, federalItemized, federalParameters, saltCap, taxPayment } from "./itemized.ts";
-import { retirement } from "./retirement.ts";
+import { retirement, uncertainPension } from "./retirement.ts";
 import { delawareAdjustments, retirementColumns } from "./seniors.ts";
 import { careWageAdditions } from "./south-carolina-care.ts";
 import { virginiaCareDeduction } from "./virginia-care.ts";
@@ -329,7 +331,21 @@ function marylandBase(context: BaseRuleContext, care: number): readonly StateTax
     const threshold =
       byStatus(p, "filing-threshold", status) +
       olderAdults.length * byStatus(p, "aged-filing-threshold-increment", status);
-    filingLines = { filingThreshold: threshold, belowFilingThreshold: agi < threshold ? 1 : 0 };
+    // Form 502 Instruction 1(b): remove only federally included Social Security and
+    // railroad benefits before rounding gross income. Ordinary MD subtractions come later.
+    const facts = input.jurisdictionInputs;
+    const railroadPensions = input.filingUnit.adults.map(a =>
+      a.mdPension === "railroad" ||
+      (facts.saRetirementBound === "maximum" && uncertainPension(a, input.data.jurisdiction, facts))
+        ? -(a.annualQualifyingPension ?? 0)
+        : 0,
+    );
+    const gross = decimalSum(
+      federalLines(input).adjustedGrossIncome,
+      -taxableBenefitTotal(input.filingUnit),
+      ...railroadPensions,
+    );
+    filingLines = { filingThreshold: threshold, belowFilingThreshold: Math.round(gross) < threshold ? 1 : 0 };
   }
   let deduction = byStatus(p, "standard-deduction", status);
   let lines = {};
