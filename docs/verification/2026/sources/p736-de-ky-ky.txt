@@ -1,0 +1,117 @@
+Kentucky Legislative Research Commission, KRS Chapter 141
+URL: https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57913
+Fetched: 2026-12-17
+Original SHA-256: 1d6ba6cd91c3ad8c45ae511cbecf22e84674d512732472b635b14382f367bc7d
+PDF page 3, selected text via pypdf, trailing whitespace removed
+(21) "Internal Revenue Code" means for taxable years beginning on or after January 1,
+2026, the Internal Revenue Code in effect on December 31, 2025, exclusive of any
+amendments made subsequent to that date, other than amendments that extend
+provisions in effect on December 31, 2024, that would otherwise terminate;
+
+Kentucky Legislative Research Commission, KRS Chapter 141
+URL: https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57914
+Fetched: 2026-12-17
+Original SHA-256: 4e32b8f85a44b58afeb41b06f8377c0f663c15a10903aff6cf7b200e3e2fb577
+PDF page 3, selected text via pypdf, trailing whitespace removed
+(2) Net income shall be calculated by subtracting from adjusted gross income all the
+deductions allowed individuals by Chapter 1 of the Internal Revenue Code, as
+modified by KRS 141.0101, except:
+(a) Any deduction allowed by 26 U.S.C. sec. 164 for taxes;
+(b) Any deduction allowed by 26 U.S.C. sec. 165 for losses, except wagering
+losses allowed under Section 165(d) of the Internal Revenue Code;
+(c) Any deduction allowed by 26 U.S.C. sec. 213 for medical care expenses;
+(d) Any deduction allowed by 26 U.S.C. sec. 217 for moving expenses;
+(e) Any deduction allowed by 26 U.S.C. sec. 67 for any other miscellaneous
+deduction;
+(f) Any deduction allowed by the Internal Revenue Code for amounts allowable
+under KRS 140.090(1)(h) in calculating the value of the distributive shares of
+the estate of a decedent, unless there is filed with the income return a
+statement that the deduction has not been claimed under KRS 140.090(1)(h);
+(g) Any deduction allowed by 26 U.S.C. sec. 151 for personal exemptions and
+any other deductions in lieu thereof;
+(h) Any deduction allowed for amounts paid to any club, organization, or
+establishment which has been determined by the courts or an agency
+established by the General Assembly and charged with enforcing the civil
+rights laws of the Commonwealth, not to afford full and equal membership
+and full and equal enjoyment of its goods, services, facilities, privileges,
+advantages, or accommodations to any person because of race, color, religion,
+national origin, or sex, except nothing shall be construed to deny a deduction
+for amounts paid to any religious or denominational club, group, or
+establishment or any organization operated solely for charitable or educational
+
+PDF page 4, selected text via pypdf, trailing whitespace removed
+purposes which restricts membership to persons of the same religion or
+denomination in order to promote the religious principles for which it is
+established and maintained;
+(i) A taxpayer may elect to claim the standard deduction allowed by KRS
+141.081 instead of itemized deductions allowed pursuant to 26 U.S.C. sec. 63
+and as modified by this section;
+(j) For taxable years beginning on or after January 1, 2026, any deduction
+allowed by 26 U.S.C. sec. 163(h)(3) as qualified residence interest shall be
+limited to the amount of interest paid or accrued during the taxable year on the
+acquisition and home equity indebtedness of the principal residence of the
+taxpayer and shall not be claimed for more than one (1) qualified residence;
+(k) Any deduction allowed by 26 U.S.C. sec. 224 for qualified tips;
+(l) Any deduction allowed by 26 U.S.C. sec. 225 for qualified overtime
+compensation; and
+(m) Any deduction allowed by 26 U.S.C. sec. 163(h)(4) for qualified passenger
+vehicle loan interest.
+Effective: July 15, 2026
+History: Amended 2026 Ky. Acts ch. 161, sec. 7, effective July 15, 2026; and ch. 198,
+sec. 48, effective July 15, 2026. -- Amended 2023 Ky. Acts ch. 92, sec. 19, effective
+March 24, 2023. -- Amended 2021 Ky. Acts ch. 22, sec. 2, effective March 15, 2021.
+-- Amended 2020 Ky. Acts ch. 25, sec. 5, effective July 15, 2020. -- Amended 2019
+Ky. Acts ch. 151, sec. 37, effective June 27, 2019. -- Created 2018 Ky. Acts ch. 171,
+sec. 55, effective April 14, 2018; and ch. 207, sec. 55, effective April 27, 2018.
+Legislative Research Commission Note (7/15/2026). This statute was amended by 2026
+RS HB 757 (2026 Ky. Acts ch. 161, sec. 7), which was subsequently amended by
+2026 RS HB 869 (2026 Ky. Acts ch. 198, sec. 48), and the amendments have been
+codified together.
+
+Kentucky Legislative Research Commission, KRS Chapter 141
+URL: https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57945
+Fetched: 2026-12-17
+Original SHA-256: 90c0bbfdbe025e08828eee78e61f1c136894b3730cb2f8e566d9456339d1948b
+PDF page 1, selected text via pypdf, trailing whitespace removed
+141.0101   Depreciation methods and transitional rules.
+(1) (a) The provisions of subsections (2) to (11) of this section shall apply to taxable
+years beginning before January 1, 1994.
+(b) The provisions of subsections (12) to (15) of this section shall apply to taxable
+years beginning after December 31, 1993.
+(c) The provisions of subsection (16) of this section apply to property placed in
+service after September 10, 2001.
+(2) For property placed in service prior to January 1, 1990, in lieu of the depreciation
+and expense deductions allowed under Internal Revenue Code Sections 168 and
+179, a deduction for a reasonable allowance for depreciation, exhaustion, wear and
+tear, and obsolescence of property used in a trade or business shall be allowed and
+computed as set out in subsections (3) to (11) of this section. For property placed in
+service after December 31, 1989, the depreciation and expense deductions allowed
+under Sections 168 and 179 of the Internal Revenue Code shall be allowed.
+(3) Effective August 1, 1985, "reasonable allowance" as used in subsection (2) of this
+section shall mean depreciation computed in accordance with Section 167 of the
+Internal Revenue Code and related regulations in effect on December 31, 1980, for
+all property placed in service on or after January 1, 1981, except as provided in
+subsections (6) to (8) of this section.
+(4) Depreciation of property placed in service prior to January 1, 1981, shall be
+computed under Section 167 of the Internal Revenue Code, and the method elected
+thereunder at the time the property was first placed in service or as changed with
+the approval of the Commissioner of Internal Revenue Service or as required by
+changes in federal regulations.
+(5) Taxpayers other than corporations shall be allowed to deduct as depreciation on
+recovery property placed in service before August 1, 1985, an amount calculated
+under Section 168 of the Internal Revenue Code subject to the provisions of
+subsections (6) and (8) of this section. Corporations with a taxable year beginning
+on or after July 1, 1984, and before August 1, 1985, shall calculate a deduction for
+depreciation on recovery property placed in service prior to August 1, 1985, using
+either of the following alternative methods:
+(a) Dividing the total of the deductions allowed under Internal Revenue Code
+Section 168 by one and four tenths (1.4); and
+(b) Calculating the deduction that would be allowed or allowable under the
+provisions of Section 167 of the Internal Revenue Code.
+(6) Recovery property placed in service on or after January 1, 1981, and before August
+1, 1985, and subject to transition under subsection (8) of this section, shall be
+subject to depreciation under Section 167 of the Internal Revenue Code, restricted
+to the straight line method therein provided over the remaining useful life of such
+assets.
+(7) Depreciation of property placed in service on or after August 1, 1985, shall be
+computed under Section 167 of the Internal Revenue Code.
