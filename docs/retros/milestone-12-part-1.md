@@ -90,17 +90,18 @@ four on Complex PRs (#934 and #938) and two on generated-evidence PRs (#919 and 
 
 ## Proposed changes
 
-1. **Pair Complex research at dispatch.** Both evidence-only Complex PRs (#934 and #938) got one first-round
-   verdict each. Clarify research coverage in [the pairing rule](../../AGENTS.md#models-and-effort).
-2. **Check the edited total with the input.** In [open #942](https://github.com/yuorme/tax-visualizer/pull/942),
+1. **Check the edited total with the input.** In [open #942](https://github.com/yuorme/tax-visualizer/pull/942),
    Missouri passed 30/30 unedited rows. The 401(k) edit propagated but both tenures were $35.02 high.
    Combine propagation with independent signed-total checks or bounds before #736 sign-off.
-3. **Refresh one ordinary queued PR at a time.** Four of seven ordinary updates triggered superseded CI.
+2. **Refresh one ordinary queued PR at a time.** Four of seven ordinary updates triggered superseded CI.
    Follow the [merge procedure](../agents/merge.md#merge-queue) until merge or a stalled refresh. Compare
    superseded runs and merge time for the same ordinary queue next retro.
-4. **Log every paired review as an experiment.** Added at the user's request after the cutoff, lifting the cap.
+3. **Log every paired review as an experiment.** Added at the user's request after the cutoff.
    The #963 and #966 Sol xhigh + Astra high pairs ran after `astra-pair-01` closed and went untagged until
    back-filled. Tag each arm at dispatch in the [orchestrator rules](../agents/orchestrator.md).
+
+The user dropped a proposed research-pairing change (one reviewer each on #934 and #938, no missed defect) and
+restated pair staffing in [AGENTS.md](../../AGENTS.md#models-and-effort): Sol xhigh + Astra high, single Sol high for Normal.
 
 [883]: https://github.com/yuorme/tax-visualizer/actions/runs/49836490609
 [919]: https://github.com/yuorme/tax-visualizer/actions/runs/49910787373

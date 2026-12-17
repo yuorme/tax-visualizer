@@ -80,13 +80,13 @@ reviews, including models used for fixes. Sol and Astra are distinct models. Use
 Every dispatch requires a `run` decision from `quota-router plan`. If the binary is missing or the planner exits 2,
 follow the diagnostic and reporting steps in [Usage limits](CLAUDE.md#usage-limits).
 
-Every review is adversarial. Pair round 1 for all Complex PRs, including research-only work, and for Normal engine PRs
-changing 4+ independent rule paths or adding a household input across jurisdictions. All other rounds get one reviewer.
-Use distinct models in a pair, preferably one Codex and one Gemini. For either slot, prefer a fallback in that slot's
-family, excluding the other reviewer's model even for a same-family pair. Wait for a usage-paused slot. Require both
-posted verdicts. The orchestrator rules on ranking disagreements and records the ruling in the fix brief. After a paired
-round 1, prefer the reviewer whose findings drove the fix for round 2 if still eligible. Otherwise plan with the
-remaining eligible reviewers.
+Every review is adversarial. Pair round 1 for Complex PRs and Normal engine PRs that change four or more independent
+rule paths or add a household input shared across jurisdictions. Other PRs and every round 2 get one reviewer.
+A pair is Sol xhigh (required, never an author model) plus Astra high (supplemental, the one arm that may share the
+author's model). Normal PRs get a single Sol high reviewer. Fallbacks stay in the slot's family and exclude the other
+reviewer's model. Wait for a usage-paused slot. Require both posted verdicts and rule on ranking disagreements in the
+fix brief. For round 2 after a pair, prefer the reviewer whose findings drove the fix if still eligible, else plan
+with the remaining eligible reviewers.
 
 ### When an agent or model is out
 An agent or model is unavailable when it is down, its plugin fails, or a usage limit won't reset before the work is
