@@ -1,0 +1,483 @@
+{
+  "year": 2026,
+  "state": "AL",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "hand.csv",
+  "coverage": [
+    {
+      "fields": ["sales", "column-total"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Alabama | 2 | 4.00%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the 2025 household-size and income cell divided by its heading rate to 2026.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales", "column-total"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Alabama | 4.00% | 40 | 5.46% | 11.00% | 9.46% | 5",
+      "estimate": {
+        "estimated": true,
+        "derivation": "January 2026 population-weighted combined rate applied to full-year spending.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales", "federal-net", "state-income", "fica"],
+      "file": "p4-fed-kff.txt",
+      "line": "for covered workers are $1,672 for single\ncoverage and $7,471 for family coverage",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assign survey premiums to the higher earner unless overridden. Launch premiums use a cafeteria plan.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state-income", "payment"],
+      "file": "p736-al-ar-al-wages.txt",
+      "line": "Cafeteria Plans"
+    },
+    {
+      "fields": ["state-income", "payment"],
+      "file": "p736-al-ar-al-wages.txt",
+      "line": "Cash or Deferred Arrangement"
+    },
+    {
+      "fields": ["property", "column-total"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US01|246500|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2025 ACS median owner value times destination aggregate taxes divided by aggregate value. Zero for renters.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property", "column-total"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US01|1614295100|"
+    },
+    {
+      "fields": ["property", "column-total"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US01|440335190100|"
+    },
+    {
+      "fields": ["column-total"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US02|385100|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2025 ACS median owner value times destination aggregate taxes divided by aggregate value. Zero for renters.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["column-total"],
+      "file": "p4-w-ak-bls-manifest.txt",
+      "line": "Source selection column y24",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use weighted Alaska Interview and Diary spending in the AK-home column, at 2024 nominal costs.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["column-total"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Alaska | 0.00% | 46 | 1.82% | 7.85% | 1.82% | 46"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline", "column-total"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Alabama | 6,999 | -",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2024 road-class mileage times VM-4 passenger car and light truck shares per licensed driver, one driver per adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline", "column-total"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Alabama | 0.56 | 53.00 | 17.86"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline", "column-total"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Alabama | 0.51 | 61.15 | 21.36"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline", "column-total"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Alabama | 860,025 | 851,269 | 1,134,257 | 1,146,065 | 1,070,963 | 1,056,683 | 1,201,515 | 1,251,081"
+    },
+    {
+      "fields": ["column-total"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Alaska | 896 | -",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2024 road-class mileage times VM-4 passenger car and light truck shares per licensed driver, one driver per adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["column-total"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Alaska | 0.45 | 49.70 | 36.85"
+    },
+    {
+      "fields": ["column-total"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Alaska | 0.14 | 60.54 | 33.06"
+    },
+    {
+      "fields": ["column-total"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Alaska (2) | - | - | - | - | - | - | - | -"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 9.1",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Weight car and truck efficiencies by travel, rounding to 9.0 L per 100 km.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "1.609"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "3.785"
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "Alabama[4] | B9=0.3 | C9=0.01 | D9=0.31"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sc-al-gas.txt",
+      "line": "Gasoline | $0.30 per gallon"
+    },
+    {
+      "fields": ["al-employee-payroll-zero"],
+      "file": "p581-al-claimant-handbook.txt",
+      "line": "Employees do not pay any unemployment compensation taxes"
+    },
+    {
+      "fields": ["al-employee-payroll-zero"],
+      "file": "p4-sc-leave-inventory.txt",
+      "line": "Table B-1. Mandatory State Family and Medical Leave Insurance Programs",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume ordinary private employment with no other mandatory employee premium in the covered program inventory.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["fica"],
+      "file": "p581-irs-withholding.txt",
+      "line": "The social security wage base limit is $184,500"
+    },
+    {
+      "fields": ["fica"],
+      "file": "p736-irs-8959.txt",
+      "line": "Married filing jointly | $250,000"
+    },
+    {
+      "fields": ["federal-net", "column-total"],
+      "file": "p672-tax-table.txt",
+      "line": "40,650 40,700 4,633 4,385"
+    },
+    {
+      "fields": ["federal-net", "column-total"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Over $211,400 but not over"
+    },
+    {
+      "fields": ["federal-net", "column-total"],
+      "file": "p4-fed-irs-salt-correction.txt",
+      "line": "For 2026, the limit is $40,400"
+    },
+    {
+      "fields": ["federal-net", "column-total"],
+      "file": "p4-fed-usc-170.txt",
+      "line": "0.5-percent floor"
+    },
+    {
+      "fields": ["federal-net", "column-total"],
+      "file": "p4-fed-irs-8812-draft-instructions.txt",
+      "line": "child is $2,200"
+    },
+    {
+      "fields": ["federal-net", "column-total"],
+      "file": "p736-nm-eic.txt",
+      "line": "13,300 13,350 475"
+    },
+    {
+      "fields": ["federal-net", "column-total"],
+      "file": "p4-fed-irs-2441-draft-instructions.txt",
+      "line": "43,000 – 150,000 .35"
+    },
+    {
+      "fields": ["federal-net", "column-total"],
+      "file": "p672-schedule-1a.txt",
+      "line": "enter $6,000 on line 41"
+    },
+    {
+      "fields": ["federal-net", "column-total"],
+      "file": "p672-form-8880.txt",
+      "line": "$60,375 $80,500 0.1"
+    },
+    {
+      "fields": ["property"],
+      "file": "p836-al-home.txt",
+      "line": "H-4 | Taxpayer age 65",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Approved H-4 senior fixture with $30,000 assessment, 20 county and 20 school mills, $2,000 county exemption.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["al-local-alternative", "city-income"],
+      "file": "p736-al-ar-auburn.txt",
+      "line": "Total compensation before any deductions",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Conditional gross-pay benchmark only. Keep unsigned until local wage exclusions are resolved for the joint deferral edit. Reprice the opposite endpoint outside Auburn.",
+        "issue": 902
+      }
+    },
+    {
+      "fields": ["al-local-alternative"],
+      "file": "p4-sc-al-population.txt",
+      "line": "Auburn city,Alabama,76639"
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p4-sc-local-method.txt",
+      "line": "Divide local dollars by benchmark gross wages"
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p4-sc-al-population.txt",
+      "line": "Alabama,Alabama,5025437",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Weight 2025 place populations and the Macon remainder by benchmark gross-wage rates. Other territory contributes zero.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["county-income"],
+      "file": "p4-sc-al-macon.txt",
+      "line": "All employees working within Macon County shall pay a one",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Exclude the current Notasulga, Shorter and Tuskegee parts as proxies for the original boundaries.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sc-al-local-league.txt",
+      "line": "Attalla 2%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply surveyed rates to gross wages subject to the cited town overrides. Untaxed remainder is inferred.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sc-al-opelika.txt",
+      "line": "1% of total gross wages"
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sc-al-irondale.txt",
+      "line": "0.50 percent of gross receipts"
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sc-al-town-rates.txt",
+      "line": "Tarrant ½%"
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sc-al-town-rates.txt",
+      "line": "Beaverton 1%"
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sc-al-notasulga.txt",
+      "line": "1% OF LINE2"
+    },
+    {
+      "fields": ["al-occupational", "review-al-occupational", "review-al-withholding"],
+      "file": "p4-sc-al-full-return.txt",
+      "line": "City, County, and Occupational Tax"
+    },
+    {
+      "fields": ["al-withheld", "review-al-withholding"],
+      "file": "p4-sc-al-full-return.txt",
+      "line": "Medicare) withheld on your income by your employer"
+    },
+    {
+      "fields": ["al-withheld"],
+      "file": "p581-irs-withholding.txt",
+      "line": "0.9% Additional Medicare Tax from wages"
+    },
+    {
+      "fields": ["al-federal-subtraction"],
+      "file": "p4-sc-al-full-return.txt",
+      "line": "Federal Income Tax Deduction Worksheet"
+    },
+    {
+      "fields": ["al-taxable"],
+      "file": "p836-al-rs.txt",
+      "line": "each taxpayer is eligible up to $6,000"
+    },
+    {
+      "fields": ["al-taxable"],
+      "file": "p581-al-obbba.txt",
+      "line": "0.5 Percent Floor on Deduction of Contributions"
+    },
+    {
+      "fields": ["al-taxable"],
+      "file": "p581-al-charity-rule.txt",
+      "line": "adjusted gross income as defined in Code of Ala."
+    },
+    {
+      "fields": ["al-taxable"],
+      "file": "p4-sc-al-withholding.txt",
+      "line": "deduct $3,000 less $25"
+    },
+    {
+      "fields": ["al-taxable"],
+      "file": "p4-sc-al-withholding.txt",
+      "line": "deduct $8,500 less $175"
+    },
+    {
+      "fields": ["al-taxable"],
+      "file": "p4-sc-al-withholding.txt",
+      "line": "deduct $5,200 less $135"
+    },
+    {
+      "fields": ["al-taxable"],
+      "file": "p4-sc-al-withholding.txt",
+      "line": "$500 if gross income greater than $50,000"
+    },
+    {
+      "fields": ["state-income", "payment", "al-taxable"],
+      "file": "p4-sc-al-full-return.txt",
+      "line": "99,900 100,000 4,958 4,918",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry 2025 Form 40 line rounding, $100 bands, worksheet bases and federal subtraction into 2026.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["al-credits", "state-refund"],
+      "file": "p4-sc-al-credits-current.txt",
+      "line": "Rural Hospital Investment Tax Credit"
+    },
+    {
+      "fields": ["al-taxable"],
+      "file": "p4-sc-al-full-return.txt",
+      "line": "and dental expenses that is more than 4%"
+    }
+  ],
+  "probes": [
+    {
+      "id": "AL/mfj-high-itemizing/owner",
+      "source": {
+        "file": "p4-sc-al-full-return.txt",
+        "line": "Medicare) withheld on your income by your employer"
+      },
+      "calculation": "Add 13684.0 state-income, 3630.275 sales, 903.6837 property, 240.4282 federal gasoline, 405.0692 state gasoline, 7.1992 county-income, 475.7432 city-income, 69394.4766 income tax, 21979.0 employee social security tax, 6416.6704 employee medicare tax, 1732.761 additional medicare tax. Credits already reduce state tax. Separate payroll is zero.",
+      "signedUSD": 118869.3065
+    }
+  ],
+  "findings": [
+    {
+      "id": "AL/single-high-itemizing/owner",
+      "view": "aligned",
+      "finding": "al-occupational",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/al/tax/income/deductions/itemized/al_itemized_deductions.py#L17",
+      "publisher": {
+        "file": "p4-sc-al-full-return.txt",
+        "line": "City, County, and Occupational Tax"
+      },
+      "calculation": "Form 40 Schedule A lines 6 and 8 use 16,650 employer withholding and 322 occupational tax. Subtract 53,852 federal liability. Apply the page 30 worksheet to 181,592 taxable.",
+      "modeled": 9055.6885,
+      "replacement": "review-al-occupational",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/583#issuecomment-7420792555"
+    },
+    {
+      "id": "AL/single-high-itemizing/renter",
+      "view": "aligned",
+      "finding": "al-occupational",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/al/tax/income/deductions/itemized/al_itemized_deductions.py#L17",
+      "publisher": {
+        "file": "p4-sc-al-full-return.txt",
+        "line": "City, County, and Occupational Tax"
+      },
+      "calculation": "Form 40 Schedule A lines 6 and 8 use 16,650 employer withholding and 322 occupational tax. Subtract 62,035 federal liability. Apply the page 30 worksheet to 199,313 taxable.",
+      "modeled": 9941.7627,
+      "replacement": "review-al-occupational",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/583#issuecomment-7420792555"
+    },
+    {
+      "id": "AL/mfj-high-itemizing/owner",
+      "view": "aligned",
+      "finding": "al-withholding",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/al/tax/income/deductions/itemized/al_itemized_deductions.py#L17",
+      "publisher": {
+        "file": "p4-sc-al-full-return.txt",
+        "line": "Medicare) withheld on your income by your employer"
+      },
+      "calculation": "Form 40 Schedule A lines 6 and 8 use 29,048 employer withholding and 483 occupational tax. Subtract 69,394 federal liability. Apply the page 30 worksheet to 275,313 taxable.",
+      "modeled": 13655.7529,
+      "replacement": "review-al-withholding",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/583#issuecomment-7420792555"
+    },
+    {
+      "id": "AL/mfj-high-itemizing/renter",
+      "view": "aligned",
+      "finding": "al-withholding",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/al/tax/income/deductions/itemized/al_itemized_deductions.py#L17",
+      "publisher": {
+        "file": "p4-sc-al-full-return.txt",
+        "line": "Medicare) withheld on your income by your employer"
+      },
+      "calculation": "Form 40 Schedule A lines 6 and 8 use 29,048 employer withholding and 483 occupational tax. Subtract 77,808 federal liability. Apply the page 30 worksheet to 303,803 taxable.",
+      "modeled": 15080.2441,
+      "replacement": "review-al-withholding",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/583#issuecomment-7420792555"
+    }
+  ],
+  "digest": "b1a77a7471d6f966406e5acdd405ad9ddddd6204b0b9b46b7bb0580daa8973a0"
+}
