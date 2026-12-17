@@ -1,0 +1,39 @@
+Title: Maine Revenue Services, Schedule 2, 2025 Form 1040ME
+URL: https://www3.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_1040me_sch_2_fillable.pdf
+Fetched: 2026-12-17
+SHA-256 of the original: b2364edb64daba3c4fe1d20e6a15013f288f70e01d763c5aced34c8197acbab7
+Publication date modified: 2025-10-07
+Selected with scripts/fetch-source.ts, page 1 of 2.
+================================================================================
+
+--- PDF page 1 of 2 ---
+Itemized Deductions
+for Form 1040ME, line 17
+Enclose with Form 1040ME.
+For more information, visit maine.gov/revenue/tax-return-forms.
+99
+Name(s) as shown on Form 1040ME Your Social Security Number
+1. Total itemized deductions from federal Form 1040 or 1040-SR, Schedule A, line 17. ............................. 1.
+2. a. Taxes you paid included in line 1 above from federal Form 1040 or 1040-SR, Schedule A, line 5e;
+or Form 1040-NR, Schedule A, line 1b...............................................................................................................2a.
+b. Deductible costs, included in line 1 above, incurred in the production of Maine
+exempt income. ................................................................................................................................ 2b.
+c. Amount included in line 1 attributable to income from an ownership interest in a
+pass-through entity financial institution. ........................................................................................... 2c.
+d. Medical and dental expenses included in line 1 above from federal Form 1040 or
+1040-SR, Schedule A, line 4. ........................................................................................................... 2d.
+e. Other. This line is reserved for future use. Do NOT enter an amount on this line.
+(See instructions.) ............................................................................................................................ 2e.
+f. Total. Add lines 2a, 2b, 2c, 2d, and 2e. ............................................................................................ 2f.
+3. a. Deductible costs of producing income exempt from federal income tax, but taxable by
+Maine................................................................................................................................................ 3a.
+b. State and local real estate taxes you paid from federal Form 1040 or 1040-SR, Schedule A, line 5b. ............. 3b.
+c. Personal property taxes you paid from federal Form 1040 or 1040-SR, Schedule A, line 5c. ............. 3c.
+d. Other. This line is reserved for future use. Do NOT enter an amount on this line.
+(See instructions.) ............................................................................................................................ 3d.
+e. Total. Add lines 3a, 3b, 3c, and 3d..................................................................................................... 3e.
+4. Line 1 minus line 2f plus line 3e.. ............................................................................................................... 4.
+5. Maximum allowable itemized deduction. .................................................................................................. 5.
+6. Enter the smaller of line 4 or line 5. .......................................................................................................... 6.
+7. Add line 2d and line 6. Enter the result here and on Form 1040ME, line 17.* ......................................... 7.
+*Note: If the amount on line 7 above is less than your allowable standard deduction, use the standard deduction.
