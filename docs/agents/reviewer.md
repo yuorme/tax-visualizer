@@ -78,6 +78,8 @@ Steps:
    US pull requests under the pre-launch rule below use its $15 threshold instead of the $2 and any-amount tests.
    Findings that require a fractional-dollar US money input are out of scope.
    Display rounding is minor unless it reorders a comparison.
+8. For each process change (retro proposals, `AGENTS.md`, `CLAUDE.md`, `docs/agents/`), weigh evidence for and against:
+   the incident or numbers cited, missed defects, cost, overlap with existing rules. Recommend keep, revise or drop.
 
 Write throwaway scripts with your file tool (or editor) to a file under `$TMPDIR` or another scratch directory
 outside the worktree, never into tracked files; avoid heredocs. Send long output to a file and read only its summary
