@@ -1,0 +1,14 @@
+{
+  "NC": {
+    "grossAssessedValue": 300000,
+    "estimated": true,
+    "derivation": "The AV-9 launch example uses a $300,000 assessment before the exclusion.",
+    "sources": ["docs/verification/2026/us/p843.md", "docs/verification/2026/sources/p4-sa-fix-nc-housing-relief.txt"]
+  },
+  "SC": {
+    "grossAssessedValue": 12000,
+    "estimated": true,
+    "derivation": "The legal-residence launch example assesses $300,000 at 4% before the base exemption and supplement.",
+    "sources": ["docs/verification/2026/us/p843.md", "docs/verification/2026/sources/p843-sc-home.txt"]
+  }
+}
