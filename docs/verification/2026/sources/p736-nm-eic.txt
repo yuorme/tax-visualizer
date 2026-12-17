@@ -1,0 +1,27 @@
+Title: IRS Publication 1040 (2026), Earned Income Credit Table
+URL: https://www.irs.gov/pub/irs-prior/p1040--2026.pdf
+Fetched: 2026-12-16
+SHA-256 of the original: c2d2ddd8a3f7a6b4cf7d77b468ff69931e3ef134d855335580e61095b78fe0e9
+PDF pages: 18, 19, 21, 23 of 28
+Selected rows extracted with scripts/fetch-source.ts. Same PDF as p672-tax-table.txt.
+Columns: at least, less than, nonjoint (0, 1, 2, 3+ children), joint (0, 1, 2, 3+ children).
+
+--- PDF page 18 ---
+13,300 13,350 475 4,427 5,330 5,996 664 4,427 5,330 5,996
+16,500 16,550 231 4,427 6,610 7,436 664 4,427 6,610 7,436
+
+--- PDF page 19 ---
+20,500 20,550 0 4,427 7,316 8,231 482 4,427 7,316 8,231
+
+--- PDF page 21 ---
+34,500 34,550 0 2,728 5,076 5,991 0 3,889 6,607 7,522
+
+--- PDF page 23 ---
+47,500 47,550 0 650 2,338 3,253 0 1,812 3,870 4,785
+
+Title: IRS 2026 Instructions for Form 2441, Child and Dependent Care Expenses
+URL: https://www.irs.gov/pub/irs-prior/i2441--2026.pdf
+Fetched: 2026-12-16
+SHA-256 of the original: a0bc7b58bc41890c9b52dd73019cc9de0ae0519c8926c690d012b3557226781b
+PDF page 5 of 7, 2026 Phaseout Schedule for line 8, both filing groups
+Line 7 over $33,000 but not over $35,000 gives 0.40.
