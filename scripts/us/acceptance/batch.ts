@@ -89,6 +89,13 @@ export function summary(result: Preview) {
       return delta === undefined ? [] : [{ id: r.id, delta }];
     })
     .sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta))[0];
+  const filedWorksheetWorst = result.runs
+    .flatMap(r =>
+      Object.entries(r.filedWorksheets ?? {}).flatMap(([view, { delta }]) =>
+        Number.isFinite(delta) ? [{ id: r.id, view, delta }] : [],
+      ),
+    )
+    .sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta))[0];
   const other = result.status.blockers.filter(b => b.check !== "acceptance").length + result.blockers.length;
   return {
     state: result.code.slice(3),
@@ -97,6 +104,7 @@ export function summary(result: Preview) {
     incomplete: result.runs.filter(r => !r.complete).length,
     rawMismatch: details.filter(d => d.mismatch).length,
     worst,
+    filedWorksheetWorst,
     publication: result.status.status,
     otherBlockers: other,
     digest: result.digest,
@@ -104,6 +112,7 @@ export function summary(result: Preview) {
       id: r.id,
       alignedFinding: r.attribution,
       ...statewide,
+      filedWorksheets: r.filedWorksheets,
       reason: pass
         ? "reviewed correction"
         : r.gaps ||
@@ -112,6 +121,10 @@ export function summary(result: Preview) {
             : [
                 ...differenceFields.filter(f => Math.abs((r.comparable ?? r)[f]) > tolerance),
                 ...Object.keys(r.handDifferences).filter(f => Math.abs(r.handDifferences[f]) > tolerance),
+                ...Object.entries(r.filedWorksheets ?? {}).flatMap(([view, sheet]) => [
+                  ...sheet.failures,
+                  ...(!(Math.abs(sheet.delta) <= tolerance) ? [`${view} worksheet total`] : []),
+                ]),
               ].join("+") || "total or default"),
     })),
   };
