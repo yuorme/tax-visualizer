@@ -1,17 +1,17 @@
 @AGENTS.md
 
 # Claude Code notes
-Shared rules are in `AGENTS.md` above. This file holds only what is specific to Claude Code.
 
 ## Your part
 As orchestrator, delegate even quick jobs. The Roles table names the primary agent. Follow
 [Usage limits](#usage-limits) to dispatch the provider, model and effort selected by `quota-router plan`.
 
 ## Claude subagents
-`.claude/agents/` registers `coder`, `data-collector` and `reviewer`; the harness gives each its own worktree, so the
-brief names the base branch and you don't create one. Their bodies and `.claude/skills/` only point at `docs/agents/`,
+`.claude/agents/` registers `coder`, `data-collector`, `reviewer` and `experimenter`. The harness creates each
+worktree, so name the base in the brief. Agent bodies and `.claude/skills/` only point at `docs/agents/`,
 so rules go there. When the plan selects Claude Code, use the subagent for the role and pass the planned `model`
-and `effort` on every Agent call. Frontmatter and tool settings supply defaults.
+and `effort` on every Agent call. Frontmatter and tool settings supply defaults. Include the absolute
+[local registry](docs/agents/experimenter.md#local-registry) path in each experimenter brief.
 
 ## Dispatching Codex
 Follow [Codex dispatch](docs/agents/dispatch.md) for worktrees, launch, resume and merge watchers.
@@ -30,8 +30,8 @@ Use `quota-router status` for usage and reset times at startup, after restarts a
 2. Plan each paired slot separately. Before acting on any `run` or expanding eligibility, apply AGENTS.md's pairing
    and [usage-wait rules](AGENTS.md#when-an-agent-or-model-is-out). Whenever they pause dispatch, keep the slot open
    and schedule a recheck at the paused candidate's `wait_until` in `considered`, or on job completion for a
-   concurrency wait. Otherwise, on `run`, dispatch the selected provider, model and effort, e.g.
-   `agy --model gemini-4-neon-medium --effort medium`. Include eligible Claude Code models only if the first pass
+   concurrency wait. On `run`, use the selected provider, model and effort subject to the user-approved
+   [experiment override](docs/agents/experimenter.md#before-dispatch). Add eligible Claude Code models only if pass one
    yields no `run` and the work cannot wait. Keep usage and review exclusions in force.
 3. On `hold`, `veto` or `wait`, report the reasons and inspect eligible candidates in `considered` across passes.
    Schedule a one-shot check-in at the earliest dated `wait_until`. Reuse a matching `CronList` entry or use

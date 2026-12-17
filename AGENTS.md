@@ -47,16 +47,16 @@ Agent shells use `fnm exec --using=26 <cmd>` (system Node v16). Install exact pi
 
 ## Roles
 The **orchestrator** (the main session) scopes issues, dispatches, runs reviews, queues merges and writes retros.
-A **coder** or **data-collector** implements one issue on its own branch; a **reviewer** judges a finished branch
-cold. Role files live in `docs/agents/<role>.md`. This table names the primary agent. Codex can stand in as
-orchestrator. For dispatched work, `~/.quota-router.toml` orders the fallbacks, with non-Claude models first and
-Claude Code last.
+A **coder** or **data-collector** implements one issue on its own branch; a **reviewer** judges a finished branch cold.
+Role files live in `docs/agents/<role>.md`. Codex can stand in as orchestrator.
+For dispatched work, `~/.quota-router.toml` orders the fallbacks, with non-Claude models first and Claude Code last.
 
 | Work | Role | Primary agent |
 | --- | --- | --- |
 | Planning, dispatch, merge decisions, retros | orchestrator | Claude Code |
 | Engine, rules, schema, scripts, tests, UI, debugging | coder | Codex |
 | A year's or a program's figures | data-collector | Codex |
+| Local experiments and records (never commit results) | [experimenter](docs/agents/experimenter.md) | Planned `reporter` |
 
 Split mixed UI and engine issues into stacked branches (engine first), or assign the issue to whoever owns most of it.
 
