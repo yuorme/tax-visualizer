@@ -6,8 +6,8 @@
     {
       "path": "data/us/2026/south-central/KY.yaml",
       "sha256": "cc25dce61153601126cf0fa97aa346a8718eb9c5d647e23854d947a1825e32fc",
-      "productionSha256": "1f9b2d7de2e417ed781bc76551b8e574d8246f157b530d35382183da594d99c9",
-      "change": "#763; #849 senior and blind returns"
+      "productionSha256": "22a1e64cd5d88d34631adb5458f09e126955decbdc51b776210fd42445e047fb",
+      "change": "#763; #849 senior and blind returns; #972 Schedule A cash gift limits"
     },
     {
       "path": "data/us/2026/south-central/LA.yaml",

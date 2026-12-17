@@ -1,0 +1,100 @@
+# Kentucky itemized cash gifts in 2026
+
+[Issue #972](https://github.com/yuorme/tax-visualizer/issues/972) corrects the only Kentucky year in
+the data. This supersedes the gift treatment in [p6a-sc](p6a-sc.md), [p849](p849.md) and the December
+2024 conformity explanation for `ky-gifts` in [p736](p736.md).
+
+## Authority and order
+
+[2026 Kentucky Acts ch. 161 §§6–7, pp. 9, 12–13](https://apps.legislature.ky.gov/law/acts/26RS/documents/0161.pdf#page=9),
+the [codified KRS 141.010(21), 141.019(2) and 141.0101](../sources/p736-de-ky-ky.txt) and
+[KY-1345 pp. 5–6](../sources/p4-sc-ky-efile.txt) apply the December 31, 2025 IRC for tax years
+beginning January 1, 2026. The July effective date of the amendments does not split the tax year.
+The exceptions leave §170 intact. [IRC §170(b)(1)(G)–(I)](../sources/p4-fed-usc-170.txt#L154)
+limits qualifying cash to 60% of the contribution base, then applies the 0.5% floor to gifts otherwise
+allowed. PL 119-21 §70425 applies after 2025. Both rates come from the year's federal itemization data.
+
+The carried [Schedule A, pp. 1–4](../sources/p4-sc-ky-schedule-a.txt) allows Kentucky-only itemization.
+Its contribution instructions use Kentucky AGI before any Kentucky NOL deduction. For supported
+current-year public charity cash gifts with no NOL or carryovers, use [740 line 9](../sources/p4-sc-ky-return.txt)
+after Schedule M. Sum the two separately rounded line 9 amounts on a combined separate return.
+At nonpositive AGI the deduction is zero. Otherwise subtract the floor from the smaller of cash and
+ceiling, clamp at zero and round the result once to whole dollars, half up. The 2025 form predates the
+floor. This carries its whole-dollar contribution line convention into 2026.
+
+Lines 6, 11 and 14 feed line 15. For married filers both spouses must itemize together. The modeled
+single Schedule A option uses lines 16–20 to divide that total by line 9 income shares, rounding each
+product independently. The alternative of two schedules with actual payment ownership requires
+separate facts. If both columns round to zero with a payment to allocate, the joint option remains.
+Compare the joint result with separate columns and the $3,360 standard deduction per eligible return
+or separate column. The tax rate is 3.5% on each column, rounded to dollars.
+
+## Independent checks and affected expectations
+
+The two [p6a-sc cases](../../../../tests/us/p6a-sc/golden.json) and one
+[p849 case](../../../../tests/us/p849/returns.json) all previously allowed the gross gift. Only eight
+expected amounts change across those three cases. Inputs, assertions and tolerances stay fixed.
+
+The [collector manifest](../../../../tests/us/p414-south-central/imports.json) retains its original
+source hash. Recomputed only the Kentucky production hash with `shasum -a 256 data/us/2026/south-central/KY.yaml`
+after checking that the YAML diff adds the §170 source and describes the Kentucky AGI calculation.
+No numeric data changed.
+
+- `ky-itemized-categories` has $100,000 AGI. Interest $10,000 plus $5,000 less $500 gives $14,500
+  and $85,500 taxable. The medical and property expenses remain excluded.
+- `ky-split-itemized` has $80,000 and $60,000 − $10,000 premium − $20,000 deferral.
+  Apply the $550 floor once. Divide $14,450 in the ratio 8 to 3, giving $10,509 and $3,941
+  after rounding. Subtracting those shares leaves $69,491 and $26,059.
+- `KY combined` has $30,000 wages and $45,110 pension less $4,000 exempt and
+  [Schedule P's $31,110 exclusion](../sources/p849-ky-p.txt). The floor is $200 on $40,000.
+  Divide $7,800 in the ratio 3 to 1 for $5,850 and $1,950.
+
+The [new fixtures](../../../../tests/us/p972/golden.json) straddle $500 and $60,000 at $100,000
+AGI. For $8,000 at $100,100 AGI the net is $7,499.50, moving by half a cent per dollar of AGI.
+At that same AGI a capped gift gives $60,060 − $500.50 = $59,559.50. At $100,006,
+$4,400.53 − $500.03 is exactly $3,900.50. At $100,014, $4,400.57 − $500.07 gives the same result
+but binary subtraction alone can lose the half. At $100,004, $500.52 − $500.02 rounds to $1.
+Binary multiplication alone can inflate the floor to $500.02000000000004. At $120,000 AGI
+the maximum is $71,400. A $10,602 gift leaves $10,002, yielding two half-dollar shares at 75% and 25%.
+Two $50,050.49 wages give joint AGI $100,101 versus combined $100,100. The $8,001 gift therefore
+gives $7,500 joint versus $7,501 split into two $3,751 lines. Filed AGI $70,000 less an excluded
+$20,000 pension limits $40,000 cash to $30,000 − $250. A $3,800 gift at $100,000 AGI leaves
+$3,300 below the standard deduction, while $4,000 leaves $3,500 above it.
+
+## Signed annual checks
+
+Use the independent [#904 worksheet, publisher lines and fixture assumptions](p736-de-ky.md)
+with the floor active for both liability and payment. For the single high owner,
+$300,000 − $1,672 = $298,328. Gifts are $20,000 − $1,491.64, rounded to $18,508.
+With $25,000 interest, $254,820 × 3.5% gives $8,919 instead of $8,866. Lawrenceburg has no
+occupational payment. Federal Schedule A uses unrounded gifts plus interest and $8,919 + $1,777.574447
+SALT, leaving $244,123.065553 taxable. [Federal brackets](../sources/p4-fed-irs-inflation.txt)
+give $17,966 + 24% of the excess over $105,700 + 8% of the excess over $201,775 = $54,575.380977.
+Add Kentucky tax, FICA $11,439 + $4,325.756 + $884.952, sales $1,355, property $1,777.574447
+and fuel $105.586467 + $145.881652 for **$83,528.13**. Statewide occupational payments add
+$4,936.929267 and reduce federal tax by 32% of that, giving **$86,885.24**.
+
+The single renter loses the interest deduction and pays $9,794. The $53 increase saves 32% for
+the owner and 35% for the renter, giving net increases of $36.04 and $34.45. Joint high AGI
+$442,529 gives $30,000 − $2,212.645 rounded to $27,787. With $36,000 or zero interest, state tax
+is $13,256 or $14,516. The $77 increase saves 24% federally, leaving $58.52. The $8,000 edits
+give $7,708 at $58,328 and $7,537 at $92,529. State taxes rise from $1,761 to $1,772 and
+$2,959 to $2,975. Federal standard stays selected, so the full $11 and $16 reach both tenures.
+
+## Acceptance replay
+
+Run `fnm exec --using=26 node --import tsx scripts/us/acceptance/batch.ts --exceptions KY`.
+For the independent comparison, use the [scratch replay](p736-de-ky.md#reproduce) restricted to KY.
+Use the statutory result for both payment columns in `prices.py`, export the corrected cases and run
+`oracle.py` with and without `--supplement` on that export. Use those aligned and statewide rows
+with the original scorer, without exclusions. Compare observations directly to `compute(s,v)`.
+The old `floor_ky=False` control reproduces the annual differences above.
+
+Only four aligned input digests changed. Checked both sets of payments and digests against
+PolicyEngine US 2.162.1 and core 3.39.0. The fresh raw comparison has zero mismatches.
+All 30 aligned, 30 statewide, 30 Kansas-home comparison columns and 58 editor results match
+the independent return to cents. The scratch scorer accepts 22 of 30, worst signed difference
++$2.60 on joint working seniors, with a separate filed worksheet maximum of +$3.00 on the renter.
+Eight senior ordinary-versus-enhanced deduction comparisons remain with
+[#736](https://github.com/yuorme/tax-visualizer/issues/736) and
+[#904](https://github.com/yuorme/tax-visualizer/issues/904). Publication remains withheld.

@@ -20,6 +20,7 @@ incomeTax:
           sources:
             - p4-sc-ky-efile
             - p4-sc-ky-schedule-a
+            - p4-fed-usc-170
             - p4-sc-ky-return
             - p849-ky-m
             - p849-ky-p
@@ -65,7 +66,8 @@ incomeTax:
             value: 0
             unit: USD/year
             evidence: *a2
-          itemized: "KY Schedule A: principal-residence mortgage interest, investment interest, charity, casualty/theft
+          itemized: "KY Schedule A: principal-residence mortgage interest, investment interest, qualifying cash gifts
+            under IRC 170(b)(1)(G)–(I) using Kentucky AGI before spouse allocation, casualty/theft
             and limited gambling losses; no medical, state/local income tax or property tax deduction"
           mortgage-only-principal-residence: true
           assume-no-special-adjustments: true
