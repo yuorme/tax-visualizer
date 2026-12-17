@@ -126,6 +126,8 @@ export interface JurisdictionInputs {
   okMaximumRefund?: boolean;
   neAssumeQualifiedService?: boolean;
   njFreezeBound?: "floor" | "cap";
+  /** Prior ANCHOR and Stay NJ already subtracted from the entered owner bill. */
+  njEmbeddedRelief?: number;
   njTaxableRecovery?: number;
   northeastLaunchClaims?: true;
   /** Common facts or a fully repriced endpoint of the missing refundable claims. */

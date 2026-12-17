@@ -1,0 +1,105 @@
+{
+  "offset": [
+    { "included": 0, "filedNJ": 1719, "annual": 11774.4 },
+    { "included": 0.01, "filedNJ": 1669.01, "annual": 11724.41 },
+    { "included": 1, "filedNJ": 1670, "annual": 11725.4 },
+    { "included": 25, "filedNJ": 1694, "annual": 11749.4 },
+    { "included": 50, "filedNJ": 1719, "annual": 11774.4 }
+  ],
+  "bounded": [
+    { "included": 0, "filedNJ": 1427, "annual": 17482.4 },
+    { "included": 0.49, "filedNJ": 1427.49, "annual": 17482.89 },
+    { "included": 0.5, "filedNJ": 1424.5, "annual": 17479.9 },
+    { "included": 10, "filedNJ": 1434, "annual": 17489.4 }
+  ],
+  "residentRow": [
+    { "included": 0, "filedNJ": 1421, "annual": 17476.4 },
+    { "included": 0.5, "filedNJ": 1418.5, "annual": 17473.9 },
+    { "included": 16, "filedNJ": 1434, "annual": 17489.4 }
+  ],
+  "exact": [
+    { "included": 0, "filedNJ": 925, "annual": 25944.4 },
+    { "included": 15, "filedNJ": 940, "annual": 25959.4 }
+  ],
+  "federalRow": [
+    { "included": 0, "filedNJ": 923, "annual": 25942.4 },
+    { "included": 16.64, "filedNJ": 939.64, "annual": 25959.04 },
+    { "included": 16.65, "filedNJ": 939.65, "annual": 25953.05 },
+    { "included": 17, "filedNJ": 940, "annual": 25953.4 }
+  ],
+  "child": [
+    { "included": 0, "filedNJ": 1402, "annual": 21606.4 },
+    { "included": 99.49, "filedNJ": 1495.49, "annual": 21699.89 },
+    { "included": 99.5, "filedNJ": 1245.5, "annual": 21449.9 },
+    { "included": 250, "filedNJ": 1391, "annual": 21595.4 }
+  ],
+  "phaseout": [
+    { "included": 0, "filedNJ": 7582.75, "annual": 61769.81, "ctc": 2200 },
+    { "included": 1000, "filedNJ": 7519.05, "annual": 61721.4, "ctc": 2200 },
+    { "included": 1000.01, "filedNJ": 7519.05, "annual": 61771.4, "ctc": 2150 },
+    { "included": 1001, "filedNJ": 7519.05, "annual": 61771.4, "ctc": 2150 },
+    { "included": 1500, "filedNJ": 7519.05, "annual": 61771.4, "ctc": 2150 }
+  ],
+  "cappedPhaseout": [
+    { "included": 0, "filedNJ": 7557.27, "annual": 56430.49, "ctc": 2200 },
+    { "included": 400, "filedNJ": 7557.27, "annual": 56406.49, "ctc": 2200 },
+    { "included": 400.01, "filedNJ": 7557.27, "annual": 56456.49, "ctc": 2150 },
+    { "included": 401, "filedNJ": 7557.27, "annual": 56456.49, "ctc": 2150 },
+    { "included": 1500, "filedNJ": 7557.27, "annual": 56432.49, "ctc": 2150 }
+  ],
+  "saver": [
+    { "included": 0, "filedNJ": 354, "annual": 18782.54, "federal": 11 },
+    { "included": 20, "filedNJ": 354, "annual": 18782.54, "federal": 11 },
+    { "included": 20.01, "filedNJ": 354, "annual": 18832.54, "federal": 61 },
+    { "included": 21, "filedNJ": 354, "annual": 18832.54, "federal": 61 },
+    { "included": 1500, "filedNJ": 354, "annual": 18771.54, "federal": 0 }
+  ],
+  "indianaAnnual": 13535.31,
+  "spending": [
+    { "included": 0, "filedNJ": 508, "annual": 22913.18, "sales": 693.48 },
+    { "included": 999.99, "filedNJ": 508, "annual": 22913.18, "sales": 693.48 },
+    { "included": 1000, "filedNJ": 508, "annual": 22967.14, "sales": 747.44 },
+    { "included": 1500, "filedNJ": 508, "annual": 22967.14, "sales": 747.44 }
+  ],
+  "freeze": [
+    {
+      "age": 70,
+      "payments": 1800,
+      "included": 10,
+      "answers": [
+        { "worksheet": 10, "filedNJ": -127, "annual": 8962.4 },
+        { "worksheet": 15000, "filedNJ": -905, "annual": 8184.4 }
+      ]
+    },
+    {
+      "age": 65,
+      "payments": 1500,
+      "included": 1100,
+      "answers": [
+        { "worksheet": 1100, "filedNJ": 1253, "annual": 10342.4 },
+        { "worksheet": 8000, "filedNJ": 871, "annual": 9960.4 },
+        { "worksheet": 15000, "filedNJ": 485, "annual": 9574.4 }
+      ]
+    }
+  ],
+  "owners": [
+    { "id": "single", "amount": 0, "taxable": 52528, "tax": 1410, "annual": 18154.38 },
+    { "id": "single", "amount": 1000, "taxable": 51528, "tax": 1354, "annual": 18098.38 },
+    { "id": "single", "amount": 1500, "taxable": 51028, "tax": 1327, "annual": 18071.38 },
+    { "id": "mfj-two-children", "amount": 0, "taxable": 83529, "tax": 1840, "annual": 19750.9 },
+    { "id": "mfj-two-children", "amount": 1000, "taxable": 82529, "tax": 1785, "annual": 19695.9 },
+    { "id": "mfj-two-children", "amount": 1500, "taxable": 82029, "tax": 1757, "annual": 19667.9 }
+  ],
+  "elections": [
+    { "net": 0, "included": 0, "tax": 1769, "credit": 0, "deduction": null },
+    { "net": 0, "included": 850, "tax": 1769, "credit": 50, "deduction": 0 },
+    { "net": 350.2, "included": 500.29, "tax": 1769, "credit": 50, "deduction": 0 },
+    { "net": 350.2, "included": 500.3, "tax": 1719, "credit": 0, "deduction": 851 },
+    { "net": 401, "included": 500, "tax": 1716, "credit": 0, "deduction": 901 },
+    { "net": 13999, "included": 1000, "tax": 940, "credit": 0, "deduction": 14999 },
+    { "net": 14000, "included": 1000, "tax": 940, "credit": 0, "deduction": 15000 },
+    { "net": 14001, "included": 1000, "tax": 940, "credit": 0, "deduction": 15000 }
+  ],
+  "itemizer": { "pas": 5000, "taxable": 81000, "njTax": 1702, "federal": 3671, "annual": 19826.4 },
+  "blank": { "immaterialBill": 14701, "immaterialTax": 954, "materialBill": 14700, "cappedTax": 940 }
+}

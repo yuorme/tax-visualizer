@@ -1,5 +1,5 @@
 import type { Program } from "../../../../federal/parameters.ts";
-import { decimalProduct } from "../../../../wage-arithmetic.ts";
+import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundShare } from "../../../federal-deduction/rounding.ts";
 import { amount, CoverageError, federalLines, number, positive, rows } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditInput, CreditRegistry } from "../../types.ts";
@@ -12,6 +12,19 @@ type PropertyInput = Pick<CreditInput, "base" | "quantities" | "jurisdictionInpu
 function housingPayment(input: PropertyInput): number {
   const key = input.quantities.tenure === "owner" ? "annualOwnerTax" : "annualQualifyingRent";
   return amount(input.jurisdictionInputs[key], `jurisdictionInputs.${key}`);
+}
+
+function embedded(j: PropertyInput["jurisdictionInputs"]) {
+  return j.propertyReliefAlreadyIncluded ? (j.njEmbeddedRelief ?? 0) : 0;
+}
+
+// NJ-1040 line 40a and Schedule A both start from the current levy. Only
+// the election sees this copy. The household property line retains the net cost.
+export function njLevyInputs(j: PropertyInput["jurisdictionInputs"]) {
+  const bill = j.annualOwnerTax;
+  const relief = embedded(j);
+  if (!relief || bill.status !== "available") return j;
+  return { ...j, annualOwnerTax: { ...bill, value: decimalSum(bill.value, relief) } };
 }
 
 /** Whole-dollar line 40a, including the tenant's rent equivalent. */
@@ -63,7 +76,9 @@ export function newJerseyPropertyCredit(input: PropertyInput, program: Program):
     )
   )
     return 0;
-  if (housingPayment(input) <= 0) return 0;
+  // A separately supplied credit stage can still have the original net bill.
+  if (housingPayment(input) <= 0 && !(input.quantities.tenure === "owner" && embedded(input.jurisdictionInputs)))
+    return 0;
   if (program.program === "nj-worksheet-h-v2" && input.quantities.tenure === "renter" && !taxableRental(input))
     return 0;
   return number(
@@ -102,7 +117,10 @@ const njAnchor: CreditComponentDefinition = {
         return { amount: 0 };
       return { amount: number(params, "tenant-award", "USD/year") };
     }
-    if (input.jurisdictionInputs.propertyReliefAlreadyIncluded) return { amount: 0 };
+    if (input.jurisdictionInputs.propertyReliefAlreadyIncluded) {
+      const included = embedded(input.jurisdictionInputs);
+      return { amount: included, advanceAlreadyReceived: included };
+    }
     const maximum =
       income <= number(params, "owner-full-income-through", "USD/year")
         ? number(params, "owner-full-cap", "USD/year")
@@ -262,7 +280,14 @@ export const housingCredits: CreditRegistry = {
   "nj-senior-payments-v1": {
     order: 150,
     scope: "filing-unit",
-    calculate: ({ input }) => njPriorPayments(input, "senior") ?? { amount: 0 },
+    calculate: ({ input }) => {
+      const payments = njPriorPayments(input, "senior") ?? { amount: 0 };
+      if (input.quantities.tenure !== "owner" || input.filingUnit.njPropertyPayments === undefined) return payments;
+      const included = embedded(input.jurisdictionInputs);
+      if (included > payments.amount)
+        throw new CoverageError("njEmbeddedRelief", "Included NJ benefits exceed total prior payments (#794)");
+      return { ...payments, advanceAlreadyReceived: included };
+    },
   },
   "nj-pas-payments-v2": {
     ...njAnchor,

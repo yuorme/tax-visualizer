@@ -194,6 +194,11 @@ profiles:
             priorDcRentalMonths: 2
             taxablePrivateRental: true
             annualRentalSupplement: 0
+      # NJ net bill includes the prior ANCHOR award (p974-nj.md).
+      - jurisdiction: US-NJ
+        tenure: owner
+        edit: property-bill
+        homeOverrides: { home: US-NJ, year: 2026, annualPropertyBill: 6000, njEmbeddedRelief: 1500 }
 
   - id: single-eitc
     label: Single, no children, low income with EITC
@@ -359,6 +364,12 @@ profiles:
           childTaxCreditQualifyingChild: true
           otherDependentCreditEligible: false
     household: {}
+    # Same net bill and embedded award as the single NJ owner.
+    caseFacts:
+      - jurisdiction: US-NJ
+        tenure: owner
+        edit: property-bill
+        homeOverrides: { home: US-NJ, year: 2026, annualPropertyBill: 6000, njEmbeddedRelief: 1500 }
 
   - id: mfj-child-care
     label: Married filing jointly, two children in paid care

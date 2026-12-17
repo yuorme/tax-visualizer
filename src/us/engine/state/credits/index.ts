@@ -382,8 +382,11 @@ export function createStateCreditCalculator(
           if (
             program.params["federal-treatment"] === "prior-year-property-tax-recovery" &&
             input.quantities.tenure === "owner"
-          )
-            returnLines.priorYearPropertyTaxRefund = (returnLines.priorYearPropertyTaxRefund ?? 0) + amount;
+          ) {
+            // NJ's embedded prior payment remains a recovery even when no further cash is due.
+            const refund = input.data.jurisdiction === "US-NJ" ? result.amount : amount;
+            returnLines.priorYearPropertyTaxRefund = (returnLines.priorYearPropertyTaxRefund ?? 0) + refund;
+          }
           // Separate payments count in household tax but do not reduce Schedule A income tax paid.
           if (
             !component.propertyBillRelief &&

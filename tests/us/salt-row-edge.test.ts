@@ -62,6 +62,7 @@ function priceOwner(column: JurisdictionData, interest: number, owner: Owner) {
     overrides: {
       ...(column.jurisdiction === "US-IA" && { iaRentReceipts: [] }),
       ...(column.jurisdiction === "US-NE" && { nePtcQualifiedPaid: 0 }),
+      ...(column.jurisdiction === "US-NJ" && { njEmbeddedRelief: 0 }),
       annualPropertyBill: owner.property,
       propertyReliefAlreadyIncluded: true,
       ...(owner.countyPercent === undefined

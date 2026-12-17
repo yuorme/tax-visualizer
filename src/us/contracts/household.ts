@@ -911,6 +911,7 @@ export const homeOverridesSchema = z
       })
       .optional(),
     propertyReliefAlreadyIncluded: z.boolean().optional(),
+    njEmbeddedRelief: moneyInCents.optional(),
     ksPriorYearRefundAwarded: z.boolean().optional(),
     // Older links asked about receipts. No check may mean the entire award repaid an advance.
     ksPriorYearRefundReceived: z.boolean().optional(),
@@ -1144,6 +1145,8 @@ export const homeOverridesSchema = z
       ctx.addIssue({ code: "custom", path: ["ksRefundAdvance"], message: "A Kansas advance requires an actual bill" });
     if (o.nePtcQualifiedPaid !== undefined && o.home !== "US-NE")
       ctx.addIssue({ code: "custom", path: ["nePtcQualifiedPaid"], message: "Form PTC requires a Nebraska home" });
+    if (o.njEmbeddedRelief !== undefined && (o.home !== "US-NJ" || o.annualPropertyBill === undefined))
+      ctx.addIssue({ code: "custom", path: ["njEmbeddedRelief"], message: "Enter an actual NJ owner bill first" });
     if (o.propertyReliefAlreadyIncluded !== undefined && o.annualPropertyBill === undefined) {
       ctx.addIssue({ code: "custom", message: "property relief flag requires an actual bill" });
     }

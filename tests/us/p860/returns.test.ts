@@ -111,7 +111,13 @@ test("NJ joint itemizer in both orders", () => {
   const s = personal([90000, 0], 40);
   s.tenure = "owner";
   s.household = { annualMortgageInterest: 40000, annualMiles: 0, annualTaxableSpending: 0 };
-  s.homeOverrides = { home: code, year: 2026, annualPropertyBill: 8000, propertyReliefAlreadyIncluded: true };
+  s.homeOverrides = {
+    home: code,
+    year: 2026,
+    annualPropertyBill: 8000,
+    propertyReliefAlreadyIncluded: true,
+    njEmbeddedRelief: 0,
+  };
   Object.assign(s.filingUnit, { njWorksheetH: 5000, njPropertyPayments: 1000, njTaxableRecovery: 1000 });
   const [earner, b] = s.filingUnit.adults;
   Object.assign(b, { age: 65, legallyBlind: true });
@@ -341,6 +347,7 @@ test("NJ saved claims and bills", () => {
   s.filingUnit.njWorksheetH = 9500;
   assert.equal(base(s).returnLines.propertyTaxDeduction, 9500);
   delete s.filingUnit.njWorksheetH;
+  s.homeOverrides.njEmbeddedRelief = 0;
   s.filingUnit.njPropertyPayments = 1000;
   s.filingUnit.njTaxableRecovery = 0;
   for (const bill of [0, 5, 15]) {
@@ -420,7 +427,13 @@ function owner(wages: number[], bill: number, h?: number, age = 70) {
   const s = personal(wages, age);
   s.tenure = "owner";
   delete s.household.monthlyQualifyingRent;
-  s.homeOverrides = { home: code, year: 2026, annualPropertyBill: bill, propertyReliefAlreadyIncluded: true };
+  s.homeOverrides = {
+    home: code,
+    year: 2026,
+    annualPropertyBill: bill,
+    propertyReliefAlreadyIncluded: true,
+    njEmbeddedRelief: 0,
+  };
   s.filingUnit.njWorksheetH = h;
   return s;
 }
