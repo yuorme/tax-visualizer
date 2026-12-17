@@ -1,0 +1,13 @@
+Publisher: Vermont General Assembly
+Title: 32 V.S.A. § 5824. Adoption of federal income tax laws
+URL: https://legislature.vermont.gov/statutes/section/32/151/05824
+Fetched: 2026-12-16
+SHA-256 of the original: 6bbaee1c949aade7b72cf9b338924dbf2e420dfd8bca25336800129842703481
+Selection: operative paragraph and last amendment, HTML formatting removed.
+
+The statutes of the United States relating to the federal income tax, as in effect
+on December 31, 2025, but without regard to federal income tax rates under 26 U.S.C. § 1, are hereby adopted for the purpose of computing the tax liability under this chapter
+and shall continue in effect as adopted until amended, repealed, or replaced by act
+of the General Assembly.
+
+2025, No. 164 (Adj. Sess.), § 60, eff. January 1, 2026.
