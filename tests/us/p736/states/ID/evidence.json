@@ -1,0 +1,192 @@
+{
+  "year": 2026,
+  "state": "ID",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "p736-hand",
+  "coverage": [
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "2025 ACS B25077, B25090 and B25082, FIPS 16",
+      "estimate": {
+        "estimated": true,
+        "derivation": "For ordinary owners, multiply Idaho median owner value by aggregate taxes paid divided by aggregate owner value. Renters pay zero direct property tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p826-id-eligibility.txt",
+      "line": "Property Tax Reduction, 2026 owner, primary residence and one-acre qualifying rules",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the p826 approved one-acre homestead with $200,000 taxable after homeowner relief, 10 mills and $15,000 prior qualifying net income. Apply the award once to the parcel bill.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p826-id-ptr.txt",
+      "line": "2026 table, $0 to $15,750 qualifying net income, $1,500 maximum benefit"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "2025 Schedule A optional sales tax table, Idaho 6.00% heading and family-size cells",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the applicable size and receipts band, including gross Social Security and taxable pension receipts. Scale the 2025 table amount by 6.03% / 6.00% for the 2026 benchmark.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "January 2026 table, Idaho row, 6.03% combined"
+    },
+    {
+      "fields": ["sales", "income_tax", "employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-kff.txt",
+      "line": "Worker contributions for single and family coverage, used where the profile has no premium override"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "VM-2, Idaho row, rural and urban mileage by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "VM-4 rural and urban sheets, Idaho row, passenger-car and light-truck shares"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "DL-201, Idaho row, 1,416,161 licensed drivers in 2024"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "2023 cars and light trucks, fleet counts, travel and gasoline consumption",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the distance-weighted 9.0 L/100 km proxy to passenger miles per licensed driver, one driver per launch adult. Assume full pass-through of the transfer fee.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "January and July 2026, federal gasoline E4 and Idaho gasoline D21"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-w-id-fuel.txt",
+      "line": "Gasoline tax of $0.32 and petroleum transfer fee of $0.01 per gallon"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund"
+      ],
+      "file": "p4-w-id-local-powers.txt",
+      "line": "Idaho Code §50-301 corporate and local self-government powers, read with the West local tax inventory",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use zero county and city wage charges and zero local income-tax refunds for both launch views under the regional inventory.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["id-employee-payroll-zero"],
+      "file": "p4-w-id-ui.txt",
+      "line": "Idaho Department of Labor, UI funded through employer taxes"
+    },
+    {
+      "fields": ["id-employee-payroll-zero"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "U.S. DOL Temporary Disability Insurance, employee program inventory",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use zero additional statutory employee payroll under the ordinary worker assumptions and the regional inventory.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["income_tax", "state_income_tax"],
+      "file": "p791-irs-915.txt",
+      "line": "Worksheet 1, single and joint taxable Social Security"
+    },
+    {
+      "fields": ["income_tax", "state_income_tax"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Rev. Proc. 2025-32, 2026 rates and basic standard deductions"
+    },
+    {
+      "fields": ["income_tax", "state_income_tax"],
+      "file": "p672-standard-deduction.txt",
+      "line": "2026 additional standard deduction for age or blindness"
+    },
+    {
+      "fields": ["income_tax", "state_income_tax"],
+      "file": "p672-schedule-1a.txt",
+      "line": "Part V, enhanced senior deduction and AGI phaseout"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-w-id-return.txt",
+      "line": "Form 40, age and blindness boxes, standard deduction and enhanced senior deduction"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-w-id-care-credits.txt",
+      "line": "Form 39R Part B, subtraction for taxable Social Security and qualified retirement benefits"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p826-id-pension.txt",
+      "line": "Idaho Code §63-3022A, qualifying retirement benefits and applicable offsets for senior recipients"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-w-id-tax-law.txt",
+      "line": "Idaho Code §63-3024, 5.3% rate, zero bracket and indexing of bracket thresholds"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-w-id-building-law.txt",
+      "line": "Idaho Code §63-3082, $10 permanent building fund charge per return"
+    },
+    {
+      "fields": ["state_income_tax", "state_refundable_credits"],
+      "file": "p4-w-id-food.txt",
+      "line": "Idaho Code §63-3024A, $155 flat food credit and eligible months",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume twelve eligible months per launch claimant, no SNAP or incarceration and use of the flat credit. Senior profiles have no deductible Part B premiums.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "2026 employee Social Security and Medicare wage taxes"
+    }
+  ],
+  "probes": [
+    {
+      "id": "ID/single-senior-retired/owner",
+      "source": {
+        "file": "p826-id-ptr.txt",
+        "line": "2026 first income band through $15,750, $1,500 reduction"
+      },
+      "calculation": "The single age-70 owner has $20,000 of ordinary private pension and $24,000 gross Social Security. Half the benefits plus pension is $32,000. Pub. 915 gives 50% × ($32,000 − $25,000) = $3,500 taxable. Federal AGI of $23,500 is absorbed by the $16,100 standard, $2,050 age increment and $6,000 enhanced senior deduction. Idaho Form 39R removes the $3,500 taxable Social Security and the private pension stays in income. The $18,150 standard and $6,000 enhanced deductions absorb the $20,000 remaining. The $10 building charge less the $155 food credit gives −$145 net state tax. The approved owner bill is $200,000 × 0.010 − $1,500 = $500 at $15,000 of prior qualifying income. At $44,000 of gross receipts the one-person sales cell is $818 × 6.03 / 6.00 = $822.09. FHWA road-class shares give 17,523.7964 million passenger miles. Divide by 1,416,161 drivers and convert at 9.0 L/100 km to 473.4715 gallons. Fuel adds $87.1188 federal and $156.2456 state. Wages, both local charges and employee payroll are zero. The signed sum is −$145 + $500 + $822.09 + $87.1188 + $156.2456 = $1,420.4544. For the separate working joint owner in p826, the same deduction treatment leaves $55,000 − $33,850 − $6,000 − $9,876 = $5,274 subject to Idaho's 5.3% rate. The rounded $280 plus $10 less two $155 food credits gives −$20.00 state tax.",
+      "signedUSD": 1420.4544
+    }
+  ],
+  "digest": "7e4ee03ee70bd851360d37a6697e96368d5669e55afd9e7c900df671725ed49f"
+}
