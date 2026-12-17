@@ -1,0 +1,54 @@
+{
+  "launch": [
+    { "profile": "single-high-itemizing", "tenure": "owner", "state": 8919, "aligned": 83528.13, "home": 86885.24 },
+    { "profile": "single-high-itemizing", "tenure": "renter", "state": 9794, "aligned": 91328.4, "home": 94537.4 },
+    { "profile": "mfj-high-itemizing", "tenure": "owner", "state": 13256, "aligned": 118026.88, "home": 123654.98 },
+    { "profile": "mfj-high-itemizing", "tenure": "renter", "state": 14516, "aligned": 126273.52, "home": 131901.62 }
+  ],
+  "edits": [
+    { "profile": "single", "tenure": "owner", "state": 1772, "home": 14675.52 },
+    { "profile": "single", "tenure": "renter", "state": 1772, "home": 12897.95 },
+    { "profile": "mfj-two-children", "tenure": "owner", "state": 2975, "home": 17251.62 },
+    { "profile": "mfj-two-children", "tenure": "renter", "state": 2975, "home": 15474.05 }
+  ],
+  "highIncome": {
+    "wages": 900000,
+    "gifts": 100000,
+    "deduction": 90338,
+    "state": 28338,
+    "federal": 252032.25,
+    "aligned": 311159.25,
+    "home": 325970.04
+  },
+  "unevenIncome": {
+    "wages": [750000, 250000],
+    "gifts": 160000,
+    "filing": "separate-on-one-return",
+    "deductions": [109966, 38750],
+    "state": 29795,
+    "federal": 234414.5,
+    "aligned": 308337.5,
+    "home": 324793.93
+  },
+  "limits": [
+    { "agi": 100000, "gift": 0, "allowed": 0 },
+    { "agi": 100000, "gift": 499, "allowed": 0 },
+    { "agi": 100000, "gift": 500, "allowed": 0 },
+    { "agi": 100000, "gift": 501, "allowed": 1 },
+    { "agi": 100000, "gift": 59999, "allowed": 59499 },
+    { "agi": 100000, "gift": 60000, "allowed": 59500 },
+    { "agi": 100000, "gift": 60001, "allowed": 59500 },
+    { "agi": 100099, "gift": 8000, "allowed": 7500 },
+    { "agi": 100100, "gift": 8000, "allowed": 7500 },
+    { "agi": 100101, "gift": 8000, "allowed": 7499 },
+    { "agi": 100006, "gift": 4400.53, "allowed": 3901 },
+    { "agi": 100014, "gift": 4400.57, "allowed": 3901 },
+    { "agi": 100004, "gift": 500.52, "allowed": 1 },
+    { "agi": 100100, "gift": 75000, "allowed": 59560 }
+  ],
+  "split": [
+    { "gift": 600, "joint": 0, "shares": [0, 0] },
+    { "gift": 10602, "joint": 10002, "shares": [7502, 2501] },
+    { "gift": 75000, "joint": 71400, "shares": [53550, 17850] }
+  ]
+}
