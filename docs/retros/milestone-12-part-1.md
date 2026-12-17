@@ -88,7 +88,7 @@ Local base merges are excluded. The six superseded runs do not establish how muc
 The final updates on those PRs and the sole update on #937 reached merge. The other six updates were
 four on Complex PRs (#934 and #938) and two on generated-evidence PRs (#919 and #931).
 
-## Three proposed changes
+## Proposed changes
 
 1. **Pair Complex research at dispatch.** Both evidence-only Complex PRs (#934 and #938) got one first-round
    verdict each. Clarify research coverage in [the pairing rule](../../AGENTS.md#models-and-effort).
@@ -98,6 +98,9 @@ four on Complex PRs (#934 and #938) and two on generated-evidence PRs (#919 and 
 3. **Refresh one ordinary queued PR at a time.** Four of seven ordinary updates triggered superseded CI.
    Follow the [merge procedure](../agents/merge.md#merge-queue) until merge or a stalled refresh. Compare
    superseded runs and merge time for the same ordinary queue next retro.
+4. **Log every paired review as an experiment.** Added at the user's request after the cutoff, lifting the cap.
+   The #963 and #966 Sol xhigh + Astra high pairs ran after `astra-pair-01` closed and went untagged until
+   back-filled. Tag each arm at dispatch in the [orchestrator rules](../agents/orchestrator.md).
 
 [883]: https://github.com/yuorme/tax-visualizer/actions/runs/49836490609
 [919]: https://github.com/yuorme/tax-visualizer/actions/runs/49910787373
