@@ -1,0 +1,269 @@
+{
+  "year": 2026,
+  "state": "AZ",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "hand.csv",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Arizona | 2 | 5.60%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Reuse 2025 IRS Schedule A spending cells for 2026. Divide the household income and family-size cell by the table rate.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Arizona | 5.60% | 28 | 2.92% | 5.30% | 8.52% | 11",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the January 2026 state and population-weighted local rate of 8.52% as a full-year statewide proxy.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-fed-kff.txt",
+      "line": "for covered workers are $1,672 for single\ncoverage and $7,471 for family coverage",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Ordinary workers use the 2026 national survey average Section 125 contribution absent overrides.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US04|427600|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the 2025 ACS aggregate owner tax-to-value ratio to the 2025 ACS median owner value for an ordinary 2026 parcel. Renters pay zero direct property tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US04|4580250300|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US04|1052726931600|"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Arizona | 8,283",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Weight 2024 road mileage by VM-4 light-duty vehicle shares. Divide by licensed drivers and use one driver per launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Arizona | 0.40 | 52.99 | 16.51"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Arizona | 0.72 | 63.00 | 20.88"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Arizona | 308,319"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 9.1",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Travel-weight the Canadian 2024 passenger car and light-truck efficiency rates to 9.0 L per 100 km.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "3.785"
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "D11=0.19"
+    },
+    {
+      "fields": ["property"],
+      "file": "p826-az-freeze.txt",
+      "line": "apply to the county assessor for a property valuation protection option",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the approved two-roll p826 senior parcel at $20,000 taxable value and 80 mills.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund"
+      ],
+      "file": "p4-w-az-local.txt",
+      "line": "a county, city, town or other political subdivision of this state shall not levy an income tax"
+    },
+    {
+      "fields": ["az-employee-payroll-zero"],
+      "file": "p4-w-az-payroll.txt",
+      "line": "No employer shall directly or indirectly make, require or accept a deduction from wages"
+    },
+    {
+      "fields": ["az-employee-payroll-zero"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "Currently, six states operate TDI programs"
+    },
+    {
+      "fields": ["az-employee-payroll-zero"],
+      "file": "p4-mw-leave-inventory.txt",
+      "line": "State-Run Family Leave, Medical Leave, and Temporary Disability",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Ordinary private employment has no mandatory worker leave, disability or transit charge in the program inventories.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["az-care-expenses", "az-care-subtraction", "review-az-care"],
+      "file": "p4-w-az-subtractions-law.txt",
+      "line": "the amount of child and dependent care expenses for a qualifying individual"
+    },
+    {
+      "fields": ["az-federal-care-credit"],
+      "file": "p4-fed-irs-2441-draft-instructions.txt",
+      "line": "Credit Limit Worksheet"
+    },
+    {
+      "fields": ["az-federal-care-credit"],
+      "file": "p672-tax-table.txt",
+      "line": "10,350 10,400"
+    },
+    {
+      "fields": ["az-dependent-credit", "review-az-care"],
+      "file": "p736-az-ga-az140.txt",
+      "line": "Dependent tax credit: $125 per dependent under 17"
+    },
+    {
+      "fields": ["review-az-care"],
+      "file": "p736-az-ga-az140.txt",
+      "line": "Standard deductions: single $16,100; married filing jointly $32,200; head of household $24,150."
+    },
+    {
+      "fields": ["review-az-care"],
+      "file": "p736-az-ga-az140.txt",
+      "line": "Multiply line 45 by 2.5% (.025)"
+    },
+    {
+      "fields": ["az-increased-excise-credit"],
+      "file": "p4-w-az-excise-credit.txt",
+      "line": "Twenty-five thousand dollars or less"
+    },
+    {
+      "fields": ["az-property-refund"],
+      "file": "p826-az-ptc.txt",
+      "line": "5,500"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "1.609"
+    }
+  ],
+  "probes": [
+    {
+      "id": "AZ/single-senior-retired/owner",
+      "source": {
+        "file": "p826-az-freeze.txt",
+        "line": "apply to the county assessor for a property valuation protection option"
+      },
+      "calculation": "Zero federal, FICA, state tax, refund and local/employee charges. IRS cell 578 × 8.52 / 5.60 + 20,000 × .080 + 74.0623 federal fuel + 76.4774 AZ fuel.",
+      "signedUSD": 2629.9254
+    }
+  ],
+  "findings": [
+    {
+      "id": "AZ/hoh-child-care/owner",
+      "view": "aligned",
+      "finding": "az-dependent-care-ceiling",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/az/tax/income/subtractions/az_dependent_care_expense_subtraction.py#L24",
+      "publisher": {
+        "file": "p4-w-az-subtractions-law.txt",
+        "line": "the amount of child and dependent care expenses for a qualifying individual"
+      },
+      "calculation": "Form 2441 credit 1,038; Arizona subtracts 6,000 − 1,038 = 4,962. Form 140 rounds (34,529 − 4,962 − 24,150) × .025, then subtracts 125, producing 10 net state tax. PE used only the federal expense ceiling of 3,000.",
+      "modeled": 85.4225,
+      "replacement": "review-az-care",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/804#issuecomment-7668775205"
+    },
+    {
+      "id": "AZ/hoh-child-care/renter",
+      "view": "aligned",
+      "finding": "az-dependent-care-ceiling",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/az/tax/income/subtractions/az_dependent_care_expense_subtraction.py#L24",
+      "publisher": {
+        "file": "p4-w-az-subtractions-law.txt",
+        "line": "the amount of child and dependent care expenses for a qualifying individual"
+      },
+      "calculation": "Form 2441 credit 1,038; Arizona subtracts 6,000 − 1,038 = 4,962. Form 140 rounds (34,529 − 4,962 − 24,150) × .025, then subtracts 125, producing 10 net state tax. PE used only the federal expense ceiling of 3,000.",
+      "modeled": 85.4225,
+      "replacement": "review-az-care",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/804#issuecomment-7668775205"
+    },
+    {
+      "id": "AZ/mfj-child-care/owner",
+      "view": "aligned",
+      "finding": "az-dependent-care-ceiling",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/az/tax/income/subtractions/az_dependent_care_expense_subtraction.py#L24",
+      "publisher": {
+        "file": "p4-w-az-subtractions-law.txt",
+        "line": "the amount of child and dependent care expenses for a qualifying individual"
+      },
+      "calculation": "Form 2441 credit 2,100; Arizona subtracts 12,000 − 2,100 = 9,900. Form 140 rounds (102,529 − 9,900 − 32,200) × .025, then subtracts 250, producing 1,261 net state tax. PE used only the federal expense ceiling of 6,000.",
+      "modeled": 1410.725,
+      "replacement": "review-az-care",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/804#issuecomment-7668775205"
+    },
+    {
+      "id": "AZ/mfj-child-care/renter",
+      "view": "aligned",
+      "finding": "az-dependent-care-ceiling",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/az/tax/income/subtractions/az_dependent_care_expense_subtraction.py#L24",
+      "publisher": {
+        "file": "p4-w-az-subtractions-law.txt",
+        "line": "the amount of child and dependent care expenses for a qualifying individual"
+      },
+      "calculation": "Form 2441 credit 2,100; Arizona subtracts 12,000 − 2,100 = 9,900. Form 140 rounds (102,529 − 9,900 − 32,200) × .025, then subtracts 250, producing 1,261 net state tax. PE used only the federal expense ceiling of 6,000.",
+      "modeled": 1410.725,
+      "replacement": "review-az-care",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/804#issuecomment-7668775205"
+    }
+  ],
+  "digest": "d744bb44b1f4f340af39c429539c18426a403f6ab2aeea21d314adeb48677d8d"
+}
