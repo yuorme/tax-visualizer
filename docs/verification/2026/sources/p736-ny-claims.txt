@@ -1,0 +1,56 @@
+Publisher: New York State Department of Taxation and Finance
+Retrieved: 2026-12-16
+Selected figures and line descriptions. Dollar limits are annual except as noted.
+
+2026 IT-216, Claim for Child and Dependent Care Credit, pages 1-2
+https://www.tax.ny.gov/pdf/2026/inc/it216_2026_fill_in.pdf
+SHA-256 of the original: 2fc7b153f5e9dc8b2ece9e4e059a3a2a0147a9898a6fa4c912e15573a75bb9ba
+Lines 1-6. Limit the expense total to 3,000 / 6,000 / 7,500 / 8,500 / 9,000
+for 1 / 2 / 3 / 4 / 5+ qualifying people and to both earned incomes.
+Lines 7-10. NY AGI above 15,000 times 0.0000025, rounded to four decimals,
+reduces 0.55 to a minimum of 0.04. At or below 15,000 use 0.55.
+Lines 11 and 16. Multiply line 6 by the rate. Through 750,000 NY AGI
+this product is the state award.
+Lines 17-21. City award uses the share of expenses for children under four.
+
+2026 IT-216-I, updated December 11
+https://www.tax.ny.gov/forms/html-instructions/2026/it/it216i-2026.htm
+SHA-256 of the original: 3eaaf51f71c93c7b5d2ceb86052810490a0861984d674d0b2d487f852770ec09
+Who qualifies, Definitions, lines B, 1, 4-5 and 20-21. The resident filer
+directly pays unreimbursed qualifying care for work or full-time school.
+Identify the provider. Include eligible individuals with no payments.
+For ordinary dependent children, require over half-year residence, under
+13 at year end, and US citizenship, nationality or an IRS-issued ITIN.
+Exclude overnight or primarily educational out-of-home services, third-party
+payments and ineligible related providers. A nonjoint filer repeats earnings
+on line 5. Either nonpositive income stops the claim. The city additionally
+requires city residence, FAGI at most 30,000 and a qualifying person under four
+at December 31. The full-year city credit is refundable.
+
+2026 IT-213, Claim for Empire State Child Credit, Part 1
+https://www.tax.ny.gov/pdf/2026/inc/it213_2026_fill_in.pdf
+SHA-256 of the original: 116022c435922156b6dc4959be812e922b4982fdb5e44baf6dc0e54edd381329
+Lines 1-5. Under four 1,000 each. Ages four through sixteen 500 each.
+Lines 6-9. Drop federal AGI to complete thousands. Reduce the credit by
+1.65% of excess above 110,000 joint or 75,000 single/head, with zero floor.
+
+2026 IT-213-I, General information and lines 6 and 9
+https://www.tax.ny.gov/forms/html-instructions/2026/it/it213i-2026.htm
+SHA-256 of the original: 232c4405ac6b6ba9a14c6482028bdc143c854928144040d35a7e70a0c630811c
+Full-year residents. Test relationship, over half-year residence, age at
+December 31, support, joint return exception and US citizenship, nationality
+or ITIN. Report the positive amount on IT-201 line 63.
+
+Real property tax credit, Who is eligible
+https://www.tax.ny.gov/pit/credits/real_property_tax_credit.htm
+SHA-256 of the original: 7dc0234e51667f18e209854f63784b903c5daa6f8b742baede719ba14c6fa760
+FAGI limit 18,000. All real property at most 85,000. Average adjusted
+monthly rent at most 450, excluding heat, gas, electricity, furnishings and board.
+
+Publisher: New York State Workers' Compensation Board
+Retrieved: 2026-12-16
+Disability Benefits and Paid Family Leave Insurance, employee contributions
+https://www.wcb.ny.gov/content/main/DisabilityBenefits/employer-disability-benefits.jsp
+SHA-256 of the original: 30f60fa74512c1a2e104db309de753c33d17cc44187139c07888c691690aacd7
+The employer may collect separate disability and paid family leave contributions
+by payroll deduction. Collection is optional for the employer.
