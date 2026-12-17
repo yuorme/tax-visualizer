@@ -14,12 +14,20 @@ const commit = ref => git("rev-parse", "--verify", "--end-of-options", `${ref}^{
 const changedPaths = (...refs) => paths(git("diff", "--no-renames", "--name-only", "-z", ...refs, "--"));
 const sha = value => typeof value === "string" && /^[a-f0-9]{40}$/.test(value);
 
-// Change ownership follows the country module, data loader and test directories. Unlisted paths are shared.
+// These US captures use descriptive names outside the phase-prefix convention.
+const namedUsCaptures = new Set(
+  ["ma-form-1-2025.txt", "wi-limited-workbook.txt", "wi-pease-index.txt", "wi-rent-certificate.txt"].map(file =>
+    ["docs", "verification", "2026", "sources", file].join("/"),
+  ),
+);
+
+// Change ownership follows the country module, data, tooling and test directories. Unlisted paths are shared.
 function pathScope(file) {
   if (/^(?:[^/]+|docs\/.+|\.claude\/agents\/[^/]+)\.md$/s.test(file)) return "docs";
-  if (/^(?:src|tests|data)\/us\//.test(file)) return "us";
+  if (/^(?:src|tests(?:\/reference)?|data|scripts)\/us\//.test(file)) return "us";
   // US source captures use an issue or phase prefix such as p624-, p4-mw-, or p3a-.
   if (/^docs\/verification\/\d{4}\/sources\/p\d[^/]*$/.test(file)) return "us";
+  if (namedUsCaptures.has(file)) return "us";
   if (/^tests\/(?:check-scope|test-shards)\.test\.ts$/.test(file)) return "shared";
   if (
     /^(?:src\/(?:engine|canada|ui)|tests\/(?:golden|reference|e2e))\//.test(file) ||
