@@ -6,8 +6,12 @@
     "titleIII500": { "credit": 904, "total": 11615.89 }
   },
   "combinedRanges": {
+    "student": { "high": 1221.9125, "low": 1202.9125, "basis": [1250, 1260], "line21": [140, 141] },
     "pensionElc": { "high": 193, "low": 177 },
-    "filedBill": { "highDC": 3326, "lowDC": 3313 }
+    "studentBill": { "high": 1222.9125, "low": 1207.9125 },
+    "filedBill": { "highDC": 3326, "lowDC": 3313 },
+    "disability": { "exempt": 9551.1475, "low": 9536.1475 },
+    "sales": { "high": 49.3, "low": 36.3 }
   },
   "materiality": {
     "wholeDollar15": { "credit": 0, "total": 9551.9125, "confirmedCredit": 15, "confirmedTotal": 9536.9125 },

@@ -23,6 +23,27 @@ const saved = (s: UsScenario) => parseScenario(JSON.parse(JSON.stringify(s)));
 const cents = (n: number | null) => Number(n?.toFixed(2));
 const credits = createStateCreditCalculator({ federalData: year.federal });
 
+function studentLease(monthlyQualifyingRent = 840) {
+  const s = household("US-DC", {
+    wages: [50015, 10],
+    status: "married-filing-jointly",
+    dependents: [child(8)],
+    entries: { monthlyQualifyingRent, qualifyingRentMonths: 12 },
+    overrides: { dcScheduleH: { eligibleClaimantIds: ["adult-0"] } },
+  });
+  s.filingUnit.adults[1].careFullTimeStudent = true;
+  s.filingUnit.dependentCare = {
+    persons: [{ personId: "child-8", ageAtCare: 8, netExpenses: 1300 }],
+    deemedEarningsMonths: [1, 2, 3, 4, 5].map(month => ({
+      workerId: "adult-1",
+      month,
+      reason: "student",
+      ...(month < 5 && { actualEarnedIncome: 0 }),
+    })),
+  };
+  return s;
+}
+
 function pensionWithCare() {
   const s = household("US-DC", {
     wages: [25000, 26775],
@@ -129,6 +150,27 @@ function dcRenter(
   return parseScenario(s);
 }
 
+test("DC combined household range includes student pay, federal care, line 21 and H", () => {
+  const s = studentLease();
+  const expected = golden.combinedRanges.student;
+  for (const [i, total] of [expected.high, expected.low].entries()) {
+    const known = saved(s);
+    const months = known.filingUnit.dependentCare?.deemedEarningsMonths;
+    assert.ok(months && known.homeOverrides?.dcScheduleH);
+    months[4].actualEarnedIncome = i ? 0 : 10;
+    known.homeOverrides.dcScheduleH.taxablePrivateRental = !!i;
+    known.homeOverrides.dcScheduleH.annualRentalSupplement = 0;
+    const row = complete(known, dcOnly);
+    near(row.bar.tax.netYearlyTax, total, "student endpoints");
+    assert.equal(row.income.federal.additionalLines.careExpenseBasis, expected.basis[i]);
+    assert.equal(row.credit("dc-dependent-care"), expected.line21[i]);
+    assert.equal(row.credit("dc-schedule-h"), i ? 15 : 0);
+  }
+  assertGap(s, "deemedEarningsMonths");
+  s.housingSubsidyStatus = "unsubsidized";
+  near(complete(s, dcOnly).bar.tax.netYearlyTax, expected.high - 15, "only care uncertain");
+});
+
 test("DC combined filed range includes pension and ELC even with zero H", () => {
   const s = pensionWithCare();
   const expected = golden.combinedRanges.pensionElc;
@@ -159,6 +201,28 @@ test("DC combined filed range includes pension and ELC even with zero H", () => 
   assert.equal(filedScheduleH(s), "annualQualifyingPension");
 });
 
+test("DC combined household cutoff at $15.00 and $15.01 with care, lease and former bill", () => {
+  const s = studentLease(838);
+  assert.ok(s.homeOverrides?.dcScheduleH);
+  Object.assign(s.homeOverrides.dcScheduleH, { finalDcRentalMonths: 6, priorDcOwnerMonths: 6 });
+  Object.assign(s.homeOverrides, {
+    annualPropertyBill: 1,
+    propertyReliefAlreadyIncluded: false,
+    dcDisabledOwner: true,
+    dcDisabilityClaimants: [],
+  });
+  s.household.qualifyingRentMonths = 6;
+  near(complete(saved(s), dcOnly).bar.tax.netYearlyTax, golden.combinedRanges.studentBill.high, "exact $15");
+  s.homeOverrides.annualPropertyBill = 1.01;
+  assertGap(s, "annualPropertyBill");
+  s.homeOverrides.annualPropertyBill = 0;
+  s.housingSubsidyStatus = "unsubsidized";
+  const months = s.filingUnit.dependentCare?.deemedEarningsMonths;
+  assert.ok(months);
+  months[4].actualEarnedIncome = 0;
+  near(complete(saved(s), dcOnly).bar.tax.netYearlyTax, golden.combinedRanges.studentBill.low, "low endpoint");
+});
+
 function formerOwner() {
   const s = dcRenter(80050, 1006, {
     age: 70,
@@ -185,6 +249,61 @@ test("DC combined filed cutoff at $15.00 and $15.01 with Schedule H and former b
   assert.equal(over.gaps[0].path, "annualPropertyBill");
   direct.jurisdictionInputs.propertyReliefAlreadyIncluded = true;
   assert.equal(priceFiled(direct).status, "complete");
+});
+
+test("DC combined household inputs preserve the gross former bill for a filed D-40", () => {
+  const s = formerOwner();
+  const high = filedReturn(s);
+  assert.equal(high.status, "complete");
+  assert.equal(high.value.netIncomeTax, golden.combinedRanges.filedBill.highDC);
+  s.homeOverrides.annualPropertyBill = 2.01;
+  assert.equal(filedScheduleH(s), "annualPropertyBill");
+  s.homeOverrides.propertyReliefAlreadyIncluded = true;
+  assert.equal(filedScheduleH(s), 0);
+  s.homeOverrides.annualPropertyBill = 0;
+  s.housingSubsidyStatus = "unsubsidized";
+  const low = filedReturn(s);
+  assert.equal(low.status, "complete");
+  assert.equal(low.value.netIncomeTax, golden.combinedRanges.filedBill.lowDC);
+});
+
+test("DC combined household range includes disability payroll and H", () => {
+  const s = dcRenter(50015, 840, { months: 12, pension: 10 });
+  s.filingUnit.adults[0].disabilityLine1h = 10;
+  assertGap(s, "disabilityPayrollExempt");
+  s.filingUnit.adults[0].disabilityPayrollExempt = true;
+  near(complete(s, dcOnly).bar.tax.netYearlyTax, golden.combinedRanges.disability.exempt, "exempt payroll");
+  s.housingSubsidyStatus = "unsubsidized";
+  near(complete(s, dcOnly).bar.tax.netYearlyTax, golden.combinedRanges.disability.low, "exempt and H");
+});
+
+test("DC combined household compares IRS sales cells and H using one signed total", () => {
+  const s = dcRenter(19000, 238.33, { months: 12 });
+  delete s.household.annualTaxableSpending;
+  s.homeOverrides = { home: "US-DC", year: s.year, combinedSalesPercent: 0.6 };
+  s.filingUnit.adults[0].railroadEquivalentBenefits = { gross: 1000, taxable: 0 };
+  s.filingUnit.excessBenefitRepayment = { includedInPriorIncome: 0 };
+  const high = complete(saved(s), dcOnly);
+  near(high.tax("sales"), golden.combinedRanges.sales.high, "higher cell");
+  s.household.monthlyQualifyingRent = 238.75;
+  assertGap(s, "annualTaxableSpending");
+  s.filingUnit.adults[0].railroadEquivalentBenefits.nontaxable = 0;
+  s.housingSubsidyStatus = "unsubsidized";
+  const low = complete(saved(s), dcOnly);
+  near(low.tax("sales"), golden.combinedRanges.sales.low, "lower cell");
+  assert.equal(low.credit("dc-schedule-h"), 3);
+  near((high.bar.tax.netYearlyTax ?? 0) - (low.bar.tax.netYearlyTax ?? 0), 16, "sales and H");
+});
+
+test("DC combined household includes the zero ELC endpoint when the default pays", () => {
+  const s = pensionWithCare();
+  s.filingUnit.dependents[0].age = 2;
+  assert.ok(s.filingUnit.dependentCare);
+  s.filingUnit.dependentCare.persons[0].ageAtCare = 2;
+  assertGap(s, "annualQualifyingPension");
+  assert.equal(filedScheduleH(s), "annualQualifyingPension");
+  s.filingUnit.adults[1].dcGovernmentSurvivorBenefits = 0;
+  assert.equal(complete(s, dcOnly).credit("dc-keeping-child-care-affordable-credit"), 1);
 });
 
 test("DC combined filed range includes partial line 21 and ELC with fixed pension and H", () => {

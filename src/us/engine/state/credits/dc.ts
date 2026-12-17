@@ -1,12 +1,15 @@
 import materiality from "../../../../../data/us/materiality.json" with { type: "json" };
 import { attainedAge, outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
 import type { StateBaseInput } from "../../../contracts/stages.ts";
-import type { Evidence } from "../../../contracts/values.ts";
+import type { Covered, Evidence } from "../../../contracts/values.ts";
+import type { dcElectionRange } from "../../defaults/resolve.ts";
 import { type Fields, program as federalProgram, type Program } from "../../federal/parameters.ts";
+import { calculateFederalPayroll } from "../../federal/payroll.ts";
 import { earnedIncomeCredit, eitcTableAmount } from "../../federal/tables.ts";
+import type { ScoredElection, selectElection } from "../../household/elections.ts";
 import { decimalProduct, decimalSum } from "../../wage-arithmetic.ts";
 import { pilotRules } from "../base/pilot.ts";
-import { dcIncomeBounds } from "../dc/income.ts";
+import { dcIncomeBounds, disabilityGap, pensionGap } from "../dc/income.ts";
 import { dcBillReason, needsDcNetBill } from "../dc/property.ts";
 import { roundProduct } from "../federal-deduction/rounding.ts";
 import { calculateStateSchedule } from "../schedules/index.ts";
@@ -332,6 +335,10 @@ function filedCareRange(env: CreditEnvironment) {
 // resolved housing question cannot short-circuit the other credits or the Schedule I alternatives.
 function checkDistrictRange(env: CreditEnvironment, housing: Program, award: HousingAward) {
   const { input } = env;
+  const housingSpread = (award.maximum ?? award.amount) - award.amount;
+  // A fixed H cannot widen the household election range. Avoid attributing unrelated
+  // child-care sources to it. Filed returns still need the complete comparison below.
+  if (input.federalCareSource === "household" && !housingSpread) return;
   const elc = itemizationCredit(
     input.data.incomeTax.credits,
     "dc-keeping-child-care-affordable-credit-v1",
@@ -340,7 +347,6 @@ function checkDistrictRange(env: CreditEnvironment, housing: Program, award: Hou
   const care = (base: CreditInput["base"]) =>
     elc && env.entitlements.has(elc.program) ? scheduleElc({ ...input, base }, elc.params) : { minimum: 0, maximum: 0 };
   const current = care(input.base);
-  const housingSpread = (award.maximum ?? award.amount) - award.amount;
   if (award.error && housingSpread + current.maximum - current.minimum > materiality.annualTaxUsd) throw award.error;
 
   // Household candidates have their own complete election scores. A filed D-40 holds the federal
@@ -355,7 +361,9 @@ function checkDistrictRange(env: CreditEnvironment, housing: Program, award: Hou
     bill.status === "available" &&
     bill.origin === "User-entered" &&
     bill.value > 0 &&
-    !input.jurisdictionInputs.propertyReliefAlreadyIncluded &&
+    // A direct filer can replace the resolved bill with a different, confirmed net payment.
+    (!input.jurisdictionInputs.propertyReliefAlreadyIncluded ||
+      ("dcGrossBill" in input.jurisdictionInputs && input.jurisdictionInputs.dcGrossBill === bill.value)) &&
     (input.jurisdictionInputs.dcDisabledOwner || input.filingUnit.adults.some(outsideWorkingAgeCoverage))
   ) {
     variants.push(
@@ -413,6 +421,105 @@ function checkDistrictRange(env: CreditEnvironment, housing: Program, award: Hou
       );
     }
   }
+}
+
+type ElectionInputs = Parameters<typeof selectElection>[0];
+
+function districtGap({ jurisdictionInputs: state, quantities, scenario }: ElectionInputs) {
+  if ("dcGrossBill" in state && state.annualOwnerTax.status === "available" && !state.annualOwnerTax.value)
+    return { path: "annualPropertyBill", reason: dcBillReason };
+  if (state.pensionFullyExempt) return pensionGap;
+  if (
+    Array.isArray(state.dcDisabilityClaimants) &&
+    state.dcDisabilityClaimants.length &&
+    !Array.isArray(scenario.homeOverrides?.dcDisabilityClaimants)
+  )
+    return disabilityGap;
+  if (quantities.spendingRange)
+    return { path: "annualTaxableSpending", reason: "Confirm annual spending or the benefit split (#788)" };
+  return {
+    path: "deemedEarningsMonths",
+    reason: "Complete the monthly earnings for the dependent care credit (#669)",
+  };
+}
+
+// The outer household loops vary payroll, Schedule I and the net bill. Within each such
+// trial, compare the winning return at every care basis and each refundable-credit endpoint.
+// Never use a losing election or add an independently computed care spread to a winner.
+export function dcHouseholdElection(
+  inputs: ElectionInputs,
+  range: ReturnType<typeof dcElectionRange>,
+  price: (inputs: ElectionInputs, recordMinimum?: (score: number) => void) => Covered<ScoredElection>,
+): Covered<ScoredElection> {
+  const { jurisdictionInputs: state, quantities, scenario, data, federalData, workers } = inputs;
+  if (
+    data.housingCredits.status !== "available" ||
+    !data.housingCredits.programs.some(p => p.program === "dc-schedule-h-v2")
+  )
+    return price(inputs);
+  const unit = scenario.filingUnit;
+  const bill = state.annualOwnerTax.status === "available" ? state.annualOwnerTax.value : 0;
+  const payroll = range.payroll
+    ? calculateFederalPayroll({ filingUnit: unit, workers, data: federalData }).map(line => line.amount ?? 0)
+    : [];
+  const spending = quantities.spendingRange;
+  const rate = state.combinedSalesPercent;
+  // Retain the IRS heading as a common denominator so an exact materiality tie stays exact.
+  const scale = spending ? decimalProduct(100, spending.headingRate) : 1;
+  const cells = spending && rate.status === "available" ? spending.cells : [0];
+  let commonMinimum: number | undefined;
+  const common = price(inputs, score => {
+    commonMinimum = score;
+  });
+  if (common.status === "incomplete") return common;
+  for (const cell of cells) {
+    const sales = spending && rate.status === "available" ? decimalProduct(cell, rate.value) : 0;
+    const deduction = inputs.eligibleGeneralSalesTax;
+    const trial =
+      spending && deduction.status === "available" && deduction.origin === "Default"
+        ? { ...inputs, eligibleGeneralSalesTax: { ...deduction, value: sales / scale } }
+        : inputs;
+    const include = (score: number) => {
+      const total = decimalSum(decimalProduct(decimalSum(score, bill, ...payroll), scale), sales);
+      range.low = Math.min(range.low, total);
+      range.high = Math.max(range.high, total);
+    };
+    let careMinimum = trial === inputs ? commonMinimum : undefined;
+    const election =
+      trial === inputs
+        ? common
+        : price(trial, score => {
+            careMinimum = score;
+          });
+    if (election.status === "incomplete") return election;
+    include(election.value.score);
+    if (careMinimum !== undefined) include(careMinimum);
+    if (!state.dcMaximumScheduleH) {
+      // A missing declaration can leave the January service window in the displayed ELC
+      // amount even though the minimum award is zero.
+      const elc =
+        unit.dependents.some(child => !child.dcChildCare) &&
+        election.value.stateTaxes.some(t =>
+          t.refundableCredits.some(c => c.programId === "dc-keeping-child-care-affordable-credit" && c.amount > 0),
+        );
+      if (elc) {
+        const jurisdictionInputs = { ...state, dcMinimumElc: true };
+        const minimum = price({ ...trial, jurisdictionInputs }, include);
+        if (minimum.status === "incomplete") return minimum;
+        include(minimum.value.score);
+      }
+      // The outer Schedule I / bill loop already requests the maximum when it has alternatives.
+      // Care, payroll and sales can vary even when that loop only visits the common return.
+      if (careMinimum !== undefined || range.payroll || spending) {
+        const maximum = price({ ...trial, jurisdictionInputs: { ...state, dcMaximumScheduleH: true } }, include);
+        if (maximum.status === "incomplete") return maximum;
+        include(maximum.value.score);
+      }
+    }
+    if (decimalSum(range.high, -range.low) > decimalProduct(materiality.annualTaxUsd, scale))
+      return { status: "incomplete", gaps: [districtGap(inputs)] };
+  }
+  return common;
 }
 
 export const districtCredits: CreditRegistry = {
@@ -557,6 +664,7 @@ export const districtCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: ({ input }, { params }) => {
       const award = scheduleElc(input, params);
+      if ("dcMinimumElc" in input.jurisdictionInputs) return { amount: award.minimum };
       return { amount: input.jurisdictionInputs.dcMaximumScheduleH ? award.maximum : award.amount };
     },
   },
