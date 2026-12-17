@@ -44915,6 +44915,16 @@ housingCredits:
             estimated: false
         refundable: true
         rule: SCTC-A tax paid on the first taxable assessment after the homestead exemption, before HEPTC.
+wvServiceFeeWeeks:
+  status: available
+  unit: weeks/year
+  value: 52
+  evidence:
+    basis: derived
+    estimated: true
+    sources: [p4-sa-local-assumptions, p4-sa-wv-huntington]
+    vintage: "2026"
+    derivation: Full-year workers have 52 covered weeks distributed uniformly across the dated municipal fee periods.
 localIncome:
   basicEffectivePercentOfGross:
     evidence:

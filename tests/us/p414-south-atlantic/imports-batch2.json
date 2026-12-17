@@ -24,8 +24,8 @@
     {
       "path": "data/us/2026/south-atlantic/WV.yaml",
       "sha256": "ac4e29c6387a017b4a8b011779205d52e3ccae62f359b89467ef2be647666f11",
-      "productionSha256": "048da69938f61d40f7936112d64a9890904335909712505cb5b68c40e043572f",
-      "change": "#606 review; #764 RECAP care; #857 seniors"
+      "productionSha256": "a93a9d1d4e20b28d18a132190b2a1c8de3f38b43e24d116c5e1c12f87e5b4865",
+      "change": "#606 review; #764 RECAP care; #857 seniors; #945 city worker-weeks"
     },
     {
       "path": "tests/us/p4-sa/inputs/derive/MD-driving.json",
