@@ -1,0 +1,247 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { launchCases } from "../../../../../scripts/us/acceptance/cases.ts";
+import { acceptsRun, captures, parseTable, scoreCase, selected } from "../../../../../scripts/us/acceptance/compare.ts";
+import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
+import { loadYear } from "../../../../../src/us/data/load.ts";
+import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
+import { editedScenario, offered, profileScenario } from "../../../../../src/us/publication/check.ts";
+import { loadProfiles } from "../../../../../src/us/publication/load.ts";
+
+type State = "AL" | "AR";
+const states: State[] = ["AL", "AR"];
+// Published-line reconstruction from AL/worksheet.py. Each row is single owner/renter,
+// then joint owner/renter. Null denotes a profile or tenure for which the edit is absent.
+const signed: Record<string, Record<State, readonly (number | null)[]>> = {
+  "taxable-spending": {
+    AL: [15697.9168, 14839.233, 17738.9702, 16885.2865],
+    AR: [15132.4743, 13975.1079, 16179.8667, 15022.5003],
+  },
+  "sales-rate": {
+    AL: [14041.1668, 13182.483, 16975.4702, 16121.7865],
+    AR: [13392.4743, 12235.1079, 15161.2513, 14003.8849],
+  },
+  "county-rate": {
+    AL: [14670.5819, 13811.8981, 18029.9004, 17176.2166],
+    AR: [14048.5943, 12891.2279, 16254.2421, 15096.8757],
+  },
+  "city-rate": {
+    AL: [14898.1093, 14039.4256, 18410.7795, 17552.0957],
+    AR: [14348.5943, 13191.2279, 16754.2421, 15596.8757],
+  },
+  "charitable-gifts": {
+    AL: [13601.5418, 12742.858, 16481.5002, 15622.8165],
+    AR: [13080.5943, 11968.2279, 14859.2421, 13741.8757],
+  },
+  "medical-expenses": {
+    AL: [13471.5418, 12612.858, 16516.5002, 15662.8165],
+    AR: [13160.5943, 12043.2279, 15180.2421, 14066.8757],
+  },
+  "health-premium": {
+    AL: [14544.3998, 13685.716, 18852.3617, 17998.678],
+    AR: [13920.6377, 12763.2713, 17107.5613, 15950.1948],
+  },
+  "home-value": { AL: [14985.8879, null, 17965.8463, null], AR: [14821.8672, null, 16630.515, null] },
+  "mortgage-interest": { AL: [13163.5418, null, 16331.5002, null], AR: [12797.5943, null, 14840.2421, null] },
+  "property-bill": { AL: [18942.858, null, 21927.8165, null], AR: [18162.2279, null, 20058.8757, null] },
+  "property-bill-before-relief": { AL: [18942.858, null, 21927.8165, null], AR: [18162.2279, null, 20058.8757, null] },
+  "driving-distance": {
+    AL: [14062.3214, 13203.6377, 16719.5311, 15865.8474],
+    AR: [13511.6701, 12354.3037, 15131.302, 13973.9356],
+  },
+  "no-gasoline": {
+    AL: [13778.793, 12920.1093, 16436.0028, 15582.319],
+    AR: [13262.5784, 12105.212, 14882.2103, 13724.8439],
+  },
+  "traditional-401k": {
+    AL: [12383.4968, 11524.813, 13240.6802, 12381.9965],
+    AR: [11791.2712, 10633.9048, 11543.3282, 10385.9618],
+  },
+  "roth-401k": {
+    AL: [14101.5418, 13242.858, 17081.5002, 16227.8165],
+    AR: [13448.5943, 12291.2279, 15254.2421, 14096.8757],
+  },
+  rent: { AL: [null, 13242.858, null, 16227.8165], AR: [null, 12291.2279, null, 14096.8757] },
+  "housing-subsidy": { AL: [null, 13242.858, null, 16227.8165], AR: [null, 12291.2279, null, 14096.8757] },
+  "premium-payer": { AL: [null, null, 17081.5002, 16227.8165], AR: [null, null, 15254.2421, 14096.8757] },
+};
+
+const editProfiles = ["single", "mfj-two-children"];
+const tenures = ["owner", "renter"] as const;
+
+function* editorCases(state: State) {
+  const jurisdiction = `US-${state}` as const;
+  const launch = loadProfiles(2026);
+  assert.deepEqual(launch.editableInputs.profiles, editProfiles);
+  for (const [profileIndex, profileId] of editProfiles.entries()) {
+    const profile = launch.profiles.find(p => p.id === profileId);
+    assert.ok(profile);
+    assert.deepEqual(profile.tenures, tenures);
+    for (const [tenureIndex, tenure] of tenures.entries()) {
+      for (const edit of launch.editableInputs.edits) {
+        const expected = signed[edit.id]?.[state][2 * profileIndex + tenureIndex];
+        const id = `${state}/${profileId}/${tenure}/${edit.id}`;
+        const available = offered(edit, profileId, tenure, jurisdiction);
+        assert.equal(typeof expected === "number", available, id);
+        if (!available) continue;
+        assert.ok(typeof expected === "number", id);
+        const scenario = editedScenario(profileScenario(profile, tenure, jurisdiction), edit);
+        assert.ok(!("invalid" in scenario), id);
+        yield { id, scenario, expected };
+      }
+    }
+  }
+}
+
+if (process.argv.includes("--export-edits")) {
+  for (const state of states)
+    for (const { id, scenario } of editorCases(state)) console.log(JSON.stringify({ id, scenario }));
+} else {
+  const data = loadYear(2026);
+  for (const state of states)
+    test(`${state} signed annual tax matches the independent worksheet after every offered edit`, () => {
+      const jurisdictions = data.jurisdictions.filter(column => column.jurisdiction === `US-${state}`);
+      const cases = [...editorCases(state)];
+      assert.equal(cases.length, 58);
+      for (const { id, scenario, expected } of cases) {
+        const {
+          results: [result],
+        } = calculateHousehold(scenario, { ...data, jurisdictions });
+        assert.equal(result.tax.status, "complete", id);
+        assert.ok(
+          Math.abs(result.tax.netYearlyTax - expected) < 0.01,
+          `${id}: ${result.tax.netYearlyTax.toFixed(4)} actual, ${expected.toFixed(4)} from the worksheet`,
+        );
+      }
+    });
+
+  const launch = loadProfiles(2026);
+  for (const state of states)
+    test(`${state} launch returns, payments, credits and comparison columns`, () => {
+      const home = `US-${state}` as const;
+      const i = data.jurisdictions.findIndex(c => c.jurisdiction === home);
+      const neighbour = data.jurisdictions[i - 1];
+      const selectedStates = new Set([state]);
+      const cases = [...launchCases(selectedStates, launch, data)];
+      const tables = selected(captures(), selectedStates);
+      const evidence = readEvidence(state);
+      tables.hand = parseTable(readFileSync(new URL(`../${state}/hand.csv`, import.meta.url), "utf8"));
+      assert.equal(cases.length, 30);
+      assert.equal(tables.hand.size, 30);
+      assert.equal(evidence.findings.length, state === "AL" ? 4 : 8);
+      for (const sample of cases) {
+        const { profile, tenure } = sample.input;
+        const id = `${state}/${profile}/${tenure}`;
+        const sheet = tables.hand.get(id);
+        assert.ok(sheet, id);
+        const cell = (name: string) => {
+          assert.ok(sheet[name]?.trim(), `${id}/${name}`);
+          return Number(sheet[name]);
+        };
+        const { tax, incomeTax } = sample.result;
+        assert.equal(tax.status, "complete", id);
+        assert.equal(incomeTax.status, "complete", id);
+        const { stateReturn, stateTaxes, estimatedStateLocalIncomeTaxPaid, federal } = incomeTax.value;
+        const near = (actual: number, expected: number, field: string) =>
+          assert.ok(Math.abs(actual - expected) < 0.01, `${id}/${field} expected ${expected}, received ${actual}`);
+        near(estimatedStateLocalIncomeTaxPaid.value, cell("payment"), "payment");
+        near(federal.netIncomeTax, cell("federal-net"), "federal-net");
+        const line = (name: string) => tax.lines.find(l => l.id === name)?.amount ?? NaN;
+        near(
+          line("federal-social-security") + line("federal-medicare") + line("federal-additional-medicare"),
+          cell("fica"),
+          "fica",
+        );
+        assert.equal(line("state-income"), cell("state-income"), id);
+        // All credits and refunds have already been applied to the net income lines.
+        let total = cell("federal-net") + cell("fica") + cell("state-income");
+        const payroll = `${state.toLowerCase()}-employee-payroll-zero`;
+        for (const name of [
+          "sales",
+          "property",
+          "federal_gasoline",
+          "state_gasoline",
+          "county-income",
+          "city-income",
+          payroll,
+        ]) {
+          near(line(name.replace("_", "-")), cell(name), name);
+          total += cell(name);
+        }
+        near(tax.netYearlyTax, total, "signed");
+        const credits = stateTaxes.flatMap(t => t.nonrefundableCredits);
+        const award = (name: string) => credits.filter(c => c.programId === name).reduce((n, c) => n + c.amount, 0);
+        assert.equal(
+          stateTaxes.flatMap(t => t.refundableCredits).reduce((n, c) => n + c.amount, 0),
+          cell("state-refund"),
+          id,
+        );
+        const bases = stateReturn.bases;
+        if (state === "AL") {
+          const [base] = bases;
+          assert.equal(base.taxableIncome, cell("al-taxable"), id);
+          assert.equal(base.federalTaxSubtraction, cell("al-federal-subtraction"), id);
+          assert.equal(
+            credits.reduce((n, c) => n + c.amount, 0),
+            cell("al-credits"),
+            id,
+          );
+          if (base.election === "itemized") {
+            assert.equal(base.returnLines.ficaDeduction, cell("al-withheld"), id);
+            assert.equal(base.returnLines.occupationalDeduction, cell("al-occupational"), id);
+          }
+        } else {
+          assert.equal(bases.length, 1 + cell("ar-split"), id);
+          assert.equal(stateTaxes[0].returnLines.arLine28, cell("ar-primary"), id);
+          assert.equal(stateTaxes[1]?.returnLines.arLine28 ?? 0, cell("ar-spouse"), id);
+          assert.equal(
+            stateTaxes.reduce((n, t) => n + t.taxBeforeCredits, 0),
+            cell("ar-gross"),
+            id,
+          );
+          for (const k of ["ar-personal-credit", "ar-additional-credit"]) assert.equal(award(k), cell(k), id);
+          assert.equal(award("ar-dependent-care:ordinary"), cell("ar-care"), id);
+        }
+        const p = launch.profiles.find(p => p.id === profile);
+        assert.ok(p);
+        const scenario = profileScenario(p, tenure, neighbour.jurisdiction, home);
+        const column = calculateHousehold(scenario, { ...data, jurisdictions: [neighbour, data.jurisdictions[i]] })
+          .results[1];
+        assert.equal(column.tax.status, "complete", id);
+        near(column.tax.netYearlyTax, cell("column-total"), "column");
+        if (state === "AR" && profile.endsWith("-child-care")) {
+          // AR2441 attendance changes which line receives the award. Neither household exhausts tax.
+          for (const approvedDays of [0, 1, 4]) {
+            const homeScenario = profileScenario(p, tenure, home);
+            homeScenario.filingUnit.ar2441 = { attendance: { approvedDays, otherDays: 4 - approvedDays } };
+            const claim = calculateHousehold(homeScenario, { ...data, jurisdictions: [data.jurisdictions[i]] })
+              .results[0];
+            assert.equal(claim.incomeTax.status, "complete", id);
+            assert.equal(claim.tax.status, "complete", id);
+            const refunds = claim.incomeTax.value.stateTaxes.flatMap(t => t.refundableCredits);
+            assert.equal(
+              refunds.reduce((n, c) => n + c.amount, 0),
+              Math.round((cell("ar-care") * approvedDays) / 4),
+              id,
+            );
+            near(claim.tax.netYearlyTax, total, "attendance");
+          }
+        }
+        if (state === "AL") assert.ok(Math.abs(total - cell("al-local-alternative")) <= 15, id);
+        const run = scoreCase(sample, tables, evidence);
+        assert.ok(acceptsRun(run), id);
+        const finding = evidence.findings.find(f => f.id === id);
+        if (finding) {
+          assert.equal(cell(finding.replacement), cell("state-income"));
+          const missing = { ...tables, hand: new Map(tables.hand).set(id, { ...sheet, [payroll]: "" }) };
+          assert.equal(acceptsRun(scoreCase(sample, missing, evidence)), false, id);
+          const wrong = {
+            ...tables,
+            hand: new Map(tables.hand).set(id, { ...sheet, [finding.replacement]: String(finding.modeled) }),
+          };
+          assert.throws(() => scoreCase(sample, wrong, evidence), /empty PE replacement/);
+        }
+      }
+    });
+}

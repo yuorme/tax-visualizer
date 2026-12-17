@@ -1,0 +1,18 @@
+Title: AL 2026 employer withholding instructions, selected wage exclusions
+URL: https://www.revenue.alabama.gov/wp-content/uploads/2026/01/whbooklet_0126.pdf
+Fetched: 2026-12-17
+SHA-256 of the original: 11aa9a42eb1ba920918bcb7ed9356d6b2aad5b446079ac14c170b46c7313f628
+Publication date modified: 2026-01-13
+PDF pages: 3 of 84
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+The following federal code sections are recognized by the
+State of Alabama and therefore are excluded from an employ-
+eeʼs gross income. Amounts excluded under these sections
+should not be included in an employeeʼs wages and are not sub-
+ject to withholding tax.
+Section:
+1. 125 – Cafeteria Plans
+2. 219 – Retirement Savings
+3. 401(K) – Cash or Deferred Arrangement

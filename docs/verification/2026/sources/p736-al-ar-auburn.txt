@@ -1,0 +1,11 @@
+Title: City of Auburn individual occupation license return, gross pay and rate
+URL: https://www.auburnal.gov/revenue/tax-information/individual-occupation-license-fee/individual%20return%20of%20occupation%20license%20fee.pdf
+Fetched: 2026-12-17
+SHA-256 of the original: 0838acad3ec1aa0c7c23041bf844605dce7a45775ee99805845535c3548dc85b
+Publication date modified: 2017-08-15
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Gross Salaries/Wages: Total compensation before any deductions (i.e. federal/state taxes, retirement, benefits)
+License Fee: Line 3 multiplied by one-percent (1%)

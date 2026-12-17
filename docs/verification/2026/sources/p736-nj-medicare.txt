@@ -1,0 +1,13 @@
+Title: 2026 Medicare Parts A & B Premiums and Deductibles
+URL: https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b-premiums-deductibles
+Fetched: 2026-12-17
+SHA-256 of the original: da544e88307b0bf7658ed9673a081d275ef846bf6ae1b0e8e9c28c3d1969d94e
+Medicare Part B Income-Related Monthly Adjustment Amounts
+
+Since 2007, a beneficiary’s Part B monthly premium has been based on his or her income. These income-related monthly adjustment amounts affect roughly 8% of people with Medicare Part B. The 2026 Part B total premiums for high-income beneficiaries with full Part B coverage are shown in the following table:
+
+Full Part B Coverage
+Beneficiaries who file individual tax returns with modified adjusted gross income: | Beneficiaries who file joint tax returns with modified adjusted gross income: | Income-Related Monthly Adjustment Amount | Total Monthly Premium Amount
+Less than or equal to $109,000 | Less than or equal to $218,000 | $0.00 | $202.90
+Greater than $109,000 and less than or equal to $137,000 | Greater than $218,000 and less than or equal to $274,000 | $81.20 | $284.10
+Greater than $137,000 and less than or equal to $171,000 | Greater than $274,000 and less than or equal to $342,000 | $202.90 | $405.80

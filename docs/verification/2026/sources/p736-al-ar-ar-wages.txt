@@ -1,0 +1,18 @@
+Title: AR 2026 employer withholding instructions, selected wage exclusions
+URL: https://www.dfa.arkansas.gov/wp-content/uploads/withholdInstructions_2026.pdf
+Fetched: 2026-12-17
+SHA-256 of the original: 6626a41766e3a1ad0512a4e3c80f207e5a53789b23fee55f9bc96c29903c81c7
+Publication date modified: 2025-12-10
+PDF pages: 5 of 12
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Amounts excluded under these code sections
+should not be included in an employee’s wages
+and are not subject to withholding.
+IRC
+Sections:
+1. 112…….Combat Pay
+2. 125 ........Cafeteria Plans
+3. 219 ........Retirement Savings
+4. 401K......Cash or Deferred Arrangements
