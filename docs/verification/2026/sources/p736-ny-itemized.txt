@@ -1,0 +1,40 @@
+Publisher: New York State Department of Taxation and Finance
+Retrieved: 2026-12-16
+Selected figures and line descriptions, transcribed from the following publications.
+
+2026 IT-360.1-I, Part 2, itemized deductions for New York City
+https://www.tax.ny.gov/forms/html-instructions/2026/it/it360-1i-2026.htm
+SHA-256 of the original: 94f18f36f8381b5cf00b36f1264e26072d5eb3de8cc4ccb56f20f412f2bfbad3
+Column A, line 29 takes line 9 of the IT-196 line 40 worksheet.
+Column B, line 31, Table 1. Applicable amounts in USD
+Single 349,750
+Married filing jointly or qualifying surviving spouse 419,700
+Married filing separately 209,850
+Head of household 384,750
+Above the applicable amount, recompute the IT-196 limitation for the city period.
+Worksheet 2 lines 1-8 use line 40 worksheet lines 9 and 3. Divide the former
+by the latter to four decimal places. Reduce the pool including state and local
+income taxes by that fraction before subtraction. The table addresses a change
+of city residence. Its amounts are a cross-check pending the resident instructions.
+
+2026 New York itemized deductions, updated December 10
+https://www.tax.ny.gov/pit/file/itemized-deductions-2026.htm
+SHA-256 of the original: 9add6e903c1fbb8c8ee1fc17d89752f3f315bc63826308c2ac0e44025429114f
+IT-196 lines 5-7 disregard the federal SALT ceiling. Lines 16-18 use federal
+2026 gift rules. Line 40 uses federal AGI and line 46 uses New York AGI.
+This overview supplies no numeric threshold for line 40.
+
+Current IT-196-I, line 40, worksheet line 6
+https://www.tax.ny.gov/forms/current-forms/it/it196i.htm
+SHA-256 of the original: 899a2e0f54c30e6c6c417d2c8895c374f34b2538abfedefa33394ce73fa8f4ea
+The page is for 2025. Joint 408,850 and single 340,700.
+The 2026 IT-196-I link from IT-360.1-I returned HTTP 404.
+https://www.tax.ny.gov/forms/html-instructions/2026/it/it196i-2026.htm
+
+The following four links served the same one-page unavailability notice.
+SHA-256 of each PDF: 8fed21e873dc39be1941f34787092912da6b356aaed0f0621aa62ff114d2ad2c
+https://www.tax.ny.gov/pdf/2026/inc/it196i_2026.pdf
+https://www.tax.ny.gov/pdf/2026/inc/it196_2026_fill_in.pdf
+https://www.tax.ny.gov/pdf/2026/inc/it214i_2026.pdf
+https://www.tax.ny.gov/pdf/2026/inc/it214_2026_fill_in.pdf
+The notice establishes no line amounts.
