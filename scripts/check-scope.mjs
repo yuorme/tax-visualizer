@@ -24,7 +24,11 @@ const namedUsCaptures = new Set(
 // Change ownership follows the country module, data, tooling and test directories. Unlisted paths are shared.
 function pathScope(file) {
   if (/^(?:[^/]+|docs\/.+|\.claude\/agents\/[^/]+)\.md$/s.test(file)) return "docs";
-  if (/^(?:src|tests(?:\/reference)?|data|scripts)\/us\//.test(file)) return "us";
+  // The shared browser planner checks this tool's source text.
+  if (file === "scripts/us/pilot/benchmark.mjs") return "shared";
+  if (/^(?:src|tests|data|scripts)\/us\//.test(file)) return "us";
+  // US test discovery can miss reference tests that read data without importing it.
+  if (file.startsWith("tests/reference/us/")) return "shared";
   // US source captures use an issue or phase prefix such as p624-, p4-mw-, or p3a-.
   if (/^docs\/verification\/\d{4}\/sources\/p\d[^/]*$/.test(file)) return "us";
   if (namedUsCaptures.has(file)) return "us";

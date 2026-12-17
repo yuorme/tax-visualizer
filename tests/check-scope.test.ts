@@ -78,6 +78,33 @@ test("a Canadian results change runs the P2 adapter and build tests locally and 
   }
 });
 
+test("a US reference test that reads data through the filesystem gets full validation", t => {
+  const f = fixture(t);
+  const reference = "tests/reference/us/publication.test.ts";
+  const countryTests = ["tests/reference/2026.test.ts", "tests/us/example.test.ts"];
+  for (const file of countryTests) f.write(file, "");
+  f.write("data/us/2026/publication/status.yaml", "year: 2026\n");
+  const base = f.commit();
+  f.write(
+    reference,
+    `import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const status = new URL("../../../data/us/2026/publication/status.yaml", import.meta.url);
+assert.match(readFileSync(status, "utf8"), /^year: 2026$/m);
+`,
+  );
+  assert.equal(f.run([base, "HEAD"]), "shared");
+  f.commit();
+  const scope = f.pr(base);
+  assert.equal(scope, "shared");
+  const sharded = planShards(discoverTests(f.repo, scope)).flatMap(shard => shard.files);
+  assert.deepEqual(sharded.toSorted(), [...countryTests, reference].toSorted());
+
+  f.write("scripts/us/acceptance/report.ts");
+  f.commit();
+  assert.equal(f.pr(base), "shared");
+});
+
 test("renaming the P2 adapter within the US tree still runs the membership guards", t => {
   const f = fixture(t);
   const guards = ["tests/check-scope.test.ts", "tests/test-shards.test.ts"];
@@ -114,8 +141,9 @@ test("root, nested docs and agent Markdown additions, edits, deletions and renam
 
 const newUsPaths = [
   "scripts/us/acceptance/report.ts",
+  "scripts/us/derive/driving.ts",
+  "scripts/us/pilot/model.ts",
   "scripts/us/verify-publication/index.ts",
-  "tests/reference/us/2026.test.ts",
   ...["ma-form-1-2025.txt", "wi-limited-workbook.txt", "wi-pease-index.txt", "wi-rent-certificate.txt"].map(file =>
     ["docs", "verification", "2026", "sources", file].join("/"),
   ),
@@ -148,11 +176,13 @@ const ownedPaths = {
     "tests/check-scope.test.ts",
     "tests/test-shards.test.ts",
     "tests/us-source-capture-guard.ts",
+    "tests/reference/us/2026.test.ts",
     "tests/fixture.md",
     "scripts/new.mjs",
     "scripts/usa/new.mjs",
     "scripts/e2e-shards.ts",
     "scripts/e2e-shard-timings.json",
+    "scripts/us/pilot/benchmark.mjs",
     ".github/workflows/ci.yml",
     ".claude/settings.json",
     "package-lock.json",
