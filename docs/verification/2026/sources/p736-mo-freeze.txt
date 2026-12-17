@@ -1,0 +1,9 @@
+Title: Jackson County Senior Property Tax Credit Program
+URL: https://www.jacksongov.org/Government/Departments/Collection/Senior-Property-Tax-Credit-Program
+Fetched: 2026-12-16
+SHA-256 of the original: be3e7044b3992e252eb1e8183a5a0e362ce983c03e425501e6dd47c3917e1754
+Extraction: Selected HTML text, tags removed and entities decoded.
+
+The year of application and eligibility establishes the base tax year amount, and credits appear in the years following.
+Do I have to renew my application to continue participation in the program?
+No, but the Department of Collection does reserve the right to do periodic audits and reviews of continued eligibility. Failure to provide the requested documentation will remove the taxpayer from the program.
