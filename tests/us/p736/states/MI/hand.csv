@@ -1,0 +1,5 @@
+state,profile,tenure,sales,property,federal_gasoline,state_gasoline,county-income,city-income,default-local-refund,mi-other-worker-payroll,mi-home-heating,mi-farmland-preservation,default-county-income,default-city-income,mi-resources,mi-premiums,review-mi-refund
+MI,single-senior-retired,owner,586.0000,3000.0000,83.5349,242.4328,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,44000.0000,0.0000,955.0000
+MI,single-senior-retired,renter,586.0000,0.0000,83.5349,242.4328,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,44000.0000,0.0000,1175.0000
+MI,mfj-senior-retired,owner,814.0000,3000.0000,167.0698,484.8656,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,70000.0000,0.0000,182.0000
+MI,mfj-senior-retired,renter,814.0000,0.0000,167.0698,484.8656,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,70000.0000,0.0000,270.0000

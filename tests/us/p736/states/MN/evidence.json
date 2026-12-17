@@ -1,0 +1,459 @@
+{
+  "year": 2026,
+  "state": "MN",
+  "oracle": "p736-policyengine",
+  "hand": "hand.csv",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Minnesota | 1 | 6.88%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the 2025 IRS income band and household size as a 2026 spending proxy. Divide by the printed heading rate.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Minnesota | 6.875% | 6 | 1.26% | 3.00% | 8.14% | 15",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the January 2026 population-weighted rate for the year.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-fed-kff.txt",
+      "line": "for covered workers are $1,672 for single\ncoverage and $7,471 for family coverage",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Default to the survey share on the higher earner, capped by wages, unless overridden.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US27|1357|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2025 ACS owner tax divided by aggregate value times median value. Use twelve months of median gross rent as certified rent for renters, with zero direct tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US27|353800|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US27|6995781900|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US27|692218894900|"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Minnesota | 3,554 | 239 | 6,677",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Estimate 2026 miles using 2024 FHWA light-duty shares by road class and area, one driver per adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Minnesota | 0.01 | 52.06 | 28.95"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Minnesota | 0.05 | 64.19 | 26.02"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Minnesota | 1,759,593 | 1,708,275 | 1,675,010"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 9.1",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Distance-weight Canadian passenger cars and light trucks to 9.0 L/100 km as in the Midwest worksheet.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "3.785"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "1.609"
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "A32=Minnesota | B32=0.32599999999999996 | C32=1E-3 | D32=0.32699999999999996",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Uniform driving and full pass-through of dated gasoline charges.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["mn-other-payroll"],
+      "file": "p4-mw-ui-financing.txt",
+      "line": "EMPLOYEE TAXES-Only Alaska, New Jersey, and Pennsylvania"
+    },
+    {
+      "fields": ["mn-other-payroll"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "Currently, six states operate TDI programs"
+    },
+    {
+      "fields": ["mn-other-payroll"],
+      "file": "p4-mw-leave-inventory.txt",
+      "line": "State-Run Family Leave, Medical Leave, and Temporary Disability",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Ordinary private employment, zero other employee charges beyond the identified programs.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-mw-mn-fuel-updates.txt",
+      "line": "Petroleum Tank Cleanup Fee for July-October 2026"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-mw-mn-fuel-updates.txt",
+      "line": "$.02 per gallon fee"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "default-local-refund"
+      ],
+      "file": "p4-mw-mn-local.txt",
+      "line": "No county, city, town or other taxing authority"
+    },
+    {
+      "fields": ["mn-paid-leave"],
+      "file": "p4-mw-mn-leave.txt",
+      "line": "$185,000). Employers can deduct up to 0.44%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume maximum employee share and no employer pickup.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["mn-paid-leave"],
+      "file": "p4-mw-mn-payroll-wages.txt",
+      "line": "all payments to cafeteria plans are wages"
+    },
+    {
+      "fields": ["mn-homeowner-refund", "property"],
+      "file": "p627-mn-m1pr.txt",
+      "line": "lines 13–20 for taxes payable in 2026",
+      "estimate": {
+        "estimated": true,
+        "derivation": "No additional prior receipt. Only senior parcels assume a $4,000 bill and timely M1PR payment on $45,000 prior household income.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p414-mn-m1pr-payable-2026.txt",
+      "line": "37,370 52,720 0 .020 0 .68 3,480"
+    },
+    {
+      "fields": ["property"],
+      "file": "p414-mn-m1pr-payable-2026.txt",
+      "line": "14.88% increase"
+    },
+    {
+      "fields": ["review-mn-net", "mn-marriage"],
+      "file": "p4-mw-mn-marriage.txt",
+      "line": "40,000 41,000 77 142"
+    },
+    {
+      "fields": ["review-mn-net", "mn-marriage"],
+      "file": "p4-mw-mn-marriage.txt",
+      "line": "45,000 46,000 77 215"
+    },
+    {
+      "fields": ["review-mn-net", "mn-marriage"],
+      "file": "p4-mw-mn-marriage.txt",
+      "line": "If line 6 is less than $125,000"
+    },
+    {
+      "fields": ["review-mn-net", "mn-basic"],
+      "file": "p4-mw-mn-book.txt",
+      "line": "51,300 51,400 3,009 2,786"
+    },
+    {
+      "fields": ["review-mn-net", "mn-basic"],
+      "file": "p4-mw-mn-book.txt",
+      "line": "61,300 61,400 3,689 3,466"
+    },
+    {
+      "fields": ["review-mn-net", "mn-basic"],
+      "file": "p4-mw-mn-book.txt",
+      "line": "14,315.27 + 9.85%"
+    },
+    {
+      "fields": ["mn-standard-limited", "mn-taxable"],
+      "file": "p4-mw-mn-book.txt",
+      "line": "Worksheet A for Line 4 - Standard Deduction Limitation"
+    },
+    {
+      "fields": ["mn-taxable"],
+      "file": "p4-mw-mn-inflation.txt",
+      "line": "Dependent Exemption 2019 $5,300"
+    },
+    {
+      "fields": ["mn-itemized-limited"],
+      "file": "p4-mw-mn-itemized.txt",
+      "line": "Multiply line 1 by 1% (0.01)"
+    },
+    {
+      "fields": ["mn-charity-subtraction", "review-mn-net"],
+      "file": "p4-mw-mn-modifications.txt",
+      "line": "Multiply step 5 by 50% (.50)"
+    },
+    {
+      "fields": ["review-mn-net"],
+      "file": "p4-mw-mn-amt.txt",
+      "line": "Multiply line 26 by 6.75%"
+    },
+    {
+      "fields": ["review-mn-net"],
+      "file": "p4-mw-mn-family.txt",
+      "line": "Enter $38,770 if married filing jointly"
+    },
+    {
+      "fields": ["review-mn-net"],
+      "file": "p4-mw-r1-mn-care2026.txt",
+      "line": "$89,610 with two or more"
+    },
+    {
+      "fields": ["mn-renter-credit"],
+      "file": "p4-mw-mn-rent.txt",
+      "line": "Multiply line 11 by 17%"
+    },
+    {
+      "fields": ["mn-renter-credit"],
+      "file": "p4-mw-mn-rent-law.txt",
+      "line": "the exemption amount multiplied by 1.3"
+    },
+    {
+      "fields": ["mn-renter-credit", "review-mn-net"],
+      "file": "p4-mw-r1-mn-renter-instructions.txt",
+      "line": "77,070 79,330 0.020 0.50 270"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US26|1220|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US26|269500|"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Michigan | 5,464 | 2,730 | 4,483"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Michigan | 0.10 | 59.72 | 20.93"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Michigan | 0.10 | 72.62 | 15.02"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Michigan | 2,741,414 | 2,885,869 | 3,002,527"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Michigan | 4 | 6.00%"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Michigan |"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-tax-table.txt",
+      "line": "40,650 40,700"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-savers.txt",
+      "line": "$60,375 $80,500 0.1"
+    },
+    {
+      "fields": ["employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "Medicare tax rate is 1.45%"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-401k-treatment.txt",
+      "line": "elective deferrals"
+    },
+    {
+      "fields": ["mn-paid-leave"],
+      "file": "p414-mn-paid-leave-federal.txt",
+      "line": "employee payments of State income tax"
+    },
+    {
+      "fields": ["mn-renter-credit"],
+      "file": "p4-mw-r1-mn-renter-instructions.txt",
+      "line": "2,475 2,500 and up"
+    },
+    {
+      "fields": ["mn-basic", "mn-taxable"],
+      "file": "p4-mw-mn-book.txt",
+      "line": "23,789.82 + 9.85%"
+    },
+    {
+      "fields": ["mn-marriage"],
+      "file": "p4-mw-mn-marriage.txt",
+      "line": "If the result is more than $1,894"
+    },
+    {
+      "fields": ["mn-itemized-limited"],
+      "file": "p4-mw-mn-itemized.txt",
+      "line": "Subtract line 28 from line 27"
+    },
+    {
+      "fields": ["mn-standard-limited"],
+      "file": "p4-mw-mn-book.txt",
+      "line": "$30,600 for Married Filing Jointly"
+    }
+  ],
+  "probes": [
+    {
+      "id": "MN/mfj-two-children/renter",
+      "source": {
+        "file": "p4-mw-mn-marriage.txt",
+        "line": "40,000 41,000 77 142"
+      },
+      "calculation": "Federal continuous 2,480 + 12% × (60,329 − 24,800) − 4,400 = 2,343.48. Add M1 2,786 − 77 − 270, FICA 7,078.4685, Paid Leave 440, sales 1,331.0320 and fuel 176.6663 + 320.4378. No bill or local tax.",
+      "signedUSD": 14129.0846
+    }
+  ],
+  "findings": [
+    {
+      "id": "MN/single-high-itemizing/renter",
+      "view": "aligned",
+      "finding": "mn-itemized",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/mn/tax/income/deductions/mn_itemizing.py#L21",
+      "publisher": {
+        "file": "p4-mw-mn-modifications.txt",
+        "line": "You did not file Schedule M1SA"
+      },
+      "calculation": "M1M line 13 gives round((20,000 − 2,983 − 500) / 2) = 8,259 alongside limited standard 13,682, beating limited itemized 15,399. PE compares before the subtraction. M1 tax on 276,387 is 21,529, with no credits.",
+      "modeled": 22173.5098,
+      "replacement": "review-mn-net",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/811#issuecomment-7670339445"
+    },
+    {
+      "id": "MN/mfj-two-children/owner",
+      "view": "aligned",
+      "finding": "mn-marriage",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/mn/tax/income/credits/mn_marriage_credit.py#L46",
+      "publisher": {
+        "file": "p4-mw-mn-marriage.txt",
+        "line": "40,000 41,000 77 142"
+      },
+      "calculation": "M1MA line 8 takes the table at 40,000 lesser wages and 51,329 joint taxable instead of continuous split tax. M1 tax 2786 less 77 marriage and 0 M1RENT = 2709.",
+      "modeled": 2746.1016,
+      "replacement": "review-mn-net",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/811#issuecomment-7670339445"
+    },
+    {
+      "id": "MN/mfj-two-children/renter",
+      "view": "aligned",
+      "finding": "mn-marriage",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/mn/tax/income/credits/mn_marriage_credit.py#L46",
+      "publisher": {
+        "file": "p4-mw-mn-marriage.txt",
+        "line": "40,000 41,000 77 142"
+      },
+      "calculation": "M1MA line 8 takes the table at 40,000 lesser wages and 51,329 joint taxable instead of continuous split tax. M1 tax 2786 less 77 marriage and 270 M1RENT = 2439.",
+      "modeled": 2476.1016,
+      "replacement": "review-mn-net",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/811#issuecomment-7670339445"
+    },
+    {
+      "id": "MN/mfj-child-care/owner",
+      "view": "aligned",
+      "finding": "mn-marriage",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/mn/tax/income/credits/mn_marriage_credit.py#L46",
+      "publisher": {
+        "file": "p4-mw-mn-marriage.txt",
+        "line": "45,000 46,000 77 215"
+      },
+      "calculation": "M1MA line 8 takes the table at 45,000 lesser wages and 61,329 joint taxable instead of continuous split tax. M1 tax 3466 less 215 marriage and 0 M1RENT = 3251.",
+      "modeled": 3281.1016,
+      "replacement": "review-mn-net",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/811#issuecomment-7670339445"
+    },
+    {
+      "id": "MN/mfj-child-care/renter",
+      "view": "aligned",
+      "finding": "mn-marriage",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/mn/tax/income/credits/mn_marriage_credit.py#L46",
+      "publisher": {
+        "file": "p4-mw-mn-marriage.txt",
+        "line": "45,000 46,000 77 215"
+      },
+      "calculation": "M1MA line 8 takes the table at 45,000 lesser wages and 61,329 joint taxable instead of continuous split tax. M1 tax 3466 less 215 marriage and 0 M1RENT = 3251.",
+      "modeled": 3281.1016,
+      "replacement": "review-mn-net",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/811#issuecomment-7670339445"
+    }
+  ],
+  "digest": "982a053e99795137fcc4cc6721d4e6e3540a416dd1f0e8edbe956d24549d34ab"
+}
