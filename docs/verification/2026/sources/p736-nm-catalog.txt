@@ -1,0 +1,70 @@
+Title: New Mexico Taxation and Revenue Department, PIT forms and rulings
+Fetched: 2026-12-16
+Forms: https://www.tax.newmexico.gov/individuals/online-services-overview/personal-income-tax-forms/
+URL: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/GetWidgetFiles?widgetId=4731c27f-b5d0-4727-ae71-50a3d982c739&rootFolderId=c4bd3ee6-7ed3-411c-927f-ff9901df7cd2&accountGUID=34821a9573ca43e7b06dfad20f5183fd&folderId=288c2306-33d5-4471-b79b-73d07aaea840
+SHA-256 of the original JSON: f7a9c35fc180aad5f83db35deb0f3aaeb4241fcc6a172e47d218cc3ac9d5af24
+
+Of 32 data.files entries in Personal Income Tax, zero titles contain 2026.
+All entries matching PIT-RC, PIT-CG or PIT-Childcare, in folder order.
+Title | name | SHA-256 of the downloaded PDF
+13. 2025 PIT-RC Rebate & Credit Schedule | 2025pit-rc.pdf | 0663031dc051d7267a94b6c6555131e18c75f3e5a3841f0a65fdc05815c25e1f
+14. 2025 PIT-RC Instructions | 2025pit-rc-ins.pdf | 51227a32fd37c11a9ac927db639bdbd564bb5047331d6ae4c6363dd1d8f5390d
+16. PIT-Childcare New Mexico Child Day Care Credit Worksheet | pit-childcare.pdf | 03b7b4fbd573a0522af84f67d503e1e7be6e7e6c001248eccbc24b7a547e394d
+15. PIT-CG, New Mexico Caregiver’s Statement | pit-cg.pdf | 3cbe5f84dcca27ed1d532f89199b1be0614fa8f4121710107613316a8e14c897
+PDF download URL pattern: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/{fileId}/{name}
+
+Rulings: https://www.tax.newmexico.gov/all-nm-taxes/rulings/
+Table of Contents: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/c1a98c59-6a9e-4c43-a0a2-b7088184a17f/Table_of_Contents.pdf
+SHA-256 of the original PDF: a9b57e034c5c81a3accecc1df651b57b20da9e27948aafbe25736b463d5ff732
+Rulings in Force as of February 2025, PDF p. 3 (ii), subjects and descriptions in brief
+256 | Modified gross income | no ruling listed
+260-93-1 | Low income comprehensive tax rebate | separate claims by children
+262-99-1 | Property tax rebate | county reimbursement of state rebates
+
+Current public folders under 200-Income Taxes General, checked separately from the dated index.
+URL pattern: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/GetWidgetFiles?widgetId=5e9e105f-f1a6-4c2e-825f-9ce2c9d55e3f&rootFolderId=69bf9c97-04f7-4383-803c-83122c9d2f0a&accountGUID=34821a9573ca43e7b06dfad20f5183fd&folderId={folderId}
+Folder | folderId | all data.files names | SHA-256 of the original JSON
+256-Modified Gross Income | 767393d6-1614-43ab-b921-eb9356cae7cd | [] | d72e27ea71c77b9eab1506f679940a1045c75267fa4ad99594ee71967c975890
+260-Low Income Comprehensive Tax Rebate | 90a28ddb-435e-46c4-acb7-99afc57e8ab4 | 260-93-01.pdf | ee14d9ff3500239c65c6ccbe3fcedfe112e242b6239dc04d0c1bd56bbcf4fd91
+262-Property Tax Rebate | e05e141b-3189-46f8-b7f9-f6085cac255c | 262-99-01.pdf | 5854e38d3dafb70fe22ab19c4d96e76d17b95237edf7e314076820ef4431ed8b
+
+New Mexico Taxation and Revenue Department, FYI-109, October 2026
+URL: https://realfile.tax.newmexico.gov/FYI-109.pdf
+Fetched: 2026-12-16
+SHA-256 of the original PDF: 84c9691199a0739352f7cefd493fb373a456efc0187edb7d758980dbd5c76451
+2026 tables in dollars. Printed endpoints retained, dash for a blank endpoint.
+Page 2, low-income comprehensive tax rebate by PIT-RC lines 13 and 13a
+MGI endpoints | exemptions 1 2 3 4 5 6+
+- 1000 | 230 307 384 461 538 615
+1001 1500 | 260 372 479 597 674 799
+1501 2500 | 260 372 479 597 674 834
+2501 7500 | 260 372 479 597 674 864
+7501 8000 | 242 367 461 586 680 864
+8001 9000 | 219 337 444 568 680 828
+9001 10000 | 201 296 402 503 603 787
+10001 11500 | 171 248 325 426 526 710
+11501 13000 | 153 219 278 349 432 568
+13001 14500 | 136 201 260 325 372 461
+14501 16500 | 124 183 219 278 337 396
+16501 18000 | 118 153 195 248 296 355
+18001 19500 | 106 136 171 213 260 307
+19501 21000 | 94 124 165 195 219 272
+21001 23000 | 94 124 165 195 219 272
+23001 24500 | 88 118 142 171 201 230
+24501 26000 | 76 106 136 165 183 213
+26001 27500 | 65 94 124 153 165 201
+27501 29500 | 59 88 118 136 153 183
+29501 31000 | 47 65 94 118 136 153
+31001 32500 | 41 59 76 94 118 124
+32501 34000 | 29 47 59 76 94 106
+34001 36000 | 17 41 47 65 76 88
+
+Page 3, child income tax credit by PIT-1 line 9
+AGI endpoints | credit per qualifying child
+0 25000 | 656
+25001 50000 | 437
+50001 75000 | 218
+75001 100000 | 109
+100001 200000 | 82
+200001 350000 | 54
+350001 - | 27
