@@ -1,0 +1,43 @@
+Kentucky Acts 2026, Chapter 161 (enacted)
+https://apps.legislature.ky.gov/law/acts/26RS/documents/0161.pdf
+Retrieved 2026-12-17. PDF SHA-256 3f7b1a961788b76c794719a06f642534a0f348b53756c114205bb9cff69bc8ea
+Selected text extracted with pypdf. Brackets enclose deleted text.
+
+Page 9, Section 6, KRS 141.010(21)
+(21) "Internal Revenue Code" means for taxable years beginning on or after January 1, 2026[2025], the Internal
+Revenue Code in effect on December 31, 2025[2024], exclusive of any amendments made subsequent to that
+date, other than amendments that extend provisions in effect on December 31, 2024, that would otherwise
+terminate;
+
+Pages 12–13, Section 7, KRS 141.019(2)
+(2) Net income shall be calculated by subtracting from adjusted gross income all the deductions allowed
+individuals by Chapter 1 of the Internal Revenue Code, as modified by KRS 141.0101, except:
+(a) Any deduction allowed by 26 U.S.C. sec. 164 for taxes;
+(b) Any deduction allowed by 26 U.S.C. sec. 165 for losses, except wagering losses allowed under Section
+165(d) of the Internal Revenue Code;
+(c) Any deduction allowed by 26 U.S.C. sec. 213 for medical care expenses;
+(d) Any deduction allowed by 26 U.S.C. sec. 217 for moving expenses;
+(e) Any deduction allowed by 26 U.S.C. sec. 67 for any other miscellaneous deduction;
+(f) Any deduction allowed by the Internal Revenue Code for amounts allowable under KRS 140.090(1)(h)
+in calculating the value of the distributive shares of the estate of a decedent, unless there is filed with
+the income return a statement that the deduction has not been claimed under KRS 140.090(1)(h);
+(g) Any deduction allowed by 26 U.S.C. sec. 151 for personal exemptions and any other deductions in lieu
+thereof;
+(h) Any deduction allowed for amounts paid to any club, organization, or establishment which has been
+determined by the courts or an agency established by the General Assembly and charged with enforcing
+the civil rights laws of the Commonwealth, not to afford full and equal membership and full and equal
+enjoyment of its goods, services, facilities, privileges, advantages, or accommodations to any person
+because of race, color, religion, national origin, or sex, except nothing shall be construed to deny a
+deduction for amounts paid to any religious or denominational club, group, or establishment or any
+organization operated solely for charitable or educational purposes which restricts membership to
+persons of the same religion or denomination in order to promote the religious principles for which it is
+established and maintained;[ and]
+(i) A taxpayer may elect to claim the standard deduction allowed by KRS 141.081 instead of itemized
+deductions allowed pursuant to 26 U.S.C. sec. 63 and as modified by this section;
+(j) For taxable years beginning on or after January 1, 2026, any deduction allowed by 26 U.S.C. sec.
+163(h)(3) as qualified residence interest shall be limited to the amount of interest paid or accrued
+during the taxable year on the acquisition indebtedness of the principal residence of the taxpayer and
+shall not be claimed for more than one (1) qualified residence;
+(k) Any deduction allowed by 26 U.S.C. sec. 224 for qualified tips;
+(l) Any deduction allowed by 26 U.S.C. sec. 225 for qualified overtime compensation; and
+(m) Any deduction allowed by 26 U.S.C. sec. 163(h)(4) for qualified passenger vehicle loan interest.

@@ -1,0 +1,23 @@
+Kentucky combined return, retrieved 2026-12-17
+
+103 KAR 17:020, Sections 2 and 3
+https://apps.legislature.ky.gov/law/kar/titles/103/017/020/
+HTML SHA-256 ee79b04a20ab11a92809eb59d640bfed10045aa9df1f2676d2b5b287dc8339ab
+
+Section 2 computes deductions jointly on a joint return. Section 3 on combined filing
+includes deductions in the items that “are computed separately, but the tax shall be
+assessed on an aggregate basis.”
+
+Kentucky Department of Revenue, 2017 Form 740 packet, PDF page 40
+https://revenue.ky.gov/forms/740%202017%20kentucky%20individual%20income%20tax%20form%20packet%20for%20full%20year%20resident.pdf#page=40
+Part II, Itemized Deductions Limitation Schedule, selected lines transcribed from the PDF text
+
+Columns A and B use each spouse's share of total Form 740 line 9 on a combined return.
+1 “Multiply the amount on Schedule A, line 33, by the percent of income shown in Columns A and/or B”
+5 Each column uses that spouse's Form 740 line 9.
+6 Combined columns use the separate-return threshold.
+7 Subtract line 6 from line 5, with a zero minimum.
+10 Subtract the column's limitation from line 1 and transfer to Form 740 line 10.
+
+Only the column order carries over. The historical formula and values were superseded.
+For 2026 see p4-fed-usc-68.txt and p4-fed-irs-inflation.txt, Table 4, PDF page 12.

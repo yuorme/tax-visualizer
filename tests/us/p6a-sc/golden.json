@@ -322,7 +322,7 @@
     "gifts": 5000,
     "ownerTax": 50000,
     "medical": 20000,
-    "expected": [{ "deduction": 15000, "taxableIncome": 85000 }]
+    "expected": [{ "deduction": 14500, "taxableIncome": 85500 }]
   },
   {
     "id": "ky-split-itemized",
@@ -335,8 +335,8 @@
     "gifts": 5000,
     "options": { "filing": "separate-on-one-return" },
     "expected": [
-      { "adjustedGrossIncome": 80000, "deduction": 10909, "taxableIncome": 69091 },
-      { "adjustedGrossIncome": 30000, "deduction": 4091, "taxableIncome": 25909 }
+      { "adjustedGrossIncome": 80000, "deduction": 10509, "taxableIncome": 69491 },
+      { "adjustedGrossIncome": 30000, "deduction": 3941, "taxableIncome": 26059 }
     ]
   },
   {
