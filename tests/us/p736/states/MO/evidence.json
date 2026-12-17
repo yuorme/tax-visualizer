@@ -23,11 +23,11 @@
     },
     {
       "fields": ["property"],
-      "file": "p813-mo-freeze.txt",
-      "line": "Jackson County Senior Property Tax Credit, approved base-year bill and renewal requirements",
+      "file": "p736-mo-freeze.txt",
+      "line": "Jackson County Senior Property Tax Credit, base year and Application & Renewal step 2 (no renewal required, eligibility subject to audit)",
       "estimate": {
         "estimated": true,
-        "derivation": "Use the p813 approved and renewed senior parcel at $50,000 assessed with a $2,000 base-year bill and unchanged eligible levies. The $4,283.95 current levy less the county credit leaves $2,000.",
+        "derivation": "Use the p813 approved senior parcel at $50,000 assessed with a $2,000 base-year bill and unchanged eligible levies. The $4,283.95 current levy less the county credit leaves $2,000.",
         "issue": 794
       }
     },
@@ -66,7 +66,7 @@
         "sales"
       ],
       "file": "p4-fed-kff.txt",
-      "line": "2025 Employer Health Benefits Survey, worker contributions of $1,672 single and $7,471 family"
+      "line": "2026 Employer Health Benefits Survey, worker contributions of $1,672 single and $7,471 family"
     },
     {
       "fields": ["federal_gasoline", "state_gasoline"],
@@ -134,7 +134,7 @@
       "line": "Census SUMLEV 040, 2025 Missouri population 6,270,541",
       "estimate": {
         "estimated": true,
-        "derivation": "Weight each city's charge by its own share of statewide population. The high joint profile has $450,000 gross less $7,471 pre-tax premiums, so each city charges $4,425.29 and the statewide worksheet gives $564.1327. The gross-wages statewide proxy gives $573.6567, a $9.5240 city-only difference. Itemizers also reprice federal Schedule A and MO-A with the statewide remittance.",
+        "derivation": "Weight each city's charge by its own share of statewide population. The unedited high joint profile has $450,000 gross less $7,471 pre-tax premiums, so each city charges $4,425.29 and the statewide worksheet gives $564.1327. The gross-wages statewide proxy gives $573.6567, a $9.5240 city-only difference. Itemizers also reprice federal Schedule A and MO-A with the statewide remittance. BLOCKER #944: hold Missouri. With the traditional-401k edit, mfj-two-children has $72,529 covered pay. The statewide charge is $92.46, but the gross proxy charges $127.48, overstating both annual totals by $35.02. Require corrected remittances and both edited regressions before sign-off.",
         "issue": 736
       }
     },
@@ -215,5 +215,5 @@
       "signedUSD": 15138.9262
     }
   ],
-  "digest": "0dfa14a01c5f9124088f50bb44c538c978ffb760163df5936ce93c18df1883d8"
+  "digest": "85a4b5e5e676827492f7edb37eb2d0f1048441c312fd6651be4b23d13ed67af4"
 }
