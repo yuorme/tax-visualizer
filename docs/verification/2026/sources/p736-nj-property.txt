@@ -1,0 +1,52 @@
+Title: 2026 NJ-1040 resident instructions, line 40a and Worksheet H (selected lines)
+URL: https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf
+Fetched: 2026-12-17
+SHA-256 of the original: e7128095ef267599c4b09904b1824d1601e4174cc4b3a4519ad60141d3d95dc4
+Publication date modified: 2026-11-18
+--- PDF page 27 of 70 ---
+Line 40a – Total Property Taxes (18% of
+Rent) Paid
+If you met the eligibility requirements above, read the follow-
+ing to determine the correct amount to enter on line 40a.
+ANCHOR and Stay NJ Recipients. Do not subtract the
+amount of ANCHOR and Stay NJ benefits received from the
+amount of property taxes (18% of rent) you enter on line 40a.
+--- PDF page 31 of 70 ---
+Worksheet H
+Property Tax Deduction/Credit
+1. Property Taxes. Enter the property taxes from line 40a, Form NJ-1040.
+Most Senior Freeze (Property Tax Reimbursement) applicants must use their base year amount.
+(See instructions on page 30.) 1.
+2. Property Tax Deduction. Is the amount on line 1 of this worksheet $15,000 or more ($7,500 or more
+if you and your spouse file separate returns but maintained the same main home)?
+Yes. Enter $15,000 ($7,500 if you and your spouse file separate returns but maintained the same
+main home).
+No. Enter the amount from line 1. 2.
+--- PDF page 32 of 70 ---
+Worksheet H
+Line 1: Property Tax/Rent
+Enter the amount from line 40a, Form NJ-1040.
+Senior Freeze (Property Tax Reimbursement) Applicants. Use the chart below to determine the amount to report on line 1.
+If you: Enter on line 1:
+Met all 2026 Senior Freeze eligibility requirements, including the in-
+come limits
+Enter the amount reported on your 2026 PAS-1, which
+is either your 2025 property taxes (18% of site fees) OR
+your base year property taxes (18% of site fees)
+If you: And you: Enter on line 1:
+Met all 2025 Senior Freeze eligi-
+bility requirements, including the
+income limits
+Met all 2026 Senior Freeze eli-
+gibility requirements, except the
+2026 income limit
+Amount from line 40a, NJ-1040
+Met all 2025 Senior Freeze eligibil-
+ity requirements, except the 2025
+income limit
+Met all 2026 Senior Freeze eligi-
+bility requirements, including the
+2026 income limit
+Previous recipients enter your base year property taxes
+(18% of site fees) from your 2026 PAS-1. All others enter
+the amount from line 40a, NJ-1040
