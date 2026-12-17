@@ -1,0 +1,29 @@
+Title: Arizona Department of Revenue, 2026 Form 140 resident instructions
+URL: https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140_i.pdf
+Retrieved: 2026-12-16
+SHA-256 of the PDF: 147f97617caf3a5e8b7c68efdba7f9a64489ba365af89562d11cadf6dbb953bd
+
+2026 Form 140 instructions, summary and p. 21, line 43:
+Standard deductions: single $16,100; married filing jointly $32,200; head of household $24,150.
+The state itemized deduction election is available when the federal return uses the standard deduction.
+
+p. 20, adjustment X:
+Child and Dependent Care Expenses Under Section 21
+Report qualifying expense paid or incurred during the year to the extent it exceeds the federal credit.
+
+p. 21, line 44:
+Increase the standard deduction for qualifying charitable contributions by up to $1,000, or $2,000 if married filing jointly.
+
+p. 21, line 46:
+Multiply line 45 by 2.5% (.025)
+
+p. 22, line 49, Table I:
+Dependent tax credit: $125 per dependent under 17 and $25 for other dependents, before any phaseout.
+
+Title: Arizona Department of Revenue, 2026 Form 140 Schedule A instructions
+URL: https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140SCHA_i.pdf
+Retrieved: 2026-12-16
+SHA-256 of the PDF: 75fd29e6553ed20b9cf89bcd67a4af5b0c549b77ba4f65f5e3b7fc1ee7668492
+
+Lines 4–7: Arizona does not apply the federal income-based reduction to qualifying medical and dental expenses.
+Line 10: The state tax adjustment for Arizona tax-credit donations depends on whether federal Schedule A claims sales taxes or income taxes.

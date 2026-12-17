@@ -1,0 +1,14 @@
+Title: Georgia local taxation and employer-paid unemployment insurance
+Retrieved: 2026-12-16
+
+Georgia Constitution, Article IX, Section IV, Paragraph I(a)
+URL: https://sos.ga.gov/sites/default/files/2023-08/Georgia%20Constitution%20-%20Electronic%20Version%20-%20January%2C%202023.pdf#page=85
+Counties and municipalities may tax as authorized by the Constitution or general law.
+
+Tax Foundation, 2027 State Tax Competitiveness Index (July 1, 2026 snapshot)
+URL: https://taxfoundation.org/state-tax-index/states/georgia/individual-income-taxes/
+Georgia | Average Local Income Tax Rate | None.
+
+Georgia Department of Labor, Employer Handbook, p. 68, employment security law tax provisions
+URL: https://dol.georgia.gov/document/unemployment-tax/employer-handbook/download#page=68
+These taxes are paid by the employer and cannot be deducted from the wages of any employee.
