@@ -40,6 +40,20 @@
     { "included": 1001, "filedNJ": 7519.05, "annual": 61771.4, "ctc": 2150 },
     { "included": 1500, "filedNJ": 7519.05, "annual": 61771.4, "ctc": 2150 }
   ],
+  "cappedPhaseout": [
+    { "included": 0, "filedNJ": 7557.27, "annual": 56430.49, "ctc": 2200 },
+    { "included": 400, "filedNJ": 7557.27, "annual": 56406.49, "ctc": 2200 },
+    { "included": 400.01, "filedNJ": 7557.27, "annual": 56456.49, "ctc": 2150 },
+    { "included": 401, "filedNJ": 7557.27, "annual": 56456.49, "ctc": 2150 },
+    { "included": 1500, "filedNJ": 7557.27, "annual": 56432.49, "ctc": 2150 }
+  ],
+  "saver": [
+    { "included": 0, "filedNJ": 354, "annual": 18782.54, "federal": 11 },
+    { "included": 20, "filedNJ": 354, "annual": 18782.54, "federal": 11 },
+    { "included": 20.01, "filedNJ": 354, "annual": 18832.54, "federal": 61 },
+    { "included": 21, "filedNJ": 354, "annual": 18832.54, "federal": 61 },
+    { "included": 1500, "filedNJ": 354, "annual": 18771.54, "federal": 0 }
+  ],
   "indianaAnnual": 13535.31,
   "spending": [
     { "included": 0, "filedNJ": 508, "annual": 22913.18, "sales": 693.48 },

@@ -186,14 +186,12 @@ function resolveSpending(
   const o = scenario.homeOverrides;
   const net =
     home?.jurisdiction === "US-NJ" && o?.annualPropertyBill !== undefined && o.propertyReliefAlreadyIncluded !== false;
-  const pricing: NjPricing | undefined =
-    net && o.njEmbeddedRelief === undefined ? { data: home, federal: year.federal } : undefined;
-  if (amount !== undefined)
-    return { annualTaxableSpending: entered(amount, "USD/year"), ...(pricing && { [njPricing]: pricing }) };
+  if (amount !== undefined) return { annualTaxableSpending: entered(amount, "USD/year") };
   if (!net) return resolveTableSpending(home, workers, scenario, year, eligibleHomeSalesTax);
 
   // The net bill alone drove the shared estimate before NJ collected embedded payments.
   // Keep that baseline for destinations. Only the NJ return uses the reconstructed levy.
+  const pricing: NjPricing | undefined = o.njEmbeddedRelief === undefined ? {} : undefined;
   const neutral = { ...scenario, homeOverrides: { ...o, njEmbeddedRelief: 0 } };
   const shared = resolveTableSpending(home, workers, neutral, year, eligibleHomeSalesTax, pricing);
   if (pricing) return { ...shared, [njPricing]: pricing };
@@ -283,7 +281,6 @@ function resolveTableSpending(
   }
   if (!row) return unavailable("No spending cell for home table income and IRS family size");
   if (pricing && scenario.homeOverrides) {
-    pricing.salesEdges = rows.map(r => Number(moneyCents(r.incomeFrom) - initial.upper)).filter(c => c > 0);
     const current = row;
     const overrides = scenario.homeOverrides;
     const local = { ...year, jurisdictions: [home] };

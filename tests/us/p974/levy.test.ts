@@ -71,6 +71,8 @@ function filed(s: UsScenario, preliminary: boolean) {
     wages: s.filingUnit.adults.map(a => a.grossAnnualWages),
     status: s.filingUnit.filingStatus,
     dependents: s.filingUnit.dependents.length,
+    roth: s.filingUnit.adults.map(a => a.roth401kAnnual ?? 0),
+    gifts: s.household.annualCharitableGifts,
     ownerTax: o?.annualPropertyBill,
     preliminary,
   });
@@ -145,6 +147,26 @@ for (const [name, bill, cash, material] of [
   });
 }
 
+test("NJ federal tax step within one rounded levy can exceed materiality by one cent", () => {
+  const s = owner(15000);
+  assert.ok(s.homeOverrides);
+  Object.assign(s.filingUnit, { njPropertyPayments: 16, njTaxableRecovery: 0 });
+  s.household.annualMortgageInterest = 21.64;
+  assert.equal(annual(s), 25943.4);
+  checkFiled(s, "njEmbeddedRelief");
+  s.household.annualMortgageInterest = 21.63;
+  checkGap(s, "njEmbeddedRelief");
+  for (const [included, expected] of [
+    [0, 25943.4],
+    [15.01, 25958.41],
+    [15.02, 25952.42],
+    [16, 25953.4],
+  ]) {
+    s.homeOverrides.njEmbeddedRelief = included;
+    assert.equal(annual(s), expected);
+  }
+});
+
 test("NJ first positive levy still qualifies with a fixed Worksheet H amount", () => {
   const s = owner(0);
   assert.ok(s.homeOverrides);
@@ -175,6 +197,42 @@ test("NJ child credit starts at the inclusive income ceiling inside the same res
   }
 });
 
+test("NJ child credit alone makes the range material within one resident row", () => {
+  const s = household(code, {
+    wages: [90000],
+    status: "head-of-household",
+    dependents: [child(6)],
+    tenure: "owner",
+    overrides: { annualPropertyBill: 7490 },
+  });
+  Object.assign(s.filingUnit, { njPropertyPayments: 17, njTaxableRecovery: 0 });
+  // Without the child credit, $17 less the $2 tax drop spans exactly $15.
+  checkAnswer(s, { annual: 21923.4, filedNJ: 1629 });
+  s.filingUnit.dependents = [child(5)];
+  checkGap(s, "njEmbeddedRelief");
+  checkFiled(s, "njEmbeddedRelief");
+
+  // Scale just this credit in a private copy so neither endpoint nor the
+  // adjacent table change suffices. At $9.49 and $9.50 the range is $17.99.
+  for (const preliminary of [true, false]) {
+    const f = filed(s, preliminary);
+    f.data = structuredClone(f.data);
+    const set = f.data.incomeTax.credits;
+    assert.ok(set.status === "available");
+    const bands = set.programs.find(p => p.program === "nj-child-credit")?.params["credit-bands-through"];
+    assert.ok(Array.isArray(bands));
+    const band = bands.at(-1);
+    assert.ok(band && typeof band === "object" && "fields" in band);
+    const credit = band.fields.credit;
+    assert.ok(credit && typeof credit === "object" && "status" in credit && credit.status === "available");
+    assert.equal(credit.value, 250);
+    credit.value = 18;
+    const r = stateBaseCandidates(f);
+    assert.equal(r.status, "incomplete");
+    assert.equal(r.gaps[0].path, "njEmbeddedRelief");
+  }
+});
+
 test("NJ recovery crosses Schedule 8812 immediately after the last full credit", () => {
   const s = household(code, {
     wages: [199000],
@@ -192,6 +250,44 @@ test("NJ recovery crosses Schedule 8812 immediately after the last full credit",
     checkAnswer(s, g);
     assert.equal(result(s).income.federal.childTaxCredit, g.ctc);
   }
+});
+
+test("NJ capped levy still crosses Schedule 8812 between nearly equal endpoints", () => {
+  const s = household(code, {
+    wages: [199600],
+    status: "head-of-household",
+    dependents: [child(8)],
+    tenure: "owner",
+    entries: { annualCharitableGifts: 130000 },
+    overrides: { annualPropertyBill: 31250 },
+  });
+  assert.ok(s.homeOverrides);
+  checkGap(s, "njEmbeddedRelief");
+  checkFiled(s, golden.cappedPhaseout[0].filedNJ);
+  for (const g of golden.cappedPhaseout) {
+    s.homeOverrides.njEmbeddedRelief = g.included;
+    checkAnswer(s, g);
+    assert.equal(result(s).income.federal.childTaxCredit, g.ctc);
+  }
+});
+
+test("NJ blank recovery proxy can cross Form 8880 even with a capped Worksheet H", () => {
+  const s = household(code, {
+    wages: [40230],
+    tenure: "owner",
+    entries: { annualCharitableGifts: 28000, annualMortgageInterest: 0 },
+    overrides: { annualPropertyBill: 15000 },
+  });
+  s.filingUnit.adults[0].roth401kAnnual = 500;
+  assert.ok(s.homeOverrides);
+  checkFiled(s, golden.saver[0].filedNJ);
+  for (const g of golden.saver) {
+    s.homeOverrides.njEmbeddedRelief = g.included;
+    checkAnswer(s, g);
+    assert.equal(result(s).tax("federal-income"), g.federal);
+  }
+  delete s.homeOverrides.njEmbeddedRelief;
+  checkGap(s, "njEmbeddedRelief");
 });
 
 for (const c of golden.freeze) {
