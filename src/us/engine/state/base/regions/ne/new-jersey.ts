@@ -1,10 +1,12 @@
 import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
 import type { FilingUnit } from "../../../../../contracts/household.ts";
-import type { JurisdictionInputs, StateBaseInput } from "../../../../../contracts/stages.ts";
+import type { JurisdictionInputs, StateBaseInput, StateTaxBase } from "../../../../../contracts/stages.ts";
 import type { Covered, StateFilingStatus } from "../../../../../contracts/values.ts";
-import type { Fields } from "../../../../federal/parameters.ts";
+import type { FederalData, JurisdictionData } from "../../../../../data/schema.ts";
+import { byStatus, type Fields, positive, program, rows } from "../../../../federal/parameters.ts";
 import { hasBenefitStatements } from "../../../../federal/seniors.ts";
-import { decimalSum } from "../../../../wage-arithmetic.ts";
+import type { ScoredElection } from "../../../../household/elections.ts";
+import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { createStateCreditCalculator } from "../../../credits/index.ts";
 import { njLevyInputs, unconfirmedNjRental } from "../../../credits/regions/ne/housing.ts";
 import { possiblePriorFreeze } from "../../../credits/regions/ne/new-jersey.ts";
@@ -151,10 +153,90 @@ function uncertain(u: FilingUnit, p: Fields, facts: JurisdictionInputs) {
   const [min, max] = careWages(u, number(p, "pension-age", "years"));
   return { pension, unbounded, special, worksheet, embedded, care: min !== max };
 }
-export function priceNj<T>(
+
+// Calculation-local inputs for the household path. Filed returns hold federal lines fixed.
+export const njPricing = Symbol("NJ net bill pricing");
+export interface NjPricing {
+  data: JurisdictionData;
+  federal: FederalData;
+  salesEdges?: number[];
+  withSales?: (embedded: number, recovery: number | undefined, election: ScoredElection) => Covered<number>;
+}
+type Priced = ScoredElection | { base: StateTaxBase; total: number; next: BaseRuleContext };
+
+// Work in cents. Test the discontinuity at a positive levy even when H rounds back to zero.
+// At each change in the rounded H deduction, test the last cent on the old row and the first
+// on the new row. A fixed PAS amount eliminates these row changes, but not the cash or SALT effects.
+function* reliefPoints(u: FilingUnit, facts: JurisdictionInputs, initial: Priced, max: number, pricing?: NjPricing) {
+  const bill = facts.annualOwnerTax;
+  if (bill.status !== "available") return;
+  const end = Math.floor(decimalProduct(max, 100));
+  if (end < 1) return;
+  yield end;
+  if (!bill.value) yield 1;
+  const base = "base" in initial ? initial.base : initial.stateReturn.bases[0];
+  const data = "base" in initial ? initial.next.input.data : pricing?.data;
+  const housing = data?.housingCredits;
+  const sheet = housing?.status === "available" && housing.programs.find(p => p.program === "nj-worksheet-h-v2");
+  const cap = sheet ? number(sheet.params, "deduction-cap", "USD/year") : Infinity;
+  const schedule = data?.incomeTax.schedule;
+  const rule =
+    schedule?.status === "available" && schedule.programs.find(p => p.filingStatuses.includes(base.filingStatus));
+  const table = rule && rule.program === "nj-resident-schedule-v1" ? rule.params : undefined;
+  const below = table ? number(table, "table-below", "USD/year") : 0;
+  const width = table ? positive(table, "table-band-width", "USD/year") : 1;
+  const taxable = base.taxableIncome + (base.returnLines.propertyTaxDeduction ?? 0);
+  if (u.njPropertyPayments === undefined && pricing && "federal" in initial) {
+    for (const edge of pricing.salesEdges ?? []) {
+      yield edge - 1;
+      yield edge;
+    }
+    if (u.dependents.length) {
+      const params = program(pricing.federal, "incomeTax", "us-federal-child-credits-v1", u.filingStatus).params;
+      const start = byStatus(params, "phaseout-start", u.filingStatus);
+      const step = positive(params, "phaseout-income-step", "USD/year");
+      const agi = initial.federal.adjustedGrossIncome;
+      // Schedule 8812 rounds excess income UP. The exact threshold still retains the credit.
+      const first = decimalSum(start, -agi);
+      for (let delta = first >= 0 ? first : (step + (first % step)) % step; delta <= max; delta += step) {
+        const cents = Math.floor(decimalProduct(delta, 100));
+        yield cents;
+        yield cents + 1;
+      }
+    }
+  }
+  if (u.njWorksheetH !== undefined || facts.njFreezeBound) return;
+  const firstCent = (h: number) => Math.ceil(decimalProduct(decimalSum(h, -0.5, -bill.value), 100));
+  // Worksheet J and the NJ child credit use inclusive ceilings on rounded line 42.
+  // The tax table changes one dollar later when the ceiling is a row floor.
+  const credits = data?.incomeTax.credits;
+  if (credits?.status === "available") {
+    for (const credit of credits.programs) {
+      const care = credit.program === "nj-child-dependent-care";
+      if (!care && credit.program !== "nj-child-credit") continue;
+      const key = care ? "federal-credit-bands-through" : "credit-bands-through";
+      for (const band of rows(credit.params[key], key)) {
+        const h = Math.round(taxable) - number(band, care ? "income-through" : "through", "USD/year");
+        if (h > cap) continue;
+        yield firstCent(h) - 1;
+        yield firstCent(h);
+      }
+    }
+  }
+  const last = Math.min(cap, taxable, Math.round(decimalSum(bill.value, max)));
+  for (let h = Math.round(bill.value); h < last; ) {
+    const income = taxable - h;
+    h += income < below ? Math.floor(income % width) + 1 : 1;
+    if (h > cap) break;
+    yield firstCent(h) - 1;
+    yield firstCent(h);
+  }
+}
+
+export function priceNj<T extends Priced>(
   u: FilingUnit,
   p: Fields,
-  facts: JurisdictionInputs,
+  facts: JurisdictionInputs & { [njPricing]?: NjPricing },
   price: (j: JurisdictionInputs) => Covered<T>,
   score: (v: T) => number,
   household = false,
@@ -182,9 +264,6 @@ export function priceNj<T>(
   }
   // A previous PAS assessment can exceed this year's bill. Above the cap the election is unchanged.
   if (worksheet) variants.push({ ...common, njFreezeBound: "floor" }, { ...common, njFreezeBound: "cap" });
-  // Unknown prior income cannot establish the award. Explicit payments include
-  // any Stay NJ, and bound how much of that total the bill can already reflect.
-  if (embedded) vary({ njEmbeddedRelief: cash ?? number(p, "owner-anchor-maximum", "USD/year") });
   if (recovery) vary({ njTaxableRecovery: cash });
   if (special || care) vary({ northeastClaimBound: "maximum" });
   if (pension) {
@@ -192,10 +271,55 @@ export function priceNj<T>(
     for (const northeastPensionBound of ["taxable", "exempt"] as const)
       variants.push(...original.map(v => ({ ...v, northeastPensionBound })));
   }
-  for (const variant of variants.slice(1)) {
-    const trial = price(njLevyInputs(variant));
+  const pricing = household ? facts[njPricing] : undefined;
+  function* trials() {
+    for (const variant of variants) {
+      const initial = variant === common ? result : price(njLevyInputs(variant));
+      if (variant !== common) yield { variant, trial: initial };
+      if (!embedded || initial.status === "incomplete") continue;
+      const max = cash ?? number(p, "owner-anchor-maximum", "USD/year");
+      const seen = new Map<number, number>([[0, score(initial.value)]]);
+      function* sample(cents: number) {
+        const next = { ...variant, njEmbeddedRelief: cents / 100 };
+        const trial = price(njLevyInputs(next));
+        yield { variant: next, trial };
+        if (trial.status === "complete") seen.set(cents, score(trial.value));
+      }
+      for (const cents of reliefPoints(u, variant, initial.value, max, pricing)) {
+        if (cents <= 0 || cents / 100 > max || seen.has(cents)) continue;
+        yield* sample(cents);
+      }
+      // With known receipts and fixed recovery, every cent embedded removes one cent
+      // of cash. Between NJ row edges the remaining tax can only fall as SALT rises.
+      // Bisect where those effects compete, down to the cents straddling a federal step.
+      if (cash !== undefined && household) {
+        const points = [...seen.keys()].sort((a, b) => a - b);
+        const intervals = points.slice(1).map((right, i) => [points[i], right]);
+        while (intervals.length) {
+          const pair = intervals.pop();
+          if (!pair) break;
+          const [left, right] = pair;
+          if (right - left <= 1) continue;
+          const a = seen.get(left);
+          const b = seen.get(right);
+          if (a === undefined || b === undefined) continue;
+          const span = (right - left) / 100;
+          if (decimalSum(b, -a, -span) === 0) continue;
+          const mid = Math.floor((left + right) / 2);
+          yield* sample(mid);
+          intervals.push([left, mid], [mid, right]);
+        }
+      }
+    }
+  }
+  for (const { variant, trial } of trials()) {
     if (trial.status === "incomplete") return trial;
-    const total = score(trial.value);
+    let total = score(trial.value);
+    if (pricing?.withSales && "federal" in trial.value) {
+      const priced = pricing.withSales(variant.njEmbeddedRelief ?? 0, variant.njTaxableRecovery, trial.value);
+      if (priced.status === "incomplete") return priced;
+      total = priced.value;
+    }
     low = Math.min(low, total);
     high = Math.max(high, total);
     if (decimalSum(high, -low) > materiality.annualTaxUsd) {
@@ -263,16 +387,17 @@ export function filedNjContext(context: BaseRuleContext, rule: StateBaseRuleWith
       const variant = { ...input, jurisdictionInputs: facts };
       const next = { ...context, input: variant };
       let total = Infinity;
+      const candidates = [...rule.candidates(next)];
       for (const {
         bases: [base],
-      } of rule.candidates(next)) {
+      } of candidates) {
         const schedule = calculateStateSchedule({ ...variant, base });
         if (schedule.status === "incomplete") return schedule;
         const tax = credits({ ...variant, data, base, schedule: schedule.value });
         if (tax.status === "incomplete") return tax;
         total = Math.min(total, tax.value.netIncomeTax);
       }
-      return { status: "complete", value: { total, next } };
+      return { status: "complete", value: { total, next, base: candidates[0].bases[0] } };
     },
     v => v.total,
   );

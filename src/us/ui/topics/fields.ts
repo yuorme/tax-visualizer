@@ -1316,7 +1316,7 @@ export function fieldsFor(
               )
                 setOptional(o, "njEmbeddedRelief", value);
             },
-            "Enter only the ANCHOR and Stay NJ benefits already subtracted from your bill, or zero for none. Include them in any total prior payments you enter. We restore the levy for deductions and count the payment once. Blank assumes zero only when the effect is immaterial.",
+            "Enter only the ANCHOR and Stay NJ benefits already subtracted from your bill, or zero for none. Include them in any total prior payments you enter. We restore the levy for deductions and count the payment once. A taxable recovery can change the spending estimate for NJ alone. Blank assumes zero only when the effect is immaterial.",
           );
         if (s.home === "US-KS") {
           const claim = () => {

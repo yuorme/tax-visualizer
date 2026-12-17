@@ -10,7 +10,7 @@ import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { complete as covered, inputFor } from "../p6a-ne/helpers.ts";
-import { complete, household, year } from "../p414-midwest/production.ts";
+import { child, complete, household, year } from "../p414-midwest/production.ts";
 import golden from "./golden.json" with { type: "json" };
 
 const code = "US-NJ";
@@ -69,6 +69,8 @@ function filed(s: UsScenario, preliminary: boolean) {
   const f = inputFor({
     jurisdiction: code,
     wages: s.filingUnit.adults.map(a => a.grossAnnualWages),
+    status: s.filingUnit.filingStatus,
+    dependents: s.filingUnit.dependents.length,
     ownerTax: o?.annualPropertyBill,
     preliminary,
   });
@@ -83,6 +85,156 @@ function filed(s: UsScenario, preliminary: boolean) {
     },
   };
 }
+
+const credits = createStateCreditCalculator({ federalData: year.federal });
+function checkFiled(s: UsScenario, expected: number | string) {
+  for (const preliminary of [true, false]) {
+    const f = filed(s, preliminary);
+    if (typeof expected === "string") {
+      for (const calc of [calculateStateBase, stateBaseCandidates]) {
+        const r = calc(f);
+        assert.equal(r.status, "incomplete");
+        assert.ok(r.gaps.some(g => g.path === expected));
+      }
+      continue;
+    }
+    const taxes = [...covered(stateBaseCandidates(f))].map(({ bases: [base] }) => {
+      const schedule = covered(calculateStateSchedule({ ...f, base }));
+      return covered(credits({ ...f, base, schedule })).netIncomeTax;
+    });
+    assert.equal(Number(Math.min(...taxes).toFixed(2)), expected);
+  }
+}
+
+function checkGap(s: UsScenario, path: string) {
+  const bar = calculateHousehold(s, data).results[0];
+  assert.equal(bar.tax.netYearlyTax, null);
+  assert.equal(bar.tax.eligibleForRanking, false);
+  assert.ok(bar.incomeTax.status === "incomplete" && bar.incomeTax.gaps.some(g => g.path === path));
+}
+
+function checkAnswer(s: UsScenario, g: { filedNJ: number; annual: number }) {
+  assert.equal(annual(s), g.annual);
+  checkFiled(s, g.filedNJ);
+}
+
+for (const [name, bill, cash, material] of [
+  ["offset", 0, 50, true],
+  ["bounded", 6000, 10, false],
+  ["residentRow", 6000, 16, true],
+  ["exact", 15000, 15, false],
+  ["federalRow", 15000, 17, true],
+] as const) {
+  test(`NJ embedded relief with known payments: ${name}`, () => {
+    const s = owner(bill);
+    assert.ok(s.homeOverrides);
+    Object.assign(s.filingUnit, { njPropertyPayments: cash, njTaxableRecovery: 0 });
+    if (name === "federalRow") s.household.annualMortgageInterest = 20;
+    for (const flag of [undefined, true]) {
+      s.homeOverrides.propertyReliefAlreadyIncluded = flag;
+      delete s.homeOverrides.njEmbeddedRelief;
+      if (material) {
+        checkGap(s, "njEmbeddedRelief");
+        checkFiled(s, "njEmbeddedRelief");
+      } else checkAnswer(s, golden[name][0]);
+      for (const g of golden[name]) {
+        s.homeOverrides.njEmbeddedRelief = g.included;
+        checkAnswer(s, g);
+      }
+    }
+  });
+}
+
+test("NJ first positive levy still qualifies with a fixed Worksheet H amount", () => {
+  const s = owner(0);
+  assert.ok(s.homeOverrides);
+  Object.assign(s.filingUnit, { njPropertyPayments: 50, njTaxableRecovery: 0, njWorksheetH: 0 });
+  checkGap(s, "njEmbeddedRelief");
+  checkFiled(s, "njEmbeddedRelief");
+  for (const g of golden.offset) {
+    s.homeOverrides.njEmbeddedRelief = g.included;
+    checkAnswer(s, g);
+  }
+});
+
+test("NJ child credit starts at the inclusive income ceiling inside the same resident table row", () => {
+  const s = household(code, {
+    wages: [90000],
+    status: "head-of-household",
+    dependents: [child(5)],
+    tenure: "owner",
+    overrides: { annualPropertyBill: 7400 },
+  });
+  assert.ok(s.homeOverrides);
+  Object.assign(s.filingUnit, { njPropertyPayments: 250, njTaxableRecovery: 0 });
+  checkGap(s, "njEmbeddedRelief");
+  checkFiled(s, "njEmbeddedRelief");
+  for (const g of golden.child) {
+    s.homeOverrides.njEmbeddedRelief = g.included;
+    checkAnswer(s, g);
+  }
+});
+
+test("NJ recovery crosses Schedule 8812 immediately after the last full credit", () => {
+  const s = household(code, {
+    wages: [199000],
+    status: "head-of-household",
+    dependents: [child(8)],
+    tenure: "owner",
+    entries: { annualMortgageInterest: 25000 },
+    overrides: { annualPropertyBill: 14000 },
+  });
+  assert.ok(s.homeOverrides);
+  checkGap(s, "njEmbeddedRelief");
+  checkFiled(s, "njEmbeddedRelief");
+  for (const g of golden.phaseout) {
+    s.homeOverrides.njEmbeddedRelief = g.included;
+    checkAnswer(s, g);
+    assert.equal(result(s).income.federal.childTaxCredit, g.ctc);
+  }
+});
+
+for (const c of golden.freeze) {
+  test(`NJ fully offset owner age ${c.age} needs the PAS-1 base`, () => {
+    const s = owner(0, c.included);
+    s.filingUnit.adults[0].age = c.age;
+    Object.assign(s.filingUnit, { njPropertyPayments: c.payments, njTaxableRecovery: 0, njSpecialExclusion: false });
+    checkGap(s, "njWorksheetH");
+    checkFiled(s, "njWorksheetH");
+    for (const g of c.answers) {
+      s.filingUnit.njWorksheetH = g.worksheet;
+      checkAnswer(s, g);
+    }
+  });
+}
+
+test("NJ default spending follows recovery only in the NJ column", () => {
+  const s = household(code, {
+    wages: [49000],
+    tenure: "owner",
+    entries: { annualMortgageInterest: 17000 },
+    overrides: { annualPropertyBill: 16000 },
+  });
+  assert.ok(s.homeOverrides);
+  delete s.household.annualTaxableSpending;
+  checkGap(s, "njEmbeddedRelief");
+  // A standalone state return holds the federal lines fixed and has no sales ledger.
+  checkFiled(s, golden.spending[0].filedNJ);
+  const others = () => calculateHousehold(s, year).results.filter(bar => bar.jurisdiction !== code);
+  const baseline = others();
+  assert.equal(baseline.length, 50);
+  const indiana = baseline.find(b => b.jurisdiction === "US-IN");
+  assert.equal(Number(indiana?.tax.netYearlyTax?.toFixed(2)), golden.indianaAnnual);
+  for (const g of golden.spending) {
+    s.homeOverrides.njEmbeddedRelief = g.included;
+    checkAnswer(s, g);
+    assert.equal(Number(result(s).tax("sales")?.toFixed(2)), g.sales);
+  }
+  assert.deepEqual(others(), baseline);
+  delete s.homeOverrides.njEmbeddedRelief;
+  s.household.annualTaxableSpending = 694 / 0.0663;
+  checkAnswer(s, golden.spending[0]);
+});
 
 for (const c of golden.elections) {
   test(`NJ H net ${c.net} plus ${c.included} rounds before cap and election`, () => {
