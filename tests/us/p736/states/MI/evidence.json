@@ -1,0 +1,439 @@
+{
+  "year": 2026,
+  "state": "MI",
+  "oracle": "p736-policyengine",
+  "hand": "hand.csv",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Michigan | 4 | 6.00%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the 2025 IRS income band and household size as a 2026 spending proxy. Divide by the printed heading rate.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Michigan | 6.00% | 17 | 0.00% | 0.00% | 6.00% | 38",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the January 2026 population-weighted rate for the year.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-fed-kff.txt",
+      "line": "for covered workers are $1,672 for single\ncoverage and $7,471 for family coverage",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Default to the survey share on the higher earner, capped by wages, unless overridden.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US26|1220|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2025 ACS owner tax divided by aggregate value times median value. Use twelve months of median gross rent as certified rent for renters, with zero direct tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US26|269500|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US26|11236493100|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US26|989025120500|"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Michigan | 5,464 | 2,730 | 4,483",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Estimate 2026 miles using 2024 FHWA light-duty shares by road class and area, one driver per adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Michigan | 0.10 | 59.72 | 20.93"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Michigan | 0.10 | 72.62 | 15.02"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Michigan | 2,741,414 | 2,885,869 | 3,002,527"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 9.1",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Distance-weight Canadian passenger cars and light trucks to 9.0 L/100 km as in the Midwest worksheet.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "3.785"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "1.609"
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "A31=Michigan | B31=0.52400000000000002 | C31=0.01 | D31=0.53400000000000003",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Uniform driving and full pass-through of dated gasoline charges.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["mi-other-worker-payroll"],
+      "file": "p4-mw-ui-financing.txt",
+      "line": "EMPLOYEE TAXES-Only Alaska, New Jersey, and Pennsylvania"
+    },
+    {
+      "fields": ["mi-other-worker-payroll"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "Currently, six states operate TDI programs"
+    },
+    {
+      "fields": ["mi-other-worker-payroll"],
+      "file": "p4-mw-leave-inventory.txt",
+      "line": "State-Run Family Leave, Medical Leave, and Temporary Disability",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Ordinary private employment, zero other employee charges beyond the identified programs.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-mw-mi-fuel-law.txt",
+      "line": "Beginning January 1, 2026 through December 31, 2026"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-r1-mi-sales.txt",
+      "line": "separate motor-fuel exemption"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "default-local-refund"
+      ],
+      "file": "p4-mw-mi-city-comparison.txt",
+      "line": "Resident Rate",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume residence and work in the same city. Weight 24 returns and untaxed residents. No county charge or intercity refund.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["city-income", "default-city-income"],
+      "file": "p812-mi-city-compensation.txt",
+      "line": "141.612"
+    },
+    {
+      "fields": ["city-income", "default-city-income"],
+      "file": "p812-mi-city-exclusions.txt",
+      "line": "141.632"
+    },
+    {
+      "fields": ["city-income", "default-city-income"],
+      "file": "p812-mi-city-exemptions.txt",
+      "line": "141.631"
+    },
+    {
+      "fields": ["city-income", "default-city-income"],
+      "file": "p4-mw-mi-city-saginaw.txt",
+      "line": "CITY RESIDENTS ARE TAXED AT 1.50%"
+    },
+    {
+      "fields": ["city-income", "default-city-income"],
+      "file": "p4-mw-place-2025.txt",
+      "line": "Detroit city,649095"
+    },
+    {
+      "fields": ["city-income", "default-city-income"],
+      "file": "p4-mw-county-2025.txt",
+      "line": "Michigan,Michigan,10127884"
+    },
+    {
+      "fields": ["mi-home-heating"],
+      "file": "p607-mi-heating-law.txt",
+      "line": "a claimant may claim a credit for heating fuel costs"
+    },
+    {
+      "fields": ["mi-farmland-preservation"],
+      "file": "p4-mw-mi-guide.txt",
+      "line": "Farmland Preservation Tax Credit"
+    },
+    {
+      "fields": ["review-mi-refund", "mi-resources", "mi-premiums"],
+      "file": "p4-mw-mi-resource-definition.txt",
+      "line": "the amount that person paid in premiums"
+    },
+    {
+      "fields": ["review-mi-refund", "mi-premiums"],
+      "file": "p414-mi-return-rounding.txt",
+      "line": "paid by an employer with pre-tax payroll contributions"
+    },
+    {
+      "fields": ["review-mi-refund", "mi-resources"],
+      "file": "p4-mw-mi-resource-law.txt",
+      "line": "all income received by all persons of a household"
+    },
+    {
+      "fields": ["review-mi-refund", "property"],
+      "file": "p4-mw-mi-value.txt",
+      "line": "50% of the True Cash Value",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use half of market for ordinary taxable value. Senior owners instead assume $100,000 taxable at 30 mills per p870.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["review-mi-refund"],
+      "file": "p4-mw-mi-guide.txt",
+      "line": "taxable value greater than $165,400"
+    },
+    {
+      "fields": ["review-mi-refund"],
+      "file": "p414-mi-return-rounding.txt",
+      "line": "$62,500 or less"
+    },
+    {
+      "fields": ["review-mi-refund"],
+      "file": "p4-mw-mi-cpi.txt",
+      "line": "2025 annual average CPI-U, all items: 321.943",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Index $165,400, $62,500 and $1,900 by 321.943 / 313.689 to nearest $100 under section 520, pending the 2026 booklet.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["review-mi-refund"],
+      "file": "p4-mw-mi-homestead-law.txt",
+      "line": "rounded to the nearest $100.00 increment"
+    },
+    {
+      "fields": ["review-mi-refund"],
+      "file": "p4-mw-mi-homestead-law.txt",
+      "line": "23% of the gross rent paid"
+    },
+    {
+      "fields": ["review-mi-refund"],
+      "file": "p4-mw-mi-homestead-formula.txt",
+      "line": "more than $30,000.00, an amount equal to 60%"
+    },
+    {
+      "fields": ["review-mi-refund"],
+      "file": "p870-mi-limit.txt",
+      "line": "Single $67,610. Joint $135,220."
+    },
+    {
+      "fields": ["review-mi-refund"],
+      "file": "p4-mw-mi-withholding.txt",
+      "line": "Personal Exemption: $5,900"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US23|1329|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US23|370300|"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Maine | 2,052 | 16 | 1,829"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Maine | 0.32 | 65.33 | 20.02"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Maine | 0.27 | 69.33 | 17.99"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Maine | 325,988 | 338,355 | 349,163"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Maine | 4 | 5.50%"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Maine |"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-tax-table.txt",
+      "line": "40,650 40,700"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-savers.txt",
+      "line": "$60,375 $80,500 0.1"
+    },
+    {
+      "fields": ["employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "Medicare tax rate is 1.45%"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-401k-treatment.txt",
+      "line": "elective deferrals"
+    },
+    {
+      "fields": ["mi-resources"],
+      "file": "p4-mw-mi-resource-definition.txt",
+      "line": "Contributions by an employer to life, accident, or health insurance plans"
+    },
+    {
+      "fields": ["mi-resources"],
+      "file": "p414-mi-return-rounding.txt",
+      "line": "Line 14: Enter all compensation received as an employee."
+    },
+    {
+      "fields": ["review-mi-refund"],
+      "file": "p414-mi-return-rounding.txt",
+      "line": "maximum $1,900"
+    },
+    {
+      "fields": ["city-income", "default-city-income"],
+      "file": "p812-mi-hudson.txt",
+      "line": "Every resident of Hudson"
+    },
+    {
+      "fields": ["city-income", "default-city-income"],
+      "file": "p607-mi-detroit-return.txt",
+      "line": "Detroit"
+    }
+  ],
+  "probes": [
+    {
+      "id": "MI/single-senior-retired/owner",
+      "source": {
+        "file": "p4-mw-mi-homestead-formula.txt",
+        "line": "3.2% of total household resources"
+      },
+      "calculation": "No federal, state before credits, city or payroll tax. Subtract round(60% × (3,000 − 44,000 × .032)) once from 3,000 + 586 + 83.5349 + 242.4328.",
+      "signedUSD": 2956.9677
+    }
+  ],
+  "findings": [
+    {
+      "id": "MI/single-senior-retired/owner",
+      "view": "aligned",
+      "finding": "mi-medicare",
+      "line": "state_refundable_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/mi/tax/income/mi_household_resources.py#L169",
+      "publisher": {
+        "file": "p4-mw-mi-resource-definition.txt",
+        "line": "Amounts deducted from monthly social security or railroad retirement benefits for medicare premiums"
+      },
+      "calculation": "MI-1040CR uses 44,000 resources with no premiums. Replace the modeled Part B imputation of 2,434.80 with zero. Round 60% of (3,000 − 1,408) and retain 100% for a 955 refund.",
+      "modeled": 1001.9481,
+      "replacement": "review-mi-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/875#issuecomment-7762781160"
+    },
+    {
+      "id": "MI/single-senior-retired/renter",
+      "view": "aligned",
+      "finding": "mi-medicare",
+      "line": "state_refundable_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/mi/tax/income/mi_household_resources.py#L169",
+      "publisher": {
+        "file": "p4-mw-mi-resource-definition.txt",
+        "line": "Amounts deducted from monthly social security or railroad retirement benefits for medicare premiums"
+      },
+      "calculation": "MI-1040CR uses 44,000 resources with no premiums. Replace the modeled Part B imputation of 2,434.80 with zero. Round 60% of (3,367 − 1,408) and retain 100% for a 1175 refund.",
+      "modeled": 1222.2681,
+      "replacement": "review-mi-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/875#issuecomment-7762781160"
+    },
+    {
+      "id": "MI/mfj-senior-retired/owner",
+      "view": "aligned",
+      "finding": "mi-medicare",
+      "line": "state_refundable_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/mi/tax/income/mi_household_resources.py#L169",
+      "publisher": {
+        "file": "p4-mw-mi-resource-definition.txt",
+        "line": "Amounts deducted from monthly social security or railroad retirement benefits for medicare premiums"
+      },
+      "calculation": "MI-1040CR uses 70,000 resources with no premiums. Replace the modeled Part B imputation of 4,869.60 with zero. Round 60% of (3,000 − 2,240) and retain 40% for a 182 refund.",
+      "modeled": 439.5971,
+      "replacement": "review-mi-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/875#issuecomment-7762781160"
+    },
+    {
+      "id": "MI/mfj-senior-retired/renter",
+      "view": "aligned",
+      "finding": "mi-medicare",
+      "line": "state_refundable_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/mi/tax/income/mi_household_resources.py#L169",
+      "publisher": {
+        "file": "p4-mw-mi-resource-definition.txt",
+        "line": "Amounts deducted from monthly social security or railroad retirement benefits for medicare premiums"
+      },
+      "calculation": "MI-1040CR uses 70,000 resources with no premiums. Replace the modeled Part B imputation of 4,869.60 with zero. Round 60% of (3,367 − 2,240) and retain 40% for a 270 refund.",
+      "modeled": 615.8531,
+      "replacement": "review-mi-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/875#issuecomment-7762781160"
+    }
+  ],
+  "digest": "bc7cefcb952a6cb6321494a6f45fa9633ed49b41eb289990e6bc6c21a067f826"
+}
