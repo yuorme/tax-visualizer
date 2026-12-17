@@ -20,6 +20,16 @@
     "aligned": 311159.25,
     "home": 325970.04
   },
+  "unevenIncome": {
+    "wages": [750000, 250000],
+    "gifts": 160000,
+    "filing": "separate-on-one-return",
+    "deductions": [109966, 38750],
+    "state": 29795,
+    "federal": 234414.5,
+    "aligned": 308337.5,
+    "home": 324793.93
+  },
   "limits": [
     { "agi": 100000, "gift": 0, "allowed": 0 },
     { "agi": 100000, "gift": 499, "allowed": 0 },

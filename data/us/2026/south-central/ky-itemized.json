@@ -11,7 +11,8 @@
     "threshold": {
       "single": 640600,
       "head-of-household": 640600,
-      "married-filing-jointly": 768700
+      "married-filing-jointly": 768700,
+      "married-filing-separately": 384350
     }
   }
 }

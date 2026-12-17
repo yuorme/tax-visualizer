@@ -109,7 +109,7 @@ test("Kentucky measures the §68 excess after the Schedule M pension subtraction
   assert.equal(unpack(calculateStateBase(input))[0].deduction, 10000);
 });
 
-test("Kentucky applies the joint §68 threshold before dividing one Schedule A", () => {
+test("Kentucky joint and combined §68 deductions agree for these equal incomes", () => {
   const input = inputFor({
     jurisdiction: "US-KY",
     wages: [400000, 400000],
@@ -124,6 +124,92 @@ test("Kentucky applies the joint §68 threshold before dividing one Schedule A",
     split.bases.map(b => b.deduction),
     [17654, 17654],
   );
+});
+
+test("Kentucky elects combined filing when only one spouse loses part of Schedule A to §68", () => {
+  const row = golden.unevenIncome;
+  for (const overrides of [lawrenceburg, undefined]) {
+    const s = household("US-KY", {
+      status: "married-filing-jointly",
+      wages: row.wages,
+      entries: { annualCharitableGifts: row.gifts },
+      overrides,
+    });
+    const { bar, income, tax } = complete(s, data);
+    assert.equal(income.elections.state, "itemized");
+    assert.equal(income.stateReturn.filing, row.filing);
+    assert.deepEqual(
+      income.stateReturn.bases.map(b => b.deduction),
+      row.deductions,
+    );
+    assert.equal(tax("state-income"), row.state);
+    assert.equal(tax("federal-income"), row.federal);
+    assert.equal(Number(bar.tax.netYearlyTax?.toFixed(2)), overrides ? row.aligned : row.home);
+  }
+});
+
+test("Kentucky limits each rounded share in both passes, leaving joint filing unchanged", () => {
+  const { wages, gifts, deductions } = golden.unevenIncome;
+  for (const preliminary of [true, false]) {
+    const input = inputFor({ jurisdiction: "US-KY", wages, gifts, stateElection: "itemized", preliminary });
+    input.data = ky;
+    assert.equal(unpack(calculateStateBase(input))[0].deduction, 146622);
+    const bases = unpack(calculateStateBase(input, { filing: "separate-on-one-return" }));
+    assert.deepEqual(
+      bases.map(b => b.deduction),
+      deductions,
+    );
+    assert.deepEqual(
+      bases.map(base => unpack(calculateStateSchedule({ ...input, base })).taxBeforeCredits),
+      [22401, 7394],
+    );
+  }
+});
+
+test("Kentucky rounds half-dollar shares before limiting the higher second income", () => {
+  const input = inputFor({
+    jurisdiction: "US-KY",
+    wages: [250000, 750000],
+    gifts: 160002,
+    stateElection: "itemized",
+  });
+  input.data = ky;
+  const bases = unpack(calculateStateBase(input, { filing: "separate-on-one-return" }));
+  assert.deepEqual(
+    bases.map(b => b.deduction),
+    [38751, 109968],
+  );
+});
+
+test("Kentucky §68 starts in the second column even below the joint threshold", () => {
+  // A $20,000 excluded pension and stale wages must not shift the second spouse's line 9.
+  for (const [agi, expected] of [
+    [384349, 38435],
+    [384350, 38435],
+    [384359, 38435],
+    [384360, 38434],
+  ]) {
+    const input = inputFor({
+      jurisdiction: "US-KY",
+      wages: [200000, 350000],
+      mortgage: 58435,
+      stateElection: "itemized",
+    });
+    input.data = ky;
+    input.filingUnit.adults[1].annualQualifyingPension = 20000;
+    assert.equal(input.federal.pass, "final");
+    input.federal.lines.adjustedGrossIncome = 220000 + agi;
+    const bases = unpack(
+      calculateStateBase(input, {
+        filing: "separate-on-one-return",
+        kyFederalAgiByAdult: { "adult-0": 200000, "adult-1": agi + 20000 },
+      }),
+    );
+    assert.deepEqual(
+      bases.map(b => b.deduction),
+      [20000, expected],
+    );
+  }
 });
 
 test("Standalone Kentucky itemization works in both passes without federal data", () => {
@@ -212,7 +298,7 @@ for (const { agi, gift, allowed } of golden.limits) {
 }
 
 for (const { gift, joint, shares } of golden.split) {
-  test(`KY applies the limits before dividing a $${gift} gift on one Schedule A`, () => {
+  test(`KY applies §170 before dividing a $${gift} gift on one Schedule A`, () => {
     const input = inputFor({ jurisdiction: "US-KY", wages: [90000, 30000], stateElection: "itemized", gifts: gift });
     input.data = ky;
     const candidates = [...unpack(stateBaseCandidates(input, options))];

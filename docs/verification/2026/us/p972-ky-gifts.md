@@ -32,9 +32,14 @@ deductions over the [top bracket threshold](../sources/p4-fed-irs-inflation.txt#
 2/37 of that smaller amount, rounded to whole dollars. For the modeled Kentucky return the income
 measure is line 9 after Schedule M. Use $640,600 single or head of household and $768,700 joint.
 
-For married filers both spouses must itemize together. On the carried single Schedule A, apply
-the joint threshold once before lines 16–20 divide the allowed total by line 9 income shares,
-rounding each product independently. If neither column has positive income, use zero deductible
+For married filers both spouses must itemize together. [103 KAR 17:020 §§2–3](https://apps.legislature.ky.gov/law/kar/titles/103/017/020/)
+computes deductions jointly on a joint return and separately on a combined return. On the combined
+return, Schedule A lines 16–20 divide the line 15 total by line 9 income shares. Round each product
+independently, then apply §68 to each share using that spouse's line 9 and the
+[$384,350 separate threshold](../sources/p4-fed-irs-inflation.txt#L408). The
+[2017 Kentucky limitation worksheet, PDF p. 40](../sources/p972-ky-columns.txt) establishes this order
+in Part II lines 1, 5–7 and 10. Only the order carries over to the 2026 formula.
+If neither column has positive income, use zero deductible
 shares. No allocation can reduce either tax. The two-income eligibility test still precedes this step.
 Compare the joint result with separate columns and the $3,360 standard deduction per eligible return
 or separate column. The tax rate is 3.5% on each column, rounded to dollars.
@@ -128,8 +133,38 @@ Lawrenceburg charges no occupational tax. The statewide view adds 1.15759832494%
 With $10,000 interest, excesses of $0, $9 and $10 produce reductions of $0, $0 and $1.
 At $650,600 a gift of $8,253 less $3,253 gives $5,000. The $10,000 excess limits the reduction
 to $541, leaving $14,459. At $660,600 federal AGI, removing a $20,000 pension leaves no excess.
-For spouses earning $400,000 each, a $4,000 gift meets the floor exactly. The $37,000 interest
-is reduced by $31,300 × 2/37 rounded to $1,692, leaving $35,308 or $17,654 each.
+For spouses earning $400,000 each, a $4,000 gift meets the floor exactly. Jointly, the $37,000
+interest is reduced by $31,300 × 2/37 rounded to $1,692, leaving $35,308. Separately, each
+$18,500 share loses $15,650 × 2/37 rounded to $846, leaving $17,654.
+
+## Round 2 combined return
+
+The [round 2 household](https://github.com/yuorme/tax-visualizer/pull/987#issuecomment-7820398202)
+has $750,000 and $250,000 wages, $160,000 gifts, no other income, zero spending and miles, and rents.
+The $5,000 floor leaves $155,000. Jointly, $231,300 of excess covers that amount, so subtract
+$8,378 for a $146,622 deduction. Tax is $853,378 × 3.5% rounded to $29,868. The previous combined
+calculation divided that reduced deduction and tied the joint tax, leaving joint filing selected.
+
+On the combined return the 75% and 25% shares are $116,250 and $38,750. The first spouse exceeds
+$384,350 by $365,650. Subtract $116,250 × 2/37 rounded to $6,284, leaving $109,966.
+The second spouse keeps $38,750. Apply 3.5% to $640,034 and $211,250 separately, giving
+$22,401 + $7,394 = **$29,795**. Combined filing wins by $73.
+
+Federal SALT remains capped at $10,000 in both views. The federal deduction is
+($155,000 + $10,000) × 35/37. Tax on $843,918.9189 is $206,583.50 + 37% of the excess
+over $768,700 = $234,414.50. Add two $11,439 Social Security charges, $14,500 Medicare,
+$6,750 additional Medicare and Kentucky tax. Lawrenceburg falls from +$308,410.50 to
+**+$308,337.50**. Statewide adds $16,456.430891, falling from +$324,866.93 to **+$324,793.93**.
+
+Reverse wages and add $2 of gifts. Both shares round up from $38,750.50 and $116,251.50.
+The second loses $6,284, leaving $109,968. For the threshold probe, hold the first column at
+$200,000 and remove the second spouse's $20,000 excluded pension from filed AGI. With line 9
+from $384,349 through $384,360, $58,435 interest always divides into $20,000 and $38,435
+after rounding. Excess of $9 still gives zero reduction, while $10 gives $1 in the second column.
+
+After `npm ci`, run `fnm exec --using=26 bash tests/us/p972/replay.sh` at the repository root.
+It runs the four reviewer households against archived copies of `842e53ee` and `HEAD`, printing
+each election, signed annual USD total and forced itemized deductions for both filed passes.
 
 ## Acceptance replay
 
