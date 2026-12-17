@@ -1,0 +1,5 @@
+state,profile,tenure,sales,property,federal_gasoline,state_gasoline,county-income,city-income,default-local-refund,default-county-income,default-city-income,az-employee-payroll-zero,az-care-expenses,az-federal-care-credit,az-care-subtraction,az-dependent-credit,az-increased-excise-credit,az-property-refund,review-az-care
+AZ,hoh-child-care,owner,920.4643,1860.4208,74.0623,76.4774,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,6000.0000,1038.0000,4962.0000,125.0000,0.0000,0.0000,10.0000
+AZ,hoh-child-care,renter,920.4643,0.0000,74.0623,76.4774,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,6000.0000,1038.0000,4962.0000,125.0000,0.0000,0.0000,10.0000
+AZ,mfj-child-care,owner,1634.0143,1860.4208,148.1246,152.9548,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,12000.0000,2100.0000,9900.0000,250.0000,0.0000,0.0000,1261.0000
+AZ,mfj-child-care,renter,1634.0143,0.0000,148.1246,152.9548,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000,12000.0000,2100.0000,9900.0000,250.0000,0.0000,0.0000,1261.0000
