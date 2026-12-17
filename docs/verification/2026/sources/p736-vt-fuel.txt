@@ -1,0 +1,8 @@
+Publisher: Vermont General Assembly
+Title: 32 V.S.A. § 9741. Sales not covered
+URL: https://legislature.vermont.gov/statutes/section/32/233/09741
+Fetched: 2026-12-16
+SHA-256 of the original: 46ab22ad8e58ff765d1429ee570ec720d76673f108daf867bed46e25a155bc67
+Selection: subsection (7)(A)(i), exemption from retail sales and use taxes.
+
+(i) motor fuels taxed or exempted under 23 V.S.A. chapter 28;
