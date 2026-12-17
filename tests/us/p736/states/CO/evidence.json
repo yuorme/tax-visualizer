@@ -1,0 +1,247 @@
+{
+  "year": 2026,
+  "state": "CO",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "p736-hand",
+  "supplement": "p736-west-policyengine",
+  "coverage": [
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "2025 ACS B25077, B25090 and B25082, FIPS 08",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Estimate the ordinary owner's annual bill as median owner value times aggregate taxes paid divided by aggregate owner value. Renters pay zero direct property tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "VM-2, Colorado row, rural and urban mileage by vehicle road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "VM-4 rural and urban sheets, Colorado row, passenger-car and light-truck shares by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "DL-201, Colorado row, 2024 licensed driver count"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "2023 cars and light trucks, fleet counts, travel and gasoline consumption",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the distance-weighted 9.0 L/100 km proxy on FHWA passenger miles per licensed driver, one driver per launch adult. Assume full pass-through of upstream fuel fees.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-fed-eia-gasoline.txt",
+      "line": "Federal gasoline excise taxes and fees in cents per gallon, 18.4"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Rev. Proc. 2025-32, 2026 rates and basic standard deduction"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-standard-deduction.txt",
+      "line": "2026 additional amount for age or blindness"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-schedule-1a.txt",
+      "line": "Part V, enhanced deduction for seniors"
+    },
+    {
+      "fields": ["income_tax", "state_income_tax"],
+      "file": "p791-irs-915.txt",
+      "line": "Worksheet 1, taxable Social Security and filing-status base amounts"
+    },
+    {
+      "fields": ["employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "2026 employee Social Security and Medicare rates, 6.2% and 1.45%"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "2025 Schedule A optional sales-tax table, Colorado 2.90% heading and family-size cells",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Select the cell by household size and income including gross Social Security. Scale the 2025 amount by 7.89% / 2.90% for the 2026 benchmark.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "January 2026 table, Colorado row, 7.89% combined"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-tax-table.txt",
+      "line": "Joint row for taxable income $40,650 to $40,700"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-w-co-fuel-rates.txt",
+      "line": "2026 gasoline excise, bridge and tunnel impact, environmental response, PFAS and road-usage fees by effective date"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-w-eia-2026.txt",
+      "line": "January and July 2026, Colorado row D14"
+    },
+    {
+      "fields": ["county-income", "city-income", "default-county-income", "default-local-refund"],
+      "file": "p4-w-co-local-boulder.txt",
+      "line": "Municipal income tax restriction and occupational privilege tax inventory",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Place the Adams County worksite outside the cities with occupational tax. Use zero county wage tax in both returns and zero local refunds under the launch inventory.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["default-city-income", "city-income"],
+      "file": "p4-w-co-aurora-repeal.txt",
+      "line": "Occupational Privilege Tax Repeal, effective January 1, 2025"
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p4-w-co-denver-2026.txt",
+      "line": "2026 budget, employee occupational privilege tax of $5.75 per month"
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p4-w-co-glendale.txt",
+      "line": "Employee occupational privilege tax of $5 per month"
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p4-w-co-greenwood.txt",
+      "line": "Employee portion of $2 per month"
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p4-w-co-sheridan.txt",
+      "line": "Employee withholding of $3 per month"
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p4-w-co-places.txt",
+      "line": "Census SUMLEV 162, POPESTIMATE2025 for the four taxing cities"
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p4-w-population-west.txt",
+      "line": "Census SUMLEV 040, Colorado POPESTIMATE2025",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Weight annual city charges by population, divide by the $75,000 benchmark wage, then apply the resulting rate to launch gross wages.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["default-federal-income", "default-state-income"],
+      "file": "p4-fed-usc-164.txt",
+      "line": "IRC §164(a), state and local tax payments included in the itemized deduction",
+      "estimate": {
+        "estimated": true,
+        "derivation": "The statewide flat occupational levy increases annual tax but is excluded from Schedule A line 5a and the Colorado addback. Use the matched Adams County deductible payment for the independent statewide income-tax check and add the worksheet city charge once. The legacy West replay included that flat charge in Schedule A. Retain its original statewide diagnostic by key.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["co-famli"],
+      "file": "p4-w-co-famli-rate.txt",
+      "line": "2026 combined FAMLI premium of 0.88%"
+    },
+    {
+      "fields": ["co-famli"],
+      "file": "p4-w-co-famli-share.txt",
+      "line": "2026 employee payroll contribution of 0.44%"
+    },
+    {
+      "fields": ["co-famli"],
+      "file": "p4-w-co-famli-wages.txt",
+      "line": "FAMLI wage definition includes pre-tax amounts effective January 1, 2024"
+    },
+    {
+      "fields": ["co-famli"],
+      "file": "p4-w-ssa-wage-base.txt",
+      "line": "2026 Social Security contribution and benefit base of $184,500"
+    },
+    {
+      "fields": ["state_income_tax", "default-state-income"],
+      "file": "p4-w-co-guide.txt",
+      "line": "Colorado taxable income begins with federal taxable income and adds back deducted state income tax"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p801-co-dr0104ad.txt",
+      "line": "DR 0104AD Social Security subtraction and joint allocation"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p801-co-pension.txt",
+      "line": "HB 24-1142, full taxable Social Security subtraction at the applicable age and AGI"
+    },
+    {
+      "fields": ["state_income_tax", "state_refundable_credits"],
+      "file": "p4-w-co-targeted-law.txt",
+      "line": "Disability assistance requirements and interaction with the PTC rebate"
+    },
+    {
+      "fields": ["state_refundable_credits"],
+      "file": "p4-w-co-tabor.txt",
+      "line": "Fiscal Year 2026 TABOR Financial Report, September 8 recertification, revenue under the cap by $275,083,885 and no refund"
+    },
+    {
+      "fields": ["state_income_tax", "state_refundable_credits"],
+      "file": "p801-co-ptc-form.txt",
+      "line": "DR 0104PTC, 2025 all-source income limits, expenses and eligibility",
+      "estimate": {
+        "estimated": true,
+        "derivation": "The p801 senior example assumes $44,000 of prior all-source income. This exceeds both PTC limits. Use the explicit prior claim and disability facts for the other launch households.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p801-co-assessment.txt",
+      "line": "2025 assessment rates payable in 2026, school 7.05% and local 6.25%"
+    },
+    {
+      "fields": ["property"],
+      "file": "p801-co-homestead.txt",
+      "line": "Senior homestead exemption equal to half of the first $200,000",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume an approved $400,000 senior parcel with 40 school and 35 local mills. The $100,000 exemption reduces the base to $300,000.",
+        "issue": 794
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "CO/mfj-senior-working/owner",
+      "source": {
+        "file": "p801-co-dr0104ad.txt",
+        "line": "Taxable Social Security subtraction and joint allocation"
+      },
+      "calculation": "On $55,000 wages and $30,000 gross Social Security, federal AGI is $80,500 after including $25,500 taxable benefits. The $33,850 standard and $6,000 enhanced deductions leave $40,650. The pinned comparison uses brackets, $2,480 + 12% × ($40,650 − $24,800) = $4,382. The IRS table gives $4,385. Colorado subtracts the $25,500 taxable benefit, giving 4.4% × ($40,650 − $25,500) = $666.60 before form rounding. Prior income of $44,000 gives zero PTC. FICA is $55,000 × 7.65% = $4,207.50 and FAMLI is $55,000 × 0.44% = $242. The bill is $300,000 × (7.05% × 0.040 + 6.25% × 0.035) = $1,502.25. The two-person $85,000 sales cell gives $426 × 7.89 / 2.90 = $1,159.0138. FHWA's 50,915.9124 million passenger miles divided by 4,533,480 drivers at 9.0 L/100 km gives 859.4687 gallons for two adults. Federal and state fuel are $158.1422 and $254.4057 after day-weighting 181, 92 and 92 days. Adams County outside the taxing cities adds zero, so the signed comparison is $12,571.9117. Statewide adds ($69 × 740,613 + $60 × 4,475 + $24 × 15,323 + $36 × 5,972) / 6,012,561 × $55,000 / $75,000 = $6.3366. Both elect the standard deduction, so the same taxes plus that local remittance give $12,578.2483 statewide before form rounding.",
+      "signedUSD": 12571.9117
+    }
+  ],
+  "digest": "b823fe295489ad57cff954b4a03f7fdcfd97355ed83959c7badbe7d5e90df27d"
+}
