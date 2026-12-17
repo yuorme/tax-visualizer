@@ -1,0 +1,533 @@
+{
+  "year": 2026,
+  "state": "AR",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "hand.csv",
+  "coverage": [
+    {
+      "fields": ["sales", "column-total"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Arkansas | 2 | 6.50%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the 2025 household-size and income cell divided by its heading rate to 2026.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales", "column-total"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Arkansas | 6.50% | 9 | 2.96% | 6.125% | 9.46% | 4",
+      "estimate": {
+        "estimated": true,
+        "derivation": "January 2026 population-weighted combined rate applied to full-year spending.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales", "federal-net", "state-income", "fica"],
+      "file": "p4-fed-kff.txt",
+      "line": "for covered workers are $1,672 for single\ncoverage and $7,471 for family coverage",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assign survey premiums to the higher earner unless overridden. Launch premiums use a cafeteria plan.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state-income", "payment"],
+      "file": "p736-al-ar-ar-wages.txt",
+      "line": "Cafeteria Plans"
+    },
+    {
+      "fields": ["state-income", "payment"],
+      "file": "p736-al-ar-ar-wages.txt",
+      "line": "Cash or Deferred Arrangement"
+    },
+    {
+      "fields": ["property", "column-total"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US05|228400|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2025 ACS median owner value times destination aggregate taxes divided by aggregate value. Zero for renters.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property", "column-total"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US05|1262968800|"
+    },
+    {
+      "fields": ["property", "column-total"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US05|249240054000|"
+    },
+    {
+      "fields": ["column-total"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US01|246500|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2025 ACS median owner value times destination aggregate taxes divided by aggregate value. Zero for renters.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["column-total"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Alabama | 2 | 4.00%"
+    },
+    {
+      "fields": ["column-total"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Alabama | 4.00% | 40 | 5.46% | 11.00% | 9.46% | 5"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline", "column-total"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Arkansas | 4,601 | 359",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2024 road-class mileage times VM-4 passenger car and light truck shares per licensed driver, one driver per adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline", "column-total"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Arkansas | 0.31 | 42.09 | 25.43"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline", "column-total"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Arkansas | 0.78 | 42.21 | 26.34"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline", "column-total"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Arkansas | 585,314 | 591,578 | 635,931 | 660,471 | 688,843 | 707,180 | 743,721 | 769,220"
+    },
+    {
+      "fields": ["column-total"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Alabama | 6,999 | -",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2024 road-class mileage times VM-4 passenger car and light truck shares per licensed driver, one driver per adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["column-total"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Alabama | 0.56 | 53.00 | 17.86"
+    },
+    {
+      "fields": ["column-total"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Alabama | 0.51 | 61.15 | 21.36"
+    },
+    {
+      "fields": ["column-total"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Alabama | 860,025 | 851,269 | 1,134,257 | 1,146,065 | 1,070,963 | 1,056,683 | 1,201,515 | 1,251,081"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 9.1",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Weight car and truck efficiencies by travel, rounding to 9.0 L per 100 km.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "1.609"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "3.785"
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "Arkansas | B12=0.247 | C12=3.0000000000000001E-3 | D12=0.25"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sc-ar-gas-october.txt",
+      "line": "Gasoline (all grades) $.247 per gallon"
+    },
+    {
+      "fields": ["ar-employee-payroll-zero"],
+      "file": "p584-ar-ui-handbook.txt",
+      "line": "Arkansas employers are solely responsible for the funding of the UI program."
+    },
+    {
+      "fields": ["ar-employee-payroll-zero"],
+      "file": "p4-sc-leave-inventory.txt",
+      "line": "Table B-1. Mandatory State Family and Medical Leave Insurance Programs",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume ordinary private employment with no other mandatory employee premium in the covered program inventory.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["fica"],
+      "file": "p581-irs-withholding.txt",
+      "line": "The social security wage base limit is $184,500"
+    },
+    {
+      "fields": ["fica"],
+      "file": "p736-irs-8959.txt",
+      "line": "Married filing jointly | $250,000"
+    },
+    {
+      "fields": ["federal-net", "column-total"],
+      "file": "p672-tax-table.txt",
+      "line": "40,650 40,700 4,633 4,385"
+    },
+    {
+      "fields": ["federal-net", "column-total"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Over $211,400 but not over"
+    },
+    {
+      "fields": ["federal-net", "column-total"],
+      "file": "p4-fed-irs-salt-correction.txt",
+      "line": "For 2026, the limit is $40,400"
+    },
+    {
+      "fields": ["federal-net", "column-total"],
+      "file": "p4-fed-usc-170.txt",
+      "line": "0.5-percent floor"
+    },
+    {
+      "fields": ["federal-net", "column-total"],
+      "file": "p4-fed-irs-8812-draft-instructions.txt",
+      "line": "child is $2,200"
+    },
+    {
+      "fields": ["federal-net", "column-total"],
+      "file": "p736-nm-eic.txt",
+      "line": "13,300 13,350 475"
+    },
+    {
+      "fields": ["federal-net", "column-total"],
+      "file": "p4-fed-irs-2441-draft-instructions.txt",
+      "line": "43,000 – 150,000 .35"
+    },
+    {
+      "fields": ["federal-net", "column-total"],
+      "file": "p672-schedule-1a.txt",
+      "line": "enter $6,000 on line 41"
+    },
+    {
+      "fields": ["federal-net", "column-total"],
+      "file": "p672-form-8880.txt",
+      "line": "$60,375 $80,500 0.1"
+    },
+    {
+      "fields": ["property"],
+      "file": "p836-ar-home.txt",
+      "line": "The amendment freezes the value of homestead property",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Approved frozen $40,000 assessed parcel at 50 mills, no improvements. Subtract the 2025 levy credit once.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-ar-homestead.txt",
+      "line": "six hundred dollars ($600)"
+    },
+    {
+      "fields": ["property"],
+      "file": "p584-ar-act307.txt",
+      "line": "succeeding the year in which the levy is made"
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p4-sc-ar-local-prohibition.txt",
+      "line": "shall not levy a tax on income"
+    },
+    {
+      "fields": ["ar-primary", "ar-spouse", "review-ar-index"],
+      "file": "p4-sc-ar-estimated.txt",
+      "line": "standard deduction of $2,470 per taxpayer"
+    },
+    {
+      "fields": ["ar-personal-credit"],
+      "file": "p4-sc-ar-estimated.txt",
+      "line": "Blind, Deaf, Over 65 and/or 65 Special"
+    },
+    {
+      "fields": ["ar-primary", "ar-spouse"],
+      "file": "p836-ar-election.txt",
+      "line": "Your spouse receives a separate $6,000"
+    },
+    {
+      "fields": ["ar-split", "ar-primary", "ar-spouse"],
+      "file": "p4-sc-ar-return.txt",
+      "line": "LINE 33. Divide line 31A by line 32",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry AR3 whole-percent proration and the resident election procedure forward to the 2026 schedules.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ar-gross", "review-ar-index"],
+      "file": "p4-sc-ar-act2.txt",
+      "line": "shall be adjusted annually in accordance with the method"
+    },
+    {
+      "fields": ["ar-gross"],
+      "file": "p4-sc-ar-act2.txt",
+      "line": "$4,701 and above 3.7%"
+    },
+    {
+      "fields": ["ar-primary", "ar-spouse"],
+      "file": "p4-sc-ar-return.txt",
+      "line": "LINE 3. Multiply line 2 by ten percent"
+    },
+    {
+      "fields": ["ar-gross", "state-income", "payment"],
+      "file": "p4-sc-ar-act2.txt",
+      "line": "$26,400 $94,700 3.7%"
+    },
+    {
+      "fields": ["ar-gross", "review-ar-index"],
+      "file": "p4-sc-ar-withholding.txt",
+      "line": "$26,400 $94,700 3.70% $367.16"
+    },
+    {
+      "fields": ["ar-gross"],
+      "file": "p584-ar-annual-brackets.txt",
+      "line": "midpoint of each income level",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the 2025 annual midpoint and rounding procedure to the 2026 statutory schedules.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ar-gross"],
+      "file": "p4-sc-ar-return.txt",
+      "line": "0 29,722 0",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the zero rows of the low-income tables to 2026 for the three eligible households.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ar-additional-credit"],
+      "file": "p4-sc-ar-return.txt",
+      "line": "net income up to $27,600",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the 2025 additional credit worksheet to 2026, capped by tax remaining on the combined return.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ar-care", "state-refund"],
+      "file": "p763-ar-act.txt",
+      "line": "A credit, which is equal to twenty percent"
+    },
+    {
+      "fields": ["ar-care"],
+      "file": "p4-sc-ar-care-instructions.txt",
+      "line": "33,000 ------- 35,000",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the AR2441 schedule under frozen federal law and price both ends of approved attendance.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state-refund", "ar-care"],
+      "file": "p763-ar-mixed.txt",
+      "line": "number of days the child attended each facility"
+    },
+    {
+      "fields": ["ar-primary", "ar-spouse"],
+      "file": "p4-sc-ar-return.txt",
+      "line": "LINE 13. Enter the total contributions you made"
+    },
+    {
+      "fields": ["ar-primary", "ar-spouse"],
+      "file": "p4-sc-ar-return.txt",
+      "line": "LINE 8. You may deduct the home mortgage"
+    },
+    {
+      "fields": ["ar-gross"],
+      "file": "p4-sc-ar-return.txt",
+      "line": "14,643"
+    },
+    {
+      "fields": ["ar-gross"],
+      "file": "p4-sc-ar-return.txt",
+      "line": "24,818"
+    },
+    {
+      "fields": ["ar-personal-credit"],
+      "file": "p4-sc-ar-return.txt",
+      "line": "65 Special"
+    },
+    {
+      "fields": ["ar-gross"],
+      "file": "p4-sc-ar-withholding.txt",
+      "line": "Subtract the Standard Deduction of $ 2,470"
+    }
+  ],
+  "probes": [
+    {
+      "id": "AR/mfj-no-children/owner",
+      "source": {
+        "file": "p4-sc-ar-estimated.txt",
+        "line": "standard deduction of $2,470 per taxpayer"
+      },
+      "calculation": "Add 3189.0 state-income, 1736.2738 sales, 1157.3664 property, 157.7278 federal gasoline, 214.304 state gasoline, 0.0 county-income, 0.0 city-income, 9143.4805 income tax, 6976.7979 employee social security tax, 1631.6705 employee medicare tax, 0.0 additional medicare tax. Credits already reduce state tax. Separate payroll is zero.",
+      "signedUSD": 24206.6209
+    }
+  ],
+  "findings": [
+    {
+      "id": "AR/mfj-no-children/owner",
+      "view": "aligned",
+      "finding": "ar-index",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/ar/tax/income/ar_income_tax_helpers.py#L30",
+      "publisher": {
+        "file": "p4-sc-ar-estimated.txt",
+        "line": "standard deduction of $2,470 per taxpayer"
+      },
+      "calculation": "AR1000ES line 2 uses 2,470 per taxpayer. Line 28 amounts 60059.0000 and 47530.0000 (zero second column on joint). Apply 2026 Act 2 at the annual midpoints. From 3247.0000 subtract 58.0000 personal and 0.0000 care. No additional credit.",
+      "modeled": 3162.0,
+      "replacement": "review-ar-index",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/582#issuecomment-7431572929"
+    },
+    {
+      "id": "AR/mfj-no-children/renter",
+      "view": "aligned",
+      "finding": "ar-index",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/ar/tax/income/ar_income_tax_helpers.py#L30",
+      "publisher": {
+        "file": "p4-sc-ar-estimated.txt",
+        "line": "standard deduction of $2,470 per taxpayer"
+      },
+      "calculation": "AR1000ES line 2 uses 2,470 per taxpayer. Line 28 amounts 60059.0000 and 47530.0000 (zero second column on joint). Apply 2026 Act 2 at the annual midpoints. From 3247.0000 subtract 58.0000 personal and 0.0000 care. No additional credit.",
+      "modeled": 3162.0,
+      "replacement": "review-ar-index",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/582#issuecomment-7431572929"
+    },
+    {
+      "id": "AR/mfj-two-children/owner",
+      "view": "aligned",
+      "finding": "ar-index",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/ar/tax/income/ar_income_tax_helpers.py#L30",
+      "publisher": {
+        "file": "p4-sc-ar-estimated.txt",
+        "line": "standard deduction of $2,470 per taxpayer"
+      },
+      "calculation": "AR1000ES line 2 uses 2,470 per taxpayer. Line 28 amounts 50059.0000 and 37530.0000 (zero second column on joint). Apply 2026 Act 2 at the annual midpoints. From 2507.0000 subtract 116.0000 personal and 0.0000 care. No additional credit.",
+      "modeled": 2364.0,
+      "replacement": "review-ar-index",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/582#issuecomment-7431572929"
+    },
+    {
+      "id": "AR/mfj-two-children/renter",
+      "view": "aligned",
+      "finding": "ar-index",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/ar/tax/income/ar_income_tax_helpers.py#L30",
+      "publisher": {
+        "file": "p4-sc-ar-estimated.txt",
+        "line": "standard deduction of $2,470 per taxpayer"
+      },
+      "calculation": "AR1000ES line 2 uses 2,470 per taxpayer. Line 28 amounts 50059.0000 and 37530.0000 (zero second column on joint). Apply 2026 Act 2 at the annual midpoints. From 2507.0000 subtract 116.0000 personal and 0.0000 care. No additional credit.",
+      "modeled": 2364.0,
+      "replacement": "review-ar-index",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/582#issuecomment-7431572929"
+    },
+    {
+      "id": "AR/mfj-child-care/owner",
+      "view": "aligned",
+      "finding": "ar-index",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/ar/tax/income/ar_income_tax_helpers.py#L30",
+      "publisher": {
+        "file": "p4-sc-ar-estimated.txt",
+        "line": "standard deduction of $2,470 per taxpayer"
+      },
+      "calculation": "AR1000ES line 2 uses 2,470 per taxpayer. Line 28 amounts 55059.0000 and 42530.0000 (zero second column on joint). Apply 2026 Act 2 at the annual midpoints. From 2877.0000 subtract 116.0000 personal and 240.0000 care. No additional credit.",
+      "modeled": 2494.0,
+      "replacement": "review-ar-index",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/582#issuecomment-7431572929"
+    },
+    {
+      "id": "AR/mfj-child-care/renter",
+      "view": "aligned",
+      "finding": "ar-index",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/ar/tax/income/ar_income_tax_helpers.py#L30",
+      "publisher": {
+        "file": "p4-sc-ar-estimated.txt",
+        "line": "standard deduction of $2,470 per taxpayer"
+      },
+      "calculation": "AR1000ES line 2 uses 2,470 per taxpayer. Line 28 amounts 55059.0000 and 42530.0000 (zero second column on joint). Apply 2026 Act 2 at the annual midpoints. From 2877.0000 subtract 116.0000 personal and 240.0000 care. No additional credit.",
+      "modeled": 2494.0,
+      "replacement": "review-ar-index",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/582#issuecomment-7431572929"
+    },
+    {
+      "id": "AR/mfj-senior-working/owner",
+      "view": "aligned",
+      "finding": "ar-index",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/ar/tax/income/ar_income_tax_helpers.py#L30",
+      "publisher": {
+        "file": "p4-sc-ar-estimated.txt",
+        "line": "standard deduction of $2,470 per taxpayer"
+      },
+      "calculation": "AR1000ES line 2 uses 2,470 per taxpayer. Line 28 amounts 50060.0000 and 0.0000 (zero second column on joint). Apply 2026 Act 2 at the annual midpoints. From 1485.0000 subtract 116.0000 personal and 0.0000 care. No additional credit.",
+      "modeled": 1354.0,
+      "replacement": "review-ar-index",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/839#issuecomment-7730114070"
+    },
+    {
+      "id": "AR/mfj-senior-working/renter",
+      "view": "aligned",
+      "finding": "ar-index",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/ar/tax/income/ar_income_tax_helpers.py#L30",
+      "publisher": {
+        "file": "p4-sc-ar-estimated.txt",
+        "line": "standard deduction of $2,470 per taxpayer"
+      },
+      "calculation": "AR1000ES line 2 uses 2,470 per taxpayer. Line 28 amounts 50060.0000 and 0.0000 (zero second column on joint). Apply 2026 Act 2 at the annual midpoints. From 1485.0000 subtract 116.0000 personal and 0.0000 care. No additional credit.",
+      "modeled": 1354.0,
+      "replacement": "review-ar-index",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/839#issuecomment-7730114070"
+    }
+  ],
+  "digest": "fe28b40732b9a667587e1a183222bff9a1e7857fffaaccbf3ff2ae0697e9def6"
+}
