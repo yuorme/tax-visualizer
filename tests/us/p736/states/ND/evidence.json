@@ -1,0 +1,167 @@
+{
+  "year": 2026,
+  "state": "ND",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "p736-hand",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Schedule A optional sales-tax table, North Dakota 5.00% heading and family-size cells",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the IRS cell for launch household size and income, including nontaxable Social Security, and multiply by the January 2026 combined rate divided by the 5.00% heading rate.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "January 2026, North Dakota row, 5.00% state plus 2.09% weighted local equals 7.09% combined"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "2025 ACS B25077, B25090 and B25082, FIPS 38",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the median owner value times aggregate taxes paid divided by aggregate owner value. Launch owners have no separate approved property claim or early-payment adjustment. Renters have no direct property bill.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p414-nd-primary-residence.txt",
+      "line": "Qualifications, Application Process and How to Claim, up to $1,600 against the bill after approval"
+    },
+    {
+      "fields": ["property", "nd-income-return-housing-credit"],
+      "file": "p414-nd-homestead.txt",
+      "line": "Homeowners pp. 1–4, application and assessed-value credit. Renters pp. 6–7, separate rent-period application and refund calculation.",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use zero for the unclaimed prior-period renter refund and retain the paid-tax benchmark for owners without an assessed-value claim. A property application affects the property ledger once and contributes zero to the ND-1 income-tax refund.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund"
+      ],
+      "file": "p4-mw-nd-local.txt",
+      "line": "Local Taxes guideline p. 1, tax types in the state-administered city and county inventory",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use zero county and city wage tax for ordinary launch employment based on the local tax inventory, with zero local income refund.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["nd-other-worker-payroll"],
+      "file": "p4-mw-ui-financing.txt",
+      "line": "Employee Taxes, employer financing and the states with employee UI contributions",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use zero employee UI and zero other state employee premiums under the launch payroll inventory.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["nd-other-worker-payroll"],
+      "file": "p4-mw-leave-inventory.txt",
+      "line": "CRS state-run family leave, medical leave and temporary disability insurance inventory"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "VM-2, North Dakota row, rural and urban annual travel by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "VM-4 sheets 1 and 2, North Dakota row, passenger-car and light-truck shares by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "DL-201, North Dakota row, 590,836 licensed drivers in 2024"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "2023 fleet counts, annual distance travelled and gasoline consumption for cars and light trucks",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 9.0 L/100 km from distance-weighted car and light-truck consumption, one driver per launch adult and full pass-through of upstream fuel fees.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "January and July 2026 schedules, federal gasoline E4 and North Dakota B43–D43, $0.23 excise plus $0.00025 inspection fee per gallon"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Rev. Proc. 2025-32 §4.01 Table 3, single rate schedule and §4.14 standard deduction"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-standard-deduction.txt",
+      "line": "2026 additional amount for age or blindness, $2,050 for an unmarried filer"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-schedule-1a.txt",
+      "line": "Part V lines 37–44, enhanced senior deduction and phaseout"
+    },
+    {
+      "fields": ["income_tax", "state_income_tax"],
+      "file": "p791-irs-915.txt",
+      "line": "Worksheet 1, taxable Social Security and the single $25,000 base and $34,000 adjusted base"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-mw-nd-book.txt",
+      "line": "ND-1 line 1b and instructions for lines 8, 9, 14 and 15, qualifying retirement exclusions and federally taxable Social Security"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-mw-nd-estimated.txt",
+      "line": "2026 ND-1ES rate schedule, single zero band through $49,575 and 1.95% next bracket"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p600-nd-resident-table.txt",
+      "line": "2025 resident tax table, whole-dollar amounts in $50 bands below $100,000",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the prior resident table layout to 2026 published rates. Price the $50-band midpoint and round to the nearest whole dollar. The pinned comparison prices the actual taxable amount.",
+        "issue": 737
+      }
+    },
+    {
+      "fields": ["employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "2026 employee rates, 6.2% Social Security and 1.45% Medicare"
+    }
+  ],
+  "probes": [
+    {
+      "id": "ND/single-senior-working-pension/owner",
+      "source": {
+        "file": "p4-mw-nd-book.txt",
+        "line": "ND-1 resident instructions pp. 11–14, federal taxable income and lines 8, 9, 14 and 15"
+      },
+      "calculation": "The 70-year-old has $100,000 wages, zero premiums, $20,000 ordinary private pension and $24,000 gross Social Security. Provisional income is $132,000, so taxable benefits reach 85% × $24,000 = $20,400. AGI is $140,400. Subtract $16,100 + $2,050 standard and $6,000 − 6% × ($140,400 − $75,000) = $2,076 enhanced, leaving $120,174. The federal rate schedule gives $17,966 + 24% × ($120,174 − $105,700) = $21,439.76. ND-1 lines 8, 9 and 14 are zero for the private pension and line 15 subtracts $20,400, leaving $99,774. The direct schedule gives ($99,774 − $49,575) × 1.95% = $978.8805. Using the resident table midpoint of $99,775 gives $978.90, rounded to $979. A fully qualifying excluded pension would instead give $589. Employee FICA is $100,000 × (6.2% + 1.45%) = $7,650. IRS table income includes the full benefits, giving $144,000 and the one-person $764 cell. Sales is $764 × 7.09 / 5.00 = $1,083.3520. For property use $281,700 × $611,825,400 / $69,589,272,800 = $2,476.6923, with zero separate homestead or approved primary residence credit. FHWA passenger travel is 8,108.4064 million miles across 590,836 drivers. Converting one driver's miles at 9.0 L/100 km gives 525.105810 gallons, or $96.6195 federal fuel and $120.9056 state fuel. With zero local income tax and zero state employee premiums, the independent schedule total is $33,846.2099. The resident table raises it to $33,846.3294. The companion renter has zero direct bill and zero unclaimed prior-period refund, leaving $31,369.5176 on the direct schedule.",
+      "signedUSD": 33846.2099
+    }
+  ],
+  "digest": "48dccbf3505dc7d0f89a7e8fd95ede5486fed6cfeb82c196ba9a9eb88a59bc43"
+}
