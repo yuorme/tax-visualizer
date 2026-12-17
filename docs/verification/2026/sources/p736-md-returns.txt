@@ -1,0 +1,43 @@
+Maryland resident return controls
+Retrieved 2026-12-16. Selected provisions and table cells. Statutory text from
+the Maryland General Assembly's current HTML, including the additional reference
+to the child credit absent from the session-opening PDF. HTML hashes identify
+the retrieved bytes and may vary between requests.
+
+Maryland Tax-General §10-809(1)–(2)
+https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-809
+SHA-256 6953190abb77b43f82519bef97ab8aca1bd91a09b5244ba90bf6a06853339fcb
+No income tax liability when filing is not required under §§10-805, 806 or 813.
+Refund claims include §§10-704, 10-707 and 10-714. The HTML also lists §10-751
+but that amendment first applies in 2027. Use p606-md-no-liability.txt for 2026.
+
+Maryland 2026 Chapter 203 (SB 468), pp. 4–5, §2
+https://mgaleg.maryland.gov/2026RS/chapters_noln/Ch_203_sb0468E.pdf
+SHA-256 e575d88f6513c69df1a51551d822aee0de1f4e7baa13a746198b842fe6ebeaa0
+Effective June 1, 2026. Applies to taxable years beginning after December 31,
+2026. The optional county child credit and the change to §10-809 are prospective.
+
+Maryland Tax-General §10-704
+https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-704
+SHA-256 f9bc3f36d008cd10479a72ce1c0203559727a96bcf2864dee1c80d335384f149
+(a)(2) lowest marginal county rate or applicable flat rate.
+(c)(1) 50% of federal EIC up to state tax.
+(c)(2)(i)–(ii)6 refund of excess over state tax at 45% after 2019.
+(c)(3)(ii),(iv) childless individual 100%, excess refundable.
+(d)(1) county credit limited to tax, federal EIC times 10 times local rate.
+(d)(2) optional refundable county credit requires local law and advance notice
+to the Comptroller. The refund uses 5 times the rate less county tax.
+
+Maryland Department of Legislative Services, HB 614 fiscal and policy note
+https://mgaleg.maryland.gov/2025RS/fnotes/bil_0004/hb0614.pdf
+SHA-256 a4cbeca6eefd4530743ef2f8cc03f48666d20260e7449d3e0899bd150b2210c8
+Page 2, 2025 session. No county had adopted the optional refundable credit
+as of that note. Anne Arundel uses the bottom marginal rate. Frederick
+applies the taxpayer's flat rate. This is not a 2026 election register.
+
+IRS 2026 Instructions for Form 2441
+https://www.irs.gov/pub/irs-prior/i2441--2026.pdf
+SHA-256 a0bc7b58bc41890c9b52dd73019cc9de0ae0519c8926c690d012b3557226781b
+Page 5, line 8 phaseout schedule. Lower exclusive, upper inclusive.
+Other filing statuses      33,000     35,000     .40
+Married filing jointly     43,000    150,000     .35
