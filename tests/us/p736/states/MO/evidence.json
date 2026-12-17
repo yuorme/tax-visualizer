@@ -1,0 +1,219 @@
+{
+  "year": 2026,
+  "state": "MO",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "p736-hand",
+  "supplement": "p736-midwest-policyengine",
+  "coverage": [
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "2025 ACS B25077, B25090 and B25082, FIPS 29",
+      "estimate": {
+        "estimated": true,
+        "derivation": "For ordinary owners, multiply Missouri median owner value by aggregate taxes paid divided by aggregate owner value. Renters pay zero direct property tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p813-mo-levy.txt",
+      "line": "2026 Real Estate Tax Levy Schedule, Jackson County tax code 001, $8.5679 per $100 assessed"
+    },
+    {
+      "fields": ["property"],
+      "file": "p736-mo-freeze.txt",
+      "line": "Jackson County Senior Property Tax Credit, base year and Application & Renewal step 2 (no renewal required, eligibility subject to audit)",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the p813 approved senior parcel at $50,000 assessed with a $2,000 base-year bill and unchanged eligible levies. The $4,283.95 current levy less the county credit leaves $2,000.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["mo-property-relief-deferred"],
+      "file": "p808-mo-property-credit.txt",
+      "line": "2026 Missouri Property Tax Credit, claimant categories and owner and renter income ceilings",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Launch households either lack an eligible claim category or exceed the MO-PTS ceiling on gross receipts. The $44,000 single retiree already exceeds the $42,200 full-year owner ceiling. Use zero state property credit and apply any Jackson County freeze only to the parcel bill.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "2025 Schedule A optional sales tax table, Missouri 4.23% heading and family-size cells",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the applicable size and receipts band including gross Social Security and taxable pension receipts. Scale the 2025 table amount by 8.44% / 4.23% for the 2026 benchmark.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "January 2026 table, Missouri row, 8.44% combined"
+    },
+    {
+      "fields": [
+        "income_tax",
+        "employee_social_security_tax",
+        "employee_medicare_tax",
+        "city-income",
+        "mo-st-louis-earnings-tax",
+        "sales"
+      ],
+      "file": "p4-fed-kff.txt",
+      "line": "2026 Employer Health Benefits Survey, worker contributions of $1,672 single and $7,471 family"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "VM-2, Missouri row, rural and urban mileage by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "VM-4 rural and urban sheets, Missouri row, passenger-car and light-truck shares"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "DL-201, Missouri row, 4,333,249 licensed drivers in 2024"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "2023 cars and light trucks, fleet counts, travel and gasoline consumption",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the distance-weighted 9.0 L/100 km proxy to passenger miles per licensed driver, one driver per launch adult. Assume full pass-through of inspection and transport fees.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "January and July 2026, federal gasoline E4 and Missouri gasoline D34, $0.2950 excise plus $0.0049 in fees"
+    },
+    {
+      "fields": ["county-income", "default-county-income", "default-local-refund"],
+      "file": "p4-mw-mo-local.txt",
+      "line": "Missouri DOR Individual Income Tax FAQs, city earnings taxes and MO-A reporting",
+      "estimate": {
+        "estimated": true,
+        "derivation": "The launch local inventory includes Kansas City and St. Louis earnings taxes and zero county wage tax. Both returns assume full-year matched residence and work, with zero local refund.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["city-income", "default-city-income"],
+      "file": "p736-kc-tax-faq.txt",
+      "line": "Kansas City earnings tax, 1% of wages after cafeteria plan and qualified deferred compensation exclusions"
+    },
+    {
+      "fields": ["mo-st-louis-earnings-tax", "default-city-income"],
+      "file": "p4-mw-mo-stl.txt",
+      "line": "St. Louis Collector of Revenue, 1% individual earnings tax"
+    },
+    {
+      "fields": ["mo-st-louis-earnings-tax", "default-city-income"],
+      "file": "p808-mo-stl-wages.txt",
+      "line": "St. Louis E-1 individual base exclusions for cafeteria plans, prepaid health premiums and deferred compensation"
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p4-mw-place-2025.txt",
+      "line": "Census SUMLEV 162, 2025 Kansas City population 521,220 and St. Louis population 278,144"
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p4-mw-county-2025.txt",
+      "line": "Census SUMLEV 040, 2025 Missouri population 6,270,541",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Weight each city's charge by its own share of statewide population. The unedited high joint profile has $450,000 gross less $7,471 pre-tax premiums, so each city charges $4,425.29 and the statewide worksheet gives $564.1327. The gross-wages statewide proxy gives $573.6567, a $9.5240 city-only difference. Itemizers also reprice federal Schedule A and MO-A with the statewide remittance. BLOCKER #944: hold Missouri. With the traditional-401k edit, mfj-two-children has $72,529 covered pay. The statewide charge is $92.46, but the gross proxy charges $127.48, overstating both annual totals by $35.02. Require corrected remittances and both edited regressions before sign-off.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["mo-other-worker-payroll"],
+      "file": "p4-mw-ui-financing.txt",
+      "line": "U.S. DOL, financing of state unemployment benefits and employee contribution inventory"
+    },
+    {
+      "fields": ["mo-other-worker-payroll"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "U.S. DOL Temporary Disability Insurance, employee program inventory",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use zero other statutory employee payroll under the ordinary worker assumptions and the regional inventory.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["income_tax", "default-federal-income"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Rev. Proc. 2025-32, 2026 federal schedules and standard deductions"
+    },
+    {
+      "fields": ["income_tax", "default-federal-income"],
+      "file": "p4-sc-irs-salt-2026.txt",
+      "line": "2026 state and local tax deduction, Schedule A payment limit and phase-down"
+    },
+    {
+      "fields": ["state_income_tax", "default-state-income"],
+      "file": "p4-mw-mo-book.txt",
+      "line": "MO-1040 lines 11–13 and 25–27, federal deduction and spouse allocation, and MO-A Part 2, income tax and FICA adjustments"
+    },
+    {
+      "fields": ["state_income_tax", "default-state-income"],
+      "file": "p4-mw-mo-estimated.txt",
+      "line": "2026 MO-1040ES Tax Chart, $1,348 increments and 4.70% top rate above $9,436"
+    },
+    {
+      "fields": ["state_income_tax", "default-state-income"],
+      "file": "p813-mo-changes.txt",
+      "line": "2026 standard and additional age or blindness deductions and tax rate changes"
+    },
+    {
+      "fields": ["state_income_tax", "default-state-income"],
+      "file": "p813-mo-pension.txt",
+      "line": "2026 pension and Social Security subtractions, MO-A Part 3",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the disclosed ordinary private pension and known Social Security benefit amounts in the senior launch cases. The p816 guard concerns personal returns with a missing classification or repayment.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["state_income_tax", "default-state-income"],
+      "file": "p4-mw-mo-eitc.txt",
+      "line": "Missouri Working Family Tax Credit, 20% of the federal EITC starting in 2024 and nonrefundable against state tax"
+    },
+    {
+      "fields": ["employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "2026 employee Social Security and Medicare wage taxes"
+    },
+    {
+      "fields": ["additional_medicare_tax"],
+      "file": "p736-irs-8959.txt",
+      "line": "Form 8959, 0.9% Additional Medicare Tax and filing-status thresholds"
+    }
+  ],
+  "probes": [
+    {
+      "id": "MO/single/owner",
+      "source": {
+        "file": "p736-kc-tax-faq.txt",
+        "line": "Kansas City taxable earnings and 1% of federal W-2 box 1 for this launch wage case"
+      },
+      "calculation": "The $60,000 worker has $58,328 of covered wages after a $1,672 Section 125 premium. Kansas City and St. Louis each independently charge $58,328 × 1% = $583.28 under their individual earnings rules. Statewide weights the two city liabilities by 521,220 / 6,270,541 and 278,144 / 6,270,541, giving $74.3561 with zero county charge and no local refund. The federal $16,100 standard deduction leaves $42,228 taxable. The continuous brackets give $1,240 + 12% × ($42,228 − $12,400) = $4,819.36. Missouri's 15% federal-tax deduction leaves $58,328 − $16,100 − 0.15 × $4,819.36 = $41,505.096. The continuous chart gives $1,348 × (2% + 2.5% + 3% + 3.5% + 4% + 4.5%) + 4.7% × ($41,505.096 − $9,436) = $1,770.1075. Both locality views use the standard deduction. There is no property credit or other employee payroll. Wage taxes are $58,328 × 7.65% = $4,462.092. The one-person $50,000–$60,000 sales cell gives $487 × 8.44 / 4.23 = $971.6974. The owner bill is $271,400 × $4,786,695,300 / $581,273,749,900 = $2,234.9351. The FHWA class shares give 69,614.5121 million passenger miles. Divide by 4,333,249 drivers and convert at 9.0 L/100 km to 614.7017 gallons, $113.1051 federal and $184.3490 state. Count the Kansas City charge once in the aligned sum of $15,138.9262. Substituting the $74.3561 statewide charge gives $14,630.0023.",
+      "signedUSD": 15138.9262
+    }
+  ],
+  "digest": "85a4b5e5e676827492f7edb37eb2d0f1048441c312fd6651be4b23d13ed67af4"
+}
