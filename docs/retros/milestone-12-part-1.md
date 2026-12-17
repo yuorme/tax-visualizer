@@ -101,8 +101,9 @@ four on Complex PRs (#934 and #938) and two on generated-evidence PRs (#919 and 
    back-filled. Tag each arm at dispatch in the [orchestrator rules](../agents/orchestrator.md).
 
 The user dropped a proposed research-pairing change (one reviewer each on #934 and #938, no missed defect) and
-restated pair staffing in [AGENTS.md](../../AGENTS.md#models-and-effort): Sol xhigh + Astra high, single Sol high for Normal.
-At the user's request, reviewers now weigh evidence for and against each process change ([reviewer.md](../agents/reviewer.md)).
+restated pair staffing in [AGENTS.md](../../AGENTS.md#models-and-effort): Sol xhigh + Astra high, and a single
+Sol high reviewer for Normal. At the user's request, reviewers now weigh evidence for and against each process change
+([reviewer.md](../agents/reviewer.md)).
 
 [883]: https://github.com/yuorme/tax-visualizer/actions/runs/49836490609
 [919]: https://github.com/yuorme/tax-visualizer/actions/runs/49910787373
