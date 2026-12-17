@@ -1,0 +1,301 @@
+{
+  "year": 2026,
+  "state": "MS",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "hand.csv",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Mississippi | 2 | 7.00%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Reuse 2025 IRS spending cells for 2026. Select by annual household cash income and family size, then divide by the published table rate.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Mississippi | 7.00% | 2 | 0.06% | 1.00% | 7.06% | 23",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the January population-weighted statewide rate to the inferred taxable spending.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-fed-kff.txt",
+      "line": "for covered workers are $1,672 for single\ncoverage and $7,471 for family coverage",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use national average worker contributions for the qualifying Section 125 plan, subject to the fixture's wages and premium overrides.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Mississippi | 4,939",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty travel divided by 2024 licensed drivers for each launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Mississippi | 0.13",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty travel divided by 2024 licensed drivers for each launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Mississippi | 526,346",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty travel divided by 2024 licensed drivers for each launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 9.1",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the Canadian passenger vehicle efficiency proxy of 9.0 L per 100 km, weighted by fleet travel.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US28|192700|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the 2025 ACS aggregate owner tax-to-value ratio to the 2025 ACS median owner value for the ordinary 2026 owner fixture. Renters pay no direct bill.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US28|1101790400|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US28|210343587700|"
+    },
+    {
+      "fields": ["ms-employee-payroll-zero"],
+      "file": "p4-mw-leave-inventory.txt",
+      "line": "State-Run Family Leave, Medical Leave, and Temporary Disability",
+      "estimate": {
+        "estimated": true,
+        "derivation": "No mandatory private-sector worker leave or disability insurance charge in the cited program inventories and no employee transit program for these fixtures.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ms-employee-payroll-zero"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "Currently, six states operate TDI programs"
+    },
+    {
+      "fields": ["ms-employee-payroll-zero"],
+      "file": "p4-mw-ui-financing.txt",
+      "line": "EMPLOYEE TAXES-Only Alaska, New Jersey, and Pennsylvania",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the DOL worker contribution inventory forward to ordinary private employment in 2026.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "A33=Mississippi[4] | B33=0.21",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Full pass-through with uniform daily mileage and the January and July gasoline column D totals, including per-gallon fees.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "A33=Mississippi[4] | B33=0.24"
+    },
+    {
+      "fields": ["ms-dependent-care"],
+      "file": "p4-fed-usc-21.txt",
+      "line": "$3,000 if there is 1 qualifying individual"
+    },
+    {
+      "fields": ["ms-dependent-care"],
+      "file": "p672-tax-table.txt",
+      "line": "10,350 10,400 1,038 1,038 1,038 1,038"
+    },
+    {
+      "fields": ["ms-dependent-care"],
+      "file": "p736-nm-eic.txt",
+      "line": "Line 7 over $33,000 but not over $35,000 gives 0.40"
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p4-sc-ms-return.txt",
+      "line": "You have Mississippi income tax withheld from your wages",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Infer no local wage tax from the DOR return and tax inventory for these ordinary workers. No special district tax assumed.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sc-ms-general.txt",
+      "line": "Tax Year 2026 | Excess of $10,000 of Taxable Income is taxed @ 4%"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sc-ms-general.txt",
+      "line": "Head of Family | $ 8,000"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sc-ms-general.txt",
+      "line": "Head of Family | $ 3,400"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sc-ms-general.txt",
+      "line": "may be divided between the spouses in any matter they choose"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sc-ms-return.txt",
+      "line": "6 which totals $9,500 for your head of family status",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the 80-105 instructions for line 4 and Schedule A in 2026 with the current DOR annual rate table.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sc-ms-return.txt",
+      "line": "retirement systems are exempt in total."
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-fed-usc-170.txt",
+      "line": "0.5-percent floor"
+    },
+    {
+      "fields": ["ms-dependent-care", "ms-common-case-credits", "state-refund"],
+      "file": "p4-sc-ms-faq.txt",
+      "line": "The credit is Dependent Care Credit code 44."
+    },
+    {
+      "fields": ["property"],
+      "file": "p836-ms-home.txt",
+      "line": "No dollar limit is placed on the actual exempted tax",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the approved senior homestead assessment and millage in the launch parcel, with no separate cash refund.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ms-dependent-care"],
+      "file": "p4-fed-usc-21.txt",
+      "line": "reduced (but not below 35 percent)"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-fed-irs-estimated-tax.txt",
+      "line": "Head of household $24,150"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sc-ms-gas.txt",
+      "line": "July 1, 2026 through June 30, 2027 24 cents"
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p736-ms-la-local.txt",
+      "line": "Average Local Income Tax Rate | None"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sc-ms-general.txt",
+      "line": "each spouse can calculate their tax liability separately and add the results"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sc-ms-return.txt",
+      "line": "All dollar amounts should be rounded to the nearest whole dollar"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sc-ms-return.txt",
+      "line": "State income taxes paid or any other taxes"
+    },
+    {
+      "fields": ["ms-common-case-credits", "state-refund"],
+      "file": "p4-sc-ms-return.txt",
+      "line": "INCOME TAX CREDITS 17"
+    },
+    {
+      "fields": ["state-income", "sales"],
+      "file": "p4-fed-irs-fringe.txt",
+      "line": "an opportunity to receive qualified benefits on a pre-tax"
+    },
+    {
+      "fields": ["state-income", "sales"],
+      "file": "p4-fed-irs-401k-treatment.txt",
+      "line": "isn't included in box 1 wages"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "1.609 344 kilometers (exactly)"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "3.785 411 784"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p764-ms-reg.txt",
+      "line": "105 Nontaxable benefits under Section 125"
+    }
+  ],
+  "probes": [
+    {
+      "id": "MS/single-senior-retired/owner",
+      "source": {
+        "file": "p836-ms-home.txt",
+        "line": "No dollar limit is placed on the actual exempted tax"
+      },
+      "calculation": "(25000 - 7500) × .080 + 1000 × 7.06 / 7 + 17368.079236 × 1.609344 × .09 / 3.785411784 × (.184 + (181 × .214 + 184 × .244) / 365) with zero federal, state, local and payroll taxes and no refunds.",
+      "signedUSD": 2683.114
+    }
+  ],
+  "digest": "899321a5d00547256e947d6bd24cac587082cf7bfe9c3833219147369c7b2cce"
+}
