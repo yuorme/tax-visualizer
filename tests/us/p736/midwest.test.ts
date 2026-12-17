@@ -139,15 +139,17 @@ test("Midwest acceptance requires individual programs and the separately priced 
   const changed = structuredClone(sample);
   const city = changed.defaultTax?.lines.find(l => l.id === "city-income");
   assert.ok(city?.amount != null && changed.defaultTax?.status === "complete");
-  // The gross-wages approximation is within $15 alone. Stack an
-  // individually immaterial sales error in the same direction.
+  // Reintroduce the old tax on the exempt family premium, then stack a sales error.
+  assert.equal(city.amount.toFixed(4), sheet["default-city-income"]);
+  const overcharge = (7471 * 0.01 * (521220 + 278144)) / 6270541;
+  city.amount += overcharge;
+  changed.defaultTax.netYearlyTax += overcharge;
+  assert.ok(acceptsRun(run(sheet, statewide, changed)));
   const sales = String(Number(sheet.sales) - 10);
-  const combined = run({ ...sheet, sales });
+  const combined = run({ ...sheet, sales }, statewide, changed);
   assert.ok(combined.worksheetTotals.some(total => total > tolerance));
   assert.ok(!acceptsRun(combined));
-  city.amount = Number(sheet["default-city-income"]);
-  changed.defaultTax.netYearlyTax -= run().handDifferences["default-city-income"];
-  assert.ok(acceptsRun(run({ ...sheet, sales }, statewide, changed)));
+  assert.ok(acceptsRun(run({ ...sheet, sales })));
 });
 
 test("Missouri requires St. Louis and uses its earnings tax in the statewide total", () => {

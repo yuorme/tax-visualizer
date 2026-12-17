@@ -1,0 +1,358 @@
+{
+  "year": 2026,
+  "state": "GA",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "hand.csv",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Georgia | 2 | 4.00%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Reuse 2025 IRS Schedule A spending cells for 2026. Divide the household income and family-size cell by the table rate.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Georgia | 4.00% | 40 | 3.49% | 5.00% | 7.49% | 18",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the January 2026 state and population-weighted local rate of 7.49% as a full-year statewide proxy.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-fed-kff.txt",
+      "line": "for covered workers are $1,672 for single\ncoverage and $7,471 for family coverage",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Ordinary workers use the 2026 national survey average Section 125 contribution absent overrides.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US13|346500|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the 2025 ACS aggregate owner tax-to-value ratio to the 2025 ACS median owner value for an ordinary 2026 parcel. Renters pay zero direct property tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US13|9203243500|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US13|1180595045600|"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Georgia | 10,867",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Weight 2024 road mileage by VM-4 light-duty vehicle shares. Divide by licensed drivers and use one driver per launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Georgia | 0.18 | 54.69 | 19.92"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Georgia | 0.16 | 70.12 | 17.99"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Georgia | 1,125,332"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 9.1",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Travel-weight the Canadian 2024 passenger car and light-truck efficiency rates to 9.0 L per 100 km.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "3.785"
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "$0.0075/gal."
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-ga-spring-fuel.txt",
+      "line": "which began March 20, 2026, and remained in effect until June 3rd"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-ga-suspension.txt",
+      "line": "12:01 AM on September 29, 2026"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-ga-suspension.txt",
+      "line": "11:59 PM on December 30, 2026"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "D19=0.34050000000000002",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Full pass-through of $0.333 excise and $0.0075 tank fee. Use the tank fee alone on the 168 suspended days; assume uniform driving.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p736-az-ga-ga-local-payroll.txt",
+      "line": "Georgia | Average Local Income Tax Rate | None."
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p736-az-ga-ga-local-payroll.txt",
+      "line": "Counties and municipalities may tax as authorized"
+    },
+    {
+      "fields": ["ga-employee-program-default"],
+      "file": "p736-az-ga-ga-local-payroll.txt",
+      "line": "cannot be deducted from the wages of any employee"
+    },
+    {
+      "fields": ["ga-employee-program-default"],
+      "file": "p4-mw-leave-inventory.txt",
+      "line": "State-Run Family Leave, Medical Leave, and Temporary Disability",
+      "estimate": {
+        "estimated": true,
+        "derivation": "No mandatory private-worker leave, disability or transit premium in the cited program inventories.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ga-employee-program-default"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "Currently, six states operate TDI programs"
+    },
+    {
+      "fields": ["property"],
+      "file": "p843-ga-home.txt",
+      "line": "Individuals 65 Years of Age and Older May Claim a $4,000 Exemption",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use p843 approved $250,000 senior parcel at 40% assessment, $8,000 qualifying prior income, 10 county mills and 15 school mills.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p843-ga-home.txt",
+      "line": "Individuals 62 Years of Age and Older May Claim Additional Exemption for Educational Purposes"
+    },
+    {
+      "fields": ["property"],
+      "file": "p843-ga-grant.txt",
+      "line": "$18,000 reduction of the assessed value of their property"
+    },
+    {
+      "fields": ["state-income", "review-ga-addback", "ga-schedule-a-payment"],
+      "file": "p4-sa-ga-2026.txt",
+      "line": "from 5.19% to 4.99%, beginning January 1, 2026"
+    },
+    {
+      "fields": ["state-income", "review-ga-addback", "ga-schedule-a-payment"],
+      "file": "p586-ga-hb-463.txt",
+      "line": "A standard deduction in an amount as follows"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p843-ga-law.txt",
+      "line": "or an amount of $65,000.00 for"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p843-ga-return.txt",
+      "line": "Social Security or Railroad Retirement (Tier 1 and"
+    },
+    {
+      "fields": ["state-income", "ga-schedule-a-payment", "state-refund"],
+      "file": "p4-sa-ga-return.txt",
+      "line": "Georgia Eligible Itemizer Tax Credit",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the line ordering of the latest published IT-511 into 2026 with HB 463 amounts. Verify final 2026 lines when published.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ga-eligible-itemizer", "ga-schedule-a-payment", "review-ga-addback"],
+      "file": "p6c-sa-ga-itemizer-law.txt",
+      "line": "$300"
+    },
+    {
+      "fields": ["ga-low-income-credit", "state-income"],
+      "file": "p4-sa-ga-low-table.txt",
+      "line": "Enter the number of exemptions.",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the published low-income worksheet bands forward. These launch filers have zero tax before an eligible low-income credit.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ga-dependent-care", "state-income"],
+      "file": "p4-sa-fix-ga-care.txt",
+      "line": "50% of the credit claimed and allowed under Section 21"
+    },
+    {
+      "fields": ["ga-dependent-care"],
+      "file": "p672-tax-table.txt",
+      "line": "10,350 10,400"
+    },
+    {
+      "fields": ["ga-dependent-care"],
+      "file": "p4-fed-irs-2441-draft-instructions.txt",
+      "line": "Credit Limit Worksheet"
+    },
+    {
+      "fields": ["ga-qualifying-child-under-six", "state-income"],
+      "file": "p4-sa-fix-ga-child-credit.txt",
+      "line": "$250 for each qualifying child"
+    },
+    {
+      "fields": ["state-refund"],
+      "file": "p4-sa-fix-ga-credit-inventory.txt",
+      "line": "Timber"
+    },
+    {
+      "fields": ["ga-federal-salt"],
+      "file": "p4-fed-irs-salt-correction.txt",
+      "line": "For 2026, the limit is $40,400"
+    },
+    {
+      "fields": ["ga-salt-addback", "state-income", "review-ga-addback"],
+      "file": "p414-ga-salt-addback.txt",
+      "line": "There shall be added to taxable income any amount deducted"
+    },
+    {
+      "fields": ["ga-schedule-a-payment", "federal-itemized-net"],
+      "file": "p4-fed-usc-170.txt",
+      "line": "0.5-percent floor"
+    },
+    {
+      "fields": ["federal-itemized-net"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Over $211,400 but not over"
+    },
+    {
+      "fields": ["federal-itemized-net"],
+      "file": "p4-fed-irs-8812-draft-instructions.txt",
+      "line": "400,000"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "1.609"
+    }
+  ],
+  "probes": [
+    {
+      "id": "GA/single-high-itemizing/owner",
+      "source": {
+        "file": "p414-ga-salt-addback.txt",
+        "line": "There shall be added to taxable income any amount deducted"
+      },
+      "calculation": "53,204.0078 federal + 16,649.708 FICA + 11,917 Form 500 net after the $300 itemizer credit + 1,512.98 sales + 2,701.1158 property + 98.0302 federal and 99.7504 GA fuel. No local, state refund or separate worker charge.",
+      "signedUSD": 86182.5922
+    }
+  ],
+  "findings": [
+    {
+      "id": "GA/single-high-itemizing/owner",
+      "view": "aligned",
+      "finding": "ga-addback",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/ga/tax/income/deductions/ga_deductions.py#L29",
+      "publisher": {
+        "file": "p414-ga-salt-addback.txt",
+        "line": "There shall be added to taxable income any amount deducted"
+      },
+      "calculation": "Federal line 5a uses estimated remittance 12,281. With 2,701.1158 property, federal SALT is 14,982.1158. Georgia adds back 4,982.1158 and retains the first 10,000. Round the Form 500 deduction, apply 4.99% and subtract the 300 itemizer credit. Net state tax is 11,917. See the verification note for federal tax, mortgage and charity lines.",
+      "modeled": 11667.8926,
+      "replacement": "review-ga-addback",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/586#issuecomment-7426845069"
+    },
+    {
+      "id": "GA/single-high-itemizing/renter",
+      "view": "aligned",
+      "finding": "ga-addback",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/ga/tax/income/deductions/ga_deductions.py#L29",
+      "publisher": {
+        "file": "p414-ga-salt-addback.txt",
+        "line": "There shall be added to taxable income any amount deducted"
+      },
+      "calculation": "Federal line 5a uses estimated remittance 13,663. With 0.0000 property, federal SALT is 13,663.0000. Georgia adds back 3,663.0000 and retains the first 10,000. Round the Form 500 deduction, apply 4.99% and subtract the 300 itemizer credit. Net state tax is 13,164. See the verification note for federal tax, mortgage and charity lines.",
+      "modeled": 12981.2158,
+      "replacement": "review-ga-addback",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/586#issuecomment-7426845069"
+    },
+    {
+      "id": "GA/mfj-high-itemizing/owner",
+      "view": "aligned",
+      "finding": "ga-addback",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/ga/tax/income/deductions/ga_deductions.py#L29",
+      "publisher": {
+        "file": "p414-ga-salt-addback.txt",
+        "line": "There shall be added to taxable income any amount deducted"
+      },
+      "calculation": "Federal line 5a uses estimated remittance 17,665. With 2,701.1158 property, federal SALT is 20,366.1158. Georgia adds back 10,366.1158 and retains the first 10,000. Round the Form 500 deduction, apply 4.99% and subtract the 600 itemizer credit. Net state tax is 17,301. See the verification note for federal tax, mortgage and charity lines.",
+      "modeled": 16783.9395,
+      "replacement": "review-ga-addback",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/586#issuecomment-7426845069"
+    },
+    {
+      "id": "GA/mfj-high-itemizing/renter",
+      "view": "aligned",
+      "finding": "ga-addback",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/ga/tax/income/deductions/ga_deductions.py#L29",
+      "publisher": {
+        "file": "p414-ga-salt-addback.txt",
+        "line": "There shall be added to taxable income any amount deducted"
+      },
+      "calculation": "Federal line 5a uses estimated remittance 19,597. With 0.0000 property, federal SALT is 19,597.0000. Georgia adds back 9,597.0000 and retains the first 10,000. Round the Form 500 deduction, apply 4.99% and subtract the 600 itemizer credit. Net state tax is 19,098. See the verification note for federal tax, mortgage and charity lines.",
+      "modeled": 18618.7188,
+      "replacement": "review-ga-addback",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/586#issuecomment-7426845069"
+    }
+  ],
+  "digest": "bba0aa57b817ceed7a402a5b894816e4382ff1f611ceedeabd5243e0857d4c34"
+}

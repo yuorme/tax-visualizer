@@ -1,0 +1,26 @@
+Publisher: City of Philadelphia, Department of Revenue
+Retrieved: 2026-12-16
+Method: Selected rules paraphrased from the city's published HTML. Direct
+downloads returned HTTP 403. No hash of an original download is claimed.
+
+What types of income are not subject to the Wage Tax? (June 15, 2020)
+https://www.phila.gov/2020-06-15-what-types-of-income-are-not-subject-to-the-wage-tax/
+Pre-tax deductions, first paragraph and bullets 1 and 2
+Employee health deductions under section 125 and employee 401(k)
+deferrals remain in Philadelphia taxable wages. The last paragraph
+distinguishes employer contributions available without discrimination.
+
+Wage Tax (employers)
+https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/
+Tax rates, penalties, & fees, first two effective dates
+Resident rate from July 1, 2025 = 3.74%. From July 1, 2026 = 3.735%.
+Discounts & exemptions, Income-based Wage Tax refund
+Pennsylvania tax forgiveness allows an application for a reduction to
+1.5% of wages. Supply Schedule SP for verification. Refund the excess.
+Exempt pay includes pensions and uniform employer health contributions.
+
+Request a Wage Tax refund
+https://www.phila.gov/services/payments-assistance-taxes/taxes/refunds/request-a-wage-tax-refund/
+Income-based Wage Tax refunds, first three paragraphs
+This is a petition for withheld Wage Tax. An approved PA Schedule SP
+is a prerequisite. A taxpayer can submit a petition online or on paper.

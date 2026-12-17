@@ -1,0 +1,172 @@
+{
+  "year": 2026,
+  "state": "IL",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "p736-hand",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Schedule A Optional State Sales Tax Tables, Illinois 6.25% heading and family-size columns",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry forward the 2025 cells. Choose the cell by family size and wages after Section 125 premiums and traditional deferrals, plus pensions, gross Social Security and excluded dependent-care benefits. Scale by the ratio of the January 2026 combined rate to the table heading.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "January 1, 2026 table, Illinois row, 8.96% combined"
+    },
+    {
+      "fields": ["sales", "income_tax", "employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-kff.txt",
+      "line": "2025 Employer Health Benefits Survey, Section 6 worker contributions, $1,672 single and $7,471 family",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the existing launch premium election and payer. The working senior probe supplies explicit zero premiums.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "2025 ACS B25077, B25090 and B25082, state FIPS 17, E001",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use median home value times aggregate taxes paid divided by aggregate housing value for ordinary owners. Renters pay zero direct property tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Illinois row, 2024 rural and urban vehicle-miles by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Illinois rows, rural and urban passenger-car and light-truck shares by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "DL-201, Illinois row, 2024 licensed drivers"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "2023 gasoline cars and light trucks, fleet, distance and on-road fuel consumption",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Weight 7.7 and 10.0 L/100 km by 9.871 million cars × 13,261 km and 11.506 million light trucks × 15,180 km. Apply the rounded 9.0 L/100 km to FHWA passenger mileage per licensed driver with one driver per adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-fed-eia-gasoline.txt",
+      "line": "January 2026 federal gasoline rate, 18.4 cents per gallon including the 0.1-cent LUST fee"
+    },
+    {
+      "fields": ["il-other-worker-payroll"],
+      "file": "p4-mw-ui-financing.txt",
+      "line": "Financing and Employee Contributions, no employee unemployment contribution for Illinois"
+    },
+    {
+      "fields": ["il-other-worker-payroll"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "Chapter 8 coverage, state temporary disability insurance programs"
+    },
+    {
+      "fields": ["il-other-worker-payroll"],
+      "file": "p4-sc-leave-inventory.txt",
+      "line": "CRS state paid family and medical leave inventory, September 2026"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p717-p505-worksheet-2-2.txt",
+      "line": "Publication 505 Worksheet 2-2, combined income and taxable Social Security"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Rev. Proc. 2025-32 sections 4.01 and 4.14, 2026 joint brackets and standard deduction"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-schedule-1a.txt",
+      "line": "2026 Schedule 1-A Part V, age and MAGI tests and $6,000 deduction for one eligible spouse"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-tax-table.txt",
+      "line": "2026 Tax Table, joint row $40,650 to $40,700, filed comparison amount $4,385"
+    },
+    {
+      "fields": ["employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "2026 Publication 15, employee Social Security 6.2% and Medicare 1.45%"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-mw-il-gas.txt",
+      "line": "2026 gasoline excise $0.483, underground storage $0.003, environmental impact $0.008 and July 1 suspension notice"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund"
+      ],
+      "file": "p4-mw-il-local.txt",
+      "line": "2026 Illinois Tax Handbook personal income tax Local entry, no local personal income tax authorized"
+    },
+    {
+      "fields": ["property"],
+      "file": "p813-il-homestead.txt",
+      "line": "35 ILCS 200/15-172, 15-175 and 15-170, frozen prior EAV with Cook County general and senior exemption amounts",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume the owner held and occupied the home on January 1 of both 2024 and 2025, owned it throughout the payment year, and had an approved 2025 freeze. Use $80,000 current EAV, $68,000 frozen base EAV, $44,000 qualifying 2024 household income, 60 mills and no disability relief or deferral.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["state_income_tax", "property"],
+      "file": "p4-mw-il-property.txt",
+      "line": "IDOR Publication 108 and Schedule ICR, eligible tax paid in 2026 for the prior assessment, 5% credit and AGI/credit limits"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-mw-il-exemption.txt",
+      "line": "2026 individual personal and dependent exemption allowance of $2,925"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-mw-il-withholding.txt",
+      "line": "2026 IL-700-T, Illinois individual income tax rate of 4.95%"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-mw-il-schedule-2026.txt",
+      "line": "IL-1040 lines 5, 10 and 12–16, retirement subtraction, $1,000 senior exemption, 4.95% rate and Schedule ICR property tax credit"
+    }
+  ],
+  "probes": [
+    {
+      "id": "IL/mfj-senior-working/owner",
+      "source": {
+        "file": "p813-il-homestead.txt",
+        "line": "35 ILCS 200/15-172 and 15-170, frozen base-year EAV and Cook County senior exemption"
+      },
+      "calculation": "The illustrative Cook County parcel was owned and occupied on January 1 of both 2024 and 2025 and approved for the 2025 freeze on assumed $44,000 qualifying 2024 household income. The 2025 bill was paid in 2026. The frozen base is $68,000 on an $80,000 EAV. Subtract $10,000 general and $8,000 senior exemptions and multiply $50,000 by 60 mills for a $3,000 paid bill. With $55,000 wages and $30,000 gross Social Security, $25,500 of benefits are federally taxable. Federal taxable income is $80,500 − $33,850 − $6,000 = $40,650. Brackets give $2,480 + 12% × $15,850 = $4,382 and employee FICA is $55,000 × 7.65% = $4,207.50. IL-1040 line 5 removes the taxable benefits. Line 10 subtracts two $2,925 allowances and one $1,000 senior allowance. Apply 4.95% to $48,150 and subtract $150 of Schedule ICR credit on 5% of the paid bill. Net comparison state tax is $2,233.425. County and city lines are zero. Sales on $85,000 for two are $888 × 8.96 / 6.25 = $1,273.0368. From 90,655.8559 million passenger miles and 8,799,495 drivers, two adults at 9.0 L/100 km use 788.399562 gallons. At $0.184 and $0.494 these cost $145.0655 federal and $389.4694 state. Include the paid bill once and the credit once in net income tax.",
+      "signedUSD": 15630.4967
+    }
+  ],
+  "digest": "1cf16d73152abb05ddbb529cba1df09b7867e0ef5c47f08636abb026e7337dfe"
+}

@@ -62,6 +62,12 @@ export function reportRow(result: Comparison, saved?: Row, includeStatewide = tr
     gaps: result.gaps,
     acceptance: !result.complete ? "incomplete" : acceptsRun(result) ? "pass" : "fail",
     worksheetDelta,
+    ...Object.fromEntries(
+      Object.entries(result.filedWorksheets ?? {}).map(([view, sheet]) => [
+        `${view}FiledWorksheetDelta`,
+        amount(sheet.delta),
+      ]),
+    ),
     ...statewide,
   };
 }
