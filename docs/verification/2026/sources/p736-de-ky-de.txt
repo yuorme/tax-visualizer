@@ -1,0 +1,14 @@
+Delaware Administrative Code, Title 19, 1401
+URL: https://regulations.delaware.gov/api/AdminCode/title19/1401/27e30bf1-ca74-4b2e-b7cf-5170d17aaef7
+Fetched: 2026-12-17
+Original SHA-256: c35b72ff7a40db3a333e593a4b6adf0df79407b4032d34a467fd4ef5dea286a6
+PDF page 11, selected text via pypdf, trailing whitespace removed
+5.5 FICA Limits. The required contribution is subject to the FICA limits each year as established by the Internal
+Revenue Service. Once the employee's PFML eligible wages reach the FICA limit in a calendar year, the
+employer and employee's required contributions will cease for that calendar year and will restart at the next
+calendar year.
+
+PDF page 12, selected text via pypdf, trailing whitespace removed
+6.4.5 Contributions and benefits shall be calculated according to the employee's Delaware FICA wages. The
+Division will perform these calculations on the data provided quarterly by the employer, which is recorded
+and tracked by the Division. Contributions are not due for FICA wages earned outside of Delaware.

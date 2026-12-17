@@ -1,0 +1,376 @@
+{
+  "year": 2026,
+  "state": "LA",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "supplement.csv",
+  "hand": "hand.csv",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Louisiana | 2 | 5.00%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Reuse 2025 IRS spending cells for 2026. Select by annual household cash income and family size, then divide by the published table rate.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Louisiana | 5.00% | 32 | 5.11% | 7.00% | 10.11% | 1",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the January population-weighted statewide rate to the inferred taxable spending.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-fed-kff.txt",
+      "line": "for covered workers are $1,672 for single\ncoverage and $7,471 for family coverage",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use national average worker contributions for the qualifying Section 125 plan, subject to the fixture's wages and premium overrides.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Louisiana | 6,697",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty travel divided by 2024 licensed drivers for each launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Louisiana | 0.10",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty travel divided by 2024 licensed drivers for each launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Louisiana | 729,326",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty travel divided by 2024 licensed drivers for each launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 9.1",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the Canadian passenger vehicle efficiency proxy of 9.0 L per 100 km, weighted by fleet travel.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US22|231800|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the 2025 ACS aggregate owner tax-to-value ratio to the 2025 ACS median owner value for the ordinary 2026 owner fixture. Renters pay no direct bill.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US22|1921171700|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US22|347331374200|"
+    },
+    {
+      "fields": ["la-employee-payroll-zero"],
+      "file": "p4-mw-leave-inventory.txt",
+      "line": "State-Run Family Leave, Medical Leave, and Temporary Disability",
+      "estimate": {
+        "estimated": true,
+        "derivation": "No mandatory private-sector worker leave or disability insurance charge in the cited program inventories and no employee transit program for these fixtures.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["la-employee-payroll-zero"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "Currently, six states operate TDI programs"
+    },
+    {
+      "fields": ["la-employee-payroll-zero"],
+      "file": "p4-mw-ui-financing.txt",
+      "line": "EMPLOYEE TAXES-Only Alaska, New Jersey, and Pennsylvania",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the DOL worker contribution inventory forward to ordinary private employment in 2026.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "A27=Louisiana | B27=0.2",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Full pass-through with uniform daily mileage and the January and July gasoline column D totals, including per-gallon fees.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["la-dependent-care"],
+      "file": "p4-fed-usc-21.txt",
+      "line": "$3,000 if there is 1 qualifying individual"
+    },
+    {
+      "fields": ["la-dependent-care"],
+      "file": "p672-tax-table.txt",
+      "line": "10,350 10,400 1,038 1,038 1,038 1,038"
+    },
+    {
+      "fields": ["la-dependent-care"],
+      "file": "p736-nm-eic.txt",
+      "line": "Line 7 over $33,000 but not over $35,000 gives 0.40"
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p4-sc-la-constitution.txt",
+      "line": "A political subdivision of the state shall not levy a severance tax, income tax"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sc-la-2026-final.txt",
+      "line": "$12,500 2.7% $12,838"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sc-la-2026-final.txt",
+      "line": "$25,000 2.7% $25,676"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sc-la-2026-final.txt",
+      "line": "Retirement Exemption $12,000 2.7% $12,324"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sc-la-return.txt",
+      "line": "tax rate of 3%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry IT-540 lines 6–13 and Schedule E forward with the published indexed 2026 amounts.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sc-la-filing-law.txt",
+      "line": "No tax shall be due for any taxable period"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p849-irs.txt",
+      "line": "$16,100",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the 2026 draft Chart A senior filing thresholds. No senior here has gross income near the threshold.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["la-eitc", "state-refund"],
+      "file": "p4-sc-la-return.txt",
+      "line": "credit is equal to 5 percent of your Federal EIC."
+    },
+    {
+      "fields": ["la-eitc", "state-refund"],
+      "file": "p736-nm-eic.txt",
+      "line": "34,500 34,550 0 2,728"
+    },
+    {
+      "fields": ["la-dependent-care"],
+      "file": "p763-la-worksheets.txt",
+      "line": "$25,001 – $35,000 30% (.30)",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the latest IT-540 nonrefundable worksheet and rounding at the 2026 federal claimed amount.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["la-dependent-care"],
+      "file": "p763-la-worksheets.txt",
+      "line": "to the LESSER of $25.00, or 10 percent of the federal credit"
+    },
+    {
+      "fields": ["la-dependent-care"],
+      "file": "p4-sc-la-care-law.txt",
+      "line": "47:297.4"
+    },
+    {
+      "fields": ["la-workforce-child-care"],
+      "file": "p4-sc-la-workforce-guide.txt",
+      "line": "One Star or not participating in Quality Start 0%"
+    },
+    {
+      "fields": ["la-workforce-child-care"],
+      "file": "p4-sc-la-workforce-guide.txt",
+      "line": "Five Star 200%"
+    },
+    {
+      "fields": ["property"],
+      "file": "p849-la-freeze.txt",
+      "line": "(G) Special Assessment Level."
+    },
+    {
+      "fields": ["property"],
+      "file": "p849-la-home.txt",
+      "line": "seven thousand five hundred dollars of the assessed valuation",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the approved senior homestead assessment and millage in the launch parcel, with no separate cash refund.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["la-dependent-care"],
+      "file": "p4-fed-usc-21.txt",
+      "line": "reduced (but not below 35 percent)"
+    },
+    {
+      "fields": ["la-dependent-care"],
+      "file": "p672-tax-table.txt",
+      "line": "70,300 70,350 10,184 7,943"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-fed-irs-estimated-tax.txt",
+      "line": "Head of household $24,150"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sc-la-gas.txt",
+      "line": "taxed at a rate of $.20 per gallon"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sc-la-return.txt",
+      "line": "06E – Annual Retirement Income Exemption"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sc-la-return.txt",
+      "line": "07E – Taxable Amount of Social Security"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sc-la-return.txt",
+      "line": "Line 11 – Multiply Line 10 by .03. Round to the nearest dollar."
+    },
+    {
+      "fields": ["la-dependent-care"],
+      "file": "p4-sc-la-care-law.txt",
+      "line": "lesser of twenty-five dollars or ten percent"
+    },
+    {
+      "fields": ["state-income", "sales"],
+      "file": "p4-fed-irs-fringe.txt",
+      "line": "an opportunity to receive qualified benefits on a pre-tax"
+    },
+    {
+      "fields": ["state-income", "sales"],
+      "file": "p4-fed-irs-401k-treatment.txt",
+      "line": "isn't included in box 1 wages"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "1.609 344 kilometers (exactly)"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "3.785 411 784"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sc-la-return.txt",
+      "line": "Line 7 – Enter the amount of your Federal Adjusted Gross Income"
+    },
+    {
+      "fields": ["la-dependent-care"],
+      "file": "p4-fed-usc-21.txt",
+      "line": "$150,000 in the case of a joint return"
+    }
+  ],
+  "probes": [
+    {
+      "id": "LA/single-senior-retired/owner",
+      "source": {
+        "file": "p849-la-home.txt",
+        "line": "seven thousand five hundred dollars of the assessed valuation"
+      },
+      "calculation": "(22500 - 7500) × .100 + 543 × 10.11 / 5 + 13878.151606 × 1.609344 × .09 / 3.785411784 × (.184 + .20925) with zero federal, state, local and payroll taxes and no refunds.",
+      "signedUSD": 2806.7691
+    }
+  ],
+  "digest": "a07f4768b947ff2512a470676badf2a2850392bbe6cc8a5431282344dccd0bc3",
+  "facts": [
+    {
+      "profile": "mfj-child-care",
+      "claim": {
+        "jurisdiction": "US-LA",
+        "tenure": "owner",
+        "dependents": {
+          "child-1": {
+            "laCertifiedCareStars": 0
+          },
+          "child-2": {
+            "laCertifiedCareStars": 0
+          }
+        }
+      },
+      "source": {
+        "file": "p4-sc-la-workforce-guide.txt",
+        "line": "must obtain Form R-10614"
+      }
+    },
+    {
+      "profile": "mfj-child-care",
+      "claim": {
+        "jurisdiction": "US-LA",
+        "tenure": "renter",
+        "dependents": {
+          "child-1": {
+            "laCertifiedCareStars": 0
+          },
+          "child-2": {
+            "laCertifiedCareStars": 0
+          }
+        }
+      },
+      "source": {
+        "file": "p4-sc-la-workforce-guide.txt",
+        "line": "must obtain Form R-10614"
+      }
+    }
+  ]
+}
