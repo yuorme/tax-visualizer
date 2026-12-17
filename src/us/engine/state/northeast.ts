@@ -1,13 +1,13 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { type FilingUnit, outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
-import type { JurisdictionInputs } from "../../contracts/stages.ts";
+import type { JurisdictionInputs, StateContext } from "../../contracts/stages.ts";
 import type { Covered, Jurisdiction } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
-import { type Fields, number, rows } from "../federal/parameters.ts";
+import { covered, type Fields, number, rows } from "../federal/parameters.ts";
 import { benefitStatements } from "../federal/seniors.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import { roundShare } from "./federal-deduction/rounding.ts";
-import { missingPaLocalPension } from "./local-income.ts";
+import { missingPaLocalPension, paPensionTrials } from "./local-income.ts";
 
 export type PensionKey =
   | "ctPension"
@@ -116,6 +116,13 @@ export function riLandEquivalent(u: FilingUnit, p: Fields) {
   return u.riLandRent ? roundShare(u.riLandRent, number(p, "rent-tax-equivalent", "percent"), 100) : 0;
 }
 
+type NortheastInputs = JurisdictionInputs & { paWorkers?: StateContext["workers"] };
+
+// Keep the actual wage bases for Schedule SP trials, including standalone filed returns.
+export function withPaWorkers(inputs: JurisdictionInputs, workers: StateContext["workers"]): NortheastInputs {
+  return { ...inputs, paWorkers: workers };
+}
+
 // Higher net benefits reduce all three refundable claims and Maine's pension deduction.
 // Reprice the complete election at both ends, including the cash property bill outside its score.
 // A filed credit calculation holds its supplied AGI, schedule and any net bill fixed.
@@ -124,7 +131,7 @@ export function priceNortheast<T>(
   u: FilingUnit,
   tenure: UsScenario["tenure"],
   subsidy: UsScenario["housingSubsidyStatus"],
-  inputs: JurisdictionInputs,
+  inputs: NortheastInputs,
   price: (j: JurisdictionInputs) => Covered<T>,
   score: (v: T) => number,
   household?: UsScenario,
@@ -208,6 +215,12 @@ export function priceNortheast<T>(
     variants.push({ ...inputs, northeastPensionBound: "exempt", northeastClaimBound: "common" });
     if (code === "US-CT" || code === "US-RI" || code === "US-ME" || code === "US-NY" || code === "US-PA")
       variants.push({ ...inputs, northeastPensionBound: "taxable", northeastClaimBound: "common" });
+  }
+  if (code === "US-PA" && pension && inputs.paWorkers) {
+    const workers = inputs.paWorkers;
+    const trials = covered(() => paPensionTrials({ data, filingUnit: u, workers, jurisdictionInputs: inputs }));
+    if (trials.status === "incomplete") return trials;
+    variants.push(...trials.value);
   }
   if (local) variants.push(...variants.map(v => ({ ...v, paExcludeLocalPension: true })));
   // A small PA-1000 range can combine with a pension or bill difference.

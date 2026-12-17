@@ -1,0 +1,671 @@
+# Match DCED PSDs to the resident counts in tests/us/p4-pa/population-weights.csv.
+# Group identical EIT schedules separately from LST schedules. The denominator in
+# local-income.yaml includes Philadelphia and all zero-rate districts. See #909
+# and docs/verification/2026/us/p961-pa.md for assumptions and reconstruction.
+pa-gross-compensation:
+  pa-resident-local-v1:
+    fields:
+      days-before-july: {status: available, value: 181, unit: days, evidence: &calendar {sources: [p4-pa-register-2025-prior, p4-pa-register-2026-1, p4-pa-register-2026-2, p4-pa-register-2026-3, p4-pa-philadelphia-rate-history], vintage: "2026", basis: derived, estimated: true, derivation: Allocate pay uniformly over calendar days before and from July 1.}}
+      days-from-july: {status: available, value: 184, unit: days, evidence: *calendar}
+      philadelphia-residents: {status: available, value: 1574281, unit: count, evidence: {sources: [p4-pa-census-population], vintage: "2025", basis: survey-proxy, estimated: true, derivation: Use the Vintage 2025 city-county total as the resident worker weight.}}
+      wage-rate: {status: available, value: 3.74, unit: percent, evidence: &phl {sources: [p4-pa-philadelphia-rate-history, p961-philadelphia-wage], vintage: "2026", basis: published, estimated: false}}
+      july-wage-rate: {status: available, value: 3.735, unit: percent, evidence: *phl}
+      petition-rate: {status: available, value: 1.5, unit: percent, evidence: {sources: [p961-philadelphia-petition], vintage: "2026", basis: published, estimated: false}}
+      # #909 assumes the household claims available refunds. The alternative leaves gross withholding intact.
+      claim-refund: true
+      lump-sum-through: {status: available, value: 10, unit: USD/year, evidence: {sources: [p4-pa-lst], vintage: "2026", basis: published, estimated: false}}
+      pay-periods: {status: available, value: 52, unit: count, evidence: {sources: [p4-pa-lst], vintage: "2026", basis: derived, estimated: true, derivation: Assume one full year of weekly payroll per earner as in the DCED example.}}
+      # Combined municipal and school percent. Below a threshold retain just
+      # the nonexempt portion. The three July starts share one schedule.
+      earned-income:
+        - fields:
+            residents: {status: available, value: 546844, unit: count, evidence: &eit {sources: [p4-pa-census-psd-weights, p4-pa-register-2026-1, p4-pa-register-2026-2, p4-pa-register-2026-3, p4-pa-register-2025-prior, p4-pa-register-realtime, p4-pa-lancaster-lst, p4-pa-pennsbury-resident-code], vintage: 2025 population and 2026 levies, basis: derived, estimated: true, derivation: Sum 2025 residents sharing this municipal and school schedule using the applicable DCED rates and low-income exemptions.}}
+            rate: {status: available, value: 0.0, unit: percent, evidence: &rate {sources: [p4-pa-census-psd-weights, p4-pa-register-2026-1, p4-pa-register-2026-2, p4-pa-register-2026-3, p4-pa-register-2025-prior, p4-pa-register-realtime, p4-pa-lancaster-lst, p4-pa-pennsbury-resident-code], vintage: 2025 population and 2026 levies, basis: derived, estimated: true, derivation: Sum 2025 residents sharing this municipal and school schedule using the applicable DCED rates and low-income exemptions.}}
+        - fields:
+            residents: {status: available, value: 35068, unit: count, evidence: *eit}
+            rate: {status: available, value: 0.0, unit: percent, evidence: *rate}
+            july-rate: {status: available, value: 1.0, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 3879, unit: count, evidence: *eit}
+            rate: {status: available, value: 0.312, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 85480, unit: count, evidence: *eit}
+            rate: {status: available, value: 0.5, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 5881, unit: count, evidence: *eit}
+            rate: {status: available, value: 0.5, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 10000, unit: USD/year, evidence: &lie {sources: [p4-pa-census-psd-weights, p4-pa-register-2026-1, p4-pa-register-2026-2, p4-pa-register-2026-3, p4-pa-register-2025-prior, p4-pa-register-realtime, p4-pa-lancaster-lst, p4-pa-pennsbury-resident-code], vintage: 2025 population and 2026 levies, basis: derived, estimated: true, derivation: Sum 2025 residents sharing this municipal and school schedule using the applicable DCED rates and low-income exemptions.}}
+            below: {status: available, value: 0.0, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 4480, unit: count, evidence: *eit}
+            rate: {status: available, value: 0.5, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 12000, unit: USD/year, evidence: *lie}
+            below: {status: available, value: 0.0, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 7163, unit: count, evidence: *eit}
+            rate: {status: available, value: 0.75, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 14983, unit: count, evidence: *eit}
+            rate: {status: available, value: 0.8, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 6352910, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.0, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 5414, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.0, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 5000, unit: USD/year, evidence: *lie}
+            below: {status: available, value: 0.5, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 27910, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.0, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 12000, unit: USD/year, evidence: *lie}
+            below: {status: available, value: 0.5, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 9672, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.0, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 200, unit: USD/year, evidence: *lie}
+            below: {status: available, value: 0.5, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 2255, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.0, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 1000, unit: USD/year, evidence: *lie}
+            below: {status: available, value: 0.5, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 3065, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.0, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 3200, unit: USD/year, evidence: *lie}
+            below: {status: available, value: 0.5, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 25880, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.0, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 4000, unit: USD/year, evidence: *lie}
+            below: {status: available, value: 0.5, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 64327, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.0, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 5000, unit: USD/year, evidence: *lie}
+            below: {status: available, value: 0.5, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 97065, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.0, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 8000, unit: USD/year, evidence: *lie}
+            below: {status: available, value: 0.0, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 7171, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.0, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 10000, unit: USD/year, evidence: *lie}
+            below: {status: available, value: 0.5, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 16959, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.0, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 12000, unit: USD/year, evidence: *lie}
+            below: {status: available, value: 0.5, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 163640, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.0, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 12000, unit: USD/year, evidence: *lie}
+            below: {status: available, value: 0.0, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 3716, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.04, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 20483, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.06, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 11290, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.08, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 60150, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.1, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 20356, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.1, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 10000, unit: USD/year, evidence: *lie}
+            below: {status: available, value: 0.5, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 42571, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.125, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 8254, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.138, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 87711, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.15, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 3411, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.175, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 90445, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.2, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 7859, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.23, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 10141, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.24, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 326153, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.25, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 2747, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.26, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 64157, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.3, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 20466, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.3, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 3200, unit: USD/year, evidence: *lie}
+            below: {status: available, value: 0.5, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 6463, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.325, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 7775, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.3325, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 67241, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.35, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 17614, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.35, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 10000, unit: USD/year, evidence: *lie}
+            below: {status: available, value: 0.75, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 106359, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.4, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 8613, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.44, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 150362, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.45, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 369681, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.5, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 38498, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.5, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 2000, unit: USD/year, evidence: *lie}
+            below: {status: available, value: 0.5, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 8965, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.525, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 59121, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.55, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 33503, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.56, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 286982, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.6, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 223604, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.65, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 311014, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.7, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 1020, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.7, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 12000, unit: USD/year, evidence: *lie}
+            below: {status: available, value: 1.2, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 108769, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.75, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 5908, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.75, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 1750, unit: USD/year, evidence: *lie}
+            below: {status: available, value: 1.00, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 39452, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.75, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 2000, unit: USD/year, evidence: *lie}
+            below: {status: available, value: 0, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 58837, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.8, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 7231, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.84, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 34066, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.90, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 30402, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.95, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 126044, unit: count, evidence: *eit}
+            rate: {status: available, value: 1.975, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 234300, unit: count, evidence: *eit}
+            rate: {status: available, value: 2.0, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 3539, unit: count, evidence: *eit}
+            rate: {status: available, value: 2.0, unit: percent, evidence: *rate}
+            minimum: {status: available, value: 12000, unit: USD/year, evidence: *lie}
+            below: {status: available, value: 0.5, unit: percent, evidence: *lie}
+        - fields:
+            residents: {status: available, value: 15883, unit: count, evidence: *eit}
+            rate: {status: available, value: 2.05, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 21175, unit: count, evidence: *eit}
+            rate: {status: available, value: 2.075, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 58383, unit: count, evidence: *eit}
+            rate: {status: available, value: 2.1, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 30286, unit: count, evidence: *eit}
+            rate: {status: available, value: 2.125, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 13462, unit: count, evidence: *eit}
+            rate: {status: available, value: 2.175, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 85918, unit: count, evidence: *eit}
+            rate: {status: available, value: 2.25, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 17183, unit: count, evidence: *eit}
+            rate: {status: available, value: 2.3, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 18813, unit: count, evidence: *eit}
+            rate: {status: available, value: 2.35, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 27763, unit: count, evidence: *eit}
+            rate: {status: available, value: 2.5, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 12092, unit: count, evidence: *eit}
+            rate: {status: available, value: 2.55, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 7715, unit: count, evidence: *eit}
+            rate: {status: available, value: 2.7, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 9046, unit: count, evidence: *eit}
+            rate: {status: available, value: 2.8, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 355362, unit: count, evidence: *eit}
+            rate: {status: available, value: 3.0, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 1409, unit: count, evidence: *eit}
+            rate: {status: available, value: 3.15, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 75514, unit: count, evidence: *eit}
+            rate: {status: available, value: 3.4, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 95832, unit: count, evidence: *eit}
+            rate: {status: available, value: 3.6, unit: percent, evidence: *rate}
+        - fields:
+            residents: {status: available, value: 33996, unit: count, evidence: *eit}
+            rate: {status: available, value: 3.75, unit: percent, evidence: *rate}
+      # Keep municipal and school fees separate for exemptions, then
+      # combine the nonexempt amounts before truncating each installment.
+      local-services:
+        - fields:
+            residents: {status: available, value: 1102649, unit: count, evidence: &lst {sources: [p4-pa-census-psd-weights, p4-pa-register-2026-1, p4-pa-register-2026-2, p4-pa-register-2026-3, p4-pa-register-2025-prior, p4-pa-register-realtime, p4-pa-lancaster-lst, p4-pa-pennsbury-resident-code], vintage: 2025 population and 2026 levies, basis: derived, estimated: true, derivation: Sum 2025 residents sharing this municipal and school schedule using the applicable DCED rates and low-income exemptions.}}
+            municipal: {status: available, value: 0, unit: USD/year, evidence: &muni {sources: [p4-pa-census-psd-weights, p4-pa-register-2026-1, p4-pa-register-2026-2, p4-pa-register-2026-3, p4-pa-register-2025-prior, p4-pa-register-realtime, p4-pa-lancaster-lst, p4-pa-pennsbury-resident-code], vintage: 2025 population and 2026 levies, basis: derived, estimated: true, derivation: Sum 2025 residents sharing this municipal and school schedule using the applicable DCED rates and low-income exemptions.}}
+            school: {status: available, value: 0, unit: USD/year, evidence: &school {sources: [p4-pa-census-psd-weights, p4-pa-register-2026-1, p4-pa-register-2026-2, p4-pa-register-2026-3, p4-pa-register-2025-prior, p4-pa-register-realtime, p4-pa-lancaster-lst, p4-pa-pennsbury-resident-code], vintage: 2025 population and 2026 levies, basis: derived, estimated: true, derivation: Sum 2025 residents sharing this municipal and school schedule using the applicable DCED rates and low-income exemptions.}}
+        - fields:
+            residents: {status: available, value: 48346, unit: count, evidence: *lst}
+            municipal: {status: available, value: 0, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+        - fields:
+            residents: {status: available, value: 14792, unit: count, evidence: *lst}
+            municipal: {status: available, value: 0, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            school-minimum: {status: available, value: 1000, unit: USD/year, evidence: &minS {sources: [p4-pa-census-psd-weights, p4-pa-register-2026-1, p4-pa-register-2026-2, p4-pa-register-2026-3, p4-pa-register-2025-prior, p4-pa-register-realtime, p4-pa-lancaster-lst, p4-pa-pennsbury-resident-code], vintage: 2025 population and 2026 levies, basis: derived, estimated: true, derivation: Sum 2025 residents sharing this municipal and school schedule using the applicable DCED rates and low-income exemptions.}}
+        - fields:
+            residents: {status: available, value: 302, unit: count, evidence: *lst}
+            municipal: {status: available, value: 0, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            school-minimum: {status: available, value: 3200, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 3101, unit: count, evidence: *lst}
+            municipal: {status: available, value: 0, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            school-minimum: {status: available, value: 5000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 8200, unit: count, evidence: *lst}
+            municipal: {status: available, value: 0, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            school-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 267792, unit: count, evidence: *lst}
+            municipal: {status: available, value: 0, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 10, unit: USD/year, evidence: *school}
+        - fields:
+            residents: {status: available, value: 22584, unit: count, evidence: *lst}
+            municipal: {status: available, value: 0, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 10, unit: USD/year, evidence: *school}
+            school-minimum: {status: available, value: 500, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 4240, unit: count, evidence: *lst}
+            municipal: {status: available, value: 0, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 10, unit: USD/year, evidence: *school}
+            school-minimum: {status: available, value: 1000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 2995, unit: count, evidence: *lst}
+            municipal: {status: available, value: 0, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 10, unit: USD/year, evidence: *school}
+            school-minimum: {status: available, value: 2000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 3178, unit: count, evidence: *lst}
+            municipal: {status: available, value: 0, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 10, unit: USD/year, evidence: *school}
+            school-minimum: {status: available, value: 5000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 1191, unit: count, evidence: *lst}
+            municipal: {status: available, value: 0, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 10, unit: USD/year, evidence: *school}
+            school-minimum: {status: available, value: 10000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 52735, unit: count, evidence: *lst}
+            municipal: {status: available, value: 0, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 10, unit: USD/year, evidence: *school}
+            school-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 2806, unit: count, evidence: *lst}
+            municipal: {status: available, value: 5, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 0, unit: USD/year, evidence: *school}
+        - fields:
+            residents: {status: available, value: 260599, unit: count, evidence: *lst}
+            municipal: {status: available, value: 5, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+        - fields:
+            residents: {status: available, value: 4357, unit: count, evidence: *lst}
+            municipal: {status: available, value: 5, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            school-minimum: {status: available, value: 1000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 1336, unit: count, evidence: *lst}
+            municipal: {status: available, value: 5, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            school-minimum: {status: available, value: 4000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 1922, unit: count, evidence: *lst}
+            municipal: {status: available, value: 5, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            school-minimum: {status: available, value: 5000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 39702, unit: count, evidence: *lst}
+            municipal: {status: available, value: 5, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            school-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 490, unit: count, evidence: *lst}
+            municipal: {status: available, value: 5, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 500, unit: USD/year, evidence: &minM {sources: [p4-pa-census-psd-weights, p4-pa-register-2026-1, p4-pa-register-2026-2, p4-pa-register-2026-3, p4-pa-register-2025-prior, p4-pa-register-realtime, p4-pa-lancaster-lst, p4-pa-pennsbury-resident-code], vintage: 2025 population and 2026 levies, basis: derived, estimated: true, derivation: Sum 2025 residents sharing this municipal and school schedule using the applicable DCED rates and low-income exemptions.}}
+        - fields:
+            residents: {status: available, value: 2076, unit: count, evidence: *lst}
+            municipal: {status: available, value: 5, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 1000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 486, unit: count, evidence: *lst}
+            municipal: {status: available, value: 5, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 1000, unit: USD/year, evidence: *minM}
+            school-minimum: {status: available, value: 1000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 1570, unit: count, evidence: *lst}
+            municipal: {status: available, value: 5, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 1500, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 2055, unit: count, evidence: *lst}
+            municipal: {status: available, value: 5, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 2000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 572, unit: count, evidence: *lst}
+            municipal: {status: available, value: 5, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 5000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 18024, unit: count, evidence: *lst}
+            municipal: {status: available, value: 5, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 105065, unit: count, evidence: *lst}
+            municipal: {status: available, value: 10, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 0, unit: USD/year, evidence: *school}
+        - fields:
+            residents: {status: available, value: 4845, unit: count, evidence: *lst}
+            municipal: {status: available, value: 10, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+        - fields:
+            residents: {status: available, value: 7019, unit: count, evidence: *lst}
+            municipal: {status: available, value: 10, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 0, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 1000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 9063, unit: count, evidence: *lst}
+            municipal: {status: available, value: 10, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 0, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 2000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 20757, unit: count, evidence: *lst}
+            municipal: {status: available, value: 10, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 0, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 6169, unit: count, evidence: *lst}
+            municipal: {status: available, value: 15, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 937, unit: count, evidence: *lst}
+            municipal: {status: available, value: 15, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 10, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+            school-minimum: {status: available, value: 1000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 2129, unit: count, evidence: *lst}
+            municipal: {status: available, value: 20, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 0, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 7252, unit: count, evidence: *lst}
+            municipal: {status: available, value: 20, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 1777, unit: count, evidence: *lst}
+            municipal: {status: available, value: 21, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 1539, unit: count, evidence: *lst}
+            municipal: {status: available, value: 25, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 0, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 4343, unit: count, evidence: *lst}
+            municipal: {status: available, value: 25, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 1456, unit: count, evidence: *lst}
+            municipal: {status: available, value: 25, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+            school-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 8651, unit: count, evidence: *lst}
+            municipal: {status: available, value: 26, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 0, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 6560, unit: count, evidence: *lst}
+            municipal: {status: available, value: 30, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 0, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 3223, unit: count, evidence: *lst}
+            municipal: {status: available, value: 30, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 2829, unit: count, evidence: *lst}
+            municipal: {status: available, value: 30, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+            school-minimum: {status: available, value: 1000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 2319, unit: count, evidence: *lst}
+            municipal: {status: available, value: 35, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 0, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 1517, unit: count, evidence: *lst}
+            municipal: {status: available, value: 35, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+            school-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 1758, unit: count, evidence: *lst}
+            municipal: {status: available, value: 39, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 0, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 5006, unit: count, evidence: *lst}
+            municipal: {status: available, value: 40, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 0, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 144320, unit: count, evidence: *lst}
+            municipal: {status: available, value: 42, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 10, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 24275, unit: count, evidence: *lst}
+            municipal: {status: available, value: 42, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 10, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+            school-minimum: {status: available, value: 500, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 4726, unit: count, evidence: *lst}
+            municipal: {status: available, value: 42, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 10, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+            school-minimum: {status: available, value: 2000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 6241, unit: count, evidence: *lst}
+            municipal: {status: available, value: 42, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 10, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+            school-minimum: {status: available, value: 10000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 134464, unit: count, evidence: *lst}
+            municipal: {status: available, value: 42, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 10, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+            school-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 468, unit: count, evidence: *lst}
+            municipal: {status: available, value: 45, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 0, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 481, unit: count, evidence: *lst}
+            municipal: {status: available, value: 45, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 3798, unit: count, evidence: *lst}
+            municipal: {status: available, value: 45, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+            school-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 3283, unit: count, evidence: *lst}
+            municipal: {status: available, value: 47, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 0, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 3567328, unit: count, evidence: *lst}
+            municipal: {status: available, value: 47, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 33970, unit: count, evidence: *lst}
+            municipal: {status: available, value: 47, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+            school-minimum: {status: available, value: 500, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 153750, unit: count, evidence: *lst}
+            municipal: {status: available, value: 47, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+            school-minimum: {status: available, value: 1000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 23320, unit: count, evidence: *lst}
+            municipal: {status: available, value: 47, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+            school-minimum: {status: available, value: 1200, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 3043, unit: count, evidence: *lst}
+            municipal: {status: available, value: 47, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+            school-minimum: {status: available, value: 2000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 48125, unit: count, evidence: *lst}
+            municipal: {status: available, value: 47, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+            school-minimum: {status: available, value: 3200, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 16963, unit: count, evidence: *lst}
+            municipal: {status: available, value: 47, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+            school-minimum: {status: available, value: 4000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 10021, unit: count, evidence: *lst}
+            municipal: {status: available, value: 47, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+            school-minimum: {status: available, value: 5000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 37934, unit: count, evidence: *lst}
+            municipal: {status: available, value: 47, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+            school-minimum: {status: available, value: 10000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 875740, unit: count, evidence: *lst}
+            municipal: {status: available, value: 47, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+            school-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 1458, unit: count, evidence: *lst}
+            municipal: {status: available, value: 47, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 16000, unit: USD/year, evidence: *minM}
+            school-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minS}
+        - fields:
+            residents: {status: available, value: 4390, unit: count, evidence: *lst}
+            municipal: {status: available, value: 50, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 0, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 4188703, unit: count, evidence: *lst}
+            municipal: {status: available, value: 52, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 0, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 12000, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 75514, unit: count, evidence: *lst}
+            municipal: {status: available, value: 151, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 15600, unit: USD/year, evidence: *minM}
+        - fields:
+            residents: {status: available, value: 50522, unit: count, evidence: *lst}
+            municipal: {status: available, value: 151, unit: USD/year, evidence: *muni}
+            school: {status: available, value: 5, unit: USD/year, evidence: *school}
+            municipal-minimum: {status: available, value: 24500, unit: USD/year, evidence: *minM}

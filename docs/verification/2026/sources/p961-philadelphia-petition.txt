@@ -1,0 +1,13 @@
+Title: Wage Tax (employers)
+URL: https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/
+Publisher: City of Philadelphia Department of Revenue
+Retrieved: 2026-12-17
+Method: Paraphrase of the rate table and income-based refund section of the published HTML.
+
+Resident withholding is 3.74% effective July 1, 2025 and 3.735% effective
+July 1, 2026. A taxpayer with PA-40 Schedule SP forgiveness may petition
+for a refund of the excess above 1.5% of wages. The city checks the
+attached SP against state records.
+
+The application page also requires approved state forgiveness.
+https://www.phila.gov/services/payments-assistance-taxes/taxes/refunds/request-a-wage-tax-refund/

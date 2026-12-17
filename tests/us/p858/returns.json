@@ -18,12 +18,12 @@
     "launch": {
       "single-senior-retired": [-380, 3508.45, 508.45],
       "mfj-senior-retired": [-380, 3995.38, 995.38],
-      "single-senior-working-pension": [3070, 38029.42, 35029.42],
-      "mfj-senior-working": [1689, 15606.85, 12606.85]
+      "single-senior-working-pension": [3070, 38016.26, 35016.26],
+      "mfj-senior-working": [1689, 15617.33, 12617.33]
     },
     "bill": 3000,
-    "blind": 9766.99,
-    "itemized": [4037, 2763, 17178.98],
+    "blind": 9780.06,
+    "itemized": [4037, 2763, 17171.08],
     "split": [6500, 30000],
     "rebate": [[8900, 1000], [16700, 770], [20030, 460], [50080, 380]],
     "payments": [20.01, 380, 570, 500, 1500]
