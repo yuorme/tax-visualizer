@@ -17,8 +17,8 @@
     },
     {
       "fields": ["property"],
-      "file": "p826-id-eligibility.txt",
-      "line": "Property Tax Reduction, 2026 owner, primary residence and one-acre qualifying rules",
+      "file": "p736-id-eligibility.txt",
+      "line": "March 5, 2026 Property Tax Reduction guidance, owner occupancy, primary residence and up to one acre",
       "estimate": {
         "estimated": true,
         "derivation": "Use the p826 approved one-acre homestead with $200,000 taxable after homeowner relief, 10 mills and $15,000 prior qualifying net income. Apply the award once to the parcel bill.",
@@ -78,12 +78,12 @@
     {
       "fields": ["federal_gasoline", "state_gasoline"],
       "file": "p4-sa-eia-fuel.txt",
-      "line": "January and July 2026, federal gasoline E4 and Idaho gasoline D21"
+      "line": "January and July 2026, federal gasoline E4 and Idaho gasoline D21 ($0.33 including the $0.01 petroleum transfer fee in L21)"
     },
     {
       "fields": ["state_gasoline"],
       "file": "p4-w-id-fuel.txt",
-      "line": "Gasoline tax of $0.32 and petroleum transfer fee of $0.01 per gallon"
+      "line": "Idaho Code §63-2402(2), gasoline excise of $0.32 per gallon"
     },
     {
       "fields": [
@@ -139,7 +139,7 @@
     {
       "fields": ["state_income_tax"],
       "file": "p4-w-id-return.txt",
-      "line": "Form 40, age and blindness boxes, standard deduction and enhanced senior deduction"
+      "line": "2025 Form 40, age and blindness boxes, standard and enhanced senior deductions, line 20 worksheet step 2 ($4,811 single and $9,622 joint)"
     },
     {
       "fields": ["state_income_tax"],
@@ -155,6 +155,16 @@
       "fields": ["state_income_tax"],
       "file": "p4-w-id-tax-law.txt",
       "line": "Idaho Code §63-3024, 5.3% rate, zero bracket and indexing of bracket thresholds"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-w-bls-cpi.txt",
+      "line": "BLS Consumer Expenditures, 2025, annual average CPI-U for all items in 2024 and 2025",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Project the 2026 zero bracket from the published 2025 Form 40 worksheet. Round $4,811 × 321.943 / 313.689 to $4,938 single, then double to $9,876 for joint and head of household.",
+        "issue": 736
+      }
     },
     {
       "fields": ["state_income_tax"],
@@ -184,9 +194,9 @@
         "file": "p826-id-ptr.txt",
         "line": "2026 first income band through $15,750, $1,500 reduction"
       },
-      "calculation": "The single age-70 owner has $20,000 of ordinary private pension and $24,000 gross Social Security. Half the benefits plus pension is $32,000. Pub. 915 gives 50% × ($32,000 − $25,000) = $3,500 taxable. Federal AGI of $23,500 is absorbed by the $16,100 standard, $2,050 age increment and $6,000 enhanced senior deduction. Idaho Form 39R removes the $3,500 taxable Social Security and the private pension stays in income. The $18,150 standard and $6,000 enhanced deductions absorb the $20,000 remaining. The $10 building charge less the $155 food credit gives −$145 net state tax. The approved owner bill is $200,000 × 0.010 − $1,500 = $500 at $15,000 of prior qualifying income. At $44,000 of gross receipts the one-person sales cell is $818 × 6.03 / 6.00 = $822.09. FHWA road-class shares give 17,523.7964 million passenger miles. Divide by 1,416,161 drivers and convert at 9.0 L/100 km to 473.4715 gallons. Fuel adds $87.1188 federal and $156.2456 state. Wages, both local charges and employee payroll are zero. The signed sum is −$145 + $500 + $822.09 + $87.1188 + $156.2456 = $1,420.4544. For the separate working joint owner in p826, the same deduction treatment leaves $55,000 − $33,850 − $6,000 − $9,876 = $5,274 subject to Idaho's 5.3% rate. The rounded $280 plus $10 less two $155 food credits gives −$20.00 state tax.",
+      "calculation": "The single age-70 owner has $20,000 of ordinary private pension and $24,000 gross Social Security. Half the benefits plus pension is $32,000. Pub. 915 gives 50% × ($32,000 − $25,000) = $3,500 taxable. Federal AGI of $23,500 is absorbed by the $16,100 standard, $2,050 age increment and $6,000 enhanced senior deduction. Idaho Form 39R removes the $3,500 taxable Social Security and the private pension stays in income. The $18,150 standard and $6,000 enhanced deductions absorb the $20,000 remaining. The $10 building charge less the $155 food credit gives −$145 net state tax. The approved owner bill is $200,000 × 0.010 − $1,500 = $500 at $15,000 of prior qualifying income. At $44,000 of gross receipts the one-person sales cell is $818 × 6.03 / 6.00 = $822.09. FHWA road-class shares give 17,523.7964 million passenger miles. Divide by 1,416,161 drivers and convert at 9.0 L/100 km to 473.4715 gallons. Fuel adds $87.1188 federal and $156.2456 state. Wages, both local charges and employee payroll are zero. The signed sum is −$145 + $500 + $822.09 + $87.1188 + $156.2456 = $1,420.4544. For the separate working joint owner in p826, use the estimated joint zero bracket. This leaves $55,000 − $33,850 − $6,000 − $9,876 = $5,274 subject to Idaho's 5.3% rate. The rounded $280 plus $10 less two $155 food credits gives −$20.00 state tax.",
       "signedUSD": 1420.4544
     }
   ],
-  "digest": "7e4ee03ee70bd851360d37a6697e96368d5669e55afd9e7c900df671725ed49f"
+  "digest": "d9e542c4b4cb42404ed6fdd287673481fb61687d32e59149945febd85ba2126d"
 }
