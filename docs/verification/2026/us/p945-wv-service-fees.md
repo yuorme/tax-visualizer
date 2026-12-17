@@ -91,6 +91,20 @@ conversions with F. Single renters owe $29,089.76 + $4,607 + $1,105 × 6.59 ÷ 6
 changing $35,202.42 to $35,195.99. Joint renters owe $8,592.50 + $1,572 + $1,021 × 6.59 ÷ 6 + 2G + F,
 changing $11,832.64 to $11,837.78. Owners add $2,000. Retirees without wages are unchanged.
 
+The [survivor and property checks](p857.md#L199) and [nonenrollment check](p857.md#L262) also
+include the old gross conversion. Each affected example has one wage earner. Preserve the federal
+and state worksheets, property amounts and credits, replacing only the municipal component with F.
+
+- At $50,000 the federal table gives $3,823 and payroll $3,825. Add $1,445 or $1,043 of state
+  tax depending on survivor status, then F. The two totals become $9,112.27 and $8,710.27.
+- At $20,000 the eligible senior starts with $1,530 payroll + $212 state + F. A $2,000 bill
+  less $200 SCTC-A and $1,000 HEPTC gives $2,561.27. Each extra $10,000 of other receipts reduces
+  HEPTC by $400. A $10 net bill at the feasible upper endpoint instead gives $1,771.27. With
+  no enrollment the $216 bill gives $1,977.27. The $1,200 bill still receives $400 HEPTC.
+- The January birthday leaves $437 state, $1,530 payroll and a $2,000 bill less $1,000 HEPTC.
+  Adding F gives $2,986.27 for both bill treatments. With $40,000 wages and $8,000 benefits,
+  the minimum net benefit example gives $2,473 + $3,060 + $1,005 + $1,920 + F = $8,477.27.
+
 ## Acceptance handoff
 
 Re-export WV using the [pinned oracle](p736.md#reproduce-the-comparison) with US 2.162.1 and Core 3.39.0.
