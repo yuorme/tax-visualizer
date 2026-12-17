@@ -1,0 +1,200 @@
+Title: Spending and Revenue Graphics
+URL: https://statespending.nebraska.gov/Graphics
+Fetched: 2026-12-17
+SHA-256 of the original: a7cfbfcfe1fb0efab14675dc9ccaf2dea77d8d431392828441f0cd8c32e601c0
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Spending and Revenue Graphics
+
+The Nebraska Legislature has charged the State Treasurer with developing and maintaining this website with information on state receipts, expenditures of state funds, and contracts. Nebraska statute authorizes the State Treasurer to include “other relevant information” that “will further the intent of enhancing the transparency of state government financial operations to its citizens and taxpayers.” The graphics on this page, produced by the State Treasurer's Office, are intended to enhance transparency in state government financial operations for Nebraskans.
+
+[image: Three Buckets of Nebraska's State General Fund Spending, fiscal year ending 2026. Agency Operations = 2.08 Billion Dollars, State Aid to Individuals and Others = 1.73 Billion Dollars, State Aid to Local Government = 1.59 Billion Dollars]
+
+Notes:
+
+- The General Fund is Nebraska state government’s primary operating fund. It is funded largely by the state’s individual income tax, corporate income tax, and sales and use taxes.
+
+- The allocation of General Fund dollars is a central focus of the Nebraska Legislature’s budget debates.
+
+- General Fund appropriations can be divided into three buckets: state agency appropriations, state aid to individuals and others, and state aid to local governments, including K-12 public school districts.
+
+- According to the Legislative Fiscal Office’s biennial budget report, the three largest appropriations within each bucket for FY 2025-26 are as follows:
+
+Agency Operations ($2.08 billion)
+
+- University of Nebraska & State Colleges: $765,582,216
+- Dept. of Correctional Services: $362,437,476
+- Dept. of Health & Human Services: $336,556,944
+
+State Aid to Individuals & Others ($1.73 billion)
+
+- Medicaid: $1,085,315,619
+- Developmental Disabilities Aid: $211,162,155
+- Child Welfare Aid: $200,956,745
+
+State Aid to Local Governments ($1.59 billion)
+
+- State Aid to K-12 Schools (TEEOSA): $1,035,595,185
+- Special Education (in addition to Education Future Fund reimbursements): $235,724,424
+- Homestead Exemption Property Tax Relief: $161,800,000
+
+[image: Nebraska State Government Total Spending - fiscal year ending 2026]
+
+Here is an overview of Nebraska’s total state government expenditures for the most recently completed fiscal year.
+
+Notes:
+
+- This snapshot includes federal funds, state trust funds, state cash funds, and other sources – as well as the state’s General Fund, the state government's primary spending account, which is financed primarily by sales and income taxes.
+
+[image: Top 10 general fund allocations in Nebraska - fiscal year ending 2027]
+
+Here’s an overview of the 10 largest General Fund allocations to Nebraska state agencies and entities for the current fiscal year.
+
+Notes:
+
+- Nebraska’s General Fund is the state government’s primary spending account.
+
+- The General Fund is funded largely by Nebraska’s individual income tax, corporate income tax, and sales and use taxes. The Legislature’s budget debates focus heavily on the use of General Fund dollars.
+
+- The amounts shown represent General Fund appropriations only and do not reflect other funding sources available to state entities – such as federal funds, state cash funds, or revolving funds.
+
+[image: Nebraska State Government Revenue Sources]
+
+Excluding federal funds, Nebraska state government’s two largest sources of revenue are sales & use tax along with income tax.
+
+Notes:
+
+- In the fiscal year ended June 30, 2025, the State of Nebraska received more than 42% of its funding from the federal government in the form of grants and contracts, including for functions such as Medicaid and highway construction.
+
+- In the same fiscal year, the State of Nebraska received over 45% of its funding from various state taxes — primarily income taxes and sales & use taxes.
+
+- Meanwhile, property taxes are assessed and collected at the local level — and are used locally — primarily by K-12 school districts, counties, and cities. State government does not collect or receive property tax revenue.
+
+[image: Nebraska general fund net receipts expenditures and transfers out of general fund]
+
+Nebraska’s General Fund is the state government’s primary spending account, funded largely by sales & income taxes. Here’s a look at recent General Fund expenditures and receipts, as well as transfers out of the General Fund (primarily to offset property taxes collected by local government, including K-12 school districts). These transfers have occurred mostly to pay for the State’s:
+
+- School Property Tax Relief Fund ($750M in 2025) to provide property tax credits for K-12 school taxes;
+
+- Property Tax Credit Fund ($395M in 2025) to provide credits on property owners’ tax statements from local government;
+
+- Education Future Fund ($250M in 2025) to provide K-12 special education and foundation aid; and
+
+- Community College Future Fund ($253.3M in 2025) to provide community college funding.
+
+COMPARISON: In FY 2019-20, the State's property tax relief programs (Property Tax Credit, Personal Property Tax Exemption, and Homestead Exemption) totaled approximately $381.1 million.
+
+Five years later, in FY 2024-25, the State's property tax relief programs (listed above, plus $149 million for the Homestead Exemption) totaled roughly $1.8 billion.
+
+[image: General fund appropriations]
+
+Here's a look at the state government’s General Fund budget for fiscal year 2025-2026.
+
+Notes:
+
+- The General Fund is the state government’s primary spending account, funded mostly by Nebraska’s individual income tax, corporate income tax, and sales tax. The Legislature’s budget debates usually focus on the use of this money.
+
+- This overview does not include the more than $1.7 billion in transfers out of the General Fund, primarily to provide state dollars for relief of locally imposed property taxes. (School Property Tax Relief Fund [$780M]; Property Tax Credit Fund [$422M]; Community College Future Fund [$271.4M]; and Education Future Fund [$242M]).
+
+- General Fund transfers-out have grown from $9,140,000 in fiscal year 2005-2006 to $1,716,356,476 in fiscal year 2025-2026.
+
+[image: General fund obligations appropriations plus transfers to cash funds]
+
+This is an overview of the State of Nebraska's General Fund obligations (including transfers out to cash funds).
+
+Notes:
+
+- The General Fund is the state government's primary spending account, funded mostly by Nebraska's individual income tax, corporate income tax, and sales tax. The Legislature's budget debates usually focus on the use of this money.
+
+- This chart displays General Fund obligations by major category when state appropriations are combined with transfers out to cash funds.
+
+- For Fiscal Year 2026-27, the total for General Fund appropriations plus transfers to cash funds is $7.07 billion.
+
+[image: Nebraska General Fund Revenue Sources (net cash receipts)]
+
+Here’s an overview of the state’s General Fund revenue sources (net cash receipts).
+
+Notes:
+
+- The General Fund is the state government's primary spending account. It's funded mostly by Nebraska's individual income tax, corporate income tax, and sales and use taxes. The Legislature’s state budget debates focus heavily on the use of these funds.
+
+- From 2000 to 2025, combined net cash receipts from these General Fund revenue sources grew from approximately $2.74 billion to $6.24 billion.
+
+- The largest components of miscellaneous taxes include alcohol tax, corporate occupation tax (due every two years), insurance premium tax, interest on investment, and tobacco products.
+
+[image: Nebraska Total Sales Tax Revenue (Collected by State and Select Local Governments)]
+
+Here is the revenue collected from Nebraska’s sales-and-use taxes over the past 11 fiscal years.
+
+Notes:
+
+- Nebraska’s state government imposes a 5.5% sales-and-use tax.
+
+- Nebraska municipalities and counties may impose an additional local sales-and-use tax, resulting in a maximum combined sales tax rate of 7.5%, depending on location.
+
+- The sales-and-use tax is one of Nebraska state government's largest sources of revenue, along with individual and corporate income taxes.
+
+[image: Nebraska Total Property Tax Collections (Local Governments)]
+
+Here’s the property tax revenue collected by Nebraska’s local governments since FY 2014-15.
+
+Notes:
+
+- Property taxes are assessed, collected, and spent at the local level. Property tax revenue primarily supports K-12 school districts, counties, and municipalities, as well as Natural Resources Districts (NRDs), Educational Service Units (ESUs), and other local government entities.
+
+- State government does not collect or receive property tax revenue.
+
+- This overview does not reflect state government-funded expenditures on initiatives aimed at reducing the local property tax burden. These include the Nebraska Homestead Exemption, School Property Tax Relief Fund, Property Tax Credit Fund, Community College Future Fund, and Education Future Fund.
+
+Example: Statewide, total property taxes levied for property tax year 2024 (FY 2024-25) were approximately $5.30 billion. Direct offsets funded by state transfers to political subdivisions totaled approximately $1.33 billion. As a result, the property tax burden paid by property owners was approximately $3.97 billion for that fiscal year.
+
+[image: Nebraska's Individual and Corporate Income Tax Revenue (State Only)]
+
+Here is the revenue collected from Nebraska’s income taxes over the past 11 fiscal years.
+
+Notes:
+
+- Nebraska state government collects both individual and corporate income taxes. Nebraska has no local income taxes.
+
+- In 2026, the top individual and corporate income tax rate is 4.55%. Under current law, the top rate is scheduled to decrease to 3.99% in 2027.
+
+- Individual and corporate income taxes are among Nebraska state government's largest sources of revenue, along with sales-and-use taxes.
+
+[image: Distribution of Nebraska Lottery Proceeds - fiscal years ending 2014 to 2026] [image: Nebraska Lottery Revenues - fiscal years ending 2014 to 2026]
+
+Proceeds from the Nebraska Lottery help fund programs related to the environment, education, the Nebraska State Fair, and compulsive gamblers assistance. Here's a look at Nebraska Lottery revenues and beneficiary distributions since FY 2013-14.
+
+Notes:
+
+- Approximately 25 cents of every dollar spent on Nebraska Lottery tickets goes directly to state beneficiaries, according to the Nebraska Lottery.
+
+- The Nebraska Lottery recently surpassed $1 billion in beneficiary transfers since its inception in 1993.
+
+- Lottery revenues are deposited into the State Lottery Operations Trust Fund, which is used to pay lottery prizes, fund lottery operations, and make beneficiary distributions.
+
+[image: Nebraska's Total Expenditures for Medicaid and Children's Health Insurance Program - fiscal years ending 2015 to 2025 (All Sources of Revenue)]
+
+Here’s an overview of Nebraska’s expenditures for Medicaid and CHIP (Children's Health Insurance Program).
+
+Notes:
+
+- Nebraska Medicaid is a joint federal-state public health insurance program that provides medical coverage for low-income families, children, seniors, and people with disabilities. CHIP is a similar joint federal-state initiative that provides low-cost health coverage to eligible low-income children and certain pregnant women.
+
+- Combined, these two programs represent a large share of the state’s annual General Fund spending for state assistance to individuals.
+
+- Combined state and federal spending for Medicaid and CHIP in Nebraska exceeded $3.9 billion in FY 2022-23 and remained above $3.9 billion in FY 2023-24 — up from approximately $1.8 billion in FY 2014-15. The FY 2022-23 total represented an increase of more than 115% over eight years. Federal funds accounted for most of that increase.
+
+[image: Nebraska's State Government Aid to K-12 Public Schools - fiscal years ending 2019 to 2027]
+
+Here’s an overview of Nebraska state government’s direct funding for K-12 public schools.
+
+Notes:
+
+- TEEOSA stands for the Tax Equity and Educational Opportunities Support Act, which is the core formula used by the State of Nebraska to help fund public K-12 schools. Enacted by the Nebraska Legislature in 1990, TEEOSA seeks to reduce funding disparities among school districts. According to the Nebraska Department of Education, 44 districts are receiving equalization aid for the current school year.
+
+- TEEOSA is the largest General Fund line item for state aid to local governments.
+
+- The Education Future Fund, created in 2023, complements TEEOSA as the state government’s newest public school funding mechanism. It supports K-12 districts by providing per-student foundation aid and special education funding.
+
+- The state spending illustrated on this graph does not include locally levied property taxes for K-12 public school districts. In 2025, for example, Nebraska’s K-12 school districts levied more than $3.3 billion, or approximately 60% of the nearly $5.6 billion in property taxes levied by local governments that year. Combined with approximately $1.5 billion in direct state aid in FY 2025-26, those amounts total about $4.8 billion.
