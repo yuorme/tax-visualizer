@@ -1,0 +1,36 @@
+Publisher: Oregon Legislative Assembly
+Title: ORS 315.264, working family household and dependent care credit
+URL: https://www.oregonlegislature.gov/bills_laws/ors/ors315.html
+Fetched: 2026-12-16
+SHA-256 of the original: 41c5a3f81fdd614e8ff46e6ee047dcd011b8079e3832bf168fb4cc9e20794e15
+
+Selected numeric rows from subsection (2), with headings summarized below.
+The first two columns bound the greater of federal and Oregon AGI as a
+percentage of the poverty guideline (lower exclusive, upper inclusive).
+The next four columns are percentages by youngest qualifying person's
+January 1 age (under 3, 3–5, 6–12, 13 and older, subject to disability rules).
+
+150% 160% 50% 48% 45% 28%
+160% 200% 47% 45% 42% 25%
+280% 300% 4% 4% 4% 4%
+300% - 0% 0% 0% 0%
+
+Subsections (1)(c)–(d), (4) and (13), summarized. Limit the expenses to
+earned plus imputed income (lower spouse for joint), with ceilings of
+$12,000 for one or $24,000 for multiple qualifying people reduced by
+excludable IRC 129 benefits. No credit above 300%. Excess is refundable.
+Applicability note, 2015 Oregon Laws ch. 701 §5 as amended. Includes 2026
+(tax years starting from January 1, 2016 through December 31, 2027).
+
+Publisher: Internal Revenue Service
+Title: 2026 Instructions for Form 2441
+URL: https://www.irs.gov/pub/irs-prior/i2441--2026.pdf
+Fetched: 2026-12-16
+SHA-256 of the original: a0bc7b58bc41890c9b52dd73019cc9de0ae0519c8926c690d012b3557226781b
+
+Pages 4–5. Expense ceilings of $3,000 (one qualifying person) and $6,000
+(two or more) before excluded benefits. Line 8 percentage schedule,
+selected rows. Joint then other, each lower exclusive and upper inclusive.
+
+33,000 – 35,000 .40 33,000 – 35,000 .40
+43,000 – 150,000 .35 43,000 – 75,000 .35
