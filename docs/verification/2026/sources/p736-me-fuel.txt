@@ -1,0 +1,9 @@
+Title: Title 36, §1760: Exemptions
+URL: https://legislature.maine.gov/statutes/36/title36sec1760.html
+Fetched: 2026-12-17
+SHA-256 of the original: ac1aca6fea285635142366e86ec8db2e7c6623fc7bf73bacf694bf95eace3c7b
+Selected with scripts/fetch-source.ts, section 1760(8)(A).
+================================================================================
+
+8. Certain motor fuels. Sales of:
+A. Motor fuels upon which a tax at the maximum rate for highway use pursuant to Part 5 or a comparable tax of another state or a province of Canada has been paid; or [PL 2011, c. 548, §16 (AMD).]
