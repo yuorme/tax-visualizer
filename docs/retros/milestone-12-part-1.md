@@ -99,6 +99,10 @@ four on Complex PRs (#934 and #938) and two on generated-evidence PRs (#919 and 
 3. **Log every paired review as an experiment.** Added at the user's request after the cutoff.
    The #963 and #966 Sol xhigh + Astra high pairs ran after `astra-pair-01` closed and went untagged until
    back-filled. Tag each arm at dispatch in the [orchestrator rules](../agents/orchestrator.md).
+4. **Label issues and pull requests apart in reports.** Added at the user's request after the cutoff. Issues and
+   pull requests share one number sequence (PR #970 fixed issue #911; issue #974 followed PR #970), so a bare
+   number is ambiguous in status reports. For: reports name both kinds every turn and the user cannot tell them
+   apart. Against: `I#N` does not autolink on GitHub, so the rule covers reports to the user only.
 
 The user dropped a proposed research-pairing change (one reviewer each on #934 and #938, no missed defect) and
 restated pair staffing in [AGENTS.md](../../AGENTS.md#models-and-effort): Sol xhigh + Astra high, and a single

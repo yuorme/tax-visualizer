@@ -91,7 +91,8 @@ and check `gh pr list --json number,isDraft,headRefOid,updatedAt,comments` for p
 current-head verdict comment (both in a pair) and drafts untouched for a day; act on or report each.
 See [Worktree lifecycle](../../README.md#worktree-lifecycle). Follow AGENTS.md and [merge procedures](merge.md).
 
-Report to the user per issue: outcome, pull request, open blockers, anything waiting on them; keep it short.
+Report per issue, briefly: outcome, pull request, blockers, anything awaiting the user. Write I#N and PR#N in these
+reports; GitHub text keeps plain #N so it links.
 
 ## Running agents
 
