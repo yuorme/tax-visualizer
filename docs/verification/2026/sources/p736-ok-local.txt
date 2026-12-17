@@ -1,0 +1,46 @@
+Publisher: Oklahoma Tax Commission
+Title: Chapter 65, Sales and Use Tax, 2026
+URL: https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/rules-and-policies/agency-rules/2026/eme/EME%20Approved%20Version%20-%20Chapter%2065%20Sales%20and%20Use%20Tax%202026.pdf
+Fetched: 2026-12-16
+SHA-256 of the original: 0d8001f4ced7be4a96de67aa4020f839d7b8d4011be32f0a27f5747f6305c8e9
+PDF page 142 of 303, summary of OAC 710:65-13-180(a).
+Gasoline bearing the Oklahoma motor fuel excise is exempt from sales tax.
+
+Publisher: Tax Foundation
+Title: Oklahoma, 2027 State Tax Competitiveness Index
+URL: https://taxfoundation.org/state-tax-index/states/oklahoma/
+Fetched: 2026-12-16
+SHA-256 of the original: 23169d60d22b3f49c0925f7d391faf03a887e2fb9b5fe6bef0bc791ea0c6892a
+Oklahoma column, Individual Income Tax Rates
+Average Local Income Tax Rate | None
+
+Publisher: US Census Bureau
+Title: 2024 State and Local Government Finances, individual unit files
+URL: https://www2.census.gov/programs-surveys/gov-finances/tables/2024/2024_Individual_Unit_Files.zip
+Fetched: 2026-12-16
+SHA-256 of the original: 0967c4d30466593796acb26f2b30c1afb37b5b9a5de43766dc65e4ccc95bd89a
+24statetypepu.txt, FIPS 40, levels 1 combined, 2 state, 3 local.
+T40 individual income taxes, thousands of dollars.
+401 T40      4512503        0.00 24
+402 T40      4511353        0.00 24
+403 T40         1150        0.00 24
+
+2024FinEstDAT_07152026modp.txt, local T40 records, names from Fin_PID_2024.txt.
+402109133019T40        11092024R   CHOCTAW CITY
+402135173579T40          412024R   SALLISAW CITY
+
+Publisher: City of Choctaw, Oklahoma
+Title: Annual Financial Report, year ended June 30, 2024
+URL: https://core-docs.s3.us-east-1.amazonaws.com/documents/asset/uploaded_file/3417/choctaw/5572527/2025-04-15__FY_23_24_Audit_4.15.25.pdf
+Fetched: 2026-12-16
+SHA-256 of the original: 9bbb18acb7ea78bc6bd267e4ce1f8d56cdb82b3dd7b023b9e7a274175e7a5953
+PDF page 33, Statement of Activities. Tax categories and amounts in dollars.
+Sales and use 11,090,664. Property 122,953. Franchise and other 1,184,639. Hotel/motel 61,198.
+
+Publisher: City of Sallisaw, Oklahoma
+Title: Financial statements, year ended June 30, 2024
+URL: https://www.sallisawok.org/DocumentCenter/View/2065/Sallisaw-GASB-2024-FINAL-w-cover
+Fetched: 2026-12-16
+SHA-256 of the original: 5464d97b81b4fc67ec084db43cfe81816cebd271e30cb871152b69c7b6d2903c
+PDF page 17, Statement of Activities. Tax categories and totals in dollars.
+Sales 6,827,472. Other taxes 1,444,011.
