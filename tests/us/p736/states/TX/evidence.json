@@ -1,0 +1,155 @@
+{
+  "year": 2026,
+  "state": "TX",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "p736-hand",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "2025 Schedule A Optional State Sales Tax Tables, Texas 6.25% heading and family-size cells",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry forward the IRS cells. Use household size and wages after Section 125 and traditional deferrals plus pensions, gross Social Security and any excluded dependent-care benefits. Scale the selected cell by 8.20% / 6.25%.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "January 2026 state and weighted local table, Texas row, 8.20% combined"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "2025 ACS B25077, B25090 and B25082, FIPS 48, E001 totals",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use median home value times aggregate taxes paid divided by aggregate housing value. The taxes-paid benchmark incorporates bill relief already reflected in those payments. Renters pay zero direct property tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "VM-2, Texas row, rural and urban mileage by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "VM-4 sheets 1 and 2, Texas row, passenger-car and light-truck shares by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "DL-201, Texas row, 2024 licensed drivers"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "2023 car and light-truck vehicle counts, distance per vehicle and on-road motor gasoline consumption",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Weight 7.7 and 10.0 L/100 km by 9.871 million cars × 13,261 km and 11.506 million light trucks × 15,180 km. Round to 9.0 L/100 km and apply it to 2024 passenger miles per licensed driver with one driver per launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "January and July 2026, federal E4 = $0.184 and Texas D52 = $0.20 per gallon"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sc-tx-gasoline.txt",
+      "line": "Rates, $0.20 per gallon"
+    },
+    {
+      "fields": ["property"],
+      "file": "p672-tx-property.txt",
+      "line": "Residence Homestead and Age 65 or Older, Tax Code 11.13(b) and (c), $140,000 plus $60,000 school exemptions"
+    },
+    {
+      "fields": ["property"],
+      "file": "p771-tx-ceiling.txt",
+      "line": "School District Tax Limitation for Persons Age 65 or Older or Disabled, Section 11.26",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use a $300,000 homestead, a $900 current school ceiling from first qualification in 2025, no improvements, 10 school mills, and 6 mills of other levies without optional relief.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["state_income_tax", "county-income", "city-income"],
+      "file": "p4-sc-tx-field-guide.txt",
+      "line": "Taxes That Texas Does Not Levy, state and local income taxes absent"
+    },
+    {
+      "fields": ["tx-employee-payroll-zero"],
+      "file": "p4-sc-tx-ui.txt",
+      "line": "Unemployment Benefits Handbook, employer financing without a deduction from employee wages"
+    },
+    {
+      "fields": ["tx-employee-payroll-zero"],
+      "file": "p4-sc-tx-leave.txt",
+      "line": "Vacation and Sick Leave, no statutory private-sector paid leave requirement"
+    },
+    {
+      "fields": ["sales", "income_tax", "employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-kff.txt",
+      "line": "Worker Contributions, $1,672 average employee contribution for single coverage, used as the Section 125 launch input"
+    },
+    {
+      "fields": ["tx-employee-payroll-zero"],
+      "file": "p4-sc-leave-inventory.txt",
+      "line": "CRS September 2026 state temporary disability and paid family and medical leave program inventories"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p717-p505-worksheet-2-2.txt",
+      "line": "Pub. 505 Worksheet 2-2, taxable Social Security benefit calculation"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Rev. Proc. 2025-32, Sections 4.01 and 4.14, 2026 brackets and standard deductions"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-schedule-1a.txt",
+      "line": "2026 Schedule 1-A Part V, age, SSN and income requirements for the $6,000 enhanced senior deduction"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-tax-table.txt",
+      "line": "2026 Tax Table, $40,650 to $40,700 joint row gives $4,385 for the app's table comparison"
+    },
+    {
+      "fields": ["employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "2026 Pub. 15, employee Social Security at 6.2% and Medicare at 1.45%"
+    }
+  ],
+  "probes": [
+    {
+      "id": "TX/mfj-senior-working/owner",
+      "source": {
+        "file": "p771-tx-ceiling.txt",
+        "line": "Section 11.26, limit on annual school tax based on the first qualifying year"
+      },
+      "calculation": "School tax is min(($300,000 − $140,000 − $60,000) × 0.010, $900) = $900. Other units charge $300,000 × 0.006 = $1,800, for one $2,700 bill. Of $30,000 gross Social Security, $25,500 is taxable with $55,000 wages. The $33,850 standard and $6,000 enhanced deductions leave $40,650 taxable. Federal bracket tax is $2,480 + 12% × $15,850 = $4,382, and FICA is $55,000 × 7.65% = $4,207.50. Gross Social Security plus wages puts the couple in the two-person $80,000–$90,000 sales band. Sales are $987 × 8.20 / 6.25 = $1,294.944. FHWA passenger mileage is 270,378.2725 million / 19,543,658 drivers. Two drivers at 9.0 L/100 km use 1,058.703126 gallons, giving $194.8014 federal and $211.7406 Texas fuel tax. State and local income and state employee payroll are zero. Add each charge once.",
+      "signedUSD": 12990.986
+    },
+    {
+      "id": "TX/single/renter",
+      "source": {
+        "file": "p4-mw-irs-2025.txt",
+        "line": "Texas one-person $50,000–$60,000 and $60,000–$70,000 rows, $721 and $768"
+      },
+      "calculation": "The worker has $60,000 − $1,672 = $58,328 after the Section 125 premium. The one-person IRS sales amount is $721 × 8.20 / 6.25 = $945.9520. The next band’s $768 would add $61.6640, which the existing adjacent-cell test rejects even with a matching oracle digest. Federal taxable income is $58,328 − $16,100 = $42,228. Bracket tax is $1,240 + 12% × $29,828 = $4,819.36, and FICA is $58,328 × 7.65% = $4,462.092. At 529.351563 gallons, add $97.4007 federal and $105.8703 Texas fuel tax. Direct property, state and local income and state employee payroll are zero.",
+      "signedUSD": 10430.675
+    }
+  ],
+  "digest": "5056e597b5cf25a7ef1fedf149290129ad3ad8e1f212129926d4f7dbf18ad184"
+}

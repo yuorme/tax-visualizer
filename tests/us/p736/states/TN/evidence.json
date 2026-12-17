@@ -1,0 +1,146 @@
+{
+  "year": 2026,
+  "state": "TN",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "p736-hand",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "2025 Schedule A Optional State Sales Tax Tables, Tennessee 7.00% heading and family-size cells",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry forward the IRS cells. Use household size and wages after Section 125 and traditional deferrals plus pensions, gross Social Security and any excluded dependent-care benefits. Scale the selected cell by 9.61% / 7.00%.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "January 2026 state and weighted local table, Tennessee row, 9.61% combined"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "2025 ACS B25077, B25090 and B25082, FIPS 47, E001 totals",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use median home value times aggregate taxes paid divided by aggregate housing value. The taxes-paid benchmark incorporates bill relief already reflected in those payments. Renters pay zero direct property tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "VM-2, Tennessee row, rural and urban mileage by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "VM-4 sheets 1 and 2, Tennessee row, passenger-car and light-truck shares by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "DL-201, Tennessee row, 2024 licensed drivers"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "2023 car and light-truck vehicle counts, distance per vehicle and on-road motor gasoline consumption",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Weight 7.7 and 10.0 L/100 km by 9.871 million cars × 13,261 km and 11.506 million light trucks × 15,180 km. Round to 9.0 L/100 km and apply it to 2024 passenger miles per licensed driver with one driver per launch adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "January and July 2026, federal E4 = $0.184 and Tennessee D51 = $0.274 per gallon"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sc-tn-gas.txt",
+      "line": "Motor Fuel Taxes, $0.26 gasoline excise, $0.01 special privilege and $0.004 environmental assurance per gallon"
+    },
+    {
+      "fields": ["property"],
+      "file": "p771-tn-assessment.txt",
+      "line": "How to Calculate Your Tax Bill, 25% residential assessment ratio and county levy on assessed value",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply 22 mills to the 25% assessment of the assumed $300,000 senior residence in a locality without the freeze. Assume $45,000 prior household income for the state reimbursement screen.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p771-tn-freeze.txt",
+      "line": "Provisions, annual application and principal residence in a participating county or city"
+    },
+    {
+      "fields": ["property", "tn_elderly_property_tax_relief"],
+      "file": "p4-sc-tn-relief-2026.txt",
+      "line": "Page 2, Elderly. $38,470 maximum 2025 household income. Reimbursement reduces the signed total once when awarded."
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p4-sc-tn-constitution.txt",
+      "line": "Article II, Section 28, prohibition on state and local levies on salaries and wages"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-sc-tn-hall.txt",
+      "line": "General Overview, earned income outside Hall tax and repeal for tax years beginning January 1, 2021"
+    },
+    {
+      "fields": ["tn-employee-payroll-zero"],
+      "file": "p4-mw-ui-financing.txt",
+      "line": "Employee Taxes, worker contributions in Alaska, New Jersey and Pennsylvania"
+    },
+    {
+      "fields": ["tn-employee-payroll-zero"],
+      "file": "p4-sc-leave-inventory.txt",
+      "line": "CRS September 2026 state temporary disability and paid family and medical leave program inventories"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p717-p505-worksheet-2-2.txt",
+      "line": "Pub. 505 Worksheet 2-2, taxable Social Security benefit calculation"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Rev. Proc. 2025-32, Sections 4.01 and 4.14, 2026 brackets and standard deductions"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-schedule-1a.txt",
+      "line": "2026 Schedule 1-A Part V, age, SSN and income requirements for the $6,000 enhanced senior deduction"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-tax-table.txt",
+      "line": "2026 Tax Table, $40,650 to $40,700 joint row gives $4,385 for the app's table comparison"
+    },
+    {
+      "fields": ["employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "2026 Pub. 15, employee Social Security at 6.2% and Medicare at 1.45%"
+    }
+  ],
+  "probes": [
+    {
+      "id": "TN/single-senior-retired/owner",
+      "source": {
+        "file": "p4-sc-tn-relief-2026.txt",
+        "line": "Page 2, Elderly income limit and separate reimbursement"
+      },
+      "calculation": "The assumed bill is $300,000 × 25% × 0.022 = $1,650. The locality does not participate in the freeze and $45,000 of prior household income exceeds the $38,470 reimbursement limit, so the separate state refund is $0. Count the $1,650 bill once. The statewide ACS proxy used for other owners already reflects taxes paid. Current receipts are $20,000 pension and $24,000 gross Social Security. Half the benefits plus the pension gives $32,000. Half the $7,000 excess over the $25,000 base is $3,500 of taxable benefits. AGI of $23,500 is fully offset by $18,150 standard plus $6,000 enhanced deductions. No wages or income taxes remain. One person at $44,000 in the IRS sales table gives $898 × 9.61 / 7.00 = $1,232.8257. FHWA passenger mileage is 69,386.4626 million / 5,172,916 drivers. At 9.0 L/100 km, one driver uses 513.236561 gallons, giving $94.4355 federal and $140.6268 Tennessee fuel tax. Sum these charges and subtract the zero reimbursement once.",
+      "signedUSD": 3117.888
+    }
+  ],
+  "digest": "3a7bd19d7034775dab61a4879d1e98ddf369c5cc7d380f9983f56e4caf94a6fd"
+}
