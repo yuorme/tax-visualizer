@@ -14,6 +14,7 @@ import type {
 } from "../../contracts/stages.ts";
 import type { CoverageGap, Covered, Evidence, FilingStatus, ResolvedInput } from "../../contracts/values.ts";
 import type { FederalData } from "../../data/schema.ts";
+import { dcElectionRange } from "../defaults/resolve.ts";
 import { careEarnings, careExpenseLimit, deemedCareAdults, section21Expenses } from "../federal/care.ts";
 import { calculateFederal, calculateFederalProvisional } from "../federal/index.ts";
 import { CoverageError, covered, group, number, positive, program, rows } from "../federal/parameters.ts";
@@ -32,6 +33,7 @@ import {
   mississippiNewbornResidenceMateriality,
 } from "../state/base/regions/sc/other-bases.ts";
 import { repaymentDeductionGap } from "../state/base/repayments.ts";
+import { dcHouseholdElection } from "../state/credits/dc.ts";
 import {
   type CreditRegistry,
   createStateCreditCalculator,
@@ -731,6 +733,7 @@ function sameElectionOutcome(a: ScoredElection, b: ScoredElection): boolean {
 function resolveCareMonths(
   inputs: ElectionInputs,
   initial: ReturnType<typeof bestElection>,
+  recordMinimum?: (score: number) => void,
 ): ScoredElection | undefined {
   if (
     !["US-KS", "US-NE", "US-NM", "US-OH", "US-MD", "US-DC", "US-PA", "US-CA", "US-IA", "US-LA"].includes(
@@ -836,6 +839,7 @@ function resolveCareMonths(
     }
   }
   if (!common) return;
+  recordMinimum?.(least);
   if (initial.winner && sameElectionOutcome(initial.winner, common)) return initial.winner;
   // Report the higher total within tolerance, without presenting inferred pay or unsettled lines as filed.
   const additionalLines = { ...common.federal.additionalLines };
@@ -889,6 +893,12 @@ const nontaxableBenefitPath =
   /^filingUnit\.adults\[\d+\]\.(socialSecurityBenefits|railroadEquivalentBenefits)\.nontaxable$/;
 
 export function selectElection(inputs: Inputs): Covered<ScoredElection> {
+  if (inputs.data.jurisdiction === "US-DC")
+    return dcHouseholdElection(inputs, dcElectionRange(inputs.jurisdictionInputs), priceElection);
+  return priceElection(inputs);
+}
+
+function priceElection(inputs: Inputs, recordMinimum?: (score: number) => void): Covered<ScoredElection> {
   const property = propertyTaxForDeductions({ ...inputs, filingUnit: inputs.scenario.filingUnit });
   if (property.status === "incomplete") return property;
   const local = inputs.data.localIncome;
@@ -917,7 +927,7 @@ export function selectElection(inputs: Inputs): Covered<ScoredElection> {
       ["deemedEarningsMonths", "careExpenseBasis", "careTentativeCredit", "dependentCare"].includes(g.path),
     )
   ) {
-    const resolved = resolveCareMonths(electionInputs, initial);
+    const resolved = resolveCareMonths(electionInputs, initial, recordMinimum);
     if (resolved) return { status: "complete", value: resolved };
   }
   // A Virginia dependent can itemize away both income taxes. With no EITC,

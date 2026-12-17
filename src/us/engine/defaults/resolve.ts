@@ -1,6 +1,7 @@
 import { outsideWorkingAgeCoverage, overridesFor, parseScenario, type UsScenario } from "../../contracts/household.ts";
 import type {
   HouseholdDefaultsResolver,
+  JurisdictionInputs,
   JurisdictionInputsResolver,
   SharedHouseholdQuantities,
   WageBaseCalculator,
@@ -19,6 +20,7 @@ import { covered, group, program } from "../federal/parameters.ts";
 import {
   benefitStatements,
   benefitWorksheet,
+  missingDisabilityWages,
   seniorProgram,
   socialSecurityMaxTaxableRate,
 } from "../federal/seniors.ts";
@@ -310,6 +312,19 @@ function resolveTableSpending(
   };
 }
 
+// Payroll trials copy the shared quantities, then Schedule I and property trials copy the state
+// inputs. Keep their election extrema local to this calculation and out of saved scenarios.
+const dcRange = Symbol("DC election range");
+const newDcRange = (payroll: boolean) => ({ low: Infinity, high: -Infinity, payroll });
+type DcTrials = { [dcRange]?: ReturnType<typeof newDcRange> };
+export function dcElectionRange(inputs: JurisdictionInputs & DcTrials) {
+  return inputs[dcRange] ?? newDcRange(false);
+}
+
+function dcTrials(quantities: SharedHouseholdQuantities & DcTrials) {
+  return { [dcRange]: quantities[dcRange] ?? newDcRange(false) };
+}
+
 /** Inject P5's wage calculator to keep Section 125/401(k) rules in their owning module. */
 export function createHouseholdDefaultsResolver(calculateWageBases: WageBaseCalculator): HouseholdDefaultsResolver {
   return (raw, data, eligibleHomeSalesTax) => {
@@ -380,6 +395,10 @@ export function createHouseholdDefaultsResolver(calculateWageBases: WageBaseCalc
           );
     return {
       tenure: scenario.tenure,
+      ...(filingUnit.adults.some(
+        a => missingDisabilityWages(a) || (a.disabilityLine1h && !a.disabilityPayrollExempt),
+      ) &&
+        data.jurisdictions.some(j => j.jurisdiction === "US-DC") && { [dcRange]: newDcRange(true) }),
       housingSubsidyStatus: scenario.housingSubsidyStatus ?? "unknown",
       premiumPayer: {
         workerId: hasWages ? payer : null,
@@ -420,6 +439,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
   const propertyReliefAlreadyIncluded =
     overrides?.annualPropertyBill !== undefined && (overrides.propertyReliefAlreadyIncluded ?? true);
   const inputs = {
+    ...(data.jurisdiction === "US-DC" && dcTrials(quantities)),
     ...(overrides?.inCountyFips && { inCountyFips: overrides.inCountyFips }),
     ...(overrides?.inLakeResidentialCreditClaimed !== undefined && {
       inLakeResidentialCreditClaimed: overrides.inLakeResidentialCreditClaimed,
@@ -580,8 +600,12 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
       if (inputs.annualOwnerTax.status === "missing") return inputs;
       if (!needsDcNetBill(scenario.filingUnit, inputs)) {
         // Under the launch tolerance use a small gross bill as paid, including an explicit zero.
-        if (scenario.filingUnit.adults.some(outsideWorkingAgeCoverage) || overrides?.dcDisabledOwner)
-          inputs.propertyReliefAlreadyIncluded = true;
+        if (
+          !propertyReliefAlreadyIncluded &&
+          inputs.annualOwnerTax.status === "available" &&
+          (scenario.filingUnit.adults.some(outsideWorkingAgeCoverage) || overrides?.dcDisabledOwner)
+        )
+          return { ...inputs, propertyReliefAlreadyIncluded: true, dcGrossBill: inputs.annualOwnerTax.value };
         return inputs;
       }
       if (residence && !overrides?.dcDisabledOwner && quantities.tenure === "owner") {
