@@ -4,7 +4,8 @@
 The [collector assumption](../sources/p4-sa-local-assumptions.txt) prices a worker in the locality of residence
 for 52 chargeable weeks. Its $75,000 wage converts the bill to a percentage for the benchmark only.
 The [WV data](../../../../data/us/2026/south-atlantic/WV.yaml) now exposes the assumed weeks alongside
-the existing annual amounts. The statewide estimate remains subject to [#899](https://github.com/yuorme/tax-visualizer/issues/899).
+the existing annual amounts. The statewide estimate remains subject to
+[#899](https://github.com/yuorme/tax-visualizer/issues/899).
 
 ## Worker and week calculation
 
@@ -12,7 +13,8 @@ Use [Census place counts](../sources/p4-sa-census-places.txt), summing county pa
 numerator in resident-dollars is
 
 - 3 × (46,117 [Charleston](../sources/p4-sa-wv-charleston-text.txt#L266) +
-  2,678 [Madison](../sources/p4-sa-wv-madison.txt#L101) + 30,293 [Morgantown](../sources/p4-sa-wv-morgantown-agenda.txt#L15))
+  2,678 [Madison](../sources/p4-sa-wv-madison.txt#L101) +
+  30,293 [Morgantown](../sources/p4-sa-wv-morgantown-agenda.txt#L15))
 - plus 5 × 44,815 [Huntington](../sources/p4-sa-wv-huntington.txt#L24)
 - plus 2.50 × 28,593 [Parkersburg](../sources/p4-sa-wv-parkersburg-fee.txt#L129)
 - plus 2 × 25,680 [Wheeling](../sources/p4-sa-wv-wheeling.txt#L13)
@@ -37,7 +39,8 @@ whether the city line is F, zero or $1,200 at 1.5%.
 
 ## Independent launch and editor checks
 
-Use the [launch inputs](../../../../data/us/2026/publication/profiles.yaml), [IRS brackets](../sources/p4-fed-irs-inflation.txt),
+Use the [launch inputs](../../../../data/us/2026/publication/profiles.yaml),
+[IRS brackets](../sources/p4-fed-irs-inflation.txt),
 [IT-140 rates](../sources/p4-sa-wv-law.txt), and [regional worksheet sources and assumptions](p736-va-wv.md).
 The [new goldens](../../../../tests/us/p945/golden.json) give worker count, deductible income payment
 and signed USD for each launch key. The ordinary owner bill B is $176,300 × 604,135,300 ÷ 128,952,517,900.
@@ -66,11 +69,13 @@ Fuel per adult G is 12,864.725644287233 × 1.609344 × 0.09 ÷ 3.785411784 × (0
 | Single EITC | 1,759.58 → 1,775.00 | 1,226.62 → 1,242.04 |
 
 For the 58 editor comparisons apply each offered change separately to single $60,000 or joint
-$60,000 + $40,000. Rebuild spending, fuel and property with the [publisher worksheet](../../../../scripts/us/acceptance/worksheet.py).
+$60,000 + $40,000. Rebuild spending, fuel and property with the
+[publisher worksheet](../../../../scripts/us/acceptance/worksheet.py).
 Reprice the [WV table](../sources/p4-sa-fix-wv-tables.txt) at the $50 midpoint after $2,000 per person.
 The couple's $6,000 bill less 4% of $92,529 exceeds the $1,000 HEPTC cap in both bill edits.
 Take the larger of federal standard plus eligible gifts or itemized interest, property, larger of sales and
-income payment, gifts above 0.5% and medical above 7.5%. Use the [federal table and credits](../../../../tests/us/p736/states/VA/worksheet.py)
+income payment, gifts above 0.5% and medical above 7.5%. Use the
+[federal table and credits](../../../../tests/us/p736/states/VA/worksheet.py)
 on the resulting taxable income. Add 7.65% payroll before deferrals and the applicable local amounts.
 For example, two $10,000 traditional deferrals leave $72,529. The $64,525 WV midpoint gives $2,158.
 The federal $40,325 midpoint gives $4,343 − $400 − $4,400 = −$457. Add $7,078.4685 payroll,
@@ -109,9 +114,14 @@ and state worksheets, property amounts and credits, replacing only the municipal
 
 Re-export WV using the [pinned oracle](p736.md#reproduce-the-comparison) with US 2.162.1 and Core 3.39.0.
 Only 26 digests and 20 state/local remittance splits change. The split preserves the deductible total.
-Triage is unchanged. The preview below exits 1 with 30 complete returns, zero accepted, four raw credit
+Triage is unchanged. Across all 30 launch keys, combine the pinned federal and payroll lines with
+the [regional state reconstruction](p736-va-wv.md), sales, property, fuel and corrected fees. All
+30 totals agree within $15. The largest difference is +$3 on the working senior couple in each tenure
+from the federal table midpoint. All 58 editor totals agree to four decimals.
+The preview below exits 1 with 30 complete returns, zero accepted, four raw credit
 mismatches and no other blockers. [#899](https://github.com/yuorme/tax-visualizer/issues/899) owns keyed
-worksheet submission and independent credit review before [#736](https://github.com/yuorme/tax-visualizer/issues/736) activation.
+worksheet submission and independent credit review before
+[#736](https://github.com/yuorme/tax-visualizer/issues/736) activation.
 
 ```sh
 fnm exec --using=26 node --import tsx scripts/us/acceptance/batch.ts --exceptions WV
