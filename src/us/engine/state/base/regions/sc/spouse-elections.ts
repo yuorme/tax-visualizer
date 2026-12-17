@@ -1,5 +1,7 @@
+import kyItemized from "../../../../../../../data/us/2026/south-central/ky-itemized.json" with { type: "json" };
 import type { FilingUnit } from "../../../../../contracts/household.ts";
-import { decimalSum } from "../../../../wage-arithmetic.ts";
+import type { StateFilingStatus } from "../../../../../contracts/values.ts";
+import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { arkansasLowIncomeTax } from "../../../schedules/arkansas.ts";
 import { ScheduleGap } from "../../../schedules/parameters.ts";
 import {
@@ -299,23 +301,43 @@ function kentuckyColumns(context: BaseRuleContext, resident: ReturnType<typeof r
   }));
 }
 
+// One Kentucky Schedule A applies §170 before allocating deductions to Form 740 columns.
+function kentuckyItemized({ input, repaymentItemization }: BaseRuleContext, agi: number) {
+  const { charity } = kyItemized;
+  const gifts = amount(input.quantities.annualCharitableGifts, "gifts");
+  const base = Math.max(0, agi);
+  const ceiling = decimalProduct(base, charity.cashCeilingRate);
+  const floor = decimalProduct(base, charity.floorRate);
+  const allowed = Math.round(Math.max(0, decimalSum(Math.min(gifts, ceiling), -floor)));
+  const interest = Math.round(amount(input.quantities.annualMortgageInterest, "mortgage"));
+  return (repaymentItemization ?? 0) + interest + allowed;
+}
+
+function kentuckyLimitedDeduction(total: number, agi: number, status: StateFilingStatus) {
+  const { limitation } = kyItemized;
+  const excess = Math.max(0, agi - limitation.threshold[status]);
+  return total - Math.round((Math.min(total, excess) * limitation.numerator) / limitation.denominator);
+}
+
 export const kentucky = fixedCandidates(context => {
   const { input, program, options } = context;
   requireElection(input.elections.state, ["standard", "itemized"]);
   const p = program.params;
   const resident = program.program === "ky-resident-base-v2" ? residentIncome(context) : undefined;
   const income = resident?.income ?? wageIncome(input);
-  const deduction =
-    input.elections.state === "standard"
-      ? number(p, "standard-deduction-per-return", "USD/year")
-      : (context.repaymentItemization ?? 0) +
-        Math.round(amount(input.quantities.annualMortgageInterest, "mortgage")) +
-        Math.round(amount(input.quantities.annualCharitableGifts, "gifts"));
-  if (options.filing !== "separate-on-one-return") {
+  const split = options.filing === "separate-on-one-return";
+  const columns = split && resident ? kentuckyColumns(context, resident) : undefined;
+  // Form 740 line 9 is rounded by column on a combined separate return.
+  const agi = columns ? columns[0].income + columns[1].income : income.adjustedGrossIncome;
+  const itemized = input.elections.state === "itemized" ? kentuckyItemized(context, agi) : undefined;
+  if (!split) {
+    const deduction =
+      itemized === undefined
+        ? number(p, "standard-deduction-per-return", "USD/year")
+        : kentuckyLimitedDeduction(itemized, agi, input.filingUnit.filingStatus);
     const base = makeBase(input, { ...income, deduction, exemptions: exemption(context) });
     return [{ ...base, filingStatus: base.filingStatus === "head-of-household" ? "single" : base.filingStatus }];
   }
-  const columns = resident && kentuckyColumns(context, resident);
   const incomes = columns?.map(c => c.income) ?? reconciledSpouseIncomes(input, income.adjustedGrossIncome);
   // Status 2 tests income before the per-recipient Schedule M subtractions.
   if (!(columns ? columns.every(c => c.hasIncome) : bothHaveIncome(input)))
@@ -324,17 +346,12 @@ export const kentucky = fixedCandidates(context => {
       "Kentucky combined separate filing requires both spouses to have income",
     );
   const total = incomes.reduce((sum, agi) => sum + Math.max(0, agi), 0);
-  if (input.elections.state === "itemized" && deduction > 0 && total === 0)
-    throw new UnavailableSpouseSplit(
-      "deductionAllocation",
-      "Kentucky needs actual payment ownership when both AGI columns round to zero",
-    );
-  const shares = incomes.map(agi =>
-    input.elections.state === "standard"
-      ? number(p, "separate-combined-standard-per-spouse", "USD/year")
-      : deduction > 0
-        ? Math.round((deduction * Math.max(0, agi)) / total)
-        : 0,
-  );
+  // 103 KAR 17:020 §3: each column applies §68 to its own rounded Schedule A share.
+  const shares = incomes.map(agi => {
+    if (itemized === undefined) return number(p, "separate-combined-standard-per-spouse", "USD/year");
+    if (agi <= 0) return 0;
+    const share = Math.round((itemized * agi) / total);
+    return kentuckyLimitedDeduction(share, agi, "married-filing-separately");
+  });
   return splitBases(context, incomes, requireAllocation(options, shares, true));
 });
