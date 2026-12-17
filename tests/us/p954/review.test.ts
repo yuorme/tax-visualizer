@@ -1,10 +1,112 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { format } from "node:util";
+
+import type { UsScenario } from "../../../src/us/contracts/household.ts";
+import { calculateFederalPayroll } from "../../../src/us/engine/federal/index.ts";
+import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateBase, stateBaseCandidates } from "../../../src/us/engine/state/base/index.ts";
-import { federalLines } from "../../../src/us/engine/state/base/shared.ts";
-import { complete, incomplete } from "../p414-south-central/production.ts";
-import { careEndpoint, careOwner, data, filed, filedCare, options, owner, settle } from "./returns.ts";
+import { federalLines, makeBase } from "../../../src/us/engine/state/base/shared.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
+import { marylandLocalTaxes } from "../../../src/us/engine/state/credits/regions/sa/maryland-local.ts";
+import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
+import { complete as covered, inputFor } from "../p6a-sa/helpers.ts";
+import { child, complete, household, incomplete, year } from "../p414-south-central/production.ts";
 import golden from "./review.json" with { type: "json" };
+
+const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-MD") };
+const options = { federalData: year.federal };
+const credits = createStateCreditCalculator(options);
+
+function owner(wages: number[]) {
+  const joint = wages.length === 2;
+  const s = household("US-MD", {
+    wages,
+    tenure: "owner",
+    status: joint ? "married-filing-jointly" : "single",
+    dependents: joint ? [child(5)] : [],
+    overrides: { annualPropertyBill: 0, marylandLocality: joint ? "montgomery" : "allegany" },
+  });
+  s.filingUnit.adults[0].age = 70;
+  return s;
+}
+
+function filed(s: UsScenario, preliminary: boolean, agi: number, additionalLines: Record<string, number> = {}) {
+  const input = inputFor({
+    jurisdiction: "US-MD",
+    preliminary,
+    wages: s.filingUnit.adults.map(a => a.grossAnnualWages),
+  });
+  input.data = data.jurisdictions[0];
+  input.filingUnit = s.filingUnit;
+  input.jurisdictionInputs.marylandLocality = s.homeOverrides?.marylandLocality;
+  const federal = federalLines(input);
+  Object.assign(federal, { adjustedGrossIncome: agi, earnedIncomeCredit: 0, netIncomeTax: 0, additionalLines });
+  return input;
+}
+
+// These filed returns have no property, spending, fuel or state payroll charges.
+function settle(input: ReturnType<typeof filed>, base = covered(calculateStateBase(input, options))[0]) {
+  const schedule = covered(calculateStateSchedule({ ...input, base }));
+  const stage = { ...input, base, schedule };
+  const state = marylandLocalTaxes(stage, year.federal, covered(credits(stage)));
+  const local = state.returnLines.countyIncomeTax + state.returnLines.cityIncomeTax;
+  const payroll = calculateFederalPayroll({ ...input, data: year.federal }).reduce((sum, line) => {
+    assert.ok(line.amount !== undefined);
+    return sum + line.amount;
+  }, 0);
+  const net =
+    payroll + federalLines(input).netIncomeTax + state.netIncomeTax + local - (state.localSupplement?.amount ?? 0);
+  return { base, state, local, annual: (Math.sign(net) * Math.round(Math.abs(net) * 100)) / 100 };
+}
+
+function careOwner(ira = 0) {
+  const row = golden.joint;
+  const s = owner([row.wages[0] + ira, row.wages[1]]);
+  s.filingUnit.adults[0].socialSecurityBenefits = row.benefits;
+  s.filingUnit.dependentCare = {
+    persons: [{ personId: "child-5", ageAtCare: 5, netExpenses: row.expenses }],
+  };
+  return s;
+}
+
+function filedCare(preliminary: boolean, ira = 0) {
+  const row = golden.joint;
+  const input = filed(careOwner(ira), preliminary, row.agi, {
+    careExpenseBasis: row.expenses,
+    dependentCareCredit: row.federalCare,
+  });
+  const federal = federalLines(input);
+  federal.earnedIncomeCredit = row.federalEic;
+  federal.netIncomeTax = row.federalNet;
+  federal.taxBeforeCredits = row.federalCare;
+  return input;
+}
+
+// Supply each hand-computed Worksheet 13D endpoint directly to the schedule,
+// credits and county stages. The base input has no field for payer shares.
+function careEndpoint(input: ReturnType<typeof filed>, below: boolean, line14: number) {
+  const care = federalLines(input).additionalLines.careExpenseBasis;
+  const benefits = input.filingUnit.adults[0].socialSecurityBenefits?.taxable ?? 0;
+  const subtractions = Math.round(benefits) + care + line14;
+  const base = makeBase(
+    input,
+    {
+      adjustedGrossIncome: Math.round(federalLines(input).adjustedGrossIncome) - subtractions,
+      additions: 0,
+      subtractions,
+      deduction: 6850,
+      exemptions: 10600,
+    },
+    {
+      belowFilingThreshold: Number(below),
+      filingThreshold: 33850,
+      dependentCareSubtraction: care,
+      twoIncomeSubtraction: line14,
+    },
+  );
+  return settle(input, base);
+}
 
 function missingGross(input: ReturnType<typeof filed>) {
   for (const result of [calculateStateBase(input, options), stateBaseCandidates(input, options)]) {
@@ -156,4 +258,88 @@ test("MD missing gross checks the payer uncertainty even when the largest subtra
   const input = filed(s, false, 20450, { careExpenseBasis: 2000, dependentCareCredit: 0 });
   Object.assign(federalLines(input), { earnedIncomeCredit: 3993, taxBeforeCredits: 0, netIncomeTax: -5693 });
   missingGross(input);
+});
+
+// Reproduce the review on either revision with the same inputs. See p954-md-filing.md.
+test("MD review replay agrees across filed passes", t => {
+  function report(...values: unknown[]) {
+    if (process.env.MD_REPLAY) t.diagnostic(format(...values));
+  }
+
+  function result(input: ReturnType<typeof filed>) {
+    const base = calculateStateBase(input, options);
+    return base.status === "complete" ? settle(input, base.value[0]).annual : base.gaps.map(g => g.path).join();
+  }
+
+  function household(s: ReturnType<typeof owner>) {
+    const { tax, incomeTax } = calculateHousehold(s, data).results[0];
+    if (incomeTax.status === "incomplete") return incomeTax.gaps.map(g => g.path).join();
+    return tax.status === "complete" ? tax.netYearlyTax.toFixed(2) : tax.gaps.map(g => g.path).join();
+  }
+
+  function filedRows(preliminary: boolean) {
+    const rows = [];
+    for (const row of golden.filed) {
+      const s = owner([row.wages]);
+      s.filingUnit.adults[0].socialSecurityBenefits = { gross: 24000, taxable: 2000, nontaxable: 22000 };
+      const input = filed(s, preliminary, 19000);
+      const omitted = result(input);
+      federalLines(input).additionalLines = { federalGrossIncome: row.gross };
+      rows.push(["Allegany", row.wages, { omitted, supplied: result(input) }]);
+    }
+    for (const ira of [0, 1]) {
+      const input = filedCare(preliminary, ira);
+      const omitted = result(input);
+      const federal = federalLines(input);
+      federal.additionalLines = { ...federal.additionalLines, federalGrossIncome: golden.joint.agi + ira };
+      rows.push([
+        "Montgomery IRA",
+        ira,
+        {
+          omitted,
+          supplied: result(input),
+          endpoints: [0, 1200].map(line => careEndpoint(input, ira === 0, line).annual),
+        },
+      ]);
+    }
+    return rows;
+  }
+
+  const first = filedRows(true);
+  const last = filedRows(false);
+  assert.deepEqual(first, last);
+  for (const row of first) report("preliminary", ...row);
+  for (const row of last) report("final", ...row);
+
+  const original = careOwner();
+  original.filingUnit.adults[0].socialSecurityBenefits = { gross: 24000, taxable: 6924.5, nontaxable: 17075.5 };
+  report("Montgomery original input", household(original), "Worksheet 1 input", household(careOwner()));
+
+  for (const kind of [undefined, "unclassified", "railroad", "ordinary"] as const) {
+    const s = owner([golden.pension.wages]);
+    const adult = s.filingUnit.adults[0];
+    adult.annualQualifyingPension = golden.pension.pension;
+    if (kind) adult.mdPension = kind;
+    report(
+      "Allegany pension",
+      kind ?? "omitted",
+      household(s),
+      ...[true, false].map(preliminary => result(filed(s, preliminary, 18150))),
+    );
+  }
+
+  // Read-only controls for the separately tracked above-floor payer question.
+  for (const care of [801, 2000]) {
+    const s = careOwner(1);
+    s.filingUnit.adults[0].socialSecurityBenefits = { gross: 24000, taxable: 7572.5, nontaxable: 16427.5 };
+    s.filingUnit.dependentCare = { persons: [{ personId: "child-5", ageAtCare: 5, netExpenses: care }] };
+    const input = filed(s, false, 41422.5, { careExpenseBasis: care, dependentCareCredit: 156 });
+    Object.assign(federalLines(input), { earnedIncomeCredit: 2787, taxBeforeCredits: 156, netIncomeTax: -4487 });
+    report(
+      "No IRA, care",
+      care,
+      household(s),
+      [2000 - care, 1200].map(line => careEndpoint(input, false, line).annual),
+    );
+  }
 });

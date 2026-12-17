@@ -146,7 +146,7 @@ tax and the care refund is zero because that tax exceeds $50.
 | $0 | $14,399 | $630 | $624 | $349 | −$2,870.48 | $1,033 |
 | $1,200 | $13,199 | $573 | $681 | $381 | −$2,959.48 | $944 |
 
-The [endpoint helper](../../../../tests/us/p954/returns.ts) supplies each line 14 to the schedule and
+The [endpoint helper](../../../../tests/us/p954/review.test.ts) supplies each line 14 to the schedule and
 credit stages because the household input has no payer field. The tests independently assert the gap
 on the unresolved return. In a second probe with $33,850 wages, no benefits and $13,400 deductions,
 the larger subtraction alone would hide the risk. Taxable income ranges from zero to $1,000, changing
@@ -171,11 +171,15 @@ set -eu
 old=$(mktemp -d)
 git archive e77e2b48 src scripts tests/us data package.json tsconfig.json | tar -x -C "$old"
 ln -s "$PWD/node_modules" "$old/node_modules"
-cp tests/us/p954/returns.ts tests/us/p954/replay.ts tests/us/p954/review.json "$old/tests/us/p954/"
+cp tests/us/p954/review.test.ts tests/us/p954/review.json "$old/tests/us/p954/"
+replay_maryland_review() {
+  MD_REPLAY=1 fnm exec --using=26 node --import tsx --test \
+    --test-name-pattern='MD review replay' tests/us/p954/review.test.ts
+}
 echo e77e2b48
-(cd "$old" && fnm exec --using=26 node --import tsx tests/us/p954/replay.ts)
+(cd "$old" && replay_maryland_review)
 echo current
-fnm exec --using=26 node --import tsx tests/us/p954/replay.ts
+replay_maryland_review
 fnm exec --using=26 node --import tsx --test --test-isolation=none tests/us/p954/*.test.ts
 ```
 
