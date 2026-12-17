@@ -1,0 +1,10 @@
+Title: NJ Treasury gasoline tax components, December 1, 2026
+URL: https://www.nj.gov/treasury/news/2026/12012026.shtml
+Fetched: 2026-12-17
+SHA-256 of the original: 4dbef6a33650f0d0f2cddb5b84c6c3d9be638111a8f20e37b4c1dc39fb214faa
+What is generally called the "gas tax" or the "highway fuels tax" is actually two separate taxes on gasoline and diesel fuel - the Motor Fuels Tax and the PPGRT.
+
+Under the formula explicitly outlined in Chapter 7, the PPGRT rate will decrease on January 1, 2027 from 38.6 cents to 37.6 cents for gasoline and from 42.6 cents to 41.6 cents for diesel fuel. When combined with the Motor Fuels Tax, which is fixed at 10.5 cents for gasoline and 13.5 cents for diesel fuel, the total tax rates that motorists will pay for gasoline and diesel fuel will be 48.1 cents and 55.1 cents, respectively.
+FY2025 | $0.449 | $0.026
+FY2026 | $0.491 | $0.042
+FY2027 | $0.481 | $(0.010)

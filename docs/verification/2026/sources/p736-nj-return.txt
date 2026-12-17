@@ -1,0 +1,148 @@
+Title: 2026 NJ-1040 resident instructions, selected lines and rate schedules
+URL: https://www.nj.gov/treasury/taxation/pdf/current/1040i.pdf
+Fetched: 2026-12-17
+SHA-256 of the original: e7128095ef267599c4b09904b1824d1601e4174cc4b3a4519ad60141d3d95dc4
+Publication date modified: 2026-11-18
+--- PDF page 6 of 70 ---
+Rounding
+Instead of making dollars-and-cents entries on your return, you
+can round and use whole dollar amounts. If you round, do so
+for all lines, and enter “00” after the decimal for cents.
+Round amounts of 50 cents or more up to the next whole dol-
+lar. For example, $26.78 becomes $27.00.
+Round amounts of less than 50 cents down to the next whole
+dollar. For example, $13.45 becomes $13.00.
+Round the total, not the amounts used to calculate the total.
+For example, the sum of $13.45 and $46.24 is $59.69, which
+becomes $60.00.
+--- PDF page 10 of 70 ---
+• Employer and employee contributions to 401(k) Plans up
+to the federal limit (but not federal Thrift Savings Funds)
+• Some benefits received from certain employer-provided
+cafeteria plans (but not salary reduction or premium con-
+version plans). See Technical Bulletin TB-39.
+• New Jersey Property Tax Relief Benefits
+--- PDF page 11 of 70 ---
+Line 15 – Wages, Salaries, Tips, etc.
+Enter the total of State wages, salaries, tips, bonuses, commis-
+sions, etc., from all employment both inside and outside New
+Jersey. Take the amount from box 16 of your W-2 (see sample
+below). Include all payments whether in cash, benefits, digital
+assets, or property.
+If you were employed outside New Jersey, you may need to
+adjust your wages to reflect New Jersey tax law. For example,
+if you had a Section 125 cafeteria plan that is taxable for New
+Jersey purposes but is not included in box 16 of your W-2, you
+must add that amount back into your State wages.
+Retirement Plans. Under New Jersey law, contributions to
+retirement plans (other than 401(k) Plans) are included in State
+wages on the W-2 in the year the wages are earned. This may
+cause your State wages (box 16) to be higher than your federal
+wages (box 1).
+--- PDF page 43 of 70 ---
+Line 56 – Property Tax Credit
+If you met the eligibility requirements on page 25 and you re-
+ceive a greater benefit from the Property Tax Credit, enter $50
+($25 if married, filing separately). Do not claim a credit if you
+claimed the Property Tax Deduction on line 41 or your income
+is under the filing threshold.
+--- PDF page 44 of 70 ---
+Line 58 – New Jersey Earned Income Tax
+Credit (NJEITC)
+This is a credit for certain taxpayers who work and have
+earned income. It reduces the amount of tax you owe and can
+give you a refund.
+The NJEITC is 40% of the federal EIC.
+If you claimed and were allowed a federal earned income
+credit (EIC), enter 40% of your federal EIC amount. If you
+were a part-year resident, you must prorate your federal EIC
+amount by the number of months you were a New Jersey
+resident.
+If you were at least 18 years old, you may be eligible for an
+NJEITC even if you did not meet the age requirement for a
+federal EIC. The maximum age limit has been eliminated.
+--- PDF page 45 of 70 ---
+Worksheet J
+Child and Dependent Care Credit
+1. Enter your federal credit for child and dependent care expenses ............................. 1.
+2. Enter your taxable income from line 42, NJ-1040
+If blank, enter zero ....................................................... 2.
+3. Enter the percentage below based on the amount on line 2
+If line 2 is Enter %
+$30,000 or less 50%
+Over $30,000 but not over $60,000 40%
+Over $60,000 but not over $90,000 30%
+Over $90,000 but not over $120,000 20%
+Over $120,000 but not over $150,000 10%
+Over $150,000 not eligible 3. %
+4. Multiply line 1 by the percentage on line 3. Also enter this amount on
+line 64, NJ-1040. Part-year residents see page 44. .................................................. 4.
+(Keep for your records)
+--- PDF page 46 of 70 ---
+Line 64 – Child and Dependent Care
+Credit
+The Child and Dependent Care Credit is available to certain
+taxpayers who have earned income and paid someone to care
+for a qualifying person so they can work or look for work.
+Use Worksheet J on page 43 to calculate the amount of your
+credit.
+Line 65 – New Jersey Child Tax Credit
+If your taxable income is $80,000 or less, you are eligible for
+a credit for each dependent who is age 5 or younger on the last
+day of the tax year. If your filing status is married filing sepa-
+rately, you are not eligible for this credit.
+The New Jersey Child Tax Credit increased
+for Tax Year 2026.
+Calculating your credit
+1. Enter your taxable income from
+line 42, NJ-1040. If blank, enter zero.
+2. If line 1 is: Enter:
+$30,000 or less $ 1,250
+Over Not over
+$30,000 $40,000 $ 1,000
+$40,000 $50,000 $ 750
+$50,000 $60,000 $ 500
+$60,000 $80,000 $ 250
+3. Enter the number of dependents claimed
+on lines 10 and 11, NJ-1040 who were
+age 5 or younger on the last day of the
+tax year (born 2021 or later). Also enter
+this number in the box provided at
+line 65, NJ-1040.
+4. Multiply line 2 by line 3. Also enter this
+amount on line 65, NJ-1040. Part-year
+residents see below.
+--- PDF page 65 of 70 ---
+
+632026 N J -1040 Tax Rate Schedules
+New Jersey Tax Rate Schedules
+2026
+FILING STATUS: Single Table A
+Married/CU partner, filing separate return
+STEP 1 STEP 2 STEP 3
+Enter Multiply
+If Taxable Income (Line 42) is: Line 42 Line 42 by: Subtract Your Tax
+Over But not over
+$ 0 $ 20,000  .014 = – $ 0 =
+$ 20,000 $ 35,000  .0175 = – $ 70.00 =
+$ 35,000 $ 40,000  .035 = – $ 682.50 =
+$ 40,000 $ 75,000  .05525 = – $ 1,492.50 =
+$ 75,000 $ 500,000  .0637 = – $ 2,126.25 =
+$ 500,000 $ 1,000,000  .0897 = – $ 15,126.25 =
+$ 1,000,000 and over  .1075 = – $ 32,926.25 =
+FILING STATUS: Married/CU couple, filing joint return Table B
+Head of household
+Qualifying widow(er)/surviving CU partner
+STEP 1 STEP 2 STEP 3
+Enter Multiply
+If Taxable Income (Line 42) is: Line 42 Line 42 by: Subtract Your Tax
+Over But not over
+$ 0 $ 20,000  .014 = – $ 0 =
+$ 20,000 $ 50,000  .0175 = – $ 70.00 =
+$ 50,000 $ 70,000  .0245 = – $ 420.00 =
+$ 70,000 $ 80,000  .035 = – $ 1,154.50 =
+$ 80,000 $ 150,000  .05525 = – $ 2,775.00 =
+$ 150,000 $ 500,000  .0637 = – $ 4,042.50 =
+$ 500,000 $ 1,000,000  .0897 = – $ 17,042.50 =
+$ 1,000,000 and over  .1075 = – $ 34,842.50 =
+Printed on Recycled Paper
