@@ -1,0 +1,161 @@
+{
+  "year": 2026,
+  "state": "SD",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "p736-hand",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Schedule A optional sales-tax table, South Dakota 4.20% heading and family-size cells",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the IRS cell for launch household size and income, including nontaxable Social Security, and multiply by the January 2026 combined rate divided by the 4.20% heading rate.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "January 2026, South Dakota row, 4.20% state plus 1.91% weighted local equals 6.11% combined"
+    },
+    {
+      "fields": ["sales", "state_income_tax", "county-income", "city-income"],
+      "file": "p4-mw-sd-guide.txt",
+      "line": "July 2026 Sales and Use Tax Guide p. 4, zero state personal income tax and the local tax inventory",
+      "estimate": {
+        "estimated": true,
+        "derivation": "The guide establishes a zero state personal income tax. Use zero county and city wage tax for ordinary launch employment based on its municipal tax inventory.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "2025 ACS B25077, B25090 and B25082, FIPS 46",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the median owner value times aggregate taxes paid divided by aggregate owner value for ordinary owners. Renters have zero direct property tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p771-sd-freeze-limits.txt",
+      "line": "Assessment Freeze for the Elderly and Disabled, 2026 income and value limits, residence and occupancy tests",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the p771 approved freeze roll for senior owners. Assume ten years of residence, full-year occupancy, $35,000 prior income and a $230,000 current value. Apply 15 mills to the $180,000 frozen value. No municipal reduction.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p414-sd-property-2027.txt",
+      "line": "DOR property tax changes, 2026 assessment changes first affect taxes paid in 2027"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p771-sd-refund.txt",
+      "line": "2026 refund FAQ p. 1, prior-year residence, age or disability, household income and 2026 payment date",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use $35,000 of prior household income for the senior launch profiles. This exceeds both $17,215 and $23,265 caps, so both tenures have zero sales refund regardless of prior age or disability. Other launch profiles have zero eligible claim.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["sales", "property"],
+      "file": "p596-sd-sb21.txt",
+      "line": "SB 21, Chapter 10-45A retail sales refund and repeal of the separate Chapter 10-18A property refund"
+    },
+    {
+      "fields": ["sd-other-worker-payroll"],
+      "file": "p4-mw-ui-financing.txt",
+      "line": "Employee Taxes, employer financing and the states with employee UI contributions",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use zero employee UI and zero other state employee premiums under the launch payroll inventory.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sd-other-worker-payroll"],
+      "file": "p4-mw-leave-inventory.txt",
+      "line": "CRS state-run family leave, medical leave and temporary disability insurance inventory"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "VM-2, South Dakota row, rural and urban annual travel by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "VM-4 sheets 1 and 2, South Dakota row, passenger-car and light-truck shares by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "DL-201, South Dakota row, 697,440 licensed drivers in 2024"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "2023 fleet counts, annual distance travelled and gasoline consumption for cars and light trucks",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 9.0 L/100 km from distance-weighted car and light-truck consumption, one driver per launch adult and full pass-through of upstream fuel fees.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "January and July 2026 schedules, federal gasoline E4 and South Dakota B50–D50, $0.28 excise plus $0.02 inspection fee per gallon"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Rev. Proc. 2025-32 §4.01 Table 1 joint rate schedule and §4.14 standard deduction"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-standard-deduction.txt",
+      "line": "2026 additional amount for age or blindness, $1,650 for a married individual"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-schedule-1a.txt",
+      "line": "Part V lines 37–44, enhanced senior deduction and joint phaseout"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p791-irs-915.txt",
+      "line": "Worksheet 1, taxable Social Security and the joint $32,000 base and $44,000 adjusted base"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-tax-table.txt",
+      "line": "IRS tax table, $40,650–$40,700 married filing jointly row, $4,385"
+    },
+    {
+      "fields": ["employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "2026 employee rates, 6.2% Social Security and 1.45% Medicare"
+    }
+  ],
+  "probes": [
+    {
+      "id": "SD/mfj-senior-working/owner",
+      "source": {
+        "file": "p771-sd-freeze-limits.txt",
+        "line": "Assessment Freeze for the Elderly and Disabled, prior income and assessed value limits"
+      },
+      "calculation": "The couple has $55,000 wages with zero premiums and $30,000 gross Social Security. Provisional income is $70,000 and taxable benefits reach 85% × $30,000 = $25,500. AGI of $80,500 less $32,200 joint standard, $1,650 for one senior and $6,000 enhanced leaves $40,650. The federal rate schedule gives $2,480 + 12% × ($40,650 − $24,800) = $4,382. The tax table gives $4,385. FICA is $55,000 × (6.2% + 1.45%) = $4,207.50. The $85,000 sales-table income includes all Social Security. The two-person IRS cell of $974 × 6.11 / 4.20 gives $1,416.9381. The $35,000 prior income exceeds both the $17,215 single and $23,265 household sales refund limits, so neither tenure subtracts a refund. On the approved senior roll it falls below the $66,885 household freeze limit. The $230,000 current value is below $514,500. Use $180,000 frozen value × 15 mills = $2,700. The $750 reduction is already in that bill. FHWA gives 8,838.7370 million passenger miles across 697,440 drivers. For two adults at 9.0 L/100 km, 969.821082 gallons × $0.184 and × $0.30 gives $178.4471 federal and $290.9463 state fuel. State and local income taxes and state employee premiums are zero. Add the charges for $13,175.8315 on the rate schedule or $13,178.8315 with the tax table. The renter owes $10,475.8315 on the rate schedule with zero direct property tax and zero refund.",
+      "signedUSD": 13175.8315
+    }
+  ],
+  "digest": "983d10cbb6cb6b6fd687c25d628a4af93a45b94c7486cef6da05bff69266b728"
+}
