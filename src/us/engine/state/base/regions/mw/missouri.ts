@@ -1,6 +1,6 @@
 import { program as federalProgram } from "../../../../federal/parameters.ts";
 import { calculateFederalPayroll } from "../../../../federal/payroll.ts";
-import { decimalSum } from "../../../../wage-arithmetic.ts";
+import { decimalSum, totalIncomeWages } from "../../../../wage-arithmetic.ts";
 import { createStateCreditCalculator } from "../../../credits/index.ts";
 import { calculateFederalSubtraction, missouriPremiumAdjustments } from "../../../federal-deduction/index.ts";
 import { roundPercent, roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
@@ -70,11 +70,15 @@ const classifiedBase: StateBaseRuleWithCandidates["calculate"] = context => {
     // MO-A worksheet lines 1 and 2 transfer Schedule A lines 5d (total taxes) and 5a (income tax) separately.
     const taxes = Math.round(incomeTax + propertyTax(input));
     const paid = Math.round(incomeTax);
+    // MO-A retains the city withholding from Schedule A. Only an explicit rate is on gross pay.
+    const rate = input.jurisdictionInputs.cityEffectivePercentOfGross;
     const cityEarnings =
       paid > 0
         ? roundShare(
-            input.workers.reduce((sum, w) => sum + w.grossAnnualWages, 0),
-            amount(input.jurisdictionInputs.cityEffectivePercentOfGross, "cityEffectivePercentOfGross"),
+            rate.status === "available" && rate.origin === "Default"
+              ? totalIncomeWages(input.workers)
+              : decimalSum(...input.workers.map(w => w.grossAnnualWages)),
+            amount(rate, "cityEffectivePercentOfGross"),
             100,
           )
         : 0;
