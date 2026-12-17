@@ -18,6 +18,8 @@ Before you start:
   Reviewers rely on CI for that head. Reserve a [host slot](dispatch.md#local-validation) for full local suites.
 - Local US checks skip browser specs. CI runs them. Run `npm run e2e:country-links` pre-push only if UI changes need it.
 - For US engine changes, follow the [US engine checklist](us-engine.md) before opening the pull request.
+- For #736 sign-off, combine each editor propagation check with an independent calculation or bound for the
+  edited signed annual total in each applicable tenure. Hold the state if the error could exceed $15.
 
 While working:
 - Keep amounts, rates and thresholds in `data/years/`, never in code. Add sources; mark estimates `estimated: true`.
