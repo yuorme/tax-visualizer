@@ -1,0 +1,78 @@
+Title: Stockport
+URL: https://www.ritaohio.com/municipalities/Home/MemberPage?id=719
+Fetched: 2026-12-02
+SHA-256 of the original: 5f16b30f124de0751eb0955f46b68ce5230e3b905f1af17eb74560ac55af2221
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Credit Card Processor Maintenance December 7
+Did you receive a non-filing letter from RITA about your local taxes? Learn more here
+See News and Important Updates for the Latest
+
+# Stockport
+
+## Morgan County
+
+RITA Start Date: 07/01/2023
+
+## Recent Tax and Credit History
+
+From Date | Thru Date | Tax Rate | Credit Factor (Tax Credit) | Credit Rate (Credit Limit)
+07/01/2023 | current | 1.000% | 0.000% | 0.000%
+01/01/2020 | 06/30/2023 | 0.000% | 0.000% | 0.000%
+
+* History displayed for the past 7 years.
+
+## Special Notes and Tax Documents
+
+- Tax Year 2016 and After
+
+RULES & REGULATIONS
+View Document
+TAX ORDINANCE
+View Document
+2106 BUSINESS EXPENSES
+The unreimbursed employee expense (2106) deduction is eliminated for federal income tax purposes for most employees.
+AGE EXEMPTION
+Beginning with Tax Year 2024, Individuals under 18 years of age are exempt from paying municipal income tax. For Tax Years 2016-2023, Individuals under 18 years of age are NOT exempt from paying municipal income tax.
+BALANCE DUE/OVERPAYMENT INFORMATION
+Amounts under $10.01 will not be collected or refunded. The $10.01 de minimis threshold does not apply to amounts required to be withheld by employers.
+ESTIMATED PAYMENT REQUIREMENTS
+Quarterly payments of estimated tax are required if the anticipated amount due is $200 or more.
+LOTTERY/GAMBLING WINNINGS
+Lottery and gambling winnings are taxable - no minimum. Gambling losses may not offset gambling winnings unless the taxpayer is a professional gambler per IRS regulations.
+NET OPERATING LOSS
+A net operating loss may be carried forward for 5 years.
+S-CORPS
+S-Corp distributive shares that do not represent wages are generally not taxable and should not be reported on Form 37.
+WITHHOLDING FILING FREQUENCY
+If withholding amount is $2,400 or more in the immediately preceding calendar year or more than $200 in any one month of the preceding calendar quarter, file monthly - due date is the 15th day of the following month. All employers not required to file monthly, file quarterly - due date is the last day of the month following the end of the quarter.
+
+## Category
+
+- Privacy Statement
+- E-Communication Statement
+- ADA Statement
+- Site Map
+
+follow us:
+
+[image: Follow us on Twitter] [image: Follow us on LinkedIn] [image: Follow us on Instagram]
+
+## Main office
+
+- 10107 Brecksville Road
+Brecksville, Ohio 44141
+- View All Locations & Hours >
+
+## phone
+
+- 800.860.7482
+Live Help 8:00 AM - 5:00 PM
+Self-service available 24/7
+- More Information >
+
+[image: Regional Income Tax Agency Logo]
+
+© Copyright 2026 Regional Income Tax Agency
+Version: 75.26.317.1

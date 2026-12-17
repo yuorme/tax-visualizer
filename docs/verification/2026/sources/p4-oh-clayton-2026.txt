@@ -1,0 +1,31 @@
+Title: Serving Member Communities throughout the State of Ohio since 1967
+URL: https://www.clayton.oh.us/DocumentCenter/View/6946/Clayton-NP-WH
+Fetched: 2026-12-02
+SHA-256 of the original: 9bb22ffcbe97ec00db204d0fc9e8227dce98c8ba45c1d13231852cbf55d75aaa
+Publication date modified: 2025-12-04
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Serving Member Communities throughout the State of Ohio since 1967
+205 W St Clair Ave Phone: (216) 664-2070
+Cleveland, OH 44113 Fax: (216) 420-8299
+www.ccaohio.gov Toll Free: (800) 223-6317
+December 2025
+MUNICIPAL INCOME TAX NOTICE
+To the Taxpayer:
+The Municipal Income Tax rate in the City of Clayton has increased from 1.50% to 2.50%,
+effective January 1, 2026.
+EMPLOYERS WITHHOLDING
+All employers must withhold 2.50% tax on all salaries and wages paid on and after January 1,
+2026, for work done or services performed in the City of Clayton by both residents and non-
+residents of the city.
+PARTNERSHIP, CORPORATIONS, ESTATES AND TRUSTS
+All businesses located within or doing business in the City of Clayton are required to file a
+declaration of estimated income tax and make quarterly payments on that estimate. Net Profit
+Estimate Forms and CCA eFile are available on the CCA website: www.ccaohio.gov.
+If you have any questions regarding this notice, please contact us at the numbers listed below.
+Thank you for your attention to this matter.
+CCA - Municipal Income Tax
