@@ -28,7 +28,6 @@ import {
 import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { lakeGap, pensionGap, unknownIndianaPension } from "./state/base/regions/mw/indiana.ts";
 import { type KansasClaim, ksClaimSchema } from "./state/ks/homestead.ts";
-import { paRetirementEit } from "./state/local-income.ts";
 import { moBillFullyRefundable } from "./state/mo/property-credit.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
 
@@ -299,8 +298,27 @@ function calculateBar(
     incomeTax =
       incomeGaps.length && !ptcOnly
         ? { status: "incomplete", gaps: incomeGaps }
-        : priceSeniorElection(scenario, data, inputs, federalData, (jurisdictionInputs, variant = scenario) =>
-            selectElection({
+        : priceSeniorElection(scenario, data, inputs, federalData, (jurisdictionInputs, variant = scenario) => {
+            const trial =
+              jurisdiction === "US-PA" &&
+              (jurisdictionInputs.northeastPensionBound || jurisdictionInputs.paExcludeLocalPension);
+            const ledger = trial
+              ? calculateDefaultTaxes({
+                  scenario: variant,
+                  quantities,
+                  inputs: jurisdictionInputs,
+                  federal: federalData,
+                  data,
+                })
+              : lines;
+            const payments = trial ? ledger.filter(line => line.category === "local-income") : local;
+            const petition = ledger.find(line => line.id === "pa-philadelphia-wage-refund");
+            if (trial) {
+              const missing = [...payments, petition].find(line => line?.status === "missing");
+              if (missing?.status === "missing")
+                return { status: "incomplete", gaps: [{ path: missing.id, reason: missing.reason }] };
+            }
+            const election = selectElection({
               scenario: variant,
               workers:
                 jurisdiction === "US-NE"
@@ -311,14 +329,16 @@ function calculateBar(
               data,
               federalData,
               eligibleGeneralSalesTax,
-              localIncomeTax: decimalSum(
-                ...local.map(line => line.amount ?? 0),
-                paRetirementEit(data, jurisdictionInputs, filingUnit),
-                -paRetirementEit(data, resolved, filingUnit),
-              ),
-              paymentEvidence: [...stateEvidence, ...local.flatMap(l => (l.status === "missing" ? [] : l.evidence))],
-            }),
-          );
+              localIncomeTax: decimalSum(...payments.map(line => line.amount ?? 0)),
+              paymentEvidence: [...stateEvidence, ...payments.flatMap(l => (l.status === "missing" ? [] : l.evidence))],
+            });
+            // The petition changes the signed comparison, never the gross Schedule A payment.
+            if (!petition?.amount || election.status === "incomplete") return election;
+            return {
+              status: "complete",
+              value: { ...election.value, score: decimalSum(election.value.score, petition.amount) },
+            };
+          });
     if (ptcOnly)
       incomeTax = {
         status: "incomplete",

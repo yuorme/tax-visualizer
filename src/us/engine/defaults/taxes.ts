@@ -105,40 +105,43 @@ function paCityTax({
   const local =
     workers.status === "incomplete"
       ? workers
-      : covered(() => {
-          const { filingUnit } = scenario;
-          const { eit, wage, lst, refund } = paLocalWages({
+      : covered(() =>
+          paLocalWages({
             data,
             workers: workers.value,
-            filingUnit,
+            filingUnit: scenario.filingUnit,
             jurisdictionInputs: inputs,
-          });
-          return { bill: decimalSum(eit, wage, lst, paRetirementEit(data, inputs, filingUnit)), refund };
-        });
+          }),
+        );
   if (local.status === "incomplete")
     return { tax: { status: "missing", unit: "USD/year", reason: local.gaps.map(g => g.reason).join("; ") } };
-  const { bill, refund } = local.value;
+  const { bill, refund, refundGap } = local.value;
+  const petition = {
+    kind: "tax",
+    jurisdiction: data.jurisdiction,
+    category: "refundable-credit",
+    id: "pa-philadelphia-wage-refund",
+  } as const;
   return {
     tax: {
       ...rate,
       unit: "USD/year",
       value: bill,
       assumption:
-        "Resident-weighted EIT on PA compensation, Philadelphia withholding on gross pay and weekly Local Services Tax for each full-year worker after income exemptions. Locally taxable retirement pay adds only income tax (#909).",
+        "Resident-weighted EIT, Philadelphia gross withholding and weekly Local Services Tax. Locally taxable retirement pay counts at the worker's worksite. Pension alone incurs no worker fee. Unclassified pensions assume ordinary treatment within tolerance (#909).",
     },
-    refund: refund
-      ? {
-          kind: "tax",
-          jurisdiction: data.jurisdiction,
-          category: "refundable-credit",
-          id: "pa-philadelphia-wage-refund",
-          status: "estimated",
-          amount: -refund,
-          evidence: [rate.evidence],
-          assumption:
-            "Assumes eligible workers obtain Schedule SP approval and petition Philadelphia for a Wage Tax refund after withholding (#909).",
-        }
-      : undefined,
+    refund: refundGap
+      ? { ...petition, status: "missing", reason: `${refundGap.path}: ${refundGap.reason}` }
+      : refund
+        ? {
+            ...petition,
+            status: "estimated",
+            amount: -refund,
+            evidence: [rate.evidence],
+            assumption:
+              "Assumes eligible workers obtain Schedule SP approval and petition Philadelphia for a Wage Tax refund after withholding (#909).",
+          }
+        : undefined,
   };
 }
 

@@ -1,3 +1,4 @@
+import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import type { FilingUnit, UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs, StateContext } from "../../contracts/stages.ts";
 import { group, number, positive, rows } from "../federal/parameters.ts";
@@ -21,19 +22,36 @@ function compensation(worker: PaWages["workers"][number]) {
   return decimalSum(worker.grossAnnualWages, -worker.section125Reduction);
 }
 
+function localRetirement(a: FilingUnit["adults"][number], facts: JurisdictionInputs) {
+  return a.paLocalTaxablePension ?? (facts.paExcludeLocalPension ? 0 : paRetirementCompensation(a, facts));
+}
+
+// One worksite per wage earner. A pension by itself does not establish employment.
+function paWorkers({ workers, filingUnit, jurisdictionInputs }: PaWages) {
+  return workers
+    .filter(w => w.grossAnnualWages > 0)
+    .map(w => {
+      const adult = filingUnit.adults.find(a => a.id === w.workerId);
+      if (!adult) throw new CoverageError("workers", "Missing PA worker");
+      const pension = localRetirement(adult, jurisdictionInputs);
+      return { gross: decimalSum(w.grossAnnualWages, pension), earned: decimalSum(compensation(w), pension) };
+    });
+}
+
 /** Apply each authority's exemption before combining the two fees for installment collection. */
-function paLocalServices({ params, population }: ReturnType<typeof paSchedules>, workers: PaWages["workers"]) {
+function paLocalServices(
+  { params, population }: ReturnType<typeof paSchedules>,
+  workers: ReturnType<typeof paWorkers>,
+) {
   const periods = positive(params, "pay-periods", "count");
   const limit = number(params, "lump-sum-through", "USD/year");
   const schedules = rows(params["local-services"], "local-services");
   let cents = 0;
-  for (const worker of workers) {
-    if (!worker.grossAnnualWages) continue;
-    const wages = compensation(worker);
+  for (const { earned } of workers) {
     for (const row of schedules) {
       const fee = (authority: string) => {
         const minimum = `${authority}-minimum`;
-        return minimum in row && wages < number(row, minimum, "USD/year") ? 0 : number(row, authority, "USD/year");
+        return minimum in row && earned < number(row, minimum, "USD/year") ? 0 : number(row, authority, "USD/year");
       };
       const combined = fee("municipal") + fee("school");
       const due = combined <= limit ? combined * 100 : Math.floor((combined * 100) / periods) * periods;
@@ -51,17 +69,19 @@ function paPetitionEligible({ data, workers, filingUnit, jurisdictionInputs }: P
   if (!sp) throw new CoverageError("pa-tax-forgiveness", "Missing Schedule SP");
   const allowed = sp.params["qualifying-relationships"];
   if (!Array.isArray(allowed)) throw new CoverageError("qualifying-relationships", "Missing Schedule SP relationships");
-  const count = filingUnit.dependents.filter(d => {
-    const relationship =
-      d.relationship === "descendant" ? filingUnit.paDescendantRelationships?.[d.id] : d.relationship;
-    return (
-      (d.childTaxCreditQualifyingChild || d.otherDependentCreditEligible) &&
-      relationship &&
-      allowed.includes(relationship)
-    );
-  }).length;
+  let confirmed = 0;
+  let possible = 0;
+  const details = filingUnit.paDescendantRelationships;
+  for (const d of filingUnit.dependents) {
+    if (!d.childTaxCreditQualifyingChild && !d.otherDependentCreditEligible) continue;
+    const detail = details && Object.hasOwn(details, d.id) ? details[d.id] : undefined;
+    const keys =
+      d.relationship !== "descendant" ? [d.relationship] : detail ? [detail] : ["grandchild", "other-descendant"];
+    if (keys.every(key => allowed.includes(key))) confirmed++;
+    if (keys.some(key => allowed.includes(key))) possible++;
+  }
   const joint = filingUnit.filingStatus === "married-filing-jointly";
-  const ceiling =
+  const ceiling = (count: number) =>
     number(sp.params, joint ? "married-full-income-cap" : "unmarried-full-income-cap", "USD/year") +
     count * number(sp.params, "per-dependent-child", "USD/year") +
     number(sp.params, "partial-last-excess", "USD/year");
@@ -71,7 +91,9 @@ function paPetitionEligible({ data, workers, filingUnit, jurisdictionInputs }: P
       ...filingUnit.adults.map(a => paRetirementCompensation(a, jurisdictionInputs)),
     ),
   );
-  return taxable > 0 && taxable + Math.round(decimalSum(...workers.map(w => w.section125Reduction))) <= ceiling;
+  const income = taxable + Math.round(decimalSum(...workers.map(w => w.section125Reduction)));
+  if (!taxable || income > ceiling(possible)) return false;
+  return income <= ceiling(confirmed) ? true : "unknown";
 }
 
 /** Separate annual Act 32 returns. Philadelphia withholds on gross and refunds by petition after filing. */
@@ -82,10 +104,11 @@ export function paLocalWages(input: PaWages) {
   const after = positive(params, "days-from-july", "days");
   const days = before + after;
   const rates = rows(params["earned-income"], "earned-income");
+  const workers = paWorkers(input);
   let filed = 0;
-  for (const worker of input.workers) {
+  for (const { earned } of workers) {
     // §502(c)(1) requires whole dollars on the annual return, including the wage entry.
-    const pay = Math.round(compensation(worker));
+    const pay = Math.round(earned);
     if (!pay) continue;
     for (const row of rates) {
       const reduced = "minimum" in row && pay < number(row, "minimum", "USD/year");
@@ -101,16 +124,28 @@ export function paLocalWages(input: PaWages) {
       filed += tax * number(row, "residents", "count");
     }
   }
-  const gross = decimalSum(...input.workers.map(w => w.grossAnnualWages));
+  const gross = decimalSum(...workers.map(w => w.gross));
   const cityPay = (gross * number(params, "philadelphia-residents", "count")) / population;
   const rate =
     (before * number(params, "wage-rate", "percent") + after * number(params, "july-wage-rate", "percent")) / days;
   const wage = (cityPay * rate) / 100;
-  const refund =
-    gross && flag(params, "claim-refund") && paPetitionEligible(input)
-      ? wage - (cityPay * number(params, "petition-rate", "percent")) / 100
-      : 0;
-  return { eit: filed / population, wage, lst: paLocalServices(schedules, input.workers), refund };
+  const eligible = gross && flag(params, "claim-refund") && paPetitionEligible(input);
+  const relief = eligible ? wage - (cityPay * number(params, "petition-rate", "percent")) / 100 : 0;
+  const refundGap =
+    eligible === "unknown" && relief > materiality.annualTaxUsd
+      ? {
+          path: "paDescendantRelationships",
+          reason: "Schedule SP needs the claimed descendant's relationship for the Philadelphia refund (#909)",
+        }
+      : undefined;
+  const refund = eligible === true ? relief : 0;
+  const lst = paLocalServices(schedules, workers);
+  const retired = input.filingUnit.adults.filter(
+    a => !input.workers.some(w => w.workerId === a.id && w.grossAnnualWages),
+  );
+  const pension = paRetirementEit(input.data, input.jurisdictionInputs, { adults: retired });
+  const eit = decimalSum(filed / population, pension);
+  return { eit, wage, lst, refund, refundGap, bill: decimalSum(eit, wage, lst) };
 }
 
 export function paRetirementCompensation(a: FilingUnit["adults"][number], facts: JurisdictionInputs) {
@@ -123,20 +158,21 @@ export function paRetirementCompensation(a: FilingUnit["adults"][number], facts:
 }
 
 export function missingPaLocalPension(unit: FilingUnit, facts: JurisdictionInputs) {
-  return unit.adults.some(a => a.paLocalTaxablePension === undefined && paRetirementCompensation(a, facts) > 0);
+  // State compensation can unlock a petition even when the same pay is locally exempt.
+  // Test that endpoint too when the state classification itself is unanswered.
+  const taxable = { ...facts, northeastPensionBound: "taxable" as const };
+  return unit.adults.some(a => a.paLocalTaxablePension === undefined && paRetirementCompensation(a, taxable) > 0);
 }
 
 // Act 32 follows state compensation. Philadelphia §104 excludes qualifying periodic payments.
-// A rate alone cannot distinguish the two. Price the missing portion separately from worker fees.
-export function paRetirementEit(data: StateContext["data"], jurisdictionInputs: JurisdictionInputs, unit: FilingUnit) {
+// Keep the income-only rate for entered rates and adults without a worksite.
+export function paRetirementEit(
+  data: StateContext["data"],
+  jurisdictionInputs: JurisdictionInputs,
+  { adults }: Pick<FilingUnit, "adults">,
+) {
   if (data.jurisdiction !== "US-PA") return 0;
-  const taxable = decimalSum(
-    ...unit.adults.map(
-      a =>
-        a.paLocalTaxablePension ??
-        (jurisdictionInputs.paExcludeLocalPension ? 0 : paRetirementCompensation(a, jurisdictionInputs)),
-    ),
-  );
+  const taxable = decimalSum(...adults.map(a => localRetirement(a, jurisdictionInputs)));
   return taxable ? incomeComponent(data, jurisdictionInputs, "city", taxable) : 0;
 }
 
@@ -204,7 +240,8 @@ export function apportionLocalIncomeTax({
   if (data.jurisdiction === "US-PA" && city.status === "available" && city.origin === "Default") {
     // Keep actual EIT, gross Wage Tax withholding, county and pension payments.
     // The subsequent Philadelphia petition is a separate refundable credit.
-    return decimalSum(billed, -paLocalServices(paSchedules(data), workers));
+    const earners = paWorkers({ data, workers, jurisdictionInputs, filingUnit: scenario.filingUnit });
+    return decimalSum(billed, -paLocalServices(paSchedules(data), earners));
   }
   const gross = decimalSum(...workers.map(w => w.grossAnnualWages));
   return decimalSum(

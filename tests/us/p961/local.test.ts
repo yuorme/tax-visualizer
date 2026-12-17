@@ -63,6 +63,120 @@ function alternative() {
   return { data, params: group(base.programs[0].params["pa-resident-local-v1"], "local") };
 }
 
+function gap(s: UsScenario, path: string) {
+  const { tax } = calculateHousehold(s, { ...year, jurisdictions: [column] }).results[0];
+  assert.equal(tax.status, "incomplete");
+  assert.equal(tax.eligibleForRanking, false);
+  assert.equal(tax.netYearlyTax, null);
+  assert.match(JSON.stringify(tax.gaps), new RegExp(path));
+}
+
+for (const row of golden.pensionPetitions) {
+  test(`PA age ${row.age} pension classification includes both SP and the Philadelphia petition`, () => {
+    const s = renter({ wages: [row.wages], adultAge: row.age });
+    const a = s.filingUnit.adults[0];
+    a.annualHealthPremium = 6000;
+    a.traditional401kAnnual = row.deferral;
+    a.annualQualifyingPension = row.pension;
+    gap(s, "paPension");
+    a.paPension = "unclassified";
+    gap(s, "paPension");
+
+    // State forgiveness alone is below materiality. The common case is then sufficient.
+    const { data, params } = alternative();
+    params["claim-refund"] = false;
+    near(price(s, data).total, row.ordinary + row.refund, "no petition");
+    a.paPension = "ordinary";
+    const ordinary = price(s);
+    near(ordinary.total, row.ordinary, "exempt pension");
+    near(ordinary.refund, row.refund, "last SP band");
+    a.paPension = "taxable";
+    a.paLocalTaxablePension = 0;
+    const taxable = price(s);
+    near(taxable.total, row.taxable, "state taxable only");
+    assert.equal(taxable.refund, 0);
+    assert.equal(taxable.city, ordinary.city);
+    near(taxable.payment - ordinary.payment, row.stateChange, "remittance excludes petition");
+  });
+}
+
+for (const row of golden.petitionBoundary) {
+  test(`PA ${row.gross} fully excluded wages can gain a petition from state-only pension pay`, () => {
+    const s = renter({ wages: [row.gross], adultAge: 67 });
+    const a = s.filingUnit.adults[0];
+    a.annualHealthPremium = row.gross;
+    a.annualQualifyingPension = 500;
+    if (row.gross === 5561) near(price(s).total, row.ordinary, "range below $15");
+    else gap(s, "paPension");
+    a.paPension = "ordinary";
+    near(price(s).total, row.ordinary, "no SP income");
+    a.paPension = "taxable";
+    a.paLocalTaxablePension = 0;
+    near(price(s).total, row.stateOnly, "state compensation unlocks petition");
+    a.paLocalTaxablePension = 500;
+    near(price(s).total, row.both, "local income partially offsets petition");
+  });
+}
+
+test("PA same-worksite retirement pay joins the worker's EIT return and LST exemption", () => {
+  const s = renter({ wages: [11999], adultAge: 61 });
+  const a = s.filingUnit.adults[0];
+  a.annualQualifyingPension = 1;
+  gap(s, "paPension");
+  a.paPension = "taxable";
+  gap(s, "paLocalTaxablePension");
+  a.paLocalTaxablePension = 0;
+  near(price(s).total, golden.worksite.excluded, "locally excluded");
+  a.paLocalTaxablePension = 1;
+  const r = price(s);
+  near(r.total, golden.worksite.included, "locally taxable");
+  near(r.city, golden.worksite.city, "one filing and one fee");
+  near(r.payment, golden.worksite.payment, "exclude the repriced LST");
+  near(r.local().lst, 49_385_537_876 / (100 * population), "at the floor");
+  a.annualHealthPremium = 0.5;
+  const fraction = price(s).local();
+  near(fraction.lst, 2_972_961_820 / (100 * population), "actual combined pay");
+  near(fraction.eit, 1_703_458_350 / population, "combined pay rounded once");
+});
+
+test("PA retirement pay cannot lift a different worker over the LST floor", () => {
+  const s = renter({ status: "married-filing-jointly", wages: [11999, 0], adultAge: 67 });
+  Object.assign(s.filingUnit.adults[1], { annualQualifyingPension: 1, paPension: "taxable", paLocalTaxablePension: 1 });
+  for (let i = 0; i < 2; i++) {
+    near(price(s).local().lst, 2_972_961_820 / (100 * population), "spouse without wages");
+    s.filingUnit.adults.reverse();
+  }
+});
+
+test("PA descendant can change the petition when SP rounds to zero either way", () => {
+  const s = renter({ wages: [18250], dependents: [child(10, { id: "d", relationship: "descendant" })] });
+  s.filingUnit.adults[0].annualHealthPremium = 18150;
+  gap(s, "paDescendantRelationships");
+  const { data, params } = alternative();
+  params["claim-refund"] = false;
+  near(price(s, data).total, golden.descendant["other-descendant"], "relationship does not affect state tax");
+  for (const kind of ["grandchild", "other-descendant"] as const) {
+    s.filingUnit.paDescendantRelationships = { d: kind };
+    near(price(s).total, golden.descendant[kind], kind);
+  }
+});
+
+test("PA petition requires positive PA compensation even with gross Philadelphia withholding", () => {
+  const s = renter({ wages: [8750] });
+  s.filingUnit.adults[0].annualHealthPremium = 8750;
+  const r = price(s);
+  near(r.total, golden.zeroCompensation, "no taxable compensation");
+  near(r.local().wage, 39.42256085948, "gross wages");
+  assert.equal(r.refund, 0);
+});
+
+test("PA petition counts a child claimed for the other dependent credit alone", () => {
+  const s = renter({ wages: [18250], dependents: [child(17)] });
+  s.filingUnit.adults[0].annualHealthPremium = 18150;
+  near(price(s).total, golden.descendant.grandchild, "ODC only");
+  near(price(s).refund, 49.22433866496, "claimed child");
+});
+
 for (const row of golden.returns) {
   for (const tenure of ["owner", "renter"] as const) {
     test(`PA ${row.profile} ${tenure} ${row.edit ?? "statewide"} matches the district worksheet`, () => {

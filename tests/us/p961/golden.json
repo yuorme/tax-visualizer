@@ -1,4 +1,39 @@
 {
+  "pensionPetitions": [
+    {
+      "age": 67,
+      "wages": 8700,
+      "deferral": 100,
+      "pension": 100,
+      "ordinary": 334.17582580774,
+      "taxable": 368.64167492473,
+      "refund": 23.46584911699,
+      "stateChange": 11
+    },
+    {
+      "age": 61,
+      "wages": 8750,
+      "deferral": 0,
+      "pension": 1,
+      "ordinary": 106.88131148813,
+      "taxable": 138.48202180694,
+      "refund": 23.60071031882,
+      "stateChange": 8
+    }
+  ],
+  "worksite": {
+    "excluded": 846.31509648597,
+    "included": 883.64294956479,
+    "city": 222.32014956479,
+    "payment": 494.50415735625
+  },
+  "descendant": { "grandchild": 12.57908923987, "other-descendant": 61.80342790483 },
+  "zeroCompensation": 47.61867912864,
+  "petitionBoundary": [
+    { "gross": 5561, "ordinary": 31.01854523368, "stateOnly": 16.01928236706, "both": 22.26231770734 },
+    { "gross": 5562, "ordinary": 31.02375066921, "stateOnly": 16.02179057855, "both": 22.26482591883 },
+    { "gross": 6000, "ordinary": 33.30373142994, "stateOnly": 17.12038721133, "both": 23.36342255161 }
+  ],
   "returns": [
     {
       "profile": "mfj-high-itemizing",
