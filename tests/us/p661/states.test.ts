@@ -284,6 +284,7 @@ test("all 51 jurisdictions report their modeled awards or the deferred program f
       overrides: {
         annualPropertyBill: 0,
         ...(jurisdiction === "US-IA" && { iaRentReceipts: [] }),
+        ...(jurisdiction === "US-NJ" && { njEmbeddedRelief: 0 }),
         ...(["US-PA", "US-OH"].includes(jurisdiction) && overrides),
       },
     });

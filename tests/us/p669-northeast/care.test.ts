@@ -20,7 +20,7 @@ function scenario(state: State, wages: number[], age: number, net: number, exclu
     status: wages.length === 1 ? "head-of-household" : "married-filing-jointly",
     dependents: [child(age)],
     tenure: "owner",
-    overrides: { annualPropertyBill: 0 },
+    overrides: { annualPropertyBill: 0, ...(state === "NJ" && { njEmbeddedRelief: 0 }) },
   });
   if (state === "VT") for (const adult of s.filingUnit.adults) adult.vtVeteran = false;
   s.filingUnit.dependentCare = {
@@ -393,6 +393,7 @@ test("NJ requests plan funding from a standalone federal exclusion even with zer
     return calculateStateBase(
       {
         ...i,
+        jurisdictionInputs: { ...i.jurisdictionInputs, njEmbeddedRelief: 0 },
         pass: "final",
         federal: i.federal,
         federalTaxSubtraction: 0,
