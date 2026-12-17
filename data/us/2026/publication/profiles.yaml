@@ -29,7 +29,7 @@ acceptance:
 
 # Engine messages that still cite a closed issue, and the open issue that now tracks the work.
 replacedIssues:
-  "702": 794
+  "702": 928
   "703": 739
 
 # Open issues for blockers whose own reason names none, keyed by "<jurisdiction>:<path>" or by path alone.
@@ -180,6 +180,20 @@ profiles:
         - { id: adult-1, age: 35, eligibleSsn: true, grossAnnualWages: 60000 }
       dependents: []
     household: {}
+    # For the shared 10-month rent edit at home in DC, supply full-year DC lease history and taxable private
+    # rental facts required by D.C. Code §47-1806.06(b)(4), (e)(3) and Schedule H FAQ Q3a (p888.md).
+    caseFacts:
+      - jurisdiction: US-DC
+        tenure: renter
+        edit: rent
+        homeOverrides:
+          home: US-DC
+          year: 2026
+          dcScheduleH:
+            finalDcRentalMonths: 10
+            priorDcRentalMonths: 2
+            taxablePrivateRental: true
+            annualRentalSupplement: 0
 
   - id: single-eitc
     label: Single, no children, low income with EITC
