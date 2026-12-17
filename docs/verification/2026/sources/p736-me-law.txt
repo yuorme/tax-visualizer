@@ -1,0 +1,14 @@
+Title: Title 26, §1043: Definitions
+URL: https://legislature.maine.gov/statutes/26/title26sec1043.html
+Fetched: 2026-12-17
+SHA-256 of the original: 4e466fbf210a9fbefc68b907614c77eb7f06e6f244c038eb70316126ece81a3f
+Selected with scripts/fetch-source.ts, section 1043(19), introductory text, B(1) and D.
+================================================================================
+
+19. Wages. "Wages" means all remuneration for personal services, including commissions, bonuses, severance or terminal pay, gratuities and the cash value of all remuneration in any medium other than cash. The reasonable cash value of remuneration in any medium other than cash must be estimated and determined in accordance with rules prescribed by the commissioner, except that:
+B. For purposes of section 1191, subsection 2; section 1192‑A, subsection 2, paragraph F; and section 1221, the term "wages" does not include:
+(1) The amount of any payment, including any amount paid by an employer for insurance or annuities, or into a fund, to provide for any such payment, made to, or on behalf of, an employee or any of the employee's dependents under a plan or system established by an employer that makes provision for the employer's employees generally, or for the employer's employees generally and their dependents, or for a class or classes of the employer's employees, or for a class or classes of the employer's employees and their dependents, on account of:
+(a) Sickness or accident disability, but, in the case of payments made to an employee or any of the employee's dependents, this subparagraph excludes from the term "wages" only payments that are received under a workers' compensation law;
+(b) Medical or hospitalization expenses in connection with sickness or accident disability; or
+(c) Death;
+D. Nothing in this subsection may be construed to include as wages any payment that is not included as wages under the Federal Unemployment Tax Act, 26 United States Code, Section 3306(b)(5) and (r), as amended, as of January 1, 1985; and [PL 2017, c. 117, §3 (AMD).]

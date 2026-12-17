@@ -1,0 +1,21 @@
+Title: Maine DOL, Me. I-1.4, UI wage reporting
+URL: https://www1.maine.gov/unemployment/docs/2024/taxpublications/I-1-4v012021.pdf
+Fetched: 2026-12-17
+SHA-256 of the original: 7465dedf020a6c13ec8d532539cbc875ab13492446a63708073af87e585d05d9
+Publication date modified: 2021-01-26
+Selected with scripts/fetch-source.ts, page 1 of 2.
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Me. I-1.4 (rev. 01/2021) > > > CONTINUED ON REVERSE SIDE < < <
+Maine Department of Labor
+Bureau of Unemployment Compensation
+Tax Division
+401(k) (Deferred Compensation) Plans
+• Deductions from wages paid to workers for payments made to an IRA qualified 401(k) plan are reportable as wages for
+unemployment insurance purposes. Employer contributions made to a 401(k) plan are exempt from both State
+Unemployment Tax Law and Federal Unemployment Tax Law.
+IRS Section 125 (Cafeteria Plans)
+• If the deductions from employee earnings and the payments made by an employer into a qualified cafeteria plan are taxable
+under the Federal Unemployment Tax Law, they are also taxable under State Unemployment Tax Law.
