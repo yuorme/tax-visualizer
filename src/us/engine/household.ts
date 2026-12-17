@@ -29,6 +29,7 @@ import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { lakeGap, pensionGap, unknownIndianaPension } from "./state/base/regions/mw/indiana.ts";
 import { type KansasClaim, ksClaimSchema } from "./state/ks/homestead.ts";
 import { moBillFullyRefundable } from "./state/mo/property-credit.ts";
+import { withPaWorkers } from "./state/northeast.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
 
 export interface HouseholdOptions {
@@ -295,10 +296,11 @@ function calculateBar(
     );
     // PTC is a separate prior-year payment. Check the current return for an independent DAC gap as well.
     const ptcOnly = incomeGaps.length === 1 && incomeGaps[0].path === "coPropertyRentHeat";
+    const electionInputs = jurisdiction === "US-PA" ? withPaWorkers(inputs, workers.value) : inputs;
     incomeTax =
       incomeGaps.length && !ptcOnly
         ? { status: "incomplete", gaps: incomeGaps }
-        : priceSeniorElection(scenario, data, inputs, federalData, (jurisdictionInputs, variant = scenario) => {
+        : priceSeniorElection(scenario, data, electionInputs, federalData, (jurisdictionInputs, variant = scenario) => {
             const trial =
               jurisdiction === "US-PA" &&
               (jurisdictionInputs.northeastPensionBound || jurisdictionInputs.paExcludeLocalPension);

@@ -63,7 +63,7 @@ function paLocalServices(
 
 // An approved partial SP also qualifies for the full city rate reduction. Follow SP's
 // combined household columns, including the separately rounded nontaxable premium entry.
-function paPetitionEligible({ data, workers, filingUnit, jurisdictionInputs }: PaWages) {
+function paPetitionRange({ data, workers, filingUnit, jurisdictionInputs }: PaWages) {
   const credits = data.incomeTax.credits;
   const sp = credits.status === "available" && credits.programs.find(p => p.id === "pa-tax-forgiveness");
   if (!sp) throw new CoverageError("pa-tax-forgiveness", "Missing Schedule SP");
@@ -85,15 +85,19 @@ function paPetitionEligible({ data, workers, filingUnit, jurisdictionInputs }: P
     number(sp.params, joint ? "married-full-income-cap" : "unmarried-full-income-cap", "USD/year") +
     count * number(sp.params, "per-dependent-child", "USD/year") +
     number(sp.params, "partial-last-excess", "USD/year");
-  const taxable = Math.round(
-    decimalSum(
-      ...workers.map(compensation),
-      ...filingUnit.adults.map(a => paRetirementCompensation(a, jurisdictionInputs)),
-    ),
+  const pay = decimalSum(
+    ...workers.map(compensation),
+    ...filingUnit.adults.map(a => paRetirementCompensation(a, jurisdictionInputs)),
   );
-  const income = taxable + Math.round(decimalSum(...workers.map(w => w.section125Reduction)));
-  if (!taxable || income > ceiling(possible)) return false;
-  return income <= ceiling(confirmed) ? true : "unknown";
+  const premiums = Math.round(decimalSum(...workers.map(w => w.section125Reduction)));
+  return { pay, confirmed: ceiling(confirmed) - premiums, possible: ceiling(possible) - premiums };
+}
+
+function paPetitionEligible(input: PaWages) {
+  const { pay, confirmed, possible } = paPetitionRange(input);
+  const taxable = Math.round(pay);
+  if (!taxable || taxable > possible) return false;
+  return taxable <= confirmed ? true : "unknown";
 }
 
 /** Separate annual Act 32 returns. Philadelphia withholds on gross and refunds by petition after filing. */
@@ -148,13 +152,67 @@ export function paLocalWages(input: PaWages) {
   return { eit, wage, lst, refund, refundGap, bill: decimalSum(eit, wage, lst) };
 }
 
-export function paRetirementCompensation(a: FilingUnit["adults"][number], facts: JurisdictionInputs) {
+type PaTrial = JurisdictionInputs & { paPortions?: ReadonlyMap<string, number> };
+
+export function paRetirementCompensation(a: FilingUnit["adults"][number], facts: PaTrial) {
+  const portion = facts.paPortions?.get(a.id);
+  if (portion !== undefined) return portion;
   const kind = a.paPension;
   if (kind === "ordinary") return a.paTaxablePension ?? 0;
   const unknown = (!kind && !facts.ordinaryPrivatePension) || kind === "unclassified";
   return kind === "taxable" || (unknown && facts.northeastPensionBound === "taxable")
     ? (a.annualQualifyingPension ?? 0)
     : 0;
+}
+
+// A pension can first establish positive compensation and then take the household
+// out of the petition band. Allocate each boundary to either spouse first, keeping
+// any confirmed retirement amounts fixed. The caller also tests all and none.
+export function paPensionTrials(input: PaWages): PaTrial[] {
+  const { filingUnit, jurisdictionInputs } = input;
+  const unknown = filingUnit.adults.filter(
+    a =>
+      a.annualQualifyingPension &&
+      (a.paPension === "unclassified" || (!a.paPension && !jurisdictionInputs.ordinaryPrivatePension)),
+  );
+  const full = decimalSum(...unknown.map(a => a.annualQualifyingPension ?? 0));
+  const targets = new Set(unknown.map(a => a.annualQualifyingPension ?? 0));
+  const city = jurisdictionInputs.cityEffectivePercentOfGross;
+  if (city.status === "available" && city.origin === "Default" && input.workers.some(w => w.grossAnnualWages)) {
+    const { pay, confirmed, possible } = paPetitionRange(input);
+    // Adding whole dollars moves the rounded SP entry by the same amount.
+    // Test the first positive entry even when the state credit rounds to zero.
+    const taxable = Math.round(pay);
+    if (!taxable) targets.add(1);
+    for (const ceiling of [confirmed, possible]) {
+      targets.add(ceiling - taxable);
+      targets.add(ceiling - taxable + 1);
+    }
+  }
+  const trials: PaTrial[] = [];
+  const seen = new Set<string>();
+  for (const amount of targets) {
+    if (amount <= 0 || amount >= full) continue;
+    for (const order of [unknown, [...unknown].reverse()]) {
+      let remaining = amount;
+      const paPortions = new Map<string, number>();
+      for (const a of order) {
+        const part = Math.min(remaining, a.annualQualifyingPension ?? 0);
+        paPortions.set(a.id, part);
+        remaining = decimalSum(remaining, -part);
+      }
+      const key = unknown.map(a => paPortions.get(a.id)).join(",");
+      if (seen.has(key)) continue;
+      seen.add(key);
+      trials.push({
+        ...jurisdictionInputs,
+        northeastPensionBound: "taxable",
+        northeastClaimBound: "common",
+        paPortions,
+      });
+    }
+  }
+  return trials;
 }
 
 export function missingPaLocalPension(unit: FilingUnit, facts: JurisdictionInputs) {
