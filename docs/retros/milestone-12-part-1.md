@@ -20,7 +20,7 @@ The three token columns sum all jobs per role, including fixes after the last ve
 | Issue / PR | Class | Coder | Reviews | Rounds | Code | Review | Fix | List $ | Plan $ | Check |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | #882 / #883 | E | A/H | S/X + S/H → S/H | 2 | 303,837 | 499,396 | 597,373 | 19.50 | 8.08 | [13:40][883] |
-| #889 / #920 | Complex | A/X | S/X + A/M → S/H | 2 | 254,139 | 354,888 | 305,589 | 13.64 | 5.38 | [14:50][920] |
+| #889 / #920 | Complex | A/X | S/X + A/M¹ → S/H | 2 | 254,139 | 354,888 | 305,589 | 13.64 | 5.38 | [14:50][920] |
 | #887 / #919 | E | N/H | S/X → S/H | 2 | 674,792 | 350,494 | 254,566 | 11.31 | 8.08 | [15:00][919] |
 | #897 / #927 | Normal | S/X | A/H | 1 | 324,327 | 114,158 | 0 | 3.71 | 2.26 | [14:53][927] |
 | #892 / #933 | Simple | S/H | A/H | 1 | 225,917 | 128,191 | 0 | 3.51 | 1.88 | [16:16][933] |
@@ -31,6 +31,8 @@ The three token columns sum all jobs per role, including fixes after the last ve
 | #888 / #931 | E | N/H | S/X → S/H | 2 | 1,160,591 | 323,302 | 523,488 | 19.75 | 13.11 | [18:11][931] |
 | #914 / #938 | Complex | A/X | S/X → S/H | 2 | 318,231 | 296,101 | 71,107 | 8.80 | 3.87 | [15:58][938] |
 | Total | | | | 17 | 4,467,798 | 2,705,111 | 1,869,516 | 101.02 | 53.27 | |
+
+¹ A/M on #920 was a supplemental experiment arm. Its 92,570 tokens count toward review workload.
 
 Estimates use blended list USD per million logged tokens of $19 for A, $4.75 for S and $7.12 for N.
 Plan-effective cost divides A by three before rounding and leaves S and N unchanged. Totals use unrounded
@@ -82,16 +84,20 @@ CI. Seven were final heads, three passed before another update and three were ca
 runs, all attempt one. Commit history cannot distinguish CLI calls from UI clicks or count failed calls.
 Local base merges are excluded. The six superseded runs do not establish how much wall time could be saved.
 
+**Four of seven ordinary branch updates triggered superseded runs.** Three were on #926 and one on #932.
+The final updates on those PRs and the sole update on #937 reached merge. The other six updates were
+four on Complex PRs (#934 and #938) and two on generated-evidence PRs (#919 and #931).
+
 ## Three proposed changes
 
 1. **Pair Complex research at dispatch.** Both evidence-only Complex PRs (#934 and #938) got one first-round
-   verdict each. Include research in the existing same-head pair instruction and keep the two-verdict gate.
+   verdict each. Clarify research coverage in [the pairing rule](../../AGENTS.md#models-and-effort).
 2. **Check the edited total with the input.** In [open #942](https://github.com/yuorme/tax-visualizer/pull/942),
    Missouri passed 30/30 unedited rows. The 401(k) edit propagated but both tenures were $35.02 high.
    Combine propagation with independent signed-total checks or bounds before #736 sign-off.
-3. **Refresh one eligible queued PR at a time.** Six of 13 updates triggered superseded CI. Replace blanket
-   refreshes with one refresh until merge or stall. Keep strict checks and the Complex manual-merge rule.
-   Four updates on #934 and #938 fell outside that rule. Compare superseded runs and merge time next retro.
+3. **Refresh one ordinary queued PR at a time.** Four of seven ordinary updates triggered superseded CI.
+   Follow the [merge procedure](../agents/merge.md#merge-queue) until merge or a stalled refresh. Compare
+   superseded runs and merge time for the same ordinary queue next retro.
 
 [883]: https://github.com/yuorme/tax-visualizer/actions/runs/49836490609
 [919]: https://github.com/yuorme/tax-visualizer/actions/runs/49910787373

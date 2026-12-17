@@ -49,9 +49,9 @@ Dispatching:
   scratch files outside the worktree and never edit tracked files.
   Leave validation to the [CI rule in reviewer.md](reviewer.md) and omit `npm ci` and full `check:auto` instructions.
   Coders follow [coder.md](coder.md) for first-round and fix-round checks.
-  Pair every Complex first round, including research-only work. For each pair, collect both required verdicts
-  on the same head before dispatching the combined fix.
-  Complex prompt trials add a control to the pair. [Each arm posts a verdict](reviewer.md#reporting).
+  For paired reviews, collect both required verdicts on the same head before dispatching the combined fix.
+  On Complex round 1, you may A/B a candidate prompt before adoption. Run the control alongside both required
+  reviews. Each arm posts its own verdict under the [reviewer reporting rules](reviewer.md#reporting).
 - Agents commit, push, open pull requests and post verdicts themselves; if one can't, that's an access block (above).
 - Limit [full local suites](dispatch.md#local-validation) to two per host. Start other independent work now. Use exit
   notifications instead of polling. Resume once at a turn limit only after a new commit or finding. Else report it.
@@ -78,8 +78,8 @@ Reading results:
   separately from cumulative resume totals and cache reads. Auto-compaction comes without warning. After each
   merge, split or decision, append to the retro draft and dispatch log. Refresh handoff notes after each dispatch round.
 - At each merge, check the merged PR count against the [full retro cadence](retros.md#milestone-retros).
-- Batch approved research PRs that conflict only in `sources/INDEX.md`. Queue once the batch contains each reviewed
-  head with its own files unchanged and every added index row present.
+- Batch approved research PRs that conflict only in `sources/INDEX.md`. Once the batch includes each reviewed head
+  with its own files unchanged and every added index row, follow the [merge procedure](merge.md#merge-queue).
 - Record [CI times and threshold breaches](retros.md#recording-ci-times) for each final head.
 
 Worktrees: lock each worktree you create while its agent is active (`git worktree lock <path>`). After the final report
