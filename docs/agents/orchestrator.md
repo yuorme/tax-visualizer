@@ -49,7 +49,8 @@ Dispatching:
   scratch files outside the worktree and never edit tracked files.
   Leave validation to the [CI rule in reviewer.md](reviewer.md) and omit `npm ci` and full `check:auto` instructions.
   Coders follow [coder.md](coder.md) for first-round and fix-round checks.
-  For paired reviews, collect both required verdicts on the same head before dispatching the combined fix.
+  Tag every arm of every paired review at dispatch ([tags](experimenter.md#reconcile-and-record)), under the open
+  experiment that fits or a new one. Collect both required verdicts on the same head before the combined fix.
   On Complex round 1, you may A/B a candidate prompt before adoption. Run the control alongside both required
   reviews. Each arm posts its own verdict under the [reviewer reporting rules](reviewer.md#reporting).
 - Agents commit, push, open pull requests and post verdicts themselves; if one can't, that's an access block (above).
@@ -78,8 +79,8 @@ Reading results:
   separately from cumulative resume totals and cache reads. Auto-compaction comes without warning. After each
   merge, split or decision, append to the retro draft and dispatch log. Refresh handoff notes after each dispatch round.
 - At each merge, check the merged PR count against the [full retro cadence](retros.md#milestone-retros).
-- Batch approved research PRs that conflict only in `sources/INDEX.md`. Queue once the batch contains each reviewed
-  head with its own files unchanged and every added index row present.
+- Batch approved research PRs that conflict only in `sources/INDEX.md`. Once the batch includes each reviewed head
+  with its own files unchanged and every added index row, follow the [merge procedure](merge.md#merge-queue).
 - Record [CI times and threshold breaches](retros.md#recording-ci-times) for each final head.
 
 Worktrees: lock each worktree you create while its agent is active (`git worktree lock <path>`). After the final report
@@ -90,7 +91,8 @@ and check `gh pr list --json number,isDraft,headRefOid,updatedAt,comments` for p
 current-head verdict comment (both in a pair) and drafts untouched for a day; act on or report each.
 See [Worktree lifecycle](../../README.md#worktree-lifecycle). Follow AGENTS.md and [merge procedures](merge.md).
 
-Report to the user per issue: outcome, pull request, open blockers, anything waiting on them; keep it short.
+Report per issue, briefly: outcome, pull request, blockers, anything awaiting the user. Write I#N and PR#N in these
+reports; GitHub text keeps plain #N so it links.
 
 ## Running agents
 
