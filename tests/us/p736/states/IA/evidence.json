@@ -1,0 +1,223 @@
+{
+  "year": 2026,
+  "state": "IA",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "p736-hand",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Schedule A Optional State Sales Tax Tables, Iowa 6.00% heading and family-size columns",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry forward the 2025 cells. Choose the cell by family size and wages after Section 125 premiums and traditional deferrals, plus pensions, gross Social Security and excluded dependent-care benefits. Scale by the ratio of the January 2026 combined rate to the table heading.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "January 1, 2026 table, Iowa row, 6.94% combined"
+    },
+    {
+      "fields": ["sales", "income_tax", "employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-kff.txt",
+      "line": "2025 Employer Health Benefits Survey, Section 6 worker contributions, $1,672 single and $7,471 family",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the existing launch premium election and payer. The working senior probe supplies explicit zero premiums.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "2025 ACS B25077, B25090 and B25082, state FIPS 19, E001",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use median home value times aggregate taxes paid divided by aggregate housing value for ordinary owners. Renters pay zero direct property tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Iowa row, 2024 rural and urban vehicle-miles by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Iowa rows, rural and urban passenger-car and light-truck shares by road class"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "DL-201, Iowa row, 2024 licensed drivers"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "2023 gasoline cars and light trucks, fleet, distance and on-road fuel consumption",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Weight 7.7 and 10.0 L/100 km by 9.871 million cars × 13,261 km and 11.506 million light trucks × 15,180 km. Apply the rounded 9.0 L/100 km to FHWA passenger mileage per licensed driver with one driver per adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-fed-eia-gasoline.txt",
+      "line": "January 2026 federal gasoline rate, 18.4 cents per gallon including the 0.1-cent LUST fee"
+    },
+    {
+      "fields": ["ia-other-worker-payroll"],
+      "file": "p4-mw-ui-financing.txt",
+      "line": "Financing and Employee Contributions, no employee unemployment contribution for Iowa"
+    },
+    {
+      "fields": ["ia-other-worker-payroll"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "Chapter 8 coverage, state temporary disability insurance programs"
+    },
+    {
+      "fields": ["ia-other-worker-payroll"],
+      "file": "p4-sc-leave-inventory.txt",
+      "line": "CRS state paid family and medical leave inventory, September 2026"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p717-p505-worksheet-2-2.txt",
+      "line": "Publication 505 Worksheet 2-2, combined income and taxable Social Security"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Rev. Proc. 2025-32 sections 4.01 and 4.14, 2026 joint brackets and standard deduction"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-schedule-1a.txt",
+      "line": "2026 Schedule 1-A Part V, age and MAGI tests and $6,000 deduction for one eligible spouse"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-tax-table.txt",
+      "line": "2026 Tax Table, joint row $40,650 to $40,700, filed comparison amount $4,385"
+    },
+    {
+      "fields": ["employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "2026 Publication 15, employee Social Security 6.2% and Medicare 1.45%"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "January 2026 gasoline cell D24, $0.30 regular gasoline. July D24 gives the same rate."
+    },
+    {
+      "fields": ["county-income", "city-income", "default-county-income", "default-city-income"],
+      "file": "p4-mw-r1-ia-certified-schools.txt",
+      "line": "FY2027 ProgramData columns L, P and Z, certified instructional, educational improvement and voted physical plant and equipment income surtaxes"
+    },
+    {
+      "fields": ["county-income", "city-income", "default-county-income", "default-city-income"],
+      "file": "p4-mw-r1-ia-school-law.txt",
+      "line": "Iowa Code §257.21, school budget year and income surtax"
+    },
+    {
+      "fields": ["county-income", "city-income", "default-county-income", "default-city-income"],
+      "file": "p4-mw-ia-local-columns.txt",
+      "line": "Form 41-027, county EMS component and combined rate columns",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the published 2025 1% EMS county elections forward and join them to the FY2027 certified school rates.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["county-income", "city-income", "default-county-income", "default-city-income"],
+      "file": "p4-mw-ia-block-sums.txt",
+      "line": "2020 Census POP100 by county, incorporated place and unified school district from SUMLEV 750",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Keep 2025 county and place population totals. Allocate the overlap and the county remainder by their historic block shares, taking largest remainders to keep whole residents.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["county-income", "city-income", "default-county-income", "default-city-income"],
+      "file": "p4-mw-county-2025.txt",
+      "line": "Iowa FIPS 19, SUMLEV 040 statewide and 050 county POPESTIMATE2025"
+    },
+    {
+      "fields": ["county-income", "city-income", "default-county-income", "default-city-income"],
+      "file": "p4-mw-place-2025.txt",
+      "line": "Iowa FIPS 19, 2025 incorporated-place population controls"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund",
+        "state_income_tax"
+      ],
+      "file": "p4-mw-ia-book.txt",
+      "line": "IA 1040 lines 5, 8 and 18–19, tax before and after nonrefundable credits, and combined school and EMS surtax. Refundable credits appear on the state return after line 19 and the launch local refund is zero."
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p414-ia-schedule1.txt",
+      "line": "Schedule 1 retirement subtraction and taxable Social Security subtraction"
+    },
+    {
+      "fields": ["property"],
+      "file": "p813-ia-assessment.txt",
+      "line": "January 1 assessments and payment installments in September and March",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume $100,000 taxable value before exemptions, 20 mills total on each roll, full-year ownership and first senior approval on the 2025 assessment.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p813-ia-homestead.txt",
+      "line": "2024 and 2025 ordinary $4,850 homestead credit basis and $6,500 age-65 exemption. Assessment-year 2026 changes first reach September 2027 payments."
+    },
+    {
+      "fields": ["property"],
+      "file": "p813-ia-owner-claim.txt",
+      "line": "2026 Property Tax Credit Claim, income test and age-70 provision",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume $45,000 prior qualifying household income. It exceeds the ordinary owner threshold, and the launch claimants had not reached 70 by the end of 2025.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p813-ia-rent.txt",
+      "line": "2026 Rent Reimbursement, filing period and payment by income band for 2024 and 2025 rent",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume $45,000 qualifying household income in each prior year, above both rent ceilings.",
+        "issue": 736
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "IA/mfj-senior-working/owner",
+      "source": {
+        "file": "p4-mw-r1-ia-certified-schools.txt",
+        "line": "FY2027 ProgramData L, P and Z, weighted with Census district overlaps for IA 1040 line 19"
+      },
+      "calculation": "The working joint owner has $55,000 wages, $30,000 gross Social Security and no premium. Taxable benefits cap at $25,500. Federal taxable income is $80,500 − $33,850 − $6,000 = $40,650. Brackets give $2,480 + 12% × $15,850 = $4,382, and employee FICA is $55,000 × 7.65% = $4,207.50. Iowa excludes Social Security. The comparison state tax is ($55,000 − $33,850 − $6,000) × 3.8% − $100 = $475.70, and filed line 18 rounds to $476. Round line 19 for each school and EMS pair before multiplying by residents. The school-only sum is 50,946,473 and the combined sum is 51,243,227. Dividing by 3,238,387 gives $15.7321 school and ($51,243,227 − $50,946,473) / 3,238,387 = $0.0916 EMS. The owner pays ($100,000 − $4,850) × 0.010 in March and ($100,000 − $4,850 − $6,500) × 0.010 in September, $1,838 total. Sales on $85,000 for two are $1,005 × 6.94 / 6.00 = $1,162.45. From 28,700.5192 million passenger miles and 2,392,612 drivers, two adults at 9.0 L/100 km use 917.964185 gallons. At $0.184 and $0.30 these cost $168.9054 federal and $275.3893 state. Sum the income tax, FICA, school and EMS, bill, sales and fuel once.",
+      "signedUSD": 12525.7684
+    }
+  ],
+  "digest": "ca1804fdf0ef7364f00ae7832e4c818ba2328f7b9f0fb576a6adb3fe9e61c541"
+}
