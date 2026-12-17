@@ -12,6 +12,8 @@ them. The Rhode Island municipal credit is checked against the parcel assumption
 the net property bill. When the worksheet supplies both an aligned and a statewide return, each total must pass on
 its own. The gate allows a signed app-minus-worksheet difference of up to $15 in absolute value for each return.
 The existing PolicyEngine diagnostics, signed comparisons and worked probes still run independently.
+Legacy Colorado and Missouri statewide manifests cite PolicyEngine net income without a filed state return column.
+Those amounts stay in the existing supplemental comparison.
 
 The preview shows `filedWorksheetWorst` alongside its existing `worst` metric. Exceptions identify both the worksheet
 fields and the return view whose total failed. The promoted ledger also records the signed filed worksheet delta.

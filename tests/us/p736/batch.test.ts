@@ -366,17 +366,31 @@ test("A1 a copied NC result and an Alaska citation cannot establish independent 
   fs.mkdirSync(folder);
   // Deliberately counterfeit the independent worksheet with the engine's own line amounts.
   const rows = new Map<string, Row>();
-  const fields = new Set<string>();
+  const fields = new Set(["state-refund", "nc-circuit-breaker-deferred"]);
   let signedUSD = 0;
   for (const entry of launchCases(new Set(["NC"]), controls.launch, ctx.data)) {
     const { state, profile, tenure } = entry.input;
     const id = [state, profile, tenure].join("/");
     const row: Row = { state, profile, tenure };
-    const tax = entry.result.tax;
+    const { tax, incomeTax } = entry.result;
     assert.equal(tax.status, "complete");
+    assert.equal(incomeTax.status, "complete");
+    row["state-refund"] = incomeTax.value.stateTaxes
+      .flatMap(state => state.refundableCredits)
+      .reduce((sum, credit) => sum + credit.amount, 0)
+      .toFixed(4);
+    row["nc-circuit-breaker-deferred"] = "0.0000";
     for (const line of tax.lines) {
       if (
-        ["sales", "property", "county-income", "city-income", "federal-gasoline", "state-gasoline"].includes(line.id) ||
+        [
+          "sales",
+          "property",
+          "county-income",
+          "city-income",
+          "federal-gasoline",
+          "state-gasoline",
+          "state-income",
+        ].includes(line.id) ||
         (line.category === "employee-payroll" && line.jurisdiction !== "US")
       ) {
         const field = line.id.replace("-gasoline", "_gasoline");

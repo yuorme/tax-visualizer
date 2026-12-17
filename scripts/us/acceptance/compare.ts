@@ -758,6 +758,8 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
   if (alignedWorksheet) run.filedWorksheets = { aligned: alignedWorksheet };
   if (sample.defaultResult && statewide) {
     // Legacy statewide captures supply net income only. The same workers carry over the aligned FICA.
+    // Their evidence can cite default-state-income as a PE value without a matching hand column.
+    if (evidence.supplement?.endsWith("-policyengine")) declaredFields.delete("default-state-income");
     const home = { ...sample, result: sample.defaultResult };
     const statewideWorksheet = filedWorksheet(
       home,
