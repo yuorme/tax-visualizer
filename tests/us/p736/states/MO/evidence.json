@@ -134,7 +134,7 @@
       "line": "Census SUMLEV 040, 2025 Missouri population 6,270,541",
       "estimate": {
         "estimated": true,
-        "derivation": "Weight each city's charge by its own share of statewide population. The unedited high joint profile has $450,000 gross less $7,471 pre-tax premiums, so each city charges $4,425.29 and the statewide worksheet gives $564.1327. The gross-wages statewide proxy gives $573.6567, a $9.5240 city-only difference. Itemizers also reprice federal Schedule A and MO-A with the statewide remittance. BLOCKER #944: hold Missouri. With the traditional-401k edit, mfj-two-children has $72,529 covered pay. The statewide charge is $92.46, but the gross proxy charges $127.48, overstating both annual totals by $35.02. Require corrected remittances and both edited regressions before sign-off.",
+        "derivation": "Weight each city's tax on covered wages by its share of the state population. The high joint profile has $450,000 gross less $7,471 pre-tax premiums. Each city charges $4,425.29 and the statewide charge is $564.1327. Schedule A includes the payment once and MO-A retains the city portion. With the traditional-401k edit, mfj-two-children has $100,000 less $7,471 and two $10,000 deferrals. Each city charges $725.29. Weighting by 799,364 / 6,270,541 gives $92.46. The p944 regressions verify $10,346.28 renting and $12,581.21 owning.",
         "issue": 736
       }
     },
@@ -215,5 +215,5 @@
       "signedUSD": 15138.9262
     }
   ],
-  "digest": "85a4b5e5e676827492f7edb37eb2d0f1048441c312fd6651be4b23d13ed67af4"
+  "digest": "3f30113ef60e8c2341ba6cfae554d72d15b085427f28cd0fe2e8d5f7cfe240b0"
 }
