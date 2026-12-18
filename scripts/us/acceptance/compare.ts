@@ -836,11 +836,18 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
       Number(elections.federal !== "standard"),
       `statewide election ${id}`,
     );
+    // PE includes Schedule 1-A in either election. Check the split even when taxable income
+    // floors at zero, and the combined deduction even when each error alone is within tolerance.
+    const peDeductions = value(supplement, "taxable_income_deductions");
+    const peSenior = value(supplement, "additional_senior_deduction");
+    const appSenior = federal.additionalLines.enhancedSeniorDeduction ?? 0;
     // Both aligned and default signed totals must stand independently. A passing substitution
     // cannot cancel a material error in a raw statewide component.
     run.handComponents.push(
       ...homeRun.handComponents,
-      federal.deduction - value(supplement, "taxable_income_deductions"),
+      federal.deduction - (peDeductions - peSenior),
+      appSenior - peSenior,
+      federal.deduction + appSenior - peDeductions,
       federal.taxableIncome - value(supplement, "taxable_income"),
       value(statewide, "household_refundable_local_tax_credits") - refund,
     );
