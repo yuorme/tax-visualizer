@@ -47,3 +47,29 @@ https://www.tuskegeealabama.gov/sites/g/files/vyhlif3946/f/uploads/infobrochure_
 Occupational Tax Reporting, page 1 lines 1–3, confirms the rate on taxable wages
 https://www.tuskegeealabama.gov/DocumentCenter/View/362/Occupational-Tax-Form
 “TOTAL TAX DUE (3% OF LINE 2)”
+
+Wage-base evidence still missing for #1006 (checked 2026-12-18)
+
+Opelika, Form O-1, lines 2–5 (full extract in p4-sc-al-opelika.txt)
+https://www.opelika-al.gov/DocumentCenter/View/290/Occupational-Quarterly-Return-PDF
+“3. Less Compensation not Subject to License Fee”
+The annual reconciliation requests gross pay and the fee separately.
+https://www.opelika-al.gov/DocumentCenter/View/291/Occupational-Tax-Year-End-Reconciliation-PDF
+Instructions, item 3: “Gross earnings paid before any payroll deductions”
+Ordinance 003-25 §1, amending §14-27 effective April 1, 2025
+https://opelikaobserver.com/2025/02/18/public-notices-week-of-feb-17-2025/
+“one (1) per centum of the gross receipts of each such person”
+The amendment refers to §14-26. I could not verify that definition in the code.
+https://library.municode.com/al/opelika/codes/code_of_ordinances?nodeId=COOR_CH14LITA_ARTIIOCLIFE
+
+Tuskegee, online occupational tax report, Tax computation
+https://www.tuskegeealabama.gov/doing-business/occupational-tax-report
+“1. Gross wages ... 2. Taxable wages ... 3. Total tax due (3% of line 2)”
+Occupational withholding tax reconciliation, period columns
+https://www.tuskegeealabama.gov/doing-business/occupational-withholding-tax-reconciliation
+“Total taxable wages” and “Occupational tax withheld”
+The city ordinance index did not list an occupational wage definition.
+https://www.tuskegeealabama.gov/ordinances
+
+Neither city's reporting instructions above specify the treatment of employee
+section 125 health premiums or employee traditional 401(k) deferrals.

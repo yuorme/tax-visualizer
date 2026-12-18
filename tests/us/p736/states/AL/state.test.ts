@@ -107,7 +107,7 @@ if (process.argv.includes("--export-edits")) {
 } else {
   const data = loadYear(2026);
   for (const state of states)
-    test(`${state} signed annual tax matches the independent worksheet after every offered edit`, () => {
+    test(`${state} signed annual tax matches the gross-pay benchmark after every offered edit`, () => {
       const jurisdictions = data.jurisdictions.filter(column => column.jurisdiction === `US-${state}`);
       const cases = [...editorCases(state)];
       assert.equal(cases.length, 58);
@@ -136,7 +136,9 @@ if (process.argv.includes("--export-edits")) {
           }
           const delta = result.tax.netYearlyTax - expected;
           assert.ok(Math.abs(delta - paid(8644)) <= tolerance, id);
+          // The old bound is conditional on both cities taxing both reductions (#1006).
           assert.ok(Math.abs(delta + (excluded * 274_638) / 519_308_800) <= tolerance, id);
+          if (!joint) assert.ok(Math.abs(delta + (excluded * 327_691) / 519_308_800) <= tolerance, id);
           // Allowing both exclusions everywhere outside Auburn fails both joint edits.
           if (joint) assert.ok((excluded * 472_212) / 519_308_800 > tolerance, id);
         }
@@ -144,6 +146,38 @@ if (process.argv.includes("--export-edits")) {
     });
 
   const launch = loadProfiles(2026);
+  test("AL stays withheld while the joint traditional edit can exceed $15 in both tenures (#1006)", () => {
+    assert.ok(!launch.acceptance.verifiedJurisdictions.includes("US-AL"));
+    const jurisdictions = data.jurisdictions.filter(column => column.jurisdiction === "US-AL");
+    const edits = [...editorCases("AL")].filter(
+      ({ id }) => id.includes("/mfj-two-children/") && id.endsWith("/traditional-401k"),
+    );
+    assert.equal(edits.length, 2);
+    for (const { id, scenario, expected } of edits) {
+      // Reprice the whole return at the survey and published rates. Both cities
+      // might exclude both salary reductions. Only the city component changes.
+      for (const rate of [2, 3]) {
+        const weight = 274_638 + 35_765 + rate * 8644;
+        const difference = (27_471 * weight - 100_000 * (rate - 2) * 8644) / 519_308_800;
+        const cityEffectivePercentOfGross = 549_017 / 5_193_088 - difference / 1000;
+        const alternative = structuredClone(scenario);
+        alternative.homeOverrides = { home: scenario.home, year: scenario.year, cityEffectivePercentOfGross };
+        const { tax, incomeTax } = calculateHousehold(alternative, { ...data, jurisdictions }).results[0];
+        assert.equal(tax.status, "complete", id);
+        assert.equal(incomeTax.status, "complete", id);
+        assert.equal(incomeTax.value.stateReturn.bases[0].returnLines.occupationalDeduction, rate === 3 ? 91 : 90, id);
+        assert.equal(incomeTax.value.federal.netIncomeTax, -457, id);
+        assert.equal(
+          tax.lines.find(line => line.id === "state-income")?.amount,
+          scenario.tenure === "owner" ? 2943 : 2988,
+          id,
+        );
+        assert.ok(Math.abs(expected - tax.netYearlyTax - difference) < 0.01, id);
+        assert.ok(expected - tax.netYearlyTax > tolerance, id);
+      }
+    }
+  });
+
   for (const state of states)
     test(`${state} launch returns, payments, credits and comparison columns`, () => {
       const home = `US-${state}` as const;

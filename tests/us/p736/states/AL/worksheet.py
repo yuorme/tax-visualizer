@@ -149,9 +149,11 @@ def local_bounds(row, quantities, cells, result):
         return 0, 0
     people, _, city, places, rates = local_weights()
     # p736-al-ar-al-occupations.txt and Auburn's return. Macon also taxes pre-deduction pay.
-    gross_places = ("Auburn", "Bessemer", "Gadsden", "Glencoe", "Leeds", "Opelika", "Rainbow City", "Tuskegee")
+    # #1006: Opelika and Tuskegee distinguish gross from taxable compensation.
+    # Neither form settles section 125 premiums or traditional employee deferrals.
+    gross_places = ("Auburn", "Bessemer", "Gadsden", "Glencoe", "Leeds", "Rainbow City")
     uncertain = city - sum(places[p] * rates[p] for p in gross_places)
-    assert uncertain == 274_638
+    assert uncertain == 327_691
     gross = sum(w[0] for w in quantities["workers"])
     excluded = sum(health + k for _, _, health, k in quantities["workers"])
     # Include both the survey rate and the city's 3%, without relying on offsetting errors.
@@ -171,7 +173,6 @@ def local_bounds(row, quantities, cells, result):
         upper = max(upper, base - left - b["federal-net"] - a["state-income"])
     # Round outwards at hand.csv precision.
     lower, upper = floor(lower * 10_000) / 10_000, ceil(upper * 10_000) / 10_000
-    assert max(-lower, upper) <= 15, (row, lower, upper)
     return lower, upper
 
 
@@ -187,7 +188,8 @@ def column_total(row, quantities, cells, compute):
         column["property"] *= housing(home)[2] / quantities["valuation"]
     result = compute(row, quantities, column)
     if row["state"] == "AL":
-        local_bounds(row, quantities, column, result)
+        low, high = local_bounds(row, quantities, column, result)
+        assert max(-low, high) <= 15, (row, low, high)
     fuel = (column["federal_gasoline"] + column["state_gasoline"]) * mileage()[home] / mileage()[row["state"]]
     return signed(result, column["sales"], fuel)
 
@@ -195,6 +197,7 @@ def column_total(row, quantities, cells, compute):
 def calculate(row, quantities, cells):
     result = form40_lines(row, quantities, cells)
     low, high = local_bounds(row, quantities, cells, result)
+    assert max(-low, high) <= 15, (row, low, high)
     alternative = form40_lines(row, {**quantities, "stress": True}, cells)
     fuel = cells["federal_gasoline"] + cells["state_gasoline"]
     return {**result, "al-local-low": low, "al-local-high": high,
@@ -233,6 +236,7 @@ def signed(result, sales, fuel):
 
 
 if __name__ == "__main__":
+    blocked = []
     for entry in map(json.loads, sys.stdin):
         scenario = entry["scenario"]
         total = edited_total(scenario)
@@ -240,9 +244,13 @@ if __name__ == "__main__":
             if entry["id"].startswith("AL/"):
                 low, high = edited_total(scenario, bounds=True)
                 print(entry["id"], f"{total:.4f} {low:+.4f} {high:+.4f}")
+                if max(-low, high) > 15:
+                    blocked.append(entry["id"])
         elif "--stress" in sys.argv:
             alternative = edited_total(scenario, True)
             if abs(total - alternative) > .0001:
                 print(entry["id"], f"{total:.4f} {alternative:.4f} {total - alternative:+.4f}")
         else:
             print(entry["id"], f"{total:.4f}")
+    if blocked:
+        sys.exit("Withhold AL: wage-base range exceeds $15 for " + ", ".join(blocked))

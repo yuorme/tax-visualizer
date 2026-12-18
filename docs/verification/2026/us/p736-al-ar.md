@@ -1,12 +1,12 @@
 # Alabama and Arkansas launch returns, 2026
 
-**Alabama passes the [#902][issue] preview.** The $24.98 stress case allowed exclusions
-that conflict with local gross-pay rules. Even allowing both exclusions everywhere still uncertain,
-the largest edit difference is $14.53 in each tenure. This includes a separate check of
-[Tuskegee’s rate discrepancy][rate]. Arkansas published in [wave 1](p736.md).
-Alabama stays withheld until the [#736 integrator][batch] reviews and promotes the evidence.
+**Keep Alabama withheld and [#902][issue] open.** The automated preview passes all
+30 unedited returns. Two of 58 offered edits remain unresolved under [#1006][bases].
+The joint traditional 401(k) edit could exceed $15 in both tenures even with
+[Tuskegee's published rate][rate]. The [#736 integrator][batch] should hold Alabama.
+Arkansas published in [wave 1](p736.md).
 
-| State | Complete | Preview passes | Raw mismatches | Worst annual USD, app minus expected | Key | Other blockers |
+| State | Complete | Unedited preview passes | Raw mismatches | Worst annual USD, app minus expected | Key | Other automated blockers |
 | --- | ---: | ---: | ---: | ---: | --- | ---: |
 | AL | 30/30 | 30 | 4 | +10.2151 | `AL/mfj-senior-working/owner` | 0 |
 | AR | 30/30 | 30 | 8 | +11.0083 | `AR/hoh-one-child/owner` | 0 |
@@ -58,7 +58,7 @@ locality, employee salary reductions and no expense reimbursements. These weight
 [2025 residents](../sources/p4-sc-al-population.txt) times percentage points at the survey
 rates used above.
 
-| Locality and authority | Weight | Basis for including both salary reductions |
+| Locality and authority | Weight | Wage-base evidence |
 | --- | ---: | --- |
 | [Macon remainder §45-44-244.30(4)](../sources/p736-al-ar-al-occupations.txt#L7) | 8,308 | Includes deductions before pay |
 | [Auburn, individual return](../sources/p736-al-ar-auburn.txt#L10) | 85,113 | Includes retirement and benefits |
@@ -66,30 +66,45 @@ rates used above.
 | [Gadsden §74-111](../sources/p736-al-ar-al-occupations.txt#L19) | 33,367 × 2 | Includes deductions before take-home pay |
 | [Glencoe G-1](../sources/p736-al-ar-al-occupations.txt#L26) | 5,426 × 2 | Gross pay, line 3 removes outside work |
 | [Leeds, rate and base](../sources/p736-al-ar-al-occupations.txt#L32) | 12,831 | No deductions |
-| [Opelika, occupation license](../sources/p736-al-ar-al-occupations.txt#L36) | 35,765 | All gross wages earned within the city |
+| [Opelika, occupation license](../sources/p736-al-ar-al-occupations.txt#L36) | 35,765 | Unresolved, O-1 line 3 subtracts exempt compensation |
 | [Rainbow City, Ordinance 65 notice](../sources/p736-al-ar-al-occupations.txt#L40) | 10,406 × 2 | Explicitly includes savings plans and premiums |
-| [Tuskegee, occupation license](../sources/p736-al-ar-al-occupations.txt#L44) | 8,644 × 2 | Gross in-city wages, rate tested separately below |
+| [Tuskegee, occupation license](../sources/p736-al-ar-al-occupations.txt#L44) | 8,644 × 2 | Unresolved, line 2 distinguishes taxable wages from gross |
 
-**Joint traditional edit.** The owner and renter earn $60,000 and $40,000. The family
-premium is $7,471 and each spouse defers $10,000. County and city at the benchmark are
-$1.5998 and $105.7207. The original control removes $27,471 × (549,017 + 8,308 − 85,113)
-÷ 519,308,800 = $24.9796. Keep that failed counterexample in `--stress` and the original
-home comparisons in `al-local-alternative`. The supported city weight still uncertain is
-549,017 − 274,379 = 274,638. This includes Birmingham in full, so neither its ordinance
-nor any other unresolved exclusion needs to be assumed favorable. Excluding everything
-possible reduces tax by at most $27,471 × 274,638 ÷ 519,308,800 = **$14.5281**.
+**Missing definitions.** [Opelika O-1 lines 2–5](../sources/p4-sc-al-opelika.txt#L24)
+subtract exempt compensation. The [year-end instructions](../sources/p736-al-ar-al-occupations.txt#L51)
+request gross pay before deductions, but reporting gross pay does not establish what is
+taxable. Ordinance 003-25 sets the rate. I could not verify the definition in §14-26.
+[Tuskegee's report](../sources/p736-al-ar-al-occupations.txt#L65) separates gross wages
+from taxable wages and taxes the latter. Neither city's materials establish how employee
+§125 premiums and traditional 401(k) deferrals affect the fee. [#1006][bases] needs
+authority for both treatments in each city before sign-off.
 
-**Separate rate finding [#999][rate].** Tuskegee's brochure and reporting line 3 specify
-3% versus the League's 2%. The extra point increases local tax by $100,000 × 8,644 ÷
-519,308,800 = $1.6645 here. Test the entire interval from −$14.5281 to +$1.6645 in
-local payments, including the rate correction alone and all combinations of exclusions.
-This avoids depending on one error cancelling another. Schedule A line 8 ranges from $93
-to $109. Federal net stays −$457 and taxable income stays in $60,438–$60,454 owner and
-$61,342–$61,358 renter. Form 40 stays $2,943/$2,988. The signed totals at the benchmark
-are $13,240.6802/$12,381.9965, falling no lower than $13,226.15/$12,367.47 to cents.
-For a single worker the largest effect is $6.1728. The other 54 edits stay within $4.821.
+**Joint traditional edit.** Both tenures have $60,000 and $40,000 wages, a $7,471 family
+premium and two $10,000 deferrals. County and city at the benchmark are $1.5998 and
+$105.7207. Signed totals are $13,240.6802 owner and $12,381.9965 renter. The original
+Auburn-only control in `--stress` removes $27,471 × (549,017 + 8,308 − 85,113) ÷
+519,308,800 = $24.9796. Retain the home control in `al-local-alternative`.
+
+The previous $14.5281 bound used 274,638 unresolved city weight and assumed both
+cities taxed both reductions. Including Opelika alone raises the survey-rate difference
+to +$16.4201. Include Birmingham and all other unresolved places in the original
+274,638, then add Opelika and Tuskegee once each. These are possible outcomes,
+not confirmed app errors.
+
+| Both reductions excluded wherever unresolved | Unresolved weight | App minus alternative | Owner total | Renter total | Schedule A line 8 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Survey, Tuskegee 2% | 274,638 + 35,765 + 2 × 8,644 | +$17.3346 | $13,223.3456 | $12,364.6619 | $90 |
+| City, Tuskegee 3% | 274,638 + 35,765 + 3 × 8,644 | +$16.1273 | $13,224.5529 | $12,365.8691 | $91 |
+
+At 3%, the signed difference is ($27,471 × 336,335 − $100,000 × 8,644) ÷ 519,308,800.
+The second term corrects the survey rate once. Reproduce with a city override of
+0.08959340033328918% of gross and unchanged county. With no exclusions that extra
+point costs $1.6645. Across both rates the signed interval is **−$1.6645 to +$17.3346**.
+Line 8 ranges from $90 to $109. Federal net stays −$457 and Form 40 taxable income
+stays in $60,438–$60,457 owner and $61,342–$61,361 renter. State tax stays $2,943/$2,988.
+The single traditional edits stay within $7.3652 and the other 54 within $4.821.
 Outside the fixed cases, a single renter at $1.5 million wages pays $23.97 too little
-from the rate alone. [#999][rate] tracks the data correction.
+from the rate alone. [#999][rate] tracks that separate data correction.
 
 **Rounding and combined error.** For each home, comparison column and edit, split the
 local range at every half dollar on Schedule A line 8. Within a band, preliminary state
@@ -232,6 +247,8 @@ The capture represents zero certified days. No signed pass relies on knowing att
 
 From the repository root, with Node 26 and Python 3.12, run the following. The optional PE replay
 uses the [pinned environment](p736.md#reproduce-the-comparison). Only the integrator changes publication.
+The final `--bounds` command reports the two joint traditional edits above $15 and exits 1
+with the unresolved wage bases in [#1006][bases]. The Node regression test verifies the hold and both repricings.
 
 ```sh
 fnm exec --using=26 npm ci
@@ -246,15 +263,17 @@ done
 fnm exec --using=26 node --import tsx "$states/AL/state.test.ts" --export-edits > "$scratch/edits"
 python3.12 -B "$states/AL/worksheet.py" < "$scratch/edits"
 python3.12 -B "$states/AL/worksheet.py" --stress < "$scratch/edits"
-python3.12 -B "$states/AL/worksheet.py" --bounds < "$scratch/edits"
 fnm exec --using=26 node --import tsx scripts/us/acceptance/batch.ts AL AR
 fnm exec --using=26 node --import tsx --test tests/us/p736/batch.test.ts "$states/AL/state.test.ts"
+python3.12 -B "$states/AL/worksheet.py" --bounds < "$scratch/edits"
+
 # Optional, with the pinned Python environment activated
 python -B "$acc/oracle.py" < "$scratch/cases" > "$scratch/pe.csv"
 grep -E '^(state|AL|AR),' docs/verification/2026/sources/p736-policyengine.csv > "$scratch/pinned.csv"
 cmp "$scratch/pe.csv" "$scratch/pinned.csv"
 ```
 
+[bases]: https://github.com/yuorme/tax-visualizer/issues/1006
 [rate]: https://github.com/yuorme/tax-visualizer/issues/999
 [issue]: https://github.com/yuorme/tax-visualizer/issues/902
 [batch]: https://github.com/yuorme/tax-visualizer/issues/736
