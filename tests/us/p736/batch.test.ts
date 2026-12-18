@@ -41,7 +41,7 @@ function required<T>(value: T | undefined): T {
 }
 
 const ctx = context();
-const controls = { ...ctx, launch: controlProfiles() };
+const controls = { ...ctx, launch: controlProfiles(), previous: readTable("triage", "control") };
 const sample = (state: string) =>
   required(
     [...launchCases(new Set([state]), controls.launch, ctx.data)].find(
@@ -151,6 +151,8 @@ test("approval and independent evidence are both required, including after promo
   assert.equal(csv(merged.hand), csv(ctx.base.hand));
   assert.equal(csv(merged.oracle), csv(ctx.base.oracle));
   assert.equal(ledger.size, 1530);
+  assert.equal(ledger.get("AZ/hoh-child-care/owner")?.finding, "az-dependent-care-ceiling");
+  assert.equal(ledger.get("AZ/hoh-child-care/owner")?.acceptance, "fail");
   const status = (runs: typeof pending.runs) =>
     jurisdictionStatus(pending.checks, launch, pending.blockers, evidencedJurisdictions(launch, runs));
   assert.equal(status(pending.runs).status, "published");
@@ -747,7 +749,8 @@ test("a freshly digested filed return with the wrong net state tax blocks previe
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const folder = path.join(root, state);
   fs.cpSync(path.join(statesDir, state), folder, { recursive: true });
-  const before = preview(state, ctx, root);
+  // Simulate the initial submission without the live NC pin rejecting it before scoring.
+  const before = preview(state, controls, root);
   assert.equal(summary(before).pass, 30);
 
   const worksheet = path.join(folder, "hand.csv");
@@ -755,12 +758,12 @@ test("a freshly digested filed return with the wrong net state tax blocks previe
   const original = required(rows.get(id));
   rows.set(id, { ...original, "state-income": (Number(original["state-income"]) + 25).toFixed(4) });
   fs.writeFileSync(worksheet, csv(rows));
-  const digest = required(preview(state, ctx, root, false).digest);
+  const digest = required(preview(state, controls, root, false).digest);
   assert.notEqual(digest, before.digest);
   const evidence = readEvidence(state, root);
   fs.writeFileSync(path.join(folder, "evidence.json"), JSON.stringify({ ...evidence, digest }));
 
-  const changed = summary(preview(state, ctx, root));
+  const changed = summary(preview(state, controls, root));
   assert.equal(changed.pass, 29);
   assert.equal(changed.rawMismatch, summary(before).rawMismatch);
   assert.deepEqual(
@@ -768,7 +771,8 @@ test("a freshly digested filed return with the wrong net state tax blocks previe
     [id],
   );
   assert.match(changed.exceptions[0].reason, /state-income/);
-  assert.throws(() => promote(ctx, new Map([[state, digest]]), root), /blocked NC/);
+  assert.throws(() => promote(controls, new Map([[state, digest]]), root), /blocked NC/);
+  assert.throws(() => preview(state, ctx, root), /independent capture review NC/);
 });
 
 function signStatewideInputs(pe: Row, sheet: Row) {

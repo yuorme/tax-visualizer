@@ -14,7 +14,7 @@ with zero findings. NC and SC use the statewide wage-tax geography in the origin
 aligned and statewide tax returns coincide. Each passes the raw component checks and the combined
 $15 signed-total bound. The [records](../../../../tests/us/p736/states/) retain all 60 original PolicyEngine
 US 2.162.1/core 3.39.0 rows and input digests. The only new rows are the 60 missing hand rows.
-Both publications remain withheld for independent review and activation by the [#736 integrator][integration].
+Both states publish in [wave 1](p736.md) of [#736][integration].
 
 ## Sales, property and fuel
 

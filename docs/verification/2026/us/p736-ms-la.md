@@ -1,7 +1,7 @@
 # Mississippi and Louisiana launch checks, 2026
 
 [Issue #903](https://github.com/yuorme/tax-visualizer/issues/903) supplies worksheets for
-[#736](https://github.com/yuorme/tax-visualizer/issues/736). Activation and publication remain with the integrator.
+[#736](https://github.com/yuorme/tax-visualizer/issues/736).
 The [MS](../../../../tests/us/p736/states/MS/evidence.json) and
 [LA](../../../../tests/us/p736/states/LA/evidence.json) manifests bind source bytes, locators, estimates,
 input facts, worksheet code and observations to the preview digests.
@@ -12,7 +12,7 @@ input facts, worksheet code and observations to the preview digests.
 | LA | 30/30 | −14.7422 | LA/single-eitc/renter | 0 | 0 |
 
 Each state has 15 owner and 15 renter keys, 30 home runs, 30 comparison runs and 58 offered edits.
-Neither state has a distinct aligned locality. Both previews are withheld pending review, with no exceptions.
+Neither state has a distinct aligned locality. Both publish in [wave 1](p736.md).
 The independent state-return comparison has a worst difference of +$3.00 for each state's working senior
 couple owning a home. The tests require exact state net and applied credits, each hand charge within one cent,
 and all existing component checks. Both the PE-backed total and the total substituting hand state net must

@@ -12,7 +12,7 @@ The first two rows use the explicit facts below. The last is the unchanged Kansa
 | NE submitted | 30/30 | 0 | +3.0650 | NE/mfj-senior-working/owner | 30/30 | 60/60 | 0 |
 | KS original | 27/30 | 0 | −3.1391 | KS/hoh-child-care/renter | 27/30 | 57/58 | 2 |
 
-Each state has 15 profiles in both tenures. Both remain withheld. No county substitution applies,
+Each state has 15 profiles in both tenures. Only Kansas remains withheld. No county substitution applies,
 so aligned and statewide returns coincide. The comparison keeps all tighter checks, including exact
 K-40H dollars. It requires the absolute combined annual difference to be at most $15 on each key.
 Add signed federal and state net taxes, employee charges, local, property, sales and both gasoline

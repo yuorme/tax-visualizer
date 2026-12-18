@@ -22,8 +22,7 @@ their existing limits, including $15 on the annual total.
 supply modeled lines. The manifests pinpoint the formulas and prior reviews of the
 [senior returns](https://github.com/yuorme/tax-visualizer/pull/875#issuecomment-7762781160)
 and [Midwest discrepancies](https://github.com/yuorme/tax-visualizer/pull/811#issuecomment-7670339445).
-The new replacements still require independent digest review. Publication remains withheld for
-[#736](https://github.com/yuorme/tax-visualizer/issues/736).
+[Wave 1](p736.md) activates both reviewed bundles.
 
 ## Michigan
 

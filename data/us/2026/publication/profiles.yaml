@@ -25,10 +25,44 @@ performance: { maxBarMilliseconds: 100 }
 # The status writer and freshness check require evidence for every profile and tenure before clearing a listed home.
 acceptance:
   issue: 736
-  verifiedJurisdictions: []
+  verifiedJurisdictions:
+    - US-AK
+    - US-AR
+    - US-AZ
+    - US-CA
+    - US-CO
+    - US-FL
+    - US-GA
+    - US-HI
+    - US-IA
+    - US-ID
+    - US-IL
+    - US-IN
+    - US-LA
+    - US-MA
+    - US-MI
+    - US-MN
+    - US-MO
+    - US-MS
+    - US-MT
+    - US-NC
+    - US-ND
+    - US-NE
+    - US-NJ
+    - US-NV
+    - US-RI
+    - US-SC
+    - US-SD
+    - US-TN
+    - US-TX
+    - US-UT
+    - US-VA
+    - US-WA
+    - US-WY
 
 # Engine messages that still cite a closed issue, and the open issue that now tracks the work.
 replacedIssues:
+  "693": 914 # Remaining PIT-CG days and fees for New Mexico.
   "702": 928
   "703": 739
 
@@ -164,6 +198,7 @@ editableInputs:
       effects: [{ path: workers.roth401k, value: 6000 }]
 
 # This preset includes the Nebraska Form PTC parcel and the documented state-specific claim assumptions.
+# Case facts use the NE Form 7203 certificates in p736-ks-ne.md and LA provider ratings in p736-ms-la.md.
 # Representative senior parcels apply only to eligible older homeowners.
 profiles:
   - id: single
@@ -194,6 +229,27 @@ profiles:
             priorDcRentalMonths: 2
             taxablePrivateRental: true
             annualRentalSupplement: 0
+      # Form PTC payments on the regular and edited Lincoln bills (p736-ks-ne.md).
+      - jurisdiction: US-NE
+        tenure: owner
+        homeOverrides:
+          home: US-NE
+          year: 2026
+          nePtcQualifiedPaid: 52
+      - jurisdiction: US-NE
+        tenure: owner
+        homeOverrides:
+          home: US-NE
+          year: 2026
+          nePtcQualifiedPaid: 87
+        edit: property-bill
+      - jurisdiction: US-NE
+        tenure: owner
+        homeOverrides:
+          home: US-NE
+          year: 2026
+          nePtcQualifiedPaid: 87
+        edit: property-bill-before-relief
       # NJ net bill includes the prior ANCHOR award (p974-nj.md).
       - jurisdiction: US-NJ
         tenure: owner
@@ -282,6 +338,27 @@ profiles:
           childTaxCreditQualifyingChild: true
           otherDependentCreditEligible: false
     household: {}
+    caseFacts:
+      - jurisdiction: US-NE
+        tenure: owner
+        filingUnit:
+          neForm7203ReservedAmount: 2000
+          neForm7203CertifiedChildIds:
+            - child-1
+        dependents:
+          child-1:
+            neQualifyingCareProgram: false
+            neParentOrLegalGuardian: true
+      - jurisdiction: US-NE
+        tenure: renter
+        filingUnit:
+          neForm7203ReservedAmount: 2000
+          neForm7203CertifiedChildIds:
+            - child-1
+        dependents:
+          child-1:
+            neQualifyingCareProgram: false
+            neParentOrLegalGuardian: true
 
   - id: hoh-child-care
     label: Head of household, one child in paid care
@@ -316,6 +393,27 @@ profiles:
         persons:
           - { personId: child-1, ageAtCare: 4, netExpenses: 6000 }
     household: {}
+    caseFacts:
+      - jurisdiction: US-NE
+        tenure: owner
+        filingUnit:
+          neForm7203ReservedAmount: 2000
+          neForm7203CertifiedChildIds:
+            - child-1
+        dependents:
+          child-1:
+            neQualifyingCareProgram: true
+            neParentOrLegalGuardian: true
+      - jurisdiction: US-NE
+        tenure: renter
+        filingUnit:
+          neForm7203ReservedAmount: 2000
+          neForm7203CertifiedChildIds:
+            - child-1
+        dependents:
+          child-1:
+            neQualifyingCareProgram: true
+            neParentOrLegalGuardian: true
 
   - id: mfj-no-children
     label: Married filing jointly, two earners, no children
@@ -364,8 +462,29 @@ profiles:
           childTaxCreditQualifyingChild: true
           otherDependentCreditEligible: false
     household: {}
-    # Same net bill and embedded award as the single NJ owner.
     caseFacts:
+      # Form PTC payments on the regular and edited Lincoln bills (p736-ks-ne.md).
+      - jurisdiction: US-NE
+        tenure: owner
+        homeOverrides:
+          home: US-NE
+          year: 2026
+          nePtcQualifiedPaid: 52
+      - jurisdiction: US-NE
+        tenure: owner
+        homeOverrides:
+          home: US-NE
+          year: 2026
+          nePtcQualifiedPaid: 87
+        edit: property-bill
+      - jurisdiction: US-NE
+        tenure: owner
+        homeOverrides:
+          home: US-NE
+          year: 2026
+          nePtcQualifiedPaid: 87
+        edit: property-bill-before-relief
+      # Same net bill and embedded award as the single NJ owner.
       - jurisdiction: US-NJ
         tenure: owner
         edit: property-bill
@@ -416,6 +535,49 @@ profiles:
           - { personId: child-1, ageAtCare: 2, netExpenses: 7000 }
           - { personId: child-2, ageAtCare: 5, netExpenses: 5000 }
     household: {}
+    caseFacts:
+      - jurisdiction: US-LA
+        tenure: owner
+        dependents:
+          child-1:
+            laCertifiedCareStars: 0
+          child-2:
+            laCertifiedCareStars: 0
+      - jurisdiction: US-LA
+        tenure: renter
+        dependents:
+          child-1:
+            laCertifiedCareStars: 0
+          child-2:
+            laCertifiedCareStars: 0
+      - jurisdiction: US-NE
+        tenure: owner
+        filingUnit:
+          neForm7203ReservedAmount: 2000
+          neForm7203CertifiedChildIds:
+            - child-1
+            - child-2
+        dependents:
+          child-1:
+            neQualifyingCareProgram: true
+            neParentOrLegalGuardian: true
+          child-2:
+            neQualifyingCareProgram: true
+            neParentOrLegalGuardian: true
+      - jurisdiction: US-NE
+        tenure: renter
+        filingUnit:
+          neForm7203ReservedAmount: 2000
+          neForm7203CertifiedChildIds:
+            - child-1
+            - child-2
+        dependents:
+          child-1:
+            neQualifyingCareProgram: true
+            neParentOrLegalGuardian: true
+          child-2:
+            neQualifyingCareProgram: true
+            neParentOrLegalGuardian: true
 
   - id: mfj-eitc-two-children
     label: Married filing jointly, two children, low income with EITC
@@ -450,6 +612,27 @@ profiles:
           childTaxCreditQualifyingChild: true
           otherDependentCreditEligible: false
     household: {}
+    caseFacts:
+      - jurisdiction: US-NE
+        tenure: owner
+        filingUnit:
+          neForm7203ReservedAmount: 2000
+          neForm7203CertifiedChildIds:
+            - child-1
+        dependents:
+          child-1:
+            neQualifyingCareProgram: false
+            neParentOrLegalGuardian: true
+      - jurisdiction: US-NE
+        tenure: renter
+        filingUnit:
+          neForm7203ReservedAmount: 2000
+          neForm7203CertifiedChildIds:
+            - child-1
+        dependents:
+          child-1:
+            neQualifyingCareProgram: false
+            neParentOrLegalGuardian: true
 
   - id: mfj-high-itemizing
     label: Married filing jointly, two children, high income itemizing

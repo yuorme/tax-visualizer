@@ -1,7 +1,9 @@
 # Delaware and Kentucky launch returns for 2026
 
-**Leave both states unsigned under [#904][task].** The 60 keyed annual results are complete on
-`1990351e`. Kentucky needs [#972][defect]. Both need the [#736][integration] statewide deduction
+**Both states remain unsigned under [#904][task].** The [Kentucky correction](p972-ky-gifts.md)
+resolved [#972][defect]. The four itemizers now agree with PE and Kentucky's scratch pass count
+rose from 18 to 22. The original investigation below uses `1990351e`.
+Both states still need the [#736][integration] statewide deduction
 comparison reconciled and review of the conditional facts below. Publication found no other blockers.
 The [discovery test](../../../../tests/us/p736/batch.test.ts) requires a passing bundle for every state
 directory. As in [Vermont](p736-vt.md), the executable worksheets run in scratch. No shared rows,

@@ -18,8 +18,7 @@ Both states ran 30 home calculations, 30 non-home columns and 58 offered editor 
 116 edited annual totals agree with the independent worksheet to the cent. The $3.00 common
 baseline difference comes from the federal $40,650–$40,700 joint tax table row ($4,385) versus
 the continuous bracket result ($4,382). Arizona adds a $0.50 whole-dollar Form 140 difference
-on $14,700 of Arizona taxable income. The preview leaves publication withheld pending independent
-review and the serial [#736](https://github.com/yuorme/tax-visualizer/issues/736) activation.
+on $14,700 of Arizona taxable income. Both states publish in [wave 1](p736.md).
 [IRS tax table](../sources/p672-tax-table.txt#L1350)
 [Arizona senior return](p826.md#arizona)
 [Georgia senior return](p843.md#georgia)

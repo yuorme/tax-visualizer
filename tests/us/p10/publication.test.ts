@@ -144,6 +144,14 @@ test("the status file lists all 51 jurisdictions, links every blocker and record
   for (const blocker of [...status.launchBlockers, ...Object.values(status.jurisdictions).flatMap(j => j.blockers)])
     assert.ok(blocker.issues.length, `${blocker.check} ${blocker.path} links no issue`);
   assert.equal(launch.acceptance.issue, 736);
+  const approved = "AK AR AZ CA CO FL GA HI IA ID IL IN LA MA MI MN MO MS MT NC ND NE NJ NV RI SC SD TN TX UT VA WA WY"
+    .split(" ")
+    .map(state => `US-${state}`);
+  assert.deepEqual([...launch.acceptance.verifiedJurisdictions].sort(), approved);
+  assert.deepEqual(
+    jurisdictionSchema.options.filter(code => status.jurisdictions[code].status === "published").sort(),
+    approved,
+  );
   for (const code of jurisdictionSchema.options)
     assert.deepEqual(
       status.jurisdictions[code].blockers.filter(b => b.check === "acceptance").map(b => b.issues),

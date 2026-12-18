@@ -1,0 +1,696 @@
+{
+  "year": 2026,
+  "state": "NJ",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "hand.csv",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "New Jersey | 4 | 6.63%",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Use prior printed rate to reconstruct taxable spending"
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-ne-populations-2025.txt",
+      "line": "POPESTIMATE2025",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "NH home weights each of 46 donors by population"
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-ne-nj-sales-rate.txt",
+      "line": "Sales Tax rate, which is 6.625%"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "New Jersey (d) | 6.625%",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Ordinary sellers outside reduced-rate zones"
+      }
+    },
+    {
+      "fields": ["sales", "state-income", "nj-before", "review-nj-return"],
+      "file": "p4-fed-kff.txt",
+      "line": "$1,672 for single",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "One KFF worker premium per wage household unless entered"
+      }
+    },
+    {
+      "fields": ["sales", "state-income", "nj-before", "review-nj-return"],
+      "file": "p4-fed-model-defaults.txt",
+      "line": "one qualifying employer Section 125 plan"
+    },
+    {
+      "fields": ["property", "nj-property-tax-election", "nj-h-deduction"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US34|530800",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Median value times aggregate tax/value, gross rent assumed qualifying"
+      }
+    },
+    {
+      "fields": ["property", "nj-property-tax-election", "nj-h-deduction"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US33|487100",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Comparison uses NH median value and gross rent"
+      }
+    },
+    {
+      "fields": ["property", "nj-property-tax-election", "nj-h-deduction"],
+      "file": "p860-nj-local.txt",
+      "line": "Income may be no more than $10,000",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "Illustrative 450000 at 20 mills, no municipal deduction"
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "New Jersey |",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "2024 passenger VMT per driver, NJ or NH home"
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "New Jersey |",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "2024 passenger VMT per driver, NJ or NH home"
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "New Jersey |",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "2024 passenger VMT per driver, NJ or NH home"
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "13,261",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Distance-weighted 9.0 L/100 km"
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "3.785 411 784"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "A39=New Jersey",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Uniform miles across both 2026 snapshots including spill fee"
+      }
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p736-nj-fuel.txt",
+      "line": "FY2026 | $0.491"
+    },
+    {
+      "fields": ["sales", "state_gasoline"],
+      "file": "p4-ne-fix-nj-credits2026-report.txt",
+      "line": "medical aids; motor fuels"
+    },
+    {
+      "fields": ["county-income", "city-income", "local-refund"],
+      "file": "p4-ne-fix-census-local-tax.txt",
+      "line": "NJ18880484-18880484=0",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Carry 2024 local zero to 2026"
+      }
+    },
+    {
+      "fields": ["county-income", "city-income", "local-refund"],
+      "file": "p4-ne-fix-nj-local-payroll-law.txt",
+      "line": "employer payroll tax"
+    },
+    {
+      "fields": ["nj-unemployment", "nj-workforce", "nj-temporary-disability", "nj-family-leave"],
+      "file": "p4-ne-nj-ui-2026.txt",
+      "line": "0.003825 | 0.0019 | 0.000425 | 0.0023 | January 1, 2026"
+    },
+    {
+      "fields": ["nj-unemployment", "nj-workforce", "nj-temporary-disability", "nj-family-leave"],
+      "file": "p4-ne-nj-ui-2026.txt",
+      "line": "2026 Taxable Wage Base ( UI and WF/SWF"
+    },
+    {
+      "fields": ["nj-unemployment", "nj-workforce", "nj-temporary-disability", "nj-family-leave"],
+      "file": "p4-ne-nj-payroll-2026.txt",
+      "line": "0.23% on the first $171,100"
+    },
+    {
+      "fields": ["nj-unemployment", "nj-workforce", "nj-temporary-disability", "nj-family-leave"],
+      "file": "p4-ne-nj-payroll-base.txt",
+      "line": "to the extent that the employee could have elected to receive cash"
+    },
+    {
+      "fields": ["nj-other-employee"],
+      "file": "p4-mw-ui-financing.txt",
+      "line": "Only Alaska, New Jersey, and Pennsylvania"
+    },
+    {
+      "fields": ["nj-other-employee"],
+      "file": "p4-mw-leave-inventory.txt",
+      "line": "California, New Jersey, New York"
+    },
+    {
+      "fields": ["nj-other-employee"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "California, Hawaii, New Jersey"
+    },
+    {
+      "fields": ["state-income", "nj-before", "review-nj-return"],
+      "file": "p4-ne-nj-cafeteria.txt",
+      "line": "follows the federal treatment"
+    },
+    {
+      "fields": ["state-income", "nj-before", "review-nj-return", "nj-medical"],
+      "file": "p4-ne-nj-cafeteria.txt",
+      "line": "salary, without the reduction, is subject to tax"
+    },
+    {
+      "fields": ["state-income", "nj-before", "review-nj-return"],
+      "file": "p860-nj-resident.txt",
+      "line": "$1,500 exemption for each child"
+    },
+    {
+      "fields": ["state-income", "nj-before", "review-nj-return"],
+      "file": "p860-nj-pensions.txt",
+      "line": "Social Security and Railroad Retirement benefits"
+    },
+    {
+      "fields": ["state-income", "nj-before", "review-nj-return"],
+      "file": "p860-nj-retirement.txt",
+      "line": "37.5 % | Single"
+    },
+    {
+      "fields": ["state-income", "nj-before", "review-nj-return", "nj-medical"],
+      "file": "p860-nj-resident.txt",
+      "line": "Part B of Title XVIII"
+    },
+    {
+      "fields": ["nj-medical"],
+      "file": "p736-nj-medicare.txt",
+      "line": "$81.20 | $284.10"
+    },
+    {
+      "fields": ["nj-property-tax-election", "nj-h-deduction", "state-income", "nj-before", "review-nj-return"],
+      "file": "p860-nj-resident.txt",
+      "line": "your base year property taxes",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "Continuing eligible owner uses 8000 base, compare loss of eligibility"
+      }
+    },
+    {
+      "fields": ["nj-property-tax-election", "nj-h-deduction"],
+      "file": "p4-ne-nj-property-overview.txt",
+      "line": "18% of rent paid"
+    },
+    {
+      "fields": ["nj-property-tax-election", "nj-h-deduction", "state-income", "nj-before", "review-nj-return"],
+      "file": "p736-nj-property.txt",
+      "line": "ANCHOR and Stay NJ Recipients. Do not subtract"
+    },
+    {
+      "fields": ["nj-property-tax-election", "nj-h-deduction"],
+      "file": "p736-nj-property.txt",
+      "line": "Enter the property taxes from line 40a"
+    },
+    {
+      "fields": ["state-income", "nj-before", "review-nj-return"],
+      "file": "p4-ne-nj-estimated-2026.txt",
+      "line": "$1,500 per dependent"
+    },
+    {
+      "fields": ["state-income", "nj-before", "review-nj-return"],
+      "file": "p601-nj-tax-table.txt",
+      "line": "At least But Less Than 1 or 3 2, 4, or 5"
+    },
+    {
+      "fields": ["state-income", "nj-before", "review-nj-return", "state-refund"],
+      "file": "p736-nj-return.txt",
+      "line": "New Jersey Tax Rate Schedules"
+    },
+    {
+      "fields": ["nj-earned-income"],
+      "file": "p736-nj-return.txt",
+      "line": "The NJEITC is 40%"
+    },
+    {
+      "fields": ["nj-child-credit"],
+      "file": "p4-ne-fix-nj-child-law-2026.txt",
+      "line": "$30,000 or under $1,250"
+    },
+    {
+      "fields": ["nj-other-credits"],
+      "file": "p4-ne-fix-nj-caregiver.txt",
+      "line": "Wounded Warrior Caregivers Credit"
+    },
+    {
+      "fields": ["nj-child-dependent-care"],
+      "file": "p736-nj-return.txt",
+      "line": "Worksheet J"
+    },
+    {
+      "fields": ["nj-child-dependent-care"],
+      "file": "p4-fed-usc-21.txt",
+      "line": "reduced (but not below 35 percent)"
+    },
+    {
+      "fields": ["nj-child-dependent-care"],
+      "file": "p736-ok-tables.txt",
+      "line": "Line 10 Credit Limit Worksheet"
+    },
+    {
+      "fields": ["nj-anchor-prior-year-proxy", "review-anchor"],
+      "file": "p860-nj-anchor.txt",
+      "line": "credit will be added",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "2025 owner deduction and renter credit for seniors, proxy otherwise"
+      }
+    },
+    {
+      "fields": ["nj-senior-property-programs", "nj-freeze", "nj-stay", "review-relief"],
+      "file": "p4-ne-fix-nj-freeze.txt",
+      "line": "2024 — $168,268",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "2025 tax 8500 over PAS base 8000, timely receipt"
+      }
+    },
+    {
+      "fields": ["nj-senior-property-programs", "nj-freeze", "nj-stay", "review-relief"],
+      "file": "p860-nj-law.txt",
+      "line": "payment of the difference between"
+    },
+    {
+      "fields": ["nj-senior-property-programs", "nj-freeze", "nj-stay", "review-relief"],
+      "file": "p860-nj-stay.txt",
+      "line": "2024 benefit cap of $6,500"
+    },
+    {
+      "fields": ["nj-senior-property-programs", "nj-freeze", "nj-stay", "review-relief"],
+      "file": "p4-ne-nj-anchor-appropriation-2026.txt",
+      "line": "additional benefit of $250"
+    },
+    {
+      "fields": ["nj-senior-property-programs", "nj-freeze", "nj-stay", "review-relief"],
+      "file": "p4-ne-fix-nj-staynj.txt",
+      "line": "half in quarter 3"
+    },
+    {
+      "fields": ["federal-income"],
+      "file": "p601-nj-anchor-recovery.txt",
+      "line": "recoveries"
+    },
+    {
+      "fields": ["federal-income"],
+      "file": "p601-irs-recovery-worksheets.txt",
+      "line": "Worksheet 2a.",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "Current deductions proxy prior benefit on working-age itemizers"
+      }
+    },
+    {
+      "fields": ["FICA"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "$184,500"
+    },
+    {
+      "fields": ["FICA"],
+      "file": "p736-irs-8959.txt",
+      "line": "0.9% Additional Medicare Tax"
+    },
+    {
+      "fields": ["federal-income"],
+      "file": "p4-fed-irs-fringe.txt",
+      "line": "Accident and health benefits"
+    },
+    {
+      "fields": ["federal-income"],
+      "file": "p4-fed-irs-401k-treatment.txt",
+      "line": "after-tax basis as designated Roth"
+    },
+    {
+      "fields": ["federal-income"],
+      "file": "p791-irs-915.txt",
+      "line": "Worksheet 1"
+    },
+    {
+      "fields": ["federal-income"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$17,966 plus 24%"
+    },
+    {
+      "fields": ["federal-income"],
+      "file": "p672-tax-table.txt",
+      "line": "10,350 10,400 1,038"
+    },
+    {
+      "fields": ["federal-income"],
+      "file": "p672-schedule-1a.txt",
+      "line": "Subtract line 40 from $6,000"
+    },
+    {
+      "fields": ["federal-income"],
+      "file": "p4-fed-irs-ctc.txt",
+      "line": "Multiply line 4 by $2,200"
+    },
+    {
+      "fields": ["federal-income"],
+      "file": "p4-fed-irs-salt-correction.txt",
+      "line": "$40,400"
+    },
+    {
+      "fields": ["federal-income"],
+      "file": "p4-fed-irs-savers.txt",
+      "line": "$60,375 $80,500"
+    },
+    {
+      "fields": ["federal-income"],
+      "file": "p4-fed-usc-213.txt",
+      "line": "7.5 percent of adjusted gross income"
+    },
+    {
+      "fields": ["federal-income"],
+      "file": "p4-fed-usc-170.txt",
+      "line": "0.5-percent floor"
+    },
+    {
+      "fields": ["federal-income"],
+      "file": "p4-fed-irs-p505.txt",
+      "line": "$1,000 ($2,000 if married filing jointly)"
+    },
+    {
+      "fields": ["federal-income"],
+      "file": "p4-fed-usc-163.txt",
+      "line": "any qualified residence interest"
+    },
+    {
+      "fields": ["federal-income"],
+      "file": "p627-irs-6251.txt",
+      "line": "Alternative Minimum Tax"
+    },
+    {
+      "fields": ["federal-income"],
+      "file": "p4-fed-usc-55.txt",
+      "line": "26 percent of so much"
+    },
+    {
+      "fields": ["nj-earned-income"],
+      "file": "p736-nm-eic.txt",
+      "line": "34,500 34,550 0 2,728"
+    },
+    {
+      "fields": ["nj-earned-income"],
+      "file": "p736-vt-eic.txt",
+      "line": "42,000 42,050 0 1,529"
+    },
+    {
+      "fields": ["nj-earned-income"],
+      "file": "p4-fed-usc-32.txt",
+      "line": "1 qualifying child | 34 | 15.98"
+    }
+  ],
+  "probes": [
+    {
+      "id": "NJ/single-senior-working-pension/owner",
+      "source": {
+        "file": "p4-ne-fix-nj-staynj.txt",
+        "line": "half in quarter 3"
+      },
+      "calculation": "21439.7598 + 6200 + 1450 + 610.40 + 4403 - 1550 - 500 - 1687.50 + 9000 + 1089.1780 + 74.4865 + 198.9681",
+      "signedUSD": 40728.2924
+    }
+  ],
+  "digest": "193f32bbfdd1f1e77c1ad0c120adafeefa4368d787bb65b30c9061bf1446caea",
+  "findings": [
+    {
+      "id": "NJ/single-senior-retired/owner",
+      "view": "aligned",
+      "finding": "nj-stay-payment-year",
+      "line": "nj_property_tax_relief",
+      "modeled": 4500,
+      "replacement": "review-relief",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/nj/tax/income/credits/staynj/nj_staynj.py#L27",
+      "publisher": {
+        "file": "p4-ne-fix-nj-staynj.txt",
+        "line": "half in quarter 3"
+      },
+      "calculation": "Basic 1500 + (8500 - 8000) + .75 times (4000 - 1750), before credit",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/970#issuecomment-7811707713"
+    },
+    {
+      "id": "NJ/single-senior-retired/owner",
+      "view": "aligned",
+      "finding": "nj-anchor-credit",
+      "line": "nj_anchor",
+      "modeled": 1500,
+      "replacement": "review-anchor",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/nj/tax/income/credits/anchor/nj_anchor.py#L50",
+      "publisher": {
+        "file": "p860-nj-anchor.txt",
+        "line": "credit will be added"
+      },
+      "calculation": "1500 + unclaimed 2025 credit 50, flows once to total relief",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/970#issuecomment-7811707713"
+    },
+    {
+      "id": "NJ/mfj-senior-retired/owner",
+      "view": "aligned",
+      "finding": "nj-stay-payment-year",
+      "line": "nj_property_tax_relief",
+      "modeled": 4500,
+      "replacement": "review-relief",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/nj/tax/income/credits/staynj/nj_staynj.py#L27",
+      "publisher": {
+        "file": "p4-ne-fix-nj-staynj.txt",
+        "line": "half in quarter 3"
+      },
+      "calculation": "Basic 1500 + (8500 - 8000) + .75 times (4000 - 1750), before credit",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/970#issuecomment-7811707713"
+    },
+    {
+      "id": "NJ/mfj-senior-retired/owner",
+      "view": "aligned",
+      "finding": "nj-anchor-credit",
+      "line": "nj_anchor",
+      "modeled": 1500,
+      "replacement": "review-anchor",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/nj/tax/income/credits/anchor/nj_anchor.py#L50",
+      "publisher": {
+        "file": "p860-nj-anchor.txt",
+        "line": "credit will be added"
+      },
+      "calculation": "1500 + unclaimed 2025 credit 50, flows once to total relief",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/970#issuecomment-7811707713"
+    },
+    {
+      "id": "NJ/single-senior-working-pension/owner",
+      "view": "aligned",
+      "finding": "nj-stay-payment-year",
+      "line": "nj_property_tax_relief",
+      "modeled": 4500,
+      "replacement": "review-relief",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/nj/tax/income/credits/staynj/nj_staynj.py#L27",
+      "publisher": {
+        "file": "p4-ne-fix-nj-staynj.txt",
+        "line": "half in quarter 3"
+      },
+      "calculation": "Basic 1500 + (8500 - 8000) + .75 times (4000 - 1750), before credit",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/970#issuecomment-7811707713"
+    },
+    {
+      "id": "NJ/single-senior-working-pension/owner",
+      "view": "aligned",
+      "finding": "nj-anchor-credit",
+      "line": "nj_anchor",
+      "modeled": 1500,
+      "replacement": "review-anchor",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/nj/tax/income/credits/anchor/nj_anchor.py#L50",
+      "publisher": {
+        "file": "p860-nj-anchor.txt",
+        "line": "credit will be added"
+      },
+      "calculation": "1500 + unclaimed 2025 credit 50, flows once to total relief",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/970#issuecomment-7811707713"
+    },
+    {
+      "id": "NJ/single-senior-working-pension/owner",
+      "view": "aligned",
+      "finding": "nj-medicare",
+      "line": "state_income_tax",
+      "modeled": 4265.459,
+      "replacement": "review-nj-return",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/nj/tax/income/deductions/nj_medical_expense_deduction.py#L74",
+      "publisher": {
+        "file": "p860-nj-resident.txt",
+        "line": "Part B of Title XVIII"
+      },
+      "calculation": "Worksheet F zero paid. Apply H on 8000 PAS base and retain continuous PE rates before separate relief.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/970#issuecomment-7811707713"
+    },
+    {
+      "id": "NJ/single-senior-working-pension/renter",
+      "view": "aligned",
+      "finding": "nj-medicare",
+      "line": "state_income_tax",
+      "modeled": 4579.3979,
+      "replacement": "review-nj-return",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/nj/tax/income/deductions/nj_medical_expense_deduction.py#L74",
+      "publisher": {
+        "file": "p860-nj-resident.txt",
+        "line": "Part B of Title XVIII"
+      },
+      "calculation": "Worksheet F zero paid. Apply H on 18 percent of 22620 rent and retain continuous PE rates before separate relief.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/970#issuecomment-7811707713"
+    },
+    {
+      "id": "NJ/mfj-senior-working/owner",
+      "view": "aligned",
+      "finding": "nj-stay-payment-year",
+      "line": "nj_property_tax_relief",
+      "modeled": 4500,
+      "replacement": "review-relief",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/nj/tax/income/credits/staynj/nj_staynj.py#L27",
+      "publisher": {
+        "file": "p4-ne-fix-nj-staynj.txt",
+        "line": "half in quarter 3"
+      },
+      "calculation": "Basic 1500 + (8500 - 8000) + .75 times (4000 - 1750), before credit",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/970#issuecomment-7811707713"
+    },
+    {
+      "id": "NJ/mfj-senior-working/owner",
+      "view": "aligned",
+      "finding": "nj-anchor-credit",
+      "line": "nj_anchor",
+      "modeled": 1500,
+      "replacement": "review-anchor",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/nj/tax/income/credits/anchor/nj_anchor.py#L50",
+      "publisher": {
+        "file": "p860-nj-anchor.txt",
+        "line": "credit will be added"
+      },
+      "calculation": "1500 + unclaimed 2025 credit 50, flows once to total relief",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/970#issuecomment-7811707713"
+    },
+    {
+      "id": "NJ/mfj-senior-working/owner",
+      "view": "aligned",
+      "finding": "nj-medicare",
+      "line": "state_income_tax",
+      "modeled": 659.141,
+      "replacement": "review-nj-return",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/nj/tax/income/deductions/nj_medical_expense_deduction.py#L74",
+      "publisher": {
+        "file": "p860-nj-resident.txt",
+        "line": "Part B of Title XVIII"
+      },
+      "calculation": "Worksheet F zero paid. Apply H on 8000 PAS base and retain continuous PE rates before separate relief.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/970#issuecomment-7811707713"
+    },
+    {
+      "id": "NJ/mfj-senior-working/renter",
+      "view": "aligned",
+      "finding": "nj-medicare",
+      "line": "state_income_tax",
+      "modeled": 745.3879,
+      "replacement": "review-nj-return",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/nj/tax/income/deductions/nj_medical_expense_deduction.py#L74",
+      "publisher": {
+        "file": "p860-nj-resident.txt",
+        "line": "Part B of Title XVIII"
+      },
+      "calculation": "Worksheet F zero paid. Apply H on 18 percent of 22620 rent and retain continuous PE rates before separate relief.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/970#issuecomment-7811707713"
+    }
+  ],
+  "facts": [
+    {
+      "profile": "single",
+      "claim": {
+        "jurisdiction": "US-NJ",
+        "tenure": "owner",
+        "homeOverrides": {
+          "home": "US-NJ",
+          "year": 2026,
+          "annualPropertyBill": 6000,
+          "njEmbeddedRelief": 1500
+        },
+        "edit": "property-bill"
+      },
+      "source": {
+        "file": "p860-nj-resident.txt",
+        "line": "ANCHOR and Stay NJ Recipients. Do not subtract the"
+      }
+    },
+    {
+      "profile": "mfj-two-children",
+      "claim": {
+        "jurisdiction": "US-NJ",
+        "tenure": "owner",
+        "homeOverrides": {
+          "home": "US-NJ",
+          "year": 2026,
+          "annualPropertyBill": 6000,
+          "njEmbeddedRelief": 1500
+        },
+        "edit": "property-bill"
+      },
+      "source": {
+        "file": "p860-nj-resident.txt",
+        "line": "ANCHOR and Stay NJ Recipients. Do not subtract the"
+      }
+    }
+  ]
+}

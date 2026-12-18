@@ -1,9 +1,10 @@
 # Virginia and West Virginia launch acceptance, 2026
 
 [#899](https://github.com/yuorme/tax-visualizer/issues/899) covers 15 launch profiles in each tenure in Virginia
-and West Virginia. Virginia's 30 cases pass the shared preview, pending review and activation by
-[#736](https://github.com/yuorme/tax-visualizer/issues/736). West Virginia remains unsigned pending
-[#945](https://github.com/yuorme/tax-visualizer/issues/945) and review of its four oracle corrections.
+and West Virginia. Virginia publishes in [wave 1](p736.md). The West Virginia calculations below
+describe the pre-fix benchmark. [Worker-week pricing](p945-wv-service-fees.md) resolves #945.
+West Virginia still needs a runnable worksheet, review of the four credit corrections and the
+payment split [#991](https://github.com/yuorme/tax-visualizer/issues/991).
 Both states have complete returns in the app. Neither selects distinct aligned geography, so one return per key
 covers both views. Each state was exercised at home, in a non-home column, and with all 58 offered editor entries.
 

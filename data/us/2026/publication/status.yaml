@@ -15,55 +15,20 @@ jurisdictions:
         profiles:
           - every launch profile
   US-AK:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: All launch comparisons pass for US-AK. Publication acceptance is pending (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-AZ:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-AZ (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-AR:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-AR (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-CA:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: All launch comparisons pass for US-CA. Publication acceptance is pending (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-CO:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: All launch comparisons pass for US-CO. Publication acceptance is pending (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-CT:
     status: withheld
     blockers:
@@ -107,75 +72,26 @@ jurisdictions:
           - single-eitc/renter
           - single/renter
   US-FL:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: All launch comparisons pass for US-FL. Publication acceptance is pending (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-GA:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-GA (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-HI:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: All launch comparisons pass for US-HI. Publication acceptance is pending (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-ID:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: All launch comparisons pass for US-ID. Publication acceptance is pending (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-IL:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: All launch comparisons pass for US-IL. Publication acceptance is pending (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-IN:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: All launch comparisons pass for US-IN. Publication acceptance is pending (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-IA:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: All launch comparisons pass for US-IA. Publication acceptance is pending (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-KS:
     status: withheld
     blockers:
@@ -213,23 +129,8 @@ jurisdictions:
         profiles:
           - every launch profile
   US-LA:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-LA (#736).
-        profiles:
-          - every launch profile
-      - check: complete
-        path: laCertifiedCareStars
-        issues:
-          - 669
-        reason: The Louisiana parent credit needs each eligible child's highest R-10614 rating or confirmation of no certificate. See https://github.com/yuorme/tax-visualizer/issues/669.
-        profiles:
-          - mfj-child-care/owner
-          - mfj-child-care/renter
+    status: published
+    blockers: []
   US-ME:
     status: withheld
     blockers:
@@ -261,107 +162,29 @@ jurisdictions:
         profiles:
           - every launch profile
   US-MA:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-MA (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-MI:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-MI (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-MN:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-MN (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-MS:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-MS (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-MO:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: All launch comparisons pass for US-MO. Publication acceptance is pending (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-MT:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: All launch comparisons pass for US-MT. Publication acceptance is pending (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-NE:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-NE (#736).
-        profiles:
-          - every launch profile
-      - check: complete
-        path: ne-childcare-parent
-        issues:
-          - 693
-        reason: Form 7203 allows up to $2,000. Confirm the children named on the DOR certificate, the DOR reservation and approved amount. See https://github.com/yuorme/tax-visualizer/issues/693.
-        profiles:
-          - hoh-child-care/owner
-          - hoh-child-care/renter
-          - hoh-eitc-two-children/owner
-          - hoh-eitc-two-children/renter
-          - mfj-child-care/owner
-          - mfj-child-care/renter
-          - mfj-eitc-two-children/owner
-          - mfj-eitc-two-children/renter
-      - check: complete
-        path: nePtcQualifiedPaid
-        issues:
-          - 736
-        reason: "Enter Form PTC line 2a for all parcels and property tax years paid during the calendar year. Other parcels can qualify even with a zero current-home bill (https://github.com/yuorme/tax-visualizer/issues/736). Launch example ($52): One Lincoln District 1 residence assessed at the Nebraska ACS median value, with its 2025 bill paid in full in 2026 and no other parcel payments. Southeast Community College levied $0.020 per $100, with no bonds or assumed voter override. Allocate the non-agland bill credit by levy share. Assume no additional homestead relief. The school-district credit applies only to school taxes. Assumed valuation: $279,200."
-        profiles:
-          - mfj-two-children/owner
-          - single/owner
+    status: published
+    blockers: []
   US-NV:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: All launch comparisons pass for US-NV. Publication acceptance is pending (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-NH:
     status: withheld
     blockers:
@@ -383,15 +206,8 @@ jurisdictions:
           - mfj-eitc-two-children/owner
           - single-eitc/owner
   US-NJ:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-NJ (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-NM:
     status: withheld
     blockers:
@@ -405,7 +221,7 @@ jurisdictions:
       - check: complete
         path: nm-child-day-care
         issues:
-          - 693
+          - 914
         reason: PIT-RC could refund up to $960. Confirm eligible days and fees on the PIT-CG statements. See https://github.com/yuorme/tax-visualizer/issues/693.
         profiles:
           - hoh-eitc-two-children/owner
@@ -423,25 +239,11 @@ jurisdictions:
         profiles:
           - every launch profile
   US-NC:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-NC (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-ND:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: All launch comparisons pass for US-ND. Publication acceptance is pending (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-OH:
     status: withheld
     blockers:
@@ -555,65 +357,23 @@ jurisdictions:
         profiles:
           - every launch profile
   US-RI:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-RI (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-SC:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-SC (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-SD:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: All launch comparisons pass for US-SD. Publication acceptance is pending (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-TN:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: All launch comparisons pass for US-TN. Publication acceptance is pending (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-TX:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: All launch comparisons pass for US-TX. Publication acceptance is pending (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-UT:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: All launch comparisons pass for US-UT. Publication acceptance is pending (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-VT:
     status: withheld
     blockers:
@@ -625,25 +385,11 @@ jurisdictions:
         profiles:
           - every launch profile
   US-VA:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-VA (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-WA:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: All launch comparisons pass for US-WA. Publication acceptance is pending (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-WV:
     status: withheld
     blockers:
@@ -681,12 +427,5 @@ jurisdictions:
           - mfj-two-children/owner
           - single/owner
   US-WY:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: All launch comparisons pass for US-WY. Publication acceptance is pending (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
