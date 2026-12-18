@@ -3312,6 +3312,12 @@ export function applyTopicPending(
     Object.values(s.homeOverrides.dcScheduleH).every(v => v === undefined)
   )
     delete s.homeOverrides.dcScheduleH;
+  if (
+    topic === "Home" &&
+    s.homeOverrides?.ksHomestead &&
+    Object.values(s.homeOverrides.ksHomestead).every(v => v === undefined)
+  )
+    delete s.homeOverrides.ksHomestead;
   if (topic === "Retirement") {
     for (const [i, adult] of s.filingUnit.adults.entries()) {
       const excluded = adult.ndPensionExclusions;

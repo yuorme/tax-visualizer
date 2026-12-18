@@ -205,7 +205,11 @@ function calculateBar(
           filingUnit.adults.some(a => a.age >= number(seniorProgram.params, "transfer-age", "years")))
       : filingUnit.adults.some(a => a.age > freezeAge);
   const raw = resolveJurisdictionInputs({ scenario, quantities, data });
-  if (ksHomestead) {
+  // Older links may contain only line 4 or an empty claim. Neither identifies a different parcel.
+  if (
+    ksHomestead &&
+    Object.entries(ksHomestead).some(([key, value]) => key !== "federalEitcReceived" && value !== undefined)
+  ) {
     raw.ksHomestead = ksHomestead;
     const advance = ksHomestead.refundAdvance;
     const bill = raw.annualOwnerTax;
@@ -232,11 +236,9 @@ function calculateBar(
     mayHaveOwnerRelief ? seniorProgram : undefined,
   );
   // Apply the household receipt after resolving the parcel so it cannot displace a senior example bill.
-  if (jurisdiction === "US-KS" && scenario.tenure === "owner" && filingUnit.ksFederalEitcReceived !== undefined)
-    resolved.ksHomestead = {
-      ...resolved.ksHomestead,
-      federalEitcReceived: ksHomestead?.federalEitcReceived ?? filingUnit.ksFederalEitcReceived,
-    };
+  const received = ksHomestead?.federalEitcReceived ?? filingUnit.ksFederalEitcReceived;
+  if (jurisdiction === "US-KS" && scenario.tenure === "owner" && received !== undefined)
+    resolved.ksHomestead = { ...resolved.ksHomestead, federalEitcReceived: received };
   const lines = [...calculateDefaultTaxes({ scenario, quantities, inputs: resolved, federal: federalData, data })];
   const sales = lines.find(line => line.category === "sales");
   if (!sales) throw new Error("Default tax ledger must include the sales line");

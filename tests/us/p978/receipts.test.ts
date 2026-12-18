@@ -30,8 +30,8 @@ function profile(id: string) {
   return { ...p, caseFacts: undefined };
 }
 
-function price(s: UsScenario, options?: HouseholdOptions) {
-  const results = calculateHousehold(s, data, options).results;
+function price(s: UsScenario, options?: HouseholdOptions, states: typeof year = data) {
+  const results = calculateHousehold(s, states, options).results;
   const ks = results.find(r => r.jurisdiction === "US-KS");
   assert.ok(ks);
   return { ks, others: results.filter(r => r !== ks) };
@@ -169,12 +169,72 @@ test("A filed line wins over a saved amount until corrected or cleared in the Ka
   assert.throws(() => applyTopicPending("Home", home, local, new Map([[field, "-1"]])));
 });
 
+function seniorOwner(home: "US-KS" | "US-IN") {
+  const s = profileScenario(profile("single-senior-retired"), "owner", home, "US-KS");
+  s.filingUnit.adults = [
+    { id: "adult-1", age: 66, eligibleSsn: true, grossAnnualWages: 41430, annualHealthPremium: 0 },
+  ];
+  return s;
+}
+
+function missingSeniorReceipt(ks: HouseholdJurisdictionResult) {
+  assert.equal(ks.tax.netYearlyTax, null);
+  assert.equal(ks.incomeTax.status, "incomplete");
+  assert.ok(ks.incomeTax.gaps.some(g => g.reason.includes("EITC")));
+}
+
+test("Empty Kansas claims leave the senior parcel intact, including a saved zero receipt", () => {
+  const s = seniorOwner("US-KS");
+  s.homeOverrides = { home: s.home, year: s.year, ksHomestead: {} };
+  missingSeniorReceipt(price(s).ks);
+  s.filingUnit.ksFederalEitcReceived = 0;
+  assert.equal(signed(price(s).ks, 35).toFixed(2), "10636.44");
+  const options = { ksHomestead: { year: s.year, claim: { federalEitcReceived: 3002 } } };
+  assert.equal(signed(price(s, options).ks, 0).toFixed(2), "10671.44");
+});
+
+test("Editing a Kansas receipt preserves personal parcel facts, including zero and false", () => {
+  const s = seniorOwner("US-KS");
+  const facts = { timelyPaidTax: 0, svrBaseYear: false } as const;
+  s.homeOverrides = { home: s.home, year: s.year, ksHomestead: { ...facts, federalEitcReceived: 3002 } };
+  applyTopicPending("Home", s, view, new Map([[field, ""]]));
+  assert.deepEqual(s.homeOverrides.ksHomestead, facts);
+  const { inputs } = price(s).ks;
+  assert.deepEqual(inputs.ksHomestead, facts);
+  assert.ok(!inputs.seniorLaunchParcel);
+});
+
 for (const home of ["US-KS", "US-IN"] as const) {
+  test(`A legacy receipt survives reload and edits without replacing the senior parcel with ${home} home`, () => {
+    const legacy = seniorOwner("US-KS");
+    legacy.homeOverrides = { home: legacy.home, year: legacy.year, ksHomestead: { federalEitcReceived: 3002 } };
+    const s = changeHome(legacy, home);
+    const editor = home === "US-KS" ? viewSchema.parse({}) : view;
+    const [zero, over] = home === "US-KS" ? ["10636.44", "10671.44"] : ["10560.26", "10595.26"];
+    const baseline = price(seniorOwner(home), undefined, year).others;
+    const check = (expected?: string, refund = 0) => {
+      const saved = parseScenario(JSON.parse(JSON.stringify(s)));
+      const { ks, others } = price(saved, undefined, year);
+      assert.deepEqual(others, baseline);
+      assert.equal(ks.inputs.seniorLaunchParcel, true);
+      assert.equal(ks.inputs.ksHomestead?.eligibleGeneralPropertyTax, 3000);
+      if (expected === undefined) missingSeniorReceipt(ks);
+      else assert.equal(signed(ks, refund).toFixed(2), expected);
+    };
+    check(over);
+    for (const received of [0, 3002]) {
+      applyTopicPending("Home", s, editor, new Map([[field, ""]]));
+      assert.equal(s.homeOverrides?.ksHomestead, undefined);
+      check();
+      applyTopicPending("Home", s, editor, new Map([[field, String(received)]]));
+      assert.equal(s.homeOverrides?.ksHomestead, undefined);
+      if (received === 0) check(zero, 35);
+      else check(over);
+    }
+  });
+
   test(`Clearing a material receipt preserves the senior parcel with ${home} home`, () => {
-    const s = profileScenario(profile("single-senior-retired"), "owner", home, "US-KS");
-    s.filingUnit.adults = [
-      { id: "adult-1", age: 66, eligibleSsn: true, grossAnnualWages: 41430, annualHealthPremium: 0 },
-    ];
+    const s = seniorOwner(home);
     const editor = home === "US-KS" ? viewSchema.parse({}) : view;
     const edit = (text: string) => {
       applyTopicPending("Home", s, editor, new Map([[field, text]]));
@@ -186,9 +246,7 @@ for (const home of ["US-KS", "US-IN"] as const) {
     assert.equal(over.inputs.seniorLaunchParcel, true);
     assert.equal(over.inputs.ksHomestead?.eligibleGeneralPropertyTax, 3000);
     const cleared = edit("");
-    assert.equal(cleared.tax.netYearlyTax, null);
-    assert.equal(cleared.incomeTax.status, "incomplete");
-    assert.ok(cleared.incomeTax.gaps.some(g => g.reason.includes("EITC")));
+    missingSeniorReceipt(cleared);
     const parcel = { ...over.inputs.ksHomestead };
     delete parcel.federalEitcReceived;
     assert.deepEqual(cleared.inputs.ksHomestead, parcel);
