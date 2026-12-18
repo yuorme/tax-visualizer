@@ -2,7 +2,7 @@ import materiality from "../../../../../data/us/materiality.json" with { type: "
 import { decimalProduct, decimalSum } from "../../wage-arithmetic.ts";
 import { amount, CoverageError, itemizationCredit, number, upperRow } from "../credits/shared.ts";
 import type { CreditComponentDefinition } from "../credits/types.ts";
-import { homesteadEligibility, kansasHomestead, line15 } from "./homestead.ts";
+import { homesteadEligibility, homesteadLine4, kansasHomestead, line15 } from "./homestead.ts";
 
 // All three claims settle the same advance. Keep their separate ledger keys,
 // posting both the award and any repayment only on the elected form.
@@ -55,7 +55,7 @@ export const kansasRefund: CreditComponentDefinition = {
     const unknown = net && claim?.refundAdvance === undefined && claim?.priorYearRefundAwarded !== false;
     const advance = claim?.refundAdvance ?? 0;
     const value = amount(input.quantities.homeValue, "homeValue");
-    const line4 = Math.round(decimalSum(Math.max(0, claim?.wagesOrKansasAgi ?? agi), claim?.federalEitcReceived ?? 0));
+    const { receipts, line4 } = homesteadLine4(input);
     const other =
       line4 +
       Math.round(claim?.otherTaxableIncome ?? 0) +
@@ -78,9 +78,9 @@ export const kansasRefund: CreditComponentDefinition = {
       const benefits = claim?.eligibleSocialSecurityAndSsi ?? (bound === "high" ? 0 : ss);
       const income =
         other + Math.round(claim?.additionalPensionsAndRailroad ?? decimalSum(pension, bound === "high" ? 0 : rr));
-      const receipts = bound !== "low" || claim?.federalEitcReceived !== undefined;
+      const canPay = bound !== "low" || receipts !== undefined;
       const band =
-        receipts &&
+        canPay &&
         (eligible || (bound === "high" && uncertainBlindness)) &&
         value <= number(h.params, "property-value-ceiling", "USD")
           ? upperRow(
@@ -93,7 +93,7 @@ export const kansasRefund: CreditComponentDefinition = {
       const timely = Math.min(gross, Math.round(claim?.timelyPaidTax ?? (bound === "low" ? 0 : gross)));
       const relief =
         ptAge &&
-        receipts &&
+        canPay &&
         value <= number(pt.params, "property-value-ceiling", "USD") &&
         income + Math.round(benefits) <= number(pt.params, "income-ceiling", "USD/year")
           ? Math.round(decimalProduct(timely, number(pt.params, "tax-refund-rate", "fraction")))
@@ -142,10 +142,7 @@ export const kansasRefund: CreditComponentDefinition = {
           "ksHomestead.svrBaseYear",
           "Kansas needs the qualifying base-year appraisal and tax or no eligible base year (#794)",
         );
-      if (
-        claim?.eligibleGeneralPropertyTax === undefined &&
-        (canFreeze || (claim?.federalEitcReceived !== undefined && !ptAge))
-      )
+      if (claim?.eligibleGeneralPropertyTax === undefined && (canFreeze || (receipts !== undefined && !ptAge)))
         throw new CoverageError(
           "ksHomestead.eligibleGeneralPropertyTax",
           "Enter general property tax excluding special assessments for the Kansas claim (#794)",
