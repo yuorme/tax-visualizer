@@ -1,0 +1,1059 @@
+{
+  "year": 2026,
+  "state": "MD",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "hand.csv",
+  "supplement": "supplement.csv",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Income | Maryland | 4 | 6.00%",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Carry family cells forward at the 2026 combined rate"
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Maryland | 6.00%"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-sa-md-sales.txt",
+      "line": "in Maryland is 6%"
+    },
+    {
+      "fields": ["sales", "default-state-payment"],
+      "file": "p4-fed-kff.txt",
+      "line": "$7,471",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Worker share by coverage unit"
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US24|445800",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "Median value times aggregate ratio"
+      }
+    },
+    {
+      "fields": ["md-renters-credit"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US24|1822|22",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "MD gross rent proxies monthly occupancy rent"
+      }
+    },
+    {
+      "fields": ["md-renters-credit"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US25|1962|25",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "MA-home comparison uses the same proxy"
+      }
+    },
+    {
+      "fields": ["md-renters-credit"],
+      "file": "p736-md-returns.txt",
+      "line": "Gross rent adds separately paid",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "No ACS breakdown by utility arrangement"
+      }
+    },
+    {
+      "fields": ["md-renters-credit"],
+      "file": "p736-md-returns.txt",
+      "line": "heat with electricity or gas reduces rent by 18%"
+    },
+    {
+      "fields": ["md-renters-credit"],
+      "file": "p414-md-renter-statute.txt",
+      "line": "less the reasonable value of the utilities"
+    },
+    {
+      "fields": ["md-renters-credit"],
+      "file": "p414-md-renter-application.txt",
+      "line": "Field 24: Mark which utilities"
+    },
+    {
+      "fields": ["property", "md-homeowners-credit"],
+      "file": "p414-md-owner-statute.txt",
+      "line": "$300,000",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "Approved senior parcel, other bills net"
+      }
+    },
+    {
+      "fields": ["md-renters-credit"],
+      "file": "p414-md-renter-statute.txt",
+      "line": "15% of the occupancy rent",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "12 months at median rent, no subsidy"
+      }
+    },
+    {
+      "fields": ["md-renters-credit"],
+      "file": "p414-md-renter-application.txt",
+      "line": "3 $26,650",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "Gross receipts proxy prior income"
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "A29=Maryland"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-md-fuel-chart-2025.txt",
+      "line": "Combined Applicable Rate 0.4600"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-md-fuel-chart-2026.txt",
+      "line": "Combined Applicable Rate 0.4660"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Maryland |",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Passenger miles per driver per adult"
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Maryland |",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Passenger miles per driver per adult"
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Maryland |",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Passenger miles per driver per adult"
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "13,261",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "2023 gasoline fleet proxy"
+      }
+    },
+    {
+      "fields": ["md-no-2026-famli-contribution"],
+      "file": "p4-sa-md-leave.txt",
+      "line": "payroll withholding begins on January 1, 2027"
+    },
+    {
+      "fields": ["md-no-2026-famli-contribution"],
+      "file": "p4-mw-ui-financing.txt",
+      "line": "Only Alaska, New Jersey, and Pennsylvania"
+    },
+    {
+      "fields": ["default-county-income", "default-city-income"],
+      "file": "p4-sa-census-counties.txt",
+      "line": "Maryland,Maryland,6265347",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Weight county and city benchmark dollars separately"
+      }
+    },
+    {
+      "fields": ["default-county-income", "default-city-income"],
+      "file": "p4-sa-local-assumptions.txt",
+      "line": "75000 - 3400"
+    },
+    {
+      "fields": ["default-county-income", "default-city-income"],
+      "file": "p4-sa-fix-md-complete-tables.txt",
+      "line": "68,400 68,450 1,892 1,847",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Carry Anne Arundel midpoint at unchanged rates"
+      }
+    },
+    {
+      "fields": ["default-county-income", "default-city-income", "county-income", "city-income", "review-county"],
+      "file": "p4-sa-md-withholding.txt",
+      "line": "Allegany 3.20%"
+    },
+    {
+      "fields": ["default-state-payment", "review-county", "review-refund"],
+      "file": "p606-md-filing-requirement.txt",
+      "line": "exclusion of Social"
+    },
+    {
+      "fields": ["default-state-payment", "review-county", "review-refund"],
+      "file": "p606-md-no-liability.txt",
+      "line": "is not liable for income tax"
+    },
+    {
+      "fields": ["default-state-payment", "review-county", "review-refund"],
+      "file": "p612-md-filing.txt",
+      "line": "filing for refund only"
+    },
+    {
+      "fields": ["default-state-payment", "review-county", "review-refund"],
+      "file": "p4-sa-md-return.txt",
+      "line": "LOCAL EARNED INCOME CREDIT WORKSHEET (19B)",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Carry 502 worksheet order"
+      }
+    },
+    {
+      "fields": ["default-state-payment", "review-county", "review-refund"],
+      "file": "p4-sa-md-deduction-law.txt",
+      "line": "$6,700"
+    },
+    {
+      "fields": ["default-state-payment", "review-county", "review-refund"],
+      "file": "p4-sa-bls-chained-cpi.txt",
+      "line": "SUUR0000SA0",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "September through August averages, floor increase to $50"
+      }
+    },
+    {
+      "fields": ["default-state-payment", "review-county", "review-refund"],
+      "file": "p4-sa-md-phaseout.txt",
+      "line": "7.5 percent of FAGI"
+    },
+    {
+      "fields": ["default-state-payment", "review-county", "review-refund"],
+      "file": "p4-sa-md-allowances.txt",
+      "line": "Standard deduction is $3,400"
+    },
+    {
+      "fields": ["default-state-payment", "review-county", "review-refund"],
+      "file": "p4-sa-fix-md-complete-tables.txt",
+      "line": "51,700 51,750 2,404",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Carry resident midpoints at unchanged rates"
+      }
+    },
+    {
+      "fields": ["default-state-payment", "review-county", "review-refund"],
+      "file": "p4-sa-fix-md-child-law.txt",
+      "line": "$500"
+    },
+    {
+      "fields": ["default-state-payment", "review-county", "review-refund"],
+      "file": "p4-sa-fix-md-care-law.txt",
+      "line": "32%"
+    },
+    {
+      "fields": ["default-state-payment", "review-county", "review-refund"],
+      "file": "p669-md-care-worksheets.txt",
+      "line": "Line 6 of federal Form 2441",
+      "estimate": {
+        "estimated": true,
+        "issue": 669,
+        "derivation": "Carry expense subtraction and 502CR worksheet order"
+      }
+    },
+    {
+      "fields": ["default-state-payment", "review-county", "review-refund"],
+      "file": "p736-nm-eic.txt",
+      "line": "20,500 20,550 0 4,427 7,316"
+    },
+    {
+      "fields": ["default-state-payment", "review-county", "review-refund"],
+      "file": "p736-md-returns.txt",
+      "line": "100%, excess refundable"
+    },
+    {
+      "fields": ["default-state-payment", "review-county", "review-refund"],
+      "file": "p856-md-pension.txt",
+      "line": "$40,600"
+    },
+    {
+      "fields": ["default-state-payment", "review-county", "review-refund"],
+      "file": "p856-md-senior.txt",
+      "line": "$1,750"
+    },
+    {
+      "fields": ["default-state-payment", "review-county", "review-refund"],
+      "file": "p607-hhs-poverty.txt",
+      "line": "$15,960"
+    },
+    {
+      "fields": ["city-income", "county-income", "default-city-income", "default-county-income"],
+      "file": "p736-md-allegany.txt",
+      "line": "general income, earnings, payroll and occupational license taxes are prohibited."
+    },
+    {
+      "fields": ["local-refund", "default-local-refund", "md-local-eic"],
+      "file": "p736-md-allegany.txt",
+      "line": "A refund requires a county law"
+    },
+    {
+      "fields": ["local-refund", "default-local-refund"],
+      "file": "p736-md-allegany.txt",
+      "line": "The only 2025 bill in that county index covers ethics"
+    },
+    {
+      "fields": ["local-refund", "default-local-refund"],
+      "file": "p736-md-returns.txt",
+      "line": "No county had adopted"
+    },
+    {
+      "fields": ["local-refund", "default-local-refund"],
+      "file": "p612-montgomery-supplement.txt",
+      "line": "The County supplements the State’s refund by 56%"
+    },
+    {
+      "fields": ["md-local-bill", "md-local-eic", "review-county"],
+      "file": "p4-sa-md-withholding.txt",
+      "line": "Allegany 3.20%"
+    },
+    {
+      "fields": [
+        "md-local-eic",
+        "md-eitc-reconciliation-nonrefundable",
+        "md-eitc-reconciliation-refundable",
+        "review-refund"
+      ],
+      "file": "p736-md-returns.txt",
+      "line": "45% after 2019"
+    },
+    {
+      "fields": [
+        "state-income",
+        "default-state-income",
+        "state-payment",
+        "default-state-payment",
+        "state-refund",
+        "default-state-refund",
+        "md-before-credits",
+        "md-taxable"
+      ],
+      "file": "p612-md-filing.txt",
+      "line": "filing for refund only",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Use Instruction 1 with the indexed 2026 filing thresholds"
+      }
+    },
+    {
+      "fields": [
+        "state-income",
+        "default-state-income",
+        "state-payment",
+        "default-state-payment",
+        "state-refund",
+        "default-state-refund",
+        "md-before-credits",
+        "md-taxable"
+      ],
+      "file": "p606-md-dependent-exemption.txt",
+      "line": "$3,200 for each exemption"
+    },
+    {
+      "fields": [
+        "state-income",
+        "default-state-income",
+        "state-payment",
+        "default-state-payment",
+        "state-refund",
+        "default-state-refund",
+        "md-before-credits",
+        "md-taxable"
+      ],
+      "file": "p4-sa-md-withholding.txt",
+      "line": "$90 plus 4.75%"
+    },
+    {
+      "fields": [
+        "state-income",
+        "default-state-income",
+        "state-payment",
+        "default-state-payment",
+        "state-refund",
+        "default-state-refund",
+        "md-before-credits",
+        "md-taxable"
+      ],
+      "file": "p606-md-no-liability.txt",
+      "line": "is not liable for income tax"
+    },
+    {
+      "fields": ["md-senior-credit"],
+      "file": "p856-md-senior.txt",
+      "line": "$1,750"
+    },
+    {
+      "fields": ["md-taxable"],
+      "file": "p856-md-retirement.txt",
+      "line": "cumulative or total annuity"
+    },
+    {
+      "fields": ["md-taxable"],
+      "file": "p669-md-care-subtraction.txt",
+      "line": "for household and dependent care services"
+    },
+    {
+      "fields": ["md-child-credit", "review-refund"],
+      "file": "p4-sa-md-return.txt",
+      "line": "REFUNDABLE CHILD TAX CREDIT WORKSHEET (21C)",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Apply the refundable child worksheet to the EIC return under section 10-751(d)"
+      }
+    },
+    {
+      "fields": ["md-child-credit", "review-refund"],
+      "file": "p4-sa-fix-md-child-law.txt",
+      "line": "may claim a refund"
+    },
+    {
+      "fields": ["md-poverty-credit", "md-local-eic"],
+      "file": "p612-md-poverty-credit.txt",
+      "line": "Applicable poverty income level"
+    },
+    {
+      "fields": ["md-poverty-credit"],
+      "file": "p607-hhs-poverty.txt",
+      "line": "$15,960"
+    },
+    {
+      "fields": ["md-dependent-care-nonrefundable", "md-dependent-care-refundable"],
+      "file": "p4-sa-fix-md-care-law.txt",
+      "line": "32%"
+    },
+    {
+      "fields": ["md-dependent-care-nonrefundable", "md-dependent-care-refundable"],
+      "file": "p669-md-care-worksheets.txt",
+      "line": "Line 6 of federal Form 2441",
+      "estimate": {
+        "estimated": true,
+        "issue": 669,
+        "derivation": "Apply the 502CR worksheet before limiting to remaining tax"
+      }
+    },
+    {
+      "fields": ["md-htc-in-bill"],
+      "file": "p414-md-owner-statute.txt",
+      "line": "$300,000",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "Ten mills with $40,000 prior income, credit already in the bill"
+      }
+    },
+    {
+      "fields": ["federal-social-security", "federal-medicare", "federal-additional-medicare"],
+      "file": "p4-fed-irs-fringe.txt",
+      "line": "cafeteria plan"
+    },
+    {
+      "fields": ["federal-social-security"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "$184,500"
+    },
+    {
+      "fields": ["federal-medicare"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "1.45%"
+    },
+    {
+      "fields": ["federal-additional-medicare"],
+      "file": "p4-fed-irs-medicare.txt",
+      "line": "0.9% Additional Medicare Tax"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "3.785 411 784"
+    },
+    {
+      "fields": ["federal-eic", "md-eitc-reconciliation-nonrefundable", "md-eitc-reconciliation-refundable"],
+      "file": "p736-nm-eic.txt",
+      "line": "13,300 13,350 475"
+    },
+    {
+      "fields": ["federal-eic", "md-eitc-reconciliation-nonrefundable", "md-eitc-reconciliation-refundable"],
+      "file": "p736-nm-eic.txt",
+      "line": "16,500 16,550 231 4,427 6,610"
+    },
+    {
+      "fields": ["federal-eic", "md-eitc-reconciliation-nonrefundable", "md-eitc-reconciliation-refundable"],
+      "file": "p736-nm-eic.txt",
+      "line": "20,500 20,550 0 4,427 7,316"
+    },
+    {
+      "fields": ["federal-eic", "md-eitc-reconciliation-nonrefundable", "md-eitc-reconciliation-refundable"],
+      "file": "p736-nm-eic.txt",
+      "line": "34,500 34,550 0 2,728"
+    },
+    {
+      "fields": ["federal-eic", "md-eitc-reconciliation-nonrefundable", "md-eitc-reconciliation-refundable"],
+      "file": "p736-nm-eic.txt",
+      "line": "47,500 47,550 0 650"
+    },
+    {
+      "fields": ["md-schedule-1a"],
+      "file": "p672-schedule-1a.txt",
+      "line": "39 Subtract line 38 from line 37"
+    },
+    {
+      "fields": [
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income",
+        "annual",
+        "default-annual"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$16,100"
+    },
+    {
+      "fields": [
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income"
+      ],
+      "file": "p791-irs-915.txt",
+      "line": "Worksheet 1"
+    },
+    {
+      "fields": [
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income"
+      ],
+      "file": "p672-tax-table.txt",
+      "line": "42,200 42,250 4,819"
+    },
+    {
+      "fields": [
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income"
+      ],
+      "file": "p4-fed-usc-163.txt",
+      "line": "qualified residence interest"
+    },
+    {
+      "fields": [
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income",
+        "federal-salt",
+        "default-federal-salt"
+      ],
+      "file": "p4-fed-usc-164.txt",
+      "line": "calendar year 2026, $40,400"
+    },
+    {
+      "fields": [
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income"
+      ],
+      "file": "p4-fed-usc-170.txt",
+      "line": "0.5-percent floor"
+    },
+    {
+      "fields": [
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income"
+      ],
+      "file": "p4-fed-usc-213.txt",
+      "line": "7.5 percent"
+    },
+    {
+      "fields": ["federal-income", "default-federal-income"],
+      "file": "p4-fed-usc-24.txt",
+      "line": "$2,200"
+    },
+    {
+      "fields": ["federal-income", "default-federal-income"],
+      "file": "p4-fed-irs-8812-draft-instructions.txt",
+      "line": "qualifying child is $1,700"
+    },
+    {
+      "fields": ["federal-income", "default-federal-income"],
+      "file": "p4-fed-usc-21.txt",
+      "line": "$3,000 if there is 1 qualifying individual"
+    },
+    {
+      "fields": ["federal-income", "default-federal-income"],
+      "file": "p736-md-returns.txt",
+      "line": "Married filing jointly     43,000    150,000     .35"
+    }
+  ],
+  "facts": [],
+  "findings": [
+    {
+      "id": "MD/single/owner",
+      "view": "aligned",
+      "finding": "md-allegany",
+      "line": "local_income_tax_before_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/local/md_flat_rate_county_tax.py#L34",
+      "publisher": {
+        "file": "p4-sa-md-withholding.txt",
+        "line": "Allegany 3.20%"
+      },
+      "calculation": "Form 502 lines 28–31, round(51728 × .032) − round(0 × .32) = 1655 − 0 = 1655. No poverty credit. PE uses .0303 for Allegany. Retain the 1655 remittance.",
+      "modeled": 1567.3584,
+      "replacement": "review-county",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/single/renter",
+      "view": "aligned",
+      "finding": "md-allegany",
+      "line": "local_income_tax_before_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/local/md_flat_rate_county_tax.py#L34",
+      "publisher": {
+        "file": "p4-sa-md-withholding.txt",
+        "line": "Allegany 3.20%"
+      },
+      "calculation": "Form 502 lines 28–31, round(51728 × .032) − round(0 × .32) = 1655 − 0 = 1655. No poverty credit. PE uses .0303 for Allegany. Retain the 1655 remittance.",
+      "modeled": 1567.3584,
+      "replacement": "review-county",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/single-eitc/owner",
+      "view": "aligned",
+      "finding": "md-threshold",
+      "line": "state_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/credits/eitc/refundable/md_unmarried_childless_refundable_eitc.py#L18",
+      "publisher": {
+        "file": "p606-md-no-liability.txt",
+        "line": "is not liable for income tax"
+      },
+      "calculation": "13328 < 16100. Form 502 refund only. Worksheet 18A.1 gives 100% × 475 − 0 = 475. PE deducts 267.08 from 475.198.",
+      "modeled": 208.118,
+      "replacement": "review-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/single-eitc/owner",
+      "view": "statewide",
+      "finding": "md-threshold",
+      "line": "state_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/credits/eitc/refundable/md_unmarried_childless_refundable_eitc.py#L18",
+      "publisher": {
+        "file": "p606-md-no-liability.txt",
+        "line": "is not liable for income tax"
+      },
+      "calculation": "13328 < 16100. Form 502 refund only. Worksheet 18A.1 gives 100% × 475 − 0 = 475. PE deducts 267.08 from 475.198.",
+      "modeled": 208.118,
+      "replacement": "review-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/single-eitc/renter",
+      "view": "aligned",
+      "finding": "md-threshold",
+      "line": "state_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/credits/eitc/refundable/md_unmarried_childless_refundable_eitc.py#L18",
+      "publisher": {
+        "file": "p606-md-no-liability.txt",
+        "line": "is not liable for income tax"
+      },
+      "calculation": "13328 < 16100. Form 502 refund only. Worksheet 18A.1 gives 100% × 475 − 0 = 475. PE deducts 267.08 from 475.198.",
+      "modeled": 208.118,
+      "replacement": "review-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/single-eitc/renter",
+      "view": "statewide",
+      "finding": "md-threshold",
+      "line": "state_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/credits/eitc/refundable/md_unmarried_childless_refundable_eitc.py#L18",
+      "publisher": {
+        "file": "p606-md-no-liability.txt",
+        "line": "is not liable for income tax"
+      },
+      "calculation": "13328 < 16100. Form 502 refund only. Worksheet 18A.1 gives 100% × 475 − 0 = 475. PE deducts 267.08 from 475.198.",
+      "modeled": 208.118,
+      "replacement": "review-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/single-high-itemizing/owner",
+      "view": "aligned",
+      "finding": "md-allegany",
+      "line": "local_income_tax_before_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/local/md_flat_rate_county_tax.py#L34",
+      "publisher": {
+        "file": "p4-sa-md-withholding.txt",
+        "line": "Allegany 3.20%"
+      },
+      "calculation": "Form 502 lines 28–31, round(258127 × .032) − round(0 × .32) = 8260 − 0 = 8260. No poverty credit. PE uses .0303 for Allegany. Retain the 8260 remittance.",
+      "modeled": 7821.2368,
+      "replacement": "review-county",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/single-high-itemizing/renter",
+      "view": "aligned",
+      "finding": "md-allegany",
+      "line": "local_income_tax_before_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/local/md_flat_rate_county_tax.py#L34",
+      "publisher": {
+        "file": "p4-sa-md-withholding.txt",
+        "line": "Allegany 3.20%"
+      },
+      "calculation": "Form 502 lines 28–31, round(287195 × .032) − round(0 × .32) = 9190 − 0 = 9190. No poverty credit. PE uses .0303 for Allegany. Retain the 9190 remittance.",
+      "modeled": 8701.9854,
+      "replacement": "review-county",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/hoh-one-child/owner",
+      "view": "aligned",
+      "finding": "md-allegany",
+      "line": "local_income_tax_before_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/local/md_flat_rate_county_tax.py#L34",
+      "publisher": {
+        "file": "p4-sa-md-withholding.txt",
+        "line": "Allegany 3.20%"
+      },
+      "calculation": "Form 502 lines 28–31, round(34279 × .032) − round(650 × .32) = 1097 − 208 = 889. No poverty credit. PE uses .0303 for Allegany. Retain the 889 remittance.",
+      "modeled": 841.8588,
+      "replacement": "review-county",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/hoh-one-child/renter",
+      "view": "aligned",
+      "finding": "md-allegany",
+      "line": "local_income_tax_before_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/local/md_flat_rate_county_tax.py#L34",
+      "publisher": {
+        "file": "p4-sa-md-withholding.txt",
+        "line": "Allegany 3.20%"
+      },
+      "calculation": "Form 502 lines 28–31, round(34279 × .032) − round(650 × .32) = 1097 − 208 = 889. No poverty credit. PE uses .0303 for Allegany. Retain the 889 remittance.",
+      "modeled": 841.8588,
+      "replacement": "review-county",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/mfj-no-children/owner",
+      "view": "aligned",
+      "finding": "md-allegany",
+      "line": "local_income_tax_before_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/local/md_flat_rate_county_tax.py#L34",
+      "publisher": {
+        "file": "p4-sa-md-withholding.txt",
+        "line": "Allegany 3.20%"
+      },
+      "calculation": "Form 502 lines 28–31, round(98079 × .032) − round(0 × .32) = 3139 − 0 = 3139. No poverty credit. PE uses .0303 for Allegany. Retain the 3139 remittance.",
+      "modeled": 2971.7937,
+      "replacement": "review-county",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/mfj-no-children/renter",
+      "view": "aligned",
+      "finding": "md-allegany",
+      "line": "local_income_tax_before_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/local/md_flat_rate_county_tax.py#L34",
+      "publisher": {
+        "file": "p4-sa-md-withholding.txt",
+        "line": "Allegany 3.20%"
+      },
+      "calculation": "Form 502 lines 28–31, round(98079 × .032) − round(0 × .32) = 3139 − 0 = 3139. No poverty credit. PE uses .0303 for Allegany. Retain the 3139 remittance.",
+      "modeled": 2971.7937,
+      "replacement": "review-county",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/mfj-two-children/owner",
+      "view": "aligned",
+      "finding": "md-allegany",
+      "line": "local_income_tax_before_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/local/md_flat_rate_county_tax.py#L34",
+      "publisher": {
+        "file": "p4-sa-md-withholding.txt",
+        "line": "Allegany 3.20%"
+      },
+      "calculation": "Form 502 lines 28–31, round(71679 × .032) − round(0 × .32) = 2294 − 0 = 2294. No poverty credit. PE uses .0303 for Allegany. Retain the 2294 remittance.",
+      "modeled": 2171.8738,
+      "replacement": "review-county",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/mfj-two-children/renter",
+      "view": "aligned",
+      "finding": "md-allegany",
+      "line": "local_income_tax_before_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/local/md_flat_rate_county_tax.py#L34",
+      "publisher": {
+        "file": "p4-sa-md-withholding.txt",
+        "line": "Allegany 3.20%"
+      },
+      "calculation": "Form 502 lines 28–31, round(71679 × .032) − round(0 × .32) = 2294 − 0 = 2294. No poverty credit. PE uses .0303 for Allegany. Retain the 2294 remittance.",
+      "modeled": 2171.8738,
+      "replacement": "review-county",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/mfj-child-care/owner",
+      "view": "aligned",
+      "finding": "md-allegany",
+      "line": "local_income_tax_before_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/local/md_flat_rate_county_tax.py#L34",
+      "publisher": {
+        "file": "p4-sa-md-withholding.txt",
+        "line": "Allegany 3.20%"
+      },
+      "calculation": "Form 502 lines 28–31, round(75679 × .032) − round(0 × .32) = 2422 − 0 = 2422. No poverty credit. PE uses .0303 for Allegany. Retain the 2422 remittance.",
+      "modeled": 2293.0737,
+      "replacement": "review-county",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/mfj-child-care/renter",
+      "view": "aligned",
+      "finding": "md-allegany",
+      "line": "local_income_tax_before_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/local/md_flat_rate_county_tax.py#L34",
+      "publisher": {
+        "file": "p4-sa-md-withholding.txt",
+        "line": "Allegany 3.20%"
+      },
+      "calculation": "Form 502 lines 28–31, round(75679 × .032) − round(0 × .32) = 2422 − 0 = 2422. No poverty credit. PE uses .0303 for Allegany. Retain the 2422 remittance.",
+      "modeled": 2293.0737,
+      "replacement": "review-county",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/mfj-eitc-two-children/owner",
+      "view": "aligned",
+      "finding": "md-threshold",
+      "line": "state_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/credits/eitc/refundable/md_married_or_has_child_refundable_eitc.py#L37",
+      "publisher": {
+        "file": "p606-md-no-liability.txt",
+        "line": "is not liable for income tax"
+      },
+      "calculation": "20529 < 32200. Form 502 refund only. Worksheet 21A gives round(.45 × 7316) − 0 = 3292. Add 21C (500 − 6 × 50) once for 3492. PE deducts 17.58. RTC is separate.",
+      "modeled": 3474.6199,
+      "replacement": "review-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/mfj-eitc-two-children/owner",
+      "view": "statewide",
+      "finding": "md-threshold",
+      "line": "state_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/credits/eitc/refundable/md_married_or_has_child_refundable_eitc.py#L37",
+      "publisher": {
+        "file": "p606-md-no-liability.txt",
+        "line": "is not liable for income tax"
+      },
+      "calculation": "20529 < 32200. Form 502 refund only. Worksheet 21A gives round(.45 × 7316) − 0 = 3292. Add 21C (500 − 6 × 50) once for 3492. PE deducts 17.58. RTC is separate.",
+      "modeled": 3474.6199,
+      "replacement": "review-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/mfj-eitc-two-children/renter",
+      "view": "aligned",
+      "finding": "md-threshold",
+      "line": "state_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/credits/eitc/refundable/md_married_or_has_child_refundable_eitc.py#L37",
+      "publisher": {
+        "file": "p606-md-no-liability.txt",
+        "line": "is not liable for income tax"
+      },
+      "calculation": "20529 < 32200. Form 502 refund only. Worksheet 21A gives round(.45 × 7316) − 0 = 3292. Add 21C (500 − 6 × 50) once for 3492. PE deducts 17.58. RTC is separate.",
+      "modeled": 3474.6199,
+      "replacement": "review-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/mfj-eitc-two-children/renter",
+      "view": "statewide",
+      "finding": "md-threshold",
+      "line": "state_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/credits/eitc/refundable/md_married_or_has_child_refundable_eitc.py#L37",
+      "publisher": {
+        "file": "p606-md-no-liability.txt",
+        "line": "is not liable for income tax"
+      },
+      "calculation": "20529 < 32200. Form 502 refund only. Worksheet 21A gives round(.45 × 7316) − 0 = 3292. Add 21C (500 − 6 × 50) once for 3492. PE deducts 17.58. RTC is separate.",
+      "modeled": 3474.6199,
+      "replacement": "review-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/mfj-high-itemizing/owner",
+      "view": "aligned",
+      "finding": "md-allegany",
+      "line": "local_income_tax_before_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/local/md_flat_rate_county_tax.py#L34",
+      "publisher": {
+        "file": "p4-sa-md-withholding.txt",
+        "line": "Allegany 3.20%"
+      },
+      "calculation": "Form 502 lines 28–31, round(391664 × .032) − round(0 × .32) = 12533 − 0 = 12533. No poverty credit. PE uses .0303 for Allegany. Retain the 12533 remittance.",
+      "modeled": 11867.4102,
+      "replacement": "review-county",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/mfj-high-itemizing/renter",
+      "view": "aligned",
+      "finding": "md-allegany",
+      "line": "local_income_tax_before_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/local/md_flat_rate_county_tax.py#L34",
+      "publisher": {
+        "file": "p4-sa-md-withholding.txt",
+        "line": "Allegany 3.20%"
+      },
+      "calculation": "Form 502 lines 28–31, round(431732 × .032) − round(0 × .32) = 13815 − 0 = 13815. No poverty credit. PE uses .0303 for Allegany. Retain the 13815 remittance.",
+      "modeled": 13081.459,
+      "replacement": "review-county",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/single-senior-working-pension/owner",
+      "view": "aligned",
+      "finding": "md-allegany",
+      "line": "local_income_tax_before_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/local/md_flat_rate_county_tax.py#L34",
+      "publisher": {
+        "file": "p4-sa-md-withholding.txt",
+        "line": "Allegany 3.20%"
+      },
+      "calculation": "Form 502 lines 28–31, round(98200 × .032) − round(0 × .32) = 3142 − 0 = 3142. No poverty credit. PE uses .0303 for Allegany. Retain the 3142 remittance.",
+      "modeled": 2975.46,
+      "replacement": "review-county",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/single-senior-working-pension/renter",
+      "view": "aligned",
+      "finding": "md-allegany",
+      "line": "local_income_tax_before_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/local/md_flat_rate_county_tax.py#L34",
+      "publisher": {
+        "file": "p4-sa-md-withholding.txt",
+        "line": "Allegany 3.20%"
+      },
+      "calculation": "Form 502 lines 28–31, round(98200 × .032) − round(0 × .32) = 3142 − 0 = 3142. No poverty credit. PE uses .0303 for Allegany. Retain the 3142 remittance.",
+      "modeled": 2975.46,
+      "replacement": "review-county",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/mfj-senior-working/owner",
+      "view": "aligned",
+      "finding": "md-allegany",
+      "line": "local_income_tax_before_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/local/md_flat_rate_county_tax.py#L34",
+      "publisher": {
+        "file": "p4-sa-md-withholding.txt",
+        "line": "Allegany 3.20%"
+      },
+      "calculation": "Form 502 lines 28–31, round(40750 × .032) − round(0 × .32) = 1304 − 0 = 1304. No poverty credit. PE uses .0303 for Allegany. Retain the 1304 remittance.",
+      "modeled": 1234.725,
+      "replacement": "review-county",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    },
+    {
+      "id": "MD/mfj-senior-working/renter",
+      "view": "aligned",
+      "finding": "md-allegany",
+      "line": "local_income_tax_before_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/md/tax/income/local/md_flat_rate_county_tax.py#L34",
+      "publisher": {
+        "file": "p4-sa-md-withholding.txt",
+        "line": "Allegany 3.20%"
+      },
+      "calculation": "Form 502 lines 28–31, round(40750 × .032) − round(0 × .32) = 1304 − 0 = 1304. No poverty credit. PE uses .0303 for Allegany. Retain the 1304 remittance.",
+      "modeled": 1234.725,
+      "replacement": "review-county",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
+    }
+  ],
+  "digest": "4c9a9416386541ce5fc2480592f4e4229a48f684140e4f8e66533ed903bc5f08",
+  "probes": [
+    {
+      "id": "MD/single/owner",
+      "source": {
+        "file": "p4-sa-md-withholding.txt",
+        "line": "Allegany 3.20%"
+      },
+      "calculation": "4819.3599 + 2404.5801 + 1655 + 3616.3359 + 845.7560 + 555 + 4067.6250 + 86.6030 + 218.9196",
+      "signedUSD": 18269.1795
+    }
+  ]
+}
