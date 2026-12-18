@@ -55,7 +55,29 @@ try {
       assert.match(await city.textContent(), /^\$39 · Default · .*104 covered worker-weeks/);
       assert.doesNotMatch(await city.textContent(), /%/);
       assert.equal(await page.getByRole("button", { name: "Source for municipal service fee" }).count(), 1);
+      const cityRate = page.locator("#us-topic-cityEffectivePercentOfGross");
+      const cityOrigin = page.locator("#us-topic-cityEffectivePercentOfGross-origin");
+      const fee = "Municipal service fee $38.54";
+      assert.equal(await cityRate.textContent(), fee);
+      await page.selectOption("#us-level", "Advanced");
+      const checkFee = async () => {
+        assert.match(await city.textContent(), /^\$39 · Default · .*104 covered worker-weeks/);
+        assert.equal(await cityRate.inputValue(), "");
+        assert.equal(await cityRate.getAttribute("placeholder"), fee);
+        assert.equal(await cityOrigin.textContent(), "Default");
+        assert.equal(draft().homeOverrides?.cityEffectivePercentOfGross, undefined);
+        await fits();
+      };
+      await checkFee();
+      await cityRate.fill("0.03");
+      assert.equal(await city.textContent(), "$135 at 0.03% · User-entered");
+      assert.equal(await cityRate.inputValue(), "0.03");
+      assert.equal(await cityOrigin.textContent(), "User-entered");
+      assert.equal(draft().homeOverrides.cityEffectivePercentOfGross, 0.03);
       await fits();
+      await page.getByRole("button", { name: "Clear city effective % of gross wages" }).click();
+      await checkFee();
+
       await open({ ...wv, homeOverrides: { home: wv.home, year: 2026, cityEffectivePercentOfGross: 0.03 } });
       assert.equal(await city.textContent(), "$135 at 0.03% · User-entered");
       await fits();
