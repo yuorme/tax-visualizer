@@ -60,6 +60,11 @@ try {
       const fee = "Municipal service fee $38.54";
       assert.equal(await cityRate.textContent(), fee);
       await page.selectOption("#us-level", "Advanced");
+      await page.getByRole("button", { name: "About county effective % of gross wages" }).focus();
+      const countyHelp = await page.locator("#tip:visible").textContent();
+      assert.match(countyHelp, /municipal service fee per worker/);
+      assert.doesNotMatch(countyHelp, /%|Basic county and city rates total/i);
+      await page.keyboard.press("Escape");
       const checkFee = async () => {
         assert.match(await city.textContent(), /^\$39 · Default · .*104 covered worker-weeks/);
         assert.equal(await cityRate.inputValue(), "");

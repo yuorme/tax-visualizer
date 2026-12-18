@@ -616,13 +616,15 @@ export function fieldsFor(
       ]
         .filter(Boolean)
         .join(" ");
+      const wv = s.home === "US-WV";
       scoped(
         "countyEffectivePercentOfGross",
         "County effective % of gross wages",
         inputs?.countyEffectivePercentOfGross,
-        localHelp,
+        wv
+          ? "Enter only county income tax as a percentage of household gross wages. The city charges a separate municipal service fee per worker for each covered week. It does not depend on wages."
+          : localHelp,
       );
-      const wv = s.home === "US-WV";
       const useFee = wv && s.homeOverrides?.cityEffectivePercentOfGross === undefined;
       scoped(
         "cityEffectivePercentOfGross",

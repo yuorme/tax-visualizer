@@ -18,6 +18,17 @@ function complete(column: TopicEstimate["home"]) {
   return column.tax;
 }
 
+test("West Virginia county help excludes the city fee from wage rates", () => {
+  const scenario = changeHome(parseScenario(fixtures[0].scenario), "US-WV");
+  const estimate = topicEstimate({ scenario }, data);
+  const county = fieldsFor("Household", scenario, advanced, estimate).find(
+    f => f.id === "countyEffectivePercentOfGross",
+  );
+  assert.match(county?.hint ?? "", /only county income tax/);
+  assert.match(county?.hint ?? "", /municipal service fee per worker/);
+  assert.doesNotMatch(county?.hint ?? "", /%|Basic county and city rates total/i);
+});
+
 test("West Virginia shows the municipal fee without prefilling a city percentage", () => {
   const profile = loadProfiles(2026).profiles.find(p => p.id === "mfj-high-itemizing");
   assert.ok(profile);
