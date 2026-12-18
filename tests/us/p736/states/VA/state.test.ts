@@ -20,6 +20,28 @@ const neighbour = data.jurisdictions[index - 1];
 const columns = { ...data, jurisdictions: [virginia, neighbour] };
 const sheets = parseTable(readFileSync(new URL("hand.csv", import.meta.url), "utf8"));
 
+// The wave-one manifest identifies the start of each row. Pin the actual
+// worksheet columns as well, without changing the approved capture digest.
+test("Virginia fuel uses the 2024 DL-201 count and the 2023 NRCan fleet columns", () => {
+  const column = (name: string, year: string, header: number, rows: number[]) => {
+    const source = new URL(`../../../../../docs/verification/2026/sources/${name}.txt`, import.meta.url);
+    const lines = readFileSync(source, "utf8").split("\n");
+    const cells = (line: number) => lines[line - 1].split("|").map(value => value.trim());
+    const index = cells(header).indexOf(year);
+    assert.ok(index > 0);
+    return rows.map(row => cells(row)[index]);
+  };
+  assert.deepEqual(column("p4-mw-fhwa-drivers-2024", "2024", 145, [192]), ["5,994,059"]);
+  assert.deepEqual(column("nrcan-passenger-transportation-variables", "2023", 17, [24, 25, 28, 29, 33, 36]), [
+    "9,871",
+    "11,506",
+    "13,261",
+    "15,180",
+    "7.7",
+    "10.0",
+  ]);
+});
+
 function cell(id: string, field: string) {
   const raw = sheets.get(id)?.[field];
   assert.ok(raw?.trim(), `${id} missing ${field}`);
@@ -94,6 +116,12 @@ test("Virginia home and comparison totals agree with Form 760 and the pinned fed
   assert.ok(sample && sheet);
   const droppedZero = new Map(sheets).set(id, { ...sheet, "va-no-2026-paid-leave-contribution": "" });
   assert.equal(acceptsRun(scoreCase(sample, { ...tables, hand: droppedZero }, evidence)), false);
+  const offset = new Map(sheets).set(id, {
+    ...sheet,
+    sales: (cell(id, "sales") + 14).toFixed(4),
+    property: (cell(id, "property") - 14).toFixed(4),
+  });
+  assert.equal(acceptsRun(scoreCase(sample, { ...tables, hand: offset }, evidence)), false);
 });
 
 test("every offered Virginia editor total agrees with the independent signed worksheet", () => {

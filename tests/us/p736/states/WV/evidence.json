@@ -1,0 +1,603 @@
+{
+  "year": 2026,
+  "state": "WV",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "supplement.csv",
+  "hand": "hand.csv",
+  "coverage": [
+    {
+      "fields": ["sales", "edit-sales-rate"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "West Virginia | 1 | 6.00%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Divide the 2025 published cell by its heading tax rate to infer 2026 taxable spending.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales", "edit-taxable-spending", "edit-sales-rate"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "West Virginia | 6.00% | 17 | 0.59% | 1.00% | 6.59% | 31",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the January resident-weighted general sales rate throughout the year.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales", "state-income", "edit-health-premium", "edit-premium-payer"],
+      "file": "p4-fed-kff.txt",
+      "line": "for covered workers are $1,672 for single\ncoverage and $7,471 for family coverage",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Published 2026 national employee premiums stand in for the launch household’s qualifying Section 125 pay reduction when no override is offered.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline", "edit-driving-distance"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "West Virginia | 2,725 | 9 | 2,182",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty travel per licensed driver for each launch adult when mileage is unspecified.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline", "edit-driving-distance"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "West Virginia | 0.25 | 53.31 | 20.10",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty travel per licensed driver for each launch adult when mileage is unspecified.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline", "edit-driving-distance"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "West Virginia | 0.28 | 59.22 | 20.61",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty travel per licensed driver for each launch adult when mileage is unspecified.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline", "edit-driving-distance"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "1,148,406 | 1,131,688 | 1,147,780",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty travel per licensed driver for each launch adult when mileage is unspecified.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline", "edit-driving-distance", "edit-no-gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Cars a,f | 10,684 | | 12,239 | 12,464 | 12,524 | 12,526 | 12,499 | 12,230 | 11,669 | 11,133 | 10,260 | 9,871",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the travel-weighted Canadian fleet proxy, rounded to 9.0 L/100 km, unless the editor specifies zero fuel.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline", "edit-driving-distance", "edit-no-gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Light Trucks a,f | 4,514 | | 8,034 | 8,554 | 9,167 | 9,715 | 10,286 | 10,587 | 10,849 | 10,778 | 11,144 | 11,506",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the travel-weighted Canadian fleet proxy, rounded to 9.0 L/100 km, unless the editor specifies zero fuel.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline", "edit-driving-distance", "edit-no-gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Cars a | 18,426 | | 15,332 | 15,202 | 15,098 | 14,777 | 14,505 | 14,717 | 12,258 | 12,800 | 13,032 | 13,261",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the travel-weighted Canadian fleet proxy, rounded to 9.0 L/100 km, unless the editor specifies zero fuel.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline", "edit-driving-distance", "edit-no-gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Light Trucks a | 18,633 | | 15,893 | 15,820 | 15,983 | 15,809 | 15,721 | 15,968 | 13,385 | 14,064 | 14,680 | 15,180",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the travel-weighted Canadian fleet proxy, rounded to 9.0 L/100 km, unless the editor specifies zero fuel.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline", "edit-driving-distance", "edit-no-gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 9.1 | | 8.3 | 8.1 | 8.0 | 8.0 | 7.9 | 7.9 | 7.8 | 7.8 | 7.7 | 7.7",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the travel-weighted Canadian fleet proxy, rounded to 9.0 L/100 km, unless the editor specifies zero fuel.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline", "edit-driving-distance", "edit-no-gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 12.3 | | 11.3 | 10.9 | 10.8 | 10.7 | 10.6 | 10.5 | 10.4 | 10.3 | 10.1 | 10.0",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the travel-weighted Canadian fleet proxy, rounded to 9.0 L/100 km, unless the editor specifies zero fuel.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "A57=West Virginia | B57=0.20499999999999999 | C57=0.152 | D57=0.35699999999999998"
+    },
+    {
+      "fields": ["property", "edit-home-value"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US54|176300|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the 2025 median owner value × statewide ACS effective property rate for the 2026 ordinary parcel. The editor can replace value or the bill.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US54|604135300|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US54|128952517900|"
+    },
+    {
+      "fields": ["county-income", "city-income", "edit-county-rate", "edit-city-rate"],
+      "file": "p4-sa-local-assumptions.txt",
+      "line": "Nonlisted local employee charges are assumed zero, not verified zero. Weekly fees use 52 chargeable weeks",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume work at home locality and no other local charge. Weight 52 weeks per earner by residents, prorating Weirton by effective days. An entered rate replaces the corresponding default.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sa-census-counties.txt",
+      "line": "040,54,000,West Virginia,West Virginia,1766147"
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sa-census-places.txt",
+      "line": "162,54,000,14600,Charleston city,46117"
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sa-census-places.txt",
+      "line": "162,54,000,39460,Huntington city,44815"
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sa-census-places.txt",
+      "line": "162,54,000,50524,Madison city,2678"
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sa-census-places.txt",
+      "line": "162,54,000,55756,Morgantown city,30293"
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sa-census-places.txt",
+      "line": "162,54,000,62140,Parkersburg city,28593"
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sa-census-places.txt",
+      "line": "162,54,000,85156,Weirton city,18133"
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sa-census-places.txt",
+      "line": "162,54,000,86452,Wheeling city,25680"
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sa-wv-charleston-text.txt",
+      "line": "The City of Charleston imposes a three dollar ($3.00) per week City Service Fee (\"CSF\") upon all full-time/part-time employees and self-employed individuals who regularly report to work at a physical location, or work from home within the City of Charleston. Employers are required to withhold three dollars per week from their employees’ pay. The fee is then remitted quarterly to the Office of the City Collector. Self-employed individuals will remit the fee on their own. CSF payments not received within one month following the end of the calendar quarter will be subject to penalties and interest."
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sa-wv-huntington.txt",
+      "line": "the city limits of Huntington. The City Service Fee is $5.00 per person per week multiplied by the number of calendar weeks"
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sa-wv-madison.txt",
+      "line": "January 1, 2020 and continuing thereafter, the fee rate imposed shall be $3.00 per"
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sa-wv-morgantown-agenda.txt",
+      "line": "maintenance of the City's streets and improving police protection. This fee is $3.00 per week for individuals"
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sa-wv-parkersburg-fee.txt",
+      "line": "($2.50) PER CALENDAR WEEK."
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sa-wv-wheeling.txt",
+      "line": "The City of Wheeling imposes a two dollar ($2.00) per week City Service Fee (“CSF”) upon all full-time"
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sa-wv-weirton-2026.txt",
+      "line": "of Finance. For the quarter beginning April 1, 2026, the withholding will be two dollars ($2.00)"
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sa-wv-weirton-2026.txt",
+      "line": "per week from April 1, 2026 through May 16, 2026 and five dollars ($5.00) per week for the"
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p4-sa-wv-weirton-2026.txt",
+      "line": "period May 17, 2026 through June 30, 2026 and all periods thereafter. The report shall"
+    },
+    {
+      "fields": ["wv-employee-program-default"],
+      "file": "p4-sa-wv-ui.txt",
+      "line": "Unemployment Tax Information",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use zero ordinary private employee contributions from the employer UI guidance and the federal leave and disability inventories.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["wv-employee-program-default"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "State Employer Contributions (ER) Employee Contributions (EE)"
+    },
+    {
+      "fields": ["wv-employee-program-default"],
+      "file": "p4-mw-leave-inventory.txt",
+      "line": "York, Oregon, Rhode Island, and Washington—have active programs."
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sa-fix-wv-tables.txt",
+      "line": "federal adjusted gross income is $10,000 or less"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p857-wv-exemption.txt",
+      "line": "said exemption shall be $2,000"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p857-wv-mod.txt",
+      "line": "2026, 100 percent of the social security benefits"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p857-wv-mod.txt",
+      "line": "$8,000 received from any source after December 31, 1986"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sa-wv-law.txt",
+      "line": "Not over $10,000 2.11% of the taxable income"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sa-wv-law.txt",
+      "line": "Over $10,000 but not over $25,000 $211 plus 2.81% of excess over $10,000"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sa-wv-law.txt",
+      "line": "Over $25,000 but not over $40,000 $632.50 plus 3.16% of excess over $25,000"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sa-wv-law.txt",
+      "line": "Over $40,000 but not over $60,000 $1,106.50 plus 4.22% of excess over $40,000"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sa-wv-law.txt",
+      "line": "Over $60,000 $1,950.50 plus 4.58% of excess over $60,000"
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sa-fix-wv-tables.txt",
+      "line": "25,000 25,060 $667",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply enacted 2026 rates to midpoints of the published 2025 IT-140 rows below $102,000, then round to whole dollars.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state-income"],
+      "file": "p4-sa-fix-wv-tables.txt",
+      "line": "40,000 40,050 $1,167"
+    },
+    {
+      "fields": [
+        "wv-family-tax-credit",
+        "wv-senior-citizens-property-tax-credit",
+        "review-sctc",
+        "wv-homestead-excess-property-tax-credit",
+        "review-heptc"
+      ],
+      "file": "p4-sa-poverty.txt",
+      "line": "1 | $15,960\n2 | $21,640\n3 | $27,320\n4 | $33,000"
+    },
+    {
+      "fields": ["wv-family-tax-credit"],
+      "file": "p4-sa-wv-family-law.txt",
+      "line": "at or below the federal poverty guidelines based on family size"
+    },
+    {
+      "fields": ["wv-dependent-care"],
+      "file": "p4-sa-fix-wv-care.txt",
+      "line": "50 percent of the federal child and dependent care tax credit"
+    },
+    {
+      "fields": ["wv-dependent-care"],
+      "file": "p4-fed-usc-21.txt",
+      "line": "reduced (but not below 35 percent) by 1 percentage point for each $2,000"
+    },
+    {
+      "fields": ["property", "wv-senior-citizens-property-tax-credit", "review-sctc"],
+      "file": "p857-wv-home.txt",
+      "line": "first $20,000 of assessed value",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume an enrolled long-term senior owner with a $220,000 assessment, ten mills, one exemption and timely payment. Private renters have no owner bill.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["state-refund", "wv-senior-citizens-property-tax-credit", "review-sctc"],
+      "file": "p736-wv-11-21-21.txt",
+      "line": "ad valorem property taxes paid on up to the first $20,000 of taxable assessed value"
+    },
+    {
+      "fields": ["wv-senior-citizens-property-tax-credit", "review-sctc"],
+      "file": "p736-wv-11-21-21.txt",
+      "line": "one hundred fifty percent or less"
+    },
+    {
+      "fields": ["state-refund", "wv-homestead-excess-property-tax-credit", "review-heptc"],
+      "file": "p414-wv-heptc-law.txt",
+      "line": "minus the amount of credit authorized in section twenty-one of this article, exceeds four percent"
+    },
+    {
+      "fields": ["wv-homestead-excess-property-tax-credit", "review-heptc"],
+      "file": "p414-wv-heptc-law.txt",
+      "line": "three hundred percent or less"
+    },
+    {
+      "fields": ["wv-homestead-excess-property-tax-credit", "review-heptc"],
+      "file": "p414-wv-heptc-law.txt",
+      "line": "may not be refunded if less than $10"
+    },
+    {
+      "fields": ["wv-homestead-excess-property-tax-credit", "review-heptc"],
+      "file": "p857-wv-heptc.txt",
+      "line": "refundable tax credit is $1,000"
+    },
+    {
+      "fields": ["wv-nonfamily-adoption-credit"],
+      "file": "p4-sa-fix-wv-adoption.txt",
+      "line": "nonfamily adoptions"
+    },
+    {
+      "fields": ["wv-motor-vehicle-property-tax-credit"],
+      "file": "p4-sa-fix-wv-instructions.txt",
+      "line": "timely paid personal property taxes on qualified motor vehicles"
+    },
+    {
+      "fields": ["wv-disabled-veteran-property-tax-credit"],
+      "file": "p4-sa-fix-wv-instructions.txt",
+      "line": "A disabled veteran homeowner may receive a tax credit"
+    },
+    {
+      "fields": ["edit-health-premium", "edit-traditional-401k"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "of social security tax on taxable wages is 6.2%"
+    },
+    {
+      "fields": ["edit-health-premium", "edit-traditional-401k"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "The Medicare tax rate is 1.45%"
+    },
+    {
+      "fields": ["edit-medical-expenses"],
+      "file": "p4-fed-usc-213.txt",
+      "line": "exceed 7.5 percent of adjusted gross income"
+    },
+    {
+      "fields": ["edit-mortgage-interest"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$16,100"
+    },
+    {
+      "fields": ["edit-mortgage-interest"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$32,200"
+    },
+    {
+      "fields": ["state-income", "edit-charitable-gifts"],
+      "file": "p4-fed-usc-170.txt",
+      "line": "0.5-percent floor"
+    },
+    {
+      "fields": [
+        "edit-taxable-spending",
+        "edit-sales-rate",
+        "edit-county-rate",
+        "edit-city-rate",
+        "edit-charitable-gifts",
+        "edit-medical-expenses",
+        "edit-health-premium",
+        "edit-premium-payer",
+        "edit-home-value",
+        "edit-mortgage-interest",
+        "edit-property-bill",
+        "edit-property-bill-before-relief",
+        "edit-rent",
+        "edit-housing-subsidy",
+        "edit-driving-distance",
+        "edit-no-gasoline",
+        "edit-traditional-401k",
+        "edit-roth-401k"
+      ],
+      "file": "p672-tax-table.txt",
+      "line": "2026\nTax Table"
+    },
+    {
+      "fields": ["edit-traditional-401k", "edit-roth-401k"],
+      "file": "p672-form-8880.txt",
+      "line": "Credit for Qualified Retirement Savings Contributions"
+    }
+  ],
+  "probes": [
+    {
+      "id": "WV/single-senior-retired/owner",
+      "source": {
+        "file": "p414-wv-heptc-law.txt",
+        "line": "minus the amount of credit authorized in section twenty-one of this article, exceeds four percent"
+      },
+      "calculation": "Zero federal and payroll. Pinned state before refund $309.3496 less $200 SCTC-A and $40 HEPTC. Add $2,000 property, $743.5717 sales and $266.3030 gasoline. IT-140 separately rounds the projected state table to $311 before credits.",
+      "signedUSD": 3079.2243
+    }
+  ],
+  "digest": "a20f4d504968c6417a8cebbba581cb47611d059379668b8a344c57e9b62a4792",
+  "findings": [
+    {
+      "id": "WV/single-eitc/owner",
+      "view": "aligned",
+      "finding": "wv-senior",
+      "line": "state_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/wv/tax/income/credits/sctc/wv_sctc.py#L13",
+      "publisher": {
+        "file": "p736-wv-11-21-21.txt",
+        "line": "ad valorem property taxes paid on up to the first $20,000 of taxable assessed value"
+      },
+      "calculation": "PE puts assessed value in SCTC and zero in HEPTC. Replace the SCTC-only aggregate first. No qualifying senior or disability exemption. SCTC-A is $0.",
+      "modeled": 20000,
+      "replacement": "review-sctc",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/953#issuecomment-7793818840"
+    },
+    {
+      "id": "WV/single-eitc/owner",
+      "view": "aligned",
+      "finding": "wv-senior",
+      "line": "wv_homestead_excess_property_tax_credit",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/wv/tax/income/credits/heptc/wv_homestead_excess_property_tax_credit.py#L17",
+      "publisher": {
+        "file": "p414-wv-heptc-law.txt",
+        "line": "minus the amount of credit authorized in section twenty-one of this article, exceeds four percent"
+      },
+      "calculation": "HEPTC-1 lines 1–9 after the actual SCTC-A credit and 4% household contribution give $826 - 533 = 293.",
+      "modeled": 0,
+      "replacement": "review-heptc",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/953#issuecomment-7793818840"
+    },
+    {
+      "id": "WV/hoh-eitc-two-children/owner",
+      "view": "aligned",
+      "finding": "wv-senior",
+      "line": "state_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/wv/tax/income/credits/sctc/wv_sctc.py#L13",
+      "publisher": {
+        "file": "p736-wv-11-21-21.txt",
+        "line": "ad valorem property taxes paid on up to the first $20,000 of taxable assessed value"
+      },
+      "calculation": "PE puts assessed value in SCTC and zero in HEPTC. Replace the SCTC-only aggregate first. No qualifying senior or disability exemption. SCTC-A is $0.",
+      "modeled": 20000,
+      "replacement": "review-sctc",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/953#issuecomment-7793818840"
+    },
+    {
+      "id": "WV/hoh-eitc-two-children/owner",
+      "view": "aligned",
+      "finding": "wv-senior",
+      "line": "wv_homestead_excess_property_tax_credit",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/wv/tax/income/credits/heptc/wv_homestead_excess_property_tax_credit.py#L17",
+      "publisher": {
+        "file": "p414-wv-heptc-law.txt",
+        "line": "minus the amount of credit authorized in section twenty-one of this article, exceeds four percent"
+      },
+      "calculation": "HEPTC-1 lines 1–9 after the actual SCTC-A credit and 4% household contribution give $826 - 661 = 165.",
+      "modeled": 0,
+      "replacement": "review-heptc",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/953#issuecomment-7793818840"
+    },
+    {
+      "id": "WV/mfj-eitc-two-children/owner",
+      "view": "aligned",
+      "finding": "wv-senior",
+      "line": "state_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/wv/tax/income/credits/sctc/wv_sctc.py#L13",
+      "publisher": {
+        "file": "p736-wv-11-21-21.txt",
+        "line": "ad valorem property taxes paid on up to the first $20,000 of taxable assessed value"
+      },
+      "calculation": "PE puts assessed value in SCTC and zero in HEPTC. Replace the SCTC-only aggregate first. No qualifying senior or disability exemption. SCTC-A is $0. HEPTC-1 leaves $826 − $821 = $5, below $10.",
+      "modeled": 20000,
+      "replacement": "review-sctc",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/953#issuecomment-7793818840"
+    },
+    {
+      "id": "WV/single-senior-retired/owner",
+      "view": "aligned",
+      "finding": "wv-senior",
+      "line": "state_refundable_credits",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/wv/tax/income/credits/sctc/wv_sctc.py#L13",
+      "publisher": {
+        "file": "p736-wv-11-21-21.txt",
+        "line": "ad valorem property taxes paid on up to the first $20,000 of taxable assessed value"
+      },
+      "calculation": "PE puts assessed value in SCTC and zero in HEPTC. Replace the SCTC-only aggregate first. Enrolled, $23,500 AGI below $23,940. $20,000 taxable assessment × .010 = $200 cash.",
+      "modeled": 20000,
+      "replacement": "review-sctc",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/953#issuecomment-7793818840"
+    },
+    {
+      "id": "WV/single-senior-retired/owner",
+      "view": "aligned",
+      "finding": "wv-senior",
+      "line": "wv_homestead_excess_property_tax_credit",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/wv/tax/income/credits/heptc/wv_homestead_excess_property_tax_credit.py#L17",
+      "publisher": {
+        "file": "p414-wv-heptc-law.txt",
+        "line": "minus the amount of credit authorized in section twenty-one of this article, exceeds four percent"
+      },
+      "calculation": "HEPTC-1 lines 1–9 after the actual SCTC-A credit and 4% household contribution give $2,000 - 200 - 1,760 = 40.",
+      "modeled": 0,
+      "replacement": "review-heptc",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/953#issuecomment-7793818840"
+    }
+  ]
+}
