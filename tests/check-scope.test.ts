@@ -78,6 +78,33 @@ test("a Canadian results change runs the P2 adapter and build tests locally and 
   }
 });
 
+test("a US reference test that reads data through the filesystem gets full validation", t => {
+  const f = fixture(t);
+  const reference = "tests/reference/us/publication.test.ts";
+  const countryTests = ["tests/reference/2026.test.ts", "tests/us/example.test.ts"];
+  for (const file of countryTests) f.write(file, "");
+  f.write("data/us/2026/publication/status.yaml", "year: 2026\n");
+  const base = f.commit();
+  f.write(
+    reference,
+    `import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const status = new URL("../../../data/us/2026/publication/status.yaml", import.meta.url);
+assert.match(readFileSync(status, "utf8"), /^year: 2026$/m);
+`,
+  );
+  assert.equal(f.run([base, "HEAD"]), "shared");
+  f.commit();
+  const scope = f.pr(base);
+  assert.equal(scope, "shared");
+  const sharded = planShards(discoverTests(f.repo, scope)).flatMap(shard => shard.files);
+  assert.deepEqual(sharded.toSorted(), [...countryTests, reference].toSorted());
+
+  f.write("scripts/us/acceptance/report.ts");
+  f.commit();
+  assert.equal(f.pr(base), "shared");
+});
+
 test("renaming the P2 adapter within the US tree still runs the membership guards", t => {
   const f = fixture(t);
   const guards = ["tests/check-scope.test.ts", "tests/test-shards.test.ts"];
@@ -112,6 +139,16 @@ test("root, nested docs and agent Markdown additions, edits, deletions and renam
   assert.equal(f.run([f.base, "HEAD"]), "docs");
 });
 
+const newUsPaths = [
+  "scripts/us/acceptance/report.ts",
+  "scripts/us/derive/driving.ts",
+  "scripts/us/pilot/model.ts",
+  "scripts/us/verify-publication/index.ts",
+  ...["ma-form-1-2025.txt", "wi-limited-workbook.txt", "wi-pease-index.txt", "wi-rent-certificate.txt"].map(file =>
+    ["docs", "verification", "2026", "sources", file].join("/"),
+  ),
+];
+
 const ownedPaths = {
   us: [
     "src/us/engine/federal.ts",
@@ -119,6 +156,7 @@ const ownedPaths = {
     "data/us/2026/west/CA.yaml",
     "docs/verification/2026/sources/p4-mw-oh-law.txt",
     "docs/verification/2026/sources/p3a-publisher-pins.json",
+    ...newUsPaths,
   ],
   ca: [
     "src/canada/build.ts",
@@ -131,12 +169,20 @@ const ownedPaths = {
     "tests/golden/2026.json",
     "tests/reference/2026.test.ts",
     "tests/e2e/smoke.mjs",
+    "tests/e2e/us/p12/pair-view.mjs",
+    "src/ui/country/us-scenario.ts",
   ],
   shared: [
     "tests/check-scope.test.ts",
     "tests/test-shards.test.ts",
+    "tests/us-source-capture-guard.ts",
+    "tests/reference/us/2026.test.ts",
     "tests/fixture.md",
     "scripts/new.mjs",
+    "scripts/usa/new.mjs",
+    "scripts/e2e-shards.ts",
+    "scripts/e2e-shard-timings.json",
+    "scripts/us/pilot/benchmark.mjs",
     ".github/workflows/ci.yml",
     ".claude/settings.json",
     "package-lock.json",
@@ -146,6 +192,8 @@ const ownedPaths = {
     "docs/verification/2026/sources/p4/nested.txt",
     "docs/verification/2026/us/p4.txt",
     "docs/verification/22-property-tax-relief/sources/p4.txt",
+    ["docs", "verification", "2026", "sources", "wi-other.txt"].join("/"),
+    ["docs", "verification", "2025", "sources", "ma-form-1-2025.txt"].join("/"),
     "src/docs-looking.md",
     "docs/looks.md\ncode.ts",
     "src/data/load.ts",
@@ -210,21 +258,29 @@ test("the automatic check dispatches each scope and propagates the selected comm
   f.write("scripts/check-docs.mjs", 'console.log("checked Markdown");');
   const base = f.commit();
   f.git("update-ref", "refs/remotes/origin/main", base);
-  for (const [file, scope, output] of [
-    ["docs/update.md", "docs", "checked Markdown"],
-    ["tests/us/update.ts", "us", "run check:us"],
-    ["src/engine/update.ts", "ca", "run check:ca"],
-    ["scripts/update.mjs", "shared", "run check"],
-  ]) {
-    f.write(file);
+  for (const [files, scope, output] of [
+    [["docs/update.md"], "docs", "checked Markdown"],
+    [["tests/us/update.ts"], "us", "run check:us"],
+    [["src/engine/update.ts"], "ca", "run check:ca"],
+    [["scripts/update.mjs"], "shared", "run check"],
+    ...newUsPaths.flatMap(
+      file =>
+        [
+          [[file], "us", "run check:us"],
+          [[file, "package.json"], "shared", "run check"],
+          [[file, "src/engine/update.ts"], "shared", "run check"],
+        ] as const,
+    ),
+  ] as const) {
+    for (const file of files) f.write(file);
     const result = spawnSync(process.execPath, [script, "--run"], {
       cwd: f.repo,
       encoding: "utf8",
       env: { ...process.env, npm_execpath: npm },
     });
     assert.equal(result.status, scope === "docs" ? 0 : 12, result.stderr);
-    assert.equal(result.stdout, `scope=${scope}\n${output}\n`);
-    fs.unlinkSync(path.join(f.repo, file));
+    assert.equal(result.stdout, `scope=${scope}\n${output}\n`, files.join(", "));
+    for (const file of files) fs.unlinkSync(path.join(f.repo, file));
   }
 });
 
@@ -494,6 +550,18 @@ const eligibility = (f: ReturnType<typeof fixture>, base: string, head: string, 
     encoding: "utf8",
     env: { ...process.env, ...api },
   });
+
+test("a US tooling push requires full validation and prevents deployment of an older artifact", t => {
+  const f = fixture(t);
+  const [artifact] = pushedRevisions(f, ["app"]);
+  f.write("scripts/us/acceptance/report.ts");
+  const head = f.commit();
+  assert.equal(f.pr(artifact.sha, head), "us");
+  assert.equal(f.push(artifact.sha, head), "shared");
+  assert.equal(f.publishes(), true);
+  const api = pushApi(f, [artifact, { before: artifact.sha, sha: head }]);
+  assert.equal(eligibility(f, artifact.sha, head, api), "deploy=false\n");
+});
 
 for (const { name, pushes, completion, published } of deploymentScenarios) {
   test(`deploy scope handles ${name}`, t => {
