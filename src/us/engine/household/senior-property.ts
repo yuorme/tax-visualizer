@@ -3,7 +3,7 @@ import { attainedAge, type FilingUnit, outsideWorkingAgeCoverage, type UsScenari
 import type { JurisdictionInputs } from "../../contracts/stages.ts";
 import type { CoverageGap, Covered } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
-import { assumedOwnerResidence, assumedSeniorResidence } from "../../data/senior-residences.ts";
+import { assumedOwnerResidence, assumedSeniorResidence, ownerDescription } from "../../data/senior-residences.ts";
 import { CoverageError, covered, number, type Program } from "../federal/parameters.ts";
 import { hasBenefitStatements } from "../federal/seniors.ts";
 import { priceNj } from "../state/base/regions/ne/new-jersey.ts";
@@ -340,7 +340,6 @@ export function resolveSeniorProperty(
       }),
       ...(ks && {
         ksHomestead: {
-          federalEitcReceived: 0,
           refundAdvance: 0,
           eligibleSocialSecurityAndSsi: decimalSum(
             ...scenario.filingUnit.adults.map(a => a.socialSecurityBenefits?.gross ?? 0),
@@ -366,7 +365,7 @@ export function resolveSeniorProperty(
           derivation:
             data.jurisdiction === "US-DE" && !schoolEligible
               ? "Assumed senior residence (#794). Long-held principal home. No owner reached the school credit age by June 30. No other relief."
-              : `Assumed senior residence (#794). ${residence.owner}`,
+              : `Assumed senior residence (#794). ${ownerDescription(residence)}`,
         },
       },
     };

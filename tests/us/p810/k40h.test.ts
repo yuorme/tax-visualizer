@@ -187,6 +187,24 @@ function filedClaim(unit: ReturnType<typeof scenario>, claim: KansasClaim) {
   return calculateCredits({ ...input, schedule: schedule.value });
 }
 
+for (const age of [29, 65]) {
+  test(`Age ${age} household and standalone Kansas lines use a saved receipt unless filed`, () => {
+    const unit = scenario("hoh-eitc-two-children");
+    unit.filingUnit.adults[0].age = age;
+    unit.filingUnit.ksFederalEitcReceived = 7152;
+    const claim = { eligibleGeneralPropertyTax: 700, refundAdvance: 0 };
+    for (const c of receiptProfiles["hoh-eitc-two-children"].claims) {
+      const facts = c.received === 7152 ? claim : { ...claim, federalEitcReceived: c.received };
+      const household = price(unit, facts);
+      assert.equal(award(household), c.refund);
+      if (age === 29) assert.equal(household.tax.netYearlyTax?.toFixed(2), c.signed.toFixed(2));
+      const filed = filedClaim(unit, facts);
+      assert.equal(filed.status, "complete");
+      assert.equal(filed.value.returnLines["credit:ks-homestead-deferred:applied"], c.refund);
+    }
+  });
+}
+
 for (const kind of ["socialSecurityBenefits", "railroadEquivalentBenefits"] as const) {
   const field = kind === "socialSecurityBenefits" ? "eligibleSocialSecurityAndSsi" : "additionalPensionsAndRailroad";
   test(`K-40H separates excluded and ordinary ${kind} in household and filed returns`, () => {
@@ -266,7 +284,7 @@ test("K-40H is paid separately from the deductible state income tax payment", ()
   assert.equal(result.incomeTax.value.stateTaxes[0].netIncomeTax, 385);
 });
 
-test("Kansas claim facts follow the Kansas home only", () => {
+test("Only the federal EITC receipt follows the Kansas return away from home", () => {
   const home = scenario("hoh-eitc-two-children");
   const options = { ksHomestead: { year: home.year, claim: { federalEitcReceived: 0 } } };
   const twoStates = {
@@ -277,10 +295,19 @@ test("Kansas claim facts follow the Kansas home only", () => {
   assert.deepEqual(results.find(r => r.jurisdiction === "US-KS")?.inputs.ksHomestead, options.ksHomestead.claim);
   assert.equal(results.find(r => r.jurisdiction === "US-MO")?.inputs.ksHomestead, undefined);
   const away = changeHome(home, "US-MO");
-  const visiting = calculateHousehold(away, twoStates, options).results.find(r => r.jurisdiction === "US-KS");
+  const parcel = { eligibleGeneralPropertyTax: 0, refundAdvance: 200, priorYearRefundAwarded: true };
+  const visiting = calculateHousehold(away, twoStates, {
+    ksHomestead: { year: home.year, claim: { ...parcel, ...options.ksHomestead.claim } },
+  }).results.find(r => r.jurisdiction === "US-KS");
   assert.ok(visiting);
-  assertGap(visiting.incomeTax, "federalEitcReceived");
-  assert.equal(visiting.inputs.ksHomestead, undefined);
+  assert.equal(award(visiting), 385);
+  assert.deepEqual(visiting.inputs.ksHomestead, options.ksHomestead.claim);
+  const missing = calculateHousehold(away, twoStates, { ksHomestead: { year: home.year, claim: parcel } }).results.find(
+    r => r.jurisdiction === "US-KS",
+  );
+  assert.ok(missing);
+  assertGap(missing.incomeTax, "federalEitcReceived");
+  assert.equal(missing.inputs.ksHomestead, undefined);
 });
 
 test("A now-ineligible claim repays the entire ELG advance", () => {

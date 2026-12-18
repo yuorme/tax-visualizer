@@ -33,7 +33,7 @@ import { withPaWorkers } from "./state/northeast.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
 
 export interface HouseholdOptions {
-  /** Filed Kansas claim facts for the home jurisdiction and scenario year. */
+  /** Filed Kansas claim for the scenario year. Only federal EITC receipts follow a comparison return. */
   ksHomestead?: { year: UsScenario["year"]; claim: KansasClaim };
   salesTaxOverride?: { home: Jurisdiction; year: UsScenario["year"]; eligibleGeneralSalesTax: number };
 }
@@ -205,9 +205,16 @@ function calculateBar(
           filingUnit.adults.some(a => a.age >= number(seniorProgram.params, "transfer-age", "years")))
       : filingUnit.adults.some(a => a.age > freezeAge);
   const raw = resolveJurisdictionInputs({ scenario, quantities, data });
-  if (ksHomestead) {
-    raw.ksHomestead = ksHomestead;
-    const advance = ksHomestead.refundAdvance;
+  // Line 4 and prior refund history do not identify a different parcel.
+  const {
+    federalEitcReceived = filingUnit.ksFederalEitcReceived,
+    priorYearRefundAwarded,
+    priorYearRefundReceived,
+    ...ksFacts
+  } = ksHomestead ?? {};
+  if (ksHomestead && Object.values(ksFacts).some(value => value !== undefined)) {
+    raw.ksHomestead = ksFacts;
+    const advance = ksFacts.refundAdvance;
     const bill = raw.annualOwnerTax;
     if (advance && scenario.tenure === "owner" && !raw.propertyReliefAlreadyIncluded && bill.status === "available") {
       // Enter a gross or net bill on the same basis for the property ledger and both deduction elections.
@@ -231,6 +238,13 @@ function calculateBar(
     fullyRefundable ? { ...raw, propertyReliefAlreadyIncluded: true } : raw,
     mayHaveOwnerRelief ? seniorProgram : undefined,
   );
+  if (jurisdiction === "US-KS" && scenario.tenure === "owner") {
+    const history: KansasClaim = {};
+    if (federalEitcReceived !== undefined) history.federalEitcReceived = federalEitcReceived;
+    if (priorYearRefundAwarded !== undefined) history.priorYearRefundAwarded = priorYearRefundAwarded;
+    if (priorYearRefundReceived !== undefined) history.priorYearRefundReceived = priorYearRefundReceived;
+    if (Object.keys(history).length) resolved.ksHomestead = { ...resolved.ksHomestead, ...history };
+  }
   const lines = [...calculateDefaultTaxes({ scenario, quantities, inputs: resolved, federal: federalData, data })];
   const sales = lines.find(line => line.category === "sales");
   if (!sales) throw new Error("Default tax ledger must include the sales line");
@@ -515,6 +529,10 @@ export function calculateHousehold(raw: UsScenario, data: UsYearData, options: H
     }
   }
   const overrideClaim = options.ksHomestead?.year === scenario.year ? options.ksHomestead.claim : undefined;
+  if (scenario.home !== "US-KS" && overrideClaim?.federalEitcReceived !== undefined)
+    scenario.filingUnit.ksFederalEitcReceived = ksClaimSchema.shape.federalEitcReceived.parse(
+      overrideClaim.federalEitcReceived,
+    );
   const { ksPriorYearRefundAwarded, ksRefundAdvance, ksHomestead } = scenario.homeOverrides ?? {};
   const ksClaim =
     scenario.home === "US-KS" &&
