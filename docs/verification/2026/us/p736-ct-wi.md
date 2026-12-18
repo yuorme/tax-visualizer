@@ -1,0 +1,213 @@
+# Connecticut and Wisconsin launch comparisons for 2026
+
+**Connecticut clears preview. Wisconsin still needs the net assessment on two edits.**
+[Issue #915](https://github.com/yuorme/tax-visualizer/issues/915) remains open.
+The [state test](../../../../tests/us/p736/states/CT/state.test.ts) runs the same
+[#889 selector](../../../../scripts/us/acceptance/batch.ts) on both states.
+
+| Preview | Complete | Pass | Raw PE mismatches | Largest absolute error, signed USD | Key | Other blockers |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| CT submitted | 30 | 30 | 4 | +3.0001 | `CT/mfj-senior-working/owner` | 0 |
+| WI scratch | 30 | 30 | 2 | −6.0370 | `WI/single-eitc/renter` | 2 |
+
+The [discovery test](../../../../tests/us/p736/batch.test.ts) requires zero other blockers
+in every submitted directory. The WI test therefore builds a temporary WI bundle and checks its
+digest. The ordinary selector still reports WI 28/30 without that bundle. Both jurisdictions stay
+withheld until [#736](https://github.com/yuorme/tax-visualizer/issues/736) reviews and promotes them.
+The [prior CT review](https://github.com/yuorme/tax-visualizer/pull/878#issuecomment-7767984256)
+and [Midwest review](https://github.com/yuorme/tax-visualizer/pull/811#issuecomment-7670774037)
+cover the underlying controls. The six proposed replacements need independent review here.
+
+## Scope and common calculations
+
+The 15 [households](../../../../data/us/2026/publication/profiles.yaml) use both tenures,
+full-year residence and ordinary private employment. Neither state substitutes a county, so the
+aligned and statewide returns coincide. Every input SHA-256 matches the original
+[PE US 2.162.1 and core 3.39.0 capture](../sources/p736-policyengine.csv).
+No new PE returns. Keep the raw diagnostics. Compare app minus reference on each component and
+on the signed sum of federal and state net income taxes, payroll, locals, property, sales and fuel.
+A refund reduces the total once. Keep the existing component and regional limits and require
+absolute annual error at most $15 on each key. The tests delete a required zero and reverse
+the replacement sign separately on each of the six disputed keys. Each mutation fails.
+
+The [CT worksheet](../../../../tests/us/p736/states/CT/worksheet.py) adds 30 rows.
+The [Midwest worksheet](../../../../tests/us/p736/midwest_worksheet.py) reproduces all WI
+cells from the original [hand capture](../sources/p736-hand.csv). Only two WI rows gain a net
+tax column in scratch. The [shared reader](../../../../scripts/us/acceptance/worksheet.py)
+rebuilds the following 2026 estimates under [#736](https://github.com/yuorme/tax-visualizer/issues/736).
+
+- Subtract the higher earner's [KFF contribution](../sources/p4-fed-kff.txt) of $1,672 single
+  or $7,471 family under §125, capped at wages, unless overridden. Seniors pay zero. Add pensions
+  and gross benefits to taxable wages for the [IRS family-size cell](../sources/p4-mw-irs-2025.txt).
+  Multiply by the [combined rate](../sources/p4-mw-sales-2026.txt) divided by the IRS rate,
+  6.35/6.35 CT or 5.72/5 WI.
+- [ACS](../sources/p4-sc-acs-housing.txt) B25077 × B25090 / B25082 gives CT
+  $423,900 × 7,449,597,500 / 550,296,230,700 = $5,738.5172 and WI
+  $316,500 × 7,411,078,800 / 647,179,027,200 = $3,624.3548. These are ordinary final
+  bills paid in full. Renters have zero direct property tax. B25064 × 12 gives $20,148 and $14,628.
+- [VM-2](../sources/p4-mw-fhwa-vm2-2024.txt) road miles weighted by rural and urban
+  [VM-4](../sources/p4-mw-fhwa-vm4-2024.txt) light-duty shares per
+  [licensed driver](../sources/p4-mw-fhwa-drivers-2024.txt) give 10,820.753592 CT and
+  13,715.103546 WI miles per adult. Multiply by 1.609344 × 0.09 / 3.785411784
+  ([units](../sources/p4-fed-nist-units.txt), [efficiency proxy](p736.md#sales-property-and-gasoline)).
+  [January and July EIA](../sources/p4-sa-eia-fuel.txt) E4, D15 and D58 give $0.184 federal,
+  $0.25 CT and $0.309 + $0.02 WI per gallon. Assume uniform travel and full pass-through.
+  CT adds the [November Harbor price](../sources/p414-ct-ny-harbor-spot-2026.txt) below the
+  [$3 cap](../sources/p4-ne-ct-petroleum-cap-2026.txt) × [OP-161 line 11](../sources/p4-ne-ct-petroleum-2026.txt)
+  grossed up for tax included in receipts. Round $0.25 + $2.393 × .081/.919 to $0.4609.
+- Zero county, city and local refunds follow [CT OLR](../sources/p4-ne-ct-local-zero.txt#L21)
+  carried forward and [Wis. Stat. 66.0611](../sources/p4-mw-wi-local.txt).
+  [UI](../sources/p4-mw-ui-financing.txt), [disability](../sources/p4-w-dol-tdi.txt) and
+  [leave](../sources/p4-mw-leave-inventory.txt) give zero other employee charges.
+  [CT Paid Leave](../sources/p4-ne-ct-pfml-2026.txt#L57) takes 0.5% of each worker's FICA
+  wages through [$184,500](../sources/p4-w-ssa-wage-base.txt#L128). A traditional deferral
+  leaves those wages intact. Joint high pays ($184,500 + $170,000) × .005 = $1,772.50.
+  PE already includes it. The separate worksheet check adds no dollars.
+
+## Connecticut
+
+[CT-1040ES tables A–E](../sources/p4-ne-ct-estimated-2026.txt#L323) give the exemption,
+initial tax, add-back, recapture and personal credit. [Schedule 3](../sources/p859-ct-instructions.txt#L812)
+takes up to $300 of final tax, reduced by 15% per started $10,000 above $49,500 single,
+$54,500 head or $70,500 joint, limited by remaining liability. No vehicle payments.
+The [line 20a](../sources/p4-ne-ct-resident-2025.txt#L310) carry-forward pays 40% of federal
+EIC plus $250 once with qualifying children.
+Use the [IRS midpoint calculation](../../../../tests/us/p736/states/RI/worksheet.py)
+and [2026 bands](../sources/p4-fed-irs-inflation.txt). The care head at $34,529
+has a $19,000 exemption, $311 tax, $78 personal credit and at most $233 of Schedule 3.
+The $2,727 EIC gives $1,341 refundable on both tenures.
+
+[Senior returns](p859.md#connecticut) remove taxable benefits and ordinary pensions on the
+three lower returns. The single worker retains $6,000 of benefits and $20,000 pension.
+Use [OPM's $23,300–31,200 rows](../sources/p4-ne-fix-ct-relief-opm-letter.txt) for $30,000
+prior income and a timely new 2025 claim. Either spouse was 65 by year-end 2025.
+Assume full occupancy, no aid, proration, local relief, renewal or budget reduction.
+Owners pay $200,000 × 25 mills less 30% single or 40% joint, capped at $750 or $1,000.
+The final bills are $4,250 and $4,000. Wage presets take no extra abatement.
+[Personal facts and assumptions](https://github.com/yuorme/tax-visualizer/issues/794)
+
+[§12-170d](../sources/p859-ct-renter.txt#L20) pays the prior claim separately.
+[§12-170e](../sources/p4-ne-fix-ct-circuit-breaker-law.txt#L74) gives 35% of $12,000
+rent and utilities less 5% of $30,000 = $2,700. Cap at $500 for each single senior renter
+and $700 for each joint senior renter. Other fixtures received zero. PE
+`state_property_tax_refunds.py` line 15 sums a registry without CT. Replace only that
+zero with the grant on these four keys. Keep the income tax payment unchanged.
+The [manifest](../../../../tests/us/p736/states/CT/evidence.json) binds the exact keys.
+
+**Single retired renter.** Federal AGI $23,500 falls below $18,150 + $6,000 on Schedule 1-A
+and CT AGI is zero. No wages. $647 sales + $76.1822 federal fuel + $190.8282 state fuel
+− $500 grant = **$414.0104**. The largest residual comes from the joint worker's
+[$40,650 federal table row](../sources/p672-tax-table.txt#L1350), $4,385 versus $4,382 continuous.
+
+## Wisconsin
+
+**High joint return.** The [2026 Schedule I instructions](../sources/p736-ct-wi-schedule-i.txt)
+dated December 16 now supply Worksheets A–C. B line 6 gives **$408,750** joint.
+The [earlier estimate](p6c-wi.md#itemized-deduction-credit) of $408,900 in the app changes
+the reduction by $4 but leaves both rounded credits, both payments and both annual totals
+unchanged. Use the published value for this check. No federal charity floor applies in Wisconsin.
+Gifts below 50% of AGI and all stated principal-home interest qualify.
+
+[Form 1 pp. 15–20 and 44](../sources/p4-mw-wi-instructions.txt#L3963) gives $442,529 AGI
+after $7,471 premium, zero standard and four $700 exemptions. Round 5.3% of $439,729
+less $804.69 to $22,501. The school credit is $300 and Schedule 2 takes 3% of $16,000
+of the lower wage, $480. No EITC, disability, care or Schedule H. B lines 7–9 take the
+smaller of 80% of the pool and 3% × ($442,529 − $408,750), rounded to $1,013.
+C line 4 carries the retained ratio to four places. Round interest and gifts separately.
+
+| Line | Owner | Renter |
+| --- | ---: | ---: |
+| Preliminary pool before income tax payment | 36,000 + 30,000 + 3,624 | 30,000 |
+| Preliminary retained ratio | .9854 | .9662 |
+| Preliminary Schedule 1 credit | 3,252 | 1,449 |
+| Estimated payment, $21,721 less credit | 18,469 | 20,272 |
+| A lines 9 + 15 + 19 including that payment | 88,093 | 50,272 |
+| C line 4 | .9885 | .9798 |
+| C lines 8 + 10 | 35,586 + 29,655 | 0 + 29,394 |
+| Schedule 1 at 5% | 3,262 | 1,470 |
+| Net income tax | 18,459 | 20,251 |
+
+PE `wi_itemized_deduction_credit_potential.py` lines 37–53 sum qualifying expenses without
+Worksheet B. Its $22,500.947 continuous tax less $780 and $3,300 / $1,500 gives
+$18,420.9473 / $20,220.9473 at capture precision. Replace just `state_income_tax`
+on those two keys. Preserve the estimated payments in federal SALT and all raw comparisons.
+The single high filer is below $340,600 and receives 5% of $45,000 / $20,000.
+
+**Signed joint owner.** Federal $68,541.5859 plus employee $21,979 + $6,416.6704 +
+$1,732.7610, state $18,459, sales $2,077.5040, property $3,624.3548 and gasoline
+$193.1191 + $345.3053 = **$123,369.3005**. The raw annual difference was +$38.0566.
+
+**Other credits.** Use [Schedule H](../sources/p4-mw-wi-homestead.txt) and
+[Tables A and B](../sources/p4-mw-wi-homestead-instructions.txt#L1258). Full-year private
+taxable residence, heat included, no aid, repayments, extra receipts or veterans credit.
+Both 20% of rent and the assessed tax exceed $1,460. Subtract $500 per resident dependent.
+
+| Profile | Household income | Table A | Excess | Table B |
+| --- | ---: | ---: | ---: | ---: |
+| Single EITC | 13,328 | 460 | 1,000 | 804 |
+| Head EITC | 16,529 − 1,000 | 652 | 808 | 644 |
+| Joint EITC | 20,529 − 1,000 | 1,005 | 455 | 364 |
+
+All other incomes exceed $24,679, including restored pensions and gross benefits.
+PE `wi_homestead_credit.py` uses a continuous phaseout. For the worst key, $797.765
+instead of $804 and federal EIC $475.198 instead of $475 give −$6.037 combined.
+Keep both differences. [Form 1 line 31](p6c-wi.md#married-couple-credit-eitc-and-return-order)
+gives no childless match. Round 4% of $650 and $2,727 to $26 and $109, and 11% of
+$6,610 and $7,316 to $727 and $805. No blind workers.
+[WI-2441 lines 9–14](../sources/p4-mw-r1-wi-care.txt#L86) give 40% of $6,000 and
+35% of $12,000. Limit to the [table tax](../sources/p4-mw-wi-instructions.txt#L2824)
+on $34,529 − $14,736 − $1,400 and $102,529 − $11,262 − $2,800 respectively,
+$671 and $3,883. Care consumes all remaining tax before school and married credits.
+The three EITC presets above have no tax left either. Other wage returns reach the
+$300 school cap and dual earners reach $480 when liability permits.
+[Senior elections](p834.md#wisconsin) use the assumed $3,000 net bill ($200,000 at
+15 mills). School absorbs $180 and $86 on retired returns. The single working
+pensioner takes SB line 16 and forfeits credits. The joint worker gets $300.
+
+## Columns and editor
+
+All 60 destination columns keep their neighbour's spending and miles. Reprice Colorado
+at CT rates and Washington at WI rates using their [hand rows](../sources/p736-hand.csv),
+dividing sales by 7.89% or 9.51% and federal fuel by $0.184. Ordinary owners use
+$567,600 or $605,600 with destination ACS ratios. Keep senior parcels and prior claims.
+Both alternate rents still saturate WI housing limits. High owners deduct the change in
+bill and estimated payment at 32% single or 24% joint. Recompute WI Schedule I twice
+on the joint $6,934.94 column bill. All changes agree within a cent, and adding each
+residual to the signed home difference stays within $15.
+
+The editor check reconstructs each offered [scenario](../../../../data/us/2026/publication/profiles.yaml#L85).
+All 58 CT and 56 priced WI totals agree within a cent. The [federal table](../sources/p672-tax-table.txt)
+uses $50 midpoints in the 12% bracket after the larger of standard plus eligible gifts or
+Schedule A with medical and gift floors, mortgage interest and the better SALT election.
+The joint traditional edit gets a [$400 saver credit](../sources/p4-fed-irs-savers.txt)
+and $4,400 child credits. FICA remains 7.65% of wages after §125. After-tax premiums
+reduce WI income by $3,000 per worker. The WI lookup pairs in the test use
+[standard rows](../sources/p4-mw-wi-instructions.txt#L2137) and
+[tax rows](../sources/p4-mw-wi-instructions.txt#L3079) after $700 per person.
+At exactly $100,000 CT joint AGI, Table E still gives 2% × $4,000 = $80.
+
+[Final and gross bills](p887.md#wisconsin-assessment-and-payment) distinguish assessment
+from payment. At $6,000 net the single and joint totals are $17,938.58 and $19,573.18
+WI and $18,517.74 and $20,587.13 CT. The CT gross edits match. On each WI gross edit,
+two Colburn district credits alone differ by $59.14, while both returns use standard
+deductions and the school cap. The signed range exceeds $15. A payment cannot resolve
+the ledger. Both `annualPropertyBill` and `property` stay blocked for these two owners
+under [#794](https://github.com/yuorme/tax-visualizer/issues/794). Provide a way to
+establish the net assessment alongside the before-relief edit before submitting WI.
+
+## Offline reproduction
+
+The state test prints both preview summaries and verifies both digests. The WI exceptions
+command prints nothing. No edits to publication files or shared captures are required.
+
+```sh
+fnm exec --using=26 npm ci
+scratch=$(mktemp -d)
+acc=scripts/us/acceptance
+ct=tests/us/p736/states/CT
+fnm exec --using=26 node --import tsx "$acc/export.ts" CT WI > "$scratch/input"
+python3.12 -B "$acc/worksheet.py" CT < "$scratch/input" > "$scratch/ct.csv"
+cmp "$ct/hand.csv" "$scratch/ct.csv"
+python3.12 -B "$acc/worksheet.py" WI --exceptions docs/verification/2026/sources/p736-hand.csv < "$scratch/input"
+fnm exec --using=26 node --import tsx --test tests/us/p736/batch.test.ts "$ct/state.test.ts"
+```
