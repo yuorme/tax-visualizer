@@ -37,6 +37,12 @@ export function seniorResidenceExample(jurisdiction: Jurisdiction) {
   return parcels[jurisdiction];
 }
 
+// The pinned Kansas worksheet describes its household's zero receipt alongside the parcel.
+// A personal return uses only the property assumptions from that example.
+export function ownerDescription(residence: SeniorResidence) {
+  return residence.ksBaseYear ? residence.owner.replace("EITC receipts, ", "") : residence.owner;
+}
+
 export function assumedSeniorResidence(scenario: UsScenario, jurisdiction: Jurisdiction) {
   if (scenario.seniorResidence !== "launch-2026") return;
   return scenario.filingUnit.adults.some(outsideWorkingAgeCoverage) ||

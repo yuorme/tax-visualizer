@@ -15,6 +15,14 @@ declare module "../../../contracts/stages.ts" {
   }
 }
 
+// Zero is also the lower income bound for an unknown receipt. Keep the distinction for the refund bounds.
+export function homesteadLine4(input: CreditInput) {
+  const claim = input.jurisdictionInputs.ksHomestead;
+  const receipts = claim?.federalEitcReceived ?? input.filingUnit.ksFederalEitcReceived;
+  const income = Math.max(0, claim?.wagesOrKansasAgi ?? input.base.adjustedGrossIncome);
+  return { receipts, line4: Math.round(decimalSum(income, receipts ?? 0)) };
+}
+
 export function line15(params: Fields, band: Fields | undefined, grossBill: number) {
   if (!band) return 0;
   const base = Math.min(Math.round(grossBill), number(params, "maximum", "USD/year"));
@@ -69,10 +77,7 @@ export const kansasHomestead: CreditComponentDefinition = {
       (eligible || uncertainBlindness) &&
       amount(input.quantities.homeValue, "homeValue") <= number(params, "property-value-ceiling", "USD");
 
-    const receipts = claim?.federalEitcReceived;
-    const line4 = Math.round(
-      decimalSum(Math.max(0, claim?.wagesOrKansasAgi ?? input.base.adjustedGrossIncome), receipts ?? 0),
-    );
+    const { receipts, line4 } = homesteadLine4(input);
     const ssShare = number(params, "social-security-share", "fraction");
     const line10 =
       line4 +

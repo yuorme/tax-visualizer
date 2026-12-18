@@ -68,6 +68,11 @@ export function profileScenario(
     ) ?? [];
   for (const claim of claims) {
     Object.assign(filingUnit, claim.filingUnit);
+    // Older Kansas fixtures record line 4 with the parcel. Only the receipt follows a comparison return.
+    if (claim.jurisdiction === "US-KS" && home !== claim.jurisdiction) {
+      const received = claim.homeOverrides?.ksHomestead?.federalEitcReceived;
+      if (received !== undefined) filingUnit.ksFederalEitcReceived = received;
+    }
     for (const group of ["adults", "dependents"] as const)
       for (const person of filingUnit[group]) Object.assign(person, claim[group]?.[person.id]);
   }
