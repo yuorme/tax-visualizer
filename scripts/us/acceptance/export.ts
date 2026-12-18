@@ -13,6 +13,6 @@ if (staged) {
   if (!states.size) throw new Error("Select a state for --staged");
   for (const state of states) launch = withFacts(launch, readEvidence(state));
 }
-for (const { input, digest } of launchCases(states.size ? states : undefined, launch)) {
+for (const { input, digest } of launchCases(states.size ? states : undefined, launch, undefined, staged)) {
   console.log(JSON.stringify({ ...input, digest }));
 }

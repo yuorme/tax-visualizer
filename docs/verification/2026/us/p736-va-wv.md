@@ -1,29 +1,29 @@
 # Virginia and West Virginia launch acceptance, 2026
 
 [#899](https://github.com/yuorme/tax-visualizer/issues/899) covers 15 launch profiles in each tenure in Virginia
-and West Virginia. Virginia publishes in [wave 1](p736.md). The West Virginia calculations below
-describe the pre-fix benchmark. [Worker-week pricing](p945-wv-service-fees.md) resolves #945.
-West Virginia still needs a runnable worksheet, review of the four credit corrections and the
-payment split [#991](https://github.com/yuorme/tax-visualizer/issues/991).
-Both states have complete returns in the app. Neither selects distinct aligned geography, so one return per key
-covers both views. Each state was exercised at home, in a non-home column, and with all 58 offered editor entries.
+and West Virginia. Virginia publishes in [wave 1](p736.md). West Virginia passes preview with
+[worker-week pricing](p945-wv-service-fees.md). The [#736 integrator][integration] owns review pinning
+and activation. Both states use the same geography statewide and in the aligned comparison.
+Each test also compares the same household quantities in a non-home column.
 
-| State | Complete keyed returns | Shared preview pass | Independent totals within $15 | Worst signed annual app minus expected | Key | Raw PE mismatches | Other preview blockers |
-| --- | ---: | ---: | ---: | ---: | --- | ---: | ---: |
-| VA | 30/30 | 30/30 | 30/30 | +$3.20 | `VA/mfj-senior-working/owner` | 0 | 0 |
-| WV | 30/30 | 0/30 | 24/30 | +$77.09 | `WV/mfj-high-itemizing/owner` | 4 | 0 |
+| State | Complete | Preview passes | Worst signed annual app minus comparable | Key | Raw PE mismatches | Other blockers |
+| --- | ---: | ---: | ---: | --- | ---: | ---: |
+| VA | 30/30 | 30/30 | +$3.20 | `VA/mfj-senior-working/owner` | 0 | 0 |
+| WV | 30/30 | 30/30 | +$4.30 | `WV/mfj-senior-working/owner` | 4 | 0 |
 
-The West Virginia preview has no submitted worksheet bundle. The shared offline assertion requires every submitted
-bundle to pass 30/30, and six West Virginia cases fail an independent totals comparison. The independent West Virginia
-comparison uses the pinned federal income and FICA rows, the IT-140 reconstruction, and the publisher-derived sales,
-property, fuel and municipal fees. The largest differences in the offered editor totals were −$2.00 in Virginia
-and −$12.85 in West Virginia. The six West Virginia failures are on the unedited launch profiles.
+Both independent state worksheets pass 30/30 with a worst signed difference of +$3.00 on the same keys.
+The [IRS table][tax-table] prices $40,650 at $4,385 against $4,382 in the pinned federal computation.
+WV's $51,025 projected midpoint produces $1,572 against $1,570.70 in PE, adding $1.30 in the oracle comparison.
+Both states check 58 offered edits each. Virginia's largest absolute editor difference is $2.00 and West
+Virginia agrees within a cent throughout.
+
+[integration]: https://github.com/yuorme/tax-visualizer/issues/736
 
 ## Household quantities and common assumptions
 
 All wages are ordinary covered private-sector wages. Full-year residence and work are in the same state. The fixture
-specifies child eligibility, private pensions, the taxable Social Security split and both tenures. The original case
-digests continue to match the pinned captures.
+specifies child eligibility, private pensions, the taxable Social Security split and both tenures.
+Only WV households with wages have revised payment inputs.
 
 - For estimated spending, choose the income and family-size cell in the [2025 Schedule A sales tables][irs-sales]
   using taxable wages plus gross retirement receipts. Divide by the 4.30% Virginia or 6.00% West Virginia heading
@@ -34,13 +34,18 @@ digests continue to match the pinned captures.
   $604,135,300 ÷ $128,952,517,900 in West Virginia. Apply the ratios to the B25077 median values $422,600 and
   $176,300 for ordinary bills of $3,196.8358 and $825.9556. The valuation and statewide ratio are 2026 proxies.
   An entered bill supersedes the proxy. Private renters pay no direct property bill.
-- Multiply rural and urban light-duty [VM-4 shares][vm4] by the corresponding [VM-2 miles][vm2] and divide by
-  [licensed drivers][drivers]. The 2024 estimate gives 13,601.9490 Virginia or 12,864.7256 West Virginia miles per
-  adult. Apply the travel-weighted [NRCan car and truck proxy][fuel-use] rounded to 9.0 L/100 km and convert miles
-  and gallons using 1.609344 km/mile and 3.785411784 L/US gal. The [EIA federal line][fuel] is $0.184/gallon.
-  Virginia's January and July EIA column D totals include motor fuel, wholesale tax and storage fees. Weight
-  $0.416 and $0.424 by 181 and 184 days. West Virginia uses $0.205 excise plus $0.152 sales/service tax per gallon
-  all year. The priced amounts are separate federal and state lines.
+- Multiply rural and urban [VM-4][vm4] light-duty short- and long-wheelbase shares for interstate,
+  other arterial and remaining roads by the matching [VM-2][vm2] class miles. Divide by the **2024**
+  column of [FHWA DL-201][drivers] ([header line 145][driver-heading], [VA line 192][va-drivers]
+  5,994,059 and [WV line 194][wv-drivers] 1,147,780). This gives 13,601.9490 Virginia or 12,864.7256
+  West Virginia miles per adult. In the **2023** column of [NRCan][fuel-use] use [stock, lines 24–25][stock]
+  of 9,871 and 11,506 thousand cars and light trucks, [annual km, lines 28–29][distance] of 13,261 and
+  15,180 and [gasoline L/100 km, lines 33 and 36][efficiency] of 7.7 and 10.0. Weight each efficiency by
+  stock × distance and round to 9.0 L/100 km. Virginia's approved manifest identifies the publisher rows
+  by their first cells. The [column test][va-test] checks each selected year and value separately.
+  Convert using 1.609344 km/mile and 3.785411784 L/US gal. [EIA][fuel] E4 gives $0.184/gallon federally.
+  For Virginia weight January and July D55 ($0.416 and $0.424) by 181 and 184 days. WV D57 is $0.205
+  excise plus $0.152 sales/service tax all year. Price the two levels separately.
 - Virginia's [paid leave start][va-leave] is April 2028. West Virginia's [UI][wv-ui] is employer-paid.
   The [leave][leave] and [disability][tdi] inventories show no West Virginia employee charge for these households.
   The worksheets explicitly price zero separate employee charges. Virginia's ordinary county and city zeroes and
@@ -88,8 +93,13 @@ is $13,772.6962 and the app returns $13,770.6962 using $2,434 of Virginia tax.
 
 Use the [IT-140][wv-instructions] line 5 earned-income exclusion, $2,000 exemptions, [enacted 2026 rates][wv-rates],
 and [2025 published table bands][wv-table] at their midpoints for the 2026 estimated table. Line 9 includes the
-[family credit][wv-family] on federal AGI and half the [allowed federal care credit][wv-care]. The federal tax
-limit reduces the head-of-household credit to $1,038 before the state takes $519. [Schedule M][wv-senior] removes
+[family credit][wv-family] on federal AGI and half the [allowed federal care credit][wv-care].
+All profiles exceed $10,000 AGI. The
+three EITC households are below [poverty][poverty] and the others exceed poverty plus $2,700.
+Under [§21][care], head AGI $34,529 gives 40% × $3,000 limited to $1,038 on $10,379 federal taxable
+income. Joint AGI $102,529 gives 35% × $6,000 = $2,100. WV takes $519 and $1,050 respectively.
+No household reports a [nonfamily adoption][adopt], qualifying vehicle payment or disabled veteran claim
+([IT-140][wv-instructions], property credit instructions). [Schedule M][wv-senior] removes
 all taxable Social Security in 2026, with up to $8,000 per eligible recipient less their qualifying modifications.
 The signed comparison combines the remaining pre-refund state tax, both eligible property credits, modeled
 federal lines and independent worksheet charges once.
@@ -114,9 +124,11 @@ assessed value alone, so `sctc/wv_sctc_eligible.py:16–36` reaches the three in
 `heptc/wv_homestead_excess_property_tax_credit.py:17–29` subtracts that amount from tax paid and suppresses the
 credit. All listed credit paths are below `policyengine_us/variables/gov/states/wv/tax/income/credits/` unless
 otherwise indicated. The wheel's `parameters/gov/states/wv/tax/income/credits/refundable.yaml:4–5` includes both
-credits in the refundable aggregate. A future reviewed bridge needs the aggregate SCTC-only replacement first,
-then the HEPTC program replacement when nonzero, so each updates net state income tax and the state refundable
-aggregate once. Keep the four raw rows and their diagnostics alongside those comparables. In the first three rows,
+credits in the refundable aggregate. The [independent review][review] confirms the amounts.
+For the four owner keys only, replace the $20,000 refundable aggregate (entirely SCTC) with the actual
+SCTC-A amount. Then replace the zero HEPTC program line on the three nonzero claims. Both steps update
+net state income tax, preserving pre-refund liability. The [manifest][wv-manifest] records each modeled
+amount and formula. The raw SCTC variable and all four raw comparisons remain available. In the first three rows,
 changing the 4% contributions to whole-dollar $533, $661 and $821 yields $293, $165 and $5, respectively. The
 last amount is below the minimum. The independently corrected senior PE net is $309.3496 − $200 − $40 = $69.3496.
 The projected IT-140 table gives $71, a residual of +$1.6504. [Pinned capture][pe-csv] · [Pinned wheel][wheel]
@@ -127,7 +139,7 @@ The 2026 rate applied to the $13,550 table midpoint yields $311 of state tax bef
 zero. The $677 sales cell × 6.59 / 6 gives $743.5717. Fuel is $90.5726 plus $175.7304. The signed sum is
 **$3,080.8747**. There are no wages or employee service fees.
 
-The current default extrapolates the one-worker $75,000 benchmark as a percentage of wages. Weighting each
+Weighting each
 city's 52-week fee by its [2025 Census population][places] gives a statewide estimate of **$19.27247208 per
 full-year worker**. The assumed 52 chargeable weeks and residence/work population weighting follow the
 [collector record][local-assumptions]. The taxable base remains workers and weeks at every wage level.
@@ -142,35 +154,67 @@ full-year worker**. The assumed 52 chargeable weeks and residence/work populatio
 | [Weirton][weirton] | 18,133 | $2 for 136 days, $5 for 229 days |
 | [Wheeling][wheeling] | 25,680 | $2 |
 
-The sum of weighted annual fees is $34,038,018.7452 ÷ [1,766,147 statewide residents][counties]. On the high-income
-joint owner the correct estimate is $38.5449 for two workers. The $450,000 gross-wage proxy charges $115.6348.
-The independently calculated annual total is $122,301.08 and the app returns $122,378.17. Both high-income
-single tenures are about +$57.82. The $15,000 single-worker profile works out −$15.22 in each tenure once its
-federal EITC rounding is included. The first editor probe with the same fee assumption on the $100,000 couple
-has $25.6966 in the app against $38.5449 in the worksheet, −$12.85. With the traditional 401(k) renter edit,
-the independent signed total is $10,593.9328 and the app returns $10,581.0845. The combined differences remain
-within $15 across those editor fixtures. [Engine prerequisite #945](https://github.com/yuorme/tax-visualizer/issues/945)
+The sum of weighted annual fees is $34,038,018.7452 ÷ [1,766,147 statewide residents][counties].
+The high-income joint owner pays $38.5449 for two workers. The wage detail shows a $39 municipal service
+fee. An explicit 0.03% city override on $450,000 instead gives $135. In the staged oracle export the
+$19,104 deductible payment is all state withholding. Local withholding is zero. The fee enters
+`local_occupational_tax` separately. The signed comparison counts the hand fee once. The 26 wage rows
+have new digests and occupational charges, with a state/local withholding transfer on 20. All other PE
+fields and the four nonwage and 30 Virginia rows reproduce exactly. The original control export and CSV
+remain available for historical comparisons.
+
+For the two editor profiles use the [offered inputs][profiles] one at a time. Reprice IT-140, the
+[Schedule A election and Form 8880][editor-example], [FICA][fica] before traditional deferrals, and
+the charges above. City overrides replace the worker fees and stay outside deductible payments.
+County overrides enter deductible payments. Neither rent nor a subsidy creates owner relief.
+The joint $6,000 bill edits qualify for the $1,000 HEPTC cap after 4% of $92,529. For a renter making
+two $10,000 traditional deferrals, $72,529 of wages gives $2,158 state tax and −$457 federal after
+$400 saver and $4,400 child credits. Add $7,078.4685 payroll, $1,132 × 6.59 ÷ 6 sales, $532.6060 fuel
+and $38.5449 municipal fees for **$10,593.93**.
 
 ## Reproduction
+
+Use the [offline environment][environment] with PolicyEngine US 2.162.1 and Core 3.39.0.
+Set `PE` to its Python executable. The commands below print worksheet differences only and compare
+the 26 recaptured rows with the state supplement. The [WV tests][wv-test] compare all other fields
+against the original capture, reject offsetting $14 entries and reject blank required zeros.
+The preview prints four attributed WV exceptions and exits successfully. WV remains withheld until integration.
 
 ```sh
 fnm exec --using=26 npm ci
 acc=scripts/us/acceptance
 scratch=$(mktemp -d)
-fnm exec --using=26 node --import tsx "$acc/export.ts" --staged VA > "$scratch/va.jsonl"
-python3.12 -B "$acc/worksheet.py" VA --exceptions tests/us/p736/states/VA/hand.csv < "$scratch/va.jsonl"
+fnm exec --using=26 node --import tsx "$acc/export.ts" --staged VA WV > "$scratch/both.jsonl"
+for state in VA WV; do
+  python3.12 -B "$acc/worksheet.py" "$state" --exceptions "tests/us/p736/states/$state/hand.csv" < "$scratch/both.jsonl"
+done
+"$PE" -B "$acc/oracle.py" < "$scratch/both.jsonl" > "$scratch/pe.csv"
+awk -F, 'NR==1 || ($1=="WV" && $18+0>0)' "$scratch/pe.csv" | cmp - tests/us/p736/states/WV/supplement.csv
 fnm exec --using=26 node --import tsx "$acc/batch.ts" --exceptions VA WV
-fnm exec --using=26 node --import tsx --test tests/us/p736/*.test.ts tests/us/p736/states/VA/state.test.ts tests/us/p10/*.test.ts
+fnm exec --using=26 node --import tsx --test tests/us/p736/*.test.ts tests/us/p736/states/{VA,WV}/state.test.ts tests/us/p10/*.test.ts
 python3.12 -B -m unittest discover -s tests/us/p736 -p 'test_*.py'
 fnm exec --using=26 node scripts/check-scope.mjs origin/main HEAD
 fnm exec --using=26 npm run check:auto -- origin/main HEAD
+fnm exec --using=26 node tests/us/p9b/edit-household.mjs
 ```
 
-The 60 raw rows reproduced field for field on PolicyEngine US 2.162.1 and Core 3.39.0. The two-state preview
-exits 1 while West Virginia is withheld. The Virginia test deletes the explicit zero on
-`VA/single-eitc/owner` for the employee program and requires the existing scorer to reject the row. It also
-compares each offered edit's signed annual total to the independently regenerated four-decimal worksheet.
-
+[va-test]: ../../../../tests/us/p736/states/VA/state.test.ts
+[wv-test]: ../../../../tests/us/p736/states/WV/state.test.ts
+[wv-manifest]: ../../../../tests/us/p736/states/WV/evidence.json
+[environment]: p736.md#reproduce-the-comparison
+[profiles]: ../../../../data/us/2026/publication/profiles.yaml
+[editor-example]: p945-wv-service-fees.md#independent-launch-and-editor-checks
+[review]: https://github.com/yuorme/tax-visualizer/pull/953#issuecomment-7793818840
+[driver-heading]: ../sources/p4-mw-fhwa-drivers-2024.txt#L145
+[va-drivers]: ../sources/p4-mw-fhwa-drivers-2024.txt#L192
+[wv-drivers]: ../sources/p4-mw-fhwa-drivers-2024.txt#L194
+[stock]: ../sources/nrcan-passenger-transportation-variables.txt#L24
+[distance]: ../sources/nrcan-passenger-transportation-variables.txt#L28
+[efficiency]: ../sources/nrcan-passenger-transportation-variables.txt#L33
+[poverty]: ../sources/p4-sa-poverty.txt
+[care]: ../sources/p4-fed-usc-21.txt
+[adopt]: ../sources/p4-sa-fix-wv-adoption.txt
+[fica]: ../sources/p4-fed-irs-p15.txt
 [p857]: p857.md
 [p612]: p612-md-va-gaps.md#virginia
 [parcel-issue]: https://github.com/yuorme/tax-visualizer/issues/794
