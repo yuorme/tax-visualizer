@@ -1,0 +1,4 @@
+state,profile,tenure,sales,property,federal_gasoline,state_gasoline,county-income,city-income,default-local-refund,ks-other-worker-payroll,ks-homestead-deferred,ks-homestead-no-prior-eitc,ks-homestead-max-prior-eitc,ks-homestead-eitc-over-cutoff,ks-safesr-deferred,ks-svr-deferred,default-county-income,default-city-income
+KS,hoh-eitc-two-children,owner,727.2862,3112.6897,111.3512,151.4740,0.0000,0.0000,0.0000,0.0000,140.0000,385.0000,140.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+KS,hoh-child-care,owner,1021.4092,3112.6897,111.3512,151.4740,0.0000,0.0000,0.0000,0.0000,35.0000,35.0000,35.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+KS,mfj-eitc-two-children,owner,1070.8754,3112.6897,222.7025,302.9480,0.0000,0.0000,0.0000,0.0000,35.0000,245.0000,35.0000,0.0000,0.0000,0.0000,0.0000,0.0000

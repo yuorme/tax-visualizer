@@ -1,0 +1,340 @@
+{
+  "year": 2026,
+  "state": "KS",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "supplement.csv",
+  "hand": "hand.csv",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Kansas | 2 | 6.50%",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Use the 2025 family-size and receipts band, scaled by the January 2026 combined rate over the table heading."
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Kansas | 6.50% | 9 | 2.19% | 4.25% | 8.69% | 9"
+    },
+    {
+      "fields": ["sales", "income_tax"],
+      "file": "p4-fed-kff.txt",
+      "line": "for covered workers are $1,672 for single\ncoverage and $7,471 for family coverage",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Apply one worker share to the designated payer up to wages unless a household entry replaces the default."
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US20|1134|",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Use ACS 2025 median value times aggregate tax divided by aggregate value for ordinary owners, median rent and zero direct property tax for renters."
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US20|252600|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US20|3018555000|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US20|244960807700|"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Kansas | 3,757 | 1,241 | 3,161 | 2,310 | ",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Weight passenger shares by rural and urban mileage, one licensed driver per adult."
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Kansas | 0.34 | 55.33 | 22.61 | 0.24 | 1."
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Kansas | 0.28 | 66.89 | 20.76 | 0.07 | 3."
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Kansas | 1,206,847 | 1,155,918 | 1,144,25"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 9.1",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Use the 2023 distance-weighted light vehicle proxy of 9.0 L/100 km."
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "1.609"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "3.785"
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "A25=Kansas | B25=0.24 | C25=1.03E-2 | D25=0.25029999999999997 | E25=0.434",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Pass through all excise and petroleum fees. January and July rates agree."
+      }
+    },
+    {
+      "fields": ["ks-other-worker-payroll"],
+      "file": "p4-mw-ui-financing.txt",
+      "line": "EMPLOYEE TAXES-Only Alaska, New Jersey, and Pennsylvania"
+    },
+    {
+      "fields": ["ks-other-worker-payroll"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "Currently, six states operate TDI programs"
+    },
+    {
+      "fields": ["ks-other-worker-payroll"],
+      "file": "p4-sc-leave-inventory.txt",
+      "line": "Fifteen states (including the District of Columbia [DC])"
+    },
+    {
+      "fields": ["employee_social_security_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "6.2% each"
+    },
+    {
+      "fields": ["employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "The Medicare tax rate is 1.45%"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p672-tax-table.txt",
+      "line": "Title: 2026 Publication 1040"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-ctc.txt",
+      "line": "Title: 2026 Schedule 8812 (Form 1040)"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-savers.txt",
+      "line": "Title: 2026 Form 8880"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-sc-irs-inflation-2026.txt",
+      "line": "Title: 26 CFR 601.602:  Tax forms and instructions."
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-fed-irs-401k-treatment.txt",
+      "line": "Title: Topic no. 424, 401(k) plans"
+    },
+    {
+      "fields": ["income_tax"],
+      "file": "p4-mw-irs-2026-deductions.txt",
+      "line": "Title: Instructions for Form 1040-C (01/2026)"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund"
+      ],
+      "file": "p4-mw-ks-faq.txt",
+      "line": "In Kansas, local jurisdictions cannot impose an income tax."
+    },
+    {
+      "fields": [
+        "ks-homestead-deferred",
+        "ks-homestead-no-prior-eitc",
+        "ks-homestead-max-prior-eitc",
+        "ks-homestead-eitc-over-cutoff"
+      ],
+      "file": "p808-ks-k40h-2026.txt",
+      "line": "Line 10 income through,Line 14 refund percent"
+    },
+    {
+      "fields": [
+        "ks-homestead-deferred",
+        "ks-homestead-no-prior-eitc",
+        "ks-homestead-max-prior-eitc",
+        "ks-homestead-eitc-over-cutoff"
+      ],
+      "file": "p810-ks-book.txt",
+      "line": "year that was received in 2026"
+    },
+    {
+      "fields": [
+        "ks-homestead-deferred",
+        "ks-homestead-no-prior-eitc",
+        "ks-homestead-max-prior-eitc",
+        "ks-homestead-eitc-over-cutoff"
+      ],
+      "file": "p810-ks-claim.txt",
+      "line": "KANSAS HOMESTEAD CLAIM"
+    },
+    {
+      "fields": ["ks-safesr-deferred"],
+      "file": "p852-ks-pt.txt",
+      "line": "KANSAS PROPERTY TAX RELIEF CLAIM"
+    },
+    {
+      "fields": ["property", "ks-svr-deferred"],
+      "file": "p852-ks-svr.txt",
+      "line": "KANSAS PROPERTY TAX RELIEF CLAIM",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "The p852 senior example uses $25,000 taxable at 120 mills, $2,600 base-year tax and no advance. Elect only the largest available claim."
+      }
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p852-ks-k40.txt",
+      "line": "Kansas EITC (multiply line 1 by 17%)"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p736-ks-ne-table.txt",
+      "line": "45,551 45,600 2,456 2,370"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p852-ks-k40.txt",
+      "line": "additional exemption of $2,320"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-mw-ks-estimated.txt",
+      "line": "Single $3,605"
+    },
+    {
+      "fields": ["state_income_tax"],
+      "file": "p4-mw-ks-instructions.txt",
+      "line": "Kansas Schedule A"
+    }
+  ],
+  "facts": [
+    {
+      "profile": "hoh-child-care",
+      "claim": {
+        "jurisdiction": "US-KS",
+        "tenure": "owner",
+        "homeOverrides": {
+          "home": "US-KS",
+          "year": 2026,
+          "ksHomestead": {
+            "federalEitcReceived": 0
+          }
+        }
+      },
+      "source": {
+        "file": "p810-ks-book.txt",
+        "line": "year that was received in 2026"
+      }
+    },
+    {
+      "profile": "hoh-eitc-two-children",
+      "claim": {
+        "jurisdiction": "US-KS",
+        "tenure": "owner",
+        "homeOverrides": {
+          "home": "US-KS",
+          "year": 2026,
+          "ksHomestead": {
+            "federalEitcReceived": 7152
+          }
+        }
+      },
+      "source": {
+        "file": "p810-ks-book.txt",
+        "line": "year that was received in 2026"
+      }
+    },
+    {
+      "profile": "mfj-eitc-two-children",
+      "claim": {
+        "jurisdiction": "US-KS",
+        "tenure": "owner",
+        "homeOverrides": {
+          "home": "US-KS",
+          "year": 2026,
+          "ksHomestead": {
+            "federalEitcReceived": 7152
+          }
+        }
+      },
+      "source": {
+        "file": "p810-ks-book.txt",
+        "line": "year that was received in 2026"
+      }
+    },
+    {
+      "profile": "mfj-two-children",
+      "claim": {
+        "jurisdiction": "US-KS",
+        "tenure": "owner",
+        "edit": "property-bill",
+        "homeOverrides": {
+          "home": "US-KS",
+          "year": 2026,
+          "ksPriorYearRefundAwarded": false
+        }
+      },
+      "source": {
+        "file": "p810-ks-book.txt",
+        "line": "optional refund advancement program"
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "KS/hoh-eitc-two-children/owner",
+      "source": {
+        "file": "p810-ks-book.txt",
+        "line": "year that was received in 2026"
+      },
+      "calculation": "−8715.9502 + 1024.7980 + 239.6705 − 1123.9720 + 727.2862 + 3112.6897 + 111.3512 + 151.4740 − 140",
+      "signedUSD": -4612.6526
+    }
+  ],
+  "digest": "b75c528bdfb75f00480cea2ba1a7fa5c5aee57386f0360d5d6c0e3001ab904c6"
+}
