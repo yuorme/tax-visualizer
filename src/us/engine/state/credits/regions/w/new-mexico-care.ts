@@ -161,12 +161,12 @@ export const newMexicoDayCare: CreditComponentDefinition = {
     if (claim?.qualifyingCare && dayCareRebate(lower, allowed, params) !== maximum)
       throw new CoverageError(
         "nmPitRc.qualifyingCare",
-        "Confirm PIT-CG recipient, December age and distinct eligible service days. See https://github.com/yuorme/tax-visualizer/issues/693.",
+        "Confirm PIT-CG recipient, December age and distinct eligible service days. See https://github.com/yuorme/tax-visualizer/issues/914.",
       );
     if (claim?.qualifyingCare && claim.additionalHouseholdIncome !== undefined) return { amount: maximum };
     throw new CoverageError(
       id,
-      `PIT-RC could refund up to $${maximum.toLocaleString("en-US")}. Confirm ${claim?.qualifyingCare ? "the remaining PIT-RC household income" : "eligible days and fees on the PIT-CG statements"}. See https://github.com/yuorme/tax-visualizer/issues/693.`,
+      `PIT-RC could refund up to $${maximum.toLocaleString("en-US")}. Confirm ${claim?.qualifyingCare ? "the remaining PIT-RC household income" : "eligible days and fees on the PIT-CG statements"}. See https://github.com/yuorme/tax-visualizer/issues/914.`,
     );
   },
 };
