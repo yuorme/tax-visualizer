@@ -1,18 +1,16 @@
 # Kansas and Nebraska 2026 launch evidence
 
-[Issue #905](https://github.com/yuorme/tax-visualizer/issues/905) remains open for
-[the Kansas comparison column](https://github.com/yuorme/tax-visualizer/issues/978).
-Only [Nebraska](../../../../tests/us/p736/states/NE/evidence.json) enters discovery.
-[#736](https://github.com/yuorme/tax-visualizer/issues/736) owns review pins, activation and publication.
-The first two rows use the explicit facts below. The last is the unchanged Kansas control.
+[Nebraska](../../../../tests/us/p736/states/NE/evidence.json) publishes in wave 1 and
+[Kansas](../../../../tests/us/p736/states/KS/evidence.json) in [wave 2](p736.md#wave-2-evidence).
+The first two rows use the explicit claims below. The third preserves the Kansas missing-fact control.
 
 | Preview | Complete and passing | Raw mismatches | Worst signed annual USD, app less reference | Key | Complete columns | Editors | Other blockers |
 | --- | ---: | ---: | ---: | --- | ---: | ---: | ---: |
-| KS in scratch | 30/30 | 0 | −3.1391 | KS/hoh-child-care/renter | 27/30 | 58/58 | 1 |
-| NE submitted | 30/30 | 0 | +3.0650 | NE/mfj-senior-working/owner | 30/30 | 60/60 | 0 |
+| KS published | 30/30 | 0 | −3.1391 | KS/hoh-child-care/renter | 30/30 | 58/58 | 0 |
+| NE published | 30/30 | 0 | +3.0650 | NE/mfj-senior-working/owner | 30/30 | 60/60 | 0 |
 | KS original | 27/30 | 0 | −3.1391 | KS/hoh-child-care/renter | 27/30 | 57/58 | 2 |
 
-Each state has 15 profiles in both tenures. Only Kansas remains withheld. No county substitution applies,
+Each state has 15 profiles in both tenures. No county substitution applies,
 so aligned and statewide returns coincide. The comparison keeps all tighter checks, including exact
 K-40H dollars. It requires the absolute combined annual difference to be at most $15 on each key.
 Add signed federal and state net taxes, employee charges, local, property, sales and both gasoline
@@ -20,12 +18,13 @@ amounts. Refund diagnostics never become another subtraction. No attribution, of
 of a modeled line was needed.
 
 The pinned [PE US 2.162.1/core 3.39.0 capture](../sources/p736-policyengine.csv) supplies the modeled
-lines. Reuse 27 KS and 20 NE digests. Reprice three KS receipts in scratch and
+lines. Reuse 27 KS and 20 NE digests. Use the supplements for
+[three KS receipts](../../../../tests/us/p736/states/KS/supplement.csv) and
 [ten NE inputs](../../../../tests/us/p736/states/NE/supplement.csv), including the two explicit
 owner payments, even where the amount stays the same. Keep the original raw differences and missing
 facts in the [control ledger](../sources/p736-triage.csv). Rebuilding the
 [Midwest worksheet](../../../../tests/us/p736/midwest_worksheet.py) changes only three blank
-Kansas award cells in scratch. No Nebraska hand cell changes.
+Kansas award cells. No Nebraska hand cell changes.
 
 ## Kansas
 
@@ -58,16 +57,18 @@ income alone cannot establish this. If a $385 advance had reduced the same net b
 award would still be zero and repayment would add $385. The property line stays at $6,000.
 [Advance law and settlement](p823.md)
 
-### Why the candidate stays in scratch
+### Kansas as a comparison column
 
-With Indiana as home, [profileScenario](../../../../src/us/publication/check.ts) forwards filing-unit
-facts to the Kansas column. Only a Kansas home can receive the K-40H override, and
-[calculateHousehold](../../../../src/us/engine/household.ts) restricts even its optional Kansas
-claim to that home. The three comparisons therefore remain incomplete at
-`ksHomestead.federalEitcReceived`. A zero default could overstate these refunds by up to $385.
-[Issue #978](https://github.com/yuorme/tax-visualizer/issues/978) must make the receipt available
-to the return while keeping parcel and advance facts at home. Submitting KS now would fail the
-shared zero-blocker assertion. No result has been waived.
+With Indiana as home, [profileScenario](../../../../src/us/publication/check.ts) passes the
+receipt to the Kansas return while leaving parcel and advance history at home.
+[The receipt correction](p978-k40h.md) restores all three refunds in that column.
+[PR #996](https://github.com/yuorme/tax-visualizer/pull/996#issuecomment-7838468986)
+reviewed the routing. The reviewer on
+[PR #1011](https://github.com/yuorme/tax-visualizer/pull/1011#issuecomment-7847979862)
+independently reproduced and approved the current Kansas bundle digest. The
+[publication test](../../../../tests/us/p10/publication.test.ts) removes these answers and checks
+that all three homes and columns still require the receipt. Removing the separate advance history
+blocks the joint bill edit. A default of zero could overstate a refund by up to $385.
 
 ## Nebraska
 
@@ -203,141 +204,26 @@ $56 gross college levy substituted for the $52 payment. Both errors are checked 
 
 ## Reproduce
 
-From the repository root use Node 26 and the [pinned Python 3.12 environment](p736.md#reproduce-the-comparison).
-Set `py` to that environment's Python. The two-state CLI intentionally exits 1 on the original KS control.
-The NE replay selects the ten changed inputs and checks the supplement by key.
+Use Node 26 and Python 3.12. The [Kansas worksheet](../../../../tests/us/p736/states/KS/worksheet.py)
+uses the Midwest calculation and fills the three awards from the supplied receipts.
+The comparison below reconstructs all 30 Kansas rows and checks the three replacements by key.
+The original missing-fact cases run separately in the acceptance and Midwest tests.
 
 ```sh
-fnm exec --using=26 npm ci
 acc=scripts/us/acceptance
 out=$(mktemp -d)
-fnm exec --using=26 node --import tsx "$acc/export.ts" --staged NE > "$out/ne"
-"$py" -B "$acc/worksheet.py" NE --exceptions docs/verification/2026/sources/p736-hand.csv < "$out/ne"
-grep '"caseFacts"' "$out/ne" | "$py" -B "$acc/oracle.py" > "$out/ne.csv"
-diff <(sort "$out/ne.csv") <(sort tests/us/p736/states/NE/supplement.csv)
-fnm exec --using=26 node --import tsx --test tests/us/p736/*.test.ts tests/us/p10/*.test.ts tests/us/p736/states/NE/state.test.ts
-fnm exec --using=26 node --import tsx "$acc/batch.ts" NE
-fnm exec --using=26 node --import tsx "$acc/batch.ts" --exceptions KS NE
-```
-
-Run the following block separately to preview the three completed Kansas home claims without publication writes.
-
-```sh
-awk '/^```python$/{p=1;next} /^```$/{p=0} p' docs/verification/2026/us/p736-ks-ne.md > "$out/ks.py"
-"$py" -B "$out/ks.py"
-```
-
-```python
-import csv, json, os, subprocess, sys, tempfile
-from pathlib import Path
-
-acc = Path("scripts/us/acceptance")
-sys.path[:0] = [str(acc), "tests/us/p736"]
-from midwest_worksheet import extract, kansas_homestead_refund, midwest_rows
-from worksheet import SOURCES, worker_payments
-
-root = Path(tempfile.mkdtemp())
-ks = root / "KS"
-ks.mkdir()
-print("Scratch", root)
-node = ["fnm", "exec", "--using=26", "node", "--import", "tsx", "--input-type=module", "-e"]
-imports = """
-import {context,preview,summary} from './scripts/us/acceptance/batch.ts';
-import {readEvidence,withFacts} from './scripts/us/acceptance/scope.ts';
-import {launchCases} from './scripts/us/acceptance/cases.ts';
-const ctx=context(), root=process.argv[1];
-"""
-def run(js):
-    return subprocess.check_output([*node, imports + js, str(root)], text=True)
-
-def cite(file, line):
-    assert line in (SOURCES / (file+".txt")).read_text()
-    return dict(file=file+".txt", line=line)
-
-book = cite("p810-ks-book", "year that was received in 2026")
-facts = []
-for profile, paid in [("hoh-child-care", 0), ("hoh-eitc-two-children", 7152),
-                      ("mfj-eitc-two-children", 7152), ("mfj-two-children", None)]:
-    home = dict(year=2026, home="US-KS")
-    claim = dict(jurisdiction="US-KS", tenure="owner", homeOverrides=home)
-    if paid is None:
-        home["ksPriorYearRefundAwarded"] = False
-        claim["edit"] = "property-bill"
-    else:
-        home["ksHomestead"] = dict(federalEitcReceived=paid)
-    facts.append(dict(profile=profile, claim=claim, source=book if paid is not None else
-                      cite("p810-ks-book","optional refund advancement program")))
-
-coverage = []
-def add(fields, file, line, estimate=None):
-    entry = dict(fields=fields.split(), **cite(file,line))
-    if estimate:
-        entry["estimate"] = dict(estimated=True, issue=736, derivation=estimate)
-    coverage.append(entry)
-
-add("property","p4-sc-acs-housing","0400000US20|252600|","Use the Kansas ACS aggregate tax/value ratio.")
-for cell in ("3018555000","244960807700"):
-    add("property","p4-sc-acs-housing","0400000US20|"+cell)
-add("sales","p4-mw-irs-2025","Kansas | 2 | 6.50%","Scale prior spending by the January combined rate.")
-add("sales","p4-mw-sales-2026","Kansas | 6.50% | 9 | 2.19% | 4.25% | 8.69%")
-add("sales","p4-fed-kff","coverage and $7,471 for family")
-gas = "federal_gasoline state_gasoline"
-for table in ("vm2","vm4","drivers"):
-    add(gas,"p4-mw-fhwa-"+table+"-2024","\nKansas |")
-add(gas,"nrcan-passenger-transportation-variables","Motor Gasoline 2 | 9.1","One driver per adult at 9.0 L/100 km.")
-add(gas,"p4-fed-nist-units","3.785")
-add("state_gasoline","p4-sa-eia-fuel","A25=Kansas | B25=0.24 | C25=1.03E-2")
-add("federal_gasoline","p4-sa-eia-fuel","E4=0.184")
-add("county-income city-income default-county-income default-city-income default-local-refund",
-    "p4-mw-ks-faq","In Kansas, local jurisdictions cannot impose an income tax.")
-for file,line in [("p4-mw-ui-financing","EMPLOYEE TAXES-Only Alaska, New Jersey, and Pennsylvania"),
-                  ("p4-w-dol-tdi","Currently, six states operate TDI programs"),
-                  ("p4-sc-leave-inventory","Fifteen states (including the District of Columbia [DC])")]:
-    add("ks-other-worker-payroll",file,line)
-add("ks-homestead-deferred ks-homestead-no-prior-eitc ks-homestead-max-prior-eitc ks-homestead-eitc-over-cutoff",
-    "p808-ks-k40h-2026","Line 10 income through,Line 14 refund percent")
-add("ks-safesr-deferred","p852-ks-pt","KANSAS PROPERTY TAX RELIEF CLAIM")
-add("ks-svr-deferred property","p852-ks-svr","KANSAS PROPERTY TAX RELIEF CLAIM","Use p852's senior parcel and base tax.")
-add("state_income_tax","p736-ks-ne-table","45,551 45,600 2,456 2,370")
-probe = dict(id="KS/hoh-eitc-two-children/owner", source=book, signedUSD=-4612.6526,
-             calculation="-8715.9502 -1123.9720 +1024.7980 +239.6705 +727.2862 +3112.6897 +111.3512 +151.4740 -140")
-manifest = dict(state="KS",year=2026,model="policyengine-us@2.162.1/core@3.39.0",oracle="supplement.csv",
-                hand="hand.csv",facts=facts,coverage=coverage,probes=[probe],digest="0"*64)
-path = ks / "evidence.json"
-path.write_text(json.dumps(manifest))
-data = run("""
-const launch=withFacts(ctx.launch, readEvidence('KS',root));
-for(const {input,digest} of launchCases(new Set(['KS']), launch, ctx.data))
-  console.log(JSON.stringify({...input,digest}));
-""")
-rows = list(map(json.loads,data.splitlines()))
-changed = [line for line in data.splitlines() if "caseFacts" in json.loads(line)]
-assert len(changed)==3
-with (ks/"supplement.csv").open("w") as out:
-    subprocess.run([sys.executable,acc/"oracle.py"],input="\n".join(changed)+"\n",text=True,stdout=out,check=True)
-rates = [(int(r["Line 10 income through"]), int(r["Line 14 refund percent"]))
-         for r in extract("p808-ks-k40h-2026.txt","Line 10 income through,")]
-with (SOURCES/"p736-hand.csv").open() as f:
-    old = {(r["profile"],r["tenure"]):r for r in csv.DictReader(f) if r["state"]=="KS"}
-changes = []
-for row, hand in zip(rows,midwest_rows(data.splitlines()),strict=True):
-    prior = old.pop((row["profile"],row["tenure"]))
-    assert all(hand.get(k,"")==v for k,v in prior.items())
-    if not hand["ks-homestead-deferred"]:
-        paid = row["caseFacts"]["homeOverrides"]["ksHomestead"]["federalEitcReceived"]
-        agi = sum(g-h-k for g,_,h,k in worker_payments("KS",row["filingUnit"]))
-        award = kansas_homestead_refund(agi,paid,float(hand["property"]),rates)
-        hand["ks-homestead-deferred"] = f"{award:.4f}"
-        changes.append(hand)
-assert not old and len(changes)==3
-with (ks/"hand.csv").open("w") as f:
-    writer = csv.DictWriter(f,changes[0].keys(),lineterminator="\n")
-    writer.writeheader()
-    writer.writerows(changes)
-manifest["digest"] = run("console.log(preview('KS',ctx,root,false).digest)").strip()
-path.write_text(json.dumps(manifest))
-print(run("""
-const p=preview('KS',ctx,root);
-console.log(summary(p),p.checks.findings);
-"""))
+fnm exec --using=26 node --import tsx "$acc/export.ts" KS NE > "$out/inputs"
+python3.12 -B "$acc/worksheet.py" NE --exceptions docs/verification/2026/sources/p736-hand.csv < "$out/inputs"
+python3.12 -B "$acc/worksheet.py" KS < "$out/inputs" > "$out/ks.csv"
+python3.12 -c '
+import csv, sys
+def rows(file):
+    return {(r["profile"], r["tenure"]): {k:v for k,v in r.items() if v}
+            for r in csv.DictReader(open(file)) if r["state"] == "KS"}
+base = rows("docs/verification/2026/sources/p736-hand.csv")
+changes = rows("tests/us/p736/states/KS/hand.csv")
+assert len(base) == 30 and len(changes) == 3 and base | changes == rows(sys.argv[1])
+' "$out/ks.csv"
+fnm exec --using=26 node --import tsx "$acc/batch.ts" KS NE
+fnm exec --using=26 node --import tsx --test 'tests/us/p736/**/*.test.ts' 'tests/us/p10/*.test.ts'
 ```

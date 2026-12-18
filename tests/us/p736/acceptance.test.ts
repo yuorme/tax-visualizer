@@ -108,7 +108,7 @@ test("the control export preserves missing claims and only changed inputs use su
   const controls = readTable("triage");
   const exported = execFileSync(
     process.execPath,
-    ["--import", "tsx", "scripts/us/acceptance/export.ts", "--control", "LA", "NE"],
+    ["--import", "tsx", "scripts/us/acceptance/export.ts", "--control", "KS", "LA", "NE", "WV"],
     { encoding: "utf8" },
   );
   const remaining = new Set<string>();
@@ -119,10 +119,10 @@ test("the control export preserves missing claims and only changed inputs use su
     assert.equal(original.get(id)?.digest, digest, id);
     remaining.add(id);
   }
-  assert.equal(remaining.size, 60);
+  assert.equal(remaining.size, 120);
   const changed: string[] = [];
   const incomplete: string[] = [];
-  for (const { input, digest } of launchCases(new Set(["LA", "NE"]))) {
+  for (const { input, digest } of launchCases(new Set(["KS", "LA", "NE", "WV"]))) {
     const id = [input.state, input.profile, input.tenure].join("/");
     assert.ok(remaining.delete(id));
     if (original.get(id)?.digest !== digest) changed.push(input.state);
@@ -130,8 +130,14 @@ test("the control export preserves missing claims and only changed inputs use su
     assert.equal(ledger.get(id)?.acceptance, "pass", id);
   }
   assert.equal(remaining.size, 0);
-  assert.deepEqual(changed.sort(), ["LA", "LA", ...Array(10).fill("NE")]);
-  assert.deepEqual(incomplete.sort(), ["LA", "LA", ...Array(8).fill("NE")]);
+  assert.deepEqual(changed.sort(), [
+    ...Array(3).fill("KS"),
+    "LA",
+    "LA",
+    ...Array(10).fill("NE"),
+    ...Array(26).fill("WV"),
+  ]);
+  assert.deepEqual(incomplete.sort(), [...Array(3).fill("KS"), "LA", "LA", ...Array(8).fill("NE")]);
 });
 
 test("a declared jurisdiction retains the acceptance blocker if its oracle row is deleted", () => {

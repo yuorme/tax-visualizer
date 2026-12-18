@@ -79,6 +79,38 @@ const manifest: Evidence = {
   findings: [],
 };
 
+// #1002: a signed total cannot detect a swap between two lines. These returns share
+// workers and state tax rules across views. Local remittances can change federal itemization.
+function checkWaveTwoLines({ runs, tables }: ReturnType<typeof preview>) {
+  for (const run of runs) {
+    const { id, state } = run;
+    for (const [line, difference] of Object.entries(run.handDifferences))
+      assert.ok(Math.abs(difference) < 0.01, `${id} ${line}: ${difference}`);
+    if (state === "CT") {
+      const sheet = required(tables.hand.get(id));
+      for (const field of [
+        "ct-paid-leave",
+        "ct-personal",
+        "ct-property-tax-credit",
+        "ct-earned-income",
+        "review-ct-grant",
+      ])
+        assert.ok(sheet[field]?.trim(), `${id} missing ${field}`);
+    }
+    for (const view of [required(run.comparable), ...(run.statewide ? [run.statewide] : [])]) {
+      for (const field of ["socialSecurity", "medicare", "additionalMedicare"] as const)
+        assert.ok(Math.abs(view[field]) < 0.01, `${id} ${field}: ${view[field]}`);
+    }
+    if (!run.statewide) continue;
+    const aligned = required(tables.oracle.get(id));
+    const statewide = required(tables.supplement.get(id));
+    for (const field of ["state_income_tax", "state_refundable_credits", "income_tax_refundable_credits", "eitc"])
+      assert.equal(statewide[field], aligned[field], `${id} raw ${field}`);
+    if (statewide.taxable_income === aligned.taxable_income)
+      assert.equal(statewide.income_tax, aligned.income_tax, `${id} raw federal income tax`);
+  }
+}
+
 test("every submitted state runs the offline comparison and real publication checks", () => {
   for (const state of submitted()) {
     const result = preview(state, ctx);
@@ -86,6 +118,7 @@ test("every submitted state runs the offline comparison and real publication che
     assert.equal(detail.pass, 30, JSON.stringify(detail));
     assert.equal(detail.otherBlockers, 0, JSON.stringify(result.status.blockers));
     assert.equal(result.passing, true, state);
+    if (["CT", "DE", "KS", "KY", "MD", "NY", "VT", "WV"].includes(state)) checkWaveTwoLines(result);
     assert.equal(
       result.status.status,
       ctx.launch.acceptance.verifiedJurisdictions.includes(result.code) ? "published" : "withheld",

@@ -1,9 +1,10 @@
 # Virginia and West Virginia launch acceptance, 2026
 
 [#899](https://github.com/yuorme/tax-visualizer/issues/899) covers 15 launch profiles in each tenure in Virginia
-and West Virginia. Virginia publishes in [wave 1](p736.md). West Virginia passes preview with
-[worker-week pricing](p945-wv-service-fees.md). The [#736 integrator][integration] owns review pinning
-and activation. Both states use the same geography statewide and in the aligned comparison.
+and West Virginia. Virginia publishes in [wave 1](p736.md). West Virginia publishes in
+[wave 2](p736.md#wave-2-evidence) with [worker-week pricing](p945-wv-service-fees.md)
+after [review](https://github.com/yuorme/tax-visualizer/pull/1004#issuecomment-7839420357).
+Both states use the same geography statewide and in the aligned comparison.
 Each test also compares the same household quantities in a non-home column.
 
 | State | Complete | Preview passes | Worst signed annual app minus comparable | Key | Raw PE mismatches | Other blockers |
@@ -178,7 +179,7 @@ Use the [offline environment][environment] with PolicyEngine US 2.162.1 and Core
 Set `PE` to its Python executable. The commands below print worksheet differences only and compare
 the 26 recaptured rows with the state supplement. The [WV tests][wv-test] compare all other fields
 against the original capture, reject offsetting $14 entries and reject blank required zeros.
-The preview prints four attributed WV exceptions and exits successfully. WV remains withheld until integration.
+The preview prints four attributed WV exceptions and exits successfully.
 
 ```sh
 fnm exec --using=26 npm ci
