@@ -1,0 +1,468 @@
+{
+  "year": 2026,
+  "state": "KY",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "hand.csv",
+  "supplement": "supplement.csv",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Income | Kentucky | 4 | 6.00%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Infer spending from the 2025 income and size cell divided by its heading rate.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Kentucky | 6.00%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use January combined rate for the year.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales", "state-income", "default-state-income", "state-payment", "default-state-payment"],
+      "file": "p4-fed-kff.txt",
+      "line": "for covered workers are $1,672 for single\ncoverage and $7,471 for family coverage",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume national worker premiums through a cafeteria plan paid by the higher earner unless specified.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal-income", "default-federal-income"],
+      "file": "p4-fed-irs-fringe.txt",
+      "line": "cafeteria plan"
+    },
+    {
+      "fields": ["federal-income", "default-federal-income"],
+      "file": "p4-fed-irs-401k-treatment.txt",
+      "line": "included as wages subject to withholding for Social Security and Medicare taxes"
+    },
+    {
+      "fields": ["state_gasoline", "federal_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Kentucky | 8,860 | 1,402 | 3,317 | 3,5",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty miles per licensed driver for each adult unless overridden.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state_gasoline", "federal_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Kentucky | 0.52 | 53.73 | 18.57 | 1.18",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty miles per licensed driver for each adult unless overridden.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state_gasoline", "federal_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Kentucky | 0.48 | 64.83 | 17.68 | 0.86",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty miles per licensed driver for each adult unless overridden.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state_gasoline", "federal_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": ",550 | 3,001,191 | 2,774,913",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty miles per licensed driver for each adult unless overridden.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state_gasoline", "federal_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 9.1",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use travel-weighted Canadian car and light truck consumption rounded to 9.0 L/100 km.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state_gasoline", "federal_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "3.785 411 784"
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US21|1072|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US21|242000|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply statewide 2025 ACS tax/value ratio to the median home unless a parcel or override is specified. Renters pay no direct bill.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US21|2652483300|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US21|361110590700|"
+    },
+    {
+      "fields": ["ky-employee-payroll-zero"],
+      "file": "p4-mw-ui-financing.txt",
+      "line": "EMPLOYEE TAXES-Only Alaska, New Jersey, and Pennsylvania"
+    },
+    {
+      "fields": ["ky-employee-payroll-zero"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "Currently, six states operate TDI programs"
+    },
+    {
+      "fields": ["ky-employee-payroll-zero"],
+      "file": "p4-sc-leave-inventory.txt",
+      "line": "Table B-1. Mandatory State Family and Medical Leave Insurance Programs"
+    },
+    {
+      "fields": ["federal-income", "default-federal-income"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "base limit is $184,500."
+    },
+    {
+      "fields": ["federal-income", "default-federal-income"],
+      "file": "p736-irs-8959.txt",
+      "line": "A 0.9% Additional Medicare Tax applies"
+    },
+    {
+      "fields": ["federal-income", "default-federal-income"],
+      "file": "p791-irs-915.txt",
+      "line": "Married filing jointly, enter $32,000"
+    },
+    {
+      "fields": ["federal-income", "default-federal-income"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$32,200"
+    },
+    {
+      "fields": ["federal-income", "default-federal-income"],
+      "file": "p672-tax-table.txt",
+      "line": "40,650 40,700 4,633 4,385 4,633 4,527"
+    },
+    {
+      "fields": ["federal-income", "default-federal-income"],
+      "file": "p672-schedule-1a.txt",
+      "line": "Part V Enhanced Deduction for Seniors"
+    },
+    {
+      "fields": ["federal-income", "default-federal-income", "salt", "default-salt"],
+      "file": "p4-fed-irs-salt-correction.txt",
+      "line": "For 2026, the limit is $40,400"
+    },
+    {
+      "fields": [
+        "federal-income",
+        "default-federal-income",
+        "state-income",
+        "default-state-income",
+        "state-payment",
+        "default-state-payment"
+      ],
+      "file": "p4-fed-usc-170.txt",
+      "line": "0.5-percent floor"
+    },
+    {
+      "fields": [
+        "federal-income",
+        "default-federal-income",
+        "state-income",
+        "default-state-income",
+        "state-payment",
+        "default-state-payment"
+      ],
+      "file": "p4-fed-usc-163.txt",
+      "line": "qualified residence interest"
+    },
+    {
+      "fields": ["federal-income", "default-federal-income"],
+      "file": "p4-fed-usc-213.txt",
+      "line": "7.5 percent of adjusted gross income"
+    },
+    {
+      "fields": ["federal-income", "default-federal-income"],
+      "file": "p4-fed-usc-55.txt",
+      "line": "Alternative minimum tax imposed"
+    },
+    {
+      "fields": ["federal-income", "default-federal-income"],
+      "file": "p4-fed-usc-21.txt",
+      "line": "Expenses for household and dependent care services"
+    },
+    {
+      "fields": ["federal-income", "default-federal-income"],
+      "file": "p4-fed-irs-ctc.txt",
+      "line": "Multiply line 4 by $2,200"
+    },
+    {
+      "fields": ["federal-income", "default-federal-income"],
+      "file": "p4-fed-irs-savers.txt",
+      "line": "$60,375 $80,500 0.1 0.0 0.0"
+    },
+    {
+      "fields": ["federal-income", "default-federal-income"],
+      "file": "p736-nm-eic.txt",
+      "line": "Earned Income Credit Table"
+    },
+    {
+      "fields": ["federal-income", "default-federal-income"],
+      "file": "p736-vt-eic.txt",
+      "line": "28,000 28,050 0 3,766 6,445"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-sc-ky-sales.txt",
+      "line": "6 percent of gross receipts or purchase price"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sc-ky-gas.txt",
+      "line": "Gasoline: 25.0 cents"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sc-ky-gas.txt",
+      "line": "1.4 cents"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sc-ky-gas-order.txt",
+      "line": "reduced by10 cents ($0.10)"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sc-ky-gas-extension.txt",
+      "line": "extended through Tuesday, June 30",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume uniform purchases for 31 statewide days and 20 more days weighted by covered population.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p849-ky-home.txt",
+      "line": "2025-2026 | $49,100",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume approved senior claim once on a $249,100 assessment at eight mills.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p849-ky-relief.txt",
+      "line": "65 years of age"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund"
+      ],
+      "file": "p4-sc-ky-county-rates.txt",
+      "line": "Anderson N/A",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Lawrenceburg resident worker with no ordinary occupational charge or separate refund in the inventories.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund"
+      ],
+      "file": "p4-sc-ky-city-register.txt",
+      "line": "Occupational Taxes"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund"
+      ],
+      "file": "p4-sc-ky-university-payroll.txt",
+      "line": "CITY AND COUNTY TAXES"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund",
+        "state_gasoline"
+      ],
+      "file": "p4-sc-ky-population.txt",
+      "line": "157,21,005,44146,00000,00000,1,A,Lawrenceburg city"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund"
+      ],
+      "file": "p4-sc-local-method.txt",
+      "line": "single worker, $75,000 gross",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the day- and population-weighted benchmark to gross wages. Carry older schedules, block allocations, district boundaries and absent-city zeros from the pinned KY packet.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund"
+      ],
+      "file": "p4-sc-ky-kenton.txt",
+      "line": "Section 125 plan, 401(k), cafeteria benefit plan"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund"
+      ],
+      "file": "p4-sc-ky-clark-credit.txt",
+      "line": "CREDIT FOR OCCUPATIONAL LICENSE FEES PAID TO THE CITY OF WINCHESTER"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund"
+      ],
+      "file": "p4-sc-ky-owensboro-return.txt",
+      "line": "outside the corporate city limits of Owensboro"
+    },
+    {
+      "fields": ["state-income", "default-state-income", "state-payment", "default-state-payment"],
+      "file": "p736-de-ky-ky.txt",
+      "line": "2026, the Internal Revenue Code in effect on December 31, 2025"
+    },
+    {
+      "fields": ["state-income", "default-state-income", "state-payment", "default-state-payment"],
+      "file": "p4-sc-ky-efile.txt",
+      "line": "The standard deduction increased from $3,270 to $3,360."
+    },
+    {
+      "fields": ["state-income", "default-state-income", "state-payment", "default-state-payment"],
+      "file": "p4-sc-ky-efile.txt",
+      "line": "For 2026, the tax rate for individual income tax is 3.5%."
+    },
+    {
+      "fields": ["state-income", "default-state-income", "state-payment", "default-state-payment"],
+      "file": "p849-ky-m.txt",
+      "line": "$31,110 per taxpayer",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply prior 740 and schedule layout to 2026 using the current rate, deduction, family thresholds and IRC date.",
+        "issue": 696
+      }
+    },
+    {
+      "fields": ["state-income", "default-state-income", "state-payment", "default-state-payment"],
+      "file": "p849-ky-p.txt",
+      "line": "3 Enter the lesser of line 2 or $31,110"
+    },
+    {
+      "fields": ["ky-personal"],
+      "file": "p849-ky-itc.txt",
+      "line": "If you were 65 on or before 12/31/2025, enter 40"
+    },
+    {
+      "fields": ["ky-family-size"],
+      "file": "p4-sc-ky-efile.txt",
+      "line": "The 2026 threshold amount is $15,960"
+    },
+    {
+      "fields": ["ky-family-size"],
+      "file": "p4-sc-ky-family-law.txt",
+      "line": "(133%) of the threshold amount"
+    },
+    {
+      "fields": ["ky-dependent-care"],
+      "file": "p763-ky-067.txt",
+      "line": "twenty percent (20%) of the federal credit"
+    },
+    {
+      "fields": ["state-refund", "default-state-refund"],
+      "file": "p4-sc-ky-return.txt",
+      "line": "refundable certified rehabilitation credit",
+      "estimate": {
+        "estimated": true,
+        "derivation": "No special business, rehabilitation or other refundable claims for these wage and pension households.",
+        "issue": 736
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "KY/mfj-high-itemizing/owner",
+      "source": {
+        "file": "p4-sc-ky-efile.txt",
+        "line": "For 2026, the tax rate for individual income tax is 3.5%."
+      },
+      "calculation": "Lawrenceburg. PE $70,235.9375 federal + $13,255.9570 state + $21,979 + $6,416.6704 + $1,732.7610 payroll + $2,126 sales + $1,777.5744 property + $211.1729 + $291.7633 fuel. Filed state rounds to $13,256 after the gift floor.",
+      "signedUSD": 118026.8365
+    }
+  ],
+  "digest": "fb12fdb56c50ae3e98bfe957da73da85db9da5ba6e74a0d2bd5dfe60bbef216b"
+}
