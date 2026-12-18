@@ -63,7 +63,9 @@ With Indiana as home, [profileScenario](../../../../src/us/publication/check.ts)
 receipt to the Kansas return while leaving parcel and advance history at home.
 [The receipt correction](p978-k40h.md) restores all three refunds in that column.
 [PR #996](https://github.com/yuorme/tax-visualizer/pull/996#issuecomment-7838468986)
-reviewed the routing and supplied the same bundle digest used here. The
+reviewed the routing. The reviewer on
+[PR #1011](https://github.com/yuorme/tax-visualizer/pull/1011#issuecomment-7847979862)
+independently reproduced and approved the current Kansas bundle digest. The
 [publication test](../../../../tests/us/p10/publication.test.ts) removes these answers and checks
 that all three homes and columns still require the receipt. Removing the separate advance history
 blocks the joint bill edit. A default of zero could overstate a refund by up to $385.
