@@ -3,7 +3,8 @@
 A full retro is due when a milestone's last PR merges or 10–15 PRs have merged since the previous retro.
 Count PRs merged in this repo after the previous retro started, excluding all Markdown-only PRs.
 Each retro covers merges through its start. PRs merged while it awaits approval count toward the next retro.
-The orchestrator starts the retro at 10 and gets it merged before a 16th counted PR merges.
+The orchestrator starts the retro at 10, even while the previous part awaits merge, and gets it merged before a 16th
+counted PR merges. From 16 it starts no new issue until the retro PR is open ([M12](../retros/milestone-12-part-2.md)).
 Write `docs/retros/<milestone>.md` or the next part for an in-progress milestone, such as `milestone-13-part-2.md`.
 
 Per issue, record the agent, model, effort, tokens, rounds to approval and what extra rounds fixed, plus

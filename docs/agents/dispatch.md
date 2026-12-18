@@ -8,7 +8,9 @@ you're notified on exit, never polling:
 -o <scratchpad>/<name>.out - < <scratchpad>/<name>.md > <scratchpad>/<name>.log 2>&1`, with the model and effort
 from the plan. Codex runs `npm ci`, `gh`, `git push` and `fetch-source` and escalates commits and browser commands.
 Assign it the git, pull request and verdict steps. Read only `<name>.out`;
-`grep -m1 'session id'` and `grep -A1 'tokens used'` on `<name>.log` give the rest (a running total once resumed).
+`grep -m1 'session id'` and `grep -A1 'tokens used'` on `<name>.log` give the rest. That total runs across resumes:
+close each resumed job with `--tokens` set to the new total minus the total at its last close, and use 0 only when
+no turn ran ([M12](../retros/milestone-12-part-2.md)).
 For fix rounds, follow [orchestrator.md](orchestrator.md). When reusing an Astra author session,
 run `codex exec resume <id>` inside its worktree with the planned `-m`, `-c`
 and `-o` flags plus `-c approval_policy='"on-request"' -c approvals_reviewer='"auto_review"'` (omit `--approve-for-me`

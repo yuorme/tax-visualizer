@@ -34,8 +34,8 @@ Dispatching:
   passing `--exclude` for each reviewer-excluded model. Before each review, confirm the selected model authored
   no part of the branch.
 - Write each brief as a self-contained spec, pointing at the issue rather than pasting it: issue number, role file,
-  owned files (include affected registries and fixtures), tier, effort, base and evidence of done (checks, PR,
-  year-diff for data). For agy use the [launch guidance](dispatch.md#dispatching-agy).
+  owned files (with affected registries, fixtures and the expectations a fix reprices), tier, effort, base and
+  evidence of done (checks, PR, year-diff for data). For agy use the [launch guidance](dispatch.md#dispatching-agy).
   Link the [US engine checklist](us-engine.md) in every US engine coder brief. Give each review its own scratch
   directory outside the worktree. Take counts and ranges from the repo or issue ([M8](../retros/milestone-8.md)).
 - Only this session uses `rev-codex`, one Codex review at a time; other sessions and concurrent reviews use a
@@ -61,8 +61,8 @@ Reading results:
 - Read the final report only, not logs, transcripts or the diff. Summarise the evidence it gives; rerun a check or
   open a file only when the report has a gap or contradicts itself.
 - Plan `fixer-simple` for small or one-area fixes and `fixer` for multi-file or tricky fixes. Both prefer Astra.
-  Send the verdict and branch to the selected fixer. Start a fresh session for mechanical fixes. For other fixes,
-  reuse an Astra author session only if the plan selects Astra and the session has used at most 300k tokens.
+  Answer open ownership requests, then send the verdict and branch to the fixer. Use a fresh session for mechanical
+  fixes. For other fixes, reuse an Astra author session only if the plan selects Astra and it used at most 300k tokens.
 - Scope re-reviews to the fix delta and what it touches. File new test gaps elsewhere as follow-ups unless they
   hide a wrong value. Keep fix rounds on the PR's validation path. Defer or drop unrelated nits on Markdown PRs.
   The round-1 fix brief has the author merge `origin/<base>` (if behind) as its own commit first, so round 2 first
@@ -75,10 +75,10 @@ Reading results:
   request, in milestone "19 · Minor Errors (backlog)" with the `backlog` label. Limit each pull request to two
   review rounds. If a wrong value above $15 remains after round two, have it fixed and check the delta yourself.
 - Watch fix-round CI using `gh run watch <id> --exit-status` with `timeout` in background. Send failures to the coder.
-- Log repo, issue, PR when open, job ID, agent/provider, role, model, effort and round. Log per-job tokens
-  separately from cumulative resume totals and cache reads. Auto-compaction comes without warning. After each
-  merge, split or decision, append to the retro draft and dispatch log. Refresh handoff notes after each dispatch round.
-- At each merge, check the merged PR count against the [full retro cadence](retros.md#milestone-retros).
+- Log repo, issue, PR when open, job ID, agent/provider, role, model, effort, round and per-job tokens without
+  cache reads ([resumes](dispatch.md)). Auto-compaction comes without warning. After each merge, split or
+  decision, append to the retro draft and dispatch log. Refresh handoff notes after each dispatch round.
+- Before each dispatch round, count merges against the [retro cadence](retros.md#milestone-retros) and its gate.
 - Batch approved research PRs that conflict only in `sources/INDEX.md`. Once the batch includes each reviewed head
   with its own files unchanged and every added index row, follow the [merge procedure](merge.md#merge-queue).
 - Record [CI times and threshold breaches](retros.md#recording-ci-times) for each final head.
