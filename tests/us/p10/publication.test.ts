@@ -26,6 +26,7 @@ import {
 import { launchInputPaths } from "../../../src/us/publication/inputs.ts";
 import { loadProfiles, loadStatus } from "../../../src/us/publication/load.ts";
 import { jurisdictionStatus } from "../../../src/us/publication/status.ts";
+import { filed } from "../p841/support.ts";
 
 const data = loadYear(2026);
 const launch = loadProfiles(2026);
@@ -557,9 +558,20 @@ test("home estimates are timed for diagnosis only; a slow one keeps its fastest 
 
 test("publication links missing Nebraska Form 7203 and New Mexico PIT-CG facts to separate issues", () => {
   const ne = structuredClone(only(["mfj-child-care"]));
+  ne.profiles[0].household.annualMiles = 10000;
+  const reference = profileScenario(ne.profiles[0], "renter", "US-NE");
   const renter = ne.profiles[0].caseFacts?.find(f => f.jurisdiction === "US-NE" && f.tenure === "renter");
   assert.ok(renter?.filingUnit?.neForm7203ReservedAmount);
   delete renter.filingUnit.neForm7203ReservedAmount;
+  const missing = profileScenario(ne.profiles[0], "renter", "US-NE");
+  const household = calculateHousehold(missing, { ...data, jurisdictions: [column("US-NE")] }).results[0];
+  assert.equal(household.tax.netYearlyTax, null);
+  for (const result of [household.incomeTax, filed(missing, reference)]) {
+    assert.equal(result.status, "incomplete");
+    const gap = result.gaps.find(g => g.path === "ne-childcare-parent");
+    assert.ok(gap);
+    assert.deepEqual(citedIssues(gap.reason), [982]);
+  }
   const neCheck = checkJurisdiction(data, ne, "US-NE");
   const nmCheck = checkJurisdiction(data, only(["mfj-eitc-two-children"]), "US-NM");
   for (const [check, path, issue] of [

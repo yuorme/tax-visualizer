@@ -69,6 +69,7 @@ issueLinks:
   # Replace a shared citation only for the specified jurisdiction and gap path.
   US-NE:ne-childcare-parent:693: 982 # Form 7203 reservation and certification.
   US-NM:nm-child-day-care:693: 914 # PIT-RC needs PIT-CG days and fees.
+  US-NM:nmPitRc.qualifyingCare:693: 914 # PIT-CG recipient, December age and service days.
   # Uncited blockers use "<jurisdiction>:<path>" or the path alone.
   # Engine gaps whose fact no scenario field or editor control supplies.
   US-NH:nh-low-moderate-property-relief: 732
