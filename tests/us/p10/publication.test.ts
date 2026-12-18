@@ -555,6 +555,25 @@ test("home estimates are timed for diagnosis only; a slow one keeps its fastest 
   assert.deepEqual(checkJurisdiction(data, only(["single"]), "US-TX").barMilliseconds, []);
 });
 
+test("publication links missing Nebraska Form 7203 and New Mexico PIT-CG facts to separate issues", () => {
+  const ne = structuredClone(only(["mfj-child-care"]));
+  const renter = ne.profiles[0].caseFacts?.find(f => f.jurisdiction === "US-NE" && f.tenure === "renter");
+  assert.ok(renter?.filingUnit?.neForm7203ReservedAmount);
+  delete renter.filingUnit.neForm7203ReservedAmount;
+  const neCheck = checkJurisdiction(data, ne, "US-NE");
+  const nmCheck = checkJurisdiction(data, only(["mfj-eitc-two-children"]), "US-NM");
+  for (const [check, path, issue] of [
+    [neCheck, "ne-childcare-parent", 982],
+    [nmCheck, "nm-child-day-care", 914],
+  ] as const) {
+    const gap = blockers(check.findings, launch, check.jurisdiction).find(b => b.path === path);
+    assert.deepEqual(gap?.issues, [issue], path);
+  }
+  // Other care gaps also cite #693. Neither replacement applies to them.
+  const other: Finding = { check: "complete", profile: "single/renter", view: "home", path: "other", reason: "#693" };
+  assert.deepEqual(blockers([other], launch, "US-NM")[0].issues, [693]);
+});
+
 test("blockers group by check, path and issue, sort canonically and map replaced issues", () => {
   const finding = (profile: string, path: string, reason: string): Finding => ({
     check: "complete",

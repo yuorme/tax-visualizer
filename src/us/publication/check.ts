@@ -426,7 +426,8 @@ export function checkJurisdiction(
 /**
  * Group findings by check, path and linked issues, sorted by check, path and issues; each blocker lists the
  * profiles it holds. A finding whose reason cites no issue takes the issue the launch file links to
- * "<jurisdiction>:<path>" or else to its path. Cited issues the launch file marks as replaced take the new issue.
+ * "<jurisdiction>:<path>" or else to its path. For a citation, a link keyed by "<jurisdiction>:<path>:<issue>"
+ * takes precedence over a global replacement.
  */
 export function blockers(
   findings: readonly Finding[],
@@ -436,8 +437,10 @@ export function blockers(
   const { issueLinks = {}, replacedIssues = {} } = launch;
   const groups = new Map<string, PublicationBlocker>();
   for (const finding of findings) {
-    const cited = [...new Set(citedIssues(finding.reason).map(n => replacedIssues[n] ?? n))].sort((a, b) => a - b);
-    const linked = issueLinks[`${jurisdiction}:${finding.path}`] ?? issueLinks[finding.path];
+    const keyPath = `${jurisdiction}:${finding.path}`;
+    const mapped = citedIssues(finding.reason).map(n => issueLinks[`${keyPath}:${n}`] ?? replacedIssues[n] ?? n);
+    const cited = [...new Set(mapped)].sort((a, b) => a - b);
+    const linked = issueLinks[keyPath] ?? issueLinks[finding.path];
     const issues = cited.length || linked === undefined ? cited : [linked];
     const key = [finding.check, finding.path, issues.join(",")].join("\u0000");
     const group = groups.get(key);

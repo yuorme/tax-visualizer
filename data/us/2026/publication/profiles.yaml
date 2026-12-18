@@ -62,12 +62,14 @@ acceptance:
 
 # Engine messages that still cite a closed issue, and the open issue that now tracks the work.
 replacedIssues:
-  "693": 914 # Remaining PIT-CG days and fees for New Mexico.
   "702": 928
   "703": 739
 
-# Open issues for blockers whose own reason names none, keyed by "<jurisdiction>:<path>" or by path alone.
 issueLinks:
+  # Replace a shared citation only for the specified jurisdiction and gap path.
+  US-NE:ne-childcare-parent:693: 982 # Form 7203 reservation and certification.
+  US-NM:nm-child-day-care:693: 914 # PIT-RC needs PIT-CG days and fees.
+  # Uncited blockers use "<jurisdiction>:<path>" or the path alone.
   # Engine gaps whose fact no scenario field or editor control supplies.
   US-NH:nh-low-moderate-property-relief: 732
   # With Ohio's local rates missing (#420), a household without wages shows $0 county and city lines that cite
