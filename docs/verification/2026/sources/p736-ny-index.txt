@@ -1,0 +1,41 @@
+New York, tax year 2026. Transcribed figures and summaries, retrieved 2026-12-18.
+
+New York State Senate, Tax Law §615, revision of June 5, 2026
+https://www.nysenate.gov/legislation/laws/TAX/615
+(a) The resident deduction starts with the pre-Public Law 115-97 deductions.
+(c)(1) Remove the deduction attributable to income or general sales taxes.
+(f)(1)(B) Joint reduction reaches 25% after the $50,000 interval starting at
+$200,000 of New York AGI. The next reduction has not begun at $442,529.
+
+Government Publishing Office, 2016 US Code (before Public Law 115-97)
+https://www.govinfo.gov/content/pkg/USCODE-2016-title26/html/USCODE-2016-title26-subtitleA-chap1-subchapB-partI-sec68.htm
+26 USC §68(a)-(d). Take the smaller of 3% of AGI above the applicable
+amount or 80% of subject deductions. Exclude medical, investment interest
+and specified losses. Apply after other limits. Base dollars for joint,
+head and single are 300000, 275000, 250000. Index from 2012 under §1(f)(3).
+https://www.govinfo.gov/content/pkg/USCODE-2016-title26/html/USCODE-2016-title26-subtitleA-chap1-subchapA-partI-sec1.htm
+26 USC §1(f)(3)-(6). Use the prior year's twelve-month average ending
+August 31 of the all-urban index. Round the §68 increase down to $50
+for joint, head and single.
+
+Bureau of Labor Statistics, CPI-U, US city average, all items, 1982-84 = 100
+https://www.bls.gov/regions/northeast/data/consumerpriceindex_us_table.htm
+Columns Sep-Dec of preceding year, then Jan-Aug of named year. Unadjusted.
+2012 226.889 226.421 226.230 225.672 226.665 227.663 229.392 230.085 229.815 229.478 229.104 230.379
+2024 307.789 307.671 307.051 306.746 308.417 310.326 312.332 313.548 314.069 314.175 314.540 314.796
+2025 315.301 315.664 315.493 315.605 317.671 319.082 319.799 320.795 321.465 322.561 323.048 323.976
+
+New York State Department of Taxation and Finance, resident IT-196-I
+https://www.tax.ny.gov/forms/html-instructions/2026/it/it196i-2026.htm
+December 17 notice. Instructions still unavailable for 2026. The notice
+does not supply a threshold. See IT-360.1-I Table 1 and Worksheet 2 in
+p736-ny-itemized.txt for the 2026 cross-check.
+
+New York State Workers' Compensation Board, DB-130, certification and election
+https://www.wcb.ny.gov/content/main/forms/db130.pdf
+A worker receiving or entitled to primary old-age benefits based on their
+own wage deductions can claim exemption under §235 and waive disability
+and paid family leave benefits.
+New York State Department of Taxation and Finance, Paid Family Leave
+https://www.tax.ny.gov/pit/file/paid_family_leave.htm
+After-tax employee premiums, shown as NYS PFL on the 2026 W-2 in box 14a.
