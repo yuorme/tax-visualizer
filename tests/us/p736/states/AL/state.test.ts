@@ -131,7 +131,7 @@ if (process.argv.includes("--export-edits")) {
             ["county-income", paid(8308)],
             ["city-income", paid(549_017)],
           ] as const) {
-            const actual = result.tax.lines.find(line => line.id === name)?.amount;
+            const actual: number | undefined = result.tax.lines.find(line => line.id === name)?.amount;
             assert.ok(actual !== undefined && Math.abs(actual - amount) < 0.01, `${id}/${name}`);
           }
           const delta = result.tax.netYearlyTax - expected;
