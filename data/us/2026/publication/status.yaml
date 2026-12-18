@@ -222,7 +222,7 @@ jurisdictions:
         path: nm-child-day-care
         issues:
           - 914
-        reason: PIT-RC could refund up to $960. Confirm eligible days and fees on the PIT-CG statements. See https://github.com/yuorme/tax-visualizer/issues/693.
+        reason: PIT-RC could refund up to $960. Confirm eligible days and fees on the PIT-CG statements. See https://github.com/yuorme/tax-visualizer/issues/914.
         profiles:
           - hoh-eitc-two-children/owner
           - hoh-eitc-two-children/renter

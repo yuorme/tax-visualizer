@@ -430,7 +430,7 @@ for (const probe of golden.stateCareProbes) {
         assert.ok(
           bar.incomeTax.gaps.some(g =>
             g.reason.includes(
-              `/issues/${jurisdiction === "US-NE" ? 982 : jurisdiction === "US-NM" ? 693 : jurisdiction === "US-NJ" ? 700 : 669}`,
+              `/issues/${jurisdiction === "US-NE" ? 982 : jurisdiction === "US-NM" ? 914 : jurisdiction === "US-NJ" ? 700 : 669}`,
             ),
           ),
           jurisdiction,
