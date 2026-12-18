@@ -19,11 +19,14 @@ command for issue work or reviews; `/codex:rescue` is for an ad-hoc second opini
 
 When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash call so its exit wakes the session.
 
-Name every background job (the Bash `description`, a subagent's description) `<task> <ref> <model>-<effort> — <brief>`,
-e.g. `review PR#1011 sol-xh — wave-2 integration arm A`. Task: `code`, `fix`, `data`, `review`, `exp`, `report`,
-`research`, `watch` or `test`. Ref: `I#N` for an issue, `PR#N` for a pull request, `-` for neither. Model: `sol`,
-`astra`, `neon`, `hydrogen`, `opus`, `sonnet` or `haiku`; effort: `lo`, `md`, `hi`, `xh` or `mx`. Brief: five words
-or fewer.
+## Naming background jobs
+
+Name each background job (Bash `description`, subagent description) `<task> <ref> <model>-<effort> — <brief>`,
+e.g. `review PR#1011 sol-xh — wave-2 integration arm A` or `watch PR#1011 - — merge queue`. Task: `code`, `fix`,
+`data`, `review`, `exp`, `report`, `research`, `watch` or `test`. Ref: `PR#N` once a pull request exists, else `I#N`,
+else `-`. Model is the short name of the planned ID in `~/.quota-router.toml` (`sol` = `gpt-6.2-sol`, `astra` =
+`gpt-6.3-astra`, `neon`, `hydrogen`, `opus`, `sonnet`, `haiku`); effort is `lo`, `md`, `hi`, `xh` or `mx`. A job with
+no model (a watcher or script) uses `-` for `<model>-<effort>`. Brief: five words or fewer.
 
 ## Local validation
 
