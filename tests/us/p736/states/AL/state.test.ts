@@ -2,7 +2,14 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { launchCases } from "../../../../../scripts/us/acceptance/cases.ts";
-import { acceptsRun, captures, parseTable, scoreCase, selected } from "../../../../../scripts/us/acceptance/compare.ts";
+import {
+  acceptsRun,
+  captures,
+  parseTable,
+  scoreCase,
+  selected,
+  tolerance,
+} from "../../../../../scripts/us/acceptance/compare.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import { loadYear } from "../../../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
@@ -113,6 +120,26 @@ if (process.argv.includes("--export-edits")) {
           Math.abs(result.tax.netYearlyTax - expected) < 0.01,
           `${id}: ${result.tax.netYearlyTax.toFixed(4)} actual, ${expected.toFixed(4)} from the worksheet`,
         );
+        if (state === "AL" && id.endsWith("/traditional-401k")) {
+          // Schedule A line 8 changes, but neither Form 40 band nor federal tax
+          // changes anywhere in these four intervals (worksheet.py --bounds).
+          const joint = scenario.filingUnit.adults.length === 2;
+          const gross = joint ? 100_000 : 60_000;
+          const excluded = joint ? 27_471 : 11_672;
+          const paid = (weight: number) => (gross * weight) / 519_308_800;
+          for (const [name, amount] of [
+            ["county-income", paid(8308)],
+            ["city-income", paid(549_017)],
+          ] as const) {
+            const actual = result.tax.lines.find(line => line.id === name)?.amount;
+            assert.ok(actual !== undefined && Math.abs(actual - amount) < 0.01, `${id}/${name}`);
+          }
+          const delta = result.tax.netYearlyTax - expected;
+          assert.ok(Math.abs(delta - paid(8644)) <= tolerance, id);
+          assert.ok(Math.abs(delta + (excluded * 274_638) / 519_308_800) <= tolerance, id);
+          // Allowing both exclusions everywhere outside Auburn fails both joint edits.
+          if (joint) assert.ok((excluded * 472_212) / 519_308_800 > tolerance, id);
+        }
       }
     });
 
@@ -231,6 +258,21 @@ if (process.argv.includes("--export-edits")) {
         if (state === "AL") assert.ok(Math.abs(total - cell("al-local-alternative")) <= 15, id);
         const run = scoreCase(sample, tables, evidence);
         assert.ok(acceptsRun(run), id);
+        if (state === "AL") {
+          const low = cell("al-local-low");
+          const high = cell("al-local-high");
+          assert.ok(low <= 0 && high >= 0 && run.comparable && run.handDelta !== undefined, id);
+          assert.ok(run.filedWorksheets?.aligned, id);
+          // Add the local sensitivity once to each independent signed comparison.
+          for (const delta of [
+            tax.netYearlyTax - total,
+            run.comparable.delta + run.handDelta,
+            run.filedWorksheets.aligned.delta,
+            ...run.worksheetTotals,
+          ]) {
+            assert.ok(Math.max(Math.abs(delta + low), Math.abs(delta + high)) <= tolerance, id);
+          }
+        }
         const finding = evidence.findings.find(f => f.id === id);
         if (finding) {
           assert.equal(cell(finding.replacement), cell("state-income"));

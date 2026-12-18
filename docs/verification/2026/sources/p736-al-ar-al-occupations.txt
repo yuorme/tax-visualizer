@@ -1,0 +1,49 @@
+Title: Alabama occupational tax bases for ordinary in-city employment
+Accessed: 2026-12-18
+Selected clauses and line references. Ellipses mark omissions. Page numbers count PDF sheets.
+Population and rate weights are in p4-sc-al-population.txt and p4-sc-al-local-league.txt.
+Auburn's individual return is in p736-al-ar-auburn.txt.
+
+Macon County, Alabama Code §45-44-244.30(4), 1997 tax, gross receipts and compensation
+https://law.justia.com/codes/alabama/title-45/chapter-44/article-24/part-5/subpart-2/section-45-44-244-30/
+“including any kind of deductions before pay is received.”
+The exception covers expense reimbursements. See also §45-44-244.32 (employer withholding).
+https://law.justia.com/codes/alabama/title-45/chapter-44/article-24/part-5/subpart-2/section-45-44-244-32/
+
+Bessemer, quarterly occupational tax form, page 1, lines 2–5 and employer instructions
+https://cdn.prod.website-files.com/68ecf5da428edc78da18d9bb/697bd7feb67c8066653208d3_Occupational-Tax-Quarterly.pdf
+SHA-256 of the original: 0724d7cdc95fec9ffb76c185d3ca552a9358fcb0af0072dcb6e6d164d024be0e
+Visual transcription, line 3: “Nontaxable items (compensation paid for services outside of Bessemer)”
+Instructions: “from all gross salaries, wages, and commissions paid for work or services performed within the City limits of Bessemer.”
+
+Gadsden, Code §74-111, gross receipts and compensation, and §74-112, license fee
+https://library.municode.com/al/gadsden/codes/code_of_ordinances?nodeId=COOR_CH74LITA_ARTIVOCLIFE
+“including any kind of deductions before "take home" pay is received”
+The expense reimbursement exception does not cover employee benefits.
+Compare the definition quoted in Estes v. City of Gadsden, 94 So.2d 744 (1957), not the old rate.
+https://law.justia.com/cases/alabama/supreme-court/1957/94-so-2d-744-1.html
+
+Glencoe, Form G-1, page 1 lines 2–5 and page 2 instructions
+https://cityofglencoe.org/wp-content/uploads/2021/09/Glencoe-Occupational-Tax-Form.pdf
+SHA-256 of the original: 7bf6cc15aca63fe882fd8debd7bae05fdbffc6c835440094c3472dd50c07455e
+“COMPENSATION PAID FOR SERVICES OUTSIDE OF GLENCOE”
+“2% from gross salaries, wages and commissions paid for work or services performed within the City of Glencoe.”
+
+Leeds, Occupational Tax, rate and base
+https://www.leedsalabama.gov/471/Occupational-Tax
+“The Occupational Tax is set at 1% of gross receipts or compensation. ... No deductions are allowed before calculating the tax.”
+
+Opelika, Occupation License, gross wages and territorial limit
+https://www.opelika-al.gov/338/Occupation-License
+“1% of the gross wages earned ... Employers withhold and remit the occupation license fee on all wages earned within city limits.”
+
+Rainbow City, Director of Revenue notice on Ordinance 65 §1(f), page 1
+https://rbcalabama.com/wp-content/uploads/2021/06/Ordinance-No.-65-Occupational.pdf
+“prior to any deductions ... you may not deduct ... Health Insurance Premiums ... Saving Plans, Cafeteria Plans”
+
+Tuskegee, business information brochure, occupation license fees
+https://www.tuskegeealabama.gov/sites/g/files/vyhlif3946/f/uploads/infobrochure_word.pdf
+“The fee amounts to 3% of the gross wages earned within the City of Tuskegee.”
+Occupational Tax Reporting, page 1 lines 1–3, confirms the rate on taxable wages
+https://www.tuskegeealabama.gov/DocumentCenter/View/362/Occupational-Tax-Form
+“TOTAL TAX DUE (3% OF LINE 2)”
