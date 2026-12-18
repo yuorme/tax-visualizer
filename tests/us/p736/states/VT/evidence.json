@@ -1,0 +1,991 @@
+{
+  "year": 2026,
+  "state": "VT",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "hand.csv",
+  "supplement": "supplement.csv",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Vermont | 1 | 6.00% | Virginia | 2 | 4.30%",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Carry 2025 household cells at their printed rates"
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Vermont | 6.00%",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Apply 6.39% to inferred spending"
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-ne-vt-sales-rate.txt",
+      "line": "multiply the sales amount by 6%"
+    },
+    {
+      "fields": [
+        "sales",
+        "federal-income",
+        "vt-tax-before-credits",
+        "state-income",
+        "default-state-income",
+        "default-state-payment"
+      ],
+      "file": "p4-fed-kff.txt",
+      "line": "$1,672 for single",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "One worker contribution per covered household"
+      }
+    },
+    {
+      "fields": [
+        "sales",
+        "federal-income",
+        "vt-tax-before-credits",
+        "state-income",
+        "default-state-income",
+        "default-state-payment"
+      ],
+      "file": "p4-fed-model-defaults.txt",
+      "line": "one qualifying employer Section 125 plan"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US50|1214236300",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "Median value times ratio of aggregate tax to value"
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US51|422600",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "Virginia home value on comparison"
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p609-vt-hs122.txt",
+      "line": "Line B5 Housesite Education Property Tax",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "Senior parcel 250000 at 1.2% plus 0.4%"
+      }
+    },
+    {
+      "fields": ["property", "vt-owner-property-credit"],
+      "file": "p609-vt-bill-year.txt",
+      "line": "based on the prior taxable year’s income",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "Net bill or prior income 150000"
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Vermont |",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "One driver per adult at 2024 passenger miles"
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Vermont |",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "One driver per adult at 2024 passenger miles"
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Vermont |",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "One driver per adult at 2024 passenger miles"
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "13,261",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "2023 fleet average to one decimal"
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "3.785 411 784"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "A54=Vermont",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Uniform daily driving in each half-year"
+      }
+    },
+    {
+      "fields": ["sales", "state_gasoline"],
+      "file": "p736-vt-fuel.txt",
+      "line": "motor fuels taxed or exempted"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "default-county-income",
+        "default-city-income",
+        "default-local-payment",
+        "default-local-refund"
+      ],
+      "file": "p4-ne-vt-local-zero.txt",
+      "line": "There are no local income taxes in Vermont."
+    },
+    {
+      "fields": ["vt-child-care-contribution"],
+      "file": "p4-ne-vt-ccc-pdf.txt",
+      "line": "not more than 0.11%",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Maximum employee share versus zero"
+      }
+    },
+    {
+      "fields": ["vt-child-care-contribution"],
+      "file": "p4-ne-vt-ccc-guide.txt",
+      "line": "26 U.S.C. § 3401"
+    },
+    {
+      "fields": ["vt-child-care-contribution"],
+      "file": "p4-fed-irs-fringe.txt",
+      "line": "Accident and health benefits"
+    },
+    {
+      "fields": ["vt-child-care-contribution"],
+      "file": "p4-fed-irs-401k-treatment.txt",
+      "line": "isn't subject to income tax withholding"
+    },
+    {
+      "fields": ["vt-other-employee-payroll"],
+      "file": "p4-mw-ui-financing.txt",
+      "line": "Only Alaska, New Jersey, and Pennsylvania"
+    },
+    {
+      "fields": ["vt-other-employee-payroll"],
+      "file": "p4-mw-leave-inventory.txt",
+      "line": "private sector employers in Vermont may participate"
+    },
+    {
+      "fields": ["vt-other-employee-payroll"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "six states operate TDI programs"
+    },
+    {
+      "fields": ["federal-social-security", "federal-medicare"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "$184,500"
+    },
+    {
+      "fields": ["federal-additional-medicare"],
+      "file": "p736-irs-8959.txt",
+      "line": "0.9% Additional Medicare Tax"
+    },
+    {
+      "fields": ["vt-renter-credit", "default-vt-renter-credit", "review-rent", "review-weighted"],
+      "file": "p4-ne-vt-hud-rents-2026.txt",
+      "line": "1117 1124 1438 1761 2117",
+      "estimate": {
+        "estimated": true,
+        "issue": 696,
+        "derivation": "June rents with four-bedroom ceiling"
+      }
+    },
+    {
+      "fields": ["vt-renter-credit", "default-vt-renter-credit", "review-rent", "review-weighted"],
+      "file": "p4-ne-vt-hud-limits-2026.txt",
+      "line": "FY 2026 MFI: $115,200",
+      "estimate": {
+        "estimated": true,
+        "issue": 696,
+        "derivation": "ELI and VLI times 1.3 with area means for two counties"
+      }
+    },
+    {
+      "fields": ["vt-renter-credit", "default-vt-renter-credit", "review-rent", "review-weighted"],
+      "file": "p4-ne-vt-renter-definitions.txt",
+      "line": "75 percent of the portion of Social Security"
+    },
+    {
+      "fields": ["vt-renter-credit", "default-vt-renter-credit", "review-rent", "review-weighted"],
+      "file": "p4-ne-vt-housing-law.txt",
+      "line": "12.5 percent of fair market rent"
+    },
+    {
+      "fields": ["vt-renter-credit", "default-vt-renter-credit", "review-rent", "review-weighted"],
+      "file": "p609-vt-act169.txt",
+      "line": "apply to claim year 2027"
+    },
+    {
+      "fields": ["vt-renter-credit", "default-vt-renter-credit", "review-rent", "review-weighted"],
+      "file": "p4-ne-fix-vt-county-pop.txt",
+      "line": "POPESTIMATE2025",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Weight awards by 2025 residents"
+      }
+    },
+    {
+      "fields": ["vt-renter-credit", "default-vt-renter-credit", "review-rent", "review-weighted"],
+      "file": "p4-ne-fix-vt-renter-limits.txt",
+      "line": "Franklin |",
+      "estimate": {
+        "estimated": true,
+        "issue": 696,
+        "derivation": "Prior-year ten-dollar limit sensitivity"
+      }
+    },
+    {
+      "fields": ["vt-renter-credit", "default-vt-renter-credit", "review-rent", "review-weighted"],
+      "file": "p4-ne-fix-vt-renter-awards.txt",
+      "line": "Franklin |",
+      "estimate": {
+        "estimated": true,
+        "issue": 696,
+        "derivation": "Check prior-year bedroom convention and rounding"
+      }
+    },
+    {
+      "fields": ["vt-renter-credit", "default-vt-renter-credit", "review-rent", "review-weighted"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US50|1338",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "Gross rent only in the hypothetical tenant-paid scenario"
+      }
+    },
+    {
+      "fields": [
+        "federal-income",
+        "vt-tax-before-credits",
+        "state-income",
+        "default-state-income",
+        "default-state-payment"
+      ],
+      "file": "p791-irs-915.txt",
+      "line": "Worksheet 1"
+    },
+    {
+      "fields": [
+        "federal-income",
+        "vt-tax-before-credits",
+        "state-income",
+        "default-state-income",
+        "default-state-payment"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$17,966 plus 24%"
+    },
+    {
+      "fields": [
+        "federal-income",
+        "vt-tax-before-credits",
+        "state-income",
+        "default-state-income",
+        "default-state-payment"
+      ],
+      "file": "p672-tax-table.txt",
+      "line": "10,350 10,400 1,038"
+    },
+    {
+      "fields": [
+        "federal-income",
+        "vt-tax-before-credits",
+        "state-income",
+        "default-state-income",
+        "default-state-payment"
+      ],
+      "file": "p672-schedule-1a.txt",
+      "line": "Subtract line 40 from $6,000"
+    },
+    {
+      "fields": [
+        "federal-income",
+        "vt-tax-before-credits",
+        "state-income",
+        "default-state-income",
+        "default-state-payment"
+      ],
+      "file": "p4-fed-irs-ctc.txt",
+      "line": "Multiply line 4 by $2,200"
+    },
+    {
+      "fields": [
+        "federal-income",
+        "vt-tax-before-credits",
+        "state-income",
+        "default-state-income",
+        "default-state-payment"
+      ],
+      "file": "p4-fed-irs-salt-correction.txt",
+      "line": "$40,400"
+    },
+    {
+      "fields": [
+        "federal-income",
+        "vt-tax-before-credits",
+        "state-income",
+        "default-state-income",
+        "default-state-payment"
+      ],
+      "file": "p4-fed-irs-savers.txt",
+      "line": "$60,375 $80,500"
+    },
+    {
+      "fields": [
+        "federal-income",
+        "vt-tax-before-credits",
+        "state-income",
+        "default-state-income",
+        "default-state-payment"
+      ],
+      "file": "p4-fed-usc-213.txt",
+      "line": "7.5 percent of adjusted gross income"
+    },
+    {
+      "fields": [
+        "federal-income",
+        "vt-tax-before-credits",
+        "state-income",
+        "default-state-income",
+        "default-state-payment"
+      ],
+      "file": "p4-ne-fix-vt-medical.txt",
+      "line": "Federal deductible medical expenses"
+    },
+    {
+      "fields": ["vt-tax-before-credits", "state-income", "default-state-income", "default-state-payment"],
+      "file": "p4-ne-vt-estimated-2026.txt",
+      "line": "2026 Preliminary Vermont Tax Rates",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Use IN-114 pending final rates"
+      }
+    },
+    {
+      "fields": ["vt-tax-before-credits", "state-income", "default-state-income", "default-state-payment"],
+      "file": "p4-ne-vt-symposium-2026.txt",
+      "line": "increased to $5,400 for 2026"
+    },
+    {
+      "fields": ["vt-tax-before-credits", "state-income", "default-state-income", "default-state-payment"],
+      "file": "p4-ne-vt-income-2025.txt",
+      "line": "TAXABLE INCOME UNDER $75,000 USE THE TAX TABLES",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Use $100 midpoints and whole-dollar return"
+      }
+    },
+    {
+      "fields": ["vt-tax-before-credits", "state-income", "default-state-income", "default-state-payment"],
+      "file": "p4-ne-vt-credits-law.txt",
+      "line": "all federally taxable benefits"
+    },
+    {
+      "fields": ["vt-tax-before-credits", "state-income", "default-state-income", "default-state-payment"],
+      "file": "p838-vt-retirement.txt",
+      "line": "2025 Schedule IN-112 Instructions"
+    },
+    {
+      "fields": ["vt-general-charitable-credit", "review-gifts", "vt-dependent-care", "review-refund"],
+      "file": "p736-vt-conformity.txt",
+      "line": "on December 31, 2025"
+    },
+    {
+      "fields": ["vt-general-charitable-credit", "review-gifts"],
+      "file": "p4-ne-vt-income-law.txt",
+      "line": "allowable under 26 U.S.C. § 170"
+    },
+    {
+      "fields": ["vt-general-charitable-credit", "review-gifts"],
+      "file": "p4-fed-usc-170.txt",
+      "line": "0.5-percent floor"
+    },
+    {
+      "fields": ["vt-general-charitable-credit", "review-gifts"],
+      "file": "p4-fed-irs-p505-worksheets.txt",
+      "line": "Multiply line 4 by 0.5%"
+    },
+    {
+      "fields": ["vt-elderly-disabled"],
+      "file": "p672-schedule-r.txt",
+      "line": "age 65 or older"
+    },
+    {
+      "fields": ["vt-elderly-disabled"],
+      "file": "p4-ne-vt-income-law.txt",
+      "line": "24 percent of each"
+    },
+    {
+      "fields": ["vt-veteran"],
+      "file": "p4-ne-fix-vt-veteran-law.txt",
+      "line": "Vermont veteran tax credit"
+    },
+    {
+      "fields": ["vt-child-credit", "review-refund"],
+      "file": "p4-ne-vt-child-law.txt",
+      "line": "six years of age or younger"
+    },
+    {
+      "fields": ["vt-earned-income", "review-refund"],
+      "file": "p4-ne-vt-eitc-law.txt",
+      "line": "38 percent"
+    },
+    {
+      "fields": ["vt-earned-income", "review-refund"],
+      "file": "p736-nm-eic.txt",
+      "line": "34,500 34,550 0 2,728"
+    },
+    {
+      "fields": ["vt-earned-income"],
+      "file": "p736-vt-eic.txt",
+      "line": "42,000 42,050 0 1,529"
+    },
+    {
+      "fields": ["review-refund"],
+      "file": "p4-fed-usc-32.txt",
+      "line": "1 qualifying child | 34 | 15.98"
+    },
+    {
+      "fields": ["vt-dependent-care", "review-refund"],
+      "file": "p4-fed-usc-21.txt",
+      "line": "reduced (but not below 35 percent)"
+    },
+    {
+      "fields": ["vt-dependent-care", "review-refund"],
+      "file": "p736-ok-tables.txt",
+      "line": "Line 10 Credit Limit Worksheet"
+    },
+    {
+      "fields": ["vt-dependent-care", "review-refund"],
+      "file": "p4-ne-fix-vt-care-law.txt",
+      "line": "72 percent"
+    },
+    {
+      "fields": ["vt-dependent-care", "review-refund"],
+      "file": "p4-ne-vt-credit-instructions-2025.txt",
+      "line": "federal Form 2441, Line 11"
+    },
+    {
+      "fields": ["vt-tax-before-credits", "state-income", "default-state-income", "default-state-payment"],
+      "file": "p4-ne-vt-symposium-2026.txt",
+      "line": "$109,100"
+    },
+    {
+      "fields": [
+        "federal-income",
+        "vt-tax-before-credits",
+        "state-income",
+        "default-state-income",
+        "default-state-payment"
+      ],
+      "file": "p4-fed-usc-163.txt",
+      "line": "any qualified residence interest"
+    },
+    {
+      "fields": [
+        "federal-income",
+        "vt-tax-before-credits",
+        "state-income",
+        "default-state-income",
+        "default-state-payment"
+      ],
+      "file": "p4-fed-usc-55.txt",
+      "line": "26 percent of so much"
+    },
+    {
+      "fields": ["vt-education-savings"],
+      "file": "p4-ne-fix-vt-credits-full.txt",
+      "line": "10% of the first $2,500"
+    },
+    {
+      "fields": ["vt-farm-income-averaging"],
+      "file": "p4-ne-vt-income-law.txt",
+      "line": "due to farm income averaging"
+    },
+    {
+      "fields": ["vt-tax-before-credits", "state-income", "default-state-income", "default-state-payment"],
+      "file": "p4-ne-vt-income-law.txt",
+      "line": "taxpayer’s federal adjusted gross income"
+    },
+    {
+      "fields": ["vt-renter-credit", "default-vt-renter-credit", "review-rent", "review-weighted"],
+      "file": "p609-vt-rcc146.txt",
+      "line": "Line 7 Indicate the total number of months you rented",
+      "estimate": {
+        "estimated": true,
+        "issue": 696,
+        "derivation": "Use prior RCC-146 line order with 2027 claim rules. Twelve months in one eligible, unsubsidized unit."
+      }
+    },
+    {
+      "fields": ["vt-renter-credit", "default-vt-renter-credit", "review-rent", "review-weighted"],
+      "file": "p4-ne-vt-housing-law.txt",
+      "line": "at least six calendar months"
+    },
+    {
+      "fields": ["vt-renter-credit", "default-vt-renter-credit", "review-rent", "review-weighted"],
+      "file": "p4-ne-vt-housing-law.txt",
+      "line": "reduce the credit by 50 percent"
+    },
+    {
+      "fields": ["vt-renter-credit", "default-vt-renter-credit", "review-rent", "review-weighted"],
+      "file": "p4-ne-vt-housing-law.txt",
+      "line": "12.5 percent of gross rent paid"
+    },
+    {
+      "fields": ["vt-general-charitable-credit", "review-gifts"],
+      "file": "p4-ne-vt-income-2025.txt",
+      "line": "Line 11 Tax Deductible Charitable Contribution",
+      "estimate": {
+        "estimated": true,
+        "issue": 967,
+        "derivation": "Prior form mechanics with 2026 §5824 conformity and §170 floor. Recheck final IN-111."
+      }
+    }
+  ],
+  "facts": [],
+  "findings": [
+    {
+      "id": "VT/single-eitc/renter",
+      "view": "aligned",
+      "finding": "vt-rent",
+      "line": "vt_renter_credit",
+      "modeled": 1324,
+      "replacement": "review-rent",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/renter/vt_renter_credit.py#L53",
+      "publisher": {
+        "file": "p4-ne-vt-housing-law.txt",
+        "line": "12.5 percent of fair market rent"
+      },
+      "calculation": "2027 RCC-146, income 13328, 1 exemption. Addison 1124 × 1.5 = 1686.0000.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/single-eitc/renter",
+      "view": "statewide",
+      "finding": "vt-rent",
+      "line": "vt_renter_credit",
+      "modeled": 1324,
+      "replacement": "review-weighted",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/renter/vt_renter_credit.py#L53",
+      "publisher": {
+        "file": "p4-ne-vt-housing-law.txt",
+        "line": "12.5 percent of fair market rent"
+      },
+      "calculation": "2027 RCC-146, income 13328, 1 exemption. Sum the 14 county awards after phaseout and $3250 cap, each weighted by residents / 644663. Result 1871.1394.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/single-high-itemizing/owner",
+      "view": "aligned",
+      "finding": "vt-gifts",
+      "line": "state_income_tax",
+      "modeled": 18119,
+      "replacement": "review-gifts",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/vt_charitable_contributions_credit.py#L17",
+      "publisher": {
+        "file": "p4-ne-vt-income-law.txt",
+        "line": "allowable under 26 U.S.C. § 170"
+      },
+      "calculation": "IN-111 lines 11–14. Subtract round(5% × (20000 − 0.5% × 298328)) = 925 from 19119 for 18194. Keep 18194 remitted for Schedule A.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/single-high-itemizing/owner",
+      "view": "statewide",
+      "finding": "vt-gifts",
+      "line": "state_income_tax",
+      "modeled": 18119,
+      "replacement": "review-gifts",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/vt_charitable_contributions_credit.py#L17",
+      "publisher": {
+        "file": "p4-ne-vt-income-law.txt",
+        "line": "allowable under 26 U.S.C. § 170"
+      },
+      "calculation": "IN-111 lines 11–14. Subtract round(5% × (20000 − 0.5% × 298328)) = 925 from 19119 for 18194. Keep 18194 remitted for Schedule A.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/single-high-itemizing/renter",
+      "view": "aligned",
+      "finding": "vt-gifts",
+      "line": "state_income_tax",
+      "modeled": 18119,
+      "replacement": "review-gifts",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/vt_charitable_contributions_credit.py#L17",
+      "publisher": {
+        "file": "p4-ne-vt-income-law.txt",
+        "line": "allowable under 26 U.S.C. § 170"
+      },
+      "calculation": "IN-111 lines 11–14. Subtract round(5% × (20000 − 0.5% × 298328)) = 925 from 19119 for 18194. Keep 18194 remitted for Schedule A.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/single-high-itemizing/renter",
+      "view": "statewide",
+      "finding": "vt-gifts",
+      "line": "state_income_tax",
+      "modeled": 18119,
+      "replacement": "review-gifts",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/vt_charitable_contributions_credit.py#L17",
+      "publisher": {
+        "file": "p4-ne-vt-income-law.txt",
+        "line": "allowable under 26 U.S.C. § 170"
+      },
+      "calculation": "IN-111 lines 11–14. Subtract round(5% × (20000 − 0.5% × 298328)) = 925 from 19119 for 18194. Keep 18194 remitted for Schedule A.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/hoh-one-child/renter",
+      "view": "aligned",
+      "finding": "vt-rent",
+      "line": "vt_renter_credit",
+      "modeled": 670,
+      "replacement": "review-rent",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/renter/vt_renter_credit.py#L53",
+      "publisher": {
+        "file": "p4-ne-vt-housing-law.txt",
+        "line": "12.5 percent of fair market rent"
+      },
+      "calculation": "2027 RCC-146, income 47529, 2 exemptions. Addison 1438 × 1.5 × (59930 − 47529) / (59930 − 27650) = 828.6542.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/hoh-one-child/renter",
+      "view": "statewide",
+      "finding": "vt-rent",
+      "line": "vt_renter_credit",
+      "modeled": 670,
+      "replacement": "review-weighted",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/renter/vt_renter_credit.py#L53",
+      "publisher": {
+        "file": "p4-ne-vt-housing-law.txt",
+        "line": "12.5 percent of fair market rent"
+      },
+      "calculation": "2027 RCC-146, income 47529, 2 exemptions. Sum the 14 county awards after phaseout and $3250 cap, each weighted by residents / 644663. Result 847.2098.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/hoh-eitc-two-children/renter",
+      "view": "aligned",
+      "finding": "vt-rent",
+      "line": "vt_renter_credit",
+      "modeled": 2112,
+      "replacement": "review-rent",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/renter/vt_renter_credit.py#L53",
+      "publisher": {
+        "file": "p4-ne-vt-housing-law.txt",
+        "line": "12.5 percent of fair market rent"
+      },
+      "calculation": "2027 RCC-146, income 16529, 3 exemptions. Addison 1761 × 1.5 = 2641.5000.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/hoh-eitc-two-children/renter",
+      "view": "statewide",
+      "finding": "vt-rent",
+      "line": "vt_renter_credit",
+      "modeled": 2112,
+      "replacement": "review-weighted",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/renter/vt_renter_credit.py#L53",
+      "publisher": {
+        "file": "p4-ne-vt-housing-law.txt",
+        "line": "12.5 percent of fair market rent"
+      },
+      "calculation": "2027 RCC-146, income 16529, 3 exemptions. Sum the 14 county awards after phaseout and $3250 cap, each weighted by residents / 644663. Result 2772.8647.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/hoh-child-care/owner",
+      "view": "aligned",
+      "finding": "vt-care",
+      "line": "state_refundable_credits",
+      "modeled": 2576.2173,
+      "replacement": "review-refund",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/cdcc/vt_cdcc.py#L27",
+      "publisher": {
+        "file": "p4-ne-fix-vt-care-law.txt",
+        "line": "72 percent"
+      },
+      "calculation": "Form 2441 line 11 is min(3000 × 40%, 1038). IN-112 rounds 72% to 747. Add 1000 and 38% × (4427 − 15.98% × (34529 − 23890)) for 2783.2174, excluding RCC-146.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/hoh-child-care/owner",
+      "view": "statewide",
+      "finding": "vt-care",
+      "line": "state_refundable_credits",
+      "modeled": 2576.2173,
+      "replacement": "review-refund",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/cdcc/vt_cdcc.py#L27",
+      "publisher": {
+        "file": "p4-ne-fix-vt-care-law.txt",
+        "line": "72 percent"
+      },
+      "calculation": "Form 2441 line 11 is min(3000 × 40%, 1038). IN-112 rounds 72% to 747. Add 1000 and 38% × (4427 − 15.98% × (34529 − 23890)) for 2783.2174, excluding RCC-146.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/hoh-child-care/renter",
+      "view": "aligned",
+      "finding": "vt-rent",
+      "line": "vt_renter_credit",
+      "modeled": 1347,
+      "replacement": "review-rent",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/renter/vt_renter_credit.py#L53",
+      "publisher": {
+        "file": "p4-ne-vt-housing-law.txt",
+        "line": "12.5 percent of fair market rent"
+      },
+      "calculation": "2027 RCC-146, income 34529, 2 exemptions. Addison 1438 × 1.5 × (59930 − 34529) / (59930 − 27650) = 1697.3345.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/hoh-child-care/renter",
+      "view": "aligned",
+      "finding": "vt-care",
+      "line": "state_refundable_credits",
+      "modeled": 2576.2173,
+      "replacement": "review-refund",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/cdcc/vt_cdcc.py#L27",
+      "publisher": {
+        "file": "p4-ne-fix-vt-care-law.txt",
+        "line": "72 percent"
+      },
+      "calculation": "Form 2441 line 11 is min(3000 × 40%, 1038). IN-112 rounds 72% to 747. Add 1000 and 38% × (4427 − 15.98% × (34529 − 23890)) for 2783.2174, excluding RCC-146.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/hoh-child-care/renter",
+      "view": "statewide",
+      "finding": "vt-rent",
+      "line": "vt_renter_credit",
+      "modeled": 1347,
+      "replacement": "review-weighted",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/renter/vt_renter_credit.py#L53",
+      "publisher": {
+        "file": "p4-ne-vt-housing-law.txt",
+        "line": "12.5 percent of fair market rent"
+      },
+      "calculation": "2027 RCC-146, income 34529, 2 exemptions. Sum the 14 county awards after phaseout and $3250 cap, each weighted by residents / 644663. Result 1805.1418.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/hoh-child-care/renter",
+      "view": "statewide",
+      "finding": "vt-care",
+      "line": "state_refundable_credits",
+      "modeled": 2576.2173,
+      "replacement": "review-refund",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/cdcc/vt_cdcc.py#L27",
+      "publisher": {
+        "file": "p4-ne-fix-vt-care-law.txt",
+        "line": "72 percent"
+      },
+      "calculation": "Form 2441 line 11 is min(3000 × 40%, 1038). IN-112 rounds 72% to 747. Add 1000 and 38% × (4427 − 15.98% × (34529 − 23890)) for 2783.2174, excluding RCC-146.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/mfj-child-care/owner",
+      "view": "aligned",
+      "finding": "vt-care",
+      "line": "state_refundable_credits",
+      "modeled": 2864,
+      "replacement": "review-refund",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/cdcc/vt_cdcc.py#L27",
+      "publisher": {
+        "file": "p4-ne-fix-vt-care-law.txt",
+        "line": "72 percent"
+      },
+      "calculation": "Form 2441 line 11 allows 6000 × 35% = 2100. IN-112 gives 72% × 2100 = 1512. Add 2 × 1000 and zero EIC for 3512.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/mfj-child-care/owner",
+      "view": "statewide",
+      "finding": "vt-care",
+      "line": "state_refundable_credits",
+      "modeled": 2864,
+      "replacement": "review-refund",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/cdcc/vt_cdcc.py#L27",
+      "publisher": {
+        "file": "p4-ne-fix-vt-care-law.txt",
+        "line": "72 percent"
+      },
+      "calculation": "Form 2441 line 11 allows 6000 × 35% = 2100. IN-112 gives 72% × 2100 = 1512. Add 2 × 1000 and zero EIC for 3512.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/mfj-child-care/renter",
+      "view": "aligned",
+      "finding": "vt-care",
+      "line": "state_refundable_credits",
+      "modeled": 2864,
+      "replacement": "review-refund",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/cdcc/vt_cdcc.py#L27",
+      "publisher": {
+        "file": "p4-ne-fix-vt-care-law.txt",
+        "line": "72 percent"
+      },
+      "calculation": "Form 2441 line 11 allows 6000 × 35% = 2100. IN-112 gives 72% × 2100 = 1512. Add 2 × 1000 and zero EIC for 3512.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/mfj-child-care/renter",
+      "view": "statewide",
+      "finding": "vt-care",
+      "line": "state_refundable_credits",
+      "modeled": 2864,
+      "replacement": "review-refund",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/cdcc/vt_cdcc.py#L27",
+      "publisher": {
+        "file": "p4-ne-fix-vt-care-law.txt",
+        "line": "72 percent"
+      },
+      "calculation": "Form 2441 line 11 allows 6000 × 35% = 2100. IN-112 gives 72% × 2100 = 1512. Add 2 × 1000 and zero EIC for 3512.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/mfj-eitc-two-children/renter",
+      "view": "aligned",
+      "finding": "vt-rent",
+      "line": "vt_renter_credit",
+      "modeled": 2394,
+      "replacement": "review-rent",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/renter/vt_renter_credit.py#L53",
+      "publisher": {
+        "file": "p4-ne-vt-housing-law.txt",
+        "line": "12.5 percent of fair market rent"
+      },
+      "calculation": "2027 RCC-146, income 20529, 4 exemptions. Addison 2117 × 1.5 = 3175.5000.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/mfj-eitc-two-children/renter",
+      "view": "statewide",
+      "finding": "vt-rent",
+      "line": "vt_renter_credit",
+      "modeled": 2394,
+      "replacement": "review-weighted",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/renter/vt_renter_credit.py#L53",
+      "publisher": {
+        "file": "p4-ne-vt-housing-law.txt",
+        "line": "12.5 percent of fair market rent"
+      },
+      "calculation": "2027 RCC-146, income 20529, 4 exemptions. Sum the 14 county awards after phaseout and $3250 cap, each weighted by residents / 644663. Result 3006.6320.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/single-senior-retired/renter",
+      "view": "aligned",
+      "finding": "vt-rent",
+      "line": "vt_renter_credit",
+      "modeled": 650,
+      "replacement": "review-rent",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/renter/vt_renter_credit.py#L53",
+      "publisher": {
+        "file": "p4-ne-vt-housing-law.txt",
+        "line": "12.5 percent of fair market rent"
+      },
+      "calculation": "2027 RCC-146, income 38875, 1 exemption. Addison 1124 × 1.5 × (52455 − 38875) / (52455 − 24200) = 810.3302.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/single-senior-retired/renter",
+      "view": "statewide",
+      "finding": "vt-rent",
+      "line": "vt_renter_credit",
+      "modeled": 650,
+      "replacement": "review-weighted",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/renter/vt_renter_credit.py#L53",
+      "publisher": {
+        "file": "p4-ne-vt-housing-law.txt",
+        "line": "12.5 percent of fair market rent"
+      },
+      "calculation": "2027 RCC-146, income 38875, 1 exemption. Sum the 14 county awards after phaseout and $3250 cap, each weighted by residents / 644663. Result 853.3854.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    },
+    {
+      "id": "VT/mfj-senior-retired/renter",
+      "view": "statewide",
+      "finding": "vt-rent",
+      "line": "vt_renter_credit",
+      "modeled": 0,
+      "replacement": "review-weighted",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/vt/tax/income/credits/renter/vt_renter_credit.py#L53",
+      "publisher": {
+        "file": "p4-ne-vt-housing-law.txt",
+        "line": "12.5 percent of fair market rent"
+      },
+      "calculation": "2027 RCC-146, income 62775, 2 exemptions. Only Chittenden qualifies. 2140 × 1.5 × 2095 / 34920 × 169115 / 644663 = 50.5201.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/966#issuecomment-7797904977"
+    }
+  ],
+  "digest": "03b4f82a650dbb110392d2a982dc60ec60c9dd1f52b9e6a3155d2762ecd33f20",
+  "probes": [
+    {
+      "id": "VT/single/owner",
+      "source": {
+        "file": "p4-ne-vt-ccc-pdf.txt",
+        "line": "not more than 0.11%"
+      },
+      "calculation": "4819.3599 + 1510.1130 + 3616.3359 + 845.7560 + 64.1608 + 534.6300 + 4980.7405 + 96.8036 + 165.1131",
+      "signedUSD": 16633.0128
+    },
+    {
+      "id": "VT/hoh-child-care/renter",
+      "source": {
+        "file": "p4-ne-vt-housing-law.txt",
+        "line": "12.5 percent of fair market rent"
+      },
+      "calculation": "−4426.8877 − 2176.5957 − (2783.2174 − 2576.2173) − 1697.3345 + 2140.7979 + 500.6705 + 37.9819 + 486.7050 + 96.8036 + 165.1131",
+      "signedUSD": -5079.746
+    }
+  ]
+}
