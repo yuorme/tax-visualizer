@@ -1,0 +1,1736 @@
+{
+  "year": 2026,
+  "state": "NY",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "p736-policyengine",
+  "hand": "hand.csv",
+  "supplement": "supplement.csv",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "New York | 2 | 4.00%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Infer spending from the prior IRS cell.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "New York | 4.00% | 40 | 4.54%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply January population weights.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-ne-ny-sales.txt",
+      "line": "state rate (currently 4%)"
+    },
+    {
+      "fields": [
+        "sales",
+        "ny-agi",
+        "federal-agi",
+        "federal-social-security",
+        "federal-medicare",
+        "federal-additional-medicare"
+      ],
+      "file": "p4-fed-kff.txt",
+      "line": "covered workers are $1,672 for single",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the national worker share unless overridden.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "sales",
+        "ny-agi",
+        "federal-agi",
+        "federal-social-security",
+        "federal-medicare",
+        "federal-additional-medicare"
+      ],
+      "file": "p4-fed-irs-fringe.txt",
+      "line": "an opportunity to receive qualified benefits on a pre-tax"
+    },
+    {
+      "fields": ["property", "ny-real-property-credit"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US36|470900|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2025 ACS median times tax/value for owners, monthly gross rent for renters.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property", "ny-real-property-credit"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US36|33388878200|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2025 ACS median times tax/value for owners, monthly gross rent for renters.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property", "ny-real-property-credit"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US36|2737130199700|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2025 ACS median times tax/value for owners, monthly gross rent for renters.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property", "ny-real-property-credit"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US36|1704|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2025 ACS median times tax/value for owners, monthly gross rent for renters.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property", "ny-star"],
+      "file": "p858-ny-senior.txt",
+      "line": "by as much as 50%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the approved p858 parcel and rates with the senior exemption on both levies.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property", "ny-star"],
+      "file": "p858-ny-star.txt",
+      "line": "For 2026 benefits: $110,750",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the p858 approved $1,000 reduction on the school bill once.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ny-star"],
+      "file": "p4-ne-ny-star.txt",
+      "line": "based on the first $30,000",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Ordinary ACS bill treated as net.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ny-real-property-credit"],
+      "file": "p736-ny-claims.txt",
+      "line": "FAGI limit 18,000"
+    },
+    {
+      "fields": ["ny-real-property-credit"],
+      "file": "p4-ne-ny-it214-form-2025.txt",
+      "line": "50% (0.5) of line 11",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Check even the lowest carried rent fraction against the published $450 limit.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "New York | 6,074",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2024 light-duty travel per licensed driver per adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "New York | 0.17 | 60.72"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "New York | 0.16 | 74.73"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "12,314,191 | 12,439,380"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 9.1",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Weight Canadian gasoline car and light truck efficiency by travel.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "3.785 411 784"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "1.609 344 kilometers"
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-ne-ny-fuel-2026.txt",
+      "line": "0.2385 - includes the rates"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "42 gallons comprise a barrel"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "$0.0950/bbl plus a surcharge of $0.0425/bbl",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Allocate the spill fees per gallon. Exclude general sales from fuel.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-ne-ny-spill.txt",
+      "line": "9.5 cents per barrel",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the two license fees.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment"
+      ],
+      "file": "p858-ny-it201i.txt",
+      "line": "New York City, and Yonkers income tax"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment"
+      ],
+      "file": "p858-ny-it215.txt",
+      "line": "New York City residents must complete Worksheet C"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment"
+      ],
+      "file": "p4-ne-ny-estimated-2026.txt",
+      "line": "50,000 ................ 1,813 plus 3.876%"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment"
+      ],
+      "file": "p4-ne-ny-estimated-2026.txt",
+      "line": "All others with incomes* of $250,000 or less enter 63"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment"
+      ],
+      "file": "p4-ne-ny-estimated-2026.txt",
+      "line": "12,000 500,000 $ 21 plus .228%"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment"
+      ],
+      "file": "p4-ne-ny-estimated-2026.txt",
+      "line": "The current rate for Yonkers is 16.75%"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment"
+      ],
+      "file": "p4-ne-ny-population-2025.txt",
+      "line": ",8584629",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Scale the net $75,000 resident benchmark using Vintage 2025 populations.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment"
+      ],
+      "file": "p4-ne-ny-population-2025.txt",
+      "line": ",212603",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Scale the net $75,000 resident benchmark using Vintage 2025 populations.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment"
+      ],
+      "file": "p4-ne-ny-population-2025.txt",
+      "line": ",20002427",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Scale the net $75,000 resident benchmark using Vintage 2025 populations.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "ny-paid-family-leave",
+        "no-db",
+        "default-no-db",
+        "no-pfl",
+        "default-no-pfl",
+        "neither",
+        "default-neither"
+      ],
+      "file": "p4-ne-ny-pfl-examples-2026.txt",
+      "line": "0.432 % of their gross wages"
+    },
+    {
+      "fields": ["ny-disability", "no-db", "default-no-db", "no-pfl", "default-no-pfl", "neither", "default-neither"],
+      "file": "p4-ne-ny-disability.txt",
+      "line": "no more than 60 cents a week",
+      "estimate": {
+        "estimated": true,
+        "derivation": "P7 uses 52 equal weeks and maximum employee contributions.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["no-db", "default-no-db", "no-pfl", "default-no-pfl", "neither", "default-neither"],
+      "file": "p736-ny-claims.txt",
+      "line": "Collection is optional",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Test zero collection at fixed gross pay.",
+        "issue": 700
+      }
+    },
+    {
+      "fields": ["ny-ui"],
+      "file": "p584-dol-ui.txt",
+      "line": "UI taxes by employees (Alaska, New Jersey, and Pennsylvania)",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the employee UI inventory for private workers.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "paid-no-db",
+        "default-paid-no-db",
+        "paid-no-pfl",
+        "default-paid-no-pfl",
+        "paid-neither",
+        "default-paid-neither"
+      ],
+      "file": "p414-mn-paid-leave-federal.txt",
+      "line": "approved private plan",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Hold worker costs fixed and exclude specified remittances from deductions.",
+        "issue": 700
+      }
+    },
+    {
+      "fields": ["state-payment", "default-state-payment", "line5a", "default-line5a", "salt", "default-salt"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "New York Nonoccupational Disability Benefit Fund",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Estimate state payment from the preliminary return and applicable plan payments.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state-payment", "default-state-payment", "line5a", "default-line5a", "salt", "default-salt"],
+      "file": "p414-mn-paid-leave-federal.txt",
+      "line": "are employee payments of State income tax"
+    },
+    {
+      "fields": ["state-payment", "default-state-payment", "line5a", "default-line5a", "salt", "default-salt"],
+      "file": "p4-sc-irs-salt-2026.txt",
+      "line": "the limit is $40,400"
+    },
+    {
+      "fields": [
+        "ny-deduction",
+        "default-ny-deduction",
+        "state-income",
+        "default-state-income",
+        "carried-income",
+        "default-carried-income",
+        "limit-408850-fixed",
+        "limit-408850-deduction",
+        "limit-408850-payment",
+        "limit-408850-net",
+        "limit-408850-federal",
+        "limit-418350-fixed",
+        "limit-418350-deduction",
+        "limit-418350-payment",
+        "limit-418350-net",
+        "limit-418350-federal",
+        "limit-419700-fixed",
+        "limit-419700-deduction",
+        "limit-419700-payment",
+        "limit-419700-net",
+        "limit-419700-federal",
+        "default-limit-408850-fixed",
+        "default-limit-408850-deduction",
+        "default-limit-408850-payment",
+        "default-limit-408850-net",
+        "default-limit-408850-federal",
+        "default-limit-418350-fixed",
+        "default-limit-418350-deduction",
+        "default-limit-418350-payment",
+        "default-limit-418350-net",
+        "default-limit-418350-federal",
+        "default-limit-419700-fixed",
+        "default-limit-419700-deduction",
+        "default-limit-419700-payment",
+        "default-limit-419700-net",
+        "default-limit-419700-federal",
+        "review-ny-it196"
+      ],
+      "file": "p4-ne-ny-estimated-2026.txt",
+      "line": "New York State tax rates"
+    },
+    {
+      "fields": [
+        "ny-deduction",
+        "default-ny-deduction",
+        "state-income",
+        "default-state-income",
+        "carried-income",
+        "default-carried-income",
+        "limit-408850-fixed",
+        "limit-408850-deduction",
+        "limit-408850-payment",
+        "limit-408850-net",
+        "limit-408850-federal",
+        "limit-418350-fixed",
+        "limit-418350-deduction",
+        "limit-418350-payment",
+        "limit-418350-net",
+        "limit-418350-federal",
+        "limit-419700-fixed",
+        "limit-419700-deduction",
+        "limit-419700-payment",
+        "limit-419700-net",
+        "limit-419700-federal",
+        "default-limit-408850-fixed",
+        "default-limit-408850-deduction",
+        "default-limit-408850-payment",
+        "default-limit-408850-net",
+        "default-limit-408850-federal",
+        "default-limit-418350-fixed",
+        "default-limit-418350-deduction",
+        "default-limit-418350-payment",
+        "default-limit-418350-net",
+        "default-limit-418350-federal",
+        "default-limit-419700-fixed",
+        "default-limit-419700-deduction",
+        "default-limit-419700-payment",
+        "default-limit-419700-net",
+        "default-limit-419700-federal",
+        "review-ny-it196"
+      ],
+      "file": "p4-ne-ny-estimated-2026.txt",
+      "line": "Line 2 – To determine your standard deduction"
+    },
+    {
+      "fields": [
+        "ny-deduction",
+        "default-ny-deduction",
+        "state-income",
+        "default-state-income",
+        "carried-income",
+        "default-carried-income",
+        "limit-408850-fixed",
+        "limit-408850-deduction",
+        "limit-408850-payment",
+        "limit-408850-net",
+        "limit-408850-federal",
+        "limit-418350-fixed",
+        "limit-418350-deduction",
+        "limit-418350-payment",
+        "limit-418350-net",
+        "limit-418350-federal",
+        "limit-419700-fixed",
+        "limit-419700-deduction",
+        "limit-419700-payment",
+        "limit-419700-net",
+        "limit-419700-federal",
+        "default-limit-408850-fixed",
+        "default-limit-408850-deduction",
+        "default-limit-408850-payment",
+        "default-limit-408850-net",
+        "default-limit-408850-federal",
+        "default-limit-418350-fixed",
+        "default-limit-418350-deduction",
+        "default-limit-418350-payment",
+        "default-limit-418350-net",
+        "default-limit-418350-federal",
+        "default-limit-419700-fixed",
+        "default-limit-419700-deduction",
+        "default-limit-419700-payment",
+        "default-limit-419700-net",
+        "default-limit-419700-federal",
+        "review-ny-it196"
+      ],
+      "file": "p736-ny-itemized.txt",
+      "line": "Lines 16-18 use federal"
+    },
+    {
+      "fields": [
+        "ny-deduction",
+        "default-ny-deduction",
+        "state-income",
+        "default-state-income",
+        "carried-income",
+        "default-carried-income",
+        "limit-408850-fixed",
+        "limit-408850-deduction",
+        "limit-408850-payment",
+        "limit-408850-net",
+        "limit-408850-federal",
+        "limit-418350-fixed",
+        "limit-418350-deduction",
+        "limit-418350-payment",
+        "limit-418350-net",
+        "limit-418350-federal",
+        "limit-419700-fixed",
+        "limit-419700-deduction",
+        "limit-419700-payment",
+        "limit-419700-net",
+        "limit-419700-federal",
+        "default-limit-408850-fixed",
+        "default-limit-408850-deduction",
+        "default-limit-408850-payment",
+        "default-limit-408850-net",
+        "default-limit-408850-federal",
+        "default-limit-418350-fixed",
+        "default-limit-418350-deduction",
+        "default-limit-418350-payment",
+        "default-limit-418350-net",
+        "default-limit-418350-federal",
+        "default-limit-419700-fixed",
+        "default-limit-419700-deduction",
+        "default-limit-419700-payment",
+        "default-limit-419700-net",
+        "default-limit-419700-federal",
+        "review-ny-it196"
+      ],
+      "file": "p4-ne-ny-estimated-2026.txt",
+      "line": "Multiply $1,000 by the number of dependents"
+    },
+    {
+      "fields": [
+        "ny-deduction",
+        "default-ny-deduction",
+        "state-income",
+        "default-state-income",
+        "carried-income",
+        "default-carried-income",
+        "limit-408850-fixed",
+        "limit-408850-deduction",
+        "limit-408850-payment",
+        "limit-408850-net",
+        "limit-408850-federal",
+        "limit-418350-fixed",
+        "limit-418350-deduction",
+        "limit-418350-payment",
+        "limit-418350-net",
+        "limit-418350-federal",
+        "limit-419700-fixed",
+        "limit-419700-deduction",
+        "limit-419700-payment",
+        "limit-419700-net",
+        "limit-419700-federal",
+        "default-limit-408850-fixed",
+        "default-limit-408850-deduction",
+        "default-limit-408850-payment",
+        "default-limit-408850-net",
+        "default-limit-408850-federal",
+        "default-limit-418350-fixed",
+        "default-limit-418350-deduction",
+        "default-limit-418350-payment",
+        "default-limit-418350-net",
+        "default-limit-418350-federal",
+        "default-limit-419700-fixed",
+        "default-limit-419700-deduction",
+        "default-limit-419700-payment",
+        "default-limit-419700-net",
+        "default-limit-419700-federal",
+        "review-ny-it196"
+      ],
+      "file": "p4-ne-ny-estimated-2026.txt",
+      "line": "Tax computation worksheet 3"
+    },
+    {
+      "fields": [
+        "ny-deduction",
+        "default-ny-deduction",
+        "state-income",
+        "default-state-income",
+        "carried-income",
+        "default-carried-income",
+        "limit-408850-fixed",
+        "limit-408850-deduction",
+        "limit-408850-payment",
+        "limit-408850-net",
+        "limit-408850-federal",
+        "limit-418350-fixed",
+        "limit-418350-deduction",
+        "limit-418350-payment",
+        "limit-418350-net",
+        "limit-418350-federal",
+        "limit-419700-fixed",
+        "limit-419700-deduction",
+        "limit-419700-payment",
+        "limit-419700-net",
+        "limit-419700-federal",
+        "default-limit-408850-fixed",
+        "default-limit-408850-deduction",
+        "default-limit-408850-payment",
+        "default-limit-408850-net",
+        "default-limit-408850-federal",
+        "default-limit-418350-fixed",
+        "default-limit-418350-deduction",
+        "default-limit-418350-payment",
+        "default-limit-418350-net",
+        "default-limit-418350-federal",
+        "default-limit-419700-fixed",
+        "default-limit-419700-deduction",
+        "default-limit-419700-payment",
+        "default-limit-419700-net",
+        "default-limit-419700-federal",
+        "review-ny-it196"
+      ],
+      "file": "p4-ne-ny-estimated-2026.txt",
+      "line": "Tax computation worksheet 8"
+    },
+    {
+      "fields": [
+        "ny-deduction",
+        "default-ny-deduction",
+        "state-income",
+        "default-state-income",
+        "carried-income",
+        "default-carried-income",
+        "review-ny-it196"
+      ],
+      "file": "p858-ny-it201i.txt",
+      "line": "line 38 is $65,000 or more"
+    },
+    {
+      "fields": [
+        "ny-deduction",
+        "default-ny-deduction",
+        "state-income",
+        "default-state-income",
+        "carried-income",
+        "default-carried-income"
+      ],
+      "file": "p858-ny-table.txt",
+      "line": "38,950 | 39,000 | 1,940 | 1,772"
+    },
+    {
+      "fields": [
+        "ny-deduction",
+        "default-ny-deduction",
+        "state-income",
+        "default-state-income",
+        "carried-income",
+        "default-carried-income",
+        "limit-408850-fixed",
+        "limit-408850-deduction",
+        "limit-408850-payment",
+        "limit-408850-net",
+        "limit-408850-federal",
+        "limit-418350-fixed",
+        "limit-418350-deduction",
+        "limit-418350-payment",
+        "limit-418350-net",
+        "limit-418350-federal",
+        "limit-419700-fixed",
+        "limit-419700-deduction",
+        "limit-419700-payment",
+        "limit-419700-net",
+        "limit-419700-federal",
+        "default-limit-408850-fixed",
+        "default-limit-408850-deduction",
+        "default-limit-408850-payment",
+        "default-limit-408850-net",
+        "default-limit-408850-federal",
+        "default-limit-418350-fixed",
+        "default-limit-418350-deduction",
+        "default-limit-418350-payment",
+        "default-limit-418350-net",
+        "default-limit-418350-federal",
+        "default-limit-419700-fixed",
+        "default-limit-419700-deduction",
+        "default-limit-419700-payment",
+        "default-limit-419700-net",
+        "default-limit-419700-federal",
+        "review-ny-it196"
+      ],
+      "file": "p4-ne-ny-itemized-2025.txt",
+      "line": "6 Enter $408,850",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry line 40 only for the baseline scenario.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "ny-deduction",
+        "default-ny-deduction",
+        "state-income",
+        "default-state-income",
+        "carried-income",
+        "default-carried-income",
+        "limit-408850-fixed",
+        "limit-408850-deduction",
+        "limit-408850-payment",
+        "limit-408850-net",
+        "limit-408850-federal",
+        "limit-418350-fixed",
+        "limit-418350-deduction",
+        "limit-418350-payment",
+        "limit-418350-net",
+        "limit-418350-federal",
+        "limit-419700-fixed",
+        "limit-419700-deduction",
+        "limit-419700-payment",
+        "limit-419700-net",
+        "limit-419700-federal",
+        "default-limit-408850-fixed",
+        "default-limit-408850-deduction",
+        "default-limit-408850-payment",
+        "default-limit-408850-net",
+        "default-limit-408850-federal",
+        "default-limit-418350-fixed",
+        "default-limit-418350-deduction",
+        "default-limit-418350-payment",
+        "default-limit-418350-net",
+        "default-limit-418350-federal",
+        "default-limit-419700-fixed",
+        "default-limit-419700-deduction",
+        "default-limit-419700-payment",
+        "default-limit-419700-net",
+        "default-limit-419700-federal",
+        "review-ny-it196"
+      ],
+      "file": "p4-ne-ny-itemized-2025.txt",
+      "line": "3 Divide line 1 by line 2 and round to the fourth decimal place"
+    },
+    {
+      "fields": [
+        "ny-deduction",
+        "default-ny-deduction",
+        "state-income",
+        "default-state-income",
+        "carried-income",
+        "default-carried-income",
+        "limit-408850-fixed",
+        "limit-408850-deduction",
+        "limit-408850-payment",
+        "limit-408850-net",
+        "limit-408850-federal",
+        "limit-418350-fixed",
+        "limit-418350-deduction",
+        "limit-418350-payment",
+        "limit-418350-net",
+        "limit-418350-federal",
+        "limit-419700-fixed",
+        "limit-419700-deduction",
+        "limit-419700-payment",
+        "limit-419700-net",
+        "limit-419700-federal",
+        "default-limit-408850-fixed",
+        "default-limit-408850-deduction",
+        "default-limit-408850-payment",
+        "default-limit-408850-net",
+        "default-limit-408850-federal",
+        "default-limit-418350-fixed",
+        "default-limit-418350-deduction",
+        "default-limit-418350-payment",
+        "default-limit-418350-net",
+        "default-limit-418350-federal",
+        "default-limit-419700-fixed",
+        "default-limit-419700-deduction",
+        "default-limit-419700-payment",
+        "default-limit-419700-net",
+        "default-limit-419700-federal",
+        "review-ny-it196"
+      ],
+      "file": "p4-ne-ny-itemized-2025.txt",
+      "line": "6 Enter 25% (.25) of line 45"
+    },
+    {
+      "fields": [
+        "ny-deduction",
+        "default-ny-deduction",
+        "state-income",
+        "default-state-income",
+        "carried-income",
+        "default-carried-income",
+        "limit-408850-fixed",
+        "limit-408850-deduction",
+        "limit-408850-payment",
+        "limit-408850-net",
+        "limit-408850-federal",
+        "limit-418350-fixed",
+        "limit-418350-deduction",
+        "limit-418350-payment",
+        "limit-418350-net",
+        "limit-418350-federal",
+        "limit-419700-fixed",
+        "limit-419700-deduction",
+        "limit-419700-payment",
+        "limit-419700-net",
+        "limit-419700-federal",
+        "default-limit-408850-fixed",
+        "default-limit-408850-deduction",
+        "default-limit-408850-payment",
+        "default-limit-408850-net",
+        "default-limit-408850-federal",
+        "default-limit-418350-fixed",
+        "default-limit-418350-deduction",
+        "default-limit-418350-payment",
+        "default-limit-418350-net",
+        "default-limit-418350-federal",
+        "default-limit-419700-fixed",
+        "default-limit-419700-deduction",
+        "default-limit-419700-payment",
+        "default-limit-419700-net",
+        "default-limit-419700-federal",
+        "review-ny-it196"
+      ],
+      "file": "p736-ny-itemized.txt",
+      "line": "qualifying surviving spouse 419,700",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Cross-check the indexed §68 amount and line 41 method against the 2026 city-period instructions pending the resident form.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "ny-deduction",
+        "default-ny-deduction",
+        "state-income",
+        "default-state-income",
+        "carried-income",
+        "default-carried-income",
+        "limit-408850-fixed",
+        "limit-408850-deduction",
+        "limit-408850-payment",
+        "limit-408850-net",
+        "limit-408850-federal",
+        "limit-418350-fixed",
+        "limit-418350-deduction",
+        "limit-418350-payment",
+        "limit-418350-net",
+        "limit-418350-federal",
+        "limit-419700-fixed",
+        "limit-419700-deduction",
+        "limit-419700-payment",
+        "limit-419700-net",
+        "limit-419700-federal",
+        "default-limit-408850-fixed",
+        "default-limit-408850-deduction",
+        "default-limit-408850-payment",
+        "default-limit-408850-net",
+        "default-limit-408850-federal",
+        "default-limit-418350-fixed",
+        "default-limit-418350-deduction",
+        "default-limit-418350-payment",
+        "default-limit-418350-net",
+        "default-limit-418350-federal",
+        "default-limit-419700-fixed",
+        "default-limit-419700-deduction",
+        "default-limit-419700-payment",
+        "default-limit-419700-net",
+        "default-limit-419700-federal",
+        "schedule-1a",
+        "default-schedule-1a",
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed",
+        "review-ny-it196",
+        "regular",
+        "default-regular",
+        "carried-signed",
+        "default-carried-signed"
+      ],
+      "file": "p4-fed-usc-170.txt",
+      "line": "0.5 percent of the taxpayer’s contribution base"
+    },
+    {
+      "fields": ["ny-agi"],
+      "file": "p858-ny-form.txt",
+      "line": "Taxable amount of Social Security benefits (from line 15)"
+    },
+    {
+      "fields": ["ny-agi"],
+      "file": "p858-ny-it201i.txt",
+      "line": "59½ or older before January 1, 2026"
+    },
+    {
+      "fields": ["federal-agi"],
+      "file": "p791-irs-915.txt",
+      "line": "Married filing jointly, enter $32,000"
+    },
+    {
+      "fields": ["ny-household"],
+      "file": "p858-ny-it201i.txt",
+      "line": "7,000 | 20,000 | 45"
+    },
+    {
+      "fields": ["ny-household"],
+      "file": "p858-ny-it201i.txt",
+      "line": "20,000 | 25,000 | 40"
+    },
+    {
+      "fields": ["ny-household"],
+      "file": "p858-ny-it201i.txt",
+      "line": "7,000 | 20,000 | 60 | 75 | 90"
+    },
+    {
+      "fields": ["ny-household"],
+      "file": "p858-ny-it201i.txt",
+      "line": "20,000 | 22,000 | 60 | 70 | 80 | 90"
+    },
+    {
+      "fields": ["ny-earned-income", "state-refund"],
+      "file": "p858-ny-it215.txt",
+      "line": "rate 30% (0.30)"
+    },
+    {
+      "fields": ["ny-earned-income", "state-refund"],
+      "file": "p858-ny-it215.txt",
+      "line": "16 Allowable New York State earned income credit"
+    },
+    {
+      "fields": ["federal-eic"],
+      "file": "p736-ok-tables.txt",
+      "line": "13,300 13,350"
+    },
+    {
+      "fields": ["federal-eic"],
+      "file": "p736-ok-tables.txt",
+      "line": "16,500 16,550"
+    },
+    {
+      "fields": ["federal-eic"],
+      "file": "p736-ok-tables.txt",
+      "line": "20,500 20,550"
+    },
+    {
+      "fields": ["federal-eic"],
+      "file": "p736-ok-tables.txt",
+      "line": "34,500 34,550"
+    },
+    {
+      "fields": ["federal-eic"],
+      "file": "p736-ok-tables.txt",
+      "line": "47,500 47,550"
+    },
+    {
+      "fields": ["federal-eic"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$58,863 $65,899 $70,244 $26,820"
+    },
+    {
+      "fields": ["federal-eic"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$51,593 $58,629 $62,974 $19,540"
+    },
+    {
+      "fields": ["ny-empire-child", "state-refund"],
+      "file": "p736-ny-claims.txt",
+      "line": "Lines 6-9. Drop federal AGI"
+    },
+    {
+      "fields": [
+        "ny-dependent-care-2026",
+        "nyc-dependent-care-inventory",
+        "no-ny-care",
+        "default-no-ny-care",
+        "no-care",
+        "default-no-care",
+        "only-7000",
+        "default-only-7000",
+        "only-5000",
+        "default-only-5000"
+      ],
+      "file": "p736-ny-claims.txt",
+      "line": "Lines 1-6. Limit the expense total"
+    },
+    {
+      "fields": [
+        "ny-dependent-care-2026",
+        "nyc-dependent-care-inventory",
+        "no-ny-care",
+        "default-no-ny-care",
+        "no-care",
+        "default-no-care",
+        "only-7000",
+        "default-only-7000",
+        "only-5000",
+        "default-only-5000"
+      ],
+      "file": "p736-ny-claims.txt",
+      "line": "Lines 7-10. NY AGI above 15,000"
+    },
+    {
+      "fields": [
+        "ny-dependent-care-2026",
+        "nyc-dependent-care-inventory",
+        "no-ny-care",
+        "default-no-ny-care",
+        "no-care",
+        "default-no-care",
+        "only-7000",
+        "default-only-7000",
+        "only-5000",
+        "default-only-5000"
+      ],
+      "file": "p736-ny-claims.txt",
+      "line": "requires city residence"
+    },
+    {
+      "fields": [
+        "federal-ctc",
+        "default-federal-ctc",
+        "federal-actc",
+        "default-federal-actc",
+        "federal-care",
+        "default-federal-care"
+      ],
+      "file": "p4-fed-usc-21.txt",
+      "line": "reduced (but not below 35 percent)"
+    },
+    {
+      "fields": [
+        "federal-ctc",
+        "default-federal-ctc",
+        "federal-actc",
+        "default-federal-actc",
+        "federal-care",
+        "default-federal-care"
+      ],
+      "file": "p4-fed-usc-24.txt",
+      "line": "threshold amount shall be $400,000"
+    },
+    {
+      "fields": [
+        "federal-ctc",
+        "default-federal-ctc",
+        "federal-actc",
+        "default-federal-actc",
+        "federal-care",
+        "default-federal-care"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "maximum amount of the credit allowed under § 24(a) is $2,200"
+    },
+    {
+      "fields": ["federal-social-security", "federal-medicare", "federal-additional-medicare"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "base limit is $184,500"
+    },
+    {
+      "fields": ["federal-social-security", "federal-medicare", "federal-additional-medicare"],
+      "file": "p4-fed-irs-medicare.txt",
+      "line": "The rate is 0.9 percent"
+    },
+    {
+      "fields": [
+        "schedule-1a",
+        "default-schedule-1a",
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed",
+        "regular",
+        "default-regular",
+        "carried-signed",
+        "default-carried-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$35,932 plus 24%"
+    },
+    {
+      "fields": [
+        "schedule-1a",
+        "default-schedule-1a",
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed",
+        "regular",
+        "default-regular",
+        "carried-signed",
+        "default-carried-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$17,966 plus 24%"
+    },
+    {
+      "fields": [
+        "schedule-1a",
+        "default-schedule-1a",
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed",
+        "regular",
+        "default-regular",
+        "carried-signed",
+        "default-carried-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$41,024 plus 32%"
+    },
+    {
+      "fields": [
+        "schedule-1a",
+        "default-schedule-1a",
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed",
+        "regular",
+        "default-regular",
+        "carried-signed",
+        "default-carried-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$58,448 plus 35%"
+    },
+    {
+      "fields": [
+        "schedule-1a",
+        "default-schedule-1a",
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed",
+        "regular",
+        "default-regular",
+        "carried-signed",
+        "default-carried-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$32,200"
+    },
+    {
+      "fields": [
+        "schedule-1a",
+        "default-schedule-1a",
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed",
+        "regular",
+        "default-regular",
+        "carried-signed",
+        "default-carried-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$16,100"
+    },
+    {
+      "fields": [
+        "schedule-1a",
+        "default-schedule-1a",
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed",
+        "regular",
+        "default-regular",
+        "carried-signed",
+        "default-carried-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$24,150"
+    },
+    {
+      "fields": [
+        "schedule-1a",
+        "default-schedule-1a",
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed",
+        "regular",
+        "default-regular",
+        "carried-signed",
+        "default-carried-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "aged or the blind is $1,650"
+    },
+    {
+      "fields": [
+        "schedule-1a",
+        "default-schedule-1a",
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed",
+        "regular",
+        "default-regular",
+        "carried-signed",
+        "default-carried-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "increased to $2,050"
+    },
+    {
+      "fields": [
+        "schedule-1a",
+        "default-schedule-1a",
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed",
+        "regular",
+        "default-regular",
+        "carried-signed",
+        "default-carried-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Surviving Spouses $140,200"
+    },
+    {
+      "fields": [
+        "schedule-1a",
+        "default-schedule-1a",
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed",
+        "regular",
+        "default-regular",
+        "carried-signed",
+        "default-carried-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Surviving Spouses) $90,100"
+    },
+    {
+      "fields": [
+        "schedule-1a",
+        "default-schedule-1a",
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed",
+        "regular",
+        "default-regular",
+        "carried-signed",
+        "default-carried-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "All Other Taxpayers $244,500"
+    },
+    {
+      "fields": [
+        "schedule-1a",
+        "default-schedule-1a",
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed",
+        "regular",
+        "default-regular",
+        "carried-signed",
+        "default-carried-signed"
+      ],
+      "file": "p4-fed-usc-163.txt",
+      "line": "any qualified residence interest"
+    },
+    {
+      "fields": [
+        "schedule-1a",
+        "default-schedule-1a",
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed",
+        "regular",
+        "default-regular",
+        "carried-signed",
+        "default-carried-signed"
+      ],
+      "file": "p4-fed-usc-55.txt",
+      "line": "26 percent of so much of the taxable excess"
+    },
+    {
+      "fields": [
+        "schedule-1a",
+        "default-schedule-1a",
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed",
+        "regular",
+        "default-regular",
+        "carried-signed",
+        "default-carried-signed"
+      ],
+      "file": "p672-schedule-1a.txt",
+      "line": "40 Multiply line 39 by 6%"
+    },
+    {
+      "fields": [
+        "schedule-1a",
+        "default-schedule-1a",
+        "federal-deduction",
+        "default-federal-deduction",
+        "federal-taxable",
+        "default-federal-taxable",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed",
+        "regular",
+        "default-regular",
+        "carried-signed",
+        "default-carried-signed"
+      ],
+      "file": "p672-tax-table.txt",
+      "line": "40,650 40,700 4,633 4,385"
+    },
+    {
+      "fields": [
+        "review-ny-it196",
+        "state-income",
+        "default-state-income",
+        "signed",
+        "default-signed",
+        "limit-419700-fixed",
+        "limit-419700-deduction",
+        "limit-419700-payment",
+        "limit-419700-net",
+        "default-limit-419700-fixed",
+        "default-limit-419700-deduction",
+        "default-limit-419700-payment",
+        "default-limit-419700-net"
+      ],
+      "file": "p736-ny-index.txt",
+      "line": "(c)(1) Remove the deduction attributable to income or general sales taxes."
+    },
+    {
+      "fields": [
+        "review-ny-it196",
+        "state-income",
+        "default-state-income",
+        "signed",
+        "default-signed",
+        "limit-419700-fixed",
+        "limit-419700-deduction",
+        "limit-419700-payment",
+        "limit-419700-net",
+        "default-limit-419700-fixed",
+        "default-limit-419700-deduction",
+        "default-limit-419700-payment",
+        "default-limit-419700-net"
+      ],
+      "file": "p736-ny-index.txt",
+      "line": "26 USC §68(a)-(d). Take the smaller of 3% of AGI above the applicable"
+    },
+    {
+      "fields": [
+        "review-ny-it196",
+        "state-income",
+        "default-state-income",
+        "signed",
+        "default-signed",
+        "limit-419700-fixed",
+        "limit-419700-deduction",
+        "limit-419700-payment",
+        "limit-419700-net",
+        "default-limit-419700-fixed",
+        "default-limit-419700-deduction",
+        "default-limit-419700-payment",
+        "default-limit-419700-net"
+      ],
+      "file": "p736-ny-index.txt",
+      "line": "26 USC §1(f)(3)-(6). Use the prior year's twelve-month average ending"
+    },
+    {
+      "fields": [
+        "review-ny-it196",
+        "state-income",
+        "default-state-income",
+        "signed",
+        "default-signed",
+        "limit-419700-fixed",
+        "limit-419700-deduction",
+        "limit-419700-payment",
+        "limit-419700-net",
+        "default-limit-419700-fixed",
+        "default-limit-419700-deduction",
+        "default-limit-419700-payment",
+        "default-limit-419700-net"
+      ],
+      "file": "p736-ny-index.txt",
+      "line": "2025 315.301 315.664 315.493 315.605",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Compute the pre-TCJA joint amount using the August 2025 and 2012 CPI-U sums and round down to $50.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "review-ny-it196",
+        "state-income",
+        "default-state-income",
+        "signed",
+        "default-signed",
+        "limit-419700-fixed",
+        "limit-419700-deduction",
+        "limit-419700-payment",
+        "limit-419700-net",
+        "default-limit-419700-fixed",
+        "default-limit-419700-deduction",
+        "default-limit-419700-payment",
+        "default-limit-419700-net"
+      ],
+      "file": "p736-ny-index.txt",
+      "line": "2012 226.889 226.421 226.230 225.672"
+    },
+    {
+      "fields": [
+        "carried-income",
+        "default-carried-income",
+        "carried-signed",
+        "default-carried-signed",
+        "state-payment",
+        "default-state-payment"
+      ],
+      "file": "p736-ny-index.txt",
+      "line": "2024 307.789 307.671 307.051 306.746",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Reproduce the 2025 threshold for the payment input and compare with indexed 2026 tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "limit-418350-fixed",
+        "limit-418350-deduction",
+        "limit-418350-payment",
+        "limit-418350-net",
+        "limit-418350-federal",
+        "default-limit-418350-fixed",
+        "default-limit-418350-deduction",
+        "default-limit-418350-payment",
+        "default-limit-418350-net",
+        "default-limit-418350-federal"
+      ],
+      "file": "p736-ny-index.txt",
+      "line": "Round the §68 increase down to $50",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Sensitivity only. Hold the PE projection in its pinned phase_out/start.yaml in place of statutory CPI-U, then apply the resident allocation.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "limit-408850-federal",
+        "limit-418350-federal",
+        "limit-419700-federal",
+        "default-limit-408850-federal",
+        "default-limit-418350-federal",
+        "default-limit-419700-federal"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$35,932 plus 24%"
+    },
+    {
+      "fields": ["ny-paid-family-leave", "ny-disability", "neither", "default-neither"],
+      "file": "p736-ny-index.txt",
+      "line": "A worker receiving or entitled to primary old-age benefits",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume no DB-130 waiver. Repeat without either worker cost.",
+        "issue": 700
+      }
+    },
+    {
+      "fields": ["ny-paid-family-leave", "state-payment", "default-state-payment"],
+      "file": "p736-ny-index.txt",
+      "line": "After-tax employee premiums",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use employee-funded state coverage with qualifying remittances on Schedule A.",
+        "issue": 700
+      }
+    },
+    {
+      "fields": ["federal-saver", "default-federal-saver"],
+      "file": "p4-fed-irs-savers.txt",
+      "line": "$60,375 $80,500 0.1 0.0 0.0"
+    },
+    {
+      "fields": ["federal-social-security", "federal-medicare", "federal-additional-medicare"],
+      "file": "p4-fed-irs-401k-treatment.txt",
+      "line": "withholding for Social Security and Medicare taxes"
+    },
+    {
+      "fields": ["federal-deduction", "default-federal-deduction"],
+      "file": "p4-fed-usc-213.txt",
+      "line": "7.5 percent of adjusted gross income"
+    },
+    {
+      "fields": ["federal-deduction", "default-federal-deduction"],
+      "file": "p4-fed-usc-170.txt",
+      "line": "$1,000 ($2,000 in the case of a joint return)"
+    },
+    {
+      "fields": ["ny-deduction", "default-ny-deduction"],
+      "file": "p4-ne-fix-ny-itemized-form.txt",
+      "line": "Multiply line 2 by 10% (0.10)",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the resident medical floor in the editor scenario.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Nevada | 5 | 6.85%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "The Nevada-home column uses the Nevada spending band.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US32|459400|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "For the column, use Nevada's median value with New York's effective rate on ordinary parcels.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Nevada | 2,487",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use Nevada resident driving quantities for the comparison column.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Nevada | 0.83 | 40.07"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Nevada | 1.53 | 54.17"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "2,256,437 | 2,307,542"
+    }
+  ],
+  "digest": "bb358febf3575d393dcf08a7f2585a259aecfe72edb5724f913672ff4458fef5",
+  "probes": [
+    {
+      "id": "NY/single-senior-retired/owner",
+      "source": {
+        "file": "p858-ny-star.txt",
+        "line": "For 2026 benefits: $110,750"
+      },
+      "calculation": "425 * 8.54 / 4 + 150000 * .025 - 1000 + 62.1208 + 81.6260",
+      "signedUSD": 3801.1218
+    }
+  ],
+  "findings": [
+    {
+      "id": "NY/mfj-high-itemizing/renter",
+      "view": "statewide",
+      "finding": "ny-it196-allocation",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/variables/gov/states/ny/tax/income/taxable_income/deductions/itemized/pre_tcja/ny_salt_deduction.py#L27",
+      "publisher": {
+        "file": "p736-ny-itemized.txt",
+        "line": "Worksheet 2 lines 1-8 use line 40 worksheet lines 9 and 3."
+      },
+      "calculation": "IT-196 at the identical $35,390 line 5 payment. PE omits that payment before the limit. Indexed §68 joint threshold $419,700 gives $685 on $63,177. Restore round(35,390 × 0.0108) = $382 on line 41. Deduct $27,484 less $6,871. IT-201 taxable $419,916, schedule $24,553 plus $4,211 recapture. No refund. Prior review reproduced the $419,700 scenario. New line approval and activation remain with #736.",
+      "modeled": 28786.2754,
+      "replacement": "review-ny-it196",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/949#issuecomment-7793237265"
+    }
+  ]
+}
