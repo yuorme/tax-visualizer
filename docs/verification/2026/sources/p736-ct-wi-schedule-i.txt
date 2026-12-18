@@ -1,0 +1,226 @@
+Title: 2026 I-128 Wisconsin Schedule I Instructions
+URL: https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleI-Inst.pdf
+Fetched: 2026-12-17
+SHA-256 of the original: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Publication date modified: 2026-12-16
+PDF pages: 11-12,15-16 of 16
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 11 of 16 ---
+
+[ 11 ]
+Part II Instructions
+Whenever adjustments to federal adjusted gross income (FAGI) have been made in Part I of Schedule I, itemized deductions
+computed using FAGI (for example, medical expenses and charitable contributions) may require adjustment. The deductible
+amounts of any such items used to compute the Wisconsin itemized deduction credit must be determined by using the FAGI
+computed on line 3 of Form 1 or line 31 of Form 1NPR.
+Enter the amount for federal income tax purposes in Col. I and the amount determined under Wisconsin’s definition of the IRC in
+Col. II. For example, if there is a difference in gifts to charity allowed for federal and Wisconsin purposes, enter the federal amount
+in Col. I and the Wisconsin amount in Col. II on line 1c. If the itemized deduction allowable for Wisconsin purposes is not listed on
+lines 1a through 1c, enter a brief description on lines 1d and 1e and enter the federal and Wisconsin amounts in Col. I and Col. II.
+Except as directed under difference #1 (Overall Deduction Limitation), the amounts in Col. II are used to compute your Wisconsin
+itemized deduction credit on Schedule 1 of Form 1 or Form 1NPR.
+In addition to adjustments required as a result of differences in FAGI computed in Part 1 of Schedule I, adjustments may be
+required for the following itemized deduction differences between federal and Wisconsin law.
+1. Overall Deduction Limitation
+(a) Federal – Under sec. 68, IRC, taxpayers whose taxable income before claiming any itemized deduction puts them in the
+highest marginal rate bracket (37%) must reduce their itemized deductions so they do not receive a marginal benefit
+from the deductions that exceeds 35%. (Section 70111(a) of Public Law 119-21).
+(b) Wisconsin – Wisconsin follows sec. 68 as in effect on December 31, 2022. The limitation was suspended for 2018
+through 2025 by the Tax Cuts and Jobs Act of 2017 (Public Law 115-97), but it applies for the 2026 taxable year and
+forward. The limitation reduces certain itemized deductions by the lesser of 80% or 3% of income exceeding a specified
+threshold. If your FAGI for Wisconsin purposes exceeds the amount listed below for your filing status, complete
+Worksheets A, B, and C (located at the end of these instructions) and attach them to your return. Do not enter any
+amount on Part II of Schedule I.
+Single – $340,600
+Head of household – $374,650
+Married filing jointly – $408,750
+Married filing separately – $204,375
+Note: This limitation does not apply if you are reporting alternative minimum tax on line 2 of federal Schedule 2 (Form
+1040) for 2026.
+2. Medical Expense Deduction
+(a) Federal – Any payment or distribution out of an HSA for qualified medical expenses shall not be treated as an expense
+paid for medical care for purposes of claiming an itemized deduction for medical and dental expenses under sec. 223,
+IRC. (Section 307 of Public Law 109-432).
+(b) Wisconsin – Wisconsin follows the federal treatment of distributions from an HSA for 2011-2026. However, if a portion
+of your distribution was allocated to the balance in your HSA as of December 31, 2010, you may be able to treat all or
+part of the distribution as a medical expense. See the Worksheet for line 2a, earlier in these instructions.
+Amounts paid for medical expenses from a health savings account are allowed as an itemized deduction, if the amount
+is otherwise deductible, for purposes of Wisconsin’s itemized deduction credit if the contribution is included in federal
+adjusted gross income for failure of the health plan to be treated as a high deductible health plan.
+3. Interest
+(a) Federal – Except for certain indebtedness incurred on or before December 15, 2017, under sec. 163(h), IRC, qualified
+residence interest only includes the interest on up to $750,000 ($375,000 if married filing separately) of acquisition debt
+on your qualified residence(s). Also, mortgage insurance premiums are treated as qualified residence interest. (Section
+70108(a) of Public Law 119-21).
+(b) Wisconsin – Qualified residence interest is deductible based on the debt limits specified in sec. 163(h)(3)(B), (C), and
+(D). Acquisition indebtedness - $1,000,000 married filing joint and single; $500,000 married filing separate. Home equity
+indebtedness - $100,000 married filing joint and single; $50,000 married filing separate. Pre-October 13, 1987
+indebtedness – see IRS Publication 936, Home Mortgage Interest Deduction. Mortgage insurance premiums are not
+treated as qualified residence interest.
+4. Charitable Contributions
+(a) Federal –
+• Veteran service organizations – Contributions to an organization described in section 501(c)(19), IRC, that is a
+federally chartered corporation qualify as charitable contributions under sec. 170, IRC. (Public Law 118-146).
+
+--- PDF page 12 of 16 ---
+
+[ 12 ]
+• 60% FAGI limitation – Cash contributions to qualified organizations may be deducted to the extent they do not
+exceed 60% of the taxpayer's contribution base (generally the FAGI). Contributions in excess of the limit that are
+carried forward to future years are subject to the same limit. (Section 70425(b) of Public Law 119-21).
+• 0.5% contribution floor – The deduction for allowable charitable contributions (after applying all applicable limitations)
+is reduced by 0.5% of the contribution base (generally the FAGI). (Section 70425(a)(1) of Public Law 119-21).
+• Contribution limit for native Alaskan whaling – The contribution limit under sec. 170(n)(1) for expenses supporting
+native Alaskan whaling was increased from $10,000 to $50,000. (Section 70429 of Public Law 119-21).
+(b) Wisconsin – These provisions do not apply for Wisconsin. Qualified contributions generally cannot exceed 50% of the
+contribution base for Wisconsin purposes. Any contributions carried over from 2025 or a prior taxable year that qualified
+for the 60% limitation are subject to same 60% limit for 2026.
+5. Casualty Losses
+(a) Federal –
+• State declared disasters – The limitation on the deduction for personal casualty losses based on being from federally
+declared disasters was permanently extended. However, it was expanded to included losses from state declared
+disasters (defined in sec. 165(h)(5)(C), IRC). (Section 70109 of Public Law 119-21).
+• Qualified net disaster losses – The special rule for qualified net disaster losses was codified into sec. 165(h)(6), IRC,
+(previously operated through Acts of law outside of the IRC) and is available for qualified disasters declared on or
+after December 28, 2019, and before January 1, 2027. Qualified net disaster losses are not subject to the 10% of
+FAGI phaseout but are only allowable to the extent they exceed $500, and they may be deducted while claiming the
+standard deduction. (Section 2 of Public Law 119-108).
+(b) Wisconsin –
+• The version of sec. 165(h)(5), IRC, adopted by Wisconsin only applied to taxable years 2018 through 2025.
+Therefore, the limitation on personal casualty losses in the IRC no longer applies for Wisconsin purposes.
+Note: Despite the lapse in the federal limitation in the IRC adopted by Wisconsin, only personal casualty losses that
+are directly related to a presidentially declared disaster are permitted when computing Wisconsin's itemized
+deduction credit (sec. 71.07(5)(a)3., Wis. Stats.).
+• Wisconsin does not follow the treatment of qualified net disaster losses for computing the amount of allowable loss.
+Disaster losses are only permitted to the extent they exceed $100 and 10% of FAGI.
+Part III Instructions
+Whenever adjustments to income have been made to income in Part I of Schedule I, certain federal credits upon which a Wisconsin
+credit is based may require adjustment. For example, the amount of federal earned income credit (EIC) is dependent on your
+earned income and federal adjusted gross income (FAGI).
+Enter the amount of credit for federal income tax purposes in Col. I and the amount determined under Wisconsin's definition of the
+IRC in Col. II. Fill in the amount from line 1a, Col. II as your 'Federal credit' on line 30 for Form 1 or line 60 for Form 1NPR, as
+appropriate. If the credit allowable for Wisconsin purposes is something other than the EIC, enter a brief description on line 1b
+and enter the federal and Wisconsin amounts in Col. I and Col. II.
+If you are recomputing your federal EIC on line 1a, complete lines i) and ii). On line i), check whether the amount in Col. I of line
+1a is based on earned income or FAGI and enter the related amount of income. On line ii), check whether the amount in Col. II on
+line 1a is based on earned income or FAGI and enter the related amount of income. These lines are for informational purposes
+only to aid the department in determining any computational errors should your return be reviewed. These lines do not represent
+an election of how your credit was computed since no such election exists.
+Example: Taxpayer A is unmarried and has earned income of $30,000 and an FAGI of $32,000 for federal purposes, meaning
+the federal EIC is based on the FAGI of $32,000. After accounting for the differences in Part I, Taxpayer A has an FAGI of $28,000
+for Wisconsin purposes with no change to earned income. Therefore, the EIC under the IRC for Wisconsin purposes is based on
+earned income of $30,000. On line i), Taxpayer A will check the box to the left of 'federal adjusted gross income' and enter '32000'
+on the space provided at the end of the line. On line ii), Taxpayer A will check the box to the left of 'earned income' and enter
+'30000' on the space provided at the end of the line.
+Note: Wisconsin follows the federal definition of earned income. For most of the differences identified on Schedule I and in these
+instructions, whether an adjustment affects earned income (in addition to FAGI) will depend on the activity related to the
+adjustment. For example, adjusting the depreciation expense for a business reported on federal Schedule C will generally affect
+earned income since net earnings from self-employment is part of earned income. However, a similar adjustment to the net income
+from a rental property reported on federal Schedule E usually will not affect earned income since it is not considered self-
+employment income.
+
+--- PDF page 15 of 16 ---
+
+[ 15 ]
+Worksheet A: Substitute 2026 Federal Schedule A for Wisconsin
+Name(s): _______________________________________________________________ SSN: __________________
+Medical and Dental Expenses
+1 Medical and dental expenses (see instructions)................................................... 1_______________
+2 Enter federal adjusted gross income ................................. 2_______________
+3 Multiply line 2 by 7.5% (0.075) ............................................................................. 3_______________
+4 Subtract line 3 from line 1. If line 3 is more than line 1, enter -0- ........................................................... 4 ______________
+Taxes You Paid
+5 State and local income tax or general sales taxes ............................................... 5_______________
+6 Real estate taxes (see instructions) ..................................................................... 6_______________
+7 Personal property taxes........................................................................................ 7_______________
+8 Other taxes. List type and amount: __________________________________ 8_______________
+9 Add lines 5 through 8.............................................................................................................................. 9 ______________
+Interest You Paid
+10 Home mortgage interest and points reported on Form 1098................................10_______________
+11 Home mortgage interest not reported on Form 1098. If paid to the person
+from whom you bought the home, see instructions and show the person's
+name, identifying no., and address. _________________________________
+______________________________________________________________
+______________________________________________________________ 11 ______________
+12 Points not reported to you on Form 1098 (see instructions).................................12_______________
+13 Reserved.
+14 Investment interest. Attach Form 4952 if required. ..............................................14_______________
+15 Add lines 10 through 14..........................................................................................................................15 ______________
+Gifts to Charity
+16 Gifts by cash or check ..........................................................................................16_______________
+17 Other than by cash or check. If any gift of $250 or more, see instructions.
+You must attach Form 8283 if over $500. ............................................................17_______________
+18 Carryover from prior year .....................................................................................18_______________
+19 Add lines 16 through 18..........................................................................................................................19 ______________
+Casualty and Theft Losses
+20 Casualty or theft loss(es) other than net qualified disaster losses. Attach Form 4684 and
+enter the amount from line 18 of that form. See instructions. .................................................................20 ______________
+Job Expenses and Certain Miscellaneous Deductions
+21 Unreimbursed employee expenses. Attach Form 2106 or 2106-EZ if required.
+See instructions. ________________________________________________ 21_______________
+22 Tax preparation fees .............................................................................................22_______________
+23 Other expenses – investment, safe deposit box, etc. List type and
+amount: _______________________________________________________ 23_______________
+24 Add lines 21 through 23........................................................................................24_______________
+25 Enter federal adjust gross income ..................................... 25_______________
+26 Multiply line 25 by 2% (0.02) ................................................................................26_______________
+27 Subtract line 26 from line 24. If line 26 is more than line 24, enter -0- ...................................................27 ______________
+Other Miscellaneous Deductions
+28 Other – from list in instructions. List type and amount: __________________________________
+______________________________________________________________________________
+______________________________________________________________________________ 28 ______________
+Itemized Deduction Limitation – If your federal adjusted gross income exceeds the amount below, complete Worksheet B.
+Single – $340,600
+Head of household – $374,650
+Married filing jointly – $408,750
+Married filing separately – $204,375
+
+--- PDF page 16 of 16 ---
+
+[ 12 ]
+Worksheet B: Federal Itemized Deduction Limitation
+1. Enter the total of the amounts from Worksheet A, lines 4, 9, 15, 19, 20, 27, and 28 ............................. 1 ______________
+2. Enter the total of the amounts from Worksheet A, lines 4, 14, and 20, plus any gambling losses
+and casualty or theft losses included on line 28 ..................................................................................... 2 ______________
+3. Is the amount on line 2 less than the amount on line 1?
+No. – Stop. Your deduction isn't limited. Don't complete this worksheet or Worksheet C.
+Yes. – Subtract line 2 from line 1. ................................................................................................ 3 ______________
+4. Multiply line 3 by 80% (0.80) ................................................................................ 4_______________
+5. Enter your federal adjusted gross income ............................................................ 5_______________
+6. Enter the applicable income threshold (see below) .............................................. 6_______________
+Single: $340,600
+Head of household: $374,650
+Married filing jointly: $408,750
+Married filing separately: $204,375
+7. Subtract line 6 from line 5 ..................................................................................... 7_______________
+8. Multiply line 7 by 3% (0.03) .................................................................................. 8_______________
+9. Enter the smaller of line 4 or line 8 ......................................................................................................... 9 ______________
+Worksheet C: Wisconsin Allocation of Limited Federal Itemized Deductions
+1. Amount from line 3 of Worksheet B ........................................................................................................ 1 ______________
+2. Amount from line 9 of Worksheet B ........................................................................................................ 2 ______________
+3. Subtract line 2 from line 1 ....................................................................................................................... 3 ______________
+4. Divide line 3 by line 1. Carry the decimal to 4 places ............................................................................. 4 ______________
+Interest Expense Limitations*
+5. Fill total of lines 10-12 of Worksheet A, but do not include interest paid to purchase a second
+home located outside of Wisconsin or a residence that is a boat........................................................... 5 ______________
+6. Multiply line 5 by the decimal amount on line 4 ...................................................................................... 6 ______________
+7. Fill in the amount of investment interest from line 14 of Worksheet A, but do not include interest
+paid to purchase or hold U.S. government securities ............................................................................. 7 ______________
+8. Add lines 6 and 7. Fill in here and on line 2 of Schedule 1 on Form 1 or 1NPR .................................... 8 ______________
+Gifts to Charity Limitations*
+9. Amount from line 19 of Worksheet A ...................................................................................................... 9 ______________
+10. Multiply line 9 by the decimal on line 4. Fill in here and on line 3 of Schedule 1 on Form 1 or 1NPR ....10 ______________
+Limitations on Deductions from Tax-Option (S) Corporations**
+11. Amount of interest on lines 10–12 of Worksheet A received from tax-option (S) corporation(s) ............11 ______________
+12. Multiply line 11 by the decimal on line 4 .................................................................................................12 ______________
+13. Amount of interest on line 14 of Worksheet A received from tax-option (S) corporation(s) ....................13 ______________
+14. Add lines 12 and 13. Fill in total here and on Schedule SB (line 43) or M (line 77) ...............................14 ______________
+15. Amount of gifts to charity on lines 16 and 17 of Worksheet A from tax-option (S) corporation(s)...........15 ______________
+16. Multiply line 13 by the decimal on line 4. Fill in here and on Schedule SB (line 42) or M (line 76) ........16 ______________
+*Exclude from these sections any interest and charitable gifts that were received from a tax-option (S) corporation for which a
+subtraction will be claimed on Schedule SB or M and is included on lines 11 through 16 of this worksheet.
+**Only complete these lines if you are claiming a subtraction for itemized deductions passed through from a tax-option (S)
+corporation. If claiming a subtraction for amounts from more than one tax-option (S) corporation, you must complete lines 11
+through 16 separately for each entity or prorate the amounts on lines 14 and 16 among the included entities.

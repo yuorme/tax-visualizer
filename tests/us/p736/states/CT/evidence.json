@@ -1,0 +1,303 @@
+{
+  "year": 2026,
+  "state": "CT",
+  "oracle": "p736-policyengine",
+  "hand": "hand.csv",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Connecticut | 4 | 6.35%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the 2025 IRS income band and household size as a 2026 spending proxy. Divide by the printed heading rate.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Connecticut | 6.35% | 12 | 0.00% | 0.00% | 6.35%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the January 2026 population-weighted rate for the year.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-fed-kff.txt",
+      "line": "for covered workers are $1,672 for single\ncoverage and $7,471 for family coverage",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Default to the survey share on the higher earner, capped by wages, unless overridden.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US09|1679|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Multiply median market value by aggregate tax over value on ordinary owners. No direct bill on rentals.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US09|423900|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US09|7449597500|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US09|550296230700|"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Connecticut | 519 | 288 | 449",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Estimate 2026 miles using 2024 FHWA light-duty shares by road class and area, one driver per adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Connecticut | 0.17 | 69.16 | 10.84"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Connecticut | 0.13 | 76.64 | 10.84"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Connecticut | 794,554 | 836,983 | 890,252"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 9.1",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Distance-weight Canadian passenger cars and light trucks to 9.0 L/100 km as in the Midwest worksheet.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "3.785"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "1.609"
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "A15=Connecticut | B15=0.25",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Uniform driving and full pass-through of dated gasoline charges.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-ne-ct-petroleum-2026.txt",
+      "line": "Multiply Line 10 by 8.1%"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-ne-ct-petroleum-cap-2026.txt",
+      "line": "excess of $3.00 per gallon"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p414-ct-ny-harbor-spot-2026.txt",
+      "line": "3.434 | 3.035 | 2.393",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use November NY Harbor as a first-sale proxy, gross up for tax included in receipts and add to EIA excise.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p4-ne-ct-local-zero.txt",
+      "line": "these powers do not include the power to impose an income tax",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry forward OLR municipal authority for ordinary private wages.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ct-paid-leave"],
+      "file": "p4-ne-ct-pfml-2026.txt",
+      "line": "one-half of one percent (0.5%)"
+    },
+    {
+      "fields": ["ct-paid-leave"],
+      "file": "p4-ne-ct-pfml-2026.txt",
+      "line": "employee's FICA taxable wage"
+    },
+    {
+      "fields": ["ct-paid-leave"],
+      "file": "p4-w-ssa-wage-base.txt",
+      "line": "2026 184,500"
+    },
+    {
+      "fields": ["ct-personal", "ct-property-tax-credit"],
+      "file": "p4-ne-ct-estimated-2026.txt",
+      "line": "Personal Tax Credits for 2026 Taxable Year"
+    },
+    {
+      "fields": ["ct-property-tax-credit"],
+      "file": "p859-ct-instructions.txt",
+      "line": "Property Tax Credit Table below",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Treat net bill as paid, no qualifying vehicle. No additional owner relief for wage presets.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["ct-earned-income"],
+      "file": "p4-ne-ct-resident-2025.txt",
+      "line": "The amount of the CT EITC is 40%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry forward the match and $250 once with children.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ct-earned-income"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Maximum Amount of Credit $4,427 $7,316 $8,231 $664"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-ne-fix-ct-relief-opm-letter.txt",
+      "line": "$23,300 $31,200 40% 30% $1,000 $750",
+      "estimate": {
+        "estimated": true,
+        "derivation": "New 2025 claim at $30,000 income on $200,000 at 25 mills, paid in 2026.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["review-ct-grant"],
+      "file": "p859-ct-renter.txt",
+      "line": "in the following year in the form of direct payment"
+    },
+    {
+      "fields": ["review-ct-grant"],
+      "file": "p4-ne-fix-ct-circuit-breaker-law.txt",
+      "line": "thirty-five per cent of the sum of all charges for rents"
+    },
+    {
+      "fields": ["review-ct-grant"],
+      "file": "p4-ne-fix-ct-relief-opm-letter.txt",
+      "line": "$23,300 $31,200 $700 $500 $300 $200",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Senior renters received a full prior-year award on $12,000 expenses and $30,000 income. Others report none.",
+        "issue": 794
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "CT/single-senior-retired/renter",
+      "calculation": "Zero income taxes and payroll. Sales 647 + federal fuel 76.1822 + state fuel 190.8282 less 500 grant.",
+      "signedUSD": 414.0104,
+      "source": {
+        "file": "p4-ne-fix-ct-relief-opm-letter.txt",
+        "line": "$23,300 $31,200 $700 $500 $300 $200"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "CT/single-senior-retired/renter",
+      "view": "aligned",
+      "finding": "ct-prior-renter-grant",
+      "line": "state_property_tax_refunds",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/tax/property/state_property_tax_refunds.py#L15",
+      "publisher": {
+        "file": "p4-ne-fix-ct-relief-opm-letter.txt",
+        "line": "$23,300 $31,200 $700 $500 $300 $200"
+      },
+      "calculation": "PE cash refund list omits CT. Section 12-170e gives 35% of 12000 less 5% of 30000 = 2700, capped at 500 by OPM. Count once outside CT-1040.",
+      "modeled": 0,
+      "replacement": "review-ct-grant",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/878#issuecomment-7767984256"
+    },
+    {
+      "id": "CT/mfj-senior-retired/renter",
+      "view": "aligned",
+      "finding": "ct-prior-renter-grant",
+      "line": "state_property_tax_refunds",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/tax/property/state_property_tax_refunds.py#L15",
+      "publisher": {
+        "file": "p4-ne-fix-ct-relief-opm-letter.txt",
+        "line": "$23,300 $31,200 $700 $500 $300 $200"
+      },
+      "calculation": "PE cash refund list omits CT. Section 12-170e gives 35% of 12000 less 5% of 30000 = 2700, capped at 700 by OPM. Count once outside CT-1040.",
+      "modeled": 0,
+      "replacement": "review-ct-grant",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/878#issuecomment-7767984256"
+    },
+    {
+      "id": "CT/single-senior-working-pension/renter",
+      "view": "aligned",
+      "finding": "ct-prior-renter-grant",
+      "line": "state_property_tax_refunds",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/tax/property/state_property_tax_refunds.py#L15",
+      "publisher": {
+        "file": "p4-ne-fix-ct-relief-opm-letter.txt",
+        "line": "$23,300 $31,200 $700 $500 $300 $200"
+      },
+      "calculation": "PE cash refund list omits CT. Section 12-170e gives 35% of 12000 less 5% of 30000 = 2700, capped at 500 by OPM. Count once outside CT-1040.",
+      "modeled": 0,
+      "replacement": "review-ct-grant",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/878#issuecomment-7767984256"
+    },
+    {
+      "id": "CT/mfj-senior-working/renter",
+      "view": "aligned",
+      "finding": "ct-prior-renter-grant",
+      "line": "state_property_tax_refunds",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/tax/property/state_property_tax_refunds.py#L15",
+      "publisher": {
+        "file": "p4-ne-fix-ct-relief-opm-letter.txt",
+        "line": "$23,300 $31,200 $700 $500 $300 $200"
+      },
+      "calculation": "PE cash refund list omits CT. Section 12-170e gives 35% of 12000 less 5% of 30000 = 2700, capped at 700 by OPM. Count once outside CT-1040.",
+      "modeled": 0,
+      "replacement": "review-ct-grant",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/878#issuecomment-7767984256"
+    }
+  ],
+  "digest": "d89d0b915e23e3157fdd5e9d2c526489768dde8b17678a491c57b229829128a0"
+}
