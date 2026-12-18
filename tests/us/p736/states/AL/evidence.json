@@ -256,13 +256,28 @@
       }
     },
     {
-      "fields": ["al-local-alternative", "city-income"],
+      "fields": ["al-local-alternative", "al-local-high", "city-income"],
       "file": "p736-al-ar-auburn.txt",
       "line": "Total compensation before any deductions",
       "estimate": {
         "estimated": true,
-        "derivation": "Conditional gross-pay benchmark only. Keep unsigned until local wage exclusions are resolved for the joint deferral edit. Reprice the opposite endpoint outside Auburn.",
-        "issue": 902
+        "derivation": "Preserve the Auburn-only exclusion scenario as a negative control. Allow both exclusions outside the six documented cities and the Macon remainder. Withhold AL because both joint traditional edits can exceed $15.",
+        "issue": 1006
+      }
+    },
+    {
+      "fields": ["al-local-high"],
+      "file": "p4-sc-al-opelika.txt",
+      "line": "Less Compensation not Subject to License Fee"
+    },
+    {
+      "fields": ["al-local-high"],
+      "file": "p736-al-ar-al-occupations.txt",
+      "line": "2. Taxable wages",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Opelika and Tuskegee distinguish gross and taxable wages. Allow both section 125 and traditional 401(k) exclusions in each until verified. The joint edit remains unresolved.",
+        "issue": 1006
       }
     },
     {
@@ -271,12 +286,57 @@
       "line": "Auburn city,Alabama,76639"
     },
     {
+      "fields": ["al-local-high", "al-local-low"],
+      "file": "p736-al-ar-al-occupations.txt",
+      "line": "The fee amounts to 3% of the gross wages earned",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Include the full interval from remaining wage exclusions at survey rates to gross wages with Tuskegee at 3%. Recompute federal and state tax at every rounded Schedule A line 8.",
+        "issue": 999
+      }
+    },
+    {
+      "fields": ["al-local-high"],
+      "file": "p736-al-ar-al-occupations.txt",
+      "line": "including any kind of deductions before pay is received"
+    },
+    {
+      "fields": ["al-local-high"],
+      "file": "p736-al-ar-al-occupations.txt",
+      "line": "from all gross salaries, wages"
+    },
+    {
+      "fields": ["al-local-high"],
+      "file": "p736-al-ar-al-occupations.txt",
+      "line": "including any kind of deductions before \"take home\" pay is received"
+    },
+    {
+      "fields": ["al-local-high"],
+      "file": "p736-al-ar-al-occupations.txt",
+      "line": "2% from gross salaries, wages"
+    },
+    {
+      "fields": ["al-local-high"],
+      "file": "p736-al-ar-al-occupations.txt",
+      "line": "No deductions are allowed before calculating the tax"
+    },
+    {
+      "fields": ["al-local-high"],
+      "file": "p736-al-ar-al-occupations.txt",
+      "line": "on all wages earned within city limits"
+    },
+    {
+      "fields": ["al-local-high"],
+      "file": "p736-al-ar-al-occupations.txt",
+      "line": "Saving Plans, Cafeteria Plans"
+    },
+    {
       "fields": ["county-income", "city-income"],
       "file": "p4-sc-local-method.txt",
       "line": "Divide local dollars by benchmark gross wages"
     },
     {
-      "fields": ["county-income", "city-income"],
+      "fields": ["county-income", "city-income", "al-local-high", "al-local-low"],
       "file": "p4-sc-al-population.txt",
       "line": "Alabama,Alabama,5025437",
       "estimate": {
@@ -479,5 +539,5 @@
       "review": "https://github.com/yuorme/tax-visualizer/pull/583#issuecomment-7420792555"
     }
   ],
-  "digest": "b1a77a7471d6f966406e5acdd405ad9ddddd6204b0b9b46b7bb0580daa8973a0"
+  "digest": "5d660808acf4a411a1b4bf5c3d4a941158bddb9b789b74ed6777f1066b8767db"
 }
