@@ -38,8 +38,9 @@ findings where indicated. Count a key only when it changes from failing to passi
 | OR with leave findings in both views | 22 | 30 | 8 |
 
 The deduction check cleared all 40 senior keys. In the worksheet trials, increasing only the app's
-statewide senior deduction by $1,000 rejected all 40 again. The [regression test](../../../../tests/us/p736/batch.test.ts)
-also rejects a compensating $1,000 ordinary error and two $8 errors in the same direction.
+statewide senior deduction by $1,000 rejected all 40 again.
+The [regression test](../../../../tests/us/p736/batch.test.ts) also rejects a compensating $1,000
+ordinary error and two $8 errors in the same direction.
 All signed results were unchanged. NY's joint high itemizing renter still fails at −$15.2783 statewide.
 
 These are conditional comparisons. State review remains with
