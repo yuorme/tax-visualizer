@@ -36,6 +36,11 @@ test("NJ preserves six raw disagreements and checks each 2026 payment before com
     const swap = score({ "nj-freeze": String(freeze + 50), "nj-stay": String(stay - 50) });
     assert.deepEqual(swap.filedWorksheets?.aligned?.failures, ["nj-freeze", "nj-stay"]);
     assert.ok(!acceptsRun(swap));
+    for (const field of ["nj-senior-property-programs", "nj-anchor-prior-year-proxy"]) {
+      const changed = score({ [field]: String(Number(row[field]) + 50) });
+      assert.deepEqual(changed.filedWorksheets?.aligned?.failures, [field], id);
+      assert.ok(!acceptsRun(changed), `${id} accepts an extra $50 in ${field}`);
+    }
     assert.ok(!acceptsRun(score({ "review-relief": "3737.5000" })), "duplicated $50");
   }
   assert.equal(owners, 4);

@@ -34,7 +34,7 @@ all year, with the listed qualifying children, no other residents or receipts, s
 disability or competing claims. Their federal EITC payments received during 2026 across **all** earlier
 returns are the amounts in the second numeric column. The care owner received nothing. The others
 each received a single 2025 two-child maximum payment. This is neither a receipt ceiling nor the
-current EITC. [K-40H lines 4–15](../sources/p810-ks-claim.txt) · [2025 maximum, §3.06](https://www.irs.gov/pub/irs-drop/rp-24-40.pdf#page=9)
+current EITC. [K-40H lines 4–15](../sources/p810-ks-claim.txt) · [2025 maximum, §3.06](../sources/p736-ks-ne-eitc.txt)
 
 | Owner | Kansas AGI | Received | Line 10 | Line 14 | Award | Award with $0 received | First receipt yielding $0 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -177,8 +177,8 @@ conditional on these specified quantities. There is no inference of payment from
   / 3.785411784 L/gallon. [EIA January and July E4, D25 and D36](../sources/p4-sa-eia-fuel.txt)
   give $0.184 federal, KS $0.24 + $0.01 + $0.0003 and NE [$0.318](../sources/p4-mw-ne-gas.txt)
   + $0.009. Assume full pass-through. No extra general tax on this fuel under
-  [KS 79-3606(a)](https://www.kslegislature.gov/b2025_26/laws/079_000_0000_chapter/079_036_0000_article/079_036_0006_section/079_036_0006_k)
-  and [NE 77-2704.05](https://nebraskalegislature.gov/laws/statutes.php?statute=77-2704.05).
+  [KS 79-3606(a)](../sources/p736-ks-ne-fuel.txt)
+  and [NE 77-2704.05](../sources/p736-ks-ne-fuel.txt#L9).
 - County, city and local refunds are zero under the [Kansas FAQ](../sources/p4-mw-ks-faq.txt#L168)
   and [Nebraska Treasurer](../sources/p736-ks-ne-local.txt). The [UI](../sources/p4-mw-ui-financing.txt#L60),
   [TDI](../sources/p4-w-dol-tdi.txt#L26) and [leave](../sources/p4-sc-leave-inventory.txt)

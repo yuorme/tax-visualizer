@@ -243,7 +243,14 @@ Lawrenceburg with the statewide rate is a benchmark, not evidence for a particul
 
 ## Reproduce
 
-From the repository root use Node 26 and `fnm exec --using=26 npm ci`. Set `PE_PYTHON` to
+For the [current Kentucky replay](p972-ky-gifts.md#acceptance-replay), use the statutory payments
+of $8,919, $9,794, $13,256 and $14,516 in the order above. Recapture both views from the corrected
+export. Expect 22/30 conditional passes and eight senior deduction failures.
+
+The commands below reproduce the **historical 18/30** and checksum at `7dbe0d2b`, the commit
+that added this worksheet to `1990351e`. Run them from the repository root in a fresh shell.
+The archive keeps the old payment controls (including $8,866) with their matching scorer and captures.
+Set `PE_PYTHON` to an absolute path for
 [Python 3.12 with PE US 2.162.1 and core 3.39.0](p736.md#reproduce-the-comparison).
 The stock preview exits 1 with both states withheld. Use the following block to reproduce the
 worksheet comparison. It byte-checks the aligned capture, generates only the 60 missing rows and
@@ -253,6 +260,10 @@ The wrong-line probes drop a county zero, alter a city payment and combine $9 st
 
 ```sh
 set -e
+repo=$(mktemp -d)
+git archive 7dbe0d2b20070a6b415a55388eae5600637d72ad | tar -x -C "$repo"
+cd "$repo"
+fnm exec --using=26 npm ci
 d=$(mktemp -d)
 echo "$d"
 mkdir "$d/sheet"
