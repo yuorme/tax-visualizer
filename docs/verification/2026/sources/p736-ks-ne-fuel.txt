@@ -1,0 +1,15 @@
+Kansas Legislature, K.S.A. 79-3606(a), exempt sales
+URL: https://www.kslegislature.gov/b2025_26/laws/079_000_0000_chapter/079_036_0000_article/079_036_0006_section/079_036_0006_k
+Fetched: 2026-12-17
+Original SHA-256: 4bf32450b45f0674d4e0f4392cdc7af97323dd2ef7a8a283155cd81af8f61c98
+HTML excerpt, whitespace normalized. The exemption requires a nonrefundable Kansas tax.
+
+(a) All sales of motor-vehicle fuel or other articles upon which a sales or excise tax has been paid, not subject to refund, [...]
+
+Nebraska Legislature, Neb. Rev. Stat. §77-2704.05
+URL: https://nebraskalegislature.gov/laws/statutes.php?statute=77-2704.05
+Fetched: 2026-12-17
+Original SHA-256: 45aac59223f56d7a9589e7924399d9721e906638e31acced3882bceb2b4eb109
+HTML excerpt, whitespace normalized. The exemption covers sales and use of Chapter 66 motor fuels.
+
+Sales and use taxes shall not be imposed [...] motor vehicle fuels as defined, taxed, or exempted under Chapter 66, article 4, [...]

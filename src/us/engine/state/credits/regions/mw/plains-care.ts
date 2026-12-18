@@ -129,7 +129,7 @@ export const plainsCareCredits: CreditRegistry = {
       ].filter(Boolean);
       throw new CoverageError(
         id,
-        `Form 7203 allows up to $${maximum.toLocaleString("en-US")}. Confirm ${missing.join(", ")}. See https://github.com/yuorme/tax-visualizer/issues/693.`,
+        `Form 7203 allows up to $${maximum.toLocaleString("en-US")}. Confirm ${missing.join(", ")}. See https://github.com/yuorme/tax-visualizer/issues/982.`,
       );
     },
   },

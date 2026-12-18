@@ -3,8 +3,7 @@
 **Keep [#902][issue] open and Alabama unsigned.** The gross-wage benchmark reproduces all
 30 Alabama returns, but the joint traditional 401(k) edit depends on local wage exclusions.
 The two tested endpoints differ by $24.98. Confirm local treatment before approving Alabama.
-Arkansas has no material difference on the published 2026 schedules. Neither state is activated.
-Independent review and [#736][batch] promotion still apply.
+Arkansas has no material difference on the published 2026 schedules. Arkansas publishes in [wave 1](p736.md).
 
 | State | Complete | Preview passes | Raw mismatches | Worst annual USD, app minus expected | Key | Other blockers |
 | --- | ---: | ---: | ---: | ---: | --- | ---: |
@@ -196,7 +195,7 @@ The capture represents zero certified days. No signed pass relies on knowing att
 ## Reproduce
 
 From the repository root, with Node 26 and Python 3.12, run the following. The optional PE replay
-uses the [pinned environment](p736.md#reproduce-the-comparison). The preview leaves publication withheld.
+uses the [pinned environment](p736.md#reproduce-the-comparison). Alabama remains withheld.
 
 ```sh
 fnm exec --using=26 npm ci

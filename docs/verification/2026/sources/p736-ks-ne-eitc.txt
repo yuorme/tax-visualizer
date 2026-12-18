@@ -1,0 +1,9 @@
+IRS Revenue Procedure 2024-40, §3.06(1), 2025 earned income credit
+URL: https://www.irs.gov/pub/irs-drop/rp-24-40.pdf#page=9
+Fetched: 2026-12-17
+Original SHA-256: 4de9db6b6662b5c305a59100a027051628823b42fd5817ea4e383ad4c302af1f
+Page 9, selected table header and row, columns separated by pipes
+
+Number of Qualifying Children
+Item | One | Two | Three or More | None
+Maximum Amount of Credit | $4,328 | $7,152 | $8,046 | $649

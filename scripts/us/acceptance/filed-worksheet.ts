@@ -28,7 +28,7 @@ const exactCredits: Record<string, string[]> = {
   RI: ["ri-elderly-disabled-property", "ri-residential-lead-credit"],
   SC: ["sc-capped-eitc", "sc-dependent-care", "sc-two-wage-earner"],
 };
-const requiredReturns = new Set(["MA", "RI", "NC", "SC", "VA"]);
+const requiredReturns = new Set(["MA", "RI", "NC", "NJ", "SC", "VA"]);
 const exactCharges = new Set(["MA", "RI", "OR"]);
 const requiredPayroll: Record<string, string[]> = {
   MA: ["ma-pfml-family", "ma-pfml-medical"],
@@ -107,6 +107,18 @@ export function filedWorksheet(
   }
   if (state === "NC") check("nc-circuit-breaker-deferred", 0);
   if (state === "SC") check("sc-other-credits", total(offsets.filter(c => !exactCredits.SC.includes(c.programId))));
+
+  if (state === "NJ") {
+    // The return combines Freeze and Stay. Check Freeze against the eligible launch
+    // parcel's levy increase so offsetting errors cannot pass the aggregate check.
+    const claims = seniorResidence?.njClaims;
+    const freeze = tenure === "owner" && claims ? claims.tax2025 - claims.baseTax : 0;
+    const payments = award("nj-senior-property-programs", refunds);
+    check("nj-freeze", freeze);
+    check("nj-stay", payments - freeze);
+    check("nj-senior-property-programs", payments);
+    check("nj-anchor-prior-year-proxy", award("nj-anchor-prior-year-proxy", refunds));
+  }
 
   if (state === "NC" || state === "SC") {
     const levy = tenure === "owner" ? seniorResidence?.levies[0] : undefined;

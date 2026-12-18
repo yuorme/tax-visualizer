@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import test from "node:test";
 import { controlProfiles, launchCases } from "../../../scripts/us/acceptance/cases.ts";
@@ -17,7 +18,7 @@ import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { acceptanceBlocker } from "../../../src/us/publication/status.ts";
 
-test("each home is priced against its pinned signed liabilities and the hand worksheet inventory", () => {
+test("each original home is priced against its pinned signed liabilities and the hand worksheet inventory", () => {
   const inventory = readTable("triage");
   // Preserve the pending inventory and raw controls even after the integrator approves a state.
   const launch = controlProfiles();
@@ -75,7 +76,7 @@ test("each home is priced against its pinned signed liabilities and the hand wor
   );
   assert.deepEqual(results.map(r => r.id).sort(), requiredKeys.sort());
   // #771, #801 and #808 verify these returns; publication sign-off is separately owned by #736.
-  const pending = [
+  const original = [
     "US-AK",
     "US-CA",
     "US-CO",
@@ -86,7 +87,6 @@ test("each home is priced against its pinned signed liabilities and the hand wor
     "US-IL",
     "US-IN",
     "US-MO",
-
     "US-MT",
     "US-ND",
     "US-NV",
@@ -98,8 +98,40 @@ test("each home is priced against its pinned signed liabilities and the hand wor
     "US-WY",
   ] as const;
   const evidence = evidencedJurisdictions(launch, results);
-  assert.deepEqual([...evidence].sort(), [...new Set([...launch.acceptance.verifiedJurisdictions, ...pending])].sort());
-  for (const code of pending) assert.deepEqual(acceptanceBlocker(launch, code, evidence)?.issues, [736]);
+  assert.deepEqual([...evidence].sort(), original);
+  for (const code of original) assert.deepEqual(acceptanceBlocker(launch, code, evidence)?.issues, [736]);
+});
+
+test("the control export preserves missing claims and only changed inputs use supplemental captures", () => {
+  const original = readTable("policyengine");
+  const ledger = readTable("triage", "live");
+  const controls = readTable("triage");
+  const exported = execFileSync(
+    process.execPath,
+    ["--import", "tsx", "scripts/us/acceptance/export.ts", "--control", "LA", "NE"],
+    { encoding: "utf8" },
+  );
+  const remaining = new Set<string>();
+  for (const line of exported.trim().split("\n")) {
+    const { state, profile, tenure, digest, caseFacts } = JSON.parse(line);
+    const id = [state, profile, tenure].join("/");
+    assert.equal(caseFacts, undefined, id);
+    assert.equal(original.get(id)?.digest, digest, id);
+    remaining.add(id);
+  }
+  assert.equal(remaining.size, 60);
+  const changed: string[] = [];
+  const incomplete: string[] = [];
+  for (const { input, digest } of launchCases(new Set(["LA", "NE"]))) {
+    const id = [input.state, input.profile, input.tenure].join("/");
+    assert.ok(remaining.delete(id));
+    if (original.get(id)?.digest !== digest) changed.push(input.state);
+    if (controls.get(id)?.acceptance === "incomplete") incomplete.push(input.state);
+    assert.equal(ledger.get(id)?.acceptance, "pass", id);
+  }
+  assert.equal(remaining.size, 0);
+  assert.deepEqual(changed.sort(), ["LA", "LA", ...Array(10).fill("NE")]);
+  assert.deepEqual(incomplete.sort(), ["LA", "LA", ...Array(8).fill("NE")]);
 });
 
 test("a declared jurisdiction retains the acceptance blocker if its oracle row is deleted", () => {

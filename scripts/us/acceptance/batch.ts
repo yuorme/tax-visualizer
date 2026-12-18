@@ -21,6 +21,7 @@ import {
   evaluateState,
   evidencedJurisdictions,
   outcome,
+  readTable,
   selected,
   tolerance,
   worksheetTotalDifference,
@@ -29,7 +30,7 @@ import { csv, report, statewideReport } from "./report.ts";
 import { readEvidence, statesDir } from "./scope.ts";
 
 export function context() {
-  return { data: loadYear(2026), launch: loadProfiles(2026), base: captures() };
+  return { data: loadYear(2026), launch: loadProfiles(2026), base: captures(), previous: readTable("triage", "live") };
 }
 type Context = ReturnType<typeof context>;
 
@@ -154,7 +155,7 @@ export function promote(ctx: Context, approvals: Map<string, string>, root = sta
   const runs = [...activeComparisons(launch, undefined, ctx.base, root, ctx.data)];
   const passing = evidencedJurisdictions(launch, runs);
   for (const code of launch.acceptance.verifiedJurisdictions) assert.ok(passing.has(code), `missing evidence ${code}`);
-  const ledger = report(runs);
+  const ledger = report(runs, ctx.previous);
   for (const row of ledger.values())
     if (row.outcome === "mismatch")
       assert.ok(row.cause && row.finding, `re-triage ${row.state}/${row.profile}/${row.tenure}`);

@@ -15,8 +15,8 @@ returns coincide for all 60 keys.
 
 Both renter cases for the joint working senior also round to +$3.00 in preview. Federal tax on $40,650
 of joint taxable income is $4,385 in the printed table and $4,382 at exact bracket rates. Each state
-preview exercised 30 home results, 30 comparison columns and 58 offered editor entries. The previews
-remain withheld pending independent review and #736 activation. [Federal tax table](../sources/p672-tax-table.txt)
+preview exercised 30 home results, 30 comparison columns and 58 offered editor entries. Both states
+publish in [wave 1](p736.md). [Federal tax table](../sources/p672-tax-table.txt)
 
 ## Common inputs
 

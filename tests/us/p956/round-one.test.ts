@@ -4,11 +4,12 @@ import os from "node:os";
 import path from "node:path";
 import test, { type TestContext } from "node:test";
 import { context, preview, promote, summary } from "../../../scripts/us/acceptance/batch.ts";
-import { launchCases } from "../../../scripts/us/acceptance/cases.ts";
+import { controlProfiles, launchCases } from "../../../scripts/us/acceptance/cases.ts";
 import {
   acceptsRun,
   differenceFields,
   parseTable,
+  readTable,
   scoreCase,
   selected,
 } from "../../../scripts/us/acceptance/compare.ts";
@@ -16,6 +17,8 @@ import { csv } from "../../../scripts/us/acceptance/report.ts";
 import { type Evidence, readEvidence, statesDir } from "../../../scripts/us/acceptance/scope.ts";
 
 const ctx = context();
+// Exercise worksheet rejection before sign-off, then check the live review pin separately.
+const pending = { ...ctx, launch: controlProfiles(), previous: readTable("triage", "control") };
 
 function rejectScratchMutation(
   t: TestContext,
@@ -29,7 +32,7 @@ function rejectScratchMutation(
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const directory = path.join(root, state);
   fs.cpSync(path.join(statesDir, state), directory, { recursive: true });
-  const control = preview(state, ctx, root);
+  const control = preview(state, pending, root);
   assert.equal(summary(control).pass, 30);
   const worksheet = path.join(directory, "hand.csv");
   const rows = parseTable(fs.readFileSync(worksheet, "utf8"));
@@ -39,13 +42,13 @@ function rejectScratchMutation(
   assert.notEqual(original[field], value);
   rows.set(id, { ...original, [field]: value });
   fs.writeFileSync(worksheet, csv(rows));
-  const { digest } = preview(state, ctx, root, false);
+  const { digest } = preview(state, pending, root, false);
   assert.ok(digest);
   assert.notEqual(digest, control.digest);
   const manifest = path.join(directory, "evidence.json");
   fs.writeFileSync(manifest, JSON.stringify({ ...readEvidence(state, root), digest }));
 
-  const changed = preview(state, ctx, root);
+  const changed = preview(state, pending, root);
   const before = control.runs.find(r => r.id === id);
   const after = changed.runs.find(r => r.id === id);
   assert.ok(before && after);
@@ -56,7 +59,9 @@ function rejectScratchMutation(
   assert.equal(detail.pass, 29);
   assert.equal(detail.rawMismatch, summary(control).rawMismatch);
   assert.ok(after.filedWorksheets?.[view]?.failures.includes(field), JSON.stringify(after.filedWorksheets));
-  assert.throws(() => promote(ctx, new Map([[state, digest]]), root), new RegExp(`blocked ${state}`));
+  assert.throws(() => promote(pending, new Map([[state, digest]]), root), new RegExp(`blocked ${state}`));
+  if (ctx.launch.acceptance.verifiedJurisdictions.includes(control.code))
+    assert.throws(() => preview(state, ctx, root), new RegExp(`independent capture review ${state}`));
 }
 
 for (const [id, field, value, view] of [

@@ -1,19 +1,21 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { controlProfiles } from "../../../scripts/us/acceptance/cases.ts";
 import { changeHome, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { neLaunchPtcPayment } from "../../../src/us/engine/state/ne/ptc.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
-import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { input as creditInput, entry } from "../p6c-mw/helpers.ts";
 import seniors from "../p852/returns.json" with { type: "json" };
 import golden from "./ptc-golden.json" with { type: "json" };
 
 const year = loadYear(2026);
 const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-NE") };
-const profiles = loadProfiles(2026).profiles;
+// Keep the original default parcel and unanswered Form 7203 controls. The
+// explicit payments and certificates are exercised in p736/states/NE.
+const profiles = controlProfiles().profiles;
 function launch(profile = "single", tenure: UsScenario["tenure"] = "owner") {
   const row = profiles.find(p => p.id === profile);
   assert.ok(row);

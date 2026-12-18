@@ -3,6 +3,8 @@ import test from "node:test";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { dayCareRebate } from "../../../src/us/engine/state/credits/regions/w/new-mexico-care.ts";
+import { blockers } from "../../../src/us/publication/check.ts";
+import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { input as creditInput, entry } from "../p6c-sc/helpers.ts";
 import { child, complete, household, incomplete, year } from "../p414-south-central/production.ts";
 import facts from "./claim-facts-golden.json" with { type: "json" };
@@ -31,7 +33,8 @@ const gaps = (s: Scenario) => incomplete(parseScenario(s), column(s));
 const gap = (s: Scenario, id: string, maximum: number) => {
   const reason = gaps(s).find(g => g.path === id)?.reason;
   assert.ok(reason);
-  assert.ok(reason.includes(`up to $${maximum.toLocaleString("en-US")}.`) && reason.includes("/issues/693"), reason);
+  const link = id === "ne-childcare-parent" ? "/issues/982" : "/issues/693";
+  assert.ok(reason.includes(`up to $${maximum.toLocaleString("en-US")}.`) && reason.includes(link), reason);
   return reason;
 };
 
@@ -187,6 +190,7 @@ test("An unrelated nondependent outside the home gives a rankable zero on PIT-RC
 });
 
 test("PIT-CG uses December age when a non-roster recipient turns fifteen after care", () => {
+  const launch = loadProfiles(2026);
   for (const income of [18000, 25000]) {
     const s = scenario("NM", [income], 8, 0);
     s.filingUnit.dependentCare = {
@@ -196,7 +200,10 @@ test("PIT-CG uses December age when a non-roster recipient turns fifteen after c
       additionalHouseholdIncome: 0,
       qualifyingCare: { custodial: [{ days: 100, dailyFee: 8 }] },
     };
-    assert.ok(gaps(s).some(g => g.path === "nmPitRc.qualifyingCare" && g.reason.includes("/issues/693")));
+    const missing = gaps(s).find(g => g.path === "nmPitRc.qualifyingCare" && g.reason.includes("/issues/693"));
+    assert.ok(missing);
+    const finding = { ...missing, check: "complete", profile: "custodial/owner", view: "home" } as const;
+    assert.deepEqual(blockers([finding], launch, s.home)[0].issues, [914]);
     s.filingUnit.nmPitRc.custodialYearEndAges = { custodial: 15 };
     assert.equal(result(s).credit("nm-child-day-care"), review.nmCustodialBirthday.at15);
     s.filingUnit.nmPitRc.custodialYearEndAges.custodial = 14;
