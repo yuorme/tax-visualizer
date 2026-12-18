@@ -138,6 +138,9 @@ def add_household(situation, row):
         tax_unit["local_income_tax"] = {year: local}
     if row["state"] == "AL":
         tax_unit["local_occupational_tax"] = {year: row["localPayment"]}
+    if row["state"] == "WV" and "municipalServiceFee" in row:
+        # A weekly service fee is an occupational charge outside Schedule A line 5a.
+        tax_unit["local_occupational_tax"] = {year: row["municipalServiceFee"]}
     if row["state"] == "MI" and not row["heatingClaim"]:
         tax_unit["mi_home_heating_credit"] = {year: 0}
     if row["state"] == "MN" and not row["homesteadReceipt"]:

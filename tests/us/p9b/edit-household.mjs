@@ -46,6 +46,20 @@ try {
       assert.equal(await page.textContent("#us-origin-wages-1"), "User-entered");
       assert.equal(await page.textContent("#us-origin-age-1"), "Default");
 
+      const wv = structuredClone(family);
+      wv.home = "US-WV";
+      wv.filingUnit.adults[0].grossAnnualWages = 280000;
+      wv.filingUnit.adults[1].grossAnnualWages = 170000;
+      const city = page.locator('#us-estimate [data-line="city-income"]');
+      await open(wv);
+      assert.match(await city.textContent(), /^\$39 · Default · .*104 covered worker-weeks/);
+      assert.doesNotMatch(await city.textContent(), /%/);
+      assert.equal(await page.getByRole("button", { name: "Source for municipal service fee" }).count(), 1);
+      await fits();
+      await open({ ...wv, homeOverrides: { home: wv.home, year: 2026, cityEffectivePercentOfGross: 0.03 } });
+      assert.equal(await city.textContent(), "$135 at 0.03% · User-entered");
+      await fits();
+
       const indiana = { ...owner, home: "US-IN" };
       const bill = { home: "US-IN", year: 2026, annualPropertyBill: 2500 };
       const countyLine = page.locator('#us-estimate [data-line="county-income"]');

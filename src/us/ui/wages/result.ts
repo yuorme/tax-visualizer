@@ -100,6 +100,11 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
     const ct40 = county && !(county.status === "available" && county.origin === "User-entered");
     const miCity = id === "city-income" ? estimate.inputs.miCityTax : undefined;
     const input = ct40 ? county : miCity ? miCity.tax : estimate.inputs[key];
+    const serviceFee =
+      id === "city-income" &&
+      line.jurisdiction === "US-WV" &&
+      input.status === "available" &&
+      input.origin === "Default";
     const override = miCity?.wageOverride;
     const split =
       override &&
@@ -108,7 +113,7 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
       ? `${miCity.effectivePercentOfGross !== undefined ? ` at ${quantity.format(miCity.effectivePercentOfGross)}%` : ""} · City returns`
       : ct40
         ? " · CT-40"
-        : input.status === "available" && input.unit === "percent"
+        : !serviceFee && input.status === "available" && input.unit === "percent"
           ? ` at ${id === "city-income" && input.origin === "User-entered" ? input.value : quantity.format(input.value)}%`
           : "";
     const origin = input.status === "available" ? ` · ${input.origin}` : "";
@@ -127,7 +132,12 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
       ? `${split}. City returns use exemptions left after wages. The extra tax on retirement is weighted by residents, including untaxed areas.`
       : (miCity?.evidence.derivation ?? advance);
     lines.append(
-      termWithSource(label, "evidence" in input ? input.evidence : miCity?.evidence, sources, calculation),
+      termWithSource(
+        serviceFee ? "Municipal service fee" : label,
+        "evidence" in input ? input.evidence : miCity?.evidence,
+        sources,
+        calculation,
+      ),
       amount,
     );
   }
