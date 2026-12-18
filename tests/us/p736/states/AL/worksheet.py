@@ -21,7 +21,7 @@ def whole(x):
 
 
 @cache
-def local_rates():
+def local_weights():
     lines = source("p4-sc-al-population.txt").splitlines()
     start = next(i for i, line in enumerate(lines) if line.startswith("SUMLEV,"))
     rows = list(csv.DictReader(lines[start:]))
@@ -35,6 +35,11 @@ def local_rates():
     macon = sum(int(r["POPESTIMATE2025"]) for r in rows if r["COUNTY"] == "087" and r["SUMLEV"] == "157"
                 and r["PLACE"] not in ("55440", "70128", "77304"))
     assert people == 5_193_088 and macon == 8_308 and len(rates) == 29
+    return people, macon, city, places, rates
+
+
+def local_rates():
+    people, macon, city, _, _ = local_weights()
     return macon / people, city / people
 
 
@@ -92,8 +97,8 @@ def form40(taxable, joint):
 def local_payments(workers, quantities):
     gross = sum(w[0] for w in workers)
     county, city = quantities.get("rates", local_rates())
-    # Stress the unknown municipal bases together. Keep Auburn gross and keep
-    # user-entered effective rates on gross. Recompute the full return below.
+    # Preserve the original Auburn-only counterfactual as a negative control.
+    # The supported range uses local_bounds below.
     excluded = sum(health + k for _, _, health, k in workers) if quantities.get("stress") else 0
     overrides = quantities.get("overrides", {})
     county_base = gross if "countyEffectivePercentOfGross" in overrides else gross - excluded
@@ -103,7 +108,7 @@ def local_payments(workers, quantities):
     return county_base * county / 100, city_tax
 
 
-def form40_lines(row, quantities, cells):
+def form40_lines(row, quantities, cells, *, city_change=0, line8=None):
     unit, workers = row["filingUnit"], quantities["workers"]
     joint = len(workers) == 2
     head = unit["filingStatus"] == "head-of-household"
@@ -111,7 +116,8 @@ def form40_lines(row, quantities, cells):
     if bill is None:
         bill = (30_000 - 2_000) * .020 + 30_000 * .020
     county, city = local_payments(workers, quantities)
-    occupational = whole(county + city)
+    city += city_change
+    occupational = whole(county + city) if line8 is None else line8
     agi = sum(g - health - k for g, _, health, k in workers)
     agi += sum(max(0, a.get("annualQualifyingPension", 0) - 6_000) for a in unit["adults"])
     covered = [g - health for g, _, health, _ in workers]
@@ -137,6 +143,39 @@ def form40_lines(row, quantities, cells):
     }
 
 
+def local_bounds(row, quantities, cells, result):
+    """Bound signed benchmark minus repriced tax, including intermediate Schedule A bands."""
+    if "cityEffectivePercentOfGross" in quantities.get("overrides", {}):
+        return 0, 0
+    people, _, city, places, rates = local_weights()
+    # p736-al-ar-al-occupations.txt and Auburn's return. Macon also taxes pre-deduction pay.
+    # #1006: Opelika and Tuskegee distinguish gross from taxable compensation.
+    # Neither form settles section 125 premiums or traditional employee deferrals.
+    gross_places = ("Auburn", "Bessemer", "Gadsden", "Glencoe", "Leeds", "Rainbow City")
+    uncertain = city - sum(places[p] * rates[p] for p in gross_places)
+    assert uncertain == 327_691
+    gross = sum(w[0] for w in quantities["workers"])
+    excluded = sum(health + k for _, _, health, k in quantities["workers"])
+    # Include both the survey rate and the city's 3%, without relying on offsetting errors.
+    low = -excluded * uncertain / (100 * people)
+    high = gross * places["Tuskegee"] * (3 - rates["Tuskegee"]) / (100 * people)
+    paid = result["county-income"] + result["city-income"]
+    lower = upper = 0
+    for deduction in range(whole(paid + low), whole(paid + high) + 1):
+        # Within one rounded deduction, the preliminary state payment is fixed.
+        # As local tax rises, federal net cannot rise and final state tax cannot fall.
+        # Include both one-sided limits at each half dollar, even for partial exclusions.
+        left = max(low, deduction - .5 - paid)
+        right = min(high, deduction + .5 - paid)
+        a, b = (form40_lines(row, quantities, cells, city_change=x, line8=deduction) for x in (left, right))
+        base = result["federal-net"] + result["state-income"]
+        lower = min(lower, base - right - a["federal-net"] - b["state-income"])
+        upper = max(upper, base - left - b["federal-net"] - a["state-income"])
+    # Round outwards at hand.csv precision.
+    lower, upper = floor(lower * 10_000) / 10_000, ceil(upper * 10_000) / 10_000
+    return lower, upper
+
+
 def column_total(row, quantities, cells, compute):
     # checkJurisdiction uses the preceding home. Keep its household spending,
     # driving and value, then price the destination rates and senior parcel.
@@ -148,19 +187,25 @@ def column_total(row, quantities, cells, compute):
     if row["tenure"] == "owner" and column["property"] is not None:
         column["property"] *= housing(home)[2] / quantities["valuation"]
     result = compute(row, quantities, column)
+    if row["state"] == "AL":
+        low, high = local_bounds(row, quantities, column, result)
+        assert max(-low, high) <= 15, (row, low, high)
     fuel = (column["federal_gasoline"] + column["state_gasoline"]) * mileage()[home] / mileage()[row["state"]]
     return signed(result, column["sales"], fuel)
 
 
 def calculate(row, quantities, cells):
+    result = form40_lines(row, quantities, cells)
+    low, high = local_bounds(row, quantities, cells, result)
+    assert max(-low, high) <= 15, (row, low, high)
     alternative = form40_lines(row, {**quantities, "stress": True}, cells)
     fuel = cells["federal_gasoline"] + cells["state_gasoline"]
-    return {**form40_lines(row, quantities, cells),
+    return {**result, "al-local-low": low, "al-local-high": high,
             "al-local-alternative": signed(alternative, cells["sales"], fuel),
             "column-total": column_total(row, quantities, cells, form40_lines)}
 
 
-def edited_total(scenario, stress=False):
+def edited_total(scenario, stress=False, bounds=False):
     state, unit, tenure = scenario["home"][-2:], scenario["filingUnit"], scenario["tenure"]
     h, o = scenario["household"], scenario.get("homeOverrides", {})
     row = dict(state=state, filingUnit=unit, tenure=tenure, charity=h.get("annualCharitableGifts", 0),
@@ -180,6 +225,8 @@ def edited_total(scenario, stress=False):
     fuel = (cells["federal_gasoline"] + cells["state_gasoline"]) * gallons / q["gallons"]
     compute = form40_lines if state == "AL" else run_path(str(STATES / "AR/worksheet.py"))["ar1000f"]
     result = compute(row, q, cells)
+    if bounds:
+        return local_bounds(row, q, cells, result)
     return signed(result, cells["sales"], fuel)
 
 
@@ -189,12 +236,21 @@ def signed(result, sales, fuel):
 
 
 if __name__ == "__main__":
+    blocked = []
     for entry in map(json.loads, sys.stdin):
         scenario = entry["scenario"]
         total = edited_total(scenario)
-        if "--stress" in sys.argv:
+        if "--bounds" in sys.argv:
+            if entry["id"].startswith("AL/"):
+                low, high = edited_total(scenario, bounds=True)
+                print(entry["id"], f"{total:.4f} {low:+.4f} {high:+.4f}")
+                if max(-low, high) > 15:
+                    blocked.append(entry["id"])
+        elif "--stress" in sys.argv:
             alternative = edited_total(scenario, True)
             if abs(total - alternative) > .0001:
                 print(entry["id"], f"{total:.4f} {alternative:.4f} {total - alternative:+.4f}")
         else:
             print(entry["id"], f"{total:.4f}")
+    if blocked:
+        sys.exit("Withhold AL: wage-base range exceeds $15 for " + ", ".join(blocked))
