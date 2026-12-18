@@ -19,7 +19,7 @@ function scenario(home: "US-NY" | "US-NJ" | "US-ME", wages: number[], age = 5, p
     wages,
     dependents: [child(age)],
     tenure: "owner",
-    overrides: { annualPropertyBill: 0 },
+    overrides: { annualPropertyBill: 0, ...(home === "US-NJ" && { njEmbeddedRelief: 0 }) },
   });
   s.filingUnit.dependentCare = {
     persons: [{ personId: s.filingUnit.dependents[0].id, ageAtCare: age, netExpenses: paid }],
@@ -226,6 +226,7 @@ test("Standalone NJ accepts the W-2 taxable amount with a filed exclusion and no
     calculateStateBase(
       {
         ...i,
+        jurisdictionInputs: { ...i.jurisdictionInputs, njEmbeddedRelief: 0 },
         pass: "final",
         federal: i.federal,
         federalTaxSubtraction: 0,

@@ -26,6 +26,11 @@ localIncome:
         - p4-pa-lst
         - p4-pa-pennsbury-resident-code
         - p4-pa-philadelphia-rate-history
+        - p4-ne-pa-base
+        - p4-ne-pa-forgiveness
+        - p414-pa-40in
+        - p961-philadelphia-wage
+        - p961-philadelphia-petition
       vintage: 2025 Census estimates and 2026 schedules
       basis: derived
       estimated: true
@@ -34,7 +39,9 @@ localIncome:
         to whole dollars on the Act 32 annual return before weighting. Use the separate Philadelphia Wage Tax
         calculation. Weight liabilities at $75,000 by each district's share of all 13,059,432 residents, including
         districts with zero liability. Put the income taxes and the per-worker LST benchmark once in city. Divide the combined
-        benchmark dollars by $75,000 and multiply by 100 to get the Basic percent of gross wages.
+        benchmark dollars by $75,000 and multiply by 100 to get the Basic reference percent.
+        For household estimates (#909), use each worker's compensation, weekly LST installments and gross
+        Philadelphia withholding. Assume approved petitions where Schedule SP applies. Record refunds separately.
   cityEffectivePercentOfGross:
     status: available
     value: 1.5899796493390326

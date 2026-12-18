@@ -414,7 +414,11 @@ test("NJ Worksheet H keeps the $15,000 cap, 18% of rent and refundable $50 on di
     assert.equal(creditCandidate.returnLines.propertyTaxCreditElected, 1);
   }
   assert.equal(njCandidates({ wages: [30000], ownerTax: 0 }).length, 1);
-  const owner = household("US-NJ", { wages: [204500], tenure: "owner", overrides: { annualPropertyBill: 10000 } });
+  const owner = household("US-NJ", {
+    wages: [204500],
+    tenure: "owner",
+    overrides: { annualPropertyBill: 10000, njEmbeddedRelief: 0 },
+  });
   const renter = household("US-NJ", {
     wages: [16000],
     entries: { monthlyQualifyingRent: 250, qualifyingRentMonths: 12 },

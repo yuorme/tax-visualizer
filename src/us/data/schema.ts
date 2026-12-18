@@ -385,6 +385,7 @@ export const jurisdictionDataSchema = z
     employeePayroll: programSetSchema("employee-payroll"),
     housingCredits: programSetSchema("housing-credit"),
     localIncome: localIncomeSchema,
+    wvServiceFeeWeeks: derivedDatumSchema("weeks/year").optional(),
     sales: z.strictObject({
       stateRate: datumSchema("percent"),
       weightedLocalRate: derivedDatumSchema("percent"),

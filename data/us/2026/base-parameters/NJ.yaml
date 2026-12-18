@@ -1,0 +1,11 @@
+nj-gross-income-wage-base:
+  # Upper endpoint for an unknown working-age award, independent of current income.
+  owner-anchor-maximum:
+    status: available
+    value: 1500
+    unit: USD/year
+    evidence:
+      sources: [p860-nj-anchor]
+      vintage: "2025 benefit paid in 2026"
+      basis: published
+      estimated: false

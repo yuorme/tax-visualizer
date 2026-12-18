@@ -27,9 +27,10 @@ import {
 import { fixedCellReturns, materialSalesRange, priceSalesCells } from "../household/sales-table.ts";
 import { resolveSeniorProperty, seniorHouseholdProgram } from "../household/senior-property.ts";
 import { resolveIndianaCountyTax } from "../state/base/regions/mw/indiana.ts";
+import { type NjPricing, njPricing } from "../state/base/regions/ne/new-jersey.ts";
 import { dcBillReason, needsDcNetBill } from "../state/dc/property.ts";
 import { neLaunchPtcPayment, unknownPtcPayment } from "../state/ne/ptc.ts";
-import { decimalProduct } from "../wage-arithmetic.ts";
+import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
 import { michiganCityTax } from "./michigan-city.ts";
 
 export { derivedEvidence };
@@ -147,7 +148,11 @@ function netBenefitCents(scenario: UsScenario, federal: FederalData, otherIncome
   return { minimum, maximum };
 }
 
-type Spending = Pick<SharedHouseholdQuantities, "annualTaxableSpending" | "spendingRange">;
+const njHomeSpending = Symbol("NJ sales on restored levy");
+type Spending = Pick<SharedHouseholdQuantities, "annualTaxableSpending" | "spendingRange"> & {
+  [njHomeSpending]?: Spending;
+  [njPricing]?: NjPricing;
+};
 
 export function spendingAtRate(
   quantities: Spending,
@@ -155,6 +160,7 @@ export function spendingAtRate(
   jurisdiction: Jurisdiction,
   pricingElection = false,
 ): ResolvedInput<"USD/year"> {
+  if (jurisdiction === "US-NJ" && quantities[njHomeSpending]) quantities = quantities[njHomeSpending];
   const range = quantities.spendingRange;
   if (!range) return quantities.annualTaxableSpending;
   const prices = range.prices[jurisdiction];
@@ -169,12 +175,38 @@ export function spendingAtRate(
   );
 }
 
+function resolveSpending(
+  home: JurisdictionData | undefined,
+  workers: SharedHouseholdQuantities["workers"],
+  scenario: UsScenario,
+  year: UsYearData,
+  eligibleHomeSalesTax?: number,
+): Spending {
+  const amount = scenario.household.annualTaxableSpending;
+  const o = scenario.homeOverrides;
+  const net =
+    home?.jurisdiction === "US-NJ" && o?.annualPropertyBill !== undefined && o.propertyReliefAlreadyIncluded !== false;
+  if (amount !== undefined) return { annualTaxableSpending: entered(amount, "USD/year") };
+  if (!net) return resolveTableSpending(home, workers, scenario, year, eligibleHomeSalesTax);
+
+  // The net bill alone drove the shared estimate before NJ collected embedded payments.
+  // Keep that baseline for destinations. Only the NJ return uses the reconstructed levy.
+  const pricing: NjPricing | undefined = o.njEmbeddedRelief === undefined ? {} : undefined;
+  const neutral = { ...scenario, homeOverrides: { ...o, njEmbeddedRelief: 0 } };
+  const shared = resolveTableSpending(home, workers, neutral, year, eligibleHomeSalesTax, pricing);
+  if (pricing) return { ...shared, [njPricing]: pricing };
+  if (!o.njEmbeddedRelief) return shared;
+  const local = resolveTableSpending(home, workers, scenario, { ...year, jurisdictions: [home] }, eligibleHomeSalesTax);
+  return { ...shared, [njHomeSpending]: local };
+}
+
 function resolveTableSpending(
   home: JurisdictionData | undefined,
   workers: SharedHouseholdQuantities["workers"],
   scenario: UsScenario,
   year: UsYearData,
   eligibleHomeSalesTax?: number,
+  pricing?: NjPricing,
 ): Spending {
   const unavailable = (reason: string): Spending => ({ annualTaxableSpending: missing("USD/year", reason) });
   const grid = home?.sales.spending;
@@ -248,6 +280,32 @@ function resolveTableSpending(
     row = rows.find(r => intersects(r, interval.upper, interval.upper));
   }
   if (!row) return unavailable("No spending cell for home table income and IRS family size");
+  if (pricing && scenario.homeOverrides) {
+    const current = row;
+    const overrides = scenario.homeOverrides;
+    const local = { ...year, jurisdictions: [home] };
+    pricing.withSales = (njEmbeddedRelief, njTaxableRecovery, election) => {
+      const income = bounds(election.federal.additionalLines.schedule1Line8z ?? 0).upper;
+      if (intersects(current, income, income)) return { status: "complete", value: election.score };
+      // A different IRS cell can also switch the winning Schedule A election. Follow the
+      // same recovery loop as an explicit answer, then compare in the original sales basis.
+      const variant = {
+        ...scenario,
+        homeOverrides: { ...overrides, njEmbeddedRelief },
+        filingUnit: { ...scenario.filingUnit, njTaxableRecovery },
+      };
+      const spending = resolveTableSpending(home, workers, variant, local, eligibleHomeSalesTax).annualTaxableSpending;
+      if (spending.status !== "available")
+        return { status: "incomplete", gaps: [{ path: "annualTaxableSpending", reason: spending.reason }] };
+      const [bar] = fixedCellReturns(variant, local, spending.value, eligibleHomeSalesTax);
+      if (bar.incomeTax.status === "incomplete") return bar.incomeTax;
+      const rate = bar.inputs.combinedSalesPercent;
+      if (rate.status !== "available")
+        return { status: "incomplete", gaps: [{ path: "combinedSalesPercent", reason: rate.reason }] };
+      const change = ((spending.value - current.value / headingRate) * rate.value) / 100;
+      return { status: "complete", value: decimalSum(bar.incomeTax.value.score, change) };
+    };
+  }
   const { lower: incomeCents, upper } = interval;
   let annualTaxableSpending: ResolvedInput<"USD/year"> = {
     status: "available",
@@ -404,9 +462,7 @@ export function createHouseholdDefaultsResolver(calculateWageBases: WageBaseCalc
         workerId: hasWages ? payer : null,
         origin: filingUnit.defaultPremiumPayerId === undefined ? "Default" : "User-entered",
       },
-      ...(entries.annualTaxableSpending === undefined
-        ? resolveTableSpending(home, workers, scenario, data, eligibleHomeSalesTax)
-        : { annualTaxableSpending: entered(entries.annualTaxableSpending, "USD/year") }),
+      ...resolveSpending(home, workers, scenario, data, eligibleHomeSalesTax),
       homeValue: resolveInput(
         home?.housing.medianOwnerValue ?? { status: "missing", unit: "USD", reason: "Home value default missing" },
         entries.homeValue,
@@ -438,7 +494,9 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
   const residence = assumedSeniorResidence(scenario, data.jurisdiction);
   const propertyReliefAlreadyIncluded =
     overrides?.annualPropertyBill !== undefined && (overrides.propertyReliefAlreadyIncluded ?? true);
+  const pricing = (quantities as Spending)[njPricing];
   const inputs = {
+    ...(data.jurisdiction === "US-NJ" && pricing && { [njPricing]: pricing }),
     ...(data.jurisdiction === "US-DC" && dcTrials(quantities)),
     ...(overrides?.inCountyFips && { inCountyFips: overrides.inCountyFips }),
     ...(overrides?.inLakeResidentialCreditClaimed !== undefined && {
@@ -552,6 +610,11 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
         ? { ...residence.utRenterClaim, priorQualifyingRent: residence.utOwnerPriorQualifyingRent }
         : residence?.utRenterClaim,
     propertyReliefAlreadyIncluded,
+    ...(data.jurisdiction === "US-NJ" &&
+      propertyReliefAlreadyIncluded &&
+      overrides?.njEmbeddedRelief !== undefined && {
+        njEmbeddedRelief: overrides.njEmbeddedRelief,
+      }),
     annualQualifyingRent: product(
       [quantities.monthlyQualifyingRent, quantities.qualifyingRentMonths],
       "USD/year",

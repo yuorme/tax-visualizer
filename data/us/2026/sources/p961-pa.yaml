@@ -1,0 +1,14 @@
+p961-philadelphia-wage:
+  label: Philadelphia Wage Tax treatment of pretax deductions
+  publisher: City of Philadelphia Department of Revenue
+  url: https://www.phila.gov/2020-06-15-what-types-of-income-are-not-subject-to-the-wage-tax/
+  vintage: "2020 guidance"
+  retrievedOn: 2026-12-17
+  publicationStatus: final
+p961-philadelphia-petition:
+  label: Wage Tax employer rates and income-based refund
+  publisher: City of Philadelphia Department of Revenue
+  url: https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/
+  vintage: "2026"
+  retrievedOn: 2026-12-17
+  publicationStatus: final

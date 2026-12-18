@@ -7,13 +7,15 @@ import type {
 } from "../../contracts/stages.ts";
 import type { Evidence, ResolvedInput } from "../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
+import { covered } from "../federal/parameters.ts";
 import { iowaResidentProgram } from "../household/iowa-surtax.ts";
 import { northDakotaPropertyTax } from "../household/north-dakota.ts";
 import { ohioLocalReturn } from "../state/base/regions/mw/ohio.ts";
-import { paRetirementEit } from "../state/local-income.ts";
+import { paLocalWages, paRetirementEit } from "../state/local-income.ts";
 import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
 import { michiganCityTax } from "./michigan-city.ts";
 import { product, spendingAtRate } from "./resolve.ts";
+import { wvServiceFees } from "./west-virginia.ts";
 
 export interface DefaultTaxesInput {
   scenario: UsScenario;
@@ -92,6 +94,58 @@ function fuelLine(
   };
 }
 
+function paCityTax({
+  data,
+  quantities,
+  scenario,
+  inputs,
+}: Omit<DefaultTaxesInput, "federal">): { tax: ResolvedInput<"USD/year">; refund?: TaxLine } | undefined {
+  const rate = inputs.cityEffectivePercentOfGross;
+  if (data.jurisdiction !== "US-PA" || rate.status !== "available" || rate.origin !== "Default") return;
+  const { workers } = quantities;
+  const local =
+    workers.status === "incomplete"
+      ? workers
+      : covered(() =>
+          paLocalWages({
+            data,
+            workers: workers.value,
+            filingUnit: scenario.filingUnit,
+            jurisdictionInputs: inputs,
+          }),
+        );
+  if (local.status === "incomplete")
+    return { tax: { status: "missing", unit: "USD/year", reason: local.gaps.map(g => g.reason).join("; ") } };
+  const { bill, refund, refundGap } = local.value;
+  const petition = {
+    kind: "tax",
+    jurisdiction: data.jurisdiction,
+    category: "refundable-credit",
+    id: "pa-philadelphia-wage-refund",
+  } as const;
+  return {
+    tax: {
+      ...rate,
+      unit: "USD/year",
+      value: bill,
+      assumption:
+        "Resident-weighted EIT, Philadelphia gross withholding and weekly Local Services Tax. Locally taxable retirement pay counts at the worker's worksite. Pension alone incurs no worker fee. Unclassified pensions assume ordinary treatment within tolerance (#909).",
+    },
+    refund: refundGap
+      ? { ...petition, status: "missing", reason: `${refundGap.path}: ${refundGap.reason}` }
+      : refund
+        ? {
+            ...petition,
+            status: "estimated",
+            amount: -refund,
+            evidence: [rate.evidence],
+            assumption:
+              "Assumes eligible workers obtain Schedule SP approval and petition Philadelphia for a Wage Tax refund after withholding (#909).",
+          }
+        : undefined,
+  };
+}
+
 /** P8b adds these lines once; premiums are health costs and renter credits belong to P6c. */
 export function calculateDefaultTaxes({
   scenario: raw,
@@ -114,8 +168,11 @@ export function calculateDefaultTaxes({
     origin: "User-entered",
     estimated: false,
   };
+  const pa = paCityTax({ data, quantities, scenario, inputs });
   const cityTax = (): ResolvedInput<"USD/year"> => {
     const rate = inputs.cityEffectivePercentOfGross;
+    if (data.jurisdiction === "US-WV" && rate.status === "available" && rate.origin === "Default")
+      return wvServiceFees(data, scenario.filingUnit.adults);
     // Both Missouri cities exclude qualified deferrals and cafeteria premiums (RSMo 92.113).
     // A household override already expresses the effective tax as a percentage of gross.
     if (data.jurisdiction === "US-MO" && rate.status === "available" && rate.origin === "Default") {
@@ -172,8 +229,10 @@ export function calculateDefaultTaxes({
       inputs.miCityTax?.tax ??
         michiganCityTax({ scenario, data, quantities, inputs })?.tax ??
         ohioLocalReturn(scenario, data, quantities, "municipal") ??
+        pa?.tax ??
         cityTax(),
     ),
+    ...(pa?.refund ? [pa.refund] : []),
     line(
       identity("property", "property"),
       data.jurisdiction === "US-ND"

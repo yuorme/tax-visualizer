@@ -12,7 +12,7 @@ import {
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { createStateCreditCalculator } from "../../../credits/index.ts";
 import { massachusettsLowIncome } from "../../../credits/regions/ne/common.ts";
-import { missingPaLocalPension, paRetirementEit } from "../../../local-income.ts";
+import { missingPaLocalPension, paLocalWages, paRetirementEit } from "../../../local-income.ts";
 import {
   missingNyDisability,
   missingNyOverlap,
@@ -21,6 +21,7 @@ import {
   type PensionKey,
   priceNortheast,
   unresolvedPension,
+  withPaWorkers,
 } from "../../../northeast.ts";
 import { calculateStateSchedule } from "../../../schedules/index.ts";
 import { CoverageError, federalLines, number, positive } from "../../shared.ts";
@@ -104,7 +105,7 @@ export function filedRetirement(formula: StateBaseFormula, key: PensionKey): Sta
         input.filingUnit,
         input.quantities.tenure,
         input.quantities.housingSubsidyStatus,
-        j,
+        key === "paPension" ? withPaWorkers(j, input.workers) : j,
         facts => {
           const variant = { ...input, jurisdictionInputs: facts };
           const bases = formula({ ...context, input: variant });
@@ -115,7 +116,20 @@ export function filedRetirement(formula: StateBaseFormula, key: PensionKey): Sta
             return { base, schedule: schedule.value };
           });
           const credits = createStateCreditCalculator({ federalData: context.options.federalData, selectedUnits });
-          let total = paRetirementEit(input.data, facts, input.filingUnit);
+          // The filed federal return and payroll are fixed. Only the PA bill, the
+          // subsequent city petition and the state returns can change here.
+          let total = 0;
+          if (key === "paPension") {
+            const city = facts.cityEffectivePercentOfGross;
+            if (city.status === "available" && city.origin === "Default") {
+              const local = paLocalWages(variant);
+              if (local.refundGap) return { status: "incomplete", gaps: [local.refundGap] };
+              total = decimalSum(local.bill, -local.refund);
+            } else {
+              // At an entered rate the wage charge is fixed and there is no petition.
+              total = paRetirementEit(input.data, facts, input.filingUnit);
+            }
+          }
           for (const unit of selectedUnits) {
             const tax = credits({ ...variant, ...unit });
             if (tax.status === "incomplete") return tax;
