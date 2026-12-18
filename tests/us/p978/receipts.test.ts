@@ -193,6 +193,47 @@ test("Empty Kansas claims leave the senior parcel intact, including a saved zero
   assert.equal(signed(price(s, options).ks, 0).toFixed(2), "10671.44");
 });
 
+test("Kansas refund history reaches the refund calculation without replacing the senior parcel", () => {
+  const s = seniorOwner("US-KS");
+  const parcel = price(s).ks.inputs.ksHomestead;
+  for (const answer of [false, true]) {
+    for (const history of [
+      { priorYearRefundReceived: answer },
+      { priorYearRefundAwarded: answer },
+      { priorYearRefundAwarded: answer, priorYearRefundReceived: false },
+    ]) {
+      s.homeOverrides = { home: s.home, year: s.year, ksHomestead: history };
+      delete s.filingUnit.ksFederalEitcReceived;
+      const blank = price(s).ks;
+      missingSeniorReceipt(blank);
+      assert.deepEqual(blank.inputs.ksHomestead, { ...parcel, ...history });
+      s.filingUnit.ksFederalEitcReceived = 0;
+      assert.equal(signed(price(s).ks, 35).toFixed(2), "10636.44");
+      s.filingUnit.ksFederalEitcReceived = 3002;
+      assert.equal(signed(price(s).ks, 0).toFixed(2), "10671.44");
+    }
+    s.homeOverrides = { home: s.home, year: s.year, ksPriorYearRefundAwarded: answer };
+    s.filingUnit.ksFederalEitcReceived = 3002;
+    const { ks } = price(s);
+    assert.equal(ks.inputs.ksHomestead?.priorYearRefundAwarded, answer);
+    assert.equal(ks.inputs.ksHomestead?.eligibleGeneralPropertyTax, 3000);
+    assert.equal(signed(ks, 0).toFixed(2), "10671.44");
+  }
+});
+
+test("Kansas refund history stays home when Indiana supplies the comparison defaults", () => {
+  const s = seniorOwner("US-IN");
+  s.filingUnit.ksFederalEitcReceived = 0;
+  const history = { priorYearRefundAwarded: true, priorYearRefundReceived: false };
+  const baseline = price(s);
+  assert.deepEqual(price(s, { ksHomestead: { year: s.year, claim: history } }), baseline);
+  assert.equal(signed(baseline.ks, 35).toFixed(2), "10560.26");
+  const claim = { ...history, federalEitcReceived: 3002 };
+  const { ks } = price(s, { ksHomestead: { year: s.year, claim } });
+  assert.deepEqual(ks.inputs.ksHomestead, { ...baseline.ks.inputs.ksHomestead, federalEitcReceived: 3002 });
+  assert.equal(signed(ks, 0).toFixed(2), "10595.26");
+});
+
 test("Editing a Kansas receipt preserves personal parcel facts, including zero and false", () => {
   const s = seniorOwner("US-KS");
   const facts = { timelyPaidTax: 0, svrBaseYear: false } as const;

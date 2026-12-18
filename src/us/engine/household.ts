@@ -205,13 +205,16 @@ function calculateBar(
           filingUnit.adults.some(a => a.age >= number(seniorProgram.params, "transfer-age", "years")))
       : filingUnit.adults.some(a => a.age > freezeAge);
   const raw = resolveJurisdictionInputs({ scenario, quantities, data });
-  // Older links may contain only line 4 or an empty claim. Neither identifies a different parcel.
-  if (
-    ksHomestead &&
-    Object.entries(ksHomestead).some(([key, value]) => key !== "federalEitcReceived" && value !== undefined)
-  ) {
-    raw.ksHomestead = ksHomestead;
-    const advance = ksHomestead.refundAdvance;
+  // Line 4 and prior refund history do not identify a different parcel.
+  const {
+    federalEitcReceived = filingUnit.ksFederalEitcReceived,
+    priorYearRefundAwarded,
+    priorYearRefundReceived,
+    ...ksFacts
+  } = ksHomestead ?? {};
+  if (ksHomestead && Object.values(ksFacts).some(value => value !== undefined)) {
+    raw.ksHomestead = ksFacts;
+    const advance = ksFacts.refundAdvance;
     const bill = raw.annualOwnerTax;
     if (advance && scenario.tenure === "owner" && !raw.propertyReliefAlreadyIncluded && bill.status === "available") {
       // Enter a gross or net bill on the same basis for the property ledger and both deduction elections.
@@ -235,10 +238,13 @@ function calculateBar(
     fullyRefundable ? { ...raw, propertyReliefAlreadyIncluded: true } : raw,
     mayHaveOwnerRelief ? seniorProgram : undefined,
   );
-  // Apply the household receipt after resolving the parcel so it cannot displace a senior example bill.
-  const received = ksHomestead?.federalEitcReceived ?? filingUnit.ksFederalEitcReceived;
-  if (jurisdiction === "US-KS" && scenario.tenure === "owner" && received !== undefined)
-    resolved.ksHomestead = { ...resolved.ksHomestead, federalEitcReceived: received };
+  if (jurisdiction === "US-KS" && scenario.tenure === "owner") {
+    const history: KansasClaim = {};
+    if (federalEitcReceived !== undefined) history.federalEitcReceived = federalEitcReceived;
+    if (priorYearRefundAwarded !== undefined) history.priorYearRefundAwarded = priorYearRefundAwarded;
+    if (priorYearRefundReceived !== undefined) history.priorYearRefundReceived = priorYearRefundReceived;
+    if (Object.keys(history).length) resolved.ksHomestead = { ...resolved.ksHomestead, ...history };
+  }
   const lines = [...calculateDefaultTaxes({ scenario, quantities, inputs: resolved, federal: federalData, data })];
   const sales = lines.find(line => line.category === "sales");
   if (!sales) throw new Error("Default tax ledger must include the sales line");
