@@ -1,0 +1,53 @@
+Maryland local income tax and refundable earned income credit, tax year 2026
+Publisher records checked 2026-12-18. Section summaries and index transcription.
+Hashes are SHA-256 of the downloaded bytes. The index can grow in later sessions.
+
+Tax-General §10-103(a)–(b), page 1
+https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-103.pdf
+e3a3809ef5dfe63ef0948fdd3922ac5b8d5581b43a2726a13028bc466705e431
+Residence determines the county tax on Maryland taxable income. Other local
+general income, earnings, payroll and occupational license taxes are prohibited.
+
+Tax-General §10-704(d)(1)–(2)
+https://mgaleg.maryland.gov/2026RS/Statute_Web/gtg/10-704.pdf
+03221885d1f8b323f6d462c7a21a832cb8659600c461a90df56ce68fe538c213
+The ten-times-rate credit stops at county tax. A refund requires a county law
+and notice to the Comptroller by July 1 preceding the first applicable tax year.
+The optional refund would be the positive excess of five times the applicable
+county rate times federal EIC over county tax. For calendar 2026 the notice
+deadline was July 1, 2025. See also the statewide nonadoption finding in the
+2025 HB 614 fiscal note, page 2, in p736-md-returns.txt.
+
+Local Government §9-314(a), (c)
+https://mgaleg.maryland.gov/2026RS/Statute_Web/glg/9-314.pdf
+1a77378ee96dc495575b0010532b0ed765603fb9a49c86efa4383623b472c52a
+Each code county compiles all public local laws enacted during the year and
+must supply the compilation to the Department of Legislative Services by March 1.
+
+Local Government §9-315(a)–(c)
+https://mgaleg.maryland.gov/2026RS/Statute_Web/glg/9-315.pdf
+d7613c7d53fda6ab239b02d0adcef638f74ddd673fd9bee0a889711c8bbe94a7
+The Department checks with each code county annually, reports noncompliance
+to the Comptroller and publishes the titles or full text of county code
+amendments on the General Assembly website.
+
+Maryland General Assembly, Laws > Counties > Allegany County, Code selector
+https://mgaleg.maryland.gov/mgawebsite/Laws/Counties
+https://mgaleg.maryland.gov/mgawebsite/api/Laws/GetCode?value=Allegany%20County
+6d365294df2353752c633fbe568966815c14d6d3a88aedb0603f79b28fa86152
+Complete Allegany selector response grouped by publication year (Value path
+prefix), showing the bill numbers from DisplayText.
+2021   1-19, 1-20, 2-19, 3-19, 7-18
+2022   2-21
+2023   25-22
+2025   1-24, 2-24, 4-24
+2026   2-25
+
+Allegany County, Code Home Rule Bill 2-25, page 1, title, §I and introduction
+https://mgaleg.maryland.gov/pubs/LegisLegal/County-Legislation/2026-Allegany-County-2-25.pdf
+d30c7b4fd7ca2fa31e52b02c5207858a54a70c4c22e765ef00f10e2c3b3ee8cb
+Introduced November 20, 2025. Restates chapter 98 on public ethics.
+The only 2025 bill in that county index covers ethics, with no EIC enactment.
+The zero conclusion follows from the earlier statewide survey and the absence
+of an enabling law through the statutory deadline. This is a legislative record,
+not a log of Comptroller notices or evidence about other counties' grants.
