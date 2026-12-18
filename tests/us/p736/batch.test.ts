@@ -343,6 +343,7 @@ test("Albany and the statewide return check remittance, election, deductions, re
     state_and_local_sales_or_income_tax: "3313.4900",
     tax_unit_itemizes: "0.0000",
     taxable_income_deductions: "16100.0000",
+    additional_senior_deduction: "0.0000",
     salt_deduction: "3313.4900",
   };
   const compare = (change: Record<string, string> = {}) => {
@@ -355,10 +356,64 @@ test("Albany and the statewide return check remittance, election, deductions, re
   assert.throws(() => compare({ local_income_tax: "0" }), /payment/);
   assert.throws(() => compare({ tax_unit_itemizes: "1" }), /election/);
   assert.ok(!acceptsRun(compare({ taxable_income_deductions: "16116" })));
+  assert.ok(!acceptsRun(compare({ additional_senior_deduction: "16" })));
+  assert.throws(() => compare({ additional_senior_deduction: "" }), /missing additional_senior_deduction/);
   assert.ok(!acceptsRun(compare({ state_refundable_credits: "16" })));
   assert.ok(!acceptsRun(compare({ income_tax: "4839.3599", state_income_tax: "2532.7119" })));
   assert.ok(acceptsRun(compare({ income_tax: "4809.3599" })));
   assert.ok(!acceptsRun(compare({ income_tax: "4809.3599", state_income_tax: "2542.7119" })));
+});
+
+test("statewide deductions cannot cancel each other even at zero taxable income", () => {
+  const states = new Set(["DE"]);
+  const entry = required(
+    [...launchCases(states, controls.launch, ctx.data)].find(
+      c => c.input.profile === "single-senior-retired" && c.input.tenure === "renter",
+    ),
+  );
+  const id = "DE/single-senior-retired/renter";
+  const tables = selected(ctx.base, states);
+  // p736-de-ky worksheet. No local charges or remittances in either view.
+  tables.hand.set(id, {
+    state: "DE",
+    profile: entry.input.profile,
+    tenure: entry.input.tenure,
+    sales: "0",
+    property: "0",
+    federal_gasoline: "67.4922",
+    state_gasoline: "84.3652",
+    "county-income": "0",
+    "city-income": "0",
+    "default-county-income": "0",
+    "default-city-income": "0",
+    "default-state-payment": "0",
+    "default-local-refund": "0",
+  });
+  tables.supplement.set(id, {
+    ...required(tables.oracle.get(id)),
+    tax_unit_itemizes: "0",
+    taxable_income_deductions: "24150",
+    additional_senior_deduction: "6000",
+  });
+  const passes = (ordinaryError: number, seniorError: number) => {
+    const sample = structuredClone(entry);
+    const income = required(sample.defaultResult).incomeTax;
+    assert.equal(income.status, "complete");
+    const federal = income.value.federal;
+    assert.equal(federal.taxableIncome, 0);
+    Object.assign(federal, { deduction: federal.deduction + ordinaryError });
+    Object.assign(federal.additionalLines, {
+      enhancedSeniorDeduction: federal.additionalLines.enhancedSeniorDeduction + seniorError,
+    });
+    return acceptsRun(scoreCase(sample, tables, { ...manifest, state: "DE", supplement: "supplement.csv" }));
+  };
+  assert.ok(passes(0, 0));
+  assert.ok(!passes(0, 1000));
+  assert.ok(!passes(-1000, 1000)); // Same PE total, wrong split.
+  assert.ok(!passes(16, -1)); // Ordinary alone exceeds $15.
+  assert.ok(!passes(-1, 16)); // Schedule 1-A alone exceeds $15.
+  assert.ok(passes(0, 15));
+  assert.ok(!passes(8, 8)); // Combined error exceeds $15.
 });
 
 test("A1 a copied NC result and an Alaska citation cannot establish independent evidence", t => {
@@ -560,6 +615,7 @@ function statewideFixture(state: "NY" | "VT") {
     local_income_tax: state === "NY" ? "760.4900" : city,
     tax_unit_itemizes: "0.0000",
     taxable_income_deductions: "16100.0000",
+    additional_senior_deduction: "0.0000",
     state_and_local_sales_or_income_tax: state === "NY" ? "3313.4900" : "287.5500",
     salt_deduction: state === "NY" ? "3313.4900" : "287.5500",
   };
@@ -823,6 +879,7 @@ test("R2 B1 CO binds both remittances and the occupational charge to the raw cap
     state_withheld_income_tax: "1851.0873",
     tax_unit_itemizes: "0.0000",
     taxable_income_deductions: "16100.0000",
+    additional_senior_deduction: "0.0000",
     salt_deduction: "4846.9702",
   };
   tables.supplement.set(id, pe);
