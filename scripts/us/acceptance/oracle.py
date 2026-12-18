@@ -200,7 +200,7 @@ def capture(rows, statewide=False):
         "nj_employee_unemployment_insurance_contribution", "nj_employee_workforce_fund_contribution",
     )
     if statewide:
-        columns += ("tax_unit_itemizes", "taxable_income_deductions", "salt_deduction")
+        columns += ("tax_unit_itemizes", "taxable_income_deductions", "salt_deduction", "additional_senior_deduction")
     values = {name: sim.calculate(name, 2026, map_to="household") for name in columns}
     index = {key: i for i, key in enumerate(sim.populations["household"].ids)}
     counties = sim.calculate("county_str", 2026)
