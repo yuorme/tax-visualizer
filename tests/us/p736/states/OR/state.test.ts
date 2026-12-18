@@ -12,6 +12,10 @@ import {
   tolerance,
 } from "../../../../../scripts/us/acceptance/compare.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
+import { loadYear } from "../../../../../src/us/data/load.ts";
+import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
+import { editedScenario, offered, profileScenario } from "../../../../../src/us/publication/check.ts";
+import { loadProfiles } from "../../../../../src/us/publication/load.ts";
 
 const states = new Set(["OR"]);
 const cases = [...launchCases(states)];
@@ -29,6 +33,34 @@ const leave = "or-paid-family-medical-leave";
 const transit = "or-statewide-transit";
 const wbf = "or-workers-benefit-fund";
 
+test("OR checks the signed total after each offered home edit in both tenures", () => {
+  const home = "US-OR";
+  const data = loadYear(2026);
+  const columns = { ...data, jurisdictions: data.jurisdictions.filter(j => [home, "US-CA"].includes(j.jurisdiction)) };
+  const { editableInputs, profiles } = loadProfiles(2026);
+  const differences: Record<string, number> = {};
+  for (const profile of profiles.filter(p => editableInputs.profiles.includes(p.id))) {
+    for (const tenure of profile.tenures) {
+      const id = `OR/${profile.id}/${tenure}`;
+      const row = hand.get(id);
+      assert.ok(row);
+      for (const edit of editableInputs.edits.filter(e => offered(e, profile.id, tenure, home))) {
+        const key = `${id}/${edit.id}`;
+        const scenario = editedScenario(profileScenario(profile, tenure, home), edit);
+        assert.ok(!("invalid" in scenario), key);
+        const result = calculateHousehold(scenario, columns).results.find(r => r.jurisdiction === home);
+        assert.equal(result?.tax.status, "complete", key);
+        differences[key] = result.tax.netYearlyTax - amount(row, `edit-${edit.id}`);
+      }
+    }
+  }
+  assert.equal(Object.keys(differences).length, 58);
+  assert.deepEqual(
+    Object.entries(differences).filter(([, diff]) => !(Math.abs(diff) < 0.01)),
+    [],
+  );
+});
+
 function amount(row: Row, key: string) {
   assert.ok(row[key]?.trim() && Number.isFinite(Number(row[key])), `${row.profile}/${row.tenure} missing ${key}`);
   return Number(row[key]);
@@ -39,7 +71,7 @@ function checkPayroll(input: (typeof cases)[number]["input"], sheet: Row, pe: Ro
   const gross = filingUnit.adults.map(a => a.grossAnnualWages);
   const subject = filingUnit.adults.map(({ id, grossAnnualWages }) => {
     const worker = workers.find(w => w.id === id);
-    assert.ok(worker && !worker.traditional);
+    assert.ok(worker && worker.traditional === 0 && worker.premium !== null);
     return grossAnnualWages - (worker.treatment === "section125" ? worker.premium : 0);
   });
   const contribution = (wages: number[]) => wages.reduce((n, w) => n + Math.min(w, 184500), 0) * 0.006;
@@ -167,6 +199,12 @@ test("OR preserves the West cells and corrects only the reviewed employee line i
       assert.equal(cell("default-local-refund"), 0, id);
       const expected = other + local + Number(oracle.income_tax) + Number(oracle.state_income_tax);
       const difference = result.tax.netYearlyTax - expected;
+      if (profile === "mfj-two-children" && tenure === "owner") {
+        // #1013: the same two workers with 40 tracked weeks of 30 hours.
+        const tracked = active * 40 * 30 * 0.009;
+        assert.equal((cell(wbf) - tracked).toFixed(2), "15.84");
+        assert.equal((difference + cell(wbf) - tracked).toFixed(4), "15.3767");
+      }
       if (prefix) {
         const legacy = difference - saving;
         assert.ok(Math.abs(legacy) <= tolerance, id);

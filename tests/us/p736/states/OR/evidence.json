@@ -7,6 +7,65 @@
   "supplement": "supplement.csv",
   "coverage": [
     {
+      "fields": [
+        "edit-taxable-spending",
+        "edit-sales-rate",
+        "edit-county-rate",
+        "edit-city-rate",
+        "edit-charitable-gifts",
+        "edit-medical-expenses",
+        "edit-health-premium",
+        "edit-premium-payer",
+        "edit-home-value",
+        "edit-mortgage-interest",
+        "edit-property-bill",
+        "edit-property-bill-before-relief",
+        "edit-rent",
+        "edit-housing-subsidy",
+        "edit-driving-distance",
+        "edit-no-gasoline",
+        "edit-traditional-401k",
+        "edit-roth-401k"
+      ],
+      "file": "p672-tax-table.txt",
+      "line": "2026\nTax Table"
+    },
+    {
+      "fields": ["edit-sales-rate"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Income | Alabama | 2 | 4.00% | Arizona | 2 | 5.60% | Arkansas | 2 | 6.50%"
+    },
+    {
+      "fields": ["edit-sales-rate"],
+      "file": "p4-w-population-irs.txt",
+      "line": "SUMLEV|STATE|STNAME|POPESTIMATE2025",
+      "estimate": {
+        "estimated": true,
+        "derivation": "The 9% home override uses the population-weighted spending proxy across all 46 positive IRS headings for the same income band and household size.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["edit-medical-expenses", "edit-health-premium"],
+      "file": "p414-or-a.txt",
+      "line": "Line 3. AGI threshold. Multiply line 2 by 7.5% (0.075)."
+    },
+    {
+      "fields": ["edit-charitable-gifts"],
+      "file": "p4-fed-irs-p505.txt",
+      "line": "deduction is $1,000 ($2,000 for married"
+    },
+    {
+      "fields": ["edit-traditional-401k", "edit-roth-401k"],
+      "file": "p672-form-8880.txt",
+      "line": "$60,375 $80,500 0.1 0.0 0.0"
+    },
+    {
+      "fields": ["edit-traditional-401k"],
+      "file": "p4-w-or-withholding.txt",
+      "line": "(section 125 plans), retirement plans (section 401k,"
+    },
+    {
       "fields": ["sales"],
       "file": "p4-w-or-sales-zero.txt",
       "line": "Oregon doesn't have a general sales or use/transaction tax."
@@ -869,5 +928,5 @@
       "review": "https://github.com/yuorme/tax-visualizer/pull/947#issuecomment-7793208905"
     }
   ],
-  "digest": "2874a43d71584fd8103bde1a291ab1aeae5cefec2d068889939f9213795da9c3"
+  "digest": "461e44b379ec6fe562763321366d2be95a6540501a5c797fd4ed6f0b1788f5e5"
 }
