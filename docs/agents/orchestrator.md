@@ -61,8 +61,9 @@ Reading results:
 - Read the final report only, not logs, transcripts or the diff. Summarise the evidence it gives; rerun a check or
   open a file only when the report has a gap or contradicts itself.
 - Plan `fixer-simple` for small or one-area fixes and `fixer` for multi-file or tricky fixes. Both prefer Astra.
-  Answer open ownership requests, then send the verdict and branch to the fixer. Use a fresh session for mechanical
-  fixes. For other fixes, reuse an Astra author session only if the plan selects Astra and it used at most 300k tokens.
+  Resolve open ownership requests before each fix round and re-review, then send the verdict and branch to the
+  fixer. Use a fresh session for mechanical fixes. For other fixes, reuse an Astra author session only if the plan
+  selects Astra and it used at most 300k tokens.
 - Scope re-reviews to the fix delta and what it touches. File new test gaps elsewhere as follow-ups unless they
   hide a wrong value. Keep fix rounds on the PR's validation path. Defer or drop unrelated nits on Markdown PRs.
   The round-1 fix brief has the author merge `origin/<base>` (if behind) as its own commit first, so round 2 first

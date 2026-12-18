@@ -13,7 +13,7 @@ continuously and nothing stopped it. The one-line cadence check in [orchestrator
 asks for a count at each merge but never pauses work, and no retro was started once part 1 merged.
 
 Scope: all 37 non-Markdown PRs merged after 02:09 through #1009 at 12:57:39 on December 18. #948 was
-Markdown-only. Wave 2 (#1011) and the job-naming rule (#1012) count toward the next retro.
+Markdown-only. Wave 2 (#1011) counts toward the next retro. The Markdown-only job-naming rule (#1012) does not.
 
 ## Dispatch and approval
 
@@ -101,7 +101,7 @@ label and was matched by time and worktree.
 | #970 | Astra alone blocked a +$83 NJ evidence gap; Sol approved. | Approved. NJ waits on #974 (#985). |
 | #977 | Maine proposal bundle passed while changing PFML (−$8.36). | Approved. Maine stays unsigned. |
 | #980 | MD filed gross could exceed the filing floor without benefits. | Omitted gross voided MD tax. Delta check. |
-| #986 | PA pension class (−$34.47), worker pay, child refund. | Filed path +$334.18. Delta check. |
+| #986 | PA pension class (−$34.47), worker pay, child refund. | Filed path still −$34.47. Delta check. |
 | #987 | KY deduction exceeded the overall itemized limit. | §68 hit the wrong unit on joint returns. Delta check. |
 | #985 | NJ levy (+$49), Schedule 8812 (+$48.41), sales tax (−$53.96). | Blank embedded relief −$50. Delta check. |
 | #988 | A failing reference test could skip PR validation. | Approved. The user merged it (`needs-human`). |
@@ -113,10 +113,11 @@ label and was matched by time and worktree.
 Twenty-two PRs merged after one round. Should-fix findings went to follow-ups such as #951, #952, #957, #962,
 #965, #967, #971, #973, #979, #982, #984, #989, #998, #1002, #1006, #1008 and #1010.
 
-**Offsetting per-line errors passed five of the eight wave-2 state PRs.** Reviewers found that ±$14 changes to
+**Offsetting per-line errors passed six of the eight wave-2 state PRs.** Reviewers found that ±$14 changes to
 two components (net $0) or blanked required zeros still passed on #997 (CT), #1000 (VT), #1001 (DE/KY), #1003
-(AL) and #1005 (MD). #1004 (WV) and #1009 (NY) rejected the same probes. Each was a should-fix with $0 signed
-impact. #1002 moves the check into the shared harness. It is open.
+(AL) and #1005 (MD). #1004 (WV) rejected worksheet offsets and blank zeros but accepted offsetting PolicyEngine
+FICA and income-tax lines. Only #1009 (NY) rejected every probe. Each was a should-fix with $0 signed impact.
+#1002 moves the check into the shared harness. It is open.
 
 **Two post-merge defects traced to this window.** #990 merged with #991 as a should-fix: re-entering WV's
 default 0.03% as a city override charged +$96.46. #1004 fixed it 14h06m later. #992 left New Mexico gap text
@@ -130,7 +131,7 @@ the logs record no cause. The first #985 CI run failed at 18:13 and no fixer sta
 #986 (3), #987 (2) and #992 (1). Five involved test fixtures, expectation files or generated rows and four
 involved source files. No idle gap inside those sessions exceeded 11 minutes. On #986 the fixer
 reported an unanswered ownership request for the standalone filed pension comparison in `retirement.ts`. Round two
-then blocked on that standalone filed path (+$334.18).
+then blocked on that path: the app returned +$334.18 against +$368.64, a $34.47 understatement.
 
 ## Required CI and branch updates
 
@@ -165,25 +166,28 @@ and #1009 await reconciliation.
 
 ## Proposed changes
 
-1. **Gate dispatch on the retro cadence.** 37 counted merges against a cap of 15, with the 10th and 16th merged
-   while part 1 awaited the user. For: a count that never pauses work did not fire for 25 hours. Against: a gate
-   delays engine work for one reporter job. [retros.md](../agents/retros.md) now starts the retro at 10 even
-   while the previous part awaits merge and starts no new issue from 16 until the retro PR is open.
-   orchestrator.md's per-merge check becomes a count before each dispatch round. Measure counted merges at the
-   next retro's start.
+1. **Recover from a missed retro target.** 37 counted merges against a cap of 15, with the 10th and 16th merged
+   while part 1 awaited the user. For: a count that never pauses work did not fire for 25 hours.
+   [retros.md](../agents/retros.md) keeps the start at 10, even while the previous part awaits merge. Once 16
+   counted merges pass with no retro PR open, no new issue starts until one is. Against: the pause costs
+   throughput, and PRs already queued can still merge past 15, so it bounds the overshoot rather than preventing
+   it. It fires only after the target is missed. orchestrator.md's per-merge check becomes a count before each
+   dispatch round. Measure counted merges at the next retro's start.
 2. **Log each resume's own tokens.** Only 3 of 17 resumes logged correctly, misattributing 1,911,672 tokens (8.7%)
    on nine PRs. For: per-PR cost and quota pacing depend on the log. Against: the rule already exists, and text
    alone failed. Better would be quota-router reading the increment from the Codex session id (worth an issue).
-   The rule moves from orchestrator.md to the resume step in [dispatch.md](../agents/dispatch.md) with the formula.
+   The rule moves to the resume step in [dispatch.md](../agents/dispatch.md): subtract two running totals from the
+   same Codex session, and omit `--tokens` when either reading is missing, as CLAUDE.md says.
 3. **Answer ownership requests before the next round.** Nine scope stops on four PRs. Five involved tests,
-   fixtures or generated rows, and #986's unanswered request preceded a +$334.18 round-two blocker. Against:
-   idle time per stop was minutes, and broader pre-approval can block parallel PRs on shared expectation files.
-   The brief rule in orchestrator.md now names the expectation files that lock corrected values, and fix rounds
-   wait for the answer.
+   fixtures or generated rows. #986's request arose during the fix, went unanswered, and round two found a $34.47
+   understatement on that path. Against: idle time per stop was minutes, and broader pre-approval can block
+   parallel PRs on shared expectation files, which stay subject to owner agreement. The brief rule in
+   orchestrator.md now names the expectation files that lock corrected values. Open requests are resolved before
+   a fix round and before a re-review.
 
-Dropped: **per-line checks in per-state briefs.** Five of eight wave-2 state PRs passed offsetting ±$14 errors,
-but all were $0 should-fixes and #1004 and #1009 already rejected them. A brief rule would duplicate #1002's
-shared-harness check. Dispatch #1002 before more per-state evidence instead.
+Dropped: **per-line checks in per-state briefs.** Six of eight wave-2 state PRs passed some offsetting ±$14
+errors, but all were $0 should-fixes. The repetition argues for #1002's shared-harness check, and a brief rule
+would duplicate it. Dispatch #1002 before more per-state evidence instead.
 
 Recorded outside the cap, at the user's request:
 
