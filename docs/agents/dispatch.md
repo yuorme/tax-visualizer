@@ -19,6 +19,12 @@ command for issue work or reviews; `/codex:rescue` is for an ad-hoc second opini
 
 When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash call so its exit wakes the session.
 
+Name every background job (the Bash `description`, a subagent's description) `<task> <ref> <model>-<effort> — <brief>`,
+e.g. `review PR#1011 sol-xh — wave-2 integration arm A`. Task: `code`, `fix`, `data`, `review`, `exp`, `report`,
+`research`, `watch` or `test`. Ref: `I#N` for an issue, `PR#N` for a pull request, `-` for neither. Model: `sol`,
+`astra`, `neon`, `hydrogen`, `opus`, `sonnet` or `haiku`; effort: `lo`, `md`, `hi`, `xh` or `mx`. Brief: five words
+or fewer.
+
 ## Local validation
 
 All sessions on the host share two slots for `npm run check`, `check:us`, `check:ca` and `npm test`.
