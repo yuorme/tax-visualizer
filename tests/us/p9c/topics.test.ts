@@ -3,6 +3,8 @@ import test from "node:test";
 import { readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import { changeHome, parseScenario } from "../../../src/us/contracts/household.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
+import { profileScenario } from "../../../src/us/publication/check.ts";
+import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { type TopicEstimate, topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
@@ -15,6 +17,44 @@ function complete(column: TopicEstimate["home"]) {
   assert.equal(column.tax.status, "complete");
   return column.tax;
 }
+
+test("West Virginia county help excludes the city fee from wage rates", () => {
+  const scenario = changeHome(parseScenario(fixtures[0].scenario), "US-WV");
+  const estimate = topicEstimate({ scenario }, data);
+  const county = fieldsFor("Household", scenario, advanced, estimate).find(
+    f => f.id === "countyEffectivePercentOfGross",
+  );
+  assert.match(county?.hint ?? "", /only county income tax/);
+  assert.match(county?.hint ?? "", /municipal service fee per worker/);
+  assert.doesNotMatch(county?.hint ?? "", /%|Basic county and city rates total/i);
+});
+
+test("West Virginia shows the municipal fee without prefilling a city percentage", () => {
+  const profile = loadProfiles(2026).profiles.find(p => p.id === "mfj-high-itemizing");
+  assert.ok(profile);
+  const scenario = profileScenario(profile, "owner", "US-WV");
+  const fee = "Municipal service fee $38.54";
+  for (const [entry, effective, amount, next] of [
+    ["", fee, "38.54", "0"],
+    ["0", "0", "0.00", "0.03"],
+    ["0.03", "0.03", "135.00", ""],
+    ["", fee, "38.54", undefined],
+  ] as const) {
+    const estimate = topicEstimate({ scenario }, data);
+    const field = fieldsFor("Household", scenario, advanced, estimate).find(
+      f => f.id === "cityEffectivePercentOfGross",
+    );
+    assert.ok(field?.set);
+    assert.equal(field.entered, entry !== "");
+    assert.equal(field.entry, entry);
+    assert.equal(field.effective, effective);
+    assert.match(field.hint ?? "", /Leave blank to use the municipal service fee/);
+    assert.doesNotMatch(field.hint ?? "", /0\.025696|\d%|Basic benchmark uses/);
+    const line = complete(estimate.home).lines.find(l => l.id === "city-income");
+    assert.equal(line?.amount?.toFixed(2), amount);
+    if (next !== undefined) field.set(next);
+  }
+});
 
 test("Texas owner: distinct sales, county, city and bill entries affect only the home column", () => {
   const s = changeHome(parseScenario(fixtures[0].scenario), "US-TX");

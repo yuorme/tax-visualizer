@@ -27,12 +27,22 @@ const exactCredits: Record<string, string[]> = {
   NC: ["nc-dependent-care-repealed", "nc-historic-home-rehabilitation-credit", "nc-ordinary-wage-credit-default"],
   RI: ["ri-elderly-disabled-property", "ri-residential-lead-credit"],
   SC: ["sc-capped-eitc", "sc-dependent-care", "sc-two-wage-earner"],
+  WV: [
+    "wv-family-tax-credit",
+    "wv-dependent-care",
+    "wv-nonfamily-adoption-credit",
+    "wv-motor-vehicle-property-tax-credit",
+    "wv-disabled-veteran-property-tax-credit",
+    "wv-senior-citizens-property-tax-credit",
+    "wv-homestead-excess-property-tax-credit",
+  ],
 };
-const requiredReturns = new Set(["MA", "RI", "NC", "NJ", "SC", "VA"]);
-const exactCharges = new Set(["MA", "RI", "OR"]);
+const requiredReturns = new Set(["MA", "RI", "NC", "NJ", "SC", "VA", "WV"]);
+const exactCharges = new Set(["MA", "RI", "OR", "VA", "WV"]);
 const requiredPayroll: Record<string, string[]> = {
   MA: ["ma-pfml-family", "ma-pfml-medical"],
   RI: ["ri-tdi-tci", "ri-ui-worker-zero"],
+  WV: ["wv-employee-program-default"],
 };
 
 function numeric(cell: string | undefined) {
@@ -76,7 +86,7 @@ export function filedWorksheet(
     if (!within) failures.add(field);
     return expected;
   };
-  const stateLimit = { MA: 0.01, RI: 2, NC: 0, SC: 0, VA: 2, OR: 0 }[state] ?? tolerance;
+  const stateLimit = { MA: 0.01, RI: 2, NC: 0, SC: 0, VA: 2, OR: 0, WV: 0 }[state] ?? tolerance;
   const netState = check(stateField, actual("state-income"), stateLimit, state !== "MA" && state !== "RI");
   const chargeLimit = exactCharges.has(state) ? 0.01 : tolerance;
   const charges = Object.entries(chargeFields).map(([field, id]) => {
@@ -96,10 +106,14 @@ export function filedWorksheet(
   if (
     Object.hasOwn(sheet, refundField) ||
     declaredFields.has(refundField) ||
-    (!prefix && ["MA", "RI", "NC", "SC"].includes(state))
+    (!prefix && ["MA", "RI", "NC", "SC", "WV"].includes(state))
   )
     check(refundField, total(refunds), state === "RI" ? 1 : 0);
   for (const id of exactCredits[state] ?? []) check(id, award(id));
+  if (state === "WV") {
+    check("review-sctc", award("wv-senior-citizens-property-tax-credit", refunds));
+    check("review-heptc", award("wv-homestead-excess-property-tax-credit", refunds));
+  }
   if (state === "MA") check("ma-ui-worker-zero", 0);
   if (state === "RI") {
     for (const id of ["ri-child-dependent-care", "ri-earned-income"]) check(id, award(id), 1);
