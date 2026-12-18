@@ -1,9 +1,12 @@
 ## Milestone retros
 
-A full retro is due when a milestone's last PR merges or 10–15 PRs have merged since the previous retro.
+A full retro is due at [session end](../../CLAUDE.md#session-length), when a milestone's last PR merges, or at
+25 counted merges, whichever comes first ([M12](../retros/milestone-12-part-2.md)). At the cap, start the retro
+immediately and hold new issues until its PR is open.
 Count PRs merged in this repo after the previous retro started, excluding all Markdown-only PRs.
 Each retro covers merges through its start. PRs merged while it awaits approval count toward the next retro.
-The orchestrator starts the retro at 10 and gets it merged before a 16th counted PR merges.
+If session end is the only trigger and the session had fewer than five counted merges, you can carry its work
+forward to the next retro. Record the work in the handoff.
 Write `docs/retros/<milestone>.md` or the next part for an in-progress milestone, such as `milestone-13-part-2.md`.
 
 Per issue, record the agent, model, effort, tokens, rounds to approval and what extra rounds fixed, plus

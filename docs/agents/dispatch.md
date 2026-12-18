@@ -8,7 +8,9 @@ you're notified on exit, never polling:
 -o <scratchpad>/<name>.out - < <scratchpad>/<name>.md > <scratchpad>/<name>.log 2>&1`, with the model and effort
 from the plan. Codex runs `npm ci`, `gh`, `git push` and `fetch-source` and escalates commits and browser commands.
 Assign it the git, pull request and verdict steps. Read only `<name>.out`;
-`grep -m1 'session id'` and `grep -A1 'tokens used'` on `<name>.log` give the rest (a running total once resumed).
+`grep -m1 'session id'` and `grep -A1 'tokens used'` on `<name>.log` give the rest. That total runs across resumes:
+close each resumed job with `--tokens` set to the new total minus that same session's total at its last close. If
+either reading is missing, close without `--tokens` ([M12](../retros/milestone-12-part-2.md)).
 For fix rounds, follow [orchestrator.md](orchestrator.md). When reusing an Astra author session,
 run `codex exec resume <id>` inside its worktree with the planned `-m`, `-c`
 and `-o` flags plus `-c approval_policy='"on-request"' -c approvals_reviewer='"auto_review"'` (omit `--approve-for-me`
@@ -18,6 +20,16 @@ worktree; Claude reviews use the harness's. A UI review runs the browser steps i
 command for issue work or reviews; `/codex:rescue` is for an ad-hoc second opinion in the current checkout.
 
 When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash call so its exit wakes the session.
+
+## Naming background jobs
+
+Name each background job (Bash `description`, subagent description) `<task> <ref> <model>-<effort> — <brief>`,
+e.g. `review PR#1011 sol-xh — wave-2 integration arm A` or `watch PR#1011 - — merge queue`. Task: `code`, `fix`,
+`data`, `review`, `exp`, `report`, `research`, `watch` or `test`. Ref: `PR#N` once a pull request exists, else `I#N`,
+else `-`. Model is the short name of the planned ID in `~/.quota-router.toml` (`sol` = `gpt-6.2-sol`, `astra` =
+`gpt-6.3-astra`, `agy-opus` = agy's `claude-opus-5-5`, `neon`, `hydrogen`, and Claude Code's `opus`, `sonnet`,
+`haiku`); effort is `lo`, `md`, `hi`, `xh` or `mx`. A job with no model (a watcher or script) uses `-` for
+`<model>-<effort>`. Brief: five words or fewer.
 
 ## Local validation
 
