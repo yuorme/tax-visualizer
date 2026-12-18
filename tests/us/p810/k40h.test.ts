@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { controlProfiles } from "../../../scripts/us/acceptance/cases.ts";
 import { changeHome } from "../../../src/us/contracts/household.ts";
 import type { Covered } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
@@ -9,12 +10,12 @@ import { createStateCreditCalculator } from "../../../src/us/engine/state/credit
 import type { KansasClaim } from "../../../src/us/engine/state/ks/homestead.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
-import { loadProfiles } from "../../../src/us/publication/load.ts";
 import golden from "./k40h-golden.json" with { type: "json" };
 
 const year = loadYear(2026);
 const data = { ...year, jurisdictions: year.jurisdictions.filter(c => c.jurisdiction === "US-KS") };
-const profiles = loadProfiles(2026).profiles;
+// Supply line 4 only through each test's claim, including the missing-receipt controls.
+const profiles = controlProfiles().profiles;
 function scenario(id: string, tenure: "owner" | "renter" = "owner") {
   const profile = profiles.find(p => p.id === id);
   assert.ok(profile);
