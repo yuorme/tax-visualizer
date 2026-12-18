@@ -55,8 +55,13 @@ to `main` drops the rule from the working copy until that pull request merges.
 _Orchestrator only; reviewers and coders skip this section._
 Count every compaction, auto or manual, including each "This session is being continued…" summary, and update the
 count in your handoff notes as soon as one appears. A fresh user-started session counts from 0 (old counts: history).
-After the third, start nothing new: no issues, coders, fix rounds or reviews (round 2 included). Agent jobs already
-running finish, but their results (a new PR, a verdict) get no follow-up dispatch. Collect them, merge or queue PRs
+In the third window (after compaction #2), stop starting issues, coder jobs, fix rounds and reviews as soon as the
+context-handoff reminder fires. The hook warns at 340k and 365k tokens, with auto-compaction near 387k. While the
+context is intact, write the full [session retro](docs/agents/retros.md#milestone-retros) and open its PR when due,
+then write the handoff. Compaction #3 ends the session. If it arrives before the retro and handoff are ready,
+finish them first in the next window, then wind down.
+
+Let running jobs finish and collect their results without follow-up dispatch. Merge or queue PRs
 already approved with green CI, and clean finished worktrees. Put the rest in the handoff (unstarted fix rounds and
 reviews, `needs-human` PRs awaiting merge, the `watch:prs` watcher), each PR with its current head and next action,
 then tell the user to start a fresh session. Coder fix-round sessions keep the 300k rule in

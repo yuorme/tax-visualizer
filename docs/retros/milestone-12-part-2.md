@@ -8,9 +8,8 @@ above [part 1](milestone-12-part-1.md).
 **This retro is late.** Part 1 covered merges through December 17 at 02:09 UTC. Counting from there, the 10th
 counted merge was [PR #959](https://github.com/yuorme/tax-visualizer/pull/959) at 06:12 and the 16th was #970
 at 16:42, both while part 1 (#948) still awaited the user's merge at 17:56. Twenty-one more counted PRs merged
-after #970 before this retro started on December 18 at 17:31, so the cap of 15 was exceeded by 22. Dispatch ran
-continuously and nothing stopped it. The one-line cadence check in [orchestrator.md](../agents/orchestrator.md)
-asks for a count at each merge but never pauses work, and no retro was started once part 1 merged.
+after #970 before this retro started on December 18 at 17:31, exceeding the former cap of 15 by 22. The cadence
+check at the time asked for a count at each merge. Dispatch continued after part 1 merged without a new retro starting.
 
 Scope: all 37 non-Markdown PRs merged after 02:09 through #1009 at 12:57:39 on December 18. #948 was
 Markdown-only. Wave 2 (#1011) counts toward the next retro. The Markdown-only job-naming rule (#1012) does not.
@@ -166,13 +165,14 @@ and #1009 await reconciliation.
 
 ## Proposed changes
 
-1. **Recover from a missed retro target.** 37 counted merges against a cap of 15, with the 10th and 16th merged
-   while part 1 awaited the user. For: a count that never pauses work did not fire for 25 hours.
-   [retros.md](../agents/retros.md) keeps the start at 10, even while the previous part awaits merge. Once 16
-   counted merges pass with no retro PR open, no new issue starts until one is. Against: the pause costs
-   throughput, and PRs already queued can still merge past 15, so it bounds the overshoot rather than preventing
-   it. It fires only after the target is missed. orchestrator.md's per-merge check becomes a count before each
-   dispatch round. Measure counted merges at the next retro's start.
+1. **Write the retro at session end.** On December 18 the user replaced the first draft's 10/16 gate with a
+   session-end trigger and a 25-merge cap. A milestone's last merge still triggers a retro. For this change,
+   PRs vary in size and complexity, and one retro per session follows the work the orchestrator did. The third-window
+   reminder leaves room for the retro and handoff without spending a fresh window on wind-down alone. The
+   25-merge cap forces the retro to start before the count reaches the 37 merges recorded here. Against the change,
+   short sessions can yield thin retros, and the timing depends on the hook firing before compaction #3. Allow a
+   session with fewer than five counted merges to roll into the next retro when session end is the only trigger.
+   At the next retro, record counted merges and tokens per retro and whether compaction #3 occurred.
 2. **Log each resume's own tokens.** Only 3 of 17 resumes logged correctly, misattributing 1,911,672 tokens (8.7%)
    on nine PRs. For: per-PR cost and quota pacing depend on the log. Against: the rule already exists, and text
    alone failed. Better would be quota-router reading the increment from the Codex session id (worth an issue).

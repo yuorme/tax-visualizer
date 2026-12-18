@@ -77,9 +77,9 @@ Reading results:
   review rounds. If a wrong value above $15 remains after round two, have it fixed and check the delta yourself.
 - Watch fix-round CI using `gh run watch <id> --exit-status` with `timeout` in background. Send failures to the coder.
 - Log repo, issue, PR when open, job ID, agent/provider, role, model, effort, round and per-job tokens without
-  cache reads ([resumes](dispatch.md)). Auto-compaction comes without warning. After each merge, split or
-  decision, append to the retro draft and dispatch log. Refresh handoff notes after each dispatch round.
-- Before each dispatch round, count merges against the [retro cadence](retros.md#milestone-retros) and its gate.
+  cache reads ([resumes](dispatch.md)). Log each merge, split or decision in the retro draft and dispatch log.
+  Refresh handoff notes after each major state change and dispatch round.
+- Before each dispatch round, count merges against the 25-merge cap and watch for the third-window handoff reminder.
 - Batch approved research PRs that conflict only in `sources/INDEX.md`. Once the batch includes each reviewed head
   with its own files unchanged and every added index row, follow the [merge procedure](merge.md#merge-queue).
 - Record [CI times and threshold breaches](retros.md#recording-ci-times) for each final head.
