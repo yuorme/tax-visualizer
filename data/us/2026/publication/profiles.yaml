@@ -31,6 +31,8 @@ acceptance:
     - US-AZ
     - US-CA
     - US-CO
+    - US-CT
+    - US-DE
     - US-FL
     - US-GA
     - US-HI
@@ -38,8 +40,11 @@ acceptance:
     - US-ID
     - US-IL
     - US-IN
+    - US-KS
+    - US-KY
     - US-LA
     - US-MA
+    - US-MD
     - US-MI
     - US-MN
     - US-MO
@@ -50,6 +55,7 @@ acceptance:
     - US-NE
     - US-NJ
     - US-NV
+    - US-NY
     - US-RI
     - US-SC
     - US-SD
@@ -57,7 +63,9 @@ acceptance:
     - US-TX
     - US-UT
     - US-VA
+    - US-VT
     - US-WA
+    - US-WV
     - US-WY
 
 # Engine messages that still cite a closed issue, and the open issue that now tracks the work.
@@ -338,6 +346,13 @@ profiles:
           otherDependentCreditEligible: false
     household: {}
     caseFacts:
+      - jurisdiction: US-KS
+        tenure: owner
+        homeOverrides:
+          home: US-KS
+          year: 2026
+          ksHomestead:
+            federalEitcReceived: 7152
       - jurisdiction: US-NE
         tenure: owner
         filingUnit:
@@ -393,6 +408,13 @@ profiles:
           - { personId: child-1, ageAtCare: 4, netExpenses: 6000 }
     household: {}
     caseFacts:
+      - jurisdiction: US-KS
+        tenure: owner
+        homeOverrides:
+          home: US-KS
+          year: 2026
+          ksHomestead:
+            federalEitcReceived: 0
       - jurisdiction: US-NE
         tenure: owner
         filingUnit:
@@ -462,6 +484,13 @@ profiles:
           otherDependentCreditEligible: false
     household: {}
     caseFacts:
+      - jurisdiction: US-KS
+        tenure: owner
+        homeOverrides:
+          home: US-KS
+          year: 2026
+          ksPriorYearRefundAwarded: false
+        edit: property-bill
       # Form PTC payments on the regular and edited Lincoln bills (p736-ks-ne.md).
       - jurisdiction: US-NE
         tenure: owner
@@ -612,6 +641,13 @@ profiles:
           otherDependentCreditEligible: false
     household: {}
     caseFacts:
+      - jurisdiction: US-KS
+        tenure: owner
+        homeOverrides:
+          home: US-KS
+          year: 2026
+          ksHomestead:
+            federalEitcReceived: 7152
       - jurisdiction: US-NE
         tenure: owner
         filingUnit:

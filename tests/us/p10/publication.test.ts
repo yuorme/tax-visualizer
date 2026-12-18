@@ -145,9 +145,10 @@ test("the status file lists all 51 jurisdictions, links every blocker and record
   for (const blocker of [...status.launchBlockers, ...Object.values(status.jurisdictions).flatMap(j => j.blockers)])
     assert.ok(blocker.issues.length, `${blocker.check} ${blocker.path} links no issue`);
   assert.equal(launch.acceptance.issue, 736);
-  const approved = "AK AR AZ CA CO FL GA HI IA ID IL IN LA MA MI MN MO MS MT NC ND NE NJ NV RI SC SD TN TX UT VA WA WY"
-    .split(" ")
-    .map(state => `US-${state}`);
+  const approved =
+    "AK AR AZ CA CO CT DE FL GA HI IA ID IL IN KS KY LA MA MD MI MN MO MS MT NC ND NE NJ NV NY RI SC SD TN TX UT VA VT WA WV WY"
+      .split(" ")
+      .map(state => `US-${state}`);
   assert.deepEqual([...launch.acceptance.verifiedJurisdictions].sort(), approved);
   assert.deepEqual(
     jurisdictionSchema.options.filter(code => status.jurisdictions[code].status === "published").sort(),
@@ -159,6 +160,24 @@ test("the status file lists all 51 jurisdictions, links every blocker and record
       launch.acceptance.verifiedJurisdictions.includes(code) ? [] : [[736]],
       code,
     );
+});
+
+test("missing Kansas receipts still block both views and missing advance history blocks the bill edit", () => {
+  const missing = structuredClone(launch);
+  for (const p of missing.profiles) p.caseFacts = p.caseFacts?.filter(c => c.jurisdiction !== "US-KS");
+  const { findings } = checkJurisdiction(data, missing, "US-KS");
+  const held = (path: string) =>
+    findings
+      .filter(f => f.path === path)
+      .map(f => [f.profile, f.view])
+      .sort();
+  assert.deepEqual(
+    held("ksHomestead.federalEitcReceived"),
+    ["hoh-child-care", "hoh-eitc-two-children", "mfj-eitc-two-children"]
+      .flatMap(id => ["home", "column:US-IN"].map(view => [`${id}/owner`, view]))
+      .sort(),
+  );
+  assert.deepEqual(held("ksHomestead.refundAdvance"), [["mfj-two-children/owner", "edit:property-bill"]]);
 });
 
 test("a jurisdiction without findings stays withheld until acceptance and the editor's launch inputs land", () => {

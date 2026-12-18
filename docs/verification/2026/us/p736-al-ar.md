@@ -1,6 +1,6 @@
 # Alabama and Arkansas launch returns, 2026
 
-**Keep Alabama withheld and [#902][issue] open.** The automated preview passes all
+**Alabama remains withheld after [#902][issue].** The automated preview passes all
 30 unedited returns. Two of 58 offered edits remain unresolved under [#1006][bases].
 The joint traditional 401(k) edit could exceed $15 in both tenures even with
 [Tuskegee's published rate][rate]. The [#736 integrator][batch] should hold Alabama.

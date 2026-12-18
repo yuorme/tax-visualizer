@@ -1,8 +1,8 @@
 # Delaware and Kentucky launch returns for 2026
 
-Both submissions pass the [#889 preview](p736.md#preview-a-state) on the [#904][task] branch
-based on `ab6f0b90`. Publication stays withheld until [#736][integration] records the independent
-reviews and activates the digests. No declarations, shared captures, findings or substitutions change.
+Both [#904][task] submissions publish in [wave 2](p736.md#wave-2-evidence) after
+[independent review](https://github.com/yuorme/tax-visualizer/pull/1001#issuecomment-7835776265).
+Neither state needs a modeled line replacement.
 
 | State | Complete and accepted | Raw mismatches | Worst signed annual USD | Key | Worst filed worksheet | Other blockers |
 | --- | ---: | ---: | ---: | --- | ---: | ---: |

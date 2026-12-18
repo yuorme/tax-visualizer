@@ -1,6 +1,6 @@
 # Connecticut and Wisconsin launch comparisons for 2026
 
-**Connecticut clears preview. Wisconsin still needs the net assessment on two edits.**
+**Connecticut publishes in [wave 2](p736.md#wave-2-evidence). Wisconsin still needs the net assessment on two edits.**
 [Issue #915](https://github.com/yuorme/tax-visualizer/issues/915) remains open.
 The [state test](../../../../tests/us/p736/states/CT/state.test.ts) runs the same
 [#889 selector](../../../../scripts/us/acceptance/batch.ts) on both states.
@@ -12,11 +12,10 @@ The [state test](../../../../tests/us/p736/states/CT/state.test.ts) runs the sam
 
 The [discovery test](../../../../tests/us/p736/batch.test.ts) requires zero other blockers
 in every submitted directory. The WI test therefore builds a temporary WI bundle and checks its
-digest. The ordinary selector still reports WI 28/30 without that bundle. Both jurisdictions stay
-withheld until [#736](https://github.com/yuorme/tax-visualizer/issues/736) reviews and promotes them.
+digest. The ordinary selector still reports WI 28/30 without that bundle. Wisconsin remains withheld.
 The [prior CT review](https://github.com/yuorme/tax-visualizer/pull/878#issuecomment-7767984256)
 and [Midwest review](https://github.com/yuorme/tax-visualizer/pull/811#issuecomment-7670774037)
-cover the underlying controls. The six proposed replacements need independent review here.
+cover the underlying controls. The [wave 2 review](https://github.com/yuorme/tax-visualizer/pull/997#issuecomment-7834477937) covers the four CT replacements.
 
 ## Scope and common calculations
 

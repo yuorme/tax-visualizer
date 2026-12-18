@@ -242,12 +242,12 @@ for (const home of ["US-KS", "US-NE"] as const)
         for (const edit of launch.editableInputs.edits) {
           if (!offered(edit, id, tenure, home)) continue;
           const s = profileScenario(profile, tenure, home);
-          const claim = profile.caseFacts?.find(
+          const claim: NonNullable<typeof profile.caseFacts>[number] | undefined = profile.caseFacts?.find(
             c => c.edit === edit.id && c.tenure === tenure && c.jurisdiction === home,
           );
           if (claim?.homeOverrides) s.homeOverrides = { ...s.homeOverrides, ...claim.homeOverrides };
           if (home === "US-KS" && id === "mfj-two-children" && edit.id === "property-bill")
-            s.homeOverrides = { home, year: 2026, ksPriorYearRefundAwarded: false };
+            assert.equal(s.homeOverrides?.ksPriorYearRefundAwarded, false);
           const edited = editedScenario(s, edit);
           assert.ok(!("invalid" in edited));
           const expected = editedTotal(edited, edit.id);
