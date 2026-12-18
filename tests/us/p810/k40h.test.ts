@@ -187,6 +187,24 @@ function filedClaim(unit: ReturnType<typeof scenario>, claim: KansasClaim) {
   return calculateCredits({ ...input, schedule: schedule.value });
 }
 
+for (const age of [29, 65]) {
+  test(`Age ${age} household and standalone Kansas lines use a saved receipt unless filed`, () => {
+    const unit = scenario("hoh-eitc-two-children");
+    unit.filingUnit.adults[0].age = age;
+    unit.filingUnit.ksFederalEitcReceived = 7152;
+    const claim = { eligibleGeneralPropertyTax: 700, refundAdvance: 0 };
+    for (const c of receiptProfiles["hoh-eitc-two-children"].claims) {
+      const facts = c.received === 7152 ? claim : { ...claim, federalEitcReceived: c.received };
+      const household = price(unit, facts);
+      assert.equal(award(household), c.refund);
+      if (age === 29) assert.equal(household.tax.netYearlyTax?.toFixed(2), c.signed.toFixed(2));
+      const filed = filedClaim(unit, facts);
+      assert.equal(filed.status, "complete");
+      assert.equal(filed.value.returnLines["credit:ks-homestead-deferred:applied"], c.refund);
+    }
+  });
+}
+
 for (const kind of ["socialSecurityBenefits", "railroadEquivalentBenefits"] as const) {
   const field = kind === "socialSecurityBenefits" ? "eligibleSocialSecurityAndSsi" : "additionalPensionsAndRailroad";
   test(`K-40H separates excluded and ordinary ${kind} in household and filed returns`, () => {

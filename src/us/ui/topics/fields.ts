@@ -7,7 +7,7 @@ import {
   type UsScenario,
 } from "../../contracts/household.ts";
 import type { ResolvedInput } from "../../contracts/values.ts";
-import { assumedSeniorResidence, seniorResidenceExample } from "../../data/senior-residences.ts";
+import { assumedSeniorResidence, ownerDescription, seniorResidenceExample } from "../../data/senior-residences.ts";
 import { decimalSum } from "../../engine/wage-arithmetic.ts";
 import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
 import { evidenceText } from "./evidence.ts";
@@ -1192,7 +1192,9 @@ export function fieldsFor(
             ? "Annual property tax after assessor credits (USD)"
             : "Actual annual property tax bill (USD)",
         bill,
-        (parcel && !inputs?.seniorLaunchParcel ? `2026 senior launch example (#794). ${parcel.owner}` : "") +
+        (parcel && !inputs?.seniorLaunchParcel
+          ? `2026 senior launch example (#794). ${ownerDescription(parcel)}`
+          : "") +
           (s.home === "US-CT"
             ? " Enter the final bill after all property tax relief, including the Connecticut Circuit Breaker credit, local freezes and any personal exemptions or abatements. Choose Yes for relief included. Use the amount before the Schedule 3 income tax credit. Enter any prior renter grant separately."
             : s.home === "US-WI"

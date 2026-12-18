@@ -3,11 +3,16 @@ import test from "node:test";
 import { changeHome, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import { publicationCaseSchema } from "../../../src/us/data/schema.ts";
-import { calculateHousehold, type HouseholdJurisdictionResult } from "../../../src/us/engine/household.ts";
+import {
+  calculateHousehold,
+  type HouseholdJurisdictionResult,
+  type HouseholdOptions,
+} from "../../../src/us/engine/household.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
+import senior from "../p852/returns.json" with { type: "json" };
 import golden from "./golden.json" with { type: "json" };
 
 const year = loadYear(2026);
@@ -25,8 +30,8 @@ function profile(id: string) {
   return { ...p, caseFacts: undefined };
 }
 
-function price(s: UsScenario) {
-  const results = calculateHousehold(s, data).results;
+function price(s: UsScenario, options?: HouseholdOptions) {
+  const results = calculateHousehold(s, data, options).results;
   const ks = results.find(r => r.jurisdiction === "US-KS");
   assert.ok(ks);
   return { ks, others: results.filter(r => r !== ks) };
@@ -110,6 +115,30 @@ test("Only the receipt from a Kansas home fixture follows the owner into the com
   assert.equal(profileScenario(staged, "renter", "US-IN", "US-KS").filingUnit.ksFederalEitcReceived, undefined);
 });
 
+test("Only a current-year options receipt or projected Kansas zero overrides a saved receipt", () => {
+  const p = profile("hoh-eitc-two-children");
+  p.filingUnit = { ...p.filingUnit, ksFederalEitcReceived: 7152 };
+  const column = profileScenario(p, "owner", "US-IN", "US-KS");
+  const zero = { federalEitcReceived: 0 };
+  const options = (year: number) => ({ ksHomestead: { year: year as UsScenario["year"], claim: zero } });
+  const saved = signed(price(column, options(2025)).ks, 140);
+  const filed = signed(price(column, options(2026)).ks, 385);
+  assert.ok(Math.abs(saved - filed - 245) < 0.000001);
+  const staged = {
+    ...p,
+    caseFacts: [
+      publicationCaseSchema.parse({
+        jurisdiction: "US-KS",
+        tenure: "owner",
+        homeOverrides: { home: "US-KS", year: 2026, ksHomestead: zero },
+      }),
+    ],
+  };
+  const projected = profileScenario(staged, "owner", "US-IN", "US-KS");
+  assert.equal(projected.filingUnit.ksFederalEitcReceived, 0);
+  assert.equal(signed(price(projected).ks, 385), filed);
+});
+
 test("A filed line wins over a saved amount until corrected or cleared in the Kansas editor", () => {
   const home = profileScenario(profile("hoh-eitc-two-children"), "owner", "US-KS");
   home.filingUnit.ksFederalEitcReceived = 7152;
@@ -123,7 +152,9 @@ test("A filed line wins over a saved amount until corrected or cleared in the Ka
   const renter = structuredClone(home);
   applyTopicPending("Home", renter, local, new Map([["tenure", "renter"]]));
   assert.ok(!fieldsFor("Home", renter, local).some(f => f.id === field));
-  signed(price(renter).ks, 0);
+  const rented = price(renter).ks;
+  assert.equal(rented.inputs.ksHomestead, undefined);
+  signed(rented, 0);
   applyTopicPending("Home", renter, local, new Map([["tenure", "owner"]]));
   signed(price(renter).ks, 385);
   const entry = () => fieldsFor("Home", home, local).find(f => f.id === field);
@@ -137,6 +168,42 @@ test("A filed line wins over a saved amount until corrected or cleared in the Ka
   missing(home);
   assert.throws(() => applyTopicPending("Home", home, local, new Map([[field, "-1"]])));
 });
+
+for (const home of ["US-KS", "US-IN"] as const) {
+  test(`Clearing a material receipt preserves the senior parcel with ${home} home`, () => {
+    const s = profileScenario(profile("single-senior-retired"), "owner", home, "US-KS");
+    s.filingUnit.adults = [
+      { id: "adult-1", age: 66, eligibleSsn: true, grossAnnualWages: 41430, annualHealthPremium: 0 },
+    ];
+    const editor = home === "US-KS" ? viewSchema.parse({}) : view;
+    const edit = (text: string) => {
+      applyTopicPending("Home", s, editor, new Map([[field, text]]));
+      return price(parseScenario(JSON.parse(JSON.stringify(s)))).ks;
+    };
+    const [, lastBand, ineligible] = senior["US-KS"].refunds;
+    const over = edit("3002");
+    const total = signed(over, ineligible);
+    assert.equal(over.inputs.seniorLaunchParcel, true);
+    assert.equal(over.inputs.ksHomestead?.eligibleGeneralPropertyTax, 3000);
+    const cleared = edit("");
+    assert.equal(cleared.tax.netYearlyTax, null);
+    assert.equal(cleared.incomeTax.status, "incomplete");
+    assert.ok(cleared.incomeTax.gaps.some(g => g.reason.includes("EITC")));
+    const parcel = { ...over.inputs.ksHomestead };
+    delete parcel.federalEitcReceived;
+    assert.deepEqual(cleared.inputs.ksHomestead, parcel);
+    assert.deepEqual(cleared.inputs.annualOwnerTax, over.inputs.annualOwnerTax);
+    assert.doesNotMatch(JSON.stringify(cleared.inputs.annualOwnerTax), /EITC receipts/);
+    if (home === "US-KS") {
+      const bill = fieldsFor("Home", s, editor).find(f => f.id === "annualPropertyBill");
+      assert.ok(bill?.hint);
+      assert.match(bill.hint, /timely general bill/);
+      assert.doesNotMatch(bill.hint, /EITC receipts/);
+    }
+    assert.ok(Math.abs(total - signed(edit("0"), lastBand) - 35) < 0.000001);
+    assert.ok(Math.abs(total - signed(edit("3001"), lastBand) - 35) < 0.000001);
+  });
+}
 
 test("A receipt alone preserves the Kansas senior example parcel and competing refund", () => {
   const s = profileScenario(profile("single-senior-retired"), "owner", "US-IN", "US-KS");
