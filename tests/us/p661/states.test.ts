@@ -340,7 +340,7 @@ test("all 51 jurisdictions report their modeled awards or the deferred program f
       assert.ok(
         gaps.some(g =>
           g.reason.includes(
-            `https://github.com/yuorme/tax-visualizer/issues/${jurisdiction === "US-NE" ? 693 : jurisdiction === "US-ME" ? 700 : 669}`,
+            `https://github.com/yuorme/tax-visualizer/issues/${jurisdiction === "US-NE" ? 982 : jurisdiction === "US-ME" ? 700 : 669}`,
           ),
         ),
         jurisdiction,
@@ -430,7 +430,7 @@ for (const probe of golden.stateCareProbes) {
         assert.ok(
           bar.incomeTax.gaps.some(g =>
             g.reason.includes(
-              `/issues/${["US-NE", "US-NM"].includes(jurisdiction) ? 693 : jurisdiction === "US-NJ" ? 700 : 669}`,
+              `/issues/${jurisdiction === "US-NE" ? 982 : jurisdiction === "US-NM" ? 693 : jurisdiction === "US-NJ" ? 700 : 669}`,
             ),
           ),
           jurisdiction,
