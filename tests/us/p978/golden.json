@@ -1,0 +1,7 @@
+[
+  { "profile": "hoh-child-care", "received": 0, "refund": 35, "signedHome": 2347.39 },
+  { "profile": "hoh-eitc-two-children", "received": 7152, "refund": 140, "signedHome": -4611.08 },
+  { "profile": "mfj-eitc-two-children", "received": 7152, "refund": 35, "signedHome": -5019.67 },
+  { "profile": "hoh-child-care", "received": 9902, "refund": 35, "signedHome": 2347.39 },
+  { "profile": "hoh-child-care", "received": 9903, "refund": 0, "signedHome": 2382.39 }
+]

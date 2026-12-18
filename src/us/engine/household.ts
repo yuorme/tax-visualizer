@@ -33,7 +33,7 @@ import { withPaWorkers } from "./state/northeast.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
 
 export interface HouseholdOptions {
-  /** Filed Kansas claim facts for the home jurisdiction and scenario year. */
+  /** Filed Kansas claim for the scenario year. Only federal EITC receipts follow a comparison return. */
   ksHomestead?: { year: UsScenario["year"]; claim: KansasClaim };
   salesTaxOverride?: { home: Jurisdiction; year: UsScenario["year"]; eligibleGeneralSalesTax: number };
 }
@@ -231,6 +231,12 @@ function calculateBar(
     fullyRefundable ? { ...raw, propertyReliefAlreadyIncluded: true } : raw,
     mayHaveOwnerRelief ? seniorProgram : undefined,
   );
+  // Apply the household receipt after resolving the parcel so it cannot displace a senior example bill.
+  if (jurisdiction === "US-KS" && scenario.tenure === "owner" && filingUnit.ksFederalEitcReceived !== undefined)
+    resolved.ksHomestead = {
+      ...resolved.ksHomestead,
+      federalEitcReceived: ksHomestead?.federalEitcReceived ?? filingUnit.ksFederalEitcReceived,
+    };
   const lines = [...calculateDefaultTaxes({ scenario, quantities, inputs: resolved, federal: federalData, data })];
   const sales = lines.find(line => line.category === "sales");
   if (!sales) throw new Error("Default tax ledger must include the sales line");
@@ -515,6 +521,10 @@ export function calculateHousehold(raw: UsScenario, data: UsYearData, options: H
     }
   }
   const overrideClaim = options.ksHomestead?.year === scenario.year ? options.ksHomestead.claim : undefined;
+  if (scenario.home !== "US-KS" && overrideClaim?.federalEitcReceived !== undefined)
+    scenario.filingUnit.ksFederalEitcReceived = ksClaimSchema.shape.federalEitcReceived.parse(
+      overrideClaim.federalEitcReceived,
+    );
   const { ksPriorYearRefundAwarded, ksRefundAdvance, ksHomestead } = scenario.homeOverrides ?? {};
   const ksClaim =
     scenario.home === "US-KS" &&

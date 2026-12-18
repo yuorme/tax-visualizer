@@ -1,6 +1,11 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { displayDistance, displayEfficiency, metricDistance, metricEfficiency } from "../../../ui/driving-units.ts";
-import { clearSouthAtlanticPension, outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
+import {
+  clearSouthAtlanticPension,
+  outsideWorkingAgeCoverage,
+  retainKansasReceipt,
+  type UsScenario,
+} from "../../contracts/household.ts";
 import type { ResolvedInput } from "../../contracts/values.ts";
 import { assumedSeniorResidence, seniorResidenceExample } from "../../data/senior-residences.ts";
 import { decimalSum } from "../../engine/wage-arithmetic.ts";
@@ -413,6 +418,7 @@ export function fieldsFor(
             delete s.homeOverrides.ksPriorYearRefundReceived;
             delete s.homeOverrides.ksPriorYearRefundAwarded;
             delete s.homeOverrides.ksRefundAdvance;
+            retainKansasReceipt(s);
             delete s.homeOverrides.ksHomestead;
           }
         }
@@ -869,6 +875,7 @@ export function fieldsFor(
           delete s.homeOverrides?.wvSctcTax;
           delete s.homeOverrides?.annualPropertyBill;
           delete s.filingUnit.okPropertyClaim;
+          retainKansasReceipt(s);
           delete s.homeOverrides?.ksHomestead;
           delete s.homeOverrides?.miHomesteadTaxableValueExcludingFarmland;
           delete s.homeOverrides?.wiPropertyTaxPaid;
@@ -1387,6 +1394,19 @@ export function fieldsFor(
     }
     const unit = s.filingUnit;
     const includes = (state: UsScenario["home"]) => s.home === state || view.destination === state;
+    if (s.tenure === "owner" && includes("US-KS"))
+      numeric(
+        "ksFederalEitcReceived",
+        "Federal EITC received for Kansas K-40H (USD)",
+        "money",
+        s.homeOverrides?.ksHomestead?.federalEitcReceived ?? unit.ksFederalEitcReceived,
+        undefined,
+        value => {
+          delete s.homeOverrides?.ksHomestead?.federalEitcReceived;
+          setOptional(unit, "ksFederalEitcReceived", value);
+        },
+        `Enter the total federal earned income tax credit your household received during ${s.year} from all returns, including earlier years. Enter zero if none. Leave blank if unknown.`,
+      );
     const mdPriorLease =
       s.tenure === "owner" && includes("US-MD") && (unit.mdRtcEligible !== undefined || unit.mdRtcIncome !== undefined);
     if (s.tenure === "renter") {

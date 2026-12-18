@@ -284,6 +284,32 @@ async function exercise(page) {
   assert.equal(await total(), netTotal);
   await fits();
 
+  // K-40H line 4 follows the return even without a Kansas parcel. See p978-k40h.md.
+  const comparison = structuredClone(owner);
+  comparison.home = "US-IN";
+  comparison.household = { homeValue: 250000 };
+  Object.assign(comparison.filingUnit.adults[0], { age: 56, grossAnnualWages: 44431 });
+  await open(link(comparison));
+  await away("US-KS");
+  await topic("Home");
+  await level("Advanced");
+  const receipt = "ksFederalEitcReceived";
+  const missing = page.locator("#us-comparison").getByText(/ksHomestead.federalEitcReceived/);
+  await missing.waitFor({ state: "attached" });
+  const indiana = await total();
+  await fill(receipt, 0);
+  await field(receipt).blur();
+  assert.equal((await share()).filingUnit.ksFederalEitcReceived, 0);
+  const atLimit = dollars(await total("comparison"));
+  await fill(receipt, 1);
+  await field(receipt).blur();
+  assert.equal(dollars(await total("comparison")) - atLimit, 35);
+  assert.equal(await total(), indiana);
+  await fits();
+  await fill(receipt, "");
+  await missing.waitFor({ state: "attached" });
+  assert.equal((await share()).filingUnit.ksFederalEitcReceived, undefined);
+
   const district = structuredClone(owner);
   district.home = "US-DC";
   district.household = { annualMiles: 0, annualTaxableSpending: 0 };

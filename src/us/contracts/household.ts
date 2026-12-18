@@ -294,6 +294,8 @@ export const filingUnitSchema = z
     // Both amounts are filing-unit totals from that year (lines 15 and 17), including any losses.
     okPriorYearEic: z.strictObject({ earnedIncome: z.number().optional(), agi: z.number().optional() }).optional(),
     laOtherFamilyIncome: nonnegativeSchema.optional(),
+    // Kansas K-40H line 4. Federal EITC received by the household during the claim year across all returns.
+    ksFederalEitcReceived: ksClaimSchema.shape.federalEitcReceived,
     // Forms 538-S and 538-H. Other receipts include untaxed pension basis and other residents.
     okOtherReceipts: nonnegativeSchema.optional(),
     okSalesClaim: z.enum(["ordinary", "disability", "excluded"]).optional(),
@@ -1271,10 +1273,17 @@ export function parseScenario(raw: unknown): UsScenario {
   return scenario;
 }
 
+/** Preserve line 4 from older Kansas claims before dropping the home's parcel and advance history. */
+export function retainKansasReceipt(scenario: UsScenario) {
+  const received = scenario.homeOverrides?.ksHomestead?.federalEitcReceived;
+  if (received !== undefined) scenario.filingUnit.ksFederalEitcReceived = received;
+}
+
 /** Resolve shared quantities again after this transition. Household entries survive; home-only entries do not. */
 export function changeHome(scenario: UsScenario, home: UsScenario["home"]): UsScenario {
   const valid = scenarioSchema.parse(scenario);
   if (valid.home === home) return valid;
+  retainKansasReceipt(valid);
   const { homeOverrides: _discarded, ...rest } = valid;
   return scenarioSchema.parse({ ...rest, home });
 }
