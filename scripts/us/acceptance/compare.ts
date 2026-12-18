@@ -190,6 +190,14 @@ export function* comparisons(
     assert.equal(row.digest, digest, `${id}: recapture changed launch inputs`);
     oracle.delete(id);
     const pe = (field: string) => value(row, field);
+    if (staged && state === "WV") {
+      const fee = result.tax.lines.find(l => l.id === "city-income")?.amount;
+      assert.equal(input.municipalServiceFee ?? 0, fee, `${id} municipal fee`);
+      assert.ok(
+        Math.abs(pe("local_occupational_tax") - (input.municipalServiceFee ?? 0)) < 0.01,
+        `${id} occupational payment`,
+      );
+    }
     if (input.incomeTaxPayment !== null) {
       const localPaid = Math.min(input.localPayment, input.incomeTaxPayment);
       assert.ok(Math.abs(pe("local_income_tax") - localPaid) < 0.01, `${id} local payment`);
@@ -905,7 +913,7 @@ export function evaluateState(
   const states = selectStates([state]);
   const directory = path.join(root, state);
   const staged = withFacts(launch, evidence);
-  const cases = [...launchCases(states, staged, data)];
+  const cases = [...launchCases(states, staged, data, true)];
   const keys = new Set(cases.map(({ input: r }) => [r.state, r.profile, r.tenure].join("/")));
   assert.equal(cases.length, 30, `${state} launch cases`);
   assert.equal(keys.size, 30, "duplicate launch key");

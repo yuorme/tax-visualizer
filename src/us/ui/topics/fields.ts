@@ -622,18 +622,34 @@ export function fieldsFor(
       ]
         .filter(Boolean)
         .join(" ");
+      const wv = s.home === "US-WV";
       scoped(
         "countyEffectivePercentOfGross",
         "County effective % of gross wages",
         inputs?.countyEffectivePercentOfGross,
-        localHelp,
+        wv
+          ? "Enter only county income tax as a percentage of household gross wages. The city charges a separate municipal service fee per worker for each covered week. It does not depend on wages."
+          : localHelp,
       );
+      const useFee = wv && s.homeOverrides?.cityEffectivePercentOfGross === undefined;
       scoped(
         "cityEffectivePercentOfGross",
         "City effective % of gross wages",
-        inputs?.cityEffectivePercentOfGross,
-        localHelp,
+        useFee ? undefined : inputs?.cityEffectivePercentOfGross,
+        wv
+          ? "Leave blank to use the municipal service fee based on covered worker-weeks. Enter a percentage of household gross wages to replace the fee."
+          : localHelp,
       );
+      if (useFee) {
+        // Show the actual fee in Basic and as the Advanced placeholder. The
+        // benchmark percentage would change the charge if entered as an override.
+        const city = fields[fields.length - 1];
+        const fee = home?.tax.lines.find(line => line.id === "city-income");
+        if (fee?.amount !== undefined) {
+          city.effective = `Municipal service fee ${usd(fee.amount)}`;
+          for (const source of fee.evidence) city.hint += ` ${evidenceText(source, estimate?.sources ?? {})}`;
+        } else if (fee) city.effective = fee.reason;
+      }
       if (s.home === "US-PA" && s.homeOverrides?.cityEffectivePercentOfGross !== undefined) {
         scoped(
           "paCityIncomeTaxPercentOfGross",

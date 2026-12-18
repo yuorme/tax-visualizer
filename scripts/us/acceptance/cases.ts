@@ -68,6 +68,7 @@ export function* launchCases(
   states?: ReadonlySet<string>,
   launch = loadProfiles(taxYearSchema.value),
   data = loadYear(taxYearSchema.value),
+  staged = false,
 ) {
   const year = taxYearSchema.value;
   assert.equal(launch.year, year);
@@ -103,6 +104,10 @@ export function* launchCases(
         const caseFacts = profile.caseFacts?.find(
           f => !f.edit && f.tenure === tenure && f.jurisdiction === column.jurisdiction,
         );
+        // The original control capture included the WV service fee in local withholding.
+        // Bind its separate payment to the input digest for staged and activated returns.
+        const splitFee = state === "WV" && (staged || launch.acceptance.verifiedJurisdictions.includes("US-WV"));
+        const fee = splitFee ? result.tax.lines.find(l => l.id === "city-income")?.amount : undefined;
         const input = {
           ...(caseFacts && { caseFacts }),
           ...(residence && { seniorResidence: residence }),
@@ -134,8 +139,9 @@ export function* launchCases(
           // Payment inputs are distinct from the liabilities calculated by PE. Itemized returns can
           // also include state-plan payments on line 5a. Keep local remittances separate for state addbacks.
           localPayment: result.tax.lines
-            .filter(l => l.category === "local-income")
+            .filter(l => l.category === "local-income" && !(splitFee && l.id === "city-income"))
             .reduce((n, l) => n + (l.amount ?? 0), 0),
+          ...(fee && { municipalServiceFee: fee }),
           incomeTaxPayment:
             result.incomeTax.status === "complete"
               ? result.incomeTax.value.estimatedStateLocalIncomeTaxPaid.value
