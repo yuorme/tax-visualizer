@@ -1,6 +1,7 @@
 """2026 Oregon launch fixtures. See p736-or.md for the publisher lines and scope."""
 import json
 import sys
+from copy import deepcopy
 from math import floor
 from pathlib import Path
 
@@ -126,4 +127,97 @@ def calculate(row, quantities, cells):
     # PR 780 reviewed the uncapped family cases. Retain the smaller single-policy differences.
     if (joint or children) and any(health and gross <= 184_500 for gross, _, health, _ in workers):
         result["review-or-leave"] = result["or-paid-family-medical-leave"]
+    if row["profile"] in ("single", "mfj-two-children"):
+        result.update(editor_totals(row, result, joint))
     return result
+
+
+def spending(income, family):
+    # No Oregon Schedule A sales table. Invert each donor's own heading rate
+    # before taking the population mean for the single 9% rate override.
+    from worksheet import FIPS, sales_tables, source
+    tables, _ = sales_tables()
+    census = {fields[1]: int(fields[3]) for line in source("p4-w-population-irs.txt").splitlines()
+              if (fields := line.split("|"))[0] == "040"}
+    residents = sum(census[FIPS[state]] for state in tables)
+    assert len(tables) == 46 and residents == 333_154_013
+    total = 0
+    for state, (rate, bands) in tables.items():
+        amounts = next(values for lower, values in reversed(bands) if income >= lower)
+        total += census[FIPS[state]] * amounts[family - 1] * 100 / rate
+    return total / residents
+
+
+def editor_income(joint, agi, local, bill, plans, medical, gift, interest, retirement):
+    # OR-A excludes Oregon income tax. Neither profile reaches a SALT cap
+    # or has a refundable Oregon award in any offered edit.
+    expenses = max(0, medical - agi * .075)
+    gifts = max(0, gift - agi * .005)
+    itemized = whole(local) + whole(bill) + whole(expenses) + whole(gifts) + interest
+    base = agi - max(5820 if joint else 2910, itemized)
+    exemptions = 263 * (4 if joint else 1)
+    preliminary = max(0, chart(base, not joint) - exemptions)
+    standard = (32_200 if joint else 16_100) + min(gift, 2000 if joint else 1000)
+    # With a 9% sales override both returns still take the standard deduction.
+    schedule_a = preliminary + plans + local + bill + expenses + gifts + interest
+    taxable = agi - max(standard, schedule_a)
+    midpoint = floor(taxable / 50) * 50 + 25
+    assert (24_800 < midpoint < 100_800) if joint else (12_400 < midpoint < 50_400)
+    regular = whole(.12 * midpoint - (496 if joint else 248))
+    # Form 8880 line 9, two $2,000 contributions at 10%. The unused
+    # child credit fits both the earned-income and refundable limits.
+    saver = 400 if joint and retirement and 52_500 < agi <= 80_500 else 0
+    assert joint or agi > 40_250
+    federal = regular - saver - (4400 if joint else 0)
+    assert federal >= -3400 and federal < 8750
+    state = max(0, chart(base - max(0, federal), not joint) - exemptions)
+    return federal + state
+
+
+def editor_totals(row, hand, joint):
+    from worksheet import housing, worker_payments
+    edits = ["taxable-spending", "sales-rate", "county-rate", "city-rate", "charitable-gifts",
+             "medical-expenses", "health-premium", "driving-distance", "no-gasoline",
+             "traditional-401k", "roth-401k"]
+    if joint:
+        edits.append("premium-payer")
+    edits += (["home-value", "mortgage-interest", "property-bill", "property-bill-before-relief"]
+              if row["tenure"] == "owner" else ["rent", "housing-subsidy"])
+    totals = {}
+    for edit in edits:
+        unit = deepcopy(row["filingUnit"])
+        if edit == "premium-payer":
+            unit["defaultPremiumPayerId"] = "adult-2"
+        for adult in unit["adults"]:
+            if edit == "health-premium":
+                adult.update(annualHealthPremium=3000, healthPremiumTreatment="after-tax")
+            if edit == "traditional-401k":
+                adult["traditional401kAnnual"] = 10_000
+        workers = worker_payments("OR", unit)
+        gross = sum(g for g, *_ in workers)
+        covered = sum(g - h for g, _, h, _ in workers)
+        agi = sum(g - h - k for g, _, h, k in workers)
+        assert all(0 < g < 184_500 for g, *_ in workers)
+        plans = .006 * covered + .001 * agi
+        payroll = .0765 * covered + plans + len(workers) * 52 * 40 * .009
+        local = gross * .01 if edit == "county-rate" else 0
+        local += gross * .015 if edit == "city-rate" else hand["default-city-income"]
+        bill = hand["property"]
+        if edit == "home-value":
+            tax, _, value = housing("OR")
+            bill = 500_000 * tax / value
+        if edit in ("property-bill", "property-bill-before-relief"):
+            bill = 6000
+        sales = spending(agi, 4 if joint else 1) * .09 if edit == "sales-rate" else 0
+        fuel = hand["federal_gasoline"] + hand["state_gasoline"]
+        if edit == "driving-distance":
+            fuel = 15_000 * 1.609344 * .09 / 3.785411784 * (.184 + .401)
+        if edit == "no-gasoline":
+            fuel = 0
+        medical = 15_000 if edit == "medical-expenses" else sum(p - h for _, p, h, _ in workers)
+        gift = 8000 if edit == "charitable-gifts" else 0
+        interest = 15_000 if edit == "mortgage-interest" else 0
+        income = editor_income(joint, agi, local, bill, plans, medical, gift, interest,
+                               edit in ("traditional-401k", "roth-401k"))
+        totals["edit-" + edit] = income + payroll + local + bill + sales + fuel
+    return totals

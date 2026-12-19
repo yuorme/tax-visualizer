@@ -6,25 +6,89 @@ import {
   acceptsRun,
   captures,
   parseTable,
+  type Row,
   scoreCase,
   selected,
   tolerance,
 } from "../../../../../scripts/us/acceptance/compare.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
+import { loadYear } from "../../../../../src/us/data/load.ts";
+import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
+import { editedScenario, offered, profileScenario } from "../../../../../src/us/publication/check.ts";
+import { loadProfiles } from "../../../../../src/us/publication/load.ts";
 
 const states = new Set(["OR"]);
 const cases = [...launchCases(states)];
 const base = selected(captures(), states);
 const hand = parseTable(readFileSync(new URL("hand.csv", import.meta.url), "utf8"));
-const evidence = readEvidence("OR");
+const full = readEvidence("OR");
+const supplement = parseTable(readFileSync(new URL("supplement.csv", import.meta.url), "utf8"));
+// Keep the regional net-only replay as a separate control. It shares Baker payroll.
+const evidence = {
+  ...full,
+  supplement: "p736-west-policyengine" as const,
+  findings: full.findings.filter(f => f.view === "aligned"),
+};
 const leave = "or-paid-family-medical-leave";
 const transit = "or-statewide-transit";
 const wbf = "or-workers-benefit-fund";
+
+test("OR checks the signed total after each offered home edit in both tenures", () => {
+  const home = "US-OR";
+  const data = loadYear(2026);
+  const columns = { ...data, jurisdictions: data.jurisdictions.filter(j => [home, "US-CA"].includes(j.jurisdiction)) };
+  const { editableInputs, profiles } = loadProfiles(2026);
+  const differences: Record<string, number> = {};
+  for (const profile of profiles.filter(p => editableInputs.profiles.includes(p.id))) {
+    for (const tenure of profile.tenures) {
+      const id = `OR/${profile.id}/${tenure}`;
+      const row = hand.get(id);
+      assert.ok(row);
+      for (const edit of editableInputs.edits.filter(e => offered(e, profile.id, tenure, home))) {
+        const key = `${id}/${edit.id}`;
+        const scenario = editedScenario(profileScenario(profile, tenure, home), edit);
+        assert.ok(!("invalid" in scenario), key);
+        const result = calculateHousehold(scenario, columns).results.find(r => r.jurisdiction === home);
+        assert.equal(result?.tax.status, "complete", key);
+        differences[key] = result.tax.netYearlyTax - amount(row, `edit-${edit.id}`);
+      }
+    }
+  }
+  assert.equal(Object.keys(differences).length, 58);
+  assert.deepEqual(
+    Object.entries(differences).filter(([, diff]) => !(Math.abs(diff) < 0.01)),
+    [],
+  );
+});
+
+function amount(row: Row, key: string) {
+  assert.ok(row[key]?.trim() && Number.isFinite(Number(row[key])), `${row.profile}/${row.tenure} missing ${key}`);
+  return Number(row[key]);
+}
+
+function checkPayroll(input: (typeof cases)[number]["input"], sheet: Row, pe: Row) {
+  const { filingUnit, workers } = input;
+  const gross = filingUnit.adults.map(a => a.grossAnnualWages);
+  const subject = filingUnit.adults.map(({ id, grossAnnualWages }) => {
+    const worker = workers.find(w => w.id === id);
+    assert.ok(worker && worker.traditional === 0 && worker.premium !== null);
+    return grossAnnualWages - (worker.treatment === "section125" ? worker.premium : 0);
+  });
+  const contribution = (wages: number[]) => wages.reduce((n, w) => n + Math.min(w, 184500), 0) * 0.006;
+  const withholding = subject.reduce((n, w) => n + w, 0) * 0.001;
+  assert.equal(amount(sheet, leave).toFixed(4), contribution(subject).toFixed(4));
+  assert.equal(amount(sheet, transit).toFixed(4), withholding.toFixed(4));
+  assert.equal(amount(pe, "or_employee_paid_leave_contribution"), contribution(gross));
+  assert.equal(amount(pe, "or_employee_statewide_transit_tax"), amount(sheet, transit));
+  assert.ok(Math.abs(amount(pe, "employee_state_payroll_tax") - contribution(gross) - withholding) < 0.01);
+}
 
 test("OR preserves the West cells and corrects only the reviewed employee line in both totals", () => {
   assert.equal(cases.length, 30);
   assert.equal(hand.size, 30);
   assert.equal(evidence.findings.length, 14);
+  assert.equal(full.findings.length, 28);
+  assert.equal(supplement.size, 30);
   let conditional = 0;
   let halfTimeFailures = 0;
   let shortYearFailures = 0;
@@ -35,21 +99,32 @@ test("OR preserves the West cells and corrects only the reviewed employee line i
     const pe = base.oracle.get(id);
     const west = base.hand.get(id);
     const statewide = base.supplement.get(id);
-    assert.ok(row && pe && west && statewide, id);
+    const matched = supplement.get(id);
+    assert.ok(row && pe && west && statewide && matched, id);
     for (const [k, v] of Object.entries(west)) if (v !== "") assert.equal(row[k], v, `${id} ${k}`);
-    const cell = (key: string) => {
-      assert.ok(row[key]?.trim(), `${id} missing ${key}`);
-      return Number(row[key]);
-    };
+    const cell = (key: string) => amount(row, key);
     const run = scoreCase(sample, { ...base, hand }, evidence);
     assert.ok(run.comparable && run.rawRegional && run.regionalReturn && acceptsRun(run), id);
     const gross = filingUnit.adults.map(a => a.grossAnnualWages);
     const active = gross.filter(w => w > 0).length;
-    const raw = gross.reduce((n, w) => n + Math.min(w, 184500), 0) * 0.006;
-    assert.equal(Number(pe.or_employee_paid_leave_contribution), raw, id);
-    assert.equal(Number(pe.or_employee_statewide_transit_tax), cell(transit), id);
-    assert.ok(Math.abs(raw + cell(transit) - Number(pe.employee_state_payroll_tax)) < 0.01, id);
+    checkPayroll(sample.input, row, pe);
+    checkPayroll(sample.input, row, matched);
+    const raw = amount(pe, "or_employee_paid_leave_contribution");
     const gap = raw - cell(leave);
+    const replay = scoreCase(sample, { ...base, hand, supplement }, full);
+    assert.ok(replay.rawStatewide && replay.statewide && acceptsRun(replay), id);
+    assert.deepEqual(replay.comparable, run.comparable, id);
+    assert.equal(replay.statewideAttribution, run.attribution, id);
+    assert.equal(replay.rawStatewide.worstPayrollProgram.toFixed(3), gap.toFixed(3), id);
+    assert.equal(replay.statewide.worstPayrollProgram, run.comparable.worstPayrollProgram, id);
+    assert.equal(
+      (replay.statewide.delta - replay.rawStatewide.delta).toFixed(3),
+      run.attribution ? "44.826" : "0.000",
+      id,
+    );
+    assert.equal(matched.state_income_tax, statewide.state_income_tax, id);
+    const saving = profile === "single-high-itemizing" ? 0.3203 : 0;
+    assert.equal((amount(statewide, "income_tax") - amount(matched, "income_tax")).toFixed(4), saving.toFixed(4), id);
     assert.equal(run.worstPayrollProgram.toFixed(3), gap.toFixed(3), id);
     assert.equal(run.attribution, gap > tolerance ? "or-leave" : "", id);
     if (run.attribution) {
@@ -61,6 +136,11 @@ test("OR preserves the West cells and corrects only the reviewed employee line i
       assert.ok(Math.abs(run.comparable.worstPayrollProgram) < 0.01, id);
       assert.ok(Math.abs(run.comparable.delta - run.delta - gap) < 0.0001, id);
       assert.ok(Math.abs(run.regionalReturn.delta - run.rawRegional.delta - gap) < 0.0001, id);
+      assert.equal(
+        acceptsRun(scoreCase(sample, { ...base, hand, supplement }, { ...full, findings: evidence.findings })),
+        false,
+        id,
+      );
     } else {
       assert.ok(!row["review-or-leave"], id);
       assert.equal(run.comparable.delta, run.delta, id);
@@ -80,11 +160,21 @@ test("OR preserves the West cells and corrects only the reviewed employee line i
     const residuals = [];
     for (const [prefix, result, oracle] of [
       ["", sample.result, pe],
-      ["default-", sample.defaultResult, statewide],
+      ["default-", sample.defaultResult, matched],
     ] as const) {
       assert.ok(result && result.incomeTax.status === "complete" && result.tax.status === "complete", id);
       const { estimatedStateLocalIncomeTaxPaid, stateReturn, stateTaxes } = result.incomeTax.value;
       const local = cell(`${prefix}county-income`) + cell(`${prefix}city-income`);
+      assert.ok(Math.abs(amount(oracle, "state_withheld_income_tax") - cell(`${prefix}state-payment`)) < 0.01, id);
+      assert.ok(Math.abs(amount(oracle, "local_income_tax") - local) < 0.01, id);
+      assert.equal(amount(oracle, "household_refundable_local_tax_credits"), 0, id);
+      if (prefix) {
+        const federal = result.incomeTax.value.federal;
+        const senior = federal.additionalLines.enhancedSeniorDeduction ?? 0;
+        assert.equal(amount(oracle, "additional_senior_deduction"), senior, id);
+        assert.ok(Math.abs(amount(oracle, "taxable_income_deductions") - senior - federal.deduction) < 0.01, id);
+        assert.ok(Math.abs(amount(oracle, "taxable_income") - federal.taxableIncome) < 0.02, id);
+      }
       assert.ok(Math.abs(estimatedStateLocalIncomeTaxPaid.value - local - cell(`${prefix}state-payment`)) < 0.01, id);
       assert.equal(stateReturn.bases[0].federalTaxSubtraction, cell("or-federal-subtraction"), id);
       const { nonrefundableCredits, refundableCredits, netIncomeTax } = stateTaxes[0];
@@ -109,10 +199,22 @@ test("OR preserves the West cells and corrects only the reviewed employee line i
       assert.equal(cell("default-local-refund"), 0, id);
       const expected = other + local + Number(oracle.income_tax) + Number(oracle.state_income_tax);
       const difference = result.tax.netYearlyTax - expected;
+      if (profile === "mfj-two-children" && tenure === "owner") {
+        // #1013: the same two workers with 40 tracked weeks of 30 hours.
+        const tracked = active * 40 * 30 * 0.009;
+        assert.equal((cell(wbf) - tracked).toFixed(2), "15.84");
+        assert.equal((difference + cell(wbf) - tracked).toFixed(4), "15.3767");
+      }
+      if (prefix) {
+        const legacy = difference - saving;
+        assert.ok(Math.abs(legacy) <= tolerance, id);
+        assert.ok(Math.abs(legacy + Number(statewide.state_income_tax) - cell("default-or-net")) <= tolerance, id);
+      }
       assert.ok(Math.abs(difference) <= tolerance, id);
       assert.ok(Math.abs(difference + Number(oracle.state_income_tax) - cell(`${prefix}or-net`)) <= tolerance, id);
       if (profile.endsWith("-high-itemizing")) {
         const federal = cell(`${prefix}federal-itemized-net`);
+        assert.ok(Math.abs(amount(oracle, "income_tax") - federal) < 0.01, id);
         assert.ok(Math.abs(result.incomeTax.value.federal.netIncomeTax - federal) < 0.01, id);
         const matched = other + local + federal + cell(`${prefix}or-net`);
         assert.ok(Math.abs(result.tax.netYearlyTax - matched) < 0.01, id);
@@ -154,4 +256,58 @@ test("OR rejects a missing worker zero, a stale leave replacement and an indepen
   assert.ok(changed.comparable && Math.abs(changed.comparable.statePayrollTax) < 0.01);
   assert.equal(changed.comparable.worstPayrollProgram, 20);
   assert.equal(acceptsRun(changed), false);
+});
+
+test("OR rejects offsetting $14 entries and missing zeros even when the signed sum is unchanged", () => {
+  const sample = cases.find(s => s.input.profile === "hoh-eitc-two-children" && s.input.tenure === "renter");
+  assert.ok(sample);
+  const id = "OR/hoh-eitc-two-children/renter";
+  const row = hand.get(id);
+  assert.ok(row);
+  const offset = (original: Row, plus: string, minus: string) => ({
+    ...original,
+    [plus]: (amount(original, plus) + 14).toFixed(4),
+    [minus]: (amount(original, minus) - 14).toFixed(4),
+  });
+  const reject = (replacement: Row) => {
+    const run = scoreCase(sample, { ...base, hand: new Map(hand).set(id, replacement), supplement }, full);
+    assert.equal(acceptsRun(run), false);
+  };
+  for (const [plus, minus] of [
+    [leave, transit],
+    ["federal_gasoline", "state_gasoline"],
+    ["or-eic", "or-kids"],
+    ["sales", "or-net"],
+  ])
+    reject(offset(row, plus, minus));
+  for (const field of [
+    "sales",
+    "property",
+    "county-income",
+    "city-income",
+    "default-county-income",
+    "default-local-refund",
+    "or-wfhdc",
+    "or-federal-subtraction",
+    "state-payment",
+    "default-state-payment",
+  ]) {
+    assert.equal(amount(row, field), 0, field);
+    // Some missing inputs abort the replay before the component checks run.
+    try {
+      reject({ ...row, [field]: "" });
+    } catch (error) {
+      assert.ok(error instanceof assert.AssertionError);
+      assert.ok(error.message === `missing default ${id}` || error.message === `${id} missing ${field}`, error.message);
+    }
+  }
+
+  // A correct worksheet and an unchanged PE aggregate cannot certify either raw program.
+  for (const table of [base.oracle, supplement]) {
+    const raw = table.get(id);
+    assert.ok(raw);
+    checkPayroll(sample.input, row, raw);
+    const changed = offset(raw, "or_employee_paid_leave_contribution", "or_employee_statewide_transit_tax");
+    assert.throws(() => checkPayroll(sample.input, row, changed), assert.AssertionError);
+  }
 });

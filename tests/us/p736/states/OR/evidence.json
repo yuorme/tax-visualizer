@@ -4,8 +4,67 @@
   "model": "policyengine-us@2.162.1/core@3.39.0",
   "oracle": "p736-policyengine",
   "hand": "hand.csv",
-  "supplement": "p736-west-policyengine",
+  "supplement": "supplement.csv",
   "coverage": [
+    {
+      "fields": [
+        "edit-taxable-spending",
+        "edit-sales-rate",
+        "edit-county-rate",
+        "edit-city-rate",
+        "edit-charitable-gifts",
+        "edit-medical-expenses",
+        "edit-health-premium",
+        "edit-premium-payer",
+        "edit-home-value",
+        "edit-mortgage-interest",
+        "edit-property-bill",
+        "edit-property-bill-before-relief",
+        "edit-rent",
+        "edit-housing-subsidy",
+        "edit-driving-distance",
+        "edit-no-gasoline",
+        "edit-traditional-401k",
+        "edit-roth-401k"
+      ],
+      "file": "p672-tax-table.txt",
+      "line": "2026\nTax Table"
+    },
+    {
+      "fields": ["edit-sales-rate"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Income | Alabama | 2 | 4.00% | Arizona | 2 | 5.60% | Arkansas | 2 | 6.50%"
+    },
+    {
+      "fields": ["edit-sales-rate"],
+      "file": "p4-w-population-irs.txt",
+      "line": "SUMLEV|STATE|STNAME|POPESTIMATE2025",
+      "estimate": {
+        "estimated": true,
+        "derivation": "The 9% home override uses the population-weighted spending proxy across all 46 positive IRS headings for the same income band and household size.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["edit-medical-expenses", "edit-health-premium"],
+      "file": "p414-or-a.txt",
+      "line": "Line 3. AGI threshold. Multiply line 2 by 7.5% (0.075)."
+    },
+    {
+      "fields": ["edit-charitable-gifts"],
+      "file": "p4-fed-irs-p505.txt",
+      "line": "deduction is $1,000 ($2,000 for married"
+    },
+    {
+      "fields": ["edit-traditional-401k", "edit-roth-401k"],
+      "file": "p672-form-8880.txt",
+      "line": "$60,375 $80,500 0.1 0.0 0.0"
+    },
+    {
+      "fields": ["edit-traditional-401k"],
+      "file": "p4-w-or-withholding.txt",
+      "line": "(section 125 plans), retirement plans (section 401k,"
+    },
     {
       "fields": ["sales"],
       "file": "p4-w-or-sales-zero.txt",
@@ -200,7 +259,7 @@
       "estimate": {
         "estimated": true,
         "derivation": "Conditional only. Assume 52 weekly periods at the untracked flat rate and employee half. Actual hours and use of this method are unconfirmed. See the tracked-hours alternatives in p736-or.md. Keep Oregon unsigned.",
-        "issue": 906
+        "issue": 1013
       }
     },
     {
@@ -657,7 +716,217 @@
       "modeled": 168,
       "replacement": "review-or-leave",
       "review": "https://github.com/yuorme/tax-visualizer/pull/780#issuecomment-7651464467"
+    },
+    {
+      "id": "OR/hoh-one-child/owner",
+      "view": "statewide",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 55000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (55000 − 7471) = $285.174 in both locations.",
+      "modeled": 330,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/947#issuecomment-7793208905"
+    },
+    {
+      "id": "OR/hoh-one-child/renter",
+      "view": "statewide",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 55000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (55000 − 7471) = $285.174 in both locations.",
+      "modeled": 330,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/947#issuecomment-7793208905"
+    },
+    {
+      "id": "OR/hoh-eitc-two-children/owner",
+      "view": "statewide",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 24000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (24000 − 7471) = $99.174 in both locations.",
+      "modeled": 144,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/947#issuecomment-7793208905"
+    },
+    {
+      "id": "OR/hoh-eitc-two-children/renter",
+      "view": "statewide",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 24000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (24000 − 7471) = $99.174 in both locations.",
+      "modeled": 144,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/947#issuecomment-7793208905"
+    },
+    {
+      "id": "OR/hoh-child-care/owner",
+      "view": "statewide",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 42000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (42000 − 7471) = $207.174 in both locations.",
+      "modeled": 252,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/947#issuecomment-7793208905"
+    },
+    {
+      "id": "OR/hoh-child-care/renter",
+      "view": "statewide",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 42000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (42000 − 7471) = $207.174 in both locations.",
+      "modeled": 252,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/947#issuecomment-7793208905"
+    },
+    {
+      "id": "OR/mfj-no-children/owner",
+      "view": "statewide",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 70000 + 50000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (70000 + 50000 − 7471) = $675.174 in both locations.",
+      "modeled": 720,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/947#issuecomment-7793208905"
+    },
+    {
+      "id": "OR/mfj-no-children/renter",
+      "view": "statewide",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 70000 + 50000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (70000 + 50000 − 7471) = $675.174 in both locations.",
+      "modeled": 720,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/947#issuecomment-7793208905"
+    },
+    {
+      "id": "OR/mfj-two-children/owner",
+      "view": "statewide",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 60000 + 40000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (60000 + 40000 − 7471) = $555.174 in both locations.",
+      "modeled": 600,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/947#issuecomment-7793208905"
+    },
+    {
+      "id": "OR/mfj-two-children/renter",
+      "view": "statewide",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 60000 + 40000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (60000 + 40000 − 7471) = $555.174 in both locations.",
+      "modeled": 600,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/947#issuecomment-7793208905"
+    },
+    {
+      "id": "OR/mfj-child-care/owner",
+      "view": "statewide",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 65000 + 45000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (65000 + 45000 − 7471) = $615.174 in both locations.",
+      "modeled": 660,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/947#issuecomment-7793208905"
+    },
+    {
+      "id": "OR/mfj-child-care/renter",
+      "view": "statewide",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 65000 + 45000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (65000 + 45000 − 7471) = $615.174 in both locations.",
+      "modeled": 660,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/947#issuecomment-7793208905"
+    },
+    {
+      "id": "OR/mfj-eitc-two-children/owner",
+      "view": "statewide",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 28000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (28000 − 7471) = $123.174 in both locations.",
+      "modeled": 168,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/947#issuecomment-7793208905"
+    },
+    {
+      "id": "OR/mfj-eitc-two-children/renter",
+      "view": "statewide",
+      "finding": "or-leave",
+      "line": "or_employee_paid_leave_contribution",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/or/tax/payroll/paid_leave/or_paid_leave_taxable_wages.py#L18",
+      "publisher": {
+        "file": "p777-or-payroll.txt",
+        "line": "the employee under the IRC Section 125 Plan."
+      },
+      "calculation": "Each worker is below $184,500. PE applies 0.006 to 28000. Exclude the first worker's $7,471 health election under §125. Employee leave is 0.006 × (28000 − 7471) = $123.174 in both locations.",
+      "modeled": 168,
+      "replacement": "review-or-leave",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/947#issuecomment-7793208905"
     }
   ],
-  "digest": "48a38fc64955fba6bc8ecdae4e4846e217b6fce53ee3473d79719e45f5cb2b75"
+  "digest": "461e44b379ec6fe562763321366d2be95a6540501a5c797fd4ed6f0b1788f5e5"
 }
