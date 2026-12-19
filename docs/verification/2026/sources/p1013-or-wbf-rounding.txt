@@ -1,0 +1,56 @@
+Title: Oregon DCBS order 25-054, OAR 436-070-0020
+URL: https://wcd.oregon.gov/laws/Documents/New_rules/070%20WBF%20-%20January%201%2C%202026/70-25054-rule-notice-and-rules.pdf
+Fetched: 2026-12-18
+SHA-256 of the original: 8cab16f8cea0f9c0dae8f18236911466ea7a77defcfb15ef8b14e695d18657a4
+Publication date modified: 2025-10-02
+PDF pages: 6 of 7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 7 ---
+
+ORDER NO. 25-054
+DEPARTMENT OF CONSUMER AND BUSINESS SERVICES
+WORKERS’ COMPENSATION DIVISION
+WORKERS’ BENEFIT FUND ASSESSMENT
+436-070-0020 Page 4 436-070-0020
+436-070-0020 Assessments: Manner and Intervals for Filing and Payment
+(1) Each pay period, an employer must retain from the moneys earned by each employee an
+amount equal to one-half (1/2) the assessment rate under OAR 436-070-0010 multiplied by
+the number of hours or parts of an hour the employee worked in that pay period.
+(a) If actual hours worked are not tracked, an employer may either calculate the
+assessments using a flat rate, use contract information stating the number of hours an
+employee works, or use another reasonable method for calculating hours worked. If the
+flat rate method is used, the calculation must be based on 40 hours per week for
+employees paid weekly or biweekly, or 173.33 hours per month for employees paid
+monthly or semi-monthly.
+(b) If the amount to be retained from an employee under this section includes a fraction
+of a cent, the employer must round up or down as follows:
+(A) For amounts greater than or equal to one-half (1/2) of a cent, the employer must
+round up to the nearest whole cent.
+(B) For amounts less than one-half (1/2) of a cent, the employer must round down to
+the nearest whole cent.
+(2) Every employer must file a report of employee hours worked and remit amounts due
+upon a combined tax and assessment report form prescribed by the Department of Revenue.
+The report must be filed with the Department of Revenue:
+(a) At the times and in the manner prescribed in ORS 316.168 and 316.171; or
+(b) Annually as required or allowed under ORS 316.197 or 657.571.
+(3) For each period in which an employer is required to remit an assessment under section (2)
+of this rule, the amount of the assessment must be equal to the sum of:
+(a) The total amount retained from the moneys earned by each employee during the
+period; and
+(b) An amount equal to the amount under subsection (a) of this section, to be paid by the
+employer.
+(4) For employers required to report quarterly, reports and payments are due on or before the
+last day of the first month after the close of each calendar quarter. For employers that report
+annually, reports and payments are due on or before the last day of January following the
+close of each calendar year. If the due date is on a weekend or holiday, the report and
+payment are due the next business day.
+(5) Employers who fail to timely and accurately file and remit assessments may be charged
+interest on all overdue balances at the rate established by ORS 82.010 and may be assessed
+civil penalties in accordance with OAR 436-070-0050.
+(6)(a) If an employer fails to file a report, or if the director determines, based on the available
+data, that the report filed understates the total assessment amount due, the director may send
+the employer a written Failure to File Notice or Notice of Audit Findings. The notice will
+include a warning that failure to timely and accurately resolve all issues addressed in the
+written notice may result in the imposition of a civil penalty. The director may coordinate

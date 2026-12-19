@@ -116,7 +116,8 @@ test("every submitted state runs the offline comparison and real publication che
     const result = preview(state, ctx);
     const detail = summary(result);
     assert.equal(detail.pass, 30, JSON.stringify(detail));
-    assert.equal(detail.otherBlockers, 0, JSON.stringify(result.status.blockers));
+    assert.equal(detail.otherBlockers, state === "OR" ? 1 : 0, JSON.stringify(result.status.blockers));
+    if (state === "OR") assert.ok(result.status.blockers.some(b => b.path === "orWbfHours" && b.issues.includes(1015)));
     assert.equal(result.passing, true, state);
     if (["CT", "DE", "KS", "KY", "MD", "NY", "VT", "WV"].includes(state)) checkWaveTwoLines(result);
     assert.equal(
