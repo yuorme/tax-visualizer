@@ -76,6 +76,10 @@ export function household(
     country: "US",
     year: 2026,
     home,
+    // Existing Oregon worksheets assume full-year untracked weekly flat reporting.
+    ...(home === "US-OR" && {
+      orWbfHours: Object.fromEntries(options.wages.map((_, i) => [`adult-${i}`, "untracked-flat"])),
+    }),
     employment: "ordinary-covered-private-sector",
     residenceAndWork: "full-year-same-jurisdiction",
     tenure: options.tenure ?? "renter",

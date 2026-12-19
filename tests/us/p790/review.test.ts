@@ -351,6 +351,7 @@ for (const [home, [state, total]] of Object.entries(g.itemization)) {
     const s = renter(home as Jurisdiction);
     const a = s.filingUnit.adults[0];
     a.age = 55;
+    if (home === "US-OR") s.orWbfHours = { [a.id]: "untracked-flat" };
     if (home === "US-GA") a.gaRetirementDisability = false;
     if (home === "US-DE") a.deDisabled = false;
     s.filingUnit.excessBenefitRepayment = { includedInPriorIncome: 3001, priorTaxDecrease: 1050 };

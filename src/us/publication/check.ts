@@ -99,6 +99,11 @@ export function profileScenario(
     home,
     residenceAndWork: "full-year-same-jurisdiction",
     employment: "ordinary-covered-private-sector",
+    // The Oregon hand worksheet prices a full year of untracked weekly flat reporting
+    // for each wage earner (#906). This fixture assumption never applies to saved households.
+    ...((home === "US-OR" || column === "US-OR") && {
+      orWbfHours: Object.fromEntries(filingUnit.adults.map(a => [a.id, "untracked-flat"])),
+    }),
     filingUnit,
     tenure,
     ...(profile.seniorResidence && { seniorResidence: profile.seniorResidence }),
@@ -341,10 +346,19 @@ export function checkJurisdiction(
     for (const tenure of profile.tenures) {
       const name = `${profile.id}/${tenure}`;
       const context = { netRefundPossible: profile.netRefundPossible };
-      homeRuns.set(
-        name,
-        run(profileScenario(profile, tenure, jurisdiction), [column], { profile: name, view: "home" }, context),
-      );
+      const home = profileScenario(profile, tenure, jurisdiction);
+      // The shared editor scan cannot see the flat reporting method supplied by profileScenario.
+      // Replace this hold with a worker hours edit and propagation check in #1015.
+      if (jurisdiction === "US-OR" && home.filingUnit.adults.some(a => a.grossAnnualWages > 0))
+        findings.push({
+          check: "editable-inputs",
+          profile: name,
+          view: "home",
+          path: "orWbfHours",
+          reason:
+            "The US editor cannot enter Oregon WBF assessable hours or confirm flat reporting per worker (#1015).",
+        });
+      homeRuns.set(name, run(home, [column], { profile: name, view: "home" }, context));
       if (neighbour !== column)
         run(
           profileScenario(profile, tenure, neighbour.jurisdiction, jurisdiction),

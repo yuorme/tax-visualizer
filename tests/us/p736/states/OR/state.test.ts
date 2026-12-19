@@ -11,11 +11,18 @@ import {
   selected,
   tolerance,
 } from "../../../../../scripts/us/acceptance/compare.ts";
-import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
+import { readEvidence, withFacts } from "../../../../../scripts/us/acceptance/scope.ts";
+import { editorBlockers, editorSource } from "../../../../../scripts/us/verify-publication/editor.ts";
 import { loadYear } from "../../../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
-import { editedScenario, offered, profileScenario } from "../../../../../src/us/publication/check.ts";
+import {
+  checkJurisdiction,
+  editedScenario,
+  offered,
+  profileScenario,
+} from "../../../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../../../src/us/publication/load.ts";
+import { jurisdictionStatus } from "../../../../../src/us/publication/status.ts";
 
 const states = new Set(["OR"]);
 const cases = [...launchCases(states)];
@@ -32,6 +39,27 @@ const evidence = {
 const leave = "or-paid-family-medical-leave";
 const transit = "or-statewide-transit";
 const wbf = "or-workers-benefit-fund";
+
+test("OR stays withheld after acceptance until the editor can collect WBF hours", () => {
+  const launch = withFacts(loadProfiles(2026), full);
+  launch.acceptance.verifiedJurisdictions.push("US-OR");
+  const check = checkJurisdiction(loadYear(2026), launch, "US-OR");
+  const shared = editorBlockers(launch, editorSource());
+  assert.deepEqual(shared, []);
+  const status = jurisdictionStatus(check, launch, shared, new Set(["US-OR"]));
+  assert.equal(status.status, "withheld");
+  assert.equal(status.blockers.length, 1);
+  const [blocker] = status.blockers;
+  assert.equal(blocker.check, "editable-inputs");
+  assert.equal(blocker.path, "orWbfHours");
+  assert.deepEqual(blocker.issues, [1015]);
+  const paid = cases
+    .filter(({ input }) => input.filingUnit.adults.some(a => a.grossAnnualWages > 0))
+    .map(({ input }) => `${input.profile}/${input.tenure}`)
+    .sort();
+  assert.equal(paid.length, 26);
+  assert.deepEqual(blocker.profiles, paid);
+});
 
 test("OR checks the signed total after each offered home edit in both tenures", () => {
   const home = "US-OR";

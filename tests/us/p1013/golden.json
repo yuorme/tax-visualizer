@@ -1,0 +1,16 @@
+{
+  "joint": { "owner": 20337.3774, "renter": 16278.4634, "bakerReduction": 28.2977 },
+  "retired": { "owner": 2834.7772, "renter": 1034.7772, "bakerReduction": 0 },
+  "cases": [
+    { "id": "tracked", "hours": [1200, 1200], "wbf": 21.6, "delta": -15.84 },
+    { "id": "flat", "hours": ["untracked-flat", "untracked-flat"], "wbf": 37.44, "delta": 0 },
+    { "id": "mixed", "hours": ["untracked-flat", 1200], "wbf": 29.52, "delta": -7.92 },
+    { "id": "zero", "hours": [0, "untracked-flat"], "wbf": 18.72, "delta": -18.72 },
+    { "id": "periods", "hours": [[15, 15, 29.5, 39.25], 0], "wbf": 0.9, "delta": -36.54 },
+    { "id": "at-limit", "hours": [1246.5, 1246.5], "wbf": 22.44, "delta": -15 },
+    { "id": "over-limit", "hours": [1246, 1246.5], "wbf": 22.43, "delta": -15.01 },
+    { "id": "no-wages", "hours": [], "wbf": 0, "delta": 0 },
+    { "id": "unknown", "hours": [], "wbf": null, "conditional": 37.44 },
+    { "id": "one-unknown", "hours": [1200], "wbf": null, "conditional": 29.52 }
+  ]
+}

@@ -471,7 +471,11 @@ for (const [status, wages, birthdayAdult] of [
     const claimStates = ["US-CA", "US-OR", "US-CO", "US-ID", "US-IA", "US-MO", "US-MT", "US-UT"];
     // Hold prior claims fixed in these destinations while preserving the original personal cases elsewhere.
     const claimed = calculateHousehold(
-      { ...scenario, seniorResidence: "launch-2026" },
+      {
+        ...scenario,
+        seniorResidence: "launch-2026",
+        orWbfHours: Object.fromEntries(scenario.filingUnit.adults.map(a => [a.id, "untracked-flat"])),
+      },
       {
         ...year,
         jurisdictions: year.jurisdictions.filter(j => claimStates.includes(j.jurisdiction)),
