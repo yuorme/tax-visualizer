@@ -1173,6 +1173,14 @@ export const scenarioSchema = z
     home: jurisdictionSchema,
     residenceAndWork: z.literal("full-year-same-jurisdiction"),
     employment: z.literal("ordinary-covered-private-sector"),
+    // Oregon WBF by adult ID. Supply annual assessable hours, hours by pay period, or
+    // confirm a full year of untracked weekly/biweekly flat reporting (DCBS 4999).
+    orWbfHours: z
+      .record(
+        z.string().min(1),
+        z.union([nonnegativeSchema, z.array(nonnegativeSchema).min(1), z.literal("untracked-flat")]),
+      )
+      .optional(),
     filingUnit: filingUnitSchema,
     tenure: z.enum(["owner", "renter"]),
     housingSubsidyStatus: z.enum(["subsidized", "unsubsidized", "unknown"]).optional(),

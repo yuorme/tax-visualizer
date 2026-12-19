@@ -29,7 +29,10 @@ export function moved(id: string, home: UsScenario["home"]) {
   const saved = households.find(household => household.id === id);
   assert.ok(saved, id);
   const scenario = changeHome(parseScenario(saved.scenario), home);
-  if (home === "US-OR") for (const a of scenario.filingUnit.adults) a.orSevereDisability = false;
+  if (home === "US-OR") {
+    scenario.orWbfHours = Object.fromEntries(scenario.filingUnit.adults.map(a => [a.id, "untracked-flat"]));
+    for (const a of scenario.filingUnit.adults) a.orSevereDisability = false;
+  }
   // The ordinary Hawaii fixtures assume no N-172 claim or county income credit.
   if (home === "US-HI") scenario.seniorResidence = "launch-2026";
   // Both Utah fixtures assume no prior survivor claim.

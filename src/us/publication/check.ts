@@ -99,6 +99,11 @@ export function profileScenario(
     home,
     residenceAndWork: "full-year-same-jurisdiction",
     employment: "ordinary-covered-private-sector",
+    // The Oregon hand worksheet prices a full year of untracked weekly flat reporting
+    // for each wage earner (#906). This fixture assumption never applies to saved households.
+    ...((home === "US-OR" || column === "US-OR") && {
+      orWbfHours: Object.fromEntries(filingUnit.adults.map(a => [a.id, "untracked-flat"])),
+    }),
     filingUnit,
     tenure,
     ...(profile.seniorResidence && { seniorResidence: profile.seniorResidence }),

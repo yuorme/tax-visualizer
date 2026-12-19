@@ -301,6 +301,7 @@ function calculateBar(
     lines.push(
       ...calculateFederalPayroll({ filingUnit, workers: workers.value, data: federalData }),
       ...calculateEmployeePayroll({
+        orWbfHours: scenario.orWbfHours,
         filingUnit,
         workers: workers.value,
         federal: federalData,
