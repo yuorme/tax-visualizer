@@ -1,7 +1,7 @@
 Title: New Mexico 2026 tax expenditure report on LICTR and county property rebates
 URL: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/85de7cf5-55f7-4492-ba82-6a0bc37e69bb/2026%20NM%20Tax%20%26%20Rev%20Tax%20Expenditure%20Report.pdf
-Fetched: 2026-12-12
-SHA-256 of the original: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Fetched: 2026-12-19
+SHA-256 of the original: 36b0bc581fb117258d85ecbd37df2843454ea20e8b747b7e2bd3b8b203a8f5f2
 Publication date modified: 2026-11-12
 PDF pages: 167-170 of 362
 Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).

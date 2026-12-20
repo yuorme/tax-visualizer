@@ -29,11 +29,13 @@ import {
   alreadyRelieved,
   arrayNumber,
   bandRate,
+  confirmPitRcReceipts,
   ownerBill,
   payrollEvidence,
   pitRcIncome,
   roundedFederalAgi,
   stateEitcMatch,
+  statewidePitRc,
   taxableWages,
   zeroPropertyBase,
 } from "./common.ts";
@@ -254,27 +256,28 @@ export const housingCredits: CreditRegistry = {
         () => propertyTaxAfterRelief(ownerBill(input), requiredCredit(applied, "mt-property-tax-assistance")),
       ),
   },
-  "nm-county-low-income-property-rebate": propertyBillCredit(120, (input, { params: p }) => {
-    if (input.quantities.tenure !== "owner") return { amount: 0 };
+  // Ask for a material county first, as in the pre-deduction property calculation.
+  "nm-county-low-income-property-rebate": propertyBillCredit(109, (input, { params: p, program }) => {
+    const eligible = input.filingUnit.nmRebateCounty;
+    const unit = input.filingUnit;
+    if (input.quantities.tenure !== "owner" || eligible === false || unit.adults.every(federallyClaimable))
+      return { amount: 0 };
     const senior = input.filingUnit.adults.some(outsideWorkingAgeCoverage);
     if (!senior && alreadyRelieved(input)) return { amount: 0 };
     const rate = bandRate(p, "income-bands", pitRcIncome(input));
     if (!rate) return { amount: 0 };
-    if (senior) {
-      const eligible = input.filingUnit.nmRebateCounty;
-      const maximum = Math.min(
-        number(p, "maximum-rebate", "USD/year"),
-        roundProduct(Math.round(ownerBill(input)), rate),
-      );
-      if (eligible === undefined && !input.jurisdictionInputs.westLaunchClaims && maximum > materiality.annualTaxUsd)
-        throw new CoverageError("nmRebateCounty", "Identify the county for PIT-RC section 4 (#794)");
-      return { amount: eligible ? maximum : 0 };
+    const rebate = Math.min(number(p, "maximum-rebate", "USD/year"), roundProduct(Math.round(ownerBill(input)), rate));
+    if (statewidePitRc(input, program))
+      return { amount: rebate * number(p, "population-weighted-eligibility", "fraction") };
+    if (rebate > materiality.annualTaxUsd) {
+      if (eligible === undefined)
+        throw new CoverageError(
+          "nmRebateCounty",
+          "Identify the county for PIT-RC section 4. See https://github.com/yuorme/tax-visualizer/issues/914.",
+        );
+      confirmPitRcReceipts(unit);
     }
-    return {
-      amount:
-        Math.min(number(p, "maximum-rebate", "USD/year"), roundProduct(Math.round(ownerBill(input)), rate)) *
-        number(p, "population-weighted-eligibility", "fraction"),
-    };
+    return { amount: eligible ? rebate : 0 };
   }),
   "wa-senior-property-exemption": propertyBillCredit(120, (input, { params: p }) => {
     if (

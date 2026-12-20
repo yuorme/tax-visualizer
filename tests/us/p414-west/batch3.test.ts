@@ -94,6 +94,7 @@ for (const [age, months, food, rent] of [
 
 test("West batch 3 New Mexico uses the six-or-more rebate column for seven people", () => {
   const scenario = lowIncomeRenter("US-NM");
+  scenario.filingUnit.nmPitRc = { ...scenario.filingUnit.nmPitRc, additionalHouseholdIncome: 0 };
   for (const adult of scenario.filingUnit.adults) adult.grossAnnualWages = 1000;
   const [child] = scenario.filingUnit.dependents;
   scenario.filingUnit.dependents = Array.from({ length: 5 }, (_, i) => ({ ...child, id: `child-${i + 1}` }));
