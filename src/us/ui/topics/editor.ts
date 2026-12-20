@@ -125,6 +125,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
   }
 
   function recordEdit(id: string, value: string) {
+    if (id.startsWith("orWbfMethod-")) pending.delete(id.replace("orWbfMethod-", "orWbfHours-"));
     if (id.startsWith("ndPensionExclusions-")) {
       // A classification choice supersedes earlier amount edits for this recipient.
       const recipient = id.slice("ndPensionExclusions-".length);
@@ -797,10 +798,11 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       tip.dataset.tip = f.hint ?? "";
       const origin = $(`${el.id}-origin`);
       el.setAttribute("aria-describedby", origin.id);
-      origin.textContent = f.id === "gallons" ? "Calculated" : f.entered ? "User-entered" : "Default";
+      origin.textContent =
+        f.id === "gallons" ? "Calculated" : f.entered ? "User-entered" : (f.emptyOrigin ?? "Default");
       qs<HTMLButtonElement>(row, ".linkbtn").hidden = !f.entered || !f.set || (editable && !!f.hideClear);
       if (el instanceof HTMLSelectElement) {
-        el.options[0].text = f.entered || !f.effective ? "Use default" : `Default · ${f.effective}`;
+        el.options[0].text = f.emptyChoice ?? (f.entered || !f.effective ? "Use default" : `Default · ${f.effective}`);
         el.value = pending.get(f.id) ?? f.entry;
       } else if (el instanceof HTMLInputElement) {
         el.placeholder = f.effective;
@@ -863,6 +865,12 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       render(s);
     },
     read(s: UsScenario) {
+      // A removed spouse's ID may be reused when switching back to joint filing.
+      if (s.orWbfHours) {
+        for (const id of Object.keys(s.orWbfHours))
+          if (!s.filingUnit.adults.some(adult => adult.id === id)) delete s.orWbfHours[id];
+        if (!Object.keys(s.orWbfHours).length) delete s.orWbfHours;
+      }
       try {
         if (view.topic === "Dependent care") {
           if (carePending !== null || clearCareClaim) {
