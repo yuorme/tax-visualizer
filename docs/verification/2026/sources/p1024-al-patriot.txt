@@ -1,0 +1,71 @@
+Title: Alabama Payroll Taxes – Calculated and Filed by Patriot
+URL: https://help.patriotsoftware.com/en/articles/15972140-alabama-payroll-taxes-calculated-and-filed-by-patriot
+Fetched: 2026-12-20
+SHA-256 of the original: fa6c39e7e41d90c150c8a4c22002d51ce4c34a4904cc3ec90e2db74f882733e8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+[image: Patriot Software Help Center]
+
+# Alabama Payroll Taxes – Calculated and Filed by Patriot
+
+Alabama payroll taxes calculated and filed by Patriot Full Service Payroll. View the complete list of state and local taxes, filing status, and required tax forms.
+
+July 22, 2026
+
+Patriot Full Service Payroll customers in Alabama can count on Patriot to calculate, deposit, and file all required Alabama payroll taxes at no additional charge—including quarter and year-end filings. The table below lists the specific payroll taxes Patriot handles for Alabama employers, along with the filing status and required tax forms.
+
+State | Tax | Description | Full Service Filing | Forms
+AL | Alabama Unemployment Insurance (SUI or SUTA) | Employer Unemployment Insurance Tax | ✓ | Form UC-CR4 - Quarterly
+AL | Alabama Employment Security Assessment (ESA) | Employer Employment Security Assessment This is assessed alongside Unemployment Insurance | ✓ | Form UC-CR4 - Quarterly
+AL | Alabama Income Tax Withholding (SIT) | Employee State Income Tax Withholding | ✓ | Form A-6 - Monthly / Form A-1 - Quarterly / Form A-3 - Annual Reconciliation
+AL | Attalla City Withholding | Attalla Employee Withholding | ✓ | Form AL9997R - Monthly / Form AL9997R - Annual Reconciliation
+AL | Auburn City Withholding | Auburn Employee Withholding | ✓ | Form AL AUBURN - Quarterly / Form AL AUBURN - Annual Reconciliation
+AL | Bear Creek City Withholding | Bear Creek Employee Withholding | ✓ | Local Tax Return - Quarterly
+AL | Beaverton City OLF | Beaverton Employee OLF Withholding | ✓ | Form AL9997R - Monthly / Form AL9997R - Annual Reconciliation
+AL | Bessemer City Withholding | Bessemer Employee Withholding | ✓ | Local Quarterly Tax Return
+AL | Birmingham City OPT | Birmingham Employee Occupational Tax Withholding | ✓ | Form P.R.1 - Monthly / Form Annual Occupational Tax Reconciliation - Annually
+AL | Brilliant City Withholding | Brilliant Employee Withholding | ✓ | Local Tax Return - Quarterly
+AL | Fairfield City OLF | Fairfield Employee OLF | ✓ | Local Tax Return - Quarterly
+AL | Gadsden City Withholding | Gadsden Employee Withholding | ✓ | Local Tax Return - Quarterly / Form G-3 (AL GADSDEN REC) - Annual Reconciliation
+AL | Glencoe City Withholding | Glencoe Employee Withholding | ✓ | Form G-1 - Monthly / Form G-3 - Annual Reconciliation
+AL | Goodwater City Withholding | Goodwater Employee Withholding | ✓ | Form G-1 - Quarterly / Form G-3 - Annual Reconciliation
+AL | Guin City Withholding | Guin Employee Withholding | ✓ | Form AL9997R - Monthly / Form AL9997R - Annual Reconciliation
+AL | Hackleburg City Withholding | Hackleburg Employee Withholding | ✓ | Form AL9997R - Monthly / Form AL9997R - Annual Reconciliation
+AL | Haleyville City Withholding | Haleyville Employee Withholding | ✓ | Local Tax Return - Quarterly
+AL | Hamilton City Withholding | Hamilton Employee Withholding | ✓ | Local Tax Return - Quarterly
+AL | Hobson City | Hobson City Employee Withholding | ✓ | Local Tax Return - Quarterly
+AL | Irondale City OLF | Irondale Employee OLF Withholding | ✓ | Local Tax Return - Quarterly / Form AL IRONDALE REC - Annual Reconciliation
+AL | Leeds City OPT | Leeds Employee Occupational Privilege Tax Withholding (OPT) | ✓ | Form AL9997R - Monthly / Form AL9997R - Annual Reconciliation
+AL | Lynn City Withholding | Lynn Employee Withholding | ✓ | Local Tax Return - Quarterly
+AL | Macon County Withholding | Macon Employee Withholding | ✓ | Form AL9997R - Monthly / Form AL9997R - Annual Reconciliation
+AL | Midfield City Withholding | Midfield Employee Withholding | ✓ | Form AL9997 - Monthly / Form AL9997R - Annual Reconciliation
+AL | Mosses City OLF | Mosses Employee OLF Withholding | ✓ | Local Tax Return - Quarterly
+AL | Notasulga City OLF | Notasulga Employee OLF Withholding | ✓ | Local Tax Return - Quarterly
+AL | Opelika City Withholding | Opelika Employee Withholding | ✓ | Form O-1 - Quarterly / Form O-3 - Annual Reconciliation
+AL | Rainbow City Withholding | Rainbow City Employee Withholding | ✓ | Form G-1 - Quarterly / Form G-3 - Annual Reconciliation
+AL | Red Bay City Withholding | Red Bay Employee Withholding | ✓ | Local Tax Return - Quarterly
+AL | Shorter City Withholding | Shorter Employee Withholding | ✓ | Form AL9997R - Monthly / Form AL9997R - Annual Reconciliation
+AL | Southside City Withholding | Southside Employee Withholding | ✓ | Form AL9997R - Monthly / Form AL9997R - Annual Reconciliation
+AL | Sulligent City OLF | Sulligent Employee OLF Withholding | ✓ | Form AL9997R - Monthly / Form AL9997R - Annual Reconciliation
+AL | Tarrant City OLF | Tarrant Employee OLF Withholding | ✓ | Form AL9997R - Monthly / Form AL9997R - Annual Reconciliation
+AL | Tuskegee City Withholding | Tuskegee Employee Withholding | ✓ | Local Tax Return - Quarterly / Local Tax Return - Annual Reconciliation
+AL | Wadley City OLF | Wadley Employee OLF Withholding | ✓ | Local Tax Return - Quarterly
+
+Patriot's Full Service Payroll in Alabama includes comprehensive quarter and year-end filing.
+
+Related Articles
+
+What Payroll Taxes are Calculated and What is Filed for Full-Service Payroll by Patriot?
+
+Missouri Payroll Taxes – Calculated and Filed by Patriot
+
+Oregon Payroll Taxes – Calculated and Filed by Patriot
+
+Michigan Payroll Taxes – Calculated and Filed by Patriot
+
+West Virginia Payroll Taxes – Calculated and Filed by Patriot
+
+Did this answer your question?
+
+Patriot Software Help Center
