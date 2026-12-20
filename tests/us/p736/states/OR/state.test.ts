@@ -1,7 +1,5 @@
-import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { launchCases } from "../../../../../scripts/us/acceptance/cases.ts";
 import {
   acceptsRun,
   captures,
@@ -11,6 +9,7 @@ import {
   selected,
   tolerance,
 } from "../../../../../scripts/us/acceptance/compare.ts";
+import { guardedCases, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence, withFacts } from "../../../../../scripts/us/acceptance/scope.ts";
 import { editorBlockers, editorSource } from "../../../../../scripts/us/verify-publication/editor.ts";
 import { loadYear } from "../../../../../src/us/data/load.ts";
@@ -24,8 +23,10 @@ import {
 import { loadProfiles } from "../../../../../src/us/publication/load.ts";
 import { jurisdictionStatus } from "../../../../../src/us/publication/status.ts";
 
+const assert: StateAssertions = stateAssertions("OR");
+
 const states = new Set(["OR"]);
-const cases = [...launchCases(states)];
+const cases = guardedCases(states);
 const base = selected(captures(), states);
 const hand = parseTable(readFileSync(new URL("hand.csv", import.meta.url), "utf8"));
 const full = readEvidence("OR");
@@ -84,7 +85,7 @@ test("OR checks the signed total after each offered home edit in both tenures", 
   }
   assert.equal(Object.keys(differences).length, 58);
   assert.deepEqual(
-    Object.entries(differences).filter(([, diff]) => !(Math.abs(diff) < 0.01)),
+    Object.entries(differences).filter(([, diff]) => !assert.within(diff, 0, 0.01)),
     [],
   );
 });
@@ -108,7 +109,7 @@ function checkPayroll(input: (typeof cases)[number]["input"], sheet: Row, pe: Ro
   assert.equal(amount(sheet, transit).toFixed(4), withholding.toFixed(4));
   assert.equal(amount(pe, "or_employee_paid_leave_contribution"), contribution(gross));
   assert.equal(amount(pe, "or_employee_statewide_transit_tax"), amount(sheet, transit));
-  assert.ok(Math.abs(amount(pe, "employee_state_payroll_tax") - contribution(gross) - withholding) < 0.01);
+  assert.ok(assert.within(amount(pe, "employee_state_payroll_tax") - contribution(gross), withholding, 0.01));
 }
 
 test("OR preserves the West cells and corrects only the reviewed employee line in both totals", () => {
@@ -161,9 +162,9 @@ test("OR preserves the West cells and corrects only the reviewed employee line i
       assert.equal(workers[0].premium, 7471, id);
       assert.equal(cell("review-or-leave"), cell(leave), id);
       assert.equal(acceptsRun(scoreCase(sample, base, { ...evidence, findings: [] })), false, id);
-      assert.ok(Math.abs(run.comparable.worstPayrollProgram) < 0.01, id);
-      assert.ok(Math.abs(run.comparable.delta - run.delta - gap) < 0.0001, id);
-      assert.ok(Math.abs(run.regionalReturn.delta - run.rawRegional.delta - gap) < 0.0001, id);
+      assert.ok(assert.within(run.comparable.worstPayrollProgram, 0, 0.01), id);
+      assert.ok(assert.within(run.comparable.delta - run.delta, gap, 0.0001), id);
+      assert.ok(assert.within(run.regionalReturn.delta - run.rawRegional.delta, gap, 0.0001), id);
       assert.equal(
         acceptsRun(scoreCase(sample, { ...base, hand, supplement }, { ...full, findings: evidence.findings })),
         false,
@@ -193,17 +194,20 @@ test("OR preserves the West cells and corrects only the reviewed employee line i
       assert.ok(result && result.incomeTax.status === "complete" && result.tax.status === "complete", id);
       const { estimatedStateLocalIncomeTaxPaid, stateReturn, stateTaxes } = result.incomeTax.value;
       const local = cell(`${prefix}county-income`) + cell(`${prefix}city-income`);
-      assert.ok(Math.abs(amount(oracle, "state_withheld_income_tax") - cell(`${prefix}state-payment`)) < 0.01, id);
-      assert.ok(Math.abs(amount(oracle, "local_income_tax") - local) < 0.01, id);
+      assert.ok(assert.within(amount(oracle, "state_withheld_income_tax"), cell(`${prefix}state-payment`), 0.01), id);
+      assert.ok(assert.within(amount(oracle, "local_income_tax"), local, 0.01), id);
       assert.equal(amount(oracle, "household_refundable_local_tax_credits"), 0, id);
       if (prefix) {
         const federal = result.incomeTax.value.federal;
         const senior = federal.additionalLines.enhancedSeniorDeduction ?? 0;
         assert.equal(amount(oracle, "additional_senior_deduction"), senior, id);
-        assert.ok(Math.abs(amount(oracle, "taxable_income_deductions") - senior - federal.deduction) < 0.01, id);
-        assert.ok(Math.abs(amount(oracle, "taxable_income") - federal.taxableIncome) < 0.02, id);
+        assert.ok(assert.within(amount(oracle, "taxable_income_deductions") - senior, federal.deduction, 0.01), id);
+        assert.ok(assert.within(amount(oracle, "taxable_income"), federal.taxableIncome, 0.02), id);
       }
-      assert.ok(Math.abs(estimatedStateLocalIncomeTaxPaid.value - local - cell(`${prefix}state-payment`)) < 0.01, id);
+      assert.ok(
+        assert.within(estimatedStateLocalIncomeTaxPaid.value - local, cell(`${prefix}state-payment`), 0.01),
+        id,
+      );
       assert.equal(stateReturn.bases[0].federalTaxSubtraction, cell("or-federal-subtraction"), id);
       const { nonrefundableCredits, refundableCredits, netIncomeTax } = stateTaxes[0];
       assert.equal(netIncomeTax, cell(`${prefix}or-net`), id);
@@ -235,24 +239,24 @@ test("OR preserves the West cells and corrects only the reviewed employee line i
       }
       if (prefix) {
         const legacy = difference - saving;
-        assert.ok(Math.abs(legacy) <= tolerance, id);
-        assert.ok(Math.abs(legacy + Number(statewide.state_income_tax) - cell("default-or-net")) <= tolerance, id);
+        assert.ok(assert.atMost(legacy, 0, tolerance), id);
+        assert.ok(assert.atMost(legacy + Number(statewide.state_income_tax), cell("default-or-net"), tolerance), id);
       }
-      assert.ok(Math.abs(difference) <= tolerance, id);
-      assert.ok(Math.abs(difference + Number(oracle.state_income_tax) - cell(`${prefix}or-net`)) <= tolerance, id);
+      assert.ok(assert.atMost(difference, 0, tolerance), id);
+      assert.ok(assert.atMost(difference + Number(oracle.state_income_tax), cell(`${prefix}or-net`), tolerance), id);
       if (profile.endsWith("-high-itemizing")) {
         const federal = cell(`${prefix}federal-itemized-net`);
-        assert.ok(Math.abs(amount(oracle, "income_tax") - federal) < 0.01, id);
-        assert.ok(Math.abs(result.incomeTax.value.federal.netIncomeTax - federal) < 0.01, id);
+        assert.ok(assert.within(amount(oracle, "income_tax"), federal, 0.01), id);
+        assert.ok(assert.within(result.incomeTax.value.federal.netIncomeTax, federal, 0.01), id);
         const matched = other + local + federal + cell(`${prefix}or-net`);
-        assert.ok(Math.abs(result.tax.netYearlyTax - matched) < 0.01, id);
+        assert.ok(assert.within(result.tax.netYearlyTax, matched, 0.01), id);
       }
       residuals.push(difference);
     }
     // 52 tracked 20-hour weeks instead of 40. Same gross and benefit elections.
-    if (residuals.some(d => Math.abs(d + active * 9.36) > tolerance)) halfTimeFailures++;
+    if (residuals.some(d => !assert.atMost(d + active * 9.36, 0, tolerance))) halfTimeFailures++;
     // Ten 20-hour pay periods instead, $1.80 per worker for the year.
-    if (residuals.some(d => Math.abs(d + active * (18.72 - 1.8)) > tolerance)) shortYearFailures++;
+    if (residuals.some(d => !assert.atMost(d + active * (18.72 - 1.8), 0, tolerance))) shortYearFailures++;
   }
   assert.equal(conditional, 26);
   assert.equal(halfTimeFailures, 8);
@@ -281,7 +285,7 @@ test("OR rejects a missing worker zero, a stale leave replacement and an indepen
   assert.ok(sample && raw);
   const oracle = new Map(base.oracle).set(id, { ...raw, or_employee_statewide_transit_tax: "132.5290" });
   const changed = scoreCase(sample, { ...base, hand, oracle }, evidence);
-  assert.ok(changed.comparable && Math.abs(changed.comparable.statePayrollTax) < 0.01);
+  assert.ok(changed.comparable && assert.within(changed.comparable.statePayrollTax, 0, 0.01));
   assert.equal(changed.comparable.worstPayrollProgram, 20);
   assert.equal(acceptsRun(changed), false);
 });

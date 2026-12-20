@@ -1,7 +1,5 @@
-import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { launchCases } from "../../../../../scripts/us/acceptance/cases.ts";
 import {
   acceptsRun,
   captures,
@@ -11,11 +9,18 @@ import {
   scoreCase,
   selected,
 } from "../../../../../scripts/us/acceptance/compare.ts";
-import { guardCell } from "../../../../../scripts/us/acceptance/guard.ts";
+import {
+  guardCell,
+  guardedCases,
+  type StateAssertions,
+  stateAssertions,
+} from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 
+const assert: StateAssertions = stateAssertions("MD");
+
 const states = new Set(["MD"]);
-const cases = [...launchCases(states)];
+const cases = guardedCases(states);
 const evidence = readEvidence("MD");
 const tables = selected(captures(), states);
 tables.hand = parseTable(readFileSync(new URL("hand.csv", import.meta.url), "utf8"));
@@ -39,7 +44,7 @@ function checkLines(sample: Sample, sheet: Row) {
   const check = (field: string, actual: number) => {
     const expected = amount(field);
     guardCell(`${id}/${field}`, actual, expected);
-    assert.ok(Math.abs(actual - expected) < 0.0001, `${id} ${field} expected ${expected}, got ${actual}`);
+    assert.ok(assert.within(actual, expected, 0.0001), `${id} ${field} expected ${expected}, got ${actual}`);
   };
   for (const [prefix, result] of [
     ["", sample.result],
@@ -112,9 +117,12 @@ function checkLines(sample: Sample, sheet: Row) {
     check(`${prefix}local-refund`, 0);
     assert.equal(tax.lines.filter(l => l.category === "refundable-credit").length, 0);
     check(`${prefix}annual`, tax.netYearlyTax);
-    assert.ok(Math.abs(total - tax.netYearlyTax) < 0.001, id);
+    assert.ok(assert.within(total, tax.netYearlyTax, 0.001), id);
     const local = amount(`${prefix}county-income`) + amount(`${prefix}city-income`);
-    assert.ok(Math.abs(amount(`${prefix}state-payment`) + local - estimatedStateLocalIncomeTaxPaid.value) < 0.001, id);
+    assert.ok(
+      assert.within(amount(`${prefix}state-payment`) + local, estimatedStateLocalIncomeTaxPaid.value, 0.001),
+      id,
+    );
     if (!prefix) {
       const bill = base.returnLines.belowFilingThreshold ? 0 : Math.round(base.taxableIncome * 0.032);
       const offset = Math.min(bill, Math.round(federal.earnedIncomeCredit * 0.32));
@@ -142,7 +150,7 @@ test("Maryland Form 502, separate relief and both signed returns agree on every 
     assert.ok(acceptsRun(run), id);
     assert.ok(run.filedWorksheets?.aligned && run.filedWorksheets.statewide, id);
     assert.ok(
-      Object.values(run.handDifferences).every(d => Math.abs(d) < 0.01),
+      Object.values(run.handDifferences).every(d => assert.within(d, 0, 0.01)),
       id,
     );
     assert.equal(run.delta, raw.delta);

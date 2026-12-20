@@ -1,12 +1,13 @@
-import assert from "node:assert/strict";
 import test from "node:test";
 import { context, preview } from "../../../../../scripts/us/acceptance/batch.ts";
-import { launchCases } from "../../../../../scripts/us/acceptance/cases.ts";
 import { acceptsRun, scoreCase } from "../../../../../scripts/us/acceptance/compare.ts";
+import { guardedCases, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
 import { editedScenario, offered, profileScenario } from "../../../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../../../src/us/publication/load.ts";
+
+const assert: StateAssertions = stateAssertions("MS");
 
 const states = ["MS", "LA"] as const;
 type State = (typeof states)[number];
@@ -44,7 +45,8 @@ if (process.argv.includes("--export-edits")) {
         assert.ok(typeof expected === "number", id);
         const { tax } = calculateHousehold(scenario, data).results[0];
         assert.equal(tax.status, "complete", id);
-        if (Math.abs(tax.netYearlyTax - expected) >= 0.01) differences.push({ id, expected, actual: tax.netYearlyTax });
+        if (!assert.within(tax.netYearlyTax, expected, 0.01))
+          differences.push({ id, expected, actual: tax.netYearlyTax });
       }
       assert.deepEqual(differences, []);
     });
@@ -58,7 +60,7 @@ if (process.argv.includes("--export-edits")) {
           ? ["ms-dependent-care", "ms-common-case-credits"]
           : ["la-dependent-care", "la-workforce-child-care", "la-eitc"];
       const payroll = `${state.toLowerCase()}-employee-payroll-zero`;
-      for (const sample of launchCases(new Set([state]), result.launch, ctx.data)) {
+      for (const sample of guardedCases(new Set([state]), result.launch, ctx.data)) {
         const { profile, tenure } = sample.input;
         const id = `${state}/${profile}/${tenure}`;
         const sheet = tables.hand.get(id);
@@ -75,7 +77,7 @@ if (process.argv.includes("--export-edits")) {
         const run = scoreCase(sample, tables, evidence);
         assert.ok(acceptsRun(run), id);
         assert.ok(
-          Object.values(run.handDifferences).every(d => Math.abs(d) < 0.01),
+          Object.values(run.handDifferences).every(d => assert.within(d, 0, 0.01)),
           id,
         );
         assert.equal(tax.lines.find(l => l.id === "state-income")?.amount, Number(sheet["state-income"]), id);

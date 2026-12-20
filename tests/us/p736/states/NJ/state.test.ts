@@ -1,9 +1,10 @@
-import assert from "node:assert/strict";
 import test from "node:test";
 import { context, preview } from "../../../../../scripts/us/acceptance/batch.ts";
-import { launchCases } from "../../../../../scripts/us/acceptance/cases.ts";
 import { acceptsRun, outcome, scoreCase } from "../../../../../scripts/us/acceptance/compare.ts";
+import { guardedCases, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
+
+const assert: StateAssertions = stateAssertions("NJ");
 
 test("NJ preserves six raw disagreements and checks each 2026 payment before combining relief", () => {
   const ctx = context();
@@ -12,7 +13,7 @@ test("NJ preserves six raw disagreements and checks each 2026 payment before com
   assert.equal(evidence.findings.length, 12);
   assert.equal(runs.filter(r => outcome(r) === "mismatch").length, 6);
   let owners = 0;
-  for (const sample of launchCases(new Set(["NJ"]), ctx.launch, ctx.data)) {
+  for (const sample of guardedCases(new Set(["NJ"]), ctx.launch, ctx.data)) {
     const { profile, tenure, seniorResidence } = sample.input;
     const id = `NJ/${profile}/${tenure}`;
     const row = tables.hand.get(id);

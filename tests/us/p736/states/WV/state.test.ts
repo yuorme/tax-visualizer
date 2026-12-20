@@ -1,13 +1,19 @@
-import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { launchCases } from "../../../../../scripts/us/acceptance/cases.ts";
 import { acceptsRun, captures, parseTable, scoreCase, selected } from "../../../../../scripts/us/acceptance/compare.ts";
+import {
+  guardedCases,
+  guardInput,
+  type StateAssertions,
+  stateAssertions,
+} from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import { loadYear } from "../../../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
 import { editedScenario, offered, profileScenario } from "../../../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../../../src/us/publication/load.ts";
+
+const assert: StateAssertions = stateAssertions("WV");
 
 const home = "US-WV";
 const states = new Set(["WV"]);
@@ -43,7 +49,7 @@ test("West Virginia home and comparison totals agree with IT-140 and the pinned 
     tables.oracle.set(id, updated);
   }
   const evidence = readEvidence("WV");
-  const cases = [...launchCases(states, launch, data, true)];
+  const cases = guardedCases(states, launch, data, true);
   assert.equal(cases.length, 30);
   for (const sample of cases) {
     const { profile, tenure } = sample.input;
@@ -55,6 +61,7 @@ test("West Virginia home and comparison totals agree with IT-140 and the pinned 
     assert.equal(incomeTax.status, "complete", id);
     const pe = tables.oracle.get(id);
     assert.ok(pe);
+    guardInput(sample, pe, true);
     assert.equal(pe.local_income_tax, "0.0000");
     assert.equal(pe.local_occupational_tax, cell(id, "city-income").toFixed(4));
     assert.equal(Number(pe.state_withheld_income_tax), Math.max(0, cell(id, "state-income")));
@@ -62,7 +69,7 @@ test("West Virginia home and comparison totals agree with IT-140 and the pinned 
     assert.equal(raw, Number(pe.state_refundable_credits));
     assert.equal(pe.wv_homestead_excess_property_tax_credit, "0.0000");
     assert.equal(raw, run.attribution ? 20_000 : 0, id);
-    assert.ok(Math.abs(run.filedWorksheets?.aligned?.delta ?? NaN) <= 15, id);
+    assert.ok(assert.atMost(run.filedWorksheets?.aligned?.delta ?? NaN, 0, 15), id);
 
     const fixture = launch.profiles.find(p => p.id === profile);
     assert.ok(fixture, id);
@@ -78,7 +85,7 @@ test("West Virginia home and comparison totals agree with IT-140 and the pinned 
     });
     const comparison = calculateHousehold(scenario, columns).results.find(r => r.jurisdiction === home);
     assert.equal(comparison?.tax.status, "complete", id);
-    assert.ok(Math.abs(comparison.tax.netYearlyTax - tax.netYearlyTax) < 0.01, id);
+    assert.ok(assert.within(comparison.tax.netYearlyTax, tax.netYearlyTax, 0.01), id);
   }
 
   const sample = cases.find(c => c.input.profile === "single-senior-retired" && c.input.tenure === "owner");
@@ -124,7 +131,7 @@ test("every offered West Virginia editor total agrees with the independent signe
         const result = calculateHousehold(scenario, columns).results.find(r => r.jurisdiction === home);
         assert.equal(result?.tax.status, "complete", `${id}/${edit.id}`);
         const delta = result.tax.netYearlyTax - cell(id, `edit-${edit.id}`);
-        assert.ok(Math.abs(delta) < 0.01, `${id}/${edit.id} signed difference ${delta}`);
+        assert.ok(assert.within(delta, 0, 0.01), `${id}/${edit.id} signed difference ${delta}`);
         checked++;
       }
     }

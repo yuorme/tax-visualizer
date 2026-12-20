@@ -1,13 +1,14 @@
-import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { launchCases } from "../../../../../scripts/us/acceptance/cases.ts";
 import { acceptsRun, captures, parseTable, scoreCase, selected } from "../../../../../scripts/us/acceptance/compare.ts";
+import { guardedCases, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import { loadYear } from "../../../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
 import { editedScenario, offered, profileScenario } from "../../../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../../../src/us/publication/load.ts";
+
+const assert: StateAssertions = stateAssertions("AZ");
 
 type State = "AZ" | "GA";
 const states: State[] = ["AZ", "GA"];
@@ -131,7 +132,7 @@ if (process.argv.includes("--export-edits")) {
         } = calculateHousehold(scenario, { ...data, jurisdictions });
         assert.equal(result.tax.status, "complete", id);
         assert.ok(
-          Math.abs(result.tax.netYearlyTax - expected) < 0.01,
+          assert.within(result.tax.netYearlyTax, expected, 0.01),
           `${id}: ${result.tax.netYearlyTax.toFixed(4)} actual, ${expected.toFixed(4)} from the worksheet`,
         );
       }
@@ -142,7 +143,7 @@ if (process.argv.includes("--export-edits")) {
     const tables = selected(captures(), states);
     const evidence = readEvidence("AZ");
     const changes = parseTable(readFileSync(new URL("hand.csv", import.meta.url), "utf8"));
-    const cases = [...launchCases(states, undefined, data)].filter(({ input }) => input.filingUnit.dependentCare);
+    const cases = guardedCases(states, undefined, data).filter(({ input }) => input.filingUnit.dependentCare);
     assert.equal(cases.length, 4);
     assert.equal(changes.size, 4);
     for (const sample of cases) {

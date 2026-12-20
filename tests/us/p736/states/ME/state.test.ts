@@ -1,4 +1,3 @@
-import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { context, summary } from "../../../../../scripts/us/acceptance/batch.ts";
@@ -12,7 +11,14 @@ import {
   scoreCase,
   selected,
 } from "../../../../../scripts/us/acceptance/compare.ts";
-import { guardCell, guardedPreview } from "../../../../../scripts/us/acceptance/guard.ts";
+import {
+  guardCell,
+  guardedPreview,
+  guardInput,
+  requiredColumn,
+  type StateAssertions,
+  stateAssertions,
+} from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import type { UsScenario } from "../../../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
@@ -20,6 +26,8 @@ import { createStateCreditCalculator } from "../../../../../src/us/engine/state/
 import { editedScenario, offered, profileScenario } from "../../../../../src/us/publication/check.ts";
 import { jurisdictionStatus } from "../../../../../src/us/publication/status.ts";
 import { input as creditInput } from "../../../p6c-sc/helpers.ts";
+
+const assert: StateAssertions = stateAssertions("ME");
 
 const ctx = context();
 assert.equal(selected(ctx.base, new Set(["ME"])).hand.size, 0);
@@ -37,7 +45,7 @@ function cell(row: Row, field: string) {
 }
 
 function close(actual: number, expected: number, label: string, limit = 0.0001) {
-  assert.ok(Math.abs(actual - expected) < limit, `${label} got ${actual} expected ${expected}`);
+  assert.ok(assert.within(actual, expected, limit), `${label} got ${actual} expected ${expected}`);
 }
 
 const charges = ["sales", "property", "federal_gasoline", "state_gasoline", "county-income", "city-income"];
@@ -141,7 +149,8 @@ function continuousFederal(sample: Sample, sheet: Row) {
 
 // Trace raw PE US 2.162.1 on the launch facts only. Keep the exemption,
 // pension and continuous bracket differences in the signed comparison.
-function checkOracle(sample: Sample, sheet: Row, pe: Row) {
+const withholdingColumn = () => requiredColumn("ME", "state_withheld_income_tax", "state-payment");
+function checkOracle(sample: Sample, sheet: Row, pe: Row, withholding = withholdingColumn()) {
   const { filingUnit: u, profile, tenure } = sample.input;
   const id = key(sample);
   const amount = (field: string) => cell(sheet, field);
@@ -162,7 +171,7 @@ function checkOracle(sample: Sample, sheet: Row, pe: Row) {
     "state_property_tax_refunds",
   ])
     assert.equal(cell(pe, field), 0);
-  assert.equal(cell(pe, "state_withheld_income_tax"), amount("state-payment"), id);
+  withholding.check(id, cell(pe, "state_withheld_income_tax"), amount("state-payment"));
   check("state_and_local_sales_or_income_tax", Math.max(amount("sales"), amount("state-payment")));
   const grossLeave = u.adults.reduce((sum, a) => sum + 0.005 * Math.min(a.grossAnnualWages, 184500), 0);
   check("employee_state_payroll_tax", grossLeave);
@@ -199,7 +208,7 @@ function checkOracle(sample: Sample, sheet: Row, pe: Row) {
   check("state_refundable_credits", oldRefund);
   check("state_income_tax", pre - oldRefund);
   const replacements: Record<string, number> = {};
-  if (Math.abs(grossLeave - amount("me-pfml")) > 0.0001) replacements["review-leave"] = amount("me-pfml");
+  if (!assert.atMost(grossLeave, amount("me-pfml"), 0.0001)) replacements["review-leave"] = amount("me-pfml");
   const offset = amount("me-child-dependent-care-nonrefundable");
   if (offset) replacements["review-net"] = pre - oldRefund - offset;
   if (dep) replacements["review-refund"] = fixed + dep + sales + amount("me-child-dependent-care-refundable");
@@ -236,6 +245,7 @@ test("ME uses four new provider statements and retains every signed raw discrepa
   assert.equal(evidence.findings.length, 32);
   const additions = parseTable(readFileSync(new URL("supplement.csv", import.meta.url), "utf8"));
   assert.equal(additions.size, 4);
+  const withholding = withholdingColumn();
   for (const sample of cases) {
     const id = key(sample);
     const sheet = tables.hand.get(id),
@@ -249,9 +259,9 @@ test("ME uses four new provider statements and retains every signed raw discrepa
     const original = ctx.base.oracle.get(id);
     assert.ok(original, id);
     assert.equal(original.digest !== sample.digest, care);
-    assert.equal(pe.digest, sample.digest);
+    guardInput(sample, pe, true);
     checkHand(sample, sheet);
-    checkOracle(sample, sheet, pe);
+    checkOracle(sample, sheet, pe, withholding);
 
     const raw = rawRuns.find(r => r.id === id);
     assert.ok(raw, id);
@@ -284,7 +294,7 @@ test("ME uses four new provider statements and retains every signed raw discrepa
       close(tax.netYearlyTax - rawTotal, result.delta + result.handDelta, id);
       close(tax.netYearlyTax - total, result.comparable.delta + result.handDelta, id);
     }
-    assert.ok(Math.abs(tax.netYearlyTax - expected) <= 15, id);
+    assert.ok(assert.atMost(tax.netYearlyTax, expected, 15), id);
     if (id === "ME/single/owner") {
       close(rawTotal, 15690.1271, id);
       close(tax.netYearlyTax - raw.delta - (raw.handDelta ?? Number.NaN), 15690.1271, id);
@@ -307,6 +317,7 @@ test("ME uses four new provider statements and retains every signed raw discrepa
   assert.equal(report.pass, 16);
   assert.equal(report.otherBlockers, 0);
   assert.equal(report.publication, "withheld");
+  withholding.verify();
   verify();
 });
 

@@ -1,15 +1,16 @@
-import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { context, preview, summary } from "../../../../../scripts/us/acceptance/batch.ts";
-import { launchCases } from "../../../../../scripts/us/acceptance/cases.ts";
 import { acceptsRun, type Row, scoreCase } from "../../../../../scripts/us/acceptance/compare.ts";
+import { guardedCases, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import type { UsScenario } from "../../../../../src/us/contracts/household.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../../../../src/us/engine/household.ts";
 import { editedScenario, offered, profileScenario } from "../../../../../src/us/publication/check.ts";
+
+const assert: StateAssertions = stateAssertions("CT");
 
 const ctx = context();
 type State = "CT" | "WI";
@@ -315,7 +316,7 @@ for (const state of ["CT", "WI"] as const) {
           }
           assert.equal(tax.status, "complete", id);
           const expected = editorTotal(scenario, state);
-          assert.ok(Math.abs(tax.netYearlyTax - expected) < 0.01, `${id} ${tax.netYearlyTax} vs ${expected}`);
+          assert.ok(assert.within(tax.netYearlyTax, expected, 0.01), `${id} ${tax.netYearlyTax} vs ${expected}`);
         }
       }
     }
@@ -337,7 +338,7 @@ for (const state of ["CT", "WI"] as const) {
     assert.equal(detail.rawMismatch, state === "CT" ? 4 : 2);
     assert.equal(detail.otherBlockers, state === "CT" ? 0 : 2);
     const evidence = readEvidence(state, root);
-    for (const sample of launchCases(new Set([state]), result.launch, ctx.data)) {
+    for (const sample of guardedCases(new Set([state]), result.launch, ctx.data)) {
       const { profile, tenure, county, incomeTaxPayment } = sample.input;
       assert.equal(county, null);
       const id = [state, profile, tenure].join("/");
@@ -380,10 +381,10 @@ for (const state of ["CT", "WI"] as const) {
       }).results[1].tax;
       assert.equal(other.status, "complete", id);
       const shift: number = other.netYearlyTax - tax.netYearlyTax - columnChange(state, profile, sheet);
-      assert.ok(Math.abs(shift) < 0.01, `${id} movement off by ${shift}`);
+      assert.ok(assert.within(shift, 0, 0.01), `${id} movement off by ${shift}`);
       const run = scoreCase(sample, result.tables, evidence);
       assert.ok(acceptsRun(run) && run.comparable && run.handDelta !== undefined, id);
-      assert.ok(Math.abs(run.comparable.delta + run.handDelta + shift) <= 15, id);
+      assert.ok(assert.atMost(run.comparable.delta + run.handDelta + shift, 0, 15), id);
       const finding = evidence.findings.find(f => f.id === id);
       const raw = scoreCase(sample, result.tables, { ...evidence, findings: [] });
       assert.equal(acceptsRun(raw), !finding, id);

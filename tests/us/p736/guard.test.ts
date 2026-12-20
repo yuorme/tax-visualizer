@@ -10,8 +10,12 @@ import {
   guardedPreview,
   guardInput,
   guardLiveHolds,
+  guardRun,
   guardViews,
+  requiredColumn,
+  verifyCoverage,
 } from "../../../scripts/us/acceptance/guard.ts";
+import { readEvidence } from "../../../scripts/us/acceptance/scope.ts";
 
 const ctx = context();
 
@@ -43,6 +47,47 @@ test("integer-dollar noise passes but sub-cent changes and missing zeros fail", 
     assert.throws(() => guardCell("zero", actual as number, 0));
 });
 
+test("state comparisons register the actual line and independently pinned expectation for every home", () => {
+  for (const [state, home, field, column, expected, shift] of [
+    ["NC", "single/owner", "state-income", "state-income", 1819, 0.005],
+    ["ME", "mfj-child-care/owner", "state_withheld_income_tax", "state-payment", 1779, 0.0001],
+    ["RI", "single-senior-working-pension/owner", "ri-municipal-credit", "ri-municipal-credit", 229.2, 0.00004],
+  ] as const) {
+    const checks = requiredColumn(state, field, column);
+    const id = `${state}/${home}`;
+    const changed = expected + shift;
+    assert.throws(() => checks.check(id, changed, expected), /expected/);
+    assert.throws(() => checks.check(id, changed, changed), new RegExp(field));
+    assert.throws(() => guardCell(`${id}/${field}`, changed, expected));
+    checks.check(id, expected, expected);
+    assert.throws(() => checks.check(id, expected, expected), /duplicate/);
+    assert.throws(checks.verify, /missing comparisons/);
+  }
+});
+
+test("exact, Michigan city, Maine AGI and unregistered cells retain their tightest precision", () => {
+  assert.throws(() => guardCell("RI/single-senior-working-pension/owner/ri-municipal-credit", 229.20004, 229.2));
+  const city = "MI/single/owner/city-income";
+  const amount = 143.34873258;
+  guardCell(city, amount + 1e-9, amount);
+  for (const shift of [1e-8, 0.00001]) assert.throws(() => guardCell(city, amount + shift, amount));
+  const agi = "ME/mfj-high-itemizing/owner/me-agi";
+  guardCell(agi, 442529 + 2 ** -34, 442529);
+  for (const shift of [2 ** -32, 0.0001]) assert.throws(() => guardCell(agi, 442529 + shift, 442529));
+  for (const label of ["ME/single/owner/unknown", "ME/invalid/owner/property", "IA/single/invalid/city-income"])
+    assert.throws(() => guardCell(label, 12.34568, 12.3456));
+});
+
+test("more loose checks cannot replace an exact or tighter registered comparison", () => {
+  const counts = { exact: 132, equal: 950, deep: 652, "<0.0001": 7344, "<0.01": 248, "<0.04": 120, "<0.02": 16 };
+  verifyCoverage("DE", counts);
+  for (const rule of ["exact", "<0.0001"] as const)
+    assert.throws(
+      () => verifyCoverage("DE", { ...counts, [rule]: counts[rule] - 1, "<0.01": counts["<0.01"] + 1 }),
+      /expected at least/,
+    );
+});
+
 test("live Iowa city income retains the strict Midwest cent bound, captured cells remain exact", () => {
   const label = "IA/mfj-high-itemizing/renter/city-income";
   const expected = 493.0221;
@@ -69,6 +114,7 @@ test("original inputs reject substituted digests and added zero or empty receipt
     Object.assign(input.filingUnit, extra);
     const digest = createHash("sha256").update(JSON.stringify(input)).digest("hex");
     assert.throws(() => guardInput({ input, digest }, row), /capture digest/);
+    assert.throws(() => guardInput({ input, digest }, { ...row, digest }), /pinned capture digest/);
     assert.throws(() => guardInput({ input, digest: sample.digest }, row), /input/);
   }
 });
@@ -124,7 +170,29 @@ test("a raw mismatch cannot mask a second error, missing worksheet, blank or dro
   const index = raw.findIndex(r => r.id === id);
   const sheet = result.tables.hand.get(id);
   assert.ok(sheet && index >= 0);
+  const pe = result.tables.oracle.get(id);
+  assert.ok(pe);
+  const input = structuredClone(cases[index].input);
+  Object.assign(input.filingUnit, { extraReceipt: 0 });
+  const digest = createHash("sha256").update(JSON.stringify(input)).digest("hex");
+  assert.throws(() => guardInput({ input, digest }, { ...pe, digest }, true), /pinned capture digest/);
   assert.equal(acceptsRun(raw[index]), false);
+  const reconcile = () =>
+    guardRun(result.runs[index], sheet, raw[index], cases[index], result.tables, readEvidence("ME"));
+  reconcile();
+  const aligned = raw[index].filedWorksheets?.aligned;
+  assert.ok(aligned);
+  const delta = aligned.delta;
+  aligned.delta = 1234;
+  assert.throws(reconcile, /raw\/aligned worksheet delta/);
+  assert.throws(verify);
+  aligned.delta = delta;
+  const stateIncome = sheet["state-income"];
+  sheet["state-income"] = "";
+  assert.throws(reconcile, /state-income/);
+  assert.throws(verify);
+  sheet["state-income"] = stateIncome;
+  reconcile();
   verify();
   for (const group of [raw, result.runs]) {
     const saved = group[index];

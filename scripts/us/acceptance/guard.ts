@@ -1,14 +1,27 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { after } from "node:test";
 import { checkJurisdiction, offered } from "../../../src/us/publication/check.ts";
 import { loadStatus } from "../../../src/us/publication/load.ts";
+import michigan from "../../../tests/us/p812/mi-city-golden.json" with { type: "json" };
 import { type context, preview } from "./batch.ts";
 import { controlProfiles, launchCases } from "./cases.ts";
-import { type Comparison, captures, differenceFields, parseTable, type Row, scoreCase, selected } from "./compare.ts";
 import {
+  type Comparison,
+  captures,
+  differenceFields,
+  parseTable,
+  type Row,
+  replaceLine,
+  scoreCase,
+  selected,
+} from "./compare.ts";
+import {
+  type Evidence,
   handStates,
+  localIncome,
   payrollCrossChecks,
   readEvidence,
   reviewedCaptures,
@@ -56,14 +69,54 @@ export function guardDigest(state: string, digest: string) {
   assert.equal(digest, reviewedCaptures[state]?.digest ?? submittedDigests[state], `${state} capture pin`);
 }
 
-export function guardInput({ input, digest }: Pick<Sample, "input" | "digest">, row: Row) {
+const overlays = new Map<string, Map<string, string>>();
+function pinnedDigest(id: string, staged: boolean) {
+  const [state] = id.split("/");
+  const baseline = original.oracle.get(id)?.digest;
+  assert.ok(baseline, id);
+  if (!staged) return baseline;
+  let changes = overlays.get(state);
+  if (!changes) {
+    const evidence = readEvidence(state);
+    guardDigest(state, evidence.digest);
+    changes = new Map();
+    if (evidence.oracle === "supplement.csv") {
+      const rows = parseTable(readFileSync(join(statesDir, state, evidence.oracle), "utf8"));
+      for (const [key, row] of rows) {
+        const digest = evidence.supplement === evidence.oracle ? row["aligned-digest"] : row.digest;
+        if (digest) changes.set(key, digest);
+      }
+    }
+    overlays.set(state, changes);
+  }
+  return changes.get(id) ?? baseline;
+}
+
+export function guardInput({ input, digest }: Pick<Sample, "input" | "digest">, row: Row, staged = false) {
   const id = [input.state, input.profile, input.tenure].join("/");
-  assert.equal(digest, row.digest, `${id} capture digest`);
-  assert.equal(createHash("sha256").update(JSON.stringify(input)).digest("hex"), row.digest, `${id} input`);
+  const pinned = pinnedDigest(id, staged);
+  assert.equal(row.digest, pinned, `${id} pinned capture digest`);
+  assert.equal(digest, pinned, `${id} capture digest`);
+  assert.equal(createHash("sha256").update(JSON.stringify(input)).digest("hex"), pinned, `${id} input`);
+}
+
+// Use the very objects consumed by the state test, including tests that build
+// their own tables. WI is a comparison control with no staged submission.
+export function guardedCases(...args: Parameters<typeof launchCases>) {
+  const cases = [...launchCases(...args)];
+  for (const sample of cases) {
+    const { state, profile, tenure } = sample.input;
+    const staged = existsSync(join(statesDir, state, "evidence.json"));
+    const digest = pinnedDigest([state, profile, tenure].join("/"), staged);
+    guardInput(sample, { digest }, staged);
+  }
+  const verified = structuredClone(cases);
+  after(() => assert.deepEqual(cases, verified, "state test changed a guarded input or result"));
+  return cases;
 }
 
 type Kind = "flag" | "count" | "exact" | "amount";
-type Precision = Kind | "cent-bound" | "four-place-bound";
+type Precision = Kind | "cent-bound" | "four-place-bound" | "city-bound";
 
 // Direct line comparisons in acceptance, west, midwest (including IA city-income),
 // #1002 and the state tests. These bounds apply to live charges only. Captured
@@ -80,13 +133,64 @@ const centPayroll = new Set([
   "ri-ui-worker-zero",
 ]);
 
+const exactFields: Record<string, readonly string[]> = {
+  AL: ["state-income"],
+  AR: ["state-income"],
+  GA: ["state-income", "ga-schedule-a-payment"],
+  LA: ["state-income"],
+  MS: ["state-income"],
+  NC: ["state-income"],
+  SC: ["state-income", "sc-capped-eitc", "sc-dependent-care", "sc-two-wage-earner"],
+  CT: ["ct-paid-leave"],
+  RI: ["ri-municipal-credit", "ri-elderly-disabled-property", "ri-residential-lead-credit"],
+  ME: ["state_withheld_income_tax", "state-payment", "me-other-worker"],
+  WV: ["state-income"],
+  OR: ["or-net", "default-or-net"],
+};
+
+const sheets = new Map<string, Map<string, Row>>();
+function handRows(state: string) {
+  let rows = sheets.get(state);
+  if (!rows) {
+    const path = join(statesDir, state, "hand.csv");
+    rows = existsSync(path) ? parseTable(readFileSync(path, "utf8")) : original.hand;
+    sheets.set(state, rows);
+  }
+  return rows;
+}
+
+// Keep the trusted worksheet separate from the state test's mutable tables.
+// A test must supply both operands and cover the entire column once.
+export function requiredColumn(state: string, field: string, column = field) {
+  const rows = handRows(state);
+  const pending = new Set(selected(original, new Set([state])).oracle.keys());
+  assert.equal(pending.size, 30);
+  return {
+    check(id: string, actual: number | undefined, expected: number) {
+      const label = `${id}/${field}`;
+      const value = rows.get(id)?.[column];
+      assert.ok(value?.trim(), label);
+      assert.equal(expected, Number(value), label);
+      assert.ok(actual !== undefined, label);
+      guardCell(label, actual, expected, "exact");
+      assert.ok(pending.delete(id), `${label} duplicate`);
+    },
+    verify() {
+      assert.deepEqual([...pending], [], `${state}/${field} missing comparisons`);
+    },
+  };
+}
+
 function precision(label: string, kind: Kind): Precision {
   if (kind !== "amount") return kind;
-  const [state, , , field] = label.split("/");
-  if (!field) return kind;
-  if (field === "ct-paid-leave") return "exact";
-  if (state === "MI" && field === "city-income") return "amount"; // four-place MI worksheet, midwest.test.ts
-  if (fourPlaceCharges.has(state)) return "four-place-bound";
+  const [state, profile, tenure, field, extra] = label.split("/");
+  const id = [state, profile, tenure].join("/");
+  if (!field || extra !== undefined || !original.oracle.has(id)) return kind;
+  if (exactFields[state]?.includes(field)) return "exact";
+  if (state === "MI" && field === "city-income") return "city-bound";
+  if (!handRows(state).get(id)?.[field]?.trim()) return kind;
+  if (state === "MD" || state === "ME") return "four-place-bound";
+  if (fourPlaceCharges.has(state) && commonCharges.includes(field)) return "four-place-bound";
   if (centCharges.has(state) && (commonCharges.includes(field) || centPayroll.has(field))) return "cent-bound";
   return kind;
 }
@@ -97,15 +201,26 @@ export function guardCell(label: string, actual: number, expected: number, kind:
   assert.ok(Number.isFinite(expected), `${label} invalid expectation`);
   const rule = precision(label, kind);
   const whole = Number.isInteger(expected);
-  const step = rule === "count" || rule === "flag" ? 1 : whole || rule === "cent-bound" ? 0.01 : 0.0001;
+  const step =
+    rule === "count" || rule === "flag"
+      ? 1
+      : rule === "city-bound"
+        ? 1e-8
+        : whole || rule === "cent-bound"
+          ? 0.01
+          : 0.0001;
   const matches = (value: number) => {
     if (!Number.isFinite(value)) return false;
     if (rule === "count") return Number.isInteger(value) && value === expected;
     if (rule === "flag") return (value === 0 || value === 1) && value === expected;
     if (rule === "exact") return value === expected;
-    // Only absorb binary representation noise around an integer-dollar amount.
-    if (whole) return Math.abs(value - expected) <= 1e-9 * Math.max(1, Math.abs(value));
-    if (rule === "cent-bound" || rule === "four-place-bound") return value > expected - step && value < expected + step;
+    // At most two representable steps in the expected amount's binade.
+    if (whole) {
+      const spacing = Math.max(Number.MIN_VALUE, 2 ** (Math.floor(Math.log2(Math.abs(expected))) - 52));
+      return Math.abs(value - expected) <= 2 * spacing;
+    }
+    if (rule === "city-bound" || rule === "cent-bound" || rule === "four-place-bound")
+      return Math.abs(value - expected) < step && value > expected - step && value < expected + step;
     return value.toFixed(4) === expected.toFixed(4);
   };
   assert.ok(matches(actual), `${label} expected ${expected}, received ${actual}`);
@@ -113,6 +228,119 @@ export function guardCell(label: string, actual: number, expected: number, kind:
   // otherwise stay inside its committed bound and would not test the boundary.
   for (const changed of [expected - step, expected + step])
     assert.ok(!matches(changed), `${label} accepted ${changed}`);
+}
+
+// Keep both operands up to the comparison, including for independently calculated
+// method differences (which have their own bounds, separate from live charges).
+export type StateAssertions = Pick<
+  typeof assert,
+  "equal" | "deepEqual" | "notEqual" | "match" | "ok" | "throws" | "AssertionError"
+> & {
+  within(actual: number, expected: number, limit: number): boolean;
+  atMost(actual: number, expected: number, limit: number): boolean;
+  above(actual: number, threshold: number): boolean;
+  below(actual: number, threshold: number): boolean;
+  differs(actual: number, expected: number): boolean;
+};
+
+// Minimum successful equality checks and bound evaluations in each complete
+// state test file. Count by operator AND precision: an added loose comparison
+// cannot take the place of a removed equality or a strict bound.
+const requiredCoverage: Record<string, Record<string, number>> = {
+  AL: { "<0.01": 860, "<=15": 220, deep: 9, equal: 580, exact: 501 },
+  AZ: { "<0.01": 116, deep: 6, equal: 336, exact: 24 },
+  CT: { "<0.01": 174, "<=15": 60, equal: 458, exact: 404 },
+  DE: { "<0.0001": 7344, "<0.01": 248, "<0.02": 16, "<0.04": 120, deep: 652, equal: 950, exact: 132 },
+  GA: { "<0.01": 218, "<=15": 30, equal: 60, exact: 190 },
+  LA: { "<0.01": 14, deep: 4, equal: 28, exact: 36 },
+  MA: { "<0.01": 270, "<=15": 30, deep: 30, equal: 90, exact: 272 },
+  MD: { "<0.0001": 19953, "<0.001": 494, "<0.01": 270, deep: 31, equal: 3624, exact: 12105 },
+  ME: {
+    "<0.0001": 1326,
+    "<0.0003": 35,
+    "<0.01": 378,
+    "<0.016": 39,
+    "<=0.0001": 30,
+    "<=15": 30,
+    deep: 329,
+    equal: 602,
+    exact: 339,
+  },
+  MI: { "<0.01": 176, "<=15": 60, deep: 66, equal: 1402, exact: 157 },
+  MS: { "<0.01": 536, deep: 8, equal: 244, exact: 214 },
+  NC: { equal: 123, exact: 31 },
+  NE: { "<0.001": 31, "<0.01": 118, deep: 10, equal: 219, exact: 84 },
+  NJ: { deep: 12, equal: 52, exact: 19 },
+  NY: {
+    "<0.0001": 6370,
+    "<0.01": 1197,
+    "<0.5": 64,
+    "<2": 196,
+    "<3.01": 56,
+    "<=15": 172,
+    deep: 211,
+    equal: 690,
+    exact: 453,
+  },
+  OR: { "<0.0001": 28, "<0.01": 369, "<0.02": 30, "<=15": 270, deep: 34, equal: 922, exact: 820 },
+  RI: { "<0.01": 244, "<1": 90, "<2": 30, "<=15": 30, deep: 30, equal: 90, exact: 62 },
+  SC: { equal: 93, exact: 121 },
+  VA: { "<0.01": 30, "<=15": 88, "<=2": 30, deep: 2, equal: 150, exact: 92 },
+  VT: { "<0.0001": 1316, "<0.001": 60, "<0.01": 180, "<=15": 60, deep: 62, equal: 166, exact: 262 },
+  WV: { "<0.01": 88, "<=15": 30, equal: 1320, exact: 101 },
+};
+
+export function verifyCoverage(state: string, counts: Record<string, number>) {
+  const required = requiredCoverage[state];
+  assert.ok(required, `${state} missing state assertion coverage`);
+  for (const [rule, minimum] of Object.entries(required))
+    assert.ok(
+      counts[rule] >= minimum,
+      `${state} ${rule} expected at least ${minimum} comparisons, received ${counts[rule] ?? 0}`,
+    );
+}
+
+export function stateAssertions(state: string): StateAssertions {
+  const counts: Record<string, number> = {};
+  function register(rule: string) {
+    counts[rule] = (counts[rule] ?? 0) + 1;
+  }
+  function bounded(actual: number, expected: number, limit: number, inclusive: boolean) {
+    assert.ok(Number.isFinite(limit) && limit > 0, `${state} invalid comparison bound`);
+    const matches = (difference: number) => (inclusive ? difference <= limit : difference < limit);
+    const rule = `${inclusive ? "<=" : "<"}${limit}`;
+    // Probe the operator at its limit without subtracting two rounded floats.
+    assert.equal(matches(limit), inclusive, rule);
+    assert.ok(!matches(limit + limit * Number.EPSILON), rule);
+    register(rule);
+    return matches(Math.abs(actual - expected));
+  }
+  // Four worksheet generators import their tests solely to export edit inputs.
+  if (!process.argv.includes("--export-edits")) after(() => verifyCoverage(state, counts));
+  return {
+    equal(...args) {
+      Reflect.apply(assert.equal, assert, args);
+      const [actual, expected, message] = args;
+      if (typeof actual === "number" && typeof expected === "number") {
+        guardCell(String(message ?? "state assertion"), actual, expected, "exact");
+        register("exact");
+      } else register("equal");
+    },
+    deepEqual(...args) {
+      Reflect.apply(assert.deepEqual, assert, args);
+      register("deep");
+    },
+    notEqual: assert.notEqual,
+    match: assert.match,
+    ok: assert.ok,
+    throws: assert.throws,
+    AssertionError: assert.AssertionError,
+    above: (actual, threshold) => actual > threshold,
+    below: (actual, threshold) => actual < threshold,
+    differs: (actual, expected) => actual !== expected,
+    within: (actual, expected, limit) => bounded(actual, expected, limit, false),
+    atMost: (actual, expected, limit) => bounded(actual, expected, limit, true),
+  };
 }
 
 // Use the same assertion for an exact replay and its single-cell mutations.
@@ -160,7 +388,13 @@ function checkCharges(id: string, { result }: Sample, hand: Row, errors: string[
     assert.ok(hand[field]?.trim(), label);
     const [line] = lines;
     try {
-      guardCell(label, line.status === "inapplicable" ? 0 : (line.amount ?? NaN), Number(hand[field]));
+      let expected = Number(hand[field]);
+      if (hand.state === "MI" && field === "city-income") {
+        const city = michigan.launch[hand.profile as keyof typeof michigan.launch].city;
+        assert.equal(expected.toFixed(4), city.toFixed(4), label);
+        expected = city;
+      }
+      guardCell(label, line.status === "inapplicable" ? 0 : (line.amount ?? NaN), expected);
     } catch (error) {
       if (!(error instanceof assert.AssertionError)) throw error;
       errors.push(error.message);
@@ -191,7 +425,64 @@ export function guardViews(ctx: Context, { checks, code, launch }: Preview) {
   guardCell(`${code}/skipped edits`, checks.skippedEdits, skipped, "count");
 }
 
-export function guardRun(run: Comparison, hand: Row, raw: Comparison) {
+// Rebuild the signed filed totals from the declared lines without reading the
+// scorer's worksheet objects. Legacy statewide supplements contain PE nets only.
+function worksheetDeltas(sample: Sample, tables: Preview["tables"], evidence: Evidence, corrected: boolean) {
+  const { state, profile, tenure } = sample.input;
+  const id = [state, profile, tenure].join("/");
+  const sheet = tables.hand.get(id);
+  assert.ok(sheet, id);
+  const declared = new Set(evidence.coverage.flatMap(c => c.fields));
+  const aligned = { ...tables.oracle.get(id) };
+  const statewide = { ...tables.supplement.get(id) };
+  if (corrected)
+    for (const f of evidence.findings)
+      if (f.id === id) replaceLine(f.view === "aligned" ? aligned : statewide, sheet, f);
+  const deltas: Partial<Record<"aligned" | "statewide", number>> = {};
+  for (const [view, prefix, result, oracle] of [
+    ["aligned", "", sample.result, aligned],
+    ["statewide", "default-", sample.defaultResult, { ...aligned, ...statewide }],
+  ] as const) {
+    if (prefix && evidence.supplement !== "supplement.csv") continue;
+    const net = prefix + (state === "OR" ? "or-net" : "state-income");
+    if (!declared.has(net)) continue;
+    assert.ok(result && result.tax.status === "complete", id);
+    const read = (row: Row, field: string) => {
+      assert.ok(row[field]?.trim() && Number.isFinite(Number(row[field])), `${id}/${field}`);
+      return Number(row[field]);
+    };
+    const hand = (field: string) => read(sheet, field);
+    const pe = (field: string) => read(oracle, field);
+    const local = `${prefix}local-refund`;
+    const refund = declared.has(local)
+      ? hand(local)
+      : localIncome.has(state)
+        ? pe("household_refundable_local_tax_credits")
+        : 0;
+    const federal = `${prefix}federal-itemized-net`;
+    const premiums = result.tax.lines.filter(l => l.category === "employee-payroll" && l.jurisdiction !== "US");
+    const amounts = [
+      sheet[federal]?.trim() ? hand(federal) : pe("income_tax"),
+      pe("employee_social_security_tax"),
+      pe("employee_medicare_tax"),
+      pe("additional_medicare_tax"),
+      hand(net),
+      ...commonCharges.map(k => hand(k.endsWith("-income") ? prefix + k : k)),
+      ...premiums.map(l => hand(l.id)),
+    ];
+    deltas[view] = result.tax.netYearlyTax - amounts.reduce((sum, n) => sum + n, -refund);
+  }
+  return deltas;
+}
+
+export function guardRun(
+  run: Comparison,
+  hand: Row,
+  raw: Comparison,
+  sample: Sample,
+  tables: Preview["tables"],
+  evidence: Evidence,
+) {
   const { id } = run;
   for (const result of [raw, run]) {
     assert.equal(result.id, id);
@@ -204,15 +495,16 @@ export function guardRun(run: Comparison, hand: Row, raw: Comparison) {
       assert.ok(Number.isFinite(result.comparable[field]), `${id}/${field}`);
       assert.equal(result[field], raw.comparable?.[field], `${id}/raw/${field}`);
     }
-    for (const [view, prefix] of [
-      ["aligned", ""],
-      ["statewide", "default-"],
-    ] as const) {
-      const field = prefix + (run.state === "OR" ? "or-net" : "state-income");
-      if (!hand[field]?.trim()) continue;
+    const deltas = worksheetDeltas(sample, tables, evidence, result === run);
+    assert.deepEqual(Object.keys(result.filedWorksheets ?? {}).sort(), Object.keys(deltas).sort(), id);
+    for (const view of ["aligned", "statewide"] as const) {
+      if (deltas[view] === undefined) continue;
+      const field = (view === "aligned" ? "" : "default-") + (run.state === "OR" ? "or-net" : "state-income");
+      assert.ok(hand[field]?.trim(), `${id}/${field}`);
       const worksheet = result.filedWorksheets?.[view];
       assert.ok(worksheet && Number.isFinite(worksheet.delta), `${id}/${view} worksheet`);
       assert.deepEqual(worksheet.failures, [], `${id}/${view} worksheet`);
+      assert.equal(worksheet.delta, deltas[view], `${id}/${result === raw ? "raw" : "staged"}/${view} worksheet delta`);
     }
   }
   assert.equal(raw.handDelta, run.handDelta, id);
@@ -235,19 +527,11 @@ export function guardedPreview(state: string, ctx: Context) {
     assert.ok(row);
     guardInput(sample, row);
   }
-  const overlay =
-    evidence.oracle === "supplement.csv"
-      ? parseTable(readFileSync(join(statesDir, state, evidence.oracle), "utf8"))
-      : undefined;
   const cases = [...launchCases(states, withFacts(ctx.launch, evidence), ctx.data, true)];
   for (const sample of cases) {
     const { profile, tenure } = sample.input;
     const id = [state, profile, tenure].join("/");
-    const row = overlay?.get(id);
-    const digest = evidence.supplement === evidence.oracle ? row?.["aligned-digest"] : row?.digest;
-    const pinned = digest ? { digest } : base.oracle.get(id);
-    assert.ok(pinned, id);
-    guardInput(sample, pinned);
+    guardInput(sample, { digest: pinnedDigest(id, true) }, true);
   }
   const result = preview(state, ctx);
   const { launch, tables, checks, runs, code } = result;
@@ -283,7 +567,7 @@ export function guardedPreview(state: string, ctx: Context) {
     const pe = tables.oracle.get(id);
     const run = runs.find(r => r.id === id);
     assert.ok(pe && hand && run, id);
-    guardInput(sample, pe);
+    guardInput(sample, pe, true);
     if (state === "OR" && filingUnit.adults.some(a => a.grossAnnualWages > 0))
       expectedHolds.push({
         check: "editable-inputs",
@@ -293,7 +577,7 @@ export function guardedPreview(state: string, ctx: Context) {
         reason: "The US editor cannot enter Oregon WBF assessable hours or confirm flat reporting per worker (#1015).",
       });
     const control = scoreCase(sample, tables, { ...evidence, findings: [] });
-    guardRun(run, hand, control);
+    guardRun(run, hand, control, sample, tables, evidence);
     checkCharges(id, sample, hand, errors);
     raw.push(control);
   }

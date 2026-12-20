@@ -1,13 +1,19 @@
-import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import test from "node:test";
 import { context, preview, summary } from "../../../../../scripts/us/acceptance/batch.ts";
-import { launchCases } from "../../../../../scripts/us/acceptance/cases.ts";
 import { acceptsRun, scoreCase } from "../../../../../scripts/us/acceptance/compare.ts";
+import {
+  guardedCases,
+  guardInput,
+  type StateAssertions,
+  stateAssertions,
+} from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import type { UsScenario } from "../../../../../src/us/contracts/household.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../../../../src/us/engine/household.ts";
 import { editedScenario, offered, profileScenario } from "../../../../../src/us/publication/check.ts";
+
+const assert: StateAssertions = stateAssertions("DE");
 
 const ctx = context();
 const { data, launch } = ctx;
@@ -46,7 +52,7 @@ function check(id: string, { tax, incomeTax }: HouseholdJurisdictionResult, expe
   assert.equal(incomeTax.status, "complete", id);
   const { federal, elections, stateTaxes, estimatedStateLocalIncomeTaxPaid } = incomeTax.value;
   const close = (field: string, x: unknown, y: number) =>
-    assert.ok(typeof x === "number" && Math.abs(x - y) < 0.0001, `${id} ${field}: ${x} vs ${y}`);
+    assert.ok(typeof x === "number" && assert.within(x, y, 0.0001), `${id} ${field}: ${x} vs ${y}`);
   const lines = Object.fromEntries(tax.lines.map(line => [line.id, line.amount ?? 0]));
   assert.deepEqual(Object.keys(lines).sort(), Object.keys(expected.lines).sort(), id);
   for (const [field, value] of Object.entries(expected.lines)) close(field, lines[field], value);
@@ -82,7 +88,7 @@ for (const code of ["DE", "KY"] as const)
     const column = data.jurisdictions[index],
       near = data.jurisdictions[index - 1];
     assert.equal(near.jurisdiction, code === "DE" ? "US-DC" : "US-KS");
-    const cases = [...launchCases(new Set([code]), launch, data)];
+    const cases = guardedCases(new Set([code]), launch, data);
     const records: { id: string; view: string; scenario: UsScenario; result: HouseholdJurisdictionResult }[] = [];
     const evidence = readEvidence(code);
     for (const sample of cases) {
@@ -146,25 +152,29 @@ for (const code of ["DE", "KY"] as const)
       assert.ok(pe);
       const sample = cases.find(c => c.digest === pe.digest);
       assert.ok(sample);
-      assert.ok(Math.abs(+pe.adjusted_gross_income - ref.federal.adjustedGrossIncome) < 0.01, id);
-      assert.ok(Math.abs(+pe.taxable_income - ref.federal.taxableIncome) < 0.04, id);
-      if (ref.method !== "standard") assert.ok(Math.abs(+pe.income_tax - ref.lines["federal-income"]) < 0.02, id);
+      guardInput(sample, pe, true);
+      assert.ok(assert.within(+pe.adjusted_gross_income, ref.federal.adjustedGrossIncome, 0.01), id);
+      assert.ok(assert.within(+pe.taxable_income, ref.federal.taxableIncome, 0.04), id);
+      if (ref.method !== "standard") assert.ok(assert.within(+pe.income_tax, ref.lines["federal-income"], 0.02), id);
       if (view === "home") {
-        assert.ok(Math.abs(+pe.taxable_income_deductions - ref.federal.deduction - ref.enhanced) < 0.01, id);
+        assert.ok(assert.within(+pe.taxable_income_deductions - ref.federal.deduction, ref.enhanced, 0.01), id);
         assert.equal(+pe.additional_senior_deduction, ref.enhanced, id);
       } else {
-        assert.ok(Math.abs(+pe.state_withheld_income_tax - ref.payment) < 0.01, id);
+        assert.ok(assert.within(+pe.state_withheld_income_tax, ref.payment, 0.01), id);
         const { spending, incomeTaxPayment, salesTax, property } = sample.input;
-        assert.ok(spending !== null && Math.abs(spending - ref.spend) < 0.0001, id);
-        assert.ok(incomeTaxPayment !== null && Math.abs(incomeTaxPayment - ref.payment) < 0.0001, id);
-        assert.ok(salesTax !== null && Math.abs(salesTax - ref.lines.sales) < 0.0001, id);
-        assert.ok(property !== null && Math.abs(property - ref.lines.property) < 0.0001, id);
+        assert.ok(spending !== null && assert.within(spending, ref.spend, 0.0001), id);
+        assert.ok(incomeTaxPayment !== null && assert.within(incomeTaxPayment, ref.payment, 0.0001), id);
+        assert.ok(salesTax !== null && assert.within(salesTax, ref.lines.sales, 0.0001), id);
+        assert.ok(property !== null && assert.within(property, ref.lines.property, 0.0001), id);
       }
       if (code === "KY" && id.includes("-high-itemizing/")) {
         const { mortgageInterest, charity } = sample.input;
         assert.ok(mortgageInterest !== null && charity);
         const agi = ref.federal.adjustedGrossIncome;
-        assert.ok(Math.abs(+pe.state_income_tax - 0.035 * (agi - mortgageInterest - charity + 0.005 * agi)) < 0.01, id);
+        assert.ok(
+          assert.within(+pe.state_income_tax, 0.035 * (agi - mortgageInterest - charity + 0.005 * agi), 0.01),
+          id,
+        );
       }
     }
   });

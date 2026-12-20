@@ -1,16 +1,24 @@
-import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { launchCases } from "../../../../../scripts/us/acceptance/cases.ts";
 import { acceptsRun, captures, parseTable, scoreCase, selected } from "../../../../../scripts/us/acceptance/compare.ts";
+import {
+  guardedCases,
+  guardInput,
+  requiredColumn,
+  type StateAssertions,
+  stateAssertions,
+} from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
+
+const assert: StateAssertions = stateAssertions("RI");
 
 test("RI launch worksheets reconcile combined TDI/TCI, resident credits and property relief", () => {
   const states = new Set(["RI"]);
   const tables = selected(captures(), states);
   tables.hand = parseTable(readFileSync(new URL("hand.csv", import.meta.url), "utf8"));
   const evidence = readEvidence("RI");
-  const cases = [...launchCases(states)];
+  const cases = guardedCases(states);
+  const column = requiredColumn("RI", "ri-municipal-credit");
   assert.equal(cases.length, 30);
 
   for (const sample of cases) {
@@ -19,7 +27,7 @@ test("RI launch worksheets reconcile combined TDI/TCI, resident credits and prop
     const sheet = tables.hand.get(id);
     const pe = tables.oracle.get(id);
     assert.ok(sheet && pe, id);
-    assert.equal(pe.digest, sample.digest, id);
+    guardInput(sample, pe);
     assert.equal(input.county, null, id);
     const cell = (field: string) => {
       assert.match(sheet[field] ?? "", /^-?\d+\.\d{4}$/, `${id} ${field}`);
@@ -46,27 +54,31 @@ test("RI launch worksheets reconcile combined TDI/TCI, resident credits and prop
       assert.ok(charge, `${id} ${lineId}`);
       // The draft printed table and whole-dollar RI return may differ from the continuous estimate.
       const limit = field === "state-income" ? 2 : 0.01;
-      assert.ok(Math.abs((charge.amount ?? 0) - cell(field)) < limit, `${id} ${field}`);
+      assert.ok(assert.within(charge.amount ?? 0, cell(field), limit), `${id} ${field}`);
       expected += cell(field);
     }
     const workerPrograms = tax.lines.filter(l => l.category === "employee-payroll" && l.jurisdiction === "US-RI");
     assert.deepEqual(workerPrograms.map(l => l.id).sort(), ["ri-tdi-tci", "ri-ui-worker-zero"], id);
     const awards = [...state.refundableCredits, ...state.nonrefundableCredits];
     for (const field of ["ri-child-dependent-care", "ri-earned-income"]) {
-      assert.ok(Math.abs((awards.find(a => a.programId === field)?.amount ?? 0) - cell(field)) < 1, `${id} ${field}`);
+      assert.ok(assert.within(awards.find(a => a.programId === field)?.amount ?? 0, cell(field), 1), `${id} ${field}`);
     }
     for (const field of ["ri-elderly-disabled-property", "ri-residential-lead-credit"]) {
       assert.equal(awards.find(a => a.programId === field)?.amount ?? 0, cell(field), `${id} ${field}`);
     }
     assert.ok(
-      Math.abs(state.refundableCredits.reduce((sum, credit) => sum + credit.amount, 0) - cell("state-refund")) < 1,
+      assert.within(
+        state.refundableCredits.reduce((sum, credit) => sum + credit.amount, 0),
+        cell("state-refund"),
+        1,
+      ),
     );
     // The elderly municipal award belongs on the parcel only.
     if (input.seniorResidence && input.tenure === "owner") {
-      assert.equal(cell("ri-municipal-credit"), 229.2, id);
-      assert.ok(Math.abs(4000 - cell("ri-municipal-credit") - cell("property")) < 0.01, id);
+      column.check(id, cell("ri-municipal-credit"), 229.2);
+      assert.ok(assert.within(4000 - cell("ri-municipal-credit"), cell("property"), 0.01), id);
     } else {
-      assert.equal(cell("ri-municipal-credit"), 0, id);
+      column.check(id, cell("ri-municipal-credit"), 0);
     }
     for (const field of [
       "income_tax",
@@ -75,7 +87,7 @@ test("RI launch worksheets reconcile combined TDI/TCI, resident credits and prop
       "additional_medicare_tax",
     ])
       expected += Number(pe[field]);
-    assert.ok(Math.abs(tax.netYearlyTax - expected) <= 15, id);
+    assert.ok(assert.atMost(tax.netYearlyTax, expected, 15), id);
 
     if (id === "RI/single-senior-working-pension/owner") {
       assert.equal(cell("ri-elderly-disabled-property"), 0);
@@ -85,4 +97,5 @@ test("RI launch worksheets reconcile combined TDI/TCI, resident credits and prop
       assert.ok(!acceptsRun(scoreCase(sample, { ...tables, hand: grossBill }, evidence)));
     }
   }
+  column.verify();
 });
