@@ -106,6 +106,7 @@ export const seniorCredits: CreditRegistry = {
         (renter ? 0 : Math.round(ownerBill(input))) +
         roundProduct(Math.round(rent), number(p, "rent-share", "fraction"));
       const rebate = Math.min(cap, Math.max(0, bill - maximum));
+      if (input.jurisdictionInputs.nmPitRcTrial?.maximumRent) return { amount: cap };
       if (
         renter &&
         input.filingUnit.nmPitRcRent === undefined &&

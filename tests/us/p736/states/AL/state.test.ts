@@ -1,7 +1,5 @@
-import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { launchCases } from "../../../../../scripts/us/acceptance/cases.ts";
 import {
   acceptsRun,
   captures,
@@ -10,11 +8,14 @@ import {
   selected,
   tolerance,
 } from "../../../../../scripts/us/acceptance/compare.ts";
+import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import { loadYear } from "../../../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
 import { editedScenario, offered, profileScenario } from "../../../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../../../src/us/publication/load.ts";
+
+const assert: StateAssertions = stateAssertions("AL");
 
 type State = "AL" | "AR";
 const states: State[] = ["AL", "AR"];
@@ -117,7 +118,7 @@ if (process.argv.includes("--export-edits")) {
         } = calculateHousehold(scenario, { ...data, jurisdictions });
         assert.equal(result.tax.status, "complete", id);
         assert.ok(
-          Math.abs(result.tax.netYearlyTax - expected) < 0.01,
+          assert.within(result.tax.netYearlyTax, expected, 0.01),
           `${id}: ${result.tax.netYearlyTax.toFixed(4)} actual, ${expected.toFixed(4)} from the worksheet`,
         );
         if (state === "AL" && id.endsWith("/traditional-401k")) {
@@ -132,13 +133,13 @@ if (process.argv.includes("--export-edits")) {
             ["city-income", paid(557_661)],
           ] as const) {
             const actual: number | undefined = result.tax.lines.find(line => line.id === name)?.amount;
-            assert.ok(actual !== undefined && Math.abs(actual - amount) < 0.01, `${id}/${name}`);
+            assert.ok(actual !== undefined && assert.within(actual, amount, 0.01), `${id}/${name}`);
           }
           const delta = result.tax.netYearlyTax - expected;
-          assert.ok(Math.abs(delta - paid(8644)) <= tolerance, id);
+          assert.ok(assert.atMost(delta, paid(8644), tolerance), id);
           // This bound is conditional on both cities taxing both reductions (#1006).
-          assert.ok(Math.abs(delta + (excluded * 274_638) / 519_308_800) <= tolerance, id);
-          if (!joint) assert.ok(Math.abs(delta + (excluded * 336_335) / 519_308_800) <= tolerance, id);
+          assert.ok(assert.atMost(delta + (excluded * 274_638) / 519_308_800, 0, tolerance), id);
+          if (!joint) assert.ok(assert.atMost(delta + (excluded * 336_335) / 519_308_800, 0, tolerance), id);
           // Allowing both exclusions everywhere outside Auburn fails both joint edits.
           if (joint) assert.ok((excluded * 480_856) / 519_308_800 > tolerance, id);
         }
@@ -172,8 +173,8 @@ if (process.argv.includes("--export-edits")) {
           scenario.tenure === "owner" ? 2943 : 2988,
           id,
         );
-        assert.ok(Math.abs(expected - tax.netYearlyTax - difference) < 0.01, id);
-        assert.ok(expected - tax.netYearlyTax > tolerance, id);
+        assert.ok(assert.within(expected - tax.netYearlyTax, difference, 0.01), id);
+        assert.ok(assert.above(expected - tax.netYearlyTax, tolerance), id);
       }
     }
   });
@@ -184,7 +185,7 @@ if (process.argv.includes("--export-edits")) {
       const i = data.jurisdictions.findIndex(c => c.jurisdiction === home);
       const neighbour = data.jurisdictions[i - 1];
       const selectedStates = new Set([state]);
-      const cases = [...launchCases(selectedStates, launch, data)];
+      const cases = assert.cases(selectedStates, launch, data);
       const tables = selected(captures(), selectedStates);
       const evidence = readEvidence(state);
       tables.hand = parseTable(readFileSync(new URL(`../${state}/hand.csv`, import.meta.url), "utf8"));
@@ -194,6 +195,7 @@ if (process.argv.includes("--export-edits")) {
       for (const sample of cases) {
         const { profile, tenure } = sample.input;
         const id = `${state}/${profile}/${tenure}`;
+        assert.check(id);
         const sheet = tables.hand.get(id);
         assert.ok(sheet, id);
         const cell = (name: string) => {
@@ -205,7 +207,7 @@ if (process.argv.includes("--export-edits")) {
         assert.equal(incomeTax.status, "complete", id);
         const { stateReturn, stateTaxes, estimatedStateLocalIncomeTaxPaid, federal } = incomeTax.value;
         const near = (actual: number, expected: number, field: string) =>
-          assert.ok(Math.abs(actual - expected) < 0.01, `${id}/${field} expected ${expected}, received ${actual}`);
+          assert.ok(assert.within(actual, expected, 0.01), `${id}/${field} expected ${expected}, received ${actual}`);
         near(estimatedStateLocalIncomeTaxPaid.value, cell("payment"), "payment");
         near(federal.netIncomeTax, cell("federal-net"), "federal-net");
         const line = (name: string) => tax.lines.find(l => l.id === name)?.amount ?? NaN;
@@ -289,7 +291,7 @@ if (process.argv.includes("--export-edits")) {
             near(claim.tax.netYearlyTax, total, "attendance");
           }
         }
-        if (state === "AL") assert.ok(Math.abs(total - cell("al-local-alternative")) <= 15, id);
+        if (state === "AL") assert.ok(assert.atMost(total, cell("al-local-alternative"), 15), id);
         const run = scoreCase(sample, tables, evidence);
         assert.ok(acceptsRun(run), id);
         if (state === "AL") {
@@ -304,7 +306,7 @@ if (process.argv.includes("--export-edits")) {
             run.filedWorksheets.aligned.delta,
             ...run.worksheetTotals,
           ]) {
-            assert.ok(Math.max(Math.abs(delta + low), Math.abs(delta + high)) <= tolerance, id);
+            assert.ok(assert.atMost(delta, -low, tolerance) && assert.atMost(delta, -high, tolerance), id);
           }
         }
         const finding = evidence.findings.find(f => f.id === id);

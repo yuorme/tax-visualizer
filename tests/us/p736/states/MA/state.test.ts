@@ -1,25 +1,27 @@
-import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import test from "node:test";
-import { launchCases } from "../../../../../scripts/us/acceptance/cases.ts";
-import { acceptsRun, captures, parseTable, scoreCase, selected } from "../../../../../scripts/us/acceptance/compare.ts";
+import { context } from "../../../../../scripts/us/acceptance/batch.ts";
+import { acceptsRun, scoreCase } from "../../../../../scripts/us/acceptance/compare.ts";
+import { guardInput, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 
+const assert: StateAssertions = stateAssertions("MA");
+
 test("MA launch worksheets reconcile Form 1, Schedule CB and separate leave charges", () => {
-  const states = new Set(["MA"]);
-  const tables = selected(captures(), states);
-  tables.hand = parseTable(readFileSync(new URL("hand.csv", import.meta.url), "utf8"));
+  const {
+    result: { tables },
+    cases,
+  } = assert.preview(context());
   const evidence = readEvidence("MA");
-  const cases = [...launchCases(states)];
   assert.equal(cases.length, 30);
 
   for (const sample of cases) {
     const { input, result } = sample;
     const id = `MA/${input.profile}/${input.tenure}`;
+    assert.check(id);
     const sheet = tables.hand.get(id);
     const pe = tables.oracle.get(id);
     assert.ok(sheet && pe, id);
-    assert.equal(pe.digest, sample.digest, id);
+    guardInput(sample, pe);
     assert.equal(input.county, null, id);
     const cell = (field: string) => {
       assert.match(sheet[field] ?? "", /^-?\d+\.\d{4}$/, `${id} ${field}`);
@@ -44,7 +46,7 @@ test("MA launch worksheets reconcile Form 1, Schedule CB and separate leave char
     for (const [field, lineId] of lines) {
       const charge: (typeof tax.lines)[number] | undefined = tax.lines.find(entry => entry.id === lineId);
       assert.ok(charge, `${id} ${lineId}`);
-      assert.ok(Math.abs((charge.amount ?? 0) - cell(field)) < 0.01, `${id} ${field}`);
+      assert.ok(assert.within(charge.amount ?? 0, cell(field), 0.01), `${id} ${field}`);
       expected += cell(field);
     }
     const workerPrograms = tax.lines.filter(l => l.category === "employee-payroll" && l.jurisdiction === "US-MA");
@@ -76,7 +78,7 @@ test("MA launch worksheets reconcile Form 1, Schedule CB and separate leave char
       "additional_medicare_tax",
     ])
       expected += Number(pe[field]);
-    assert.ok(Math.abs(tax.netYearlyTax - expected) <= 15, id);
+    assert.ok(assert.atMost(tax.netYearlyTax, expected, 15), id);
 
     if (id === "MA/single-senior-retired/renter") {
       assert.equal(cell("ma-senior-circuit-breaker"), 1556);

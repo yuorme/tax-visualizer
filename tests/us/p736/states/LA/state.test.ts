@@ -1,10 +1,12 @@
-import assert from "node:assert/strict";
 import test from "node:test";
 import { controlProfiles } from "../../../../../scripts/us/acceptance/cases.ts";
+import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence, withFacts } from "../../../../../scripts/us/acceptance/scope.ts";
 import { loadYear } from "../../../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
 import { profileScenario } from "../../../../../src/us/publication/check.ts";
+
+const assert: StateAssertions = stateAssertions("LA");
 
 test("LA Schedule J needs both certificate answers on joint claims at home and in a comparison column", () => {
   const data = loadYear(2026);
@@ -42,7 +44,7 @@ test("LA Schedule J needs both certificate answers on joint claims at home and i
       assert.equal(baseline.tax.status, "complete");
       const total = baseline.tax.netYearlyTax;
       // Federal $1,443 + IT-540 $2,281 + FICA and indirect taxes (p736-ms-la.md).
-      if (home === la) assert.ok(Math.abs(total - (tenure === "owner" ? 15283.1892 : 14001.0488)) < 0.01);
+      if (home === la) assert.ok(assert.within(total, tenure === "owner" ? 15283.1892 : 14001.0488, 0.01));
       // $25 ordinary cap. Two stars plus five stars yields $62.50, rounded once.
       for (const [stars, extra] of [
         [[0, 0], 0],
@@ -57,7 +59,7 @@ test("LA Schedule J needs both certificate answers on joint claims at home and i
         assert.equal(amount("la-dependent-care:nonrefundable"), 25);
         assert.equal(amount("la-workforce-child-care:nonrefundable"), extra);
         assert.equal(result.tax.lines.find(l => l.id === "state-income")?.amount, 2281 - extra);
-        assert.ok(Math.abs(result.tax.netYearlyTax - (total - extra)) < 0.01);
+        assert.ok(assert.within(result.tax.netYearlyTax, total - extra, 0.01));
       }
     }
 });

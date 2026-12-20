@@ -196,7 +196,14 @@ function inputFor(f: Fixture): Parameters<EmployeePayrollCalculator>[0] {
     };
   }
   const checked = validateYear({ ...data, jurisdictions: [jurisdiction] });
-  return { filingUnit, workers, federal: checked.federal, jurisdiction: checked.jurisdictions[0] };
+  return {
+    filingUnit,
+    workers,
+    federal: checked.federal,
+    jurisdiction: checked.jurisdictions[0],
+    // The P7 worksheet assumes both workers held covered jobs on all four dates.
+    ...(f.id === "nm-regional-two-workers" && { nmCoveredQuarters: { "worker-0": 4, "worker-1": 4 } }),
+  };
 }
 function numeric(line: TaxLine): number {
   assert.ok(line.status === "calculated" || line.status === "estimated");

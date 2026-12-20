@@ -29,6 +29,8 @@ export function moved(id: string, home: UsScenario["home"]) {
   const saved = households.find(household => household.id === id);
   assert.ok(saved, id);
   const scenario = changeHome(parseScenario(saved.scenario), home);
+  // Both full-year jobs in the NM worksheet cover all four quarter-ends.
+  if (home === "US-NM" && id === "tx-renting-family") scenario.nmCoveredQuarters = { first: 4, second: 4 };
   if (home === "US-OR") {
     scenario.orWbfHours = Object.fromEntries(scenario.filingUnit.adults.map(a => [a.id, "untracked-flat"]));
     for (const a of scenario.filingUnit.adults) a.orSevereDisability = false;

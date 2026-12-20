@@ -287,7 +287,12 @@ export const incomeCredits: CreditRegistry = {
       const rebate = arrayNumber(row, "amounts", Math.min(count, cap) - 1, "USD/year", cap);
       // The personal schedule (v2) pays more than the tolerance in every line 14 band.
       // Additional receipts can eliminate that entire amount, even when section 4 pays nothing.
-      if (rebate > materiality.annualTaxUsd && !statewidePitRc(input, program)) confirmPitRcReceipts(input.filingUnit);
+      if (
+        !input.jurisdictionInputs.nmPitRcTrial &&
+        rebate > materiality.annualTaxUsd &&
+        !statewidePitRc(input, program)
+      )
+        confirmPitRcReceipts(input.filingUnit);
       return { amount: rebate };
     },
   },

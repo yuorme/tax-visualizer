@@ -1,13 +1,14 @@
-import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { launchCases } from "../../../../../scripts/us/acceptance/cases.ts";
 import { acceptsRun, captures, parseTable, scoreCase, selected } from "../../../../../scripts/us/acceptance/compare.ts";
+import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import { loadYear } from "../../../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
 import { editedScenario, offered, profileScenario } from "../../../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../../../src/us/publication/load.ts";
+
+const assert: StateAssertions = stateAssertions("MI");
 
 const states = ["MI", "MN"] as const;
 type State = (typeof states)[number];
@@ -122,7 +123,7 @@ if (process.argv.includes("--export-edits")) {
           results: [{ tax }],
         } = calculateHousehold(scenario, { ...data, jurisdictions: [column] });
         assert.equal(tax.status, "complete", id);
-        assert.ok(Math.abs(tax.netYearlyTax - expected) < 0.01, `${id}: ${tax.netYearlyTax} versus ${expected}`);
+        assert.ok(assert.within(tax.netYearlyTax, expected, 0.01), `${id}: ${tax.netYearlyTax} versus ${expected}`);
       }
     });
 
@@ -132,11 +133,12 @@ if (process.argv.includes("--export-edits")) {
       const evidence = readEvidence(state);
       const changes = parseTable(readFileSync(new URL(`../${state}/hand.csv`, import.meta.url), "utf8"));
       assert.equal(changes.size, state === "MI" ? 4 : 5);
-      const cases = [...launchCases(codes, launch, data)];
+      const cases = assert.cases(codes, launch, data);
       assert.equal(cases.length, 30);
       for (const sample of cases) {
         const { profile, tenure, county, heatingClaim, homesteadReceipt } = sample.input;
         const id = [state, profile, tenure].join("/");
+        assert.check(id);
         assert.deepEqual([county, heatingClaim, homesteadReceipt], [null, false, false], id);
         const { tax, incomeTax } = sample.result;
         assert.equal(tax.status, "complete", id);
@@ -150,7 +152,7 @@ if (process.argv.includes("--export-edits")) {
         assert.equal(other.tax.status, "complete", id);
         assert.equal(neighbour.jurisdiction, state === "MI" ? "US-ME" : "US-MI");
         const shift = other.tax.netYearlyTax - tax.netYearlyTax - movement[profile][state][tenure === "owner" ? 0 : 1];
-        assert.ok(Math.abs(shift) < 0.01, `${id} column movement off by ${shift}`);
+        assert.ok(assert.within(shift, 0, 0.01), `${id} column movement off by ${shift}`);
         const original = tables.hand.get(id);
         assert.ok(original);
         const sheet = changes.get(id) ?? original;
@@ -160,7 +162,7 @@ if (process.argv.includes("--export-edits")) {
         const run = scoreCase(sample, staged, evidence);
         assert.ok(acceptsRun(run), id);
         assert.ok(run.comparable && run.handDelta !== undefined);
-        assert.ok(Math.abs(run.comparable.delta + run.handDelta + shift) <= 15, id);
+        assert.ok(assert.atMost(run.comparable.delta + run.handDelta + shift, 0, 15), id);
         const raw = scoreCase(sample, tables, { ...evidence, findings: [] });
         assert.equal(acceptsRun(raw), !changes.has(id), id);
         assert.equal(run.delta, raw.delta, id);

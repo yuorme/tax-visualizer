@@ -1,0 +1,18 @@
+{
+  "beforeAssessment": { "owner": 15139.9959, "renter": 13384.3116 },
+  "single": [
+    { "id": "one-worker", "wages": 60000, "premium": 1672, "assessment": 9 },
+    { "id": "combined-at-limit", "wages": 17000, "premium": 1000, "assessment": 9 },
+    { "id": "combined-over-limit", "wages": 15000, "premium": 1672, "assessment": null }
+  ],
+  "cases": [
+    { "id": "between-quarter-ends", "quarters": [0, 0], "assessment": 0 },
+    { "id": "two-each", "quarters": [2, 2], "assessment": 9 },
+    { "id": "full-year", "quarters": [4, 4], "assessment": 18 },
+    { "id": "partial-year", "quarters": [1, 0], "assessment": 2.25 },
+    { "id": "different-counts", "quarters": [3, 2], "assessment": 11.25 },
+    { "id": "one-unknown", "quarters": [0, null], "assessment": 9 },
+    { "id": "first-unknown", "quarters": [null, 2], "assessment": 13.5 },
+    { "id": "both-unknown", "quarters": [null, null], "assessment": null }
+  ]
+}

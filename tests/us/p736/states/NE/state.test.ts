@@ -1,18 +1,19 @@
-import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { context, preview } from "../../../../../scripts/us/acceptance/batch.ts";
-import { launchCases } from "../../../../../scripts/us/acceptance/cases.ts";
 import { acceptsRun, scoreCase } from "../../../../../scripts/us/acceptance/compare.ts";
+import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import type { UsScenario } from "../../../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
 import { editedScenario, offered, profileScenario } from "../../../../../src/us/publication/check.ts";
 
+const assert: StateAssertions = stateAssertions("NE");
+
 const ctx = context();
 const ne = preview("NE", ctx);
 const evidence = readEvidence("NE");
-const samples = [...launchCases(new Set(["NE"]), ne.launch, ctx.data)];
+const samples = assert.cases(new Set(["NE"]), ne.launch, ctx.data);
 
 function price(scenario: UsScenario) {
   const result = calculateHousehold(scenario, {
@@ -51,7 +52,7 @@ test("NE Form PTC counts all remittances once and distinguishes a blank from zer
     const payments: number[] = [editedPayment, 259 + 275 + 119 + 247];
     for (const amount of payments) {
       scenario.homeOverrides.nePtcQualifiedPaid = amount;
-      assert.ok(Math.abs(zero - price(scenario) - amount) < 0.001);
+      assert.ok(assert.within(zero - price(scenario), amount, 0.001));
     }
   }
 });
@@ -59,6 +60,7 @@ test("NE Form PTC counts all remittances once and distinguishes a blank from zer
 test("NE certified children, denial and partial reservation on both tenures", () => {
   let count = 0;
   for (const { input: r, result } of samples) {
+    assert.check(["NE", r.profile, r.tenure].join("/"));
     const profile = ne.launch.profiles.find(p => p.id === r.profile);
     assert.ok(profile);
     const s = profileScenario(profile, r.tenure, "US-NE");
@@ -91,13 +93,13 @@ test("NE certified children, denial and partial reservation on both tenures", ()
     for (const reservation of [0, 737]) {
       unit.neForm7203ReservedAmount = reservation;
       if (!reservation) delete unit.neForm7203CertifiedChildIds;
-      assert.ok(Math.abs(price(s) - full - (award - reservation)) < 0.001);
+      assert.ok(assert.within(price(s) - full, award - reservation, 0.001));
       unit.neForm7203CertifiedChildIds = ids;
     }
     if (care) {
       unit.neForm7203ReservedAmount = 2000;
       for (const child of unit.dependents) child.neQualifyingCareProgram = false;
-      assert.ok(Math.abs(price(s) - full - award) < 0.001);
+      assert.ok(assert.within(price(s) - full, award, 0.001));
     }
   }
   assert.equal(count, 8);
@@ -130,8 +132,8 @@ test("Kansas K-40H actual receipts and the independent advance settlement", () =
     const tax = (receipt: number) =>
       price({ ...s, homeOverrides: { year: 2026, home: "US-KS", ksHomestead: { federalEitcReceived: receipt } } });
     const none = tax(44432);
-    assert.ok(Math.abs(none - tax(0) - zeroAward) < 0.001);
-    assert.ok(Math.abs(none - tax(received) - paidAward) < 0.001);
+    assert.ok(assert.within(none - tax(0), zeroAward, 0.001));
+    assert.ok(assert.within(none - tax(received), paidAward, 0.001));
     if (profileId === "hoh-child-care") assert.equal(tax(9903), none);
   }
   const p = ctx.launch.profiles.find(p => p.id === "mfj-two-children");
@@ -139,7 +141,7 @@ test("Kansas K-40H actual receipts and the independent advance settlement", () =
   const s = profileScenario(p, "owner", "US-KS");
   const net = (advance: number) =>
     price({ ...s, homeOverrides: { home: "US-KS", year: 2026, annualPropertyBill: 6000, ksRefundAdvance: advance } });
-  assert.ok(Math.abs(net(385) - net(0) - 385) < 0.001);
+  assert.ok(assert.within(net(385) - net(0), 385, 0.001));
 });
 
 // p736-ks-ne.md. Only the two editable wage profiles reach these table bands.
@@ -252,7 +254,7 @@ for (const home of ["US-KS", "US-NE"] as const)
           assert.ok(!("invalid" in edited));
           const expected = editedTotal(edited, edit.id);
           const actual = price(edited);
-          if (Math.abs(actual - expected) >= 0.01) failures.push([id, tenure, edit.id, expected, actual].join(" "));
+          if (!assert.within(actual, expected, 0.01)) failures.push([id, tenure, edit.id, expected, actual].join(" "));
           n++;
         }
     }

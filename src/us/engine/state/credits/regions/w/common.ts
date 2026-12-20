@@ -33,7 +33,7 @@ type PitRcClaim = Pick<CreditInput, "filingUnit" | "jurisdictionInputs" | "quant
 /** The launch residence alone doesn't attest to the receipts or the origin of an edited bill. */
 export function statewidePitRc(
   { filingUnit: unit, jurisdictionInputs: inputs, quantities }: PitRcClaim,
-  program: string,
+  program?: string,
 ) {
   if (
     unit.nmRebateCounty !== undefined ||
@@ -58,11 +58,15 @@ export function statewidePitRc(
   );
 }
 
-export function confirmPitRcReceipts(unit: CreditInput["filingUnit"]) {
-  if (
+export function missingPensionBasis(unit: CreditInput["filingUnit"]) {
+  return (
     unit.nmPitRc?.pensionBasis === undefined &&
     unit.adults.some(a => a.annualQualifyingPension || outsideWorkingAgeCoverage(a))
-  )
+  );
+}
+
+export function confirmPitRcReceipts(unit: CreditInput["filingUnit"]) {
+  if (missingPensionBasis(unit))
     throw new CoverageError(
       "nmPitRc.pensionBasis",
       "Confirm untaxed pension receipts, including wholly exempt pensions, for PIT-RC line 5. See https://github.com/yuorme/tax-visualizer/issues/914.",
@@ -76,10 +80,17 @@ export function confirmPitRcReceipts(unit: CreditInput["filingUnit"]) {
 
 /** PIT-RC lines 4, 5 and 11 include gross wages, pensions and nonmedical plan distributions. */
 export function pitRcIncome(
-  input: Pick<CreditInput, "workers" | "filingUnit"> & Partial<Pick<CreditInput, "federal">>,
+  input: Pick<CreditInput, "workers" | "filingUnit" | "jurisdictionInputs"> & Partial<Pick<CreditInput, "federal">>,
 ): number {
   const unit = input.filingUnit;
-  const wages = Math.round(input.workers.reduce((sum, w) => sum + roundProduct(w.grossAnnualWages, 100), 0) / 100);
+  // Unbounded additional receipts can put the entire schedule above every income limit.
+  if (input.jurisdictionInputs.nmPitRcTrial?.highReceipts) return Infinity;
+  const exclude = input.jurisdictionInputs.nmPitRcTrial?.excludePremium;
+  const cents = input.workers.reduce(
+    (sum, w) => sum + roundProduct(w.grossAnnualWages, 100) - (exclude ? roundProduct(w.section125Reduction, 100) : 0),
+    0,
+  );
+  const wages = Math.round(cents / 100);
   const pensions = Math.round(
     decimalSum(
       unit.nmPitRc?.pensionBasis ?? 0,

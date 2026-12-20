@@ -1,0 +1,12 @@
+{
+  "rent": [
+    { "monthly": 576, "line17": 235, "full": 779, "zero": 755, "spread": 24 },
+    { "monthly": 588, "line17": 243, "full": 771, "zero": 755, "spread": 16 },
+    { "monthly": 589, "line17": 244, "full": 770, "zero": 755, "spread": 15 }
+  ],
+  "property": [
+    { "gross": 15, "final": 8, "full": 1129.5, "zero": 1113.5, "spread": 16 },
+    { "gross": 7, "final": 0, "full": 1121.5, "zero": 1105.5, "spread": 16 },
+    { "gross": 6, "final": 0, "full": 1120.5, "zero": 1105.5, "spread": 15 }
+  ]
+}
