@@ -1,0 +1,26 @@
+New Mexico Taxation and Revenue Department, personal income tax FAQ
+URL: https://www.tax.newmexico.gov/individuals/personal-income-tax-information-overview/
+Fetched: 2026-12-19
+SHA-256 of original HTML: ec9c1deefef5843092ee33e0279296cf611ba6132149404d2424271bd613b285
+
+Summary of the low-income comprehensive tax rebate eligibility answer
+The $36,000 limit applies to modified gross income for the whole household.
+It includes income and compensation even if exempt from federal or state tax.
+The answer gives no example of a premium paid through a salary reduction.
+
+Personal Income Tax forms and Modified Gross Income rulings, checked 2026-12-19
+Forms URL: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/GetWidgetFiles?widgetId=4731c27f-b5d0-4727-ae71-50a3d982c739&rootFolderId=c4bd3ee6-7ed3-411c-927f-ff9901df7cd2&accountGUID=34821a9573ca43e7b06dfad20f5183fd&folderId=288c2306-33d5-4471-b79b-73d07aaea840
+SHA-256 of original JSON: f7a9c35fc180aad5f83db35deb0f3aaeb4241fcc6a172e47d218cc3ac9d5af24
+32 entries in data.files, zero 2026 titles. All four relevant PDF hashes
+match p736-nm-catalog.txt (2025 PIT-RC and instructions, PIT-CG, PIT-Childcare).
+FYI-109 pages 2 and 3 are unchanged, same PDF hash as p736-nm-catalog.txt.
+
+Rulings folder 256 URL: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/GetWidgetFiles?widgetId=5e9e105f-f1a6-4c2e-825f-9ce2c9d55e3f&rootFolderId=69bf9c97-04f7-4383-803c-83122c9d2f0a&accountGUID=34821a9573ca43e7b06dfad20f5183fd&folderId=767393d6-1614-43ab-b921-eb9356cae7cd
+SHA-256 of original JSON: 8967f149c3169bc0d9c1156d12dc0e6f2a27ec33f273a77008b71906c3a7a6af
+data.files and data.folders are both empty.
+
+New Mexico Commission of Public Records, 3.3.1.10 NMAC
+URL: https://www.srca.nm.gov/wp-content/uploads/attachments/03.003.0001.pdf
+Fetched: 2026-12-19
+SHA-256 of original PDF: 5d5655db98b538481a73725436204a98a85389efbc5f5ae821537ac69adbd822
+Pages 4 and 5 match p777-nm-nmac.txt by whole PDF hash.
