@@ -1,0 +1,10 @@
+Title: Freeing the Law with LOCUS, §4.3 OCR and Processing
+URL: https://arxiv.org/html/2606.19334v1
+Fetched: 2026-12-19
+SHA-256 of the original: 5a615cf8fcba2e26858e587ac25e19ae8e6673990f4e4aca26c445d1e36d5acf
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+### 4.3 OCR and Processing (excerpt)
+
+… the pipeline for building LOCUS starts by running optical character recognition (OCR) to convert every image of a page to Markdown.
