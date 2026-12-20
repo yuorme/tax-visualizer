@@ -237,13 +237,14 @@ export function* comparisons(
     const programDeltas = Object.entries(payrollPrograms[state] ?? {}).map(([id, name]) => line(id) - pe(name));
     const worstPayrollProgram = Math.max(0, ...programDeltas.map(Math.abs));
     const localCharges = sum(lines.filter(l => l.category === "local-income"));
-    const occupationalLocality = occupationalLocalities.has(state);
-    const localWage = localIncome.has(state)
-      ? (occupationalLocality ? 0 : localCharges) - pe("local_income_tax_before_refundable_credits")
-      : 0;
-    const occupational = localIncome.has(state)
-      ? (occupationalLocality ? localCharges : 0) - pe("local_occupational_tax")
-      : 0;
+    // The statewide PA entry carries the app's own local remittance. The rest of its bill is LST.
+    const incomeCharge = occupationalLocalities.has(state)
+      ? 0
+      : state === "PA" && staged && !input.county
+        ? input.localPayment
+        : localCharges;
+    const localWage = localIncome.has(state) ? incomeCharge - pe("local_income_tax_before_refundable_credits") : 0;
+    const occupational = localIncome.has(state) ? localCharges - incomeCharge - pe("local_occupational_tax") : 0;
     const localRefund = localIncome.has(state)
       ? -sum(lines.filter(l => l.category === "refundable-credit")) - pe("household_refundable_local_tax_credits")
       : 0;
@@ -793,17 +794,22 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
     const county = value(sheet, "default-county-income");
     const city = value(sheet, "default-city-income");
     const local = county + city;
-    const paid = sheet["default-local-payment"] ? value(sheet, "default-local-payment") : local;
+    const split = state === "PA";
+    const paid = split || sheet["default-local-payment"] ? value(sheet, "default-local-payment") : local;
     const statePaid = value(sheet, "default-state-payment");
     const payment = paid + statePaid;
     // Mirror oracle.py statewide_inputs. Reconstructing the split from the total
     // alone loses transfers between remittances, even with a fresh digest.
-    assert.ok(
-      [county, city, paid, statePaid].every(n => n >= 0) && paid === Math.min(local, payment),
-      `invalid payment split ${id}`,
-    );
-    if (supplement.statewideDigest) {
-      const payload = [sample.digest, ...[county, city, paid, statePaid].map(n => n.toFixed(4))].join("|");
+    const amounts = [county, city, paid, statePaid];
+    const fee = split ? value(sheet, "default-lst") : occupationalLocalities.has(state) ? local : 0;
+    if (split) amounts.push(fee);
+    const units = (n: number) => Math.round(n * 10000);
+    const validSplit = split
+      ? Math.abs(units(local) - units(paid) - units(fee)) <= 1
+      : paid === Math.min(local, payment);
+    assert.ok(amounts.every(n => n >= 0) && validSplit, `invalid payment split ${id}`);
+    if (split || supplement.statewideDigest) {
+      const payload = [sample.digest, ...amounts.map(n => n.toFixed(4))].join("|");
       assert.equal(
         supplement.statewideDigest,
         createHash("sha256").update(payload).digest("hex"),
@@ -815,14 +821,26 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
     const captured = (field: string, amount: number) => Math.abs(value(supplement, field) - amount) < 0.01;
     assert.ok(captured("local_income_tax", paid), `${id} local payment`);
     assert.ok(captured("state_withheld_income_tax", statePaid), `${id} state payment`);
-    const occupational = occupationalLocalities.has(state);
     assert.ok(
-      captured("local_income_tax_before_refundable_credits", occupational ? 0 : local) &&
-        captured("local_occupational_tax", occupational ? local : 0),
+      captured("local_income_tax_before_refundable_credits", split ? paid : local - fee) &&
+        captured("local_occupational_tax", fee),
       `${id} local charge`,
     );
     const refund = value(sheet, "default-local-refund");
-    const input = { ...sample.input, county: null, localPayment: local, incomeTaxPayment: payment };
+    let localPayment = local;
+    if (split) {
+      // The aligned PA locality has no local tax. Its state payment (including any
+      // deductible employee contribution) is unchanged on the statewide return.
+      const statePayment = sample.input.incomeTaxPayment;
+      assert.ok(
+        sample.input.localPayment === 0 && statePayment !== null && Math.abs(statePayment - statePaid) < 0.0001,
+        `${id} PA state payment`,
+      );
+      assert.ok(home.incomeTax.status === "complete", `missing default ${id}`);
+      localPayment = home.incomeTax.value.estimatedStateLocalIncomeTaxPaid.value - statePayment;
+      assert.ok(Math.abs(localPayment - paid) < 0.0001, `${id} PA local payment`);
+    }
+    const input = { ...sample.input, county: null, localPayment, incomeTaxPayment: payment };
     const entry = { ...sample, input, result: home };
     const defaultSheet = {
       ...sheet,
@@ -830,6 +848,10 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
       "city-income": sheet["default-city-income"],
     };
     const homeRaw = compare(supplement, defaultSheet, entry);
+    if (split) {
+      assert.ok(Math.abs(homeRaw.localWage) < 0.01, `${id} PA income charge`);
+      assert.ok(Math.abs(homeRaw.occupational) < 0.01, `${id} PA occupational charge`);
+    }
     const homeRun = findings.some(f => f.view === "statewide") ? compare(statewide, defaultSheet, entry) : homeRaw;
     run.rawStatewide = differences(homeRaw);
     run.statewide = differences(homeRun);
