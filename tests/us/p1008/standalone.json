@@ -1,0 +1,6 @@
+[
+  { "bill": 3000, "timelyPaidTax": 3000, "advance": 0, "netAward": 2250 },
+  { "bill": 3000, "timelyPaidTax": 3100, "advance": 0, "netAward": null },
+  { "bill": 3100, "timelyPaidTax": 3100, "advance": 0, "netAward": 2325 },
+  { "bill": 3000, "timelyPaidTax": 3100, "advance": 100, "netAward": 2225 }
+]

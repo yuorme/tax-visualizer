@@ -291,7 +291,7 @@
       "line": "The fee amounts to 3% of the gross wages earned",
       "estimate": {
         "estimated": true,
-        "derivation": "Include the full interval from remaining wage exclusions at survey rates to gross wages with Tuskegee at 3%. Recompute federal and state tax at every rounded Schedule A line 8.",
+        "derivation": "Use Tuskegee at 3% throughout the range from possible wage exclusions to gross wages. Recompute federal and state tax at every rounded Schedule A line 8.",
         "issue": 999
       }
     },
@@ -473,8 +473,8 @@
         "file": "p4-sc-al-full-return.txt",
         "line": "Medicare) withheld on your income by your employer"
       },
-      "calculation": "Add 13684.0 state-income, 3630.275 sales, 903.6837 property, 240.4282 federal gasoline, 405.0692 state gasoline, 7.1992 county-income, 475.7432 city-income, 69394.4766 income tax, 21979.0 employee social security tax, 6416.6704 employee medicare tax, 1732.761 additional medicare tax. Credits already reduce state tax. Separate payroll is zero.",
-      "signedUSD": 118869.3065
+      "calculation": "Add 13683.0000 state-income, 3630.2750 sales, 903.6837 property, 240.4282 federal gasoline, 405.0692 state gasoline, 7.1992 county-income, 483.2336 city-income, 69392.6875 income tax, 21979.0000 employee social security tax, 6416.6704 employee medicare tax, 1732.7610 additional medicare tax. Credits already reduce state tax. Separate payroll is zero.",
+      "signedUSD": 118874.0078
     }
   ],
   "findings": [
@@ -488,8 +488,8 @@
         "file": "p4-sc-al-full-return.txt",
         "line": "City, County, and Occupational Tax"
       },
-      "calculation": "Form 40 Schedule A lines 6 and 8 use 16,650 employer withholding and 322 occupational tax. Subtract 53,852 federal liability. Apply the page 30 worksheet to 181,592 taxable.",
-      "modeled": 9055.6885,
+      "calculation": "Form 40 Schedule A lines 6 and 8 use 16,650 employer withholding and 327 occupational tax. Subtract 53,851 federal liability. Apply the page 30 worksheet to 181,588 taxable.",
+      "modeled": 9055.7686,
       "replacement": "review-al-occupational",
       "review": "https://github.com/yuorme/tax-visualizer/pull/583#issuecomment-7420792555"
     },
@@ -503,8 +503,8 @@
         "file": "p4-sc-al-full-return.txt",
         "line": "City, County, and Occupational Tax"
       },
-      "calculation": "Form 40 Schedule A lines 6 and 8 use 16,650 employer withholding and 322 occupational tax. Subtract 62,035 federal liability. Apply the page 30 worksheet to 199,313 taxable.",
-      "modeled": 9941.7627,
+      "calculation": "Form 40 Schedule A lines 6 and 8 use 16,650 employer withholding and 327 occupational tax. Subtract 62,033 federal liability. Apply the page 30 worksheet to 199,310 taxable.",
+      "modeled": 9941.8496,
       "replacement": "review-al-occupational",
       "review": "https://github.com/yuorme/tax-visualizer/pull/583#issuecomment-7420792555"
     },
@@ -518,8 +518,8 @@
         "file": "p4-sc-al-full-return.txt",
         "line": "Medicare) withheld on your income by your employer"
       },
-      "calculation": "Form 40 Schedule A lines 6 and 8 use 29,048 employer withholding and 483 occupational tax. Subtract 69,394 federal liability. Apply the page 30 worksheet to 275,313 taxable.",
-      "modeled": 13655.7529,
+      "calculation": "Form 40 Schedule A lines 6 and 8 use 29,048 employer withholding and 490 occupational tax. Subtract 69,393 federal liability. Apply the page 30 worksheet to 275,307 taxable.",
+      "modeled": 13655.8418,
       "replacement": "review-al-withholding",
       "review": "https://github.com/yuorme/tax-visualizer/pull/583#issuecomment-7420792555"
     },
@@ -533,11 +533,11 @@
         "file": "p4-sc-al-full-return.txt",
         "line": "Medicare) withheld on your income by your employer"
       },
-      "calculation": "Form 40 Schedule A lines 6 and 8 use 29,048 employer withholding and 483 occupational tax. Subtract 77,808 federal liability. Apply the page 30 worksheet to 303,803 taxable.",
-      "modeled": 15080.2441,
+      "calculation": "Form 40 Schedule A lines 6 and 8 use 29,048 employer withholding and 490 occupational tax. Subtract 77,807 federal liability. Apply the page 30 worksheet to 303,797 taxable.",
+      "modeled": 15080.3223,
       "replacement": "review-al-withholding",
       "review": "https://github.com/yuorme/tax-visualizer/pull/583#issuecomment-7420792555"
     }
   ],
-  "digest": "5d660808acf4a411a1b4bf5c3d4a941158bddb9b789b74ed6777f1066b8767db"
+  "digest": "4c45cd57b2237e884a0de620ea52b615117b400c28ad716263d186224ef5501e"
 }
