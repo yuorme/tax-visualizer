@@ -1,7 +1,8 @@
+import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import type { FilingUnit, UsScenario } from "../../contracts/household.ts";
 import type { EmployeePayrollCalculator, TaxLine, TaxLineIdentity, WorkerWageBases } from "../../contracts/stages.ts";
 import type { Evidence, Unit } from "../../contracts/values.ts";
-import type { FederalData, JurisdictionData, Parameter } from "../../data/schema.ts";
+import type { JurisdictionData, Parameter } from "../../data/schema.ts";
 
 import { CoverageError } from "../federal/parameters.ts";
 import { njCareTotals } from "../state/base/regions/ne/new-jersey-care.ts";
@@ -97,6 +98,50 @@ function activeWorkerCharge(workers: readonly WorkerWageBases[], annual: number)
   return workers.reduce((sum, worker) => sum + (worker.grossAnnualWages > 0 ? annual : 0), 0);
 }
 
+type NmAssessmentInput = Pick<
+  Parameters<EmployeePayrollCalculator>[0],
+  "workers" | "nmPitRcRange" | "nmCoveredQuarters"
+>;
+
+export function nmQuarterCounts({ workers, nmCoveredQuarters }: NmAssessmentInput) {
+  let known = 0;
+  let unknown = 0;
+  for (const { workerId, grossAnnualWages } of workers) {
+    if (!grossAnnualWages) continue;
+    const count =
+      nmCoveredQuarters && Object.hasOwn(nmCoveredQuarters, workerId) ? nmCoveredQuarters[workerId] : undefined;
+    if (count === undefined) unknown++;
+    else known += count;
+  }
+  return { known, unknown };
+}
+
+function nmAssessment(program: Program, input: NmAssessmentInput, evidence: Evidence[]) {
+  const fee = datum(program, "quarterly-employee-fee", "USD", evidence);
+  const { known, unknown } = nmQuarterCounts(input);
+  if (!unknown) return known * fee;
+  const assumed = unknown * datum(program, "qualifying-quarters-assumed", "count", evidence);
+  if (assumed * fee + (input.nmPitRcRange?.() ?? 0) > materiality.annualTaxUsd)
+    throw new PayrollGap(
+      "Enter NM covered quarter-ends for paid workers under Household. See https://github.com/yuorme/tax-visualizer/issues/1017.",
+    );
+  return (known + assumed) * fee;
+}
+
+/** The filed credit stage checks the same uncertainty without posting a second payroll charge. */
+export function nmFiledAssessmentGap(data: JurisdictionData, input: NmAssessmentInput) {
+  const set = data.employeePayroll;
+  if (set.status !== "available") return;
+  const rule = set.programs.find(p => p.program === "nm-workers-compensation-assessment");
+  if (!rule) return;
+  try {
+    nmAssessment(rule, input, []);
+  } catch (error) {
+    if (!(error instanceof PayrollGap)) throw error;
+    return { path: rule.id, reason: error.message };
+  }
+}
+
 function oregonWbf(
   program: Program,
   workers: readonly WorkerWageBases[],
@@ -161,14 +206,8 @@ function njCareContribution(
   return ordinary + rate * least;
 }
 
-function contribution(
-  program: Program,
-  workers: readonly WorkerWageBases[],
-  evidence: Evidence[],
-  unit: FilingUnit,
-  federal: FederalData,
-  orWbfHours: UsScenario["orWbfHours"],
-): number {
+function contribution(program: Program, input: Parameters<EmployeePayrollCalculator>[0], evidence: Evidence[]): number {
+  const { workers, filingUnit: unit, federal, orWbfHours } = input;
   switch (program.program) {
     case "verified-zero": {
       if (Object.hasOwn(program.params, "amount")) return zeroContribution(program, "amount", evidence);
@@ -311,11 +350,8 @@ function contribution(
       const annualWageCap = Math.min(wageCap, cap / rate) * weeks;
       return wageContribution(workers, rate, annualWageCap, evidence, ["section125-health"]);
     }
-    case "nm-workers-compensation-assessment": {
-      const fee = datum(program, "quarterly-employee-fee", "USD", evidence);
-      const quarters = datum(program, "qualifying-quarters-assumed", "count", evidence);
-      return activeWorkerCharge(workers, fee * quarters);
-    }
+    case "nm-workers-compensation-assessment":
+      return nmAssessment(program, input, evidence);
     case "or-workers-benefit-fund-v2":
       return oregonWbf(program, workers, evidence, orWbfHours);
     case "or-workers-benefit-fund": // Original P7 collector snapshot.
@@ -335,14 +371,8 @@ function contribution(
 }
 
 /** P7 state/DC worker contributions only. P5 owns federal FICA; P8b combines their tax lines. */
-export const calculateEmployeePayroll: EmployeePayrollCalculator = ({
-  filingUnit,
-  workers,
-  jurisdiction,
-  federal,
-  mnPaidLeaveWithheld,
-  orWbfHours,
-}) => {
+export const calculateEmployeePayroll: EmployeePayrollCalculator = input => {
+  const { filingUnit, jurisdiction, mnPaidLeaveWithheld } = input;
   const identity = (id: string): TaxLineIdentity => ({
     kind: "tax",
     id,
@@ -400,7 +430,7 @@ export const calculateEmployeePayroll: EmployeePayrollCalculator = ({
         mnPaidLeaveWithheld !== undefined
       )
         return { ...line, status: "calculated", amount: mnPaidLeaveWithheld, evidence };
-      const amount = contribution(program, workers, evidence, filingUnit, federal, orWbfHours);
+      const amount = contribution(program, input, evidence);
       return { ...line, status: evidence.some(e => e.estimated) ? "estimated" : "calculated", amount, evidence };
     } catch (error) {
       if (!(error instanceof PayrollGap || error instanceof CoverageError)) throw error;

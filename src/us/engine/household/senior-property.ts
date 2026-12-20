@@ -425,6 +425,7 @@ export function resolveSeniorProperty(
   )
     return { ...inputs, propertyReliefAlreadyIncluded: true };
   if (bill.origin === "User-entered" && bill.value <= materiality.annualTaxUsd) {
+    if (data.jurisdiction === "US-NM") return { ...inputs, propertyReliefAlreadyIncluded: true, nmGrossBill: true };
     if (["US-TX", "US-MN", "US-WI", "US-MI", "US-OH"].includes(data.jurisdiction)) return inputs;
     if (
       [
@@ -435,7 +436,6 @@ export function resolveSeniorProperty(
         "US-MO",
         "US-AZ",
         "US-ID",
-        "US-NM",
         "US-ME",
         "US-MA",
         "US-VT",
@@ -468,6 +468,7 @@ export function priceSeniorElection(
   inputs: JurisdictionInputs,
   federal: FederalData,
   price: (inputs: JurisdictionInputs, variant?: UsScenario) => Covered<ScoredElection>,
+  observeTotal?: (total: number) => void,
 ): Covered<ScoredElection> {
   if (data.jurisdiction === "US-MI" || data.jurisdiction === "US-OH") {
     const { common, changes } = claimBounds(
@@ -704,6 +705,7 @@ export function priceSeniorElection(
     adults.some(a => a.annualQualifyingPension && !westPensionType(a, data.jurisdiction));
   const bill = inputs.annualOwnerTax;
   const gross =
+    !inputs.nmPitRcTrial &&
     scenario.home === data.jurisdiction &&
     scenario.homeOverrides?.propertyReliefAlreadyIncluded === false &&
     inputs.propertyReliefAlreadyIncluded &&
@@ -745,6 +747,7 @@ export function priceSeniorElection(
       if (alternative.status === "incomplete") return alternative;
       itemizes ||= alternative.value.elections.federal !== "standard";
       const total = score(alternative.value, variant);
+      observeTotal?.(total);
       low = Math.min(low, total);
       high = Math.max(high, total);
       if (high - low > materiality.annualTaxUsd) return { status: "incomplete", gaps: [...gaps, gap] };

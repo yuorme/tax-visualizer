@@ -828,6 +828,33 @@ export function fieldsFor(
           "Did this earner qualify as head of household in either prior year for someone who died in either of those years? Current filing status can differ. An immaterial unknown uses no credit.",
           true,
         );
+      if (adult.grossAnnualWages > 0 && (s.home === "US-NM" || view.destination === "US-NM")) {
+        const id = `nmCoveredQuarters-${n}`;
+        const counts = s.nmCoveredQuarters;
+        const entry = counts && Object.hasOwn(counts, adult.id) ? counts[adult.id] : undefined;
+        fields.push({
+          id,
+          label: `Earner ${n} NM covered quarter-ends`,
+          alwaysEditable: true,
+          entered: entry !== undefined,
+          entry: entry?.toString() ?? "",
+          effective: "",
+          emptyChoice: "Unknown",
+          emptyOrigin: "Unknown",
+          choices: ["0", "1", "2", "3", "4"].map(value => [value, value]),
+          hint: "Count quarters when this earner had a job covered by NM workers’ compensation on the last working day of the quarter. Choose 0 if none. An unknown count assumes all four only when the combined uncertainty is within the yearly tax limit. Otherwise enter the count to get a total.",
+          set(value) {
+            if (value === "") {
+              if (!s.nmCoveredQuarters) return;
+              delete s.nmCoveredQuarters[adult.id];
+              if (!Object.keys(s.nmCoveredQuarters).length) delete s.nmCoveredQuarters;
+            } else {
+              if (!/^[0-4]$/.test(value)) throw new FieldError(id, "Choose 0 to 4 covered quarter-ends or Unknown.");
+              s.nmCoveredQuarters = { ...s.nmCoveredQuarters, [adult.id]: Number(value) };
+            }
+          },
+        });
+      }
       if (s.home === "US-OR" || view.destination === "US-OR") {
         if (adult.grossAnnualWages > 0) fields.push(...orWbfFields(s, adult, n));
         choice(

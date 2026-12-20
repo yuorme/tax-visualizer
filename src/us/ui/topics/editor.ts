@@ -866,10 +866,12 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     },
     read(s: UsScenario) {
       // A removed spouse's ID may be reused when switching back to joint filing.
-      if (s.orWbfHours) {
-        for (const id of Object.keys(s.orWbfHours))
-          if (!s.filingUnit.adults.some(adult => adult.id === id)) delete s.orWbfHours[id];
-        if (!Object.keys(s.orWbfHours).length) delete s.orWbfHours;
+      for (const key of ["orWbfHours", "nmCoveredQuarters"] as const) {
+        const entries = s[key];
+        if (!entries) continue;
+        for (const id of Object.keys(entries))
+          if (!s.filingUnit.adults.some(adult => adult.id === id)) delete entries[id];
+        if (!Object.keys(entries).length) delete s[key];
       }
       try {
         if (view.topic === "Dependent care") {

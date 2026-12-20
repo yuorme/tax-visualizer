@@ -88,6 +88,7 @@ for (const code of ["US-AZ", "US-ID", "US-NM"] as const) {
   });
   test(`${code} saved claims and owner overrides`, () => {
     const s = household(code, { wages: [60000], adultAge: 70, tenure: "owner" });
+    if (code === "US-NM") s.nmCoveredQuarters = { "adult-0": 4 };
     if (code === "US-ID") s.filingUnit.adults[0].idFoodMonths = 12;
     if (code === "US-AZ") s.filingUnit.azSharedHome = false;
     gap(s, /annualPropertyBill/);
@@ -323,6 +324,7 @@ test("NM centenarian income and allocation", () => {
   solo.filingUnit.nmMedical = 28000;
   assert.equal(result(solo).credit("nm-senior-medical-credit"), nm.medical[1]);
   const s = household("US-NM", { status: "married-filing-jointly", wages: [85000, 5000], adultAge: 99 });
+  s.nmCoveredQuarters = { "adult-0": 4, "adult-1": 4 };
   s.filingUnit.adults[1].age = 100;
   gap(s, /nmCommunityIncome/);
   s.filingUnit.adults[0].age = 100;
@@ -692,6 +694,7 @@ test("NM PIT-RC gross pension receipts reach all rebate lines", () => {
 });
 test("NM allocation bounds retain known centenarian totals", () => {
   const both = household("US-NM", { wages: [85000, 5000], status: "married-filing-jointly", adultAge: 100 });
+  both.nmCoveredQuarters = { "adult-0": 4, "adult-1": 4 };
   missing(
     both,
     u => {

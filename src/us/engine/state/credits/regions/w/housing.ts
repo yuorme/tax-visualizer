@@ -269,7 +269,11 @@ export const housingCredits: CreditRegistry = {
     const rebate = Math.min(number(p, "maximum-rebate", "USD/year"), roundProduct(Math.round(ownerBill(input)), rate));
     if (statewidePitRc(input, program))
       return { amount: rebate * number(p, "population-weighted-eligibility", "fraction") };
-    if (rebate > materiality.annualTaxUsd) {
+    // Only the personal return can switch from the no-claim fallback to a participating county.
+    if (eligible === undefined && input.jurisdictionInputs.nmPitRcTrial) {
+      return { amount: input.jurisdictionInputs.nmPitRcTrial.claimCounty ? rebate : 0 };
+    }
+    if (!input.jurisdictionInputs.nmPitRcTrial && rebate > materiality.annualTaxUsd) {
       if (eligible === undefined)
         throw new CoverageError(
           "nmRebateCounty",
