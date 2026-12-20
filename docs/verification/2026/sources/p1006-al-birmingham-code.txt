@@ -1,0 +1,294 @@
+Title: Birmingham Code §§3A-2-1 to 3 and 3A-2-36 to 37, LOCUS v1.1 (secondary OCR archive)
+URL: https://datasets-server.huggingface.co/rows?dataset=LocalLaws%2FLOCUS-v1&config=sections&split=train&offset=33796&length=30
+Fetched: 2026-12-19
+SHA-256 of the original: 6bd5e39104fd2446a75c0d8228db6c3365842d39c245fc74c2aff6a954926add
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Birmingham, AL, document doc_45f6ab55467a55eb31bbe79d, sections 648–650 and 676–677.
+JSON rows[].row.header and .content, in order. Dataset annotations and unrelated sections omitted.
+
+Sec. 3A-2-1. Definitions.
+
+The following words, terms and phrases when used in this chapter, shall have the following meanings, except when the context clearly indicates a different meaning:
+
+*Department* means the department of finance of the city, and includes the director of finance.
+
+*Director of finance or director* means the director of finance of the city or his or her duly authorized agent.
+
+*"Employee"* means and includes any person engaging in or following any "trade," "occupation" or "profession" within the meaning of that term as defined in this section.
+
+*Determination of status as employee* means any person who does any kind of work or renders any kind of personal services subject
+
+*State law reference—Municipalities power to license, fix the mount of such licenses, and set the duration of same for any occupation not prohibited by state laws within their police jurisdiction, Code of Ala. 1975, § 11-51-90 et seq.
+
+O.C. Correction 2
+to control by an employer both as to what work or services shall be performed and as to how they shall be performed, where the relationship between the person performing the services and the person for whom such services are rendered is, as to those services, the legal relationship of employer and employee, shall be classified as an employee under this chapter. In determining whether a person is an employee or an independent contractor, the director of finance may utilize the definitions of the terms "employee" and "employer," as found in sections 3121(d)(1) and (2) and 3401(d) of the Internal Revenue Code of 1986, as amended from time to time and treasury regulation section 31.3401(c)-1 and shall consider the following factors, along with other relevant factors:
+
+(1) Whether the person receiving the benefit of the service has the right to control the manner and method of performance;
+
+(2) Whether the person rendering the service has a substantial investment in his or her own tools and/or equipment;
+
+(3) Whether the person rendering the service undertook substantial costs to perform the services;
+
+(4) Whether the person performing the service had an opportunity for profit dependent on his or her managerial skill;
+
+(5) Whether the service rendered required special training and skill;
+
+(6) The duration of the relationship between the parties;
+
+(7) Whether the service performed is an integral part of the recipient's business rather than an ancillary portion;
+
+(8) Whether the person rendering the service had a risk of loss;
+
+(9) The relationship which the parties believed they created;
+
+(10) Whether or not the person who performed the services offered these services publicly and practiced an independent trade;
+
+(11) Whether the custom in the trade or industry was for the service to be performed on an independent contractor or employee basis;
+
+(12) Whether the person who received the benefit of the service had the right to discharge without cause the person who performed the services;
+
+(13) Whether the person who performed the services had the right to delegate his or her duty to others;
+
+(14) Whether the person who performed the services had a current city business license to conduct business in the city.
+
+*Determination of status as independent contractor* means a person who is subject to the control and direction of another as to the result of his or her work, and not as to means or methods, is an independent contractor.
+
+*Employer* means and includes any person, business, firm, corporation, partnership, association, or any other kind of organization or profession, who or that employs any person in any trade, occupation or profession in the city within the meaning of that term as defined in this section.
+
+*Final assessment* means the final notice of value, underpayment or nonpayment of any tax administered by the department.
+
+*Gross receipts and compensation.*
+
+(1) The terms "gross receipts" and "compensation" mean any payment granted or given an employee unless specifically excluded, and shall include, but not be limited to, the total of the following items which a person receives from or is entitled to receive from or be given credit for by his or her employer for any work done or personal services rendered in any trade,
+
+O.C. Correction 2
+occupation or profession, including any kind of deductions before take-home pay is received:
+
+a. Cash compensation.
+
+1. Salary.
+
+2. Wages.
+
+3. Bonuses.
+
+4. Incentive pay.
+
+5. Overtime pay.
+
+6. Commissions.
+
+7. Severance pay.
+
+8. Reimbursements for expenses over amount actually incurred.
+
+b. Non-cash compensation.
+
+1. Value of personal use of company-owned vehicle.
+
+2. Value of personal use of clubs.
+
+3. Cost of more than $50,000.00 group life insurance.
+
+4. Non-de-minimis awards in excess of $100.00.
+
+The terms "gross receipts" and "compensation" also include the amount which an employee elects to defer pursuant to a salary reduction agreement under a retirement plan or deferral arrangement (including but not limited to 26 USC 401(k) or 403(b) plans, but not section 125 cafeteria plans).
+
+(2) The terms "gross receipts" and "compensation" do not include the items as outlined in section 3A-2-3(a).
+
+*Licensee* means and includes any person required to file a return or to pay a license fee under this chapter.
+
+*Notice of appeal* means any written notice sufficient to identify the name of the taxpayer or other party appealing, the specific matter appealed from, the basis for that appeal, and the relief sought.
+
+*Person* means any natural person. Whenever the term "person" is used in any clause prescribing and imposing a penalty in the nature of a fine or imprisonment, the term as applied to a partnership or other form of unincorporated enterprise, means the partners or members thereof, and as applied to corporations means the officers and directors thereof.
+
+*Petition for refund* means a written request for a refund of tax previously paid, including in the form of an amended return. Unless otherwise provided by law, such request shall include sufficient information to identify the amount of tax overpaid, the taxpayer, the period included, the reasons for the refund and sufficient documentation as required by the director of finance.
+
+*Petition for review* means a written document filed with the department in response to a preliminary assessment in which the taxpayer sets forth reasonably specific objections for the preliminary assessment.
+
+*Preliminary assessment* means the preliminary notice of value or underpayment of any tax administered by the department.
+
+*Private auditing or collecting firm* means any person in the business of collecting, through contract or otherwise, local occupational license fees for the city, or auditing any taxpayer, through the examination of books and records, for the city.
+
+*Reasonable cause* includes, but not be limited to, those instances in which the taxpayer has acted in good faith. The burden of proving reasonable cause shall be on the taxpayer.
+
+*Return* means any report, document, or other statement required to be filed with the department for the purpose of paying, reporting, or determining the proper amount of value or tax due.
+
+*Tax* means any amount, including applicable penalty and interest, levied or assessed against a taxpayer and which the department is required or authorized to administer under the provisions of state law.
+
+*Taxpayer* means any person subject to or liable for taxes herein levied; any person required to file a return with respect to, or to pay, or withhold and remit the tax herein levied or to report any information or value to the department; or its designee; or any person required to
+
+O.C. Correction 2
+obtain or holding any interest in any license issued by the department, or its designee, or any person that may be affected by any act or refusal to act by the department, or its designee, or to keep any records required by this chapter.
+
+*Taxpayer’s authorized representative* means any individual with written authority or power of attorney to represent a taxpayer before the department; provided, however, that nothing herein shall be construed as entitling any such individual who is not a licensed attorney to engage in the practice of law.
+
+*Taxpayers’ Bill of Rights Pamphlet* means a written pamphlet to be distributed by the department to all taxpayers whose books and records are being examined by the department, at or before the commencement of an examination, explaining in simple and nontechnical terms, the role of the department and the rights of the taxpayer whose books and records are being examined by the department during the examination and which shall be promptly revised from time to time to reflect any changes in the applicable law or rules.
+
+*Trade, occupation and profession* means and includes the doing of any kind of work, the rendering of any kind of personal services, or the holding of any kind of position or job within the city, by any clerk, laborer, tradesman, manager, official, professional or other employee, including any nonresident of the city who is employed by any employer as defined in this section, where the relationship between the individual performing the services and the person for whom such services are rendered is, as to those services, the legal relationship of employer and employee, including also a partner of a firm or an officer of a firm or corporation, if such partner or officer receives a salary for his or her personal services rendered in the business of such firm or corporation, but they shall not mean or include domestic servants employed in private homes or businesses, professions or occupations for which a business license fee is required to be paid under the city’s general license code. The term “trade, occupation and profession” also means and includes the holding of any kind of office or position, either by election or appointment, by any federal, state, county or city officer or employee where the services of such official or employee are rendered within the city.
+
+(Ord. No. 97-184, § 1(art. I, § 1), 12-23-1997; Ord. No. 00-208, § 1, 12-12-2000; Ord. No. 02-174, § 1, 12-10-2002; Ord. No. 02-185, § 1, 12-17-2002)
+
+Sec. 3A-2-2. Persons taxed; person liable; applicability.
+
+(a) License fee is imposed upon any person who engages in or follows any trade, occupation or profession within the city when the relationship between the individual performing the services and the person for whom such services are rendered is the legal relationship of employer and employee. This includes both residents and nonresidents, an officer or partner of a corporation or firm if such officer or partner receives a salary for his or her personal services rendered in the business of such corporation, and governmental employees performing services within the city.
+
+(b) It shall be unlawful for any person to engage in or follow any trade, occupation or profession, as defined in section 3A-2-1, within the city without paying occupational license fees for the privilege of engaging in or following such trade, occupation, or profession, which occupational license fees shall be measured by one percent of the gross receipts of each such person.
+
+(Ord. No. 97-184, § 1(art. I, § 2), 12-23-1997; Ord. No. 98-173, 11-10-1998)
+
+Sec. 3A-2-3. Exemptions.
+
+(a) *Items exempt from tax.* The terms “gross receipts” and “compensation” do not include the following items:
+
+(1) Employer paid insurance.
+
+(2) Educational assistance.
+
+(3) Employee discounts.
+
+(4) Stock options.
+
+(5) Stock grants subject to a substantial risk of forfeiture under 26 USC 83.
+
+O.C. Correction 2
+(6) Distributions from qualified pension, profit sharing, thrift, stock bonus, and other deferred compensation plans qualified under 26 USC 401(a).
+
+(7) Distributions from nonqualified deferred compensation plans.
+
+(8) Section 125, cafeteria plans.
+
+(9) Dependent child care assistance.
+
+(10) Payment of parking by employer.
+
+(11) Students grant/scholarships.
+
+(12) Death benefits.
+
+(13) Unemployment compensation.
+
+(14) Expenses incurred in moving.
+
+(15) Employer contributions to nonqualified deferred compensation plans.
+
+(16) Employer contributions to qualified pension, profit sharing, thrift, stock bonus and other deferred compensation plans qualified under 26 USC 401(a).
+
+(17) Strike benefits.
+
+(18) Workmen's compensation.
+
+(19) Actual expenses incurred in the employer's behalf.
+
+(b) Persons exempt from occupational license fee. Gross receipts and compensation earned by domestic servants shall be exempt from the occupational license fee imposed by this chapter.
+
+(c) Special. Special exemptions from the taxes imposed by this chapter are allowed in all other instances where the occupation taxes levied under this chapter are exempted under any other provision of the Code of Ala. 1975.
+
+(Ord. No. 97-184, § 1(art. I, § 3), 12-23-1997; Ord. No. 02-174, § 1, 12-10-2002)
+
+Sec. 3A-2-36. Items of gross receipts and compensation.
+
+Section 3A-2-1 defines the terms "gross receipts" and "compensation," as having the same meaning, which terms include but are not limited to the "total of the following items which a person receives from or is entitled to receive from or be given credit for by his or her employer for any work done or personal services rendered in any trade, occupation, or profession . . . ." The determination whether an item constitutes gross receipts and compensation is to be made without consideration of where or when the payment, entitlement or credit is to be made or received and without consideration of who is the payor or obligor. Pursuant to section 3A-2-1, the following items of gross receipts and compensation earned by an employee are subject to the license fee:
+
+(1) Salaries. Salaries, bonuses, overtime pay or incentive payments earned by a person, whether received directly or through an agent:
+
+a. As an official or employee, or both, of a corporation;
+
+b. As an official or employee (as distinguished from a partner or member) of a partnership or other association;
+
+c. As an employee (as distinguished from the proprietor) of a business conducted by an individual owner;
+
+d. As an official or employee (whether elected or appointed, enlisted or commissioned) of a governmental agency; or
+
+e. An official or employee of any other entity.
+
+(2) Wages. Wages, bonuses, overtime pay or incentive payments earned by a person, whether received directly or through an agent:
+
+a. Whether based upon hourly, daily, weekly, semimonthly, monthly, annual, unit of production or piecemeal rates; and
+
+b. Whether paid by an individual, nonprofit association, corporation, partnership, fiduciary, governmental agency or any business or other entity.
+
+(3) Commissions. Commissions earned by an employee from his or her employer whether received directly or through an agent, for personal services rendered regardless of how such commissions are computed, including any amounts paid by the employer and received by the employee as a drawing account exceeding the commissions earned.
+
+(4) Fees. Fees earned by an employee, whether received directly or through an agent, for personal services rendered regardless of how computed.
+
+(5) Vacation pay, sick pay, holiday payments, etc. Vacation pay, sick pay, and holiday payments received by an employee during periods of absence from work; payments for accrued, unused vacation, sick or holiday days received by an employee regardless whether such payments are received during periods of absence from work or not.
+
+(6) Employee elective contributions to qualified and non-qualified deferred compensation plans. Amounts earned by an
+
+O.C. Correction 2
+employee and which said employee has elected to defer receipt of from his or her employer pursuant to a cash or deferred arrangement election by the employee or a salary reduction agreement between the employer and the employee. This would include elective deferrals under plans such as section 401(k) plans, section 403(b) plans and similar plans which allow for a salary reduction.
+
+(7) Non-cash fringe benefits. Non-cash fringe benefits received by an employee from his or her employer not excluded under section 3A-2-37 and having a value of $100.00 or more including the fair market value of property or services received as compensation by an employee and paid by the employer where such compensation is not in the ordinary course of business. Non-cash fringe benefits may be valued for purposes of the imposition of the license fee using any reasonable method or any reasonable basis consistently applied by the employer including the use of valuation methods for federal income tax reporting purposes.
+
+(8) Severance and separation payments. Payments made by an employer to an employee, whether at the time of separation or following separation from service with the employer to the extent that said payments represent vacation pay, sick pay, severance pay, early retirement buy-outs and other benefits accrued pursuant to any employer and employee relationship if such benefits would be subject to the occupational license fee if they were paid to the active employee. Included are payments which are made in lieu of any payment which the employer is obligated to make to or on behalf of the employee arising from the employment of the employee, to the extent that such payments would be subject to the occupational license fee if they were made to an active employee.
+
+(9) Expense accounts. Allowances and reimbursements paid by an employer to an employee for expenses incurred by the
+
+employee in the trade or business of the employer, which sums are not accounted for by the employee to the employer as ordinary and necessary trade or business expenses of the employer.
+
+(10) Non-de minimis awards in excess of $100.00. Non-de minimis awards in excess of $100.00 received by an employee from his or her employer whether received directly or through an agent of the employer.
+
+(11) Insurance premiums paid by the employer for group term life insurance coverage in excess of $50,000.00. The value of group term life insurance the employer provides to an employee for coverage over $50,000.00. The employer may use a valuation method used for federal income tax reporting purposes.
+
+(12) Imputed income on personal use of automobile. The value of the personal use by an employee of an employer-provided automobile. The value of personal use of automobiles may be determined by using any reasonable method consistently applied by the employer including the use of valuation methods used for federal income tax reporting purposes.
+
+(13) Country club dues/memberships. The value of the personal use by an employee of country club dues/memberships paid for by the employer or reimbursed by the employer. The personal use of country club and similar memberships may be valued for purposes of the imposition of the license fee using any reasonable method or any reasonable base consistently applied by the employer including the use of valuation methods for federal income tax reporting purposes.
+
+(14) Other items of gross receipts and compensation. All other forms of consideration having monetary value, earned by an employee, due from an employer for the performance of any activity subject to the
+
+O.C. Correction 2
+license fee and not expressly exempt under section 3A-2-3(a) or herein (see sections 3A-2-37 and 3A-2-40).
+
+(Ord. No. 97-184, § 1(art. II, § 6), 12-23-1997; Ord. No. 98-173, 11-10-1998)
+
+Sec. 3A-2-37. Items not constituting gross receipts and compensation.
+
+The following items of payment and benefits from or on behalf of an employer to or for the credit of an employee are not considered gross receipts and compensation under this chapter:
+
+(1) *Unemployment compensation.* Unemployment compensation payments made by any governmental agency.
+
+(2) *Death benefits.* Death benefits payable to the beneficiary of an employee or to his or her estate, whether payable in a single sum or otherwise.
+
+(3) *Workmen’s compensation.* Amounts received under the Workmen’s Compensation Act as compensation for a disability sustained during the course of employment, together with any amount of damages received by suit or agreement on account of such disability.
+
+(4) *Allowances and reimbursements for expenses.* Allowances and reimbursements paid by an employer to an employee for expenses actually incurred by the employee in the trade or business of the employer, which sums are accounted for by the employee to the employer as ordinary and necessary trade or business expenses of the employer.
+
+(5) *Strike benefits.* Strike pay benefits paid from a fund which is established and/or replenished, in whole or in part, from the employee’s wages.
+
+(6) *Employer contributions to employee welfare benefit plans.* Employer’s contributions for life, health and accident, disability and similar welfare benefit plans whether the plans are insured, self-insured or otherwise.
+
+(7) *Amounts paid under qualified and non-qualified deferred compensation plans.*
+
+Amounts paid under qualified and non-qualified deferred compensation plans at withdrawal.
+
+(8) *Student grants.* Stipends, honorariums, grants and other payments made to students to the extent such payments are conditioned only upon the recipient’s pursuit of studies and/or participation in athletic or other intercollegiate competition, and scholarships and other non-cash fringe benefits received by duly registered students from the school, college or university in which they are enrolled. To the extent that such payments are made for services rendered by the student and an employer-employee relationship exists between the payor and the student, the payments are included in gross receipts and compensation.
+
+(9) *Exemptions afforded by treaty.* Any wages, salaries or other compensation paid to a foreign national to the extent that such payments are exempt from state and local taxation by a treaty of the United States.
+
+(10) *Employer contributions to qualified and non-qualified deferred compensation plans not arising from employee election.* Contributions to qualified and non-qualified deferred compensation plans by employers, other than contributions as provided in section 3A-2-36(6).
+
+(11) *Flexible benefit plan payments.* Payments by employers to cafeteria plans, flexible benefit plans, flex plans or plans of similar import, which provide the opportunity for employees to elect to reduce their wages for federal income tax purposes and contribute such amount to such plans to pay for welfare benefits such as medical insurance or expenses, dependent care expenses, group disability insurance, etc., not otherwise paid for by the employer.
+
+(12) *Stock options, stock grants and bargain stock purchases from employer.* Employer granted stock options, stock grants and
+
+O.C. Correction 2
+bargain stock purchases shall not be included in the gross receipts of said employee at the time of grant nor at the time of exercise or at any other time including stock grants subject to a substantial risk of forfeiture under 26 USC 83.
+
+(13) Moving expenses. Allowances and reimbursements paid by an employer to an employee for expenses incurred in moving to the location of the employer.
+
+(14) Payment of parking by employer. Parking (i) paid or provided by the employer for the benefit of the employee or (ii) reimbursement by the employer for the benefit of the employee or (iii) reimbursement by the employer of parking expenses actually incurred by the employee.
+
+(15) Dependent child care assistance. Dependent child care expenses paid by the employer for the benefit of the employee, reimbursed by the employer or employer-provided dependent child care services.
+
+(16) Employee discounts. Discounts provided by an employer to employees on the selling price of property or services offered for sale to customers in the normal business of the employer.
+
+(17) Educational assistance payments. Educational assistance provided by the employer to an employee under an employer-provided educational assistance program.
+
+(18) Distributions from qualified pension and unqualified compensation plans. Amounts paid from retirement plans or similar arrangements including amounts from pension plans, profit sharing plans, stock bonus plans, or employee stock ownership plans whether or not such plans are qualified deferred compensation plans pursuant to 26 USC 401(a) or non-qualified deferred compensation plans or arrangements.
+
+(19) Employee achievement awards in excess of $100.00. Employee achievement awards in excess of $100.00 received by an employee from his or her employer whether received directly or through an agent of the employer that are not taxable under 26 USC 74 shall not be taxable.
+
+(Ord. No. 97-184, § 1(art. II, § 7), 12-23-1997)
