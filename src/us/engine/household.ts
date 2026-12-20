@@ -28,6 +28,7 @@ import {
 import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { lakeGap, pensionGap, unknownIndianaPension } from "./state/base/regions/mw/indiana.ts";
 import { type KansasClaim, ksClaimSchema } from "./state/ks/homestead.ts";
+import { kansasPaymentGap } from "./state/ks/refunds.ts";
 import { moBillFullyRefundable } from "./state/mo/property-credit.ts";
 import { withPaWorkers } from "./state/northeast.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
@@ -205,7 +206,7 @@ function calculateBar(
           filingUnit.adults.some(a => a.age >= number(seniorProgram.params, "transfer-age", "years")))
       : filingUnit.adults.some(a => a.age > freezeAge);
   const raw = resolveJurisdictionInputs({ scenario, quantities, data });
-  // Line 4 and prior refund history do not identify a different parcel.
+  // Receipt and refund history alone leave the example household's other assumptions intact.
   const {
     federalEitcReceived = filingUnit.ksFederalEitcReceived,
     priorYearRefundAwarded,
@@ -213,7 +214,7 @@ function calculateBar(
     ...ksFacts
   } = ksHomestead ?? {};
   if (ksHomestead && Object.values(ksFacts).some(value => value !== undefined)) {
-    raw.ksHomestead = ksFacts;
+    raw.ksHomestead = Object.fromEntries(Object.entries(ksFacts).filter(([, value]) => value !== undefined));
     const advance = ksFacts.refundAdvance;
     const bill = raw.annualOwnerTax;
     if (advance && scenario.tenure === "owner" && !raw.propertyReliefAlreadyIncluded && bill.status === "available") {
@@ -232,7 +233,7 @@ function calculateBar(
   }
   const fullyRefundable =
     jurisdiction === "US-MO" && seniorProgram && moBillFullyRefundable(scenario, raw, seniorProgram);
-  const resolved = resolveSeniorProperty(
+  let resolved = resolveSeniorProperty(
     scenario,
     data,
     fullyRefundable ? { ...raw, propertyReliefAlreadyIncluded: true } : raw,
@@ -244,6 +245,13 @@ function calculateBar(
     if (priorYearRefundAwarded !== undefined) history.priorYearRefundAwarded = priorYearRefundAwarded;
     if (priorYearRefundReceived !== undefined) history.priorYearRefundReceived = priorYearRefundReceived;
     if (Object.keys(history).length) resolved.ksHomestead = { ...resolved.ksHomestead, ...history };
+    const gap = kansasPaymentGap(resolved);
+    if (gap)
+      resolved = {
+        ...raw,
+        ksHomestead: { ...raw.ksHomestead, ...history },
+        annualOwnerTax: { status: "missing", unit: "USD/year", ...gap },
+      };
   }
   const lines = [...calculateDefaultTaxes({ scenario, quantities, inputs: resolved, federal: federalData, data })];
   const sales = lines.find(line => line.category === "sales");

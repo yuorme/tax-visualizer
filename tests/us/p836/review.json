@@ -9,6 +9,6 @@
   "railroad": [955, 1020],
   "blind": 969,
   "early": { "US-AR": 9678, "US-MS": 9570 },
-  "immaterial": { "US-AL": 9706.23, "US-AR": 8220.5 },
-  "grossSpread": { "US-AL": 11.4, "US-AR": 12.16, "US-MS": 11.4 }
+  "immaterial": { "US-AL": 9707.08, "US-AR": 8220.5 },
+  "grossSpread": { "US-AL": 12.4, "US-AR": 12.16, "US-MS": 11.4 }
 }
