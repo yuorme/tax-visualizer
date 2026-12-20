@@ -1,0 +1,1280 @@
+{
+  "year": 2026,
+  "state": "ME",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "supplement.csv",
+  "hand": "hand.csv",
+  "facts": [
+    {
+      "profile": "hoh-child-care",
+      "claim": {
+        "tenure": "owner",
+        "jurisdiction": "US-ME",
+        "filingUnit": {
+          "meCareProviderExpenses": {
+            "regular": 6000,
+            "star5": 0
+          },
+          "meAdultCareExpenses": []
+        }
+      },
+      "source": {
+        "file": "p669-me-child-worksheet.txt",
+        "line": "Otherwise, use only column A"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 700,
+        "derivation": "Full-year example. All Form 2441 line 2(d) payments go to regular providers. No separately qualifying adult bills."
+      }
+    },
+    {
+      "profile": "hoh-child-care",
+      "claim": {
+        "tenure": "renter",
+        "jurisdiction": "US-ME",
+        "filingUnit": {
+          "meCareProviderExpenses": {
+            "regular": 6000,
+            "star5": 0
+          },
+          "meAdultCareExpenses": []
+        }
+      },
+      "source": {
+        "file": "p669-me-child-worksheet.txt",
+        "line": "Otherwise, use only column A"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 700,
+        "derivation": "Full-year example. All Form 2441 line 2(d) payments go to regular providers. No separately qualifying adult bills."
+      }
+    },
+    {
+      "profile": "mfj-child-care",
+      "claim": {
+        "tenure": "owner",
+        "jurisdiction": "US-ME",
+        "filingUnit": {
+          "meCareProviderExpenses": {
+            "regular": 12000,
+            "star5": 0
+          },
+          "meAdultCareExpenses": []
+        }
+      },
+      "source": {
+        "file": "p669-me-child-worksheet.txt",
+        "line": "Otherwise, use only column A"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 700,
+        "derivation": "Full-year example. All Form 2441 line 2(d) payments go to regular providers. No separately qualifying adult bills."
+      }
+    },
+    {
+      "profile": "mfj-child-care",
+      "claim": {
+        "tenure": "renter",
+        "jurisdiction": "US-ME",
+        "filingUnit": {
+          "meCareProviderExpenses": {
+            "regular": 12000,
+            "star5": 0
+          },
+          "meAdultCareExpenses": []
+        }
+      },
+      "source": {
+        "file": "p669-me-child-worksheet.txt",
+        "line": "Otherwise, use only column A"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 700,
+        "derivation": "Full-year example. All Form 2441 line 2(d) payments go to regular providers. No separately qualifying adult bills."
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Maine | 4 | 5.50%",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "2025 cell divided by heading rate, including Maryland home"
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Maine | 5.50%",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Apply 2026 combined rate to proxy spending"
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-ne-me-sales-law.txt",
+      "line": "after October 1, 2019, the rate of tax is 5.5%"
+    },
+    {
+      "fields": [
+        "sales",
+        "state-income",
+        "state-payment",
+        "me-before",
+        "me-deduction",
+        "me-exemption",
+        "review-net",
+        "me-pfml",
+        "review-leave",
+        "me-agi",
+        "me-taxable"
+      ],
+      "file": "p4-fed-kff.txt",
+      "line": "$1,672 for single",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Single or family worker payment once"
+      }
+    },
+    {
+      "fields": ["sales", "federal-income", "me-pfml", "review-leave", "federal-agi", "federal-taxable"],
+      "file": "p4-fed-model-defaults.txt",
+      "line": "one qualifying employer Section 125 plan"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US23|1820771800",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "ACS aggregate levy over aggregate value times median"
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US24|445800",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "Comparison uses Maryland home quantities"
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p838-me-home.txt",
+      "line": "1-B. Additional exemption",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "Launch parcel net of both homestead amounts at 15 mills"
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p838-me-deferral.txt",
+      "line": "Deferral of tax on homestead"
+    },
+    {
+      "fields": ["property"],
+      "file": "p838-me-stabilization.txt",
+      "line": "Eligible homestead"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Maine |",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "2024 passenger miles per driver, one per adult"
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Maine |",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "2024 passenger miles per driver, one per adult"
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Maine |",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "2024 passenger miles per driver, one per adult"
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "13,261",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Distance-weighted 2023 efficiency"
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "3.785 411 784"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "A28=Maine",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "E4 and D28 at uniform daily mileage"
+      }
+    },
+    {
+      "fields": ["sales", "state_gasoline"],
+      "file": "p736-me-fuel.txt",
+      "line": "Motor fuels upon which a tax"
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p4-ne-fix-me-local-zero.txt",
+      "line": "sales or income taxes in Maine.",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Carry OPLA local restriction"
+      }
+    },
+    {
+      "fields": ["me-pfml", "review-leave"],
+      "file": "p4-ne-me-pfml-2026.txt",
+      "line": "total subject wages",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Full permitted worker charge on Maine UI wages"
+      }
+    },
+    {
+      "fields": ["me-pfml", "review-leave"],
+      "file": "p4-ne-me-pfml-examples-2026.txt",
+      "line": "$184,500 is used above"
+    },
+    {
+      "fields": ["me-pfml", "review-leave"],
+      "file": "p736-me-ui.txt",
+      "line": "deductions from employee earnings"
+    },
+    {
+      "fields": ["me-pfml", "review-leave"],
+      "file": "p736-me-wages.txt",
+      "line": "if exempted under FUTA"
+    },
+    {
+      "fields": ["me-pfml", "review-leave"],
+      "file": "p736-me-futa.txt",
+      "line": "under a cafeteria plan"
+    },
+    {
+      "fields": ["me-pfml", "review-leave"],
+      "file": "p736-me-law.txt",
+      "line": "Medical or hospitalization expenses"
+    },
+    {
+      "fields": [
+        "me-pfml",
+        "review-leave",
+        "federal-social-security",
+        "federal-medicare",
+        "federal-additional-medicare"
+      ],
+      "file": "p4-fed-irs-fringe.txt",
+      "line": "Accident and health benefits"
+    },
+    {
+      "fields": [
+        "me-pfml",
+        "review-leave",
+        "federal-social-security",
+        "federal-medicare",
+        "federal-additional-medicare"
+      ],
+      "file": "p4-fed-irs-401k-treatment.txt",
+      "line": "as wages subject to federal unemployment taxes"
+    },
+    {
+      "fields": ["me-other-worker"],
+      "file": "p4-mw-ui-financing.txt",
+      "line": "Only Alaska, New Jersey, and Pennsylvania"
+    },
+    {
+      "fields": ["me-other-worker"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "six states operate TDI programs"
+    },
+    {
+      "fields": ["federal-social-security", "federal-medicare", "federal-additional-medicare"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "$184,500"
+    },
+    {
+      "fields": ["federal-social-security", "federal-medicare", "federal-additional-medicare"],
+      "file": "p736-irs-8959.txt",
+      "line": "0.9% Additional Medicare Tax"
+    },
+    {
+      "fields": [
+        "state-income",
+        "state-payment",
+        "me-before",
+        "me-deduction",
+        "me-exemption",
+        "review-net",
+        "me-agi",
+        "me-taxable"
+      ],
+      "file": "p4-ne-me-rates-2026.txt",
+      "line": "Personal Exemption: $5,300"
+    },
+    {
+      "fields": [
+        "state-income",
+        "state-payment",
+        "me-before",
+        "me-deduction",
+        "me-exemption",
+        "review-net",
+        "me-agi",
+        "me-taxable"
+      ],
+      "file": "p4-ne-me-exemption-phaseout-2026.txt",
+      "line": "$409,150"
+    },
+    {
+      "fields": [
+        "state-income",
+        "state-payment",
+        "me-before",
+        "me-deduction",
+        "me-exemption",
+        "review-net",
+        "me-agi",
+        "me-taxable"
+      ],
+      "file": "p4-ne-me-phaseout-2026.txt",
+      "line": "$102,250"
+    },
+    {
+      "fields": [
+        "state-income",
+        "state-payment",
+        "me-before",
+        "me-deduction",
+        "me-exemption",
+        "review-net",
+        "me-agi",
+        "me-taxable"
+      ],
+      "file": "p736-me-item.txt",
+      "line": "State and local real estate taxes",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Schedule 2 sequence pending 2026 forms"
+      }
+    },
+    {
+      "fields": [
+        "state-income",
+        "state-payment",
+        "me-before",
+        "me-deduction",
+        "me-exemption",
+        "review-net",
+        "me-agi",
+        "me-taxable"
+      ],
+      "file": "p4-ne-me-estimated-2026.txt",
+      "line": "$49,824"
+    },
+    {
+      "fields": [
+        "state-income",
+        "state-payment",
+        "me-before",
+        "me-deduction",
+        "me-exemption",
+        "review-net",
+        "me-agi",
+        "me-taxable"
+      ],
+      "file": "p838-me-mod.txt",
+      "line": "$250,000"
+    },
+    {
+      "fields": [
+        "state-income",
+        "state-payment",
+        "me-before",
+        "me-deduction",
+        "me-exemption",
+        "review-net",
+        "me-agi",
+        "me-taxable"
+      ],
+      "file": "p838-me-pension.txt",
+      "line": "P4. Subtract line P3",
+      "estimate": {
+        "estimated": true,
+        "issue": 696,
+        "derivation": "Schedule 1S P1 through P10 with indexed thresholds"
+      }
+    },
+    {
+      "fields": [
+        "state-income",
+        "state-payment",
+        "me-before",
+        "me-deduction",
+        "me-exemption",
+        "review-net",
+        "state-refund",
+        "review-refund",
+        "me-agi",
+        "me-taxable"
+      ],
+      "file": "p4-ne-fix-me-index-law.txt",
+      "line": "Dependent exemption tax credit amount",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "C-CPI-U ratios rounded down under section 5403"
+      }
+    },
+    {
+      "fields": [
+        "state-income",
+        "state-payment",
+        "me-before",
+        "me-deduction",
+        "me-exemption",
+        "review-net",
+        "state-refund",
+        "review-refund",
+        "me-agi",
+        "me-taxable"
+      ],
+      "file": "p4-ne-fix-bls-api.txt",
+      "line": "SUUR0000SA0",
+      "estimate": {
+        "estimated": true,
+        "issue": 696,
+        "derivation": "Twelve-month June means for 2023 through 2025"
+      }
+    },
+    {
+      "fields": ["me-property-fairness", "state-refund", "review-refund"],
+      "file": "p4-ne-me-property-law.txt",
+      "line": "2-D. Credit in 2022 and after"
+    },
+    {
+      "fields": ["me-property-fairness", "state-refund", "review-refund"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US23|1329",
+      "estimate": {
+        "estimated": true,
+        "issue": 794,
+        "derivation": "Twelve months, utilities unknown"
+      }
+    },
+    {
+      "fields": ["me-sales-fairness", "me-property-fairness", "state-refund", "review-refund"],
+      "file": "p4-ne-me-fairness-2025.txt",
+      "line": "Multiply line 3 by 4%",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Lines 2 through 16 and indexed sales schedule"
+      }
+    },
+    {
+      "fields": ["me-sales-fairness", "state-refund", "review-refund"],
+      "file": "p4-ne-fix-me-sales-credit-law.txt",
+      "line": "$15 for every $750"
+    },
+    {
+      "fields": ["me-dependent-credit", "state-refund", "review-refund"],
+      "file": "p4-ne-me-dependent-law.txt",
+      "line": "under 6 years of age"
+    },
+    {
+      "fields": ["me-earned-income", "state-refund", "review-refund"],
+      "file": "p4-ne-me-eitc-2025.txt",
+      "line": "equal to 25%",
+      "estimate": {
+        "estimated": true,
+        "issue": 736,
+        "derivation": "Carry resident percentage and rounding"
+      }
+    },
+    {
+      "fields": [
+        "me-child-dependent-care-refundable",
+        "me-child-dependent-care-nonrefundable",
+        "state-refund",
+        "review-refund",
+        "review-net"
+      ],
+      "file": "p669-me-child-worksheet.txt",
+      "line": "line 2a, column A by 25%",
+      "estimate": {
+        "estimated": true,
+        "issue": 700,
+        "derivation": "Columns A and B, lines 1 through 6"
+      }
+    },
+    {
+      "fields": [
+        "me-child-dependent-care-refundable",
+        "me-child-dependent-care-nonrefundable",
+        "state-refund",
+        "review-refund",
+        "review-net"
+      ],
+      "file": "p4-ne-fix-me-care-law.txt",
+      "line": "doubles in amount"
+    },
+    {
+      "fields": [
+        "me-adult-dependent-care-refundable",
+        "me-adult-dependent-care-nonrefundable",
+        "state-refund",
+        "review-refund",
+        "review-net"
+      ],
+      "file": "p4-ne-fix-me-adult-care-law.txt",
+      "line": "refund of up to $500"
+    },
+    {
+      "fields": [
+        "me-adult-dependent-care-refundable",
+        "me-adult-dependent-care-nonrefundable",
+        "state-refund",
+        "review-refund",
+        "review-net"
+      ],
+      "file": "p4-ne-r2-me-adult-care-worksheet.txt",
+      "line": "Refundable adult dependent care credit",
+      "estimate": {
+        "estimated": true,
+        "issue": 700,
+        "derivation": "Column C outside federal line 3"
+      }
+    },
+    {
+      "fields": ["state-refund", "review-refund", "review-net"],
+      "file": "p669-me-code.txt",
+      "line": "as of December 31, 2025"
+    },
+    {
+      "fields": ["state-refund", "review-refund", "review-net"],
+      "file": "p4-ne-me-forms-2026.txt",
+      "line": "Adjustments to Tax / Child Care Credit Worksheet"
+    },
+    {
+      "fields": ["federal-income", "state-refund", "review-refund", "federal-agi", "federal-taxable"],
+      "file": "p791-irs-915.txt",
+      "line": "Worksheet 1"
+    },
+    {
+      "fields": ["federal-income", "state-refund", "review-refund", "federal-agi", "federal-taxable", "federal-eic"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$17,966 plus 24%"
+    },
+    {
+      "fields": ["federal-income", "state-refund", "review-refund", "federal-agi", "federal-taxable", "federal-care"],
+      "file": "p672-tax-table.txt",
+      "line": "10,350 10,400 1,038"
+    },
+    {
+      "fields": ["federal-income", "state-refund", "review-refund", "federal-agi", "federal-taxable"],
+      "file": "p672-schedule-1a.txt",
+      "line": "Subtract line 40 from $6,000"
+    },
+    {
+      "fields": ["federal-income", "state-refund", "review-refund", "federal-agi", "federal-taxable"],
+      "file": "p4-fed-irs-ctc.txt",
+      "line": "Multiply line 4 by $2,200"
+    },
+    {
+      "fields": ["federal-income", "state-refund", "review-refund", "federal-agi", "federal-taxable"],
+      "file": "p4-fed-irs-savers.txt",
+      "line": "$60,375 $80,500"
+    },
+    {
+      "fields": ["federal-income", "state-refund", "review-refund", "federal-agi", "federal-taxable"],
+      "file": "p4-fed-usc-213.txt",
+      "line": "7.5 percent of adjusted gross income"
+    },
+    {
+      "fields": ["federal-income", "state-refund", "review-refund", "federal-agi", "federal-taxable"],
+      "file": "p4-fed-usc-170.txt",
+      "line": "0.5-percent floor"
+    },
+    {
+      "fields": ["federal-income", "state-refund", "review-refund", "federal-agi", "federal-taxable"],
+      "file": "p4-fed-usc-163.txt",
+      "line": "any qualified residence interest"
+    },
+    {
+      "fields": ["federal-income", "state-refund", "review-refund", "federal-agi", "federal-taxable"],
+      "file": "p4-fed-usc-55.txt",
+      "line": "26 percent of so much"
+    },
+    {
+      "fields": ["federal-income", "state-refund", "review-refund", "federal-agi", "federal-taxable"],
+      "file": "p4-fed-irs-salt-correction.txt",
+      "line": "$40,400"
+    },
+    {
+      "fields": ["federal-income", "state-refund", "review-refund", "federal-agi", "federal-taxable"],
+      "file": "p414-mn-paid-leave-federal.txt",
+      "line": "Employer Pick-Up of Employee Contributions"
+    },
+    {
+      "fields": ["federal-income", "state-refund", "review-refund", "federal-agi", "federal-taxable", "federal-eic"],
+      "file": "p736-nm-eic.txt",
+      "line": "34,500 34,550 0 2,728"
+    },
+    {
+      "fields": ["federal-income", "state-refund", "review-refund", "federal-agi", "federal-taxable", "federal-eic"],
+      "file": "p736-vt-eic.txt",
+      "line": "42,000 42,050 0 1,529"
+    },
+    {
+      "fields": ["federal-income", "state-refund", "review-refund", "federal-agi", "federal-taxable", "federal-eic"],
+      "file": "p4-fed-usc-32.txt",
+      "line": "1 qualifying child | 34 | 15.98"
+    },
+    {
+      "fields": ["federal-income", "state-refund", "review-refund", "federal-agi", "federal-taxable", "federal-care"],
+      "file": "p4-fed-usc-21.txt",
+      "line": "reduced (but not below 35 percent)"
+    },
+    {
+      "fields": ["federal-income", "state-refund", "review-refund", "federal-agi", "federal-taxable", "federal-care"],
+      "file": "p736-ok-tables.txt",
+      "line": "Line 10 Credit Limit Worksheet"
+    },
+    {
+      "fields": ["federal-income", "state-refund", "review-refund", "federal-agi", "federal-taxable", "federal-care"],
+      "file": "p736-md-returns.txt",
+      "line": "Married filing jointly     43,000    150,000     .35"
+    },
+    {
+      "fields": ["me-child-dependent-care-refundable", "me-child-dependent-care-nonrefundable"],
+      "file": "p669-me-quality-law.txt",
+      "line": "meets minimum licensing standards"
+    },
+    {
+      "fields": ["column-total"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Maryland |",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Passenger miles per driver for the Maryland home",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["column-total"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Maryland |",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Passenger miles per driver for the Maryland home",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["column-total"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Maryland |",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Passenger miles per driver for the Maryland home",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["column-total"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Maryland | 4 | 6.00%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Maryland spending band repriced at Maine's rate",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["column-total"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US24|445800",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Maryland value or rental proxy",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["column-total"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US24|1822",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Twelve months at gross rent less utilities allowance",
+        "issue": 794
+      }
+    },
+    {
+      "fields": [
+        "edit-taxable-spending",
+        "edit-charitable-gifts",
+        "edit-medical-expenses",
+        "edit-driving-distance",
+        "edit-no-gasoline",
+        "edit-home-value",
+        "edit-mortgage-interest",
+        "edit-sales-rate",
+        "edit-county-rate",
+        "edit-city-rate",
+        "edit-property-bill",
+        "edit-property-bill-before-relief",
+        "edit-health-premium",
+        "edit-traditional-401k",
+        "edit-roth-401k",
+        "edit-rent",
+        "edit-housing-subsidy",
+        "edit-premium-payer",
+        "column-total"
+      ],
+      "file": "p4-ne-me-rates-2026.txt",
+      "line": "Maine Individual Income Tax Rate Computation",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Reprice each complete signed worksheet using the same line sources, substituting just the specified editor or Maryland home inputs",
+        "issue": 736
+      }
+    }
+  ],
+  "probes": [
+    {
+      "id": "ME/single/owner",
+      "source": {
+        "file": "p4-ne-me-rates-2026.txt",
+        "line": "$27,400 but less than $64,850"
+      },
+      "calculation": "4819.3599 + 1995.8350 + 3616.3359 + 845.7560 + (60000 - 1672) * 0.005 + 546 + 3327.9509 + 88.1723 + 150.7171",
+      "signedUSD": 15681.7671
+    }
+  ],
+  "findings": [
+    {
+      "id": "ME/single/owner",
+      "view": "aligned",
+      "line": "employee_state_payroll_tax",
+      "replacement": "review-leave",
+      "finding": "me-leave",
+      "modeled": 300,
+      "publisher": {
+        "file": "p4-ne-me-pfml-2026.txt",
+        "line": "total subject wages"
+      },
+      "calculation": "Both wage bases below the per-worker cap where applicable. (60000 - 1672 qualified health premium) × 0.005 = 291.6400.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/payroll/paid_leave/me_paid_leave_taxable_wages.py#L19",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/single/renter",
+      "view": "aligned",
+      "line": "employee_state_payroll_tax",
+      "replacement": "review-leave",
+      "finding": "me-leave",
+      "modeled": 300,
+      "publisher": {
+        "file": "p4-ne-me-pfml-2026.txt",
+        "line": "total subject wages"
+      },
+      "calculation": "Both wage bases below the per-worker cap where applicable. (60000 - 1672 qualified health premium) × 0.005 = 291.6400.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/payroll/paid_leave/me_paid_leave_taxable_wages.py#L19",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/single-eitc/owner",
+      "view": "aligned",
+      "line": "employee_state_payroll_tax",
+      "replacement": "review-leave",
+      "finding": "me-leave",
+      "modeled": 75,
+      "publisher": {
+        "file": "p4-ne-me-pfml-2026.txt",
+        "line": "total subject wages"
+      },
+      "calculation": "Both wage bases below the per-worker cap where applicable. (15000 - 1672 qualified health premium) × 0.005 = 66.6400.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/payroll/paid_leave/me_paid_leave_taxable_wages.py#L19",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/single-eitc/renter",
+      "view": "aligned",
+      "line": "employee_state_payroll_tax",
+      "replacement": "review-leave",
+      "finding": "me-leave",
+      "modeled": 75,
+      "publisher": {
+        "file": "p4-ne-me-pfml-2026.txt",
+        "line": "total subject wages"
+      },
+      "calculation": "Both wage bases below the per-worker cap where applicable. (15000 - 1672 qualified health premium) × 0.005 = 66.6400.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/payroll/paid_leave/me_paid_leave_taxable_wages.py#L19",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/hoh-one-child/owner",
+      "view": "aligned",
+      "line": "employee_state_payroll_tax",
+      "replacement": "review-leave",
+      "finding": "me-leave",
+      "modeled": 275,
+      "publisher": {
+        "file": "p4-ne-me-pfml-2026.txt",
+        "line": "total subject wages"
+      },
+      "calculation": "Both wage bases below the per-worker cap where applicable. (55000 - 7471 qualified health premium) × 0.005 = 237.6450.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/payroll/paid_leave/me_paid_leave_taxable_wages.py#L19",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/hoh-one-child/owner",
+      "view": "aligned",
+      "line": "state_refundable_credits",
+      "replacement": "review-refund",
+      "finding": "me-index",
+      "modeled": 1939.1631,
+      "publisher": {
+        "file": "p4-ne-fix-me-index-law.txt",
+        "line": "Dependent exemption tax credit amount"
+      },
+      "calculation": "Keep PE EIC and fractional property credit. Add 315 indexed dependent, 40 sales and 0 child care line 5 for 1944.1628 total.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/income/credits/dependent_exemption/me_dependent_exemption_credit_amount_person.py#L43",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/hoh-one-child/renter",
+      "view": "aligned",
+      "line": "employee_state_payroll_tax",
+      "replacement": "review-leave",
+      "finding": "me-leave",
+      "modeled": 275,
+      "publisher": {
+        "file": "p4-ne-me-pfml-2026.txt",
+        "line": "total subject wages"
+      },
+      "calculation": "Both wage bases below the per-worker cap where applicable. (55000 - 7471 qualified health premium) × 0.005 = 237.6450.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/payroll/paid_leave/me_paid_leave_taxable_wages.py#L19",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/hoh-one-child/renter",
+      "view": "aligned",
+      "line": "state_refundable_credits",
+      "replacement": "review-refund",
+      "finding": "me-index",
+      "modeled": 644.5821,
+      "publisher": {
+        "file": "p4-ne-fix-me-index-law.txt",
+        "line": "Dependent exemption tax credit amount"
+      },
+      "calculation": "Keep PE EIC and fractional property credit. Add 315 indexed dependent, 40 sales and 0 child care line 5 for 649.5820 total.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/income/credits/dependent_exemption/me_dependent_exemption_credit_amount_person.py#L43",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/hoh-eitc-two-children/owner",
+      "view": "aligned",
+      "line": "employee_state_payroll_tax",
+      "replacement": "review-leave",
+      "finding": "me-leave",
+      "modeled": 120,
+      "publisher": {
+        "file": "p4-ne-me-pfml-2026.txt",
+        "line": "total subject wages"
+      },
+      "calculation": "Both wage bases below the per-worker cap where applicable. (24000 - 7471 qualified health premium) × 0.005 = 82.6450.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/payroll/paid_leave/me_paid_leave_taxable_wages.py#L19",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/hoh-eitc-two-children/owner",
+      "view": "aligned",
+      "line": "state_refundable_credits",
+      "replacement": "review-refund",
+      "finding": "me-index",
+      "modeled": 4337.8999,
+      "publisher": {
+        "file": "p4-ne-fix-me-index-law.txt",
+        "line": "Dependent exemption tax credit amount"
+      },
+      "calculation": "Keep PE EIC and fractional property credit. Add 945 indexed dependent, 250 sales and 0 child care line 5 for 4347.9000 total.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/income/credits/dependent_exemption/me_dependent_exemption_credit_amount_person.py#L43",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/hoh-eitc-two-children/renter",
+      "view": "aligned",
+      "line": "employee_state_payroll_tax",
+      "replacement": "review-leave",
+      "finding": "me-leave",
+      "modeled": 120,
+      "publisher": {
+        "file": "p4-ne-me-pfml-2026.txt",
+        "line": "total subject wages"
+      },
+      "calculation": "Both wage bases below the per-worker cap where applicable. (24000 - 7471 qualified health premium) × 0.005 = 82.6450.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/payroll/paid_leave/me_paid_leave_taxable_wages.py#L19",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/hoh-eitc-two-children/renter",
+      "view": "aligned",
+      "line": "state_refundable_credits",
+      "replacement": "review-refund",
+      "finding": "me-index",
+      "modeled": 4210.1099,
+      "publisher": {
+        "file": "p4-ne-fix-me-index-law.txt",
+        "line": "Dependent exemption tax credit amount"
+      },
+      "calculation": "Keep PE EIC and fractional property credit. Add 945 indexed dependent, 250 sales and 0 child care line 5 for 4220.1100 total.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/income/credits/dependent_exemption/me_dependent_exemption_credit_amount_person.py#L43",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/hoh-child-care/owner",
+      "view": "aligned",
+      "line": "employee_state_payroll_tax",
+      "replacement": "review-leave",
+      "finding": "me-leave",
+      "modeled": 210,
+      "publisher": {
+        "file": "p4-ne-me-pfml-2026.txt",
+        "line": "total subject wages"
+      },
+      "calculation": "Both wage bases below the per-worker cap where applicable. (42000 - 7471 qualified health premium) × 0.005 = 172.6450.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/payroll/paid_leave/me_paid_leave_taxable_wages.py#L19",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/hoh-child-care/owner",
+      "view": "aligned",
+      "line": "state_refundable_credits",
+      "replacement": "review-refund",
+      "finding": "me-care-index",
+      "modeled": 3209.2219,
+      "publisher": {
+        "file": "p669-me-code.txt",
+        "line": "as of December 31, 2025"
+      },
+      "calculation": "Keep PE EIC and fractional property credit. Add 630 indexed dependent, 220 sales and 260 child care line 5 for 3291.7220 total.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/income/credits/child_care_credit/me_child_care_credit.py#L31",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/hoh-child-care/renter",
+      "view": "aligned",
+      "line": "employee_state_payroll_tax",
+      "replacement": "review-leave",
+      "finding": "me-leave",
+      "modeled": 210,
+      "publisher": {
+        "file": "p4-ne-me-pfml-2026.txt",
+        "line": "total subject wages"
+      },
+      "calculation": "Both wage bases below the per-worker cap where applicable. (42000 - 7471 qualified health premium) × 0.005 = 172.6450.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/payroll/paid_leave/me_paid_leave_taxable_wages.py#L19",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/hoh-child-care/renter",
+      "view": "aligned",
+      "line": "state_refundable_credits",
+      "replacement": "review-refund",
+      "finding": "me-care-index",
+      "modeled": 2361.4321,
+      "publisher": {
+        "file": "p669-me-code.txt",
+        "line": "as of December 31, 2025"
+      },
+      "calculation": "Keep PE EIC and fractional property credit. Add 630 indexed dependent, 220 sales and 260 child care line 5 for 2443.9320 total.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/income/credits/child_care_credit/me_child_care_credit.py#L31",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/mfj-no-children/owner",
+      "view": "aligned",
+      "line": "employee_state_payroll_tax",
+      "replacement": "review-leave",
+      "finding": "me-leave",
+      "modeled": 600,
+      "publisher": {
+        "file": "p4-ne-me-pfml-2026.txt",
+        "line": "total subject wages"
+      },
+      "calculation": "Both wage bases below the per-worker cap where applicable. (120000 - 7471 qualified health premium) × 0.005 = 562.6450.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/payroll/paid_leave/me_paid_leave_taxable_wages.py#L19",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/mfj-no-children/renter",
+      "view": "aligned",
+      "line": "employee_state_payroll_tax",
+      "replacement": "review-leave",
+      "finding": "me-leave",
+      "modeled": 600,
+      "publisher": {
+        "file": "p4-ne-me-pfml-2026.txt",
+        "line": "total subject wages"
+      },
+      "calculation": "Both wage bases below the per-worker cap where applicable. (120000 - 7471 qualified health premium) × 0.005 = 562.6450.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/payroll/paid_leave/me_paid_leave_taxable_wages.py#L19",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/mfj-two-children/owner",
+      "view": "aligned",
+      "line": "employee_state_payroll_tax",
+      "replacement": "review-leave",
+      "finding": "me-leave",
+      "modeled": 500,
+      "publisher": {
+        "file": "p4-ne-me-pfml-2026.txt",
+        "line": "total subject wages"
+      },
+      "calculation": "Both wage bases below the per-worker cap where applicable. (100000 - 7471 qualified health premium) × 0.005 = 462.6450.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/payroll/paid_leave/me_paid_leave_taxable_wages.py#L19",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/mfj-two-children/owner",
+      "view": "aligned",
+      "line": "state_refundable_credits",
+      "replacement": "review-refund",
+      "finding": "me-index",
+      "modeled": 620,
+      "publisher": {
+        "file": "p4-ne-fix-me-index-law.txt",
+        "line": "Dependent exemption tax credit amount"
+      },
+      "calculation": "Keep PE EIC and fractional property credit. Add 630 indexed dependent, 0 sales and 0 child care line 5 for 630.0000 total.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/income/credits/dependent_exemption/me_dependent_exemption_credit_amount_person.py#L43",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/mfj-two-children/renter",
+      "view": "aligned",
+      "line": "employee_state_payroll_tax",
+      "replacement": "review-leave",
+      "finding": "me-leave",
+      "modeled": 500,
+      "publisher": {
+        "file": "p4-ne-me-pfml-2026.txt",
+        "line": "total subject wages"
+      },
+      "calculation": "Both wage bases below the per-worker cap where applicable. (100000 - 7471 qualified health premium) × 0.005 = 462.6450.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/payroll/paid_leave/me_paid_leave_taxable_wages.py#L19",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/mfj-two-children/renter",
+      "view": "aligned",
+      "line": "state_refundable_credits",
+      "replacement": "review-refund",
+      "finding": "me-index",
+      "modeled": 620,
+      "publisher": {
+        "file": "p4-ne-fix-me-index-law.txt",
+        "line": "Dependent exemption tax credit amount"
+      },
+      "calculation": "Keep PE EIC and fractional property credit. Add 630 indexed dependent, 0 sales and 0 child care line 5 for 630.0000 total.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/income/credits/dependent_exemption/me_dependent_exemption_credit_amount_person.py#L43",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/mfj-child-care/owner",
+      "view": "aligned",
+      "line": "employee_state_payroll_tax",
+      "replacement": "review-leave",
+      "finding": "me-leave",
+      "modeled": 550,
+      "publisher": {
+        "file": "p4-ne-me-pfml-2026.txt",
+        "line": "total subject wages"
+      },
+      "calculation": "Both wage bases below the per-worker cap where applicable. (110000 - 7471 qualified health premium) × 0.005 = 512.6450.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/payroll/paid_leave/me_paid_leave_taxable_wages.py#L19",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/mfj-child-care/owner",
+      "view": "aligned",
+      "line": "state_income_tax",
+      "replacement": "review-net",
+      "finding": "me-care-offset",
+      "modeled": 2031.3826,
+      "publisher": {
+        "file": "p669-me-child-worksheet.txt",
+        "line": "Nonrefundable child care credit"
+      },
+      "calculation": "54850 × 5.8% + 5779 × 6.75% - 1540 original refunds - 25 child line 6 = 2006.3825 before replacing refunds.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/income/credits/child_care_credit/me_child_care_credit.py#L31",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/mfj-child-care/owner",
+      "view": "aligned",
+      "line": "state_refundable_credits",
+      "replacement": "review-refund",
+      "finding": "me-care-index",
+      "modeled": 1540,
+      "publisher": {
+        "file": "p669-me-code.txt",
+        "line": "as of December 31, 2025"
+      },
+      "calculation": "Keep PE EIC and fractional property credit. Add 1260 indexed dependent, 0 sales and 500 child care line 5 for 1760.0000 total.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/income/credits/child_care_credit/me_child_care_credit.py#L31",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/mfj-child-care/renter",
+      "view": "aligned",
+      "line": "employee_state_payroll_tax",
+      "replacement": "review-leave",
+      "finding": "me-leave",
+      "modeled": 550,
+      "publisher": {
+        "file": "p4-ne-me-pfml-2026.txt",
+        "line": "total subject wages"
+      },
+      "calculation": "Both wage bases below the per-worker cap where applicable. (110000 - 7471 qualified health premium) × 0.005 = 512.6450.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/payroll/paid_leave/me_paid_leave_taxable_wages.py#L19",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/mfj-child-care/renter",
+      "view": "aligned",
+      "line": "state_income_tax",
+      "replacement": "review-net",
+      "finding": "me-care-offset",
+      "modeled": 2031.3826,
+      "publisher": {
+        "file": "p669-me-child-worksheet.txt",
+        "line": "Nonrefundable child care credit"
+      },
+      "calculation": "54850 × 5.8% + 5779 × 6.75% - 1540 original refunds - 25 child line 6 = 2006.3825 before replacing refunds.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/income/credits/child_care_credit/me_child_care_credit.py#L31",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/mfj-child-care/renter",
+      "view": "aligned",
+      "line": "state_refundable_credits",
+      "replacement": "review-refund",
+      "finding": "me-care-index",
+      "modeled": 1540,
+      "publisher": {
+        "file": "p669-me-code.txt",
+        "line": "as of December 31, 2025"
+      },
+      "calculation": "Keep PE EIC and fractional property credit. Add 1260 indexed dependent, 0 sales and 500 child care line 5 for 1760.0000 total.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/income/credits/child_care_credit/me_child_care_credit.py#L31",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/mfj-eitc-two-children/owner",
+      "view": "aligned",
+      "line": "employee_state_payroll_tax",
+      "replacement": "review-leave",
+      "finding": "me-leave",
+      "modeled": 140,
+      "publisher": {
+        "file": "p4-ne-me-pfml-2026.txt",
+        "line": "total subject wages"
+      },
+      "calculation": "Both wage bases below the per-worker cap where applicable. (28000 - 7471 qualified health premium) × 0.005 = 102.6450.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/payroll/paid_leave/me_paid_leave_taxable_wages.py#L19",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/mfj-eitc-two-children/owner",
+      "view": "aligned",
+      "line": "state_refundable_credits",
+      "replacement": "review-refund",
+      "finding": "me-index",
+      "modeled": 4544,
+      "publisher": {
+        "file": "p4-ne-fix-me-index-law.txt",
+        "line": "Dependent exemption tax credit amount"
+      },
+      "calculation": "Keep PE EIC and fractional property credit. Add 945 indexed dependent, 280 sales and 0 child care line 5 for 4554.0000 total.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/income/credits/dependent_exemption/me_dependent_exemption_credit_amount_person.py#L43",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/mfj-eitc-two-children/renter",
+      "view": "aligned",
+      "line": "employee_state_payroll_tax",
+      "replacement": "review-leave",
+      "finding": "me-leave",
+      "modeled": 140,
+      "publisher": {
+        "file": "p4-ne-me-pfml-2026.txt",
+        "line": "total subject wages"
+      },
+      "calculation": "Both wage bases below the per-worker cap where applicable. (28000 - 7471 qualified health premium) × 0.005 = 102.6450.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/payroll/paid_leave/me_paid_leave_taxable_wages.py#L19",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    },
+    {
+      "id": "ME/mfj-eitc-two-children/renter",
+      "view": "aligned",
+      "line": "state_refundable_credits",
+      "replacement": "review-refund",
+      "finding": "me-index",
+      "modeled": 4256.21,
+      "publisher": {
+        "file": "p4-ne-fix-me-index-law.txt",
+        "line": "Dependent exemption tax credit amount"
+      },
+      "calculation": "Keep PE EIC and fractional property credit. Add 945 indexed dependent, 280 sales and 0 child care line 5 for 4266.2100 total.",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/income/credits/dependent_exemption/me_dependent_exemption_credit_amount_person.py#L43",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
+    }
+  ],
+  "digest": "4d7277aa891f56afc429ef0cd89942c842a2fa751cd51601de616dae73a69355"
+}
