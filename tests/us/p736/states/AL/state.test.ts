@@ -146,7 +146,7 @@ if (process.argv.includes("--export-edits")) {
     });
 
   const launch = loadProfiles(2026);
-  test("AL stays withheld while the joint traditional edit can exceed $15 in both tenures (#1006)", () => {
+  test("AL awaits #736 promotion and preserves both historical joint stress cases (#1006)", () => {
     assert.ok(!launch.acceptance.verifiedJurisdictions.includes("US-AL"));
     const jurisdictions = data.jurisdictions.filter(column => column.jurisdiction === "US-AL");
     const edits = [...editorCases("AL")].filter(
@@ -154,8 +154,8 @@ if (process.argv.includes("--export-edits")) {
     );
     assert.equal(edits.length, 2);
     for (const { id, scenario, expected } of edits) {
-      // Reprice the whole return at the survey and published rates. Both cities
-      // might exclude both salary reductions. Only the city component changes.
+      // Historical stress cases at the survey and published rates, before
+      // Birmingham's deferral inclusion was verified. Only the city component changes.
       for (const rate of [2, 3]) {
         const weight = 274_638 + 35_765 + rate * 8644;
         const difference = (27_471 * weight + 100_000 * (3 - rate) * 8644) / 519_308_800;

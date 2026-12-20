@@ -1,0 +1,40 @@
+Title: City of Tuskegee ordinance index
+URL: https://www.tuskegeealabama.gov/ordinances
+Fetched: 2026-12-19
+SHA-256 of the original: 94e951d1dd7ef878c16917ec6795f4321d8cd60443b2efdbadbf02f19b53a13b
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Ordinances
+
+Embedded PDF titles transcribed from the page's two figure.cms-pdf elements (omitted by the extractor):
+
+- Back to School Tax Holiday Ordinance 2020-03
+- Vending Ordinance 2019-02
+
+Navigation:
+
+- RESOLUTION NO. 2023-110
+- 2016 Minutes
+- 2025 ABSENTEE SAMPLE BALLOT & RUN-OFF ELECTION SAMPLE BALLOT (To view each sample ballot click the black circles below)
+- Absentee Ballots... What's the Difference?
+- District Maps
+- Mission Statement
+- Ordinances
+- Request for Duplication of Public Records
+- Request to Address Council at Work Session
+- SAMPLE BALLOT CITY OF TUSKEGEE - SPECIAL MUNICIPAL ELECTION TUESDAY, OCTOBER 8, 2024
+
+## Contact Info
+
+Phone:
+
+(334) 720-0537
+
+Address:
+
+101 Fonville Street
+
+Tuskegee, AL 36083
+
+United States
