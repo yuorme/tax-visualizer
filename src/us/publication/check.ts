@@ -93,16 +93,17 @@ export function profileScenario(
   if (home !== "US-MI" && column !== "US-MI") {
     for (const adult of filingUnit.adults) delete adult.miCityQualifiedPension;
   }
+  const earners = filingUnit.adults.filter(a => a.grossAnnualWages > 0);
   return parseScenario({
     country: "US",
     year: taxYearSchema.value,
     home,
     residenceAndWork: "full-year-same-jurisdiction",
     employment: "ordinary-covered-private-sector",
-    // The NM two-earner worksheets assume both full-year jobs cover every quarter-end (#1017).
+    // The NM two-earner worksheets and the line 14 renter control assume full-year coverage (#1017).
     ...((home === "US-NM" || column === "US-NM") &&
-      filingUnit.adults.filter(a => a.grossAnnualWages > 0).length === 2 && {
-        nmCoveredQuarters: Object.fromEntries(filingUnit.adults.map(a => [a.id, 4])),
+      (earners.length === 2 || (profile.id === "hoh-child-care" && tenure === "renter")) && {
+        nmCoveredQuarters: Object.fromEntries(earners.map(a => [a.id, 4])),
       }),
     // The Oregon hand worksheet prices a full year of untracked weekly flat reporting
     // for each wage earner (#906). This fixture assumption never applies to saved households.

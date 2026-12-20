@@ -930,6 +930,7 @@ test("Standalone federal references can be inferred when the other filed line fi
 
 test("PIT-RC limits newborn service dates and excludes a spouse while retaining possible non-roster dependents", () => {
   const s = scenario("NM", [13000, 12000], 0, 800);
+  s.nmCoveredQuarters = { "adult-0": 4, "adult-1": 4 };
   s.filingUnit.nmPitRc = { allPaymentsInCareClaim: true };
   s.filingUnit.dependents[0].dcChildCare = {
     birthMonth: 12,
