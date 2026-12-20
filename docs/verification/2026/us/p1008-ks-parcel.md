@@ -105,3 +105,47 @@ For a personal claim, leave a blank classification to the existing refund compar
 An explicit veteran or survivor route can win $400 ahead of $105 but lose to $2,250.
 A filed, qualified SVR fixes the winner at $400 and +$5,461.31 regardless of classification.
 Receipt or refund history alone still uses the original example assumptions.
+
+## Personal claims and unused lines
+
+The [second review](https://github.com/yuorme/tax-visualizer/pull/1018#issuecomment-7880131977)
+separates the example assessment from the claimant's answers. First identify the forms still in play.
+An entry specific to one of those forms leaves its missing payment or certification open.
+The refund comparison tests whether the range of awards exceeds $15. A filed alternative fixes the
+form. A line unique to the other alternative cannot supply a missing fact or disqualify the filing.
+
+### Filed PT payment
+
+[K-40PT lines 10–12](../sources/p852-ks-pt.txt#L92) distinguish the assessed tax from the
+timely portion. At $25,968 wages and zero receipts the $3,000 example bill gives $6,839.097249
+before refunds. A blank line 11 on a filed PT leaves $0 to $2,250 possible. At $2,000 timely
+the award is 75% × $2,000 = $1,500, giving +$5,339.10. At zero it gives +$6,839.10.
+One dollar received puts income over the limit and fixes the award at zero even with a blank.
+For a $20 general bill the maximum is $15, so assume timely payment and report
+$3,839.097249 + $20 − $15 = +$3,844.10. At $21 the maximum rounds from $15.75 to $16.
+The missing payment then matters.
+
+The [standalone controls](../../../../tests/us/p1008/standalone.json) apply the same payment
+test to a filed line against the supplied assessment and net bill. At $3,100 paid, a $3,000
+example cannot support an award. A confirmed $3,100 bill supports $2,325. With $100 already
+advanced, $3,000 cash plus the advance supports the same gross tax and $2,225 net award.
+Both compatible bills give +$4,614.10 using the calculation above.
+
+### SVR qualification and the filed assessment
+
+[K-40SVR lines 1–6](../sources/p852-ks-svr.txt#L74) count other residents' Kansas AGI on line 5.
+Entering that line, including zero, raises the qualification question even without an elected form.
+At $41,430 wages with $3,002 received, $18,006 on line 5 leaves a $400 range at the ceiling.
+Another dollar fixes the total at +$10,671.44. At $25,968 wages, no receipts and no filed form,
+the example PT award of $2,250 wins over any $400 SVR award, so +$4,589.10 remains available.
+
+The [K-40H special qualification](../sources/p810-ks-claim.txt#L83) includes disability and
+surviving-spouse routes. A yes can signal a possible SVR claim without establishing lines 2–3.
+The earlier case in this PR assumed no SVR route. At $41,430 wages and zero receipts the
+ordinary $35 award gives +$10,636.44, while a qualifying survivor gets $400 and +$10,271.44.
+That $365 range requires a blank result until resolved. Explicit none preserves the original total.
+The isolated zero line 5 test likewise keeps the parcel but now checks for missing certification.
+
+[SVR lines 7–9](../sources/p852-ks-svr.txt#L93) subtract $2,600 base tax from $3,000 current
+general tax. A saved PT payment of $3,100 has no effect on the $400 award or the +$10,271.44
+total for a filed survivor with $3,002 received. It also cannot establish a missing line 7.

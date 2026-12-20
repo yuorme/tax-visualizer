@@ -7,7 +7,7 @@
   { "received": 0, "claim": { "additionalPensionsAndRailroad": 3002 }, "signed": 10671.44 },
   { "received": 0, "claim": { "assistance": 3002 }, "signed": 10671.44 },
   { "received": 0, "claim": { "otherHouseholdIncome": 3002 }, "signed": 10671.44 },
-  { "received": 0, "claim": { "disabilityVeteranOrSurvivorQualification": true }, "signed": 10636.44 },
+  { "received": 0, "claim": { "disabilityVeteranOrSurvivorQualification": true }, "signed": null },
   { "received": 3002, "claim": { "svrQualification": "survivor" }, "signed": 10271.44 },
   { "received": 3002, "claim": { "svrQualification": "veteran", "svrOtherKansasAgi": 18006 }, "signed": 10271.44 },
   { "received": 3002, "claim": { "svrQualification": "veteran", "svrOtherKansasAgi": 18007 }, "signed": 10671.44 },
@@ -93,5 +93,56 @@
     "benefits": 12000,
     "claim": { "eligibleSocialSecurityAndSsi": 6969 },
     "signed": 5686.31
+  },
+  { "received": 0, "wages": 25968, "claim": { "otherClaimFiled": "K-40PT" }, "signed": null },
+  { "received": 0, "wages": 25968, "claim": { "otherClaimFiled": "K-40PT", "timelyPaidTax": 0 }, "signed": 6839.1 },
+  { "received": 0, "wages": 25968, "claim": { "otherClaimFiled": "K-40PT", "timelyPaidTax": 2000 }, "signed": 5339.1 },
+  { "received": 0, "wages": 25968, "claim": { "otherClaimFiled": "K-40PT", "timelyPaidTax": 3000 }, "signed": 4589.1 },
+  { "received": 1, "wages": 25968, "claim": { "otherClaimFiled": "K-40PT" }, "signed": 6839.1 },
+  {
+    "received": 0,
+    "wages": 25968,
+    "bill": 20,
+    "claim": { "otherClaimFiled": "K-40PT", "refundAdvance": 0, "eligibleGeneralPropertyTax": 20 },
+    "signed": 3844.1
+  },
+  {
+    "received": 0,
+    "wages": 25968,
+    "bill": 21,
+    "claim": { "otherClaimFiled": "K-40PT", "refundAdvance": 0, "eligibleGeneralPropertyTax": 21 },
+    "signed": null
+  },
+  { "received": 3002, "claim": { "svrOtherKansasAgi": 0 }, "signed": null },
+  { "received": 3002, "claim": { "svrOtherKansasAgi": 18006 }, "signed": null },
+  { "received": 3002, "claim": { "svrOtherKansasAgi": 18007 }, "signed": 10671.44 },
+  {
+    "received": 0,
+    "claim": { "disabilityVeteranOrSurvivorQualification": true, "svrQualification": "none" },
+    "signed": 10636.44
+  },
+  {
+    "received": 0,
+    "claim": { "disabilityVeteranOrSurvivorQualification": true, "svrQualification": "survivor" },
+    "signed": 10271.44
+  },
+  { "received": 0, "wages": 25968, "claim": { "svrOtherKansasAgi": 0 }, "signed": 4589.1 },
+  {
+    "received": 3002,
+    "claim": { "otherClaimFiled": "K-40SVR", "svrQualification": "survivor", "timelyPaidTax": 3100 },
+    "signed": 10271.44
+  },
+  {
+    "received": 3002,
+    "bill": 3000,
+    "claim": {
+      "otherClaimFiled": "K-40SVR",
+      "svrQualification": "survivor",
+      "eligibleGeneralPropertyTax": 3000,
+      "refundAdvance": 0,
+      "svrBaseYear": { "value": 200000, "tax": 2600 },
+      "timelyPaidTax": 3100
+    },
+    "signed": 10271.44
   }
 ]

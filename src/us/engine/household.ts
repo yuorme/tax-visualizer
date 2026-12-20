@@ -28,6 +28,7 @@ import {
 import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { lakeGap, pensionGap, unknownIndianaPension } from "./state/base/regions/mw/indiana.ts";
 import { type KansasClaim, ksClaimSchema } from "./state/ks/homestead.ts";
+import { kansasPaymentGap } from "./state/ks/refunds.ts";
 import { moBillFullyRefundable } from "./state/mo/property-credit.ts";
 import { withPaWorkers } from "./state/northeast.ts";
 import { decimalSum } from "./wage-arithmetic.ts";
@@ -239,34 +240,18 @@ function calculateBar(
     mayHaveOwnerRelief ? seniorProgram : undefined,
   );
   if (jurisdiction === "US-KS" && scenario.tenure === "owner") {
-    // K-40PT line 11 establishes a lower bound, not the whole bill. Reject an incompatible
-    // example or entered assessment before the refund calculation can cap the payment.
-    const timely = ksFacts.timelyPaidTax;
-    const bill = resolved.annualOwnerTax;
-    if (timely !== undefined && bill.status === "available") {
-      const general = resolved.ksHomestead?.eligibleGeneralPropertyTax;
-      const advance = resolved.propertyReliefAlreadyIncluded
-        ? (resolved.ksHomestead?.refundAdvance ?? (priorYearRefundAwarded === false ? 0 : undefined))
-        : 0;
-      if (
-        (general !== undefined && timely > general) ||
-        (advance !== undefined && timely > decimalSum(bill.value, advance))
-      )
-        resolved = {
-          ...raw,
-          annualOwnerTax: {
-            status: "missing",
-            unit: "USD/year",
-            path: "annualPropertyBill",
-            reason: "Enter a Kansas bill and general tax covering the K-40PT timely payment (#794)",
-          },
-        };
-    }
     const history: KansasClaim = {};
     if (federalEitcReceived !== undefined) history.federalEitcReceived = federalEitcReceived;
     if (priorYearRefundAwarded !== undefined) history.priorYearRefundAwarded = priorYearRefundAwarded;
     if (priorYearRefundReceived !== undefined) history.priorYearRefundReceived = priorYearRefundReceived;
     if (Object.keys(history).length) resolved.ksHomestead = { ...resolved.ksHomestead, ...history };
+    const gap = kansasPaymentGap(resolved);
+    if (gap)
+      resolved = {
+        ...raw,
+        ksHomestead: { ...raw.ksHomestead, ...history },
+        annualOwnerTax: { status: "missing", unit: "USD/year", ...gap },
+      };
   }
   const lines = [...calculateDefaultTaxes({ scenario, quantities, inputs: resolved, federal: federalData, data })];
   const sales = lines.find(line => line.category === "sales");

@@ -22,6 +22,7 @@ import {
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
 import { contribution, decimal, housingAward } from "../state/credits/regions/sa/maryland-housing.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
+import { possibleSvrClaim } from "../state/ks/refunds.ts";
 import { claimBounds } from "../state/mi-oh-claims.ts";
 import { compareClaims, neHomesteadAge, smallBill, wisconsinClaims } from "../state/midwest-claims.ts";
 import { priceMissouriElection } from "../state/mo/retirement.ts";
@@ -359,8 +360,9 @@ export function resolveSeniorProperty(
           ...((!claim || !ksBenefits) && { eligibleSocialSecurityAndSsi: ksBenefits }),
           svrBaseYear: residence.ksBaseYear,
           eligibleGeneralPropertyTax: value,
-          ...(claim?.otherClaimFiled !== "K-40SVR" && { svrQualification: "none" as const }),
-          timelyPaidTax: value,
+          // Personal SVR evidence leaves lines 2–3 open. A filed PT needs its own line 11.
+          ...(!possibleSvrClaim(claim) && { svrQualification: "none" as const }),
+          ...(!claim?.otherClaimFiled && { timelyPaidTax: value }),
           ...claim,
         },
       }),
