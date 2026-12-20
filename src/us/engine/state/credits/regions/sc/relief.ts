@@ -12,14 +12,14 @@ function income({ input, applied }: CreditEnvironment, property = false) {
   const personal =
     !input.jurisdictionInputs.okLaunchClaims &&
     (property || unit.adults.some(outsideWorkingAgeCoverage) || !!unit.okPropertyClaim || !!unit.okSalesClaim);
-  // Only legacy wage profiles use the current award as a proxy. Else missing
-  // receipts are zero for the lower bound, never evidence of an actual payment.
-  const proxy = !personal && !input.jurisdictionInputs.okLaunchClaims;
-  // #654 holds the ordinary wage-only preliminary SALT payment fixed. Personal
-  // and launch claims instead use the same confirmed receipts on both passes.
-  const receipts = proxy && input.federal.pass === "preliminary" ? undefined : unit.okEitcReceived;
-  const federal = receipts?.federal ?? (proxy ? Math.round(federalLines(input).earnedIncomeCredit) : 0);
-  const state = receipts?.oklahoma ?? (proxy ? requiredCredit(applied, "ok-form-511-eic-election") : 0);
+  // #654 fixes the ordinary wage-only preliminary Schedule A payment independently
+  // of the filed claim. Neither current award establishes a payment on 538-S line 9.
+  const estimatePayment = !personal && !input.jurisdictionInputs.okLaunchClaims && input.federal.pass === "preliminary";
+  const receipts = unit.okEitcReceived;
+  // Missing nonnegative receipts give a lower bound. Only the launch senior
+  // example assumes they were zero when the return could still qualify.
+  const federal = estimatePayment ? Math.round(federalLines(input).earnedIncomeCredit) : (receipts?.federal ?? 0);
+  const state = estimatePayment ? requiredCredit(applied, "ok-form-511-eic-election") : (receipts?.oklahoma ?? 0);
   const total = (values: number[]) => Math.round(decimalSum(...values));
   const gross =
     total(input.workers.map(w => decimalSum(w.grossAnnualWages, -w.traditional401kReduction))) +
@@ -31,7 +31,10 @@ function income({ input, applied }: CreditEnvironment, property = false) {
   return {
     gross,
     personal,
-    missingEic: personal && (receipts?.federal === undefined || receipts.oklahoma === undefined),
+    missingEic:
+      !estimatePayment &&
+      !input.jurisdictionInputs.okLaunchClaims &&
+      (receipts?.federal === undefined || receipts.oklahoma === undefined),
   };
 }
 

@@ -206,6 +206,7 @@ editableInputs:
 
 # This preset includes the Nebraska Form PTC parcel and the documented state-specific claim assumptions.
 # Case facts use the NE Form 7203 certificates in p736-ks-ne.md and LA provider ratings in p736-ms-la.md.
+# The four Oklahoma 538-S examples with income in range received neither EIC payment (p1023.md).
 # Representative senior parcels apply only to eligible older homeowners.
 profiles:
   - id: single
@@ -275,6 +276,13 @@ profiles:
         - { id: adult-1, age: 30, eligibleSsn: true, grossAnnualWages: 15000 }
       dependents: []
     household: {}
+    caseFacts:
+      - jurisdiction: US-OK
+        tenure: owner
+        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
+      - jurisdiction: US-OK
+        tenure: renter
+        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
 
   - id: single-high-itemizing
     label: Single, no children, high income itemizing
@@ -373,6 +381,12 @@ profiles:
           child-1:
             neQualifyingCareProgram: false
             neParentOrLegalGuardian: true
+      - jurisdiction: US-OK
+        tenure: owner
+        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
+      - jurisdiction: US-OK
+        tenure: renter
+        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
 
   - id: hoh-child-care
     label: Head of household, one child in paid care
@@ -435,6 +449,12 @@ profiles:
           child-1:
             neQualifyingCareProgram: true
             neParentOrLegalGuardian: true
+      - jurisdiction: US-OK
+        tenure: owner
+        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
+      - jurisdiction: US-OK
+        tenure: renter
+        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
 
   - id: mfj-no-children
     label: Married filing jointly, two earners, no children
@@ -668,6 +688,12 @@ profiles:
           child-1:
             neQualifyingCareProgram: false
             neParentOrLegalGuardian: true
+      - jurisdiction: US-OK
+        tenure: owner
+        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
+      - jurisdiction: US-OK
+        tenure: renter
+        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
 
   - id: mfj-high-itemizing
     label: Married filing jointly, two children, high income itemizing
