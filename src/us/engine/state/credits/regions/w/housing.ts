@@ -29,11 +29,13 @@ import {
   alreadyRelieved,
   arrayNumber,
   bandRate,
+  confirmPitRcReceipts,
   ownerBill,
   payrollEvidence,
   pitRcIncome,
   roundedFederalAgi,
   stateEitcMatch,
+  statewidePitRc,
   taxableWages,
   zeroPropertyBase,
 } from "./common.ts";
@@ -254,7 +256,8 @@ export const housingCredits: CreditRegistry = {
         () => propertyTaxAfterRelief(ownerBill(input), requiredCredit(applied, "mt-property-tax-assistance")),
       ),
   },
-  "nm-county-low-income-property-rebate": propertyBillCredit(120, (input, { params: p, program }) => {
+  // Ask for a material county first, as in the pre-deduction property calculation.
+  "nm-county-low-income-property-rebate": propertyBillCredit(109, (input, { params: p, program }) => {
     const eligible = input.filingUnit.nmRebateCounty;
     const unit = input.filingUnit;
     if (input.quantities.tenure !== "owner" || eligible === false || unit.adults.every(federallyClaimable))
@@ -264,19 +267,7 @@ export const housingCredits: CreditRegistry = {
     const rate = bandRate(p, "income-bands", pitRcIncome(input));
     if (!rate) return { amount: 0 };
     const rebate = Math.min(number(p, "maximum-rebate", "USD/year"), roundProduct(Math.round(ownerBill(input)), rate));
-    // Only the statewide projection and an unedited launch parcel use the county distribution.
-    const bill = input.jurisdictionInputs.annualOwnerTax;
-    const value = input.quantities.homeValue;
-    const statewide =
-      program === "nm-county-low-income-property-rebate" ||
-      (input.jurisdictionInputs.westLaunchClaims &&
-        bill.status === "available" &&
-        bill.origin === "Default" &&
-        value.status === "available" &&
-        value.origin === "Default" &&
-        unit.nmPitRc?.additionalHouseholdIncome === undefined &&
-        !unit.adults.some(a => a.annualQualifyingPension));
-    if (!senior && eligible === undefined && statewide)
+    if (statewidePitRc(input, program))
       return { amount: rebate * number(p, "population-weighted-eligibility", "fraction") };
     if (rebate > materiality.annualTaxUsd) {
       if (eligible === undefined)
@@ -284,11 +275,7 @@ export const housingCredits: CreditRegistry = {
           "nmRebateCounty",
           "Identify the county for PIT-RC section 4. See https://github.com/yuorme/tax-visualizer/issues/914.",
         );
-      if (unit.nmPitRc?.additionalHouseholdIncome === undefined)
-        throw new CoverageError(
-          "nmPitRc.additionalHouseholdIncome",
-          "Confirm other PIT-RC household income, including zero. See https://github.com/yuorme/tax-visualizer/issues/914.",
-        );
+      confirmPitRcReceipts(unit);
     }
     return { amount: eligible ? rebate : 0 };
   }),

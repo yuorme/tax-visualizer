@@ -469,6 +469,7 @@ test("New Mexico tests December age, gross income and actual net payments for PI
   const gap = () => incomplete(s, forState(s.home)).some(g => g.path === "nm-child-day-care");
   assert.ok(gap());
   s.filingUnit.adults[0].grossAnnualWages += 1;
+  s.filingUnit.nmPitRc = { additionalHouseholdIncome: 0 };
   stateResult(s);
   s.filingUnit.adults[0].grossAnnualWages = 25000;
   s.filingUnit.dependents[0].age = 15;
@@ -476,7 +477,7 @@ test("New Mexico tests December age, gross income and actual net payments for PI
   s.filingUnit.dependents[0].age = 14;
   person.netExpenses[0].amountPaid = 0;
   assert.ok(gap());
-  s.filingUnit.nmPitRc = { allPaymentsInCareClaim: true };
+  s.filingUnit.nmPitRc = { allPaymentsInCareClaim: true, additionalHouseholdIncome: 0 };
   stateResult(s);
 });
 

@@ -11,6 +11,7 @@ import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { child, complete, household, year } from "../p414-midwest/production.ts";
 import golden from "./golden.json" with { type: "json" };
+import receipts from "./receipts.json" with { type: "json" };
 import review from "./review.json" with { type: "json" };
 
 const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-NM") };
@@ -127,6 +128,7 @@ function filedInput(s: UsScenario) {
   seed.filingUnit.nmRebateCounty ??= false;
   seed.filingUnit.nmPitRc ??= {};
   seed.filingUnit.nmPitRc.additionalHouseholdIncome ??= 0;
+  seed.filingUnit.nmPitRc.pensionBasis ??= 0;
   for (const adult of seed.filingUnit.adults) delete adult.claimableAsDependent;
   const { bar, income } = complete(seed, data);
   const { quantities } = calculateHousehold(seed, data);
@@ -177,8 +179,11 @@ test("The #669 personal $500 bill needs a county at $23,500 wages and $24,000 fi
   };
   withheld(s, "nmRebateCounty");
   s.filingUnit.dependentCare.excludedDependentCareBenefits = 7000;
+  withheld(s, "nmPitRc.additionalHouseholdIncome");
+  s.filingUnit.nmPitRc.additionalHouseholdIncome = 0;
   assert.equal(complete(s, data).line(line), 0);
 
+  delete s.filingUnit.nmPitRc.additionalHouseholdIncome;
   delete s.filingUnit.dependentCare;
   s.filingUnit.dependents = [child(8)];
   const input = filedInput(s);
@@ -190,6 +195,10 @@ test("The #669 personal $500 bill needs a county at $23,500 wages and $24,000 fi
   const atLimit = filed(24000);
   assert.equal(atLimit.status, "incomplete");
   assert.ok(atLimit.gaps.some(g => g.path === "nmRebateCounty"));
+  const missing = filed(24001);
+  assert.equal(missing.status, "incomplete");
+  assert.ok(missing.gaps.some(g => g.path === "nmPitRc.additionalHouseholdIncome"));
+  s.filingUnit.nmPitRc.additionalHouseholdIncome = 501;
   const above = filed(24001);
   assert.equal(above.status, "complete");
   assert.equal(above.value.returnLines[line], 0);
@@ -322,4 +331,104 @@ test("Unknown county withholds only above $15 for both working-age and senior ow
       assert.equal(complete(s, data).line(line), 15);
     }
   }
+});
+
+function signedTotal(s: UsScenario, expected: number) {
+  const result = complete(s, data);
+  assert.equal(result.bar.tax.netYearlyTax?.toFixed(4), expected.toFixed(4));
+  const filed = credits(filedInput(s));
+  assert.equal(filed.status, "complete");
+  assert.equal(filed.value.netIncomeTax, result.income.stateTaxes[0].netIncomeTax);
+}
+
+for (const kind of ["joint", "senior"] as const) {
+  test(`Blank county and other receipts on a $44 ${kind} bill can eliminate line 14`, () => {
+    const row = receipts[kind];
+    const s = kind === "joint" ? joint([12000, 12000], 44) : owner(24000, 44, true);
+    if (kind === "senior") {
+      s.filingUnit.adults[0].age = 65;
+      s.seniorResidence = "launch-2026";
+    }
+    delete s.filingUnit.nmRebateCounty;
+    s.filingUnit.nmPitRc = { pensionBasis: 0 };
+    withheld(s, row.gap);
+    s.filingUnit.nmPitRc.additionalHouseholdIncome = 0;
+    signedTotal(s, row.outside);
+    s.filingUnit.nmRebateCounty = true;
+    signedTotal(s, row.yes);
+    delete s.filingUnit.nmRebateCounty;
+    s.filingUnit.nmPitRc.additionalHouseholdIncome = 12001;
+    signedTotal(s, row.above);
+  });
+}
+
+test("A launch residence does not establish gross pension receipts on a personal return", () => {
+  const s = owner(23000, 800);
+  s.seniorResidence = "launch-2026";
+  Object.assign(s.filingUnit.adults[0], { annualQualifyingPension: 1000, nmPension: "ordinary" });
+  withheld(s, receipts.pension.gap);
+  const deduction = propertyTaxForDeductions(filedInput(s));
+  assert.equal(deduction.status, "incomplete");
+  assert.equal(deduction.gaps[0].path, receipts.pension.gap);
+  s.filingUnit.nmPitRc = { additionalHouseholdIncome: 0, pensionBasis: 0 };
+  signedTotal(s, receipts.pension.zero);
+  s.filingUnit.nmPitRc.pensionBasis = 1;
+  signedTotal(s, receipts.pension.one);
+  // Outside the participating counties the same blank still puts line 14 at risk.
+  s.filingUnit.nmRebateCounty = false;
+  delete s.filingUnit.nmPitRc.pensionBasis;
+  withheld(s, receipts.pension.gap);
+});
+
+for (const edit of ["personalBill", "taxablePension", "enteredZero", "retained"] as const) {
+  test(`A single ${edit} edit excludes weighting with both county and other income blank`, () => {
+    const profile = profiles.find(p => p.id === "single-eitc");
+    assert.ok(profile);
+    const s = profileScenario(profile, "owner", "US-NM");
+    const adult = s.filingUnit.adults[0];
+    if (edit === "personalBill")
+      s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: 1756, propertyReliefAlreadyIncluded: false };
+    else {
+      adult.annualQualifyingPension = 1000;
+      if (edit !== "taxablePension") {
+        const basis = fieldsFor("Home", s, viewSchema.parse({})).find(f => f.id === "nmPensionBasis");
+        assert.ok(basis?.set);
+        basis.set(edit === "enteredZero" ? "0" : "1000");
+        adult.annualQualifyingPension = 0;
+        assert.equal(s.filingUnit.nmPitRc?.pensionBasis, edit === "enteredZero" ? 0 : 1000);
+      }
+    }
+    assert.equal(s.filingUnit.nmPitRc?.additionalHouseholdIncome, undefined);
+    assert.equal(s.filingUnit.nmRebateCounty, undefined);
+    withheld(s, receipts[edit].gap);
+    if (edit === "retained") {
+      assert.ok(s.filingUnit.nmPitRc);
+      s.filingUnit.nmPitRc.additionalHouseholdIncome = 0;
+      s.filingUnit.nmRebateCounty = false;
+      signedTotal(s, receipts.retained.outside);
+      s.filingUnit.nmRebateCounty = true;
+      signedTotal(s, receipts.retained.yes);
+    }
+  });
+}
+
+test("Statement C also excludes a sole dependent from the senior property rebate", () => {
+  const s = owner(0, 800, true);
+  Object.assign(s.filingUnit.adults[0], { age: 65, claimableAsDependent: true });
+  s.filingUnit.nmPitRc = { additionalHouseholdIncome: 0, pensionBasis: 0 };
+  const filed = credits(filedInput(s));
+  assert.equal(filed.status, "complete");
+  assert.equal(filed.value.returnLines["credit:nm-senior-property-rebate:applied"], receipts.dependent.seniorRebate);
+  assert.equal(800 + filed.value.netIncomeTax, receipts.dependent.tax);
+});
+
+test("The smallest line 14 award is still material after section 4 ends", () => {
+  const s = owner(36000, 44);
+  delete s.filingUnit.nmRebateCounty;
+  s.filingUnit.nmPitRc = { pensionBasis: 0 };
+  withheld(s, receipts.lastBand.gap);
+  s.filingUnit.nmPitRc.additionalHouseholdIncome = 0;
+  assert.equal(complete(s, data).line(comprehensive), receipts.lastBand.rebate);
+  s.filingUnit.nmPitRc.additionalHouseholdIncome = 1;
+  assert.equal(complete(s, data).line(comprehensive), receipts.lastBand.above);
 });

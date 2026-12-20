@@ -21,6 +21,7 @@ import type { CreditInput, CreditRegistry } from "../../types.ts";
 import {
   arrayNumber,
   childBand,
+  confirmPitRcReceipts,
   datumArray,
   federalAgi,
   notionalEitc,
@@ -29,6 +30,7 @@ import {
   payrollEvidence,
   pitRcIncome,
   roundedSteppedCredit,
+  statewidePitRc,
   taxableWages,
   wageCents,
 } from "./common.ts";
@@ -264,23 +266,12 @@ export const incomeCredits: CreditRegistry = {
   "nm-low-income-comprehensive-rebate": {
     order: 110,
     scope: "filing-unit",
-    calculate: ({ input }, { params: p }) => {
+    calculate: ({ input }, { params: p, program }) => {
       // PIT-RC Statement C and line 2a exclude the nonqualifying spouse only.
       const claimants = input.filingUnit.adults.filter(a => !federallyClaimable(a));
       if (!claimants.length) return { amount: 0 };
       const income = pitRcIncome(input);
       if (income > number(p, "modified-gross-income-limit", "USD/year")) return { amount: 0 };
-      if (
-        input.filingUnit.adults.some(
-          a => a.annualQualifyingPension || (p["extra-age-count"] && outsideWorkingAgeCoverage(a)),
-        ) &&
-        input.filingUnit.nmPitRc?.pensionBasis === undefined &&
-        !input.jurisdictionInputs.westLaunchClaims
-      )
-        throw new CoverageError(
-          "nmPitRc.pensionBasis",
-          "Confirm untaxed pension receipts, including wholly exempt pensions, for PIT-RC line 5 (#794)",
-        );
       const row = rows(p.rows, "rows").find(
         r => income >= number(r, "from", "USD/year") && income <= number(r, "through", "USD/year"),
       );
@@ -288,30 +279,15 @@ export const incomeCredits: CreditRegistry = {
       const cap = number(p, "exemption-count-cap", "count");
       let count = claimants.length + input.filingUnit.dependents.filter(section24Dependent).length;
       if (p["extra-age-count"] && input.filingUnit.adults.some(outsideWorkingAgeCoverage)) {
-        if (
-          input.filingUnit.nmPitRc?.additionalHouseholdIncome === undefined &&
-          !input.jurisdictionInputs.westLaunchClaims
-        )
-          throw new CoverageError(
-            "nmPitRc.additionalHouseholdIncome",
-            "Confirm other household income for PIT-RC lines 4–12 (#794)",
-          );
         for (const a of claimants) {
           if (a.legallyBlind) count++;
           if (a.age >= number(p, "minimum-age", "years")) count += number(p, "extra-age-count", "count");
         }
       }
       const rebate = arrayNumber(row, "amounts", Math.min(count, cap) - 1, "USD/year", cap);
-      // An entered county claim can lose line 14 as well, even with a small or zero line 18c.
-      if (
-        input.filingUnit.nmRebateCounty !== undefined &&
-        input.filingUnit.nmPitRc?.additionalHouseholdIncome === undefined &&
-        rebate > materiality.annualTaxUsd
-      )
-        throw new CoverageError(
-          "nmPitRc.additionalHouseholdIncome",
-          "Confirm other PIT-RC household income, including zero. See https://github.com/yuorme/tax-visualizer/issues/914.",
-        );
+      // The personal schedule (v2) pays more than the tolerance in every line 14 band.
+      // Additional receipts can eliminate that entire amount, even when section 4 pays nothing.
+      if (rebate > materiality.annualTaxUsd && !statewidePitRc(input, program)) confirmPitRcReceipts(input.filingUnit);
       return { amount: rebate };
     },
   },
