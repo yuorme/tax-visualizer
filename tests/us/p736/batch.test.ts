@@ -23,6 +23,7 @@ import {
   scoreCase,
   selected,
 } from "../../../scripts/us/acceptance/compare.ts";
+import { guardedPreview } from "../../../scripts/us/acceptance/guard.ts";
 import { csv, report, reportRow } from "../../../scripts/us/acceptance/report.ts";
 import {
   type Evidence,
@@ -111,9 +112,9 @@ function checkWaveTwoLines({ runs, tables }: ReturnType<typeof preview>) {
   }
 }
 
-test("every submitted state runs the offline comparison and real publication checks", () => {
-  for (const state of submitted()) {
-    const result = preview(state, ctx);
+for (const state of submitted()) {
+  test(`${state} runs the guarded offline comparison and real publication checks`, () => {
+    const { result, verify } = guardedPreview(state, ctx);
     const detail = summary(result);
     assert.equal(detail.pass, 30, JSON.stringify(detail));
     assert.equal(detail.otherBlockers, state === "OR" ? 1 : 0, JSON.stringify(result.status.blockers));
@@ -124,8 +125,9 @@ test("every submitted state runs the offline comparison and real publication che
       result.status.status,
       ctx.launch.acceptance.verifiedJurisdictions.includes(result.code) ? "published" : "withheld",
     );
-  }
-});
+    verify();
+  });
+}
 
 test("preview a pass, missing worksheets, substituted county and incomplete case without publication writes", () => {
   const files = [profilesPath(2026), statusPath(2026)];

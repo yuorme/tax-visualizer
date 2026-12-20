@@ -11,6 +11,7 @@ import {
   scoreCase,
   selected,
 } from "../../../../../scripts/us/acceptance/compare.ts";
+import { guardCell } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 
 const states = new Set(["MD"]);
@@ -37,6 +38,7 @@ function checkLines(sample: Sample, sheet: Row) {
   };
   const check = (field: string, actual: number) => {
     const expected = amount(field);
+    guardCell(`${id}/${field}`, actual, expected);
     assert.ok(Math.abs(actual - expected) < 0.0001, `${id} ${field} expected ${expected}, got ${actual}`);
   };
   for (const [prefix, result] of [

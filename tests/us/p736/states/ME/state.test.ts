@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { context, preview, summary } from "../../../../../scripts/us/acceptance/batch.ts";
-import { launchCases } from "../../../../../scripts/us/acceptance/cases.ts";
+import { context, summary } from "../../../../../scripts/us/acceptance/batch.ts";
 import {
   acceptsRun,
   evaluateState,
@@ -13,6 +12,7 @@ import {
   scoreCase,
   selected,
 } from "../../../../../scripts/us/acceptance/compare.ts";
+import { guardCell, guardedPreview } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import type { UsScenario } from "../../../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
@@ -24,9 +24,8 @@ import { input as creditInput } from "../../../p6c-sc/helpers.ts";
 const ctx = context();
 assert.equal(selected(ctx.base, new Set(["ME"])).hand.size, 0);
 const evidence = readEvidence("ME");
-const staged = preview("ME", ctx);
+const { result: staged, cases, raw: rawRuns, verify } = guardedPreview("ME", ctx);
 const { launch, tables, runs, checks } = staged;
-const cases = [...launchCases(new Set(["ME"]), launch, ctx.data)];
 type Sample = (typeof cases)[number];
 const child = "me-child-dependent-care";
 const adult = "me-adult-dependent-care";
@@ -54,7 +53,11 @@ function checkHand(sample: Sample, sheet: Row) {
   assert.equal(tax.status, "complete", id);
   assert.equal(incomeTax.status, "complete", id);
   const amount = (field: string) => cell(sheet, field);
-  const check = (field: string, v: number) => close(v, amount(field), `${id} ${field}`);
+  const check = (field: string, v: number) => {
+    const expected = amount(field);
+    guardCell(`${id}/${field}`, v, expected);
+    close(v, expected, `${id} ${field}`);
+  };
   const fields = [...charges, ...Object.keys(fica), "me-pfml", "state-income", "federal-income"];
   assert.deepEqual(tax.lines.map(l => l.id).sort(), fields.map(f => f.replace("_", "-")).sort(), id);
   let total = 0;
@@ -233,7 +236,6 @@ test("ME uses four new provider statements and retains every signed raw discrepa
   assert.equal(evidence.findings.length, 32);
   const additions = parseTable(readFileSync(new URL("supplement.csv", import.meta.url), "utf8"));
   assert.equal(additions.size, 4);
-  const rawRuns = [];
   for (const sample of cases) {
     const id = key(sample);
     const sheet = tables.hand.get(id),
@@ -251,8 +253,8 @@ test("ME uses four new provider statements and retains every signed raw discrepa
     checkHand(sample, sheet);
     checkOracle(sample, sheet, pe);
 
-    const raw = scoreCase(sample, tables, { ...evidence, findings: [] });
-    rawRuns.push(raw);
+    const raw = rawRuns.find(r => r.id === id);
+    assert.ok(raw, id);
     const familyLeave = [
       "hoh-one-child",
       "hoh-eitc-two-children",
@@ -305,6 +307,7 @@ test("ME uses four new provider statements and retains every signed raw discrepa
   assert.equal(report.pass, 16);
   assert.equal(report.otherBlockers, 0);
   assert.equal(report.publication, "withheld");
+  verify();
 });
 
 function resultFor(s: UsScenario, includeMD = false) {
