@@ -1,0 +1,9 @@
+Title: IRS Rev. Proc. 2025-32, section 3.06(1), tax year 2026
+URL: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+Fetched: 2026-12-19
+SHA-256 of the original: e9ada115fb43a4af5ea326ca91edd40ab0bf29b9be01d2c13d7b8fa96214635b
+PDF page: 15 (column excerpt)
+
+Number of Qualifying Children | None
+Earned Income Amount | $8,680
+Maximum Amount of Credit | $664
