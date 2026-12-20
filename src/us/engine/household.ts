@@ -309,6 +309,7 @@ function calculateBar(
     lines.push(
       ...calculateFederalPayroll({ filingUnit, workers: workers.value, data: federalData }),
       ...calculateEmployeePayroll({
+        nmCoveredQuarters: scenario.nmCoveredQuarters,
         orWbfHours: scenario.orWbfHours,
         filingUnit,
         workers: workers.value,

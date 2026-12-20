@@ -339,6 +339,7 @@ export type JurisdictionInputsResolver = (input: {
   data: JurisdictionData;
 }) => JurisdictionInputs;
 export type EmployeePayrollCalculator = (input: {
+  nmCoveredQuarters?: UsScenario["nmCoveredQuarters"];
   orWbfHours?: UsScenario["orWbfHours"];
   mnPaidLeaveWithheld?: number;
   filingUnit: FilingUnit;

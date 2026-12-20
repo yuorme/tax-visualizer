@@ -99,6 +99,11 @@ export function profileScenario(
     home,
     residenceAndWork: "full-year-same-jurisdiction",
     employment: "ordinary-covered-private-sector",
+    // The NM two-earner worksheets assume both full-year jobs cover every quarter-end (#1017).
+    ...((home === "US-NM" || column === "US-NM") &&
+      filingUnit.adults.filter(a => a.grossAnnualWages > 0).length === 2 && {
+        nmCoveredQuarters: Object.fromEntries(filingUnit.adults.map(a => [a.id, 4])),
+      }),
     // The Oregon hand worksheet prices a full year of untracked weekly flat reporting
     // for each wage earner (#906). This fixture assumption never applies to saved households.
     ...((home === "US-OR" || column === "US-OR") && {
