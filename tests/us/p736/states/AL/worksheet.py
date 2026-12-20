@@ -157,12 +157,17 @@ def local_bounds(row, quantities, cells, result):
     # still lacks a definition for both employee reductions (#1006).
     uncertain -= places["Opelika"] * rates["Opelika"]
     assert uncertain == 300_570
-    excluded = sum(health + k for _, _, health, k in quantities["workers"])
-    # The verified rate fixes the gross benchmark. Bound the unresolved exclusions.
-    low = -excluded * uncertain / (100 * people)
-    high = 0
+    # Birmingham §§3A-2-3(a)(8), 3A-2-36(6) and 3A-2-37(11): the premium is
+    # always exempt there, but employee deferrals stay in the wage base.
+    birmingham = places["Birmingham"] * rates["Birmingham"]
+    uncertain -= birmingham
+    assert birmingham == 195_893 and uncertain == 104_677
+    premiums = sum(w[2] for w in quantities["workers"])
+    deferrals = sum(w[3] for w in quantities["workers"])
+    high = -premiums * birmingham / (100 * people)
+    low = high - (premiums + deferrals) * uncertain / (100 * people)
     paid = result["county-income"] + result["city-income"]
-    lower = upper = 0
+    lower, upper = float("inf"), -float("inf")
     for deduction in range(whole(paid + low), whole(paid + high) + 1):
         # Within one rounded deduction, the preliminary state payment is fixed.
         # As local tax rises, federal net cannot rise and final state tax cannot fall.
@@ -202,7 +207,8 @@ def calculate(row, quantities, cells):
     assert max(-low, high) <= 15, (row, low, high)
     alternative = form40_lines(row, {**quantities, "stress": True}, cells)
     fuel = cells["federal_gasoline"] + cells["state_gasoline"]
-    return {**result, "al-local-low": low, "al-local-high": high,
+    # The hand comparisons cover the gross benchmark itself as well as the repriced range.
+    return {**result, "al-local-low": min(0, low), "al-local-high": max(0, high),
             "al-local-alternative": signed(alternative, cells["sales"], fuel),
             "column-total": column_total(row, quantities, cells, form40_lines)}
 

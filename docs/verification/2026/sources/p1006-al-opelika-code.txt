@@ -1,4 +1,4 @@
-Title: Opelika Code §§14-26 through 14-37, LOCUS v1.1 text mirror
+Title: Opelika Code §§14-26 through 14-37, LOCUS v1.1 (secondary OCR archive)
 URL: https://datasets-server.huggingface.co/rows?dataset=LocalLaws%2FLOCUS-v1&config=sections&split=train&offset=59505&length=12
 Fetched: 2026-12-19
 SHA-256 of the original: 9bb4e5fb700cdaf351348dbbf357f3c912a2823ff6d9a1fdd826068507c2dd18
