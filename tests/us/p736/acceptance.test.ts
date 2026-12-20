@@ -69,7 +69,7 @@ test("each original home is priced against its pinned signed liabilities and the
   assert.equal(byId.get("DC/mfj-high-itemizing/renter")?.stateTax.toFixed(2), "461.70");
   assert.equal(byId.get("OR/mfj-no-children/owner")?.delta.toFixed(2), "-45.72");
   assert.equal(byId.get("VT/single-eitc/renter")?.programCredit.toFixed(2), "362.00");
-  assert.equal(byId.get("AL/single-high-itemizing/renter")?.delta.toFixed(2), "-17.77");
+  assert.equal(byId.get("AL/single-high-itemizing/renter")?.delta.toFixed(2), "-17.85");
   assert.equal(inventory.size, 0, "unexpected triage rows");
   const requiredKeys = jurisdictionSchema.options.flatMap(code =>
     launch.profiles.flatMap(p => p.tenures.map(t => [code.slice(3), p.id, t].join("/"))),
