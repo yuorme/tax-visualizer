@@ -1,5 +1,5 @@
 import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
-import { attainedAge } from "../../../../../contracts/household.ts";
+import { attainedAge, federallyClaimable } from "../../../../../contracts/household.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
 import { amount, CoverageError, number, positive } from "../../shared.ts";
 import type { CreditRegistry } from "../../types.ts";
@@ -90,7 +90,8 @@ export const seniorCredits: CreditRegistry = {
     order: 120,
     scope: "filing-unit",
     calculate: ({ input }, { params: p }) => {
-      if (!input.filingUnit.adults.some(a => a.age >= number(p, "minimum-age", "years"))) return { amount: 0 };
+      if (!input.filingUnit.adults.some(a => !federallyClaimable(a) && a.age >= number(p, "minimum-age", "years")))
+        return { amount: 0 };
       const income = pitRcIncome(input);
       const band = Math.max(0, Math.ceil(income / positive(p, "income-step", "USD/year")) - 1);
       if (band >= datumArray(p, "maximum-liability").length) return { amount: 0 };

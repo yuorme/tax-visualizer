@@ -1,3 +1,4 @@
+import { outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { program as federalProgram } from "../../../../federal/parameters.ts";
 import { earnedIncomeCredit } from "../../../../federal/tables.ts";
@@ -27,6 +28,52 @@ export function bandRate(p: Fields, key: string, income: number, fallback = 0): 
   const row = rows(p[key], key).find(r => income <= number(r, "through", "USD/year"));
   return row ? number(row, "rate", "fraction") : fallback;
 }
+type PitRcClaim = Pick<CreditInput, "filingUnit" | "jurisdictionInputs" | "quantities">;
+
+/** The launch residence alone doesn't attest to the receipts or the origin of an edited bill. */
+export function statewidePitRc(
+  { filingUnit: unit, jurisdictionInputs: inputs, quantities }: PitRcClaim,
+  program: string,
+) {
+  if (
+    unit.nmRebateCounty !== undefined ||
+    unit.nmPitRc?.additionalHouseholdIncome !== undefined ||
+    unit.nmPitRc?.pensionBasis !== undefined ||
+    unit.adults.some(a => a.annualQualifyingPension || outsideWorkingAgeCoverage(a))
+  )
+    return false;
+  // The original wage-only programs model a statewide projection. Personal returns use v2.
+  if (program === "nm-low-income-comprehensive-rebate" || program === "nm-county-low-income-property-rebate")
+    return true;
+  if (!inputs.westLaunchClaims) return false;
+  if (quantities.tenure === "renter") return unit.nmPitRcRent === undefined;
+  const bill = inputs.annualOwnerTax;
+  const value = quantities.homeValue;
+  return (
+    unit.nmLotRent === undefined &&
+    bill.status === "available" &&
+    bill.origin === "Default" &&
+    value.status === "available" &&
+    value.origin === "Default"
+  );
+}
+
+export function confirmPitRcReceipts(unit: CreditInput["filingUnit"]) {
+  if (
+    unit.nmPitRc?.pensionBasis === undefined &&
+    unit.adults.some(a => a.annualQualifyingPension || outsideWorkingAgeCoverage(a))
+  )
+    throw new CoverageError(
+      "nmPitRc.pensionBasis",
+      "Confirm untaxed pension receipts, including wholly exempt pensions, for PIT-RC line 5. See https://github.com/yuorme/tax-visualizer/issues/914.",
+    );
+  if (unit.nmPitRc?.additionalHouseholdIncome === undefined)
+    throw new CoverageError(
+      "nmPitRc.additionalHouseholdIncome",
+      "Confirm other PIT-RC household income, including zero. See https://github.com/yuorme/tax-visualizer/issues/914.",
+    );
+}
+
 /** PIT-RC lines 4, 5 and 11 include gross wages, pensions and nonmedical plan distributions. */
 export function pitRcIncome(
   input: Pick<CreditInput, "workers" | "filingUnit"> & Partial<Pick<CreditInput, "federal">>,

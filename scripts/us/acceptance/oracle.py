@@ -159,7 +159,10 @@ def capture(rows, statewide=False):
             # The hand replacements are evaluated separately in scoreCase.
             unit = situation["tax_units"][key]
             occupational = row["state"] in {"KY", "CO"}
-            unit["local_occupational_tax"] = {2026: row["localPayment"] if occupational else 0}
+            fee = row["localPayment"] if occupational else 0
+            if row["state"] == "PA":
+                fee = row["localServicesTax"]
+            unit["local_occupational_tax"] = {2026: fee}
             unit["local_income_tax_before_refundable_credits"] = {2026: 0 if occupational else row["localPayment"]}
     sim = simulate(situation)
     # Idaho's senior examples report no Part B premiums on 39R. PE imputes them even
@@ -292,17 +295,35 @@ def statewide_inputs(inputs, worksheet):
         sheet = hand.pop(key)
         # The worksheet supplies remittances, never the final liability or a fitted difference.
         def amount(field):
-            value = float(sheet["default-" + field])
+            cell = sheet.get("default-" + field)
+            if not cell:
+                raise ValueError(f"Missing {key} {field}")
+            value = float(cell)
             if not math.isfinite(value) or value < 0:
                 raise ValueError(f"Invalid {key} {field}")
             return value
-        local = amount("county-income") + amount("city-income")
-        paid = amount("local-payment") if sheet.get("default-local-payment") else local
-        if paid != min(local, paid + amount("state-payment")):
+        county, city = amount("county-income"), amount("city-income")
+        local = county + city
+        state_paid = amount("state-payment")
+        split = row["state"] == "PA"
+        paid = amount("local-payment") if split or sheet.get("default-local-payment") else local
+        amounts = [county, city, paid, state_paid]
+        if split:
+            # PA's local income is fully remitted. LST is billed separately outside line 5a.
+            # Gross and its two parts are independently rounded to four decimals.
+            fee = amount("lst")
+            if abs(round(local * 10000) - round(paid * 10000) - round(fee * 10000)) > 1:
+                raise ValueError(f"Invalid payment split at {key}")
+            # The aligned PA return has zero local tax and the same state payment.
+            if (row["localPayment"] != 0 or row["incomeTaxPayment"] is None or
+                    abs(row["incomeTaxPayment"] - state_paid) >= .0001):
+                raise ValueError(f"Invalid state payment at {key}")
+            amounts.append(fee)
+            row = dict(row, localServicesTax=fee)
+            local = paid
+        elif paid != min(local, paid + state_paid):
             raise ValueError(f"Invalid payment split at {key}")
         # Keep the original case digest and separately bind the actual payment inputs.
-        state_paid = amount("state-payment")
-        amounts = (amount("county-income"), amount("city-income"), paid, state_paid)
         payload = "|".join([row["digest"], *(f"{v:.4f}" for v in amounts)])
         yield {**row, "localPayment": local, "incomeTaxPayment": paid + state_paid,
                "statewideDigest": hashlib.sha256(payload.encode("ascii")).hexdigest()}
