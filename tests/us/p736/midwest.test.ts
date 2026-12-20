@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import test from "node:test";
 import { controlProfiles, launchCases } from "../../../scripts/us/acceptance/cases.ts";
 import {
@@ -283,4 +284,19 @@ test("The Nebraska parcel is priced and missing Kansas EITC receipts cannot pass
   assert.equal(disputed.sheet["ks-homestead-deferred"], "");
   assert.equal(disputed.sheet["ks-homestead-no-prior-eitc"], "385.0000");
   assert.equal(disputed.sheet["ks-homestead-max-prior-eitc"], "140.0000");
+});
+
+test("Iowa school surtax matches the corrected worksheet at four decimals", () => {
+  const iowa = launches.filter(({ input }) => input.state === "IA");
+  assert.equal(iowa.length, 30);
+  const rows = execFileSync("python3", ["-B", "tests/us/p736/states/IA/worksheet.py"], {
+    input: iowa.map(({ input }) => JSON.stringify(input)).join("\n"),
+    encoding: "utf8",
+  });
+  const expected: Record<string, string> = JSON.parse(rows);
+  for (const { input, result } of iowa) {
+    const city = result.tax.lines.find(line => line.id === "city-income");
+    assert.ok(city?.amount != null, idOf(input));
+    assert.equal(city.amount.toFixed(4), expected[idOf(input)], idOf(input));
+  }
 });
