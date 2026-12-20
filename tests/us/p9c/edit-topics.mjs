@@ -5,6 +5,9 @@ import { chromium } from "playwright";
 import { tsImport } from "tsx/esm/api";
 
 const { exerciseDcCare } = await tsImport("../../e2e/helpers/edit-dc-care.mjs", import.meta.url);
+const { profileScenario } = await tsImport("../../../src/us/publication/check.ts", import.meta.url);
+const { loadProfiles } = await tsImport("../../../src/us/publication/load.ts", import.meta.url);
+const oregonFamily = loadProfiles(2026).profiles.find(p => p.id === "mfj-two-children");
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
 const fixtures = JSON.parse(readFileSync(new URL("../p8b/households.json", import.meta.url), "utf8"));
@@ -71,6 +74,73 @@ async function exercise(page) {
   }
   async function fits() {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Viewport overflow");
+  }
+  // Oregon WBF totals and coverage from docs/verification/2026/us/p1015.md.
+  for (const [tenure, mixed, tracked] of [
+    ["owner", "$20,329", "$20,322"],
+    ["renter", "$16,271", "$16,263"],
+  ]) {
+    const scenario = profileScenario(oregonFamily, tenure, "US-OR");
+    delete scenario.orWbfHours;
+    await open(link(scenario));
+    const chart = page.locator('#us-region-plot [aria-label^="OR ·"]');
+    const heading = page.locator("#us-estimate h3").first();
+    const gap = async () => {
+      assert.equal(await heading.textContent(), "Known yearly tax subtotal");
+      assert.match(await chart.getAttribute("aria-label"), /Coverage gap/);
+      assert.match(await page.locator("#us-estimate").textContent(), /Oregon WBF needs assessable hours/);
+    };
+    await gap();
+    assert.equal(await field("orWbfHours-1").inputValue(), "");
+    assert.equal(await origin("orWbfHours-1"), "Unknown");
+    for (const [name, pattern] of [
+      ["reporting", /untracked work paid weekly or biweekly/],
+      ["annual assessable hours", /overtime.*paid travel.*Exclude leave.*standby/],
+    ]) {
+      await page.getByRole("button", { name: `About earner 1 oregon wbf ${name}` }).click();
+      const tip = page.locator("#tip");
+      await tip.waitFor();
+      assert.match(await tip.textContent(), pattern);
+      assert.match(await tip.textContent(), /DCBS form 4999, pp. 4–5/);
+      await fits();
+      await page.keyboard.press("Escape");
+    }
+    await fill("orWbfHours-1", 1200);
+    await gap();
+    await fill("orWbfHours-2", 1200);
+    assert.equal(await heading.textContent(), "Estimated yearly tax");
+    assert.equal(await total(), tracked);
+    assert.ok((await chart.getAttribute("aria-label")).includes(tracked));
+    await field("orWbfHours-2").fill("-1");
+    assert.equal(await field("orWbfHours-2").getAttribute("aria-invalid"), "true");
+    assert.equal(draft().orWbfHours["adult-2"], 1200);
+    await select("orWbfMethod-2", "untracked-flat");
+    assert.equal(await field("orWbfHours-2").count(), 0);
+    assert.equal(await total(), mixed);
+    await fits();
+    await fill("orWbfHours-1", "1246.5");
+    assert.deepEqual((await share()).orWbfHours, { "adult-1": 1246.5, "adult-2": "untracked-flat" });
+    assert.equal(await field("orWbfHours-1").inputValue(), "1246.5");
+    assert.equal(await field("orWbfMethod-2").inputValue(), "untracked-flat");
+    await fill("orWbfHours-1", 0);
+    await page.goto("about:blank");
+    await page.goto(file);
+    await page.click("#switch-country");
+    await settled();
+    assert.deepEqual(draft().orWbfHours, { "adult-1": 0, "adult-2": "untracked-flat" });
+    assert.equal(await field("orWbfHours-1").inputValue(), "0");
+    assert.equal(await origin("orWbfHours-1"), "User-entered");
+    assert.equal(await total(), tenure === "owner" ? "$20,319" : "$16,260");
+    await clear("earner 1 oregon wbf annual assessable hours");
+    await gap();
+    await select("orWbfMethod-2", "");
+    assert.equal(draft().orWbfHours, undefined);
+    await fill("orWbfHours-1", 1200);
+    await page.fill("#us-wages-2", "0");
+    await settled();
+    assert.equal(await field("orWbfMethod-2").count(), 0);
+    assert.equal(await heading.textContent(), "Estimated yearly tax");
+    await fits();
   }
   for (const home of ["US-DE", "US-MD", "US-GA", "US-NC", "US-SC", "US-VA", "US-WV", "US-NY", "US-PA"]) {
     const pension = `${home.slice(3).toLowerCase()}Pension`;
