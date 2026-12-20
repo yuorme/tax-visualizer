@@ -55,11 +55,12 @@ to `main` drops the rule from the working copy until that pull request merges.
 _Orchestrator only; reviewers and coders skip this section._
 Count every compaction, auto or manual, including each "This session is being continued…" summary, and update the
 count in your handoff notes as soon as one appears. A fresh user-started session counts from 0 (old counts: history).
-In the third window (after compaction #2), stop starting issues, coder jobs, fix rounds and reviews as soon as the
-context-handoff reminder fires. The hook warns at 340k and 365k tokens, with auto-compaction near 387k. While the
-context is intact, write the full [session retro](docs/agents/retros.md#milestone-retros) and open its PR when due,
-then write the handoff. Compaction #3 ends the session. If it arrives before the retro and handoff are ready,
-finish them first in the next window, then wind down.
+In windows 1–3, save the handoff notes at each context reminder (340k and 365k tokens) and keep working.
+In the fourth window (after compaction #3), stop starting issues, coder jobs, fix rounds and reviews at the first
+reminder (340k). While context is intact, write the full [session retro](docs/agents/retros.md#milestone-retros)
+and open its PR, then write the final handoff and wind down. Leave room to finish before auto-compaction near
+387k because compacting a session you're about to clear wastes the retro's context. If compaction #4 happens
+anyway, use the saved notes to finish the retro and handoff first in the fifth window, then wind down.
 
 Let running jobs finish and collect their results without follow-up dispatch. Merge or queue PRs
 already approved with green CI, and clean finished worktrees. Put the rest in the handoff (unstarted fix rounds and
