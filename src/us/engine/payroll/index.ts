@@ -4,10 +4,8 @@ import type { EmployeePayrollCalculator, TaxLine, TaxLineIdentity, WorkerWageBas
 import type { Evidence, Unit } from "../../contracts/values.ts";
 import type { JurisdictionData, Parameter } from "../../data/schema.ts";
 
-import { CoverageError, number, rows } from "../federal/parameters.ts";
+import { CoverageError } from "../federal/parameters.ts";
 import { njCareTotals } from "../state/base/regions/ne/new-jersey-care.ts";
-import { arrayNumber, pitRcIncome } from "../state/credits/regions/w/common.ts";
-import { section24Dependent } from "../state/credits/shared.ts";
 import { decimalProduct } from "../wage-arithmetic.ts";
 
 type Program = Extract<JurisdictionData["employeePayroll"], { status: "available" }>["programs"][number];
@@ -100,35 +98,9 @@ function activeWorkerCharge(workers: readonly WorkerWageBases[], annual: number)
   return workers.reduce((sum, worker) => sum + (worker.grossAnnualWages > 0 ? annual : 0), 0);
 }
 
-// The unresolved §125 reading of PIT-RC line 4 (#914) can compound a missing
-// quarter count. Compare line 14 at both endpoints without changing the return.
-function nmRebateRange(unit: FilingUnit, workers: readonly WorkerWageBases[], data: JurisdictionData): number {
-  const credits = data.incomeTax.credits;
-  if (credits.status !== "available" || !workers.some(w => w.section125Reduction)) return 0;
-  const rebate = credits.programs.find(p => p.program === "nm-low-income-comprehensive-rebate-v2");
-  if (!rebate) return 0;
-  const p = rebate.params;
-  const reduced = workers.map(w => ({ ...w, grossAnnualWages: w.grossAnnualWages - w.section125Reduction }));
-  const low = pitRcIncome({ filingUnit: unit, workers: reduced });
-  if (low > number(p, "modified-gross-income-limit", "USD/year")) return 0;
-  const high = pitRcIncome({ filingUnit: unit, workers });
-  const table = rows(p.rows, "rows");
-  const cap = number(p, "exemption-count-cap", "count");
-  let count = unit.adults.length + unit.dependents.filter(section24Dependent).length;
-  for (const adult of unit.adults) {
-    if (adult.legallyBlind) count++;
-    if (adult.age >= number(p, "minimum-age", "years")) count += number(p, "extra-age-count", "count");
-  }
-  function award(income: number) {
-    const row = table.find(r => income <= number(r, "through", "USD/year"));
-    return row ? arrayNumber(row, "amounts", Math.min(count, cap) - 1, "USD/year", cap) : 0;
-  }
-  return Math.abs(award(low) - award(high));
-}
-
 function nmAssessment(
   program: Program,
-  { workers, filingUnit, jurisdiction, nmCoveredQuarters }: Parameters<EmployeePayrollCalculator>[0],
+  { workers, nmPitRcRange, nmCoveredQuarters }: Parameters<EmployeePayrollCalculator>[0],
   evidence: Evidence[],
 ) {
   const fee = datum(program, "quarterly-employee-fee", "USD", evidence);
@@ -143,7 +115,7 @@ function nmAssessment(
   }
   if (!unknown) return known * fee;
   const assumed = unknown * datum(program, "qualifying-quarters-assumed", "count", evidence);
-  if (assumed * fee + nmRebateRange(filingUnit, workers, jurisdiction) > materiality.annualTaxUsd)
+  if (assumed * fee + (nmPitRcRange?.() ?? 0) > materiality.annualTaxUsd)
     throw new PayrollGap(
       "Enter NM covered quarter-ends for paid workers under Household. See https://github.com/yuorme/tax-visualizer/issues/1017.",
     );

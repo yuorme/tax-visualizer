@@ -304,6 +304,7 @@ test("Statement C bars both filed rebates for a dependent but leaves the eligibl
 
 test("Joint section 4 pays one capped award", () => {
   const s = joint([9000, 6000], 900);
+  s.nmCoveredQuarters = { "adult-0": 4, "adult-1": 4 };
   const result = complete(s, data);
   assert.equal(result.line(line), review.joint.county);
   assert.equal(result.bar.tax.netYearlyTax, review.joint.tax);
@@ -316,6 +317,7 @@ test("Unknown county withholds only above $15 for both working-age and senior ow
   for (const senior of [false, true]) {
     for (const row of review.boundary) {
       const s = owner(24000, row.bill, senior);
+      s.nmCoveredQuarters = { "adult-0": 4 };
       if (senior) s.filingUnit.adults[0].age = 65;
       s.filingUnit.nmPitRc = { additionalHouseholdIncome: 0, pensionBasis: 0 };
       delete s.filingUnit.nmRebateCounty;
@@ -345,7 +347,9 @@ for (const kind of ["joint", "senior"] as const) {
   test(`Blank county and other receipts on a $44 ${kind} bill can eliminate line 14`, () => {
     const row = receipts[kind];
     const s = kind === "joint" ? joint([12000, 12000], 44) : owner(24000, 44, true);
+    if (kind === "joint") s.nmCoveredQuarters = { "adult-0": 4, "adult-1": 4 };
     if (kind === "senior") {
+      s.nmCoveredQuarters = { "adult-0": 4 };
       s.filingUnit.adults[0].age = 65;
       s.seniorResidence = "launch-2026";
     }

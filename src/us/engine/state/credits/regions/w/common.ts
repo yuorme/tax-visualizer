@@ -76,10 +76,15 @@ export function confirmPitRcReceipts(unit: CreditInput["filingUnit"]) {
 
 /** PIT-RC lines 4, 5 and 11 include gross wages, pensions and nonmedical plan distributions. */
 export function pitRcIncome(
-  input: Pick<CreditInput, "workers" | "filingUnit"> & Partial<Pick<CreditInput, "federal">>,
+  input: Pick<CreditInput, "workers" | "filingUnit" | "jurisdictionInputs"> & Partial<Pick<CreditInput, "federal">>,
 ): number {
   const unit = input.filingUnit;
-  const wages = Math.round(input.workers.reduce((sum, w) => sum + roundProduct(w.grossAnnualWages, 100), 0) / 100);
+  const exclude = input.jurisdictionInputs.nmPitRcTrial?.excludePremium;
+  const cents = input.workers.reduce(
+    (sum, w) => sum + roundProduct(w.grossAnnualWages, 100) - (exclude ? roundProduct(w.section125Reduction, 100) : 0),
+    0,
+  );
+  const wages = Math.round(cents / 100);
   const pensions = Math.round(
     decimalSum(
       unit.nmPitRc?.pensionBasis ?? 0,

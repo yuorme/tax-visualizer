@@ -91,6 +91,31 @@ function totals(lines: readonly TaxLine[]): TaxTotals {
     : { status: "complete", knownTaxSubtotal, netYearlyTax: knownTaxSubtotal, eligibleForRanking: true };
 }
 
+// Payroll varies independently. Compare whole signed elections so all four PIT-RC awards
+// move together, including the county rebate's effect on Schedule A. Keep #914 open.
+function nmPitRcRange(
+  scenario: UsScenario,
+  premium: boolean,
+  inputs: JurisdictionInputs,
+  baseline: Covered<ScoredElection>,
+  price: (candidate: JurisdictionInputs) => Covered<ScoredElection>,
+) {
+  if (baseline.status === "incomplete") return 0;
+  const county = scenario.tenure === "owner" && scenario.filingUnit.nmRebateCounty === undefined;
+  let low = baseline.value.score;
+  let high = low;
+  for (const excludePremium of premium ? [false, true] : [false]) {
+    for (const claimCounty of county ? [false, true] : [false]) {
+      if (!excludePremium && !claimCounty) continue;
+      const trial = price({ ...inputs, nmPitRcTrial: { excludePremium, claimCounty } });
+      if (trial.status === "incomplete") return Infinity;
+      low = Math.min(low, trial.value.score);
+      high = Math.max(high, trial.value.score);
+    }
+  }
+  return decimalSum(high, -low);
+}
+
 function lakeElectionTax(lines: readonly TaxLine[]): number {
   let total = 0;
   for (const line of lines) {
@@ -306,10 +331,62 @@ function calculateBar(
       reason: workers.gaps.map(g => g.reason).join("; "),
     });
   } else {
+    // PTC is a separate prior-year payment. Check the current return for an independent DAC gap as well.
+    const ptcOnly = incomeGaps.length === 1 && incomeGaps[0].path === "coPropertyRentHeat";
+    const electionInputs = jurisdiction === "US-PA" ? withPaWorkers(inputs, workers.value) : inputs;
+    const price = (candidate: JurisdictionInputs) =>
+      priceSeniorElection(scenario, data, candidate, federalData, (jurisdictionInputs, variant = scenario) => {
+        const trial =
+          jurisdiction === "US-PA" &&
+          (jurisdictionInputs.northeastPensionBound || jurisdictionInputs.paExcludeLocalPension);
+        const ledger = trial
+          ? calculateDefaultTaxes({
+              scenario: variant,
+              quantities,
+              inputs: jurisdictionInputs,
+              federal: federalData,
+              data,
+            })
+          : lines;
+        const payments = trial ? ledger.filter(line => line.category === "local-income") : local;
+        const petition = ledger.find(line => line.id === "pa-philadelphia-wage-refund");
+        if (trial) {
+          const missing = [...payments, petition].find(line => line?.status === "missing");
+          if (missing?.status === "missing")
+            return { status: "incomplete", gaps: [{ path: missing.id, reason: missing.reason }] };
+        }
+        const election = selectElection({
+          scenario: variant,
+          workers:
+            jurisdiction === "US-NE" ? neMedicalWorkers(scenario, workers.value, jurisdictionInputs) : workers.value,
+          quantities,
+          jurisdictionInputs,
+          data,
+          federalData,
+          eligibleGeneralSalesTax,
+          localIncomeTax: decimalSum(...payments.map(line => line.amount ?? 0)),
+          paymentEvidence: [...stateEvidence, ...payments.flatMap(l => (l.status === "missing" ? [] : l.evidence))],
+        });
+        // The petition changes the signed comparison, never the gross Schedule A payment.
+        if (!petition?.amount || election.status === "incomplete") return election;
+        return {
+          status: "complete",
+          value: { ...election.value, score: decimalSum(election.value.score, petition.amount) },
+        };
+      });
+    incomeTax = incomeGaps.length && !ptcOnly ? { status: "incomplete", gaps: incomeGaps } : price(electionInputs);
     lines.push(
       ...calculateFederalPayroll({ filingUnit, workers: workers.value, data: federalData }),
       ...calculateEmployeePayroll({
         nmCoveredQuarters: scenario.nmCoveredQuarters,
+        nmPitRcRange: () =>
+          nmPitRcRange(
+            scenario,
+            workers.value.some(w => w.section125Reduction > 0),
+            electionInputs,
+            incomeTax,
+            price,
+          ),
         orWbfHours: scenario.orWbfHours,
         filingUnit,
         workers: workers.value,
@@ -318,53 +395,6 @@ function calculateBar(
         mnPaidLeaveWithheld: resolved.mnPaidLeaveWithheld,
       }),
     );
-    // PTC is a separate prior-year payment. Check the current return for an independent DAC gap as well.
-    const ptcOnly = incomeGaps.length === 1 && incomeGaps[0].path === "coPropertyRentHeat";
-    const electionInputs = jurisdiction === "US-PA" ? withPaWorkers(inputs, workers.value) : inputs;
-    incomeTax =
-      incomeGaps.length && !ptcOnly
-        ? { status: "incomplete", gaps: incomeGaps }
-        : priceSeniorElection(scenario, data, electionInputs, federalData, (jurisdictionInputs, variant = scenario) => {
-            const trial =
-              jurisdiction === "US-PA" &&
-              (jurisdictionInputs.northeastPensionBound || jurisdictionInputs.paExcludeLocalPension);
-            const ledger = trial
-              ? calculateDefaultTaxes({
-                  scenario: variant,
-                  quantities,
-                  inputs: jurisdictionInputs,
-                  federal: federalData,
-                  data,
-                })
-              : lines;
-            const payments = trial ? ledger.filter(line => line.category === "local-income") : local;
-            const petition = ledger.find(line => line.id === "pa-philadelphia-wage-refund");
-            if (trial) {
-              const missing = [...payments, petition].find(line => line?.status === "missing");
-              if (missing?.status === "missing")
-                return { status: "incomplete", gaps: [{ path: missing.id, reason: missing.reason }] };
-            }
-            const election = selectElection({
-              scenario: variant,
-              workers:
-                jurisdiction === "US-NE"
-                  ? neMedicalWorkers(scenario, workers.value, jurisdictionInputs)
-                  : workers.value,
-              quantities,
-              jurisdictionInputs,
-              data,
-              federalData,
-              eligibleGeneralSalesTax,
-              localIncomeTax: decimalSum(...payments.map(line => line.amount ?? 0)),
-              paymentEvidence: [...stateEvidence, ...payments.flatMap(l => (l.status === "missing" ? [] : l.evidence))],
-            });
-            // The petition changes the signed comparison, never the gross Schedule A payment.
-            if (!petition?.amount || election.status === "incomplete") return election;
-            return {
-              status: "complete",
-              value: { ...election.value, score: decimalSum(election.value.score, petition.amount) },
-            };
-          });
     if (ptcOnly)
       incomeTax = {
         status: "incomplete",

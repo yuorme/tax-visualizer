@@ -150,6 +150,8 @@ export interface JurisdictionInputs {
   mnMarriageBound?: "minimum" | "maximum";
   midwestPensions?: Record<string, "ordinary" | "railroad" | "military" | "public">;
   westLaunchClaims?: true;
+  /** Compare PIT-RC interpretations without changing the actual return or federal wages. */
+  nmPitRcTrial?: { excludePremium: boolean; claimCounty: boolean };
   /** An enclosing return compares uncertain facts after all credits and deductions. */
   westPricing?: true;
   coDisabilityBenefitsRuledOut?: boolean;
@@ -340,6 +342,8 @@ export type JurisdictionInputsResolver = (input: {
 }) => JurisdictionInputs;
 export type EmployeePayrollCalculator = (input: {
   nmCoveredQuarters?: UsScenario["nmCoveredQuarters"];
+  /** Price the competing household elections only if the assessment is uncertain. */
+  nmPitRcRange?: () => number;
   orWbfHours?: UsScenario["orWbfHours"];
   mnPaidLeaveWithheld?: number;
   filingUnit: FilingUnit;

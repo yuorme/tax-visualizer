@@ -158,6 +158,9 @@ export const newMexicoDayCare: CreditComponentDefinition = {
         : federalCareLine(environment, "dependentCareCredit"));
     const maximum = Math.max(0, gross - allowed);
     if (!maximum) return { amount: 0 };
+    // Under #914 a previously ineligible claim can enter the range. Price the upper
+    // bound against the ordinary zero, even if a recipient's age is still unknown.
+    if (input.jurisdictionInputs.nmPitRcTrial) return { amount: maximum };
     if (claim?.qualifyingCare && dayCareRebate(lower, allowed, params) !== maximum)
       throw new CoverageError(
         "nmPitRc.qualifyingCare",
