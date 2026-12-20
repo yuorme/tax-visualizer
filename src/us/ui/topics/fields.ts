@@ -30,6 +30,8 @@ export interface TopicField {
   effective: string;
   hint?: string;
   choices?: [string, string][];
+  emptyChoice?: string;
+  emptyOrigin?: string;
   alwaysEditable?: boolean;
   clearGroup?: readonly string[];
   clearLabel?: string;
@@ -161,6 +163,61 @@ function setOptional<T, K extends keyof T>(object: T, key: K, value: T[K] | unde
 }
 
 type Adult = UsScenario["filingUnit"]["adults"][number];
+
+function orWbfFields(s: UsScenario, adult: Adult, n: number): TopicField[] {
+  const hours = s.orWbfHours && Object.hasOwn(s.orWbfHours, adult.id) ? s.orWbfHours[adult.id] : undefined;
+  const periods = Array.isArray(hours);
+  const flat = hours === "untracked-flat";
+  const label = `Earner ${n} Oregon WBF`;
+  function write(value?: number | "untracked-flat") {
+    if (value !== undefined) s.orWbfHours = { ...s.orWbfHours, [adult.id]: value };
+    else if (s.orWbfHours) {
+      delete s.orWbfHours[adult.id];
+      if (!Object.keys(s.orWbfHours).length) delete s.orWbfHours;
+    }
+  }
+  const method: TopicField = {
+    id: `orWbfMethod-${n}`,
+    label: `${label} reporting`,
+    alwaysEditable: true,
+    entered: hours !== undefined,
+    entry: flat ? "untracked-flat" : periods ? "periods" : "",
+    effective: "",
+    emptyChoice: "Enter annual hours",
+    emptyOrigin: "Unknown",
+    hideClear: true,
+    choices: [["untracked-flat", "Full-year untracked weekly flat"]],
+    hint: "Workers’ Benefit Fund (WBF). If hours are tracked, use actual hours. Only choose weekly flat for a full year of untracked work paid weekly or biweekly under a documented flat method. Add no extra hours. For other untracked work, enter the annual total from the employer’s documented contract, flat or other reasonable method. Oregon DCBS form 4999, pp. 4–5.",
+    set(value) {
+      if (value === "untracked-flat") write(value);
+      else if (flat || periods) write();
+    },
+  };
+  // Preserve pay-period rounding on incoming links until the user changes methods.
+  if (periods) method.choices?.push(["periods", "Saved pay periods"]);
+  if (flat || periods) return [method];
+  const id = `orWbfHours-${n}`;
+  return [
+    method,
+    {
+      id,
+      label: `${label} annual assessable hours`,
+      alwaysEditable: true,
+      entered: hours !== undefined,
+      entry: hours === undefined ? "" : String(hours),
+      effective: "Unknown",
+      emptyOrigin: "Unknown",
+      hint: "For tracked hours, include overtime, orientation, required training and paid travel. Exclude leave, on-call and standby time. For flat reporting, enter your employer’s annual total without adding hours. Keep fractions. Enter zero for none or leave blank if unknown. Annual totals estimate the assessment with one rounding per worker instead of per paycheck. Oregon DCBS form 4999, pp. 4–5.",
+      set(raw) {
+        if (!raw) return write();
+        const value = Number(raw);
+        if (!validNumber.test(raw) || !Number.isFinite(value))
+          throw new FieldError(id, `Enter nonnegative annual hours for earner ${n}, or leave blank if unknown.`);
+        write(value);
+      },
+    },
+  ];
+}
 
 function ndPensionFields(adult: Adult, n: number): TopicField[] {
   const excluded = adult.ndPensionExclusions;
@@ -772,6 +829,7 @@ export function fieldsFor(
           true,
         );
       if (s.home === "US-OR" || view.destination === "US-OR") {
+        if (adult.grossAnnualWages > 0) fields.push(...orWbfFields(s, adult, n));
         choice(
           `orSevereDisability-${n}`,
           `Earner ${n} Oregon severe disability`,

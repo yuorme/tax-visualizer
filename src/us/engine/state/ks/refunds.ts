@@ -1,8 +1,46 @@
 import materiality from "../../../../../data/us/materiality.json" with { type: "json" };
+import type { KansasClaim } from "../../../contracts/kansas.ts";
+import type { JurisdictionInputs } from "../../../contracts/stages.ts";
+import type { CoverageGap } from "../../../contracts/values.ts";
 import { decimalProduct, decimalSum } from "../../wage-arithmetic.ts";
 import { amount, CoverageError, itemizationCredit, number, upperRow } from "../credits/shared.ts";
 import type { CreditComponentDefinition } from "../credits/types.ts";
 import { homesteadEligibility, homesteadLine4, kansasHomestead, line15 } from "./homestead.ts";
+
+// Check personal answers before supplying the example base year. A K-40H special
+// qualification can indicate an SVR claim without certifying either route.
+export function possibleSvrClaim(claim: KansasClaim | undefined) {
+  return (
+    claim?.otherClaimFiled === "K-40SVR" ||
+    !!claim?.svrBaseYear ||
+    claim?.svrOtherKansasAgi !== undefined ||
+    claim?.disabilityVeteranOrSurvivorQualification === true
+  );
+}
+
+// A filed SVR uses general assessments on lines 7–8, independent of PT line 11.
+function timelyPayment(claim: KansasClaim | undefined) {
+  return claim?.otherClaimFiled === "K-40SVR" ? undefined : claim?.timelyPaidTax;
+}
+
+// An applicable PT payment sets a floor for both the general assessment and the gross bill.
+export function kansasPaymentGap(facts: JurisdictionInputs): CoverageGap | undefined {
+  const { ksHomestead: claim, annualOwnerTax: bill } = facts;
+  const timely = timelyPayment(claim);
+  if (timely === undefined || bill.status !== "available") return;
+  const general = claim?.eligibleGeneralPropertyTax;
+  const advance = facts.propertyReliefAlreadyIncluded
+    ? (claim?.refundAdvance ?? (claim?.priorYearRefundAwarded === false ? 0 : undefined))
+    : 0;
+  if (
+    (general !== undefined && timely > general) ||
+    (advance !== undefined && timely > decimalSum(bill.value, advance))
+  )
+    return {
+      path: "annualPropertyBill",
+      reason: "Enter a Kansas bill and general tax covering the K-40PT timely payment (#794)",
+    };
+}
 
 // All three claims settle the same advance. Keep their separate ledger keys,
 // posting both the award and any repayment only on the elected form.
@@ -15,6 +53,9 @@ export const kansasRefund: CreditComponentDefinition = {
     const { adults, filingStatus } = input.filingUnit;
     const facts = input.jurisdictionInputs;
     const claim = facts.ksHomestead;
+    const gap = kansasPaymentGap(facts);
+    if (gap) throw new CoverageError(gap.path, gap.reason);
+    const timelyPaidTax = timelyPayment(claim);
     const rules = input.data.housingCredits;
     const h = itemizationCredit(rules, "ks-homestead-v2", filingStatus);
     const pt = itemizationCredit(rules, "ks-safesr-v1", filingStatus);
@@ -30,16 +71,8 @@ export const kansasRefund: CreditComponentDefinition = {
     const filed = claim?.otherClaimFiled;
     const base = claim?.svrBaseYear;
     const route = claim?.svrQualification;
-    // Line 1 is only the age route. A filed SVR, base-year history or a special claim
-    // can also point to lines 2 and 3. A K-40H disability answer alone cannot certify either.
     const special = route === "veteran" || route === "survivor";
-    const pending =
-      !svrAge &&
-      route === undefined &&
-      (filed === "K-40SVR" ||
-        !!base ||
-        claim?.svrOtherKansasAgi !== undefined ||
-        claim?.disabilityVeteranOrSurvivorQualification === true);
+    const pending = !svrAge && route === undefined && possibleSvrClaim(claim);
     const agi = input.base.adjustedGrossIncome;
     const canFreeze =
       filed !== "K-40PT" &&
@@ -73,7 +106,7 @@ export const kansasRefund: CreditComponentDefinition = {
         claim?.eligibleGeneralPropertyTax !== undefined
           ? Math.round(claim.eligibleGeneralPropertyTax)
           : bound === "low"
-            ? Math.min(bill, Math.round(claim?.timelyPaidTax ?? 0))
+            ? Math.min(bill, Math.round(timelyPaidTax ?? 0))
             : bill;
       const benefits = claim?.eligibleSocialSecurityAndSsi ?? (bound === "high" ? 0 : ss);
       const income =
@@ -90,7 +123,7 @@ export const kansasRefund: CreditComponentDefinition = {
             )
           : undefined;
       const homestead = line15(h.params, band, gross);
-      const timely = Math.min(gross, Math.round(claim?.timelyPaidTax ?? (bound === "low" ? 0 : gross)));
+      const timely = Math.min(gross, Math.round(timelyPaidTax ?? (bound === "low" ? 0 : gross)));
       const relief =
         ptAge &&
         canPay &&
@@ -161,7 +194,7 @@ export const kansasRefund: CreditComponentDefinition = {
     }
     const winner = election("ordinary", advance);
     const assumption =
-      winner.id === pt.id && claim?.timelyPaidTax === undefined
+      winner.id === pt.id && timelyPaidTax === undefined
         ? "Kansas assumes eligible general property tax was paid timely on K-40PT line 11."
         : undefined;
     return winner.id === program.id
