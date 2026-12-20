@@ -1913,12 +1913,14 @@ housingCredits:
             estimated: true
             derivation: >-
               In eligible-counties order, (667601 + 229091 + 19407 + 156907) / 2125498.
-              Use this statewide estimate for working-age owners with unknown county
+              Reserve this estimate for statewide comparisons with unknown county
               (https://github.com/yuorme/tax-visualizer/issues/736).
         calculation: >-
           For owners in a participating county, apply the Table 3 MGI rate to the principal residence
-          bill and cap the rounded product. Weight only the unknown-county estimate after capping.
-          Renters and owners outside participating counties receive zero.
+          bill and cap the rounded product once per return. Weight only the statewide estimate after
+          capping. Ask for material missing personal facts. Assume no county award for an immaterial
+          unknown county. Renters, nonparticipating counties and returns without a qualifying claimant
+          receive zero (PIT-RC Statement C, RC-2).
 localIncome:
   basicEffectivePercentOfGross:
     evidence: &a19

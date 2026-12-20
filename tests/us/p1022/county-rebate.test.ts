@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { createStateCreditCalculator, propertyTaxForDeductions } from "../../../src/us/engine/state/credits/index.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
@@ -10,9 +11,11 @@ import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { complete, household, year } from "../p414-midwest/production.ts";
 import golden from "./golden.json" with { type: "json" };
+import review from "./review.json" with { type: "json" };
 
 const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-NM") };
 const line = "credit:nm-county-low-income-property-rebate:applied";
+const comprehensive = "credit:nm-low-income-comprehensive-rebate:applied";
 const profiles = loadProfiles(2026).profiles;
 
 test("Box 18 counties account for the statewide estimate using the Census resident counts", () => {
@@ -39,7 +42,7 @@ test("Box 18 counties account for the statewide estimate using the Census reside
   assert.equal(share.value, residents.reduce((a, b) => a + b, 0) / total);
 });
 
-for (const { tenure, county, pension, additional = 0, bill = 1756, rebate } of golden) {
+for (const { tenure, county, pension, additional = 0, bill = 1756, rebate, gap } of golden) {
   test(`NM single-eitc ${tenure} county ${county ?? "unknown"}, pension ${pension ?? 0}, other ${additional}`, () => {
     const profile = profiles.find(p => p.id === "single-eitc");
     assert.ok(profile && (tenure === "owner" || tenure === "renter"));
@@ -58,6 +61,8 @@ for (const { tenure, county, pension, additional = 0, bill = 1756, rebate } of g
       assert.equal(s.filingUnit.nmPitRc.pensionBasis, 0);
     } else if (county !== undefined) s.filingUnit.nmRebateCounty = county;
     assert.equal(s.filingUnit.nmRebateCounty, county);
+    if (gap) return withheld(s, gap);
+    assert.ok(rebate !== undefined);
     const result = complete(s, data);
     assert.equal(result.line(line), rebate);
     if (tenure === "owner") {
@@ -116,29 +121,56 @@ test("Section 4 honors the same county on either side of the senior age boundary
   }
 });
 
-test("Filed AGI floors PIT-RC income and a stale owner bill cannot qualify a renter", () => {
-  const s = owner(15000, 800);
-  const { bar, income } = complete(s, data);
-  const { quantities } = calculateHousehold(s, data);
+// Build the filed worksheet with complete facts, then price the original claim independently.
+function filedInput(s: UsScenario) {
+  const seed = structuredClone(s);
+  seed.filingUnit.nmRebateCounty ??= false;
+  seed.filingUnit.nmPitRc ??= {};
+  seed.filingUnit.nmPitRc.additionalHouseholdIncome ??= 0;
+  for (const adult of seed.filingUnit.adults) delete adult.claimableAsDependent;
+  const { bar, income } = complete(seed, data);
+  const { quantities } = calculateHousehold(seed, data);
   assert.equal(quantities.workers.status, "complete");
-  const workers = quantities.workers.value;
-  const credits = createStateCreditCalculator({ federalData: year.federal });
-  function filed(nmRebateCounty: boolean, adjustedGrossIncome: number, tenure = quantities.tenure) {
-    const input = {
-      data: data.jurisdictions[0],
-      quantities: { ...quantities, tenure },
-      workers,
-      filingUnit: { ...s.filingUnit, nmRebateCounty },
-      jurisdictionInputs: bar.inputs,
-      elections: income.elections,
-      pass: "final" as const,
-      federal: { pass: "final" as const, lines: { ...income.federal, adjustedGrossIncome } },
-      base: income.stateReturn.bases[0],
-      federalTaxSubtraction: 0,
-    };
-    const schedule = calculateStateSchedule(input);
-    assert.equal(schedule.status, "complete");
-    const result = credits({ ...input, schedule: schedule.value });
+  const input = {
+    data: data.jurisdictions[0],
+    quantities,
+    workers: quantities.workers.value,
+    filingUnit: s.filingUnit,
+    jurisdictionInputs: bar.inputs,
+    elections: income.elections,
+    pass: "final" as const,
+    federal: { pass: "final" as const, lines: income.federal },
+    base: income.stateReturn.bases[0],
+    federalTaxSubtraction: 0,
+  };
+  const schedule = calculateStateSchedule(input);
+  assert.equal(schedule.status, "complete");
+  return { ...input, schedule: schedule.value };
+}
+const credits = createStateCreditCalculator({ federalData: year.federal });
+
+function withheld(s: UsScenario, path: string) {
+  const bar = calculateHousehold(s, data).results[0];
+  assert.equal(bar.tax.eligibleForRanking, false);
+  assert.equal(bar.tax.netYearlyTax, null);
+  for (const stage of [bar.incomeTax, credits(filedInput(s))]) {
+    assert.equal(stage.status, "incomplete");
+    assert.ok(
+      stage.gaps.some(g => g.path === path && g.reason.includes("/issues/914")),
+      JSON.stringify(stage.gaps),
+    );
+  }
+}
+
+test("Filed AGI floors PIT-RC income and a stale owner bill cannot qualify a renter", () => {
+  const input = filedInput(owner(15000, 800));
+  function filed(nmRebateCounty: boolean, adjustedGrossIncome: number, tenure = input.quantities.tenure) {
+    const result = credits({
+      ...input,
+      quantities: { ...input.quantities, tenure },
+      filingUnit: { ...input.filingUnit, nmRebateCounty },
+      federal: { pass: "final", lines: { ...input.federal.lines, adjustedGrossIncome } },
+    });
     assert.equal(result.status, "complete");
     return result.value.returnLines[line];
   }
@@ -146,4 +178,115 @@ test("Filed AGI floors PIT-RC income and a stale owner bill cannot qualify a ren
   assert.equal(filed(true, 24000), 280);
   assert.equal(filed(true, 24001), 0);
   assert.equal(filed(true, 24000, "renter"), 0);
+  input.filingUnit.nmRebateCounty = false;
+  input.jurisdictionInputs.annualOwnerTax = { status: "missing", unit: "USD/year", reason: "No bill" };
+  assert.equal(filed(false, 24000), 0);
+});
+
+test("PIT-RC line 12 distinguishes blank, confirmed zero and $1 at the line 18 cutoff", () => {
+  for (const row of review.otherIncome) {
+    const s = owner(23000, 800);
+    Object.assign(s.filingUnit.adults[0], { annualQualifyingPension: 1000, nmPension: "ordinary" });
+    s.filingUnit.nmPitRc = { pensionBasis: 0, additionalHouseholdIncome: row.additional };
+    if (row.gap) {
+      withheld(s, row.gap);
+      const deduction = propertyTaxForDeductions(filedInput(s));
+      assert.equal(deduction.status, "incomplete");
+      assert.equal(deduction.gaps[0].path, row.gap);
+      continue;
+    }
+    const result = complete(s, data);
+    assert.equal(result.line(line), row.rebate);
+    assert.equal(result.bar.tax.netYearlyTax, row.tax);
+    const filed = credits(filedInput(s));
+    assert.equal(filed.status, "complete");
+    assert.equal(filed.value.returnLines[line], row.rebate);
+    assert.equal(filed.value.netIncomeTax, result.income.stateTaxes[0].netIncomeTax);
+  }
+});
+
+test("Other income can eliminate line 14 even when the known county award is only $15", () => {
+  const s = owner(24000, 44);
+  delete s.filingUnit.nmPitRc;
+  withheld(s, "nmPitRc.additionalHouseholdIncome");
+  s.filingUnit.nmPitRc = { additionalHouseholdIncome: 0 };
+  assert.equal(complete(s, data).line(comprehensive), 88);
+  s.filingUnit.nmPitRc.additionalHouseholdIncome = 12001;
+  assert.equal(complete(s, data).line(comprehensive), 0);
+});
+
+test("Only the statewide launch parcel uses the population share", () => {
+  const profile = profiles.find(p => p.id === "single-eitc");
+  assert.ok(profile);
+  const s = profileScenario(profile, "owner", "US-NM");
+  assert.equal(complete(s, data).line(line), 176.68899241495404);
+  s.household.homeValue = 300000;
+  withheld(s, "nmRebateCounty");
+  delete s.household.homeValue;
+  s.filingUnit.nmPitRc = { additionalHouseholdIncome: 0 };
+  withheld(s, "nmRebateCounty");
+});
+
+function joint(wages: number[], annualPropertyBill: number) {
+  const s = household("US-NM", {
+    wages,
+    status: "married-filing-jointly",
+    tenure: "owner",
+    overrides: { annualPropertyBill, propertyReliefAlreadyIncluded: false },
+  });
+  s.filingUnit.nmRebateCounty = true;
+  s.filingUnit.nmPitRc = { additionalHouseholdIncome: 0 };
+  return s;
+}
+
+test("Statement C bars both filed rebates for a dependent but leaves the eligible spouse", () => {
+  const s = owner(0, 800);
+  s.filingUnit.adults[0].claimableAsDependent = true;
+  const bar = calculateHousehold(s, data).results[0];
+  assert.equal(bar.tax.eligibleForRanking, false);
+  const single = credits(filedInput(s));
+  assert.equal(single.status, "complete");
+  assert.equal(single.value.returnLines[line], review.dependent.county);
+  assert.equal(single.value.returnLines[comprehensive], review.dependent.comprehensive);
+  assert.equal(800 + single.value.netIncomeTax, review.dependent.tax);
+  const couple = joint([0, 0], 800);
+  couple.filingUnit.adults[0].claimableAsDependent = true;
+  for (let i = 0; i < 2; i++) {
+    const filed = credits(filedInput(couple));
+    assert.equal(filed.status, "complete");
+    assert.equal(filed.value.returnLines[line], review.eligibleSpouse.county);
+    assert.equal(filed.value.returnLines[comprehensive], review.eligibleSpouse.comprehensive);
+    couple.filingUnit.adults.reverse();
+  }
+});
+
+test("Joint section 4 pays one capped award", () => {
+  const s = joint([9000, 6000], 900);
+  const result = complete(s, data);
+  assert.equal(result.line(line), review.joint.county);
+  assert.equal(result.bar.tax.netYearlyTax, review.joint.tax);
+  const filed = credits(filedInput(s));
+  assert.equal(filed.status, "complete");
+  assert.equal(filed.value.returnLines[line], review.joint.county);
+});
+
+test("Unknown county withholds only above $15 for both working-age and senior owners", () => {
+  for (const senior of [false, true]) {
+    for (const row of review.boundary) {
+      const s = owner(24000, row.bill, senior);
+      if (senior) s.filingUnit.adults[0].age = 65;
+      s.filingUnit.nmPitRc = { additionalHouseholdIncome: 0, pensionBasis: 0 };
+      delete s.filingUnit.nmRebateCounty;
+      if (row.gap) {
+        withheld(s, row.gap);
+        continue;
+      }
+      assert.equal(complete(s, data).line(line), row.rebate);
+      const filed = credits(filedInput(s));
+      assert.equal(filed.status, "complete");
+      assert.equal(filed.value.returnLines[line], row.rebate);
+      s.filingUnit.nmRebateCounty = true;
+      assert.equal(complete(s, data).line(line), 15);
+    }
+  }
 });

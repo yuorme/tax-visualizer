@@ -1,0 +1,11 @@
+{
+  "otherIncome": [
+    { "gap": "nmPitRc.additionalHouseholdIncome" },
+    { "additional": 0, "rebate": 280, "tax": 3090.5 },
+    { "additional": 1, "rebate": 0, "tax": 3370.5 }
+  ],
+  "dependent": { "comprehensive": 0, "county": 0, "tax": 800 },
+  "eligibleSpouse": { "comprehensive": 230, "county": 350 },
+  "joint": { "county": 350, "tax": 702.5 },
+  "boundary": [{ "bill": 44, "rebate": 0 }, { "bill": 45, "gap": "nmRebateCounty" }]
+}

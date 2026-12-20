@@ -1,3 +1,4 @@
+import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
 import { federallyClaimable, outsideWorkingAgeCoverage } from "../../../../../contracts/household.ts";
 import { missing, product } from "../../../../defaults/resolve.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
@@ -264,6 +265,9 @@ export const incomeCredits: CreditRegistry = {
     order: 110,
     scope: "filing-unit",
     calculate: ({ input }, { params: p }) => {
+      // PIT-RC Statement C and line 2a exclude the nonqualifying spouse only.
+      const claimants = input.filingUnit.adults.filter(a => !federallyClaimable(a));
+      if (!claimants.length) return { amount: 0 };
       const income = pitRcIncome(input);
       if (income > number(p, "modified-gross-income-limit", "USD/year")) return { amount: 0 };
       if (
@@ -282,7 +286,7 @@ export const incomeCredits: CreditRegistry = {
       );
       if (!row) throw new CoverageError("rows", "Missing modified gross income band within the rebate limit");
       const cap = number(p, "exemption-count-cap", "count");
-      let count = exemptionCount(input);
+      let count = claimants.length + input.filingUnit.dependents.filter(section24Dependent).length;
       if (p["extra-age-count"] && input.filingUnit.adults.some(outsideWorkingAgeCoverage)) {
         if (
           input.filingUnit.nmPitRc?.additionalHouseholdIncome === undefined &&
@@ -292,12 +296,23 @@ export const incomeCredits: CreditRegistry = {
             "nmPitRc.additionalHouseholdIncome",
             "Confirm other household income for PIT-RC lines 4–12 (#794)",
           );
-        for (const a of input.filingUnit.adults) {
+        for (const a of claimants) {
           if (a.legallyBlind) count++;
           if (a.age >= number(p, "minimum-age", "years")) count += number(p, "extra-age-count", "count");
         }
       }
-      return { amount: arrayNumber(row, "amounts", Math.min(count, cap) - 1, "USD/year", cap) };
+      const rebate = arrayNumber(row, "amounts", Math.min(count, cap) - 1, "USD/year", cap);
+      // An entered county claim can lose line 14 as well, even with a small or zero line 18c.
+      if (
+        input.filingUnit.nmRebateCounty !== undefined &&
+        input.filingUnit.nmPitRc?.additionalHouseholdIncome === undefined &&
+        rebate > materiality.annualTaxUsd
+      )
+        throw new CoverageError(
+          "nmPitRc.additionalHouseholdIncome",
+          "Confirm other PIT-RC household income, including zero. See https://github.com/yuorme/tax-visualizer/issues/914.",
+        );
+      return { amount: rebate };
     },
   },
   "or-personal-exemption-credit": {
