@@ -205,16 +205,13 @@ function calculateBar(
           filingUnit.adults.some(a => a.age >= number(seniorProgram.params, "transfer-age", "years")))
       : filingUnit.adults.some(a => a.age > freezeAge);
   const raw = resolveJurisdictionInputs({ scenario, quantities, data });
-  // Line 4 and prior refund history do not identify a different parcel.
-  const {
-    federalEitcReceived = filingUnit.ksFederalEitcReceived,
-    priorYearRefundAwarded,
-    priorYearRefundReceived,
-    ...ksFacts
-  } = ksHomestead ?? {};
-  if (ksHomestead && Object.values(ksFacts).some(value => value !== undefined)) {
-    raw.ksHomestead = ksFacts;
-    const advance = ksFacts.refundAdvance;
+  // Only a personal parcel displaces the Kansas example, including a zero bill or no eligible base year.
+  if (ksHomestead) {
+    const { refundAdvance: advance, eligibleGeneralPropertyTax, deductiblePropertyTaxPaid, svrBaseYear } = ksHomestead;
+    if (
+      [advance, eligibleGeneralPropertyTax, deductiblePropertyTaxPaid, svrBaseYear].some(value => value !== undefined)
+    )
+      raw.ksHomestead = ksHomestead;
     const bill = raw.annualOwnerTax;
     if (advance && scenario.tenure === "owner" && !raw.propertyReliefAlreadyIncluded && bill.status === "available") {
       // Enter a gross or net bill on the same basis for the property ledger and both deduction elections.
@@ -239,11 +236,11 @@ function calculateBar(
     mayHaveOwnerRelief ? seniorProgram : undefined,
   );
   if (jurisdiction === "US-KS" && scenario.tenure === "owner") {
-    const history: KansasClaim = {};
-    if (federalEitcReceived !== undefined) history.federalEitcReceived = federalEitcReceived;
-    if (priorYearRefundAwarded !== undefined) history.priorYearRefundAwarded = priorYearRefundAwarded;
-    if (priorYearRefundReceived !== undefined) history.priorYearRefundReceived = priorYearRefundReceived;
-    if (Object.keys(history).length) resolved.ksHomestead = { ...resolved.ksHomestead, ...history };
+    // Filed lines override the example's benefit, qualification and timely payment defaults.
+    const claim: KansasClaim = Object.fromEntries(Object.entries(ksHomestead ?? {}).filter(([, v]) => v !== undefined));
+    if (claim.federalEitcReceived === undefined && filingUnit.ksFederalEitcReceived !== undefined)
+      claim.federalEitcReceived = filingUnit.ksFederalEitcReceived;
+    if (Object.keys(claim).length) resolved.ksHomestead = { ...resolved.ksHomestead, ...claim };
   }
   const lines = [...calculateDefaultTaxes({ scenario, quantities, inputs: resolved, federal: federalData, data })];
   const sales = lines.find(line => line.category === "sales");
