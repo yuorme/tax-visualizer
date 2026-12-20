@@ -349,31 +349,48 @@ const itemizer = household("US-AL", {
   overrides: { annualPropertyBill: 18, propertyReliefAlreadyIncluded: false },
 });
 Object.assign(itemizer.filingUnit.adults[0], { annualQualifyingPension: 6500, alPension: "defined-benefit" });
+const nearbyItemizer = {
+  ...itemizer,
+  household: { ...itemizer.household, annualMortgageInterest: 24002 },
+};
 for (const [route, scenario] of [
   ["household", itemizer],
   ["saved", saved(itemizer)],
 ] as const)
-  test(`AL ${route} gross $18 bill needs the $17 intermediate payment`, () => {
+  test(`AL ${route} gross $18 bill stays within $15 at the corrected occupational rate`, () => {
+    const bar = calculateHousehold(scenario, data(scenario)).results[0];
+    assert.equal(bar.tax.eligibleForRanking, true);
+    assert.equal(total(scenario), round2.al[2]);
+  });
+for (const [route, scenario] of [
+  ["household", nearbyItemizer],
+  ["saved", saved(nearbyItemizer)],
+] as const)
+  test(`AL ${route} gross $18 bill needs the $17 intermediate payment at $24,002 interest`, () => {
     const bar = calculateHousehold(scenario, data(scenario)).results[0];
     assert.equal(bar.tax.eligibleForRanking, false);
     assert.match(JSON.stringify(bar.incomeTax), /annualPropertyBill/);
   });
-test("AL confirmed bills straddle the federal table step, including filed itemization", () => {
-  const confirmed = saved(itemizer);
-  const bill = confirmed.homeOverrides;
-  assert.ok(bill);
-  bill.propertyReliefAlreadyIncluded = true;
-  const totals = [0, 17, 18].map(amount => {
-    bill.annualPropertyBill = amount;
-    for (const pass of [true, false]) {
-      const input = filed(confirmed, pass);
-      assert.equal(unpack(calculateStateBase(input, options))[0].returnLines.propertyDeduction, amount);
-      for (const c of unpack(stateBaseCandidates(input, options)))
-        assert.equal(c.bases[0].returnLines.propertyDeduction, amount);
-    }
-    return total(confirmed);
+for (const [scenario, expected, intermediateSpread] of [
+  [itemizer, round2.al, 6],
+  [nearbyItemizer, round2.alNearby, 17],
+] as const)
+  test(`AL confirmed bills include federal table repricing and filed itemization at $${scenario.household.annualMortgageInterest} interest`, () => {
+    const confirmed = saved(scenario);
+    const bill = confirmed.homeOverrides;
+    assert.ok(bill);
+    bill.propertyReliefAlreadyIncluded = true;
+    const totals = [0, 17, 18].map(amount => {
+      bill.annualPropertyBill = amount;
+      for (const pass of [true, false]) {
+        const input = filed(confirmed, pass);
+        assert.equal(unpack(calculateStateBase(input, options))[0].returnLines.propertyDeduction, amount);
+        for (const c of unpack(stateBaseCandidates(input, options)))
+          assert.equal(c.bases[0].returnLines.propertyDeduction, amount);
+      }
+      return total(confirmed);
+    });
+    assert.deepEqual(totals, expected);
+    assert.equal(totals[2] - totals[0], 7);
+    assert.equal(totals[1] - totals[0], intermediateSpread);
   });
-  assert.deepEqual(totals, round2.al);
-  assert.equal(totals[2] - totals[0], 7);
-  assert.equal(totals[1] - totals[0], 17);
-});

@@ -5,7 +5,7 @@ import { deriveDriving } from "../../../scripts/us/derive/driving.ts";
 import { deriveHousing } from "../../../scripts/us/derive/housing.ts";
 import { deriveIrsSpending } from "../../../scripts/us/derive/irs-spending.ts";
 import { deriveLocalIncome } from "../../../scripts/us/derive/local-income.ts";
-import { readPinned } from "../../../scripts/us/derive/shared.ts";
+import { datum, readPinned } from "../../../scripts/us/derive/shared.ts";
 import { changeHome, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
@@ -135,6 +135,55 @@ export function incomplete(scenario: UsScenario, data: typeof year) {
   return bar.incomeTax.status === "incomplete" ? bar.incomeTax.gaps : [];
 }
 
+// Apply the source-backed #999 correction to the original collector packet.
+function repriceTuskegee(local: ReturnType<typeof deriveLocalIncome>["localIncome"]) {
+  assert.equal(local.status, "available");
+  const { benchmark, countyEffectivePercentOfGross: county, population } = local;
+  assert.ok(benchmark && population);
+  assert.equal(benchmark.grossAnnualWages.status, "available");
+  assert.equal(county.status, "available");
+  assert.equal(population.stateTotal.status, "available");
+  const area = population.areas.find(area => area.id === "al-county-087-place-77304");
+  const levy = area?.levies.find(levy => levy.id === "al-city-77304");
+  assert.ok(area && levy);
+  assert.equal(area.residents.status, "available");
+
+  const gross = benchmark.grossAnnualWages.value;
+  const liability = gross * 0.03;
+  const rate = (liability / gross) * 100;
+  const sources = ["p999-al-tuskegee-brochure", "p999-al-tuskegee-reporting"];
+  const benchmarkEvidence = {
+    sources: [...sources, "p4-sc-local-method"],
+    vintage: "2026",
+    basis: "derived" as const,
+    estimated: true,
+    derivation:
+      "Under #999, apply the city's 3% rate to the $75,000 of in-city wages with no deductions, " +
+      "yielding $2,250 and an effective 3% of gross.",
+  };
+  levy.statutoryBase.definition =
+    "Ordinary wages earned within Tuskegee city limits. Gross and taxable wages coincide at the benchmark. " +
+    "Treatment of employee deductions is unresolved under #1006.";
+  levy.evidence = { sources, vintage: "2026", basis: "published", estimated: false };
+  levy.annualTaxAtBenchmark = datum(liability, "USD/year", benchmarkEvidence);
+  levy.effectivePercentOfGross = { status: "available", value: rate, unit: "percent", evidence: benchmarkEvidence };
+  area.cityAnnualTaxAtBenchmark = datum(liability, "USD/year", benchmarkEvidence);
+
+  const cityRate = (549_017 + (rate - 2) * area.residents.value) / population.stateTotal.value;
+  const defaultEvidence = {
+    ...county.evidence,
+    sources: [...county.evidence.sources, ...sources],
+    derivation:
+      "Use the same resident weights and $75,000 benchmark as the county default. " +
+      "Under #999, replace Tuskegee's 2% survey rate with the city's 3% for 8,644 residents. " +
+      "The city sum is (549017 + 8644) / 5193088 percent. Basic also includes the Macon remainder, " +
+      "adding 8308 / 5193088 percentage points. Wage exclusions remain open under #1006.",
+  };
+  local.cityEffectivePercentOfGross = datum(cityRate, "percent", defaultEvidence);
+  local.basicEffectivePercentOfGross = datum(cityRate + county.value, "percent", defaultEvidence);
+  return local;
+}
+
 export function registerHouseholdTests(
   home: UsScenario["home"],
   golden: Record<string, ExpectedHousehold>,
@@ -176,7 +225,9 @@ export function registerHouseholdTests(
     assert.deepEqual(deriveHousing(packet("housing")).housing, column.housing);
     assert.deepEqual(deriveDriving(packet("driving")).driving, driving);
     assert.deepEqual(deriveIrsSpending(packet("spending")).sales.spending, column.sales.spending);
-    if (code === "KY" || code === "AL")
-      assert.deepEqual(deriveLocalIncome(packet("local")).localIncome, column.localIncome);
+    if (code === "KY" || code === "AL") {
+      const local = deriveLocalIncome(packet("local")).localIncome;
+      assert.deepEqual(code === "AL" ? repriceTuskegee(local) : local, column.localIncome);
+    }
   });
 }
