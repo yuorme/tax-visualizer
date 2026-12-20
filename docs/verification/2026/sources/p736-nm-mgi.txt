@@ -23,4 +23,4 @@ New Mexico Commission of Public Records, 3.3.1.10 NMAC
 URL: https://www.srca.nm.gov/wp-content/uploads/attachments/03.003.0001.pdf
 Fetched: 2026-12-19
 SHA-256 of original PDF: 5d5655db98b538481a73725436204a98a85389efbc5f5ae821537ac69adbd822
-Pages 4 and 5 match p777-nm-nmac.txt by whole PDF hash.
+Pages 4 and 5 have identical text to p777-nm-nmac.txt after whitespace normalization.
