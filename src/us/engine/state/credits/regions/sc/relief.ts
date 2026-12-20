@@ -7,14 +7,14 @@ import type { CreditComponentDefinition, CreditEnvironment } from "../../types.t
 
 // Both forms round each source line separately. Include Medicare and other untaxed
 // receipts. A state subtraction on 511-A does not remove the original payment.
-function income({ input, applied }: CreditEnvironment, property = false) {
+function income({ input, applied }: CreditEnvironment, launch: boolean, property = false) {
   const unit = input.filingUnit;
   const personal =
-    !input.jurisdictionInputs.okLaunchClaims &&
+    !launch &&
     (property || unit.adults.some(outsideWorkingAgeCoverage) || !!unit.okPropertyClaim || !!unit.okSalesClaim);
   // #654 fixes the ordinary wage-only preliminary Schedule A payment independently
   // of the filed claim. Neither current award establishes a payment on 538-S line 9.
-  const estimatePayment = !personal && !input.jurisdictionInputs.okLaunchClaims && input.federal.pass === "preliminary";
+  const estimatePayment = !personal && !launch && input.federal.pass === "preliminary";
   const receipts = unit.okEitcReceived;
   // Missing nonnegative receipts give a lower bound. Only the launch senior
   // example assumes they were zero when the return could still qualify.
@@ -31,10 +31,7 @@ function income({ input, applied }: CreditEnvironment, property = false) {
   return {
     gross,
     personal,
-    missingEic:
-      !estimatePayment &&
-      !input.jurisdictionInputs.okLaunchClaims &&
-      (receipts?.federal === undefined || receipts.oklahoma === undefined),
+    missingEic: !estimatePayment && !launch && (receipts?.federal === undefined || receipts.oklahoma === undefined),
   };
 }
 
@@ -44,7 +41,9 @@ export const okSales: CreditComponentDefinition = {
   calculate: (env, { params }) => {
     const { filingUnit: unit } = env.input;
     if (unit.okSalesClaim === "excluded") return { amount: 0 };
-    const { gross, personal, missingEic } = income(env);
+    // A saved launch flag alone cannot establish age on December 31 for Step 3.
+    const senior = unit.adults.some(a => a.age >= number(params, "senior-age", "years"));
+    const { gross, personal, missingEic } = income(env, senior && !!env.input.jurisdictionInputs.okLaunchClaims);
     const raised = number(params, "gross-household-income-with-dependent-maximum", "USD/year");
     if (gross > raised) return { amount: 0 };
     // The 511 exemption alone does not establish full-year residence or a 538-S SSN.
@@ -60,10 +59,11 @@ export const okSales: CreditComponentDefinition = {
         );
       dependents++;
     }
-    const senior = unit.adults.some(a => a.age >= number(params, "senior-age", "years"));
     const extended = dependents > 0 || senior || unit.okSalesClaim === "disability";
     const basic = number(params, "gross-household-income-maximum", "USD/year");
-    if (personal && !unit.okSalesClaim)
+    // Between the two limits a qualifying disability can make a missing payment decisive.
+    const disabilityMatters = missingEic && !extended && gross > basic;
+    if (!unit.okSalesClaim && (personal || disabilityMatters))
       throw new CoverageError("okSalesClaim", "Confirm Oklahoma 538-S eligibility and disability (#696, #794)");
     if (!extended && gross > basic) return { amount: 0 };
     if (personal && unit.okOtherReceipts === undefined)
@@ -80,7 +80,7 @@ export const okProperty: CreditComponentDefinition = {
   calculate: (env, { params }) => {
     const { filingUnit: unit, quantities, jurisdictionInputs } = env.input;
     if (quantities.tenure !== "owner" || unit.okPropertyClaim === "excluded") return { amount: 0 };
-    const { gross, missingEic } = income(env, true);
+    const { gross, missingEic } = income(env, !!jurisdictionInputs.okLaunchClaims, true);
     if (gross > number(params, "household-income-maximum", "USD/year")) return { amount: 0 };
     const paid = Math.round(amount(jurisdictionInputs.annualOwnerTax, "annualPropertyBill"));
     const excess = paid - roundProduct(gross, number(params, "income-share", "fraction"));

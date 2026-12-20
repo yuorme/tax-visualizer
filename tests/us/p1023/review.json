@@ -1,0 +1,20 @@
+[
+  {
+    "name": "unconfirmed disability and missing federal receipt",
+    "wages": 49999,
+    "tax": 1703,
+    "received": { "oklahoma": 0 },
+    "gap": "okSalesClaim",
+    "zero": { "relief": 40, "state": 1663, "annual": 9304.9235 },
+    "paid": { "relief": 0, "state": 1703, "annual": 9344.9235 }
+  },
+  {
+    "name": "working-age filer with a stale senior launch flag",
+    "wages": 19900,
+    "tax": 351,
+    "launch": true,
+    "gap": "okEitcReceived",
+    "zero": { "relief": 40, "state": 311, "annual": 2216.35 },
+    "paid": { "relief": 0, "state": 351, "annual": 2256.35 }
+  }
+]

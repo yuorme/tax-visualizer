@@ -197,6 +197,8 @@ editableInputs:
       userEnteredLines: [federal-gasoline, state-gasoline]
     - id: traditional-401k
       label: Traditional 401(k)
+      # Both working-age examples have no qualifying disability. The single edit reaches 538-S Step 3.
+      filingUnit: { okSalesClaim: ordinary }
       adults: { traditional401kAnnual: 10000 }
       effects: [{ path: workers.traditional401k, value: 10000 }]
     - id: roth-401k

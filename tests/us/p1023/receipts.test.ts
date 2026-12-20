@@ -3,11 +3,12 @@ import test from "node:test";
 import { controlProfiles } from "../../../scripts/us/acceptance/cases.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
-import { profileScenario } from "../../../src/us/publication/check.ts";
+import { editedScenario, profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { input } from "../p6c-sc/helpers.ts";
-import { child, complete, household, incomplete, year } from "../p414-south-central/production.ts";
+import { child, complete, household, incomplete, near, year } from "../p414-south-central/production.ts";
 import golden from "./golden.json" with { type: "json" };
+import review from "./review.json" with { type: "json" };
 
 const profile = loadProfiles(2026).profiles.find(p => p.id === "single-eitc");
 const ok = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === "US-OK") };
@@ -37,6 +38,29 @@ test("the eight 538-S controls carry zero payments only into Oklahoma home and c
   }
 });
 
+test("the shared traditional deferral edit confirms an ordinary 538-S claim only on the edited return", () => {
+  const launch = loadProfiles(2026);
+  const single = launch.profiles.find(p => p.id === "single");
+  const edit = launch.editableInputs.edits.find(e => e.id === "traditional-401k");
+  assert.ok(single && edit);
+  for (const tenure of single.tenures) {
+    const base = profileScenario(single, tenure, "US-OK");
+    const s = editedScenario(base, edit);
+    assert.ok(!("invalid" in s));
+    assert.equal(base.filingUnit.okSalesClaim, undefined);
+    assert.equal(s.filingUnit.okSalesClaim, "ordinary");
+    assert.equal(complete(s, ok).line(relief), 0);
+    delete s.filingUnit.okSalesClaim;
+    assert.ok(incomplete(s, ok).some(g => g.path === "okSalesClaim"));
+  }
+});
+
+// These ordinary-limit controls have a missing payment and $20,001 minimum income.
+const ordinaryClaims = new Set([
+  "known federal alone over",
+  "support and known state alone over",
+  "support alone over",
+]);
 for (const row of golden) {
   test(`538-S line 9, ${row.name}`, () => {
     assert.ok(profile);
@@ -52,6 +76,17 @@ for (const row of golden) {
           s.filingUnit.okOtherReceipts = row.support;
         }
         if (row.received) s.filingUnit.okEitcReceived = row.received;
+        if (ordinaryClaims.has(row.name)) {
+          const pending = calculateHousehold(s, home === "US-OK" ? ok : comparison).results.find(
+            r => r.jurisdiction === "US-OK",
+          );
+          assert.ok(pending);
+          assert.equal(pending.tax.netYearlyTax, null);
+          assert.equal(pending.tax.eligibleForRanking, false);
+          assert.equal(pending.incomeTax.status, "incomplete");
+          assert.ok(pending.incomeTax.gaps.some(g => g.path === "okSalesClaim"));
+          s.filingUnit.okSalesClaim = "ordinary";
+        }
         const bar = calculateHousehold(s, home === "US-OK" ? ok : comparison).results.find(
           r => r.jurisdiction === "US-OK",
         );
@@ -92,6 +127,12 @@ for (const row of golden) {
     );
     filed.filingUnit.okOtherReceipts = row.support;
     filed.filingUnit.okEitcReceived = row.received;
+    if (ordinaryClaims.has(row.name)) {
+      const pending = credits(filed);
+      assert.equal(pending.status, "incomplete");
+      assert.equal(pending.gaps[0].path, "okSalesClaim");
+      filed.filingUnit.okSalesClaim = "ordinary";
+    }
     const result = credits(filed);
     if (row.gap) {
       assert.equal(result.status, "incomplete");
@@ -101,6 +142,71 @@ for (const row of golden) {
       assert.equal(result.value.returnLines[relief], row.relief);
       assert.equal(result.value.netIncomeTax, row.state);
     }
+  });
+}
+
+for (const row of review) {
+  test(`538-S combined exposure, ${row.name}`, () => {
+    const s = household("US-OK", { wages: [row.wages] });
+    const filed = input(
+      { id: row.name, jurisdiction: "US-OK", tenure: "renter", income: row.wages, tax: row.tax, net: 0, expected: {} },
+      year,
+    );
+    const unit = s.filingUnit;
+    filed.filingUnit = unit;
+    if (row.launch) {
+      s.seniorResidence = "launch-2026";
+      filed.jurisdictionInputs.okLaunchClaims = true;
+    } else {
+      unit.okOtherReceipts = 0;
+      unit.okEitcReceived = row.received;
+    }
+    function gap(path: string) {
+      const result = credits(filed);
+      assert.equal(result.status, "incomplete");
+      assert.equal(result.gaps[0].path, path);
+      assert.ok(incomplete(s, ok).some(g => g.path === path));
+    }
+    function settled(expected: typeof row.zero) {
+      const result = credits(filed);
+      assert.equal(result.status, "complete");
+      assert.equal(result.value.returnLines[relief], expected.relief);
+      assert.equal(result.value.netIncomeTax, expected.state);
+      const home = complete(s, ok);
+      assert.equal(home.line(relief), expected.relief);
+      assert.equal(home.tax("state-income"), expected.state);
+      near(home.bar.tax.netYearlyTax, expected.annual, row.name);
+    }
+    gap(row.gap);
+    if (row.launch) {
+      // A January 1 birthday can affect federal age without meeting Step 3 on December 31.
+      const adult = unit.adults[0];
+      adult.age = 64;
+      adult.januaryFirstBirthday = true;
+      unit.okSalesClaim = "ordinary";
+      unit.okOtherReceipts = 0;
+      gap("okEitcReceived");
+      adult.age = 40;
+      delete adult.januaryFirstBirthday;
+      delete unit.okSalesClaim;
+      delete unit.okOtherReceipts;
+    } else {
+      unit.okEitcReceived = { federal: 1.49 };
+      gap("okSalesClaim");
+      unit.okEitcReceived = { federal: 1.5 };
+      settled(row.paid);
+      unit.okEitcReceived = row.received;
+      unit.okSalesClaim = "ordinary";
+      settled(row.paid);
+      unit.okSalesClaim = "excluded";
+      settled(row.paid);
+      unit.okSalesClaim = "disability";
+      gap("okEitcReceived");
+    }
+    unit.okEitcReceived = { federal: 0, oklahoma: 0 };
+    settled(row.zero);
+    unit.okEitcReceived = { federal: 150, oklahoma: 0 };
+    settled(row.paid);
   });
 }
 
