@@ -1,13 +1,14 @@
-import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { launchCases } from "../../../../../scripts/us/acceptance/cases.ts";
 import { acceptsRun, captures, parseTable, scoreCase, selected } from "../../../../../scripts/us/acceptance/compare.ts";
+import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import { loadYear } from "../../../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
 import { editedScenario, offered, profileScenario } from "../../../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../../../src/us/publication/load.ts";
+
+const assert: StateAssertions = stateAssertions("VA");
 
 const home = "US-VA";
 const tolerance = 15;
@@ -53,11 +54,12 @@ function cell(id: string, field: string) {
 test("Virginia home and comparison totals agree with Form 760 and the pinned federal return", () => {
   const tables = { ...selected(captures(), states), hand: sheets };
   const evidence = readEvidence("VA");
-  const cases = [...launchCases(states, launch, data)];
+  const cases = assert.cases(states, launch, data);
   assert.equal(cases.length, 30);
   for (const sample of cases) {
     const { profile, tenure } = sample.input;
     const id = `VA/${profile}/${tenure}`;
+    assert.check(id);
     const run = scoreCase(sample, tables, evidence);
     assert.ok(acceptsRun(run), id);
     const { tax, incomeTax } = sample.result;
@@ -68,9 +70,9 @@ test("Virginia home and comparison totals agree with Form 760 and the pinned fed
     const expectedState = cell(id, "state-income");
     const stateDelta = (stateAmount ?? NaN) - expectedState;
     // A rounded joint worksheet and the best separate election can differ by $2.
-    assert.ok(Math.abs(stateDelta) <= 2, `${id} state difference ${stateDelta}`);
+    assert.ok(assert.atMost(stateDelta, 0, 2), `${id} state difference ${stateDelta}`);
     const combined = run.federal + run.payroll + (run.handDelta ?? NaN) + stateDelta;
-    assert.ok(Math.abs(combined) <= tolerance, `${id} signed difference ${combined}`);
+    assert.ok(assert.atMost(combined, 0, tolerance), `${id} signed difference ${combined}`);
     const returns = incomeTax.value.stateTaxes;
     const credit = (kind: "refundableCredits" | "nonrefundableCredits", program: string) =>
       returns
@@ -107,7 +109,7 @@ test("Virginia home and comparison totals agree with Form 760 and the pinned fed
     });
     const comparison = calculateHousehold(scenario, columns).results.find(r => r.jurisdiction === home);
     assert.equal(comparison?.tax.status, "complete", id);
-    assert.ok(Math.abs(comparison.tax.netYearlyTax - tax.netYearlyTax) < 0.01, id);
+    assert.ok(assert.within(comparison.tax.netYearlyTax, tax.netYearlyTax, 0.01), id);
   }
 
   const sample = cases.find(c => c.input.profile === "single-eitc" && c.input.tenure === "owner");
@@ -135,7 +137,7 @@ test("every offered Virginia editor total agrees with the independent signed wor
         const result = calculateHousehold(scenario, columns).results.find(r => r.jurisdiction === home);
         assert.equal(result?.tax.status, "complete", `${id}/${edit.id}`);
         const delta = result.tax.netYearlyTax - cell(id, `edit-${edit.id}`);
-        assert.ok(Math.abs(delta) <= tolerance, `${id}/${edit.id} signed difference ${delta}`);
+        assert.ok(assert.atMost(delta, 0, tolerance), `${id}/${edit.id} signed difference ${delta}`);
         checked++;
       }
     }
