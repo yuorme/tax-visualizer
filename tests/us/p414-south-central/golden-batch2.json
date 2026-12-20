@@ -2,16 +2,16 @@
   "AL": {
     "ny-owner": {
       "elections": { "federal": "itemized-income-tax", "state": "itemized" },
-      "payment": 3631.3937437609375,
-      "federalTaxable": 76902.18237162208,
-      "stateTaxable": [59640],
+      "payment": 3633.0749091869807,
+      "federalTaxable": 76900.50120619603,
+      "stateTaxable": [59638],
       "federalTaxSubtraction": [11636],
-      "score": 14687.393743760938,
-      "netYearlyTax": 25863.834421554362,
+      "score": 14689.07490918698,
+      "netYearlyTax": 25865.515586980408,
       "lines": {
         "sales": 1892,
         "county-income": 1.6158170244756107,
-        "city-income": 106.777926736462,
+        "city-income": 108.45909216250524,
         "property": 1466.4238846169837,
         "federal-gasoline": 62.581153733736045,
         "state-gasoline": 105.43563944270747,
@@ -25,16 +25,16 @@
     },
     "tx-renting-family": {
       "elections": { "federal": "standard", "state": "itemized" },
-      "payment": 4219.613359912252,
+      "payment": 4221.34446094501,
       "federalTaxable": 62800,
-      "stateTaxable": [78895],
+      "stateTaxable": [78894],
       "federalTaxSubtraction": [4843],
-      "score": 8817.613359912253,
-      "netYearlyTax": 17602.813359912252,
+      "score": 8819.34446094501,
+      "netYearlyTax": 17604.54446094501,
       "lines": {
         "sales": 1135.2,
         "county-income": 1.6638115895590446,
-        "city-income": 109.94954832269354,
+        "city-income": 111.68064935545094,
         "property": 0,
         "federal-gasoline": 0,
         "state-gasoline": 0,
@@ -57,7 +57,7 @@
         "subtraction": 988,
         "stateTaxable": 20511,
         "state": 988,
-        "yearly": 3992.8257667726793
+        "yearly": 3993.2585253856664
       },
       {
         "status": "single",
@@ -67,7 +67,7 @@
         "subtraction": 993,
         "stateTaxable": 20532,
         "state": 988,
-        "yearly": 3997.903339978063
+        "yearly": 3998.336115236252
       },
       {
         "status": "married-filing-jointly",
@@ -77,7 +77,7 @@
         "subtraction": 328,
         "stateTaxable": 26996,
         "state": 1268,
-        "yearly": 4349.77121791851
+        "yearly": 4350.362105952759
       },
       {
         "status": "married-filing-jointly",
@@ -87,7 +87,7 @@
         "subtraction": 333,
         "stateTaxable": 27167,
         "state": 1278,
-        "yearly": 4364.8487911238935
+        "yearly": 4365.439695803344
       }
     ],
     "alDependentBands": [
@@ -99,7 +99,7 @@
         "federalTax": 1283,
         "stateTaxable": 39717,
         "state": 1908,
-        "yearly": 7069.660269188583
+        "yearly": 7070.492529300485
       },
       {
         "wages": [25000, 25001],
@@ -109,27 +109,27 @@
         "federalTax": 1283,
         "stateTaxable": 40218,
         "state": 1933,
-        "yearly": 7094.737842393966
+        "yearly": 7095.570119151071
       },
       {
         "wages": [50000, 50000],
         "election": "itemized",
-        "deduction": 7757,
+        "deduction": 7759,
         "exemptions": 3500,
         "federalTax": 7143,
-        "stateTaxable": 81600,
-        "state": 4003,
-        "yearly": 18903.320538377164
+        "stateTaxable": 81598,
+        "state": 3998,
+        "yearly": 18899.98505860097
       },
       {
         "wages": [50000, 50001],
         "election": "itemized",
-        "deduction": 7757,
+        "deduction": 7759,
         "exemptions": 3300,
         "federalTax": 7143,
-        "stateTaxable": 81801,
-        "state": 4013,
-        "yearly": 18913.39811158255
+        "stateTaxable": 81799,
+        "state": 4008,
+        "yearly": 18910.062648451556
       }
     ],
     "alFederalDeduction": [
@@ -145,7 +145,7 @@
         "exemptions": 1500,
         "stateTaxable": 13425,
         "state": 633,
-        "yearly": 2104.31769690789
+        "yearly": 2104.617310548175
       },
       {
         "status": "head-of-household",
@@ -159,7 +159,7 @@
         "exemptions": 4000,
         "stateTaxable": 40276,
         "state": 1973,
-        "yearly": 5437.51385842104
+        "yearly": 5438.312828128466
       },
       {
         "status": "head-of-household",
@@ -173,43 +173,43 @@
         "exemptions": 4000,
         "stateTaxable": 10800,
         "state": 503,
-        "yearly": -4072.5358923245667
+        "yearly": -4072.2029882798056
       }
     ],
     "alSmallTable": [
-      { "wages": 4549, "eitc": 346, "stateTaxable": 49, "state": 0, "yearly": 6.880511290777292 },
-      { "wages": 4550, "eitc": 350, "stateTaxable": 50, "state": 1, "yearly": 3.9580844961611206 },
-      { "wages": 4600, "eitc": 354, "stateTaxable": 100, "state": 3, "yearly": 5.836744765349636 }
+      { "wages": 4549, "eitc": 346, "stateTaxable": 49, "state": 0, "yearly": 6.95623031575819 },
+      { "wages": 4550, "eitc": 350, "stateTaxable": 50, "state": 1, "yearly": 4.033820166344256 },
+      { "wages": 4600, "eitc": 354, "stateTaxable": 100, "state": 3, "yearly": 5.913312695644675 }
     ],
     "alWorksheet": {
       "wages": 150000,
-      "deduction": 11636,
+      "deduction": 11638,
       "federalTax": 24734,
-      "stateTaxable": 112130,
-      "state": 5565,
-      "yearly": 41934.98080756575
+      "stateTaxable": 112128,
+      "state": 5564,
+      "yearly": 41936.477587901456
     },
     "alPropertyCap": {
       "wages": 600000,
       "fica": 23739,
-      "occupational": 644,
+      "occupational": 654,
       "property": 11900,
-      "deduction": 66283,
+      "deduction": 66293,
       "federalTaxable": 558100,
       "federalTax": 164104.25,
       "subtraction": 164104,
-      "stateTaxable": 368113,
-      "state": 18364,
-      "yearly": 221851.173230263
+      "stateTaxable": 368103,
+      "state": 18363,
+      "yearly": 221860.16035160582
     },
     "alMedical": {
       "wages": 60000,
       "medical": 2600,
-      "deduction": 7254,
+      "deduction": 7255,
       "federalTax": 5023,
-      "stateTaxable": 46223,
+      "stateTaxable": 46222,
       "state": 2273,
-      "yearly": 11950.392323026299
+      "yearly": 11951.391035160583
     }
   }
 }
