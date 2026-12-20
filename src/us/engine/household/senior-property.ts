@@ -232,8 +232,19 @@ export function resolveSeniorProperty(
   // assessment. Only the example is known to cover the previous assessment exclusively.
   const ks = data.jurisdiction === "US-KS";
   const ne = data.jurisdiction === "US-NE";
-  if (ks && (inputs.ksHomestead || bill.origin === "User-entered" || scenario.household.homeValue !== undefined))
-    return inputs;
+  const claim = inputs.ksHomestead;
+  if (ks) {
+    // A personal parcel can have a zero bill or no eligible base year.
+    if (
+      bill.origin === "User-entered" ||
+      scenario.household.homeValue !== undefined ||
+      claim?.refundAdvance !== undefined ||
+      claim?.eligibleGeneralPropertyTax !== undefined ||
+      claim?.deductiblePropertyTaxPaid !== undefined ||
+      claim?.svrBaseYear !== undefined
+    )
+      return inputs;
+  }
   const neEligible = (lag: number) => ne && neHomesteadAge(scenario.filingUnit, data, lag);
   // An entered value or DP-8 parcel identifies a different property from the example.
   if (
@@ -329,6 +340,9 @@ export function resolveSeniorProperty(
       (sum, levy, i) => sum + Math.min((taxable[i] * levy.mills) / 1000, levy.ceiling ?? Infinity),
       0,
     );
+    const ksBenefits = ks
+      ? decimalSum(...scenario.filingUnit.adults.map(a => a.socialSecurityBenefits?.gross ?? 0))
+      : 0;
     return {
       ...inputs,
       propertyReliefAlreadyIncluded: true,
@@ -341,13 +355,13 @@ export function resolveSeniorProperty(
       ...(ks && {
         ksHomestead: {
           refundAdvance: 0,
-          eligibleSocialSecurityAndSsi: decimalSum(
-            ...scenario.filingUnit.adults.map(a => a.socialSecurityBenefits?.gross ?? 0),
-          ),
+          // A personal claim needs its own line 6 classification. The refund election bounds a blank.
+          ...((!claim || !ksBenefits) && { eligibleSocialSecurityAndSsi: ksBenefits }),
           svrBaseYear: residence.ksBaseYear,
           eligibleGeneralPropertyTax: value,
-          svrQualification: "none",
+          ...(claim?.otherClaimFiled !== "K-40SVR" && { svrQualification: "none" as const }),
           timelyPaidTax: value,
+          ...claim,
         },
       }),
       ...(residence.vtHomestead && { vtHomestead: { ...residence.vtHomestead } }),

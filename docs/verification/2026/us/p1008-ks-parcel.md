@@ -33,8 +33,9 @@ year or qualification and withheld the total.
 
 ## Claim checks
 
-The [separate cases](../../../../tests/us/p1008/golden.json) vary claim lines only.
-They leave wages for payroll and the federal and Kansas income tax returns unchanged.
+The [original claim cases](../../../../tests/us/p1008/golden.json) vary claim lines only.
+Filed income lines leave wages for payroll and the federal and Kansas income tax returns unchanged.
+The additional controls below change the household explicitly.
 
 - [K-40H lines 4–15](../sources/p810-ks-claim.txt) and the
   [percentage table](../sources/p810-ks-book.txt#L129) give 5% × min($700, $3,000) = $35
@@ -51,3 +52,56 @@ They leave wages for payroll and the federal and Kansas income tax returns uncha
   difference between current and base tax wins even without a known receipt. One more
   dollar of other Kansas AGI eliminates it. Filing either alternative excludes K-40H
   even when the chosen form pays zero.
+
+## Where the example stops
+
+The [first review](https://github.com/yuorme/tax-visualizer/pull/1018#issuecomment-7879392122)
+identified three cases where an example answer contradicted or filled in a personal claim.
+Run each through both saved and current-year filed lines. A null total means a material
+answer is missing. The [personal property inputs](https://github.com/yuorme/tax-visualizer/issues/794)
+remain separate from the launch example.
+
+### Timely payment and the property bill
+
+At $25,968 wages, age 66 and no receipts, federal taxable income is $25,968 − $24,150 = $1,818.
+The [federal $1,800–1,825 row](../sources/p4-fed-irs-draft-tables.txt#L1064) gives $181.
+Kansas taxable income of $12,353 gives [$644](../sources/p852-ks-table.txt#L71).
+Before the property bill and refund, add $181 + $644 + 7.65% × $25,968 +
+[$572](../sources/p4-mw-irs-2025.txt#L1133) × 8.69 / 6.50 + $262.825249 = $3,839.097249.
+
+[K-40PT lines 11–12](../sources/p852-ks-pt.txt#L93) count timely general taxes excluding specials.
+The example supports $3,000 and pays $2,250, giving +$4,589.10. Even $3,001 paid rules out
+that parcel. A $3,100 payment establishes a $2,325 award but only a lower bound on the bill.
+Bills of $3,100 and $3,200 give +$4,614.10 and +$4,714.10. Withhold until the bill is compatible.
+A $3,000 net bill with $100 advanced also gives $3,000 − ($2,325 − $100) = $775 net cost.
+A confirmed zero advance cannot reconcile that net bill. Nor can a larger bill reconcile
+an explicit general assessment of just $3,000 with $3,100 paid timely.
+
+### Filed K-40SVR
+
+The original SVR-only case in this PR treated an unanswered certification as an explicit
+negative. It now expects an incomplete result. [Lines 1–3](../sources/p852-ks-svr.txt#L74)
+ask for qualification independently of the form choice. At age 66, the $3,000 bill and
+$2,600 base tax leave a $400 range from +$10,271.44 to +$10,671.44 with either zero or
+$3,002 received. At $59,436 combined AGI the distinction still matters. At $59,437 the
+award is zero whichever route applies. At age 67 the age route alone establishes eligibility.
+
+### Unclassified Social Security
+
+Use $19,000 wages, $12,000 gross Social Security with zero taxable, and zero receipts.
+Federal taxable income is zero. Kansas taxable income of $5,385 gives
+[$280](../sources/p852-ks-table.txt#L63). Including nontaxable benefits for the
+[sales table](../sources/p4-mw-irs-2025.txt#L1134), the pre-refund total is $280 +
+7.65% × $19,000 + $647 × 8.69 / 6.50 + $262.825249 + $3,000 = $5,861.314480.
+
+[K-40PT line 6](../sources/p852-ks-pt.txt#L173) excludes disability benefits, including
+converted payments. [K-40H line 6](../sources/p810-ks-claim.txt#L99) counts half of eligible benefits.
+The [refund table](../sources/p810-ks-book.txt#L125) gives 15% × $700 = $105 at $25,000 if
+all benefits count, leaving +$5,756.31. If none count, K-40PT pays $2,250, leaving +$3,611.31.
+Eligible benefits of $6,968 still allow K-40PT. At $6,969, K-40H income is $19,000 + $3,485,
+paying 25% × $700 = $175 and leaving +$5,686.31.
+
+For a personal claim, leave a blank classification to the existing refund comparison.
+An explicit veteran or survivor route can win $400 ahead of $105 but lose to $2,250.
+A filed, qualified SVR fixes the winner at $400 and +$5,461.31 regardless of classification.
+Receipt or refund history alone still uses the original example assumptions.

@@ -205,13 +205,16 @@ function calculateBar(
           filingUnit.adults.some(a => a.age >= number(seniorProgram.params, "transfer-age", "years")))
       : filingUnit.adults.some(a => a.age > freezeAge);
   const raw = resolveJurisdictionInputs({ scenario, quantities, data });
-  // Only a personal parcel displaces the Kansas example, including a zero bill or no eligible base year.
-  if (ksHomestead) {
-    const { refundAdvance: advance, eligibleGeneralPropertyTax, deductiblePropertyTaxPaid, svrBaseYear } = ksHomestead;
-    if (
-      [advance, eligibleGeneralPropertyTax, deductiblePropertyTaxPaid, svrBaseYear].some(value => value !== undefined)
-    )
-      raw.ksHomestead = ksHomestead;
+  // Receipt and refund history alone leave the example household's other assumptions intact.
+  const {
+    federalEitcReceived = filingUnit.ksFederalEitcReceived,
+    priorYearRefundAwarded,
+    priorYearRefundReceived,
+    ...ksFacts
+  } = ksHomestead ?? {};
+  if (ksHomestead && Object.values(ksFacts).some(value => value !== undefined)) {
+    raw.ksHomestead = Object.fromEntries(Object.entries(ksFacts).filter(([, value]) => value !== undefined));
+    const advance = ksFacts.refundAdvance;
     const bill = raw.annualOwnerTax;
     if (advance && scenario.tenure === "owner" && !raw.propertyReliefAlreadyIncluded && bill.status === "available") {
       // Enter a gross or net bill on the same basis for the property ledger and both deduction elections.
@@ -229,18 +232,41 @@ function calculateBar(
   }
   const fullyRefundable =
     jurisdiction === "US-MO" && seniorProgram && moBillFullyRefundable(scenario, raw, seniorProgram);
-  const resolved = resolveSeniorProperty(
+  let resolved = resolveSeniorProperty(
     scenario,
     data,
     fullyRefundable ? { ...raw, propertyReliefAlreadyIncluded: true } : raw,
     mayHaveOwnerRelief ? seniorProgram : undefined,
   );
   if (jurisdiction === "US-KS" && scenario.tenure === "owner") {
-    // Filed lines override the example's benefit, qualification and timely payment defaults.
-    const claim: KansasClaim = Object.fromEntries(Object.entries(ksHomestead ?? {}).filter(([, v]) => v !== undefined));
-    if (claim.federalEitcReceived === undefined && filingUnit.ksFederalEitcReceived !== undefined)
-      claim.federalEitcReceived = filingUnit.ksFederalEitcReceived;
-    if (Object.keys(claim).length) resolved.ksHomestead = { ...resolved.ksHomestead, ...claim };
+    // K-40PT line 11 establishes a lower bound, not the whole bill. Reject an incompatible
+    // example or entered assessment before the refund calculation can cap the payment.
+    const timely = ksFacts.timelyPaidTax;
+    const bill = resolved.annualOwnerTax;
+    if (timely !== undefined && bill.status === "available") {
+      const general = resolved.ksHomestead?.eligibleGeneralPropertyTax;
+      const advance = resolved.propertyReliefAlreadyIncluded
+        ? (resolved.ksHomestead?.refundAdvance ?? (priorYearRefundAwarded === false ? 0 : undefined))
+        : 0;
+      if (
+        (general !== undefined && timely > general) ||
+        (advance !== undefined && timely > decimalSum(bill.value, advance))
+      )
+        resolved = {
+          ...raw,
+          annualOwnerTax: {
+            status: "missing",
+            unit: "USD/year",
+            path: "annualPropertyBill",
+            reason: "Enter a Kansas bill and general tax covering the K-40PT timely payment (#794)",
+          },
+        };
+    }
+    const history: KansasClaim = {};
+    if (federalEitcReceived !== undefined) history.federalEitcReceived = federalEitcReceived;
+    if (priorYearRefundAwarded !== undefined) history.priorYearRefundAwarded = priorYearRefundAwarded;
+    if (priorYearRefundReceived !== undefined) history.priorYearRefundReceived = priorYearRefundReceived;
+    if (Object.keys(history).length) resolved.ksHomestead = { ...resolved.ksHomestead, ...history };
   }
   const lines = [...calculateDefaultTaxes({ scenario, quantities, inputs: resolved, federal: federalData, data })];
   const sales = lines.find(line => line.category === "sales");
