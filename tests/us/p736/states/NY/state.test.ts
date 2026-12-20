@@ -1,8 +1,6 @@
-import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import test from "node:test";
 import { context, preview, summary } from "../../../../../scripts/us/acceptance/batch.ts";
-import { launchCases } from "../../../../../scripts/us/acceptance/cases.ts";
 import {
   acceptsRun,
   evaluateState,
@@ -10,10 +8,13 @@ import {
   type Row,
   scoreCase,
 } from "../../../../../scripts/us/acceptance/compare.ts";
+import { guardInput, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import type { UsScenario } from "../../../../../src/us/contracts/household.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../../../../src/us/engine/household.ts";
 import { editedScenario, offered, profileScenario } from "../../../../../src/us/publication/check.ts";
+
+const assert: StateAssertions = stateAssertions("NY");
 
 const renter = "NY/mfj-high-itemizing/renter";
 const replay = `
@@ -36,7 +37,7 @@ print(json.dumps([list(generate("NY", rows)), [scenario(s, rows[i]) for i, s in 
 type Prices = Record<string, number>;
 function near(label: string, actual: number | undefined, expected: number, limit = 0.0001) {
   assert.ok(
-    typeof actual === "number" && Math.abs(actual - expected) < limit,
+    typeof actual === "number" && assert.within(actual, expected, limit),
     `${label} got ${actual}, expected ${expected}`,
   );
 }
@@ -78,7 +79,7 @@ function checkModel(id: string, raw: Row, sheet: Row, p: string) {
   if (id === renter && !p) assert.equal(value("taxable_income"), Math.fround(taxable));
   else check("taxable_income", taxable);
   if (p) {
-    check("tax_unit_itemizes", Number(amount("salt") > 0));
+    check("tax_unit_itemizes", Number(assert.above(amount("salt"), 0)));
     check("salt_deduction", amount("line5a") + n("property"));
     check("additional_senior_deduction", amount("schedule-1a"));
     check("taxable_income_deductions", amount("federal-deduction") + amount("schedule-1a"));
@@ -178,14 +179,14 @@ function checkReturn(id: string, { tax, incomeTax }: HouseholdJurisdictionResult
     tax.netYearlyTax,
     Object.values(lines).reduce((n, v) => n + v, 0),
   );
-  assert.ok(Math.abs(tax.netYearlyTax - amount("signed")) <= 15, id);
+  assert.ok(assert.atMost(tax.netYearlyTax, amount("signed"), 15), id);
 }
 
 const ctx = context();
 const evidence = readEvidence("NY");
 const submission = preview("NY", ctx);
 const { tables } = submission;
-const cases = [...launchCases(new Set(["NY"]), ctx.launch, ctx.data)];
+const cases = assert.cases(new Set(["NY"]), ctx.launch, ctx.data);
 
 test("NY preserves the raw IT-196 exception and checks both signed returns", () => {
   const report = summary(submission);
@@ -234,6 +235,7 @@ test("NY independent Albany, home, Nevada column and editor worksheets", () => {
     const { input, result, defaultResult } = sample;
     const { profile, tenure } = input;
     const id = ["NY", profile, tenure].join("/");
+    assert.check(id);
     const profileRow = launch.profiles.find(p => p.id === profile);
     assert.ok(profileRow && defaultResult);
     const scenario = profileScenario(profileRow, tenure, "US-NY");
@@ -278,7 +280,7 @@ test("NY independent Albany, home, Nevada column and editor worksheets", () => {
     const sample = cases[records[i].i];
     assert.ok(row && pe && result.tax.status === "complete");
     checkSheet(row, generated);
-    assert.equal(pe.digest, sample.digest);
+    guardInput(sample, pe, true);
     checkModel(id, pe, row, p);
     const n = (k: string) => Number(row[p + k]);
     const total = result.tax.netYearlyTax;
@@ -318,7 +320,7 @@ test("NY independent Albany, home, Nevada column and editor worksheets", () => {
         const tag = `limit-${limit}-`;
         const residual: number = delta + Number(pe.state_income_tax) - n(`${tag}fixed`);
         const repriced: number = n("federal-income") + n("carried-income") - n(`${tag}net`) - n(`${tag}federal`);
-        assert.ok(Math.abs(residual) <= 15 && Math.abs(repriced) <= 15, label);
+        assert.ok(assert.atMost(residual, 0, 15) && assert.atMost(repriced, 0, 15), label);
       }
       if (id === renter && p) {
         assert.equal(result.incomeTax.status, "complete");

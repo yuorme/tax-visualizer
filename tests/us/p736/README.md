@@ -1,0 +1,86 @@
+# Checking a state submission
+
+The [batch test](batch.test.ts) discovers every directory in `states/` and runs the
+[assertion guard](../../../scripts/us/acceptance/guard.ts) before the existing acceptance checks.
+For a new submission,
+retain the inspected evidence digest in `submittedDigests` until the integrator adds the
+review pin. Preserve existing pins. Never compute the expected digest from a test input
+or refresh it after a mutation. Stop and report the case, field and both values on a mismatch.
+
+For a state test under `states/XX/`, start with a fresh context and use the guarded
+objects for the entire replay. Keep mutations in separate copies.
+
+```ts
+import { context } from "../../../../../scripts/us/acceptance/batch.ts";
+import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
+
+const assert: StateAssertions = stateAssertions("ME");
+const { result, raw, verify } = assert.preview(context());
+for (const { id } of result.runs) {
+  assert.check(id);
+  assert.ok(raw.find(r => r.id === id)?.complete, id);
+}
+verify();
+```
+
+Call `assert.check(id)` once for each home. The harness selects the live lines,
+credits and capture values for that home and reads the corresponding columns
+from its own copy of the committed worksheet. Only the home key is accepted.
+For example, Maine withholding comes from the run's oracle and its expectation
+comes from the worksheet's `state-payment` column. A missing check leaves every
+unverified field pending. A duplicate fails even when the value is zero.
+
+The batch uses the same checks for every submission. `verify()` also compares
+the capture rows, raw and staged scores, household results, views, findings and
+blockers against the verified replay. The guard rebuilds raw and corrected
+worksheet deltas before taking the snapshot. A failed raw comparison still needs
+all its observations and applicable worksheets.
+
+Use `assert.cases(states)` for a state test that constructs its own tables.
+It pins input digests, binds the live results and checks for mutations at teardown.
+Use `guardInput` for original inputs before applying claims. A caller-supplied
+digest must agree with the private original or staged capture even after rehashing.
+Use `guardLiveHolds(ctx, result)` for unmodified live previews, including unresolved
+renter cases.
+
+Register direct comparisons in `homeChecks` and their selectors in `liveValue`.
+For additional checks between methods, use `assert.equal`, strict `assert.within`
+or inclusive `assert.atMost`. Assert the result of each bound. The file-level
+minimums in `requiredCoverage` cover supplemental assertions. They cannot clear
+a pending home or field. Run whole files so teardown checks both. The
+[wiring test](guard-wiring.test.ts) also scans for direct comparisons.
+
+## Precision and mutation checks
+
+Pass the full `STATE/profile/tenure/field` label. The committed comparison for that
+cell takes precedence over the four-decimal default. Preserve tighter assertions and
+record any existing bound in `precision` before wiring a new comparison. For example,
+[Midwest](midwest.test.ts) checks live Iowa city income within a strict cent and
+Michigan city income within `1e-8` of the unrounded independent city worksheet. The
+captured worksheet cell itself must still match exactly.
+
+| Cell                               | Comparison                                                                                              | Mutation in each direction                             |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Flag or count                      | Pass `"flag"` or `"count"` as the fourth argument. Require exact integers and restrict flags to 0 or 1. | 1                                                      |
+| Whole-dollar live amount           | Allow at most two units in the last place of the expected amount for binary representation noise.       | $0.01                                                  |
+| Committed cent or four-place bound | Preserve the open interval around the expected amount.                                                  | $0.01 or 0.0001                                        |
+| Other fractional amount            | Compare both values rounded to four places.                                                             | 0.0001                                                 |
+| Previously exact value             | Pass `"exact"`. All captured rows and replayed scores retain exact checks.                              | $0.01 for whole dollars, 0.0001 for fractional amounts |
+
+The self-test supports absolute expectations below `2 ** 24` dollars. At that
+scale two ULPs remain below even the Michigan `1e-8` probe. The noise allowance
+is also capped at half the applicable step. Larger magnitudes fail the self-test
+explicitly, including `2 ** 44` where adding half a cent already rounds to
+0.00390625. Exact equalities have no noise allowance.
+
+The same comparison must reject both probes around the pinned value, even when the
+live value already differs slightly. Check presence before numeric conversion and
+credit membership before summing. Keep independent calculations, the signed household
+limit and comparisons between different methods (such as a continuous estimate and a
+filed table) separate.
+
+Run the shared checks and the state test together from the repository root.
+
+```sh
+fnm exec --using=26 node --import tsx --test tests/us/p736/guard*.test.ts tests/us/p736/batch.test.ts tests/us/p736/states/ME/state.test.ts
+```

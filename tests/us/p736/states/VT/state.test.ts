@@ -1,7 +1,5 @@
-import assert from "node:assert/strict";
 import test from "node:test";
-import { context, preview } from "../../../../../scripts/us/acceptance/batch.ts";
-import { launchCases } from "../../../../../scripts/us/acceptance/cases.ts";
+import { context } from "../../../../../scripts/us/acceptance/batch.ts";
 import {
   acceptsRun,
   evaluateState,
@@ -9,19 +7,24 @@ import {
   type Row,
   scoreCase,
 } from "../../../../../scripts/us/acceptance/compare.ts";
+import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import type { AppliedCredit, TaxLine } from "../../../../../src/us/contracts/stages.ts";
 import { number, rows } from "../../../../../src/us/engine/federal/parameters.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../../../../src/us/engine/household.ts";
 import { profileScenario } from "../../../../../src/us/publication/check.ts";
 
+const assert: StateAssertions = stateAssertions("VT");
+
 const ctx = context();
 const evidence = readEvidence("VT");
-const { runs, tables, checks, launch } = preview("VT", ctx);
-const cases = [...launchCases(new Set(["VT"]), launch, ctx.data)];
+const {
+  result: { runs, tables, checks, launch },
+  cases,
+} = assert.preview(ctx);
 
 function near(actual: number, expected: number, label: string) {
-  assert.ok(Math.abs(actual - expected) < 0.0001, `${label}: ${actual} vs ${expected}`);
+  assert.ok(assert.within(actual, expected, 0.0001), `${label}: ${actual} vs ${expected}`);
 }
 
 function amount(row: Row, field: string) {
@@ -35,6 +38,7 @@ test("VT prices the signed return, every charge and each credit in Addison and s
   assert.deepEqual(checks.findings, []);
   for (const { input, result, defaultResult } of cases) {
     const id = `VT/${input.profile}/${input.tenure}`;
+    assert.check(id);
     const row = tables.hand.get(id);
     assert.ok(row && defaultResult, id);
     assert.equal(input.county, "ADDISON_COUNTY_VT", id);
@@ -106,7 +110,7 @@ test("VT prices the signed return, every charge and each credit in Addison and s
         total += expected;
       }
       // Renter relief is already in state-income. Allow for adding four-decimal cells.
-      assert.ok(Math.abs(tax.netYearlyTax - total) < 0.001, id);
+      assert.ok(assert.within(tax.netYearlyTax, total, 0.001), id);
     }
   }
 });
@@ -124,18 +128,18 @@ test("VT retains 11 + 12 raw mismatches and reconciles only the 25 specified PE 
     assert.ok(run.comparable && modeledAgreement(run.comparable), run.id);
     assert.ok(run.statewide && modeledAgreement(run.statewide), run.id);
     assert.ok(
-      Object.values(run.handDifferences).every(x => Math.abs(x) < 0.01),
+      Object.values(run.handDifferences).every(x => assert.within(x, 0, 0.01)),
       run.id,
     );
     for (const view of ["aligned", "statewide"] as const) {
       const filed = run.filedWorksheets?.[view];
-      assert.ok(filed && !filed.failures.length && Math.abs(filed.delta) <= 15, run.id);
+      assert.ok(filed && !filed.failures.length && assert.atMost(filed.delta, 0, 15), run.id);
       const pin = (view === "aligned" ? tables.oracle : tables.supplement).get(run.id);
       const row = tables.hand.get(run.id);
       assert.ok(pin && row);
       const rent = amount(row, view === "aligned" ? "vt-renter-credit" : "default-vt-renter-credit");
       const expected: Record<string, number> = {};
-      if (rent !== amount(pin, "vt_renter_credit")) expected.vt_renter_credit = rent;
+      if (assert.differs(rent, amount(pin, "vt_renter_credit"))) expected.vt_renter_credit = rent;
       if (run.id.includes("/single-high-itemizing/")) expected.state_income_tax = 19119 - 925;
       if (run.id.includes("/hoh-child-care/")) expected.state_refundable_credits = 2783.2174;
       if (run.id.includes("/mfj-child-care/")) expected.state_refundable_credits = 3512;
@@ -168,7 +172,7 @@ test("VT care and rent both affect the same return once, with separate component
   const filed = combined.filedWorksheets?.aligned;
   assert.ok(filed);
   assert.deepEqual(filed.failures, []);
-  assert.ok(filed.delta < -15 && !acceptsRun(combined));
+  assert.ok(assert.below(filed.delta, -15) && !acceptsRun(combined));
 });
 
 test("VT eligible renter controls distinguish six months, zero rent and actual subsidized rent", () => {
