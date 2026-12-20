@@ -75,7 +75,8 @@ test("AL worksheet prices Birmingham premiums and deferrals separately across al
   // This historical $108.50 step lies above both current endpoints. Probe it separately.
   const bill = edits.find(e => e.id === "AL/mfj-two-children/owner/property-bill")?.scenario;
   assert.ok(bill);
-  const baseline = calculateHousehold(bill, { ...data, jurisdictions }).results[0].tax;
+  const priceBill = (scenario: UsScenario) => calculateHousehold(scenario, { ...data, jurisdictions }).results[0];
+  const baseline = priceBill(bill).tax;
   assert.equal(baseline.status, "complete");
   assert.equal(baseline.netYearlyTax.toFixed(4), "21924.4810");
   for (const [local, line8, state, bound] of [
@@ -83,8 +84,10 @@ test("AL worksheet prices Birmingham premiums and deferrals separately across al
     [108.5, 109, 3568, 0.4851],
   ]) {
     const cityEffectivePercentOfGross = (local - (100_000 * 8308) / 519_308_800) / 1000;
-    const homeOverrides = { ...bill.homeOverrides, home: bill.home, year: bill.year, cityEffectivePercentOfGross };
-    const { tax, incomeTax } = calculateHousehold({ ...bill, homeOverrides }, { ...data, jurisdictions }).results[0];
+    const { tax, incomeTax } = priceBill({
+      ...bill,
+      homeOverrides: { ...bill.homeOverrides, home: bill.home, year: bill.year, cityEffectivePercentOfGross },
+    });
     assert.equal(tax.status, "complete");
     assert.equal(incomeTax.status, "complete");
     assert.equal(incomeTax.value.stateReturn.bases[0].returnLines.occupationalDeduction, line8);
