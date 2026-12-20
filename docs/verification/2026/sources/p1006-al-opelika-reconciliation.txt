@@ -1,0 +1,45 @@
+Title: City of Opelika year-end occupational reconciliation and instructions
+URL: https://www.opelika-al.gov/DocumentCenter/View/291/Occupational-Tax-Year-End-Reconciliation-PDF
+Fetched: 2026-12-19
+SHA-256 of the original: c65dc0a219f9dcd96f018b904add8bf8d32dd9a6a978356cf40e3773f113abe3
+Publication date modified: 2013-09-25
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+I. Total number of employees as represented
+by employee's statements (or list) transmit-
+ted herewith
+2. Total Opelika license fee withheld from
+wages during calendar year as shown by
+employee's statements transmitted here-
+with (A)
+RECONCILIATION OF QUARTERLY RETURNS OF OPELIKA
+FY OF OPELIKA, ALA. LICENSE FEE WITHHELD FROM WAGES (FORM 0-1)
+VENUE DEPARTMENT FORM 0-3 WITH WITHHOLDING STATEMENTS
+ORIGINAL
+Name, address of employer
+(Over)
+3. Total Opelika license fee withheld from wages as
+shown by line 5, Employer's Quarterly Return of Li-
+cense Fee Withheld. (Form 0-1)
+Quarter ended March 31
+Quarter ended June 30
+Quarter ended September 30
+Quarter ended December 31
+Total remitted for year (B)
+Ending 20
+NOTE: Any discrepancy between the amounts shown
+on lines A and B must be fully explained in an attached
+statement. File original with CITY OF OPELIKA,
+REVENUE DEPT., P.O. BOX 390, OPELIKA, AL
+36803-0390.
+If less than 16 employees, list correct information below; if more than 16 emp oyees, list on a separate sheet of paper and attach to this form; or copies of Form W-2
+may be attached.
+Social Security No. Name Address Gross Pay 1 1/2% Withheld
+INSTRUCTIONS
+The original of this reconciliation form must be filed with the City CLERK, CITY OF OPELIKA, ALABAMA, January 31. This form must be ac-
+companied by copies of employee's statements showing: 1) name and address of employee; 2) social security number; 3) gross earnings paid before
+any payroll deductions; 4) amount of Opelika license fee withheld.

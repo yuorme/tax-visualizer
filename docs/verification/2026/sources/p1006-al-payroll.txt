@@ -1,0 +1,10 @@
+Title: Alabama Occupational License Taxes, PFML.org (secondary payroll guidance)
+URL: https://www.pfml.org/local-payroll-taxes/alabama-occupational-tax/
+Fetched: 2026-12-19
+SHA-256 of the original: f2fc34559bd56c6e352d8f63c355c52eb49a4e4853cb53620ec281ea489c0f76
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+## Birmingham (excerpt)
+
+… elective deferrals into 401(k) and 403(b) plans, but not employer-paid insurance or cafeteria plans (3A-2-1, 3A-2-3 and 3A-2-37).
