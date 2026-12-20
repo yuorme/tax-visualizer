@@ -261,7 +261,7 @@
       "line": "Total compensation before any deductions",
       "estimate": {
         "estimated": true,
-        "derivation": "Preserve the Auburn-only exclusion scenario as a negative control. Allow both exclusions outside the six documented cities and the Macon remainder. Withhold AL because both joint traditional edits can exceed $15.",
+        "derivation": "Keep the Auburn-only negative control. Seven cities and the Macon remainder tax both deductions. Birmingham exempts cafeteria premiums only. Bound both deductions elsewhere, including Tuskegee.",
         "issue": 1006
       }
     },
@@ -271,12 +271,47 @@
       "line": "Less Compensation not Subject to License Fee"
     },
     {
+      "fields": ["al-local-high", "al-local-low"],
+      "file": "p1006-al-opelika-code.txt",
+      "line": "including any kind of deductions before \"take home\" pay is received",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use §14-26(f) from LOCUS, a secondary OCR archive. Municode authentication was unavailable. Reopening both Opelika exclusions still leaves every edit within $15.",
+        "issue": 1006
+      }
+    },
+    {
+      "fields": ["city-income"],
+      "file": "p1006-al-opelika-instructions.txt",
+      "line": "1 percent of all wages"
+    },
+    {
+      "fields": ["al-local-high", "al-local-low"],
+      "file": "p1006-al-birmingham-code.txt",
+      "line": "26 USC 401(k) or 403(b) plans, but not section 125 cafeteria plans",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply Birmingham's premium exemption and deferral inclusion from LOCUS (secondary OCR archive) to its whole-place weight. The production benchmark applies the effective percentage to gross wages.",
+        "issue": 1024
+      }
+    },
+    {
+      "fields": ["al-local-high", "al-local-low"],
+      "file": "p1006-al-payroll.txt",
+      "line": "elective deferrals into 401(k) and 403(b) plans, but not employer-paid insurance or cafeteria plans"
+    },
+    {
+      "fields": ["al-local-high", "al-local-low"],
+      "file": "p4-sc-al-population.txt",
+      "line": "Birmingham city,Alabama,200486,200226,197660,196972,197001,196789,195893"
+    },
+    {
       "fields": ["al-local-high"],
       "file": "p736-al-ar-al-occupations.txt",
       "line": "2. Taxable wages",
       "estimate": {
         "estimated": true,
-        "derivation": "Opelika and Tuskegee distinguish gross and taxable wages. Allow both section 125 and traditional 401(k) exclusions in each until verified. The joint edit remains unresolved.",
+        "derivation": "Tuskegee distinguishes gross and taxable wages. Bound both section 125 and traditional 401(k) exclusions there until verified. Neither blocks acceptance.",
         "issue": 1006
       }
     },
@@ -539,5 +574,5 @@
       "review": "https://github.com/yuorme/tax-visualizer/pull/583#issuecomment-7420792555"
     }
   ],
-  "digest": "4c45cd57b2237e884a0de620ea52b615117b400c28ad716263d186224ef5501e"
+  "digest": "6feb8e6e25569d15ae7ad1819624e15d61abb138831a37c5124c4f5e46c5d6f8"
 }
