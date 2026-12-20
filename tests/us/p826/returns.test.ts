@@ -88,6 +88,7 @@ for (const code of ["US-AZ", "US-ID", "US-NM"] as const) {
   });
   test(`${code} saved claims and owner overrides`, () => {
     const s = household(code, { wages: [60000], adultAge: 70, tenure: "owner" });
+    if (code === "US-NM") s.nmCoveredQuarters = { "adult-0": 4 };
     if (code === "US-ID") s.filingUnit.adults[0].idFoodMonths = 12;
     if (code === "US-AZ") s.filingUnit.azSharedHome = false;
     gap(s, /annualPropertyBill/);

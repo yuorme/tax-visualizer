@@ -273,7 +273,7 @@ export const housingCredits: CreditRegistry = {
     if (eligible === undefined && input.jurisdictionInputs.nmPitRcTrial) {
       return { amount: input.jurisdictionInputs.nmPitRcTrial.claimCounty ? rebate : 0 };
     }
-    if (rebate > materiality.annualTaxUsd) {
+    if (!input.jurisdictionInputs.nmPitRcTrial && rebate > materiality.annualTaxUsd) {
       if (eligible === undefined)
         throw new CoverageError(
           "nmRebateCounty",

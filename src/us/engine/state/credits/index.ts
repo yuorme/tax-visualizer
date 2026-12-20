@@ -9,12 +9,14 @@ import type { Evidence, ResolvedInput } from "../../../contracts/values.ts";
 import type { FederalData } from "../../../data/schema.ts";
 import { covered, type Program, validateWorkerIds } from "../../federal/parameters.ts";
 import { hasBenefitStatements } from "../../federal/seniors.ts";
+import { nmFiledAssessmentGap } from "../../payroll/index.ts";
 import { decimalSum, totalIncomeWages } from "../../wage-arithmetic.ts";
 import { kansasPropertyPayment } from "../ks/property.ts";
 import { claimBounds } from "../mi-oh-claims.ts";
 import { compareClaims, minnesotaClaims, wisconsinClaims } from "../midwest-claims.ts";
 import { priceNortheast } from "../northeast.ts";
 import { priceWestReturn } from "../west/bounds.ts";
+import { priceNmExposure } from "../west/new-mexico.ts";
 import { combineEvidence, trackCreditMap, trackEvidence } from "./evidence.ts";
 import { hasForm2441Lines } from "./form-2441-match.ts";
 import { stateCreditJurisdictions, stateCreditRegistry } from "./registry.ts";
@@ -416,6 +418,21 @@ export function createStateCreditCalculator(
     });
   return input => {
     const { jurisdictionInputs: facts, filingUnit, data, quantities } = input;
+    if (data.jurisdiction === "US-NM" && input.federalCareSource !== "household" && !facts.nmPitRcTrial) {
+      const { baseline, range } = priceNmExposure(
+        input,
+        calculate(input),
+        v => calculate({ ...input, jurisdictionInputs: v }),
+        tax => tax.netIncomeTax,
+      );
+      if (baseline.status === "incomplete") return baseline;
+      const gap = nmFiledAssessmentGap(data, {
+        workers: input.workers,
+        nmCoveredQuarters: facts.nmCoveredQuarters,
+        nmPitRcRange: range,
+      });
+      return gap ? { status: "incomplete", gaps: [gap] } : baseline;
+    }
     if (["US-ME", "US-MA", "US-VT", "US-RI", "US-CT"].includes(data.jurisdiction))
       return priceNortheast(
         data,

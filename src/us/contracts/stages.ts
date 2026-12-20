@@ -150,8 +150,16 @@ export interface JurisdictionInputs {
   mnMarriageBound?: "minimum" | "maximum";
   midwestPensions?: Record<string, "ordinary" | "railroad" | "military" | "public">;
   westLaunchClaims?: true;
+  /** Preserve the original answers for standalone filed-return comparisons. */
+  nmCoveredQuarters?: UsScenario["nmCoveredQuarters"];
+  nmGrossBill?: true;
   /** Compare PIT-RC interpretations without changing the actual return or federal wages. */
-  nmPitRcTrial?: { excludePremium: boolean; claimCounty: boolean };
+  nmPitRcTrial?: {
+    excludePremium: boolean;
+    claimCounty: boolean;
+    maximumRent?: boolean;
+    highReceipts?: boolean;
+  };
   /** An enclosing return compares uncertain facts after all credits and deductions. */
   westPricing?: true;
   coDisabilityBenefitsRuledOut?: boolean;

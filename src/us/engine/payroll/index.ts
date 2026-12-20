@@ -98,12 +98,12 @@ function activeWorkerCharge(workers: readonly WorkerWageBases[], annual: number)
   return workers.reduce((sum, worker) => sum + (worker.grossAnnualWages > 0 ? annual : 0), 0);
 }
 
-function nmAssessment(
-  program: Program,
-  { workers, nmPitRcRange, nmCoveredQuarters }: Parameters<EmployeePayrollCalculator>[0],
-  evidence: Evidence[],
-) {
-  const fee = datum(program, "quarterly-employee-fee", "USD", evidence);
+type NmAssessmentInput = Pick<
+  Parameters<EmployeePayrollCalculator>[0],
+  "workers" | "nmPitRcRange" | "nmCoveredQuarters"
+>;
+
+export function nmQuarterCounts({ workers, nmCoveredQuarters }: NmAssessmentInput) {
   let known = 0;
   let unknown = 0;
   for (const { workerId, grossAnnualWages } of workers) {
@@ -113,13 +113,33 @@ function nmAssessment(
     if (count === undefined) unknown++;
     else known += count;
   }
+  return { known, unknown };
+}
+
+function nmAssessment(program: Program, input: NmAssessmentInput, evidence: Evidence[]) {
+  const fee = datum(program, "quarterly-employee-fee", "USD", evidence);
+  const { known, unknown } = nmQuarterCounts(input);
   if (!unknown) return known * fee;
   const assumed = unknown * datum(program, "qualifying-quarters-assumed", "count", evidence);
-  if (assumed * fee + (nmPitRcRange?.() ?? 0) > materiality.annualTaxUsd)
+  if (assumed * fee + (input.nmPitRcRange?.() ?? 0) > materiality.annualTaxUsd)
     throw new PayrollGap(
       "Enter NM covered quarter-ends for paid workers under Household. See https://github.com/yuorme/tax-visualizer/issues/1017.",
     );
   return (known + assumed) * fee;
+}
+
+/** The filed credit stage checks the same uncertainty without posting a second payroll charge. */
+export function nmFiledAssessmentGap(data: JurisdictionData, input: NmAssessmentInput) {
+  const set = data.employeePayroll;
+  if (set.status !== "available") return;
+  const rule = set.programs.find(p => p.program === "nm-workers-compensation-assessment");
+  if (!rule) return;
+  try {
+    nmAssessment(rule, input, []);
+  } catch (error) {
+    if (!(error instanceof PayrollGap)) throw error;
+    return { path: rule.id, reason: error.message };
+  }
 }
 
 function oregonWbf(

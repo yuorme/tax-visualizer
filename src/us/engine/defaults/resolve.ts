@@ -496,6 +496,8 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
     overrides?.annualPropertyBill !== undefined && (overrides.propertyReliefAlreadyIncluded ?? true);
   const pricing = (quantities as Spending)[njPricing];
   const inputs = {
+    ...(data.jurisdiction === "US-NM" &&
+      scenario.nmCoveredQuarters && { nmCoveredQuarters: scenario.nmCoveredQuarters }),
     ...(data.jurisdiction === "US-NJ" && pricing && { [njPricing]: pricing }),
     ...(data.jurisdiction === "US-DC" && dcTrials(quantities)),
     ...(overrides?.inCountyFips && { inCountyFips: overrides.inCountyFips }),
