@@ -248,6 +248,13 @@ export function* comparisons(
     const localRefund = localIncome.has(state)
       ? -sum(lines.filter(l => l.category === "refundable-credit")) - pe("household_refundable_local_tax_credits")
       : 0;
+    // Check each charge before netting, on every raw and corrected PA return.
+    // Only the statewide view needs a later Philadelphia refund correction.
+    if (state === "PA") {
+      assert.ok(Math.abs(localWage) < 0.01, `${id} PA income charge`);
+      assert.ok(Math.abs(occupational) < 0.01, `${id} PA occupational charge`);
+      if (input.county) assert.ok(Math.abs(localRefund) < 0.0001, `${id} PA local refund`);
+    }
     const local = localWage + occupational - localRefund;
     const priced = result.incomeTax.status === "complete";
     const federal = priced ? line("federal-income") - pe("income_tax") : NaN;
@@ -818,14 +825,17 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
     }
     // The oracle supplies both remittances and both gross charges as inputs.
     // Check the raw columns even where payments are capped or PE omits local tax.
-    const captured = (field: string, amount: number) => Math.abs(value(supplement, field) - amount) < 0.01;
-    assert.ok(captured("local_income_tax", paid), `${id} local payment`);
-    assert.ok(captured("state_withheld_income_tax", statePaid), `${id} state payment`);
-    assert.ok(
-      captured("local_income_tax_before_refundable_credits", split ? paid : local - fee) &&
-        captured("local_occupational_tax", fee),
-      `${id} local charge`,
-    );
+    const matches = (row: Row, field: string, amount: number) => Math.abs(value(row, field) - amount) < 0.01;
+    assert.ok(matches(supplement, "local_income_tax", paid), `${id} local payment`);
+    assert.ok(matches(supplement, "state_withheld_income_tax", statePaid), `${id} state payment`);
+    const checkCharges = (row: Row) => {
+      assert.ok(
+        matches(row, "local_income_tax_before_refundable_credits", split ? paid : local - fee) &&
+          matches(row, "local_occupational_tax", fee),
+        `${id} local charge`,
+      );
+    };
+    checkCharges(supplement);
     const refund = value(sheet, "default-local-refund");
     let localPayment = local;
     if (split) {
@@ -847,17 +857,13 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
       "county-income": sheet["default-county-income"],
       "city-income": sheet["default-city-income"],
     };
-    const compareHome = (row: Row) => {
-      const comparison = compare(row, defaultSheet, entry);
-      // A replacement can transfer tax between wages and LST without changing the signed total.
-      if (split) {
-        assert.ok(Math.abs(comparison.localWage) < 0.01, `${id} PA income charge`);
-        assert.ok(Math.abs(comparison.occupational) < 0.01, `${id} PA occupational charge`);
-      }
-      return comparison;
-    };
-    const homeRaw = compareHome(supplement);
-    const homeRun = findings.some(f => f.view === "statewide") ? compareHome(statewide) : homeRaw;
+    const homeRaw = compare(supplement, defaultSheet, entry);
+    const corrected = findings.some(f => f.view === "statewide");
+    const homeRun = corrected ? compare(statewide, defaultSheet, entry) : homeRaw;
+    if (split) {
+      if (corrected) checkCharges(statewide);
+      assert.ok(Math.abs(homeRun.localRefund) < 0.0001, `${id} PA local refund`);
+    }
     run.rawStatewide = differences(homeRaw);
     run.statewide = differences(homeRun);
     assert.ok(

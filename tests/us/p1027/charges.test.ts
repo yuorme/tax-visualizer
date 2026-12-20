@@ -7,18 +7,25 @@ import { acceptsRun, type Row, readTable, scoreCase } from "../../../scripts/us/
 import type { Evidence } from "../../../scripts/us/acceptance/scope.ts";
 
 const id = "PA/single/owner";
-const sample = launchCases(new Set(["PA"])).next().value;
+const samples = [...launchCases(new Set(["PA"]))];
+const sample = samples[0];
 assert.ok(sample);
 assert.equal([sample.input.state, sample.input.profile, sample.input.tenure].join("/"), id);
-const aligned = readTable("policyengine").get(id);
-assert.ok(aligned);
+const oracle = readTable("policyengine");
 
 // PR #1026's independent single-owner worksheet and pinned PE rerun. The
 // separately rounded payment and LST sum to one last decimal less than gross.
-const fixture = () => {
+const fixture = (profile: "single" | "hoh-child-care" = "single") => {
+  const id = `PA/${profile}/owner`;
+  const entry = samples.find(s => s.input.profile === profile && s.input.tenure === "owner");
+  assert.ok(entry);
+  const input = { ...entry.input };
+  const pinned = oracle.get(id);
+  assert.ok(pinned);
+  const aligned = { ...pinned };
   const sheet: Row = {
     state: "PA",
-    profile: "single",
+    profile,
     tenure: "owner",
     sales: "661.4733",
     property: "3270.1645",
@@ -49,7 +56,6 @@ const fixture = () => {
     const payload = [pe.digest, ...fields.map(k => sheet[`default-${k}`])].join("|");
     pe.statewideDigest = createHash("sha256").update(payload).digest("hex");
   }
-  sign();
   const evidence: Evidence = {
     state: "PA",
     year: 2026,
@@ -63,9 +69,57 @@ const fixture = () => {
     findings: [],
     digest: "0".repeat(64),
   };
+  // Synthetic charge and refund errors use the same replacement path as the PA care correction.
+  const replace = (view: "aligned" | "statewide", line: string, replacement: string, amount: string) => {
+    sheet[replacement] = amount;
+    evidence.findings.push({
+      id,
+      view,
+      finding: "test-replacement",
+      line,
+      modeled: Number((view === "aligned" ? aligned : pe)[line]),
+      replacement,
+      formula: `policyengine-us@2.162.1/${line}.py#L1`,
+      publisher: { file: "p4-pa-lst.txt", line: "number of payroll periods" },
+      calculation: "Test an independently supplied replacement line.",
+      review: "https://github.com/yuorme/tax-visualizer/pull/1032#issuecomment-7883164163",
+    });
+  };
+  if (profile === "hoh-child-care") {
+    // PR #1026's head-of-household return, including the existing Schedule DC correction.
+    Object.assign(sheet, {
+      sales: "636.1133",
+      "default-city-income": "603.7007",
+      "default-local-payment": "564.4222",
+      "default-state-payment": "37.0000",
+    });
+    Object.assign(pe, {
+      local_income_tax_before_refundable_credits: "564.4222",
+      local_income_tax: "564.4222",
+      state_and_local_sales_or_income_tax: "636.1133",
+      taxable_income_deductions: "24150.0000",
+      salt_deduction: "3906.2778",
+    });
+    sheet["review-care-and-working"] = "1023.0000";
+    for (const view of ["aligned", "statewide"] as const) {
+      evidence.findings.push({
+        id,
+        view,
+        finding: "pa-care",
+        line: "state_refundable_credits",
+        modeled: 1472.6887,
+        replacement: "review-care-and-working",
+        formula: "policyengine-us@2.162.1/policyengine_us/variables/gov/states/pa/tax/income/credits/pa_cdcc.py#L16",
+        publisher: { file: "p4-ne-r2-pa-care-conformity.txt", line: "in effect for the 2022 tax year" },
+        calculation: "Schedule DC at $34,529 AGI. 3000 × 25% + round(2728 × 10%) = 1023.",
+        review: "https://github.com/yuorme/tax-visualizer/pull/963#issuecomment-7796745570",
+      });
+    }
+  }
+  sign();
   const one = (row: Row) => new Map([[id, row]]);
   const tables = { oracle: one(aligned), hand: one(sheet), supplement: one(pe) };
-  return { sheet, pe, sign, evidence, score: () => scoreCase(sample, tables, evidence) };
+  return { sheet, pe, aligned, input, sign, replace, score: () => scoreCase({ ...entry, input }, tables, evidence) };
 };
 
 test("PA counts LST once outside Schedule A and retains the combined limit", () => {
@@ -118,29 +172,77 @@ test("a matching worksheet and capture cannot inflate the app's fee by $1", () =
 
 for (const transfer of [true, false]) {
   test(`a statewide correction cannot ${transfer ? "move $14 of LST to wages" : "reduce LST by $14"}`, () => {
-    const { sheet, pe, evidence, score } = fixture();
+    const { replace, score } = fixture();
     assert.ok(acceptsRun(score()));
-    // Synthetic findings leave the raw charge and both remittances intact.
-    const replace = (line: string, replacement: string, amount: string) => {
-      sheet[replacement] = amount;
-      evidence.findings.push({
-        id,
-        view: "statewide",
-        finding: "test-local-charge",
-        line,
-        modeled: Number(pe[line]),
-        replacement,
-        formula: `policyengine-us@2.162.1/${line}.py#L1`,
-        publisher: { file: "p4-pa-lst.txt", line: "number of payroll periods" },
-        calculation: "Test a $14 error on the corrected local charge.",
-        review: "https://github.com/yuorme/tax-visualizer/pull/1032#issuecomment-7881732880",
-      });
-    };
-    replace("local_occupational_tax", "review-lst", "25.2785");
-    if (transfer) replace("local_income_tax_before_refundable_credits", "review-wages", "918.2223");
+    replace("statewide", "local_occupational_tax", "review-lst", "25.2785");
+    if (transfer) replace("statewide", "local_income_tax_before_refundable_credits", "review-wages", "918.2223");
     assert.throws(score, transfer ? /PA income charge/ : /PA occupational charge/);
   });
 }
+
+test("an aligned refund cannot offset invented wage tax and LST on the corrected care return", () => {
+  const { replace, score } = fixture("hoh-child-care");
+  assert.ok(acceptsRun(score()));
+  replace("aligned", "local_income_tax_before_refundable_credits", "review-wages", "7.0000");
+  replace("aligned", "local_occupational_tax", "review-lst", "7.0000");
+  replace("aligned", "household_refundable_local_tax_credits", "review-refund", "14.0000");
+  assert.throws(score, /PA income charge/);
+});
+
+test("an aligned correction cannot add $14 of LST", () => {
+  const { replace, score } = fixture();
+  replace("aligned", "local_occupational_tax", "review-lst", "14.0000");
+  assert.throws(score, /PA occupational charge/);
+});
+
+for (const [line, error] of [
+  ["local_income_tax_before_refundable_credits", /PA income charge/],
+  ["local_occupational_tax", /PA occupational charge/],
+] as const) {
+  test(`correcting ${line} cannot hide a one-cent raw aligned error`, () => {
+    const { aligned, replace, score } = fixture();
+    aligned[line] = "0.0100";
+    replace("aligned", line, "review-zero", "0.0000");
+    assert.throws(score, error);
+  });
+}
+
+for (const view of ["aligned", "statewide"] as const) {
+  test(`a corrected ${view} local refund must independently agree`, () => {
+    const { replace, score } = fixture();
+    replace(view, "household_refundable_local_tax_credits", "review-refund", "0.0001");
+    assert.throws(score, /PA local refund/);
+  });
+}
+
+test("raw LST must match the worksheet even when it agrees with the app within a cent", () => {
+  const { sheet, pe, sign, score } = fixture();
+  sheet["default-lst"] = "39.2787";
+  pe.local_occupational_tax = "39.2686";
+  sign();
+  assert.throws(score, /local charge/);
+});
+
+test("the raw wage charge is checked independently of LST and the local payment", () => {
+  const { pe, score } = fixture();
+  pe.local_income_tax_before_refundable_credits = "904.2423";
+  assert.throws(score, /local charge/);
+});
+
+test("corrected LST must also match the independently rounded worksheet", () => {
+  const { sheet, replace, sign, score } = fixture();
+  sheet["default-lst"] = "39.2787";
+  sign();
+  assert.ok(acceptsRun(score()));
+  replace("statewide", "local_occupational_tax", "review-lst", "39.2686");
+  assert.throws(score, /local charge/);
+});
+
+test("the aligned locality must have exactly zero local payment", () => {
+  const { input, score } = fixture();
+  input.localPayment = 0.005;
+  assert.throws(score, /PA state payment/);
+});
 
 test("the state remittance must match the aligned payment even within one cent", () => {
   const { pe, sheet, sign, score } = fixture();
