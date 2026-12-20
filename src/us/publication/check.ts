@@ -100,9 +100,9 @@ export function profileScenario(
     home,
     residenceAndWork: "full-year-same-jurisdiction",
     employment: "ordinary-covered-private-sector",
-    // The NM two-earner worksheets and the line 14 renter control assume full-year coverage (#1017).
+    // Every NM launch worksheet assumes four covered quarter-ends per full-year wage earner (#1017).
     ...((home === "US-NM" || column === "US-NM") &&
-      (earners.length === 2 || (profile.id === "hoh-child-care" && tenure === "renter")) && {
+      earners.length > 0 && {
         nmCoveredQuarters: Object.fromEntries(earners.map(a => [a.id, 4])),
       }),
     // The Oregon hand worksheet prices a full year of untracked weekly flat reporting

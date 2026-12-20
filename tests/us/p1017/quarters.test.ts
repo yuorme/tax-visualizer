@@ -44,6 +44,19 @@ function check(s: UsScenario, assessment: number | null) {
 }
 
 for (const tenure of ["owner", "renter"] as const) {
+  test(`NM ${tenure} launch coverage follows the sole worker and excludes nonworkers`, () => {
+    for (const profile of profiles) {
+      const paid = profile.filingUnit.adults.filter(a => a.grossAnnualWages > 0);
+      if (paid.length > 1) continue;
+      const expected = paid.length ? { [paid[0].id]: 4 } : undefined;
+      const s = profileScenario(profile, tenure, "US-NM");
+      assert.deepEqual(s.nmCoveredQuarters, expected, profile.id);
+      assert.deepEqual(profileScenario(profile, tenure, "US-TX", "US-NM").nmCoveredQuarters, expected, profile.id);
+      assert.equal(profileScenario(profile, tenure, "US-TX").nmCoveredQuarters, undefined, profile.id);
+      const line = calculateHousehold(s, data).results[0].tax.lines.find(l => l.id === id);
+      assert.equal(line?.amount, paid.length ? 9 : 0, profile.id);
+    }
+  });
   test(`NM ${tenure} launch worksheet assumes four covered dates for each of two earners`, () => {
     const joint = profiles.filter(p => p.filingUnit.adults.filter(a => a.grossAnnualWages > 0).length === 2);
     assert.deepEqual(joint.map(p => p.id).sort(), [

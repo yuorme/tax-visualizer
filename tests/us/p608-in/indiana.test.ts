@@ -429,6 +429,8 @@ for (const [status, wages, birthdayAdult] of [
 ] as const) {
   test(`Verified senior destinations rank when adult ${birthdayAdult + 1} turns 65 on January 1`, () => {
     const scenario = household("US-IN", { wages: [...wages], status, entries: noRent });
+    // Both $20,000 jobs cover all four quarter-ends in the NM comparison.
+    if (status === "married-filing-jointly") scenario.nmCoveredQuarters = { "adult-0": 4, "adult-1": 4 };
     Object.assign(scenario.filingUnit.adults[birthdayAdult], { age: 64, januaryFirstBirthday: true });
     // At $40,000 a January 1 birthday alone does not establish the 538-S disability test.
     const ok = calculateHousehold(scenario, {
