@@ -65,7 +65,7 @@ const fixture = () => {
   };
   const one = (row: Row) => new Map([[id, row]]);
   const tables = { oracle: one(aligned), hand: one(sheet), supplement: one(pe) };
-  return { sheet, pe, sign, score: () => scoreCase(sample, tables, evidence) };
+  return { sheet, pe, sign, evidence, score: () => scoreCase(sample, tables, evidence) };
 };
 
 test("PA counts LST once outside Schedule A and retains the combined limit", () => {
@@ -114,6 +114,49 @@ test("a matching worksheet and capture cannot inflate the app's fee by $1", () =
   sheet["default-lst"] = pe.local_occupational_tax = "40.2785";
   sign();
   assert.throws(score, /PA occupational charge/);
+});
+
+for (const transfer of [true, false]) {
+  test(`a statewide correction cannot ${transfer ? "move $14 of LST to wages" : "reduce LST by $14"}`, () => {
+    const { sheet, pe, evidence, score } = fixture();
+    assert.ok(acceptsRun(score()));
+    // Synthetic findings leave the raw charge and both remittances intact.
+    const replace = (line: string, replacement: string, amount: string) => {
+      sheet[replacement] = amount;
+      evidence.findings.push({
+        id,
+        view: "statewide",
+        finding: "test-local-charge",
+        line,
+        modeled: Number(pe[line]),
+        replacement,
+        formula: `policyengine-us@2.162.1/${line}.py#L1`,
+        publisher: { file: "p4-pa-lst.txt", line: "number of payroll periods" },
+        calculation: "Test a $14 error on the corrected local charge.",
+        review: "https://github.com/yuorme/tax-visualizer/pull/1032#issuecomment-7881732880",
+      });
+    };
+    replace("local_occupational_tax", "review-lst", "25.2785");
+    if (transfer) replace("local_income_tax_before_refundable_credits", "review-wages", "918.2223");
+    assert.throws(score, transfer ? /PA income charge/ : /PA occupational charge/);
+  });
+}
+
+test("the state remittance must match the aligned payment even within one cent", () => {
+  const { pe, sheet, sign, score } = fixture();
+  sheet["default-state-payment"] = pe.state_withheld_income_tax = "1791.0050";
+  pe.state_and_local_sales_or_income_tax = "2695.2272";
+  sign();
+  assert.throws(score, /PA state payment/);
+});
+
+test("the local remittance must match the app even with a matching gross and fresh digest", () => {
+  const { pe, sheet, sign, score } = fixture();
+  sheet["default-local-payment"] = pe.local_income_tax = pe.local_income_tax_before_refundable_credits = "904.2273";
+  sheet["default-lst"] = pe.local_occupational_tax = "39.2735";
+  pe.state_and_local_sales_or_income_tax = "2695.2272";
+  sign();
+  assert.throws(score, /PA local payment/);
 });
 
 test("the offline oracle supplies distinct income, fee and withholding inputs", () => {

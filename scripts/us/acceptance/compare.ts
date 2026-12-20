@@ -847,12 +847,17 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
       "county-income": sheet["default-county-income"],
       "city-income": sheet["default-city-income"],
     };
-    const homeRaw = compare(supplement, defaultSheet, entry);
-    if (split) {
-      assert.ok(Math.abs(homeRaw.localWage) < 0.01, `${id} PA income charge`);
-      assert.ok(Math.abs(homeRaw.occupational) < 0.01, `${id} PA occupational charge`);
-    }
-    const homeRun = findings.some(f => f.view === "statewide") ? compare(statewide, defaultSheet, entry) : homeRaw;
+    const compareHome = (row: Row) => {
+      const comparison = compare(row, defaultSheet, entry);
+      // A replacement can transfer tax between wages and LST without changing the signed total.
+      if (split) {
+        assert.ok(Math.abs(comparison.localWage) < 0.01, `${id} PA income charge`);
+        assert.ok(Math.abs(comparison.occupational) < 0.01, `${id} PA occupational charge`);
+      }
+      return comparison;
+    };
+    const homeRaw = compareHome(supplement);
+    const homeRun = findings.some(f => f.view === "statewide") ? compareHome(statewide) : homeRaw;
     run.rawStatewide = differences(homeRaw);
     run.statewide = differences(homeRun);
     assert.ok(
