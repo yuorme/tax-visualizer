@@ -150,11 +150,13 @@ def local_bounds(row, quantities, cells, result):
         return 0, 0
     people, _, city, places, rates = local_weights()
     # p736-al-ar-al-occupations.txt and Auburn's return. Macon also taxes pre-deduction pay.
-    # #1006: Opelika and Tuskegee distinguish gross from taxable compensation.
-    # Neither form settles section 125 premiums or traditional employee deferrals.
     gross_places = ("Auburn", "Bessemer", "Gadsden", "Glencoe", "Leeds", "Rainbow City")
     uncertain = city - sum(places[p] * rates[p] for p in gross_places)
     assert uncertain == 336_335
+    # Opelika §14-26(f) includes deductions before take-home pay. Tuskegee line 2
+    # still lacks a definition for both employee reductions (#1006).
+    uncertain -= places["Opelika"] * rates["Opelika"]
+    assert uncertain == 300_570
     excluded = sum(health + k for _, _, health, k in quantities["workers"])
     # The verified rate fixes the gross benchmark. Bound the unresolved exclusions.
     low = -excluded * uncertain / (100 * people)

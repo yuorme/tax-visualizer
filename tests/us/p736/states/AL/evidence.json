@@ -261,7 +261,7 @@
       "line": "Total compensation before any deductions",
       "estimate": {
         "estimated": true,
-        "derivation": "Preserve the Auburn-only exclusion scenario as a negative control. Allow both exclusions outside the six documented cities and the Macon remainder. Withhold AL because both joint traditional edits can exceed $15.",
+        "derivation": "Preserve the Auburn-only exclusion scenario as a negative control. Allow both exclusions outside the seven documented cities and the Macon remainder. Withhold AL because both joint traditional edits can exceed $15.",
         "issue": 1006
       }
     },
@@ -271,12 +271,17 @@
       "line": "Less Compensation not Subject to License Fee"
     },
     {
+      "fields": ["al-local-high", "al-local-low"],
+      "file": "p1006-al-opelika-code.txt",
+      "line": "including any kind of deductions before \"take home\" pay is received"
+    },
+    {
       "fields": ["al-local-high"],
       "file": "p736-al-ar-al-occupations.txt",
       "line": "2. Taxable wages",
       "estimate": {
         "estimated": true,
-        "derivation": "Opelika and Tuskegee distinguish gross and taxable wages. Allow both section 125 and traditional 401(k) exclusions in each until verified. The joint edit remains unresolved.",
+        "derivation": "Tuskegee distinguishes gross and taxable wages. Allow both section 125 and traditional 401(k) exclusions there until verified. The joint edit remains unresolved.",
         "issue": 1006
       }
     },
@@ -539,5 +544,5 @@
       "review": "https://github.com/yuorme/tax-visualizer/pull/583#issuecomment-7420792555"
     }
   ],
-  "digest": "4c45cd57b2237e884a0de620ea52b615117b400c28ad716263d186224ef5501e"
+  "digest": "8f524bac13a697316fe362a06c57eb56e7a9320b090a46d348a699272f91692a"
 }
