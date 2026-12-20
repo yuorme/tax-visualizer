@@ -353,12 +353,12 @@ for (const [route, scenario] of [
   ["household", itemizer],
   ["saved", saved(itemizer)],
 ] as const)
-  test(`AL ${route} gross $18 bill needs the $17 intermediate payment`, () => {
+  test(`AL ${route} gross $18 bill stays within $15 at the corrected occupational rate`, () => {
     const bar = calculateHousehold(scenario, data(scenario)).results[0];
-    assert.equal(bar.tax.eligibleForRanking, false);
-    assert.match(JSON.stringify(bar.incomeTax), /annualPropertyBill/);
+    assert.equal(bar.tax.eligibleForRanking, true);
+    assert.equal(total(scenario), round2.al[2]);
   });
-test("AL confirmed bills straddle the federal table step, including filed itemization", () => {
+test("AL confirmed bills include federal table repricing and filed itemization", () => {
   const confirmed = saved(itemizer);
   const bill = confirmed.homeOverrides;
   assert.ok(bill);
@@ -375,5 +375,5 @@ test("AL confirmed bills straddle the federal table step, including filed itemiz
   });
   assert.deepEqual(totals, round2.al);
   assert.equal(totals[2] - totals[0], 7);
-  assert.equal(totals[1] - totals[0], 17);
+  assert.equal(totals[1] - totals[0], 6);
 });

@@ -22,15 +22,15 @@ const states: State[] = ["AL", "AR"];
 // then joint owner/renter. Null denotes a profile or tenure for which the edit is absent.
 const signed: Record<string, Record<State, readonly (number | null)[]>> = {
   "taxable-spending": {
-    AL: [15697.9168, 14839.233, 17738.9702, 16885.2865],
+    AL: [15698.9155, 14840.2317, 17740.6347, 16881.951],
     AR: [15132.4743, 13975.1079, 16179.8667, 15022.5003],
   },
   "sales-rate": {
-    AL: [14041.1668, 13182.483, 16975.4702, 16121.7865],
+    AL: [14042.1655, 13183.4817, 16977.1347, 16118.451],
     AR: [13392.4743, 12235.1079, 15161.2513, 14003.8849],
   },
   "county-rate": {
-    AL: [14670.5819, 13811.8981, 18029.9004, 17176.2166],
+    AL: [14671.5806, 13812.8969, 18031.5649, 17177.8812],
     AR: [14048.5943, 12891.2279, 16254.2421, 15096.8757],
   },
   "city-rate": {
@@ -38,40 +38,40 @@ const signed: Record<string, Record<State, readonly (number | null)[]>> = {
     AR: [14348.5943, 13191.2279, 16754.2421, 15596.8757],
   },
   "charitable-gifts": {
-    AL: [13601.5418, 12742.858, 16481.5002, 15622.8165],
+    AL: [13602.5405, 12743.8567, 16478.1647, 15624.481],
     AR: [13080.5943, 11968.2279, 14859.2421, 13741.8757],
   },
   "medical-expenses": {
-    AL: [13471.5418, 12612.858, 16516.5002, 15662.8165],
+    AL: [13472.5405, 12613.8567, 16518.1647, 15664.481],
     AR: [13160.5943, 12043.2279, 15180.2421, 14066.8757],
   },
   "health-premium": {
-    AL: [14544.3998, 13685.716, 18852.3617, 17998.678],
+    AL: [14545.3985, 13686.7147, 18854.0262, 17995.3425],
     AR: [13920.6377, 12763.2713, 17107.5613, 15950.1948],
   },
-  "home-value": { AL: [14985.8879, null, 17965.8463, null], AR: [14821.8672, null, 16630.515, null] },
-  "mortgage-interest": { AL: [13163.5418, null, 16331.5002, null], AR: [12797.5943, null, 14840.2421, null] },
-  "property-bill": { AL: [18942.858, null, 21927.8165, null], AR: [18162.2279, null, 20058.8757, null] },
-  "property-bill-before-relief": { AL: [18942.858, null, 21927.8165, null], AR: [18162.2279, null, 20058.8757, null] },
+  "home-value": { AL: [14986.8866, null, 17967.5108, null], AR: [14821.8672, null, 16630.515, null] },
+  "mortgage-interest": { AL: [13164.5405, null, 16333.1647, null], AR: [12797.5943, null, 14840.2421, null] },
+  "property-bill": { AL: [18943.8567, null, 21924.481, null], AR: [18162.2279, null, 20058.8757, null] },
+  "property-bill-before-relief": { AL: [18943.8567, null, 21924.481, null], AR: [18162.2279, null, 20058.8757, null] },
   "driving-distance": {
-    AL: [14062.3214, 13203.6377, 16719.5311, 15865.8474],
+    AL: [14063.3201, 13204.6364, 16721.1956, 15862.5119],
     AR: [13511.6701, 12354.3037, 15131.302, 13973.9356],
   },
   "no-gasoline": {
-    AL: [13778.793, 12920.1093, 16436.0028, 15582.319],
+    AL: [13779.7918, 12921.108, 16437.6673, 15578.9836],
     AR: [13262.5784, 12105.212, 14882.2103, 13724.8439],
   },
   "traditional-401k": {
-    AL: [12383.4968, 11524.813, 13240.6802, 12381.9965],
+    AL: [12384.4955, 11525.8117, 13242.3447, 12383.661],
     AR: [11791.2712, 10633.9048, 11543.3282, 10385.9618],
   },
   "roth-401k": {
-    AL: [14101.5418, 13242.858, 17081.5002, 16227.8165],
+    AL: [14102.5405, 13243.8567, 17083.1647, 16224.481],
     AR: [13448.5943, 12291.2279, 15254.2421, 14096.8757],
   },
-  rent: { AL: [null, 13242.858, null, 16227.8165], AR: [null, 12291.2279, null, 14096.8757] },
-  "housing-subsidy": { AL: [null, 13242.858, null, 16227.8165], AR: [null, 12291.2279, null, 14096.8757] },
-  "premium-payer": { AL: [null, null, 17081.5002, 16227.8165], AR: [null, null, 15254.2421, 14096.8757] },
+  rent: { AL: [null, 13243.8567, null, 16224.481], AR: [null, 12291.2279, null, 14096.8757] },
+  "housing-subsidy": { AL: [null, 13243.8567, null, 16224.481], AR: [null, 12291.2279, null, 14096.8757] },
+  "premium-payer": { AL: [null, null, 17083.1647, 16224.481], AR: [null, null, 15254.2421, 14096.8757] },
 };
 
 const editProfiles = ["single", "mfj-two-children"];
@@ -129,18 +129,18 @@ if (process.argv.includes("--export-edits")) {
           const paid = (weight: number) => (gross * weight) / 519_308_800;
           for (const [name, amount] of [
             ["county-income", paid(8308)],
-            ["city-income", paid(549_017)],
+            ["city-income", paid(557_661)],
           ] as const) {
             const actual: number | undefined = result.tax.lines.find(line => line.id === name)?.amount;
             assert.ok(actual !== undefined && Math.abs(actual - amount) < 0.01, `${id}/${name}`);
           }
           const delta = result.tax.netYearlyTax - expected;
           assert.ok(Math.abs(delta - paid(8644)) <= tolerance, id);
-          // The old bound is conditional on both cities taxing both reductions (#1006).
+          // This bound is conditional on both cities taxing both reductions (#1006).
           assert.ok(Math.abs(delta + (excluded * 274_638) / 519_308_800) <= tolerance, id);
-          if (!joint) assert.ok(Math.abs(delta + (excluded * 327_691) / 519_308_800) <= tolerance, id);
+          if (!joint) assert.ok(Math.abs(delta + (excluded * 336_335) / 519_308_800) <= tolerance, id);
           // Allowing both exclusions everywhere outside Auburn fails both joint edits.
-          if (joint) assert.ok((excluded * 472_212) / 519_308_800 > tolerance, id);
+          if (joint) assert.ok((excluded * 480_856) / 519_308_800 > tolerance, id);
         }
       }
     });
@@ -158,8 +158,8 @@ if (process.argv.includes("--export-edits")) {
       // might exclude both salary reductions. Only the city component changes.
       for (const rate of [2, 3]) {
         const weight = 274_638 + 35_765 + rate * 8644;
-        const difference = (27_471 * weight - 100_000 * (rate - 2) * 8644) / 519_308_800;
-        const cityEffectivePercentOfGross = 549_017 / 5_193_088 - difference / 1000;
+        const difference = (27_471 * weight + 100_000 * (3 - rate) * 8644) / 519_308_800;
+        const cityEffectivePercentOfGross = 557_661 / 5_193_088 - difference / 1000;
         const alternative = structuredClone(scenario);
         alternative.homeOverrides = { home: scenario.home, year: scenario.year, cityEffectivePercentOfGross };
         const { tax, incomeTax } = calculateHousehold(alternative, { ...data, jurisdictions }).results[0];
