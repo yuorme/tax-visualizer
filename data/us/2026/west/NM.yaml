@@ -1783,15 +1783,16 @@ housingCredits:
           - p4-w-nm-rc
           - p4-w-nm-rc-form
           - p4-w-population-west
-        vintage: "2026"
-        basis: derived
+        vintage: "2025"
+        basis: carry-forward
+        # Carry the fixed Table 3 schedule and box 18 counties pending the 2026 instructions.
         estimated: true
-        derivation: "Carry2025 four-county low-income owner rebate into2026. County is absent from household contract:
-          use population-weighted eligibility share (Bernalillo County:667601+Doña Ana County:229091+Los
-          Alamos County:19407+Santa Fe County:156907)/2125498=0.5048256926141544. Assume ordinary primary
-          owned residence, timely filing and no institutional stay; current gross wages proxy MGI. Multiply
-          individual rebate by share; estimated statewide default, not exact address eligibility."
+        derivation: >-
+          Carry PIT-RC RC-7 Table 3 and lines 18a–18c into 2026. Assume a qualifying principal residence,
+          timely filing and no institutional stay. Recheck the annual instructions and wage basis
+          (https://github.com/yuorme/tax-visualizer/issues/914).
       params:
+        eligible-counties: [Bernalillo, Doña Ana, Los Alamos, Santa Fe]
         income-bands:
           - fields:
               through:
@@ -1899,6 +1900,7 @@ housingCredits:
           evidence: *a18
         population-weighted-eligibility:
           status: available
+          # Unknown county only. Divide the four counties' combined resident count by the state total.
           value: 0.5048256926141544
           unit: fraction
           evidence:
@@ -1909,15 +1911,14 @@ housingCredits:
             vintage: "2026"
             basis: derived
             estimated: true
-            derivation: "Carry2025 four-county low-income owner rebate into2026. County is absent from household contract:
-              use population-weighted eligibility share (Bernalillo County:667601+Doña Ana County:229091+Los
-              Alamos County:19407+Santa Fe County:156907)/2125498=0.5048256926141544. Assume ordinary primary
-              owned residence, timely filing and no institutional stay; current gross wages proxy MGI.
-              Multiply individual rebate by share; estimated statewide default, not exact address
-              eligibility."
-        calculation: "Owner only: min(350,property tax on principal residence × income-band rate) × county eligibility
-          share. No credit above24000MGI; renters zero. Apply once with property-relief-already-included
-          flag."
+            derivation: >-
+              In eligible-counties order, (667601 + 229091 + 19407 + 156907) / 2125498.
+              Use this statewide estimate for working-age owners with unknown county
+              (https://github.com/yuorme/tax-visualizer/issues/736).
+        calculation: >-
+          For owners in a participating county, apply the Table 3 MGI rate to the principal residence
+          bill and cap the rounded product. Weight only the unknown-county estimate after capping.
+          Renters and owners outside participating counties receive zero.
 localIncome:
   basicEffectivePercentOfGross:
     evidence: &a19

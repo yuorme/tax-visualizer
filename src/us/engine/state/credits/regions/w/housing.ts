@@ -255,26 +255,20 @@ export const housingCredits: CreditRegistry = {
       ),
   },
   "nm-county-low-income-property-rebate": propertyBillCredit(120, (input, { params: p }) => {
-    if (input.quantities.tenure !== "owner") return { amount: 0 };
+    const eligible = input.filingUnit.nmRebateCounty;
+    if (input.quantities.tenure !== "owner" || eligible === false) return { amount: 0 };
     const senior = input.filingUnit.adults.some(outsideWorkingAgeCoverage);
     if (!senior && alreadyRelieved(input)) return { amount: 0 };
     const rate = bandRate(p, "income-bands", pitRcIncome(input));
     if (!rate) return { amount: 0 };
+    const rebate = Math.min(number(p, "maximum-rebate", "USD/year"), roundProduct(Math.round(ownerBill(input)), rate));
+    if (eligible) return { amount: rebate };
     if (senior) {
-      const eligible = input.filingUnit.nmRebateCounty;
-      const maximum = Math.min(
-        number(p, "maximum-rebate", "USD/year"),
-        roundProduct(Math.round(ownerBill(input)), rate),
-      );
-      if (eligible === undefined && !input.jurisdictionInputs.westLaunchClaims && maximum > materiality.annualTaxUsd)
+      if (!input.jurisdictionInputs.westLaunchClaims && rebate > materiality.annualTaxUsd)
         throw new CoverageError("nmRebateCounty", "Identify the county for PIT-RC section 4 (#794)");
-      return { amount: eligible ? maximum : 0 };
+      return { amount: 0 };
     }
-    return {
-      amount:
-        Math.min(number(p, "maximum-rebate", "USD/year"), roundProduct(Math.round(ownerBill(input)), rate)) *
-        number(p, "population-weighted-eligibility", "fraction"),
-    };
+    return { amount: rebate * number(p, "population-weighted-eligibility", "fraction") };
   }),
   "wa-senior-property-exemption": propertyBillCredit(120, (input, { params: p }) => {
     if (
