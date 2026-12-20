@@ -6,7 +6,7 @@ import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import type { PublicationProfilesFile, UsYearData } from "../../../src/us/data/schema.ts";
 import { launchCases, selectStates } from "./cases.ts";
-import { filedWorksheet } from "./filed-worksheet.ts";
+import { filedWorksheet, worksheetLineFailures } from "./filed-worksheet.ts";
 import {
   creditCrossChecks,
   creditPrograms,
@@ -582,6 +582,7 @@ export function acceptsRun(
     id?: string;
     staged?: boolean;
     worksheetControls?: boolean;
+    lineFailures?: string[];
     state?: string;
     handDifferences?: Record<string, number>;
     comparable?: Differences;
@@ -620,6 +621,7 @@ export function acceptsRun(
   }
   return (
     run.complete &&
+    !run.lineFailures?.length &&
     (!run.statewide || modeledAgreement(run.statewide)) &&
     modeledAgreement(residual) &&
     run.handDelta !== undefined &&
@@ -637,6 +639,7 @@ export function acceptsRun(
 type RegionalReturn = Record<"federal" | "stateTax" | "county" | "city" | "localRefund" | "delta", number>;
 type FiledWorksheets = Partial<Record<Finding["view"], NonNullable<ReturnType<typeof filedWorksheet>>>>;
 export type Comparison = YieldOf<ReturnType<typeof comparisons>> & {
+  lineFailures?: string[];
   comparable?: Differences;
   attribution?: string;
   statewideAttribution?: string;
@@ -737,6 +740,29 @@ function differences(run: Comparison): Differences {
 }
 
 type Case = YieldOf<ReturnType<typeof launchCases>>;
+
+// PE uses continuous scales and an interpolated EIC. Compare before refunds
+// so the credit difference cannot mask a change in the income line (e.g. HI).
+// See the table and itemizer comparisons in the NY and DE/KY worksheets.
+function federalMatches(result: Case["result"], differences: Differences) {
+  if (result.incomeTax.status !== "complete") return false;
+  const standard = result.incomeTax.value.elections.federal === "standard";
+  return Math.abs(differences.federalBeforeRefund) < (standard ? 3.01 : 0.02);
+}
+
+function deductionDifferences(result: Case["result"], total: number, senior: number, taxable: number) {
+  assert.equal(result.incomeTax.status, "complete");
+  const { federal } = result.incomeTax.value;
+  const appSenior = federal.additionalLines.enhancedSeniorDeduction ?? 0;
+  return [
+    federal.deduction - (total - senior),
+    appSenior - senior,
+    federal.deduction + appSenior - total,
+    federal.taxableIncome - taxable,
+  ];
+}
+
+let originalIncome: Table | undefined;
 export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
   const { state, profile, tenure } = sample.input;
   const id = [state, profile, tenure].join("/");
@@ -770,6 +796,21 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
     statewideAttribution: names("statewide"),
   };
   const declaredFields = new Set(evidence.coverage.flatMap(locator => locator.fields));
+  run.lineFailures = worksheetLineFailures(sample, sheet, aligned, declaredFields);
+  for (const [field, delta] of Object.entries(run.handDifferences))
+    if (!withinRegionalLimit(state, field, delta)) run.lineFailures.push(field);
+  // Every submitted manifest must declare coverage. Standalone total
+  // calculations without a declaration exercise the signed limit alone.
+  if (declaredFields.size && !federalMatches(sample.result, result)) run.lineFailures.push("income_tax");
+  // The aligned claim overlays change inputs but retain the original raw PE
+  // income lines. Compare each before applying any reviewed replacement.
+  if (evidence.oracle === "supplement.csv") {
+    originalIncome ??= readTable("policyengine");
+    const control = originalIncome.get(id);
+    assert.ok(control, id);
+    for (const field of ["income_tax", "state_income_tax"])
+      if (oracle[field] !== control[field]) run.lineFailures.push(field);
+  }
   const alignedWorksheet = filedWorksheet(sample, sheet, aligned, declaredFields, tolerance);
   if (alignedWorksheet) run.filedWorksheets = { aligned: alignedWorksheet };
   if (sample.defaultResult && statewide) {
@@ -860,6 +901,21 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
     const homeRaw = compare(supplement, defaultSheet, entry);
     const corrected = findings.some(f => f.view === "statewide");
     const homeRun = corrected ? compare(statewide, defaultSheet, entry) : homeRaw;
+    run.lineFailures.push(...worksheetLineFailures(entry, sheet, statewide, declaredFields, "default-"));
+    // A full statewide capture binds both payments. Non-itemizers have
+    // unchanged federal inputs even when local remittances differ.
+    if (declaredFields.has("default-state-payment")) {
+      if (
+        !federalMatches(home, homeRun) ||
+        (supplement.taxable_income === oracle.taxable_income && supplement.income_tax !== oracle.income_tax)
+      )
+        run.lineFailures.push("default-income_tax");
+      if (
+        supplement.state_withheld_income_tax === oracle.state_withheld_income_tax &&
+        supplement.state_income_tax !== oracle.state_income_tax
+      )
+        run.lineFailures.push("default-state_income_tax");
+    }
     if (split) {
       if (corrected) checkCharges(statewide);
       assert.ok(Math.abs(homeRun.localRefund) < 0.0001, `${id} PA local refund`);
@@ -881,15 +937,21 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
     // floors at zero, and the combined deduction even when each error alone is within tolerance.
     const peDeductions = value(supplement, "taxable_income_deductions");
     const peSenior = value(supplement, "additional_senior_deduction");
-    const appSenior = federal.additionalLines.enhancedSeniorDeduction ?? 0;
+    // Aligned captures predate the deduction columns. Standard deductions
+    // and Schedule 1-A are independent of the local payment. An itemizer's
+    // aligned deduction instead comes from that view's positive taxable base.
+    const income = sample.result.incomeTax;
+    assert.equal(income.status, "complete", id);
+    const taxable = value(oracle, "taxable_income");
+    const bothStandard = elections.federal === "standard" && income.value.elections.federal === "standard";
+    assert.ok(bothStandard || taxable > 0, `${id} cannot infer aligned deduction at zero taxable income`);
+    const alignedTotal = bothStandard ? peDeductions : value(oracle, "adjusted_gross_income") - taxable;
     // Both aligned and default signed totals must stand independently. A passing substitution
     // cannot cancel a material error in a raw statewide component.
     run.handComponents.push(
       ...homeRun.handComponents,
-      federal.deduction - (peDeductions - peSenior),
-      appSenior - peSenior,
-      federal.deduction + appSenior - peDeductions,
-      federal.taxableIncome - value(supplement, "taxable_income"),
+      ...deductionDifferences(sample.result, alignedTotal, peSenior, taxable),
+      ...deductionDifferences(home, peDeductions, peSenior, value(supplement, "taxable_income")),
       value(statewide, "household_refundable_local_tax_credits") - refund,
     );
     if (elections.federal !== "standard")

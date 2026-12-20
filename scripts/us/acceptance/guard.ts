@@ -311,10 +311,17 @@ function homeChecks(state: string, cases: Sample[], tables?: Preview["tables"]) 
     const sample = samples.get(id);
     assert.ok(sample);
     for (const line of sample.result.tax.lines)
-      if (line.category === "employee-payroll" && sheet[line.id]?.trim()) charges.add(line.id);
+      if (line.category === "employee-payroll" && Object.hasOwn(sheet, line.id)) charges.add(line.id);
+    for (const field of ["federal-income", "default-federal-income", "default-county-income", "default-city-income"])
+      if (sample.defaultResult && Object.hasOwn(sheet, field)) charges.add(field);
     const required = new Set(charges);
-    for (const field of exactFields[state] ?? [])
-      if (sheet[field]?.trim() || field === "state_withheld_income_tax") required.add(field);
+    for (const field of exactFields[state] ?? []) {
+      // Only itemizers have a Schedule A payment. NJ review cells apply
+      // only to the four homes with a reviewed replacement.
+      if (field === "ga-schedule-a-payment" && !sheet.profile.endsWith("-high-itemizing")) continue;
+      if (state === "NJ" && field.startsWith("review-") && !sheet[field]?.trim()) continue;
+      if (Object.hasOwn(sheet, field) || field === "state_withheld_income_tax") required.add(field);
+    }
     if (
       state === "AL" &&
       sample.result.incomeTax.status === "complete" &&
@@ -392,7 +399,7 @@ function liveValue({ input, result, defaultResult }: Sample, field: string, char
   assert.ok(view);
   const { tax, incomeTax } = view;
   if (charge || field === "state-income" || field === "federal-income") {
-    const lineId = field.replace("_", "-");
+    const lineId = field.replace(/^default-/, "").replace("_", "-");
     const lines = tax.lines.filter(l => l.id === lineId);
     assert.equal(lines.length, 1, field);
     // An absent amount cannot stand in for the zero on a previously exact line.
@@ -842,6 +849,7 @@ export function guardRun(
     assert.equal(result.gaps, "", id);
     assert.ok(result.comparable && Number.isFinite(result.handDelta), id);
     assert.ok(result.worksheetControls && result.handComponents.length > 0, id);
+    assert.deepEqual(result.lineFailures, [], `${id} worksheet lines`);
     assert.ok(result.worksheetTotals.every(Number.isFinite), id);
     for (const field of differenceFields) {
       assert.ok(Number.isFinite(result.comparable[field]), `${id}/${field}`);

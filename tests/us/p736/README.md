@@ -36,6 +36,19 @@ blockers against the verified replay. The guard rebuilds raw and corrected
 worksheet deltas before taking the snapshot. A failed raw comparison still needs
 all its observations and applicable worksheets.
 
+`scoreCase` checks the individual charges, FICA lines, declared credits and
+income lines before `acceptsRun` applies the household limit. A required zero
+must be numeric. Check `lineFailures` on both views when diagnosing a failure.
+The [mutation tests](guard-lines.test.ts) rescore copies of the rows directly
+so that a digest mismatch cannot stand in for the component check.
+
+PE uses continuous tax rates and interpolates the EIC. The federal check
+compares tax before refundable credits in both elections. Full statewide
+captures also check the raw federal net against the aligned net when taxable
+income is unchanged. The two views share Schedule 1-A and, when both take
+the standard deduction, the ordinary deduction. For itemizers use aligned
+AGI less positive taxable income because the local payment can change SALT.
+
 Use `assert.cases(states)` for a state test that constructs its own tables.
 It pins input digests, binds the live results and checks for mutations at teardown.
 Use `guardInput` for original inputs before applying claims. A caller-supplied

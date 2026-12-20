@@ -13,7 +13,11 @@ const chargeFields = {
   "county-income": "county-income",
   "city-income": "city-income",
 };
-const ficaFields = ["employee_social_security_tax", "employee_medicare_tax", "additional_medicare_tax"];
+const fica = {
+  employee_social_security_tax: "federal-social-security",
+  employee_medicare_tax: "federal-medicare",
+  additional_medicare_tax: "federal-additional-medicare",
+};
 const exactCredits: Record<string, string[]> = {
   MA: [
     "ma-low-income",
@@ -51,6 +55,67 @@ function numeric(cell: string | undefined) {
 
 function taxAmount(line: TaxLine | undefined) {
   return !line || line.status === "missing" ? NaN : line.status === "inapplicable" ? 0 : line.amount;
+}
+
+// Apply these checks even when the worksheet has no separately filed state net.
+// Keep the filed total and its existing method-specific bounds independent.
+export function worksheetLineFailures(
+  { input, result }: Case,
+  sheet: Row,
+  oracle: Row,
+  declared: ReadonlySet<string>,
+  prefix = "",
+) {
+  const { tax, incomeTax } = result;
+  if (tax.status !== "complete" || incomeTax.status !== "complete") return ["incomplete"];
+  const failures: string[] = [];
+  const actual = (id: string) => {
+    const lines = tax.lines.filter(l => l.id === id);
+    return lines.length === 1 ? taxAmount(lines[0]) : NaN;
+  };
+  const check = (field: string, amount: number, row = sheet) => {
+    if (!(Math.abs(amount - numeric(row[field])) < 0.01)) failures.push(field);
+  };
+  const supplied = (field: string) => declared.has(field) || !!sheet[field]?.trim();
+  for (const [field, id] of Object.entries(chargeFields)) {
+    const column = id.endsWith("-income") ? prefix + field : field;
+    check(column, actual(id));
+  }
+  for (const line of tax.lines)
+    if (line.category === "employee-payroll" && line.jurisdiction !== "US" && supplied(line.id))
+      check(line.id, actual(line.id));
+  for (const [field, id] of Object.entries(fica)) {
+    check(field, actual(id), oracle);
+    if (supplied(id)) check(id, actual(id));
+  }
+  if (supplied("fica"))
+    check(
+      "fica",
+      Object.values(fica).reduce((n, id) => n + actual(id), 0),
+    );
+  if (supplied("federal-net")) check("federal-net", actual("federal-income"));
+  const federal = supplied(`${prefix}federal-income`) ? `${prefix}federal-income` : "federal-income";
+  if (Object.hasOwn(sheet, federal)) check(federal, actual("federal-income"));
+  // NY prices the carried threshold separately. RI and VA compare distinct
+  // return methods with their own bounds in filedWorksheet.
+  const state = prefix + (declared.has(`${prefix}carried-income`) ? "carried-income" : "state-income");
+  if (declared.has(state) && input.state !== "RI" && input.state !== "VA") check(state, actual("state-income"));
+  const refund = `${prefix}local-refund`;
+  if (supplied(refund))
+    check(refund, -tax.lines.filter(l => l.category === "refundable-credit").reduce((n, l) => n + taxAmount(l), 0));
+  const credits = incomeTax.value.stateTaxes.flatMap(t => [...t.nonrefundableCredits, ...t.refundableCredits]);
+  const awards = new Map<string, number>();
+  for (const { programId, amount } of credits) {
+    const field = programId.replace(/-personal-credit-.+$/, "-personal");
+    const column = prefix && declared.has(prefix + field) ? prefix + field : field;
+    if (declared.has(column) && Object.hasOwn(sheet, column)) awards.set(column, (awards.get(column) ?? 0) + amount);
+  }
+  for (const [field, amount] of awards) {
+    // RI's independently rounded credits retain the separate filed check below.
+    if (field === "ri-child-dependent-care" || field === "ri-earned-income") continue;
+    check(field, amount);
+  }
+  return failures;
 }
 
 // These worksheets price the net state return and individual worker charges. Retain the PE-backed
@@ -179,7 +244,7 @@ export function filedWorksheet(
   const requiresFederal = state === "OR" && profile.endsWith("-high-itemizing");
   const federalIncome =
     requiresFederal || sheet[federalField]?.trim() ? check(federalField, federal.netIncomeTax, 0.01) : pe("income_tax");
-  const expected = [federalIncome, ...ficaFields.map(pe), netState, ...charges, ...premiums].reduce(
+  const expected = [federalIncome, ...Object.keys(fica).map(pe), netState, ...charges, ...premiums].reduce(
     (sum, amount) => sum + amount,
     -localRefund,
   );
