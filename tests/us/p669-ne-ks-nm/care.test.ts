@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
+import { resolveInput, resolveJurisdictionInputs } from "../../../src/us/engine/defaults/resolve.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { dayCareRebate } from "../../../src/us/engine/state/credits/regions/w/new-mexico-care.ts";
 import { blockers } from "../../../src/us/publication/check.ts";
@@ -28,6 +29,21 @@ function scenario(state: "NE" | "KS" | "NM", wages: number[], age: number, net: 
 }
 type Scenario = ReturnType<typeof scenario>;
 const column = (s: Scenario) => ({ ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) });
+
+// Keep the #669 line 18a bill on the #736 statewide parcel. An entered bill needs a county (#1022).
+function nmStatewideParcel(s: Scenario, bill: number) {
+  assert.equal(s.home, "US-NM");
+  s.seniorResidence = "launch-2026";
+  delete s.homeOverrides;
+  const data = column(s);
+  const nm = structuredClone(data.jurisdictions[0]);
+  const { medianOwnerValue, ownerEffectiveRate } = nm.housing;
+  assert.equal(medianOwnerValue.status, "available");
+  assert.equal(ownerEffectiveRate.status, "available");
+  medianOwnerValue.value = Math.round(bill / ownerEffectiveRate.value);
+  return { ...data, jurisdictions: [nm] };
+}
+
 const result = (s: Scenario) => complete(parseScenario(s), column(s));
 const gaps = (s: Scenario) => incomplete(parseScenario(s), column(s));
 const gap = (s: Scenario, id: string, maximum: number) => {
@@ -726,6 +742,7 @@ function stage(
       receivedFederalCredit: options.savedReceipt,
     };
   }
+  const data = options.ownerBill === undefined ? column(s) : nmStatewideParcel(s, options.ownerBill);
   const input = creditInput(
     {
       id: "worksheet",
@@ -737,13 +754,18 @@ function stage(
       tax: stateTax,
       expected: {},
       net: 0,
-      ownerTax: options.ownerBill,
     },
-    column(s),
+    data,
   );
   assert.equal(input.federal.pass, "final");
   if (state === "NE") input.jurisdictionInputs.nePtcQualifiedPaid = entry(0, "USD/year");
-  if (options.ownerBill !== undefined) input.jurisdictionInputs.propertyReliefAlreadyIncluded = false;
+  if (options.ownerBill !== undefined) {
+    input.quantities.homeValue = resolveInput(input.data.housing.medianOwnerValue);
+    const parcel = resolveJurisdictionInputs({ scenario: s, quantities: input.quantities, data: input.data });
+    input.jurisdictionInputs.annualOwnerTax = parcel.annualOwnerTax;
+    input.jurisdictionInputs.propertyReliefAlreadyIncluded = parcel.propertyReliefAlreadyIncluded;
+    input.jurisdictionInputs.westLaunchClaims = parcel.westLaunchClaims;
+  }
   return createStateCreditCalculator({ federalData: options.useFederalData === false ? undefined : year.federal })({
     ...input,
     filingUnit: s.filingUnit,
@@ -864,15 +886,15 @@ test("Form 7203 uses MAGI while 2441N selects its match using AGI", () => {
 });
 test("New Mexico uses PIT-RC income on the comprehensive and owner rebate lines in both passes", () => {
   const s = scenario("NM", [23500], 14, 0);
-  s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: 500, propertyReliefAlreadyIncluded: false };
+  const data = nmStatewideParcel(s, 500);
   const care = s.filingUnit.dependentCare;
   s.filingUnit.nmPitRc = { qualifyingCare: {} };
   assert.ok(care);
-  const original = result(s);
+  const original = complete(parseScenario(s), data);
   assert.equal(original.credit("nm-low-income-comprehensive-rebate"), golden.nmPlanIncome.beforeComprehensive);
   assert.equal(original.credit("nm-county-low-income-property-rebate"), golden.nmPlanIncome.beforeCounty);
   care.excludedDependentCareBenefits = 7000;
-  const adjusted = result(s);
+  const adjusted = complete(parseScenario(s), data);
   assert.equal(adjusted.credit("nm-county-low-income-property-rebate"), golden.nmPlanIncome.afterCounty);
   assert.equal(adjusted.credit("nm-low-income-comprehensive-rebate"), golden.nmPlanIncome.afterComprehensive);
   assert.equal(adjusted.income.stateReturn.bases[0].adjustedGrossIncome, 23500);

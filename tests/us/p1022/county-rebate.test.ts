@@ -9,7 +9,7 @@ import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
-import { complete, household, year } from "../p414-midwest/production.ts";
+import { child, complete, household, year } from "../p414-midwest/production.ts";
 import golden from "./golden.json" with { type: "json" };
 import review from "./review.json" with { type: "json" };
 
@@ -161,6 +161,39 @@ function withheld(s: UsScenario, path: string) {
     );
   }
 }
+
+test("The #669 personal $500 bill needs a county at $23,500 wages and $24,000 filed AGI", () => {
+  const s = household("US-NM", {
+    status: "head-of-household",
+    wages: [23500],
+    dependents: [child(14)],
+    tenure: "owner",
+    overrides: { annualPropertyBill: 500, propertyReliefAlreadyIncluded: false },
+  });
+  s.filingUnit.nmPitRc = { qualifyingCare: {} };
+  s.filingUnit.dependentCare = {
+    persons: [{ personId: "child-14", ageAtCare: 14, netExpenses: 0 }],
+    excludedDependentCareBenefits: 0,
+  };
+  withheld(s, "nmRebateCounty");
+  s.filingUnit.dependentCare.excludedDependentCareBenefits = 7000;
+  assert.equal(complete(s, data).line(line), 0);
+
+  delete s.filingUnit.dependentCare;
+  s.filingUnit.dependents = [child(8)];
+  const input = filedInput(s);
+  const filed = (adjustedGrossIncome: number) =>
+    credits({
+      ...input,
+      federal: { pass: "final", lines: { ...input.federal.lines, adjustedGrossIncome } },
+    });
+  const atLimit = filed(24000);
+  assert.equal(atLimit.status, "incomplete");
+  assert.ok(atLimit.gaps.some(g => g.path === "nmRebateCounty"));
+  const above = filed(24001);
+  assert.equal(above.status, "complete");
+  assert.equal(above.value.returnLines[line], 0);
+});
 
 test("Filed AGI floors PIT-RC income and a stale owner bill cannot qualify a renter", () => {
   const input = filedInput(owner(15000, 800));
