@@ -12,7 +12,7 @@ The orchestrator only appends dispatch tags to `experiment-tags.log` in that dir
 
 Plan this role as `reporter` under the repo's [usage rules](../../CLAUDE.md#usage-limits). Prefer `gpt-6.3-astra`
 medium for log-heavy synthesis among eligible candidates and dispatch on a live `quota-router plan` `run` decision.
-Put this role path in the Codex exec brief. Plan review arms under the ordinary author and paired-model exclusions.
+Put this role path in the Codex exec brief. Plan review arms under the ordinary review eligibility rules.
 Keep explicitly authorized ineligible experimental comparisons supplemental to the required eligible reviews.
 
 ## Before dispatch
