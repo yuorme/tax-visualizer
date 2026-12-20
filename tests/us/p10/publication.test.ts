@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readEvidence, withFacts } from "../../../scripts/us/acceptance/scope.ts";
 import { editorBlockers, editorSource, withoutComments } from "../../../scripts/us/verify-publication/editor.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
@@ -370,11 +371,25 @@ test("the income election's gaps are kept, and a line waiting for it names the e
   for (const gap of local) assert.deepEqual(citedIssues(gap.reason), [794]);
 });
 
-test("the care profiles reach the engine with their care records", () => {
-  const scenario = profileScenario(profile("hoh-child-care"), "owner", "US-ME");
-  assert.ok(scenario.filingUnit.dependentCare?.persons.length);
-  // Maine's credit needs the Star 5 provider split (#700), so both care profiles stop there, home and column.
-  const check = checkJurisdiction(data, only(["hoh-child-care", "mfj-child-care"]), "US-ME");
+test("the four Maine provider statements resolve care in both views and blanks still block them", () => {
+  const staged = withFacts(launch, readEvidence("ME"));
+  assert.deepEqual(checkJurisdiction(data, staged, "US-ME").findings, []);
+  for (const [id, regular] of [
+    ["hoh-child-care", 6000],
+    ["mfj-child-care", 12000],
+  ] as const) {
+    const care = staged.profiles.find(p => p.id === id);
+    assert.ok(care);
+    for (const tenure of care.tenures) {
+      const { filingUnit } = profileScenario(care, tenure, "US-ME");
+      assert.ok(filingUnit.dependentCare?.persons.length);
+      assert.deepEqual(filingUnit.meCareProviderExpenses, { regular, star5: 0 });
+      assert.deepEqual(filingUnit.meAdultCareExpenses, []);
+    }
+  }
+  const missing = structuredClone(only(["hoh-child-care", "mfj-child-care"]));
+  for (const p of missing.profiles) p.caseFacts = p.caseFacts?.filter(f => f.jurisdiction !== "US-ME");
+  const check = checkJurisdiction(data, missing, "US-ME");
   const care = check.findings.filter(f => f.path === "me-child-dependent-care");
   assert.equal(new Set(care.map(f => `${f.profile} ${f.view}`)).size, 8);
   assert.ok(care.every(f => citedIssues(f.reason).includes(700)));

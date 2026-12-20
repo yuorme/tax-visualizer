@@ -1,9 +1,9 @@
 # Alabama and Arkansas launch returns, 2026
 
-**Alabama remains withheld after [#902][issue].** The automated preview passes all
-30 unedited returns. Two of 58 offered edits remain unresolved under [#1006][bases].
-The joint traditional 401(k) edit could exceed $15 in both tenures even with
-[Tuskegee's published rate][rate]. The [#736 integrator][batch] should hold Alabama.
+**Alabama qualifies for [wave 3](p736.md#wave-3-evidence).** All 30 returns and 58 edits pass.
+The [review](https://github.com/yuorme/tax-visualizer/pull/1034#issuecomment-7883358963)
+bounds both traditional deferral edits, including Tuskegee's outstanding wage definitions under
+[#1006][bases]. The [#736 integrator][batch] stages the [#902][issue] evidence for activation.
 Arkansas published in [wave 1](p736.md).
 
 | State | Complete | Unedited preview passes | Raw mismatches | Worst annual USD, app minus expected | Key | Other automated blockers |
@@ -38,7 +38,8 @@ from 18,132 to avoid overlapping occupations. The remaining 8,308 at 1% contribu
 of statewide gross wages. Weight 29 whole places by [League survey](../sources/p4-sc-al-local-league.txt)
 rates with the [Opelika](../sources/p4-sc-al-opelika.txt), [Irondale](../sources/p4-sc-al-irondale.txt),
 [Beaverton and Tarrant](../sources/p4-sc-al-town-rates.txt) and [Notasulga](../sources/p4-sc-al-notasulga.txt)
-overrides. The sum is 549,017 percentage points times residents, or 0.105720720% statewide.
+overrides. [Tuskegee's 3% correction](p999.md) adds 8,644 to 549,017 percentage-point residents,
+giving 557,661 ÷ 5,193,088 = 0.107385240% statewide.
 The [benchmark](../sources/p4-sc-local-method.txt) applies the $75,000 worker's effective rates to
 gross wages. Current boundaries approximate the original exclusions and omitted places are assumed
 untaxed. These are estimates, as in [P4](p4-sc.md#alabama).
@@ -66,45 +67,26 @@ rates used above.
 | [Gadsden §74-111](../sources/p736-al-ar-al-occupations.txt#L19) | 33,367 × 2 | Includes deductions before take-home pay |
 | [Glencoe G-1](../sources/p736-al-ar-al-occupations.txt#L26) | 5,426 × 2 | Gross pay, line 3 removes outside work |
 | [Leeds, rate and base](../sources/p736-al-ar-al-occupations.txt#L32) | 12,831 | No deductions |
-| [Opelika, occupation license](../sources/p736-al-ar-al-occupations.txt#L36) | 35,765 | Unresolved, O-1 line 3 subtracts exempt compensation |
+| [Opelika, occupation license](../sources/p736-al-ar-al-occupations.txt#L36) | 35,765 | [§14-26](p1006.md#municipal-authority) includes both employee elections |
 | [Rainbow City, Ordinance 65 notice](../sources/p736-al-ar-al-occupations.txt#L40) | 10,406 × 2 | Explicitly includes savings plans and premiums |
-| [Tuskegee, occupation license](../sources/p736-al-ar-al-occupations.txt#L44) | 8,644 × 2 | Unresolved, line 2 distinguishes taxable wages from gross |
+| [Tuskegee, occupation license](../sources/p736-al-ar-al-occupations.txt#L44) | 8,644 × 3 | Unresolved, line 2 distinguishes taxable wages from gross |
 
-**Missing definitions.** [Opelika O-1 lines 2–5](../sources/p4-sc-al-opelika.txt#L24)
-subtract exempt compensation. The [year-end instructions](../sources/p736-al-ar-al-occupations.txt#L51)
-request gross pay before deductions, but reporting gross pay does not establish what is
-taxable. Ordinance 003-25 sets the rate. I could not verify the definition in §14-26.
-[Tuskegee's report](../sources/p736-al-ar-al-occupations.txt#L65) separates gross wages
-from taxable wages and taxes the latter. Neither city's materials establish how employee
-§125 premiums and traditional 401(k) deferrals affect the fee. [#1006][bases] needs
-authority for both treatments in each city before sign-off.
+**Current limits.** [Birmingham](p1006.md#municipal-authority) includes traditional deferrals and
+excludes §125 health premiums. [Tuskegee's report](../sources/p736-al-ar-al-occupations.txt#L65)
+distinguishes taxable and gross wages without defining either exclusion. [#1006][bases] tracks both.
+Keep the [gross benchmark](p999.md) unchanged pending [#1024](https://github.com/yuorme/tax-visualizer/issues/1024).
 
-**Joint traditional edit.** Both tenures have $60,000 and $40,000 wages, a $7,471 family
-premium and two $10,000 deferrals. County and city at the benchmark are $1.5998 and
-$105.7207. Signed totals are $13,240.6802 owner and $12,381.9965 renter. The original
-Auburn-only control in `--stress` removes $27,471 × (549,017 + 8,308 − 85,113) ÷
-519,308,800 = $24.9796. Retain the home control in `al-local-alternative`.
+For each joint traditional edit the $60,000 and $40,000 wages give county $1.5998 and city $107.3852.
+The owner pays $13,242.3447 and the renter $12,383.6610. Birmingham contributes a fixed
+$7,471 × 195,893 ÷ 519,308,800 = +$2.8182 of excess. With both $10,000 deferrals and that premium
+excluded on all remaining uncertain wages, add $27,471 × 104,677 ÷ 519,308,800. The signed
+difference reaches +$8.3555. Reopening Opelika too would raise it to +$10.2475.
 
-The previous $14.5281 bound used 274,638 unresolved city weight and assumed both
-cities taxed both reductions. Including Opelika alone raises the survey-rate difference
-to +$16.4201. Include Birmingham and all other unresolved places in the original
-274,638, then add Opelika and Tuskegee once each. These are possible outcomes,
-not confirmed app errors.
-
-| Both reductions excluded wherever unresolved | Unresolved weight | App minus alternative | Owner total | Renter total | Schedule A line 8 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Survey, Tuskegee 2% | 274,638 + 35,765 + 2 × 8,644 | +$17.3346 | $13,223.3456 | $12,364.6619 | $90 |
-| City, Tuskegee 3% | 274,638 + 35,765 + 3 × 8,644 | +$16.1273 | $13,224.5529 | $12,365.8691 | $91 |
-
-At 3%, the signed difference is ($27,471 × 336,335 − $100,000 × 8,644) ÷ 519,308,800.
-The second term corrects the survey rate once. Reproduce with a city override of
-0.08959340033328918% of gross and unchanged county. With no exclusions that extra
-point costs $1.6645. Across both rates the signed interval is **−$1.6645 to +$17.3346**.
-Line 8 ranges from $90 to $109. Federal net stays −$457 and Form 40 taxable income
-stays in $60,438–$60,457 owner and $61,342–$61,361 renter. State tax stays $2,943/$2,988.
-The single traditional edits stay within $7.3652 and the other 54 within $4.821.
-Outside the fixed cases, a single renter at $1.5 million wages pays $23.97 too little
-from the rate alone. [#999][rate] tracks that separate data correction.
+The [boundary replay](p1006.md#intermediate-boundaries-and-replay) bounds both single deferral edits
+at +$2.9835, both joint edits at +$8.3556 and the other 54 edits within $4.3242, rounded outwards.
+The [historical stress cases](p1006.md) retain the original survey and corrected-rate comparisons
+before Birmingham's deferral treatment was established. The former $17.3346 and $16.1273 differences
+are regression controls. [#999][rate] resolved the separate rate error.
 
 **Rounding and combined error.** For each home, comparison column and edit, split the
 local range at every half dollar on Schedule A line 8. Within a band, preliminary state
@@ -131,27 +113,27 @@ and midpoint tax below. PE uses continuous brackets, including bases $2 higher a
 
 | Profile / tenure | Withheld / local deductions | Preliminary state payment | Federal subtraction | Taxable | Form 40 | Raw PE | Raw signed difference |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| High single owner | 16,650 / 322 | 11,730 | 53,852 | 181,592 | 9,038 | 9,055.6885 | −17.69 |
-| High single renter | 16,650 / 322 | 13,025 | 62,035 | 199,313 | 9,924 | 9,941.7627 | −17.77 |
-| High joint owner | 29,048 / 483 | 17,153 | 69,394 | 275,313 | 13,684 | 13,655.7529 | +28.26 |
-| High joint renter | 29,048 / 483 | 18,999 | 77,808 | 303,803 | 15,108 | 15,080.2441 | +27.76 |
+| High single owner | 16,650 / 327 | 11,730 | 53,851 | 181,588 | 9,037 | 9,055.7686 | −18.77 |
+| High single renter | 16,650 / 327 | 13,025 | 62,033 | 199,310 | 9,924 | 9,941.8496 | −17.85 |
+| High joint owner | 29,048 / 490 | 17,153 | 69,393 | 275,307 | 13,683 | 13,655.8418 | +27.16 |
+| High joint renter | 29,048 / 490 | 18,998 | 77,807 | 303,797 | 15,108 | 15,080.3223 | +27.68 |
 
 **Worked joint owner.** Wages of $272,529 and $170,000 after the family premium give
 $21,979 Social Security and $6,416.6705 Medicare. [Pub. 15 pp. 29–30](../sources/p581-irs-withholding.txt#L114)
 withholds 0.9% × $72,529 = $652.761 extra from the first employee.
 [Form 8959](../sources/p736-irs-8959.txt#L122) instead charges 0.9% × $192,529 = $1,732.761.
-PE deducts $1,080 more on line 6 and $483 less on line 8. For singles those Medicare bases agree
-and the missing $322 saves $16.10 before rounding and the worksheet-base difference.
+PE deducts $1,080 more on line 6 and $490 less on line 8. For singles those Medicare bases agree
+and the missing $327 saves $16.35 before rounding and the worksheet-base difference.
 
-State itemized deductions total $29,048 + $483 + $904 property + $36,000 interest + $27,787
-charity = $94,222. Subtract this and $3,600 exemptions from $442,529 for $344,707.
-The preliminary worksheet gives $4,918 + 5% × $244,707 rounded to $17,153. Federal SALT is
-$17,153 + $482.9424 local + $903.6837 property. Subtract this, $36,000 interest and $27,787.355
+State itemized deductions total $29,048 + $490 + $904 property + $36,000 interest + $27,787
+charity = $94,229. Subtract this and $3,600 exemptions from $442,529 for $344,700.
+The preliminary worksheet gives $4,918 + 5% × $244,700 = $17,153. Federal SALT is
+$17,153 + $490.4328 local + $903.6837 property. Subtract this, $36,000 interest and $27,787.355
 gifts from AGI. Federal tax is $35,932 + 24% of taxable income above $211,400 less $2,250 CTC,
-or $69,394.4845. This leaves $275,313 state taxable, giving $13,684. Add $30,128.4315 FICA,
-$482.9424 local, $3,630.275 sales, $903.6837 property and $240.4282 + $405.0692 gasoline
-for **$118,869.31**. The manifest's comparable probe uses the pinned federal and FICA precision,
-giving $118,869.3065.
+or $69,392.6868. This leaves $275,307 state taxable, giving $13,683. Add $30,128.4315 FICA,
+$490.4328 local, $3,630.275 sales, $903.6837 property and $240.4282 + $405.0692 gasoline
+for **$118,874.01**. The manifest's comparable probe uses pinned federal and FICA precision,
+giving $118,874.0078.
 
 ## Arkansas annual schedules and credits
 
@@ -240,15 +222,16 @@ The capture represents zero certified days. No signed pass relies on knowing att
   All 60 homes, 60 columns and 116 offered edits match to the cent under the benchmark. Two $10,000
   traditional deferrals leave $72,529 wages and $92,529 FICA wages. The $400 saver credit and child
   credits give −$457 federal. Arkansas renter tax is $10,385.96. Changing instead to $3,000 after-tax
-  premiums per worker gives $17,998.68 AL and $15,950.19 AR renting. The [AL worksheet][al] shares
+  premiums per worker gives $17,995.34 AL and $15,950.19 AR renting. The [AL worksheet][al] shares
   federal, column and editor arithmetic with the [AR worksheet][ar]. No engine output enters the generator.
 
 ## Reproduce
 
 From the repository root, with Node 26 and Python 3.12, run the following. The optional PE replay
 uses the [pinned environment](p736.md#reproduce-the-comparison). Only the integrator changes publication.
-The final `--bounds` command reports the two joint traditional edits above $15 and exits 1
-with the unresolved wage bases in [#1006][bases]. The Node regression test verifies the hold and both repricings.
+The final `--bounds` command exits 0 for all 58 Alabama edits.
+The [regression test](../../../../tests/us/p1006/occupational-bases.test.ts) checks the
+historical stress cases separately from the current bounds.
 
 ```sh
 fnm exec --using=26 npm ci
