@@ -80,6 +80,14 @@ def split(tax, child, adult):
     return payments
 
 
+def combined_sales(joint, kids, receipts):
+    # Schedule PTFC/STFC line 17 indexes the total before flooring to $5.
+    extra = min(2, max(0, kids - (not joint)))
+    base = (175 + 25 * extra) * 1279 // 5000 * 5
+    steps = ceil(max(0, receipts - (52100 if joint else 39050)) / (1000 if joint else 750))
+    return max(0, base - (20 if joint else 15) * steps)
+
+
 def compute(
     row,
     *,
@@ -145,10 +153,10 @@ def compute(
     ptfc = min(2000 if old else 1500, max(0, min(limit, paid) - usd(0.04 * receipts)))
     extra = min(2, max(0, k - head))
     st_base = (155, 220, 220)[status] + extra * 30
-    if pe_index and extra:
-        st_base += 5
     steps = ceil(max(0, receipts - (26050, 39050, 52100)[status]) / (500, 750, 1000)[status])
     stfc = max(0, st_base - (10, 15, 20)[status] * steps)
+    if pe_index and status:
+        stfc = combined_sales(joint, k, receipts)
     multiplier = k + sum(p["age"] < 6 for p in kids)
     unit = dependent if dependent is not None else 310 if pe_index else indexed(300, 2023, 5)
     dep = max(
@@ -306,7 +314,7 @@ def adjustments(row, r, workers):
         paid = bill if row["tenure"] == "owner" else 0.15 * 0.85 * rent
         assert paid < 3350
         ptfc = min(1500, max(0, paid - 0.04 * wages))
-        sales = awards["me-sales-fairness-" + unit["filingStatus"]]
+        sales = combined_sales(joint, kids, wages)
         refund = (
             0.25 * eitc
             + ptfc

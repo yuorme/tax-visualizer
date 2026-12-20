@@ -941,7 +941,7 @@
         "file": "p4-ne-fix-me-index-law.txt",
         "line": "Dependent exemption tax credit amount"
       },
-      "calculation": "Keep PE EIC and fractional property credit. Add 945 indexed dependent, 250 sales and 0 child care line 5 for 4347.9000 total.",
+      "calculation": "Keep PE EIC and fractional property credit. Add 945 indexed dependent, 255 sales and 0 child care line 5 for 4352.9000 total.",
       "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/income/credits/dependent_exemption/me_dependent_exemption_credit_amount_person.py#L43",
       "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
     },
@@ -971,7 +971,7 @@
         "file": "p4-ne-fix-me-index-law.txt",
         "line": "Dependent exemption tax credit amount"
       },
-      "calculation": "Keep PE EIC and fractional property credit. Add 945 indexed dependent, 250 sales and 0 child care line 5 for 4220.1100 total.",
+      "calculation": "Keep PE EIC and fractional property credit. Add 945 indexed dependent, 255 sales and 0 child care line 5 for 4225.1100 total.",
       "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/income/credits/dependent_exemption/me_dependent_exemption_credit_amount_person.py#L43",
       "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
     },
@@ -1241,7 +1241,7 @@
         "file": "p4-ne-fix-me-index-law.txt",
         "line": "Dependent exemption tax credit amount"
       },
-      "calculation": "Keep PE EIC and fractional property credit. Add 945 indexed dependent, 280 sales and 0 child care line 5 for 4554.0000 total.",
+      "calculation": "Keep PE EIC and fractional property credit. Add 945 indexed dependent, 285 sales and 0 child care line 5 for 4559.0000 total.",
       "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/income/credits/dependent_exemption/me_dependent_exemption_credit_amount_person.py#L43",
       "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
     },
@@ -1271,10 +1271,10 @@
         "file": "p4-ne-fix-me-index-law.txt",
         "line": "Dependent exemption tax credit amount"
       },
-      "calculation": "Keep PE EIC and fractional property credit. Add 945 indexed dependent, 280 sales and 0 child care line 5 for 4266.2100 total.",
+      "calculation": "Keep PE EIC and fractional property credit. Add 945 indexed dependent, 285 sales and 0 child care line 5 for 4271.2100 total.",
       "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/me/tax/income/credits/dependent_exemption/me_dependent_exemption_credit_amount_person.py#L43",
       "review": "https://github.com/yuorme/tax-visualizer/pull/977#issuecomment-7814549442"
     }
   ],
-  "digest": "4d7277aa891f56afc429ef0cd89942c842a2fa751cd51601de616dae73a69355"
+  "digest": "5587d6d7e2869e27eff19591969e3010c9b39238884ded88dd4c1e3285f62708"
 }

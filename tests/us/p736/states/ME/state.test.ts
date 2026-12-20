@@ -64,7 +64,7 @@ function checkHand(sample: Sample, sheet: Row) {
     tax.lines.filter(l => l.category === "employee-payroll" && l.jurisdiction !== "US").map(l => l.id),
     ["me-pfml"],
   );
-  check("me-other-worker", 0);
+  assert.equal(amount("me-other-worker"), 0, id);
   const { stateTaxes, stateReturn, federal, estimatedStateLocalIncomeTaxPaid } = incomeTax.value;
   const [base] = stateReturn.bases;
   const [state] = stateTaxes;
@@ -154,7 +154,7 @@ function checkOracle(sample: Sample, sheet: Row, pe: Row) {
     "state_property_tax_refunds",
   ])
     assert.equal(cell(pe, field), 0);
-  check("state_withheld_income_tax", amount("state-payment"));
+  assert.equal(cell(pe, "state_withheld_income_tax"), amount("state-payment"), id);
   check("state_and_local_sales_or_income_tax", Math.max(amount("sales"), amount("state-payment")));
   const grossLeave = u.adults.reduce((sum, a) => sum + 0.005 * Math.min(a.grossAnnualWages, 184500), 0);
   check("employee_state_payroll_tax", grossLeave);
@@ -180,10 +180,14 @@ function checkOracle(sample: Sample, sheet: Row, pe: Row) {
   const count = u.dependents.reduce((sum, c) => sum + (c.age < 6 ? 2 : 1), 0);
   const steps = Math.ceil(Math.max(0, agi - (joint ? 153500 : head ? 127950 : 102350)) / 500);
   assert.equal(dep, Math.max(0, 315 * count - 20 * steps));
-  const sales = amount("me-sales-fairness");
-  const oldSales = sales + (profile === "hoh-eitc-two-children" || profile === "mfj-eitc-two-children" ? 5 : 0);
+  // Schedule PTFC/STFC line 17 floors the indexed base including additions.
+  const extra = Math.min(2, Math.max(0, u.dependents.length - Number(head)));
+  const combined = joint || head ? 175 + 25 * extra : 125;
+  const threshold = joint ? 52100 : head ? 39050 : 26050;
+  const reductions = Math.ceil(Math.max(0, receipts - threshold) / (joint ? 1000 : head ? 750 : 500));
+  const sales = Math.max(0, 5 * Math.floor((combined * 1279) / 5000) - reductions * (joint ? 20 : head ? 15 : 10));
   const oldCare = u.dependentCare?.persons.length ? (joint ? 6000 * 0.2 : 3000 * 0.25) * 0.25 : 0;
-  const oldRefund = fixed + Math.max(0, 310 * count - 20 * steps) + oldSales + oldCare;
+  const oldRefund = fixed + Math.max(0, 310 * count - 20 * steps) + sales + oldCare;
   check("state_refundable_credits", oldRefund);
   check("state_income_tax", pre - oldRefund);
   const replacements: Record<string, number> = {};
@@ -202,7 +206,16 @@ function checkOracle(sample: Sample, sheet: Row, pe: Row) {
   }
 }
 
+function checkProbe(probes: typeof evidence.probes) {
+  assert.deepEqual(
+    probes.map(({ id, signedUSD }) => [id, signedUSD]),
+    [["ME/single/owner", 15681.7671]],
+  );
+}
+
 test("ME uses four new provider statements and retains every signed raw discrepancy", () => {
+  checkProbe(evidence.probes);
+  assert.equal(summary(staged).publication, "withheld");
   const { cases: count, pass, incomplete, otherBlockers, rawMismatch, worst } = summary(staged);
   assert.deepEqual([count, pass, incomplete, otherBlockers, rawMismatch], [30, 30, 0, 0, 14]);
   assert.equal(worst?.id, "ME/mfj-no-children/owner");
@@ -254,7 +267,9 @@ test("ME uses four new provider statements and retains every signed raw discrepa
     assert.ok(Math.abs(tax.netYearlyTax - expected) <= 15, id);
     if (id === "ME/single/owner") {
       close(rawTotal, 15690.1271, id);
-      close(expected, 15681.7671, id);
+      close(tax.netYearlyTax - run.delta - run.handDelta, 15690.1271, id);
+      close(expected, evidence.probes[0].signedUSD, id);
+      close(tax.netYearlyTax - run.comparable.delta - run.handDelta, evidence.probes[0].signedUSD, id);
     }
     if (id === "ME/mfj-two-children/owner") {
       const leaveOnly = scoreCase(sample, tables, {
@@ -393,6 +408,26 @@ test("ME child and adult worksheets each refund up to $500, then use the remaini
       assert.equal(result.value.returnLines[`${prefix}:refundable:applied`], 500);
       assert.equal(result.value.returnLines[`${prefix}:nonrefundable:applied`], offset);
     }
+  }
+});
+
+test("ME rejects half-cent payment and probe changes and nonzero other worker charges", () => {
+  const [probe] = evidence.probes;
+  assert.throws(() => checkProbe([{ ...probe, signedUSD: 15681.7721 }]), assert.AssertionError);
+  assert.throws(() => checkProbe([{ ...probe, id: "ME/single/renter" }]), assert.AssertionError);
+  for (const [id, payment] of [
+    ["ME/mfj-child-care/owner", "1779.0050"],
+    ["ME/hoh-child-care/owner", "0.0050"],
+  ]) {
+    const sample = cases.find(s => key(s) === id);
+    const sheet = tables.hand.get(id);
+    const pe = tables.oracle.get(id);
+    assert.ok(sample && sheet && pe);
+    assert.throws(
+      () => checkOracle(sample, sheet, { ...pe, state_withheld_income_tax: payment }),
+      assert.AssertionError,
+    );
+    assert.throws(() => checkHand(sample, { ...sheet, "me-other-worker": "0.0001" }), assert.AssertionError);
   }
 });
 
