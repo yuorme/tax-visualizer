@@ -207,7 +207,7 @@ function orWbfFields(s: UsScenario, adult: Adult, n: number): TopicField[] {
       entry: hours === undefined ? "" : String(hours),
       effective: "Unknown",
       emptyOrigin: "Unknown",
-      hint: "Include overtime, orientation, required training and paid travel. Exclude leave, on-call and standby time. Keep fractions. Enter zero for none or leave blank if unknown. Annual totals estimate the assessment with one rounding per worker instead of per paycheck. Oregon DCBS form 4999, pp. 4–5.",
+      hint: "For tracked hours, include overtime, orientation, required training and paid travel. Exclude leave, on-call and standby time. For flat reporting, enter your employer’s annual total without adding hours. Keep fractions. Enter zero for none or leave blank if unknown. Annual totals estimate the assessment with one rounding per worker instead of per paycheck. Oregon DCBS form 4999, pp. 4–5.",
       set(raw) {
         if (!raw) return write();
         const value = Number(raw);

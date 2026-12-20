@@ -82,6 +82,13 @@ for (const [tenure, subtotal] of [
   }
 }
 
+test("Oregon annual hours tooltip limits extra hours to tracked work", () => {
+  const hint = fieldsFor("Household", family("owner"), view).find(f => f.id === "orWbfHours-1")?.hint;
+  assert.ok(hint);
+  assert.match(hint, /For tracked hours, include overtime, orientation, required training and paid travel/);
+  assert.match(hint, /For flat reporting, enter your employer’s annual total without adding hours/);
+});
+
 test("Oregon comparison matches IDs, ignores nonworkers and leaves home unchanged", () => {
   const s = family("owner", "US-TX");
   const [first, second] = s.filingUnit.adults;
