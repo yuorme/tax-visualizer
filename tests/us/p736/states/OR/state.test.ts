@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { context } from "../../../../../scripts/us/acceptance/batch.ts";
 import {
   acceptsRun,
   captures,
@@ -9,7 +10,7 @@ import {
   selected,
   tolerance,
 } from "../../../../../scripts/us/acceptance/compare.ts";
-import { guardedCases, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
+import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence, withFacts } from "../../../../../scripts/us/acceptance/scope.ts";
 import { editorBlockers, editorSource } from "../../../../../scripts/us/verify-publication/editor.ts";
 import { loadYear } from "../../../../../src/us/data/load.ts";
@@ -26,9 +27,13 @@ import { jurisdictionStatus } from "../../../../../src/us/publication/status.ts"
 const assert: StateAssertions = stateAssertions("OR");
 
 const states = new Set(["OR"]);
-const cases = guardedCases(states);
+const {
+  result: {
+    tables: { hand },
+  },
+  cases,
+} = assert.preview(context());
 const base = selected(captures(), states);
-const hand = parseTable(readFileSync(new URL("hand.csv", import.meta.url), "utf8"));
 const full = readEvidence("OR");
 const supplement = parseTable(readFileSync(new URL("supplement.csv", import.meta.url), "utf8"));
 // Keep the regional net-only replay as a separate control. It shares Baker payroll.
@@ -124,6 +129,7 @@ test("OR preserves the West cells and corrects only the reviewed employee line i
   for (const sample of cases) {
     const { profile, tenure, filingUnit, workers } = sample.input;
     const id = `OR/${profile}/${tenure}`;
+    assert.check(id);
     const row = hand.get(id);
     const pe = base.oracle.get(id);
     const west = base.hand.get(id);

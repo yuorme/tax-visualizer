@@ -15,7 +15,6 @@ import {
   guardCell,
   guardedPreview,
   guardInput,
-  requiredColumn,
   type StateAssertions,
   stateAssertions,
 } from "../../../../../scripts/us/acceptance/guard.ts";
@@ -32,7 +31,7 @@ const assert: StateAssertions = stateAssertions("ME");
 const ctx = context();
 assert.equal(selected(ctx.base, new Set(["ME"])).hand.size, 0);
 const evidence = readEvidence("ME");
-const { result: staged, cases, raw: rawRuns, verify } = guardedPreview("ME", ctx);
+const { result: staged, cases, raw: rawRuns, verify } = assert.preview(ctx);
 const { launch, tables, runs, checks } = staged;
 type Sample = (typeof cases)[number];
 const child = "me-child-dependent-care";
@@ -149,8 +148,7 @@ function continuousFederal(sample: Sample, sheet: Row) {
 
 // Trace raw PE US 2.162.1 on the launch facts only. Keep the exemption,
 // pension and continuous bracket differences in the signed comparison.
-const withholdingColumn = () => requiredColumn("ME", "state_withheld_income_tax", "state-payment");
-function checkOracle(sample: Sample, sheet: Row, pe: Row, withholding = withholdingColumn()) {
+function checkOracle(sample: Sample, sheet: Row, pe: Row) {
   const { filingUnit: u, profile, tenure } = sample.input;
   const id = key(sample);
   const amount = (field: string) => cell(sheet, field);
@@ -171,7 +169,6 @@ function checkOracle(sample: Sample, sheet: Row, pe: Row, withholding = withhold
     "state_property_tax_refunds",
   ])
     assert.equal(cell(pe, field), 0);
-  withholding.check(id, cell(pe, "state_withheld_income_tax"), amount("state-payment"));
   check("state_and_local_sales_or_income_tax", Math.max(amount("sales"), amount("state-payment")));
   const grossLeave = u.adults.reduce((sum, a) => sum + 0.005 * Math.min(a.grossAnnualWages, 184500), 0);
   check("employee_state_payroll_tax", grossLeave);
@@ -245,7 +242,6 @@ test("ME uses four new provider statements and retains every signed raw discrepa
   assert.equal(evidence.findings.length, 32);
   const additions = parseTable(readFileSync(new URL("supplement.csv", import.meta.url), "utf8"));
   assert.equal(additions.size, 4);
-  const withholding = withholdingColumn();
   for (const sample of cases) {
     const id = key(sample);
     const sheet = tables.hand.get(id),
@@ -261,7 +257,8 @@ test("ME uses four new provider statements and retains every signed raw discrepa
     assert.equal(original.digest !== sample.digest, care);
     guardInput(sample, pe, true);
     checkHand(sample, sheet);
-    checkOracle(sample, sheet, pe, withholding);
+    assert.check(id);
+    checkOracle(sample, sheet, pe);
 
     const raw = rawRuns.find(r => r.id === id);
     assert.ok(raw, id);
@@ -317,7 +314,6 @@ test("ME uses four new provider statements and retains every signed raw discrepa
   assert.equal(report.pass, 16);
   assert.equal(report.otherBlockers, 0);
   assert.equal(report.publication, "withheld");
-  withholding.verify();
   verify();
 });
 
@@ -461,10 +457,12 @@ test("ME rejects half-cent payment and probe changes and nonzero other worker ch
     const sheet = tables.hand.get(id);
     const pe = tables.oracle.get(id);
     assert.ok(sample && sheet && pe);
-    assert.throws(
-      () => checkOracle(sample, sheet, { ...pe, state_withheld_income_tax: payment }),
-      assert.AssertionError,
-    );
+    const changed = guardedPreview("ME", ctx);
+    const altered = { ...pe, state_withheld_income_tax: payment };
+    // Isolate withholding. All other PE checks must still pass with this change.
+    checkOracle(sample, sheet, altered);
+    changed.result.tables.oracle.set(id, altered);
+    assert.throws(() => changed.check(id), /state_withheld_income_tax/);
     assert.throws(() => checkHand(sample, { ...sheet, "me-other-worker": "0.0001" }), assert.AssertionError);
   }
 });

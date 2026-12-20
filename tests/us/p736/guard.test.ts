@@ -12,7 +12,7 @@ import {
   guardLiveHolds,
   guardRun,
   guardViews,
-  requiredColumn,
+  stateBounds,
   verifyCoverage,
 } from "../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../scripts/us/acceptance/scope.ts";
@@ -33,6 +33,12 @@ test("one unit, cent or fourth decimal fails its own cell assertion", () => {
       assert.throws(() => guardCell(label, expected + sign * step, expected, kind), /expected/);
   }
   assert.throws(() => guardCell("eligible", 0.005, 0, "flag"));
+  for (const label of [
+    "OR/single/owner/or-workers-benefit-fund",
+    "CT/single/owner/ct-paid-leave",
+    "NJ/single-senior-retired/owner/nj-stay",
+  ])
+    assert.throws(() => guardCell(label, 18.720000000000002, 18.72));
   assert.throws(() => guardCell("homes", 30.000000001, 30, "count"));
   assert.throws(() => guardCell("exact", 12.34564, 12.3456, "exact"));
   guardCell("rounded", 12.34564, 12.3456);
@@ -47,21 +53,101 @@ test("integer-dollar noise passes but sub-cent changes and missing zeros fail", 
     assert.throws(() => guardCell("zero", actual as number, 0));
 });
 
-test("state comparisons register the actual line and independently pinned expectation for every home", () => {
-  for (const [state, home, field, column, expected, shift] of [
-    ["NC", "single/owner", "state-income", "state-income", 1819, 0.005],
-    ["ME", "mfj-child-care/owner", "state_withheld_income_tax", "state-payment", 1779, 0.0001],
-    ["RI", "single-senior-working-pension/owner", "ri-municipal-credit", "ri-municipal-credit", 229.2, 0.00004],
+test("one home cannot trade a weaker state comparison for a tighter city comparison", () => {
+  const { check, verify, result, cases } = guardedPreview("GA", ctx);
+  const id = "GA/single/owner";
+  for (const run of result.runs) if (run.id !== id) check(run.id);
+  const sample = cases.find(s => s.input.profile === "single" && s.input.tenure === "owner");
+  const line = sample?.result.tax.lines.find(l => l.id === "state-income");
+  const row = result.tables.hand.get(id);
+  assert.ok(line?.amount !== undefined && row);
+  line.amount += 0.005;
+  const { within } = stateBounds("GA", () => {});
+  assert.ok(within(line.amount, Number(row["state-income"]), 0.01));
+  assert.equal(sample?.result.tax.lines.find(l => l.id === "city-income")?.amount, Number(row["city-income"]));
+  assert.throws(() => check(id), /GA\/single\/owner\/state-income expected/);
+  assert.throws(verify, /missing comparisons.*GA\/single\/owner\/state-income/);
+});
+
+test("NC rejects refund substitution, target against itself, computed keys and aliased comparisons", () => {
+  const { check, verify, result, cases } = guardedPreview("NC", ctx);
+  const id = "NC/single/owner";
+  const row = result.tables.hand.get(id);
+  const sample = cases.find(s => s.input.profile === "single" && s.input.tenure === "owner");
+  const line = sample?.result.tax.lines.find(l => l.id === "state-income");
+  assert.ok(row && line?.amount !== undefined);
+  const target = Number(row["state-income"]);
+  assert.equal(Number(row["state-refund"]), 0);
+  for (const args of [
+    [id, "state-income", "state-refund"],
+    [id, target, target],
+    [id, 0, 0],
+  ])
+    assert.throws(() => Reflect.apply(check, undefined, args), /only a home key/);
+  for (const run of result.runs) if (run.id !== id) check(run.id);
+  const key = ["am", "ount"].join("");
+  const loose = Math.abs;
+  line.amount += 0.005;
+  assert.ok(loose(Reflect.get(line, key) - target) < 0.01);
+  assert.throws(verify, /missing comparisons.*NC\/single\/owner\/state-income/);
+  row["state-income"] = String(line.amount);
+  assert.throws(() => check(id), /state-income expected 1819/);
+});
+
+test("Maine withholding and Rhode Island municipal credit use the run and private evidence", () => {
+  for (const [state, id, field, expected, shift] of [
+    ["ME", "ME/mfj-child-care/owner", "state_withheld_income_tax", 1779, 0.0001],
+    ["RI", "RI/single-senior-working-pension/owner", "ri-municipal-credit", 229.2, 0.00004],
   ] as const) {
-    const checks = requiredColumn(state, field, column);
-    const id = `${state}/${home}`;
-    const changed = expected + shift;
-    assert.throws(() => checks.check(id, changed, expected), /expected/);
-    assert.throws(() => checks.check(id, changed, changed), new RegExp(field));
-    assert.throws(() => guardCell(`${id}/${field}`, changed, expected));
-    checks.check(id, expected, expected);
-    assert.throws(() => checks.check(id, expected, expected), /duplicate/);
-    assert.throws(checks.verify, /missing comparisons/);
+    const { check, result } = guardedPreview(state, ctx);
+    const row = (state === "ME" ? result.tables.oracle : result.tables.hand).get(id);
+    assert.ok(row);
+    assert.equal(Number(row[field]), expected);
+    row[field] = String(expected + shift);
+    assert.throws(() => check(id), new RegExp(field));
+    assert.throws(() => guardCell(`${id}/${field}`, expected + shift, expected));
+  }
+});
+
+test("each home is required once, including zeros", () => {
+  const { check, verify, result } = guardedPreview("NC", ctx);
+  const id = "NC/single/owner";
+  assert.throws(() => check("NC/single/invalid"));
+  for (const run of result.runs) check(run.id);
+  assert.throws(() => check(id), /duplicate/);
+  verify();
+});
+
+test("NJ Stay and review relief remain exact in both directions for all four owners", () => {
+  const { result } = guardedPreview("NJ", ctx);
+  let owners = 0;
+  for (const [id, row] of result.tables.hand) {
+    if (!row["review-relief"]) continue;
+    owners++;
+    for (const [field, expected] of [
+      ["nj-stay", 1687.5],
+      ["review-relief", 3687.5],
+    ] as const) {
+      assert.equal(Number(row[field]), expected);
+      for (const shift of [-0.00004, 0.00004])
+        assert.throws(() => guardCell(`${id}/${field}`, expected + shift, expected));
+    }
+  }
+  assert.equal(owners, 4);
+});
+
+test("two ULPs are the maximum, strict bounds exclude both endpoints and probes require supported amounts", () => {
+  const { within, atMost } = stateBounds("probe", () => {});
+  for (const sign of [-1, 1]) {
+    const ulp = 2 ** -34;
+    guardCell("dollars", 442529 + sign * 2 * ulp, 442529);
+    assert.throws(() => guardCell("dollars", 442529 + sign * 3 * ulp, 442529));
+    assert.equal(within(sign * 0.01, 0, 0.01), false);
+    assert.equal(atMost(sign * 0.01, 0, 0.01), true);
+    for (const amount of [2 ** 24, 2 ** 44, 2 ** 45]) {
+      assert.throws(() => guardCell("dollars", sign * amount + 0.005, sign * amount), /outside guard self-test range/);
+      assert.throws(() => guardCell("dollars", sign * amount, sign * amount), /outside guard self-test range/);
+    }
   }
 });
 
@@ -165,7 +251,8 @@ test("ME rejects an original worksheet hidden by the overlay", () => {
 });
 
 test("a raw mismatch cannot mask a second error, missing worksheet, blank or dropped zero", () => {
-  const { result, cases, raw, verify } = guardedPreview("ME", ctx);
+  const { result, cases, raw, verify, check } = guardedPreview("ME", ctx);
+  for (const run of result.runs) check(run.id);
   const id = "ME/mfj-child-care/owner";
   const index = raw.findIndex(r => r.id === id);
   const sheet = result.tables.hand.get(id);
@@ -187,6 +274,17 @@ test("a raw mismatch cannot mask a second error, missing worksheet, blank or dro
   assert.throws(reconcile, /raw\/aligned worksheet delta/);
   assert.throws(verify);
   aligned.delta = delta;
+  const corrected = result.runs[index].filedWorksheets?.aligned;
+  assert.ok(corrected);
+  const stagedDelta = corrected.delta;
+  corrected.delta = 1234;
+  assert.throws(reconcile, /staged\/aligned worksheet delta/);
+  corrected.delta = stagedDelta;
+  const worksheets = raw[index].filedWorksheets;
+  assert.ok(worksheets);
+  delete raw[index].filedWorksheets;
+  assert.throws(reconcile);
+  raw[index].filedWorksheets = worksheets;
   const stateIncome = sheet["state-income"];
   sheet["state-income"] = "";
   assert.throws(reconcile, /state-income/);

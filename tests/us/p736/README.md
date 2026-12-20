@@ -12,54 +12,43 @@ objects for the entire replay. Keep mutations in separate copies.
 
 ```ts
 import { context } from "../../../../../scripts/us/acceptance/batch.ts";
-import {
-  guardCell,
-  guardedPreview,
-  requiredColumn,
-  type StateAssertions,
-  stateAssertions,
-} from "../../../../../scripts/us/acceptance/guard.ts";
+import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 
 const assert: StateAssertions = stateAssertions("ME");
-const { result, cases, raw, verify } = guardedPreview("ME", context());
-const withholding = requiredColumn("ME", "state_withheld_income_tax", "state-payment");
-guardCell("ME/homes", cases.length, 30, "count");
+const { result, raw, verify } = assert.preview(context());
 for (const { id } of result.runs) {
+  assert.check(id);
   assert.ok(raw.find(r => r.id === id)?.complete, id);
-  const cell = result.tables.hand.get(id)?.["me-other-worker"];
-  assert.ok(cell?.trim(), id);
-  guardCell(`${id}/me-other-worker`, Number(cell), 0);
-  const actual = result.tables.oracle.get(id)?.state_withheld_income_tax;
-  const expected = result.tables.hand.get(id)?.["state-payment"];
-  assert.ok(actual?.trim() && expected?.trim(), id);
-  withholding.check(id, Number(actual), Number(expected));
 }
-withholding.verify();
 verify();
 ```
 
-Call `verify()` after the assertions. It checks the capture rows, raw and staged scores,
-household results, views, findings and blockers against the verified replay. Check original
-inputs with `guardInput` and the pinned oracle row before applying claims. Use
-`guardLiveHolds(ctx, result)` for an unmodified live preview, including unresolved renter cases.
-The 30 homes, comparison columns and offered edits have separate identities. A failed
-raw comparison still needs all its observations and applicable worksheets. The guard
-rebuilds raw and corrected worksheet deltas from the declared lines before taking its snapshot.
+Call `assert.check(id)` once for each home. The harness selects the live lines,
+credits and capture values for that home and reads the corresponding columns
+from its own copy of the committed worksheet. Only the home key is accepted.
+For example, Maine withholding comes from the run's oracle and its expectation
+comes from the worksheet's `state-payment` column. A missing check leaves every
+unverified field pending. A duplicate fails even when the value is zero.
 
-Use `guardedCases` when a test constructs its own tables. It checks input digests before
-returning the cases and again at teardown. A caller-supplied digest must agree with
-the private original or staged capture even if both operands were rehashed.
+The batch uses the same checks for every submission. `verify()` also compares
+the capture rows, raw and staged scores, household results, views, findings and
+blockers against the verified replay. The guard rebuilds raw and corrected
+worksheet deltas before taking the snapshot. A failed raw comparison still needs
+all its observations and applicable worksheets.
 
-Use `stateAssertions` in every state test file. Give `equal` both operands. For a
-committed comparison between different methods, pass the operands separately to
-`assert.within(actual, expected, limit)` for a strict bound or `assert.atMost` for
-an inclusive one. Assert the result. Keep `assert.ok` for presence and predicates.
-Use `requiredColumn` for exact worksheet columns. It checks the supplied expectation
-against a separate copy and requires one successful comparison for each home.
-Register the minimum number of checks by operator and precision in `requiredCoverage`
-for a new file. Preserve existing counts when adding assertions. Run whole test files
-so the teardown can check coverage. The [wiring test](guard-wiring.test.ts) also scans
-for direct assertions and comparisons outside the harness.
+Use `assert.cases(states)` for a state test that constructs its own tables.
+It pins input digests, binds the live results and checks for mutations at teardown.
+Use `guardInput` for original inputs before applying claims. A caller-supplied
+digest must agree with the private original or staged capture even after rehashing.
+Use `guardLiveHolds(ctx, result)` for unmodified live previews, including unresolved
+renter cases.
+
+Register direct comparisons in `homeChecks` and their selectors in `liveValue`.
+For additional checks between methods, use `assert.equal`, strict `assert.within`
+or inclusive `assert.atMost`. Assert the result of each bound. The file-level
+minimums in `requiredCoverage` cover supplemental assertions. They cannot clear
+a pending home or field. Run whole files so teardown checks both. The
+[wiring test](guard-wiring.test.ts) also scans for direct comparisons.
 
 ## Precision and mutation checks
 
@@ -77,6 +66,12 @@ captured worksheet cell itself must still match exactly.
 | Committed cent or four-place bound | Preserve the open interval around the expected amount.                                                  | $0.01 or 0.0001                                        |
 | Other fractional amount            | Compare both values rounded to four places.                                                             | 0.0001                                                 |
 | Previously exact value             | Pass `"exact"`. All captured rows and replayed scores retain exact checks.                              | $0.01 for whole dollars, 0.0001 for fractional amounts |
+
+The self-test supports absolute expectations below `2 ** 24` dollars. At that
+scale two ULPs remain below even the Michigan `1e-8` probe. The noise allowance
+is also capped at half the applicable step. Larger magnitudes fail the self-test
+explicitly, including `2 ** 44` where adding half a cent already rounds to
+0.00390625. Exact equalities have no noise allowance.
 
 The same comparison must reject both probes around the pinned value, even when the
 live value already differs slightly. Check presence before numeric conversion and

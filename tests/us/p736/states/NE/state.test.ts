@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { context, preview } from "../../../../../scripts/us/acceptance/batch.ts";
 import { acceptsRun, scoreCase } from "../../../../../scripts/us/acceptance/compare.ts";
-import { guardedCases, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
+import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import type { UsScenario } from "../../../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
@@ -13,7 +13,7 @@ const assert: StateAssertions = stateAssertions("NE");
 const ctx = context();
 const ne = preview("NE", ctx);
 const evidence = readEvidence("NE");
-const samples = guardedCases(new Set(["NE"]), ne.launch, ctx.data);
+const samples = assert.cases(new Set(["NE"]), ne.launch, ctx.data);
 
 function price(scenario: UsScenario) {
   const result = calculateHousehold(scenario, {
@@ -60,6 +60,7 @@ test("NE Form PTC counts all remittances once and distinguishes a blank from zer
 test("NE certified children, denial and partial reservation on both tenures", () => {
   let count = 0;
   for (const { input: r, result } of samples) {
+    assert.check(["NE", r.profile, r.tenure].join("/"));
     const profile = ne.launch.profiles.find(p => p.id === r.profile);
     assert.ok(profile);
     const s = profileScenario(profile, r.tenure, "US-NE");

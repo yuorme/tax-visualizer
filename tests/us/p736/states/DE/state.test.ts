@@ -2,12 +2,7 @@ import { execFileSync } from "node:child_process";
 import test from "node:test";
 import { context, preview, summary } from "../../../../../scripts/us/acceptance/batch.ts";
 import { acceptsRun, scoreCase } from "../../../../../scripts/us/acceptance/compare.ts";
-import {
-  guardedCases,
-  guardInput,
-  type StateAssertions,
-  stateAssertions,
-} from "../../../../../scripts/us/acceptance/guard.ts";
+import { guardInput, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import type { UsScenario } from "../../../../../src/us/contracts/household.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../../../../src/us/engine/household.ts";
@@ -88,13 +83,14 @@ for (const code of ["DE", "KY"] as const)
     const column = data.jurisdictions[index],
       near = data.jurisdictions[index - 1];
     assert.equal(near.jurisdiction, code === "DE" ? "US-DC" : "US-KS");
-    const cases = guardedCases(new Set([code]), launch, data);
+    const cases = assert.cases(new Set([code]), launch, data);
     const records: { id: string; view: string; scenario: UsScenario; result: HouseholdJurisdictionResult }[] = [];
     const evidence = readEvidence(code);
     for (const sample of cases) {
       const { input, result, defaultResult } = sample;
       const { profile, tenure } = input;
       const id = [code, profile, tenure].join("/");
+      assert.check(id);
       const p = launch.profiles.find(p => p.id === profile);
       assert.ok(p && defaultResult);
       assert.equal(input.county, code === "DE" ? "KENT_COUNTY_DE" : "ANDERSON_COUNTY_KY");

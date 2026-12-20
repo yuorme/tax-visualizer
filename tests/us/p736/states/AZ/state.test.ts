@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { acceptsRun, captures, parseTable, scoreCase, selected } from "../../../../../scripts/us/acceptance/compare.ts";
-import { guardedCases, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
+import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import { loadYear } from "../../../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
@@ -143,7 +143,9 @@ if (process.argv.includes("--export-edits")) {
     const tables = selected(captures(), states);
     const evidence = readEvidence("AZ");
     const changes = parseTable(readFileSync(new URL("hand.csv", import.meta.url), "utf8"));
-    const cases = guardedCases(states, undefined, data).filter(({ input }) => input.filingUnit.dependentCare);
+    const homes = assert.cases(states, undefined, data);
+    for (const { input } of homes) assert.check([input.state, input.profile, input.tenure].join("/"));
+    const cases = homes.filter(({ input }) => input.filingUnit.dependentCare);
     assert.equal(cases.length, 4);
     assert.equal(changes.size, 4);
     for (const sample of cases) {

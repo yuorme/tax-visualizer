@@ -9,18 +9,13 @@ import {
   scoreCase,
   selected,
 } from "../../../../../scripts/us/acceptance/compare.ts";
-import {
-  guardCell,
-  guardedCases,
-  type StateAssertions,
-  stateAssertions,
-} from "../../../../../scripts/us/acceptance/guard.ts";
+import { guardCell, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 
 const assert: StateAssertions = stateAssertions("MD");
 
 const states = new Set(["MD"]);
-const cases = guardedCases(states);
+const cases = assert.cases(states);
 const evidence = readEvidence("MD");
 const tables = selected(captures(), states);
 tables.hand = parseTable(readFileSync(new URL("hand.csv", import.meta.url), "utf8"));
@@ -142,6 +137,7 @@ test("Maryland Form 502, separate relief and both signed returns agree on every 
   let refunds = 0;
   for (const sample of cases) {
     const id = key(sample);
+    assert.check(id);
     const sheet = tables.hand.get(id);
     assert.ok(sheet, id);
     checkLines(sample, sheet);

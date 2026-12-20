@@ -1,7 +1,7 @@
-import { readFileSync } from "node:fs";
 import test from "node:test";
-import { acceptsRun, captures, parseTable, scoreCase, selected } from "../../../../../scripts/us/acceptance/compare.ts";
-import { guardedCases, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
+import { context } from "../../../../../scripts/us/acceptance/batch.ts";
+import { acceptsRun, scoreCase } from "../../../../../scripts/us/acceptance/compare.ts";
+import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 
 const assert: StateAssertions = stateAssertions("GA");
@@ -18,11 +18,11 @@ const charges = {
 const credits = ["ga-eligible-itemizer", "ga-low-income-credit", "ga-dependent-care", "ga-qualifying-child-under-six"];
 
 test("GA Form 500, Schedule A remittance and signed annual totals match the launch worksheet", () => {
-  const states = new Set(["GA"]);
+  const {
+    result: { tables },
+    cases,
+  } = assert.preview(context());
   const evidence = readEvidence("GA");
-  const tables = selected(captures(), states);
-  tables.hand = parseTable(readFileSync(new URL("hand.csv", import.meta.url), "utf8"));
-  const cases = guardedCases(states);
   assert.equal(cases.length, 30);
   assert.equal(tables.hand.size, cases.length);
   for (const sample of cases) {
@@ -47,7 +47,7 @@ test("GA Form 500, Schedule A remittance and signed annual totals match the laun
       amount("state-refund"),
       id,
     );
-    assert.equal(line("state-income"), amount("state-income"), id);
+    assert.check(id);
     let total = amount("state-income"); // The state credits already reduce the net Form 500 amount.
     for (const [field, lineId] of Object.entries(charges)) {
       const charge = amount(field);

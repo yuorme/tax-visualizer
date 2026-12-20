@@ -8,7 +8,7 @@ import {
   selected,
   tolerance,
 } from "../../../../../scripts/us/acceptance/compare.ts";
-import { guardedCases, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
+import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import { loadYear } from "../../../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
@@ -185,7 +185,7 @@ if (process.argv.includes("--export-edits")) {
       const i = data.jurisdictions.findIndex(c => c.jurisdiction === home);
       const neighbour = data.jurisdictions[i - 1];
       const selectedStates = new Set([state]);
-      const cases = guardedCases(selectedStates, launch, data);
+      const cases = assert.cases(selectedStates, launch, data);
       const tables = selected(captures(), selectedStates);
       const evidence = readEvidence(state);
       tables.hand = parseTable(readFileSync(new URL(`../${state}/hand.csv`, import.meta.url), "utf8"));
@@ -195,6 +195,7 @@ if (process.argv.includes("--export-edits")) {
       for (const sample of cases) {
         const { profile, tenure } = sample.input;
         const id = `${state}/${profile}/${tenure}`;
+        assert.check(id);
         const sheet = tables.hand.get(id);
         assert.ok(sheet, id);
         const cell = (name: string) => {

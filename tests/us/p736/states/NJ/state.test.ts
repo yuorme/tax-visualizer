@@ -1,21 +1,25 @@
 import test from "node:test";
-import { context, preview } from "../../../../../scripts/us/acceptance/batch.ts";
+import { context } from "../../../../../scripts/us/acceptance/batch.ts";
 import { acceptsRun, outcome, scoreCase } from "../../../../../scripts/us/acceptance/compare.ts";
-import { guardedCases, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
+import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 
 const assert: StateAssertions = stateAssertions("NJ");
 
 test("NJ preserves six raw disagreements and checks each 2026 payment before combining relief", () => {
   const ctx = context();
-  const { tables, runs } = preview("NJ", ctx);
+  const {
+    result: { tables, runs },
+    cases,
+  } = assert.preview(ctx);
   const evidence = readEvidence("NJ");
   assert.equal(evidence.findings.length, 12);
   assert.equal(runs.filter(r => outcome(r) === "mismatch").length, 6);
   let owners = 0;
-  for (const sample of guardedCases(new Set(["NJ"]), ctx.launch, ctx.data)) {
+  for (const sample of cases) {
     const { profile, tenure, seniorResidence } = sample.input;
     const id = `NJ/${profile}/${tenure}`;
+    assert.check(id);
     const row = tables.hand.get(id);
     assert.ok(row);
     const score = (changes: Record<string, string>) =>

@@ -1,5 +1,5 @@
 import test from "node:test";
-import { context, preview } from "../../../../../scripts/us/acceptance/batch.ts";
+import { context } from "../../../../../scripts/us/acceptance/batch.ts";
 import {
   acceptsRun,
   evaluateState,
@@ -7,7 +7,7 @@ import {
   type Row,
   scoreCase,
 } from "../../../../../scripts/us/acceptance/compare.ts";
-import { guardedCases, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
+import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import type { AppliedCredit, TaxLine } from "../../../../../src/us/contracts/stages.ts";
 import { number, rows } from "../../../../../src/us/engine/federal/parameters.ts";
@@ -18,8 +18,10 @@ const assert: StateAssertions = stateAssertions("VT");
 
 const ctx = context();
 const evidence = readEvidence("VT");
-const { runs, tables, checks, launch } = preview("VT", ctx);
-const cases = guardedCases(new Set(["VT"]), launch, ctx.data);
+const {
+  result: { runs, tables, checks, launch },
+  cases,
+} = assert.preview(ctx);
 
 function near(actual: number, expected: number, label: string) {
   assert.ok(assert.within(actual, expected, 0.0001), `${label}: ${actual} vs ${expected}`);
@@ -36,6 +38,7 @@ test("VT prices the signed return, every charge and each credit in Addison and s
   assert.deepEqual(checks.findings, []);
   for (const { input, result, defaultResult } of cases) {
     const id = `VT/${input.profile}/${input.tenure}`;
+    assert.check(id);
     const row = tables.hand.get(id);
     assert.ok(row && defaultResult, id);
     assert.equal(input.county, "ADDISON_COUNTY_VT", id);

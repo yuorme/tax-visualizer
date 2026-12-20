@@ -114,7 +114,8 @@ function checkWaveTwoLines({ runs, tables }: ReturnType<typeof preview>) {
 
 for (const state of submitted()) {
   test(`${state} runs the guarded offline comparison and real publication checks`, () => {
-    const { result, verify } = guardedPreview(state, ctx);
+    const { result, check, verify } = guardedPreview(state, ctx);
+    for (const { id } of result.runs) check(id);
     const detail = summary(result);
     assert.equal(detail.pass, 30, JSON.stringify(detail));
     assert.equal(detail.otherBlockers, state === "OR" ? 1 : 0, JSON.stringify(result.status.blockers));

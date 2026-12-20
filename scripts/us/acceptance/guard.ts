@@ -102,7 +102,7 @@ export function guardInput({ input, digest }: Pick<Sample, "input" | "digest">, 
 
 // Use the very objects consumed by the state test, including tests that build
 // their own tables. WI is a comparison control with no staged submission.
-export function guardedCases(...args: Parameters<typeof launchCases>) {
+function guardedCases(...args: Parameters<typeof launchCases>) {
   const cases = [...launchCases(...args)];
   for (const sample of cases) {
     const { state, profile, tenure } = sample.input;
@@ -134,18 +134,153 @@ const centPayroll = new Set([
 ]);
 
 const exactFields: Record<string, readonly string[]> = {
-  AL: ["state-income"],
-  AR: ["state-income"],
-  GA: ["state-income", "ga-schedule-a-payment"],
-  LA: ["state-income"],
-  MS: ["state-income"],
-  NC: ["state-income"],
-  SC: ["state-income", "sc-capped-eitc", "sc-dependent-care", "sc-two-wage-earner"],
-  CT: ["ct-paid-leave"],
+  AL: ["state-income", "state-refund", "al-taxable", "al-federal-subtraction", "al-credits"],
+  AR: [
+    "state-income",
+    "state-refund",
+    "ar-split",
+    "ar-primary",
+    "ar-spouse",
+    "ar-gross",
+    "ar-personal-credit",
+    "ar-additional-credit",
+    "ar-care",
+  ],
+  AZ: [
+    "review-az-care",
+    "az-federal-care-credit",
+    "az-dependent-credit",
+    "az-increased-excise-credit",
+    "az-property-refund",
+  ],
+  CT: ["ct-paid-leave", "ct-personal", "ct-property-tax-credit", "ct-earned-income", "review-ct-grant"],
+  GA: [
+    "state-income",
+    "state-refund",
+    "ga-schedule-a-payment",
+    "ga-eligible-itemizer",
+    "ga-low-income-credit",
+    "ga-dependent-care",
+    "ga-qualifying-child-under-six",
+  ],
+  KS: ["ks-homestead-deferred"],
+  LA: ["state-income", "la-dependent-care", "la-workforce-child-care", "la-eitc"],
+  MA: [
+    "ma-ui-worker-zero",
+    "ma-low-income",
+    "ma-earned-income",
+    "ma-child-family",
+    "ma-conservation-land-donation",
+    "ma-community-investment",
+    "ma-residential-improvement-credits",
+    "ma-senior-circuit-breaker",
+    "state-refund",
+  ],
+  ME: ["state_withheld_income_tax", "state-payment", "me-other-worker", "me-dependent-credit"],
+  MI: ["mi-home-heating", "mi-farmland-preservation", "review-mi-refund"],
+  MN: ["mn-marriage", "mn-renter-credit", "review-mn-net"],
+  MS: ["state-income", "ms-common-case-credits", "ms-dependent-care"],
+  NC: ["state-income", "state-refund", "nc-circuit-breaker-deferred", "nc-homestead-tax-excluded"],
+  NE: ["ne-community-college-credit", "ne-childcare-parent"],
+  NJ: ["nj-stay", "nj-freeze", "review-anchor", "review-relief"],
+  OR: [
+    "or-workers-benefit-fund",
+    "or-net",
+    "default-or-net",
+    "or-federal-subtraction",
+    "or-exemption",
+    "default-or-exemption",
+    "or-eic",
+    "or-kids",
+    "or-wfhdc",
+    "default-local-refund",
+  ],
   RI: ["ri-municipal-credit", "ri-elderly-disabled-property", "ri-residential-lead-credit"],
-  ME: ["state_withheld_income_tax", "state-payment", "me-other-worker"],
+  SC: [
+    "state-income",
+    "state-refund",
+    "sc-homestead-supplement",
+    "sc-capped-eitc",
+    "sc-dependent-care",
+    "sc-two-wage-earner",
+  ],
+  VA: ["va-low-income-credit", "va-refundable-eitc", "va-local-housing-refund"],
+  VT: [
+    "default-local-payment",
+    "default-local-refund",
+    "vt-other-employee-payroll",
+    "vt-education-savings",
+    "vt-farm-income-averaging",
+  ],
   WV: ["state-income"],
-  OR: ["or-net", "default-or-net"],
+};
+
+// Equalities on the captured worksheets and oracle, including one-off probes.
+// These stay distinct from comparisons to unrounded live charges.
+const capturedEqualities: Record<string, readonly string[]> = {
+  AL: ["al-withheld", "al-occupational", "review-al-occupational", "review-al-withholding"],
+  AR: ["review-ar-index"],
+  ME: [
+    "local_income_tax_before_refundable_credits",
+    "local_income_tax",
+    "local_occupational_tax",
+    "household_refundable_local_tax_credits",
+    "state_property_tax_refunds",
+  ],
+  MI: ["mi-premiums", "mi-resources"],
+  MN: [
+    "mn-homeowner-refund",
+    "mn-standard-limited",
+    "mn-itemized-limited",
+    "mn-charity-subtraction",
+    "mn-basic",
+    "mn-taxable",
+  ],
+  NY: ["ny-ui", "local-refund", "default-local-refund", "review-ny-it196"],
+  OR: [
+    "review-or-leave",
+    "or_employee_paid_leave_contribution",
+    "or_employee_statewide_transit_tax",
+    "household_refundable_local_tax_credits",
+    "additional_senior_deduction",
+  ],
+  WV: [
+    "state_withheld_income_tax",
+    "local_income_tax",
+    "local_occupational_tax",
+    "wv_sctc",
+    "state_refundable_credits",
+    "wv_homestead_excess_property_tax_credit",
+  ],
+};
+const exactProbes: Record<string, readonly string[]> = {
+  "NY/mfj-high-itemizing/renter": [
+    "taxable_income",
+    "default-limit-419700-fixed",
+    "default-limit-419700-deduction",
+    "default-state-income",
+  ],
+  "OR/hoh-eitc-two-children/renter": [
+    "sales",
+    "property",
+    "county-income",
+    "city-income",
+    "default-county-income",
+    "state-payment",
+    "default-state-payment",
+  ],
+  "NC/single-senior-retired/owner": ["property"],
+  "SC/single-senior-retired/owner": ["property"],
+  "WV/single-senior-retired/owner": [
+    "county-income",
+    "city-income",
+    "wv-employee-program-default",
+    "wv-family-tax-credit",
+    "wv-dependent-care",
+    "wv-nonfamily-adoption-credit",
+    "wv-motor-vehicle-property-tax-credit",
+    "wv-disabled-veteran-property-tax-credit",
+  ],
 };
 
 const sheets = new Map<string, Map<string, Row>>();
@@ -153,32 +288,218 @@ function handRows(state: string) {
   let rows = sheets.get(state);
   if (!rows) {
     const path = join(statesDir, state, "hand.csv");
-    rows = existsSync(path) ? parseTable(readFileSync(path, "utf8")) : original.hand;
+    rows = selected(original, new Set([state])).hand;
+    if (existsSync(path)) for (const [id, row] of parseTable(readFileSync(path, "utf8"))) rows.set(id, row);
     sheets.set(state, rows);
   }
   return rows;
 }
 
-// Keep the trusted worksheet separate from the state test's mutable tables.
-// A test must supply both operands and cover the entire column once.
-export function requiredColumn(state: string, field: string, column = field) {
-  const rows = handRows(state);
-  const pending = new Set(selected(original, new Set([state])).oracle.keys());
-  assert.equal(pending.size, 30);
-  return {
-    check(id: string, actual: number | undefined, expected: number) {
+// The same key selects both operands. Only this module can bind a run or choose
+// a worksheet column. A state test can request all checks for one home, once.
+function homeChecks(state: string, cases: Sample[], tables?: Preview["tables"]) {
+  const homes = selected(original, new Set([state])).oracle;
+  const samples = new Map(cases.map(s => [[s.input.state, s.input.profile, s.input.tenure].join("/"), s]));
+  assert.equal(cases.length, 30, state);
+  assert.deepEqual([...samples.keys()].sort(), [...homes.keys()].sort(), state);
+  const pending = new Set<string>();
+  const fields = new Map<string, { required: Set<string>; charges: Set<string> }>();
+  for (const id of homes.keys()) {
+    const sheet = handRows(state).get(id);
+    assert.ok(sheet, id);
+    const charges = new Set(commonCharges);
+    const sample = samples.get(id);
+    assert.ok(sample);
+    for (const line of sample.result.tax.lines)
+      if (line.category === "employee-payroll" && sheet[line.id]?.trim()) charges.add(line.id);
+    const required = new Set(charges);
+    for (const field of exactFields[state] ?? [])
+      if (sheet[field]?.trim() || field === "state_withheld_income_tax") required.add(field);
+    if (
+      state === "AL" &&
+      sample.result.incomeTax.status === "complete" &&
+      sample.result.incomeTax.value.stateReturn.bases[0].election === "itemized"
+    ) {
+      required.add("al-withheld");
+      required.add("al-occupational");
+    }
+    if (state === "ME") {
+      for (const field of [
+        "me-agi",
+        "me-before",
+        "me-deduction",
+        "me-exemption",
+        "me-taxable",
+        "state-income",
+        "federal-income",
+        "state-refund",
+        "federal-agi",
+        "federal-taxable",
+        "federal-eic",
+        "federal-care",
+        "me-property-fairness",
+        "me-earned-income",
+        "me-sales-fairness",
+        "me-child-dependent-care-refundable",
+        "me-child-dependent-care-nonrefundable",
+        "me-adult-dependent-care-refundable",
+        "me-adult-dependent-care-nonrefundable",
+      ])
+        required.add(field);
+    }
+    if (state === "VT" && !sheet.profile.endsWith("-child-care")) required.add("vt-dependent-care");
+    fields.set(id, { required, charges });
+    for (const field of required) pending.add(`${id}/${field}`);
+  }
+  function check(...args: [id: string]) {
+    const [id] = args;
+    assert.equal(args.length, 1, "only a home key is accepted");
+    const sample = samples.get(id);
+    const sheet = handRows(state).get(id);
+    const plan = fields.get(id);
+    assert.ok(sample && sheet && plan, id);
+    const { required, charges } = plan;
+    const current = tables?.hand.get(id);
+    if (tables) assert.ok(current, id);
+    for (const field of required) {
       const label = `${id}/${field}`;
-      const value = rows.get(id)?.[column];
+      assert.ok(pending.has(label), `${label} duplicate comparison`);
+      const column = field === "state_withheld_income_tax" ? "state-payment" : field;
+      const value: string = sheet[column];
       assert.ok(value?.trim(), label);
-      assert.equal(expected, Number(value), label);
-      assert.ok(actual !== undefined, label);
-      guardCell(label, actual, expected, "exact");
-      assert.ok(pending.delete(id), `${label} duplicate`);
-    },
-    verify() {
-      assert.deepEqual([...pending], [], `${state}/${field} missing comparisons`);
-    },
+      let expected = Number(value);
+      if (state === "MI" && field === "city-income") {
+        const city: number = michigan.launch[sheet.profile as keyof typeof michigan.launch].city;
+        assert.equal(expected.toFixed(4), city.toFixed(4), label);
+        expected = city;
+      }
+      const actual = liveValue(sample, field, charges.has(field), current, tables?.oracle.get(id));
+      assert.ok(typeof actual === "number", label);
+      guardCell(label, actual, expected);
+      pending.delete(label);
+    }
+    if (current) assert.deepEqual(current, sheet, `${id} committed worksheet`);
+  }
+  function verify() {
+    assert.deepEqual([...pending], [], `${state} missing comparisons: ${[...pending].join(", ")}`);
+  }
+  return { check, verify };
+}
+
+function liveValue({ input, result, defaultResult }: Sample, field: string, charge: boolean, hand?: Row, oracle?: Row) {
+  const { state } = input;
+  const view = field.startsWith("default-") ? defaultResult : result;
+  assert.ok(view);
+  const { tax, incomeTax } = view;
+  if (charge || field === "state-income" || field === "federal-income") {
+    const lineId = field.replace("_", "-");
+    const lines = tax.lines.filter(l => l.id === lineId);
+    assert.equal(lines.length, 1, field);
+    // An absent amount cannot stand in for the zero on a previously exact line.
+    if (field === "ct-paid-leave" || (field === "state-income" && exactFields[state]?.includes(field)))
+      return lines[0].amount;
+    return lines[0].status === "inapplicable" ? 0 : lines[0].amount;
+  }
+  assert.equal(incomeTax.status, "complete");
+  const { stateTaxes, stateReturn, federal, estimatedStateLocalIncomeTaxPaid } = incomeTax.value;
+  const base = stateReturn.bases[0];
+  const credits = stateTaxes.flatMap(t => [...t.nonrefundableCredits, ...t.refundableCredits]);
+  const sum = (items: { amount: number }[]) => items.reduce((n, c) => n + c.amount, 0);
+  const cell = (row: Row | undefined, key: string) => {
+    const value = row?.[key];
+    assert.ok(value?.trim(), key);
+    return Number(value);
   };
+  switch (field) {
+    case "state_withheld_income_tax":
+      return cell(oracle, field);
+    case "state-refund":
+      return sum(stateTaxes.flatMap(t => t.refundableCredits));
+    case "ga-schedule-a-payment":
+    case "state-payment":
+      return estimatedStateLocalIncomeTaxPaid.value;
+    case "al-withheld":
+      return base.returnLines.ficaDeduction;
+    case "al-occupational":
+      return base.returnLines.occupationalDeduction;
+    case "me-before":
+      return stateTaxes[0].taxBeforeCredits;
+    case "me-deduction":
+      return base.deduction;
+    case "me-exemption":
+      return base.exemptions;
+    case "me-taxable":
+      return base.taxableIncome;
+    case "federal-agi":
+      return federal.adjustedGrossIncome;
+    case "federal-taxable":
+      return federal.taxableIncome;
+    case "federal-eic":
+      return federal.earnedIncomeCredit;
+    case "federal-care":
+      return federal.additionalLines.dependentCareCredit ?? 0;
+    case "me-agi":
+      return base.adjustedGrossIncome;
+    case "nc-circuit-breaker-deferred":
+    case "nc-homestead-tax-excluded":
+    case "sc-homestead-supplement":
+    case "me-other-worker":
+    case "ri-municipal-credit":
+    case "nj-freeze":
+    case "nj-stay":
+    case "review-anchor":
+    case "review-relief":
+    case "default-local-refund":
+    case "default-local-payment":
+    case "vt-education-savings":
+    case "vt-farm-income-averaging":
+    case "vt-other-employee-payroll":
+    case "ma-ui-worker-zero":
+      return cell(hand, field);
+    case "al-taxable":
+      return base.taxableIncome;
+    case "al-federal-subtraction":
+    case "or-federal-subtraction":
+      return base.federalTaxSubtraction;
+    case "al-credits":
+      return sum(stateTaxes.flatMap(t => t.nonrefundableCredits));
+    case "ar-split":
+      return stateReturn.bases.length - 1;
+    case "ar-primary":
+      return stateTaxes[0].returnLines.arLine28;
+    case "ar-spouse":
+      return stateTaxes[1]?.returnLines.arLine28 ?? 0;
+    case "ar-gross":
+      return stateTaxes.reduce((n, t) => n + t.taxBeforeCredits, 0);
+    case "az-federal-care-credit":
+      return federal.additionalLines.dependentCareCredit;
+    case "review-az-care":
+    case "review-mn-net":
+      return tax.lines.find(l => l.id === "state-income")?.amount;
+    case "or-net":
+    case "default-or-net":
+      return stateTaxes[0].netIncomeTax;
+  }
+  const programs: Record<string, string> = {
+    "me-sales-fairness": `me-sales-fairness-${input.filingUnit.filingStatus}`,
+    "ct-personal": `ct-personal-credit-${input.filingUnit.filingStatus}`,
+    "review-ct-grant": "ct-senior-disabled-renter",
+    "ar-care": "ar-dependent-care:ordinary",
+    "review-mi-refund": "mi-homestead-credit",
+    "or-exemption": "or-personal-exemption-credit",
+    "default-or-exemption": "or-personal-exemption-credit",
+    "or-eic": "or-earned-income-credit",
+    "or-kids": "or-kids-credit",
+    "or-wfhdc": "or-working-family-dependent-care",
+    "va-low-income-credit": "va-low-income-credit-election:nonrefundable",
+    "va-refundable-eitc": "va-low-income-credit-election:refundable",
+    "va-local-housing-refund": "va-ordinary-housing-relief-default",
+  };
+  const program = programs[field] ?? field.replace(/-care-(nonrefundable|refundable)$/, "-care:$1");
+  const awards = credits.filter(
+    c => (state === "LA" || state === "MS" ? c.programId.split(":")[0] : c.programId) === program,
+  );
+  return sum(awards);
 }
 
 function precision(label: string, kind: Kind): Precision {
@@ -186,7 +507,13 @@ function precision(label: string, kind: Kind): Precision {
   const [state, profile, tenure, field, extra] = label.split("/");
   const id = [state, profile, tenure].join("/");
   if (!field || extra !== undefined || !original.oracle.has(id)) return kind;
-  if (exactFields[state]?.includes(field)) return "exact";
+  if (state === "VT" && field === "vt-dependent-care" && !profile.endsWith("-child-care")) return "exact";
+  if (
+    exactFields[state]?.includes(field) ||
+    capturedEqualities[state]?.includes(field) ||
+    exactProbes[id]?.includes(field)
+  )
+    return "exact";
   if (state === "MI" && field === "city-income") return "city-bound";
   if (!handRows(state).get(id)?.[field]?.trim()) return kind;
   if (state === "MD" || state === "ME") return "four-place-bound";
@@ -199,6 +526,8 @@ function precision(label: string, kind: Kind): Precision {
 // two nearby binary floats cannot move a full-step mutation just inside the bound.
 export function guardCell(label: string, actual: number, expected: number, kind: Kind = "amount") {
   assert.ok(Number.isFinite(expected), `${label} invalid expectation`);
+  // Even the strictest probe (1e-8) must move by more than two ULPs.
+  assert.ok(Math.abs(expected) < 2 ** 24, `${label} outside guard self-test range: ${expected}`);
   const rule = precision(label, kind);
   const whole = Number.isInteger(expected);
   const step =
@@ -206,7 +535,7 @@ export function guardCell(label: string, actual: number, expected: number, kind:
       ? 1
       : rule === "city-bound"
         ? 1e-8
-        : whole || rule === "cent-bound"
+        : rule === "cent-bound" || (whole && rule !== "four-place-bound")
           ? 0.01
           : 0.0001;
   const matches = (value: number) => {
@@ -217,7 +546,8 @@ export function guardCell(label: string, actual: number, expected: number, kind:
     // At most two representable steps in the expected amount's binade.
     if (whole) {
       const spacing = Math.max(Number.MIN_VALUE, 2 ** (Math.floor(Math.log2(Math.abs(expected))) - 52));
-      return Math.abs(value - expected) <= 2 * spacing;
+      const noise = Math.min(2 * spacing, step / 2);
+      return Math.abs(value - expected) <= noise;
     }
     if (rule === "city-bound" || rule === "cent-bound" || rule === "four-place-bound")
       return Math.abs(value - expected) < step && value > expected - step && value < expected + step;
@@ -236,6 +566,9 @@ export type StateAssertions = Pick<
   typeof assert,
   "equal" | "deepEqual" | "notEqual" | "match" | "ok" | "throws" | "AssertionError"
 > & {
+  cases: typeof guardedCases;
+  preview(ctx: Context): ReturnType<typeof guardedPreview>;
+  check(id: string): void;
   within(actual: number, expected: number, limit: number): boolean;
   atMost(actual: number, expected: number, limit: number): boolean;
   above(actual: number, threshold: number): boolean;
@@ -243,15 +576,15 @@ export type StateAssertions = Pick<
   differs(actual: number, expected: number): boolean;
 };
 
-// Minimum successful equality checks and bound evaluations in each complete
-// state test file. Count by operator AND precision: an added loose comparison
-// cannot take the place of a removed equality or a strict bound.
+// Supplemental checks (editor scenarios, alternate methods, malformed inputs).
+// These counts never satisfy a required home/field comparison.
 const requiredCoverage: Record<string, Record<string, number>> = {
   AL: { "<0.01": 860, "<=15": 220, deep: 9, equal: 580, exact: 501 },
   AZ: { "<0.01": 116, deep: 6, equal: 336, exact: 24 },
   CT: { "<0.01": 174, "<=15": 60, equal: 458, exact: 404 },
   DE: { "<0.0001": 7344, "<0.01": 248, "<0.02": 16, "<0.04": 120, deep: 652, equal: 950, exact: 132 },
-  GA: { "<0.01": 218, "<=15": 30, equal: 60, exact: 190 },
+  // The 30 GA state-income equalities moved to mandatory home checks.
+  GA: { "<0.01": 218, "<=15": 30, equal: 60, exact: 160 },
   LA: { "<0.01": 14, deep: 4, equal: 28, exact: 36 },
   MA: { "<0.01": 270, "<=15": 30, deep: 30, equal: 90, exact: 272 },
   MD: { "<0.0001": 19953, "<0.001": 494, "<0.01": 270, deep: 31, equal: 3624, exact: 12105 },
@@ -283,7 +616,7 @@ const requiredCoverage: Record<string, Record<string, number>> = {
     exact: 453,
   },
   OR: { "<0.0001": 28, "<0.01": 369, "<0.02": 30, "<=15": 270, deep: 34, equal: 922, exact: 820 },
-  RI: { "<0.01": 244, "<1": 90, "<2": 30, "<=15": 30, deep: 30, equal: 90, exact: 62 },
+  RI: { "<0.01": 244, "<1": 90, "<2": 30, "<=15": 30, deep: 30, equal: 90, exact: 92 },
   SC: { equal: 93, exact: 121 },
   VA: { "<0.01": 30, "<=15": 88, "<=2": 30, deep: 2, equal: 150, exact: 92 },
   VT: { "<0.0001": 1316, "<0.001": 60, "<0.01": 180, "<=15": 60, deep: 62, equal: 166, exact: 262 },
@@ -300,11 +633,10 @@ export function verifyCoverage(state: string, counts: Record<string, number>) {
     );
 }
 
-export function stateAssertions(state: string): StateAssertions {
-  const counts: Record<string, number> = {};
-  function register(rule: string) {
-    counts[rule] = (counts[rule] ?? 0) + 1;
-  }
+export function stateBounds(
+  state: string,
+  register: (rule: string) => void,
+): Pick<StateAssertions, "within" | "atMost"> {
   function bounded(actual: number, expected: number, limit: number, inclusive: boolean) {
     assert.ok(Number.isFinite(limit) && limit > 0, `${state} invalid comparison bound`);
     const matches = (difference: number) => (inclusive ? difference <= limit : difference < limit);
@@ -315,9 +647,55 @@ export function stateAssertions(state: string): StateAssertions {
     register(rule);
     return matches(Math.abs(actual - expected));
   }
-  // Four worksheet generators import their tests solely to export edit inputs.
-  if (!process.argv.includes("--export-edits")) after(() => verifyCoverage(state, counts));
   return {
+    within: (actual, expected, limit) => bounded(actual, expected, limit, false),
+    atMost: (actual, expected, limit) => bounded(actual, expected, limit, true),
+  };
+}
+
+export function stateAssertions(state: string): StateAssertions {
+  const counts: Record<string, number> = {};
+  function register(rule: string) {
+    counts[rule] = (counts[rule] ?? 0) + 1;
+  }
+  // Some state files cover a second submission. LA's standalone file only
+  // exercises alternate care claims. MS checks all 30 LA launch households.
+  const partners: Record<string, string> = { AL: "AR", DE: "KY", MI: "MN", MS: "LA" };
+  const required = state === "LA" ? [] : partners[state] ? [state, partners[state]] : [state];
+  const runs = new Map<string, ReturnType<typeof homeChecks>>();
+  function bind(code: string, run: ReturnType<typeof homeChecks>) {
+    assert.ok(required.includes(code) && !runs.has(code), `${code} unexpected or duplicate run`);
+    runs.set(code, run);
+  }
+  // Four worksheet generators import their tests solely to export edit inputs.
+  if (!process.argv.includes("--export-edits"))
+    after(() => {
+      for (const code of required) {
+        const run = runs.get(code);
+        assert.ok(run, `${code} missing guarded run`);
+        run.verify();
+      }
+      verifyCoverage(state, counts);
+    });
+  return {
+    cases(...args) {
+      const cases = guardedCases(...args);
+      const code = cases[0].input.state;
+      // WI is a temporary control in CT, without a committed submission.
+      if (code !== "WI") bind(code, homeChecks(code, cases));
+      return cases;
+    },
+    preview(ctx) {
+      const run = guardedPreview(state, ctx);
+      bind(state, run);
+      return run;
+    },
+    check(...args) {
+      const [id] = args;
+      const run = runs.get(id.split("/")[0]);
+      assert.ok(run, id);
+      run.check(...args);
+    },
     equal(...args) {
       Reflect.apply(assert.equal, assert, args);
       const [actual, expected, message] = args;
@@ -338,8 +716,7 @@ export function stateAssertions(state: string): StateAssertions {
     above: (actual, threshold) => actual > threshold,
     below: (actual, threshold) => actual < threshold,
     differs: (actual, expected) => actual !== expected,
-    within: (actual, expected, limit) => bounded(actual, expected, limit, false),
-    atMost: (actual, expected, limit) => bounded(actual, expected, limit, true),
+    ...stateBounds(state, register),
   };
 }
 
@@ -375,31 +752,6 @@ export function guardLiveHolds(ctx: Context, result: Preview) {
   const held = result.status.blockers.some(b => b.check !== "acceptance");
   const findings = held ? checkJurisdiction(ctx.data, ctx.launch, result.code).findings : [];
   assert.deepEqual(result.checks.findings, findings, result.code);
-}
-
-function checkCharges(id: string, { result }: Sample, hand: Row, errors: string[]) {
-  const fields = new Set(commonCharges);
-  for (const line of result.tax.lines)
-    if (line.category === "employee-payroll" && hand[line.id]?.trim()) fields.add(line.id);
-  for (const field of fields) {
-    const label = `${id}/${field}`;
-    const lines = result.tax.lines.filter(l => l.id === field.replace("_", "-"));
-    assert.equal(lines.length, 1, label);
-    assert.ok(hand[field]?.trim(), label);
-    const [line] = lines;
-    try {
-      let expected = Number(hand[field]);
-      if (hand.state === "MI" && field === "city-income") {
-        const city = michigan.launch[hand.profile as keyof typeof michigan.launch].city;
-        assert.equal(expected.toFixed(4), city.toFixed(4), label);
-        expected = city;
-      }
-      guardCell(label, line.status === "inapplicable" ? 0 : (line.amount ?? NaN), expected);
-    } catch (error) {
-      if (!(error instanceof assert.AssertionError)) throw error;
-      errors.push(error.message);
-    }
-  }
 }
 
 export function guardViews(ctx: Context, { checks, code, launch }: Preview) {
@@ -559,7 +911,7 @@ export function guardedPreview(state: string, ctx: Context) {
   assert.deepEqual([...tables.hand.keys()].sort(), keys);
   const expectedHolds = [];
   const raw: Comparison[] = [];
-  const errors: string[] = [];
+  const comparisons = homeChecks(state, cases, tables);
   for (const sample of cases) {
     const { profile, tenure, filingUnit } = sample.input;
     const id = [state, profile, tenure].join("/");
@@ -578,15 +930,16 @@ export function guardedPreview(state: string, ctx: Context) {
       });
     const control = scoreCase(sample, tables, { ...evidence, findings: [] });
     guardRun(run, hand, control, sample, tables, evidence);
-    checkCharges(id, sample, hand, errors);
+
     raw.push(control);
   }
   assert.deepEqual(checks.findings, expectedHolds, code);
-  if (errors.length) assert.fail(errors.join("\n"));
+
   // Seal only after validating the independent pins, structural checks and both
   // scoring paths. State-specific code gets separate objects, including the maps.
   const verified = structuredClone({ result, raw, cases });
   function verify() {
+    comparisons.verify();
     for (const name of ["hand", "oracle", "supplement"] as const) {
       const rows = result.tables[name];
       const pinned = verified.result.tables[name];
@@ -600,5 +953,5 @@ export function guardedPreview(state: string, ctx: Context) {
     assert.deepEqual(result.blockers, verified.result.blockers);
     assert.deepEqual(cases, verified.cases);
   }
-  return { result, raw, cases, verify };
+  return { result, raw, cases, check: comparisons.check, verify };
 }

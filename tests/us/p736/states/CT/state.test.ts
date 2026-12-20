@@ -4,7 +4,7 @@ import path from "node:path";
 import test from "node:test";
 import { context, preview, summary } from "../../../../../scripts/us/acceptance/batch.ts";
 import { acceptsRun, type Row, scoreCase } from "../../../../../scripts/us/acceptance/compare.ts";
-import { guardedCases, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
+import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import type { UsScenario } from "../../../../../src/us/contracts/household.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../../../../src/us/engine/household.ts";
@@ -338,10 +338,11 @@ for (const state of ["CT", "WI"] as const) {
     assert.equal(detail.rawMismatch, state === "CT" ? 4 : 2);
     assert.equal(detail.otherBlockers, state === "CT" ? 0 : 2);
     const evidence = readEvidence(state, root);
-    for (const sample of guardedCases(new Set([state]), result.launch, ctx.data)) {
+    for (const sample of assert.cases(new Set([state]), result.launch, ctx.data)) {
       const { profile, tenure, county, incomeTaxPayment } = sample.input;
       assert.equal(county, null);
       const id = [state, profile, tenure].join("/");
+      if (state === "CT") assert.check(id);
       const { tax, incomeTax } = sample.result;
       assert.equal(tax.status, "complete", id);
       assert.equal(incomeTax.status, "complete", id);

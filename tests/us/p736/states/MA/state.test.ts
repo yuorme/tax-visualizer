@@ -1,27 +1,23 @@
-import { readFileSync } from "node:fs";
 import test from "node:test";
-import { acceptsRun, captures, parseTable, scoreCase, selected } from "../../../../../scripts/us/acceptance/compare.ts";
-import {
-  guardedCases,
-  guardInput,
-  type StateAssertions,
-  stateAssertions,
-} from "../../../../../scripts/us/acceptance/guard.ts";
+import { context } from "../../../../../scripts/us/acceptance/batch.ts";
+import { acceptsRun, scoreCase } from "../../../../../scripts/us/acceptance/compare.ts";
+import { guardInput, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 
 const assert: StateAssertions = stateAssertions("MA");
 
 test("MA launch worksheets reconcile Form 1, Schedule CB and separate leave charges", () => {
-  const states = new Set(["MA"]);
-  const tables = selected(captures(), states);
-  tables.hand = parseTable(readFileSync(new URL("hand.csv", import.meta.url), "utf8"));
+  const {
+    result: { tables },
+    cases,
+  } = assert.preview(context());
   const evidence = readEvidence("MA");
-  const cases = guardedCases(states);
   assert.equal(cases.length, 30);
 
   for (const sample of cases) {
     const { input, result } = sample;
     const id = `MA/${input.profile}/${input.tenure}`;
+    assert.check(id);
     const sheet = tables.hand.get(id);
     const pe = tables.oracle.get(id);
     assert.ok(sheet && pe, id);

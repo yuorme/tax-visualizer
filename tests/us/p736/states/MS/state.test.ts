@@ -1,7 +1,7 @@
 import test from "node:test";
 import { context, preview } from "../../../../../scripts/us/acceptance/batch.ts";
 import { acceptsRun, scoreCase } from "../../../../../scripts/us/acceptance/compare.ts";
-import { guardedCases, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
+import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
 import { editedScenario, offered, profileScenario } from "../../../../../src/us/publication/check.ts";
@@ -60,9 +60,10 @@ if (process.argv.includes("--export-edits")) {
           ? ["ms-dependent-care", "ms-common-case-credits"]
           : ["la-dependent-care", "la-workforce-child-care", "la-eitc"];
       const payroll = `${state.toLowerCase()}-employee-payroll-zero`;
-      for (const sample of guardedCases(new Set([state]), result.launch, ctx.data)) {
+      for (const sample of assert.cases(new Set([state]), result.launch, ctx.data)) {
         const { profile, tenure } = sample.input;
         const id = `${state}/${profile}/${tenure}`;
+        assert.check(id);
         const sheet = tables.hand.get(id);
         assert.ok(sheet, id);
         const { tax, incomeTax } = sample.result;

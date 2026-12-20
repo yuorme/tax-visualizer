@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { acceptsRun, captures, parseTable, scoreCase, selected } from "../../../../../scripts/us/acceptance/compare.ts";
-import { guardedCases, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
+import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import { loadYear } from "../../../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
@@ -54,11 +54,12 @@ function cell(id: string, field: string) {
 test("Virginia home and comparison totals agree with Form 760 and the pinned federal return", () => {
   const tables = { ...selected(captures(), states), hand: sheets };
   const evidence = readEvidence("VA");
-  const cases = guardedCases(states, launch, data);
+  const cases = assert.cases(states, launch, data);
   assert.equal(cases.length, 30);
   for (const sample of cases) {
     const { profile, tenure } = sample.input;
     const id = `VA/${profile}/${tenure}`;
+    assert.check(id);
     const run = scoreCase(sample, tables, evidence);
     assert.ok(acceptsRun(run), id);
     const { tax, incomeTax } = sample.result;

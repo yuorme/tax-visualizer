@@ -25,10 +25,10 @@ function checkWiring(state: string, source: string) {
   const operator = String.raw`(?:[!=]==?|(?<!=)[<>]=?)(?!=|\s*void 0)`;
   assert.doesNotMatch(code, new RegExp(`${operand}\\s*${operator}`), state);
   assert.doesNotMatch(code, new RegExp(`${operator}\\s*(?:[\\w?.]+)?${operand}`), state);
-  if (["NC", "SC", "RI", "ME"].includes(state)) {
-    assert.match(code, /\brequiredColumn\(/, state);
-    assert.match(code, /\b(?:column|withholding)\.check\(/, state);
-    assert.match(code, /\b(?:column|withholding)\.verify\(\)/, state);
+  // The standalone LA file exercises alternate star ratings. MS owns LA's launch run.
+  if (state !== "LA") {
+    assert.match(code, /\bassert\.(?:cases|preview)\(/, state);
+    assert.match(code, /\bassert\.check\(/, state);
   }
 }
 
@@ -38,6 +38,10 @@ test("every state test routes its comparisons through the shared harness", () =>
 
 test("direct checks, looser helpers and missing coverage cannot replace a required state comparison", () => {
   for (const [state, bypass] of [
+    [
+      "GA",
+      "assert.ok(assert.within(line('state-income') + 0.005, amount('state-income'), 0.01)); assert.equal(line('city-income'), amount('city-income'))",
+    ],
     ["NC", "assert.ok(Math.abs(stateTax.amount + 0.005 - Number(sheet['state-income'])) < 0.01)"],
     ["NC", "assert.ok(stateTax?.amount === Number(sheet['state-income']))"],
     ["ME", "close(cell(pe, 'state_withheld_income_tax') + 0.0001, amount('state-payment'), id, 0.001)"],
@@ -45,9 +49,10 @@ test("direct checks, looser helpers and missing coverage cannot replace a requir
     const file = join(statesDir, state, "state.test.ts");
     assert.ok(existsSync(file));
     const source = readFileSync(file, "utf8");
-    const changed = source.replace(/(?:column|withholding)\.check\([^;]+;/, `${bypass};`);
+    const changed = source.replace(/assert\.check\([^;]+;/, `${bypass};`);
     assert.notEqual(source, changed);
     assert.throws(() => checkWiring(state, changed));
+    assert.throws(() => checkWiring(state, `import other from "node:assert/strict";\n${source}\nother.ok(true);`));
     assert.throws(() => checkWiring(state, `${source}\nassert.ok(stateTax?.amount === 0);`));
   }
 });

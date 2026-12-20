@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { acceptsRun, captures, parseTable, scoreCase, selected } from "../../../../../scripts/us/acceptance/compare.ts";
-import { guardedCases, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
+import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import { loadYear } from "../../../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
@@ -133,11 +133,12 @@ if (process.argv.includes("--export-edits")) {
       const evidence = readEvidence(state);
       const changes = parseTable(readFileSync(new URL(`../${state}/hand.csv`, import.meta.url), "utf8"));
       assert.equal(changes.size, state === "MI" ? 4 : 5);
-      const cases = guardedCases(codes, launch, data);
+      const cases = assert.cases(codes, launch, data);
       assert.equal(cases.length, 30);
       for (const sample of cases) {
         const { profile, tenure, county, heatingClaim, homesteadReceipt } = sample.input;
         const id = [state, profile, tenure].join("/");
+        assert.check(id);
         assert.deepEqual([county, heatingClaim, homesteadReceipt], [null, false, false], id);
         const { tax, incomeTax } = sample.result;
         assert.equal(tax.status, "complete", id);

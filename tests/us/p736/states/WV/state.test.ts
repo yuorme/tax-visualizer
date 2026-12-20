@@ -1,12 +1,7 @@
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { acceptsRun, captures, parseTable, scoreCase, selected } from "../../../../../scripts/us/acceptance/compare.ts";
-import {
-  guardedCases,
-  guardInput,
-  type StateAssertions,
-  stateAssertions,
-} from "../../../../../scripts/us/acceptance/guard.ts";
+import { guardInput, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import { loadYear } from "../../../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
@@ -49,11 +44,12 @@ test("West Virginia home and comparison totals agree with IT-140 and the pinned 
     tables.oracle.set(id, updated);
   }
   const evidence = readEvidence("WV");
-  const cases = guardedCases(states, launch, data, true);
+  const cases = assert.cases(states, launch, data, true);
   assert.equal(cases.length, 30);
   for (const sample of cases) {
     const { profile, tenure } = sample.input;
     const id = `WV/${profile}/${tenure}`;
+    assert.check(id);
     const run = scoreCase(sample, tables, evidence);
     assert.ok(acceptsRun(run), id);
     const { tax, incomeTax } = sample.result;

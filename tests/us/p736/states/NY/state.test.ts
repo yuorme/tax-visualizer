@@ -8,12 +8,7 @@ import {
   type Row,
   scoreCase,
 } from "../../../../../scripts/us/acceptance/compare.ts";
-import {
-  guardedCases,
-  guardInput,
-  type StateAssertions,
-  stateAssertions,
-} from "../../../../../scripts/us/acceptance/guard.ts";
+import { guardInput, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import type { UsScenario } from "../../../../../src/us/contracts/household.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../../../../src/us/engine/household.ts";
@@ -191,7 +186,7 @@ const ctx = context();
 const evidence = readEvidence("NY");
 const submission = preview("NY", ctx);
 const { tables } = submission;
-const cases = guardedCases(new Set(["NY"]), ctx.launch, ctx.data);
+const cases = assert.cases(new Set(["NY"]), ctx.launch, ctx.data);
 
 test("NY preserves the raw IT-196 exception and checks both signed returns", () => {
   const report = summary(submission);
@@ -240,6 +235,7 @@ test("NY independent Albany, home, Nevada column and editor worksheets", () => {
     const { input, result, defaultResult } = sample;
     const { profile, tenure } = input;
     const id = ["NY", profile, tenure].join("/");
+    assert.check(id);
     const profileRow = launch.profiles.find(p => p.id === profile);
     assert.ok(profileRow && defaultResult);
     const scenario = profileScenario(profileRow, tenure, "US-NY");

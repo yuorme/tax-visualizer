@@ -1,29 +1,23 @@
-import { readFileSync } from "node:fs";
 import test from "node:test";
-import { acceptsRun, captures, parseTable, scoreCase, selected } from "../../../../../scripts/us/acceptance/compare.ts";
-import {
-  guardedCases,
-  guardInput,
-  requiredColumn,
-  type StateAssertions,
-  stateAssertions,
-} from "../../../../../scripts/us/acceptance/guard.ts";
+import { context } from "../../../../../scripts/us/acceptance/batch.ts";
+import { acceptsRun, scoreCase } from "../../../../../scripts/us/acceptance/compare.ts";
+import { guardInput, type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 
 const assert: StateAssertions = stateAssertions("RI");
 
 test("RI launch worksheets reconcile combined TDI/TCI, resident credits and property relief", () => {
-  const states = new Set(["RI"]);
-  const tables = selected(captures(), states);
-  tables.hand = parseTable(readFileSync(new URL("hand.csv", import.meta.url), "utf8"));
+  const {
+    result: { tables },
+    cases,
+  } = assert.preview(context());
   const evidence = readEvidence("RI");
-  const cases = guardedCases(states);
-  const column = requiredColumn("RI", "ri-municipal-credit");
   assert.equal(cases.length, 30);
 
   for (const sample of cases) {
     const { input, result } = sample;
     const id = `RI/${input.profile}/${input.tenure}`;
+    assert.check(id);
     const sheet = tables.hand.get(id);
     const pe = tables.oracle.get(id);
     assert.ok(sheet && pe, id);
@@ -75,10 +69,10 @@ test("RI launch worksheets reconcile combined TDI/TCI, resident credits and prop
     );
     // The elderly municipal award belongs on the parcel only.
     if (input.seniorResidence && input.tenure === "owner") {
-      column.check(id, cell("ri-municipal-credit"), 229.2);
+      assert.equal(cell("ri-municipal-credit"), 229.2);
       assert.ok(assert.within(4000 - cell("ri-municipal-credit"), cell("property"), 0.01), id);
     } else {
-      column.check(id, cell("ri-municipal-credit"), 0);
+      assert.equal(cell("ri-municipal-credit"), 0);
     }
     for (const field of [
       "income_tax",
@@ -97,5 +91,4 @@ test("RI launch worksheets reconcile combined TDI/TCI, resident credits and prop
       assert.ok(!acceptsRun(scoreCase(sample, { ...tables, hand: grossBill }, evidence)));
     }
   }
-  column.verify();
 });
