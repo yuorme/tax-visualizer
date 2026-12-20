@@ -5,19 +5,24 @@ import { context, preview, summary } from "../../../../../scripts/us/acceptance/
 import { launchCases } from "../../../../../scripts/us/acceptance/cases.ts";
 import {
   acceptsRun,
+  evaluateState,
+  evidencedJurisdictions,
   modeledAgreement,
   parseTable,
   type Row,
   scoreCase,
+  selected,
 } from "../../../../../scripts/us/acceptance/compare.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
 import type { UsScenario } from "../../../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
 import { createStateCreditCalculator } from "../../../../../src/us/engine/state/credits/index.ts";
 import { editedScenario, offered, profileScenario } from "../../../../../src/us/publication/check.ts";
+import { jurisdictionStatus } from "../../../../../src/us/publication/status.ts";
 import { input as creditInput } from "../../../p6c-sc/helpers.ts";
 
 const ctx = context();
+assert.equal(selected(ctx.base, new Set(["ME"])).hand.size, 0);
 const evidence = readEvidence("ME");
 const staged = preview("ME", ctx);
 const { launch, tables, runs, checks } = staged;
@@ -214,6 +219,10 @@ function checkProbe(probes: typeof evidence.probes) {
 }
 
 test("ME uses four new provider statements and retains every signed raw discrepancy", () => {
+  assert.throws(
+    () => evaluateState({ ...evidence, findings: [] }, ctx.launch, ctx.base, undefined, ctx.data, false),
+    /missing attribution ME\/hoh-one-child\/owner aligned/,
+  );
   checkProbe(evidence.probes);
   assert.equal(summary(staged).publication, "withheld");
   const { cases: count, pass, incomplete, otherBlockers, rawMismatch, worst } = summary(staged);
@@ -224,7 +233,7 @@ test("ME uses four new provider statements and retains every signed raw discrepa
   assert.equal(evidence.findings.length, 32);
   const additions = parseTable(readFileSync(new URL("supplement.csv", import.meta.url), "utf8"));
   assert.equal(additions.size, 4);
-  let rawPass = 0;
+  const rawRuns = [];
   for (const sample of cases) {
     const id = key(sample);
     const sheet = tables.hand.get(id),
@@ -235,13 +244,15 @@ test("ME uses four new provider statements and retains every signed raw discrepa
     assert.equal(sample.input.county, null);
     const care = !!sample.input.filingUnit.dependentCare;
     assert.equal(additions.has(id), care);
-    assert.equal(ctx.base.oracle.get(id)?.digest !== sample.digest, care);
+    const original = ctx.base.oracle.get(id);
+    assert.ok(original, id);
+    assert.equal(original.digest !== sample.digest, care);
     assert.equal(pe.digest, sample.digest);
     checkHand(sample, sheet);
     checkOracle(sample, sheet, pe);
 
     const raw = scoreCase(sample, tables, { ...evidence, findings: [] });
-    if (acceptsRun(raw)) rawPass++;
+    rawRuns.push(raw);
     const familyLeave = [
       "hoh-one-child",
       "hoh-eitc-two-children",
@@ -259,14 +270,22 @@ test("ME uses four new provider statements and retains every signed raw discrepa
       charges.reduce((sum, name) => sum + cell(sheet, name), 0) +
       ["income_tax", ...Object.values(fica)].reduce((sum, name) => sum + cell(pe, name), 0);
     const rawTotal = shared + cell(pe, "state_income_tax") + cell(pe, "employee_state_payroll_tax");
-    close(tax.netYearlyTax - rawTotal, run.delta + run.handDelta, id);
     const net = sheet["review-net"] ? cell(sheet, "review-net") : cell(pe, "state_income_tax");
     const change = sheet["review-refund"] ? cell(sheet, "review-refund") - cell(pe, "state_refundable_credits") : 0;
     const expected = shared + net - change + cell(sheet, "me-pfml");
-    close(tax.netYearlyTax - expected, run.comparable.delta + run.handDelta, id);
+    for (const [result, total] of [
+      [raw, rawTotal],
+      [run, expected],
+    ] as const) {
+      assert.ok(result.complete && result.comparable && result.handDelta !== undefined, id);
+      assert.deepEqual(result.filedWorksheets?.aligned?.failures, [], id);
+      close(tax.netYearlyTax - rawTotal, result.delta + result.handDelta, id);
+      close(tax.netYearlyTax - total, result.comparable.delta + result.handDelta, id);
+    }
     assert.ok(Math.abs(tax.netYearlyTax - expected) <= 15, id);
     if (id === "ME/single/owner") {
       close(rawTotal, 15690.1271, id);
+      close(tax.netYearlyTax - raw.delta - (raw.handDelta ?? Number.NaN), 15690.1271, id);
       close(tax.netYearlyTax - run.delta - run.handDelta, 15690.1271, id);
       close(expected, evidence.probes[0].signedUSD, id);
       close(tax.netYearlyTax - run.comparable.delta - run.handDelta, evidence.probes[0].signedUSD, id);
@@ -280,7 +299,12 @@ test("ME uses four new provider statements and retains every signed raw discrepa
       close(leaveOnly.comparable.delta + run.handDelta, -15.9618, id);
     }
   }
-  assert.equal(rawPass, 16);
+  const passing = evidencedJurisdictions(launch, rawRuns);
+  const status = jurisdictionStatus(checks, launch, staged.blockers, passing);
+  const report = summary({ ...staged, runs: rawRuns, status });
+  assert.equal(report.pass, 16);
+  assert.equal(report.otherBlockers, 0);
+  assert.equal(report.publication, "withheld");
 });
 
 function resultFor(s: UsScenario, includeMD = false) {
