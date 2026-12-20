@@ -1,0 +1,14 @@
+Title: City of Tuskegee Occupational Tax Report
+URL: https://www.tuskegeealabama.gov/doing-business/occupational-tax-report
+Fetched: 2026-12-19
+SHA-256 of the original: b85e5c875912342029365f452e421f9b9a4be63eb026c45d309ebb99578ee70a
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Occupational tax report
+
+Tax computation, fields transcribed from the city's HTML form (the extractor omits forms):
+
+1. Gross wages
+2. Taxable wages
+3. Total tax due (3% of line 2)
