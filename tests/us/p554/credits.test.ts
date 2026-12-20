@@ -25,6 +25,7 @@ function renter(home: "US-NM" | "US-HI" | "US-WA") {
       : child("student", { age: 23, fullTimeStudent: true, childTaxCreditQualifyingChild: false }),
   ];
   if (home === "US-HI") s.filingUnit.dependents[0].hiPresenceMonths = 12;
+  if (home === "US-NM") s.filingUnit.nmPitRc = { additionalHouseholdIncome: 0 };
   return s;
 }
 
@@ -79,7 +80,7 @@ test("NM counts a qualifying relative for the rebate alone", () => {
 test("NM counts a child claimed by the noncustodial parent for the child credit and rebate", () => {
   const s = renter("US-NM");
   s.filingUnit.dependents = [child("child", { monthsInHome: 4, eitcQualifyingChild: false })];
-  s.filingUnit.nmPitRc = { qualifyingCare: {} };
+  s.filingUnit.nmPitRc = { qualifyingCare: {}, additionalHouseholdIncome: 0 };
   const expected = { "nm-child-income-credit": 656, "nm-low-income-comprehensive-rebate": 124 };
   assert.deepEqual(result(s, Object.keys(expected)).credits, expected);
 });
@@ -87,7 +88,7 @@ test("NM counts a child claimed by the noncustodial parent for the child credit 
 test("NM custodial parent releases the dependent claim and keeps the EITC child", () => {
   const s = renter("US-NM");
   s.filingUnit.dependents = [child("child", { monthsInHome: 8, childTaxCreditQualifyingChild: false })];
-  s.filingUnit.nmPitRc = { qualifyingCare: {} };
+  s.filingUnit.nmPitRc = { qualifyingCare: {}, additionalHouseholdIncome: 0 };
   const expected = {
     "nm-child-income-credit": 0,
     "nm-low-income-comprehensive-rebate": 94,
