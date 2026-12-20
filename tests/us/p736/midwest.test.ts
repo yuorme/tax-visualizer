@@ -289,7 +289,7 @@ test("The Nebraska parcel is priced and missing Kansas EITC receipts cannot pass
 test("Iowa school surtax matches the corrected worksheet at four decimals", () => {
   const iowa = launches.filter(({ input }) => input.state === "IA");
   assert.equal(iowa.length, 30);
-  const rows = execFileSync("python3", ["-B", "tests/us/p736/states/IA/worksheet.py"], {
+  const rows = execFileSync("python3", ["-B", "tests/us/p736/midwest_worksheet.py", "--iowa-city"], {
     input: iowa.map(({ input }) => JSON.stringify(input)).join("\n"),
     encoding: "utf8",
   });

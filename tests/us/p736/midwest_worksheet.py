@@ -363,6 +363,10 @@ def midwest_rows(inputs, *, control=False):
 
 
 def main():
+    if sys.argv[1:] == ["--iowa-city"]:
+        json.dump({"/".join(r[k] for k in ("state", "profile", "tenure")): r["city-income"]
+                   for r in midwest_rows(sys.stdin)}, sys.stdout)
+        return
     with open(sys.argv[1], newline="") as base:
         reader = csv.DictReader(base)
         writer = csv.DictWriter(sys.stdout, fieldnames=[*reader.fieldnames, *PROGRAMS], lineterminator="\n")
