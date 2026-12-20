@@ -29,7 +29,8 @@ def local_weights():
     places = {r["NAME"].rsplit(" ", 1)[0]: int(r["POPESTIMATE2025"]) for r in rows if r["SUMLEV"] == "162"}
     league = source("p4-sc-al-local-league.txt").replace("Hacklebug", "Hackleburg")
     rates = {name: float(pct) for name, pct in re.findall(r"^([A-Za-z ]+) ([.0-9]+)%$", league, re.M)}
-    rates.update(Opelika=1, Irondale=.5, Tarrant=.5, Beaverton=1, Notasulga=1)
+    # The city brochure and occupational report supersede the survey for Tuskegee (#999).
+    rates.update(Opelika=1, Irondale=.5, Tarrant=.5, Beaverton=1, Notasulga=1, Tuskegee=3)
     city = sum(places[name] * rate for name, rate in rates.items())
     # Macon County less the three already-taxed place parts under SB418.
     macon = sum(int(r["POPESTIMATE2025"]) for r in rows if r["COUNTY"] == "087" and r["SUMLEV"] == "157"
@@ -153,12 +154,11 @@ def local_bounds(row, quantities, cells, result):
     # Neither form settles section 125 premiums or traditional employee deferrals.
     gross_places = ("Auburn", "Bessemer", "Gadsden", "Glencoe", "Leeds", "Rainbow City")
     uncertain = city - sum(places[p] * rates[p] for p in gross_places)
-    assert uncertain == 327_691
-    gross = sum(w[0] for w in quantities["workers"])
+    assert uncertain == 336_335
     excluded = sum(health + k for _, _, health, k in quantities["workers"])
-    # Include both the survey rate and the city's 3%, without relying on offsetting errors.
+    # The verified rate fixes the gross benchmark. Bound the unresolved exclusions.
     low = -excluded * uncertain / (100 * people)
-    high = gross * places["Tuskegee"] * (3 - rates["Tuskegee"]) / (100 * people)
+    high = 0
     paid = result["county-income"] + result["city-income"]
     lower = upper = 0
     for deduction in range(whole(paid + low), whole(paid + high) + 1):

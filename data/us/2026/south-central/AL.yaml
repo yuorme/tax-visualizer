@@ -1151,14 +1151,33 @@ localIncome:
         once; Basic is their sum.
   cityEffectivePercentOfGross:
     status: available
-    value: 0.10572071954105149
+    value: 0.10738523976485667
     unit: percent
-    evidence: *a14
+    evidence: &alCityDefault
+      sources:
+        - p4-sc-al-irondale
+        - p4-sc-al-local-league
+        - p4-sc-al-macon
+        - p4-sc-al-notasulga
+        - p4-sc-al-opelika
+        - p4-sc-al-population
+        - p4-sc-al-town-rates
+        - p4-sc-local-method
+        - p999-al-tuskegee-brochure
+        - p999-al-tuskegee-reporting
+      vintage: 2019; 2024; 2025; 2026
+      basis: derived
+      estimated: true
+      derivation: >-
+        Use the same resident weights and $75,000 benchmark as the county default.
+        Under #999, replace Tuskegee's 2% survey rate with the city's 3% for 8,644 residents.
+        The city sum is (549017 + 8644) / 5193088 percent. Basic also includes the Macon
+        remainder, adding 8308 / 5193088 percentage points. Wage exclusions remain open under #1006.
   basicEffectivePercentOfGross:
     status: available
-    value: 0.10732053837716596
+    value: 0.10898505860097114
     unit: percent
-    evidence: *a14
+    evidence: *alCityDefault
   benchmark:
     filingStatus: single
     grossAnnualWages:
@@ -3297,30 +3316,43 @@ localIncome:
           evidence: *a36
         cityAnnualTaxAtBenchmark:
           status: available
-          value: 1500
+          value: 2250
           unit: USD/year
-          evidence: *a36
+          evidence: &tuskegeeBenchmark
+            sources: [p999-al-tuskegee-brochure, p999-al-tuskegee-reporting, p4-sc-local-method]
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: >-
+              Under #999, apply the city's 3% rate to the $75,000 of in-city wages
+              with no deductions, yielding $2,250 and an effective 3% of gross.
         levies:
           - id: al-city-77304
             component: city
             onlyAboveBenchmark: false
             statutoryBase:
               kind: gross-wages
-              definition: Full-year same-residence/work ordinary gross wages; benchmark has no pre-tax deductions.
+              definition: >-
+                Ordinary wages earned within Tuskegee city limits. Gross and taxable wages
+                coincide at the benchmark. Treatment of employee deductions is unresolved under #1006.
             effective:
               from: 2026-01-01
               through: 2026-12-31
-            evidence: *a16
+            evidence:
+              sources: [p999-al-tuskegee-brochure, p999-al-tuskegee-reporting]
+              vintage: "2026"
+              basis: published
+              estimated: false
             annualTaxAtBenchmark:
               status: available
-              value: 1500
+              value: 2250
               unit: USD/year
-              evidence: *a16
+              evidence: *tuskegeeBenchmark
             effectivePercentOfGross:
               status: available
-              value: 2
+              value: 3
               unit: percent
-              evidence: *a17
+              evidence: *tuskegeeBenchmark
       - id: al-county-087-remainder
         residents:
           status: available
