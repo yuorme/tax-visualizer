@@ -25,6 +25,7 @@ import { section24Dependent } from "../../../credits/shared.ts";
 import { federalLines, requireElection } from "../../shared.ts";
 import type { StateBaseFormula } from "../../types.ts";
 import { base, income } from "./common.ts";
+import { indianHillBase, localAssumptions, ohioSchedules, weightedDistrict, weightedMunicipal } from "./ohio-local.ts";
 
 export function ohioExemptions(unit: FilingUnit) {
   const filers = unit.adults.filter(adult => {
@@ -179,30 +180,18 @@ export function ohioLocalReturn(
   data: JurisdictionData,
   quantities: SharedHouseholdQuantities,
   kind: "district" | "municipal",
+  schedules = ohioSchedules,
 ): ResolvedInput<"USD/year"> | undefined {
   if (data.jurisdiction !== "US-OH") return undefined;
-  const home = data.jurisdiction === scenario.home;
-  // With no wages, a traditional district or an AGI municipality can still tax pension income.
-  const overrides = home ? scenario.homeOverrides : undefined;
-  const entered =
-    kind === "district"
-      ? (overrides?.ohSchoolDistrict ?? overrides?.countyEffectivePercentOfGross)
-      : (overrides?.ohMunicipalRatePercent ?? overrides?.cityEffectivePercentOfGross);
-  if (
-    entered === undefined &&
-    data.localIncome.status === "missing" &&
-    scenario.filingUnit.adults.some(a => a.annualQualifyingPension)
-  )
-    return {
-      status: "missing",
-      unit: "USD/year",
-      reason: `Ohio pension income needs the ${kind === "district" ? "school district" : "municipal"} base and rate (#420)`,
-    };
-  if (!home) return undefined;
-  const district = scenario.homeOverrides?.ohSchoolDistrict;
-  const rate = kind === "district" ? district?.ratePercent : scenario.homeOverrides?.ohMunicipalRatePercent;
-  if (rate === undefined) return undefined;
+  const overrides = data.jurisdiction === scenario.home ? scenario.homeOverrides : undefined;
+  // An entered effective percentage still goes through the gross-wage calculation for that line alone.
+  const effective =
+    kind === "district" ? overrides?.countyEffectivePercentOfGross : overrides?.cityEffectivePercentOfGross;
+  if (effective !== undefined) return undefined;
+  const district = overrides?.ohSchoolDistrict;
+  const rate = kind === "district" ? district?.ratePercent : overrides?.ohMunicipalRatePercent;
   if (rate === 0) return { status: "available", origin: "User-entered", estimated: false, unit: "USD/year", value: 0 };
+  const assumption = rate === undefined ? localAssumptions[kind] : undefined;
   const used = new Set<Evidence>();
   const result = covered(() => {
     const rules = data.incomeTax.base;
@@ -219,14 +208,16 @@ export function ohioLocalReturn(
       scenario.filingUnit,
       assumedSeniorResidence(scenario, data.jurisdiction)?.ordinaryPrivatePension,
     );
-    const filedTax = (taxable: number) => Math.round(decimalProduct(Math.max(0, taxable), rate, 0.01));
-    const municipal = scenario.homeOverrides?.ohMunicipalBase;
-    if (kind === "municipal" && !municipal)
+    const filedTax = (taxable: number, percent: number) =>
+      Math.round(decimalProduct(Math.max(0, taxable), percent, 0.01));
+    const municipal = overrides?.ohMunicipalBase;
+    if (kind === "municipal" && rate !== undefined && !municipal)
       throw new CoverageError(
         "ohMunicipalBase",
         "Enter the municipality's statutory base before applying its rate (#420)",
       );
-    if (kind === "municipal" && municipal?.kind === "qualifying-wages") {
+    let qualifyingWages = 0;
+    if (kind === "municipal" && municipal?.kind !== "ohio-agi") {
       const age = number(params, "municipal-minimum-age", "years");
       const wages = workers.map(w => {
         const adult = unit.adults.find(a => a.id === w.workerId);
@@ -238,13 +229,18 @@ export function ohioLocalReturn(
           throw new CoverageError("ohAdultMunicipalWages", "Enter qualifying wages earned from the birthday onward");
         return part;
       });
-      return filedTax(Math.round(decimalSum(...wages)));
+      qualifyingWages = Math.round(decimalSum(...wages));
+      if (rate !== undefined) return filedTax(qualifyingWages, rate);
     }
     const wages = totalIncomeWages(workers);
     const benefits = taxableBenefitTotal(unit);
     const agi = Math.round(decimalSum(wages, benefits, ...unit.adults.map(a => a.annualQualifyingPension ?? 0)));
     const { magi, exemptions } = residentLines(unit, workers, resolved, agi, params, Math.round(benefits));
-    if (kind === "municipal" && municipal?.kind === "ohio-agi") {
+    if (kind === "municipal" && rate === undefined) {
+      const hill = indianHillBase(unit, magi, exemptions, params, data, schedules, used);
+      return weightedMunicipal(schedules, qualifyingWages, hill, used);
+    }
+    if (kind === "municipal" && rate !== undefined && municipal?.kind === "ohio-agi") {
       const cutoffs = group(params["municipal-agi-cutoffs"], "municipal-agi-cutoffs");
       if (!municipal.municipality || !Object.hasOwn(cutoffs, municipal.municipality))
         throw new CoverageError(
@@ -253,11 +249,14 @@ export function ohioLocalReturn(
         );
       const line3 = decimalSum(magi, Math.round(municipal.deductionAddbacks));
       if (line3 <= number(cutoffs, municipal.municipality, "USD/year")) return 0;
-      return filedTax(decimalSum(line3, -Math.round(municipal.exemptIncome)));
+      return filedTax(decimalSum(line3, -Math.round(municipal.exemptIncome)), rate);
     }
-    const taxable = district?.base === "traditional" ? magi - exemptions : Math.min(Math.round(wages), magi);
+    const traditional = Math.max(0, magi - exemptions);
+    const earned = Math.max(0, Math.min(Math.round(wages), magi));
     const senior = unit.adults.some(a => a.age >= number(params, "district-senior-age", "years"));
-    return Math.max(0, filedTax(taxable) - (senior ? number(params, "district-senior-credit", "USD/year") : 0));
+    const credit = senior ? number(params, "district-senior-credit", "USD/year") : 0;
+    if (rate === undefined) return weightedDistrict(schedules, traditional, earned, credit, used);
+    return Math.max(0, filedTax(district?.base === "traditional" ? traditional : earned, rate) - credit);
   });
   if (result.status === "incomplete")
     return { status: "missing", unit: "USD/year", reason: result.gaps.map(g => `${g.path}: ${g.reason}`).join(", ") };
@@ -266,6 +265,7 @@ export function ohioLocalReturn(
     unit: "USD/year",
     origin: "Default",
     value: result.value,
-    evidence: combineEvidence([...used]),
+    evidence: combineEvidence([...used], assumption),
+    ...(assumption && { assumption }),
   };
 }

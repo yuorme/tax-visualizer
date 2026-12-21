@@ -1,0 +1,167 @@
+# Ohio resident-weighted local returns, 2026
+
+[Engine #1050](https://github.com/yuorme/tax-visualizer/issues/1050) uses the
+[Ohio collection](p4-oh.md) on both home and comparison bars. Its standalone schedule has a separate
+schema from the optional gross-wage percentages. An entered percentage, including zero, replaces only
+that home's line. Entered statutory returns still use the [resident worksheet](p633-oh.md).
+No prior golden case or value changes. [Acceptance #918](https://github.com/yuorme/tax-visualizer/issues/918)
+and [publication #736](https://github.com/yuorme/tax-visualizer/issues/736) remain separate.
+
+## Independent method
+
+I read the [annual schedules](../../../../data/us/2026/local/oh/schedules.json) as rational numbers in Python.
+I grouped residents by school class and rate, then separately by place and workplace IDs. Each group contributes
+its population times a whole-dollar return. Divide the sum by 11,900,510 exactly once per line. Preserve
+fractions of a cent through Schedule A and round only for display. Untaxed residents stay in the denominator.
+
+### School district return
+
+Use [R.C. 5748.01(E)](https://codes.ohio.gov/ohio-revised-code/section-5748.01),
+[SD 100](../sources/p414-oh-return-method.txt), the [2026 levy list](../sources/p420-school-list.txt),
+[exemptions](../sources/p4-mw-oh-exemption-law.txt) and [R.C. 5748.06](../sources/p633-oh-district-senior.txt).
+In this model, subtract taxable Social Security and railroad equivalents and the Ohio medical deduction from
+federal AGI to obtain Ohio MAGI. Keep the ordinary private pension. Traditional districts use MAGI less
+exemptions. Earned districts use the smaller of federal compensation and MAGI. Both floors are zero.
+
+| Rate | Traditional residents | Earned residents |
+| ---: | ---: | ---: |
+| 0.25% | 0 | 10,450 |
+| 0.50% | 291,342 | 38,470 |
+| 0.75% | 183,008 | 244,535 |
+| 1.00% | 534,116 | 379,907 |
+| 1.25% | 191,549 | 90,553 |
+| 1.50% | 109,668 | 143,441 |
+| 1.75% | 86,765 | 23,420 |
+| 2.00% | 31,647 | 24,306 |
+
+The remaining 9,517,333 have no levy. Round each district tax half up. If either filer reached 65 during the
+year, subtract $50 once, limited to that tax. Neither the state credit income limit nor a distribution election
+cancels this school credit. With $5,049 or $5,050 of earned income in Athens at 1%, $50.49 and $50.50 become
+$50 and $51, leaving $0 and $1. In the $5,000 senior wage case even the maximum traditional rate leaves
+only $2 on $2,600. The earned side at 2% leaves $50 on $5,000. Netting the credit after averaging would lose both.
+
+**Retired single.** Of $23,500 AGI remove $3,500 taxable benefits and $2,400 exemption. With $17,600 taxable,
+the seven positive traditional rows above give $38, $82, $126, $170, $214, $258 and $302 after credit.
+Their dot product with population is 181,351,314. Earned income is zero. The default is **$15.24**.
+
+**Retired joint.** Remove $11,100 benefits from $41,100 AGI, then two $2,400 exemptions. On $25,200 the same
+rows give $76, $139, $202, $265, $328, $391 and $454 after one credit. The weighted sum is 290,495,978,
+or **$24.41** statewide. Neither household has wage tax. See the [benefit worksheets](p870.md).
+
+For Arcadia at 1%, $40,000 and $40,001 of MAGI give $376 and $379 after the exemption falls from $2,400
+to $2,150. At $80,000 and $80,001 the results are $779 and $781 as the exemption falls to $1,900.
+At $499,999 and $500,000 they are $4,981 and $5,000 as it disappears. On $100,000 a qualifying parent with
+an ITIN brings the total exemption to $3,800, yielding $962 versus $981 without the parent. With neither
+parent nor personal exemption, tax is $1,000. Athens at 1% takes $1,000 in each case.
+
+At actual age 64 on December 31, even with a January 1 birthday, $40,000 wages leave $37,600 single
+or $35,200 joint in traditional districts. The weighted school sums are 941,221,064 and 906,754,328.
+Both have $40,000 of municipal pay, yielding 6,142,377,834 weighted dollars. At actual age 65, Arcadia's
+$376 or $352 becomes $326 or $302, even if both spouses qualify. Athens drops from $400 to $350.
+
+The four-resident probe deliberately combines different schedules. At 65 with $6,000 of wages the two
+Arcadia weights each give zero after the $36 levy, the Athens weight gives $10, and the last has no levy.
+The school mean is $2.50. Two Cincinnati weights at $108 and one Norton overlap at $150, plus the untaxed
+resident, give ($216 + $150) / 4 = $91.50.
+
+## Municipal and workplace returns
+
+[R.C. 718.01](https://codes.ohio.gov/ohio-revised-code/section-718.01) uses Medicare wages here.
+Traditional deferrals remain taxable, Section 125 premiums and pensions drop out. Exclude pre-18 earnings.
+In Cincinnati at 1.8%, a worker with $5,250 gets zero at 17. At 18 a blank birthday allocation is unknown,
+an explicit zero is zero and $1,000 gives $18. A January 1 birthday includes all wages.
+The exact $94.50 rounds to $95 even though binary multiplication can undershoot the half.
+Use [whole dollars](../sources/p633-oh-municipal-rounding.txt) consistently.
+
+Uniform $73,328 pay gives $370 in Woodville (1% × 184/365 from July 1) and $984 for a May 1 start
+(2% × 245/365, isolated schedule 9158). See [rates and allocation](p4-oh.md).
+Under [R.C. 718.16](https://codes.ohio.gov/ohio-revised-code/section-718.16), add the workplace charge once
+and reduce the city bill by the smallest of that bill, the rounded workplace tax times the credit factor
+and the rounded wage cap. The following checks use $100,000 in qualifying wages.
+
+| Place and workplace | City + workplace − credit | Total |
+| --- | ---: | ---: |
+| Hamilton 9018 | 2,000 + 2,000 − 2,000 | 2,000 |
+| Beachwood 9051 | 2,000 + 2,500 − 2,000 | 2,500 |
+| Columbus 9045 | 2,500 + 2,000 − 2,000 | 2,500 |
+| Norton 9126 | 2,000 + 2,000 − 1,500 | 2,500 |
+| Minerva Park 9045 | 2,000 + 2,000 − 0 | 4,000 |
+| Perrysburg 9054 | 1,500 + 1,500 − 750 | 2,250 |
+
+Perrysburg's 50% factor with 0.75% cap comes from the Columbus roster. No mapped RITA overlap has a
+partial factor. A partial RITA overlap would stop for [#1072](https://github.com/yuorme/tax-visualizer/issues/1072).
+The [collector's limits](p4-oh.md) remain under [#420](https://github.com/yuorme/tax-visualizer/issues/420).
+Retain the same-workplace assumption, estimated zero and carry-forward rows, and only mapped active levies.
+Of the unmatched boundary IDs, only 9069 has residents (584). Its [Finder row](../sources/p420-jedd-rates.txt)
+ends in 2017. Its old 1.5% on even $450,000 × 584 / 11,900,510 would change the estimate by at most $0.34.
+None of the unresolved credit pairs occurs in a taxable overlap.
+
+### Indian Hill
+
+The [village instructions](../sources/p420-indian-hill-instructions.txt) carry forward for 2026 under
+[#420](https://github.com/yuorme/tax-visualizer/issues/420).
+Apply the [enacted 0.5%](../sources/p420-indian-hill-2026.txt).
+Line 3 of $5,000 or less owes zero, $5,001 gives $25. The model has no business addback or line 4a
+public system pension. For line 4b use ordinary private payments on account of retirement eligible for the
+[Ohio annual retirement credit](https://codes.ohio.gov/ohio-revised-code/section-5747.055).
+Check eligibility before the state liability cap. With $5,000 wages, $500 pension gives no credit and $28
+village tax, $501 or $4,000 gives $25, and $4,100 leaves $5,100 taxable or $26. At $101,899 less $1,900
+exemption and a $4,000 qualifying pension, the income test passes and $97,899 × 0.5% gives $489.
+One more dollar fails the test and $101,900 × 0.5% gives $510.
+
+Assume ordinary retirement and no prior election for an unspecified senior split on this local line.
+Honor explicit zero, split and election answers. Even a full $4,000 difference in the annual deduction affects
+the average by only $20 × 6,114 / 11,900,510, about one cent. The retired examples deduct $4,000 once,
+giving $80 single and $130 joint. Weighting by 6,114 residents adds $0.04 and $0.07 respectively.
+
+## Household checks and previously missing expectations
+
+The table gives inputs to the two independent sums. T and E are the district bases, W is municipal pay and
+H is taxable Indian Hill income. School and city are the resulting estimates in dollars, rounded here only.
+
+| Case | T | E | W | H | School | City |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| p10 single | 56,178 | 58,328 | 58,328 | 58,328 | 116.95 | 752.64 |
+| p414 ny-owner | 98,100 | 100,000 | 100,000 | 100,000 | 202.69 | 1,290.36 |
+| p414 tx-renting-family | 89,300 | 95,000 | 100,000 | 95,000 | 187.87 | 1,290.35 |
+| p608-in January 1 single | 37,600 | 40,000 | 40,000 | 40,000 | 79.09 | 516.14 |
+| p608-in January 1 joint | 35,200 | 40,000 | 40,000 | 40,000 | 76.19 | 516.14 |
+| p870 retired single | 17,600 | 0 | 0 | 16,000 | 15.24 | 0.04 |
+| p870 retired joint | 25,200 | 0 | 0 | 26,000 | 24.41 | 0.07 |
+| p870 working single | 118,100 | 100,000 | 100,000 | 120,000 | 216.82 | 1,290.41 |
+| p870 working joint | 50,700 | 55,000 | 55,000 | 55,000 | 97.56 | 709.74 |
+| Premium, deferral, pension | 95,150 | 94,050 | 99,050 | 94,050 | 194.14 | 1,278.09 |
+| Medical | 36,200 | 38,600 | 41,000 | 38,600 | 76.26 | 529.09 |
+| Small senior wage | 2,600 | 5,000 | 5,000 | 0 | 0.58 | 64.55 |
+
+- p10 deducts the $1,672 Section 125 default from $60,000 and one $2,150 exemption on the traditional side.
+  With unknown prior retirement carryforward, [#664](https://github.com/yuorme/tax-visualizer/issues/664)
+  still prevents a signed total. The local lines are known at home and beside New York.
+- p414 removes $1,000 from $101,000 for the owner. For the family remove $4,000 from $104,000 and a further
+  $5,000 traditional deferral from federal wages. Allow three $1,900 exemptions. The two original zero-rate
+  goldens remain locked. With the same explicit no-prior-election answer as those cases, the owner pays
+  $2,313 state plus $1,493.053323 local. The local sum is (2,412,153,395 + 15,281,439,059 + 79,615,050
+  − 5,111,500) / 11,900,510. Taxable income drops from $74,703.076514 to $73,210.023190.
+  The [federal table](p8b.md) gives $5,800 + 22% × ($73,225 − $50,400) = $10,821.50, rounded to $10,822,
+  down $330. Annual tax becomes $27,718.528320 + $1,493.053323 − $330 = $28,881.58. The renter pays $1,967
+  plus $1,478.221885 and keeps the standard deduction. Annual tax becomes $15,334.80 + $1,478.221885 = $16,813.02.
+- Both p608-in Ohio comparisons previously stopped at the missing local returns
+  [#420](https://github.com/yuorme/tax-visualizer/issues/420).
+  The single worker earns $40,000 and the joint workers earn $20,000 each. Neither case has a
+  filer aged 65 on December 31. One versus two $2,400 exemptions gives the school sums above. Dividing by
+  11,900,510 gives $79.09 single and $76.19 joint, plus $516.14 municipal in either case. With the local
+  schedules now applied, the only remaining gap is the unanswered prior retirement election
+  [#664](https://github.com/yuorme/tax-visualizer/issues/664). Both totals remain incomplete and unranked.
+- p870 tests both tenures at home and beside Texas. The working single adds $20,000 pension to $100,000
+  wages, subtracts $1,900 for traditional districts and exceeds the village retirement limit. Joint workers
+  subtract two $2,150 exemptions. Both keep one district senior credit. Explicit zero-rate totals are unchanged.
+- The [mixed and medical examples](p633-oh.md) use $100,050 − $1,000 − $5,000 plus $3,000 pension,
+  and $41,000 less $2,400 medical respectively. Arcadia and Athens at 1% give $952 and $941 in the first
+  case, $362 and $386 in the second. The medical deduction caps the earned base below W-2 wages.
+
+## Counterexamples
+
+A scratch copy of the two Ohio modules passed the control and the probes rejected 21 individual mutations.
+They covered school classification, exemptions, the MAGI cap, pensions, credit amount, age, liability floor,
+Box 5, birthday pay, half dollars, period length, overlap sign, cap, factor, the RITA guard, Indian Hill's
+cutoff, first tier, income ceiling, deduction cap, explicit zero, and resident weighting.

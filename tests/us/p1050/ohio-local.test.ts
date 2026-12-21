@@ -1,0 +1,258 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import type { UsScenario } from "../../../src/us/contracts/household.ts";
+import { createHouseholdDefaultsResolver } from "../../../src/us/engine/defaults/resolve.ts";
+import { calculateWageBases } from "../../../src/us/engine/federal/index.ts";
+import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { ohioLocalReturn } from "../../../src/us/engine/state/base/regions/mw/ohio.ts";
+import { ohioSchedules } from "../../../src/us/engine/state/base/regions/mw/ohio-local.ts";
+import { profileScenario } from "../../../src/us/publication/check.ts";
+import { loadProfiles } from "../../../src/us/publication/load.ts";
+import { child, complete, household, moved, near, year } from "../p414-midwest/production.ts";
+import golden from "./ohio-local-golden.json" with { type: "json" };
+
+const home = "US-OH";
+const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === home) };
+const [ohio] = data.jurisdictions;
+const quantities = createHouseholdDefaultsResolver(calculateWageBases);
+const profiles = loadProfiles(2026).profiles;
+const { districts, municipalities, weighted } = golden;
+const single = (wages: number, age = 40) => household(home, { wages: [wages], adultAge: age });
+
+// Isolate a single resident return without replacing its published terms.
+function area(school: string, municipal: string | null = null, workplace: string | null = null) {
+  return {
+    ...ohioSchedules,
+    population: {
+      ...ohioSchedules.population,
+      total: 1,
+      areas: { probe: { residents: 1, school, municipal, workplace } },
+    },
+  };
+}
+function local(s: UsScenario, kind: "municipal" | "district", schedules = ohioSchedules) {
+  const line = ohioLocalReturn(s, ohio, quantities(s, data), kind, schedules);
+  assert.ok(line && line.status === "available" && line.origin === "Default", JSON.stringify(line));
+  assert.equal(line.evidence.estimated, true);
+  return line.value;
+}
+const schools = (s: UsScenario) => ["3201", "0502"].map(id => local(s, "district", area(id)));
+const city = (s: UsScenario, place: string | null, job: string | null = null) =>
+  local(s, "municipal", area("9999", place, job));
+function defaults(s: UsScenario, name: keyof typeof weighted) {
+  const r = complete(s, data);
+  for (const [i, id] of ["county-income", "city-income"].entries()) {
+    const line = r.bar.tax.lines.find(l => l.id === id);
+    assert.ok(line && line.status === "estimated");
+    assert.ok(line.evidence.some(e => e.sources.includes("p420-population")));
+    assert.ok(line.evidence.some(e => e.sources.includes(i ? "p420-jedd-rates" : "p420-school-bases")));
+    near(line.amount, weighted[name][i] / golden.population, name);
+  }
+  return r;
+}
+
+for (const p of profiles) {
+  if (!(p.id in weighted)) continue;
+  const name = p.id as keyof typeof weighted;
+  for (const tenure of ["owner", "renter"] as const)
+    test(`Ohio resident-weighted returns at home and away: ${name} ${tenure}`, () => {
+      const resident = profileScenario(p, tenure, home);
+      const away = profileScenario(p, tenure, "US-TX", home);
+      // The wage profile leaves state carryforward history blank (#664). Price a known no-election case.
+      if (name === "single") {
+        resident.filingUnit.ohPriorLumpSumRetirementCredit = false;
+        away.filingUnit.ohPriorLumpSumRetirementCredit = false;
+      }
+      const result = defaults(resident, name);
+      away.homeOverrides = {
+        home: "US-TX",
+        year: 2026,
+        countyEffectivePercentOfGross: 0,
+        cityEffectivePercentOfGross: 4,
+      };
+      const column = calculateHousehold(away, {
+        ...year,
+        jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === home || j.jurisdiction === "US-TX"),
+      }).results.find(r => r.jurisdiction === home);
+      assert.equal(column?.tax.status, "complete");
+      for (const id of ["county-income", "city-income"])
+        assert.equal(column.tax.lines.find(l => l.id === id)?.amount, result.tax(id));
+      if (name.endsWith("-retired")) {
+        assert.equal(result.tax("county-income")?.toFixed(2), name.startsWith("mfj") ? "24.41" : "15.24");
+        assert.equal(result.tax("state-income"), 0);
+      }
+    });
+}
+
+test("Ohio default local payments flow once to Schedule A and the owner's tax table row", () => {
+  for (const name of ["ny-owner", "tx-renting-family"] as const) {
+    const s = moved(name, home);
+    s.filingUnit.ohPriorLumpSumRetirementCredit = false;
+    const r = defaults(s, name);
+    const local = (weighted[name][0] + weighted[name][1]) / golden.population;
+    const owner = name === "ny-owner";
+    near(r.income.estimatedStateLocalIncomeTaxPaid.value, (owner ? 2313 : 1967) + local, "Schedule A");
+    near(r.income.federal.taxableIncome, owner ? 74703.07651352645 - local : 62800, "taxable");
+    near(r.bar.tax.netYearlyTax, owner ? 27718.528320493395 + local - 330 : 15334.8 + local, "signed annual tax");
+  }
+});
+
+test("Ohio pension, pre-tax premium and deferral select three different wage bases", () => {
+  const s = single(100050);
+  Object.assign(s.filingUnit.adults[0], {
+    annualHealthPremium: 1000,
+    traditional401kAnnual: 5000,
+    annualQualifyingPension: 3000,
+    ohRetirementIncome: 3000,
+  });
+  defaults(s, "private-pension");
+  assert.deepEqual(schools(s), districts.pension);
+  assert.equal(city(s, "86492"), 499);
+  assert.equal(city(s, "76582"), 470);
+  assert.equal(local(s, "district", area("9999")), 0);
+  assert.equal(city(s, null), 0);
+});
+
+test("Ohio medical deduction limits earned income before weighting", () => {
+  const s = single(41000);
+  s.household.annualUnreimbursedMedical = 4475;
+  Object.assign(s.filingUnit.adults[0], { annualHealthPremium: 1000, healthPremiumTreatment: "after-tax" });
+  const missing = calculateHousehold(s, data).results[0];
+  assert.equal(missing.tax.status, "incomplete");
+  assert.match(JSON.stringify(missing.tax.gaps), /ohMedicalPremiums/);
+  s.filingUnit.ohMedicalPremiums = {
+    withoutMedicareOrEmployerPlan: 600,
+    federalEligibleLine1: 600,
+    longTermCare: 400,
+    federalEligibleLongTermCare: 400,
+    includedInOtherMedical: 400,
+  };
+  assert.deepEqual(schools(s), districts.medical);
+  defaults(s, "medical");
+});
+
+test("Ohio MAGI selects the exemption tier and only traditional districts subtract it", () => {
+  for (const [wages, expected] of districts.exemptions)
+    assert.deepEqual(schools(single(wages)), [expected, Math.round(wages / 100)]);
+  const s = single(100000);
+  s.filingUnit.dependents = [
+    child(60, { relationship: "other", eligibleSsn: false, otherDependentCreditEligible: false }),
+  ];
+  const d = s.filingUnit.dependents[0];
+  assert.equal(ohioLocalReturn(s, ohio, quantities(s, data), "district")?.status, "missing");
+  for (const [i, eligible] of [true, false].entries()) {
+    d.ohDependentExemption = eligible;
+    assert.deepEqual(schools(s), [districts.parent[i], 1000]);
+  }
+  s.filingUnit.adults[0].ohExemptionAllowableToAnother = true;
+  assert.deepEqual(schools(s), [1000, 1000]);
+});
+
+test("Ohio actual age at year end, one senior credit per district return, capped before averaging", () => {
+  const s = single(40000, 64);
+  for (const januaryFirstBirthday of [true, false]) {
+    s.filingUnit.adults[0].januaryFirstBirthday = januaryFirstBirthday;
+    assert.deepEqual(schools(s), [districts.age[0], 400]);
+    assert.equal(local(s, "district"), weighted["birthday-single"][0] / golden.population);
+  }
+  s.filingUnit.adults[0].age = 65;
+  s.filingUnit.ohPriorLumpSumDistributionCredit = true;
+  assert.deepEqual(schools(s), [districts.age[1], 350]);
+  const joint = household(home, { status: "married-filing-jointly", wages: [20000, 20000], adultAge: 65 });
+  for (const age of [64, 65]) {
+    joint.filingUnit.adults[0].age = age;
+    assert.deepEqual(schools(joint), [districts.joint, 350]);
+  }
+  for (const adult of joint.filingUnit.adults) adult.age = 64;
+  joint.filingUnit.adults[1].januaryFirstBirthday = true;
+  assert.equal(local(joint, "district"), weighted["birthday-joint"][0] / golden.population);
+  for (const example of [s, joint])
+    assert.equal(local(example, "municipal"), weighted["birthday-joint"][1] / golden.population);
+  for (const [wages, expected] of districts.floor) assert.equal(schools(single(wages, 65))[1], expected);
+  const low = single(5000, 65);
+  low.filingUnit.ohPriorLumpSumDistributionCredit = false;
+  defaults(low, "senior-floor");
+});
+
+test("Ohio weights filed amounts, retaining untaxed residents and flooring each credit separately", () => {
+  const schedules = {
+    ...ohioSchedules,
+    population: {
+      ...ohioSchedules.population,
+      total: 4,
+      areas: {
+        two: { residents: 2, school: "3201", municipal: "15000", workplace: null },
+        one: { residents: 1, school: "0502", municipal: "57260", workplace: "9126" },
+        untaxed: { residents: 1, school: "9999", municipal: null, workplace: null },
+      },
+    },
+  };
+  const s = single(6000, 65);
+  assert.deepEqual([local(s, "district", schedules), local(s, "municipal", schedules)], golden.fourResidents);
+});
+
+test("Ohio municipality counts Box 5 from the birthday, rounding $94.50 up", () => {
+  const s = single(5250, 17);
+  const a = s.filingUnit.adults[0];
+  assert.equal(city(s, "15000"), municipalities.birthday[0]);
+  a.age = 18;
+  assert.equal(ohioLocalReturn(s, ohio, quantities(s, data), "municipal")?.status, "missing");
+  a.ohAdultMunicipalWages = 0;
+  assert.equal(city(s, "15000"), 0);
+  a.ohAdultMunicipalWages = 1000;
+  assert.equal(city(s, "15000"), municipalities.birthday[1]);
+  a.januaryFirstBirthday = true;
+  assert.equal(city(s, "15000"), municipalities.birthday[2]);
+});
+
+test("Indian Hill cutoff precedes retirement adjustments, capped once and limited by state eligibility", () => {
+  for (const [wages, pension, tax] of municipalities.indianHill) {
+    const s = single(wages);
+    Object.assign(s.filingUnit.adults[0], { annualQualifyingPension: pension, ohRetirementIncome: pension });
+    assert.equal(city(s, "76582"), tax);
+  }
+  const s = single(97899);
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, { annualQualifyingPension: 4000, ohRetirementIncome: 4000 });
+  assert.equal(city(s, "76582"), municipalities.retirementLimit[0]);
+  a.grossAnnualWages++;
+  assert.equal(city(s, "76582"), municipalities.retirementLimit[1]);
+  a.grossAnnualWages = 10000;
+  s.filingUnit.ohPriorLumpSumRetirementCredit = true;
+  assert.equal(city(s, "76582"), 70);
+  s.filingUnit.ohPriorLumpSumRetirementCredit = false;
+  a.ohRetirementIncome = 0;
+  assert.equal(city(s, "76582"), 70);
+  a.ohRetirementIncome = 2000;
+  assert.equal(city(s, "76582"), 60);
+});
+
+test("Ohio inclusive partial-year schedules and resident credits on overlapping levies", () => {
+  const s = single(73328);
+  assert.equal(city(s, "86492"), municipalities.woodville);
+  assert.equal(city(s, null, "9158"), municipalities.mayStart);
+  for (const [place, job, total] of municipalities.overlap)
+    assert.equal(city(single(100000), String(place), String(job)), total);
+  for (const place of ["04500", "62148"]) {
+    const schedules = structuredClone(area("9999", place, "9054"));
+    const c = schedules.municipalities[place];
+    if (place === "04500" && c.credit) c.credit.factor = 0.5;
+    else c.credit = null;
+    const gap = ohioLocalReturn(s, ohio, quantities(s, data), "municipal", schedules);
+    assert.ok(gap?.status === "missing");
+    assert.match(gap.reason, place === "04500" ? /#1072/ : /#420/);
+  }
+});
+
+test("Ohio home entries replace only their own line, including explicit zeros", () => {
+  const s = single(100050);
+  const base = complete(s, data);
+  s.homeOverrides = { home, year: 2026, ohSchoolDistrict: { base: "earned", ratePercent: 0 } };
+  const district = complete(s, data);
+  assert.equal(district.tax("county-income"), 0);
+  assert.equal(district.tax("city-income"), base.tax("city-income"));
+  s.homeOverrides = { home, year: 2026, cityEffectivePercentOfGross: 1 };
+  const municipal = complete(s, data);
+  assert.equal(municipal.tax("county-income"), base.tax("county-income"));
+  assert.equal(municipal.tax("city-income"), 1000.5);
+});
