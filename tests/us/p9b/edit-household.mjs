@@ -465,6 +465,53 @@ try {
       await page.selectOption("#us-destination", "");
       await star.waitFor({ state: "detached" });
 
+      // The service age can stay zero after the newborn residence exception ends.
+      const newborn = {
+        ...owner,
+        home: "US-ME",
+        homeOverrides: undefined,
+        household: {},
+        seniorResidence: "launch-2026",
+        filingUnit: {
+          ...family.filingUnit,
+          adults: [
+            { id: "adult-1", age: 36, eligibleSsn: true, grossAnnualWages: 65000 },
+            { id: "adult-2", age: 35, eligibleSsn: true, grossAnnualWages: 45000 },
+          ],
+          dependents: [
+            { ...family.filingUnit.dependents[0], id: "child-1", age: 0, monthsInHome: 4 },
+            { ...family.filingUnit.dependents[0], id: "child-2", age: 5 },
+          ],
+          dependentCare: {
+            persons: [
+              { personId: "child-1", ageAtCare: 0, netExpenses: 7000 },
+              { personId: "child-2", ageAtCare: 5, netExpenses: 100 },
+            ],
+          },
+        },
+      };
+      await open(newborn);
+      await page.selectOption("#us-topic", "Dependent care");
+      await star.fill("3000");
+      await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
+      const stale = draft();
+      assert.deepEqual(stale.filingUnit.meCareProviderExpenses, { regular: 4100, star5: 3000 });
+      await page.fill("#us-dependent-age-1", "1");
+      await page.keyboard.press("Tab");
+      const checkAgeEdit = async () => {
+        await total("$18,864");
+        assert.equal(draft().filingUnit.meCareProviderExpenses, undefined);
+        assert.equal(draft().filingUnit.dependentCare.persons[0].ageAtCare, 0);
+        assert.equal(await star.count(), 0);
+        await fits();
+      };
+      await checkAgeEdit();
+      await page.reload();
+      await checkAgeEdit();
+      stale.filingUnit.dependents[0].age = 1;
+      await open({ ...newborn, filingUnit: stale.filingUnit });
+      await checkAgeEdit();
+
       // #836 pension classifications survive a reload, including a federally penalty-free early payment.
       for (const [home, kind] of [
         ["US-AL", "military"],

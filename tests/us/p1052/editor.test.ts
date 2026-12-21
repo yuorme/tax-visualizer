@@ -3,6 +3,7 @@ import test from "node:test";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { profileScenario, resultFindings } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import {
@@ -13,6 +14,7 @@ import {
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { applyTopicPending, FieldError, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
+import { input as creditInput } from "../p6c-sc/helpers.ts";
 import preview from "../p736/states/ME/evidence.json" with { type: "json" };
 
 const data = loadYear(2026);
@@ -207,4 +209,69 @@ test("the split follows qualifying bills only, and disappears when the last reci
   syncDependentCareWithFilingUnit(previous, s.filingUnit);
   assert.equal(s.filingUnit.meCareProviderExpenses, undefined);
   assert.equal(editor(s).field, undefined);
+});
+
+test("turning one ends the newborn residence exception even when age during care stays zero", () => {
+  const s = example("mfj-child-care");
+  const unit = s.filingUnit;
+  delete unit.meCareProviderExpenses;
+  assert.ok(unit.dependentCare);
+  Object.assign(unit.dependents[0], { age: 0, monthsInHome: 4 });
+  unit.dependentCare.persons[0].ageAtCare = 0;
+  unit.dependentCare.persons[1].netExpenses = 100;
+  editor(s).enter("3000");
+  assert.deepEqual(unit.meCareProviderExpenses, { regular: 4100, star5: 3000 });
+  const previous = structuredClone(unit);
+  unit.dependents[0].age = 1;
+  const stale = structuredClone(s);
+  syncDependentCareWithFilingUnit(previous, unit);
+  assert.equal(unit.dependentCare.persons[0].ageAtCare, 0);
+  assert.equal(unit.meCareProviderExpenses, undefined);
+  for (const scenario of [s, stale]) {
+    const current = editor(scenario);
+    assert.equal(current.field, undefined);
+    assert.equal(current.tax.eligibleForRanking, true);
+    assert.ok(Math.abs(current.tax.netYearlyTax - 18863.8432) < 0.0001);
+  }
+  unit.meCareProviderExpenses = { regular: 0, star5: 100 };
+  const explicit = editor(s);
+  assert.equal(explicit.field, undefined);
+  assert.equal(explicit.tax.eligibleForRanking, true);
+  assert.ok(Math.abs(explicit.tax.netYearlyTax - 18854.8432) < 0.0001);
+});
+
+test("filed Maine lines combine the refund and usable offset before testing $15.00 and $15.01", () => {
+  const calculate = createStateCreditCalculator({ federalData: data.federal });
+  const program = "me-child-dependent-care";
+  for (const [paid, federal, tax, regular, maximum] of [
+    [150, 60, 1000, 15, 30],
+    [153, 61, 1000, 15, 31],
+    [5600, 1960, 5, 490, 505],
+    [5600, 1960, 5.01, 490, 505.01],
+  ]) {
+    const input = creditInput(
+      { id: "filed", jurisdiction: "US-ME", income: 75000, tax, programs: [program], expected: {}, net: 0 },
+      data,
+    );
+    assert.equal(input.federal.pass, "final");
+    input.federal.lines.taxBeforeCredits = 2000;
+    input.federal.lines.additionalLines = { dependentCareCredit: federal, careNetExpenses: paid };
+    const blank = calculate(input);
+    if (maximum - regular > 15) {
+      assert.equal(blank.status, "incomplete");
+      assert.equal(blank.gaps[0].path, program);
+    } else {
+      assert.equal(blank.status, "complete");
+      assert.equal(blank.value.netIncomeTax, tax - regular);
+    }
+    for (const [star5, award] of [
+      [0, regular],
+      [paid, maximum],
+    ]) {
+      input.filingUnit.meCareProviderExpenses = { regular: paid - star5, star5 };
+      const entered = calculate(input);
+      assert.equal(entered.status, "complete");
+      assert.equal(entered.value.returnLines[`credit:${program}:applied`], award);
+    }
+  }
 });

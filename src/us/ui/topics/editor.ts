@@ -752,6 +752,11 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     }
     lastYear = s.year;
     if (estimate) {
+      if (estimate.clearStaleMeCare && s.filingUnit.meCareProviderExpenses) {
+        delete s.filingUnit.meCareProviderExpenses;
+        // Commit the repaired link after the current worker reply finishes rendering.
+        queueMicrotask(update);
+      }
       okRelief = estimate.okRelief;
       meCare = estimate.meCare;
       federalLimits = estimate.federalLimits;

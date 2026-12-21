@@ -1,3 +1,4 @@
+import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
 import type { FilingUnit } from "../../../../../contracts/household.ts";
 import { netCareExpense, section21Persons } from "../../../../federal/care.ts";
 import { type Fields, program } from "../../../../federal/parameters.ts";
@@ -191,6 +192,22 @@ function childCredit(env: CreditEnvironment, params: Fields, refundable: boolean
   const lower = component(least.minimum);
   if (lower === component(most.maximum)) return { amount: lower };
   const missingFederal = leastFederal !== mostFederal;
+  // With filed line 2(d) and a fixed federal award, only the provider split
+  // varies. Measure the refund and usable offset together. Household returns
+  // instead replay both deduction passes, including the federal SALT effect.
+  if (
+    !missingFederal &&
+    env.input.federalCareSource !== "household" &&
+    federalLines(env.input).additionalLines.careNetExpenses !== undefined
+  ) {
+    const limit = decimalSum(cap, env.input.schedule.taxBeforeCredits);
+    const spread = decimalSum(Math.min(most.maximum, limit), -Math.min(least.minimum, limit));
+    if (spread <= materiality.annualTaxUsd)
+      return {
+        amount: lower,
+        assumption: "Maine assumes regular care when the provider split cannot materially change yearly tax.",
+      };
+  }
   return {
     amount: lower,
     unresolvedEntitlement: {

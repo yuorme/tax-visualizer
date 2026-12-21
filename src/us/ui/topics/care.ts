@@ -351,8 +351,14 @@ export function syncDependentCareWithFilingUnit(previous: FilingUnit, next: Fili
     next.meCareProviderExpenses &&
     (updatedPersons.length !== care.persons.length ||
       updatedPersons.some((person, i) => {
-        const months = (unit: FilingUnit) => unit.dependents.find(d => d.id === person.personId)?.monthsInHome;
-        return person !== care.persons[i] || months(previous) !== months(next);
+        const before = previous.dependents.find(d => d.id === person.personId);
+        const after = next.dependents.find(d => d.id === person.personId);
+        // Form 2441 residence can change at the first birthday even with the same service age.
+        return (
+          person !== care.persons[i] ||
+          before?.monthsInHome !== after?.monthsInHome ||
+          (person.residenceTestMet === undefined && (before?.age === 0) !== (after?.age === 0))
+        );
       }))
   )
     delete next.meCareProviderExpenses;
