@@ -24,8 +24,9 @@ form and instructions against each result.
   The [US-only definition and $15 rule](#pre-launch-us-until-640) govern.
 - Where the form rounds. Test an exact half reachable with whole-dollar inputs, including floating-point intermediates.
 
-Before opening the PR, hand-compute golden expectations from the forms. Put one worked calculation per affected
-state in the verification note, with the source lines, inputs, arithmetic and expected result.
+Before opening the PR, hand-compute golden expectations from the forms, subject to the
+[statute precedence rule](coder.md#statute-precedence). Put one worked calculation per affected state in the
+verification note, with the source lines, inputs, arithmetic and expected result.
 Run your own mutation sweep in scratch space. Introduce plausible errors in the changed rules one at a time and
 run the affected tests. Add coverage for reachable survivors, restore the correct code and rerun the tests.
 
