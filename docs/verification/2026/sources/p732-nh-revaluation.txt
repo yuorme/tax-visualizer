@@ -1,0 +1,91 @@
+Title: Manchester Board of Assessors, 2026 revaluation, December 15 packet
+URL: https://manchesternh.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5491,plainText=false)
+Fetched: 2026-12-20
+SHA-256 of the original: 4ca05a78299217f8f0ff47f58b9266fead96645f16534ec7961e82e4269192ee
+Publication date modified: 2026-12-15
+PDF pages: 11,20-21 of 318
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 11 of 318 ---
+
+City of Manchester · Board of Assessors · 2026 Revaluation
+By 2025, assessments were only 65% of market value
+65.8% 64.8% 62.3% 59.8%
+64.8%
+0%
+25%
+50%
+75%
+100%
+Single family Condos 2–4 family Apartments (5+) All sales
+Median assessment-to-sale ratio, 2025 (NH DRA)
+64.8%
+Manchester's 2025 median ratio, measured
+by the NH Department of Revenue
+Administration from 1,162 valid sales
+What that means: a home assessed at
+$300,000 was typically selling for about
+$463,000.
+Source: NH DRA 2025 Final Ratio Study Summary (sales 10/1/2024–9/30/2025). Commercial not shown: too few sales (28) for a reliable figure on its own; those sales are included in All sales.
+3Page 11 of 318
+
+--- PDF page 20 of 318 ---
+
+City of Manchester · Board of Assessors · 2026 Revaluation
+Among the lowest tax rates of NH's largest communities
+$13.47
+$14.36
+$15.08
+$15.28
+$15.66
+$18.05
+$18.43
+$18.95
+$20.68
+Tax rate not set as of 12/9
+Salem
+Manchester
+Merrimack
+Londonderry
+Rochester
+Hudson
+Nashua
+Derry
+Concord
+Dover
+2026 tax rate per $1,000 of assessed value
+NH's ten largest communities (2020 Census); Dover's 2026 rate had not been set as of Dec. 9, 2026. Tax rates: NH DRA Completed Public Tax Rates 2026 (as of Dec. 4, 2026); Rochester's $15.66 was set after that list.
+Manchester, Concord, Derry, Merrimack and Salem revalued for 2026 and assess at full market value; the others assess below market, so their rates are not directly comparable.
+12Page 20 of 318
+
+--- PDF page 21 of 318 ---
+
+City of Manchester · Board of Assessors · 2026 Revaluation
+2026 values meet IAAO standards
+Measure IAAO standard All property
+969 sales
+Single family (1010)
+499 sales
+Median ratio
+Are values at market? 90% to 110% 99.0% ✓ 98.6% ✓
+COD
+Are similar properties valued alike?
+15.0 or less for single-
+family homes 7.1 ✓ 7.1 ✓
+PRD
+Are low- and high-value properties
+treated alike?
+0.98 to 1.03 1.00 ✓ 1.01 ✓
+Manchester revaluations
+All property
+Year Median COD PRD
+2001 90.5 12.4 1.01
+2006 96.0 6.9 1.00
+2011 101.5 9.6 1.02
+2016 96.8 7.8 1.02
+2021 96.1 9.2 1.01
+2026 99.0 7.1 1.00
+2026: City ratio study of 969 qualified sales (sale codes 00–04), Oct. 1, 2025–August 1, 2026, against final 2026 values; no outliers removed. 2001–2021: NH DRA equalization studies. Standards: IAAO Standard on
+Ratio Studies (2013), the current standard; its COD limits for other property types range from 15.0 to 25.0.
+13Page 21 of 318
