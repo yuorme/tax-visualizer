@@ -42,6 +42,19 @@ per host may reclaim stale slots after rechecking that the recorded PID and its 
 
 ## Dispatching agy
 
+Set `--print-timeout 2h` or longer. Keep the [host slot](#local-validation) wait and checks in the foreground
+within the agy session so it waits for their exit status. Include slot contention in the time allowance.
+
 Give the agent a writable scratch directory and a focused diff or file list. Use single commands and inspect
 denials when output is empty. Keep the original evidence accessible. After a denied tool call, confirm access
 with a small probe after the [access block](orchestrator.md) is cleared and before retrying the job.
+
+## Worktree lifecycle
+
+Lock each worktree you create while its agent is active (`git worktree lock <path>`). After the final report
+and process exit, unlock it and run `npm run worktree:cleanup -- --apply <path>` from outside it, including reviewer
+checkouts (except `rev-codex`) and PRs awaiting `needs-human` merge. Keep unfinished work; recreate a checkout for
+follow-ups. At session start, inspect leftover worktrees and clean only confirmed finished ones (except `rev-codex`),
+and check `gh pr list --json number,isDraft,headRefOid,updatedAt,comments` for pull requests missing any required
+current-head verdict comment (both in a pair) and drafts untouched for a day; act on or report each.
+See [Worktree lifecycle](../../README.md#worktree-lifecycle). Follow AGENTS.md and [merge procedures](merge.md).
