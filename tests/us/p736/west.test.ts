@@ -1,10 +1,23 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { controlProfiles, launchCases } from "../../../scripts/us/acceptance/cases.ts";
-import { acceptsRun, comparisons, readTable, tolerance } from "../../../scripts/us/acceptance/compare.ts";
+import {
+  acceptsRun,
+  captures,
+  comparisons,
+  readTable,
+  selected,
+  tolerance,
+} from "../../../scripts/us/acceptance/compare.ts";
 import { westHandStates } from "../../../scripts/us/acceptance/scope.ts";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 
-const cases = [...launchCases(westHandStates, controlProfiles())].filter(run => westHandStates.has(run.input.state));
+const data = productionYear(2026);
+const base = captures();
+const westBase = selected(base, westHandStates);
+const cases = [...launchCases(westHandStates, controlProfiles(), data)].filter(run =>
+  westHandStates.has(run.input.state),
+);
 
 test("live West acceptance applies only the reviewed Arizona care corrections", () => {
   const passes: Record<string, number> = {};
@@ -18,10 +31,12 @@ test("live West acceptance applies only the reviewed Arizona care corrections", 
 
 function fixture(id: string) {
   const sample = cases.find(({ input }) => [input.state, input.profile, input.tenure].join("/") === id);
-  const row = readTable("policyengine").get(id);
-  const sheet = readTable("hand").get(id);
-  const west = readTable("west-policyengine");
-  assert.ok(sample && row && sheet);
+  const oracleRow = westBase.oracle.get(id);
+  const sheetRow = westBase.hand.get(id);
+  const west = westBase.supplement;
+  assert.ok(sample && oracleRow && sheetRow);
+  const row = { ...oracleRow };
+  const sheet = { ...sheetRow };
   const compare = (cells = sheet, household = sample) => {
     const run = comparisons(new Map([[id, row]]), new Map([[id, cells]]), [household], west).next().value;
     assert.ok(run);
@@ -31,8 +46,7 @@ function fixture(id: string) {
 }
 
 test("West worksheets price every launch case and retain known discrepancies", () => {
-  const westOnly = (table: string) => new Map([...readTable(table)].filter(([, row]) => westHandStates.has(row.state)));
-  const hand = westOnly("hand");
+  const hand = new Map(westBase.hand);
   const pending = hand.get("NM/mfj-eitc-two-children/owner");
   assert.ok(pending);
   assert.equal(pending["nm-county-low-income-property-rebate"], "");
@@ -60,7 +74,7 @@ test("West worksheets price every launch case and retain known discrepancies", (
   assert.equal(hand.get("CA/mfj-senior-retired/owner")?.sales, "1202.8000");
   assert.equal(hand.get("HI/single/owner")?.["hi-temporary-disability"], "295.5000");
 
-  const results = [...comparisons(westOnly("policyengine"), hand, cases)];
+  const results = [...comparisons(new Map(westBase.oracle), hand, cases, westBase.supplement)];
   const passes: Record<string, number> = {};
   for (const run of results) {
     const { id, state, profile, handDifferences } = run;
