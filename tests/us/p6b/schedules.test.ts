@@ -6,13 +6,14 @@ import test from "node:test";
 import { parse } from "yaml";
 import type { StateFilingStatus } from "../../../src/us/contracts/values.ts";
 import { bracketTax, number, rate, rows } from "../../../src/us/engine/state/schedules/parameters.ts";
-import { calculator, data, type Fixture, inputFor, near, pilot, programs, read } from "./helpers.ts";
+import { calculator, data, type Fixture, inputFor, near, pilotYear, programs, read } from "./helpers.ts";
 
 const originalGolden: { year: number; cases: Fixture[] } = read("golden.json");
 const round2Golden: { year: number; cases: Fixture[] } = read("round2-golden.json");
 const round3Golden: { year: number; cases: Fixture[] } = read("round3-golden.json");
 const round4Golden: { year: number; cases: Fixture[] } = read("round4-golden.json");
 const roundingGolden: { cases: Fixture[] } = read("schedule-rounding-golden.json");
+const pilot = pilotYear();
 const golden = {
   year: originalGolden.year,
   cases: [

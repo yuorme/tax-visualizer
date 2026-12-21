@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
+import { parameterYear } from "../../../scripts/us/test-fixtures/parameter-year.ts";
 import type { Parameter, ProgramSet } from "../../../src/us/data/schema.ts";
-import { year } from "./parameters.ts";
 
 export function pilotColumn(code: string) {
-  const column = year.jurisdictions.find(j => j.jurisdiction === `US-${code}`);
+  const column = parameterYear().jurisdictions.find(j => j.jurisdiction === `US-${code}`);
   assert.ok(column, `missing pilot jurisdiction ${code}`);
   return column;
 }
