@@ -699,7 +699,7 @@ export function guardedPreview(state: string, ctx: Context) {
   if (launch.acceptance.verifiedJurisdictions.includes(code)) guardLiveHolds(ctx, result);
   assert.deepEqual(result.blockers, status.launchBlockers);
   const holds = status.jurisdictions[code].blockers.filter(b => b.check !== "acceptance");
-  // A staged provider statement can resolve a live hold. Oregon's editor hold remains.
+  // Worksheet approval cannot clear the ME or OR editor holds.
   const pending = launch.acceptance.verifiedJurisdictions.includes(code)
     ? []
     : [
@@ -711,7 +711,19 @@ export function guardedPreview(state: string, ctx: Context) {
           profiles: ["every launch profile"],
         },
       ];
-  assert.deepEqual(result.status.blockers, [...pending, ...(state === "OR" ? holds : [])], code);
+  assert.deepEqual(result.status.blockers, [...pending, ...(state === "OR" || state === "ME" ? holds : [])], code);
+  if (state === "ME" || state === "OR") {
+    assert.equal(holds.length, 1, code);
+    assert.equal(holds[0].check, "editable-inputs", code);
+    assert.deepEqual(holds[0].issues, [state === "ME" ? 1052 : 906], code);
+    assert.equal(
+      holds[0].reason,
+      state === "ME"
+        ? "The care editor cannot split Maine expenses between regular and Star 5 providers (#1052)."
+        : "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).",
+      code,
+    );
+  }
   const keys = [...base.oracle.keys()].sort();
   assert.equal(keys.length, 30);
   assert.deepEqual(runs.map(r => r.id).sort(), keys);
@@ -727,13 +739,22 @@ export function guardedPreview(state: string, ctx: Context) {
     const run = runs.find(r => r.id === id);
     assert.ok(pe && hand && run, id);
     guardInput(sample, pe, true);
+    if (state === "ME" && filingUnit.meCareProviderExpenses)
+      for (const view of ["home", "column:US-MD"])
+        expectedHolds.push({
+          check: "editable-inputs",
+          profile: `${profile}/${tenure}`,
+          view,
+          path: "filingUnit.meCareProviderExpenses",
+          reason: "The care editor cannot split Maine expenses between regular and Star 5 providers (#1052).",
+        });
     if (state === "OR" && filingUnit.adults.some(a => a.grossAnnualWages > 0))
       expectedHolds.push({
         check: "editable-inputs",
         profile: `${profile}/${tenure}`,
         view: "home",
         path: "orWbfHours",
-        reason: "The US editor cannot enter Oregon WBF assessable hours or confirm flat reporting per worker (#1015).",
+        reason: "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).",
       });
     const control = scoreCase(sample, tables, { ...evidence, findings: [] });
     guardRun(run, hand, control, sample, tables, evidence);
