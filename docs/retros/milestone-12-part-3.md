@@ -1,5 +1,14 @@
 # Milestone 12 retro, part 3 · December 18–21, 2026
 
+**Through Window 4, 29 counted PRs took 49 review rounds and 16,205,074 tokens** after reconciling
+quota-router with session readings. Six other merges were Markdown-only. The median required check was
+**16m02s**, two seconds faster than part 2. The slowest was #1021 at 24m49s. Feature shard 1 had the
+highest job median at 14m52s. Across 18 heads before #1046 and 11 using the new shards, the median fell
+from 17m19s to 9m05s. Wave 3 brought publication to 42/51. The [Window 4 update](#window-4)
+covers the seven merges after the draft opened.
+
+## Original reporting window through #1054
+
 **23 counted merges took 39 review rounds and 12,599,278 logged Codex tokens.** Seven cleared round one.
 Of the other 16, four won reviewer approval in round two, one needed a PR description correction and 11
 needed a final fix and replay. Wave 2 brought publication to 41 of 51 jurisdictions. Maine showed why even
@@ -12,7 +21,7 @@ Session end triggered this retro for `36ac3ed8` before the 25-merge cap. I used 
 [part 2](milestone-12-part-2.md) start at December 18, 17:31 UTC and this retro's start at December 21,
 05:49 UTC. GitHub's merged PR list and changed files give 28 merges through #1054, including #1011, #1014
 and #1016 from the previous handoff. Five were Markdown-only. Earlier work in this session through #1009
-belongs to prior retros. Open #1040 contributes review evidence only.
+belongs to prior retros. At this cutoff #1040 was open. Its merge counts in Window 4.
 
 ## Dispatch and approval
 
@@ -193,7 +202,7 @@ base refreshes with no intervening author edit. Two on #981 actually started bef
 The other four were later, including three on Complex #1009. These were mixed queue paths. The counts
 alone cannot establish the effect of refreshing one ordinary queued PR at a time.
 
-## Three process changes
+## First three process changes
 
 1. **Give CI breaches the next coder slot.** [Record each full run](../agents/retros.md#recording-ci-times)
    at merge, flag jobs over eight minutes and check the five-run median every dispatch round. Above ten minutes,
@@ -211,15 +220,152 @@ alone cannot establish the effect of refreshing one ordinary queued PR at a time
 3. **Separate statutory conflicts from silence.** Follow the statute over a conflicting worksheet. When
    the statute leaves the choice open, the orchestrator asks the user and records the alternatives and
    ruling in [published-vs-law.md](../published-vs-law.md). **For** — #1045 documents a $23 NYC difference.
-   In contrast, #1054 left eight NM cases unresolved with up to $235.69 at stake. The user chose wages
-   after §125 premiums for PIT-RC line 4. The engine used wages before premiums, so #914 needs an engine
-   correction. **Against** — asking delays sign-off and a user decision can be overtaken by agency guidance.
+   On #1054 the team left eight NM cases unresolved with up to $235.69 at stake. The user chose wages
+   after §125 premiums for PIT-RC line 4. The engine used wages before premiums until
+   #1067 corrected it. **Against** — asking delays sign-off and a user decision can be overtaken by agency guidance.
    Recording what was silent and whose interpretation was chosen makes the decision revisitable.
+
+## Window 4
+
+The session continued after compaction 3 on December 21. At the user's request this update covers the next seven merges
+through #1049 at 11:52 UTC, verified against GitHub at 11:58. **Six count toward the merge total.** #1060
+changed only Markdown. #1073 also changed seven text files and ran the shared suite. The original 23 and these
+six remain separate for the [retro cadence](../agents/retros.md#milestone-retros). The original trigger
+predates these merges, so they still count toward the next cutoff.
+
+### Window 4 dispatch and approval
+
+The same model key applies, with G for Gemini `gemini-4-neon` via agy. The table shows **quota-router job
+totals** with checker tokens separate. #1071 includes both the first Ohio investigation and the resumed
+collector. The asterisk marks a missing resume reading. O on #1060 denotes the orchestrator's final check.
+
+| Issue / PR | Class | Author | Review | Fixer | Rounds | Code | Review | Fix | Checker | Check |
+| --- | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| #736 / #1040 | C | AX | AH + AH → AH | AH | 2 | 487,499 | 509,849 | 176,721 | 0 | [9:09][1040] |
+| #1052 / #1056 | N | AH | AH → AH | AH | 2C | 202,432 | 232,475 | 132,921 | 11,490 | [8:48][1056] |
+| #1069 / #1073 | S | GM | AH | — | 1 | 270,281 | 57,230 | 0 | 0 | [8:56][1073] |
+| #914 / #1067 | E | AH | AH + AH → AH | AH | 2C | 275,379 | 431,020 | 257,814 | 14,857 | [8:20][1067] |
+| #420 / #1071 | D | AH → AM | AH | — | 1 | 73,846* | 101,739 | 0 | 0 | [23:59][1071] |
+| #1047 / #1049 | S | AM | AH → AH | AM | 2 | 88,060 | 112,103 | 17,919 | 0 | [18:06][1049] |
+| **Counted** | | | | | **10** | **1,397,497** | **1,444,416** | **585,375** | **26,347** | |
+| #669 / #1060 | S | GH | AH → AH | AM | 2O | 497,016 | 310,691 | 139,319 | 0 | Markdown |
+
+**Accounting.** The six rows total 3,453,635 logged tokens. Same-session readings put the work at
+**3,605,796**. #1071's session finished at 220,062, adding 146,216 missing from the ledger. Final readings
+also add 1,041 on #1040, 3,873 on #1056 and 1,031 on #1067. Separately, #1060's last fix logged the
+cumulative 76,491 after 62,828 had already been counted. Its actual increment was 13,663, bringing that
+PR to 884,198. The #1040 fix comment says xhigh, but the resumed session header says high. #1060's brief
+classified the work as Simple while the job ledger says `coder-normal`. The table uses the brief's class.
+
+### Findings and outcomes
+
+- **#1040 and #1056.** Round two approved Alabama alone, bringing publication to **42/51**. #1040 retained
+  Maine's evidence, restored all eight PA senior checks and corrected the Oregon hold. #1056 then cleared a
+  stale provider split after a child's birthday and combined the refund with the usable offset. Round two
+  found competing adult care used the same liability. After the fix, $15 exposure completed and $16 blocked.
+  All 16 tests passed. The checker flagged 26 files including a base merge. The orchestrator verified that
+  the PR itself changed 13 files and no goldens or publication files.
+- **#1060 and #1073.** The guidance survey reached 23 entries including NYC and the separate categories.
+  Astra caught factual errors before reuse in a public article. The federal §68 example belonged under
+  estimated payments, with a +$1.12 impact before rounding. Minnesota needed the licensed parent and
+  enrollment assumptions, and a hypothetical $600 restriction moved to candidates. The second fix linked
+  #1061–#1066, repaired the §6012 link and removed an unsupported year. #1073 passed in one round with
+  seven verified sources. Nunavut returned HTTP 403 and the seven index rows remained outstanding.
+- **#1067.** The user chose wages after §125 premiums for NM PIT-RC line 4. The engine and evidence now
+  agree on 30/30 cases. Four live $960 care gaps under #669 still keep #914 open. The paired findings and
+  second-round fix are below.
+- **#1071.** Ohio's 924 municipalities and 153 workplace schedules passed data-only review. #1050 still
+  needs to wire the statutory bases into default homes. #1072 tracks credit ordering, Oakwood matches,
+  a citation and a district boundary. The collector's first stop prevented premature sign-off.
+- **#1049.** The initial plan put another editor test on an overloaded browser shard. Round two verified
+  the revised weights against three main runs. The slowest planned shard fell from 394.8s to 362.7s.
+  The estimated **32.1s** saving assumes equal starts. The final PR run took 18m06s.
+
+No new post-merge tax defect was confirmed in these seven PRs by the update. The unresolved items above
+were known at review. #1049 had only six minutes of observation.
+
+### What the second reviewer added
+
+On [#1067](https://github.com/yuorme/tax-visualizer/pull/1067), both blind Astra high arms of
+`astra-pair-02` blocked `96ef78a9`. Each independently verified 20 changed golden expectations, then found
+two different blockers. Arm A found that a missing PIT-CG statement suppressed a result with only $6 at
+stake and that a mutation dropping a confirmed $320 award survived. Arm B found a +$21 combined pension
+and care error and a hold at exactly $15. The first fix resolved all four. Round two found another $25
+exposure when wages were zero. The final fix combined pension and county uncertainty and corrected the
+missing-facts message. Astra low confirmed all 58 tests passed.
+
+This was the third example in the handoff after #1033 and #1040 where a single arm could miss a blocker.
+On #1067 either arm alone would have missed two of four. The earlier Maine reviews differed in what they
+caught and how they voted, so the 50% figure applies only to #1067.
+
+### Test-suite audit and performance
+
+Astra high's read-only audit used 194,585 tokens outside the merge totals. It traced the cost to repeated
+setup in a suite of 363 Node files. The [baseline run](https://github.com/yuorme/tax-visualizer/actions/runs/50737568330)
+used 105.2 parallel runner-minutes, 60.0 in Node and 44.3 in browsers. A browser shard finished last.
+US-only PRs already skip three Canadian smoke jobs but run all five numbered feature shards. The follow-ups
+were #1057 for private year fixtures, #1058 for proving browser inputs unchanged on evidence-only PRs and
+#1059 for sharing acceptance setup while preserving both independent replays.
+
+On open [#1068](https://github.com/yuorme/tax-visualizer/pull/1068), #1057's first version cut Node
+runner-minutes from 56.4 to 49.7 but leaked mutations through six paths. Frozen getters stopped all six.
+The [second review](https://github.com/yuorme/tax-visualizer/pull/1068#issuecomment-7910469431) measured
+60.3 runner-minutes, **7.7% above the 56.0 median of ten US-only runs**. Comparing it with nine main
+runs at 64.3 would have reversed the conclusion because main includes Canada. In three local trials of eight
+West Virginia probes, private V8 copies took a median 2.47s against 9.68s with getters. That nearly fourfold
+local improvement still needed a comparable CI run.
+
+### Routing and interruptions
+
+The user assigned two Gemini and two Codex coder slots, with Gemini for Simple and Normal work and Astra
+for reviews. Neon high wrote #1060 and Neon medium wrote #1073. All 14 verdicts on these seven PRs used Astra high.
+The notes report a Gemini fixer routing gap. The inspected routing table lists Neon high for `fixer`, and
+the ledger records a Neon fix for open #1074. The candidate was available by the time of this update.
+
+The orchestrator counted the #1056 fixer separately from four active coders, briefly reaching five, then
+skipped the next refill. A checker also ran on Astra low despite a Helium plan. The notes do not give a
+duration for either slip. On #1058 a Neon job waited for a host slot, retried after a sandbox failure and
+timed out at 85 minutes. Its background check was running by then. The resume specified foreground checks.
+
+### Final heads and merge queue
+
+Across six heads the median was **9m02.5s**. The slowest job by median was `e2e-features-4` at 7m12.5s.
+The last five had an 8m56s median. #1040 and #1056 ran in 9m09s and 8m48s on their PRs. The corresponding
+main runs took [12m29s](https://github.com/yuorme/tax-visualizer/actions/runs/50748405724) and
+[10m47s](https://github.com/yuorme/tax-visualizer/actions/runs/50758334964).
+On the first, feature shard 2 started 4m52s late. On the second, feature shard 3 ran for 9m30s and
+`check` took 50s. Slow starts explain only part of the delay.
+
+Two or three approved branches fell behind after a merge. #1071 and #1049 refreshed within two seconds
+of one another at 10:11 UTC and again at 11:05. Their six updates produced two final successes, three
+superseded successes ([20m55s](https://github.com/yuorme/tax-visualizer/actions/runs/50777633261),
+[26m46s](https://github.com/yuorme/tax-visualizer/actions/runs/50777639014) and
+[21m41s](https://github.com/yuorme/tax-visualizer/actions/runs/50786624963)) and one cancellation.
+#1071 waited 1h53m from approval to merge. Its last feature shard started 16m02s into a 23m59s run.
+#1049 waited 2h07m from approval to merge.
+Its last refresh followed #1071's merge. These waits overlap. #1060 spent 39 minutes between
+orchestrator approval and merge. No other blocking interval was isolated.
+
+### Three additional changes requested for Window 4
+
+1. **Compare like workloads.** [Record the median](../agents/retros.md#recording-ci-times) for matching
+   test scope and inventory, including after fixes. On #1068 this exposed a 7.7% regression. Against that,
+   small samples and changing inventories can confound comparisons. Report the sample and elapsed time
+   alongside runner-minutes, and flag missing controls.
+2. **Allow at least two hours for agy and keep checks in the foreground.** The
+   [dispatch rule](../agents/dispatch.md#dispatching-agy) addresses #1058's 85-minute timeout during a
+   background check. A longer limit can also tie up a slot when a task hangs. Foreground execution keeps
+   the exit status visible, and the two-slot limit still applies.
+3. **Serialize ordinary branch refreshes.** The [queue rule](../agents/merge.md#merge-queue) already said
+   to refresh one PR. Recheck the queue after every merge before refreshing the next. Three successful runs
+   on #1049 and #1071 became obsolete. Serialization can delay a short PR behind a slow one, and these
+   observations cannot quantify its savings. Keep the existing escape for a failed, conflicting or stale head.
 
 ## Final-head job log
 
-Durations in seconds, with shards in numerical order. Static means `node-static`. Only #1046 also ran
-`e2e-features` (87), `e2e-desktop` (250) and `e2e-responsive` (218). Run links are in the dispatch table.
+Durations in seconds, with shards in numerical order. Static means `node-static`. The extra jobs
+`e2e-features`, `e2e-desktop` and `e2e-responsive` took 87, 250 and 218 on #1046, 89, 256 and 234 on
+#1073 and 83, 327 and 275 on #1049. Run links are in the two dispatch tables.
 
 | PR | Scope | Static | Node tests | Feature shards | Check | Longest job |
 | --- | ---: | ---: | --- | --- | ---: | --- |
@@ -246,6 +392,12 @@ Durations in seconds, with shards in numerical order. Static means `node-static`
 | #1051 | 12 | 47 | 378 256 291 254 404 278 363 278 250 292 249 | 358 356 360 343 465 | 5 | e2e-features-5 |
 | #1048 | 10 | 41 | 362 284 273 237 326 319 286 380 292 316 236 | 451 358 347 505 517 | 3 | e2e-features-5 |
 | #1054 | 11 | 47 | 364 249 295 277 267 321 357 284 335 413 344 | 375 420 365 399 366 | 4 | e2e-features-2 |
+| #1040 | 10 | 47 | 290 235 283 318 306 245 250 266 297 327 290 | 353 348 357 374 511 | 6 | e2e-features-5 |
+| #1056 | 15 | 44 | 389 218 271 199 275 315 266 265 337 434 342 | 358 327 428 496 486 | 3 | e2e-features-4 |
+| #1073 | 12 | 46 | 401 241 279 263 421 296 231 425 352 326 245 | 446 368 375 435 382 | 3 | e2e-features-1 |
+| #1067 | 15 | 59 | 202 208 227 222 407 345 303 377 349 302 232 | 367 440 344 429 465 | 6 | e2e-features-5 |
+| #1071 | 9 | 50 | 260 246 217 391 365 428 394 322 317 510 404 | 383 381 335 464 350 | 6 | node-tests-10 |
+| #1049 | 10 | 64 | 344 286 282 319 414 400 377 448 336 329 343 | 505 539 388 430 321 | 5 | e2e-features-2 |
 
 [1011]: https://github.com/yuorme/tax-visualizer/actions/runs/50349189292
 [1014]: https://github.com/yuorme/tax-visualizer/actions/runs/50399732927
@@ -270,3 +422,9 @@ Durations in seconds, with shards in numerical order. Static means `node-static`
 [1051]: https://github.com/yuorme/tax-visualizer/actions/runs/50727708720
 [1048]: https://github.com/yuorme/tax-visualizer/actions/runs/50731702068
 [1054]: https://github.com/yuorme/tax-visualizer/actions/runs/50736275549
+[1040]: https://github.com/yuorme/tax-visualizer/actions/runs/50743742678
+[1056]: https://github.com/yuorme/tax-visualizer/actions/runs/50756460462
+[1073]: https://github.com/yuorme/tax-visualizer/actions/runs/50777118878
+[1067]: https://github.com/yuorme/tax-visualizer/actions/runs/50784954480
+[1071]: https://github.com/yuorme/tax-visualizer/actions/runs/50787106097
+[1049]: https://github.com/yuorme/tax-visualizer/actions/runs/50791492493

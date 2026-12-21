@@ -34,3 +34,7 @@ Rules can cite their retro for reasoning. See [Claude Code's guidance](https://c
   free coder slot ahead of feature work. A slowdown affects every PR.
 - Also tell the user and track any single run more than 25% above the last retro's median, when available,
   in a new or existing issue. Either threshold breach can support a retro process change.
+- For test-infrastructure PRs, compare the candidate and each performance-sensitive fix with the median of
+  recent successful full runs of the same scope and comparable test inventory. Report run IDs, sample size,
+  total runner-minutes for the affected jobs and elapsed time through `check` separately. Explain queue delays
+  and any coverage differences. If no comparable sample exists, say so before claiming a saving.

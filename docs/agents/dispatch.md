@@ -42,6 +42,9 @@ per host may reclaim stale slots after rechecking that the recorded PID and its 
 
 ## Dispatching agy
 
+Set `--print-timeout 2h` or longer. Keep the [host slot](#local-validation) wait and checks in the foreground
+within the agy session so it waits for their exit status. Include slot contention in the time allowance.
+
 Give the agent a writable scratch directory and a focused diff or file list. Use single commands and inspect
 denials when output is empty. Keep the original evidence accessible. After a denied tool call, confirm access
 with a small probe after the [access block](orchestrator.md) is cleared and before retrying the job.
