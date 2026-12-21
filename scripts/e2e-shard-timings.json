@@ -1,11 +1,11 @@
 {
-  "tests/e2e/us/730/retirement-care.mjs": 156.3,
-  "tests/e2e/us/p12/pair-view.mjs": 73.1,
-  "tests/us/p2/legacy-link.mjs": 1.1,
-  "tests/us/p826/editor.mjs": 90.1,
-  "tests/us/p838/editor.mjs": 24.3,
-  "tests/us/p9a/switch-country.mjs": 27.9,
-  "tests/us/p9b/edit-household.mjs": 171.4,
-  "tests/us/p9c/edit-topics.mjs": 887.4,
-  "tests/us/p9d/select-region.mjs": 79.4
+  "tests/e2e/us/730/retirement-care.mjs": 156.8,
+  "tests/e2e/us/p12/pair-view.mjs": 75.7,
+  "tests/us/p2/legacy-link.mjs": 1.4,
+  "tests/us/p826/editor.mjs": 90.4,
+  "tests/us/p838/editor.mjs": 24.8,
+  "tests/us/p9a/switch-country.mjs": 31,
+  "tests/us/p9b/edit-household.mjs": 180.8,
+  "tests/us/p9c/edit-topics.mjs": 994.1,
+  "tests/us/p9d/select-region.mjs": 83.4
 }

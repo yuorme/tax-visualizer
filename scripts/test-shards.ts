@@ -1,6 +1,6 @@
 import { globSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
-import { basename, dirname, join, resolve, sep } from "node:path";
+import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import type { Readable } from "node:stream";
 import { finished } from "node:stream/promises";
 import { run } from "node:test";
@@ -210,13 +210,20 @@ if (import.meta.main) {
     throw new Error(`Usage: npm run test:shard -- <${shards}> [us | ca | shared], or npm run test:shard -- timings`);
   }
   const selected = discoverTests(process.cwd(), scope);
-  const shard = name === "all" ? undefined : planShards(selected)[shardNames.indexOf(name)];
+  const timings = readTimings();
+  const shard = name === "all" ? undefined : planShards(selected, timings)[shardNames.indexOf(name)];
   const files = shard?.files ?? selected;
+  for (const file of files) {
+    if (!timings.has(file)) console.warn(`::warning file=${file}::Missing timing. Run npm run test:shard -- timings`);
+  }
   const estimate = shard ? ` (${Math.round(shard.estimatedSeconds)}s of measured file time)` : "";
   console.log(`${scope}: ${files.length} test files in ${name}${estimate}`);
   if (files.length === 0) process.exit(0);
   const stream = run({ files, execArgv: ["--import", "tsx"], concurrency: true });
   stream.on("test:summary", summary => {
+    if (shard && summary.file && summary.success) {
+      console.log(`${(summary.duration_ms / 1000).toFixed(1)}s ${relative(process.cwd(), summary.file)}`);
+    }
     if (!summary.file && !summary.success) process.exitCode = 1;
   });
   stream.compose(spec).pipe(process.stdout);

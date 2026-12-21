@@ -271,6 +271,18 @@ test("test discovery matches the whole suite's recursive TypeScript test glob", 
   }
 });
 
+test("an untimed file still runs and the shard reports its missing weight and duration", t => {
+  const { root } = scratchRepository(t, {
+    "tests/new.test.ts": 'import { test } from "node:test"; test("new", () => {});',
+  });
+  const { NODE_TEST_CONTEXT: _, ...env } = process.env;
+  const script = join(root, "scripts/test-shards.ts");
+  const result = spawnSync(process.execPath, [script, shardNames[0]], { cwd: root, env, encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stderr, /::warning file=tests\/new\.test\.ts::Missing timing/);
+  assert.match(result.stdout, /\d+\.\ds tests\/new\.test\.ts/);
+});
+
 test("empty selections and unfilled shards skip without invoking Node test discovery", t => {
   const root = mkdtempSync(join(tmpdir(), "tax-test-shards-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
