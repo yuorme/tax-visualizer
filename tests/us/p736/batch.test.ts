@@ -141,7 +141,7 @@ for (const state of submitted()) {
     for (const { id } of result.runs) check(id);
     const detail = summary(result);
     assert.equal(detail.pass, 30, JSON.stringify(detail));
-    const editorHold = state === "OR" || state === "ME";
+    const editorHold = state === "OR";
     assert.equal(detail.otherBlockers, editorHold ? 1 : 0, JSON.stringify(result.status.blockers));
     if (state === "OR") assert.ok(result.status.blockers.some(b => b.path === "orWbfHours" && b.issues.includes(906)));
     assert.equal(result.passing, true, state);
@@ -154,43 +154,61 @@ for (const state of submitted()) {
   });
 }
 
-test("wave 3 verifies AL and ME with the reviewed rows and preserves every control observation", () => {
-  const states = new Set(["AL", "ME"]);
-  const { launch } = ctx;
-  assert.deepEqual(launch, withFacts(launch, readEvidence("ME")));
-  const runs = [...activeComparisons(launch, states, ctx.base, undefined, ctx.data)];
-  assert.deepEqual([...evidencedJurisdictions(launch, runs)].sort(), ["US-AL", "US-ME"]);
-  const ledger = report(runs, ctx.previous, states);
-  const saved = fs.readFileSync("docs/verification/2026/sources/p736-wave3-triage.csv", "utf8");
-  const staged = parseTable(saved);
-  assert.equal(staged.size, 60);
-  const changed = [];
-  for (const { id, state, digest } of runs) {
-    const row = required(staged.get(id));
-    assert.deepEqual(ctx.previous.get(id), row, id);
-    assert.equal(row.acceptance, "pass", id);
-    const before = required(controls.previous.get(id));
-    for (const field of Object.keys(row))
-      if (field.startsWith("control_")) assert.equal(row[field], before[field.slice(8)], `${id} ${field}`);
-    if (required(ctx.base.oracle.get(id)).digest !== digest) changed.push(id);
-    assert.ok(states.has(state));
-  }
-  assert.deepEqual(changed.sort(), [
-    "ME/hoh-child-care/owner",
-    "ME/hoh-child-care/renter",
-    "ME/mfj-child-care/owner",
-    "ME/mfj-child-care/renter",
-  ]);
-  const rows = csv(ledger)
-    .trimEnd()
-    .split("\n")
-    .filter((line, i) => !i || /^(AL|ME),/.test(line));
-  assert.equal(`${rows.join("\n")}\n`, saved);
-});
-
-test("Maine's reviewed digest cannot bypass the care editor hold", () => {
-  assert.throws(() => promote(ctx, new Map([["ME", readEvidence("ME").digest]])), /blocked ME/);
-});
+for (const [wave, codes, changedInputs] of [
+  [3, ["AL", "ME"], []],
+  [
+    4,
+    ["ME", "NH", "NM"],
+    [
+      "NH/hoh-child-care/owner",
+      "NH/hoh-eitc-two-children/owner",
+      "NH/mfj-eitc-two-children/owner",
+      "NH/single-eitc/owner",
+      "NM/hoh-eitc-two-children/owner",
+      "NM/hoh-eitc-two-children/renter",
+      "NM/mfj-eitc-two-children/owner",
+      "NM/mfj-eitc-two-children/renter",
+    ],
+  ],
+] as const) {
+  test(`wave ${wave} verifies ${codes.join(", ")} with the reviewed rows and preserves every control observation`, () => {
+    const states = new Set<string>(codes);
+    const { launch } = ctx;
+    for (const state of states) assert.deepEqual(launch, withFacts(launch, readEvidence(state)));
+    const runs = [...activeComparisons(launch, states, ctx.base, undefined, ctx.data)];
+    assert.deepEqual(
+      [...evidencedJurisdictions(launch, runs)].sort(),
+      codes.map(code => `US-${code}`),
+    );
+    const ledger = report(runs, ctx.previous, states);
+    const saved = fs.readFileSync(`docs/verification/2026/sources/p736-wave${wave}-triage.csv`, "utf8");
+    const staged = parseTable(saved);
+    assert.equal(staged.size, 30 * states.size);
+    const changed = [];
+    for (const { id, state, digest } of runs) {
+      const row = required(staged.get(id));
+      assert.deepEqual(ctx.previous.get(id), row, id);
+      assert.equal(row.acceptance, "pass", id);
+      const before = required(controls.previous.get(id));
+      for (const field of Object.keys(row))
+        if (field.startsWith("control_")) assert.equal(row[field], before[field.slice(8)], `${id} ${field}`);
+      if (required(ctx.base.oracle.get(id)).digest !== digest) changed.push(id);
+      assert.ok(states.has(state));
+    }
+    assert.deepEqual(changed.sort(), [
+      "ME/hoh-child-care/owner",
+      "ME/hoh-child-care/renter",
+      "ME/mfj-child-care/owner",
+      "ME/mfj-child-care/renter",
+      ...changedInputs,
+    ]);
+    const rows = csv(ledger)
+      .trimEnd()
+      .split("\n")
+      .filter((line, i) => !i || states.has(line.split(",")[0]));
+    assert.equal(`${rows.join("\n")}\n`, saved);
+  });
+}
 
 test("OR annual hours from the editor reproduce flat reporting on both returns while the publication hold remains", () => {
   const { result, cases, check, verify } = guardedPreview("OR", ctx);

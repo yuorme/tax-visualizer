@@ -20,14 +20,14 @@ const cases = [...launchCases(westHandStates, controlProfiles(), data)].filter(r
   westHandStates.has(run.input.state),
 );
 
-test("live West acceptance applies only the reviewed Arizona care corrections", () => {
+test("live West acceptance includes New Mexico PIT-RC and retains only the Arizona PE corrections", () => {
   const passes: Record<string, number> = {};
   for (const row of readTable("triage", "live").values()) {
     if (!westHandStates.has(row.state) || row.acceptance !== "pass") continue;
     if (row.outcome === "mismatch") assert.equal(row.finding, "az-dependent-care-ceiling");
     passes[row.state] = (passes[row.state] ?? 0) + 1;
   }
-  assert.deepEqual(passes, { AZ: 30, CA: 30, CO: 30, HI: 30, ID: 30, MT: 30, NM: 22, OR: 16, UT: 30 });
+  assert.deepEqual(passes, { AZ: 30, CA: 30, CO: 30, HI: 30, ID: 30, MT: 30, NM: 30, OR: 16, UT: 30 });
 });
 
 function fixture(id: string) {

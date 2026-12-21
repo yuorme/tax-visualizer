@@ -48,11 +48,9 @@ const submittedDigests: Record<string, string> = {
   ID: "d9e542c4b4cb42404ed6fdd287673481fb61687d32e59149945febd85ba2126d",
   IL: "1cf16d73152abb05ddbb529cba1df09b7867e0ef5c47f08636abb026e7337dfe",
   IN: "64e8d5e69b85099f5227b90f2eaf6f6a77d3460710c0616e442b27d337774bec",
-  ME: "5587d6d7e2869e27eff19591969e3010c9b39238884ded88dd4c1e3285f62708",
   MO: "3f30113ef60e8c2341ba6cfae554d72d15b085427f28cd0fe2e8d5f7cfe240b0",
   MT: "8d75399bfed62389c7f97d65e0d9fa26ebf6e3c6eadd7792b427d0a5942a253f",
   ND: "48dccbf3505dc7d0f89a7e8fd95ede5486fed6cfeb82c196ba9a9eb88a59bc43",
-  NM: "f2a347a50a0a4254ca5c7e413dd965d808cde22c45b9b4e5aa67cbe478e90bd3",
   NV: "f2836baffa29f4d61094e300c36771d160cf8d3c565d71d67917c79ebf83340a",
   OR: "461e44b379ec6fe562763321366d2be95a6540501a5c797fd4ed6f0b1788f5e5",
   SD: "983d10cbb6cb6b6fd687c25d628a4af93a45b94c7486cef6da05bff69266b728",
@@ -407,6 +405,7 @@ const requiredCoverage: Record<string, Record<string, number>> = {
   MS: { "<0.01": 536, deep: 8, equal: 244, exact: 214 },
   NC: { equal: 123, exact: 31 },
   NE: { "<0.001": 31, "<0.01": 118, deep: 10, equal: 219, exact: 84 },
+  NH: { "<0.0001": 82, "<=15": 30, deep: 31, exact: 6, equal: 110 },
   NJ: { deep: 12, equal: 52, exact: 19 },
   NM: { exact: 65, equal: 30 },
   NY: {
@@ -699,7 +698,7 @@ export function guardedPreview(state: string, ctx: Context) {
   if (launch.acceptance.verifiedJurisdictions.includes(code)) guardLiveHolds(ctx, result);
   assert.deepEqual(result.blockers, status.launchBlockers);
   const holds = status.jurisdictions[code].blockers.filter(b => b.check !== "acceptance");
-  // Worksheet approval cannot clear the ME or OR editor holds.
+  // Worksheet approval cannot clear the OR editor hold.
   const pending = launch.acceptance.verifiedJurisdictions.includes(code)
     ? []
     : [
@@ -711,16 +710,14 @@ export function guardedPreview(state: string, ctx: Context) {
           profiles: ["every launch profile"],
         },
       ];
-  assert.deepEqual(result.status.blockers, [...pending, ...(state === "OR" || state === "ME" ? holds : [])], code);
-  if (state === "ME" || state === "OR") {
+  assert.deepEqual(result.status.blockers, [...pending, ...(state === "OR" ? holds : [])], code);
+  if (state === "OR") {
     assert.equal(holds.length, 1, code);
     assert.equal(holds[0].check, "editable-inputs", code);
-    assert.deepEqual(holds[0].issues, [state === "ME" ? 1052 : 906], code);
+    assert.deepEqual(holds[0].issues, [906], code);
     assert.equal(
       holds[0].reason,
-      state === "ME"
-        ? "The care editor cannot split Maine expenses between regular and Star 5 providers (#1052)."
-        : "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).",
+      "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).",
       code,
     );
   }
@@ -739,15 +736,6 @@ export function guardedPreview(state: string, ctx: Context) {
     const run = runs.find(r => r.id === id);
     assert.ok(pe && hand && run, id);
     guardInput(sample, pe, true);
-    if (state === "ME" && filingUnit.meCareProviderExpenses)
-      for (const view of ["home", "column:US-MD"])
-        expectedHolds.push({
-          check: "editable-inputs",
-          profile: `${profile}/${tenure}`,
-          view,
-          path: "filingUnit.meCareProviderExpenses",
-          reason: "The care editor cannot split Maine expenses between regular and Star 5 providers (#1052).",
-        });
     if (state === "OR" && filingUnit.adults.some(a => a.grossAnnualWages > 0))
       expectedHolds.push({
         check: "editable-inputs",

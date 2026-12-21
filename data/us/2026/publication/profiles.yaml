@@ -55,7 +55,9 @@ acceptance:
     - US-NC
     - US-ND
     - US-NE
+    - US-NH
     - US-NJ
+    - US-NM
     - US-NV
     - US-NY
     - US-RI
@@ -77,7 +79,8 @@ replacedIssues:
 
 issueLinks:
   # Uncited blockers use "<jurisdiction>:<path>" or the path alone.
-  # Engine gaps whose fact no scenario field or editor control supplies.
+  # Missing working-age owner statements and PIT-CG nonclaims still block the negative controls.
+  US-NM:nm-child-day-care:914: 669
   US-NH:nh-low-moderate-property-relief: 732
   # With Ohio's local rates missing (#420), a household without wages shows $0 county and city lines that cite
   # no source, although Ohio school district tax on the traditional base reaches pension income.
@@ -210,6 +213,9 @@ editableInputs:
 
 # This preset includes the Nebraska Form PTC parcel and the documented state-specific claim assumptions.
 # Case facts use the NE Form 7203 certificates in p736-ks-ne.md and LA provider ratings in p736-ms-la.md.
+# NH owners below the cap assume full residential title in Manchester on April 1. See p736.md wave 4.
+# The net assessment and equalization ratio are estimates from p732.md (#732), only for these four statements.
+# NM two-child EITC households report no qualifying PIT-CG days or fees (p914-section125.md).
 # The four Oklahoma 538-S examples with income in range received neither EIC payment (p1023.md).
 # Representative senior parcels apply only to eligible older homeowners.
 profiles:
@@ -281,6 +287,16 @@ profiles:
       dependents: []
     household: {}
     caseFacts:
+      - jurisdiction: US-NH
+        tenure: owner
+        homeOverrides:
+          home: US-NH
+          year: 2026
+          nhHomesteadRelief:
+            assessedValueAfterExemptions: 487100
+            qualifyingHomesteadPercent: 100
+            equalizationRatio: 0.99
+            stateEducationTaxPerThousand: 0.99
       - jurisdiction: US-OK
         tenure: owner
         filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
@@ -385,6 +401,22 @@ profiles:
           child-1:
             neQualifyingCareProgram: false
             neParentOrLegalGuardian: true
+      - jurisdiction: US-NH
+        tenure: owner
+        homeOverrides:
+          home: US-NH
+          year: 2026
+          nhHomesteadRelief:
+            assessedValueAfterExemptions: 487100
+            qualifyingHomesteadPercent: 100
+            equalizationRatio: 0.99
+            stateEducationTaxPerThousand: 0.99
+      - jurisdiction: US-NM
+        tenure: owner
+        filingUnit: { nmPitRc: { qualifyingCare: {} } }
+      - jurisdiction: US-NM
+        tenure: renter
+        filingUnit: { nmPitRc: { qualifyingCare: {} } }
       - jurisdiction: US-OK
         tenure: owner
         filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
@@ -467,6 +499,16 @@ profiles:
           child-1:
             neQualifyingCareProgram: true
             neParentOrLegalGuardian: true
+      - jurisdiction: US-NH
+        tenure: owner
+        homeOverrides:
+          home: US-NH
+          year: 2026
+          nhHomesteadRelief:
+            assessedValueAfterExemptions: 487100
+            qualifyingHomesteadPercent: 100
+            equalizationRatio: 0.99
+            stateEducationTaxPerThousand: 0.99
       - jurisdiction: US-OK
         tenure: owner
         filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
@@ -720,6 +762,22 @@ profiles:
           child-1:
             neQualifyingCareProgram: false
             neParentOrLegalGuardian: true
+      - jurisdiction: US-NH
+        tenure: owner
+        homeOverrides:
+          home: US-NH
+          year: 2026
+          nhHomesteadRelief:
+            assessedValueAfterExemptions: 487100
+            qualifyingHomesteadPercent: 100
+            equalizationRatio: 0.99
+            stateEducationTaxPerThousand: 0.99
+      - jurisdiction: US-NM
+        tenure: owner
+        filingUnit: { nmPitRc: { qualifyingCare: {} } }
+      - jurisdiction: US-NM
+        tenure: renter
+        filingUnit: { nmPitRc: { qualifyingCare: {} } }
       - jurisdiction: US-OK
         tenure: owner
         filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }

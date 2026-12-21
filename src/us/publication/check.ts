@@ -59,9 +59,12 @@ export function profileScenario(
   tenure: Tenure,
   home: Jurisdiction,
   column = home,
+  towns?: UsYearData["nhDp8Towns"],
 ): UsScenario {
   const filingUnit = structuredClone(profile.filingUnit);
-  // A state return can also be a comparison column. A parcel or local entry is home-only.
+  // The DP-8 example is a named town assumption for publication only. Ordinary editor
+  // scenarios without the year's town lookup start with an unanswered parcel.
+  // Other parcel and local overrides stay at home.
   const claims =
     profile.caseFacts?.filter(
       f => !f.edit && f.tenure === tenure && (f.jurisdiction === home || f.jurisdiction === column),
@@ -76,7 +79,21 @@ export function profileScenario(
     for (const group of ["adults", "dependents"] as const)
       for (const person of filingUnit[group]) Object.assign(person, claim[group]?.[person.id]);
   }
+  const parcel = claims.find(f => f.jurisdiction === "US-NH")?.homeOverrides?.nhHomesteadRelief;
+  const town = parcel && towns?.find(t => t.id === "manchester");
+  if (
+    parcel &&
+    towns &&
+    (!town ||
+      town.equalizationRatio !== parcel.equalizationRatio ||
+      town.stateEducationTaxPerThousand !== parcel.stateEducationTaxPerThousand)
+  )
+    throw new Error("DP-8 fixture does not match the Manchester editor rates");
   const overrides = claims.find(f => f.jurisdiction === home)?.homeOverrides;
+  // parseScenario removes a duplicate home parcel when the cross-column answer is set.
+  // Without a lookup, leave just the DP-8 answer blank.
+  const homeEntries =
+    overrides?.nhHomesteadRelief && !towns ? { ...overrides, nhHomesteadRelief: undefined } : overrides;
   // The launch profiles declare local DC care payments for DC estimates. Federal care totals apply to every home.
   if (home !== "US-DC" && column !== "US-DC") {
     for (const child of filingUnit.dependents) delete child.dcChildCare;
@@ -113,14 +130,15 @@ export function profileScenario(
     filingUnit,
     tenure,
     ...(profile.seniorResidence && { seniorResidence: profile.seniorResidence }),
-    ...(overrides || (home === "US-KS" && tenure === "owner" && profile.ksPriorYearRefundAwarded !== undefined)
+    ...(parcel && town && { nhHomesteadRelief: { town: town.id, ...parcel } }),
+    ...(homeEntries || (home === "US-KS" && tenure === "owner" && profile.ksPriorYearRefundAwarded !== undefined)
       ? {
           homeOverrides: {
             home,
             year: taxYearSchema.value,
             ...(home === "US-KS" &&
               tenure === "owner" && { ksPriorYearRefundAwarded: profile.ksPriorYearRefundAwarded }),
-            ...overrides,
+            ...homeEntries,
           },
         }
       : {}),
@@ -335,14 +353,6 @@ export function checkJurisdiction(
     context: Omit<ResultContext, "sources" | "refundSources">,
   ) {
     runs.push({ ...label, home: scenario.home });
-    // The launch statements supply the split directly, bypassing the care editor in both views.
-    if (jurisdiction === "US-ME" && scenario.filingUnit.meCareProviderExpenses)
-      findings.push({
-        ...label,
-        check: "editable-inputs",
-        path: "filingUnit.meCareProviderExpenses",
-        reason: "The care editor cannot split Maine expenses between regular and Star 5 providers (#1052).",
-      });
     try {
       const calculation =
         label.view === "home" && clock
@@ -373,7 +383,7 @@ export function checkJurisdiction(
     for (const tenure of profile.tenures) {
       const name = `${profile.id}/${tenure}`;
       const context = { netRefundPossible: profile.netRefundPossible };
-      const home = profileScenario(profile, tenure, jurisdiction);
+      const home = profileScenario(profile, tenure, jurisdiction, jurisdiction, data.nhDp8Towns);
       // The editor accepts hours, but the launch checks still rely on the profile's flat reporting method.
       if (jurisdiction === "US-OR" && home.filingUnit.adults.some(a => a.grossAnnualWages > 0))
         findings.push({
@@ -386,7 +396,7 @@ export function checkJurisdiction(
       homeRuns.set(name, run(home, [column], { profile: name, view: "home" }, context));
       if (neighbour !== column)
         run(
-          profileScenario(profile, tenure, neighbour.jurisdiction, jurisdiction),
+          profileScenario(profile, tenure, neighbour.jurisdiction, jurisdiction, data.nhDp8Towns),
           [neighbour, column],
           { profile: name, view: `column:${neighbour.jurisdiction}` },
           context,
@@ -397,7 +407,7 @@ export function checkJurisdiction(
     const profile = launch.profiles.find(p => p.id === id);
     if (!profile) throw new Error(`Unknown editable-input profile ${id}`);
     for (const tenure of profile.tenures) {
-      const base = profileScenario(profile, tenure, jurisdiction);
+      const base = profileScenario(profile, tenure, jurisdiction, jurisdiction, data.nhDp8Towns);
       // Home entries must leave the other columns alone; the neighbour column shows whether they do.
       const columns = neighbour === column ? [column] : [column, neighbour];
       let unedited: Calculation | undefined;

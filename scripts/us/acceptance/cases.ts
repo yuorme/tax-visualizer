@@ -90,7 +90,7 @@ export function* launchCases(
     const locality = geography[state];
     for (const profile of launch.profiles) {
       for (const tenure of profile.tenures) {
-        const scenario = profileScenario(profile, tenure, column.jurisdiction);
+        const scenario = profileScenario(profile, tenure, column.jurisdiction, column.jurisdiction, data.nhDp8Towns);
         // Publication uses the original column and profile, including Vermont's full county distribution.
         const defaultResult = locality
           ? calculateHousehold(scenario, { ...data, jurisdictions: [column] }).results[0]

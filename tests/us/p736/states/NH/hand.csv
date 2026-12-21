@@ -1,0 +1,5 @@
+state,profile,tenure,sales,property,federal_gasoline,state_gasoline,county-income,city-income,nh-no-mandatory-worker-premium,nh-low-moderate-property-relief
+NH,single-eitc,owner,0.0000,6653.1332,82.9032,106.9902,0.0000,0.0000,0.0000,215.6200
+NH,hoh-eitc-two-children,owner,0.0000,6653.1332,82.9032,106.9902,0.0000,0.0000,0.0000,215.6200
+NH,hoh-child-care,owner,0.0000,6653.1332,82.9032,106.9902,0.0000,0.0000,0.0000,129.3700
+NH,mfj-eitc-two-children,owner,0.0000,6653.1332,165.8065,213.9805,0.0000,0.0000,0.0000,215.6200
