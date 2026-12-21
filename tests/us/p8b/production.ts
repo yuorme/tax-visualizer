@@ -1,4 +1,4 @@
-import "../fixture-metrics.ts";
+import "../../../scripts/us/test-fixtures/metrics.ts";
 import assert from "node:assert/strict";
 import { loadYear } from "../../../src/us/data/load.ts";
 
