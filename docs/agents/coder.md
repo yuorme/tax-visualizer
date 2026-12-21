@@ -61,7 +61,8 @@ When done:
   `Coder: Codex Sol (`<exact model ID>`), effort `xhigh`.` Once a pull request exists, push only after checking
   it's still open: `[ "$(gh pr view <branch> --json state --jq .state)" = OPEN ]`.
 - For pull requests that [need human merge](../../AGENTS.md#merging), use `gh pr create --draft`.
-  Leave the `needs-human` label to the orchestrator.
+  Add `--label needs-human` if the issue has that label or the PR makes significant layout changes.
+  The workflow labels PRs that touch human-merge paths.
 - After pushing a fix, report and stop. The orchestrator watches CI.
 - Report in about 250 words (up to about 600 for engine or rule changes and multi-file refactors). Lead with the
   result, pull request number, branch and commit hash, then deviations from the task and open questions. Details

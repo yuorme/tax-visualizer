@@ -4,16 +4,19 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { type TestContext, test } from "node:test";
+import { pathToFileURL } from "node:url";
 import { parse } from "yaml";
 
-const script = path.resolve(import.meta.dirname, "../scripts/needs-human.mjs");
 const workflowPath = path.resolve(import.meta.dirname, "../.github/workflows/needs-human.yml");
+const workflow = parse(fs.readFileSync(workflowPath, "utf8"));
+const [step] = workflow.jobs.label.steps;
+const addLabel = "api --silent --method POST repos/owner/repo/issues/42/labels -F labels[]=needs-human\n";
 
 function fixture(t: TestContext) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "tax-needs-human-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
-  const repo = path.join(root, "repo");
-  fs.mkdirSync(repo);
+  const repo = path.join(root, "owner/repo.git");
+  fs.mkdirSync(repo, { recursive: true });
   const git = (...args: string[]) =>
     execFileSync("git", args, { cwd: repo, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
   const write = (name: string, content = "changed\n") => {
@@ -26,36 +29,35 @@ function fixture(t: TestContext) {
     return git("rev-parse", "HEAD");
   };
   git("init", "--initial-branch=main");
+  git("config", "uploadpack.allowFilter", "true");
   git("config", "user.name", "Needs Human Test");
   git("config", "user.email", "test@example.invalid");
   write("README.md", "initial\n");
   write("docs/agents/existing.md", "initial\n");
   const base = commit("Initial");
-  const outputFile = path.join(root, "output.txt");
-  const runRaw = (args: string[], eventName = "", event?: unknown) => {
-    const eventFile = path.join(root, "event.json");
-    fs.writeFileSync(eventFile, JSON.stringify(event ?? {}));
-    fs.writeFileSync(outputFile, "");
-    return spawnSync(process.execPath, [script, ...args], {
-      cwd: repo,
+  // Run the actual step against a local remote. Record gh calls without accessing GitHub.
+  const runRaw = (baseSha: string, headSha: string) =>
+    spawnSync("bash", ["-eo", "pipefail", "-c", `gh() { echo "$*"; }\n${step.run}`], {
+      cwd: fs.mkdtempSync(path.join(root, "runner-")),
       encoding: "utf8",
       env: {
-        ...process.env,
-        GITHUB_EVENT_NAME: eventName,
-        GITHUB_EVENT_PATH: eventFile,
-        GITHUB_OUTPUT: outputFile,
+        PATH: process.env.PATH,
+        HOME: root,
+        GITHUB_SERVER_URL: pathToFileURL(root).href,
+        GITHUB_REPOSITORY: "owner/repo",
+        GH_TOKEN: "fixture",
+        PR_NUMBER: "42",
+        BASE_SHA: baseSha,
+        HEAD_SHA: headSha,
       },
     });
-  };
   const pr = (baseSha = base, headSha = git("rev-parse", "HEAD")) => {
-    const result = runRaw(["--event"], "pull_request", {
-      pull_request: { base: { sha: baseSha }, head: { sha: headSha } },
-    });
+    const result = runRaw(baseSha, headSha);
     assert.ifError(result.error);
     assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /^needed=(true|false)\n$/);
-    assert.equal(fs.readFileSync(outputFile, "utf8"), result.stdout);
-    return result.stdout.trim() === "needed=true";
+    if (!result.stdout) return false;
+    assert.equal(result.stdout, addLabel);
+    return true;
   };
   return { repo, git, write, commit, base, runRaw, pr };
 }
@@ -130,36 +132,51 @@ test("uses merge-base diff so unrelated base commits do not trigger needs-human"
   assert.equal(f.pr(newBase, head), false);
 });
 
-test("supports two-ref local mode and rejects invalid event inputs", t => {
+test("labels the original event after a revert, even beyond 5,000 long changed paths", t => {
   const f = fixture(t);
-  f.write("AGENTS.md");
-  const head = f.commit("Touch AGENTS.md");
-
-  const local = f.runRaw([f.base, head]);
-  assert.equal(local.status, 0, local.stderr);
-  assert.equal(local.stdout, "needed=true\n");
-
-  const wrongEvent = f.runRaw(["--event"], "push", { before: f.base, after: head });
-  assert.notEqual(wrongEvent.status, 0);
-
-  const missingSha = f.runRaw(["--event"], "pull_request", { pull_request: {} });
-  assert.notEqual(missingSha.status, 0);
+  // Populate the index directly so the fixture needs only one blob and no extra working files.
+  const blob = f.git("rev-parse", "HEAD:README.md");
+  const entries = Array.from({ length: 5000 }, (_, i) => `100644 ${blob}\t000/${"x".repeat(215)}${i}\n`);
+  execFileSync("git", ["update-index", "--index-info"], { cwd: f.repo, input: entries.join("") });
+  f.git("commit", "--quiet", "-m", "Unrelated files");
+  f.git("update-index", "--add", "--cacheinfo", `100644,${blob},CLAUDE.md`);
+  f.git("commit", "-m", "Touch CLAUDE.md");
+  const opened = f.git("rev-parse", "HEAD");
+  f.git("update-index", "--force-remove", "CLAUDE.md");
+  f.git("commit", "-m", "Revert CLAUDE.md");
+  assert.equal(f.pr(f.base, opened), true);
+  assert.equal(f.pr(), false);
 });
 
-test("needs-human workflow triggers on PR lifecycle, uses first-party tools, and never removes labels", () => {
-  const workflow = parse(fs.readFileSync(workflowPath, "utf8")) as {
-    on: { pull_request: { types: string[] } };
-    permissions: Record<string, string>;
-    jobs: Record<string, { steps: Array<{ uses?: string; run?: string }> }>;
-  };
-  assert.deepEqual(workflow.on.pull_request.types, ["opened", "synchronize", "reopened"]);
-  assert.equal(workflow.permissions.contents, "read");
-  assert.equal(workflow.permissions["pull-requests"], "write");
+test("a missing merge base fails the run without adding a label", t => {
+  const f = fixture(t);
+  f.git("checkout", "--orphan", "unrelated");
+  const result = f.runRaw(f.base, f.commit());
+  assert.ifError(result.error);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /no merge base/);
+  assert.equal(result.stdout, "");
+});
 
-  const steps = workflow.jobs.label.steps;
-  for (const step of steps) {
-    if (step.uses) assert.match(step.uses, /^actions\//, `unexpected third-party action: ${step.uses}`);
-    if (step.run) assert.doesNotMatch(step.run, /remove-label|DELETE/i);
-  }
-  assert.ok(steps.some(step => step.run?.includes("--add-label needs-human")));
+test("each target event runs independently with trusted bindings and no PR checkout", () => {
+  assert.deepEqual(workflow.on, { pull_request_target: { types: ["opened", "synchronize", "reopened"] } });
+  assert.deepEqual(workflow.permissions, { contents: "read", "pull-requests": "write" });
+  assert.equal(workflow.concurrency, undefined);
+  assert.deepEqual(Object.keys(workflow.jobs), ["label"]);
+  const job = workflow.jobs.label;
+  assert.equal(job.concurrency, undefined);
+  assert.equal(job.if, undefined);
+  assert.equal(job.steps.length, 1);
+  assert.equal(step.if, undefined);
+  assert.equal(step.uses, undefined);
+  assert.equal(step.shell, "bash");
+  assert.deepEqual(step.env, {
+    GH_TOKEN: `\${{ github.token }}`,
+    PR_NUMBER: `\${{ github.event.pull_request.number }}`,
+    BASE_SHA: `\${{ github.event.pull_request.base.sha }}`,
+    HEAD_SHA: `\${{ github.event.pull_request.head.sha }}`,
+  });
+  assert.match(step.run, /git init --bare/);
+  assert.match(step.run, /git diff --quiet --no-renames/);
+  assert.doesNotMatch(step.run, /\$\{\{|checkout|switch|--depth|--shallow/);
 });
