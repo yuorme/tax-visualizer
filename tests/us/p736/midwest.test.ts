@@ -14,7 +14,7 @@ import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { household, year } from "../p414-midwest/production.ts";
 import golden from "../p812/mi-city-golden.json" with { type: "json" };
 
-const launches = [...launchCases(midwestHandStates, controlProfiles())].filter(({ input }) =>
+const launches = [...launchCases(midwestHandStates, controlProfiles(), year)].filter(({ input }) =>
   midwestHandStates.has(input.state),
 );
 const midwest = (table: string) => new Map([...readTable(table)].filter(([, row]) => midwestHandStates.has(row.state)));

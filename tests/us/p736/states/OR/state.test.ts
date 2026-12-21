@@ -1,19 +1,20 @@
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { context } from "../../../../../scripts/us/acceptance/batch.ts";
 import {
   acceptsRun,
+  type Captures,
   captures,
   parseTable,
   type Row,
+  readTable,
   scoreCase,
   selected,
   tolerance,
 } from "../../../../../scripts/us/acceptance/compare.ts";
 import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence, withFacts } from "../../../../../scripts/us/acceptance/scope.ts";
+import { productionYear } from "../../../../../scripts/us/test-fixtures/production-year.ts";
 import { editorBlockers, editorSource } from "../../../../../scripts/us/verify-publication/editor.ts";
-import { loadYear } from "../../../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../../../src/us/engine/household.ts";
 import {
   checkJurisdiction,
@@ -27,13 +28,23 @@ import { jurisdictionStatus } from "../../../../../src/us/publication/status.ts"
 const assert: StateAssertions = stateAssertions("OR");
 
 const states = new Set(["OR"]);
+const ctx = {
+  data: productionYear(2026),
+  launch: loadProfiles(2026),
+  base: captures(),
+  previous: readTable("triage", "live"),
+};
 const {
   result: {
     tables: { hand },
   },
   cases,
-} = assert.preview(context());
-const base = selected(captures(), states);
+} = assert.preview(ctx);
+const base = selected(ctx.base, states);
+
+function withTableRow<T extends Captures>(tables: T, table: keyof Captures, id: string, replacement: Row): T {
+  return { ...tables, [table]: new Map(tables[table]).set(id, replacement) };
+}
 const full = readEvidence("OR");
 const supplement = parseTable(readFileSync(new URL("supplement.csv", import.meta.url), "utf8"));
 // Keep the regional net-only replay as a separate control. It shares Baker payroll.
@@ -47,9 +58,9 @@ const transit = "or-statewide-transit";
 const wbf = "or-workers-benefit-fund";
 
 test("OR stays withheld after acceptance pending worker edits and WBF propagation checks", () => {
-  const launch = withFacts(loadProfiles(2026), full);
+  const launch = withFacts(structuredClone(ctx.launch), full);
   launch.acceptance.verifiedJurisdictions.push("US-OR");
-  const check = checkJurisdiction(loadYear(2026), launch, "US-OR");
+  const check = checkJurisdiction(ctx.data, launch, "US-OR");
   const shared = editorBlockers(launch, editorSource());
   assert.deepEqual(shared, []);
   const status = jurisdictionStatus(check, launch, shared, new Set(["US-OR"]));
@@ -70,9 +81,9 @@ test("OR stays withheld after acceptance pending worker edits and WBF propagatio
 
 test("OR checks the signed total after each offered home edit in both tenures", () => {
   const home = "US-OR";
-  const data = loadYear(2026);
+  const data = ctx.data;
   const columns = { ...data, jurisdictions: data.jurisdictions.filter(j => [home, "US-CA"].includes(j.jurisdiction)) };
-  const { editableInputs, profiles } = loadProfiles(2026);
+  const { editableInputs, profiles } = ctx.launch;
   const differences: Record<string, number> = {};
   for (const profile of profiles.filter(p => editableInputs.profiles.includes(p.id))) {
     for (const tenure of profile.tenures) {
@@ -276,8 +287,7 @@ test("OR rejects a missing worker zero, a stale leave replacement and an indepen
     const sample = cases.find(s => s.input.profile === profile && s.input.tenure === "owner");
     const original = hand.get(id);
     assert.ok(sample && original);
-    const edited = new Map(hand).set(id, { ...original, [field]: value });
-    return scoreCase(sample, { ...base, hand: edited }, evidence);
+    return scoreCase(sample, withTableRow({ ...base, hand }, "hand", id, { ...original, [field]: value }), evidence);
   }
   assert.equal(acceptsRun(mutate("single-senior-retired", wbf, "")), false);
   assert.throws(() => mutate("mfj-no-children", "review-or-leave", "720.0000"), /empty PE replacement/);
@@ -290,8 +300,11 @@ test("OR rejects a missing worker zero, a stale leave replacement and an indepen
   const sample = cases.find(s => s.input.profile === "mfj-no-children" && s.input.tenure === "owner");
   const raw = base.oracle.get(id);
   assert.ok(sample && raw);
-  const oracle = new Map(base.oracle).set(id, { ...raw, or_employee_statewide_transit_tax: "132.5290" });
-  const changed = scoreCase(sample, { ...base, hand, oracle }, evidence);
+  const changed = scoreCase(
+    sample,
+    withTableRow({ ...base, hand }, "oracle", id, { ...raw, or_employee_statewide_transit_tax: "132.5290" }),
+    evidence,
+  );
   assert.ok(changed.comparable && assert.within(changed.comparable.statePayrollTax, 0, 0.01));
   assert.equal(changed.comparable.worstPayrollProgram, 20);
   assert.equal(acceptsRun(changed), false);
@@ -309,7 +322,7 @@ test("OR rejects offsetting $14 entries and missing zeros even when the signed s
     [minus]: (amount(original, minus) - 14).toFixed(4),
   });
   const reject = (replacement: Row) => {
-    const run = scoreCase(sample, { ...base, hand: new Map(hand).set(id, replacement), supplement }, full);
+    const run = scoreCase(sample, withTableRow({ ...base, hand, supplement }, "hand", id, replacement), full);
     assert.equal(acceptsRun(run), false);
   };
   for (const [plus, minus] of [

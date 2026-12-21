@@ -1,24 +1,69 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { context } from "../../../scripts/us/acceptance/batch.ts";
 import { launchCases } from "../../../scripts/us/acceptance/cases.ts";
-import { acceptsRun, evaluateState, type Row, scoreCase } from "../../../scripts/us/acceptance/compare.ts";
+import {
+  acceptsRun,
+  captures,
+  evaluateState,
+  type Row,
+  readTable,
+  scoreCase,
+} from "../../../scripts/us/acceptance/compare.ts";
 import { generateLines } from "../../../scripts/us/acceptance/generate-lines.ts";
 import { guardedPreview } from "../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../scripts/us/acceptance/scope.ts";
 import { worksheetLines } from "../../../scripts/us/acceptance/worksheet-credits.ts";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
+import { loadProfiles } from "../../../src/us/publication/load.ts";
 
-const ctx = context();
+type LaunchSample = ReturnType<typeof launchCases> extends Iterable<infer T> ? T : never;
 
-// Load the intact bundle once. Rescore copies directly, without any digest
+const ctx = {
+  data: productionYear(2026),
+  launch: loadProfiles(2026),
+  base: captures(),
+  previous: readTable("triage", "live"),
+};
+
+// Load each intact state bundle once. Rescore fresh copies directly, without any digest
 // or snapshot check that could reject a mutation for the wrong reason.
+const stateBundles = new Map<
+  string,
+  {
+    evidence: ReturnType<typeof readEvidence>;
+    tables: ReturnType<typeof evaluateState>["tables"];
+    launch: ReturnType<typeof evaluateState>["launch"];
+  }
+>();
+const caseCache = new Map<string, LaunchSample>();
+
+function stateBundle(state: string) {
+  let bundle = stateBundles.get(state);
+  if (!bundle) {
+    const evidence = readEvidence(state);
+    const { tables, launch } = evaluateState(evidence, ctx.launch, ctx.base, undefined, ctx.data);
+    bundle = { evidence, tables, launch };
+    stateBundles.set(state, bundle);
+  }
+  return bundle;
+}
+
 function fixture(id: string) {
   const [state, profile, tenure] = id.split("/");
-  const evidence = readEvidence(state);
-  const { tables, launch } = evaluateState(evidence, ctx.launch, ctx.base, undefined, ctx.data);
-  const sample = [...launchCases(new Set([state]), launch, ctx.data, true)].find(
-    c => c.input.profile === profile && c.input.tenure === tenure,
-  );
+  const { evidence, tables, launch } = stateBundle(state);
+  let pristine = caseCache.get(id);
+  if (!pristine) {
+    const target = launch.profiles.find(p => p.id === profile);
+    assert.ok(target, id);
+    const tenures = target.tenures.filter(t => t === tenure);
+    const [entry] = launchCases(new Set([state]), { ...launch, profiles: [{ ...target, tenures }] }, ctx.data, true);
+    assert.ok(entry, id);
+    pristine = entry;
+    const { input } = pristine;
+    assert.equal([input.state, input.profile, input.tenure].join("/"), id);
+    caseCache.set(id, pristine);
+  }
+  const sample = structuredClone(pristine);
   assert.ok(sample);
   const score = (entry = sample) => scoreCase(entry, tables, evidence);
   const baseline = score();
@@ -28,8 +73,7 @@ function fixture(id: string) {
     assert.ok(original);
     const copy = { ...original };
     edit(copy);
-    const rows = new Map(tables[table]).set(id, copy);
-    return scoreCase(sample, { ...tables, [table]: rows }, evidence);
+    return scoreCase(sample, { ...tables, [table]: new Map(tables[table]).set(id, copy) }, evidence);
   };
   return { sample, baseline, change, score, tables, evidence };
 }
