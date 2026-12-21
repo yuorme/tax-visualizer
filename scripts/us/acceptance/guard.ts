@@ -698,7 +698,7 @@ export function guardedPreview(state: string, ctx: Context) {
   if (launch.acceptance.verifiedJurisdictions.includes(code)) guardLiveHolds(ctx, result);
   assert.deepEqual(result.blockers, status.launchBlockers);
   const holds = status.jurisdictions[code].blockers.filter(b => b.check !== "acceptance");
-  // Worksheet approval cannot clear the OR editor hold.
+  // Worksheet approval cannot clear the NM or OR editor hold.
   const pending = launch.acceptance.verifiedJurisdictions.includes(code)
     ? []
     : [
@@ -710,14 +710,17 @@ export function guardedPreview(state: string, ctx: Context) {
           profiles: ["every launch profile"],
         },
       ];
-  assert.deepEqual(result.status.blockers, [...pending, ...(state === "OR" ? holds : [])], code);
-  if (state === "OR") {
+  const editorHold = state === "OR" || state === "NM";
+  assert.deepEqual(result.status.blockers, [...pending, ...(editorHold ? holds : [])], code);
+  if (editorHold) {
     assert.equal(holds.length, 1, code);
     assert.equal(holds[0].check, "editable-inputs", code);
-    assert.deepEqual(holds[0].issues, [906], code);
+    assert.deepEqual(holds[0].issues, [state === "NM" ? 1084 : 906], code);
     assert.equal(
       holds[0].reason,
-      "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).",
+      state === "NM"
+        ? "Working-age owners cannot answer the New Mexico rebate county question (#1084)."
+        : "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).",
       code,
     );
   }
@@ -736,6 +739,15 @@ export function guardedPreview(state: string, ctx: Context) {
     const run = runs.find(r => r.id === id);
     assert.ok(pe && hand && run, id);
     guardInput(sample, pe, true);
+    if (state === "NM" && tenure === "owner" && profile.includes("-eitc"))
+      for (const view of ["home", "column:US-NJ"])
+        expectedHolds.push({
+          check: "editable-inputs",
+          profile: `${profile}/${tenure}`,
+          view,
+          path: "filingUnit.nmRebateCounty",
+          reason: "Working-age owners cannot answer the New Mexico rebate county question (#1084).",
+        });
     if (state === "OR" && filingUnit.adults.some(a => a.grossAnnualWages > 0))
       expectedHolds.push({
         check: "editable-inputs",

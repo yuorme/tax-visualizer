@@ -353,6 +353,17 @@ export function checkJurisdiction(
     context: Omit<ResultContext, "sources" | "refundSources">,
   ) {
     runs.push({ ...label, home: scenario.home });
+    // The launch preset weights county relief. Working-age owners cannot enter their actual county.
+    if (
+      jurisdiction === "US-NM" &&
+      ["single-eitc/owner", "hoh-eitc-two-children/owner", "mfj-eitc-two-children/owner"].includes(label.profile)
+    )
+      findings.push({
+        ...label,
+        check: "editable-inputs",
+        path: "filingUnit.nmRebateCounty",
+        reason: "Working-age owners cannot answer the New Mexico rebate county question (#1084).",
+      });
     try {
       const calculation =
         label.view === "home" && clock

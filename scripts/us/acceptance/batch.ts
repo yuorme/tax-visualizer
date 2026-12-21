@@ -7,7 +7,7 @@ import { parseDocument } from "yaml";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import { checkJurisdiction, offered } from "../../../src/us/publication/check.ts";
-import { loadProfiles, profilesPath } from "../../../src/us/publication/load.ts";
+import { loadProfiles, loadStatus, profilesPath } from "../../../src/us/publication/load.ts";
 import { jurisdictionStatus } from "../../../src/us/publication/status.ts";
 import { editorBlockers, editorSource } from "../verify-publication/editor.ts";
 import { launchCases, selectStates } from "./cases.ts";
@@ -148,7 +148,16 @@ export function promote(ctx: Context, approvals: Map<string, string>, root = sta
   for (const code of launch.acceptance.verifiedJurisdictions) {
     const state = code.slice(3);
     const result = preview(state, { ...ctx, launch }, root);
-    assert.equal(result.status.status, "published", `failed promotion ${state}`);
+    // Preserve NM's reviewed rows during other promotions. Explicit approval still fails above.
+    if (code === "US-NM" && !approvals.has(state) && ctx.launch.acceptance.verifiedJurisdictions.includes(code)) {
+      assert.ok(result.passing, "failed New Mexico replay");
+      assert.deepEqual(result.blockers, []);
+      assert.deepEqual(result.status, loadStatus(launch.year).jurisdictions[code]);
+      assert.deepEqual(
+        result.status.blockers.map(b => [b.check, b.path, b.issues]),
+        [["editable-inputs", "filingUnit.nmRebateCounty", [1084]]],
+      );
+    } else assert.equal(result.status.status, "published", `failed promotion ${state}`);
     for (const name of ["oracle", "hand", "supplement"] as const)
       for (const [id, row] of result.tables[name]) merged[name].set(id, row);
   }

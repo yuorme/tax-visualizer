@@ -117,8 +117,17 @@ jurisdictions:
     status: published
     blockers: []
   US-NM:
-    status: published
-    blockers: []
+    status: withheld
+    blockers:
+      - check: editable-inputs
+        path: filingUnit.nmRebateCounty
+        issues:
+          - 1084
+        reason: Working-age owners cannot answer the New Mexico rebate county question (#1084).
+        profiles:
+          - hoh-eitc-two-children/owner
+          - mfj-eitc-two-children/owner
+          - single-eitc/owner
   US-NY:
     status: published
     blockers: []

@@ -141,7 +141,7 @@ for (const state of submitted()) {
     for (const { id } of result.runs) check(id);
     const detail = summary(result);
     assert.equal(detail.pass, 30, JSON.stringify(detail));
-    const editorHold = state === "OR";
+    const editorHold = state === "OR" || state === "NM";
     assert.equal(detail.otherBlockers, editorHold ? 1 : 0, JSON.stringify(result.status.blockers));
     if (state === "OR") assert.ok(result.status.blockers.some(b => b.path === "orWbfHours" && b.issues.includes(906)));
     assert.equal(result.passing, true, state);
@@ -209,6 +209,10 @@ for (const [wave, codes, changedInputs] of [
     assert.equal(`${rows.join("\n")}\n`, saved);
   });
 }
+
+test("NM's reviewed digest cannot bypass the rebate county editor hold", () => {
+  assert.throws(() => promote(ctx, new Map([["NM", readEvidence("NM").digest]])), /blocked NM/);
+});
 
 test("OR annual hours from the editor reproduce flat reporting on both returns while the publication hold remains", () => {
   const { result, cases, check, verify } = guardedPreview("OR", ctx);

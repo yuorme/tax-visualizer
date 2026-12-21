@@ -156,7 +156,7 @@ test("the status file lists all 51 jurisdictions, links every blocker and record
   assert.deepEqual([...launch.acceptance.verifiedJurisdictions].sort(), verified);
   assert.deepEqual(
     jurisdictionSchema.options.filter(code => status.jurisdictions[code].status === "published").sort(),
-    verified,
+    verified.filter(code => code !== "US-NM"),
   );
   for (const code of jurisdictionSchema.options)
     assert.deepEqual(
@@ -655,7 +655,26 @@ test("NH publication requires the four DP-8 claims and a matching town lookup", 
   assert.deepEqual(blockers(findings, launch, "US-NH")[0].issues, [732]);
 });
 
+test("NM remains withheld for the rebate county even with all 30 comparisons verified", () => {
+  const check = checkJurisdiction(data, launch, "US-NM");
+  const owners = ["single-eitc", "hoh-eitc-two-children", "mfj-eitc-two-children"];
+  assert.deepEqual(
+    check.findings.map(f => [f.profile, f.view, f.check, f.path]),
+    owners.flatMap(id =>
+      ["home", "column:US-NJ"].map(view => [`${id}/owner`, view, "editable-inputs", "filingUnit.nmRebateCounty"]),
+    ),
+  );
+  const entry = jurisdictionStatus(check, launch, [], new Set(["US-NM"]));
+  assert.equal(entry.status, "withheld");
+  assert.deepEqual(
+    entry.blockers.map(b => b.issues),
+    [[1084]],
+  );
+  assert.deepEqual(entry, status.jurisdictions["US-NM"]);
+});
+
 test("NM PIT-CG nonclaims are explicit in both tenures at home and in the NJ comparison", () => {
+  // These fixtures use the launch county weighting. The care entry alone cannot clear #1084.
   // PIT-1, PIT-RC and the two spending and mileage tables in the wave 4 worksheet.
   for (const [id, homes, columns] of [
     ["hoh-eitc-two-children", [-8107.1368, -9686.1321], [-6891.6411, -9891.2208]],
@@ -708,7 +727,10 @@ test("publication links missing Nebraska Form 7203 and New Mexico PIT-CG facts t
   }
   const neCheck = checkJurisdiction(data, ne, "US-NE");
   const nm = structuredClone(only(["mfj-eitc-two-children"]));
-  assert.deepEqual(checkJurisdiction(data, nm, "US-NM").findings, []);
+  assert.deepEqual(
+    checkJurisdiction(data, nm, "US-NM").findings.map(f => f.path),
+    ["filingUnit.nmRebateCounty", "filingUnit.nmRebateCounty"],
+  );
   nm.profiles[0].caseFacts = nm.profiles[0].caseFacts?.filter(f => f.jurisdiction !== "US-NM");
   const nmCheck = checkJurisdiction(data, nm, "US-NM");
   for (const [check, path, issue] of [
