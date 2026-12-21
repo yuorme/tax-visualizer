@@ -24,20 +24,25 @@ to $25,201 drops the published rate from 73.5% to 70.5%. The final band pays 1.5
 
 **Household examples.** The [test household][test] has one wage earner, one three-year-old dependent and
 $3,000 in qualifying care expenses. Assume full-year city residence and equal state and federal AGI.
-Both columns use the same [whole-dollar state credit][calculations]. Only the city percentage changes.
+The last column includes both state and city credits.
 
-| Federal AGI | Statutory credit (engine) | Published worksheet credit | Annual tax change using the statute |
+| Federal AGI | Statutory city credit (engine) | Worksheet city credit (line 21) | Annual tax change using the statute |
 | ---: | ---: | ---: | ---: |
 | $25,001 | $1,181 | $1,158 | −$23 |
 | $25,200 | $1,133 | $1,157 | +$24 |
-| $25,201 | $1,132 | $1,109 | −$23 |
+| $25,201 | $1,132 | $1,110 | −$21 |
 | $29,801 | $46 | $23 | −$23 |
 | $29,997 | $1 | $23 | +$22 |
 | $29,998–$30,000 | $0 | $23 | +$23 |
 
 The last column is annual household tax under the statute minus tax under the worksheet. A negative amount
-means less tax or a larger refund. At $25,201, for example, the worksheet gives $1,573 × 70.5% = $1,108.965,
-rounded to $1,109. The statutory credit is $23 larger, so the household pays $23 less.
+means less tax or a larger refund.
+
+At $25,201, applying the published city rate alone to the [engine’s $1,573 state credit][calculations]
+would give $1,109. But [Form IT-216, line 9][form] rounds 0.0255025 to 0.0255. The worksheet’s state credit
+is therefore $3,000 × 0.5245 = $1,573.50, rounded to $1,574. Line 21 gives $1,574 × 70.5% = $1,109.67,
+rounded to **$1,110**. The engine gives $22 more in city credit and $1 less in state credit, so the
+household pays **$21 less**.
 
 **Status as of December 20, 2026.** All eight statutory results match the [golden cases][goldens] in
 `nyc` and `nycPhaseout`. No agency report is recorded in [#669][issue].
@@ -53,6 +58,7 @@ rounded to $1,109. The statutory credit is $23 larger, so the household pays $23
 - **Status** — record the date, tracking issue, whether the agency was notified and any response or correction.
 
 [code]: verification/2026/sources/p669-nyc-care-phaseout.txt
+[form]: https://www.tax.ny.gov/pdf/2026/inc/it216_2026_fill_in.pdf#page=2
 [instructions]: https://www.tax.ny.gov/forms/html-instructions/2026/it/it216i-2026.htm
 [test]: ../tests/us/p669-northeast/care.test.ts#L104-L108
 [calculations]: verification/2026/us/p669-northeast-care.md
