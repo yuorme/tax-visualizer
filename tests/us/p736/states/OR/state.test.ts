@@ -46,7 +46,7 @@ const leave = "or-paid-family-medical-leave";
 const transit = "or-statewide-transit";
 const wbf = "or-workers-benefit-fund";
 
-test("OR stays withheld after acceptance until the editor can collect WBF hours", () => {
+test("OR stays withheld after acceptance pending worker edits and WBF propagation checks", () => {
   const launch = withFacts(loadProfiles(2026), full);
   launch.acceptance.verifiedJurisdictions.push("US-OR");
   const check = checkJurisdiction(loadYear(2026), launch, "US-OR");
@@ -58,7 +58,8 @@ test("OR stays withheld after acceptance until the editor can collect WBF hours"
   const [blocker] = status.blockers;
   assert.equal(blocker.check, "editable-inputs");
   assert.equal(blocker.path, "orWbfHours");
-  assert.deepEqual(blocker.issues, [1015]);
+  assert.deepEqual(blocker.issues, [906]);
+  assert.equal(blocker.reason, "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).");
   const paid = cases
     .filter(({ input }) => input.filingUnit.adults.some(a => a.grossAnnualWages > 0))
     .map(({ input }) => `${input.profile}/${input.tenure}`)

@@ -1,0 +1,1933 @@
+{
+  "year": 2026,
+  "state": "PA",
+  "oracle": "p736-policyengine",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "hand": "hand.csv",
+  "supplement": "supplement.csv",
+  "coverage": [
+    {
+      "fields": ["sales", "spending"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Pennsylvania | 1 | 6.00%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Infer spending by income and family size from 2025.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales", "spending"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Pennsylvania | 6.00%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the January combined rate.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales", "spending"],
+      "file": "p4-ne-pa-sales.txt",
+      "line": "Pennsylvania sales tax rate is 6 percent"
+    },
+    {
+      "fields": ["sales", "spending"],
+      "file": "p4-w-population-irs.txt",
+      "line": "040|42|Pennsylvania",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Weight 46 donors for the OR home.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed",
+        "federal-social-security",
+        "federal-medicare",
+        "federal-additional-medicare",
+        "sp",
+        "sp_income",
+        "working",
+        "pa_base",
+        "pa_tax",
+        "state-income",
+        "default-state-income",
+        "state-refund",
+        "default-state-refund",
+        "review-care-and-working"
+      ],
+      "file": "p4-fed-kff.txt",
+      "line": "covered workers are $1,672 for single",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2026 national shares.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed",
+        "federal-social-security",
+        "federal-medicare",
+        "federal-additional-medicare"
+      ],
+      "file": "p4-fed-irs-fringe.txt",
+      "line": "an opportunity to receive qualified benefits on a pre-tax"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed",
+        "federal-social-security",
+        "federal-medicare",
+        "federal-additional-medicare"
+      ],
+      "file": "p4-fed-irs-401k-treatment.txt",
+      "line": "withholding for Social Security and Medicare"
+    },
+    {
+      "fields": ["ptrr_income", "ptrr", "review-rebate", "property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US42|1329|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use home median, PA aggregate ratio and gross rent.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ptrr_income", "ptrr", "review-rebate", "property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US42|292400|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use home median, PA aggregate ratio and gross rent.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ptrr_income", "ptrr", "review-rebate", "property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US42|14778233600|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use home median, PA aggregate ratio and gross rent.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ptrr_income", "ptrr", "review-rebate", "property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US42|1321387827500|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use home median, PA aggregate ratio and gross rent.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ptrr_income", "ptrr", "review-rebate", "property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US41|1629|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use home median, PA aggregate ratio and gross rent.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ptrr_income", "ptrr", "review-rebate", "property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US41|507900|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use home median, PA aggregate ratio and gross rent.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Pennsylvania |",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2024 light-duty miles per driver per adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Oregon |",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2024 light-duty miles per driver per adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Pennsylvania |",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2024 light-duty miles per driver per adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Oregon |",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2024 light-duty miles per driver per adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Pennsylvania |",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2024 light-duty miles per driver per adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Oregon |",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2024 light-duty miles per driver per adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 9.1",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Weight by vehicle travel.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "3.785 411 784"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "1.609 344 kilometers"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "A47=Pennsylvania"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-ne-pa-fuel-2026.txt",
+      "line": "$0.576/gallon"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-ne-pa-fuel-2026.txt",
+      "line": "1.1 cent per gallon"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "eit",
+        "wage",
+        "lst",
+        "paid",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund",
+        "default-local-payment",
+        "default-eit",
+        "default-wage",
+        "default-lst",
+        "review-philadelphia"
+      ],
+      "file": "p4-pa-register-2026-1.txt",
+      "line": "Municipal Resident EIT (percent)",
+      "estimate": {
+        "estimated": true,
+        "derivation": "One worksite, uniform days, weekly LST.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "eit",
+        "wage",
+        "lst",
+        "paid",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund",
+        "default-local-payment",
+        "default-eit",
+        "default-wage",
+        "default-lst",
+        "review-philadelphia"
+      ],
+      "file": "p4-pa-register-2026-2.txt",
+      "line": "Municipal Resident EIT (percent)",
+      "estimate": {
+        "estimated": true,
+        "derivation": "One worksite, uniform days, weekly LST.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "eit",
+        "wage",
+        "lst",
+        "paid",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund",
+        "default-local-payment",
+        "default-eit",
+        "default-wage",
+        "default-lst",
+        "review-philadelphia"
+      ],
+      "file": "p4-pa-register-2026-3.txt",
+      "line": "Municipal Resident EIT (percent)",
+      "estimate": {
+        "estimated": true,
+        "derivation": "One worksite, uniform days, weekly LST.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "eit",
+        "wage",
+        "lst",
+        "paid",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund",
+        "default-local-payment",
+        "default-eit",
+        "default-wage",
+        "default-lst",
+        "review-philadelphia"
+      ],
+      "file": "p4-pa-register-2025-prior.txt",
+      "line": "Municipal Resident EIT (percent)",
+      "estimate": {
+        "estimated": true,
+        "derivation": "One worksite, uniform days, weekly LST.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "eit",
+        "wage",
+        "lst",
+        "paid",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund",
+        "default-local-payment",
+        "default-eit",
+        "default-wage",
+        "default-lst",
+        "review-philadelphia"
+      ],
+      "file": "p4-pa-register-realtime.txt",
+      "line": "Municipal Resident EIT (percent)",
+      "estimate": {
+        "estimated": true,
+        "derivation": "One worksite, uniform days, weekly LST.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "eit",
+        "wage",
+        "lst",
+        "paid",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund",
+        "default-local-payment",
+        "default-eit",
+        "default-wage",
+        "default-lst",
+        "review-philadelphia"
+      ],
+      "file": "p4-pa-register-2026-1.txt",
+      "line": "APOLACON TWP"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "eit",
+        "wage",
+        "lst",
+        "paid",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund",
+        "default-local-payment",
+        "default-eit",
+        "default-wage",
+        "default-lst",
+        "review-philadelphia"
+      ],
+      "file": "p4-pa-census-population.txt",
+      "line": "Pennsylvania,13059432",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Weight by p4-pa residents.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "eit",
+        "wage",
+        "lst",
+        "paid",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund",
+        "default-local-payment",
+        "default-eit",
+        "default-wage",
+        "default-lst",
+        "review-philadelphia"
+      ],
+      "file": "p4-pa-census-population.txt",
+      "line": "Philadelphia County,1574281",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Weight Philadelphia wages.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "eit",
+        "wage",
+        "lst",
+        "paid",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund",
+        "default-local-payment",
+        "default-eit",
+        "default-wage",
+        "default-lst",
+        "review-philadelphia"
+      ],
+      "file": "p4-pa-act32-rounding.txt",
+      "line": "rounded to the nearest whole dollar"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "eit",
+        "wage",
+        "lst",
+        "paid",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund",
+        "default-local-payment",
+        "default-eit",
+        "default-wage",
+        "default-lst",
+        "review-philadelphia"
+      ],
+      "file": "p4-pa-act32-faq.txt",
+      "line": "Earned income is compensation"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "eit",
+        "wage",
+        "lst",
+        "paid",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund",
+        "default-local-payment",
+        "default-eit",
+        "default-wage",
+        "default-lst",
+        "review-philadelphia"
+      ],
+      "file": "p4-pa-lst.txt",
+      "line": "number of payroll periods"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "eit",
+        "wage",
+        "lst",
+        "paid",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund",
+        "default-local-payment",
+        "default-eit",
+        "default-wage",
+        "default-lst",
+        "review-philadelphia"
+      ],
+      "file": "p4-pa-lancaster-lst.txt",
+      "line": "$47 of which"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "eit",
+        "wage",
+        "lst",
+        "paid",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund",
+        "default-local-payment",
+        "default-eit",
+        "default-wage",
+        "default-lst",
+        "review-philadelphia"
+      ],
+      "file": "p4-pa-philadelphia-rate-history.txt",
+      "line": "3.73500%"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "eit",
+        "wage",
+        "lst",
+        "paid",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund",
+        "default-local-payment",
+        "default-eit",
+        "default-wage",
+        "default-lst",
+        "review-philadelphia"
+      ],
+      "file": "p736-pa-philadelphia.txt",
+      "line": "Employee health deductions"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "eit",
+        "wage",
+        "lst",
+        "paid",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund",
+        "default-local-payment",
+        "default-eit",
+        "default-wage",
+        "default-lst",
+        "review-philadelphia"
+      ],
+      "file": "p736-pa-philadelphia.txt",
+      "line": "1.5% of wages",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Compare approved and absent petitions.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "eit",
+        "wage",
+        "lst",
+        "paid",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund",
+        "default-local-payment",
+        "default-eit",
+        "default-wage",
+        "default-lst",
+        "review-philadelphia"
+      ],
+      "file": "p961-philadelphia-petition.txt",
+      "line": "for a refund of the excess above 1.5% of wages"
+    },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "local-refund",
+        "eit",
+        "wage",
+        "lst",
+        "paid",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund",
+        "default-local-payment",
+        "default-eit",
+        "default-wage",
+        "default-lst",
+        "review-philadelphia"
+      ],
+      "file": "p4-pa-benchmark.txt",
+      "line": "$75,000 gross",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Run the benchmark scaling as a control.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["pa-employee-unemployment"],
+      "file": "p4-ne-pa-payroll-2026.txt",
+      "line": "Employee Withholding on Gross Wages"
+    },
+    {
+      "fields": ["pa-employee-unemployment"],
+      "file": "p4-ne-fix-pa-uc-wages.txt",
+      "line": "Qualified Cafeteria"
+    },
+    {
+      "fields": [
+        "sp",
+        "sp_income",
+        "working",
+        "pa_base",
+        "pa_tax",
+        "state-income",
+        "default-state-income",
+        "state-refund",
+        "default-state-refund",
+        "review-care-and-working"
+      ],
+      "file": "p4-ne-pa-base.txt",
+      "line": "a federally qualified cafeteria plan"
+    },
+    {
+      "fields": [
+        "sp",
+        "sp_income",
+        "working",
+        "pa_base",
+        "pa_tax",
+        "state-income",
+        "default-state-income",
+        "state-refund",
+        "default-state-refund",
+        "review-care-and-working"
+      ],
+      "file": "p4-ne-pa-base.txt",
+      "line": "contributions to an IRC Section 401 plan"
+    },
+    {
+      "fields": [
+        "sp",
+        "sp_income",
+        "working",
+        "pa_base",
+        "pa_tax",
+        "state-income",
+        "default-state-income",
+        "state-refund",
+        "default-state-refund",
+        "review-care-and-working"
+      ],
+      "file": "p858-pa-retirement.txt",
+      "line": "after retirement age; Social Security payments"
+    },
+    {
+      "fields": [
+        "sp",
+        "sp_income",
+        "working",
+        "pa_base",
+        "pa_tax",
+        "state-income",
+        "default-state-income",
+        "state-refund",
+        "default-state-refund",
+        "review-care-and-working"
+      ],
+      "file": "p4-ne-pa-estimated-2026.txt",
+      "line": "Multiply Line 1 by 3.07 percent"
+    },
+    {
+      "fields": [
+        "sp",
+        "sp_income",
+        "working",
+        "pa_base",
+        "pa_tax",
+        "state-income",
+        "default-state-income",
+        "state-refund",
+        "default-state-refund",
+        "review-care-and-working"
+      ],
+      "file": "p414-pa-40in.txt",
+      "line": "amount that is $0.50",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry PA whole-dollar filing instructions.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": [
+        "sp",
+        "sp_income",
+        "working",
+        "pa_base",
+        "pa_tax",
+        "state-income",
+        "default-state-income",
+        "state-refund",
+        "default-state-refund",
+        "review-care-and-working"
+      ],
+      "file": "p4-ne-pa-forgiveness.txt",
+      "line": "Nontaxable payments to your employer"
+    },
+    {
+      "fields": [
+        "sp",
+        "sp_income",
+        "working",
+        "pa_base",
+        "pa_tax",
+        "state-income",
+        "default-state-income",
+        "state-refund",
+        "default-state-refund",
+        "review-care-and-working"
+      ],
+      "file": "p4-ne-pa-forgiveness.txt",
+      "line": "2 | $25,500"
+    },
+    {
+      "fields": [
+        "sp",
+        "sp_income",
+        "working",
+        "pa_base",
+        "pa_tax",
+        "state-income",
+        "default-state-income",
+        "state-refund",
+        "default-state-refund",
+        "review-care-and-working"
+      ],
+      "file": "p4-ne-pa-forgiveness.txt",
+      "line": "2 | $32,000"
+    },
+    {
+      "fields": [
+        "sp",
+        "sp_income",
+        "working",
+        "pa_base",
+        "pa_tax",
+        "state-income",
+        "default-state-income",
+        "state-refund",
+        "default-state-refund",
+        "review-care-and-working"
+      ],
+      "file": "p4-ne-pa-working-credit.txt",
+      "line": "10 percent of your federal credit"
+    },
+    {
+      "fields": ["care", "federalCare", "review-care-and-working"],
+      "file": "p628-pa-fiscal-code.txt",
+      "line": "Section 1603-W."
+    },
+    {
+      "fields": ["care", "federalCare", "review-care-and-working"],
+      "file": "p4-ne-r2-pa-care-conformity.txt",
+      "line": "in effect for the 2022 tax year"
+    },
+    {
+      "fields": ["care", "federalCare", "review-care-and-working"],
+      "file": "p628-pa-schedule-dc.txt",
+      "line": "Line 9a",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the chart and compare uncapped statutory amounts.",
+        "issue": 700
+      }
+    },
+    {
+      "fields": ["care", "federalCare", "review-care-and-working"],
+      "file": "p4-ne-r2-irs-care-percentages-2022.txt",
+      "line": "33,000—35,000 .25"
+    },
+    {
+      "fields": ["care", "federalCare", "review-care-and-working"],
+      "file": "p4-ne-r2-irs-care-percentages-2022.txt",
+      "line": "43,000—No limit .20"
+    },
+    {
+      "fields": ["care", "federalCare", "review-care-and-working"],
+      "file": "p4-fed-usc-21.txt",
+      "line": "reduced (but not below 35 percent)"
+    },
+    {
+      "fields": ["care", "federalCare", "review-care-and-working"],
+      "file": "p4-fed-usc-21.txt",
+      "line": "$3,000 if there is 1 qualifying individual"
+    },
+    {
+      "fields": ["care", "federalCare", "review-care-and-working"],
+      "file": "p736-ok-tables.txt",
+      "line": "enter .40 on line 8"
+    },
+    {
+      "fields": ["ptrr_income", "ptrr", "review-rebate", "property"],
+      "file": "p628-pa-1000.txt",
+      "line": "Line 11a. - Gross salaries",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the stipulated launch parcel or full rent.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["ptrr_income", "ptrr", "review-rebate", "property"],
+      "file": "p414-pa-ptrr-2026.txt",
+      "line": "$20,031—$50,080 | $380"
+    },
+    {
+      "fields": ["ptrr_income", "ptrr", "review-rebate", "property"],
+      "file": "p628-pa-taxpayer-relief-act.txt",
+      "line": "Section 1305. Filing and payment of claim."
+    },
+    {
+      "fields": ["ptrr_income", "ptrr", "review-rebate", "property"],
+      "file": "p628-pa-1000.txt",
+      "line": "more than 15 percent"
+    },
+    {
+      "fields": ["ptrr_income", "ptrr", "review-rebate", "property"],
+      "file": "p628-pa-1000.txt",
+      "line": "Line 4 - Include one-half"
+    },
+    {
+      "fields": ["ptrr_income", "ptrr", "review-rebate", "property"],
+      "file": "p628-pa-1000.txt",
+      "line": "Line 17 - Multiply Line 16 by 20 percent"
+    },
+    {
+      "fields": ["ptrr_income", "ptrr", "review-rebate", "property"],
+      "file": "p628-pa-taxpayer-relief-act.txt",
+      "line": "no reimbursement on a claim shall be made"
+    },
+    {
+      "fields": ["payment", "statePaid", "default-state-payment", "salt", "default-salt"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Pennsylvania state unemployment fund",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Estimate payment from preliminary PIT and EIT.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["payment", "statePaid", "default-state-payment", "salt", "default-salt"],
+      "file": "p4-sc-irs-salt-2026.txt",
+      "line": "the limit is $40,400"
+    },
+    {
+      "fields": ["federal-social-security", "federal-medicare", "federal-additional-medicare"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "base limit is $184,500"
+    },
+    {
+      "fields": ["federal-social-security", "federal-medicare", "federal-additional-medicare"],
+      "file": "p4-fed-irs-medicare.txt",
+      "line": "The rate is 0.9 percent"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p791-irs-915.txt",
+      "line": "Married filing jointly, enter $32,000"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-usc-170.txt",
+      "line": "0.5 percent of the taxpayer’s contribution base"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-usc-213.txt",
+      "line": "7.5 percent"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-usc-163.txt",
+      "line": "qualified residence interest"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-usc-24.txt",
+      "line": "threshold amount shall be $400,000"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-usc-24.txt",
+      "line": "15 percent of so much of the taxpayer"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-usc-24.txt",
+      "line": "substituting “$2,500” for “$3,000”"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-usc-170.txt",
+      "line": "$1,000 ($2,000 in the case of a joint return)"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p672-schedule-1a.txt",
+      "line": "Multiply line 39 by 6%"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p672-form-8880.txt",
+      "line": "$60,375 $80,500 0.1"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p672-tax-table.txt",
+      "line": "40,650 40,700"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p736-ok-tables.txt",
+      "line": "13,300 13,350"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p736-ok-tables.txt",
+      "line": "16,500 16,550"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p736-ok-tables.txt",
+      "line": "20,500 20,550"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p736-ok-tables.txt",
+      "line": "34,500 34,550"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p736-ok-tables.txt",
+      "line": "47,500 47,550"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Not over $24,800"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Not over $17,700"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Not over $12,400"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$100,800"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$67,450"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$50,400"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$35,932 plus 24%"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$17,966 plus 24%"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$41,024 plus 32%"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$58,448 plus 35%"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$32,200"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$16,100"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$24,150"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "aged or the blind is $1,650"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "increased to $2,050"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Surviving Spouses $140,200"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Surviving Spouses) $90,100"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "All Other Taxpayers $244,500"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$51,593 $58,629 $62,974 $19,540"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$58,863 $65,899 $70,244 $26,820"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$2,200"
+    },
+    {
+      "fields": [
+        "federal_tax",
+        "agi",
+        "deduction",
+        "senior",
+        "taxable",
+        "eic",
+        "ctc",
+        "actc",
+        "saver",
+        "federal-income",
+        "default-federal-income",
+        "signed",
+        "default-signed"
+      ],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$1,700"
+    }
+  ],
+  "findings": [
+    {
+      "id": "PA/hoh-child-care/owner",
+      "view": "aligned",
+      "finding": "pa-care",
+      "line": "state_refundable_credits",
+      "modeled": 1472.6887,
+      "replacement": "review-care-and-working",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/pa/tax/income/credits/pa_cdcc.py#L16",
+      "publisher": {
+        "file": "p4-ne-r2-pa-care-conformity.txt",
+        "line": "in effect for the 2022 tax year"
+      },
+      "calculation": "Schedule DC line 2 at $34,529 AGI. 3000 × 25% + round(2728 × 10%) working = 1023.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/963#issuecomment-7796745570"
+    },
+    {
+      "id": "PA/mfj-child-care/owner",
+      "view": "aligned",
+      "finding": "pa-care",
+      "line": "state_refundable_credits",
+      "modeled": 2100,
+      "replacement": "review-care-and-working",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/pa/tax/income/credits/pa_cdcc.py#L16",
+      "publisher": {
+        "file": "p4-ne-r2-pa-care-conformity.txt",
+        "line": "in effect for the 2022 tax year"
+      },
+      "calculation": "Schedule DC line 2 at $102,529 AGI. 6000 × 20% + 0 working = 1200.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/963#issuecomment-7796745570"
+    },
+    {
+      "id": "PA/mfj-senior-retired/owner",
+      "view": "aligned",
+      "finding": "pa-ptrr-2026",
+      "line": "state_property_tax_refunds",
+      "modeled": 0,
+      "replacement": "review-rebate",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/pa/tax/property/property_tax_or_rent_rebate/pa_property_tax_or_rent_rebate_eligible.py#L41",
+      "publisher": {
+        "file": "p414-pa-ptrr-2026.txt",
+        "line": "$20,031—$50,080 | $380"
+      },
+      "calculation": "PA-1000 line 13 = 30000 + 40000/2 = 50000. Claim year 2026, paid 2027. min(3000,380) = 380.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/963#issuecomment-7796745570"
+    },
+    {
+      "id": "PA/hoh-child-care/owner",
+      "view": "statewide",
+      "finding": "pa-care",
+      "line": "state_refundable_credits",
+      "modeled": 1472.6887,
+      "replacement": "review-care-and-working",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/pa/tax/income/credits/pa_cdcc.py#L16",
+      "publisher": {
+        "file": "p4-ne-r2-pa-care-conformity.txt",
+        "line": "in effect for the 2022 tax year"
+      },
+      "calculation": "Schedule DC line 2 at $34,529 AGI. 3000 × 25% + round(2728 × 10%) working = 1023.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/963#issuecomment-7796745570"
+    },
+    {
+      "id": "PA/mfj-child-care/owner",
+      "view": "statewide",
+      "finding": "pa-care",
+      "line": "state_refundable_credits",
+      "modeled": 2100,
+      "replacement": "review-care-and-working",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/pa/tax/income/credits/pa_cdcc.py#L16",
+      "publisher": {
+        "file": "p4-ne-r2-pa-care-conformity.txt",
+        "line": "in effect for the 2022 tax year"
+      },
+      "calculation": "Schedule DC line 2 at $102,529 AGI. 6000 × 20% + 0 working = 1200.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/963#issuecomment-7796745570"
+    },
+    {
+      "id": "PA/mfj-senior-retired/owner",
+      "view": "statewide",
+      "finding": "pa-ptrr-2026",
+      "line": "state_property_tax_refunds",
+      "modeled": 0,
+      "replacement": "review-rebate",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/pa/tax/property/property_tax_or_rent_rebate/pa_property_tax_or_rent_rebate_eligible.py#L41",
+      "publisher": {
+        "file": "p414-pa-ptrr-2026.txt",
+        "line": "$20,031—$50,080 | $380"
+      },
+      "calculation": "PA-1000 line 13 = 30000 + 40000/2 = 50000. Claim year 2026, paid 2027. min(3000,380) = 380.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/963#issuecomment-7796745570"
+    },
+    {
+      "id": "PA/hoh-eitc-two-children/owner",
+      "view": "statewide",
+      "finding": "pa-philadelphia-petition",
+      "line": "household_refundable_local_tax_credits",
+      "modeled": 0,
+      "replacement": "review-philadelphia",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10",
+      "publisher": {
+        "file": "p961-philadelphia-petition.txt",
+        "line": "for a refund of the excess above 1.5% of wages"
+      },
+      "calculation": "SP approved. 24000 × 1574281 / 13059432 × ((181 × .0374 + 184 × .03735) / 365 − .015).",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/963#issuecomment-7797557185"
+    },
+    {
+      "id": "PA/mfj-eitc-two-children/owner",
+      "view": "statewide",
+      "finding": "pa-philadelphia-petition",
+      "line": "household_refundable_local_tax_credits",
+      "modeled": 0,
+      "replacement": "review-philadelphia",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10",
+      "publisher": {
+        "file": "p961-philadelphia-petition.txt",
+        "line": "for a refund of the excess above 1.5% of wages"
+      },
+      "calculation": "SP approved. 28000 × 1574281 / 13059432 × ((181 × .0374 + 184 × .03735) / 365 − .015).",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/963#issuecomment-7797557185"
+    },
+    {
+      "id": "PA/hoh-child-care/renter",
+      "view": "aligned",
+      "finding": "pa-care",
+      "line": "state_refundable_credits",
+      "modeled": 1472.6887,
+      "replacement": "review-care-and-working",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/pa/tax/income/credits/pa_cdcc.py#L16",
+      "publisher": {
+        "file": "p4-ne-r2-pa-care-conformity.txt",
+        "line": "in effect for the 2022 tax year"
+      },
+      "calculation": "Schedule DC line 2 at $34,529 AGI. 3000 × 25% + round(2728 × 10%) working = 1023.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/963#issuecomment-7796745570"
+    },
+    {
+      "id": "PA/mfj-child-care/renter",
+      "view": "aligned",
+      "finding": "pa-care",
+      "line": "state_refundable_credits",
+      "modeled": 2100,
+      "replacement": "review-care-and-working",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/pa/tax/income/credits/pa_cdcc.py#L16",
+      "publisher": {
+        "file": "p4-ne-r2-pa-care-conformity.txt",
+        "line": "in effect for the 2022 tax year"
+      },
+      "calculation": "Schedule DC line 2 at $102,529 AGI. 6000 × 20% + 0 working = 1200.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/963#issuecomment-7796745570"
+    },
+    {
+      "id": "PA/mfj-senior-retired/renter",
+      "view": "aligned",
+      "finding": "pa-ptrr-2026",
+      "line": "state_property_tax_refunds",
+      "modeled": 0,
+      "replacement": "review-rebate",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/pa/tax/property/property_tax_or_rent_rebate/pa_property_tax_or_rent_rebate_eligible.py#L41",
+      "publisher": {
+        "file": "p414-pa-ptrr-2026.txt",
+        "line": "$20,031—$50,080 | $380"
+      },
+      "calculation": "PA-1000 line 13 = 30000 + 40000/2 = 50000. Claim year 2026, paid 2027. min(15948 × 20%,380) = 380.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/963#issuecomment-7796745570"
+    },
+    {
+      "id": "PA/hoh-child-care/renter",
+      "view": "statewide",
+      "finding": "pa-care",
+      "line": "state_refundable_credits",
+      "modeled": 1472.6887,
+      "replacement": "review-care-and-working",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/pa/tax/income/credits/pa_cdcc.py#L16",
+      "publisher": {
+        "file": "p4-ne-r2-pa-care-conformity.txt",
+        "line": "in effect for the 2022 tax year"
+      },
+      "calculation": "Schedule DC line 2 at $34,529 AGI. 3000 × 25% + round(2728 × 10%) working = 1023.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/963#issuecomment-7796745570"
+    },
+    {
+      "id": "PA/mfj-child-care/renter",
+      "view": "statewide",
+      "finding": "pa-care",
+      "line": "state_refundable_credits",
+      "modeled": 2100,
+      "replacement": "review-care-and-working",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/pa/tax/income/credits/pa_cdcc.py#L16",
+      "publisher": {
+        "file": "p4-ne-r2-pa-care-conformity.txt",
+        "line": "in effect for the 2022 tax year"
+      },
+      "calculation": "Schedule DC line 2 at $102,529 AGI. 6000 × 20% + 0 working = 1200.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/963#issuecomment-7796745570"
+    },
+    {
+      "id": "PA/mfj-senior-retired/renter",
+      "view": "statewide",
+      "finding": "pa-ptrr-2026",
+      "line": "state_property_tax_refunds",
+      "modeled": 0,
+      "replacement": "review-rebate",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/pa/tax/property/property_tax_or_rent_rebate/pa_property_tax_or_rent_rebate_eligible.py#L41",
+      "publisher": {
+        "file": "p414-pa-ptrr-2026.txt",
+        "line": "$20,031—$50,080 | $380"
+      },
+      "calculation": "PA-1000 line 13 = 30000 + 40000/2 = 50000. Claim year 2026, paid 2027. min(15948 × 20%,380) = 380.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/963#issuecomment-7796745570"
+    },
+    {
+      "id": "PA/hoh-eitc-two-children/renter",
+      "view": "statewide",
+      "finding": "pa-philadelphia-petition",
+      "line": "household_refundable_local_tax_credits",
+      "modeled": 0,
+      "replacement": "review-philadelphia",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10",
+      "publisher": {
+        "file": "p961-philadelphia-petition.txt",
+        "line": "for a refund of the excess above 1.5% of wages"
+      },
+      "calculation": "SP approved. 24000 × 1574281 / 13059432 × ((181 × .0374 + 184 × .03735) / 365 − .015).",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/963#issuecomment-7797557185"
+    },
+    {
+      "id": "PA/mfj-eitc-two-children/renter",
+      "view": "statewide",
+      "finding": "pa-philadelphia-petition",
+      "line": "household_refundable_local_tax_credits",
+      "modeled": 0,
+      "replacement": "review-philadelphia",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10",
+      "publisher": {
+        "file": "p961-philadelphia-petition.txt",
+        "line": "for a refund of the excess above 1.5% of wages"
+      },
+      "calculation": "SP approved. 28000 × 1574281 / 13059432 × ((181 × .0374 + 184 × .03735) / 365 − .015).",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/963#issuecomment-7797557185"
+    }
+  ],
+  "probes": [
+    {
+      "id": "PA/mfj-senior-retired/owner",
+      "source": {
+        "file": "p414-pa-ptrr-2026.txt",
+        "line": "$20,031—$50,080 | $380"
+      },
+      "calculation": "3000 + 786 * 6.34 / 6 + 130.0255 + 414.8097 - 380",
+      "signedUSD": 3995.3752
+    }
+  ],
+  "digest": "609c7f696607193635d30e3c20a82a0a72523fc6fe032d59efdfdd2e739a7bb3"
+}
