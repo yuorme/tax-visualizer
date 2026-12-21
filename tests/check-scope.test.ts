@@ -621,8 +621,7 @@ const ci = parse(fs.readFileSync(new URL("../.github/workflows/ci.yml", import.m
   jobs: Record<string, Job>;
 };
 const e2eFeatureJobs = [...e2eFeatureShardNames];
-const smokeFeatureJob = "e2e-features-2";
-const browserShards = ["desktop", "responsive"];
+const browserShards = ["features", "desktop", "responsive"];
 const e2eBrowserJobs = browserShards.map(shard => `e2e-${shard}`);
 const nodeShardJobs = shardNames;
 const appJobs = ["node-static", ...nodeShardJobs, ...e2eFeatureJobs, ...e2eBrowserJobs];
@@ -720,7 +719,7 @@ function assertRequiredStepsRun(jobs: Record<string, Job>) {
     }
     requireStep(jobId, installCommand, appScopes, true);
     requireStep(jobId, countryLinksCommand, appScopes);
-    requireStep(jobId, smokeCommand, jobId === smokeFeatureJob ? browserScopes : []);
+    requireStep(jobId, smokeCommand, []);
   }
   for (const jobId of e2eBrowserJobs) {
     for (const command of ["npm ci", "npm run build", "playwright", "browser-cache"]) {
@@ -778,7 +777,7 @@ test("docs and application jobs are gated by scope, with static checks and paral
   for (const jobId of e2eFeatureJobs) {
     const job = ci.jobs[jobId];
     assert.equal(job.env?.E2E_COUNTRY_SHARD, undefined, jobId);
-    assert.equal(job.env?.E2E_SHARD, jobId === smokeFeatureJob ? "features" : undefined, jobId);
+    assert.equal(job.env?.E2E_SHARD, undefined, jobId);
     const commands = job.steps.flatMap(step => step.run ?? []);
     assert.equal(commands.at(-2), countryLinksCommand, jobId);
     assert.equal(commands.at(-1), smokeCommand, jobId);

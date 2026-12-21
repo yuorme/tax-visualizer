@@ -15,6 +15,7 @@ import {
   measureE2eTimings,
   planE2eShards,
   readE2eTimings,
+  topicContextsFor,
 } from "../scripts/e2e-shards.ts";
 import { shardNames } from "../scripts/test-shards.ts";
 
@@ -34,17 +35,31 @@ test("the original standalone browser specs remain in the disk inventory", () =>
     assert.ok(files.includes(required), `Missing required browser spec: ${required}`);
 });
 
-test("every US e2e spec on disk is registered and assigned to exactly one shard", () => {
+const topicSpec = "tests/us/p9c/edit-topics.mjs";
+
+// Expand the original standalone invocation independently of the scheduler and its timing data.
+function expectedCommands(files: readonly string[]) {
+  return files
+    .flatMap(file => (file === topicSpec ? ["375", "430", "1280"].map(width => [file, width]) : [[file]]))
+    .sort();
+}
+
+test("every standalone spec and every topic width is registered and assigned to exactly one shard", () => {
   assertCountryLinkInventory();
   const plan = planE2eShards();
   assert.deepEqual(
     plan.map(shard => shard.name),
     [...e2eFeatureShardNames],
   );
-  const assigned = plan.flatMap(shard => shard.specs);
-  assert.deepEqual(assigned.toSorted(), discoverCountryLinkFiles());
-  assert.equal(assigned.length, countryLinkSpecs.length);
-  assert.deepEqual(assigned.toSorted(), [...countryLinkSpecs].toSorted());
+  const assigned = plan.flatMap(shard => shard.commands).sort();
+  assert.deepEqual(assigned, expectedCommands(discoverCountryLinkFiles()));
+  assert.deepEqual(assigned, expectedCommands(countryLinkSpecs));
+  const topics = assigned.filter(([spec]) => spec === topicSpec);
+  const contexts = (width: number) => ["light", "dark"].map(colorScheme => ({ width, colorScheme }));
+  assert.deepEqual(topicContextsFor([]), [375, 430, 1280].flatMap(contexts));
+  for (const [, width] of topics) assert.deepEqual(topicContextsFor([width]), contexts(Number(width)));
+  assert.throws(() => topicContextsFor(["bad"]), /Expected one topic width/);
+  assert.throws(() => topicContextsFor(["375", "375"]), /Expected one topic width/);
   // Deterministic regardless of input order.
   assert.deepEqual(plan, planE2eShards([...countryLinkSpecs].toReversed()));
 });
@@ -70,7 +85,7 @@ const workflow = parse(readFileSync(new URL("../.github/workflows/ci.yml", impor
 
 // YAML parsing expands the shared step aliases. Count every reference, even when the
 // parsed objects are identical. Reject unsupported execution paths instead of ignoring them.
-const browserJobs = [...e2eFeatureShardNames, "e2e-desktop", "e2e-responsive"];
+const browserJobs = [...e2eFeatureShardNames, "e2e-features", "e2e-desktop", "e2e-responsive"];
 const stepCounts = new Map([
   ["scope", 3],
   ["docs", 3],
@@ -171,7 +186,7 @@ function resolveNpm(run: string, npmScripts: typeof scripts) {
 function assertWorkflow({ jobs, env }: typeof workflow, npmScripts = scripts, workflowFiles = workflows) {
   assert.deepEqual(workflowFiles, ["ci.yml"], "review new launch paths in the workflow inventory");
   const plan = planE2eShards();
-  const expected = discoverCountryLinkFiles();
+  const expected = expectedCommands(discoverCountryLinkFiles());
   const invocations: { shard: (typeof plan)[number]; condition: string }[] = [];
   for (const [id, job] of Object.entries(jobs)) {
     assert.ok(job.steps, `${id} uses an undeclared reusable workflow`);
@@ -214,7 +229,7 @@ function assertWorkflow({ jobs, env }: typeof workflow, npmScripts = scripts, wo
       scope === "docs" ? [] : e2eFeatureShardNames.toSorted(),
       scope,
     );
-    assert.deepEqual(active.flatMap(shard => shard.specs).sort(), scope === "docs" ? [] : expected, scope);
+    assert.deepEqual(active.flatMap(shard => shard.commands).sort(), scope === "docs" ? [] : expected, scope);
   }
 }
 
@@ -333,13 +348,21 @@ test("e2e shards balance measured spec durations using longest-first assignment"
     ["tests/us/f.mjs", 25],
     ["tests/us/g.mjs", 2],
   ]);
-  const plan = planE2eShards([...timings.keys()], timings);
-  assert.deepEqual(plan[0].specs, ["tests/us/a.mjs"]);
+  const plan = planE2eShards([...timings.keys()], timings, ["first", "second", "third"]);
+  assert.deepEqual(plan[0].commands, [["tests/us/a.mjs"]]);
   assert.equal(plan[0].estimatedSeconds, 260);
   // Remaining 6 specs balance across shards 2 and 3 (~142s and ~165s).
   assert.ok(plan[1].estimatedSeconds < 200);
   assert.ok(plan[2].estimatedSeconds < 200);
-  assert.deepEqual(plan.flatMap(shard => shard.specs).toSorted(), [...timings.keys()].toSorted());
+  assert.deepEqual(plan.flatMap(shard => shard.commands).sort(), expectedCommands([...timings.keys()]));
+});
+
+test("the topic widths share the measured cost and spread across different jobs", () => {
+  const plan = planE2eShards([topicSpec], new Map([[topicSpec, 900]]));
+  assert.deepEqual(
+    plan.filter(shard => shard.commands.length).map(shard => shard.estimatedSeconds),
+    [300, 300, 300],
+  );
 });
 
 test("assertE2eShardCoverage rejects missing, duplicated, unexpected, and empty shards", () => {
@@ -401,9 +424,9 @@ test("an untimed spec gets the mean measured duration", () => {
     ["b.mjs", 8],
   ]);
   const plan = planE2eShards(["a.mjs", "b.mjs", "new.mjs"], timings);
-  const shard = plan.find(shard => shard.specs.includes("new.mjs"));
+  const shard = plan.find(shard => shard.commands.some(([spec]) => spec === "new.mjs"));
   assert.ok(shard);
-  assert.deepEqual(shard.specs, ["new.mjs"]);
+  assert.deepEqual(shard.commands, [["new.mjs"]]);
   assert.equal(shard.estimatedSeconds, 5);
 });
 

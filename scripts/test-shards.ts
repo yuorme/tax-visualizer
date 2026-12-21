@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { type BuildResult, buildSync } from "esbuild";
 
 // CI runs one job per name; .github/workflows/ci.yml and the `check` job's needs must list the same names.
-export const shardNames = Array.from({ length: 8 }, (_, index) => `node-tests-${index + 1}`);
+export const shardNames = Array.from({ length: 11 }, (_, index) => `node-tests-${index + 1}`);
 // These tests guard membership itself, including paths discovered from the filesystem.
 const selectionGuards = new Set(["tests/check-scope.test.ts", "tests/test-shards.test.ts"]);
 
