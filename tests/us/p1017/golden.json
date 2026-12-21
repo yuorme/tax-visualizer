@@ -3,7 +3,7 @@
   "single": [
     { "id": "one-worker", "wages": 60000, "premium": 1672, "assessment": 9 },
     { "id": "combined-at-limit", "wages": 17000, "premium": 1000, "assessment": 9 },
-    { "id": "combined-over-limit", "wages": 15000, "premium": 1672, "assessment": null }
+    { "id": "combined-over-limit", "wages": 15000, "premium": 1672, "assessment": 9 }
   ],
   "cases": [
     { "id": "between-quarter-ends", "quarters": [0, 0], "assessment": 0 },

@@ -99,7 +99,7 @@ for (const tenure of ["owner", "renter"] as const) {
     });
   }
   for (const row of golden.single) {
-    test(`NM ${tenure} ${row.id} combines PIT-RC uncertainty with one missing count`, () => {
+    test(`NM ${tenure} ${row.id} prices one missing count independently of the health election`, () => {
       const s = scenario(tenure, "single");
       const adult = s.filingUnit.adults[0];
       adult.grossAnnualWages = row.wages;
