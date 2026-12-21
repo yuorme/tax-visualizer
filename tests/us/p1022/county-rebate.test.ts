@@ -333,6 +333,7 @@ test("An owner with zero care needs county or pension details when their combine
   assert.equal(incomeTax.gaps[0].path, "nmRebateCounty");
   assert.match(incomeTax.gaps[0].reason, /county or pension classification/i);
   assert.doesNotMatch(incomeTax.gaps[0].reason, /PIT-CG/);
+  assert.doesNotMatch(incomeTax.gaps[0].reason, /#\d+|issues\/\d+/i);
 });
 
 for (const row of section125.pension) {
