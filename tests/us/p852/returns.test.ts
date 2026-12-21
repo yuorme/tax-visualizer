@@ -22,8 +22,8 @@ const data = (s: UsScenario) => ({ ...year, jurisdictions: year.jurisdictions.fi
 const result = (s: UsScenario) => complete(s, data(s));
 const base = (s: UsScenario) => result(s).income.stateReturn.bases[0];
 const restore = (s: UsScenario) => parseScenario(JSON.parse(JSON.stringify(s)));
-function gap(s: UsScenario, path: string) {
-  const bar = calculateHousehold(restore(s), data(s)).results[0];
+function gap(s: UsScenario, path: string, fixture = data(s)) {
+  const bar = calculateHousehold(restore(s), fixture).results[0];
   assert.equal(bar.tax.netYearlyTax, null);
   assert.match(JSON.stringify(bar.incomeTax), new RegExp(path));
 }
@@ -351,7 +351,10 @@ test("NE homestead and college payment", () => {
   const o = s.homeOverrides;
   assert.ok(o);
   a.januaryFirstBirthday = true;
-  const credit = () => result(s).credit("ne-community-college-credit");
+  // This test varies the homestead ceiling. Keep both boundary probes on its private column.
+  const fixture = data(s);
+  fixture.jurisdictions = structuredClone(fixture.jurisdictions);
+  const credit = () => complete(s, fixture).credit("ne-community-college-credit");
   gap(s, "annualPropertyBill");
   o.propertyReliefAlreadyIncluded = true;
   assert.equal(credit(), 52);
@@ -375,7 +378,7 @@ test("NE homestead and college payment", () => {
   delete o.annualPropertyBill;
   delete o.propertyReliefAlreadyIncluded;
   assert.equal(credit(), 52);
-  const programs = data(s).jurisdictions[0].housingCredits;
+  const programs = fixture.jurisdictions[0].housingCredits;
   assert.equal(programs.status, "available");
   const ceiling = programs.programs[0].params["single-no-relief-from"];
   assert.ok(typeof ceiling === "object" && "value" in ceiling);
@@ -388,7 +391,7 @@ test("NE homestead and college payment", () => {
     ceiling.value = 70000;
     assert.equal(credit(), 52);
     ceiling.value = 70001;
-    gap(s, "annualPropertyBill");
+    gap(s, "annualPropertyBill", fixture);
   } finally {
     ceiling.value = previous;
   }

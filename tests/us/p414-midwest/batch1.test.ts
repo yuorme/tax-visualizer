@@ -3,13 +3,13 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
+import { scheduleInput } from "../../../scripts/us/test-fixtures/schedule-input.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import type { JurisdictionData, Parameter, ProgramSet } from "../../../src/us/data/schema.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import references from "../efff0289f6e0ef995427ae7349f2783f4ba0cbca/reference-values.json" with { type: "json" };
 import { pilotAmount, pilotFields, pilotPrograms } from "../p4-fed/pilot-parameters.ts";
-import { inputFor } from "../p6b/helpers.ts";
 import golden from "./golden-batch1.json" with { type: "json" };
 import ksWorksheet from "./golden-ks-worksheet.json" with { type: "json" };
 import imports from "./imports-batch1.json" with { type: "json" };
@@ -435,14 +435,17 @@ test("KS food sales tax credit stays zero on both sides of the repealed $30,615 
 for (const filing of statuses) {
   test(`KS K-40 table and worksheet goldens for ${filing}`, () => {
     for (const row of ksWorksheet.line8) {
-      const input = inputFor({
-        id: "ks-line-8",
-        jurisdiction: "US-KS",
-        filingStatus: filing,
-        taxableIncome: row.taxable,
-        calculation: "K-40 page 34, line 8",
-      });
-      const result = calculateStateSchedule({ ...input, data: column("US-KS") });
+      const input = scheduleInput(
+        {
+          id: "ks-line-8",
+          jurisdiction: "US-KS",
+          filingStatus: filing,
+          taxableIncome: row.taxable,
+          calculation: "K-40 page 34, line 8",
+        },
+        column("US-KS"),
+      );
+      const result = calculateStateSchedule(input);
       assert.equal(result.status, "complete");
       assert.equal(
         result.value.taxBeforeCredits,
