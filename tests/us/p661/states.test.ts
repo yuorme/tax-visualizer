@@ -430,9 +430,7 @@ for (const probe of golden.stateCareProbes) {
         assert.equal(bar.incomeTax.status, "incomplete", jurisdiction);
         assert.ok(
           bar.incomeTax.gaps.some(g =>
-            g.reason.includes(
-              `/issues/${jurisdiction === "US-NE" ? 982 : jurisdiction === "US-NM" ? 914 : jurisdiction === "US-NJ" ? 700 : 669}`,
-            ),
+            g.reason.includes(`/issues/${jurisdiction === "US-NE" ? 982 : jurisdiction === "US-NJ" ? 700 : 669}`),
           ),
           jurisdiction,
         );
