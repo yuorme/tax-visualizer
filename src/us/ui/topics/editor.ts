@@ -79,6 +79,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
   // Keep conditional inputs mounted between keystrokes and the worker's reply.
   const noOkRelief: TopicEstimate["okRelief"] = { gaps: [], sales: false, property: false };
   let okRelief = noOkRelief;
+  let meCare: TopicEstimate["meCare"];
   let federalLimits: FederalTopicLimits = {};
   let dcCareAgeLimit: number | undefined;
   const pending = new Map<string, string>();
@@ -747,10 +748,12 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     if (lastYear !== s.year) {
       federalLimits = {};
       dcCareAgeLimit = undefined;
+      meCare = undefined;
     }
     lastYear = s.year;
     if (estimate) {
       okRelief = estimate.okRelief;
+      meCare = estimate.meCare;
       federalLimits = estimate.federalLimits;
       dcCareAgeLimit = estimate.dcCareAgeLimit;
     }
@@ -771,8 +774,13 @@ export function topicEditor(root: HTMLElement, update: () => void) {
         stateFields.className = "us-state-care";
         container.append(stateFields);
       }
-      const fields = fieldsFor(view.topic, s, view, estimate, tenureDefault);
-      renderFields(stateFields, advanced ? fields : fields.filter(f => f.entered), advanced, estimate);
+      const fields = fieldsFor(view.topic, s, view, estimate, tenureDefault, undefined, meCare);
+      renderFields(
+        stateFields,
+        advanced ? fields : fields.filter(f => f.entered || f.alwaysEditable),
+        advanced,
+        estimate,
+      );
       return;
     }
     if (container.firstElementChild instanceof HTMLElement && container.firstElementChild.dataset.careMode) {
@@ -828,6 +836,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       typing = "";
       lastHome = undefined;
       okRelief = noOkRelief;
+      meCare = undefined;
       lastUnit = undefined;
     },
     setHome(s: UsScenario) {
@@ -881,6 +890,9 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       try {
         if (view.topic === "Dependent care") {
           if (carePending !== null || clearCareClaim) {
+            // A pending split refers to the previous federal expenses.
+            pending.delete("meStar5");
+            meCare = undefined;
             if (carePending !== null && lastUnit) {
               carePending = {
                 ...carePending,
@@ -897,7 +909,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
         }
         // Rebuild the field bindings against the new filing unit, including changed care recipients.
         if (view.topic !== "Dependent care" || pending.size)
-          applyTopicPending(view.topic, s, view, pending, tenureDefault, federalLimits);
+          applyTopicPending(view.topic, s, view, pending, tenureDefault, federalLimits, meCare);
       } catch (error) {
         if (error instanceof FieldError) {
           document.getElementById(`us-topic-${error.fieldId}`)?.setAttribute("aria-invalid", "true");

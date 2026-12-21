@@ -1,10 +1,11 @@
-import { netCareExpense, section21Expenses } from "../../../../federal/care.ts";
+import type { FilingUnit } from "../../../../../contracts/household.ts";
+import { netCareExpense, section21Persons } from "../../../../federal/care.ts";
 import { type Fields, program } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
 import { hasForm2441Lines } from "../../form-2441-match.ts";
 import { CoverageError, federalLines, number } from "../../shared.ts";
-import type { CreditEnvironment, CreditRegistry } from "../../types.ts";
+import type { CreditDefinition, CreditEnvironment, CreditRegistry } from "../../types.ts";
 import { northeastCareRange, section21Rate } from "./care.ts";
 import { roundedPercentOf } from "./common.ts";
 
@@ -19,25 +20,39 @@ function federalParams({ input, federalData }: CreditEnvironment) {
     .params;
 }
 
-function qualifyingPayments(env: CreditEnvironment, params: Fields) {
-  const unit = env.input.filingUnit;
-  const care = unit.dependentCare;
-  return (
-    care?.persons.filter(
-      person => section21Expenses({ ...unit, dependentCare: { ...care, persons: [person] } }, params).length,
-    ) ?? []
-  );
+/** Worksheet line 1 uses qualifying Form 2441 payments before the federal expense ceiling. */
+export function maineProviderLimits(unit: FilingUnit, federal: Fields, params: Fields) {
+  const persons = section21Persons(unit, federal) ?? [];
+  const total = Math.round(decimalSum(...(unit.paScheduleDC?.qualifyingExpenses ?? persons.map(netCareExpense))));
+  const possibleQuality = unit.paScheduleDC
+    ? total
+    : Math.round(decimalSum(...persons.map(qualityPayment(unit, params))));
+  return { total, possibleQuality };
+}
+
+function qualityPayment(unit: FilingUnit, params: Fields) {
+  const age = number(params, "quality-care-age-under", "years");
+  return (p: NonNullable<FilingUnit["dependentCare"]>["persons"][number]) => {
+    if (p.ageAtCare >= age || unit.dependentCare?.caServiceLocation === "california") return 0;
+    if (typeof p.netExpenses === "number") return p.netExpenses;
+    return decimalSum(...p.netExpenses.filter(b => !b.qualifiedDcFacility).map(b => b.amountPaid));
+  };
 }
 
 // Line 1b rounds each expense share to four places. Lines 2a and 3 round dollars
 // in each column separately. An interior split can exceed either endpoint.
-export function childCareAward(federal: number, total: number, quality: number, params: Fields) {
+function childCareColumns(federal: number, total: number, params: Fields) {
   const scale = 10 ** number(params, "expense-share-decimals", "count");
   const rate = number(params, "federal-credit-percent", "percent");
   const qualityRate = rate * number(params, "quality-provider-multiplier", "multiplier");
   const column = (paid: number, percent: number) =>
     roundedPercentOf(roundShare(federal, roundShare(scale, paid, total), scale), percent);
-  return column(total - quality, rate) + column(quality, qualityRate);
+  return (quality: number) => [column(total - quality, rate), column(quality, qualityRate)] as const;
+}
+
+export function childCareAward(federal: number, total: number, quality: number, params: Fields) {
+  const [regular, star5] = childCareColumns(federal, total, params)(quality);
+  return regular + star5;
 }
 /**
  * The largest childCareAward over Star 5 payments quality(0) <= quality(1) <= ... <= quality(last). Each column
@@ -107,7 +122,13 @@ export function childCareRange(federal: number, total: number, possibleQuality: 
   return { minimum: ordinary, maximum };
 }
 
-function childCredit(env: CreditEnvironment, params: Fields, refundable: boolean) {
+interface ProviderTrial {
+  star5: number;
+  through: number;
+  maximum: number;
+}
+
+function childCredit(env: CreditEnvironment, params: Fields, refundable: boolean, trial?: ProviderTrial) {
   const [leastFederal, mostFederal] = northeastCareRange(env);
   if (!mostFederal) return { amount: 0 };
   const cap = number(params, "maximum-refund", "USD/year");
@@ -123,18 +144,29 @@ function childCredit(env: CreditEnvironment, params: Fields, refundable: boolean
     : Math.round(federalLines(env.input).additionalLines.careNetExpenses ?? 2 * scale);
   let possibleQuality = total;
   if (care?.persons.length) {
-    const age = number(params, "quality-care-age-under", "years");
-    const possible = (p: (typeof care.persons)[number]) => {
-      if (p.ageAtCare >= age || care.caServiceLocation === "california") return 0;
-      if (typeof p.netExpenses === "number") return p.netExpenses;
-      return decimalSum(...p.netExpenses.filter(b => !b.qualifiedDcFacility).map(b => b.amountPaid));
-    };
-    if (care.persons.every(p => !possible(p))) possibleQuality = 0;
-    else if (env.federalData) {
-      const persons = qualifyingPayments(env, federalParams(env));
-      total = Math.round(decimalSum(...persons.map(netCareExpense)));
-      possibleQuality = Math.round(decimalSum(...persons.map(possible)));
+    if (env.federalData) ({ total, possibleQuality } = maineProviderLimits(unit, federalParams(env), params));
+    else if (!care.persons.some(qualityPayment(unit, params))) possibleQuality = 0;
+  }
+  if (trial && !columns && leastFederal === mostFederal && Number.isSafeInteger(possibleQuality) && total > 0) {
+    const columnsAt = childCareColumns(leastFederal, total, params);
+    const [regular, quality] = columnsAt(trial.star5);
+    trial.maximum = possibleQuality;
+    // Across all candidates and both passes, skip only payments with identical
+    // rounded columns. Regular decreases and Star 5 increases, so equality
+    // at both ends proves equality throughout this interval.
+    let low = trial.star5;
+    let high = Math.min(trial.through, possibleQuality);
+    while (low < high) {
+      const mid = low + Math.ceil((high - low) / 2);
+      const [a, b] = columnsAt(mid);
+      if (a === regular && b === quality) low = mid;
+      else high = mid - 1;
     }
+    trial.through = low;
+    return {
+      amount: component(regular + quality),
+      assumption: "Maine assumes regular care when the provider split cannot materially change yearly tax.",
+    };
   }
   const bounds = (federal: number) => {
     if (!federal) return { minimum: 0, maximum: 0 };
@@ -187,8 +219,8 @@ function unusedAdultExpenses(env: CreditEnvironment, params: Fields) {
         "me-adult-dependent-care",
         `Confirm the eligible adults and separate Maine expenses. See ${facts}.`,
       );
-    const qualified = qualifyingPayments(env, federalParams(env)).filter(couldQualify);
-    return qualified.length
+    const qualified = section21Persons(unit, federalParams(env))?.filter(couldQualify);
+    return qualified?.length
       ? number(params, qualified.length === 1 ? "expense-cap-one" : "expense-cap-two-plus", "USD/year")
       : 0;
   }
@@ -270,25 +302,44 @@ function adultCredit(env: CreditEnvironment, params: Fields, refundable: boolean
   };
 }
 
-export const maineCare: CreditRegistry = {
-  "me-child-dependent-care": {
+function maineChildCare(trial?: ProviderTrial): CreditDefinition {
+  return {
     components: [
       {
         id: "nonrefundable",
         scope: "filing-unit",
         order: 20,
         refundability: () => false,
-        calculate: (env, { params }) => childCredit(env, params, false),
+        calculate: (env, { params }) => childCredit(env, params, false, trial),
       },
       {
         id: "refundable",
         scope: "filing-unit",
         order: 105,
         refundability: () => true,
-        calculate: (env, { params }) => childCredit(env, params, true),
+        calculate: (env, { params }) => childCredit(env, params, true, trial),
       },
     ],
-  },
+  };
+}
+
+/** Try the two extreme payments first. Stop as soon as the caller observes a material spread. */
+export function* maineProviderTrials() {
+  const trial: ProviderTrial = { star5: 0, through: Infinity, maximum: 0 };
+  yield maineChildCare(trial);
+  const last = trial.maximum;
+  const next = trial.through + 1;
+  if (next > last) return;
+  yield maineChildCare({ star5: last, through: last, maximum: last });
+  for (let star5 = next; star5 < last; star5 = trial.through + 1) {
+    trial.star5 = star5;
+    trial.through = last - 1;
+    yield maineChildCare(trial);
+  }
+}
+
+export const maineCare: CreditRegistry = {
+  "me-child-dependent-care": maineChildCare(),
   "me-adult-dependent-care": {
     components: [
       {

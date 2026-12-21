@@ -3,6 +3,7 @@ import type { Evidence, Jurisdiction, ResolvedInput } from "../../contracts/valu
 import type { UsYearData } from "../../data/schema.ts";
 import { socialSecurityMaxTaxableRate } from "../../engine/federal/seniors.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../engine/household.ts";
+import { maineProviderLimits } from "../../engine/state/credits/regions/ne/maine-care.ts";
 
 export interface EstimateRequest {
   scenario: UsScenario;
@@ -34,7 +35,36 @@ export function federalTopicLimits(federal: UsYearData["federal"]): FederalTopic
   };
 }
 
-/** One P8b call resolves shared quantities from home and applies the relevant overrides to each column. */
+function maineCareQuestion(scenario: UsScenario, data: UsYearData, me?: HouseholdJurisdictionResult) {
+  const unit = scenario.filingUnit;
+  if (!me || (!unit.dependentCare?.persons.length && !unit.paScheduleDC)) return;
+  // Recheck an answered question without its statement. A paid credit by itself
+  // doesn't tell us whether changing providers can still affect the total.
+  if (unit.meCareProviderExpenses) {
+    const filingUnit = { ...unit };
+    delete filingUnit.meCareProviderExpenses;
+    const jurisdictions = data.jurisdictions.filter(
+      j => j.jurisdiction === scenario.home || j.jurisdiction === "US-ME",
+    );
+    me = calculateHousehold({ ...scenario, filingUnit }, { ...data, jurisdictions }).results.find(
+      r => r.jurisdiction === "US-ME",
+    );
+  }
+  if (me?.incomeTax.status !== "incomplete" || !me.incomeTax.gaps.some(g => g.path === "me-child-dependent-care"))
+    return;
+  const credits = data.jurisdictions.find(j => j.jurisdiction === "US-ME")?.incomeTax.credits;
+  const federal = data.federal.incomeTax;
+  if (credits?.status !== "available" || federal.status !== "available") return;
+  const stateRule = credits.programs.find(
+    p => p.program === "me-child-dependent-care" && p.filingStatuses.includes(unit.filingStatus),
+  );
+  const federalRule = federal.programs.find(
+    p => p.program === "us-federal-child-dependent-care-credit-v1" && p.filingStatuses.includes(unit.filingStatus),
+  );
+  if (stateRule && federalRule) return maineProviderLimits(unit, federalRule.params, stateRule.params);
+}
+
+/** Resolve shared quantities from home and apply the relevant overrides to each column. */
 export function topicEstimate({ scenario, destination, chartMembers = [] }: EstimateRequest, data: UsYearData) {
   const requested = new Set([scenario.home, destination, ...chartMembers]);
   const jurisdictions = data.jurisdictions.filter(j => requested.has(j.jurisdiction));
@@ -119,6 +149,11 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
     home: column(home),
     destination: column(away),
     okRelief,
+    meCare: maineCareQuestion(
+      scenario,
+      data,
+      [home, away].find(r => r?.jurisdiction === "US-ME"),
+    ),
     chart: chartMembers.map(jurisdiction => {
       const tax = results.find(r => r.jurisdiction === jurisdiction)?.tax;
       return { jurisdiction, total: tax?.netYearlyTax ?? null, subtotal: tax?.knownTaxSubtotal ?? null };
