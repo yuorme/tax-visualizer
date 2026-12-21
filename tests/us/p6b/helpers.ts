@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { freezeYear } from "../../../scripts/us/test-fixtures/freeze-year.ts";
 import { type Fixture, scheduleInput } from "../../../scripts/us/test-fixtures/schedule-input.ts";
 import type { StateScheduleCalculator } from "../../../src/us/contracts/stages.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
@@ -9,10 +10,10 @@ import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/i
 
 export type { Fixture };
 export const read = (file: string) => JSON.parse(fs.readFileSync(path.join(import.meta.dirname, file), "utf8"));
-export const data = loadYear(2026, path.join(import.meta.dirname, "inputs"));
+export const data = freezeYear(loadYear(2026, path.join(import.meta.dirname, "inputs")));
 let pilot: ReturnType<typeof loadYear> | undefined;
 export function pilotYear() {
-  pilot ??= loadYear(2026, path.join(import.meta.dirname, "inputs/pilot"));
+  pilot ??= freezeYear(loadYear(2026, path.join(import.meta.dirname, "inputs/pilot")));
   return pilot;
 }
 export const calculator: StateScheduleCalculator = calculateStateSchedule;

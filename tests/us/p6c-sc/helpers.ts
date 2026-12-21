@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import path from "node:path";
+import { freezeYear } from "../../../scripts/us/test-fixtures/freeze-year.ts";
 import { type FilingUnit, parseScenario } from "../../../src/us/contracts/household.ts";
 import type { FederalReturnLines, SharedHouseholdQuantities } from "../../../src/us/contracts/stages.ts";
 import type {
@@ -16,7 +17,7 @@ import type { CreditInput } from "../../../src/us/engine/state/credits/index.ts"
 
 let archived: ReturnType<typeof loadYear> | undefined;
 export function archivedYear() {
-  archived ??= loadYear(2026, path.join(import.meta.dirname, "inputs"));
+  archived ??= freezeYear(loadYear(2026, path.join(import.meta.dirname, "inputs")));
   return archived;
 }
 export function complete<T>(result: Covered<T>): T {

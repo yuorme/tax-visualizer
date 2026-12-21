@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { freezeYear } from "../../../scripts/us/test-fixtures/freeze-year.ts";
 import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 
 const year = productionYear(2026);
@@ -9,6 +10,5 @@ function column(code: string) {
   return jurisdiction;
 }
 
-export const texas = column("US-TX");
-export const newYork = column("US-NY");
-export const pilot = { ...year, jurisdictions: [column("US-CA"), newYork, texas] };
+export const pilot = freezeYear({ ...year, jurisdictions: [column("US-CA"), column("US-NY"), column("US-TX")] });
+export const [, newYork, texas] = pilot.jurisdictions;

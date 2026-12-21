@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import path from "node:path";
 import { complete } from "../../../scripts/us/test-fixtures/complete.ts";
+import { freezeYear } from "../../../scripts/us/test-fixtures/freeze-year.ts";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
 import type { FederalElection, StateBaseInput, StateElection, StateTaxBase } from "../../../src/us/contracts/stages.ts";
 import type { Datum, FilingStatus, Jurisdiction, ResolvedInput } from "../../../src/us/contracts/values.ts";
@@ -14,7 +15,7 @@ import {
 import type { StateBaseOptions } from "../../../src/us/engine/state/base/index.ts";
 
 export { complete };
-export const data = loadYear(2026, path.join(import.meta.dirname, "inputs"));
+export const data = freezeYear(loadYear(2026, path.join(import.meta.dirname, "inputs")));
 export const entry = (value: number): ResolvedInput<"USD/year"> => ({
   status: "available",
   value,
