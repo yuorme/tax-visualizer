@@ -1176,9 +1176,6 @@ test("the required check reports and requires exactly the successful jobs for th
 
 test("browser selection reports skip only for provably non-browser PR changes and always runs on main", t => {
   const skipCases: [string, string[], RegExp][] = [
-    ["CA Node tests only", ["tests/invariants.test.ts"], /node-tests.*TODO:/],
-    ["US Node tests only", ["tests/us/example.test.ts"], /node-tests.*TODO:/],
-    ["reference tests only", ["tests/reference/2026.test.ts", "tests/reference/us/2026.test.ts"], /node-tests.*TODO:/],
     ["golden JSON snapshot only", ["tests/golden/2026.json"], /golden-data.*TODO:/],
     [
       "verification docs and source captures only",
@@ -1186,7 +1183,11 @@ test("browser selection reports skip only for provably non-browser PR changes an
       /verification-docs.*TODO:/,
     ],
     ["Markdown docs only", ["README.md", "docs/SCOPE.md"], /docs.*TODO:/],
-    ["tests plus verification docs", ["tests/us/example.test.ts", usCapture], /node-tests, verification-docs.*TODO:/],
+    [
+      "snapshot plus verification docs",
+      ["tests/golden/regional-carbon.json", usCapture],
+      /golden-data, verification-docs.*TODO:/,
+    ],
   ];
   for (const [label, files, reasonPattern] of skipCases) {
     const f = fixture(t);
@@ -1204,6 +1205,29 @@ test("browser selection reports skip only for provably non-browser PR changes an
   }
 });
 
+test("browser selection runs for country-link inventory inputs by name or content", t => {
+  const verification = ["docs", "verification"].join("/");
+  // Construct the import so the planner does not discover this test itself as a browser spec.
+  const loadBrowser = ["import", '"playwright";'].join(" ");
+  for (const [file, content] of [
+    ["tests/invariants.test.ts", "export {};"],
+    ["tests/reference/us/2026.test.ts", "export {};"],
+    ["tests/us/probe.test.ts", loadBrowser],
+    ["tests/us/browser/probe.test.ts", "export {};"],
+    [`${verification}/138-senior-credit-rules/calculate.mjs`, loadBrowser],
+    [`${verification}/probe.spec.mjs`, "export {};"],
+    [`${verification}/probe.CTS`, loadBrowser],
+    [`${verification}/.probe`, loadBrowser],
+    ["docs/nested/.md", loadBrowser],
+  ]) {
+    const f = fixture(t);
+    f.write(file, content);
+    f.commit();
+    f.pr();
+    assert.equal(f.browser().decision, "run", file);
+  }
+});
+
 test("browser selection fails safe to run on src, data, build, browser harness, unknown paths and renames", t => {
   const runCases: [string, string, RegExp][] = [
     ["src engine change", "src/engine/compute.ts", /^src: src\/engine\/compute\.ts$/],
@@ -1216,6 +1240,9 @@ test("browser selection fails safe to run on src, data, build, browser harness, 
     ["build script change", "scripts/build.ts", /^build-config: scripts\/build\.ts$/],
     ["package.json change", "package.json", /^build-config: package\.json$/],
     ["lockfile change", "package-lock.json", /^build-config: package-lock\.json$/],
+    ["e2e Node test", "tests/e2e/probe.test.ts", /^browser-harness: tests\/e2e\/probe\.test\.ts$/],
+    ["golden package metadata", "tests/golden/package.json", /^unknown: tests\/golden\/package\.json$/],
+    ["unknown golden JSON", "tests/golden/new.json", /^unknown: tests\/golden\/new\.json$/],
     ["e2e spec change", "tests/e2e/smoke.mjs", /^browser-harness: tests\/e2e\/smoke\.mjs$/],
     [
       "US browser spec change",
@@ -1238,8 +1265,8 @@ test("browser selection fails safe to run on src, data, build, browser harness, 
   ];
   for (const [label, file, reasonPattern] of runCases) {
     const f = fixture(t);
-    // Combine with a safe test file so a single browser-relevant or unknown file must still force run.
-    f.write("tests/invariants.test.ts");
+    // Combine with a safe document so a single browser-relevant or unknown file must still force run.
+    f.write("README.md");
     f.write(file);
     f.run([f.base, "HEAD"]);
     assert.equal(f.browser().decision, "run", `${label} (local)`);
@@ -1308,6 +1335,11 @@ test("CI reports browser selection to the job summary in reporting-only mode wit
   assert.equal(scope.outputs?.browser_reason, "${{ steps.scope.outputs.browser_reason }}");
   const reportStep = scope.steps.find(step => step.id === "browser-report");
   assert.ok(reportStep?.run, "scope job must include the browser-report step");
+  assert.equal(reportStep.env?.SCOPE, scope.outputs?.scope);
+  assert.equal(reportStep.env?.BROWSER, scope.outputs?.browser);
+  assert.equal(reportStep.env?.BROWSER_REASON, scope.outputs?.browser_reason);
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression, not JavaScript interpolation.
+  assert.equal(reportStep.env?.EVENT_NAME, "${{ github.event_name }}");
   assert.equal(reportStep.if, undefined, "browser-report must run unconditionally in scope");
   assert.equal(reportStep["continue-on-error"], undefined);
 
@@ -1328,7 +1360,7 @@ test("CI reports browser selection to the job summary in reporting-only mode wit
       SCOPE: "ca",
       BROWSER: "skip",
       BROWSER_REASON:
-        "only non-browser paths changed (node-tests); TODO: byte-identical artifact baseline check not yet implemented",
+        "only non-browser paths changed (golden-data); TODO: byte-identical artifact baseline check not yet implemented",
     },
     encoding: "utf8",
   });
@@ -1337,6 +1369,6 @@ test("CI reports browser selection to the job summary in reporting-only mode wit
   const summary = fs.readFileSync(summaryFile, "utf8");
   assert.match(summary, /Browser selection \(reporting-only\)/);
   assert.match(summary, /\*\*Decision:\*\* `skip`/);
-  assert.match(summary, /\*\*Reasons:\*\* only non-browser paths changed \(node-tests\)/);
+  assert.match(summary, /\*\*Reasons:\*\* only non-browser paths changed \(golden-data\)/);
   assert.match(summary, /\*\*Artifact baseline check:\*\* TODO/);
 });

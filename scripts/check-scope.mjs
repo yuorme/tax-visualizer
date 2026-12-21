@@ -7,6 +7,7 @@
 // Pages: node scripts/check-scope.mjs --deploy <artifact-commit> <current-main>.
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
+import { extname } from "node:path/posix";
 import { setTimeout as delay } from "node:timers/promises";
 
 const git = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -71,14 +72,36 @@ function pathScope(file) {
   return "shared";
 }
 
+const goldenSnapshots = new Set([
+  "tests/golden/2019.json",
+  "tests/golden/2020.json",
+  "tests/golden/2021.json",
+  "tests/golden/2022.json",
+  "tests/golden/2023.json",
+  "tests/golden/2024.json",
+  "tests/golden/2025.json",
+  "tests/golden/2026.json",
+  "tests/golden/bc-periods-2022.json",
+  "tests/golden/bc-transition-2020.json",
+  "tests/golden/history-rules-2019.json",
+  "tests/golden/history-rules-2021.json",
+  "tests/golden/nunavut-cwb-rates.json",
+  "tests/golden/other-income-carbon.json",
+  "tests/golden/other-income-original.json",
+  "tests/golden/regional-carbon.json",
+]);
+
 // Fail-safe browser selection: allowlist only paths that cannot change dist/index.html or any browser test.
 // Any other path, missing baseline or uncertainty reports "run".
 function browserPathStatus(file) {
-  if (file.startsWith(verificationPrefix) && file.length > verificationPrefix.length && !/[\r\n]/.test(file))
+  if (file.startsWith(verificationPrefix) && file.length > verificationPrefix.length && !/[\r\n]/.test(file)) {
+    // discoverCountryLinkFiles scans extensionless files and JS/TS modules, including Node tests.
+    const extension = extname(file);
+    if (!extension || /^\.[cm]?[jt]sx?$/i.test(extension)) return { relevant: true, category: "browser-harness" };
     return { relevant: false, category: "verification-docs" };
-  if (isDocsPath(file)) return { relevant: false, category: "docs" };
-  if (/^tests\/(?!e2e\/)[^\r\n]+\.test\.ts$/.test(file)) return { relevant: false, category: "node-tests" };
-  if (/^tests\/golden\/[^/\r\n]+\.json$/.test(file)) return { relevant: false, category: "golden-data" };
+  }
+  if (isDocsPath(file) && extname(file)) return { relevant: false, category: "docs" };
+  if (goldenSnapshots.has(file)) return { relevant: false, category: "golden-data" };
 
   if (file.startsWith("src/")) return { relevant: true, category: "src" };
   if (file.startsWith("data/")) return { relevant: true, category: "data" };
@@ -86,6 +109,7 @@ function browserPathStatus(file) {
   if (buildConfigPaths.has(file)) return { relevant: true, category: "build-config" };
   if (file.startsWith("tests/e2e/") || /^tests\/us\/.+\.mjs$/.test(file) || browserHarnessPaths.has(file))
     return { relevant: true, category: "browser-harness" };
+  if (/^tests\/.+\.test\.ts$/.test(file)) return { relevant: true, category: "node-tests" };
   return { relevant: true, category: "unknown" };
 }
 
