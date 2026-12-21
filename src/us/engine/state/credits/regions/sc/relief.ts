@@ -21,18 +21,22 @@ function income({ input, applied }: CreditEnvironment, minimumAge: number, prope
   const receipts = unit.okEitcReceived;
   // Missing nonnegative receipts give a lower bound. Only the launch senior
   // example assumes they were zero when the return could still qualify.
-  const federal = estimatePayment ? Math.round(federalLines(input).earnedIncomeCredit) : (receipts?.federal ?? 0);
-  const state = estimatePayment ? requiredCredit(applied, "ok-form-511-eic-election") : (receipts?.oklahoma ?? 0);
+  const received = Math.round(decimalSum(receipts?.federal ?? 0, receipts?.oklahoma ?? 0));
   const total = (values: number[]) => Math.round(decimalSum(...values));
-  const gross =
+  const otherLines =
     total(input.workers.map(w => decimalSum(w.grossAnnualWages, -w.traditional401kReduction))) +
     total(unit.adults.map(a => a.socialSecurityBenefits?.gross ?? 0)) +
     total(unit.adults.map(a => a.railroadEquivalentBenefits?.gross ?? 0)) +
     total(unit.adults.map(a => a.annualQualifyingPension ?? 0)) +
-    Math.round(decimalSum(federal, state)) +
     Math.round(unit.okOtherReceipts ?? 0);
+  const minimumGross = otherLines + received;
+  const gross = estimatePayment
+    ? otherLines +
+      total([Math.round(federalLines(input).earnedIncomeCredit), requiredCredit(applied, "ok-form-511-eic-election")])
+    : minimumGross;
   return {
     gross,
+    minimumGross,
     senior,
     launch,
     personal,
@@ -46,7 +50,7 @@ export const okSales: CreditComponentDefinition = {
   calculate: (env, { params }) => {
     const { filingUnit: unit } = env.input;
     if (unit.okSalesClaim === "excluded") return { amount: 0 };
-    const { gross, senior, personal, missingEic } = income(env, number(params, "senior-age", "years"));
+    const { gross, minimumGross, senior, personal, missingEic } = income(env, number(params, "senior-age", "years"));
     const raised = number(params, "gross-household-income-with-dependent-maximum", "USD/year");
     if (gross > raised) return { amount: 0 };
     // The 511 exemption alone does not establish full-year residence or a 538-S SSN.
@@ -55,11 +59,16 @@ export const okSales: CreditComponentDefinition = {
     for (const d of claimedDependents(env.input)) {
       if (!d.eligibleSsn || d.okSalesResident === false) continue;
       // Months elsewhere do not distinguish another Oklahoma home from another state.
-      if (d.okSalesResident === undefined && d.monthsInHome !== fullYear && !(d.age === 0 && d.monthsInHome > 0))
+      if (d.okSalesResident === undefined && d.monthsInHome !== fullYear && !(d.age === 0 && d.monthsInHome > 0)) {
+        // Only the preliminary award estimate can be below the filed minimum.
+        // Keep settled estimates intact, but never require domicile to estimate
+        // a claim already ruled out by the payments actually received.
+        if (minimumGross > raised) return { amount: 0 };
         throw new CoverageError(
           "okSalesResident",
           "Confirm Oklahoma domicile all year or since birth for 538-S (#794)",
         );
+      }
       dependents++;
     }
     const extended = dependents > 0 || senior || unit.okSalesClaim === "disability";

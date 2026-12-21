@@ -1,6 +1,7 @@
 // Run against the single-file build. All displayed amounts below use P8b or the independent schedules in p9b.md.
 import assert from "node:assert/strict";
-import { globSync, readFileSync } from "node:fs";
+import { globSync, mkdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { settle } from "../../e2e/page.mjs";
 
@@ -260,6 +261,156 @@ try {
       assert.equal(await page.inputValue("#us-wages-1"), "100,000");
       assert.equal(await page.inputValue("#us-home"), missing ?? "US-TX");
       assert.ok(arrivals.some(url => url.startsWith("blob:")));
+
+      // Oklahoma amounts are the signed totals from p1023/eligibility.json, displayed to dollars.
+      const ok = {
+        ...owner,
+        home: "US-OK",
+        tenure: "renter",
+        household: { annualTaxableSpending: 0, annualMiles: 0 },
+        homeOverrides: undefined,
+        filingUnit: {
+          ...owner.filingUnit,
+          adults: [{ ...owner.filingUnit.adults[0], grossAnnualWages: 49999, annualHealthPremium: 0 }],
+        },
+      };
+      const withheld = async path => {
+        await page.locator("#us-estimate h3", { hasText: "Known yearly tax subtotal" }).waitFor();
+        assert.ok((await page.textContent("#us-estimate")).includes(path), path);
+      };
+      const federal = page.locator("#us-topic-okReceived-federal");
+      const state = page.locator("#us-topic-okReceived-oklahoma");
+      await open({
+        ...ok,
+        filingUnit: {
+          ...ok.filingUnit,
+          adults: [{ ...ok.filingUnit.adults[0], grossAnnualWages: 15000 }],
+        },
+      });
+      await withheld("okEitcReceived");
+      await page.selectOption("#us-topic-okSalesClaim", "excluded");
+      await total("$931");
+      assert.equal(draft().filingUnit.okEitcReceived, undefined);
+      assert.equal(await federal.count(), 0);
+
+      await open(ok);
+      await withheld("okSalesClaim");
+      assert.equal(await federal.count(), 1);
+      assert.equal(await state.count(), 1);
+      await page.selectOption("#us-topic-okSalesClaim", "ordinary");
+      await total("$9,345");
+      assert.equal(await federal.count(), 0);
+      const claim = page.locator("#us-topic-okSalesClaim");
+      assert.match(await claim.locator('option[value="disability"]').textContent(), /employment/i);
+      const help = page.getByRole("button", { name: "About oklahoma 538-s eligibility" });
+      await help.focus();
+      assert.match(await page.locator("#tip:visible").textContent(), /physical disability.*employment.*proof/i);
+      await fits();
+      await page.keyboard.press("Escape");
+      await page.selectOption("#us-topic-okSalesClaim", "disability");
+      await withheld("okOtherReceipts");
+      await federal.fill("2");
+      await total("$9,345");
+      assert.deepEqual(draft().filingUnit.okEitcReceived, { federal: 2 });
+      assert.equal(draft().filingUnit.okOtherReceipts, undefined);
+      await federal.fill("");
+      await withheld("okOtherReceipts");
+      await page.fill("#us-topic-okOtherReceipts", "0");
+      await withheld("okEitcReceived");
+      await federal.fill("0.24");
+      await withheld("okEitcReceived");
+      await state.fill("1.25");
+      await total("$9,305");
+      await page.reload();
+      await total("$9,305");
+      assert.equal(await federal.inputValue(), "0.24");
+      assert.equal(await state.inputValue(), "1.25");
+      assert.equal(await page.locator("#us-topic-okPropertyClaim").count(), 0);
+      await fits();
+      if (width < 1280 && process.argv.includes("--screenshots")) {
+        const dir = new URL("../p1041/screenshots/", import.meta.url);
+        mkdirSync(dir, { recursive: true });
+        await page.locator("#us-topics").evaluate(el => el.scrollIntoView());
+        await page.screenshot({ path: fileURLToPath(new URL(`ok-${width}-${colorScheme}.png`, dir)) });
+      }
+      await state.fill("");
+      await withheld("okEitcReceived");
+      await page.selectOption("#us-topic-okSalesClaim", "ordinary");
+      await total("$9,345");
+      assert.equal(await state.count(), 0);
+      await fits();
+
+      await open({
+        ...ok,
+        tenure: "owner",
+        homeOverrides: { home: "US-OK", year: 2026, annualPropertyBill: 116, propertyReliefAlreadyIncluded: true },
+        filingUnit: {
+          ...ok.filingUnit,
+          adults: [{ ...ok.filingUnit.adults[0], age: 64, januaryFirstBirthday: true, grossAnnualWages: 0 }],
+          okSalesClaim: "excluded",
+        },
+      });
+      await withheld("okPropertyClaim");
+      await page.selectOption("#us-topic-okPropertyClaim", "eligible");
+      await page.fill("#us-topic-okOtherReceipts", "10000");
+      await state.fill("0");
+      await withheld("okEitcReceived");
+      await federal.fill("0");
+      await total("$100");
+      await fits();
+
+      await open({
+        ...ok,
+        filingUnit: {
+          ...ok.filingUnit,
+          dependents: [
+            { ...family.filingUnit.dependents[0], monthsInHome: 7 },
+            {
+              ...family.filingUnit.dependents[0],
+              id: "other",
+              age: 19,
+              eligibleSsn: false,
+              childTaxCreditQualifyingChild: false,
+              eitcQualifyingChild: false,
+              otherDependentCreditEligible: true,
+            },
+          ],
+        },
+      });
+      await withheld("okSalesResident");
+      assert.equal(await page.locator("#us-topic-okSalesResident-2").count(), 0);
+      await page.selectOption("#us-topic-okSalesResident-1", "true");
+      await federal.fill("0");
+      await state.fill("0");
+      await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
+      assert.equal(draft().filingUnit.dependents[0].okSalesResident, true);
+      await fits();
+
+      // The payment alone rules out both claims. Neither residence nor
+      // 538-H eligibility can change the signed total (p1041.md).
+      await open({
+        ...ok,
+        tenure: "owner",
+        homeOverrides: { home: "US-OK", year: 2026, annualPropertyBill: 500, propertyReliefAlreadyIncluded: true },
+        filingUnit: {
+          ...ok.filingUnit,
+          adults: [{ ...ok.filingUnit.adults[0], grossAnnualWages: 48000 }],
+          dependents: [{ ...family.filingUnit.dependents[0], monthsInHome: 7 }],
+        },
+      });
+      await withheld("okSalesResident");
+      for (const topic of ["Household", "Retirement"]) {
+        await page.selectOption("#us-topic", topic);
+        await withheld("okSalesResident");
+        await federal.fill("2001");
+        await total("$6,446");
+        assert.equal(await page.locator("#us-topic-okSalesResident-1").count(), 0);
+        assert.equal(await page.locator("#us-topic-okPropertyClaim").count(), 0);
+        assert.deepEqual(draft().filingUnit.okEitcReceived, { federal: 2001 });
+        await fits();
+        await federal.fill("2000");
+        await withheld("okSalesResident");
+      }
 
       // #836 pension classifications survive a reload, including a federally penalty-free early payment.
       for (const [home, kind] of [
