@@ -1,7 +1,7 @@
-Title: p4-oh-jedd-boundaries
+Title: p420-jedd-boundaries
 URL: https://maps.ohio.gov/arcgis/rest/services/Hosted/JEDDJEDZ/FeatureServer/0?f=pjson
-Fetched: 2026-12-02
-SHA-256 of the original: b77fbbcdca9f1e97c5eb90270d0f441001a18d5d7ec9bb82c91aa741652de56b
+Fetched: 2026-12-21
+SHA-256 of the original: fd393546541750548e6969d2f466cd754fcdd4d7c00f3179d0eceb91c666df9d
 Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
 ================================================================================
 
@@ -224,14 +224,14 @@ Text extract made by `npm run fetch-source`. Check figures against the original 
  "supportsTruncate": true,
  "indexes": [
   {
-   "name": "r9762_sde_rowid_uk",
+   "name": "r9949_sde_rowid_uk",
    "isUnique": true,
    "description": "",
    "fields": "objectid",
    "isAscending": true
   },
   {
-   "name": "a9406_ix1",
+   "name": "a9590_ix1",
    "isUnique": false,
    "description": "",
    "fields": "shape",
