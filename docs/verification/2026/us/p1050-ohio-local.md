@@ -4,7 +4,8 @@
 [Ohio collection](p4-oh.md) on both home and comparison bars. Its standalone schedule has a separate
 schema from the optional gross-wage percentages. An entered percentage, including zero, replaces only
 that home's line. Entered statutory returns still use the [resident worksheet](p633-oh.md).
-No prior golden case or value changes. [Acceptance #918](https://github.com/yuorme/tax-visualizer/issues/918)
+Existing golden files retain their inputs and amounts. Assertions that depended on missing local lines change below.
+[Acceptance #918](https://github.com/yuorme/tax-visualizer/issues/918)
 and [publication #736](https://github.com/yuorme/tax-visualizer/issues/736) remain separate.
 
 ## Independent method
@@ -158,6 +159,57 @@ H is taxable Indian Hill income. School and city are the resulting estimates in 
 - The [mixed and medical examples](p633-oh.md) use $100,050 − $1,000 − $5,000 plus $3,000 pension,
   and $41,000 less $2,400 medical respectively. Arcadia and Athens at 1% give $952 and $941 in the first
   case, $362 and $386 in the second. The medical deduction caps the earned base below W-2 wages.
+
+### p791 New Jersey recovery endpoints
+
+The [New Jersey owner](p791.md#new-jersey-recovery-and-washington-filed-credit) has $26,800 wages,
+$1,600 taxable Social Security and no Ohio senior credit at 62. Ohio removes the benefits. The traditional
+base is $24,400 after one exemption and the earned, municipal and village bases are $26,800. The school
+numerator is 350,411,816 + 268,832,274. The municipal numerator is 4,095,266,992 + 21,336,770 − 1,369,882.
+Dividing by 11,900,510 gives $52.035088 and $345.803153. The [state tax](p414-midwest.md) is zero
+below $26,050. Both local charges together are less than either choice of deductible sales tax.
+
+The $1,599 and $1,600 nontaxable answers select New Jersey cells $556 and $631 after the home election.
+Multiply by [Ohio's 7.29%](../sources/p4-mw-sales-2026.txt) divided by 6.63% to get $611.348416 and
+$693.814480. The [property estimate](../sources/p4-sc-acs-housing.txt) is $530,800 × 12,713,631,600 /
+1,020,371,330,700 = $6,613.666467. Subtract property, $15,470 mortgage interest and each sales amount
+from $28,400 AGI. The [federal table](p8b.md) taxes the $5,725 and $5,625 midpoints at 10%, giving $573
+and $563. Add $2,050.20 FICA and [fuel](p414-midwest.md) on 10,579.904025 New Jersey miles × 1.609344
+× 0.09 / 3.785411784 gallons per mile at $0.184 plus (276 × $0.385 + 89 × $0.0001) / 365 per gallon.
+The annual totals are $10,438.40 and $10,510.87. The $72.47 spread exceeds $15, so Ohio joins the
+affected columns when the split is omitted. Only that membership changes.
+
+## Ohio launch evidence
+
+The [Midwest worksheet](../../../../tests/us/p736/midwest_worksheet.py) previously forced both Ohio
+charges and their statewide copies to blank pending [#420](https://github.com/yuorme/tax-visualizer/issues/420).
+It now uses the annual schedules and the grouping method above. It reconstructs wages from the
+[households](../../../../data/us/2026/publication/profiles.yaml) and [worker contributions](../sources/p4-fed-kff.txt),
+ignoring exported payments. All 15 unedited households have adult filers, one exemption per person, no
+medical adjustment and no traditional deferrals. Only the two retired households and the single working
+senior have pensions. Neither tenure changes the local bases. Each of the 30 worksheet rows therefore gains
+two amounts twice, with no change to any other charge. Refreshing the single checksum for the 870-row
+[hand capture](../sources/p736-hand.csv) binds those 120 entries. The other 840 rows match byte for byte.
+
+The [pinned comparison](p736.md#reproduce-the-comparison) includes local remittance in every household
+digest. The three EITC profiles earn $15,000 − $1,672, $24,000 − $7,471 and $28,000 − $7,471.
+All fall below the state zero band ceiling even before exemptions. For example, the single's $13,328
+less $2,400 gives $10,928 traditional and $13,328 earned. The two averages are $24.4225 and $172.0107.
+The $196.4332 payment is less than $471.6313 sales tax. Sales also wins for the other two and both
+retired profiles. On the working senior returns, combine the [state liabilities](p870.md#ohio) with the
+unrounded local sums. The single pays $2,863 + 17,936,771,354 / 11,900,510 = $4,370.2271 and the couple
+pays $960 + 9,607,344,561 / 11,900,510 = $1,767.3053. Both exceed sales. These four returns change the
+state remittance and Schedule A payment in addition to the local payment. No PE liability changes.
+
+Seven profiles × two tenures now pass. The largest signed discrepancy is about +$3.12 for the working
+joint owner. Federal tax on the $40,675 table midpoint is $4,385 versus PE's $4,382 on $40,650, and
+$960 − $959.877 adds $0.123 before worksheet precision. The other eight profiles in both tenures still
+lack the prior election under [#664](https://github.com/yuorme/tax-visualizer/issues/664). Their combined
+payment stays unknown. All 30 lose both local gaps. The ledger records no new raw mismatch or attribution.
+The medical-expense and after-tax premium edits still need Ohio worksheet lines 1–4 for the single
+and joint two-child households in both tenures. Those edits account for the remaining city and district
+blockers. Ohio stays withheld pending [#918](https://github.com/yuorme/tax-visualizer/issues/918) and
+[#736](https://github.com/yuorme/tax-visualizer/issues/736).
 
 ## Counterexamples
 

@@ -8,6 +8,22 @@ from midwest_worksheet import extract, kansas_homestead_refund, midwest_rows
 
 
 class MidwestWorksheetTest(unittest.TestCase):
+    def test_ohio_rebuilds_the_retired_couples_local_payments(self):
+        inputs = {
+            "state": "OH", "profile": "mfj-senior-retired", "tenure": "owner", "county": None,
+            "localPayment": 999, "incomeTaxPayment": 1234, "workers": [],
+            "filingUnit": {"filingStatus": "married-filing-jointly", "adults": [
+                {"id": "a", "age": 68, "grossAnnualWages": 0, "annualQualifyingPension": 18000,
+                 "socialSecurityBenefits": {"gross": 24000, "taxable": 6660}},
+                {"id": "b", "age": 66, "grossAnnualWages": 0, "annualQualifyingPension": 12000,
+                 "socialSecurityBenefits": {"gross": 16000, "taxable": 4440}}],
+                "dependents": []},
+        }
+        row, = midwest_rows([json.dumps(inputs)])
+        # p1050-ohio-local.md: one SD 100 senior credit and one Indian Hill deduction.
+        self.assertEqual(row["county-income"], "24.4104")
+        self.assertEqual(row["city-income"], "0.0668")
+
     def test_indiana_uses_household_inputs_and_the_ct40_tax_base(self):
         inputs = {
             "state": "IN", "profile": "single", "tenure": "owner", "county": "ADAMS_COUNTY_IN",

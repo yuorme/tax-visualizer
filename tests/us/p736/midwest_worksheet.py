@@ -9,11 +9,13 @@ import json
 import re
 import sys
 from collections import Counter
+from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
+from functools import cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts/us/acceptance"))
-from worksheet import SOURCES, common, numeric_row, retirement_receipts
+from worksheet import ROOT, SOURCES, common, numeric_row, retirement_receipts
 
 STATES = "IL IN IA KS MI MN MO NE ND OH WI".split()
 TESTS = Path(__file__).resolve().parents[1]
@@ -259,6 +261,61 @@ def kansas_credits(unit, wages, bill, rates):
     }
 
 
+@cache
+def ohio_groups():
+    # The published #420 schedules are common inputs. Group equal SD 100 rates
+    # separately from place/workplace pairs, retaining all untaxed residents.
+    data = json.loads((ROOT / "data/us/2026/local/oh/schedules.json").read_text(), parse_float=Decimal)
+    districts, places = Counter(), Counter()
+    for area in data["population"]["areas"].values():
+        school = data["schools"][area["school"]]
+        assert school["effective"]["from"] <= "2026-01-01" and school["effective"]["through"] >= "2026-12-31"
+        districts[school["base"], school["rate"]] += area["residents"]
+        places[area["municipal"], area["workplace"]] += area["residents"]
+    assert districts.total() == places.total() == 11900510
+    return districts, places, data
+
+
+def ohio_local(unit, workers, wages):
+    # p1050-ohio-local.md. The launch households have adult workers, ordinary
+    # private pensions, no medical adjustment and one exemption per person.
+    districts, places, data = ohio_groups()
+    adults = unit["adults"]
+    assert all(a["age"] >= 18 for a in adults)
+    pension = sum(a.get("annualQualifyingPension", 0) for a in adults)
+    magi = wages + pension  # Taxable Social Security is removed in full.
+    exemption = 2400 if magi <= 40000 else 2150 if magi <= 80000 else 1900 if magi < 500000 else 0
+    traditional = max(0, magi - exemption * (len(adults) + len(unit["dependents"])))
+    bases = {"traditional": traditional, "earned-income": min(wages, magi), "no-tax": 0}
+    senior = 50 if any(a["age"] >= 65 for a in adults) else 0
+    school = sum(count * max(0, whole(bases[kind] * rate) - senior)
+                 for (kind, rate), count in districts.items())
+
+    pay = sum(gross - premium for gross, _, premium, _ in workers)
+    hill = magi if magi > 5000 else 0
+    if pension > 500 and traditional < 100000:
+        hill = max(0, hill - min(4000, pension))
+
+    def charge(levy, base):
+        period = levy["effective"]
+        start = max(date(2026, 1, 1), date.fromisoformat(period["from"]))
+        end = min(date(2026, 12, 31), date.fromisoformat(period["through"]))
+        return whole(Decimal(base) * levy["rate"] * ((end - start).days + 1) / 365)
+
+    municipal = 0
+    for (place, job), count in places.items():
+        city = data["municipalities"][place] if place else None
+        resident = charge(city, hill if place == "76582" else pay) if city else 0
+        assert not job or job in data["workplaces"] or job in data["unmatchedBoundaries"]
+        workplace = charge(data["workplaces"][job], pay) if job in data["workplaces"] else 0
+        offset = 0
+        if resident and workplace:
+            credit = city["credit"]
+            offset = min(resident, whole(workplace * credit["factor"]), whole(pay * credit["cap"]))
+        municipal += count * (resident + workplace - offset)
+    return school / districts.total(), municipal / places.total()
+
+
 def midwest_rows(inputs, *, control=False):
     lincoln = {r["Taxing entity"]: Decimal(r["2025 levy"])
                for r in extract("p809-lincoln-levies.txt", "Taxing entity,")}
@@ -279,7 +336,6 @@ def midwest_rows(inputs, *, control=False):
         unit = row["filingUnit"]
         cells, quantities = common(row, FUEL[state])
         workers = quantities["workers"]
-        gross = sum(w[0] for w in workers)
         wages = sum(g - h - k for g, _, h, k in workers)
         bill, rent, valuation = cells["property"], quantities["rent"], quantities["valuation"]
         if "-senior-" in profile:
@@ -354,9 +410,9 @@ def midwest_rows(inputs, *, control=False):
             college = valuation * college_levy / 100
             applied_credit = valuation * nonagland_rate * college_levy / total_levy
             expected["ne-community-college-credit"] = whole(college - applied_credit)
-        elif state == "OH" and (gross or any(a.get("annualQualifyingPension") for a in unit["adults"])):
-            # #420: launch defaults have no municipality or school-district rate.
-            expected["county-income"] = expected["city-income"] = None
+        elif state == "OH":
+            assert not row.get("medical") and all(premium == excluded for _, premium, excluded, _ in workers)
+            expected["county-income"], expected["city-income"] = ohio_local(unit, workers, wages)
         expected.setdefault("default-county-income", expected["county-income"])
         expected.setdefault("default-city-income", expected["city-income"])
         yield numeric_row(row, expected)
