@@ -174,6 +174,9 @@ export function readFilingUnit(base: FilingUnit): FilingUnit {
       eitcQualifyingChild: input(`eitcQualifyingChild-${n}`).checked,
       childTaxCreditQualifyingChild: input(`childTaxCreditQualifyingChild-${n}`).checked,
       otherDependentCreditEligible: input(`otherDependentCreditEligible-${n}`).checked,
+      ...(base.dependents[i]?.okSalesResident !== undefined && {
+        okSalesResident: base.dependents[i].okSalesResident,
+      }),
       ...(base.dependents[i]?.neParentOrLegalGuardian !== undefined && {
         neParentOrLegalGuardian: base.dependents[i].neParentOrLegalGuardian,
       }),
