@@ -127,8 +127,8 @@ AMT and `$15,675` net state tax (`$15,213 + $989 − $527`). Under §290.091 sub
 marriage credit is `$14,686`, yielding `$1,516` AMT and `$16,202` net tax — **+$527** annual tax under the
 statute.
 
-**Engine and status.** The [engine][mn-engine] uses pre-credit tax on line 28. The [implementation notes][us-p6b]
-still cite the draft ([PR #519][pr519]).
+**Engine and status.** The [engine][mn-engine] uses pre-credit tax on line 28 ([#1061][i1061]).
+The [implementation notes][us-p6b] still cite the draft ([PR #519][pr519]).
 
 ## Minnesota, 2026 — child and dependent care credit for newborns
 
@@ -180,7 +180,8 @@ cumulative bracket tax so it matches the final `$100` midpoint row of the tax ta
 **The law.** Applying the marginal brackets enacted in [HB 252 (NMSA §7-2-7)][nm-law] at exactly `$100,000` of
 taxable income yields **$4,358.00** for single filers and **$4,089.00** for joint and head-of-household filers.
 
-**The published table.** [PIT-TRT, page T-7][nm-trt] (2025, carried to 2026) sets the over-`$100,000` base tax
+**The published table.** The model carries [2025 PIT-TRT, page T-7][nm-trt] into 2026 ([#1064][i1064]).
+The table sets the over-`$100,000` base tax
 at **$4,356** (single) and **$4,087** (joint and head of household) plus `4.9%` of excess over `$100,000` — each
 `$2` below statutory tax, matching the `$99,900–$100,000` midpoint row (`$99,950`).
 The 4.9% rate runs through $210,000 single or $315,000 joint or head of household.
@@ -276,7 +277,8 @@ same.
 **The law.** [Administrative Order 10 (AO10)][hfx-ao10], section 6.1, sets the minimum tax payable to the greater
 of `$100` and `1%` of the income band's midpoint, rounded to `$10`. For the 2026/27 income bands (`$0–$39,000`
 through `$54,001–$59,000`), that gives **$200 / $420 / $470 / $520 / $570**. For the 2019/20 bands (`$0–$22,000`
-through `$31,001–$34,000`), the floors derived assuming half-up rounding are **$110 / $240 / $270 / $300 / $330**.
+through `$31,001–$34,000`), the [derived floors][i1066] assume half-up rounding and give
+**$110 / $240 / $270 / $300 / $330**.
 
 **The published guides.** The [2026/27 Affordable Access Guidebook][hfx-guide26] (p. 5) and official Table T
 image print **$170 / $350 / $390 / $430 / $470** — unchanged from 2025/26 — and also use the parenthetical
@@ -291,7 +293,7 @@ $60 relief under AO10 versus `$70` under the guide (**+$10**).
 
 **Engine and status.** The engine stores both `orderFloor` (AO10) and `tableFloor` (guide), uses AO10's
 remaining-tax formula, and marks low-bill households where the two floors disagree as `incomplete` with both
-awards reported rather than presenting a conflicted award as exact. Documented in
+awards reported. [#1066][i1066] tracks the unresolved awards. Documented in
 [municipal-follow-up.md][hfx-note], [22-property-tax-relief.md][ca-22], and [310-history/NS.md][ns-310]
 ([#22][i22], [#225][i225], [#310][i310], [PR #229][pr229], [PR #234][pr234], [PR #326][pr326], [PR #339][pr339]).
 
@@ -523,7 +525,7 @@ one income band without raising the eligibility ceiling in section 2(1).
 couple), section 4 implies payments of **$55.60/year** (single) or **$52/year per eligible adult**
 (**$104/year** for a two-senior couple), whereas strict section 2(1) pays `$0`.
 
-**Engine and status.** The model uses section 4. Actual adjudication is unconfirmed.
+**Engine and status.** The model uses section 4. Actual adjudication is unconfirmed ([#1062][i1062]).
 See [evidence-mb-phase2.md][mb-p2] and [196-history/MB.md][mb-196].
 
 ## Template for future entries
@@ -551,7 +553,7 @@ These comparisons need additional evidence before they can be classified as conf
 - **Nunavut, 2025–2026 — Senior Citizen Supplementary Benefit.** The [2015 Amount of Benefit
   Regulations][nu-reg] say $200 per month. The [program][nu-web] and [official report][nu-rep] describe
   $300 with GIS or Allowance, a difference of $1,200 a year per eligible adult. The [model][nu-196]
-  uses the administered rate. The authorizing change remains unlocated.
+  uses the administered rate. The authorizing change remains unlocated ([#1063][i1063]).
 - **Arkansas, 2026 — Form AR1000ES cliff at $100,000** ([p414-south-central.md][ok-note], [p6b.md][us-p6b]):
   the estimated-tax voucher produces `$3,621.73` at `$99,999` and drops to `$3,618` at `$100,000`; verify against
   the final 2026 Form AR1000F booklet when published.
@@ -580,7 +582,7 @@ These comparisons need additional evidence before they can be classified as conf
   ([196-history/MB.md][mb-196], [196-history/PE.md][pe-196]): MB428 (2020–2025) and PE428 (2020–2023) worksheets
   say enter zero "at or above" `$52,602` (MB) or `$53,112`/`$62,072` (PE), where the continuous `15%` formulas
   still leave `$0.05` of credit base (under `$0.01` of tax).
-- **Newfoundland and Labrador, 2023 — $2 payment suppression.** [Official sources][nl-196] disagree
+- **Newfoundland and Labrador — $2 payment suppression.** [Official sources][nl-196] disagree
   on whether the $2 Seniors' Benefit suppression threshold is annual or quarterly.
 - **Nova Scotia, 2019–2020 and 2026 — Property Tax Rebate for Seniors age/Allowance conflicts**
   ([310-history/NS.md][ns-310]): original 2019 regulations named Allowance while requiring every applicant to be
@@ -604,7 +606,8 @@ Delaware tax separately, the credit "may only be used by the spouse with the gre
 without regard to this credit."
 
 **The published guidance.** The [2025 Form PIT-RES instructions][de-inst] (line 34, pp. 8–10; also PIT-RSS line
-12), carried to 2026, assign the joint federal EITC to the spouse with the higher **line 23 taxable income**.
+12) assign the joint federal EITC to the spouse with the higher **line 23 taxable income**.
+The model carries this instruction into 2026 ([#1065][i1065]).
 
 **Household impact.** Because line 33 balance subtracts personal and age-60+ credits, the higher-taxable-income
 spouse can have the *smaller* balance when only that spouse is 60 or older. With wages of `$20,000` and `$22,000`,
@@ -766,7 +769,13 @@ recorded before the December 20, 2026 statute-over-worksheets policy. Documented
 [pr726]: https://github.com/yuorme/tax-visualizer/pull/726
 [pr740]: https://github.com/yuorme/tax-visualizer/pull/740
 [pr802]: https://github.com/yuorme/tax-visualizer/pull/802
-[filing]: https://uscode.house.gov/usc/119-124/t26/s6012/
+[filing]: https://uscode.house.gov/us/usc/119-124/t26/s6012/
+[i1061]: https://github.com/yuorme/tax-visualizer/issues/1061
+[i1062]: https://github.com/yuorme/tax-visualizer/issues/1062
+[i1063]: https://github.com/yuorme/tax-visualizer/issues/1063
+[i1064]: https://github.com/yuorme/tax-visualizer/issues/1064
+[i1065]: https://github.com/yuorme/tax-visualizer/issues/1065
+[i1066]: https://github.com/yuorme/tax-visualizer/issues/1066
 [chart]: verification/2026/sources/p849-irs.txt#L90-L103
 [salt-law]: verification/2026/sources/p4-fed-usc-164.txt
 [correction]: https://www.irs.gov/forms-pubs/correction-to-state-and-local-income-tax-deduction-amount-in-the-2026-form-1040-es
