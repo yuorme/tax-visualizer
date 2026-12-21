@@ -1,0 +1,16 @@
+Title: City of Tuskegee Occupational Withholding Tax Reconciliation
+URL: https://www.tuskegeealabama.gov/doing-business/occupational-withholding-tax-reconciliation
+Fetched: 2026-12-21
+SHA-256 of the original: fb70f9bbe9d11a2587ace10b226f55fc39294ef264ab7807d75dbc5833ed8c69
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Occupational withholding tax reconciliation
+
+Period columns transcribed from the city's HTML form (the extractor omits forms):
+
+- Total # of employees recorded
+- Total taxable wages
+- Occupational tax withheld
+
+No definitions or instructions for taxable wages appear on the page.
