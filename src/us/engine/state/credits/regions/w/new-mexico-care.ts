@@ -1,3 +1,4 @@
+import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
 import { type FilingUnit, federallyClaimable } from "../../../../../contracts/household.ts";
 import { section21Expenses } from "../../../../federal/care.ts";
 import { type Fields, program } from "../../../../federal/parameters.ts";
@@ -158,15 +159,17 @@ export const newMexicoDayCare: CreditComponentDefinition = {
         : federalCareLine(environment, "dependentCareCredit"));
     const maximum = Math.max(0, gross - allowed);
     if (!maximum) return { amount: 0 };
-    // Under #914 a previously ineligible claim can enter the range. Price the upper
-    // bound against the ordinary zero, even if a recipient's age is still unknown.
-    if (input.jurisdictionInputs.nmPitRcTrial) return { amount: maximum };
-    if (claim?.qualifyingCare && dayCareRebate(lower, allowed, params) !== maximum)
+    // A missing statement confirms no days. A partial one still supports its known recipients.
+    const confirmed = dayCareRebate(lower, allowed, params);
+    const minimum = claim?.additionalHouseholdIncome === undefined ? 0 : confirmed;
+    const trial = input.jurisdictionInputs.nmPitRcTrial;
+    if (trial) return { amount: trial.minimumCare ? minimum : maximum };
+    if (decimalSum(maximum, -minimum) <= materiality.annualTaxUsd) return { amount: minimum };
+    if (claim?.qualifyingCare && confirmed !== maximum)
       throw new CoverageError(
         "nmPitRc.qualifyingCare",
         "Confirm PIT-CG recipient, December age and distinct eligible service days. See https://github.com/yuorme/tax-visualizer/issues/914.",
       );
-    if (claim?.qualifyingCare && claim.additionalHouseholdIncome !== undefined) return { amount: maximum };
     throw new CoverageError(
       id,
       `PIT-RC could refund up to $${maximum.toLocaleString("en-US")}. Confirm ${claim?.qualifyingCare ? "the remaining PIT-RC household income" : "eligible days and fees on the PIT-CG statements"}. See https://github.com/yuorme/tax-visualizer/issues/914.`,
