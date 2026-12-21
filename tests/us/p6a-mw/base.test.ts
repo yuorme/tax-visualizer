@@ -67,6 +67,7 @@ test("P6a-mw fixture hashes, production loader and every collector base program"
   expected.push("nd-resident-income-v2"); // ND-1 senior deductions and pension classifications.
   expected.push("nd-resident-income-v3"); // ND-1 Social Security and Railroad Tier 1 benefit exclusions.
   expected.push("mi-resident-income-v2", "oh-resident-income-v3"); // #870 senior returns.
+  expected.push("oh-resident-income-v4"); // #1050 disability benefits.
   expected.push("oh-resident-income-v2"); // Filed Ohio medical lines and dependent filers postdate the collector.
   expected.push("ks-resident-income-v2", "ne-resident-income-v2"); // #852 senior returns.
   expected.push("mn-resident-income-v2", "wi-resident-income-v3"); // #834 senior returns.

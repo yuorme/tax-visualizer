@@ -386,7 +386,7 @@ test("Ohio's $100 dependent-care worksheet entitlement applies $0 when there is 
   assert.equal(Math.min(entitlement, state.taxBeforeCredits), 0);
 });
 
-test("Ohio preserves the #420 local default gap and verifies both published SD 100 bases", () => {
+test("Ohio prices local defaults, retains the #664 election gap and verifies both published SD 100 bases", () => {
   assert.equal(ohio.localIncome.status, "missing");
   assert.match(ohio.localIncome.reason, /#420/);
   for (const id of Object.keys(golden.OH)) {
@@ -395,8 +395,9 @@ test("Ohio preserves the #420 local default gap and verifies both published SD 1
     assert.equal(bar.incomeTax.status, "incomplete");
     assert.deepEqual(
       bar.incomeTax.gaps.map(gap => gap.path),
-      ["county-income", "city-income"],
+      ["ohPriorLumpSumRetirementCredit"],
     );
+    assert.match(bar.incomeTax.gaps[0].reason, /#664/);
   }
   const traditional = ref.sditTraditionalPublishedExample;
   assert.equal(Math.round(traditional.magiLessExemptions * traditional.residency), traditional.base);

@@ -186,72 +186,42 @@ jurisdictions:
         path: city-income
         issues:
           - 420
-        reason: "Ohio local income is owned by #420; merge its local supplement."
+        reason: "ohMedicalPremiums: Classify payroll and nonpayroll medical costs on Ohio worksheet lines 1–4"
         profiles:
-          - hoh-child-care/owner
-          - hoh-child-care/renter
-          - hoh-eitc-two-children/owner
-          - hoh-eitc-two-children/renter
-          - hoh-one-child/owner
-          - hoh-one-child/renter
-          - mfj-child-care/owner
-          - mfj-child-care/renter
-          - mfj-eitc-two-children/owner
-          - mfj-eitc-two-children/renter
-          - mfj-high-itemizing/owner
-          - mfj-high-itemizing/renter
-          - mfj-no-children/owner
-          - mfj-no-children/renter
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
           - mfj-two-children/owner
           - mfj-two-children/renter
-          - single-eitc/owner
-          - single-eitc/renter
-          - single-high-itemizing/owner
-          - single-high-itemizing/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
           - single/owner
           - single/renter
       - check: complete
         path: county-income
         issues:
           - 420
-        reason: "Ohio local income is owned by #420; merge its local supplement."
+        reason: "ohMedicalPremiums: Classify payroll and nonpayroll medical costs on Ohio worksheet lines 1–4"
+        profiles:
+          - mfj-two-children/owner
+          - mfj-two-children/renter
+          - single/owner
+          - single/renter
+      - check: complete
+        path: ohPriorLumpSumRetirementCredit
+        issues:
+          - 664
+        reason: Confirm prior retirement election history for the annual carryforward (#664)
         profiles:
           - hoh-child-care/owner
           - hoh-child-care/renter
-          - hoh-eitc-two-children/owner
-          - hoh-eitc-two-children/renter
           - hoh-one-child/owner
           - hoh-one-child/renter
           - mfj-child-care/owner
           - mfj-child-care/renter
-          - mfj-eitc-two-children/owner
-          - mfj-eitc-two-children/renter
           - mfj-high-itemizing/owner
           - mfj-high-itemizing/renter
           - mfj-no-children/owner
           - mfj-no-children/renter
-          - mfj-senior-retired/owner
-          - mfj-senior-retired/renter
-          - mfj-senior-working/owner
-          - mfj-senior-working/renter
           - mfj-two-children/owner
           - mfj-two-children/renter
-          - single-eitc/owner
-          - single-eitc/renter
           - single-high-itemizing/owner
           - single-high-itemizing/renter
-          - single-senior-retired/owner
-          - single-senior-retired/renter
-          - single-senior-working-pension/owner
-          - single-senior-working-pension/renter
           - single/owner
           - single/renter
   US-OK:

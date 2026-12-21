@@ -19,6 +19,7 @@ import { type ScoredElection, selectElection } from "./household/elections.ts";
 import { pricePensionBounds } from "./household/indiana.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
 import { neMedicalWorkers } from "./household/midwest-seniors.ts";
+import { ohioRange, priceOhioBounds } from "./household/ohio.ts";
 import {
   checkSeniorRebates,
   priceSeniorElection,
@@ -140,6 +141,7 @@ function calculateBar(
   quantities: SharedHouseholdQuantities,
   actual?: number,
   ksHomestead?: KansasClaim,
+  ohio?: { range?: ReturnType<typeof ohioRange>; trial?: JurisdictionInputs },
 ): Omit<HouseholdJurisdictionResult, "healthCost"> {
   const { filingUnit } = scenario;
   const { jurisdiction } = data;
@@ -148,6 +150,7 @@ function calculateBar(
     a => missingDisabilityWages(a) || (a.disabilityLine1h && !a.disabilityPayrollExempt),
   );
   if ((jurisdiction === "US-IN" || uncertainDisability) && quantities.workers.status === "complete") {
+    const range = jurisdiction === "US-OH" ? ohioRange() : undefined;
     const priced = pricePensionBounds(
       scenario,
       jurisdiction,
@@ -161,9 +164,10 @@ function calculateBar(
           workers ? { ...quantities, workers: { status: "complete", value: workers } } : quantities,
           actual,
           ksHomestead,
+          { range },
         ),
     );
-    if (priced) return priced;
+    if (priced && !range?.material) return priced;
   }
   const explicitGrossBill =
     ["US-WI", "US-KY", "US-LA", "US-OK", "US-CT"].includes(jurisdiction) &&
@@ -253,6 +257,18 @@ function calculateBar(
         ksHomestead: { ...raw.ksHomestead, ...history },
         annualOwnerTax: { status: "missing", unit: "USD/year", ...gap },
       };
+  }
+  if (ohio?.trial) resolved = ohio.trial;
+  else if (jurisdiction === "US-OH" && !uncertainDisability) {
+    const priced = priceOhioBounds(
+      scenario,
+      data,
+      quantities,
+      resolved,
+      (variant, facts) => calculateBar(variant, federalData, data, quantities, actual, undefined, { trial: facts }),
+      ohio?.range,
+    );
+    if (priced) return priced;
   }
   const lines = [...calculateDefaultTaxes({ scenario, quantities, inputs: resolved, federal: federalData, data })];
   const sales = lines.find(line => line.category === "sales");

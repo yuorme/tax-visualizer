@@ -338,19 +338,23 @@ test("a property line may be negative only where a refundable housing program pa
   assert.ok(nonRefundCheck.findings.some(f => f.check === "line-sign" && f.path === "property"));
 });
 
-test("an Ohio wage household is incomplete while the Ohio local data (#420) is not merged", () => {
+test("Ohio prices both local returns at home and beside New York without a flat default rate", () => {
   assert.equal(column("US-OH").localIncome.status, "missing");
-  const gaps = resultGaps(home("US-OH", "single", "owner"));
+  const result = home("US-OH", "single", "owner");
   assert.deepEqual(
-    gaps.map(g => [g.path, citedIssues(g.reason)]),
+    resultGaps(result).map(g => [g.path, citedIssues(g.reason)]),
+    [["ohPriorLumpSumRetirementCredit", [664]]],
+  );
+  assert.deepEqual(
+    result.tax.lines.filter(l => l.category === "local-income").map(l => [l.id, l.status, l.amount?.toFixed(2)]),
     [
-      ["county-income", [420]],
-      ["city-income", [420]],
+      ["county-income", "estimated", "116.95"],
+      ["city-income", "estimated", "752.64"],
     ],
   );
-  // The same gap holds Ohio as a column beside the previous jurisdiction's home (New York in code order).
-  const views = new Set(checkJurisdiction(data, only(["single"]), "US-OH").findings.map(f => f.view));
-  assert.deepEqual(views, new Set(["home", "column:US-NY"]));
+  const check = checkJurisdiction(data, only(["single"]), "US-OH");
+  assert.deepEqual(new Set(check.findings.map(f => f.view)), new Set(["home", "column:US-NY"]));
+  assert.deepEqual(new Set(check.findings.map(f => f.path)), new Set(["ohPriorLumpSumRetirementCredit"]));
 });
 
 test("the income election's gaps are kept, and a line waiting for it names the election's issues", () => {

@@ -14,7 +14,7 @@ import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { household, year } from "../p414-midwest/production.ts";
 import golden from "../p812/mi-city-golden.json" with { type: "json" };
 
-const launches = [...launchCases(midwestHandStates, controlProfiles())].filter(({ input }) =>
+const launches = [...launchCases(midwestHandStates, controlProfiles(), year)].filter(({ input }) =>
   midwestHandStates.has(input.state),
 );
 const midwest = (table: string) => new Map([...readTable(table)].filter(([, row]) => midwestHandStates.has(row.state)));
@@ -31,7 +31,7 @@ test("live Midwest acceptance clears the reviewed KS, MI, MN and NE cases and ke
       passes[row.state]++;
     }
   }
-  assert.deepEqual(passes, { IA: 30, IL: 30, IN: 30, KS: 30, MI: 30, MN: 30, MO: 30, ND: 30, NE: 30, OH: 0, WI: 28 });
+  assert.deepEqual(passes, { IA: 30, IL: 30, IN: 30, KS: 30, MI: 30, MN: 30, MO: 30, ND: 30, NE: 30, OH: 14, WI: 28 });
 });
 
 const idOf = ({ state, profile, tenure }: { state: string; profile: string; tenure: string }) =>
@@ -126,7 +126,7 @@ test("Midwest worksheets cover all profiles and tenures, including known lines i
     MO: [30, 0, 0],
     ND: [30, 0, 0],
     NE: [22, 0, 8],
-    OH: [0, 0, 30],
+    OH: [14, 0, 16],
     WI: [28, 2, 0],
   });
 });

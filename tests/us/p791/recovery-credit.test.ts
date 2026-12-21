@@ -80,6 +80,7 @@ test("each NJ sales cell uses its elected ANCHOR recovery in every comparison co
     "US-NM",
     "US-NV",
     "US-NY",
+    "US-OH",
     "US-OK",
     "US-PA",
     "US-RI",

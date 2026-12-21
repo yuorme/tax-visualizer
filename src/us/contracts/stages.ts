@@ -76,6 +76,8 @@ export interface JurisdictionInputs {
   miPensionBound?: "ordinary" | "taxable" | "exempt" | "safety" | "uncovered";
   miNoAlternateRent?: true;
   miAllReceiptsAssistance?: true;
+  /** Ohio-only trial. The pension remainder is exempt, with federal lines held fixed. */
+  ohExemptPensionIds?: readonly string[];
   ohRetirementBound?: "full" | "none";
   ohPriorRetirementBound?: boolean;
   ohPriorDistributionBound?: boolean;

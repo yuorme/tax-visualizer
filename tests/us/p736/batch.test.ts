@@ -6,11 +6,12 @@ import path from "node:path";
 import test from "node:test";
 import { pathToFileURL } from "node:url";
 import { parse } from "yaml";
-import { context, preview, promote, submitted, summary, writePromotion } from "../../../scripts/us/acceptance/batch.ts";
+import { preview, promote, submitted, summary, writePromotion } from "../../../scripts/us/acceptance/batch.ts";
 import { controlProfiles, launchCases, selectStates } from "../../../scripts/us/acceptance/cases.ts";
 import {
   acceptsRun,
   activeComparisons,
+  captures,
   comparisons,
   evaluateState,
   evidencedJurisdictions,
@@ -32,10 +33,11 @@ import {
   statesDir,
   withFacts,
 } from "../../../scripts/us/acceptance/scope.ts";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { publicationProfilesFileSchema } from "../../../src/us/data/schema.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
-import { profilesPath, statusPath } from "../../../src/us/publication/load.ts";
+import { loadProfiles, profilesPath, statusPath } from "../../../src/us/publication/load.ts";
 import { acceptanceBlocker, jurisdictionStatus } from "../../../src/us/publication/status.ts";
 import { applyTopicPending } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
@@ -45,14 +47,31 @@ function required<T>(value: T | undefined): T {
   return value;
 }
 
-const ctx = context();
+type LaunchSample = ReturnType<typeof launchCases> extends Iterable<infer T> ? T : never;
+
+const ctx = {
+  data: productionYear(2026),
+  launch: loadProfiles(2026),
+  base: captures(),
+  previous: readTable("triage", "live"),
+};
 const controls = { ...ctx, launch: controlProfiles(), previous: readTable("triage", "control") };
-const sample = (state: string) =>
-  required(
-    [...launchCases(new Set([state]), controls.launch, ctx.data)].find(
-      c => c.input.profile === "single" && c.input.tenure === "owner",
-    ),
-  );
+const controlCases = new Map<string, LaunchSample>();
+const controlCase = (state: string, profile: string, tenure: "owner" | "renter") => {
+  const id = [state, profile, tenure].join("/");
+  let pristine = controlCases.get(id);
+  if (!pristine) {
+    const target = required(controls.launch.profiles.find(p => p.id === profile));
+    const tenures = target.tenures.filter(t => t === tenure);
+    const [entry] = launchCases(new Set([state]), { ...controls.launch, profiles: [{ ...target, tenures }] }, ctx.data);
+    pristine = required(entry);
+    const { input } = pristine;
+    assert.equal([input.state, input.profile, input.tenure].join("/"), id);
+    controlCases.set(id, pristine);
+  }
+  return structuredClone(pristine);
+};
+const sample = (state: string) => controlCase(state, "single", "owner");
 const source = { file: "p4-w-ak-ui.txt", line: "2026 worker contribution" };
 const manifest: Evidence = {
   state: "AK",
@@ -284,7 +303,7 @@ test("preview a pass, missing worksheets, substituted county and incomplete case
     ["NC", 0, 0],
     ["SC", 0, 0],
     ["CO", 30, 0],
-    ["OH", 0, 30],
+    ["OH", 14, 16],
   ] as const) {
     const result = preview(state, controls, path.join(os.tmpdir(), "p736-no-submissions"));
     const counts = summary(result);
@@ -492,11 +511,7 @@ test("refund signs, exact $15, combined cents and offsetting components survive 
 });
 
 test("Albany and the statewide return check remittance, election, deductions, refunds and net income separately", () => {
-  const entry = required(
-    [...launchCases(new Set(["NY"]), controls.launch, ctx.data)].find(
-      c => c.input.profile === "single" && c.input.tenure === "renter",
-    ),
-  );
+  const entry = controlCase("NY", "single", "renter");
   const id = "NY/single/renter";
   const tables = selected(ctx.base, new Set(["NY"]));
   // NY benchmark in p4-ne. The standard deduction wins on both pinned returns. The NY single
@@ -548,11 +563,7 @@ test("Albany and the statewide return check remittance, election, deductions, re
 
 test("statewide deductions cannot cancel each other even at zero taxable income", () => {
   const states = new Set(["DE"]);
-  const entry = required(
-    [...launchCases(states, controls.launch, ctx.data)].find(
-      c => c.input.profile === "single-senior-retired" && c.input.tenure === "renter",
-    ),
-  );
+  const entry = controlCase("DE", "single-senior-retired", "renter");
   const id = "DE/single-senior-retired/renter";
   const tables = selected(ctx.base, states);
   // p736-de-ky worksheet. No local charges or remittances in either view.
@@ -712,7 +723,7 @@ test("A2 report never restores a selected missing capture from saved triage", ()
   const states = new Set(["AK"]);
   const base = selected(ctx.base, states);
   const runs = () => [...activeComparisons(controls.launch, states, base, undefined, ctx.data)];
-  const previous = readTable("triage");
+  const previous = new Map(controls.previous);
   const all = runs();
   assert.equal(report(all, previous, states).get("CO/single/owner"), previous.get("CO/single/owner"));
   base.oracle.delete("AK/single/owner");
@@ -747,11 +758,7 @@ test("A3 PE Vermont line replacement changes only the property refund aggregate"
 test("B2 first-wave and regional component guards apply to staged worksheets", () => {
   for (const state of ["AK", "CO", "IN"]) {
     const tables = structuredClone(selected(ctx.base, new Set([state])));
-    const entry = required(
-      [...launchCases(new Set([state]), controls.launch, ctx.data)].find(
-        c => c.input.profile === "single" && c.input.tenure === "renter",
-      ),
-    );
+    const entry = controlCase(state, "single", "renter");
     const sheet = required(tables.hand.get(`${state}/single/renter`));
     assert.ok(acceptsRun(scoreCase(entry, tables, manifest)));
     sheet.sales = (Number(sheet.sales) + 10).toFixed(4);
@@ -761,11 +768,7 @@ test("B2 first-wave and regional component guards apply to staged worksheets", (
 
 function statewideFixture(state: "NY" | "VT") {
   const profile = state === "NY" ? "single" : "single-eitc";
-  const entry = required(
-    [...launchCases(new Set([state]), controls.launch, ctx.data)].find(
-      c => c.input.profile === profile && c.input.tenure === "renter",
-    ),
-  );
+  const entry = controlCase(state, profile, "renter");
   const tables = selected(ctx.base, new Set([state]));
   const id = [state, profile, "renter"].join("/");
   const city = state === "NY" ? "760.4863" : "0.0000";
@@ -902,7 +905,7 @@ test("B3 a statewide-only correction retains the raw discrepancy and its own fin
 
 test("A4 a promoted ledger retains the original control outcome and checks the active one independently", () => {
   const states = new Set(["NC"]);
-  const previous = readTable("triage");
+  const previous = new Map(controls.previous);
   // Exercise serialization independently of any actual sign-off or changes to the shared captures.
   const runs = [...activeComparisons(controls.launch, states, ctx.base, undefined, ctx.data)].map(r => ({
     ...r,
@@ -944,7 +947,7 @@ test("B3 full returns expose both findings and legacy diagnostics retain matchin
   assert.equal(vt.comparableStatewideOutcome, "within");
   const states = new Set(["OR"]);
   const runs = activeComparisons(controls.launch, states, ctx.base, undefined, ctx.data);
-  const row = required(report(runs, readTable("triage"), states, true).get("OR/hoh-one-child/owner"));
+  const row = required(report(runs, new Map(controls.previous), states, true).get("OR/hoh-one-child/owner"));
   assert.equal(row.finding, "or-leave");
   assert.equal(row.statewideOutcome, "mismatch");
 });
@@ -1127,11 +1130,7 @@ for (const [id, fields] of Object.entries({
   test(`R2 B2 staged ${id} keeps each pinned worksheet amount`, () => {
     const [state, profile, tenure] = id.split("/");
     const states = new Set([state]);
-    const entry = required(
-      [...launchCases(states, controls.launch, ctx.data)].find(
-        c => c.input.profile === profile && c.input.tenure === tenure,
-      ),
-    );
+    const entry = controlCase(state, profile, tenure as "owner" | "renter");
     const tables = structuredClone(selected(ctx.base, states));
     const sheet = required(tables.hand.get(id));
     const passes = () => acceptsRun(scoreCase(entry, tables, { ...manifest, state }));

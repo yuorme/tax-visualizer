@@ -44,6 +44,7 @@ export const rules: StateBaseRegistry = {
   "agi-less-income-tiered-exemptions-and-medical": ohio,
   "oh-resident-income-v2": ohioResident,
   "oh-resident-income-v3": ohioResident,
+  "oh-resident-income-v4": ohioResident,
   "mi-resident-income-v2": personalExemptions,
   "wi-resident-income-v2": wisconsinResident,
   "wi-agi-sliding-standard-deduction": wisconsin,
