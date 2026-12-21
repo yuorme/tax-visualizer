@@ -184,6 +184,8 @@ export function resultGaps(result: HouseholdJurisdictionResult): CoverageGap[] {
 }
 
 export interface ResultContext {
+  /** Actual claim inputs for this home, comparison or edit, including explicit zeros. */
+  filingUnit?: UsScenario["filingUnit"];
   netRefundPossible: boolean;
   sources: UsYearData["sources"];
   /** Lines priced from an editor entry alone: they show the entered amount and cite no source. */
@@ -194,13 +196,19 @@ export interface ResultContext {
 
 export function resultFindings(
   result: HouseholdJurisdictionResult,
-  { netRefundPossible, sources, userEnteredLines = [], refundSources = new Set() }: ResultContext,
+  { filingUnit, netRefundPossible, sources, userEnteredLines = [], refundSources = new Set() }: ResultContext,
 ): Omit<Finding, "profile" | "view">[] {
-  const findings: Omit<Finding, "profile" | "view">[] = resultGaps(result).map(gap => ({
-    check: "complete",
-    path: gap.path,
-    reason: gap.reason,
-  }));
+  const findings: Omit<Finding, "profile" | "view">[] = [];
+  for (const gap of resultGaps(result)) {
+    // Both 538-S and 538-H report one gap for two independently editable
+    // payments. Only require them when the engine says they can change relief.
+    if (gap.path === "okEitcReceived" && filingUnit) {
+      const missing = (["federal", "oklahoma"] as const).filter(k => filingUnit.okEitcReceived?.[k] === undefined);
+      for (const key of missing) findings.push({ check: "complete", path: `${gap.path}.${key}`, reason: gap.reason });
+      if (missing.length) continue;
+    }
+    findings.push({ check: "complete", path: gap.path, reason: gap.reason });
+  }
   const { tax } = result;
   if (tax.status === "complete") {
     if (!Number.isFinite(tax.netYearlyTax))
@@ -334,7 +342,12 @@ export function checkJurisdiction(
           : calculateHousehold(scenario, { ...data, jurisdictions: columns });
       const result = calculation.results.find(r => r.jurisdiction === jurisdiction);
       if (!result) throw new Error("No result for the jurisdiction");
-      for (const finding of resultFindings(result, { ...context, sources: data.sources, refundSources }))
+      for (const finding of resultFindings(result, {
+        ...context,
+        filingUnit: scenario.filingUnit,
+        sources: data.sources,
+        refundSources,
+      }))
         findings.push({ ...finding, ...label });
       return { calculation, result };
     } catch (error) {
