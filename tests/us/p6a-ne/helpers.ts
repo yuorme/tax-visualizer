@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import path from "node:path";
+import { beforeEach } from "node:test";
 import { complete } from "../../../scripts/us/test-fixtures/complete.ts";
-import { freezeYear } from "../../../scripts/us/test-fixtures/freeze-year.ts";
+import { yearCopies } from "../../../scripts/us/test-fixtures/year-copies.ts";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
 import type { FederalElection, StateBaseInput, StateElection, StateTaxBase } from "../../../src/us/contracts/stages.ts";
 import type { Datum, FilingStatus, Jurisdiction, ResolvedInput } from "../../../src/us/contracts/values.ts";
@@ -15,7 +16,12 @@ import {
 import type { StateBaseOptions } from "../../../src/us/engine/state/base/index.ts";
 
 export { complete };
-export const data = freezeYear(loadYear(2026, path.join(import.meta.dirname, "inputs")));
+
+const copy = yearCopies(loadYear(2026, path.join(import.meta.dirname, "inputs")));
+export let data = copy();
+beforeEach(() => {
+  data = copy();
+});
 export const entry = (value: number): ResolvedInput<"USD/year"> => ({
   status: "available",
   value,

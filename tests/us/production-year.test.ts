@@ -55,7 +55,15 @@ test("a warm 2026 snapshot cannot satisfy a 2025 request", () => {
   assert.throws(() => productionYear(2025), /US data supports tax year 2026 only/);
 });
 
-test("the credit evidence tracker can wrap nested reads on a frozen fixture", () => {
+test("two callers get distinct years, federal defaults and state tables", () => {
+  const first = productionYear(2026);
+  const second = productionYear(2026);
+  assert.notEqual(first, second);
+  assert.notEqual(first.federal.defaults, second.federal.defaults);
+  assert.notEqual(first.jurisdictions[0].incomeTax.schedule, second.jurisdictions[0].incomeTax.schedule);
+});
+
+test("the credit evidence tracker can wrap nested reads on a private fixture", () => {
   const [program] = pilotPrograms(newYork.incomeTax.schedule);
   const used = new Set<typeof program.evidence>();
   const tracked = trackEvidence(program, used);
@@ -63,9 +71,11 @@ test("the credit evidence tracker can wrap nested reads on a frozen fixture", ()
   assert.ok(used.has(program.evidence));
 });
 
-test("the pilot column accessor rejects removing a New York schedule program", () => {
+test("a pilot column caller can remove a New York schedule program privately", () => {
   const programs = pilotPrograms(pilotColumn("NY").incomeTax.schedule);
-  assert.throws(() => programs.pop(), TypeError);
+  const count = programs.length;
+  assert.ok(programs.pop());
+  assert.equal(pilotPrograms(pilotColumn("NY").incomeTax.schedule).length, count - 1);
 });
 
 test("a later pilot column lookup still has the complete New York schedule", () => {
@@ -74,11 +84,10 @@ test("a later pilot column lookup still has the complete New York schedule", () 
   assert.deepEqual(pilotColumn("NY").incomeTax.schedule, ny.incomeTax.schedule);
 });
 
-test("P8b named columns also reject changes through their nested aliases", () => {
-  assert.throws(() => pilotPrograms(newYork.incomeTax.schedule).pop(), TypeError);
-  assert.throws(() => {
-    texas.sales.combinedRate = newYork.sales.combinedRate;
-  }, TypeError);
+test("P8b named columns share mutations only within the current test", () => {
+  assert.ok(pilotPrograms(newYork.incomeTax.schedule).pop());
+  texas.sales.combinedRate = newYork.sales.combinedRate;
+  assert.equal(pilot.jurisdictions[2].sales.combinedRate, newYork.sales.combinedRate);
 });
 
 test("later P8b consumers still see both original named columns", () => {
@@ -92,16 +101,24 @@ test("later P8b consumers still see both original named columns", () => {
   );
 });
 
-for (const [name, year] of Object.entries({ parameters, midwest, northeast, southCentral, west, pilot })) {
-  test(`${name} rejects nested mutations of the shared year`, () => {
-    assert.throws(() => {
-      delete year.federal.defaults.health.hawaiiPrepaidHealth;
-    }, TypeError);
-    assert.throws(() => year.jurisdictions.pop(), TypeError);
-    assert.ok(Object.isFrozen(year));
+// Read the live export inside each test, after the helper has installed its private copy.
+for (const [name, current] of Object.entries({
+  parameters: () => parameters,
+  midwest: () => midwest,
+  northeast: () => northeast,
+  southCentral: () => southCentral,
+  west: () => west,
+  pilot: () => pilot,
+})) {
+  test(`${name} permits nested mutations on this test's copy`, () => {
+    const year = current();
+    delete year.federal.defaults.health.hawaiiPrepaidHealth;
+    assert.ok(year.jurisdictions.pop());
+    assert.equal(current().federal.defaults.health.hawaiiPrepaidHealth, undefined);
   });
 
   test(`${name} still exposes the original defaults and columns in a later test`, () => {
+    const year = current();
     assert.deepEqual(year.federal.defaults.health, cold.federal.defaults.health);
     const codes = year === pilot ? ["US-CA", "US-NY", "US-TX"] : cold.jurisdictions.map(j => j.jurisdiction);
     assert.deepEqual(

@@ -1,18 +1,20 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import test, { beforeEach } from "node:test";
 import { fileURLToPath } from "node:url";
 import { deriveDriving } from "../../../scripts/us/derive/driving.ts";
 import { deriveHousing } from "../../../scripts/us/derive/housing.ts";
 import { deriveIrsSpending } from "../../../scripts/us/derive/irs-spending.ts";
 import { deriveLocalIncome } from "../../../scripts/us/derive/local-income.ts";
 import { datum, readPinned } from "../../../scripts/us/derive/shared.ts";
-import { freezeYear } from "../../../scripts/us/test-fixtures/freeze-year.ts";
 import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { changeHome, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import households from "../p8b/households.json" with { type: "json" };
 
-export const year = freezeYear(productionYear(2026));
+export let year = productionYear(2026);
+beforeEach(() => {
+  year = productionYear(2026);
+});
 
 interface ExpectedHousehold {
   elections: { federal: string; state: string };

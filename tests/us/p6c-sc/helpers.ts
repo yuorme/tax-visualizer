@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import path from "node:path";
-import { freezeYear } from "../../../scripts/us/test-fixtures/freeze-year.ts";
+import { beforeEach } from "node:test";
+import { yearCopies } from "../../../scripts/us/test-fixtures/year-copies.ts";
 import { type FilingUnit, parseScenario } from "../../../src/us/contracts/household.ts";
 import type { FederalReturnLines, SharedHouseholdQuantities } from "../../../src/us/contracts/stages.ts";
 import type {
@@ -15,9 +16,14 @@ import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateWageBases } from "../../../src/us/engine/federal/index.ts";
 import type { CreditInput } from "../../../src/us/engine/state/credits/index.ts";
 
+let copy: ReturnType<typeof yearCopies> | undefined;
 let archived: ReturnType<typeof loadYear> | undefined;
+beforeEach(() => {
+  archived = undefined;
+});
 export function archivedYear() {
-  archived ??= freezeYear(loadYear(2026, path.join(import.meta.dirname, "inputs")));
+  copy ??= yearCopies(loadYear(2026, path.join(import.meta.dirname, "inputs")));
+  archived ??= copy();
   return archived;
 }
 export function complete<T>(result: Covered<T>): T {

@@ -1,9 +1,14 @@
 import assert from "node:assert/strict";
+import { beforeEach } from "node:test";
 import { parameterYear } from "../../../scripts/us/test-fixtures/parameter-year.ts";
 import type { Parameter } from "../../../src/us/data/schema.ts";
 
-export const year = parameterYear();
-export const federal = year.federal;
+export let year = parameterYear();
+export let federal = year.federal;
+beforeEach(() => {
+  year = parameterYear();
+  federal = year.federal;
+});
 
 export function parameter(id: string, ...keys: (string | number)[]): Parameter {
   const set = id === "federal-social-security" || id === "federal-medicare" ? federal.payroll : federal.incomeTax;
