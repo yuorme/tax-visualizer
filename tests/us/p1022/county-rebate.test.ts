@@ -333,6 +333,7 @@ test("An owner with zero care needs county or pension details when their combine
   assert.equal(incomeTax.gaps[0].path, "nmRebateCounty");
   assert.match(incomeTax.gaps[0].reason, /county or pension classification/i);
   assert.doesNotMatch(incomeTax.gaps[0].reason, /PIT-CG/);
+  assert.doesNotMatch(incomeTax.gaps[0].reason, /#\d+|issues\/\d+/i);
 });
 
 for (const row of section125.pension) {
@@ -366,6 +367,14 @@ test("Missing PIT-CG combines with dates, county and the last cent of an unresol
     const s = missingStatement(14, expenses);
     delete s.nmCoveredQuarters;
     checkCare(s, ranked ? -4045.76 : null, ranked ? -1342 : null);
+    if (!ranked) {
+      const payroll = calculateHousehold(s, data).results[0].tax.lines.find(
+        l => l.id === "nm-workers-compensation-assessment",
+      );
+      assert.equal(payroll?.status, "missing");
+      assert.match(payroll.reason, /NM covered quarter-ends/i);
+      assert.doesNotMatch(payroll.reason, /#\d+|issues\/\d+/i);
+    }
     const county = missingStatement(14, expenses, 26, 24001);
     delete county.filingUnit.nmRebateCounty;
     const tax = calculateHousehold(county, data).results[0].tax;
@@ -402,7 +411,7 @@ function withheld(s: UsScenario, path: string) {
     assert.doesNotMatch(gap.reason, /914/);
     if (path === "nmRebateCounty") {
       assert.match(gap.reason, /confirm whether your principal residence is in a PIT-RC rebate county for line 18c/i);
-      assert.ok(gap.reason.endsWith("https://github.com/yuorme/tax-visualizer/issues/1084"));
+      assert.doesNotMatch(gap.reason, /#\d+|issues\/\d+/i);
     } else if (path === "nmPitRc.additionalHouseholdIncome") {
       assert.match(gap.reason, /confirm other PIT-RC household income, including zero/i);
     } else {
