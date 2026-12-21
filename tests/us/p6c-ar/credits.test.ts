@@ -4,11 +4,12 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { parse } from "yaml";
+import { data as region } from "../../../scripts/us/test-fixtures/south-central-credits.ts";
 import { validateYear } from "../../../src/us/data/load.ts";
 import { type CreditInput, createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { bindSelectedUnits } from "../../../src/us/engine/state/credits/selected-units.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
-import { complete, type Fixture, input as makeInput, data as region } from "../p6c-sc/helpers.ts";
+import { complete, type Fixture, input as makeInput } from "../p6c-sc/helpers.ts";
 
 const read = (file: string) => fs.readFileSync(path.join(import.meta.dirname, file), "utf8");
 const column = parse(read("inputs/AR.yaml"));

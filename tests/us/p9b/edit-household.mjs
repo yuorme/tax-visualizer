@@ -512,6 +512,87 @@ try {
       await open({ ...newborn, filingUnit: stale.filingUnit });
       await checkAgeEdit();
 
+      // #1053 New Hampshire DP-8 collects town (ratio + education rate), net assessment and share.
+      const nh = {
+        ...owner,
+        home: "US-NH",
+        homeOverrides: undefined,
+        household: {},
+        filingUnit: {
+          ...owner.filingUnit,
+          filingStatus: "single",
+          adults: [{ id: "adult-1", age: 35, eligibleSsn: true, grossAnnualWages: 15000 }],
+          dependents: [],
+        },
+      };
+      const nhTown = page.locator("#us-topic-nhDp8Town");
+      const nhRates = page.locator("#us-topic-nhDp8Rates");
+      const nhAssessment = page.locator("#us-topic-nhDp8Assessment");
+      const nhShare = page.locator("#us-topic-nhDp8Share");
+      await open(nh);
+      await withheld("nh-low-moderate-property-relief");
+      await page.selectOption("#us-topic", "Home");
+      await nhTown.selectOption("manchester");
+      await nhRates.waitFor();
+      assert.equal(await nhRates.textContent(), "Ratio 0.99 · $0.99/$1,000");
+      await nhAssessment.fill("487100");
+      await nhShare.fill("100");
+      await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
+      assert.deepEqual(draft().nhHomesteadRelief, {
+        town: "manchester",
+        equalizationRatio: 0.99,
+        stateEducationTaxPerThousand: 0.99,
+        assessedValueAfterExemptions: 487100,
+        qualifyingHomesteadPercent: 100,
+      });
+      await nhShare.fill("101");
+      assert.equal(await nhShare.getAttribute("aria-invalid"), "true");
+      await nhShare.fill("10");
+      await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
+      await page.reload();
+      assert.equal(await nhTown.inputValue(), "manchester");
+      assert.equal(await nhAssessment.inputValue(), "487100");
+      assert.equal(await nhShare.inputValue(), "10");
+      assert.equal(await nhRates.textContent(), "Ratio 0.99 · $0.99/$1,000");
+      await page.getByRole("button", { name: "About new hampshire dp-8 town" }).focus();
+      assert.match(await page.locator("#tip:visible").textContent(), /equalization ratio.*state education tax rate/i);
+      await page.keyboard.press("Escape");
+      await fits();
+      if (width < 1280 && process.argv.includes("--nh-screenshots")) {
+        const dir = new URL("../p1053/screenshots/", import.meta.url);
+        mkdirSync(dir, { recursive: true });
+        await page.locator("#us-topics").evaluate(el => el.scrollIntoView());
+        await page.screenshot({ path: fileURLToPath(new URL(`nh-${width}-${colorScheme}.png`, dir)) });
+      }
+      await page.getByRole("button", { name: "Clear new hampshire dp-8 town" }).click();
+      await withheld("nh-low-moderate-property-relief");
+      assert.deepEqual(draft().nhHomesteadRelief, {
+        assessedValueAfterExemptions: 487100,
+        qualifyingHomesteadPercent: 10,
+      });
+      // Raising wages above the cap hides the DP-8 inputs and clears the stale parcel.
+      await page.fill("#us-wages-1", "50000");
+      await page.keyboard.press("Tab");
+      await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
+      await nhTown.waitFor({ state: "detached" });
+      assert.equal(draft().nhHomesteadRelief, undefined);
+      await fits();
+      // NH comparison column exposes the same inputs and hides them when another destination is chosen.
+      await open({ ...nh, home: "US-MA" });
+      await page.selectOption("#us-topic", "Home");
+      await page.locator("#us-estimate .us-total").waitFor();
+      assert.equal(await nhTown.count(), 0);
+      await page.selectOption("#us-destination", "US-NH");
+      await page.locator("#us-comparison h3", { hasText: "Known yearly tax subtotal" }).waitFor();
+      assert.match(await page.textContent("#us-comparison"), /nh-low-moderate-property-relief/);
+      await nhTown.selectOption("manchester");
+      await nhAssessment.fill("487100");
+      await nhShare.fill("100");
+      await page.locator("#us-comparison h3", { hasText: "Estimated yearly tax" }).waitFor();
+      await fits();
+      await page.selectOption("#us-destination", "");
+      await nhTown.waitFor({ state: "detached" });
+
       // #836 pension classifications survive a reload, including a federally penalty-free early payment.
       for (const [home, kind] of [
         ["US-AL", "military"],

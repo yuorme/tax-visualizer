@@ -7,6 +7,7 @@ import { deriveDriving } from "../../../scripts/us/derive/driving.ts";
 import { deriveHousing } from "../../../scripts/us/derive/housing.ts";
 import { deriveIrsSpending } from "../../../scripts/us/derive/irs-spending.ts";
 import { readPinned } from "../../../scripts/us/derive/shared.ts";
+import { scheduleInput } from "../../../scripts/us/test-fixtures/schedule-input.ts";
 import type { StateFilingStatus } from "../../../src/us/contracts/values.ts";
 import type { JurisdictionData, Parameter, ProgramSet } from "../../../src/us/data/schema.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
@@ -14,7 +15,6 @@ import { createStateCreditCalculator } from "../../../src/us/engine/state/credit
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { pilotAmount, pilotFields, pilotPrograms } from "../p4-fed/pilot-parameters.ts";
 import references from "../p4-mw/reference-values.json" with { type: "json" };
-import { inputFor } from "../p6b/helpers.ts";
 import { input as creditInput } from "../p6c-mw/helpers.ts";
 import households from "../p8b/households.json" with { type: "json" };
 import golden from "./golden-batch5.json" with { type: "json" };
@@ -55,10 +55,12 @@ function result(options: Parameters<typeof household>[1], data = ohio) {
 }
 
 function schedule(taxableIncome: number, filingStatus: StateFilingStatus, data = ohio) {
-  const evaluation = calculateStateSchedule({
-    ...inputFor({ id: "oh-it1040", jurisdiction: home, taxableIncome, filingStatus, calculation: "IT 1040 line 8a" }),
-    data,
-  });
+  const evaluation = calculateStateSchedule(
+    scheduleInput(
+      { id: "oh-it1040", jurisdiction: home, taxableIncome, filingStatus, calculation: "IT 1040 line 8a" },
+      data,
+    ),
+  );
   assert.equal(evaluation.status, "complete", JSON.stringify(evaluation));
   return evaluation.value.scheduleTax;
 }
