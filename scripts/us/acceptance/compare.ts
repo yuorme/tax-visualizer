@@ -7,6 +7,7 @@ import { loadYear } from "../../../src/us/data/load.ts";
 import type { PublicationProfilesFile, UsYearData } from "../../../src/us/data/schema.ts";
 import { launchCases, selectStates } from "./cases.ts";
 import { filedWorksheet, worksheetLineFailures } from "./filed-worksheet.ts";
+import { strictlyWithin } from "./precision.ts";
 import {
   creditCrossChecks,
   creditPrograms,
@@ -30,6 +31,7 @@ import {
   statewideHandStates,
   withFacts,
 } from "./scope.ts";
+import { appliesToHome } from "./worksheet-credits.ts";
 
 const sources = new URL("../../../docs/verification/2026/sources/", import.meta.url);
 const keyFields = ["state", "profile", "tenure"];
@@ -672,13 +674,16 @@ export function evidencedJurisdictions(
 }
 
 type Table = Map<string, Row>;
-export function captures() {
+function regionalCaptures() {
   const supplements = readTable("west-policyengine");
   for (const [id, row] of readTable("midwest-policyengine")) {
     assert.ok(!supplements.has(id), `duplicate supplement ${id}`);
     supplements.set(id, row);
   }
-  return { oracle: readTable("policyengine"), hand: readTable("hand"), supplement: supplements };
+  return supplements;
+}
+export function captures() {
+  return { oracle: readTable("policyengine"), hand: readTable("hand"), supplement: regionalCaptures() };
 }
 export type Captures = ReturnType<typeof captures>;
 
@@ -763,6 +768,7 @@ function deductionDifferences(result: Case["result"], total: number, senior: num
 }
 
 let originalIncome: Table | undefined;
+let regionalIncome: Table | undefined;
 export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
   const { state, profile, tenure } = sample.input;
   const id = [state, profile, tenure].join("/");
@@ -795,7 +801,9 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
     attribution: names("aligned"),
     statewideAttribution: names("statewide"),
   };
-  const declaredFields = new Set(evidence.coverage.flatMap(locator => locator.fields));
+  const declaredFields = new Set(
+    evidence.coverage.flatMap(locator => locator.fields).filter(field => appliesToHome(field, findings.length > 0)),
+  );
   run.lineFailures = worksheetLineFailures(sample, sheet, aligned, declaredFields);
   for (const [field, delta] of Object.entries(run.handDifferences))
     if (!withinRegionalLimit(state, field, delta)) run.lineFailures.push(field);
@@ -816,16 +824,23 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
   if (sample.defaultResult && statewide) {
     // Legacy statewide captures supply net income only. The same workers carry over the aligned FICA.
     // Their evidence can cite default-state-income as a PE value without a matching hand column.
-    if (evidence.supplement?.endsWith("-policyengine")) declaredFields.delete("default-state-income");
     const home = { ...sample, result: sample.defaultResult };
-    const statewideWorksheet = filedWorksheet(
-      home,
-      sheet,
-      { ...aligned, ...statewide },
-      declaredFields,
-      tolerance,
-      "default-",
-    );
+    const legacy = evidence.supplement?.endsWith("-policyengine");
+    const defaultOracle = legacy ? { ...aligned, ...statewide } : statewide;
+    if (legacy) {
+      declaredFields.delete("default-state-income");
+      declaredFields.delete("default-federal-income");
+      // Legacy captures only priced the two nets. Check each independently
+      // against the regional control, including the CO itemizers whose PE
+      // remittances differ from the live calculation.
+      regionalIncome ??= regionalCaptures();
+      const control = regionalIncome.get(id);
+      assert.ok(control, id);
+      for (const field of ["state_income_tax", "income_tax"])
+        if (value(statewide, field) !== value(control, field)) run.lineFailures.push(`default-${field}`);
+    }
+    run.lineFailures.push(...worksheetLineFailures(home, sheet, defaultOracle, declaredFields, "default-"));
+    const statewideWorksheet = filedWorksheet(home, sheet, defaultOracle, declaredFields, tolerance, "default-");
     if (statewideWorksheet) run.filedWorksheets = { ...run.filedWorksheets, statewide: statewideWorksheet };
   }
   if (state === "MI") {
@@ -901,10 +916,19 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
     const homeRaw = compare(supplement, defaultSheet, entry);
     const corrected = findings.some(f => f.view === "statewide");
     const homeRun = corrected ? compare(statewide, defaultSheet, entry) : homeRaw;
-    run.lineFailures.push(...worksheetLineFailures(entry, sheet, statewide, declaredFields, "default-"));
     // A full statewide capture binds both payments. Non-itemizers have
     // unchanged federal inputs even when local remittances differ.
     if (declaredFields.has("default-state-payment")) {
+      // Changing remittances leaves worker taxes and the raw property
+      // refunds intact. Reviewed replacements can differ by locality.
+      for (const field of [
+        "employee_social_security_tax",
+        "employee_medicare_tax",
+        "additional_medicare_tax",
+        "employee_state_payroll_tax",
+        "state_property_tax_refunds",
+      ])
+        if (value(supplement, field) !== value(oracle, field)) run.lineFailures.push(field);
       if (
         !federalMatches(home, homeRun) ||
         (supplement.taxable_income === oracle.taxable_income && supplement.income_tax !== oracle.income_tax)
@@ -946,6 +970,24 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
     const bothStandard = elections.federal === "standard" && income.value.elections.federal === "standard";
     assert.ok(bothStandard || taxable > 0, `${id} cannot infer aligned deduction at zero taxable income`);
     const alignedTotal = bothStandard ? peDeductions : value(oracle, "adjusted_gross_income") - taxable;
+    if (declaredFields.has("default-state-payment")) {
+      for (const [prefix, view, total] of [
+        ["", income.value, alignedTotal],
+        ["default-", home.incomeTax.value, peDeductions],
+      ] as const) {
+        const ordinary = total - peSenior;
+        // Schedule 1-A and ordinary standard deductions are whole dollars.
+        // PE reports float32 itemized amounts. For the aligned return two
+        // rounded amounts enter the subtraction (see the DE/KY taxable check).
+        const matches =
+          view.elections.federal === "standard"
+            ? view.federal.deduction === ordinary
+            : strictlyWithin(view.federal.deduction, ordinary, prefix ? 0.01 : 0.04);
+        if (!matches) run.lineFailures.push(`${prefix}ordinary-deduction`);
+        if ((view.federal.additionalLines.enhancedSeniorDeduction ?? 0) !== peSenior)
+          run.lineFailures.push(`${prefix}additional_senior_deduction`);
+      }
+    }
     // Both aligned and default signed totals must stand independently. A passing substitution
     // cannot cancel a material error in a raw statewide component.
     run.handComponents.push(

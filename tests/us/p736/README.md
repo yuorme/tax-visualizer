@@ -38,7 +38,10 @@ all its observations and applicable worksheets.
 
 `scoreCase` checks the individual charges, FICA lines, declared credits and
 income lines before `acceptsRun` applies the household limit. A required zero
-must be numeric. Check `lineFailures` on both views when diagnosing a failure.
+must be numeric. For an applicable credit, require both the worksheet key
+and the live award, including each part of a split election. Select sparse
+regional credit columns from the homes listed in the findings. Check
+`lineFailures` on both views when diagnosing a failure.
 The [mutation tests](guard-lines.test.ts) rescore copies of the rows directly
 so that a digest mismatch cannot stand in for the component check.
 
@@ -48,6 +51,11 @@ captures also check the raw federal net against the aligned net when taxable
 income is unchanged. The two views share Schedule 1-A and, when both take
 the standard deduction, the ordinary deduction. For itemizers use aligned
 AGI less positive taxable income because the local payment can change SALT.
+Check the standard and Schedule 1-A amounts exactly. The itemized bounds
+are strict, $0.01 on the statewide amount and $0.04 on the aligned difference
+of two float32 columns. Compare raw payroll and property refunds across views.
+Legacy statewide supplements price only the federal and state nets. Check
+each net against the regional capture and use aligned FICA for the same workers.
 
 Use `assert.cases(states)` for a state test that constructs its own tables.
 It pins input digests, binds the live results and checks for mutations at teardown.
@@ -67,7 +75,8 @@ a pending home or field. Run whole files so teardown checks both. The
 
 Pass the full `STATE/profile/tenure/field` label. The committed comparison for that
 cell takes precedence over the four-decimal default. Preserve tighter assertions and
-record any existing bound in `precision` before wiring a new comparison. For example,
+record any existing bound in [precision.ts](../../../scripts/us/acceptance/precision.ts)
+for both direct scoring and the guard. For example,
 [Midwest](midwest.test.ts) checks live Iowa city income within a strict cent and
 Michigan city income within `1e-8` of the unrounded independent city worksheet. The
 captured worksheet cell itself must still match exactly.
