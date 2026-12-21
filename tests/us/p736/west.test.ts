@@ -131,25 +131,25 @@ test("NM line 14 requires the engine award and replaces the PE rebate once in si
   const id = "NM/hoh-child-care/renter";
   const { compare, row, sheet, west } = fixture(id);
   const rebate = "nm-low-income-comprehensive-rebate";
-  // Align the PE refund and net tax to the engine's $0 award to isolate the independent hand check.
+  // Align the PE refund and net tax to the engine's $41 award to isolate the independent hand check.
   const baseline = compare();
   row.state_income_tax = String(Number(row.state_income_tax) + baseline.stateTax);
   row.state_refundable_credits = String(Number(row.state_refundable_credits) + baseline.stateRefund);
   const pe = west.get(id);
   assert.ok(pe);
-  pe.nm_low_income_comprehensive_tax_rebate = "0";
+  assert.equal(Number(pe.nm_low_income_comprehensive_tax_rebate), 41);
   assert.ok(!acceptsRun(compare()));
-  const resolved = compare({ ...sheet, [rebate]: "0" });
+  const resolved = compare({ ...sheet, [rebate]: "41" });
   assert.equal(resolved.handDifferences[rebate], 0);
   assert.ok(acceptsRun(resolved));
-  const disputed = compare({ ...sheet, [rebate]: "41" });
-  assert.equal(disputed.handDifferences[rebate], 41);
+  const disputed = compare({ ...sheet, [rebate]: "0" });
+  assert.equal(disputed.handDifferences[rebate], -41);
   assert.ok(!acceptsRun(disputed));
   for (const [i, total] of disputed.worksheetTotals.entries()) {
-    assert.ok(Math.abs(total - resolved.worksheetTotals[i] - 41) < 0.01);
+    assert.ok(Math.abs(total - resolved.worksheetTotals[i] + 41) < 0.01);
   }
   // Two individually immaterial discrepancies also combine with the credit's tax sign.
-  const partial = { ...sheet, [rebate]: "10" };
+  const partial = { ...sheet, [rebate]: "51" };
   assert.ok(acceptsRun(compare(partial)));
   assert.ok(!acceptsRun(compare({ ...partial, sales: String(Number(sheet.sales) - 10) })));
 });

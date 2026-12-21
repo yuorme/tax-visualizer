@@ -40,24 +40,21 @@ export function priceNmExposure<T>(
   const { filingUnit: unit, quantities, jurisdictionInputs: facts, workers } = input;
   const { unknown } = nmQuarterCounts({ workers, nmCoveredQuarters: facts.nmCoveredQuarters });
   const payments = propertyPayments(input);
-  if (baseline.status === "incomplete" || (!unknown && payments.length === 1)) return { baseline };
   const county = quantities.tenure === "owner" && unit.nmRebateCounty === undefined;
   const rent =
     quantities.tenure === "renter" &&
     unit.nmPitRcRent === undefined &&
     !facts.westLaunchClaims &&
     quantities.housingSubsidyStatus !== "unsubsidized";
+  // Even with known dates a small uncertain PIT-CG award can combine with housing relief.
+  const careWithHousing = (county || rent) && Object.keys(unit.nmPitRc?.qualifyingCare ?? {}).length > 0;
+  if (baseline.status === "incomplete" || (!unknown && payments.length === 1 && !careWithHousing)) return { baseline };
   const receipts =
     !statewidePitRc(input) && (missingPensionBasis(unit) || unit.nmPitRc?.additionalHouseholdIncome === undefined);
-  // The disputed wage reading (#914) participates only when dates are missing.
-  const readings = unknown && workers.some(w => w.section125Reduction > 0) ? [false, true] : [false];
-  const trials: NonNullable<JurisdictionInputs["nmPitRcTrial"]>[] = [];
-  for (const excludePremium of readings) {
-    trials.push({ excludePremium, claimCounty: false });
-    if (county || rent) trials.push({ excludePremium, claimCounty: county, maximumRent: rent });
-  }
+  const trials: NonNullable<JurisdictionInputs["nmPitRcTrial"]>[] = [{ claimCounty: false }];
+  if (county || rent) trials.push({ claimCounty: county, maximumRent: rent });
   // Both omissions affect the same income measure. Eliminate the awards once.
-  if (receipts) trials.push({ excludePremium: false, claimCounty: false, highReceipts: true });
+  if (receipts) trials.push({ claimCounty: false, highReceipts: true });
 
   const signed = (value: T, bill: JurisdictionInputs["annualOwnerTax"]) =>
     decimalSum(score(value), bill.status === "available" ? bill.value : 0);
@@ -79,14 +76,15 @@ export function priceNmExposure<T>(
     return decimalSum(high, -low);
   };
   if (unknown) return { baseline, range };
-  // A confirmed assessment stays on the ledger even if the gross bill and
-  // county together still prevent a total.
+  // A confirmed assessment stays on the ledger even when other unknowns prevent a total.
   if (range() > materiality.annualTaxUsd)
     return {
       baseline: {
         status: "incomplete" as const,
         gaps: [
-          { path: "annualPropertyBill", reason: "Enter the final NM property bill after valuation relief (#794)" },
+          payments.length === 1
+            ? { path: "nmPitRc.qualifyingCare", reason: "Confirm PIT-CG recipients and eligible days (#669)." }
+            : { path: "annualPropertyBill", reason: "Enter the final NM property bill after valuation relief (#794)" },
         ],
       },
     };

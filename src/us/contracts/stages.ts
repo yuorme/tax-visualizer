@@ -153,9 +153,8 @@ export interface JurisdictionInputs {
   /** Preserve the original answers for standalone filed-return comparisons. */
   nmCoveredQuarters?: UsScenario["nmCoveredQuarters"];
   nmGrossBill?: true;
-  /** Compare PIT-RC interpretations without changing the actual return or federal wages. */
+  /** Price missing PIT-RC facts without changing the actual return or federal wages. */
   nmPitRcTrial?: {
-    excludePremium: boolean;
     claimCounty: boolean;
     maximumRent?: boolean;
     highReceipts?: boolean;

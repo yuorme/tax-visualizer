@@ -4,6 +4,36 @@ On December 20, 2026, the project adopted a policy for conflicts between statute
 instructions, calculators or examples. The engine follows the statute. We document the difference here because
 incorrect worksheets should be corrected. Copying the error into the calculator would make it harder to spot.
 
+## Ambiguities in the law
+
+### New Mexico, 2026 — PIT-RC line 4 and employee health premiums
+
+When a worker exchanges $7,471 of a $42,000 salary for health coverage under §125, should
+line 4 include $42,000 or $34,529? The following sources leave that question open.
+
+- [NMSA §7-2-2(C), (L)(1) and (M)(1)](verification/2026/sources/p669-nm-day-care-law.txt)
+  counts compensation for services and excludes payments for medical expenses. It does
+  not classify salary exchanged for coverage.
+- [3.3.1.10 NMAC](verification/2026/sources/p777-nm-nmac.txt) disallows tax deductions
+  against modified gross income and gives an example of an insurer paying a medical bill.
+  Neither provision says whether the worker received the exchanged salary.
+- [PIT-RC instructions, RC-4](https://realfile.tax.newmexico.gov/2025pit-rc-ins.pdf#page=4)
+  count taxable and exempt compensation, restore wages removed on PIT-ADJ and except medical
+  benefits on line 11. They give no §125 health premium addback.
+- The [TRD search of 15 published rulings](verification/2026/sources/p736-nm-rulings.txt)
+  found no decision on this election.
+
+**Project decision, December 21, 2026.** Use wages after the election, consistent with W-2
+box 1 for this premium. Enter $34,529 and do not add the election back on line 11.
+With two exemptions, line 14 pays $41. Using gross salary would pay zero.
+
+Across the [eight launch comparisons](verification/2026/us/p914-section125.md), using wages
+before §125 would raise annual tax by up to **+$235.69**. A joint owner would lose $59
+on line 14 and $176.69 in estimated county relief on line 18c.
+
+**Status** — The project has not yet asked the New Mexico Taxation and Revenue Department (TRD)
+for a ruling. [#914](https://github.com/yuorme/tax-visualizer/issues/914) records the investigation.
+
 ## New York City, 2026 — child and dependent care credit
 
 At $30,000 of federal adjusted gross income (AGI), the statutory city credit reaches zero. The

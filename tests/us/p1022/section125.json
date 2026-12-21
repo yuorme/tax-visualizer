@@ -1,0 +1,17 @@
+{
+  "joint": [
+    { "premium": 1, "treatment": "section125", "income": 24000, "county": 32 },
+    { "premium": 0, "treatment": "section125", "income": 24001, "county": 0 },
+    { "premium": 1, "treatment": "after-tax", "income": 24001, "county": 0 }
+  ],
+  "otherIncome": [
+    { "additional": 8672, "county": 320 },
+    { "additional": 8673, "county": 280 },
+    { "additional": 10672, "county": 280 },
+    { "additional": 10673, "county": 0 }
+  ],
+  "care": [
+    { "days": 2, "county": 9, "maximum": 6, "ranked": true },
+    { "days": 3, "county": 9, "maximum": 10, "ranked": false }
+  ]
+}

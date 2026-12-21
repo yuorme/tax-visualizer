@@ -8,7 +8,7 @@
   { "tenure": "owner", "pension": 1000, "county": true, "rebate": 350 },
   { "tenure": "owner", "pension": 1000, "gap": "nmRebateCounty" },
   { "tenure": "owner", "county": true, "additional": 7000, "bill": 800, "rebate": 320 },
-  { "tenure": "owner", "county": true, "additional": 7001, "bill": 800, "rebate": 280 },
+  { "tenure": "owner", "county": true, "additional": 7001, "bill": 800, "rebate": 320 },
   { "tenure": "owner", "county": true, "additional": 9000, "bill": 800, "rebate": 280 },
-  { "tenure": "owner", "county": true, "additional": 9001, "bill": 800, "rebate": 0 }
+  { "tenure": "owner", "county": true, "additional": 9001, "bill": 800, "rebate": 280 }
 ]

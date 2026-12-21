@@ -1,3 +1,4 @@
+import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
 import { type FilingUnit, federallyClaimable } from "../../../../../contracts/household.ts";
 import { section21Expenses } from "../../../../federal/care.ts";
 import { type Fields, program } from "../../../../federal/parameters.ts";
@@ -158,15 +159,18 @@ export const newMexicoDayCare: CreditComponentDefinition = {
         : federalCareLine(environment, "dependentCareCredit"));
     const maximum = Math.max(0, gross - allowed);
     if (!maximum) return { amount: 0 };
-    // Under #914 a previously ineligible claim can enter the range. Price the upper
-    // bound against the ordinary zero, even if a recipient's age is still unknown.
+    // Price uncertain recipients together with the other PIT-RC facts and quarter dates.
     if (input.jurisdictionInputs.nmPitRcTrial) return { amount: maximum };
-    if (claim?.qualifyingCare && dayCareRebate(lower, allowed, params) !== maximum)
-      throw new CoverageError(
-        "nmPitRc.qualifyingCare",
-        "Confirm PIT-CG recipient, December age and distinct eligible service days. See https://github.com/yuorme/tax-visualizer/issues/914.",
-      );
-    if (claim?.qualifyingCare && claim.additionalHouseholdIncome !== undefined) return { amount: maximum };
+    if (claim?.qualifyingCare) {
+      const minimum = dayCareRebate(lower, allowed, params);
+      if (claim.additionalHouseholdIncome !== undefined && maximum - minimum <= materiality.annualTaxUsd)
+        return { amount: minimum };
+      if (minimum !== maximum)
+        throw new CoverageError(
+          "nmPitRc.qualifyingCare",
+          "Confirm PIT-CG recipient, December age and distinct eligible service days. See https://github.com/yuorme/tax-visualizer/issues/914.",
+        );
+    }
     throw new CoverageError(
       id,
       `PIT-RC could refund up to $${maximum.toLocaleString("en-US")}. Confirm ${claim?.qualifyingCare ? "the remaining PIT-RC household income" : "eligible days and fees on the PIT-CG statements"}. See https://github.com/yuorme/tax-visualizer/issues/914.`,
