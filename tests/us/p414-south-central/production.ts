@@ -1,3 +1,4 @@
+import "../fixture-metrics.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { fileURLToPath } from "node:url";

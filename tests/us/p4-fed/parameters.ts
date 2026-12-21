@@ -1,3 +1,4 @@
+import "../fixture-metrics.ts";
 import assert from "node:assert/strict";
 import { loadYear } from "../../../src/us/data/load.ts";
 import type { Parameter } from "../../../src/us/data/schema.ts";
