@@ -223,7 +223,7 @@ async function exercise(page) {
       await fill("householdIncomeLine13", 70000);
       await field("householdIncomeLine13").blur();
       await select("landlordPaidTaxOrPilt", "true");
-      const claim = (await share()).homeOverrides.pa1000;
+      const claim = (await share()).pa1000;
       assert.equal(claim.householdIncomeLine13, 70000);
       assert.equal(claim.landlordPaidTaxOrPilt, true);
       await fits();
@@ -1090,6 +1090,54 @@ async function exercise(page) {
   assert.equal(await cityLine.locator("a").getAttribute("href"), cityGap);
   assert.equal((await share()).filingUnit.miCityOtherIncome, "investment");
   await fits();
+
+  // #1090 PA-1000 rebate fields are editable for PA comparison columns from a non-PA home.
+  const orToPa = structuredClone(ny);
+  orToPa.home = "US-OR";
+  orToPa.tenure = "renter";
+  delete orToPa.homeOverrides;
+  orToPa.household = {};
+  orToPa.orWbfHours = { "adult-1": "untracked-flat" };
+  orToPa.filingUnit = {
+    filingStatus: "single",
+    eligibleForFilingStatus: true,
+    adults: [{ id: "adult-1", age: 30, eligibleSsn: true, grossAnnualWages: 15000, orSevereDisability: false }],
+    dependents: [],
+  };
+  await open(link(orToPa));
+  await topic("Home");
+  assert.equal(await field("permanentlyDisabledUnableToWork").count(), 0);
+  await away("US-PA");
+  await page.locator("#us-comparison h3", { hasText: "Known yearly tax subtotal" }).waitFor();
+  assert.match(await page.textContent("#us-comparison"), /pa1000\.permanentlyDisabledUnableToWork/);
+  await fill("householdIncomeLine13", 15000);
+  await field("householdIncomeLine13").blur();
+  await fill("qualifyingRentPaid", 15948);
+  await field("qualifyingRentPaid").blur();
+  await select("landlordPaidTaxOrPilt", "true");
+  await select("permanentlyDisabledUnableToWork", "false");
+  await page.locator("#us-comparison h3", { hasText: "Estimated yearly tax" }).waitFor();
+  const paWithoutRebate = await total("comparison");
+  await select("permanentlyDisabledUnableToWork", "true");
+  await page.locator("#us-comparison h3", { hasText: "Estimated yearly tax" }).waitFor();
+  assert.notEqual(await total("comparison"), paWithoutRebate);
+  const paShared = (await share()).pa1000;
+  assert.deepEqual(paShared, {
+    householdIncomeLine13: 15000,
+    qualifyingRentPaid: 15948,
+    landlordPaidTaxOrPilt: true,
+    permanentlyDisabledUnableToWork: true,
+  });
+  await page.reload();
+  await settled();
+  assert.equal(await field("permanentlyDisabledUnableToWork").inputValue(), "true");
+  assert.equal(await field("householdIncomeLine13").inputValue(), "15000");
+  await page.getByRole("button", { name: "About pa-1000 qualifying disability" }).focus();
+  assert.match(await page.locator("#tip:visible").textContent(), /permanent disability/i);
+  await page.keyboard.press("Escape");
+  await fits();
+  await away("US-WA");
+  assert.equal(await field("permanentlyDisabledUnableToWork").count(), 0);
 }
 
 const contexts = topicContextsFor(process.argv.slice(2));

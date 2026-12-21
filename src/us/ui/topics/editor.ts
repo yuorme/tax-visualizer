@@ -895,6 +895,18 @@ export function topicEditor(root: HTMLElement, update: () => void) {
         for (const id of ["nhDp8Town", "nhDp8Assessment", "nhDp8Share"]) pending.delete(id);
         nhDp8 = undefined;
       }
+      if (s.home !== "US-PA" && view.destination !== "US-PA") {
+        for (const id of [
+          "widowedDuringYear",
+          "permanentlyDisabledUnableToWork",
+          "householdIncomeLine13",
+          "qualifyingRentPaid",
+          "qualifyingPropertyTaxPaid",
+          "landlordPaidTaxOrPilt",
+          "supplementalCityResident",
+        ])
+          pending.delete(id);
+      }
       for (const option of destination.options) option.disabled = option.value === s.home;
       lastHome = s.home;
       render(s);
