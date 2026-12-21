@@ -11,7 +11,7 @@ cafeteria health premiums and (b) employee traditional 401(k) deferrals, followi
 | City (2026 rate, weight) | Employee §125 health premiums | Employee traditional 401(k) deferrals | Primary authority & status |
 | --- | --- | --- | --- |
 | **Opelika** (1%, 35,765) | **Included** | **Included** | [Code §14-26(f)][op-code] ("including any kind of deductions before 'take home' pay is received"), [Ord. 003-25][op-ord], [Form O-1][op-o1], [Form O-3][op-o3]; §14-26 text from secondary LOCUS v1.1 OCR (Municode Cloudflare-gated). |
-| **Tuskegee** (3%, 25,932) | **Silent / unsettled** | **Silent / unsettled** | Operative ordinance (cited in secondary payroll references as Ord. 93-8, as amended) is not published online; [brochure][tu-brochure] says "3% of the gross wages" while [report][tu-report] taxes line 2 ("Taxable wages") without defining reductions. |
+| **Tuskegee** (3%, 25,932) | **Silent / unsettled** | **Silent / unsettled** | Operative ordinance is not published in the searched sources; [brochure][tu-brochure] says "3% of the gross wages" while [report][tu-report] taxes line 2 ("Taxable wages") without defining reductions. |
 
 **Materiality result.** Repricing both `AL/mfj-two-children/{owner,renter}/traditional-401k` edits and
 checking every intermediate Alabama Schedule A line 8 half-dollar rounding boundary across all 58 AL edits
@@ -87,9 +87,8 @@ No engine (`src/`), data, golden, or AL acceptance expectation changes are requi
 1. **Ordinance availability.** The City of Tuskegee does not publish its Code of Ordinances on
    Municode or eCode360, is absent from LOCUS v1.1 (`0` rows), and its official
    [ordinances page][tu-ord] lists only two unrelated ordinances (Back to School Tax Holiday Ordinance
-   2020-03 and Vending Ordinance 2019-02). Secondary payroll references identify the enabling enactment
-   as Ordinance No. 93-8 (as amended), but its operative text defining gross wages, taxable wages, and
-   exclusions is not publicly available online.
+   2020-03 and Vending Ordinance 2019-02). The operative occupational license fee ordinance defining
+   gross wages, taxable wages, and exclusions is not published in the searched sources.
 2. **[Business License and Tax Information Brochure][tu-brochure] (p. 1):** States that occupation
    license fees are levied by city ordinance on salary or wages earned for work performed within city
    limits, that "The fee amounts to 3% of the gross wages earned within the City of Tuskegee," and
@@ -173,16 +172,25 @@ Form 40 band step (`−$1.5150` to `+$3.4851`), already covered by the existing 
 All relied-on sources are cached in `docs/verification/2026/sources/` and indexed in
 [INDEX.md](../sources/INDEX.md):
 
-- [p1006-al-opelika-code.txt](../sources/p1006-al-opelika-code.txt) (`9bb4e5fb...`) — Opelika Code §§14-26 to 14-37 (LOCUS v1.1)
-- [p1006-al-opelika-ord-003-25.txt](../sources/p1006-al-opelika-ord-003-25.txt) (`015da2d9...`) — Ordinance No. 003-25 legal notice
+- [p1006-al-opelika-code.txt](../sources/p1006-al-opelika-code.txt) (`9bb4e5fb...`)
+  — Opelika Code §§14-26 to 14-37 (LOCUS v1.1)
+- [p1006-al-opelika-ord-003-25.txt](../sources/p1006-al-opelika-ord-003-25.txt) (`015da2d9...`)
+  — Ordinance No. 003-25 legal notice
 - [p4-sc-al-opelika.txt](../sources/p4-sc-al-opelika.txt) (`62ade23b...`) — Opelika Form O-1 quarterly return
-- [p1006-al-opelika-reconciliation.txt](../sources/p1006-al-opelika-reconciliation.txt) (`c65dc0a2...`) — Opelika Form O-3 year-end reconciliation
-- [p1006-al-opelika-occupation-license.txt](../sources/p1006-al-opelika-occupation-license.txt) (`86c48ece...`) — Opelika Occupation License webpage
-- [p1006-al-opelika-instructions.txt](../sources/p1006-al-opelika-instructions.txt) (`e6db9eac...`) — Opelika Business License Instructions
-- [p999-al-tuskegee-brochure.txt](../sources/p999-al-tuskegee-brochure.txt) (`5021840f...`) — Tuskegee Business License and Tax Information Brochure
-- [p999-al-tuskegee-reporting.txt](../sources/p999-al-tuskegee-reporting.txt) (`b85e5c87...`) — Tuskegee Occupational Tax Report
-- [p1006-al-tuskegee-reconciliation.txt](../sources/p1006-al-tuskegee-reconciliation.txt) (`fb70f9bb...`) — Tuskegee Occupational Withholding Tax Reconciliation
-- [p1006-al-tuskegee-ordinances.txt](../sources/p1006-al-tuskegee-ordinances.txt) (`94e951d1...`) — Tuskegee ordinance index
+- [p1006-al-opelika-reconciliation.txt](../sources/p1006-al-opelika-reconciliation.txt) (`c65dc0a2...`)
+  — Opelika Form O-3 year-end reconciliation
+- [p1006-al-opelika-occupation-license.txt](../sources/p1006-al-opelika-occupation-license.txt) (`86c48ece...`)
+  — Opelika Occupation License webpage
+- [p1006-al-opelika-instructions.txt](../sources/p1006-al-opelika-instructions.txt) (`e6db9eac...`)
+  — Opelika Business License Instructions
+- [p999-al-tuskegee-brochure.txt](../sources/p999-al-tuskegee-brochure.txt) (`5021840f...`)
+  — Tuskegee Business License and Tax Information Brochure
+- [p999-al-tuskegee-reporting.txt](../sources/p999-al-tuskegee-reporting.txt) (`b85e5c87...`)
+  — Tuskegee Occupational Tax Report
+- [p1006-al-tuskegee-reconciliation.txt](../sources/p1006-al-tuskegee-reconciliation.txt) (`fb70f9bb...`)
+  — Tuskegee Occupational Withholding Tax Reconciliation
+- [p1006-al-tuskegee-ordinances.txt](../sources/p1006-al-tuskegee-ordinances.txt) (`94e951d1...`)
+  — Tuskegee ordinance index
 
 [i999]: https://github.com/yuorme/tax-visualizer/issues/999
 [op-code]: ../sources/p1006-al-opelika-code.txt
