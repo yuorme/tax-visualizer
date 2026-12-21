@@ -1109,6 +1109,35 @@
       "nj-senior-property-programs": ["nj-senior-property-programs"]
     }
   },
+  "NM": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "federal_gasoline",
+      "nm-county-low-income-property-rebate",
+      "nm-line14-after-section125",
+      "nm-line14-gross-wages",
+      "nm-low-income-comprehensive-rebate",
+      "nm-workers-compensation-assessment",
+      "property",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {
+      "nm-county-rebate-after-section125": ["mfj-eitc-two-children/owner"],
+      "nm-county-rebate-gross-wages": ["mfj-eitc-two-children/owner"]
+    },
+    "references": [],
+    "payroll": ["nm-workers-compensation-assessment"],
+    "credits": {
+      "nm-county-low-income-property-rebate": ["nm-county-low-income-property-rebate"],
+      "nm-low-income-comprehensive-rebate": ["nm-low-income-comprehensive-rebate"]
+    }
+  },
   "NV": {
     "hand": "p736-hand",
     "required": [

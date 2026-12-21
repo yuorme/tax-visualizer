@@ -1,0 +1,38 @@
+{
+  "joint": [
+    { "premium": 1, "treatment": "section125", "income": 24000, "county": 32 },
+    { "premium": 0, "treatment": "section125", "income": 24001, "county": 0 },
+    { "premium": 1, "treatment": "after-tax", "income": 24001, "county": 0 }
+  ],
+  "otherIncome": [
+    { "additional": 8672, "county": 320 },
+    { "additional": 8673, "county": 280 },
+    { "additional": 10672, "county": 280 },
+    { "additional": 10673, "county": 0 }
+  ],
+  "care": [
+    { "days": 2, "county": 9, "maximum": 6, "ranked": true },
+    { "days": 3, "county": 9, "maximum": 10, "ranked": false }
+  ],
+  "partial": [
+    { "days": 37, "minimum": 320, "maximum": 335, "annual": -4365.76, "filed": -1662 },
+    { "days": 39, "minimum": 320, "maximum": 336, "annual": null, "filed": null }
+  ],
+  "missing": [
+    { "age": 14, "expenses": 16, "federal": 0, "maximum": 6, "annual": -4045.76 },
+    { "age": 14, "expenses": 38, "federal": 0, "maximum": 15, "annual": -4045.76 },
+    { "age": 14, "expenses": 39, "federal": 0, "maximum": 16, "annual": null },
+    { "age": 5, "expenses": 1106, "federal": 465, "maximum": 15, "annual": -4148.76 },
+    { "age": 5, "expenses": 1105, "federal": 464, "maximum": 16, "annual": null }
+  ],
+  "zeroWages": [
+    { "bill": 4, "county": 2, "ordinary": 254, "exempt": 241, "annual": 254 },
+    { "bill": 6, "county": 3, "ordinary": 256, "exempt": 243, "annual": null },
+    { "bill": 26, "county": 12, "ordinary": 276, "exempt": 263, "annual": null }
+  ],
+  "pension": [
+    { "days": 3, "fee": 6, "care": 7, "annual": -4084.01, "both": -4099.01 },
+    { "days": 4, "fee": 5, "care": 8, "annual": null, "both": -4100.01 },
+    { "days": 4, "fee": 8, "care": 13, "annual": null, "both": -4105.01 }
+  ]
+}

@@ -1,0 +1,70 @@
+Title: Taxation
+URL: https://beavercreekohio.gov/281/Taxation
+Fetched: 2026-12-02
+SHA-256 of the original: 63afa2f932cba68e6c8a7bf61c92ed46594b2c94e25a7bc192b63b277801c6c3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Skip to Main Content
+
+Create a Website Account - Manage notification subscriptions, save form progress and more.
+
+- Website Sign In
+
+[image: Home page]
+
+[image: Go to Site Search]
+
+- Home
+- Services
+- Community Services
+- Taxation
+
+# Taxation
+
+Types of Taxes
+
+The City of Beavercreek presently has no municipal income tax. City residents who are employed in another city that has a municipal tax must pay to that city. Consult your employer’s finance department or the city’s Finance Department for more information:
+
+- Property taxes are collected by Greene County.
+- Sales taxes are collected by the State of Ohio.
+- The State of Ohio requires all residents to pay state income taxes.
+
+- [image: Beavercreek Logo]
+
+### Contact Us
+
+City of Beavercreek
+1368 Research Park Drive
+Beavercreek, OH 45432
+Phone: (937) 427-5500
+
+Hours: 8 a.m. - 5 p.m.
+
+### Quick Links
+
+- Stay Connected
+- Aggregation Programs
+- Public Notices
+- Bids
+- Report a Concern
+- New Resident
+
+/QuickLinks.aspx
+
+### Site Links
+
+- Home
+- Site Map
+- Accessibility
+- Copyright Notices
+- Government Websites by CivicPlus®
+
+/QuickLinks.aspx
+
+Government Websites by CivicPlus®
+
+## Loading
+
+Loading
+[]
