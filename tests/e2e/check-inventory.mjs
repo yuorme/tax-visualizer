@@ -7,6 +7,7 @@ import {
   assertE2eShardCoverage,
   discoverCountryLinkFiles,
   planE2eShards,
+  topicContextsFor,
 } from "../../scripts/e2e-shards.ts";
 
 const smoke = fileURLToPath(new URL("./smoke.mjs", import.meta.url));
@@ -156,15 +157,23 @@ const states = [...stateCounts.values()].reduce((sum, count) => sum + count, 0);
 const full = scans.filter(scan => scan.includes(": axe ")).length;
 assertCountryLinkInventory();
 const e2eFeaturePlan = planE2eShards();
+const files = discoverCountryLinkFiles();
+function featureCases([spec, ...args]) {
+  if (spec === "tests/us/p9c/edit-topics.mjs") {
+    return topicContextsFor(args).map(({ width, colorScheme }) => `${spec} ${width} ${colorScheme}`);
+  }
+  assert.deepEqual(args, [], spec);
+  return [spec];
+}
 assertE2eShardCoverage(
-  discoverCountryLinkFiles(),
-  e2eFeaturePlan.map(shard => shard.specs),
+  files.flatMap(file => featureCases([file])),
+  e2eFeaturePlan.map(shard => shard.commands.flatMap(featureCases)),
 );
 assert.ok(e2eFeaturePlan.length > 0, "e2e-features shards must be non-empty");
 
 console.log(
   `e2e inventory matches: ${serial.length} sequences, ${states} states, ` +
     `${scans.length - full} contrast scans, ${full} full axe scans, ` +
-    `${e2eFeaturePlan.reduce((sum, shard) => sum + shard.specs.length, 0)} country-link specs across ` +
+    `${files.length} country-link specs across ` +
     `${e2eFeaturePlan.length} shards`,
 );

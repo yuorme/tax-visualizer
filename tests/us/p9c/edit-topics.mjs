@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { tsImport } from "tsx/esm/api";
+import { topicContextsFor } from "../../../scripts/e2e-shards.ts";
 
 const { exerciseDcCare } = await tsImport("../../e2e/helpers/edit-dc-care.mjs", import.meta.url);
 const { profileScenario } = await tsImport("../../../src/us/publication/check.ts", import.meta.url);
@@ -1091,20 +1092,20 @@ async function exercise(page) {
   await fits();
 }
 
+const contexts = topicContextsFor(process.argv.slice(2));
 const browser = await chromium.launch();
 try {
-  for (const width of [375, 430, 1280])
-    for (const colorScheme of ["light", "dark"]) {
-      const context = await browser.newContext({ viewport: { width, height: 850 }, colorScheme, offline: true });
-      const page = await context.newPage();
-      const errors = [];
-      page.on("pageerror", e => errors.push(e.message));
-      await exercise(page);
-      await exerciseDcCare(page);
-      assert.deepEqual(errors, []);
-      await context.close();
-    }
-  console.log("US topic edits and Schedule ELC passed offline at 375, 430 and 1280 px in both themes.");
+  for (const { width, colorScheme } of contexts) {
+    const context = await browser.newContext({ viewport: { width, height: 850 }, colorScheme, offline: true });
+    const page = await context.newPage();
+    const errors = [];
+    page.on("pageerror", e => errors.push(e.message));
+    await exercise(page);
+    await exerciseDcCare(page);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  console.log(`US topic edits and Schedule ELC passed offline in ${contexts.length} contexts.`);
 } finally {
   await browser.close();
 }

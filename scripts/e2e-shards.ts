@@ -4,14 +4,29 @@ import { basename, dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // CI runs one job per name; .github/workflows/ci.yml and the `check` job's needs must list the same names.
-export const e2eFeatureShardNames = ["e2e-features-1", "e2e-features-2", "e2e-features-3"] as const;
+export const e2eFeatureShardNames = Array.from({ length: 5 }, (_, index) => `e2e-features-${index + 1}`);
+
+const topicSpec = "tests/us/p9c/edit-topics.mjs";
+const topicWidths = [375, 430, 1280];
+
+// A fresh context per theme makes widths independent. Direct and timing runs still exercise all six contexts.
+function topicWidthsFor(args: string[]) {
+  if (!args.length) return topicWidths;
+  const width = topicWidths.find(width => args[0] === String(width));
+  if (!width || args.length !== 1) throw new Error(`Expected one topic width: ${topicWidths.join(", ")}`);
+  return [width];
+}
+
+export function topicContextsFor(args: string[]) {
+  return topicWidthsFor(args).flatMap(width => ["light", "dark"].map(colorScheme => ({ width, colorScheme })));
+}
 
 // Canonical list of standalone country-link / US feature browser specs run by `npm run e2e:country-links`.
 export const countryLinkSpecs = [
   "tests/us/p2/legacy-link.mjs",
   "tests/us/p9a/switch-country.mjs",
   "tests/us/p9b/edit-household.mjs",
-  "tests/us/p9c/edit-topics.mjs",
+  topicSpec,
   "tests/us/p9d/select-region.mjs",
   "tests/us/p826/editor.mjs",
   "tests/us/p838/editor.mjs",
@@ -249,18 +264,22 @@ export function planE2eShards(
   timings: ReadonlyMap<string, number> = readE2eTimings(),
   shardNames: readonly string[] = e2eFeatureShardNames,
 ) {
-  const shards = shardNames.map(name => ({ name, specs: [] as string[], estimatedSeconds: 0 }));
+  const shards = shardNames.map(name => ({ name, commands: [] as string[][], estimatedSeconds: 0 }));
   const unmeasured = mean([...timings.values()]);
-  const estimate = (spec: string) => timings.get(spec) ?? unmeasured;
-  const longestFirst = specs.toSorted().sort((a, b) => estimate(b) - estimate(a));
-  for (const spec of longestFirst) {
+  const commands = specs
+    .toSorted()
+    .flatMap(spec => (spec === topicSpec ? topicWidths.map(width => [spec, String(width)]) : [[spec]]));
+  const estimate = ([spec]: string[]) =>
+    (timings.get(spec) ?? unmeasured) / (spec === topicSpec ? topicWidths.length : 1);
+  commands.sort((a, b) => estimate(b) - estimate(a));
+  for (const command of commands) {
     const lightest = shards.reduce((best, next) => (next.estimatedSeconds < best.estimatedSeconds ? next : best));
-    lightest.specs.push(spec);
-    lightest.estimatedSeconds += estimate(spec);
+    lightest.commands.push(command);
+    lightest.estimatedSeconds += estimate(command);
   }
   assertE2eShardCoverage(
-    specs,
-    shards.map(shard => shard.specs),
+    commands.map(command => JSON.stringify(command)),
+    shards.map(shard => shard.commands.map(command => JSON.stringify(command))),
   );
   return shards;
 }
@@ -334,12 +353,14 @@ if (import.meta.main) {
   assertCountryLinkInventory(root);
   const plan = planE2eShards();
   const shard = arg === "all" ? undefined : plan[validShards.indexOf(arg)];
-  const specs = shard ? shard.specs : [...countryLinkSpecs];
+  const commands = shard ? shard.commands : countryLinkSpecs.map(spec => [spec]);
   const estimate = shard ? ` (${Math.round(shard.estimatedSeconds)}s of measured spec time)` : "";
-  console.log(`e2e:country-links: running ${specs.length} specs in ${arg}${estimate}`);
-  for (const spec of specs) {
-    const result = spawnSync(process.execPath, [spec], { cwd: root, stdio: "inherit" });
+  console.log(`e2e:country-links: running ${commands.length} commands in ${arg}${estimate}`);
+  for (const command of commands) {
+    const start = performance.now();
+    const result = spawnSync(process.execPath, command, { cwd: root, stdio: "inherit" });
     if (result.error) throw result.error;
     if (result.status !== 0) process.exit(result.status ?? 1);
+    console.log(`${((performance.now() - start) / 1000).toFixed(1)}s ${command.join(" ")}`);
   }
 }
