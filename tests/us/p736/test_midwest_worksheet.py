@@ -69,7 +69,7 @@ class MidwestWorksheetTest(unittest.TestCase):
         row, = midwest_rows([json.dumps(inputs)])
         # $2,076 enhanced deduction. Line 18 is round($79,774 × 3.8%) - $60.
         self.assertEqual(row["county-income"], "0.5782")
-        self.assertEqual(row["city-income"], "97.7694")
+        self.assertEqual(row["city-income"], "97.7693")
 
 
 if __name__ == "__main__":

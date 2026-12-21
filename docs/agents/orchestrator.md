@@ -78,7 +78,7 @@ Reading results:
 - Log repo, issue, PR when open, job ID, agent/provider, role, model, effort, round and per-job tokens without
   cache reads ([resumes](dispatch.md)). Log each merge, split or decision in the retro draft and dispatch log.
   Refresh handoff notes after each major state change and dispatch round.
-- Before each dispatch round, count merges against the 25-merge cap and watch for the third-window handoff reminder.
+- Before each dispatch round, count merges against the 25-merge cap and watch for the fourth-window handoff reminder.
 - Batch approved research PRs that conflict only in `sources/INDEX.md`. Once the batch includes each reviewed head
   with its own files unchanged and every added index row, follow the [merge procedure](merge.md#merge-queue).
 - Record [CI times and threshold breaches](retros.md#recording-ci-times) for each final head.
