@@ -80,6 +80,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
   const noOkRelief: TopicEstimate["okRelief"] = { gaps: [], sales: false, property: false };
   let okRelief = noOkRelief;
   let meCare: TopicEstimate["meCare"];
+  let nhDp8: TopicEstimate["nhDp8"];
   let federalLimits: FederalTopicLimits = {};
   let dcCareAgeLimit: number | undefined;
   const pending = new Map<string, string>();
@@ -749,16 +750,26 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       federalLimits = {};
       dcCareAgeLimit = undefined;
       meCare = undefined;
+      nhDp8 = undefined;
     }
     lastYear = s.year;
     if (estimate) {
+      let repaired = false;
       if (estimate.clearStaleMeCare && s.filingUnit.meCareProviderExpenses) {
         delete s.filingUnit.meCareProviderExpenses;
-        // Commit the repaired link after the current worker reply finishes rendering.
-        queueMicrotask(update);
+        repaired = true;
       }
+      if (estimate.clearStaleNhDp8 && (s.nhHomesteadRelief || s.homeOverrides?.nhHomesteadRelief)) {
+        delete s.nhHomesteadRelief;
+        delete s.homeOverrides?.nhHomesteadRelief;
+        if (s.homeOverrides && Object.keys(s.homeOverrides).length === 2) delete s.homeOverrides;
+        repaired = true;
+      }
+      // Commit the repaired link after the current worker reply finishes rendering.
+      if (repaired) queueMicrotask(update);
       okRelief = estimate.okRelief;
       meCare = estimate.meCare;
+      nhDp8 = estimate.nhDp8;
       federalLimits = estimate.federalLimits;
       dcCareAgeLimit = estimate.dcCareAgeLimit;
     }
@@ -791,7 +802,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     if (container.firstElementChild instanceof HTMLElement && container.firstElementChild.dataset.careMode) {
       container.replaceChildren();
     }
-    const fields = fieldsFor(view.topic, s, view, estimate, tenureDefault, okRelief);
+    const fields = fieldsFor(view.topic, s, view, estimate, tenureDefault, okRelief, undefined, nhDp8);
     renderFields(container, fields, advanced, estimate);
   }
 
@@ -842,6 +853,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       lastHome = undefined;
       okRelief = noOkRelief;
       meCare = undefined;
+      nhDp8 = undefined;
       lastUnit = undefined;
     },
     setHome(s: UsScenario) {
@@ -879,6 +891,10 @@ export function topicEditor(root: HTMLElement, update: () => void) {
         typing = "";
       }
       if (view.destination === s.home) view.destination = lastHome;
+      if (s.home !== "US-NH" && view.destination !== "US-NH") {
+        for (const id of ["nhDp8Town", "nhDp8Assessment", "nhDp8Share"]) pending.delete(id);
+        nhDp8 = undefined;
+      }
       for (const option of destination.options) option.disabled = option.value === s.home;
       lastHome = s.home;
       render(s);
@@ -914,7 +930,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
         }
         // Rebuild the field bindings against the new filing unit, including changed care recipients.
         if (view.topic !== "Dependent care" || pending.size)
-          applyTopicPending(view.topic, s, view, pending, tenureDefault, federalLimits, meCare);
+          applyTopicPending(view.topic, s, view, pending, tenureDefault, federalLimits, meCare, nhDp8);
       } catch (error) {
         if (error instanceof FieldError) {
           document.getElementById(`us-topic-${error.fieldId}`)?.setAttribute("aria-invalid", "true");

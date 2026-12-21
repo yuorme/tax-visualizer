@@ -87,7 +87,7 @@ const workflow = parse(readFileSync(new URL("../.github/workflows/ci.yml", impor
 // parsed objects are identical. Reject unsupported execution paths instead of ignoring them.
 const browserJobs = [...e2eFeatureShardNames, "e2e-features", "e2e-desktop", "e2e-responsive"];
 const stepCounts = new Map([
-  ["scope", 3],
+  ["scope", 4],
   ["docs", 3],
   ["node-static", 7],
   ["check", 6],
