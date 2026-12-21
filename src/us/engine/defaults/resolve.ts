@@ -14,7 +14,7 @@ import {
   type ResolvedInput,
   type Unit,
 } from "../../contracts/values.ts";
-import type { FederalData, JurisdictionData, UsYearData } from "../../data/schema.ts";
+import type { FederalData, JurisdictionData, NhDp8Town, UsYearData } from "../../data/schema.ts";
 import { assumedSeniorResidence } from "../../data/senior-residences.ts";
 import { covered, group, program } from "../federal/parameters.ts";
 import {
@@ -484,6 +484,22 @@ export function createHouseholdDefaultsResolver(calculateWageBases: WageBaseCalc
   };
 }
 
+export function resolveNhHomesteadRelief(
+  parcel: NonNullable<UsScenario["nhHomesteadRelief"]> | undefined,
+  towns: readonly NhDp8Town[] | undefined,
+): NonNullable<UsScenario["nhHomesteadRelief"]> | undefined {
+  if (!parcel) return undefined;
+  const matched = parcel.town ? towns?.find(t => t.id === parcel.town) : undefined;
+  if (!matched) return parcel;
+  return {
+    ...parcel,
+    ...(parcel.equalizationRatio === undefined && { equalizationRatio: matched.equalizationRatio }),
+    ...(parcel.stateEducationTaxPerThousand === undefined && {
+      stateEducationTaxPerThousand: matched.stateEducationTaxPerThousand,
+    }),
+  };
+}
+
 export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario: raw, quantities, data }) => {
   const scenario = parseScenario(raw);
   if (scenario.year !== data.year) throw new Error("Scenario and data year must match");
@@ -537,7 +553,10 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
     ...(overrides?.mnHomesteadRefundReceived && { mnHomesteadRefundReceived: overrides.mnHomesteadRefundReceived }),
     ...(data.jurisdiction === "US-NH" &&
       (scenario.nhHomesteadRelief ?? overrides?.nhHomesteadRelief) && {
-        nhHomesteadRelief: scenario.nhHomesteadRelief ?? overrides?.nhHomesteadRelief,
+        nhHomesteadRelief: resolveNhHomesteadRelief(
+          scenario.nhHomesteadRelief ?? overrides?.nhHomesteadRelief,
+          data.nhDp8Towns,
+        ),
       }),
     ...(overrides?.vtHomestead && { vtHomestead: overrides.vtHomestead }),
     ...(overrides?.vtAnnualUnitNetRent !== undefined && {

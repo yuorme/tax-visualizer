@@ -67,6 +67,8 @@ export function validateYear(raw: unknown): UsYearData {
       ? { status: "available", programs }
       : { status: "missing", reason: "Hawaii Prepaid Health Care rule missing" };
   } else if (hiPayroll) year.federal.defaults.health.hawaiiPrepaidHealth = hiPayroll;
+  const nhColumn = year.jurisdictions.find(j => j.jurisdiction === "US-NH");
+  if (nhColumn && year.nhDp8Towns?.length && !nhColumn.nhDp8Towns) nhColumn.nhDp8Towns = year.nhDp8Towns;
   return year;
 }
 

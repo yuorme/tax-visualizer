@@ -8,6 +8,7 @@ import {
 } from "../../contracts/household.ts";
 import type { ResolvedInput } from "../../contracts/values.ts";
 import { assumedSeniorResidence, ownerDescription, seniorResidenceExample } from "../../data/senior-residences.ts";
+import { resolveNhHomesteadRelief } from "../../engine/defaults/resolve.ts";
 import { section24Dependent } from "../../engine/state/credits/shared.ts";
 import { decimalSum } from "../../engine/wage-arithmetic.ts";
 import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
@@ -1134,16 +1135,21 @@ export function fieldsFor(
       true,
     );
     if (nhDp8 && (s.home === "US-NH" || view.destination === "US-NH")) {
-      const parcel: UsScenario["nhHomesteadRelief"] =
+      const rawParcel: UsScenario["nhHomesteadRelief"] =
         s.nhHomesteadRelief ?? (s.home === "US-NH" ? s.homeOverrides?.nhHomesteadRelief : undefined);
+      const parcel = resolveNhHomesteadRelief(rawParcel, nhDp8.towns);
       const editParcel = () => {
         if (!s.nhHomesteadRelief && s.home === "US-NH" && s.homeOverrides?.nhHomesteadRelief) {
           s.nhHomesteadRelief = { ...s.homeOverrides.nhHomesteadRelief };
+        }
+        if (s.homeOverrides?.nhHomesteadRelief) {
           delete s.homeOverrides.nhHomesteadRelief;
+          if (Object.keys(s.homeOverrides).length === 2) delete s.homeOverrides;
         }
         s.nhHomesteadRelief ??= {};
         return s.nhHomesteadRelief;
       };
+      const emptyOrigin = nhDp8.incomplete ? "Required" : "Optional";
       const matchedTown =
         parcel?.equalizationRatio !== undefined && parcel?.stateEducationTaxPerThousand !== undefined
           ? nhDp8.towns.find(
@@ -1165,13 +1171,12 @@ export function fieldsFor(
         effective: "",
         alwaysEditable: true,
         emptyChoice: "Select town",
-        emptyOrigin: "Required",
+        emptyOrigin,
         choices: townChoices,
         hint: "Select your New Hampshire town for Form DP-8 to supply its municipal equalization ratio and state education tax rate (DRA Table 3). Clearing the town removes its saved ratio and rate.",
         set(raw) {
           if (!raw) {
-            const p = s.nhHomesteadRelief ?? (s.home === "US-NH" ? s.homeOverrides?.nhHomesteadRelief : undefined);
-            if (!p) return;
+            if (!s.nhHomesteadRelief && !(s.home === "US-NH" && s.homeOverrides?.nhHomesteadRelief)) return;
             const target = editParcel();
             delete target.town;
             delete target.equalizationRatio;
@@ -1209,7 +1214,7 @@ export function fieldsFor(
           parcel?.assessedValueAfterExemptions === undefined ? "" : formatCents(parcel.assessedValueAfterExemptions),
         effective: "",
         alwaysEditable: true,
-        emptyOrigin: "Required",
+        emptyOrigin,
         hint: "Final local net assessed value of the homestead after all local exemptions, before applying your ownership share (Form DP-8 line 12b). Enter zero if none.",
         set(raw) {
           if (!raw) {
@@ -1228,8 +1233,8 @@ export function fieldsFor(
         entry: parcel?.qualifyingHomesteadPercent === undefined ? "" : String(parcel.qualifyingHomesteadPercent),
         effective: "",
         alwaysEditable: true,
-        emptyOrigin: "Required",
-        hint: "Ownership percentage times qualifying residential-use percentage from 0 to 100 (Form DP-8 line 12a). Exclude rented, business and current-use portions. Enter zero if none qualifies.",
+        emptyOrigin,
+        hint: `Ownership percentage times qualifying residential-use percentage from 0 to 100 (Form DP-8 line 12a). Exclude rented, business and current-use portions. Enter zero if none qualifies. A blank share is treated as zero when the maximum possible rebate is at most $${materiality.annualTaxUsd}.`,
         set(raw) {
           if (!raw) {
             if (s.nhHomesteadRelief || (s.home === "US-NH" && s.homeOverrides?.nhHomesteadRelief))

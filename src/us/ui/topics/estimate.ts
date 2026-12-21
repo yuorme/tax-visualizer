@@ -71,6 +71,7 @@ function maineCareQuestion(scenario: UsScenario, data: UsYearData, me?: Househol
 
 export interface NhDp8TopicState {
   towns: readonly NhDp8Town[];
+  incomplete: boolean;
 }
 
 function nhDp8Question(scenario: UsScenario, data: UsYearData, nh?: HouseholdJurisdictionResult) {
@@ -80,7 +81,7 @@ function nhDp8Question(scenario: UsScenario, data: UsYearData, nh?: HouseholdJur
     result.incomeTax.gaps.some(g => g.path === "nh-low-moderate-property-relief");
   const entered =
     scenario.nhHomesteadRelief ?? (scenario.home === "US-NH" ? scenario.homeOverrides?.nhHomesteadRelief : undefined);
-  const towns = data.nhDp8Towns ?? [];
+  const towns = data.jurisdictions.find(j => j.jurisdiction === "US-NH")?.nhDp8Towns ?? data.nhDp8Towns ?? [];
   if (entered) {
     const withoutScenario: UsScenario = { ...scenario };
     delete withoutScenario.nhHomesteadRelief;
@@ -93,13 +94,27 @@ function nhDp8Question(scenario: UsScenario, data: UsYearData, nh?: HouseholdJur
     const jurisdictions = data.jurisdictions.filter(
       j => j.jurisdiction === scenario.home || j.jurisdiction === "US-NH",
     );
-    const without = calculateHousehold(withoutScenario, { ...data, jurisdictions }).results.find(
-      r => r.jurisdiction === "US-NH",
-    );
-    if (!dp8Gap(without)) return { replacement: without, clearStale: true };
-    return { state: { towns } as NhDp8TopicState };
+    // Test structural DP-8 eligibility without the assumed senior residence or bill gap so clearing a
+    // personal bill never discards a personal parcel and silently falls back to the launch example.
+    const structuralScenario: UsScenario = {
+      ...withoutScenario,
+      home: "US-NH",
+      ...(withoutScenario.tenure === "owner"
+        ? { homeOverrides: { home: "US-NH", year: withoutScenario.year, annualPropertyBill: 0 } }
+        : { homeOverrides: undefined }),
+    };
+    delete structuralScenario.seniorResidence;
+    const nhOnly = data.jurisdictions.filter(j => j.jurisdiction === "US-NH");
+    const structural = calculateHousehold(structuralScenario, { ...data, jurisdictions: nhOnly }).results[0];
+    if (!dp8Gap(structural)) {
+      const without = calculateHousehold(withoutScenario, { ...data, jurisdictions }).results.find(
+        r => r.jurisdiction === "US-NH",
+      );
+      return { replacement: without, clearStale: true };
+    }
+    return { state: { towns, incomplete: dp8Gap(nh) } as NhDp8TopicState };
   }
-  if (dp8Gap(nh)) return { state: { towns } as NhDp8TopicState };
+  if (dp8Gap(nh)) return { state: { towns, incomplete: true } as NhDp8TopicState };
 }
 
 /** Resolve shared quantities from home and apply the relevant overrides to each column. */

@@ -1,4 +1,5 @@
 import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
+import { resolveNhHomesteadRelief } from "../../../../defaults/resolve.ts";
 import type { Program } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundShare } from "../../../federal-deduction/rounding.ts";
@@ -263,7 +264,8 @@ export const housingCredits: CreditRegistry = {
       const band = rows(params[key], key).findLast(row => income >= number(row, "from", "USD/year"));
       if (!band) throw new CoverageError(key, "Missing DP-8 household income band");
       const rate = number(band, "rate", "percent");
-      const parcel = input.jurisdictionInputs.nhHomesteadRelief;
+      const towns = input.data.nhDp8Towns;
+      const parcel = resolveNhHomesteadRelief(input.jurisdictionInputs.nhHomesteadRelief, towns);
       const assessment = parcel?.assessedValueAfterExemptions;
       const share = parcel?.qualifyingHomesteadPercent;
       const ratio = parcel?.equalizationRatio;
@@ -277,24 +279,38 @@ export const housingCredits: CreditRegistry = {
         const educationTaxCents = roundShare(Math.min(homestead, localCap), eduRate, 10);
         return { amount: roundedPercentOf(educationTaxCents, rate) / 100 };
       }
-      // Missing parcel inputs only block completeness when the maximum possible rebate exceeds $15.
-      if (eduRate !== undefined) {
-        const maxHomestead =
-          assessment !== undefined
-            ? share !== undefined
-              ? decimalProduct(assessment, share, 0.01)
-              : assessment
-            : undefined;
-        const localCap = ratio !== undefined ? decimalProduct(equalizedCap, ratio) : undefined;
+      const maxHomestead =
+        assessment !== undefined
+          ? share !== undefined
+            ? decimalProduct(assessment, share, 0.01)
+            : assessment
+          : undefined;
+      const boundFor = (townRatio: number | undefined, townEduRate: number) => {
+        const localCap = townRatio !== undefined ? decimalProduct(equalizedCap, townRatio) : undefined;
         const maxTaxable =
           maxHomestead !== undefined && localCap !== undefined
             ? Math.min(maxHomestead, localCap)
             : (maxHomestead ?? localCap);
-        if (maxTaxable !== undefined) {
-          const maxEducationTaxCents = roundShare(maxTaxable, eduRate, 10);
-          const maxRebate = roundedPercentOf(maxEducationTaxCents, rate) / 100;
-          if (maxRebate <= materiality.annualTaxUsd) return { amount: 0 };
+        if (maxTaxable === undefined) return undefined;
+        const maxEducationTaxCents = roundShare(maxTaxable, townEduRate, 10);
+        return roundedPercentOf(maxEducationTaxCents, rate) / 100;
+      };
+      // Missing parcel inputs only block completeness when the maximum possible rebate exceeds $15.
+      if (eduRate !== undefined) {
+        const maxRebate = boundFor(ratio, eduRate);
+        if (maxRebate !== undefined && maxRebate <= materiality.annualTaxUsd) return { amount: 0 };
+      } else if (!parcel?.town && ratio === undefined && towns?.length) {
+        // When no town is chosen, bound across all supported town rate pairs; unlisted towns remain unknown.
+        let worst = 0;
+        for (const town of towns) {
+          const bound = boundFor(town.equalizationRatio, town.stateEducationTaxPerThousand);
+          if (bound === undefined) {
+            worst = Infinity;
+            break;
+          }
+          worst = Math.max(worst, bound);
         }
+        if (worst <= materiality.annualTaxUsd) return { amount: 0 };
       }
       throw new CoverageError(
         "nh-low-moderate-property-relief",

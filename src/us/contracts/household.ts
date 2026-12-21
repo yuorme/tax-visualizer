@@ -1299,6 +1299,10 @@ export function parseScenario(raw: unknown): UsScenario {
   )
     delete scenario.filingUnit.caRenterEligible;
   pruneDcDisabilityClaimants(scenario);
+  if (scenario.nhHomesteadRelief && scenario.homeOverrides?.nhHomesteadRelief) {
+    delete scenario.homeOverrides.nhHomesteadRelief;
+    if (Object.keys(scenario.homeOverrides).length === 2) delete scenario.homeOverrides;
+  }
   return scenario;
 }
 

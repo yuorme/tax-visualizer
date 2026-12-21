@@ -19,9 +19,13 @@ function ownerProfile(id: string, home: UsScenario["home"] = "US-NH") {
   return profileScenario(profile, "owner", home, home === "US-NH" ? undefined : "US-NH");
 }
 
-function editor(s: UsScenario, destination: UsScenario["home"] | undefined = s.home === "US-NH" ? undefined : "US-NH") {
+function editor(
+  s: UsScenario,
+  destination: UsScenario["home"] | undefined = s.home === "US-NH" ? undefined : "US-NH",
+  yearData = data,
+) {
   const view = viewSchema.parse({ topic: "Home", destination });
-  const estimate = topicEstimate({ scenario: s, destination }, data);
+  const estimate = topicEstimate({ scenario: s, destination }, yearData);
   const column = destination ? estimate.destination : estimate.home;
   assert.equal(column.status, "available");
   const fields = fieldsFor("Home", s, view, estimate);
@@ -173,6 +177,8 @@ test("missing material inputs stay incomplete while immaterial ones complete, in
     assert.equal(current.tax.status, material ? "incomplete" : "complete");
     // Fields stay visible so the user can still finish typing or enter a share.
     assert.ok(current.share);
+    assert.equal(current.share.emptyOrigin, material ? "Required" : "Optional");
+    assert.match(current.share.hint ?? "", /at most \$15/);
 
     // Entering 100% share resolves the material case with the exact $15.01 rebate.
     if (material) {
@@ -240,14 +246,55 @@ test("clearing town, switching to renter, over-cap income, and stale links recov
   assert.equal(renterRecovered.town, undefined);
   assert.equal(renterRecovered.tax.status, "complete");
 
-  // 5. Senior launch example hides DP-8 until replaced; a stale nhHomesteadRelief without a bill recovers.
+  // 5. Senior launch example hides DP-8 until replaced; clearing a personal bill preserves the parcel and bill gap.
   const senior = ownerProfile("single-senior-retired", "US-NH");
-  assert.equal(editor(senior).town, undefined);
-  assert.equal(editor(senior).tax.status, "complete");
-  senior.nhHomesteadRelief = { assessedValueAfterExemptions: 100000 };
-  const seniorRecovered = editor(senior);
-  assert.equal(seniorRecovered.estimate.clearStaleNhDp8, true);
-  assert.equal(seniorRecovered.tax.status, "complete");
+  const launchView = editor(senior);
+  assert.equal(launchView.town, undefined);
+  assert.equal(launchView.tax.status, "complete");
+  assert.equal(Number(launchView.tax.netYearlyTax?.toFixed(2)), 2402.81);
+
+  // Personal senior parcel with bill $1,500 vs $2,500 ($1,000 spread). Clearing the bill must keep the parcel & hold.
+  const seniorPersonal = ownerProfile("single-senior-retired", "US-NH");
+  seniorPersonal.homeOverrides = { home: "US-NH", year: 2026, annualPropertyBill: 1500 };
+  editor(seniorPersonal).enter({ nhDp8Town: "manchester", nhDp8Assessment: "487100", nhDp8Share: "100" });
+  const bill1500 = editor(seniorPersonal).tax.netYearlyTax;
+  assert.equal(Number(bill1500?.toFixed(2)), 1560.52);
+  seniorPersonal.homeOverrides.annualPropertyBill = 2500;
+  const bill2500 = editor(seniorPersonal).tax.netYearlyTax;
+  assert.equal(Number(bill2500?.toFixed(2)), 2560.52);
+  // Clear annualPropertyBill: parcel stays, no silent revert to $2,402.81 launch example.
+  delete seniorPersonal.homeOverrides;
+  const billCleared = editor(seniorPersonal);
+  assert.equal(billCleared.estimate.clearStaleNhDp8, false);
+  assert.equal(billCleared.tax.status, "incomplete");
+  assert.equal(billCleared.tax.netYearlyTax, null);
+  assert.ok(billCleared.town && billCleared.assessment && billCleared.share);
+  // Explicitly clearing all three DP-8 fields returns to the launch senior residence.
+  billCleared.enter({ nhDp8Town: "", nhDp8Assessment: "", nhDp8Share: "" });
+  assert.equal(seniorPersonal.nhHomesteadRelief, undefined);
+  assert.equal(Number(editor(seniorPersonal).tax.netYearlyTax?.toFixed(2)), 2402.81);
+
+  // Legacy homeOverrides.nhHomesteadRelief on senior without a bill also preserves the parcel and bill gap.
+  const seniorLegacy = ownerProfile("single-senior-retired", "US-NH");
+  seniorLegacy.homeOverrides = {
+    home: "US-NH",
+    year: 2026,
+    nhHomesteadRelief: {
+      assessedValueAfterExemptions: 487100,
+      qualifyingHomesteadPercent: 100,
+      equalizationRatio: 0.99,
+      stateEducationTaxPerThousand: 0.99,
+    },
+  };
+  const legacySeniorView = editor(seniorLegacy);
+  assert.equal(legacySeniorView.estimate.clearStaleNhDp8, false);
+  assert.equal(legacySeniorView.tax.status, "incomplete");
+  assert.equal(legacySeniorView.tax.netYearlyTax, null);
+  assert.equal(legacySeniorView.town?.entry, "manchester");
+
+  // Raising senior income above the DP-8 cap still clears a stale parcel.
+  seniorLegacy.filingUnit.adults[0].grossAnnualWages = 50000;
+  assert.equal(editor(seniorLegacy).estimate.clearStaleNhDp8, true);
 
   // Entering an actual bill on the senior profile exposes the DP-8 fields.
   const seniorCustom = ownerProfile("single-senior-retired", "US-NH");
@@ -279,4 +326,111 @@ test("clearing town, switching to renter, over-cap income, and stale links recov
     string
   >[])
     assert.throws(() => editor(bad).enter(invalid), FieldError);
+});
+
+test("saved town-only parcels resolve immediately, blank towns bound listed towns, and unknown towns stay held", () => {
+  // Saved scenario with only town, assessment, and share (no explicit rates) resolves immediately without reselection.
+  const saved = ownerProfile("single-eitc", "US-NH");
+  saved.nhHomesteadRelief = {
+    town: "manchester",
+    assessedValueAfterExemptions: 487100,
+    qualifyingHomesteadPercent: 100,
+  };
+  const view = editor(saved);
+  assert.equal(view.tax.status, "complete");
+  assert.equal(Number(view.tax.netYearlyTax?.toFixed(2)), 7172.0);
+  assert.equal(view.town?.entry, "manchester");
+  assert.equal(view.rates?.effective, "Ratio 0.99 · $0.99/$1,000");
+
+  // Blank town and blank share at $15,156 span $0–$15.00 across listed towns (complete); $15,157 spans $0–$15.01 (held).
+  for (const [assessment, complete] of [
+    [15156, true],
+    [15157, false],
+  ] as const) {
+    const blankTown = ownerProfile("single-eitc", "US-NH");
+    blankTown.nhHomesteadRelief = { assessedValueAfterExemptions: assessment };
+    const result = editor(blankTown);
+    assert.equal(result.tax.status, complete ? "complete" : "incomplete");
+    assert.equal(result.tax.eligibleForRanking, complete);
+  }
+
+  // An unlisted town ID has genuinely unknown rates and stays incomplete even at $15,156.
+  const unknownTown = ownerProfile("single-eitc", "US-NH");
+  unknownTown.nhHomesteadRelief = { town: "hooksett", assessedValueAfterExemptions: 15156 };
+  assert.equal(editor(unknownTown).tax.status, "incomplete");
+});
+
+test("clearing fields never revives a shadowed legacy homeOverrides.nhHomesteadRelief", () => {
+  const s = ownerProfile("single-eitc", "US-NH");
+  s.nhHomesteadRelief = { qualifyingHomesteadPercent: 0 };
+  s.homeOverrides = {
+    home: "US-NH",
+    year: 2026,
+    nhHomesteadRelief: {
+      assessedValueAfterExemptions: 487100,
+      qualifyingHomesteadPercent: 100,
+      equalizationRatio: 0.99,
+      stateEducationTaxPerThousand: 0.99,
+    },
+  };
+  // Top-level 0% takes precedence over legacy 100% ($7,387.62 vs $7,172.00).
+  const initial = editor(s);
+  assert.equal(Number(initial.tax.netYearlyTax?.toFixed(2)), 7387.62);
+  // Clearing town, assessment and share removes both parcels and restores the incomplete hold.
+  initial.enter({ nhDp8Town: "", nhDp8Assessment: "", nhDp8Share: "" });
+  assert.equal(s.nhHomesteadRelief, undefined);
+  assert.equal(s.homeOverrides, undefined);
+  assert.equal(editor(s).tax.status, "incomplete");
+  assert.equal(editor(s).tax.netYearlyTax, null);
+});
+
+test("unequal town rates, zero education rate alone, and cap-without-assessment bounds kill mutations", () => {
+  // Build a two-town dataset where the second town has distinct ratio (0.80) and education rate ($2.00/$1,000).
+  const twoTowns = structuredClone(data);
+  const concord = {
+    id: "concord",
+    label: "Concord",
+    equalizationRatio: 0.8,
+    stateEducationTaxPerThousand: 2.0,
+  };
+  twoTowns.nhDp8Towns = [...(twoTowns.nhDp8Towns ?? []), concord];
+  const nhCol = twoTowns.jurisdictions.find(j => j.jurisdiction === "US-NH");
+  assert.ok(nhCol);
+  nhCol.nhDp8Towns = twoTowns.nhDp8Towns;
+
+  // 1. Selecting Concord assigns 0.80 to equalizationRatio and 2.00 to stateEducationTaxPerThousand (not swapped).
+  const s = ownerProfile("single-eitc", "US-NH");
+  editor(s, undefined, twoTowns).enter({
+    nhDp8Town: "concord",
+    nhDp8Assessment: "250000",
+    nhDp8Share: "100",
+  });
+  assert.equal(s.nhHomesteadRelief?.equalizationRatio, 0.8);
+  assert.equal(s.nhHomesteadRelief?.stateEducationTaxPerThousand, 2.0);
+  // localCap = 220,000 * 0.80 = 176,000; 176,000 * 2.00 / 1,000 = $352.00 rebate -> $7,387.62 - $352.00 = $7,035.62.
+  assert.equal(Number(editor(s, undefined, twoTowns).tax.netYearlyTax?.toFixed(2)), 7035.62);
+
+  // 2. With two listed towns, blank town at $15,156 stays incomplete (Concord gives $30.31 > $15),
+  //    while $7,500 completes (max($7.43, $15.00) = $15.00 <= $15).
+  const blankHigh = ownerProfile("single-eitc", "US-NH");
+  blankHigh.nhHomesteadRelief = { assessedValueAfterExemptions: 15156 };
+  assert.equal(editor(blankHigh, undefined, twoTowns).tax.status, "incomplete");
+  const blankLow = ownerProfile("single-eitc", "US-NH");
+  blankLow.nhHomesteadRelief = { assessedValueAfterExemptions: 7500 };
+  assert.equal(editor(blankLow, undefined, twoTowns).tax.status, "complete");
+
+  // 3. Zero stateEducationTaxPerThousand alone (with assessment and share blank) completes with $0 DP-8.
+  const zeroRate = ownerProfile("single-eitc", "US-NH");
+  zeroRate.nhHomesteadRelief = { stateEducationTaxPerThousand: 0 };
+  assert.equal(editor(zeroRate).tax.status, "complete");
+  assert.equal(Number(editor(zeroRate).tax.netYearlyTax?.toFixed(2)), 7387.62);
+
+  // 4. Local cap without assessment: ratio 0.50 -> localCap $110,000; at $0.13/$1,000 max is $14.30 <= $15 (complete);
+  //    at $0.14/$1,000 max is $15.40 > $15 (incomplete).
+  const capUnder = ownerProfile("single-eitc", "US-NH");
+  capUnder.nhHomesteadRelief = { equalizationRatio: 0.5, stateEducationTaxPerThousand: 0.13 };
+  assert.equal(editor(capUnder).tax.status, "complete");
+  const capOver = ownerProfile("single-eitc", "US-NH");
+  capOver.nhHomesteadRelief = { equalizationRatio: 0.5, stateEducationTaxPerThousand: 0.14 };
+  assert.equal(editor(capOver).tax.status, "incomplete");
 });

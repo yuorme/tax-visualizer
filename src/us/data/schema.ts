@@ -369,11 +369,21 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
   inapplicableSchema,
 ]);
 
+export const nhDp8TownSchema = z.strictObject({
+  id: identifierSchema,
+  label: z.string().min(1),
+  equalizationRatio: z.number().positive(),
+  stateEducationTaxPerThousand: nonnegativeSchema,
+  estimated: z.boolean().optional(),
+});
+export type NhDp8Town = z.infer<typeof nhDp8TownSchema>;
+
 export const jurisdictionDataSchema = z
   .strictObject({
     jurisdiction: jurisdictionSchema,
     // Copied from the year's federal worksheet for standalone filed state returns.
     federalBenefitLimits: z.record(identifierSchema, parameterSchema).optional(),
+    nhDp8Towns: z.array(nhDp8TownSchema).optional(),
     name: z.string().min(1),
     year: taxYearSchema,
     incomeTax: z.strictObject({
@@ -447,15 +457,6 @@ export const localSupplementSchema = z.strictObject({
   jurisdiction: z.enum(["US-OH", "US-PA"]),
   localIncome: localIncomeSchema,
 });
-
-export const nhDp8TownSchema = z.strictObject({
-  id: identifierSchema,
-  label: z.string().min(1),
-  equalizationRatio: z.number().positive(),
-  stateEducationTaxPerThousand: nonnegativeSchema,
-  estimated: z.boolean().optional(),
-});
-export type NhDp8Town = z.infer<typeof nhDp8TownSchema>;
 
 export const yearDataSchema = z
   .strictObject({
