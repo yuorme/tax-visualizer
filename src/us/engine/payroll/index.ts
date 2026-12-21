@@ -122,9 +122,7 @@ function nmAssessment(program: Program, input: NmAssessmentInput, evidence: Evid
   if (!unknown) return known * fee;
   const assumed = unknown * datum(program, "qualifying-quarters-assumed", "count", evidence);
   if (assumed * fee + (input.nmPitRcRange?.() ?? 0) > materiality.annualTaxUsd)
-    throw new PayrollGap(
-      "Enter NM covered quarter-ends for paid workers under Household. See https://github.com/yuorme/tax-visualizer/issues/1017.",
-    );
+    throw new PayrollGap("Enter NM covered quarter-ends for paid workers under Household.");
   return (known + assumed) * fee;
 }
 
