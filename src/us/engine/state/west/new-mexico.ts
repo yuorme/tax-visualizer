@@ -90,7 +90,7 @@ export function priceNmExposure<T>(
     if (combinedPension)
       return {
         path: county ? "nmRebateCounty" : "nmPitRcRent",
-        reason: `Confirm the PIT-RC ${county ? "rebate county" : "qualifying rent"} or pension classification (#914).`,
+        reason: `Confirm the PIT-RC ${county ? "rebate county" : "qualifying rent"} or pension classification.`,
       };
     return { path: "nmPitRc.qualifyingCare", reason: "Confirm PIT-CG recipients and eligible days (#669)." };
   }
