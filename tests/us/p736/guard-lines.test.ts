@@ -3,8 +3,10 @@ import test from "node:test";
 import { context } from "../../../scripts/us/acceptance/batch.ts";
 import { launchCases } from "../../../scripts/us/acceptance/cases.ts";
 import { acceptsRun, evaluateState, type Row, scoreCase } from "../../../scripts/us/acceptance/compare.ts";
+import { generateLines } from "../../../scripts/us/acceptance/generate-lines.ts";
 import { guardedPreview } from "../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../scripts/us/acceptance/scope.ts";
+import { worksheetLines } from "../../../scripts/us/acceptance/worksheet-credits.ts";
 
 const ctx = context();
 
@@ -29,7 +31,7 @@ function fixture(id: string) {
     const rows = new Map(tables[table]).set(id, copy);
     return scoreCase(sample, { ...tables, [table]: rows }, evidence);
   };
-  return { sample, baseline, change, score };
+  return { sample, baseline, change, score, tables, evidence };
 }
 
 for (const [id, table, plus, minus] of [
@@ -218,5 +220,148 @@ test("DE rejects a $14 transfer between ordinary and Schedule 1-A deductions in 
       for (const field of ["ordinary-deduction", "additional_senior_deduction"])
         assert.ok(run.lineFailures?.includes(view === "result" ? field : `default-${field}`), field);
     }
+  }
+});
+
+test("committed p736 line manifest matches every worksheet, coverage list and program catalog", () => {
+  assert.deepEqual(generateLines(ctx.data), worksheetLines);
+});
+
+for (const [id, field, canonical, first, second, amount] of [
+  ["CT/single/owner", "ct-personal", "ct-personal-credit-single", "ct-personal", "ct:personal", 248],
+  [
+    "DE/single-eitc/owner",
+    "de-eitc-election-nonrefundable",
+    "de-eitc-election:nonrefundable",
+    "de-eitc-election-nonrefundable",
+    "de:eitc:election:nonrefundable",
+    95,
+  ],
+] as const) {
+  test(`${id} rejects renaming or splitting ${canonical} across aliases`, () => {
+    const { sample, score } = fixture(id);
+    const { cases, check } = guardedPreview(sample.input.state, ctx);
+    const guarded = cases.find(c => c.input.profile === sample.input.profile && c.input.tenure === sample.input.tenure);
+    assert.ok(guarded);
+    for (const split of [true, false]) {
+      const entry = structuredClone(sample);
+      const income = entry.result.incomeTax;
+      assert.equal(income.status, "complete");
+      const tax = income.value.stateTaxes[0];
+      const award = tax.nonrefundableCredits.find(c => c.programId === canonical);
+      assert.ok(award);
+      assert.equal(award.amount, amount);
+      if (split) {
+        award.amount -= 14;
+        tax.nonrefundableCredits = [
+          ...tax.nonrefundableCredits,
+          ...[first, second].map(programId => ({ ...award, programId, amount: 7 })),
+        ];
+      } else award.programId = first;
+      const run = score(entry);
+      assert.equal(acceptsRun(run), false);
+      assert.ok(run.lineFailures?.includes(field), field);
+      if (split) {
+        guarded.result.incomeTax = income;
+        assert.throws(() => check(id), new RegExp(field));
+      }
+    }
+  });
+}
+
+test("CT zero EITC requires a finite live amount, including in the home guard", () => {
+  const id = "CT/single/owner";
+  const { score } = fixture(id);
+  const { cases, check } = guardedPreview("CT", ctx);
+  const entry = cases.find(c => c.input.profile === "single" && c.input.tenure === "owner");
+  assert.ok(entry);
+  const income = entry.result.incomeTax;
+  assert.equal(income.status, "complete");
+  const award = income.value.stateTaxes[0].refundableCredits.find(c => c.programId === "ct-earned-income");
+  assert.equal(award?.amount, 0);
+  assert.ok(award);
+  for (const value of [null, undefined, NaN, Infinity, "0", "missing"]) {
+    if (value === "missing") Reflect.deleteProperty(award, "amount");
+    else Reflect.set(award, "amount", value);
+    const run = score(entry);
+    assert.equal(acceptsRun(run), false);
+    assert.ok(run.lineFailures?.includes("ct-earned-income"));
+  }
+  Reflect.set(award, "amount", null);
+  assert.throws(() => check(id), /ct-earned-income/);
+});
+
+for (const [id, key] of [
+  ["DE/single-senior-retired/renter", "de-full-coverage-state-plan"],
+  ["KY/single-senior-retired/renter", "ky-employee-payroll-zero"],
+  ["CT/single-senior-retired/owner", "ct-paid-leave"],
+]) {
+  test(`${id} requires zero ${key} in every live view`, () => {
+    const { sample, score } = fixture(id);
+    const { cases, check } = guardedPreview(sample.input.state, ctx);
+    const guarded = cases.find(c => c.input.profile === sample.input.profile && c.input.tenure === sample.input.tenure);
+    assert.ok(guarded);
+    for (const view of ["result", "defaultResult"] as const) {
+      if (view === "defaultResult" && id.startsWith("CT/")) continue;
+      const entry = structuredClone(sample);
+      const tax = entry[view]?.tax;
+      assert.ok(tax);
+      assert.equal(tax.lines.find(l => l.id === key)?.amount, 0);
+      tax.lines = tax.lines.filter(l => l.id !== key);
+      const run = score(entry);
+      assert.equal(acceptsRun(run), false, view);
+      assert.ok(run.lineFailures?.includes(key), key);
+      if (view === "defaultResult" || !sample.defaultResult) {
+        const result: typeof sample.result | undefined = guarded[view];
+        assert.ok(result);
+        result.tax = tax;
+        assert.throws(() => check(id), new RegExp(key));
+      }
+    }
+  });
+}
+
+for (const state of ["CO", "IN", "MO"]) {
+  test(`${state} rejects offsetting live statewide income changes even with matching return nets`, () => {
+    const { sample, score } = fixture(`${state}/single/owner`);
+    for (const delta of [14, -14]) {
+      const home = structuredClone(sample.defaultResult);
+      assert.ok(home);
+      const { tax, incomeTax } = home;
+      assert.equal(incomeTax.status, "complete");
+      const federal = tax.lines.find(l => l.id === "federal-income");
+      const stateLine = tax.lines.find(l => l.id === "state-income");
+      assert.ok(federal?.amount !== undefined && stateLine?.amount !== undefined);
+      federal.amount -= delta;
+      stateLine.amount += delta;
+      incomeTax.value.federal.netIncomeTax -= delta;
+      incomeTax.value.stateTaxes[0].netIncomeTax += delta;
+      const run = score({ ...sample, defaultResult: home, defaultTax: tax });
+      assert.equal(acceptsRun(run), false);
+      for (const field of ["default-state_income_tax", "default-income_tax"])
+        assert.ok(run.lineFailures?.includes(field), field);
+    }
+  });
+}
+
+test("CT cannot rename a credit in both the worksheet and its coverage", () => {
+  const id = "CT/single/owner";
+  const { sample, tables, evidence } = fixture(id);
+  const row = tables.hand.get(id);
+  assert.ok(row);
+  const key = "ct-earned-income";
+  const renamed = `${key}-renamed`;
+  for (const change of ["worksheet", "coverage", "both"]) {
+    const sheet = { ...row };
+    const manifest = structuredClone(evidence);
+    if (change !== "coverage") {
+      sheet[renamed] = sheet[key];
+      delete sheet[key];
+    }
+    if (change !== "worksheet")
+      for (const locator of manifest.coverage) locator.fields = locator.fields.map(f => (f === key ? renamed : f));
+    const run = scoreCase(sample, { ...tables, hand: new Map([[id, sheet]]) }, manifest);
+    assert.equal(acceptsRun(run), false, change);
+    assert.ok(run.lineFailures?.includes(key), key);
   }
 });

@@ -31,7 +31,7 @@ import {
   statewideHandStates,
   withFacts,
 } from "./scope.ts";
-import { appliesToHome } from "./worksheet-credits.ts";
+import { homeFields, worksheetLines } from "./worksheet-credits.ts";
 
 const sources = new URL("../../../docs/verification/2026/sources/", import.meta.url);
 const keyFields = ["state", "profile", "tenure"];
@@ -801,15 +801,30 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
     attribution: names("aligned"),
     statewideAttribution: names("statewide"),
   };
-  const declaredFields = new Set(
-    evidence.coverage.flatMap(locator => locator.fields).filter(field => appliesToHome(field, findings.length > 0)),
-  );
+  const coverage = new Set(evidence.coverage.flatMap(locator => locator.fields));
+  const plan = worksheetLines[state];
+  const columns = homeFields(id);
+  // Original regional controls can be scored without a later hand.csv overlay.
+  // A submitted worksheet must retain its own columns even in the raw replay
+  // (which deliberately strips findings), and even if its coverage is edited.
+  const submitted = plan && plan.hand === evidence.hand;
+  const declaredFields = new Set([...coverage].filter(field => !plan?.sparse[field] || columns.has(field)));
+  if (submitted) for (const field of columns) declaredFields.add(field);
   run.lineFailures = worksheetLineFailures(sample, sheet, aligned, declaredFields);
+  if (submitted) {
+    for (const field of columns)
+      if (!sheet[field]?.trim() || !Number.isFinite(Number(sheet[field]))) run.lineFailures.push(field);
+    if (evidence.hand === "hand.csv" && (coverage.size || evidence.probes.length)) {
+      const expected = new Set([...plan.required, ...Object.keys(plan.sparse), ...plan.references]);
+      for (const field of expected) if (!coverage.has(field)) run.lineFailures.push(field);
+      for (const field of coverage) if (!expected.has(field)) run.lineFailures.push(field);
+    }
+  }
   for (const [field, delta] of Object.entries(run.handDifferences))
     if (!withinRegionalLimit(state, field, delta)) run.lineFailures.push(field);
   // Every submitted manifest must declare coverage. Standalone total
   // calculations without a declaration exercise the signed limit alone.
-  if (declaredFields.size && !federalMatches(sample.result, result)) run.lineFailures.push("income_tax");
+  if (coverage.size && !federalMatches(sample.result, result)) run.lineFailures.push("income_tax");
   // The aligned claim overlays change inputs but retain the original raw PE
   // income lines. Compare each before applying any reviewed replacement.
   if (evidence.oracle === "supplement.csv") {
@@ -838,8 +853,20 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
       regionalIncome ??= regionalCaptures();
       const control = regionalIncome.get(id);
       assert.ok(control, id);
-      for (const field of ["state_income_tax", "income_tax"])
-        if (value(statewide, field) !== value(control, field)) run.lineFailures.push(`default-${field}`);
+      for (const [field, line] of [
+        ["state_income_tax", "state-income"],
+        ["income_tax", "federal-income"],
+      ]) {
+        const expected = value(control, field);
+        const live = home.result.tax.lines.find(l => l.id === line)?.amount;
+        // The West and Midwest captures use continuous scales rather than filed
+        // tables. CO high itemizers also differ in the remittance used for SALT.
+        const coItemizer = state === "CO" && profile.endsWith("-high-itemizing") && field === "income_tax";
+        const matches =
+          live !== undefined &&
+          (coItemizer ? live > expected + 10 && live < expected + 13 : strictlyWithin(live, expected, 3.01));
+        if (value(statewide, field) !== expected || !matches) run.lineFailures.push(`default-${field}`);
+      }
     }
     run.lineFailures.push(...worksheetLineFailures(home, sheet, defaultOracle, declaredFields, "default-"));
     const statewideWorksheet = filedWorksheet(home, sheet, defaultOracle, declaredFields, tolerance, "default-");

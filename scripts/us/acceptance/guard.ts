@@ -18,6 +18,7 @@ import {
   scoreCase,
   selected,
 } from "./compare.ts";
+import { worksheetLineFailures } from "./filed-worksheet.ts";
 import { cellComparison, commonCharges, exactFields, type Kind, worksheetPrecision } from "./precision.ts";
 import {
   type Evidence,
@@ -28,7 +29,7 @@ import {
   statesDir,
   withFacts,
 } from "./scope.ts";
-import { appliesToHome, worksheetAwards } from "./worksheet-credits.ts";
+import { homeFields, worksheetAwards, worksheetLines } from "./worksheet-credits.ts";
 
 type Context = ReturnType<typeof context>;
 type Preview = ReturnType<typeof preview>;
@@ -131,7 +132,8 @@ function handRows(state: string) {
 // a worksheet column. A state test can request all checks for one home, once.
 function homeChecks(state: string, cases: Sample[], tables?: Preview["tables"]) {
   const homes = selected(original, new Set([state])).oracle;
-  const reviewed = new Set(readEvidence(state).findings.map(f => f.id));
+  const plan = worksheetLines[state];
+  assert.ok(plan, `${state} missing worksheet line manifest`);
   const samples = new Map(cases.map(s => [[s.input.state, s.input.profile, s.input.tenure].join("/"), s]));
   assert.equal(cases.length, 30, state);
   assert.deepEqual([...samples.keys()].sort(), [...homes.keys()].sort(), state);
@@ -143,10 +145,10 @@ function homeChecks(state: string, cases: Sample[], tables?: Preview["tables"]) 
     const charges = new Set(commonCharges);
     const sample = samples.get(id);
     assert.ok(sample);
-    for (const line of sample.result.tax.lines)
-      if (line.category === "employee-payroll" && Object.hasOwn(sheet, line.id)) charges.add(line.id);
+    const columns = homeFields(id);
+    for (const key of plan.payroll) if (columns.has(key)) charges.add(key);
     for (const field of ["federal-income", "default-federal-income", "default-county-income", "default-city-income"])
-      if (sample.defaultResult && Object.hasOwn(sheet, field)) charges.add(field);
+      if (sample.defaultResult && columns.has(field)) charges.add(field);
     const required = new Set(charges);
     for (const field of exactFields[state] ?? []) {
       // Only itemizers have a Schedule A payment. NJ review cells apply
@@ -158,8 +160,7 @@ function homeChecks(state: string, cases: Sample[], tables?: Preview["tables"]) 
         (sample.input.tenure !== "owner" || !sample.input.seniorResidence?.njClaims)
       )
         continue;
-      if (!appliesToHome(field, reviewed.has(id))) continue;
-      if (field === "ne-childcare-parent" && !Object.hasOwn(sheet, field)) continue;
+      if ((plan.sparse[field] || field === "ne-childcare-parent") && !columns.has(field)) continue;
       required.add(field);
     }
     if (
@@ -226,6 +227,17 @@ function homeChecks(state: string, cases: Sample[], tables?: Preview["tables"]) 
       pending.delete(label);
     }
     if (current) assert.deepEqual(current, sheet, `${id} committed worksheet`);
+    // Bind the line checks to the very objects used by the state test, including
+    // statewide zero premiums and credits outside the exact-cell selectors.
+    const oracle = tables?.oracle.get(id) ?? original.oracle.get(id);
+    assert.ok(oracle, id);
+    const columns = homeFields(id);
+    assert.deepEqual(worksheetLineFailures(sample, sheet, oracle, columns), [], id);
+    if (sample.defaultResult) {
+      const home = { ...sample, result: sample.defaultResult };
+      const statewide = { ...oracle, ...tables?.supplement.get(id) };
+      assert.deepEqual(worksheetLineFailures(home, sheet, statewide, columns, "default-"), [], id);
+    }
   }
   function verify() {
     assert.deepEqual([...pending], [], `${state} missing comparisons: ${[...pending].join(", ")}`);
@@ -249,7 +261,6 @@ function liveValue({ input, result, defaultResult }: Sample, field: string, char
   assert.equal(incomeTax.status, "complete");
   const { stateTaxes, stateReturn, federal, estimatedStateLocalIncomeTaxPaid } = incomeTax.value;
   const base = stateReturn.bases[0];
-  const credits = stateTaxes.flatMap(t => [...t.nonrefundableCredits, ...t.refundableCredits]);
   const sum = (items: { amount: number }[]) => items.reduce((n, c) => n + c.amount, 0);
   const cell = (row: Row | undefined, key: string) => {
     const value = row?.[key];
@@ -326,7 +337,7 @@ function liveValue({ input, result, defaultResult }: Sample, field: string, char
     case "default-or-net":
       return stateTaxes[0].netIncomeTax;
   }
-  return worksheetAwards(input, credits)(field.replace(/^default-/, ""));
+  return worksheetAwards(input, stateTaxes)(field.replace(/^default-/, ""));
 }
 
 function precision(label: string, kind: Kind): ReturnType<typeof worksheetPrecision> {
@@ -604,7 +615,8 @@ function worksheetDeltas(sample: Sample, tables: Preview["tables"], evidence: Ev
         ? pe("household_refundable_local_tax_credits")
         : 0;
     const federal = `${prefix}federal-itemized-net`;
-    const premiums = result.tax.lines.filter(l => l.category === "employee-payroll" && l.jurisdiction !== "US");
+    const premiums = worksheetLines[state]?.payroll;
+    assert.ok(premiums, id);
     const amounts = [
       sheet[federal]?.trim() ? hand(federal) : pe("income_tax"),
       pe("employee_social_security_tax"),
@@ -612,7 +624,7 @@ function worksheetDeltas(sample: Sample, tables: Preview["tables"], evidence: Ev
       pe("additional_medicare_tax"),
       hand(net),
       ...commonCharges.map(k => hand(k.endsWith("-income") ? prefix + k : k)),
-      ...premiums.map(l => hand(l.id)),
+      ...premiums.map(hand),
     ];
     deltas[view] = result.tax.netYearlyTax - amounts.reduce((sum, n) => sum + n, -refund);
   }
