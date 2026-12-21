@@ -101,7 +101,7 @@ export interface JurisdictionInputs {
   mnPaidLeaveEmployerPickup?: number;
   mnPriorYearPropertyTaxRefund?: NonNullable<UsScenario["homeOverrides"]>["mnPriorYearPropertyTaxRefund"];
   mnHomesteadRefundReceived?: NonNullable<UsScenario["homeOverrides"]>["mnHomesteadRefundReceived"];
-  nhHomesteadRelief?: NonNullable<UsScenario["homeOverrides"]>["nhHomesteadRelief"];
+  nhHomesteadRelief?: NonNullable<UsScenario["nhHomesteadRelief"]>;
   combinedSalesPercent: ResolvedInput<"percent">;
   countyEffectivePercentOfGross: ResolvedInput<"percent">;
   cityEffectivePercentOfGross: ResolvedInput<"percent">;
