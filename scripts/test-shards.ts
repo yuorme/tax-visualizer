@@ -1,6 +1,8 @@
+import type { ChildProcess } from "node:child_process";
+import { channel } from "node:diagnostics_channel";
 import { globSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
-import { basename, dirname, join, resolve, sep } from "node:path";
+import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import type { Readable } from "node:stream";
 import { finished } from "node:stream/promises";
 import { run } from "node:test";
@@ -210,11 +212,28 @@ if (import.meta.main) {
     throw new Error(`Usage: npm run test:shard -- <${shards}> [us | ca | shared], or npm run test:shard -- timings`);
   }
   const selected = discoverTests(process.cwd(), scope);
-  const shard = name === "all" ? undefined : planShards(selected)[shardNames.indexOf(name)];
+  const timings = readTimings();
+  const shard = name === "all" ? undefined : planShards(selected, timings)[shardNames.indexOf(name)];
   const files = shard?.files ?? selected;
+  for (const file of files) {
+    if (!timings.has(file)) console.warn(`::warning file=${file}::Missing timing. Run npm run test:shard -- timings`);
+  }
   const estimate = shard ? ` (${Math.round(shard.estimatedSeconds)}s of measured file time)` : "";
   console.log(`${scope}: ${files.length} test files in ${name}${estimate}`);
   if (files.length === 0) process.exit(0);
+  // File summaries can omit imports. Time each isolated worker, including startup, as in measureTimings.
+  if (shard) {
+    channel("child_process").subscribe(message => {
+      const child = (message as { process: ChildProcess }).process;
+      const start = performance.now();
+      child.once("exit", code => {
+        const file = relative(process.cwd(), child.spawnargs.at(-1) ?? "");
+        if (code === 0 && files.includes(file)) {
+          console.log(`${((performance.now() - start) / 1000).toFixed(1)}s ${file}`);
+        }
+      });
+    });
+  }
   const stream = run({ files, execArgv: ["--import", "tsx"], concurrency: true });
   stream.on("test:summary", summary => {
     if (!summary.file && !summary.success) process.exitCode = 1;
