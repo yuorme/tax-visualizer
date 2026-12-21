@@ -23,7 +23,7 @@ import {
   scoreCase,
   selected,
 } from "../../../scripts/us/acceptance/compare.ts";
-import { guardedPreview } from "../../../scripts/us/acceptance/guard.ts";
+import { guardCell, guardedPreview, guardInput, guardViews } from "../../../scripts/us/acceptance/guard.ts";
 import { csv, report, reportRow } from "../../../scripts/us/acceptance/report.ts";
 import {
   type Evidence,
@@ -33,8 +33,12 @@ import {
   withFacts,
 } from "../../../scripts/us/acceptance/scope.ts";
 import { publicationProfilesFileSchema } from "../../../src/us/data/schema.ts";
+import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { profileScenario } from "../../../src/us/publication/check.ts";
 import { profilesPath, statusPath } from "../../../src/us/publication/load.ts";
 import { acceptanceBlocker, jurisdictionStatus } from "../../../src/us/publication/status.ts";
+import { applyTopicPending } from "../../../src/us/ui/topics/fields.ts";
+import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 
 function required<T>(value: T | undefined): T {
   assert.ok(value !== undefined);
@@ -118,17 +122,158 @@ for (const state of submitted()) {
     for (const { id } of result.runs) check(id);
     const detail = summary(result);
     assert.equal(detail.pass, 30, JSON.stringify(detail));
-    assert.equal(detail.otherBlockers, state === "OR" ? 1 : 0, JSON.stringify(result.status.blockers));
-    if (state === "OR") assert.ok(result.status.blockers.some(b => b.path === "orWbfHours" && b.issues.includes(1015)));
+    const editorHold = state === "OR" || state === "ME";
+    assert.equal(detail.otherBlockers, editorHold ? 1 : 0, JSON.stringify(result.status.blockers));
+    if (state === "OR") assert.ok(result.status.blockers.some(b => b.path === "orWbfHours" && b.issues.includes(906)));
     assert.equal(result.passing, true, state);
     if (["CT", "DE", "KS", "KY", "MD", "NY", "VT", "WV"].includes(state)) checkWaveTwoLines(result);
     assert.equal(
       result.status.status,
-      ctx.launch.acceptance.verifiedJurisdictions.includes(result.code) ? "published" : "withheld",
+      ctx.launch.acceptance.verifiedJurisdictions.includes(result.code) && !editorHold ? "published" : "withheld",
     );
     verify();
   });
 }
+
+test("wave 3 verifies AL and ME with the reviewed rows and preserves every control observation", () => {
+  const states = new Set(["AL", "ME"]);
+  const { launch } = ctx;
+  assert.deepEqual(launch, withFacts(launch, readEvidence("ME")));
+  const runs = [...activeComparisons(launch, states, ctx.base, undefined, ctx.data)];
+  assert.deepEqual([...evidencedJurisdictions(launch, runs)].sort(), ["US-AL", "US-ME"]);
+  const ledger = report(runs, ctx.previous, states);
+  const saved = fs.readFileSync("docs/verification/2026/sources/p736-wave3-triage.csv", "utf8");
+  const staged = parseTable(saved);
+  assert.equal(staged.size, 60);
+  const changed = [];
+  for (const { id, state, digest } of runs) {
+    const row = required(staged.get(id));
+    assert.deepEqual(ctx.previous.get(id), row, id);
+    assert.equal(row.acceptance, "pass", id);
+    const before = required(controls.previous.get(id));
+    for (const field of Object.keys(row))
+      if (field.startsWith("control_")) assert.equal(row[field], before[field.slice(8)], `${id} ${field}`);
+    if (required(ctx.base.oracle.get(id)).digest !== digest) changed.push(id);
+    assert.ok(states.has(state));
+  }
+  assert.deepEqual(changed.sort(), [
+    "ME/hoh-child-care/owner",
+    "ME/hoh-child-care/renter",
+    "ME/mfj-child-care/owner",
+    "ME/mfj-child-care/renter",
+  ]);
+  const rows = csv(ledger)
+    .trimEnd()
+    .split("\n")
+    .filter((line, i) => !i || /^(AL|ME),/.test(line));
+  assert.equal(`${rows.join("\n")}\n`, saved);
+});
+
+test("Maine's reviewed digest cannot bypass the care editor hold", () => {
+  assert.throws(() => promote(ctx, new Map([["ME", readEvidence("ME").digest]])), /blocked ME/);
+});
+
+test("OR annual hours from the editor reproduce flat reporting on both returns while the publication hold remains", () => {
+  const { result, cases, check, verify } = guardedPreview("OR", ctx);
+  const data = { ...ctx.data, jurisdictions: ctx.data.jurisdictions.filter(j => j.jurisdiction === "US-OR") };
+  const evidence = readEvidence("OR");
+  let paid = 0;
+  for (const sample of cases) {
+    const { profile, tenure } = sample.input;
+    const id = `OR/${profile}/${tenure}`;
+    check(id);
+    const scenario = profileScenario(required(ctx.launch.profiles.find(p => p.id === profile)), tenure, "US-OR");
+    delete scenario.orWbfHours;
+    const entries = new Map<string, string>();
+    scenario.filingUnit.adults.forEach((adult, i) => {
+      if (adult.grossAnnualWages > 0) entries.set(`orWbfHours-${i + 1}`, "2080");
+    });
+    if (entries.size) {
+      paid++;
+      applyTopicPending("Household", scenario, viewSchema.parse({}), entries);
+      for (const adult of scenario.filingUnit.adults)
+        if (adult.grossAnnualWages > 0) assert.equal(scenario.orWbfHours?.[adult.id], 2080, id);
+    }
+    const replay = structuredClone(sample);
+    for (const view of ["defaultResult", "result"] as const) {
+      if (view === "result")
+        scenario.homeOverrides = {
+          home: "US-OR",
+          year: 2026,
+          countyEffectivePercentOfGross: 0,
+          cityEffectivePercentOfGross: 0,
+        };
+      const run = calculateHousehold(scenario, data).results[0];
+      assert.equal(run.tax.status, "complete", id);
+      guardCell(`${id}/${view}`, run.tax.netYearlyTax, required(sample[view]?.tax.netYearlyTax ?? undefined), "exact");
+      const fund = required(run.tax.lines.find(line => line.id === "or-workers-benefit-fund"));
+      assert.notEqual(fund.status, "missing", id);
+      guardCell(`${id}/or-workers-benefit-fund`, fund.amount ?? 0, entries.size * 18.72);
+      replay[view] = run;
+      if (view === "defaultResult") replay.defaultTax = run.tax;
+    }
+    assert.ok(acceptsRun(scoreCase(replay, result.tables, evidence)), id);
+  }
+  assert.equal(paid, 26);
+  verify();
+});
+
+test("PA retains the four raw Philadelphia refund differences that block the guard replay (#909)", () => {
+  const root = path.resolve(import.meta.dirname, "pending");
+  const evidence = readEvidence("PA", root);
+  const result = preview("PA", ctx, root);
+  const detail = summary(result);
+  assert.equal(result.digest, "609c7f696607193635d30e3c20a82a0a72523fc6fe032d59efdfdd2e739a7bb3");
+  assert.deepEqual([detail.cases, detail.pass, detail.rawMismatch, detail.otherBlockers], [30, 30, 10, 0]);
+  assert.equal(detail.publication, "withheld");
+  assert.equal(detail.worst?.id, "PA/mfj-senior-working/owner");
+  guardCell("PA/mfj-senior-working/owner/worst", required(detail.worst).delta, 3.5002);
+  guardViews(ctx, result);
+  const { tables, runs } = result;
+  const blocked = [];
+  let seniors = 0;
+  for (const sample of launchCases(new Set(["PA"]), ctx.launch, ctx.data, true)) {
+    const { profile, tenure } = sample.input;
+    const id = `PA/${profile}/${tenure}`;
+    guardInput(sample, required(tables.oracle.get(id)));
+    const row = required(tables.supplement.get(id));
+    const run = required(runs.find(r => r.id === id));
+    const cell = (field: string) => {
+      assert.match(row[field], /^-?\d+\.\d{4}$/, `${id}/${field}`);
+      return Number(row[field]);
+    };
+    const care = profile === "hoh-child-care" ? 1200 : profile === "mfj-child-care" ? 2100 : 0;
+    guardCell(`${id}/pa_cdcc`, cell("pa_cdcc"), care, "exact");
+    const eligible = Number(profile === "single-senior-retired");
+    guardCell(
+      `${id}/pa_property_tax_or_rent_rebate_eligible`,
+      cell("pa_property_tax_or_rent_rebate_eligible"),
+      eligible,
+      "flag",
+    );
+    if (profile.includes("senior")) {
+      seniors++;
+      const income = required(tables.hand.get(id)).ptrr_income;
+      assert.match(income, /^\d+\.\d{4}$/, `${id}/ptrr_income`);
+      if (profile === "mfj-senior-retired") assert.equal(Number(income), 50000, id);
+      const field = "pa_property_tax_or_rent_rebate_income";
+      guardCell(`${id}/${field}`, cell(field), Number(income), "exact");
+    }
+    const refund = profile === "hoh-eitc-two-children" ? 64.7334 : profile === "mfj-eitc-two-children" ? 75.5223 : 0;
+    guardCell(`${id}/raw-refund`, cell("household_refundable_local_tax_credits"), 0, "exact");
+    guardCell(`${id}/refund-gap`, required(run.rawStatewide).localRefund, refund);
+    assert.ok(Math.abs(required(run.statewide).localRefund) < 0.0001, id);
+    const replay = () => scoreCase(sample, tables, { ...evidence, findings: [] });
+    if (refund) {
+      assert.throws(replay, { message: `${id} PA local refund` });
+      blocked.push(id);
+    } else {
+      assert.deepEqual(replay().statewide, run.rawStatewide, id);
+    }
+  }
+  assert.equal(blocked.length, 4);
+  assert.equal(seniors, 8);
+});
 
 test("preview a pass, missing worksheets, substituted county and incomplete case without publication writes", () => {
   const files = [profilesPath(2026), statusPath(2026)];

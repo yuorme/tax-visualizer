@@ -27,6 +27,7 @@ acceptance:
   issue: 736
   verifiedJurisdictions:
     - US-AK
+    - US-AL
     - US-AR
     - US-AZ
     - US-CA
@@ -45,6 +46,7 @@ acceptance:
     - US-LA
     - US-MA
     - US-MD
+    - US-ME
     - US-MI
     - US-MN
     - US-MO
@@ -431,6 +433,20 @@ profiles:
           year: 2026
           ksHomestead:
             federalEitcReceived: 0
+      - jurisdiction: US-ME
+        tenure: owner
+        filingUnit:
+          meCareProviderExpenses:
+            regular: 6000
+            star5: 0
+          meAdultCareExpenses: []
+      - jurisdiction: US-ME
+        tenure: renter
+        filingUnit:
+          meCareProviderExpenses:
+            regular: 6000
+            star5: 0
+          meAdultCareExpenses: []
       - jurisdiction: US-NE
         tenure: owner
         filingUnit:
@@ -600,6 +616,20 @@ profiles:
             laCertifiedCareStars: 0
           child-2:
             laCertifiedCareStars: 0
+      - jurisdiction: US-ME
+        tenure: owner
+        filingUnit:
+          meCareProviderExpenses:
+            regular: 12000
+            star5: 0
+          meAdultCareExpenses: []
+      - jurisdiction: US-ME
+        tenure: renter
+        filingUnit:
+          meCareProviderExpenses:
+            regular: 12000
+            star5: 0
+          meAdultCareExpenses: []
       - jurisdiction: US-NE
         tenure: owner
         filingUnit:

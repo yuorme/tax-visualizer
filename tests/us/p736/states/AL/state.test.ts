@@ -147,8 +147,8 @@ if (process.argv.includes("--export-edits")) {
     });
 
   const launch = loadProfiles(2026);
-  test("AL awaits #736 promotion and preserves both historical joint stress cases (#1006)", () => {
-    assert.ok(!launch.acceptance.verifiedJurisdictions.includes("US-AL"));
+  test("AL publishes under #736 and preserves both historical joint stress cases (#1006)", () => {
+    assert.ok(launch.acceptance.verifiedJurisdictions.includes("US-AL"));
     const jurisdictions = data.jurisdictions.filter(column => column.jurisdiction === "US-AL");
     const edits = [...editorCases("AL")].filter(
       ({ id }) => id.includes("/mfj-two-children/") && id.endsWith("/traditional-401k"),

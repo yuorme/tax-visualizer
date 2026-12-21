@@ -181,6 +181,10 @@ export const creditPrograms: Record<string, Record<string, string>> = {
 // The #736 integrator records a digest only after independent reproduction and
 // sign-off in the linked review. State submissions and CLI flags cannot add pins.
 export const reviewedCaptures: Readonly<Record<string, { digest: string; review: string }>> = {
+  AL: {
+    digest: "6feb8e6e25569d15ae7ad1819624e15d61abb138831a37c5124c4f5e46c5d6f8",
+    review: "https://github.com/yuorme/tax-visualizer/pull/1034#issuecomment-7883358963",
+  },
   AR: {
     digest: "fe28b40732b9a667587e1a183222bff9a1e7857fffaaccbf3ff2ae0697e9def6",
     review: "https://github.com/yuorme/tax-visualizer/pull/969#issuecomment-7811417355",
@@ -220,6 +224,10 @@ export const reviewedCaptures: Readonly<Record<string, { digest: string; review:
   MD: {
     digest: "4c9a9416386541ce5fc2480592f4e4229a48f684140e4f8e66533ed903bc5f08",
     review: "https://github.com/yuorme/tax-visualizer/pull/1005#issuecomment-7837213851",
+  },
+  ME: {
+    digest: "5587d6d7e2869e27eff19591969e3010c9b39238884ded88dd4c1e3285f62708",
+    review: "https://github.com/yuorme/tax-visualizer/pull/1033#issuecomment-7884174371",
   },
   MI: {
     digest: "bc7cefcb952a6cb6321494a6f45fa9633ed49b41eb289990e6bc6c21a067f826",
