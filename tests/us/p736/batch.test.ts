@@ -214,6 +214,20 @@ test("NM's reviewed digest cannot bypass the rebate county editor hold", () => {
   assert.throws(() => promote(ctx, new Map([["NM", readEvidence("NM").digest]])), /blocked NM/);
 });
 
+test("promoting ME and NH against the live declarations preserves the ledger and NM's editor hold", () => {
+  const approvals = new Map(["ME", "NH"].map(state => [state, readEvidence(state).digest]));
+  const { launch, ledger } = promote(ctx, approvals);
+  assert.deepEqual(launch, ctx.launch);
+  assert.equal(csv(ledger), fs.readFileSync("docs/verification/2026/sources/p736-triage.csv", "utf8"));
+  const nm = preview("NM", { ...ctx, launch });
+  assert.equal(nm.passing, true);
+  assert.equal(nm.status.status, "withheld");
+  assert.deepEqual(
+    nm.status.blockers.map(b => [b.check, b.path, b.issues]),
+    [["editable-inputs", "filingUnit.nmRebateCounty", [1084]]],
+  );
+});
+
 test("OR annual hours from the editor reproduce flat reporting on both returns while the publication hold remains", () => {
   const { result, cases, check, verify } = guardedPreview("OR", ctx);
   const data = { ...ctx.data, jurisdictions: ctx.data.jurisdictions.filter(j => j.jurisdiction === "US-OR") };
