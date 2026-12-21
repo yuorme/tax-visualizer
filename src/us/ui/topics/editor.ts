@@ -16,7 +16,7 @@ import {
 } from "./care.ts";
 import { type DcCare, dcCareChildren, dcCareTip, renderDcCareForms } from "./dc-care.ts";
 import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
-import { applyTopicPending, FieldError, fieldsFor, type TopicField } from "./fields.ts";
+import { applyTopicPending, FieldError, fieldsFor, showsPennsylvania, type TopicField } from "./fields.ts";
 import css from "./topics.css" with { type: "text" };
 import { type TopicView, topicNames, viewSchema } from "./view.ts";
 
@@ -895,7 +895,15 @@ export function topicEditor(root: HTMLElement, update: () => void) {
         for (const id of ["nhDp8Town", "nhDp8Assessment", "nhDp8Share"]) pending.delete(id);
         nhDp8 = undefined;
       }
-      if (s.home !== "US-PA" && view.destination !== "US-PA") {
+      for (const option of destination.options) option.disabled = option.value === s.home;
+      lastHome = s.home;
+      render(s);
+    },
+    read(s: UsScenario) {
+      // Region changes can hide pending edits without changing the home or destination.
+      const paVisible = showsPennsylvania(s.home, view);
+      if (s.home === "US-PA" || !paVisible) pending.delete("paComparisonPropertyBill");
+      if (!paVisible) {
         for (const id of [
           "widowedDuringYear",
           "permanentlyDisabledUnableToWork",
@@ -907,11 +915,6 @@ export function topicEditor(root: HTMLElement, update: () => void) {
         ])
           pending.delete(id);
       }
-      for (const option of destination.options) option.disabled = option.value === s.home;
-      lastHome = s.home;
-      render(s);
-    },
-    read(s: UsScenario) {
       // A removed spouse's ID may be reused when switching back to joint filing.
       for (const key of ["orWbfHours", "nmCoveredQuarters"] as const) {
         const entries = s[key];

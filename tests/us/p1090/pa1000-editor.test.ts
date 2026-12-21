@@ -3,6 +3,7 @@ import test from "node:test";
 import { defaultUsScenario } from "../../../src/ui/country/us-scenario.ts";
 import { changeHome, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
+import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { type TopicEstimate, topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
@@ -105,7 +106,8 @@ test("$770 PA-1000 rebate toggles cleanly in both PA comparison column (non-PA h
   const orYes = columnTax(topicEstimate({ scenario: orScenario, destination: "US-PA" }, data), "destination");
   assert.equal(orYes.status, "complete");
   assert.notEqual(orYes.netYearlyTax, null);
-  // $15,000 line 13 falls in the $8,901–$16,740 PA-1000 tier ($770 maximum rebate); 20% × $15,948 = $3,189.60 >= $770.
+  // 56 Pa.B. 4456: https://www.pacodeandbulletin.gov/secure/pabulletin/data/vol56/56-30/1061.html
+  // $15,000 line 13 falls in the $8,901–$16,700 PA-1000 tier ($770 maximum rebate). 20% × $15,948 = $3,189.60 >= $770.
   assert.equal((orNo.netYearlyTax - orYes.netYearlyTax).toFixed(2), "770.00");
 
   // 2. PA home reproduces the sign-off review figures ($1,809.56 -> $1,039.56, delta $770.00).
@@ -147,9 +149,6 @@ test("all 30 PA comparison columns complete from defaultUsScenario() with a non-
       s.tenure = tenure;
       s.filingUnit = structuredClone(profile.filingUnit);
       const isSenior = s.filingUnit.adults.some(a => a.age >= 65);
-      // Senior owners in any comparison column rely on the #794 assumed senior parcel for the
-      // non-home property bill (annualPropertyBill remains a home-only override).
-      if (isSenior && tenure === "owner") s.seniorResidence = "launch-2026";
 
       for (const [i, adult] of s.filingUnit.adults.entries()) {
         if ((adult.annualQualifyingPension ?? 0) > 0) {
@@ -177,7 +176,6 @@ test("all 30 PA comparison columns complete from defaultUsScenario() with a non-
           ]),
         );
       } else {
-        // Senior owner with launch parcel: verify PA-1000 editor answers override launch assumptions and complete.
         const line13 = s.filingUnit.adults.reduce(
           (sum, a) =>
             sum + a.grossAnnualWages + (a.annualQualifyingPension ?? 0) + (a.socialSecurityBenefits?.gross ?? 0) / 2,
@@ -193,8 +191,14 @@ test("all 30 PA comparison columns complete from defaultUsScenario() with a non-
             ["supplementalCityResident", "false"],
           ]),
         );
+        const missing = columnTax(topicEstimate({ scenario: s, destination: "US-PA" }, data), "destination");
+        assert.equal(missing.status, "incomplete");
+        assert.ok(missing.gaps.some(g => g.path === "annualPropertyBill" || g.reason.includes("annualPropertyBill")));
+        applyTopicPending("Home", s, view, new Map([["paComparisonPropertyBill", "4500"]]));
+        assert.equal(s.homeOverrides, undefined);
       }
 
+      assert.equal(s.seniorResidence, undefined);
       const pa = columnTax(topicEstimate({ scenario: s, destination: "US-PA" }, data), "destination");
       assert.equal(
         pa.status,
@@ -206,6 +210,72 @@ test("all 30 PA comparison columns complete from defaultUsScenario() with a non-
     }
   }
   assert.equal(checked, 30);
+});
+
+test("PA chart-only senior owner uses a separate final bill and honors explicit line 14", () => {
+  const profile = profiles.find(p => p.id === "single-senior-retired");
+  assert.ok(profile);
+  const s = changeHome(defaultUsScenario(), "US-OR");
+  s.filingUnit = structuredClone(profile.filingUnit);
+  s.homeOverrides = { home: "US-OR", year: 2026, annualPropertyBill: 6500, propertyReliefAlreadyIncluded: false };
+  const view = viewSchema.parse({ region: "northeast", destination: "US-WA" });
+  assert.ok(fieldsFor("Home", s, view).find(f => f.id === "paComparisonPropertyBill")?.alwaysEditable);
+  applyTopicPending("Retirement", s, view, new Map([["paPension-1", "ordinary"]]));
+  applyTopicPending("Retirement", s, view, new Map([["paTaxablePension-1", "0"]]));
+  applyTopicPending(
+    "Home",
+    s,
+    view,
+    new Map([
+      ["householdIncomeLine13", "32000"],
+      ["qualifyingPropertyTaxPaid", "100"],
+      ["supplementalCityResident", "false"],
+    ]),
+  );
+  const estimate = () =>
+    topicEstimate({ scenario: parseScenario(s), destination: "US-WA", chartMembers: ["US-PA"] }, data);
+  const before = estimate();
+  assert.equal(before.chart[0].total, null);
+  const bill = (value: string) => {
+    applyTopicPending("Home", s, view, new Map([["paComparisonPropertyBill", value]]));
+    const after = estimate();
+    assert.deepEqual(after.home, before.home);
+    assert.deepEqual(after.destination, before.destination);
+    return after.chart[0].total;
+  };
+  const first = bill("3000");
+  assert.ok(first !== null);
+  const second = bill("4500");
+  assert.ok(second !== null);
+  // Standard deduction, fixed $100 eligible payment. Only the $1,500 bill difference changes tax.
+  assert.equal((second - first).toFixed(2), "1500.00");
+  applyTopicPending("Home", s, view, new Map([["qualifyingPropertyTaxPaid", ""]]));
+  // $32,000 income, no city or high-burden supplement. The bill now supports $380 instead of $100.
+  const fallback = estimate().chart[0].total;
+  assert.ok(fallback !== null);
+  assert.equal((second - fallback).toFixed(2), "280.00");
+  const zero = bill("0");
+  assert.ok(zero !== null);
+  assert.equal((fallback - zero).toFixed(2), "4120.00");
+  assert.equal(bill(""), null);
+  bill("4500");
+  const moved = changeHome(s, "US-PA");
+  assert.equal(moved.homeOverrides, undefined);
+  assert.equal(moved.paComparisonPropertyBill, undefined);
+  assert.ok(!fieldsFor("Home", moved, view).some(f => f.id === "paComparisonPropertyBill"));
+  assert.throws(() => parseScenario({ ...moved, paComparisonPropertyBill: 4500 }), /Pennsylvania comparison bill/);
+  assert.throws(
+    () => parseScenario({ ...s, tenure: "renter", homeOverrides: undefined }),
+    /Pennsylvania comparison bill/,
+  );
+});
+
+test("the implicit Northeast chart follows the home until another region is selected", () => {
+  const s = changeHome(defaultUsScenario(), "US-NJ");
+  const shown = (region?: string) =>
+    fieldsFor("Home", s, viewSchema.parse({ region })).some(f => f.id === "householdIncomeLine13");
+  assert.equal(shown(), true);
+  assert.equal(shown("west"), false);
 });
 
 test("homeOverrides.pa1000 stays home-only, empty scenario.pa1000 is rejected, and clearing never revives legacy overrides", () => {
@@ -251,6 +321,28 @@ test("homeOverrides.pa1000 stays home-only, empty scenario.pa1000 is rejected, a
   assert.equal(shadowed.homeOverrides, undefined);
 });
 
+test("a legacy PA renter prices before migration and keeps untouched answers on edit", () => {
+  const facts = {
+    householdIncomeLine13: 15000,
+    qualifyingRentPaid: 15948,
+    landlordPaidTaxOrPilt: true,
+    permanentlyDisabledUnableToWork: true,
+  };
+  const legacy = parseScenario({
+    ...changeHome(defaultUsScenario(), "US-PA"),
+    tenure: "renter",
+    filingUnit: buildOregonWorkingRenter().s.filingUnit,
+    homeOverrides: { home: "US-PA", year: 2026, pa1000: facts },
+  });
+  const price = () =>
+    columnTax(topicEstimate({ scenario: parseScenario(legacy) }, data), "home").netYearlyTax?.toFixed(2);
+  assert.equal(price(), "1039.56");
+  applyTopicPending("Home", legacy, viewSchema.parse({}), new Map([["permanentlyDisabledUnableToWork", "false"]]));
+  assert.deepEqual(legacy.pa1000, { ...facts, permanentlyDisabledUnableToWork: false });
+  assert.equal(legacy.homeOverrides, undefined);
+  assert.equal(price(), "1809.56");
+});
+
 test("switching tenure clears tenure-specific PA-1000 fields in comparison columns and ignores stale pending values", () => {
   const { s, view } = buildOregonWorkingRenter();
   applyTopicPending(
@@ -288,6 +380,7 @@ test("switching tenure clears tenure-specific PA-1000 fields in comparison colum
     view,
     new Map([
       ["qualifyingPropertyTaxPaid", "4000"],
+      ["paComparisonPropertyBill", "4500"],
       ["supplementalCityResident", "false"],
     ]),
   );
@@ -298,9 +391,11 @@ test("switching tenure clears tenure-specific PA-1000 fields in comparison colum
     new Map([
       ["tenure", "renter"],
       ["qualifyingPropertyTaxPaid", "not-a-number"],
+      ["paComparisonPropertyBill", "not-a-number"],
     ]),
   );
   assert.equal(s.tenure, "renter");
+  assert.equal(s.paComparisonPropertyBill, undefined);
   assert.deepEqual(s.pa1000, {
     householdIncomeLine13: 15000,
     permanentlyDisabledUnableToWork: true,
@@ -317,10 +412,7 @@ test("switching tenure clears tenure-specific PA-1000 fields in comparison colum
 test("scenario.pa1000 does not suppress northeastLaunchClaims in other Northeast states", () => {
   const nyProfile = profiles.find(p => p.id === "single-eitc");
   assert.ok(nyProfile);
-  const base = changeHome(defaultUsScenario(), "US-NY");
-  base.tenure = "renter";
-  base.filingUnit = structuredClone(nyProfile.filingUnit);
-  base.seniorResidence = "launch-2026";
+  const base = profileScenario(nyProfile, "renter", "US-NY");
 
   const withoutPa = columnTax(topicEstimate({ scenario: base, destination: "US-PA" }, data), "home");
   const withPa = columnTax(
@@ -333,4 +425,15 @@ test("scenario.pa1000 does not suppress northeastLaunchClaims in other Northeast
   assert.equal(withoutPa.status, "complete");
   assert.equal(withPa.status, "complete");
   assert.equal(withPa.netYearlyTax, withoutPa.netYearlyTax);
+
+  // CT's launch renter grant depends on northeastLaunchClaims (p859, single retired renter).
+  const retired = profiles.find(p => p.id === "single-senior-retired");
+  assert.ok(retired);
+  const ct = profileScenario(retired, "renter", "US-CT");
+  const total = () =>
+    columnTax(topicEstimate({ scenario: ct, destination: "US-PA" }, data), "home").netYearlyTax?.toFixed(2);
+  assert.equal(total(), "414.01");
+  applyTopicPending("Home", ct, viewSchema.parse({}), new Map([["householdIncomeLine13", "32000"]]));
+  assert.equal(ct.pa1000?.householdIncomeLine13, 32000);
+  assert.equal(total(), "414.01");
 });

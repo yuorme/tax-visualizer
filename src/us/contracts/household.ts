@@ -1206,6 +1206,8 @@ export const scenarioSchema = z
     pa1000: pa1000Schema
       .refine(v => Object.values(v).some(x => x !== undefined), "PA-1000 entry must include at least one field")
       .optional(),
+    // Final bill for the Pennsylvania comparison, separate from eligible tax on PA-1000 line 14.
+    paComparisonPropertyBill: moneyInCents.optional(),
     filingUnit: filingUnitSchema,
     tenure: z.enum(["owner", "renter"]),
     housingSubsidyStatus: z.enum(["subsidized", "unsubsidized", "unknown"]).optional(),
@@ -1214,6 +1216,12 @@ export const scenarioSchema = z
     seniorResidence: z.literal("launch-2026").optional(),
   })
   .superRefine((s, ctx) => {
+    if (s.paComparisonPropertyBill !== undefined && (s.home === "US-PA" || s.tenure !== "owner"))
+      ctx.addIssue({
+        code: "custom",
+        path: ["paComparisonPropertyBill"],
+        message: "A Pennsylvania comparison bill requires an owner with a home outside Pennsylvania",
+      });
     if (s.homeOverrides?.inLakeResidentialCreditClaimed && s.tenure !== "owner")
       ctx.addIssue({ code: "custom", message: "Lake County residential credit requires owner tenure" });
     const housing = s.homeOverrides?.dcScheduleH;
@@ -1325,6 +1333,7 @@ export function changeHome(scenario: UsScenario, home: UsScenario["home"]): UsSc
   const valid = scenarioSchema.parse(scenario);
   if (valid.home === home) return valid;
   retainKansasReceipt(valid);
+  if (home === "US-PA") delete valid.paComparisonPropertyBill;
   const { homeOverrides: _discarded, ...rest } = valid;
   return scenarioSchema.parse({ ...rest, home });
 }

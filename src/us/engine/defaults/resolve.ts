@@ -508,8 +508,12 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
   const component = (name: "countyEffectivePercentOfGross" | "cityEffectivePercentOfGross") =>
     resolveInput(local.status === "available" ? local[name] : { ...local, unit: "percent" }, overrides?.[name]);
   const residence = assumedSeniorResidence(scenario, data.jurisdiction);
+  const annualPropertyBill =
+    data.jurisdiction === "US-PA" && scenario.home !== "US-PA"
+      ? scenario.paComparisonPropertyBill
+      : overrides?.annualPropertyBill;
   const propertyReliefAlreadyIncluded =
-    overrides?.annualPropertyBill !== undefined && (overrides.propertyReliefAlreadyIncluded ?? true);
+    annualPropertyBill !== undefined && (overrides?.propertyReliefAlreadyIncluded ?? true);
   const pricing = (quantities as Spending)[njPricing];
   const pa1000 = data.jurisdiction === "US-PA" ? (scenario.pa1000 ?? overrides?.pa1000) : undefined;
   const inputs = {
@@ -577,8 +581,8 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
             scenario,
             "Scenario tenure=renter: zero direct owner property tax; no owner rate or actual bill is used.",
           )
-        : overrides?.annualPropertyBill !== undefined
-          ? entered(overrides.annualPropertyBill, "USD/year")
+        : annualPropertyBill !== undefined
+          ? entered(annualPropertyBill, "USD/year")
           : product(
               [quantities.homeValue, resolveInput(data.housing.ownerEffectiveRate)],
               "USD/year",
@@ -607,7 +611,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
       scenario.seniorResidence === "launch-2026" &&
       !pa1000 &&
       (quantities.tenure === "owner"
-        ? overrides?.annualPropertyBill === undefined && scenario.household.homeValue === undefined
+        ? annualPropertyBill === undefined && scenario.household.homeValue === undefined
         : quantities.rentBasis === "acs-gross-rent-proxy" &&
           scenario.household.qualifyingRentMonths === undefined &&
           scenario.housingSubsidyStatus !== "subsidized" &&
