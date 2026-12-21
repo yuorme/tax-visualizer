@@ -5,7 +5,7 @@ import { type Fields, program } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
 import { hasForm2441Lines } from "../../form-2441-match.ts";
-import { CoverageError, federalLines, number } from "../../shared.ts";
+import { CoverageError, federalLines, itemizationCredit, number } from "../../shared.ts";
 import type { CreditDefinition, CreditEnvironment, CreditRegistry } from "../../types.ts";
 import { northeastCareRange, section21Rate } from "./care.ts";
 import { roundedPercentOf } from "./common.ts";
@@ -200,7 +200,14 @@ function childCredit(env: CreditEnvironment, params: Fields, refundable: boolean
     env.input.federalCareSource !== "household" &&
     federalLines(env.input).additionalLines.careNetExpenses !== undefined
   ) {
-    const limit = decimalSum(cap, env.input.schedule.taxBeforeCredits);
+    // The adult refund is fixed. Once both offsets exhaust the tax, any further
+    // child offset just displaces the adult offset without changing net tax.
+    const adult =
+      unit.meAdultCareExpenses &&
+      itemizationCredit(env.input.data.incomeTax.credits, "me-adult-dependent-care", env.input.base.filingStatus);
+    const adultOffset = adult ? adultCredit(env, adult.params, false).amount : 0;
+    const available = Math.max(0, decimalSum(env.input.schedule.taxBeforeCredits, -adultOffset));
+    const limit = decimalSum(cap, available);
     const spread = decimalSum(Math.min(most.maximum, limit), -Math.min(least.minimum, limit));
     if (spread <= materiality.annualTaxUsd)
       return {

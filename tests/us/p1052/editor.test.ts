@@ -275,3 +275,66 @@ test("filed Maine lines combine the refund and usable offset before testing $15.
     }
   }
 });
+
+test("filed Maine lines measure the provider spread after both care offsets share the same tax", () => {
+  const calculate = createStateCreditCalculator({ federalData: data.federal });
+  const child = "me-child-dependent-care";
+  const adult = "me-adult-dependent-care";
+  function filed(tax: number, paid = 5600, federal = 1960, programs = [child, adult]) {
+    const input = creditInput(
+      {
+        id: "filed",
+        jurisdiction: "US-ME",
+        status: "married-filing-jointly",
+        income: 75000,
+        tax,
+        programs,
+        expected: {},
+        net: 0,
+      },
+      data,
+    );
+    assert.equal(input.federal.pass, "final");
+    input.federal.lines.taxBeforeCredits = 3000;
+    input.federal.lines.additionalLines = {
+      dependentCareCredit: federal,
+      careNetExpenses: paid,
+      careQualifyingPersons: 2,
+    };
+    input.filingUnit.meAdultCareExpenses = [3000, 3000];
+    return input;
+  }
+
+  for (const [tax, regularNet] of [
+    [30, -985],
+    [31, -984],
+  ]) {
+    const input = filed(tax);
+    const blank = calculate(input);
+    for (const [star5, net] of [
+      [0, regularNet],
+      [5600, -1000],
+    ]) {
+      input.filingUnit.meCareProviderExpenses = { regular: 5600 - star5, star5 };
+      const entered = calculate(input);
+      assert.equal(entered.status, "complete");
+      assert.equal(entered.value.netIncomeTax, net);
+      assert.equal(entered.value.returnLines[`credit:${adult}:nonrefundable:applied`], star5 ? 0 : 25);
+    }
+    if (tax === 30) {
+      assert.equal(blank.status, "complete");
+      assert.equal(blank.value.netIncomeTax, regularNet);
+    } else {
+      assert.equal(blank.status, "incomplete");
+      assert.equal(blank.gaps[0].path, child);
+    }
+  }
+
+  // Both regular and Star 5 exhaust the tax when the regular child offset is also $25.
+  const fixed = calculate(filed(50, 6000, 2100));
+  assert.equal(fixed.status, "complete");
+  assert.equal(fixed.value.netIncomeTax, -1000);
+  // An unused adult offset cannot reduce the child refund or count for an absent program.
+  assert.equal(calculate(filed(10, 5486, 1920)).status, "incomplete");
+  assert.equal(calculate(filed(30, 5600, 1960, [child])).status, "incomplete");
+});
