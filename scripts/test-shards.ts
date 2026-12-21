@@ -1,3 +1,5 @@
+import type { ChildProcess } from "node:child_process";
+import { channel } from "node:diagnostics_channel";
 import { globSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { availableParallelism } from "node:os";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
@@ -219,11 +221,21 @@ if (import.meta.main) {
   const estimate = shard ? ` (${Math.round(shard.estimatedSeconds)}s of measured file time)` : "";
   console.log(`${scope}: ${files.length} test files in ${name}${estimate}`);
   if (files.length === 0) process.exit(0);
+  // File summaries can omit imports. Time each isolated worker, including startup, as in measureTimings.
+  if (shard) {
+    channel("child_process").subscribe(message => {
+      const child = (message as { process: ChildProcess }).process;
+      const start = performance.now();
+      child.once("exit", code => {
+        const file = relative(process.cwd(), child.spawnargs.at(-1) ?? "");
+        if (code === 0 && files.includes(file)) {
+          console.log(`${((performance.now() - start) / 1000).toFixed(1)}s ${file}`);
+        }
+      });
+    });
+  }
   const stream = run({ files, execArgv: ["--import", "tsx"], concurrency: true });
   stream.on("test:summary", summary => {
-    if (shard && summary.file && summary.success) {
-      console.log(`${(summary.duration_ms / 1000).toFixed(1)}s ${relative(process.cwd(), summary.file)}`);
-    }
     if (!summary.file && !summary.success) process.exitCode = 1;
   });
   stream.compose(spec).pipe(process.stdout);
