@@ -56,9 +56,10 @@ After queueing, push nothing except `gh pr update-branch N`: extra commits would
 to add some, cancel first with `gh pr merge N --disable-auto`. The "branches must be up to date" rule on `main`
 stays (the user prefers testing every combination; a merge queue would need a GitHub organization), so a queued pull
 request stalls when another merges first. Follow the [generated evidence procedure](#generated-evidence) where it
-applies. Among ordinary auto-queued PRs, refresh only the next eligible one with `gh pr update-branch N`.
-Wait for merge or a stalled refresh. A refresh stalls if the branch falls behind again, develops conflicts,
-or its required `check` finishes without success. A queued or running check alone does not count.
+applies. Serialize branch updates across the ordinary auto-merge queue. After each merge, recheck the queue
+and run `gh pr update-branch N` only for the next eligible PR behind `main`. Wait until that PR merges or
+its refresh stalls, then reassess against current `main`. A refresh stalls if the branch falls behind again,
+develops conflicts or its required `check` finishes without success. A queued or running check alone does not count.
 On failure, stop updating that PR, send it to the author and move to the next.
 Dependabot opens monthly update pull requests; each gets a reviewer pass and is then queued
 the same way, treated like an upgrade branch (see Toolchain).

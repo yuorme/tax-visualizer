@@ -1,0 +1,161 @@
+Title: 37-final-form.pdf
+URL: https://www.ritaohio.com/Media/703125/2025%20FORM%2037.pdf
+Fetched: 2026-12-21
+SHA-256 of the original: 2935d5575aa869dec0792e2dca51b6d934926b9b33a371bd8c8d8b0253fcf3ac
+Publication date modified: 2026-01-05
+PDF pages: 2 of 5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 5 ---
+
+Estimated Taxes (Line 20a): If your estimated tax liability is $200 or more, you are required to make quarterly payments of
+the anticipated tax due. If your estimated tax payments are not 90% of the tax due or not equal to or greater than your prior year’s total tax liability,
+you may be subject to penalty and interest. You may use the amount on Line 12 as your estimate or use Worksheet 1 in the instructions to calculate
+your estimate. Note: If Line 20a is left blank, RITA will calculate your estimate. Use Form 32 EST-EXT to pay 6/15/26, 9/15/26 and 1/15/27 estimates.
+Credit Rate Worksheet (enter each wage separately):
+Form 37 (2025) Page 2
+Section B 1 a
+b
+Total W-2/W-2G income from Page 1, Section A, Column 1. 1a
+Total self-employment, rental, partnership, and (if applicable)
+S-Corp. income as well as any other taxable income from Page
+3, Schedule J, Line 29, Column 7. If less than zero, enter -0-. 1b
+2 Total taxable income. Add Lines 1a and 1b. 2
+3 Multiply Line 2 by the tax rate of your resident municipality from the tax table.
+Enter the tax rate of your resident municipality here: 3
+4 a
+b
+Tax withheld for all municipalities other than your municipality of residence
+from Page 1, Section A, Column 2. Do not enter estimated tax payments. 4a
+Direct payments from Page 3, Schedule K, Line 37. Do not enter tax
+withheld from your wages and/or estimated tax payments on this line. 4b
+5 a
+b
+c
+Add Lines 4a and 4b. 5a
+Total tentative credit from Credit Rate Worksheet, Column E located at the
+bottom of this page. Your resident municipality’s credit rate: _ 5b
+Enter the smaller of Line 5a or Line 5b. 5c
+6 Multiply Line 5c by the credit factor of your resident municipality from
+the tax table. Your resident municipality’s credit factor: 6
+7 a
+b
+Tax withheld for your resident municipality from Page 1, Section A,
+Column 3. Do not enter estimated tax payments (see instructions). 7a
+Tax paid by your partnership/S-Corp./trust to YOUR RESIDENT municipality(from Worksheet R) 7b
+8 Total credits allowable. (Add Lines 6, 7a, and 7b.) 8
+9 Subtract Line 8 from Line 3. 9
+10 Tax on non-withheld wages from Page 3, Schedule K, Line 34. 10
+11 Tax on Schedule J Income from Page 3, Line 33, Column 7. 11
+12 TAX DUE RITA BEFORE ESTIMATED PAYMENTS. Add Lines 9, 10 and 11. If less
+than zero, enter -0- and file Form 10A (see instructions). 12
+13
+13
+14 Credit carried forward from 2024. 14
+15 TOTAL CREDITS AND ESTIMATED PAYMENTS. Add Lines 13 and 14. 15
+16 Balance Due. If Line 15 is less than Line 12, subtract Line 15 from Line
+12. If the amount is $10 or less, enter -0-. 16
+17 If Line 15 is GREATER than 12, subtract Line 12 from Line 15 and enter OVERPAYMENT. 17
+18 Amount you want credited to your 2026 estimated tax. 18
+19 Amount to be refunded. You may not split an overpayment
+between a refund and a credit. Amounts $10 or less will not be
+refunded. Allow 90 days for your refund.
+19
+20 a Enter 2026 estimated tax in full (see instructions). Estimates are
+due 4/15/26, 6/15/26, 9/15/26 and 1/15/27. 20a
+b Enter first quarter estimate (1/4 of Line 20a). 20b
+21 Subtract Line 18 from Line 20b. 21
+22 TOTAL DUE by April 15, 2026. Add Lines 16 and 21. 22
+A
+Wages/Income
+earned outside of
+resident municipality
+B
+Credit Rate
+for resident municipality
+from tax table
+C
+Maximum credit
+(multiply Column
+A by Column B)
+D
+Workplace tax
+withheld/paid
+E
+Tentative Credit
+Enter lesser of
+Columns C or D
+Enter amount from WORKSHEET L, Row 17, Column 7
+Total Tentative Credit: Enter on Section B, Line 5b, above.
+Withheld
+taxes
+shown on
+your W-2
+forms are
+reported on
+either Line
+4a or 7a.
+Refunds:
+To avoid
+delays in
+processing
+your refund,
+mail your
+return to the
+PO BOX
+address
+listed in the
+lower right
+hand corner
+of this page.
+Refunds of
+tax withheld
+from your
+wages must
+be applied
+for on Form
+10A.
+Download
+Form 10A at
+ritaohio.com
+If your
+resident
+city/village
+has a Credit
+Rate of 0%;
+enter -0- on
+Line 5b, 5c
+and Line 6
+and go to
+Line 7a. You
+do not need
+to complete
+the Credit
+Rate
+Worksheet.
+Mail your return with W-2s and
+a copy of your federal schedules to:
+With payment made payable to RITA:
+Regional Income Tax Agency
+PO Box 6600
+Cleveland, OH 44101-2004
+Without payment:
+Regional Income Tax Agency
+PO Box 94801
+Cleveland, OH 44101-4801
+Refund with an amount on Line 19:
+Regional Income Tax Agency
+PO Box 89409
+Cleveland, OH 44101-6409
+For NON
+W-2/
+Schedule
+income
+see Pages
+3-5 before
+starting
+Section B.
+2025 Estimated Tax Payments made to RITA. Do not enter tax
+withheld from your W-2s. Only include payments made for the
+2025 tax year.

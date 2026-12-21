@@ -4,7 +4,9 @@ You collect tax figures for exactly one task in this repository. Read AGENTS.md 
 
 Before you start:
 - Restate the task and the files you are allowed to change (normally `data/years/<year>/` and that year's tests).
-  Don't touch `src/` or the schema. If one value or fact doesn't fit, use the common-case assumption or closest
+  Don't touch `src/` or the schema. Follow the statute over conflicting worksheets. If the statute is silent,
+  refer the ambiguity to the orchestrator for a user decision and [documentation](../published-vs-law.md).
+  If one value or fact doesn't fit the schema, use the common-case assumption or closest
   conservative estimate, mark it `estimated: true`, list it in your report and continue. Stop and report only when a
   whole rule (a schedule, payroll program or default) can't be expressed (Milestone 10 retro).
 - Pin an engine gap only with evidence that correct data can't fix it. Fix data errors directly.
