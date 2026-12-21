@@ -723,3 +723,84 @@ export const publicationStatusFileSchema = z
     }
   });
 export type PublicationStatusFile = z.infer<typeof publicationStatusFileSchema>;
+
+// Staged separately from localIncome. #1050 owns activation and household calculations.
+const ohioFraction = z.number().min(0).max(1);
+const ohioLevy = z.strictObject({
+  name: z.string().min(1),
+  effective: periodSchema,
+  rate: ohioFraction,
+  evidence: evidenceSchema,
+});
+const ohioDistrict = z.string().regex(/^\d{4}$/);
+const ohioPlace = z.string().regex(/^\d{5}$/);
+export const ohioLocalSchedulesSchema = z
+  .strictObject({
+    year: taxYearSchema,
+    jurisdiction: z.literal("US-OH"),
+    population: z.strictObject({
+      total: z.int().positive(),
+      evidence: evidenceSchema,
+      areas: z.record(
+        identifierSchema,
+        z.strictObject({
+          residents: z.int().nonnegative(),
+          school: ohioDistrict,
+          municipal: ohioPlace.nullable(),
+          workplace: ohioDistrict.nullable(),
+        }),
+      ),
+    }),
+    schools: z.record(ohioDistrict, ohioLevy.extend({ base: z.enum(["traditional", "earned-income", "no-tax"]) })),
+    municipalities: z.record(
+      ohioPlace,
+      ohioLevy.extend({
+        base: z.enum(["qualifying-wages", "ohio-agi", "no-tax"]),
+        credit: z.strictObject({ factor: ohioFraction, cap: ohioFraction, evidence: evidenceSchema }).nullable(),
+      }),
+    ),
+    retirement: z.strictObject({
+      qualifyingWages: z.literal("exclude-pensions"),
+      evidence: evidenceSchema,
+      indianHill: z.strictObject({
+        fullDeduction: z.array(z.string().min(1)).min(1),
+        otherRequiresOhioRetirementCreditEligibility: z.literal(true),
+        otherMaximumUsd: z.int().positive(),
+        evidence: evidenceSchema,
+      }),
+    }),
+    workplaces: z.record(
+      ohioDistrict,
+      ohioLevy.extend({ base: z.literal("qualifying-wages"), hasBoundary: z.boolean() }),
+    ),
+    unmatchedBoundaries: z.array(ohioDistrict),
+  })
+  .superRefine((data, ctx) => {
+    let total = 0;
+    for (const [id, a] of Object.entries(data.population.areas)) {
+      total += a.residents;
+      if (
+        !data.schools[a.school] ||
+        (a.municipal && !data.municipalities[a.municipal]) ||
+        (a.workplace && !data.workplaces[a.workplace]?.hasBoundary && !data.unmatchedBoundaries.includes(a.workplace))
+      )
+        ctx.addIssue({
+          code: "custom",
+          path: ["population", "areas", id],
+          message: "Unknown or unallocated Ohio levy",
+        });
+    }
+    if (total !== data.population.total) ctx.addIssue({ code: "custom", message: "Ohio population mismatch" });
+    for (const row of [
+      ...Object.values(data.schools),
+      ...Object.values(data.municipalities),
+      ...Object.values(data.workplaces),
+    ]) {
+      if (
+        (row.rate === 0) !== (row.base === "no-tax") ||
+        row.effective.from > "2026-12-31" ||
+        row.effective.through < "2026-01-01"
+      )
+        ctx.addIssue({ code: "custom", message: "Invalid Ohio base or effective period" });
+    }
+  });

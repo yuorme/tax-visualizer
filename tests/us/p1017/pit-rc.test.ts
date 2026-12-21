@@ -60,10 +60,19 @@ test("PIT-RC uses December age and counts qualifying dependents with an ITIN", (
     assert.equal(result(s).status, "complete");
   }
   adult.age = 65;
-  assert.equal(result(s).status, "incomplete");
+  assert.equal(result(s).status, "complete");
+  const award = (scenario: UsScenario) => {
+    const { incomeTax } = calculateHousehold(scenario, data).results[0];
+    assert.equal(incomeTax.status, "complete");
+    return incomeTax.value.stateTaxes[0].returnLines[comprehensive];
+  };
+  assert.equal(award(s), 219);
+  adult.age = 64;
+  assert.equal(award(s), 124);
   const parent = owner(dependent);
   parent.filingUnit.dependents = [child(17, { eligibleSsn: false, eitcQualifyingChild: false })];
-  assert.equal(result(parseScenario(parent)).status, "incomplete");
+  assert.equal(result(parseScenario(parent)).status, "complete");
+  assert.equal(award(parent), 183);
 });
 
 for (const row of golden) {
@@ -84,7 +93,7 @@ for (const row of golden) {
       workers: quantities.workers.value,
       data: data.jurisdictions[0],
       federalData: year.federal,
-      jurisdictionInputs: { ...bar.inputs, nmPitRcTrial: { excludePremium: true, claimCounty: true } },
+      jurisdictionInputs: { ...bar.inputs, nmPitRcTrial: { claimCounty: true } },
       eligibleGeneralSalesTax: bar.inputs.eligibleGeneralSalesTax,
       localIncomeTax: 0,
       paymentEvidence: [],
@@ -97,6 +106,11 @@ for (const row of golden) {
       extra.reduce((sum, id) => sum + lines[`credit:${id}:applied`], 0),
       row.other,
     );
+    if (row.county !== null)
+      assert.equal(
+        extra.reduce((sum, id) => sum + full.stateTaxes[0].returnLines[`credit:${id}:applied`], 0),
+        row.other,
+      );
     assert.equal(9 + full.score - alternative.value.score, row.spread);
     const ranked = row.spread <= 15;
     assert.equal(tax.eligibleForRanking, ranked);
@@ -109,7 +123,7 @@ for (const row of golden) {
       assert.equal(line.status, "missing");
       assert.match(line.reason, /NM covered quarter-ends/);
     }
-    // Confirming the dates clears only the payroll question. The ordinary award still uses gross wages.
+    // Confirming the dates clears only the payroll question. The PIT-RC awards stay fixed.
     s.nmCoveredQuarters = { "adult-0": 4 };
     const confirmed = result(s);
     assert.equal(confirmed.status, "complete");

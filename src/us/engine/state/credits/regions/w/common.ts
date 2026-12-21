@@ -78,16 +78,15 @@ export function confirmPitRcReceipts(unit: CreditInput["filingUnit"]) {
     );
 }
 
-/** PIT-RC lines 4, 5 and 11 include gross wages, pensions and nonmedical plan distributions. */
+/** PIT-RC line 4 uses wages after the §125 health election (see docs/published-vs-law.md). */
 export function pitRcIncome(
   input: Pick<CreditInput, "workers" | "filingUnit" | "jurisdictionInputs"> & Partial<Pick<CreditInput, "federal">>,
 ): number {
   const unit = input.filingUnit;
   // Unbounded additional receipts can put the entire schedule above every income limit.
   if (input.jurisdictionInputs.nmPitRcTrial?.highReceipts) return Infinity;
-  const exclude = input.jurisdictionInputs.nmPitRcTrial?.excludePremium;
   const cents = input.workers.reduce(
-    (sum, w) => sum + roundProduct(w.grossAnnualWages, 100) - (exclude ? roundProduct(w.section125Reduction, 100) : 0),
+    (sum, w) => sum + roundProduct(w.grossAnnualWages, 100) - roundProduct(w.section125Reduction, 100),
     0,
   );
   const wages = Math.round(cents / 100);

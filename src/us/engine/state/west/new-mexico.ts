@@ -40,24 +40,27 @@ export function priceNmExposure<T>(
   const { filingUnit: unit, quantities, jurisdictionInputs: facts, workers } = input;
   const { unknown } = nmQuarterCounts({ workers, nmCoveredQuarters: facts.nmCoveredQuarters });
   const payments = propertyPayments(input);
-  if (baseline.status === "incomplete" || (!unknown && payments.length === 1)) return { baseline };
   const county = quantities.tenure === "owner" && unit.nmRebateCounty === undefined;
   const rent =
     quantities.tenure === "renter" &&
     unit.nmPitRcRent === undefined &&
     !facts.westLaunchClaims &&
     quantities.housingSubsidyStatus !== "unsubsidized";
+  // Wages are required for PIT-CG. Pension and housing can still move the same return without wages.
+  const pension = !facts.ordinaryPrivatePension && unit.adults.some(a => a.annualQualifyingPension && !a.nmPension);
+  const combinedPension = pension && (county || rent);
+  const combinedCare = (county || rent || pension) && workers.some(w => w.grossAnnualWages > 0);
+  if (baseline.status === "incomplete" || (!unknown && payments.length === 1 && !combinedPension && !combinedCare))
+    return { baseline };
   const receipts =
     !statewidePitRc(input) && (missingPensionBasis(unit) || unit.nmPitRc?.additionalHouseholdIncome === undefined);
-  // The disputed wage reading (#914) participates only when dates are missing.
-  const readings = unknown && workers.some(w => w.section125Reduction > 0) ? [false, true] : [false];
-  const trials: NonNullable<JurisdictionInputs["nmPitRcTrial"]>[] = [];
-  for (const excludePremium of readings) {
-    trials.push({ excludePremium, claimCounty: false });
-    if (county || rent) trials.push({ excludePremium, claimCounty: county, maximumRent: rent });
-  }
+  const trials: NonNullable<JurisdictionInputs["nmPitRcTrial"]>[] = [{ claimCounty: false }];
+  // The household observer sees both pension classifications at each care endpoint.
+  // A different bill can also move the signed total in either direction.
+  if (pension || payments.length > 1) trials.push({ claimCounty: false, minimumCare: true });
+  if (county || rent) trials.push({ claimCounty: county, maximumRent: rent });
   // Both omissions affect the same income measure. Eliminate the awards once.
-  if (receipts) trials.push({ excludePremium: false, claimCounty: false, highReceipts: true });
+  if (receipts) trials.push({ claimCounty: false, highReceipts: true });
 
   const signed = (value: T, bill: JurisdictionInputs["annualOwnerTax"]) =>
     decimalSum(score(value), bill.status === "available" ? bill.value : 0);
@@ -79,16 +82,17 @@ export function priceNmExposure<T>(
     return decimalSum(high, -low);
   };
   if (unknown) return { baseline, range };
-  // A confirmed assessment stays on the ledger even if the gross bill and
-  // county together still prevent a total.
-  if (range() > materiality.annualTaxUsd)
-    return {
-      baseline: {
-        status: "incomplete" as const,
-        gaps: [
-          { path: "annualPropertyBill", reason: "Enter the final NM property bill after valuation relief (#794)" },
-        ],
-      },
-    };
-  return { baseline };
+  // A confirmed assessment stays on the ledger even when other unknowns prevent a total.
+  if (range() <= materiality.annualTaxUsd) return { baseline };
+  function gap() {
+    if (payments.length !== 1)
+      return { path: "annualPropertyBill", reason: "Enter the final NM property bill after valuation relief (#794)" };
+    if (combinedPension)
+      return {
+        path: county ? "nmRebateCounty" : "nmPitRcRent",
+        reason: `Confirm the PIT-RC ${county ? "rebate county" : "qualifying rent"} or pension classification (#914).`,
+      };
+    return { path: "nmPitRc.qualifyingCare", reason: "Confirm PIT-CG recipients and eligible days (#669)." };
+  }
+  return { baseline: { status: "incomplete" as const, gaps: [gap()] } };
 }
