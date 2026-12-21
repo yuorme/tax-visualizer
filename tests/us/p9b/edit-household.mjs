@@ -280,10 +280,40 @@ try {
       };
       const federal = page.locator("#us-topic-okReceived-federal");
       const state = page.locator("#us-topic-okReceived-oklahoma");
+      await open({
+        ...ok,
+        filingUnit: {
+          ...ok.filingUnit,
+          adults: [{ ...ok.filingUnit.adults[0], grossAnnualWages: 15000 }],
+        },
+      });
+      await withheld("okEitcReceived");
+      await page.selectOption("#us-topic-okSalesClaim", "excluded");
+      await total("$931");
+      assert.equal(draft().filingUnit.okEitcReceived, undefined);
+      assert.equal(await federal.count(), 0);
+
       await open(ok);
       await withheld("okSalesClaim");
+      assert.equal(await federal.count(), 1);
+      assert.equal(await state.count(), 1);
+      await page.selectOption("#us-topic-okSalesClaim", "ordinary");
+      await total("$9,345");
       assert.equal(await federal.count(), 0);
+      const claim = page.locator("#us-topic-okSalesClaim");
+      assert.match(await claim.locator('option[value="disability"]').textContent(), /employment/i);
+      const help = page.getByRole("button", { name: "About oklahoma 538-s eligibility" });
+      await help.focus();
+      assert.match(await page.locator("#tip:visible").textContent(), /physical disability.*employment.*proof/i);
+      await fits();
+      await page.keyboard.press("Escape");
       await page.selectOption("#us-topic-okSalesClaim", "disability");
+      await withheld("okOtherReceipts");
+      await federal.fill("2");
+      await total("$9,345");
+      assert.deepEqual(draft().filingUnit.okEitcReceived, { federal: 2 });
+      assert.equal(draft().filingUnit.okOtherReceipts, undefined);
+      await federal.fill("");
       await withheld("okOtherReceipts");
       await page.fill("#us-topic-okOtherReceipts", "0");
       await withheld("okEitcReceived");
@@ -333,10 +363,22 @@ try {
         ...ok,
         filingUnit: {
           ...ok.filingUnit,
-          dependents: [{ ...family.filingUnit.dependents[0], monthsInHome: 7 }],
+          dependents: [
+            { ...family.filingUnit.dependents[0], monthsInHome: 7 },
+            {
+              ...family.filingUnit.dependents[0],
+              id: "other",
+              age: 19,
+              eligibleSsn: false,
+              childTaxCreditQualifyingChild: false,
+              eitcQualifyingChild: false,
+              otherDependentCreditEligible: true,
+            },
+          ],
         },
       });
       await withheld("okSalesResident");
+      assert.equal(await page.locator("#us-topic-okSalesResident-2").count(), 0);
       await page.selectOption("#us-topic-okSalesResident-1", "true");
       await federal.fill("0");
       await state.fill("0");

@@ -1,12 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
+import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { checkJurisdiction, profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
-import { household, near, year } from "../p414-south-central/production.ts";
+import { child, household, near, year } from "../p414-south-central/production.ts";
 import eligibility from "../p1023/eligibility.json" with { type: "json" };
 import golden from "../p1023/golden.json" with { type: "json" };
 
@@ -42,6 +43,129 @@ function editor(s: UsScenario, destination?: UsScenario["home"]) {
 
 const federal = "okReceived-federal";
 const state = "okReceived-oklahoma";
+
+test("538-S can be settled by declining the claim or by one payment without placeholder zeros", () => {
+  const low = household("US-OK", { wages: [15000] });
+  editor(low).withheld("okEitcReceived");
+  editor(low).enter("okSalesClaim", "excluded");
+  assert.equal(editor(low).tax.netYearlyTax, 930.5);
+  assert.equal(low.filingUnit.okEitcReceived, undefined);
+  assert.equal(low.filingUnit.okOtherReceipts, undefined);
+
+  const high = household("US-OK", { wages: [sales.wages] });
+  editor(high).enter("okSalesClaim", "disability");
+  editor(high).withheld("okOtherReceipts");
+  editor(high).enter(federal, "2");
+  near(editor(high).tax.netYearlyTax, sales.ordinary.annual, "federal payment alone");
+  assert.deepEqual(high.filingUnit.okEitcReceived, { federal: 2 });
+  assert.equal(high.filingUnit.okOtherReceipts, undefined);
+});
+
+test("each Oklahoma gap exposes every single answer that can settle the return", () => {
+  const renter = (wages: number) => household("US-OK", { wages: [wages] });
+  const disability = renter(sales.wages);
+  disability.filingUnit.okSalesClaim = "disability";
+  const family = household("US-OK", { wages: [24000], dependents: [child(8, { monthsInHome: 7 })] });
+  Object.assign(family.filingUnit, {
+    okSalesClaim: "ordinary",
+    okOtherReceipts: 0,
+    okEitcReceived: { federal: 0, oklahoma: 0 },
+  });
+  // A full year in the home presumes Oklahoma residence. Overriding that
+  // presumption can settle the ordinary claim even with both payments unknown.
+  const presumed = structuredClone(family);
+  presumed.filingUnit.dependents[0].monthsInHome = 12;
+  delete presumed.filingUnit.okEitcReceived;
+  const owner = household("US-OK", {
+    wages: [0],
+    tenure: "owner",
+    overrides: { annualPropertyBill: 116, propertyReliefAlreadyIncluded: true },
+  });
+  owner.filingUnit.okSalesClaim = "excluded";
+  const eligible = structuredClone(owner);
+  eligible.filingUnit.okPropertyClaim = "eligible";
+  const partial = structuredClone(eligible);
+  partial.filingUnit.okOtherReceipts = property.other;
+  partial.filingUnit.okEitcReceived = { oklahoma: 0 };
+  const cases: [string, UsScenario][] = [
+    ["okSalesClaim", renter(sales.wages)],
+    ["okSalesResident", family],
+    ["okOtherReceipts", disability],
+    ["okEitcReceived", renter(15000)],
+    ["okEitcReceived", presumed],
+    ["okPropertyClaim", owner],
+    ["okOtherReceipts", eligible],
+    ["okEitcReceived", partial],
+  ];
+  for (const [gap, s] of cases) {
+    editor(s).withheld(gap);
+    const estimate = topicEstimate({ scenario: s }, data);
+    const view = viewSchema.parse({});
+    // Probe the engine with each answer independently of the editor's visibility rules.
+    const answers: [string, string, Partial<UsScenario["filingUnit"]>][] = [];
+    for (const okSalesClaim of ["ordinary", "disability", "excluded"] as const)
+      answers.push(["okSalesClaim", okSalesClaim, { okSalesClaim }]);
+    if (s.tenure === "owner")
+      for (const okPropertyClaim of ["eligible", "excluded"] as const)
+        answers.push(["okPropertyClaim", okPropertyClaim, { okPropertyClaim }]);
+    if (s.filingUnit.dependents.length)
+      for (const okSalesResident of [true, false])
+        answers.push([
+          "okSalesResident-1",
+          String(okSalesResident),
+          {
+            dependents: [{ ...s.filingUnit.dependents[0], okSalesResident }],
+          },
+        ]);
+    for (const amount of [0, 2, 51000]) {
+      answers.push(["okOtherReceipts", String(amount), { okOtherReceipts: amount }]);
+      for (const key of ["federal", "oklahoma"] as const)
+        answers.push([
+          `okReceived-${key}`,
+          String(amount),
+          {
+            okEitcReceived: { ...s.filingUnit.okEitcReceived, [key]: amount },
+          },
+        ]);
+    }
+    let decisive = 0;
+    for (const [id, text, answer] of answers) {
+      const direct = structuredClone(s);
+      Object.assign(direct.filingUnit, answer);
+      const expected = calculateHousehold(direct, data).results.find(r => r.jurisdiction === "US-OK")?.tax;
+      assert.ok(expected);
+      if (!expected.eligibleForRanking) continue;
+      decisive++;
+      for (const topic of ["Household", "Retirement"] as const) {
+        const draft = structuredClone(s);
+        const field = fieldsFor(topic, draft, view, estimate).find(f => f.id === id);
+        assert.ok(field?.alwaysEditable && field.set, `${topic}: ${gap} hides ${id}=${text}`);
+        if (field.choices) assert.ok(field.choices.some(([value]) => value === text));
+        applyTopicPending(topic, draft, view, new Map([[id, text]]));
+        assert.deepEqual(draft.filingUnit, direct.filingUnit);
+        assert.equal(editor(draft).tax.netYearlyTax, expected.netYearlyTax);
+      }
+    }
+    assert.ok(decisive > 0, gap);
+  }
+});
+
+test("only federally claimed dependents with eligible SSNs get a 538-S residence question", () => {
+  const s = household("US-OK", {
+    wages: [24000],
+    dependents: [
+      child(8, { monthsInHome: 7 }),
+      child(19, { eligibleSsn: false, otherDependentCreditEligible: true }),
+      child(20, { otherDependentCreditEligible: false }),
+    ],
+  });
+  editor(s).withheld("okSalesResident");
+  assert.deepEqual(
+    editor(s).ids.filter(id => id.startsWith("okSalesResident")),
+    ["okSalesResident-1"],
+  );
+});
+
 for (const tenure of profile.tenures) {
   const base = profileScenario(profile, tenure, "US-OK");
   test(`538-S ${tenure} requires both actual payments and preserves cents`, () => {

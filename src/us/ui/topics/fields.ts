@@ -8,6 +8,7 @@ import {
 } from "../../contracts/household.ts";
 import type { ResolvedInput } from "../../contracts/values.ts";
 import { assumedSeniorResidence, ownerDescription, seniorResidenceExample } from "../../data/senior-residences.ts";
+import { section24Dependent } from "../../engine/state/credits/shared.ts";
 import { decimalSum } from "../../engine/wage-arithmetic.ts";
 import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
 import { evidenceText } from "./evidence.ts";
@@ -638,9 +639,18 @@ export function fieldsFor(
   if ((topic === "Household" || topic === "Retirement") && (s.home === "US-OK" || view.destination === "US-OK")) {
     const unit = s.filingUnit;
     const needed = (path: string) => !okRelief || okRelief.gaps.includes(path);
-    const receipts = needed("okEitcReceived") || okRelief?.sales || okRelief?.property;
+    // The engine stops at the first gap. A claim exclusion or any one receipt
+    // can settle the return before that particular question is answered.
+    const missingReceipts = needed("okOtherReceipts") || needed("okEitcReceived");
+    const sales =
+      okRelief?.sales ||
+      needed("okSalesClaim") ||
+      needed("okSalesResident") ||
+      (missingReceipts && unit.okSalesClaim !== "excluded");
+    const property = s.tenure === "owner" && (needed("okPropertyClaim") || okRelief?.property);
+    const receipts = sales || property || missingReceipts;
     const example = assumedSeniorResidence(s, "US-OK");
-    if (needed("okSalesClaim") || okRelief?.sales || unit.okSalesClaim)
+    if (sales || unit.okSalesClaim)
       choice(
         "okSalesClaim",
         "Oklahoma 538-S eligibility",
@@ -648,15 +658,15 @@ export function fieldsFor(
         example && okRelief?.sales ? "Ordinary claim" : "Unconfirmed",
         [
           ["ordinary", "Ordinary claim"],
-          ["disability", "Qualifying disability"],
+          ["disability", "Disability limiting employment"],
           ["excluded", "No claim"],
         ],
         v => setOptional(unit, "okSalesClaim", (v as typeof unit.okSalesClaim) || undefined),
-        "Confirm a timely 538-S claim for full-year residents. Exclude claims paid by DHS and households with TANF or another disqualification. Blindness alone does not establish a qualifying disability.",
+        "For 538-S Step 3, choose disability only if you or your spouse have a physical disability that substantially limits employment. Proof is required, such as a physician’s certification. Blindness alone does not qualify. Claim on time as a full-year resident. Choose No claim if DHS paid the relief, you received TANF or another disqualification applies.",
         true,
       );
     for (const [i, dependent] of unit.dependents.entries())
-      if (needed("okSalesResident") || okRelief?.sales || dependent.okSalesResident !== undefined)
+      if (dependent.eligibleSsn && section24Dependent(dependent) && (sales || dependent.okSalesResident !== undefined))
         choice(
           `okSalesResident-${i + 1}`,
           `Dependent ${i + 1} Oklahoma full-year residence`,
@@ -670,7 +680,7 @@ export function fieldsFor(
           "For 538-S only, confirm Oklahoma domicile all year or since birth. Confirm domicile separately for part-year or absent household members. A full year in the home or a newborn living there counts unless overridden. A federal claim and eligible SSN are also required.",
           true,
         );
-    if (s.tenure === "owner" && (needed("okPropertyClaim") || okRelief?.property || unit.okPropertyClaim))
+    if (property || (s.tenure === "owner" && unit.okPropertyClaim))
       choice(
         "okPropertyClaim",
         "Oklahoma 538-H eligibility",
@@ -703,7 +713,7 @@ export function fieldsFor(
         set: raw => write(raw ? parseCents(raw, label, id) : undefined),
       });
     }
-    if (needed("okOtherReceipts") || unit.okOtherReceipts !== undefined || receipts)
+    if (receipts || unit.okOtherReceipts !== undefined)
       receipt(
         "okOtherReceipts",
         "Oklahoma other receipts (USD)",
