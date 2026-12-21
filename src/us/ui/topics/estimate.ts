@@ -4,6 +4,7 @@ import type { NhDp8Town, UsYearData } from "../../data/schema.ts";
 import { socialSecurityMaxTaxableRate } from "../../engine/federal/seniors.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../engine/household.ts";
 import { maineProviderLimits } from "../../engine/state/credits/regions/ne/maine-care.ts";
+import { nmCountyEligible } from "../../engine/state/credits/regions/w/housing.ts";
 
 export interface EstimateRequest {
   scenario: UsScenario;
@@ -145,6 +146,8 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
   });
   const home = results.find(r => r.jurisdiction === scenario.home);
   const away = results.find(r => r.jurisdiction === destination);
+  const nm = [home, away].find(r => r?.jurisdiction === "US-NM");
+  const nmHousing = nm && jurisdictions.find(j => j.jurisdiction === "US-NM")?.housingCredits;
   // Ask for the next unresolved fact. Keep a granted claim editable, including
   // when a launch example supplied the answers implicitly.
   const ok = [home, away].find(r => r?.jurisdiction === "US-OK")?.incomeTax;
@@ -222,6 +225,9 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
   return {
     home: column(home),
     destination: column(away),
+    showNmRebateCounty:
+      !!nmHousing &&
+      nmCountyEligible({ filingUnit: scenario.filingUnit, quantities, jurisdictionInputs: nm.inputs }, nmHousing),
     okRelief,
     meCare: me?.limits,
     clearStaleMeCare: !!me?.replacement,

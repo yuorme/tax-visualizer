@@ -69,12 +69,12 @@ export function confirmPitRcReceipts(unit: CreditInput["filingUnit"]) {
   if (missingPensionBasis(unit))
     throw new CoverageError(
       "nmPitRc.pensionBasis",
-      "Confirm untaxed pension receipts, including wholly exempt pensions, for PIT-RC line 5. See https://github.com/yuorme/tax-visualizer/issues/914.",
+      "Confirm untaxed pension receipts, including wholly exempt pensions, for PIT-RC line 5.",
     );
   if (unit.nmPitRc?.additionalHouseholdIncome === undefined)
     throw new CoverageError(
       "nmPitRc.additionalHouseholdIncome",
-      "Confirm other PIT-RC household income, including zero. See https://github.com/yuorme/tax-visualizer/issues/914.",
+      "Confirm other PIT-RC household income, including zero.",
     );
 }
 

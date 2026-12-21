@@ -9,7 +9,7 @@ import type { StateBaseInput } from "../../../../../contracts/stages.ts";
 import type { ResolvedInput } from "../../../../../contracts/values.ts";
 import type { FederalData } from "../../../../../data/schema.ts";
 import { calculateFederal } from "../../../../federal/index.ts";
-import type { Program } from "../../../../federal/parameters.ts";
+import { covered, type Program } from "../../../../federal/parameters.ts";
 import { benefitStatements, minimumBox5AtRate, taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
@@ -188,6 +188,31 @@ function wyomingTaxSpread(input: WyomingInput, maximum: number, minimum: number)
   return before === undefined || after === undefined ? grossSpread : Math.abs(decimalSum(grossSpread, after, -before));
 }
 
+// Line 18c before applying the county answer or the statewide projection.
+function nmCountyRebate(input: Omit<HousingInput, "federal">, p: Program["params"]) {
+  const { adults } = input.filingUnit;
+  if (input.quantities.tenure !== "owner" || adults.every(federallyClaimable)) return 0;
+  if (!adults.some(outsideWorkingAgeCoverage) && alreadyRelieved(input)) return 0;
+  const rate = bandRate(p, "income-bands", pitRcIncome(input));
+  if (!rate) return 0;
+  return Math.min(number(p, "maximum-rebate", "USD/year"), roundProduct(Math.round(ownerBill(input)), rate));
+}
+
+/** Keep both Yes and No editable whenever a participating county would pay a rebate. */
+export function nmCountyEligible(
+  input: Pick<HousingInput, "filingUnit" | "quantities" | "jurisdictionInputs">,
+  housing: CreditInput["data"]["housingCredits"],
+) {
+  const workers = input.quantities.workers;
+  if (workers.status !== "complete" || housing.status !== "available") return false;
+  const rule = housing.programs.find(
+    p => p.id === "nm-county-low-income-property-rebate" && p.filingStatuses.includes(input.filingUnit.filingStatus),
+  );
+  if (!rule) return false;
+  const rebate = covered(() => nmCountyRebate({ ...input, workers: workers.value }, rule.params));
+  return rebate.status === "complete" && rebate.value > 0;
+}
+
 export const housingCredits: CreditRegistry = {
   "hi-low-income-renter-credit": {
     order: 120,
@@ -260,13 +285,9 @@ export const housingCredits: CreditRegistry = {
   "nm-county-low-income-property-rebate": propertyBillCredit(109, (input, { params: p, program }) => {
     const eligible = input.filingUnit.nmRebateCounty;
     const unit = input.filingUnit;
-    if (input.quantities.tenure !== "owner" || eligible === false || unit.adults.every(federallyClaimable))
-      return { amount: 0 };
-    const senior = input.filingUnit.adults.some(outsideWorkingAgeCoverage);
-    if (!senior && alreadyRelieved(input)) return { amount: 0 };
-    const rate = bandRate(p, "income-bands", pitRcIncome(input));
-    if (!rate) return { amount: 0 };
-    const rebate = Math.min(number(p, "maximum-rebate", "USD/year"), roundProduct(Math.round(ownerBill(input)), rate));
+    if (eligible === false) return { amount: 0 };
+    const rebate = nmCountyRebate(input, p);
+    if (!rebate) return { amount: 0 };
     if (statewidePitRc(input, program))
       return { amount: rebate * number(p, "population-weighted-eligibility", "fraction") };
     // Only the personal return can switch from the no-claim fallback to a participating county.
@@ -277,7 +298,7 @@ export const housingCredits: CreditRegistry = {
       if (eligible === undefined)
         throw new CoverageError(
           "nmRebateCounty",
-          "Identify the county for PIT-RC section 4. See https://github.com/yuorme/tax-visualizer/issues/914.",
+          "In Home, confirm whether your principal residence is in a PIT-RC rebate county for line 18c. See https://github.com/yuorme/tax-visualizer/issues/1084",
         );
       confirmPitRcReceipts(unit);
     }
