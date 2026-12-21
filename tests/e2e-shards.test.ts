@@ -184,7 +184,7 @@ function resolveNpm(run: string, npmScripts: typeof scripts) {
 }
 
 function assertWorkflow({ jobs, env }: typeof workflow, npmScripts = scripts, workflowFiles = workflows) {
-  assert.deepEqual(workflowFiles, ["ci.yml"], "review new launch paths in the workflow inventory");
+  assert.deepEqual(workflowFiles, ["ci.yml", "needs-human.yml"], "review new launch paths in the workflow inventory");
   const plan = planE2eShards();
   const expected = expectedCommands(discoverCountryLinkFiles());
   const invocations: { shard: (typeof plan)[number]; condition: string }[] = [];
