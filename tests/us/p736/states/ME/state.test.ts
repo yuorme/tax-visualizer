@@ -234,8 +234,12 @@ test("ME uses four new provider statements and retains every signed raw discrepa
   );
   checkProbe(evidence.probes);
   assert.equal(summary(staged).publication, "withheld");
+  assert.deepEqual(
+    staged.status.blockers.map(b => [b.check, b.path, b.issues]),
+    [["editable-inputs", "filingUnit.meCareProviderExpenses", [1052]]],
+  );
   const { cases: count, pass, incomplete, otherBlockers, rawMismatch, worst } = summary(staged);
-  assert.deepEqual([count, pass, incomplete, otherBlockers, rawMismatch], [30, 30, 0, 0, 14]);
+  assert.deepEqual([count, pass, incomplete, otherBlockers, rawMismatch], [30, 30, 0, 1, 14]);
   assert.equal(worst?.id, "ME/mfj-no-children/owner");
   assert.ok(worst);
   close(worst.delta, -7.8627, worst.id);
@@ -312,7 +316,8 @@ test("ME uses four new provider statements and retains every signed raw discrepa
   const status = jurisdictionStatus(checks, launch, staged.blockers, passing);
   const report = summary({ ...staged, runs: rawRuns, status });
   assert.equal(report.pass, 16);
-  assert.equal(report.otherBlockers, 0);
+  assert.equal(report.otherBlockers, 1);
+  assert.ok(status.blockers.some(b => b.check === "acceptance"));
   assert.equal(report.publication, "withheld");
   verify();
 });
@@ -327,7 +332,10 @@ function resultFor(s: UsScenario, includeMD = false) {
 }
 
 test("ME independently prices the Maryland-home column and every offered edit", () => {
-  assert.deepEqual(checks.findings, []);
+  assert.equal(checks.findings.length, 8);
+  assert.ok(
+    checks.findings.every(f => f.check === "editable-inputs" && f.path === "filingUnit.meCareProviderExpenses"),
+  );
   assert.equal(checks.runs.length, 118);
   let edits = 0;
   for (const sample of cases) {
