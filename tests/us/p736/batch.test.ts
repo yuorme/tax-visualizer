@@ -62,12 +62,11 @@ const controlCase = (state: string, profile: string, tenure: "owner" | "renter")
   let pristine = controlCases.get(id);
   if (!pristine) {
     const target = required(controls.launch.profiles.find(p => p.id === profile));
-    const [entry] = launchCases(
-      new Set([state]),
-      { ...controls.launch, profiles: [{ ...target, tenures: [tenure] }] },
-      ctx.data,
-    );
+    const tenures = target.tenures.filter(t => t === tenure);
+    const [entry] = launchCases(new Set([state]), { ...controls.launch, profiles: [{ ...target, tenures }] }, ctx.data);
     pristine = required(entry);
+    const { input } = pristine;
+    assert.equal([input.state, input.profile, input.tenure].join("/"), id);
     controlCases.set(id, pristine);
   }
   return structuredClone(pristine);

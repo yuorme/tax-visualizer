@@ -55,14 +55,12 @@ function fixture(id: string) {
   if (!pristine) {
     const target = launch.profiles.find(p => p.id === profile);
     assert.ok(target, id);
-    const [entry] = launchCases(
-      new Set([state]),
-      { ...launch, profiles: [{ ...target, tenures: [tenure as "owner" | "renter"] }] },
-      ctx.data,
-      true,
-    );
+    const tenures = target.tenures.filter(t => t === tenure);
+    const [entry] = launchCases(new Set([state]), { ...launch, profiles: [{ ...target, tenures }] }, ctx.data, true);
     assert.ok(entry, id);
     pristine = entry;
+    const { input } = pristine;
+    assert.equal([input.state, input.profile, input.tenure].join("/"), id);
     caseCache.set(id, pristine);
   }
   const sample = structuredClone(pristine);
