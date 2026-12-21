@@ -1,7 +1,14 @@
 import { z } from "zod";
 import workingAgeCoverage from "../../../data/us/working-age-coverage.json" with { type: "json" };
 import { ksClaimSchema } from "./kansas.ts";
-import { filingStatusSchema, jurisdictionSchema, nonnegativeSchema, percentSchema, taxYearSchema } from "./values.ts";
+import {
+  filingStatusSchema,
+  identifierSchema,
+  jurisdictionSchema,
+  nonnegativeSchema,
+  percentSchema,
+  taxYearSchema,
+} from "./values.ts";
 
 // Each entry covers this recipient's annual benefits of one kind. Gross is before Medicare
 // premiums and repayments and includes workers' compensation offsets (so SSA-1099/RRB-1099 Box 5
@@ -1182,6 +1189,18 @@ export const scenarioSchema = z
         z.string().min(1),
         z.union([nonnegativeSchema, z.array(nonnegativeSchema).min(1), z.literal("untracked-flat")]),
       )
+      .optional(),
+    // New Hampshire Form DP-8 parcel inputs for an NH home or NH comparison column.
+    nhHomesteadRelief: z
+      .strictObject({
+        town: identifierSchema.optional(),
+        assessedValueAfterExemptions: nonnegativeSchema.optional(),
+        qualifyingHomesteadPercent: percentSchema.optional(),
+        // Local-to-equalized value ratio (e.g. 0.851). Ratios above one are possible.
+        equalizationRatio: z.number().positive().optional(),
+        stateEducationTaxPerThousand: nonnegativeSchema.optional(),
+      })
+      .refine(v => Object.values(v).some(x => x !== undefined), "NH DP-8 entry must include at least one field")
       .optional(),
     filingUnit: filingUnitSchema,
     tenure: z.enum(["owner", "renter"]),

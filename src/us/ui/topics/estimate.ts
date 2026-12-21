@@ -1,6 +1,6 @@
 import type { UsScenario } from "../../contracts/household.ts";
 import type { Evidence, Jurisdiction, ResolvedInput } from "../../contracts/values.ts";
-import type { UsYearData } from "../../data/schema.ts";
+import type { NhDp8Town, UsYearData } from "../../data/schema.ts";
 import { socialSecurityMaxTaxableRate } from "../../engine/federal/seniors.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../engine/household.ts";
 import { maineProviderLimits } from "../../engine/state/credits/regions/ne/maine-care.ts";
@@ -69,6 +69,39 @@ function maineCareQuestion(scenario: UsScenario, data: UsYearData, me?: Househol
   if (stateRule && federalRule) return { limits: maineProviderLimits(unit, federalRule.params, stateRule.params) };
 }
 
+export interface NhDp8TopicState {
+  towns: readonly NhDp8Town[];
+}
+
+function nhDp8Question(scenario: UsScenario, data: UsYearData, nh?: HouseholdJurisdictionResult) {
+  if (!nh) return;
+  const dp8Gap = (result?: HouseholdJurisdictionResult) =>
+    result?.incomeTax.status === "incomplete" &&
+    result.incomeTax.gaps.some(g => g.path === "nh-low-moderate-property-relief");
+  const entered =
+    scenario.nhHomesteadRelief ?? (scenario.home === "US-NH" ? scenario.homeOverrides?.nhHomesteadRelief : undefined);
+  const towns = data.nhDp8Towns ?? [];
+  if (entered) {
+    const withoutScenario: UsScenario = { ...scenario };
+    delete withoutScenario.nhHomesteadRelief;
+    if (withoutScenario.homeOverrides?.nhHomesteadRelief) {
+      const rest = { ...withoutScenario.homeOverrides };
+      delete rest.nhHomesteadRelief;
+      if (Object.keys(rest).length === 2) delete withoutScenario.homeOverrides;
+      else withoutScenario.homeOverrides = rest;
+    }
+    const jurisdictions = data.jurisdictions.filter(
+      j => j.jurisdiction === scenario.home || j.jurisdiction === "US-NH",
+    );
+    const without = calculateHousehold(withoutScenario, { ...data, jurisdictions }).results.find(
+      r => r.jurisdiction === "US-NH",
+    );
+    if (!dp8Gap(without)) return { replacement: without, clearStale: true };
+    return { state: { towns } as NhDp8TopicState };
+  }
+  if (dp8Gap(nh)) return { state: { towns } as NhDp8TopicState };
+}
+
 /** Resolve shared quantities from home and apply the relevant overrides to each column. */
 export function topicEstimate({ scenario, destination, chartMembers = [] }: EstimateRequest, data: UsYearData) {
   const requested = new Set([scenario.home, destination, ...chartMembers]);
@@ -81,7 +114,18 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
       r => r.jurisdiction === "US-ME" && (r.jurisdiction === scenario.home || r.jurisdiction === destination),
     ),
   );
-  const results = me?.replacement ? original.map(r => (r.jurisdiction === "US-ME" ? me.replacement : r)) : original;
+  const nh = nhDp8Question(
+    scenario,
+    data,
+    original.find(
+      r => r.jurisdiction === "US-NH" && (r.jurisdiction === scenario.home || r.jurisdiction === destination),
+    ),
+  );
+  const results = original.map(r => {
+    if (me?.replacement && r.jurisdiction === "US-ME") return me.replacement;
+    if (nh?.replacement && r.jurisdiction === "US-NH") return nh.replacement;
+    return r;
+  });
   const home = results.find(r => r.jurisdiction === scenario.home);
   const away = results.find(r => r.jurisdiction === destination);
   // Ask for the next unresolved fact. Keep a granted claim editable, including
@@ -164,6 +208,8 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
     okRelief,
     meCare: me?.limits,
     clearStaleMeCare: !!me?.replacement,
+    nhDp8: nh?.state,
+    clearStaleNhDp8: !!nh?.clearStale,
     chart: chartMembers.map(jurisdiction => {
       const tax = results.find(r => r.jurisdiction === jurisdiction)?.tax;
       return { jurisdiction, total: tax?.netYearlyTax ?? null, subtotal: tax?.knownTaxSubtotal ?? null };

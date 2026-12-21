@@ -3,11 +3,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
-import { identifierSchema, type Jurisdiction } from "../contracts/values.ts";
+import { identifierSchema, type Jurisdiction, nonnegativeSchema } from "../contracts/values.ts";
 import {
   type JurisdictionData,
   jurisdictionDataSchema,
   localSupplementSchema,
+  type NhDp8Town,
   type ProgramSet,
   parameterSchema,
   sourceFileSchema,
@@ -150,11 +151,51 @@ export function loadYear(year: number, root = DATA_DIR): UsYearData {
       sources[id] = source;
     }
   }
+  const nhDp8File = path.join(directory, "local", "nh", "dp8.yaml");
+  const nhDp8Towns: NhDp8Town[] = [];
+  if (fs.existsSync(nhDp8File)) {
+    const raw = read(nhDp8File);
+    if (raw && typeof raw === "object") {
+      const meta = new Set(["program", "sources", "equalizedCap", "factors", "single", "jointHead", "warrants"]);
+      const townYearSchema = z.object({
+        stateEducationTaxPerThousand: nonnegativeSchema,
+        equalizationRatio: z.union([
+          z.number().positive(),
+          z.object({ value: z.number().positive(), estimated: z.boolean().optional() }),
+        ]),
+        label: z.string().min(1).optional(),
+      });
+      for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
+        if (meta.has(key) || !value || typeof value !== "object") continue;
+        const yearEntry = (value as Record<string, unknown>)[String(year)];
+        if (!yearEntry || typeof yearEntry !== "object") continue;
+        const parsed = townYearSchema.parse(yearEntry);
+        const ratio = parsed.equalizationRatio;
+        const equalizationRatio = typeof ratio === "number" ? ratio : ratio.value;
+        const estimated = typeof ratio === "object" && ratio.estimated === true;
+        const label =
+          parsed.label ??
+          key
+            .split("-")
+            .map(part => part[0].toUpperCase() + part.slice(1))
+            .join(" ");
+        nhDp8Towns.push({
+          id: key,
+          label,
+          equalizationRatio,
+          stateEducationTaxPerThousand: parsed.stateEducationTaxPerThousand,
+          ...(estimated && { estimated: true }),
+        });
+      }
+      nhDp8Towns.sort((a, b) => a.label.localeCompare(b.label));
+    }
+  }
   const data = validateYear({
     year,
     sources,
     federal: read(path.join(directory, "federal.yaml")),
     jurisdictions,
+    ...(nhDp8Towns.length && { nhDp8Towns }),
   });
   // A standalone state return carries the same filed-worksheet parameters as the national calculation.
   for (const { incomeTax } of data.jurisdictions) {

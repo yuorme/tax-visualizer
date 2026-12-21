@@ -448,6 +448,15 @@ export const localSupplementSchema = z.strictObject({
   localIncome: localIncomeSchema,
 });
 
+export const nhDp8TownSchema = z.strictObject({
+  id: identifierSchema,
+  label: z.string().min(1),
+  equalizationRatio: z.number().positive(),
+  stateEducationTaxPerThousand: nonnegativeSchema,
+  estimated: z.boolean().optional(),
+});
+export type NhDp8Town = z.infer<typeof nhDp8TownSchema>;
+
 export const yearDataSchema = z
   .strictObject({
     year: taxYearSchema,
@@ -455,6 +464,7 @@ export const yearDataSchema = z
     federal: federalDataSchema,
     // Partial collections are loadable for program fixtures; publication is a separate coverage gate.
     jurisdictions: z.array(jurisdictionDataSchema),
+    nhDp8Towns: z.array(nhDp8TownSchema).optional(),
   })
   .superRefine((year, ctx) => {
     const ids = year.jurisdictions.map(j => j.jurisdiction);

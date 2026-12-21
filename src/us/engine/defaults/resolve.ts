@@ -535,7 +535,10 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
       mnPriorYearPropertyTaxRefund: overrides.mnPriorYearPropertyTaxRefund,
     }),
     ...(overrides?.mnHomesteadRefundReceived && { mnHomesteadRefundReceived: overrides.mnHomesteadRefundReceived }),
-    ...(overrides?.nhHomesteadRelief && { nhHomesteadRelief: overrides.nhHomesteadRelief }),
+    ...(data.jurisdiction === "US-NH" &&
+      (scenario.nhHomesteadRelief ?? overrides?.nhHomesteadRelief) && {
+        nhHomesteadRelief: scenario.nhHomesteadRelief ?? overrides?.nhHomesteadRelief,
+      }),
     ...(overrides?.vtHomestead && { vtHomestead: overrides.vtHomestead }),
     ...(overrides?.vtAnnualUnitNetRent !== undefined && {
       vtAnnualUnitNetRent: overrides.vtAnnualUnitNetRent,

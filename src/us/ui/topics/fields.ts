@@ -347,6 +347,7 @@ export function fieldsFor(
   defaultTenure = false,
   okRelief = estimate?.okRelief,
   meCare = estimate?.meCare,
+  nhDp8 = estimate?.nhDp8,
 ) {
   const fields: TopicField[] = [];
   const q = estimate?.quantities;
@@ -1125,11 +1126,126 @@ export function fieldsFor(
           delete s.homeOverrides?.njEmbeddedRelief;
           delete s.homeOverrides?.propertyReliefAlreadyIncluded;
           delete s.homeOverrides?.mnHomesteadRefundReceived;
+          delete s.homeOverrides?.nhHomesteadRelief;
+          delete s.nhHomesteadRelief;
         }
       },
       "Owners can enter an actual bill for their home jurisdiction. Renters can enter qualifying rent for housing credits.",
       true,
     );
+    if (nhDp8 && (s.home === "US-NH" || view.destination === "US-NH")) {
+      const parcel: UsScenario["nhHomesteadRelief"] =
+        s.nhHomesteadRelief ?? (s.home === "US-NH" ? s.homeOverrides?.nhHomesteadRelief : undefined);
+      const editParcel = () => {
+        if (!s.nhHomesteadRelief && s.home === "US-NH" && s.homeOverrides?.nhHomesteadRelief) {
+          s.nhHomesteadRelief = { ...s.homeOverrides.nhHomesteadRelief };
+          delete s.homeOverrides.nhHomesteadRelief;
+        }
+        s.nhHomesteadRelief ??= {};
+        return s.nhHomesteadRelief;
+      };
+      const matchedTown =
+        parcel?.equalizationRatio !== undefined && parcel?.stateEducationTaxPerThousand !== undefined
+          ? nhDp8.towns.find(
+              t =>
+                t.equalizationRatio === parcel.equalizationRatio &&
+                t.stateEducationTaxPerThousand === parcel.stateEducationTaxPerThousand &&
+                (!parcel.town || parcel.town === t.id),
+            )
+          : undefined;
+      const hasCustomRates =
+        !matchedTown && (parcel?.equalizationRatio !== undefined || parcel?.stateEducationTaxPerThousand !== undefined);
+      const townChoices: [string, string][] = nhDp8.towns.map(t => [t.id, t.label]);
+      if (hasCustomRates) townChoices.push(["custom", "Saved town rates"]);
+      fields.push({
+        id: "nhDp8Town",
+        label: "New Hampshire DP-8 town",
+        entered: !!matchedTown || hasCustomRates,
+        entry: matchedTown ? matchedTown.id : hasCustomRates ? "custom" : "",
+        effective: "",
+        alwaysEditable: true,
+        emptyChoice: "Select town",
+        emptyOrigin: "Required",
+        choices: townChoices,
+        hint: "Select your New Hampshire town for Form DP-8 to supply its municipal equalization ratio and state education tax rate (DRA Table 3). Clearing the town removes its saved ratio and rate.",
+        set(raw) {
+          if (!raw) {
+            const p = s.nhHomesteadRelief ?? (s.home === "US-NH" ? s.homeOverrides?.nhHomesteadRelief : undefined);
+            if (!p) return;
+            const target = editParcel();
+            delete target.town;
+            delete target.equalizationRatio;
+            delete target.stateEducationTaxPerThousand;
+            return;
+          }
+          if (raw === "custom") return;
+          const town = nhDp8.towns.find(t => t.id === raw);
+          if (!town) throw new FieldError("nhDp8Town", "Choose a listed New Hampshire town or clear the selection.");
+          const target = editParcel();
+          target.town = town.id;
+          target.equalizationRatio = town.equalizationRatio;
+          target.stateEducationTaxPerThousand = town.stateEducationTaxPerThousand;
+        },
+      });
+      if (parcel?.equalizationRatio !== undefined && parcel?.stateEducationTaxPerThousand !== undefined) {
+        fields.push({
+          id: "nhDp8Rates",
+          label: "NH DP-8 town rates",
+          entered: false,
+          emptyOrigin: "Calculated",
+          entry: "",
+          effective: `Ratio ${parcel.equalizationRatio} · $${formatCents(parcel.stateEducationTaxPerThousand)}/$1,000`,
+          alwaysEditable: true,
+          hint: matchedTown?.estimated
+            ? "Municipal equalization ratio (provisional estimate pending DRA Table 3) and state education tax rate per $1,000 of assessed value for the selected town."
+            : "Municipal equalization ratio and state education tax rate per $1,000 of assessed value applied to Form DP-8.",
+        });
+      }
+      fields.push({
+        id: "nhDp8Assessment",
+        label: "NH DP-8 net assessed value (USD)",
+        entered: parcel?.assessedValueAfterExemptions !== undefined,
+        entry:
+          parcel?.assessedValueAfterExemptions === undefined ? "" : formatCents(parcel.assessedValueAfterExemptions),
+        effective: "",
+        alwaysEditable: true,
+        emptyOrigin: "Required",
+        hint: "Final local net assessed value of the homestead after all local exemptions, before applying your ownership share (Form DP-8 line 12b). Enter zero if none.",
+        set(raw) {
+          if (!raw) {
+            if (s.nhHomesteadRelief || (s.home === "US-NH" && s.homeOverrides?.nhHomesteadRelief))
+              delete editParcel().assessedValueAfterExemptions;
+            return;
+          }
+          const value = parseCents(raw, "NH DP-8 net assessed value", "nhDp8Assessment");
+          editParcel().assessedValueAfterExemptions = value;
+        },
+      });
+      fields.push({
+        id: "nhDp8Share",
+        label: "NH DP-8 qualifying ownership share (%)",
+        entered: parcel?.qualifyingHomesteadPercent !== undefined,
+        entry: parcel?.qualifyingHomesteadPercent === undefined ? "" : String(parcel.qualifyingHomesteadPercent),
+        effective: "",
+        alwaysEditable: true,
+        emptyOrigin: "Required",
+        hint: "Ownership percentage times qualifying residential-use percentage from 0 to 100 (Form DP-8 line 12a). Exclude rented, business and current-use portions. Enter zero if none qualifies.",
+        set(raw) {
+          if (!raw) {
+            if (s.nhHomesteadRelief || (s.home === "US-NH" && s.homeOverrides?.nhHomesteadRelief))
+              delete editParcel().qualifyingHomesteadPercent;
+            return;
+          }
+          const value = Number(raw);
+          if (!validNumber.test(raw) || !Number.isFinite(value) || value < 0 || value > 100)
+            throw new FieldError(
+              "nhDp8Share",
+              "Enter the NH DP-8 qualifying ownership share from 0 to 100, or clear the field.",
+            );
+          editParcel().qualifyingHomesteadPercent = value;
+        },
+      });
+    }
     const claimExample = assumedSeniorResidence(s, s.home);
     const workingAgeHint =
       claimExample && !claimExample.levies.length
@@ -3420,8 +3536,9 @@ export function applyTopicPending(
   defaultTenure = false,
   limits?: FederalTopicLimits,
   meCare?: TopicEstimate["meCare"],
+  nhDp8?: TopicEstimate["nhDp8"],
 ) {
-  const fields = fieldsFor(topic, s, view, undefined, defaultTenure, undefined, meCare);
+  const fields = fieldsFor(topic, s, view, undefined, defaultTenure, undefined, meCare, nhDp8);
   if (topic === "Dependent care" && (s.home === "US-NM" || view.destination === "US-NM")) applyPitCg(s, pending);
   const ssFieldIds = new Set<string>();
   if (topic === "Retirement") {
@@ -3456,7 +3573,15 @@ export function applyTopicPending(
     if (
       s.tenure === "renter" &&
       !s.homeOverrides?.dcScheduleH?.priorDcOwnerMonths &&
-      ["annualPropertyBill", "relief", "annualMortgageInterest", "dcDisabledOwner"].includes(field.id)
+      [
+        "annualPropertyBill",
+        "relief",
+        "annualMortgageInterest",
+        "dcDisabledOwner",
+        "nhDp8Town",
+        "nhDp8Assessment",
+        "nhDp8Share",
+      ].includes(field.id)
     )
       continue;
     if (
@@ -3491,6 +3616,8 @@ export function applyTopicPending(
     Object.values(s.homeOverrides.ksHomestead).every(v => v === undefined)
   )
     delete s.homeOverrides.ksHomestead;
+  if (topic === "Home" && s.nhHomesteadRelief && Object.values(s.nhHomesteadRelief).every(v => v === undefined))
+    delete s.nhHomesteadRelief;
   if (topic === "Retirement") {
     for (const [i, adult] of s.filingUnit.adults.entries()) {
       const excluded = adult.ndPensionExclusions;
