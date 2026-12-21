@@ -276,6 +276,15 @@ def ohio_groups():
     return districts, places, data
 
 
+def ohio_credit(credit, pay, workplace, resident):
+    limit = whole(pay * credit["cap"])
+    if "p420-rita-credits" in credit["evidence"]["sources"]:
+        # Form 37, page 2. Column E feeds line 5c, then line 6 applies the factor.
+        tentative = min(limit, workplace)
+        return min(resident, whole(tentative * credit["factor"]))
+    return min(resident, whole(workplace * credit["factor"]), limit)
+
+
 def ohio_local(unit, workers, wages):
     # p1050-ohio-local.md. The launch households have adult workers, ordinary
     # private pensions, no medical adjustment and one exemption per person.
@@ -308,10 +317,7 @@ def ohio_local(unit, workers, wages):
         resident = charge(city, hill if place == "76582" else pay) if city else 0
         assert not job or job in data["workplaces"] or job in data["unmatchedBoundaries"]
         workplace = charge(data["workplaces"][job], pay) if job in data["workplaces"] else 0
-        offset = 0
-        if resident and workplace:
-            credit = city["credit"]
-            offset = min(resident, whole(workplace * credit["factor"]), whole(pay * credit["cap"]))
+        offset = ohio_credit(city["credit"], pay, workplace, resident) if resident and workplace else 0
         municipal += count * (resident + workplace - offset)
     return school / districts.total(), municipal / places.total()
 

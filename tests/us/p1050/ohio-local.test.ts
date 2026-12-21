@@ -233,15 +233,24 @@ test("Ohio inclusive partial-year schedules and resident credits on overlapping 
   assert.equal(city(s, null, "9158"), municipalities.mayStart);
   for (const [place, job, total] of municipalities.overlap)
     assert.equal(city(single(100000), String(place), String(job)), total);
-  for (const place of ["04500", "62148"]) {
-    const schedules = structuredClone(area("9999", place, "9054"));
-    const c = schedules.municipalities[place];
-    if (place === "04500" && c.credit) c.credit.factor = 0.5;
-    else c.credit = null;
-    const gap = ohioLocalReturn(s, ohio, quantities(s, data), "municipal", schedules);
-    assert.ok(gap?.status === "missing");
-    assert.match(gap.reason, place === "04500" ? /#1072/ : /#420/);
-  }
+  const schedules = structuredClone(area("9999", "62148", "9054"));
+  schedules.municipalities["62148"].credit = null;
+  const gap = ohioLocalReturn(s, ohio, quantities(s, data), "municipal", schedules);
+  assert.ok(gap?.status === "missing");
+  assert.match(gap.reason, /#420/);
+});
+
+test("RITA Form 37 caps before the factor and the Columbus roster caps after it", () => {
+  // Isolate published schedules. No partial RITA factor occurs in the mapped overlaps.
+  for (const [place, job, pay, total] of municipalities.creditOrder)
+    assert.equal(city(single(Number(pay)), String(place), String(job)), total, `${place}/${job} at ${pay}`);
+
+  // The same hypothetical half-credit case previously stopped pending Form 37.
+  const schedules = structuredClone(area("9999", "04500", "9054"));
+  const credit = schedules.municipalities["04500"].credit;
+  assert.ok(credit);
+  credit.factor = 0.5;
+  assert.equal(local(single(73328), "municipal", schedules), municipalities.beachwoodHalfFactor);
 });
 
 test("Ohio home entries replace only their own line, including explicit zeros", () => {

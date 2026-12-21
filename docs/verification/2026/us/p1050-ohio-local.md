@@ -77,8 +77,11 @@ Use [whole dollars](../sources/p633-oh-municipal-rounding.txt) consistently.
 Uniform $73,328 pay gives $370 in Woodville (1% × 184/365 from July 1) and $984 for a May 1 start
 (2% × 245/365, isolated schedule 9158). See [rates and allocation](p4-oh.md).
 Under [R.C. 718.16](https://codes.ohio.gov/ohio-revised-code/section-718.16), add the workplace charge once
-and reduce the city bill by the smallest of that bill, the rounded workplace tax times the credit factor
-and the rounded wage cap. The following checks use $100,000 in qualifying wages.
+and give the resident municipality's credit up to its bill. On [RITA Form 37, page 2][form37], worksheet
+column E and line 5c take the smaller of tax paid and wages times the credit rate. Apply the factor on
+line 6. Other [rosters](p4-oh.md#municipal-and-workplace-checks) report a limit on the resulting credit,
+so multiply the workplace tax by the factor first. Round each entered amount to whole dollars.
+The following checks use $100,000 in qualifying wages.
 
 | Place and workplace | City + workplace − credit | Total |
 | --- | ---: | ---: |
@@ -89,8 +92,32 @@ and the rounded wage cap. The following checks use $100,000 in qualifying wages.
 | Minerva Park 9045 | 2,000 + 2,000 − 0 | 4,000 |
 | Perrysburg 9054 | 1,500 + 1,500 − 750 | 2,250 |
 
-Perrysburg's 50% factor with 0.75% cap comes from the Columbus roster. No mapped RITA overlap has a
-partial factor. A partial RITA overlap would stop for [#1072](https://github.com/yuorme/tax-visualizer/issues/1072).
+### Credit order checks
+
+The following isolated pairs exercise the two calculation orders without changing the population map.
+Use [Form 37][form37] with the [2026 credit rates](../sources/p420-rita-credits.txt).
+
+- Cleveland Heights on $73,328 with workplace 9018 owes $1,650 at 2.25% and $1,467 at 2%.
+  Column C is 1% × $73,328 → $733. Line 6 gives 50% × $733 → $367. The combined bill is $2,750.
+  Capping after multiplication would credit $733 and charge $2,384. At $73,250 the exact $732.50 cap
+  rounds to $733, then $366.50 to $367. The bill is $1,648 + $1,465 − $367 = $2,746.
+  With $73,328 and workplace 9057 at 0.75%, the $550 paid controls. The bill is $1,650 + $550 − $275 = $1,925.
+- Napoleon on $3,000 with workplace 9018 owes $45 and $60. The 1.5% cap gives $45, then 70% gives
+  exactly $31.50, which rounds up despite binary multiplication undershooting. The combined bill is $73.
+- The prior Beachwood probe sets a hypothetical 50% factor on $73,328 with workplace 9054. Form 37
+  resolves its former missing result. The $1,100 paid is below the $1,467 cap, giving $1,467 + $1,100
+  − $550 = $2,017. The separate unknown-credit probe still stops under [#420][local].
+- Perrysburg on the Columbus roster with 9018 owes $1,500 + $2,000 on $100,000. Limit 50% of $2,000
+  to 0.75% of wages. The $750 credit leaves $2,750. Applying RITA's order would give only $375 credit.
+
+After [#1077](https://github.com/yuorme/tax-visualizer/pull/1077), all 2,265 populated areas and their
+weights match the previous collection. District 9136 adds a zero-resident area. Neither updated Oakwood
+has a workplace overlap. No mapped RITA overlap has a partial factor. Repeating the rational sums preserved
+all 12 pairs of household numerators and the p791 endpoints below.
+
+[form37]: ../sources/p420-rita-form-37.txt
+[local]: https://github.com/yuorme/tax-visualizer/issues/420
+
 The [collector's limits](p4-oh.md) remain under [#420](https://github.com/yuorme/tax-visualizer/issues/420).
 Retain the same-workplace assumption, estimated zero and carry-forward rows, and only mapped active levies.
 Of the unmatched boundary IDs, only 9069 has residents (584). Its [Finder row](../sources/p420-jedd-rates.txt)
@@ -140,7 +167,11 @@ H is taxable Indian Hill income. School and city are the resulting estimates in 
   still prevents a signed total. The local lines are known at home and beside New York.
 - p414 removes $1,000 from $101,000 for the owner. For the family remove $4,000 from $104,000 and a further
   $5,000 traditional deferral from federal wages. Allow three $1,900 exemptions. The two original zero-rate
-  goldens remain locked. With the same explicit no-prior-election answer as those cases, the owner pays
+  goldens remain locked. With no prior-election answer, both moved households now have both local lines.
+  The [p414 assertion](../../../../tests/us/p414-midwest/batch5.test.ts) therefore replaces the two
+  [#420][local] gaps with the single unanswered retirement carryforward
+  [#664](https://github.com/yuorme/tax-visualizer/issues/664). Both remain incomplete and unranked.
+  With the same explicit no-prior-election answer as the zero-rate cases, the owner pays
   $2,313 state plus $1,493.053323 local. The local sum is (2,412,153,395 + 15,281,439,059 + 79,615,050
   − 5,111,500) / 11,900,510. Taxable income drops from $74,703.076514 to $73,210.023190.
   The [federal table](p8b.md) gives $5,800 + 22% × ($73,225 − $50,400) = $10,821.50, rounded to $10,822,
@@ -213,7 +244,8 @@ blockers. Ohio stays withheld pending [#918](https://github.com/yuorme/tax-visua
 
 ## Counterexamples
 
-A scratch copy of the two Ohio modules passed the control and the probes rejected 21 individual mutations.
+A scratch copy of the two Ohio modules passed the control and the probes rejected 28 individual mutations.
 They covered school classification, exemptions, the MAGI cap, pensions, credit amount, age, liability floor,
-Box 5, birthday pay, half dollars, period length, overlap sign, cap, factor, the RITA guard, Indian Hill's
-cutoff, first tier, income ceiling, deduction cap, explicit zero, and resident weighting.
+Box 5, birthday pay, half dollars, period length, overlap sign, cap, factor, both credit orders, the tax
+paid limit, whole-dollar rounding on Form 37, Indian Hill's cutoff, first tier, income ceiling, deduction
+cap, explicit zero, and resident weighting.

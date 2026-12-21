@@ -109,13 +109,12 @@ export function weightedMunicipal(schedules: Schedules, wages: number, ohioAgiBa
         const credit = city.credit;
         if (!credit) throw new CoverageError("municipal.credit", `Missing overlap credit for ${city.name} (#420)`);
         used.add(credit.evidence);
-        if (credit.factor > 0 && credit.factor < 1 && credit.evidence.sources.includes("p420-rita-credits"))
-          throw new CoverageError("municipal.credit", "Partial RITA credit requires verified cap order (#1072)");
-        bill -= Math.min(
-          bill,
-          Math.round(decimalProduct(workplaceTax, credit.factor)),
-          Math.round(decimalProduct(wages, credit.cap)),
-        );
+        // RITA Form 37 caps line 5c before line 6. Other rosters give the final credit limit.
+        const cap = Math.round(decimalProduct(wages, credit.cap));
+        const offset = credit.evidence.sources.includes("p420-rita-credits")
+          ? Math.round(decimalProduct(Math.min(workplaceTax, cap), credit.factor))
+          : Math.min(Math.round(decimalProduct(workplaceTax, credit.factor)), cap);
+        bill -= Math.min(bill, offset);
       }
       bill += workplaceTax;
     }
