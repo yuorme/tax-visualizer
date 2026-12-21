@@ -48,10 +48,10 @@
     "age": 40,
     "bill": 0,
     "county": false,
-    "line14": 118,
+    "line14": 124,
     "alternative14": 124,
     "other": 0,
-    "spread": 15
+    "spread": 9
   },
   {
     "id": "age",
@@ -60,10 +60,10 @@
     "age": 65,
     "bill": 0,
     "county": false,
-    "line14": 195,
+    "line14": 219,
     "alternative14": 219,
     "other": 0,
-    "spread": 33
+    "spread": 9
   },
   {
     "id": "blind",
@@ -72,10 +72,10 @@
     "age": 40,
     "bill": 0,
     "county": false,
-    "line14": 153,
+    "line14": 183,
     "alternative14": 183,
     "other": 0,
-    "spread": 39
+    "spread": 9
   },
   {
     "id": "dependent",
@@ -84,10 +84,10 @@
     "age": 40,
     "bill": 0,
     "county": false,
-    "line14": 153,
+    "line14": 183,
     "alternative14": 183,
     "other": 0,
-    "spread": 39
+    "spread": 9
   },
   {
     "id": "ceiling",
@@ -96,10 +96,10 @@
     "age": 40,
     "bill": 0,
     "county": false,
-    "line14": 0,
+    "line14": 17,
     "alternative14": 17,
     "other": 0,
-    "spread": 26
+    "spread": 9
   },
   {
     "id": "above",
@@ -123,7 +123,7 @@
     "line14": 142,
     "alternative14": 142,
     "other": 14,
-    "spread": 23
+    "spread": 9
   },
   {
     "id": "senior-cutoff",
@@ -135,7 +135,7 @@
     "line14": 219,
     "alternative14": 219,
     "other": 180,
-    "spread": 189
+    "spread": 9
   },
   {
     "id": "care-cutoff",
@@ -147,7 +147,7 @@
     "line14": 65,
     "alternative14": 65,
     "other": 320,
-    "spread": 329
+    "spread": 9
   },
   {
     "id": "shared-county-tie",
@@ -168,9 +168,9 @@
     "age": 40,
     "bill": 2,
     "county": null,
-    "line14": 118,
+    "line14": 124,
     "alternative14": 124,
     "other": 1,
-    "spread": 16
+    "spread": 10
   }
 ]
