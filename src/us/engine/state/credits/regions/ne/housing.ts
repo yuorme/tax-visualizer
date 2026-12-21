@@ -1,3 +1,5 @@
+import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
+import { resolveNhHomesteadRelief } from "../../../../defaults/resolve.ts";
 import type { Program } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundShare } from "../../../federal-deduction/rounding.ts";
@@ -258,20 +260,62 @@ export const housingCredits: CreditRegistry = {
           : "single";
       const cap = number(params, `${table}-income-cap`, "USD/year");
       if (income > cap) return { amount: 0 };
-      const parcel = input.jurisdictionInputs.nhHomesteadRelief;
-      if (!parcel)
-        throw new CoverageError(
-          "nh-low-moderate-property-relief",
-          "DP-8 requires the net assessment, qualifying homestead share, and the town's equalization ratio and state education tax rate",
-        );
       const key = `${table}-bands`;
       const band = rows(params[key], key).findLast(row => income >= number(row, "from", "USD/year"));
       if (!band) throw new CoverageError(key, "Missing DP-8 household income band");
-      const homestead = decimalProduct(parcel.assessedValueAfterExemptions, parcel.qualifyingHomesteadPercent, 0.01);
-      const localCap = decimalProduct(number(params, "homestead-equalized-value-cap", "USD"), parcel.equalizationRatio);
-      // Lines 13–15: dollars per thousand × assessment, expressed in cents before applying the income factor.
-      const educationTaxCents = roundShare(Math.min(homestead, localCap), parcel.stateEducationTaxPerThousand, 10);
-      return { amount: roundedPercentOf(educationTaxCents, number(band, "rate", "percent")) / 100 };
+      const rate = number(band, "rate", "percent");
+      const towns = input.data.nhDp8Towns;
+      const parcel = resolveNhHomesteadRelief(input.jurisdictionInputs.nhHomesteadRelief, towns);
+      const assessment = parcel?.assessedValueAfterExemptions;
+      const share = parcel?.qualifyingHomesteadPercent;
+      const ratio = parcel?.equalizationRatio;
+      const eduRate = parcel?.stateEducationTaxPerThousand;
+      if (assessment === 0 || share === 0 || eduRate === 0) return { amount: 0 };
+      const equalizedCap = number(params, "homestead-equalized-value-cap", "USD");
+      if (assessment !== undefined && share !== undefined && ratio !== undefined && eduRate !== undefined) {
+        const homestead = decimalProduct(assessment, share, 0.01);
+        const localCap = decimalProduct(equalizedCap, ratio);
+        // Lines 13–15: dollars per thousand × assessment, expressed in cents before applying the income factor.
+        const educationTaxCents = roundShare(Math.min(homestead, localCap), eduRate, 10);
+        return { amount: roundedPercentOf(educationTaxCents, rate) / 100 };
+      }
+      const maxHomestead =
+        assessment !== undefined
+          ? share !== undefined
+            ? decimalProduct(assessment, share, 0.01)
+            : assessment
+          : undefined;
+      const boundFor = (townRatio: number | undefined, townEduRate: number) => {
+        const localCap = townRatio !== undefined ? decimalProduct(equalizedCap, townRatio) : undefined;
+        const maxTaxable =
+          maxHomestead !== undefined && localCap !== undefined
+            ? Math.min(maxHomestead, localCap)
+            : (maxHomestead ?? localCap);
+        if (maxTaxable === undefined) return undefined;
+        const maxEducationTaxCents = roundShare(maxTaxable, townEduRate, 10);
+        return roundedPercentOf(maxEducationTaxCents, rate) / 100;
+      };
+      // Missing parcel inputs only block completeness when the maximum possible rebate exceeds $15.
+      if (eduRate !== undefined) {
+        const maxRebate = boundFor(ratio, eduRate);
+        if (maxRebate !== undefined && maxRebate <= materiality.annualTaxUsd) return { amount: 0 };
+      } else if (!parcel?.town && ratio === undefined && towns?.length) {
+        // When no town is chosen, bound across all supported town rate pairs; unlisted towns remain unknown.
+        let worst = 0;
+        for (const town of towns) {
+          const bound = boundFor(town.equalizationRatio, town.stateEducationTaxPerThousand);
+          if (bound === undefined) {
+            worst = Infinity;
+            break;
+          }
+          worst = Math.max(worst, bound);
+        }
+        if (worst <= materiality.annualTaxUsd) return { amount: 0 };
+      }
+      throw new CoverageError(
+        "nh-low-moderate-property-relief",
+        "DP-8 requires the net assessment, qualifying homestead share, and the town's equalization ratio and state education tax rate",
+      );
     },
   },
   "nj-property-tax-election": njElection,
