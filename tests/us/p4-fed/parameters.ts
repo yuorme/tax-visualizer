@@ -1,9 +1,8 @@
-import "../../../scripts/us/test-fixtures/metrics.ts";
 import assert from "node:assert/strict";
-import { loadYear } from "../../../src/us/data/load.ts";
+import { parameterYear } from "../../../scripts/us/test-fixtures/parameter-year.ts";
 import type { Parameter } from "../../../src/us/data/schema.ts";
 
-export const year = loadYear(2026);
+export const year = parameterYear();
 export const federal = year.federal;
 
 export function parameter(id: string, ...keys: (string | number)[]): Parameter {

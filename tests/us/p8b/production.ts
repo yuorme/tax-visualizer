@@ -1,8 +1,7 @@
-import "../../../scripts/us/test-fixtures/metrics.ts";
 import assert from "node:assert/strict";
-import { loadYear } from "../../../src/us/data/load.ts";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 
-const year = loadYear(2026);
+const year = productionYear(2026);
 
 function column(code: string) {
   const jurisdiction = year.jurisdictions.find(column => column.jurisdiction === code);

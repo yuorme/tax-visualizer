@@ -12,10 +12,13 @@ import type {
 } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateWageBases } from "../../../src/us/engine/federal/index.ts";
-import { type CreditInput, createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
+import type { CreditInput } from "../../../src/us/engine/state/credits/index.ts";
 
-export const data = loadYear(2026, path.join(import.meta.dirname, "inputs"));
-export const calculate = createStateCreditCalculator({ federalData: data.federal });
+let archived: ReturnType<typeof loadYear> | undefined;
+export function archivedYear() {
+  archived ??= loadYear(2026, path.join(import.meta.dirname, "inputs"));
+  return archived;
+}
 export function complete<T>(result: Covered<T>): T {
   assert.equal(result.status, "complete", JSON.stringify(result));
   if (result.status !== "complete") throw new Error("Missing credit coverage");
@@ -65,7 +68,7 @@ export interface Fixture {
 }
 
 /** Synthetic P6a/P6b lines isolate P6c arithmetic. Wage bases still use the production P5 function. */
-export function input(fixture: Fixture, year = data): CreditInput {
+export function input(fixture: Fixture, year = archivedYear()): CreditInput {
   const earned = fixture.earned ?? fixture.income;
   const status = fixture.status ?? "single";
   const wages = fixture.wages ?? (status === "married-filing-jointly" ? [earned, 0] : [earned]);

@@ -7,6 +7,7 @@ import { deriveDriving } from "../../../scripts/us/derive/driving.ts";
 import { deriveHousing } from "../../../scripts/us/derive/housing.ts";
 import { deriveIrsSpending } from "../../../scripts/us/derive/irs-spending.ts";
 import { readPinned } from "../../../scripts/us/derive/shared.ts";
+import { scheduleInput } from "../../../scripts/us/test-fixtures/schedule-input.ts";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
 import type { StateFilingStatus } from "../../../src/us/contracts/values.ts";
 import type { JurisdictionData, Parameter, ProgramSet } from "../../../src/us/data/schema.ts";
@@ -67,16 +68,18 @@ function result(home: Home, options: Parameters<typeof household>[1], data = yea
 }
 
 function schedule(home: Home, taxableIncome: number, filingStatus: StateFilingStatus = single, data = year) {
-  return calculateStateSchedule({
-    ...inputFor({
-      id: "batch-4-schedule",
-      jurisdiction: home,
-      taxableIncome,
-      filingStatus,
-      calculation: "2026 resident return",
-    }),
-    data: column(home, data),
-  });
+  return calculateStateSchedule(
+    scheduleInput(
+      {
+        id: "batch-4-schedule",
+        jurisdiction: home,
+        taxableIncome,
+        filingStatus,
+        calculation: "2026 resident return",
+      },
+      column(home, data),
+    ),
+  );
 }
 
 function tax(home: Home, taxableIncome: number, filingStatus: StateFilingStatus = single, data = year) {

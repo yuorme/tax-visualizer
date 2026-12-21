@@ -6,10 +6,10 @@ import { deriveHousing } from "../../../scripts/us/derive/housing.ts";
 import { deriveIrsSpending } from "../../../scripts/us/derive/irs-spending.ts";
 import { deriveLocalIncome } from "../../../scripts/us/derive/local-income.ts";
 import { readPinned } from "../../../scripts/us/derive/shared.ts";
+import { complete as covered } from "../../../scripts/us/test-fixtures/complete.ts";
+import { type Fixture, scheduleInput } from "../../../scripts/us/test-fixtures/schedule-input.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
-import { complete as covered } from "../p6a-ne/helpers.ts";
-import { type Fixture, inputFor } from "../p6b/helpers.ts";
 import households from "../p8b/households.json" with { type: "json" };
 import { complete, moved, near, year } from "../p414-south-central/production.ts";
 import imports from "./imports-batch1.json" with { type: "json" };
@@ -35,17 +35,20 @@ export function stateResult(scenario: UsScenario, data = year) {
 }
 
 export function schedule(home: Home, status: Status, taxable: number, agi = taxable, data = year) {
-  const input = inputFor({
-    id: "production",
-    jurisdiction: home,
-    filingStatus: status,
-    wages: status === "married-filing-jointly" ? [agi, 0] : [agi],
-    taxableIncome: taxable,
-    agi,
-    returnLines: { federalAlternativeMinimumTax: 0, federalTentativeMinimumTax: 0 },
-    calculation: "Published schedule before credits",
-  });
-  return covered(calculateStateSchedule({ ...input, data: column(home, data) }));
+  const input = scheduleInput(
+    {
+      id: "production",
+      jurisdiction: home,
+      filingStatus: status,
+      wages: status === "married-filing-jointly" ? [agi, 0] : [agi],
+      taxableIncome: taxable,
+      agi,
+      returnLines: { federalAlternativeMinimumTax: 0, federalTentativeMinimumTax: 0 },
+      calculation: "Published schedule before credits",
+    },
+    column(home, data),
+  );
+  return covered(calculateStateSchedule(input));
 }
 
 interface ExpectedHousehold {

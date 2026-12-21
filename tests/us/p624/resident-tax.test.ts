@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { scheduleInput } from "../../../scripts/us/test-fixtures/schedule-input.ts";
 import type { Jurisdiction, StateFilingStatus } from "../../../src/us/contracts/values.ts";
 import type { JurisdictionData } from "../../../src/us/data/schema.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
-import { inputFor } from "../p6b/helpers.ts";
 import { complete, household, year } from "../p414-midwest/production.ts";
 import owners from "./owners.json" with { type: "json" };
 
@@ -114,14 +114,17 @@ for (const [home, filingStatus, examples] of cases) {
   test(`${home} ${filingStatus} resident schedule boundaries`, () => {
     const data = column(home);
     for (const [taxableIncome, expected] of examples) {
-      const input = inputFor({
-        id: "resident",
-        jurisdiction: home,
-        filingStatus,
-        taxableIncome,
-        calculation: "Filed tax",
-      });
-      const result = calculateStateSchedule({ ...input, data });
+      const input = scheduleInput(
+        {
+          id: "resident",
+          jurisdiction: home,
+          filingStatus,
+          taxableIncome,
+          calculation: "Filed tax",
+        },
+        data,
+      );
+      const result = calculateStateSchedule(input);
       assert.equal(result.status, "complete", JSON.stringify(result));
       assert.equal(result.value.taxBeforeCredits, expected, `taxable income ${taxableIncome}`);
     }
