@@ -354,6 +354,7 @@ export function fieldsFor(
   const q = estimate?.quantities;
   const home = estimate?.home.status === "available" ? estimate.home : undefined;
   const inputs = home?.inputs;
+  const nmBeforeRebate = s.home === "US-NM" && !s.filingUnit.adults.some(outsideWorkingAgeCoverage);
   const metric = view.units === "metric";
   function numeric(
     id: string,
@@ -462,6 +463,8 @@ export function fieldsFor(
         if (n !== undefined) {
           s.homeOverrides ??= { home: s.home, year: s.year };
           if (key === "annualPropertyBill" && n !== s.homeOverrides.annualPropertyBill) {
+            // Line 18a uses the tax billed before the county rebate. Keep an explicit net bill.
+            if (nmBeforeRebate) s.homeOverrides.propertyReliefAlreadyIncluded ??= false;
             delete s.homeOverrides.njEmbeddedRelief;
             delete s.homeOverrides.wvSctcTax;
             delete s.homeOverrides.inLakeResidentialCreditClaimed;
@@ -1561,6 +1564,9 @@ export function fieldsFor(
             : s.home === "US-WI"
               ? " Enter the net property tax for Schedule H after the school levy, first dollar and lottery and gaming credits. Subtract any separately received lottery and gaming credit once. Select Yes for property relief."
               : "") +
+          (nmBeforeRebate
+            ? " Enter the tax billed before the PIT-RC county rebate. If you already subtracted it, choose Yes for property relief included in the bill."
+            : "") +
           workingAgeHint +
           mtReceiptHint,
       );
@@ -1641,15 +1647,17 @@ export function fieldsFor(
             ["false", "No"],
           ],
           v => {
-            if (v === "") delete o.propertyReliefAlreadyIncluded;
+            if (v === "" && !nmBeforeRebate) delete o.propertyReliefAlreadyIncluded;
             else o.propertyReliefAlreadyIncluded = v === "true";
             if (v === "false") delete o.njEmbeddedRelief;
           },
-          (s.home === "US-CT"
-            ? "Choose Yes for the final bill after all property tax relief, including the Circuit Breaker credit, local freezes and personal exemptions or abatements. The estimate treats this amount as paid and does not subtract bill relief again."
-            : s.home === "US-WI"
-              ? `Choose Yes for the net assessment after assessor credits. If you choose No, we use the entered bill only when possible annual totals differ by at most $${materiality.annualTaxUsd}.`
-              : "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied.") +
+          (nmBeforeRebate
+            ? "Choose No for the tax billed before the PIT-RC county rebate. Choose Yes only if the amount already reflects the rebate."
+            : s.home === "US-CT"
+              ? "Choose Yes for the final bill after all property tax relief, including the Circuit Breaker credit, local freezes and personal exemptions or abatements. The estimate treats this amount as paid and does not subtract bill relief again."
+              : s.home === "US-WI"
+                ? `Choose Yes for the net assessment after assessor credits. If you choose No, we use the entered bill only when possible annual totals differ by at most $${materiality.annualTaxUsd}.`
+                : "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied.") +
             (s.home === "US-NE"
               ? ` Enter the net bill after Form 458. A gross bill is treated as paid without relief only if the combined annual tax range after deductions is at most $${materiality.annualTaxUsd}.`
               : "") +
@@ -2215,36 +2223,39 @@ export function fieldsFor(
           "Enter the full-year rental certificate amount from Part 3 line 15, or zero if ineligible.",
         );
     }
-    if (includes("US-NM") && adults.some(a => outsideWorkingAgeCoverage(a) || a.annualQualifyingPension)) {
-      numeric(
-        "nmPensionBasis",
-        "New Mexico untaxed pension receipts (USD)",
-        "money",
-        unit.nmPitRc?.pensionBasis,
-        undefined,
-        v => {
-          if (v !== undefined) {
-            unit.nmPitRc ??= {};
-            unit.nmPitRc.pensionBasis = v;
-          } else if (unit.nmPitRc) delete unit.nmPitRc.pensionBasis;
-        },
-        "For PIT-RC line 5 enter both spouses’ gross pension and annuity receipts less the taxable pensions entered under Retirement. Include wholly untaxed pensions. Enter zero if there are no untaxed receipts. Exclude separately reported Social Security and railroad equivalent benefits.",
-      );
-      numeric(
-        "nmPitRcIncome",
-        "Other New Mexico PIT-RC household income (USD)",
-        "money",
-        unit.nmPitRc?.additionalHouseholdIncome,
-        undefined,
-        v => {
-          if (v !== undefined) {
-            unit.nmPitRc ??= {};
-            unit.nmPitRc.additionalHouseholdIncome = v;
-          } else if (unit.nmPitRc) delete unit.nmPitRc.additionalHouseholdIncome;
-        },
-        "Enter zero to confirm no other income. Exclude wages, pension amounts entered separately, gross Social Security, railroad benefits and dependent care benefits.",
-      );
-      if (s.tenure === "renter")
+    if (includes("US-NM")) {
+      const seniorOrPension = adults.some(a => outsideWorkingAgeCoverage(a) || a.annualQualifyingPension);
+      if (seniorOrPension)
+        numeric(
+          "nmPensionBasis",
+          "New Mexico untaxed pension receipts (USD)",
+          "money",
+          unit.nmPitRc?.pensionBasis,
+          undefined,
+          v => {
+            if (v !== undefined) {
+              unit.nmPitRc ??= {};
+              unit.nmPitRc.pensionBasis = v;
+            } else if (unit.nmPitRc) delete unit.nmPitRc.pensionBasis;
+          },
+          "For PIT-RC line 5 enter both spouses’ gross pension and annuity receipts less the taxable pensions entered under Retirement. Include wholly untaxed pensions. Enter zero if there are no untaxed receipts. Exclude separately reported Social Security and railroad equivalent benefits.",
+        );
+      if (seniorOrPension || s.tenure === "owner")
+        numeric(
+          "nmPitRcIncome",
+          "Other New Mexico PIT-RC household income (USD)",
+          "money",
+          unit.nmPitRc?.additionalHouseholdIncome,
+          undefined,
+          v => {
+            if (v !== undefined) {
+              unit.nmPitRc ??= {};
+              unit.nmPitRc.additionalHouseholdIncome = v;
+            } else if (unit.nmPitRc) delete unit.nmPitRc.additionalHouseholdIncome;
+          },
+          "Enter zero to confirm no other income. Exclude wages, pension amounts entered separately, gross Social Security, railroad benefits and dependent care benefits.",
+        );
+      if (seniorOrPension && s.tenure === "renter")
         numeric(
           "nmPitRcRent",
           "New Mexico PIT-RC annual rent (USD)",
@@ -2254,7 +2265,7 @@ export function fieldsFor(
           v => setOptional(unit, "nmPitRcRent", v),
           "Enter qualifying annual rent including government subsidies. Enter zero for ineligible housing.",
         );
-      if (s.tenure === "owner")
+      if (seniorOrPension && s.tenure === "owner")
         numeric(
           "nmLotRent",
           "New Mexico qualifying annual lot rent (USD)",
@@ -2264,7 +2275,8 @@ export function fieldsFor(
           v => setOptional(unit, "nmLotRent", v),
           "For an owned manufactured home include qualifying lot rent and government subsidies. Blank assumes no lot rent.",
         );
-      if (s.tenure === "owner")
+      // Pending edits rebuild the bindings before the next estimate is available.
+      if (s.tenure === "owner" && (!estimate || estimate.showNmRebateCounty))
         choice(
           "nmRebateCounty",
           "New Mexico PIT-RC rebate county",
@@ -2272,7 +2284,12 @@ export function fieldsFor(
           "Unknown",
           yesNo,
           v => setOptional(unit, "nmRebateCounty", v === "" ? undefined : v === "true"),
-          "Choose Yes for Los Alamos, Santa Fe, Doña Ana or Bernalillo County. Enter the tax billed before PIT-RC rebates.",
+          "Choose Yes if your principal residence is in Los Alamos, Santa Fe, Doña Ana or Bernalillo County." +
+            (nmBeforeRebate
+              ? " For a bill before the PIT-RC rebate, leave property relief included in the bill set to No."
+              : s.home === "US-NM"
+                ? " Enter the tax after valuation relief and before PIT-RC rebates."
+                : ""),
         );
     }
   } else if (topic === "Driving") {

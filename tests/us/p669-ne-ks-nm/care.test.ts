@@ -49,7 +49,7 @@ const gaps = (s: Scenario) => incomplete(parseScenario(s), column(s));
 const gap = (s: Scenario, id: string, maximum: number) => {
   const reason = gaps(s).find(g => g.path === id)?.reason;
   assert.ok(reason);
-  const link = id === "ne-childcare-parent" ? "/issues/982" : "/issues/914";
+  const link = id === "ne-childcare-parent" ? "/issues/982" : "/issues/669";
   assert.ok(reason.includes(`up to $${maximum.toLocaleString("en-US")}.`) && reason.includes(link), reason);
   return reason;
 };
@@ -143,7 +143,7 @@ test("Federal payments in California leave a separate PIT-CG award possible in N
     );
   const partial = run({ additionalHouseholdIncome: 0 });
   assert.equal(partial.status, "incomplete");
-  assert.ok(partial.gaps.some(g => g.path === "nm-child-day-care" && g.reason.includes("/issues/914")));
+  assert.ok(partial.gaps.some(g => g.path === "nm-child-day-care" && g.reason.includes("/issues/669")));
   const filed = run(s.filingUnit.nmPitRc);
   assert.equal(filed.status, "complete");
   assert.equal(filed.value.returnLines["credit:nm-child-day-care:applied"], expected.state);
@@ -172,7 +172,7 @@ test("A filed Form 2441 can identify a recipient count without naming the custod
   assert.equal(missing.status, "incomplete");
   assert.ok(
     missing.gaps.some(
-      gap => gap.reason.includes(`up to $${g.maximumAfterOffset}.`) && gap.reason.includes("/issues/914"),
+      gap => gap.reason.includes(`up to $${g.maximumAfterOffset}.`) && gap.reason.includes("/issues/669"),
     ),
   );
   const supplied = run({
@@ -217,10 +217,10 @@ test("PIT-CG uses December age when a non-roster recipient turns fifteen after c
       additionalHouseholdIncome: 0,
       qualifyingCare: { custodial: [{ days: 100, dailyFee: 8 }] },
     };
-    const missing = gaps(s).find(g => g.path === "nmPitRc.qualifyingCare" && g.reason.includes("/issues/914"));
+    const missing = gaps(s).find(g => g.path === "nmPitRc.qualifyingCare" && g.reason.includes("/issues/669"));
     assert.ok(missing);
     const finding = { ...missing, check: "complete", profile: "custodial/owner", view: "home" } as const;
-    assert.deepEqual(blockers([finding], launch, s.home)[0].issues, [914]);
+    assert.deepEqual(blockers([finding], launch, s.home)[0].issues, [669]);
     s.filingUnit.nmPitRc.custodialYearEndAges = { custodial: 15 };
     assert.equal(result(s).credit("nm-child-day-care"), review.nmCustodialBirthday.at15);
     s.filingUnit.nmPitRc.custodialYearEndAges.custodial = 14;
@@ -397,13 +397,13 @@ test("PIT-CG qualifying days use state dependency and a joint disabled-spouse pe
   assert.ok(care);
   care.persons = [{ personId: "custodial", ageAtCare: 14, residenceTestMet: false, netExpenses: 800 }];
   s.filingUnit.nmPitRc = { qualifyingCare: { custodial: [{ days: 100, dailyFee: 8 }] }, additionalHouseholdIncome: 0 };
-  assert.ok(gaps(s).some(g => g.path === "nmPitRc.qualifyingCare" && g.reason.includes("/issues/914")));
+  assert.ok(gaps(s).some(g => g.path === "nmPitRc.qualifyingCare" && g.reason.includes("/issues/669")));
   s.filingUnit.nmPitRc.custodialYearEndAges = { custodial: 14 };
   assert.equal(result(s).credit("nm-child-day-care"), 320);
   s.filingUnit.nmPitRc.qualifyingCare = { [s.filingUnit.adults[1].id]: [{ days: 100, dailyFee: 8 }] };
   assert.equal(result(s).credit("nm-child-day-care"), 0);
   s.filingUnit.nmPitRc.qualifyingCare = { typo: [{ days: 100, dailyFee: 8 }] };
-  assert.ok(gaps(s).some(g => g.path === "nmPitRc.qualifyingCare" && g.reason.includes("/issues/914")));
+  assert.ok(gaps(s).some(g => g.path === "nmPitRc.qualifyingCare" && g.reason.includes("/issues/669")));
 });
 
 test("PIT-RC applies the child and return ceilings across signed statements", () => {
@@ -444,7 +444,7 @@ test("PIT-CG checks distinct service days against a known birth month", () => {
   s.filingUnit.nmPitRc = { qualifyingCare: { "child-0": rows }, additionalHouseholdIncome: 0 };
   assert.equal(result(s).credit("nm-child-day-care"), 98); // (30 × $8 + $6) × 40% = $98.40.
   rows[1].days++;
-  assert.ok(gaps(s).some(g => g.path === "nmPitRc.qualifyingCare" && g.reason.includes("/issues/914")));
+  assert.ok(gaps(s).some(g => g.path === "nmPitRc.qualifyingCare" && g.reason.includes("/issues/669")));
   s.filingUnit.filingStatus = "single";
   s.filingUnit.dependentCare = { persons: [{ personId: "child-0", ageAtCare: 0, netExpenses: 250 }] };
   rows[0].days = 200;
@@ -487,7 +487,7 @@ test("PIT-RC bounds a standalone federal worksheet before requesting the PIT-CG 
   assert.equal(r.status, "incomplete");
   assert.ok(
     r.gaps.some(
-      g => g.path === "nm-child-day-care" && g.reason.includes("up to $1,115.") && g.reason.includes("/issues/914"),
+      g => g.path === "nm-child-day-care" && g.reason.includes("up to $1,115.") && g.reason.includes("/issues/669"),
     ),
   );
   const unknown = run({ careQualifyingPersons: 1 });
