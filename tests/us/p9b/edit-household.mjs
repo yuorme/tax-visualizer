@@ -412,6 +412,106 @@ try {
         await withheld("okSalesResident");
       }
 
+      // Maine asks only for the Star 5 part of the existing federal payment.
+      const me = structuredClone(family);
+      me.home = "US-ME";
+      me.filingUnit.dependentCare = { persons: [{ personId: "child", ageAtCare: 8, netExpenses: 6000 }] };
+      const star = page.locator("#us-topic-meStar5");
+      const regular = page.locator("#us-topic-meRegular");
+      await open(me);
+      await withheld("me-child-dependent-care");
+      await page.selectOption("#us-topic", "Dependent care");
+      await star.fill("0");
+      await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
+      assert.deepEqual(draft().filingUnit.meCareProviderExpenses, { regular: 6000, star5: 0 });
+      await star.fill("6001");
+      assert.equal(await star.getAttribute("aria-invalid"), "true");
+      await star.fill("2500");
+      await page.reload();
+      assert.equal(await star.inputValue(), "2500");
+      assert.equal(await regular.textContent(), "$3,500.00");
+      await page.getByRole("button", { name: "About maine star 5 care (usd)" }).focus();
+      assert.match(await page.locator("#tip:visible").textContent(), /Star 5 Quality Certificate.*zero/i);
+      await page.keyboard.press("Escape");
+      await fits();
+      if (width < 1280 && process.argv.includes("--maine-screenshots")) {
+        const dir = new URL("../p1052/screenshots/", import.meta.url);
+        mkdirSync(dir, { recursive: true });
+        await page.locator("#us-topics").evaluate(el => el.scrollIntoView());
+        await page.screenshot({ path: fileURLToPath(new URL(`me-${width}-${colorScheme}.png`, dir)) });
+      }
+      await page.getByRole("button", { name: "Clear maine star 5 care (usd)" }).click();
+      await withheld("me-child-dependent-care");
+      assert.equal(draft().filingUnit.meCareProviderExpenses, undefined);
+      await page.selectOption("#us-level", "Advanced");
+      await star.fill("6000");
+      await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
+      assert.equal(await regular.textContent(), "$0.00");
+      await fits();
+      await page.fill("#us-topic-care-expenses-1", "50");
+      await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
+      assert.equal(await star.count(), 0);
+      assert.equal(draft().filingUnit.meCareProviderExpenses, undefined);
+      await open({ ...me, home: "US-MD" });
+      await page.selectOption("#us-topic", "Dependent care");
+      await page.locator("#us-estimate .us-total").waitFor();
+      assert.equal(await star.count(), 0);
+      await page.selectOption("#us-destination", "US-ME");
+      await page.locator("#us-comparison h3", { hasText: "Known yearly tax subtotal" }).waitFor();
+      assert.match(await page.textContent("#us-comparison"), /me-child-dependent-care/);
+      await star.fill("0");
+      await page.locator("#us-comparison h3", { hasText: "Estimated yearly tax" }).waitFor();
+      await fits();
+      await page.selectOption("#us-destination", "");
+      await star.waitFor({ state: "detached" });
+
+      // The service age can stay zero after the newborn residence exception ends.
+      const newborn = {
+        ...owner,
+        home: "US-ME",
+        homeOverrides: undefined,
+        household: {},
+        seniorResidence: "launch-2026",
+        filingUnit: {
+          ...family.filingUnit,
+          adults: [
+            { id: "adult-1", age: 36, eligibleSsn: true, grossAnnualWages: 65000 },
+            { id: "adult-2", age: 35, eligibleSsn: true, grossAnnualWages: 45000 },
+          ],
+          dependents: [
+            { ...family.filingUnit.dependents[0], id: "child-1", age: 0, monthsInHome: 4 },
+            { ...family.filingUnit.dependents[0], id: "child-2", age: 5 },
+          ],
+          dependentCare: {
+            persons: [
+              { personId: "child-1", ageAtCare: 0, netExpenses: 7000 },
+              { personId: "child-2", ageAtCare: 5, netExpenses: 100 },
+            ],
+          },
+        },
+      };
+      await open(newborn);
+      await page.selectOption("#us-topic", "Dependent care");
+      await star.fill("3000");
+      await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
+      const stale = draft();
+      assert.deepEqual(stale.filingUnit.meCareProviderExpenses, { regular: 4100, star5: 3000 });
+      await page.fill("#us-dependent-age-1", "1");
+      await page.keyboard.press("Tab");
+      const checkAgeEdit = async () => {
+        await total("$18,864");
+        assert.equal(draft().filingUnit.meCareProviderExpenses, undefined);
+        assert.equal(draft().filingUnit.dependentCare.persons[0].ageAtCare, 0);
+        assert.equal(await star.count(), 0);
+        await fits();
+      };
+      await checkAgeEdit();
+      await page.reload();
+      await checkAgeEdit();
+      stale.filingUnit.dependents[0].age = 1;
+      await open({ ...newborn, filingUnit: stale.filingUnit });
+      await checkAgeEdit();
+
       // #836 pension classifications survive a reload, including a federally penalty-free early payment.
       for (const [home, kind] of [
         ["US-AL", "military"],
