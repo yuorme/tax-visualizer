@@ -59,7 +59,17 @@ export function selectStates(names: string[]) {
 // Retain the original unsupported household as a regression control after a reviewed claim is activated.
 export function controlProfiles() {
   const launch = loadProfiles(taxYearSchema.value);
-  for (const p of launch.profiles) delete p.caseFacts;
+  for (const p of launch.profiles) {
+    delete p.caseFacts;
+    // #1023 re-pinned these eight controls with zero receipts. Preserve that history
+    // independently of any later Oklahoma claims staged for publication.
+    if (["single-eitc", "hoh-eitc-two-children", "hoh-child-care", "mfj-eitc-two-children"].includes(p.id))
+      p.caseFacts = p.tenures.map(tenure => ({
+        jurisdiction: "US-OK",
+        tenure,
+        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } },
+      }));
+  }
   launch.acceptance.verifiedJurisdictions = [];
   return launch;
 }
