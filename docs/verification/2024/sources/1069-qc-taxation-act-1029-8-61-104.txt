@@ -1,0 +1,42 @@
+Title: Gazette officielle du Québec, Vol. 155, No. 46, Part 2 (2023), p. 2827 — Taxation Act §1029.8.61.104
+URL: https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/gaz_entiere/2346-A.pdf
+Fetched: 2026-12-21
+SHA-256 of the original: 08493242421b96e5ae022d56a06dc3fa8a07104e7608a848577fd2688994bda7
+Publication date modified: 2023-11-13
+PDF pages: 53 of 142
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 53 of 142 ---
+
+Part 2 GAZETTE OFFICIELLE DU QUÉBEC, November 15, 2023, Vol. 155, No. 46 2827
+47
+110. (1) Section 1029.8.61.36 of the Act is amended by replacing “and V”
+in the second paragraph by “, V and VI”.
+(2) Subsection 1 has effect from 1 January 2023.
+111. (1) Section 1029.8.61.104 of the Act is amended
+(1) by replacing “$411” in subparagraphs i and ii of subparagraph a of the
+second paragraph by “$2,000”;
+(2) by replacing the portion of subparagraph b of the second paragraph
+before subparagraph i by the following:
+“(b) B is the amount obtained by multiplying, by the rate determined for
+the year under the third paragraph, the amount by which the eligible individual’s
+family income for the year exceeds”;
+(3) by adding the following paragraphs at the end:
+“The rate to which subparagraph b of the second paragraph refers for a
+taxation year is the result, expressed as a percentage, of the formula
+4,000/(119,350 − C).
+In the formula in the third paragraph, C is the amount mentioned in
+subparagraph ii of subparagraph b of the second paragraph which, with
+reference to section 1029.6.0.6, is applicable for the taxation year.
+Where the result, expressed as a percentage, of the formula in the third
+paragraph has more than two decimal places, only the first two decimal digits
+are retained.”
+(2) Paragraph 1 of subsection 1 applies from the taxation year 2022.
+(3) Paragraphs 2 and 3 of subsection 1 apply from the taxation year 2023.
+112. (1) Division II.12.3 of Chapter III.1 of Title III of Book IX of Part I
+of the Act, comprising sections 1029.8.66.11 to 1029.8.66.14, is repealed.
+(2) Subsection 1 applies in respect of an amount paid after 31 December 2022.
+113. (1) Section 1029.8.67 of the Act is amended by replacing “$11,081”
+in the definition of “eligible child” by “$12,638”.
+(2) Subsection 1 applies from the taxation year 2023.© Éditeur officiel du Québec, 2023
