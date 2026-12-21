@@ -1,11 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
+import type { StateBaseInput, StateTaxBase } from "../../../src/us/contracts/stages.ts";
 import { createHouseholdDefaultsResolver } from "../../../src/us/engine/defaults/resolve.ts";
 import { calculateWageBases } from "../../../src/us/engine/federal/index.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
 import { ohioLocalReturn } from "../../../src/us/engine/state/base/regions/mw/ohio.ts";
 import { ohioSchedules } from "../../../src/us/engine/state/base/regions/mw/ohio-local.ts";
+import { calculateStateCredits } from "../../../src/us/engine/state/credits/index.ts";
+import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { child, complete, household, moved, near, year } from "../p414-midwest/production.ts";
@@ -362,7 +366,10 @@ test("Ohio prices medical classifications through both returns, including two ha
   s.household.annualUnreimbursedMedical = 482;
   assert.equal(total(), ordinary);
   s.household.annualUnreimbursedMedical = 483;
+  assert.equal(total(), ordinary);
+  s.household.annualUnreimbursedMedical = 484;
   missing(s, "ohMedicalPremiums");
+  s.household.annualUnreimbursedMedical = 483;
   s.filingUnit.ohMedicalPremiums = {
     withoutMedicareOrEmployerPlan: 483,
     federalEligibleLine1: 483,
@@ -452,4 +459,177 @@ test("Indian Hill allows distribution alone but excludes a current retirement el
     a.ohLumpSum = election;
     assert.equal(city(s, "76582"), municipalities.currentElection[i]);
   }
+});
+
+test("Filed Ohio disability subtraction cannot exceed either federal AGI inclusion or earned pay", () => {
+  const s = single(50000);
+  s.homeOverrides = { home, year: 2026, cityEffectivePercentOfGross: 0, countyEffectivePercentOfGross: 0 };
+  const r = complete(s, data);
+  const q = quantities(s, data);
+  assert.equal(q.workers.status, "complete");
+  Object.assign(s.filingUnit.adults[0], {
+    annualQualifyingPension: 25000,
+    disabilityLine1h: 25000,
+    disabilityPayrollExempt: true,
+    ohRetirementIncome: 0,
+  });
+  for (const [agi, earnedIncome, taxable] of golden.filed) {
+    const lines = {
+      ...r.income.federal,
+      adjustedGrossIncome: agi,
+      modifiedAdjustedGrossIncome: agi,
+      additionalLines: { ...r.income.federal.additionalLines, federalIncomeWages: 50000, earnedIncome },
+    };
+    const context: StateBaseInput = {
+      pass: "final",
+      federalTaxSubtraction: 0,
+      filingUnit: s.filingUnit,
+      workers: q.workers.value,
+      quantities: q,
+      jurisdictionInputs: r.bar.inputs,
+      data: ohio,
+      elections: r.income.elections,
+      federal: { pass: "final" as const, lines },
+    };
+    const bases: ReturnType<typeof calculateStateBase> = calculateStateBase(context, { federalData: year.federal });
+    assert.equal(bases.status, "complete");
+    const base: StateTaxBase = bases.value[0];
+    assert.equal(base.taxableIncome, taxable);
+    const scheduled: ReturnType<typeof calculateStateSchedule> = calculateStateSchedule({ ...context, base });
+    assert.equal(scheduled.status, "complete");
+    const tax: ReturnType<typeof calculateStateCredits> = calculateStateCredits({
+      ...context,
+      base,
+      schedule: scheduled.value,
+    });
+    assert.equal(tax.status, "complete");
+    if (agi === 50000) {
+      assert.equal(tax.value.netIncomeTax, 932);
+      assert.equal(tax.value.netIncomeTax + lines.netIncomeTax + 3825, 8580);
+    }
+  }
+});
+
+test("Ohio combines medical and retirement answers before deciding whether to rank the owner", () => {
+  const s = household(home, {
+    wages: [99000],
+    adultAge: 50,
+    tenure: "owner",
+    entries: { annualMortgageInterest: 19998, annualUnreimbursedMedical: 200 },
+    overrides: { annualPropertyBill: 2000, cityEffectivePercentOfGross: 0, countyEffectivePercentOfGross: 0 },
+  });
+  const adult = s.filingUnit.adults[0];
+  Object.assign(adult, { legallyBlind: true, annualQualifyingPension: 1000 });
+  s.filingUnit.ohPriorLumpSumDistributionCredit = false;
+  missing(s, "ohMedicalPremiums");
+  assert.equal(calculateHousehold(s, data).results[0].tax.eligibleForRanking, false);
+  for (const [premium, retired, state, federal, annual] of golden.bounds.retirement) {
+    s.filingUnit.ohMedicalPremiums = {
+      withoutMedicareOrEmployerPlan: premium,
+      federalEligibleLine1: premium,
+      includedInOtherMedical: premium,
+      longTermCare: 0,
+    };
+    adult.ohRetirementIncome = retired;
+    const r = complete(s, data);
+    assert.deepEqual(
+      [r.tax("state-income"), r.tax("federal-income"), r.bar.tax.netYearlyTax],
+      [state, federal, annual],
+    );
+    delete adult.ohRetirementIncome;
+    assert.equal(complete(s, data).bar.tax.eligibleForRanking, true);
+  }
+  delete s.filingUnit.ohMedicalPremiums;
+  adult.ohRetirementIncome = 1000;
+  assert.equal(complete(s, data).bar.tax.netYearlyTax, 23233.5);
+});
+
+test("Ohio bounds a disability pension remainder without changing federal income", () => {
+  const s = single(50000);
+  s.filingUnit.ohPriorLumpSumDistributionCredit = false;
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, { annualQualifyingPension: 25000, disabilityLine1h: 24999, disabilityPayrollExempt: true });
+  for (const value of [undefined, 0, 1]) {
+    a.ohRetirementIncome = value;
+    const r = complete(s, data);
+    assert.equal(r.income.federal.adjustedGrossIncome, 75000);
+    assert.equal(r.income.stateReturn.bases[0].adjustedGrossIncome, 50001);
+    assert.equal(Number(r.bar.tax.netYearlyTax?.toFixed(2)), golden.bounds.remainder);
+  }
+  delete a.ohRetirementIncome;
+  // Even a one-dollar exemption can cross the state zero band.
+  a.grossAnnualWages = 28450;
+  missing(s, "ohRetirementIncome");
+  a.grossAnnualWages = 50000;
+  a.disabilityLine1h = 24499;
+  missing(s, "ohRetirementIncome");
+});
+
+test("Ohio prices all whole-dollar allocations of a single medical dollar at the tax cliff", () => {
+  const s = single(28452);
+  s.household.annualUnreimbursedMedical = 1;
+  for (const line of [undefined, 1, 2, 3, 4]) {
+    s.filingUnit.ohMedicalPremiums =
+      line === undefined
+        ? undefined
+        : {
+            withoutMedicareOrEmployerPlan: Number(line === 1),
+            federalEligibleLine1: Number(line === 1),
+            longTermCare: Number(line === 2),
+            federalEligibleLongTermCare: Number(line === 2),
+            includedInOtherMedical: Number(line < 3),
+            line3IncludedInOtherMedical: Number(line === 3),
+          };
+    const r = complete(s, data);
+    assert.equal(Number(r.bar.tax.netYearlyTax?.toFixed(2)), golden.bounds.cliff);
+  }
+  delete s.filingUnit.ohMedicalPremiums;
+  s.filingUnit.adults[0].grossAnnualWages--;
+  missing(s, "ohMedicalPremiums");
+});
+
+test("Filed line 1h precedes a stale ordinary pension on either spouse", () => {
+  for (const recipient of [0, 1]) {
+    const s = household(home, { status: "married-filing-jointly", wages: [50000, 0] });
+    const q = quantities(s, data);
+    assert.equal(q.workers.status, "complete");
+    const r = complete(s, data);
+    for (const [i, adult] of s.filingUnit.adults.entries())
+      Object.assign(adult, {
+        annualQualifyingPension: 25000,
+        disabilityLine1h: i === recipient ? 25000 : 0,
+        ohRetirementIncome: 0,
+      });
+    const lines = {
+      ...r.income.federal,
+      adjustedGrossIncome: 75000,
+      additionalLines: { federalIncomeWages: 50000, earnedIncome: 75000 },
+    };
+    const context: StateBaseInput = {
+      filingUnit: s.filingUnit,
+      workers: q.workers.value,
+      quantities: q,
+      jurisdictionInputs: r.bar.inputs,
+      data: ohio,
+      elections: r.income.elections,
+      pass: "final",
+      federalTaxSubtraction: 0,
+      federal: { pass: "final", lines },
+    };
+    const result: ReturnType<typeof calculateStateBase> = calculateStateBase(context, { federalData: year.federal });
+    assert.equal(result.status, "complete");
+    assert.equal(result.value[0].taxableIncome, 45700);
+  }
+});
+
+test("Ohio combines unsplit birthday pay with unanswered disability payroll treatment", () => {
+  const s = single(500, 18);
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, { annualQualifyingPension: 100, disabilityLine1h: 100, ohRetirementIncome: 0 });
+  missing(s, "ohAdultMunicipalWages");
+  a.disabilityPayrollExempt = true;
+  assert.equal(complete(s, data).bar.tax.eligibleForRanking, true);
+  delete a.disabilityPayrollExempt;
+  a.ohAdultMunicipalWages = 0;
+  assert.equal(complete(s, data).bar.tax.eligibleForRanking, true);
 });

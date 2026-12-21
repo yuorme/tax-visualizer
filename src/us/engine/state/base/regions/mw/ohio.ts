@@ -4,7 +4,12 @@ import {
   outsideWorkingAgeCoverage,
   type UsScenario,
 } from "../../../../../contracts/household.ts";
-import type { SharedHouseholdQuantities, WorkerWageBases } from "../../../../../contracts/stages.ts";
+import type {
+  FederalBaseForState,
+  SharedHouseholdQuantities,
+  StateContext,
+  WorkerWageBases,
+} from "../../../../../contracts/stages.ts";
 import type { Evidence, ResolvedInput } from "../../../../../contracts/values.ts";
 import type { JurisdictionData } from "../../../../../data/schema.ts";
 import { assumedSeniorResidence } from "../../../../../data/senior-residences.ts";
@@ -68,7 +73,48 @@ function classifiedPayrollPremiums(split: FilingUnit["ohMedicalPremiums"], payro
   return fromPayroll;
 }
 
-// Only the declared example supplies missing classification and history. Never overwrite personal answers.
+// In this model line 1h is the earned income above W-2 wages. It is already
+// included in AGI. A saved pension cannot supply income absent from filed lines.
+export function ohioFederalUnit(input: StateContext & { federal: FederalBaseForState }): FilingUnit {
+  const unit = input.filingUnit;
+  if (input.federalCareSource === "household" || !unit.adults.some(a => a.disabilityLine1h)) return unit;
+  const federal = input.federal.pass === "final" ? input.federal.lines : input.federal.linesBeforeIncomeTaxSalt;
+  const { federalIncomeWages, earnedIncome, schedule1Line8z } = federal.additionalLines;
+  const wages = federalIncomeWages ?? totalIncomeWages(input.workers);
+  let receipts = Math.max(
+    0,
+    decimalSum(federal.adjustedGrossIncome, -wages, -taxableBenefitTotal(unit), -(schedule1Line8z ?? 0)),
+  );
+  let disability = Math.min(
+    receipts,
+    earnedIncome === undefined ? receipts : Math.max(0, decimalSum(earnedIncome, -wages)),
+  );
+  // Reserve the filed disability payment before assigning any ordinary
+  // receipts. Otherwise a stale amount on the first spouse can absorb it.
+  const payments = unit.adults.map(a => {
+    const included = Math.min(disability, a.disabilityLine1h ?? 0);
+    disability = decimalSum(disability, -included);
+    receipts = decimalSum(receipts, -included);
+    return included;
+  });
+  return {
+    ...unit,
+    adults: unit.adults.map((a, i) => {
+      const included = payments[i];
+      const remaining = Math.min(receipts, decimalSum(a.annualQualifyingPension ?? 0, -included));
+      receipts = decimalSum(receipts, -remaining);
+      const pension = decimalSum(included, remaining);
+      return {
+        ...a,
+        annualQualifyingPension: pension,
+        disabilityLine1h: included,
+        ohRetirementIncome: a.ohRetirementIncome === undefined ? undefined : Math.min(a.ohRetirementIncome, remaining),
+      };
+    }),
+  };
+}
+
+// Only the declared example supplies missing classification and history.
 export function ohioFacts(unit: FilingUnit, launch?: boolean): FilingUnit {
   if (!launch && !unit.adults.some(a => a.disabilityLine1h)) return unit;
   return {
@@ -95,6 +141,7 @@ function residentLines(
   params: Fields,
   benefits: number,
   program: string,
+  exemptPensionIds?: readonly string[],
 ) {
   // For the senior private-pension model, line 2 eligibility changes credits only.
   // A separately identified survivor plan still needs confirmation of Ohio taxability.
@@ -128,7 +175,8 @@ function residentLines(
   const floor = Math.round(decimalProduct(Math.max(0, agi), number(params, "medical-floor", "fraction")));
   const medical = Math.round(line1) + Math.round(line2) + Math.max(0, line3 + line4 - floor);
   // Line 47 uses federal AGI. Lines 19–20 reduce Ohio AGI before its exemption and credit tests.
-  const subtractions = benefits + disability + medical;
+  const exempt = unit.adults.filter(a => exemptPensionIds?.includes(a.id));
+  const subtractions = benefits + disability + medical + Math.round(decimalSum(...exempt.map(ohioTaxablePension)));
   const magi = agi - subtractions;
   let exemptions = 0;
   if (magi < number(params, "exemption-disallowed-at", "USD/year")) {
@@ -183,13 +231,14 @@ export const ohioResident: StateBaseFormula = context => {
   }
   const benefits = Math.round(taxableBenefitTotal(input.filingUnit));
   const lines = residentLines(
-    ohioFacts(input.filingUnit, input.jurisdictionInputs.ordinaryPrivatePension),
+    ohioFacts(ohioFederalUnit(input), input.jurisdictionInputs.ordinaryPrivatePension),
     input.workers,
     input.quantities,
     income(context).adjustedGrossIncome,
     program.params,
     benefits,
     program.program,
+    input.jurisdictionInputs.ohExemptPensionIds,
   );
   return [
     base(context, number(program.params, "standard-deduction", "USD/year"), lines.exemptions, lines.subtractions),
@@ -202,6 +251,7 @@ export function ohioLocalReturn(
   quantities: SharedHouseholdQuantities,
   kind: "district" | "municipal",
   schedules = ohioSchedules,
+  exemptPensionIds?: readonly string[],
 ): ResolvedInput<"USD/year"> | undefined {
   if (data.jurisdiction !== "US-OH") return undefined;
   const overrides = data.jurisdiction === scenario.home ? scenario.homeOverrides : undefined;
@@ -266,6 +316,7 @@ export function ohioLocalReturn(
       params,
       Math.round(benefits),
       rule.program,
+      exemptPensionIds,
     );
     if (kind === "municipal" && rate === undefined) {
       const hill = indianHillBase(unit, magi, exemptions, params, data, schedules, used);

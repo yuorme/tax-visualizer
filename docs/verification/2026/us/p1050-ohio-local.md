@@ -145,7 +145,7 @@ giving $80 single and $130 joint. Weighting by 6,114 residents adds $0.04 and $0
 ## Disability pensions and the retirement election
 
 [R.C. 5747.01(A)(4)](../sources/p633-oh-medical-law.txt) removes federally included disability benefits.
-[Ohio Adm. Code 5703-7-08](https://codes.ohio.gov/ohio-administrative-code/rule-5703-7-08),
+[Ohio Adm. Code 5703-7-08](../sources/p1050-oh-disability.txt),
 [2025 line 42](../sources/p4-mw-oh-book.txt) and [draft 2026 line 45](../sources/p4-mw-oh-draft.txt)
 require a disability-conditioned plan. In this employer pension model, Form 1040 line 1h identifies
 payments before conversion to retirement. They are included in the pension once. Neither temporary sick
@@ -196,8 +196,10 @@ dependent exemptions. Keep explicit answers. Larger ranges retain the [local cov
 - At $50,000, payroll is $3,825 and federal tax $3,823 on the $33,925 midpoint. Ordinary $1 medical
   is under the $3,750 floor. State tax is $332 + 2.75% × ($50,000 − $2,150 − $26,050) = $931.50 → $932.
   Local numerators 1,188,921,334 and 7,677,973,469 give **$9,325.09** total. A fully deductible dollar
-  drops state tax to $931 and school to 1,188,387,218, giving **$9,324.04**. With $482 paid the two
-  fully deductible lines can round up to $483. At $483 paid, $482.50 and $0.50 can produce $484.
+  drops state tax to $931 and school to 1,188,387,218, giving **$9,324.04**. Blank answers vary over whole dollars.
+  At $483 paid the maximum is $483. The first material whole-dollar payment is $484. An explicitly
+  entered $482.50 and $0.50 split still rounds to $484. The previous blank $483 test incorrectly
+  required a gap from that fractional possibility. Its assumed ordinary total is now $9,325.09.
   Both deductions give $918 state and 7,677,961,241 municipal. School numerators 1,177,065,588 and
   1,176,955,920 give $9,310.09 and $9,310.08. The unrounded spreads are $14.9973 and $15.0065.
 - A $100,000 owner with $19,988 mortgage interest, $2,000 property tax, zero local rates and $650
@@ -209,6 +211,61 @@ dependent exemptions. Keep explicit answers. Larger ranges retain the [local cov
 - Combine $1,000 birthday wages at 1.4% with $100 medical and a 2% earned school rate. The municipal
   range is $14. Ordinary costs deduct $25 after the $75 floor, giving $19.50 → $20 school tax.
   Fully deductible premiums give $18. Together the $16 spread requires the missing answers.
+
+### Filed returns and joint uncertainty
+
+**Filed income controls the subtraction.** Apply the [statutory inclusion limit](../sources/p633-oh-medical-law.txt)
+before using a saved payment. In the supported model, subtract wages, taxable benefits and property-tax
+recovery from filed AGI to find the pension receipts available. The disability portion also cannot exceed
+filed earned income less W-2 wages. On a joint return reserve that portion before assigning ordinary pensions.
+
+For the single 40-year-old with $50,000 on all three federal lines, neither calculation leaves room for
+the saved $25,000. Taxable income is $50,000 − $2,150 = $47,850. Ohio charges $332 + 2.75% × $21,800
+= $931.50 → $932. With zero local rates, $3,823 federal and $3,825 payroll, the annual total is **$8,580**.
+The stale subtraction had left $22,600 taxable, $0 state and $7,648 total. Higher reported earnings alone
+cannot increase the deduction when AGI still equals wages. At $75,000 AGI with the same wages and earned
+income of $50,000, $60,000 or $75,000, subtract $0, $10,000 or $25,000 respectively before the same
+exemption. With $75,000 AGI and earnings on a joint return, the $25,000 disability payment and two
+$2,150 exemptions leave $45,700, regardless of which spouse has the stale ordinary pension.
+
+**Retirement and medical answers interact.** Re-elect with each combination. For a blind owner aged 50
+with $99,000 wages, $1,000 private pension, both prior elections No and zero local rates, federal AGI
+is $100,000. The $200 cost is below the $7,500 floor, so ordinary costs give no adjustment while eligible
+line 1 premiums reduce Ohio AGI dollar for dollar. Ohio tax before the retirement credit is
+round($332 + 2.75% × ($100,000 − premium − $1,900 − $26,050)). The [retirement tiers][retirement]
+give $0 or $25. Federal taxable income is $100,000 − $19,998 mortgage interest − $2,000 property
+tax − the state payment. The $75,675 and $75,725 midpoints give $11,361 and $11,372. Add $7,573.50
+payroll and the property bill to each return.
+
+| Premium | Retirement credit | Ohio | Federal taxable | Federal tax | Annual |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $0 | $0 | $2,313 | $75,689 | $11,361 | $23,247.50 |
+| $0 | $25 | $2,288 | $75,714 | $11,372 | $23,233.50 |
+| $200 | $0 | $2,308 | $75,694 | $11,361 | $23,242.50 |
+| $200 | $25 | $2,283 | $75,719 | $11,372 | $23,228.50 |
+
+Varying one answer gives $14 or $5. Together the **$19** range keeps the return incomplete and unranked
+under [#664](https://github.com/yuorme/tax-visualizer/issues/664) and [#420][local].
+Another combined check uses $500 wages at age 18 and $100 disability pay. Unknown payroll treatment
+moves payroll by $7.65. With all $600 of possible Box 5 pay after the birthday, municipal tax reaches
+92,627,517 / 11,900,510 = $7.7835. Together they can move tax by $15.4335.
+
+**Disability pension remainder.** At $50,000 wages, $25,000 pension and $24,999 payroll-exempt line 1h,
+Ohio AGI is $50,001 if the remainder is taxable and $50,000 if exempt. Assume taxable private retirement
+within tolerance. Neither $0 nor $1 earns a retirement credit. Both bases produce $932 state tax.
+At $47,850 or $47,851 traditional, $50,000 earned and $50,000 municipal wages, the local sum is
+(1,188,921,334 + 7,677,973,469) / 11,900,510. Federal taxable income remains $75,000 − $16,100 = $58,900.
+The midpoint gives $5,800 + 22% × ($58,925 − $50,400) = $7,675.50 → $7,676. Add $3,825 payroll for
+**$13,178.09**. At $28,450 wages a one-dollar remainder can cross the Ohio zero band. At $50,000 wages
+a $501 remainder can earn a $25 credit. Both still need classification.
+
+**Whole-dollar medical answers.** At $28,452 wages a $1 cost on line 1 or 2 deducts $1. On line 3
+or 4 the floor absorbs it. Subtract $2,400 to reach $26,051 or $26,052. Either gives $332 tax less
+the $20 exemption credit. Federal taxable income of $12,352 gives $1,238 at the $12,375 midpoint.
+Adding $2,176.578 payroll and (659,886,974 + 4,368,588,517) / 11,900,510 gives **$4,149.12**.
+At $28,451 the same choices straddle $26,050, so $0 versus $312 state tax requires the answer.
+
+[retirement]: ../sources/p414-oh-retirement-law.txt
 
 ## Household checks and previously missing expectations
 

@@ -471,6 +471,8 @@ export function priceSeniorElection(
   observeTotal?: (total: number) => void,
 ): Covered<ScoredElection> {
   if (data.jurisdiction === "US-MI" || data.jurisdiction === "US-OH") {
+    // Ohio household trials already include the retirement and bill alternatives.
+    if (inputs.midwestClaimBound) return price(inputs);
     const { common, changes } = claimBounds(
       scenario.filingUnit,
       inputs,

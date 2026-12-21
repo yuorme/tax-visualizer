@@ -1,6 +1,6 @@
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
-import { ohioExemptions, ohioFacts } from "../../../base/regions/mw/ohio.ts";
+import { ohioExemptions, ohioFacts, ohioFederalUnit } from "../../../base/regions/mw/ohio.ts";
 import { ohioTaxablePension } from "../../../base/regions/mw/ohio-local.ts";
 import { nonrefundableCareMatch } from "../../form-2441-match.ts";
 import { CoverageError, number, requiredCredit, rows } from "../../shared.ts";
@@ -16,7 +16,7 @@ function multiple(params: Fields, age: number) {
 
 function creditFacts(input: CreditInput) {
   const f = input.jurisdictionInputs;
-  const unit = ohioFacts(input.filingUnit, f.ordinaryPrivatePension);
+  const unit = ohioFacts(ohioFederalUnit(input), f.ordinaryPrivatePension);
   const prior = unit.ohPriorLumpSumRetirementCredit ?? f.ohPriorRetirementBound;
   const distribution = unit.ohPriorLumpSumDistributionCredit ?? f.ohPriorDistributionBound;
   // For unallocated joint history compare both recipients against each sole owner.
@@ -239,8 +239,13 @@ const annual: CreditRegistry = {
       if (magi >= number(params, "magi-below", "USD/year")) return { amount: 0 };
       const threshold = number(params, "minimum-earned-income-each", "USD/year");
       for (const worker of input.workers) {
-        const adult = input.filingUnit.adults.find(a => a.id === worker.workerId);
-        if (decimalSum(worker.federalIncomeWages, adult ? ohioTaxablePension(adult) : 0) < threshold)
+        const adult = ohioFederalUnit(input).adults.find(a => a.id === worker.workerId);
+        if (
+          decimalSum(
+            worker.federalIncomeWages,
+            adult && !input.jurisdictionInputs.ohExemptPensionIds?.includes(adult.id) ? ohioTaxablePension(adult) : 0,
+          ) < threshold
+        )
           return { amount: 0 };
       }
       const tier = rows(params.tiers, "tiers").find(

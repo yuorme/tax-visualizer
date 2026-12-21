@@ -1,0 +1,55 @@
+Title: Rule 5703-7-08 | Deduction of disability and survivorship benefits.
+URL: https://codes.ohio.gov/ohio-administrative-code/rule-5703-7-08
+Fetched: 2026-12-21
+SHA-256 of the original: 787359f32b7019fca72105c0c59d3ebca5a2b18e8272fd0da9ee7e1284dfb627
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+This website publishes administrative rules on their effective dates, as designated by the adopting state agencies, colleges, and universities.
+
+# Rule 5703-7-08 | Deduction of disability and survivorship benefits.
+
+Ohio Administrative Code
+/
+5703
+/
+Chapter 5703-7 | Income Tax
+[image: Previous]
+[image: Next]
+
+Effective:
+September 18, 2020
+Promulgated Under:
+Other
+PDF:
+Download Authenticated PDF
+
+(A) In accordance with division (A) of section 5747.01 of the Revised Code, a taxpayer may generally deduct, to the extent included in federal adjusted gross income, the amount of:
+
+(1) Disability benefits received pursuant to a disability plan if the benefit payment is conditioned on the disability of the covered individual; or
+
+(2) Survivor benefits received pursuant to a survivorship plan if the benefit payment is conditioned on the death of the covered individual.
+
+(B) In determining the eligibility of benefits for the deduction under division (A)(4) of section 5747.01 of the Revised Code, the terms of the plan, or the authority creating the plan, under which the benefits at issue are paid shall serve as the primary means of determining their character as disability or survivor benefits.
+
+(C) A taxpayer may not deduct, as disability benefits, any payments received under a plan if the payments are deemed as other than disability benefits, including:
+
+(1) Sick pay or similar temporary wage and salary continuation payments;
+
+(2) Payments that have converted from disability benefits to retirement benefits because the terms of the plan, or the authority creating the plan, reclassified the benefits based on the covered individual's attained age or any other reason; or
+
+(3) Payments authorized to be paid without the disability of the covered individual as a pre-condition.
+
+(D) A taxpayer may not deduct, as survivorship benefits, any payments received under a plan if the payments are deemed as other than survivor benefit payments or are authorized to be paid without the death of the covered individual as a pre-condition.
+
+Last updated November 19, 2025 at 11:49 AM
+
+## Supplemental Information
+
+Authorized By: 5703.05
+Amplifies: 5747.01(A)
+Five Year Review Date: 10/7/2030
+Prior Effective Dates: 11/24/1975, 10/9/2015
+
+[image: Previous]
+[image: Next]
