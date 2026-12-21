@@ -2215,36 +2215,39 @@ export function fieldsFor(
           "Enter the full-year rental certificate amount from Part 3 line 15, or zero if ineligible.",
         );
     }
-    if (includes("US-NM") && adults.some(a => outsideWorkingAgeCoverage(a) || a.annualQualifyingPension)) {
-      numeric(
-        "nmPensionBasis",
-        "New Mexico untaxed pension receipts (USD)",
-        "money",
-        unit.nmPitRc?.pensionBasis,
-        undefined,
-        v => {
-          if (v !== undefined) {
-            unit.nmPitRc ??= {};
-            unit.nmPitRc.pensionBasis = v;
-          } else if (unit.nmPitRc) delete unit.nmPitRc.pensionBasis;
-        },
-        "For PIT-RC line 5 enter both spouses’ gross pension and annuity receipts less the taxable pensions entered under Retirement. Include wholly untaxed pensions. Enter zero if there are no untaxed receipts. Exclude separately reported Social Security and railroad equivalent benefits.",
-      );
-      numeric(
-        "nmPitRcIncome",
-        "Other New Mexico PIT-RC household income (USD)",
-        "money",
-        unit.nmPitRc?.additionalHouseholdIncome,
-        undefined,
-        v => {
-          if (v !== undefined) {
-            unit.nmPitRc ??= {};
-            unit.nmPitRc.additionalHouseholdIncome = v;
-          } else if (unit.nmPitRc) delete unit.nmPitRc.additionalHouseholdIncome;
-        },
-        "Enter zero to confirm no other income. Exclude wages, pension amounts entered separately, gross Social Security, railroad benefits and dependent care benefits.",
-      );
-      if (s.tenure === "renter")
+    if (includes("US-NM")) {
+      const seniorOrPension = adults.some(a => outsideWorkingAgeCoverage(a) || a.annualQualifyingPension);
+      if (seniorOrPension)
+        numeric(
+          "nmPensionBasis",
+          "New Mexico untaxed pension receipts (USD)",
+          "money",
+          unit.nmPitRc?.pensionBasis,
+          undefined,
+          v => {
+            if (v !== undefined) {
+              unit.nmPitRc ??= {};
+              unit.nmPitRc.pensionBasis = v;
+            } else if (unit.nmPitRc) delete unit.nmPitRc.pensionBasis;
+          },
+          "For PIT-RC line 5 enter both spouses’ gross pension and annuity receipts less the taxable pensions entered under Retirement. Include wholly untaxed pensions. Enter zero if there are no untaxed receipts. Exclude separately reported Social Security and railroad equivalent benefits.",
+        );
+      if (seniorOrPension || s.tenure === "owner")
+        numeric(
+          "nmPitRcIncome",
+          "Other New Mexico PIT-RC household income (USD)",
+          "money",
+          unit.nmPitRc?.additionalHouseholdIncome,
+          undefined,
+          v => {
+            if (v !== undefined) {
+              unit.nmPitRc ??= {};
+              unit.nmPitRc.additionalHouseholdIncome = v;
+            } else if (unit.nmPitRc) delete unit.nmPitRc.additionalHouseholdIncome;
+          },
+          "Enter zero to confirm no other income. Exclude wages, pension amounts entered separately, gross Social Security, railroad benefits and dependent care benefits.",
+        );
+      if (seniorOrPension && s.tenure === "renter")
         numeric(
           "nmPitRcRent",
           "New Mexico PIT-RC annual rent (USD)",
@@ -2254,7 +2257,7 @@ export function fieldsFor(
           v => setOptional(unit, "nmPitRcRent", v),
           "Enter qualifying annual rent including government subsidies. Enter zero for ineligible housing.",
         );
-      if (s.tenure === "owner")
+      if (seniorOrPension && s.tenure === "owner")
         numeric(
           "nmLotRent",
           "New Mexico qualifying annual lot rent (USD)",

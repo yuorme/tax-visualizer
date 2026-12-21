@@ -398,7 +398,11 @@ function withheld(s: UsScenario, path: string) {
   for (const stage of [bar.incomeTax, credits(filedInput(s))]) {
     assert.equal(stage.status, "incomplete");
     assert.ok(
-      stage.gaps.some(g => g.path === path && g.reason.includes("/issues/914")),
+      stage.gaps.some(
+        g =>
+          g.path === path &&
+          (path === "nmRebateCounty" ? !g.reason.includes("/issues/914") : g.reason.includes("/issues/914")),
+      ),
       JSON.stringify(stage.gaps),
     );
   }

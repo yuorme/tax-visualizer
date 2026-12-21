@@ -275,10 +275,7 @@ export const housingCredits: CreditRegistry = {
     }
     if (!input.jurisdictionInputs.nmPitRcTrial && rebate > materiality.annualTaxUsd) {
       if (eligible === undefined)
-        throw new CoverageError(
-          "nmRebateCounty",
-          "Identify the county for PIT-RC section 4. See https://github.com/yuorme/tax-visualizer/issues/914.",
-        );
+        throw new CoverageError("nmRebateCounty", "Identify the county for PIT-RC section 4.");
       confirmPitRcReceipts(unit);
     }
     return { amount: eligible ? rebate : 0 };
