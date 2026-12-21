@@ -35,7 +35,21 @@ function fixture(t: TestContext) {
   write("docs/remove.md", "old documentation\n");
   const base = commit();
   const outputFile = path.join(root, "output.txt");
-  const publishes = () => fs.readFileSync(outputFile, "utf8").endsWith("publish=true\n");
+  let lastBrowser = { decision: "", reason: "" };
+  const readOutputs = () =>
+    Object.fromEntries(
+      fs
+        .readFileSync(outputFile, "utf8")
+        .split("\n")
+        .filter(Boolean)
+        .map(line => {
+          const index = line.indexOf("=");
+          assert.ok(index > 0, line);
+          return [line.slice(0, index), line.slice(index + 1)];
+        }),
+    );
+  const publishes = () => readOutputs().publish === "true";
+  const browser = () => lastBrowser;
   const run = (args: string[], eventName?: string, event?: unknown, cwd = repo, env: NodeJS.ProcessEnv = {}) => {
     const eventFile = path.join(root, "event.json");
     fs.writeFileSync(eventFile, typeof event === "string" ? event : JSON.stringify(event ?? {}));
@@ -53,16 +67,25 @@ function fixture(t: TestContext) {
     });
     assert.ifError(result.error);
     assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /^scope=(docs|us|ca|shared)\n$/);
+    const match = result.stdout.match(/^scope=(docs|us|ca|shared)\nbrowser=(run|skip)\nbrowser_reason=([^\r\n]+)\n$/);
+    assert.ok(match, `unexpected check-scope stdout: ${JSON.stringify(result.stdout)}`);
+    const [, scope, decision, reason] = match;
+    lastBrowser = { decision, reason };
     if (args[0] === "--event") {
-      assert.equal(fs.readFileSync(outputFile, "utf8"), `${result.stdout}publish=${publishes()}\n`);
+      const outputs = readOutputs();
+      assert.deepEqual(outputs, {
+        scope,
+        publish: String(publishes()),
+        browser: decision,
+        browser_reason: reason,
+      });
     }
-    return result.stdout.trim().slice("scope=".length);
+    return scope;
   };
   const pr = (baseSha = base, headSha = git("rev-parse", "HEAD")) =>
     run(["--event"], "pull_request", { pull_request: { base: { sha: baseSha }, head: { sha: headSha } } });
   const push = (before = base, after = git("rev-parse", "HEAD")) => run(["--event"], "push", { before, after });
-  return { repo, git, write, commit, base, run, pr, push, publishes };
+  return { repo, git, write, commit, base, run, pr, push, publishes, browser };
 }
 
 test("a Canadian results change runs the P2 adapter and build tests locally and in CI shards", t => {
@@ -279,7 +302,11 @@ test("the automatic check dispatches each scope and propagates the selected comm
       env: { ...process.env, npm_execpath: npm },
     });
     assert.equal(result.status, scope === "docs" ? 0 : 12, result.stderr);
-    assert.equal(result.stdout, `scope=${scope}\n${output}\n`, files.join(", "));
+    const lines = result.stdout.split("\n");
+    assert.equal(lines[0], `scope=${scope}`, files.join(", "));
+    assert.match(lines[1], /^browser=(run|skip)$/, files.join(", "));
+    assert.match(lines[2], /^browser_reason=.+$/, files.join(", "));
+    assert.equal(lines.slice(3).join("\n"), `${output}\n`, files.join(", "));
     for (const file of files) fs.unlinkSync(path.join(f.repo, file));
   }
 });
@@ -608,7 +635,7 @@ interface Job {
   name?: string;
   needs?: string | string[];
   if?: Step["if"];
-  outputs?: { scope: string; publish?: string };
+  outputs?: { scope: string; publish?: string; browser?: string; browser_reason?: string };
   env?: Record<string, string>;
   permissions?: Record<string, string>;
   environment?: { name: string; url: string };
@@ -1145,4 +1172,203 @@ test("the required check reports and requires exactly the successful jobs for th
       }
     }
   }
+});
+
+test("browser selection reports skip only for provably non-browser PR changes and always runs on main", t => {
+  const skipCases: [string, string[], RegExp][] = [
+    ["golden JSON snapshot only", ["tests/golden/2026.json"], /golden-data.*TODO:/],
+    [
+      "verification docs and source captures only",
+      [["docs", "verification", "2026", "us", "p730.md"].join("/"), usCapture],
+      /verification-docs.*TODO:/,
+    ],
+    ["Markdown docs only", ["README.md", "docs/SCOPE.md"], /docs.*TODO:/],
+    [
+      "snapshot plus verification docs",
+      ["tests/golden/regional-carbon.json", usCapture],
+      /golden-data, verification-docs.*TODO:/,
+    ],
+  ];
+  for (const [label, files, reasonPattern] of skipCases) {
+    const f = fixture(t);
+    for (const file of files) f.write(file);
+    f.run([f.base, "HEAD"]);
+    assert.equal(f.browser().decision, "skip", `${label} (local)`);
+    assert.match(f.browser().reason, reasonPattern, `${label} (local reason)`);
+    f.commit();
+    f.pr();
+    assert.equal(f.browser().decision, "skip", `${label} (PR)`);
+    assert.match(f.browser().reason, reasonPattern, `${label} (PR reason)`);
+    f.push();
+    assert.equal(f.browser().decision, "run", `${label} (main push must always run)`);
+    assert.match(f.browser().reason, /main push always runs all browser jobs/, `${label} (main push reason)`);
+  }
+});
+
+test("browser selection runs for country-link inventory inputs by name or content", t => {
+  const verification = ["docs", "verification"].join("/");
+  // Construct the import so the planner does not discover this test itself as a browser spec.
+  const loadBrowser = ["import", '"playwright";'].join(" ");
+  for (const [file, content] of [
+    ["tests/invariants.test.ts", "export {};"],
+    ["tests/reference/us/2026.test.ts", "export {};"],
+    ["tests/us/probe.test.ts", loadBrowser],
+    ["tests/us/browser/probe.test.ts", "export {};"],
+    [`${verification}/138-senior-credit-rules/calculate.mjs`, loadBrowser],
+    [`${verification}/probe.spec.mjs`, "export {};"],
+    [`${verification}/probe.CTS`, loadBrowser],
+    [`${verification}/.probe`, loadBrowser],
+    ["docs/nested/.md", loadBrowser],
+  ]) {
+    const f = fixture(t);
+    f.write(file, content);
+    f.commit();
+    f.pr();
+    assert.equal(f.browser().decision, "run", file);
+  }
+});
+
+test("browser selection fails safe to run on src, data, build, browser harness, unknown paths and renames", t => {
+  const runCases: [string, string, RegExp][] = [
+    ["src engine change", "src/engine/compute.ts", /^src: src\/engine\/compute\.ts$/],
+    ["src US change", "src/us/engine/federal.ts", /^src: src\/us\/engine\/federal\.ts$/],
+    ["src UI change", "src/ui/app.ts", /^src: src\/ui\/app\.ts$/],
+    ["CA data change", "data/years/2026/federal.yaml", /^data: data\/years\/2026\/federal\.yaml$/],
+    ["CPI data change", "data/cpi.yaml", /^data: data\/cpi\.yaml$/],
+    ["US data change", "data/us/2026/west/CA.yaml", /^data: data\/us\/2026\/west\/CA\.yaml$/],
+    ["asset change", "assets/flags/ca.png", /^assets: assets\/flags\/ca\.png$/],
+    ["build script change", "scripts/build.ts", /^build-config: scripts\/build\.ts$/],
+    ["package.json change", "package.json", /^build-config: package\.json$/],
+    ["lockfile change", "package-lock.json", /^build-config: package-lock\.json$/],
+    ["e2e Node test", "tests/e2e/probe.test.ts", /^browser-harness: tests\/e2e\/probe\.test\.ts$/],
+    ["golden package metadata", "tests/golden/package.json", /^unknown: tests\/golden\/package\.json$/],
+    ["unknown golden JSON", "tests/golden/new.json", /^unknown: tests\/golden\/new\.json$/],
+    ["e2e spec change", "tests/e2e/smoke.mjs", /^browser-harness: tests\/e2e\/smoke\.mjs$/],
+    [
+      "US browser spec change",
+      "tests/us/p9b/edit-household.mjs",
+      /^browser-harness: tests\/us\/p9b\/edit-household\.mjs$/,
+    ],
+    [
+      "browser fixture JSON change",
+      "tests/us/p8b/households.json",
+      /^browser-harness: tests\/us\/p8b\/households\.json$/,
+    ],
+    ["golden adapter imported by e2e", "tests/golden/adapter.ts", /^browser-harness: tests\/golden\/adapter\.ts$/],
+    ["e2e shard planner change", "scripts/e2e-shards.ts", /^browser-harness: scripts\/e2e-shards\.ts$/],
+    ["CI workflow change", ".github/workflows/ci.yml", /^browser-harness: \.github\/workflows\/ci\.yml$/],
+    ["check-scope script change", "scripts/check-scope.mjs", /^browser-harness: scripts\/check-scope\.mjs$/],
+    ["unknown top-level path", "unknown/path", /^unknown: unknown\/path$/],
+    ["unknown script path", "scripts/new.mjs", /^unknown: scripts\/new\.mjs$/],
+    ["unknown non-test fixture under tests/us", "tests/us/sub/input.yaml", /^unknown: tests\/us\/sub\/input\.yaml$/],
+    ["newline-injected filename", "docs/looks.md\ncode.ts", /^unknown: "docs\/looks\.md\\ncode\.ts"$/],
+  ];
+  for (const [label, file, reasonPattern] of runCases) {
+    const f = fixture(t);
+    // Combine with a safe document so a single browser-relevant or unknown file must still force run.
+    f.write("README.md");
+    f.write(file);
+    f.run([f.base, "HEAD"]);
+    assert.equal(f.browser().decision, "run", `${label} (local)`);
+    assert.match(f.browser().reason, reasonPattern, `${label} (local reason)`);
+    f.commit();
+    f.pr();
+    assert.equal(f.browser().decision, "run", `${label} (PR)`);
+    assert.match(f.browser().reason, reasonPattern, `${label} (PR reason)`);
+  }
+
+  // Renaming a browser-relevant file into a verification doc still reports run.
+  const f = fixture(t);
+  const renamed = ["docs", "verification", "app.txt"].join("/");
+  fs.mkdirSync(path.dirname(path.join(f.repo, renamed)), { recursive: true });
+  f.git("mv", "src/app.ts", renamed);
+  f.commit();
+  f.pr();
+  assert.equal(f.browser().decision, "run");
+  assert.match(f.browser().reason, /^src: src\/app\.ts$/);
+});
+
+test("browser selection fails safe to run when the baseline or event is missing or invalid", t => {
+  const f = fixture(t);
+  // Empty diff (base === head)
+  f.pr();
+  assert.equal(f.browser().decision, "run");
+  assert.match(f.browser().reason, /no changed paths detected/);
+
+  // Missing local base ref
+  f.run(["missing-base", "HEAD"]);
+  assert.equal(f.browser().decision, "run");
+  assert.match(f.browser().reason, /missing or invalid baseline/);
+
+  // Missing PR event commit IDs, unreachable base SHA, malformed JSON, unsupported event
+  f.run(["--event"], "pull_request", {});
+  assert.equal(f.browser().decision, "run");
+  assert.match(f.browser().reason, /missing or invalid baseline: Missing event commit IDs/);
+
+  f.pr("f".repeat(40));
+  assert.equal(f.browser().decision, "run");
+  assert.match(f.browser().reason, /missing or invalid baseline/);
+
+  f.run(["--event"], "pull_request", "{");
+  assert.equal(f.browser().decision, "run");
+  assert.match(f.browser().reason, /missing or invalid baseline/);
+
+  f.run(["--event"], "workflow_dispatch", {});
+  assert.equal(f.browser().decision, "run");
+  assert.match(f.browser().reason, /missing or invalid baseline: Unsupported event/);
+
+  // Unrelated histories have no merge base
+  f.git("checkout", "--orphan", "unrelated");
+  f.git("rm", "-rf", ".");
+  f.write("tests/invariants.test.ts");
+  f.commit();
+  f.pr();
+  assert.equal(f.browser().decision, "run");
+  assert.match(f.browser().reason, /missing or invalid baseline/);
+});
+
+test("CI reports browser selection to the job summary in reporting-only mode without skipping browser jobs", t => {
+  const { scope } = ci.jobs;
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression, not JavaScript interpolation.
+  assert.equal(scope.outputs?.browser, "${{ steps.scope.outputs.browser }}");
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression, not JavaScript interpolation.
+  assert.equal(scope.outputs?.browser_reason, "${{ steps.scope.outputs.browser_reason }}");
+  const reportStep = scope.steps.find(step => step.id === "browser-report");
+  assert.ok(reportStep?.run, "scope job must include the browser-report step");
+  assert.equal(reportStep.env?.SCOPE, scope.outputs?.scope);
+  assert.equal(reportStep.env?.BROWSER, scope.outputs?.browser);
+  assert.equal(reportStep.env?.BROWSER_REASON, scope.outputs?.browser_reason);
+  // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression, not JavaScript interpolation.
+  assert.equal(reportStep.env?.EVENT_NAME, "${{ github.event_name }}");
+  assert.equal(reportStep.if, undefined, "browser-report must run unconditionally in scope");
+  assert.equal(reportStep["continue-on-error"], undefined);
+
+  // Confirm no browser job references the browser-selection output in reporting-only mode.
+  for (const jobId of [...e2eFeatureJobs, ...e2eBrowserJobs]) {
+    assert.ok(!String(ci.jobs[jobId].if ?? "").includes("browser"), `${jobId} must not skip in reporting-only mode`);
+  }
+
+  // Execute the reporting step and verify it writes the decision, reasons, and artifact TODO to GITHUB_STEP_SUMMARY.
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tax-browser-report-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const summaryFile = path.join(dir, "summary.md");
+  const result = spawnSync("bash", ["-e", "-o", "pipefail", "-c", reportStep.run], {
+    env: {
+      ...process.env,
+      GITHUB_STEP_SUMMARY: summaryFile,
+      EVENT_NAME: "pull_request",
+      SCOPE: "ca",
+      BROWSER: "skip",
+      BROWSER_REASON:
+        "only non-browser paths changed (golden-data); TODO: byte-identical artifact baseline check not yet implemented",
+    },
+    encoding: "utf8",
+  });
+  assert.ifError(result.error);
+  assert.equal(result.status, 0, result.stderr);
+  const summary = fs.readFileSync(summaryFile, "utf8");
+  assert.match(summary, /Browser selection \(reporting-only\)/);
+  assert.match(summary, /\*\*Decision:\*\* `skip`/);
+  assert.match(summary, /\*\*Reasons:\*\* only non-browser paths changed \(golden-data\)/);
+  assert.match(summary, /\*\*Artifact baseline check:\*\* TODO/);
 });
