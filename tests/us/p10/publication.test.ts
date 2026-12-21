@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readEvidence, withFacts } from "../../../scripts/us/acceptance/scope.ts";
 import { editorBlockers, editorSource, withoutComments } from "../../../scripts/us/verify-publication/editor.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
@@ -147,7 +146,7 @@ test("the status file lists all 51 jurisdictions, links every blocker and record
     assert.ok(blocker.issues.length, `${blocker.check} ${blocker.path} links no issue`);
   assert.equal(launch.acceptance.issue, 736);
   const approved =
-    "AK AR AZ CA CO CT DE FL GA HI IA ID IL IN KS KY LA MA MD MI MN MO MS MT NC ND NE NJ NV NY RI SC SD TN TX UT VA VT WA WV WY"
+    "AK AL AR AZ CA CO CT DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NJ NV NY RI SC SD TN TX UT VA VT WA WV WY"
       .split(" ")
       .map(state => `US-${state}`);
   assert.deepEqual([...launch.acceptance.verifiedJurisdictions].sort(), approved);
@@ -372,14 +371,12 @@ test("the income election's gaps are kept, and a line waiting for it names the e
 });
 
 test("the four Maine provider statements resolve care in both views and blanks still block them", () => {
-  const staged = withFacts(launch, readEvidence("ME"));
-  assert.deepEqual(checkJurisdiction(data, staged, "US-ME").findings, []);
+  assert.deepEqual(checkJurisdiction(data, launch, "US-ME").findings, []);
   for (const [id, regular] of [
     ["hoh-child-care", 6000],
     ["mfj-child-care", 12000],
   ] as const) {
-    const care = staged.profiles.find(p => p.id === id);
-    assert.ok(care);
+    const care = profile(id);
     for (const tenure of care.tenures) {
       const { filingUnit } = profileScenario(care, tenure, "US-ME");
       assert.ok(filingUnit.dependentCare?.persons.length);

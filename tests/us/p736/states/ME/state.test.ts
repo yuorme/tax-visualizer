@@ -233,7 +233,7 @@ test("ME uses four new provider statements and retains every signed raw discrepa
     /missing attribution ME\/hoh-one-child\/owner aligned/,
   );
   checkProbe(evidence.probes);
-  assert.equal(summary(staged).publication, "withheld");
+  assert.equal(summary(staged).publication, "published");
   const { cases: count, pass, incomplete, otherBlockers, rawMismatch, worst } = summary(staged);
   assert.deepEqual([count, pass, incomplete, otherBlockers, rawMismatch], [30, 30, 0, 0, 14]);
   assert.equal(worst?.id, "ME/mfj-no-children/owner");

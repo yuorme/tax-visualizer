@@ -5,15 +5,8 @@ year: 2026
 launchBlockers: []
 jurisdictions:
   US-AL:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-AL (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-AK:
     status: published
     blockers: []
@@ -88,25 +81,8 @@ jurisdictions:
     status: published
     blockers: []
   US-ME:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-ME (#736).
-        profiles:
-          - every launch profile
-      - check: complete
-        path: me-child-dependent-care
-        issues:
-          - 700
-        reason: The Maine care credit before the tax limit is $260 to $519. Enter the Star 5 provider expenses. See https://github.com/yuorme/tax-visualizer/issues/700.
-        profiles:
-          - hoh-child-care/owner
-          - hoh-child-care/renter
-          - mfj-child-care/owner
-          - mfj-child-care/renter
+    status: published
+    blockers: []
   US-MD:
     status: published
     blockers: []

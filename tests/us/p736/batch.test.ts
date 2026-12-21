@@ -134,10 +134,10 @@ for (const state of submitted()) {
   });
 }
 
-test("wave 3 stages only AL and ME and preserves every control observation", () => {
+test("wave 3 publishes AL and ME with the reviewed rows and preserves every control observation", () => {
   const states = new Set(["AL", "ME"]);
-  const launch = withFacts(ctx.launch, readEvidence("ME"));
-  launch.acceptance.verifiedJurisdictions.push("US-AL", "US-ME");
+  const { launch } = ctx;
+  assert.deepEqual(launch, withFacts(launch, readEvidence("ME")));
   const runs = [...activeComparisons(launch, states, ctx.base, undefined, ctx.data)];
   assert.deepEqual([...evidencedJurisdictions(launch, runs)].sort(), ["US-AL", "US-ME"]);
   const ledger = report(runs, ctx.previous, states);
@@ -147,6 +147,7 @@ test("wave 3 stages only AL and ME and preserves every control observation", () 
   const changed = [];
   for (const { id, state, digest } of runs) {
     const row = required(staged.get(id));
+    assert.deepEqual(ctx.previous.get(id), row, id);
     assert.equal(row.acceptance, "pass", id);
     const before = required(controls.previous.get(id));
     for (const field of Object.keys(row))

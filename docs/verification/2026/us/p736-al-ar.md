@@ -1,9 +1,9 @@
 # Alabama and Arkansas launch returns, 2026
 
-**Alabama qualifies for [wave 3](p736.md#wave-3-evidence).** All 30 returns and 58 edits pass.
+**Alabama published in [wave 3](p736.md#wave-3-evidence).** All 30 returns and 58 edits pass.
 The [review](https://github.com/yuorme/tax-visualizer/pull/1034#issuecomment-7883358963)
 bounds both traditional deferral edits, including Tuskegee's outstanding wage definitions under
-[#1006][bases]. The [#736 integrator][batch] stages the [#902][issue] evidence for activation.
+[#1006][bases]. [#736][batch] includes the [#902][issue] evidence in the live ledger.
 Arkansas published in [wave 1](p736.md).
 
 | State | Complete | Unedited preview passes | Raw mismatches | Worst annual USD, app minus expected | Key | Other automated blockers |
