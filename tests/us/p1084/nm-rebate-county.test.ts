@@ -28,6 +28,113 @@ function nmColumn(estimate: TopicEstimate, besideNj: boolean) {
   return column.tax;
 }
 
+function owner(home: UsScenario["home"] = "US-NM") {
+  const s = changeHome(defaultUsScenario(), home);
+  s.filingUnit.adults[0].grossAnnualWages = 19000;
+  applyTopicPending(
+    "Household",
+    s,
+    viewSchema.parse({ destination: home === "US-NJ" ? "US-NM" : undefined }),
+    new Map([
+      ["premium-1", "0"],
+      ["nmCoveredQuarters-1", "4"],
+    ]),
+  );
+  return s;
+}
+
+function countyVisible(scenario: UsScenario, view = viewSchema.parse({})) {
+  const estimate = topicEstimate({ scenario, destination: view.destination }, data);
+  return fieldsFor("Home", scenario, view, estimate).some(f => f.id === "nmRebateCounty");
+}
+
+test("RC-7 Los Alamos example applies the rebate once when the owner enters the bill after choosing Yes", () => {
+  const scenario = owner();
+  const view = viewSchema.parse({ advanced: ["Home"] });
+  const edit = (key: string, value: string) => applyTopicPending("Home", scenario, view, new Map([[key, value]]));
+  const total = () => nmColumn(topicEstimate({ scenario }, data), false).netYearlyTax?.toFixed(4);
+  edit("nmPitRcIncome", "0");
+  edit("nmRebateCounty", "true");
+  edit("annualPropertyBill", "800");
+  // RC-7 Table 3 and lines 18a–c. $800 × 45% = $360, limited to $350.
+  assert.equal(total(), "2845.6552");
+  edit("nmRebateCounty", "false");
+  assert.equal(total(), "3195.6552");
+  edit("nmRebateCounty", "true");
+  edit("relief", "true");
+  assert.equal(total(), "3195.6552");
+  assert.equal(countyVisible(scenario), false);
+  edit("annualPropertyBill", "801");
+  assert.equal(scenario.homeOverrides?.propertyReliefAlreadyIncluded, true);
+  edit("relief", "");
+  assert.equal(total(), "2846.6552");
+  assert.ok(countyVisible(scenario));
+});
+
+test("A senior enters the bill after valuation relief and can still claim line 18c", () => {
+  const scenario = owner();
+  scenario.filingUnit.adults[0].age = 65;
+  const view = viewSchema.parse({});
+  applyTopicPending(
+    "Home",
+    scenario,
+    view,
+    new Map([
+      ["annualPropertyBill", "800"],
+      ["nmPensionBasis", "0"],
+      ["nmPitRcIncome", "0"],
+    ]),
+  );
+  assert.equal(scenario.homeOverrides?.propertyReliefAlreadyIncluded, undefined);
+  assert.ok(countyVisible(scenario));
+  applyTopicPending("Home", scenario, view, new Map([["relief", "true"]]));
+  assert.ok(countyVisible(scenario));
+});
+
+test("The county question follows Section 125 wages and excludes a claimable filer", () => {
+  const scenario = owner();
+  const adult = scenario.filingUnit.adults[0];
+  adult.grossAnnualWages = 24001;
+  adult.annualHealthPremium = 1;
+  adult.healthPremiumTreatment = "after-tax";
+  assert.equal(countyVisible(scenario), false);
+  adult.healthPremiumTreatment = "section125";
+  assert.ok(countyVisible(scenario));
+  adult.claimableAsDependent = true;
+  assert.equal(countyVisible(scenario), false);
+});
+
+test("A small line 18c award remains editable even when the engine can assume no claim", () => {
+  const scenario = owner();
+  const view = viewSchema.parse({});
+  const edit = (key: string, value: string) => applyTopicPending("Home", scenario, view, new Map([[key, value]]));
+  edit("nmPitRcIncome", "5000");
+  // At $24,000, $1 × 35% rounds to zero and $2 × 35% rounds to $1.
+  edit("annualPropertyBill", "1");
+  assert.equal(countyVisible(scenario), false);
+  edit("annualPropertyBill", "2");
+  assert.ok(countyVisible(scenario));
+  const before = nmColumn(topicEstimate({ scenario }, data), false);
+  assert.equal(before.status, "complete");
+  edit("nmRebateCounty", "true");
+  const after = nmColumn(topicEstimate({ scenario }, data), false);
+  assert.equal(after.status, "complete");
+  assert.equal((before.netYearlyTax - after.netYearlyTax).toFixed(4), "1.0000");
+});
+
+test("Choosing Yes before entering PIT-RC receipts prompts for other income, including zero", () => {
+  const scenario = owner();
+  applyTopicPending("Home", scenario, viewSchema.parse({}), new Map([["nmRebateCounty", "true"]]));
+  const tax = nmColumn(topicEstimate({ scenario }, data), false);
+  assert.equal(tax.status, "incomplete");
+  const gap = tax.gaps.find(
+    g => g.path === "nmPitRc.additionalHouseholdIncome" || g.reason.includes("nmPitRc.additionalHouseholdIncome"),
+  );
+  assert.ok(gap, JSON.stringify(tax.gaps));
+  assert.match(gap.reason, /other PIT-RC household income, including zero/i);
+  assert.doesNotMatch(gap.reason, /914/);
+});
+
 for (const besideNj of [false, true]) {
   const home: UsScenario["home"] = besideNj ? "US-NJ" : "US-NM";
   const view = viewSchema.parse({
@@ -35,6 +142,29 @@ for (const besideNj of [false, true]) {
     advanced: ["Household", "Home", "Dependent care"],
   });
   const label = besideNj ? "beside NJ" : "at home";
+
+  test(`NM county choice tracks modified income and the NM bill (${label})`, () => {
+    const scenario = owner(home);
+    const edit = (key: string, value: string) => applyTopicPending("Home", scenario, view, new Map([[key, value]]));
+    const visible = () => countyVisible(scenario, view);
+    edit("annualPropertyBill", besideNj ? "0" : "800");
+    edit("nmPitRcIncome", "5000");
+    assert.ok(visible());
+    for (const answer of ["false", "true"]) {
+      edit("nmRebateCounty", answer);
+      assert.ok(visible());
+      edit("nmPitRcIncome", "5001");
+      assert.equal(visible(), false);
+      edit("nmPitRcIncome", "5000");
+      assert.ok(visible());
+    }
+    edit("homeValue", "0");
+    if (!besideNj) {
+      assert.ok(visible());
+      edit("annualPropertyBill", "0");
+    }
+    assert.equal(visible(), false);
+  });
 
   for (const profileId of eitcIds) {
     test(`${profileId} NM owner (${label}) answers nmRebateCounty via Home editor`, () => {
@@ -53,11 +183,12 @@ for (const besideNj of [false, true]) {
       );
 
       // Before answering nmRebateCounty, the county choice is offered in Home and NM withholds a total without #914.
-      const homeFields = fieldsFor("Home", scenario, view);
+      const estimate = topicEstimate({ scenario, destination: view.destination }, data);
+      const homeFields = fieldsFor("Home", scenario, view, estimate);
       assert.ok(homeFields.some(f => f.id === "nmRebateCounty"));
       assert.ok(homeFields.some(f => f.id === "nmPitRcIncome"));
 
-      const before = nmColumn(topicEstimate({ scenario, destination: view.destination }, data), besideNj);
+      const before = nmColumn(estimate, besideNj);
       assert.equal(before.status, "incomplete");
       assert.equal(before.netYearlyTax, null);
       assert.ok(

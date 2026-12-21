@@ -397,14 +397,18 @@ function withheld(s: UsScenario, path: string) {
   assert.equal(bar.tax.netYearlyTax, null);
   for (const stage of [bar.incomeTax, credits(filedInput(s))]) {
     assert.equal(stage.status, "incomplete");
-    assert.ok(
-      stage.gaps.some(
-        g =>
-          g.path === path &&
-          (path === "nmRebateCounty" ? !g.reason.includes("/issues/914") : g.reason.includes("/issues/914")),
-      ),
-      JSON.stringify(stage.gaps),
-    );
+    const gap = stage.gaps.find(g => g.path === path);
+    assert.ok(gap, JSON.stringify(stage.gaps));
+    assert.doesNotMatch(gap.reason, /914/);
+    if (path === "nmRebateCounty") {
+      assert.match(gap.reason, /confirm whether your principal residence is in a PIT-RC rebate county for line 18c/i);
+      assert.ok(gap.reason.endsWith("https://github.com/yuorme/tax-visualizer/issues/1084"));
+    } else if (path === "nmPitRc.additionalHouseholdIncome") {
+      assert.match(gap.reason, /confirm other PIT-RC household income, including zero/i);
+    } else {
+      assert.equal(path, "nmPitRc.pensionBasis");
+      assert.match(gap.reason, /confirm untaxed pension receipts.*PIT-RC line 5/i);
+    }
   }
 }
 
