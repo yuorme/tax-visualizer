@@ -25,7 +25,14 @@ import { section24Dependent } from "../../../credits/shared.ts";
 import { federalLines, requireElection } from "../../shared.ts";
 import type { StateBaseFormula } from "../../types.ts";
 import { base, income } from "./common.ts";
-import { indianHillBase, localAssumptions, ohioSchedules, weightedDistrict, weightedMunicipal } from "./ohio-local.ts";
+import {
+  indianHillBase,
+  localAssumptions,
+  ohioSchedules,
+  ohioTaxablePension,
+  weightedDistrict,
+  weightedMunicipal,
+} from "./ohio-local.ts";
 
 export function ohioExemptions(unit: FilingUnit) {
   const filers = unit.adults.filter(adult => {
@@ -63,12 +70,20 @@ function classifiedPayrollPremiums(split: FilingUnit["ohMedicalPremiums"], payro
 
 // Only the declared example supplies missing classification and history. Never overwrite personal answers.
 export function ohioFacts(unit: FilingUnit, launch?: boolean): FilingUnit {
-  if (!launch) return unit;
+  if (!launch && !unit.adults.some(a => a.disabilityLine1h)) return unit;
   return {
     ...unit,
-    ohPriorLumpSumRetirementCredit: unit.ohPriorLumpSumRetirementCredit ?? false,
-    ohPriorLumpSumDistributionCredit: unit.ohPriorLumpSumDistributionCredit ?? false,
-    adults: unit.adults.map(a => ({ ...a, ohRetirementIncome: a.ohRetirementIncome ?? a.annualQualifyingPension })),
+    ...(launch && {
+      ohPriorLumpSumRetirementCredit: unit.ohPriorLumpSumRetirementCredit ?? false,
+      ohPriorLumpSumDistributionCredit: unit.ohPriorLumpSumDistributionCredit ?? false,
+    }),
+    adults: unit.adults.map(a => {
+      const taxable = ohioTaxablePension(a);
+      // A saved retirement amount cannot include the deducted part of the pension.
+      if (a.ohRetirementIncome !== undefined)
+        return { ...a, ohRetirementIncome: Math.min(a.ohRetirementIncome, taxable) };
+      return launch || !taxable ? { ...a, ohRetirementIncome: taxable } : a;
+    }),
   };
 }
 
@@ -78,10 +93,14 @@ function residentLines(
   quantities: SharedHouseholdQuantities,
   agi: number,
   params: Fields,
-  benefits = 0,
+  benefits: number,
+  program: string,
 ) {
   // For the senior private-pension model, line 2 eligibility changes credits only.
   // A separately identified survivor plan still needs confirmation of Ohio taxability.
+  const disability = Math.round(decimalSum(...unit.adults.map(a => a.disabilityLine1h ?? 0)));
+  if (disability && program !== "oh-resident-income-v4")
+    throw new CoverageError("disabilityLine1h", "Ohio disability benefits require the current resident return (#420)");
   const senior = unit.adults.some(outsideWorkingAgeCoverage);
   if (
     unit.adults.some(
@@ -109,7 +128,8 @@ function residentLines(
   const floor = Math.round(decimalProduct(Math.max(0, agi), number(params, "medical-floor", "fraction")));
   const medical = Math.round(line1) + Math.round(line2) + Math.max(0, line3 + line4 - floor);
   // Line 47 uses federal AGI. Lines 19–20 reduce Ohio AGI before its exemption and credit tests.
-  const magi = agi - benefits - medical;
+  const subtractions = benefits + disability + medical;
+  const magi = agi - subtractions;
   let exemptions = 0;
   if (magi < number(params, "exemption-disallowed-at", "USD/year")) {
     const tier = rows(params["exemption-tiers"], "exemption-tiers").find(row =>
@@ -120,7 +140,7 @@ function residentLines(
     if (!tier) throw new CoverageError("exemption-tiers", "No Ohio income tier");
     exemptions = ohioExemptions(unit) * number(tier, "per-person", "USD/year");
   }
-  return { magi, medical, exemptions };
+  return { magi, subtractions, exemptions };
 }
 
 export const ohioResident: StateBaseFormula = context => {
@@ -169,9 +189,10 @@ export const ohioResident: StateBaseFormula = context => {
     income(context).adjustedGrossIncome,
     program.params,
     benefits,
+    program.program,
   );
   return [
-    base(context, number(program.params, "standard-deduction", "USD/year"), lines.exemptions, benefits + lines.medical),
+    base(context, number(program.params, "standard-deduction", "USD/year"), lines.exemptions, lines.subtractions),
   ];
 };
 
@@ -197,7 +218,9 @@ export function ohioLocalReturn(
     const rules = data.incomeTax.base;
     const rule =
       rules.status === "available" &&
-      rules.programs.find(p => ["oh-resident-income-v2", "oh-resident-income-v3"].includes(p.program));
+      rules.programs.find(p =>
+        ["oh-resident-income-v2", "oh-resident-income-v3", "oh-resident-income-v4"].includes(p.program),
+      );
     if (!rule) throw new CoverageError("ohLocalReturn", "Ohio resident return parameters are missing");
     const params = trackEvidence(rule, used).params;
     const resolved = trackEvidence(quantities, used);
@@ -235,7 +258,15 @@ export function ohioLocalReturn(
     const wages = totalIncomeWages(workers);
     const benefits = taxableBenefitTotal(unit);
     const agi = Math.round(decimalSum(wages, benefits, ...unit.adults.map(a => a.annualQualifyingPension ?? 0)));
-    const { magi, exemptions } = residentLines(unit, workers, resolved, agi, params, Math.round(benefits));
+    const { magi, exemptions } = residentLines(
+      unit,
+      workers,
+      resolved,
+      agi,
+      params,
+      Math.round(benefits),
+      rule.program,
+    );
     if (kind === "municipal" && rate === undefined) {
       const hill = indianHillBase(unit, magi, exemptions, params, data, schedules, used);
       return weightedMunicipal(schedules, qualifyingWages, hill, used);

@@ -1,0 +1,156 @@
+import materiality from "../../../../data/us/materiality.json" with { type: "json" };
+import type { FilingUnit, UsScenario } from "../../contracts/household.ts";
+import type { SharedHouseholdQuantities } from "../../contracts/stages.ts";
+import type { JurisdictionData } from "../../data/schema.ts";
+import { covered, number } from "../federal/parameters.ts";
+import type { HouseholdJurisdictionResult } from "../household.ts";
+import { section24Dependent } from "../state/credits/shared.ts";
+import { decimalSum } from "../wage-arithmetic.ts";
+
+type Result = Omit<HouseholdJurisdictionResult, "healthCost">;
+
+// On a fixed federal tax-table row the Ohio charges move in one direction.
+// When a payment changes federal tax, also price the whole dollars either side
+// of each transition. A SALT deduction can hide a material interior maximum.
+function checkRange(max: number, price: (amount: number) => number | undefined) {
+  const first = price(0);
+  if (first === undefined || !max) return first !== undefined;
+  const last = price(max);
+  if (last === undefined) return false;
+  function inspect(left: number, right: number, a: number, b: number): boolean {
+    if (a === b || right - left <= 1) return true;
+    const mid = Math.floor((left + right) / 2);
+    const federal = price(mid);
+    return federal !== undefined && inspect(left, mid, a, federal) && inspect(mid, right, federal, b);
+  }
+  return inspect(0, max, first, last);
+}
+
+// Reprice the entire bar, including the Schedule A election. A local-only test
+// cannot distinguish a harmless worksheet omission from a state tax cliff.
+export function priceOhioBounds(
+  scenario: UsScenario,
+  data: JurisdictionData,
+  quantities: SharedHouseholdQuantities,
+  price: (variant: UsScenario) => Result,
+) {
+  const { filingUnit: unit } = scenario;
+  const base = data.incomeTax.base;
+  const rule = base.status === "available" && base.programs.find(p => p.program === "oh-resident-income-v4");
+  if (!rule || quantities.workers.status !== "complete") return;
+  const age = covered(() => number(rule.params, "municipal-minimum-age", "years"));
+  if (age.status === "incomplete") return;
+  const home = scenario.home === data.jurisdiction ? scenario.homeOverrides : undefined;
+  const usesWages =
+    home?.cityEffectivePercentOfGross === undefined &&
+    (home?.ohMunicipalRatePercent === undefined ||
+      (home.ohMunicipalRatePercent > 0 && home.ohMunicipalBase?.kind === "qualifying-wages"));
+  const birthday = new Map(
+    quantities.workers.value.flatMap(w => {
+      const a = unit.adults.find(a => a.id === w.workerId);
+      return usesWages &&
+        a &&
+        a.age === age.value &&
+        !a.januaryFirstBirthday &&
+        a.ohAdultMunicipalWages === undefined &&
+        w.medicareWages
+        ? [[a.id, w.medicareWages] as const]
+        : [];
+    }),
+  );
+  const unconfirmed = unit.dependents.filter(d => d.ohDependentExemption === undefined && !section24Dependent(d));
+  const other = quantities.annualUnreimbursedMedical;
+  const costs =
+    unit.ohMedicalPremiums || other.status !== "available"
+      ? 0
+      : decimalSum(
+          other.value,
+          ...quantities.workers.value.map(w =>
+            w.healthPremiumTreatment === "after-tax" && w.healthPremium.status === "available"
+              ? w.healthPremium.value
+              : 0,
+          ),
+        );
+  if (!birthday.size && !unconfirmed.length && !costs) return;
+  let common: Result | undefined;
+  let low = Infinity;
+  let high = -Infinity;
+  const pay = decimalSum(...birthday.values());
+  // Only the number of additional exemptions and total post-birthday pay enter
+  // the Ohio return. Explicit answers, including zero, stay fixed in every trial.
+  for (let count = 0; count <= unconfirmed.length; count++) {
+    const dependents = unit.dependents.map(d => {
+      const index = unconfirmed.indexOf(d);
+      return index < 0 ? d : { ...d, ohDependentExemption: index < count };
+    });
+    const trial = (postBirthday: number, split: FilingUnit["ohMedicalPremiums"]) => {
+      let remaining = postBirthday;
+      const adults = unit.adults.map(a => {
+        const wages = birthday.get(a.id);
+        if (!wages) return a;
+        const part = Math.min(wages, remaining);
+        remaining = decimalSum(remaining, -part);
+        return { ...a, ohAdultMunicipalWages: part };
+      });
+      const result = price({ ...scenario, filingUnit: { ...unit, adults, dependents, ohMedicalPremiums: split } });
+      if (result.tax.status !== "complete" || result.incomeTax.status !== "complete") return;
+      common ??= result;
+      // Cancel unchanged lines before adding. Payroll cents must not move an exact tie.
+      const delta = decimalSum(
+        ...result.tax.lines.map(line => line.amount ?? 0),
+        ...common.tax.lines.map(line => -(line.amount ?? 0)),
+      );
+      low = Math.min(low, delta);
+      high = Math.max(high, delta);
+      if (decimalSum(high, -low) > materiality.annualTaxUsd) return;
+      return result.incomeTax.value.federal.netIncomeTax;
+    };
+    const ordinary = costs
+      ? { withoutMedicareOrEmployerPlan: 0, longTermCare: 0, includedInOtherMedical: 0 }
+      : unit.ohMedicalPremiums;
+    if (birthday.size && trial(pay / 2, ordinary) === undefined) return;
+    if (!checkRange(pay, wages => trial(wages, ordinary))) return;
+    if (!costs || other.status !== "available") continue;
+    // Lines 3 and 4 face the AGI floor. Lines 1 and 2 do not. Vary federal
+    // eligibility independently, including an Ohio-only premium.
+    for (const eligible of [true, false]) {
+      const premium = (amount: number, care = 0) => {
+        const health = decimalSum(amount, -care);
+        return {
+          withoutMedicareOrEmployerPlan: health,
+          longTermCare: care,
+          includedInOtherMedical: Math.min(other.value, amount),
+          federalEligibleLine1: eligible ? health : 0,
+          federalEligibleLongTermCare: eligible ? care : 0,
+          longTermCareInsuredId: unit.adults[0].id,
+        };
+      };
+      for (const wages of pay ? [0, pay] : [0]) {
+        if (!checkRange(costs, amount => trial(wages, premium(amount)))) return;
+        // Two separately rounded halves can deduct one more dollar than a single line.
+        if (
+          Math.floor(costs) &&
+          Math.floor(costs) === Math.round(costs) &&
+          trial(wages, premium(costs, 0.5)) === undefined
+        )
+          return;
+      }
+    }
+  }
+  if (!common) return;
+  for (const line of common.tax.lines) {
+    if (line.status !== "calculated" && line.status !== "estimated") continue;
+    const notes = [];
+    if (line.id === "city-income" && birthday.size)
+      notes.push("Assumes half the birthday-year pay was earned from age 18.");
+    if (line.id === "state-income") {
+      if (costs) notes.push("Assumes medical expenses and after-tax premiums are subject to the Ohio AGI floor.");
+      if (unconfirmed.length) notes.push("Excludes unconfirmed dependent exemptions.");
+    }
+    if (notes.length) {
+      line.status = "estimated";
+      line.assumption = [line.assumption, ...notes].filter(Boolean).join(" ");
+    }
+  }
+  return common;
+}

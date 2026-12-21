@@ -50,6 +50,12 @@ export function weightedDistrict(
   return total / population.total;
 }
 
+// Employer disability retirement on 1040 line 1h is part of the pension, not an extra receipt.
+// Payments converted to ordinary retirement are outside that line.
+export function ohioTaxablePension(adult: FilingUnit["adults"][number]) {
+  return decimalSum(adult.annualQualifyingPension ?? 0, -(adult.disabilityLine1h ?? 0));
+}
+
 // Indian Hill lines 1–5. The ordinary private pensions in the household model fall under 4b, never 4a.
 // Eligibility, not the state credit left after the liability cap, controls the deduction.
 export function indianHillBase(
@@ -63,9 +69,7 @@ export function indianHillBase(
 ) {
   const cutoffs = group(params["municipal-agi-cutoffs"], "municipal-agi-cutoffs");
   if (magi <= number(cutoffs, "indian-hill", "USD/year")) return 0;
-  const eligible = Math.round(
-    decimalSum(...unit.adults.map(a => a.ohRetirementIncome ?? a.annualQualifyingPension ?? 0)),
-  );
+  const eligible = Math.round(decimalSum(...unit.adults.map(a => a.ohRetirementIncome ?? ohioTaxablePension(a))));
   if (
     !eligible ||
     unit.ohPriorLumpSumRetirementCredit ||

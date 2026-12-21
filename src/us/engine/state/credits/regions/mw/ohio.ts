@@ -1,6 +1,7 @@
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { ohioExemptions, ohioFacts } from "../../../base/regions/mw/ohio.ts";
+import { ohioTaxablePension } from "../../../base/regions/mw/ohio-local.ts";
 import { nonrefundableCareMatch } from "../../form-2441-match.ts";
 import { CoverageError, number, requiredCredit, rows } from "../../shared.ts";
 import type { CreditInput, CreditRegistry } from "../../types.ts";
@@ -42,7 +43,7 @@ function creditFacts(input: CreditInput) {
           : f.ohDistributionOwner === undefined || f.ohDistributionOwner === a.id),
       ohRetirementIncome:
         a.ohRetirementIncome ??
-        (f.ohRetirementBound === "full" ? a.annualQualifyingPension : f.ohRetirementBound === "none" ? 0 : undefined),
+        (f.ohRetirementBound === "full" ? ohioTaxablePension(a) : f.ohRetirementBound === "none" ? 0 : undefined),
     })),
   };
 }
@@ -153,7 +154,7 @@ const annual: CreditRegistry = {
       if (recipients.length) return { amount: lumpAwards(unit, params, input).elected };
       const { limits, awardFor } = retirementTiers(params);
       const firstLimit = number({ limit: limits[0] }, "limit", "USD/year");
-      const maximum = decimalSum(...unit.adults.map(a => a.annualQualifyingPension ?? 0));
+      const maximum = decimalSum(...unit.adults.map(ohioTaxablePension));
       if (Math.round(maximum) <= firstLimit) return { amount: 0 };
       const eligible = Math.round(
         decimalSum(
@@ -239,7 +240,7 @@ const annual: CreditRegistry = {
       const threshold = number(params, "minimum-earned-income-each", "USD/year");
       for (const worker of input.workers) {
         const adult = input.filingUnit.adults.find(a => a.id === worker.workerId);
-        if (decimalSum(worker.federalIncomeWages, adult?.annualQualifyingPension ?? 0) < threshold)
+        if (decimalSum(worker.federalIncomeWages, adult ? ohioTaxablePension(adult) : 0) < threshold)
           return { amount: 0 };
       }
       const tier = rows(params.tiers, "tiers").find(

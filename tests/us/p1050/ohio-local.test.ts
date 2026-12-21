@@ -265,3 +265,191 @@ test("Ohio home entries replace only their own line, including explicit zeros", 
   assert.equal(municipal.tax("county-income"), base.tax("county-income"));
   assert.equal(municipal.tax("city-income"), 1000.5);
 });
+test("Ohio deducts line 1h disability pensions at home and beside Indiana, retaining federal tax", () => {
+  assert.equal(ohio.incomeTax.base.status, "available");
+  const rule = ohio.incomeTax.base.programs[0];
+  assert.ok(rule.evidence.sources.includes("p633-oh-medical-law"));
+  assert.match(rule.evidence.derivation ?? "", /5747\.01\(A\)\(4\)/);
+  for (const [age, pay, expected] of golden.disability.annual) {
+    const s = single(0, age);
+    s.filingUnit.ohPriorLumpSumDistributionCredit = false;
+    Object.assign(s.filingUnit.adults[0], {
+      legallyBlind: age === 50,
+      annualQualifyingPension: pay,
+      disabilityLine1h: pay,
+      disabilityPayrollExempt: true,
+      ...(age === 65 && { inPension: { disability: pay } }),
+    });
+    const r = complete(s, data);
+    assert.equal(r.income.stateReturn.bases[0].adjustedGrossIncome, 0);
+    assert.deepEqual([r.tax("state-income"), r.tax("county-income"), r.tax("city-income")], [0, 0, 0]);
+    assert.equal(r.bar.tax.netYearlyTax, expected);
+    const away = calculateHousehold(
+      { ...s, home: "US-IN", homeOverrides: undefined },
+      {
+        ...year,
+        jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === home || j.jurisdiction === "US-IN"),
+      },
+    );
+    assert.equal(away.results.find(r => r.jurisdiction === home)?.tax.netYearlyTax, expected);
+  }
+});
+
+test("Ohio excludes disability once, including from retirement and joint credit eligibility", () => {
+  const s = single(50000);
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, { annualQualifyingPension: 25000, disabilityPayrollExempt: true, ohRetirementIncome: 25000 });
+  for (const [retired, school, village] of golden.disability.mixed) {
+    a.disabilityLine1h = 25000 - retired;
+    assert.equal(schools(s)[0], school);
+    assert.equal(city(s, "76582"), village);
+    assert.equal(complete(s, data).income.stateReturn.bases[0].adjustedGrossIncome, 50000 + retired);
+  }
+  a.disabilityLine1h = 0;
+  a.grossAnnualWages = 0;
+  assert.deepEqual([schools(s)[0], city(s, "76582")], golden.disability.converted);
+  const joint = household(home, { status: "married-filing-jointly", wages: [50000, 0] });
+  Object.assign(joint.filingUnit.adults[1], {
+    annualQualifyingPension: 25000,
+    disabilityLine1h: 25000,
+    disabilityPayrollExempt: true,
+  });
+  const r = complete(joint, data);
+  assert.equal(r.credit("oh-joint-credit"), 0);
+  assert.equal(r.credit("oh-retirement"), 0);
+});
+
+function missing(s: UsScenario, key: string) {
+  const [bar] = calculateHousehold(s, data).results;
+  assert.equal(bar.tax.status, "incomplete");
+  assert.match(JSON.stringify(bar.tax.gaps), new RegExp(key));
+}
+
+test("Ohio birthday allocation uses half of Box 5 only within the annual tolerance", () => {
+  for (const [pay, assumed, full] of golden.bounds.birthday) {
+    assert.ok(pay && full);
+    const s = single(pay, 18);
+    if (assumed === null) missing(s, "ohAdultMunicipalWages");
+    else {
+      const r = complete(s, data);
+      assert.equal(r.tax("city-income"), assumed / golden.population);
+      assert.match(JSON.stringify(r.bar.tax.lines), /half the birthday-year pay/);
+    }
+    const adult = s.filingUnit.adults[0];
+    assert.equal(adult.ohAdultMunicipalWages, undefined);
+    adult.ohAdultMunicipalWages = 0;
+    assert.equal(complete(s, data).tax("city-income"), 0);
+    adult.ohAdultMunicipalWages = pay;
+    assert.equal(complete(s, data).tax("city-income"), full / golden.population);
+  }
+});
+
+test("Ohio prices medical classifications through both returns, including two half-dollar lines", () => {
+  const s = single(50000);
+  const total = () => Number(complete(s, data).bar.tax.netYearlyTax?.toFixed(2));
+  const [ordinary, premium, below, above] = golden.bounds.medical;
+  s.household.annualUnreimbursedMedical = 1;
+  assert.equal(total(), ordinary);
+  assert.match(JSON.stringify(complete(s, data).bar.tax.lines), /subject to the Ohio AGI floor/);
+  s.filingUnit.ohMedicalPremiums = {
+    withoutMedicareOrEmployerPlan: 1,
+    federalEligibleLine1: 1,
+    longTermCare: 0,
+    includedInOtherMedical: 1,
+  };
+  assert.equal(total(), premium);
+  delete s.filingUnit.ohMedicalPremiums;
+  s.household.annualUnreimbursedMedical = 482;
+  assert.equal(total(), ordinary);
+  s.household.annualUnreimbursedMedical = 483;
+  missing(s, "ohMedicalPremiums");
+  s.filingUnit.ohMedicalPremiums = {
+    withoutMedicareOrEmployerPlan: 483,
+    federalEligibleLine1: 483,
+    longTermCare: 0,
+    includedInOtherMedical: 483,
+  };
+  assert.equal(total(), below);
+  Object.assign(s.filingUnit.ohMedicalPremiums, {
+    withoutMedicareOrEmployerPlan: 482.5,
+    federalEligibleLine1: 482.5,
+    longTermCare: 0.5,
+    federalEligibleLongTermCare: 0.5,
+  });
+  assert.equal(total(), above);
+});
+
+test("Ohio medical allocation can cross a federal table row between the endpoints", () => {
+  const s = household(home, {
+    wages: [100000],
+    tenure: "owner",
+    entries: { annualMortgageInterest: 19988, annualUnreimbursedMedical: 650 },
+    overrides: { annualPropertyBill: 2000, cityEffectivePercentOfGross: 0, countyEffectivePercentOfGross: 0 },
+  });
+  missing(s, "ohMedicalPremiums");
+  for (const [amount, expected] of golden.bounds.owner) {
+    s.filingUnit.ohMedicalPremiums = {
+      withoutMedicareOrEmployerPlan: amount,
+      federalEligibleLine1: amount,
+      longTermCare: 0,
+      includedInOtherMedical: amount,
+    };
+    assert.equal(complete(s, data).bar.tax.netYearlyTax, expected);
+  }
+});
+
+test("Ohio dependent exemption can be immaterial, exactly $15 or material", () => {
+  const s = single(500);
+  const d = child(75, { relationship: "other", eligibleSsn: false, otherDependentCreditEligible: false });
+  s.filingUnit.dependents = [d];
+  assert.match(JSON.stringify(complete(s, data).bar.tax.lines), /unconfirmed dependent exemptions/);
+  for (const answer of [undefined, false, true]) {
+    d.ohDependentExemption = answer;
+    assert.equal(Number(complete(s, data).bar.tax.netYearlyTax?.toFixed(2)), golden.bounds.parent);
+  }
+  delete d.ohDependentExemption;
+  s.homeOverrides = { home, year: 2026, ohSchoolDistrict: { base: "traditional", ratePercent: 1 } };
+  s.filingUnit.adults[0].grossAnnualWages = 3949;
+  assert.equal(complete(s, data).tax("county-income"), golden.bounds.district[0]);
+  s.filingUnit.adults[0].grossAnnualWages++;
+  missing(s, "ohDependentExemption");
+  d.ohDependentExemption = false;
+  assert.equal(complete(s, data).tax("county-income"), golden.bounds.district[1]);
+  d.ohDependentExemption = true;
+  assert.equal(complete(s, data).tax("county-income"), 0);
+});
+
+test("Ohio combines birthday and medical uncertainty before applying the tolerance", () => {
+  const s = single(1000, 18);
+  s.homeOverrides = {
+    home,
+    year: 2026,
+    ohMunicipalRatePercent: 1.4,
+    ohMunicipalBase: { kind: "qualifying-wages" },
+    ohSchoolDistrict: { base: "earned", ratePercent: 2 },
+  };
+  const [city, school] = golden.bounds.combined;
+  assert.equal(complete(s, data).tax("city-income"), city / 2);
+  s.household.annualUnreimbursedMedical = 100;
+  missing(s, "ohAdultMunicipalWages");
+  s.filingUnit.adults[0].ohAdultMunicipalWages = 0;
+  const high = complete(s, data).tax("county-income");
+  s.filingUnit.ohMedicalPremiums = {
+    withoutMedicareOrEmployerPlan: 100,
+    federalEligibleLine1: 100,
+    longTermCare: 0,
+    includedInOtherMedical: 100,
+  };
+  assert.equal(Number(high) - Number(complete(s, data).tax("county-income")), school);
+});
+
+test("Indian Hill allows distribution alone but excludes a current retirement election", () => {
+  const s = single(10000);
+  const a = s.filingUnit.adults[0];
+  Object.assign(a, { annualQualifyingPension: 4000, ohRetirementIncome: 4000 });
+  s.filingUnit.ohPriorLumpSumRetirementCredit = false;
+  for (const [i, election] of (["distribution", "retirement", "both"] as const).entries()) {
+    a.ohLumpSum = election;
+    assert.equal(city(s, "76582"), municipalities.currentElection[i]);
+  }
+});

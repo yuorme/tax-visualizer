@@ -7,7 +7,7 @@ incomeTax:
     status: available
     programs:
       - id: oh-base
-        program: oh-resident-income-v3
+        program: oh-resident-income-v4
         stage: state-base
         effective:
           from: 2026-01-01
@@ -28,6 +28,8 @@ incomeTax:
           estimated: false
           derivation: Enacted H.B. 96 suspends exemption indexing in 2025 and 2026. The final 2025 amounts apply
             in 2026, with the separate statutory disallowance at MAGI of $500,000 or more.
+            R.C. 5747.01(A)(4) and Ohio Schedule of Adjustments line 42 (2025 instructions, Ohio Adm.
+            Code 5703-7-08) deduct disability benefits included in federal AGI before conversion to retirement.
         params:
           starting-point: federal-adjusted-gross-income
           section125: follows-federal-w2

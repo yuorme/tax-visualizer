@@ -19,6 +19,7 @@ import { type ScoredElection, selectElection } from "./household/elections.ts";
 import { pricePensionBounds } from "./household/indiana.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
 import { neMedicalWorkers } from "./household/midwest-seniors.ts";
+import { priceOhioBounds } from "./household/ohio.ts";
 import {
   checkSeniorRebates,
   priceSeniorElection,
@@ -162,6 +163,12 @@ function calculateBar(
           actual,
           ksHomestead,
         ),
+    );
+    if (priced) return priced;
+  }
+  if (jurisdiction === "US-OH") {
+    const priced = priceOhioBounds(scenario, data, quantities, variant =>
+      calculateBar(variant, federalData, data, quantities, actual),
     );
     if (priced) return priced;
   }

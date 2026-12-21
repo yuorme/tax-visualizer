@@ -20,8 +20,8 @@ fractions of a cent through Schedule A and round only for display. Untaxed resid
 Use [R.C. 5748.01(E)](https://codes.ohio.gov/ohio-revised-code/section-5748.01),
 [SD 100](../sources/p414-oh-return-method.txt), the [2026 levy list](../sources/p420-school-list.txt),
 [exemptions](../sources/p4-mw-oh-exemption-law.txt) and [R.C. 5748.06](../sources/p633-oh-district-senior.txt).
-In this model, subtract taxable Social Security and railroad equivalents and the Ohio medical deduction from
-federal AGI to obtain Ohio MAGI. Keep the ordinary private pension. Traditional districts use MAGI less
+Subtract taxable Social Security, railroad equivalents, qualifying disability benefits and the Ohio medical
+deduction from federal AGI to obtain Ohio MAGI. Keep ordinary private pensions. Traditional districts use MAGI less
 exemptions. Earned districts use the smaller of federal compensation and MAGI. Both floors are zero.
 
 | Rate | Traditional residents | Earned residents |
@@ -141,6 +141,74 @@ Assume ordinary retirement and no prior election for an unspecified senior split
 Honor explicit zero, split and election answers. Even a full $4,000 difference in the annual deduction affects
 the average by only $20 × 6,114 / 11,900,510, about one cent. The retired examples deduct $4,000 once,
 giving $80 single and $130 joint. Weighting by 6,114 residents adds $0.04 and $0.07 respectively.
+
+## Disability pensions and the retirement election
+
+[R.C. 5747.01(A)(4)](../sources/p633-oh-medical-law.txt) removes federally included disability benefits.
+[Ohio Adm. Code 5703-7-08](https://codes.ohio.gov/ohio-administrative-code/rule-5703-7-08),
+[2025 line 42](../sources/p4-mw-oh-book.txt) and [draft 2026 line 45](../sources/p4-mw-oh-draft.txt)
+require a disability-conditioned plan. In this employer pension model, Form 1040 line 1h identifies
+payments before conversion to retirement. They are included in the pension once. Neither temporary sick
+pay nor a pension already converted to retirement belongs in that entry. Do not infer disability from age,
+blindness, payroll exemption or the retirement credit answer. Keep the medical floor on federal AGI.
+Only the pension left in Ohio AGI can qualify for the joint credit (booklet line 12) or the retirement credit.
+
+For both reviews the single renter has no wages, payroll tax, other charges or prior elections. The payment
+is payroll exempt. Use the [federal tables](p8b.md) and [senior deductions](p870.md). At home and beside
+Indiana the Ohio subtraction equals federal AGI, leaving zero state, school and Indian Hill tax.
+
+- At 65 the $25,000 pension less $16,100 standard, $2,050 additional and $6,000 enhanced deductions leaves
+  $850. The $862.50 midpoint at 10% gives **$86**. Previously $22,600 after one exemption produced district
+  bills of $63, $120, $176, $233, $289, $346 and $402 after the credit. The population dot product is
+  253,387,675. The village charged 0.5% × ($25,000 − $4,000) = $105. Removing
+  (253,387,675 + 6,114 × 105) / 11,900,510 = $21.35 corrects $107.35.
+- At 50 the blind filer's $24,000 less $16,100 and $2,050 leaves $5,850. The $5,875 midpoint at 10%
+  gives **$588**. The old $21,600 traditional base gave $108, $162, $216, $270, $324, $378 and $432.
+  Their weighted sum is 310,200,624. The village charged $100 on $20,000. Removing
+  (310,200,624 + 6,114 × 100) / 11,900,510 = $26.12 corrects $614.12.
+- With $50,000 wages and $25,000 pension, leaving $500 or $501 taxable gives Arcadia $484 either way
+  after a $2,150 exemption. Indian Hill taxes $50,500 or $50,000, giving $253 or $250 even with a saved
+  $25,000 retirement answer. At age 40, zero wages and explicit zero line 1h, ordinary $25,000 retirement
+  gives $226 and $105. On a joint return the spouse receiving only disability has no qualifying income.
+- With prior election No, $10,000 wages and $4,000 taxable pension, a distribution-only election preserves
+  line 4b. The village gets 0.5% × $10,000 = $50. A current retirement election, alone or with distribution,
+  displaces the annual retirement credit under [R.C. 5747.055](../sources/p414-oh-retirement-law.txt).
+  Line 4b is zero and 0.5% × $14,000 = $70.
+
+## Missing Ohio answers
+
+Compare the combined signed annual range before rounding for display. Within $15, assume half of Box 5
+from the birthday onward, payroll premiums on line 3, other medical costs on line 4, and no unconfirmed
+dependent exemptions. Keep explicit answers. Larger ranges retain the [local coverage gap][local] and
+[Ohio acceptance work](https://github.com/yuorme/tax-visualizer/issues/918).
+
+- For one 18-year-old born after January 1, only the municipal line varies with pay allocation.
+  Repeating the credit and date calculation above for every whole dollar through $1,200 gave a
+  nondecreasing weighted charge. At $500 and $1,000, all post-birthday pay yields numerators 78,483,770
+  and 154,069,326, or $6.59 and $12.95. The half-year numerators are 38,635,375 and 78,483,770.
+  At $1,166 and $1,167, 177,698,204 and 178,631,784 straddle 15 × 11,900,510 = 178,507,650.
+  At $1,200 the spread is $15.49.
+- For a 40-year-old with $500 wages and a 75-year-old other dependent with neither SSN nor ODC,
+  either exemption count leaves zero traditional base. Payroll $38.25 less $40 federal EITC plus
+  (5,148,221 earned school + 78,483,770 city) / 11,900,510 gives **$5.28**. At $3,949 and $3,950 wages
+  in a 1% traditional district, subtracting one $2,400 exemption gives $15.49 or $15.50 before rounding.
+  A second exemption eliminates both. The first $15 spread is allowed, the second $16 spread is material.
+- At $50,000, payroll is $3,825 and federal tax $3,823 on the $33,925 midpoint. Ordinary $1 medical
+  is under the $3,750 floor. State tax is $332 + 2.75% × ($50,000 − $2,150 − $26,050) = $931.50 → $932.
+  Local numerators 1,188,921,334 and 7,677,973,469 give **$9,325.09** total. A fully deductible dollar
+  drops state tax to $931 and school to 1,188,387,218, giving **$9,324.04**. With $482 paid the two
+  fully deductible lines can round up to $483. At $483 paid, $482.50 and $0.50 can produce $484.
+  Both deductions give $918 state and 7,677,961,241 municipal. School numerators 1,177,065,588 and
+  1,176,955,920 give $9,310.09 and $9,310.08. The unrounded spreads are $14.9973 and $15.0065.
+- A $100,000 owner with $19,988 mortgage interest, $2,000 property tax, zero local rates and $650
+  medical can cross a federal tax-table row. Classifying $0, $50 or $650 as line 1 changes Ohio tax
+  to round($332 + 2.75% × ($72,050 − line 1)) = $2,313, $2,312 or $2,296. Federal taxable income
+  is $78,012 less that tax. The $75,675 and $75,725 table midpoints give $11,361 and $11,372.
+  Adding $7,650 payroll yields $23,324, $23,334 and $23,318. The endpoints differ by $6, but the
+  middle case proves a $16 range. Reprice intermediate allocations when federal tax changes.
+- Combine $1,000 birthday wages at 1.4% with $100 medical and a 2% earned school rate. The municipal
+  range is $14. Ordinary costs deduct $25 after the $75 floor, giving $19.50 → $20 school tax.
+  Fully deductible premiums give $18. Together the $16 spread requires the missing answers.
 
 ## Household checks and previously missing expectations
 
