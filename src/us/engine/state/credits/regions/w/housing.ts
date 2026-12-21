@@ -298,7 +298,7 @@ export const housingCredits: CreditRegistry = {
       if (eligible === undefined)
         throw new CoverageError(
           "nmRebateCounty",
-          "In Home, confirm whether your principal residence is in a PIT-RC rebate county for line 18c. See https://github.com/yuorme/tax-visualizer/issues/1084",
+          "In Home, confirm whether your principal residence is in a PIT-RC rebate county for line 18c.",
         );
       confirmPitRcReceipts(unit);
     }
