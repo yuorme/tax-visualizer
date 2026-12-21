@@ -1,0 +1,109 @@
+Title: 2026 Minnesota Individual Income Tax Return (M1) Instructions, p. 39
+URL: https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_1.pdf
+Fetched: 2026-12-21
+SHA-256 of the original: 726a4a33cc4fac9ff23cc89ebef6ac18331dd20792ce6bfb218e18516430b11e
+Publication date modified: 2026-12-07
+PDF pages: 39 of 40
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 39 of 40 ---
+
+Do you need other 2026 forms?
+You can get other Minnesota tax forms in any of the following ways:
+• Go to www.revenue.state.mn.us and click Find a Form
+• Call 651-296-3781 or 1-800-652-9094 (toll-free)
+• Use this order form. You’ll get two copies of each form you order.
+M1, Minnesota Individual Income Tax
+M15, Underpayment of Estimated Income Tax
+M1529, Education Savings Account Contribution Credit or Subtraction
+M23, Claim for a Refund for a Deceased Taxpayer
+M99, Credit for Military Service in a Combat Zone
+M1AR, Accelerated Recognition of Installment Sale Gains
+M1C, Other Nonrefundable Credits
+M1CAT, Casualty and Theft
+M1CD, Child and Dependent Care Credit
+M1CMD, Credit for Attaining Master’s Degree in Teacher’s
+Licensure Field
+M1CR, Credit for Income Tax Paid to Another State
+M1CWFC, Minnesota Child and Working Family Credits
+M1DQC, Dependents and Qualifying Children
+M1ED, K–12 Education Credit
+M1HOME, First-Time Homebuyer Savings Account
+M1LS, Tax on Lump-Sum Distribution
+M1LTI, Long-Term Care Insurance Credit
+M1M, Income Additions and Subtractions
+M1MA, Marriage Credit
+M1MB, Business Income Additions and Subtractions
+M1MT, Alternative Minimum Tax
+M1MTC, Alternative Minimum Tax Credit
+M1NR, Nonresidents/Part-Year Residents
+M1PR, Homestead Credit Refund
+M1PRSR, Special Refund
+M1PRX, Amended Homestead Credit Refund
+M1PSC, Credit for Parents of Stillborn Children
+M1QPEN, Qualified Public Pension Subtraction
+M1R, Age 65 or Older/Disabled Subtraction
+M1RCR, Credit for Tax Paid to Wisconsin
+M1REF, Refundable Credits
+M1RENT, Renter’s Credit
+M1SA, Minnesota Itemized Deductions
+M1SLC, Student Loan Credit
+M1UE, Unreimbursed Employee Business Expenses
+M1W, Minnesota Income Tax Withheld
+M1X, Amended Minnesota Income Tax
+UT1, Individual Use Tax Return
+Complete and send to:
+Minnesota Tax Forms
+Mail Station 1421
+600 N. Robert St.
+St. Paul, MN 55146-1421
+Do not use the envelope in this booklet.
+Type or print carefully—this will be your mailing label.
+Your Name
+Address
+City State ZIP Code
+Tax Rate Schedules
+The following schedules show the tax rates that apply to given
+income ranges for each filing status. You must use these schedules
+if line 9 of Form M1 is $90,000 or more. Follow the steps for your
+filing status to determine the tax amount to enter on line 10 of
+Form M1.
+If line 9 of Form M1 is less than $90,000, you must use the tax
+table on pages 32 through 38.
+Single
+If line 9 of Form M1 Enter on line 10
+is: of your Form M1: of the
+but not amount
+over— over— over—
+$0 $33,310 - - - - - - 5.35% $0
+33,310 109,430 1,782.09 + 6.80% 33,310
+109,430 203,150 6,958.25 + 7.85% 109,430
+203,150 - - - - - - 14,315.27 + 9.85% 203,150
+Married filing jointly or qualifying widow(er)
+If line 9 of Form M1 Enter on line 10
+is: of your Form M1: of the
+but not amount
+over— over— over—
+$0 $48,700 - - - - - - 5.35% $0
+48,700 193,480 2,605.45 + 6.80% 48,700
+193,480 337,930 12,450.49 + 7.85% 193,480
+337,930 - - - - - - 23,789.82 + 9.85% 337,930
+Married filing separately
+If line 9 of Form M1 Enter on line 10
+is: of your Form M1: of the
+but not amount
+over— over— over—
+$0 $24,350 $0.00 5.35% $0
+24,350 96,740 1,302.73 + 6.80% 24,350
+96,740 168,965 6,225.25 + 7.85% 96,740
+168,965 - - - - - - 11,894.91 + 9.85% 168,965
+Head of household
+If line 9 of Form M1 Enter on line 10
+is: of your Form M1: of the
+but not amount
+over— over— over—
+$0 $41,010 - - - - - - 5.35% 0
+41,010 164,800 2,194.04 + 6.80% 41,010
+164,800 270,060 10,611.76 + 7.85% 164,800
+270,060 - - - - - - 18,874.67 + 9.85% 270,060
