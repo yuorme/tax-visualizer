@@ -346,6 +346,7 @@ export function fieldsFor(
   estimate?: TopicEstimate,
   defaultTenure = false,
   okRelief = estimate?.okRelief,
+  meCare = estimate?.meCare,
 ) {
   const fields: TopicField[] = [];
   const q = estimate?.quantities;
@@ -497,6 +498,41 @@ export function fieldsFor(
   const adults = s.filingUnit.adults;
   if (topic === "Dependent care") {
     const unit = s.filingUnit;
+    if (meCare && (s.home === "US-ME" || view.destination === "US-ME")) {
+      const { total, possibleQuality } = meCare;
+      const statement = unit.meCareProviderExpenses;
+      fields.push({
+        id: "meStar5",
+        label: "Maine Star 5 care (USD)",
+        entered: !!statement,
+        entry: statement ? String(statement.star5) : "",
+        effective: "",
+        alwaysEditable: true,
+        emptyOrigin: "Required",
+        hint: `Of the ${usd(total)} on federal Form 2441 line 2(d), enter the amount paid to providers with a Maine Star 5 Quality Certificate. Enter zero if all care was regular. The remaining expenses count as regular care.`,
+        set(raw) {
+          if (!raw) {
+            delete unit.meCareProviderExpenses;
+            return;
+          }
+          const star5 = Math.round(Number(raw));
+          if (!validNumber.test(raw) || !Number.isSafeInteger(star5) || star5 > possibleQuality)
+            throw new FieldError("meStar5", `Enter Maine Star 5 expenses from $0 to ${usd(possibleQuality)}.`);
+          unit.meCareProviderExpenses = { regular: total - star5, star5 };
+        },
+      });
+      if (statement)
+        fields.push({
+          id: "meRegular",
+          label: "Maine regular care (USD)",
+          entered: false,
+          emptyOrigin: "Calculated",
+          entry: "",
+          effective: usd(statement.regular),
+          alwaysEditable: true,
+          hint: "Federal Form 2441 line 2(d) expenses minus the amount paid to Maine Star 5 providers.",
+        });
+    }
     if (s.home === "US-NE" || view.destination === "US-NE") {
       numeric(
         "neReservation",
@@ -3383,8 +3419,9 @@ export function applyTopicPending(
   pending: ReadonlyMap<string, string>,
   defaultTenure = false,
   limits?: FederalTopicLimits,
+  meCare?: TopicEstimate["meCare"],
 ) {
-  const fields = fieldsFor(topic, s, view, undefined, defaultTenure);
+  const fields = fieldsFor(topic, s, view, undefined, defaultTenure, undefined, meCare);
   if (topic === "Dependent care" && (s.home === "US-NM" || view.destination === "US-NM")) applyPitCg(s, pending);
   const ssFieldIds = new Set<string>();
   if (topic === "Retirement") {
