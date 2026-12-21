@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import path from "node:path";
+import { beforeEach } from "node:test";
+import { complete } from "../../../scripts/us/test-fixtures/complete.ts";
+import { yearCopies } from "../../../scripts/us/test-fixtures/year-copies.ts";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
 import type { FederalElection, StateBaseInput, StateElection, StateTaxBase } from "../../../src/us/contracts/stages.ts";
-import type { Covered, Datum, FilingStatus, Jurisdiction, ResolvedInput } from "../../../src/us/contracts/values.ts";
+import type { Datum, FilingStatus, Jurisdiction, ResolvedInput } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import { resolveJurisdictionInputs } from "../../../src/us/engine/defaults/resolve.ts";
 import {
@@ -12,12 +15,13 @@ import {
 } from "../../../src/us/engine/federal/index.ts";
 import type { StateBaseOptions } from "../../../src/us/engine/state/base/index.ts";
 
-export const data = loadYear(2026, path.join(import.meta.dirname, "inputs"));
-export function complete<T>(result: Covered<T>): T {
-  assert.equal(result.status, "complete", JSON.stringify(result));
-  if (result.status !== "complete") throw new Error("Incomplete coverage");
-  return result.value;
-}
+export { complete };
+
+const copy = yearCopies(loadYear(2026, path.join(import.meta.dirname, "inputs")));
+export let data = copy();
+beforeEach(() => {
+  data = copy();
+});
 export const entry = (value: number): ResolvedInput<"USD/year"> => ({
   status: "available",
   value,

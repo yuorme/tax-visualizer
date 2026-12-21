@@ -2,9 +2,10 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
+import { calculate, data } from "../../../scripts/us/test-fixtures/south-central-credits.ts";
 import { stateCreditCoverage, stateCreditRegistry } from "../../../src/us/engine/state/credits/index.ts";
 import { credits, jurisdictions } from "../../../src/us/engine/state/credits/regions/sc/index.ts";
-import { calculate, complete, data, type Fixture, input } from "./helpers.ts";
+import { complete, type Fixture, input } from "./helpers.ts";
 
 const golden: { cases: (Fixture & { entitlements?: Record<string, number> })[] } = JSON.parse(
   fs.readFileSync(path.join(import.meta.dirname, "golden.json"), "utf8"),

@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { parse } from "yaml";
-import { data } from "./helpers.ts";
+import { data } from "../../../scripts/us/test-fixtures/south-central-credits.ts";
 
 const directory = path.join(import.meta.dirname, "inputs");
 const manifest = JSON.parse(fs.readFileSync(path.join(directory, "imports.json"), "utf8"));
