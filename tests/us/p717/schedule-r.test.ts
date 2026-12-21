@@ -324,9 +324,9 @@ test("taxable benefits gap for income-tax bases and pass through no-income-tax a
 
 test("credits gap on positive household-income awards with the applicable issue link", () => {
   const credits = createStateCreditCalculator({ federalData: federal });
-  for (const [home, wages, programId, amount, issue] of [
+  for (const [home, wages, programId, amount, issue, wageOnlyClaim] of [
     ["US-OK", 19000, "ok-sales-relief", 40, "#724"],
-    ["US-OK", 25000, "ok-sales-relief", 0, undefined],
+    ["US-OK", 25000, "ok-sales-relief", 0, undefined, "ordinary"],
     ["US-NY", 7000, "ny-real-property-credit", 70, undefined],
     ["US-DC", 19000, "dc-schedule-h", 390, undefined],
   ] as const) {
@@ -334,12 +334,16 @@ test("credits gap on positive household-income awards with the applicable issue 
     s.household.monthlyQualifyingRent = 400;
     if (home === "US-NY")
       Object.assign(s.filingUnit, { nyTaxableRental: true, nyResidenceMonths: 12, nyRealPropertyValue: 0 });
-    if (home === "US-OK") s.filingUnit.okEitcReceived = { federal: 0, oklahoma: 0 };
+    if (home === "US-OK") {
+      s.filingUnit.okEitcReceived = { federal: 0, oklahoma: 0 };
+      if (wageOnlyClaim) s.filingUnit.okSalesClaim = wageOnlyClaim;
+    }
     const filed = filedStateInput(s);
     const schedule = complete(calculateStateSchedule(filed));
     const award = (tax: StateIncomeTax) => tax.refundableCredits.find(c => c.programId === programId)?.amount;
     assert.equal(award(complete(credits({ ...filed, schedule }))), amount);
     for (const kind of ["socialSecurityBenefits", "railroadEquivalentBenefits"] as const) {
+      if (home === "US-OK") s.filingUnit.okSalesClaim = "ordinary";
       s.filingUnit.adults[0][kind] = { gross: 3000, taxable: 0, nontaxable: 3000 };
       const household = calculateHousehold(s, singleState(filed.data)).results[0].incomeTax;
       const standalone = credits({ ...filed, schedule });

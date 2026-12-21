@@ -26,6 +26,8 @@ function filed(code: State, lines: Record<string, number>, options: Partial<Para
     year,
   );
   assert.equal(input.federal.pass, "final");
+  // The synthetic filed lines have no EIC. Assume neither amount was received (p1023.md).
+  if (code === "OK") input.filingUnit.okEitcReceived = { federal: 0, oklahoma: 0 };
   if (code === "WV") {
     input.filingUnit.wvHeptcOtherIncome = 0;
     input.filingUnit.adults[0].wvDisabled = false;
@@ -57,6 +59,7 @@ for (const code of states) {
           federalChild: 500,
         },
       );
+      if (code === "OK") input.filingUnit.okSalesClaim = "ordinary";
       input.filingUnit.dependentCare = {
         persons: [{ personId: "child-0", ageAtCare: 5, netExpenses: 3000 }],
         deemedEarningsMonths: [],
@@ -129,6 +132,7 @@ for (const code of states) {
         tenure: "owner",
         overrides: { annualPropertyBill: 0 },
       });
+      if (code === "OK") s.filingUnit.okEitcReceived = { federal: 251, oklahoma: 0 };
       s.filingUnit.dependentCare = {
         persons: [
           {

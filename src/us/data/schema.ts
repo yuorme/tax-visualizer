@@ -574,7 +574,12 @@ export const publicationEditSchema = z.strictObject({
   notOfferedIn: z.array(jurisdictionSchema).optional(),
   onlyIn: z.array(jurisdictionSchema).optional(),
   household: householdEntriesSchema.optional(),
-  filingUnit: z.strictObject({ defaultPremiumPayerId: z.string().min(1) }).optional(),
+  filingUnit: z
+    .union([
+      z.strictObject({ defaultPremiumPayerId: z.string().min(1) }),
+      z.strictObject({ okSalesClaim: z.literal("ordinary") }),
+    ])
+    .optional(),
   homeOverrides: z
     .strictObject({
       combinedSalesPercent: nonnegativeSchema.optional(),

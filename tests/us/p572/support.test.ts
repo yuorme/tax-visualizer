@@ -128,7 +128,10 @@ for (const g of golden.illinois) {
 }
 
 test("Oklahoma's frozen EITC retains a self-supporting qualifying child under the shared residence predicate", () => {
-  const ok = complete(household("US-OK", { wages: [20000], dependents: [unclaimed(8, true)] }));
+  const scenario = household("US-OK", { wages: [20000], dependents: [unclaimed(8, true)] });
+  scenario.filingUnit.okSalesClaim = "ordinary";
+  scenario.filingUnit.okEitcReceived = { federal: 4427, oklahoma: 174 };
+  const ok = complete(scenario);
   assert.equal(ok.line("credit:ok-eitc:applied"), 174);
 });
 
