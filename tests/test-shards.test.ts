@@ -15,6 +15,15 @@ import { dirname, join } from "node:path";
 import { type TestContext, test } from "node:test";
 import { assertShardCoverage, discoverTests, planShards, readTimings, shardNames } from "../scripts/test-shards.ts";
 
+test("each scope assigns every discovered Node test file exactly once", () => {
+  for (const scope of ["shared", "ca", "us"]) {
+    const files = discoverTests(process.cwd(), scope);
+    const assigned = planShards(files).flatMap(shard => shard.files);
+    assert.deepEqual(assigned.sort(), files.toSorted(), scope);
+    assert.equal(new Set(assigned).size, assigned.length, scope);
+  }
+});
+
 test("the longest measured files run in separate, deterministic shards and new files are assigned", () => {
   const longest = [...readTimings()]
     .sort(([a, x], [b, y]) => y - x || (a < b ? -1 : 1))
