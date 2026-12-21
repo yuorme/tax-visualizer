@@ -1,0 +1,65 @@
+Title: City of Opelika Occupation License webpage
+URL: https://www.opelika-al.gov/338/Occupation-License
+Fetched: 2026-12-21
+SHA-256 of the original: 86c48ece9bf10f2fc90edab469e1e679e91663c6e2789cd7271679d556b3d2f8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+- Home
+- Departments
+- Revenue
+- Taxes & Occupation License
+- Occupation License
+
+# Occupation License
+
+- These fees are assessed based on the salary or wages an individual earns within the City of Opelika (1% of the gross wages earned).
+- Employers withhold and remit the occupation license fee on all wages earned within city limits.
+- Wages earned outside of the city are not subject to an occupational license fee.
+- Opelika occupation license is due on or before the last day of the month following the end of each quarter (April 30, July 31, October 31, January 31).
+- Penalties and interest will be assessed on returns and payments received after delinquent date.
+- Businesses are required to file a return each period even if no salaries or wages are earned.
+- Businesses must also submit an annual reconciliation of occupation license fee withheld.
+
+Forms can be obtained by calling 334-705-5160 or by emailing a Revenue employee.
+
+## Printable Forms
+
+- Occupational License Fee Form - Quarterly Form Reconciliation Form 0-1 (PDF)
+- Occupational License Fee Form - Yearly Reconciliation Form 0-3 (PDF)
+
+## Contact Us
+
+- [image: Purchasing - Revenue Manager, Courtney Ross]
+
+### Courtney Ross
+
+Revenue Manager
+Email Courtney Ross
+More Information
+
+### Revenue
+
+Physical Address
+204 S Seventh Street
+Opelika, AL 36803
+204 S Seventh Street Opelika AL 36803
+Directions
+Mailing Address
+P.O. Box 390
+Opelika, AL 36803
+Phone: 334-705-5160
+Fax: 334-705-5163
+Hours
+Monday - Friday
+8 a.m. - 4:30 p.m.
+Directory
+
+### Quick Links
+
+- Alabama Department of Revenue
+- Lee County Revenue Commissioner
+- U.S. Small Business Administration
+
+View All Links
+/QuickLinks.aspx
