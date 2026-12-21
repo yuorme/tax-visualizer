@@ -1,7 +1,7 @@
 ## Milestone retros
 
 A full retro is due at [session end](../../CLAUDE.md#session-length), when a milestone's last PR merges, or at
-25 counted merges, whichever comes first ([M12](../retros/milestone-12-part-2.md)). At the cap, start the retro
+25 counted merges, whichever comes first ([M12](../retros/milestone-12-part-3.md)). At the cap, start the retro
 immediately and hold new issues until its PR is open.
 Count PRs merged in this repo after the previous retro started, excluding all Markdown-only PRs.
 Each retro covers merges through its start. PRs merged while it awaits approval count toward the next retro.
@@ -23,9 +23,14 @@ Rules can cite their retro for reasoning. See [Claude Code's guidance](https://c
 
 ## Recording CI times
 
-- Log each non-docs PR's final-head required `check` time with token totals in the dispatch log. Find the latest
-  successful `CI` run with `gh run list --workflow ci.yml --commit <sha> --json databaseId,conclusion`.
-  Use `gh run view <id> --json jobs` for the latest attempt. Measure from the first job's start to `check` completion
-  and record each job's name and duration so the retro can compare job medians.
-- Tell the user and file an issue if the required `check` time exceeds 10 minutes or is more than 25% above the
-  last retro's median when available. Either threshold breach can support a retro process change.
+- After every non-docs merge, find the latest successful full `CI` run on the final PR head with
+  `gh run list --workflow ci.yml --commit <sha> --json databaseId,conclusion`. Skip cancelled runs and heads
+  superseded by branch updates. Use `gh run view <id> --json jobs` for the latest attempt.
+- In the dispatch log alongside tokens, record the run ID, elapsed time from first job start through required
+  `check` completion (including waits between jobs), each job's name and duration, and the slowest job.
+  Flag any job over eight minutes even if the full run stays under ten. Track late starts separately from runtime.
+- At each dispatch round compare the median of the last five full runs with the ten-minute soft cap.
+  On the first breach, tell the user, file or reopen a CI-speed issue with a milestone and give it the next
+  free coder slot ahead of feature work. A slowdown affects every PR.
+- Also tell the user and track any single run more than 25% above the last retro's median, when available,
+  in a new or existing issue. Either threshold breach can support a retro process change.

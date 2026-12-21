@@ -22,6 +22,8 @@ Before you start:
   edited signed annual total in each applicable tenure. Hold the state if the error could exceed $15.
 
 While working:
+- Follow the statute over conflicting worksheets. If it is silent, refer the question to the orchestrator for
+  a user decision and [record of the ambiguity](../published-vs-law.md).
 - Keep amounts, rates and thresholds in `data/years/`, never in code. Add sources; mark estimates `estimated: true`.
 - Every real gap, estimate and pin in docs, test comments and the PR body must link an open issue. In a
   US-only pull request, an assumption that stays within the $15 rule (reviewer.md, pre-launch US) is only disclosed
