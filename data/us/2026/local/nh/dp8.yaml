@@ -1,0 +1,37 @@
+# Research for #732 only. No working-age launch household specifies a town or parcel.
+# Source names resolve in docs/verification/2026/sources/. Rates are USD per $1,000.
+# Both years use RSA 198:57 III-V. Keep one production schedule in northeast/NH.yaml.
+program: nh-low-moderate-property-relief
+sources: [p4-ne-nh-property-law, p6c-ne-r1-nh-household, p732-nh-dra]
+equalizedCap: 220000
+# DP-8 Tables 1 and 2, indexed by inclusive lower bound through the inclusive cap.
+factors: [1, 0.60, 0.40, 0.20]
+single: { from: [0, 23100, 27800, 32400], cap: 37000 }
+jointHead: { from: [0, 29400, 35300, 41100], cap: 47000 }
+
+# Warrant rates apply to equalized municipal totals excluding utilities, never line 14.
+warrants:
+  2025: { baseYear: 2023, perThousand: 1.120, sources: [p732-nh-dra] }
+  2026: { baseYear: 2024, perThousand: 1.030, sources: [p732-nh-dra] }
+
+manchester:
+  # Claim filed in 2026. Table 3 supplies the dollar ceiling directly.
+  2025:
+    sources: [p732-nh-dra, p732-nh-revaluation]
+    stateEducationTaxPerThousand: 1.51
+    localCap: 142340
+    # Implied by Table 3 C / statutory cap. The 64.8% sales median is a different statistic.
+    impliedRatio: { value: 0.647, estimated: true }
+    medianSalesRatioPercent: 64.8
+  # Claim for the launch tax year, filed in 2027.
+  2026:
+    sources: [p771-nh-rates, p732-nh-revaluation]
+    stateEducationTaxPerThousand: 0.99
+    medianSalesRatioPercent: 99
+    # Use the city's post-revaluation all-property sales median / 100 pending DRA Table 3.
+    equalizationRatio: { value: 0.99, estimated: true }
+    # Carry NH ACS 2025 B25077 to the city's full-market 2026 roll with no exemptions.
+    assessedValueAfterExemptions: { value: 487100, estimated: true, sources: [p4-ne-nh-acs-2025, p732-nh-revaluation] }
+    # Line 12(a) sensitivity under RSA 198:57 V. Full residential use, with either
+    # one tenth or all of the title held by residents. These are hypothetical interests.
+    qualifyingHomesteadPercent: { low: 10, full: 100, estimated: true, sources: [p4-ne-nh-property-law, p732-nh-dra] }

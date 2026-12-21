@@ -1,0 +1,27 @@
+Publisher: New Hampshire Department of Revenue Administration
+Verified: 2026-12-20
+Selected numbers and line references transcribed from the publisher PDFs via web search.
+Direct fetch-source requests returned HTTP 403. No original hashes available.
+
+State Education Property Tax Warrant summaries, page 1, columns 2 and 3
+https://www.revenue.nh.gov/sites/g/files/ehbemt736/files/documents/2025-education-tax-warrant-summary.pdf
+https://www.revenue.nh.gov/sites/g/files/ehbemt736/files/documents/2026-education-tax-warrant-summary.pdf
+Tax year start | Equalized base date (utilities excluded) | State rate per $1,000
+2025-04-01     | 2023-04-01                               | 1.120
+2026-04-01     | 2024-04-01                               | 1.030
+
+2025 DP-8 instructions
+https://www.revenue.nh.gov/sites/g/files/ehbemt736/files/documents/dp-8-form-instructions-2025.pdf
+pp. 1-2: April 1, 2025 residence, 2025 income and final bill, May 1 through June 30, 2026 filing.
+Lines 10-11(b): adult filers' AGI, qualifying trust taxable income and adult nonfilers' AGI.
+p. 3: lower bounds by factor, in USD. Above the last column's ceiling the claimant is ineligible.
+Table                  | 100% |  60%  |  40%  |  20%  | Inclusive ceiling
+1 Single               |    0 | 23100 | 27800 | 32400 | 37000
+2 Married or NH head   |    0 | 29400 | 35300 | 41100 | 47000
+12(a) worksheet: ownership fraction times eligible residential fraction.
+12(b) final local assessment less exemptions. 12(c) = 12(a) x 12(b).
+12(d) Table 3 C. 12(e) = min(12(c), 12(d)).
+13 = 12(e) / 1000. 14 = Table 3 B. 15 = 13 x 14. 16 = table factor. 17 = 15 x 16.
+p. 6 Table 3, A | B (state education per $1,000) | C (local cap in dollars)
+Manchester      | 1.51                          | 142340
+The note above the table allows DRA to correct the ratios and recalculate relief.
