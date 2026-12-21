@@ -1,12 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import materiality from "../../../data/us/materiality.json" with { type: "json" };
 import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { checkJurisdiction, profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
+import { input } from "../p6c-sc/helpers.ts";
 import { child, household, near, year } from "../p414-south-central/production.ts";
 import eligibility from "../p1023/eligibility.json" with { type: "json" };
 import golden from "../p1023/golden.json" with { type: "json" };
@@ -43,6 +46,131 @@ function editor(s: UsScenario, destination?: UsScenario["home"]) {
 
 const federal = "okReceived-federal";
 const state = "okReceived-oklahoma";
+
+function residenceCase(
+  tenure: UsScenario["tenure"],
+  received: NonNullable<UsScenario["filingUnit"]["okEitcReceived"]>,
+) {
+  const s = household("US-OK", {
+    wages: [48000],
+    tenure,
+    dependents: [child(8, { monthsInHome: 7 })],
+    ...(tenure === "owner" && { overrides: { annualPropertyBill: 500, propertyReliefAlreadyIncluded: true } }),
+  });
+  s.filingUnit.okEitcReceived = received;
+  return s;
+}
+
+// Complete the unanswered OK questions independently. On these standard-deduction
+// households the receipt endpoints cover maximum relief and no relief. Check
+// the combined range, including both claims and each claimed child's domicile.
+function checkExposure(s: UsScenario) {
+  const unit = s.filingUnit;
+  const possibilities = <T>(entered: T | undefined, options: T[]) => (entered === undefined ? options : [entered]);
+  const amounts = (entered?: number) => possibilities(entered, [0, 51000]);
+  const claims = possibilities(unit.okSalesClaim, ["ordinary", "disability", "excluded"] as const);
+  const owners =
+    s.tenure === "owner" ? possibilities(unit.okPropertyClaim, ["eligible", "excluded"] as const) : [undefined];
+  let families: (typeof unit.dependents)[] = [[]];
+  for (const d of unit.dependents)
+    families = families.flatMap(family =>
+      possibilities(d.okSalesResident, [true, false]).map(okSalesResident => [...family, { ...d, okSalesResident }]),
+    );
+  const totals: number[] = [];
+  for (const okSalesClaim of claims)
+    for (const okPropertyClaim of owners)
+      for (const dependents of families)
+        for (const federal of amounts(unit.okEitcReceived?.federal))
+          for (const oklahoma of amounts(unit.okEitcReceived?.oklahoma))
+            for (const okOtherReceipts of amounts(unit.okOtherReceipts)) {
+              const filingUnit = {
+                ...unit,
+                dependents,
+                okSalesClaim,
+                okPropertyClaim,
+                okOtherReceipts,
+                okEitcReceived: { federal, oklahoma },
+              };
+              const result = calculateHousehold({ ...s, filingUnit }, data).results.find(
+                r => r.jurisdiction === "US-OK",
+              );
+              assert.ok(result?.tax.eligibleForRanking);
+              totals.push(result.tax.netYearlyTax);
+            }
+  const low = Math.min(...totals);
+  const high = Math.max(...totals);
+  const { tax } = editor(s);
+  if (high - low <= materiality.annualTaxUsd) {
+    assert.equal(tax.eligibleForRanking, true, `unnecessary hold for totals ${low} to ${high}`);
+    assert.ok(Math.max(high - tax.netYearlyTax, tax.netYearlyTax - low) <= materiality.annualTaxUsd);
+  } else {
+    assert.equal(tax.eligibleForRanking, false, `unresolved totals ${low} to ${high}`);
+  }
+  return { low, high };
+}
+
+test("actual receipts above the highest 538-S limit settle the return before residence or owner eligibility", () => {
+  const owner = residenceCase("owner", { federal: 2001 });
+  assert.deepEqual(checkExposure(owner), { low: 6446, high: 6446 });
+  assert.equal(editor(owner).tax.netYearlyTax, 6446);
+  for (const topic of ["Household", "Retirement"] as const) {
+    const estimate = topicEstimate({ scenario: owner }, data);
+    const ids = fieldsFor(topic, owner, viewSchema.parse({}), estimate)
+      .filter(f => f.id.startsWith("ok"))
+      .map(f => f.id);
+    assert.deepEqual(ids, [federal]);
+  }
+  for (const tenure of ["owner", "renter"] as const) {
+    for (const paid of [{ oklahoma: 2000.5 }, { federal: 1999.25, oklahoma: 1.25 }]) {
+      const s = residenceCase(tenure, paid);
+      checkExposure(s);
+      assert.equal(editor(s).tax.netYearlyTax, tenure === "owner" ? 6446 : 5946);
+    }
+    const below = residenceCase(tenure, { federal: 1999.24, oklahoma: 1.25 });
+    editor(below).withheld("okSalesResident");
+    const { low, high } = checkExposure(below);
+    assert.equal(high - low, 80);
+  }
+});
+
+test("a settled preliminary Schedule A estimate still uses current awards independently of filed payments", () => {
+  const credits = createStateCreditCalculator({ federalData: year.federal });
+  const filed = input(
+    {
+      id: "538-S residence",
+      jurisdiction: "US-OK",
+      income: 48000,
+      ownerTax: 500,
+      childAges: [8],
+      childMonths: [7],
+      federalEitc: 570,
+      federalChild: 2200,
+      tax: 1571,
+      net: 1461,
+      expected: {},
+    },
+    year,
+  );
+  assert.equal(filed.federal.pass, "final");
+  const preliminary = { pass: "preliminary" as const, linesBeforeIncomeTaxSalt: filed.federal.lines };
+  const unit = filed.filingUnit;
+  for (const federal of [filed.federal, preliminary]) {
+    unit.okEitcReceived = { federal: 2000 };
+    delete unit.dependents[0].okSalesResident;
+    const unresolved = credits({ ...filed, federal });
+    assert.equal(unresolved.status, "incomplete");
+    assert.equal(unresolved.gaps[0].path, "okSalesResident");
+    unit.okEitcReceived = { federal: 2001 };
+    for (const resident of [undefined, false, true]) {
+      if (resident !== undefined) unit.dependents[0].okSalesResident = resident;
+      const result = credits({ ...filed, federal });
+      assert.equal(result.status, "complete");
+      const relief = federal.pass === "preliminary" && resident ? 80 : 0;
+      assert.equal(result.value.returnLines["credit:ok-sales-relief:applied"], relief);
+      assert.equal(result.value.netIncomeTax, 1461 - relief);
+    }
+  }
+});
 
 test("538-S can be settled by declining the claim or by one payment without placeholder zeros", () => {
   const low = household("US-OK", { wages: [15000] });
@@ -88,6 +216,7 @@ test("each Oklahoma gap exposes every single answer that can settle the return",
   partial.filingUnit.okOtherReceipts = property.other;
   partial.filingUnit.okEitcReceived = { oklahoma: 0 };
   const cases: [string, UsScenario][] = [
+    ["okSalesResident", residenceCase("owner", { federal: 2000 })],
     ["okSalesClaim", renter(sales.wages)],
     ["okSalesResident", family],
     ["okOtherReceipts", disability],
@@ -99,6 +228,7 @@ test("each Oklahoma gap exposes every single answer that can settle the return",
   ];
   for (const [gap, s] of cases) {
     editor(s).withheld(gap);
+    checkExposure(s);
     const estimate = topicEstimate({ scenario: s }, data);
     const view = viewSchema.parse({});
     // Probe the engine with each answer independently of the editor's visibility rules.
@@ -224,6 +354,7 @@ test("538-H asks only owners with a material refund, then shares the two payment
     s.filingUnit.okSalesClaim = "excluded";
     if (!row.gap) {
       s.filingUnit.okOtherReceipts = property.other;
+      assert.deepEqual(checkExposure(s), { low: row.zero, high: row.missing });
       assert.equal(editor(s).tax.netYearlyTax, row.missing);
       assert.ok(!editor(s).ids.includes("okPropertyClaim"));
       assert.ok(!editor(s).ids.includes(federal));

@@ -386,6 +386,32 @@ try {
       assert.equal(draft().filingUnit.dependents[0].okSalesResident, true);
       await fits();
 
+      // The payment alone rules out both claims. Neither residence nor
+      // 538-H eligibility can change the signed total (p1041.md).
+      await open({
+        ...ok,
+        tenure: "owner",
+        homeOverrides: { home: "US-OK", year: 2026, annualPropertyBill: 500, propertyReliefAlreadyIncluded: true },
+        filingUnit: {
+          ...ok.filingUnit,
+          adults: [{ ...ok.filingUnit.adults[0], grossAnnualWages: 48000 }],
+          dependents: [{ ...family.filingUnit.dependents[0], monthsInHome: 7 }],
+        },
+      });
+      await withheld("okSalesResident");
+      for (const topic of ["Household", "Retirement"]) {
+        await page.selectOption("#us-topic", topic);
+        await withheld("okSalesResident");
+        await federal.fill("2001");
+        await total("$6,446");
+        assert.equal(await page.locator("#us-topic-okSalesResident-1").count(), 0);
+        assert.equal(await page.locator("#us-topic-okPropertyClaim").count(), 0);
+        assert.deepEqual(draft().filingUnit.okEitcReceived, { federal: 2001 });
+        await fits();
+        await federal.fill("2000");
+        await withheld("okSalesResident");
+      }
+
       // #836 pension classifications survive a reload, including a federally penalty-free early payment.
       for (const [home, kind] of [
         ["US-AL", "military"],
