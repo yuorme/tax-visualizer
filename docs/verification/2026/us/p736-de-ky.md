@@ -34,8 +34,10 @@ the full independent calculation, including every offered edit. All signed diffe
 [Schedule 1-A lines 37–43](../sources/p672-schedule-1a.txt). PE US 2.162.1 includes the latter
 in `parameters/gov/irs/deductions/deductions_if_not_itemizing.yaml`. The offline test checks
 both parts and their sum independently in both views even when taxable income floors at zero.
-The aligned capture supplies taxable income but lacks the separate deduction fields. The general
-aligned comparator remains with [#998](https://github.com/yuorme/tax-visualizer/issues/998).
+The aligned capture supplies taxable income but lacks the separate deduction fields. The
+[shared scorer](../../../../scripts/us/acceptance/compare.ts) uses the statewide Schedule 1-A
+amount and, for two standard elections, the statewide ordinary deduction. For itemizers it
+derives the aligned total from aligned AGI less positive taxable income.
 
 | Profile | Ordinary | Schedule 1-A | Combined | Taxable |
 | --- | ---: | ---: | ---: | ---: |

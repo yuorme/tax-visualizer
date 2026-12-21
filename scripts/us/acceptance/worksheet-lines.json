@@ -1,0 +1,1724 @@
+{
+  "AK": {
+    "hand": "p736-hand",
+    "required": [
+      "ak-other-employee-programs-zero",
+      "city-income",
+      "county-income",
+      "federal_gasoline",
+      "property",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": ["employee_medicare_tax", "employee_social_security_tax", "employee_state_payroll_tax", "income_tax"],
+    "payroll": ["ak-other-employee-programs-zero", "ak-unemployment-employee"],
+    "credits": {}
+  },
+  "AL": {
+    "hand": "hand.csv",
+    "required": [
+      "al-credits",
+      "al-employee-payroll-zero",
+      "al-federal-subtraction",
+      "al-local-alternative",
+      "al-local-high",
+      "al-local-low",
+      "al-occupational",
+      "al-taxable",
+      "al-withheld",
+      "city-income",
+      "column-total",
+      "county-income",
+      "federal-net",
+      "federal_gasoline",
+      "fica",
+      "payment",
+      "property",
+      "sales",
+      "state-income",
+      "state-refund",
+      "state_gasoline"
+    ],
+    "sparse": {
+      "review-al-occupational": ["single-high-itemizing/owner", "single-high-itemizing/renter"],
+      "review-al-withholding": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"]
+    },
+    "references": [],
+    "payroll": ["al-employee-payroll-zero"],
+    "credits": {}
+  },
+  "AR": {
+    "hand": "hand.csv",
+    "required": [
+      "ar-additional-credit",
+      "ar-care",
+      "ar-employee-payroll-zero",
+      "ar-gross",
+      "ar-personal-credit",
+      "ar-primary",
+      "ar-split",
+      "ar-spouse",
+      "city-income",
+      "column-total",
+      "county-income",
+      "federal-net",
+      "federal_gasoline",
+      "fica",
+      "payment",
+      "property",
+      "sales",
+      "state-income",
+      "state-refund",
+      "state_gasoline"
+    ],
+    "sparse": {
+      "review-ar-index": [
+        "mfj-child-care/owner",
+        "mfj-child-care/renter",
+        "mfj-no-children/owner",
+        "mfj-no-children/renter",
+        "mfj-senior-working/owner",
+        "mfj-senior-working/renter",
+        "mfj-two-children/owner",
+        "mfj-two-children/renter"
+      ]
+    },
+    "references": [],
+    "payroll": ["ar-employee-payroll-zero"],
+    "credits": {
+      "ar-additional-credit": ["ar-additional-credit"],
+      "ar-care": ["ar-dependent-care:ordinary"],
+      "ar-personal-credit": ["ar-personal-credit"]
+    }
+  },
+  "AZ": {
+    "hand": "hand.csv",
+    "required": [
+      "az-employee-payroll-zero",
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "federal_gasoline",
+      "property",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {
+      "az-care-expenses": [
+        "hoh-child-care/owner",
+        "hoh-child-care/renter",
+        "mfj-child-care/owner",
+        "mfj-child-care/renter"
+      ],
+      "az-care-subtraction": [
+        "hoh-child-care/owner",
+        "hoh-child-care/renter",
+        "mfj-child-care/owner",
+        "mfj-child-care/renter"
+      ],
+      "az-dependent-credit": [
+        "hoh-child-care/owner",
+        "hoh-child-care/renter",
+        "mfj-child-care/owner",
+        "mfj-child-care/renter"
+      ],
+      "az-federal-care-credit": [
+        "hoh-child-care/owner",
+        "hoh-child-care/renter",
+        "mfj-child-care/owner",
+        "mfj-child-care/renter"
+      ],
+      "az-increased-excise-credit": [
+        "hoh-child-care/owner",
+        "hoh-child-care/renter",
+        "mfj-child-care/owner",
+        "mfj-child-care/renter"
+      ],
+      "az-property-refund": [
+        "hoh-child-care/owner",
+        "hoh-child-care/renter",
+        "mfj-child-care/owner",
+        "mfj-child-care/renter"
+      ],
+      "review-az-care": [
+        "hoh-child-care/owner",
+        "hoh-child-care/renter",
+        "mfj-child-care/owner",
+        "mfj-child-care/renter"
+      ]
+    },
+    "references": [],
+    "payroll": ["az-employee-payroll-zero"],
+    "credits": {
+      "az-dependent-credit": ["az-dependent-credit"],
+      "az-increased-excise-credit": ["az-increased-excise-credit"],
+      "az-property-refund": ["az-property-refund"]
+    }
+  },
+  "CA": {
+    "hand": "p736-hand",
+    "required": [
+      "ca-other-employee-payroll-zero",
+      "ca-state-disability",
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "federal_gasoline",
+      "property",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": [
+      "employee_medicare_tax",
+      "employee_social_security_tax",
+      "employee_state_payroll_tax",
+      "income_tax",
+      "state_income_tax"
+    ],
+    "payroll": ["ca-other-employee-payroll-zero", "ca-state-disability"],
+    "credits": {}
+  },
+  "CO": {
+    "hand": "p736-hand",
+    "required": [
+      "city-income",
+      "co-famli",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "federal_gasoline",
+      "property",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": [
+      "default-federal-income",
+      "default-state-income",
+      "employee_medicare_tax",
+      "employee_social_security_tax",
+      "income_tax",
+      "state_income_tax",
+      "state_refundable_credits"
+    ],
+    "payroll": ["co-famli"],
+    "credits": {}
+  },
+  "CT": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "ct-earned-income",
+      "ct-paid-leave",
+      "ct-personal",
+      "ct-property-tax-credit",
+      "federal_gasoline",
+      "property",
+      "review-ct-grant",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": [],
+    "payroll": ["ct-paid-leave"],
+    "credits": {
+      "ct-earned-income": ["ct-earned-income"],
+      "ct-personal": ["ct-personal-credit-{status}"],
+      "ct-property-tax-credit": ["ct-property-tax-credit"],
+      "review-ct-grant": ["ct-senior-disabled-renter"]
+    }
+  },
+  "DE": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "de-dependent-care",
+      "de-eitc-election-nonrefundable",
+      "de-eitc-election-refundable",
+      "de-full-coverage-state-plan",
+      "de-ordinary-housing-relief-default",
+      "de-personal-credit",
+      "default-city-income",
+      "default-county-income",
+      "default-federal-income",
+      "default-local-refund",
+      "default-salt",
+      "default-state-income",
+      "default-state-payment",
+      "default-state-refund",
+      "federal-income",
+      "federal_gasoline",
+      "local-refund",
+      "property",
+      "sales",
+      "salt",
+      "state-income",
+      "state-payment",
+      "state-refund",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": [],
+    "payroll": ["de-full-coverage-state-plan"],
+    "credits": {
+      "de-dependent-care": ["de-dependent-care"],
+      "de-eitc-election-nonrefundable": ["de-eitc-election:nonrefundable"],
+      "de-eitc-election-refundable": ["de-eitc-election:refundable"],
+      "de-ordinary-housing-relief-default": ["de-ordinary-housing-relief-default"],
+      "de-personal-credit": ["de-personal-credit"]
+    }
+  },
+  "FL": {
+    "hand": "p736-hand",
+    "required": [
+      "city-income",
+      "county-income",
+      "federal_gasoline",
+      "fl-employee-program-default",
+      "property",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": ["employee_medicare_tax", "employee_social_security_tax", "income_tax", "state_income_tax"],
+    "payroll": ["fl-employee-program-default"],
+    "credits": {}
+  },
+  "GA": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "federal_gasoline",
+      "ga-dependent-care",
+      "ga-eligible-itemizer",
+      "ga-employee-program-default",
+      "ga-low-income-credit",
+      "ga-qualifying-child-under-six",
+      "property",
+      "sales",
+      "state-income",
+      "state-refund",
+      "state_gasoline"
+    ],
+    "sparse": {
+      "federal-itemized-net": [
+        "mfj-high-itemizing/owner",
+        "mfj-high-itemizing/renter",
+        "single-high-itemizing/owner",
+        "single-high-itemizing/renter"
+      ],
+      "ga-federal-salt": [
+        "mfj-high-itemizing/owner",
+        "mfj-high-itemizing/renter",
+        "single-high-itemizing/owner",
+        "single-high-itemizing/renter"
+      ],
+      "ga-salt-addback": [
+        "mfj-high-itemizing/owner",
+        "mfj-high-itemizing/renter",
+        "single-high-itemizing/owner",
+        "single-high-itemizing/renter"
+      ],
+      "ga-schedule-a-payment": [
+        "mfj-high-itemizing/owner",
+        "mfj-high-itemizing/renter",
+        "single-high-itemizing/owner",
+        "single-high-itemizing/renter"
+      ],
+      "review-ga-addback": [
+        "mfj-high-itemizing/owner",
+        "mfj-high-itemizing/renter",
+        "single-high-itemizing/owner",
+        "single-high-itemizing/renter"
+      ]
+    },
+    "references": [],
+    "payroll": ["ga-employee-program-default"],
+    "credits": {
+      "ga-dependent-care": ["ga-dependent-care"],
+      "ga-eligible-itemizer": ["ga-eligible-itemizer"],
+      "ga-low-income-credit": ["ga-low-income-credit"],
+      "ga-qualifying-child-under-six": ["ga-qualifying-child-under-six"]
+    }
+  },
+  "HI": {
+    "hand": "p736-hand",
+    "required": [
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "federal_gasoline",
+      "hi-prepaid-health-premium-limit",
+      "hi-prepaid-health-worker-premium",
+      "hi-temporary-disability",
+      "property",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": [
+      "employee_medicare_tax",
+      "employee_social_security_tax",
+      "employee_state_payroll_tax",
+      "income_tax",
+      "state_income_tax",
+      "state_refundable_credits"
+    ],
+    "payroll": ["hi-prepaid-health-premium-limit", "hi-temporary-disability"],
+    "credits": {}
+  },
+  "IA": {
+    "hand": "p736-hand",
+    "required": [
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "federal_gasoline",
+      "ia-other-worker-payroll",
+      "property",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": ["employee_medicare_tax", "employee_social_security_tax", "income_tax", "state_income_tax"],
+    "payroll": ["ia-other-worker-payroll"],
+    "credits": {}
+  },
+  "ID": {
+    "hand": "p736-hand",
+    "required": [
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "federal_gasoline",
+      "id-employee-payroll-zero",
+      "property",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": [
+      "employee_medicare_tax",
+      "employee_social_security_tax",
+      "income_tax",
+      "state_income_tax",
+      "state_refundable_credits"
+    ],
+    "payroll": ["id-employee-payroll-zero"],
+    "credits": {}
+  },
+  "IL": {
+    "hand": "p736-hand",
+    "required": [
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "federal_gasoline",
+      "il-other-worker-payroll",
+      "property",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": ["employee_medicare_tax", "employee_social_security_tax", "income_tax", "state_income_tax"],
+    "payroll": ["il-other-worker-payroll"],
+    "credits": {}
+  },
+  "IN": {
+    "hand": "p736-hand",
+    "required": [
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "federal_gasoline",
+      "in-lake-county",
+      "in-other-worker-payroll",
+      "property",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {
+      "in-acs-property-before-relief": [
+        "mfj-senior-retired/owner",
+        "mfj-senior-working/owner",
+        "single-senior-retired/owner",
+        "single-senior-working-pension/owner"
+      ]
+    },
+    "references": ["employee_medicare_tax", "employee_social_security_tax", "income_tax", "state_income_tax"],
+    "payroll": ["in-other-worker-payroll"],
+    "credits": {
+      "in-lake-county": ["in-lake-county"]
+    }
+  },
+  "KS": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "federal_gasoline",
+      "ks-homestead-deferred",
+      "ks-homestead-eitc-over-cutoff",
+      "ks-homestead-max-prior-eitc",
+      "ks-homestead-no-prior-eitc",
+      "ks-other-worker-payroll",
+      "ks-safesr-deferred",
+      "ks-svr-deferred",
+      "property",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": ["employee_medicare_tax", "employee_social_security_tax", "income_tax", "state_income_tax"],
+    "payroll": ["ks-other-worker-payroll"],
+    "credits": {
+      "ks-homestead-deferred": ["ks-homestead-deferred"],
+      "ks-safesr-deferred": ["ks-safesr-deferred"],
+      "ks-svr-deferred": ["ks-svr-deferred"]
+    }
+  },
+  "KY": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-federal-income",
+      "default-local-refund",
+      "default-salt",
+      "default-state-income",
+      "default-state-payment",
+      "default-state-refund",
+      "federal-income",
+      "federal_gasoline",
+      "ky-dependent-care",
+      "ky-employee-payroll-zero",
+      "ky-family-size",
+      "ky-personal",
+      "local-refund",
+      "property",
+      "sales",
+      "salt",
+      "state-income",
+      "state-payment",
+      "state-refund",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": [],
+    "payroll": ["ky-employee-payroll-zero"],
+    "credits": {
+      "ky-dependent-care": ["ky-dependent-care"],
+      "ky-family-size": ["ky-family-size"],
+      "ky-personal": ["ky-personal"]
+    }
+  },
+  "LA": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "federal_gasoline",
+      "la-dependent-care",
+      "la-eitc",
+      "la-employee-payroll-zero",
+      "la-workforce-child-care",
+      "property",
+      "sales",
+      "state-income",
+      "state-refund",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": [],
+    "payroll": ["la-employee-payroll-zero"],
+    "credits": {
+      "la-dependent-care": ["la-dependent-care:nonrefundable", "la-dependent-care:refundable"],
+      "la-eitc": ["la-eitc"],
+      "la-workforce-child-care": ["la-workforce-child-care:nonrefundable", "la-workforce-child-care:refundable"]
+    }
+  },
+  "MA": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "federal_gasoline",
+      "ma-child-family",
+      "ma-community-investment",
+      "ma-conservation-land-donation",
+      "ma-earned-income",
+      "ma-low-income",
+      "ma-pfml-family",
+      "ma-pfml-medical",
+      "ma-residential-improvement-credits",
+      "ma-senior-circuit-breaker",
+      "ma-ui-worker-zero",
+      "property",
+      "sales",
+      "state-income",
+      "state-refund",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": [],
+    "payroll": ["ma-pfml-family", "ma-pfml-medical"],
+    "credits": {
+      "ma-child-family": ["ma-child-family"],
+      "ma-community-investment": [],
+      "ma-conservation-land-donation": [],
+      "ma-earned-income": ["ma-earned-income"],
+      "ma-low-income": ["ma-low-income"],
+      "ma-residential-improvement-credits": [],
+      "ma-senior-circuit-breaker": ["ma-senior-circuit-breaker"]
+    }
+  },
+  "MD": {
+    "hand": "hand.csv",
+    "required": [
+      "annual",
+      "city-income",
+      "county-income",
+      "default-annual",
+      "default-city-income",
+      "default-county-income",
+      "default-federal-deduction",
+      "default-federal-income",
+      "default-federal-salt",
+      "default-federal-taxable",
+      "default-local-refund",
+      "default-state-income",
+      "default-state-payment",
+      "default-state-refund",
+      "federal-additional-medicare",
+      "federal-deduction",
+      "federal-eic",
+      "federal-income",
+      "federal-medicare",
+      "federal-salt",
+      "federal-social-security",
+      "federal-taxable",
+      "federal_gasoline",
+      "local-refund",
+      "md-before-credits",
+      "md-child-credit",
+      "md-dependent-care-nonrefundable",
+      "md-dependent-care-refundable",
+      "md-eitc-reconciliation-nonrefundable",
+      "md-eitc-reconciliation-refundable",
+      "md-homeowners-credit",
+      "md-htc-in-bill",
+      "md-local-bill",
+      "md-local-eic",
+      "md-no-2026-famli-contribution",
+      "md-poverty-credit",
+      "md-renters-credit",
+      "md-schedule-1a",
+      "md-senior-credit",
+      "md-taxable",
+      "property",
+      "review-county",
+      "review-refund",
+      "sales",
+      "state-income",
+      "state-payment",
+      "state-refund",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": [],
+    "payroll": ["md-no-2026-famli-contribution"],
+    "credits": {
+      "md-child-credit": ["md-child-credit"],
+      "md-dependent-care-nonrefundable": ["md-dependent-care:nonrefundable"],
+      "md-dependent-care-refundable": ["md-dependent-care:refundable"],
+      "md-eitc-reconciliation-nonrefundable": ["md-eitc-reconciliation:nonrefundable"],
+      "md-eitc-reconciliation-refundable": ["md-eitc-reconciliation:refundable"],
+      "md-homeowners-credit": ["md-homeowners-credit"],
+      "md-poverty-credit": ["md-poverty-credit"],
+      "md-renters-credit": ["md-renters-credit"],
+      "md-senior-credit": ["md-senior-credit"]
+    }
+  },
+  "ME": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "column-total",
+      "county-income",
+      "federal-additional-medicare",
+      "federal-agi",
+      "federal-care",
+      "federal-eic",
+      "federal-income",
+      "federal-medicare",
+      "federal-social-security",
+      "federal-taxable",
+      "federal_gasoline",
+      "me-adult-dependent-care-nonrefundable",
+      "me-adult-dependent-care-refundable",
+      "me-agi",
+      "me-before",
+      "me-child-dependent-care-nonrefundable",
+      "me-child-dependent-care-refundable",
+      "me-deduction",
+      "me-dependent-credit",
+      "me-earned-income",
+      "me-exemption",
+      "me-other-worker",
+      "me-pfml",
+      "me-property-fairness",
+      "me-sales-fairness",
+      "me-taxable",
+      "property",
+      "sales",
+      "state-income",
+      "state-payment",
+      "state-refund",
+      "state_gasoline"
+    ],
+    "sparse": {
+      "edit-charitable-gifts": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-city-rate": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-county-rate": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-driving-distance": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-health-premium": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-home-value": ["mfj-two-children/owner", "single/owner"],
+      "edit-housing-subsidy": ["mfj-two-children/renter", "single/renter"],
+      "edit-medical-expenses": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-mortgage-interest": ["mfj-two-children/owner", "single/owner"],
+      "edit-no-gasoline": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-premium-payer": ["mfj-two-children/owner", "mfj-two-children/renter"],
+      "edit-property-bill": ["mfj-two-children/owner", "single/owner"],
+      "edit-property-bill-before-relief": ["mfj-two-children/owner", "single/owner"],
+      "edit-rent": ["mfj-two-children/renter", "single/renter"],
+      "edit-roth-401k": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-sales-rate": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-taxable-spending": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-traditional-401k": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "review-leave": [
+        "hoh-child-care/owner",
+        "hoh-child-care/renter",
+        "hoh-eitc-two-children/owner",
+        "hoh-eitc-two-children/renter",
+        "hoh-one-child/owner",
+        "hoh-one-child/renter",
+        "mfj-child-care/owner",
+        "mfj-child-care/renter",
+        "mfj-eitc-two-children/owner",
+        "mfj-eitc-two-children/renter",
+        "mfj-no-children/owner",
+        "mfj-no-children/renter",
+        "mfj-two-children/owner",
+        "mfj-two-children/renter",
+        "single-eitc/owner",
+        "single-eitc/renter",
+        "single/owner",
+        "single/renter"
+      ],
+      "review-net": ["mfj-child-care/owner", "mfj-child-care/renter"],
+      "review-refund": [
+        "hoh-child-care/owner",
+        "hoh-child-care/renter",
+        "hoh-eitc-two-children/owner",
+        "hoh-eitc-two-children/renter",
+        "hoh-one-child/owner",
+        "hoh-one-child/renter",
+        "mfj-child-care/owner",
+        "mfj-child-care/renter",
+        "mfj-eitc-two-children/owner",
+        "mfj-eitc-two-children/renter",
+        "mfj-two-children/owner",
+        "mfj-two-children/renter"
+      ]
+    },
+    "references": [],
+    "payroll": ["me-pfml"],
+    "credits": {
+      "me-adult-dependent-care-nonrefundable": ["me-adult-dependent-care:nonrefundable"],
+      "me-adult-dependent-care-refundable": ["me-adult-dependent-care:refundable"],
+      "me-child-dependent-care-nonrefundable": ["me-child-dependent-care:nonrefundable"],
+      "me-child-dependent-care-refundable": ["me-child-dependent-care:refundable"],
+      "me-dependent-credit": ["me-dependent-credit"],
+      "me-earned-income": ["me-earned-income"],
+      "me-property-fairness": ["me-property-fairness"],
+      "me-sales-fairness": ["me-sales-fairness-{status}"]
+    }
+  },
+  "MI": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "federal_gasoline",
+      "mi-farmland-preservation",
+      "mi-home-heating",
+      "mi-other-worker-payroll",
+      "property",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {
+      "mi-premiums": [
+        "mfj-senior-retired/owner",
+        "mfj-senior-retired/renter",
+        "single-senior-retired/owner",
+        "single-senior-retired/renter"
+      ],
+      "mi-resources": [
+        "mfj-senior-retired/owner",
+        "mfj-senior-retired/renter",
+        "single-senior-retired/owner",
+        "single-senior-retired/renter"
+      ],
+      "review-mi-refund": [
+        "mfj-senior-retired/owner",
+        "mfj-senior-retired/renter",
+        "single-senior-retired/owner",
+        "single-senior-retired/renter"
+      ]
+    },
+    "references": ["employee_medicare_tax", "employee_social_security_tax", "income_tax"],
+    "payroll": ["mi-other-worker-payroll"],
+    "credits": {
+      "mi-farmland-preservation": ["mi-farmland-preservation"],
+      "mi-home-heating": ["mi-home-heating"],
+      "review-mi-refund": ["mi-homestead-credit"]
+    }
+  },
+  "MN": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "federal_gasoline",
+      "mn-homeowner-refund",
+      "mn-other-payroll",
+      "mn-paid-leave",
+      "property",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {
+      "mn-basic": [
+        "mfj-child-care/owner",
+        "mfj-child-care/renter",
+        "mfj-two-children/owner",
+        "mfj-two-children/renter",
+        "single-high-itemizing/renter"
+      ],
+      "mn-charity-subtraction": [
+        "mfj-child-care/owner",
+        "mfj-child-care/renter",
+        "mfj-two-children/owner",
+        "mfj-two-children/renter",
+        "single-high-itemizing/renter"
+      ],
+      "mn-itemized-limited": [
+        "mfj-child-care/owner",
+        "mfj-child-care/renter",
+        "mfj-two-children/owner",
+        "mfj-two-children/renter",
+        "single-high-itemizing/renter"
+      ],
+      "mn-marriage": [
+        "mfj-child-care/owner",
+        "mfj-child-care/renter",
+        "mfj-two-children/owner",
+        "mfj-two-children/renter",
+        "single-high-itemizing/renter"
+      ],
+      "mn-renter-credit": [
+        "mfj-child-care/owner",
+        "mfj-child-care/renter",
+        "mfj-two-children/owner",
+        "mfj-two-children/renter",
+        "single-high-itemizing/renter"
+      ],
+      "mn-standard-limited": [
+        "mfj-child-care/owner",
+        "mfj-child-care/renter",
+        "mfj-two-children/owner",
+        "mfj-two-children/renter",
+        "single-high-itemizing/renter"
+      ],
+      "mn-taxable": [
+        "mfj-child-care/owner",
+        "mfj-child-care/renter",
+        "mfj-two-children/owner",
+        "mfj-two-children/renter",
+        "single-high-itemizing/renter"
+      ],
+      "review-mn-net": [
+        "mfj-child-care/owner",
+        "mfj-child-care/renter",
+        "mfj-two-children/owner",
+        "mfj-two-children/renter",
+        "single-high-itemizing/renter"
+      ]
+    },
+    "references": ["employee_medicare_tax", "employee_social_security_tax", "income_tax"],
+    "payroll": ["mn-other-payroll", "mn-paid-leave"],
+    "credits": {
+      "mn-homeowner-refund": ["mn-homeowner-refund"],
+      "mn-marriage": ["mn-marriage"],
+      "mn-renter-credit": ["mn-renter-credit"]
+    }
+  },
+  "MO": {
+    "hand": "p736-hand",
+    "required": [
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "federal_gasoline",
+      "mo-other-worker-payroll",
+      "mo-property-relief-deferred",
+      "mo-st-louis-earnings-tax",
+      "property",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": [
+      "additional_medicare_tax",
+      "default-federal-income",
+      "default-state-income",
+      "employee_medicare_tax",
+      "employee_social_security_tax",
+      "income_tax",
+      "state_income_tax"
+    ],
+    "payroll": ["mo-other-worker-payroll"],
+    "credits": {
+      "mo-property-relief-deferred": ["mo-property-relief-deferred"]
+    }
+  },
+  "MS": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "federal_gasoline",
+      "ms-common-case-credits",
+      "ms-dependent-care",
+      "ms-employee-payroll-zero",
+      "property",
+      "sales",
+      "state-income",
+      "state-refund",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": [],
+    "payroll": ["ms-employee-payroll-zero"],
+    "credits": {
+      "ms-common-case-credits": ["ms-common-case-credits"],
+      "ms-dependent-care": ["ms-dependent-care"]
+    }
+  },
+  "MT": {
+    "hand": "p736-hand",
+    "required": [
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "federal_gasoline",
+      "mt-employee-payroll-zero",
+      "mt-property-tax-assistance",
+      "property",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": [
+      "employee_medicare_tax",
+      "employee_social_security_tax",
+      "income_tax",
+      "state_income_tax",
+      "state_refundable_credits"
+    ],
+    "payroll": ["mt-employee-payroll-zero"],
+    "credits": {
+      "mt-property-tax-assistance": ["mt-property-tax-assistance"]
+    }
+  },
+  "NC": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "federal_gasoline",
+      "nc-circuit-breaker-deferred",
+      "nc-dependent-care-repealed",
+      "nc-employee-program-default",
+      "nc-historic-home-rehabilitation-credit",
+      "nc-homestead-tax-excluded",
+      "nc-ordinary-wage-credit-default",
+      "property",
+      "sales",
+      "state-income",
+      "state-refund",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": [],
+    "payroll": ["nc-employee-program-default"],
+    "credits": {
+      "nc-dependent-care-repealed": [],
+      "nc-historic-home-rehabilitation-credit": [],
+      "nc-ordinary-wage-credit-default": ["nc-ordinary-wage-credit-default"]
+    }
+  },
+  "ND": {
+    "hand": "p736-hand",
+    "required": [
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "federal_gasoline",
+      "nd-income-return-housing-credit",
+      "nd-other-worker-payroll",
+      "property",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": ["employee_medicare_tax", "employee_social_security_tax", "income_tax", "state_income_tax"],
+    "payroll": ["nd-other-worker-payroll"],
+    "credits": {
+      "nd-income-return-housing-credit": ["nd-income-return-housing-credit"]
+    }
+  },
+  "NE": {
+    "hand": "p736-hand",
+    "required": [
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "federal_gasoline",
+      "ne-community-college-credit",
+      "ne-other-worker-payroll",
+      "property",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": ["employee_medicare_tax", "employee_social_security_tax", "income_tax", "state_income_tax"],
+    "payroll": ["ne-other-worker-payroll"],
+    "credits": {
+      "ne-community-college-credit": ["ne-community-college-credit"]
+    }
+  },
+  "NJ": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "federal_gasoline",
+      "local-refund",
+      "nj-anchor-prior-year-proxy",
+      "nj-before",
+      "nj-child-credit",
+      "nj-child-dependent-care",
+      "nj-earned-income",
+      "nj-family-leave",
+      "nj-freeze",
+      "nj-h-deduction",
+      "nj-medical",
+      "nj-other-credits",
+      "nj-other-employee",
+      "nj-property-tax-election",
+      "nj-senior-property-programs",
+      "nj-stay",
+      "nj-temporary-disability",
+      "nj-unemployment",
+      "nj-workforce",
+      "property",
+      "sales",
+      "state-income",
+      "state-refund",
+      "state_gasoline"
+    ],
+    "sparse": {
+      "review-anchor": [
+        "mfj-senior-retired/owner",
+        "mfj-senior-working/owner",
+        "single-senior-retired/owner",
+        "single-senior-working-pension/owner"
+      ],
+      "review-nj-return": [
+        "mfj-senior-working/owner",
+        "mfj-senior-working/renter",
+        "single-senior-working-pension/owner",
+        "single-senior-working-pension/renter"
+      ],
+      "review-relief": [
+        "mfj-senior-retired/owner",
+        "mfj-senior-working/owner",
+        "single-senior-retired/owner",
+        "single-senior-working-pension/owner"
+      ]
+    },
+    "references": ["FICA", "federal-income"],
+    "payroll": ["nj-family-leave", "nj-temporary-disability", "nj-unemployment", "nj-workforce"],
+    "credits": {
+      "nj-anchor-prior-year-proxy": ["nj-anchor-prior-year-proxy"],
+      "nj-child-credit": ["nj-child-credit"],
+      "nj-child-dependent-care": ["nj-child-dependent-care"],
+      "nj-earned-income": ["nj-earned-income"],
+      "nj-property-tax-election": ["nj-property-tax-election"],
+      "nj-senior-property-programs": ["nj-senior-property-programs"]
+    }
+  },
+  "NV": {
+    "hand": "p736-hand",
+    "required": [
+      "city-income",
+      "county-income",
+      "federal_gasoline",
+      "nv-employee-payroll-zero",
+      "property",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": ["income_tax"],
+    "payroll": ["nv-employee-payroll-zero"],
+    "credits": {}
+  },
+  "NY": {
+    "hand": "hand.csv",
+    "required": [
+      "carried-income",
+      "carried-signed",
+      "city-income",
+      "county-income",
+      "default-carried-income",
+      "default-carried-signed",
+      "default-city-income",
+      "default-county-income",
+      "default-federal-actc",
+      "default-federal-care",
+      "default-federal-ctc",
+      "default-federal-deduction",
+      "default-federal-income",
+      "default-federal-saver",
+      "default-federal-taxable",
+      "default-line5a",
+      "default-local-payment",
+      "default-local-refund",
+      "default-neither",
+      "default-no-db",
+      "default-no-pfl",
+      "default-ny-deduction",
+      "default-regular",
+      "default-salt",
+      "default-schedule-1a",
+      "default-signed",
+      "default-state-income",
+      "default-state-payment",
+      "federal-actc",
+      "federal-additional-medicare",
+      "federal-agi",
+      "federal-care",
+      "federal-ctc",
+      "federal-deduction",
+      "federal-eic",
+      "federal-income",
+      "federal-medicare",
+      "federal-saver",
+      "federal-social-security",
+      "federal-taxable",
+      "federal_gasoline",
+      "line5a",
+      "local-refund",
+      "neither",
+      "no-db",
+      "no-pfl",
+      "ny-agi",
+      "ny-deduction",
+      "ny-dependent-care-2026",
+      "ny-disability",
+      "ny-earned-income",
+      "ny-empire-child",
+      "ny-household",
+      "ny-paid-family-leave",
+      "ny-real-property-credit",
+      "ny-star",
+      "ny-ui",
+      "nyc-dependent-care-inventory",
+      "property",
+      "regular",
+      "sales",
+      "salt",
+      "schedule-1a",
+      "signed",
+      "state-income",
+      "state-payment",
+      "state-refund",
+      "state_gasoline"
+    ],
+    "sparse": {
+      "default-limit-408850-deduction": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "default-limit-408850-federal": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "default-limit-408850-fixed": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "default-limit-408850-net": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "default-limit-408850-payment": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "default-limit-418350-deduction": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "default-limit-418350-federal": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "default-limit-418350-fixed": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "default-limit-418350-net": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "default-limit-418350-payment": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "default-limit-419700-deduction": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "default-limit-419700-federal": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "default-limit-419700-fixed": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "default-limit-419700-net": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "default-limit-419700-payment": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "default-no-care": [
+        "hoh-child-care/owner",
+        "hoh-child-care/renter",
+        "mfj-child-care/owner",
+        "mfj-child-care/renter"
+      ],
+      "default-no-ny-care": [
+        "hoh-child-care/owner",
+        "hoh-child-care/renter",
+        "mfj-child-care/owner",
+        "mfj-child-care/renter"
+      ],
+      "default-only-5000": ["mfj-child-care/owner", "mfj-child-care/renter"],
+      "default-only-7000": ["mfj-child-care/owner", "mfj-child-care/renter"],
+      "default-paid-neither": [
+        "mfj-high-itemizing/owner",
+        "mfj-high-itemizing/renter",
+        "single-high-itemizing/owner",
+        "single-high-itemizing/renter"
+      ],
+      "default-paid-no-db": [
+        "mfj-high-itemizing/owner",
+        "mfj-high-itemizing/renter",
+        "single-high-itemizing/owner",
+        "single-high-itemizing/renter"
+      ],
+      "default-paid-no-pfl": [
+        "mfj-high-itemizing/owner",
+        "mfj-high-itemizing/renter",
+        "single-high-itemizing/owner",
+        "single-high-itemizing/renter"
+      ],
+      "limit-408850-deduction": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "limit-408850-federal": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "limit-408850-fixed": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "limit-408850-net": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "limit-408850-payment": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "limit-418350-deduction": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "limit-418350-federal": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "limit-418350-fixed": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "limit-418350-net": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "limit-418350-payment": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "limit-419700-deduction": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "limit-419700-federal": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "limit-419700-fixed": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "limit-419700-net": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "limit-419700-payment": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"],
+      "no-care": ["hoh-child-care/owner", "hoh-child-care/renter", "mfj-child-care/owner", "mfj-child-care/renter"],
+      "no-ny-care": ["hoh-child-care/owner", "hoh-child-care/renter", "mfj-child-care/owner", "mfj-child-care/renter"],
+      "only-5000": ["mfj-child-care/owner", "mfj-child-care/renter"],
+      "only-7000": ["mfj-child-care/owner", "mfj-child-care/renter"],
+      "paid-neither": [
+        "mfj-high-itemizing/owner",
+        "mfj-high-itemizing/renter",
+        "single-high-itemizing/owner",
+        "single-high-itemizing/renter"
+      ],
+      "paid-no-db": [
+        "mfj-high-itemizing/owner",
+        "mfj-high-itemizing/renter",
+        "single-high-itemizing/owner",
+        "single-high-itemizing/renter"
+      ],
+      "paid-no-pfl": [
+        "mfj-high-itemizing/owner",
+        "mfj-high-itemizing/renter",
+        "single-high-itemizing/owner",
+        "single-high-itemizing/renter"
+      ],
+      "review-ny-it196": ["mfj-high-itemizing/renter"]
+    },
+    "references": [],
+    "payroll": ["ny-disability", "ny-paid-family-leave"],
+    "credits": {
+      "ny-dependent-care-2026": ["ny-dependent-care-2026"],
+      "ny-earned-income": ["ny-earned-income"],
+      "ny-empire-child": ["ny-empire-child"],
+      "ny-household": ["ny-household"],
+      "ny-real-property-credit": ["ny-real-property-credit"],
+      "nyc-dependent-care-inventory": ["nyc-dependent-care-inventory"]
+    }
+  },
+  "OR": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "default-or-exemption",
+      "default-or-net",
+      "default-state-payment",
+      "federal_gasoline",
+      "or-eic",
+      "or-exemption",
+      "or-federal-subtraction",
+      "or-kids",
+      "or-net",
+      "or-paid-family-medical-leave",
+      "or-statewide-transit",
+      "or-wfhdc",
+      "or-workers-benefit-fund",
+      "property",
+      "sales",
+      "state-payment",
+      "state_gasoline"
+    ],
+    "sparse": {
+      "default-federal-itemized-net": [
+        "mfj-high-itemizing/owner",
+        "mfj-high-itemizing/renter",
+        "single-high-itemizing/owner",
+        "single-high-itemizing/renter"
+      ],
+      "edit-charitable-gifts": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-city-rate": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-county-rate": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-driving-distance": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-health-premium": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-home-value": ["mfj-two-children/owner", "single/owner"],
+      "edit-housing-subsidy": ["mfj-two-children/renter", "single/renter"],
+      "edit-medical-expenses": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-mortgage-interest": ["mfj-two-children/owner", "single/owner"],
+      "edit-no-gasoline": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-premium-payer": ["mfj-two-children/owner", "mfj-two-children/renter"],
+      "edit-property-bill": ["mfj-two-children/owner", "single/owner"],
+      "edit-property-bill-before-relief": ["mfj-two-children/owner", "single/owner"],
+      "edit-rent": ["mfj-two-children/renter", "single/renter"],
+      "edit-roth-401k": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-sales-rate": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-taxable-spending": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-traditional-401k": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "federal-itemized-net": [
+        "mfj-high-itemizing/owner",
+        "mfj-high-itemizing/renter",
+        "single-high-itemizing/owner",
+        "single-high-itemizing/renter"
+      ],
+      "review-or-leave": [
+        "hoh-child-care/owner",
+        "hoh-child-care/renter",
+        "hoh-eitc-two-children/owner",
+        "hoh-eitc-two-children/renter",
+        "hoh-one-child/owner",
+        "hoh-one-child/renter",
+        "mfj-child-care/owner",
+        "mfj-child-care/renter",
+        "mfj-eitc-two-children/owner",
+        "mfj-eitc-two-children/renter",
+        "mfj-no-children/owner",
+        "mfj-no-children/renter",
+        "mfj-two-children/owner",
+        "mfj-two-children/renter"
+      ]
+    },
+    "references": ["additional_medicare_tax", "employee_medicare_tax", "employee_social_security_tax"],
+    "payroll": ["or-paid-family-medical-leave", "or-statewide-transit", "or-workers-benefit-fund"],
+    "credits": {
+      "or-eic": ["or-earned-income-credit"],
+      "or-exemption": ["or-personal-exemption-credit"],
+      "or-kids": ["or-kids-credit"],
+      "or-wfhdc": ["or-working-family-dependent-care"]
+    }
+  },
+  "RI": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "federal_gasoline",
+      "property",
+      "ri-child-dependent-care",
+      "ri-earned-income",
+      "ri-elderly-disabled-property",
+      "ri-municipal-credit",
+      "ri-residential-lead-credit",
+      "ri-tdi-tci",
+      "ri-ui-worker-zero",
+      "sales",
+      "state-income",
+      "state-refund",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": [],
+    "payroll": ["ri-tdi-tci", "ri-ui-worker-zero"],
+    "credits": {
+      "ri-child-dependent-care": ["ri-child-dependent-care"],
+      "ri-earned-income": ["ri-earned-income"],
+      "ri-elderly-disabled-property": ["ri-elderly-disabled-property"],
+      "ri-residential-lead-credit": []
+    }
+  },
+  "SC": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "federal_gasoline",
+      "property",
+      "sales",
+      "sc-capped-eitc",
+      "sc-dependent-care",
+      "sc-employee-program-default",
+      "sc-homestead-supplement",
+      "sc-homestead-tax-excluded",
+      "sc-other-credits",
+      "sc-two-wage-earner",
+      "state-income",
+      "state-refund",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": [],
+    "payroll": ["sc-employee-program-default"],
+    "credits": {
+      "sc-capped-eitc": ["sc-capped-eitc"],
+      "sc-dependent-care": ["sc-dependent-care"],
+      "sc-two-wage-earner": ["sc-two-wage-earner"]
+    }
+  },
+  "SD": {
+    "hand": "p736-hand",
+    "required": [
+      "city-income",
+      "county-income",
+      "federal_gasoline",
+      "property",
+      "sales",
+      "sd-other-worker-payroll",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": ["employee_medicare_tax", "employee_social_security_tax", "income_tax", "state_income_tax"],
+    "payroll": ["sd-other-worker-payroll"],
+    "credits": {}
+  },
+  "TN": {
+    "hand": "p736-hand",
+    "required": [
+      "city-income",
+      "county-income",
+      "federal_gasoline",
+      "property",
+      "sales",
+      "state_gasoline",
+      "tn-employee-payroll-zero"
+    ],
+    "sparse": {},
+    "references": [
+      "employee_medicare_tax",
+      "employee_social_security_tax",
+      "income_tax",
+      "state_income_tax",
+      "tn_elderly_property_tax_relief"
+    ],
+    "payroll": ["tn-employee-payroll-zero"],
+    "credits": {}
+  },
+  "TX": {
+    "hand": "p736-hand",
+    "required": [
+      "city-income",
+      "county-income",
+      "federal_gasoline",
+      "property",
+      "sales",
+      "state_gasoline",
+      "tx-employee-payroll-zero"
+    ],
+    "sparse": {},
+    "references": ["employee_medicare_tax", "employee_social_security_tax", "income_tax", "state_income_tax"],
+    "payroll": ["tx-employee-payroll-zero"],
+    "credits": {}
+  },
+  "UT": {
+    "hand": "p736-hand",
+    "required": [
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "federal_gasoline",
+      "property",
+      "sales",
+      "state_gasoline",
+      "ut-employee-payroll-zero"
+    ],
+    "sparse": {},
+    "references": [
+      "employee_medicare_tax",
+      "employee_social_security_tax",
+      "income_tax",
+      "state_income_tax",
+      "state_property_tax_refunds"
+    ],
+    "payroll": ["ut-employee-payroll-zero"],
+    "credits": {}
+  },
+  "VA": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "federal_gasoline",
+      "property",
+      "sales",
+      "state-income",
+      "state_gasoline",
+      "va-local-housing-refund",
+      "va-low-income-credit",
+      "va-no-2026-paid-leave-contribution",
+      "va-refundable-eitc"
+    ],
+    "sparse": {
+      "edit-charitable-gifts": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-city-rate": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-county-rate": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-driving-distance": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-health-premium": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-home-value": ["mfj-two-children/owner", "single/owner"],
+      "edit-housing-subsidy": ["mfj-two-children/renter", "single/renter"],
+      "edit-medical-expenses": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-mortgage-interest": ["mfj-two-children/owner", "single/owner"],
+      "edit-no-gasoline": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-premium-payer": ["mfj-two-children/owner", "mfj-two-children/renter"],
+      "edit-property-bill": ["mfj-two-children/owner", "single/owner"],
+      "edit-property-bill-before-relief": ["mfj-two-children/owner", "single/owner"],
+      "edit-rent": ["mfj-two-children/renter", "single/renter"],
+      "edit-roth-401k": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-sales-rate": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-taxable-spending": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-traditional-401k": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"]
+    },
+    "references": [],
+    "payroll": ["va-no-2026-paid-leave-contribution"],
+    "credits": {
+      "va-local-housing-refund": ["va-ordinary-housing-relief-default"],
+      "va-low-income-credit": ["va-low-income-credit-election:nonrefundable"],
+      "va-refundable-eitc": ["va-low-income-credit-election:refundable"]
+    }
+  },
+  "VT": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-payment",
+      "default-local-refund",
+      "default-state-income",
+      "default-state-payment",
+      "default-vt-renter-credit",
+      "federal-additional-medicare",
+      "federal-income",
+      "federal-medicare",
+      "federal-social-security",
+      "federal_gasoline",
+      "property",
+      "review-rent",
+      "review-weighted",
+      "sales",
+      "state-income",
+      "state_gasoline",
+      "vt-child-care-contribution",
+      "vt-child-credit",
+      "vt-dependent-care",
+      "vt-earned-income",
+      "vt-education-savings",
+      "vt-elderly-disabled",
+      "vt-farm-income-averaging",
+      "vt-general-charitable-credit",
+      "vt-other-employee-payroll",
+      "vt-owner-property-credit",
+      "vt-renter-credit",
+      "vt-tax-before-credits",
+      "vt-veteran"
+    ],
+    "sparse": {
+      "review-gifts": ["single-high-itemizing/owner", "single-high-itemizing/renter"],
+      "review-refund": [
+        "hoh-child-care/owner",
+        "hoh-child-care/renter",
+        "mfj-child-care/owner",
+        "mfj-child-care/renter"
+      ]
+    },
+    "references": [],
+    "payroll": ["vt-child-care-contribution"],
+    "credits": {
+      "vt-child-credit": ["vt-child-credit"],
+      "vt-dependent-care": ["vt-dependent-care"],
+      "vt-earned-income": ["vt-earned-income"],
+      "vt-elderly-disabled": ["vt-elderly-disabled"],
+      "vt-general-charitable-credit": ["vt-general-charitable-credit"],
+      "vt-owner-property-credit": ["vt-owner-property-credit"],
+      "vt-renter-credit": ["vt-renter-credit"],
+      "vt-veteran": ["vt-veteran"]
+    }
+  },
+  "WA": {
+    "hand": "p736-hand",
+    "required": [
+      "city-income",
+      "county-income",
+      "federal_gasoline",
+      "property",
+      "sales",
+      "state_gasoline",
+      "wa-ui-employee-zero",
+      "wa-workers-compensation-employee"
+    ],
+    "sparse": {},
+    "references": [
+      "employee_medicare_tax",
+      "employee_social_security_tax",
+      "employee_state_payroll_tax",
+      "income_tax",
+      "state_income_tax",
+      "state_refundable_credits",
+      "wa_employee_long_term_care_contribution",
+      "wa_employee_paid_leave_contribution",
+      "wa_senior_disabled_property_tax_exemption"
+    ],
+    "payroll": [
+      "wa-cares-long-term-care",
+      "wa-paid-family-medical-leave",
+      "wa-ui-employee-zero",
+      "wa-workers-compensation-employee"
+    ],
+    "credits": {}
+  },
+  "WV": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "federal_gasoline",
+      "property",
+      "review-heptc",
+      "review-sctc",
+      "sales",
+      "state-income",
+      "state-refund",
+      "state_gasoline",
+      "wv-dependent-care",
+      "wv-disabled-veteran-property-tax-credit",
+      "wv-employee-program-default",
+      "wv-family-tax-credit",
+      "wv-homestead-excess-property-tax-credit",
+      "wv-motor-vehicle-property-tax-credit",
+      "wv-nonfamily-adoption-credit",
+      "wv-senior-citizens-property-tax-credit"
+    ],
+    "sparse": {
+      "edit-charitable-gifts": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-city-rate": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-county-rate": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-driving-distance": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-health-premium": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-home-value": ["mfj-two-children/owner", "single/owner"],
+      "edit-housing-subsidy": ["mfj-two-children/renter", "single/renter"],
+      "edit-medical-expenses": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-mortgage-interest": ["mfj-two-children/owner", "single/owner"],
+      "edit-no-gasoline": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-premium-payer": ["mfj-two-children/owner", "mfj-two-children/renter"],
+      "edit-property-bill": ["mfj-two-children/owner", "single/owner"],
+      "edit-property-bill-before-relief": ["mfj-two-children/owner", "single/owner"],
+      "edit-rent": ["mfj-two-children/renter", "single/renter"],
+      "edit-roth-401k": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-sales-rate": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-taxable-spending": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
+      "edit-traditional-401k": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"]
+    },
+    "references": [],
+    "payroll": ["wv-employee-program-default"],
+    "credits": {
+      "wv-dependent-care": ["wv-dependent-care"],
+      "wv-disabled-veteran-property-tax-credit": [],
+      "wv-family-tax-credit": ["wv-family-tax-credit"],
+      "wv-homestead-excess-property-tax-credit": ["wv-homestead-excess-property-tax-credit"],
+      "wv-motor-vehicle-property-tax-credit": [],
+      "wv-nonfamily-adoption-credit": [],
+      "wv-senior-citizens-property-tax-credit": ["wv-senior-citizens-property-tax-credit"]
+    }
+  },
+  "WY": {
+    "hand": "p736-hand",
+    "required": [
+      "city-income",
+      "county-income",
+      "federal_gasoline",
+      "property",
+      "sales",
+      "state_gasoline",
+      "wy-employee-payroll-zero",
+      "wy-property-tax-refund"
+    ],
+    "sparse": {},
+    "references": ["employee_medicare_tax", "employee_social_security_tax", "income_tax"],
+    "payroll": ["wy-employee-payroll-zero"],
+    "credits": {
+      "wy-property-tax-refund": ["wy-property-tax-refund"]
+    }
+  }
+}
