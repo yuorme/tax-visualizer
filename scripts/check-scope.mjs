@@ -2,10 +2,12 @@
 // Local: node scripts/check-scope.mjs <base-ref> <head-ref> (also includes working-tree and untracked changes).
 // npm run check:auto -- [<base-ref> <head-ref>] also runs the selected check (defaults to origin/main HEAD).
 // CI:    node scripts/check-scope.mjs --event (PR merge-base diff; full validation on every main push).
+// Browser selection is reporting-only (#1058): it logs whether browser jobs could be skipped without skipping any job.
 // The main-push suite backs up the best-effort capture guard for recursive docs globs and reads in virtual-module loaders.
 // Pages: node scripts/check-scope.mjs --deploy <artifact-commit> <current-main>.
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
+import { extname } from "node:path/posix";
 import { setTimeout as delay } from "node:timers/promises";
 
 const git = (...args) => execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
@@ -13,6 +15,13 @@ const paths = output => output.split("\0").filter(Boolean);
 const commit = ref => git("rev-parse", "--verify", "--end-of-options", `${ref}^{commit}`).trim();
 const changedPaths = (...refs) => paths(git("diff", "--no-renames", "--name-only", "-z", ...refs, "--"));
 const sha = value => typeof value === "string" && /^[a-f0-9]{40}$/.test(value);
+const singleLine = value =>
+  String(value)
+    .replace(/[\r\n]+/g, " ")
+    .trim();
+const formatPath = file => (/[\r\n]/.test(file) ? JSON.stringify(file) : file);
+const isDocsPath = file => /^(?:[^/]+|docs\/.+|\.claude\/agents\/[^/]+)\.md$/s.test(file);
+const verificationPrefix = ["docs", "verification", ""].join("/");
 
 // These US captures use descriptive names outside the phase-prefix convention.
 const namedUsCaptures = new Set(
@@ -21,9 +30,29 @@ const namedUsCaptures = new Set(
   ),
 );
 
+const buildConfigPaths = new Set([
+  "scripts/build.ts",
+  "package.json",
+  "package-lock.json",
+  "tsconfig.json",
+  ".node-version",
+  ".npmrc",
+]);
+
+const browserHarnessPaths = new Set([
+  ".github/workflows/ci.yml",
+  "scripts/check-scope.mjs",
+  "scripts/e2e-shards.ts",
+  "scripts/e2e-shard-timings.json",
+  "scripts/us/pilot/benchmark.mjs",
+  "tests/golden/adapter.ts",
+  "tests/us/p3/scenario.json",
+  "tests/us/p8b/households.json",
+]);
+
 // Change ownership follows the country module, data, tooling and test directories. Unlisted paths are shared.
 function pathScope(file) {
-  if (/^(?:[^/]+|docs\/.+|\.claude\/agents\/[^/]+)\.md$/s.test(file)) return "docs";
+  if (isDocsPath(file)) return "docs";
   // The shared browser planner checks this tool's source text.
   if (file === "scripts/us/pilot/benchmark.mjs") return "shared";
   if (/^(?:src|tests|data|scripts)\/us\//.test(file)) return "us";
@@ -43,6 +72,79 @@ function pathScope(file) {
   return "shared";
 }
 
+const goldenSnapshots = new Set([
+  "tests/golden/2019.json",
+  "tests/golden/2020.json",
+  "tests/golden/2021.json",
+  "tests/golden/2022.json",
+  "tests/golden/2023.json",
+  "tests/golden/2024.json",
+  "tests/golden/2025.json",
+  "tests/golden/2026.json",
+  "tests/golden/bc-periods-2022.json",
+  "tests/golden/bc-transition-2020.json",
+  "tests/golden/history-rules-2019.json",
+  "tests/golden/history-rules-2021.json",
+  "tests/golden/nunavut-cwb-rates.json",
+  "tests/golden/other-income-carbon.json",
+  "tests/golden/other-income-original.json",
+  "tests/golden/regional-carbon.json",
+]);
+
+// Fail-safe browser selection: allowlist only paths that cannot change dist/index.html or any browser test.
+// Any other path, missing baseline or uncertainty reports "run".
+function browserPathStatus(file) {
+  if (file.startsWith(verificationPrefix) && file.length > verificationPrefix.length && !/[\r\n]/.test(file)) {
+    // discoverCountryLinkFiles scans extensionless files and JS/TS modules, including Node tests.
+    const extension = extname(file);
+    if (!extension || /^\.[cm]?[jt]sx?$/i.test(extension)) return { relevant: true, category: "browser-harness" };
+    return { relevant: false, category: "verification-docs" };
+  }
+  if (isDocsPath(file) && extname(file)) return { relevant: false, category: "docs" };
+  if (goldenSnapshots.has(file)) return { relevant: false, category: "golden-data" };
+
+  if (file.startsWith("src/")) return { relevant: true, category: "src" };
+  if (file.startsWith("data/")) return { relevant: true, category: "data" };
+  if (file.startsWith("assets/")) return { relevant: true, category: "assets" };
+  if (buildConfigPaths.has(file)) return { relevant: true, category: "build-config" };
+  if (file.startsWith("tests/e2e/") || /^tests\/us\/.+\.mjs$/.test(file) || browserHarnessPaths.has(file))
+    return { relevant: true, category: "browser-harness" };
+  if (/^tests\/.+\.test\.ts$/.test(file)) return { relevant: true, category: "node-tests" };
+  return { relevant: true, category: "unknown" };
+}
+
+function classifyBrowser(changed) {
+  if (!changed.length) return { decision: "run", reason: "no changed paths detected; failing safe to run" };
+  const relevantByCategory = new Map();
+  const safeCategories = new Set();
+  for (const file of new Set(changed)) {
+    const { relevant, category } = browserPathStatus(file);
+    if (relevant) {
+      let list = relevantByCategory.get(category);
+      if (!list) {
+        list = [];
+        relevantByCategory.set(category, list);
+      }
+      list.push(formatPath(file));
+    } else {
+      safeCategories.add(category);
+    }
+  }
+  if (relevantByCategory.size > 0) {
+    const parts = [...relevantByCategory.entries()].map(([category, files]) => {
+      const sample = files.slice(0, 5).join(", ");
+      return files.length > 5 ? `${category}: ${sample} (+${files.length - 5} more)` : `${category}: ${sample}`;
+    });
+    return { decision: "run", reason: singleLine(parts.join("; ")) };
+  }
+  const categories = [...safeCategories].sort().join(", ");
+  // TODO(#1058): compare built dist/index.html against a trusted, successful main baseline before enabling skips.
+  return {
+    decision: "skip",
+    reason: `only non-browser paths changed (${categories}); TODO: byte-identical artifact baseline check not yet implemented`,
+  };
+}
+
 function classify(changed) {
   if (!changed.length) return "shared";
   const scopes = new Set(changed.map(pathScope));
@@ -54,12 +156,17 @@ function classify(changed) {
 const docsOnlyPush = (before, after) => classify(changedPaths(commit(before), commit(after))) === "docs";
 const readEvent = () => JSON.parse(fs.readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
 
-function changeScope(args) {
+function resolveChanges(args) {
   const eventMode = args.length === 1 && args[0] === "--event";
   let base;
   let head;
   if (eventMode) {
-    if (process.env.GITHUB_EVENT_NAME === "push") return "shared";
+    if (process.env.GITHUB_EVENT_NAME === "push") {
+      return {
+        scope: "shared",
+        browser: { decision: "run", reason: "main push always runs all browser jobs" },
+      };
+    }
     if (process.env.GITHUB_EVENT_NAME !== "pull_request") throw new Error("Unsupported event");
     const event = readEvent();
     base = event.pull_request?.base?.sha;
@@ -75,7 +182,7 @@ function changeScope(args) {
     changed.push(...changedPaths(commit(head)));
     changed.push(...paths(git("ls-files", "--others", "--exclude-standard", "-z")));
   }
-  return classify(changed);
+  return { scope: classify(changed), browser: classifyBrowser(changed) };
 }
 
 function github(endpoint, ...args) {
@@ -244,10 +351,13 @@ if (mode === "--deploy") {
   let scope = "shared";
   const push = mode === "--event" && process.env.GITHUB_EVENT_NAME === "push";
   let publish = push;
+  let browser = push
+    ? { decision: "run", reason: "main push always runs all browser jobs" }
+    : { decision: "run", reason: "baseline unavailable; failing safe to run" };
   try {
     process.chdir(git("rev-parse", "--show-toplevel").trim());
     const args = mode === "--run" ? (rest.length ? rest : ["origin/main", "HEAD"]) : process.argv.slice(2);
-    scope = changeScope(args);
+    ({ scope, browser } = resolveChanges(args));
     if (push) {
       // The push diff controls only publishing. Every candidate artifact still requires the full check.
       const { before, after } = readEvent();
@@ -256,11 +366,20 @@ if (mode === "--deploy") {
     }
   } catch (error) {
     console.error(`Scope unavailable; using full validation: ${error.message}`);
+    if (!push) {
+      browser = {
+        decision: "run",
+        reason: singleLine(`missing or invalid baseline: ${error.message}`),
+      };
+    }
   }
-  const result = `scope=${scope}\n`;
+  const result = `scope=${scope}\nbrowser=${browser.decision}\nbrowser_reason=${browser.reason}\n`;
   process.stdout.write(result);
   if (mode === "--event" && process.env.GITHUB_OUTPUT) {
-    fs.appendFileSync(process.env.GITHUB_OUTPUT, `${result}publish=${publish}\n`);
+    fs.appendFileSync(
+      process.env.GITHUB_OUTPUT,
+      `scope=${scope}\npublish=${publish}\nbrowser=${browser.decision}\nbrowser_reason=${browser.reason}\n`,
+    );
   }
   if (mode === "--run") {
     const command = { us: "check:us", ca: "check:ca", shared: "check" }[scope];
