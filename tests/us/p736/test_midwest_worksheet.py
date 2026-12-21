@@ -4,10 +4,35 @@ import json
 import unittest
 from pathlib import Path
 
-from midwest_worksheet import extract, kansas_homestead_refund, midwest_rows
+from midwest_worksheet import extract, kansas_homestead_refund, midwest_rows, ohio_credit, ohio_groups
 
 
 class MidwestWorksheetTest(unittest.TestCase):
+    def test_ohio_credit_rate_order_depends_on_the_roster(self):
+        cities = ohio_groups()[2]["municipalities"]
+        rita = cities["16014"]["credit"]
+        # Cleveland Heights: half of the smaller of $733 and the tax paid.
+        self.assertEqual(ohio_credit(rita, 73328, 1467, 1650), 367)
+        self.assertEqual(ohio_credit(rita, 73328, 550, 1650), 275)
+        # Perrysburg's $750 cap applies to the credit after the 50% factor.
+        self.assertEqual(ohio_credit(cities["62148"]["credit"], 100000, 2000, 1500), 750)
+
+    def test_ohio_rebuilds_the_retired_couples_local_payments(self):
+        inputs = {
+            "state": "OH", "profile": "mfj-senior-retired", "tenure": "owner", "county": None,
+            "localPayment": 999, "incomeTaxPayment": 1234, "workers": [],
+            "filingUnit": {"filingStatus": "married-filing-jointly", "adults": [
+                {"id": "a", "age": 68, "grossAnnualWages": 0, "annualQualifyingPension": 18000,
+                 "socialSecurityBenefits": {"gross": 24000, "taxable": 6660}},
+                {"id": "b", "age": 66, "grossAnnualWages": 0, "annualQualifyingPension": 12000,
+                 "socialSecurityBenefits": {"gross": 16000, "taxable": 4440}}],
+                "dependents": []},
+        }
+        row, = midwest_rows([json.dumps(inputs)])
+        # p1050-ohio-local.md: one SD 100 senior credit and one Indian Hill deduction.
+        self.assertEqual(row["county-income"], "24.4104")
+        self.assertEqual(row["city-income"], "0.0668")
+
     def test_indiana_uses_household_inputs_and_the_ct40_tax_base(self):
         inputs = {
             "state": "IN", "profile": "single", "tenure": "owner", "county": "ADAMS_COUNTY_IN",

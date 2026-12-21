@@ -21,6 +21,7 @@ const coveredBases = new Set([
   "oh-resident-income-v2",
   "mi-resident-income-v2",
   "oh-resident-income-v3",
+  "oh-resident-income-v4",
   "wi-resident-income-v3",
   "sc-agi-sciad-base-v3",
   "la-standard-plus-excess-medical",

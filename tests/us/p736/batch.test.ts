@@ -303,7 +303,7 @@ test("preview a pass, missing worksheets, substituted county and incomplete case
     ["NC", 0, 0],
     ["SC", 0, 0],
     ["CO", 30, 0],
-    ["OH", 0, 30],
+    ["OH", 14, 16],
   ] as const) {
     const result = preview(state, controls, path.join(os.tmpdir(), "p736-no-submissions"));
     const counts = summary(result);

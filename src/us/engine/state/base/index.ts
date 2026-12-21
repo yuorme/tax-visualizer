@@ -65,6 +65,7 @@ const midwestRetirement = [
 const verifiedBenefitBases = new Set([
   "mi-resident-income-v2",
   "oh-resident-income-v3",
+  "oh-resident-income-v4",
   ...midwestRetirement,
   ...southCentralRetirement,
   ...westRetirementBases,
@@ -136,7 +137,9 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     if (set.status === "missing") throw new CoverageError("incomeTax.base", set.reason);
     const ohio =
       set.status === "available" &&
-      set.programs.some(p => ["oh-resident-income-v2", "oh-resident-income-v3"].includes(p.program));
+      set.programs.some(p =>
+        ["oh-resident-income-v2", "oh-resident-income-v3", "oh-resident-income-v4"].includes(p.program),
+      );
     const claimable = input.filingUnit.adults.some(federallyClaimable);
     if (claimable && set.status === "available" && set.programs.some(p => p.program === "hi-resident-base-v2")) {
       // Pub. 501 permits both spouses to be claimable when filing jointly only to recover withholding.

@@ -7,6 +7,7 @@ import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { child, complete, household, year } from "../p414-midwest/production.ts";
+import local from "../p1050/ohio-local-golden.json" with { type: "json" };
 import golden from "./returns.json" with { type: "json" };
 
 const profiles = loadProfiles(2026).profiles;
@@ -46,7 +47,11 @@ for (const code of ["US-MI", "US-OH"] as const) {
       test(`${code} ${name} ${tenure} signed return`, () => {
         const s = profileScenario(p, tenure, code);
         if (ohio) {
-          gap(s, /420/);
+          const resident = result(s);
+          const expected = local.weighted[name as keyof typeof local.weighted];
+          assert.equal(resident.tax("county-income"), expected[0] / local.population);
+          assert.equal(resident.tax("city-income"), expected[1] / local.population);
+          // Preserve the original signed returns with explicitly entered zero rates.
           s.homeOverrides = { home: code, year: 2026, ...zero };
         }
         const r = result(s);
@@ -59,8 +64,12 @@ for (const code of ["US-MI", "US-OH"] as const) {
           jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === code || j.jurisdiction === "US-TX"),
         }).results.find(r => r.jurisdiction === code);
         assert.ok(bar);
-        if (ohio) assert.match(JSON.stringify(bar.incomeTax), /420/);
-        else assert.equal(bar.tax.eligibleForRanking, true);
+        assert.equal(bar.tax.eligibleForRanking, true);
+        if (ohio) {
+          const expected = local.weighted[name as keyof typeof local.weighted];
+          assert.equal(bar.tax.lines.find(l => l.id === "county-income")?.amount, expected[0] / local.population);
+          assert.equal(bar.tax.lines.find(l => l.id === "city-income")?.amount, expected[1] / local.population);
+        }
       });
   }
   test(`${code} age and blind boxes`, () => {
