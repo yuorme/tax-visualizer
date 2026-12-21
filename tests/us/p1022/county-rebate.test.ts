@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import type { UsScenario } from "../../../src/us/contracts/household.ts";
+import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { createStateCreditCalculator, propertyTaxForDeductions } from "../../../src/us/engine/state/credits/index.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
@@ -300,6 +300,40 @@ for (const row of section125.missing) {
     checkCare(s, before - row.maximum, -1342 - row.maximum);
   });
 }
+
+for (const row of section125.zeroWages) {
+  test(`Zero wages combine pension and county uncertainty on a $${row.bill} bill`, () => {
+    const s = owner(0, row.bill);
+    delete s.filingUnit.nmRebateCounty;
+    Object.assign(s.filingUnit.adults[0], { age: 62, annualQualifyingPension: 19500 });
+    s.filingUnit.nmPitRc = { additionalHouseholdIncome: 0, pensionBasis: 0 };
+    // The ordinary filed base fixes the $13 state tax. Only the county remains open.
+    checkCare(s, row.annual, -93);
+    s.filingUnit.nmPitRc.qualifyingCare = { custodial: [] };
+    checkCare(parseScenario(s), row.annual, -93);
+    for (const type of ["ordinary", "railroad", "military"] as const) {
+      s.filingUnit.adults[0].nmPension = type;
+      const beforeCounty = type === "ordinary" ? row.ordinary : row.exempt;
+      for (const county of [false, true]) {
+        s.filingUnit.nmRebateCounty = county;
+        signedTotal(s, beforeCounty - (county ? row.county : 0));
+      }
+    }
+  });
+}
+
+test("An owner with zero care needs county or pension details when their combined range blocks ranking", () => {
+  const s = owner(23701, 26);
+  delete s.filingUnit.nmRebateCounty;
+  s.nmCoveredQuarters = { "adult-0": 4 };
+  Object.assign(s.filingUnit.adults[0], { age: 62, annualHealthPremium: 1, annualQualifyingPension: 300 });
+  s.filingUnit.nmPitRc = { additionalHouseholdIncome: 0, pensionBasis: 0, qualifyingCare: {} };
+  const { incomeTax } = calculateHousehold(s, data).results[0];
+  assert.equal(incomeTax.status, "incomplete");
+  assert.equal(incomeTax.gaps[0].path, "nmRebateCounty");
+  assert.match(incomeTax.gaps[0].reason, /county or pension classification/i);
+  assert.doesNotMatch(incomeTax.gaps[0].reason, /PIT-CG/);
+});
 
 for (const row of section125.pension) {
   test(`Unclassified NM pension and $${row.care} of possible care with all quarters known`, () => {

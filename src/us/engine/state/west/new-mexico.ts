@@ -46,11 +46,12 @@ export function priceNmExposure<T>(
     unit.nmPitRcRent === undefined &&
     !facts.westLaunchClaims &&
     quantities.housingSubsidyStatus !== "unsubsidized";
-  // A blank statement can leave a small award even with known dates. Without wages
-  // PIT-CG cannot pay, so a missing county alone need not trigger a care trial.
+  // Wages are required for PIT-CG. Pension and housing can still move the same return without wages.
   const pension = !facts.ordinaryPrivatePension && unit.adults.some(a => a.annualQualifyingPension && !a.nmPension);
+  const combinedPension = pension && (county || rent);
   const combinedCare = (county || rent || pension) && workers.some(w => w.grossAnnualWages > 0);
-  if (baseline.status === "incomplete" || (!unknown && payments.length === 1 && !combinedCare)) return { baseline };
+  if (baseline.status === "incomplete" || (!unknown && payments.length === 1 && !combinedPension && !combinedCare))
+    return { baseline };
   const receipts =
     !statewidePitRc(input) && (missingPensionBasis(unit) || unit.nmPitRc?.additionalHouseholdIncome === undefined);
   const trials: NonNullable<JurisdictionInputs["nmPitRcTrial"]>[] = [{ claimCounty: false }];
@@ -82,16 +83,16 @@ export function priceNmExposure<T>(
   };
   if (unknown) return { baseline, range };
   // A confirmed assessment stays on the ledger even when other unknowns prevent a total.
-  if (range() > materiality.annualTaxUsd)
-    return {
-      baseline: {
-        status: "incomplete" as const,
-        gaps: [
-          payments.length === 1
-            ? { path: "nmPitRc.qualifyingCare", reason: "Confirm PIT-CG recipients and eligible days (#669)." }
-            : { path: "annualPropertyBill", reason: "Enter the final NM property bill after valuation relief (#794)" },
-        ],
-      },
-    };
-  return { baseline };
+  if (range() <= materiality.annualTaxUsd) return { baseline };
+  function gap() {
+    if (payments.length !== 1)
+      return { path: "annualPropertyBill", reason: "Enter the final NM property bill after valuation relief (#794)" };
+    if (combinedPension)
+      return {
+        path: county ? "nmRebateCounty" : "nmPitRcRent",
+        reason: `Confirm the PIT-RC ${county ? "rebate county" : "qualifying rent"} or pension classification (#914).`,
+      };
+    return { path: "nmPitRc.qualifyingCare", reason: "Confirm PIT-CG recipients and eligible days (#669)." };
+  }
+  return { baseline: { status: "incomplete" as const, gaps: [gap()] } };
 }

@@ -146,6 +146,37 @@ The four live $960 gaps remain under [#914][issue] and [#669][care].
   range ($15) permits ranking. With the ordinary base already filed, the age alone
   moves at most $13 and each filed return keeps −$1,342.
 
+### Pension and county with zero wages
+
+The [zero-wage cases](../../../../tests/us/p1022/section125.json) use a single
+62-year-old owner with no dependents, a $19,500 pension, zero basis, other income,
+spending and miles, and a bill excluding relief. Leave county, pension type, dates
+and PIT-CG blank. With no wages, neither the assessment nor care can change tax.
+An empty custodial payment list gives the same result.
+
+The [single standard deduction][irs] leaves $19,500 − $16,100 = $3,400 taxable.
+The [federal table][tax] gives $343 in the $3,400–$3,449 row. [PIT-1 line 14][pit]
+exempts another $2,500, leaving $900 taxed at $13 in the [PIT-TRT][trt] row
+over $800 through $900. [PIT-ADJ lines 10 and 24][adj] remove the pension for
+railroad or qualifying military retirement, reducing state tax to zero. All three
+classifications retain $19,500 on [PIT-RC line 5][form]. One exemption gives
+$106 on line 14 at the inclusive [FYI-109][fyi] ceiling for this band.
+
+With county No, ordinary tax is $343 + bill + $13 − $106. Exemption removes $13.
+County Yes subtracts another 45% of the bill rounded to dollars ([Table 3][rc]).
+
+| Bill | County rebate | Ordinary No / Yes | Exempt No / Yes | Spread | Annual result |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| $4 | $2 | $254 / $252 | $241 / $239 | $15 | $254 |
+| $6 | $3 | $256 / $253 | $243 / $240 | $16 | Withhold |
+| $26 | $12 | $276 / $264 | $263 / $251 | $25 | Withhold |
+
+With an ordinary base already filed, only the county rebate varies. Each spread
+is at most $12, so the filed NM result stays $13 − $106 = **−$93**.
+For the two withheld households, confirm the county or pension classification
+under [#914][issue]. The same question applies with four dates, $23,701 wages
+less $1 §125, a $300 pension, the $26 bill and explicitly zero care.
+
 ## Reproduction
 
 Use Node 26 after `npm ci`. The [NM bundle](../../../../tests/us/p736/states/NM/)
@@ -184,6 +215,9 @@ In the round-one rerun, making the $15 limit exclusive failed the 37-day partial
 claim and both $15 blank statements. Dropping the confirmed award when another
 recipient's age was unknown overstated both partial-claim totals by $320.
 Skipping the pension comparison failed the $16 and $21 household ranges.
+Restoring the wage requirement for the joint pension and county comparison
+incorrectly ranked $256 and $276 on the $6 and $26 bills. The $4 bill stayed
+at the inclusive $15 limit and the filed results stayed at −$93.
 
 [issue]: https://github.com/yuorme/tax-visualizer/issues/914
 [review]: https://github.com/yuorme/tax-visualizer/pull/1054#issuecomment-7902701081
@@ -197,4 +231,5 @@ Skipping the pension comparison failed the $16 and $21 household ranges.
 [irs]: ../sources/p4-fed-irs-inflation.txt
 [tax]: ../sources/p672-tax-table.txt
 [pit]: ../sources/p4-w-nm-2025.txt
+[adj]: ../sources/p826-nm-adj.txt
 [trt]: ../sources/p624-nm-pit-trt.txt

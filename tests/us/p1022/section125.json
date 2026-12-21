@@ -25,6 +25,11 @@
     { "age": 5, "expenses": 1106, "federal": 465, "maximum": 15, "annual": -4148.76 },
     { "age": 5, "expenses": 1105, "federal": 464, "maximum": 16, "annual": null }
   ],
+  "zeroWages": [
+    { "bill": 4, "county": 2, "ordinary": 254, "exempt": 241, "annual": 254 },
+    { "bill": 6, "county": 3, "ordinary": 256, "exempt": 243, "annual": null },
+    { "bill": 26, "county": 12, "ordinary": 276, "exempt": 263, "annual": null }
+  ],
   "pension": [
     { "days": 3, "fee": 6, "care": 7, "annual": -4084.01, "both": -4099.01 },
     { "days": 4, "fee": 5, "care": 8, "annual": null, "both": -4100.01 },
