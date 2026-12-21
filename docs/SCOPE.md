@@ -6,6 +6,8 @@ not built yet" records scope choices that roadmap items will implement. Open que
 The calculator aims to be a quick, see-what-you-get estimate of a household's yearly tax burden, not a
 line-by-line tax return. Simpler and slightly less precise is acceptable where it keeps the inputs easy.
 
+See [published guidance and the law](published-vs-law.md) for differences that affect household tax.
+
 For 2026 the four senior launch households have verified renter and owner totals in AK, CO, FL, MT, NH, NV, SD,
 TN, TX, UT, WA and WY. Owners use disclosed representative parcels. Other households can enter their net bill.
 Juneau and South Dakota senior households also need prior claim facts when a sales rebate is possible.
