@@ -737,13 +737,22 @@ export function guardedPreview(state: string, ctx: Context) {
     const run = runs.find(r => r.id === id);
     assert.ok(pe && hand && run, id);
     guardInput(sample, pe, true);
+    if (state === "ME" && filingUnit.meCareProviderExpenses)
+      for (const view of ["home", "column:US-MD"])
+        expectedHolds.push({
+          check: "editable-inputs",
+          profile: `${profile}/${tenure}`,
+          view,
+          path: "filingUnit.meCareProviderExpenses",
+          reason: "The care editor cannot split Maine expenses between regular and Star 5 providers (#1052).",
+        });
     if (state === "OR" && filingUnit.adults.some(a => a.grossAnnualWages > 0))
       expectedHolds.push({
         check: "editable-inputs",
         profile: `${profile}/${tenure}`,
         view: "home",
         path: "orWbfHours",
-        reason: "The US editor cannot enter Oregon WBF assessable hours or confirm flat reporting per worker (#1015).",
+        reason: "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).",
       });
     const control = scoreCase(sample, tables, { ...evidence, findings: [] });
     guardRun(run, hand, control, sample, tables, evidence);

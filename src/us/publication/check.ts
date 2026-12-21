@@ -335,6 +335,14 @@ export function checkJurisdiction(
     context: Omit<ResultContext, "sources" | "refundSources">,
   ) {
     runs.push({ ...label, home: scenario.home });
+    // The launch statements supply the split directly, bypassing the care editor in both views.
+    if (jurisdiction === "US-ME" && scenario.filingUnit.meCareProviderExpenses)
+      findings.push({
+        ...label,
+        check: "editable-inputs",
+        path: "filingUnit.meCareProviderExpenses",
+        reason: "The care editor cannot split Maine expenses between regular and Star 5 providers (#1052).",
+      });
     try {
       const calculation =
         label.view === "home" && clock
@@ -366,16 +374,14 @@ export function checkJurisdiction(
       const name = `${profile.id}/${tenure}`;
       const context = { netRefundPossible: profile.netRefundPossible };
       const home = profileScenario(profile, tenure, jurisdiction);
-      // The shared editor scan cannot see the flat reporting method supplied by profileScenario.
-      // Replace this hold with a worker hours edit and propagation check in #1015.
+      // The editor accepts hours, but the launch checks still rely on the profile's flat reporting method.
       if (jurisdiction === "US-OR" && home.filingUnit.adults.some(a => a.grossAnnualWages > 0))
         findings.push({
           check: "editable-inputs",
           profile: name,
           view: "home",
           path: "orWbfHours",
-          reason:
-            "The US editor cannot enter Oregon WBF assessable hours or confirm flat reporting per worker (#1015).",
+          reason: "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).",
         });
       homeRuns.set(name, run(home, [column], { profile: name, view: "home" }, context));
       if (neighbour !== column)

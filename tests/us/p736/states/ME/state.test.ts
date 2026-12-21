@@ -332,7 +332,10 @@ function resultFor(s: UsScenario, includeMD = false) {
 }
 
 test("ME independently prices the Maryland-home column and every offered edit", () => {
-  assert.deepEqual(checks.findings, []);
+  assert.equal(checks.findings.length, 8);
+  assert.ok(
+    checks.findings.every(f => f.check === "editable-inputs" && f.path === "filingUnit.meCareProviderExpenses"),
+  );
   assert.equal(checks.runs.length, 118);
   let edits = 0;
   for (const sample of cases) {

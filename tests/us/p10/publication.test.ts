@@ -372,7 +372,6 @@ test("the income election's gaps are kept, and a line waiting for it names the e
 });
 
 test("ME provider statements price both views but the care editor cannot reproduce them (#1052)", () => {
-  assert.deepEqual(checkJurisdiction(data, launch, "US-ME").findings, []);
   const held = status.jurisdictions["US-ME"];
   assert.equal(held.status, "withheld");
   assert.equal(held.blockers.length, 1);
@@ -382,6 +381,18 @@ test("ME provider statements price both views but the care editor cannot reprodu
   assert.deepEqual(blocker.issues, [1052]);
   const profiles = ["hoh-child-care/owner", "hoh-child-care/renter", "mfj-child-care/owner", "mfj-child-care/renter"];
   assert.deepEqual(blocker.profiles, profiles);
+  assert.deepEqual(
+    checkJurisdiction(data, launch, "US-ME").findings,
+    profiles.flatMap(profile =>
+      ["home", "column:US-MD"].map(view => ({
+        profile,
+        view,
+        check: "editable-inputs",
+        path: blocker.path,
+        reason: blocker.reason,
+      })),
+    ),
+  );
   for (const [id, regular] of [
     ["hoh-child-care", 6000],
     ["mfj-child-care", 12000],
