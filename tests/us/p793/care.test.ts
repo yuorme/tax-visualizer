@@ -30,6 +30,8 @@ function filed(code: State, lines: Record<string, number>, options: Options = {}
     year,
   );
   assert.equal(input.federal.pass, "final");
+  // Filed controls assume no EIC payments. The full household below received $251 (p1023.md).
+  if (code === "OK") input.filingUnit.okEitcReceived = { federal: 0, oklahoma: 0 };
   input.federal.lines.additionalLines = lines;
   input.federal.lines.taxBeforeCredits = 1500;
   return input;
@@ -129,6 +131,7 @@ for (const code of states) {
 
   test(`${code} completes a $1 household claim through the full household calculation`, () => {
     const s = household(`US-${code}`, { wages: [50000], dependents: [child(5)], status: "head-of-household" });
+    if (code === "OK") s.filingUnit.okEitcReceived = { federal: 251, oklahoma: 0 };
     s.filingUnit.dependentCare = { persons: [{ personId: "child-5", ageAtCare: 5, netExpenses: 1 }] };
     const r = complete(s, { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdiction === s.home) });
     assert.equal(r.income.federal.additionalLines.dependentCareCredit, 0);
@@ -265,6 +268,7 @@ for (const code of states) {
       test(`${name} excludes self-supporting DC recipients before summing and counting`, () => {
         for (const age of [5, 14]) {
           const input = mixed(code, 10, 621);
+          if (code === "OK") input.filingUnit.okSalesClaim = "ordinary";
           Object.assign(input.filingUnit.dependents[0], {
             age,
             providedOverHalfOwnSupport: true,

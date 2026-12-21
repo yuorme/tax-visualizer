@@ -26,7 +26,7 @@ payments. Neither §129 benefits nor deemed student earnings enter the state cei
   At $28,100 with $193 entirely for a three-year-old, the state credit is $100. The city rate of 28.5% gives **$29**.
   At exactly $30,000, NYC Administrative Code §11-1706(e)(1)(B) gives 75% × (1 − $5,000 / $5,000) = **0%**.
   The $1,538 state award therefore allocates **$0** to NYC. This corrects the former $23 upper bound from the
-  last band of the carried worksheet. A child released to the other parent counts for NY, but the city statute
+  last band of the published worksheet. A child released to the other parent counts for NY, but the city statute
   requires a dependent of this taxpayer. At $25,000, $3,000 paid solely for that child gives **$1,575** state
   and **$0** city, including when the filer claims a different ten-year-old. [City Code §11-1706(e)][ny-code]
 - Section 11-1706(e)(1) uses household federal AGI. Through $25,000 the city rate is 75%. From $25,000
@@ -48,10 +48,13 @@ payments. Neither §129 benefits nor deemed student earnings enter the state cei
   actual-earnings reading against the final IT-216. Missing federal incapacity months can still suppress
   this known NY result in the election comparison. [Final-form check][tracking] · [Federal-line follow-up][facts]
 
+[2026 Form IT-216, lines 17–21][ny-form] rounds the under-four expense ratio to four decimal places
+on line 18 and applies it to the state credit on line 19. The engine follows the [city statute][ny-city]
+for the phaseout. See [how the line 20 income bands affect the city credit](../../../published-vs-law.md)
+for a comparison with the published worksheet. [#669][tracking]
+
 NYC residency and material year-end eligibility on anonymous claims need additional household facts.
-The 2026 e-file guide lists the revised IT-216. The city worksheet sequence and ratio precision carry forward
-from the published form pending the 2026 worksheet. [City statute][ny-city] · [IT-216][ny-form] ·
-[2026 e-file guide][ny-mef] · [Final-form verification][tracking] · [Missing inputs][facts]
+[Missing inputs][facts]
 
 ## New Jersey
 
@@ -184,8 +187,7 @@ The original implementation rejected the following 41 mutations before review.
 [ny-code]: ../sources/p669-nyc-care-phaseout.txt
 [sched-a]: https://www.irs.gov/instructions/i1040sca
 [tax-table]: ../sources/p672-tax-table.txt
-[ny-form]: ../sources/p4-ne-fix-ny-care-form.txt
-[ny-mef]: ../sources/p669-ny-mef.txt
+[ny-form]: https://www.tax.ny.gov/pdf/2026/inc/it216_2026_fill_in.pdf#page=2
 [nj-form]: ../sources/p669-nj-worksheet-j.txt
 [nj-law]: ../sources/p4-ne-fix-nj-care.txt
 [nj-wages]: ../sources/p4-ne-nj-cafeteria.txt

@@ -461,6 +461,8 @@ for (const path of paths) {
     s.seniorResidence = "launch-2026";
     s.filingUnit.adults[0].januaryFirstBirthday = true;
     s.filingUnit.okSalesClaim = "excluded";
+    gap(s, "okPropertyClaim");
+    s.filingUnit.okPropertyClaim = "excluded";
     check(s, g.ok.january);
   });
 }

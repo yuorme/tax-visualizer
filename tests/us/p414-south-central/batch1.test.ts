@@ -163,9 +163,14 @@ test("South Central batch 1 LA deducts only federal medical above the standard d
 for (const expected of probes.okSalesRelief) {
   test(`South Central batch 1 OK Form 538-S household income with a ${expected.retirement} 401(k)`, () => {
     const retirement = expected.retirement === "roth" ? { roth401k: 3000 } : { traditional401k: 3000 };
-    const ok = complete(
-      household("US-OK", { status: "head-of-household", wages: [52000], dependents: [child(8)], ...retirement }),
-    );
+    const scenario = household("US-OK", {
+      status: "head-of-household",
+      wages: [52000],
+      dependents: [child(8)],
+      ...retirement,
+    });
+    if (expected.retirement === "traditional") scenario.filingUnit.okEitcReceived = { federal: 410, oklahoma: 0 };
+    const ok = complete(scenario);
     assert.equal(ok.income.stateReturn.bases[0].adjustedGrossIncome, expected.stateAgi);
     assert.equal(ok.line("ok-schedule-joint"), expected.schedule);
     assert.equal(ok.credit("ok-child-credit"), expected.child);
@@ -185,9 +190,10 @@ for (const expected of probes.okStudent) {
             eitcQualifyingChild: false,
             otherDependentCreditEligible: false,
           });
-    const ok = complete(
-      household("US-OK", { status: expected.status as "single", wages: [20000], dependents: [student] }),
-    );
+    const scenario = household("US-OK", { status: expected.status as "single", wages: [20000], dependents: [student] });
+    scenario.filingUnit.okEitcReceived =
+      expected.studentAge === 20 ? { federal: 4427, oklahoma: 174 } : { federal: 0, oklahoma: 0 };
+    const ok = complete(scenario);
     const schedule = expected.status === "single" ? "ok-schedule-single" : "ok-schedule-joint";
     assert.equal(ok.line(schedule), expected.schedule);
     assert.equal(ok.credit("ok-eitc"), expected.eitc);
@@ -197,7 +203,7 @@ for (const expected of probes.okStudent) {
   });
 }
 
-// These saved households omit receipts and use the current-year awards (https://github.com/yuorme/tax-visualizer/issues/738).
+// These worksheets assume payments equal to the two awards (p1023.md).
 for (const expected of oklahoma.childlessAge) {
   test(`OK childless EITC at age ${expected.age}, January 1 birthday ${expected.januaryFirstBirthday}`, () => {
     const scenario = household("US-OK", { wages: [19360] });
@@ -228,6 +234,10 @@ for (const expected of oklahoma.childlessAge) {
       near(complete(scenario).bar.tax.netYearlyTax, -29, "January 1 OK return");
       return;
     }
+    if (expected.januaryFirstBirthday) scenario.filingUnit.okSalesClaim = "ordinary";
+    scenario.filingUnit.okEitcReceived = expected.januaryFirstBirthday
+      ? { federal: 614, oklahoma: 27 }
+      : { federal: 0, oklahoma: 0 };
     const ok = complete(scenario);
     assert.equal(ok.income.federal.adjustedGrossIncome, 8000);
     assert.equal(ok.credit("ok-eitc"), expected.stateEitc);
@@ -238,18 +248,22 @@ for (const expected of oklahoma.childlessAge) {
 
 test("OK Form 511-EIC uses the married joint column for two children at $25,000", () => {
   const { wages, agi, stateEitc } = oklahoma.jointTwoChildren;
-  const ok = complete(
-    household("US-OK", { status: "married-filing-jointly", wages, dependents: [child(8), child(10)] }),
-  );
+  const scenario = household("US-OK", { status: "married-filing-jointly", wages, dependents: [child(8), child(10)] });
+  scenario.filingUnit.okEitcReceived = { federal: 7316, oklahoma: 296 };
+  const ok = complete(scenario);
   assert.equal(ok.income.federal.adjustedGrossIncome, agi);
   assert.equal(ok.credit("ok-eitc"), stateEitc);
 });
 
 for (const { wages, stateEitc } of oklahoma.rounding) {
   test(`OK Form 511-EIC rounds worksheet income and the 5% credit at $${wages} of wages`, () => {
-    const ok = complete(
-      household("US-OK", { status: "head-of-household", wages: [wages], dependents: [child(8), child(10)] }),
-    );
+    const scenario = household("US-OK", {
+      status: "head-of-household",
+      wages: [wages],
+      dependents: [child(8), child(10)],
+    });
+    scenario.filingUnit.okEitcReceived = { federal: 10, oklahoma: stateEitc };
+    const ok = complete(scenario);
     assert.equal(ok.credit("ok-eitc"), stateEitc);
   });
 }
@@ -262,6 +276,7 @@ for (const expected of oklahoma.salesRelief) {
       dependents: [child(8), child(10)],
     });
     scenario.filingUnit.adults[0].annualHealthPremium = expected.premium;
+    scenario.filingUnit.okEitcReceived = { federal: 2370, oklahoma: 1 };
     const ok = complete(scenario);
     assert.equal(ok.income.federal.adjustedGrossIncome, 47399);
     assert.equal(ok.income.federal.earnedIncomeCredit, 2370);

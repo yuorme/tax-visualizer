@@ -93,12 +93,18 @@ export function profileScenario(
   if (home !== "US-MI" && column !== "US-MI") {
     for (const adult of filingUnit.adults) delete adult.miCityQualifiedPension;
   }
+  const earners = filingUnit.adults.filter(a => a.grossAnnualWages > 0);
   return parseScenario({
     country: "US",
     year: taxYearSchema.value,
     home,
     residenceAndWork: "full-year-same-jurisdiction",
     employment: "ordinary-covered-private-sector",
+    // Every NM launch worksheet assumes four covered quarter-ends per full-year wage earner (#1017).
+    ...((home === "US-NM" || column === "US-NM") &&
+      earners.length > 0 && {
+        nmCoveredQuarters: Object.fromEntries(earners.map(a => [a.id, 4])),
+      }),
     // The Oregon hand worksheet prices a full year of untracked weekly flat reporting
     // for each wage earner (#906). This fixture assumption never applies to saved households.
     ...((home === "US-OR" || column === "US-OR") && {

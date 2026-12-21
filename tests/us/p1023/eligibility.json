@@ -1,0 +1,18 @@
+{
+  "sales": {
+    "wages": 49999,
+    "tax": 1703,
+    "gap": "okSalesClaim",
+    "ordinary": { "relief": 0, "state": 1703, "annual": 9344.9235 },
+    "disability": { "relief": 40, "state": 1663, "annual": 9304.9235 }
+  },
+  "property": {
+    "other": 10000,
+    "federal": 2100,
+    "cases": [
+      { "bill": 115, "missing": 115, "refund": 15, "zero": 100, "paid": 115 },
+      { "bill": 116, "gap": "okEitcReceived", "refund": 16, "zero": 100, "paid": 116 },
+      { "bill": 500, "gap": "okEitcReceived", "refund": 200, "zero": 300, "paid": 500 }
+    ]
+  }
+}
