@@ -269,12 +269,36 @@ test("clearing town, switching to renter, over-cap income, and stale links recov
   assert.equal(billCleared.tax.status, "incomplete");
   assert.equal(billCleared.tax.netYearlyTax, null);
   assert.ok(billCleared.town && billCleared.assessment && billCleared.share);
+  // Raising wages to $50,000 and returning to $0 (including after reload) must keep the parcel & bill gap.
+  seniorPersonal.filingUnit.adults[0].grossAnnualWages = 50000;
+  const overCapSenior = editor(seniorPersonal);
+  assert.equal(overCapSenior.estimate.clearStaleNhDp8, false);
+  assert.equal(overCapSenior.tax.status, "incomplete");
+  assert.equal(overCapSenior.tax.netYearlyTax, null);
+  assert.ok(overCapSenior.town && overCapSenior.assessment && overCapSenior.share);
+  // At $50,000 wages, $1,500 and $2,500 bills yield +$10,859.99 and +$11,859.99 ($1,000 spread).
+  for (const [bill, expected] of [
+    [1500, 10859.99],
+    [2500, 11859.99],
+  ] as const) {
+    const withBill = structuredClone(seniorPersonal);
+    withBill.homeOverrides = { home: "US-NH", year: 2026, annualPropertyBill: bill };
+    assert.equal(Number(editor(withBill).tax.netYearlyTax?.toFixed(2)), expected);
+  }
+  // Returning wages to $0 and reloading still preserves the personal parcel and bill hold (never $2,402.81).
+  seniorPersonal.filingUnit.adults[0].grossAnnualWages = 0;
+  const reloadedSenior = parseScenario(JSON.parse(JSON.stringify(seniorPersonal)));
+  const returnedSenior = editor(reloadedSenior);
+  assert.equal(returnedSenior.estimate.clearStaleNhDp8, false);
+  assert.equal(returnedSenior.tax.status, "incomplete");
+  assert.equal(returnedSenior.tax.netYearlyTax, null);
   // Explicitly clearing all three DP-8 fields returns to the launch senior residence.
-  billCleared.enter({ nhDp8Town: "", nhDp8Assessment: "", nhDp8Share: "" });
-  assert.equal(seniorPersonal.nhHomesteadRelief, undefined);
-  assert.equal(Number(editor(seniorPersonal).tax.netYearlyTax?.toFixed(2)), 2402.81);
+  returnedSenior.enter({ nhDp8Town: "", nhDp8Assessment: "", nhDp8Share: "" });
+  assert.equal(reloadedSenior.nhHomesteadRelief, undefined);
+  assert.equal(Number(editor(reloadedSenior).tax.netYearlyTax?.toFixed(2)), 2402.81);
 
-  // Legacy homeOverrides.nhHomesteadRelief on senior without a bill also preserves the parcel and bill gap.
+  // Legacy homeOverrides.nhHomesteadRelief on senior without a bill also preserves the parcel and bill gap,
+  // including when wages are above the DP-8 cap.
   const seniorLegacy = ownerProfile("single-senior-retired", "US-NH");
   seniorLegacy.homeOverrides = {
     home: "US-NH",
@@ -292,9 +316,12 @@ test("clearing town, switching to renter, over-cap income, and stale links recov
   assert.equal(legacySeniorView.tax.netYearlyTax, null);
   assert.equal(legacySeniorView.town?.entry, "manchester");
 
-  // Raising senior income above the DP-8 cap still clears a stale parcel.
+  // Raising senior income above the DP-8 cap on a legacy link without a bill still preserves the parcel & bill gap.
   seniorLegacy.filingUnit.adults[0].grossAnnualWages = 50000;
-  assert.equal(editor(seniorLegacy).estimate.clearStaleNhDp8, true);
+  const overCapLegacy = editor(seniorLegacy);
+  assert.equal(overCapLegacy.estimate.clearStaleNhDp8, false);
+  assert.equal(overCapLegacy.tax.status, "incomplete");
+  assert.equal(overCapLegacy.tax.netYearlyTax, null);
 
   // Entering an actual bill on the senior profile exposes the DP-8 fields.
   const seniorCustom = ownerProfile("single-senior-retired", "US-NH");

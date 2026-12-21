@@ -110,6 +110,8 @@ function nhDp8Question(scenario: UsScenario, data: UsYearData, nh?: HouseholdJur
       const without = calculateHousehold(withoutScenario, { ...data, jurisdictions }).results.find(
         r => r.jurisdiction === "US-NH",
       );
+      // Never discard a personal parcel when removing it would silently restore the assumed senior launch residence.
+      if (without?.inputs.seniorLaunchParcel) return { state: { towns, incomplete: dp8Gap(nh) } as NhDp8TopicState };
       return { replacement: without, clearStale: true };
     }
     return { state: { towns, incomplete: dp8Gap(nh) } as NhDp8TopicState };
