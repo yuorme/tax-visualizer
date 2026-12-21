@@ -1,8 +1,11 @@
 import type { TaxLine } from "../../../src/us/contracts/stages.ts";
+import michigan from "../../../tests/us/p812/mi-city-golden.json" with { type: "json" };
 import type { launchCases } from "./cases.ts";
 import type { Row } from "./compare.ts";
 import homesteadParcels from "./homestead-parcels.json" with { type: "json" };
+import { cellComparison, strictlyWithin, worksheetPrecision } from "./precision.ts";
 import { localIncome } from "./scope.ts";
+import { worksheetAwards, worksheetLines } from "./worksheet-credits.ts";
 
 type Case = ReturnType<typeof launchCases> extends Iterable<infer T> ? T : never;
 const chargeFields = {
@@ -13,37 +16,15 @@ const chargeFields = {
   "county-income": "county-income",
   "city-income": "city-income",
 };
-const ficaFields = ["employee_social_security_tax", "employee_medicare_tax", "additional_medicare_tax"];
-const exactCredits: Record<string, string[]> = {
-  MA: [
-    "ma-low-income",
-    "ma-earned-income",
-    "ma-child-family",
-    "ma-conservation-land-donation",
-    "ma-community-investment",
-    "ma-residential-improvement-credits",
-    "ma-senior-circuit-breaker",
-  ],
-  NC: ["nc-dependent-care-repealed", "nc-historic-home-rehabilitation-credit", "nc-ordinary-wage-credit-default"],
-  RI: ["ri-elderly-disabled-property", "ri-residential-lead-credit"],
-  SC: ["sc-capped-eitc", "sc-dependent-care", "sc-two-wage-earner"],
-  WV: [
-    "wv-family-tax-credit",
-    "wv-dependent-care",
-    "wv-nonfamily-adoption-credit",
-    "wv-motor-vehicle-property-tax-credit",
-    "wv-disabled-veteran-property-tax-credit",
-    "wv-senior-citizens-property-tax-credit",
-    "wv-homestead-excess-property-tax-credit",
-  ],
+const fica = {
+  employee_social_security_tax: "federal-social-security",
+  employee_medicare_tax: "federal-medicare",
+  additional_medicare_tax: "federal-additional-medicare",
 };
+const exactCreditStates = new Set(["MA", "NC", "RI", "SC", "WV"]);
+const roundedCredits = new Set(["ri-child-dependent-care", "ri-earned-income"]);
 const requiredReturns = new Set(["MA", "RI", "NC", "NJ", "SC", "VA", "WV"]);
 const exactCharges = new Set(["MA", "RI", "OR", "VA", "WV"]);
-const requiredPayroll: Record<string, string[]> = {
-  MA: ["ma-pfml-family", "ma-pfml-medical"],
-  RI: ["ri-tdi-tci", "ri-ui-worker-zero"],
-  WV: ["wv-employee-program-default"],
-};
 
 function numeric(cell: string | undefined) {
   return cell?.trim() ? Number(cell) : NaN;
@@ -51,6 +32,88 @@ function numeric(cell: string | undefined) {
 
 function taxAmount(line: TaxLine | undefined) {
   return !line || line.status === "missing" ? NaN : line.status === "inapplicable" ? 0 : line.amount;
+}
+
+// Apply these checks even when the worksheet has no separately filed state net.
+// Keep the filed total and its existing method-specific bounds independent.
+export function worksheetLineFailures(
+  { input, result, defaultResult }: Case,
+  sheet: Row,
+  oracle: Row,
+  declared: ReadonlySet<string>,
+  prefix = "",
+) {
+  const { tax, incomeTax } = result;
+  if (tax.status !== "complete" || incomeTax.status !== "complete") return ["incomplete"];
+  const failures: string[] = [];
+  const actual = (id: string) => {
+    const lines = tax.lines.filter(l => l.id === id);
+    return lines.length === 1 ? taxAmount(lines[0]) : NaN;
+  };
+  const id = [input.state, input.profile, input.tenure].join("/");
+  const check = (field: string, amount: number, source = field) => {
+    let expected = numeric(sheet[field]);
+    const rule = worksheetPrecision(id, source, true);
+    if (rule === "city-bound") {
+      const city = michigan.launch[input.profile as keyof typeof michigan.launch].city;
+      if (expected.toFixed(4) !== city.toFixed(4)) failures.push(field);
+      expected = city;
+    }
+    if (!Number.isFinite(expected) || !cellComparison(rule, expected).matches(amount)) failures.push(field);
+  };
+  const supplied = (field: string) => declared.has(field) || !!sheet[field]?.trim();
+  for (const [field, id] of Object.entries(chargeFields)) {
+    const column = id.endsWith("-income") ? prefix + field : field;
+    check(column, actual(id));
+    // Regional worksheets without a second return price the same local charges twice.
+    if (!defaultResult && id.endsWith("-income") && declared.has(`default-${field}`))
+      check(`default-${field}`, actual(id), field);
+  }
+  const plan = worksheetLines[input.state];
+  const payroll = tax.lines.filter(l => l.category === "employee-payroll" && l.jurisdiction !== "US");
+  for (const key of plan?.payroll ?? []) {
+    if (payroll.filter(l => l.id === key).length !== 1 || !Number.isFinite(actual(key))) failures.push(key);
+  }
+  for (const line of payroll) {
+    if (plan && !plan.payroll.includes(line.id)) failures.push(line.id);
+    if (supplied(line.id)) check(line.id, actual(line.id));
+  }
+  for (const [field, id] of Object.entries(fica)) {
+    // PE reports float32 worker amounts. Its direct FICA bound is a strict cent.
+    if (!strictlyWithin(actual(id), numeric(oracle[field]), 0.01)) failures.push(field);
+    if (supplied(id)) check(id, actual(id));
+  }
+  if (supplied("fica"))
+    check(
+      "fica",
+      Object.values(fica).reduce((n, id) => n + actual(id), 0),
+    );
+  if (supplied("federal-net")) check("federal-net", actual("federal-income"));
+  const federal = supplied(`${prefix}federal-income`) ? `${prefix}federal-income` : "federal-income";
+  // NJ cites the federal recovery rules but only PE prices its federal net.
+  if ((input.state !== "NJ" && declared.has(federal)) || Object.hasOwn(sheet, federal))
+    check(federal, actual("federal-income"));
+  if (actual("federal-income") !== incomeTax.value.federal.netIncomeTax) failures.push("federal-income");
+  if (prefix && actual("state-income") !== incomeTax.value.stateTaxes.reduce((n, t) => n + t.netIncomeTax, 0))
+    failures.push("default-state-income");
+  // NY prices the carried threshold separately. RI and VA compare distinct
+  // return methods with their own bounds in filedWorksheet.
+  const state = prefix + (declared.has(`${prefix}carried-income`) ? "carried-income" : "state-income");
+  if (declared.has(state) && input.state !== "RI" && input.state !== "VA") check(state, actual("state-income"));
+  const refund = `${prefix}local-refund`;
+  if (supplied(refund))
+    check(refund, -tax.lines.filter(l => l.category === "refundable-credit").reduce((n, l) => n + taxAmount(l), 0));
+  const award = worksheetAwards(input, incomeTax.value.stateTaxes);
+  for (const field of Object.keys(plan?.credits ?? {})) {
+    if (!declared.has(field)) continue;
+    const amount = award(field) ?? NaN;
+    const column = prefix && declared.has(prefix + field) ? prefix + field : field;
+    if (roundedCredits.has(field)) {
+      // RI's draft credit estimates and filed return round differently.
+      if (!strictlyWithin(amount, numeric(sheet[column]), 1)) failures.push(column);
+    } else check(column, amount);
+  }
+  return failures;
 }
 
 // These worksheets price the net state return and individual worker charges. Retain the PE-backed
@@ -94,7 +157,7 @@ export function filedWorksheet(
     return check(column, actual(id), chargeLimit, !exactCharges.has(state));
   });
   const payroll = tax.lines.filter(line => line.category === "employee-payroll" && line.jurisdiction !== "US");
-  const payrollIds = new Set([...(requiredPayroll[state] ?? []), ...payroll.map(line => line.id)]);
+  const payrollIds = new Set([...(worksheetLines[state]?.payroll ?? []), ...payroll.map(line => line.id)]);
   const premiums = [...payrollIds].map(id => check(id, actual(id), chargeLimit, !exactCharges.has(state)));
   const { stateTaxes, federal, estimatedStateLocalIncomeTaxPaid, stateReturn } = incomeTax.value;
   const refunds = stateTaxes.flatMap(tax => tax.refundableCredits);
@@ -109,18 +172,19 @@ export function filedWorksheet(
     (!prefix && ["MA", "RI", "NC", "SC", "WV"].includes(state))
   )
     check(refundField, total(refunds), state === "RI" ? 1 : 0);
-  for (const id of exactCredits[state] ?? []) check(id, award(id));
+  const creditFields = Object.keys(worksheetLines[state]?.credits ?? {});
+  if (exactCreditStates.has(state)) for (const id of creditFields) if (!roundedCredits.has(id)) check(id, award(id));
   if (state === "WV") {
     check("review-sctc", award("wv-senior-citizens-property-tax-credit", refunds));
     check("review-heptc", award("wv-homestead-excess-property-tax-credit", refunds));
   }
   if (state === "MA") check("ma-ui-worker-zero", 0);
   if (state === "RI") {
-    for (const id of ["ri-child-dependent-care", "ri-earned-income"]) check(id, award(id), 1);
+    for (const id of roundedCredits) check(id, award(id), 1);
     check("ri-municipal-credit", (tenure === "owner" && seniorResidence?.billCredit) || 0);
   }
   if (state === "NC") check("nc-circuit-breaker-deferred", 0);
-  if (state === "SC") check("sc-other-credits", total(offsets.filter(c => !exactCredits.SC.includes(c.programId))));
+  if (state === "SC") check("sc-other-credits", total(offsets.filter(c => !creditFields.includes(c.programId))));
 
   if (state === "NJ") {
     // The return combines Freeze and Stay. Check Freeze against the eligible launch
@@ -179,7 +243,7 @@ export function filedWorksheet(
   const requiresFederal = state === "OR" && profile.endsWith("-high-itemizing");
   const federalIncome =
     requiresFederal || sheet[federalField]?.trim() ? check(federalField, federal.netIncomeTax, 0.01) : pe("income_tax");
-  const expected = [federalIncome, ...ficaFields.map(pe), netState, ...charges, ...premiums].reduce(
+  const expected = [federalIncome, ...Object.keys(fica).map(pe), netState, ...charges, ...premiums].reduce(
     (sum, amount) => sum + amount,
     -localRefund,
   );
