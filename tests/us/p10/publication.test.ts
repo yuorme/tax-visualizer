@@ -27,6 +27,9 @@ import { launchInputPaths } from "../../../src/us/publication/inputs.ts";
 import { loadProfiles, loadStatus } from "../../../src/us/publication/load.ts";
 import { jurisdictionStatus } from "../../../src/us/publication/status.ts";
 import { applyCareDraft, careDraftFromScenario } from "../../../src/us/ui/topics/care.ts";
+import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
+import { applyTopicPending } from "../../../src/us/ui/topics/fields.ts";
+import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { filed } from "../p841/support.ts";
 
 const data = loadYear(2026);
@@ -147,13 +150,13 @@ test("the status file lists all 51 jurisdictions, links every blocker and record
     assert.ok(blocker.issues.length, `${blocker.check} ${blocker.path} links no issue`);
   assert.equal(launch.acceptance.issue, 736);
   const verified =
-    "AK AL AR AZ CA CO CT DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NJ NV NY RI SC SD TN TX UT VA VT WA WV WY"
+    "AK AL AR AZ CA CO CT DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NH NJ NM NV NY RI SC SD TN TX UT VA VT WA WV WY"
       .split(" ")
       .map(state => `US-${state}`);
   assert.deepEqual([...launch.acceptance.verifiedJurisdictions].sort(), verified);
   assert.deepEqual(
     jurisdictionSchema.options.filter(code => status.jurisdictions[code].status === "published").sort(),
-    verified.filter(code => code !== "US-ME"),
+    verified.filter(code => code !== "US-NM"),
   );
   for (const code of jurisdictionSchema.options)
     assert.deepEqual(
@@ -375,31 +378,14 @@ test("the income election's gaps are kept, and a line waiting for it names the e
   for (const gap of local) assert.deepEqual(citedIssues(gap.reason), [794]);
 });
 
-test("ME provider statements price both views but the care editor cannot reproduce them (#1052)", () => {
-  const held = status.jurisdictions["US-ME"];
-  assert.equal(held.status, "withheld");
-  assert.equal(held.blockers.length, 1);
-  const [blocker] = held.blockers;
-  assert.equal(blocker.check, "editable-inputs");
-  assert.equal(blocker.path, "filingUnit.meCareProviderExpenses");
-  assert.deepEqual(blocker.issues, [1052]);
+test("ME care claims reproduce the reviewed home and column totals through the provider editor", () => {
+  assert.deepEqual(status.jurisdictions["US-ME"], { status: "published", blockers: [] });
+  assert.deepEqual(checkJurisdiction(data, launch, "US-ME").findings, []);
   const profiles = ["hoh-child-care/owner", "hoh-child-care/renter", "mfj-child-care/owner", "mfj-child-care/renter"];
-  assert.deepEqual(blocker.profiles, profiles);
-  assert.deepEqual(
-    checkJurisdiction(data, launch, "US-ME").findings,
-    profiles.flatMap(profile =>
-      ["home", "column:US-MD"].map(view => ({
-        profile,
-        view,
-        check: "editable-inputs",
-        path: blocker.path,
-        reason: blocker.reason,
-      })),
-    ),
-  );
-  for (const [id, regular] of [
-    ["hoh-child-care", 6000],
-    ["mfj-child-care", 12000],
+  // Independent signed totals in p1052.md. Index owner before renter.
+  for (const [id, regular, homes, columns] of [
+    ["hoh-child-care", 6000, [-482.0462, -2961.9971], [163.8172, -3749.6654]],
+    ["mfj-child-care", 12000, [16282.8432, 12954.8923], [16948.5383, 12942.0557]],
   ] as const) {
     const care = profile(id);
     for (const tenure of care.tenures) {
@@ -417,13 +403,29 @@ test("ME provider statements price both views but the care editor cannot reprodu
           assert.ok(me);
           return me.tax;
         };
-        assert.equal(result().status, "complete");
+        const expected = (home === "US-ME" ? homes : columns)[tenure === "owner" ? 0 : 1];
+        const original = result();
+        assert.equal(original.status, "complete");
+        assert.ok(Math.abs(original.netYearlyTax - expected) < 0.0001);
         delete filingUnit.meCareProviderExpenses;
         delete filingUnit.meAdultCareExpenses;
         applyCareDraft(filingUnit, careDraftFromScenario(filingUnit));
         const edited = result();
         assert.equal(edited.status, "incomplete");
         assert.equal(edited.netYearlyTax, null);
+        const destination = home === "US-ME" ? undefined : "US-ME";
+        const estimate = topicEstimate({ scenario, destination }, data);
+        applyTopicPending(
+          "Dependent care",
+          scenario,
+          viewSchema.parse({ destination }),
+          new Map([["meStar5", "0"]]),
+          false,
+          estimate.federalLimits,
+          estimate.meCare,
+        );
+        assert.deepEqual(filingUnit.meCareProviderExpenses, { regular, star5: 0 });
+        assert.equal(result().netYearlyTax, original.netYearlyTax);
       }
     }
   }
@@ -633,6 +635,80 @@ test("home estimates are timed for diagnosis only; a slow one keeps its fastest 
   assert.deepEqual(checkJurisdiction(data, only(["single"]), "US-TX").barMilliseconds, []);
 });
 
+test("NH publication requires the four DP-8 claims and a matching town lookup", () => {
+  const ids = ["single-eitc", "hoh-eitc-two-children", "hoh-child-care", "mfj-eitc-two-children"];
+  const claims = structuredClone(only(ids));
+  assert.deepEqual(checkJurisdiction(data, claims, "US-NH").findings, []);
+  const town = data.nhDp8Towns?.find(t => t.id === "manchester");
+  assert.ok(town);
+  for (const change of [{ equalizationRatio: 0.648 }, { stateEducationTaxPerThousand: 1.51 }])
+    assert.throws(
+      () => checkJurisdiction({ ...data, nhDp8Towns: [{ ...town, ...change }] }, claims, "US-NH"),
+      /Manchester editor rates/,
+    );
+  for (const p of claims.profiles) p.caseFacts = p.caseFacts?.filter(f => f.jurisdiction !== "US-NH");
+  const { findings } = checkJurisdiction(data, claims, "US-NH");
+  assert.deepEqual(
+    findings.map(f => [f.profile, f.view, f.path]),
+    ids.flatMap(id => ["home", "column:US-NE"].map(view => [`${id}/owner`, view, "nh-low-moderate-property-relief"])),
+  );
+  assert.deepEqual(blockers(findings, launch, "US-NH")[0].issues, [732]);
+});
+
+test("NM remains withheld for the rebate county even with all 30 comparisons verified", () => {
+  const check = checkJurisdiction(data, launch, "US-NM");
+  const owners = ["single-eitc", "hoh-eitc-two-children", "mfj-eitc-two-children"];
+  assert.deepEqual(
+    check.findings.map(f => [f.profile, f.view, f.check, f.path]),
+    owners.flatMap(id =>
+      ["home", "column:US-NJ"].map(view => [`${id}/owner`, view, "editable-inputs", "filingUnit.nmRebateCounty"]),
+    ),
+  );
+  const entry = jurisdictionStatus(check, launch, [], new Set(["US-NM"]));
+  assert.equal(entry.status, "withheld");
+  assert.deepEqual(
+    entry.blockers.map(b => b.issues),
+    [[1084]],
+  );
+  assert.deepEqual(entry, status.jurisdictions["US-NM"]);
+});
+
+test("NM PIT-CG nonclaims are explicit in both tenures at home and in the NJ comparison", () => {
+  // These fixtures use the launch county weighting. The care entry alone cannot clear #1084.
+  // PIT-1, PIT-RC and the two spending and mileage tables in the wave 4 worksheet.
+  for (const [id, homes, columns] of [
+    ["hoh-eitc-two-children", [-8107.1368, -9686.1321], [-6891.6411, -9891.2208]],
+    ["mfj-eitc-two-children", [-8742.457, -10321.4523], [-7663.3922, -10662.9719]],
+  ] as const) {
+    for (const tenure of profile(id).tenures) {
+      for (const home of ["US-NM", "US-NJ"] as const) {
+        const scenario = profileScenario(profile(id), tenure, home, "US-NM");
+        const destination = home === "US-NM" ? undefined : "US-NM";
+        const expected = (destination ? columns : homes)[tenure === "owner" ? 0 : 1];
+        const total = () => {
+          const jurisdictions = data.jurisdictions.filter(j => j.jurisdiction === home || j.jurisdiction === "US-NM");
+          const nm = calculateHousehold(scenario, { ...data, jurisdictions }).results.find(
+            r => r.jurisdiction === "US-NM",
+          );
+          assert.ok(nm);
+          return nm.tax.netYearlyTax;
+        };
+        assert.deepEqual(scenario.filingUnit.nmPitRc, { qualifyingCare: {} });
+        const signed = total();
+        assert.ok(signed !== null && Math.abs(signed - expected) < 0.0001);
+        delete scenario.filingUnit.nmPitRc;
+        assert.equal(total(), null);
+        const view = viewSchema.parse({ destination });
+        applyTopicPending("Dependent care", scenario, view, new Map([["nmCareClaim", "none"]]));
+        assert.deepEqual(scenario.filingUnit.nmPitRc, { qualifyingCare: {} });
+        assert.equal(total(), signed);
+        applyTopicPending("Dependent care", scenario, view, new Map([["nmCareClaim", ""]]));
+        assert.equal(total(), null);
+      }
+    }
+  }
+});
+
 test("publication links missing Nebraska Form 7203 and New Mexico PIT-CG facts to separate issues", () => {
   const ne = structuredClone(only(["mfj-child-care"]));
   ne.profiles[0].household.annualMiles = 10000;
@@ -650,10 +726,16 @@ test("publication links missing Nebraska Form 7203 and New Mexico PIT-CG facts t
     assert.deepEqual(citedIssues(gap.reason), [982]);
   }
   const neCheck = checkJurisdiction(data, ne, "US-NE");
-  const nmCheck = checkJurisdiction(data, only(["mfj-eitc-two-children"]), "US-NM");
+  const nm = structuredClone(only(["mfj-eitc-two-children"]));
+  assert.deepEqual(
+    checkJurisdiction(data, nm, "US-NM").findings.map(f => f.path),
+    ["filingUnit.nmRebateCounty", "filingUnit.nmRebateCounty"],
+  );
+  nm.profiles[0].caseFacts = nm.profiles[0].caseFacts?.filter(f => f.jurisdiction !== "US-NM");
+  const nmCheck = checkJurisdiction(data, nm, "US-NM");
   for (const [check, path, issue] of [
     [neCheck, "ne-childcare-parent", 982],
-    [nmCheck, "nm-child-day-care", 914],
+    [nmCheck, "nm-child-day-care", 669],
   ] as const) {
     const gap = blockers(check.findings, launch, check.jurisdiction).find(b => b.path === path);
     assert.deepEqual(gap?.issues, [issue], path);

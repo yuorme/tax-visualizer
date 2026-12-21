@@ -19,7 +19,8 @@ test("NM uses the after-election worksheet and the original PE credit exactly on
   const detail = summary(result);
   assert.equal(detail.pass, 30);
   assert.equal(detail.rawMismatch, 0);
-  assert.equal(detail.otherBlockers, 0);
+  assert.equal(detail.otherBlockers, 1);
+  assert.equal(detail.publication, "withheld");
   let changed = 0;
   for (const sample of cases) {
     const id = ["NM", sample.input.profile, sample.input.tenure].join("/");

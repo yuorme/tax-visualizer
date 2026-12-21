@@ -1,0 +1,297 @@
+{
+  "year": 2026,
+  "state": "NH",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "oracle": "supplement.csv",
+  "hand": "hand.csv",
+  "facts": [
+    {
+      "profile": "single-eitc",
+      "claim": {
+        "jurisdiction": "US-NH",
+        "tenure": "owner",
+        "homeOverrides": {
+          "home": "US-NH",
+          "year": 2026,
+          "nhHomesteadRelief": {
+            "assessedValueAfterExemptions": 487100,
+            "qualifyingHomesteadPercent": 100,
+            "equalizationRatio": 0.99,
+            "stateEducationTaxPerThousand": 0.99
+          }
+        }
+      },
+      "source": {
+        "file": "p732-nh-dra.txt",
+        "line": "12(a) worksheet: ownership fraction times eligible residential fraction."
+      },
+      "estimate": {
+        "estimated": true,
+        "derivation": "Manchester owner on April 1, full title and residential use, no exemption. Apply the statewide median to the revalued roll and use the city's 99% sales median until DRA publishes Table 3.",
+        "issue": 732
+      }
+    },
+    {
+      "profile": "hoh-eitc-two-children",
+      "claim": {
+        "jurisdiction": "US-NH",
+        "tenure": "owner",
+        "homeOverrides": {
+          "home": "US-NH",
+          "year": 2026,
+          "nhHomesteadRelief": {
+            "assessedValueAfterExemptions": 487100,
+            "qualifyingHomesteadPercent": 100,
+            "equalizationRatio": 0.99,
+            "stateEducationTaxPerThousand": 0.99
+          }
+        }
+      },
+      "source": {
+        "file": "p732-nh-dra.txt",
+        "line": "12(a) worksheet: ownership fraction times eligible residential fraction."
+      },
+      "estimate": {
+        "estimated": true,
+        "derivation": "Manchester owner on April 1, full title and residential use, no exemption. Apply the statewide median to the revalued roll and use the city's 99% sales median until DRA publishes Table 3.",
+        "issue": 732
+      }
+    },
+    {
+      "profile": "hoh-child-care",
+      "claim": {
+        "jurisdiction": "US-NH",
+        "tenure": "owner",
+        "homeOverrides": {
+          "home": "US-NH",
+          "year": 2026,
+          "nhHomesteadRelief": {
+            "assessedValueAfterExemptions": 487100,
+            "qualifyingHomesteadPercent": 100,
+            "equalizationRatio": 0.99,
+            "stateEducationTaxPerThousand": 0.99
+          }
+        }
+      },
+      "source": {
+        "file": "p732-nh-dra.txt",
+        "line": "12(a) worksheet: ownership fraction times eligible residential fraction."
+      },
+      "estimate": {
+        "estimated": true,
+        "derivation": "Manchester owner on April 1, full title and residential use, no exemption. Apply the statewide median to the revalued roll and use the city's 99% sales median until DRA publishes Table 3.",
+        "issue": 732
+      }
+    },
+    {
+      "profile": "mfj-eitc-two-children",
+      "claim": {
+        "jurisdiction": "US-NH",
+        "tenure": "owner",
+        "homeOverrides": {
+          "home": "US-NH",
+          "year": 2026,
+          "nhHomesteadRelief": {
+            "assessedValueAfterExemptions": 487100,
+            "qualifyingHomesteadPercent": 100,
+            "equalizationRatio": 0.99,
+            "stateEducationTaxPerThousand": 0.99
+          }
+        }
+      },
+      "source": {
+        "file": "p732-nh-dra.txt",
+        "line": "12(a) worksheet: ownership fraction times eligible residential fraction."
+      },
+      "estimate": {
+        "estimated": true,
+        "derivation": "Manchester owner on April 1, full title and residential use, no exemption. Apply the statewide median to the revalued roll and use the city's 99% sales median until DRA publishes Table 3.",
+        "issue": 732
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "fields": ["sales", "state_income_tax"],
+      "file": "p4-ne-fix-nh-acfr.txt",
+      "line": "does not levy any personal earned income tax or general sales tax",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the ACFR inventory into 2026. No general sales or wage tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p4-ne-fix-nh-local-zero.txt",
+      "line": "The state education and county portion of the tax rate",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the regional inventory's zero local wage rates. The municipal property levies are in the bill.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["nh-no-mandatory-worker-premium"],
+      "file": "p4-ne-fix-nh-pfml-currentlaw.txt",
+      "line": "on a voluntary basis"
+    },
+    {
+      "fields": ["nh-no-mandatory-worker-premium"],
+      "file": "p4-ne-fix-nh-ui69.txt",
+      "line": "Contributions shall accrue and become payable by each employer"
+    },
+    {
+      "fields": ["property", "nh-low-moderate-property-relief"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US33|487100|8193",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry 2025 ACS B25077 to 2026. Owners use B25077 times B25090 divided by B25082. Renters pay no direct property tax.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US33|3070737400"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US33|224819817900"
+    },
+    {
+      "fields": ["property"],
+      "file": "p771-nh-exemption.txt",
+      "line": "65-74 years of age are allowed $240,000",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Keep the approved senior residence, a $400,000 assessment before exemption in Manchester.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p771-nh-rates.txt",
+      "line": "The 2026 tax rate is $14.36"
+    },
+    {
+      "fields": ["nh-low-moderate-property-relief"],
+      "file": "p6c-ne-r1-nh-household.txt",
+      "line": "the sum of the adjusted gross income for federal income tax purposes"
+    },
+    {
+      "fields": ["nh-low-moderate-property-relief"],
+      "file": "p4-ne-nh-property-law.txt",
+      "line": "Multiply $220,000 by the most current local equalization ratio"
+    },
+    {
+      "fields": ["nh-low-moderate-property-relief"],
+      "file": "p732-nh-dra.txt",
+      "line": "12(d) Table 3 C. 12(e) = min(12(c), 12(d))."
+    },
+    {
+      "fields": ["nh-low-moderate-property-relief"],
+      "file": "p732-nh-revaluation.txt",
+      "line": "90% to 110% 99.0%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the 969-sale 2026 Manchester median for the four new parcels until the DRA table is published.",
+        "issue": 732
+      }
+    },
+    {
+      "fields": ["nh-low-moderate-property-relief"],
+      "file": "p771-nh-rates.txt",
+      "line": "The ratio for 2025 is 64.8%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Preserve the original 0.648 ratio for the separate senior controls.",
+        "issue": 732
+      }
+    },
+    {
+      "fields": ["nh-low-moderate-property-relief"],
+      "file": "p771-nh-rates.txt",
+      "line": "State Education - $0.99"
+    },
+    {
+      "fields": ["income_tax", "nh-low-moderate-property-relief"],
+      "file": "p4-fed-kff.txt",
+      "line": "$1,672 for single",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the worker contribution once per non-senior household as a pretax election.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["income_tax", "nh-low-moderate-property-relief"],
+      "file": "p4-fed-kff.txt",
+      "line": "$7,471"
+    },
+    {
+      "fields": ["employee_social_security_tax", "employee_medicare_tax"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "of social security tax on taxable wages is 6.2%"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "New Hampshire | 961 | 337"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "New Hampshire | 0.14 | 71.90"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "New Hampshire | 1.05 | 73.58"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "New Hampshire | 206,398",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 passenger miles per licensed driver for each adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "13,032 | 13,261",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Weight car and truck fuel consumption by distance, rounding to 9.0 L per 100 km.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "D38=0.23746"
+    }
+  ],
+  "probes": [
+    {
+      "id": "NH/single-eitc/owner",
+      "source": {
+        "file": "p732-nh-dra.txt",
+        "line": "15 = 13 x 14. 16 = table factor. 17 = 15 x 16."
+      },
+      "calculation": "$15,000 less $1,672 gives $13,328 AGI in the full band. The $217,800 cap binds. Round 217.8 × 0.99 to $215.62 and deduct once from the PE federal net plus FICA, bill and fuel. −475.1980 + 826.3360 + 193.2560 + 6653.1332 + 82.9032 + 106.9902 − 215.62.",
+      "signedUSD": 7171.8006
+    }
+  ],
+  "digest": "644e2ce6b87f62a53a77a1e75f2e46b14b892e71ad3583cb6ef49156148806e9"
+}

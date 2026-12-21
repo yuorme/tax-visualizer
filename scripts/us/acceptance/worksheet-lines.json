@@ -1048,6 +1048,25 @@
       "ne-community-college-credit": ["ne-community-college-credit"]
     }
   },
+  "NH": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "federal_gasoline",
+      "nh-low-moderate-property-relief",
+      "nh-no-mandatory-worker-premium",
+      "property",
+      "sales",
+      "state_gasoline"
+    ],
+    "sparse": {},
+    "references": ["employee_medicare_tax", "employee_social_security_tax", "income_tax", "state_income_tax"],
+    "payroll": ["nh-no-mandatory-worker-premium"],
+    "credits": {
+      "nh-low-moderate-property-relief": ["nh-low-moderate-property-relief"]
+    }
+  },
   "NJ": {
     "hand": "hand.csv",
     "required": [

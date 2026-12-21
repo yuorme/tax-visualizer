@@ -148,14 +148,14 @@ export function promote(ctx: Context, approvals: Map<string, string>, root = sta
   for (const code of launch.acceptance.verifiedJurisdictions) {
     const state = code.slice(3);
     const result = preview(state, { ...ctx, launch }, root);
-    // Preserve Maine's reviewed ledger rows during other promotions. No approval can bypass #1052 above.
-    if (code === "US-ME" && !approvals.has(state) && ctx.launch.acceptance.verifiedJurisdictions.includes(code)) {
-      assert.ok(result.passing, "failed Maine replay");
+    // Preserve NM's reviewed rows during other promotions. Explicit approval still fails above.
+    if (code === "US-NM" && !approvals.has(state) && ctx.launch.acceptance.verifiedJurisdictions.includes(code)) {
+      assert.ok(result.passing, "failed New Mexico replay");
       assert.deepEqual(result.blockers, []);
       assert.deepEqual(result.status, loadStatus(launch.year).jurisdictions[code]);
       assert.deepEqual(
         result.status.blockers.map(b => [b.check, b.path, b.issues]),
-        [["editable-inputs", "filingUnit.meCareProviderExpenses", [1052]]],
+        [["editable-inputs", "filingUnit.nmRebateCounty", [1084]]],
       );
     } else assert.equal(result.status.status, "published", `failed promotion ${state}`);
     for (const name of ["oracle", "hand", "supplement"] as const)
