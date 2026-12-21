@@ -1,0 +1,31 @@
+name: Label needs-human
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      # Only this default-branch workflow runs with write access. Compare event trees without checking out PR code.
+      - name: Check human-merge paths beyond the Actions path filter limit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git init --bare --quiet .
+          git -c credential.helper='!gh auth git-credential' fetch --no-tags --filter=blob:none \
+            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$BASE_SHA" "$HEAD_SHA"
+          status=0
+          git diff --quiet --no-renames "$BASE_SHA...$HEAD_SHA" -- \
+            AGENTS.md CLAUDE.md docs/agents/ .claude/ .codex/ || status=$?
+          if [[ $status != 1 ]]; then exit "$status"; fi
+          gh api --silent --method POST "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/labels" -F 'labels[]=needs-human'

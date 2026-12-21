@@ -106,16 +106,13 @@ See [Running agents](docs/agents/orchestrator.md#running-agents) for worktrees, 
 See [Milestone retros](docs/agents/retros.md#milestone-retros) for retro procedures and documentation budgets.
 
 ## Merging
-`main` only changes through pull requests, and the `check` CI job must pass first (an admin can bypass in an
-emergency). The agent that finishes a branch pushes it and opens the pull request with `gh pr create`, using
-`--draft` when a human-merge condition below applies. The body says `Closes #N`. The orchestrator dispatches reviewers
-and sends findings to the fixer. Every reviewer posts their own verdict as a pull request comment, including
-both reviewers in a pair and every experiment arm.
-Use merge commits, not squash or rebase, so commit hashes survive (`.git-blame-ignore-revs` lists formatting commits
-by hash).
-Every pull request body, comment and review states the writer's model and effort.
-
-For draft handoff, queueing and updates, see [Merge queue](docs/agents/merge.md#merge-queue).
+`main` requires a PR and a passing `check` job (admin bypass for emergencies). The finishing agent pushes and runs
+`gh pr create` with `Closes #N` in the body and `--draft` for human merges. At open, the workflow adds `needs-human`
+for the paths below. The opener adds `--label needs-human` for `needs-human` issues and significant layout changes.
+The orchestrator dispatches reviewers and sends findings to the fixer. Each reviewer posts a PR comment with their
+verdict, including both in a pair and every experiment arm. State model and effort in every PR body, comment and review.
+Use merge commits to preserve hashes for `.git-blame-ignore-revs`. Never squash or rebase.
+See [Merge queue](docs/agents/merge.md#merge-queue) for draft handoff, queueing and updates.
 
 The user merges a pull request when any of these conditions apply:
 - its issue is labelled `needs-human`, or

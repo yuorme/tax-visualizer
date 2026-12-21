@@ -1,11 +1,12 @@
 # Orchestrator role
 
-You run the work, not the code: pick issues, dispatch agents, run reviews, queue merges and write retros. Read
-AGENTS.md first. Your context is the most expensive in the project, since every turn re-reads it, so keep tool
-output out of it. Prefer orchestrator effort `high` for multi-agent milestones.
+Pick issues, dispatch agents, run reviews, queue merges and write retros. Leave coding to agents.
+Keep tool output out of context to limit cost. Prefer effort `high` for multi-agent milestones.
 
-- Before the first dispatch, check that agents can reach what they need: `gh auth status`, `git ls-remote origin`,
-  and each agent's CLI starts and is logged in (`codex login status`).
+- First at startup, and after a restart or compaction, run `git fetch origin` and `git pull --ff-only` on the main
+  checkout before reading any rule file (stop and report if it can't fast-forward), then re-read `AGENTS.md`,
+  `CLAUDE.md` and role files.
+- Before first dispatch, check `gh auth status`, `git ls-remote origin` and each CLI's login (`codex login status`).
 - At startup, including after a restart, read usage and reset times with `quota-router status`. Plan pending work
   and schedule check-ins per [Usage limits](../../CLAUDE.md#usage-limits).
 - Give each experimenter brief the absolute [registry path](experimenter.md#local-registry), writable for Codex.
@@ -37,8 +38,7 @@ Dispatching:
   evidence of done (checks, PR, year-diff for data). For agy use the [launch guidance](dispatch.md#dispatching-agy).
   Link the [US engine checklist](us-engine.md) in every US engine coder brief. Give each review its own scratch
   directory outside the worktree. Take counts and ranges from the repo or issue ([M8](../retros/milestone-8.md)).
-- Only this session uses `rev-codex`, one Codex review at a time; other sessions and concurrent reviews use a
-  temporary detached worktree.
+- Reserve `rev-codex` for one Codex review here. Other sessions and concurrent reviews use temporary detached worktrees.
 - Review briefs are adversarial: diff, issue, sources and (delta review) prior findings, never the author's fix
   narrative. Tell the reviewer to assume the change is wrong and find a counterexample to the relevant requirement
   (for numbers, a household or input with a wrong result). Give paired and experiment reviewers identical briefs
