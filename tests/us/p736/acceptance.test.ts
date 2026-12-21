@@ -5,6 +5,7 @@ import test from "node:test";
 import { controlProfiles, launchCases } from "../../../scripts/us/acceptance/cases.ts";
 import {
   acceptsRun,
+  captures,
   comparisons,
   differenceFields,
   evidencedJurisdictions,
@@ -14,16 +15,36 @@ import {
   worksheetTotalDifference,
 } from "../../../scripts/us/acceptance/compare.ts";
 import { handStates, oracleLimitations, regionalHandStates } from "../../../scripts/us/acceptance/scope.ts";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
+import type { PublicationProfilesFile } from "../../../src/us/data/schema.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { acceptanceBlocker } from "../../../src/us/publication/status.ts";
 
+const data = productionYear(2026);
+const liveLaunch = loadProfiles(2026);
+const controlLaunch = controlProfiles();
+const base = captures();
+const controlTriage = readTable("triage");
+const liveTriage = readTable("triage", "live");
+
+function singleLaunchCase(state: string, profile: string, tenure: "owner" | "renter", launch: PublicationProfilesFile) {
+  const target = launch.profiles.find(p => p.id === profile);
+  assert.ok(target, `${state}/${profile}/${tenure}`);
+  assert.ok(target.tenures.includes(tenure), `${state}/${profile}/${tenure}`);
+  const [entry] = launchCases(new Set([state]), { ...launch, profiles: [{ ...target, tenures: [tenure] }] }, data);
+  assert.ok(entry, `${state}/${profile}/${tenure}`);
+  return entry;
+}
+
 test("each original home is priced against its pinned signed liabilities and the hand worksheet inventory", () => {
-  const inventory = readTable("triage");
+  const inventory = new Map(controlTriage);
   // Preserve the pending inventory and raw controls even after the integrator approves a state.
-  const launch = controlProfiles();
-  const results = [...comparisons(undefined, undefined, launchCases(undefined, launch))];
-  const worksheets = readTable("hand");
+  const launch = controlLaunch;
+  const results = [
+    ...comparisons(new Map(base.oracle), new Map(base.hand), launchCases(undefined, launch, data), base.supplement),
+  ];
+  const worksheets = base.hand;
   for (const result of results) {
     assert.equal(worksheets.has(result.id), handStates.has(result.state), result.id);
     const saved = inventory.get(result.id);
@@ -103,9 +124,9 @@ test("each original home is priced against its pinned signed liabilities and the
 });
 
 test("the control export preserves missing claims and only changed inputs use supplemental captures", () => {
-  const original = readTable("policyengine");
-  const ledger = readTable("triage", "live");
-  const controls = readTable("triage");
+  const original = base.oracle;
+  const ledger = liveTriage;
+  const controls = controlTriage;
   const exported = execFileSync(
     process.execPath,
     ["--import", "tsx", "scripts/us/acceptance/export.ts", "--control", "KS", "LA", "NE", "WV"],
@@ -122,7 +143,7 @@ test("the control export preserves missing claims and only changed inputs use su
   assert.equal(remaining.size, 120);
   const changed: string[] = [];
   const incomplete: string[] = [];
-  for (const { input, digest } of launchCases(new Set(["KS", "LA", "NE", "WV"]))) {
+  for (const { input, digest } of launchCases(new Set(["KS", "LA", "NE", "WV"]), liveLaunch, data)) {
     const id = [input.state, input.profile, input.tenure].join("/");
     assert.ok(remaining.delete(id));
     if (original.get(id)?.digest !== digest) changed.push(input.state);
@@ -141,8 +162,9 @@ test("the control export preserves missing claims and only changed inputs use su
 });
 
 test("a declared jurisdiction retains the acceptance blocker if its oracle row is deleted", () => {
-  const launch = loadProfiles(2026);
-  const sample = launchCases().next().value;
+  const launch = liveLaunch;
+  const firstState = data.jurisdictions[0].jurisdiction.slice(3);
+  const sample = singleLaunchCase(firstState, launch.profiles[0].id, launch.profiles[0].tenures[0], launch);
   assert.ok(sample);
   const { state, profile, tenure } = sample.input;
   const code = jurisdictionSchema.parse(`US-${state}`);
@@ -153,11 +175,18 @@ test("a declared jurisdiction retains the acceptance blocker if its oracle row i
   };
   const id = [state, profile, tenure].join("/");
   const evidence = (missing: boolean, missingHandField?: string) => {
-    const oracle = readTable("policyengine").get(id);
-    const hand = readTable("hand").get(id);
-    assert.ok(oracle && hand);
+    const oracleRow = base.oracle.get(id);
+    const handRow = base.hand.get(id);
+    assert.ok(oracleRow && handRow);
+    const oracle = { ...oracleRow };
+    const hand = { ...handRow };
     if (missingHandField) delete hand[missingHandField];
-    const runs = comparisons(new Map(missing ? [] : [[id, oracle]]), new Map([[id, hand]]), [sample].values());
+    const runs = comparisons(
+      new Map(missing ? [] : [[id, oracle]]),
+      new Map([[id, hand]]),
+      [sample].values(),
+      base.supplement,
+    );
     return evidencedJurisdictions(declaration, runs);
   };
   assert.equal(acceptanceBlocker(declaration, code, evidence(false)), undefined);
@@ -168,16 +197,14 @@ test("a declared jurisdiction retains the acceptance blocker if its oracle row i
   );
 });
 
-function launchCase(state: string, tenure: string) {
-  for (const run of launchCases(new Set([state]), controlProfiles())) {
-    if (run.input.state === state && run.input.profile === "single" && run.input.tenure === tenure) return run;
-  }
+function launchCase(state: string, tenure: "owner" | "renter") {
+  return singleLaunchCase(state, "single", tenure, controlLaunch);
 }
 
 test("Washington retains its acceptance blocker when the workers’ compensation line or cell is missing", () => {
   const sample = launchCase("WA", "owner");
   assert.ok(sample);
-  const launch = loadProfiles(2026);
+  const launch = liveLaunch;
   const profile = launch.profiles.find(p => p.id === sample.input.profile);
   assert.ok(profile);
   const code = jurisdictionSchema.parse("US-WA");
@@ -188,12 +215,14 @@ test("Washington retains its acceptance blocker when the workers’ compensation
   };
   const id = "WA/single/owner";
   const program = "wa-workers-compensation-employee";
-  const oracle = readTable("policyengine").get(id);
-  const sheet = readTable("hand").get(id);
-  assert.ok(oracle && sheet);
+  const oracleRow = base.oracle.get(id);
+  const sheetRow = base.hand.get(id);
+  assert.ok(oracleRow && sheetRow);
+  const oracle = { ...oracleRow };
+  const sheet = { ...sheetRow };
   assert.equal(Number(sheet[program]).toFixed(2), "209.46");
   const blocker = () => {
-    const runs = comparisons(new Map([[id, oracle]]), new Map([[id, sheet]]), [sample]);
+    const runs = comparisons(new Map([[id, oracle]]), new Map([[id, sheet]]), [sample], base.supplement);
     return acceptanceBlocker(declaration, code, evidencedJurisdictions(declaration, runs));
   };
   assert.equal(blocker(), undefined);
@@ -220,14 +249,16 @@ test("an exclusion requires a substantive reason and an existing publisher sourc
 test("the Texas sales worksheet rejects the adjacent IRS cell even with a recaptured oracle", () => {
   const id = "TX/single/renter";
   const sample = launchCase("TX", "renter");
-  const row = readTable("policyengine").get(id);
-  const sheet = readTable("hand").get(id);
-  assert.ok(sample && row && sheet);
+  const oracleRow = base.oracle.get(id);
+  const sheetRow = base.hand.get(id);
+  assert.ok(sample && oracleRow && sheetRow);
+  const row = { ...oracleRow };
+  const sheet = { ...sheetRow };
   // $60,000 - $1,672 = $58,328. The one-person IRS cell is $721; at $60,000 it becomes $768.
   const expected = (721 * 8.2) / 6.25;
   assert.equal(sheet.sales, expected.toFixed(4));
   const compare = () => {
-    const run = comparisons(new Map([[id, row]]), new Map([[id, sheet]]), [sample]).next().value;
+    const run = comparisons(new Map([[id, row]]), new Map([[id, sheet]]), [sample], base.supplement).next().value;
     assert.ok(run);
     return run;
   };
@@ -251,8 +282,9 @@ test("the Texas sales worksheet rejects the adjacent IRS cell even with a recapt
 test("Albany needs independent statewide lines and a signed total; local discrepancies count once", t => {
   const id = "NY/single/renter";
   const sample = launchCase("NY", "renter");
-  const row = readTable("policyengine").get(id);
-  assert.ok(sample && row);
+  const oracleRow = base.oracle.get(id);
+  assert.ok(sample && oracleRow);
+  const row = { ...oracleRow };
   // Stage one Northeast worksheet. P4-NE's NYC/Yonkers benchmark, IRS $458 cell, and fuel worksheet.
   const defaultCity = (60000 / 75000) * ((8584629 * 2201 + 212603 * 563) / 20002427);
   const gallons = (8823.500946 * 1.609344 * 9) / 100 / 3.785411784;
@@ -275,7 +307,7 @@ test("Albany needs independent statewide lines and a signed total; local discrep
     handStates.delete("NY");
   });
   const compare = (cells = sheet) => {
-    const run = comparisons(new Map([[id, row]]), new Map([[id, cells]]), [sample]).next().value;
+    const run = comparisons(new Map([[id, row]]), new Map([[id, cells]]), [sample], base.supplement).next().value;
     assert.ok(run);
     return run;
   };
