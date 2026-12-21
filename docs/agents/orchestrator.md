@@ -1,9 +1,12 @@
 # Orchestrator role
 
-You run the work, not the code: pick issues, dispatch agents, run reviews, queue merges and write retros. Read
-AGENTS.md first. Your context is the most expensive in the project, since every turn re-reads it, so keep tool
-output out of it. Prefer orchestrator effort `high` for multi-agent milestones.
+You run the work, not the code: pick issues, dispatch agents, run reviews, queue merges and write retros. Your
+context is the most expensive in the project, since every turn re-reads it, so keep tool output out of it. Prefer
+orchestrator effort `high` for multi-agent milestones.
 
+- First at startup, and after a restart or compaction, run `git fetch origin` and `git pull --ff-only` on the main
+  checkout before reading any rule file (stop and report if it can't fast-forward), then re-read `AGENTS.md`,
+  `CLAUDE.md` and role files.
 - Before the first dispatch, check that agents can reach what they need: `gh auth status`, `git ls-remote origin`,
   and each agent's CLI starts and is logged in (`codex login status`).
 - At startup, including after a restart, read usage and reset times with `quota-router status`. Plan pending work

@@ -32,10 +32,12 @@ get review and CI on the refreshed head.
 
 See the [golden-test requirements](../../AGENTS.md#rules-that-keep-the-numbers-trustworthy).
 
-Once the pull request is final (all required approvals posted or approved by the pre-launch US delta check below,
-no open should-fix findings except under the pre-launch US rule, no more commits planned), check
-[AGENTS.md's human-merge conditions](../../AGENTS.md#merging).
-If any apply, add `needs-human`, run `gh pr ready N`, and tell the user.
+`needs-human` goes on when a human-merge pull request opens (by CI for human-merge paths, or by the opener for
+`needs-human` issues and significant layout changes). Once the pull request is final (all required approvals posted
+or approved by the pre-launch US delta check below, no open should-fix findings except under the pre-launch US rule,
+no more commits planned), check [AGENTS.md's human-merge conditions](../../AGENTS.md#merging).
+If any apply, confirm `needs-human` is on the pull request (adding it if missing), run `gh pr ready N`, and tell
+the user.
 If no human-merge condition applies, merge a Complex pull request yourself, never `--auto` or update-branch.
 For other pull requests, say they are final and queue them with `gh pr merge N --auto --merge`.
 

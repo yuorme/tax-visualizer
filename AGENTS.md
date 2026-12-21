@@ -108,12 +108,12 @@ See [Milestone retros](docs/agents/retros.md#milestone-retros) for retro procedu
 ## Merging
 `main` only changes through pull requests, and the `check` CI job must pass first (an admin can bypass in an
 emergency). The agent that finishes a branch pushes it and opens the pull request with `gh pr create`, using
-`--draft` when a human-merge condition below applies. The body says `Closes #N`. The orchestrator dispatches reviewers
-and sends findings to the fixer. Every reviewer posts their own verdict as a pull request comment, including
-both reviewers in a pair and every experiment arm.
-Use merge commits, not squash or rebase, so commit hashes survive (`.git-blame-ignore-revs` lists formatting commits
-by hash).
-Every pull request body, comment and review states the writer's model and effort.
+`--draft` when a human-merge condition below applies; label it `needs-human` at open (CI labels the paths below,
+the opener labels `needs-human` issues and significant layout changes). The body says `Closes #N`. The orchestrator
+dispatches reviewers and sends findings to the fixer. Every reviewer posts their own verdict as a pull request
+comment, including both reviewers in a pair and every experiment arm. Use merge commits, not squash or rebase,
+so commit hashes survive (`.git-blame-ignore-revs` lists formatting commits by hash). Every pull request body,
+comment and review states the writer's model and effort.
 
 For draft handoff, queueing and updates, see [Merge queue](docs/agents/merge.md#merge-queue).
 
