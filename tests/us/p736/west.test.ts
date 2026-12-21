@@ -15,6 +15,7 @@ import { productionYear } from "../../../scripts/us/test-fixtures/production-yea
 const data = productionYear(2026);
 const base = captures();
 const westBase = selected(base, westHandStates);
+const west = readTable("west-policyengine");
 const cases = [...launchCases(westHandStates, controlProfiles(), data)].filter(run =>
   westHandStates.has(run.input.state),
 );
@@ -33,7 +34,6 @@ function fixture(id: string) {
   const sample = cases.find(({ input }) => [input.state, input.profile, input.tenure].join("/") === id);
   const oracleRow = westBase.oracle.get(id);
   const sheetRow = westBase.hand.get(id);
-  const west = westBase.supplement;
   assert.ok(sample && oracleRow && sheetRow);
   const row = { ...oracleRow };
   const sheet = { ...sheetRow };
