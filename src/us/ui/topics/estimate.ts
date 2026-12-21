@@ -41,6 +41,15 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
   const { quantities, results } = calculateHousehold(scenario, { ...data, jurisdictions });
   const home = results.find(r => r.jurisdiction === scenario.home);
   const away = results.find(r => r.jurisdiction === destination);
+  // Ask for the next unresolved fact. Keep a granted claim editable, including
+  // when a launch example supplied the answers implicitly.
+  const ok = [home, away].find(r => r?.jurisdiction === "US-OK")?.incomeTax;
+  const returns = ok?.status === "complete" ? ok.value.stateTaxes : [];
+  const okRelief = {
+    gaps: ok?.status === "incomplete" ? ok.gaps.map(g => g.path) : [],
+    sales: returns.some(r => r.returnLines["credit:ok-sales-relief:applied"]),
+    property: returns.some(r => r.returnLines["credit:ok-property-refund:applied"]),
+  };
   const local = jurisdictions.find(j => j.jurisdiction === scenario.home)?.localIncome;
   const credits = jurisdictions.find(j => j.jurisdiction === scenario.home)?.incomeTax.credits;
   const base = jurisdictions.find(j => j.jurisdiction === scenario.home)?.incomeTax.base;
@@ -109,6 +118,7 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
   return {
     home: column(home),
     destination: column(away),
+    okRelief,
     chart: chartMembers.map(jurisdiction => {
       const tax = results.find(r => r.jurisdiction === jurisdiction)?.tax;
       return { jurisdiction, total: tax?.netYearlyTax ?? null, subtotal: tax?.knownTaxSubtotal ?? null };
