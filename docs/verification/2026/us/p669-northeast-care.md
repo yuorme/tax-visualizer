@@ -48,6 +48,8 @@ payments. Neither §129 benefits nor deemed student earnings enter the state cei
   actual-earnings reading against the final IT-216. Missing federal incapacity months can still suppress
   this known NY result in the election comparison. [Final-form check][tracking] · [Federal-line follow-up][facts]
 
+NYC IT-216 line 20 uses [income bands instead of the statutory phaseout](../../../published-vs-law.md). [#669][tracking]
+
 NYC residency and material year-end eligibility on anonymous claims need additional household facts.
 The 2026 e-file guide lists the revised IT-216. The city worksheet sequence and ratio precision carry forward
 from the published form pending the 2026 worksheet. [City statute][ny-city] · [IT-216][ny-form] ·
