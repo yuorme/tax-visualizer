@@ -825,7 +825,9 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
     // Legacy statewide captures supply net income only. The same workers carry over the aligned FICA.
     // Their evidence can cite default-state-income as a PE value without a matching hand column.
     const home = { ...sample, result: sample.defaultResult };
-    const legacy = evidence.supplement?.endsWith("-policyengine");
+    // Standalone regional comparisons can pass the tables without a
+    // supplement locator. Use the same full-return marker as comparisons().
+    const legacy = evidence.supplement?.endsWith("-policyengine") ?? !("tax_unit_itemizes" in statewide);
     const defaultOracle = legacy ? { ...aligned, ...statewide } : statewide;
     if (legacy) {
       declaredFields.delete("default-state-income");
