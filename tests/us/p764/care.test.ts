@@ -59,6 +59,7 @@ for (const code of states) {
           federalChild: 500,
         },
       );
+      if (code === "OK") input.filingUnit.okSalesClaim = "ordinary";
       input.filingUnit.dependentCare = {
         persons: [{ personId: "child-0", ageAtCare: 5, netExpenses: 3000 }],
         deemedEarningsMonths: [],

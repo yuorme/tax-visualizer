@@ -55,10 +55,13 @@ test("the shared traditional deferral edit confirms an ordinary 538-S claim only
   }
 });
 
-// These ordinary-limit controls have a missing payment and $20,001 minimum income.
+// These controls exceed the ordinary limit but could qualify under Step 3.
 const ordinaryClaims = new Set([
+  "prior federal maximum",
   "known federal alone over",
+  "combined at half",
   "support and known state alone over",
+  "support and prior federal maximum",
   "support alone over",
 ]);
 for (const row of golden) {
@@ -206,6 +209,10 @@ for (const row of review) {
     unit.okEitcReceived = { federal: 0, oklahoma: 0 };
     settled(row.zero);
     unit.okEitcReceived = { federal: 150, oklahoma: 0 };
+    if (row.launch) {
+      gap("okSalesClaim");
+      unit.okSalesClaim = "ordinary";
+    }
     settled(row.paid);
   });
 }

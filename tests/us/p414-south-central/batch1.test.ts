@@ -234,6 +234,7 @@ for (const expected of oklahoma.childlessAge) {
       near(complete(scenario).bar.tax.netYearlyTax, -29, "January 1 OK return");
       return;
     }
+    if (expected.januaryFirstBirthday) scenario.filingUnit.okSalesClaim = "ordinary";
     scenario.filingUnit.okEitcReceived = expected.januaryFirstBirthday
       ? { federal: 614, oklahoma: 27 }
       : { federal: 0, oklahoma: 0 };

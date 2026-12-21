@@ -7,8 +7,11 @@ import type { CreditComponentDefinition, CreditEnvironment } from "../../types.t
 
 // Both forms round each source line separately. Include Medicare and other untaxed
 // receipts. A state subtraction on 511-A does not remove the original payment.
-function income({ input, applied }: CreditEnvironment, launch: boolean, property = false) {
+function income({ input, applied }: CreditEnvironment, minimumAge: number, property = false) {
   const unit = input.filingUnit;
+  // Both forms use December 31 age. A saved launch flag cannot establish it.
+  const senior = unit.adults.some(a => a.age >= minimumAge);
+  const launch = senior && !!input.jurisdictionInputs.okLaunchClaims;
   const personal =
     !launch &&
     (property || unit.adults.some(outsideWorkingAgeCoverage) || !!unit.okPropertyClaim || !!unit.okSalesClaim);
@@ -30,6 +33,8 @@ function income({ input, applied }: CreditEnvironment, launch: boolean, property
     Math.round(unit.okOtherReceipts ?? 0);
   return {
     gross,
+    senior,
+    launch,
     personal,
     missingEic: !estimatePayment && !launch && (receipts?.federal === undefined || receipts.oklahoma === undefined),
   };
@@ -41,9 +46,7 @@ export const okSales: CreditComponentDefinition = {
   calculate: (env, { params }) => {
     const { filingUnit: unit } = env.input;
     if (unit.okSalesClaim === "excluded") return { amount: 0 };
-    // A saved launch flag alone cannot establish age on December 31 for Step 3.
-    const senior = unit.adults.some(a => a.age >= number(params, "senior-age", "years"));
-    const { gross, personal, missingEic } = income(env, senior && !!env.input.jurisdictionInputs.okLaunchClaims);
+    const { gross, senior, personal, missingEic } = income(env, number(params, "senior-age", "years"));
     const raised = number(params, "gross-household-income-with-dependent-maximum", "USD/year");
     if (gross > raised) return { amount: 0 };
     // The 511 exemption alone does not establish full-year residence or a 538-S SSN.
@@ -61,8 +64,8 @@ export const okSales: CreditComponentDefinition = {
     }
     const extended = dependents > 0 || senior || unit.okSalesClaim === "disability";
     const basic = number(params, "gross-household-income-maximum", "USD/year");
-    // Between the two limits a qualifying disability can make a missing payment decisive.
-    const disabilityMatters = missingEic && !extended && gross > basic;
+    // Step 3 can still depend on disability after both payments are known.
+    const disabilityMatters = env.input.federal.pass === "final" && !extended && gross > basic;
     if (!unit.okSalesClaim && (personal || disabilityMatters))
       throw new CoverageError("okSalesClaim", "Confirm Oklahoma 538-S eligibility and disability (#696, #794)");
     if (!extended && gross > basic) return { amount: 0 };
@@ -80,16 +83,13 @@ export const okProperty: CreditComponentDefinition = {
   calculate: (env, { params }) => {
     const { filingUnit: unit, quantities, jurisdictionInputs } = env.input;
     if (quantities.tenure !== "owner" || unit.okPropertyClaim === "excluded") return { amount: 0 };
-    const { gross, missingEic } = income(env, !!jurisdictionInputs.okLaunchClaims, true);
+    const { gross, launch, missingEic } = income(env, number(params, "minimum-age", "count"), true);
     if (gross > number(params, "household-income-maximum", "USD/year")) return { amount: 0 };
     const paid = Math.round(amount(jurisdictionInputs.annualOwnerTax, "annualPropertyBill"));
     const excess = paid - roundProduct(gross, number(params, "income-share", "fraction"));
     if (excess <= 0) return { amount: 0 };
-    const senior = unit.adults.some(a => a.age >= number(params, "minimum-age", "count"));
-    if (jurisdictionInputs.okLaunchClaims && !senior && !unit.okPropertyClaim) return { amount: 0 };
     const maximum = Math.min(excess, number(params, "maximum", "USD/year"));
-    const missing =
-      !jurisdictionInputs.okLaunchClaims && (!unit.okPropertyClaim || unit.okOtherReceipts === undefined || missingEic);
+    const missing = !launch && (!unit.okPropertyClaim || unit.okOtherReceipts === undefined || missingEic);
     if (!missing) return { amount: maximum };
     if (maximum > materiality.annualTaxUsd)
       throw new CoverageError(

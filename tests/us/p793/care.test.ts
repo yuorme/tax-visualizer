@@ -268,6 +268,7 @@ for (const code of states) {
       test(`${name} excludes self-supporting DC recipients before summing and counting`, () => {
         for (const age of [5, 14]) {
           const input = mixed(code, 10, 621);
+          if (code === "OK") input.filingUnit.okSalesClaim = "ordinary";
           Object.assign(input.filingUnit.dependents[0], {
             age,
             providedOverHalfOwnSupport: true,
