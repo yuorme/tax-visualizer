@@ -47,26 +47,6 @@ household pays **$21 less**.
 **Status as of December 20, 2026.** All eight statutory results match the [golden cases][goldens] in
 `nyc` and `nycPhaseout`. No agency report is recorded in [#669][issue].
 
-## United States (Federal), 2026 — IRC §68 itemized deduction limitation
-
-For high-income itemizers, [26 U.S.C. §68(a)][us-s68] reduces itemized deductions by **2/37** (about 5.4054%),
-while the 2026 estimated-tax guidance multiplies by **5.4%**.
-
-**The law.** [26 U.S.C. §68(a)][us-s68] (as amended by Pub. L. 119-21) provides that itemized deductions
-"shall be reduced by 2⁄37 of the lesser of" total itemized deductions or pre-§68 taxable income (plus itemized
-deductions) exceeding the start of the 37% bracket (`$640,600` single or head of household; `$768,700` joint).
-
-**The published guidance.** [IRS Publication 505 (2026)][us-p505], Chapter 2, Itemized Deductions Limit
-Worksheet, line 12 (p. 37; also p. 2 text), directs filers to "Multiply line 11 by 5.4% (0.054)."
-
-**Household impact.** For a single filer with `$700,000` pre-deduction income and `$100,000` of itemized
-deductions (`$59,400` above `$640,600`), the statute reduces deductions by `$59,400 × 2/37 = $3,210.81`, whereas
-Publication 505 gives `$59,400 × 0.054 = $3,207.60`. That `$3.21` deduction difference adds about **+$1.19** in
-federal tax at 37% (scaling linearly with the excess or itemized total).
-
-**Engine and status.** The engine follows the statute (`2/37`), documented in [p4-fed.md][us-p4fed]
-([#414][i414], [#422][i422], [PR #457][pr457], [PR #538][pr538]).
-
 ## United States (Federal), 2026 — senior single filing threshold
 
 [IRS Publication 4012 (Rev. 10-2026)][us-p4012], Tab A, Chart A ("Who Must File", p. A-2) prints a `$19,800`
@@ -76,11 +56,11 @@ filing threshold for single filers aged 65 or older — `$1,650` higher than the
 individual is `$16,100` and the additional standard deduction under IRC §63(f) for an unmarried individual aged
 65 or older is `$2,050`, giving a filing threshold of **$18,150**.
 
-**The published guidance.** [Publication 4012, Chart A][us-p4012] lists `$16,100` for Single under 65 and
-**$19,800** for Single 65 or older (an extra `$1,650`, while Head of Household and Married Filing Jointly rows
-match `$24,150 + $2,050 = $26,200` and `$32,200 + $1,650/$3,300 = $33,850/$35,500`).
+**The published guidance.** For a nondependent single senior with wages only, [Chart A][us-p4012] adds
+$3,700 to $16,100, overshooting the [IRC §6012][filing] threshold by $1,650. The [draft IRS filing
+instructions][chart] give $18,150.
 
-**Household impact.** A single 65+ filer with gross income from `$18,150` through `$19,799` would appear exempt
+**Household impact.** Such a filer with wages from `$18,150` through `$19,799` would appear exempt
 from filing under Chart A. In states such as Maryland (Md. Code, Tax–General §§10-805 and 10-809) that eliminate
 state and local income tax below the federal filing threshold, using `$19,800` would also zero state and local
 tax for those filers.
@@ -93,64 +73,17 @@ tax for those filers.
 The Reminders section of [2026 Form 1040-ES][us-1040es] prints the unindexed 2025 state and local tax (SALT)
 deduction cap (`$40,000`) and phase-down threshold (`$500,000`), and the IRS stated it will not revise the form.
 
-**The law and IRS correction.** Under IRC §164(b)(6) and the [IRS correction notice][us-saltcorr], for 2026 the
-SALT cap is **$40,400** (`$20,200` married filing separately) and phases down above **$505,000** modified AGI
-(`$252,500` separate) to a `$10,000` (`$5,000`) floor. The notice states: "The 2026 Form 1040-ES will not be
-revised."
+**The law and IRS correction.** Under [IRC §164(b)(6)–(7)][salt-law] and the [IRS correction notice][us-saltcorr],
+the 2026 SALT cap is **$40,400** (`$20,200` married filing separately) and phases down above **$505,000** modified AGI
+($252,500 separate) to a $10,000 floor ($5,000 separate). The [IRS corrected the guidance][correction]
+without revising the printed form.
 
-**The published form.** [2026 Form 1040-ES][us-1040es] Reminders print: "The overall limit on the deduction for
-state and local income, sales, and property taxes has increased to $40,000 ($20,000 if married filing
-separately). The overall limit is reduced if your modified adjusted gross income is more than $500,000
-($250,000 if married filing separately)."
-
-**Household impact.** An itemizer with `$40,400` or more of SALT loses `$400` of deduction at MAGI up to
-`$500,000` and `$1,900` of deduction at `$505,000` MAGI (`$38,500` vs `$40,400` under the 30% phase-down), worth
-up to several hundred dollars in federal tax.
+**Household impact.** For a single filer itemizing at least $40,400 of SALT, applying the old limits would
+reduce deductions by $400 at MAGI up to $500,000 or $1,900 at $505,000 ($38,500 versus $40,400 after the
+30% phase-down).
 
 **Engine and status.** The engine follows the statute and IRS correction (`$40,400` cap and `$505,000`
 threshold), documented in [p4-fed.md][us-p4fed] ([#414][i414], [#422][i422], [PR #457][pr457], [PR #538][pr538]).
-
-## Delaware, 2025–2026 — EITC spouse assignment on combined-separate returns
-
-When married federal joint filers elect Delaware filing status 4 (combined separate), the statute assigns the
-state earned income tax credit by tax due, while the form instructions assign it by taxable income.
-
-**The law.** [30 Del. C. §1117(b)][de-law] states that for spouses who file a joint federal return and compute
-Delaware tax separately, the credit "may only be used by the spouse with the greater tax otherwise due, computed
-without regard to this credit."
-
-**The published guidance.** The [2025 Form PIT-RES instructions][de-inst] (line 34, pp. 8–10; also PIT-RSS line
-12), carried to 2026, assign the joint federal EITC to the spouse with the higher **line 23 taxable income**.
-
-**Household impact.** Because line 33 balance subtracts personal and age-60+ credits, the higher-taxable-income
-spouse can have the *smaller* balance when only that spouse is 60 or older. With wages of `$20,000` and `$22,000`,
-one child, and the higher earner aged 62, the instructions give the higher earner a `$462` offset and the other
-spouse owes `$366`. Reading §1117(b) as the line 33 balance gives the lower earner a `$476` offset and the higher
-earner owes `$352` — **−$14** annual tax under the line 33 reading.
-
-**Engine and status.** The engine currently follows the PIT-RES instructions (line 23 taxable income), a choice
-recorded before the December 20, 2026 statute-over-worksheets policy. Documented in [p414-south-atlantic.md][de-note]
-([#587][i587], [PR #629][pr629]).
-
-## Kentucky, 2026 — biweekly withholding worked example
-
-The [2026 Kentucky Withholding Tax Formula (Form 42A003)][ky-form] miscomputes its biweekly worked example by
-nearly a dollar per paycheck.
-
-**The published formula.** Form 42A003 specifies annualizing wages, subtracting the `$3,360` standard deduction,
-multiplying by the `3.5%` flat rate, and dividing by annual pay periods.
-
-**The published worked example.** On `$1,500` biweekly wages (`$39,000` annual, `$35,640` taxable, `$1,247.40`
-annual tax), step 4 prints: "`$1,247.40 ÷ 26 = $47 (bi-weekly withholding)`." Exact division gives
-**$47.9769...** (`$47.98` or `$48` rounded), whereas the monthly example directly above it (`$1,255.80 ÷ 12 =
-$104.65`) is exact.
-
-**Household impact.** Following the printed `$47` figure underwithholds by about `$0.98` per paycheck (`$25.40`
-over 26 pay periods), though annual tax liability on the return is unaffected.
-
-**Engine and status.** The engine computes annual tax from the statutory flat rate and standard deduction and
-does not adopt the inconsistent `$47` example. Documented in [p4-sc.md][sc-note] ([#418][i418], [PR #443][pr443],
-[PR #538][pr538]).
 
 ## Maryland, 2025–2026 — poverty level credit at the exact threshold
 
@@ -164,14 +97,13 @@ income level (`<=`).
 **The published guidance.** The [2025 Resident Instruction Booklet][md-book], Instruction 18, State Poverty Level
 Credit Worksheet (18B), line 4, directs: "If Line 4 is greater than or equal to Line 3, STOP HERE. You do not
 qualify for this credit. If Line 3 is greater than Line 4, continue to Line 5" (strict `<`). Local Worksheet 19C
-repeats "If the amount on Line 3 is greater than the amount on Line 4." The 2026 booklet was not yet published
-when checked on December 8, 2026.
+repeats "If the amount on Line 3 is greater than the amount on Line 4."
 
-**Household impact.** For an Allegany County head of household with two adult dependents (3-person 2026 HHS
-guideline `$27,320`) and `$27,320` wages, statutory eligibility clears both the `$464` state tax and the `$348`
-county tax, cutting annual household tax by **−$812** compared with the worksheet's `$0` credit. In an isolated
-one-exemption case at `$15,960` earned income and `$1,000` schedule tax, the statute gives a `$798` state credit
-versus `$0` (**−$798**).
+**Household impact.** This 2026 projection uses the 2025 instructions ([#741][i741]).
+An Allegany County head of household with two adult dependents earns $27,320 in wages, exactly the
+three-person guideline. Statutory eligibility clears $464 of state and $348 of county tax (**−$812**).
+Separately, with one exemption, $15,960 of earnings and $1,000 of schedule tax, the isolated state credit
+is $798 under the statute and $0 under the worksheet.
 
 **Engine and status.** The engine follows the statute (`<=` on both income tests), documented in
 [p612-md-va-gaps.md][md-p612] and [p671.md][md-p671] ([#612][i612], [#645][i645], [#671][i671], [PR #636][pr636],
@@ -179,52 +111,44 @@ versus `$0` (**−$798**).
 
 ## Minnesota, 2026 — alternative minimum tax regular-tax offset
 
-Draft 2026 Schedule M1MT subtracts regular tax *before* nonrefundable credits from tentative AMT, whereas the
+The December 2026 Schedule M1MT subtracts regular tax *before* nonrefundable credits from tentative AMT, whereas the
 statute defines regular tax *after* nonrefundable credits.
 
 **The law.** [Minn. Stat. §290.091, subd. 2(d)][mn-amt-law] defines regular tax for AMT purposes after
 subtracting nonrefundable credits (including the Schedule M1MA marriage credit).
 
-**The published guidance.** The [2026 final-draft Schedule M1MT][mn-m1mt] (dated 11/13/26), line 28, enters
+**The published guidance.** The [December 2026 Schedule M1MT][mn-m1mt] retains the draft's line 28 entry,
 "Tax from the table (from line 10 of Form M1)" — regular tax before nonrefundable credits — and line 29 charges
 `max(0, line 27 − line 28)`.
 
 **Household impact.** For a joint couple earning `$175,000` and `$125,000` with eight dependents (`$228,668`
-taxable, `$15,213` regular tax, `$16,202` tentative AMT, `$527` M1MA marriage credit), draft M1MT gives `$989`
+taxable, `$15,213` regular tax, `$16,202` tentative AMT, `$527` M1MA marriage credit), M1MT gives `$989`
 AMT and `$15,675` net state tax (`$15,213 + $989 − $527`). Under §290.091 subd. 2(d), regular tax after the
 marriage credit is `$14,686`, yielding `$1,516` AMT and `$16,202` net tax — **+$527** annual tax under the
 statute.
 
-**Engine and status.** The engine currently follows draft M1MT line 28 (implemented December 3, 2026 before the
-statute-over-worksheets policy, flagged `estimated: true` to recheck against the final 2026 form). Documented in
-[p6b.md][us-p6b] ([#495][i495], [PR #519][pr519]).
+**Engine and status.** The [engine][mn-engine] uses pre-credit tax on line 28. The [implementation notes][us-p6b]
+still cite the draft ([PR #519][pr519]).
 
-## Minnesota, 2026 — child and dependent care credit
+## Minnesota, 2026 — child and dependent care credit for newborns
 
-Draft 2026 Schedule M1CD narrows two statutory rules for newborns and multi-dependent households.
+**The law.** In both this example and the qualifying-person example below, a parent operates a licensed
+family day care home and the newborn is enrolled there. [Minn. Stat. §290.067, subd. 2c(b)][mn-care-law]
+incorporates paragraph (a). For a child under one at year-end, the parent may elect deemed expenses equal
+to the lesser of taxpayer earnings and the $3,000 one-person limit. IRC §21(d)'s earned income limit
+does not apply to that amount.
 
-**The law.** [Minn. Stat. §290.067, subd. 2c(a)–(b)][mn-care-law] permits a parent with a child under age one at
-year-end to elect a `$3,000` deemed expense in lieu of actual expenses for that child, stating that "The earned
-income limitation of section 21(d) of the Internal Revenue Code does not apply to this deemed amount."
-[Subd. 1a(b)][mn-care-law] caps eligible expenses at `$3,000` for one qualifying individual or `$6,000` for two
-or more qualifying individuals, regardless of whether care was paid for both.
+**The published guidance.** The [December 2026 Schedule M1CD][mn-m1cd] (pp. 4–5) requires actual expenses
+for nonoperators. It retains the draft's trigger for the birth-year worksheet. Newborn expenses or
+either parent's earnings must be below $3,000.
 
-**The published guidance.** The [October 1, 2026 draft Schedule M1CD][mn-m1cd] (p. 4) directs filers to the
-birth-year worksheet only if newborn expenses or either parent's earnings are below `$3,000`. Separately, draft
-Table 2, column (d) describes *payments* for two people, while line 28 uses the qualifying-person count.
+**Household impact.** Joint filers earn $49,000 and $4,000 and pay $3,000 for the newborn and $2,500
+for an older child. The ordinary lines cap expenses at the lower earner's $4,000 for an $800 credit.
+Electing the deemed amount leaves only the older child's expenses subject to that limit. The credit
+is ($3,000 + $2,500) × 20% = $1,100 (**−$300** annual tax under the statute).
 
-**Household impact.**
-- **Birth-year election:** Joint parents earning `$49,000` and `$4,000`, paying `$3,000` for a newborn and
-  `$2,500` for an older child, are capped at the `$4,000` lower earner on the draft's ordinary lines (`$800`
-  credit at 20%). Electing the statutory deemed newborn amount exempts it from the lower-earner cap, giving
-  `($3,000 + $2,500) × 20% = $1,100` — **−$300** annual tax under the statute.
-- **Qualifying-person ceiling:** Joint parents earning `$50,000` and `$4,000` with `$3,000` of excluded care
-  benefits, a newborn, and a qualifying eight-year-old with `$0` paid get `$0` if capped at one paid person, vs
-  `$3,000 × 20% = $600` when the second qualifying child lifts the ceiling to `$6,000` — **−$600** annual tax.
-
-**Engine and status.** The engine follows the statute on both points, with the birth-year worksheet flagged
-`estimated: true` pending the final 2026 M1CD. Documented in [p692-midwest-care.md][mn-p692] ([#692][i692],
-[PR #709][pr709]).
+**Engine and status.** The [engine][mn-operator] allows the operator election. The [implementation notes][mn-p692]
+still cite the draft ([#692][i692], [PR #709][pr709]).
 
 ## Montana, 2025–2026 — elderly homeowner/renter credit cap ordering
 
@@ -259,9 +183,10 @@ taxable income yields **$4,358.00** for single filers and **$4,089.00** for join
 **The published table.** [PIT-TRT, page T-7][nm-trt] (2025, carried to 2026) sets the over-`$100,000` base tax
 at **$4,356** (single) and **$4,087** (joint and head of household) plus `4.9%` of excess over `$100,000` — each
 `$2` below statutory tax, matching the `$99,900–$100,000` midpoint row (`$99,950`).
+The 4.9% rate runs through $210,000 single or $315,000 joint or head of household.
 
-**Household impact.** Every filer with taxable income above `$100,000` pays **+$2** more annual tax under the
-statutory brackets than under PIT-TRT page T-7 (e.g., `$4,383` vs `$4,381` at `$100,500` single).
+**Household impact.** At fixed New Mexico taxable income of $100,500 single, statutory schedule tax rises
+**$2** ($4,383 versus $4,381) before credits or SALT interactions.
 
 **Engine and status.** The engine currently uses PIT-TRT page T-7's printed bases (implemented December 5, 2026
 before the statute-over-worksheets policy). Documented in [p624-resident-schedules.md][nm-p624] ([#624][i624],
@@ -282,24 +207,23 @@ railroad retirement, military, and peace-officer pensions therefore contribute `
 Security) and directs filers to "Reduce this total by amounts entered on Form ND-1, lines 8 and 15" (railroad
 retirement and Social Security only), omitting ND-1's military and peace-officer pension exclusions.
 
-**Household impact.**
-- At `$85,531` and `$45,000` wages with a `$15,000` exempt military pension (both aged 66, `$83,031` ND taxable,
-  `$4` table tax), the printed worksheet allows a `$4` credit whereas the statute gives `$0` (**+$4** tax under
-  the statute).
+**Household impact.** In all [three 2026 projections][nd-test], both spouses are 66 and spouse two receives
+the $15,000 exempt military pension. The 2025 credit cap is $312. The model projects $319 for 2026.
+
+- At $85,531 and $45,000 wages ($83,031 ND taxable, $4 table tax), the printed worksheet allows a $4
+  credit and the statute gives $0 (**+$4** tax under the statute).
 - At `$85,375` and `$45,000` wages with `$35,499` mortgage interest, the `$1` credit difference flips the optimal
   standard-versus-itemized election; splitting the same wages `$72,000`/`$58,375` reverses the direction (printed
-  worksheet `$0`, statute `$1`). Larger exempt pensions inside the credit range can move tax up to the credit
-  cap (`$312` in 2025).
+  worksheet $0, statute $1).
 
-**Engine and status.** The engine evaluates both readings across legal elections and raises coverage gap
-[#703][i703] whenever the worksheet and statutory readings produce different applied credits or elections; it
-returns a result when both agree. Documented in [p673-nd-seniors.md][nd-p673] and
-[p703-nd-retirement.md][nd-p703] ([#673][i673], [#703][i703], [PR #704][pr704], [PR #726][pr726]).
+**Engine and status.** The engine evaluates both readings across legal elections. If the winning outcomes
+disagree, it reports incomplete under [#737][i737]. See [p673-nd-seniors.md][nd-p673] and
+[p703-nd-retirement.md][nd-p703] ([#673][i673], [PR #704][pr704], [PR #726][pr726]).
 
 ## Oklahoma, 2026 — tax computation worksheet base at $95,000
 
-The 2026 Form 511 tax computation worksheet drops fractional cents from the statutory tax at `$95,000`, reducing
-rounded tax by `$1` for joint filers at `$95,000` and for some single filers above `$95,000`.
+The 2026 Form 511 worksheet drops **25¢** from the single base and **50¢** from the joint base. Rounded
+tax falls by $1 for joint filers at $95,000 and for some single filers above $95,000.
 
 **The law.** Enacted marginal brackets under [68 O.S. §2355][ok-law] give **$4,060.25** (single/separate) and
 **$3,845.50** (joint, head of household, or surviving spouse) at `$95,000` of Oklahoma taxable income.
@@ -332,55 +256,16 @@ of PA taxable income." The chart caps the credit at `$1,050`/`$2,100` for PA inc
 `$600`/`$1,200` over `$43,000`. Because Pennsylvania taxes traditional 401(k) deferrals while federal AGI
 excludes them, a taxpayer can fall below `$43,000` federal AGI yet exceed `$43,000` PA income.
 
-**Household impact.**
+**Household impact.** Both households received the federal credit.
+
 - **Single filer:** `$45,000` PA compensation with a `$5,000` traditional 401(k) deferral (`$40,000` federal
   AGI), one qualifying child, and `$3,000` expenses. Statute gives `$3,000 × 22% = $660`; Schedule DC caps at
   `$600` (**−$60** annual tax under the statute).
 - **Joint couple:** `$48,000` PA compensation with a `$6,000` deferral (`$42,000` federal AGI), two qualifying
   children, and `$6,000` expenses. Statute gives `$6,000 × 21% = $1,260`; Schedule DC caps at `$1,200` (**−$60**).
 
-**Engine and status.** The engine applies the Schedule DC chart after the statutory formula — an explicit user
-decision recorded on [#628][i628] before the December 20, 2026 policy (flagged `estimated: true` pending the
-final 2026 form). Documented in [p628-pa.md][pa-note] ([#628][i628], [PR #657][pr657]).
-
-## Canada (Federal), 2023 — basic personal amount minimum
-
-CRA's January 2023 payroll formulas publication states a minimum federal basic personal amount (BPA) `$1` higher
-than the final 2023 T1 return and federal worksheet.
-
-**The published filing forms.** The final [2023 T1 return][ca-t1-23] (p. 5, line 30000) and
-[2023 Federal Worksheet][ca-ws-23] (p. 3) publish a minimum BPA of **$13,520** (at net income `$235,675` or
-more) with a `$1,480` supplement below `$165,430` (corroborated by Finance Canada's tax-expenditures report).
-
-**The conflicting payroll guide.** The January 2023 [CRA T4127 Payroll Deductions Formulas][ca-t4127] instead
-prints a **$13,521** minimum BPA and `$1,479` supplement.
-
-**Household impact.** For any taxpayer with net income above `$165,430`, the `$1` BPA base difference changes
-federal tax by up to **+$0.15** (at the `15%` credit rate), plus small foreign-tax-credit and Yukon interactions
-across 20 audited 2023 scenarios.
-
-**Engine and status.** The engine follows the final 2023 T1 and federal worksheet (`$13,520`). Documented in
-[287-bpa-2023.md][ca-287] ([#287][i287], [PR #297][pr297]).
-
-## Alberta, 2026 — Alberta Seniors Benefit first-half single taper rate
-
-Alberta's July 2026 rate sheet reprints the 2025 single reduction rate in its retrospective January–June 2026
-column, conflicting with both the January and April 2026 sheets and the province's own online estimator.
-
-**The contemporaneous sheets and official estimator.** Both the [January 2026][ab-jan26] and April 2026 Alberta
-Seniors Benefit rate sheets print a **15.52%** single ordinary reduction rate for January–June 2026 (with a
-`$3,946` annual maximum). Probing the [official Alberta benefit estimator][ab-est] for January 2026 at `$10,000`
-program income returns `$199.50/month`, matching `(3,946 − 0.1552 × 10,000) / 12 = $199.50` exactly.
-
-**The conflicting retrospective sheet.** The [July 2026 rate sheet][ab-jul26] prints **15.22%** (the July–December
-2025 rate) in its retrospective January–June 2026 single column. Substituting `15.22%` would give `$202.00/month`.
-
-**Household impact.** At `$10,000` program income, the `0.30` percentage-point difference moves six months of
-benefit by **$15** (`$2.50/month`).
-
-**Engine and status.** The engine uses **15.52%**, following the contemporaneous January/April 2026 sheets and
-the official estimator. Documented in [21-provincial-supplements.md][ca-21] and
-[evidence-territories-phase2.md][ab-p2] ([#21][i21], [PR #217][pr217]).
+**Engine and status.** The model carries the 2025 chart into 2026 by [decision on PR #657][decision]
+and applies it after the statutory formula. See [p628-pa.md][pa-note] and [#909][i909] for care comparisons.
 
 ## Halifax (Nova Scotia), 2019–2020 and 2026–2027 — low-income property tax exemption minimum payable
 
@@ -391,7 +276,7 @@ same.
 **The law.** [Administrative Order 10 (AO10)][hfx-ao10], section 6.1, sets the minimum tax payable to the greater
 of `$100` and `1%` of the income band's midpoint, rounded to `$10`. For the 2026/27 income bands (`$0–$39,000`
 through `$54,001–$59,000`), that gives **$200 / $420 / $470 / $520 / $570**. For the 2019/20 bands (`$0–$22,000`
-through `$31,001–$34,000`), half-up rounding gives **$110 / $240 / $270 / $300 / $330**.
+through `$31,001–$34,000`), the floors derived assuming half-up rounding are **$110 / $240 / $270 / $300 / $330**.
 
 **The published guides.** The [2026/27 Affordable Access Guidebook][hfx-guide26] (p. 5) and official Table T
 image print **$170 / $350 / $390 / $430 / $470** — unchanged from 2025/26 — and also use the parenthetical
@@ -401,8 +286,8 @@ Table T also misprinted band 5's lower bound as `$40,001` instead of `$44,001`, 
 
 **Household impact.** In 2026/27, a Band 1 homeowner with a `$1,300` bill receives `$1,100` relief under AO10's
 `$200` floor versus `$1,130` under the guide's `$170` floor (**+$30** annual tax under AO10; up to **+$100** in
-Band 5 where `$570` vs `$470`). In 2019/20, `$24,000` income on a `$300` bill gives `$60` relief under AO10
-versus `$70` under the guide (**+$10**).
+Band 5 where `$570` vs `$470`). Assuming half-up rounding in 2019/20, `$24,000` income on a `$300` bill gives
+$60 relief under AO10 versus `$70` under the guide (**+$10**).
 
 **Engine and status.** The engine stores both `orderFloor` (AO10) and `tableFloor` (guide), uses AO10's
 remaining-tax formula, and marks low-bill households where the two floors disagree as `incomplete` with both
@@ -461,27 +346,6 @@ from 12 × `$47.91` (**−$0.08** annual tax under the statute).
 [manitoba-follow-up.md][mb-fu] and [22-property-tax-relief.md][ca-22] ([#22][i22], [#223][i223], [PR #229][pr229],
 [PR #230][pr230]).
 
-## Manitoba, 2019–2026 — 55 PLUS junior component terminal band
-
-Manitoba's 55 PLUS regulation conflicts with itself: its 2008 amendment extended the section 4 payment tables by
-one income band without raising the eligibility ceiling in section 2(1).
-
-**The conflicting official sources.**
-- [Current regulation, s. 2(1)][mb-55-reg] caps junior-component eligibility at **$9,722.40** (single) and
-  **$16,207.20** (couple).
-- [M.R. 129/2008][mb-55-129] replaced section 4's payment tables so the last paid band runs through **$9,746.40**
-  (single) and **$16,255.20** (couple), without amending section 2(1). The active
-  [Manitoba government 55 PLUS page][mb-55-web] also states the higher `$9,746.40` / `$16,255.20` ceilings.
-
-**Household impact.** Inside the disputed final band (`$9,722.41–$9,746.40` single; `$16,207.21–$16,255.20`
-couple), section 4 and the government page pay **$55.60/year** (single) or **$52/year per eligible adult**
-(**$104/year** for a two-senior couple), whereas strict section 2(1) pays `$0`.
-
-**Engine and status.** The engine pays the final band through `$9,746.40` / `$16,255.20` (following section 4 and
-active administration) and flags the boundary `estimated: true` because section 2(1) conflicts. Documented in
-[evidence-mb-phase2.md][mb-p2], [21-provincial-supplements.md][ca-21], and [196-history/MB.md][mb-196]
-([#21][i21], [#196][i196], [#220][i220], [PR #217][pr217], [PR #294][pr294], [PR #338][pr338]).
-
 ## Newfoundland and Labrador, 2023 — Seniors' Benefit income cutoff
 
 CRA's 2023 GST/HST credit guide printed the raised `$1,516` Seniors' Benefit maximum alongside the previous
@@ -495,34 +359,13 @@ November 2023 Seniors' Advocate report).
 **The published guide.** [CRA Guide RC4210-23][nl-rc23], page 8, prints the new `$1,516` maximum alongside the
 stale **$41,787** cutoff (which belonged to the earlier `$1,444` maximum).
 
-**Household impact.** At `$41,787` adjusted family net income, the enacted formula still pays
-`$1,516 − 0.1166 × ($41,787 − $29,402) =` **$71.91**, whereas treating `$41,787` as zero would pay `$0`.
+**Household impact.** At $41,787 adjusted family net income, the annual rate for the benefit year
+starting in July is $1,516 − 0.1166 × ($41,787 − $29,402) = **$71.91** rounded. July–December accounts
+for $35.9545 before rounding. Treating $41,787 as the cutoff would give $0.
 
 **Engine and status.** The engine uses the enacted maximum, threshold, and taper rate (`$1,516`, `$29,402`,
 `11.66%`). Documented in [196-history/NL.md][nl-196] ([#196][i196], [#220][i220], [PR #312][pr312],
 [PR #338][pr338]).
-
-## Nunavut, 2025–2026 — Senior Citizen Supplementary Benefit rate and age range
-
-Nunavut's consolidated regulation on the official legislative website still lists `$200/month`, while the
-territory administers `$300/month`, and its grants policy manual prints an Allowance age range of `60–84`.
-
-**The conflicting official sources.**
-- The [2015 consolidated Senior Citizens Benefits Regulations][nu-reg] linked from nunavutlegislation.ca states a
-  rate of **$200/month** (`$2,400/year`) with no later rate amendment linked on that entry.
-- The active [Nunavut SCSB program page][nu-web] and the [2023–24 official report][nu-rep] (plus the 2021–22
-  Poverty Reduction Annual Report) state **$300/month** (`$3,600/year`), paid with federal OAS/GIS or Allowance.
-- Separately, the Department of Family Services [Grants and Contributions Policy][nu-pol] (Schedule A-11, p. 23,
-  revised August 10, 2023) prints the Allowance age range as **"60–84"** — an apparent typo for federal
-  Allowance ages `60–64`.
-
-**Household impact.** The `$200` versus `$300` monthly rate is **$1,200/year** per eligible adult (`$2,400/year`
-for an eligible couple).
-
-**Engine and status.** The engine uses the administered `$300/month` rate (noting that the authorizing regulatory
-amendment remains unlocated) and follows federal Allowance ages (`60–64`), rejecting the `60–84` typo. Documented
-in [21-provincial-supplements.md][ca-21], [territories.md][nu-terr], and [196-history/NU.md][nu-196]
-([#21][i21], [#196][i196], [#220][i220], [PR #217][pr217], [PR #338][pr338]).
 
 ## Quebec, 2019 — senior municipal tax increase grant carryover cap
 
@@ -532,6 +375,9 @@ statute limits that `$500` cap to preceding rolls ending in 2016.
 **The law.** The [Act respecting municipal taxation, s. 210.7][qc-2017] (final paragraph, enacted by 2017 c. 1,
 s. 44) deems the preceding-roll carryover `E` to be `$500` when it exceeds `$500` **only if the preceding
 assessment roll ends in 2016**.
+The 2017 text alone caps the total. [2021 c. 14 §13][qc-amendment] retroactively caps the current
+increment at $500 before adding the carryover.
+
 
 **The published form.** Both the English and French editions of [2019 Form TP-1029.TM-V][qc-tm19] (p. 2, line 43)
 print a `$500` maximum on the carryover line without limiting it to rolls ending in 2016. (Separately, the
@@ -551,6 +397,8 @@ statute grants **$1,000** (`$300 + $700`), whereas the form's unqualified line-4
 The 2022 Finance Québec bulletin specifies rounding the annual Senior Assistance taper rate *down* to `0.01`
 percentage point, which gives `5.30%` for 2024, but all final 2024 publications use `5.31%`.
 
+**The law.** [Taxation Act §1029.8.61.104][qc-law] requires truncation.
+
 **The earlier bulletin formula.** [Information Bulletin 2022-7][qc-b22] (December 8, 2022, s. 1, p. 4) introduces
 annual revaluation of the reduction rate as `100 × 4,000 / (119,350 − coupleThreshold)`, **rounded down** to
 `0.01` percentage point. Substituting 2024's `$44,015` couple threshold yields `5.309617...%`, which rounds down
@@ -560,12 +408,123 @@ to **5.30%**.
 3, p. 10), final [2024 Form TP-1029.SA][qc-a24] (p. 2), and 2024 TP-1 Guide (p. 78) all publish **5.31%**.
 
 **Household impact.** The `0.01` percentage-point difference reduces the credit by `$0.01` per `$100` of family
-income above the threshold (`$27,065` single; `$44,015` couple) — up to **$7.53** for a couple near the
-`$119,350` cutoff (or **$3.77** for a single near `$64,730`).
+income above the threshold ($27,065 single or $44,015 couple). At 5.31%, the credit for a couple with
+two eligible seniors reaches zero near $119,345 ($44,015 + $4,000 ÷ 0.0531), a difference of about
+**$7.53**. The $119,350 figure is a formula constant.
 
 **Engine and status.** The engine uses the final published filing rate (**5.31%**) and records the unresolved
-derivation discrepancy against the 2022 bulletin. Documented in [196-history/QC.md][qc-196] ([#196][i196],
+derivation discrepancy against the statute and bulletin. Documented in [196-history/QC.md][qc-196] ([#196][i196],
 [#220][i220], [PR #304][pr304], [PR #338][pr338]).
+
+## Estimated payments and withholding
+
+### United States (Federal), 2026 — IRC §68 itemized deduction limitation
+
+For high-income itemizers, [26 U.S.C. §68(a)][us-s68] reduces itemized deductions by **2/37** (about 5.4054%),
+while the 2026 estimated-tax guidance multiplies by **5.4%**.
+
+**The law.** [26 U.S.C. §68(a)][us-s68] (as amended by Pub. L. 119-21) provides that itemized deductions
+"shall be reduced by 2⁄37 of the lesser of" total itemized deductions or pre-§68 taxable income (plus itemized
+deductions) exceeding the start of the 37% bracket (`$640,600` single or head of household; `$768,700` joint).
+
+**The published guidance.** [IRS Publication 505 (2026)][us-p505], Worksheet 2-6, line 12, approximates
+the statutory ratio as 5.4% for estimated payments.
+
+**Household impact.** For a single filer with `$700,000` pre-deduction income and `$100,000` of itemized
+deductions (`$59,400` above `$640,600`), the statute reduces deductions by `$59,400 × 2/37 = $3,210.81`, whereas
+Publication 505 gives $59,400 × 0.054 = $3,207.60. Taxable income is $603,210.81 versus $603,207.60.
+Both amounts fall in the [35% single bracket][rates], so the regular-tax difference is **+$1.12**
+before whole-dollar rounding.
+
+**Engine and status.** The engine follows the statute (`2/37`), documented in [p4-fed.md][us-p4fed]
+([#414][i414], [#422][i422], [PR #457][pr457], [PR #538][pr538]).
+
+### Kentucky, 2026 — biweekly withholding worked example
+
+The [2026 Kentucky Withholding Tax Formula (Form 42A003)][ky-form] miscomputes its biweekly worked example by
+nearly a dollar per paycheck.
+
+**The published formula.** Form 42A003 specifies annualizing wages, subtracting the `$3,360` standard deduction,
+multiplying by the `3.5%` flat rate, and dividing by annual pay periods.
+
+**The published worked example.** On `$1,500` biweekly wages (`$39,000` annual, `$35,640` taxable, `$1,247.40`
+annual tax), step 4 prints: "`$1,247.40 ÷ 26 = $47 (bi-weekly withholding)`." Exact division gives
+**$47.9769...** (`$47.98` or `$48` rounded), whereas the monthly example directly above it (`$1,255.80 ÷ 12 =
+$104.65`) is exact.
+
+**Household impact.** Following the printed `$47` figure underwithholds by about `$0.98` per paycheck (`$25.40`
+over 26 pay periods), though annual tax liability on the return is unaffected.
+
+**Engine and status.** The engine computes annual tax from the statutory flat rate and standard deduction and
+does not adopt the inconsistent `$47` example. Documented in [p4-sc.md][sc-note] ([#418][i418], [PR #443][pr443],
+[PR #571][pr571]).
+
+## Publication comparisons
+
+### Canada (Federal), 2023 — basic personal amount minimum
+
+CRA's January 2023 payroll formulas publication states a minimum federal basic personal amount (BPA) `$1` higher
+than the final 2023 T1 return and federal worksheet.
+
+**The published filing forms.** The final [2023 T1 return][ca-t1-23] (p. 5, line 30000) and
+[2023 Federal Worksheet][ca-ws-23] (p. 3) publish a minimum BPA of **$13,520** (at net income `$235,675` or
+more) with a `$1,480` supplement below `$165,430` (corroborated by Finance Canada's tax-expenditures report).
+
+**The conflicting payroll guide.** The January 2023 [CRA T4127 Payroll Deductions Formulas][ca-t4127] instead
+prints a **$13,521** minimum BPA and `$1,479` supplement.
+
+**Household impact.** For any taxpayer with net income above `$165,430`, the `$1` BPA base difference changes
+federal tax by up to **+$0.15** (at the `15%` credit rate), plus small foreign-tax-credit and Yukon interactions
+across 20 audited 2023 scenarios.
+
+**Engine and status.** The engine follows the final 2023 T1 and federal worksheet (`$13,520`). Documented in
+[287-bpa-2023.md][ca-287] ([#287][i287], [PR #297][pr297]).
+
+### Alberta, 2026 — Alberta Seniors Benefit first-half single taper rate
+
+Alberta's July 2026 rate sheet reprints the 2025 single reduction rate in its retrospective January–June 2026
+column, conflicting with both the January and April 2026 sheets and the province's own online estimator.
+
+**The contemporaneous sheets and official estimator.** Both the [January 2026][ab-jan26] and April 2026 Alberta
+Seniors Benefit rate sheets print a **15.52%** single ordinary reduction rate for January–June 2026 (with a
+`$3,946` annual maximum). Probing the [official Alberta benefit estimator][ab-est] for January 2026 at `$10,000`
+program income returns `$199.50/month`, matching `(3,946 − 0.1552 × 10,000) / 12 = $199.50` exactly.
+
+**The conflicting retrospective sheet.** The [July 2026 rate sheet][ab-jul26] prints **15.22%** (the July–December
+2025 rate) in its retrospective January–June 2026 single column. Substituting `15.22%` would give `$202.00/month`.
+
+**Household impact.** At `$10,000` program income, the `0.30` percentage-point difference moves six months of
+benefit by **$15** (`$2.50/month`).
+
+**Engine and status.** The engine uses **15.52%**, following the contemporaneous January/April 2026 sheets and
+the official estimator. Documented in [21-provincial-supplements.md][ca-21] and
+[evidence-territories-phase2.md][ab-p2] ([#21][i21], [PR #217][pr217]).
+
+### Nunavut, 2025–2026 — Allowance age range
+
+The [Grants and Contributions Policy][nu-pol] (Schedule A-11, p. 23) prints ages 60–84 for the
+Allowance. The engine uses the federal Allowance range of 60–64 ([territories.md][nu-terr]).
+
+## Ambiguities in the law
+
+### Manitoba, 2019–2026 — 55 PLUS junior component terminal band
+
+Manitoba's 55 PLUS regulation conflicts with itself: its 2008 amendment extended the section 4 payment tables by
+one income band without raising the eligibility ceiling in section 2(1).
+
+**The conflicting official sources.**
+- [Current regulation, s. 2(1)][mb-55-reg] caps junior-component eligibility at **$9,722.40** (single) and
+  **$16,207.20** (couple).
+- [M.R. 129/2008][mb-55-129] replaced section 4's payment tables so the last paid band runs through **$9,746.40**
+  (single) and **$16,255.20** (couple), without amending section 2(1). The active
+  [Manitoba government 55 PLUS page][mb-55-web] also states the higher `$9,746.40` / `$16,255.20` ceilings.
+
+**Household impact.** Inside the disputed final band (`$9,722.41–$9,746.40` single; `$16,207.21–$16,255.20`
+couple), section 4 implies payments of **$55.60/year** (single) or **$52/year per eligible adult**
+(**$104/year** for a two-senior couple), whereas strict section 2(1) pays `$0`.
+
+**Engine and status.** The model uses section 4. Actual adjudication is unconfirmed.
+See [evidence-mb-phase2.md][mb-p2] and [196-history/MB.md][mb-196].
 
 ## Template for future entries
 
@@ -579,27 +538,36 @@ derivation discrepancy against the 2022 bulletin. Documented in [196-history/QC.
 
 ## Candidates to verify
 
-These items appeared in retros or verification notes but lack either final-year forms, complete official
-citations, or independent confirmation of household impact:
+These comparisons need additional evidence before they can be classified as conflicts with the law.
 
+- **Minnesota, 2026 — qualifying-person ceiling.** As above, a parent operates a licensed family day care
+  home and the newborn is enrolled there. [M1CD][mn-m1cd] lines 1 and 28 count qualifying people.
+  Table 2, column (d) mentions paying for two people without making that the only route to $6,000.
+  Joint parents earn $50,000 and $4,000, exclude $3,000 of care benefits and elect $3,000 of deemed
+  newborn expenses. They pay nothing for a qualifying eight-year-old. Restricting the ceiling to one
+  paid person would leave $0 after benefits. The [statutory count][mn-care-law] gives a $6,000 ceiling
+  and a $600 credit ($3,000 × 20%). The $0 result tests a hypothetical restriction ([#692][i692],
+  [PR #709][pr709]).
+- **Nunavut, 2025–2026 — Senior Citizen Supplementary Benefit.** The [2015 Amount of Benefit
+  Regulations][nu-reg] say $200 per month. The [program][nu-web] and [official report][nu-rep] describe
+  $300 with GIS or Allowance, a difference of $1,200 a year per eligible adult. The [model][nu-196]
+  uses the administered rate. The authorizing change remains unlocated.
 - **Arkansas, 2026 — Form AR1000ES cliff at $100,000** ([p414-south-central.md][ok-note], [p6b.md][us-p6b]):
   the estimated-tax voucher produces `$3,621.73` at `$99,999` and drops to `$3,618` at `$100,000`; verify against
   the final 2026 Form AR1000F booklet when published.
 - **Maryland, 2025 — State and Anne Arundel tax table misprinted upper bound** ([p612-md-va-gaps.md][md-p612],
   [2025 tables][md-tables]): both tables print `35,950` to `21,000` (instead of `36,000`) while printing the
   correct midpoint tax (`$1,656` state, `$971` Anne Arundel); check whether the final 2026 booklet fixes it.
-- **Minnesota, 2026 — draft Form M1 rounded cumulative bracket bases and MFS typo** ([p6c-mw.md][mn-p6c],
-  [p6b.md][us-p6b], [draft M1 book][mn-book]): draft page 39 rounds cumulative bracket bases to cents
+- **Minnesota, 2026 — cumulative bracket bases.** The [final M1 instructions, p. 39][mn-book] retain
+  the cent-rounded bases documented in [p6c-mw.md][mn-p6c] and [p6b.md][us-p6b]
   (`$1,782.09` single vs `$1,782.085`; `$23,789.82` joint vs `$23,789.815`), shifting rounded whole-dollar tax
   by `$1` at half-dollar ties (`$5,649` vs `$5,648` at `$90,169` single; `$23,877` vs `$23,876` and `$545` vs
-  `$544` marriage credit at `$338,810` joint), and transposes `$96,740` to `$96,470` in the MFS schedule; verify
-  against the final 2026 M1 instructions.
-- **Ohio, 2026 — motor fuel tax holiday press release unit typo** ([p414-midwest.md][oh-note],
-  [oh-gas extract][oh-gas]): the October 2, 2026 announcement printed `0.0001 cent` per gallon instead of
-  `$0.0001` (`0.01 cent`); the consumer guidance extract is a paraphrase without cached original bytes.
-- **Oregon, 2025/2026 — Kids Credit printed booklet errata** ([p6a-w.md][or-p6a], [p6c-w.md][or-p6c]): notes
-  cite Oregon DOR's January 29, 2026 *Errata for Full-Year Printed Booklet*, page 2, but the original misprinted
-  booklet text and errata are not cached in the repository.
+  $544 marriage credit at $338,810 joint). The final separate schedule corrects the draft's $96,470 to $96,740.
+- **Ohio, 2026 — motor fuel tax holiday.** The [October 2 release][oh-gas] printed 0.0001 cent per gallon.
+  The [model][oh-note] uses $0.0001 (0.01 cent).
+- **Oregon Kids Credit — 2025 booklet, corrected January 2026.** [Oregon DOR's errata][or-fix] (p. 2)
+  document the correction. The original misprint is missing from the [archived evidence][or-p6a]
+  ([p6c-w.md][or-p6c]).
 - **Canada (Federal), 2019–2025 — OAS Allowance commencement wording and 2024 indexation column**
   ([203-history/FED.md][fed-203]): Service Canada's web page says Allowance starts the month a person turns 60,
   while Form ISP3008A p. 1 and OAS Act s. 23(1)–(2) say the month *after* turning 60; separately, the 2024
@@ -612,10 +580,8 @@ citations, or independent confirmation of household impact:
   ([196-history/MB.md][mb-196], [196-history/PE.md][pe-196]): MB428 (2020–2025) and PE428 (2020–2023) worksheets
   say enter zero "at or above" `$52,602` (MB) or `$53,112`/`$62,072` (PE), where the continuous `15%` formulas
   still leave `$0.05` of credit base (under `$0.01` of tax).
-- **Newfoundland and Labrador, 2020 and 2023 — fuel tax effective date and $2 payment suppression**
-  ([236-fuel-history/NL.md][nl-236], [196-history/NL.md][nl-196]): S.N.L. 2020 c. 22 s. 1 received Royal Assent
-  November 5, 2020 while Finance's bulletin places the `$0.145/L` rate on November 7, 2020; separately, official
-  sources disagree on whether the `$2` Seniors' Benefit suppression threshold is annual or quarterly.
+- **Newfoundland and Labrador, 2023 — $2 payment suppression.** [Official sources][nl-196] disagree
+  on whether the $2 Seniors' Benefit suppression threshold is annual or quarterly.
 - **Nova Scotia, 2019–2020 and 2026 — Property Tax Rebate for Seniors age/Allowance conflicts**
   ([310-history/NS.md][ns-310]): original 2019 regulations named Allowance while requiring every applicant to be
   65 in the prior year (until June 10, 2021), and the 2026 application form uses simplified age-in-2026 wording
@@ -627,6 +593,31 @@ citations, or independent confirmation of household impact:
   ([310-history/ON.md][on-310]): Bylaw 170-2023 and Municipal Code §767-5.4A dropped ownership-duration and
   principal-residence language from cancellation's property definition, yet the 2024 application still requires
   one year of ownership and occupation; statutory basis is unconfirmed.
+
+### Delaware, 2025–2026 — EITC spouse assignment on combined-separate returns
+
+When married federal joint filers elect Delaware filing status 4 (combined separate), the statute assigns the
+state earned income tax credit by tax due, while the form instructions assign it by taxable income.
+
+**The law.** [30 Del. C. §1117(b)][de-law] states that for spouses who file a joint federal return and compute
+Delaware tax separately, the credit "may only be used by the spouse with the greater tax otherwise due, computed
+without regard to this credit."
+
+**The published guidance.** The [2025 Form PIT-RES instructions][de-inst] (line 34, pp. 8–10; also PIT-RSS line
+12), carried to 2026, assign the joint federal EITC to the spouse with the higher **line 23 taxable income**.
+
+**Household impact.** Because line 33 balance subtracts personal and age-60+ credits, the higher-taxable-income
+spouse can have the *smaller* balance when only that spouse is 60 or older. With wages of `$20,000` and `$22,000`,
+one child, and the higher earner aged 62, the instructions give the higher earner a `$462` offset and the other
+spouse owes `$366`. Reading §1117(b) as the line 33 balance gives the lower earner a `$476` offset and the higher
+earner owes `$352` — **−$14** annual tax under the line 33 reading.
+
+That difference depends on interpreting “tax otherwise due” as line 33. Line 26 schedule tax selects
+the same spouse as line 23 in this example.
+
+**Engine and status.** The engine currently follows the PIT-RES instructions (line 23 taxable income), a choice
+recorded before the December 20, 2026 statute-over-worksheets policy. Documented in [p414-south-atlantic.md][de-note]
+([#587][i587], [PR #629][pr629]).
 
 [code]: verification/2026/sources/p669-nyc-care-phaseout.txt
 [form]: https://www.tax.ny.gov/pdf/2026/inc/it216_2026_fill_in.pdf#page=2
@@ -653,10 +644,10 @@ citations, or independent confirmation of household impact:
 [md-p612]: verification/2026/us/p612-md-va-gaps.md
 [md-p671]: verification/2026/us/p671.md
 [mn-amt-law]: https://www.revisor.mn.gov/statutes/2026/cite/290.091#stat.290.091.2
-[mn-m1mt]: verification/2026/sources/p4-mw-mn-amt.txt
+[mn-m1mt]: https://www.revenue.state.mn.us/sites/default/files/2026-12/m1mt-26.pdf
 [mn-care-law]: verification/2026/sources/p669-mn-care-law.txt
-[mn-m1cd]: https://www.revenue.state.mn.us/sites/default/files/2026-10/m1cd-26.pdf#page=4
-[mn-book]: verification/2026/sources/p4-mw-mn-book.txt
+[mn-m1cd]: https://www.revenue.state.mn.us/sites/default/files/2026-12/m1cd-26.pdf#page=4
+[mn-book]: https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_1.pdf#page=39
 [mn-p692]: verification/2026/us/p692-midwest-care.md
 [mn-p6c]: verification/2026/us/p6c-mw.md
 [us-p6b]: verification/2026/us/p6b.md
@@ -678,7 +669,7 @@ citations, or independent confirmation of household impact:
 [pa-dc]: verification/2026/sources/p628-pa-schedule-dc.txt
 [pa-note]: verification/2026/us/p628-pa.md
 [oh-note]: verification/2026/us/p414-midwest.md
-[oh-gas]: verification/2026/sources/p4-mw-oh-gas-holiday.txt
+[oh-gas]: verification/2026/sources/p4-mw-oh-gas-release.txt
 [or-p6a]: verification/2026/us/p6a-w.md
 [or-p6c]: verification/2026/us/p6c-w.md
 [ca-t1-23]: verification/2023/sources/196-fed-t1.txt
@@ -730,7 +721,6 @@ citations, or independent confirmation of household impact:
 [fed-203]: verification/203-history/FED.md
 [bc-2022]: verification/2022-rule-shapes.md
 [pe-196]: verification/196-history/PE.md
-[nl-236]: verification/236-fuel-history/NL.md
 [qc-237]: verification/237-history/QC.md
 [on-310]: verification/310-history/ON.md
 [i21]: https://github.com/yuorme/tax-visualizer/issues/21
@@ -744,22 +734,18 @@ citations, or independent confirmation of household impact:
 [i414]: https://github.com/yuorme/tax-visualizer/issues/414
 [i418]: https://github.com/yuorme/tax-visualizer/issues/418
 [i422]: https://github.com/yuorme/tax-visualizer/issues/422
-[i495]: https://github.com/yuorme/tax-visualizer/issues/495
 [i587]: https://github.com/yuorme/tax-visualizer/issues/587
 [i612]: https://github.com/yuorme/tax-visualizer/issues/612
 [i624]: https://github.com/yuorme/tax-visualizer/issues/624
-[i628]: https://github.com/yuorme/tax-visualizer/issues/628
 [i645]: https://github.com/yuorme/tax-visualizer/issues/645
 [i671]: https://github.com/yuorme/tax-visualizer/issues/671
 [i673]: https://github.com/yuorme/tax-visualizer/issues/673
 [i692]: https://github.com/yuorme/tax-visualizer/issues/692
-[i703]: https://github.com/yuorme/tax-visualizer/issues/703
 [i801]: https://github.com/yuorme/tax-visualizer/issues/801
 [pr217]: https://github.com/yuorme/tax-visualizer/pull/217
 [pr229]: https://github.com/yuorme/tax-visualizer/pull/229
 [pr230]: https://github.com/yuorme/tax-visualizer/pull/230
 [pr234]: https://github.com/yuorme/tax-visualizer/pull/234
-[pr294]: https://github.com/yuorme/tax-visualizer/pull/294
 [pr297]: https://github.com/yuorme/tax-visualizer/pull/297
 [pr304]: https://github.com/yuorme/tax-visualizer/pull/304
 [pr312]: https://github.com/yuorme/tax-visualizer/pull/312
@@ -774,10 +760,24 @@ citations, or independent confirmation of household impact:
 [pr629]: https://github.com/yuorme/tax-visualizer/pull/629
 [pr630]: https://github.com/yuorme/tax-visualizer/pull/630
 [pr636]: https://github.com/yuorme/tax-visualizer/pull/636
-[pr657]: https://github.com/yuorme/tax-visualizer/pull/657
 [pr670]: https://github.com/yuorme/tax-visualizer/pull/670
 [pr704]: https://github.com/yuorme/tax-visualizer/pull/704
 [pr709]: https://github.com/yuorme/tax-visualizer/pull/709
 [pr726]: https://github.com/yuorme/tax-visualizer/pull/726
 [pr740]: https://github.com/yuorme/tax-visualizer/pull/740
 [pr802]: https://github.com/yuorme/tax-visualizer/pull/802
+[filing]: https://uscode.house.gov/usc/119-124/t26/s6012/
+[chart]: verification/2026/sources/p849-irs.txt#L90-L103
+[salt-law]: verification/2026/sources/p4-fed-usc-164.txt
+[correction]: https://www.irs.gov/forms-pubs/correction-to-state-and-local-income-tax-deduction-amount-in-the-2026-form-1040-es
+[rates]: https://www.irs.gov/pub/irs-drop/rp-25-32.pdf
+[mn-engine]: ../src/us/engine/state/schedules/minnesota.ts#L45
+[mn-operator]: ../src/us/engine/state/credits/regions/mw/care.ts#L309-L312
+[nd-test]: ../tests/us/p673/north-dakota.test.ts#L90-L105
+[i737]: https://github.com/yuorme/tax-visualizer/issues/737
+[i741]: https://github.com/yuorme/tax-visualizer/issues/741
+[i909]: https://github.com/yuorme/tax-visualizer/issues/909
+[decision]: https://github.com/yuorme/tax-visualizer/pull/657#issuecomment-7448008267
+[qc-amendment]: verification/22-property-tax-relief/sources/gap-quebec-grant-2021-cap-amendment.txt
+[qc-law]: https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/gaz_entiere/2346-A.pdf#page=53
+[or-fix]: https://www.oregon.gov/dor/programs/individuals/Documents/Errata%20for%20Full-Year%20Printed%20Booklet%2001-29-2026%20accessible.pdf
