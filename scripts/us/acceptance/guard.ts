@@ -52,6 +52,7 @@ const submittedDigests: Record<string, string> = {
   MO: "3f30113ef60e8c2341ba6cfae554d72d15b085427f28cd0fe2e8d5f7cfe240b0",
   MT: "8d75399bfed62389c7f97d65e0d9fa26ebf6e3c6eadd7792b427d0a5942a253f",
   ND: "48dccbf3505dc7d0f89a7e8fd95ede5486fed6cfeb82c196ba9a9eb88a59bc43",
+  NM: "f2a347a50a0a4254ca5c7e413dd965d808cde22c45b9b4e5aa67cbe478e90bd3",
   NV: "f2836baffa29f4d61094e300c36771d160cf8d3c565d71d67917c79ebf83340a",
   OR: "461e44b379ec6fe562763321366d2be95a6540501a5c797fd4ed6f0b1788f5e5",
   SD: "983d10cbb6cb6b6fd687c25d628a4af93a45b94c7486cef6da05bff69266b728",
@@ -407,6 +408,7 @@ const requiredCoverage: Record<string, Record<string, number>> = {
   NC: { equal: 123, exact: 31 },
   NE: { "<0.001": 31, "<0.01": 118, deep: 10, equal: 219, exact: 84 },
   NJ: { deep: 12, equal: 52, exact: 19 },
+  NM: { exact: 65, equal: 30 },
   NY: {
     "<0.0001": 6370,
     "<0.01": 1197,
