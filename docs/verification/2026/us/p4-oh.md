@@ -78,6 +78,6 @@ matched the original hashes. For spatial reproduction, use the five URLs and has
 with `normalize-geography.py` (Shapely 2.0.7 and pyshp 3.1.10). Compare groups and selected population rows.
 
 ```sh
-fnm exec --using=26 node --import tsx tests/us/p4-oh/collect.ts
+fnm exec --using=26 node --import tsx tests/us/p4-oh/collection.test.ts --write
 fnm exec --using=26 node --import tsx --test tests/us/p4-oh/collection.test.ts
 ```
