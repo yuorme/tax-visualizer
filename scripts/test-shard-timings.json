@@ -113,6 +113,7 @@
   "tests/us/p1023/receipts.test.ts": 43.3,
   "tests/us/p1027/charges.test.ts": 34.6,
   "tests/us/p1041/editor.test.ts": 36.5,
+  "tests/us/p1052/editor.test.ts": 62.3,
   "tests/us/p11/pair.test.ts": 30.6,
   "tests/us/p12/pair-view.test.ts": 27.2,
   "tests/us/p2/adapter.test.ts": 1.3,
