@@ -697,7 +697,7 @@ export function guardedPreview(state: string, ctx: Context) {
   if (launch.acceptance.verifiedJurisdictions.includes(code)) guardLiveHolds(ctx, result);
   assert.deepEqual(result.blockers, status.launchBlockers);
   const holds = status.jurisdictions[code].blockers.filter(b => b.check !== "acceptance");
-  // A staged provider statement can resolve a live hold. Oregon's editor hold remains.
+  // Worksheet approval cannot clear the ME or OR editor holds.
   const pending = launch.acceptance.verifiedJurisdictions.includes(code)
     ? []
     : [
@@ -709,7 +709,19 @@ export function guardedPreview(state: string, ctx: Context) {
           profiles: ["every launch profile"],
         },
       ];
-  assert.deepEqual(result.status.blockers, [...pending, ...(state === "OR" ? holds : [])], code);
+  assert.deepEqual(result.status.blockers, [...pending, ...(state === "OR" || state === "ME" ? holds : [])], code);
+  if (state === "ME" || state === "OR") {
+    assert.equal(holds.length, 1, code);
+    assert.equal(holds[0].check, "editable-inputs", code);
+    assert.deepEqual(holds[0].issues, [state === "ME" ? 1052 : 906], code);
+    assert.equal(
+      holds[0].reason,
+      state === "ME"
+        ? "The care editor cannot split Maine expenses between regular and Star 5 providers (#1052)."
+        : "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).",
+      code,
+    );
+  }
   const keys = [...base.oracle.keys()].sort();
   assert.equal(keys.length, 30);
   assert.deepEqual(runs.map(r => r.id).sort(), keys);

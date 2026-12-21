@@ -81,8 +81,18 @@ jurisdictions:
     status: published
     blockers: []
   US-ME:
-    status: published
-    blockers: []
+    status: withheld
+    blockers:
+      - check: editable-inputs
+        path: filingUnit.meCareProviderExpenses
+        issues:
+          - 1052
+        reason: The care editor cannot split Maine expenses between regular and Star 5 providers (#1052).
+        profiles:
+          - hoh-child-care/owner
+          - hoh-child-care/renter
+          - mfj-child-care/owner
+          - mfj-child-care/renter
   US-MD:
     status: published
     blockers: []
@@ -267,8 +277,8 @@ jurisdictions:
       - check: editable-inputs
         path: orWbfHours
         issues:
-          - 1015
-        reason: The US editor cannot enter Oregon WBF assessable hours or confirm flat reporting per worker (#1015).
+          - 906
+        reason: Oregon WBF publication requires per-worker hours edits and propagation checks (#906).
         profiles:
           - hoh-child-care/owner
           - hoh-child-care/renter

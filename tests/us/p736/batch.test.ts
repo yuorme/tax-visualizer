@@ -122,19 +122,20 @@ for (const state of submitted()) {
     for (const { id } of result.runs) check(id);
     const detail = summary(result);
     assert.equal(detail.pass, 30, JSON.stringify(detail));
-    assert.equal(detail.otherBlockers, state === "OR" ? 1 : 0, JSON.stringify(result.status.blockers));
-    if (state === "OR") assert.ok(result.status.blockers.some(b => b.path === "orWbfHours" && b.issues.includes(1015)));
+    const editorHold = state === "OR" || state === "ME";
+    assert.equal(detail.otherBlockers, editorHold ? 1 : 0, JSON.stringify(result.status.blockers));
+    if (state === "OR") assert.ok(result.status.blockers.some(b => b.path === "orWbfHours" && b.issues.includes(906)));
     assert.equal(result.passing, true, state);
     if (["CT", "DE", "KS", "KY", "MD", "NY", "VT", "WV"].includes(state)) checkWaveTwoLines(result);
     assert.equal(
       result.status.status,
-      ctx.launch.acceptance.verifiedJurisdictions.includes(result.code) ? "published" : "withheld",
+      ctx.launch.acceptance.verifiedJurisdictions.includes(result.code) && !editorHold ? "published" : "withheld",
     );
     verify();
   });
 }
 
-test("wave 3 publishes AL and ME with the reviewed rows and preserves every control observation", () => {
+test("wave 3 verifies AL and ME with the reviewed rows and preserves every control observation", () => {
   const states = new Set(["AL", "ME"]);
   const { launch } = ctx;
   assert.deepEqual(launch, withFacts(launch, readEvidence("ME")));
@@ -166,6 +167,10 @@ test("wave 3 publishes AL and ME with the reviewed rows and preserves every cont
     .split("\n")
     .filter((line, i) => !i || /^(AL|ME),/.test(line));
   assert.equal(`${rows.join("\n")}\n`, saved);
+});
+
+test("Maine's reviewed digest cannot bypass the care editor hold", () => {
+  assert.throws(() => promote(ctx, new Map([["ME", readEvidence("ME").digest]])), /blocked ME/);
 });
 
 test("OR annual hours from the editor reproduce flat reporting on both returns while the publication hold remains", () => {
@@ -226,6 +231,7 @@ test("PA retains the four raw Philadelphia refund differences that block the gua
   guardViews(ctx, result);
   const { tables, runs } = result;
   const blocked = [];
+  let seniors = 0;
   for (const sample of launchCases(new Set(["PA"]), ctx.launch, ctx.data, true)) {
     const { profile, tenure } = sample.input;
     const id = `PA/${profile}/${tenure}`;
@@ -245,13 +251,14 @@ test("PA retains the four raw Philadelphia refund differences that block the gua
       eligible,
       "flag",
     );
-    if (profile === "mfj-senior-retired")
-      guardCell(
-        `${id}/pa_property_tax_or_rent_rebate_income`,
-        cell("pa_property_tax_or_rent_rebate_income"),
-        50000,
-        "exact",
-      );
+    if (profile.includes("senior")) {
+      seniors++;
+      const income = required(tables.hand.get(id)).ptrr_income;
+      assert.match(income, /^\d+\.\d{4}$/, `${id}/ptrr_income`);
+      if (profile === "mfj-senior-retired") assert.equal(Number(income), 50000, id);
+      const field = "pa_property_tax_or_rent_rebate_income";
+      guardCell(`${id}/${field}`, cell(field), Number(income), "exact");
+    }
     const refund = profile === "hoh-eitc-two-children" ? 64.7334 : profile === "mfj-eitc-two-children" ? 75.5223 : 0;
     guardCell(`${id}/raw-refund`, cell("household_refundable_local_tax_credits"), 0, "exact");
     guardCell(`${id}/refund-gap`, required(run.rawStatewide).localRefund, refund);
@@ -265,6 +272,7 @@ test("PA retains the four raw Philadelphia refund differences that block the gua
     }
   }
   assert.equal(blocked.length, 4);
+  assert.equal(seniors, 8);
 });
 
 test("preview a pass, missing worksheets, substituted county and incomplete case without publication writes", () => {
