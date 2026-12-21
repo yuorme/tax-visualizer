@@ -19,6 +19,8 @@ jobs:
     outputs:
       scope: ${{ steps.scope.outputs.scope }}
       publish: ${{ steps.scope.outputs.publish }}
+      browser: ${{ steps.scope.outputs.browser }}
+      browser_reason: ${{ steps.scope.outputs.browser_reason }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -28,6 +30,23 @@ jobs:
           node-version-file: .node-version
       - id: scope
         run: node scripts/check-scope.mjs --event
+      - id: browser-report
+        name: Report browser selection
+        env:
+          SCOPE: ${{ steps.scope.outputs.scope }}
+          BROWSER: ${{ steps.scope.outputs.browser }}
+          BROWSER_REASON: ${{ steps.scope.outputs.browser_reason }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          {
+            printf '### Browser selection (reporting-only)\n\n'
+            printf -- '- **Mode:** reporting-only (no browser jobs skipped)\n'
+            printf -- '- **Event:** `%s`\n' "$EVENT_NAME"
+            printf -- '- **Scope:** `%s`\n' "$SCOPE"
+            printf -- '- **Decision:** `%s`\n' "$BROWSER"
+            printf -- '- **Reasons:** %s\n' "$BROWSER_REASON"
+            printf -- '- **Artifact baseline check:** TODO (path-based report only; byte-identical `dist/index.html` comparison against a trusted, successful `main` baseline is not yet implemented)\n'
+          } >> "$GITHUB_STEP_SUMMARY"
 
   docs:
     needs: scope
