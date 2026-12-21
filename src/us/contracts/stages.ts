@@ -156,6 +156,7 @@ export interface JurisdictionInputs {
   /** Price missing PIT-RC facts without changing the actual return or federal wages. */
   nmPitRcTrial?: {
     claimCounty: boolean;
+    minimumCare?: boolean;
     maximumRent?: boolean;
     highReceipts?: boolean;
   };

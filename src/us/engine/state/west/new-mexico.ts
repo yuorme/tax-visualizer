@@ -46,12 +46,17 @@ export function priceNmExposure<T>(
     unit.nmPitRcRent === undefined &&
     !facts.westLaunchClaims &&
     quantities.housingSubsidyStatus !== "unsubsidized";
-  // Even with known dates a small uncertain PIT-CG award can combine with housing relief.
-  const careWithHousing = (county || rent) && Object.keys(unit.nmPitRc?.qualifyingCare ?? {}).length > 0;
-  if (baseline.status === "incomplete" || (!unknown && payments.length === 1 && !careWithHousing)) return { baseline };
+  // A blank statement can leave a small award even with known dates. Without wages
+  // PIT-CG cannot pay, so a missing county alone need not trigger a care trial.
+  const pension = !facts.ordinaryPrivatePension && unit.adults.some(a => a.annualQualifyingPension && !a.nmPension);
+  const combinedCare = (county || rent || pension) && workers.some(w => w.grossAnnualWages > 0);
+  if (baseline.status === "incomplete" || (!unknown && payments.length === 1 && !combinedCare)) return { baseline };
   const receipts =
     !statewidePitRc(input) && (missingPensionBasis(unit) || unit.nmPitRc?.additionalHouseholdIncome === undefined);
   const trials: NonNullable<JurisdictionInputs["nmPitRcTrial"]>[] = [{ claimCounty: false }];
+  // The household observer sees both pension classifications at each care endpoint.
+  // A different bill can also move the signed total in either direction.
+  if (pension || payments.length > 1) trials.push({ claimCounty: false, minimumCare: true });
   if (county || rent) trials.push({ claimCounty: county, maximumRent: rent });
   // Both omissions affect the same income measure. Eliminate the awards once.
   if (receipts) trials.push({ claimCounty: false, highReceipts: true });

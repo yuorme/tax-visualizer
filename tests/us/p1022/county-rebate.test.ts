@@ -216,6 +216,147 @@ test("A confirmed assessment leaves county and PIT-CG uncertainty on the same re
   }
 });
 
+function careOwner(age: number, pension = 0, bill = 0, wages = 30161) {
+  const s = household("US-NM", {
+    wages: [wages - pension],
+    status: "head-of-household",
+    dependents: [child(age)],
+    tenure: "owner",
+    overrides: { annualPropertyBill: bill, propertyReliefAlreadyIncluded: false },
+  });
+  s.nmCoveredQuarters = { "adult-0": 4 };
+  s.filingUnit.nmRebateCounty = false;
+  s.filingUnit.adults[0].annualHealthPremium = 1;
+  if (pension) s.filingUnit.adults[0].annualQualifyingPension = pension;
+  s.filingUnit.nmPitRc = { additionalHouseholdIncome: 0, pensionBasis: 0 };
+  return s;
+}
+
+// A settled state statement supplies the federal lines and base even when the actual claim blocks.
+function filedCare(s: UsScenario) {
+  const seed = structuredClone(s);
+  seed.filingUnit.nmPitRc = { ...seed.filingUnit.nmPitRc, qualifyingCare: {} };
+  return credits({ ...filedInput(seed), filingUnit: s.filingUnit });
+}
+
+function checkCare(s: UsScenario, annual: number | null, filed: number | null) {
+  const result = filedCare(s);
+  const { tax } = calculateHousehold(s, data).results[0];
+  assert.deepEqual(
+    {
+      annual: tax.netYearlyTax?.toFixed(2) ?? null,
+      ranked: tax.eligibleForRanking,
+      filed: result.status === "complete" ? result.value.netIncomeTax : null,
+    },
+    { annual: annual?.toFixed(2) ?? null, ranked: annual !== null, filed },
+  );
+}
+
+for (const row of section125.partial) {
+  test(`PIT-CG retains 100 confirmed days with ${row.days} additional days of uncertain eligibility`, () => {
+    const s = careOwner(14);
+    const claim = s.filingUnit.nmPitRc;
+    assert.ok(claim);
+    claim.qualifyingCare = {
+      "child-14": [{ days: 100, dailyFee: 8 }],
+      custodial: [{ days: row.days, dailyFee: 1 }],
+    };
+    checkCare(s, row.annual, row.filed);
+    for (const [age, award] of [
+      [15, row.minimum],
+      [14, row.maximum],
+    ]) {
+      claim.custodialYearEndAges = { custodial: age };
+      assert.equal(complete(s, data).credit("nm-child-day-care"), award);
+      checkCare(s, -4045.76 - award, -1342 - award);
+    }
+  });
+}
+
+function missingStatement(age: number, expenses: number, bill = 0, wages = 30161) {
+  const s = careOwner(age, 0, bill, wages);
+  s.filingUnit.dependentCare = {
+    persons: [{ personId: `child-${age}`, ageAtCare: age, netExpenses: expenses }],
+    excludedDependentCareBenefits: 0,
+  };
+  if (age === 14) s.filingUnit.nmPitRc = { ...s.filingUnit.nmPitRc, allPaymentsInCareClaim: true };
+  return s;
+}
+
+for (const row of section125.missing) {
+  test(`Missing PIT-CG with $${row.expenses} of expenses bounds both returns after Form 2441`, () => {
+    const s = missingStatement(row.age, row.expenses);
+    checkCare(s, row.annual, row.annual === null ? null : -1342);
+    const claim = s.filingUnit.nmPitRc;
+    assert.ok(claim);
+    const before = row.age === 14 ? -4045.76 : -4148.76;
+    claim.qualifyingCare = {};
+    checkCare(s, before, -1342);
+    const days = row.age === 14 ? row.expenses : 150;
+    claim.qualifyingCare = { [`child-${row.age}`]: [{ days, dailyFee: row.age === 14 ? 1 : 8 }] };
+    const full = complete(s, data);
+    assert.equal(full.income.federal.additionalLines.dependentCareCredit ?? 0, row.federal);
+    assert.equal(full.credit("nm-child-day-care"), row.maximum);
+    checkCare(s, before - row.maximum, -1342 - row.maximum);
+  });
+}
+
+for (const row of section125.pension) {
+  test(`Unclassified NM pension and $${row.care} of possible care with all quarters known`, () => {
+    const s = careOwner(5, 500);
+    const claim = s.filingUnit.nmPitRc;
+    assert.ok(claim);
+    claim.qualifyingCare = { custodial: [{ days: row.days, dailyFee: row.fee }] };
+    // A filed ordinary pension base settles the $8 classification difference.
+    checkCare(s, row.annual, -1342);
+    const adult = s.filingUnit.adults[0];
+    for (const type of ["ordinary", "railroad"] as const) {
+      adult.nmPension = type;
+      for (const age of [15, 14]) {
+        claim.custodialYearEndAges = { custodial: age };
+        const care = age === 14 ? row.care : 0;
+        const r = complete(s, data);
+        assert.equal(r.credit("nm-child-day-care"), care);
+        const expected = type === "ordinary" ? -4084.01 - care : row.both + row.care - care;
+        assert.equal(r.bar.tax.netYearlyTax?.toFixed(2), expected.toFixed(2));
+      }
+    }
+  });
+}
+
+test("Missing PIT-CG combines with dates, county and the last cent of an unresolved bill", () => {
+  for (const [expenses, ranked] of [
+    [16, true],
+    [17, false],
+  ] as const) {
+    const s = missingStatement(14, expenses);
+    delete s.nmCoveredQuarters;
+    checkCare(s, ranked ? -4045.76 : null, ranked ? -1342 : null);
+    const county = missingStatement(14, expenses, 26, 24001);
+    delete county.filingUnit.nmRebateCounty;
+    const tax = calculateHousehold(county, data).results[0].tax;
+    assert.equal(tax.eligibleForRanking, ranked);
+    assert.equal(filedCare(county).status, ranked ? "complete" : "incomplete");
+  }
+  const senior = missingStatement(14, 38, 0.01);
+  senior.filingUnit.adults[0].age = 65;
+  checkCare(senior, null, null);
+});
+
+test("The highest total can require minimum care at an intermediate property payment", () => {
+  for (const [expenses, ranked] of [
+    [36, true],
+    [38, false],
+  ] as const) {
+    const s = missingStatement(14, expenses, 0.5, 16501);
+    s.filingUnit.adults[0].age = 65;
+    s.filingUnit.nmRebateCounty = true;
+    // $0.49 gets no county rebate, while $0.50 gets $1. The joint spreads are $14.99 and $15.99.
+    assert.equal(calculateHousehold(s, data).results[0].tax.eligibleForRanking, ranked);
+    assert.equal(filedCare(s).status, ranked ? "complete" : "incomplete");
+  }
+});
+
 function withheld(s: UsScenario, path: string) {
   const bar = calculateHousehold(s, data).results[0];
   assert.equal(bar.tax.eligibleForRanking, false);

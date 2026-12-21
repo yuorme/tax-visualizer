@@ -96,6 +96,56 @@ With one missing count the ranges are $15 and $19. With confirmed dates, $24,001
 Only $19 withholds. This preserves the existing two-day and three-day tests after
 the ordinary return first becomes eligible.
 
+### Missing and partial PIT-CG statements
+
+The [care cases](../../../../tests/us/p1022/section125.json) use a head of household,
+one child, four covered dates, a zero owner bill, county No and no additional receipts
+unless stated. Under the [worksheet][rc] and [care rules](p669-ne-ks-nm-care.md#new-mexico),
+use only confirmed days when the combined range is at most $15. A blank statement
+supports a minimum of zero. An explicit payment list can still support a positive minimum.
+The four live $960 gaps remain under [#914][issue] and [#669][care].
+
+- **Base return.** $30,161 − $1 §125 gives $30,160 on line 4 and in AGI.
+  Use the [2026 limits][irs], [tax table][tax] and
+  [state calculation](p736-nm.md#head-of-household-with-one-child-in-paid-care).
+  Federal taxable income is $30,160 − $24,150 = $6,010, giving $603 tax.
+  One-child EIC is round($4,427 − 15.98% × ($30,175 − $23,890)) = $3,423.
+  With no federal care credit, $603 − $2,200 − $3,423 = −$5,020.
+  [PIT-1][pit] taxable income is $6,010 − 2 × ($2,500 − 10% × $160) = $1,042.
+  [PIT-TRT][trt] gives $16. Subtract $856 (25% of EIC rounded), $437 child credit
+  and $65 on line 14 for **−$1,342** filed. Add the federal result, $30,160 × 7.65%
+  and $9 assessment for **−$4,045.76** annually.
+- **Partial statement.** The 14-year-old has 100 confirmed days × $8 × 40% = $320.
+  For a second custodial recipient, December age 15 adds zero. Age 14 adds
+  37 or 39 days × $1 × 40%, so the two rounded totals are $335 and $336.
+  The $15 spread retains $320, giving **−$1,662** filed and **−$4,365.76** annually.
+  The $16 spread withholds both totals pending the age.
+- **Blank statement.** With all payments recorded for the 14-year-old, $16, $38
+  and $39 × 40% round to $6, $15 and $16. The first two retain the base result.
+  With a five-year-old and possible additional state-only payments, 150 days × $8
+  reach the $480 cap. Form 2441 at 42% of $1,106 or $1,105 gives $465 or $464.
+  Either leaves enough unused child credit for the $1,700 refundable limit, so federal
+  net is −$1,700 − $3,423 = −$5,123. The first range is $15, from −$4,148.76
+  to −$4,163.76 annually and −$1,342 to −$1,357 filed. The second is $16 and blocks.
+- **Combined unknowns.** $16 or $17 at 40% gives $6 or $7. Add $9 for missing
+  quarter dates, or at $24,001 − $1 on line 4, round($26 × 35%) = $9 for a missing
+  county. Only $16 blocks. A senior with the $15 care range and a gross property
+  bill of $0.01 can pay zero or one cent with both property rebates zero.
+  The resulting $15.01 blocks even with known dates.
+  In a participating county at $16,501 − $1 = $16,500, a $0.50 bill rounds to $1
+  and the 50% rebate rounds to $1. A $0.49 payment gets no rebate. The highest
+  signed tax uses $0.49 and zero care. The lowest uses $0.50 and maximum care.
+  For $36 and $38 of expenses the $14 and $15 awards give spreads of $14.99
+  and $15.99. Testing only the gross bill at minimum care misses the latter gap.
+- **Pension type.** $29,661 − $1 gives $29,660 on line 4. Add $500 on line 5
+  for the same $30,160 MGI and federal AGI. Payroll falls $38.25, giving
+  −$4,084.01 before care. Railroad treatment takes NM taxable income to $542
+  and tax to $8. The possible care amounts are round(40% × $18, $20 or $32)
+  = $7, $8 or $13. Compare both pension treatments at both ages. The lowest
+  signed totals are −$4,099.01, −$4,100.01 and −$4,105.01. Only the first
+  range ($15) permits ranking. With the ordinary base already filed, the age alone
+  moves at most $13 and each filed return keeps −$1,342.
+
 ## Reproduction
 
 Use Node 26 after `npm ci`. The [NM bundle](../../../../tests/us/p736/states/NM/)
@@ -130,6 +180,11 @@ failed five. Dropping the care upper bound failed two. Skipping combined care an
 exposure with known dates failed one. The state test independently rejects a substituted
 zero on either of the joint owner's two rebate lines.
 
+In the round-one rerun, making the $15 limit exclusive failed the 37-day partial
+claim and both $15 blank statements. Dropping the confirmed award when another
+recipient's age was unknown overstated both partial-claim totals by $320.
+Skipping the pension comparison failed the $16 and $21 household ranges.
+
 [issue]: https://github.com/yuorme/tax-visualizer/issues/914
 [review]: https://github.com/yuorme/tax-visualizer/pull/1054#issuecomment-7902701081
 [care]: https://github.com/yuorme/tax-visualizer/issues/669
@@ -139,3 +194,7 @@ zero on either of the joint owner's two rebate lines.
 [rc]: ../sources/p4-w-nm-rc.txt
 [fee]: ../sources/p4-w-nm-payroll.txt
 [population]: ../sources/p4-w-population-west.txt
+[irs]: ../sources/p4-fed-irs-inflation.txt
+[tax]: ../sources/p672-tax-table.txt
+[pit]: ../sources/p4-w-nm-2025.txt
+[trt]: ../sources/p624-nm-pit-trt.txt
