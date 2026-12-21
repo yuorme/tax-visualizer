@@ -19,6 +19,13 @@ p420-columbus-roster:
   vintage: current roster retrieved 2026-12-02; older effective dates carried forward
   retrievedOn: 2026-12-02
   publicationStatus: final
+p420-granville-credit:
+  label: Income Tax — Village of Granville
+  publisher: Village of Granville Income Tax Department
+  url: https://www.granville.oh.us/income-tax
+  vintage: "2026"
+  retrievedOn: 2026-12-21
+  publicationStatus: final
 p420-indian-hill-2026:
   label: INDIAN HILL
   publisher: City of the Village of Indian Hill
@@ -44,8 +51,8 @@ p420-jedd-boundaries:
   label: p420-jedd-boundaries
   publisher: Ohio DAS OGRIP GIS Support Center
   url: https://maps.ohio.gov/arcgis/rest/services/Hosted/JEDDJEDZ/FeatureServer/0?f=pjson
-  vintage: active polygons retrieved 2026-12-02
-  retrievedOn: 2026-12-02
+  vintage: active polygons retrieved 2026-12-21
+  retrievedOn: 2026-12-21
   publicationStatus: final
 p420-jedd-credit-law:
   label: Section 718.16 | Tax credit to person who works in joint economic development zone or district.
@@ -54,12 +61,26 @@ p420-jedd-credit-law:
   vintage: 2000 law in force for 2026
   retrievedOn: 2026-12-02
   publicationStatus: final
+p420-oakwood-cuyahoga-credit:
+  label: Oakwood
+  publisher: Regional Income Tax Agency
+  url: https://www.ritaohio.com/municipalities/Home/MemberPage?id=580
+  vintage: "2026"
+  retrievedOn: 2026-12-21
+  publicationStatus: final
 p420-rita-credits:
   label: p420-rita-credits
   publisher: Regional Income Tax Agency
   url: https://www.ritaohio.com/TaxRatesTable/Home/GetTaxRatesByYear?TaxYear=2026&FilterString=ALL
   vintage: "2026"
   retrievedOn: 2026-12-02
+  publicationStatus: final
+p420-rita-form-37:
+  label: Form 37 Individual Municipal Income Tax Return (Page 2 Credit Rate Worksheet and Section B)
+  publisher: Regional Income Tax Agency
+  url: https://www.ritaohio.com/Media/703125/2025%20FORM%2037.pdf
+  vintage: 2025 form in force for 2026 credit calculation order
+  retrievedOn: 2026-12-21
   publicationStatus: final
 p420-woodville-rate:
   label: p420-woodville-rate
@@ -93,8 +114,8 @@ p420-geography:
   label: Census block allocation to current incorporated places and Ohio school-tax boundaries
   publisher: U.S. Census Bureau and Ohio DAS OGRIP; collector spatial normalization
   url: https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Ohio/oh2020.pl.zip
-  vintage: 2020 blocks; 2025 places; Ohio school GIS retrieved 2026-12-02
-  retrievedOn: 2026-12-02
+  vintage: 2020 blocks; 2025 places; Ohio school GIS 2026-12-02; JEDD GIS 2026-12-21
+  retrievedOn: 2026-12-21
   publicationStatus: final
 p420-germantown-rate:
   label: Germantown

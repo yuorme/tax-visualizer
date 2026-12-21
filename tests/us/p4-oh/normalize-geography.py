@@ -36,8 +36,12 @@ def normalize(pl_file, place_file, school_file, pop_file, jedd_file):
     ]
     place_tree = STRtree([row[1] for row in places])
     school_tree = STRtree([row[1] for row in schools])
-    jedds = [(str(row["properties"]["jedd_id"]), shape(row["geometry"]))
-             for row in json.loads(pathlib.Path(jedd_file).read_text())["features"]]
+    jedd_raw = json.loads(pathlib.Path(jedd_file).read_text())["features"]
+    jedd_features = [
+        {k: row["properties"][k] for k in ("jedd_id", "name", "active")}
+        for row in jedd_raw
+    ]
+    jedds = [(str(row["properties"]["jedd_id"]), shape(row["geometry"])) for row in jedd_raw]
     jedd_tree = STRtree([row[1] for row in jedds])
     populations = list(csv.DictReader(open(pop_file, encoding="utf8")))
     # 99990 is the published county balance, not an incorporated place.
@@ -102,6 +106,7 @@ def normalize(pl_file, place_file, school_file, pop_file, jedd_file):
         "columns": ["county", "place", "schoolTaxId", "blockCount", "population2020", "sortedBlockSha256", "jeddIds"],
         "groups": group_rows,
         "nearestSchool": nearest_school,
+        "jeddFeatures": jedd_features,
         "jeddBlockCountColumns": ["allBlocks", "populatedBlocks", "population2020"],
         "jeddBlockCounts": dict(sorted(jedd_block_counts.items())),
         "populationColumns": ["sumlev", "county", "place", "name", "population2025"],
