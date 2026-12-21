@@ -127,7 +127,7 @@ def michigan_local(unit, wages, cities, population):
     return float(total / population)
 
 
-def iowa_population():
+def iowa_population(*, control=False):
     # The collector packet transcribes block headcounts and place controls.
     # Ignore its levy tables and join each school's ID to the certified rates.
     packet = json.loads((TESTS / "p4-mw/inputs/IA-local-income.json.fixture").read_text())
@@ -139,7 +139,12 @@ def iowa_population():
         area_by_id = {a["id"]: a for a in county["areas"]}
         block_pop = {b["id"]: b["residents"] for b in county["blocks"]}
         allocations = [(p["residents"], p["areaIds"]) for p in county["places"]]
-        remainder = [area_id for area_id in area_by_id if "-remainder-" in area_id]
+        # The packet omits zero-population place controls. Include their historical
+        # blocks (Pella in Mahaska County) in the county balance, regardless of ID.
+        placed = {area_id for _, ids in allocations for area_id in ids}
+        remainder = [area_id for area_id in area_by_id if area_id not in placed]
+        if control:  # Reproduce the pinned p736-hand.csv before the #1037 correction.
+            remainder = [i for i in remainder if "-remainder-" in i]
         allocations.append((county["residents"] - sum(pop for pop, _ in allocations), remainder))
         for residents, ids in allocations:
             old = {i: sum(block_pop[b] for b in area_by_id[i]["blockIds"]) for i in ids}
@@ -254,7 +259,7 @@ def kansas_credits(unit, wages, bill, rates):
     }
 
 
-def midwest_rows(inputs):
+def midwest_rows(inputs, *, control=False):
     lincoln = {r["Taxing entity"]: Decimal(r["2025 levy"])
                for r in extract("p809-lincoln-levies.txt", "Taxing entity,")}
     college_levy, total_levy = lincoln["Southeast Community College"], lincoln["Total"]
@@ -263,7 +268,7 @@ def midwest_rows(inputs):
     nonagland_rate = Decimal(credit) / Decimal(per.replace(",", ""))
     in_rates, in_counties = indiana_rates()
     mi_cities, mi_population, mo_shares = city_rates()
-    ia_groups = iowa_population()
+    ia_groups = iowa_population(control=control)
     ks_rates = [(int(r["Line 10 income through"]), int(r["Line 14 refund percent"]))
                 for r in extract("p808-ks-k40h-2026.txt", "Line 10 income through,")]
     for line in inputs:
@@ -358,12 +363,16 @@ def midwest_rows(inputs):
 
 
 def main():
+    if sys.argv[1:] == ["--iowa-city"]:
+        json.dump({"/".join(r[k] for k in ("state", "profile", "tenure")): r["city-income"]
+                   for r in midwest_rows(sys.stdin)}, sys.stdout)
+        return
     with open(sys.argv[1], newline="") as base:
         reader = csv.DictReader(base)
         writer = csv.DictWriter(sys.stdout, fieldnames=[*reader.fieldnames, *PROGRAMS], lineterminator="\n")
         writer.writeheader()
         writer.writerows(row for row in reader if row["state"] not in STATES)
-        writer.writerows(midwest_rows(sys.stdin))
+        writer.writerows(midwest_rows(sys.stdin, control=True))
 
 
 if __name__ == "__main__":
