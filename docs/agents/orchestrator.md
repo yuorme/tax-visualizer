@@ -57,6 +57,9 @@ Dispatching:
   notifications instead of polling. Resume once at a turn limit only after a new commit or finding. Else report it.
 
 Reading results:
+- When a published worksheet conflicts with the statute, the engine follows the statute. If the statute is
+  silent, ask the user which reading to use. Record the ambiguity, sources, alternatives, impact and decision
+  in [published-vs-law.md](../published-vs-law.md), distinguishing user decisions from official guidance.
 - Read the final report only, not logs, transcripts or the diff. Summarise the evidence it gives; rerun a check or
   open a file only when the report has a gap or contradicts itself.
 - Plan `fixer-simple` for small or one-area fixes and `fixer` for multi-file or tricky fixes. Both prefer Astra.
@@ -73,26 +76,20 @@ Reading results:
   UI facts and combined annual impact in code. File should-fix findings in one follow-up issue per pull request and
   jurisdiction, and assign it to a milestone. File the verdict's minor findings above $2 in one issue per pull
   request, in milestone "19 · Minor Errors (backlog)" with the `backlog` label. Limit each pull request to two
-  review rounds. If a wrong value above $15 remains after round two, have it fixed and check the delta yourself.
+  review rounds. If a wrong value above $15 remains after round two, have it fixed and verify the delta.
+- For orchestrator delta checks and test runs, plan the `checker` role (Astra low, Sol medium, Gemini Helium
+  medium). Never use Claude Haiku. Have the checker replay the findings and report results. You decide approval.
 - Watch fix-round CI using `gh run watch <id> --exit-status` with `timeout` in background. Send failures to the coder.
 - Log repo, issue, PR when open, job ID, agent/provider, role, model, effort, round and per-job tokens without
   cache reads ([resumes](dispatch.md)). Log each merge, split or decision in the retro draft and dispatch log.
   Refresh handoff notes after each major state change and dispatch round.
 - Before each dispatch round, count merges against the 25-merge cap and watch for the fourth-window handoff reminder.
+  Check the [last five full CI runs and shard times](retros.md#recording-ci-times) before assigning coder slots.
 - Batch approved research PRs that conflict only in `sources/INDEX.md`. Once the batch includes each reviewed head
   with its own files unchanged and every added index row, follow the [merge procedure](merge.md#merge-queue).
-- Record [CI times and threshold breaches](retros.md#recording-ci-times) for each final head.
 
-Worktrees: lock each worktree you create while its agent is active (`git worktree lock <path>`). After the final report
-and process exit, unlock it and run `npm run worktree:cleanup -- --apply <path>` from outside it, including reviewer
-checkouts (except `rev-codex`) and PRs awaiting `needs-human` merge. Keep unfinished work; recreate a checkout for
-follow-ups. At session start, inspect leftover worktrees and clean only confirmed finished ones (except `rev-codex`),
-and check `gh pr list --json number,isDraft,headRefOid,updatedAt,comments` for pull requests missing any required
-current-head verdict comment (both in a pair) and drafts untouched for a day; act on or report each.
-See [Worktree lifecycle](../../README.md#worktree-lifecycle). Follow AGENTS.md and [merge procedures](merge.md).
-
-Report per issue, briefly: outcome, pull request, blockers, anything awaiting the user. Write I#N and PR#N in these
-reports; GitHub text keeps plain #N so it links.
+Follow the [worktree lifecycle and startup checks](dispatch.md#worktree-lifecycle). Report each issue's outcome,
+PR, blockers and user actions briefly. Use I#N and PR#N in reports and plain #N on GitHub for links.
 
 ## Running agents
 

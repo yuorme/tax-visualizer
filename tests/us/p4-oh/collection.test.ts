@@ -118,9 +118,15 @@ function collect() {
   const credits = creditRows();
   const creditFor = (row: string[]) => {
     const name =
-      ({ "81718": "Washington Court House", "81942": "Waverly", "83111": "West Carrollton" } as Record<string, string>)[
-        row[2]
-      ] ?? row[3];
+      (
+        {
+          "57750": "Oakwood",
+          "57792": "Oakwood (Paulding County)",
+          "81718": "Washington Court House",
+          "81942": "Waverly",
+          "83111": "West Carrollton",
+        } as Record<string, string>
+      )[row[2]] ?? row[3];
     return credits.find(
       c =>
         normalizeName(c.name) === normalizeName(name) ||
@@ -228,7 +234,7 @@ function collect() {
                   c.source,
                   "jedd-credit-law",
                 )
-              : published(c.source, "jedd-credit-law"),
+              : published(c.source, ...(code === "57750" ? ["oakwood-cuyahoga-credit"] : []), "jedd-credit-law"),
           };
     municipalTable[code] = {
       name: r[3],
@@ -386,7 +392,7 @@ test("Ohio staging reproduces and resolves evidence without activating localInco
   }
 });
 test("all Ohio counties and incorporated parts reconcile including untaxed areas", () => {
-  assert.equal(areas.length, 2476);
+  assert.equal(areas.length, 2477);
   assert.equal(data.population.total, 11900510);
   assert.ok(data.population.evidence.estimated);
   const totals = new Map<string, number>();
@@ -435,8 +441,19 @@ test("Woodville midyear, Indian Hill pension exception and municipal zero audit"
   assert.equal(cities.length, 924);
   assert.equal(cities.filter(c => c.rate > 0).length, 671);
   assert.equal(cities.filter(c => !c.rate && c.evidence.estimated).length, 245);
-  assert.equal(cities.filter(c => c.rate && !c.credit).length, 34);
+  assert.equal(cities.filter(c => c.rate && !c.credit).length, 32);
   assert.equal(cities.filter(c => c.credit?.evidence.estimated).length, 192);
+  assert.equal(data.municipalities["57750"].credit?.factor, 1);
+  assert.equal(data.municipalities["57750"].credit?.cap, 0.025);
+  assert.deepEqual(data.municipalities["57750"].credit?.evidence.sources, [
+    "p420-rita-credits",
+    "p420-oakwood-cuyahoga-credit",
+    "p420-jedd-credit-law",
+  ]);
+  assert.equal(data.municipalities["57792"].credit?.factor, 1);
+  assert.equal(data.municipalities["57792"].credit?.cap, 0.01);
+  assert.deepEqual(data.municipalities["57792"].credit?.evidence.sources, ["p420-cca-credits", "p420-jedd-credit-law"]);
+  assert.equal(data.municipalities["57764"].credit, null);
   const wood = data.municipalities["86492"],
     hill = data.municipalities["76582"];
   assert.equal(wood.effective.from, "2026-07-01");
@@ -452,7 +469,9 @@ test("Woodville midyear, Indian Hill pension exception and municipal zero audit"
 test("workplace joins retain missing boundaries and resident percentage limits", () => {
   const jobs = Object.values(data.workplaces);
   assert.equal(jobs.length, 153);
-  assert.equal(jobs.filter(j => j.hasBoundary).length, 138);
+  assert.equal(jobs.filter(j => j.hasBoundary).length, 139);
+  assert.equal(data.workplaces["9136"].hasBoundary, true);
+  assert.equal(data.population.areas["oh-165-p99999-s8305-j9136"].residents, 0);
   assert.deepEqual(data.unmatchedBoundaries, ["9022", "9069", "9123"]);
   for (const id of ["9158", "9159", "9160"]) {
     const job = data.workplaces[id];
@@ -468,10 +487,21 @@ test("workplace joins retain missing boundaries and resident percentage limits",
     ["57260", 1, 0.015],
     ["50862", 0, 0],
     ["18000", 1, 0.025],
+    ["16014", 0.5, 0.01],
   ] as const) {
     assert.equal(data.municipalities[id].credit?.factor, factor, id);
     assert.equal(data.municipalities[id].credit?.cap, cap, id);
   }
+  // RITA Form 37 p. 2 caps before applying the factor (Cleveland Heights on $73,328 wages at 2% workplace tax).
+  const ch = data.municipalities["16014"];
+  const wages = 73328;
+  const residentTax = wages * ch.rate;
+  const workplaceTax = wages * 0.02;
+  const ritaCredit = Math.min(
+    residentTax,
+    (ch.credit?.factor ?? 0) * Math.min(workplaceTax, wages * (ch.credit?.cap ?? 0)),
+  );
+  assert.equal(ritaCredit.toFixed(2), "366.64");
 });
 test("Ohio staging rejects missing levies, population drift and unexplained estimates", () => {
   const broken = structuredClone(data);

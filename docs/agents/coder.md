@@ -22,6 +22,7 @@ Before you start:
   edited signed annual total in each applicable tenure. Hold the state if the error could exceed $15.
 
 While working:
+- Apply the [statute precedence rule](#statute-precedence) when checking published guidance.
 - Keep amounts, rates and thresholds in `data/years/`, never in code. Add sources; mark estimates `estimated: true`.
 - Every real gap, estimate and pin in docs, test comments and the PR body must link an open issue. In a
   US-only pull request, an assumption that stays within the $15 rule (reviewer.md, pre-launch US) is only disclosed
@@ -33,6 +34,7 @@ While working:
   were computed independently of the engine. Commit a verification note with reasoning, sources and calculations;
   never commit a cell-by-cell list anywhere. Keep commit messages short.
 - Add or update tests for what you change: reference tests for new data, unit tests for new engine programs.
+- For test-infrastructure PRs, report [comparable CI medians](retros.md#recording-ci-times) in the PR.
 - For UI work, check the page at 375 px, 430 px and desktop width, in light and dark mode
   (`npm run compare -- origin/main` shows what changed in text and control state).
 - Throwaway scripts go in files under `$TMPDIR`, not heredocs.
@@ -64,3 +66,9 @@ When done:
 - Report in about 250 words (up to about 600 for engine or rule changes and multi-file refactors). Lead with the
   result, pull request number, branch and commit hash, then deviations from the task and open questions. Details
   go in the verification note and pull request body.
+
+## Statute precedence
+
+If a published form or worksheet conflicts with the statute, use the statute for both the engine and golden
+expectations. Record the published result separately in [published-vs-law.md](../published-vs-law.md).
+If the statute leaves the question unresolved, refer it to the orchestrator for a user decision and record it there.
