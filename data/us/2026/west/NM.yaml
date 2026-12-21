@@ -571,11 +571,10 @@ incomeTax:
           vintage: "2026"
           basis: derived
           estimated: true
-          derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
-            whole USD; preserve nonindexed income ranges and household-exemption columns. Published2025 cells
-            verify indexing shape; final2026 table pending. MGI conservatively uses gross cash wages before
-            retirement/health deductions, no outside income or gifts/assistance; contract does not carry all
-            statutory MGI facts.
+          derivation: >-
+            Floor statutory amounts indexed by September CPI (324.800 / 274.310).
+            Use wages after the §125 health election, before retirement deferrals.
+            See docs/published-vs-law.md and https://github.com/yuorme/tax-visualizer/issues/736.
         params:
           refundable: true
           modified-gross-income-limit:
@@ -583,7 +582,7 @@ incomeTax:
             value: 36000
             unit: USD/year
             evidence: *a7
-          modified-gross-income-proxy: Gross cash wages, pensions, nonmedical care-plan distributions and remaining
+          modified-gross-income-proxy: Wages after §125, pensions, nonmedical care-plan distributions and remaining
             household PIT-RC income. A positive day-care award requires the full household income. Medical benefits,
             SNAP and prior low-income/property rebates are excluded.
           minimum-age: { status: available, value: 65, unit: years, evidence: *a2 }
@@ -687,11 +686,10 @@ incomeTax:
                       vintage: "2026"
                       basis: derived
                       estimated: true
-                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
-                        whole USD; preserve nonindexed income ranges and household-exemption columns.
-                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
-                        uses gross cash wages before retirement/health deductions, no outside income or
-                        gifts/assistance; contract does not carry all statutory MGI facts.
+                      derivation: >-
+                        Floor statutory amounts indexed by September CPI (324.800 / 274.310).
+                        Use wages after the §125 health election, before retirement deferrals.
+                        See docs/published-vs-law.md and https://github.com/yuorme/tax-visualizer/issues/736.
                   - status: available
                     value: 372
                     unit: USD/year
@@ -788,11 +786,10 @@ incomeTax:
                       vintage: "2026"
                       basis: derived
                       estimated: true
-                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
-                        whole USD; preserve nonindexed income ranges and household-exemption columns.
-                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
-                        uses gross cash wages before retirement/health deductions, no outside income or
-                        gifts/assistance; contract does not carry all statutory MGI facts.
+                      derivation: >-
+                        Floor statutory amounts indexed by September CPI (324.800 / 274.310).
+                        Use wages after the §125 health election, before retirement deferrals.
+                        See docs/published-vs-law.md and https://github.com/yuorme/tax-visualizer/issues/736.
                   - status: available
                     value: 864
                     unit: USD/year
@@ -893,11 +890,10 @@ incomeTax:
                       vintage: "2026"
                       basis: derived
                       estimated: true
-                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
-                        whole USD; preserve nonindexed income ranges and household-exemption columns.
-                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
-                        uses gross cash wages before retirement/health deductions, no outside income or
-                        gifts/assistance; contract does not carry all statutory MGI facts.
+                      derivation: >-
+                        Floor statutory amounts indexed by September CPI (324.800 / 274.310).
+                        Use wages after the §125 health election, before retirement deferrals.
+                        See docs/published-vs-law.md and https://github.com/yuorme/tax-visualizer/issues/736.
                   - status: available
                     value: 248
                     unit: USD/year
@@ -994,11 +990,10 @@ incomeTax:
                       vintage: "2026"
                       basis: derived
                       estimated: true
-                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
-                        whole USD; preserve nonindexed income ranges and household-exemption columns.
-                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
-                        uses gross cash wages before retirement/health deductions, no outside income or
-                        gifts/assistance; contract does not carry all statutory MGI facts.
+                      derivation: >-
+                        Floor statutory amounts indexed by September CPI (324.800 / 274.310).
+                        Use wages after the §125 health election, before retirement deferrals.
+                        See docs/published-vs-law.md and https://github.com/yuorme/tax-visualizer/issues/736.
                   - status: available
                     value: 461
                     unit: USD/year
@@ -1099,11 +1094,10 @@ incomeTax:
                       vintage: "2026"
                       basis: derived
                       estimated: true
-                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
-                        whole USD; preserve nonindexed income ranges and household-exemption columns.
-                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
-                        uses gross cash wages before retirement/health deductions, no outside income or
-                        gifts/assistance; contract does not carry all statutory MGI facts.
+                      derivation: >-
+                        Floor statutory amounts indexed by September CPI (324.800 / 274.310).
+                        Use wages after the §125 health election, before retirement deferrals.
+                        See docs/published-vs-law.md and https://github.com/yuorme/tax-visualizer/issues/736.
                   - status: available
                     value: 136
                     unit: USD/year
@@ -1200,11 +1194,10 @@ incomeTax:
                       vintage: "2026"
                       basis: derived
                       estimated: true
-                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
-                        whole USD; preserve nonindexed income ranges and household-exemption columns.
-                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
-                        uses gross cash wages before retirement/health deductions, no outside income or
-                        gifts/assistance; contract does not carry all statutory MGI facts.
+                      derivation: >-
+                        Floor statutory amounts indexed by September CPI (324.800 / 274.310).
+                        Use wages after the §125 health election, before retirement deferrals.
+                        See docs/published-vs-law.md and https://github.com/yuorme/tax-visualizer/issues/736.
                   - status: available
                     value: 272
                     unit: USD/year
@@ -1305,11 +1298,10 @@ incomeTax:
                       vintage: "2026"
                       basis: derived
                       estimated: true
-                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
-                        whole USD; preserve nonindexed income ranges and household-exemption columns.
-                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
-                        uses gross cash wages before retirement/health deductions, no outside income or
-                        gifts/assistance; contract does not carry all statutory MGI facts.
+                      derivation: >-
+                        Floor statutory amounts indexed by September CPI (324.800 / 274.310).
+                        Use wages after the §125 health election, before retirement deferrals.
+                        See docs/published-vs-law.md and https://github.com/yuorme/tax-visualizer/issues/736.
                   - status: available
                     value: 94
                     unit: USD/year
@@ -1406,11 +1398,10 @@ incomeTax:
                       vintage: "2026"
                       basis: derived
                       estimated: true
-                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
-                        whole USD; preserve nonindexed income ranges and household-exemption columns.
-                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
-                        uses gross cash wages before retirement/health deductions, no outside income or
-                        gifts/assistance; contract does not carry all statutory MGI facts.
+                      derivation: >-
+                        Floor statutory amounts indexed by September CPI (324.800 / 274.310).
+                        Use wages after the §125 health election, before retirement deferrals.
+                        See docs/published-vs-law.md and https://github.com/yuorme/tax-visualizer/issues/736.
                   - status: available
                     value: 153
                     unit: USD/year
@@ -1511,11 +1502,10 @@ incomeTax:
                       vintage: "2026"
                       basis: derived
                       estimated: true
-                      derivation: Project2026 LICTR statutory credit amounts×September2025CPI324.800/September2021CPI274.310, floor
-                        whole USD; preserve nonindexed income ranges and household-exemption columns.
-                        Published2025 cells verify indexing shape; final2026 table pending. MGI conservatively
-                        uses gross cash wages before retirement/health deductions, no outside income or
-                        gifts/assistance; contract does not carry all statutory MGI facts.
+                      derivation: >-
+                        Floor statutory amounts indexed by September CPI (324.800 / 274.310).
+                        Use wages after the §125 health election, before retirement deferrals.
+                        See docs/published-vs-law.md and https://github.com/yuorme/tax-visualizer/issues/736.
                   - status: available
                     value: 41
                     unit: USD/year
@@ -1586,9 +1576,9 @@ incomeTax:
               sources: [p669-nm-day-care-law, p4-w-nm-rc]
               vintage: "2025"
               basis: derived
-              # The Dec 16 catalog still lists 2025. Recheck the ceiling and line 11 care benefits with 2026 PIT-RC (#693).
+              # The Dec 16 catalog still lists 2025. Recheck the ceiling and line 11 care benefits with 2026 PIT-RC (#669).
               estimated: true
-              derivation: Carry the filed double-federal-minimum-wage ceiling pending the 2026 PIT-RC (https://github.com/yuorme/tax-visualizer/issues/693).
+              derivation: Carry the filed double-federal-minimum-wage ceiling pending the 2026 PIT-RC (https://github.com/yuorme/tax-visualizer/issues/669).
           child-age-exclusive:
             status: available
             value: 15
@@ -1789,8 +1779,8 @@ housingCredits:
         estimated: true
         derivation: >-
           Carry PIT-RC RC-7 Table 3 and lines 18a–18c into 2026. Assume a qualifying principal residence,
-          timely filing and no institutional stay. Recheck the annual instructions and wage basis
-          (https://github.com/yuorme/tax-visualizer/issues/914).
+          timely filing and no institutional stay. Recheck the annual instructions
+          (https://github.com/yuorme/tax-visualizer/issues/736).
       params:
         eligible-counties: [Bernalillo, Doña Ana, Los Alamos, Santa Fe]
         income-bands:

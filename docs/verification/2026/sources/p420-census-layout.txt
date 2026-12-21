@@ -1,0 +1,65 @@
+Title: 1
+URL: https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2025/SUB-EST2025.pdf
+Fetched: 2026-12-02
+SHA-256 of the original: f1d57a5742df4b8c48acba69458c46ff72340c6504f8ba519ec3d0f50cdebbf9
+Publication date modified: 2026-04-28
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+1
+SUB-EST2025: Subcounty Resident Population Estimates: April 1, 2020 to July 1, 2025
+File: 7/1/2025 Subcounty Population Estimates
+Source: U.S. Census Bureau, Population Division
+Release date: May 2026
+Sort order of observations: STATE, COUNTY, and COUSUB
+Data fields (in order of appearance):
+VARIABLE DESCRIPTION
+SUMLEV Geographic summary level
+STATE State FIPS code
+COUNTY County FIPS code
+PLACE Place FIPS code
+COUSUB Minor Civil Division FIPS code
+CONCIT Consolidated city FIPS code
+PRIMGEO_FLAG Primitive Geography Flag (1=Yes; 0=No)
+FUNCSTAT Functional Status Code
+NAME Area name
+STNAME State name
+ESTIMATESBASE2020 4/1/2020 resident population estimates base
+POPESTIMATE2020 7/1/2020 resident population estimate
+POPESTIMATE2021 7/1/2021 resident population estimate
+POPESTIMATE2022 7/1/2022 resident population estimate
+POPESTIMATE2023 7/1/2023 resident population estimate
+POPESTIMATE2024 7/1/2024 resident population estimate
+POPESTIMATE2025 7/1/2025 resident population estimate
+The key for SUMLEV is as follows:
+040 = State
+050 = County
+061 = Minor Civil Division
+071 = Minor Civil Division place part
+157 = County place part
+162 = Incorporated place
+170 = Consolidated city
+172 = Consolidated city -- place within consolidated city
+Notes: The Census Bureau has reviewed this data product to ensure appropriate access, use, and
+disclosure avoidance protection of the confidential source data used to produce this product (Data
+Management System (DMS) number: P-6000042 and P-7501659. Disclosure Review Board (DRB)
+approval number: CBDRB-FY25-0466).
+
+--- PDF page 2 of 2 ---
+
+2
+The estimates are based on the 2020 Census and reflect changes to the April 1, 2020 population due to
+the Count Question Resolution and Post-Census Group Quarters Review programs, geographic program
+revisions, and the application of disclosure avoidance to protect confidentiality. For population estimates
+methodology statements, see https://www.census.gov/programs-surveys/popest/technical-
+documentation/methodology.html. All geographic boundaries for the 2025 population estimates series
+are as of January 1, 2025.
+For functional status codes, see https://www.census.gov/library/reference/code-lists/functional-status-
+codes.html. For updates on Legal Boundary Change/Annexation Data,
+see https://www.census.gov/geographies/reference-files/time-series/geo/bas/annex.html. Additional
+information on these localities can be found in the Geographic Boundary Change Notes
+(see https://www.census.gov/programs-surveys/geography/technical-documentation/boundary-change-
+notes.html).

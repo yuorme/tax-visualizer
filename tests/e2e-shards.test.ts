@@ -432,6 +432,9 @@ test("an untimed spec gets the mean measured duration", () => {
 
 test("readE2eTimings validates positive numeric entries for measured specs", t => {
   const timings = readE2eTimings();
+  for (const spec of countryLinkSpecs) {
+    assert.ok(timings.has(spec), `Missing timing for ${spec}. Run npm run e2e:country-links -- timings`);
+  }
   for (const [spec, seconds] of timings) {
     assert.ok(Number.isFinite(seconds) && seconds > 0, `invalid timing for ${spec}`);
     assert.ok(

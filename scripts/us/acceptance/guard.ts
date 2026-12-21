@@ -52,6 +52,7 @@ const submittedDigests: Record<string, string> = {
   MO: "3f30113ef60e8c2341ba6cfae554d72d15b085427f28cd0fe2e8d5f7cfe240b0",
   MT: "8d75399bfed62389c7f97d65e0d9fa26ebf6e3c6eadd7792b427d0a5942a253f",
   ND: "48dccbf3505dc7d0f89a7e8fd95ede5486fed6cfeb82c196ba9a9eb88a59bc43",
+  NM: "f2a347a50a0a4254ca5c7e413dd965d808cde22c45b9b4e5aa67cbe478e90bd3",
   NV: "f2836baffa29f4d61094e300c36771d160cf8d3c565d71d67917c79ebf83340a",
   OR: "461e44b379ec6fe562763321366d2be95a6540501a5c797fd4ed6f0b1788f5e5",
   SD: "983d10cbb6cb6b6fd687c25d628a4af93a45b94c7486cef6da05bff69266b728",
@@ -407,6 +408,7 @@ const requiredCoverage: Record<string, Record<string, number>> = {
   NC: { equal: 123, exact: 31 },
   NE: { "<0.001": 31, "<0.01": 118, deep: 10, equal: 219, exact: 84 },
   NJ: { deep: 12, equal: 52, exact: 19 },
+  NM: { exact: 65, equal: 30 },
   NY: {
     "<0.0001": 6370,
     "<0.01": 1197,
@@ -697,7 +699,7 @@ export function guardedPreview(state: string, ctx: Context) {
   if (launch.acceptance.verifiedJurisdictions.includes(code)) guardLiveHolds(ctx, result);
   assert.deepEqual(result.blockers, status.launchBlockers);
   const holds = status.jurisdictions[code].blockers.filter(b => b.check !== "acceptance");
-  // A staged provider statement can resolve a live hold. Oregon's editor hold remains.
+  // Worksheet approval cannot clear the ME or OR editor holds.
   const pending = launch.acceptance.verifiedJurisdictions.includes(code)
     ? []
     : [
@@ -709,7 +711,19 @@ export function guardedPreview(state: string, ctx: Context) {
           profiles: ["every launch profile"],
         },
       ];
-  assert.deepEqual(result.status.blockers, [...pending, ...(state === "OR" ? holds : [])], code);
+  assert.deepEqual(result.status.blockers, [...pending, ...(state === "OR" || state === "ME" ? holds : [])], code);
+  if (state === "ME" || state === "OR") {
+    assert.equal(holds.length, 1, code);
+    assert.equal(holds[0].check, "editable-inputs", code);
+    assert.deepEqual(holds[0].issues, [state === "ME" ? 1052 : 906], code);
+    assert.equal(
+      holds[0].reason,
+      state === "ME"
+        ? "The care editor cannot split Maine expenses between regular and Star 5 providers (#1052)."
+        : "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).",
+      code,
+    );
+  }
   const keys = [...base.oracle.keys()].sort();
   assert.equal(keys.length, 30);
   assert.deepEqual(runs.map(r => r.id).sort(), keys);
@@ -725,13 +739,22 @@ export function guardedPreview(state: string, ctx: Context) {
     const run = runs.find(r => r.id === id);
     assert.ok(pe && hand && run, id);
     guardInput(sample, pe, true);
+    if (state === "ME" && filingUnit.meCareProviderExpenses)
+      for (const view of ["home", "column:US-MD"])
+        expectedHolds.push({
+          check: "editable-inputs",
+          profile: `${profile}/${tenure}`,
+          view,
+          path: "filingUnit.meCareProviderExpenses",
+          reason: "The care editor cannot split Maine expenses between regular and Star 5 providers (#1052).",
+        });
     if (state === "OR" && filingUnit.adults.some(a => a.grossAnnualWages > 0))
       expectedHolds.push({
         check: "editable-inputs",
         profile: `${profile}/${tenure}`,
         view: "home",
         path: "orWbfHours",
-        reason: "The US editor cannot enter Oregon WBF assessable hours or confirm flat reporting per worker (#1015).",
+        reason: "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).",
       });
     const control = scoreCase(sample, tables, { ...evidence, findings: [] });
     guardRun(run, hand, control, sample, tables, evidence);

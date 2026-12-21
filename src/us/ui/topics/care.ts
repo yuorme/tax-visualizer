@@ -251,6 +251,7 @@ export function applyCareDraft(unit: FilingUnit, draft: CareDraft, clearClaim = 
   if (clearClaim) {
     delete unit.dependentCare;
     delete unit.paScheduleDC;
+    delete unit.meCareProviderExpenses;
     return;
   }
 
@@ -286,11 +287,26 @@ export function applyCareDraft(unit: FilingUnit, draft: CareDraft, clearClaim = 
       );
     }
     delete unit.paScheduleDC;
+    delete unit.meCareProviderExpenses;
     unit.dependentCare = excluded === undefined ? { persons } : { persons, excludedDependentCareBenefits: excluded };
     return;
   }
 
   const persons = parseCarePersons(unit, draft.rows);
+  // The statement describes these particular bills, including who received care.
+  const saved = unit.dependentCare?.persons ?? [];
+  if (
+    unit.meCareProviderExpenses &&
+    (persons.length !== saved.length ||
+      persons.some(
+        (p, i) =>
+          p.personId !== saved[i].personId ||
+          p.ageAtCare !== saved[i].ageAtCare ||
+          !!p.incapableOfSelfCare !== !!saved[i].incapableOfSelfCare ||
+          JSON.stringify(p.netExpenses) !== JSON.stringify(saved[i].netExpenses),
+      ))
+  )
+    delete unit.meCareProviderExpenses;
   if (persons.length > 0 || excluded !== undefined || unit.dependentCare) {
     const updated: CareClaim = { ...unit.dependentCare, persons };
     if (excluded === undefined) delete updated.excludedDependentCareBenefits;
@@ -331,6 +347,21 @@ export function syncDependentCareWithFilingUnit(previous: FilingUnit, next: Fili
     }
   }
   const updated: CareClaim = { ...care, persons: updatedPersons };
+  if (
+    next.meCareProviderExpenses &&
+    (updatedPersons.length !== care.persons.length ||
+      updatedPersons.some((person, i) => {
+        const before = previous.dependents.find(d => d.id === person.personId);
+        const after = next.dependents.find(d => d.id === person.personId);
+        // Form 2441 residence can change at the first birthday even with the same service age.
+        return (
+          person !== care.persons[i] ||
+          before?.monthsInHome !== after?.monthsInHome ||
+          (person.residenceTestMet === undefined && (before?.age === 0) !== (after?.age === 0))
+        );
+      }))
+  )
+    delete next.meCareProviderExpenses;
   if (next.adults.length !== 2) delete updated.deemedEarningsMonths;
   if (updated.persons.length === 0 && !hasExtraCareFields(updated)) delete next.dependentCare;
   else next.dependentCare = updated;
