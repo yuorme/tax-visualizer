@@ -41,6 +41,7 @@ import {
   stateCreditRegistry,
 } from "../state/credits/index.ts";
 import { ndMarriageGap, ndMarriageWorksheet, ndMarriageWorksheetV2 } from "../state/credits/regions/mw/worksheets.ts";
+import { maineProviderTrials } from "../state/credits/regions/ne/maine-care.ts";
 import { marylandLocalTaxes } from "../state/credits/regions/sa/maryland-local.ts";
 import { careElectionOutcome, isSouthCentralCareGap } from "../state/credits/regions/sc/care-outcomes.ts";
 import { calculateFederalSubtraction } from "../state/federal-deduction/index.ts";
@@ -921,6 +922,30 @@ function priceElection(inputs: Inputs, recordMinimum?: (score: number) => void):
   };
   const initial = bestElection(electionInputs);
   const { winner, gaps } = initial;
+  if (
+    inputs.data.jurisdiction === "US-ME" &&
+    !inputs.scenario.filingUnit.meCareProviderExpenses &&
+    gaps.length &&
+    gaps.every(g => g.path === "me-child-dependent-care")
+  ) {
+    // A larger credit can reduce the federal SALT deduction enough to cross a
+    // tax table boundary. Compare elected totals even for intermediate splits.
+    let regular: ScoredElection | undefined;
+    let low = Infinity;
+    let high = -Infinity;
+    for (const credit of maineProviderTrials()) {
+      const priced = bestElection({
+        ...electionInputs,
+        creditRegistry: { ...stateCreditRegistry, "me-child-dependent-care": credit },
+      });
+      if (priced.gaps.length || !priced.winner) return { status: "incomplete", gaps };
+      regular ??= priced.winner;
+      low = Math.min(low, priced.winner.score);
+      high = Math.max(high, priced.winner.score);
+      if (decimalSum(high, -low) > materiality.annualTaxUsd) return { status: "incomplete", gaps };
+    }
+    if (regular) return { status: "complete", value: regular };
+  }
   if (
     gaps.length &&
     gaps.every(g =>

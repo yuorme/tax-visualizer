@@ -26,6 +26,7 @@ import {
 import { launchInputPaths } from "../../../src/us/publication/inputs.ts";
 import { loadProfiles, loadStatus } from "../../../src/us/publication/load.ts";
 import { jurisdictionStatus } from "../../../src/us/publication/status.ts";
+import { applyCareDraft, careDraftFromScenario } from "../../../src/us/ui/topics/care.ts";
 import { filed } from "../p841/support.ts";
 
 const data = loadYear(2026);
@@ -145,14 +146,14 @@ test("the status file lists all 51 jurisdictions, links every blocker and record
   for (const blocker of [...status.launchBlockers, ...Object.values(status.jurisdictions).flatMap(j => j.blockers)])
     assert.ok(blocker.issues.length, `${blocker.check} ${blocker.path} links no issue`);
   assert.equal(launch.acceptance.issue, 736);
-  const approved =
-    "AK AR AZ CA CO CT DE FL GA HI IA ID IL IN KS KY LA MA MD MI MN MO MS MT NC ND NE NJ NV NY RI SC SD TN TX UT VA VT WA WV WY"
+  const verified =
+    "AK AL AR AZ CA CO CT DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NJ NV NY RI SC SD TN TX UT VA VT WA WV WY"
       .split(" ")
       .map(state => `US-${state}`);
-  assert.deepEqual([...launch.acceptance.verifiedJurisdictions].sort(), approved);
+  assert.deepEqual([...launch.acceptance.verifiedJurisdictions].sort(), verified);
   assert.deepEqual(
     jurisdictionSchema.options.filter(code => status.jurisdictions[code].status === "published").sort(),
-    approved,
+    verified.filter(code => code !== "US-ME"),
   );
   for (const code of jurisdictionSchema.options)
     assert.deepEqual(
@@ -370,13 +371,66 @@ test("the income election's gaps are kept, and a line waiting for it names the e
   for (const gap of local) assert.deepEqual(citedIssues(gap.reason), [794]);
 });
 
-test("the care profiles reach the engine with their care records", () => {
-  const scenario = profileScenario(profile("hoh-child-care"), "owner", "US-ME");
-  assert.ok(scenario.filingUnit.dependentCare?.persons.length);
-  // Maine's credit needs the Star 5 provider split (#700), so both care profiles stop there, home and column.
-  const check = checkJurisdiction(data, only(["hoh-child-care", "mfj-child-care"]), "US-ME");
+test("ME provider statements price both views but the care editor cannot reproduce them (#1052)", () => {
+  const held = status.jurisdictions["US-ME"];
+  assert.equal(held.status, "withheld");
+  assert.equal(held.blockers.length, 1);
+  const [blocker] = held.blockers;
+  assert.equal(blocker.check, "editable-inputs");
+  assert.equal(blocker.path, "filingUnit.meCareProviderExpenses");
+  assert.deepEqual(blocker.issues, [1052]);
+  const profiles = ["hoh-child-care/owner", "hoh-child-care/renter", "mfj-child-care/owner", "mfj-child-care/renter"];
+  assert.deepEqual(blocker.profiles, profiles);
+  assert.deepEqual(
+    checkJurisdiction(data, launch, "US-ME").findings,
+    profiles.flatMap(profile =>
+      ["home", "column:US-MD"].map(view => ({
+        profile,
+        view,
+        check: "editable-inputs",
+        path: blocker.path,
+        reason: blocker.reason,
+      })),
+    ),
+  );
+  for (const [id, regular] of [
+    ["hoh-child-care", 6000],
+    ["mfj-child-care", 12000],
+  ] as const) {
+    const care = profile(id);
+    for (const tenure of care.tenures) {
+      for (const home of ["US-ME", "US-MD"] as const) {
+        const scenario = profileScenario(care, tenure, home, "US-ME");
+        const { filingUnit } = scenario;
+        assert.ok(filingUnit.dependentCare?.persons.length);
+        assert.deepEqual(filingUnit.meCareProviderExpenses, { regular, star5: 0 });
+        assert.deepEqual(filingUnit.meAdultCareExpenses, []);
+        const result = () => {
+          const jurisdictions = data.jurisdictions.filter(j => j.jurisdiction === home || j.jurisdiction === "US-ME");
+          const me = calculateHousehold(scenario, { ...data, jurisdictions }).results.find(
+            r => r.jurisdiction === "US-ME",
+          );
+          assert.ok(me);
+          return me.tax;
+        };
+        assert.equal(result().status, "complete");
+        delete filingUnit.meCareProviderExpenses;
+        delete filingUnit.meAdultCareExpenses;
+        applyCareDraft(filingUnit, careDraftFromScenario(filingUnit));
+        const edited = result();
+        assert.equal(edited.status, "incomplete");
+        assert.equal(edited.netYearlyTax, null);
+      }
+    }
+  }
+  const missing = structuredClone(only(["hoh-child-care", "mfj-child-care"]));
+  for (const p of missing.profiles) p.caseFacts = p.caseFacts?.filter(f => f.jurisdiction !== "US-ME");
+  const check = checkJurisdiction(data, missing, "US-ME");
   const care = check.findings.filter(f => f.path === "me-child-dependent-care");
-  assert.equal(new Set(care.map(f => `${f.profile} ${f.view}`)).size, 8);
+  const pairs = profiles.flatMap(p => [`${p} home`, `${p} column:US-MD`]);
+  assert.equal(check.findings.length, 12);
+  assert.equal(care.length, 12);
+  assert.deepEqual(care.map(f => `${f.profile} ${f.view}`).sort(), [...pairs, ...pairs.slice(0, 4)].sort());
   assert.ok(care.every(f => citedIssues(f.reason).includes(700)));
 });
 

@@ -1,0 +1,47 @@
+New Mexico Taxation and Revenue Department, PIT-RC follow-up
+Checked 2026-12-20. SHA-256 values below are for the original responses.
+
+Forms URL: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/GetWidgetFiles?widgetId=4731c27f-b5d0-4727-ae71-50a3d982c739&rootFolderId=c4bd3ee6-7ed3-411c-927f-ff9901df7cd2&accountGUID=34821a9573ca43e7b06dfad20f5183fd&folderId=288c2306-33d5-4471-b79b-73d07aaea840
+JSON: 6ff32fae7eae5ba7ed1bc6ae7cbcfa67d3db658edc779de283ce77701844d54f
+32 files, no title containing 2026. Re-downloaded 2025 PIT-RC, its instructions,
+PIT-CG and PIT-Childcare. All four match the hashes in p736-nm-catalog.txt.
+The October 2026 FYI-109 at https://realfile.tax.newmexico.gov/FYI-109.pdf
+also matches that file. RC-4 addresses wages, medical payments and plan
+distributions. The cafeteria-plan reference on RC-8 addresses care expenses.
+
+FAQ: https://www.tax.newmexico.gov/individuals/personal-income-tax-information-overview/
+HTML: d205ee3db4108e3d887e8399ce92df7bbb61c1f36221a668b3ab642c2dcf7e08
+The low-income comprehensive rebate answer still describes household income
+and compensation irrespective of taxability. It gives no salary election example.
+The 3.3.1.10 NMAC PDF matches the 2026-12-19 hash in p736-nm-mgi.txt.
+
+Rulings URL pattern: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/GetWidgetFiles?widgetId=5e9e105f-f1a6-4c2e-825f-9ce2c9d55e3f&rootFolderId=69bf9c97-04f7-4383-803c-83122c9d2f0a&accountGUID=34821a9573ca43e7b06dfad20f5183fd&folderId={folderId}
+Subject | folderId | PDF count | JSON
+200 Personal Income Tax | 0f29ae91-41aa-46af-bb4a-7d2288151577 | 13 | de951c63338b8843d180363749ae3cbb4b66b6fde7fcdd7b969575b494475488
+256 Modified Gross Income | 767393d6-1614-43ab-b921-eb9356cae7cd | 0 | b0aa96041d3d2c7c1d58d538c06074b7447bc616f8952f8f8a1c5d819d2b39b1
+260 Low Income Comprehensive Tax Rebate | 90a28ddb-435e-46c4-acb7-99afc57e8ab4 | 1 | 5ecd76ee0630d615899553ccd1669f095fce002284f0d118176b536ef96f3d22
+262 Property Tax Rebate | e05e141b-3189-46f8-b7f9-f6085cac255c | 1 | db84432e95ab48b2e2b9be482937cdf07a1ce0d64de8580169d2342adf5ceb61
+
+Searched the text of every PDF in those four folders with unpdf, joining pages
+with spaces and matching /section 125|PIT.RC|cafeteria|premiums?|modified gross income|salary reduction/i.
+Only "modified gross income" matched, in 260-93-01 (household aggregation
+and separate child claims) and 262-99-01 (county reimbursement).
+This search cannot determine the treatment of an employee health election.
+
+PDF URL pattern: https://klvg4oyd4j.execute-api.us-west-2.amazonaws.com/prod/PublicFiles/34821a9573ca43e7b06dfad20f5183fd/{fileId}/{name}
+name | fileId | PDF
+200-00-01.pdf | b074213e-4d0a-44e3-bfdc-c46f3be2a568 | 0507bdc0f0c0e25ad06dd3dba8a1ba88f21410c94df7fd564ff6b61524adfd7a
+200-01-01.pdf | 164b615b-7c4a-40e6-86d3-04d592d4355f | 76e62c86f2e33ce7ae960374c67db914037f463a51c8786fad0b5c0cb29f05a8
+200-11-01.pdf | 083487b1-4735-4d68-8600-ebc9d30f5bc8 | e010647cd61eaab2d7d52f0fc2c005827818bc37afb0fa322723658cd1bad595
+200-23-1.pdf | dadd89a0-5e69-46db-ae5b-fb5903a24fcb | c311805493aa30b803fb2b5e8e422d10bf9e2e0004d56cc7fd68425e766bd3f1
+200-93-01.pdf | d7fba705-cea0-41d7-b9b9-b8e605ec0db0 | 3615f49ce9f54e7839ca97db110a1227c6521a877a4be4dcb0eba28b62e0d590
+200-93-02.pdf | 923cd817-f216-4fca-a59f-72eba518f6a0 | 9670e0e3abd4a954bf1dd6397ffdd99efc733f631f78af2a98a830d79bc53370
+200-93-03.pdf | c91180f2-17e5-4a02-bb77-5b737ccae723 | c627d55b292d381b410be4c7eb5eea2895b276c63471b9951d5b179d62198b5f
+200-94-01.pdf | 50f85d11-c3fc-4d77-bdd6-d10918ab85d5 | 114ae4a2a804341cd731bf5a81d0a57457a6460444b28c1ed2e9e58826333842
+200-95-01.pdf | c73d8f4b-381d-49a0-a2f4-73819dbb7b94 | b7c932326a8478d1de4494b25cb5d2bb538411dbad1536f4f619c5e154d9312f
+200-97-01.pdf | b7e7019c-4f55-4c96-9e09-c0ce4868c939 | 6b676c2937c2f2c48c7ac7b70d0d1d93da52a3588eac1b3902e6f0fb5b9621d5
+200-98-01.pdf | e5124807-a8d1-4896-8944-3a92667432d6 | 183ca2710f3d6aaa3d3b2091e0c46f65a61ba4f7528155ba20fba786716fc792
+200-99-01.pdf | 59572d45-9f80-48d7-9536-ea6f8b4beb67 | aff302b1b0d06b21ed441df716cc513ba3c03559bea2ac1e27388079221185b5
+200-99-02.pdf | ac214cbc-fe14-401e-8871-f6cde8030875 | 7ab69e4dd95a6dcbd124aa071f8b9adce5276d79a085ca1edd76d674bdee7fd2
+260-93-01.pdf | 8f7b4b0e-c424-415a-b8b0-f9015e320603 | 3164a7b14e2ef96c75a825521fd6ef4e7b0032b3d400a745e84de5672f84670a
+262-99-01.pdf | 07073fa0-a514-44f5-8c80-6e0655eaf2a5 | c9977f098e1404b1d80f8921c990d32fc4d4d2d43ebdd5a1a452bb2594c43281
