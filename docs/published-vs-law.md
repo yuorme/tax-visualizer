@@ -57,8 +57,8 @@ individual is `$16,100` and the additional standard deduction under IRC §63(f) 
 65 or older is `$2,050`, giving a filing threshold of **$18,150**.
 
 **The published guidance.** For a nondependent single senior with wages only, [Chart A][us-p4012] adds
-$3,700 to $16,100, overshooting the [IRC §6012][filing] threshold by $1,650. The [draft IRS filing
-instructions][chart] give $18,150.
+$3,700 to $16,100, overshooting the [IRC §6012][filing] ([original][filing-orig]) threshold by $1,650.
+The [draft IRS filing instructions][chart] give $18,150.
 
 **Household impact.** Such a filer with wages from `$18,150` through `$19,799` would appear exempt
 from filing under Chart A. In states such as Maryland (Md. Code, Tax–General §§10-805 and 10-809) that eliminate
@@ -114,12 +114,13 @@ is $798 under the statute and $0 under the worksheet.
 The December 2026 Schedule M1MT subtracts regular tax *before* nonrefundable credits from tentative AMT, whereas the
 statute defines regular tax *after* nonrefundable credits.
 
-**The law.** [Minn. Stat. §290.091, subd. 2(d)][mn-amt-law] defines regular tax for AMT purposes after
-subtracting nonrefundable credits (including the Schedule M1MA marriage credit).
+**The law.** [Minn. Stat. §290.091, subd. 2(d)][mn-amt-law] ([original][mn-amt-law-orig]) defines
+regular tax for AMT purposes after subtracting nonrefundable credits (including the Schedule M1MA marriage
+credit).
 
-**The published guidance.** The [December 2026 Schedule M1MT][mn-m1mt] retains the draft's line 28 entry,
-"Tax from the table (from line 10 of Form M1)" — regular tax before nonrefundable credits — and line 29 charges
-`max(0, line 27 − line 28)`.
+**The published guidance.** The [December 2026 Schedule M1MT][mn-m1mt] ([original][mn-m1mt-orig]) retains
+the draft's line 28 entry, "Tax from the table (from line 10 of Form M1)" — regular tax before
+nonrefundable credits — and line 29 charges `max(0, line 27 − line 28)`.
 
 **Household impact.** For a joint couple earning `$175,000` and `$125,000` with eight dependents (`$228,668`
 taxable, `$15,213` regular tax, `$16,202` tentative AMT, `$527` M1MA marriage credit), M1MT gives `$989`
@@ -138,9 +139,9 @@ incorporates paragraph (a). For a child under one at year-end, the parent may el
 to the lesser of taxpayer earnings and the $3,000 one-person limit. IRC §21(d)'s earned income limit
 does not apply to that amount.
 
-**The published guidance.** The [December 2026 Schedule M1CD][mn-m1cd] (pp. 4–5) requires actual expenses
-for nonoperators. It retains the draft's trigger for the birth-year worksheet. Newborn expenses or
-either parent's earnings must be below $3,000.
+**The published guidance.** The [December 2026 Schedule M1CD][mn-m1cd] ([original][mn-m1cd-orig], pp. 4–5)
+requires actual expenses for nonoperators. It retains the draft's trigger for the birth-year worksheet.
+Newborn expenses or either parent's earnings must be below $3,000.
 
 **Household impact.** Joint filers earn $49,000 and $4,000 and pay $3,000 for the newborn and $2,500
 for an older child. The ordinary lines cap expenses at the lower earner's $4,000 for an $800 credit.
@@ -399,7 +400,7 @@ statute grants **$1,000** (`$300 + $700`), whereas the form's unqualified line-4
 The 2022 Finance Québec bulletin specifies rounding the annual Senior Assistance taper rate *down* to `0.01`
 percentage point, which gives `5.30%` for 2024, but all final 2024 publications use `5.31%`.
 
-**The law.** [Taxation Act §1029.8.61.104][qc-law] requires truncation.
+**The law.** [Taxation Act §1029.8.61.104][qc-law] ([original][qc-law-orig]) requires truncation.
 
 **The earlier bulletin formula.** [Information Bulletin 2022-7][qc-b22] (December 8, 2022, s. 1, p. 4) introduces
 annual revaluation of the reduction rate as `100 × 4,000 / (119,350 − coupleThreshold)`, **rounded down** to
@@ -571,7 +572,8 @@ See [evidence-mb-phase2.md][mb-p2] and [196-history/MB.md][mb-196].
 These comparisons need additional evidence before they can be classified as conflicts with the law.
 
 - **Minnesota, 2026 — qualifying-person ceiling.** As above, a parent operates a licensed family day care
-  home and the newborn is enrolled there. [M1CD][mn-m1cd] lines 1 and 28 count qualifying people.
+  home and the newborn is enrolled there. [M1CD][mn-m1cd] ([original][mn-m1cd-orig]) lines 1 and 28 count
+  qualifying people.
   Table 2, column (d) mentions paying for two people without making that the only route to $6,000.
   Joint parents earn $50,000 and $4,000, exclude $3,000 of care benefits and elect $3,000 of deemed
   newborn expenses. They pay nothing for a qualifying eight-year-old. Restricting the ceiling to one
@@ -588,16 +590,17 @@ These comparisons need additional evidence before they can be classified as conf
 - **Maryland, 2025 — State and Anne Arundel tax table misprinted upper bound** ([p612-md-va-gaps.md][md-p612],
   [2025 tables][md-tables]): both tables print `35,950` to `21,000` (instead of `36,000`) while printing the
   correct midpoint tax (`$1,656` state, `$971` Anne Arundel); check whether the final 2026 booklet fixes it.
-- **Minnesota, 2026 — cumulative bracket bases.** The [final M1 instructions, p. 39][mn-book] retain
-  the cent-rounded bases documented in [p6c-mw.md][mn-p6c] and [p6b.md][us-p6b]
-  (`$1,782.09` single vs `$1,782.085`; `$23,789.82` joint vs `$23,789.815`), shifting rounded whole-dollar tax
-  by `$1` at half-dollar ties (`$5,649` vs `$5,648` at `$90,169` single; `$23,877` vs `$23,876` and `$545` vs
-  $544 marriage credit at $338,810 joint). The final separate schedule corrects the draft's $96,470 to $96,740.
+- **Minnesota, 2026 — cumulative bracket bases.** The [final M1 instructions, p. 39][mn-book]
+  ([original][mn-book-orig]) retain the cent-rounded bases documented in [p6c-mw.md][mn-p6c] and
+  [p6b.md][us-p6b] (`$1,782.09` single vs `$1,782.085`; `$23,789.82` joint vs `$23,789.815`), shifting
+  rounded whole-dollar tax by `$1` at half-dollar ties (`$5,649` vs `$5,648` at `$90,169` single; `$23,877`
+  vs `$23,876` and `$545` vs $544 marriage credit at $338,810 joint). The final separate schedule corrects
+  the draft's $96,470 to $96,740.
 - **Ohio, 2026 — motor fuel tax holiday.** The [October 2 release][oh-gas] printed 0.0001 cent per gallon.
   The [model][oh-note] uses $0.0001 (0.01 cent).
-- **Oregon Kids Credit — 2025 booklet, corrected January 2026.** [Oregon DOR's errata][or-fix] (p. 2)
-  document the correction. The original misprint is missing from the [archived evidence][or-p6a]
-  ([p6c-w.md][or-p6c]).
+- **Oregon Kids Credit — 2025 booklet, corrected January 2026.** [Oregon DOR's errata][or-fix]
+  ([original][or-fix-orig], p. 2) document the correction. The original misprint is missing from the
+  [archived evidence][or-p6a] ([p6c-w.md][or-p6c]).
 - **Canada (Federal), 2019–2025 — OAS Allowance commencement wording and 2024 indexation column**
   ([203-history/FED.md][fed-203]): Service Canada's web page says Allowance starts the month a person turns 60,
   while Form ISP3008A p. 1 and OAS Act s. 23(1)–(2) say the month *after* turning 60; separately, the 2024
@@ -674,11 +677,15 @@ recorded before the December 20, 2026 statute-over-worksheets policy. Documented
 [md-tables]: verification/2026/sources/p4-sa-fix-md-complete-tables.txt
 [md-p612]: verification/2026/us/p612-md-va-gaps.md
 [md-p671]: verification/2026/us/p671.md
-[mn-amt-law]: https://www.revisor.mn.gov/statutes/2026/cite/290.091#stat.290.091.2
-[mn-m1mt]: https://www.revenue.state.mn.us/sites/default/files/2026-12/m1mt-26.pdf
+[mn-amt-law]: verification/2026/sources/p1069-mn-290-091.txt
+[mn-amt-law-orig]: https://www.revisor.mn.gov/statutes/2026/cite/290.091#stat.290.091.2
+[mn-m1mt]: verification/2026/sources/p1069-mn-m1mt.txt
+[mn-m1mt-orig]: https://www.revenue.state.mn.us/sites/default/files/2026-12/m1mt-26.pdf
 [mn-care-law]: verification/2026/sources/p669-mn-care-law.txt
-[mn-m1cd]: https://www.revenue.state.mn.us/sites/default/files/2026-12/m1cd-26.pdf#page=4
-[mn-book]: https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_1.pdf#page=39
+[mn-m1cd]: verification/2026/sources/p1069-mn-m1cd.txt
+[mn-m1cd-orig]: https://www.revenue.state.mn.us/sites/default/files/2026-12/m1cd-26.pdf#page=4
+[mn-book]: verification/2026/sources/p1069-mn-m1-instructions.txt
+[mn-book-orig]: https://www.revenue.state.mn.us/sites/default/files/2026-12/m1-inst-26_1.pdf#page=39
 [mn-p692]: verification/2026/us/p692-midwest-care.md
 [mn-p6c]: verification/2026/us/p6c-mw.md
 [us-p6b]: verification/2026/us/p6b.md
@@ -797,7 +804,8 @@ recorded before the December 20, 2026 statute-over-worksheets policy. Documented
 [pr726]: https://github.com/yuorme/tax-visualizer/pull/726
 [pr740]: https://github.com/yuorme/tax-visualizer/pull/740
 [pr802]: https://github.com/yuorme/tax-visualizer/pull/802
-[filing]: https://uscode.house.gov/us/usc/119-124/t26/s6012/
+[filing]: verification/2026/sources/p1069-fed-usc-6012.txt
+[filing-orig]: https://uscode.house.gov/us/usc/119-124/t26/s6012/
 [i1061]: https://github.com/yuorme/tax-visualizer/issues/1061
 [i1062]: https://github.com/yuorme/tax-visualizer/issues/1062
 [i1063]: https://github.com/yuorme/tax-visualizer/issues/1063
@@ -816,5 +824,7 @@ recorded before the December 20, 2026 statute-over-worksheets policy. Documented
 [i909]: https://github.com/yuorme/tax-visualizer/issues/909
 [decision]: https://github.com/yuorme/tax-visualizer/pull/657#issuecomment-7448008267
 [qc-amendment]: verification/22-property-tax-relief/sources/gap-quebec-grant-2021-cap-amendment.txt
-[qc-law]: https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/gaz_entiere/2346-A.pdf#page=53
-[or-fix]: https://www.oregon.gov/dor/programs/individuals/Documents/Errata%20for%20Full-Year%20Printed%20Booklet%2001-29-2026%20accessible.pdf
+[qc-law]: verification/2024/sources/1069-qc-taxation-act-1029-8-61-104.txt
+[qc-law-orig]: https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/gaz_entiere/2346-A.pdf#page=53
+[or-fix]: verification/2026/sources/p1069-or-2025-booklet-errata.txt
+[or-fix-orig]: https://www.oregon.gov/dor/programs/individuals/Documents/Errata%20for%20Full-Year%20Printed%20Booklet%2001-29-2026%20accessible.pdf
