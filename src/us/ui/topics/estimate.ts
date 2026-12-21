@@ -3,6 +3,7 @@ import type { Evidence, Jurisdiction, ResolvedInput } from "../../contracts/valu
 import type { UsYearData } from "../../data/schema.ts";
 import { socialSecurityMaxTaxableRate } from "../../engine/federal/seniors.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../engine/household.ts";
+import { maineProviderLimits } from "../../engine/state/credits/regions/ne/maine-care.ts";
 
 export interface EstimateRequest {
   scenario: UsScenario;
@@ -34,11 +35,53 @@ export function federalTopicLimits(federal: UsYearData["federal"]): FederalTopic
   };
 }
 
-/** One P8b call resolves shared quantities from home and applies the relevant overrides to each column. */
+function maineCareQuestion(scenario: UsScenario, data: UsYearData, me?: HouseholdJurisdictionResult) {
+  const unit = scenario.filingUnit;
+  if (!me || (!unit.dependentCare?.persons.length && !unit.paScheduleDC)) return;
+  const providerGap = (result?: HouseholdJurisdictionResult) =>
+    result?.incomeTax.status === "incomplete" && result.incomeTax.gaps.some(g => g.path === "me-child-dependent-care");
+  // Recheck an answered question without its statement. A paid credit by itself
+  // doesn't tell us whether changing providers can still affect the total.
+  if (unit.meCareProviderExpenses) {
+    const filingUnit = { ...unit };
+    delete filingUnit.meCareProviderExpenses;
+    const jurisdictions = data.jurisdictions.filter(
+      j => j.jurisdiction === scenario.home || j.jurisdiction === "US-ME",
+    );
+    const without = calculateHousehold({ ...scenario, filingUnit }, { ...data, jurisdictions }).results.find(
+      r => r.jurisdiction === "US-ME",
+    );
+    // An older link can contain a split for bills that no longer qualify.
+    // Discard it only when it blocks reconciliation and no answer is needed.
+    if (providerGap(me) && without?.incomeTax.status === "complete") return { replacement: without };
+    me = without;
+  }
+  if (!providerGap(me)) return;
+  const credits = data.jurisdictions.find(j => j.jurisdiction === "US-ME")?.incomeTax.credits;
+  const federal = data.federal.incomeTax;
+  if (credits?.status !== "available" || federal.status !== "available") return;
+  const stateRule = credits.programs.find(
+    p => p.program === "me-child-dependent-care" && p.filingStatuses.includes(unit.filingStatus),
+  );
+  const federalRule = federal.programs.find(
+    p => p.program === "us-federal-child-dependent-care-credit-v1" && p.filingStatuses.includes(unit.filingStatus),
+  );
+  if (stateRule && federalRule) return { limits: maineProviderLimits(unit, federalRule.params, stateRule.params) };
+}
+
+/** Resolve shared quantities from home and apply the relevant overrides to each column. */
 export function topicEstimate({ scenario, destination, chartMembers = [] }: EstimateRequest, data: UsYearData) {
   const requested = new Set([scenario.home, destination, ...chartMembers]);
   const jurisdictions = data.jurisdictions.filter(j => requested.has(j.jurisdiction));
-  const { quantities, results } = calculateHousehold(scenario, { ...data, jurisdictions });
+  const { quantities, results: original } = calculateHousehold(scenario, { ...data, jurisdictions });
+  const me = maineCareQuestion(
+    scenario,
+    data,
+    original.find(
+      r => r.jurisdiction === "US-ME" && (r.jurisdiction === scenario.home || r.jurisdiction === destination),
+    ),
+  );
+  const results = me?.replacement ? original.map(r => (r.jurisdiction === "US-ME" ? me.replacement : r)) : original;
   const home = results.find(r => r.jurisdiction === scenario.home);
   const away = results.find(r => r.jurisdiction === destination);
   // Ask for the next unresolved fact. Keep a granted claim editable, including
@@ -119,6 +162,8 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
     home: column(home),
     destination: column(away),
     okRelief,
+    meCare: me?.limits,
+    clearStaleMeCare: !!me?.replacement,
     chart: chartMembers.map(jurisdiction => {
       const tax = results.find(r => r.jurisdiction === jurisdiction)?.tax;
       return { jurisdiction, total: tax?.netYearlyTax ?? null, subtotal: tax?.knownTaxSubtotal ?? null };
