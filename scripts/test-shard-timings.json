@@ -241,6 +241,7 @@
   "tests/us/p730/retirement-care.test.ts": 45.6,
   "tests/us/p731/mississippi-hoh-coverage.test.ts": 35.6,
   "tests/us/p731/mississippi-hoh.test.ts": 52.4,
+  "tests/us/p732/dp8.test.ts": 63.6,
   "tests/us/p733/dc-care.test.ts": 33.5,
   "tests/us/p734/budget.test.ts": 48.3,
   "tests/us/p736/acceptance.test.ts": 261.5,
