@@ -76,6 +76,9 @@ export function topicEditor(root: HTMLElement, update: () => void) {
   let typing = "";
   let lastScenario: UsScenario;
   let lastEstimate: TopicEstimate | undefined;
+  // Keep conditional inputs mounted between keystrokes and the worker's reply.
+  const noOkRelief: TopicEstimate["okRelief"] = { gaps: [], sales: false, property: false };
+  let okRelief = noOkRelief;
   let federalLimits: FederalTopicLimits = {};
   let dcCareAgeLimit: number | undefined;
   const pending = new Map<string, string>();
@@ -747,6 +750,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     }
     lastYear = s.year;
     if (estimate) {
+      okRelief = estimate.okRelief;
       federalLimits = estimate.federalLimits;
       dcCareAgeLimit = estimate.dcCareAgeLimit;
     }
@@ -774,7 +778,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     if (container.firstElementChild instanceof HTMLElement && container.firstElementChild.dataset.careMode) {
       container.replaceChildren();
     }
-    const fields = fieldsFor(view.topic, s, view, estimate, tenureDefault);
+    const fields = fieldsFor(view.topic, s, view, estimate, tenureDefault, okRelief);
     renderFields(container, fields, advanced, estimate);
   }
 
@@ -823,6 +827,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       clearCareClaim = false;
       typing = "";
       lastHome = undefined;
+      okRelief = noOkRelief;
       lastUnit = undefined;
     },
     setHome(s: UsScenario) {

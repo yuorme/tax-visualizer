@@ -344,6 +344,7 @@ export function fieldsFor(
   view: TopicView,
   estimate?: TopicEstimate,
   defaultTenure = false,
+  okRelief = estimate?.okRelief,
 ) {
   const fields: TopicField[] = [];
   const q = estimate?.quantities;
@@ -631,6 +632,98 @@ export function fieldsFor(
       }
     }
     return fields;
+  }
+  // Without an estimate, applyTopicPending needs all bindings to write the
+  // edited values. In the editor, keep saved answers available for correction.
+  if ((topic === "Household" || topic === "Retirement") && (s.home === "US-OK" || view.destination === "US-OK")) {
+    const unit = s.filingUnit;
+    const needed = (path: string) => !okRelief || okRelief.gaps.includes(path);
+    const receipts = needed("okEitcReceived") || okRelief?.sales || okRelief?.property;
+    const example = assumedSeniorResidence(s, "US-OK");
+    if (needed("okSalesClaim") || okRelief?.sales || unit.okSalesClaim)
+      choice(
+        "okSalesClaim",
+        "Oklahoma 538-S eligibility",
+        unit.okSalesClaim,
+        example && okRelief?.sales ? "Ordinary claim" : "Unconfirmed",
+        [
+          ["ordinary", "Ordinary claim"],
+          ["disability", "Qualifying disability"],
+          ["excluded", "No claim"],
+        ],
+        v => setOptional(unit, "okSalesClaim", (v as typeof unit.okSalesClaim) || undefined),
+        "Confirm a timely 538-S claim for full-year residents. Exclude claims paid by DHS and households with TANF or another disqualification. Blindness alone does not establish a qualifying disability.",
+        true,
+      );
+    for (const [i, dependent] of unit.dependents.entries())
+      if (needed("okSalesResident") || okRelief?.sales || dependent.okSalesResident !== undefined)
+        choice(
+          `okSalesResident-${i + 1}`,
+          `Dependent ${i + 1} Oklahoma full-year residence`,
+          dependent.okSalesResident?.toString(),
+          "Unconfirmed",
+          [
+            ["true", "Yes"],
+            ["false", "No"],
+          ],
+          v => setOptional(dependent, "okSalesResident", v === "" ? undefined : v === "true"),
+          "For 538-S only, confirm Oklahoma domicile all year or since birth. Confirm domicile separately for part-year or absent household members. A full year in the home or a newborn living there counts unless overridden. A federal claim and eligible SSN are also required.",
+          true,
+        );
+    if (s.tenure === "owner" && (needed("okPropertyClaim") || okRelief?.property || unit.okPropertyClaim))
+      choice(
+        "okPropertyClaim",
+        "Oklahoma 538-H eligibility",
+        unit.okPropertyClaim,
+        example && okRelief?.property ? "Qualifying owner" : "Unconfirmed",
+        [
+          ["eligible", "Qualifying owner"],
+          ["excluded", "Does not qualify"],
+        ],
+        v => setOptional(unit, "okPropertyClaim", (v as typeof unit.okPropertyClaim) || undefined),
+        "Form 538-H requires an owner who maintained the home and met the age or full-year total disability test. Use your paid homestead bill before this refund.",
+        true,
+      );
+    function receipt(
+      id: string,
+      label: string,
+      value: number | undefined,
+      write: (amount?: number) => void,
+      hint: string,
+    ) {
+      fields.push({
+        id,
+        label,
+        hint,
+        alwaysEditable: true,
+        entered: value !== undefined,
+        entry: value === undefined ? "" : formatCents(value),
+        effective: "",
+        emptyOrigin: example && (okRelief?.sales || okRelief?.property) ? "Default" : "Unknown",
+        set: raw => write(raw ? parseCents(raw, label, id) : undefined),
+      });
+    }
+    if (needed("okOtherReceipts") || unit.okOtherReceipts !== undefined || receipts)
+      receipt(
+        "okOtherReceipts",
+        "Oklahoma other receipts (USD)",
+        unit.okOtherReceipts,
+        v => setOptional(unit, "okOtherReceipts", v),
+        "Enter zero if none. Include untaxed pension payments, other residents’ income and other receipts on Forms 538-S and 538-H. Wages, benefits, taxable pensions and earned income credits are included separately.",
+      );
+    for (const key of ["federal", "oklahoma"] as const)
+      if (receipts || unit.okEitcReceived?.[key] !== undefined)
+        receipt(
+          `okReceived-${key}`,
+          `${key === "federal" ? "Federal" : "Oklahoma"} EITC received (USD)`,
+          unit.okEitcReceived?.[key],
+          v => {
+            unit.okEitcReceived ??= {};
+            setOptional(unit.okEitcReceived, key, v);
+            if (!Object.keys(unit.okEitcReceived).length) delete unit.okEitcReceived;
+          },
+          "For Oklahoma Forms 538-S and 538-H, enter the earned income credit actually received during the year, including cents. Enter zero if none. This year’s tax return may show a different credit.",
+        );
   }
   const michigan = s.home === "US-MI" || view.destination === "US-MI";
   if (topic === "Household") {
@@ -2068,74 +2161,6 @@ export function fieldsFor(
         v => setOptional(unit, "laOtherFamilyIncome", v),
         "For adapted homes, add family income beyond taxable wages, taxable pensions and gross benefits, including receipts of other family members. Enter zero if none.",
       );
-    }
-    if (s.home === "US-OK" || view.destination === "US-OK") {
-      const example = assumedSeniorResidence(s, "US-OK");
-      choice(
-        "okSalesClaim",
-        "Oklahoma sales tax relief",
-        unit.okSalesClaim,
-        example ? "Ordinary claim" : "Unconfirmed",
-        [
-          ["ordinary", "Ordinary claim"],
-          ["disability", "Qualifying employment disability"],
-          ["excluded", "Ineligible or already paid"],
-        ],
-        v => setOptional(unit, "okSalesClaim", (v as typeof unit.okSalesClaim) || undefined),
-        "Confirm a timely 538-S claim for full-year residents. Exclude claims paid by DHS and households with TANF or another disqualification. Blindness alone does not establish a qualifying disability.",
-        true,
-      );
-      for (const [i, dependent] of unit.dependents.entries())
-        choice(
-          `okSalesResident-${i + 1}`,
-          `Dependent ${i + 1} Oklahoma full-year residence`,
-          dependent.okSalesResident?.toString(),
-          "Unconfirmed",
-          [
-            ["true", "Yes"],
-            ["false", "No"],
-          ],
-          v => setOptional(dependent, "okSalesResident", v === "" ? undefined : v === "true"),
-          "For 538-S only, confirm Oklahoma domicile all year or since birth. Confirm domicile separately for part-year or absent household members. A full year in the home or a newborn living there counts unless overridden. A federal claim and eligible SSN are also required.",
-          true,
-        );
-      if (s.tenure === "owner")
-        choice(
-          "okPropertyClaim",
-          "Oklahoma property refund",
-          unit.okPropertyClaim,
-          example ? "Qualifying owner" : "Unconfirmed",
-          [
-            ["eligible", "Qualifying owner"],
-            ["excluded", "Does not qualify"],
-          ],
-          v => setOptional(unit, "okPropertyClaim", (v as typeof unit.okPropertyClaim) || undefined),
-          "Form 538-H requires an owner who maintained the home and met the age or full-year total disability test. Use your paid homestead bill before this refund.",
-          true,
-        );
-      numeric(
-        "okOtherReceipts",
-        "Oklahoma other household receipts (USD)",
-        "money",
-        unit.okOtherReceipts,
-        undefined,
-        v => setOptional(unit, "okOtherReceipts", v),
-        "Enter zero if none. Include untaxed pension payments, other residents’ income and other receipts on Forms 538-S and 538-H. Wages, benefits, taxable pensions and earned income credits are included separately.",
-      );
-      for (const key of ["federal", "oklahoma"] as const)
-        numeric(
-          `okReceived-${key}`,
-          `Oklahoma relief · ${key} EITC received (USD)`,
-          "money",
-          unit.okEitcReceived?.[key],
-          undefined,
-          v => {
-            unit.okEitcReceived ??= {};
-            setOptional(unit.okEitcReceived, key, v);
-            if (!Object.keys(unit.okEitcReceived).length) delete unit.okEitcReceived;
-          },
-          "Enter the actual amount received this year, including zero. Personal senior or blind claims need both receipts when relief depends on them. Launch examples assume zero.",
-        );
     }
     const ohio = s.home === "US-OH" || view.destination === "US-OH";
     if (ohio) {
