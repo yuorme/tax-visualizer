@@ -474,6 +474,8 @@ function missingInputs(gaps: CoverageGap[]) {
 
 test("launch comparison gaps match the published and withheld lists exactly", () => {
   const status = loadStatus(2026).jurisdictions;
+  // Wave 7 publishes both states with no comparison exceptions.
+  for (const code of ["US-OK", "US-NM"] as const) assert.equal(status[code].status, "published", code);
   const known = new Map<string, { issue: number; inputs: string[] }>();
   function record(state: Jurisdiction, cases: readonly string[], inputs: string[], issue: number) {
     for (const id of cases) {

@@ -19,13 +19,23 @@ const comparison = {
 const credits = createStateCreditCalculator({ federalData: year.federal });
 const relief = "credit:ok-sales-relief:applied";
 
-test("the ten 538-S controls carry zero payments only into Oklahoma home and comparison returns", () => {
-  const names = ["single-eitc", "hoh-one-child", "hoh-eitc-two-children", "hoh-child-care", "mfj-eitc-two-children"];
-  for (const launch of [controlProfiles(), loadProfiles(2026)]) {
+test("538-S keeps the ten zero controls and applies reviewed payments only to Oklahoma returns", () => {
+  // The three EITC profiles received the prior federal maximum in both tenures (#738, p736-ok.md).
+  const payments = new Map([
+    ["single-eitc", 649],
+    ["hoh-one-child", 0],
+    ["hoh-eitc-two-children", 7152],
+    ["hoh-child-care", 0],
+    ["mfj-eitc-two-children", 7152],
+  ]);
+  const controls = controlProfiles();
+  for (const launch of [controls, loadProfiles(2026)]) {
     const seen: string[] = [];
     for (const p of launch.profiles) {
       for (const tenure of p.tenures) {
-        const expected = names.includes(p.id) ? { federal: 0, oklahoma: 0 } : undefined;
+        const payment = payments.get(p.id);
+        const expected =
+          payment === undefined ? undefined : { federal: launch === controls ? 0 : payment, oklahoma: 0 };
         const home = profileScenario(p, tenure, "US-OK");
         const away = profileScenario(p, tenure, "US-OH", "US-OK");
         assert.deepEqual(home.filingUnit.okEitcReceived, expected);
@@ -34,7 +44,7 @@ test("the ten 538-S controls carry zero payments only into Oklahoma home and com
         if (expected) seen.push(`${p.id}/${tenure}`);
       }
     }
-    assert.deepEqual(seen.sort(), names.flatMap(id => [`${id}/owner`, `${id}/renter`]).sort());
+    assert.deepEqual(seen.sort(), [...payments.keys()].flatMap(id => [`${id}/owner`, `${id}/renter`]).sort());
   }
 });
 

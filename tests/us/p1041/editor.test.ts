@@ -300,6 +300,9 @@ for (const tenure of profile.tenures) {
   const base = profileScenario(profile, tenure, "US-OK");
   test(`538-S ${tenure} requires both actual payments and preserves cents`, () => {
     const s = structuredClone(base);
+    // Start with all three questions unanswered, before the wave 7 claim history.
+    delete s.filingUnit.okSalesClaim;
+    delete s.filingUnit.okOtherReceipts;
     delete s.filingUnit.okEitcReceived;
     const current = () => editor(s);
     current().withheld("okEitcReceived");
