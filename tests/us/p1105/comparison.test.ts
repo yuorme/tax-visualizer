@@ -9,7 +9,7 @@ import {
   type UsScenario,
 } from "../../../src/us/contracts/household.ts";
 import { type CoverageGap, type Jurisdiction, jurisdictionSchema } from "../../../src/us/contracts/values.ts";
-import { loadYear } from "../../../src/us/data/load.ts";
+import { loadYear, regions } from "../../../src/us/data/load.ts";
 import { loadProfiles, loadStatus } from "../../../src/us/publication/load.ts";
 import { type TopicEstimate, topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
@@ -337,6 +337,23 @@ function answersFor(s: UsScenario, state: Jurisdiction) {
 // Keep withheld exceptions separate from the published cases in #1108.
 const seniors = ["single-senior-retired", "mfj-senior-retired", "single-senior-working-pension", "mfj-senior-working"];
 const seniorOwners = seniors.map(id => `${id}/owner`);
+
+test("senior owners can complete the new bill comparisons from the regional chart alone", () => {
+  const failures: string[] = [];
+  for (const { state } of comparisonBills) {
+    if (["US-PA", "US-OK", "US-NM"].includes(state)) continue;
+    const region = Object.entries(regions).find(([, codes]) => codes.some(code => code === state))?.[0];
+    const view = viewSchema.parse({ region });
+    for (const profile of profiles.filter(p => seniors.includes(p.id))) {
+      const s = household(profile, "owner", "US-NV");
+      answer(s, view, answersFor(s, state));
+      const { chart } = topicEstimate({ scenario: s, chartMembers: [state] }, data);
+      if (chart[0].total === null) failures.push(`${state} ${profile.id}`);
+    }
+  }
+  assert.deepEqual(failures, []);
+});
+
 const withheld = [
   {
     state: "US-DC",
@@ -381,19 +398,11 @@ const publishedKnownGaps = [
   {
     states: [
       "US-AK",
-      "US-AL",
-      "US-AR",
       "US-AZ",
-      "US-CA",
       "US-CO",
       "US-CT",
-      "US-DE",
-      "US-FL",
-      "US-GA",
       "US-HI",
-      "US-ID",
       "US-IL",
-      "US-KY",
       "US-LA",
       "US-MA",
       "US-MD",
@@ -401,21 +410,15 @@ const publishedKnownGaps = [
       "US-MI",
       "US-MN",
       "US-MO",
-      "US-MS",
       "US-MT",
-      "US-NC",
       "US-NH",
       "US-NJ",
       "US-NY",
       "US-RI",
-      "US-SC",
       "US-SD",
       "US-TN",
-      "US-TX",
       "US-UT",
-      "US-VA",
       "US-VT",
-      "US-WA",
       "US-WV",
       "US-WY",
     ],
