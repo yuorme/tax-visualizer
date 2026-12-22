@@ -298,6 +298,20 @@ test("PA preserves the four raw Philadelphia differences and requires the correc
     guardInput(sample, required(tables.oracle.get(id)));
     const row = required(tables.supplement.get(id));
     const run = required(runs.find(r => r.id === id));
+    if (profile === "single" && tenure === "owner") {
+      // A submitted PA worksheet must still carry each zero award even if
+      // someone removes both declarations used to identify a standalone check.
+      const sheet = { ...required(tables.hand.get(id)), ptrr: "" };
+      const undeclared: Evidence = { ...evidence, coverage: [], probes: [] };
+      for (const [hand, manifest] of [
+        [new Map([[id, sheet]]), evidence],
+        [new Map(tables.hand).set(id, sheet), undeclared],
+      ] as const) {
+        const missing = scoreCase(sample, { ...tables, hand }, manifest);
+        assert.ok(missing.lineFailures?.includes("ptrr"));
+        assert.equal(acceptsRun(missing), false);
+      }
+    }
     const cell = (field: string) => {
       assert.match(row[field], /^-?\d+\.\d{4}$/, `${id}/${field}`);
       return Number(row[field]);
