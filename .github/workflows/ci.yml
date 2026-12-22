@@ -17,7 +17,9 @@ jobs:
   scope:
     runs-on: ubuntu-latest
     outputs:
-      scope: ${{ steps.scope.outputs.scope }}
+      validation_scope: ${{ steps.scope.outputs.scope }}
+      # Application shards use the existing 'docs' value for no shards. Keep the exact scope for check.
+      scope: ${{ steps.scope.outputs.scope == 'labeler' && 'docs' || steps.scope.outputs.scope }}
       publish: ${{ steps.scope.outputs.publish }}
       browser: ${{ steps.scope.outputs.browser }}
       browser_reason: ${{ steps.scope.outputs.browser_reason }}
@@ -40,7 +42,7 @@ jobs:
         run: |
           {
             printf '### Browser selection (reporting-only)\n\n'
-            printf -- '- **Mode:** reporting-only (no browser jobs skipped)\n'
+            printf -- '- **Mode:** reporting-only (validation scope controls jobs)\n'
             printf -- '- **Event:** `%s`\n' "$EVENT_NAME"
             printf -- '- **Scope:** `%s`\n' "$SCOPE"
             printf -- '- **Decision:** `%s`\n' "$BROWSER"
@@ -50,7 +52,7 @@ jobs:
 
   docs:
     needs: scope
-    if: needs.scope.outputs.scope == 'docs'
+    if: needs.scope.outputs.validation_scope == 'docs'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -61,7 +63,7 @@ jobs:
 
   node-static:
     needs: scope
-    if: needs.scope.outputs.scope != 'docs'
+    if: needs.scope.outputs.validation_scope != 'docs'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -77,6 +79,24 @@ jobs:
 
   node-tests-1:
     needs: scope
+    if: needs.scope.outputs.validation_scope != 'docs'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: *node-with-cache
+      - run: npm ci
+      - run: |
+          if [[ "$TEST_SCOPE" == labeler ]]; then
+            node --import tsx --test tests/needs-human.test.ts
+          else
+            node scripts/test-shards.ts "$GITHUB_JOB" "$TEST_SCOPE"
+          fi
+        env:
+          TEST_SCOPE: ${{ needs.scope.outputs.validation_scope }}
+
+  node-tests-2:
+    needs: scope
     if: needs.scope.outputs.scope != 'docs'
     runs-on: ubuntu-latest
     steps: &node-test-steps
@@ -86,13 +106,7 @@ jobs:
       - run: npm ci
       - run: npm run test:shard -- "$GITHUB_JOB" "$TEST_SCOPE"
         env:
-          TEST_SCOPE: ${{ needs.scope.outputs.scope }}
-
-  node-tests-2:
-    needs: scope
-    if: needs.scope.outputs.scope != 'docs'
-    runs-on: ubuntu-latest
-    steps: *node-test-steps
+          TEST_SCOPE: ${{ needs.scope.outputs.validation_scope }}
 
   node-tests-3:
     needs: scope
@@ -231,12 +245,12 @@ jobs:
        e2e-features-3, e2e-features-4, e2e-features-5, e2e-features, e2e-desktop, e2e-responsive]
     runs-on: ubuntu-latest
     outputs:
-      scope: ${{ needs.scope.outputs.scope }}
+      scope: ${{ needs.scope.outputs.validation_scope }}
       publish: ${{ needs.scope.outputs.publish }}
     steps:
       - name: Verify validation results
         env:
-          SCOPE: ${{ needs.scope.outputs.scope }}
+          SCOPE: ${{ needs.scope.outputs.validation_scope }}
           SCOPE_RESULT: ${{ needs.scope.result }}
           DOCS_RESULT: ${{ needs.docs.result }}
           STATIC_RESULT: ${{ needs.node-static.result }}
@@ -267,18 +281,20 @@ jobs:
             fi
           }
           docs=skipped
+          non_docs=success
           app=success
           browser=success
           expect scope "$SCOPE_RESULT" success
           case "$SCOPE" in
-            docs) docs=success; app=skipped; browser=skipped ;;
+            docs) docs=success; non_docs=skipped; app=skipped; browser=skipped ;;
+            labeler) app=skipped; browser=skipped ;;
             us) browser=skipped ;;
             ca|shared) ;;
             *) echo "Unknown validation scope: ${SCOPE:-missing}" >&2; exit 1 ;;
           esac
           expect docs "$DOCS_RESULT" "$docs"
-          expect node-static "$STATIC_RESULT" "$app"
-          expect node-tests-1 "$NODE_TESTS_1_RESULT" "$app"
+          expect node-static "$STATIC_RESULT" "$non_docs"
+          expect node-tests-1 "$NODE_TESTS_1_RESULT" "$non_docs"
           expect node-tests-2 "$NODE_TESTS_2_RESULT" "$app"
           expect node-tests-3 "$NODE_TESTS_3_RESULT" "$app"
           expect node-tests-4 "$NODE_TESTS_4_RESULT" "$app"
@@ -298,7 +314,7 @@ jobs:
           expect e2e-desktop "$DESKTOP_RESULT" "$browser"
           expect e2e-responsive "$RESPONSIVE_RESULT" "$browser"
       - if: &publish >-
-          github.ref == 'refs/heads/main' && needs.scope.outputs.scope == 'shared' && needs.scope.outputs.publish == 'true'
+          github.ref == 'refs/heads/main' && needs.scope.outputs.validation_scope == 'shared' && needs.scope.outputs.publish == 'true'
         uses: actions/checkout@v7
       - if: *publish
         uses: actions/setup-node@v7
