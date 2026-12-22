@@ -12,7 +12,7 @@
   ],
   "care": [
     { "days": 2, "county": 9, "maximum": 6, "ranked": true },
-    { "days": 3, "county": 9, "maximum": 10, "ranked": false }
+    { "days": 3, "county": 9, "maximum": 10, "ranked": true }
   ],
   "partial": [
     { "days": 37, "minimum": 320, "maximum": 335, "annual": -4365.76, "filed": -1662 },
@@ -26,9 +26,9 @@
     { "age": 5, "expenses": 1105, "federal": 464, "maximum": 16, "annual": null }
   ],
   "zeroWages": [
-    { "bill": 4, "county": 2, "ordinary": 254, "exempt": 241, "annual": 254 },
-    { "bill": 6, "county": 3, "ordinary": 256, "exempt": 243, "annual": null },
-    { "bill": 26, "county": 12, "ordinary": 276, "exempt": 263, "annual": null }
+    { "bill": 4, "county": 2, "ordinary": 254, "exempt": 241, "annual": 252.99 },
+    { "bill": 6, "county": 3, "ordinary": 256, "exempt": 243, "annual": 254.49 },
+    { "bill": 26, "county": 12, "ordinary": 276, "exempt": 263, "annual": 269.94 }
   ],
   "pension": [
     { "days": 3, "fee": 6, "care": 7, "annual": -4084.01, "both": -4099.01 },

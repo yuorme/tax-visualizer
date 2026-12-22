@@ -11,6 +11,7 @@ const data = { ...year, jurisdictions: year.jurisdictions.filter(j => j.jurisdic
 const credits = createStateCreditCalculator({ federalData: year.federal });
 const assessment = "nm-workers-compensation-assessment";
 const senior = "credit:nm-senior-property-rebate:applied";
+const countyLine = "credit:nm-county-low-income-property-rebate:applied";
 const comprehensive = "credit:nm-low-income-comprehensive-rebate:applied";
 
 function renter(monthly: number) {
@@ -135,24 +136,30 @@ test("County and bill move together, including an interior half-dollar rebate", 
   assert.equal(stages(smaller).tax.netYearlyTax, 1119.5);
 });
 
-test("A confirmed assessment stays known when county and gross bill still span $15.50", () => {
+test("The weighted rebate keeps a $15 gross bill within range with confirmed dates", () => {
   const s = owner(15);
   s.nmCoveredQuarters = { "adult-0": 4 };
   const { filed } = stages(s);
   delete s.filingUnit.nmRebateCounty;
   const bar = calculateHousehold(s, data).results[0];
-  assert.equal(bar.tax.eligibleForRanking, false);
+  const award = 8 * (1073006 / 2125498);
+  assert.equal(bar.tax.eligibleForRanking, true);
+  assert.equal(bar.tax.netYearlyTax, 1129.5 - award);
   assert.equal(bar.tax.lines.find(l => l.id === assessment)?.amount, 9);
-  for (const result of [bar.incomeTax, credits(filed)]) {
-    assert.equal(result.status, "incomplete");
-    assert.equal(result.gaps[0].path, "annualPropertyBill");
-  }
+  assert.equal(bar.incomeTax.status, "complete");
+  assert.equal(bar.incomeTax.value.stateTaxes[0].returnLines[countyLine], award);
+  const result = credits(filed);
+  assert.equal(result.status, "complete");
+  assert.equal(result.value.returnLines[countyLine], award);
 });
 
-test("Each missing fact can decide the joint range at both stages", () => {
+test("Weighted county leaves only date uncertainty while missing receipts can still block both stages", () => {
   const county = owner(14, true);
   delete county.filingUnit.nmRebateCounty;
-  assert.equal(stages(county).tax.eligibleForRanking, false);
+  const weighted = stages(county);
+  assert.equal(weighted.tax.eligibleForRanking, true);
+  assert.equal(weighted.lines[countyLine], 7 * (1073006 / 2125498));
+  assert.equal(weighted.tax.netYearlyTax, 1128.5 - 7 * (1073006 / 2125498));
   county.filingUnit.nmRebateCounty = false;
   assert.equal(stages(county).tax.eligibleForRanking, true);
 
