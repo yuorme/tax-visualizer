@@ -44,7 +44,7 @@ test("Box 18 counties account for the statewide estimate using the Census reside
   assert.equal(share.value, residents.reduce((a, b) => a + b, 0) / total);
 });
 
-for (const { tenure, county, pension, additional = 0, bill = 1756, rebate, gap } of golden) {
+for (const { tenure, county, pension, additional = 0, bill = 1756, rebate } of golden) {
   test(`NM single-eitc ${tenure} county ${county ?? "unknown"}, pension ${pension ?? 0}, other ${additional}`, () => {
     const profile = profiles.find(p => p.id === "single-eitc");
     assert.ok(profile && (tenure === "owner" || tenure === "renter"));
@@ -63,8 +63,11 @@ for (const { tenure, county, pension, additional = 0, bill = 1756, rebate, gap }
       assert.equal(s.filingUnit.nmPitRc.pensionBasis, 0);
     } else if (county !== undefined) s.filingUnit.nmRebateCounty = county;
     assert.equal(s.filingUnit.nmRebateCounty, county);
-    if (gap) return withheld(s, gap);
-    assert.ok(rebate !== undefined);
+    if (county === undefined) {
+      const filed = credits(filedInput(s));
+      assert.equal(filed.status, "complete");
+      assert.equal(filed.value.returnLines[line], rebate);
+    }
     const result = complete(s, data);
     assert.equal(result.line(line), rebate);
     if (tenure === "owner") {
@@ -189,7 +192,7 @@ test("Line 4 subtracts each pretax election once in household and filed returns"
   }
 });
 
-test("A confirmed assessment leaves county and PIT-CG uncertainty on the same return", () => {
+test("A confirmed assessment and weighted county leave only PIT-CG uncertainty", () => {
   for (const row of section125.care) {
     const s = household("US-NM", {
       wages: [24001],
@@ -207,7 +210,9 @@ test("A confirmed assessment leaves county and PIT-CG uncertainty on the same re
     const bar = calculateHousehold(s, data).results[0];
     assert.equal(bar.tax.eligibleForRanking, row.ranked);
     const filed = credits(filedInput(s));
-    assert.equal(filed.status, row.ranked ? "complete" : "incomplete");
+    assert.equal(filed.status, "complete");
+    assert.equal(filed.value.returnLines[line], row.county * (1073006 / 2125498));
+    assert.equal(complete(s, data).line(line), row.county * (1073006 / 2125498));
     s.filingUnit.nmRebateCounty = true;
     s.filingUnit.nmPitRc.custodialYearEndAges = { custodial: 14 };
     const known = complete(s, data);
@@ -302,18 +307,22 @@ for (const row of section125.missing) {
 }
 
 for (const row of section125.zeroWages) {
-  test(`Zero wages combine pension and county uncertainty on a $${row.bill} bill`, () => {
+  test(`Zero wages keep the weighted county rebate across pension classifications on a $${row.bill} bill`, () => {
     const s = owner(0, row.bill);
     delete s.filingUnit.nmRebateCounty;
     Object.assign(s.filingUnit.adults[0], { age: 62, annualQualifyingPension: 19500 });
     s.filingUnit.nmPitRc = { additionalHouseholdIncome: 0, pensionBasis: 0 };
-    // The ordinary filed base fixes the $13 state tax. Only the county remains open.
-    checkCare(s, row.annual, -93);
+    // The ordinary filed base fixes the $13 state tax. The same county share applies in each trial.
+    const award = row.county * (1073006 / 2125498);
+    assert.equal(complete(s, data).line(line), award);
+    checkCare(s, row.annual, -93 - award);
     s.filingUnit.nmPitRc.qualifyingCare = { custodial: [] };
-    checkCare(parseScenario(s), row.annual, -93);
+    checkCare(parseScenario(s), row.annual, -93 - award);
     for (const type of ["ordinary", "railroad", "military"] as const) {
       s.filingUnit.adults[0].nmPension = type;
       const beforeCounty = type === "ordinary" ? row.ordinary : row.exempt;
+      delete s.filingUnit.nmRebateCounty;
+      signedTotal(s, beforeCounty - award);
       for (const county of [false, true]) {
         s.filingUnit.nmRebateCounty = county;
         signedTotal(s, beforeCounty - (county ? row.county : 0));
@@ -322,18 +331,22 @@ for (const row of section125.zeroWages) {
   });
 }
 
-test("An owner with zero care needs county or pension details when their combined range blocks ranking", () => {
+test("An owner with zero care retains the weighted award across pension classifications", () => {
   const s = owner(23701, 26);
   delete s.filingUnit.nmRebateCounty;
   s.nmCoveredQuarters = { "adult-0": 4 };
   Object.assign(s.filingUnit.adults[0], { age: 62, annualHealthPremium: 1, annualQualifyingPension: 300 });
   s.filingUnit.nmPitRc = { additionalHouseholdIncome: 0, pensionBasis: 0, qualifyingCare: {} };
-  const { incomeTax } = calculateHousehold(s, data).results[0];
-  assert.equal(incomeTax.status, "incomplete");
-  assert.equal(incomeTax.gaps[0].path, "nmRebateCounty");
-  assert.match(incomeTax.gaps[0].reason, /county or pension classification/i);
-  assert.doesNotMatch(incomeTax.gaps[0].reason, /PIT-CG/);
-  assert.doesNotMatch(incomeTax.gaps[0].reason, /#\d+|issues\/\d+/i);
+  const award = 9 * (1073006 / 2125498);
+  const weighted = complete(s, data);
+  assert.equal(weighted.line(line), award);
+  const filed = credits(filedInput(s));
+  assert.equal(filed.status, "complete");
+  assert.equal(filed.value.returnLines[line], award);
+  for (const type of ["ordinary", "railroad"] as const) {
+    s.filingUnit.adults[0].nmPension = type;
+    assert.equal(complete(s, data).line(line), award);
+  }
 });
 
 for (const row of section125.pension) {
@@ -377,9 +390,11 @@ test("Missing PIT-CG combines with dates, county and the last cent of an unresol
     }
     const county = missingStatement(14, expenses, 26, 24001);
     delete county.filingUnit.nmRebateCounty;
-    const tax = calculateHousehold(county, data).results[0].tax;
-    assert.equal(tax.eligibleForRanking, ranked);
-    assert.equal(filedCare(county).status, ranked ? "complete" : "incomplete");
+    const award = 9 * (1073006 / 2125498);
+    assert.equal(complete(county, data).line(line), award);
+    const filed = filedCare(county);
+    assert.equal(filed.status, "complete");
+    assert.equal(filed.value.returnLines[line], award);
   }
   const senior = missingStatement(14, 38, 0.01);
   senior.filingUnit.adults[0].age = 65;
@@ -409,10 +424,7 @@ function withheld(s: UsScenario, path: string) {
     const gap = stage.gaps.find(g => g.path === path);
     assert.ok(gap, JSON.stringify(stage.gaps));
     assert.doesNotMatch(gap.reason, /914/);
-    if (path === "nmRebateCounty") {
-      assert.match(gap.reason, /confirm whether your principal residence is in a PIT-RC rebate county for line 18c/i);
-      assert.doesNotMatch(gap.reason, /#\d+|issues\/\d+/i);
-    } else if (path === "nmPitRc.additionalHouseholdIncome") {
+    if (path === "nmPitRc.additionalHouseholdIncome") {
       assert.match(gap.reason, /confirm other PIT-RC household income, including zero/i);
     } else {
       assert.equal(path, "nmPitRc.pensionBasis");
@@ -421,7 +433,7 @@ function withheld(s: UsScenario, path: string) {
   }
 }
 
-test("The #669 personal $500 bill needs a county at $23,500 wages and $24,000 filed AGI", () => {
+test("The #669 personal $500 bill uses the weighted county rebate at $23,500 wages and $24,000 filed AGI", () => {
   const s = household("US-NM", {
     status: "head-of-household",
     wages: [23500],
@@ -434,7 +446,10 @@ test("The #669 personal $500 bill needs a county at $23,500 wages and $24,000 fi
     persons: [{ personId: "child-14", ageAtCare: 14, netExpenses: 0 }],
     excludedDependentCareBenefits: 0,
   };
-  withheld(s, "nmRebateCounty");
+  withheld(s, "nmPitRc.additionalHouseholdIncome");
+  s.filingUnit.nmPitRc.additionalHouseholdIncome = 0;
+  assert.equal(complete(s, data).line(line), 175 * (1073006 / 2125498));
+  delete s.filingUnit.nmPitRc.additionalHouseholdIncome;
   s.filingUnit.dependentCare.excludedDependentCareBenefits = 7000;
   withheld(s, "nmPitRc.additionalHouseholdIncome");
   s.filingUnit.nmPitRc.additionalHouseholdIncome = 0;
@@ -451,7 +466,12 @@ test("The #669 personal $500 bill needs a county at $23,500 wages and $24,000 fi
     });
   const atLimit = filed(24000);
   assert.equal(atLimit.status, "incomplete");
-  assert.ok(atLimit.gaps.some(g => g.path === "nmRebateCounty"));
+  assert.ok(atLimit.gaps.some(g => g.path === "nmPitRc.additionalHouseholdIncome"));
+  s.filingUnit.nmPitRc.additionalHouseholdIncome = 0;
+  const confirmed = filed(24000);
+  assert.equal(confirmed.status, "complete");
+  assert.equal(confirmed.value.returnLines[line], 175 * (1073006 / 2125498));
+  delete s.filingUnit.nmPitRc.additionalHouseholdIncome;
   const missing = filed(24001);
   assert.equal(missing.status, "incomplete");
   assert.ok(missing.gaps.some(g => g.path === "nmPitRc.additionalHouseholdIncome"));
@@ -514,16 +534,17 @@ test("Other income can eliminate line 14 even when the known county award is onl
   assert.equal(complete(s, data).line(comprehensive), 0);
 });
 
-test("Only the statewide launch parcel uses the population share", () => {
+test("A personal parcel still needs receipts and uses the same county share", () => {
   const profile = profiles.find(p => p.id === "single-eitc");
   assert.ok(profile);
   const s = profileScenario(profile, "owner", "US-NM");
   assert.equal(complete(s, data).line(line), 176.68899241495404);
   s.household.homeValue = 300000;
-  withheld(s, "nmRebateCounty");
-  delete s.household.homeValue;
+  withheld(s, "nmPitRc.additionalHouseholdIncome");
   s.filingUnit.nmPitRc = { additionalHouseholdIncome: 0 };
-  withheld(s, "nmRebateCounty");
+  assert.equal(complete(s, data).line(line), 176.68899241495404);
+  delete s.household.homeValue;
+  assert.equal(complete(s, data).line(line), 176.68899241495404);
 });
 
 function joint(wages: number[], annualPropertyBill: number) {
@@ -570,7 +591,7 @@ test("Joint section 4 pays one capped award", () => {
   assert.equal(filed.value.returnLines[line], review.joint.county);
 });
 
-test("Unknown county withholds only above $15 for both working-age and senior owners", () => {
+test("Unknown county weights both sides of $15 for both working-age and senior owners", () => {
   for (const senior of [false, true]) {
     for (const row of review.boundary) {
       const s = owner(24000, row.bill, senior);
@@ -578,16 +599,12 @@ test("Unknown county withholds only above $15 for both working-age and senior ow
       if (senior) s.filingUnit.adults[0].age = 65;
       s.filingUnit.nmPitRc = { additionalHouseholdIncome: 0, pensionBasis: 0 };
       delete s.filingUnit.nmRebateCounty;
-      if (row.gap) {
-        withheld(s, row.gap);
-        continue;
-      }
       assert.equal(complete(s, data).line(line), row.rebate);
       const filed = credits(filedInput(s));
       assert.equal(filed.status, "complete");
       assert.equal(filed.value.returnLines[line], row.rebate);
       s.filingUnit.nmRebateCounty = true;
-      assert.equal(complete(s, data).line(line), 15);
+      assert.equal(complete(s, data).line(line), row.bill === 44 ? 15 : 16);
     }
   }
 });
@@ -614,6 +631,8 @@ for (const kind of ["joint", "senior"] as const) {
     s.filingUnit.nmPitRc = { pensionBasis: 0 };
     withheld(s, row.gap);
     s.filingUnit.nmPitRc.additionalHouseholdIncome = 0;
+    signedTotal(s, row.outside - 15 * (1073006 / 2125498));
+    s.filingUnit.nmRebateCounty = false;
     signedTotal(s, row.outside);
     s.filingUnit.nmRebateCounty = true;
     signedTotal(s, row.yes);
@@ -642,7 +661,7 @@ test("A launch residence does not establish gross pension receipts on a personal
 });
 
 for (const edit of ["personalBill", "taxablePension", "enteredZero", "retained"] as const) {
-  test(`A single ${edit} edit excludes weighting with both county and other income blank`, () => {
+  test(`A single ${edit} edit still requires receipts before weighting`, () => {
     const profile = profiles.find(p => p.id === "single-eitc");
     assert.ok(profile);
     const s = profileScenario(profile, "owner", "US-NM");
@@ -662,9 +681,11 @@ for (const edit of ["personalBill", "taxablePension", "enteredZero", "retained"]
     assert.equal(s.filingUnit.nmPitRc?.additionalHouseholdIncome, undefined);
     assert.equal(s.filingUnit.nmRebateCounty, undefined);
     withheld(s, receipts[edit].gap);
+    s.filingUnit.nmPitRc ??= {};
+    s.filingUnit.nmPitRc.additionalHouseholdIncome = 0;
+    if (edit === "taxablePension") s.filingUnit.nmPitRc.pensionBasis = 0;
+    assert.equal(complete(s, data).line(line), 176.68899241495404);
     if (edit === "retained") {
-      assert.ok(s.filingUnit.nmPitRc);
-      s.filingUnit.nmPitRc.additionalHouseholdIncome = 0;
       s.filingUnit.nmRebateCounty = false;
       signedTotal(s, receipts.retained.outside);
       s.filingUnit.nmRebateCounty = true;

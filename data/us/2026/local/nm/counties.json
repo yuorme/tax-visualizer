@@ -1,0 +1,41 @@
+{
+  "sources": [
+    "p4-w-population-west"
+  ],
+  "vintage": "2025",
+  "residents": {
+    "Bernalillo": 667601,
+    "Catron": 3827,
+    "Chaves": 63364,
+    "Cibola": 26807,
+    "Colfax": 12184,
+    "Curry": 46655,
+    "De Baca": 1647,
+    "Doña Ana": 229091,
+    "Eddy": 62509,
+    "Grant": 27252,
+    "Guadalupe": 4343,
+    "Harding": 617,
+    "Hidalgo": 3929,
+    "Lea": 74749,
+    "Lincoln": 19844,
+    "Los Alamos": 19407,
+    "Luna": 25407,
+    "McKinley": 68119,
+    "Mora": 4051,
+    "Otero": 70368,
+    "Quay": 8454,
+    "Rio Arriba": 39832,
+    "Roosevelt": 18615,
+    "Sandoval": 159565,
+    "San Juan": 120340,
+    "San Miguel": 26260,
+    "Santa Fe": 156907,
+    "Sierra": 11395,
+    "Socorro": 15838,
+    "Taos": 34564,
+    "Torrance": 16100,
+    "Union": 3844,
+    "Valencia": 82013
+  }
+}

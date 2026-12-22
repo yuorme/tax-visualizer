@@ -93,7 +93,7 @@ for (const row of golden) {
       workers: quantities.workers.value,
       data: data.jurisdictions[0],
       federalData: year.federal,
-      jurisdictionInputs: { ...bar.inputs, nmPitRcTrial: { claimCounty: true } },
+      jurisdictionInputs: { ...bar.inputs, nmPitRcTrial: {} },
       eligibleGeneralSalesTax: bar.inputs.eligibleGeneralSalesTax,
       localIncomeTax: 0,
       paymentEvidence: [],
@@ -102,15 +102,16 @@ for (const row of golden) {
     const lines = alternative.value.stateTaxes[0].returnLines;
     assert.equal(lines[comprehensive], row.alternative14);
     const extra = ["nm-county-low-income-property-rebate", "nm-senior-property-rebate", "nm-child-day-care"];
+    // In the five blank cases, row.other is the participating county award alone.
+    const award = row.county === null ? row.other * (1073006 / 2125498) : row.other;
     assert.equal(
       extra.reduce((sum, id) => sum + lines[`credit:${id}:applied`], 0),
-      row.other,
+      award,
     );
-    if (row.county !== null)
-      assert.equal(
-        extra.reduce((sum, id) => sum + full.stateTaxes[0].returnLines[`credit:${id}:applied`], 0),
-        row.other,
-      );
+    assert.equal(
+      extra.reduce((sum, id) => sum + full.stateTaxes[0].returnLines[`credit:${id}:applied`], 0),
+      award,
+    );
     assert.equal(9 + full.score - alternative.value.score, row.spread);
     const ranked = row.spread <= 15;
     assert.equal(tax.eligibleForRanking, ranked);
@@ -128,8 +129,20 @@ for (const row of golden) {
     const confirmed = result(s);
     assert.equal(confirmed.status, "complete");
     assert.equal(confirmed.netYearlyTax, tax.knownTaxSubtotal + (ranked ? 0 : 9));
+    if (row.county === null) {
+      const participating = structuredClone(s);
+      participating.filingUnit.nmRebateCounty = "Doña Ana";
+      const { incomeTax } = calculateHousehold(participating, data).results[0];
+      assert.equal(incomeTax.status, "complete");
+      assert.equal(
+        incomeTax.value.stateTaxes[0].returnLines["credit:nm-county-low-income-property-rebate:applied"],
+        row.other,
+      );
+    }
     if (row.full !== undefined) {
-      assert.equal(confirmed.netYearlyTax, row.full);
+      assert.equal(confirmed.netYearlyTax, row.full - award);
+      s.filingUnit.nmRebateCounty = "Taos";
+      assert.equal(result(s).netYearlyTax, row.full);
       s.nmCoveredQuarters = { "adult-0": 0 };
       s.filingUnit.nmRebateCounty = true;
       assert.equal(result(s).netYearlyTax, row.zero);

@@ -2,10 +2,10 @@
   "joint": { "gap": "nmPitRc.additionalHouseholdIncome", "yes": 1497, "outside": 1512, "above": 1630 },
   "senior": { "gap": "nmPitRc.additionalHouseholdIncome", "yes": 1732, "outside": 1747, "above": 1889 },
   "pension": { "gap": "nmPitRc.pensionBasis", "zero": 3090.5, "one": 3370.5 },
-  "retained": { "gap": "nmRebateCounty", "outside": 2846.4315, "yes": 2496.4315 },
-  "enteredZero": { "gap": "nmRebateCounty" },
-  "personalBill": { "gap": "nmRebateCounty" },
-  "taxablePension": { "gap": "nmRebateCounty" },
+  "retained": { "gap": "nmPitRc.additionalHouseholdIncome", "outside": 2846.4315, "yes": 2496.4315 },
+  "enteredZero": { "gap": "nmPitRc.additionalHouseholdIncome" },
+  "personalBill": { "gap": "nmPitRc.additionalHouseholdIncome" },
+  "taxablePension": { "gap": "nmPitRc.pensionBasis" },
   "dependent": { "seniorRebate": 0, "tax": 800 },
   "lastBand": { "gap": "nmPitRc.additionalHouseholdIncome", "rebate": 17, "above": 0 }
 }
