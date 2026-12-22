@@ -1335,6 +1335,35 @@ async function exercise(page) {
   await select("tenure", "renter");
   assert.equal(draft().txComparisonPropertyBill, undefined);
   await fits();
+
+  // State return credits use the net tax, independently of the selected destination.
+  await open(link(billOwner));
+  await topic("Home");
+  await region("Northeast");
+  await level("Advanced");
+  await fill("maAdditionalIncome", 10700);
+  await fill("maAssessedValue", 300000);
+  await fill("maWaterSewer", 1001);
+  await fill("maComparisonPropertyBill", 2000);
+  await select("riPropertyClaim", "eligible");
+  await fill("riAdditionalIncome", 10000);
+  await select("riAdditionalMember", "false");
+  await fill("riComparisonPropertyBill", 1000);
+  await select("meDisabledVeteran", "false");
+  await fill("meDeferredTax", 800);
+  await fill("meComparisonPropertyBill", 0);
+  await away("US-IL");
+  await fill("ilComparisonPropertyBill", 3000);
+  assert.equal(await total("comparison"), "$3,000");
+  await fits();
+  const savedCredits = await share();
+  assert.equal(savedCredits.meComparisonPropertyBill, 0);
+  assert.equal(savedCredits.filingUnit.meDeferredTax, 800);
+  await away("US-MA");
+  assert.equal(await total("comparison"), "$499");
+  await away("US-RI");
+  assert.equal(await total("comparison"), "$400");
+  await fits();
 }
 
 const contexts = topicContextsFor(process.argv.slice(2));

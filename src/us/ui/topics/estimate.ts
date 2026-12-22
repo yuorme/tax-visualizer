@@ -128,10 +128,10 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
   const me = maineCareQuestion(
     scenario,
     data,
-    original.find(
-      r => r.jurisdiction === "US-ME" && (r.jurisdiction === scenario.home || r.jurisdiction === destination),
-    ),
+    original.find(r => r.jurisdiction === "US-ME"),
   );
+  // The chart can ask for expenses, but browsing a region must not repair a saved return.
+  const repairMe = scenario.home === "US-ME" || destination === "US-ME" ? me?.replacement : undefined;
   const nh = nhDp8Question(
     scenario,
     data,
@@ -140,7 +140,7 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
     ),
   );
   const results = original.map(r => {
-    if (me?.replacement && r.jurisdiction === "US-ME") return me.replacement;
+    if (repairMe && r.jurisdiction === "US-ME") return repairMe;
     if (nh?.replacement && r.jurisdiction === "US-NH") return nh.replacement;
     return r;
   });
@@ -230,7 +230,7 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
       nmCountyEligible({ filingUnit: scenario.filingUnit, quantities, jurisdictionInputs: nm.inputs }, nmHousing),
     okRelief,
     meCare: me?.limits,
-    clearStaleMeCare: !!me?.replacement,
+    clearStaleMeCare: !!repairMe,
     nhDp8: nh?.state,
     clearStaleNhDp8: !!nh?.clearStale,
     chart: chartMembers.map(jurisdiction => {

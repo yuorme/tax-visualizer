@@ -1,0 +1,163 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { defaultUsScenario, readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
+import { changeHome } from "../../../src/us/contracts/household.ts";
+import { loadYear } from "../../../src/us/data/load.ts";
+import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
+import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
+import { viewSchema } from "../../../src/us/ui/topics/view.ts";
+
+const data = loadYear(2026);
+
+// Independent signed totals and credit lines, worked in p1108.md. Blank is
+// the existing estimate or gap. Zero is an actual payment of zero.
+function owner(
+  code: "IL" | "MA" | "ME" | "RI",
+  age: number,
+  wages: number,
+  credit: string,
+  label: RegExp,
+  basis: RegExp,
+) {
+  const s = changeHome(defaultUsScenario(), "US-NV");
+  Object.assign(s.filingUnit.adults[0], {
+    age,
+    grossAnnualWages: wages,
+    annualHealthPremium: 0,
+    traditional401kAnnual: 0,
+  });
+  s.household = { annualTaxableSpending: 0, annualMiles: 0 };
+  const destination = `US-${code}` as const;
+  const view = viewSchema.parse({ destination });
+  const id = `${code.toLowerCase()}ComparisonPropertyBill`;
+  const field = fieldsFor("Home", s, view).find(f => f.id === id);
+  assert.ok(field?.alwaysEditable);
+  assert.match(field.label, label);
+  assert.match(field.hint ?? "", basis);
+  const edit = (values: Record<string, string>) => applyTopicPending("Home", s, view, new Map(Object.entries(values)));
+  const estimate = () => topicEstimate({ scenario: s, destination, chartMembers: [destination] }, data);
+  function check(bill: number, applied: number, total: number) {
+    const blank = estimate();
+    edit({ [id]: String(bill) });
+    const saved = readUsDraft(new URLSearchParams(usScenarioHash(s).slice(1)));
+    assert.deepEqual(saved, s);
+    const result = estimate();
+    assert.deepEqual(result.home, blank.home);
+    const column = result.destination;
+    assert.equal(column.status, "available");
+    assert.equal(column.inputs.propertyReliefAlreadyIncluded, true);
+    assert.equal(column.tax.netYearlyTax, total);
+    assert.equal(result.chart[0].total, total);
+    const jurisdictions = data.jurisdictions.filter(j => j.jurisdiction === s.home || j.jurisdiction === destination);
+    const income = calculateHousehold(s, { ...data, jurisdictions }).results.find(
+      r => r.jurisdiction === destination,
+    )?.incomeTax;
+    assert.equal(income?.status, "complete");
+    assert.equal(income.value.stateTaxes[0].returnLines[`credit:${credit}:applied`], applied);
+    assert.ok(!(id in changeHome(s, destination)));
+    edit({ [id]: "" });
+    assert.deepEqual(estimate(), blank);
+  }
+  return { edit, check };
+}
+
+for (const destination of ["US-MA", "US-ME"] as const) {
+  test(`${destination} personal bills replace only the example claim and clearing restores it`, () => {
+    const s = changeHome(defaultUsScenario(), "US-NV");
+    s.seniorResidence = "launch-2026";
+    const ma = destination === "US-MA";
+    const key = ma ? "maComparisonPropertyBill" : "meComparisonPropertyBill";
+    Object.assign(s.filingUnit.adults[0], { age: 70, grossAnnualWages: ma ? 0 : 40000, annualHealthPremium: 0 });
+    s.household = { annualTaxableSpending: 0, annualMiles: 0 };
+    const view = viewSchema.parse({ destination });
+    const edit = (values: Record<string, string>) =>
+      applyTopicPending("Home", s, view, new Map(Object.entries(values)));
+    const estimate = () => topicEstimate({ scenario: s, destination }, data).destination;
+    if (ma) edit({ maAssessedValue: "300000", maWaterSewer: "0" });
+    const blank = estimate();
+    assert.equal(blank.status, "available");
+    assert.equal(blank.inputs.northeastLaunchClaims, true);
+    // MA can lose the entire credit. ME can double the excess over 4% of wages.
+    const floor = ma ? 0 : 1600;
+    edit({ [key]: String(floor + 15) });
+    const small = estimate();
+    assert.equal(small.status, "available");
+    assert.equal(small.tax.netYearlyTax, ma ? 0 : 1657 + 3060 + 200 + 983 + floor);
+    edit({ [key]: String(floor + 16) });
+    const missing = estimate();
+    assert.equal(missing.status, "available");
+    assert.equal(missing.tax.status, "incomplete");
+    assert.match(JSON.stringify(missing.tax.gaps), ma ? /maAdditionalIncome/ : /meDisabledVeteran/);
+    edit({ [key]: "" });
+    assert.deepEqual(estimate(), blank);
+    if (ma) edit({ maAdditionalIncome: "10700" });
+    else edit({ meDisabledVeteran: "true" });
+    edit({ [key]: "2400" });
+    const answered = estimate();
+    assert.equal(answered.status, "available");
+    assert.equal(answered.tax.netYearlyTax, ma ? 1000 : 1657 + 3060 + 200 + 983 + 2400 - 1600);
+  });
+}
+
+for (const age of [35, 70]) {
+  const senior = age === 70;
+  // $40,000 wages, federal table plus employee FICA.
+  const federal = (senior ? 1657 : 2623) + 3060;
+  test(`IL uses the payment after exemptions and freeze once for ICR at ${age}`, () => {
+    const { check } = owner("IL", age, 40000, "il-property-credit", /before Schedule ICR/, /senior assessment freeze/);
+    const base = federal + (senior ? 1786 : 1835);
+    check(0, 0, base);
+    if (senior) check(3000, 150, base + 2850);
+    else check(4200, 210, base + 3990);
+    check(3010, 151, base + 2859);
+    // The credit exhausts IL liability. Itemized property tax exhausts federal taxable income.
+    check(40000, senior ? 1786 : 1835, 3060 + 40000);
+  });
+
+  test(`MA Schedule CB uses net local tax and separate water charges at ${age}`, () => {
+    const { edit, check } = owner("MA", age, 0, "ma-senior-circuit-breaker", /before Circuit Breaker/, /abatements/);
+    if (senior) edit({ maAdditionalIncome: "10700", maAssessedValue: "300000", maWaterSewer: "1001" });
+    check(0, 0, 0);
+    check(2000, senior ? 1501 : 0, senior ? 499 : 2000);
+    if (senior) {
+      edit({ maEligiblePropertyTax: "1500" });
+      check(2000, 1001, 999);
+      edit({ maAssessedValue: "1371001" });
+      check(2000, 0, 2000);
+    }
+  });
+
+  test(`ME counts deferred tax only in the fairness credit at ${age}`, () => {
+    const { edit, check } = owner(
+      "ME",
+      age,
+      40000,
+      "me-property-fairness",
+      /before Property Tax Fairness/,
+      /Exclude deferred tax/,
+    );
+    const base = federal + 200 + (senior ? 983 : 1102);
+    edit({ meDisabledVeteran: "false" });
+    check(0, 0, base);
+    check(2400, 800, base + 1600);
+    if (senior) {
+      edit({ meDeferredTax: "2400" });
+      check(0, 800, base - 800);
+      edit({ meDeferredTax: "0" });
+    }
+    edit({ meDisabledVeteran: "true" });
+    check(2400, 1600, base + 800);
+  });
+
+  test(`RI uses the bill after municipal relief and pays RI-1040H separately at ${age}`, () => {
+    const { edit, check } = owner("RI", age, 0, "ri-elderly-disabled-property", /before RI-1040H/, /local exemptions/);
+    edit({ riPropertyClaim: "eligible", riAdditionalIncome: "10000", riAdditionalMember: "false" });
+    check(0, 0, 0);
+    check(1000, senior ? 600 : 0, senior ? 400 : 1000);
+    if (!senior) edit({ riPropertyClaim: "disabled" });
+    check(1200, 715, 485);
+    edit({ riEligibleTax: "850" });
+    check(1200, 450, 750);
+  });
+}

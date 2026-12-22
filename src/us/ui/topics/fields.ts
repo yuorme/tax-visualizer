@@ -520,7 +520,7 @@ export function fieldsFor(
   const adults = s.filingUnit.adults;
   if (topic === "Dependent care") {
     const unit = s.filingUnit;
-    if (meCare && (s.home === "US-ME" || view.destination === "US-ME")) {
+    if (meCare && showsState(s.home, view, "US-ME")) {
       const { total, possibleQuality } = meCare;
       const statement = unit.meCareProviderExpenses;
       fields.push({
@@ -1287,9 +1287,10 @@ export function fieldsFor(
       s.home === "US-MT"
         ? ` When the possible yearly totals are within $${materiality.annualTaxUsd}, assume zero refundable credit receipts on Schedule 2EC.`
         : "";
-    for (const { state, key: id, hint } of comparisonBills) {
+    for (const bill of comparisonBills) {
+      const { state, key: id, hint } = bill;
       if (!showsComparisonBill(s, view, state)) continue;
-      const label = `${state.slice(3)} final annual property tax bill (USD)`;
+      const label = "label" in bill ? bill.label : `${state.slice(3)} final annual property tax bill (USD)`;
       fields.push({
         id,
         label,
@@ -2021,7 +2022,7 @@ export function fieldsFor(
           "Enter the taxable railroad equivalent benefits left for line 43 after the Social Security adjustment. Exclude line 5b pensions.",
         );
     }
-    if (includes("US-RI")) {
+    if (showsState(s.home, view, "US-RI")) {
       choice(
         "riPropertyClaim",
         "Rhode Island property relief",
@@ -2092,7 +2093,7 @@ export function fieldsFor(
           : "Enter only your household’s share after public assistance. Exclude furnishings and utilities. Blank with an eligible claim confirms the full entered payment.",
       );
     }
-    if (includes("US-ME")) {
+    if (showsState(s.home, view, "US-ME")) {
       if (s.tenure === "owner")
         numeric(
           "meDeferredTax",
@@ -2113,7 +2114,7 @@ export function fieldsFor(
         "Either spouse must have a 100% permanent and total VA disability rating. This can double the fairness credit up to property tax or qualifying rent equivalent.",
       );
     }
-    if (includes("US-MA") && adults.some(a => outsideWorkingAgeCoverage({ age: a.age }))) {
+    if (showsState(s.home, view, "US-MA") && adults.some(a => outsideWorkingAgeCoverage({ age: a.age }))) {
       numeric(
         "maAdditionalIncome",
         "Other Massachusetts Schedule CB income (USD)",

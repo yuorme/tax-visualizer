@@ -262,6 +262,8 @@ function answersFor(s: UsScenario, state: Jurisdiction) {
     mdRtcIncome: "60000",
     maTaxableRental: "true",
     maAdditionalIncome: "0",
+    maAssessedValue: "300000",
+    maWaterSewer: "0",
     mnRenterDisabled: "false",
     neReservation: "0",
     nhDp8Assessment: "487100",
@@ -381,6 +383,32 @@ test("West chart offers California renter eligibility and both Idaho railroad am
   assert.notEqual(topicEstimate({ scenario: s, chartMembers: ["US-ID"] }, data).chart[0].total, null);
 });
 
+test("return-credit states complete every regional case with a personal bill for each owner", () => {
+  let count = 0;
+  for (const code of ["IL", "MA", "ME", "RI"] as const) {
+    const state = `US-${code}` as const;
+    const view = viewSchema.parse({ region: code === "IL" ? "midwest" : "northeast" });
+    for (const profile of profiles)
+      for (const tenure of profile.tenures) {
+        const s = household(profile, tenure, "US-NV");
+        const key = `${code.toLowerCase()}ComparisonPropertyBill`;
+        const answers = { ...answersFor(s, state), [key]: "1600" };
+        const estimate = () => topicEstimate({ scenario: s, chartMembers: [state] }, data);
+        answer(s, view, answers, estimate());
+        if (tenure === "owner") {
+          const fields = fieldsFor("Home", s, view);
+          assert.ok(fields.find(f => f.id === key)?.entered, key);
+          if (code === "RI") assert.equal(s.filingUnit.riPropertyClaim, "eligible");
+          if (code === "ME") assert.equal(s.filingUnit.meDisabledVeteran, false);
+          if (code === "MA" && seniors.includes(profile.id)) assert.equal(s.filingUnit.maWaterSewer, 0);
+        }
+        assert.notEqual(estimate().chart[0].total, null, `${code} ${profile.id}/${tenure}`);
+        count++;
+      }
+  }
+  assert.equal(count, 120);
+});
+
 const withheld = [
   {
     state: "US-DC",
@@ -429,11 +457,8 @@ const publishedKnownGaps = [
       "US-CO",
       "US-CT",
       "US-HI",
-      "US-IL",
       "US-LA",
-      "US-MA",
       "US-MD",
-      "US-ME",
       "US-MI",
       "US-MN",
       "US-MO",
@@ -441,7 +466,6 @@ const publishedKnownGaps = [
       "US-NH",
       "US-NJ",
       "US-NY",
-      "US-RI",
       "US-SD",
       "US-TN",
       "US-UT",

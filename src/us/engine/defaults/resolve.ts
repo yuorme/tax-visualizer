@@ -629,7 +629,10 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
           (data.jurisdiction !== "US-NJ" || scenario.filingUnit.njTaxableRental !== false)) && {
         northeastLaunchClaims: true as const,
       }),
+    // A personal comparison payment replaces the example's no-disability
+    // and no-other-income assumptions. Keep saved home and blank bills intact.
     ...(scenario.seniorResidence &&
+      (scenario.home === data.jurisdiction || annualPropertyBill === undefined) &&
       ["US-ME", "US-MA", "US-VT"].includes(data.jurisdiction) && { northeastLaunchClaims: true as const }),
     ...(scenario.seniorResidence &&
       ["US-AZ", "US-ID", "US-NM", "US-CA", "US-OR", "US-HI"].includes(data.jurisdiction) && {
