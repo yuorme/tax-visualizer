@@ -7,5 +7,5 @@
   "dependent": { "comprehensive": 0, "county": 0, "tax": 800 },
   "eligibleSpouse": { "comprehensive": 230, "county": 350 },
   "joint": { "county": 350, "tax": 702.5 },
-  "boundary": [{ "bill": 44, "rebate": 0 }, { "bill": 45, "gap": "nmRebateCounty" }]
+  "boundary": [{ "bill": 44, "rebate": 7.572385389212316 }, { "bill": 45, "rebate": 8.077211081826471 }]
 }

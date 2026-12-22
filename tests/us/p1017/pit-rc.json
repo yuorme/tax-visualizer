@@ -9,7 +9,7 @@
     "line14": 195,
     "alternative14": 195,
     "other": 10,
-    "spread": 19,
+    "spread": 9,
     "full": 1134.5,
     "zero": 1115.5
   },
@@ -23,7 +23,7 @@
     "line14": 195,
     "alternative14": 195,
     "other": 6,
-    "spread": 15,
+    "spread": 9,
     "full": 1126.5,
     "zero": 1111.5
   },
@@ -37,7 +37,7 @@
     "line14": 142,
     "alternative14": 142,
     "other": 15,
-    "spread": 24,
+    "spread": 9,
     "full": 1747,
     "zero": 1723
   },
@@ -159,7 +159,7 @@
     "line14": 142,
     "alternative14": 142,
     "other": 6,
-    "spread": 15
+    "spread": 9
   },
   {
     "id": "three-way",
@@ -171,6 +171,6 @@
     "line14": 124,
     "alternative14": 124,
     "other": 1,
-    "spread": 10
+    "spread": 9
   }
 ]

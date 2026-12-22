@@ -1,4 +1,5 @@
 import { z } from "zod";
+import nmPopulation from "../../../data/us/2026/local/nm/counties.json" with { type: "json" };
 import workingAgeCoverage from "../../../data/us/working-age-coverage.json" with { type: "json" };
 import { ksClaimSchema } from "./kansas.ts";
 import {
@@ -9,6 +10,8 @@ import {
   percentSchema,
   taxYearSchema,
 } from "./values.ts";
+
+export const nmCounties = Object.keys(nmPopulation.residents);
 
 // Each entry covers this recipient's annual benefits of one kind. Gross is before Medicare
 // premiums and repayments and includes workers' compensation offsets (so SSA-1099/RRB-1099 Box 5
@@ -469,7 +472,8 @@ export const filingUnitSchema = z
     // Qualifying PIT-ADJ expenses before the separately reported after-tax premiums.
     nmMedical: nonnegativeSchema.optional(),
     nmPitRcRent: nonnegativeSchema.optional(),
-    nmRebateCounty: z.boolean().optional(),
+    // Preserve old eligibility answers until a county is chosen. Neither answer identifies a particular county.
+    nmRebateCounty: z.union([z.enum(nmCounties), z.boolean()]).optional(),
     nmPitRc: z
       .strictObject({
         // PIT-RC line 5 receipts above the federally taxable pensions of both spouses.

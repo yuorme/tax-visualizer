@@ -424,7 +424,7 @@ test("NM rebate bands and tenure", () => {
   });
   const u = owner.filingUnit;
   u.nmPitRc = { additionalHouseholdIncome: 16000, pensionBasis: 0 };
-  gap(owner, /nmRebateCounty/);
+  assert.equal(result(owner).credit("nm-county-low-income-property-rebate"), 198 * (1073006 / 2125498));
   u.nmRebateCounty = false;
   assert.equal(result(owner).credit("nm-senior-property-rebate"), nm.property[1]);
   assert.equal(result(owner).credit("nm-county-low-income-property-rebate"), nm.outsideCounty);
