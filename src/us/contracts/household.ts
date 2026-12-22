@@ -1199,9 +1199,16 @@ function finalBill<Code extends string>(code: Code, name: string, relief: string
 }
 
 // The local bill is final, but a separate return credit still uses the payment.
-function paidBill<Code extends string>(code: Code, name: string, credit: string, basis: string) {
+function paidBill<Code extends string>(
+  code: Code,
+  name: string,
+  credit: string,
+  basis: string,
+  dependent?: "meEligiblePropertyTax" | "ilEligiblePropertyTax",
+) {
   return {
     ...comparisonKey(code, name),
+    dependent,
     label: `${code} annual property tax before ${credit} (USD)`,
     hint: `Enter ${basis} Do not subtract the ${credit}. This affects only the ${name} comparison.`,
   } as const;
@@ -1244,7 +1251,8 @@ export const comparisonBills = [
     "IL",
     "Illinois",
     "Schedule ICR credit",
-    "the prior year’s tax paid this year after homestead exemptions and any senior assessment freeze. Exclude deferred or unpaid installments. Enter the eligible Schedule ICR share separately if it differs.",
+    "property tax paid this year after homestead exemptions and any senior assessment freeze, usually the prior year’s levy. Include qualifying back taxes and the seller’s prorated tax paid at closing. Exclude unpaid installments, interest, penalties and fees. Enter the eligible Schedule ICR share separately if it differs.",
+    "ilEligiblePropertyTax",
   ),
   paidBill(
     "MA",
@@ -1257,6 +1265,7 @@ export const comparisonBills = [
     "Maine",
     "Property Tax Fairness Credit",
     "the full property tax you paid this year after exemptions. Exclude deferred tax paid by Maine. Enter any smaller qualifying share and eligible deferral separately for PTFC.",
+    "meEligiblePropertyTax",
   ),
   paidBill(
     "RI",
@@ -1402,6 +1411,15 @@ export function pruneDcDisabilityClaimants(s: UsScenario) {
     o.dcDisabilityClaimants = o.dcDisabilityClaimants.filter(id => s.filingUnit.adults.some(a => a.id === id));
 }
 
+// A launch estimate is not an entered bill. Zero, however, is an explicit payment.
+export function prunePropertyPayments(s: UsScenario) {
+  for (const bill of comparisonBills) {
+    if (!("dependent" in bill) || !bill.dependent) continue;
+    const amount = bill.state === s.home ? s.homeOverrides?.annualPropertyBill : s[bill.key];
+    if (s.tenure !== "owner" || amount === undefined) delete s.filingUnit[bill.dependent];
+  }
+}
+
 /** Parsing saved links uses exactly the same validation as edits. No coercion of blanks, null, or strings. */
 export function parseScenario(raw: unknown): UsScenario {
   const scenario = scenarioSchema.parse(raw);
@@ -1411,6 +1429,7 @@ export function parseScenario(raw: unknown): UsScenario {
   )
     delete scenario.filingUnit.caRenterEligible;
   pruneDcDisabilityClaimants(scenario);
+  prunePropertyPayments(scenario);
   if (scenario.nhHomesteadRelief && scenario.homeOverrides?.nhHomesteadRelief) {
     delete scenario.homeOverrides.nhHomesteadRelief;
     if (Object.keys(scenario.homeOverrides).length === 2) delete scenario.homeOverrides;
@@ -1435,7 +1454,9 @@ export function changeHome(scenario: UsScenario, home: UsScenario["home"]): UsSc
   retainKansasReceipt(valid);
   for (const { state, key } of comparisonBills) if (home === state) delete valid[key];
   const { homeOverrides: _discarded, ...rest } = valid;
-  return scenarioSchema.parse({ ...rest, home });
+  const moved = scenarioSchema.parse({ ...rest, home });
+  prunePropertyPayments(moved);
+  return moved;
 }
 
 /** An integrator calls this per bar; destination and region changes must not mutate the saved scenario. */

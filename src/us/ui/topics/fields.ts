@@ -5,6 +5,7 @@ import {
   comparisonBills,
   nmCounties,
   outsideWorkingAgeCoverage,
+  prunePropertyPayments,
   retainKansasReceipt,
   type UsScenario,
 } from "../../contracts/household.ts";
@@ -2030,7 +2031,7 @@ export function fieldsFor(
         unit.ilEligiblePropertyTax,
         undefined,
         v => setOptional(unit, "ilEligiblePropertyTax", v),
-        "Enter the share of the prior year’s tax paid this year for the time you owned and lived in your principal residence. Exclude other units and separately deeded condo parking. Blank uses the full bill. The credit uses at most the bill.",
+        "Enter tax paid this year for the time you owned and lived in your principal residence, usually from the prior year’s levy. Include qualifying back taxes and the seller’s prorated tax paid at closing. Exclude interest, penalties, fees, other units, separately deeded condo parking and the federally deductible business portion. Blank uses the full bill. The credit uses at most the bill.",
       );
     if (showsState(s.home, view, "US-RI")) {
       choice(
@@ -3678,6 +3679,17 @@ export function applyTopicPending(
     }
     const text = pending.get(field.id);
     if (text === undefined) continue;
+    // Discard even an invalid pending share when its bill is being removed.
+    if (
+      topic === "Home" &&
+      comparisonBills.some(
+        bill =>
+          "dependent" in bill &&
+          bill.dependent === field.id &&
+          (s.tenure === "renter" || pending.get(bill.state === s.home ? "annualPropertyBill" : bill.key) === ""),
+      )
+    )
+      continue;
     // Switching tenure can hide an owner field while its invalid entry is still pending.
     if (
       s.tenure === "renter" &&
@@ -3720,6 +3732,7 @@ export function applyTopicPending(
       throw new FieldError(field.id, error instanceof Error ? error.message : "Check the household entries.");
     }
   }
+  if (topic === "Home") prunePropertyPayments(s);
   if (
     topic === "Home" &&
     s.homeOverrides?.dcScheduleH &&

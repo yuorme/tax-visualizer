@@ -160,6 +160,43 @@ const calculateFiled = createStateCreditCalculator({ federalData: data.federal }
 for (const state of ["US-ME", "US-IL"] as const) {
   const me = state === "US-ME";
   const id = me ? "meEligiblePropertyTax" : "ilEligiblePropertyTax";
+  for (const home of [state, "US-NV"] as const) {
+    test(`${state} qualifying amount follows only its own bill from ${home}`, () => {
+      const view = viewSchema.parse(home === state ? {} : { destination: state });
+      const bill = home === state ? "annualPropertyBill" : me ? "meComparisonPropertyBill" : "ilComparisonPropertyBill";
+      const otherBill = me ? "ilComparisonPropertyBill" : "meComparisonPropertyBill";
+      const otherId = me ? "ilEligiblePropertyTax" : "meEligiblePropertyTax";
+      const s = changeHome(defaultUsScenario(), home);
+      s[otherBill] = 900;
+      s.filingUnit[otherId] = 800;
+      const edit = (values: Record<string, string>) =>
+        applyTopicPending("Home", s, view, new Map(Object.entries(values)));
+      const reload = () => readUsDraft(new URLSearchParams(usScenarioHash(s).slice(1)));
+      edit({ [bill]: "3300", [id]: "2300" });
+      assert.equal(reload()?.filingUnit[id], 2300);
+      const moved = changeHome(s, home === state ? "US-NV" : state);
+      assert.equal(moved.filingUnit[id], undefined);
+      assert.equal(moved[otherBill], 900);
+      assert.equal(moved.filingUnit[otherId], 800);
+      edit({ [id]: "2400", [bill]: "" });
+      assert.equal(s.filingUnit[id], undefined);
+      assert.equal(s[otherBill], 900);
+      assert.equal(s.filingUnit[otherId], 800);
+      s.filingUnit[id] = 2300;
+      const restored = reload();
+      assert.ok(restored);
+      assert.equal(restored.filingUnit[id], undefined);
+      assert.equal(restored.filingUnit[otherId], 800);
+      edit({ [bill]: "3300", [id]: "2300" });
+      edit({ [bill]: "", [id]: "invalid" });
+      assert.equal(s.filingUnit[id], undefined);
+      edit({ [bill]: "3300", [id]: "2300" });
+      edit({ tenure: "renter", [id]: "invalid" });
+      edit({ tenure: "owner" });
+      assert.equal(s.filingUnit[id], undefined);
+      assert.equal(s.filingUnit[otherId], undefined);
+    });
+  }
   const line = me ? "credit:me-property-fairness:applied" : "credit:il-property-credit:applied";
   for (const age of [35, 70]) {
     const senior = age === 70;

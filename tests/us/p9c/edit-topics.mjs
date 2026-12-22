@@ -1390,6 +1390,20 @@ async function exercise(page) {
   const savedShares = await share();
   assert.equal(savedShares.filingUnit.meEligiblePropertyTax, 2300);
   assert.equal(savedShares.filingUnit.ilEligiblePropertyTax, 2300);
+  for (const [code, restored, replacement] of [
+    ["ME", "$7,500", "$7,500"],
+    ["IL", "$9,353", "$9,733"],
+  ]) {
+    await away(`US-${code}`);
+    const bill = `${code.toLowerCase()}ComparisonPropertyBill`;
+    const eligible = `${code.toLowerCase()}EligiblePropertyTax`;
+    await fill(bill, "");
+    assert.equal(await total("comparison"), restored);
+    assert.equal((await share()).filingUnit[eligible], undefined);
+    await fill(bill, 3400);
+    assert.equal(await total("comparison"), replacement);
+    assert.equal(draft().filingUnit[eligible], undefined);
+  }
   await fits();
 }
 
