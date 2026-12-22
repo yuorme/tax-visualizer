@@ -177,7 +177,6 @@ const newUsPaths = [
 const labelerWorkflow = ".github/workflows/needs-human.yml";
 const labelerTest = "tests/needs-human.test.ts";
 const ownedPaths = {
-  labeler: [labelerWorkflow, labelerTest],
   us: [
     "src/us/engine/federal.ts",
     "tests/us/sub/input.yaml",
@@ -250,6 +249,19 @@ for (const [scope, files] of Object.entries(ownedPaths)) {
   });
 }
 
+test("Markdown alongside either labeler path requires full checks", t => {
+  for (const file of [labelerWorkflow, labelerTest]) {
+    const f = fixture(t);
+    f.write(file);
+    f.git("mv", "docs/remove.md", "docs/renamed.md");
+    assert.equal(f.run([f.base, "HEAD"]), "shared");
+    f.commit();
+    assert.equal(f.pr(), "shared");
+    assert.equal(f.push(), "shared");
+    assert.equal(f.publishes(), true);
+  }
+});
+
 test("only the labeler workflow and its test may use focused validation", t => {
   for (const files of [[labelerWorkflow], [labelerTest], [labelerWorkflow, labelerTest]]) {
     const f = fixture(t);
@@ -270,10 +282,23 @@ test("only the labeler workflow and its test may use focused validation", t => {
   }
 });
 
+test("deleting either labeler path alone requires full checks", t => {
+  for (const file of [labelerWorkflow, labelerTest]) {
+    const f = fixture(t);
+    f.write(file);
+    const base = f.commit();
+    fs.unlinkSync(path.join(f.repo, file));
+    assert.equal(f.run([base, "HEAD"]), "shared", file);
+    f.commit();
+    assert.equal(f.pr(base), "shared", file);
+  }
+});
+
 test("renaming either labeler path out of the allowlist requires full checks, even into docs", t => {
   for (const [from, to] of [
     [labelerWorkflow, "docs/old.md"],
     [labelerTest, "tests/renamed.test.ts"],
+    [labelerTest, "docs/old.md"],
   ]) {
     const f = fixture(t);
     f.write(from);
@@ -325,7 +350,8 @@ test("the automatic check dispatches each scope and propagates the selected comm
   f.git("update-ref", "refs/remotes/origin/main", base);
   for (const [files, scope, output] of [
     [["docs/update.md"], "docs", "checked Markdown"],
-    [[labelerTest, "docs/update.md"], "labeler", "run check:labeler"],
+    [[labelerTest], "labeler", "run check:labeler"],
+    [[labelerTest, "docs/update.md"], "shared", "run check"],
     [[labelerWorkflow, "tests/update.test.ts"], "shared", "run check"],
     [["tests/us/update.ts"], "us", "run check:us"],
     [["src/engine/update.ts"], "ca", "run check:ca"],

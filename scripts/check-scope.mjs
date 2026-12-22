@@ -150,6 +150,7 @@ function classifyBrowser(changed) {
 function classify(changed) {
   if (!changed.length) return "shared";
   const scopes = new Set(changed.map(pathScope));
+  if (scopes.has("labeler") && scopes.size > 1) return "shared";
   scopes.delete("docs");
   if (!scopes.size) return "docs";
   return scopes.size === 1 ? scopes.values().next().value : "shared";
@@ -185,7 +186,7 @@ function resolveChanges(args) {
   if (!eventMode) changed.push(...paths(git("ls-files", "--others", "--exclude-standard", "-z")));
   const scope = classify(changed);
   if (scope === "labeler") {
-    // A rename into Markdown still removes a file required by the focused test.
+    // Focused validation requires both files to remain present.
     const removed = comparisons.some(refs =>
       changedPaths("--diff-filter=D", ...refs).some(file => labelerPaths.has(file)),
     );
