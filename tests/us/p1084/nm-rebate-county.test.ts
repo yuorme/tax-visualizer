@@ -104,7 +104,7 @@ test("The county question follows Section 125 wages and excludes a claimable fil
   assert.equal(countyVisible(scenario), false);
 });
 
-test("A small line 18c award remains editable even when the engine can assume no claim", () => {
+test("A small line 18c award remains editable with a weighted default", () => {
   const scenario = owner();
   const view = viewSchema.parse({});
   const edit = (key: string, value: string) => applyTopicPending("Home", scenario, view, new Map([[key, value]]));
@@ -119,7 +119,11 @@ test("A small line 18c award remains editable even when the engine can assume no
   edit("nmRebateCounty", "true");
   const after = nmColumn(topicEstimate({ scenario }, data), false);
   assert.equal(after.status, "complete");
-  assert.equal((before.netYearlyTax - after.netYearlyTax).toFixed(4), "1.0000");
+  assert.equal((before.netYearlyTax - after.netYearlyTax).toFixed(4), "0.4952");
+  edit("nmRebateCounty", "Taos");
+  const outside = nmColumn(topicEstimate({ scenario }, data), false);
+  assert.equal(outside.status, "complete");
+  assert.equal((outside.netYearlyTax - after.netYearlyTax).toFixed(4), "1.0000");
 });
 
 test("Choosing Yes before entering PIT-RC receipts prompts for other income, including zero", () => {
@@ -182,23 +186,36 @@ for (const besideNj of [false, true]) {
         ]),
       );
 
-      // Before answering nmRebateCounty, the county choice is offered in Home and NM withholds a total without #914.
       const estimate = topicEstimate({ scenario, destination: view.destination }, data);
       const homeFields = fieldsFor("Home", scenario, view, estimate);
       assert.ok(homeFields.some(f => f.id === "nmRebateCounty"));
       assert.ok(homeFields.some(f => f.id === "nmPitRcIncome"));
 
       const before = nmColumn(estimate, besideNj);
-      assert.equal(before.status, "incomplete");
-      assert.equal(before.netYearlyTax, null);
-      assert.ok(
-        before.gaps.some(
-          g => (g.path === "nmRebateCounty" || g.reason.includes("nmRebateCounty")) && !g.reason.includes("914"),
-        ),
-        JSON.stringify(before.gaps),
-      );
+      assert.equal(before.status, "complete");
+      const reviewed = {
+        "single-eitc": [2669.74, 3914.13],
+        "hoh-eitc-two-children": [-8107.14, -6891.64],
+        "mfj-eitc-two-children": [-8742.46, -7663.39],
+      };
+      assert.equal(before.netYearlyTax.toFixed(2), reviewed[profileId][Number(besideNj)].toFixed(2));
 
-      // Answer No, then Yes, through the Home topic editor.
+      if (!besideNj) {
+        const comparison = topicEstimate({ scenario, destination: "US-NJ" }, data);
+        assert.equal(nmColumn(comparison, false).netYearlyTax, before.netYearlyTax);
+        // Match the NM-home household quantities in the reverse column. The NJ defaults above differ.
+        const shared = changeHome(structuredClone(scenario), "US-NJ");
+        const spendingCell = { "single-eitc": 366, "hoh-eitc-two-children": 444, "mfj-eitc-two-children": 650 };
+        shared.household = {
+          homeValue: 293400,
+          annualMiles: 15208.06454 * shared.filingUnit.adults.length,
+          annualTaxableSpending: spendingCell[profileId] / 0.0488,
+        };
+        const reverse = topicEstimate({ scenario: shared, destination: "US-NM" }, data);
+        assert.equal(nmColumn(reverse, true).netYearlyTax?.toFixed(2), reviewed[profileId][0].toFixed(2));
+      }
+
+      // Retain the two legacy endpoints and verify the blank is the weighted award between them.
       const totals: Record<"false" | "true", number> = { false: Number.NaN, true: Number.NaN };
       for (const answer of ["false", "true"] as const) {
         applyTopicPending("Home", scenario, view, new Map([["nmRebateCounty", answer]]));
@@ -209,6 +226,7 @@ for (const besideNj of [false, true]) {
         totals[answer] = tax.netYearlyTax;
       }
 
+      assert.equal((totals.false - before.netYearlyTax).toFixed(4), "176.6890");
       // Participating counties give the $350 PIT-RC RC-7 cap below non-participating counties.
       assert.equal((totals.false - totals.true).toFixed(4), "350.0000");
       if (!besideNj && profileId === "mfj-eitc-two-children") {

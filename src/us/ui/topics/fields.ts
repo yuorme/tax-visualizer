@@ -2,6 +2,7 @@ import materiality from "../../../../data/us/materiality.json" with { type: "jso
 import { displayDistance, displayEfficiency, metricDistance, metricEfficiency } from "../../../ui/driving-units.ts";
 import {
   clearSouthAtlanticPension,
+  nmCounties,
   outsideWorkingAgeCoverage,
   retainKansasReceipt,
   type UsScenario,
@@ -2326,21 +2327,27 @@ export function fieldsFor(
           "For an owned manufactured home include qualifying lot rent and government subsidies. Blank assumes no lot rent.",
         );
       // Pending edits rebuild the bindings before the next estimate is available.
-      if (s.tenure === "owner" && (!estimate || estimate.showNmRebateCounty))
+      if (s.tenure === "owner" && (!estimate || estimate.showNmRebateCounty)) {
+        const county = unit.nmRebateCounty;
+        const options: [string, string][] = nmCounties.map(name => [name, name]);
+        if (typeof county === "boolean")
+          options.unshift([String(county), county ? "Rebate county (saved)" : "Other county (saved)"]);
         choice(
           "nmRebateCounty",
-          "New Mexico PIT-RC rebate county",
-          unit.nmRebateCounty?.toString(),
-          "Unknown",
-          yesNo,
-          v => setOptional(unit, "nmRebateCounty", v === "" ? undefined : v === "true"),
-          "Choose Yes if your principal residence is in Los Alamos, Santa Fe, Doña Ana or Bernalillo County." +
+          "New Mexico county of residence",
+          county?.toString(),
+          "Statewide average",
+          options,
+          v => setOptional(unit, "nmRebateCounty", v === "true" || v === "false" ? v === "true" : v || undefined),
+          "Choose the county of your principal residence for PIT-RC line 18c. Blank uses the population-weighted statewide rebate." +
             (nmBeforeRebate
               ? " For a bill before the PIT-RC rebate, leave property relief included in the bill set to No."
               : s.home === "US-NM"
                 ? " Enter the tax after valuation relief and before PIT-RC rebates."
                 : ""),
+          true,
         );
+      }
     }
   } else if (topic === "Driving") {
     shared("annualMiles", metric ? "Annual distance (km)" : "Annual distance (miles)", "distance");

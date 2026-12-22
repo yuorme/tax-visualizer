@@ -1,0 +1,11 @@
+[
+  { "county": "Los Alamos", "income": 19000, "bill": 800, "rebate": 350 },
+  { "county": "Taos", "income": 19000, "bill": 800, "rebate": 0 },
+  { "county": "Doña Ana", "income": 24000, "bill": 90, "rebate": 32 },
+  { "county": "Santa Fe", "income": 24001, "bill": 800, "rebate": 0 },
+  { "county": "Bernalillo", "income": 24000, "bill": 500, "rebate": 175 },
+  { "county": null, "income": 19000, "bill": 800, "rebate": 176.68899241495404 },
+  { "county": null, "income": 24000, "bill": 90, "rebate": 16.154422163652942 },
+  { "county": true, "income": 19000, "bill": 800, "rebate": 350 },
+  { "county": false, "income": 19000, "bill": 800, "rebate": 0 }
+]

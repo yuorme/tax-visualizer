@@ -198,7 +198,7 @@ function nmCountyRebate(input: Omit<HousingInput, "federal">, p: Program["params
   return Math.min(number(p, "maximum-rebate", "USD/year"), roundProduct(Math.round(ownerBill(input)), rate));
 }
 
-/** Keep both Yes and No editable whenever a participating county would pay a rebate. */
+/** Keep the county editable whenever a participating county would pay a rebate. */
 export function nmCountyEligible(
   input: Pick<HousingInput, "filingUnit" | "quantities" | "jurisdictionInputs">,
   housing: CreditInput["data"]["housingCredits"],
@@ -212,6 +212,24 @@ export function nmCountyEligible(
   const rebate = covered(() => nmCountyRebate({ ...input, workers: workers.value }, rule.params));
   return rebate.status === "complete" && rebate.value > 0;
 }
+
+const nmPropertyRebate = propertyBillCredit(109, (input, { params: p, program }) => {
+  const county = input.filingUnit.nmRebateCounty;
+  if (county === false) return { amount: 0 };
+  if (typeof county === "string") {
+    const eligible = p["eligible-counties"];
+    if (!Array.isArray(eligible) || !eligible.length)
+      throw new CoverageError("eligible-counties", "Missing PIT-RC participating counties");
+    if (!eligible.some(name => name === county)) return { amount: 0 };
+  }
+  const rebate = nmCountyRebate(input, p);
+  if (!rebate) return { amount: 0 };
+  // All participating counties use Table 3. Weight the rounded, capped line once, including in trials.
+  const amount = county === undefined ? rebate * number(p, "population-weighted-eligibility", "fraction") : rebate;
+  if (!input.jurisdictionInputs.nmPitRcTrial && amount > materiality.annualTaxUsd && !statewidePitRc(input, program))
+    confirmPitRcReceipts(input.filingUnit);
+  return { amount };
+});
 
 export const housingCredits: CreditRegistry = {
   "hi-low-income-renter-credit": {
@@ -281,29 +299,8 @@ export const housingCredits: CreditRegistry = {
         () => propertyTaxAfterRelief(ownerBill(input), requiredCredit(applied, "mt-property-tax-assistance")),
       ),
   },
-  // Ask for a material county first, as in the pre-deduction property calculation.
-  "nm-county-low-income-property-rebate": propertyBillCredit(109, (input, { params: p, program }) => {
-    const eligible = input.filingUnit.nmRebateCounty;
-    const unit = input.filingUnit;
-    if (eligible === false) return { amount: 0 };
-    const rebate = nmCountyRebate(input, p);
-    if (!rebate) return { amount: 0 };
-    if (statewidePitRc(input, program))
-      return { amount: rebate * number(p, "population-weighted-eligibility", "fraction") };
-    // Only the personal return can switch from the no-claim fallback to a participating county.
-    if (eligible === undefined && input.jurisdictionInputs.nmPitRcTrial) {
-      return { amount: input.jurisdictionInputs.nmPitRcTrial.claimCounty ? rebate : 0 };
-    }
-    if (!input.jurisdictionInputs.nmPitRcTrial && rebate > materiality.annualTaxUsd) {
-      if (eligible === undefined)
-        throw new CoverageError(
-          "nmRebateCounty",
-          "In Home, confirm whether your principal residence is in a PIT-RC rebate county for line 18c.",
-        );
-      confirmPitRcReceipts(unit);
-    }
-    return { amount: eligible ? rebate : 0 };
-  }),
+  "nm-county-low-income-property-rebate": nmPropertyRebate,
+  "nm-county-low-income-property-rebate-v3": nmPropertyRebate,
   "wa-senior-property-exemption": propertyBillCredit(120, (input, { params: p }) => {
     if (
       input.quantities.tenure !== "owner" ||

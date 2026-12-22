@@ -770,6 +770,15 @@ function deductionDifferences(result: Case["result"], total: number, senior: num
 let originalIncome: Table | undefined;
 let regionalIncome: Table | undefined;
 export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
+  return score(sample, tables, evidence, false);
+}
+
+// The guard reconstructs raw differences without applying any reviewed replacements.
+export function scoreControl(sample: Case, tables: Captures, evidence: Evidence) {
+  return score(sample, tables, evidence, true);
+}
+
+function score(sample: Case, tables: Captures, evidence: Evidence, control: boolean) {
   const { state, profile, tenure } = sample.input;
   const id = [state, profile, tenure].join("/");
   const sheet = tables.hand.get(id);
@@ -784,7 +793,7 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
   const raw = compare(oracle, sheet, sample, supplement);
   const aligned = { ...oracle };
   const statewide = supplement && { ...supplement };
-  const findings = evidence.findings.filter(f => f.id === id);
+  const findings = control ? [] : evidence.findings.filter(f => f.id === id);
   for (const finding of findings) {
     const row = finding.view === "aligned" ? aligned : statewide;
     assert.ok(row && (finding.view === "aligned" || sample.input.county), `orphan finding ${id}`);
@@ -807,14 +816,17 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
   // Original regional controls can be scored without a later hand.csv overlay.
   // A submitted worksheet must retain its own columns even in the raw replay
   // (which deliberately strips findings), and even if its coverage is edited.
-  const submitted = plan && plan.hand === evidence.hand;
+  // A standalone charge comparison (#1027) has one return and no manifest.
+  // A submission always has 30 returns and requires both coverage and probes.
+  const standalone = tables.hand.size === 1 && !evidence.coverage.length && !evidence.probes.length;
+  const submitted = plan && plan.hand === evidence.hand && !standalone;
   const declaredFields = new Set([...coverage].filter(field => !plan?.sparse[field] || columns.has(field)));
   if (submitted) for (const field of columns) declaredFields.add(field);
   run.lineFailures = worksheetLineFailures(sample, sheet, aligned, declaredFields);
   if (submitted) {
     for (const field of columns)
       if (!sheet[field]?.trim() || !Number.isFinite(Number(sheet[field]))) run.lineFailures.push(field);
-    if (evidence.hand === "hand.csv" && (coverage.size || evidence.probes.length)) {
+    if (evidence.hand === "hand.csv") {
       const expected = new Set([...plan.required, ...Object.keys(plan.sparse), ...plan.references]);
       for (const field of expected) if (!coverage.has(field)) run.lineFailures.push(field);
       for (const field of coverage) if (!expected.has(field)) run.lineFailures.push(field);
@@ -971,7 +983,10 @@ export function scoreCase(sample: Case, tables: Captures, evidence: Evidence) {
     }
     if (split) {
       if (corrected) checkCharges(statewide);
-      assert.ok(Math.abs(homeRun.localRefund) < 0.0001, `${id} PA local refund`);
+      // PE reports zero for Philadelphia. The raw difference must equal the
+      // worksheet petition. The scored difference must always be below $0.0001.
+      assert.equal(value(supplement, "household_refundable_local_tax_credits"), 0, `${id} PA raw refund`);
+      assert.ok(Math.abs(homeRun.localRefund - (control ? refund : 0)) < 0.0001, `${id} PA local refund`);
     }
     run.rawStatewide = differences(homeRaw);
     run.statewide = differences(homeRun);
@@ -1062,7 +1077,7 @@ function requireReview(e: Evidence, digest: string) {
   assert.ok(pin && pin.digest === digest, `missing or stale independent capture review ${e.state}`);
   assert.match(
     pin.review,
-    /^https:\/\/github\.com\/yuorme\/tax-visualizer\/pull\/\d+#(?:issuecomment-|pullrequestreview-)\d+$/,
+    /^https:\/\/github\.com\/yuorme\/tax-visualizer\/(?:pull\/\d+#(?:issuecomment-|pullrequestreview-)|issues\/\d+#issuecomment-)\d+$/,
   );
 }
 

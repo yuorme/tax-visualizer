@@ -1759,7 +1759,7 @@ housingCredits:
           - { status: available, value: 150, unit: USD/year, evidence: *nmClaim }
           - { status: available, value: 180, unit: USD/year, evidence: *nmClaim }
     - id: nm-county-low-income-property-rebate
-      program: nm-county-low-income-property-rebate-v2
+      program: nm-county-low-income-property-rebate-v3
       stage: housing-credit
       effective:
         from: 2026-01-01
@@ -1903,13 +1903,12 @@ housingCredits:
             estimated: true
             derivation: >-
               In eligible-counties order, (667601 + 229091 + 19407 + 156907) / 2125498.
-              Reserve this estimate for statewide comparisons with unknown county
-              (https://github.com/yuorme/tax-visualizer/issues/736).
+              Use the POPESTIMATE2025 counts in local/nm/counties.json when no county is selected
+              (https://github.com/yuorme/tax-visualizer/issues/1096).
         calculation: >-
           For owners in a participating county, apply the Table 3 MGI rate to the principal residence
-          bill and cap the rounded product once per return. Weight only the statewide estimate after
-          capping. Ask for material missing personal facts. Assume no county award for an immaterial
-          unknown county. Renters, nonparticipating counties and returns without a qualifying claimant
+          bill and cap the rounded product once per return. For an unknown county, multiply that award
+          by the participating population share. Renters, nonparticipating counties and returns without a qualifying claimant
           receive zero (PIT-RC Statement C, RC-2).
 localIncome:
   basicEffectivePercentOfGross:

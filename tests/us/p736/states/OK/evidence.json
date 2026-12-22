@@ -1,0 +1,832 @@
+{
+  "facts": [
+    {
+      "profile": "single-eitc",
+      "claim": {
+        "jurisdiction": "US-OK",
+        "tenure": "owner",
+        "filingUnit": {
+          "okSalesClaim": "ordinary",
+          "okOtherReceipts": 0,
+          "okEitcReceived": {
+            "federal": 649,
+            "oklahoma": 0
+          }
+        }
+      },
+      "source": {
+        "file": "p736-ks-ne-eitc.txt",
+        "line": "Maximum Amount of Credit"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 738,
+        "derivation": "Timely ordinary resident. No other receipts or state payment. One prior federal payment at the 2025 maximum."
+      }
+    },
+    {
+      "profile": "single-eitc",
+      "claim": {
+        "jurisdiction": "US-OK",
+        "tenure": "renter",
+        "filingUnit": {
+          "okSalesClaim": "ordinary",
+          "okOtherReceipts": 0,
+          "okEitcReceived": {
+            "federal": 649,
+            "oklahoma": 0
+          }
+        }
+      },
+      "source": {
+        "file": "p736-ks-ne-eitc.txt",
+        "line": "Maximum Amount of Credit"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 738,
+        "derivation": "Timely ordinary resident. No other receipts or state payment. One prior federal payment at the 2025 maximum."
+      }
+    },
+    {
+      "profile": "hoh-eitc-two-children",
+      "claim": {
+        "jurisdiction": "US-OK",
+        "tenure": "owner",
+        "filingUnit": {
+          "okSalesClaim": "ordinary",
+          "okOtherReceipts": 0,
+          "okEitcReceived": {
+            "federal": 7152,
+            "oklahoma": 0
+          }
+        }
+      },
+      "source": {
+        "file": "p736-ks-ne-eitc.txt",
+        "line": "Maximum Amount of Credit"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 738,
+        "derivation": "Timely ordinary resident. No other receipts or state payment. One prior federal payment at the 2025 maximum."
+      }
+    },
+    {
+      "profile": "hoh-eitc-two-children",
+      "claim": {
+        "jurisdiction": "US-OK",
+        "tenure": "renter",
+        "filingUnit": {
+          "okSalesClaim": "ordinary",
+          "okOtherReceipts": 0,
+          "okEitcReceived": {
+            "federal": 7152,
+            "oklahoma": 0
+          }
+        }
+      },
+      "source": {
+        "file": "p736-ks-ne-eitc.txt",
+        "line": "Maximum Amount of Credit"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 738,
+        "derivation": "Timely ordinary resident. No other receipts or state payment. One prior federal payment at the 2025 maximum."
+      }
+    },
+    {
+      "profile": "mfj-eitc-two-children",
+      "claim": {
+        "jurisdiction": "US-OK",
+        "tenure": "owner",
+        "filingUnit": {
+          "okSalesClaim": "ordinary",
+          "okOtherReceipts": 0,
+          "okEitcReceived": {
+            "federal": 7152,
+            "oklahoma": 0
+          }
+        }
+      },
+      "source": {
+        "file": "p736-ks-ne-eitc.txt",
+        "line": "Maximum Amount of Credit"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 738,
+        "derivation": "Timely ordinary resident. No other receipts or state payment. One prior federal payment at the 2025 maximum."
+      }
+    },
+    {
+      "profile": "mfj-eitc-two-children",
+      "claim": {
+        "jurisdiction": "US-OK",
+        "tenure": "renter",
+        "filingUnit": {
+          "okSalesClaim": "ordinary",
+          "okOtherReceipts": 0,
+          "okEitcReceived": {
+            "federal": 7152,
+            "oklahoma": 0
+          }
+        }
+      },
+      "source": {
+        "file": "p736-ks-ne-eitc.txt",
+        "line": "Maximum Amount of Credit"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 738,
+        "derivation": "Timely ordinary resident. No other receipts or state payment. One prior federal payment at the 2025 maximum."
+      }
+    },
+    {
+      "profile": "hoh-one-child",
+      "claim": {
+        "jurisdiction": "US-OK",
+        "tenure": "owner",
+        "filingUnit": {
+          "okSalesClaim": "ordinary",
+          "okOtherReceipts": 0,
+          "okEitcReceived": {
+            "federal": 0,
+            "oklahoma": 0
+          }
+        }
+      },
+      "source": {
+        "file": "p4-sc-ok-sales-relief.txt",
+        "line": "9 Earned Income Credit (EIC) received in 2026"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 738,
+        "derivation": "Timely ordinary resident. No other receipts or state payment. First EIC year. No prior payments."
+      }
+    },
+    {
+      "profile": "hoh-one-child",
+      "claim": {
+        "jurisdiction": "US-OK",
+        "tenure": "renter",
+        "filingUnit": {
+          "okSalesClaim": "ordinary",
+          "okOtherReceipts": 0,
+          "okEitcReceived": {
+            "federal": 0,
+            "oklahoma": 0
+          }
+        }
+      },
+      "source": {
+        "file": "p4-sc-ok-sales-relief.txt",
+        "line": "9 Earned Income Credit (EIC) received in 2026"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 738,
+        "derivation": "Timely ordinary resident. No other receipts or state payment. First EIC year. No prior payments."
+      }
+    },
+    {
+      "profile": "hoh-child-care",
+      "claim": {
+        "jurisdiction": "US-OK",
+        "tenure": "owner",
+        "filingUnit": {
+          "okSalesClaim": "ordinary",
+          "okOtherReceipts": 0,
+          "okEitcReceived": {
+            "federal": 0,
+            "oklahoma": 0
+          }
+        }
+      },
+      "source": {
+        "file": "p4-sc-ok-sales-relief.txt",
+        "line": "9 Earned Income Credit (EIC) received in 2026"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 738,
+        "derivation": "Timely ordinary resident. No other receipts or state payment. First EIC year. No prior payments."
+      }
+    },
+    {
+      "profile": "hoh-child-care",
+      "claim": {
+        "jurisdiction": "US-OK",
+        "tenure": "renter",
+        "filingUnit": {
+          "okSalesClaim": "ordinary",
+          "okOtherReceipts": 0,
+          "okEitcReceived": {
+            "federal": 0,
+            "oklahoma": 0
+          }
+        }
+      },
+      "source": {
+        "file": "p4-sc-ok-sales-relief.txt",
+        "line": "9 Earned Income Credit (EIC) received in 2026"
+      },
+      "estimate": {
+        "estimated": true,
+        "issue": 738,
+        "derivation": "Timely ordinary resident. No other receipts or state payment. First EIC year. No prior payments."
+      }
+    }
+  ],
+  "year": 2026,
+  "state": "OK",
+  "oracle": "supplement.csv",
+  "hand": "hand.csv",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "coverage": [
+    {
+      "fields": ["federal-social-security", "federal-medicare", "federal-additional-medicare"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "base limit is $184,500"
+    },
+    {
+      "fields": ["federal-social-security", "federal-medicare", "federal-additional-medicare"],
+      "file": "p736-irs-8959.txt",
+      "line": "Multiply line 6 by 0.9%"
+    },
+    {
+      "fields": ["federal-social-security", "federal-medicare", "federal-additional-medicare"],
+      "file": "p4-fed-irs-401k-treatment.txt",
+      "line": "Social Security and Medicare taxes"
+    },
+    {
+      "fields": ["federal-income", "federal-taxable", "federal-actc", "federal-ctc", "federal-care", "federal-eic"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "TABLE 3 - Section 1(j)(2)(C)"
+    },
+    {
+      "fields": ["federal-income", "federal-taxable", "federal-actc", "federal-ctc", "federal-care", "federal-eic"],
+      "file": "p672-tax-table.txt",
+      "line": "10,350 10,400 1,038"
+    },
+    {
+      "fields": ["federal-income", "federal-taxable", "federal-actc", "federal-ctc", "federal-care", "federal-eic"],
+      "file": "p672-schedule-1a.txt",
+      "line": "Multiply line 39 by 6%"
+    },
+    {
+      "fields": ["federal-income", "federal-taxable", "federal-actc", "federal-ctc", "federal-care", "federal-eic"],
+      "file": "p4-fed-irs-ctc.txt",
+      "line": "Multiply line 4 by $2,200"
+    },
+    {
+      "fields": ["federal-income", "federal-taxable", "federal-actc", "federal-ctc", "federal-care", "federal-eic"],
+      "file": "p4-fed-irs-ctc.txt",
+      "line": "Multiply the amount on line 19 by 15%"
+    },
+    {
+      "fields": ["federal-income", "federal-taxable", "federal-actc", "federal-ctc", "federal-care", "federal-eic"],
+      "file": "p736-ok-tables.txt",
+      "line": "13,300 13,350 475"
+    },
+    {
+      "fields": ["federal-income", "federal-taxable", "federal-actc", "federal-ctc", "federal-care", "federal-eic"],
+      "file": "p736-ok-receipts.txt",
+      "line": "$150,000, line 8 rate .35"
+    },
+    {
+      "fields": ["federal-income", "federal-taxable", "federal-actc", "federal-ctc", "federal-care", "federal-eic"],
+      "file": "p4-fed-irs-p505.txt",
+      "line": "Charitable contribution deduction floor"
+    },
+    {
+      "fields": ["federal-income", "federal-taxable", "federal-actc", "federal-ctc", "federal-care", "federal-eic"],
+      "file": "p4-fed-usc-164.txt",
+      "line": "Election to deduct State and local sales taxes"
+    },
+    {
+      "fields": ["federal-income", "federal-taxable", "federal-actc", "federal-ctc", "federal-care", "federal-eic"],
+      "file": "p4-fed-usc-213.txt",
+      "line": "7.5 percent of adjusted gross income"
+    },
+    {
+      "fields": ["federal-income", "federal-taxable", "federal-actc", "federal-ctc", "federal-care", "federal-eic"],
+      "file": "p672-form-8880.txt",
+      "line": "$60,375 $80,500 0.1"
+    },
+    {
+      "fields": ["state-income", "ok-before-relief", "ok-tax", "ok-taxable"],
+      "file": "p4-sc-ok-return-2026.txt",
+      "line": "40,450 40,500 1,607"
+    },
+    {
+      "fields": ["state-income", "ok-before-relief", "ok-tax", "ok-taxable"],
+      "file": "p764-ok-511.txt",
+      "line": "Federal Sch. A, line 5a"
+    },
+    {
+      "fields": [
+        "ok-sales-relief",
+        "ok-conditional",
+        "state-refund",
+        "state-income",
+        "ok-gross-zero",
+        "ok-gross-relief",
+        "ok-gross-prior",
+        "ok-gross-cutoff",
+        "ok-box1-zero",
+        "ok-box1-relief",
+        "ok-box1-prior",
+        "ok-box1-cutoff"
+      ],
+      "file": "p736-ok-receipts.txt",
+      "line": "Section 2353(3), page 837"
+    },
+    {
+      "fields": ["ok-line9"],
+      "file": "p4-sc-ok-sales-relief.txt",
+      "line": "9 Earned Income Credit (EIC) received in 2026"
+    },
+    {
+      "fields": ["ok-line9"],
+      "file": "p736-ks-ne-eitc.txt",
+      "line": "Maximum Amount of Credit",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2025 maximum for EITC profiles, no other receipts. First-time claims have zero.",
+        "issue": 738
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Ohio | 8,943"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Ohio | 0.50 | 54.40"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Ohio | 0.32 | 71.58"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "8,436,370 | 8,580,551"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US39|254100|"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Ohio | 1 | 5.75%"
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Oklahoma | 1 | 4.50%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Scale prior IRS spending by household size and income.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "7.00% | 9.06%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply January statewide average to the IRS base.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-sc-ok-sales.txt",
+      "line": "Oklahoma sales tax is levied at 4.5%"
+    },
+    {
+      "fields": ["sales", "ok-line9-proxy", "ok-eitc"],
+      "file": "p4-fed-kff.txt",
+      "line": "covered workers are $1,672 for single",
+      "estimate": {
+        "estimated": true,
+        "derivation": "National worker share or explicit override.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US40|234000|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply aggregate tax/value to median 2025 value.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US40|2355520400|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US40|296939637700|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p849-ok-home.txt",
+      "line": "If over $30,000 Additional Homestead Exemption denied",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Approved senior fixture with $17,000 after ordinary homestead and 100 mills.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p849-ok-rules.txt",
+      "line": "One Thousand Dollars ($1,000.00) of the assessed valuation"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Oklahoma | 6,273",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Estimate 2026 distance from 2024 road groups per driver.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Oklahoma | 0.71 | 51.57"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Oklahoma | 0.64 | 72.25"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "2,597,517 | 2,564,949"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 9.1",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Distance-weight Canadian gasoline car and truck efficiency for the launch fleet.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "3.785 411 784"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "A45=Oklahoma | B45=0.19 | C45=0.01 | D45=0.2"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-sc-ok-other-taxes.txt",
+      "line": "assessment fee of $0.01 per gallon"
+    },
+    {
+      "fields": ["state_gasoline", "sales"],
+      "file": "p736-ok-local.txt",
+      "line": "exempt from sales tax"
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p736-ok-local.txt",
+      "line": "Average Local Income Tax Rate | None",
+      "estimate": {
+        "estimated": true,
+        "derivation": "No identified wage levy in 2026. Census T40 is an aggregate receipt, not a wage rate.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["county-income", "city-income"],
+      "file": "p4-sc-ok-annual.txt",
+      "line": "city/county sales, use and lodging taxes"
+    },
+    {
+      "fields": ["ok-employee-payroll-zero"],
+      "file": "p584-dol-ui.txt",
+      "line": "UI taxes by employees (Alaska, New Jersey, and Pennsylvania)",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry 2025 UI inventory with the 2026 leave inventory for ordinary private workers.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["ok-employee-payroll-zero"],
+      "file": "p4-sc-leave-inventory.txt",
+      "line": "State-Run Family Leave, Medical Leave, and Temporary Disability"
+    },
+    {
+      "fields": ["ok-employee-payroll-zero"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "Currently, six states operate TDI programs"
+    },
+    {
+      "fields": [
+        "ok-sales-relief",
+        "ok-conditional",
+        "state-refund",
+        "state-income",
+        "ok-gross-zero",
+        "ok-gross-relief",
+        "ok-gross-prior",
+        "ok-gross-cutoff",
+        "ok-box1-zero",
+        "ok-box1-relief",
+        "ok-box1-prior",
+        "ok-box1-cutoff"
+      ],
+      "file": "p736-ok-relief.txt",
+      "line": "Section 5012, page 1635"
+    },
+    {
+      "fields": [
+        "ok-sales-relief",
+        "ok-conditional",
+        "state-refund",
+        "state-income",
+        "ok-gross-zero",
+        "ok-gross-relief",
+        "ok-gross-prior",
+        "ok-gross-cutoff",
+        "ok-box1-zero",
+        "ok-box1-relief",
+        "ok-box1-prior",
+        "ok-box1-cutoff"
+      ],
+      "file": "p736-ok-relief.txt",
+      "line": "OAC 710:50-15-96(a)-(e)"
+    },
+    {
+      "fields": [
+        "ok-sales-relief",
+        "ok-conditional",
+        "state-refund",
+        "state-income",
+        "ok-gross-zero",
+        "ok-gross-relief",
+        "ok-gross-prior",
+        "ok-gross-cutoff",
+        "ok-box1-zero",
+        "ok-box1-relief",
+        "ok-box1-prior",
+        "ok-box1-cutoff"
+      ],
+      "file": "p736-ok-relief.txt",
+      "line": "W-2 box 12 code DD"
+    },
+    {
+      "fields": [
+        "ok-sales-relief",
+        "ok-conditional",
+        "state-refund",
+        "state-income",
+        "ok-gross-zero",
+        "ok-gross-relief",
+        "ok-gross-prior",
+        "ok-gross-cutoff",
+        "ok-box1-zero",
+        "ok-box1-relief",
+        "ok-box1-prior",
+        "ok-box1-cutoff"
+      ],
+      "file": "p4-sc-ok-sales-relief.txt",
+      "line": "round amounts from 50 to 99"
+    },
+    {
+      "fields": ["ok-gross-prior", "ok-box1-prior"],
+      "file": "p736-ok-tables.txt",
+      "line": "Tax year 2024: $4,213.",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Assume both prior federal maxima arrive in 2026, with zero state receipts.",
+        "issue": 738
+      }
+    },
+    {
+      "fields": ["ok-gross-prior", "ok-box1-prior"],
+      "file": "p736-ok-tables.txt",
+      "line": "Tax year 2025: $4,328."
+    },
+    {
+      "fields": [
+        "ok-sales-relief",
+        "ok-conditional",
+        "state-refund",
+        "state-income",
+        "ok-gross-zero",
+        "ok-gross-relief",
+        "ok-gross-prior",
+        "ok-gross-cutoff",
+        "ok-box1-zero",
+        "ok-box1-relief",
+        "ok-box1-prior",
+        "ok-box1-cutoff"
+      ],
+      "file": "p4-sc-ok-sales-relief.txt",
+      "line": "including nontaxable income from your W-2s"
+    },
+    {
+      "fields": [
+        "ok-sales-relief",
+        "ok-conditional",
+        "state-refund",
+        "state-income",
+        "ok-gross-zero",
+        "ok-gross-relief",
+        "ok-gross-prior",
+        "ok-gross-cutoff",
+        "ok-box1-zero",
+        "ok-box1-relief",
+        "ok-box1-prior",
+        "ok-box1-cutoff"
+      ],
+      "file": "p777-irs-cafeteria.txt",
+      "line": "not actually or constructively received"
+    },
+    {
+      "fields": [
+        "ok-sales-relief",
+        "ok-conditional",
+        "state-refund",
+        "state-income",
+        "ok-gross-zero",
+        "ok-gross-relief",
+        "ok-gross-prior",
+        "ok-gross-cutoff",
+        "ok-box1-zero",
+        "ok-box1-relief",
+        "ok-box1-prior",
+        "ok-box1-cutoff"
+      ],
+      "file": "p4-fed-irs-fringe.txt",
+      "line": "A fringe benefit is a form of pay"
+    },
+    {
+      "fields": [
+        "ok-sales-relief",
+        "ok-conditional",
+        "state-refund",
+        "state-income",
+        "ok-gross-zero",
+        "ok-gross-relief",
+        "ok-gross-prior",
+        "ok-gross-cutoff",
+        "ok-box1-zero",
+        "ok-box1-relief",
+        "ok-box1-prior",
+        "ok-box1-cutoff",
+        "ok-line9-proxy",
+        "ok-eitc"
+      ],
+      "file": "p4-sc-ok-sales-relief.txt",
+      "line": "9 Earned Income Credit (EIC) received in 2026",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use actual payments, zero for seniors. Exclude the §125 reduction under the project ruling.",
+        "issue": 738
+      }
+    },
+    {
+      "fields": ["ok-property-refund"],
+      "file": "p849-ok-refund.txt",
+      "line": "If over $12,000, STOP"
+    },
+    {
+      "fields": ["ok-line9-proxy", "ok-eitc"],
+      "file": "p736-ok-tables.txt",
+      "line": "47,500 47,550 0 650"
+    },
+    {
+      "fields": ["ok-line9-proxy", "ok-eitc"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$51,593 $58,629 $62,974 $19,540"
+    },
+    {
+      "fields": ["ok-line9-proxy", "ok-eitc"],
+      "file": "p591-ok-511-eic.txt",
+      "line": "One qualifying child, is the amount on line 15 less than $41,756"
+    },
+    {
+      "fields": ["ok-line9-proxy", "ok-eitc"],
+      "file": "p4-sc-ok-return-2026.txt",
+      "line": "5% of the federal earned income credit"
+    },
+    {
+      "fields": ["ok-child-credit"],
+      "file": "p764-ok-511.txt",
+      "line": "Enter the larger of line 2 or line 4"
+    },
+    {
+      "fields": ["ok-child-credit"],
+      "file": "p4-fed-usc-21.txt",
+      "line": "$3,000 if there is 1 qualifying individual"
+    },
+    {
+      "fields": ["ok-child-credit"],
+      "file": "p736-ok-tables.txt",
+      "line": "over $33,000 through $35,000, enter .40 on line 8"
+    },
+    {
+      "fields": ["ok-child-credit"],
+      "file": "p672-tax-table.txt",
+      "line": "10,350 10,400 1,038"
+    },
+    {
+      "fields": ["ok-child-credit"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "maximum amount of the credit allowed under § 24(a) is $2,200"
+    },
+    {
+      "fields": ["ok-child-credit"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Heads of Households (§ 1(j)(2)(B)) $24,150"
+    },
+    {
+      "fields": ["ok-child-credit"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "$32,200"
+    },
+    {
+      "fields": ["ok-other-credits"],
+      "file": "p4-sc-ok-return-2026.txt",
+      "line": "17. Other Credits"
+    },
+    {
+      "fields": ["state-income", "ok-before-relief", "ok-tax", "ok-taxable"],
+      "file": "p4-sc-ok-annual.txt",
+      "line": "Personal exemption: $1,000 per exemption"
+    },
+    {
+      "fields": ["state-income", "ok-before-relief", "ok-tax", "ok-taxable"],
+      "file": "p4-sc-ok-return-2026.txt",
+      "line": "Each individual may exclude their retirement benefits up to $10,000"
+    },
+    {
+      "fields": ["state-income", "ok-before-relief", "ok-tax", "ok-taxable"],
+      "file": "p4-sc-ok-return-2026.txt",
+      "line": "may not exceed, $17,000"
+    },
+    {
+      "fields": ["state-income", "ok-before-relief", "ok-tax", "ok-taxable"],
+      "file": "p4-fed-usc-170.txt",
+      "line": "0.5 percent of the taxpayer’s contribution base"
+    },
+    {
+      "fields": ["state-income", "ok-before-relief", "ok-tax", "ok-taxable"],
+      "file": "p736-ok-tables.txt",
+      "line": "Schedule 511-H"
+    },
+    {
+      "fields": ["state-income", "ok-before-relief", "ok-tax", "ok-taxable"],
+      "file": "p414-ok-511-tax-worksheet.txt",
+      "line": "$3,845 plus 0.045 over $95,000"
+    }
+  ],
+  "digest": "da85221efbe6dad49dd38e0fc2dee6144fd1e01f8f432beafce2d8b0dc1263e1",
+  "probes": [
+    {
+      "id": "OK/single-senior-retired/owner",
+      "source": {
+        "file": "p4-sc-ok-sales-relief.txt",
+        "line": "x $40 (credit claimed)"
+      },
+      "calculation": "0 - 40 + (17000 - 1000) * .100 + 534 * 9.06 / 4.5 + 110.4042 + 120.0046",
+      "signedUSD": 2865.5288
+    }
+  ]
+}
