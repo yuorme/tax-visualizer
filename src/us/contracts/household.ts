@@ -1179,13 +1179,29 @@ export const homeOverridesSchema = z
     }
   });
 
-// These reductions are on the bill itself. Keep the flat keys in saved links.
-function finalBill<Code extends string>(code: Code, name: string, relief: string) {
+// Keep the flat comparison keys in saved links.
+function comparisonKey<Code extends string>(code: Code, name: string) {
   return {
     state: `US-${code}`,
     key: `${code.toLowerCase() as Lowercase<Code>}ComparisonPropertyBill`,
     name,
+  } as const;
+}
+
+// These reductions are on the bill itself.
+function finalBill<Code extends string>(code: Code, name: string, relief: string) {
+  return {
+    ...comparisonKey(code, name),
     hint: `Enter the total ${name} property tax due for the year after ${relief}. This affects only the ${name} comparison.`,
+  } as const;
+}
+
+// The local bill is final, but a separate return credit still uses the payment.
+function paidBill<Code extends string>(code: Code, name: string, credit: string, basis: string) {
+  return {
+    ...comparisonKey(code, name),
+    label: `${code} annual property tax before ${credit} (USD)`,
+    hint: `Enter ${basis} Do not subtract the ${credit}. This affects only the ${name} comparison.`,
   } as const;
 }
 
@@ -1222,6 +1238,18 @@ export const comparisonBills = [
   finalBill("TX", "Texas", "school and local homestead exemptions and any tax ceiling"),
   finalBill("VA", "Virginia", "local age or disability relief. Exclude amounts deferred to a later year"),
   finalBill("WA", "Washington", "any frozen assessment and senior or disability levy exemptions"),
+  paidBill(
+    "MA",
+    "Massachusetts",
+    "Circuit Breaker credit",
+    "real estate tax paid this calendar year after local exemptions, abatements and senior work credits. Enter qualifying water and sewer charges separately. Use Schedule CB eligible tax for any further adjustments.",
+  ),
+  paidBill(
+    "RI",
+    "Rhode Island",
+    "RI-1040H credit",
+    "the tax paid or payable for this year after local exemptions, freezes and credits. Enter any adjusted line 2 amount separately, including the qualifying land rent equivalent.",
+  ),
 ] as const satisfies readonly { state: Jurisdiction; key: string; name: string; hint: string }[];
 
 type ComparisonBillKey = (typeof comparisonBills)[number]["key"];

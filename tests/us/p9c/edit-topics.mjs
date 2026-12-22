@@ -1318,6 +1318,11 @@ async function exercise(page) {
   assert.match(await page.locator('#us-region-plot [aria-label^="WA ·"]').getAttribute("aria-label"), /\$720/);
   await away("US-TX");
   await fill("txComparisonPropertyBill", 2700);
+  await region("Midwest");
+  assert.equal(await field("waComparisonPropertyBill").count(), 0);
+  assert.equal(await field("txComparisonPropertyBill").inputValue(), "2700");
+  await region("West");
+  assert.equal(await field("waComparisonPropertyBill").inputValue(), "720");
   assert.equal(await total("comparison"), "$2,700");
   await fits();
   const savedBills = await share();
@@ -1329,6 +1334,42 @@ async function exercise(page) {
   assert.equal(await total("comparison"), "$2,700");
   await select("tenure", "renter");
   assert.equal(draft().txComparisonPropertyBill, undefined);
+  await fits();
+
+  // State return credits use the net tax, independently of the selected destination.
+  await open(link(billOwner));
+  await topic("Home");
+  await region("Northeast");
+  await level("Advanced");
+  await fill("maAdditionalIncome", 10700);
+  await fill("maAssessedValue", 300000);
+  await fill("maWaterSewer", 1001);
+  await fill("maComparisonPropertyBill", 2000);
+  await select("riPropertyClaim", "eligible");
+  await fill("riAdditionalIncome", 10000);
+  await select("riAdditionalMember", "false");
+  await fill("riComparisonPropertyBill", 1000);
+  await fits();
+  const savedCredits = await share();
+  assert.equal(savedCredits.maComparisonPropertyBill, 2000);
+  assert.equal(savedCredits.riComparisonPropertyBill, 1000);
+  await away("US-MA");
+  assert.equal(await total("comparison"), "$499");
+  await away("US-RI");
+  assert.equal(await total("comparison"), "$400");
+  await fits();
+
+  const launch = structuredClone(billOwner);
+  launch.seniorResidence = "launch-2026";
+  Object.assign(launch.filingUnit.adults[0], { grossAnnualWages: 40000, annualHealthPremium: 0 });
+  await open(link(launch));
+  await topic("Home");
+  await region("Northeast");
+  await level("Advanced");
+  const selected = id => field(id).locator("option:checked").textContent();
+  assert.equal(await selected("riAdditionalMember"), "Default · No");
+  await fill("riComparisonPropertyBill", 1200);
+  assert.equal(await selected("riAdditionalMember"), "Default · Unknown");
   await fits();
 }
 
