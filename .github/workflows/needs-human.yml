@@ -19,12 +19,17 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
+          BASE_SHA: ${{ github.event.workflow_run.pull_requests[0].base.sha }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          # Fork runs can omit workflow_run.pull_requests. Match only current open heads.
-          pulls=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" |
-            jq -r --arg sha "$HEAD_SHA" '.[] | select(.head.sha == $sha) | [.number, .base.sha] | @tsv')
-          if [[ -z $pulls ]]; then exit 0; fi
+          pulls="$PR_NUMBER $BASE_SHA"
+          if [[ -z $PR_NUMBER ]]; then
+            # Fork runs can omit workflow_run.pull_requests. Match only current open heads.
+            pulls=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" |
+              jq -r --arg sha "$HEAD_SHA" '.[] | select(.head.sha == $sha) | [.number, .base.sha] | @tsv')
+            if [[ -z $pulls ]]; then exit 0; fi
+          fi
 
           git init --bare --quiet .
           while read -r PR_NUMBER BASE_SHA; do
