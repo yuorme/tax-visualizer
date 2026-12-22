@@ -146,7 +146,7 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
   });
   const home = results.find(r => r.jurisdiction === scenario.home);
   const away = results.find(r => r.jurisdiction === destination);
-  const nm = [home, away].find(r => r?.jurisdiction === "US-NM");
+  const nm = results.find(r => r.jurisdiction === "US-NM");
   const nmHousing = nm && jurisdictions.find(j => j.jurisdiction === "US-NM")?.housingCredits;
   // Ask for the next unresolved fact. Keep a granted claim editable, including
   // when a launch example supplied the answers implicitly.

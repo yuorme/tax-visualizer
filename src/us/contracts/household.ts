@@ -5,6 +5,7 @@ import { ksClaimSchema } from "./kansas.ts";
 import {
   filingStatusSchema,
   identifierSchema,
+  type Jurisdiction,
   jurisdictionSchema,
   nonnegativeSchema,
   percentSchema,
@@ -1178,6 +1179,35 @@ export const homeOverridesSchema = z
     }
   });
 
+// Paid comparison bills are final after assessment relief. Keep the flat keys in saved links.
+export const comparisonBills = [
+  {
+    state: "US-PA",
+    key: "paComparisonPropertyBill",
+    name: "Pennsylvania",
+    hint: "Enter the Pennsylvania bill after property tax relief and before the PA-1000 rebate. This affects only the Pennsylvania comparison. Enter eligible tax separately on line 14 if it differs.",
+  },
+  {
+    state: "US-OK",
+    key: "okComparisonPropertyBill",
+    name: "Oklahoma",
+    hint: "Enter the paid Oklahoma homestead bill after the senior freeze and homestead exemptions, before any Form 538-H refund. This affects only the Oklahoma comparison.",
+  },
+  {
+    state: "US-NM",
+    key: "nmComparisonPropertyBill",
+    name: "New Mexico",
+    hint: "Enter the New Mexico property tax bill after the senior or disability valuation freeze and before PIT-RC rebates. This affects only the New Mexico comparison.",
+  },
+] as const satisfies readonly { state: Jurisdiction; key: string; name: string; hint: string }[];
+
+type ComparisonBillKey = (typeof comparisonBills)[number]["key"];
+const optionalBill = moneyInCents.optional();
+const comparisonBillFields = Object.fromEntries(comparisonBills.map(({ key }) => [key, optionalBill])) as Record<
+  ComparisonBillKey,
+  typeof optionalBill
+>;
+
 export const scenarioSchema = z
   .strictObject({
     country: z.literal("US"),
@@ -1210,10 +1240,7 @@ export const scenarioSchema = z
     pa1000: pa1000Schema
       .refine(v => Object.values(v).some(x => x !== undefined), "PA-1000 entry must include at least one field")
       .optional(),
-    // Final bill for the Pennsylvania comparison, separate from eligible tax on PA-1000 line 14.
-    paComparisonPropertyBill: moneyInCents.optional(),
-    // Paid Oklahoma homestead bill before the separate 538-H refund.
-    okComparisonPropertyBill: moneyInCents.optional(),
+    ...comparisonBillFields,
     filingUnit: filingUnitSchema,
     tenure: z.enum(["owner", "renter"]),
     housingSubsidyStatus: z.enum(["subsidized", "unsubsidized", "unknown"]).optional(),
@@ -1222,18 +1249,14 @@ export const scenarioSchema = z
     seniorResidence: z.literal("launch-2026").optional(),
   })
   .superRefine((s, ctx) => {
-    if (s.paComparisonPropertyBill !== undefined && (s.home === "US-PA" || s.tenure !== "owner"))
-      ctx.addIssue({
-        code: "custom",
-        path: ["paComparisonPropertyBill"],
-        message: "A Pennsylvania comparison bill requires an owner with a home outside Pennsylvania",
-      });
-    if (s.okComparisonPropertyBill !== undefined && (s.home === "US-OK" || s.tenure !== "owner"))
-      ctx.addIssue({
-        code: "custom",
-        path: ["okComparisonPropertyBill"],
-        message: "An Oklahoma comparison bill requires an owner with a home outside Oklahoma",
-      });
+    for (const { state, key, name } of comparisonBills) {
+      if (s[key] !== undefined && (s.home === state || s.tenure !== "owner"))
+        ctx.addIssue({
+          code: "custom",
+          path: [key],
+          message: `${/^[AEIOU]/.test(name) ? "An" : "A"} ${name} comparison bill requires an owner with a home outside ${name}`,
+        });
+    }
     if (s.homeOverrides?.inLakeResidentialCreditClaimed && s.tenure !== "owner")
       ctx.addIssue({ code: "custom", message: "Lake County residential credit requires owner tenure" });
     const housing = s.homeOverrides?.dcScheduleH;
@@ -1345,8 +1368,7 @@ export function changeHome(scenario: UsScenario, home: UsScenario["home"]): UsSc
   const valid = scenarioSchema.parse(scenario);
   if (valid.home === home) return valid;
   retainKansasReceipt(valid);
-  if (home === "US-PA") delete valid.paComparisonPropertyBill;
-  if (home === "US-OK") delete valid.okComparisonPropertyBill;
+  for (const { state, key } of comparisonBills) if (home === state) delete valid[key];
   const { homeOverrides: _discarded, ...rest } = valid;
   return scenarioSchema.parse({ ...rest, home });
 }

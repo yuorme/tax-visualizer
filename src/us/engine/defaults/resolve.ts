@@ -1,4 +1,10 @@
-import { outsideWorkingAgeCoverage, overridesFor, parseScenario, type UsScenario } from "../../contracts/household.ts";
+import {
+  comparisonBills,
+  outsideWorkingAgeCoverage,
+  overridesFor,
+  parseScenario,
+  type UsScenario,
+} from "../../contracts/household.ts";
 import type {
   HouseholdDefaultsResolver,
   JurisdictionInputs,
@@ -508,14 +514,17 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
   const component = (name: "countyEffectivePercentOfGross" | "cityEffectivePercentOfGross") =>
     resolveInput(local.status === "available" ? local[name] : { ...local, unit: "percent" }, overrides?.[name]);
   const residence = assumedSeniorResidence(scenario, data.jurisdiction);
-  const comparisonBills: Partial<Record<Jurisdiction, number | undefined>> = {
-    "US-PA": scenario.paComparisonPropertyBill,
-    "US-OK": scenario.okComparisonPropertyBill,
-  };
+  const comparison = comparisonBills.find(({ state }) => state === data.jurisdiction);
   const annualPropertyBill =
-    data.jurisdiction === scenario.home ? overrides?.annualPropertyBill : comparisonBills[data.jurisdiction];
+    data.jurisdiction === scenario.home ? overrides?.annualPropertyBill : comparison && scenario[comparison.key];
+  // A working-age NM comparison bill precedes PIT-RC line 18c. For seniors the
+  // flag instead confirms valuation relief, and PIT-RC still applies separately.
+  const nmBeforeRebate =
+    data.jurisdiction === "US-NM" &&
+    scenario.home !== "US-NM" &&
+    !scenario.filingUnit.adults.some(outsideWorkingAgeCoverage);
   const propertyReliefAlreadyIncluded =
-    annualPropertyBill !== undefined && (overrides?.propertyReliefAlreadyIncluded ?? true);
+    annualPropertyBill !== undefined && (overrides?.propertyReliefAlreadyIncluded ?? !nmBeforeRebate);
   const pricing = (quantities as Spending)[njPricing];
   const pa1000 = data.jurisdiction === "US-PA" ? (scenario.pa1000 ?? overrides?.pa1000) : undefined;
   const inputs = {
