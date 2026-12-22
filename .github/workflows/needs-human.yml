@@ -1,8 +1,9 @@
 name: Label needs-human
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
+  workflow_run:
+    workflows: [CI]
+    types: [requested]
 
 permissions:
   contents: read
@@ -10,22 +11,34 @@ permissions:
 
 jobs:
   label:
+    if: github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      # Only this default-branch workflow runs with write access. Compare event trees without checking out PR code.
+      # Only this default-branch workflow runs with write access. Never check out PR code or consume CI artifacts.
       - name: Check human-merge paths beyond the Actions path filter limit
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_NUMBER: ${{ github.event.workflow_run.pull_requests[0].number }}
+          BASE_SHA: ${{ github.event.workflow_run.pull_requests[0].base.sha }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
+          pulls="$PR_NUMBER $BASE_SHA"
+          if [[ -z $PR_NUMBER ]]; then
+            # Fork runs can omit workflow_run.pull_requests. Match only current open heads.
+            pulls=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" |
+              jq -r --arg sha "$HEAD_SHA" '.[] | select(.head.sha == $sha) | [.number, .base.sha] | @tsv')
+            if [[ -z $pulls ]]; then exit 0; fi
+          fi
+
           git init --bare --quiet .
-          git -c credential.helper='!gh auth git-credential' fetch --no-tags --filter=blob:none \
-            "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$BASE_SHA" "$HEAD_SHA"
-          status=0
-          git diff --quiet --no-renames "$BASE_SHA...$HEAD_SHA" -- \
-            AGENTS.md CLAUDE.md docs/agents/ .claude/ .codex/ || status=$?
-          if [[ $status != 1 ]]; then exit "$status"; fi
-          gh api --silent --method POST "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/labels" -F 'labels[]=needs-human'
+          while read -r PR_NUMBER BASE_SHA; do
+            git -c credential.helper='!gh auth git-credential' fetch --no-tags --filter=blob:none \
+              "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$BASE_SHA" "$HEAD_SHA"
+            status=0
+            git diff --quiet --no-renames "$BASE_SHA...$HEAD_SHA" -- \
+              AGENTS.md CLAUDE.md docs/agents/ .claude/ .codex/ || status=$?
+            if [[ $status == 0 ]]; then continue; fi
+            if [[ $status != 1 ]]; then exit "$status"; fi
+            gh api --silent --method POST "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/labels" -F 'labels[]=needs-human'
+          done <<< "$pulls"
