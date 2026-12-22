@@ -7,6 +7,7 @@ import {
   type UsScenario,
 } from "../../contracts/household.ts";
 import type { ResolvedInput } from "../../contracts/values.ts";
+import { regions } from "../../data/load.ts";
 import { assumedSeniorResidence, ownerDescription, seniorResidenceExample } from "../../data/senior-residences.ts";
 import { resolveNhHomesteadRelief } from "../../engine/defaults/resolve.ts";
 import { section24Dependent } from "../../engine/state/credits/shared.ts";
@@ -338,6 +339,12 @@ function applyPitCg(s: UsScenario, pending: ReadonlyMap<string, string>) {
     if (next.length) claim[id] = next;
     else delete claim[id];
   }
+}
+
+export function showsPennsylvania(home: UsScenario["home"], view: TopicView) {
+  if (home === "US-PA" || view.destination === "US-PA") return true;
+  // The chart follows the home region until the user selects a region.
+  return view.region ? view.region === "northeast" : regions.northeast.some(code => code === home);
 }
 
 export function fieldsFor(
@@ -1093,12 +1100,19 @@ export function fieldsFor(
           delete s.filingUnit.nyTaxableRental;
           delete s.filingUnit.nyResidenceMonths;
           delete s.filingUnit.nyRealPropertyValue;
-        }
-        if (s.home === "US-PA" && next !== s.tenure) {
-          delete s.homeOverrides?.pa1000?.qualifyingRentPaid;
-          delete s.homeOverrides?.pa1000?.qualifyingPropertyTaxPaid;
-          delete s.homeOverrides?.pa1000?.landlordPaidTaxOrPilt;
-          delete s.homeOverrides?.pa1000?.supplementalCityResident;
+          delete s.paComparisonPropertyBill;
+          for (const pa of [s.pa1000, s.homeOverrides?.pa1000]) {
+            if (!pa) continue;
+            delete pa.qualifyingRentPaid;
+            delete pa.qualifyingPropertyTaxPaid;
+            delete pa.landlordPaidTaxOrPilt;
+            delete pa.supplementalCityResident;
+          }
+          if (s.pa1000 && Object.values(s.pa1000).every(x => x === undefined)) delete s.pa1000;
+          if (s.homeOverrides?.pa1000 && Object.values(s.homeOverrides.pa1000).every(x => x === undefined)) {
+            delete s.homeOverrides.pa1000;
+            if (Object.keys(s.homeOverrides).length === 2) delete s.homeOverrides;
+          }
         }
         if (s.home === "US-DC" && next !== s.tenure) {
           const saved = s.homeOverrides?.dcScheduleH;
@@ -1263,14 +1277,47 @@ export function fieldsFor(
       s.home === "US-MT"
         ? ` When the possible yearly totals are within $${materiality.annualTaxUsd}, assume zero refundable credit receipts on Schedule 2EC.`
         : "";
-    if (s.home === "US-PA") {
-      const raw = s.homeOverrides?.pa1000;
-      const facts = () => {
-        s.homeOverrides ??= { home: s.home, year: s.year };
-        s.homeOverrides.pa1000 ??= {};
-        return s.homeOverrides.pa1000;
+    if (showsPennsylvania(s.home, view)) {
+      const raw = s.pa1000 ?? (s.home === "US-PA" ? s.homeOverrides?.pa1000 : undefined);
+      const editPa1000 = () => {
+        if (!s.pa1000 && s.home === "US-PA" && s.homeOverrides?.pa1000) {
+          s.pa1000 = { ...s.homeOverrides.pa1000 };
+        }
+        if (s.homeOverrides?.pa1000) {
+          delete s.homeOverrides.pa1000;
+          if (Object.keys(s.homeOverrides).length === 2) delete s.homeOverrides;
+        }
+        s.pa1000 ??= {};
+        return s.pa1000;
+      };
+      const writePa1000 = <K extends keyof NonNullable<UsScenario["pa1000"]>>(
+        key: K,
+        value: NonNullable<UsScenario["pa1000"]>[K] | undefined,
+      ) => {
+        if (value === undefined) {
+          if (!s.pa1000 && !(s.home === "US-PA" && s.homeOverrides?.pa1000)) return;
+          const target = editPa1000();
+          delete target[key];
+          if (Object.values(target).every(x => x === undefined)) delete s.pa1000;
+          return;
+        }
+        editPa1000()[key] = value;
       };
       const renter = s.tenure === "renter";
+      if (!renter && s.home !== "US-PA") {
+        const id = "paComparisonPropertyBill";
+        const label = "PA final annual property tax bill (USD)";
+        fields.push({
+          id,
+          label,
+          alwaysEditable: true,
+          entered: s[id] !== undefined,
+          entry: s[id]?.toString() ?? "",
+          effective: "",
+          hint: "Enter the Pennsylvania bill after property tax relief and before the PA-1000 rebate. This affects only the Pennsylvania comparison. Enter eligible tax separately on line 14 if it differs.",
+          set: v => setOptional(s, id, v ? parseCents(v, label, id) : undefined),
+        });
+      }
       const yesNo = (
         key:
           | "widowedDuringYear"
@@ -1289,7 +1336,7 @@ export function fieldsFor(
             ["true", "Yes"],
             ["false", "No"],
           ],
-          v => setOptional(facts(), key, v ? v === "true" : undefined),
+          v => writePa1000(key, v ? v === "true" : undefined),
           hint,
           true,
         );
@@ -1317,13 +1364,16 @@ export function fieldsFor(
         fields.push({
           id: key,
           label: `PA-1000 ${label} (USD)`,
+          alwaysEditable: true,
           entered: raw?.[key] !== undefined,
           entry: raw?.[key]?.toString() ?? "",
           effective: "",
           hint: income
             ? "Include the co-resident spouse, gross pensions and half of net Social Security and Tier 1 benefits. Enter the filed amount including other receipts."
-            : "Enter eligible payments after any PA-1000 schedules. Otherwise use the actual bill or qualifying rent entered for this home.",
-          set: v => setOptional(facts(), key, v ? parseCents(v, label, key) : undefined),
+            : renter
+              ? "Enter eligible rent after any PA-1000 schedules. Otherwise uses the actual qualifying rent entered for this household."
+              : "Enter eligible property tax after any PA-1000 schedules. Leave blank to use the actual Pennsylvania bill if entered.",
+          set: v => writePa1000(key, v ? parseCents(v, label, key) : undefined),
         });
       }
       if (renter)
@@ -3085,7 +3135,9 @@ export function fieldsFor(
           ["US-MN", "mnPension"],
           ["US-WI", "wiPension"],
         ] as const) {
-          if (s.home !== state && view.destination !== state && !adult[key]) continue;
+          const visible =
+            state === "US-PA" ? showsPennsylvania(s.home, view) : s.home === state || view.destination === state;
+          if (!visible && !adult[key]) continue;
           const portion = key === "ksPension" ? "ksExemptPension" : key === "nePension" ? "neExemptPension" : undefined;
           const regional =
             key === "vaPension" ||
@@ -3594,6 +3646,11 @@ export function applyTopicPending(
     // Switching tenure can hide an owner field while its invalid entry is still pending.
     if (
       s.tenure === "renter" &&
+      ["paComparisonPropertyBill", "qualifyingPropertyTaxPaid", "supplementalCityResident"].includes(field.id)
+    )
+      continue;
+    if (
+      s.tenure === "renter" &&
       !s.homeOverrides?.dcScheduleH?.priorDcOwnerMonths &&
       [
         "annualPropertyBill",
@@ -3606,6 +3663,7 @@ export function applyTopicPending(
       ].includes(field.id)
     )
       continue;
+    if (s.tenure === "owner" && ["qualifyingRentPaid", "landlordPaidTaxOrPilt"].includes(field.id)) continue;
     if (
       [
         "relief",
@@ -3640,6 +3698,7 @@ export function applyTopicPending(
     delete s.homeOverrides.ksHomestead;
   if (topic === "Home" && s.nhHomesteadRelief && Object.values(s.nhHomesteadRelief).every(v => v === undefined))
     delete s.nhHomesteadRelief;
+  if (topic === "Home" && s.pa1000 && Object.values(s.pa1000).every(v => v === undefined)) delete s.pa1000;
   if (topic === "Retirement") {
     for (const [i, adult] of s.filingUnit.adults.entries()) {
       const excluded = adult.ndPensionExclusions;

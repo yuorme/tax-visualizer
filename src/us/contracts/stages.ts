@@ -57,7 +57,7 @@ export interface SharedHouseholdQuantities {
 }
 
 export interface JurisdictionInputs {
-  pa1000?: NonNullable<UsScenario["homeOverrides"]>["pa1000"];
+  pa1000?: NonNullable<UsScenario["pa1000"]>;
   vtHomestead?: NonNullable<UsScenario["homeOverrides"]>["vtHomestead"];
   vtAnnualUnitNetRent?: number;
   dcIncomeTaxPaid?: number;

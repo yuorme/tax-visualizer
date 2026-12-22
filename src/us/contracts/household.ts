@@ -858,6 +858,20 @@ const mnSpecialRefund = z.strictObject({
 });
 const moneyInCents = nonnegativeSchema.multipleOf(0.01);
 
+// Claim-year facts for the PA-1000 applicant, independent of the federal worker age limits.
+const pa1000Schema = z.strictObject({
+  claimantAge: nonnegativeSchema.int().optional(),
+  coResidentSpouseAge: nonnegativeSchema.int().optional(),
+  widowedDuringYear: z.boolean().optional(),
+  permanentlyDisabledUnableToWork: z.boolean().optional(),
+  householdIncomeLine13: moneyInCents.optional(),
+  landlordPaidTaxOrPilt: z.boolean().optional(),
+  supplementalCityResident: z.boolean().optional(),
+  // Eligible payment after any PA-1000 schedules, line 14 (owner) or 16 (renter).
+  qualifyingPropertyTaxPaid: moneyInCents.optional(),
+  qualifyingRentPaid: moneyInCents.optional(),
+});
+
 export const homeOverridesSchema = z
   .strictObject({
     home: jurisdictionSchema,
@@ -882,21 +896,8 @@ export const homeOverridesSchema = z
         }),
       ])
       .optional(),
-    // Claim-year facts for the PA-1000 applicant, independent of the federal worker age limits.
-    pa1000: z
-      .strictObject({
-        claimantAge: nonnegativeSchema.int().optional(),
-        coResidentSpouseAge: nonnegativeSchema.int().optional(),
-        widowedDuringYear: z.boolean().optional(),
-        permanentlyDisabledUnableToWork: z.boolean().optional(),
-        householdIncomeLine13: moneyInCents.optional(),
-        landlordPaidTaxOrPilt: z.boolean().optional(),
-        supplementalCityResident: z.boolean().optional(),
-        // Eligible payment after any PA-1000 schedules, line 14 (owner) or 16 (renter).
-        qualifyingPropertyTaxPaid: moneyInCents.optional(),
-        qualifyingRentPaid: moneyInCents.optional(),
-      })
-      .optional(),
+    // Legacy home-only PA-1000 facts; cross-column answers live on top-level scenario.pa1000.
+    pa1000: pa1000Schema.optional(),
     dcIncomeTaxPaid: nonnegativeSchema.optional(),
     dcDisabledOwner: z.boolean().optional(),
     dcPropertyTaxPaid: nonnegativeSchema.optional(),
@@ -1202,6 +1203,11 @@ export const scenarioSchema = z
       })
       .refine(v => Object.values(v).some(x => x !== undefined), "NH DP-8 entry must include at least one field")
       .optional(),
+    pa1000: pa1000Schema
+      .refine(v => Object.values(v).some(x => x !== undefined), "PA-1000 entry must include at least one field")
+      .optional(),
+    // Final bill for the Pennsylvania comparison, separate from eligible tax on PA-1000 line 14.
+    paComparisonPropertyBill: moneyInCents.optional(),
     filingUnit: filingUnitSchema,
     tenure: z.enum(["owner", "renter"]),
     housingSubsidyStatus: z.enum(["subsidized", "unsubsidized", "unknown"]).optional(),
@@ -1210,6 +1216,12 @@ export const scenarioSchema = z
     seniorResidence: z.literal("launch-2026").optional(),
   })
   .superRefine((s, ctx) => {
+    if (s.paComparisonPropertyBill !== undefined && (s.home === "US-PA" || s.tenure !== "owner"))
+      ctx.addIssue({
+        code: "custom",
+        path: ["paComparisonPropertyBill"],
+        message: "A Pennsylvania comparison bill requires an owner with a home outside Pennsylvania",
+      });
     if (s.homeOverrides?.inLakeResidentialCreditClaimed && s.tenure !== "owner")
       ctx.addIssue({ code: "custom", message: "Lake County residential credit requires owner tenure" });
     const housing = s.homeOverrides?.dcScheduleH;
@@ -1303,6 +1315,10 @@ export function parseScenario(raw: unknown): UsScenario {
     delete scenario.homeOverrides.nhHomesteadRelief;
     if (Object.keys(scenario.homeOverrides).length === 2) delete scenario.homeOverrides;
   }
+  if (scenario.pa1000 && scenario.homeOverrides?.pa1000) {
+    delete scenario.homeOverrides.pa1000;
+    if (Object.keys(scenario.homeOverrides).length === 2) delete scenario.homeOverrides;
+  }
   return scenario;
 }
 
@@ -1317,6 +1333,7 @@ export function changeHome(scenario: UsScenario, home: UsScenario["home"]): UsSc
   const valid = scenarioSchema.parse(scenario);
   if (valid.home === home) return valid;
   retainKansasReceipt(valid);
+  if (home === "US-PA") delete valid.paComparisonPropertyBill;
   const { homeOverrides: _discarded, ...rest } = valid;
   return scenarioSchema.parse({ ...rest, home });
 }
