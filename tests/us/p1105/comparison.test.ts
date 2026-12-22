@@ -10,7 +10,6 @@ import {
 } from "../../../src/us/contracts/household.ts";
 import { type CoverageGap, type Jurisdiction, jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { loadYear, regions } from "../../../src/us/data/load.ts";
-import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles, loadStatus } from "../../../src/us/publication/load.ts";
 import { type TopicEstimate, topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
@@ -384,28 +383,11 @@ test("West chart offers California renter eligibility and both Idaho railroad am
   assert.notEqual(topicEstimate({ scenario: s, chartMembers: ["US-ID"] }, data).chart[0].total, null);
 });
 
-test("browsing the Northeast leaves a stale Maine care split alone until Maine is selected", () => {
-  const profile = profiles.find(p => p.id === "mfj-child-care");
-  assert.ok(profile);
-  const scenario = profileScenario(profile, "owner", "US-NV", "US-ME");
-  const unit = scenario.filingUnit;
-  assert.ok(unit.dependentCare);
-  // As in p1052, the first child is no longer a newborn and only the second bill qualifies.
-  Object.assign(unit.dependents[0], { age: 1, monthsInHome: 4 });
-  unit.dependentCare.persons[0].ageAtCare = 0;
-  unit.dependentCare.persons[1].netExpenses = 100;
-  unit.meCareProviderExpenses = { regular: 4100, star5: 3000 };
-  const request = { scenario, chartMembers: regions.northeast };
-  assert.equal(topicEstimate(request, data).clearStaleMeCare, false);
-  assert.equal(topicEstimate({ ...request, destination: "US-ME" }, data).clearStaleMeCare, true);
-  assert.deepEqual(unit.meCareProviderExpenses, { regular: 4100, star5: 3000 });
-});
-
 test("return-credit states complete every regional case with a personal bill for each owner", () => {
   let count = 0;
-  for (const code of ["IL", "MA", "ME", "RI"] as const) {
+  for (const code of ["MA", "RI"] as const) {
     const state = `US-${code}` as const;
-    const view = viewSchema.parse({ region: code === "IL" ? "midwest" : "northeast" });
+    const view = viewSchema.parse({ region: "northeast" });
     for (const profile of profiles)
       for (const tenure of profile.tenures) {
         const s = household(profile, tenure, "US-NV");
@@ -417,14 +399,13 @@ test("return-credit states complete every regional case with a personal bill for
           const fields = fieldsFor("Home", s, view);
           assert.ok(fields.find(f => f.id === key)?.entered, key);
           if (code === "RI") assert.equal(s.filingUnit.riPropertyClaim, "eligible");
-          if (code === "ME") assert.equal(s.filingUnit.meDisabledVeteran, false);
           if (code === "MA" && seniors.includes(profile.id)) assert.equal(s.filingUnit.maWaterSewer, 0);
         }
         assert.notEqual(estimate().chart[0].total, null, `${code} ${profile.id}/${tenure}`);
         count++;
       }
   }
-  assert.equal(count, 120);
+  assert.equal(count, 60);
 });
 
 const withheld = [
@@ -475,8 +456,10 @@ const publishedKnownGaps = [
       "US-CO",
       "US-CT",
       "US-HI",
+      "US-IL",
       "US-LA",
       "US-MD",
+      "US-ME",
       "US-MI",
       "US-MN",
       "US-MO",

@@ -449,8 +449,6 @@ export const filingUnitSchema = z
     riAdditionalIncome: nonnegativeSchema.optional(),
     riEligibleTax: nonnegativeSchema.optional(),
     riEligibleRent: nonnegativeSchema.optional(),
-    ilEligiblePropertyTax: nonnegativeSchema.optional(),
-    meEligiblePropertyTax: nonnegativeSchema.optional(),
     meDeferredTax: nonnegativeSchema.optional(),
     maEligiblePropertyTax: nonnegativeSchema.optional(),
     // Older saves recorded one service answer for the entire return.
@@ -1199,16 +1197,9 @@ function finalBill<Code extends string>(code: Code, name: string, relief: string
 }
 
 // The local bill is final, but a separate return credit still uses the payment.
-function paidBill<Code extends string>(
-  code: Code,
-  name: string,
-  credit: string,
-  basis: string,
-  dependent?: "meEligiblePropertyTax" | "ilEligiblePropertyTax",
-) {
+function paidBill<Code extends string>(code: Code, name: string, credit: string, basis: string) {
   return {
     ...comparisonKey(code, name),
-    dependent,
     label: `${code} annual property tax before ${credit} (USD)`,
     hint: `Enter ${basis} Do not subtract the ${credit}. This affects only the ${name} comparison.`,
   } as const;
@@ -1248,24 +1239,10 @@ export const comparisonBills = [
   finalBill("VA", "Virginia", "local age or disability relief. Exclude amounts deferred to a later year"),
   finalBill("WA", "Washington", "any frozen assessment and senior or disability levy exemptions"),
   paidBill(
-    "IL",
-    "Illinois",
-    "Schedule ICR credit",
-    "property tax paid this year after homestead exemptions and any senior assessment freeze, usually the prior year’s levy. Include qualifying back taxes and the seller’s prorated tax paid at closing. Exclude unpaid installments, interest, penalties and fees. Enter the eligible Schedule ICR share separately if it differs.",
-    "ilEligiblePropertyTax",
-  ),
-  paidBill(
     "MA",
     "Massachusetts",
     "Circuit Breaker credit",
     "real estate tax paid this calendar year after local exemptions, abatements and senior work credits. Enter qualifying water and sewer charges separately. Use Schedule CB eligible tax for any further adjustments.",
-  ),
-  paidBill(
-    "ME",
-    "Maine",
-    "Property Tax Fairness Credit",
-    "the full property tax you paid this year after exemptions. Exclude deferred tax paid by Maine. Enter any smaller qualifying share and eligible deferral separately for PTFC.",
-    "meEligiblePropertyTax",
   ),
   paidBill(
     "RI",
@@ -1411,20 +1388,6 @@ export function pruneDcDisabilityClaimants(s: UsScenario) {
     o.dcDisabilityClaimants = o.dcDisabilityClaimants.filter(id => s.filingUnit.adults.some(a => a.id === id));
 }
 
-export const propertyPaymentBills = comparisonBills.flatMap(bill =>
-  "dependent" in bill && bill.dependent ? [{ state: bill.state, key: bill.key, dependent: bill.dependent }] : [],
-);
-
-// A launch estimate does not count as an entered bill. An explicit zero does.
-export function hasPropertyBill(s: UsScenario, bill: (typeof propertyPaymentBills)[number]) {
-  const amount = bill.state === s.home ? s.homeOverrides?.annualPropertyBill : s[bill.key];
-  return s.tenure === "owner" && amount !== undefined;
-}
-
-export function prunePropertyPayments(s: UsScenario) {
-  for (const bill of propertyPaymentBills) if (!hasPropertyBill(s, bill)) delete s.filingUnit[bill.dependent];
-}
-
 /** Parsing saved links uses exactly the same validation as edits. No coercion of blanks, null, or strings. */
 export function parseScenario(raw: unknown): UsScenario {
   const scenario = scenarioSchema.parse(raw);
@@ -1434,7 +1397,6 @@ export function parseScenario(raw: unknown): UsScenario {
   )
     delete scenario.filingUnit.caRenterEligible;
   pruneDcDisabilityClaimants(scenario);
-  prunePropertyPayments(scenario);
   if (scenario.nhHomesteadRelief && scenario.homeOverrides?.nhHomesteadRelief) {
     delete scenario.homeOverrides.nhHomesteadRelief;
     if (Object.keys(scenario.homeOverrides).length === 2) delete scenario.homeOverrides;
@@ -1459,9 +1421,7 @@ export function changeHome(scenario: UsScenario, home: UsScenario["home"]): UsSc
   retainKansasReceipt(valid);
   for (const { state, key } of comparisonBills) if (home === state) delete valid[key];
   const { homeOverrides: _discarded, ...rest } = valid;
-  const moved = scenarioSchema.parse({ ...rest, home });
-  prunePropertyPayments(moved);
-  return moved;
+  return scenarioSchema.parse({ ...rest, home });
 }
 
 /** An integrator calls this per bar; destination and region changes must not mutate the saved scenario. */

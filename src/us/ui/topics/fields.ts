@@ -3,11 +3,8 @@ import { displayDistance, displayEfficiency, metricDistance, metricEfficiency } 
 import {
   clearSouthAtlanticPension,
   comparisonBills,
-  hasPropertyBill,
   nmCounties,
   outsideWorkingAgeCoverage,
-  propertyPaymentBills,
-  prunePropertyPayments,
   retainKansasReceipt,
   type UsScenario,
 } from "../../contracts/household.ts";
@@ -360,17 +357,7 @@ export function showsComparisonBill(s: UsScenario, view: TopicView, state: UsSce
   return s.tenure === "owner" && s.home !== state && showsState(s.home, view, state);
 }
 
-function needsBill(s: UsScenario, id: string) {
-  return propertyPaymentBills.some(bill => bill.dependent === id && !hasPropertyBill(s, bill));
-}
-
-export function fieldsFor(...args: Parameters<typeof topicBindings>) {
-  const [topic, s] = args;
-  const fields = topicBindings(...args);
-  return topic === "Home" ? fields.filter(field => !needsBill(s, field.id)) : fields;
-}
-
-function topicBindings(
+export function fieldsFor(
   topic: Topic,
   s: UsScenario,
   view: TopicView,
@@ -533,7 +520,7 @@ function topicBindings(
   const adults = s.filingUnit.adults;
   if (topic === "Dependent care") {
     const unit = s.filingUnit;
-    if (meCare && showsState(s.home, view, "US-ME")) {
+    if (meCare && (s.home === "US-ME" || view.destination === "US-ME")) {
       const { total, possibleQuality } = meCare;
       const statement = unit.meCareProviderExpenses;
       fields.push({
@@ -2035,16 +2022,6 @@ function topicBindings(
           "Enter the taxable railroad equivalent benefits left for line 43 after the Social Security adjustment. Exclude line 5b pensions.",
         );
     }
-    if (s.tenure === "owner" && showsState(s.home, view, "US-IL"))
-      numeric(
-        "ilEligiblePropertyTax",
-        "Illinois Schedule ICR eligible tax (USD)",
-        "money",
-        unit.ilEligiblePropertyTax,
-        undefined,
-        v => setOptional(unit, "ilEligiblePropertyTax", v),
-        "Enter tax paid this year for the time you owned and lived in your principal residence, usually from the prior year’s levy. Include qualifying back taxes and the seller’s prorated tax paid at closing. Exclude interest, penalties, fees, other units, separately deeded condo parking and the federally deductible business portion. Blank uses the full bill. The credit uses at most the bill.",
-      );
     if (showsState(s.home, view, "US-RI")) {
       choice(
         "riPropertyClaim",
@@ -2116,17 +2093,8 @@ function topicBindings(
           : "Enter only your household’s share after public assistance. Exclude furnishings and utilities. Blank with an eligible claim confirms the full entered payment.",
       );
     }
-    if (showsState(s.home, view, "US-ME")) {
-      if (s.tenure === "owner") {
-        numeric(
-          "meEligiblePropertyTax",
-          "Maine PTFC line 4 eligible tax you paid (USD)",
-          "money",
-          unit.meEligiblePropertyTax,
-          undefined,
-          v => setOptional(unit, "meEligiblePropertyTax", v),
-          "Blank uses the full bill for a single-family home on up to 10 acres. For a larger lot, ask the assessor for the tax on your home and the first 10 acres. Enter only your qualifying payment, up to the full bill. Enter tax paid by Maine separately.",
-        );
+    if (includes("US-ME")) {
+      if (s.tenure === "owner")
         numeric(
           "meDeferredTax",
           "Maine property tax paid by the state (USD)",
@@ -2134,14 +2102,13 @@ function topicBindings(
           unit.meDeferredTax,
           undefined,
           v => setOptional(unit, "meDeferredTax", v),
-          "Enter only the eligible deferral Maine paid to the municipality for your home and up to 10 acres. Exclude it from your cash bill and your own PTFC payment. Blank assumes no deferral.",
+          "Enter the deferred amount Maine paid to the municipality. Exclude it from your cash bill. Blank assumes no deferral.",
         );
-      }
       choice(
         "meDisabledVeteran",
         "Maine permanent and total VA disability rating",
         unit.meDisabledVeteran?.toString(),
-        usesNortheastLaunchClaims(s, "US-ME") ? "No" : "Unknown",
+        s.seniorResidence ? "No" : "Unknown",
         yesNo,
         v => setOptional(unit, "meDisabledVeteran", v === "" ? undefined : v === "true"),
         "Either spouse must have a 100% permanent and total VA disability rating. This can double the fairness credit up to property tax or qualifying rent equivalent.",
@@ -3660,8 +3627,7 @@ export function applyTopicPending(
   meCare?: TopicEstimate["meCare"],
   nhDp8?: TopicEstimate["nhDp8"],
 ) {
-  // Apply bill bindings before their dependents, even when both arrive in one edit.
-  const fields = topicBindings(topic, s, view, undefined, defaultTenure, undefined, meCare, nhDp8);
+  const fields = fieldsFor(topic, s, view, undefined, defaultTenure, undefined, meCare, nhDp8);
   if (topic === "Dependent care" && showsState(s.home, view, "US-NM")) applyPitCg(s, pending);
   const ssFieldIds = new Set<string>();
   if (topic === "Retirement") {
@@ -3692,8 +3658,6 @@ export function applyTopicPending(
     }
     const text = pending.get(field.id);
     if (text === undefined) continue;
-    // Discard even an invalid pending share when its bill is being removed.
-    if (topic === "Home" && needsBill(s, field.id)) continue;
     // Switching tenure can hide an owner field while its invalid entry is still pending.
     if (
       s.tenure === "renter" &&
@@ -3736,7 +3700,6 @@ export function applyTopicPending(
       throw new FieldError(field.id, error instanceof Error ? error.message : "Check the household entries.");
     }
   }
-  if (topic === "Home") prunePropertyPayments(s);
   if (
     topic === "Home" &&
     s.homeOverrides?.dcScheduleH &&

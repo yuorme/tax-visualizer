@@ -1,11 +1,6 @@
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import { $, qs } from "../../../ui/dom.ts";
-import {
-  comparisonBills,
-  propertyPaymentBills,
-  pruneDcDisabilityClaimants,
-  type UsScenario,
-} from "../../contracts/household.ts";
+import { comparisonBills, pruneDcDisabilityClaimants, type UsScenario } from "../../contracts/household.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import {
   applyCareDraft,
@@ -871,9 +866,6 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     setHome(s: UsScenario) {
       if (lastHome === s.home) return;
       if (lastHome) {
-        for (const { state, dependent } of propertyPaymentBills) {
-          if (state === lastHome || state === s.home) pending.delete(dependent);
-        }
         for (const id of [
           "dcClaimant",
           "dcEligible",

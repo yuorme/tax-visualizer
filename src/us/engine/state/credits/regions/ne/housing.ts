@@ -215,12 +215,12 @@ export const housingCredits: CreditRegistry = {
       const incomeShare = roundedPercentOf(income, number(params, "income-share", "percent"));
       if (incomeShare >= base) return { amount: 0 };
       let tax: number;
-      if (input.quantities.tenure === "owner") {
-        const bill = housingPayment(input);
-        // Line 4 combines the qualifying part of the owner's payment and the state's payment.
-        const paid = updated ? Math.min(bill, input.filingUnit.meEligiblePropertyTax ?? bill) : bill;
-        tax = Math.round(decimalSum(paid, updated ? (input.filingUnit.meDeferredTax ?? 0) : 0));
-      } else {
+      if (input.quantities.tenure === "owner")
+        tax = Math.round(
+          amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax") +
+            (updated ? (input.filingUnit.meDeferredTax ?? 0) : 0),
+        );
+      else {
         let rent = Math.round(
           amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"),
         );
