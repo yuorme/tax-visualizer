@@ -2,6 +2,7 @@ import materiality from "../../../../data/us/materiality.json" with { type: "jso
 import { displayDistance, displayEfficiency, metricDistance, metricEfficiency } from "../../../ui/driving-units.ts";
 import {
   clearSouthAtlanticPension,
+  comparisonBills,
   nmCounties,
   outsideWorkingAgeCoverage,
   retainKansasReceipt,
@@ -344,10 +345,16 @@ function applyPitCg(s: UsScenario, pending: ReadonlyMap<string, string>) {
 
 export function showsState(home: UsScenario["home"], view: TopicView, state: UsScenario["home"]) {
   if (home === state || view.destination === state) return true;
-  if (state !== "US-PA" && state !== "US-OK") return false;
+  if (!comparisonBills.some(bill => bill.state === state)) return false;
   // The chart follows the home region until the user selects a region.
-  const region = state === "US-PA" ? "northeast" : "south-central";
-  return view.region ? view.region === region : regions[region].some(code => code === home);
+  const chart = view.region
+    ? regions[view.region]
+    : Object.values(regions).find(codes => codes.some(code => code === home));
+  return chart?.some(code => code === state) ?? false;
+}
+
+export function showsComparisonBill(s: UsScenario, view: TopicView, state: UsScenario["home"]) {
+  return s.tenure === "owner" && s.home !== state && showsState(s.home, view, state);
 }
 
 export function fieldsFor(
@@ -611,7 +618,7 @@ export function fieldsFor(
         );
       }
     }
-    if (s.home === "US-NM" || view.destination === "US-NM") {
+    if (showsState(s.home, view, "US-NM")) {
       const rows = unit.nmPitRc?.qualifyingCare;
       const signed = rows && Object.values(rows).some(r => r.length);
       choice(
@@ -982,7 +989,7 @@ export function fieldsFor(
           "Did this earner qualify as head of household in either prior year for someone who died in either of those years? Current filing status can differ. An immaterial unknown uses no credit.",
           true,
         );
-      if (adult.grossAnnualWages > 0 && (s.home === "US-NM" || view.destination === "US-NM")) {
+      if (adult.grossAnnualWages > 0 && showsState(s.home, view, "US-NM")) {
         const id = `nmCoveredQuarters-${n}`;
         const counts = s.nmCoveredQuarters;
         const entry = counts && Object.hasOwn(counts, adult.id) ? counts[adult.id] : undefined;
@@ -1036,7 +1043,7 @@ export function fieldsFor(
           );
       }
     }
-    if ((s.home === "US-NM" || view.destination === "US-NM") && adults.some(outsideWorkingAgeCoverage))
+    if (showsState(s.home, view, "US-NM") && adults.some(outsideWorkingAgeCoverage))
       numeric(
         "nmMedical",
         "New Mexico qualifying medical expenses (USD)",
@@ -1103,8 +1110,7 @@ export function fieldsFor(
           delete s.filingUnit.nyTaxableRental;
           delete s.filingUnit.nyResidenceMonths;
           delete s.filingUnit.nyRealPropertyValue;
-          delete s.paComparisonPropertyBill;
-          delete s.okComparisonPropertyBill;
+          for (const { key } of comparisonBills) delete s[key];
           for (const pa of [s.pa1000, s.homeOverrides?.pa1000]) {
             if (!pa) continue;
             delete pa.qualifyingRentPaid;
@@ -1281,32 +1287,19 @@ export function fieldsFor(
       s.home === "US-MT"
         ? ` When the possible yearly totals are within $${materiality.annualTaxUsd}, assume zero refundable credit receipts on Schedule 2EC.`
         : "";
-    if (s.tenure === "owner") {
-      for (const [state, id, hint] of [
-        [
-          "US-PA",
-          "paComparisonPropertyBill",
-          "Enter the Pennsylvania bill after property tax relief and before the PA-1000 rebate. This affects only the Pennsylvania comparison. Enter eligible tax separately on line 14 if it differs.",
-        ],
-        [
-          "US-OK",
-          "okComparisonPropertyBill",
-          "Enter the paid Oklahoma homestead bill after the senior freeze and homestead exemptions, before any Form 538-H refund. This affects only the Oklahoma comparison.",
-        ],
-      ] as const) {
-        if (s.home === state || !showsState(s.home, view, state)) continue;
-        const label = `${state.slice(3)} final annual property tax bill (USD)`;
-        fields.push({
-          id,
-          label,
-          alwaysEditable: true,
-          entered: s[id] !== undefined,
-          entry: s[id]?.toString() ?? "",
-          effective: "",
-          hint,
-          set: v => setOptional(s, id, v ? parseCents(v, label, id) : undefined),
-        });
-      }
+    for (const { state, key: id, hint } of comparisonBills) {
+      if (!showsComparisonBill(s, view, state)) continue;
+      const label = `${state.slice(3)} final annual property tax bill (USD)`;
+      fields.push({
+        id,
+        label,
+        alwaysEditable: true,
+        entered: s[id] !== undefined,
+        entry: s[id]?.toString() ?? "",
+        effective: "",
+        hint,
+        set: v => setOptional(s, id, v ? parseCents(v, label, id) : undefined),
+      });
     }
     if (showsState(s.home, view, "US-PA")) {
       const raw = s.pa1000 ?? (s.home === "US-PA" ? s.homeOverrides?.pa1000 : undefined);
@@ -2290,7 +2283,7 @@ export function fieldsFor(
           "Enter the full-year rental certificate amount from Part 3 line 15, or zero if ineligible.",
         );
     }
-    if (includes("US-NM")) {
+    if (showsState(s.home, view, "US-NM")) {
       const seniorOrPension = adults.some(a => outsideWorkingAgeCoverage(a) || a.annualQualifyingPension);
       if (seniorOrPension)
         numeric(
@@ -3634,7 +3627,7 @@ export function applyTopicPending(
   nhDp8?: TopicEstimate["nhDp8"],
 ) {
   const fields = fieldsFor(topic, s, view, undefined, defaultTenure, undefined, meCare, nhDp8);
-  if (topic === "Dependent care" && (s.home === "US-NM" || view.destination === "US-NM")) applyPitCg(s, pending);
+  if (topic === "Dependent care" && showsState(s.home, view, "US-NM")) applyPitCg(s, pending);
   const ssFieldIds = new Set<string>();
   if (topic === "Retirement") {
     let ssTouched = false;
@@ -3667,12 +3660,8 @@ export function applyTopicPending(
     // Switching tenure can hide an owner field while its invalid entry is still pending.
     if (
       s.tenure === "renter" &&
-      [
-        "paComparisonPropertyBill",
-        "okComparisonPropertyBill",
-        "qualifyingPropertyTaxPaid",
-        "supplementalCityResident",
-      ].includes(field.id)
+      (comparisonBills.some(({ key }) => key === field.id) ||
+        ["qualifyingPropertyTaxPaid", "supplementalCityResident"].includes(field.id))
     )
       continue;
     if (

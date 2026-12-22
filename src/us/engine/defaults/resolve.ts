@@ -1,4 +1,10 @@
-import { outsideWorkingAgeCoverage, overridesFor, parseScenario, type UsScenario } from "../../contracts/household.ts";
+import {
+  comparisonBills,
+  outsideWorkingAgeCoverage,
+  overridesFor,
+  parseScenario,
+  type UsScenario,
+} from "../../contracts/household.ts";
 import type {
   HouseholdDefaultsResolver,
   JurisdictionInputs,
@@ -508,12 +514,9 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
   const component = (name: "countyEffectivePercentOfGross" | "cityEffectivePercentOfGross") =>
     resolveInput(local.status === "available" ? local[name] : { ...local, unit: "percent" }, overrides?.[name]);
   const residence = assumedSeniorResidence(scenario, data.jurisdiction);
-  const comparisonBills: Partial<Record<Jurisdiction, number | undefined>> = {
-    "US-PA": scenario.paComparisonPropertyBill,
-    "US-OK": scenario.okComparisonPropertyBill,
-  };
+  const comparison = comparisonBills.find(({ state }) => state === data.jurisdiction);
   const annualPropertyBill =
-    data.jurisdiction === scenario.home ? overrides?.annualPropertyBill : comparisonBills[data.jurisdiction];
+    data.jurisdiction === scenario.home ? overrides?.annualPropertyBill : comparison && scenario[comparison.key];
   const propertyReliefAlreadyIncluded =
     annualPropertyBill !== undefined && (overrides?.propertyReliefAlreadyIncluded ?? true);
   const pricing = (quantities as Spending)[njPricing];

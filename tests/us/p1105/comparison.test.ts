@@ -1,0 +1,354 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { defaultUsScenario, readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
+import { changeHome, comparisonBills, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
+import { type Jurisdiction, jurisdictionSchema } from "../../../src/us/contracts/values.ts";
+import { loadYear } from "../../../src/us/data/load.ts";
+import { loadProfiles, loadStatus } from "../../../src/us/publication/load.ts";
+import { type TopicEstimate, topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
+import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
+import { type TopicView, viewSchema } from "../../../src/us/ui/topics/view.ts";
+
+const data = loadYear(2026);
+const { profiles } = loadProfiles(2026);
+const bill = "nmComparisonPropertyBill";
+
+function household(profile: (typeof profiles)[number], tenure: UsScenario["tenure"], home: Jurisdiction) {
+  const s = changeHome(defaultUsScenario(), home);
+  s.tenure = tenure;
+  const { filingStatus, adults, dependents, dependentCare } = profile.filingUnit;
+  // Retain the shared filing inputs only. Destination answers must come from visible controls.
+  s.filingUnit = {
+    ...s.filingUnit,
+    filingStatus,
+    adults: adults.map(
+      ({
+        id,
+        age,
+        eligibleSsn,
+        grossAnnualWages,
+        annualHealthPremium,
+        annualQualifyingPension,
+        socialSecurityBenefits,
+      }) => ({
+        id,
+        age,
+        eligibleSsn,
+        grossAnnualWages,
+        annualHealthPremium,
+        annualQualifyingPension,
+        socialSecurityBenefits,
+      }),
+    ),
+    dependents: dependents.map(({ dcChildCare: _dc, ...child }) => child),
+    ...(dependentCare && { dependentCare: structuredClone(dependentCare) }),
+  };
+  s.household = { ...profile.household, ...(tenure === "owner" && profile.ownerHousehold) };
+  return s;
+}
+
+function answer(s: UsScenario, view: TopicView, answers: Record<string, string>, estimate?: TopicEstimate) {
+  for (const topic of ["Retirement", "Home", "Household", "Dependent care"] as const) {
+    const edits = new Map<string, string>();
+    for (const { id, choices, set, entered } of fieldsFor(topic, s, view, estimate)) {
+      const value = answers[id];
+      if (!set || entered || value === undefined) continue;
+      if (choices)
+        assert.ok(
+          choices.some(([v]) => v === value),
+          id,
+        );
+      edits.set(id, value);
+    }
+    if (edits.size)
+      applyTopicPending(topic, s, view, edits, false, estimate?.federalLimits, estimate?.meCare, estimate?.nhDp8);
+  }
+}
+
+const nmAnswers = {
+  "nmCoveredQuarters-1": "4",
+  "nmCoveredQuarters-2": "4",
+  "nmPension-1": "ordinary",
+  "nmPension-2": "ordinary",
+  nmPitRcIncome: "0",
+  nmPensionBasis: "0",
+  nmCareClaim: "none",
+};
+
+for (const home of ["US-NJ", "US-TX"] as const) {
+  test(`New Mexico completes all 30 comparisons from ${home} without a launch residence`, () => {
+    const view = viewSchema.parse({ destination: "US-NM" });
+    let complete = 0;
+    let bills = 0;
+    for (const profile of profiles)
+      for (const tenure of profile.tenures) {
+        const s = household(profile, tenure, home);
+        const estimate = () => topicEstimate({ scenario: s, destination: view.destination }, data);
+        const label = `${profile.id}/${tenure}`;
+        answer(s, view, nmAnswers);
+        if (tenure === "owner" && profile.id.includes("senior")) {
+          answer(s, view, { annualPropertyBill: "6500" });
+          const before = estimate();
+          assert.equal(before.destination.status, "available");
+          assert.equal(before.destination.tax.netYearlyTax, null, label);
+          assert.ok(fieldsFor("Home", s, view, before).find(f => f.id === bill)?.alwaysEditable);
+          answer(s, view, { [bill]: "1600" });
+          const first = estimate();
+          assert.equal(first.home.status, "available");
+          assert.equal(before.home.status, "available");
+          assert.deepEqual(first.home.tax, before.home.tax);
+          assert.equal(first.destination.status, "available");
+          assert.equal(first.destination.inputs.propertyReliefAlreadyIncluded, true);
+          assert.ok(first.destination.tax.netYearlyTax !== null, label);
+          // All four take the standard deduction and are above the PIT-RC rebate limits.
+          // Only the NM property charge changes.
+          applyTopicPending("Home", s, view, new Map([[bill, "1850.25"]]));
+          const second = estimate();
+          assert.equal(second.home.status, "available");
+          assert.deepEqual(second.home.tax, before.home.tax);
+          assert.equal(second.destination.status, "available");
+          assert.ok(second.destination.tax.netYearlyTax !== null);
+          assert.equal(
+            (second.destination.tax.netYearlyTax - first.destination.tax.netYearlyTax).toFixed(2),
+            "250.25",
+            label,
+          );
+          bills++;
+        }
+        const { destination } = estimate();
+        assert.equal(destination.status, "available");
+        assert.equal(destination.tax.status, "complete", label);
+        assert.equal(s.seniorResidence, undefined);
+        complete++;
+      }
+    assert.equal(complete, 30);
+    assert.equal(bills, 4);
+  });
+}
+
+test("the West chart offers NM questions even without a destination", () => {
+  const view = viewSchema.parse({ region: "west" });
+  for (const profile of profiles)
+    for (const tenure of profile.tenures) {
+      const s = household(profile, tenure, "US-TX");
+      const answers: Record<string, string> = { ...nmAnswers };
+      if (profile.id.includes("senior")) answers[bill] = "1600";
+      answer(s, view, answers);
+      const { chart } = topicEstimate({ scenario: s, chartMembers: ["US-NM"] }, data);
+      assert.ok(chart[0].total !== null, `${profile.id}/${tenure}`);
+    }
+});
+
+test("a saved NM bill belongs only to its comparison and is discarded on moving or renting", () => {
+  const s = changeHome(defaultUsScenario(), "US-TX");
+  const view = viewSchema.parse({ region: "west", destination: "US-PA" });
+  const edit = (value: string) => applyTopicPending("Home", s, view, new Map([[bill, value]]));
+  s.filingUnit.adults[0].grossAnnualWages = 100000;
+  answer(s, view, { annualPropertyBill: "6500", paComparisonPropertyBill: "4000", [bill]: "0" });
+  applyTopicPending("Home", s, view, new Map([["relief", "false"]]));
+  const price = () => topicEstimate({ scenario: s, destination: "US-PA", chartMembers: ["US-NM"] }, data);
+  const zero = price();
+  assert.ok(zero.chart[0].total !== null);
+  edit("1600.25");
+  const paid = price();
+  assert.ok(paid.chart[0].total !== null);
+  assert.equal((paid.chart[0].total - zero.chart[0].total).toFixed(2), "1600.25");
+  assert.deepEqual(paid.home, zero.home);
+  assert.deepEqual(paid.destination, zero.destination);
+  const saved = readUsDraft(new URLSearchParams(usScenarioHash(s).slice(1)));
+  assert.deepEqual(saved, s);
+  const moved = changeHome(s, "US-NM");
+  assert.equal(moved[bill], undefined);
+  assert.equal(moved.paComparisonPropertyBill, 4000);
+  assert.equal(moved.homeOverrides, undefined);
+  assert.throws(() => parseScenario({ ...moved, [bill]: 0 }), /New Mexico comparison bill/);
+  assert.throws(
+    () => parseScenario({ ...defaultUsScenario(), tenure: "renter", [bill]: 0 }),
+    /New Mexico comparison bill/,
+  );
+  applyTopicPending(
+    "Home",
+    s,
+    view,
+    new Map([
+      ["tenure", "renter"],
+      [bill, "invalid"],
+    ]),
+  );
+  assert.equal(s[bill], undefined);
+  assert.equal(s.paComparisonPropertyBill, undefined);
+  assert.ok(!fieldsFor("Home", s, view).some(f => f.id === bill));
+});
+
+// Ordinary private pensions, no disability or prior lump-sum claims, full-year work and rental.
+function answersFor(s: UsScenario, state: Jurisdiction) {
+  const a: Record<string, string> = {
+    ...(s.tenure === "renter" && { subsidy: "unsubsidized", monthlyQualifyingRent: "1500" }),
+    ...(s.tenure === "renter" && { caRenterEligible: "true" }),
+    ctRenterGrant: "0",
+    meDisabledVeteran: "false",
+    meStar5: "0",
+    mdRtcEligible: "false",
+    mdRtcIncome: "60000",
+    maTaxableRental: "true",
+    maAdditionalIncome: "0",
+    mnRenterDisabled: "false",
+    neReservation: "0",
+    nhDp8Assessment: "487100",
+    nhDp8Share: "100",
+    nhDp8Town: "manchester",
+    njPropertyPayments: "0",
+    njTaxableRental: "true",
+    nyResidenceMonths: "12",
+    nyRealPropertyValue: "300000",
+    nyTaxableRental: "true",
+    ohPriorLumpSumRetirementCredit: "false",
+    ohPriorLumpSumDistributionCredit: "false",
+    okSalesClaim: "ordinary",
+    okOtherReceipts: "0",
+    "okReceived-federal": "0",
+    "okReceived-oklahoma": "0",
+    permanentlyDisabledUnableToWork: "false",
+    widowedDuringYear: "false",
+    landlordPaidTaxOrPilt: "true",
+    supplementalCityResident: "false",
+    qualifyingRentPaid: "18000",
+    riPropertyClaim: "eligible",
+    riAdditionalIncome: "0",
+    riAdditionalMember: "false",
+    riEligibleRent: "18000",
+    wiAdditionalHomesteadIncome: "0",
+    wiHomesteadDisabled: "false",
+    wiRentIncludesHeat: "false",
+    wvHeptcOtherIncome: "0",
+    azSharedHome: "false",
+    azTitleXvi: "false",
+    azForm201: "18000",
+    ...nmAnswers,
+  };
+  const adults = s.filingUnit.adults;
+  const income = adults.reduce((n, w) => n + w.grossAnnualWages + (w.annualQualifyingPension ?? 0), 0);
+  a.azPtcHouseholdIncome = String(income);
+  a.householdIncomeLine13 = String(income + adults.reduce((n, w) => n + (w.socialSecurityBenefits?.gross ?? 0) / 2, 0));
+  for (const [i, w] of adults.entries()) {
+    const n = i + 1;
+    for (const key of ["caSeniorHead", "hiDisability", "orSevereDisability", "vtVeteran", "wvDisabled"])
+      a[`${key}-${n}`] = "false";
+    a[`wvSurvivor-${n}`] = "none";
+    a[`hiAdultPresenceMonths-${n}`] = "12";
+    a[`orWbfHours-${n}`] = "2080";
+    a[`vaDisabilityIncome-${n}`] = "0";
+    if (!w.annualQualifyingPension) continue;
+    a[`${state.slice(3).toLowerCase()}Pension-${n}`] = "ordinary";
+    for (const key of [
+      "hiExemptPension",
+      "kyExemptPension",
+      "laExemptPension",
+      "okExemptPension",
+      "dcSurvivor",
+      "paTaxablePension",
+    ])
+      a[`${key}-${n}`] = "0";
+    a[`miCityQualifiedPension-${n}`] = "qualified";
+    a[`ndPensionExclusions-${n}`] = "none";
+    a[`njTaxablePension-${n}`] = String(w.annualQualifyingPension);
+    a[`njGrossPension-${n}`] = String(w.annualQualifyingPension);
+    a[`ohRetirementIncome-${n}`] = String(w.annualQualifyingPension);
+  }
+  for (let n = 1; n <= adults.length + s.filingUnit.dependents.length; n++) {
+    a[`idFoodMonths-${n}`] = "12";
+    a[`hiPresenceMonths-${n}`] = "12";
+  }
+  const comparison = comparisonBills.find(b => b.state === state);
+  if (comparison && adults.some(w => w.socialSecurityBenefits)) a[comparison.key] = "1600";
+  return a;
+}
+
+// Exact profile/tenure and missing fact. Never exempt a published column.
+const seniorOwners = [
+  "single-senior-retired/owner",
+  "mfj-senior-retired/owner",
+  "single-senior-working-pension/owner",
+  "mfj-senior-working/owner",
+];
+const withheld = [
+  {
+    state: "US-DC",
+    issue: 916,
+    path: "dcChildCare",
+    cases: ["hoh-child-care/owner", "hoh-child-care/renter", "mfj-child-care/owner", "mfj-child-care/renter"],
+  },
+  {
+    state: "US-DC",
+    issue: 916,
+    path: "dcScheduleH.rentShare",
+    cases: ["mfj-eitc-two-children/renter", "mfj-senior-retired/renter"],
+  },
+  { state: "US-DC", issue: 794, path: "annualPropertyBill", cases: seniorOwners },
+  { state: "US-OH", issue: 696, path: "annualPropertyBill", cases: seniorOwners },
+  { state: "US-OR", issue: 696, path: "annualPropertyBill", cases: seniorOwners },
+  { state: "US-WI", issue: 794, path: "annualPropertyBill", cases: seniorOwners },
+] as const;
+
+test("all launch comparisons are reachable through the editor", t => {
+  const status = loadStatus(2026).jurisdictions;
+  const known = new Map<string, { issue: number; path: string }>(
+    withheld.flatMap(({ state, issue, path, cases }) => cases.map(id => [`${state} ${id}`, { issue, path }] as const)),
+  );
+  const failures: string[] = [];
+  let count = 0;
+  for (const state of jurisdictionSchema.options) {
+    const view = viewSchema.parse({ destination: state });
+    const missing = new Map<string, string[]>();
+    let incomplete = 0;
+    for (const profile of profiles)
+      for (const tenure of profile.tenures) {
+        const s = household(profile, tenure, state === "US-FL" ? "US-WA" : "US-FL");
+        const estimate = () => topicEstimate({ scenario: s, destination: state }, data);
+        const answers = answersFor(s, state);
+        // Only these topics conditionally reveal questions based on an estimate.
+        const initial = ["US-OK", "US-ME", "US-NH"].includes(state) ? estimate() : undefined;
+        answer(s, view, answers, initial);
+        let result = estimate();
+        if (
+          result.destination.status === "available" &&
+          result.destination.tax.status === "incomplete" &&
+          ["US-OK", "US-ME", "US-PA", "US-NH"].includes(state)
+        ) {
+          answer(s, view, answers, result);
+          result = estimate();
+        }
+        const { destination } = result;
+        assert.equal(destination.status, "available");
+        count++;
+        if (destination.tax.status === "complete") continue;
+        const id = `${profile.id}/${tenure}`;
+        const key = `${state} ${id}`;
+        const gap = known.get(key);
+        // The property line can repeat the income gap without its field prefix.
+        const reasons = [...new Set(destination.tax.gaps.map(g => g.reason))];
+        const distinct = reasons.filter(reason => !reasons.includes(`annualPropertyBill: ${reason}`));
+        if (
+          status[state].status === "withheld" &&
+          gap &&
+          distinct.length === 1 &&
+          distinct[0].startsWith(`${gap.path}: `) &&
+          !distinct[0].includes("; ")
+        ) {
+          known.delete(key);
+          continue;
+        }
+        incomplete++;
+        for (const reason of distinct) {
+          const cases = missing.get(reason) ?? [];
+          cases.push(id);
+          missing.set(reason, cases);
+        }
+      }
+    if (incomplete) failures.push(`${state} ${status[state].status}: ${incomplete} incomplete`);
+    for (const [reason, cases] of missing) t.diagnostic(`${state} ${reason} (${cases.join(", ")})`);
+  }
+  assert.equal(count, 51 * 30);
+  for (const [key, { issue, path }] of known) failures.push(`Stale #${issue} exception: ${key} ${path}`);
+  assert.equal(failures.length, 0, failures.join("\n"));
+});

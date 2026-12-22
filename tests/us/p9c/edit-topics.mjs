@@ -1245,6 +1245,44 @@ async function exercise(page) {
   await select("tenure", "renter");
   assert.equal(await field(okBill).count(), 0);
   assert.equal(draft()[okBill], undefined);
+
+  // #1105 A post-freeze bill can complete NM from the West chart alone.
+  const nmOwner = defaultUsScenario();
+  nmOwner.home = "US-TX";
+  nmOwner.filingUnit = profiles.find(p => p.id === "mfj-senior-working").filingUnit;
+  const nmBill = "nmComparisonPropertyBill";
+  const nmBar = page.locator('#us-region-plot [aria-label^="NM ·"]');
+  await open(link(nmOwner));
+  await topic("Home");
+  await region("West");
+  assert.match(await nmBar.getAttribute("aria-label"), /Coverage gap/);
+  await field(nmBill).fill("invalid");
+  assert.equal(await field(nmBill).getAttribute("aria-invalid"), "true");
+  await region("South Central");
+  assert.equal(await field(nmBill).count(), 0);
+  await region("West");
+  assert.equal(await field(nmBill).inputValue(), "");
+  await fill(nmBill, 1600);
+  assert.match(await nmBar.getAttribute("aria-label"), /Estimated yearly tax/);
+  const nmSaved = await share();
+  assert.equal(nmSaved[nmBill], 1600);
+  assert.equal(nmSaved.seniorResidence, undefined);
+  assert.equal(nmSaved.homeOverrides, undefined);
+  await away("US-NM");
+  const nmTotal = await total("comparison");
+  assert.ok((await nmBar.getAttribute("aria-label")).includes(nmTotal));
+  await level("Advanced");
+  await region("South Central");
+  await fill("annualPropertyBill", 6500);
+  assert.equal(await total("comparison"), nmTotal);
+  await fill(nmBill, "");
+  assert.match(await page.textContent("#us-comparison"), /annualPropertyBill/);
+  await fill(nmBill, 1850);
+  assert.notEqual(await total("comparison"), nmTotal);
+  await fits();
+  await select("tenure", "renter");
+  assert.equal(draft()[nmBill], undefined);
+  assert.equal(await field(nmBill).count(), 0);
 }
 
 const contexts = topicContextsFor(process.argv.slice(2));
