@@ -23,8 +23,13 @@ function income({ input, applied }: CreditEnvironment, minimumAge: number, prope
   // example assumes they were zero when the return could still qualify.
   const received = Math.round(decimalSum(receipts?.federal ?? 0, receipts?.oklahoma ?? 0));
   const total = (values: number[]) => Math.round(decimalSum(...values));
+  // #913: 538-S line 1 excludes both §125 health salary reductions and
+  // traditional deferrals. The separate 538-H wage definition is unchanged.
+  const wages = input.workers.map(w =>
+    property ? decimalSum(w.grossAnnualWages, -w.traditional401kReduction) : w.federalIncomeWages,
+  );
   const otherLines =
-    total(input.workers.map(w => decimalSum(w.grossAnnualWages, -w.traditional401kReduction))) +
+    total(wages) +
     total(unit.adults.map(a => a.socialSecurityBenefits?.gross ?? 0)) +
     total(unit.adults.map(a => a.railroadEquivalentBenefits?.gross ?? 0)) +
     total(unit.adults.map(a => a.annualQualifyingPension ?? 0)) +

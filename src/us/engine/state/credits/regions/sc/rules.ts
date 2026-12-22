@@ -196,10 +196,8 @@ export const salesRelief = (eitcProgram: string, actualReceipts = false): Credit
   scope: "filing-unit",
   calculate: ({ input, applied }, { params }) => {
     const dependents = input.filingUnit.dependents.filter(claimedDependent).length;
-    // Form 538-S includes nontaxable W-2 income, but excludes deferred traditional retirement contributions.
-    const wages = Math.round(
-      input.workers.reduce((sum, worker) => sum + worker.grossAnnualWages - worker.traditional401kReduction, 0),
-    );
+    // #913 applies the same 538-S line 1 exclusions to the archived EIC programs.
+    const wages = Math.round(decimalSum(...input.workers.map(worker => worker.federalIncomeWages)));
     const received = actualReceipts && input.federal.pass === "final" ? input.filingUnit.okEitcReceived : undefined;
     const federal = received?.federal ?? Math.round(federalLines(input).earnedIncomeCredit);
     const oklahoma = received?.oklahoma ?? requiredCredit(applied, eitcProgram);

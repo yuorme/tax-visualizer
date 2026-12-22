@@ -18,8 +18,8 @@
     {
       "path": "data/us/2026/south-central/OK.yaml",
       "sha256": "0d1ee975138459f9f3d55752d60d7e1d6195faa227dc552050d7755678d04473",
-      "productionSha256": "509a0da0c6de94eff3c18f5ebcd3406e53dc6fb74360cf7c1344b0c2a80db214",
-      "change": "PR #571 review: final Form 511 worksheet rows from $95,000 and the matching evidence text; #591 selects Form 511-EIC and sources the childless age limits; #654 enables the prior-year column and actual 538-S receipts; #764 Schedule 511-F child or care; #849 senior and blind returns"
+      "productionSha256": "c626ad57c2c5f900b1313b117e05e073c8e10fcde2c092cee1207c1b0b6948c6",
+      "change": "PR #571 review: final Form 511 worksheet rows from $95,000 and the matching evidence text; #591 selects Form 511-EIC and sources the childless age limits; #654 enables the prior-year column and actual 538-S receipts; #764 Schedule 511-F child or care; #849 senior and blind returns; #913 excludes the §125 health reduction on 538-S"
     },
     {
       "path": "data/us/2026/south-central/TN.yaml",

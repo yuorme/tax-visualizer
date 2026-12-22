@@ -102,11 +102,19 @@ test("OK/LA filing-unit refunds are allocated once when a joint filing unit is s
 });
 
 test("OK sales relief follows the state EITC even when the collector lists sales relief first", () => {
-  const value = input(fixture("OK-sales-state-eitc-crosses-limit"));
-  const set = value.data.incomeTax.credits;
-  assert.ok(set.status === "available");
-  set.programs.reverse();
-  assert.equal(complete(calculate(value)).netIncomeTax, 473);
+  const original = fixture("OK-sales-state-eitc-crosses-limit");
+  // Retain the original input and isolate the $27 state credit with synthetic upstream amounts.
+  for (const [federalEitc, net] of [
+    [original.federalEitc, 433],
+    [11223, 433],
+    [11224, 473],
+  ] as const) {
+    const value = input({ ...original, federalEitc });
+    const set = value.data.incomeTax.credits;
+    assert.ok(set.status === "available");
+    set.programs.reverse();
+    assert.equal(complete(calculate(value)).netIncomeTax, net);
+  }
 });
 
 test("OK sales relief requires the applied state EITC and inherits its evidence", () => {
