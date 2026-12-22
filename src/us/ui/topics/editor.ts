@@ -1,6 +1,6 @@
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import { $, qs } from "../../../ui/dom.ts";
-import { pruneDcDisabilityClaimants, type UsScenario } from "../../contracts/household.ts";
+import { discardedBillFields, pruneDcDisabilityClaimants, type UsScenario } from "../../contracts/household.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import {
   applyCareDraft,
@@ -74,6 +74,16 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
   let lastYear: UsScenario["year"] | undefined;
   let lastHome: UsScenario["home"] | undefined;
   let typing = "";
+  let waitingForCareLimits = false;
+  function textEdit(control: HTMLInputElement, id: string, commit: () => void) {
+    control.oninput = () => {
+      typing = id;
+    };
+    control.onchange = () => {
+      typing = "";
+      commit();
+    };
+  }
   let lastScenario: UsScenario;
   let lastEstimate: TopicEstimate | undefined;
   // Keep conditional inputs mounted between keystrokes and the worker's reply.
@@ -130,6 +140,12 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
   }
 
   function recordEdit(field: TopicField, value?: string) {
+    if (field.id === "meStar5" && (carePending || waitingForCareLimits)) {
+      // The worker still describes the previous federal bills.
+      pending.set(field.id, value ?? "");
+      update();
+      return;
+    }
     if (field.id === "tenure") tenureDefault = !value;
     update(stageTopicEdit(lastScenario, view, pending, field, value, federalLimits, meCare, nhDp8));
   }
@@ -178,21 +194,16 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
       }
     };
     row.append(action);
-    if (control instanceof HTMLInputElement || control instanceof HTMLSelectElement) {
-      control.oninput = () => {
-        typing = f.id;
-        recordEdit(f, control.value.trim());
-      };
-      control.onblur = () => {
-        if (typing === f.id) {
-          typing = "";
-          queueMicrotask(() => {
-            if (!pending.size && carePending === null && lastScenario) render(lastScenario, lastEstimate);
-          });
-        }
-      };
-    }
+    if (control instanceof HTMLInputElement) textEdit(control, f.id, () => recordEdit(f, control.value.trim()));
+    if (control instanceof HTMLSelectElement) control.oninput = () => recordEdit(f, control.value);
     return row;
+  }
+
+  function stageCare(draft: CareDraft, clear = false) {
+    // A split entered before this federal edit belongs to the previous bills.
+    pending.delete("meStar5");
+    carePending = draft;
+    clearCareClaim = clear;
   }
 
   function currentCareDraft(s: UsScenario): CareDraft {
@@ -230,8 +241,7 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
       if (draft.rows.length === 0 && lastScenario.filingUnit.paScheduleDC) {
         delete draft.legacyPending;
       }
-      carePending = draft;
-      clearCareClaim = false;
+      stageCare(draft);
       typing = "";
       render(lastScenario, lastEstimate);
       update();
@@ -257,8 +267,7 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
     personSelect.onchange = () => {
       const draft = currentCareDraft(lastScenario);
       draft.rows = reassignCareDraftRow(lastScenario.filingUnit, draft.rows, index, personSelect.value);
-      carePending = draft;
-      clearCareClaim = false;
+      stageCare(draft);
       typing = "";
       render(lastScenario, lastEstimate);
       update();
@@ -292,26 +301,11 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
       const row = draft.rows[index];
       if (!row) return;
       row.ageAtCare = ageInput.value.trim();
-      carePending = draft;
-      clearCareClaim = false;
+      stageCare(draft);
       typing = "";
       update();
     };
-    ageInput.oninput = () => {
-      typing = `care-age-${n}`;
-    };
-    ageInput.onchange = commitAge;
-    ageInput.onblur = () => {
-      if (typing === `care-age-${n}`) {
-        commitAge();
-      }
-    };
-    ageInput.onkeydown = event => {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        commitAge();
-      }
-    };
+    textEdit(ageInput, `care-age-${n}`, commitAge);
     ageWrap.append(ageCaption, ageInput);
 
     const expWrap = node("div");
@@ -333,24 +327,14 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
     expInput.inputMode = "decimal";
     expInput.autocomplete = "off";
     expInput.setAttribute("aria-describedby", origin.id);
-    expInput.oninput = () => {
+    textEdit(expInput, `care-expenses-${n}`, () => {
       const draft = currentCareDraft(lastScenario);
       const row = draft.rows[index];
       if (!row) return;
       row.netExpenses = expInput.value.trim();
-      carePending = draft;
-      clearCareClaim = false;
-      typing = `care-expenses-${n}`;
+      stageCare(draft);
       update();
-    };
-    expInput.onblur = () => {
-      if (typing === `care-expenses-${n}`) {
-        typing = "";
-        queueMicrotask(() => {
-          if (!pending.size && carePending === null && lastScenario) render(lastScenario, lastEstimate);
-        });
-      }
-    };
+    });
     expWrap.append(expCaption, expInput);
     grid.append(ageWrap, expWrap);
 
@@ -366,8 +350,7 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
       const row = draft.rows[index];
       if (!row) return;
       row.incapableOfSelfCare = checkInput.checked;
-      carePending = draft;
-      clearCareClaim = false;
+      stageCare(draft);
       typing = "";
       update();
     };
@@ -607,22 +590,12 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
       excludedInput.autocomplete = "off";
       excludedInput.placeholder = "0";
       excludedInput.setAttribute("aria-describedby", excludedOrigin.id);
-      excludedInput.oninput = () => {
+      textEdit(excludedInput, `care-excluded`, () => {
         const next = currentCareDraft(lastScenario);
         next.excludedBenefits = excludedInput.value.trim();
-        carePending = next;
-        clearCareClaim = false;
-        typing = "care-excluded";
+        stageCare(next);
         update();
-      };
-      excludedInput.onblur = () => {
-        if (typing === "care-excluded") {
-          typing = "";
-          queueMicrotask(() => {
-            if (!pending.size && carePending === null && lastScenario) render(lastScenario, lastEstimate);
-          });
-        }
-      };
+      });
       const clearExcluded = node("button", "Clear");
       clearExcluded.type = "button";
       clearExcluded.id = "us-topic-care-excluded-clear";
@@ -632,8 +605,7 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
         const next = currentCareDraft(lastScenario);
         next.excludedBenefits = "";
         excludedInput.value = "";
-        carePending = next;
-        clearCareClaim = false;
+        stageCare(next);
         typing = "";
         update();
       };
@@ -652,8 +624,7 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
         const added = nextCarePerson(lastScenario.filingUnit, next.rows, replacingLegacy);
         next.rows.push(added);
         if (replacingLegacy) next.legacyPending = true;
-        carePending = next;
-        clearCareClaim = false;
+        stageCare(next);
         typing = "";
         render(lastScenario, lastEstimate);
         if (!replacingLegacy) update();
@@ -668,8 +639,7 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
       clearAll.id = "us-topic-care-clear";
       clearAll.className = "linkbtn";
       clearAll.onclick = () => {
-        carePending = { rows: [], excludedBenefits: "" };
-        clearCareClaim = true;
+        stageCare({ rows: [], excludedBenefits: "" }, true);
         typing = "";
         render(lastScenario, lastEstimate);
         update();
@@ -760,6 +730,7 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
       if (repaired) queueMicrotask(update);
       okRelief = estimate.okRelief;
       meCare = estimate.meCare;
+      waitingForCareLimits = false;
       nhDp8 = estimate.nhDp8;
       federalLimits = estimate.federalLimits;
       dcCareAgeLimit = estimate.dcCareAgeLimit;
@@ -850,6 +821,7 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
       view = viewSchema.parse(saved ?? {});
       tenureDefault = seededTenure;
       pending.clear();
+      waitingForCareLimits = false;
       carePending = null;
       clearCareClaim = false;
       typing = "";
@@ -861,6 +833,8 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
     },
     sync(s: UsScenario) {
       if (s === lastScenario && view.region === lastRegion) return;
+      if (pending.size && view.topic === "Home")
+        for (const key of discardedBillFields(lastScenario, s)) pending.delete(key);
       if (lastHome !== s.home) {
         // These home overrides use the same control IDs at the next home.
         for (const id of [
@@ -888,17 +862,26 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
       }
       try {
         if (view.topic === "Dependent care" && carePending !== null) {
-          // A pending split refers to the previous federal expenses.
-          pending.delete("meStar5");
-          meCare = undefined;
+          // Apply federal changes before checking a newer provider split.
           carePending = {
             ...carePending,
             rows: syncCareDraftRows(lastScenario.filingUnit, s.filingUnit, carePending.rows),
           };
           applyCareDraft(s.filingUnit, carePending, clearCareClaim);
+          waitingForCareLimits = !!meCare;
         }
         // Rebuild the field bindings against the new filing unit, including changed care recipients.
-        if (pending.size) applyTopicPending(view.topic, s, view, pending, tenureDefault, federalLimits, meCare, nhDp8);
+        if (pending.size)
+          applyTopicPending(
+            view.topic,
+            s,
+            view,
+            pending,
+            tenureDefault,
+            federalLimits,
+            waitingForCareLimits ? undefined : meCare,
+            nhDp8,
+          );
       } catch (error) {
         if (error instanceof FieldError) {
           document.getElementById(`us-topic-${error.fieldId}`)?.setAttribute("aria-invalid", "true");
@@ -909,8 +892,17 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
       if (s.homeOverrides && Object.keys(s.homeOverrides).length === 2) delete s.homeOverrides;
       return s;
     },
-    accept(s: UsScenario) {
-      pending.clear();
+    get needsCareLimits() {
+      return waitingForCareLimits && pending.has("meStar5");
+    },
+    refreshCareLimits(limits: TopicEstimate["meCare"]) {
+      waitingForCareLimits = false;
+      meCare = limits;
+      if (!limits) pending.delete("meStar5");
+      update();
+    },
+    accept(s: UsScenario, keepPending = false) {
+      if (!keepPending) pending.clear();
       const keepUncommittedLegacy = Boolean(
         s.filingUnit.paScheduleDC &&
           carePending?.legacyPending &&

@@ -74,3 +74,44 @@ test("a saved ND owner claim cannot survive removal of its required bill", () =>
   edit(owner, { annualPropertyBill: "" });
   assert.equal(reload(owner).homeOverrides?.ndPropertyRelief, undefined);
 });
+
+for (const [home, key, comparison] of [
+  ["US-MA", "maEligiblePropertyTax", "maComparisonPropertyBill"],
+  ["US-RI", "riEligibleTax", "riComparisonPropertyBill"],
+  ["US-ME", "meDeferredTax", undefined],
+] as const) {
+  for (const transition of ["clear", "move", "rent"]) {
+    test(`${key} accepts a home estimate but expires on ${transition}`, () => {
+      let s = changeHome(defaultUsScenario(), home);
+      s.filingUnit.adults[0].age = 70;
+      edit(s, { [key]: "100" });
+      assert.equal(reload(s).filingUnit[key], 100);
+      edit(s, { annualPropertyBill: "3300", [key]: "200" });
+      assert.equal(reload(s).filingUnit[key], 200);
+      if (transition === "clear") edit(s, { annualPropertyBill: "" });
+      if (transition === "move") s = changeHome(changeHome(s, "US-NV"), home);
+      if (transition === "rent") {
+        edit(s, { tenure: "renter" });
+        edit(s, { tenure: "owner" });
+      }
+      edit(s, { annualPropertyBill: "5000" });
+      assert.equal(reload(s).filingUnit[key], undefined);
+    });
+  }
+  if (!comparison) continue;
+  test(`${key} follows its own comparison bill only`, () => {
+    const s = changeHome(defaultUsScenario(), "US-NV");
+    const northeast = viewSchema.parse({ topic: "Home", region: "northeast" });
+    const apply = (values: Record<string, string>) =>
+      applyTopicPending("Home", s, northeast, new Map(Object.entries(values)));
+    s.filingUnit.adults[0].age = 70;
+    apply({ [comparison]: "3300", [key]: "1000" });
+    apply({ annualPropertyBill: "", [comparison]: "0" });
+    assert.equal(reload(s).filingUnit[key], 1000);
+    assert.equal(changeHome(s, home).filingUnit[key], undefined);
+    apply({ [comparison]: "" });
+    assert.equal(s.filingUnit[key], undefined);
+    apply({ [comparison]: "3400" });
+    assert.equal(reload(s).filingUnit[key], undefined);
+  });
+}

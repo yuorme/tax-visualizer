@@ -1381,20 +1381,26 @@ export const scenarioSchema = z
 /** US views submit monetary entries in whole USD. The engine also accepts historical fractional-dollar fixtures. */
 export type UsScenario = z.infer<typeof scenarioSchema>;
 
-// Only answers that require an explicit bill belong here. Independent
-// claim inputs (e.g. PA-1000 line 14) may be entered without one.
+// These amounts describe one bill. Some credits also accept an estimate
+// until the user supplies a bill. Removing that bill still retires the answer.
 type BillDependent =
   | { scope: "homeOverrides"; key: keyof NonNullable<UsScenario["homeOverrides"]> }
-  | { scope: "filingUnit"; key: keyof FilingUnit; state: Jurisdiction };
+  | { scope: "filingUnit"; key: keyof FilingUnit; state: Jurisdiction; allowsEstimate?: boolean };
 
 const billDependents: readonly BillDependent[] = [
+  { scope: "filingUnit", state: "US-MA", key: "maEligiblePropertyTax", allowsEstimate: true },
+  { scope: "filingUnit", state: "US-RI", key: "riEligibleTax", allowsEstimate: true },
+  { scope: "filingUnit", state: "US-ME", key: "meDeferredTax", allowsEstimate: true },
   { scope: "homeOverrides", key: "wvSctcTax" },
   { scope: "homeOverrides", key: "njEmbeddedRelief" },
   { scope: "homeOverrides", key: "ksRefundAdvance" },
 ];
 
 function hasParentBill(s: UsScenario, child: BillDependent) {
-  if (child.scope === "filingUnit" && s.tenure !== "owner") return false;
+  if (child.scope === "filingUnit") {
+    if (s.tenure !== "owner") return false;
+    if (child.allowsEstimate) return true;
+  }
   if (child.scope === "homeOverrides" || child.state === s.home)
     return s.homeOverrides?.annualPropertyBill !== undefined;
   const bill = comparisonBills.find(b => b.state === child.state);
@@ -1406,9 +1412,26 @@ export function billAllowsField(s: UsScenario, id: string) {
   return !child || hasParentBill(s, child);
 }
 
-export function pruneBillDependents(s: UsScenario) {
+// An adjustment may remain editable against an estimate after the explicit
+// bill disappears. Its rejected text still belongs to the previous bill.
+export function discardedBillFields(before: UsScenario, after: UsScenario) {
+  const discarded = new Set<Jurisdiction>();
+  if (before.home !== after.home) {
+    discarded.add(before.home);
+    discarded.add(after.home);
+  }
+  if (before.homeOverrides?.annualPropertyBill !== undefined && after.homeOverrides?.annualPropertyBill === undefined)
+    discarded.add(before.home);
+  for (const { state, key } of comparisonBills)
+    if (before[key] !== undefined && after[key] === undefined) discarded.add(state);
+  return billDependents.flatMap(child =>
+    child.scope === "filingUnit" && discarded.has(child.state) ? [child.key] : [],
+  );
+}
+
+export function pruneBillDependents(s: UsScenario, ...discarded: Jurisdiction[]) {
   for (const child of billDependents) {
-    if (hasParentBill(s, child)) continue;
+    if (hasParentBill(s, child) && !(child.scope === "filingUnit" && discarded.includes(child.state))) continue;
     if (child.scope === "homeOverrides") delete s.homeOverrides?.[child.key];
     else delete s.filingUnit[child.key];
   }
@@ -1461,7 +1484,7 @@ export function clearHomeBill(s: UsScenario) {
     delete o.ksHomestead;
     if (o.ndPropertyRelief?.tenure === "owner") delete o.ndPropertyRelief;
   }
-  pruneBillDependents(s);
+  pruneBillDependents(s, s.home);
 }
 
 /** Resolve shared quantities again after this transition. Household entries survive; home-only entries do not. */
@@ -1472,7 +1495,7 @@ export function changeHome(scenario: UsScenario, home: UsScenario["home"]): UsSc
   for (const { state, key } of comparisonBills) if (home === state) delete valid[key];
   const { homeOverrides: _discarded, ...rest } = valid;
   const moved = scenarioSchema.parse({ ...rest, home });
-  pruneBillDependents(moved);
+  pruneBillDependents(moved, valid.home, home);
   return moved;
 }
 

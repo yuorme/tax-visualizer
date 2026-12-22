@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { complete } from "../p1113/entry.mjs";
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
 const [owner, family] = JSON.parse(readFileSync(new URL("../p8b/households.json", import.meta.url), "utf8"));
@@ -155,7 +156,7 @@ async function exercise(page, width, theme) {
   await page.click("#switch-country");
   await page.click("#switch-country");
   await checkGroup("West");
-  await page.fill("#us-wages-1", "invalid");
+  await complete(page.locator("#us-wages-1"), "invalid");
   assert.equal(await plot.getByRole("button").count(), 0);
   assert.match(await page.locator("#us-chart-status").textContent(), /Complete the household/);
 
@@ -282,8 +283,8 @@ async function checkWestSeniorDrafts(page) {
       assert.equal(draft().caRenterEligible, false);
       await page.selectOption("#us-topic", "Household");
       await page.selectOption("#us-filing", "married-filing-jointly");
-      await page.fill("#us-wages-2", "5000");
-      await page.fill("#us-age-2", "65");
+      await complete(page.locator("#us-wages-2"), "5000");
+      await complete(page.locator("#us-age-2"), "65");
       await page.selectOption("#us-topic-caRenterEligible", "one-spouse");
       assert.equal(draft().caRenterEligible, "one-spouse");
       await page.selectOption("#us-filing", "single");

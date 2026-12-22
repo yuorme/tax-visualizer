@@ -8,6 +8,7 @@ import {
   nmCounties,
   outsideWorkingAgeCoverage,
   pruneBillDependents,
+  scenarioSchema,
   type UsScenario,
 } from "../../contracts/household.ts";
 import type { ResolvedInput } from "../../contracts/values.ts";
@@ -665,6 +666,11 @@ export function fieldsFor(
             },
             "Enter the custodial child’s age on December 31 for PIT-CG column B.",
           );
+        // All rows for this child share the annual day limit. Clear only one pair.
+        const editGroup = Array.from({ length: rows.length + 1 }, (_, i) => [
+          `nmDays-${n}-${i + 1}`,
+          `nmFee-${n}-${i + 1}`,
+        ]).flat();
         for (let i = 0; i <= rows.length; i++) {
           const pair = [`nmDays-${n}-${i + 1}`, `nmFee-${n}-${i + 1}`];
           for (const [index, name] of ["Qualifying days", "Net daily fee (USD)"].entries()) {
@@ -676,6 +682,7 @@ export function fieldsFor(
               effective: entry,
               entered: !!entry,
               hint: pitCgTip,
+              editGroup,
               clearGroup: pair,
               set: () => {
                 /* applyPitCg writes both fields together. */
@@ -1132,6 +1139,7 @@ export function fieldsFor(
         // Preserve the entered rent across tenure switches, but never reuse the other residence's attestation.
         if (next !== s.tenure) delete s.filingUnit.caRenterEligible;
         s.tenure = next;
+        pruneBillDependents(s);
         if (s.tenure === "renter") {
           delete s.household.annualMortgageInterest;
           delete s.filingUnit.okPropertyClaim;
@@ -1285,7 +1293,7 @@ export function fieldsFor(
         hint,
         set(v) {
           setOptional(s, id, v ? parseCents(v, label, id) : undefined);
-          pruneBillDependents(s);
+          if (!v) pruneBillDependents(s, state);
         },
       });
     }
@@ -3604,6 +3612,8 @@ export function fieldsFor(
   return topic === "Home" ? fields.filter(f => billAllowsField(s, f.id)) : fields;
 }
 
+const dcMonths = ["finalDcRentalMonths", "priorDcRentalMonths", "priorDcOwnerMonths"];
+
 /**
  * Apply one control (or one statement) to the household that displayed it.
  * The map holds only text that cannot yet form a valid entry. In particular
@@ -3630,7 +3640,7 @@ export function stageTopicEdit(
   if (value === undefined) {
     for (const key of clearGroup ?? [id]) pending.set(key, "");
   } else pending.set(id, value);
-  const group = field.editGroup ?? clearGroup ?? [id];
+  const group = dcMonths.includes(id) ? dcMonths : (field.editGroup ?? clearGroup ?? [id]);
   const edits = new Map([...pending].filter(([key]) => group.includes(key)));
   const next = structuredClone(s);
   try {
@@ -3704,6 +3714,15 @@ export function applyTopicPending(
     } catch (error) {
       if (error instanceof FieldError) throw error;
       throw new FieldError(field.id, error instanceof Error ? error.message : "Check the household entries.");
+    }
+  }
+  // A home change parses the outgoing scenario too. Keep an inconsistent
+  // Schedule H in the controls, never in the household used for a move.
+  if (topic === "Home" && s.homeOverrides?.dcScheduleH) {
+    const result = scenarioSchema.safeParse(s);
+    if (!result.success) {
+      const issue = result.error.issues.find(i => i.path.includes("dcScheduleH"));
+      if (issue) throw new FieldError([...pending.keys()].at(-1) ?? "", issue.message);
     }
   }
   if (

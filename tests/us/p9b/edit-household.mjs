@@ -4,6 +4,7 @@ import { globSync, mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { settle } from "../../e2e/page.mjs";
+import { complete } from "../p1113/entry.mjs";
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
 const fixtures = JSON.parse(readFileSync(new URL("../p8b/households.json", import.meta.url), "utf8"));
@@ -41,8 +42,8 @@ try {
       };
       await page.goto(`${file}#s=1&country=US&year=2026`);
       assert.equal(await page.textContent("#us-origin-wages-1"), "Default");
-      await page.fill("#us-wages-1", "1");
-      await page.fill("#us-wages-1", "0");
+      await complete(page.locator("#us-wages-1"), "1");
+      await complete(page.locator("#us-wages-1"), "0");
       await page.reload();
       assert.equal(await page.textContent("#us-origin-wages-1"), "User-entered");
       assert.equal(await page.textContent("#us-origin-age-1"), "Default");
@@ -75,7 +76,7 @@ try {
         await fits();
       };
       await checkFee();
-      await cityRate.fill("0.03");
+      await complete(cityRate, "0.03");
       assert.equal(await city.textContent(), "$135 at 0.03% · User-entered");
       assert.equal(await cityRate.inputValue(), "0.03");
       assert.equal(await cityOrigin.textContent(), "User-entered");
@@ -121,54 +122,54 @@ try {
       }
       assert.deepEqual(draft().filingUnit, family.filingUnit);
       assert.deepEqual(draft().household, family.household);
-      await page.fill("#us-wages-1", "64,99");
+      await complete(page.locator("#us-wages-1"), "64,99");
       assert.match(await page.textContent("#us-form-error"), /annual wages for earner 1/);
       await page.fill("#us-wages-1", "64,999.50");
       await page.locator("#us-wages-1").blur();
       await total("$13,674");
       assert.equal(await page.inputValue("#us-wages-1"), "65,000");
-      await page.fill("#us-wages-2", "40999.5");
+      await complete(page.locator("#us-wages-2"), "40999.5");
       await total("$13,870");
       assert.equal(draft().filingUnit.adults[1].grossAnnualWages, 41000);
-      await page.fill("#us-dependent-age-1", "121");
+      await complete(page.locator("#us-dependent-age-1"), "121");
       assert.match(await page.textContent("#us-form-error"), /age for dependent 1 from 0 to 120/);
       assert.equal(await copy.isDisabled(), true);
       assert.equal(await page.locator(".us-total").count(), 0);
-      await page.fill("#us-dependent-age-1", "120");
+      await complete(page.locator("#us-dependent-age-1"), "120");
       await total("$15,570");
       assert.equal(draft().filingUnit.dependents[0].age, 120);
-      await page.fill("#us-dependent-age-1", "17");
+      await complete(page.locator("#us-dependent-age-1"), "17");
       await total("$15,570");
-      await page.fill("#us-count", "0");
+      await complete(page.locator("#us-count"), "0");
       await total("$16,070");
 
-      await page.fill("#us-count", "1");
+      await complete(page.locator("#us-count"), "1");
       assert.match(await page.textContent("#us-form-error"), /age for dependent 1/);
-      await page.fill("#us-dependent-age-1", "8");
+      await complete(page.locator("#us-dependent-age-1"), "8");
       await page.getByRole("button", { name: "About dependent credit eligibility" }).focus();
       assert.match(await page.textContent("#tip"), /new dependents start with these boxes unchecked/);
       await page.keyboard.press("Escape");
       await page.check("#us-childTaxCreditQualifyingChild-1");
       await total("$13,870");
-      await page.fill("#us-count", "7");
+      await complete(page.locator("#us-count"), "7");
       assert.match(await page.textContent("#us-form-error"), /dependents from 0 to 6/);
       assert.equal(await copy.isDisabled(), true);
       assert.equal(await page.locator(".us-total").count(), 0);
-      await page.fill("#us-count", "1");
-      await page.fill("#us-age-2", "");
+      await complete(page.locator("#us-count"), "1");
+      await complete(page.locator("#us-age-2"), "");
       assert.match(await page.textContent("#us-form-error"), /age for earner 2/);
       assert.equal(await page.getAttribute("#us-age-2", "max"), "120");
-      await page.fill("#us-age-2", "121");
+      await complete(page.locator("#us-age-2"), "121");
       assert.match(await page.textContent("#us-form-error"), /age for earner 2 from 0 to 120/);
       assert.equal(await copy.isDisabled(), true);
-      await page.fill("#us-age-2", "120");
+      await complete(page.locator("#us-age-2"), "120");
       await page.locator(".us-total").waitFor();
       assert.equal(draft().filingUnit.adults[1].age, 120);
-      await page.fill("#us-age-2", "40");
+      await complete(page.locator("#us-age-2"), "40");
       await total("$13,870");
       await page.locator("#us-dependents summary").click();
       await page.selectOption("#us-relationship-1", "stepchild");
-      await page.fill("#us-months-1", "10");
+      await complete(page.locator("#us-months-1"), "10");
       await page.check("#us-fullTimeStudent-1");
       await page.check("#us-permanentlyDisabled-1");
       await page.uncheck("#us-eligibleSsn-1");
@@ -204,7 +205,7 @@ try {
       assert.match(await page.textContent("#us-form-error"), /dependents from 0 to 6/);
       assert.equal(await copy.isDisabled(), true);
       assert.equal(draft().filingUnit.dependents.length, 7);
-      await page.fill("#us-count", "6");
+      await complete(page.locator("#us-count"), "6");
       await page.locator(".us-total").waitFor();
       assert.equal(draft().filingUnit.dependents.length, 6);
       await fits();
@@ -219,26 +220,26 @@ try {
       low.household = { annualMiles: 0, annualTaxableSpending: 0, monthlyQualifyingRent: 0 };
       await open(low);
       await total("$383");
-      await page.fill("#us-age-1", "25");
+      await complete(page.locator("#us-age-1"), "25");
       await total("-$2");
       await page.uncheck("#us-ssn-1");
       await total("$383");
       await page.check("#us-ssn-1");
-      await page.fill("#us-age-1", "24");
+      await complete(page.locator("#us-age-1"), "24");
       await page.selectOption("#us-filing", "married-filing-jointly");
       assert.equal(await copy.isDisabled(), true);
-      await page.fill("#us-wages-2", "5000");
+      await complete(page.locator("#us-wages-2"), "5000");
       assert.match(await page.textContent("#us-form-error"), /age for earner 2/);
-      await page.fill("#us-age-2", "24");
+      await complete(page.locator("#us-age-2"), "24");
       await total("$765");
-      await page.fill("#us-age-2", "25");
+      await complete(page.locator("#us-age-2"), "25");
       await total("$101");
-      await page.fill("#us-count", "1");
-      await page.fill("#us-dependent-age-1", "8");
+      await complete(page.locator("#us-count"), "1");
+      await complete(page.locator("#us-dependent-age-1"), "8");
       await page.check("#us-eitcQualifyingChild-1");
       await total("-$2,644");
       await page.selectOption("#us-filing", "head-of-household");
-      await page.fill("#us-wages-1", "100000");
+      await complete(page.locator("#us-wages-1"), "100000");
       // No child tax credit claimed, no remaining EITC, zero other taxes except FICA.
       await total("$17,244");
       await page.selectOption("#us-filing", "single");
@@ -309,17 +310,17 @@ try {
       await page.keyboard.press("Escape");
       await page.selectOption("#us-topic-okSalesClaim", "disability");
       await withheld("okOtherReceipts");
-      await federal.fill("2");
+      await complete(federal, "2");
       await total("$9,345");
       assert.deepEqual(draft().filingUnit.okEitcReceived, { federal: 2 });
       assert.equal(draft().filingUnit.okOtherReceipts, undefined);
-      await federal.fill("");
+      await complete(federal, "");
       await withheld("okOtherReceipts");
-      await page.fill("#us-topic-okOtherReceipts", "0");
+      await complete(page.locator("#us-topic-okOtherReceipts"), "0");
       await withheld("okEitcReceived");
-      await federal.fill("0.24");
+      await complete(federal, "0.24");
       await withheld("okEitcReceived");
-      await state.fill("1.25");
+      await complete(state, "1.25");
       await total("$9,305");
       await page.reload();
       await total("$9,305");
@@ -333,7 +334,7 @@ try {
         await page.locator("#us-topics").evaluate(el => el.scrollIntoView());
         await page.screenshot({ path: fileURLToPath(new URL(`ok-${width}-${colorScheme}.png`, dir)) });
       }
-      await state.fill("");
+      await complete(state, "");
       await withheld("okEitcReceived");
       await page.selectOption("#us-topic-okSalesClaim", "ordinary");
       await total("$9,345");
@@ -352,10 +353,10 @@ try {
       });
       await withheld("okPropertyClaim");
       await page.selectOption("#us-topic-okPropertyClaim", "eligible");
-      await page.fill("#us-topic-okOtherReceipts", "10000");
-      await state.fill("0");
+      await complete(page.locator("#us-topic-okOtherReceipts"), "10000");
+      await complete(state, "0");
       await withheld("okEitcReceived");
-      await federal.fill("0");
+      await complete(federal, "0");
       await total("$100");
       await fits();
 
@@ -380,8 +381,8 @@ try {
       await withheld("okSalesResident");
       assert.equal(await page.locator("#us-topic-okSalesResident-2").count(), 0);
       await page.selectOption("#us-topic-okSalesResident-1", "true");
-      await federal.fill("0");
-      await state.fill("0");
+      await complete(federal, "0");
+      await complete(state, "0");
       await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
       assert.equal(draft().filingUnit.dependents[0].okSalesResident, true);
       await fits();
@@ -402,13 +403,13 @@ try {
       for (const topic of ["Household", "Retirement"]) {
         await page.selectOption("#us-topic", topic);
         await withheld("okSalesResident");
-        await federal.fill("2001");
+        await complete(federal, "2001");
         await total("$6,446");
         assert.equal(await page.locator("#us-topic-okSalesResident-1").count(), 0);
         assert.equal(await page.locator("#us-topic-okPropertyClaim").count(), 0);
         assert.deepEqual(draft().filingUnit.okEitcReceived, { federal: 2001 });
         await fits();
-        await federal.fill("2000");
+        await complete(federal, "2000");
         await withheld("okSalesResident");
       }
 
@@ -421,12 +422,12 @@ try {
       await open(me);
       await withheld("me-child-dependent-care");
       await page.selectOption("#us-topic", "Dependent care");
-      await star.fill("0");
+      await complete(star, "0");
       await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
       assert.deepEqual(draft().filingUnit.meCareProviderExpenses, { regular: 6000, star5: 0 });
-      await star.fill("6001");
+      await complete(star, "6001");
       assert.equal(await star.getAttribute("aria-invalid"), "true");
-      await star.fill("2500");
+      await complete(star, "2500");
       await page.reload();
       assert.equal(await star.inputValue(), "2500");
       assert.equal(await regular.textContent(), "$3,500.00");
@@ -444,11 +445,11 @@ try {
       await withheld("me-child-dependent-care");
       assert.equal(draft().filingUnit.meCareProviderExpenses, undefined);
       await page.selectOption("#us-level", "Advanced");
-      await star.fill("6000");
+      await complete(star, "6000");
       await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
       assert.equal(await regular.textContent(), "$0.00");
       await fits();
-      await page.fill("#us-topic-care-expenses-1", "50");
+      await complete(page.locator("#us-topic-care-expenses-1"), "50");
       await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
       assert.equal(await star.count(), 0);
       assert.equal(draft().filingUnit.meCareProviderExpenses, undefined);
@@ -459,7 +460,7 @@ try {
       await page.selectOption("#us-destination", "US-ME");
       await page.locator("#us-comparison h3", { hasText: "Known yearly tax subtotal" }).waitFor();
       assert.match(await page.textContent("#us-comparison"), /me-child-dependent-care/);
-      await star.fill("0");
+      await complete(star, "0");
       await page.locator("#us-comparison h3", { hasText: "Estimated yearly tax" }).waitFor();
       await fits();
       await page.selectOption("#us-destination", "");
@@ -492,11 +493,11 @@ try {
       };
       await open(newborn);
       await page.selectOption("#us-topic", "Dependent care");
-      await star.fill("3000");
+      await complete(star, "3000");
       await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
       const stale = draft();
       assert.deepEqual(stale.filingUnit.meCareProviderExpenses, { regular: 4100, star5: 3000 });
-      await page.fill("#us-dependent-age-1", "1");
+      await complete(page.locator("#us-dependent-age-1"), "1");
       await page.keyboard.press("Tab");
       const checkAgeEdit = async () => {
         await total("$18,864");
@@ -535,8 +536,8 @@ try {
       await nhTown.selectOption("manchester");
       await nhRates.waitFor();
       assert.equal(await nhRates.textContent(), "Ratio 0.99 · $0.99/$1,000");
-      await nhAssessment.fill("487100");
-      await nhShare.fill("100");
+      await complete(nhAssessment, "487100");
+      await complete(nhShare, "100");
       await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
       assert.deepEqual(draft().nhHomesteadRelief, {
         town: "manchester",
@@ -545,9 +546,9 @@ try {
         assessedValueAfterExemptions: 487100,
         qualifyingHomesteadPercent: 100,
       });
-      await nhShare.fill("101");
+      await complete(nhShare, "101");
       assert.equal(await nhShare.getAttribute("aria-invalid"), "true");
-      await nhShare.fill("10");
+      await complete(nhShare, "10");
       await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
       await page.reload();
       assert.equal(await nhTown.inputValue(), "manchester");
@@ -571,7 +572,7 @@ try {
         qualifyingHomesteadPercent: 10,
       });
       // Raising wages above the cap hides the DP-8 inputs and clears the stale parcel.
-      await page.fill("#us-wages-1", "50000");
+      await complete(page.locator("#us-wages-1"), "50000");
       await page.keyboard.press("Tab");
       await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
       await nhTown.waitFor({ state: "detached" });
@@ -586,8 +587,8 @@ try {
       await page.locator("#us-comparison h3", { hasText: "Known yearly tax subtotal" }).waitFor();
       assert.match(await page.textContent("#us-comparison"), /nh-low-moderate-property-relief/);
       await nhTown.selectOption("manchester");
-      await nhAssessment.fill("487100");
-      await nhShare.fill("100");
+      await complete(nhAssessment, "487100");
+      await complete(nhShare, "100");
       await page.locator("#us-comparison h3", { hasText: "Estimated yearly tax" }).waitFor();
       await fits();
       await page.selectOption("#us-destination", "");
@@ -624,7 +625,7 @@ try {
         await page.selectOption("#us-level", "Advanced");
         if (portion) {
           const field = page.locator(`#us-topic-${pension}-1`);
-          await field.fill(String(kind));
+          await complete(field, String(kind));
           await field.press("Tab");
         } else await page.selectOption(`#us-topic-${pension}-1`, kind);
         await page.waitForFunction(

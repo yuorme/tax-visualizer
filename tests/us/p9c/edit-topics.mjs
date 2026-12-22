@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { tsImport } from "tsx/esm/api";
 import { topicContextsFor } from "../../../scripts/e2e-shards.ts";
+import { complete } from "../p1113/entry.mjs";
 
 const { exerciseDcCare } = await tsImport("../../e2e/helpers/edit-dc-care.mjs", import.meta.url);
 const { profileScenario } = await tsImport("../../../src/us/publication/check.ts", import.meta.url);
@@ -52,7 +53,7 @@ async function exercise(page) {
     await settled();
   };
   const fill = async (id, value) => {
-    await field(id).fill(String(value));
+    await complete(field(id), String(value));
     await settled();
   };
   const select = async (id, value) => {
@@ -114,7 +115,7 @@ async function exercise(page) {
     assert.equal(await heading.textContent(), "Estimated yearly tax");
     assert.equal(await total(), tracked);
     assert.ok((await chart.getAttribute("aria-label")).includes(tracked));
-    await field("orWbfHours-2").fill("-1");
+    await complete(field("orWbfHours-2"), "-1");
     assert.equal(await field("orWbfHours-2").getAttribute("aria-invalid"), "true");
     assert.equal(draft().orWbfHours["adult-2"], 1200);
     await select("orWbfMethod-2", "untracked-flat");
@@ -139,7 +140,7 @@ async function exercise(page) {
     await select("orWbfMethod-2", "");
     assert.equal(draft().orWbfHours, undefined);
     await fill("orWbfHours-1", 1200);
-    await page.fill("#us-wages-2", "0");
+    await complete(page.locator("#us-wages-2"), "0");
     await settled();
     assert.equal(await field("orWbfMethod-2").count(), 0);
     assert.equal(await heading.textContent(), "Estimated yearly tax");
@@ -668,7 +669,7 @@ async function exercise(page) {
   assert.equal(await field("premium-tier").textContent(), "Single");
   await level("Advanced");
   assert.equal(await origin("combinedSalesPercent"), "Default");
-  await field("combinedSalesPercent").fill("101");
+  await complete(field("combinedSalesPercent"), "101");
   assert.match(await page.locator("#us-form-error").textContent(), /0 to 100/);
   assert.equal(await page.locator("#copy-link").isDisabled(), true);
   assert.equal(await page.locator(".us-total").count(), 0);
@@ -687,6 +688,7 @@ async function exercise(page) {
   await level("Advanced");
   await field("annualPropertyBill").fill("");
   await field("annualPropertyBill").pressSequentially("2999.50");
+  await field("annualPropertyBill").blur();
   await settled();
   assert.equal(draft().homeOverrides.annualPropertyBill, 3000);
   await select("relief", "false");
@@ -782,6 +784,7 @@ async function exercise(page) {
   const bristolCityRate = field("cityEffectivePercentOfGross");
   await bristolCityRate.press("ControlOrMeta+a");
   await bristolCityRate.pressSequentially("0.052");
+  await bristolCityRate.blur();
   await settled();
   assert.equal(await total(), "$22,671");
   assert.match(await page.locator('#us-estimate [data-line="city-income"]').textContent(), /^\$52 at /);
@@ -814,7 +817,7 @@ async function exercise(page) {
   assert.notEqual(await total(), afterTax);
   await select("treatment-1", "after-tax");
   await select("treatment-2", "section125");
-  await field("annualCharitableGifts").fill("-1");
+  await complete(field("annualCharitableGifts"), "-1");
   assert.match(await page.locator("#us-form-error").textContent(), /nonnegative/);
   await fill("annualCharitableGifts", "1499.50");
   await fill("annualUnreimbursedMedical", "9000.49");
@@ -828,7 +831,7 @@ async function exercise(page) {
   await level("Advanced");
   assert.equal(await field("annualPropertyBill").count(), 0);
   await fill("monthlyQualifyingRent", "1399.50");
-  await field("qualifyingRentMonths").fill("13");
+  await complete(field("qualifyingRentMonths"), "13");
   assert.match(await page.locator("#us-form-error").textContent(), /0 to 12/);
   await fill("qualifyingRentMonths", 10);
   await select("subsidy", "subsidized");
@@ -1152,7 +1155,7 @@ async function exercise(page) {
   await select("permanentlyDisabledUnableToWork", "false");
   assert.match(await paBar.getAttribute("aria-label"), /Estimated yearly tax \$1,856/);
   // Keep an invalid entry when PA remains visible via the new home's default region.
-  await field("householdIncomeLine13").fill("invalid");
+  await complete(field("householdIncomeLine13"), "invalid");
   await page.selectOption("#us-home", "US-NJ");
   assert.equal(await field("householdIncomeLine13").inputValue(), "invalid");
   await region("West");
@@ -1215,7 +1218,7 @@ async function exercise(page) {
   assert.match(await okBar.getAttribute("aria-label"), /Coverage gap/);
   const waTotal = await total();
   const okBill = "okComparisonPropertyBill";
-  await field(okBill).fill("invalid");
+  await complete(field(okBill), "invalid");
   assert.equal(await field(okBill).getAttribute("aria-invalid"), "true");
   await region("West");
   assert.equal(await field(okBill).count(), 0);
@@ -1256,7 +1259,7 @@ async function exercise(page) {
   await topic("Home");
   await region("West");
   assert.match(await nmBar.getAttribute("aria-label"), /Coverage gap/);
-  await field(nmBill).fill("invalid");
+  await complete(field(nmBill), "invalid");
   assert.equal(await field(nmBill).getAttribute("aria-invalid"), "true");
   await region("South Central");
   assert.equal(await field(nmBill).count(), 0);
@@ -1375,6 +1378,7 @@ async function exercise(page) {
   // #1113 Commit edits made on the West chart even if validation finishes in the Midwest.
   if (page.viewportSize().width === 375) {
     await pendingMatrix(page, open, launch);
+    await correctionMatrix(page, open, { ...billOwner, filingUnit: launch.filingUnit });
     for (const [before, typed] of [
       [undefined, "2300"],
       [3300, "2300"],
@@ -1385,7 +1389,7 @@ async function exercise(page) {
       await level("Advanced");
       await region("West");
       const interest = field("annualMortgageInterest");
-      await interest.fill("oops");
+      await complete(interest, "oops");
       if (typed) await field(nmBill).fill(typed);
       else
         await field(nmBill)
@@ -1413,20 +1417,228 @@ async function exercise(page) {
       await level("Advanced");
       await fill("annualPropertyBill", 3300);
       await fill("ksRefundAdvance", 700);
-      await page.fill("#us-wages-1", "oops");
-      await field("ksRefundAdvance").fill(transition === "move" ? "oops" : "800");
-      if (transition === "clear") await field("annualPropertyBill").fill("");
+      await complete(page.locator("#us-wages-1"), "oops");
+      await complete(field("ksRefundAdvance"), transition === "move" ? "oops" : "800");
+      if (transition === "clear") await complete(field("annualPropertyBill"), "");
       if (transition === "move") await page.selectOption("#us-home", "US-NV");
       if (transition === "rent") await field("tenure").selectOption("renter");
       assert.equal(await field("ksRefundAdvance").count(), 0);
       if (transition === "move") await page.selectOption("#us-home", "US-KS");
       if (transition === "rent") await field("tenure").selectOption("owner");
-      await field("annualPropertyBill").fill("3400");
-      await page.fill("#us-wages-1", "40000");
+      await complete(field("annualPropertyBill"), "3400");
+      await complete(page.locator("#us-wages-1"), "40000");
       await settled();
       assert.equal(await field("ksRefundAdvance").inputValue(), "");
       assert.equal(draft().homeOverrides.annualPropertyBill, 3400);
       assert.equal(draft().homeOverrides.ksRefundAdvance, undefined);
+    }
+  }
+}
+
+// Exercise each sequence independently so a stale URL or a still-mounted input cannot mask a lost edit.
+async function correctionMatrix(page, open, owner) {
+  const field = id => page.locator(`#us-topic-${id}`);
+  const wages = page.locator("#us-wages-1");
+  const edit = (id, value) => complete(field(id), value);
+  const saved = () => JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft"));
+  const ready = () => page.locator("#us-estimate .us-total").waitFor();
+  const chart = name => page.getByRole("radio", { name, exact: true }).check();
+  const start = async (scenario, topic = "Home") => {
+    await open(link(scenario));
+    await page.selectOption("#us-topic", topic);
+    await page.selectOption("#us-level", "Advanced");
+    await ready();
+  };
+  const bill = "nmComparisonPropertyBill";
+  const previous = { ...owner, [bill]: 3300 };
+  const cases = [
+    [
+      "sequential typing",
+      async () => {
+        await start(previous);
+        await field(bill).selectText();
+        await field(bill).pressSequentially("2");
+        assert.equal(saved()[bill], 3300);
+        assert.equal(
+          await page.evaluate(() => JSON.parse(localStorage.getItem("taxcmp-us")).scenario.nmComparisonPropertyBill),
+          3300,
+        );
+        await field(bill).pressSequentially("300");
+        assert.equal(saved()[bill], 3300);
+        await field(bill).press("Enter");
+        assert.equal(saved()[bill], 2300);
+        await edit("annualMortgageInterest", "oops");
+        await field(bill).selectText();
+        await field(bill).pressSequentially("2,300");
+        await chart("Midwest");
+        await edit("annualMortgageInterest", 0);
+        await ready();
+        assert.equal(saved()[bill], 2300);
+      },
+    ],
+    [
+      "rejected months",
+      async () => {
+        await start(
+          {
+            ...owner,
+            home: "US-ID",
+            filingUnit: { ...owner.filingUnit, adults: [{ ...owner.filingUnit.adults[0], idFoodMonths: 12 }] },
+          },
+          "Household",
+        );
+        await complete(wages, "oops");
+        const months = field("idFoodMonths-1");
+        await months.selectText();
+        await months.pressSequentially("13");
+        await months.blur();
+        await complete(wages, 40000);
+        assert.equal(await months.getAttribute("aria-invalid"), "true");
+        assert.equal(saved().filingUnit.adults[0].idFoodMonths, 12);
+      },
+    ],
+    [
+      "reload while invalid",
+      async () => {
+        await start(previous);
+        await edit("annualMortgageInterest", "oops");
+        await edit(bill, 2300);
+        assert.equal(saved()[bill], 3300);
+        assert.equal(await page.isDisabled("#copy-link"), true);
+        await page.reload();
+        await ready();
+        assert.equal(saved()[bill], 2300);
+        assert.equal(await field(bill).inputValue(), "2300");
+      },
+    ],
+    [
+      "replacement dependent",
+      async () => {
+        const child = {
+          ...family.filingUnit.dependents[0],
+          id: "dependent-1",
+          age: 0,
+          idFoodMonths: 0,
+          hiPresenceMonths: 2,
+          hiGestationPresence: false,
+        };
+        await start({ ...owner, home: "US-ID", filingUnit: { ...owner.filingUnit, dependents: [child] } }, "Household");
+        await complete(wages, "oops");
+        await complete(page.locator("#us-count"), 0);
+        await complete(page.locator("#us-count"), 1);
+        await complete(page.locator("#us-dependent-age-1"), 6);
+        await complete(wages, 40000);
+        await ready();
+        const replacement = saved().filingUnit.dependents[0];
+        assert.notEqual(replacement.id, child.id);
+        for (const key of ["idFoodMonths", "hiPresenceMonths", "hiGestationPresence"])
+          assert.equal(replacement[key], undefined);
+      },
+    ],
+    [
+      "PIT-CG days",
+      async () => {
+        const rows = [
+          { days: 300, dailyFee: 1 },
+          { days: 10, dailyFee: 8 },
+        ];
+        await start(
+          {
+            ...owner,
+            filingUnit: {
+              ...owner.filingUnit,
+              dependents: family.filingUnit.dependents,
+              nmPitRc: { qualifyingCare: { child: rows } },
+            },
+          },
+          "Dependent care",
+        );
+        await complete(wages, "oops");
+        await edit("nmDays-1-2", 100);
+        await edit("nmDays-1-1", 20);
+        await chart("Midwest");
+        await complete(wages, 40000);
+        await ready();
+        await page.reload();
+        await ready();
+        assert.deepEqual(saved().filingUnit.nmPitRc.qualifyingCare.child, [
+          { days: 20, dailyFee: 1 },
+          { days: 100, dailyFee: 8 },
+        ]);
+      },
+    ],
+    [
+      "Maine care",
+      async () => {
+        const me = structuredClone(family);
+        me.home = "US-ME";
+        me.filingUnit.dependentCare = { persons: [{ personId: "child", ageAtCare: 8, netExpenses: 6000 }] };
+        await start(me, "Dependent care");
+        await complete(wages, "oops");
+        await edit("care-expenses-1", 5000);
+        await edit("meStar5", 4000);
+        await complete(wages, 64000);
+        await ready();
+        assert.deepEqual(saved().filingUnit.meCareProviderExpenses, { regular: 1000, star5: 4000 });
+      },
+    ],
+    [
+      "move with invalid DC months",
+      async () => {
+        await start({
+          ...family,
+          home: "US-DC",
+          homeOverrides: { home: "US-DC", year: 2026, dcScheduleH: { finalDcRentalMonths: 12 } },
+        });
+        await complete(wages, "oops");
+        await edit("priorDcOwnerMonths", 1);
+        await page.selectOption("#us-home", "US-VA");
+        await complete(wages, 64000);
+        assert.equal(saved().home, "US-VA");
+        assert.equal(saved().homeOverrides, undefined);
+        assert.equal(await page.isDisabled("#copy-link"), false);
+      },
+    ],
+  ];
+  for (const [home, key] of [
+    ["US-MA", "maEligiblePropertyTax"],
+    ["US-ME", "meDeferredTax"],
+    ["US-RI", "riEligibleTax"],
+  ]) {
+    for (const transition of ["clear", "move", "rent"]) {
+      cases.push([
+        `${key} / ${transition}`,
+        async () => {
+          await start({ ...owner, home, homeOverrides: { home, year: 2026, annualPropertyBill: 3000 } });
+          await edit(key, 1000);
+          assert.equal(saved().filingUnit[key], 1000);
+          await complete(wages, "oops");
+          await edit(key, "oops");
+          if (transition === "clear") await edit("annualPropertyBill", "");
+          if (transition === "move") {
+            await page.selectOption("#us-home", "US-NV");
+            await page.selectOption("#us-home", home);
+          }
+          if (transition === "rent") {
+            await field("tenure").selectOption("renter");
+            await field("tenure").selectOption("owner");
+          }
+          await edit("annualPropertyBill", 5000);
+          await complete(wages, 40000);
+          await ready();
+          await page.reload();
+          await ready();
+          assert.equal(saved().homeOverrides.annualPropertyBill, 5000);
+          assert.equal(saved().filingUnit[key], undefined);
+        },
+      ]);
+    }
+  }
+  for (const [name, run] of cases) {
+    try {
+      await run();
+    } catch (error) {
+      throw new Error(name, { cause: error });
     }
   }
 }
@@ -1503,6 +1715,7 @@ async function pendingMatrix(page, open, owner) {
                 if (!el || el.disabled) throw new Error(`Cannot edit ${id}`);
                 el.value = String(value);
                 el.dispatchEvent(new Event(type, { bubbles: true }));
+                if (el instanceof HTMLInputElement) el.dispatchEvent(new Event("change", { bubbles: true }));
               }
               const chart = value => document.querySelector(`#us-region-picker [value="${value}"]`).click();
               chart(region);

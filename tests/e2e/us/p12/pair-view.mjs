@@ -6,6 +6,7 @@ import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
+import { complete } from "../../../us/p1113/entry.mjs";
 
 const file = new URL("../../../../dist/index.html", import.meta.url).href;
 const screenshots = new URL("./screenshots/", import.meta.url);
@@ -259,7 +260,7 @@ async function exercise(page, width, theme) {
   assert.ok(amount(await difference.locator(".cp-amount").textContent()) < march, "December pays fewer quarters");
   assert.equal(await month.inputValue(), "12");
   // Another household never inherits the month (Sol's US$339 case): edit the wages, then reload the page.
-  await page.locator("#us-wages-1").fill("6040");
+  await complete(page.locator("#us-wages-1"), "6040");
   await ready(page, "incomplete");
   assert.equal(await month.inputValue(), "");
   await month.selectOption("3");
@@ -269,10 +270,10 @@ async function exercise(page, width, theme) {
   assert.equal(await page.getByRole("combobox", { name: "Earner 1 birth month" }).inputValue(), "");
 
   // Invalid editor entries drop the comparison instead of leaving another household's numbers (both reviewers).
-  await page.locator("#us-wages-1").fill("");
+  await complete(page.locator("#us-wages-1"), "");
   await ready(page, "stale");
   assert.equal(await page.locator("#us-pair-table").count(), 0);
-  await page.locator("#us-wages-1").fill("6040");
+  await complete(page.locator("#us-wages-1"), "6040");
   await ready(page, "incomplete");
 
   // Editor states P11 rejects are listed, never an error (Neon): head of household without a child, and an owner's
