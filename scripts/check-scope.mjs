@@ -2,7 +2,7 @@
 // Local: node scripts/check-scope.mjs <base-ref> <head-ref> (also includes working-tree and untracked changes).
 // npm run check:auto -- [<base-ref> <head-ref>] also runs the selected check (defaults to origin/main HEAD).
 // CI:    node scripts/check-scope.mjs --event (PR merge-base diff; full validation on every main push).
-// Browser selection is reporting-only (#1058): it logs whether browser jobs could be skipped without skipping any job.
+// Browser selection is reporting-only (#1058). Job gates use the validation scope.
 // The main-push suite backs up the best-effort capture guard for recursive docs globs and reads in virtual-module loaders.
 // Pages: node scripts/check-scope.mjs --deploy <artifact-commit> <current-main>.
 import { execFileSync, spawnSync } from "node:child_process";
@@ -21,6 +21,7 @@ const singleLine = value =>
     .trim();
 const formatPath = file => (/[\r\n]/.test(file) ? JSON.stringify(file) : file);
 const isDocsPath = file => /^(?:[^/]+|docs\/.+|\.claude\/agents\/[^/]+)\.md$/s.test(file);
+const labelerPaths = new Set([".github/workflows/needs-human.yml", "tests/needs-human.test.ts"]);
 const verificationPrefix = ["docs", "verification", ""].join("/");
 
 // These US captures use descriptive names outside the phase-prefix convention.
@@ -53,6 +54,7 @@ const browserHarnessPaths = new Set([
 // Change ownership follows the country module, data, tooling and test directories. Unlisted paths are shared.
 function pathScope(file) {
   if (isDocsPath(file)) return "docs";
+  if (labelerPaths.has(file)) return "labeler";
   // The shared browser planner checks this tool's source text.
   if (file === "scripts/us/pilot/benchmark.mjs") return "shared";
   if (/^(?:src|tests|data|scripts)\/us\//.test(file)) return "us";
@@ -148,6 +150,7 @@ function classifyBrowser(changed) {
 function classify(changed) {
   if (!changed.length) return "shared";
   const scopes = new Set(changed.map(pathScope));
+  if (scopes.has("labeler") && scopes.size > 1) return "shared";
   scopes.delete("docs");
   if (!scopes.size) return "docs";
   return scopes.size === 1 ? scopes.values().next().value : "shared";
@@ -176,13 +179,21 @@ function resolveChanges(args) {
     if (args.length !== 2) throw new Error("Usage: check-scope.mjs <base-ref> <head-ref> | --event");
     [base, head] = args;
   }
-  const changed = changedPaths(`${commit(base)}...${commit(head)}`);
-  if (!eventMode) {
-    changed.push(...changedPaths("--cached", commit(head)));
-    changed.push(...changedPaths(commit(head)));
-    changed.push(...paths(git("ls-files", "--others", "--exclude-standard", "-z")));
+  const headSha = commit(head);
+  const comparisons = [[`${commit(base)}...${headSha}`]];
+  if (!eventMode) comparisons.push(["--cached", headSha], [headSha]);
+  const changed = comparisons.flatMap(refs => changedPaths(...refs));
+  if (!eventMode) changed.push(...paths(git("ls-files", "--others", "--exclude-standard", "-z")));
+  const scope = classify(changed);
+  if (scope === "labeler") {
+    // Focused validation requires both files to remain present.
+    const removed = comparisons.some(refs =>
+      changedPaths("--diff-filter=D", ...refs).some(file => labelerPaths.has(file)),
+    );
+    if (removed) return { scope: "shared", browser: classifyBrowser(changed) };
+    return { scope, browser: { decision: "skip", reason: "labeler-only validation" } };
   }
-  return { scope: classify(changed), browser: classifyBrowser(changed) };
+  return { scope, browser: classifyBrowser(changed) };
 }
 
 function github(endpoint, ...args) {
@@ -382,7 +393,7 @@ if (mode === "--deploy") {
     );
   }
   if (mode === "--run") {
-    const command = { us: "check:us", ca: "check:ca", shared: "check" }[scope];
+    const command = { us: "check:us", ca: "check:ca", labeler: "check:labeler", shared: "check" }[scope];
     const args = scope === "docs" ? ["scripts/check-docs.mjs"] : [process.env.npm_execpath, "run", command];
     const child = spawnSync(process.execPath, args, { stdio: "inherit" });
     if (child.error) throw child.error;
