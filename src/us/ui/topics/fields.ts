@@ -975,7 +975,7 @@ export function fieldsFor(
           true,
         );
       }
-      if ((s.home === "US-CA" || view.destination === "US-CA") && outsideWorkingAgeCoverage(adult))
+      if (showsState(s.home, view, "US-CA") && outsideWorkingAgeCoverage(adult))
         choice(
           `caSeniorHead-${n}`,
           `Earner ${n} California senior head credit history`,
@@ -1080,7 +1080,7 @@ export function fieldsFor(
           );
       }
     }
-    if (s.home === "US-ID" || view.destination === "US-ID") {
+    if (showsState(s.home, view, "US-ID")) {
       for (const [i, person] of [...adults, ...s.filingUnit.dependents].entries()) {
         const label = i < adults.length ? `Earner ${i + 1}` : `Dependent ${i + 1 - adults.length}`;
         numeric(
@@ -2978,7 +2978,7 @@ export function fieldsFor(
           },
           "Enter the part of the taxable railroad pension reported as disability wages, or zero if none. Include it in annual qualifying pension only once. Leave it out of employment wages and the separate Box 7 minus Box 8 amount.",
         );
-      if (s.home === "US-VA" || view.destination === "US-VA") {
+      if (showsState(s.home, view, "US-VA")) {
         numeric(
           `vaDisabilityIncome-${n}`,
           `Earner ${n} Virginia disability pay (USD)`,

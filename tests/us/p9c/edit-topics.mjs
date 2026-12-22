@@ -1305,6 +1305,31 @@ async function exercise(page) {
   await select("nmRebateCounty", "");
   assert.equal(await total("comparison"), "$2,338");
   await fits();
+
+  // #1108 The WA levy exemption and TX ceiling are already on these bills.
+  const billOwner = defaultUsScenario();
+  billOwner.home = "US-NV";
+  billOwner.filingUnit.adults[0].age = 70;
+  billOwner.household = { annualTaxableSpending: 0, annualMiles: 0 };
+  await open(link(billOwner));
+  await topic("Home");
+  await region("West");
+  await fill("waComparisonPropertyBill", 720);
+  assert.match(await page.locator('#us-region-plot [aria-label^="WA ·"]').getAttribute("aria-label"), /\$720/);
+  await away("US-TX");
+  await fill("txComparisonPropertyBill", 2700);
+  assert.equal(await total("comparison"), "$2,700");
+  await fits();
+  const savedBills = await share();
+  assert.equal(savedBills.waComparisonPropertyBill, 720);
+  assert.equal(savedBills.txComparisonPropertyBill, 2700);
+  await page.selectOption("#us-home", "US-WA");
+  await settled();
+  assert.equal(draft().waComparisonPropertyBill, undefined);
+  assert.equal(await total("comparison"), "$2,700");
+  await select("tenure", "renter");
+  assert.equal(draft().txComparisonPropertyBill, undefined);
+  await fits();
 }
 
 const contexts = topicContextsFor(process.argv.slice(2));

@@ -1179,7 +1179,16 @@ export const homeOverridesSchema = z
     }
   });
 
-// Paid comparison bills are final after assessment relief. Keep the flat keys in saved links.
+// These reductions are on the bill itself. Keep the flat keys in saved links.
+function finalBill<Code extends string>(code: Code, name: string, relief: string) {
+  return {
+    state: `US-${code}`,
+    key: `${code.toLowerCase() as Lowercase<Code>}ComparisonPropertyBill`,
+    name,
+    hint: `Enter the total ${name} property tax due for the year after ${relief}. This affects only the ${name} comparison.`,
+  } as const;
+}
+
 export const comparisonBills = [
   {
     state: "US-PA",
@@ -1199,6 +1208,20 @@ export const comparisonBills = [
     name: "New Mexico",
     hint: "Enter the New Mexico property tax bill after the senior or disability valuation freeze and before PIT-RC rebates. This affects only the New Mexico comparison.",
   },
+  finalBill("AL", "Alabama", "state, county and school homestead exemptions"),
+  finalBill("AR", "Arkansas", "any assessment freeze and the homestead credit shown on the bill"),
+  finalBill("CA", "California", "any base-year value transfer and homeowners’ exemption"),
+  finalBill("DE", "Delaware", "local exemptions and the senior school property tax credit"),
+  finalBill("FL", "Florida", "homestead, local senior, blindness and disability exemptions"),
+  finalBill("GA", "Georgia", "county, school and local homestead exemptions and the Property Tax Relief Grant"),
+  finalBill("ID", "Idaho", "the homeowner’s exemption and any Property Tax Reduction (Circuit Breaker) on the bill"),
+  finalBill("KY", "Kentucky", "the age or disability homestead exemption"),
+  finalBill("MS", "Mississippi", "the regular homestead credit or the age or disability exemption"),
+  finalBill("NC", "North Carolina", "any homestead exclusion or Circuit Breaker deferral. Exclude deferred tax"),
+  finalBill("SC", "South Carolina", "legal residence and homestead exemptions, including any supplemental exemption"),
+  finalBill("TX", "Texas", "school and local homestead exemptions and any tax ceiling"),
+  finalBill("VA", "Virginia", "local age or disability relief. Exclude amounts deferred to a later year"),
+  finalBill("WA", "Washington", "any frozen assessment and senior or disability levy exemptions"),
 ] as const satisfies readonly { state: Jurisdiction; key: string; name: string; hint: string }[];
 
 type ComparisonBillKey = (typeof comparisonBills)[number]["key"];
