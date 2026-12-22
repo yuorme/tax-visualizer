@@ -51,6 +51,18 @@ for (const row of golden.cases) {
   });
 }
 
+test("538-S subtracts both workers' health elections at the joint income limit", () => {
+  const s = household("US-OK", { status: "married-filing-jointly", wages: [35000, 20000], dependents: [child(8)] });
+  s.filingUnit.adults[0].annualHealthPremium = 4000;
+  s.filingUnit.adults[1].annualHealthPremium = 1000;
+  s.filingUnit.okEitcReceived = { federal: 0, oklahoma: 0 };
+  const result = complete(s, ok);
+  assert.equal(result.income.federal.adjustedGrossIncome, 50000);
+  assert.equal(result.credit("ok-sales-relief"), 120);
+  assert.equal(result.tax("state-income"), 885);
+  near(result.bar.tax.netYearlyTax, 2881, "joint signed annual tax");
+});
+
 test("538-S requires material receipts after the reduction and keeps after-tax premiums in wages", () => {
   const s = family();
   assert.ok(incomplete(s, ok).some(g => g.path === "okEitcReceived"));
