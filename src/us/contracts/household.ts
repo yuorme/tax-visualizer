@@ -5,6 +5,7 @@ import { ksClaimSchema } from "./kansas.ts";
 import {
   filingStatusSchema,
   identifierSchema,
+  type Jurisdiction,
   jurisdictionSchema,
   nonnegativeSchema,
   percentSchema,
@@ -1178,6 +1179,58 @@ export const homeOverridesSchema = z
     }
   });
 
+// These reductions are on the bill itself. Keep the flat keys in saved links.
+function finalBill<Code extends string>(code: Code, name: string, relief: string) {
+  return {
+    state: `US-${code}`,
+    key: `${code.toLowerCase() as Lowercase<Code>}ComparisonPropertyBill`,
+    name,
+    hint: `Enter the total ${name} property tax due for the year after ${relief}. This affects only the ${name} comparison.`,
+  } as const;
+}
+
+export const comparisonBills = [
+  {
+    state: "US-PA",
+    key: "paComparisonPropertyBill",
+    name: "Pennsylvania",
+    hint: "Enter the Pennsylvania bill after property tax relief and before the PA-1000 rebate. This affects only the Pennsylvania comparison. Enter eligible tax separately on line 14 if it differs.",
+  },
+  {
+    state: "US-OK",
+    key: "okComparisonPropertyBill",
+    name: "Oklahoma",
+    hint: "Enter the paid Oklahoma homestead bill after the senior freeze and homestead exemptions, before any Form 538-H refund. This affects only the Oklahoma comparison.",
+  },
+  {
+    state: "US-NM",
+    key: "nmComparisonPropertyBill",
+    name: "New Mexico",
+    hint: "Enter the New Mexico property tax bill after the senior or disability valuation freeze and before PIT-RC rebates. This affects only the New Mexico comparison.",
+  },
+  finalBill("AL", "Alabama", "state, county and school homestead exemptions"),
+  finalBill("AR", "Arkansas", "any assessment freeze and the homestead credit shown on the bill"),
+  finalBill("CA", "California", "any base-year value transfer and homeowners’ exemption"),
+  finalBill("DE", "Delaware", "local exemptions and the senior school property tax credit"),
+  finalBill("FL", "Florida", "homestead, local senior, blindness and disability exemptions"),
+  finalBill("GA", "Georgia", "county, school and local homestead exemptions and the Property Tax Relief Grant"),
+  finalBill("ID", "Idaho", "the homeowner’s exemption and any Property Tax Reduction (Circuit Breaker) on the bill"),
+  finalBill("KY", "Kentucky", "the age or disability homestead exemption"),
+  finalBill("MS", "Mississippi", "the regular homestead credit or the age or disability exemption"),
+  finalBill("NC", "North Carolina", "any homestead exclusion or Circuit Breaker deferral. Exclude deferred tax"),
+  finalBill("SC", "South Carolina", "legal residence and homestead exemptions, including any supplemental exemption"),
+  finalBill("TX", "Texas", "school and local homestead exemptions and any tax ceiling"),
+  finalBill("VA", "Virginia", "local age or disability relief. Exclude amounts deferred to a later year"),
+  finalBill("WA", "Washington", "any frozen assessment and senior or disability levy exemptions"),
+] as const satisfies readonly { state: Jurisdiction; key: string; name: string; hint: string }[];
+
+type ComparisonBillKey = (typeof comparisonBills)[number]["key"];
+const optionalBill = moneyInCents.optional();
+const comparisonBillFields = Object.fromEntries(comparisonBills.map(({ key }) => [key, optionalBill])) as Record<
+  ComparisonBillKey,
+  typeof optionalBill
+>;
+
 export const scenarioSchema = z
   .strictObject({
     country: z.literal("US"),
@@ -1210,8 +1263,7 @@ export const scenarioSchema = z
     pa1000: pa1000Schema
       .refine(v => Object.values(v).some(x => x !== undefined), "PA-1000 entry must include at least one field")
       .optional(),
-    // Final bill for the Pennsylvania comparison, separate from eligible tax on PA-1000 line 14.
-    paComparisonPropertyBill: moneyInCents.optional(),
+    ...comparisonBillFields,
     filingUnit: filingUnitSchema,
     tenure: z.enum(["owner", "renter"]),
     housingSubsidyStatus: z.enum(["subsidized", "unsubsidized", "unknown"]).optional(),
@@ -1220,12 +1272,14 @@ export const scenarioSchema = z
     seniorResidence: z.literal("launch-2026").optional(),
   })
   .superRefine((s, ctx) => {
-    if (s.paComparisonPropertyBill !== undefined && (s.home === "US-PA" || s.tenure !== "owner"))
-      ctx.addIssue({
-        code: "custom",
-        path: ["paComparisonPropertyBill"],
-        message: "A Pennsylvania comparison bill requires an owner with a home outside Pennsylvania",
-      });
+    for (const { state, key, name } of comparisonBills) {
+      if (s[key] !== undefined && (s.home === state || s.tenure !== "owner"))
+        ctx.addIssue({
+          code: "custom",
+          path: [key],
+          message: `${/^[AEIOU]/.test(name) ? "An" : "A"} ${name} comparison bill requires an owner with a home outside ${name}`,
+        });
+    }
     if (s.homeOverrides?.inLakeResidentialCreditClaimed && s.tenure !== "owner")
       ctx.addIssue({ code: "custom", message: "Lake County residential credit requires owner tenure" });
     const housing = s.homeOverrides?.dcScheduleH;
@@ -1337,7 +1391,7 @@ export function changeHome(scenario: UsScenario, home: UsScenario["home"]): UsSc
   const valid = scenarioSchema.parse(scenario);
   if (valid.home === home) return valid;
   retainKansasReceipt(valid);
-  if (home === "US-PA") delete valid.paComparisonPropertyBill;
+  for (const { state, key } of comparisonBills) if (home === state) delete valid[key];
   const { homeOverrides: _discarded, ...rest } = valid;
   return scenarioSchema.parse({ ...rest, home });
 }

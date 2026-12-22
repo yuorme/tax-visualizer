@@ -117,17 +117,8 @@ jurisdictions:
     status: published
     blockers: []
   US-NM:
-    status: withheld
-    blockers:
-      - check: editable-inputs
-        path: filingUnit.nmRebateCounty
-        issues:
-          - 1084
-        reason: Working-age owners cannot answer the New Mexico rebate county question (#1084).
-        profiles:
-          - hoh-eitc-two-children/owner
-          - mfj-eitc-two-children/owner
-          - single-eitc/owner
+    status: published
+    blockers: []
   US-NY:
     status: published
     blockers: []
@@ -190,25 +181,8 @@ jurisdictions:
           - single/owner
           - single/renter
   US-OK:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-OK (#736).
-        profiles:
-          - every launch profile
-      - check: editable-inputs
-        path: annualPropertyBill
-        issues:
-          - 696
-        reason: Senior owners cannot enter the final Oklahoma property bill in a comparison column (#696).
-        profiles:
-          - mfj-senior-retired/owner
-          - mfj-senior-working/owner
-          - single-senior-retired/owner
-          - single-senior-working-pension/owner
+    status: published
+    blockers: []
   US-OR:
     status: withheld
     blockers:

@@ -710,19 +710,15 @@ export function guardedPreview(state: string, ctx: Context) {
           profiles: ["every launch profile"],
         },
       ];
-  const editorHold = state === "OR" || state === "NM" || state === "OK";
+  const editorHold = state === "OR";
   assert.deepEqual(result.status.blockers, [...pending, ...(editorHold ? holds : [])], code);
   if (editorHold) {
     assert.equal(holds.length, 1, code);
     assert.equal(holds[0].check, "editable-inputs", code);
-    assert.deepEqual(holds[0].issues, [state === "NM" ? 1084 : state === "OK" ? 696 : 906], code);
+    assert.deepEqual(holds[0].issues, [906], code);
     assert.equal(
       holds[0].reason,
-      state === "NM"
-        ? "Working-age owners cannot answer the New Mexico rebate county question (#1084)."
-        : state === "OK"
-          ? "Senior owners cannot enter the final Oklahoma property bill in a comparison column (#696)."
-          : "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).",
+      "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).",
       code,
     );
   }
@@ -741,23 +737,6 @@ export function guardedPreview(state: string, ctx: Context) {
     const run = runs.find(r => r.id === id);
     assert.ok(pe && hand && run, id);
     guardInput(sample, pe, true);
-    if (state === "OK" && tenure === "owner" && profile.includes("-senior-"))
-      expectedHolds.push({
-        check: "editable-inputs",
-        profile: `${profile}/${tenure}`,
-        view: "column:US-OH",
-        path: "annualPropertyBill",
-        reason: "Senior owners cannot enter the final Oklahoma property bill in a comparison column (#696).",
-      });
-    if (state === "NM" && tenure === "owner" && profile.includes("-eitc"))
-      for (const view of ["home", "column:US-NJ"])
-        expectedHolds.push({
-          check: "editable-inputs",
-          profile: `${profile}/${tenure}`,
-          view,
-          path: "filingUnit.nmRebateCounty",
-          reason: "Working-age owners cannot answer the New Mexico rebate county question (#1084).",
-        });
     if (state === "OR" && filingUnit.adults.some(a => a.grossAnnualWages > 0))
       expectedHolds.push({
         check: "editable-inputs",

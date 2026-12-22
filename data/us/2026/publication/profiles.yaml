@@ -60,6 +60,7 @@ acceptance:
     - US-NM
     - US-NV
     - US-NY
+    - US-OK
     - US-PA
     - US-RI
     - US-SC
@@ -217,7 +218,7 @@ editableInputs:
 # NH owners below the cap assume full residential title in Manchester on April 1. See p736.md wave 4.
 # The net assessment and equalization ratio are estimates from p732.md (#732), only for these four statements.
 # NM two-child EITC households report no qualifying PIT-CG days or fees (p914-section125.md).
-# The four Oklahoma 538-S examples with income in range received neither EIC payment (p1023.md).
+# Oklahoma 538-S uses the reviewed payment histories in p736-ok.md (#738), including explicit zeros.
 # Representative senior parcels apply only to eligible older homeowners.
 profiles:
   - id: single
@@ -300,10 +301,20 @@ profiles:
             stateEducationTaxPerThousand: 0.99
       - jurisdiction: US-OK
         tenure: owner
-        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
+        filingUnit:
+          okOtherReceipts: 0
+          okSalesClaim: ordinary
+          okEitcReceived:
+            federal: 649
+            oklahoma: 0
       - jurisdiction: US-OK
         tenure: renter
-        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
+        filingUnit:
+          okOtherReceipts: 0
+          okSalesClaim: ordinary
+          okEitcReceived:
+            federal: 649
+            oklahoma: 0
 
   - id: single-high-itemizing
     label: Single, no children, high income itemizing
@@ -344,10 +355,20 @@ profiles:
     caseFacts:
       - jurisdiction: US-OK
         tenure: owner
-        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
+        filingUnit:
+          okOtherReceipts: 0
+          okSalesClaim: ordinary
+          okEitcReceived:
+            federal: 0
+            oklahoma: 0
       - jurisdiction: US-OK
         tenure: renter
-        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
+        filingUnit:
+          okOtherReceipts: 0
+          okSalesClaim: ordinary
+          okEitcReceived:
+            federal: 0
+            oklahoma: 0
 
   - id: hoh-eitc-two-children
     label: Head of household, two children, low income with EITC
@@ -427,10 +448,20 @@ profiles:
         filingUnit: { nmPitRc: { qualifyingCare: {} } }
       - jurisdiction: US-OK
         tenure: owner
-        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
+        filingUnit:
+          okOtherReceipts: 0
+          okSalesClaim: ordinary
+          okEitcReceived:
+            federal: 7152
+            oklahoma: 0
       - jurisdiction: US-OK
         tenure: renter
-        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
+        filingUnit:
+          okOtherReceipts: 0
+          okSalesClaim: ordinary
+          okEitcReceived:
+            federal: 7152
+            oklahoma: 0
 
   - id: hoh-child-care
     label: Head of household, one child in paid care
@@ -519,10 +550,20 @@ profiles:
             stateEducationTaxPerThousand: 0.99
       - jurisdiction: US-OK
         tenure: owner
-        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
+        filingUnit:
+          okOtherReceipts: 0
+          okSalesClaim: ordinary
+          okEitcReceived:
+            federal: 0
+            oklahoma: 0
       - jurisdiction: US-OK
         tenure: renter
-        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
+        filingUnit:
+          okOtherReceipts: 0
+          okSalesClaim: ordinary
+          okEitcReceived:
+            federal: 0
+            oklahoma: 0
 
   - id: mfj-no-children
     label: Married filing jointly, two earners, no children
@@ -788,10 +829,20 @@ profiles:
         filingUnit: { nmPitRc: { qualifyingCare: {} } }
       - jurisdiction: US-OK
         tenure: owner
-        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
+        filingUnit:
+          okOtherReceipts: 0
+          okSalesClaim: ordinary
+          okEitcReceived:
+            federal: 7152
+            oklahoma: 0
       - jurisdiction: US-OK
         tenure: renter
-        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
+        filingUnit:
+          okOtherReceipts: 0
+          okSalesClaim: ordinary
+          okEitcReceived:
+            federal: 7152
+            oklahoma: 0
 
   - id: mfj-high-itemizing
     label: Married filing jointly, two children, high income itemizing
