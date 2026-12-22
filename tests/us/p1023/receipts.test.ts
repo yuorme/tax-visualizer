@@ -19,8 +19,8 @@ const comparison = {
 const credits = createStateCreditCalculator({ federalData: year.federal });
 const relief = "credit:ok-sales-relief:applied";
 
-test("the eight 538-S controls carry zero payments only into Oklahoma home and comparison returns", () => {
-  const names = ["single-eitc", "hoh-eitc-two-children", "hoh-child-care", "mfj-eitc-two-children"];
+test("the ten 538-S controls carry zero payments only into Oklahoma home and comparison returns", () => {
+  const names = ["single-eitc", "hoh-one-child", "hoh-eitc-two-children", "hoh-child-care", "mfj-eitc-two-children"];
   for (const launch of [controlProfiles(), loadProfiles(2026)]) {
     const seen: string[] = [];
     for (const p of launch.profiles) {
@@ -59,7 +59,7 @@ test("the shared traditional deferral edit confirms an ordinary 538-S claim only
 const ordinaryClaims = new Set([
   "prior federal maximum",
   "known federal alone over",
-  "combined at half",
+  "net at half",
   "support and known state alone over",
   "support and prior federal maximum",
   "support alone over",

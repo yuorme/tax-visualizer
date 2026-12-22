@@ -10,7 +10,8 @@
     "owner": 3327.48,
     "renter": 1471.24
   },
-  { "name": "known federal alone over", "received": { "federal": 5000.5 }, "relief": 0, "state": 56 },
+  { "name": "known federal under after reduction", "received": { "federal": 5000.5 }, "gap": "okEitcReceived" },
+  { "name": "known federal alone over", "received": { "federal": 6672.5 }, "relief": 0, "state": 56 },
   {
     "name": "zero history",
     "received": { "federal": 0, "oklahoma": 0 },
@@ -21,7 +22,9 @@
   },
   { "name": "staged payment", "received": { "federal": 649, "oklahoma": 0 }, "relief": 40, "state": 16 },
   { "name": "combined below half", "received": { "federal": 4999.24, "oklahoma": 1.25 }, "relief": 40, "state": 16 },
-  { "name": "combined at half", "received": { "federal": 4999.25, "oklahoma": 1.25 }, "relief": 0, "state": 56 },
+  { "name": "combined at half", "received": { "federal": 4999.25, "oklahoma": 1.25 }, "relief": 40, "state": 16 },
+  { "name": "net below half", "received": { "federal": 6671.24, "oklahoma": 1.25 }, "relief": 40, "state": 16 },
+  { "name": "net at half", "received": { "federal": 6671.25, "oklahoma": 1.25 }, "relief": 0, "state": 56 },
   { "name": "support and unknown history", "support": 5000, "gap": "okEitcReceived" },
   { "name": "support and only Oklahoma zero", "support": 5000, "received": { "oklahoma": 0 }, "gap": "okEitcReceived" },
   {

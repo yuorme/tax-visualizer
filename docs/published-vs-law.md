@@ -4,6 +4,28 @@ On December 20, 2026, the project adopted a policy for conflicts between statute
 instructions, calculators or examples. The engine follows the statute. We document the difference here because
 incorrect worksheets should be corrected. Copying the error into the calculator would make it harder to spot.
 
+## Oklahoma, 2026 — Form 538-S health salary reductions
+
+**User-ruled ambiguity, December 21, 2026.** The [decision on #913](https://github.com/yuorme/tax-visualizer/issues/913#issuecomment-7930492290)
+excludes the employee’s §125 health salary reduction from Part 3 line 1, consistent with
+the [New Mexico PIT-RC decision](https://github.com/yuorme/tax-visualizer/issues/914).
+Do not add the reduction back on another line. After-tax premiums leave wages unchanged.
+This decision applies only to 538-S.
+
+[68 O.S. §5012](verification/2026/sources/p736-ok-relief.txt) counts taxable and nontaxable
+income received. [Form 538-S, pp. 1–3](verification/2026/sources/p4-sc-ok-sales-relief.txt)
+includes nontaxable W-2 income and gives a dependent care account as an example. It does
+not specify how to treat the health election.
+[OTC letters 01-138 and 02-156](verification/2026/sources/p736-ok-receipts.txt)
+address §2353 income tax treatment without resolving the separate §5012 test.
+[IRS Publication 4268, chapter 8](verification/2026/sources/p777-irs-cafeteria.txt) explains
+that the employee never actually or constructively receives the reduction. The project
+applies that distinction to the sales tax claim. No OTC determination is implied.
+
+For the [one-child head](verification/2026/us/p736-ok.md), $55,000 − $7,471 = $47,529.
+With zero EIC payments and no other income, the $50,000 limit allows two $40 exemptions.
+Including the reduction would deny $80 in both tenures.
+
 ## New York City, 2026 — child and dependent care credit
 
 At $30,000 of federal adjusted gross income (AGI), the statutory city credit reaches zero. The

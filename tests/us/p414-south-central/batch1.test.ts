@@ -230,11 +230,15 @@ for (const expected of oklahoma.childlessAge) {
       assert.equal(base.adjustedGrossIncome, 8000);
       assert.equal(tax.returnLines["credit:ok-eitc:applied"], expected.stateEitc);
       assert.equal(tax.returnLines["credit:ok-sales-relief:applied"], expected.relief);
-      // $612 FICA less $614 federal EIC and $27 state EIC. The special box wipes out income tax.
-      near(complete(scenario).bar.tax.netYearlyTax, -29, "January 1 OK return");
+      // $612 FICA less $614 federal EIC, $27 state EIC and $40 sales relief.
+      near(complete(scenario).bar.tax.netYearlyTax, -69, "January 1 OK return");
       return;
     }
-    if (expected.januaryFirstBirthday) scenario.filingUnit.okSalesClaim = "ordinary";
+    if (expected.januaryFirstBirthday) {
+      scenario.filingUnit.okSalesClaim = "ordinary";
+      assert.ok(incomplete(scenario, year).some(gap => gap.path.includes("okOtherReceipts")));
+      scenario.filingUnit.okOtherReceipts = 0;
+    }
     scenario.filingUnit.okEitcReceived = expected.januaryFirstBirthday
       ? { federal: 614, oklahoma: 27 }
       : { federal: 0, oklahoma: 0 };

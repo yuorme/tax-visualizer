@@ -318,6 +318,10 @@ for (const tenure of profile.tenures) {
     assert.deepEqual(s.filingUnit.okEitcReceived, { federal: 4999.24, oklahoma: 1.25 });
     assert.equal(current().tax.netYearlyTax?.toFixed(2), zero[tenure].toFixed(2));
     current().enter(federal, "4999.25");
+    assert.equal(current().tax.netYearlyTax?.toFixed(2), zero[tenure].toFixed(2));
+    current().enter(federal, "6671.24");
+    assert.equal(current().tax.netYearlyTax?.toFixed(2), zero[tenure].toFixed(2));
+    current().enter(federal, "6671.25");
     current().withheld("okSalesClaim");
     current().enter("okSalesClaim", "ordinary");
     const paid = golden.find(g => g.name === "prior federal maximum");
