@@ -158,25 +158,29 @@ test("a missing merge base fails the run without adding a label", t => {
   assert.equal(result.stdout, "");
 });
 
-test("each target event runs independently with trusted bindings and no PR checkout", () => {
-  assert.deepEqual(workflow.on, { pull_request_target: { types: ["opened", "synchronize", "reopened"] } });
+test("only PR CI requests label human-merge paths without running PR code", () => {
+  assert.deepEqual(workflow.on, { workflow_run: { workflows: ["CI"], types: ["requested"] } });
   assert.deepEqual(workflow.permissions, { contents: "read", "pull-requests": "write" });
   assert.equal(workflow.concurrency, undefined);
   assert.deepEqual(Object.keys(workflow.jobs), ["label"]);
   const job = workflow.jobs.label;
   assert.equal(job.concurrency, undefined);
-  assert.equal(job.if, undefined);
+  assert.equal(job.if, "github.event.workflow_run.event == 'pull_request'");
+  assert.equal(job.permissions, undefined);
   assert.equal(job.steps.length, 1);
   assert.equal(step.if, undefined);
   assert.equal(step.uses, undefined);
   assert.equal(step.shell, "bash");
   assert.deepEqual(step.env, {
     GH_TOKEN: `\${{ github.token }}`,
-    PR_NUMBER: `\${{ github.event.pull_request.number }}`,
-    BASE_SHA: `\${{ github.event.pull_request.base.sha }}`,
-    HEAD_SHA: `\${{ github.event.pull_request.head.sha }}`,
+    PR_NUMBER: `\${{ github.event.workflow_run.pull_requests[0].number }}`,
+    BASE_SHA: `\${{ github.event.workflow_run.pull_requests[0].base.sha }}`,
+    HEAD_SHA: `\${{ github.event.workflow_run.head_sha }}`,
   });
   assert.match(step.run, /git init --bare/);
   assert.match(step.run, /git diff --quiet --no-renames/);
+  assert.match(step.run, /select\(\.head\.sha == \$sha\)/);
+  assert.match(step.run, /AGENTS\.md CLAUDE\.md docs\/agents\/ \.claude\/ \.codex\/ \|\| status=\$\?/);
   assert.doesNotMatch(step.run, /\$\{\{|checkout|switch|--depth|--shallow/);
+  assert.doesNotMatch(step.run, /\b(?:eval|source|bash|sh|node|npm|python3?|download-artifact)\b|git (?:show|archive)/);
 });
