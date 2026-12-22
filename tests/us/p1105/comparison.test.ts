@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { defaultUsScenario, readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import { changeHome, comparisonBills, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
-import { type Jurisdiction, jurisdictionSchema } from "../../../src/us/contracts/values.ts";
+import { type CoverageGap, type Jurisdiction, jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import { loadProfiles, loadStatus } from "../../../src/us/publication/load.ts";
 import { type TopicEstimate, topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
@@ -264,13 +264,9 @@ function answersFor(s: UsScenario, state: Jurisdiction) {
   return a;
 }
 
-// Exact profile/tenure and missing fact. Never exempt a published column.
-const seniorOwners = [
-  "single-senior-retired/owner",
-  "mfj-senior-retired/owner",
-  "single-senior-working-pension/owner",
-  "mfj-senior-working/owner",
-];
+// Keep withheld exceptions separate from the published cases in #1108.
+const seniors = ["single-senior-retired", "mfj-senior-retired", "single-senior-working-pension", "mfj-senior-working"];
+const seniorOwners = seniors.map(id => `${id}/owner`);
 const withheld = [
   {
     state: "US-DC",
@@ -290,21 +286,149 @@ const withheld = [
   { state: "US-WI", issue: 794, path: "annualPropertyBill", cases: seniorOwners },
 ] as const;
 
-test("all launch comparisons are reachable through the editor", t => {
+// #1108. Keep the profile IDs and jurisdictions explicit so new launch cases cannot inherit a gap.
+const eitc = ["single-eitc", "hoh-eitc-two-children", "mfj-eitc-two-children"];
+const workingAge = [
+  ...eitc,
+  "single",
+  "single-high-itemizing",
+  "hoh-one-child",
+  "hoh-child-care",
+  "mfj-no-children",
+  "mfj-two-children",
+  "mfj-child-care",
+  "mfj-high-itemizing",
+];
+const bothTenures = (ids: string[]) => ids.flatMap(id => [`${id}/owner`, `${id}/renter`]);
+const workingOwners = workingAge.map(id => `${id}/owner`);
+const seniorRenters = seniors.map(id => `${id}/renter`);
+const exceptSeniorOwners = [...bothTenures(workingAge), ...seniorRenters];
+const iowaSurtax = [
+  "county-income: Iowa surtax requires IA 1040 line 18",
+  "city-income: Iowa surtax requires IA 1040 line 18",
+];
+const publishedKnownGaps = [
+  {
+    states: [
+      "US-AK",
+      "US-AL",
+      "US-AR",
+      "US-AZ",
+      "US-CA",
+      "US-CO",
+      "US-CT",
+      "US-DE",
+      "US-FL",
+      "US-GA",
+      "US-HI",
+      "US-ID",
+      "US-IL",
+      "US-KY",
+      "US-LA",
+      "US-MA",
+      "US-MD",
+      "US-ME",
+      "US-MI",
+      "US-MN",
+      "US-MO",
+      "US-MS",
+      "US-MT",
+      "US-NC",
+      "US-NH",
+      "US-NJ",
+      "US-NY",
+      "US-RI",
+      "US-SC",
+      "US-SD",
+      "US-TN",
+      "US-TX",
+      "US-UT",
+      "US-VA",
+      "US-VT",
+      "US-WA",
+      "US-WV",
+      "US-WY",
+    ],
+    cases: seniorOwners,
+    inputs: ["annualPropertyBill"],
+  },
+  { states: ["US-AK"], cases: seniorRenters, inputs: ["akSeniorSalesTax"] },
+  { states: ["US-CO"], cases: bothTenures(eitc), inputs: ["coDisabilityAssistance"] },
+  {
+    states: ["US-CO"],
+    cases: ["single-senior-retired/renter", "mfj-senior-retired/renter", "mfj-senior-working/renter"],
+    inputs: ["coPropertyRentHeat"],
+  },
+  {
+    states: ["US-CO"],
+    cases: ["single-senior-working-pension/renter"],
+    inputs: ["coPropertyRentHeat", "annualQualifyingPension"],
+  },
+  { states: ["US-HI"], cases: workingOwners, inputs: ["annualPropertyBill"] },
+  { states: ["US-IA"], cases: seniorOwners, inputs: ["annualPropertyBill", ...iowaSurtax] },
+  { states: ["US-IA"], cases: exceptSeniorOwners, inputs: ["iaRentReceipts", ...iowaSurtax] },
+  { states: ["US-IN"], cases: seniorOwners, inputs: ["annualPropertyBill", "county-income: housingPayment"] },
+  {
+    states: ["US-KS"],
+    cases: ["single-senior-retired/owner", "mfj-senior-retired/owner", "mfj-senior-working/owner"],
+    inputs: ["ksHomestead.svrBaseYear"],
+  },
+  { states: ["US-LA"], cases: bothTenures(["mfj-child-care"]), inputs: ["laCertifiedCareStars"] },
+  { states: ["US-MO"], cases: bothTenures([...eitc, "hoh-child-care"]), inputs: ["moPtcEligible"] },
+  { states: ["US-MO"], cases: ["single-senior-working-pension/renter"], inputs: ["moPensions"] },
+  { states: ["US-MT"], cases: ["single-senior-retired/renter"], inputs: ["mtRefundsReceived"] },
+  { states: ["US-MT"], cases: ["single-senior-working-pension/renter"], inputs: ["annualQualifyingPension"] },
+  { states: ["US-NE"], cases: workingOwners, inputs: ["nePtcQualifiedPaid"] },
+  { states: ["US-NE"], cases: seniorOwners, inputs: ["annualPropertyBill", "nePtcQualifiedPaid"] },
+  { states: ["US-SD"], cases: seniorRenters, inputs: ["sdSeniorSalesTaxRefund"] },
+  { states: ["US-UT"], cases: exceptSeniorOwners, inputs: ["utRenterRefund"] },
+] satisfies { states: Jurisdiction[]; cases: string[]; inputs: string[] }[];
+
+// The election line joins "path: reason" entries. A property or county line may
+// repeat the same reason. Keep every independent input, including nested paths.
+function missingInputs(gaps: CoverageGap[]) {
+  const election = gaps.filter(g => g.path === "income-election").flatMap(g => g.reason.split("; "));
+  const inputs = election.map(entry => {
+    const parts = entry.split(": ");
+    assert.ok(parts.length > 1, entry);
+    return parts[0] === "county-income" ? parts.slice(0, 2).join(": ") : parts[0];
+  });
+  for (const { path, reason } of gaps) {
+    if (path === "income-election") continue;
+    const field = path === "property" ? "annualPropertyBill" : path;
+    const entry = `${field}: ${reason}`;
+    if (!election.includes(entry)) inputs.push(entry);
+  }
+  return inputs.sort();
+}
+
+test("launch comparison gaps match the published and withheld lists exactly", () => {
   const status = loadStatus(2026).jurisdictions;
-  const known = new Map<string, { issue: number; path: string }>(
-    withheld.flatMap(({ state, issue, path, cases }) => cases.map(id => [`${state} ${id}`, { issue, path }] as const)),
-  );
+  const known = new Map<string, { issue: number; inputs: string[] }>();
+  function record(state: Jurisdiction, cases: readonly string[], inputs: string[], issue: number) {
+    for (const id of cases) {
+      const key = `${state} ${id}`;
+      assert.ok(!known.has(key), `Duplicate #${issue} exception: ${key}`);
+      known.set(key, { issue, inputs: inputs.toSorted() });
+    }
+  }
+  for (const { states, cases, inputs } of publishedKnownGaps)
+    for (const state of states) {
+      assert.equal(status[state].status, "published", state);
+      record(state, cases, inputs, 1108);
+    }
+  for (const { state, cases, path, issue } of withheld) {
+    assert.equal(status[state].status, "withheld", state);
+    record(state, cases, [path], issue);
+  }
   const failures: string[] = [];
   let count = 0;
   for (const state of jurisdictionSchema.options) {
     const view = viewSchema.parse({ destination: state });
-    const missing = new Map<string, string[]>();
-    let incomplete = 0;
     for (const profile of profiles)
       for (const tenure of profile.tenures) {
         const s = household(profile, tenure, state === "US-FL" ? "US-WA" : "US-FL");
-        const estimate = () => topicEstimate({ scenario: s, destination: state }, data);
+        const estimate = () => topicEstimate({ scenario: s, destination: state, chartMembers: [state] }, data);
         const answers = answersFor(s, state);
         // Only these topics conditionally reveal questions based on an estimate.
         const initial = ["US-OK", "US-ME", "US-NH"].includes(state) ? estimate() : undefined;
@@ -324,31 +448,25 @@ test("all launch comparisons are reachable through the editor", t => {
         if (destination.tax.status === "complete") continue;
         const id = `${profile.id}/${tenure}`;
         const key = `${state} ${id}`;
+        assert.equal(destination.tax.netYearlyTax, null, key);
+        assert.equal(destination.tax.eligibleForRanking, false, key);
+        assert.deepEqual(
+          result.chart,
+          [{ jurisdiction: state, total: null, subtotal: destination.tax.knownTaxSubtotal }],
+          key,
+        );
+
+        const inputs = missingInputs(destination.tax.gaps);
         const gap = known.get(key);
-        // The property line can repeat the income gap without its field prefix.
-        const reasons = [...new Set(destination.tax.gaps.map(g => g.reason))];
-        const distinct = reasons.filter(reason => !reasons.includes(`annualPropertyBill: ${reason}`));
-        if (
-          status[state].status === "withheld" &&
-          gap &&
-          distinct.length === 1 &&
-          distinct[0].startsWith(`${gap.path}: `) &&
-          !distinct[0].includes("; ")
-        ) {
-          known.delete(key);
-          continue;
-        }
-        incomplete++;
-        for (const reason of distinct) {
-          const cases = missing.get(reason) ?? [];
-          cases.push(id);
-          missing.set(reason, cases);
-        }
+        if (!gap) failures.push(`New ${status[state].status} gap: ${key} (${inputs.join(", ")})`);
+        else if (inputs.length !== gap.inputs.length || inputs.some((input, i) => input !== gap.inputs[i]))
+          failures.push(
+            `Changed #${gap.issue} gap: ${key} expected ${gap.inputs.join(", ")}, got ${inputs.join(", ")}`,
+          );
+        known.delete(key);
       }
-    if (incomplete) failures.push(`${state} ${status[state].status}: ${incomplete} incomplete`);
-    for (const [reason, cases] of missing) t.diagnostic(`${state} ${reason} (${cases.join(", ")})`);
   }
   assert.equal(count, 51 * 30);
-  for (const [key, { issue, path }] of known) failures.push(`Stale #${issue} exception: ${key} ${path}`);
+  for (const [key, { issue, inputs }] of known) failures.push(`Stale #${issue} exception: ${key} ${inputs.join(", ")}`);
   assert.equal(failures.length, 0, failures.join("\n"));
 });
