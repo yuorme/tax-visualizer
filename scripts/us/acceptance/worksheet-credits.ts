@@ -46,7 +46,8 @@ function applicable(input: Case["input"], field: string) {
   const { filingUnit, profile } = input;
   if (care.has(field)) return !!filingUnit.dependentCare;
   if (field === "mn-marriage" || field === "sc-two-wage-earner") return filingUnit.adults.length === 2;
-  if (field === "ri-elderly-disabled-property") return profile.includes("-senior-");
+  // The working-age launch returns have no disability claim and emit no 538-H award.
+  if (field === "ri-elderly-disabled-property" || field === "ok-property-refund") return profile.includes("-senior-");
   return true;
 }
 
