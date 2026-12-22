@@ -199,6 +199,16 @@ jurisdictions:
         reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-OK (#736).
         profiles:
           - every launch profile
+      - check: editable-inputs
+        path: annualPropertyBill
+        issues:
+          - 696
+        reason: Senior owners cannot enter the final Oklahoma property bill in a comparison column (#696).
+        profiles:
+          - mfj-senior-retired/owner
+          - mfj-senior-working/owner
+          - single-senior-retired/owner
+          - single-senior-working-pension/owner
   US-OR:
     status: withheld
     blockers:
@@ -242,15 +252,8 @@ jurisdictions:
           - single/owner
           - single/renter
   US-PA:
-    status: withheld
-    blockers:
-      - check: acceptance
-        path: launch-profiles
-        issues:
-          - 736
-        reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-PA (#736).
-        profiles:
-          - every launch profile
+    status: published
+    blockers: []
   US-RI:
     status: published
     blockers: []
