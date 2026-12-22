@@ -449,6 +449,8 @@ export const filingUnitSchema = z
     riAdditionalIncome: nonnegativeSchema.optional(),
     riEligibleTax: nonnegativeSchema.optional(),
     riEligibleRent: nonnegativeSchema.optional(),
+    ilEligiblePropertyTax: nonnegativeSchema.optional(),
+    meEligiblePropertyTax: nonnegativeSchema.optional(),
     meDeferredTax: nonnegativeSchema.optional(),
     maEligiblePropertyTax: nonnegativeSchema.optional(),
     // Older saves recorded one service answer for the entire return.
@@ -1242,7 +1244,7 @@ export const comparisonBills = [
     "IL",
     "Illinois",
     "Schedule ICR credit",
-    "the prior year’s principal residence tax paid this year after homestead exemptions and any senior assessment freeze. Exclude deferred or unpaid installments.",
+    "the prior year’s tax paid this year after homestead exemptions and any senior assessment freeze. Exclude deferred or unpaid installments. Enter the eligible Schedule ICR share separately if it differs.",
   ),
   paidBill(
     "MA",
@@ -1254,7 +1256,7 @@ export const comparisonBills = [
     "ME",
     "Maine",
     "Property Tax Fairness Credit",
-    "the homestead tax you paid this year after exemptions. Exclude deferred tax paid by Maine and enter it separately for the credit.",
+    "the full property tax you paid this year after exemptions. Exclude deferred tax paid by Maine. Enter any smaller qualifying share and eligible deferral separately for PTFC.",
   ),
   paidBill(
     "RI",

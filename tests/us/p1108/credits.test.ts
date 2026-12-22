@@ -4,9 +4,12 @@ import { defaultUsScenario, readUsDraft, usScenarioHash } from "../../../src/ui/
 import { changeHome } from "../../../src/us/contracts/household.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
+import { input as midwestInput } from "../p6c-mw/helpers.ts";
+import { complete, input as filedInput } from "../p6c-ne/helpers.ts";
 
 const data = loadYear(2026);
 
@@ -91,6 +94,35 @@ for (const destination of ["US-MA", "US-ME"] as const) {
     assert.match(JSON.stringify(missing.tax.gaps), ma ? /maAdditionalIncome/ : /meDisabledVeteran/);
     edit({ [key]: "" });
     assert.deepEqual(estimate(), blank);
+    // A zero cash payment still leaves a credit on water charges or deferred tax.
+    edit({ [key]: "0", [ma ? "maWaterSewer" : "meDeferredTax"]: "2400" });
+    const zero = estimate();
+    assert.equal(zero.status, "available");
+    assert.equal(zero.tax.status, "incomplete");
+    assert.match(JSON.stringify(zero.tax.gaps), ma ? /maAdditionalIncome/ : /meDisabledVeteran/);
+    const home = changeHome(s, destination);
+    home.homeOverrides = {
+      home: destination,
+      year: home.year,
+      annualPropertyBill: 0,
+      propertyReliefAlreadyIncluded: true,
+    };
+    const local = topicEstimate({ scenario: home }, data).home;
+    assert.equal(local.status, "available");
+    assert.equal(local.inputs.northeastLaunchClaims, true);
+    assert.equal(local.tax.netYearlyTax, ma ? -1200 : 5100);
+    home.homeOverrides.annualPropertyBill = 100;
+    const paid = topicEstimate({ scenario: home }, data).home;
+    assert.equal(paid.status, "available");
+    assert.equal(paid.inputs.northeastLaunchClaims, true);
+    assert.equal(paid.tax.netYearlyTax, ma ? -1200 : 5100);
+    for (const alternate of [false, true]) {
+      edit(ma ? { maAdditionalIncome: alternate ? "12700" : "0" } : { meDisabledVeteran: String(alternate) });
+      const priced = estimate();
+      assert.equal(priced.status, "available");
+      assert.equal(priced.tax.netYearlyTax, ma ? (alternate ? 0 : -1200) : alternate ? 4300 : 5100);
+    }
+    edit({ [ma ? "maWaterSewer" : "meDeferredTax"]: "0" });
     if (ma) edit({ maAdditionalIncome: "10700" });
     else edit({ meDisabledVeteran: "true" });
     edit({ [key]: "2400" });
@@ -98,6 +130,92 @@ for (const destination of ["US-MA", "US-ME"] as const) {
     assert.equal(answered.status, "available");
     assert.equal(answered.tax.netYearlyTax, ma ? 1000 : 1657 + 3060 + 200 + 983 + 2400 - 1600);
   });
+}
+
+test("chart defaults follow Maine and Rhode Island launch claims, including explicit zero bills", () => {
+  const s = changeHome(defaultUsScenario(), "US-NV");
+  s.seniorResidence = "launch-2026";
+  s.filingUnit.adults[0].age = 70;
+  const view = viewSchema.parse({ region: "northeast" });
+  const defaults = () => {
+    const fields = fieldsFor("Home", s, view);
+    return ["meDisabledVeteran", "riAdditionalMember"].map(id => fields.find(f => f.id === id)?.effective);
+  };
+  assert.deepEqual(defaults(), ["No", "No"]);
+  s.meComparisonPropertyBill = 0;
+  assert.deepEqual(defaults(), ["Unknown", "No"]);
+  s.riComparisonPropertyBill = 765;
+  assert.deepEqual(defaults(), ["Unknown", "Unknown"]);
+  s.household = { annualTaxableSpending: 0, annualMiles: 0 };
+  Object.assign(s.filingUnit, { riPropertyClaim: "eligible", riAdditionalIncome: 15000 });
+  const ri = () => topicEstimate({ scenario: s, chartMembers: ["US-RI"] }, data).chart[0].total;
+  assert.equal(ri(), 765);
+  s.riComparisonPropertyBill = 766;
+  assert.equal(ri(), null);
+  s.filingUnit.riAdditionalMember = true;
+  assert.equal(ri(), 750);
+});
+
+const calculateFiled = createStateCreditCalculator({ federalData: data.federal });
+for (const state of ["US-ME", "US-IL"] as const) {
+  const me = state === "US-ME";
+  const id = me ? "meEligiblePropertyTax" : "ilEligiblePropertyTax";
+  const line = me ? "credit:me-property-fairness:applied" : "credit:il-property-credit:applied";
+  for (const age of [35, 70]) {
+    const senior = age === 70;
+    const tax = me ? (senior ? 983 : 1102) : senior ? 1786 : 1835;
+    const other = (senior ? 4717 : 5683) + (me ? 200 : 0);
+    for (const home of [state, "US-NV"] as const) {
+      test(`${state} qualifying payment at ${age} from ${home} on household and filed returns`, () => {
+        const s = changeHome(defaultUsScenario(), home);
+        Object.assign(s.filingUnit.adults[0], { age, grossAnnualWages: 40000, annualHealthPremium: 0 });
+        s.household = { annualTaxableSpending: 0, annualMiles: 0 };
+        const view = viewSchema.parse(home === state ? {} : { destination: state });
+        const edit = (key: string, value: string) => applyTopicPending("Home", s, view, new Map([[key, value]]));
+        const field = fieldsFor("Home", s, view).find(f => f.id === id);
+        assert.match(field?.hint ?? "", me ? /full bill.*10 acres/ : /full bill/);
+        if (me) edit("meDisabledVeteran", "false");
+        edit(
+          home === state ? "annualPropertyBill" : me ? "meComparisonPropertyBill" : "ilComparisonPropertyBill",
+          "3300",
+        );
+        const jurisdictions = data.jurisdictions.filter(j => j.jurisdiction === home || j.jurisdiction === state);
+        const jurisdiction = jurisdictions.find(j => j.jurisdiction === state);
+        assert.ok(jurisdiction);
+        const input = me ? filedInput : midwestInput;
+        const filed = input({ id, jurisdiction: state, income: 40000, adultAge: age, tax, expected: {}, net: 0 });
+        const check = (eligible: string, award: number, total: number) => {
+          edit(id, eligible);
+          assert.deepEqual(readUsDraft(new URLSearchParams(usScenarioHash(s).slice(1))), s);
+          const row = calculateHousehold(s, { ...data, jurisdictions }).results.find(r => r.jurisdiction === state);
+          assert.ok(row);
+          assert.equal(row.tax.netYearlyTax, total);
+          assert.equal(complete(row.incomeTax).stateTaxes[0].returnLines[line], award);
+          const result = complete(
+            calculateFiled({
+              ...filed,
+              data: jurisdiction,
+              jurisdictionInputs: row.inputs,
+              filingUnit: { ...s.filingUnit, adults: filed.filingUnit.adults },
+            }),
+          );
+          assert.equal(result.returnLines[line], award);
+          assert.equal(other + 3300 + result.netIncomeTax, total);
+        };
+        const gross = other + tax + 3300;
+        const full = me ? (senior ? 1700 : 1000) : 165;
+        check("2300", me ? 700 : 115, me ? (senior ? 8500 : 9585) : senior ? 9688 : 10703);
+        check("0", 0, gross);
+        check("4000", full, gross - full);
+        check("", full, gross - full);
+        if (me && senior) {
+          edit("meDeferredTax", "100");
+          check("2300", 800, 8400);
+        }
+        if (!me) check("3010", 151, gross - 151);
+      });
+    }
+  }
 }
 
 for (const age of [35, 70]) {

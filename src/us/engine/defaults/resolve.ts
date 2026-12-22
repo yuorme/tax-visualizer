@@ -506,6 +506,29 @@ export function resolveNhHomesteadRelief(
   };
 }
 
+function propertyBill(s: UsScenario, state: Jurisdiction) {
+  if (s.home === state) return s.homeOverrides?.annualPropertyBill;
+  const comparison = comparisonBills.find(b => b.state === state);
+  return comparison && s[comparison.key];
+}
+
+// The chart editor needs the same defaults even for unselected destinations.
+export function usesNortheastLaunchClaims(s: UsScenario, state: Jurisdiction, bill = propertyBill(s, state)) {
+  if (!s.seniorResidence) return false;
+  // Personal comparisons replace the example's disability or income assumption.
+  // Preserve saved home overrides and blank comparisons.
+  if (["US-ME", "US-MA", "US-VT"].includes(state)) return s.home === state || bill === undefined;
+  if (!["US-NY", "US-PA", "US-CT", "US-RI", "US-NJ"].includes(state)) return false;
+  if (state === "US-PA" && (s.pa1000 || (s.home === state && s.homeOverrides?.pa1000))) return false;
+  if (s.tenure === "owner") return bill === undefined && s.household.homeValue === undefined;
+  return (
+    s.household.monthlyQualifyingRent === undefined &&
+    s.household.qualifyingRentMonths === undefined &&
+    s.housingSubsidyStatus !== "subsidized" &&
+    (state !== "US-NJ" || s.filingUnit.njTaxableRental !== false)
+  );
+}
+
 export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario: raw, quantities, data }) => {
   const scenario = parseScenario(raw);
   if (scenario.year !== data.year) throw new Error("Scenario and data year must match");
@@ -514,9 +537,7 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
   const component = (name: "countyEffectivePercentOfGross" | "cityEffectivePercentOfGross") =>
     resolveInput(local.status === "available" ? local[name] : { ...local, unit: "percent" }, overrides?.[name]);
   const residence = assumedSeniorResidence(scenario, data.jurisdiction);
-  const comparison = comparisonBills.find(({ state }) => state === data.jurisdiction);
-  const annualPropertyBill =
-    data.jurisdiction === scenario.home ? overrides?.annualPropertyBill : comparison && scenario[comparison.key];
+  const annualPropertyBill = propertyBill(scenario, data.jurisdiction);
   // A working-age NM comparison bill precedes PIT-RC line 18c. For seniors the
   // flag instead confirms valuation relief, and PIT-RC still applies separately.
   const nmBeforeRebate =
@@ -618,22 +639,9 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
         (overrides?.annualPropertyBill === undefined && scenario.household.homeValue === undefined)) && {
         wiLaunchClaims: true as const,
       }),
-    ...(["US-NY", "US-PA", "US-CT", "US-RI", "US-NJ"].includes(data.jurisdiction) &&
-      scenario.seniorResidence === "launch-2026" &&
-      !pa1000 &&
-      (quantities.tenure === "owner"
-        ? annualPropertyBill === undefined && scenario.household.homeValue === undefined
-        : quantities.rentBasis === "acs-gross-rent-proxy" &&
-          scenario.household.qualifyingRentMonths === undefined &&
-          scenario.housingSubsidyStatus !== "subsidized" &&
-          (data.jurisdiction !== "US-NJ" || scenario.filingUnit.njTaxableRental !== false)) && {
-        northeastLaunchClaims: true as const,
-      }),
-    // A personal comparison payment replaces the example's no-disability
-    // and no-other-income assumptions. Keep saved home and blank bills intact.
-    ...(scenario.seniorResidence &&
-      (scenario.home === data.jurisdiction || annualPropertyBill === undefined) &&
-      ["US-ME", "US-MA", "US-VT"].includes(data.jurisdiction) && { northeastLaunchClaims: true as const }),
+    ...(usesNortheastLaunchClaims(scenario, data.jurisdiction, annualPropertyBill) && {
+      northeastLaunchClaims: true as const,
+    }),
     ...(scenario.seniorResidence &&
       ["US-AZ", "US-ID", "US-NM", "US-CA", "US-OR", "US-HI"].includes(data.jurisdiction) && {
         westLaunchClaims: true as const,

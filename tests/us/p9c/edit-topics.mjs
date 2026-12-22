@@ -1364,6 +1364,33 @@ async function exercise(page) {
   await away("US-RI");
   assert.equal(await total("comparison"), "$400");
   await fits();
+
+  const launch = structuredClone(billOwner);
+  launch.seniorResidence = "launch-2026";
+  Object.assign(launch.filingUnit.adults[0], { grossAnnualWages: 40000, annualHealthPremium: 0 });
+  await open(link(launch));
+  await topic("Home");
+  await region("Northeast");
+  await level("Advanced");
+  const selected = id => field(id).locator("option:checked").textContent();
+  assert.equal(await selected("meDisabledVeteran"), "Default · No");
+  assert.equal(await selected("riAdditionalMember"), "Default · No");
+  await fill("riComparisonPropertyBill", 1200);
+  await fill("meComparisonPropertyBill", 3300);
+  assert.equal(await selected("riAdditionalMember"), "Default · Unknown");
+  assert.equal(await selected("meDisabledVeteran"), "Default · Unknown");
+  await select("meDisabledVeteran", "false");
+  await fill("meEligiblePropertyTax", 2300);
+  await away("US-ME");
+  assert.equal(await total("comparison"), "$8,500");
+  await away("US-IL");
+  await fill("ilComparisonPropertyBill", 3300);
+  await fill("ilEligiblePropertyTax", 2300);
+  assert.equal(await total("comparison"), "$9,688");
+  const savedShares = await share();
+  assert.equal(savedShares.filingUnit.meEligiblePropertyTax, 2300);
+  assert.equal(savedShares.filingUnit.ilEligiblePropertyTax, 2300);
+  await fits();
 }
 
 const contexts = topicContextsFor(process.argv.slice(2));
