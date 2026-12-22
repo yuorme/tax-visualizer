@@ -1,6 +1,6 @@
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import { $, qs } from "../../../ui/dom.ts";
-import { comparisonBills, pruneDcDisabilityClaimants, type UsScenario } from "../../contracts/household.ts";
+import { pruneDcDisabilityClaimants, type UsScenario } from "../../contracts/household.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import {
   applyCareDraft,
@@ -16,14 +16,7 @@ import {
 } from "./care.ts";
 import { type DcCare, dcCareChildren, dcCareTip, renderDcCareForms } from "./dc-care.ts";
 import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
-import {
-  applyTopicPending,
-  FieldError,
-  fieldsFor,
-  showsComparisonBill,
-  showsState,
-  type TopicField,
-} from "./fields.ts";
+import { applyTopicPending, FieldError, fieldsFor, stageTopicEdit, type TopicField } from "./fields.ts";
 import css from "./topics.css" with { type: "text" };
 import { type TopicView, topicNames, viewSchema } from "./view.ts";
 
@@ -61,7 +54,7 @@ function cloneCareDraft(draft: CareDraft): CareDraft {
   };
 }
 
-export function topicEditor(root: HTMLElement, update: () => void) {
+export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => void) {
   root.innerHTML = `<style>${css}</style><div class="us-topic-toolbar">
     <label>Topic <select id="us-topic"></select></label>
     <label>Level <select id="us-level"><option>Basic</option><option>Advanced</option></select></label>
@@ -77,9 +70,9 @@ export function topicEditor(root: HTMLElement, update: () => void) {
 
   let view: TopicView = viewSchema.parse({});
   let tenureDefault = true;
-  let lastHome: UsScenario["home"] | undefined;
+  let lastRegion: TopicView["region"];
   let lastYear: UsScenario["year"] | undefined;
-  let lastUnit: UsScenario["filingUnit"] | undefined;
+  let lastHome: UsScenario["home"] | undefined;
   let typing = "";
   let lastScenario: UsScenario;
   let lastEstimate: TopicEstimate | undefined;
@@ -92,7 +85,6 @@ export function topicEditor(root: HTMLElement, update: () => void) {
   let dcCareAgeLimit: number | undefined;
   const pending = new Map<string, string>();
   let carePending: CareDraft | null = null;
-  let dcCarePending: { id: string; care?: DcCare } | undefined;
   let clearCareClaim = false;
   const container = $("us-topic-fields");
 
@@ -119,6 +111,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     view.units = units.value === "metric" ? "metric" : "us";
     view.destination = destination.value ? jurisdictionSchema.parse(destination.value) : undefined;
     typing = "";
+    render(lastScenario);
     update();
   }
   picker.onchange = navigate;
@@ -136,16 +129,9 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     document.getElementById(elementId)?.focus();
   }
 
-  function recordEdit(id: string, value: string) {
-    if (id.startsWith("orWbfMethod-")) pending.delete(id.replace("orWbfMethod-", "orWbfHours-"));
-    if (id.startsWith("ndPensionExclusions-")) {
-      // A classification choice supersedes earlier amount edits for this recipient.
-      const recipient = id.slice("ndPensionExclusions-".length);
-      for (const key of pending.keys()) {
-        if (key.startsWith("ndPension-") && key.endsWith(`-${recipient}`)) pending.delete(key);
-      }
-    }
-    pending.set(id, value);
+  function recordEdit(field: TopicField, value?: string) {
+    if (field.id === "tenure") tenureDefault = !value;
+    update(stageTopicEdit(lastScenario, view, pending, field, value, federalLimits, meCare, nhDp8));
   }
 
   function createRow(f: TopicField, editable: boolean) {
@@ -185,13 +171,8 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     );
     action.onclick = () => {
       if (editable) {
-        for (const target of f.clearGroup ?? [f.id]) {
-          recordEdit(target, "");
-          const targetEl = document.getElementById(`us-topic-${target}`);
-          if (targetEl instanceof HTMLInputElement || targetEl instanceof HTMLSelectElement) targetEl.value = "";
-        }
         typing = "";
-        update();
+        recordEdit(f);
       } else {
         openAdvancedAndFocus(id);
       }
@@ -199,9 +180,8 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     row.append(action);
     if (control instanceof HTMLInputElement || control instanceof HTMLSelectElement) {
       control.oninput = () => {
-        recordEdit(f.id, control.value.trim());
         typing = f.id;
-        update();
+        recordEdit(f, control.value.trim());
       };
       control.onblur = () => {
         if (typing === f.id) {
@@ -220,8 +200,12 @@ export function topicEditor(root: HTMLElement, update: () => void) {
   }
 
   function saveDcCare(id: string, care?: DcCare) {
-    dcCarePending = { id, care };
-    update();
+    const next = structuredClone(lastScenario);
+    const child = next.filingUnit.dependents.find(d => d.id === id);
+    if (!child) return;
+    if (care) child.dcChildCare = care;
+    else delete child.dcChildCare;
+    update(next);
   }
 
   function createCareCard(index: number) {
@@ -781,7 +765,8 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       dcCareAgeLimit = estimate.dcCareAgeLimit;
     }
     lastScenario = s;
-    lastUnit = s.filingUnit;
+    lastRegion = view.region;
+    lastHome = s.home;
     lastEstimate = estimate;
     picker.value = view.topic;
     units.value = view.units;
@@ -814,11 +799,23 @@ export function topicEditor(root: HTMLElement, update: () => void) {
   }
 
   function renderFields(parent: HTMLElement, fields: TopicField[], advanced: boolean, estimate?: TopicEstimate) {
+    // Only incomplete or invalid text is still pending. Retire it when
+    // its control disappears, including when a parent bill is cleared.
+    for (const id of pending.keys()) if (!fields.some(f => f.id === id)) pending.delete(id);
     // Keep focused inputs mounted when another field appears, e.g. relief after the first digit of a bill.
     const rows = new Map(Array.from(parent.children, row => [(row as HTMLElement).dataset.binding, row]));
     const bindings = fields.map(f => {
       const editable = !!f.set && (advanced || !!f.alwaysEditable);
-      const key = JSON.stringify([f.id, f.label, editable, f.choices, f.clearLabel, f.hideClear]);
+      const key = JSON.stringify([
+        f.id,
+        f.label,
+        editable,
+        f.choices,
+        f.clearLabel,
+        f.hideClear,
+        f.editGroup,
+        f.clearGroup,
+      ]);
       const row = rows.get(key) ?? createRow(f, editable);
       (row as HTMLElement).dataset.binding = key;
       rows.delete(key);
@@ -854,80 +851,33 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       tenureDefault = seededTenure;
       pending.clear();
       carePending = null;
-      dcCarePending = undefined;
       clearCareClaim = false;
       typing = "";
-      lastHome = undefined;
+      lastEstimate = undefined;
       okRelief = noOkRelief;
       meCare = undefined;
       nhDp8 = undefined;
-      lastUnit = undefined;
+      lastHome = undefined;
     },
-    setHome(s: UsScenario) {
-      if (lastHome === s.home) return;
-      if (lastHome) {
+    sync(s: UsScenario) {
+      if (s === lastScenario && view.region === lastRegion) return;
+      if (lastHome !== s.home) {
+        // These home overrides use the same control IDs at the next home.
         for (const id of [
-          "dcClaimant",
-          "dcEligible",
-          "dcDisabledOwner",
-          "dcIncomeTaxPaid",
-          "dcPropertyTaxPaid",
-          "wiPropertyTaxPaid",
-          "dcDisabilityClaimants",
-          "dcRentShare",
-          "dcTaxableRental",
-          "finalDcRentalMonths",
-          "priorDcRentalMonths",
-          "priorDcOwnerMonths",
-          "annualRentalSupplement",
           "annualPropertyBill",
-          "njEmbeddedRelief",
-          "ksPriorYearRefundAwarded",
-          "ksRefundAdvance",
-          "eligibleGeneralPropertyTax",
-          "deductiblePropertyTaxPaid",
-          "svrQualification",
-          "nePtcQualifiedPaid",
-          "relief",
           "combinedSalesPercent",
           "countyEffectivePercentOfGross",
           "cityEffectivePercentOfGross",
-          "paCityIncomeTaxPercentOfGross",
         ])
           pending.delete(id);
         typing = "";
+        if (view.destination === s.home) view.destination = lastHome;
+        if (s.home !== "US-NH" && view.destination !== "US-NH") nhDp8 = undefined;
+        for (const option of destination.options) option.disabled = option.value === s.home;
       }
-      if (view.destination === s.home) view.destination = lastHome;
-      if (s.home !== "US-NH" && view.destination !== "US-NH") {
-        for (const id of ["nhDp8Town", "nhDp8Assessment", "nhDp8Share"]) pending.delete(id);
-        nhDp8 = undefined;
-      }
-      for (const option of destination.options) option.disabled = option.value === s.home;
-      lastHome = s.home;
       render(s);
     },
     read(s: UsScenario) {
-      // Region changes can hide pending edits without changing the home or destination.
-      for (const { state, key } of comparisonBills) {
-        if (!showsComparisonBill(s, view, state)) pending.delete(key);
-      }
-      if (!showsState(s.home, view, "US-OK")) {
-        for (const id of pending.keys()) {
-          if (id.startsWith("ok") && !id.startsWith("okExemptPension-")) pending.delete(id);
-        }
-      }
-      if (!showsState(s.home, view, "US-PA")) {
-        for (const id of [
-          "widowedDuringYear",
-          "permanentlyDisabledUnableToWork",
-          "householdIncomeLine13",
-          "qualifyingRentPaid",
-          "qualifyingPropertyTaxPaid",
-          "landlordPaidTaxOrPilt",
-          "supplementalCityResident",
-        ])
-          pending.delete(id);
-      }
       // A removed spouse's ID may be reused when switching back to joint filing.
       for (const key of ["orWbfHours", "nmCoveredQuarters"] as const) {
         const entries = s[key];
@@ -937,28 +887,18 @@ export function topicEditor(root: HTMLElement, update: () => void) {
         if (!Object.keys(entries).length) delete s[key];
       }
       try {
-        if (view.topic === "Dependent care") {
-          if (carePending !== null || clearCareClaim) {
-            // A pending split refers to the previous federal expenses.
-            pending.delete("meStar5");
-            meCare = undefined;
-            if (carePending !== null && lastUnit) {
-              carePending = {
-                ...carePending,
-                rows: syncCareDraftRows(lastUnit, s.filingUnit, carePending.rows),
-              };
-            }
-            applyCareDraft(s.filingUnit, carePending ?? { rows: [], excludedBenefits: "" }, clearCareClaim);
-          }
-          if (dcCarePending && s.home === "US-DC") {
-            const child = s.filingUnit.dependents.find(dependent => dependent.id === dcCarePending?.id);
-            if (child && dcCarePending.care) child.dcChildCare = dcCarePending.care;
-            else if (child) delete child.dcChildCare;
-          }
+        if (view.topic === "Dependent care" && carePending !== null) {
+          // A pending split refers to the previous federal expenses.
+          pending.delete("meStar5");
+          meCare = undefined;
+          carePending = {
+            ...carePending,
+            rows: syncCareDraftRows(lastScenario.filingUnit, s.filingUnit, carePending.rows),
+          };
+          applyCareDraft(s.filingUnit, carePending, clearCareClaim);
         }
         // Rebuild the field bindings against the new filing unit, including changed care recipients.
-        if (view.topic !== "Dependent care" || pending.size)
-          applyTopicPending(view.topic, s, view, pending, tenureDefault, federalLimits, meCare, nhDp8);
+        if (pending.size) applyTopicPending(view.topic, s, view, pending, tenureDefault, federalLimits, meCare, nhDp8);
       } catch (error) {
         if (error instanceof FieldError) {
           document.getElementById(`us-topic-${error.fieldId}`)?.setAttribute("aria-invalid", "true");
@@ -970,7 +910,6 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       return s;
     },
     accept(s: UsScenario) {
-      if (pending.has("tenure")) tenureDefault = !pending.get("tenure");
       pending.clear();
       const keepUncommittedLegacy = Boolean(
         s.filingUnit.paScheduleDC &&
@@ -979,7 +918,6 @@ export function topicEditor(root: HTMLElement, update: () => void) {
           carePending.rows.every(r => r.netExpenses.trim() === ""),
       );
       if (!keepUncommittedLegacy) carePending = null;
-      dcCarePending = undefined;
       clearCareClaim = false;
       render(s);
     },
@@ -993,7 +931,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       return view;
     },
     get defaultTenure() {
-      return pending.has("tenure") ? !pending.get("tenure") : tenureDefault;
+      return tenureDefault;
     },
   };
 }

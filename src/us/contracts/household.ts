@@ -1381,6 +1381,39 @@ export const scenarioSchema = z
 /** US views submit monetary entries in whole USD. The engine also accepts historical fractional-dollar fixtures. */
 export type UsScenario = z.infer<typeof scenarioSchema>;
 
+// Only answers that require an explicit bill belong here. Independent
+// claim inputs (e.g. PA-1000 line 14) may be entered without one.
+type BillDependent =
+  | { scope: "homeOverrides"; key: keyof NonNullable<UsScenario["homeOverrides"]> }
+  | { scope: "filingUnit"; key: keyof FilingUnit; state: Jurisdiction };
+
+const billDependents: readonly BillDependent[] = [
+  { scope: "homeOverrides", key: "wvSctcTax" },
+  { scope: "homeOverrides", key: "njEmbeddedRelief" },
+  { scope: "homeOverrides", key: "ksRefundAdvance" },
+];
+
+function hasParentBill(s: UsScenario, child: BillDependent) {
+  if (child.scope === "filingUnit" && s.tenure !== "owner") return false;
+  if (child.scope === "homeOverrides" || child.state === s.home)
+    return s.homeOverrides?.annualPropertyBill !== undefined;
+  const bill = comparisonBills.find(b => b.state === child.state);
+  return bill !== undefined && s[bill.key] !== undefined;
+}
+
+export function billAllowsField(s: UsScenario, id: string) {
+  const child = billDependents.find(d => d.key === id);
+  return !child || hasParentBill(s, child);
+}
+
+export function pruneBillDependents(s: UsScenario) {
+  for (const child of billDependents) {
+    if (hasParentBill(s, child)) continue;
+    if (child.scope === "homeOverrides") delete s.homeOverrides?.[child.key];
+    else delete s.filingUnit[child.key];
+  }
+}
+
 /** Keep confirmations tied to the original recipients when a filing adult is removed. */
 export function pruneDcDisabilityClaimants(s: UsScenario) {
   const o = s.homeOverrides;
@@ -1397,6 +1430,7 @@ export function parseScenario(raw: unknown): UsScenario {
   )
     delete scenario.filingUnit.caRenterEligible;
   pruneDcDisabilityClaimants(scenario);
+  pruneBillDependents(scenario);
   if (scenario.nhHomesteadRelief && scenario.homeOverrides?.nhHomesteadRelief) {
     delete scenario.homeOverrides.nhHomesteadRelief;
     if (Object.keys(scenario.homeOverrides).length === 2) delete scenario.homeOverrides;
@@ -1414,6 +1448,22 @@ export function retainKansasReceipt(scenario: UsScenario) {
   if (received !== undefined) scenario.filingUnit.ksFederalEitcReceived = received;
 }
 
+/** Discard the parcel while retaining the household's independent receipts. */
+export function clearHomeBill(s: UsScenario) {
+  const o = s.homeOverrides;
+  if (o) {
+    retainKansasReceipt(s);
+    delete o.annualPropertyBill;
+    delete o.inLakeResidentialCreditClaimed;
+    delete o.propertyReliefAlreadyIncluded;
+    delete o.ksPriorYearRefundReceived;
+    delete o.ksPriorYearRefundAwarded;
+    delete o.ksHomestead;
+    if (o.ndPropertyRelief?.tenure === "owner") delete o.ndPropertyRelief;
+  }
+  pruneBillDependents(s);
+}
+
 /** Resolve shared quantities again after this transition. Household entries survive; home-only entries do not. */
 export function changeHome(scenario: UsScenario, home: UsScenario["home"]): UsScenario {
   const valid = scenarioSchema.parse(scenario);
@@ -1421,7 +1471,9 @@ export function changeHome(scenario: UsScenario, home: UsScenario["home"]): UsSc
   retainKansasReceipt(valid);
   for (const { state, key } of comparisonBills) if (home === state) delete valid[key];
   const { homeOverrides: _discarded, ...rest } = valid;
-  return scenarioSchema.parse({ ...rest, home });
+  const moved = scenarioSchema.parse({ ...rest, home });
+  pruneBillDependents(moved);
+  return moved;
 }
 
 /** An integrator calls this per bar; destination and region changes must not mutate the saved scenario. */

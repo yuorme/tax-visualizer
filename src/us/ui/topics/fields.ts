@@ -1,11 +1,13 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { displayDistance, displayEfficiency, metricDistance, metricEfficiency } from "../../../ui/driving-units.ts";
 import {
+  billAllowsField,
+  clearHomeBill,
   clearSouthAtlanticPension,
   comparisonBills,
   nmCounties,
   outsideWorkingAgeCoverage,
-  retainKansasReceipt,
+  pruneBillDependents,
   type UsScenario,
 } from "../../contracts/household.ts";
 import type { ResolvedInput } from "../../contracts/values.ts";
@@ -38,6 +40,7 @@ export interface TopicField {
   emptyChoice?: string;
   emptyOrigin?: string;
   alwaysEditable?: boolean;
+  editGroup?: readonly string[];
   clearGroup?: readonly string[];
   clearLabel?: string;
   hideClear?: boolean;
@@ -285,6 +288,10 @@ function ndPensionFields(adult: Adult, n: number): TopicField[] {
       },
     });
   }
+  // The classification can revert to the saved amounts while the pension
+  // is incomplete. Keep that choice and its amounts on the same statement.
+  const editGroup = [`annualQualifyingPension-${n}`, ...fields.map(field => field.id)];
+  for (const field of fields) field.editGroup = editGroup;
   return fields;
 }
 
@@ -490,20 +497,8 @@ export function fieldsFor(
             delete s.homeOverrides.ksHomestead?.timelyPaidTax;
           }
           s.homeOverrides[key] = n;
-        } else if (s.homeOverrides) {
-          delete s.homeOverrides[key];
-          if (key === "annualPropertyBill") {
-            delete s.homeOverrides.njEmbeddedRelief;
-            delete s.homeOverrides.wvSctcTax;
-            delete s.homeOverrides.inLakeResidentialCreditClaimed;
-            delete s.homeOverrides.propertyReliefAlreadyIncluded;
-            delete s.homeOverrides.ksPriorYearRefundReceived;
-            delete s.homeOverrides.ksPriorYearRefundAwarded;
-            delete s.homeOverrides.ksRefundAdvance;
-            retainKansasReceipt(s);
-            delete s.homeOverrides.ksHomestead;
-          }
-        }
+        } else if (key === "annualPropertyBill") clearHomeBill(s);
+        else delete s.homeOverrides?.[key];
         // Retyping a city rate can pass through zero. An explicit zero EIT remains valid.
         if (
           key === "cityEffectivePercentOfGross" &&
@@ -1111,6 +1106,8 @@ export function fieldsFor(
           delete s.filingUnit.nyResidenceMonths;
           delete s.filingUnit.nyRealPropertyValue;
           for (const { key } of comparisonBills) delete s[key];
+          clearHomeBill(s);
+          delete s.homeOverrides?.ndPropertyRelief;
           for (const pa of [s.pa1000, s.homeOverrides?.pa1000]) {
             if (!pa) continue;
             delete pa.qualifyingRentPaid;
@@ -1131,28 +1128,15 @@ export function fieldsFor(
             s.homeOverrides.dcScheduleH = { claimantId: saved.claimantId, claimantAge: saved.claimantAge };
           }
           delete s.homeOverrides?.dcDisabledOwner;
-          delete s.homeOverrides?.wvSctcTax;
-          delete s.homeOverrides?.annualPropertyBill;
-          delete s.homeOverrides?.propertyReliefAlreadyIncluded;
         }
         // Preserve the entered rent across tenure switches, but never reuse the other residence's attestation.
         if (next !== s.tenure) delete s.filingUnit.caRenterEligible;
         s.tenure = next;
         if (s.tenure === "renter") {
           delete s.household.annualMortgageInterest;
-          delete s.homeOverrides?.inLakeResidentialCreditClaimed;
-          delete s.homeOverrides?.wvSctcTax;
-          delete s.homeOverrides?.annualPropertyBill;
           delete s.filingUnit.okPropertyClaim;
-          retainKansasReceipt(s);
-          delete s.homeOverrides?.ksHomestead;
           delete s.homeOverrides?.miHomesteadTaxableValueExcludingFarmland;
           delete s.homeOverrides?.wiPropertyTaxPaid;
-          delete s.homeOverrides?.ksPriorYearRefundReceived;
-          delete s.homeOverrides?.ksPriorYearRefundAwarded;
-          delete s.homeOverrides?.ksRefundAdvance;
-          delete s.homeOverrides?.njEmbeddedRelief;
-          delete s.homeOverrides?.propertyReliefAlreadyIncluded;
           delete s.homeOverrides?.mnHomesteadRefundReceived;
           delete s.homeOverrides?.nhHomesteadRelief;
           delete s.nhHomesteadRelief;
@@ -1161,7 +1145,7 @@ export function fieldsFor(
       "Owners can enter an actual bill for their home jurisdiction. Renters can enter qualifying rent for housing credits.",
       true,
     );
-    if (nhDp8 && (s.home === "US-NH" || view.destination === "US-NH")) {
+    if (s.tenure === "owner" && nhDp8 && (s.home === "US-NH" || view.destination === "US-NH")) {
       const rawParcel: UsScenario["nhHomesteadRelief"] =
         s.nhHomesteadRelief ?? (s.home === "US-NH" ? s.homeOverrides?.nhHomesteadRelief : undefined);
       const parcel = resolveNhHomesteadRelief(rawParcel, nhDp8.towns);
@@ -1299,7 +1283,10 @@ export function fieldsFor(
         entry: s[id]?.toString() ?? "",
         effective: "",
         hint,
-        set: v => setOptional(s, id, v ? parseCents(v, label, id) : undefined),
+        set(v) {
+          setOptional(s, id, v ? parseCents(v, label, id) : undefined);
+          pruneBillDependents(s);
+        },
       });
     }
     if (showsState(s.home, view, "US-PA")) {
@@ -1490,8 +1477,7 @@ export function fieldsFor(
             n => {
               setOptional(facts(), key, n);
               if (key === "priorDcOwnerMonths" && !n) {
-                delete overrides().annualPropertyBill;
-                delete overrides().propertyReliefAlreadyIncluded;
+                clearHomeBill(s);
                 delete overrides().dcDisabledOwner;
               }
             },
@@ -3602,6 +3588,7 @@ export function fieldsFor(
         },
         {
           id: nontaxableId,
+          editGroup: socialSecurityIds(n),
           label: `Earner ${n} nontaxable Social Security benefits (USD)`,
           entered: ss?.nontaxable !== undefined,
           entry: ss?.nontaxable === undefined ? "" : formatCents(ss.nontaxable),
@@ -3614,7 +3601,60 @@ export function fieldsFor(
       );
     }
   }
-  return fields;
+  return topic === "Home" ? fields.filter(f => billAllowsField(s, f.id)) : fields;
+}
+
+/**
+ * Apply one control (or one statement) to the household that displayed it.
+ * The map holds only text that cannot yet form a valid entry. In particular
+ * an empty string can be a successful edit, just like an explicit zero.
+ */
+export function stageTopicEdit(
+  s: UsScenario,
+  view: TopicView,
+  pending: Map<string, string>,
+  field: Pick<TopicField, "id" | "editGroup" | "clearGroup">,
+  value?: string,
+  limits?: FederalTopicLimits,
+  meCare?: TopicEstimate["meCare"],
+  nhDp8?: TopicEstimate["nhDp8"],
+) {
+  const { id, clearGroup } = field;
+  if (id.startsWith("ndPensionExclusions-")) {
+    // A classification choice supersedes earlier amount edits for this recipient.
+    const recipient = id.slice("ndPensionExclusions-".length);
+    for (const key of pending.keys()) {
+      if (key.startsWith("ndPension-") && key.endsWith(`-${recipient}`)) pending.delete(key);
+    }
+  }
+  if (value === undefined) {
+    for (const key of clearGroup ?? [id]) pending.set(key, "");
+  } else pending.set(id, value);
+  const group = field.editGroup ?? clearGroup ?? [id];
+  const edits = new Map([...pending].filter(([key]) => group.includes(key)));
+  const next = structuredClone(s);
+  try {
+    applyTopicPending(view.topic, next, view, edits, false, limits, meCare, nhDp8);
+  } catch (error) {
+    // read() reports the error against the current filing unit. Never keep
+    // partial mutations from a failed statement.
+    if (error instanceof FieldError) return s;
+    throw error;
+  }
+  for (const key of edits.keys()) pending.delete(key);
+  return next;
+}
+
+// A Home batch can change which controls exist. Resolve the parents first
+// (binding order), then look up their children on the updated household.
+function* homeEdits(bindings: () => TopicField[], pending: ReadonlyMap<string, string>) {
+  const remaining = new Set(pending.keys());
+  while (remaining.size) {
+    const field = bindings().find(f => remaining.has(f.id));
+    if (!field) return;
+    remaining.delete(field.id);
+    yield field;
+  }
 }
 
 export function applyTopicPending(
@@ -3627,7 +3667,8 @@ export function applyTopicPending(
   meCare?: TopicEstimate["meCare"],
   nhDp8?: TopicEstimate["nhDp8"],
 ) {
-  const fields = fieldsFor(topic, s, view, undefined, defaultTenure, undefined, meCare, nhDp8);
+  const bindings = () => fieldsFor(topic, s, view, undefined, defaultTenure, undefined, meCare, nhDp8);
+  const fields = topic === "Home" && pending.size > 1 ? homeEdits(bindings, pending) : bindings();
   if (topic === "Dependent care" && showsState(s.home, view, "US-NM")) applyPitCg(s, pending);
   const ssFieldIds = new Set<string>();
   if (topic === "Retirement") {
@@ -3658,41 +3699,6 @@ export function applyTopicPending(
     }
     const text = pending.get(field.id);
     if (text === undefined) continue;
-    // Switching tenure can hide an owner field while its invalid entry is still pending.
-    if (
-      s.tenure === "renter" &&
-      (comparisonBills.some(({ key }) => key === field.id) ||
-        ["qualifyingPropertyTaxPaid", "supplementalCityResident"].includes(field.id))
-    )
-      continue;
-    if (
-      s.tenure === "renter" &&
-      !s.homeOverrides?.dcScheduleH?.priorDcOwnerMonths &&
-      [
-        "annualPropertyBill",
-        "relief",
-        "annualMortgageInterest",
-        "dcDisabledOwner",
-        "nhDp8Town",
-        "nhDp8Assessment",
-        "nhDp8Share",
-      ].includes(field.id)
-    )
-      continue;
-    if (s.tenure === "owner" && ["qualifyingRentPaid", "landlordPaidTaxOrPilt"].includes(field.id)) continue;
-    if (
-      [
-        "relief",
-        "njEmbeddedRelief",
-        "ksPriorYearRefundAwarded",
-        "ksRefundAdvance",
-        "eligibleGeneralPropertyTax",
-        "deductiblePropertyTaxPaid",
-        "svrQualification",
-      ].includes(field.id) &&
-      s.homeOverrides?.annualPropertyBill === undefined
-    )
-      continue;
     try {
       field.set?.(text);
     } catch (error) {

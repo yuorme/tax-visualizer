@@ -1371,6 +1371,177 @@ async function exercise(page) {
   await fill("riComparisonPropertyBill", 1200);
   assert.equal(await selected("riAdditionalMember"), "Default · Unknown");
   await fits();
+
+  // #1113 Commit edits made on the West chart even if validation finishes in the Midwest.
+  if (page.viewportSize().width === 375) {
+    await pendingMatrix(page, open, launch);
+    for (const [before, typed] of [
+      [undefined, "2300"],
+      [3300, "2300"],
+      [3300, ""],
+    ]) {
+      await open(link({ ...billOwner, filingUnit: launch.filingUnit, [nmBill]: before }));
+      await topic("Home");
+      await level("Advanced");
+      await region("West");
+      const interest = field("annualMortgageInterest");
+      await interest.fill("oops");
+      if (typed) await field(nmBill).fill(typed);
+      else
+        await field(nmBill)
+          .locator("..")
+          .getByRole("button", { name: /^Clear / })
+          .click();
+      await field(nmBill).blur();
+      assert.equal(await field(nmBill).inputValue(), typed);
+      await page.getByRole("radio", { name: "Midwest", exact: true }).check();
+      assert.equal(await interest.getAttribute("aria-invalid"), "true");
+      await fill("annualMortgageInterest", 0);
+      assert.equal(await field(nmBill).count(), 0);
+      const saved = await share();
+      assert.equal(saved[nmBill], typed ? Number(typed) : undefined);
+      await page.reload();
+      await settled();
+      await region("West");
+      assert.equal(await field(nmBill).inputValue(), typed);
+      assert.match(await nmBar.getAttribute("aria-label"), typed ? /\$7,691/ : /Coverage gap/);
+      await fits();
+    }
+    for (const transition of ["clear", "move", "rent"]) {
+      await open(link({ ...billOwner, home: "US-KS" }));
+      await topic("Home");
+      await level("Advanced");
+      await fill("annualPropertyBill", 3300);
+      await fill("ksRefundAdvance", 700);
+      await page.fill("#us-wages-1", "oops");
+      await field("ksRefundAdvance").fill(transition === "move" ? "oops" : "800");
+      if (transition === "clear") await field("annualPropertyBill").fill("");
+      if (transition === "move") await page.selectOption("#us-home", "US-NV");
+      if (transition === "rent") await field("tenure").selectOption("renter");
+      assert.equal(await field("ksRefundAdvance").count(), 0);
+      if (transition === "move") await page.selectOption("#us-home", "US-KS");
+      if (transition === "rent") await field("tenure").selectOption("owner");
+      await field("annualPropertyBill").fill("3400");
+      await page.fill("#us-wages-1", "40000");
+      await settled();
+      assert.equal(await field("ksRefundAdvance").inputValue(), "");
+      assert.equal(draft().homeOverrides.annualPropertyBill, 3400);
+      assert.equal(draft().homeOverrides.ksRefundAdvance, undefined);
+    }
+  }
+}
+
+async function pendingMatrix(page, open, owner) {
+  const scenario = structuredClone(owner);
+  delete scenario.seniorResidence;
+  scenario.filingUnit.adults[0].annualQualifyingPension = 5000;
+  scenario.filingUnit.dependents = structuredClone(family.filingUnit.dependents);
+  scenario.filingUnit.dependents[0].age = 0;
+  // Group edits by the controls that can be mounted together. Read the persisted
+  // scenario before returning to the original chart, so stale DOM values cannot pass.
+  for (const [topic, region, entries] of [
+    [
+      "Home",
+      "west",
+      [
+        ["homeValue", "household.homeValue", 260000],
+        ["annualPropertyBill", "homeOverrides.annualPropertyBill", 4100],
+        ["nmComparisonPropertyBill", "nmComparisonPropertyBill", 2300],
+        ["nmPitRcIncome", "filingUnit.nmPitRc.additionalHouseholdIncome", 0],
+      ],
+    ],
+    [
+      "Home",
+      "northeast",
+      [
+        ["maComparisonPropertyBill", "maComparisonPropertyBill", 2500],
+        ["riComparisonPropertyBill", "riComparisonPropertyBill", 2000],
+        ["maWaterSewer", "filingUnit.maWaterSewer", 700],
+        ["riAdditionalMember", "filingUnit.riAdditionalMember", false],
+        ["householdIncomeLine13", "pa1000.householdIncomeLine13", 18000],
+      ],
+    ],
+    [
+      "Household",
+      "west",
+      [
+        ["caRenterEligible", "filingUnit.caRenterEligible", false],
+        ["nmMedical", "filingUnit.nmMedical", 100],
+        ["nmCoveredQuarters-1", "nmCoveredQuarters.adult-1", 3],
+        ["idFoodMonths-1", "filingUnit.adults.0.idFoodMonths", 9],
+        ["idFoodMonths-2", "filingUnit.dependents.0.idFoodMonths", 8],
+        ["hiPresenceMonths-1", "filingUnit.dependents.0.hiPresenceMonths", 5],
+        ["hiGestationPresence-1", "filingUnit.dependents.0.hiGestationPresence", false],
+      ],
+    ],
+    ["Retirement", "west", [["nmPension-1", "filingUnit.adults.0.nmPension", "ordinary"]]],
+    [
+      "Dependent care",
+      "west",
+      [
+        ["nmDays-1-1", "filingUnit.nmPitRc.qualifyingCare.child.0.days", 30],
+        ["nmFee-1-1", "filingUnit.nmPitRc.qualifyingCare.child.0.dailyFee", 15],
+      ],
+    ],
+    ["Driving", "west", [["annualMiles", "household.annualMiles", 100]]],
+  ]) {
+    await open(link(scenario));
+    await page.selectOption("#us-topic", topic);
+    await page.selectOption("#us-level", "Advanced");
+    const triggers = ["region", "destination", "home"];
+    if (topic === "Home") triggers.push("tenure");
+    for (const trigger of triggers) {
+      for (const invalid of [false, true]) {
+        for (const clear of [false, true]) {
+          const name = [topic, region, trigger, invalid ? "invalid wage" : "valid", clear ? "clear" : "enter"].join(
+            " / ",
+          );
+          const saved = await page.evaluate(
+            ({ entries, region, trigger, invalid, clear }) => {
+              function edit(id, value, type = "input") {
+                const el = document.getElementById(`us-${id}`);
+                if (!el || el.disabled) throw new Error(`Cannot edit ${id}`);
+                el.value = String(value);
+                el.dispatchEvent(new Event(type, { bubbles: true }));
+              }
+              const chart = value => document.querySelector(`#us-region-picker [value="${value}"]`).click();
+              chart(region);
+              edit("destination", "US-HI", "change");
+              // Seed a real saved value for clears even after a destructive transition.
+              if (clear) for (const [id, , value] of entries) edit(`topic-${id}`, value);
+              if (invalid) edit("wages-1", "oops");
+              for (const [id, , value] of entries) edit(`topic-${id}`, clear ? "" : value);
+              if (trigger === "region") chart("midwest");
+              if (trigger === "destination") edit("destination", "", "change");
+              if (trigger === "home") edit("home", "US-OH");
+              if (trigger === "tenure") {
+                edit("topic-tenure", "renter");
+                edit("topic-tenure", "owner");
+              }
+              if (invalid) {
+                if (!document.getElementById("copy-link").disabled) throw new Error("Shared an invalid draft");
+                edit("wages-1", "40000");
+              }
+              if (document.getElementById("copy-link").disabled) throw new Error("Still invalid after correction");
+              return JSON.parse(localStorage.getItem("taxcmp-us")).scenario;
+            },
+            { entries, region, trigger, invalid, clear },
+          );
+          for (const [id, path, value] of entries) {
+            const discarded =
+              (trigger === "home" && path.startsWith("homeOverrides.")) ||
+              (trigger === "tenure" && path.endsWith("PropertyBill"));
+            assert.equal(
+              path.split(".").reduce((v, k) => v?.[k], saved),
+              clear || discarded ? undefined : value,
+              `${name} / ${id}`,
+            );
+          }
+          if (trigger === "home") await page.selectOption("#us-home", scenario.home);
+        }
+      }
+    }
+  }
 }
 
 const contexts = topicContextsFor(process.argv.slice(2));

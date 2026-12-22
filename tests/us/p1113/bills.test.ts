@@ -1,0 +1,76 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { defaultUsScenario, readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
+import { changeHome, type UsScenario } from "../../../src/us/contracts/household.ts";
+import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
+import { viewSchema } from "../../../src/us/ui/topics/view.ts";
+
+const view = viewSchema.parse({ topic: "Home", region: "west" });
+function edit(s: UsScenario, entries: Record<string, string>) {
+  applyTopicPending("Home", s, view, new Map(Object.entries(entries)));
+}
+function reload(s: UsScenario) {
+  const saved = readUsDraft(new URLSearchParams(usScenarioHash(s).slice(1)));
+  assert.ok(saved);
+  return saved;
+}
+
+for (const [home, child] of [
+  ["US-WV", "wvSctcTax"],
+  ["US-NJ", "njEmbeddedRelief"],
+  ["US-KS", "ksRefundAdvance"],
+] as const) {
+  for (const transition of ["clear", "move", "rent"]) {
+    test(`${child} follows its bill through ${transition}, even with a pending correction`, () => {
+      let s = changeHome(defaultUsScenario(), home);
+      const offered = () => fieldsFor("Home", s, view).some(f => f.id === child);
+      edit(s, { nmComparisonPropertyBill: "3300" });
+      assert.equal(offered(), false);
+      // Resolve a newly supplied parent before the child in the same batch.
+      edit(s, { [child]: "100", annualPropertyBill: "3300" });
+      assert.equal(offered(), true);
+      assert.equal(reload(s).homeOverrides?.[child], 100);
+      if (transition === "move") s = changeHome(changeHome(s, "US-NV"), home);
+      if (transition === "clear") edit(s, { [child]: "invalid", annualPropertyBill: "" });
+      if (transition === "rent") {
+        edit(s, { [child]: "500", tenure: "renter" });
+        edit(s, { tenure: "owner" });
+      }
+      assert.equal(offered(), false);
+      assert.equal(s.homeOverrides?.[child], undefined);
+      edit(s, { annualPropertyBill: "3400" });
+      const restored = reload(s);
+      assert.equal(restored.homeOverrides?.[child], undefined);
+      assert.equal(restored.nmComparisonPropertyBill, transition === "rent" ? undefined : 3300);
+    });
+  }
+}
+
+test("a zero bill still has a parent binding and an unrelated comparison clear preserves it", () => {
+  const s = changeHome(defaultUsScenario(), "US-KS");
+  edit(s, { annualPropertyBill: "3300", ksRefundAdvance: "700", nmComparisonPropertyBill: "2800" });
+  for (const bill of ["0", "3", "3300"]) {
+    edit(s, { annualPropertyBill: bill, nmComparisonPropertyBill: "" });
+    assert.equal(reload(s).homeOverrides?.ksRefundAdvance, 700);
+  }
+});
+
+test("a saved WV supplement without a home bill never attaches to a later bill", () => {
+  const s = changeHome(defaultUsScenario(), "US-WV");
+  s.homeOverrides = { home: s.home, year: s.year, wvSctcTax: 400, combinedSalesPercent: 5 };
+  s.nmComparisonPropertyBill = 3300;
+  assert.deepEqual(reload(s).homeOverrides, { home: s.home, year: s.year, combinedSalesPercent: 5 });
+});
+
+test("a saved ND owner claim cannot survive removal of its required bill", () => {
+  const s = changeHome(defaultUsScenario(), "US-ND");
+  s.homeOverrides = {
+    home: s.home,
+    year: s.year,
+    annualPropertyBill: 2500,
+    ndPropertyRelief: { tenure: "owner", primaryResidenceApproved: true },
+  };
+  const owner = reload(s);
+  edit(owner, { annualPropertyBill: "" });
+  assert.equal(reload(owner).homeOverrides?.ndPropertyRelief, undefined);
+});

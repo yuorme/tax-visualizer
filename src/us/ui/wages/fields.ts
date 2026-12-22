@@ -164,6 +164,7 @@ export function readFilingUnit(base: FilingUnit): FilingUnit {
   const dependents = Array.from({ length: count }, (_, i) => {
     const n = i + 1;
     return {
+      ...base.dependents[i],
       id: base.dependents[i]?.id ?? newId("dependent", n),
       age: readNumber(`dependent-age-${n}`, `a whole-number age for dependent ${n}`),
       monthsInHome: readNumber(`months-${n}`, `whole months at home for dependent ${n}`),
@@ -174,16 +175,6 @@ export function readFilingUnit(base: FilingUnit): FilingUnit {
       eitcQualifyingChild: input(`eitcQualifyingChild-${n}`).checked,
       childTaxCreditQualifyingChild: input(`childTaxCreditQualifyingChild-${n}`).checked,
       otherDependentCreditEligible: input(`otherDependentCreditEligible-${n}`).checked,
-      ...(base.dependents[i]?.okSalesResident !== undefined && {
-        okSalesResident: base.dependents[i].okSalesResident,
-      }),
-      ...(base.dependents[i]?.neParentOrLegalGuardian !== undefined && {
-        neParentOrLegalGuardian: base.dependents[i].neParentOrLegalGuardian,
-      }),
-      ...(base.dependents[i]?.neQualifyingCareProgram !== undefined && {
-        neQualifyingCareProgram: base.dependents[i].neQualifyingCareProgram,
-      }),
-      ...(base.dependents[i]?.dcChildCare && { dcChildCare: base.dependents[i].dcChildCare }),
     };
   });
   const unit = { ...base, filingStatus, adults, dependents };

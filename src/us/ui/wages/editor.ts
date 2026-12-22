@@ -86,14 +86,17 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
     }
   }
 
-  function update() {
+  // Topic edits advance the working household even when another control
+  // prevents publishing it. Only a successful read below updates the link.
+  function update(edited?: UsScenario) {
     const current = ++generation;
+    if (edited) base = edited;
     const selectedHome = jurisdictionSchema.parse(home.value);
     if (base.home !== selectedHome) {
       base = changeHome(base, selectedHome);
       delete topics.view.region;
     }
-    topics.setHome(base);
+    topics.sync(base);
     const homeRegion = regionOf(base.home);
     const selectedRegion = topics.view.region ?? homeRegion;
     chart.select(selectedRegion, base.year);
@@ -109,7 +112,9 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
       origin.textContent = control.value === "" ? "" : defaults.has(control.name) ? "Default" : "User-entered";
     }
     try {
-      const scenario = topics.read({ ...structuredClone(base), filingUnit: readFilingUnit(base.filingUnit) });
+      const scenario = structuredClone(base);
+      scenario.filingUnit = readFilingUnit(scenario.filingUnit);
+      topics.read(scenario);
       const seeded = Array.from(controls, el => el.name).filter(key => defaults.has(key));
       if (topics.defaultTenure) seeded.push("tenure");
       const view = topics.view;
