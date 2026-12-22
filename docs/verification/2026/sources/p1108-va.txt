@@ -1,0 +1,261 @@
+Title: Tax Relief for Seniors & People with Disabilities
+URL: https://www.fairfaxcounty.gov/budget/sites/budget/files/Assets/documents/budget%20committee%20meeting/2026/nov-24/2026-11-24_Tax-Relief.pdf
+Fetched: 2026-12-21
+SHA-256 of the original: eb6083c052a693a97c3d14e4f7a357c80217dc44da08aa62fd17331e57328bf2
+Publication date modified: 2026-11-20
+PDF pages: all 14
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 14 ---
+
+Fairfax County
+Tax Relief for Seniors and
+People with Disabilities
+Board of Supervisors Budget Policy Committee
+November 24, 2026
+
+--- PDF page 2 of 14 ---
+
+Board of Supervisors Budget Guidance
+The Board of Supervisors has enhanced the County’s Senior Real
+Estate Tax Relief program in recent years to provide broader and more
+meaningful relief to fixed-income homeowners facing rising property
+assessments. As part of next year’s budget development, staff should
+conduct a comparative analysis of similar programs in other local
+jurisdictions and an analysis of utilization rates and participation trends
+under the expanded relief tiers, as well as the relatively newer tax
+deferral program, to inform future adjustments and ensure these tools
+are effectively reaching intended beneficiaries while managing the
+fiscal impact on the General Fund.
+November 24, 2026 2Tax Relief
+
+--- PDF page 3 of 14 ---
+
+Agenda
+▪ Current Real Estate Tax Relief Program
+▪ Programs in other Jurisdictions
+▪ Growth in Disabled Veterans Exemption Program
+▪ Implementation Considerations
+▪ Discussion
+November 24, 2026 Tax Relief 3
+
+--- PDF page 4 of 14 ---
+
+Current Real Estate Tax Relief Program Limits
+▪ The limits exclude the value of the primary home and up to five acres of land.
+▪ Capped at 125% of the mean assessed home value ($1,037,369 for tax year 2026)
+November 24, 2026 Tax Relief 4
+Percentage of
+Relief Gross Income Limits Net Worth Limit
+100% $60,000 or less $400,000
+75% $60,001 - $70,000 $400,000
+50% $70,001 - $80,000 $400,000
+25% $80,001 - $90,000 $400,000
+Tax Deferral $0 - $100,000 $500,000
+
+--- PDF page 5 of 14 ---
+
+November 24, 2026 Tax Relief 5
+FY 2025 Real Estate Tax Relief Program Participants
+Real Estate Tax Relief Gross Income Net Worth
+% of Relief Approved Mean Mean
+100% 5,917 $35,015 $106,729
+75% 718 $64,579 $144,612
+50% 523 $74,429 $143,324
+25% 334 $84,482 $155,965
+Tax Deferral 6 $53,049 $198,000
+▪ Qualified applicants may apply for current year and one year prior.
+
+--- PDF page 6 of 14 ---
+
+Real Estate Tax Relief Program Growth - Participants
+November 24, 2026 Tax Relief 6
+Percentage of
+Relief FY 2021 FY 2022 FY 2023* FY 2024** FY 2025 FY 2026***
+100% 4,967 5,109 6,059 5,875 5,917 5,668
+75% N/A N/A N/A 669 718 696
+50% 849 821 1,003 476 523 545
+25% 534 534 216 307 334 324
+Total 6,350 6,464 7,278 7,327 7,492 7,233
+* Phase 1 of Real Estate Tax Relief changes began in FY 2023.
+** Phase 2 of Real Estate Tax Relief changes began in FY 2024.
+*** Applicants can apply until December 31, 2026, for FY 2026 relief.
+
+--- PDF page 7 of 14 ---
+
+Real Estate Tax Relief Program Growth
+November 24, 2026 Tax Relief 7
+Percentage
+of Relief FY 2021 FY 2022 FY 2023* FY 2024** FY 2025 FY 2026
+100% $24.2m $25.8m $32.8m $33.0m $34.9m $35.2m
+75% N/A N/A N/A $2.9m $3.2m $3.3m
+50% $2.2m $2.2m $2.9m $1.4m $1.6m $1.8m
+25% $715k $719k $348k $455k $505k $532k
+Total $27.1m $28.7m $36m $37.8m $40.2m $40.8m
+Tax Deferral NA NA NA $20.0k $33.8k $22.7k
+* Phase 1 of Real Estate Tax Relief changes began in FY 2023.
+** Phase 2 of Real Estate Tax Relief changes began in FY 2024.
+
+--- PDF page 8 of 14 ---
+
+Income Distribution of Tax Relief Applicants
+November 24, 2026 Tax Relief 8
+Household Income Number of
+Households
+Average
+Income
+$0 - $20,000 1,205 $12,258
+$20,001 - $40,000 2,632 $30,470
+$40,001 - $50,000 1,281 $44,887
+$50,001 - $60,000 1,170 $54,774
+$60,001 - $70,000 847 $64,653
+$70,001 - $80,000 629 $74,550
+$80,001 - $90,000 402 $84,551
+$90,001 - Above 315 $128,151
+1,205
+14%
+2,632
+31%
+1,281
+15%
+1,170
+14%
+847
+10%
+629
+7% 402
+5% 315
+4%
+Household Income
+2024
+$0 - $20,000 $20,001 - $40,000 $40,001 - $50,000
+$50,001 - $60,000 $60,001 - $70,000 $70,001 - $80,000
+$80,001 - $90,000 $90,001 - Above
+
+--- PDF page 9 of 14 ---
+
+Asset Distribution of Tax Relief Applicants
+November 24, 2026 Tax Relief 9
+Household Assets Number of
+Households
+Average
+Assets
+$0 - $100,000 4,835 $32,036
+$100,001 - $200,000 1,538 $146,034
+$200,001 - $300,000 1,172 $249,659
+$300,001 - $400,000 800 $343,423
+$400,001 - Above 135 $604,466
+4,835
+57%
+1,538
+18%
+1,172
+14%
+800
+9%
+135
+2%
+Household Assets
+2024
+$0 - $100,000 $100,001 - $200,000 $200,001 - $300,000
+$300,001 - $400,000 $400,001 - Above
+
+--- PDF page 10 of 14 ---
+
+Tax Relief Programs in Northern Virginia
+November 24, 2026 Tax Relief 10
+Locality
+2026
+Average
+Assessment
+Taxes
+Relieved
+% of Total
+RE Tax
+Base
+Maximum
+Income Limits
+Maximum
+Net Worth
+Limit
+Deferral
+Alexandria $758K $3.2M 0.5% $100,000 $430,000 Yes
+Arlington $883K $5.0M 0.5% $112,187 $515,200 Yes
+Fairfax City $726K $1.4M 1.5% $90,000 $440,000 No
+Fairfax County $830K $43.7M 1.1% $90,000 $400,000 Yes
+Falls Church $1.211M $354K 0.5% $90,000 $500,000 Yes
+Loudoun $798K $8.7M 0.6% $87,000* $1.028M* No
+Manassas $487K $950K 1.1% $60,000 $340,000 Yes
+Prince William $591K $15.1M 1.3% $123,903 $400,000 No
+* Loudoun County has a sliding income and asset limit.
+
+--- PDF page 11 of 14 ---
+
+FY 2026 Tax Deferral Program Limits and Participants
+November 24, 2026 Tax Relief 11
+Locality Number of
+Participants
+Max. Income
+Limits
+Max. Net
+Worth Limit
+Deferred
+Interest
+Alexandria 2 $120,000 $430,000 5%
+Arlington 22 $139,551 $695,519 0%
+Fairfax County 5 $100,000 $500,000 8%*
+Falls Church 5 $175,000 $800,000 0%
+Manassas 18 $60,000 $340,000 8%
+* Fairfax County deferred taxes are subject to annual compounding interest at the rate of the prime rate set by the Wall
+Street Journal (currently 7.00%) plus 1.00% per year (not to exceed 8.00%)
+
+--- PDF page 12 of 14 ---
+
+Disabled Veteran Exemption Program Growth
+November 24, 2026 Tax Relief 12
+Fiscal Year Real Estate
+Participants
+Fiscal
+Impact
+Percent
+Growth
+FY 2019 1,694 $10.6m -
+FY 2020 2,138 $13.8m 29.99%
+FY 2021 2,652 $17.7m 28.71%
+FY 2022 3,288 $22.8m 28.99%
+FY 2023 4,139 $31.2m 36.74%
+FY 2024 5,044 $41.2m 31.83%
+FY 2025 6,011 $52.2m 26.89%
+FY 2026 6,940 $65.4m 25.16%
+$-
+$20
+$40
+$60
+$80
+$100
+$120
+Millions
+Exempted Taxes and Anticipated Growth
+
+--- PDF page 13 of 14 ---
+
+Timeline for Implementing Potential Program Changes
+▪ Program runs on a calendar year basis, instead of fiscal year.
+▪ To allow for sufficient time, decisions need to be made a year ahead.
+▪ For instance, decisions impacting FY 2029 revenues need to be made during the FY 2028
+budget process and adopted by July, with a January 2028 effective date.
+▪ Any program changes would not be in time to impact FY 2028 revenues, but
+rather FY 2029.
+▪ Additional administrative resources required: for every 500 applicants, one
+additional staff person.
+▪ To allow for sufficient time to fill and train, resources would be needed as part of
+FY 2028 budget process.
+▪ IT cost estimates and system lead time dependent on program changes.
+November 24, 2026 Tax Relief 13
+
+--- PDF page 14 of 14 ---
+
+November 24, 2026 Tax Relief 14
+Thank you!
+Questions/Discussion

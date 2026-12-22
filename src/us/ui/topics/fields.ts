@@ -11,7 +11,7 @@ import {
 import type { ResolvedInput } from "../../contracts/values.ts";
 import { regions } from "../../data/load.ts";
 import { assumedSeniorResidence, ownerDescription, seniorResidenceExample } from "../../data/senior-residences.ts";
-import { resolveNhHomesteadRelief } from "../../engine/defaults/resolve.ts";
+import { resolveNhHomesteadRelief, usesNortheastLaunchClaims } from "../../engine/defaults/resolve.ts";
 import { section24Dependent } from "../../engine/state/credits/shared.ts";
 import { decimalSum } from "../../engine/wage-arithmetic.ts";
 import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
@@ -931,7 +931,7 @@ export function fieldsFor(
     }
     shared("annualCharitableGifts", "Annual charitable gifts (USD)");
     shared("annualUnreimbursedMedical", "Annual unreimbursed medical expenses (USD)");
-    if (s.home === "US-CA" || view.destination === "US-CA")
+    if (showsState(s.home, view, "US-CA"))
       choice(
         "caRenterEligible",
         "California renter’s credit housing requirements met",
@@ -1287,9 +1287,10 @@ export function fieldsFor(
       s.home === "US-MT"
         ? ` When the possible yearly totals are within $${materiality.annualTaxUsd}, assume zero refundable credit receipts on Schedule 2EC.`
         : "";
-    for (const { state, key: id, hint } of comparisonBills) {
+    for (const bill of comparisonBills) {
+      const { state, key: id, hint } = bill;
       if (!showsComparisonBill(s, view, state)) continue;
-      const label = `${state.slice(3)} final annual property tax bill (USD)`;
+      const label = "label" in bill ? bill.label : `${state.slice(3)} final annual property tax bill (USD)`;
       fields.push({
         id,
         label,
@@ -2021,7 +2022,7 @@ export function fieldsFor(
           "Enter the taxable railroad equivalent benefits left for line 43 after the Social Security adjustment. Exclude line 5b pensions.",
         );
     }
-    if (includes("US-RI")) {
+    if (showsState(s.home, view, "US-RI")) {
       choice(
         "riPropertyClaim",
         "Rhode Island property relief",
@@ -2054,7 +2055,7 @@ export function fieldsFor(
         "riAdditionalMember",
         "Other RI-1040H household members",
         unit.riAdditionalMember?.toString(),
-        s.seniorResidence ? "No" : "Unknown",
+        usesNortheastLaunchClaims(s, "US-RI") ? "No" : "Unknown",
         yesNo,
         v => setOptional(unit, "riAdditionalMember", v === "" ? undefined : v === "true"),
         "Did anyone outside this return share your household during the year, even with no income? Exclude contracted tenants and boarders. We count both spouses and listed dependents with at least one whole month at home.",
@@ -2088,7 +2089,7 @@ export function fieldsFor(
         undefined,
         v => setOptional(unit, key, v),
         owner
-          ? "Enter line 2 after ownership and aid adjustments, including the land rent equivalent. Leave blank to use the full property bill plus the qualifying land rent equivalent."
+          ? "Enter line 2 for your home and up to one acre after ownership and aid adjustments, including the land rent equivalent. Leave blank to use the full property bill plus the qualifying land rent equivalent."
           : "Enter only your household’s share after public assistance. Exclude furnishings and utilities. Blank with an eligible claim confirms the full entered payment.",
       );
     }
@@ -2113,7 +2114,7 @@ export function fieldsFor(
         "Either spouse must have a 100% permanent and total VA disability rating. This can double the fairness credit up to property tax or qualifying rent equivalent.",
       );
     }
-    if (includes("US-MA") && adults.some(a => outsideWorkingAgeCoverage({ age: a.age }))) {
+    if (showsState(s.home, view, "US-MA") && adults.some(a => outsideWorkingAgeCoverage({ age: a.age }))) {
       numeric(
         "maAdditionalIncome",
         "Other Massachusetts Schedule CB income (USD)",
@@ -2951,7 +2952,7 @@ export function fieldsFor(
           "Enter the portion of this pension paid to an annuitant’s survivor by DC or the federal government. Exclude Social Security. Enter zero for a fully taxable ordinary pension. Leave unclassified for other special pensions.",
         );
       }
-      if ((s.home === "US-ID" || view.destination === "US-ID") && (!pension || adult.idPension === "railroad"))
+      if (showsState(s.home, view, "US-ID") && (!pension || adult.idPension === "railroad"))
         numeric(
           `idRailroadNet-${n}`,
           `Earner ${n} Idaho railroad distribution (USD)`,
@@ -2961,7 +2962,7 @@ export function fieldsFor(
           v => setOptional(adult, "idRailroadNet", v),
           "Form 39R line 8b uses RRB-1099-R Box 7 minus repayments in Box 8. Enter the taxable portion as a railroad pension. Exclude RRB-1099 Box 5.",
         );
-      if ((s.home === "US-ID" || view.destination === "US-ID") && adult.idPension === "railroad" && pension)
+      if (showsState(s.home, view, "US-ID") && adult.idPension === "railroad" && pension)
         numeric(
           `idRailroadDisabilityWages-${n}`,
           `Earner ${n} Idaho railroad disability on Form 1040 line 1h (USD)`,

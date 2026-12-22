@@ -1,0 +1,152 @@
+Title: Commonly Asked Questions
+URL: https://finance.delaware.gov/senior-relief/commonly-asked-questions/
+Fetched: 2026-12-21
+SHA-256 of the original: 42ab600f7a51b7c6f9048742f6e121a4f59a33c92bc3a62d203ec34346fa0317
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Skip to main content
+VisitDelaware.gov
+
+- [image: Department of Finance Home]
+- About
+- Services
+- Investor Information
+- Reports
+- Contact
+
+Department of
+Finance
+
+# Commonly Asked Questions
+
+- Home
+- Senior School Property Tax Relief
+- Commonly Asked Questions
+
+Listen
+
+## How the Program Works:
+
+Who qualifies for the new Senior School property Tax Credit
+
+If you are 65 or over, you make take the credit against regular school property taxes assessed on your primary residence.
+
+Note: Taxpayers must pay their property tax bill in full by the end of each tax year in order to qualify for this credit for the subsequent property tax year.
+
+How do I receive my credit?
+
+You must complete an application for the credit and submit it to the county in which you reside. You can access a copy of the Senior School Property Tax Credit application here. (PDF format — 12KB)
+
+How will I receive my credit next year, and in the years to follow?
+
+The amount of the credit will be deducted from your property tax bill before it is mailed to you by the County.
+
+Will I have to complete an application for the Senior School Property Tax Credit each year?
+
+No. Once you qualify for the program, you do not need to re-apply each year. However, if you move, please contact your county property tax office for instructions on how to ensure that you will continue to receive the credit at your new residence – you may be asked to complete a new application at that time.
+
+## Married Taxpayers:
+
+What if I am married and over 65, but my spouse is not yet 65 years old?
+
+If you and your spouse own the property as tenants by the entirety, the property is treated as if wholly owned by each spouse for the purposes of this credit. However, no more than one credit per property may be granted in any one year.
+
+EXAMPLE 1: John and Jane Doe are married and jointly own their home. Jane is 66, but John is only 63. Jane may apply for the senior property tax credit without prorating the credit amount between she and John, even though they own the property jointly and John is not yet 65.
+
+EXAMPLE 2: Harry and Sam Smith are married and both over 65. They are joint owners of their home. Harry and Sam may apply for the credit, but only one credit may be awarded for their home in any one year.
+
+Do we have to submit separate applications for Married Taxpayers?
+
+No. If only one spouse is 65 or over, this spouse should complete the primary section of the application. Personal information for the spouse who is not yet 65 should recorded in the “co-owner” portion of the application.
+
+## Unmarried Taxpayers:
+
+What if I am 65 and co-own my home with another individual who is also 65, but am not married to that person?
+
+The law does not prevent more than one person from claiming a credit for the same property (provided they meet all established qualification criteria). However, no more than one full credit may be taken per property. Your share of the credit is determined by your ownership interest in the property.
+
+EXAMPLE: Ethel O’Brien and Marvin Jones are co-owners of a home that they both occupy. Marvin is 66 and Ethel is 65. Marvin qualifies and may apply for the credit. However, the value of the credit for each person is reduced to reflect the fact that the property is co-owned and only one credit may be taken per property.
+
+Do we have to submit separate applications Unmarried taxpayers?
+
+Yes. Each co-owner should submit an application that contains their personal information in the primary section of the application and their co-owner(s) personal information in the co-owner section of the application.
+
+(See discussion under “Married Taxpayers” section for an explanation of the primary and co-owner section of the application.)
+
+[image: Department of Finance logo]
+
+- About Finance
+- Secretary of Finance
+- Contact Information
+- Newsroom
+- Frequently Asked Questions
+- Helpful Links
+- VFS Revolving Loan Fund Payments
+
+- Financial Reports
+- Investor Information
+- Revenue Forecast
+- State Tax Appeal Board
+- Tax Reports
+- Delaware Transparency
+- Unclaimed Property
+
+- Delaware Lottery
+- State Checkbook
+- Business License Renewal
+- Check Tax Refund
+- Estimated Tax Filing
+- Gross Receipts Tax
+- FOIA Requests
+
+Show state footer menu
+
+## Delaware's Government
+
+Delaware's Governor
+State Directory
+Elected Officials
+General Assembly
+Delaware Courts
+State Employees
+Cities & Towns
+Delaware State Code
+State Regulations
+Business First Steps
+
+Phone Directory
+Locations Directory
+Public Meetings
+Voting & Elections
+Transparency
+Choose Health DE
+Tax Center
+Personal Income Tax
+Privacy Policy
+Weather & Travel
+
+Contact Us
+Corporations
+Franchise Tax
+Gross Receipts Tax
+Withholding Tax
+Guides to Services
+Help Center
+Mobile Apps
+E-mail / Text Alerts
+Social Media
+
+[image: State Seal of Delaware]
+Facebook page for Delaware.gov (opens in a new window)
+X (formerly Twitter) page for Delaware.gov (opens in a new window)
+Flickr page for Delaware.gov (opens in a new window)
+YouTube page for Delaware.gov (opens in a new window)
+Instagram page for Delaware.gov (opens in a new window)
+Make Text Size Smaler Reset Text Size Make Text Size Bigger
+[image: Built by the Government Information Center (GIC)]
+
+Built by the Government Information Center
+©MMXXVI Delaware.gov
+
+Hide state footer menu
