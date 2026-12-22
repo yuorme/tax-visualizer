@@ -30,6 +30,7 @@ import {
   type Evidence,
   evidenceSchema,
   readEvidence,
+  reviewedCaptures,
   statesDir,
   withFacts,
 } from "../../../scripts/us/acceptance/scope.ts";
@@ -141,7 +142,7 @@ for (const state of submitted()) {
     for (const { id } of result.runs) check(id);
     const detail = summary(result);
     assert.equal(detail.pass, 30, JSON.stringify(detail));
-    const editorHold = state === "OR" || state === "NM";
+    const editorHold = state === "OR" || state === "NM" || state === "OK";
     assert.equal(detail.otherBlockers, editorHold ? 1 : 0, JSON.stringify(result.status.blockers));
     if (state === "OR") assert.ok(result.status.blockers.some(b => b.path === "orWbfHours" && b.issues.includes(906)));
     assert.equal(result.passing, true, state);
@@ -273,26 +274,44 @@ test("OR annual hours from the editor reproduce flat reporting on both returns w
   verify();
 });
 
-test("PA retains the four raw Philadelphia refund differences that block the guard replay (#909)", () => {
-  const root = path.resolve(import.meta.dirname, "pending");
-  const evidence = readEvidence("PA", root);
-  const result = preview("PA", ctx, root);
+test("PA preserves the four raw Philadelphia differences and requires the corrected refunds (#909)", () => {
+  const evidence = readEvidence("PA");
+  const { result, raw, check, verify } = guardedPreview("PA", ctx);
   const detail = summary(result);
   assert.equal(result.digest, "609c7f696607193635d30e3c20a82a0a72523fc6fe032d59efdfdd2e739a7bb3");
   assert.deepEqual([detail.cases, detail.pass, detail.rawMismatch, detail.otherBlockers], [30, 30, 10, 0]);
-  assert.equal(detail.publication, "withheld");
+  assert.equal(detail.publication, "published");
+  assert.equal(
+    reviewedCaptures.PA.review,
+    "https://github.com/yuorme/tax-visualizer/issues/909#issuecomment-7932056471",
+  );
   assert.equal(detail.worst?.id, "PA/mfj-senior-working/owner");
   guardCell("PA/mfj-senior-working/owner/worst", required(detail.worst).delta, 3.5002);
   guardViews(ctx, result);
   const { tables, runs } = result;
-  const blocked = [];
+  const petitions = [];
   let seniors = 0;
   for (const sample of launchCases(new Set(["PA"]), ctx.launch, ctx.data, true)) {
     const { profile, tenure } = sample.input;
     const id = `PA/${profile}/${tenure}`;
+    check(id);
     guardInput(sample, required(tables.oracle.get(id)));
     const row = required(tables.supplement.get(id));
     const run = required(runs.find(r => r.id === id));
+    if (profile === "single" && tenure === "owner") {
+      // A submitted PA worksheet must still carry each zero award even if
+      // someone removes both declarations used to identify a standalone check.
+      const sheet = { ...required(tables.hand.get(id)), ptrr: "" };
+      const undeclared: Evidence = { ...evidence, coverage: [], probes: [] };
+      for (const [hand, manifest] of [
+        [new Map([[id, sheet]]), evidence],
+        [new Map(tables.hand).set(id, sheet), undeclared],
+      ] as const) {
+        const missing = scoreCase(sample, { ...tables, hand }, manifest);
+        assert.ok(missing.lineFailures?.includes("ptrr"));
+        assert.equal(acceptsRun(missing), false);
+      }
+    }
     const cell = (field: string) => {
       assert.match(row[field], /^-?\d+\.\d{4}$/, `${id}/${field}`);
       return Number(row[field]);
@@ -321,13 +340,21 @@ test("PA retains the four raw Philadelphia refund differences that block the gua
     const replay = () => scoreCase(sample, tables, { ...evidence, findings: [] });
     if (refund) {
       assert.throws(replay, { message: `${id} PA local refund` });
-      blocked.push(id);
+      const control = required(raw.find(r => r.id === id));
+      assert.equal(acceptsRun(control), false, id);
+      assert.equal(acceptsRun(run), true, id);
+      const shifted = { ...required(tables.hand.get(id)), "review-philadelphia": (refund + 0.0001).toFixed(4) };
+      assert.throws(() => scoreCase(sample, { ...tables, hand: new Map(tables.hand).set(id, shifted) }, evidence), {
+        message: `${id} PA local refund`,
+      });
+      petitions.push(id);
     } else {
       assert.deepEqual(replay().statewide, run.rawStatewide, id);
     }
   }
-  assert.equal(blocked.length, 4);
+  assert.equal(petitions.length, 4);
   assert.equal(seniors, 8);
+  verify();
 });
 
 test("preview a pass, missing worksheets, substituted county and incomplete case without publication writes", () => {

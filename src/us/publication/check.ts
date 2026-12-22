@@ -3,7 +3,7 @@
 // entry offered at home reaches the estimate with its exact value, and the launch acceptance comparisons exist.
 // Pure apart from the optional clock: callers pass the year's data and the launch profiles.
 import { ZodError } from "zod";
-import { parseScenario, type UsScenario } from "../contracts/household.ts";
+import { outsideWorkingAgeCoverage, parseScenario, type UsScenario } from "../contracts/household.ts";
 import { type CoverageGap, type Jurisdiction, taxYearSchema } from "../contracts/values.ts";
 import type {
   PublicationBlocker,
@@ -353,6 +353,19 @@ export function checkJurisdiction(
     context: Omit<ResultContext, "sources" | "refundSources">,
   ) {
     runs.push({ ...label, home: scenario.home });
+    // Form 994 sets an example net bill. Only the home editor accepts an actual Oklahoma bill.
+    if (
+      jurisdiction === "US-OK" &&
+      scenario.home !== jurisdiction &&
+      scenario.tenure === "owner" &&
+      scenario.filingUnit.adults.some(outsideWorkingAgeCoverage)
+    )
+      findings.push({
+        ...label,
+        check: "editable-inputs",
+        path: "annualPropertyBill",
+        reason: "Senior owners cannot enter the final Oklahoma property bill in a comparison column (#696).",
+      });
     // The launch preset weights county relief. Working-age owners cannot enter their actual county.
     if (
       jurisdiction === "US-NM" &&
