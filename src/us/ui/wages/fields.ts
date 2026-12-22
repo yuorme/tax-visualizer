@@ -166,7 +166,7 @@ export function readFilingUnit(base: FilingUnit, retired: Set<string>) {
     try {
       return readNumber(key, name);
     } catch (error) {
-      if (previous === undefined || !(error instanceof Error)) throw error;
+      if (!(error instanceof Error)) throw error;
       invalid ??= error;
       return previous;
     }
@@ -182,21 +182,34 @@ export function readFilingUnit(base: FilingUnit, retired: Set<string>) {
   }
   const adults = Array.from({ length: filingStatus === "married-filing-jointly" ? 2 : 1 }, (_, i) => {
     const n = i + 1;
+    const grossAnnualWages = read(`wages-${n}`, `annual wages for earner ${n}`, base.adults[i]?.grossAnnualWages);
+    const age = read(`age-${n}`, `a whole-number age for earner ${n}`, base.adults[i]?.age);
+    if (grossAnnualWages === undefined || age === undefined) throw invalid;
     return {
       ...base.adults[i],
       id: base.adults[i]?.id ?? newId("adult", n),
-      grossAnnualWages: read(`wages-${n}`, `annual wages for earner ${n}`, base.adults[i]?.grossAnnualWages),
-      age: read(`age-${n}`, `a whole-number age for earner ${n}`, base.adults[i]?.age),
+      grossAnnualWages,
+      age,
       eligibleSsn: input(`ssn-${n}`).checked,
     };
   });
-  const dependents = Array.from({ length: count }, (_, i) => {
+  const dependents: Dependent[] = [];
+  for (let i = 0; i < count; i++) {
     const n = i + 1;
-    return {
+    const age = read(`dependent-age-${n}`, `a whole-number age for dependent ${n}`, base.dependents[i]?.age);
+    const monthsInHome = read(
+      `months-${n}`,
+      `whole months at home for dependent ${n}`,
+      base.dependents[i]?.monthsInHome,
+    );
+    // A new row has no fallback. Keep the completed roster prefix so later
+    // controls never inherit its index, and retain the adult edits for reload.
+    if (age === undefined || monthsInHome === undefined) break;
+    dependents.push({
       ...base.dependents[i],
       id: base.dependents[i]?.id ?? newId("dependent", n),
-      age: read(`dependent-age-${n}`, `a whole-number age for dependent ${n}`, base.dependents[i]?.age),
-      monthsInHome: read(`months-${n}`, `whole months at home for dependent ${n}`, base.dependents[i]?.monthsInHome),
+      age,
+      monthsInHome,
       relationship: dependentSchema.relationship.parse($<HTMLSelectElement>(`us-relationship-${n}`).value),
       eligibleSsn: input(`eligibleSsn-${n}`).checked,
       fullTimeStudent: input(`fullTimeStudent-${n}`).checked,
@@ -204,8 +217,8 @@ export function readFilingUnit(base: FilingUnit, retired: Set<string>) {
       eitcQualifyingChild: input(`eitcQualifyingChild-${n}`).checked,
       childTaxCreditQualifyingChild: input(`childTaxCreditQualifyingChild-${n}`).checked,
       otherDependentCreditEligible: input(`otherDependentCreditEligible-${n}`).checked,
-    };
-  });
+    });
+  }
   const unit = { ...base, filingStatus, adults, dependents };
   if (filingStatus !== base.filingStatus) delete unit.caRenterEligible;
   if (!adults.some(a => a.id === unit.defaultPremiumPayerId)) delete unit.defaultPremiumPayerId;

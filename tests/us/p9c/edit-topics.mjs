@@ -1378,7 +1378,7 @@ async function exercise(page) {
   // #1113 Commit edits made on the West chart even if validation finishes in the Midwest.
   if (page.viewportSize().width === 375) {
     await pendingMatrix(page, open, launch);
-    await correctionMatrix(page, open, { ...billOwner, filingUnit: launch.filingUnit });
+    await correctionMatrix(page, open, { ...billOwner, filingUnit: launch.filingUnit }, share);
     for (const [before, typed] of [
       [undefined, "2300"],
       [3300, "2300"],
@@ -1436,7 +1436,7 @@ async function exercise(page) {
 }
 
 // Exercise each sequence independently so a stale URL or a still-mounted input cannot mask a lost edit.
-async function correctionMatrix(page, open, owner) {
+async function correctionMatrix(page, open, owner, share) {
   const field = id => page.locator(`#us-topic-${id}`);
   const wages = page.locator("#us-wages-1");
   const edit = (id, value) => complete(field(id), value);
@@ -1600,6 +1600,100 @@ async function correctionMatrix(page, open, owner) {
       },
     ],
   ];
+  async function verifyRecovery(check, total, reloadFirst = false) {
+    if (!reloadFirst) check(await share());
+    await page.reload();
+    await ready();
+    check(saved());
+    await page.goto("about:blank");
+    await page.goBack();
+    await ready();
+    check(saved());
+    if (reloadFirst) check(await share());
+    await chart("West");
+    await ready();
+    const bar = page.locator('#us-region-plot [aria-label^="NM ·"]');
+    const label = await bar.getAttribute("aria-label");
+    assert.ok(label.includes(total), label);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  const care = structuredClone(owner);
+  care[bill] = 0;
+  care.filingUnit.filingStatus = "head-of-household";
+  Object.assign(care.filingUnit.adults[0], { age: 40, grossAnnualWages: 25000 });
+  care.filingUnit.dependents = [{ ...family.filingUnit.dependents[0], age: 14 }];
+  const second = { days: 10, dailyFee: 8 };
+  care.filingUnit.nmPitRc = {
+    additionalHouseholdIncome: 0,
+    qualifyingCare: { child: [{ days: 300, dailyFee: 1 }, second] },
+  };
+  cases.push([
+    "decline rejected PIT-CG claim",
+    async () => {
+      for (const daysFirst of [true, false]) {
+        await start(care, "Dependent care");
+        if (daysFirst) await edit("nmDays-1-1", 360);
+        await edit("nmFee-1-1", 2);
+        if (!daysFirst) await edit("nmDays-1-1", 360);
+        assert.match(await page.textContent("#us-form-error"), /only once/);
+        await field("nmCareClaim").selectOption("none");
+        assert.equal(await field("nmCareClaim").inputValue(), "none");
+        await chart("Midwest");
+        await verifyRecovery(s => assert.deepEqual(s.filingUnit.nmPitRc.qualifyingCare, {}), "-$5,849");
+        assert.equal(await field("nmCareClaim").inputValue(), "none");
+      }
+    },
+  ]);
+  for (const clear of [false, true]) {
+    cases.push([
+      `unfinished PIT-CG sibling / ${clear ? "clear" : "edit"}`,
+      async () => {
+        for (const unfinishedFirst of [true, false]) {
+          await start(care, "Dependent care");
+          if (unfinishedFirst) await edit("nmDays-1-3", 5);
+          if (clear)
+            await field("nmDays-1-1")
+              .locator("..")
+              .getByRole("button", { name: /^Clear / })
+              .click();
+          else await edit("nmDays-1-1", 20);
+          const last = clear ? 2 : 3;
+          if (!unfinishedFirst) await edit(`nmDays-1-${last}`, 5);
+          assert.equal(await page.isDisabled("#copy-link"), true);
+          assert.equal(await field(`nmDays-1-${last}`).inputValue(), "5");
+          await chart("Midwest");
+          const expected = clear ? [second] : [{ days: 20, dailyFee: 1 }, second];
+          const check = s => assert.deepEqual(s.filingUnit.nmPitRc.qualifyingCare.child, expected);
+          check(saved());
+          await verifyRecovery(check, clear ? "-$5,881" : "-$5,889");
+        }
+      },
+    ]);
+  }
+  cases.push([
+    "unfinished new dependent preserves wages and bill",
+    async () => {
+      for (const childFirst of [true, false]) {
+        await start(previous);
+        if (childFirst) await complete(page.locator("#us-count"), 1);
+        await complete(wages, 50000);
+        if (!childFirst) await complete(page.locator("#us-count"), 1);
+        await edit(bill, 2300);
+        await chart("Midwest");
+        assert.equal(await page.isDisabled("#copy-link"), true);
+        assert.equal(saved()[bill], 3300);
+        await verifyRecovery(
+          s => {
+            assert.equal(s.filingUnit.adults[0].grossAnnualWages, 50000);
+            assert.equal(s[bill], 2300);
+            assert.deepEqual(s.filingUnit.dependents, []);
+          },
+          "$10,086",
+          true,
+        );
+      }
+    },
+  ]);
   for (const [home, key] of [
     ["US-MA", "maEligiblePropertyTax"],
     ["US-ME", "meDeferredTax"],

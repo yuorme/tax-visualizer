@@ -316,6 +316,9 @@ function pitCgRecipients(unit: UsScenario["filingUnit"]) {
     }));
 }
 
+const pitCgPair = (child: number, row: number) => [`nmDays-${child}-${row}`, `nmFee-${child}-${row}`];
+const pitCgField = /^nm(?:Days|Fee)-(\d+)-(\d+)$/;
+
 // Validate the pair together so the first edit never commits a made-up daily fee or day count.
 function applyPitCg(s: UsScenario, pending: ReadonlyMap<string, string>) {
   const unit = s.filingUnit;
@@ -323,8 +326,7 @@ function applyPitCg(s: UsScenario, pending: ReadonlyMap<string, string>) {
     const next = [];
     let changed = false;
     for (let i = 0; i <= rows.length; i++) {
-      const daysId = `nmDays-${n}-${i + 1}`,
-        feeId = `nmFee-${n}-${i + 1}`;
+      const [daysId, feeId] = pitCgPair(n, i + 1);
       if (!pending.has(daysId) && !pending.has(feeId)) {
         if (rows[i]) next.push(rows[i]);
         continue;
@@ -349,6 +351,36 @@ function applyPitCg(s: UsScenario, pending: ReadonlyMap<string, string>) {
     if (next.length) claim[id] = next;
     else delete claim[id];
   }
+}
+
+// Try the edited statement first. A reduction can make a previously rejected
+// statement fit the annual limit, even if a third statement is still incomplete.
+function stagePitCg(s: UsScenario, pending: Map<string, string>, child: number, row: number) {
+  const next = structuredClone(s);
+  const { id, rows } = pitCgRecipients(s.filingUnit)[child - 1];
+  function tryRow(from: number, to = from) {
+    const pair = pitCgPair(child, to);
+    const edits = new Map<string, string>();
+    for (const [index, key] of pitCgPair(child, from).entries()) {
+      const value = pending.get(key);
+      if (value !== undefined) edits.set(pair[index], value);
+      pending.delete(key);
+    }
+    if (!edits.size) return;
+    try {
+      // applyPitCg validates this child's total before replacing any rows.
+      applyPitCg(next, edits);
+    } catch (error) {
+      if (!(error instanceof FieldError)) throw error;
+      for (const [key, value] of edits) pending.set(key, value);
+    }
+  }
+  tryRow(row);
+  // The saved list compacts on clear. Move drafts with their statements,
+  // including the unfinished row after the last saved pair.
+  const cleared = (next.filingUnit.nmPitRc?.qualifyingCare?.[id]?.length ?? 0) < rows.length;
+  for (let i = 1; pending.size && i <= rows.length + 1; i++) if (i !== row) tryRow(i, cleared && i > row ? i - 1 : i);
+  return next;
 }
 
 export function showsState(home: UsScenario["home"], view: TopicView, state: UsScenario["home"]) {
@@ -666,13 +698,8 @@ export function fieldsFor(
             },
             "Enter the custodial child’s age on December 31 for PIT-CG column B.",
           );
-        // All rows for this child share the annual day limit. Clear only one pair.
-        const editGroup = Array.from({ length: rows.length + 1 }, (_, i) => [
-          `nmDays-${n}-${i + 1}`,
-          `nmFee-${n}-${i + 1}`,
-        ]).flat();
         for (let i = 0; i <= rows.length; i++) {
-          const pair = [`nmDays-${n}-${i + 1}`, `nmFee-${n}-${i + 1}`];
+          const pair = pitCgPair(n, i + 1);
           for (const [index, name] of ["Qualifying days", "Net daily fee (USD)"].entries()) {
             const entry = String((index ? rows[i]?.dailyFee : rows[i]?.days) ?? "");
             fields.push({
@@ -682,7 +709,6 @@ export function fieldsFor(
               effective: entry,
               entered: !!entry,
               hint: pitCgTip,
-              editGroup,
               clearGroup: pair,
               set: () => {
                 /* applyPitCg writes both fields together. */
@@ -3630,6 +3656,9 @@ export function stageTopicEdit(
   nhDp8?: TopicEstimate["nhDp8"],
 ) {
   const { id, clearGroup } = field;
+  if (id === "nmCareClaim" && value !== "signed") {
+    for (const key of pending.keys()) if (pitCgField.test(key)) pending.delete(key);
+  }
   if (id.startsWith("ndPensionExclusions-")) {
     // A classification choice supersedes earlier amount edits for this recipient.
     const recipient = id.slice("ndPensionExclusions-".length);
@@ -3640,6 +3669,8 @@ export function stageTopicEdit(
   if (value === undefined) {
     for (const key of clearGroup ?? [id]) pending.set(key, "");
   } else pending.set(id, value);
+  const pair = pitCgField.exec(id);
+  if (pair) return stagePitCg(s, pending, Number(pair[1]), Number(pair[2]));
   const group = dcMonths.includes(id) ? dcMonths : (field.editGroup ?? clearGroup ?? [id]);
   const edits = new Map([...pending].filter(([key]) => group.includes(key)));
   const next = structuredClone(s);
