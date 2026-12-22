@@ -418,14 +418,15 @@ incomeTax:
         evidence:
           sources:
             - p4-sc-ok-sales-relief
+            - p913-ok-cafeteria
           vintage: "2026"
           basis: derived
           estimated: true
-          derivation: Assume no TANF, incarceration, non-filing-unit household income or disability. Household income
-            excludes federally deferred traditional retirement contributions. Form 538-S line 9 combines federal and
-            Oklahoma EITC received during the claim year. Launch seniors assume no receipts. Personal senior or
-            blind claims require material receipts. Ordinary working-age households retain the current-award proxy.
-            Verify the default and household assumptions for publication (https://github.com/yuorme/tax-visualizer/issues/434).
+          derivation: Assume no TANF, incarceration, outside income or disability unless specified. Under the
+            project ruling on Form 538-S, line 1 excludes §125 health salary reductions and traditional deferrals.
+            Line 9 combines federal and Oklahoma EITC received during the claim year. Launch seniors assume no
+            receipts. Require material payment history on personal returns. The ordinary preliminary Schedule A
+            estimate uses current awards (https://github.com/yuorme/tax-visualizer/issues/738).
         params:
           senior-age: { status: available, value: 65, unit: years, evidence: *a4 }
           full-year-months: { status: available, value: 12, unit: months, evidence: { sources: [p4-sc-ok-sales-relief], vintage: "2026", basis: derived, estimated: true, derivation: "Use all twelve months in the household as a proxy for full-year domicile unless residence is confirmed (#794)." } }
@@ -445,7 +446,7 @@ incomeTax:
             unit: USD/year
             evidence: *a2
           refundable: true
-          income-definition: gross-wages-less-deferrals-plus-gross-benefits-pensions-eitc-and-other-receipts
+          income-definition: wages-less-section125-health-and-deferrals-plus-gross-benefits-pensions-eitc-and-other-receipts
           traditional401k-excluded: true
           traditional-ira-excluded: true
           assume-no-tanf: true

@@ -340,6 +340,13 @@ profiles:
           childTaxCreditQualifyingChild: true
           otherDependentCreditEligible: false
     household: {}
+    caseFacts:
+      - jurisdiction: US-OK
+        tenure: owner
+        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
+      - jurisdiction: US-OK
+        tenure: renter
+        filingUnit: { okEitcReceived: { federal: 0, oklahoma: 0 } }
 
   - id: hoh-eitc-two-children
     label: Head of household, two children, low income with EITC

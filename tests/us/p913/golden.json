@@ -1,0 +1,10 @@
+{
+  "gross": 55000,
+  "premium": 7471,
+  "line1": 47529,
+  "cases": [
+    { "federal": 0, "oklahoma": 0, "relief": 80, "state": 1008, "annual": 4244.9685 },
+    { "federal": 2470.24, "oklahoma": 1.25, "relief": 80, "state": 1008, "annual": 4244.9685 },
+    { "federal": 2470.25, "oklahoma": 1.25, "relief": 0, "state": 1088, "annual": 4324.9685 }
+  ]
+}

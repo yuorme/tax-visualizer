@@ -958,9 +958,9 @@
       "expected": {
         "ok-child-credit": 0,
         "ok-eitc": 0,
-        "ok-sales-relief": 0
+        "ok-sales-relief": 40
       },
-      "net": 500
+      "net": 460
     },
     {
       "id": "OK-sales-retirement-excluded",
@@ -1001,9 +1001,9 @@
       "expected": {
         "ok-child-credit": 0,
         "ok-eitc": 27,
-        "ok-sales-relief": 0
+        "ok-sales-relief": 40
       },
-      "net": 473
+      "net": 433
     },
     {
       "id": "OK-order-entire-return",
