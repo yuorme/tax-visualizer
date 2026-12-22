@@ -1318,6 +1318,11 @@ async function exercise(page) {
   assert.match(await page.locator('#us-region-plot [aria-label^="WA ·"]').getAttribute("aria-label"), /\$720/);
   await away("US-TX");
   await fill("txComparisonPropertyBill", 2700);
+  await region("Midwest");
+  assert.equal(await field("waComparisonPropertyBill").count(), 0);
+  assert.equal(await field("txComparisonPropertyBill").inputValue(), "2700");
+  await region("West");
+  assert.equal(await field("waComparisonPropertyBill").inputValue(), "720");
   assert.equal(await total("comparison"), "$2,700");
   await fits();
   const savedBills = await share();

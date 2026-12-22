@@ -931,7 +931,7 @@ export function fieldsFor(
     }
     shared("annualCharitableGifts", "Annual charitable gifts (USD)");
     shared("annualUnreimbursedMedical", "Annual unreimbursed medical expenses (USD)");
-    if (s.home === "US-CA" || view.destination === "US-CA")
+    if (showsState(s.home, view, "US-CA"))
       choice(
         "caRenterEligible",
         "California renter’s credit housing requirements met",
@@ -2951,7 +2951,7 @@ export function fieldsFor(
           "Enter the portion of this pension paid to an annuitant’s survivor by DC or the federal government. Exclude Social Security. Enter zero for a fully taxable ordinary pension. Leave unclassified for other special pensions.",
         );
       }
-      if ((s.home === "US-ID" || view.destination === "US-ID") && (!pension || adult.idPension === "railroad"))
+      if (showsState(s.home, view, "US-ID") && (!pension || adult.idPension === "railroad"))
         numeric(
           `idRailroadNet-${n}`,
           `Earner ${n} Idaho railroad distribution (USD)`,
@@ -2961,7 +2961,7 @@ export function fieldsFor(
           v => setOptional(adult, "idRailroadNet", v),
           "Form 39R line 8b uses RRB-1099-R Box 7 minus repayments in Box 8. Enter the taxable portion as a railroad pension. Exclude RRB-1099 Box 5.",
         );
-      if ((s.home === "US-ID" || view.destination === "US-ID") && adult.idPension === "railroad" && pension)
+      if (showsState(s.home, view, "US-ID") && adult.idPension === "railroad" && pension)
         numeric(
           `idRailroadDisabilityWages-${n}`,
           `Earner ${n} Idaho railroad disability on Form 1040 line 1h (USD)`,

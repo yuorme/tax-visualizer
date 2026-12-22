@@ -340,18 +340,45 @@ const seniorOwners = seniors.map(id => `${id}/owner`);
 
 test("senior owners can complete the new bill comparisons from the regional chart alone", () => {
   const failures: string[] = [];
-  for (const { state } of comparisonBills) {
-    if (["US-PA", "US-OK", "US-NM"].includes(state)) continue;
+  let count = 0;
+  for (const code of ["AL", "AR", "CA", "DE", "FL", "GA", "ID", "KY", "MS", "NC", "SC", "TX", "VA", "WA"] as const) {
+    const state = `US-${code}` as const;
     const region = Object.entries(regions).find(([, codes]) => codes.some(code => code === state))?.[0];
     const view = viewSchema.parse({ region });
     for (const profile of profiles.filter(p => seniors.includes(p.id))) {
       const s = household(profile, "owner", "US-NV");
+      const key = `${code.toLowerCase()}ComparisonPropertyBill`;
+      assert.ok(
+        fieldsFor("Home", s, view).some(f => f.id === key && f.alwaysEditable),
+        key,
+      );
       answer(s, view, answersFor(s, state));
+      count++;
       const { chart } = topicEstimate({ scenario: s, chartMembers: [state] }, data);
       if (chart[0].total === null) failures.push(`${state} ${profile.id}`);
     }
   }
+  assert.equal(count, 56);
   assert.deepEqual(failures, []);
+});
+
+test("West chart offers California renter eligibility and both Idaho railroad amounts", () => {
+  const view = viewSchema.parse({ region: "west" });
+  for (const id of ["mfj-two-children", "mfj-child-care", "mfj-senior-working"]) {
+    const profile = profiles.find(p => p.id === id);
+    assert.ok(profile);
+    const s = household(profile, "renter", "US-NV");
+    answer(s, view, answersFor(s, "US-CA"));
+    assert.equal(s.filingUnit.caRenterEligible, true);
+    assert.notEqual(topicEstimate({ scenario: s, chartMembers: ["US-CA"] }, data).chart[0].total, null, id);
+  }
+  const s = changeHome(defaultUsScenario(), "US-NV");
+  Object.assign(s.filingUnit.adults[0], { age: 70, annualQualifyingPension: 16000 });
+  answer(s, view, { "idPension-1": "railroad", "idFoodMonths-1": "12", idComparisonPropertyBill: "3100" });
+  answer(s, view, { "idRailroadNet-1": "16000", "idRailroadDisabilityWages-1": "0" });
+  assert.equal(s.filingUnit.adults[0].idRailroadNet, 16000);
+  assert.equal(s.filingUnit.adults[0].idRailroadDisabilityWages, 0);
+  assert.notEqual(topicEstimate({ scenario: s, chartMembers: ["US-ID"] }, data).chart[0].total, null);
 });
 
 const withheld = [
