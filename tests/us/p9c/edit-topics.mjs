@@ -1283,6 +1283,28 @@ async function exercise(page) {
   await select("tenure", "renter");
   assert.equal(draft()[nmBill], undefined);
   assert.equal(await field(nmBill).count(), 0);
+
+  // A working-age comparison bill is before PIT-RC line 18c (p1105.md).
+  const nmWorker = defaultUsScenario();
+  nmWorker.home = "US-NJ";
+  nmWorker.filingUnit = profiles.find(p => p.id === "single-eitc").filingUnit;
+  await open(link(nmWorker));
+  await topic("Home");
+  await level("Advanced");
+  await region("West");
+  await fill("nmPitRcIncome", 0);
+  await select("nmRebateCounty", "Santa Fe");
+  await fill(nmBill, 1600);
+  assert.match(await nmBar.getAttribute("aria-label"), /\$2,165/);
+  await share();
+  assert.equal(await field("nmRebateCounty").inputValue(), "Santa Fe");
+  await away("US-NM");
+  assert.equal(await total("comparison"), "$2,165");
+  await select("nmRebateCounty", "Taos");
+  assert.equal(await total("comparison"), "$2,515");
+  await select("nmRebateCounty", "");
+  assert.equal(await total("comparison"), "$2,338");
+  await fits();
 }
 
 const contexts = topicContextsFor(process.argv.slice(2));

@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { defaultUsScenario, readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
-import { changeHome, comparisonBills, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
+import {
+  changeHome,
+  comparisonBills,
+  nmCounties,
+  parseScenario,
+  type UsScenario,
+} from "../../../src/us/contracts/household.ts";
 import { type CoverageGap, type Jurisdiction, jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import { loadProfiles, loadStatus } from "../../../src/us/publication/load.ts";
@@ -75,6 +81,45 @@ const nmAnswers = {
   nmCareClaim: "none",
 };
 
+// PIT-RC Table 3 and lines 17c/18c. See docs/verification/2026/us/p1105.md.
+for (const home of ["US-NJ", "US-NM"] as const)
+  for (const senior of [false, true]) {
+    test(`NM owner bill preserves county relief from ${home} at ${senior ? 65 : 30}`, () => {
+      const profile = profiles.find(p => p.id === "single-eitc");
+      assert.ok(profile);
+      const s = household(profile, "owner", home);
+      const local = home === "US-NM";
+      const view = viewSchema.parse(local ? {} : { destination: "US-NM" });
+      const edit = (id: string, value: string) => applyTopicPending("Home", s, view, new Map([[id, value]]));
+      if (senior) {
+        Object.assign(s.filingUnit.adults[0], { age: 65, grossAnnualWages: 0 });
+        s.household = { annualTaxableSpending: 0, annualMiles: 0 };
+        edit("nmPensionBasis", "0");
+      }
+      edit("nmPitRcIncome", "0");
+      edit(local ? "annualPropertyBill" : bill, "1600");
+      // $13,328 × the payroll rate, plus the other ledger lines in the worksheet.
+      // At zero income the senior also gets line 14 and the separate line 17c cap.
+      const beforeCounty = senior ? 1600 - 384 - 250 : local ? 2690.7472 : 2514.5468;
+      const award = Math.min(350, 1600 * (senior ? 0.75 : 0.6));
+      for (const county of [...nmCounties, true, false, ""]) {
+        if (typeof county === "boolean") s.filingUnit.nmRebateCounty = county;
+        else edit("nmRebateCounty", county);
+        const scenario = readUsDraft(new URLSearchParams(usScenarioHash(s).slice(1)));
+        assert.ok(scenario);
+        assert.equal(scenario.filingUnit.nmRebateCounty, county === "" ? undefined : county);
+        const estimate = topicEstimate({ scenario, destination: view.destination }, data);
+        const nm = local ? estimate.home : estimate.destination;
+        assert.equal(nm.status, "available");
+        const eligible =
+          county === true || ["Bernalillo", "Doña Ana", "Los Alamos", "Santa Fe"].includes(String(county));
+        const rebate = county === "" ? award * (1073006 / 2125498) : eligible ? award : 0;
+        assert.equal(nm.tax.netYearlyTax?.toFixed(2), (beforeCounty - rebate).toFixed(2), String(county));
+        assert.ok(fieldsFor("Home", scenario, view, estimate).some(f => f.id === "nmRebateCounty"));
+      }
+    });
+  }
+
 for (const home of ["US-NJ", "US-TX"] as const) {
   test(`New Mexico completes all 30 comparisons from ${home} without a launch residence`, () => {
     const view = viewSchema.parse({ destination: "US-NM" });
@@ -125,6 +170,31 @@ for (const home of ["US-NJ", "US-TX"] as const) {
     assert.equal(bills, 4);
   });
 }
+
+test("West chart keeps the saved county through zero and positive NM bills at the Table 3 limit", () => {
+  const s = changeHome(defaultUsScenario(), "US-NJ");
+  Object.assign(s.filingUnit.adults[0], { age: 64, grossAnnualWages: 24000, annualHealthPremium: 0 });
+  const view = viewSchema.parse({ region: "west" });
+  const edit = (id: string, value: string) => applyTopicPending("Home", s, view, new Map([[id, value]]));
+  const total = (visible: boolean) => {
+    const estimate = topicEstimate({ scenario: s, chartMembers: ["US-NM"] }, data);
+    const amount = estimate.chart[0].total;
+    assert.ok(amount !== null);
+    assert.equal(estimate.showNmRebateCounty, visible);
+    return amount;
+  };
+  edit("nmPitRcIncome", "0");
+  edit("nmRebateCounty", "Santa Fe");
+  edit(bill, "0");
+  const zero = total(false);
+  edit(bill, "90");
+  // At $24,000 round $90 × 35% = $31.50 to $32 before weighting.
+  assert.equal((total(true) - zero).toFixed(2), "58.00");
+  edit("nmRebateCounty", "");
+  assert.equal((total(true) - zero).toFixed(2), "73.85");
+  edit("nmPitRcIncome", "1");
+  assert.equal((total(false) - zero).toFixed(2), "90.00");
+});
 
 test("the West chart offers NM questions even without a destination", () => {
   const view = viewSchema.parse({ region: "west" });

@@ -517,8 +517,14 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
   const comparison = comparisonBills.find(({ state }) => state === data.jurisdiction);
   const annualPropertyBill =
     data.jurisdiction === scenario.home ? overrides?.annualPropertyBill : comparison && scenario[comparison.key];
+  // A working-age NM comparison bill precedes PIT-RC line 18c. For seniors the
+  // flag instead confirms valuation relief, and PIT-RC still applies separately.
+  const nmBeforeRebate =
+    data.jurisdiction === "US-NM" &&
+    scenario.home !== "US-NM" &&
+    !scenario.filingUnit.adults.some(outsideWorkingAgeCoverage);
   const propertyReliefAlreadyIncluded =
-    annualPropertyBill !== undefined && (overrides?.propertyReliefAlreadyIncluded ?? true);
+    annualPropertyBill !== undefined && (overrides?.propertyReliefAlreadyIncluded ?? !nmBeforeRebate);
   const pricing = (quantities as Spending)[njPricing];
   const pa1000 = data.jurisdiction === "US-PA" ? (scenario.pa1000 ?? overrides?.pa1000) : undefined;
   const inputs = {
