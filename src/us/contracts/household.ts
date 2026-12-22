@@ -1212,6 +1212,8 @@ export const scenarioSchema = z
       .optional(),
     // Final bill for the Pennsylvania comparison, separate from eligible tax on PA-1000 line 14.
     paComparisonPropertyBill: moneyInCents.optional(),
+    // Paid Oklahoma homestead bill before the separate 538-H refund.
+    okComparisonPropertyBill: moneyInCents.optional(),
     filingUnit: filingUnitSchema,
     tenure: z.enum(["owner", "renter"]),
     housingSubsidyStatus: z.enum(["subsidized", "unsubsidized", "unknown"]).optional(),
@@ -1225,6 +1227,12 @@ export const scenarioSchema = z
         code: "custom",
         path: ["paComparisonPropertyBill"],
         message: "A Pennsylvania comparison bill requires an owner with a home outside Pennsylvania",
+      });
+    if (s.okComparisonPropertyBill !== undefined && (s.home === "US-OK" || s.tenure !== "owner"))
+      ctx.addIssue({
+        code: "custom",
+        path: ["okComparisonPropertyBill"],
+        message: "An Oklahoma comparison bill requires an owner with a home outside Oklahoma",
       });
     if (s.homeOverrides?.inLakeResidentialCreditClaimed && s.tenure !== "owner")
       ctx.addIssue({ code: "custom", message: "Lake County residential credit requires owner tenure" });
@@ -1338,6 +1346,7 @@ export function changeHome(scenario: UsScenario, home: UsScenario["home"]): UsSc
   if (valid.home === home) return valid;
   retainKansasReceipt(valid);
   if (home === "US-PA") delete valid.paComparisonPropertyBill;
+  if (home === "US-OK") delete valid.okComparisonPropertyBill;
   const { homeOverrides: _discarded, ...rest } = valid;
   return scenarioSchema.parse({ ...rest, home });
 }
