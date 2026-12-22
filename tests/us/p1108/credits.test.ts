@@ -172,13 +172,22 @@ for (const state of ["US-ME", "US-IL"] as const) {
       const edit = (values: Record<string, string>) =>
         applyTopicPending("Home", s, view, new Map(Object.entries(values)));
       const reload = () => readUsDraft(new URLSearchParams(usScenarioHash(s).slice(1)));
+      const paymentField = () => fieldsFor("Home", s, view).find(f => f.id === id);
+      assert.equal(paymentField(), undefined);
       edit({ [bill]: "3300", [id]: "2300" });
       assert.equal(reload()?.filingUnit[id], 2300);
+      // A partial edit can temporarily put the bill below the qualifying amount.
+      for (const value of ["0", "3", "3300"]) {
+        edit({ [bill]: value });
+        assert.equal(paymentField()?.entry, "2300");
+        assert.equal(reload()?.filingUnit[id], 2300);
+      }
       const moved = changeHome(s, home === state ? "US-NV" : state);
       assert.equal(moved.filingUnit[id], undefined);
       assert.equal(moved[otherBill], 900);
       assert.equal(moved.filingUnit[otherId], 800);
       edit({ [id]: "2400", [bill]: "" });
+      assert.equal(paymentField(), undefined);
       assert.equal(s.filingUnit[id], undefined);
       assert.equal(s[otherBill], 900);
       assert.equal(s.filingUnit[otherId], 800);
@@ -187,12 +196,14 @@ for (const state of ["US-ME", "US-IL"] as const) {
       assert.ok(restored);
       assert.equal(restored.filingUnit[id], undefined);
       assert.equal(restored.filingUnit[otherId], 800);
-      edit({ [bill]: "3300", [id]: "2300" });
+      edit({ [id]: "2300", [bill]: "3300" });
+      assert.equal(reload()?.filingUnit[id], 2300);
       edit({ [bill]: "", [id]: "invalid" });
       assert.equal(s.filingUnit[id], undefined);
       edit({ [bill]: "3300", [id]: "2300" });
       edit({ tenure: "renter", [id]: "invalid" });
       edit({ tenure: "owner" });
+      assert.equal(paymentField(), undefined);
       assert.equal(s.filingUnit[id], undefined);
       assert.equal(s.filingUnit[otherId], undefined);
     });
@@ -209,13 +220,13 @@ for (const state of ["US-ME", "US-IL"] as const) {
         s.household = { annualTaxableSpending: 0, annualMiles: 0 };
         const view = viewSchema.parse(home === state ? {} : { destination: state });
         const edit = (key: string, value: string) => applyTopicPending("Home", s, view, new Map([[key, value]]));
-        const field = fieldsFor("Home", s, view).find(f => f.id === id);
-        assert.match(field?.hint ?? "", me ? /full bill.*10 acres/ : /full bill/);
         if (me) edit("meDisabledVeteran", "false");
         edit(
           home === state ? "annualPropertyBill" : me ? "meComparisonPropertyBill" : "ilComparisonPropertyBill",
           "3300",
         );
+        const field = fieldsFor("Home", s, view).find(f => f.id === id);
+        assert.match(field?.hint ?? "", me ? /full bill.*10 acres/ : /full bill/);
         const jurisdictions = data.jurisdictions.filter(j => j.jurisdiction === home || j.jurisdiction === state);
         const jurisdiction = jurisdictions.find(j => j.jurisdiction === state);
         assert.ok(jurisdiction);

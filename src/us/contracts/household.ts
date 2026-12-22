@@ -1411,13 +1411,18 @@ export function pruneDcDisabilityClaimants(s: UsScenario) {
     o.dcDisabilityClaimants = o.dcDisabilityClaimants.filter(id => s.filingUnit.adults.some(a => a.id === id));
 }
 
-// A launch estimate is not an entered bill. Zero, however, is an explicit payment.
+export const propertyPaymentBills = comparisonBills.flatMap(bill =>
+  "dependent" in bill && bill.dependent ? [{ state: bill.state, key: bill.key, dependent: bill.dependent }] : [],
+);
+
+// A launch estimate does not count as an entered bill. An explicit zero does.
+export function hasPropertyBill(s: UsScenario, bill: (typeof propertyPaymentBills)[number]) {
+  const amount = bill.state === s.home ? s.homeOverrides?.annualPropertyBill : s[bill.key];
+  return s.tenure === "owner" && amount !== undefined;
+}
+
 export function prunePropertyPayments(s: UsScenario) {
-  for (const bill of comparisonBills) {
-    if (!("dependent" in bill) || !bill.dependent) continue;
-    const amount = bill.state === s.home ? s.homeOverrides?.annualPropertyBill : s[bill.key];
-    if (s.tenure !== "owner" || amount === undefined) delete s.filingUnit[bill.dependent];
-  }
+  for (const bill of propertyPaymentBills) if (!hasPropertyBill(s, bill)) delete s.filingUnit[bill.dependent];
 }
 
 /** Parsing saved links uses exactly the same validation as edits. No coercion of blanks, null, or strings. */

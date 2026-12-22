@@ -3,8 +3,10 @@ import { displayDistance, displayEfficiency, metricDistance, metricEfficiency } 
 import {
   clearSouthAtlanticPension,
   comparisonBills,
+  hasPropertyBill,
   nmCounties,
   outsideWorkingAgeCoverage,
+  propertyPaymentBills,
   prunePropertyPayments,
   retainKansasReceipt,
   type UsScenario,
@@ -358,7 +360,17 @@ export function showsComparisonBill(s: UsScenario, view: TopicView, state: UsSce
   return s.tenure === "owner" && s.home !== state && showsState(s.home, view, state);
 }
 
-export function fieldsFor(
+function needsBill(s: UsScenario, id: string) {
+  return propertyPaymentBills.some(bill => bill.dependent === id && !hasPropertyBill(s, bill));
+}
+
+export function fieldsFor(...args: Parameters<typeof topicBindings>) {
+  const [topic, s] = args;
+  const fields = topicBindings(...args);
+  return topic === "Home" ? fields.filter(field => !needsBill(s, field.id)) : fields;
+}
+
+function topicBindings(
   topic: Topic,
   s: UsScenario,
   view: TopicView,
@@ -3648,7 +3660,8 @@ export function applyTopicPending(
   meCare?: TopicEstimate["meCare"],
   nhDp8?: TopicEstimate["nhDp8"],
 ) {
-  const fields = fieldsFor(topic, s, view, undefined, defaultTenure, undefined, meCare, nhDp8);
+  // Apply bill bindings before their dependents, even when both arrive in one edit.
+  const fields = topicBindings(topic, s, view, undefined, defaultTenure, undefined, meCare, nhDp8);
   if (topic === "Dependent care" && showsState(s.home, view, "US-NM")) applyPitCg(s, pending);
   const ssFieldIds = new Set<string>();
   if (topic === "Retirement") {
@@ -3680,16 +3693,7 @@ export function applyTopicPending(
     const text = pending.get(field.id);
     if (text === undefined) continue;
     // Discard even an invalid pending share when its bill is being removed.
-    if (
-      topic === "Home" &&
-      comparisonBills.some(
-        bill =>
-          "dependent" in bill &&
-          bill.dependent === field.id &&
-          (s.tenure === "renter" || pending.get(bill.state === s.home ? "annualPropertyBill" : bill.key) === ""),
-      )
-    )
-      continue;
+    if (topic === "Home" && needsBill(s, field.id)) continue;
     // Switching tenure can hide an owner field while its invalid entry is still pending.
     if (
       s.tenure === "renter" &&

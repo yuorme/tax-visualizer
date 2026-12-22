@@ -1376,6 +1376,7 @@ async function exercise(page) {
   assert.equal(await selected("meDisabledVeteran"), "Default · No");
   assert.equal(await selected("riAdditionalMember"), "Default · No");
   await fill("riComparisonPropertyBill", 1200);
+  assert.equal(await field("meEligiblePropertyTax").count(), 0);
   await fill("meComparisonPropertyBill", 3300);
   assert.equal(await selected("riAdditionalMember"), "Default · Unknown");
   assert.equal(await selected("meDisabledVeteran"), "Default · Unknown");
@@ -1384,6 +1385,7 @@ async function exercise(page) {
   await away("US-ME");
   assert.equal(await total("comparison"), "$8,500");
   await away("US-IL");
+  assert.equal(await field("ilEligiblePropertyTax").count(), 0);
   await fill("ilComparisonPropertyBill", 3300);
   await fill("ilEligiblePropertyTax", 2300);
   assert.equal(await total("comparison"), "$9,688");
@@ -1399,12 +1401,66 @@ async function exercise(page) {
     const eligible = `${code.toLowerCase()}EligiblePropertyTax`;
     await fill(bill, "");
     assert.equal(await total("comparison"), restored);
+    assert.equal(await field(eligible).count(), 0);
     assert.equal((await share()).filingUnit[eligible], undefined);
     await fill(bill, 3400);
+    assert.equal(await field(eligible).inputValue(), "");
     assert.equal(await total("comparison"), replacement);
     assert.equal(draft().filingUnit[eligible], undefined);
   }
   await fits();
+
+  if (page.viewportSize().width === 375) {
+    for (const [state, expected, restored] of [
+      ["US-ME", "$8,500", "$7,500"],
+      ["US-IL", "$9,688", "$9,353"],
+    ]) {
+      await open(link(launch));
+      await topic("Home");
+      await level("Advanced");
+      await away(state);
+      if (state === "US-ME") await select("meDisabledVeteran", "false");
+      const prefix = state.slice(3).toLowerCase();
+      const eligible = `${prefix}EligiblePropertyTax`;
+      const comparison = `${prefix}ComparisonPropertyBill`;
+      for (const home of [false, true]) {
+        const bill = home ? "annualPropertyBill" : comparison;
+        const column = home ? "estimate" : "comparison";
+        // Looking for the qualifying amount first must never expose an unusable input.
+        const blank = async () => {
+          assert.equal(await field(eligible).count(), 0);
+          assert.equal(draft().filingUnit[eligible], undefined);
+          assert.equal(await total(column), restored);
+        };
+        await blank();
+        await fill(bill, 3300);
+        assert.equal(await field(eligible).inputValue(), "");
+        await fill(eligible, 2300);
+        await field(eligible).blur();
+        assert.equal(await total(column), expected);
+        assert.equal((await share()).filingUnit[eligible], 2300);
+        assert.equal(await total(column), expected);
+        await fill(bill, "");
+        await blank();
+        await fill(bill, 3300);
+        await fill(eligible, 2300);
+        await select("tenure", "renter");
+        assert.equal(await field(eligible).count(), 0);
+        await select("tenure", "owner");
+        await blank();
+        await fill(bill, 3300);
+        await fill(eligible, 2300);
+        await field(eligible).fill("invalid");
+        assert.equal(await field(eligible).getAttribute("aria-invalid"), "true");
+        await page.selectOption("#us-home", home ? "US-NV" : state);
+        await settled();
+        assert.equal(await field(eligible).count(), 0);
+        assert.equal((await share()).filingUnit[eligible], undefined);
+        assert.equal(await total(home ? "comparison" : "estimate"), restored);
+        await fits();
+      }
+    }
+  }
 }
 
 const contexts = topicContextsFor(process.argv.slice(2));
