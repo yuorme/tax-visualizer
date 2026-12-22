@@ -55,7 +55,8 @@ On exit, act on the reported changes or check pending pull requests after a time
 After queueing, push nothing except `gh pr update-branch N`: extra commits would merge unreviewed once CI passes, so
 to add some, cancel first with `gh pr merge N --disable-auto`. The "branches must be up to date" rule on `main`
 stays (the user prefers testing every combination; a merge queue would need a GitHub organization), so a queued pull
-request stalls when another merges first. Follow the [generated evidence procedure](#generated-evidence) where it
+request stalls when another merges first. While a human-merge PR is on auto-merge with CI running, hold every other
+merge. If one must go first, run `gh pr update-branch N` on the human-merge PR right after. Follow the [generated evidence procedure](#generated-evidence) where it
 applies. Serialize branch updates across the ordinary auto-merge queue. After each merge, recheck the queue
 and run `gh pr update-branch N` only for the next eligible PR behind `main`. Wait until that PR merges or
 its refresh stalls, then reassess against current `main`. A refresh stalls if the branch falls behind again,

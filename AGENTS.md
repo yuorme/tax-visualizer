@@ -73,17 +73,17 @@ Record the class, exact model ID and effort in the brief and retro.
 | Complex | Engine refactors, complicated UI changes | `coder-complex` |
 | Data | A year's or a program's figures | `data-collector` |
 
-**Review models.** Any review slot may use a model that authored the branch. Review effort is high or above.
-Use `reviewer-r1` for round 1 and `reviewer-r2` for later deltas. Wait if no reviewer qualifies.
+**Review models.** Any review slot may use a model that authored the branch. Use `reviewer-r1` for round 1 and
+`reviewer-r2` for later deltas at high or above. A single review of a Simple PR, or a narrow delta check with no
+tax-rule change, uses Astra medium. Wait if no reviewer qualifies.
 
 Every dispatch requires a `run` decision from `quota-router plan`. If the binary is missing or the planner exits 2,
 follow the diagnostic and reporting steps in [Usage limits](CLAUDE.md#usage-limits).
 
 Every review is adversarial. Pair round 1 for Complex PRs and Normal engine PRs that change four or more independent
 rule paths or add a household input shared across jurisdictions. Other PRs and every round 2 use the planner's
-single reviewer for best price-to-performance. A pair uses two distinct models, Sol xhigh plus Astra high.
-Fallbacks stay in the slot's family and exclude the other paired reviewer's model. Wait for a usage-paused slot.
-Require both posted verdicts and rule on ranking disagreements in the fix brief.
+single reviewer for best price-to-performance. A pair is two blind Astra high sessions with fresh context.
+Wait for a usage-paused slot. Require both posted verdicts and rule on ranking disagreements in the fix brief.
 
 ### When an agent or model is out
 An agent or model is unavailable when it is down, its plugin fails, or a usage limit won't reset before the work is

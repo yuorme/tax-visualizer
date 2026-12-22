@@ -32,7 +32,7 @@ Dispatching:
   stack parent has merged or closed. Check the IDs in `~/.quota-router.toml` against the Codex model list.
   Update the TOML when a newer numeric `gpt-<version>-sol` or `gpt-<version>-astra` slug exists for that family.
   Select the model with `quota-router plan --role <role>` under [Usage limits](../../CLAUDE.md#usage-limits).
-  Before dispatching a paired review, confirm the two slots use distinct models.
+  Give each arm of a paired review a fresh session and tell it not to read the other verdict.
 - Write each brief as a self-contained spec, pointing at the issue rather than pasting it: issue number, role file,
   owned files (with affected registries, fixtures and the expectations a fix reprices), tier, effort, base and
   evidence of done (checks, PR, year-diff for data). For agy use the [launch guidance](dispatch.md#dispatching-agy).
