@@ -8,7 +8,9 @@ import { topicContextsFor } from "../../../scripts/e2e-shards.ts";
 const { exerciseDcCare } = await tsImport("../../e2e/helpers/edit-dc-care.mjs", import.meta.url);
 const { profileScenario } = await tsImport("../../../src/us/publication/check.ts", import.meta.url);
 const { loadProfiles } = await tsImport("../../../src/us/publication/load.ts", import.meta.url);
-const oregonFamily = loadProfiles(2026).profiles.find(p => p.id === "mfj-two-children");
+const { defaultUsScenario } = await tsImport("../../../src/ui/country/us-scenario.ts", import.meta.url);
+const { profiles } = loadProfiles(2026);
+const oregonFamily = profiles.find(p => p.id === "mfj-two-children");
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
 const fixtures = JSON.parse(readFileSync(new URL("../p8b/households.json", import.meta.url), "utf8"));
@@ -223,7 +225,7 @@ async function exercise(page) {
       await fill("householdIncomeLine13", 70000);
       await field("householdIncomeLine13").blur();
       await select("landlordPaidTaxOrPilt", "true");
-      const claim = (await share()).homeOverrides.pa1000;
+      const claim = (await share()).pa1000;
       assert.equal(claim.householdIncomeLine13, 70000);
       assert.equal(claim.landlordPaidTaxOrPilt, true);
       await fits();
@@ -1089,6 +1091,97 @@ async function exercise(page) {
   assert.match(await cityLine.textContent(), /interest, dividends/);
   assert.equal(await cityLine.locator("a").getAttribute("href"), cityGap);
   assert.equal((await share()).filingUnit.miCityOtherIncome, "investment");
+  await fits();
+
+  // #1090 PA-1000 rebate fields are editable for PA comparison columns from a non-PA home.
+  const orToPa = defaultUsScenario();
+  orToPa.home = "US-OR";
+  orToPa.tenure = "renter";
+  orToPa.orWbfHours = { "adult-1": "untracked-flat" };
+  orToPa.filingUnit = {
+    filingStatus: "single",
+    eligibleForFilingStatus: true,
+    adults: [{ id: "adult-1", age: 30, eligibleSsn: true, grossAnnualWages: 15000, orSevereDisability: false }],
+    dependents: [],
+  };
+  await open(link(orToPa));
+  await topic("Home");
+  assert.equal(await field("permanentlyDisabledUnableToWork").count(), 0);
+  await away("US-PA");
+  await page.locator("#us-comparison h3", { hasText: "Known yearly tax subtotal" }).waitFor();
+  assert.match(await page.textContent("#us-comparison"), /pa1000\.permanentlyDisabledUnableToWork/);
+  await fill("householdIncomeLine13", 15000);
+  await field("householdIncomeLine13").blur();
+  await fill("qualifyingRentPaid", 15948);
+  await field("qualifyingRentPaid").blur();
+  await select("landlordPaidTaxOrPilt", "true");
+  await select("permanentlyDisabledUnableToWork", "false");
+  await page.locator("#us-comparison h3", { hasText: "Estimated yearly tax" }).waitFor();
+  const paWithoutRebate = await total("comparison");
+  await select("permanentlyDisabledUnableToWork", "true");
+  await page.locator("#us-comparison h3", { hasText: "Estimated yearly tax" }).waitFor();
+  assert.notEqual(await total("comparison"), paWithoutRebate);
+  const paShared = (await share()).pa1000;
+  assert.deepEqual(paShared, {
+    householdIncomeLine13: 15000,
+    qualifyingRentPaid: 15948,
+    landlordPaidTaxOrPilt: true,
+    permanentlyDisabledUnableToWork: true,
+  });
+  await page.reload();
+  await settled();
+  assert.equal(await field("permanentlyDisabledUnableToWork").inputValue(), "true");
+  assert.equal(await field("householdIncomeLine13").inputValue(), "15000");
+  await page.getByRole("button", { name: "About pa-1000 qualifying disability" }).focus();
+  assert.match(await page.locator("#tip:visible").textContent(), /permanent disability/i);
+  await page.keyboard.press("Escape");
+  await fits();
+  await away("US-WA");
+  assert.equal(await field("permanentlyDisabledUnableToWork").count(), 0);
+
+  const region = async name => {
+    await page.getByRole("radio", { name, exact: true }).check();
+    await settled();
+  };
+  const paBar = page.locator('#us-region-plot [aria-label^="PA ·"]');
+  await open(link(orToPa));
+  await topic("Home");
+  await region("Northeast");
+  assert.equal(await page.inputValue("#us-destination"), "");
+  assert.match(await paBar.getAttribute("aria-label"), /Coverage gap/);
+  await select("permanentlyDisabledUnableToWork", "false");
+  assert.match(await paBar.getAttribute("aria-label"), /Estimated yearly tax \$1,856/);
+  // Keep an invalid entry when PA remains visible via the new home's default region.
+  await field("householdIncomeLine13").fill("invalid");
+  await page.selectOption("#us-home", "US-NJ");
+  assert.equal(await field("householdIncomeLine13").inputValue(), "invalid");
+  await region("West");
+  assert.equal(await field("householdIncomeLine13").count(), 0);
+  await region("Northeast");
+  assert.equal(await field("householdIncomeLine13").inputValue(), "");
+
+  const paSenior = defaultUsScenario();
+  paSenior.home = "US-OR";
+  paSenior.filingUnit = profiles.find(p => p.id === "single-senior-retired").filingUnit;
+  await open(link(paSenior));
+  await away("US-PA");
+  await topic("Retirement");
+  await level("Advanced");
+  await select("paPension-1", "ordinary");
+  await fill("paTaxablePension-1", 0);
+  await topic("Home");
+  await fill("householdIncomeLine13", 32000);
+  await fill("qualifyingPropertyTaxPaid", 4000);
+  await select("supplementalCityResident", "false");
+  assert.match(await page.textContent("#us-comparison"), /annualPropertyBill/);
+  await fill("paComparisonPropertyBill", 4500);
+  await page.locator("#us-comparison h3", { hasText: "Estimated yearly tax" }).waitFor();
+  const savedOwner = await share();
+  assert.equal(savedOwner.paComparisonPropertyBill, 4500);
+  assert.equal(savedOwner.pa1000.qualifyingPropertyTaxPaid, 4000);
+  assert.equal(savedOwner.homeOverrides, undefined);
+  assert.equal(savedOwner.seniorResidence, undefined);
+  assert.equal(await field("paComparisonPropertyBill").inputValue(), "4500");
   await fits();
 }
 
