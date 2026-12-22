@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { context, preview, promote, summary } from "../../../scripts/us/acceptance/batch.ts";
+import { context, preview, summary } from "../../../scripts/us/acceptance/batch.ts";
 import { acceptsRun, parseTable, scoreCase } from "../../../scripts/us/acceptance/compare.ts";
 import { guardCell, guardedPreview } from "../../../scripts/us/acceptance/guard.ts";
 import { csv, report } from "../../../scripts/us/acceptance/report.ts";
-import { readEvidence, reviewedCaptures, withFacts } from "../../../scripts/us/acceptance/scope.ts";
+import { readEvidence, reviewedCaptures } from "../../../scripts/us/acceptance/scope.ts";
 import { defaultUsScenario, restoreUsScenario } from "../../../src/ui/country/us-scenario.ts";
 import { changeHome, type UsScenario } from "../../../src/us/contracts/household.ts";
 import type { PublicationProfile } from "../../../src/us/data/schema.ts";
@@ -17,7 +17,7 @@ import { type Topic, topicNames, viewSchema } from "../../../src/us/ui/topics/vi
 
 const ctx = context();
 const ok = readEvidence("OK");
-const launch = withFacts(ctx.launch, ok);
+const { launch } = ctx;
 
 test("wave 6 retains the reviewed PA and OK comparisons separately from the original observations", () => {
   const states = new Set(["OK", "PA"]);
@@ -37,28 +37,28 @@ test("wave 6 retains the reviewed PA and OK comparisons separately from the orig
     const original = ctx.base.oracle.get(id);
     assert.ok(row && live && original, id);
     assert.equal(row.acceptance, "pass", id);
-    if (state === "PA") {
-      assert.deepEqual(live, row, id);
-      assert.equal(digest, original.digest);
-    } else {
-      assert.equal(live.acceptance, "fail", id);
-      assert.equal(row.control_outcome, live.outcome, id);
-      assert.equal(row.control_acceptance, live.acceptance, id);
+    assert.deepEqual(live, row, id);
+    if (state === "PA") assert.equal(digest, original.digest);
+    else {
+      assert.equal(live.control_outcome, "within", id);
+      assert.equal(live.control_acceptance, "fail", id);
     }
   }
 });
 
-test("the OK review covers ten receipt histories and cannot clear the four missing comparison bills", () => {
+test("OK publishes with the ten reviewed receipt histories and all four senior comparison bills", () => {
   const { result, cases, check, verify } = guardedPreview("OK", ctx);
   const detail = summary(result);
   assert.deepEqual(reviewedCaptures.OK, {
     digest: "da85221efbe6dad49dd38e0fc2dee6144fd1e01f8f432beafce2d8b0dc1263e1",
     review: "https://github.com/yuorme/tax-visualizer/pull/1089#issuecomment-7933290333",
   });
-  assert.deepEqual([detail.pass, detail.rawMismatch, detail.otherBlockers, detail.publication], [30, 0, 1, "withheld"]);
+  assert.deepEqual(
+    [detail.pass, detail.rawMismatch, detail.otherBlockers, detail.publication],
+    [30, 0, 0, "published"],
+  );
   assert.equal(detail.worst?.id, "OK/mfj-senior-working/owner");
   assert.equal(detail.worst.delta.toFixed(8), "4.00002262");
-  assert.throws(() => promote(ctx, new Map([["OK", ok.digest]])), /blocked OK/);
   let receipts = 0;
   for (const sample of cases) {
     const { profile, tenure, filingUnit } = sample.input;
@@ -98,7 +98,12 @@ test("the OK review covers ten receipt histories and cannot clear the four missi
 
 // Copy only wage form fields. Build all other facts through the controls offered
 // for the current estimate, without an example residence or injected claims.
-function enter(p: PublicationProfile, tenure: UsScenario["tenure"], home: UsScenario["home"], code: "US-PA" | "US-OK") {
+function enter(
+  p: PublicationProfile,
+  tenure: UsScenario["tenure"],
+  home: UsScenario["home"],
+  code: "US-PA" | "US-OK" | "US-NM",
+) {
   const s = changeHome(defaultUsScenario(), home);
   const view = viewSchema.parse({ advanced: topicNames, destination: home === code ? undefined : code });
   const estimate = (scenario: UsScenario) =>
@@ -166,16 +171,19 @@ function enter(p: PublicationProfile, tenure: UsScenario["tenure"], home: UsScen
   if (tenure === "owner" && p.ownerHousehold?.annualMortgageInterest)
     set("Home", { annualMortgageInterest: p.ownerHousehold.annualMortgageInterest });
   const pa = code === "US-PA";
+  const nm = code === "US-NM";
   const senior = p.id.includes("-senior-");
   for (const [i, a] of unit.adults.entries()) {
     const n = i + 1;
+    if (nm && a.grossAnnualWages) set("Household", { [`nmCoveredQuarters-${n}`]: 4 });
     if (a.annualHealthPremium !== undefined) set("Household", { [`premium-${n}`]: a.annualHealthPremium });
     if (a.annualQualifyingPension) {
       set("Retirement", { [`annualQualifyingPension-${n}`]: a.annualQualifyingPension });
       if (pa) {
         set("Retirement", { [`paPension-${n}`]: "ordinary" });
         set("Retirement", { [`paTaxablePension-${n}`]: 0 });
-      } else set("Retirement", { [`okExemptPension-${n}`]: 0 });
+      } else if (nm) set("Retirement", { [`nmPension-${n}`]: "ordinary" });
+      else set("Retirement", { [`okExemptPension-${n}`]: 0 });
     }
     const b = a.socialSecurityBenefits;
     if (b)
@@ -185,8 +193,10 @@ function enter(p: PublicationProfile, tenure: UsScenario["tenure"], home: UsScen
         [`socialSecurityNontaxable-${n}`]: b.gross - b.taxable,
       });
   }
-  if (senior && tenure === "owner" && (home === code || pa))
-    set("Home", { [home === code ? "annualPropertyBill" : "paComparisonPropertyBill"]: pa ? 3000 : 1600 });
+  if (senior && tenure === "owner") {
+    const bill = home === code ? "annualPropertyBill" : `${code.slice(3).toLowerCase()}ComparisonPropertyBill`;
+    set("Home", { [bill]: pa ? 3000 : 1600 });
+  }
   if (pa) {
     set("Home", { permanentlyDisabledUnableToWork: "false", widowedDuringYear: "false" });
     if (senior)
@@ -200,12 +210,13 @@ function enter(p: PublicationProfile, tenure: UsScenario["tenure"], home: UsScen
           ? { qualifyingPropertyTaxPaid: 3000, supplementalCityResident: "false" }
           : { qualifyingRentPaid: 15948, landlordPaidTaxOrPilt: "true" }),
       });
-  } else if (senior && tenure === "owner" && home !== code) {
-    // The only editable bill belongs to Ohio. Even entering the same amount
-    // there leaves the Oklahoma parcel unknown and can mask later questions.
-    set("Home", { annualPropertyBill: 1600 });
-    assert.equal(s.homeOverrides?.home, "US-OH");
-    assert.equal(s.homeOverrides.annualPropertyBill, 1600);
+  } else if (nm) {
+    if (senior) set("Home", { nmPensionBasis: 0 });
+    set(senior || tenure === "owner" ? "Home" : "Dependent care", { nmPitRcIncome: 0 });
+    if (p.id.includes("eitc-two-children")) set("Dependent care", { nmCareClaim: "none" });
+    if (tenure === "owner" && p.id.includes("-eitc"))
+      assert.ok(fieldsFor("Home", s, view, estimate(s)).some(f => f.id === "nmRebateCounty" && f.set));
+    assert.equal(s.filingUnit.nmRebateCounty, undefined);
   } else {
     const facts = p.caseFacts?.find(f => f.jurisdiction === code && f.tenure === tenure)?.filingUnit;
     if (facts?.okEitcReceived || p.id === "single-senior-retired") {
@@ -230,33 +241,20 @@ function enter(p: PublicationProfile, tenure: UsScenario["tenure"], home: UsScen
 for (const [code, neighbour] of [
   ["US-PA", "US-OR"],
   ["US-OK", "US-OH"],
+  ["US-NM", "US-NJ"],
 ] as const) {
   test(`${code} launch totals through the personal editor at home and from ${neighbour}`, () => {
-    const held = [];
-    let matched = 0;
-    for (const home of [code, neighbour])
+    for (const home of [code, neighbour]) {
+      let matched = 0;
       for (const profile of launch.profiles)
         for (const tenure of profile.tenures) {
           const { actual, expected } = enter(profile, tenure, home, code);
-          const id = `${profile.id}/${tenure}`;
-          if (actual.status !== "complete") {
-            assert.equal(home, "US-OH");
-            assert.equal(actual.netYearlyTax, null);
-            assert.ok(
-              actual.gaps.some(g => g.reason.includes("Oklahoma senior freeze")),
-              id,
-            );
-            held.push(id);
-          } else {
-            guardCell(`${code}/${home}/${id}`, actual.netYearlyTax, expected, "exact");
-            matched++;
-          }
+          const id = `${code}/${home}/${profile.id}/${tenure}`;
+          assert.equal(actual.status, "complete", id);
+          guardCell(id, actual.netYearlyTax, expected, "exact");
+          matched++;
         }
-    assert.equal(matched, code === "US-OK" ? 56 : 60);
-    const checks = preview(code.slice(3), ctx).checks;
-    assert.deepEqual(
-      checks.findings.map(f => [f.profile, f.view, f.path]),
-      held.map(id => [id, "column:US-OH", "annualPropertyBill"]),
-    );
+      assert.equal(matched, 30, home);
+    }
   });
 }

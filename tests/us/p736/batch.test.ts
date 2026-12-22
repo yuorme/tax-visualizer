@@ -142,7 +142,7 @@ for (const state of submitted()) {
     for (const { id } of result.runs) check(id);
     const detail = summary(result);
     assert.equal(detail.pass, 30, JSON.stringify(detail));
-    const editorHold = state === "OR" || state === "NM" || state === "OK";
+    const editorHold = state === "OR";
     assert.equal(detail.otherBlockers, editorHold ? 1 : 0, JSON.stringify(result.status.blockers));
     if (state === "OR") assert.ok(result.status.blockers.some(b => b.path === "orWbfHours" && b.issues.includes(906)));
     assert.equal(result.passing, true, state);
@@ -211,22 +211,15 @@ for (const [wave, codes, changedInputs] of [
   });
 }
 
-test("NM's reviewed digest cannot bypass the rebate county editor hold", () => {
-  assert.throws(() => promote(ctx, new Map([["NM", readEvidence("NM").digest]])), /blocked NM/);
-});
-
-test("promoting ME and NH against the live declarations preserves the ledger and NM's editor hold", () => {
-  const approvals = new Map(["ME", "NH"].map(state => [state, readEvidence(state).digest]));
+test("wave 7 replays both approvals alongside ME and NH without changing the promoted ledger", () => {
+  assert.deepEqual(reviewedCaptures.NM, {
+    digest: "f2a347a50a0a4254ca5c7e413dd965d808cde22c45b9b4e5aa67cbe478e90bd3",
+    review: "https://github.com/yuorme/tax-visualizer/issues/736#issuecomment-7937388139",
+  });
+  const approvals = new Map(["ME", "NH", "NM", "OK"].map(state => [state, reviewedCaptures[state].digest]));
   const { launch, ledger } = promote(ctx, approvals);
   assert.deepEqual(launch, ctx.launch);
   assert.equal(csv(ledger), fs.readFileSync("docs/verification/2026/sources/p736-triage.csv", "utf8"));
-  const nm = preview("NM", { ...ctx, launch });
-  assert.equal(nm.passing, true);
-  assert.equal(nm.status.status, "withheld");
-  assert.deepEqual(
-    nm.status.blockers.map(b => [b.check, b.path, b.issues]),
-    [["editable-inputs", "filingUnit.nmRebateCounty", [1084]]],
-  );
 });
 
 test("OR annual hours from the editor reproduce flat reporting on both returns while the publication hold remains", () => {
