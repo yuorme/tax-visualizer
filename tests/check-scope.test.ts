@@ -67,7 +67,9 @@ function fixture(t: TestContext) {
     });
     assert.ifError(result.error);
     assert.equal(result.status, 0, result.stderr);
-    const match = result.stdout.match(/^scope=(docs|us|ca|shared)\nbrowser=(run|skip)\nbrowser_reason=([^\r\n]+)\n$/);
+    const match = result.stdout.match(
+      /^scope=(docs|labeler|us|ca|shared)\nbrowser=(run|skip)\nbrowser_reason=([^\r\n]+)\n$/,
+    );
     assert.ok(match, `unexpected check-scope stdout: ${JSON.stringify(result.stdout)}`);
     const [, scope, decision, reason] = match;
     lastBrowser = { decision, reason };
@@ -172,7 +174,10 @@ const newUsPaths = [
   ),
 ];
 
+const labelerWorkflow = ".github/workflows/needs-human.yml";
+const labelerTest = "tests/needs-human.test.ts";
 const ownedPaths = {
+  labeler: [labelerWorkflow, labelerTest],
   us: [
     "src/us/engine/federal.ts",
     "tests/us/sub/input.yaml",
@@ -207,6 +212,7 @@ const ownedPaths = {
     "scripts/e2e-shard-timings.json",
     "scripts/us/pilot/benchmark.mjs",
     ".github/workflows/ci.yml",
+    ".github/workflows/other.yml",
     ".claude/settings.json",
     "package-lock.json",
     "docs/verification/source.txt",
@@ -243,6 +249,42 @@ for (const [scope, files] of Object.entries(ownedPaths)) {
     assert.equal(f.publishes(), true);
   });
 }
+
+test("only the labeler workflow and its test may use focused validation", t => {
+  for (const files of [[labelerWorkflow], [labelerTest], [labelerWorkflow, labelerTest]]) {
+    const f = fixture(t);
+    for (const file of files) f.write(file);
+    assert.equal(f.run([f.base, "HEAD"]), "labeler");
+    f.commit();
+    assert.equal(f.pr(), "labeler");
+    assert.equal(f.browser().decision, "skip");
+    for (const extra of ["tests/another.test.ts", "src/us/app.ts", ".github/workflows/ci.yml", "unknown"]) {
+      f.write(extra);
+      assert.equal(f.run([f.base, "HEAD"]), "shared", extra);
+      fs.unlinkSync(path.join(f.repo, extra));
+    }
+    f.write("src/engine/update.ts");
+    f.commit();
+    assert.equal(f.pr(), "shared");
+    assert.equal(f.browser().decision, "run");
+  }
+});
+
+test("renaming either labeler path out of the allowlist requires full checks, even into docs", t => {
+  for (const [from, to] of [
+    [labelerWorkflow, "docs/old.md"],
+    [labelerTest, "tests/renamed.test.ts"],
+  ]) {
+    const f = fixture(t);
+    f.write(from);
+    const base = f.commit();
+    f.git("mv", from, to);
+    assert.equal(f.run([base, "HEAD"]), "shared");
+    f.commit();
+    assert.equal(f.pr(base), "shared");
+    assert.equal(f.browser().decision, "run");
+  }
+});
 
 const usCapture = "docs/verification/2026/sources/p4-mw-oh-law.txt";
 for (const [description, files, scope] of [
@@ -283,6 +325,8 @@ test("the automatic check dispatches each scope and propagates the selected comm
   f.git("update-ref", "refs/remotes/origin/main", base);
   for (const [files, scope, output] of [
     [["docs/update.md"], "docs", "checked Markdown"],
+    [[labelerTest, "docs/update.md"], "labeler", "run check:labeler"],
+    [[labelerWorkflow, "tests/update.test.ts"], "shared", "run check"],
     [["tests/us/update.ts"], "us", "run check:us"],
     [["src/engine/update.ts"], "ca", "run check:ca"],
     [["scripts/update.mjs"], "shared", "run check"],
@@ -635,7 +679,7 @@ interface Job {
   name?: string;
   needs?: string | string[];
   if?: Step["if"];
-  outputs?: { scope: string; publish?: string; browser?: string; browser_reason?: string };
+  outputs?: { scope: string; validation_scope?: string; publish?: string; browser?: string; browser_reason?: string };
   env?: Record<string, string>;
   permissions?: Record<string, string>;
   environment?: { name: string; url: string };
@@ -657,14 +701,30 @@ const mainRef = "refs/heads/main";
 const prRef = "refs/pull/1/merge";
 const browserScopes = ["ca", "shared"];
 const appScopes = ["us", ...browserScopes];
-const allScopes = ["docs", ...appScopes];
+const allScopes = ["docs", "labeler", ...appScopes];
 const scopeCommand = "node scripts/check-scope.mjs --event";
 const docsCommand = "node scripts/check-docs.mjs";
 const staticCommands = ["npm ci", "npm run lint", "npm run typecheck", "npm run build", "npm run e2e:inventory"];
+const labelerCommand = "node --import tsx --test tests/needs-human.test.ts";
+const firstShardCommand = `if [[ "$TEST_SCOPE" == labeler ]]; then
+  ${labelerCommand}
+else
+  node scripts/test-shards.ts "$GITHUB_JOB" "$TEST_SCOPE"
+fi
+`;
 const nodeShardCommands = ["npm ci", 'npm run test:shard -- "$GITHUB_JOB" "$TEST_SCOPE"'];
 const countryLinksCommand = 'npm run e2e:country-links -- "$GITHUB_JOB"';
 const smokeCommand = 'npm run e2e -- --shard "$E2E_SHARD"';
 const installCommand = "npx playwright install --with-deps --only-shell chromium";
+
+const shardExpression = ci.jobs.scope.outputs?.scope;
+assert.ok(shardExpression);
+const shardScopes = new Map(
+  allScopes.map(scope => [
+    scope,
+    vm.runInNewContext(shardExpression.slice(3, -2), { steps: { scope: { outputs: { scope } } } }),
+  ]),
+);
 
 function active(
   condition: Step["if"],
@@ -697,7 +757,7 @@ function active(
       startsWith: (value: string, prefix: string) => value.startsWith(prefix),
       github: { job: jobId, ref, event_name: ref === mainRef ? "push" : "pull_request" },
       needs: {
-        scope: { outputs: { scope, publish: publishArtifact } },
+        scope: { outputs: { scope: shardScopes.get(scope), validation_scope: scope, publish: publishArtifact } },
         check: { outputs: { scope, publish: publishArtifact }, result: check },
       },
       steps: { "browser-cache": { outputs: { "cache-hit": cacheHit } }, current: { outputs: { deploy: publish } } },
@@ -736,8 +796,9 @@ function assertRequiredStepsRun(jobs: Record<string, Job>) {
   };
   requireStep("scope", scopeCommand, allScopes);
   requireStep("docs", docsCommand, ["docs"]);
-  for (const command of staticCommands) requireStep("node-static", command, appScopes);
-  for (const job of nodeShardJobs) {
+  for (const command of staticCommands) requireStep("node-static", command, ["labeler", ...appScopes]);
+  for (const command of ["npm ci", firstShardCommand]) requireStep("node-tests-1", command, ["labeler", ...appScopes]);
+  for (const job of nodeShardJobs.slice(1)) {
     for (const command of nodeShardCommands) requireStep(job, command, appScopes);
   }
   for (const jobId of e2eFeatureJobs) {
@@ -758,12 +819,21 @@ function assertRequiredStepsRun(jobs: Record<string, Job>) {
   }
 }
 
+test("local and CI labeler checks run static validation and just the labeler test", () => {
+  const { scripts } = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  assert.deepEqual(scripts["check:labeler"].split(" && "), [...staticCommands.slice(1), labelerCommand]);
+  assert.equal(scripts["test:shard"], "node scripts/test-shards.ts");
+  for (const scope of allScopes) assert.equal(shardScopes.get(scope), scope === "labeler" ? "docs" : scope);
+  const activeJobs = dependencies.filter(job => active(ci.jobs[job].if, { scope: "labeler" }));
+  assert.deepEqual(activeJobs, ["scope", "node-static", "node-tests-1"]);
+});
+
 test("docs and application jobs are gated by scope, with static checks and parallel Node and browser shards", () => {
   assert.equal(ci.on.pull_request, null, "required workflow must not exclude Markdown paths");
   assert.deepEqual(ci.on.push, { branches: ["main"] });
   const { scope, docs, check, deploy } = ci.jobs;
   // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression, not JavaScript interpolation.
-  assert.equal(scope.outputs?.scope, "${{ steps.scope.outputs.scope }}");
+  assert.equal(scope.outputs?.validation_scope, "${{ steps.scope.outputs.scope }}");
   // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression.
   assert.equal(scope.outputs?.publish, "${{ steps.scope.outputs.publish }}");
   // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression.
@@ -789,11 +859,12 @@ test("docs and application jobs are gated by scope, with static checks and paral
   }
   for (const [jobId, commands] of [
     ["node-static", staticCommands] as const,
-    ...nodeShardJobs.map(job => [job, nodeShardCommands] as const),
+    ["node-tests-1", ["npm ci", firstShardCommand]] as const,
+    ...nodeShardJobs.slice(1).map(job => [job, nodeShardCommands] as const),
   ]) {
     if (nodeShardJobs.includes(jobId)) {
       // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression.
-      assert.equal(ci.jobs[jobId].steps.at(-1)?.env?.TEST_SCOPE, "${{ needs.scope.outputs.scope }}");
+      assert.equal(ci.jobs[jobId].steps.at(-1)?.env?.TEST_SCOPE, "${{ needs.scope.outputs.validation_scope }}");
     }
     assert.deepEqual(
       ci.jobs[jobId].steps.flatMap(step => step.run ?? []),
@@ -1123,7 +1194,7 @@ test("the required check reports and requires exactly the successful jobs for th
   assert.equal(check.if, "${{ always() }}");
   assert.deepEqual(check.needs, dependencies);
   // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression, not JavaScript interpolation.
-  assert.equal(check.outputs?.scope, "${{ needs.scope.outputs.scope }}");
+  assert.equal(check.outputs?.scope, "${{ needs.scope.outputs.validation_scope }}");
   const gate = check.steps[0];
   assert.equal(check["continue-on-error"], undefined);
   assert.equal(gate["continue-on-error"], undefined);
@@ -1138,7 +1209,7 @@ test("the required check reports and requires exactly the successful jobs for th
       bindings.map(([key, value]) => {
         const job = value.match(/^\$\{\{ needs\.([\w-]+)\.result \}\}$/)?.[1];
         // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression, not JavaScript interpolation.
-        assert.ok(job || value === "${{ needs.scope.outputs.scope }}", value);
+        assert.ok(job || value === "${{ needs.scope.outputs.validation_scope }}", value);
         return [key, job ? results[job] : scope];
       }),
     );
@@ -1155,6 +1226,7 @@ test("the required check reports and requires exactly the successful jobs for th
   for (const scope of allScopes) {
     const required = new Set(["scope"]);
     if (scope === "docs") required.add("docs");
+    else if (scope === "labeler") required.add("node-static").add("node-tests-1");
     else {
       for (const job of ["node-static", ...nodeShardJobs]) required.add(job);
       if (scope === "us") for (const job of e2eFeatureJobs) required.add(job);
@@ -1335,7 +1407,7 @@ test("CI reports browser selection to the job summary in reporting-only mode wit
   assert.equal(scope.outputs?.browser_reason, "${{ steps.scope.outputs.browser_reason }}");
   const reportStep = scope.steps.find(step => step.id === "browser-report");
   assert.ok(reportStep?.run, "scope job must include the browser-report step");
-  assert.equal(reportStep.env?.SCOPE, scope.outputs?.scope);
+  assert.equal(reportStep.env?.SCOPE, scope.outputs?.validation_scope);
   assert.equal(reportStep.env?.BROWSER, scope.outputs?.browser);
   assert.equal(reportStep.env?.BROWSER_REASON, scope.outputs?.browser_reason);
   // biome-ignore lint/suspicious/noTemplateCurlyInString: GitHub Actions expression, not JavaScript interpolation.
