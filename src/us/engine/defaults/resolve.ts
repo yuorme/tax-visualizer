@@ -508,10 +508,12 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
   const component = (name: "countyEffectivePercentOfGross" | "cityEffectivePercentOfGross") =>
     resolveInput(local.status === "available" ? local[name] : { ...local, unit: "percent" }, overrides?.[name]);
   const residence = assumedSeniorResidence(scenario, data.jurisdiction);
+  const comparisonBills: Partial<Record<Jurisdiction, number | undefined>> = {
+    "US-PA": scenario.paComparisonPropertyBill,
+    "US-OK": scenario.okComparisonPropertyBill,
+  };
   const annualPropertyBill =
-    data.jurisdiction === "US-PA" && scenario.home !== "US-PA"
-      ? scenario.paComparisonPropertyBill
-      : overrides?.annualPropertyBill;
+    data.jurisdiction === scenario.home ? overrides?.annualPropertyBill : comparisonBills[data.jurisdiction];
   const propertyReliefAlreadyIncluded =
     annualPropertyBill !== undefined && (overrides?.propertyReliefAlreadyIncluded ?? true);
   const pricing = (quantities as Spending)[njPricing];

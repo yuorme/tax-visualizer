@@ -16,7 +16,7 @@ import {
 } from "./care.ts";
 import { type DcCare, dcCareChildren, dcCareTip, renderDcCareForms } from "./dc-care.ts";
 import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
-import { applyTopicPending, FieldError, fieldsFor, showsPennsylvania, type TopicField } from "./fields.ts";
+import { applyTopicPending, FieldError, fieldsFor, showsState, type TopicField } from "./fields.ts";
 import css from "./topics.css" with { type: "text" };
 import { type TopicView, topicNames, viewSchema } from "./view.ts";
 
@@ -901,7 +901,14 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     },
     read(s: UsScenario) {
       // Region changes can hide pending edits without changing the home or destination.
-      const paVisible = showsPennsylvania(s.home, view);
+      const okVisible = showsState(s.home, view, "US-OK");
+      if (s.home === "US-OK" || !okVisible) pending.delete("okComparisonPropertyBill");
+      if (!okVisible) {
+        for (const id of pending.keys()) {
+          if (id.startsWith("ok") && !id.startsWith("okExemptPension-")) pending.delete(id);
+        }
+      }
+      const paVisible = showsState(s.home, view, "US-PA");
       if (s.home === "US-PA" || !paVisible) pending.delete("paComparisonPropertyBill");
       if (!paVisible) {
         for (const id of [

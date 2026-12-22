@@ -150,7 +150,7 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
   const nmHousing = nm && jurisdictions.find(j => j.jurisdiction === "US-NM")?.housingCredits;
   // Ask for the next unresolved fact. Keep a granted claim editable, including
   // when a launch example supplied the answers implicitly.
-  const ok = [home, away].find(r => r?.jurisdiction === "US-OK")?.incomeTax;
+  const ok = results.find(r => r.jurisdiction === "US-OK")?.incomeTax;
   const returns = ok?.status === "complete" ? ok.value.stateTaxes : [];
   const okRelief = {
     gaps: ok?.status === "incomplete" ? ok.gaps.map(g => g.path) : [],

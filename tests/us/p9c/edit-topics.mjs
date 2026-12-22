@@ -1183,6 +1183,68 @@ async function exercise(page) {
   assert.equal(savedOwner.seniorResidence, undefined);
   assert.equal(await field("paComparisonPropertyBill").inputValue(), "4500");
   await fits();
+
+  // #1103 The South Central chart can ask for 538-S facts without a destination.
+  const okBar = page.locator('#us-region-plot [aria-label^="OK ·"]');
+  const okRenter = defaultUsScenario();
+  okRenter.tenure = "renter";
+  okRenter.filingUnit = profiles.find(p => p.id === "single-eitc").filingUnit;
+  await open(link(okRenter));
+  assert.equal(await field("okSalesClaim").count(), 0);
+  await region("South Central");
+  assert.equal(await page.inputValue("#us-destination"), "");
+  assert.match(await okBar.getAttribute("aria-label"), /Coverage gap/);
+  await select("okSalesClaim", "ordinary");
+  await fill("okOtherReceipts", 0);
+  await fill("okReceived-federal", 0);
+  await fill("okReceived-oklahoma", 0);
+  assert.match(await okBar.getAttribute("aria-label"), /Estimated yearly tax/);
+  await fits();
+
+  const okOwner = defaultUsScenario();
+  okOwner.home = "US-WA";
+  okOwner.filingUnit = profiles.find(p => p.id === "single-senior-working-pension").filingUnit;
+  await open(link(okOwner));
+  await region("South Central");
+  await topic("Retirement");
+  await level("Advanced");
+  await fill("okExemptPension-1", 0);
+  await topic("Home");
+  await level("Advanced");
+  await fill("annualPropertyBill", 6500);
+  assert.match(await okBar.getAttribute("aria-label"), /Coverage gap/);
+  const waTotal = await total();
+  const okBill = "okComparisonPropertyBill";
+  await field(okBill).fill("invalid");
+  assert.equal(await field(okBill).getAttribute("aria-invalid"), "true");
+  await region("West");
+  assert.equal(await field(okBill).count(), 0);
+  await region("South Central");
+  assert.equal(await field(okBill).inputValue(), "");
+  await fill(okBill, 4500);
+  assert.equal(await total(), waTotal);
+  assert.match(await okBar.getAttribute("aria-label"), /Estimated yearly tax/);
+  const shared = await share();
+  assert.equal(shared.homeOverrides.annualPropertyBill, 6500);
+  assert.equal(shared[okBill], 4500);
+  assert.equal(shared.seniorResidence, undefined);
+  assert.equal(await field(okBill).inputValue(), "4500");
+  await fits();
+  await away("US-OK");
+  const okTotal = await total("comparison");
+  assert.ok((await okBar.getAttribute("aria-label")).includes(okTotal));
+  await region("West");
+  await fill("annualPropertyBill", 6750);
+  assert.notEqual(await total(), waTotal);
+  assert.equal(await total("comparison"), okTotal);
+  await fill(okBill, 5000);
+  assert.notEqual(await total("comparison"), okTotal);
+  assert.equal(draft().homeOverrides.annualPropertyBill, 6750);
+  assert.equal(draft()[okBill], 5000);
+  await fits();
+  await select("tenure", "renter");
+  assert.equal(await field(okBill).count(), 0);
+  assert.equal(draft()[okBill], undefined);
 }
 
 const contexts = topicContextsFor(process.argv.slice(2));
