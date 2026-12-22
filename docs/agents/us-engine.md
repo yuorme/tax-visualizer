@@ -68,5 +68,6 @@ approve and list should-fix findings for the follow-up issue. The separate minor
 ## Editor inputs
 - A field that depends on another, such as a credit's qualifying share of a bill, clears with it on removal, moves and
   tenure changes. Entering a bill must not drop or double-count a credit. Test both entry orders.
-- Every published result must be reachable from `defaultUsScenario()` through questions the editor offers.
+- For each published result affected by the change, verify reachability from `defaultUsScenario()` through
+  questions the editor offers. Linked gaps remain acceptable in interim reviews under the criteria above.
 - After a second failed fix on the same field, the orchestrator orders a diagnosis or splits the field out.

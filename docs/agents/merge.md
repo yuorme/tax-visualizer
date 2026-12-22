@@ -52,12 +52,13 @@ reviewer's model alone does not require human review or human merge.
 Keep `npm run watch:prs` running in the background while any pull request awaits human merge or auto-merge.
 On exit, act on the reported changes or check pending pull requests after a timeout, then restart while any remain.
 
-After queueing, push nothing except `gh pr update-branch N`: extra commits would merge unreviewed once CI passes, so
-to add some, cancel first with `gh pr merge N --disable-auto`. The "branches must be up to date" rule on `main`
-stays (the user prefers testing every combination; a merge queue would need a GitHub organization), so a queued pull
-request stalls when another merges first. While a human-merge PR is on auto-merge with CI running, hold every other
-merge. If one must go first, run `gh pr update-branch N` on the human-merge PR right after. Follow the [generated
-evidence procedure](#generated-evidence) where it applies. Serialize branch updates across the ordinary auto-merge
+Never run `gh pr update-branch N` on a PR carrying generated evidence, including a human-merge PR. If `main`
+moves, follow the [generated evidence procedure](#generated-evidence) for fresh review and CI.
+For other queued PRs, only `gh pr update-branch N` is allowed. Before adding commits, cancel auto-merge with
+`gh pr merge N --disable-auto` to prevent unreviewed changes from merging. Keep the up-to-date requirement on
+`main` to test every combination. While a human-merge PR is on auto-merge with CI running, hold every other merge.
+If another merge must go first, immediately update the human-merge PR with `gh pr update-branch N` only if it
+carries no generated evidence. Serialize branch updates across the ordinary auto-merge
 queue. After each merge, recheck the queue and run `gh pr update-branch N` only for the next eligible PR behind
 `main`. Wait until that PR merges or its refresh stalls, then reassess against current `main`. A refresh stalls if
 the branch falls behind again, develops conflicts or its required `check` finishes without success. A queued or

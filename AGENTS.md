@@ -73,9 +73,10 @@ Record the class, exact model ID and effort in the brief and retro.
 | Complex | Engine refactors, complicated UI changes | `coder-complex` |
 | Data | A year's or a program's figures | `data-collector` |
 
-**Review models.** Any review slot may use a model that authored the branch. Use `reviewer-r1` for round 1 and
-`reviewer-r2` for later deltas at high or above. A single review of a Simple PR, or a narrow delta check with no
-tax-rule change, uses Astra medium. Wait if no reviewer qualifies.
+**Review models.** Any review slot may use a model that authored the branch. Plan `reviewer-simple` (Astra medium)
+for single reviews of Simple PRs and narrow delta reviews with no tax-rule change. Otherwise plan `reviewer-r1`
+for round 1 and `reviewer-r2` for later rounds, both at high. Wait if no reviewer qualifies.
+Orchestrator replays use `checker` and do not count as reviews. The orchestrator decides approval.
 
 Every dispatch requires a `run` decision from `quota-router plan`. If the binary is missing or the planner exits 2,
 follow the diagnostic and reporting steps in [Usage limits](CLAUDE.md#usage-limits).
