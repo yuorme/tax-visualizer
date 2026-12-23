@@ -23,13 +23,12 @@ When PRs await merge, start `npm run watch:prs` with a `run_in_background` Bash 
 
 ## Naming background jobs
 
-Name each background job (Bash `description`, subagent description) `<task> <ref> <model>-<effort> — <brief>`,
-e.g. `review PR#1011 sol-xh — wave-2 integration arm A` or `watch PR#1011 - — merge queue`. Task: `code`, `fix`,
-`data`, `review`, `exp`, `report`, `research`, `watch` or `test`. Ref: `PR#N` once a pull request exists, else `I#N`,
-else `-`. Model is the short name of the planned ID in `~/.quota-router.toml` (`sol` = `gpt-6.2-sol`, `astra` =
-`gpt-6.3-astra`, `agy-opus` = agy's `claude-opus-5-5`, `neon`, `hydrogen`, and Claude Code's `opus`, `sonnet`,
-`haiku`); effort is `lo`, `md`, `hi`, `xh` or `mx`. A job with no model (a watcher or script) uses `-` for
-`<model>-<effort>`. Brief: five words or fewer.
+Name each background job (Bash `description`, subagent description) `<task> <ref> <model>-<effort> — <brief>`, e.g.
+`review PR#1011 sol-xh — wave-2 integration arm A` or `watch PR#1011 - — merge queue`. Task: `code`, `fix`, `data`,
+`review`, `exp`, `report`, `research`, `watch` or `test`. Ref: `PR#N` once a pull request exists, else `I#N`, else
+`-`. Model is the short name of the planned ID in `~/.quota-router.toml` (`sol` = `gpt-6.2-sol`, `astra` =
+`gpt-6.3-astra`, `neon`, `helium`, and Claude Code's `opus`, `sonnet`, `haiku`); effort is `lo`, `md`, `hi`, `xh` or
+`mx`. A job with no model (a watcher or script) uses `-` for `<model>-<effort>`. Brief: five words or fewer.
 
 ## Local validation
 
