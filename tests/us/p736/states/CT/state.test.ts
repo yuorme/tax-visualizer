@@ -394,9 +394,11 @@ for (const state of ["CT", "WI"] as const) {
       };
       for (const field of ["sales", "property", "federal_gasoline", "state_gasoline", "county-income", "city-income"]) {
         assert.ok(sheet[field]?.trim(), `${id}/${field}`);
-        const line = tax.lines.find(l => l.id === field.replace("_", "-"));
+        const line: HouseholdJurisdictionResult["tax"]["lines"][number] | undefined = tax.lines.find(
+          l => l.id === field.replace("_", "-"),
+        );
         assert.ok(line, `${id}/${field}`);
-        const amount = line.status === "inapplicable" ? 0 : line.amount;
+        const amount: number | undefined = line.status === "inapplicable" ? 0 : line.amount;
         assert.ok(amount !== undefined && assert.within(amount, Number(sheet[field]), 0.01), `${id}/${field}`);
       }
       const plus = { property: String(Number(sheet.property) + 14) };
