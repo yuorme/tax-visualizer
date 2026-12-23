@@ -215,12 +215,22 @@ export const housingCredits: CreditRegistry = {
       const incomeShare = roundedPercentOf(income, number(params, "income-share", "percent"));
       if (incomeShare >= base) return { amount: 0 };
       let tax: number;
-      if (input.quantities.tenure === "owner")
-        tax = Math.round(
-          amount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax") +
-            (updated ? (input.filingUnit.meDeferredTax ?? 0) : 0),
-        );
-      else {
+      if (input.quantities.tenure === "owner") {
+        // Line 4 increases with the cash bill. On filed lines priceNortheast tests zero and
+        // the entire qualifying payment, keeping the state's payment at both endpoints.
+        const { annualOwnerTax, northeastClaimBound } = input.jurisdictionInputs;
+        const bill =
+          updated && annualOwnerTax.status === "missing"
+            ? northeastClaimBound === "maximum"
+              ? Infinity
+              : 0
+            : housingPayment(input);
+        const paid = updated ? Math.min(bill, input.filingUnit.meEligiblePropertyTax ?? bill) : bill;
+        tax =
+          paid === Infinity
+            ? Infinity
+            : Math.round(decimalSum(paid, updated ? (input.filingUnit.meDeferredTax ?? 0) : 0));
+      } else {
         let rent = Math.round(
           amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"),
         );

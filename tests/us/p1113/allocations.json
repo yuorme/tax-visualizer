@@ -1,0 +1,29 @@
+[
+  {
+    "first": 187,
+    "second": 150,
+    "state": 122,
+    "credit": 53,
+    "federalTaxable": 50900,
+    "federalTax": 5615,
+    "total": 44934
+  },
+  {
+    "first": 188,
+    "second": 149,
+    "state": 123,
+    "credit": 53,
+    "federalTaxable": 50899,
+    "federalTax": 5609,
+    "total": 44929
+  },
+  {
+    "first": 343,
+    "second": 150,
+    "state": 132,
+    "credit": 46,
+    "federalTaxable": 50883,
+    "federalTax": 5609,
+    "total": 44945
+  }
+]
