@@ -44,7 +44,7 @@ for (const [tenure, subtotal] of [
           countyEffectivePercentOfGross: 0,
           cityEffectivePercentOfGross: 0,
         };
-      function check(expected: number | null, changes: Record<string, string> = {}) {
+      function check(expected: number, changes: Record<string, string> = {}) {
         applyTopicPending("Household", s, view, new Map(Object.entries(changes)));
         s = restore(s);
         const { home, chart } = topicEstimate({ scenario: s, chartMembers: ["US-OR"] }, data);
@@ -52,31 +52,30 @@ for (const [tenure, subtotal] of [
         const { tax } = home;
         const line = tax.lines.find(l => l.id === wbf);
         assert.ok(line);
-        assert.equal(tax.eligibleForRanking, expected !== null);
+        assert.equal(tax.eligibleForRanking, true);
         assert.equal(chart[0].total, tax.netYearlyTax);
         const before = subtotal - (baker ? 28.2977 : 0);
-        if (expected === null) {
-          assert.equal(line.status, "missing");
-          assert.equal(tax.status, "incomplete");
-          assert.equal(tax.netYearlyTax, null);
-          assert.ok(Math.abs(tax.knownTaxSubtotal - before) < 0.0001);
-        } else {
-          assert.equal(line.amount, expected);
-          assert.equal(tax.status, "complete");
-          assert.ok(Math.abs(tax.netYearlyTax - before - expected) < 0.0001, String(tax.netYearlyTax));
-        }
+        assert.equal(line.status, "estimated");
+        assert.equal(line.amount, expected);
+        assert.equal(
+          Boolean(line.assumption),
+          s.filingUnit.adults.some(a => s.orWbfHours?.[a.id] === undefined),
+        );
+        assert.equal(tax.status, "complete");
+        assert.ok(Math.abs(tax.netYearlyTax - before - expected) < 0.0001, String(tax.netYearlyTax));
+        assert.equal(tax.knownTaxSubtotal, tax.netYearlyTax);
       }
-      check(null);
-      check(null, { "orWbfHours-1": "1200" });
+      check(37.44);
+      check(29.52, { "orWbfHours-1": "1200" });
       check(21.6, { "orWbfHours-2": "1200" });
       check(29.52, { "orWbfMethod-1": "untracked-flat" });
       check(37.44, { "orWbfMethod-2": "untracked-flat" });
-      check(null, { "orWbfMethod-2": "" });
+      check(37.44, { "orWbfMethod-2": "" });
       check(18.72, { "orWbfHours-2": "0" });
       check(29.94, { "orWbfHours-2": "1246.5" });
       assert.deepEqual(s.orWbfHours, { "adult-1": "untracked-flat", "adult-2": 1246.5 });
-      check(null, { "orWbfHours-2": "" });
-      check(null, { "orWbfMethod-1": "" });
+      check(37.44, { "orWbfHours-2": "" });
+      check(37.44, { "orWbfMethod-1": "" });
       assert.equal(s.orWbfHours, undefined);
     });
   }
@@ -105,6 +104,11 @@ test("Oregon comparison matches IDs, ignores nonworkers and leaves home unchange
   assert.deepEqual(ids(view), []);
   assert.deepEqual(ids(compare), ["orWbfMethod-2", "orWbfHours-2"]);
   const before = topicEstimate({ scenario: s, destination }, data);
+  assert.equal(before.destination.status, "available");
+  const assumed = before.destination.tax.lines.find(l => l.id === wbf);
+  assert.equal(assumed?.status, "estimated");
+  assert.equal(assumed.amount, 18.72);
+  assert.match(assumed.assumption ?? "", /earner 2 \(2,080 hours/);
   applyTopicPending("Household", s, compare, new Map([["orWbfHours-2", "29.5"]]));
   assert.equal(s.orWbfHours.paid, 29.5);
   const after = topicEstimate({ scenario: restore(s), destination }, data);

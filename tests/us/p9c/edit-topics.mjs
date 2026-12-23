@@ -88,17 +88,30 @@ async function exercise(page) {
     await open(link(scenario));
     const chart = page.locator('#us-region-plot [aria-label^="OR ·"]');
     const heading = page.locator("#us-estimate h3").first();
-    const gap = async () => {
-      assert.equal(await heading.textContent(), "Known yearly tax subtotal");
-      assert.match(await chart.getAttribute("aria-label"), /Coverage gap/);
-      assert.match(await page.locator("#us-estimate").textContent(), /Oregon WBF needs assessable hours/);
+    const full = tenure === "owner" ? "$20,337" : "$16,278";
+    const assumption = page.locator('#us-estimate [aria-label="Source for oregon wbf"]');
+    const assumed = async (amount, earners) => {
+      assert.equal(await heading.textContent(), "Estimated yearly tax");
+      assert.equal(await total(), amount);
+      assert.ok((await chart.getAttribute("aria-label")).includes(amount));
+      assert.match(await page.locator("#us-estimate").textContent(), /Full-time assumed/);
+      assert.ok((await page.locator("#us-estimate").textContent()).includes(`Full-time assumed for ${earners}`));
+      for (const attribute of ["aria-label", "data-tip"])
+        assert.ok((await chart.getAttribute(attribute)).includes(`Full-time work assumed for ${earners}`));
+      await assumption.click();
+      const tip = await page.locator("#tip").textContent();
+      assert.match(tip, /Oregon DCBS.*Workers’ Benefit Fund/);
+      assert.equal(tip.includes("hours each"), earners.includes(" and "));
+      assert.ok((await page.locator("#tip").textContent()).includes(`assumed for ${earners} (2,080 hours`));
+      await fits();
+      await page.keyboard.press("Escape");
     };
-    await gap();
+    await assumed(full, "earner 1 and earner 2");
     assert.equal(await field("orWbfHours-1").inputValue(), "");
-    assert.equal(await origin("orWbfHours-1"), "Unknown");
+    assert.equal(await origin("orWbfHours-1"), "Assumed");
     for (const [name, pattern] of [
       ["reporting", /untracked work paid weekly or biweekly/],
-      ["annual assessable hours", /overtime.*paid travel.*Exclude leave.*standby/],
+      ["annual assessable hours", /Blank assumes full-time.*overtime.*paid travel.*Exclude leave.*standby/],
     ]) {
       await page.getByRole("button", { name: `About earner 1 oregon wbf ${name}` }).click();
       const tip = page.locator("#tip");
@@ -109,8 +122,9 @@ async function exercise(page) {
       await page.keyboard.press("Escape");
     }
     await fill("orWbfHours-1", 1200);
-    await gap();
+    await assumed(mixed, "earner 2");
     await fill("orWbfHours-2", 1200);
+    assert.equal(await assumption.count(), 0);
     assert.equal(await heading.textContent(), "Estimated yearly tax");
     assert.equal(await total(), tracked);
     assert.ok((await chart.getAttribute("aria-label")).includes(tracked));
@@ -135,8 +149,9 @@ async function exercise(page) {
     assert.equal(await origin("orWbfHours-1"), "User-entered");
     assert.equal(await total(), tenure === "owner" ? "$20,319" : "$16,260");
     await clear("earner 1 oregon wbf annual assessable hours");
-    await gap();
+    await assumed(full, "earner 1");
     await select("orWbfMethod-2", "");
+    await assumed(full, "earner 1 and earner 2");
     assert.equal(draft().orWbfHours, undefined);
     await fill("orWbfHours-1", 1200);
     await page.fill("#us-wages-2", "0");
@@ -145,6 +160,25 @@ async function exercise(page) {
     assert.equal(await heading.textContent(), "Estimated yearly tax");
     await fits();
   }
+  const toOregon = profileScenario(oregonFamily, "owner", "US-OK", "US-OR");
+  delete toOregon.orWbfHours;
+  await open(link(toOregon));
+  await away("US-OR");
+  const homeTotal = await total();
+  const oregonColumn = page.locator("#us-comparison");
+  assert.equal(await total("comparison"), "$18,399");
+  assert.match(await oregonColumn.textContent(), /Full-time assumed/);
+  assert.doesNotMatch(await page.locator("#us-estimate").textContent(), /Full-time assumed/);
+  await fill("orWbfHours-2", 0);
+  assert.equal(await total("comparison"), "$18,380");
+  assert.equal(await origin("orWbfHours-2"), "User-entered");
+  await select("orWbfMethod-1", "untracked-flat");
+  assert.doesNotMatch(await oregonColumn.textContent(), /Full-time assumed/);
+  await clear("earner 2 oregon wbf annual assessable hours");
+  assert.equal(await total("comparison"), "$18,399");
+  assert.match(await oregonColumn.textContent(), /Full-time assumed/);
+  assert.equal(await total(), homeTotal);
+  await fits();
   for (const home of ["US-DE", "US-MD", "US-GA", "US-NC", "US-SC", "US-VA", "US-WV", "US-NY", "US-PA"]) {
     const pension = `${home.slice(3).toLowerCase()}Pension`;
     const senior = structuredClone(owner);

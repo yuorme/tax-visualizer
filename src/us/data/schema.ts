@@ -625,6 +625,14 @@ export const publicationEditSchema = z.strictObject({
 });
 export type PublicationEdit = z.infer<typeof publicationEditSchema>;
 
+// Text typed into the Oregon hours field and the yearly employee amount each accepted entry must add, worked out by
+// hand. Rejected entries must leave the saved answer alone.
+export const publicationOregonHoursSchema = z.strictObject({
+  untrackedFlatUsd: nonnegativeSchema,
+  annual: z.array(z.strictObject({ entry: z.string().min(1), usd: nonnegativeSchema })).min(1),
+  rejected: z.array(z.string().min(1)).min(1),
+});
+
 export const publicationProfilesFileSchema = z
   .strictObject({
     year: taxYearSchema,
@@ -632,6 +640,7 @@ export const publicationProfilesFileSchema = z
     editableInputs: z.strictObject({
       profiles: z.array(identifierSchema).min(1),
       edits: z.array(publicationEditSchema).min(1),
+      orWbfHours: publicationOregonHoursSchema.optional(),
     }),
     // Offline performance: diagnostic budget reported by verify:publication (never a status.yaml blocker).
     performance: z.strictObject({ maxBarMilliseconds: z.number().positive() }),

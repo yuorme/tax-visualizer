@@ -74,7 +74,7 @@ export function regionChart(root: HTMLElement, select: (region: Region) => void)
         button.type = "button";
         button.className = "code us-chart-column";
         button.tabIndex = column === entry ? 0 : -1;
-        button.dataset.tip = `${name}${role} · ${detail}`;
+        button.dataset.tip = [`${name}${role}`, detail, column.assumption].filter(Boolean).join(" · ");
         const code = jurisdiction.slice(3);
         button.setAttribute("aria-label", `${code} · ${button.dataset.tip}`);
         button.innerHTML =

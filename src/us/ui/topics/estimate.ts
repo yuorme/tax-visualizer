@@ -210,13 +210,24 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
       add(`Earner ${i + 1} traditional 401(k)`, worker.traditional401k);
       add(`Earner ${i + 1} Roth 401(k)`, worker.roth401k);
     }
+  function wbfDisclosure(tax?: HouseholdJurisdictionResult["tax"]) {
+    const line = tax?.lines.find(line => line.id === "or-workers-benefit-fund");
+    if (line?.amount === undefined || !line.assumption) return;
+    const earners = line.assumption.match(/earner \d+/g) ?? [];
+    const detail = earners.length === 1 ? line.assumption.replace(" hours each", " hours") : line.assumption;
+    const evidence = line.evidence.find(e => e.sources.length === 1 && e.sources.includes("p4-w-or-wbf-detail"));
+    return { amount: line.amount, detail, earners: earners.join(" and "), evidence };
+  }
   function column(result?: HouseholdJurisdictionResult) {
     if (!result) return { status: "missing" } as const;
     for (const input of Object.values(result.inputs)) if (typeof input === "object") collect(input);
     if (result.inputs.miCityTax) collectEvidence(result.inputs.miCityTax.evidence);
+    const wbf = wbfDisclosure(result.tax);
+    if (wbf?.evidence) collectEvidence(wbf.evidence);
     return {
       status: "available",
       tax: result.tax,
+      wbf,
       inputs: result.inputs,
       assumptions,
       gallons: quantities.annualGasolineUsGallons,
@@ -235,7 +246,13 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
     clearStaleNhDp8: !!nh?.clearStale,
     chart: chartMembers.map(jurisdiction => {
       const tax = results.find(r => r.jurisdiction === jurisdiction)?.tax;
-      return { jurisdiction, total: tax?.netYearlyTax ?? null, subtotal: tax?.knownTaxSubtotal ?? null };
+      const wbf = wbfDisclosure(tax);
+      return {
+        jurisdiction,
+        total: tax?.netYearlyTax ?? null,
+        subtotal: tax?.knownTaxSubtotal ?? null,
+        ...(wbf && { assumption: `Oregon WBF · ${wbf.detail}` }),
+      };
     }),
     quantities,
     sources,
