@@ -111,6 +111,16 @@ test("clearing a PIT-CG row moves only the unfinished text below it", () => {
   }
 });
 
+test("freeing days accepts a rejected row above the edit while another row is unfinished", () => {
+  const { edit, drafts, saved } = editor({ b: [row(300, 1), row(10, 8), row(40, 2)] });
+  edit("nmDays-2-4", "5");
+  edit("nmDays-2-1", "330");
+  assert.deepEqual(saved()?.qualifyingCare?.b[0], row(300, 1));
+  edit("nmDays-2-3", "20");
+  assert.deepEqual(drafts(), { "nmDays-2-4": "5" });
+  assert.deepEqual(saved()?.qualifyingCare?.b, [row(330, 1), row(10, 8), row(20, 2)]);
+});
+
 test("a child's statements can fill all 365 days of 2026 and no more", () => {
   const { edit, drafts, saved } = editor({ b: [row(300, 1), row(10, 8)] });
   edit("nmDays-2-1", "356");
