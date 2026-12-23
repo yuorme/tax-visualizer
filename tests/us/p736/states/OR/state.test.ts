@@ -23,6 +23,7 @@ import {
   profileScenario,
 } from "../../../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../../../src/us/publication/load.ts";
+import { unansweredHoursReason } from "../../../../../src/us/publication/oregon-hours.ts";
 import { jurisdictionStatus } from "../../../../../src/us/publication/status.ts";
 
 const assert: StateAssertions = stateAssertions("OR");
@@ -57,7 +58,7 @@ const leave = "or-paid-family-medical-leave";
 const transit = "or-statewide-transit";
 const wbf = "or-workers-benefit-fund";
 
-test("OR stays withheld after acceptance pending worker edits and WBF propagation checks", () => {
+test("OR stays withheld after acceptance because an unanswered wage household gets no total", () => {
   const launch = withFacts(structuredClone(ctx.launch), full);
   launch.acceptance.verifiedJurisdictions.push("US-OR");
   const check = checkJurisdiction(ctx.data, launch, "US-OR");
@@ -67,10 +68,11 @@ test("OR stays withheld after acceptance pending worker edits and WBF propagatio
   assert.equal(status.status, "withheld");
   assert.equal(status.blockers.length, 1);
   const [blocker] = status.blockers;
-  assert.equal(blocker.check, "editable-inputs");
+  // Only the unanswered page is left: every per-worker entry passes at home and from Oklahoma.
+  assert.equal(blocker.check, "complete");
   assert.equal(blocker.path, "orWbfHours");
   assert.deepEqual(blocker.issues, [906]);
-  assert.equal(blocker.reason, "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).");
+  assert.equal(blocker.reason, unansweredHoursReason);
   const paid = cases
     .filter(({ input }) => input.filingUnit.adults.some(a => a.grossAnnualWages > 0))
     .map(({ input }) => `${input.profile}/${input.tenure}`)

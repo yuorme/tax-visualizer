@@ -193,11 +193,11 @@ jurisdictions:
         reason: Independent launch comparisons are incomplete or outside the $15 threshold for US-OR (#736).
         profiles:
           - every launch profile
-      - check: editable-inputs
+      - check: complete
         path: orWbfHours
         issues:
           - 906
-        reason: Oregon WBF publication requires per-worker hours edits and propagation checks (#906).
+        reason: A household with wages gets no Oregon total or ranking until every worker's WBF hours are entered (#906).
         profiles:
           - hoh-child-care/owner
           - hoh-child-care/renter

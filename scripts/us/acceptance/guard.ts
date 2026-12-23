@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { after } from "node:test";
 import { checkJurisdiction, offered } from "../../../src/us/publication/check.ts";
 import { loadStatus } from "../../../src/us/publication/load.ts";
+import { unansweredHoursReason } from "../../../src/us/publication/oregon-hours.ts";
 import michigan from "../../../tests/us/p812/mi-city-golden.json" with { type: "json" };
 import { type context, preview } from "./batch.ts";
 import { controlProfiles, launchCases } from "./cases.ts";
@@ -714,13 +715,11 @@ export function guardedPreview(state: string, ctx: Context) {
   assert.deepEqual(result.status.blockers, [...pending, ...(editorHold ? holds : [])], code);
   if (editorHold) {
     assert.equal(holds.length, 1, code);
-    assert.equal(holds[0].check, "editable-inputs", code);
+    // The entries themselves pass. What remains is the page before anyone answers.
+    assert.equal(holds[0].check, "complete", code);
+    assert.equal(holds[0].path, "orWbfHours", code);
     assert.deepEqual(holds[0].issues, [906], code);
-    assert.equal(
-      holds[0].reason,
-      "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).",
-      code,
-    );
+    assert.equal(holds[0].reason, unansweredHoursReason, code);
   }
   const keys = [...base.oracle.keys()].sort();
   assert.equal(keys.length, 30);
@@ -739,11 +738,11 @@ export function guardedPreview(state: string, ctx: Context) {
     guardInput(sample, pe, true);
     if (state === "OR" && filingUnit.adults.some(a => a.grossAnnualWages > 0))
       expectedHolds.push({
-        check: "editable-inputs",
+        check: "complete",
         profile: `${profile}/${tenure}`,
         view: "home",
         path: "orWbfHours",
-        reason: "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).",
+        reason: unansweredHoursReason,
       });
     const control = scoreControl(sample, tables, evidence);
     guardRun(run, hand, control, sample, tables, evidence);

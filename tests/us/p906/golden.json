@@ -1,0 +1,33 @@
+{
+  "withoutFund": {
+    "single": {
+      "home": { "owner": 17735.0578, "renter": 13778.1438 },
+      "column": { "owner": 15773.4053, "renter": 13903.38 }
+    },
+    "mfj-two-children": {
+      "home": { "owner": 20299.9374, "renter": 16241.0234 },
+      "column": { "owner": 18361.5213, "renter": 16491.496 }
+    }
+  },
+  "answers": {
+    "single": [
+      { "hours": ["flat"], "fund": 18.72 },
+      { "hours": ["2080"], "fund": 18.72 },
+      { "hours": ["1200"], "fund": 10.8 },
+      { "hours": ["1246.5"], "fund": 11.22 },
+      { "hours": ["0"], "fund": 0 },
+      { "hours": [""], "fund": null }
+    ],
+    "mfj-two-children": [
+      { "hours": ["flat", "flat"], "fund": 37.44 },
+      { "hours": ["1200", "flat"], "fund": 29.52 },
+      { "hours": ["flat", "1200"], "fund": 29.52 },
+      { "hours": ["1246.5", "1200"], "fund": 22.02 },
+      { "hours": ["0", "flat"], "fund": 18.72 },
+      { "hours": ["0", "0"], "fund": 0 },
+      { "hours": ["1200", ""], "fund": null },
+      { "hours": ["", "flat"], "fund": null },
+      { "hours": ["", ""], "fund": null }
+    ]
+  }
+}
