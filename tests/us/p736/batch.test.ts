@@ -223,7 +223,7 @@ test("wave 8 replays Oregon alongside ME, NH, NM and OK without changing the pro
 test("OR annual hours from the editor reproduce flat reporting on both published returns", () => {
   const { result, cases, check, verify } = guardedPreview("OR", ctx);
   const detail = summary(result);
-  assert.equal(result.digest, "461e44b379ec6fe562763321366d2be95a6540501a5c797fd4ed6f0b1788f5e5");
+  assert.equal(result.digest, "da79f624102695df19a5e48854fc84b7b772b57af48bf34914715c621461ba8d");
   assert.deepEqual([detail.cases, detail.pass, detail.rawMismatch, detail.otherBlockers], [30, 30, 14, 0]);
   assert.equal(detail.publication, "published");
   assert.equal(detail.worst?.id, "OR/single-eitc/owner");

@@ -141,11 +141,11 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
       amount,
     );
   }
-  const wbf = tax.lines.find(line => line.id === "or-workers-benefit-fund");
-  if (wbf?.amount !== undefined && wbf.assumption) {
+  const { wbf } = estimate;
+  if (wbf) {
     lines.append(
-      termWithSource("Oregon WBF", undefined, sources, wbf.assumption),
-      element("dd", `${cents.format(wbf.amount)} · Full-time assumed`),
+      termWithSource("Oregon WBF", wbf.evidence, sources, `${wbf.detail} Source: Oregon DCBS.`),
+      element("dd", `${cents.format(wbf.amount)} · Full-time assumed for ${wbf.earners}`),
     );
   }
   local.append(lines);

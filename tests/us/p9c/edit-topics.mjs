@@ -95,7 +95,13 @@ async function exercise(page) {
       assert.equal(await total(), amount);
       assert.ok((await chart.getAttribute("aria-label")).includes(amount));
       assert.match(await page.locator("#us-estimate").textContent(), /Full-time assumed/);
+      assert.ok((await page.locator("#us-estimate").textContent()).includes(`Full-time assumed for ${earners}`));
+      for (const attribute of ["aria-label", "data-tip"])
+        assert.ok((await chart.getAttribute(attribute)).includes(`Full-time work assumed for ${earners}`));
       await assumption.click();
+      const tip = await page.locator("#tip").textContent();
+      assert.match(tip, /Oregon DCBS.*Workers’ Benefit Fund/);
+      assert.equal(tip.includes("hours each"), earners.includes(" and "));
       assert.ok((await page.locator("#tip").textContent()).includes(`assumed for ${earners} (2,080 hours`));
       await fits();
       await page.keyboard.press("Escape");

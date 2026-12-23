@@ -62,6 +62,7 @@ Clearing restores the estimate. Two half-time workers are overstated by $18.72 a
 overstate tax by up to $18.72 per worker ($37.44 for two). Overtime can reverse the error.
 This exception to the $15 rule applies only to blank Oregon WBF hours. It sets no precedent for another
 state, changes no comparison tolerance and supplies no other answers.
+See [#736](https://github.com/yuorme/tax-visualizer/issues/736) for launch verification.
 [Decision and limits](verification/2026/us/p736-or.md#full-time-assumption)
 
 Publication: `npm run verify:publication` computes the launch profiles in `data/us/2026/publication/profiles.yaml`
