@@ -150,7 +150,7 @@ test("the status file lists all 51 jurisdictions, links every blocker and record
     assert.ok(blocker.issues.length, `${blocker.check} ${blocker.path} links no issue`);
   assert.equal(launch.acceptance.issue, 736);
   const verified =
-    "AK AL AR AZ CA CO CT DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OK PA RI SC SD TN TX UT VA VT WA WI WV WY"
+    "AK AL AR AZ CA CO CT DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OK OR PA RI SC SD TN TX UT VA VT WA WI WV WY"
       .split(" ")
       .map(state => `US-${state}`);
   assert.deepEqual([...launch.acceptance.verifiedJurisdictions].sort(), verified);
@@ -655,7 +655,7 @@ test("NH publication requires the four DP-8 claims and a matching town lookup", 
   assert.deepEqual(blockers(findings, launch, "US-NH")[0].issues, [732]);
 });
 
-for (const code of ["US-NM", "US-OK"] as const) {
+for (const code of ["US-NM", "US-OK", "US-OR"] as const) {
   test(`${code} clears the editor checks and publishes with all 30 comparisons verified`, () => {
     const check = checkJurisdiction(data, launch, code);
     assert.deepEqual(check.findings, []);

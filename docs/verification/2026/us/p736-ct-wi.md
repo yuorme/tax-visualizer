@@ -298,13 +298,14 @@ The [review pins](p736.md#serial-promotion-by-the-736-integrator) cover the enti
 including the header. These corrections supersede the two payroll headers pending independent
 review. Changing just those headers in scratch and rerunning `evaluateState` reproduced all
 90 comparisons identically. The candidate digests below need new review citations before
-replacing the pinned files. Wisconsin retains its existing digest.
+replacing the pinned files. Wisconsin retains its existing digest. The OR candidate includes the evidence
+merged with [wave 8](p736.md#wave-8-evidence) and replays all 30 comparisons identically.
 
 | State | Candidate evidence SHA-256 |
 | --- | --- |
 | NM | `e6ff68048623158e810445899189b7330252b90ab03050bc1108eef3a205cebe` |
 | OK | `8541435ae35439c19928800531cd587c18d7505cee98ec424c49cbc8cc2425df` |
-| OR | `ee85349ea5b12d7d1b2a18da3f48fee76a0a029edbfecc5ad480dcc4ef60cbc8` |
+| OR | `64aca6f672422c017cd1b98e515b866dfa270cc9661cf4bf45352c3c49e72a84` |
 
 ## Columns and editor
 
@@ -317,7 +318,7 @@ bill and estimated payment at 32% single or 24% joint. Recompute WI Schedule I t
 on the joint $6,934.94 column bill. All changes agree within a cent, and adding each
 residual to the signed home difference stays within $15.
 
-The editor check reconstructs each offered [scenario](../../../../data/us/2026/publication/profiles.yaml#L85).
+The editor check reconstructs each offered [scenario](../../../../data/us/2026/publication/profiles.yaml#L99).
 All 58 CT and 56 offered WI totals agree within a cent. The [federal table](../sources/p672-tax-table.txt)
 uses $50 midpoints in the 12% bracket after the larger of standard plus eligible gifts or
 Schedule A with medical and gift floors, mortgage interest and the better SALT election.

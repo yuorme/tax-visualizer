@@ -14,6 +14,7 @@ import type {
   UsYearData,
 } from "../data/schema.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../engine/household.ts";
+import { oregonHoursFindings } from "./oregon-hours.ts";
 
 type Tenure = UsScenario["tenure"];
 type Calculation = ReturnType<typeof calculateHousehold>;
@@ -384,15 +385,6 @@ export function checkJurisdiction(
       const name = `${profile.id}/${tenure}`;
       const context = { netRefundPossible: profile.netRefundPossible };
       const home = profileScenario(profile, tenure, jurisdiction, jurisdiction, data.nhDp8Towns);
-      // The editor accepts hours, but the launch checks still rely on the profile's flat reporting method.
-      if (jurisdiction === "US-OR" && home.filingUnit.adults.some(a => a.grossAnnualWages > 0))
-        findings.push({
-          check: "editable-inputs",
-          profile: name,
-          view: "home",
-          path: "orWbfHours",
-          reason: "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).",
-        });
       homeRuns.set(name, run(home, [column], { profile: name, view: "home" }, context));
       if (neighbour !== column)
         run(
@@ -402,6 +394,8 @@ export function checkJurisdiction(
           context,
         );
     }
+
+  if (jurisdiction === "US-OR") findings.push(...oregonHoursFindings(data, launch, column, neighbour, profileScenario));
 
   for (const id of launch.editableInputs.profiles) {
     const profile = launch.profiles.find(p => p.id === id);

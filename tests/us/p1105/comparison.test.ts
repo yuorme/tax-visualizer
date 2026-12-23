@@ -423,7 +423,6 @@ const withheld = [
   },
   { state: "US-DC", issue: 794, path: "annualPropertyBill", cases: seniorOwners },
   { state: "US-OH", issue: 696, path: "annualPropertyBill", cases: seniorOwners },
-  { state: "US-OR", issue: 696, path: "annualPropertyBill", cases: seniorOwners },
 ] as const;
 
 // #1108. Keep the profile IDs and jurisdictions explicit so new launch cases cannot inherit a gap.
@@ -544,6 +543,9 @@ test("launch comparison gaps match the published and withheld lists exactly", ()
       assert.equal(status[state].status, "published", state);
       record(state, cases, inputs, 1108);
     }
+  // Oregon publishes with the same four unanswered senior comparison bills (#696).
+  assert.equal(status["US-OR"].status, "published");
+  record("US-OR", seniorOwners, ["annualPropertyBill"], 696);
   for (const { state, cases, path, issue } of withheld) {
     assert.equal(status[state].status, "withheld", state);
     record(state, cases, [path], issue);

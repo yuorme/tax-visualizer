@@ -52,7 +52,7 @@ const submittedDigests: Record<string, string> = {
   MT: "8d75399bfed62389c7f97d65e0d9fa26ebf6e3c6eadd7792b427d0a5942a253f",
   ND: "48dccbf3505dc7d0f89a7e8fd95ede5486fed6cfeb82c196ba9a9eb88a59bc43",
   NV: "f2836baffa29f4d61094e300c36771d160cf8d3c565d71d67917c79ebf83340a",
-  OR: "461e44b379ec6fe562763321366d2be95a6540501a5c797fd4ed6f0b1788f5e5",
+  OR: "da79f624102695df19a5e48854fc84b7b772b57af48bf34914715c621461ba8d",
   SD: "983d10cbb6cb6b6fd687c25d628a4af93a45b94c7486cef6da05bff69266b728",
   TN: "3a7bd19d7034775dab61a4879d1e98ddf369c5cc7d380f9983f56e4caf94a6fd",
   TX: "5056e597b5cf25a7ef1fedf149290129ad3ad8e1f212129926d4f7dbf18ad184",
@@ -710,47 +710,28 @@ export function guardedPreview(state: string, ctx: Context) {
           profiles: ["every launch profile"],
         },
       ];
-  const editorHold = state === "OR";
-  assert.deepEqual(result.status.blockers, [...pending, ...(editorHold ? holds : [])], code);
-  if (editorHold) {
-    assert.equal(holds.length, 1, code);
-    assert.equal(holds[0].check, "editable-inputs", code);
-    assert.deepEqual(holds[0].issues, [906], code);
-    assert.equal(
-      holds[0].reason,
-      "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).",
-      code,
-    );
-  }
+  assert.deepEqual(holds, [], code);
+  assert.deepEqual(result.status.blockers, pending, code);
   const keys = [...base.oracle.keys()].sort();
   assert.equal(keys.length, 30);
   assert.deepEqual(runs.map(r => r.id).sort(), keys);
   assert.deepEqual([...tables.hand.keys()].sort(), keys);
-  const expectedHolds = [];
   const raw: Comparison[] = [];
   const comparisons = homeChecks(state, cases, tables);
   for (const sample of cases) {
-    const { profile, tenure, filingUnit } = sample.input;
+    const { profile, tenure } = sample.input;
     const id = [state, profile, tenure].join("/");
     const hand = tables.hand.get(id);
     const pe = tables.oracle.get(id);
     const run = runs.find(r => r.id === id);
     assert.ok(pe && hand && run, id);
     guardInput(sample, pe, true);
-    if (state === "OR" && filingUnit.adults.some(a => a.grossAnnualWages > 0))
-      expectedHolds.push({
-        check: "editable-inputs",
-        profile: `${profile}/${tenure}`,
-        view: "home",
-        path: "orWbfHours",
-        reason: "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).",
-      });
     const control = scoreControl(sample, tables, evidence);
     guardRun(run, hand, control, sample, tables, evidence);
 
     raw.push(control);
   }
-  assert.deepEqual(checks.findings, expectedHolds, code);
+  assert.deepEqual(checks.findings, [], code);
 
   // Seal only after validating the independent pins, structural checks and both
   // scoring paths. State-specific code gets separate objects, including the maps.
