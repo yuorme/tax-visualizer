@@ -18,6 +18,21 @@
     { "id": "line 14 range of $150 is $12", "wages": [90000, 4050], "care": 3000, "line14": 1050, "annual": 16383.83 },
     { "id": "line 14 range of $250 is $20", "wages": [90000, 3950], "care": 3000, "gap": "mdDependentCarePayer" },
     {
+      "id": "line 14 range of $189 is exactly $15",
+      "wages": [90000, 4011],
+      "care": 3000,
+      "line14": 1011,
+      "annual": 16374.84
+    },
+    { "id": "line 14 range of $200 is $16", "wages": [90000, 4000], "care": 3000, "gap": "mdDependentCarePayer" },
+    {
+      "id": "an interior share crosses a federal table row while the ends stay within $15",
+      "wages": [90000, 3970],
+      "care": 3000,
+      "mortgage": 29948,
+      "gap": "mdDependentCarePayer"
+    },
+    {
       "id": "Schedule A feedback brings $17 of state and county tax to $11",
       "wages": [90000, 3970],
       "care": 3000,
