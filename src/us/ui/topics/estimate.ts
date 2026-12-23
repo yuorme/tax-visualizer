@@ -199,6 +199,20 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
       sources: "evidence" in input ? input.evidence.sources.map(id => sources[id]) : [],
     });
   }
+  const spending = quantities.annualTaxableSpending;
+  if (
+    scenario.home === "US-DC" &&
+    scenario.tenure === "renter" &&
+    spending.status === "available" &&
+    spending.origin === "Default"
+  ) {
+    const note =
+      "If you leave both housing subsidy and the rental supplement blank, the sales estimate assumes no rental assistance.";
+    quantities.annualTaxableSpending = {
+      ...spending,
+      evidence: { ...spending.evidence, derivation: [spending.evidence.derivation, note].filter(Boolean).join(" ") },
+    };
+  }
   add("Taxable spending", quantities.annualTaxableSpending);
   if (scenario.tenure === "owner") add("Home value", quantities.homeValue);
   else add("Qualifying rent", home?.inputs.dcLaunchLease ?? quantities.monthlyQualifyingRent);

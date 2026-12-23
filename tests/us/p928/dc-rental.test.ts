@@ -9,6 +9,7 @@ import { createStateCreditCalculator } from "../../../src/us/engine/state/credit
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { checkJurisdiction, profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
+import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
 import { calculate as federalReturn } from "../p5/helpers.ts";
 import households from "../p8b/households.json" with { type: "json" };
 import { household, year } from "../p414-south-central/production.ts";
@@ -101,7 +102,7 @@ test("DC rental answer prices all six launch renters at home and beside Connecti
 test("DC rental answer clears every publication finding and leaves other columns alone", () => {
   const answered = structuredClone(launch);
   for (const profile of answered.profiles)
-    if (Object.hasOwn(golden.profiles, profile.id) || Object.hasOwn(bounds.salesOnly, profile.id)) {
+    if (Object.hasOwn(golden.profiles, profile.id)) {
       const payer = profile.id === "mfj-eitc-two-children" && { eligibleClaimantIds: ["adult-1"] };
       profile.caseFacts ??= [];
       profile.caseFacts.push({
@@ -429,18 +430,21 @@ function assistedHome(wages: number, monthlyQualifyingRent: number, annualRental
 }
 
 test("A missing DC supplement is priced across sales cells together with H, even at zero credit", () => {
-  for (const { wages, rent, zero, hundred } of bounds.missing) {
+  for (const { wages, rent, blank, zero, hundred } of bounds.missing) {
     const s = assistedHome(wages, rent);
     assert.deepEqual(district(s).gaps, ["quantities.housingSubsidyStatus"]);
+    assert.equal(filed(s), "quantities.housingSubsidyStatus");
     assert.deepEqual(district(assistedHome(wages, rent, 0)), zero);
     assert.deepEqual(district(assistedHome(wages, rent, 100)), hundred);
     delete s.filingUnit.dcRental;
-    for (const status of [undefined, "unknown", "subsidized"] as const) {
+    for (const status of [undefined, "unknown"] as const) {
       s.housingSubsidyStatus = status;
-      assert.deepEqual(district(s).gaps, ["quantities.housingSubsidyStatus"]);
-      assert.equal(filed(s), "quantities.housingSubsidyStatus");
+      assert.deepEqual(district(s), blank);
+      assert.equal(filed(s), blank.credit);
     }
     s.housingSubsidyStatus = "subsidized";
+    assert.deepEqual(district(s).gaps, ["quantities.housingSubsidyStatus"]);
+    assert.equal(filed(s), "quantities.housingSubsidyStatus");
     s.homeOverrides = { home: s.home, year: s.year, dcScheduleH: { taxablePrivateRental: true } };
     assert.deepEqual(district(s).gaps, ["quantities.housingSubsidyStatus"]);
     s.household.annualTaxableSpending = 0;
@@ -454,7 +458,7 @@ test("A missing DC supplement is priced across sales cells together with H, even
   assert.equal(district(assistedHome(300000, 1500)).credit, 0);
 });
 
-test("A known zero H still needs the payment on every IRS row, including after a move", () => {
+test("A zero award needs the payment only for confirmed assistance, including after a move", () => {
   for (const months of [11, 12]) {
     const s = household("US-DC", {
       status: "married-filing-jointly",
@@ -469,12 +473,13 @@ test("A known zero H still needs the payment on every IRS row, including after a
     assert.ok(facts);
     for (const status of [undefined, "unknown"] as const) {
       s.housingSubsidyStatus = status;
-      assert.deepEqual(district(s).gaps, [
-        months === 11 ? "quantities.qualifyingRentMonths" : "quantities.housingSubsidyStatus",
-      ]);
+      if (months === 11) assert.deepEqual(district(s).gaps, ["quantities.qualifyingRentMonths"]);
+      else assert.deepEqual(district(s), bounds.splitLease.zero);
     }
     Object.assign(facts, { finalDcRentalMonths: months, priorDcRentalMonths: 12 - months });
     s.household.monthlyQualifyingRent = 2075;
+    assert.deepEqual(district(s), bounds.splitLease.zero);
+    s.housingSubsidyStatus = "subsidized";
     assert.deepEqual(district(s).gaps, ["quantities.housingSubsidyStatus"]);
     facts.taxablePrivateRental = true;
     facts.annualRentalSupplement = 0;
@@ -484,14 +489,18 @@ test("A known zero H still needs the payment on every IRS row, including after a
   }
 });
 
-test("An unanswered payment can reach a third row beyond the railroad benefit range", () => {
+test("Only confirmed assistance opens a third row beyond the $15 railroad and H range", () => {
   const s = household("US-DC", { wages: [19000], entries: { monthlyQualifyingRent: 238.33 } });
   delete s.household.annualTaxableSpending;
   s.homeOverrides = { home: s.home, year: s.year, combinedSalesPercent: 0.6 };
   s.filingUnit.excessBenefitRepayment = { includedInPriorIncome: 0 };
   const adult = s.filingUnit.adults[0];
   adult.railroadEquivalentBenefits = { gross: 1000, taxable: 0 };
+  assert.deepEqual(district(s), bounds.railroad.blank);
+  assert.equal(filed(s), 0);
+  s.housingSubsidyStatus = "subsidized";
   assert.deepEqual(district(s).gaps, ["quantities.housingSubsidyStatus"]);
+  assert.equal(filed(s), "quantities.housingSubsidyStatus");
   for (const [nontaxable, annualRentalSupplement, expected] of [
     [0, 0, bounds.railroad.zero],
     [1000, 10000, bounds.railroad.tenThousand],
@@ -514,6 +523,24 @@ test("An intermediate payment can cross the federal tax table and widen a $12 ra
   }
 });
 
+test("A possible $18 H award opens assisted sales rows even when federal tax narrows the first row to $15", () => {
+  const s = household("US-DC", {
+    wages: [50000],
+    entries: { annualCharitableGifts: 21012, monthlyQualifyingRent: 840.83 },
+  });
+  const { fixed, three, tenThousand } = bounds.itemizedSales;
+  assert.equal(district(s).total, fixed);
+  delete s.household.annualTaxableSpending;
+  for (const status of [undefined, "unknown"] as const) {
+    s.housingSubsidyStatus = status;
+    assert.deepEqual(district(s).gaps, ["quantities.housingSubsidyStatus"]);
+  }
+  s.filingUnit.dcRental = { housing: "taxable-assisted", annualRentalSupplement: 3 };
+  assert.deepEqual(district(s), three);
+  s.filingUnit.dcRental.annualRentalSupplement = 10000;
+  assert.deepEqual(district(s), tenThousand);
+});
+
 test("A switch to the federal sales deduction keeps the signed range below $15", () => {
   const s = household("US-DC", {
     wages: [20000],
@@ -522,6 +549,8 @@ test("A switch to the federal sales deduction keeps the signed range below $15",
   });
   delete s.household.annualTaxableSpending;
   const { first, second, last } = bounds.salesDeduction;
+  assert.equal(district(s).total, first);
+  s.filingUnit.dcRental = { housing: "taxable-assisted" };
   assert.equal(district(s).total, first);
   for (const [annualRentalSupplement, total] of [
     [0, first],
@@ -533,9 +562,20 @@ test("A switch to the federal sales deduction keeps the signed range below $15",
   }
 });
 
-test("Sales alone can make Title III material above the H limit", () => {
+test("DC discloses the rental assistance default with the taxable spending estimate", () => {
+  const scenario = launchRenter("mfj-no-children", "US-DC");
+  const { home } = topicEstimate({ scenario }, year);
+  assert.equal(home.status, "available");
+  const spending = home.assumptions.find(a => a.label === "Taxable spending")?.input;
+  assert.ok(spending?.status === "available" && spending.origin === "Default");
+  assert.match(spending.evidence.derivation ?? "", /assumes no rental assistance/);
+});
+
+test("Above the H limit the sales estimate defaults to no assistance until the renter reports it", () => {
   for (const [id, change] of Object.entries(bounds.salesOnly)) {
     const s = launchRenter(id, "US-DC");
+    const blank = district(s);
+    s.filingUnit.dcRental = { housing: "taxable-assisted" };
     assert.deepEqual(district(s).gaps, ["quantities.housingSubsidyStatus"], id);
     const totals = [0, 20000].map(annualRentalSupplement => {
       s.filingUnit.dcRental = { housing: "taxable-assisted", annualRentalSupplement };
@@ -544,6 +584,7 @@ test("Sales alone can make Title III material above the H limit", () => {
       assert.ok(total);
       return total;
     });
+    assert.deepEqual(blank, { credit: 0, total: totals[0] }, id);
     assert.equal(Number((totals[1] - totals[0]).toFixed(4)), change, id);
   }
 });
@@ -574,6 +615,8 @@ test("Unanswered returns cover concrete completions at every lease duration, at 
       const completed: (number | undefined)[] = [
         district({ ...s, filingUnit: { ...s.filingUnit, dcRental: exempt } }).total,
       ];
+      const assisted: (number | undefined)[] = [];
+      let maximum = 0;
       for (const monthly of joint ? [0, Math.floor(rent / 2), rent] : [rent]) {
         const payers = joint
           ? { eligibleClaimantIds: ["adult-0", "adult-1"], rentShare: { id: "adult-0", monthly } }
@@ -584,9 +627,14 @@ test("Unanswered returns cover concrete completions at every lease duration, at 
         else if (months) known.household.qualifyingRentMonths = 12;
         for (const annualRentalSupplement of [0, 100, 20000]) {
           known.filingUnit.dcRental = { housing: "taxable-assisted", annualRentalSupplement, ...payers };
-          completed.push(district(known).total);
+          const result = district(known);
+          assert.ok(result.credit !== undefined && result.total !== undefined);
+          maximum = Math.max(maximum, result.credit);
+          (annualRentalSupplement ? assisted : completed).push(result.total);
         }
       }
+      // Without a material claim the unanswered sales estimate uses zero assistance.
+      if (maximum > 15) completed.push(...assisted);
       const values = completed.map(value => {
         assert.ok(value !== undefined);
         return value;

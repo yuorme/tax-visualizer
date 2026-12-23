@@ -304,12 +304,30 @@ function* offsets(width: number) {
   for (let i = 0; i < width; i++) yield i;
 }
 
-function salesTrials(q: CreditInput["quantities"], state: CreditInput["jurisdictionInputs"]) {
-  const { spendingRange, dcPayments } = dcSpending(q);
+function salesTrials(
+  q: CreditInput["quantities"],
+  state: CreditInput["jurisdictionInputs"],
+  unit: CreditInput["filingUnit"],
+  housingSpread: () => number,
+) {
+  // Unreported assistance defaults to zero for sales. Open the payment rows only
+  // for confirmed assistance or when the rental answer can materially change H.
+  // The shared rows still include every possible split of railroad benefits.
+  const dc = dcSpending(q);
+  const local: typeof dc =
+    dc.dcPayments &&
+    !unit.dcRental &&
+    q.housingSubsidyStatus === "unknown" &&
+    housingSpread() <= materiality.annualTaxUsd
+      ? q
+      : dc;
+  const { spendingRange, dcPayments } = local;
   const rate = state.combinedSalesPercent;
-  if (!spendingRange || rate.status !== "available") return { scale: 1, cells: [{ sales: 0, payment: undefined }] };
+  if (!spendingRange || rate.status !== "available")
+    return { local, scale: 1, cells: [{ sales: 0, payment: undefined }] };
   // Keep the printed heading as a common denominator for exact $15 ties.
   return {
+    local,
     scale: decimalProduct(100, spendingRange.headingRate),
     cells: spendingRange.cells.map((cell, i) => ({
       sales: decimalProduct(cell, rate.value),
@@ -322,7 +340,12 @@ function salesTrials(q: CreditInput["quantities"], state: CreditInput["jurisdict
 function checkFiledRange(env: CreditEnvironment, housing: Program, award: HousingAward) {
   const { input } = env;
   const housingSpread = (award.maximum ?? award.amount) - award.amount;
-  const { scale, cells } = salesTrials(input.quantities, input.jurisdictionInputs);
+  const { scale, cells } = salesTrials(
+    input.quantities,
+    input.jurisdictionInputs,
+    input.filingUnit,
+    () => housingSpread,
+  );
   const elc = itemizationCredit(
     input.data.incomeTax.credits,
     "dc-keeping-child-care-affordable-credit-v1",
@@ -424,7 +447,7 @@ function districtGap({ jurisdictionInputs: state, quantities, scenario }: Electi
     !Array.isArray(scenario.homeOverrides?.dcDisabilityClaimants)
   )
     return disabilityGap;
-  if (!trial.payment && dcSpending(quantities).spendingRange)
+  if (!trial.payment && quantities.spendingRange)
     return { path: "annualTaxableSpending", reason: "Confirm annual spending or the benefit split (#788)" };
   const housing = trial.housing ?? (trial.payment && rentalGap());
   if (!care && housing) return { path: housing.path, reason: housing.message };
@@ -454,10 +477,15 @@ export function dcHouseholdElection(
   const payroll = range.payroll
     ? calculateFederalPayroll({ filingUnit: unit, workers, data: federalData }).map(line => line.amount ?? 0)
     : [];
-  const local = dcSpending(quantities);
+  const { local, scale, cells } = salesTrials(quantities, state, unit, () => {
+    // Without a row restriction the award spans all possible rental answers.
+    const trial: Trial = { h: 0, elc: 0 };
+    const jurisdictionInputs = { ...state, [dcTrial]: trial };
+    const result = price({ ...inputs, jurisdictionInputs });
+    return result.status === "complete" ? trial.h : Infinity;
+  });
   const spending = local.spendingRange;
   if (local !== quantities) inputs = { ...inputs, quantities: { ...quantities, ...local, spendingRange: spending } };
-  const { scale, cells } = salesTrials(quantities, state);
   const deduction = inputs.eligibleGeneralSalesTax;
   let common: Covered<ScoredElection> | undefined;
   for (const { sales, payment } of cells) {
@@ -901,6 +929,10 @@ function scheduleH(claim: CreditInput, { params, effective }: Program, payments?
     amount: Math.max(0, floor - Math.round(high)),
     maximum: Math.max(0, ceiling - Math.round(low)),
     error: payment === undefined && !history ? rentalGap() : error,
-    evidence: known ? resolvedEvidence(monthly) : [],
+    evidence: !known
+      ? []
+      : final === undefined && months === entireYear
+        ? resolvedEvidence(q.qualifyingRentMonths, input.jurisdictionInputs.annualQualifyingRent)
+        : resolvedEvidence(monthly),
   };
 }

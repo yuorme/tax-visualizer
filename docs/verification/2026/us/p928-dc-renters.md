@@ -4,15 +4,15 @@
 those facts once, for a DC home and for a DC comparison column. **DC stays withheld.** Until the question ships,
 `restoreUsScenario` rejects both device drafts and links containing `dcRental`, as before this change.
 [Publication requires][scope] that the editor can enter every launch input. The locked
-[p736 rows](p736-dc.md) and `status.yaml` are unchanged. The live check finds ten renters,
-four more than the six recorded in the locked status. Their sales calculations are below.
+[p736 rows](p736-dc.md) and `status.yaml` are unchanged. The live check finds the same six renter blockers.
 
 ## Can an unanswered renter get a total?
 
 The six original renters get no total without an answer. At home, each could receive $0 in exempt housing or $1,475
 in a taxable private rental without assistance ([law (b)(8), (n)][law], [Schedule H][h], [OTR tenancy FAQ][faq]).
 Compare the lowest and highest signed annual totals. At most $15 apart permits an estimate.
-The [2026 limits][notice] can establish zero H, but assistance can still move the sales line.
+Above the [2026 limits][notice], H is zero. A renter who reports assistance may still need to enter the amount
+for sales.
 With a partial lease, [law (e)(3)][law] annualizes the final rent for a qualifying year. An interruption
 can instead give zero. A missing prior owner period can leave the former bill unbounded.
 
@@ -106,11 +106,16 @@ By hand, with the [federal][fed] and [DC][table] tables:
 ## Combined sales and credit checks
 
 Except for launch profiles, the [additional cases](../../../../tests/us/p928/rental-bounds.json) use zero
-premiums and mileage. The [IRS worksheet][worksheet] counts public assistance. A missing Title III amount
-on a DC lease with unknown or confirmed assistance can
-reach every [sales cell][sales] above the minimum table income, even above the Schedule H income limit.
-The payment has no upper bound in the contract. Price the sales deduction and H together. Within the combined
-$15 limit assume zero supplement for spending and no uncertain credit. Entered spending fixes the sales amount.
+premiums and mileage. The [IRS worksheet][worksheet] counts public assistance. The [sales estimate](p783.md)
+uses zero for unreported assistance. This is a modeling default, disclosed under Taxable spending.
+With blank or unknown subsidy status and no payment entered, first bound H across all eligible answers.
+If the award varies by at most $15, keep the shared sales rows, including any uncertainty about benefits.
+Always compare the combined signed totals with the $15 limit.
+
+If the award can vary by more than $15, price each rental answer with its own sales effect. A renter who
+reports assistance but omits the amount always needs this calculation, even if H is zero. The contract
+places no upper bound on payments, so every [sales cell][sales] above minimum table income is possible.
+Entered spending fixes the sales amount.
 
 For a sales row from L through U cents and possible income A through B cents before assistance, the payment
 can run from max(0, L − B) through U − A. Use every intersecting row, including the open last row.
@@ -124,12 +129,14 @@ Only the part of the signed total that varies enters the comparison.
 - At $19,900 wages and $255 monthly rent, H is 20% × $3,060 − 3% × $19,900 = $15 before assistance.
   [Federal tax][fed] $383 + payroll $1,522.35 + [DC tax][table] $197 − [childless EITC](p683-dc-schedule-h.md)
   $664 = $1,438.35. Add $363 sales and subtract $15 for **$1,786.35**. With $100 assistance add $493
-  and subtract zero for **$1,931.35**. At zero sales rate the spread is exactly $15. Any positive sales
+  and subtract zero for **$1,931.35**. The assisted renter must resolve this $145 range. With neither answer,
+  keep $363 sales and assume zero H for **$1,801.35**. At zero sales rate the spread is exactly $15. Any positive sales
   increase across those rows pushes it over. At $1,000 monthly rent the same $100 payment leaves $1,375
   of H and **$556.35** total. Connecticut keeps the previous $493 × 6.35 / 6 sales amount on re-entry,
   avoiding a change of ($493 − $363) × 6.35 / 6 = $137.5833.
 - At $69,900 wages H is zero. $6,554 federal + $5,347.35 payroll + $3,170 DC + $695 or $731 sales gives
-  **$15,766.35** or **$15,802.35**. In the last table row an omitted payment cannot change sales.
+  **$15,766.35** or **$15,802.35**. A blank answer uses the first total. Confirmed assistance with no amount
+  leaves at least $36 open. In the last table row an omitted payment cannot change sales.
 - At age 70, $28,900 wages plus $1,200 assistance already exceed $30,000, with or without the $1,200
   gross benefit. The $500 taxable portion gives $29,400 AGI. [Senior deductions](p683-dc-schedule-h.md)
   leave $5,250 federally and $5,850 in DC after removing taxable benefits. H on $12,000 rent equals
@@ -142,7 +149,8 @@ Only the part of the signed total that varies enters the comparison.
 - At $25,000 and $34,900 wages the $1,037 and $1,038 shares give at most round(20% × $1,038 × 12)
   = $2,491 against $2,995. With twelve months, or eleven and a verified prior month, H is zero.
   Federal $2,831 + payroll $4,582.35 + Calculation J ($399 + $996) + two-person sales of $719 or $764
-  gives **$9,527.35** or **$9,572.35**. A $100 payment crosses $60,000. Without the earlier history the
+  gives **$9,527.35** or **$9,572.35**. Unreported assistance uses the first total. A $100 payment crosses $60,000.
+  Without the earlier history the
   eleven-month case already needs a question.
 - At $50,000 wages and $21,013 gifts, the 0.5% [charity floor](p702.md) leaves $20,763 deductible.
   DC taxes $29,237 at $1,554. Rent of $840.83 gives round(20% × $10,090) − $2,000 = $18 H.
@@ -150,6 +158,12 @@ Only the part of the signed total that varies enters the comparison.
   from $29,237 for federal taxable amounts of $27,701, $27,699 and $27,683. The federal table gives
   $3,079, $3,073 and $3,073. With $3,825 payroll, totals are **$8,440**, **$8,436** and **$8,452**.
   The two endpoints alone miss the $16 range.
+- Lower the gifts by $1 to $21,012. DC tax stays $1,554. Federal taxable income is now $27,684 plus H.
+  At $15 H ($3 assistance) federal tax is $3,073, giving $8,452 − $15 = $8,437. At $16 H it rises $6.
+  The first row therefore spans just $15. With zero entered spending the estimate is **$8,452**.
+  The possible $18 H award still requires testing assisted sales rows when spending is blank. Adding $655 sales
+  at $3 assistance gives **$9,092**. At $10,000 assistance H is zero and sales are $695, giving **$9,147**.
+  The $55 range requires an answer.
 - At $20,000 wages with $1 monthly rent, H is zero. Medical expenses of $21,441 less 7.5% of wages
   leave $19,941 deductible. DC taxes $59 at $3, less $664 EITC. Add $1,530 payroll for $869 before
   federal tax and sales. At 0.1% the first sales cell gives $493 / 60. Federal taxable income
@@ -158,25 +172,28 @@ Only the part of the signed total that varies enters the comparison.
   at $280,000 assistance ($1,398 / 60 sales). Federal tax is $4 throughout those rows. The lowest
   and highest totals are **$882.2833** and **$896.30**. Sales alone span $15.08, the joint range $14.02.
 
-### Conflicts with locked checks
+### Unanswered subsidy and the sales default
 
 The [railroad example](p888.md) leaves assistance unanswered. At $19,000 wages, federal tax is $291 less
 round($664 − 7.65% × ($19,025 − $10,860)) = $39 of EITC. Add $1,453.50 payroll and $161 DC less
 $664 DC EITC for $1,202.50 before H and sales. With no net benefits or assistance, subtract $2 H
 and add $36.30 sales for **$1,236.80**. With $1,000 net benefits and $10,000 assistance, $30,000
 reaches $557 × 0.6 / 6 = $55.70 sales and H is zero, giving **$1,258.20**. This $21.40 difference
-prevents the locked total. The old $15 and $16 examples hold with the payment fixed at zero.
+applies to confirmed assistance. Otherwise the higher sales row gives $493 × 0.6 / 6 = $49.30.
+With zero H the total is **$1,251.80**, exactly $15 above the low end. Raising monthly rent to $238.75
+raises possible H to $3 and the joint range to $16, so the benefit split or spending is needed.
 
 At a DC home, $0 and $20,000 assistance put four [launch profiles](p736-dc.md) in different sales rows.
 All exceed the ordinary H limit. Federal, payroll and District income tax are fixed in each pair.
 For the high itemizing single the sales difference is $1,398 − $1,181 = **$217**. For joint filers
 without children it is $976 − $919 = **$57**, with two children $1,012 − $963 = **$49**, and with
-child care $1,074 − $1,012 = **$62**. All four require a question [under #928][issue].
+child care $1,074 − $1,012 = **$62**. All four use the first row without an answer. Each needs the
+payment if the renter reports assistance.
 
 ## Verification
 
 [Tests](../../../../tests/us/p928/dc-rental.test.ts) and [golden cases](../../../../tests/us/p928/dc-rental.json)
-cover these figures, saved links, filed returns, the senior lease and owners. Giving all ten affected profiles
+cover these figures, saved links, filed returns, the senior lease and owners. Giving the six affected profiles
 answer 1 in a test copy, with one payer for the couple on the EITC, clears the DC calculation findings.
 Raw answers must name current adults. Only the editor knows who left when removing a spouse.
 
