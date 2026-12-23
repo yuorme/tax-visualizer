@@ -271,7 +271,7 @@ export const reviewedCaptures: Readonly<Record<string, { digest: string; review:
   },
   OR: {
     digest: "da79f624102695df19a5e48854fc84b7b772b57af48bf34914715c621461ba8d",
-    review: "https://github.com/yuorme/tax-visualizer/pull/1014#issuecomment-7859219841",
+    review: "https://github.com/yuorme/tax-visualizer/pull/1125#issuecomment-8008955008",
   },
   PA: {
     digest: "609c7f696607193635d30e3c20a82a0a72523fc6fe032d59efdfdd2e739a7bb3",
