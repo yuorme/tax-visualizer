@@ -353,6 +353,16 @@ for (const id of ["single", "mfj-two-children"] as const) {
     const sameTown = golden.wiDistricts.filter(d => d.municipality === "58040").map(d => expected[d.district]);
     assert.equal(cents(sameTown[0] - sameTown[1]), 259);
     assert.equal(cents(expected.Gibraltar - expected.Gresham), 398);
+    // A union high school area home pays two school rates, and §79.10(1)(g) adds them. This is the statewide maximum.
+    const union = golden.wiUnionHome;
+    const home = golden.wiDistricts.find(d => d.district === union.district);
+    assert.ok(home);
+    const rate = union.rates.reduce((sum, r) => sum + r, 0);
+    assert.equal(cents(rate * union.firstDollarCap), home.firstDollar);
+    assert.equal(cents(rate * union.lotteryCap), home.lottery);
+    assert.equal(cents(expected.Gibraltar - expected[union.district]), 436);
+    // Reading the before-relief bill as net would overstate this home's tax.
+    assert.equal(cents(total(6000) - expected[union.district]), 519);
   });
 }
 

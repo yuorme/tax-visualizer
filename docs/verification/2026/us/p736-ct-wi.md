@@ -192,8 +192,8 @@ two Colburn district credits alone differ by $59.14, while both returns use stan
 deductions and the school cap. The signed range exceeds $15. A payment cannot resolve
 the ledger. Both `annualPropertyBill` and `property` stay blocked for these two owners
 under [#794](https://github.com/yuorme/tax-visualizer/issues/794). The
-[statewide check](p794-wi.md) puts the range at $398 and gives the one question to add
-before submitting WI.
+[statewide check](p794-wi.md) puts the range at $436 and lists the entry form and
+[profile changes](p794-wi.md#clearing-the-blockers) needed before submitting WI.
 
 ## Offline reproduction
 

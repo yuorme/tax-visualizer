@@ -413,6 +413,8 @@ for (const state of ["CT", "WI"] as const) {
         // Neither state substitutes a county, so the scorer has no second return for the default cells.
         if (Number(sheet[field]) === 0 && !field.startsWith("default-")) zeros.push(field);
       }
+      // The scorer never reads this WI cell, so a wrong amount would otherwise pass.
+      if (state === "WI") assert.equal(Number(sheet["default-local-refund"]), 0, `${id}/default-local-refund`);
       assert.ok(zeros.includes("county-income") && zeros.includes("city-income"), id);
       for (const field of zeros) assert.ok(!rescore({ [field]: "" }), `${id} accepted a blank ${field}`);
       const finding = evidence.findings.find(f => f.id === id);
