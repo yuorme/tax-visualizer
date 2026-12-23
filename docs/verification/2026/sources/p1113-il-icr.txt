@@ -1,0 +1,59 @@
+Title: Draft Illinois Schedule ICR instructions for 2026
+URL: https://tax.illinois.gov/content/dam/soi/en/web/tax/taxprofessionals/draft-forms/documents/iit-draft-forms/2026-iit-vendor-forms-and-instructions/2026-sch-icr-instr-vendor.pdf
+Fetched: 2026-12-22
+SHA-256 of the original: 939d4a49155d31cc7613f3a264afbf3a1665d20b335e116853b048f58eb17bc8
+Publication date modified: 2026-09-03
+PDF pages: 2 of 5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 5 ---
+
+Tent. FinalImportant:
+The Illinois Property Tax Credit is not allowed if the taxpayer’s adjusted gross income for the taxable year exceeds $500,000 for returns with a
+federal filing status of married filing jointly, or $250,000 for all other returns.
+The K-12 Education Expense Credit is not allowed if the taxpayer’s adjusted gross income for the taxable year exceeds $500,000 for returns
+with a federal filing status of married filing jointly, or $250,000 for all other returns.
+Note: This income limit does not apply to the Volunteer Emergency Worker credit.
+What is the purpose of Schedule ICR?
+Schedule ICR, Illinois Credits, allows you to figure the total amount of property tax, K-12 education expense, and Volunteer Emergency
+Worker credits you may claim on Form IL-1040, Individual Income Tax Return.
+What must I attach to Form IL-1040?
+If you enter an amount on Form IL-1040, Line 16, you must attach Schedule ICR and any other required documentation listed in the
+instructions of this schedule to your Form IL-1040.
+Note: We will review the credits you claim and, if necessary, we may ask you to provide additional information to verify your credits.
+Am I eligible for a property tax credit?
+You may figure a credit for the Illinois property taxes you paid in 2026 on your principal residence (not a vacation home or rental property) for
+the time you owned and lived at the property during 2025, if that residence was in Illinois. Nonresidents of Illinois may not take this credit.
+You may not figure a credit for mobile home privilege tax, penalties, or fees included in your property tax bill, or the portion of the property tax
+that is deductible as a business expense.
+Note: If you are married and both you and your spouse qualify for a property tax credit on your principal residence, and you are filing
+separate Illinois returns, you may each claim a property tax credit. However, the total amount of credit claimed between both spouses may
+not exceed 5 percent of the qualifying property tax.
+Illinois property you purchased
+You may figure a credit for Illinois property you purchased during 2025 providing you figure only that portion of your taxes that pertains to the
+time you owned and lived at the property during 2025. You may not take a credit for taxes you paid if the seller reimbursed you at the time of
+closing. You also may not take a credit on your 2026 return for property you purchased in 2026.
+Illinois property you sold
+You may figure a credit for Illinois property you sold in 2026 by combining the 2025 property tax paid in 2026, as well as a portion of the 2026
+tax paid based on the time you owned and lived at the property during 2026. You may not take a credit on your 2026 return for property sold
+during 2025.
+For more information, see Publication 108, Illinois Property Tax Credit.
+Am I eligible for a K-12 education expense credit?
+You may figure a credit for qualified education expenses, in excess of $250, you paid during 2026 if
+■ you were the parent or legal guardian of a full-time student who was under the age of 21 at the close of the school year,
+■ you and your student were Illinois residents when you paid the expenses, and
+■ your student attended kindergarten through twelfth grade at a public or nonpublic school in Illinois during 2026.
+You must complete Section B of Schedule ICR, including the K-12 Education Expense Credit Worksheet to claim this credit.
+Note: Keep any receipts you received from your student’s school with your income tax records. You must send us this information if we
+request it.
+For more details, see Publication 112, Education Expense Credit - General Rules and Requirements for Schools, Home Schools, Parents,
+and Guardians.
+Attach: the receipts for education expenses.
+Note: If you are the parents or legal guardians of a qualified student and you are filing separate Illinois returns, you may each claim an
+education expense credit. However, you both may not claim a credit for the same expenses, and the total amount of credit claimed between
+both parents or guardians may not exceed $750.
+IL-1040 Schedule ICR Instructions Page 1 of 4 (R-12/26) Printed by authority of the State of Illinois. electronic only, one copy.
+Illinois Department of Revenue
+2026 Schedule ICR IL-1040 Instructions
+General Information

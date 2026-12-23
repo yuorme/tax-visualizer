@@ -1,0 +1,86 @@
+[
+  {
+    "id": "independent-pensions",
+    "wages": 96000,
+    "joint": true,
+    "pensions": [300, 45],
+    "bill": 35009,
+    "eligible": 3980,
+    "gross": 1030,
+    "low": { "nontaxable": 150, "first": "ordinary", "second": "ordinary", "total": 50799 },
+    "high": { "nontaxable": 168, "first": "ineligible", "second": "ordinary", "total": 50817 },
+    "blank": null
+  },
+  {
+    "id": "joint-interior",
+    "wages": 93000,
+    "joint": true,
+    "bill": 35505,
+    "eligible": 3900,
+    "gross": 1500,
+    "low": { "nontaxable": 163, "total": 50362.5 },
+    "high": { "nontaxable": 650, "total": 50381.5 },
+    "blank": null
+  },
+  {
+    "id": "renter-interior",
+    "wages": 60000,
+    "rent": 1420,
+    "gifts": 21125,
+    "gross": 1500,
+    "low": { "nontaxable": 150, "total": 10371 },
+    "high": { "nontaxable": 637, "total": 10390 },
+    "blank": null
+  },
+  {
+    "id": "renter-care",
+    "wages": 45000,
+    "rent": 1250,
+    "care": 60,
+    "gross": 1375,
+    "low": { "nontaxable": 150, "star5": 60, "total": 2372.5 },
+    "high": { "nontaxable": 525, "star5": 0, "total": 2393.5 },
+    "blank": null
+  },
+  {
+    "id": "renter-care-at-limit",
+    "wages": 45000,
+    "rent": 1250,
+    "care": 60,
+    "gross": 1237,
+    "low": { "nontaxable": 150, "star5": 60, "total": 2372.5 },
+    "high": { "nontaxable": 387, "star5": 0, "total": 2387.5 },
+    "blank": 2387.5
+  },
+  {
+    "id": "renter-care-over-limit",
+    "wages": 45000,
+    "rent": 1250,
+    "care": 60,
+    "gross": 1238,
+    "low": { "nontaxable": 150, "star5": 60, "total": 2372.5 },
+    "high": { "nontaxable": 388, "star5": 0, "total": 2388.5 },
+    "blank": null
+  },
+  {
+    "id": "full-bill-pension",
+    "wages": 60000,
+    "pensions": [53000],
+    "bill": 21660,
+    "gross": 7390,
+    "taxable": 5950,
+    "low": { "nontaxable": 1050, "total": 43934 },
+    "high": { "nontaxable": 1350, "total": 43954 },
+    "blank": null
+  },
+  {
+    "id": "owner-care",
+    "wages": 48000,
+    "bill": 23511,
+    "care": 60,
+    "gross": 1200,
+    "low": { "nontaxable": 150, "star5": 60, "total": 26342 },
+    "high": { "nontaxable": 350, "star5": 0, "total": 26356 },
+    "blank": 26356
+  }
+]
