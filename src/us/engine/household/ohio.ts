@@ -1,12 +1,13 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { type FilingUnit, outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs, SharedHouseholdQuantities } from "../../contracts/stages.ts";
-import type { JurisdictionData } from "../../data/schema.ts";
-import { covered, number } from "../federal/parameters.ts";
+import type { FederalData, JurisdictionData } from "../../data/schema.ts";
+import { longTermCareLimit } from "../federal/deductions.ts";
+import { covered, group, number, program } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { ohioTaxablePension } from "../state/base/regions/mw/ohio-local.ts";
 import { section24Dependent } from "../state/credits/shared.ts";
-import { claimBounds } from "../state/mi-oh-claims.ts";
+import { ohioClaimVariants } from "../state/mi-oh-claims.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 
 type Result = Omit<HouseholdJurisdictionResult, "healthCost">;
@@ -32,12 +33,7 @@ function checkRange(max: number, price: (amount: number) => number | undefined) 
 // and bill alternative. A nested comparison would discard its other endpoint.
 function ohioClaims(scenario: UsScenario, inputs: JurisdictionInputs) {
   const unit = scenario.filingUnit;
-  const { common, changes } = claimBounds(unit, inputs, false, scenario.tenure === "owner", "household");
-  const variants = [common];
-  for (const { apply } of changes) {
-    const previous = variants.slice();
-    for (const change of apply) for (const facts of previous) variants.push(change(facts));
-  }
+  const variants = ohioClaimVariants(unit, inputs, scenario.tenure === "owner");
   return variants.map(facts => ({
     facts,
     unit: {
@@ -100,6 +96,8 @@ export function ohioRange() {
 // cannot distinguish a harmless worksheet omission from a state tax cliff.
 export function priceOhioBounds(
   scenario: UsScenario,
+  federal: FederalData,
+  coveredAllYearWithEligibleCosts: boolean,
   data: JurisdictionData,
   quantities: SharedHouseholdQuantities,
   inputs: JurisdictionInputs,
@@ -143,6 +141,17 @@ export function priceOhioBounds(
               : 0,
           ),
         );
+  // The worksheet tests eligibility during each period. An annual payroll election alone can't close line 1.
+  // In the working example, after-tax health premiums go on line 3. Only the separate Schedule A entry
+  // can contain line 2 premiums, up to each insured person's federal limit.
+  const maximumFullDeduction = covered(() => {
+    if (!coveredAllYearWithEligibleCosts || !costs || other.status !== "available") return costs;
+    const { params } = program(federal, "incomeTax", "us-federal-itemized-deductions-v1", unit.filingStatus);
+    const medical = group(params.medical, "medical");
+    const limits = [...unit.adults, ...unit.dependents].map(person => longTermCareLimit(person, medical));
+    return Math.min(other.value, decimalSum(...limits));
+  });
+  if (maximumFullDeduction.status === "incomplete") return;
   const remainders =
     inputs.ordinaryPrivatePension || unit.adults.some(outsideWorkingAgeCoverage)
       ? []
@@ -153,9 +162,28 @@ export function priceOhioBounds(
             a.ohRetirementIncome === undefined &&
             !a.iaSurvivorPensions?.length,
         );
-  if (!birthday.size && !unconfirmed.length && !costs && !remainders.length && !payrollRange) return;
+  const unknownHistory =
+    !inputs.ordinaryPrivatePension &&
+    inputs.ohPriorRetirementBound === undefined &&
+    unit.ohPriorLumpSumRetirementCredit === undefined;
+  const unknownCarry = unit.ohPriorLumpSumRetirementCredit && unit.ohAnnualLumpSumCarryforward === undefined;
+  if (
+    !birthday.size &&
+    !unconfirmed.length &&
+    !costs &&
+    !remainders.length &&
+    !payrollRange &&
+    !unknownHistory &&
+    !unknownCarry
+  )
+    return;
   const range = payrollRange ?? ohioRange();
   let common: Result | undefined;
+  // A caller replaying filed lines must not inherit an internal trial answer.
+  const originalInputs = (result: Result) => ({
+    ...result,
+    inputs: { ...inputs, eligibleGeneralSalesTax: result.inputs.eligibleGeneralSalesTax },
+  });
 
   const pay = decimalSum(...birthday.values());
   // Only the number of additional exemptions and total post-birthday pay enter
@@ -175,27 +203,58 @@ export function priceOhioBounds(
           remaining = decimalSum(remaining, -part);
           return { ...a, ohAdultMunicipalWages: part };
         });
-        const result = price(
-          { ...scenario, filingUnit: { ...choice, adults, dependents, ohMedicalPremiums: split } },
-          facts,
-        );
+        const filingUnit = { ...choice, adults, dependents, ohMedicalPremiums: split };
+        const result = price({ ...scenario, filingUnit }, facts);
         if (result.tax.status !== "complete" || result.incomeTax.status !== "complete") return;
         common ??= result;
         range.add(result);
         if (range.material) return;
+        // The maximum carry can push a Schedule A itemizer across a federal
+        // table row. The last dollar before that jump can save more overall.
+        if (facts.ohMaximumCarry) {
+          const maximum = result.incomeTax.value.stateTaxes[0].taxBeforeCredits;
+          if (
+            !checkRange(maximum, ohAnnualLumpSumCarryforward => {
+              const next = price({ ...scenario, filingUnit: { ...filingUnit, ohAnnualLumpSumCarryforward } }, facts);
+              if (next.tax.status !== "complete" || next.incomeTax.status !== "complete") return;
+              range.add(next);
+              if (!range.material) return next.incomeTax.value.federal.netIncomeTax;
+            })
+          )
+            return;
+        }
         return result.incomeTax.value.federal.netIncomeTax;
       };
       const ordinary = costs
         ? { withoutMedicareOrEmployerPlan: 0, longTermCare: 0, includedInOtherMedical: 0 }
         : unit.ohMedicalPremiums;
       if (birthday.size && trial(Math.round(pay / 2), ordinary) === undefined) return;
-      if (!checkRange(pay, wages => trial(wages, ordinary))) return;
+      if (!checkRange(pay, wages => trial(wages, ordinary))) {
+        // If the ordinary split already needs the election answer, keep the
+        // priced local lines and ask only for that answer. Recheck on entry.
+        if (range.material && facts.ohPriorRetirementBound && (unknownHistory || unknownCarry)) {
+          const election = price(
+            { ...scenario, filingUnit: { ...unit, ohMedicalPremiums: ordinary } },
+            { ...inputs, midwestClaimBound: true },
+          );
+          if (
+            election.incomeTax.status === "incomplete" &&
+            election.incomeTax.gaps.some(
+              g => g.path === "ohPriorLumpSumRetirementCredit" || g.path === "ohAnnualLumpSumCarryforward",
+            )
+          )
+            return originalInputs(election);
+        }
+        return;
+      }
       if (!costs || other.status !== "available") continue;
       // Lines 3 and 4 face the AGI floor. Lines 1 and 2 do not. Vary federal
-      // eligibility independently, including an Ohio-only premium.
-      for (const eligible of [true, false]) {
+      // eligibility independently, including an Ohio-only premium on line 1.
+      for (const eligible of coveredAllYearWithEligibleCosts ? [true] : [true, false]) {
         // All four worksheet lines are whole-dollar inputs for an unknown
         // split. Explicitly entered cents still round separately on the form.
+        // A fully federal-eligible dollar on either line has identical tax effects. Use one trial line
+        // for the aggregate across insured people, without assigning it all to one person's federal cap.
         const premium = (amount: number) => ({
           withoutMedicareOrEmployerPlan: amount,
           longTermCare: 0,
@@ -203,7 +262,7 @@ export function priceOhioBounds(
           federalEligibleLine1: eligible ? amount : 0,
         });
         for (const wages of pay ? [0, pay] : [0]) {
-          if (!checkRange(Math.floor(costs), amount => trial(wages, premium(amount)))) return;
+          if (!checkRange(Math.floor(maximumFullDeduction.value), amount => trial(wages, premium(amount)))) return;
         }
       }
     }
@@ -217,6 +276,8 @@ export function priceOhioBounds(
     if (line.id === "state-income") {
       if (remainders.length) notes.push("Assumes the remaining pension is taxable private retirement income.");
       if (costs) notes.push("Assumes medical expenses and after-tax premiums are subject to the Ohio AGI floor.");
+      if (costs && coveredAllYearWithEligibleCosts)
+        notes.push("Launch example assumes full-year subsidized plan eligibility and Schedule A eligible expenses.");
       if (unconfirmed.length) notes.push("Excludes unconfirmed dependent exemptions.");
     }
     if (notes.length) {
@@ -224,5 +285,5 @@ export function priceOhioBounds(
       line.assumption = [line.assumption, ...notes].filter(Boolean).join(" ");
     }
   }
-  return common;
+  return originalInputs(common);
 }

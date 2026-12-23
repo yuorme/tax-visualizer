@@ -1,0 +1,35 @@
+{
+  "childCare": {
+    "before": 433,
+    "care": 260,
+    "exemption": 40,
+    "federalEitc": 2728,
+    "appliedEitc": 133,
+    "home": { "owner": 2946.84, "renter": -219.2 },
+    "besideNY": -330.07
+  },
+  "remaining": [
+    { "wages": 39815, "tax": 579, "federalEitc": 1881, "state": 15 },
+    { "wages": 39850, "tax": 580, "federalEitc": 1873, "state": 18 }
+  ],
+  "itemizer": {
+    "wages": 39850,
+    "mortgage": 24849,
+    "property": 2000,
+    "carry": [0, 16, 18],
+    "taxable": [12983, 12999, 13001],
+    "savings": [0, 16, 13]
+  },
+  "filed": {
+    "wages": 96900,
+    "age": 90,
+    "pension": 5000,
+    "carry": 160,
+    "medical": 1,
+    "gap": "ohMedicalPremiums",
+    "ordinary": 2206,
+    "full": 2241
+  },
+  "insured": { "wages": 70000, "medical": 2000, "children": [4, 7, 10], "ordinary": 1304, "full": 1249 },
+  "legacy": { "ordinary": 11714.617799, "both": 11600.480569 }
+}

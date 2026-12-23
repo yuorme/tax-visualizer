@@ -1,0 +1,254 @@
+Title: Ohio Lump Sum Retirement and Distribution Credit Worksheets, Rev. 10/19
+URL: https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/forms/ohio_individual/generic/PIT_LumpSum_Worksheet.pdf
+Fetched: 2026-12-23
+SHA-256 of the original: f09ff9c86c2df4f744bab765bb128e8d66146a25c1b98aa821ba1d5dfbabb416
+Publication date modified: 2019-11-07
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Rev. 10/19
+10211411
+Do not include on this worksheet any retirement income that has been deducted or otherwise excluded from federal
+adjusted gross income or Ohio adjusted gross income.
+1. Enter all retirement income included in your Ohio adjusted gross income (Ohio IT 1040, line 3).............1.
+2. Using Table 1 below, enter the multiple corresponding to the lump sum recipient’s age..........................2.
+3. Divide line 1 by line 2................................................................................................................................3.
+4. Using Table 2 below, enter the retirement income credit based on the amount on line 3.........................4.
+5. Multiply line 2 times line 4. This is your lump sum retirement credit. Enter on the Ohio
+Schedule of Credits, line 3........................................................................................................................5.
+If line 5 is greater than Ohio Schedule of Credits, line 1, continue to lines 6a-c. Otherwise, stop here.
+6a. Line 5 minus Ohio Schedule of Credits, line 1........................................................................................6a.
+6b. Subtract 1 from the amount on line 2......................................................................................................6b.
+6c. Divide line 6a by line 6b. This is your lump sum retirement credit for future tax years...........................6c.
+Line 1: Ohio law defines “retirement in-
+come” as retirement benefits, annuities,
+or distributions that are made from or pur-
+suant to a pension, retirement, or profit-
+sharing plan. Additionally, these amounts
+must have been received on account of
+retirement and must be included in your
+Ohio adjusted gross income.
+Do not include any of the following:
+ Rollovers from one retirement plan
+into another that are not included in
+your federal adjusted gross income,
+ Military retirement income deducted on
+Ohio Schedule A, line 28,
+ Any Social Security benefits.
+Line 2: In determining the multiple, use
+the recipient’s age as of the last day of
+the tax year (generally, December 31). Do
+not round.
+Line 6: If your lump sum retirement
+credit is greater than your tax liability,
+you may elect to receive a credit for each
+subsequent tax year. To calculate the
+credit you may claim in future years, com-
+plete lines 6a through 6c.
+Line 6b: Subtract 1 from the amount you
+entered on line 2 of this worksheet. For
+example, if your multiple on line 2 was
+19.2, you would enter 18.2 (19.2 - 1) on
+this line. Do not round.
+Line 6c: Report this amount in each sub-
+sequent tax year as your lump sum retire-
+ment credit.
+Table 2
+Retirement income included in
+Ohio adjusted gross income
+Retirement
+income credit
+0 – $ 500
+$ 501 – $ 1,500
+$ 1,501 – $ 3,000
+$ 3,001 – $ 5,000
+$ 5,001 – $ 8,000
+$ 8,001 or more
+0
+$ 25
+$ 50
+$ 80
+$ 130
+$ 200
+Lump Sum Retirement Credit Worksheet (Ohio Schedule of Credits, Line 3)
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+51.2
+50.2
+49.3
+48.3
+47.3
+46.4
+45.4
+44.4
+43.5
+42.5
+41.5
+40.6
+39.6
+38.7
+37.7
+36.8
+35.9
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+34.9
+34.0
+33.1
+32.2
+31.3
+30.4
+29.5
+28.6
+27.7
+26.8
+25.9
+25.0
+24.2
+23.3
+22.5
+21.6
+20.8
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+20.0
+19.2
+18.4
+17.6
+16.8
+16.0
+15.3
+14.6
+13.9
+13.2
+12.5
+11.9
+11.2
+10.6
+10.0
+9.5
+8.9
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+8.4
+7.9
+7.4
+6.9
+6.5
+6.1
+5.7
+5.3
+5.0
+4.7
+4.4
+4.1
+3.9
+3.7
+3.4
+3.2
+3.0
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111
+112
+113
+114
+115
+2.8
+2.7
+2.5
+2.3
+2.1
+1.9
+1.8
+1.6
+1.4
+1.3
+1.1
+1.0
+0.9
+0.8
+0.7
+0.6
+0.5
+Table 1
+Age Multiple Age Multiple Age Multiple Age Multiple Age Multiple
+Line 1: In determining the multiple, use the recipient’s age as of the last day of the tax year (generally, December 31). Remember, this
+credit is not available to individuals younger than 65.
+1. Using Table 1 below, enter the multiple corresponding to the lump sum recipient’s age..........................1.
+2. Multiply line 1 times $50. This is your lump sum distribution credit. Enter on the Ohio
+Schedule of Credits, line 5.........................................................................................................................2.
+Lump Sum Distribution Credit Worksheet (Ohio Schedule of Credits, Line 5)

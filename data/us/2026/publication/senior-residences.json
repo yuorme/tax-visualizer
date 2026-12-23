@@ -41,6 +41,17 @@
       "sources": ["p801-ut-renter"],
       "owner": "Assume no qualifying prior rent or surviving-spouse claim.",
       "renter": "Assume the claimant is under the prior-year age limit and has no surviving-spouse claim."
+    },
+    "US-OH": {
+      "ohPriorRetirementElection": false,
+      "ohFullYearEmployerPlan": true,
+      "ohScheduleAMedicalOnly": true,
+      "estimated": true,
+      "derivation": "Working examples have never received a retirement lump sum. Model the KFF employee share of subsidized coverage available to every filer all year, including when paid after tax. Separate medical spending qualifies for Schedule A before its floor.",
+      "levies": [],
+      "sources": ["p414-oh-retirement-law", "p633-oh-medical-law", "p414-oh-return-method", "p4-fed-kff", "p4-sc-irs-inflation-2026"],
+      "owner": "No prior retirement lump sum. All filers could join a subsidized employer plan all year. Medical expenses qualify for Schedule A before its floor.",
+      "renter": "No prior retirement lump sum. All filers could join a subsidized employer plan all year. Medical expenses qualify for Schedule A before its floor."
     }
   },
   "jurisdictions": {
