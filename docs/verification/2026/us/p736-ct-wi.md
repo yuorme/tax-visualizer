@@ -210,6 +210,72 @@ This gives $1,868,132 and $1,868,503.75. Add $21,979 Social Security, 1.45% of A
 0.9% over $250,000, Wisconsin net tax, the bill and the same $2,077.5040 sales and
 $538.4244 fuel as the launch owner. No prior golden or acceptance amount changes.
 
+### Filers reporting federal AMT
+
+[Instructions p. 11](../sources/p736-ct-wi-schedule-i.txt#L40) lift the limitation for anyone reporting AMT on
+federal Schedule 2, line 2. [Wis. Stat. 71.07(5)(a)](https://docs.legis.wisconsin.gov/statutes/statutes/71/i/07/5)
+starts from the itemized deductions allowed under the Internal Revenue Code and has no separate AMT rule.
+[IRC §56(b)(1)(E)](../sources/p4-fed-usc-56.txt#L134) turns section 68 off for AMT, consistent with the instructions.
+Line 2 is a whole-dollar entry, so $0.44 of AMT leaves it blank and $0.50 fills it.
+
+**Who qualifies.** The limitation starts above the thresholds, where SALT is at most $40,400. AMT is largest at a
+bracket kink of the regular schedule ([Rev. Proc. 2025-32](../sources/p4-fed-irs-inflation.txt)). With the full
+$40,400 of SALT, tentative AMT stays at least $1,240 below regular tax for a single filer and $1,888 for a joint
+filer. Only heads of household can owe it, by up to $326. They need about $39,200 of SALT, AMTI of
+$226,000–$247,000 and hence AGI from $374,651 to about $509,000. In 6,000 random returns near that range, all 147
+changed ones were heads of household who own, with bills from $23,895. Their annual tax fell by $2 to $169.
+The largest independent result is $176, at $508,000 of wages. No return without AMT changed.
+Separate filing is outside the household choices.
+
+The [eight goldens](../../../../tests/us/p794/schedule-i.json) use a head aged 40, one child aged 10, a $41,000
+net bill and no premium, spending or miles. AMTI is wages less interest and gifts above 0.5% of wages.
+Tentative tax is 26% × (AMTI − $90,100). Regular tax at $201,750 and $256,200 of taxable income is $39,207 and
+$56,631, with 24% below and 32% between. Wisconsin tax is 7.65% × (wages − $1,400) − $8,422.46.
+Payroll is $11,439 + 1.45% of wages + 0.9% above $200,000. Subtract the credit and $300 for school.
+
+| Wages | Gifts or interest | Regular | Tentative | AMT | Credit | State | Annual | Limited result |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 388,200 | 148,000 gifts | 39,204.84 | 39,530.66 | 325.82 | 7,400 | 13,468 | 112,760.36 | +16 |
+| 430,000 | 190,000 gifts | 39,207.00 | 39,533.00 | 326.00 | 9,500 | 14,565 | 114,842.00 | +65 |
+| 505,000 | 258,000 interest | 40,759.00 | 40,794.00 | 35.00 | 12,900 | 16,903 | 120,203.50 | +160 |
+| 500,000 | 254,924 gifts | 40,943.32 | 40,943.76 | 0.44 | 12,346 | 17,074 | 120,406.76 | same |
+| 500,000 | 254,925 gifts | 40,943.00 | 40,943.50 | 0.50 | 12,500 | 16,920 | 120,252.50 | +154 |
+| 500,000 | 276,625 gifts | 35,301.00 | 35,301.50 | 0.50 | 12,500 | 16,920 | 114,610.50 | +154 |
+| 500,000 | 276,626 gifts | 35,300.76 | 35,301.24 | 0.48 | 12,346 | 17,074 | 114,764.24 | same |
+
+The eighth golden, at $254,916 of gifts, has no AMT, the same $12,346 credit and $120,408.88 of annual tax.
+For $388,200, taxable income is $388,200 − $146,059 − $40,400 = $201,741. State tax is $21,168 − $7,400 − $300.
+At $500,000, gifts are held to $250,000. The limited pool is $250,000 + $41,000 + $17,082 and loses
+3% × $125,350 = $3,761 (half up), leaving .9877.
+
+### Tax payment missing from a filed return
+
+The household path always supplies the payment. A direct filed return can omit it. The pool then holds at least the
+owner's paid bill, or the capped federal SALT if larger. A growing payment raises the retained ratio
+towards one, and Worksheet C line 4 stops it at .9999 once the 3% reduction rounds to $1. The engine
+prices both ends together with the other open facts. If signed annual tax can move by more than
+$15, it withholds the result. Otherwise it publishes the smaller credit, at most $15 below the filed one.
+
+With $10,010 of gifts, no bill and no premium, the ends are:
+
+| Return | Reduction | Lowest ratio and credit | Highest | Result |
+| --- | ---: | ---: | ---: | --- |
+| Single $340,601 | 0 | 1.0000, 501 | 501 | $17,580 − $501 = $17,079 |
+| Head $374,666 | 0 | 1.0000, 501 | 501 | $20,132 − $501 = $19,631 |
+| Joint $408,766 | 0 | 1.0000, 501 | 501 | $20,786 − $501 = $20,285 |
+| Single $340,617 | 1 | .9999, 500 | 500 | $17,581 − $500 = $17,081 |
+| Single $351,250 | 320 | .9680, 485 | 500 | $18,395 − $485 = $17,910 |
+| Single $351,300 | 321 | .9679, 484 | 500 | Withheld, $16 |
+| Single $360,600, $20,000 bill | 600 | .9800, 491 | 500 | $19,110 − $491 − $300 = $18,319 |
+
+Joint tax is 5.3% × (AGI − $1,400) − $804.69. The $15 case is withheld on $1,000 of rent until heat is
+known, because that adds $7 of school credit ($25 or $32). A 4,000-return comparison tried 9 to 15 payments on each
+return, up to $1 trillion. No published result was more than $15 away and no withheld range was $15 or less.
+The prior head withheld 1,734 of those returns. Now 796 are withheld.
+
+The [80% cap](p6c-wi.md#itemized-deduction-credit) now also runs on production data. Gifts and sales tax of $10,000
+each at $2 million of wages keep .2000 and earn $100. An 8% cap would give $460.
+
 ## Source hash corrections
 
 The three headers below contain the SHA-256 of zero bytes. On December 23 I downloaded the

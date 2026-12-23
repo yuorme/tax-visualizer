@@ -105,7 +105,8 @@ their respective lines.
 Wisconsin P6a forwards the candidate's uncapped income or sales tax payment to Schedule I, including an
 explicit zero. P6c adds the qualifying owner bill once. For older base results without the payment line,
 an uncapped federal Schedule A total can supply both taxes. If the cap binds or the federal election is
-standard, a missing payment matters only when Pease could change the award.
+standard, a missing payment withholds the result only when it can move annual tax by
+[more than $15](p736-ct-wi.md#tax-payment-missing-from-a-filed-return).
 
 Both complete returns below are single filers with a $700 exemption and a zero Wisconsin standard deduction.
 Form 1 line 12 uses 7.65% of taxable income less $8,422.46. Neither household qualifies for EITC or homestead.
