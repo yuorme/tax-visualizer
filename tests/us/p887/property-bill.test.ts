@@ -327,6 +327,45 @@ test("WI publication keeps both net-assessment blockers only on the gross edit",
   }
 });
 
+// DOR's 2026 district reports leave more than $15 open even inside one town (docs/verification/2026/us/p794-wi.md).
+// The totals are the hand calculation at $6,000 net less the whole-dollar credits.
+for (const id of ["single", "mfj-two-children"] as const) {
+  test(`WI ${id} $6,000 gross stays withheld because published district credits move the total past $15`, () => {
+    assertGap(grossLaunchScenario("US-WI", id), /annualPropertyBill/, true);
+    const total = (net: number) => {
+      const s = grossLaunchScenario("US-WI", id);
+      assert.ok(s.homeOverrides);
+      s.homeOverrides.annualPropertyBill = net;
+      s.homeOverrides.propertyReliefAlreadyIncluded = true;
+      const result = complete(saved(s), slice("US-WI"));
+      assert.equal(result.tax("property"), net);
+      assert.equal(result.credit("wi-homestead"), 0);
+      assert.equal(result.credit("wi-school-property-credit"), 300);
+      return cents(result.bar.tax.netYearlyTax);
+    };
+    const expected: Record<string, number> = golden.wiDistrictTotals[id];
+    for (const { district, firstDollar, lottery, net } of golden.wiDistricts) {
+      assert.equal(net, Math.round(6000 - firstDollar - lottery), district);
+      assert.equal(total(net), expected[district], district);
+      // Knowing the district still leaves the lottery claim open.
+      assert.ok(total(Math.round(6000 - firstDollar)) - expected[district] > 15, district);
+    }
+    const sameTown = golden.wiDistricts.filter(d => d.municipality === "58040").map(d => expected[d.district]);
+    assert.equal(cents(sameTown[0] - sameTown[1]), 259);
+    assert.equal(cents(expected.Gibraltar - expected.Gresham), 398);
+    // A union high school area home pays two school rates, and §79.10(1)(g) adds them. This is the statewide maximum.
+    const union = golden.wiUnionHome;
+    const home = golden.wiDistricts.find(d => d.district === union.district);
+    assert.ok(home);
+    const rate = union.rates.reduce((sum, r) => sum + r, 0);
+    assert.equal(cents(rate * union.firstDollarCap), home.firstDollar);
+    assert.equal(cents(rate * union.lotteryCap), home.lottery);
+    assert.equal(cents(expected.Gibraltar - expected[union.district]), 436);
+    // Reading the before-relief bill as net would overstate this home's tax.
+    assert.equal(cents(total(6000) - expected[union.district]), 519);
+  });
+}
+
 test("WI DOR sample requires net assessment and uses actual Form 1 payment when given", () => {
   const s = grossLaunchScenario("US-WI", "single");
   const { gross, net, school, netYearlyTax } = golden.wiSample;
