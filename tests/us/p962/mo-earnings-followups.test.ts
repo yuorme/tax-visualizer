@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { complete, householdWithoutHousingClaim, near, year } from "../p414-midwest/production.ts";
 
 const mo = () => ({ ...year, jurisdictions: year.jurisdictions.filter(d => d.jurisdiction === "US-MO") });
@@ -44,6 +43,43 @@ test("MO capped MO-A proration retains covered-wage city tax and catches the -$1
   assert.equal(bar.tax.netYearlyTax?.toFixed(2), "105651.94");
 });
 
+// Hand calculation for capped MO-A SALT proration with $34,100 property bill (2026 draft MO-A Part 2, RSMo §92.113):
+// Single owner, $300,000 gross, $20,000 traditional 401(k), $25,000 mortgage interest, $34,100 property bill.
+// Covered wages = $300,000 - $20,000 = $280,000 = federal AGI.
+// City tax = $280,000 * 799,364 / 627,054,100 = $356.94196083 (whole-dollar retention $357).
+// Employee FICA = 6.2% * $184,500 ($11,439) + 1.45% * $300,000 ($4,350) + 0.9% * $100,000 ($900) = $16,689.
+// Preliminary MO taxable = $280,000 - ($25,000 + $34,100 + $16,689) = $204,211.
+// Preliminary MO tax = round($263 + 4.7% * ($204,211 - $9,436)) = round($9,417.425) = $9,417.
+// Schedule A line 5a = $9,417 + $356.94196083 = $9,773.94196083 (whole dollars $9,774).
+// Schedule A line 5d = $9,773.94196083 + $34,100 = $43,873.94196083 (whole dollars $43,874 > $40,400 SALT cap).
+// Federal Schedule A = $25,000 + $40,400 = $65,400 -> federal taxable = $214,600.
+// Federal tax = $41,024 + 32% * ($214,600 - $201,775) = $45,128 (MO federal subtraction is $0 above $125,000 AGI).
+// MO-A line 5 share = round(($9,774 - $357) / $43,874 * 100) = round(21.4637%) = 21%.
+// MO-A line 7 removed = round($40,400 * 21%) = $8,484 -> MO-A deduction = $65,400 + $16,689 - $8,484 = $73,605.
+// Final MO taxable = $280,000 - $73,605 = $206,395 -> MO tax = round($263 + 4.7% * ($206,395 - $9,436)) = $9,520.
+// Signed annual total = $45,128 + $9,520 + $16,689 + $34,100 + $356.94196083 = $105,793.94196083 ($105,793.94).
+// Mutation (skipping city-tax subtraction in MO-A): $9,774 / $43,874 = 22.2774% -> 22%,
+// removing $8,888, cutting MO-A to $73,201, and raising MO tax to $9,539 ($105,812.94, +$19.00).
+test("MO capped MO-A proration at $34,100 property bill catches skipping the city-tax subtraction (+$19.00)", () => {
+  const s = householdWithoutHousingClaim("US-MO", {
+    wages: [300000],
+    tenure: "owner",
+    entries: { annualMortgageInterest: 25000 },
+    overrides: { annualPropertyBill: 34100 },
+  });
+  s.filingUnit.adults[0].traditional401kAnnual = 20000;
+  const { bar, income, tax } = complete(s, mo());
+  const city = statewide(280000);
+  assert.deepEqual(income.elections, { federal: "itemized-income-tax", state: "itemized" });
+  near(tax("city-income"), city, "covered-wage city tax");
+  near(income.estimatedStateLocalIncomeTaxPaid.value, 9417 + city, "preliminary remittance");
+  assert.equal(income.federal.deduction, 65400);
+  assert.equal(income.stateReturn.bases[0].deduction, 73605);
+  assert.equal(tax("state-income"), 9520);
+  near(bar.tax.netYearlyTax, 45128 + 9520 + 16689 + 34100 + city, "signed annual tax");
+  assert.equal(bar.tax.netYearlyTax?.toFixed(2), "105793.94");
+});
+
 // Hand calculation for the missing-Roth scratch-data case (RSMo §92.113, 2026 federal & MO schedules):
 // Single renter, $100,000 gross, $0 traditional 401(k), $0 premiums, $0 spending and miles.
 // Roth 401(k) contributions stay in covered city wages ($100,000) and federal AGI ($100,000).
@@ -54,7 +90,7 @@ test("MO capped MO-A proration retains covered-wage city tax and catches the -$1
 // MO federal tax subtraction (15% at $100,000 AGI) = round(15% * $13,176) = $1,976.
 // MO taxable = $100,000 - $16,100 - $1,976 = $81,924 -> MO tax = round($263 + 4.7% * ($81,924 - $9,436)) = $3,670.
 // Signed annual total = $13,176 + $3,670 + $7,650 + $127.47927172 = $24,623.47927172 ($24,623.48) for $0 or $24,000 Roth.
-test("MO city tax is invariant across Roth values and marks city missing when Roth default is omitted (#962)", () => {
+test("MO city tax and annual total are invariant across $0 and $24,000 Roth values (#962)", () => {
   const data = structuredClone(mo());
   data.federal.defaults.roth401kAnnual = { status: "missing", unit: "USD/year", reason: "Unknown Roth" };
   const city = statewide(100000);
@@ -75,9 +111,5 @@ test("MO city tax is invariant across Roth values and marks city missing when Ro
   assert.equal(zero.bar.tax.netYearlyTax?.toFixed(2), "24623.48");
   assert.equal(maxRoth.bar.tax.netYearlyTax, zero.bar.tax.netYearlyTax);
 
-  // When Roth is omitted and the default is missing, workers.status is incomplete so city-income is marked missing (#962).
-  const omitted = householdWithoutHousingClaim("US-MO", { wages: [100000] });
-  omitted.filingUnit.adults[0].traditional401kAnnual = 0;
-  const lines = calculateHousehold(omitted, data).results[0].tax.lines;
-  assert.equal(lines.find(l => l.id === "city-income")?.status, "missing");
+  // Omitting roth401kAnnual under a missing default currently marks city-income missing; that gap is an open defect in #962.
 });
