@@ -294,3 +294,19 @@ test("MD filed return without gross income compares both filing readings and eve
     assert.equal(filedOutcome(input(0.05)), "federalGrossIncome");
   }
 });
+
+test("MD filed return checks payer splits between two endpoints that agree within $15", () => {
+  for (const preliminary of [true, false]) {
+    const s = couple([40000, 2000], 2000, {}, { marylandLocality: "worcester" }, 6);
+    const input = filed(s, preliminary, {
+      agi: 42000,
+      eic: 600,
+      extra: { careExpenseBasis: 2000, dependentCareCredit: 0 },
+    });
+    // At $125 the state EIC alone clears the $300 schedule tax. With no state poverty credit left,
+    // the local one is lost: round($7,425 × 2.25%) − $135 of local EIC = $32.
+    const totals = [0, 125, 1200].map(line14 => endpoint(input, 2000, line14).total);
+    assert.deepEqual(totals, [0, 32, -12]);
+    assert.equal(filedOutcome(input), payer);
+  }
+});

@@ -80,6 +80,17 @@ For the pension at $900 of care, taxable income is $42,550 with line 14 at $1,10
 no exclusion. Schedule tax is $1,970, $1,965 and $1,975. County tax is $1,362, $1,358 and $1,365. That is $9 below and
 $8 above the reported total.
 
+### Interior split, Worcester
+
+Filed lines: wages $40,000 and $2,000, $2,000 of care, six dependents and a $600 federal EIC. Taxable income is
+$42,000 − $2,000 − $6,850 − 8 × $3,200 = $7,550 less line 14. Both ends look immaterial, but a split between them is not.
+
+| Line 14 | Schedule | State | County | Total |
+| ---: | ---: | --- | --- | ---: |
+| $0 | $307 | $300 EIC and $7 poverty credit leave $0 | cleared by the poverty credit | $0 |
+| $125 | $300 | $300 EIC leaves $0, with no poverty credit | $167 − $135 = $32 | $32 |
+| $1,200 | $250 | $270 − $250 = $20 refund | $143 − $135 = $8 | −$12 |
+
 ## Changed expectation
 
 One assertion in the [#669 tests](../../../../tests/us/p669-dc-md/care.test.ts) required a gap for wages of $55,000 and
