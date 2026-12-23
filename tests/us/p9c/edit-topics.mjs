@@ -1639,7 +1639,7 @@ function billHousehold(home, wages, unit = {}, bill = undefined) {
 async function typeKeys(page, id, text) {
   await page.locator(`#us-topic-${id}`).focus();
   await page.keyboard.press("ControlOrMeta+A");
-  if (text) await page.keyboard.typeKeys(text);
+  if (text) await page.keyboard.type(text);
   else await page.keyboard.press("Delete");
 }
 async function openBills(page, file, scenario, region) {
@@ -1688,12 +1688,13 @@ async function reviewedBillEdits(page, file) {
     ["IL", "midwest", 1000, "5000", "$9,753", "$11,253"],
   ]) {
     const key = `${code.toLowerCase()}EligiblePropertyTax`;
-    const start = { ...household("US-NV", 40000, { [key]: share }), [comparison(code)]: 3300 };
+    const start = { ...billHousehold("US-NV", 40000, { [key]: share }), [comparison(code)]: 3300 };
     // Refused text cannot bring back a share that left with its bill.
     await openBills(page, file, start, region);
     await bar(code, before);
     await page.fill("#us-wages-1", "");
     await typeKeys(page, comparison(code), "");
+    assert.equal(await page.inputValue(`#us-topic-${key}`), "");
     await typeKeys(page, comparison(code), whole);
     if (await page.locator(`#us-topic-${key}`).count()) await typeKeys(page, key, "1,500");
     await showRegion(page, "west");
@@ -1755,6 +1756,19 @@ async function reviewedBillEdits(page, file) {
   await page.locator("#us-topic-tenure").selectOption("owner");
   await page.fill("#us-wages-1", "40000");
   assert.equal((await readPage(page)).saved.filingUnit.meDeferredTax, undefined);
+  // Leaving for Canada before the household is complete returns to the last complete one.
+  await openBills(page, file, billHousehold("US-ME", 40000, { meDeferredTax: 500 }, 1600), "west");
+  await page.fill("#us-wages-1", "");
+  await typeKeys(page, "annualPropertyBill", "");
+  await page.click("#switch-country");
+  await page.click("#switch-country");
+  assert.equal((await readPage(page)).totals[0], "$7,000");
+  // An unsaved bill keeps the topic controls in place until a move drops it.
+  await page.fill("#us-wages-1", "");
+  await typeKeys(page, "annualPropertyBill", "1800");
+  assert.ok(await page.isDisabled("#us-topic"));
+  await page.selectOption("#us-home", "US-NV");
+  assert.equal(await page.isDisabled("#us-topic"), false);
   // A hidden chart keeps its fields until the household is complete, including the one about to be used.
   await openBills(page, file, billHousehold("US-NV", 40000), "northeast");
   await page.fill("#us-wages-1", "");
@@ -1925,7 +1939,7 @@ async function randomBillEdits(page, file, main) {
       compared++;
     }
   }
-  console.log(`Property edits: ${steps} random steps, ${compared} equal to main.`);
+  console.log(`Property edits: ${steps} random steps${main ? `, ${compared} equal to main` : ""}.`);
 }
 
 async function exerciseBills(page, file, main) {

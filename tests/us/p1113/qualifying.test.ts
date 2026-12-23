@@ -251,7 +251,7 @@ test("Maine counts the filed care refund and usable offset once across missing c
 // smallest totals can both fall between the two ends. Worked in p1113.md.
 for (const home of ["US-ME", "US-NV"] as const) {
   function maineTotal(
-    facts: { wages: number; bill: number; eligible: number; gross: number },
+    facts: { wages: number; bill: number; eligible: number; gross: number; pension?: number },
     nontaxable?: number,
     veteran?: boolean,
   ) {
@@ -265,6 +265,7 @@ for (const home of ["US-ME", "US-NV"] as const) {
       annualHealthPremium: 0,
       traditional401kAnnual: 0,
       socialSecurityBenefits: { gross: facts.gross, taxable: 850, ...(nontaxable !== undefined && { nontaxable }) },
+      ...(facts.pension && { annualQualifyingPension: facts.pension, mePension: "ordinary" }),
     });
     s.filingUnit.meEligiblePropertyTax = facts.eligible;
     if (veteran !== undefined) s.filingUnit.meDisabledVeteran = veteran;
@@ -286,6 +287,14 @@ for (const home of ["US-ME", "US-NV"] as const) {
     // $562 nontaxable is exactly $15 above the smallest total. $563 is $16 above it.
     assert.equal(maineTotal({ ...facts, gross: 1412 }, undefined, false), 30121);
     assert.deepEqual(maineTotal({ ...facts, gross: 1413 }, undefined, false), ["nontaxable"]);
+  });
+
+  test(`Maine prices unknown benefits through the pension deduction from ${home}`, () => {
+    const facts = { wages: 30000, bill: 17620, eligible: 0, gross: 1390, pension: 55000 };
+    assert.equal(maineTotal(facts, 150, false), 29173);
+    assert.equal(maineTotal(facts, 497, false), 29193);
+    assert.equal(maineTotal(facts, 540, false), 29185);
+    assert.deepEqual(maineTotal(facts, undefined, false), ["nontaxable"]);
   });
 
   test(`Maine prices unknown benefits and veteran status together from ${home}`, () => {
