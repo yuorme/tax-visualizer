@@ -173,6 +173,78 @@ test("federal drafts follow the household: people who left go, and a corrected a
   assert.deepEqual(syncCareDraftRows(filingUnit, { ...filingUnit, dependents: [] }, rows), [rows[1]]);
 });
 
+test("either age can be corrected first while a federal expense or a New Mexico fee is blank", () => {
+  const view = viewSchema.parse({ topic: "Dependent care", region: "west" });
+  for (const first of ["December", "service"]) {
+    const statements = { other: [row(150, 8)], a: [row(10, 2)] };
+    let s = family(statements);
+    const draft = careDraftFromScenario(s.filingUnit);
+    const other = draft.rows[1];
+    let filed = new Map<string, string>();
+    function edit(id: string, value: string) {
+      const field = fieldsFor(view.topic, s, view).find(f => f.id === id);
+      assert.ok(field);
+      const numbered = numberByChild(s.filingUnit, filed);
+      const next = stageTopicEdit(s, view, numbered, field, value);
+      filed = fileByChild(s.filingUnit, numbered);
+      s = next;
+    }
+    if (first === "December") {
+      other.netExpenses = "";
+      edit("nmAge-3", "11");
+    } else {
+      edit("nmFee-3-1", "");
+      other.ageAtCare = "11";
+    }
+    assert.equal(stageCareDraft(s.filingUnit, draft, false, filed), true);
+    const saved = parseScenario(s).filingUnit;
+    assert.deepEqual(saved.nmPitRc, { qualifyingCare: statements, custodialYearEndAges: { other: 9 } });
+    assert.deepEqual(saved.dependentCare?.persons[1], { personId: "other", ageAtCare: 9, netExpenses: 500 });
+
+    // Change the person's position and another attribute before the ages agree.
+    draft.rows.reverse();
+    other.incapableOfSelfCare = true;
+    if (first === "December") other.ageAtCare = "11";
+    else edit("nmAge-3", "11");
+    assert.equal(stageCareDraft(s.filingUnit, draft, false, filed), first === "December");
+    const corrected = parseScenario(s).filingUnit;
+    assert.deepEqual(corrected.nmPitRc, { qualifyingCare: statements, custodialYearEndAges: { other: 11 } });
+    assert.deepEqual(corrected.dependentCare?.persons[0], {
+      personId: "other",
+      ageAtCare: 11,
+      netExpenses: 500,
+      incapableOfSelfCare: true,
+    });
+    assert.deepEqual(
+      Object.fromEntries(numberByChild(corrected, filed)),
+      first === "December" ? {} : { "nmFee-3-1": "" },
+    );
+  }
+});
+
+test("care edits preserve exact IDs and itemized claims even when another age cannot be staged", () => {
+  const id = " Alex ";
+  const statements = { [id]: [row(25, 2)], other: [row(150, 8)] };
+  const { filingUnit } = family(statements);
+  const payments = [{ serviceMonth: 5, qualifiedDcFacility: true, amountPaid: 123.45 }];
+  const alex = { personId: id, ageAtCare: 8, residenceTestMet: true, netExpenses: payments };
+  filingUnit.dependentCare?.persons.push(alex);
+  const draft = careDraftFromScenario(filingUnit);
+  draft.rows[2].ageAtCare = "9";
+  draft.rows[1].netExpenses = "";
+  // Neither the entered nor the saved service age agrees with the current December edit.
+  filingUnit.nmPitRc = { qualifyingCare: statements, custodialYearEndAges: { other: 11 } };
+  assert.equal(stageCareDraft(filingUnit, draft), true);
+  assert.deepEqual(filingUnit.dependentCare?.persons.slice(1), [
+    { personId: "other", ageAtCare: 9, netExpenses: 500 },
+    { ...alex, ageAtCare: 9 },
+  ]);
+  assert.deepEqual(filingUnit.nmPitRc, { qualifyingCare: statements, custodialYearEndAges: { other: 11 } });
+  draft.rows.splice(1, 1);
+  assert.equal(stageCareDraft(filingUnit, draft), false);
+  assert.deepEqual(filingUnit.nmPitRc, { qualifyingCare: { [id]: statements[id] }, custodialYearEndAges: {} });
+});
+
 test("a new person never takes an ID that a claim still names", () => {
   const { filingUnit } = family({ "care-person-1": [row(300, 5)] });
   filingUnit.neForm7203CertifiedChildIds = ["dependent-1"];

@@ -241,7 +241,7 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
   function settleCare(s: UsScenario) {
     if (!carePending || view.topic !== "Dependent care") return s;
     const next = structuredClone(s);
-    const rejected = stageCareDraft(next.filingUnit, carePending, clearCareClaim);
+    const rejected = stageCareDraft(next.filingUnit, carePending, clearCareClaim, pending);
     clearCareClaim = false;
     if (!rejected && !next.filingUnit.paScheduleDC) carePending = null;
     return JSON.stringify(next) === JSON.stringify(s) ? s : next;
