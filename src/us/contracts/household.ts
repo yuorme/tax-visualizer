@@ -837,13 +837,7 @@ export const filingUnitSchema = z
     const rental = u.dcRental;
     if (rental && rental.housing !== "public-or-exempt") {
       const payers = rental.eligibleClaimantIds ?? [];
-      // A two-payer split can outlive the joint return in the engine contract.
-      // Retain the remaining adult only. An unrelated or duplicate ID is still invalid.
-      const remaining = payers.filter(id => u.adults.some(a => a.id === id));
-      if (u.adults.length === 1 && payers.length === 2 && remaining.length === 1) {
-        rental.eligibleClaimantIds = remaining;
-        delete rental.rentShare;
-      } else if (new Set(payers).size !== payers.length || remaining.length !== payers.length)
+      if (new Set(payers).size !== payers.length || payers.some(id => !u.adults.some(a => a.id === id)))
         ctx.addIssue({
           code: "custom",
           path: ["dcRental", "eligibleClaimantIds"],

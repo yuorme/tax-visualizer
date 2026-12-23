@@ -1,25 +1,22 @@
 # District of Columbia renters and one rental answer (2026)
 
-[Issue 928][issue] tracks six working-age renters whose DC totals need Schedule H rental facts. The engine accepts
+[Issue 928][issue] tracks the DC rental question. The engine accepts
 those facts once, for a DC home and for a DC comparison column. **DC stays withheld.** Until the question ships,
 `restoreUsScenario` rejects both device drafts and links containing `dcRental`, as before this change.
-[Publication requires][scope] that the editor can enter every launch input. The six
-blockers in `status.yaml` and the locked [p736 rows](p736-dc.md) are unchanged.
+[Publication requires][scope] that the editor can enter every launch input. The locked
+[p736 rows](p736-dc.md) and `status.yaml` are unchanged. The live check finds ten renters,
+four more than the six recorded in the locked status. Their sales calculations are below.
 
 ## Can an unanswered renter get a total?
 
-The six held renters get no total without an answer. At home, each could receive $0 in exempt housing or $1,475
+The six original renters get no total without an answer. At home, each could receive $0 in exempt housing or $1,475
 in a taxable private rental without assistance ([law (b)(8), (n)][law], [Schedule H][h], [OTR tenancy FAQ][faq]).
-No assumption about their eligibility fits inside $15. For working-age renters with no other gaps, the engine can
-still show a total in either of these cases.
+Compare the lowest and highest signed annual totals. At most $15 apart permits an estimate.
+The [2026 limits][notice] can establish zero H, but assistance can still move the sales line.
+With a partial lease, [law (e)(3)][law] annualizes the final rent for a qualifying year. An interruption
+can instead give zero. A missing prior owner period can leave the former bill unbounded.
 
-- Federal AGI exceeds the $67,600 limit ([2026 notice][notice]).
-- At the same full-year lease amount, even a taxable unassisted rental earns $15 or less and combined uncertainty
-  stays within $15. The total assumes no credit. The bound applies to the modeled lease. It does not limit what
-  someone could pay on a different lease.
-
-The second case is new for estimated rent. PR #931 already applied it to entered rent. A positive estimate needs
-twelve rental months. A zero can also follow from annualizing the last lease under [law (e)(3)][law].
+The ACS bound applies to the modeled working-age lease. It does not limit a different actual lease.
 All adults must be within working-age coverage, which excludes legal blindness and counts a January 1 birthday
 when checking age 65. Of the 50 other homes, it prices the DC column for the `single` renter in 20. The other
 five launch renters earn more than $15 from every home.
@@ -108,11 +105,21 @@ By hand, with the [federal][fed] and [DC][table] tables:
 
 ## Combined sales and credit checks
 
-The [additional cases](../../../../tests/us/p928/rental-bounds.json) use zero premiums and mileage. The
-[IRS worksheet][worksheet] counts public assistance. A missing Title III amount on an assisted DC lease can
+Except for launch profiles, the [additional cases](../../../../tests/us/p928/rental-bounds.json) use zero
+premiums and mileage. The [IRS worksheet][worksheet] counts public assistance. A missing Title III amount
+on a DC lease with unknown or confirmed assistance can
 reach every [sales cell][sales] above the minimum table income, even above the Schedule H income limit.
 The payment has no upper bound in the contract. Price the sales deduction and H together. Within the combined
 $15 limit assume zero supplement for spending and no uncertain credit. Entered spending fixes the sales amount.
+
+For a sales row from L through U cents and possible income A through B cents before assistance, the payment
+can run from max(0, L − B) through U − A. Use every intersecting row, including the open last row.
+Cross the taxable, exempt, voucher and assisted alternatives with lease history, payer shares and eligible
+claimants. For two payers, the lowest better claim occurs where their awards cross. Check both sides and
+the sole-payer extremes, with and without the January birthday rule. Subtract the payment after rounding and
+capping. The [DC election](p888.md) prices the possible whole dollars of H and ELC for each row, across
+care bases, payroll, Schedule I and former bills. Fixed filed lines retain their own liability limit.
+Only the part of the signed total that varies enters the comparison.
 
 - At $19,900 wages and $255 monthly rent, H is 20% × $3,060 − 3% × $19,900 = $15 before assistance.
   [Federal tax][fed] $383 + payroll $1,522.35 + [DC tax][table] $197 − [childless EITC](p683-dc-schedule-h.md)
@@ -128,21 +135,49 @@ $15 limit assume zero supplement for spending and no uncertain credit. Entered s
   leave $5,250 federally and $5,850 in DC after removing taxable benefits. H on $12,000 rent equals
   min($1,475, $2,400 − $882) − $1,200 = $275. $528 + $2,210.85 + $235 − $275 + $557 = **$3,255.85**.
 - With $20,000 joint wages the sole tenant's $1,500 monthly rent gives $3,600 − $600, capped at **$1,475**.
-  At $60,000 single wages, annualized Michigan rent gives $2,928 against $3,000, hence zero even with only
-  eleven months known. $5,023 federal + $4,590 payroll + $2,527 DC = **$12,140** at zero spending.
+  At $60,000 single wages, annualized Michigan rent gives $2,928 against $3,000, hence zero H.
+  With eleven months and no prior ownership, $5,023 federal + $4,590 payroll + $2,527 DC = **$12,140**.
+  A $100 former bill would give **$12,240**. The old partial-year assertion now requires confirmation
+  of that history. A DC comparison cannot collect it yet [under #928][issue].
+- At $25,000 and $34,900 wages the $1,037 and $1,038 shares give at most round(20% × $1,038 × 12)
+  = $2,491 against $2,995. With twelve months, or eleven and a verified prior month, H is zero.
+  Federal $2,831 + payroll $4,582.35 + Calculation J ($399 + $996) + two-person sales of $719 or $764
+  gives **$9,527.35** or **$9,572.35**. A $100 payment crosses $60,000. Without the earlier history the
+  eleven-month case already needs a question.
+- At $50,000 wages and $21,013 gifts, the 0.5% [charity floor](p702.md) leaves $20,763 deductible.
+  DC taxes $29,237 at $1,554. Rent of $840.83 gives round(20% × $10,090) − $2,000 = $18 H.
+  Payments of $0, $2 and $18 leave $1,536, $1,538 and $1,554 in DC tax. Subtract those payments
+  from $29,237 for federal taxable amounts of $27,701, $27,699 and $27,683. The federal table gives
+  $3,079, $3,073 and $3,073. With $3,825 payroll, totals are **$8,440**, **$8,436** and **$8,452**.
+  The two endpoints alone miss the $16 range.
+
+### Conflicts with locked checks
+
+The [railroad example](p888.md) leaves assistance unanswered. At $19,000 wages, federal tax is $291 less
+round($664 − 7.65% × ($19,025 − $10,860)) = $39 of EITC. Add $1,453.50 payroll and $161 DC less
+$664 DC EITC for $1,202.50 before H and sales. With no net benefits or assistance, subtract $2 H
+and add $36.30 sales for **$1,236.80**. With $1,000 net benefits and $10,000 assistance, $30,000
+reaches $557 × 0.6 / 6 = $55.70 sales and H is zero, giving **$1,258.20**. This $21.40 difference
+prevents the locked total. The old $15 and $16 examples hold with the payment fixed at zero.
+
+At a DC home, $0 and $20,000 assistance put four [launch profiles](p736-dc.md) in different sales rows.
+All exceed the ordinary H limit. Federal, payroll and District income tax are fixed in each pair.
+For the high itemizing single the sales difference is $1,398 − $1,181 = **$217**. For joint filers
+without children it is $976 − $919 = **$57**, with two children $1,012 − $963 = **$49**, and with
+child care $1,074 − $1,012 = **$62**. All four require a question [under #928][issue].
 
 ## Verification
 
 [Tests](../../../../tests/us/p928/dc-rental.test.ts) and [golden cases](../../../../tests/us/p928/dc-rental.json)
-cover these figures, saved links, the filed-return path, the senior lease and owners. Adding answer 1 to a scratch
-copy of the launch profiles, with one payer for the couple, leaves the DC publication check with no findings.
+cover these figures, saved links, filed returns, the senior lease and owners. Giving all ten affected profiles
+answer 1 in a test copy, with one payer for the couple on the EITC, clears the DC calculation findings.
+Raw answers must name current adults. Only the editor knows who left when removing a spouse.
 
-The scratch mutation tests cover errors that ignore the answer, treat a building as taxable, drop the
-assistance, supplement or payer facts, assume a payer nobody stated, skip the estimated-rent bound or its limits,
-apply the answer to owners, miscount assistance in sales, accept invalid payers or mishandle the senior lease.
-Comparing every launch household's columns
-before and after, only the `single` renter's DC column changed, from blank to a total in 20 homes. Those totals are at
-most $12 above the full award's.
+A separate seeded sweep starts with an exempt, zero-spending wage return and calculates the changing
+amounts independently. It enumerates whole-dollar annual rent partitions, the H bands and ceilings,
+age readings, sales table boundaries and care eligibility. It checks both sides of the $15 limit for DC,
+Connecticut and Michigan homes, including all 0–12 month durations. The itemizer sweep separately
+checks $50,000, $60,000 and $67,000 wages across 50 neighboring gift amounts.
 
 [issue]: https://github.com/yuorme/tax-visualizer/issues/928
 [accept]: https://github.com/yuorme/tax-visualizer/issues/736

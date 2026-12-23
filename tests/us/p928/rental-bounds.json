@@ -41,5 +41,24 @@
     "credit": 0,
     "total": 12140
   },
+  "splitLease": {
+    "zero": { "credit": 0, "total": 9527.35 },
+    "hundred": { "credit": 0, "total": 9572.35 }
+  },
+  "railroad": {
+    "zero": { "credit": 2, "total": 1236.8 },
+    "tenThousand": { "credit": 0, "total": 1258.2 }
+  },
+  "itemized": [
+    { "payment": 0, "credit": 18, "total": 8440 },
+    { "payment": 2, "credit": 16, "total": 8436 },
+    { "payment": 18, "credit": 0, "total": 8452 }
+  ],
+  "salesOnly": {
+    "single-high-itemizing": 217,
+    "mfj-no-children": 57,
+    "mfj-two-children": 49,
+    "mfj-child-care": 62
+  },
   "solePayer": 1475
 }

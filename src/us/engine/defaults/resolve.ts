@@ -159,7 +159,7 @@ const dcHomeSpending = Symbol("DC sales including Title III assistance");
 type Spending = Pick<SharedHouseholdQuantities, "annualTaxableSpending" | "spendingRange"> & {
   [njHomeSpending]?: Spending;
   [dcHomeSpending]?: Spending;
-  missingDcSupplement?: boolean;
+  dcPayments?: { cell: number; minimum: number; maximum: number }[];
   [njPricing]?: NjPricing;
 };
 
@@ -180,7 +180,7 @@ export function spendingAtRate(
   if (!range) return quantities.annualTaxableSpending;
   const prices = range.prices[jurisdiction];
   if (
-    (pricingElection && (quantities.missingDcSupplement || range.homeElection?.jurisdiction === jurisdiction)) ||
+    (pricingElection && (quantities.dcPayments || range.homeElection?.jurisdiction === jurisdiction)) ||
     (rate.status === "available" && !materialSalesRange(range.cells, prices, range.headingRate, rate.value))
   )
     return range.noRepayments;
@@ -188,6 +188,20 @@ export function spendingAtRate(
     "USD/year",
     "Enter nontaxable Social Security benefits or override Annual taxable spending under Household for railroad benefits (#788)",
   );
+}
+
+// This lease already specifies a sole payer and no assistance. Any different rental facts replace it.
+function dcExampleLease(s: UsScenario) {
+  const rental = s.filingUnit.dcRental;
+  if (
+    (rental && (rental.housing !== "taxable-unassisted" || rental.eligibleClaimantIds)) ||
+    Object.values(s.homeOverrides?.dcScheduleH ?? {}).some(v => v !== undefined) ||
+    s.housingSubsidyStatus !== undefined ||
+    s.household.monthlyQualifyingRent !== undefined ||
+    s.household.qualifyingRentMonths !== undefined
+  )
+    return;
+  return assumedSeniorResidence(s, "US-DC")?.dcAnnualLease;
 }
 
 function resolveSpending(
@@ -206,16 +220,17 @@ function resolveSpending(
   // home enters that home's IRS table. Preserve the shared spending estimate for all other destinations.
   const rental = scenario.tenure === "renter" ? scenario.filingUnit.dcRental : undefined;
   const legacy = o?.dcScheduleH;
-  const assisted = rental
+  const open = rental
     ? rental.housing === "taxable-assisted"
     : scenario.tenure === "renter" &&
       scenario.housingSubsidyStatus !== "unsubsidized" &&
-      (scenario.housingSubsidyStatus === "subsidized" || legacy?.taxablePrivateRental === true);
+      (scenario.housingSubsidyStatus === "subsidized" || legacy?.taxablePrivateRental !== false) &&
+      dcExampleLease(scenario) === undefined;
   const supplement =
     rental?.housing === "taxable-assisted" ? rental.annualRentalSupplement : legacy?.annualRentalSupplement;
   if (
     home?.jurisdiction === "US-DC" &&
-    assisted &&
+    open &&
     (supplement === undefined || supplement !== (legacy?.annualRentalSupplement ?? 0))
   ) {
     const shared = resolveTableSpending(home, workers, scenario, year, eligibleHomeSalesTax);
@@ -375,13 +390,22 @@ function resolveTableSpending(
     // Title III payments count as public assistance. Schedule H caps the credit, not the payment.
     // From the minimum net benefits upward every later table cell is reachable. Price the cells
     // together with H in the DC election, including when eligibility already proves a zero award.
-    const cells = rows
+    const dcPayments = rows
       .filter(r => r.incomeThrough === null || incomeCents < moneyCents(r.incomeThrough) + 100n)
-      .map(r => r.value);
+      .map(r => ({
+        cell: r.value,
+        minimum: Math.max(0, Number(moneyCents(r.incomeFrom) - upper) / 100),
+        maximum: r.incomeThrough === null ? Infinity : Number(moneyCents(r.incomeThrough) + 99n - incomeCents) / 100,
+      }));
     return {
       annualTaxableSpending,
-      missingDcSupplement: true,
-      spendingRange: { noRepayments: annualTaxableSpending, cells, headingRate, prices: {} },
+      dcPayments,
+      spendingRange: {
+        noRepayments: annualTaxableSpending,
+        cells: dcPayments.map(p => p.cell),
+        headingRate,
+        prices: {},
+      },
     };
   }
   if (!statements.some(b => b.nontaxable === undefined)) return { annualTaxableSpending };
@@ -779,27 +803,18 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
         annualOwnerTax: { status: "missing", unit: "USD/year", path: "annualPropertyBill", reason: dcBillReason },
       };
     }
-    // This is an explicit example lease. Never infer it from the ACS rent or apply it to an edited claim.
-    // An unassisted taxable rental without payer entries repeats the example's own assumption.
-    const rental = scenario.filingUnit.dcRental;
-    if (
-      residence?.dcAnnualLease !== undefined &&
-      !housing &&
-      (!rental || (rental.housing === "taxable-unassisted" && !rental.eligibleClaimantIds && !rental.rentShare)) &&
-      scenario.housingSubsidyStatus === undefined &&
-      scenario.household.monthlyQualifyingRent === undefined &&
-      scenario.household.qualifyingRentMonths === undefined
-    )
+    const lease = dcExampleLease(scenario);
+    if (residence && lease !== undefined)
       return {
         ...inputs,
         dcLaunchLease: assumptionInput(
-          residence.dcAnnualLease / 12,
+          lease / 12,
           "USD/month",
           scenario,
           `Assumed DC lease (#794). ${residence.renter}`,
         ),
         annualQualifyingRent: assumptionInput(
-          residence.dcAnnualLease,
+          lease,
           "USD/year",
           scenario,
           `Assumed DC lease (#794). ${residence.renter}`,

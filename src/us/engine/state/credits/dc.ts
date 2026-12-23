@@ -72,33 +72,19 @@ function legacyScheduleHRent(
       "Earlier DC tenancies are required to establish the full year",
     );
   if (!months || months + (facts?.priorDcRentalMonths ?? 0) !== yearMonths) return 0;
-  return qualifyingRent(input, months, yearMonths, readAmount, "v1");
-}
-
-function qualifyingRent(
-  input: CreditInput,
-  months: number,
-  yearMonths: number,
-  readAmount: typeof amount,
-  version: "v1" | "v2",
-) {
-  const facts = input.jurisdictionInputs.dcScheduleH;
-  const issue = version === "v2" ? " (#702)" : "";
   if (
     input.quantities.housingSubsidyStatus !== "unsubsidized" &&
     !(facts?.taxablePrivateRental && facts.annualRentalSupplement !== undefined)
   )
     throw new CoverageError(
       "quantities.housingSubsidyStatus",
-      `Enter the rental supplement and whether the property is a taxable private rental${issue}`,
+      `Enter the rental supplement and whether the property is a taxable private rental`,
     );
   if (
-    (months !== yearMonths ||
-      input.quantities.housingSubsidyStatus !== "unsubsidized" ||
-      (version === "v2" && input.filingUnit.adults.some(outsideWorkingAgeCoverage))) &&
+    (months !== yearMonths || input.quantities.housingSubsidyStatus !== "unsubsidized") &&
     input.quantities.rentBasis !== "actual-qualifying-rent"
   )
-    throw new CoverageError("quantities.monthlyQualifyingRent", `Enter the rent paid under the last lease${issue}`);
+    throw new CoverageError("quantities.monthlyQualifyingRent", `Enter the rent paid under the last lease`);
   return facts?.finalDcRentalMonths === undefined
     ? readAmount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent")
     : decimalProduct(
@@ -125,42 +111,6 @@ function legacyScheduleHSenior(input: CreditInput, params: Fields) {
   if (claimants.some(adult => adult.age >= minimum !== senior))
     throw new CoverageError("dcScheduleH.claimantId", "Identify the filing adult claiming Schedule H");
   return senior;
-}
-
-function scheduleHRent(
-  input: CreditInput,
-  yearMonths: number,
-  annualizeFinalLease: boolean,
-  readAmount: typeof amount,
-) {
-  const facts = input.jurisdictionInputs.dcScheduleH;
-  if (input.jurisdictionInputs.dcLaunchLease)
-    return readAmount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent");
-  const priorRent = facts?.priorDcRentalMonths;
-  const priorOwned = facts?.priorDcOwnerMonths;
-  if ((priorRent !== undefined || priorOwned !== undefined) && facts?.finalDcRentalMonths === undefined)
-    throw new CoverageError("dcScheduleH.finalDcRentalMonths", "Enter the duration of the final DC lease (#702)");
-  const months =
-    facts?.finalDcRentalMonths ?? readAmount(input.quantities.qualifyingRentMonths, "quantities.qualifyingRentMonths");
-  if (!months) return 0;
-  if (months !== yearMonths && !annualizeFinalLease)
-    throw new CoverageError(
-      "dcScheduleH.finalDcRentalMonths",
-      "The Schedule H program must establish how to annualize the final lease (#702)",
-    );
-  if (months + (priorRent ?? 0) + (priorOwned ?? 0) < yearMonths) {
-    if (facts?.finalDcRentalMonths === undefined)
-      throw new CoverageError(
-        "quantities.qualifyingRentMonths",
-        "Enter the final lease and earlier DC housing history (#702)",
-      );
-    if (priorRent === undefined)
-      throw new CoverageError("dcScheduleH.priorDcRentalMonths", "Enter earlier qualifying DC rental months (#702)");
-    if (priorOwned === undefined)
-      throw new CoverageError("dcScheduleH.priorDcOwnerMonths", "Enter earlier months as a DC owner of record (#702)");
-    return 0;
-  }
-  return qualifyingRent(input, months, yearMonths, readAmount, "v2");
 }
 
 // With two confirmed payers, minimize the better credit. As the first share grows its award
@@ -331,14 +281,48 @@ function filedCareRange(env: CreditEnvironment) {
   }
 }
 
-// Schedule H runs last, including when a known zero is returned. Check the whole D-40 here so a
-// resolved housing question cannot short-circuit the other credits or the Schedule I alternatives.
-function checkDistrictRange(env: CreditEnvironment, housing: Program, award: HousingAward) {
+// Within a single IRS row, assistance only reduces H. Cross its two endpoints with
+// both refundable credits and the signed tax on each winning federal/state return.
+type Payment = { minimum: number; maximum: number };
+type Trial = {
+  payment?: Payment;
+  housing?: CoverageError;
+  h: number;
+  elc: number;
+  hOffset?: number;
+  elcOffset?: number;
+};
+const dcTrial = Symbol("DC rental and care endpoints");
+function trialFor(state: CreditInput["jurisdictionInputs"] & { [dcTrial]?: Trial }) {
+  return state[dcTrial];
+}
+
+// Try the far end first. A dollar of credit can reduce the preliminary SALT payment
+// across a federal tax-table boundary, so the two extreme refunds alone do not suffice.
+function* offsets(width: number) {
+  yield width;
+  for (let i = 0; i < width; i++) yield i;
+}
+
+function salesTrials(q: CreditInput["quantities"], state: CreditInput["jurisdictionInputs"]) {
+  const { spendingRange, dcPayments } = dcSpending(q);
+  const rate = state.combinedSalesPercent;
+  if (!spendingRange || rate.status !== "available") return { scale: 1, cells: [{ sales: 0, payment: undefined }] };
+  // Keep the printed heading as a common denominator for exact $15 ties.
+  return {
+    scale: decimalProduct(100, spendingRange.headingRate),
+    cells: spendingRange.cells.map((cell, i) => ({
+      sales: decimalProduct(cell, rate.value),
+      payment: dcPayments?.[i],
+    })),
+  };
+}
+
+// A filed D-40 fixes federal lines, deduction election and Calculation J allocation.
+function checkFiledRange(env: CreditEnvironment, housing: Program, award: HousingAward) {
   const { input } = env;
   const housingSpread = (award.maximum ?? award.amount) - award.amount;
-  // A fixed H cannot widen the household election range. Avoid attributing unrelated
-  // child-care sources to it. Filed returns still need the complete comparison below.
-  if (input.federalCareSource === "household" && !housingSpread) return;
+  const { scale, cells } = salesTrials(input.quantities, input.jurisdictionInputs);
   const elc = itemizationCredit(
     input.data.incomeTax.credits,
     "dc-keeping-child-care-affordable-credit-v1",
@@ -347,12 +331,9 @@ function checkDistrictRange(env: CreditEnvironment, housing: Program, award: Hou
   const care = (base: CreditInput["base"]) =>
     elc && env.entitlements.has(elc.program) ? scheduleElc({ ...input, base }, elc.params) : { minimum: 0, maximum: 0 };
   const current = care(input.base);
-  if (award.error && housingSpread + current.maximum - current.minimum > materiality.annualTaxUsd) throw award.error;
 
-  // Household candidates have their own complete election scores. A filed D-40 holds the federal
-  // lines, deduction election and Calculation J allocation fixed for every income reading.
   const set = input.data.incomeTax.base;
-  if (input.federalCareSource === "household" || set.status !== "available") return;
+  if (set.status !== "available") return;
   const program = set.programs.find(p => p.program === "dc-resident-base-2026-v3");
   if (!program) return;
   const variants = dcIncomeBounds(input.filingUnit, input.jurisdictionInputs, program.params);
@@ -373,7 +354,7 @@ function checkDistrictRange(env: CreditEnvironment, housing: Program, award: Hou
       })),
     );
   }
-  if (variants.length === 1 && !housingSpread && current.minimum === current.maximum) return;
+  if (cells.length === 1 && variants.length === 1 && !housingSpread && current.minimum === current.maximum) return;
   const [minMatch, maxMatch] = filedCareRange(env);
   const rule = pilotRules[program.program];
   if (typeof rule !== "object") throw new CoverageError(program.id, "Missing DC resident base");
@@ -408,13 +389,21 @@ function checkDistrictRange(env: CreditEnvironment, housing: Program, award: Hou
       gap || split ? scheduleTax(inputs) : { tax: input.schedule.taxBeforeCredits, base: input.base };
     const elcAward = gap ? care(base) : current;
     const property = inputs.annualOwnerTax.status === "available" ? inputs.annualOwnerTax.value : 0;
-    const h = inputs.annualOwnerTax === bill ? award : scheduleH({ ...input, jurisdictionInputs: inputs }, housing);
-    // Apply line 21 once against combined liability. Both refundable credits may make the total negative.
-    low = Math.min(low, decimalSum(property, Math.max(0, tax - maxMatch), -(h.maximum ?? h.amount), -elcAward.maximum));
-    high = Math.max(high, decimalSum(property, Math.max(0, tax - minMatch), -h.amount, -elcAward.minimum));
-    if (decimalSum(high, -low) > materiality.annualTaxUsd) {
+    for (const { sales, payment } of cells) {
+      const h =
+        !payment && inputs.annualOwnerTax === bill
+          ? award
+          : scheduleH({ ...input, jurisdictionInputs: inputs }, housing, payment);
+      const total = (match: number, refund: number) =>
+        decimalSum(decimalProduct(decimalSum(property, Math.max(0, tax - match), -refund), scale), sales);
+      low = Math.min(low, total(maxMatch, (h.maximum ?? h.amount) + elcAward.maximum));
+      high = Math.max(high, total(minMatch, h.amount + elcAward.minimum));
+      if (decimalSum(high, -low) <= decimalProduct(materiality.annualTaxUsd, scale)) continue;
       if (gap) throw new CoverageError(gap.path, gap.reason);
       if (housingSpread && award.error) throw award.error;
+      if (payment) throw rentalGap();
+      if (cells.length > 1)
+        throw new CoverageError("annualTaxableSpending", "Confirm annual spending or the benefit split (#788)");
       throw new CoverageError(
         "dcChildCare",
         "Confirm Schedule ELC eligibility and the Form 2441 amount for D-40 line 21",
@@ -425,7 +414,7 @@ function checkDistrictRange(env: CreditEnvironment, housing: Program, award: Hou
 
 type ElectionInputs = Parameters<typeof selectElection>[0];
 
-function districtGap({ jurisdictionInputs: state, quantities, scenario }: ElectionInputs) {
+function districtGap({ jurisdictionInputs: state, quantities, scenario }: ElectionInputs, trial: Trial, care: boolean) {
   if ("dcGrossBill" in state && state.annualOwnerTax.status === "available" && !state.annualOwnerTax.value)
     return { path: "annualPropertyBill", reason: dcBillReason };
   if (state.pensionFullyExempt) return pensionGap;
@@ -435,13 +424,11 @@ function districtGap({ jurisdictionInputs: state, quantities, scenario }: Electi
     !Array.isArray(scenario.homeOverrides?.dcDisabilityClaimants)
   )
     return disabilityGap;
-  if (dcSpending(quantities).missingDcSupplement)
-    return {
-      path: "quantities.housingSubsidyStatus",
-      reason: "Enter the annual Title III rental supplement or zero for a voucher (#928)",
-    };
-  if (quantities.spendingRange)
+  if (!trial.payment && dcSpending(quantities).spendingRange)
     return { path: "annualTaxableSpending", reason: "Confirm annual spending or the benefit split (#788)" };
+  const housing = trial.housing ?? (trial.payment && rentalGap());
+  if (!care && housing) return { path: housing.path, reason: housing.message };
+  if (!care && trial.elc) return { path: "dcChildCare", reason: "Confirm Schedule ELC eligibility (#679)" };
   return {
     path: "deemedEarningsMonths",
     reason: "Complete the monthly earnings for the dependent care credit (#669)",
@@ -470,63 +457,44 @@ export function dcHouseholdElection(
   const local = dcSpending(quantities);
   const spending = local.spendingRange;
   if (local !== quantities) inputs = { ...inputs, quantities: { ...quantities, ...local, spendingRange: spending } };
-  const rate = state.combinedSalesPercent;
-  // Retain the IRS heading as a common denominator so an exact materiality tie stays exact.
-  const scale = spending ? decimalProduct(100, spending.headingRate) : 1;
-  const cells = spending && rate.status === "available" ? spending.cells : [0];
-  let commonMinimum: number | undefined;
-  const common = price(inputs, score => {
-    commonMinimum = score;
-  });
-  if (common.status === "incomplete") return common;
-  for (const cell of cells) {
-    const sales = spending && rate.status === "available" ? decimalProduct(cell, rate.value) : 0;
-    const deduction = inputs.eligibleGeneralSalesTax;
-    const trial =
+  const { scale, cells } = salesTrials(quantities, state);
+  const deduction = inputs.eligibleGeneralSalesTax;
+  let common: Covered<ScoredElection> | undefined;
+  for (const { sales, payment } of cells) {
+    const trial: Trial = { payment, h: 0, elc: 0 };
+    const jurisdictionInputs = { ...state, [dcTrial]: trial };
+    const eligibleGeneralSalesTax =
       spending && deduction.status === "available" && deduction.origin === "Default"
-        ? { ...inputs, eligibleGeneralSalesTax: { ...deduction, value: sales / scale } }
-        : inputs;
+        ? { ...deduction, value: sales / scale }
+        : deduction;
+    const candidate = { ...inputs, jurisdictionInputs, eligibleGeneralSalesTax };
     const include = (score: number) => {
       const total = decimalSum(decimalProduct(decimalSum(score, bill, ...payroll), scale), sales);
       range.low = Math.min(range.low, total);
       range.high = Math.max(range.high, total);
     };
-    let careMinimum = trial === inputs ? commonMinimum : undefined;
-    const election =
-      trial === inputs
-        ? common
-        : price(trial, score => {
-            careMinimum = score;
-          });
+    let care = false;
+    const election = price(candidate, score => {
+      care = true;
+      include(score);
+    });
     if (election.status === "incomplete") return election;
+    if (!spending) common = election;
     include(election.value.score);
-    if (careMinimum !== undefined) include(careMinimum);
-    if (!state.dcMaximumScheduleH) {
-      // A missing declaration can leave the January service window in the displayed ELC
-      // amount even though the minimum award is zero.
-      const elc =
-        unit.dependents.some(child => !child.dcChildCare) &&
-        election.value.stateTaxes.some(t =>
-          t.refundableCredits.some(c => c.programId === "dc-keeping-child-care-affordable-credit" && c.amount > 0),
-        );
-      if (elc) {
-        const jurisdictionInputs = { ...state, dcMinimumElc: true };
-        const minimum = price({ ...trial, jurisdictionInputs }, include);
-        if (minimum.status === "incomplete") return minimum;
-        include(minimum.value.score);
-      }
-      // The outer Schedule I / bill loop already requests the maximum when it has alternatives.
-      // Care, payroll and sales can vary even when that loop only visits the common return.
-      if (careMinimum !== undefined || range.payroll || spending) {
-        const maximum = price({ ...trial, jurisdictionInputs: { ...state, dcMaximumScheduleH: true } }, include);
-        if (maximum.status === "incomplete") return maximum;
-        include(maximum.value.score);
+    for (const hOffset of offsets(trial.h)) {
+      for (const elcOffset of offsets(trial.elc)) {
+        if (hOffset || trial.elc) {
+          const endpoint = { ...state, [dcTrial]: { ...trial, hOffset, elcOffset } };
+          const priced = price({ ...candidate, jurisdictionInputs: endpoint }, include);
+          if (priced.status === "incomplete") return priced;
+          include(priced.value.score);
+        }
+        if (decimalSum(range.high, -range.low) > decimalProduct(materiality.annualTaxUsd, scale))
+          return { status: "incomplete", gaps: [districtGap(inputs, trial, care)] };
       }
     }
-    if (decimalSum(range.high, -range.low) > decimalProduct(materiality.annualTaxUsd, scale))
-      return { status: "incomplete", gaps: [districtGap(inputs)] };
   }
-  return common;
+  return common ?? price(inputs);
 }
 
 export const districtCredits: CreditRegistry = {
@@ -671,7 +639,10 @@ export const districtCredits: CreditRegistry = {
     scope: "filing-unit",
     calculate: ({ input }, { params }) => {
       const award = scheduleElc(input, params);
-      if ("dcMinimumElc" in input.jurisdictionInputs) return { amount: award.minimum };
+      const trial = trialFor(input.jurisdictionInputs);
+      if (trial?.elcOffset !== undefined) return { amount: Math.min(award.maximum, award.minimum + trial.elcOffset) };
+      if (trial && !input.jurisdictionInputs.dcMaximumScheduleH)
+        trial.elc = Math.max(trial.elc, award.maximum - award.minimum);
       return { amount: input.jurisdictionInputs.dcMaximumScheduleH ? award.maximum : award.amount };
     },
   },
@@ -729,8 +700,17 @@ export const districtCredits: CreditRegistry = {
     order: 120,
     scope: "filing-unit",
     calculate: (env, program) => {
-      const award = scheduleH(env.input, program);
-      checkDistrictRange(env, program, award);
+      const trial = trialFor(env.input.jurisdictionInputs);
+      const award = scheduleH(env.input, program, trial?.payment);
+      if (trial && !env.input.jurisdictionInputs.dcMaximumScheduleH && award.maximum !== undefined) {
+        if (trial.hOffset !== undefined)
+          return { amount: Math.min(award.maximum, award.amount + trial.hOffset), evidence: award.evidence };
+        if (award.maximum > award.amount) {
+          trial.h = Math.max(trial.h, award.maximum - award.amount);
+          trial.housing = award.error;
+        }
+      }
+      if (env.input.federalCareSource !== "household") checkFiledRange(env, program, award);
       const amount = env.input.jurisdictionInputs.dcMaximumScheduleH ? (award.maximum ?? award.amount) : award.amount;
       return { amount, evidence: award.evidence };
     },
@@ -768,6 +748,13 @@ function withRentalAnswer(input: CreditInput): CreditInput {
   };
 }
 
+function rentalGap() {
+  return new CoverageError(
+    "quantities.housingSubsidyStatus",
+    "Enter the rental supplement and whether the property is a taxable private rental (#702)",
+  );
+}
+
 interface HousingAward {
   amount: number;
   maximum?: number;
@@ -775,7 +762,7 @@ interface HousingAward {
   evidence?: Evidence[];
 }
 
-function scheduleH(claim: CreditInput, { params, effective }: Program): HousingAward {
+function scheduleH(claim: CreditInput, { params, effective }: Program, payments?: Payment): HousingAward {
   const input = withRentalAnswer(claim);
   const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome));
   const facts = input.jurisdictionInputs.dcScheduleH;
@@ -790,11 +777,6 @@ function scheduleH(claim: CreditInput, { params, effective }: Program): HousingA
   if (senior === null) return { amount: 0 };
   if (senior === false && income > ordinaryCap) return { amount: 0 };
   const entireYear = Number(effective.through.slice(5, 7)) - Number(effective.from.slice(5, 7)) + 1;
-  const evidence: Evidence[] = [];
-  const readHousingAmount: typeof amount = (field, path) => {
-    evidence.push(...resolvedEvidence(field));
-    return amount(field, path);
-  };
   const band = rows(params["income-contribution-bands"], "income-contribution-bands").findLast(
     row => income >= number(row, "from", "USD/year"),
   );
@@ -802,123 +784,123 @@ function scheduleH(claim: CreditInput, { params, effective }: Program): HousingA
   const ordinaryRate = percentage(band, "rate");
   const seniorRate = senior === false ? ordinaryRate : percentage(params, "senior-income-contribution-rate");
   const maximum = number(params, "maximum", "USD/year");
-  const supplement = renter ? Math.round(facts?.annualRentalSupplement ?? 0) : 0;
-  const award = (tax: number, rate: number) => {
-    const excess = decimalSum(tax, -decimalProduct(income, rate));
-    return Math.max(0, Math.round(Math.min(maximum, excess)) - supplement);
-  };
-  const rentTax = (rent: number) =>
-    Math.round(decimalProduct(Math.round(rent), percentage(params, "rent-property-tax-percent")));
-  const uncertain = (common: number, other: number, error: CoverageError) => {
-    if (Math.abs(common - other) > materiality.annualTaxUsd) throw error;
-    return { amount: common, maximum: Math.max(common, other), error, evidence };
-  };
-  const ordinary = (value: number) => (income > ordinaryCap ? 0 : award(value, ordinaryRate));
+  const award = (tax: number, rate: number) =>
+    Math.max(0, Math.round(Math.min(maximum, decimalSum(tax, -decimalProduct(income, rate)))));
+  const ordinary = (tax: number) => (income > ordinaryCap ? 0 : award(tax, ordinaryRate));
+  const rentTax = (annual: number) =>
+    Math.round(decimalProduct(Math.round(annual), percentage(params, "rent-property-tax-percent")));
   const payers = facts?.eligibleClaimantIds;
-  const sharedLease =
-    renter && !input.jurisdictionInputs.dcLaunchLease && input.filingUnit.adults.length > 1 && payers?.length !== 1;
-  const ownAward = (a: (typeof claimants)[number], annual: number, january: boolean) => {
-    const own = rentTax(annual);
-    const minimum = number(params, "senior-minimum-age", "years");
-    return (january ? attainedAge(a) : a.age) >= minimum ? award(own, seniorRate) : ordinary(own);
-  };
-  // One claim per return. Apply the same confirmed payer shares to the upper bound and the award.
-  const sharedAward = (rent: number) => {
-    const share = facts?.rentShare;
-    if (!sharedLease || !share || !payers?.includes(share.id)) return;
-    const first = decimalProduct(share.monthly, entireYear);
-    if (first > rent) return;
-    return (january: boolean) =>
-      Math.max(...claimants.map(a => ownAward(a, a.id === share.id ? first : decimalSum(rent, -first), january)));
-  };
-  let maxRentAward: number | undefined;
-  let boundEvidence: Evidence[] = [];
-  if (renter) {
-    if (supplement >= maximum) return { amount: 0 };
-    if (facts?.annualRentalSupplement !== undefined) maxRentAward = maximum - supplement;
-    const monthly = input.quantities.monthlyQualifyingRent;
-    // The state median stands in for a working-age renter's full lease. Assistance or an exempt landlord can only
-    // lower the rent this household pays, so the estimate bounds a full-year claim the same way an entry does.
-    const fullYear = input.quantities.qualifyingRentMonths;
-    const estimate =
-      input.quantities.rentBasis === "acs-gross-rent-proxy" &&
-      !input.jurisdictionInputs.dcLaunchLease &&
-      !input.filingUnit.adults.some(outsideWorkingAgeCoverage) &&
-      (facts?.finalDcRentalMonths === undefined || facts.finalDcRentalMonths === entireYear) &&
-      fullYear.status === "available";
-    if (monthly.status === "available" && (monthly.origin === "User-entered" || estimate)) {
-      // Even a full qualifying year at the final lease cannot pay more than this.
-      const lowestRate = senior === true || income > ordinaryCap ? seniorRate : Math.min(ordinaryRate, seniorRate);
-      const annual = decimalProduct(monthly.value, entireYear);
-      const byRent = sharedAward(annual)?.(true) ?? award(rentTax(annual), lowestRate);
-      // A completed worksheet records the actual rent inputs itself. Cite this bound only if it decides the claim.
-      boundEvidence = resolvedEvidence(monthly);
-      if (!byRent) return { amount: 0, evidence: boundEvidence };
-      // Annualizing the last lease can prove zero even for a partial year. A positive
-      // estimate still needs a full year before it can replace the housing history.
-      if (!estimate || fullYear.value === entireYear)
-        maxRentAward = maxRentAward === undefined ? byRent : Math.min(maxRentAward, byRent);
-    }
+  const unconfirmed = !payers && claimants.length < input.filingUnit.adults.length;
+  const payerGap = new CoverageError(
+    "dcScheduleH.eligibleClaimantIds",
+    "Confirm the selected claimant owned the home of record or paid the qualifying rent (#702)",
+  );
+  if (!renter || input.jurisdictionInputs.dcLaunchLease) {
+    const key = renter ? "annualQualifyingRent" : "annualOwnerTax";
+    const paid = input.jurisdictionInputs[key];
+    const evidence = resolvedEvidence(paid);
+    const value = amount(paid, `jurisdictionInputs.${key}`);
+    const tax = renter ? rentTax(value) : Math.round(value);
+    const high = senior === false ? ordinary(tax) : award(tax, seniorRate);
+    if (unconfirmed) return { amount: 0, maximum: high, error: payerGap, evidence };
+    if (senior instanceof CoverageError) return { amount: ordinary(tax), maximum: high, error: senior, evidence };
+    return { amount: high, evidence };
   }
-  // The owner bill is net of bill relief. Schedule H is a separate income-tax refund.
-  let rent = 0;
-  if (renter) {
-    try {
-      rent = scheduleHRent(input, entireYear, params["annualize-final-dc-lease"] === true, readHousingAmount);
-    } catch (error) {
-      if (
-        maxRentAward !== undefined &&
-        error instanceof CoverageError &&
-        (error.path === "quantities.housingSubsidyStatus" ||
-          error.path === "quantities.monthlyQualifyingRent" ||
-          (facts?.priorDcOwnerMonths !== undefined &&
-            (error.path === "dcScheduleH.priorDcRentalMonths" ||
-              (error.path === "dcScheduleH.finalDcRentalMonths" && params["annualize-final-dc-lease"] === true))))
-      ) {
-        evidence.push(...boundEvidence);
-        return uncertain(0, maxRentAward, error);
-      }
-      throw error;
-    }
+
+  // One final lease, annualized. Earlier months can establish eligibility or rule it out.
+  // An unknown former owner's bill cannot be bounded by the credit cap.
+  const q = input.quantities;
+  const monthly = q.monthlyQualifyingRent;
+  const prior = facts?.priorDcRentalMonths;
+  const owned = facts?.priorDcOwnerMonths;
+  const final = facts?.finalDcRentalMonths;
+  const months = final ?? amount(q.qualifyingRentMonths, "quantities.qualifyingRentMonths");
+  let history: CoverageError | undefined;
+  if (final === undefined && (owned !== undefined || prior !== undefined))
+    history = new CoverageError("dcScheduleH.finalDcRentalMonths", "Enter the duration of the final DC lease (#702)");
+  else if (!months || (monthly.status === "available" && !monthly.value)) return { amount: 0 };
+  else if (months + (prior ?? 0) + (owned ?? 0) < entireYear) {
+    if (final === undefined)
+      history = new CoverageError(
+        "quantities.qualifyingRentMonths",
+        "Enter the final lease and earlier DC housing history (#702)",
+      );
+    else if (prior === undefined)
+      history = new CoverageError(
+        "dcScheduleH.priorDcRentalMonths",
+        "Enter earlier qualifying DC rental months (#702)",
+      );
+    else if (owned === undefined)
+      history = new CoverageError(
+        "dcScheduleH.priorDcOwnerMonths",
+        "Enter earlier months as a DC owner of record (#702)",
+      );
+    else return { amount: 0 };
   }
-  const tax = renter
-    ? rentTax(rent)
-    : Math.round(readHousingAmount(input.jurisdictionInputs.annualOwnerTax, "jurisdictionInputs.annualOwnerTax"));
-  const seniorAward = senior === false ? ordinary(tax) : award(tax, seniorRate);
-  // A named adult may have no payment at all. Include zero even when both age readings pay the cap.
-  if (!payers && claimants.length < input.filingUnit.adults.length)
-    return uncertain(
-      0,
-      seniorAward,
-      new CoverageError(
-        "dcScheduleH.eligibleClaimantIds",
-        "Confirm the selected claimant owned the home of record or paid the qualifying rent (#702)",
+  if ((history || months !== entireYear) && params["annualize-final-dc-lease"] !== true)
+    throw new CoverageError("dcScheduleH.finalDcRentalMonths", "Establish how to annualize the final lease (#702)");
+  if (history && owned === undefined) throw history;
+
+  const full = q.housingSubsidyStatus === "unsubsidized";
+  const payment = full ? 0 : facts?.annualRentalSupplement;
+  const open = !full && !facts?.taxablePrivateRental;
+  const proxy =
+    q.rentBasis === "acs-gross-rent-proxy" &&
+    !input.filingUnit.adults.some(outsideWorkingAgeCoverage) &&
+    (final === undefined || final === entireYear);
+  const estimated = q.rentBasis !== "actual-qualifying-rent";
+  const known = monthly.status === "available" && (!estimated || proxy);
+  const rent = known ? decimalProduct(monthly.value, entireYear) : undefined;
+  const shared = input.filingUnit.adults.length > 1 && payers?.length !== 1;
+  const share = facts?.rentShare;
+  const split = shared && share && payers?.includes(share.id) ? decimalProduct(share.monthly, entireYear) : undefined;
+  if (split !== undefined && rent !== undefined && split > rent)
+    throw new CoverageError("dcScheduleH.rentShare", "Enter a share within the final monthly rent (#794)");
+
+  // The claimant receives only their own award. Evaluate both age readings, the named payer(s)
+  // and the extremes of every possible split before applying the common Title III payment.
+  const minimumAge = number(params, "senior-minimum-age", "years");
+  const own = (a: (typeof claimants)[number], annual: number, january: boolean) => {
+    const tax = rentTax(annual);
+    return (january ? attainedAge(a) : a.age) >= minimumAge ? award(tax, seniorRate) : ordinary(tax);
+  };
+  const candidates = claimants.filter(a => !payers || payers.includes(a.id));
+  const best = (annual: number, january: boolean) =>
+    Math.max(
+      ...candidates.map(a =>
+        own(a, split === undefined ? annual : a.id === share?.id ? split : decimalSum(annual, -split), january),
       ),
     );
-  if (rent && sharedLease) {
-    const best = sharedAward(rent);
-    if (!best) {
-      // The filing unit's own answer says its adults pay the rent. A sole payer is one end of the possible splits.
-      const attested = !payers && input.filingUnit.dcRental !== undefined;
-      const both = claimants.length === 2 && (attested || claimants.every(a => payers?.includes(a.id)));
-      const guaranteed = both
-        ? minimumLeaseAward(
-            rent,
-            v => ownAward(claimants[0], v, false),
-            v => ownAward(claimants[1], v, false),
-          )
-        : 0;
-      return uncertain(
-        guaranteed,
-        Math.max(...claimants.map(a => ownAward(a, rent, true))),
-        new CoverageError(
-          "dcScheduleH.rentShare",
-          "Identify the rent payer or enter each spouse’s share of the final rent (#794)",
-        ),
+  const ceiling = rent === undefined ? maximum : best(rent, true);
+  let error = history;
+  if (open) error ??= rentalGap();
+  if (!known || (estimated && !full))
+    error ??= new CoverageError("quantities.monthlyQualifyingRent", "Enter the rent paid under the last lease (#702)");
+  if (unconfirmed) error ??= payerGap;
+  let floor = 0;
+  if (rent !== undefined && !error) {
+    if (shared && split === undefined) {
+      error = new CoverageError(
+        "dcScheduleH.rentShare",
+        "Identify the rent payer or enter each spouse’s share of the final rent (#794)",
       );
+      if (candidates.length === 2 && (payers || input.filingUnit.dcRental))
+        floor = minimumLeaseAward(
+          rent,
+          v => own(candidates[0], v, false),
+          v => own(candidates[1], v, false),
+        );
+    } else {
+      floor = best(rent, false);
+      if (floor !== ceiling) error = januaryGap();
     }
-    return uncertain(best(false), best(true), januaryGap());
   }
-  if (senior instanceof CoverageError) return uncertain(ordinary(tax), seniorAward, senior);
-  return { amount: seniorAward, evidence };
+  const low = payment ?? payments?.minimum ?? 0;
+  const high = payment ?? payments?.maximum ?? Infinity;
+  return {
+    amount: Math.max(0, floor - Math.round(high)),
+    maximum: Math.max(0, ceiling - Math.round(low)),
+    error: payment === undefined && !history ? rentalGap() : error,
+    evidence: known ? resolvedEvidence(monthly) : [],
+  };
 }
