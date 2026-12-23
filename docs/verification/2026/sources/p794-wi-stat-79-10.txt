@@ -1,0 +1,233 @@
+Title: Wisconsin Legislature: 79.10
+URL: https://docs.legis.wisconsin.gov/statutes/statutes/79/ii/10
+Fetched: 2026-12-22
+SHA-256 of the original: ad6caab6a0707fa29d15e3e63fc30575fe4413bc806e13af6372c04739e8d1bc
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Skip navigation [image: Wisconsin State Legislature]
+
+- Home
+- Documents
+- Senate
+- Assembly
+- Committees
+- Service Agencies
+
+- Docs
+- Options
+- Help
+- [image: PDF]
+- [image: Feed for /statutes/statutes/79]
+
+- 2025 Biennium
+- Statutes
+- Admin. Rules
+- Indices
+- Miscellaneous
+- Archives
+
+- Home
+
+- Bill, Rule, and Appointment Histories
+- Senators
+- Representatives
+- Committees
+- Text of Introduced Proposals
+- Amendment Text
+- Acts
+- Veto Messages
+- Enrolled Bills
+- Votes
+- Assembly and Senate Floor Calendars
+- Schedule of Committee Activities
+- Assembly and Senate Journals
+- Committee Records (ROCPs)
+- Legislative Rules
+- All Session-Related Documents
+
+- Subject Index to Acts
+- Subject Index to Legislation
+- Subject Index to Journals
+- Author Index to Legislation
+- Subject Index to Clearinghouse Rules
+- Miscellaneous Budget Documents
+
+- Executive Orders
+- Rulings of the Chair
+- Wisconsin Supreme Court Rules
+- Opinions of the Attorney General
+- Town Law Forms
+
+- Law
+- Districts
+- Session
+- Drafting Files
+
+- Feeds
+- Preferences
+- Show tree
+- Hide tree
+- Feedback
+- Help
+
+- Home
+
+- Senate Home
+- Senators
+- Committees
+- Session
+- Chief Clerk
+- Sergeant at Arms
+- Civics Education
+- Human Resources
+
+- Assembly Home
+- Representatives
+- Committees
+- Session
+- Chief Clerk
+- Sergeant at Arms
+- Human Resources
+
+- Schedule
+- Joint
+- Senate
+- Assembly
+- Study
+
+- Legislative Audit Bureau
+- Legislative Council
+- Legislative Fiscal Bureau
+- Legislative Human Resources Office
+- Legislative Reference Bureau
+- Legislative Technology Services Bureau
+
+- Menu
+- »Statutes Related
+- »Statutes
+- »Chapter 79
+
+Up
+Up
+79.0965(1)(1) Beginning in 2025, the department of administration shall pay to each taxing jurisdiction, as defined in s. 79.095 (1) (c), an amount equal to the property taxes levied on the items of personal property described under s. 70.111 (28) for the property tax assessments as of January 1, 2023.
+79.0965(1m)(1m) Beginning in 2027, the department of administration shall pay to each taxing jurisdiction, as defined in s. 79.095 (1) (c), an amount equal to the property taxes levied on property described under s. 70.11 (49) for the property tax assessments as of January 1, 2025.
+79.0965(2)(2)
+79.0965(2)(a)(a) Each municipality shall report to the department of revenue, in the time and manner determined by the department, the amount of the property taxes levied on the items of personal property described under s. 70.111 (28) for the property tax assessments as of January 1, 2023, on behalf of the municipality and on behalf of other taxing jurisdictions.
+79.0965(2)(b)(b) Each taxing jurisdiction shall report to the department of revenue, in the time and manner determined by the department, any information the department considers necessary to administer this section.
+79.0965(2)(c)(c) If a municipality does not timely electronically file the report required by the department of revenue under par. (a), the following reductions will be made to the municipality’s personal property aid distributed under sub. (1) in 2025:
+79.0965(2)(c)1.1. Reduction of 25 percent, if not filed by June 30, 2024.
+79.0965(2)(c)2.2. Forfeiture of the municipality’s aid under sub. (1), if not filed by July 15, 2024.
+79.0965(2)(d)(d) If a municipality does not electronically file the report required by the department of revenue under par. (a) by July 15, 2024, the department may use the best information available to calculate the aid to distribute under sub. (1) in 2025 to the applicable taxing jurisdictions.
+79.0965(2m)(2m) Each municipality shall report to the department of revenue, in the time and manner determined by the department, the amount of the property taxes levied on property described under s. 70.11 (49) for the property tax assessments as of January 1, 2025, on behalf of the municipality and on behalf of other taxing jurisdictions.
+79.0965(3)(3) Each taxing jurisdiction shall attribute to each tax incremental district within the taxing jurisdiction the district’s proportionate share of the amount the taxing jurisdiction receives under subs. (1) and (1m). The amount that would have been paid to a tax incremental district under this subsection shall be distributed to the municipality and applicable taxing jurisdictions in the year following the termination of the tax incremental district and in each year thereafter.
+79.0965(4)(4) The department of revenue shall certify the amount of the payment due each taxing jurisdiction under sub. (1) to the department of administration, and the department of administration shall make the payment on or before the first Monday in May.
+79.0965(5)(5) The department of revenue shall certify the amount of the payment due each taxing jurisdiction under sub. (1m) to the department of administration, and the department of administration shall make the payment on or before the first Monday in July.
+79.0965 HistoryHistory: 2023 a. 12, 19; 2025 a. 117.
+79.09779.097 State aid; video service provider fee.
+79.097(1)(1)
+79.097(1)(a)(a) In 2020, each municipality that assesses a fee under s. 66.0420 (7) shall receive a payment equal to 0.5 percent of the gross receipts, as reported under sub. (2) (a), used as the basis for the actual fee revenues received by the municipality in 2018.
+79.097(1)(b)(b) In 2021, each municipality that assesses a fee under s. 66.0420 (7) shall receive a payment equal to 1 percent of the gross receipts, as reported under sub. (2) (b), used as the basis for the actual fee revenues received by the municipality in 2019.
+79.097(1)(c)(c) Beginning in 2022, annually, each municipality that assesses a fee under s. 66.0420 (7) shall receive a payment under this section equal the amount it received in 2021.
+79.097(2)(2) Each municipality that is eligible to receive a payment under this section shall report to the department of revenue the following information:
+79.097(2)(a)(a) On or before August 15, 2019, the 2018 actual fee revenues from s. 66.0420 (7) and the estimated gross receipts on which the fee revenues are based.
+79.097(2)(b)(b) On or before August 15, 2020, the 2019 actual fee revenues from s. 66.0420 (7) and the estimated gross receipts on which the fee revenues are based.
+79.097(2)(c)(c) Any other information, provided in the time and manner determined by the department, that the department considers necessary for the administration of this section.
+79.097(3)(3)
+79.097(3)(a)(a) Annually, on or before October 1, the department of revenue shall notify each municipality that is eligible to receive a payment under this section of the amount of the payment that the municipality shall receive in the following year.
+79.097(3)(b)(b) The department of revenue shall certify the amount of the payment due to each taxing jurisdiction under sub. (1) to the department of administration, and the department of administration shall make the payment on or before the 4th Monday in July.
+79.097 HistoryHistory: 2019 a. 9.
+subch. II of ch. 79SUBCHAPTER II
+PROPERTY TAX CREDITS
+79.1079.10 Wisconsin state property tax relief.
+79.10(1)(1) Definitions. In this section:
+79.10(1)(b)(b) “Average school tax levies” means the average of the school tax levies for the 3 years preceding the assessment year to which the tax credit is to apply.
+79.10(1)(d)(d) “Municipality” means any town, village or city in this state. Where a municipality is located in more than one county the portion thereof in each county shall be considered a separate municipality.
+79.10(1)(dm)(dm) “Principal dwelling” means any dwelling that is used by the owner of the dwelling as a primary residence on January 1 of the year preceding the allocation of a credit under sub. (9) (bm) and includes improvements that are classified, under ch. 70, as taxable real property or personal property.
+79.10(1)(e)(e) “School tax levies” means property taxes levied in a municipality for elementary and secondary school districts and for county children with disabilities education board programs under s. 115.817, net of municipal surplus funds applied against those levies.
+79.10(1)(g)(g) “School tax rate” means the taxes levied by school districts, as defined in s. 115.01 (3), as reflected on each property tax bill divided by the estimated fair market value of the property as reflected on each tax bill.
+79.10(1m)(1m) Notice to the department.
+79.10(1m)(a)(a) Each municipality shall notify the department of revenue of the total amount of credits allocated under sub. (9) (bm).
+79.10(1m)(b)(b) Counties and municipalities shall submit to the department of revenue all data related to the lottery and gaming credit and the first dollar credit as requested by the department of revenue.
+79.10(2)(2) Notice to municipalities.
+79.10(2)(a)(a) On or before November 20 of the year preceding the distribution under sub. (7m) (a) or (cm), the department of revenue shall notify the clerk of each town, village and city of the estimated fair market value, as determined under sub. (11) (c), to be used to calculate the lottery and gaming credit under sub. (5) and of the amount to be distributed to it under sub. (7m) (a) or (cm). The anticipated receipt of such distribution shall not be taken into consideration in determining the tax rate of the municipality but shall be applied as tax credits.
+79.10(2)(b)(b) On or before November 20 of the year preceding the distribution under sub. (7m) (c) or (cm), the department of revenue shall notify the clerk of each town, village, and city of the estimated fair market value, as determined under sub. (11) (d), used to calculate the first dollar credit under sub. (5m) and of the amount to be distributed to it under sub. (7m) (c) or (cm). The anticipated receipt of such distribution shall not be taken into consideration in determining the tax rate of the municipality but shall be applied as tax credits.
+79.10(4)(4) School levy tax credit. Except as provided in sub. (5m), the amount appropriated under s. 20.835 (3) (b) shall be distributed to municipalities in proportion to their share of the sum of average school tax levies for all municipalities.
+79.10(5)(5) Lottery and gaming credit. Each municipality shall receive, from the appropriation under s. 20.835 (3) (q), an amount determined by multiplying the school tax rate by the estimated fair market value, not exceeding the value determined under sub. (11) (c), of every principal dwelling that is located in the municipality and for which a claim for the credit under sub. (9) (bm) is made by the owner of the principal dwelling.
+79.10(5m)(5m) First dollar credit. Each municipality shall receive, from the appropriation under s. 20.835 (3) (b), an amount determined by multiplying the school tax rate by the estimated fair market value, not exceeding the value determined under sub. (11) (d), of every parcel of real property with improvements that is located in the municipality.
+79.10(6m)(6m) Corrections of state property tax credit payments.
+79.10(6m)(a)(a) Except as provided in pars. (b) and (c), if the department of administration or the department of revenue determines by October 1 of the year of any distribution under subs. (4), (5), and (5m) that there was an overpayment or underpayment made in that year’s distribution by the department of administration to municipalities, as determined under subs. (4), (5), and (5m), because of an error by the department of administration, the department of revenue or any municipality, the overpayment or underpayment shall be corrected as provided in this paragraph. Any overpayment shall be corrected by reducing the subsequent year’s distribution, as determined under subs. (4), (5), and (5m), by an amount equal to the amount of the overpayment. Any underpayment shall be corrected by increasing the subsequent year’s distribution, as determined under subs. (4), (5), and (5m), by an amount equal to the amount of the underpayment. Corrections shall be made in the distributions to all municipalities affected by the error. Corrections shall be without interest.
+79.10(6m)(b)(b) If, after March 1 of the year of any distribution under sub. (5), a municipality discovers an error in the notice that the municipality furnished under sub. (1m) that resulted in an overpayment of that year’s distribution to the municipality, as determined under sub. (5), the municipality shall correct the error and notify the department of revenue of the correction on a form that the department prescribes. If, after March 1 of the year of any distribution under sub. (5), the department of administration or the department of revenue discovers an error in the notice that the municipality furnished under sub. (1m) that resulted in an overpayment of that year’s distribution to the municipality, as determined under sub. (5), the department of administration or the department of revenue shall notify the municipality and the municipality shall correct the error. The municipality may pay the amount of the overpayment to the department of revenue and, if the municipality chooses to make such a payment, shall submit the payment with the form prescribed under this paragraph. If the municipality does not pay the amount of the overpayment, the department of administration may collect the amount of the overpayment as a special charge to the municipality or may correct the overpayment as provided under par. (a). Payments under this paragraph shall be without interest and shall be deposited in the lottery fund.
+79.10(6m)(c)(c) If, after March 1 of the year of any distribution under sub. (5), a municipality discovers an error in the notice that the municipality furnished under sub. (1m) that resulted in an underpayment of that year’s distribution to the municipality, as determined under sub. (5), the municipality shall correct the error and notify the department of revenue on a form that the department prescribes. If, after March 1 of the year of any distribution under sub. (5), the department of administration or the department of revenue discovers an error in the notice that the municipality furnished under sub. (1m) that resulted in an underpayment of that year’s distribution to the municipality, as determined under sub. (5), the department of administration or the department of revenue shall notify the municipality and the municipality shall correct the error. The department of revenue may either pay the amount of the underpayment to the municipality, from the appropriation under s. 20.835 (3) (q), or correct the underpayment as provided under par. (a). Payments under this paragraph shall be without interest.
+79.10(7m)(7m) Distribution.
+79.10(7m)(a)(a) School tax credit.
+79.10(7m)(a)1.1. Except as provided in par. (cm), the amount determined under sub. (4) shall be distributed by the department of administration to the counties on the 4th Monday in July, except as follows:
+79.10(7m)(a)1.a.a. In the 2023-24 fiscal year, on the 4th Monday in July 2023, the department of administration shall distribute $940,000,000 related to the 2022 property tax levies. In the 2023-24 fiscal year, on the first Monday in May 2024, the department of administration shall distribute $255,000,000 related to the 2023 property tax levies.
+79.10(7m)(a)1.b.b. In the 2024-25 fiscal year, on the 4th Monday in July 2024, the department of administration shall distribute $940,000,000 related to the 2023 property tax levies. In the 2024-25 fiscal year, on the first Monday in May 2025, the department of administration shall distribute $335,000,000, related to the 2024 property tax levies. In each fiscal year thereafter, on the 4th Monday in July, the department of administration shall distribute $940,000,000 related to the property tax levies of the calendar year immediately preceding the distribution. In each fiscal year thereafter, on the first Monday in May, the department of administration shall distribute $335,000,000 related to the property tax levies of the calendar year immediately preceding the distribution.
+79.10(7m)(a)2.2. Except as provided in par. (cm), the county treasurer shall settle for the amounts distributed under this paragraph with each municipality and taxing jurisdiction in the county not later than August 20. Failure to settle timely under this subdivision subjects the county treasurer to the penalties under s. 74.31.
+79.10(7m)(b)(b) Lottery and gaming credit.
+79.10(7m)(b)1.1. Except as provided in par. (cm), the amount determined under sub. (5) with respect to claims filed for which the municipality has furnished notice under sub. (1m) by March 1 shall be distributed from the appropriation under s. 20.835 (3) (q) by the department of administration to the county in which the municipality is located on the 4th Monday in March.
+79.10(7m)(b)2.2. Except as provided in par. (cm), the county treasurer shall settle for the amounts distributed on the 4th Monday in March under this paragraph with each taxation district and each taxing jurisdiction within the taxation district not later than April 15. Failure to settle timely under this subdivision subjects the county treasurer to the penalties under s. 74.31.
+79.10(7m)(c)(c) First dollar credit.
+79.10(7m)(c)1.1. Except as provided in par. (cm), the amount determined under sub. (5m) shall be distributed from the appropriation under s. 20.835 (3) (b) by the department of administration to the counties on the 4th Monday in July.
+79.10(7m)(c)2.2. Except as provided in par. (cm), the county treasurer shall settle for the amounts distributed on the 4th Monday in July under this paragraph with each municipality and taxing jurisdiction in the county not later than August 20. Failure to settle timely under this subdivision subjects the county treasurer to the penalties under s. 74.31.
+79.10(7m)(cm)(cm) Distribution to certain municipalities.
+79.10(7m)(cm)1.1.
+79.10(7m)(cm)1.a.a. If, in any year, the total of the amounts determined under subs. (4), (5), and (5m) for any municipality is $3,000,000 or more, the municipality, with the approval of the majority of the members of the municipality’s governing body, may notify the department of administration to distribute the amounts directly to the municipality and the department of administration shall distribute the amounts at the time and in the manner provided under pars. (a) 1., (b) 1., and (c) 1. Beginning in 2018, if the municipality approves the distribution under this subd. 1. a. by enacting an ordinance and provides a copy of the ordinance to the department of administration and the department of revenue, the department of administration shall distribute the amounts determined under subs. (4), (5), and (5m) to the municipality as provided under this subd. 1. a. for the year in which the municipality enacts the ordinance and in all subsequent years until the municipality notifies the department of administration and the department of revenue that the municipality has repealed the ordinance or until the total amounts under subs. (4), (5), and (5m) to be distributed to the municipality in a year is less than $3,000,000.
+79.10(7m)(cm)1.b.b. The treasurer of the municipality shall settle for the amounts distributed under pars. (a) 1. and (c) 1. with the appropriate county treasurer not later than August 15. Failure to settle timely under this subdivision subjects the treasurer of the municipality to the penalties under s. 74.31. On or before August 20, the county treasurer shall settle with each taxing jurisdiction, including towns, villages, and cities, except 1st class cities, in the county.
+79.10(7m)(cm)1.c.c. The treasurer of the municipality shall settle for the amounts distributed under par. (b) 1. on the 4th Monday in March with each taxing jurisdiction within the taxation district not later than April 15. Failure to settle timely under this subdivision subjects the treasurer of the municipality to the penalties under s. 74.31. On or before August 20, the county treasurer shall settle with each taxing jurisdiction, including towns, villages, and cities, except 1st class cities, in the county.
+79.10(7m)(cm)2.2.
+79.10(7m)(cm)2.a.a. The department of administration shall distribute the amounts determined under subs. (4), (5), and (5m) directly to any municipality that enacts an ordinance under s. 74.12 at the time and in the manner provided under pars. (a) 1., (b) 1., and (c) 1.
+79.10(7m)(cm)2.b.b. The treasurer of the municipality shall settle for the amounts distributed under pars. (a) 1. and (c) 1. with the appropriate county treasurer not later than August 15. Failure to settle timely under this subdivision subjects the treasurer of the municipality to the penalties under s. 74.31. On or before August 20, the county treasurer shall settle with each taxing jurisdiction, including towns, villages, and cities, except 1st class cities, in the county.
+79.10(7m)(cm)2.c.c. The treasurer of the municipality shall settle for the amounts distributed under par. (b) 1. on the 4th Monday in March with each taxing jurisdiction within the taxation district not later than April 15. Failure to settle timely under this subdivision subjects the treasurer of the municipality to the penalties under s. 74.31. On or before August 20, the county treasurer shall settle with each taxing jurisdiction, including towns, villages, and cities, except 1st class cities, in the county.
+79.10(8)(8) Delayed payments.
+79.10(8)(a)(a) If a county receives a payment under this section that, under s. 16.53, is made after the date specified in this section, that county shall as soon as possible distribute to each municipality and taxing jurisdiction in the county, the municipality’s and taxing jurisdiction’s share of the payment and of the interest in respect to that payment.
+79.10(8)(b)(b) If a municipality receives a payment under this section that, under s. 16.53, is made after the date specified in this section, that municipality shall as soon as possible distribute to each taxing district for which the municipality collects taxes that district’s share of the payment and of the interest in respect to that payment.
+79.10(9)(9) Credit against tax liability.
+79.10(9)(b)(b) Property tax relief credit. Except as provided in ss. 79.175 and 79.18, every property taxpayer of the municipality having assessed property shall receive a tax credit in an amount determined by applying the percentage of the amount of the value of property assessed to the taxpayer to the amount of the distribution to be made to the municipality under sub. (7m) (a), as stated in the November 20 notification from the department of revenue, except that no taxpayer may receive a credit larger than the total amount of property taxes to be paid on each parcel for which tax is levied for that year by that taxpayer.
+79.10(9)(bm)(bm) Lottery and gaming credit. Except as provided in ss. 79.175 and 79.18, a lottery and gaming credit shall be allocated to every principal dwelling for which a credit is claimed under sub. (10) in an amount determined by multiplying the estimated fair market value of the principal dwelling, not exceeding the value determined under sub. (11), by the school tax rate.
+79.10(9)(bn)(bn) First dollar credit. Except as provided in ss. 79.175 and 79.18, and subject to s. 79.15, the first dollar credit shall be allocated to every parcel of real estate on which improvements are located in an amount determined by multiplying the estimated fair market value of the property, not exceeding the value determined under sub. (11) (d), by the school tax rate.
+79.10(9)(c)(c) Credits shown on tax bill.
+79.10(9)(c)1.1. The lottery and gaming credit under par. (bm) shall reduce the property taxes otherwise payable on property that is eligible for that credit and if the property owner completes the information required under sub. (10) (a) or (b).
+79.10(9)(c)2.2. The credit under par. (b) shall reduce the property taxes otherwise payable.
+79.10(9)(c)3.3. The credit under par. (bn) shall reduce the property taxes otherwise payable.
+79.10(9)(d)(d) Credit limit. No taxpayer may receive in respect to any parcel credits under this subchapter that exceed the total amount of property taxes due on that parcel.
+79.10(10)(10) Claiming the lottery and gaming credit.
+79.10(10)(a)(a) Beginning with property taxes levied in 1999, the owner of a principal dwelling may claim the credit under sub. (9) (bm) by applying for the credit on a form prescribed by the department of revenue. A claimant shall attest that, as of the certification date, the claimant is an owner of property and that such property is used by the owner in the manner specified under sub. (1) (dm). The certification date is January 1 of the year in which the property taxes are levied. The claimant shall file the application for the lottery and gaming credit with the treasurer of the county in which the property is located or, if the property is located in a city that collects taxes under s. 74.87, with the treasurer of the city in which the property is located. Subject to review by the department of revenue, a treasurer who receives a completed application shall direct that the property described in the application be identified on the next tax roll as property for which the owner is entitled to receive a lottery and gaming credit. A claim that is made under this paragraph is valid for as long as the property is eligible for the credit under sub. (9) (bm).
+79.10(10)(b)(b) A person who becomes eligible for a credit under sub. (9) (bm) may claim the credit by filing an application, on a form prescribed by the department of revenue, with the treasurer of the county in which the property is located or, if the property is located in a city that collects taxes under s. 74.87, with the treasurer of the city in which the property is located. Claims made under this paragraph are valid for as long as the property is eligible for the credit under sub. (9) (bm).
+79.10(10)(bm)(bm)
+79.10(10)(bm)1.1. A person who is eligible for a credit under sub. (9) (bm) but whose property tax bill does not reflect the credit may claim the credit by applying to the treasurer of the taxation district in which the property is located for the credit under par. (a) by January 31 following the issuance of the person’s property tax bill. The treasurer shall compute the amount of the credit; subtract the amount of the credit from the person’s property tax bill; notify the person of the reduced amount of the property taxes due; issue a refund to the person if the person has paid the property taxes in full; and enter the person’s property on the next tax roll as property that qualifies for a lottery and gaming credit. Claims made under this subdivision are valid for as long as the property is eligible for the credit under sub. (9) (bm).
+79.10(10)(bm)2.2. A person who may apply for a credit under subd. 1. but who does not timely apply for the credit under subd. 1. may apply to the department of revenue no later than October 1 following the issuance of the person’s property tax bill. Subject to review by the department, the department shall compute the amount of the credit; issue a check to the person in the amount of the credit; and notify the treasurer of the county in which the person’s property is located or the treasurer of the taxation district in which the person’s property is located, if the taxation district collects taxes under s. 74.87. The treasurer shall enter the person’s property on the next tax roll as property that qualifies for a lottery and gaming credit. Claims made under this subdivision are valid for as long as the property is eligible for the credit under sub. (9) (bm).
+79.10(10)(bn)(bn)
+Down
+Down
+/statutes/statutes/79 true statutes /statutes/statutes/79/ii/10 Chs. 70-79, Taxation statutes/79.10 statutes/79.10 section true
+[image: Loading...]
+[image: Loading...]
+
+- Menu
+- »Statutes Related
+- »Statutes
+- »Chapter 79
+
+× Details for
+PDF view
+Link (Permanent link)
+Bookmark this location
+View toggle
+Go to top of document
+Search in this chapter
+Search in this section
+Search in this agency
+Search in this chapter group
+Search in this chapter
+Search in this section
+Cross references for section
+Acts affecting this section
+References to this
+1970 Statutes Annotations
+Appellate Court Citations
+Administrative Code Index
+Reference lines
+Clear highlighting
+2025-26 Wisconsin Statutes updated through all Supreme Court Orders and Controlled Substances Board Orders filed before and in effect on January 1, 2027. Published and certified under s. 35.18. Changes effective after January 1, 2027, are designated by NOTES. (Published 1-1-27)
