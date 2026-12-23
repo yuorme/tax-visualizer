@@ -13,6 +13,7 @@ import type {
   PublicationProfilesFile,
   UsYearData,
 } from "../data/schema.ts";
+import { type ExampleScenario, ohioExample, ohioPublicationFacts } from "../data/senior-residences.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../engine/household.ts";
 import { oregonHoursFindings } from "./oregon-hours.ts";
 
@@ -112,7 +113,7 @@ export function profileScenario(
     for (const adult of filingUnit.adults) delete adult.miCityQualifiedPension;
   }
   const earners = filingUnit.adults.filter(a => a.grossAnnualWages > 0);
-  return parseScenario({
+  const scenario = parseScenario({
     country: "US",
     year: taxYearSchema.value,
     home,
@@ -145,6 +146,7 @@ export function profileScenario(
       : {}),
     household: { ...profile.household, ...(tenure === "owner" ? profile.ownerHousehold : {}) },
   });
+  return profile.seniorResidence && (home === "US-OH" || column === "US-OH") ? ohioExample(scenario) : scenario;
 }
 
 /** Whether the launch file says the editor offers this entry for the profile, tenure and home. */
@@ -156,7 +158,7 @@ export function offered(edit: PublicationEdit, profileId: string, tenure: Tenure
 }
 
 /** Apply one editor entry. Returns the scenario schema's message when it rejects the entry. */
-export function editedScenario(base: UsScenario, edit: PublicationEdit): UsScenario | { invalid: string } {
+export function editedScenario(base: ExampleScenario, edit: PublicationEdit): UsScenario | { invalid: string } {
   const raw = structuredClone(base);
   Object.assign(raw.household, edit.household);
   Object.assign(raw.filingUnit, edit.filingUnit);
@@ -165,7 +167,8 @@ export function editedScenario(base: UsScenario, edit: PublicationEdit): UsScena
     raw.homeOverrides = { ...raw.homeOverrides, home: raw.home, year: raw.year, ...edit.homeOverrides };
   for (const adult of raw.filingUnit.adults) Object.assign(adult, edit.adults);
   try {
-    return parseScenario(raw);
+    const edited = parseScenario(raw);
+    return base[ohioPublicationFacts] ? ohioExample(edited) : edited;
   } catch (error) {
     if (error instanceof ZodError) return { invalid: error.issues.map(issue => issue.message).join("; ") };
     throw error;
