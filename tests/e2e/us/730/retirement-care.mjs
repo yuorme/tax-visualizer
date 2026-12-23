@@ -799,6 +799,27 @@ async function exerciseOwnership(page) {
     await newMexico(total);
   }
 
+  // A temporary disagreement between the two ages does not end either claim.
+  // The 150 days at $8 give a $480 credit with no federal offset.
+  const correction = owner(25000, [kid("child", 14)]);
+  const signed = { other: [{ days: 150, dailyFee: 8 }] };
+  correction.filingUnit.dependentCare = { persons: [{ personId: "other", ageAtCare: 9, netExpenses: 0 }] };
+  correction.filingUnit.nmPitRc = { additionalHouseholdIncome: 0, qualifyingCare: signed };
+  await start(correction);
+  await complete(field("care-expenses-1"), "");
+  await typed(field("nmAge-2"), 11);
+  await typed(field("care-age-1"), 11);
+  await typed(field("care-expenses-1"), 0);
+  await ready();
+  const corrected = ({ dependentCare, nmPitRc }) => {
+    assert.deepEqual(dependentCare.persons, [{ personId: "other", ageAtCare: 11, netExpenses: 0 }]);
+    assert.deepEqual(nmPitRc.qualifyingCare, signed);
+    assert.deepEqual(nmPitRc.custodialYearEndAges, { other: 11 });
+  };
+  corrected(saved().filingUnit);
+  await recover(corrected);
+  await newMexico("-$6,329");
+
   // This custodial child lives elsewhere, so only the statements name the ID. A new dependent must not take it.
   const away = owner(25000, [kid("dependent-1", 14)]);
   away.filingUnit.nmPitRc = { additionalHouseholdIncome: 0, qualifyingCare: { "dependent-2": statements } };
@@ -859,6 +880,8 @@ async function exerciseOwnership(page) {
     qualifyingCare: { "dependent-2": statements, "care-person-1": other, "dependent-3": [{ days: 15, dailyFee: 3 }] },
   };
   await careModel(page, () => start(mixed), { seed: 1118, steps: 240 });
+  // Blank the other child's federal expenses, change December age, then renumber the children.
+  await careModel(page, () => start(mixed), { seed: 44905, steps: 20 });
 }
 
 const browser = await chromium.launch();

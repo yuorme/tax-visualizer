@@ -1,5 +1,5 @@
 import type { FilingUnit } from "../../contracts/household.ts";
-import { FieldError } from "./fields.ts";
+import { agreesWithDecember, childFieldKey, FieldError } from "./fields.ts";
 
 export const maxCarePersons = 8;
 const maximumCareAge = 120;
@@ -191,8 +191,8 @@ function parseCarePersons(unit: FilingUnit, rows: readonly CareDraftRow[]): Care
   const persons: CarePerson[] = [];
   for (const [index, row] of rows.entries()) {
     const n = index + 1;
-    const personId = row.personId.trim();
-    if (!personId || isOtherSentinel(personId)) {
+    const { personId } = row;
+    if (!personId.trim() || isOtherSentinel(personId)) {
       throw new FieldError(`care-person-${n}`, `Choose care person ${n}.`);
     }
     if (seen.has(personId)) {
@@ -217,7 +217,7 @@ function parseCarePersons(unit: FilingUnit, rows: readonly CareDraftRow[]): Care
       );
     }
     const custodialYearEnd = unit.nmPitRc?.custodialYearEndAges?.[personId];
-    if (custodialYearEnd !== undefined && (custodialYearEnd < ageAtCare || custodialYearEnd > ageAtCare + 1)) {
+    if (custodialYearEnd !== undefined && !agreesWithDecember(ageAtCare, custodialYearEnd)) {
       throw new FieldError(
         `care-age-${n}`,
         `Age during care for care person ${n} must agree with the saved year-end age (${custodialYearEnd}).`,
@@ -274,25 +274,18 @@ function removeNmChildren(unit: FilingUnit, removed: ReadonlySet<string>) {
   unit.nmPitRc = nm;
 }
 
-export function applyCareDraft(unit: FilingUnit, draft: CareDraft, clearClaim = false) {
-  // Someone outside the household exists only through this claim.
-  const removeOthers = (kept: readonly CarePerson[]) => {
-    const others = (unit.dependentCare?.persons ?? []).filter(p => !memberById(unit, p.personId));
-    removeNmChildren(
-      unit,
-      new Set(others.map(p => p.personId).filter(id => !kept.some(person => person.personId === id))),
-    );
-  };
-  if (clearClaim) {
-    removeOthers([]);
-    delete unit.dependentCare;
-    delete unit.paScheduleDC;
-    delete unit.meCareProviderExpenses;
-    return;
-  }
+// Only a removal or reassignment ends an outside child's claim. Use the selected IDs,
+// including unfinished rows, rather than inferring membership from successful validation.
+function removeOthers(unit: FilingUnit, rows: readonly CareDraftRow[]) {
+  const kept = new Set(rows.map(row => row.personId));
+  const removed = (unit.dependentCare?.persons ?? [])
+    .map(p => p.personId)
+    .filter(id => !kept.has(id) && !memberById(unit, id));
+  if (removed.length) removeNmChildren(unit, new Set(removed));
+}
 
+function parseExcluded(draft: CareDraft) {
   const excludedText = draft.excludedBenefits.trim();
-  let excluded: number | undefined;
   if (excludedText !== "") {
     const parsed = Number(excludedText);
     if (!validNumber.test(excludedText) || !Number.isFinite(parsed) || !Number.isSafeInteger(Math.round(parsed))) {
@@ -301,9 +294,20 @@ export function applyCareDraft(unit: FilingUnit, draft: CareDraft, clearClaim = 
         "Enter excluded employer dependent care benefits as a nonnegative dollar amount, or clear the field.",
       );
     }
-    excluded = Math.round(parsed);
+    return Math.round(parsed);
+  }
+}
+
+export function applyCareDraft(unit: FilingUnit, draft: CareDraft, clearClaim = false) {
+  if (clearClaim) {
+    removeOthers(unit, []);
+    delete unit.dependentCare;
+    delete unit.paScheduleDC;
+    delete unit.meCareProviderExpenses;
+    return;
   }
 
+  const excluded = parseExcluded(draft);
   if (unit.paScheduleDC) {
     const legacy = unit.paScheduleDC;
     const awaitingReplacement =
@@ -328,8 +332,11 @@ export function applyCareDraft(unit: FilingUnit, draft: CareDraft, clearClaim = 
     return;
   }
 
-  const persons = parseCarePersons(unit, draft.rows);
-  removeOthers(persons);
+  saveCare(unit, draft, parseCarePersons(unit, draft.rows), excluded);
+}
+
+function saveCare(unit: FilingUnit, draft: CareDraft, persons: CarePerson[], excluded: number | undefined) {
+  removeOthers(unit, draft.rows);
   // The statement describes these particular bills, including who received care.
   const saved = unit.dependentCare?.persons ?? [];
   if (
@@ -353,36 +360,68 @@ export function applyCareDraft(unit: FilingUnit, draft: CareDraft, clearClaim = 
   }
 }
 
+function attempt<T>(read: () => T, fallback?: T) {
+  try {
+    return read();
+  } catch (error) {
+    if (error instanceof FieldError) return fallback;
+    throw error;
+  }
+}
+
+// An age correction can start on either form. Retry the pending December age
+// with the new service age, even if the expense is still unfinished.
+function reconcileAges(unit: FilingUnit, draft: CareDraft, pending: Map<string, string>) {
+  const saved = careDraftsFromScenario(unit);
+  for (const row of draft.rows) {
+    const key = childFieldKey("nmAge", row.personId);
+    const text = pending.get(key);
+    if (!text || !validNumber.test(text) || !Number.isSafeInteger(Number(text))) continue;
+    const last = saved.find(p => p.personId === row.personId);
+    if (!last) continue;
+    const ages = { ...unit.nmPitRc?.custodialYearEndAges, [row.personId]: Number(text) };
+    const candidate = { ...unit, nmPitRc: { ...unit.nmPitRc, custodialYearEndAges: ages } };
+    if (!attempt(() => parseCarePersons(candidate, [{ ...last, ageAtCare: row.ageAtCare }]))) continue;
+    unit.nmPitRc = candidate.nmPitRc;
+    pending.delete(key);
+  }
+}
+
 /**
  * Apply every completed entry. A rejected one keeps the same person's last valid value, and a new person waits
  * until complete. Returns true while the draft still holds rejected text.
  */
-export function stageCareDraft(unit: FilingUnit, draft: CareDraft, clearClaim = false) {
-  function valid(candidate: CareDraft) {
-    try {
-      applyCareDraft(structuredClone(unit), candidate, clearClaim);
+export function stageCareDraft(unit: FilingUnit, draft: CareDraft, clearClaim = false, pending?: Map<string, string>) {
+  // A person chosen twice does not say whose row was meant.
+  if (!clearClaim) {
+    if (draft.rows.length > maxCarePersons || new Set(draft.rows.map(row => row.personId)).size < draft.rows.length)
       return true;
-    } catch (error) {
-      if (error instanceof FieldError) return false;
-      throw error;
-    }
+    if (pending?.size) reconcileAges(unit, draft, pending);
   }
-  if (valid(draft)) {
+  try {
     applyCareDraft(unit, draft, clearClaim);
     return false;
+  } catch (error) {
+    if (!(error instanceof FieldError)) throw error;
   }
-  // An older claim is replaced as a whole. A person chosen twice does not say whose row was meant.
-  if (unit.paScheduleDC || new Set(draft.rows.map(row => row.personId)).size < draft.rows.length) return true;
+  // Legacy claims are replaced as a whole.
+  if (unit.paScheduleDC) return true;
   const saved = careDraftFromScenario(unit);
-  const rows = draft.rows.flatMap(row => {
-    const { ageAtCare, netExpenses } = saved.rows.find(last => last.personId === row.personId) ?? row;
-    const complete = [row, { ...row, ageAtCare }, { ...row, netExpenses }, { ...row, ageAtCare, netExpenses }].find(
-      candidate => valid({ rows: [candidate], excludedBenefits: "" }),
+  const persons = draft.rows.flatMap(row => {
+    const last = saved.rows.find(p => p.personId === row.personId);
+    const parse = (candidate: CareDraftRow) => attempt(() => parseCarePersons(unit, [candidate]));
+    if (!last) return parse(row) ?? [];
+    return (
+      parse(row) ??
+      parse({ ...row, ageAtCare: last.ageAtCare }) ??
+      parse({ ...row, netExpenses: last.netExpenses }) ??
+      parse({ ...row, ageAtCare: last.ageAtCare, netExpenses: last.netExpenses }) ??
+      unit.dependentCare?.persons.filter(p => p.personId === row.personId) ??
+      []
     );
-    return complete ? [complete] : [];
   });
-  const { excludedBenefits } = valid({ ...draft, rows: [] }) ? draft : saved;
-  applyCareDraft(unit, { rows, excludedBenefits });
+  const excluded = attempt(() => parseExcluded(draft), unit.dependentCare?.excludedDependentCareBenefits);
+  saveCare(unit, draft, persons, excluded);
   return true;
 }
 

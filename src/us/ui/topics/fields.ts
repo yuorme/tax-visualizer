@@ -319,6 +319,11 @@ function pitCgRecipients(unit: UsScenario["filingUnit"]) {
 const pitCgPair = (child: number, row: number) => [`nmDays-${child}-${row}`, `nmFee-${child}-${row}`];
 const pitCgField = /^nm(?:Days|Fee)-(\d+)-(\d+)$/;
 const childField = /^(nm(?:Days|Fee|Age))-(\d+)(.*)$/;
+export const childFieldKey = (name: string, id: string, row = "") => JSON.stringify([name, id, row]);
+
+export function agreesWithDecember(ageAtCare: number, december: number) {
+  return december === ageAtCare || december === ageAtCare + 1;
+}
 
 /**
  * File text awaiting correction under the child it describes. The number in a field ID is only that child's
@@ -329,7 +334,7 @@ export function fileByChild(unit: UsScenario["filingUnit"], numbered: ReadonlyMa
   return new Map(
     [...numbered].map(([field, text]) => {
       const [, name, n, row] = childField.exec(field) ?? [];
-      return [name ? JSON.stringify([name, children[Number(n) - 1].id, row]) : field, text];
+      return [name ? childFieldKey(name, children[Number(n) - 1].id, row) : field, text];
     }),
   );
 }
@@ -727,6 +732,9 @@ export function fieldsFor(
             undefined,
             v => {
               if (v !== undefined) {
+                const person = unit.dependentCare?.persons.find(p => p.personId === id);
+                if (person && !agreesWithDecember(person.ageAtCare, v))
+                  throw new FieldError(`nmAge-${n}`, "December age must agree with age during care.");
                 unit.nmPitRc ??= {};
                 unit.nmPitRc.custodialYearEndAges ??= {};
                 unit.nmPitRc.custodialYearEndAges[id] = v;

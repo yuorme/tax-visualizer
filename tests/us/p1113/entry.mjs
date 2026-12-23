@@ -70,13 +70,18 @@ export async function careModel(page, start, { seed, steps }) {
   const entered = value => ({ value, text: undefined });
   const shown = field => field.text ?? (field.value === undefined ? "" : String(field.value));
   let people = 0;
-  const newPerson = (kind, age) => ({ key: ++people, kind, age: entered(age) });
+  const newPerson = (age, relationship = "child", monthsInHome = 12) => ({
+    key: ++people,
+    age: entered(age),
+    relationship,
+    monthsInHome,
+  });
   const statement = (days, fee) => ({ days: entered(days), fee: entered(fee) });
 
   await start();
   const first = await page.evaluate(act, {});
   const { filingUnit } = first.draft;
-  const children = filingUnit.dependents.map(d => newPerson("child", d.age));
+  const children = filingUnit.dependents.map(d => newPerson(d.age, d.relationship, d.monthsInHome));
   let ids = new Map(); // Everyone outside the household, by the ID the editor gave them
   function known(id) {
     const i = filingUnit.dependents.findIndex(d => d.id === id);
@@ -155,6 +160,14 @@ export async function careModel(page, start, { seed, steps }) {
     m.claims = m.claims.filter(c => ids.has(c.person) || yearEndAge(m, c.person) !== undefined);
     for (const claim of m.claims) {
       const { age, expenses } = claim;
+      // An outside child's two ages can be corrected in either order. Keep the old pair
+      // until the new December age agrees with a saved or newly entered service age.
+      const december = m.nm[claim.person]?.december;
+      if (december?.text !== undefined && whole(december.text)) {
+        const year = Number(december.text);
+        const agrees = a => whole(a) && (Number(a) === year || Number(a) === year - 1);
+        if (agrees(age.value) || agrees(age.text)) Object.assign(december, entered(year));
+      }
       if (age.text !== undefined && ageAgrees(m, claim, age.text)) Object.assign(age, entered(Number(age.text)));
       if (age.value !== undefined && !ageAgrees(m, claim, String(age.value))) age.value = yearEndAge(m, claim.person);
       if (expenses.text !== undefined && amount(expenses.text)) Object.assign(expenses, entered(Number(expenses.text)));
@@ -229,7 +242,7 @@ export async function careModel(page, start, { seed, steps }) {
       home: m.home,
       status: joint(m) ? "married-filing-jointly" : "head-of-household",
       adults: [m.wages.value, ...(joint(m) ? [m.spouse.wages.value] : [])],
-      children: m.children.map(c => c.age.value),
+      children: m.children.map(c => [c.age.value, c.relationship, c.monthsInHome]),
       claims: m.claims.map(c => [c.person, c.age.value, c.expenses.value, c.incapable]),
       excluded: m.excluded.value,
       signed: m.signed,
@@ -251,7 +264,7 @@ export async function careModel(page, start, { seed, steps }) {
       home,
       status: unit.filingStatus,
       adults: unit.adults.map(a => a.grossAnnualWages),
-      children: unit.dependents.map(d => d.age),
+      children: unit.dependents.map(d => [d.age, d.relationship, d.monthsInHome]),
       claims: (unit.dependentCare?.persons ?? []).map(p => [
         owner(p.personId),
         p.ageAtCare,
@@ -307,7 +320,7 @@ export async function careModel(page, start, { seed, steps }) {
       edit(now.count, n, n <= 6);
       if (n <= 6) {
         now.children.length = Math.min(now.children.length, n);
-        while (now.children.length < n) now.children.push(newPerson("child", undefined));
+        while (now.children.length < n) now.children.push(newPerson(undefined));
       }
       return { label: "#us-count", value: String(n) };
     },
@@ -318,6 +331,17 @@ export async function careModel(page, start, { seed, steps }) {
       const text = pick(["2", "8", "9", "12", "14", ""]);
       edit(child.age, text, text !== "");
       return { label: `#us-dependent-age-${i + 1}`, value: text };
+    },
+    childDetails() {
+      const i = below(now.children.length);
+      const child = now.children[i];
+      if (!child) return;
+      if (random() < 0.5) {
+        child.relationship = pick(["child", "stepchild", "sibling"]);
+        return { label: `#us-relationship-${i + 1}`, value: child.relationship };
+      }
+      child.monthsInHome = pick([5, 7, 12]);
+      return { label: `#us-months-${i + 1}`, value: String(child.monthsInHome) };
     },
     status() {
       const status = pick(["married-filing-jointly", "head-of-household"]);
@@ -459,9 +483,13 @@ export async function careModel(page, start, { seed, steps }) {
       if (!listed.length) return;
       const key = pick(listed);
       const care = now.claims.find(c => c.person === key)?.age.value ?? 9;
-      const text = pick([String(care), String(care + 1), "abc", ""]);
+      const text = pick([String(care), String(care + 1), "8", "11", "12", "abc", ""]);
       if (text === "" && !shown(statements(now, key).december)) return;
-      edit(statements(now, key).december, text, text !== "abc");
+      edit(
+        statements(now, key).december,
+        text,
+        text === "" || (!now.claims.some(c => c.person === key) && whole(text)),
+      );
       return { label: `${nmName(now, key)} · December age`, value: text };
     },
     decline() {
@@ -515,7 +543,11 @@ export async function careModel(page, start, { seed, steps }) {
     try {
       const { draft, stored, error, ...view } = seen;
       if (error) trace.push(error);
-      for (const card of view.cards) delete card.id;
+      for (const [i, card] of view.cards.entries()) {
+        const person = now.claims[i]?.person;
+        if (ids.has(person)) assert.equal(card.id, ids.get(person));
+        delete card.id;
+      }
       view.statements = view.statements.map(([name, value]) => [name, value]);
       assert.deepEqual(view, screen(now));
       if (!view.blocked) published = structuredClone({ ...now, ids });
