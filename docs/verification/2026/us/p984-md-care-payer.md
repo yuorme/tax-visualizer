@@ -83,7 +83,7 @@ $8 above the reported total.
 ### Interior split, Worcester
 
 Filed lines: wages $40,000 and $2,000, $2,000 of care, six dependents and a $600 federal EIC. Taxable income is
-$42,000 − $2,000 − $6,850 − 8 × $3,200 = $7,550 less line 14. Both ends look immaterial, but a split between them is not.
+$42,000 − $2,000 − $6,850 − 8 × $3,200 = $7,550 less line 14. Both ends look immaterial. A split between them is not.
 
 | Line 14 | Schedule | State | County | Total |
 | ---: | ---: | --- | --- | ---: |
