@@ -1,6 +1,6 @@
 import { $, must } from "../../../ui/dom.ts";
 import { type FilingUnit, filingUnitSchema } from "../../contracts/household.ts";
-import { namedPersonIds, syncDependentCareWithFilingUnit } from "../topics/care.ts";
+import { syncDependentCareWithFilingUnit } from "../topics/care.ts";
 
 type Adult = FilingUnit["adults"][number];
 type Dependent = FilingUnit["dependents"][number];
@@ -141,27 +141,16 @@ export function showPeople(unit: FilingUnit, defaults: Set<string>) {
   }
 }
 
-// A count reduction ends these identities even if a newly added earner
-// still has empty required fields and the rest of the form cannot be read.
-export function retireDependents(base: FilingUnit, retired: Set<string>) {
-  const count = input("count").valueAsNumber;
-  if (!input("count").validity.valid || count >= base.dependents.length) return base;
-  const unit = { ...base, dependents: base.dependents.slice(0, count) };
-  const removed = base.dependents.slice(count);
-  for (const person of removed) retired.add(person.id);
-  syncDependentCareWithFilingUnit(base, unit);
-  return unit;
-}
-
 // Retain the last complete value for an invalid control in the private
 // draft only. Other people and completed edits can still advance.
-export function readFilingUnit(base: FilingUnit, retired: Set<string>) {
+export function readFilingUnit(base: FilingUnit, draft?: { retired: Set<string> }) {
   let invalid: Error | undefined;
   function read(key: string, name: string, previous?: number) {
     try {
       return readNumber(key, name);
     } catch (error) {
-      if (!(error instanceof Error)) throw error;
+      // Care rows are validated as a batch, only after every wage field is complete.
+      if (!draft || !(error instanceof Error)) throw error;
       invalid ??= error;
       return previous;
     }
@@ -170,9 +159,20 @@ export function readFilingUnit(base: FilingUnit, retired: Set<string>) {
   // An invalid count leaves the current rows in the form.
   const rows = $("us-dependents").children.length;
   const count = read("count", "a whole number of dependents");
-  const ids = namedPersonIds(base);
+  const ids = new Set([...base.adults, ...base.dependents].map(p => p.id));
+  if (draft) {
+    // A replacement in the working household must also skip IDs reserved
+    // by a statement, even if that person is outside the current roster.
+    for (const person of base.dependentCare?.persons ?? []) ids.add(person.personId);
+    for (const id of Object.keys(base.nmPitRc?.qualifyingCare ?? {})) ids.add(id);
+    for (const id of Object.keys(base.nmPitRc?.custodialYearEndAges ?? {})) ids.add(id);
+    for (const id of Object.keys(base.paDescendantRelationships ?? {})) ids.add(id);
+    for (const id of Object.keys(base.maForm1?.people ?? {})) ids.add(id);
+    for (const id of base.maForm1?.filedCarePersonIds ?? []) ids.add(id);
+    for (const id of base.neForm7203CertifiedChildIds ?? []) ids.add(id);
+  }
   function newId(prefix: string, n: number) {
-    while (ids.has(`${prefix}-${n}`) || retired.has(`${prefix}-${n}`)) n++;
+    while (ids.has(`${prefix}-${n}`) || draft?.retired.has(`${prefix}-${n}`)) n++;
     const id = `${prefix}-${n}`;
     ids.add(id);
     return id;
@@ -206,8 +206,7 @@ export function readFilingUnit(base: FilingUnit, retired: Set<string>) {
     // A new row has no fallback. Keep the completed roster prefix so later
     // controls never inherit its index, and retain the adult edits for reload.
     if (age === undefined || monthsInHome === undefined) break;
-    dependents.push({
-      ...base.dependents[i],
+    const edited = {
       id: base.dependents[i]?.id ?? newId("dependent", n),
       age,
       monthsInHome,
@@ -218,13 +217,26 @@ export function readFilingUnit(base: FilingUnit, retired: Set<string>) {
       eitcQualifyingChild: input(`eitcQualifyingChild-${n}`).checked,
       childTaxCreditQualifyingChild: input(`childTaxCreditQualifyingChild-${n}`).checked,
       otherDependentCreditEligible: input(`otherDependentCreditEligible-${n}`).checked,
-    });
+    };
+    // Keep the serialized form fields in their original order, then carry
+    // forward any other answers for this dependent.
+    const other = Object.entries(base.dependents[i] ?? {}).filter(([key]) => !(key in edited));
+    dependents.push({ ...edited, ...Object.fromEntries(other) });
   }
   // A link can name more dependents than the form shows. Keep them until the count is corrected.
   if (count === undefined) dependents.push(...base.dependents.slice(rows));
   const unit = { ...base, filingStatus, adults, dependents };
   if (filingStatus !== base.filingStatus) delete unit.caRenterEligible;
   if (!adults.some(a => a.id === unit.defaultPremiumPayerId)) delete unit.defaultPremiumPayerId;
+  if (count !== undefined && count < base.dependents.length) {
+    const removed = base.dependents.slice(count);
+    for (const child of removed) draft?.retired.add(child.id);
+    if (unit.nmPitRc?.qualifyingCare) {
+      const qualifyingCare = { ...unit.nmPitRc.qualifyingCare };
+      for (const child of removed) delete qualifyingCare[child.id];
+      unit.nmPitRc = { ...unit.nmPitRc, qualifyingCare };
+    }
+  }
   syncDependentCareWithFilingUnit(base, unit);
   return { unit, invalid };
 }
