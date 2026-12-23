@@ -54,6 +54,7 @@
     { "payment": 2, "credit": 16, "total": 8436 },
     { "payment": 18, "credit": 0, "total": 8452 }
   ],
+  "salesDeduction": { "first": 883.2167, "second": 882.2833, "last": 896.3 },
   "salesOnly": {
     "single-high-itemizing": 217,
     "mfj-no-children": 57,

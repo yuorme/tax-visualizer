@@ -514,6 +514,25 @@ test("An intermediate payment can cross the federal tax table and widen a $12 ra
   }
 });
 
+test("A switch to the federal sales deduction keeps the signed range below $15", () => {
+  const s = household("US-DC", {
+    wages: [20000],
+    entries: { annualUnreimbursedMedical: 21441, monthlyQualifyingRent: 1 },
+    overrides: { combinedSalesPercent: 0.1 },
+  });
+  delete s.household.annualTaxableSpending;
+  const { first, second, last } = bounds.salesDeduction;
+  assert.equal(district(s).total, first);
+  for (const [annualRentalSupplement, total] of [
+    [0, first],
+    [10000, second],
+    [280000, last],
+  ]) {
+    s.filingUnit.dcRental = { housing: "taxable-assisted", annualRentalSupplement };
+    assert.equal(district(s).total, total);
+  }
+});
+
 test("Sales alone can make Title III material above the H limit", () => {
   for (const [id, change] of Object.entries(bounds.salesOnly)) {
     const s = launchRenter(id, "US-DC");

@@ -150,6 +150,13 @@ Only the part of the signed total that varies enters the comparison.
   from $29,237 for federal taxable amounts of $27,701, $27,699 and $27,683. The federal table gives
   $3,079, $3,073 and $3,073. With $3,825 payroll, totals are **$8,440**, **$8,436** and **$8,452**.
   The two endpoints alone miss the $16 range.
+- At $20,000 wages with $1 monthly rent, H is zero. Medical expenses of $21,441 less 7.5% of wages
+  leave $19,941 deductible. DC taxes $59 at $3, less $664 EITC. Add $1,530 payroll for $869 before
+  federal tax and sales. At 0.1% the first sales cell gives $493 / 60. Federal taxable income
+  rounds to at least $51 and the [tax table][fed] gives $6, for **$883.2167**. At $10,000 assistance,
+  deduct $557 / 60 instead. Taxable income falls below $50 and stays above $25 through the last row
+  at $280,000 assistance ($1,398 / 60 sales). Federal tax is $4 throughout those rows. The lowest
+  and highest totals are **$882.2833** and **$896.30**. Sales alone span $15.08, the joint range $14.02.
 
 ### Conflicts with locked checks
 
