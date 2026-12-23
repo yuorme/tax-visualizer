@@ -91,6 +91,25 @@
     { "wages": [6000, 0], "tax": 184, "unknown": 0, "independent": 0 }
   ],
   "petitions": {
+    "firstDollar": {
+      "wages": [9000, 6000],
+      "premium": 6000,
+      "pension": 200,
+      "gap": "paPension",
+      "controls": [
+        { "taxable": 0, "total": 1143.25 },
+        { "taxable": 1, "total": 1127.06 },
+        { "taxable": 200, "total": 1132.06 }
+      ]
+    },
+    "nonworker": {
+      "wages": [8000, 0],
+      "premium": 8000,
+      "pension": 1,
+      "dependent": 43.71,
+      "independent": 22.14,
+      "refund": 21.577792
+    },
     "earners": { "wages": [6000, 7000], "refund": 18.88, "total": 1369.98 },
     "premium": { "wages": [1000, 8000], "premium": 8000, "total": 169.16, "jointRefund": 24.275016 }
   },

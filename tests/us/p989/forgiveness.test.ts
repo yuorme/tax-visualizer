@@ -232,6 +232,48 @@ test("Philadelphia tests the separate claimant's PA compensation and refunds onl
   }
 });
 
+test("Philadelphia needs classification when the first PA pension dollar opens a separate petition", () => {
+  const { wages, premium, pension, gap, controls } = golden.petitions.firstDollar;
+  for (const reverse of [false, true]) {
+    const order = <T>(values: T[]) => (reverse ? values.toReversed() : values);
+    const price = (facts: Adult) => {
+      const worker = { claimableAsDependent: false, annualHealthPremium: premium, annualQualifyingPension: pension };
+      return priced(order(wages), order([dependent, { ...worker, ...facts }]));
+    };
+    const unknown = price({ paPension: "unclassified" });
+    assert.ok(unknown.gaps.includes(gap), unknown.gaps);
+    assert.equal(unknown.total, null);
+    for (const { taxable, total } of controls) {
+      const result = price({ paPension: "ordinary", paTaxablePension: taxable, paLocalTaxablePension: 0 });
+      assert.equal(Number(result.total?.toFixed(2)), total);
+    }
+  }
+});
+
+test("Philadelphia excludes a dependent nonworker's PA pension from claimant compensation", () => {
+  const { wages, premium, pension, dependent: due, independent, refund } = golden.petitions.nonworker;
+  for (const reverse of [false, true]) {
+    const order = <T>(values: T[]) => (reverse ? values.toReversed() : values);
+    const worker = { claimableAsDependent: false, annualHealthPremium: premium };
+    const price = (claimableAsDependent: boolean) => {
+      const spouse: Adult = {
+        ...ohioNo,
+        claimableAsDependent,
+        annualQualifyingPension: pension,
+        paPension: "taxable",
+        paLocalTaxablePension: 0,
+      };
+      return priced(order(wages), order([worker, spouse]));
+    };
+    const separate = price(true);
+    assert.equal(separate.refund, undefined);
+    assert.equal(Number(separate.total?.toFixed(2)), due);
+    const jointResult = price(false);
+    near(jointResult.refund?.amount, -refund);
+    assert.equal(Number(jointResult.total?.toFixed(2)), independent);
+  }
+});
+
 test("Philadelphia withholds a small refund while federal dependency is open", () => {
   const { wages, pension, refund, independent, dependent: due } = golden.city;
   const price = (facts: Adult) =>
