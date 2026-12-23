@@ -96,7 +96,7 @@ test("each original home is priced against its pinned signed liabilities and the
     launch.profiles.flatMap(p => p.tenures.map(t => [code.slice(3), p.id, t].join("/"))),
   );
   assert.deepEqual(results.map(r => r.id).sort(), requiredKeys.sort());
-  // #771, #801 and #808 verify these returns; publication sign-off is separately owned by #736.
+  // #771, #801, #808 and #664 (Ohio) verify these returns; publication sign-off is separately owned by #736.
   const original = [
     "US-AK",
     "US-CA",
@@ -111,6 +111,7 @@ test("each original home is priced against its pinned signed liabilities and the
     "US-MT",
     "US-ND",
     "US-NV",
+    "US-OH",
     "US-SD",
     "US-TN",
     "US-TX",

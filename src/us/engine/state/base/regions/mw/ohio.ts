@@ -163,7 +163,7 @@ function residentLines(
   if ((premiums > 0 || other > 0) && !split)
     throw new CoverageError(
       "ohMedicalPremiums",
-      "Classify payroll and nonpayroll medical costs on Ohio worksheet lines 1–4",
+      "Classify payroll and nonpayroll medical costs on Ohio worksheet lines 1–4 (#664)",
     );
   const line1 = split?.withoutMedicareOrEmployerPlan ?? 0;
   const line2 = split?.longTermCare ?? 0;

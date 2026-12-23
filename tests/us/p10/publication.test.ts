@@ -343,10 +343,22 @@ test("a property line may be negative only where a refundable housing program pa
 
 test("Ohio prices both local returns at home and beside New York without a flat default rate", () => {
   assert.equal(column("US-OH").localIncome.status, "missing");
-  const result = home("US-OH", "single", "owner");
+  const launched = home("US-OH", "single", "owner");
+  assert.deepEqual(resultGaps(launched), []);
+  assert.deepEqual(checkJurisdiction(data, only(["single"]), "US-OH").findings, []);
+  // Without the launch example's no-prior-election fact, the same household still needs the answer (p664-oh.md).
+  const personal = { ...profile("single"), seniorResidence: undefined };
+  const result = calculateHousehold(profileScenario(personal, "owner", "US-OH"), {
+    ...data,
+    jurisdictions: [column("US-OH")],
+  }).results[0];
   assert.deepEqual(
     resultGaps(result).map(g => [g.path, citedIssues(g.reason)]),
     [["ohPriorLumpSumRetirementCredit", [664]]],
+  );
+  assert.deepEqual(
+    launched.tax.lines.filter(l => l.category === "local-income"),
+    result.tax.lines.filter(l => l.category === "local-income"),
   );
   assert.deepEqual(
     result.tax.lines.filter(l => l.category === "local-income").map(l => [l.id, l.status, l.amount?.toFixed(2)]),
@@ -355,7 +367,7 @@ test("Ohio prices both local returns at home and beside New York without a flat 
       ["city-income", "estimated", "752.64"],
     ],
   );
-  const check = checkJurisdiction(data, only(["single"]), "US-OH");
+  const check = checkJurisdiction(data, { ...only(["single"]), profiles: [personal] }, "US-OH");
   assert.deepEqual(new Set(check.findings.map(f => f.view)), new Set(["home", "column:US-NY"]));
   assert.deepEqual(new Set(check.findings.map(f => f.path)), new Set(["ohPriorLumpSumRetirementCredit"]));
 });

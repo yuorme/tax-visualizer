@@ -1,0 +1,90 @@
+{
+  "population": 11900510,
+  "complete": {
+    "single-medical": {
+      "wages": [60000],
+      "ages": [35],
+      "medical": 15000,
+      "deduction": 10625,
+      "taxable": 45553,
+      "state": 868,
+      "school": 1133062372,
+      "city": 8956502191,
+      "federal": 4819,
+      "total": 10996.918233
+    },
+    "family-default-plan": {
+      "wages": [60000, 40000],
+      "ages": [40, 38],
+      "children": [7, 11],
+      "medical": 15000,
+      "deduction": 8060,
+      "taxable": 76869,
+      "state": 1643,
+      "school": 1951599509,
+      "city": 14208708638,
+      "federal": 2343,
+      "total": 12422.41939
+    },
+    "both-spouses-pretax": {
+      "wages": [60000, 40000],
+      "ages": [40, 40],
+      "premiums": [3000, 1000],
+      "medical": 15000,
+      "deduction": 7800,
+      "taxable": 84400,
+      "state": 1840,
+      "school": 2097003746,
+      "city": 14741457368,
+      "federal": 7163,
+      "total": 17761.936092
+    },
+    "second-premium-after-tax": {
+      "wages": [60000, 40000],
+      "ages": [40, 40],
+      "premiums": [null, 3000],
+      "medical": 0,
+      "deduction": 0,
+      "taxable": 88729,
+      "state": 1953,
+      "school": 2202252619,
+      "city": 14208959312,
+      "federal": 6743,
+      "total": 17153.502838
+    },
+    "itemizing-owner": {
+      "wages": [100000],
+      "ages": [40],
+      "medical": 15000,
+      "mortgage": 20000,
+      "property": 2000,
+      "deduction": 7625,
+      "taxable": 88803,
+      "state": 2058,
+      "school": 2185135138,
+      "city": 15098971735,
+      "federal": 9051,
+      "total": 22083.475711
+    }
+  },
+  "line1": {
+    "single-medical": 10867.933267,
+    "one-spouse-pretax": [18001.583559, 17796.6625],
+    "single-after-tax": [11714.617799, 11625.480569],
+    "family-after-tax": [14428.156261, 14258.84279]
+  },
+  "longTermCare": { "limits": [[40, 500], [41, 930]], "totals": [10442.092, 10428.092, 10416.092] },
+  "earnedQuarterPercent": [10588.092, 10573.092],
+  "weightedLocal": [11311.684907, 11296.664812],
+  "edits": {
+    "single": {
+      "medical-expenses": { "owner": 15261.57, "renter": 12095.54 },
+      "health-premium": { "owner": 16035.06, "renter": 12869.02 }
+    },
+    "mfj-two-children": {
+      "medical-expenses": { "owner": 17411.68, "renter": 14245.65 },
+      "health-premium": { "owner": 19490.95, "renter": 16324.92 }
+    }
+  },
+  "carryforward": 25
+}

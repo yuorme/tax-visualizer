@@ -374,7 +374,8 @@ test("preview a pass, missing worksheets, substituted county and incomplete case
     ["NC", 0, 0],
     ["SC", 0, 0],
     ["CO", 30, 0],
-    ["OH", 14, 16],
+    ["KS", 27, 3],
+    ["OH", 30, 0],
   ] as const) {
     const result = preview(state, controls, path.join(os.tmpdir(), "p736-no-submissions"));
     const counts = summary(result);
@@ -383,6 +384,7 @@ test("preview a pass, missing worksheets, substituted county and incomplete case
       [30, pass, incomplete, "withheld"],
     );
     if (state === "CO") assert.ok(result.runs.every(r => r.worksheetTotals.length >= 3));
+    if (state === "OH") assert.equal(counts.otherBlockers, 0);
     if (state === "NC") assert.ok(result.runs.every(r => outcome(r) === "within" && r.handDelta === undefined));
   }
   assert.deepEqual(read(), before);
