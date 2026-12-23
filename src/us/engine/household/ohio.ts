@@ -33,7 +33,7 @@ function checkRange(max: number, price: (amount: number) => number | undefined) 
 // and bill alternative. A nested comparison would discard its other endpoint.
 function ohioClaims(scenario: UsScenario, inputs: JurisdictionInputs) {
   const unit = scenario.filingUnit;
-  const variants = ohioClaimVariants(unit, inputs, scenario.tenure === "owner", "household");
+  const variants = ohioClaimVariants(unit, inputs, scenario.tenure === "owner");
   return variants.map(facts => ({
     facts,
     unit: {

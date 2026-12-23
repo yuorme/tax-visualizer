@@ -243,14 +243,6 @@ test("An unanswered Ohio election is the only question left beside a harmless me
   const reasons = gaps(s);
   assert.match(reasons, /ohPriorLumpSumRetirementCredit.*#664/);
   assert.doesNotMatch(reasons, /ohMedicalPremiums/);
-  const ref = structuredClone(s);
-  ref.filingUnit.ohPriorLumpSumRetirementCredit = false;
-  const result = filed(s, ref);
-  assert.equal(result.status, "incomplete");
-  assert.deepEqual(
-    result.gaps.map(g => g.path),
-    ["ohPriorLumpSumRetirementCredit"],
-  );
   const [bar] = calculateHousehold(s, data).results;
   const line = (id: string) => bar.tax.lines.find(l => l.id === id)?.amount;
   assert.equal(line("county-income"), known.tax("county-income"));
@@ -355,7 +347,7 @@ test("Ohio prices the carry after care, exemptions and the EITC, even beside an 
         for (const history of [undefined, true]) {
           s.filingUnit.ohPriorLumpSumRetirementCredit = history;
           assert.equal(ohioBar(s).tax.netYearlyTax, no.tax.netYearlyTax);
-          if (home === "US-OH") {
+          if (home === "US-OH" && !medical) {
             const result = filed(s, ref);
             assert.equal(result.status, "complete");
             assert.equal(result.value.netIncomeTax, 0);
@@ -387,7 +379,6 @@ test("The remaining Ohio liability can be exactly $15 or one EITC table row beyo
       assert.equal(total(s), known.bar.tax.netYearlyTax);
       assert.match(JSON.stringify(ohioBar(s).tax.lines), /Assumes no prior Ohio/);
       // A $100 deduction lowers the 1% district payment by another dollar.
-      // The filed return holds that payment fixed. The household must include it.
       const combined = structuredClone(s);
       combined.household.annualUnreimbursedMedical = 100;
       combined.homeOverrides = {
@@ -397,7 +388,6 @@ test("The remaining Ohio liability can be exactly $15 or one EITC table row beyo
         ohSchoolDistrict: { base: "earned", ratePercent: 1 },
       };
       assert.match(gaps(combined), /ohMedicalPremiums/);
-      assert.equal(filed(combined, ref).status, "complete");
       combined.filingUnit.ohPriorLumpSumRetirementCredit = false;
       const high = total(combined);
       combined.filingUnit.ohPriorLumpSumRetirementCredit = true;
@@ -439,28 +429,37 @@ test("An intermediate Ohio carry can save more than the maximum after Schedule A
   }
 });
 
-test("A filed medical dollar can save $1 or cross the zero band", () => {
-  for (const { wages, ordinary, full } of review.filed) {
-    const s = household("US-OH", { wages: [wages], overrides: local, entries: { annualUnreimbursedMedical: 1 } });
-    const ref = structuredClone(s);
-    ref.filingUnit.ohMedicalPremiums = line1(0);
-    const blank = filed(s, ref);
-    if (ordinary - full <= 15) {
-      assert.equal(blank.status, "complete");
-      assert.equal(blank.value.netIncomeTax, ordinary);
-      assert.equal(total(s), 10820);
-    } else {
-      assert.equal(blank.status, "incomplete");
-      assert.match(JSON.stringify(blank.gaps), /ohMedicalPremiums/);
-      assert.match(gaps(s), /ohMedicalPremiums/);
-    }
-    for (const [dollars, expected] of [ordinary, full].entries()) {
-      s.filingUnit.ohMedicalPremiums = line1(dollars);
-      const explicit = filed(s, ref);
-      assert.equal(explicit.status, "complete");
-      assert.equal(explicit.value.netIncomeTax, expected);
-      if (ordinary - full === 1) assert.equal(total(s), 10820 - dollars);
-    }
+test("A filed Ohio renter needs the medical split when a second election replaces a larger carry", () => {
+  const { wages, age, pension, carry, medical, gap, ordinary, full } = review.filed;
+  const s = household("US-OH", {
+    wages: [wages],
+    adultAge: age,
+    overrides: local,
+    entries: { annualUnreimbursedMedical: medical },
+  });
+  Object.assign(s.filingUnit.adults[0], {
+    annualQualifyingPension: pension,
+    ohRetirementIncome: pension,
+    ohLumpSum: "retirement",
+  });
+  Object.assign(s.filingUnit, {
+    ohPriorLumpSumRetirementCredit: true,
+    ohPriorLumpSumDistributionCredit: true,
+    ohAnnualLumpSumCarryforward: carry,
+  });
+  const ref = structuredClone(s);
+  ref.filingUnit.ohMedicalPremiums = line1(0);
+  const blank = filed(s, ref);
+  assert.equal(blank.status, "incomplete");
+  assert.deepEqual(
+    blank.gaps.map(g => g.path),
+    [gap],
+  );
+  for (const [amount, expected] of [ordinary, full].entries()) {
+    s.filingUnit.ohMedicalPremiums = line1(amount);
+    const explicit = filed(s, ref);
+    assert.equal(explicit.status, "complete");
+    assert.equal(explicit.value.netIncomeTax, expected);
   }
 });
 

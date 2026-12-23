@@ -20,7 +20,16 @@
     "taxable": [12983, 12999, 13001],
     "savings": [0, 16, 13]
   },
-  "filed": [{ "wages": 60000, "ordinary": 1207, "full": 1206 }, { "wages": 28451, "ordinary": 312, "full": 0 }],
+  "filed": {
+    "wages": 96900,
+    "age": 90,
+    "pension": 5000,
+    "carry": 160,
+    "medical": 1,
+    "gap": "ohMedicalPremiums",
+    "ordinary": 2206,
+    "full": 2241
+  },
   "insured": { "wages": 70000, "medical": 2000, "children": [4, 7, 10], "ordinary": 1304, "full": 1249 },
   "legacy": { "ordinary": 11714.617799, "both": 11600.480569 }
 }

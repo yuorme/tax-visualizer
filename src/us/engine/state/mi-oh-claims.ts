@@ -9,15 +9,9 @@ export const ohioHistoryQuestion = "Under Retirement, answer “Prior Ohio lump 
 export const ohioCarryQuestion =
   "Under Retirement → Advanced, enter “Ohio annual retirement carryforward (USD)”, including zero (#664)";
 
-// Both the household and filed medical worksheets need every combination,
-// even if a credit alone would have been within tolerance.
-export function ohioClaimVariants(
-  unit: FilingUnit,
-  inputs: JurisdictionInputs,
-  owner: boolean,
-  stage: "household" | "base",
-) {
-  const { common, changes } = claimBounds(unit, inputs, false, owner, stage);
+// Household trials need every combination, even if a credit alone would be within tolerance.
+export function ohioClaimVariants(unit: FilingUnit, inputs: JurisdictionInputs, owner: boolean) {
+  const { common, changes } = claimBounds(unit, inputs, false, owner, "household");
   const variants = [common];
   for (const { apply } of changes) {
     const previous = variants.slice();
