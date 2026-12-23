@@ -191,8 +191,9 @@ WI and $18,517.74 and $20,587.13 CT. The CT gross edits match. On each WI gross 
 two Colburn district credits alone differ by $59.14, while both returns use standard
 deductions and the school cap. The signed range exceeds $15. A payment cannot resolve
 the ledger. Both `annualPropertyBill` and `property` stay blocked for these two owners
-under [#794](https://github.com/yuorme/tax-visualizer/issues/794). Provide a way to
-establish the net assessment alongside the before-relief edit before submitting WI.
+under [#794](https://github.com/yuorme/tax-visualizer/issues/794). The
+[statewide check](p794-wi.md) puts the range at $398 and gives the one question to add
+before submitting WI.
 
 ## Offline reproduction
 

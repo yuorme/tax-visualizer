@@ -386,6 +386,33 @@ for (const state of ["CT", "WI"] as const) {
       const run = scoreCase(sample, result.tables, evidence);
       assert.ok(acceptsRun(run) && run.comparable && run.handDelta !== undefined, id);
       assert.ok(assert.atMost(run.comparable.delta + run.handDelta + shift, 0, 15), id);
+      // The signed total can hide a missing zero or two offsetting charges. WI has no committed
+      // submission for the shared line guard, so check each charge on both states here (#915).
+      const rescore = (changes: Row) => {
+        const hand = new Map(result.tables.hand).set(id, { ...sheet, ...changes });
+        return acceptsRun(scoreCase(sample, { ...result.tables, hand }, evidence));
+      };
+      for (const field of ["sales", "property", "federal_gasoline", "state_gasoline", "county-income", "city-income"]) {
+        assert.ok(sheet[field]?.trim(), `${id}/${field}`);
+        const line = tax.lines.find(l => l.id === field.replace("_", "-"));
+        assert.ok(line, `${id}/${field}`);
+        const amount = line.status === "inapplicable" ? 0 : line.amount;
+        assert.ok(amount !== undefined && assert.within(amount, Number(sheet[field]), 0.01), `${id}/${field}`);
+      }
+      const plus = { property: String(Number(sheet.property) + 14) };
+      const minus = { state_gasoline: String(Number(sheet.state_gasoline) - 14) };
+      for (const changes of [plus, minus, { ...plus, ...minus }])
+        assert.ok(!rescore(changes), `${id} accepted ${JSON.stringify(changes)}`);
+      const zeros: string[] = [];
+      for (const field of new Set(evidence.coverage.flatMap(c => c.fields))) {
+        // Only the two reviewed joint returns carry a replacement net tax.
+        if (field === "review-wi-net" && profile !== "mfj-high-itemizing") continue;
+        assert.ok(sheet[field]?.trim() && Number.isFinite(Number(sheet[field])), `${id}/${field}`);
+        // Neither state substitutes a county, so the scorer has no second return for the default cells.
+        if (Number(sheet[field]) === 0 && !field.startsWith("default-")) zeros.push(field);
+      }
+      assert.ok(zeros.includes("county-income") && zeros.includes("city-income"), id);
+      for (const field of zeros) assert.ok(!rescore({ [field]: "" }), `${id} accepted a blank ${field}`);
       const finding = evidence.findings.find(f => f.id === id);
       const raw = scoreCase(sample, result.tables, { ...evidence, findings: [] });
       assert.equal(acceptsRun(raw), !finding, id);

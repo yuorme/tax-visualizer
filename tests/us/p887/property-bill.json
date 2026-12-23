@@ -21,6 +21,15 @@
   },
   "wiGrossBlockers": ["single/owner", "mfj-two-children/owner"],
   "wiSample": { "gross": 2075, "net": 1695, "school": 203, "netYearlyTax": 13730.58 },
+  "wiDistricts": [
+    { "district": "Gibraltar", "municipality": "15014", "firstDollar": 19.51, "lottery": 63.41, "net": 5917 },
+    { "district": "Shawano", "municipality": "58040", "firstDollar": 52.31, "lottery": 170.01, "net": 5778 },
+    { "district": "Gresham", "municipality": "58040", "firstDollar": 113.19, "lottery": 367.88, "net": 5519 }
+  ],
+  "wiDistrictTotals": {
+    "single": { "Gibraltar": 17855.58, "Shawano": 17716.58, "Gresham": 17457.58 },
+    "mfj-two-children": { "Gibraltar": 19490.18, "Shawano": 19351.18, "Gresham": 19092.18 }
+  },
   "wiRange": [
     { "income": 24679, "bill": 15, "netYearlyTax": 3916.53 },
     { "income": 24679, "bill": 16, "netYearlyTax": 3917.53 },
