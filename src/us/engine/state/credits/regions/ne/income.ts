@@ -1,7 +1,9 @@
+import { federallyClaimable } from "../../../../../contracts/household.ts";
 import type { WorkerWageBases } from "../../../../../contracts/stages.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
-import { roundProduct } from "../../../federal-deduction/rounding.ts";
-import { paRetirementCompensation } from "../../../local-income.ts";
+import { decimalSum } from "../../../../wage-arithmetic.ts";
+import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
+import { paDependencyUnknown, paRetirementCompensation } from "../../../local-income.ts";
 import {
   CoverageError,
   federalEitcCredit,
@@ -49,10 +51,10 @@ function paFormEntry(amounts: number[]): number {
 }
 
 /** PA taxable compensation excludes Section 125 premiums and includes traditional deferrals. */
-function paCompensation(input: CreditInput, workers: readonly WorkerWageBases[]): number {
+function paCompensation(input: CreditInput, workers: readonly WorkerWageBases[], filed?: number): number {
   const retirement =
-    workers.length === input.workers.length && input.base.returnLines.paTaxableRetirement !== undefined
-      ? [input.base.returnLines.paTaxableRetirement]
+    filed !== undefined
+      ? [filed]
       : input.filingUnit.adults
           .filter(a => workers.some(w => w.workerId === a.id))
           .map(a => paRetirementCompensation(a, input.jurisdictionInputs));
@@ -62,30 +64,60 @@ function paCompensation(input: CreditInput, workers: readonly WorkerWageBases[])
   ]);
 }
 
-function paEligibilityColumn(input: CreditInput, workers: readonly WorkerWageBases[]): number {
-  return paCompensation(input, workers) + paFormEntry(workers.map(worker => worker.section125Reduction));
-}
-
 function paForgiveness(input: CreditInput, params: Fields, dependents: number): number {
   const married = input.filingUnit.filingStatus === "married-filing-jointly";
   const cap =
     number(params, married ? "married-full-income-cap" : "unmarried-full-income-cap", "USD/year") +
     dependents * number(params, "per-dependent-child", "USD/year");
-  // Schedule SP uses one column on a joint return and separate spouse columns on split returns.
-  // Older standalone split lines may supply only the combined retirement addition.
-  const filedOnly =
-    input.base.returnLines.paTaxableRetirement &&
-    !input.filingUnit.adults.some(a => paRetirementCompensation(a, input.jurisdictionInputs));
+  const { base, workers, filingUnit, jurisdictionInputs } = input;
+  const filed = base.returnLines.paTaxableRetirement ?? 0;
+  const total = paCompensation(input, workers, filed);
+  // A split base carries both the combined retirement line and this spouse's own addition.
+  // Older standalone lines carry only the combined amount.
   const eligibility =
-    input.base.filingStatus === "married-filing-separately"
-      ? input.workers.reduce((sum, worker) => sum + paEligibilityColumn(input, [worker]), 0) +
-        (filedOnly ? Math.round(input.base.returnLines.paTaxableRetirement) : 0)
-      : paEligibilityColumn(input, input.workers);
+    base.filingStatus === "married-filing-separately"
+      ? workers.reduce((sum, w) => {
+          const pension = base.adultIds.includes(w.workerId) ? base.additions : decimalSum(filed, -base.additions);
+          return sum + paCompensation(input, [w], pension) + Math.round(w.section125Reduction);
+        }, 0)
+      : total + paFormEntry(workers.map(w => w.section125Reduction));
   const steps = Math.ceil(Math.max(0, eligibility - cap) / positive(params, "phaseout-step", "USD/year"));
-  return roundedPercentOf(
-    input.schedule.taxBeforeCredits,
-    Math.max(0, 100 - steps * number(params, "reduction-per-step", "percent")),
-  );
+  const percent = Math.max(0, 100 - steps * number(params, "reduction-per-step", "percent"));
+  const tax = input.schedule.taxBeforeCredits;
+  const full = roundedPercentOf(tax, percent);
+  const adults = filingUnit.adults.filter(a => base.adultIds.includes(a.id));
+  if (!full || adults.every(federallyClaimable)) return 0;
+  const unknown = adults.find(paDependencyUnknown);
+  const dependent = adults.find(federallyClaimable);
+  const excluded = dependent ?? unknown;
+  if (!excluded) return full;
+  const question = () => new CoverageError("claimableAsDependent", "Confirm federal dependency for Schedule SP (#664)");
+  const spouse = adults.find(a => a !== excluded);
+  if (!spouse || adults.every(paDependencyUnknown)) throw question();
+
+  // On a joint return remove the nonclaimant's share before rounding the award.
+  const own = workers.filter(w => w.workerId === excluded.id);
+  const award = (pension: number) =>
+    roundedPercentOf(roundShare(tax, Math.max(0, total - paCompensation(input, own, pension)), total), percent);
+  const saved = paRetirementCompensation(excluded, jurisdictionInputs);
+  let low = saved;
+  let high = saved;
+  if (decimalSum(saved, paRetirementCompensation(spouse, jurisdictionInputs)) !== filed) {
+    // If the receipts cannot explain the filed line, allow either spouse the entire amount.
+    const first = excluded.annualQualifyingPension ?? 0;
+    const second = spouse.annualQualifyingPension ?? 0;
+    const bounded = decimalSum(first, second) >= filed;
+    low = bounded ? Math.max(0, decimalSum(filed, -second)) : 0;
+    high = bounded ? Math.min(first, filed) : filed;
+  }
+  // The award is monotone in the excluded amount. Equal rounded endpoints settle every allocation.
+  const maximum = award(low);
+  const minimum = award(high);
+  // An unknown spouse can either lose their own share or, beside a dependent, lose the entire award.
+  if (unknown && (dependent ? maximum > 0 : minimum !== full)) throw question();
+  if (maximum !== minimum)
+    throw new CoverageError("paPension", "Identify which spouse received the taxable retirement income (#909)");
+  return maximum;
 }
 
 export const incomeCredits: CreditRegistry = {
