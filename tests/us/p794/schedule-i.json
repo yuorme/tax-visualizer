@@ -1,0 +1,12 @@
+{
+  "boundaries": [
+    { "status": "single", "threshold": 340600 },
+    { "status": "head-of-household", "threshold": 374650 },
+    { "status": "married-filing-jointly", "threshold": 408750 },
+    { "status": "married-filing-separately", "threshold": 204375 }
+  ],
+  "owners": [
+    { "firstWage": 8847471, "payment": 489941, "credit": 188500, "state": 488541, "annual": 2596233.93 },
+    { "firstWage": 8848471, "payment": 490017, "credit": 188500, "state": 488617, "annual": 2596705.18 }
+  ]
+}

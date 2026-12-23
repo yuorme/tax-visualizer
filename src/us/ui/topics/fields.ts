@@ -1709,8 +1709,10 @@ export function fieldsFor(
           (o.propertyReliefAlreadyIncluded ?? inputs?.propertyReliefAlreadyIncluded ?? true) ? "Yes" : "No",
           reliefChoices,
           v => {
-            if (v === "" && !nmBeforeRebate) delete o.propertyReliefAlreadyIncluded;
-            else o.propertyReliefAlreadyIncluded = v === "true";
+            if (v === "" && !nmBeforeRebate) {
+              if (s.home === "US-WI" && o.propertyReliefAlreadyIncluded === false) delete o.annualPropertyBill;
+              delete o.propertyReliefAlreadyIncluded;
+            } else o.propertyReliefAlreadyIncluded = v === "true";
             if (v === "false") delete o.njEmbeddedRelief;
           },
           (nmBeforeRebate

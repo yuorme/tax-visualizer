@@ -105,9 +105,10 @@ and CT AGI is zero. No wages. $647 sales + $76.1822 federal fuel + $190.8282 sta
 
 **High joint return.** The [2026 Schedule I instructions](../sources/p736-ct-wi-schedule-i.txt)
 dated December 16 now supply Worksheets A–C. B line 6 gives **$408,750** joint.
-The [earlier estimate](p6c-wi.md#itemized-deduction-credit) of $408,900 in the app changes
-the reduction by $4 but leaves both rounded credits, both payments and both annual totals
-unchanged. Use the published value for this check. No federal charity floor applies in Wisconsin.
+Replacing the [earlier estimate](p6c-wi.md#itemized-deduction-credit) of $408,900 increases
+the reduction by $4 but leaves both rounded launch credits, payments and annual totals
+unchanged. [Larger gifts](#schedule-i-boundaries) expose a $20 difference.
+No federal charity floor applies in Wisconsin.
 Gifts below 50% of AGI and all stated principal-home interest qualify.
 
 [Form 1 pp. 15–20 and 44](../sources/p4-mw-wi-instructions.txt#L3963) gives $442,529 AGI
@@ -165,6 +166,79 @@ $300 school cap and dual earners reach $480 when liability permits.
 [Senior elections](p834.md#wisconsin) use the assumed $3,000 net bill ($200,000 at
 15 mills). School absorbs $180 and $86 on retired returns. The single working
 pensioner takes SB line 16 and forfeits credits. The joint worker gets $300.
+
+## Schedule I boundaries
+
+[Schedule I Part II](https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleI.pdf#page=2)
+uses Wisconsin deductions. [Instructions pp. 11, 15–16](https://www.revenue.wi.gov/TaxForms2026/2026-ScheduleI-Inst.pdf#page=11)
+direct filers above the limit to Worksheets A–C. A and B line 6 agree on $340,600 single,
+$374,650 head of household, $408,750 joint and $204,375 separate. These replace provisional
+figures higher by $150, $150, $150 and $75. Separate filing is a state parameter only.
+
+The [production tests](../../../../tests/us/p794/schedule-i.test.ts) use $10,010 of gifts
+and zero standard deduction. For each household status, AGI one dollar below, at and one
+dollar over the limit gives a $500.50 credit rounded to $501. At $16 over, 3% gives $0.48,
+still zero on B line 8. At $17 and $50 over, $0.51 and $1.50 become $1 and $2.
+The final pool exceeds $20,000, so C line 4 carries .9999 in both cases. Line 10 rounds
+to $10,009 and the credit falls to $500. Restoring each old threshold, rounding the
+ratio to nearest or carrying five places failed the tests in separate scratch runs.
+
+The two [owner goldens](../../../../tests/us/p794/schedule-i.json) use the high joint family,
+$8,847,471 or $8,848,471 plus $170,000 wages, $7,471 pretax premiums, two children,
+$4 million gifts, no interest and a $5,481 net assessment. The gifts are below half of AGI.
+[Form 1 p. 44](../sources/p4-mw-wi-instructions.txt#L3963) gives 7.65% × (AGI − $2,800)
+less $11,230. Subtract $300 school and $480 married credits. The first allocation uses
+$4,005,481 before income tax paid. Both retain .9355, giving $187,100 of credit.
+
+| Worksheet line | $9,010,000 AGI | $9,011,000 AGI |
+| --- | ---: | ---: |
+| Form 1 tax before credits | 677,821 | 677,897 |
+| B line 9, 3% of excess below 80% cap | 258,037.50 → 258,038 | 258,067.50 → 258,068 |
+| Payment after three credits | 489,941 | 490,017 |
+| C line 1 including payment | 4,495,422 | 4,495,498 |
+| C line 4, (pool − reduction) / pool | .942599827 → .9425 | .942594124 → .9425 |
+| 5% × $4 million × carried ratio | 188,500 | 188,500 |
+| Net Wisconsin tax | 488,541 | 488,617 |
+| Signed annual total | 2,596,233.93 | 2,596,705.18 |
+
+C line 4 says to carry four places. Preserve the existing four-digit truncation before
+multiplication. At the first wage, the prior $258,033 reduction retained .9426 and awarded
+$188,520, understating annual tax by $20. The second wage also distinguishes rounding to nearest.
+For the [federal calculation](p5.md), regular tax is $218,164.50 + 37% × (AGI − $800,000)
+less 35% × ($4,010,000 − 0.5% × AGI) after the $10,000 SALT cap and section 68 limit.
+This gives $1,868,132 and $1,868,503.75. Add $21,979 Social Security, 1.45% of AGI,
+0.9% over $250,000, Wisconsin net tax, the bill and the same $2,077.5040 sales and
+$538.4244 fuel as the launch owner. No prior golden or acceptance amount changes.
+
+## Source hash corrections
+
+The three headers below contain the SHA-256 of zero bytes. On December 23 I downloaded the
+PDFs from the recorded publisher URLs, hashed the original bytes before extraction and used
+the repository's `fetch-source` extractor on the recorded pages. The two payroll publications
+reproduced every line and metadata field apart from the incorrect digest.
+
+| Source | Verified original PDF SHA-256 |
+| --- | --- |
+| [IRS Publication 4268, p. 43](../sources/p777-irs-cafeteria.txt) | `1f49611826d6eaa219b4c2808f68c297f00ba4aa90a3e9b6c431a68d144a94e8` |
+| [Oregon payroll instructions, pp. 19–20](../sources/p777-or-payroll.txt) | `3a06a60b0bc4413162f674405fe79b6009704adce7f80c1d66415d9d5e7b65e8` |
+
+The [Wisconsin extract](../sources/p736-ct-wi-schedule-i.txt) dates to December 16.
+The publisher now serves the December 21 revision, SHA-256
+`2ff8658070eff1b1193eca11fc8c05683d49046ca02cd2e56ebe011eb71384af`.
+Worksheet C line 16 now refers to line 15 in place of line 13 for S corporation gifts.
+The thresholds and household lines agree. The original PDF remains unverified.
+
+The [review pins](p736.md#serial-promotion-by-the-736-integrator) cover the entire extract,
+including the header. These corrections supersede the two payroll headers pending independent
+review. Changing just those headers in scratch and rerunning `evaluateState` reproduced all
+90 comparisons identically. The candidate digests below need new review citations before
+replacing the pinned files. Wisconsin retains its existing digest.
+
+| State | Candidate evidence SHA-256 |
+| --- | --- |
+| NM | `e6ff68048623158e810445899189b7330252b90ab03050bc1108eef3a205cebe` |
+| OK | `8541435ae35439c19928800531cd587c18d7505cee98ec424c49cbc8cc2425df` |
+| OR | `ee85349ea5b12d7d1b2a18da3f48fee76a0a029edbfecc5ad480dcc4ef60cbc8` |
 
 ## Columns and editor
 

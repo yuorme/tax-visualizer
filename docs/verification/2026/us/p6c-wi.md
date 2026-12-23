@@ -92,12 +92,14 @@ there is no Part I IRC adjustment. [Form 1, Schedule 1][form] and [instructions,
   for $485. For head-of-household AGI of $384,800 or joint AGI of $418,900 with $10,000 gifts and zero
   tax paid, $10,000 excess AGI removes $300 and yields the same $485.
 
-Wisconsin published Schedule I and the limitation rates. As of December 3 the 2026 forms index did
+The [production thresholds and boundary cases](p736-ct-wi.md#schedule-i-boundaries) now use
+Wisconsin's 2026 Worksheets A–C. The figures in this section document the frozen December 3
+worksheet fixtures only. As of December 3 the 2026 forms index did
 not list its supplemental instructions, and the link in Form 1 p. 13 returned HTTP 404. The fixture
 therefore marks the indexed thresholds as estimates. Virginia's 2026 draft worksheet publishes the same
 pre-TCJA IRC §68 index by status, $340,750 single, $374,800 head, $408,900 joint and $204,450 separate.
 The allocation carries forward Wisconsin's four-place retained ratio and rounds mortgage and gifts on
-their respective lines. Recheck these inputs when Wisconsin publishes the supplemental worksheet.
+their respective lines.
 [2026 forms index][index], [2026 indexed amounts, p. 3][va] and [Wisconsin allocation worksheet, p. 31][prior]
 
 Wisconsin P6a forwards the candidate's uncapped income or sales tax payment to Schedule I, including an

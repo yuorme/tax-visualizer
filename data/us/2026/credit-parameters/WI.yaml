@@ -24,89 +24,44 @@ wi-itemized-credit:
     fields:
       single:
         status: available
-        value: 340750
+        value: 340600
         unit: USD/year
-        evidence:
+        evidence: &scheduleI
           sources:
-            - p6c-mw-wi-irc2026
-            - wi-pease-index
+            - p736-ct-wi-schedule-i
           vintage: "2026"
-          basis: derived
-          estimated: true
-          derivation: Apply the 2026 indexed pre-TCJA IRC section 68 thresholds published on Virginia's draft worksheet
-            pending Wisconsin's supplemental instructions.
+          basis: published
+          estimated: false
       head-of-household:
         status: available
-        value: 374800
+        value: 374650
         unit: USD/year
-        evidence:
-          sources:
-            - p6c-mw-wi-irc2026
-            - wi-pease-index
-          vintage: "2026"
-          basis: derived
-          estimated: true
-          derivation: Apply the 2026 indexed pre-TCJA IRC section 68 thresholds published on Virginia's draft worksheet
-            pending Wisconsin's supplemental instructions.
+        evidence: *scheduleI
       married-filing-jointly:
         status: available
-        value: 408900
+        value: 408750
         unit: USD/year
-        evidence:
-          sources:
-            - p6c-mw-wi-irc2026
-            - wi-pease-index
-          vintage: "2026"
-          basis: derived
-          estimated: true
-          derivation: Apply the 2026 indexed pre-TCJA IRC section 68 thresholds published on Virginia's draft worksheet
-            pending Wisconsin's supplemental instructions.
+        evidence: *scheduleI
       married-filing-separately:
         status: available
-        value: 204450
+        value: 204375
         unit: USD/year
-        evidence:
-          sources:
-            - p6c-mw-wi-irc2026
-            - wi-pease-index
-          vintage: "2026"
-          basis: derived
-          estimated: true
-          derivation: Apply the 2026 indexed pre-TCJA IRC section 68 thresholds published on Virginia's draft worksheet
-            pending Wisconsin's supplemental instructions.
+        evidence: *scheduleI
   pease-maximum-rate:
     status: available
     value: 0.8
     unit: fraction
-    evidence:
-      sources:
-        - p6c-mw-wi-irc2026
-      vintage: "2026"
-      basis: published
-      estimated: false
+    evidence: *scheduleI
   pease-excess-rate:
     status: available
     value: 0.03
     unit: fraction
-    evidence:
-      sources:
-        - p6c-mw-wi-irc2026
-      vintage: "2026"
-      basis: published
-      estimated: false
+    evidence: *scheduleI
   pease-ratio-decimals:
     status: available
     value: 4
     unit: count
-    evidence:
-      sources:
-        - p6c-mw-wi-irc2026
-        - wi-limited-workbook
-      vintage: "2026"
-      basis: derived
-      estimated: true
-      derivation: Carry forward Wisconsin's four-place retention ratio and separate interest and gifts entries
-        pending the 2026 supplemental worksheet.
+    evidence: *scheduleI
 wi-school-property-credit:
   owner-table:
     - fields: { from: { status: available, unit: USD/year, value: 1, evidence: &owner0 {"sources":["p4-mw-wi-instructions","p4-mw-wi-homestead"],"vintage":"2026","basis":"derived","estimated":true,"derivation":"Heat-in-rent fact absent: assume heat included, the conservative 20% eligible-rent share. Ordinary taxable private principal home, no service charges, veterans credit or public assistance. Annual bill/rent is a steady-state paid-amount proxy for school credit."} }, through-exclusive: { status: available, unit: USD/year, value: 25, evidence: *owner0 }, amount: { status: available, unit: USD/year, value: 2, evidence: *owner0 } }
