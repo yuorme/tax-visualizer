@@ -250,6 +250,113 @@
       "basis": 3000,
       "excluded": 0,
       "expected": 675
+    },
+    {
+      "id": "one-person form line 6 implies the exclusion",
+      "fees": [3000],
+      "adultFee": 0,
+      "count": 1,
+      "total": 3000,
+      "basis": 2000,
+      "earned": 25000,
+      "expected": 450
+    },
+    {
+      "id": "earned income limits the largest exclusion",
+      "fees": [1000],
+      "count": 2,
+      "total": 3000,
+      "basis": 2000,
+      "earned": 2000,
+      "expected": 225
+    },
+    {
+      "id": "disability pay counts as the spouse's earnings",
+      "joint": true,
+      "disability": 5000,
+      "fees": [3000],
+      "count": 2,
+      "total": 3000,
+      "basis": 3000,
+      "excluded": 0,
+      "expected": 675
+    },
+    {
+      "id": "line 6 of zero needs no student months",
+      "joint": true,
+      "student": true,
+      "fees": [3000],
+      "count": 2,
+      "total": 3000,
+      "basis": 0,
+      "expected": 0
+    },
+    {
+      "id": "filed earned income of zero needs no student months",
+      "joint": true,
+      "student": true,
+      "fees": [3000],
+      "count": 2,
+      "total": 3000,
+      "earned": 0,
+      "expected": 0
+    },
+    {
+      "id": "line 6 of zero, form leaves someone out",
+      "joint": true,
+      "student": true,
+      "fees": [3000],
+      "adultFee": 0,
+      "count": 1,
+      "total": 3000,
+      "basis": 0,
+      "expected": 0
+    },
+    {
+      "id": "line 6 of zero, incapable spouse on the claim",
+      "joint": true,
+      "incapableSpouse": true,
+      "fees": [3000],
+      "count": 3,
+      "total": 3000,
+      "basis": 0,
+      "expected": 0
+    },
+    {
+      "id": "line 6 of 60 stays within tolerance without student months",
+      "joint": true,
+      "student": true,
+      "spousePay": 1000,
+      "fees": [3000],
+      "count": 2,
+      "total": 3000,
+      "basis": 60,
+      "expected": 0
+    },
+    {
+      "id": "spouse pay covers line 6 without student months",
+      "joint": true,
+      "student": true,
+      "spousePay": 1000,
+      "fees": [3000],
+      "count": 2,
+      "total": 3000,
+      "basis": 1000,
+      "excluded": 0,
+      "expected": 225
+    },
+    {
+      "id": "a matched count still applies the child-only student minimum",
+      "joint": true,
+      "studentMonths": true,
+      "fees": [3000],
+      "adultFee": 0,
+      "count": 2,
+      "total": 3000,
+      "basis": 2500,
+      "earned": 2500,
+      "excluded": 0,
+      "expected": 282
     }
   ],
   "unresolved": [

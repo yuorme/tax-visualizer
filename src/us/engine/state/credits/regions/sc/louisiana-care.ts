@@ -1,4 +1,10 @@
-import { careEarnings, form2441, netCareExpense, section21Persons } from "../../../../federal/care.ts";
+import {
+  careEarnings,
+  careExpenseLimit,
+  form2441,
+  netCareExpense,
+  section21Persons,
+} from "../../../../federal/care.ts";
 import { type Fields, program } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
@@ -98,8 +104,8 @@ function childExpensesKnown(
   const own = decimalSum(...eligible.map(netCareExpense));
   // Line 6 above the filed total contradicts itself.
   if (total !== undefined && high > Math.round(total)) return false;
-  // Student or disability months and the monthly minimum are not checked against the filed lines,
-  // so neither spouse's actual pay may limit the children's share.
+  // Student or disability months and the monthly minimum are not checked against the filed lines.
+  // Each spouse's actual pay must cover the children's share, so earned income cannot limit it.
   if (input.workers.some(w => careEarnings(input.filingUnit, w) < Math.min(own, high))) return false;
   // Readiness follows the facility attended, so a young child with no recorded fees can still count.
   const paid = new Set(eligible.filter(p => netCareExpense(p)).map(p => p.personId));
@@ -171,12 +177,20 @@ function refundableBasis(env: CreditEnvironment, params: Fields) {
             "Reconcile the filed expenses for qualifying children. See https://github.com/yuorme/tax-visualizer/issues/669.",
           );
         // The children's share cannot exceed the most the filed lines allow for the whole claim.
-        const ceiling = roundProduct(high, section21Rate(env, worksheet));
+        const rate = section21Rate(env, worksheet);
+        const ceiling = roundProduct(high, rate);
         // An exclusion can leave the full two-person basis intact while reducing the
         // child-only ceiling. Reprice the named share at both possible exclusions.
         const childCredit = (excludedDependentCareBenefits: number) => {
           const filingUnit = { ...unit, dependentCare: { ...care, excludedDependentCareBenefits } };
-          return Math.min(ceiling, computedTentative({ ...env, input: { ...input, filingUnit } }, expenses));
+          // On a different count childExpensesKnown has ruled out an earned income limit,
+          // so missing student or disability months cannot matter.
+          return Math.min(
+            ceiling,
+            matched
+              ? computedTentative({ ...env, input: { ...input, filingUnit } }, expenses)
+              : roundProduct(careExpenseLimit(filingUnit, expenses, worksheet).expenseLimit, rate),
+          );
         };
         const credit = childCredit(excluded ?? 0);
         // A different recipient count needs the bound even without a filed total.

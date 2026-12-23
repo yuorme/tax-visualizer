@@ -16,9 +16,16 @@ interface Claim {
   secondStars?: number;
   /** The second dependent was born on January 1. */
   newYear?: boolean;
-  /** Joint filers where the second spouse has no pay; true records five student months. */
+  /** Joint filers where the second spouse has no pay unless `spousePay` says otherwise. */
   joint?: boolean;
+  spousePay?: number;
+  /** The second spouse is a full-time student; `studentMonths` also records five months. */
+  student?: boolean;
   studentMonths?: boolean;
+  /** The second spouse is incapable of self-care and listed on the claim with $0. */
+  incapableSpouse?: boolean;
+  /** The second spouse's taxable disability pay. */
+  disability?: number;
 }
 interface Filed extends Claim {
   id: string;
@@ -40,9 +47,10 @@ function persons(claim: Claim) {
     netExpenses,
     ...(claim.nonresident === i && { residenceTestMet: false }),
   }));
-  if (claim.adultFee === undefined) return children;
-  const adult = { personId: "parent", ageAtCare: 70, incapableOfSelfCare: true, residenceTestMet: true };
-  return [...children, { ...adult, netExpenses: claim.adultFee }];
+  const care = { incapableOfSelfCare: true, residenceTestMet: true };
+  const spouse = claim.incapableSpouse ? [{ personId: "adult-1", ageAtCare: 40, ...care, netExpenses: 0 }] : [];
+  if (claim.adultFee === undefined) return [...children, ...spouse];
+  return [...children, ...spouse, { personId: "parent", ageAtCare: 70, ...care, netExpenses: claim.adultFee }];
 }
 
 /** A filed return at $25,000, the top of the refundable band. */
@@ -55,6 +63,7 @@ function filed(claim: Filed) {
       status: claim.joint ? "married-filing-jointly" : "head-of-household",
       childAges: ages,
       income: 25000,
+      ...(claim.spousePay !== undefined && { wages: [25000, claim.spousePay] }),
       tax: 999,
       expected: {},
       net: 0,
@@ -66,8 +75,9 @@ function filed(claim: Filed) {
   if (claim.secondStars !== undefined) input.filingUnit.dependents[1].laCertifiedCareStars = claim.secondStars;
   if (claim.newYear) input.filingUnit.dependents[1].januaryFirstBirthday = true;
   input.filingUnit.dependentCare = { persons: persons(claim) };
+  if (claim.disability !== undefined) input.filingUnit.adults[1].disabilityLine1h = claim.disability;
+  if (claim.student || claim.studentMonths) input.filingUnit.adults[1].careFullTimeStudent = true;
   if (claim.studentMonths) {
-    input.filingUnit.adults[1].careFullTimeStudent = true;
     input.filingUnit.dependentCare.deemedEarningsMonths = [1, 2, 3, 4, 5].map(month => ({
       workerId: "adult-1",
       month,
