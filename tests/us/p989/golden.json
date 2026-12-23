@@ -86,6 +86,14 @@
     { "wages": [0, 14000], "filed": 17, "tax": 430, "minimum": 215, "maximum": 215 },
     { "wages": [0, 6000], "filed": 1, "tax": 184, "minimum": 184, "maximum": 184 }
   ],
+  "mixedJoint": [
+    { "wages": [6000, 7000], "tax": 399, "unknown": "gap", "independent": 215 },
+    { "wages": [6000, 0], "tax": 184, "unknown": 0, "independent": 0 }
+  ],
+  "petitions": {
+    "earners": { "wages": [6000, 7000], "refund": 18.88, "total": 1369.98 },
+    "premium": { "wages": [1000, 8000], "premium": 8000, "total": 169.16, "jointRefund": 24.275016 }
+  },
   "city": { "wages": 400, "pension": 80, "refund": 1.07889, "independent": 37.87, "dependent": 53.95 },
   "households": {
     "seniorOrBlind": { "wages": [3000], "pension": 1800, "state": 147, "total": 378.6 },

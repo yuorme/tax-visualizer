@@ -85,18 +85,24 @@ function paPetitionRange({ data, workers, filingUnit, jurisdictionInputs }: PaWa
     number(sp.params, joint ? "married-full-income-cap" : "unmarried-full-income-cap", "USD/year") +
     count * number(sp.params, "per-dependent-child", "USD/year") +
     number(sp.params, "partial-last-excess", "USD/year");
-  const pay = decimalSum(
-    ...workers.map(compensation),
-    ...filingUnit.adults.map(a => paRetirementCompensation(a, jurisdictionInputs)),
-  );
+  const payFor = (adults: FilingUnit["adults"]) =>
+    decimalSum(
+      ...workers.filter(w => adults.some(a => a.id === w.workerId)).map(compensation),
+      ...adults.map(a => paRetirementCompensation(a, jurisdictionInputs)),
+    );
+  const pay = payFor(filingUnit.adults);
+  // A dependent forces separate returns. Only the claimant's return can establish positive compensation.
+  const claimantPay = filingUnit.adults.some(federallyClaimable)
+    ? payFor(filingUnit.adults.filter(a => !federallyClaimable(a)))
+    : pay;
   const premiums = Math.round(decimalSum(...workers.map(w => w.section125Reduction)));
-  return { pay, confirmed: ceiling(confirmed) - premiums, possible: ceiling(possible) - premiums };
+  return { pay, claimantPay, confirmed: ceiling(confirmed) - premiums, possible: ceiling(possible) - premiums };
 }
 
 function paPetitionEligible(input: PaWages) {
-  const { pay, confirmed, possible } = paPetitionRange(input);
+  const { pay, claimantPay, confirmed, possible } = paPetitionRange(input);
   const taxable = Math.round(pay);
-  if (!taxable || taxable > possible) return false;
+  if (!Math.round(claimantPay) || taxable > possible) return false;
   return taxable <= confirmed ? true : "unknown";
 }
 
@@ -192,11 +198,11 @@ export function paPensionTrials(input: PaWages): PaTrial[] {
   const targets = new Set(unknown.map(a => a.annualQualifyingPension ?? 0));
   const city = jurisdictionInputs.cityEffectivePercentOfGross;
   if (city.status === "available" && city.origin === "Default" && input.workers.some(w => w.grossAnnualWages)) {
-    const { pay, confirmed, possible } = paPetitionRange(input);
+    const { pay, claimantPay, confirmed, possible } = paPetitionRange(input);
     // Adding whole dollars moves the rounded SP entry by the same amount.
     // Test the first positive entry even when the state credit rounds to zero.
     const taxable = Math.round(pay);
-    if (!taxable) targets.add(1);
+    if (!Math.round(claimantPay)) targets.add(1);
     for (const ceiling of [confirmed, possible]) {
       targets.add(ceiling - taxable);
       targets.add(ceiling - taxable + 1);

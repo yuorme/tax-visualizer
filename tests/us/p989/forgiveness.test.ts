@@ -204,6 +204,34 @@ test("PA withholds only when feasible allocations change the rounded joint award
   }
 });
 
+test("PA asks about a dependent's spouse only when the joint award can change", () => {
+  for (const { wages, tax, unknown, independent } of golden.mixedJoint) {
+    for (const i of [0, 1]) {
+      const fixture = { income: wages[0] + wages[1], wages: i ? wages.toReversed() : wages, status: joint, tax };
+      const price = (spouse: Adult) => award(fixture, i ? [spouse, dependent] : [dependent, spouse]);
+      assert.equal(price(ohioNo), unknown);
+      assert.equal(price({ claimableAsDependent: false }), independent);
+    }
+  }
+});
+
+test("Philadelphia tests the separate claimant's PA compensation and refunds only their wages", () => {
+  const { earners, premium } = golden.petitions;
+  for (const reverse of [false, true]) {
+    const order = <T>(values: T[]) => (reverse ? values.toReversed() : values);
+    const both = priced(order(earners.wages), order([dependent, {}]));
+    assert.equal(Number(both.refund?.amount?.toFixed(2)), -earners.refund);
+    assert.equal(Number(both.total?.toFixed(2)), earners.total);
+    const worker = { annualHealthPremium: premium.premium };
+    const zero = priced(order(premium.wages), order([dependent, worker]));
+    assert.equal(zero.refund, undefined);
+    assert.equal(Number(zero.total?.toFixed(2)), premium.total);
+    const pension: Adult = { ...worker, annualQualifyingPension: 1, paPension: "taxable", paLocalTaxablePension: 0 };
+    near(priced(order(premium.wages), order([dependent, pension])).refund?.amount, -golden.households.studentRefund);
+    near(priced(order(premium.wages), order([{}, worker])).refund?.amount, -premium.jointRefund);
+  }
+});
+
 test("Philadelphia withholds a small refund while federal dependency is open", () => {
   const { wages, pension, refund, independent, dependent: due } = golden.city;
   const price = (facts: Adult) =>
