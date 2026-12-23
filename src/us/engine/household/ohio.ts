@@ -36,7 +36,7 @@ function medicalBands(data: JurisdictionData, params: Fields, home: UsScenario["
   const { credits, schedule } = data.incomeTax;
   const magi: number[] = [];
   const taxable: number[] = [];
-  const city = home?.ohMunicipalBase;
+  const city = home?.ohMunicipalRatePercent === 0 ? undefined : home?.ohMunicipalBase;
   const cutoffs = group(params["municipal-agi-cutoffs"], "municipal-agi-cutoffs");
   if (city?.kind === "ohio-agi" && city.municipality)
     magi.push(number(cutoffs, city.municipality, "USD/year") - Math.round(city.deductionAddbacks) + 1);
@@ -265,13 +265,16 @@ export function priceOhioBounds(
             return;
         }
         const { federal, stateReturn } = result.incomeTax.value;
-        return bands.value ? `${bands.value(stateReturn.bases[0])}:${federal.netIncomeTax}` : federal.netIncomeTax;
+        const band = bands.value
+          ? `${bands.value(stateReturn.bases[0])}:${federal.netIncomeTax}`
+          : federal.netIncomeTax;
+        return { band, total: result.tax.netYearlyTax };
       };
       const ordinary = costs
         ? { withoutMedicareOrEmployerPlan: 0, longTermCare: 0, includedInOtherMedical: 0 }
         : unit.ohMedicalPremiums;
       if (birthday.size && trial(Math.round(pay / 2), ordinary) === undefined) return;
-      if (!checkRange(pay, wages => trial(wages, ordinary))) {
+      if (!checkRange(pay, wages => trial(wages, ordinary)?.band)) {
         // If the ordinary split already needs the election answer, keep the
         // priced local lines and ask only for that answer. Recheck on entry.
         if (range.material && facts.ohPriorRetirementBound && (unknownHistory || unknownCarry)) {
@@ -303,9 +306,17 @@ export function priceOhioBounds(
           includedInOtherMedical: Math.min(other.value, amount),
           federalEligibleLine1: eligible ? amount : 0,
         });
-        for (const wages of pay ? [0, pay] : [0]) {
-          if (!checkRange(Math.floor(maximumFullDeduction.value), amount => trial(wages, premium(amount)))) return;
-        }
+        // A different Ohio payment can move the federal table jump to a
+        // different birthday wage. Within a band, state and local taxes only
+        // fall, so equal zero-wage totals keep those payments fixed throughout.
+        const checkSplit = (amount: number) => {
+          const split = premium(amount);
+          const first = trial(0, split);
+          if (!first || !pay) return first?.band;
+          if (!checkRange(pay, wages => (wages ? trial(wages, split) : first)?.band)) return;
+          return `${first.band}:${first.total}`;
+        };
+        if (!checkRange(Math.floor(maximumFullDeduction.value), checkSplit)) return;
       }
     }
   }
