@@ -18,6 +18,18 @@ import {
 
 import { seniorReturn } from "./seniors.ts";
 
+/** Schedule A limit on one insured person's qualified long-term care premiums, by age at year end. */
+export function longTermCareLimit(
+  insured: FilingUnit["adults"][number] | FilingUnit["dependents"][number],
+  medical: Fields,
+) {
+  const tier = rows(medical["long-term-care-age-limits"], "long-term-care-age-limits").find(
+    row => !row["age-through"] || attainedAge(insured) <= number(row, "age-through", "years"),
+  );
+  if (!tier) throw new CoverageError("long-term-care-age-limits", "Missing Schedule A age limit");
+  return number(tier, "limit", "USD/year");
+}
+
 function excludedMedicalPremiums(unit: FilingUnit, medical: Fields): number {
   const premiums = unit.ohMedicalPremiums;
   if (!premiums) return 0;
@@ -44,11 +56,7 @@ function excludedMedicalPremiums(unit: FilingUnit, medical: Fields): number {
       "longTermCareInsuredId",
       "Identify the sole federally eligible insured; multiple insureds need separate limits (#666)",
     );
-  const tier = rows(medical["long-term-care-age-limits"], "long-term-care-age-limits").find(
-    row => !row["age-through"] || attainedAge(insured) <= number(row, "age-through", "years"),
-  );
-  if (!tier) throw new CoverageError("long-term-care-age-limits", "Missing Schedule A age limit");
-  const eligible = Math.min(premiums.federalEligibleLongTermCare, number(tier, "limit", "USD/year"));
+  const eligible = Math.min(premiums.federalEligibleLongTermCare, longTermCareLimit(insured, medical));
   return decimalSum(excludedHealth, premiums.longTermCare, -eligible);
 }
 

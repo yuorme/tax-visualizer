@@ -42,6 +42,8 @@ export function restoreUsScenario(input: unknown): UsScenario {
   )
     throw new TypeError("This editor cannot restore Maine or Illinois qualifying property payments");
   const scenario = parseScenario(input);
+  // Remove when #928 adds the rental question. Neither links nor device drafts may supply a hidden answer.
+  if (scenario.filingUnit.dcRental) throw new TypeError("This editor cannot restore DC rental answers");
   usScenarioHash(scenario);
   return scenario;
 }
