@@ -1,0 +1,331 @@
+Title: Tax Reform Code of 1971, sections 301 and 304 (72 P.S. 7301, 7304)
+URL: https://www.legis.state.pa.us/WU01/LI/LI/US/PDF/1971/0/0002..PDF
+Fetched: 2026-12-23
+SHA-256 of the original: ca429677dc5e4ae38c487d658a2c45ce37bd684506eb018067fbcd68972f80b5
+Publication date modified: 2026-07-06
+PDF pages: 112-113,115,127-128 of 634
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 112 of 634 ---
+
+(2) is required to make a return under section 6042 of the
+Internal Revenue Code of 1986 (Public Law 99-514, 26 U.S.C. §
+6042).
+The term shall not include a partnership or investment company.
+((b) amended June 22, 2001, P.L.353, No.23)
+(c) "Business" means an enterprise, activity, profession,
+vocation, trade, joint venture, commerce or any other
+undertaking of any nature when engaged in as commercial
+enterprise and conducted for profit or ordinarily conducted for
+profit, whether by an individual, partnership, Pennsylvania S
+corporation, association or other unincorporated entity. ((c)
+amended Dec. 23, 1983, P.L.370, No.90)
+(c.1) "Charitable trust" means a trust operated exclusively
+for religious, charitable, scientific, literary or educational
+purposes.
+(c.2) "Claimant" means a person who is subject to the tax
+imposed under this article, is not a dependent of another
+taxpayer for purposes of section 151 of the Internal Revenue
+Code of 1986 (Public Law 99-514, 26 U.S.C. § 151), but is
+entitled to claim against such tax the poverty tax provisions
+as provided by this act. ((c.2) amended May 7, 1997, P.L.85,
+No.7)
+(d) "Compensation" means and shall include salaries, wages,
+commissions, bonuses and incentive payments whether based on
+profits or otherwise, fees, tips and similar remuneration
+received for services rendered, whether directly or through an
+agent, and whether in cash or in property. The term
+"compensation" shall include any part of a distribution under
+a plan described in section 409A(d)(1) of the Internal Revenue
+Code of 1986 (Public Law 99-514, 26 U.S.C. § 409A(d)(1)), as
+amended, attributable to an elective deferral of income or the
+income on any elective deferral of income, whether paid or
+payable during employment or to a retired person upon or after
+retirement from service.
+The term "compensation" shall not mean or include: (i)
+periodic payments for sickness and disability other than regular
+wages received during a period of sickness or disability; or
+(ii) disability, retirement or other payments arising under
+workmen's compensation acts, occupational disease acts and
+similar legislation by any government; or (iii) payments
+commonly recognized as old age or retirement benefits paid to
+persons retired from service after reaching a specific age or
+after a stated period of employment; or (iv) payments commonly
+known as public assistance, or unemployment compensation
+payments by any governmental agency; or (v) payments to
+reimburse actual expenses; or (vi) payments made by employers
+or labor unions, including payments made pursuant to a cafeteria
+plan qualifying under section 125 of the Internal Revenue Code
+of 1986 (Public Law 99-514, 26 U.S.C. § 125), for employe
+benefit programs covering hospitalization, sickness, disability
+or death, supplemental unemployment benefits or strike benefits:
+Provided, That the program does not discriminate in favor of
+highly compensated individuals as to eligibility to participate,
+payments or program benefits; or (vii) any compensation received
+by United States servicemen serving in a combat zone; or (viii)
+payments received by a foster parent for in-home care of foster
+children from an agency of the Commonwealth or a political
+subdivision thereof or an organization exempt from Federal tax
+under section 501(c)(3) of the Internal Revenue Code of 1954
+which is licensed by the Commonwealth or a political subdivision
+thereof as a placement agency; or (ix) payments made by
+employers or labor unions for employe benefit programs covering
+
+--- PDF page 113 of 634 ---
+
+social security or retirement; or (x) personal use of an
+employer's owned or leased property or of employer-provided
+services.
+((d) amended July 7, 2005, P.L.149, No.40)
+(d.1) "Corporation," for purposes of applying the provisions
+of section 303(a) with respect to a "reorganization" as defined
+in that section, the term "corporation" shall include a business
+trust to which 15 Pa.C.S. Ch. 95 (relating to business trusts)
+applies, a common law business trust or a limited liability
+company that for Federal income tax purposes is taxable as a
+corporation or an investment company. ((d.1) amended May 7,
+1997, P.L.85, No.7)
+(d.2) "Corporate item" means an item, including income,
+gain or loss, deduction or credit determined at the Pennsylvania
+S corporation level, which is required to be taken into account
+for a Pennsylvania S corporation's taxable year. ((d.2) added
+July 9, 2013, P.L.270, No.52)
+(e) "Department" means the Department of Revenue of this
+Commonwealth.
+(e.1) "Dependent" means a child who is the dependent of a
+claimant for purposes of section 151 of the Internal Revenue
+Code of 1986 (Public Law 99-514, 26 U.S.C. § 151). ((e.1)
+amended May 7, 1997, P.L.85, No.7)
+(f) "Dividends" means any distribution in cash or property
+made by a corporation, association, business trust or investment
+company with respect to its stock out of accumulated earnings
+and profits or out of earnings and profits of the year in which
+such dividend is paid: Provided, however, That the term
+"dividends" shall not include:
+(i) a distribution of the stock of a corporation made by
+the corporation originally issuing same to its own stockholders
+if such distribution is not treated as personal income for
+Federal individual income tax purposes; or
+(ii) for taxable years beginning on or after January 1,
+1993, a distribution made by an investment company out of
+earnings and profits derived from interest that is statutorily
+free from State and local taxation under Article XXIX of this
+act or the act of August 31, 1971 (P.L.395, No.94), entitled
+"An act exempting from taxation for State and local purposes
+within the Commonwealth certain obligations, their transfer and
+the income therefrom (including any profits made on the sale
+thereof), issued by the Commonwealth, any public authority,
+commission, board or other agency created by the Commonwealth,
+any political subdivision of the Commonwealth or any public
+authority created by any such political subdivision," or the
+laws of the United States.
+((f) amended Dec. 3, 1993, P.L.473, No.68)
+(g) "Employe" means any individual from whose wages an
+employer is required under the Internal Revenue Code to withhold
+Federal income tax. ((g) amended Dec. 22, 1989, P.L.775, No.110)
+(h) "Employer" means an individual, partnership,
+association, corporation, governmental body or unit or agency,
+or any other entity who or that is required under the Internal
+Revenue Code to withhold Federal income tax from wages paid to
+an employe. ((h) amended Dec. 22, 1989, P.L.775, No.110)
+(i) "Fiduciary" means a guardian, trustee, executor,
+administrator, receiver, conservator or any person acting in
+any trust or similar capacity, whether domiciliary or ancillary.
+(i.1) "Health savings account" has the meaning given in
+section 223(d) of the Internal Revenue Code of 1986, as amended
+(Public Law 99-514, 26 U.S.C. § 223(d)). ((i.1) added Nov. 20,
+2006, P.L.1385, No.151)
+
+--- PDF page 115 of 634 ---
+
+evidence of indebtedness fails to state a price, the evidence
+of indebtedness will be valued at the fair market value of the
+property sold, less the value of other property or cash received
+in the same transaction. The installment sales method of
+reporting shall not be used for transactions the object of which
+is the lending of money or the rendering of services. ((l.1)
+added Dec. 23, 1983, P.L.370, No.90)
+(l.2) "Investment company" includes any incorporated or
+unincorporated enterprise registered with the Federal Securities
+and Exchange Commission under the Investment Company Act of
+1940 (54 Stat. 789, 15 U.S.C. § 80a-1 et seq.). ((l.2) added
+Dec. 3, 1993, P.L.473, No.68)
+(m) "Nonresident individual" means any individual who is
+not a resident of the Commonwealth.
+(n) "Nonresident estate or trust" means any estate or trust
+which is not a resident estate or trust. The term "nonresident
+estate or trust" shall not include charitable trusts or pension
+or profit sharing trusts.
+(n.0) "Partnership" means a domestic or foreign general
+partnership, joint venture, limited partnership, limited
+liability company, business trust or other unincorporated entity
+that for Federal income tax purposes is classified as a
+partnership. ((n.0) amended Apr. 23, 1998, P.L.239, No.45)
+(n.1) "Pennsylvania S corporation" means any small
+corporation as defined in section 301(s.2) which does not have
+a valid election under section 307 in effect. A qualified
+Subchapter S subsidiary owned by a Pennsylvania S corporation
+shall be treated as a Pennsylvania S corporation without regard
+to whether an election under section 307 has been made with
+respect to the subsidiary. ((n.1) amended July 6, 2006, P.L.319,
+No.67)
+(n.2) "Partnership item" means an item, including income,
+gain or loss, deduction or credit determined at the partnership
+level, which is required to be taken into account for a
+partnership's taxable year. ((n.2) added July 9, 2013, P.L.270,
+No.52)
+(o) "Person" means any individual, employer, association,
+fiduciary, partnership, corporation or other entity, estate or
+trust, resident or nonresident, and the plural as well as the
+singular number. For the purpose of determining eligibility for
+special tax provisions, the term "person" means a natural
+individual. ((o) amended July 13, 2016, P.L.526, No.84)
+(o.1) "Poverty" means an economic condition wherein the
+total amount of poverty income is insufficient to adequately
+provide the claimant, his spouse and dependent children with
+the necessities of life. ((o.1) added Mar. 13, 1974, P.L.179,
+No.32)
+(o.2) "Poverty income" means for the purpose of determining
+eligibility for special tax provisions all moneys or property
+(including interest, gains or income derived from obligations
+which are statutorily free from State or local taxation under
+any other act of the General Assembly of the Commonwealth of
+Pennsylvania or under the laws of the United States) received
+of whatever nature and from whatever source derived, but not
+including (i) periodic payments for sickness and disability
+other than regular wages received during a period of sickness
+or disability; or (ii) disability, retirement or other payments
+arising under workmen's compensation acts, occupational disease
+acts and similar legislation by any government; or (iii)
+payments commonly recognized as old age or retirement benefits
+paid to persons retired from service after reaching a specific
+age or after a stated period of employment; or (iv) payments
+
+--- PDF page 127 of 634 ---
+
+Compiler's Note: See section 24(2)(ii), (6), (7)(ii) and
+(8) of Act 40 of 2005, which amended subsection (a)(1)
+and (6), in the appendix to this act for special
+provisions relating to applicability.
+Compiler's Note: Section 20 of Act 45 of 1998, which added
+subsection (a), provided that for the purpose of
+implementing subsection (a)(3)(vii), the Department of
+Revenue shall promulgate regulations which are final-form
+regulations under the act of June 25, 1982 (P.L.633,
+No.181), known as the Regulatory Review Act, and which
+omit notice of proposed rulemaking under section 201 of
+the act of July 31, 1968 (P.L.796, No.240), referred to
+as the Commonwealth Documents Law. Regulations under
+section 20 shall be submitted to the Legislative
+Reference Bureau not later than November 24, 1998, for
+publication in the Pennsylvania Bulletin.
+Compiler's Note: Section 35 of Act 7 of 1997, which amended
+subsection (a), provided that it is the intent of the
+General Assembly that the amendment of section
+303(a)(3)(v) is to clarify existing law and shall not
+be construed to change existing law.
+Section 304. Special Tax Provisions for Poverty.--(a) The
+General Assembly, in recognition of the powers contained in
+section 2(b)(ii) of Article VIII of the Constitution of the
+Commonwealth of Pennsylvania which provides therein for the
+establishing as a class or classes of subjects of taxation the
+property or privileges of persons who, because of poverty are
+determined to be in need of special tax provisions hereby
+declares as its legislative intent and purpose to implement
+such power under such constitutional provision by establishing
+special tax provisions as hereinafter provided in this act.
+(b) The General Assembly having determined that there are
+persons within this Commonwealth whose incomes are such that
+imposition of a tax thereon would deprive them and their
+dependents of the bare necessities of life and having further
+determined that poverty is a relative concept inextricably
+joined with actual income and the number of people dependent
+upon such income deems it to be a matter of public policy to
+provide special tax provisions for that class of persons
+hereinafter designated to relieve their economic burden.
+(c) For the taxable year 1974 and each year thereafter any
+claimant who meets the following standards of eligibility
+established by this act as the test for poverty shall be deemed
+a separate class of subject of taxation, and, as such, shall
+be entitled to the benefit of the special provisions of this
+act.
+(d) Any claim for special tax provisions hereunder shall
+be determined in accordance with the following:
+(1) If the poverty income of the claimant during an entire
+taxable year is six thousand five hundred dollars ($6,500) or
+less, or, in the case of a married claimant, if the joint
+poverty income of the claimant and the claimant's spouse during
+an entire taxable year is thirteen thousand dollars ($13,000)
+or less, the claimant shall be entitled to a refund or
+forgiveness of any moneys which have been paid over to (or would
+except for the provisions of this act be payable to) the
+Commonwealth under the provisions of this article, with an
+additional income allowance of nine thousand five hundred
+dollars ($9,500) for each dependent of the claimant. For
+purposes of this subsection, a claimant shall not be considered
+to be married if:
+
+--- PDF page 128 of 634 ---
+
+(i) The claimant and the claimant's spouse file separate
+returns; and
+(ii) The claimant and the claimant's spouse live apart at
+all times during the last six months of the taxable year or are
+separated pursuant to a written separation agreement.
+(2) If the poverty income of the claimant during an entire
+taxable year does not exceed the poverty income limitations
+prescribed by clause (1) by more than the dollar category
+contained in subclauses (i), (ii), (iii), (iv), (v), (vi),
+(vii), (viii) or (ix) of this clause, the claimant shall be
+entitled to a refund or forgiveness based on the per centage
+prescribed in such subclauses of any moneys which have been
+paid over to (or would have been except for the provisions
+herein be payable to) the Commonwealth under this article:
+(i) Ninety per cent if not in excess of two hundred fifty
+dollars ($250).
+(ii) Eighty per cent if not in excess of five hundred
+dollars ($500).
+(iii) Seventy per cent if not in excess of seven hundred
+fifty dollars ($750).
+(iv) Sixty per cent if not in excess of one thousand dollars
+($1,000).
+(v) Fifty per cent if not in excess of one thousand two
+hundred fifty dollars ($1,250).
+(vi) Forty per cent if not in excess of one thousand five
+hundred dollars ($1,500).
+(vii) Thirty per cent if not in excess of one thousand seven
+hundred fifty dollars ($1,750).
+(viii) Twenty per cent if not in excess of two thousand
+dollars ($2,000).
+(ix) Ten per cent if not in excess of two thousand two
+hundred fifty dollars ($2,250).
+(3) If an individual has a taxable year of less than twelve
+months, the poverty income thereof shall be annualized in such
+manner as the department may prescribe.
+((d) amended Dec. 23, 2003, P.L.250, No.46)
+(304 amended Dec. 13, 1991, P.L.373, No.40)
+Compiler's Note: Section 33(5) of Act 46 of 2003, which
+amended subsection (d), provided that the amendment shall
+apply to taxable years beginning after December 31, 2003.
+Compiler's Note: Section 26(4)(ii) of Act 23 of 2001, which
+amended subsection (d)(1), provided that the amendment
+shall apply to taxable years beginning after December
+31, 2000.
+Compiler's Note: Section 19(3)(i) of Act 23 of 2000, which
+amended subsection (d)(1), provided that the amendment
+shall apply to taxable years beginning after December
+31, 1999.
+Compiler's Note: Section 32(5) of Act 4 of 1999, which
+amended subsection (d)(1), provided that the amendment
+shall apply to taxable years beginning after December
+31, 1998.
+Section 304.1. Alternative Special Tax Provision for Poverty
+Study.--(a) The General Assembly directs the Joint State
+Government Commission to conduct or provide for a comprehensive
+study to determine whether alternative forms of special tax
+provisions for poverty would be more beneficial to persons who,
+because of poverty, are determined to be in need of special tax
+provisions.
+(b) The study shall include a comparison between the special
+tax provisions for poverty set forth under section 304 and the

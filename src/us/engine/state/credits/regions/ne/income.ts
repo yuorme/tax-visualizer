@@ -1,7 +1,8 @@
+import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
 import type { WorkerWageBases } from "../../../../../contracts/stages.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
-import { roundProduct } from "../../../federal-deduction/rounding.ts";
-import { paRetirementCompensation } from "../../../local-income.ts";
+import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
+import { paDependents, paRetirementCompensation, paUnknownRelief } from "../../../local-income.ts";
 import {
   CoverageError,
   federalEitcCredit,
@@ -82,10 +83,42 @@ function paForgiveness(input: CreditInput, params: Fields, dependents: number): 
         (filedOnly ? Math.round(input.base.returnLines.paTaxableRetirement) : 0)
       : paEligibilityColumn(input, input.workers);
   const steps = Math.ceil(Math.max(0, eligibility - cap) / positive(params, "phaseout-step", "USD/year"));
-  return roundedPercentOf(
-    input.schedule.taxBeforeCredits,
-    Math.max(0, 100 - steps * number(params, "reduction-per-step", "percent")),
-  );
+  const percent = Math.max(0, 100 - steps * number(params, "reduction-per-step", "percent"));
+  return roundedPercentOf(paClaimantTax(input, percent), percent);
+}
+
+/** The return's tax less the share of anyone who is another taxpayer's dependent and so not a claimant. */
+function paClaimantTax(input: CreditInput, percent: number): number {
+  const tax = input.schedule.taxBeforeCredits;
+  const { known, unknown } = paDependents(input.filingUnit.adults.filter(a => input.base.adultIds.includes(a.id)));
+  if (!tax || !percent || !(known.length || unknown.length)) return tax;
+  const pay = (adults: typeof known) =>
+    adults.reduce(
+      (sum, a) =>
+        sum +
+        paCompensation(
+          input,
+          input.workers.filter(w => w.workerId === a.id),
+        ),
+      0,
+    );
+  const without = (adults: typeof known) => {
+    if (adults.length === input.base.adultIds.length) return 0;
+    const total = paCompensation(input, input.workers);
+    // A joint return can report retirement income without saying which spouse received it.
+    const unassigned = Math.max(0, total - pay(input.filingUnit.adults));
+    if (adults.length && roundShare(tax * unassigned, percent, total * 100) > materiality.annualTaxUsd)
+      throw new CoverageError("paPension", "Identify which spouse received the taxable retirement income (#909)");
+    return adults.length ? roundShare(tax, Math.max(0, total - pay(adults)), total) : tax;
+  };
+  const claimed = without(known);
+  const atStake = roundedPercentOf(claimed - without([...known, ...unknown]), percent);
+  if (atStake && Math.max(atStake, paUnknownRelief(input)) > materiality.annualTaxUsd)
+    throw new CoverageError(
+      "claimableAsDependent",
+      "Confirm federal dependency separately from the Ohio exemption (#664)",
+    );
+  return claimed;
 }
 
 export const incomeCredits: CreditRegistry = {
