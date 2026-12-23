@@ -1,5 +1,7 @@
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { acceptsRun, captures, parseTable, scoreCase, selected } from "../../../../../scripts/us/acceptance/compare.ts";
 import { type StateAssertions, stateAssertions } from "../../../../../scripts/us/acceptance/guard.ts";
 import { readEvidence } from "../../../../../scripts/us/acceptance/scope.ts";
@@ -110,6 +112,41 @@ if (process.argv.includes("--export-edits")) {
     for (const { id, scenario } of scenarios(state)) console.log(JSON.stringify({ id, scenario }));
 } else {
   const data = loadYear(2026);
+  const selfPath = fileURLToPath(import.meta.url);
+  const worksheetPath = fileURLToPath(new URL("./worksheet.py", import.meta.url));
+  const parseReplay = (output: string) =>
+    output
+      .trim()
+      .split("\n")
+      .map(line => {
+        const [id, value] = line.split(" ");
+        return [id, value] as const;
+      });
+
+  // Hand check on MI/single/renter/traditional-401k (MCL 206.510(1), RAB 2015-18, IRS Topic 424):
+  // $60,000 gross - $1,672 §125 - $10,000 traditional 401(k) = $48,328 resources.
+  // Rent credit = round(0.60 * (round(0.23 * $14,640) - round(0.032 * $48,328)))
+  //             = round(0.60 * ($3,367 - $1,546)) = round($1,092.60) = $1,093.
+  // Adding the $10,000 deferral back raises resources to $58,328 (floor $1,866),
+  // cutting the credit to round(0.60 * ($3,367 - $1,866)) = $901 (+$192.00 total, $10,013.5651 vs $9,821.5651).
+  test("MI/worksheet.py --edits matches edited expectations on every exported scenario", () => {
+    const exported = execFileSync(process.execPath, ["--import", "tsx", selfPath, "--export-edits"], {
+      encoding: "utf8",
+    });
+    const replayed = execFileSync("python3", ["-B", worksheetPath, "--edits"], {
+      encoding: "utf8",
+      input: exported,
+    });
+    const expected = states.flatMap(state =>
+      [...scenarios(state)].map(({ id, expected }) => {
+        assert.ok(typeof expected === "number", id);
+        return [id, expected.toFixed(4)] as const;
+      }),
+    );
+    assert.equal(expected.length, 116);
+    assert.deepEqual(parseReplay(replayed), expected);
+  });
+
   for (const state of states) {
     const index = data.jurisdictions.findIndex(c => c.jurisdiction === `US-${state}`);
     const column = data.jurisdictions[index];
@@ -135,6 +172,17 @@ if (process.argv.includes("--export-edits")) {
       assert.equal(changes.size, state === "MI" ? 4 : 5);
       const cases = assert.cases(codes, launch, data);
       assert.equal(cases.length, 30);
+      const replayedColumns = execFileSync("python3", ["-B", worksheetPath, "--columns"], {
+        encoding: "utf8",
+        input: `${cases.map(({ input, digest }) => JSON.stringify({ ...input, digest })).join("\n")}\n`,
+      });
+      assert.deepEqual(
+        parseReplay(replayedColumns),
+        cases.map(({ input: { profile, tenure } }) => [
+          [state, profile, tenure].join("/"),
+          movement[profile][state][tenure === "owner" ? 0 : 1].toFixed(4),
+        ]),
+      );
       for (const sample of cases) {
         const { profile, tenure, county, heatingClaim, homesteadReceipt } = sample.input;
         const id = [state, profile, tenure].join("/");
