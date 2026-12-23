@@ -21,17 +21,22 @@ const midwest = (table: string) => new Map([...readTable(table)].filter(([, row]
 const hands = midwest("hand");
 const oracle = midwest("policyengine");
 const statewide = readTable("midwest-policyengine");
-test("live Midwest acceptance clears the reviewed KS, MI, MN and NE cases and keeps the remaining gaps", () => {
+test("live Midwest acceptance clears the reviewed KS, MI, MN, NE and WI cases and keeps the remaining gaps", () => {
   const passes: Record<string, number> = {};
   for (const row of readTable("triage", "live").values()) {
     if (!midwestHandStates.has(row.state)) continue;
     passes[row.state] ??= 0;
     if (row.acceptance === "pass") {
-      if (row.outcome === "mismatch") assert.ok(["mi-medicare", "mn-marriage", "mn-itemized"].includes(row.finding));
+      if (row.outcome === "mismatch") {
+        if (row.state === "WI") {
+          assert.equal(row.profile, "mfj-high-itemizing");
+          assert.equal(row.finding, "wi-itemized");
+        } else assert.ok(["mi-medicare", "mn-marriage", "mn-itemized"].includes(row.finding));
+      }
       passes[row.state]++;
     }
   }
-  assert.deepEqual(passes, { IA: 30, IL: 30, IN: 30, KS: 30, MI: 30, MN: 30, MO: 30, ND: 30, NE: 30, OH: 14, WI: 28 });
+  assert.deepEqual(passes, { IA: 30, IL: 30, IN: 30, KS: 30, MI: 30, MN: 30, MO: 30, ND: 30, NE: 30, OH: 14, WI: 30 });
 });
 
 const idOf = ({ state, profile, tenure }: { state: string; profile: string; tenure: string }) =>

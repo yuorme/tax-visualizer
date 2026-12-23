@@ -1,18 +1,20 @@
 # Connecticut and Wisconsin launch comparisons for 2026
 
-**Connecticut publishes in [wave 2](p736.md#wave-2-evidence). Wisconsin still needs the net assessment on two edits.**
-[Issue #915](https://github.com/yuorme/tax-visualizer/issues/915) remains open.
+**Connecticut and Wisconsin publish.** Connecticut entered in [wave 2](p736.md#wave-2-evidence).
+[Wisconsin](p736.md#wisconsin-activation) follows the December 23 decision to accept only net bills on new entries.
 The [state test](../../../../tests/us/p736/states/CT/state.test.ts) runs the same
 [#889 selector](../../../../scripts/us/acceptance/batch.ts) on both states.
 
 | Preview | Complete | Pass | Raw PE mismatches | Largest absolute error, signed USD | Key | Other blockers |
 | --- | ---: | ---: | ---: | ---: | --- | ---: |
 | CT submitted | 30 | 30 | 4 | +3.0001 | `CT/mfj-senior-working/owner` | 0 |
-| WI scratch | 30 | 30 | 2 | −6.0370 | `WI/single-eitc/renter` | 2 |
+| WI submitted | 30 | 30 | 2 | −6.0370 | `WI/single-eitc/renter` | 0 |
 
 The [discovery test](../../../../tests/us/p736/batch.test.ts) requires zero other blockers
-in every submitted directory. The WI test therefore builds a temporary WI bundle and checks its
-digest. The ordinary selector still reports WI 28/30 without that bundle. Wisconsin remains withheld.
+for both states. The [WI bundle](../../../../tests/us/p736/states/WI/evidence.json) retains the
+digest from [the evidence review](https://github.com/yuorme/tax-visualizer/pull/997#issuecomment-7834477937),
+`72cdf462e0c5474f1ab8e3b26ad0ba62271c3046b7df9743e35016113d558205`.
+The original Midwest comparison still passes 28/30. Both mismatches remain in the raw control columns.
 The [prior CT review](https://github.com/yuorme/tax-visualizer/pull/878#issuecomment-7767984256)
 and [Midwest review](https://github.com/yuorme/tax-visualizer/pull/811#issuecomment-7670774037)
 cover the underlying controls. The [wave 2 review](https://github.com/yuorme/tax-visualizer/pull/997#issuecomment-7834477937) covers the four CT replacements.
@@ -32,7 +34,8 @@ the replacement sign separately on each of the six disputed keys. Each mutation 
 The [CT worksheet](../../../../tests/us/p736/states/CT/worksheet.py) adds 30 rows.
 The [Midwest worksheet](../../../../tests/us/p736/midwest_worksheet.py) reproduces all WI
 cells from the original [hand capture](../sources/p736-hand.csv). Only two WI rows gain a net
-tax column in scratch. The [shared reader](../../../../scripts/us/acceptance/worksheet.py)
+tax column in [the overlay](../../../../tests/us/p736/states/WI/hand.csv).
+The [shared reader](../../../../scripts/us/acceptance/worksheet.py)
 rebuilds the following 2026 estimates under [#736](https://github.com/yuorme/tax-visualizer/issues/736).
 
 - Subtract the higher earner's [KFF contribution](../sources/p4-fed-kff.txt) of $1,672 single
@@ -175,7 +178,7 @@ on the joint $6,934.94 column bill. All changes agree within a cent, and adding 
 residual to the signed home difference stays within $15.
 
 The editor check reconstructs each offered [scenario](../../../../data/us/2026/publication/profiles.yaml#L85).
-All 58 CT and 56 priced WI totals agree within a cent. The [federal table](../sources/p672-tax-table.txt)
+All 58 CT and 56 offered WI totals agree within a cent. The [federal table](../sources/p672-tax-table.txt)
 uses $50 midpoints in the 12% bracket after the larger of standard plus eligible gifts or
 Schedule A with medical and gift floors, mortgage interest and the better SALT election.
 The joint traditional edit gets a [$400 saver credit](../sources/p4-fed-irs-savers.txt)
@@ -190,15 +193,16 @@ from payment. At $6,000 net the single and joint totals are $17,938.58 and $19,5
 WI and $18,517.74 and $20,587.13 CT. The CT gross edits match. On each WI gross edit,
 two Colburn district credits alone differ by $59.14, while both returns use standard
 deductions and the school cap. The signed range exceeds $15. A payment cannot resolve
-the ledger. Both `annualPropertyBill` and `property` stay blocked for these two owners
-under [#794](https://github.com/yuorme/tax-visualizer/issues/794). The
-[statewide check](p794-wi.md) puts the range at $436 and lists the entry form and
-[profile changes](p794-wi.md#clearing-the-blockers) needed before submitting WI.
+the ledger. The [statewide check](p794-wi.md) puts the range at $436. Both `annualPropertyBill`
+and `property` stay blocked for these two owners on saved gross entries. The
+[net-bill editor](p794-wi.md#clearing-the-blockers) removes just these two edits from publication.
+The four personal senior-owner comparison gaps for a missing Wisconsin bill remain under
+[#794](https://github.com/yuorme/tax-visualizer/issues/794). The launch comparisons use the stated senior parcel.
 
 ## Offline reproduction
 
-The state test prints both preview summaries and verifies both digests. The WI exceptions
-command prints nothing. No edits to publication files or shared captures are required.
+The state test prints both preview summaries and verifies both digests. The WI worksheet
+exceptions command prints nothing. The selector reports the two reviewed PE differences.
 
 ```sh
 fnm exec --using=26 npm ci
@@ -209,5 +213,7 @@ fnm exec --using=26 node --import tsx "$acc/export.ts" CT WI > "$scratch/input"
 python3.12 -B "$acc/worksheet.py" CT < "$scratch/input" > "$scratch/ct.csv"
 cmp "$ct/hand.csv" "$scratch/ct.csv"
 python3.12 -B "$acc/worksheet.py" WI --exceptions docs/verification/2026/sources/p736-hand.csv < "$scratch/input"
+fnm exec --using=26 node --import tsx "$acc/batch.ts" --exceptions WI
 fnm exec --using=26 node --import tsx --test tests/us/p736/batch.test.ts "$ct/state.test.ts"
+fnm exec --using=26 npm run verify:publication
 ```

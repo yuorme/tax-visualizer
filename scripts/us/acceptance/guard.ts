@@ -101,7 +101,7 @@ export function guardInput({ input, digest }: Pick<Sample, "input" | "digest">, 
 }
 
 // Use the very objects consumed by the state test, including tests that build
-// their own tables. WI is a comparison control with no staged submission.
+// their own tables.
 function guardedCases(...args: Parameters<typeof launchCases>) {
   const cases = [...launchCases(...args)];
   for (const sample of cases) {
@@ -331,6 +331,7 @@ function liveValue({ input, result, defaultResult }: Sample, field: string, char
       return federal.additionalLines.dependentCareCredit;
     case "review-az-care":
     case "review-mn-net":
+    case "review-wi-net":
       return tax.lines.find(l => l.id === "state-income")?.amount;
     case "or-net":
     case "default-or-net":
@@ -464,7 +465,7 @@ export function stateAssertions(state: string): StateAssertions {
   }
   // Some state files cover a second submission. LA's standalone file only
   // exercises alternate care claims. MS checks all 30 LA launch households.
-  const partners: Record<string, string> = { AL: "AR", DE: "KY", MI: "MN", MS: "LA" };
+  const partners: Record<string, string> = { AL: "AR", CT: "WI", DE: "KY", MI: "MN", MS: "LA" };
   const required = state === "LA" ? [] : partners[state] ? [state, partners[state]] : [state];
   const runs = new Map<string, ReturnType<typeof homeChecks>>();
   function bind(code: string, run: ReturnType<typeof homeChecks>) {
@@ -485,8 +486,7 @@ export function stateAssertions(state: string): StateAssertions {
     cases(...args) {
       const cases = guardedCases(...args);
       const code = cases[0].input.state;
-      // WI is a temporary control in CT, without a committed submission.
-      if (code !== "WI") bind(code, homeChecks(code, cases));
+      bind(code, homeChecks(code, cases));
       return cases;
     },
     preview(ctx) {
