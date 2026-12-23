@@ -121,8 +121,41 @@ if (process.argv.includes("--export-edits")) {
       near("federal-taxable", federal.taxableIncome);
       near("federal-eic", federal.earnedIncomeCredit);
       assert.deepEqual(stateTaxes[0].refundableCredits, [], id);
-      for (const id of ["county-income", "city-income"])
-        near(id, tax.lines.find(l => l.id === id)?.amount ?? undefined);
+      const local = (line: string) => {
+        const found = tax.lines.filter(l => l.id === line);
+        assert.equal(found.length, 1, `${id}/${line}`);
+        const { amount } = found[0];
+        assert.ok(typeof amount === "number", `${id}/${line}`);
+        return amount;
+      };
+      const school = local("county-income");
+      const city = local("city-income");
+      near("county-income", school);
+      near("city-income", city);
+      const refund = tax.lines.reduce((n, l) => n - (l.category === "refundable-credit" ? (l.amount ?? NaN) : 0), 0);
+      // The app prices only the two net lines. Up to three cells rounded to four places can differ by 0.00015.
+      const reconciles = (row: Row) => {
+        const cell = (field: string) => {
+          assert.match(row[field], /^-?\d+\.\d{4}$/, `${id}/${field}`);
+          return Number(row[field]);
+        };
+        return (
+          assert.within(cell("oh-school-levy") - cell("oh-school-senior"), school, 0.0002) &&
+          assert.within(cell("oh-city-home") + cell("oh-city-work") - cell("oh-city-credit"), city, 0.0002) &&
+          assert.within(cell("default-local-refund"), refund, 0.0001)
+        );
+      };
+      assert.ok(reconciles(sheet), `${id} local parts`);
+      for (const field of [
+        "oh-school-levy",
+        "oh-school-senior",
+        "oh-city-home",
+        "oh-city-work",
+        "oh-city-credit",
+        "default-local-refund",
+      ])
+        for (const step of [25, -25])
+          assert.ok(!reconciles({ ...sheet, [field]: (Number(sheet[field]) + step).toFixed(4) }), `${id}/${field}`);
 
       for (const neighbour of ["ND", "NY"] as const) {
         const other = data.jurisdictions.find(c => c.jurisdiction === `US-${neighbour}`);

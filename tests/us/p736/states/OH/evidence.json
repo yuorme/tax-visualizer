@@ -218,6 +218,11 @@
       "line": "$150,000, line 8 rate .35"
     },
     {
+      "fields": ["federal-care", "federal-income", "oh-dependent-care"],
+      "file": "p4-fed-irs-2441-draft-instructions.txt",
+      "line": "33,000 – 35,000 .40"
+    },
+    {
       "fields": ["oh-agi"],
       "file": "p633-oh-medical-law.txt",
       "line": "Benefits under Title II of the Social Security Act"

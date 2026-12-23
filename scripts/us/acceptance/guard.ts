@@ -420,7 +420,7 @@ const requiredCoverage: Record<string, Record<string, number>> = {
     equal: 690,
     exact: 453,
   },
-  OH: { "<0.0001": 330, "<0.01": 118, deep: 34, equal: 390, exact: 2 },
+  OH: { "<0.0001": 420, "<0.0002": 660, "<0.01": 118, deep: 34, equal: 390, exact: 62 },
   OR: { "<0.0001": 28, "<0.01": 369, "<0.02": 30, "<=15": 270, deep: 34, equal: 922, exact: 820 },
   RI: { "<0.01": 244, "<1": 90, "<2": 30, "<=15": 30, deep: 30, equal: 90, exact: 92 },
   SC: { equal: 93, exact: 121 },
