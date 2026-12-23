@@ -1,0 +1,233 @@
+Title: Wis. Stat. 71.07(9), school property tax credit
+URL: https://docs.legis.wisconsin.gov/statutes/statutes/71/i/07/9
+Fetched: 2026-12-22
+SHA-256 of the original: 2a01dc0ae09b99474e4540829398ca1a88d06d788b4d864880b9f4409f9b4e5a
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Skip navigation [image: Wisconsin State Legislature]
+
+- Home
+- Documents
+- Senate
+- Assembly
+- Committees
+- Service Agencies
+
+- Docs
+- Options
+- Help
+- [image: PDF]
+- [image: Feed for /statutes/statutes/71]
+
+- 2025 Biennium
+- Statutes
+- Admin. Rules
+- Indices
+- Miscellaneous
+- Archives
+
+- Home
+
+- Bill, Rule, and Appointment Histories
+- Senators
+- Representatives
+- Committees
+- Text of Introduced Proposals
+- Amendment Text
+- Acts
+- Veto Messages
+- Enrolled Bills
+- Votes
+- Assembly and Senate Floor Calendars
+- Schedule of Committee Activities
+- Assembly and Senate Journals
+- Committee Records (ROCPs)
+- Legislative Rules
+- All Session-Related Documents
+
+- Subject Index to Acts
+- Subject Index to Legislation
+- Subject Index to Journals
+- Author Index to Legislation
+- Subject Index to Clearinghouse Rules
+- Miscellaneous Budget Documents
+
+- Executive Orders
+- Rulings of the Chair
+- Wisconsin Supreme Court Rules
+- Opinions of the Attorney General
+- Town Law Forms
+
+- Law
+- Districts
+- Session
+- Drafting Files
+
+- Feeds
+- Preferences
+- Show tree
+- Hide tree
+- Feedback
+- Help
+
+- Home
+
+- Senate Home
+- Senators
+- Committees
+- Session
+- Chief Clerk
+- Sergeant at Arms
+- Civics Education
+- Human Resources
+
+- Assembly Home
+- Representatives
+- Committees
+- Session
+- Chief Clerk
+- Sergeant at Arms
+- Human Resources
+
+- Schedule
+- Joint
+- Senate
+- Assembly
+- Study
+
+- Legislative Audit Bureau
+- Legislative Council
+- Legislative Fiscal Bureau
+- Legislative Human Resources Office
+- Legislative Reference Bureau
+- Legislative Technology Services Bureau
+
+- Menu
+- »Statutes Related
+- »Statutes
+- »Chapter 71
+
+Up
+Up
+71.07(8t)(d)1.1. Section 71.28 (4) (e), (g), and (h), as it applies to the credit under s. 71.28 (4), applies to the credit under this subsection, including credits transferred under par. (e).
+71.07(8t)(d)2.2. If a credit computed under this subsection is not entirely offset against Wisconsin income or franchise taxes otherwise due, the unused balance may be carried forward and credited against Wisconsin income or franchise taxes otherwise due for the following 5 taxable years to the extent not offset by these taxes otherwise due in all intervening years between the year in which the expenditure was made and the year in which the carry-forward credit is claimed.
+71.07(8t)(e)(e) Transfer.
+71.07(8t)(e)1.1. Any person may sell or otherwise transfer a credit claimed under par. (b), in whole or in part, to another person who is subject to the taxes imposed under s. 71.02, 71.23, or 71.43, if the person notifies the department of the transfer, and submits with the notification a copy of the transfer documents, and the department approves the transfer. The transferor may file a claim for a credit under par. (b) on a form prescribed by the department at the time of the transfer request. Subject to subd. 2. b., the transferee may first use the credit to offset tax in the taxable year of the transferor in which the transfer occurs, and may use the credit only to offset tax in taxable years otherwise allowed to be claimed and carried forward by the original claimant.
+71.07(8t)(e)2.2.
+71.07(8t)(e)2.a.a. If a person’s certification under s. 238.309 (2) (a) is revoked by the Wisconsin Economic Development Corporation and the person used the certification to claim a credit under this subsection and transferred the credit under subd. 1., the person shall add to the person’s liability for taxes imposed under s. 71.02 the total amount of the credits that were credited against Wisconsin income or franchise taxes by the person or by any person to whom the credits were transferred.
+71.07(8t)(e)2.b.b. If a person’s certification under s. 238.309 (2) (a) is revoked by the Wisconsin Economic Development Corporation and the person used the certification to claim a credit under this subsection and transferred the credit under subd. 1., the transferee may not use the credit to offset Wisconsin income or franchise taxes.
+71.07(8v)(8v) Rail infrastructure maintenance credit.
+71.07(8v)(a)(a) Definitions. In this subsection:
+71.07(8v)(a)1.1. “Claimant” means a person certified to receive tax benefits under s. 238.309 (2) (b).
+71.07(8v)(a)2.2. “Qualified short line railroad maintenance expenditures” means all of the following:
+71.07(8v)(a)2.a.a. Gross expenditures for railroad infrastructure rehabilitation or maintenance improvements located in this state, including rail, tie plates, joint bars, fasteners, switches, ballast, subgrade, roadbed, industrial leads, sidings, signs, safety barriers, crossing signals and gates, and related track structures.
+71.07(8v)(a)2.b.b. Gross expenditures for 3rd-party labor related to expenditures described in subd. 2. a.
+71.07(8v)(a)2.c.c. Gross expenditures for wages paid to employees in positions directly related to maintenance activities for expenditures described in subd. 2. a.
+71.07(8v)(b)(b) Filing claims. For taxable years beginning after December 31, 2025, and before January 1, 2031, and subject to the limitations provided in this subsection, a claimant may claim as a credit against the tax imposed under s. 71.02, up to the amount of those taxes, an amount equal to 50 percent of the qualified short line railroad maintenance expenditures made by the claimant during the taxable year to which the claim relates.
+71.07(8v)(c)(c) Limitations.
+71.07(8v)(c)1.1. No credit may be claimed under this subsection for any qualified short line railroad maintenance expenditures that are used to claim a tax credit under federal law or that are funded by a federal or state grant.
+71.07(8v)(c)2.2. No claimant may use an expenditure to claim both a credit under this subsection and a credit under sub. (8t).
+71.07(8v)(c)3.3. The total amount of the credits under this subsection and ss. 71.28 (8v) and 71.47 (8v) for a claimant for a taxable year may not exceed an amount equal to $5,000 multiplied by the number of miles of railroad track owned or leased by the claimant in this state on December 31 of the taxable year to which the claim applies.
+71.07(8v)(c)4.4. No credit may be allowed under this subsection unless the claimant submits an application under s. 238.309 and includes with the claimant’s return a copy of the claimant’s verification under s. 238.309.
+71.07(8v)(c)5.5. Partnerships, tax-option corporations, and limited liability companies may not claim a credit under this subsection, but the eligibility for, and the amount of, the credit are based on their expenditures made under par. (b). A partnership, tax-option corporation, or limited liability company shall compute the amount of the credit that each of its partners, shareholders, or members may claim and shall provide that information to each of them. Partners of a partnership, shareholders of tax-option corporations, and members of limited liability companies may claim the credit in proportion to their ownership interest.
+71.07(8v)(d)(d) Administration.
+71.07(8v)(d)1.1. Section 71.28 (4) (e), (g), and (h), as it applies to the credit under s. 71.28 (4), applies to the credit under this subsection, including credits transferred under par. (e).
+71.07(8v)(d)2.2. If a credit computed under this subsection is not entirely offset against Wisconsin income or franchise taxes otherwise due, the unused balance may be carried forward and credited against Wisconsin income or franchise taxes otherwise due for the following 5 taxable years to the extent not offset by these taxes otherwise due in all intervening years between the year in which the expenditure was made and the year in which the carry-forward credit is claimed.
+71.07(8v)(e)(e) Transfer.
+71.07(8v)(e)1.1. Any person may sell or otherwise transfer a credit claimed under par. (b), in whole or in part, to another person who is subject to the taxes imposed under s. 71.02, 71.23, or 71.43, if the person notifies the department of the transfer, and submits with the notification a copy of the transfer documents, and the department approves the transfer. The transferor may file a claim for a credit under par. (b) on a form prescribed by the department at the time of the transfer request. Subject to subd. 2. b., the transferee may first use the credit to offset tax in the taxable year of the transferor in which the transfer occurs, and may use the credit only to offset tax in taxable years otherwise allowed to be claimed and carried forward by the original claimant.
+71.07(8v)(e)2.2.
+71.07(8v)(e)2.a.a. If a person’s certification under s. 238.309 (2) (b) is revoked by the Wisconsin Economic Development Corporation and the person used the certification to claim a credit under this subsection and transferred the credit under subd. 1., the person shall add to the person’s liability for taxes imposed under s. 71.02 the total amount of the credits that were credited against Wisconsin income or franchise taxes by the person or by any person to whom the credits were transferred.
+71.07(8v)(e)2.b.b. If a person’s certification under s. 238.309 (2) (b) is revoked by the Wisconsin Economic Development Corporation and the person used the certification to claim a credit under this subsection and transferred the credit under subd. 1., the transferee may not use the credit to offset Wisconsin income or franchise taxes.
+71.07(9)(9) School property tax credit.
+71.07(9)(a)(a) In this subsection:
+71.07(9)(a)1.1. “Claimant” means a natural person who files a claim or on whose behalf a claim is filed under this subsection but does not include an estate, fiduciary or trust.
+71.07(9)(a)2.2. “Principal dwelling” means any dwelling, whether owned or rented, and the land surrounding it that is reasonably necessary for use of the dwelling as a primary dwelling of the claimant and may include a part of a multidwelling or multipurpose building and a part of the land upon which it is built that is used as the claimant’s primary dwelling.
+71.07(9)(a)3.3. “Property taxes” means real property taxes, exclusive of special assessments, delinquent interest and charges for service, paid by a claimant on the claimant’s principal dwelling during the taxable year for which credit under this subsection is claimed, less any property taxes paid which are properly includable as a trade or business expense under section 162 of the Internal Revenue Code. If the principal dwelling on which the taxes were paid is owned by 2 or more persons or entities as joint tenants or tenants in common or is owned by spouses as marital property, “property taxes” is that part of property taxes paid that reflects the ownership percentage of the claimant. If the principal dwelling is sold during the taxable year the “property taxes” for the seller and buyer shall be the amount of the tax prorated to each in the closing agreement pertaining to the sale or, if not so provided for in the closing agreement, the tax shall be prorated between the seller and buyer in proportion to months of their respective ownership. “Property taxes” includes monthly municipal permit fees in respect to a principal dwelling collected under s. 66.0435 (3) (c).
+71.07(9)(a)4.4. “Rent constituting property taxes” means 25 percent of rent if heat is not included, or 20 percent of rent if heat is included, paid during the taxable year for which credit is claimed under this subsection, at arm’s length, for the use of a principal dwelling and contiguous land, excluding any payment for domestic, food, medical or other services which are unrelated to use of the dwelling as housing, less any rent paid that is properly includable as a trade or business expense under the internal revenue code. “Rent” includes space rental paid to a landlord for parking a mobile home or manufactured home. Rent shall be apportioned among the occupants of a principal dwelling according to their respective contribution to the total amount of rent paid. “Rent” does not include rent paid for the use of housing which was exempt from property taxation, except housing for which payments in lieu of taxes were made under s. 66.1201 (22).
+71.07(9)(b)(b) For taxable years beginning after December 31, 1999, subject to the limitations under this subsection a claimant may claim as a credit against, but not to exceed the amount of, taxes under s. 71.02, 12 percent of the first $2,500 of property taxes or rent constituting property taxes, or 12 percent of the first $1,250 of property taxes or rent constituting property taxes of a married person filing separately.
+71.07(9)(c)(c) For an unmarried person or a married person filing a separate return who is a part-year resident of this state, the credit under this subsection is limited to that fraction of the amount determined under this subsection that Wisconsin adjusted gross income is of federal adjusted gross income. No credit is allowed under this subsection for unmarried persons or married persons filing separate returns who are nonresidents of this state. If one spouse is not domiciled in this state during the entire taxable year, the credit on a joint return is determined by multiplying the school property tax credit that would be available to them if both spouses were domiciled in this state during the entire taxable year by a fraction the numerator of which is their joint Wisconsin adjusted gross income and the denominator of which is their joint federal adjusted gross income. No credit is allowed under this subsection on a joint return if both spouses are nonresidents of this state.
+71.07(9)(d)(d) No credit may be allowed under this subsection unless it is claimed within the period specified in s. 71.75 (2).
+71.07(9)(e)(e) In any case in which a principal dwelling is rented by a person from another person under circumstances deemed by the department of revenue to be not at arm’s length, the department may determine rent at arm’s length, and, for purposes of this subsection, such determination shall be final.
+71.07(9)(f)(f) The department of revenue, on its forms and instructions, shall refer to the credit under this subsection as the school property tax credit.
+71.07(9e)(9e) Earned income tax credit.
+71.07(9e)(aj)(aj) For taxable years beginning after December 31, 2010, an individual may credit against the tax imposed under s. 71.02 an amount equal to one of the following percentages of the federal basic earned income credit for which the person is eligible for the taxable year under section 32 of the Internal Revenue Code:
+71.07(9e)(aj)1.1. If the person has one qualifying child who has the same principal place of abode as the person, 4 percent.
+71.07(9e)(aj)2.2. If the person has 2 qualifying children who have the same principal place of abode as the person, 11 percent.
+71.07(9e)(aj)3.3. If the person has 3 or more qualifying children who have the same principal place of abode as the person, 34 percent.
+71.07(9e)(b)(b) No credit may be allowed under this subsection to married persons, except married persons living apart who are treated as single under section 7703 (b) of the internal revenue code, if the husband and wife report their income on separate income tax returns for the taxable year.
+71.07(9e)(c)(c) Part-year residents and nonresidents of this state are not eligible for the credit under this subsection.
+71.07(9e)(d)(d) The department of revenue may enforce the credit under this subsection and may take any action, conduct any proceeding and proceed as it is authorized in respect to taxes under this chapter. The income tax provisions in this chapter relating to assessments, refunds, appeals, collection, interest and penalties apply to the credit under this subsection.
+71.07(9e)(e)(e) No credit may be allowed under this subsection unless it is claimed within the time period under s. 71.75 (2).
+71.07(9e)(f)(f) Except as provided in s. 71.80 (3) and (3m), if the allowable amount of the claim under this subsection exceeds the taxes otherwise due under this chapter or no taxes are due under this chapter, the amount of the claim not used to offset taxes due shall be certified by the department of revenue to the department of administration for payment by check, share draft or other draft drawn from the appropriation under s. 20.835 (2) (f) or (kf).
+71.07(9g)(9g) Additional child and dependent care tax credit.
+71.07(9g)(a)(a) Definitions. In this subsection:
+71.07(9g)(a)1.1. “Claimant” means an individual who is eligible for and claims the federal child and dependent care tax credit for the taxable year to which the claim under this subsection relates.
+71.07(9g)(a)2.2. “Federal child and dependent care tax credit” means the tax credit under section 21 of the Internal Revenue Code.
+71.07(9g)(b)(b) Filing claims.
+71.07(9g)(b)1.1. For taxable years beginning after December 31, 2021, and before January 1, 2024, and subject to the limitations provided in this subsection, a claimant may claim as a credit against the tax imposed under s. 71.02, up to the amount of those taxes, an amount equal to 50 percent of the federal child and dependent care tax credit claimed by the claimant on his or her federal income tax return for the taxable year to which the claim under this subsection relates.
+71.07(9g)(b)2.2. For taxable years beginning after December 31, 2023, and subject to the limitations provided in this subsection, a claimant may claim as a credit against the tax imposed under s. 71.02, up to the amount of those taxes, an amount equal to 100 percent of the federal child and dependent care tax credit that the claimant may claim on his or her federal income tax return for the taxable year to which the claim under this subsection relates using the expense limitation under par. (c) 5. rather than the expense limitation under 26 USC 21 (c).
+71.07(9g)(c)(c) Limitations.
+71.07(9g)(c)1.1. No credit may be allowed under this subsection unless it is claimed within the period under s. 71.75 (2).
+71.07(9g)(c)2.2. No credit may be allowed under this subsection for a taxable year covering a period of less than 12 months, except for a taxable year closed by reason of the death of the claimant.
+71.07(9g)(c)3.3. The credit under this subsection cannot be claimed by a part-year resident or a nonresident of this state.
+71.07(9g)(c)4.4. A claimant who claims the credit under this subsection is subject to the special rules in 26 USC 21 (e) (2) and (4).
+71.07(9g)(c)5.5. Notwithstanding 26 USC 21 (c), for taxable years beginning after December 31, 2023, the maximum allowable expenses to determine the amount of the credit under par. (b) 2. is $10,000 for one qualifying individual, as defined in 26 USC 21 (b), and $20,000 for 2 or more qualifying individuals, as defined in 26 USC 21 (b).
+71.07(9g)(d)(d) Administration. Subsection (9e) (d), to the extent that it applies to the credit under that subsection, applies to the credit under this subsection.
+71.07(9m)(9m) Supplement to federal historic rehabilitation credit.
+71.07(9m)(a)(a)
+71.07(9m)(a)2m.2m. For taxable years beginning after December 31, 2013, and before January 1, 2026, any person may claim as a credit against taxes otherwise due under s. 71.02, up to the amount of those taxes, an amount equal to 20 percent of the costs of qualified rehabilitation expenditures, as defined in section 47 (c) (2) of the Internal Revenue Code, for certified historic structures on property located in this state, if the cost of the person’s qualified rehabilitation expenditures is at least $50,000 and the rehabilitated property is placed in service after December 31, 2013, and before January 1, 2026.
+71.07(9m)(a)3.3. For taxable years beginning after December 31, 2013, and before January 1, 2026, any person may claim as a credit against taxes otherwise due under s. 71.02, up to the amount of those taxes, an amount equal to 20 percent of the costs of qualified rehabilitation expenditures, as defined in section 47 (c) (2) of the Internal Revenue Code, for qualified rehabilitated buildings, as defined in section 47 (c) (1) of the Internal Revenue Code, on property located in this state, if the cost of the person’s qualified rehabilitation expenditures is at least $50,000 and the rehabilitated property is placed in service after December 31, 2013, and before January 1, 2026, and regardless of whether the rehabilitated property is used for multiple or revenue-producing purposes. No credit may be claimed under this subdivision for property listed as a contributing building in the state register of historic places or in the national register of historic places and no credit may be claimed under this subdivision for nonhistoric, nonresidential property converted into housing if the property has been previously used for housing.
+Effective date noteNOTE: Subd. 3. is repealed eff. 1-1-40 by 2025 Wis. Act 118.
+71.07(9m)(a)4.4.
+71.07(9m)(a)4.a.a. For taxable years beginning after December 31, 2025, any person may claim as a credit against taxes otherwise due under s. 71.02, up to the amount of those taxes, an amount equal to 20 percent of the qualified rehabilitation expenditures for a qualified rehabilitated building located in this state and placed in service after December 31, 2025.
+71.07(9m)(a)4.b.b. For purposes of this subdivision, “qualified rehabilitated building” has the meaning given in section 47 (c) (1) of the Internal Revenue Code, except that a building shall be treated as having been substantially rehabilitated under section 47 (c) (1) (B) (i) of the Internal Revenue Code only if the qualified rehabilitation expenditures during the 24-month period selected by the taxpayer, at the time and in the manner prescribed by federal regulations, and ending with or within the taxable year are at least $50,000.
+71.07(9m)(a)4.c.c. For purposes of this subdivision, “qualified rehabilitation expenditure” has the meaning given in section 47 (c) (2) of the Internal Revenue Code, except that if the claimant does not claim the credit under section 47 of the Internal Revenue Code for the same rehabilitation to which the claim under this subdivision relates, the rehabilitation shall be treated as a certified rehabilitation under section 47 (c) (2) (B) (iv) of the Internal Revenue Code if the state historic preservation officer certifies the rehabilitation as being consistent with the historic character of the property or the district in which the property is located.
+Effective date noteNOTE: Par. (a) is affected eff. 1-1-40 by 2025 Wis. Acts 118 and 238 and as merged by the legislative reference bureau under s. 13.92 (2) (i) to read:
+71.07 Note(a) 2m. For taxable years beginning after December 31, 2013, and before January 1, 2026, any person may claim as a credit against taxes otherwise due under s. 71.02, up to the amount of those taxes, an amount equal to 20 percent of the costs of qualified rehabilitation expenditures, as defined in section 47 (c) (2) of the Internal Revenue Code, for certified historic structures on property located in this state, if the cost of the person’s qualified rehabilitation expenditures is at least $50,000 and the rehabilitated property is placed in service after December 31, 2013, and before January 1, 2026.
+71.07 Note4. a. For taxable years beginning after December 31, 2025, any person may claim as a credit against taxes otherwise due under s. 71.02, up to the amount of those taxes, an amount equal to 20 percent of the qualified rehabilitation expenditures for a qualified rehabilitated building located in this state and placed in service after December 31, 2025.
+71.07 Noteb. For purposes of this subdivision, “qualified rehabilitated building” has the meaning given in section 47 (c) (1) of the Internal Revenue Code, except that a building shall be treated as having been substantially rehabilitated under section 47 (c) (1) (B) (i) of the Internal Revenue Code only if the qualified rehabilitation expenditures during the 24-month period selected by the taxpayer, at the time and in the manner prescribed by federal regulations, and ending with or within the taxable year are at least $50,000.
+71.07 Notec. For purposes of this subdivision, “qualified rehabilitation expenditure” has the meaning given in section 47 (c) (2) of the Internal Revenue Code, except that if the claimant does not claim the credit under section 47 of the Internal Revenue Code for the same rehabilitation to which the claim under this subdivision relates, the rehabilitation shall be treated as a certified rehabilitation under section 47 (c) (2) (B) (iv) of the Internal Revenue Code if the state historic preservation officer certifies the rehabilitation as being consistent with the historic character of the property or the district in which the property is located.
+71.07(9m)(c)(c) No person may claim the credit under par. (a) 2m. or 4. unless the claimant includes with the claimant’s return a copy of the claimant’s certification under s. 238.17. For certification purposes under s. 238.17, the claimant shall provide to the Wisconsin Economic Development Corporation all of the following:
+Effective date noteNOTE: Par. (c) (intro.) is affected eff. 1-1-40 by 2025 Wis. Acts 118 and 238 and as merged by the legislative reference bureau under s. 13.92 (2) (i) to read:
+Effective date text(c) No person may claim the credit under par. (a) 2m. or 4. unless the claimant includes with the claimant’s return a copy of the claimant’s certification under s. 238.17. For certification purposes under s. 238.17, the claimant shall provide to the Wisconsin Economic Development Corporation all of the following:
+71.07(9m)(c)1.1. If the claimant claims the credit under section 47 of the Internal Revenue Code for the same rehabilitation, evidence that the rehabilitation was recommended by the state historic preservation officer for approval by the secretary of the interior under 36 CFR 67.6 before the physical work of construction, or destruction in preparation for construction, began and that the rehabilitation was approved by the state historic preservation officer. If the claimant does not claim the credit under section 47 of the Internal Revenue Code for the same rehabilitation, evidence that the rehabilitation was approved by the state historic preservation officer before the physical work of construction, or destruction in preparation for construction, began.
+71.07(9m)(c)2.2. Evidence that the taxpayer obtained written certification from the state historic preservation officer that:
+71.07(9m)(c)2.a.a. The property is listed on the national register of historic places in Wisconsin or the state register of historic places, or is determined by the state historical society to be eligible for listing on the national register of historic places in Wisconsin or the state register of historic places, or is located in a historic district that is listed in the national register of historic places in Wisconsin or the state register of historic places and is certified by the state historic preservation officer as being of historic significance to the district, or is an outbuilding of an otherwise eligible property certified by the state historic preservation officer as contributing to the historic significance of the property.
+71.07(9m)(c)2.b.b. The proposed preservation or rehabilitation plan complies with standards promulgated under s. 44.02 (24) and the completed preservation or rehabilitation substantially complies with the proposed plan.
+71.07(9m)(c)2.c.c. The costs are not incurred to acquire any building or interest in a building or to enlarge an existing building.
+71.07(9m)(c)2.d.d. The costs were not incurred before the state historical society approved the proposed preservation or rehabilitation plan.
+71.07(9m)(cm)(cm) Any credit claimed under this subsection for Wisconsin purposes shall be claimed at the same time as for federal purposes, regardless of whether the claimant claims the credit for federal purposes.
+71.07(9m)(d)(d) The Wisconsin adjusted basis of the building shall be reduced by the amount of any credit awarded under this subsection. The Wisconsin adjusted basis of a partner’s interest in a partnership, of a member’s interest in a limited liability company or of stock in a tax-option corporation shall be adjusted to take into account adjustments made under this paragraph.
+Down
+Down
+/statutes/statutes/71 true statutes /statutes/statutes/71/i/07/9 Chs. 70-79, Taxation statutes/71.07(9) statutes/71.07(9) section true
+[image: Loading...]
+[image: Loading...]
+
+- Menu
+- »Statutes Related
+- »Statutes
+- »Chapter 71
+
+× Details for
+PDF view
+Link (Permanent link)
+Bookmark this location
+View toggle
+Go to top of document
+Search in this chapter
+Search in this section
+Search in this agency
+Search in this chapter group
+Search in this chapter
+Search in this section
+Cross references for section
+Acts affecting this section
+References to this
+1970 Statutes Annotations
+Appellate Court Citations
+Administrative Code Index
+Reference lines
+Clear highlighting
+2025-26 Wisconsin Statutes updated through all Supreme Court Orders and Controlled Substances Board Orders filed before and in effect on January 1, 2027. Published and certified under s. 35.18. Changes effective after January 1, 2027, are designated by NOTES. (Published 1-1-27)

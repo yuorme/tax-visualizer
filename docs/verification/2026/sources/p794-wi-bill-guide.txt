@@ -1,0 +1,197 @@
+Title: 2026 Guide for Property Owners
+URL: https://www.revenue.wi.gov/DOR%20Publications/pb060.pdf
+Fetched: 2026-12-22
+SHA-256 of the original: 4d0e79e3c506f662a756fe6931fccdab3bbe08bd441087b68465a2f7bc07209e
+Publication date modified: 2026-03-16
+PDF pages: 34-37 of 41
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 34 of 41 ---
+
+Back to table of contents 342026 Guide for Property Owners
+Wisconsin Department of Revenue
+2026 Property Tax Bill
+School taxes reduced by
+school levy tax credit
+Est. Fair Mkt. Land Est. Fair Mkt. Improvements Total Est. Fair Mkt.
+Net Assessed Value Rate
+(Does NOT reflect credits)
+A Star in this box
+means Unpaid Prior
+Year Taxes
+Assessed Value Land Ass'd. Value Improvements Total Assessed Value Ave. Assmt. Ratio
+Est. State Aids Est. State Aids % Tax
+Taxing Jurisdiction Allocated Tax Dist. Allocated Tax Dist. Net Tax Net Tax Change
+IMPORTANT: • Correspondence should refer to tax number.
+• See reverse side for important information.
+• Be sure this description covers your property. This description is
+for property tax bill only and may not be a full legal description.
+STATE OF WISCONSIN
+REAL ESTATE PROPERTY TAX BILL FOR 2026
+VILLAGE OF BADGER
+AMERICA CO.
+BILL AND SUE HOMEOWNER
+PO Box 123
+BADGER WI 58425
+LEGAL DESCRIPTION
+PART OF THE FIRST ADDITION TO THE SECOND
+ADDITION CONSISTING OF 1 LOT
+PARCEL # 12-116-0029-0000
+16,632 17,466 317.60 328.20 3.3%
+116,684 117,737 183.29 183.32 .02%
+659,459 569,823 1,220.87 1,188.45 -2.6%
+AMERICA CO
+VILLAGE OF BADGER
+SCH. DIST. #3150
+TECH. COLLEGE #56 20,283 22,326 150.06 173.21 15.4%
+813,058 727,352 1,889.09 1,890.38 .01%
+2025 2026 2025 2026
+22,000 76,900 98,900
+22,250 77,750 100,000
+98.9000000 .017243455
+185.01
+Total
+Check For Billing Address Change
+Net Property TaxFull Payment Due On or Before January 31
+Second Installment Payment Payable To:
+$
+$
+Make Check Payable to:
+Or First Installment Due On or Before January 31
+$
+First Dollar Credit
+Lottery & Gaming Credit
+Net Property Tax
+PA-686/2 (R. 12-26)
+And Second Installment Due On Or Before July 31
+$
+Warning: If not paid by due dates, installment
+option is lost and total tax is delinquent subject to
+interest and, if applicable, penalty.
+Failure to pay on time. See reverse.
+JANE DOE
+TREASURER, VILLAGE OF
+BADGER RR 9, PO BOX 6890
+BADGER WI 58425
+JOHN SMITH, COUNTY
+TREASURER AMERICA COUNTY
+COURTHOUSE BADGER WI 58425
+BILL AND SUE HOMEOWNER
+PO Box 123
+BADGER WI 58425
+79.76 74.64 -6.4%
+105.56 121.08 14.7%
+1,703.77 1,694.66 -0.5%
+2,053.68
+1,206.35
+847.33
+2,053.68
+TOTAL DUE FOR FULL PAYMENT
+PAY BY JANUARY 31 2027
+GARBAGE 359.02
+$1,694.66
+Prop 076 (R. 12-13) pgs. 6-7 PDF used as clipart inserts for redesigned publication
+FOR INFORMATIONAL PURPOSES ONLY – Voter-Approved Temporary Tax Increases
+Total Total Additional Taxes Year
+Taxing Jurisdiction Additional Taxes Applied to Property Increase Ends
+XIV. Real Estate Property Tax Bill
+Your real estate property tax bill lists more than just how much you owe . Your tax bill also contains information
+about local spending, local assessment practices, state aids and credits to local governments, tax rate, special
+purpose costs, and payment procedures .
+Property tax bill example
+Refer to the example property tax bill while reviewing the next few pages . Your property tax bill format may be
+slightly different from the example bill, however, it will still contain the same information .
+
+--- PDF page 35 of 41 ---
+
+Back to table of contents 352026 Guide for Property Owners
+Wisconsin Department of Revenue
+1. Property tax year
+A property tax bill delivered to you in December applies for the property tax in that same year . Payment is due in
+full by January 31 . This due date does not indicate that the payment is for the next year property tax assessment .
+Property tax bills are always sent out in the year in which they apply .
+2. Local assessment practices
+Bill and Sue Homeowner’s land assessment and the home and other buildings assessment on the land are added
+together for the total assessment . The total assessed value is estimated by the local assessor . DOR calculated
+the average assessment ratio of the village of Badger as a percentage . When an average assessment ratio is
+considerably above or below 100% (or 1 .0), a community-wide reassessment may be forthcoming . State law
+requires average assessment ratios to be within 10% of market value, that is, between 90% and 110% once every
+five years . This requirement promotes tax fairness . When community assessments are not regularly updated to
+reflect changes in the real estate market, unfair taxation can result . As properties increase in value at different
+rates, some property owners pay too much in tax and others pay too little . The total estimated fair market value is
+calculated by dividing the total assessed value by the average assessment ratio . Property taxes are levied on the
+total assessed value, not the total estimated fair market value .
+3. Use-value assessment of agricultural land
+Note: If a parcel contains farmland assessed according to its use-value as agricultural land, the estimated fair
+market land and total estimated fair market value cannot be estimated using the average assessment ratio and,
+therefore, will not be shown .
+4. Unpaid prior taxes
+Owners with a star in the box noting unpaid prior year taxes should contact the county treasurer to resolve this issue .
+5. Net assessed value rate
+The net assessed value rate is the same as dollars per $1000 of assessed property value . The net assessed value rate
+is calculated by adding each taxing jurisdiction’s mill rate less the state credit .
+6. Credit to local government
+Part of the state credit consists of a school levy tax credit .
+
+--- PDF page 36 of 41 ---
+
+Back to table of contents 362026 Guide for Property Owners
+Wisconsin Department of Revenue
+7. Local spending
+Bill and Sue Homeowner live in Badger, Wisconsin where five taxing jurisdictions exist (state, county, village, school
+district, technical college) . Common taxing jurisdictions include the state of Wisconsin (forestation tax), county,
+municipality (city, village, or town), local public schools, technical college, and sanitary district . Other districts may
+also be listed on your property tax bill .
+8. State aids and credits to local governments
+Wisconsin is almost unique among the states in terms of the amount of taxes raised at the state level, but spent at
+the local level . Bill and Sue Homeowner can compare the estimated state aids allocated to the tax district to the
+prior year figures . Bill and Sue Homeowner’s share of the net tax in the tax district before special purpose costs .
+This amount contains the tax owed to each taxing jurisdiction . The two years net tax amounts by tax jurisdiction
+are also listed along with a percent change comparison column . Bill and Sue Homeowner can compare the percent
+change of the prior year net tax figures to the present year net tax figures for each jurisdiction including the totals
+for each tax year . The lottery credit for Bill and Sue Homeowner’s property are listed in the taxable year .
+9. First dollar credit
+The first dollar credit is paid to the owner of any real estate parcel where at least one improvement owned by
+the landowner is located . The credit equals the school property tax on a certain amount of the value of the
+improvements . This credit value is calculated every year by DOR, after taking into consideration the estimated
+number of claims expected to be paid and school property tax rates (for K-8, union high, and K-12 school districts) .
+The credit value is set at the level that distributes the available funds . If the value of the parcel exceeds the credit
+value, a full credit is paid . However, if the value of the parcel is less than the credit value, the credit is paid on the
+actual value of the parcel .
+The first dollar credit is shown on property tax bills as a reduction of property taxes due . For taxpayers who pay
+their taxes in two or more installments, the credit is applied equally to each installment .
+The credit is paid to municipalities on the fourth Monday of July . The municipality treats the credit the same as
+general property tax collections paid by taxpayers .
+For additional information on first dollar credit, visit our website .
+
+--- PDF page 37 of 41 ---
+
+Back to table of contents 372026 Guide for Property Owners
+Wisconsin Department of Revenue
+XV. Tax Rate
+The net assessed value rate is the same as dollars per $1,000 of assessed property value . The net assessed value
+rate is calculated by adding each taxing jurisdiction’s mill rate less the state credit .
+In this case, Bill and Sue Homeowner will pay for each $1,000 of assessed value . By taking this net assessed value
+rate and multiplying it by Bill and Sue Homeowner’s total assessed value, you determine Bill and Sue Homeowner’s
+property tax before the lottery credit and any special purpose costs are included .
+XVI. Special Purpose Costs
+Special assessments
+Your tax bill may contain a special assessment for some type of public work (ex: sewer, water, street, alley,
+sidewalk) . The assessor does not make special assessments . They are based on the cost of the improvement or the
+repair and billed only to properties benefiting from the work . If you have a question about a special assessment,
+contact your local clerk .
+Bill and Sue Homeowner have some additional costs taxpayers in other districts may not see on their tax bills .
+special assessment, special charges or special taxes are listed in the upper-right section of the tax bill . Most of
+these costs are listed on the tax bill by type (ex: curb and gutter, street, refuse collection, or weed control .
+XVII. Statutory References
+The following are the references to the appeals procedures contained in state law .
+Municipal assessor
+• State law (sec. 70.365, Wis. Stats.) – requires the assessor to provide the real property owner a Notice of
+Changed Assessment at least 15 days (30 days in revaluation years) before the BOR
+• Sec. 70.45, Wis. Stats. – details the notice requirements and time period the assessment roll must be open for
+public inspection before the BOR
+Board of Assessors (BOA) – state law (secs. 70.07 and 70.075, Wis. Stats.) – details the members,
+organization and procedures of the BOA .
+Board of Review (BOR) – state law (secs. 70.46 and 70.47, Wis. Stats.) – details the members, organization
+and procedures of the BOR .
