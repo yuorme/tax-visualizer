@@ -1,8 +1,8 @@
 import {
-  comparisonBills,
   outsideWorkingAgeCoverage,
   overridesFor,
   parseScenario,
+  propertyBill,
   type UsScenario,
 } from "../../contracts/household.ts";
 import type {
@@ -559,18 +559,13 @@ export function resolveNhHomesteadRelief(
   };
 }
 
-function propertyBill(s: UsScenario, state: Jurisdiction) {
-  if (s.home === state) return s.homeOverrides?.annualPropertyBill;
-  const comparison = comparisonBills.find(b => b.state === state);
-  return comparison && s[comparison.key];
-}
-
 // The chart editor needs the same defaults even for unselected destinations.
 export function usesNortheastLaunchClaims(s: UsScenario, state: Jurisdiction, bill = propertyBill(s, state)) {
   if (!s.seniorResidence) return false;
-  if (state === "US-ME" || state === "US-VT") return true;
-  // A personal MA comparison replaces the example's other-income assumption.
-  if (state === "US-MA") return s.home === state || bill === undefined;
+  // Personal comparisons replace the example's disability or income assumption.
+  // Preserve saved home overrides and blank comparisons.
+  if (state === "US-VT") return true;
+  if (state === "US-ME" || state === "US-MA") return s.home === state || bill === undefined;
   if (!["US-NY", "US-PA", "US-CT", "US-RI", "US-NJ"].includes(state)) return false;
   if (state === "US-PA" && (s.pa1000 || (s.home === state && s.homeOverrides?.pa1000))) return false;
   if (s.tenure === "owner") return bill === undefined && s.household.homeValue === undefined;
