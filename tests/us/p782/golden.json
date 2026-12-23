@@ -1,0 +1,250 @@
+{
+  "filed": [
+    {
+      "id": "uncapped award below the child's fees, omitted adult",
+      "fees": [3000],
+      "count": 2,
+      "total": 3000,
+      "award": 450,
+      "excluded": 0,
+      "expected": 225
+    },
+    {
+      "id": "form leaves out the adult with no fees, line 6 without a total",
+      "fees": [3000],
+      "adultFee": 0,
+      "count": 1,
+      "basis": 3000,
+      "expected": 675
+    },
+    {
+      "id": "omitted adult, full Form 2441",
+      "fees": [3000],
+      "count": 2,
+      "total": 3000,
+      "basis": 3000,
+      "excluded": 0,
+      "expected": 675
+    },
+    {
+      "id": "listed adult with no fees, full Form 2441",
+      "fees": [3000],
+      "adultFee": 0,
+      "count": 2,
+      "total": 3000,
+      "basis": 3000,
+      "excluded": 0,
+      "expected": 675
+    },
+    { "id": "omitted adult, line 6 without a total", "fees": [3000], "count": 2, "basis": 3000, "expected": 675 },
+    {
+      "id": "two omitted recipients",
+      "fees": [3000],
+      "count": 3,
+      "total": 3000,
+      "basis": 3000,
+      "excluded": 0,
+      "expected": 675
+    },
+    {
+      "id": "child paid nothing, omitted adult has the total",
+      "fees": [0],
+      "count": 2,
+      "total": 3000,
+      "basis": 3000,
+      "expected": 0
+    },
+    {
+      "id": "child paid nothing, listed adult has the total",
+      "fees": [0],
+      "adultFee": 3000,
+      "count": 2,
+      "total": 3000,
+      "basis": 3000,
+      "expected": 0
+    },
+    {
+      "id": "child has part, omitted adult has the rest",
+      "fees": [1000],
+      "count": 2,
+      "total": 3000,
+      "basis": 3000,
+      "excluded": 0,
+      "expected": 225
+    },
+    {
+      "id": "line 6 below the child's fees, omitted adult",
+      "fees": [3000],
+      "count": 2,
+      "total": 3000,
+      "basis": 1000,
+      "excluded": 0,
+      "expected": 225
+    },
+    {
+      "id": "line 6 below the child's fees, listed adult",
+      "fees": [3000],
+      "adultFee": 0,
+      "count": 2,
+      "total": 3000,
+      "basis": 1000,
+      "excluded": 0,
+      "expected": 225
+    },
+    {
+      "id": "earned income limit below the child's fees",
+      "fees": [3000],
+      "count": 2,
+      "total": 3000,
+      "earned": 1000,
+      "excluded": 0,
+      "expected": 225
+    },
+    {
+      "id": "line 9a below the child's fees",
+      "fees": [3000],
+      "count": 2,
+      "total": 3000,
+      "tentative": 450,
+      "excluded": 0,
+      "expected": 225
+    },
+    {
+      "id": "form leaves out the adult with no fees",
+      "fees": [3000],
+      "adultFee": 0,
+      "count": 1,
+      "total": 3000,
+      "basis": 3000,
+      "expected": 675
+    },
+    {
+      "id": "form leaves out the child with no fees",
+      "fees": [0],
+      "adultFee": 3000,
+      "count": 1,
+      "basis": 3000,
+      "expected": 0
+    },
+    {
+      "id": "unlisted second child with no fees in the total",
+      "ages": [8, 5],
+      "fees": [3000],
+      "count": 2,
+      "total": 3000,
+      "basis": 3000,
+      "excluded": 0,
+      "expected": 675
+    },
+    {
+      "id": "care at 12 before a 13th birthday",
+      "ages": [13],
+      "ageAtCare": 12,
+      "fees": [3000],
+      "count": 2,
+      "total": 3000,
+      "basis": 3000,
+      "excluded": 0,
+      "expected": 675
+    },
+    {
+      "id": "care at 13",
+      "ages": [13],
+      "ageAtCare": 13,
+      "fees": [3000],
+      "count": 2,
+      "total": 3000,
+      "basis": 3000,
+      "excluded": 0,
+      "expected": 0
+    },
+    {
+      "id": "five-star child, omitted adult",
+      "ages": [5],
+      "stars": 5,
+      "fees": [3000],
+      "count": 2,
+      "total": 3000,
+      "basis": 3000,
+      "excluded": 0,
+      "expected": 675,
+      "readiness": 1350
+    },
+    {
+      "id": "five-star child paid nothing, omitted adult",
+      "ages": [5],
+      "stars": 5,
+      "fees": [0],
+      "count": 2,
+      "total": 3000,
+      "basis": 3000,
+      "expected": 0,
+      "readiness": 0
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "form leaves someone out and line 6 is unaccounted",
+      "fees": [1000],
+      "adultFee": 0,
+      "count": 1,
+      "basis": 3000
+    },
+    {
+      "id": "form leaves someone out but its total differs",
+      "fees": [1000],
+      "adultFee": 0,
+      "count": 1,
+      "total": 3000,
+      "basis": 3000,
+      "excluded": 0
+    },
+    { "id": "child paid nothing and no filed total", "fees": [0], "count": 2, "basis": 3000 },
+    {
+      "id": "child's fees exceed the filed total",
+      "fees": [3000],
+      "count": 2,
+      "total": 2000,
+      "basis": 2000,
+      "excluded": 0
+    },
+    { "id": "omitted adult, unknown exclusion", "fees": [3000], "count": 2, "total": 3000, "basis": 3000 },
+    {
+      "id": "form leaves out someone who had fees",
+      "fees": [3000],
+      "adultFee": 2000,
+      "count": 1,
+      "total": 5000,
+      "basis": 3000,
+      "excluded": 0
+    },
+    {
+      "id": "unlisted second child may have the remaining fees",
+      "ages": [8, 5],
+      "fees": [3000],
+      "count": 2,
+      "total": 4000,
+      "basis": 4000,
+      "excluded": 0
+    },
+    { "id": "unlisted second child and no filed total", "ages": [8, 5], "fees": [3000], "count": 2, "basis": 3000 },
+    {
+      "id": "unlisted second child decides the ceiling",
+      "ages": [8, 5],
+      "fees": [5000],
+      "count": 2,
+      "total": 5000,
+      "basis": 5000,
+      "excluded": 0
+    },
+    {
+      "id": "second child failed the residence test on the saved claim, no total",
+      "ages": [8, 5],
+      "fees": [3000, 0],
+      "nonresident": 1,
+      "count": 2,
+      "basis": 3000
+    }
+  ],
+  "household": [{ "fees": [3000], "adultFee": 0, "expected": 675 }, { "fees": [0], "adultFee": 3000, "expected": 0 }]
+}

@@ -21,6 +21,8 @@ import {
 import type { CreditComponentDefinition, CreditDefinition, CreditEnvironment } from "../../types.ts";
 import { section21Rate } from "../ne/care.ts";
 
+type CarePerson = NonNullable<CreditEnvironment["input"]["filingUnit"]["dependentCare"]>["persons"][number];
+
 function computedForm({ input, federalData }: CreditEnvironment, expenses?: readonly number[]) {
   const federal = federalLines(input);
   return (
@@ -47,6 +49,41 @@ function computedTentative(env: CreditEnvironment, expenses?: readonly number[])
   return form.careTentativeCredit;
 }
 
+/**
+ * IT-540 line 2 lists each child's own expenses, while Form 2441 line 2 can name more or fewer people
+ * than the saved claim. The children's expenses stay known when that difference cannot move them.
+ */
+function childExpensesKnown(
+  env: CreditEnvironment,
+  age: number,
+  persons: readonly CarePerson[],
+  eligible: readonly CarePerson[],
+  worksheet: Fields,
+  high: number,
+) {
+  const { input } = env;
+  const lines = federalLines(input).additionalLines;
+  const filed = lines.careQualifyingPersons ?? persons.length;
+  const named = decimalSum(...persons.map(netCareExpense));
+  const own = decimalSum(...eligible.map(netCareExpense));
+  const total = lines.careNetExpenses;
+  // Without a filed total, the records must record a child's expenses or account for all of line 6.
+  const accounted = high > 0 && named >= high;
+  if (filed < persons.length) {
+    // The form can leave out only people with no expenses, so nobody else can hold the rest.
+    const reconciled = total === undefined ? accounted : total === named;
+    return reconciled && persons.filter(p => netCareExpense(p)).length <= filed;
+  }
+  if (total === undefined ? !own && !accounted : total < named) return false;
+  const records = input.filingUnit.dependentCare?.persons ?? [];
+  // A record that failed the residence or support test cannot rule its child out of the unlisted places.
+  const settled = (id: string) => records.some(p => p.personId === id && (p.ageAtCare >= age || persons.includes(p)));
+  if (claimedDependents(input).every(child => child.age > age || settled(child.id))) return true;
+  // An unlisted child must have had no expenses, and must not decide a one- or two-child ceiling.
+  const oneChild = number(worksheet, "expense-limit-one-person", "USD/year") - (lines.careExcludedBenefits ?? 0);
+  return total === named && (eligible.length > 1 || Math.min(own, high) <= oneChild);
+}
+
 function refundableBasis(env: CreditEnvironment, params: Fields) {
   const { input, federalData } = env;
   const unit = input.filingUnit;
@@ -65,29 +102,38 @@ function refundableBasis(env: CreditEnvironment, params: Fields) {
     program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params;
   if (unit.dependentCare) {
     const persons = (worksheet && section21Persons(unit, worksheet)) ?? unit.dependentCare.persons;
-    if (lines.careQualifyingPersons === undefined || lines.careQualifyingPersons === persons.length) {
-      const eligible = persons.filter(p => p.ageAtCare < age && children.some(child => child.id === p.personId));
+    const eligible = persons.filter(p => p.ageAtCare < age && children.some(child => child.id === p.personId));
+    const filed = lines.careQualifyingPersons ?? persons.length;
+    if (filed === persons.length || (worksheet && childExpensesKnown(env, age, persons, eligible, worksheet, high))) {
       if (!eligible.length) return { credit: 0 };
-      allChildren = eligible.length === persons.length;
+      // An unlisted recipient can hold part of the filed basis even when every saved person is a child.
+      allChildren = filed <= persons.length && eligible.length === persons.length;
       const expenses = eligible.map(netCareExpense);
       if (worksheet && !allChildren) {
         const care = unit.dependentCare;
         if (input.federalCareSource === "household" || !hasForm2441Lines(lines))
           return { credit: computedTentative(env, expenses) };
-        if (lines.careNetExpenses !== undefined && lines.careNetExpenses !== decimalSum(...persons.map(netCareExpense)))
+        if (
+          filed === persons.length &&
+          lines.careNetExpenses !== undefined &&
+          lines.careNetExpenses !== decimalSum(...persons.map(netCareExpense))
+        )
           throw new CoverageError(
             "dependentCare",
             "Reconcile the filed expenses for qualifying children. See https://github.com/yuorme/tax-visualizer/issues/669.",
           );
+        // The children's share cannot exceed the most the filed lines allow for the whole claim.
+        const ceiling = roundProduct(high, section21Rate(env, worksheet));
         // An exclusion can leave the full two-person basis intact while reducing the
         // child-only ceiling. Reprice the named share at both possible exclusions.
         const childCredit = (excludedDependentCareBenefits: number) => {
           const filingUnit = { ...unit, dependentCare: { ...care, excludedDependentCareBenefits } };
-          return computedTentative({ ...env, input: { ...input, filingUnit } }, expenses);
+          return Math.min(ceiling, computedTentative({ ...env, input: { ...input, filingUnit } }, expenses));
         };
         const credit = childCredit(lines.careExcludedBenefits ?? 0);
         if (lines.careExcludedBenefits === undefined && lines.careNetExpenses !== undefined) {
-          const cap = number(worksheet, "expense-limit-two-or-more-persons", "USD/year");
+          const category = filed === 1 ? "one-person" : "two-or-more-persons";
+          const cap = number(worksheet, `expense-limit-${category}`, "USD/year");
           const maximum = Math.min(lines.careEarnedIncomeLimit ?? Infinity, Math.max(0, cap - low));
           if (childCredit(maximum) !== credit) return { credit, missing: "Enter the filed dependent-care exclusion." };
         }
@@ -109,7 +155,7 @@ function refundableBasis(env: CreditEnvironment, params: Fields) {
         lines.careTentativeCredit === undefined
       )
         return { credit: computedTentative(env, expenses) };
-    } else unnamedRecipients = Math.max(0, lines.careQualifyingPersons - persons.length);
+    } else unnamedRecipients = Math.max(0, filed - persons.length);
   }
   let credit = lines.careTentativeCredit;
   if (credit === undefined) {
