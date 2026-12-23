@@ -449,6 +449,8 @@ export const filingUnitSchema = z
     riAdditionalIncome: nonnegativeSchema.optional(),
     riEligibleTax: nonnegativeSchema.optional(),
     riEligibleRent: nonnegativeSchema.optional(),
+    ilEligiblePropertyTax: nonnegativeSchema.optional(),
+    meEligiblePropertyTax: nonnegativeSchema.optional(),
     meDeferredTax: nonnegativeSchema.optional(),
     maEligiblePropertyTax: nonnegativeSchema.optional(),
     // Older saves recorded one service answer for the entire return.
@@ -1239,10 +1241,22 @@ export const comparisonBills = [
   finalBill("VA", "Virginia", "local age or disability relief. Exclude amounts deferred to a later year"),
   finalBill("WA", "Washington", "any frozen assessment and senior or disability levy exemptions"),
   paidBill(
+    "IL",
+    "Illinois",
+    "Schedule ICR credit",
+    "property tax paid this year after homestead exemptions and any senior assessment freeze, usually the prior year’s levy. Include qualifying back taxes and the seller’s prorated tax paid at closing. Exclude unpaid installments, interest, penalties and fees. Enter the eligible Schedule ICR share separately if it differs.",
+  ),
+  paidBill(
     "MA",
     "Massachusetts",
     "Circuit Breaker credit",
     "real estate tax paid this calendar year after local exemptions, abatements and senior work credits. Enter qualifying water and sewer charges separately. Use Schedule CB eligible tax for any further adjustments.",
+  ),
+  paidBill(
+    "ME",
+    "Maine",
+    "Property Tax Fairness Credit",
+    "the full property tax you paid this year after exemptions. Exclude deferred tax paid by Maine. Enter any smaller qualifying share and eligible deferral separately for PTFC.",
   ),
   paidBill(
     "RI",
@@ -1391,6 +1405,8 @@ const billDependents: readonly BillDependent[] = [
   { scope: "filingUnit", state: "US-MA", key: "maEligiblePropertyTax", allowsEstimate: true },
   { scope: "filingUnit", state: "US-RI", key: "riEligibleTax", allowsEstimate: true },
   { scope: "filingUnit", state: "US-ME", key: "meDeferredTax", allowsEstimate: true },
+  { scope: "filingUnit", state: "US-ME", key: "meEligiblePropertyTax" },
+  { scope: "filingUnit", state: "US-IL", key: "ilEligiblePropertyTax" },
   { scope: "homeOverrides", key: "wvSctcTax" },
   { scope: "homeOverrides", key: "njEmbeddedRelief" },
   { scope: "homeOverrides", key: "ksRefundAdvance" },

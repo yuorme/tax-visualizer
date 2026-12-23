@@ -94,13 +94,16 @@ export const housingCredits: CreditRegistry = {
   "property-tax-fraction-nonrefundable": {
     order: 10,
     scope: "filing-unit",
-    calculate: ({ input }, { params }) => ({
-      amount:
-        input.quantities.tenure === "owner" &&
-        Math.round(federalLines(input).adjustedGrossIncome) <= byStatus(params, "maximum-agi", input.base.filingStatus)
-          ? Math.round(ownerTax(input) * number(params, "rate", "fraction"))
-          : 0,
-    }),
+    calculate: ({ input }, { params }) => {
+      if (
+        input.quantities.tenure !== "owner" ||
+        Math.round(federalLines(input).adjustedGrossIncome) > byStatus(params, "maximum-agi", input.base.filingStatus)
+      )
+        return { amount: 0 };
+      const bill = ownerTax(input);
+      const eligible = Math.min(bill, Math.round(input.filingUnit.ilEligiblePropertyTax ?? bill));
+      return { amount: Math.round(eligible * number(params, "rate", "fraction")) };
+    },
   },
   "mi-homestead-circuit-breaker": {
     order: 120,

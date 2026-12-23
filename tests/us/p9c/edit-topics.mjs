@@ -1371,8 +1371,42 @@ async function exercise(page) {
   await level("Advanced");
   const selected = id => field(id).locator("option:checked").textContent();
   assert.equal(await selected("riAdditionalMember"), "Default · No");
+  assert.equal(await selected("meDisabledVeteran"), "Default · No");
   await fill("riComparisonPropertyBill", 1200);
   assert.equal(await selected("riAdditionalMember"), "Default · Unknown");
+  assert.equal(await selected("meDisabledVeteran"), "Default · No");
+
+  // #1113 Only part of these bills qualifies. The field needs its bill and leaves with it.
+  const meBar = page.locator('#us-region-plot [aria-label^="ME ·"]');
+  assert.equal(await field("meEligiblePropertyTax").count(), 0);
+  await fill("meComparisonPropertyBill", 3300);
+  assert.equal(await selected("meDisabledVeteran"), "Default · Unknown");
+  assert.match(await meBar.getAttribute("aria-label"), /Coverage gap/);
+  await select("meDisabledVeteran", "false");
+  assert.match(await meBar.getAttribute("aria-label"), /\$7,500/);
+  await fill("meEligiblePropertyTax", 2300);
+  assert.match(await meBar.getAttribute("aria-label"), /\$8,500/);
+  await away("US-IL");
+  assert.equal(await field("ilEligiblePropertyTax").count(), 0);
+  await fill("ilComparisonPropertyBill", 3300);
+  assert.equal(await total("comparison"), "$9,638");
+  await fill("ilEligiblePropertyTax", 2300);
+  assert.equal(await total("comparison"), "$9,688");
+  await fits();
+  const savedShares = await share();
+  assert.equal(savedShares.filingUnit.meEligiblePropertyTax, 2300);
+  assert.equal(savedShares.filingUnit.ilEligiblePropertyTax, 2300);
+  // Clearing restores the launch bill and its full credit.
+  await fill("ilComparisonPropertyBill", "");
+  assert.equal(await field("ilEligiblePropertyTax").count(), 0);
+  assert.equal(await total("comparison"), "$9,353");
+  await away("US-ME");
+  assert.equal(await total("comparison"), "$8,500");
+  await fill("meComparisonPropertyBill", "");
+  assert.equal(await total("comparison"), "$7,500");
+  const cleared = (await share()).filingUnit;
+  assert.equal(cleared.meEligiblePropertyTax, undefined);
+  assert.equal(cleared.ilEligiblePropertyTax, undefined);
   await fits();
 
   // #1113 Commit edits made on the West chart even if validation finishes in the Midwest.
@@ -1600,7 +1634,7 @@ async function correctionMatrix(page, open, owner, share) {
       },
     ],
   ];
-  async function verifyRecovery(check, total, reloadFirst = false) {
+  async function verifyRecovery(check, total, reloadFirst = false, region = "West", code = "NM") {
     if (!reloadFirst) check(await share());
     await page.reload();
     await ready();
@@ -1610,9 +1644,9 @@ async function correctionMatrix(page, open, owner, share) {
     await ready();
     check(saved());
     if (reloadFirst) check(await share());
-    await chart("West");
+    await chart(region);
     await ready();
-    const bar = page.locator('#us-region-plot [aria-label^="NM ·"]');
+    const bar = page.locator(`#us-region-plot [aria-label^="${code} ·"]`);
     const label = await bar.getAttribute("aria-label");
     assert.ok(label.includes(total), label);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -1694,12 +1728,128 @@ async function correctionMatrix(page, open, owner, share) {
       }
     },
   ]);
-  for (const [home, key] of [
+  // #1113 Qualifying payments. Totals use a $3,300 bill with $2,300 qualifying, or all of it.
+  // Themes share this logic, and IL shares ME's. bills.test.ts covers every transition for both.
+  const light = await page.evaluate(() => matchMedia("(prefers-color-scheme: light)").matches);
+  for (const [code, region, part, full, errorOrders, transitions] of light
+    ? [
+        ["ME", "Northeast", "$8,500", "$7,500", [true, false], ["clear", "move", "rent"]],
+        ["IL", "Midwest", "$9,688", "$9,638", [true], ["move"]],
+      ]
+    : []) {
+    const prefix = code.toLowerCase();
+    const key = `${prefix}EligiblePropertyTax`;
+    const parent = `${prefix}ComparisonPropertyBill`;
+    const unit = { ...owner.filingUnit, meDisabledVeteran: false };
+    const blank = { ...owner, filingUnit: unit };
+    const saves = (bill, share) => s => {
+      assert.equal(s[parent], bill);
+      assert.equal(s.filingUnit[key], share);
+    };
+    const partial = { ...blank, [parent]: 3300, filingUnit: { ...unit, [key]: 2300 } };
+    const begin = async scenario => {
+      await start(scenario);
+      await chart(region);
+      await ready();
+    };
+    cases.push(
+      [
+        `${key} / entered behind an error, then hidden`,
+        async () => {
+          for (const errorFirst of errorOrders) {
+            await begin(blank);
+            assert.equal(await field(key).count(), 0);
+            if (errorFirst) await edit("annualMortgageInterest", "oops");
+            await edit(parent, 3300);
+            if (!errorFirst) await edit("annualMortgageInterest", "oops");
+            await edit(key, 2300);
+            await chart("West");
+            assert.equal(await field(key).count(), 0);
+            await edit("annualMortgageInterest", 0);
+            await ready();
+            await verifyRecovery(saves(3300, 2300), part, false, region, code);
+            assert.equal(await field(key).inputValue(), "2300");
+          }
+        },
+      ],
+      [
+        `${key} / comparison bill removed`,
+        async () => {
+          for (const transition of transitions) {
+            await begin(partial);
+            await complete(wages, "oops");
+            await edit(key, "oops");
+            if (transition === "clear") await edit(parent, "");
+            if (transition === "move") {
+              await page.selectOption("#us-home", `US-${code}`);
+              await page.selectOption("#us-home", "US-NV");
+              await chart(region);
+            }
+            if (transition === "rent") {
+              await field("tenure").selectOption("renter");
+              await field("tenure").selectOption("owner");
+            }
+            assert.equal(await field(key).count(), 0);
+            await edit(parent, 3300);
+            assert.equal(await field(key).inputValue(), "");
+            await complete(wages, 40000);
+            await ready();
+            await verifyRecovery(saves(3300, undefined), full, false, region, code);
+          }
+        },
+      ],
+    );
+    if (code === "IL") continue;
+    cases.push(
+      [
+        `${key} / cleared behind an error, then hidden`,
+        async () => {
+          await begin(partial);
+          await complete(wages, "oops");
+          await field(key)
+            .locator("..")
+            .getByRole("button", { name: /^Clear / })
+            .click();
+          await chart("West");
+          await complete(wages, 40000);
+          await ready();
+          await verifyRecovery(saves(3300, undefined), full, false, region, code);
+        },
+      ],
+      [
+        `${key} / partial and rejected typing`,
+        async () => {
+          await begin({ ...partial, [parent]: 3000 });
+          // Edit the share before its bill. Each first digit is a valid amount on its own.
+          for (const [id, digits, check] of [
+            [key, "2200", saves(3000, 2300)],
+            [parent, "3300", saves(3000, 2200)],
+          ]) {
+            await field(id).selectText();
+            await field(id).pressSequentially(digits[0]);
+            check(saved());
+            await field(id).pressSequentially(digits.slice(1));
+            check(saved());
+            await field(id).press("Enter");
+          }
+          await edit(key, 2300);
+          await field(key).selectText();
+          await field(key).pressSequentially("1,000");
+          await chart("West");
+          await ready();
+          await verifyRecovery(saves(3300, 2300), part, false, region, code);
+        },
+      ],
+    );
+  }
+  for (const [home, key, transitions = ["clear", "move", "rent"]] of [
     ["US-MA", "maEligiblePropertyTax"],
     ["US-ME", "meDeferredTax"],
+    ["US-ME", "meEligiblePropertyTax", light ? ["rent"] : []],
+    ["US-IL", "ilEligiblePropertyTax", light ? ["move"] : []],
     ["US-RI", "riEligibleTax"],
   ]) {
-    for (const transition of ["clear", "move", "rent"]) {
+    for (const transition of transitions) {
       cases.push([
         `${key} / ${transition}`,
         async () => {

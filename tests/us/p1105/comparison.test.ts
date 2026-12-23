@@ -385,27 +385,33 @@ test("West chart offers California renter eligibility and both Idaho railroad am
 
 test("return-credit states complete every regional case with a personal bill for each owner", () => {
   let count = 0;
-  for (const code of ["MA", "RI"] as const) {
+  let selected = 0;
+  for (const code of ["IL", "MA", "ME", "RI"] as const) {
     const state = `US-${code}` as const;
-    const view = viewSchema.parse({ region: "northeast" });
     for (const profile of profiles)
       for (const tenure of profile.tenures) {
+        // The Star 5 child care question needs Maine selected. Everything else is on the chart.
+        const destination = code === "ME" && profile.filingUnit.dependentCare ? state : undefined;
+        if (destination) selected++;
+        const view = viewSchema.parse({ region: code === "IL" ? "midwest" : "northeast", destination });
         const s = household(profile, tenure, "US-NV");
         const key = `${code.toLowerCase()}ComparisonPropertyBill`;
         const answers = { ...answersFor(s, state), [key]: "1600" };
-        const estimate = () => topicEstimate({ scenario: s, chartMembers: [state] }, data);
+        const estimate = () => topicEstimate({ scenario: s, destination, chartMembers: [state] }, data);
         answer(s, view, answers, estimate());
         if (tenure === "owner") {
           const fields = fieldsFor("Home", s, view);
           assert.ok(fields.find(f => f.id === key)?.entered, key);
           if (code === "RI") assert.equal(s.filingUnit.riPropertyClaim, "eligible");
+          if (code === "ME") assert.equal(s.filingUnit.meDisabledVeteran, false);
           if (code === "MA" && seniors.includes(profile.id)) assert.equal(s.filingUnit.maWaterSewer, 0);
         }
         assert.notEqual(estimate().chart[0].total, null, `${code} ${profile.id}/${tenure}`);
         count++;
       }
   }
-  assert.equal(count, 60);
+  assert.equal(count, 120);
+  assert.equal(selected, 4);
 });
 
 const withheld = [
@@ -456,10 +462,8 @@ const publishedKnownGaps = [
       "US-CO",
       "US-CT",
       "US-HI",
-      "US-IL",
       "US-LA",
       "US-MD",
-      "US-ME",
       "US-MI",
       "US-MN",
       "US-MO",

@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { defaultUsScenario, readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import { changeHome, type UsScenario } from "../../../src/us/contracts/household.ts";
-import { applyTopicPending, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
-import { viewSchema } from "../../../src/us/ui/topics/view.ts";
+import { applyTopicPending, fieldsFor, stageTopicEdit } from "../../../src/us/ui/topics/fields.ts";
+import { type TopicView, viewSchema } from "../../../src/us/ui/topics/view.ts";
 
 const view = viewSchema.parse({ topic: "Home", region: "west" });
 function edit(s: UsScenario, entries: Record<string, string>) {
@@ -78,7 +78,7 @@ test("a saved ND owner claim cannot survive removal of its required bill", () =>
 for (const [home, key, comparison] of [
   ["US-MA", "maEligiblePropertyTax", "maComparisonPropertyBill"],
   ["US-RI", "riEligibleTax", "riComparisonPropertyBill"],
-  ["US-ME", "meDeferredTax", undefined],
+  ["US-ME", "meDeferredTax", "meComparisonPropertyBill"],
 ] as const) {
   for (const transition of ["clear", "move", "rent"]) {
     test(`${key} accepts a home estimate but expires on ${transition}`, () => {
@@ -98,7 +98,6 @@ for (const [home, key, comparison] of [
       assert.equal(reload(s).filingUnit[key], undefined);
     });
   }
-  if (!comparison) continue;
   test(`${key} follows its own comparison bill only`, () => {
     const s = changeHome(defaultUsScenario(), "US-NV");
     const northeast = viewSchema.parse({ topic: "Home", region: "northeast" });
@@ -115,3 +114,152 @@ for (const [home, key, comparison] of [
     assert.equal(reload(s).filingUnit[key], undefined);
   });
 }
+
+// Unlike the claim inputs above, a qualifying share means nothing without the full bill beside it.
+for (const [state, key, comparison, otherKey, otherBill] of [
+  ["US-ME", "meEligiblePropertyTax", "meComparisonPropertyBill", "ilEligiblePropertyTax", "ilComparisonPropertyBill"],
+  ["US-IL", "ilEligiblePropertyTax", "ilComparisonPropertyBill", "meEligiblePropertyTax", "meComparisonPropertyBill"],
+] as const) {
+  const chart = state === "US-ME" ? "northeast" : "midwest";
+  for (const home of [state, "US-NV"] as const) {
+    const bill = home === state ? "annualPropertyBill" : comparison;
+    // A chart-only comparison, an explicit destination, or the home itself.
+    const views: TopicView[] = [viewSchema.parse({ topic: "Home", region: home === state ? "west" : chart })];
+    if (home !== state) views.push(viewSchema.parse({ topic: "Home", region: "west", destination: state }));
+    for (const view of views) {
+      const where = home === state ? "home" : view.destination ? "destination" : "chart";
+      function start() {
+        const s = changeHome(defaultUsScenario(), home);
+        s[otherBill] = 900;
+        s.filingUnit[otherKey] = 800;
+        return s;
+      }
+      const offered = (s: UsScenario) => fieldsFor("Home", s, view).find(f => f.id === key);
+      function apply(s: UsScenario, ...entries: [string, string][]) {
+        applyTopicPending("Home", s, view, new Map(entries));
+      }
+      // The browser stages one completed control at a time, and only on controls it shows.
+      function session(s: UsScenario) {
+        const pending = new Map<string, string>();
+        return {
+          pending,
+          get: () => s,
+          edit(id: string, value?: string) {
+            const field = fieldsFor("Home", s, view).find(f => f.id === id);
+            assert.ok(field, id);
+            s = stageTopicEdit(s, view, pending, field, value);
+          },
+        };
+      }
+
+      test(`${key} waits for its bill and survives edits to it (${where})`, () => {
+        const s = start();
+        assert.equal(offered(s), undefined);
+        apply(s, [key, "2300"]);
+        assert.equal(s.filingUnit[key], undefined);
+        for (const entries of [
+          [
+            [bill, "3300"],
+            [key, "2300"],
+          ],
+          [
+            [key, "2300"],
+            [bill, "3300"],
+          ],
+        ] as [string, string][][]) {
+          const t = start();
+          apply(t, ...entries);
+          assert.equal(reload(t).filingUnit[key], 2300);
+          for (const amount of ["0", "3", "3400"]) {
+            apply(t, [bill, amount]);
+            assert.equal(offered(t)?.entry, "2300");
+            assert.equal(reload(t).filingUnit[key], 2300);
+          }
+          apply(t, [key, "0"]);
+          assert.equal(reload(t).filingUnit[key], 0);
+          apply(t, [key, ""]);
+          assert.equal(reload(t).filingUnit[key], undefined);
+          assert.equal(reload(t).filingUnit[otherKey], 800);
+        }
+      });
+
+      for (const transition of ["clear", "move", "rent"] as const)
+        for (const last of ["2300", "invalid"]) {
+          test(`${key} expires on ${transition} after typing ${last} (${where})`, () => {
+            let s = start();
+            const first = session(s);
+            first.edit(bill, "3300");
+            first.edit(key, "2200");
+            first.edit(key, last);
+            assert.equal(first.get().filingUnit[key], last === "2300" ? 2300 : 2200);
+            assert.equal(first.pending.has(key), last === "invalid");
+            if (transition === "clear") first.edit(bill);
+            if (transition === "rent") first.edit("tenure", "renter");
+            s = first.get();
+            if (transition === "move") s = changeHome(s, home === state ? "US-NV" : state);
+            // Check before returning. Coming back must not be what removes it.
+            assert.equal(s.filingUnit[key], undefined);
+            assert.equal(s.filingUnit[otherKey], transition === "rent" ? undefined : 800);
+            assert.equal(s[otherBill], transition === "rent" ? undefined : 900);
+            if (transition === "move") s = changeHome(s, home);
+            const again = session(s);
+            if (transition === "rent") again.edit("tenure", "owner");
+            assert.equal(offered(again.get()), undefined);
+            again.edit(bill, "3400");
+            assert.equal(offered(again.get())?.entered, false);
+            assert.equal(reload(again.get()).filingUnit[key], undefined);
+          });
+        }
+
+      test(`${key} keeps completed edits behind an unfinished one and a hidden chart (${where})`, () => {
+        for (const value of ["2300", "0", undefined]) {
+          const s = start();
+          apply(s, [bill, "3300"], [key, "1000"]);
+          const { edit, get, pending } = session(s);
+          edit("homeValue", "oops");
+          edit(key, value);
+          assert.deepEqual([...pending], [["homeValue", "oops"]]);
+          const hidden = viewSchema.parse({ topic: "Home", region: "south-central" });
+          const homeValue = fieldsFor("Home", get(), hidden).find(f => f.id === "homeValue");
+          assert.ok(homeValue);
+          if (home !== state) assert.ok(!fieldsFor("Home", get(), hidden).some(f => f.id === key));
+          const saved = reload(stageTopicEdit(get(), hidden, pending, homeValue, "100000"));
+          assert.equal(pending.size, 0);
+          assert.equal(saved.filingUnit[key], value === undefined ? undefined : Number(value));
+          assert.equal(offered(saved)?.entered, value !== undefined);
+        }
+      });
+    }
+
+    test(`a saved ${key} without its bill never attaches to a later one (${home})`, () => {
+      const s = changeHome(defaultUsScenario(), home);
+      s.filingUnit[key] = 2300;
+      // Another home bill is not this state's bill.
+      if (home !== state) s.homeOverrides = { home, year: s.year, annualPropertyBill: 3300 };
+      assert.equal(reload(s).filingUnit[key], undefined);
+    });
+  }
+
+  test(`${key} stays with its comparison through an unrelated move`, () => {
+    const s = changeHome(defaultUsScenario(), "US-NV");
+    s[comparison] = 3300;
+    s.filingUnit[key] = 2300;
+    const moved = reload(changeHome(s, "US-TX"));
+    assert.equal(moved[comparison], 3300);
+    assert.equal(moved.filingUnit[key], 2300);
+  });
+}
+
+test("a Maine comparison bill retires its deferral with the qualifying payment", () => {
+  const s = changeHome(defaultUsScenario(), "US-NV");
+  const northeast = viewSchema.parse({ topic: "Home", region: "northeast" });
+  const apply = (values: Record<string, string>) =>
+    applyTopicPending("Home", s, northeast, new Map(Object.entries(values)));
+  // The deferral also applies to the estimated bill, so it can come first.
+  apply({ meDeferredTax: "100" });
+  apply({ meComparisonPropertyBill: "3300", meEligiblePropertyTax: "2300" });
+  assert.equal(reload(s).filingUnit.meDeferredTax, 100);
+  apply({ meComparisonPropertyBill: "" });
+  assert.equal(s.filingUnit.meDeferredTax, undefined);
+  assert.equal(s.filingUnit.meEligiblePropertyTax, undefined);
+});

@@ -1645,6 +1645,9 @@ export function fieldsFor(
             : s.home === "US-WI"
               ? " Enter the net property tax for Schedule H after the school levy, first dollar and lottery and gaming credits. Subtract any separately received lottery and gaming credit once. Select Yes for property relief."
               : "") +
+          (s.home === "US-ME" || s.home === "US-IL"
+            ? ` Enter the full bill you paid before the ${s.home === "US-ME" ? "Property Tax Fairness Credit" : "Schedule ICR credit"}. If only part of it qualifies for the credit, a field for that part appears next.`
+            : "") +
           (nmBeforeRebate
             ? " Enter the tax billed before the PIT-RC county rebate. If you already subtracted it, choose Yes for property relief included in the bill."
             : "") +
@@ -2042,6 +2045,16 @@ export function fieldsFor(
           "Enter the taxable railroad equivalent benefits left for line 43 after the Social Security adjustment. Exclude line 5b pensions.",
         );
     }
+    if (s.tenure === "owner" && showsState(s.home, view, "US-IL"))
+      numeric(
+        "ilEligiblePropertyTax",
+        "Illinois Schedule ICR eligible tax (USD)",
+        "money",
+        unit.ilEligiblePropertyTax,
+        undefined,
+        v => setOptional(unit, "ilEligiblePropertyTax", v),
+        "Enter tax paid this year for the time you owned and lived in your principal residence, usually from the prior year’s levy. Include qualifying back taxes and the seller’s prorated tax paid at closing. Exclude interest, penalties, fees, other units, separately deeded condo parking and the federally deductible business portion. Blank uses the full bill. The credit uses at most the bill.",
+      );
     if (showsState(s.home, view, "US-RI")) {
       choice(
         "riPropertyClaim",
@@ -2113,8 +2126,17 @@ export function fieldsFor(
           : "Enter only your household’s share after public assistance. Exclude furnishings and utilities. Blank with an eligible claim confirms the full entered payment.",
       );
     }
-    if (includes("US-ME")) {
-      if (s.tenure === "owner")
+    if (showsState(s.home, view, "US-ME")) {
+      if (s.tenure === "owner") {
+        numeric(
+          "meEligiblePropertyTax",
+          "Maine PTFC line 4 eligible tax you paid (USD)",
+          "money",
+          unit.meEligiblePropertyTax,
+          undefined,
+          v => setOptional(unit, "meEligiblePropertyTax", v),
+          "Blank uses the full bill for a single-family home on up to 10 acres. For a larger lot, ask the assessor for the tax on your home and the first 10 acres. Exclude other dwelling units and space used only for business. Enter only your qualifying payment, up to the full bill. Enter tax paid by Maine separately.",
+        );
         numeric(
           "meDeferredTax",
           "Maine property tax paid by the state (USD)",
@@ -2122,13 +2144,14 @@ export function fieldsFor(
           unit.meDeferredTax,
           undefined,
           v => setOptional(unit, "meDeferredTax", v),
-          "Enter the deferred amount Maine paid to the municipality. Exclude it from your cash bill. Blank assumes no deferral.",
+          "Enter only the eligible deferral Maine paid to the municipality for your home and up to 10 acres. Exclude it from your cash bill and your own PTFC payment. Blank assumes no deferral.",
         );
+      }
       choice(
         "meDisabledVeteran",
         "Maine permanent and total VA disability rating",
         unit.meDisabledVeteran?.toString(),
-        s.seniorResidence ? "No" : "Unknown",
+        usesNortheastLaunchClaims(s, "US-ME") ? "No" : "Unknown",
         yesNo,
         v => setOptional(unit, "meDisabledVeteran", v === "" ? undefined : v === "true"),
         "Either spouse must have a 100% permanent and total VA disability rating. This can double the fairness credit up to property tax or qualifying rent equivalent.",
