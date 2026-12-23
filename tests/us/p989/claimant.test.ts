@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
 import { calculateStateCredits } from "../../../src/us/engine/state/credits/index.ts";
 import { paLocalWages } from "../../../src/us/engine/state/local-income.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
-import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { inputFor, data as wageData } from "../p6a-ne/helpers.ts";
 import { child, forState, household, incomplete } from "../p414-northeast/production.ts";
 import golden from "./golden.json" with { type: "json" };
@@ -79,21 +79,16 @@ function renter(wages: number[], dependents: boolean[]) {
 test("PA Philadelphia refund follows the claimant for a dependent's share of wages", () => {
   for (const { wages, dependents, refund: expected } of golden.petition) {
     const s = renter(wages, []);
-    const [bar] = calculateHousehold(s, production).results;
-    const inputs = bar.inputs;
+    const { quantities, results } = calculateHousehold(s, production);
+    assert.equal(quantities.workers.status, "complete");
     dependents.forEach((claimable, i) => {
       s.filingUnit.adults[i].claimableAsDependent = claimable;
     });
-    const workers = s.filingUnit.adults.map(a => ({
-      workerId: a.id,
-      grossAnnualWages: a.grossAnnualWages,
-      section125Reduction: 0,
-    }));
     const local = paLocalWages({
       data: state(),
-      workers: workers as Parameters<typeof paLocalWages>[0]["workers"],
+      workers: quantities.workers.value,
       filingUnit: s.filingUnit,
-      jurisdictionInputs: inputs,
+      jurisdictionInputs: results[0].inputs,
     });
     const label = JSON.stringify({ wages, dependents });
     assert.equal(local.refundGap?.path, expected === null ? "claimableAsDependent" : undefined, label);
