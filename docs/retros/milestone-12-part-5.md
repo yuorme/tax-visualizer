@@ -24,15 +24,16 @@ uncached input, cache writes and output. An asterisk marks a minimum because the
 ## What happened
 
 - **#1115 kept adding wrong totals that `main` doesn't have.** It set out to stop the editor losing unfinished
-  answers. The last four rejected heads brought new errors of $280 to $1,050, then $480, $1,050 and five more worth
-  $155 to $2,200. None reached the live site.
+  answers. In the last four rejected heads, reviewers found errors of $280 to $1,050, then $480, then $1,050. The last
+  head had three blockers: wrong totals of $155 to $1,050, and withheld totals with $262 and $2,200 at stake. None
+  reached the live site.
 - **The stop came too late.** Part 4 already asked for a diagnosis or split after a second failed fix on one field.
   The failures kept moving between fields, so the orchestrator kept patching. The third fix included a diagnosis.
-  The fifth change split out child care but kept the same draft design, and the next review found five blockers.
+  The fifth change split out child care but kept the same draft design, and the next review found three blockers.
 - **#1119 was built on #1115.** Its Maine and Illinois tax rules needed two small fixes. It still couldn't merge,
   had to absorb its parent's changes and was finally rebuilt on `main` as #1120.
 - **Random tests passed and missed the bugs.** #1115's last version matched `main` at 1,419 checkpoints and #1120
-  at 600 edits. Reviewers then found errors by making an edit while another field was blank or rejected, or by
+  at 600 edits that left out the property fields. Reviewers then found six editor blockers by making an edit while another field was blank or rejected, or by
   typing a value the form refuses.
 - **The remaining UI work had no current plan.** The December 2 plan covers the views but not how the form holds
   answers. The user asked for one before more form work starts.
@@ -49,12 +50,13 @@ This is too little to change who reviews, so this PR proposes nothing on it.
 The final heads took 11m36s (#1116) and 12m03s (#1118), a median of 11m50s against 11m24s in part 4. #1118's run
 overlapped another PR's. Its isolated runs had a 9m09s median, against 11m21s for earlier PR runs. #1120's run on the
 new layout took 9m16s. The slowest jobs were `e2e-features-4` (11m03s) on #1116 and `node-tests-9` (8m42s) on #1118.
+The slowest by median was `e2e-features-4` (8m56s), across one run on each layout.
 #946 tracks overlapping runs.
 
 ## Process changes
 
-1. **Stop when a fix adds a new wrong result.** Rebuild the sound part on `main` in a smaller PR, or write a design
-   first. This replaces the narrower same-field rule from part 4. #1115 used 2,060,975 Codex tokens and merged
+1. **Stop when a fix adds a new blocking result, or a second fix fails on one field.** Rebuild the sound part on `main`
+   in a smaller PR, or write a design first. This widens and replaces part 4's same-field rule. #1115 used 2,060,975 Codex tokens and merged
    nothing. Stopping at its third rejected head would have avoided three more.
 2. **Don't stack on an unapproved PR.** Start a stacked child only after its parent's current head is approved.
    This replaces the rule that let dispatch and review run early. #1119 cost 675,315 Codex and 1,896,597 Opus tokens.
