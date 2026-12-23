@@ -57,26 +57,27 @@ const leave = "or-paid-family-medical-leave";
 const transit = "or-statewide-transit";
 const wbf = "or-workers-benefit-fund";
 
-test("OR stays withheld after acceptance pending worker edits and WBF propagation checks", () => {
+test("OR publishes only with acceptance and all per-worker entries verified", () => {
   const launch = withFacts(structuredClone(ctx.launch), full);
-  launch.acceptance.verifiedJurisdictions.push("US-OR");
   const check = checkJurisdiction(ctx.data, launch, "US-OR");
   const shared = editorBlockers(launch, editorSource());
   assert.deepEqual(shared, []);
+  assert.deepEqual(check.findings, []);
   const status = jurisdictionStatus(check, launch, shared, new Set(["US-OR"]));
-  assert.equal(status.status, "withheld");
-  assert.equal(status.blockers.length, 1);
-  const [blocker] = status.blockers;
-  assert.equal(blocker.check, "editable-inputs");
-  assert.equal(blocker.path, "orWbfHours");
-  assert.deepEqual(blocker.issues, [906]);
-  assert.equal(blocker.reason, "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).");
-  const paid = cases
-    .filter(({ input }) => input.filingUnit.adults.some(a => a.grossAnnualWages > 0))
-    .map(({ input }) => `${input.profile}/${input.tenure}`)
-    .sort();
+  assert.equal(status.status, "published");
+  assert.equal(status.blockers.length, 0);
+  assert.deepEqual(status.blockers, []);
+  assert.equal(jurisdictionStatus(check, launch, shared, new Set()).status, "withheld");
+  const paid = cases.filter(({ input }) => input.filingUnit.adults.some(a => a.grossAnnualWages > 0));
   assert.equal(paid.length, 26);
-  assert.deepEqual(blocker.profiles, paid);
+  const broken = structuredClone(launch);
+  delete broken.editableInputs.orWbfHours;
+  const failed = checkJurisdiction(ctx.data, broken, "US-OR");
+  assert.equal(failed.findings.length, paid.length * 2);
+  const blocked = jurisdictionStatus(failed, broken, shared, new Set(["US-OR"]));
+  assert.equal(blocked.status, "withheld");
+  assert.equal(blocked.blockers[0].path, "orWbfHours");
+  assert.deepEqual(blocked.blockers[0].profiles, paid.map(({ input }) => `${input.profile}/${input.tenure}`).sort());
 });
 
 test("OR checks the signed total after each offered home edit in both tenures", () => {

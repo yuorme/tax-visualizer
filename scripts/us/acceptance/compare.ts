@@ -88,7 +88,10 @@ export function parseTable(csv: string, view: "control" | "live" = "live") {
     assert.equal(cells.length, fields.length);
     const row = Object.fromEntries(fields.map((field, i) => [field, cells[i]]));
     if (view === "control" && row.control_outcome) {
-      for (const field of fields) if (field.startsWith("control_")) row[field.slice("control_".length)] = row[field];
+      // A promoted row can have extra statewide diagnostics. The compact control never
+      // recorded them, so comparing those live values to a legacy run loses its attribution.
+      for (const field of fields.slice(keyFields.length))
+        if (!field.startsWith("control_")) row[field] = row[`control_${field}`] ?? "";
     }
     const id = key(row);
     assert.match(id, /^[A-Z]{2}\/[a-z0-9-]+\/(owner|renter)$/);

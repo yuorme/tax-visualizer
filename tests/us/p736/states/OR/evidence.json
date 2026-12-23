@@ -258,8 +258,8 @@
       "line": "must be based on 40 hours per week",
       "estimate": {
         "estimated": true,
-        "derivation": "Conditional only. Assume 52 weekly periods at the untracked flat rate and employee half. Actual hours and use of this method are unconfirmed. See the tracked-hours alternatives in p736-or.md. Keep Oregon unsigned.",
-        "issue": 1013
+        "derivation": "The launch fixture explicitly selects weekly flat reporting for 52 weeks at 40 hours and the employee half rate. For personal returns, the approved 2026 estimate uses the same full-time hours only for earners with blank answers. It does not select a reporting method. See p736-or.md.",
+        "issue": 736
       }
     },
     {
@@ -928,5 +928,5 @@
       "review": "https://github.com/yuorme/tax-visualizer/pull/947#issuecomment-7793208905"
     }
   ],
-  "digest": "461e44b379ec6fe562763321366d2be95a6540501a5c797fd4ed6f0b1788f5e5"
+  "digest": "da79f624102695df19a5e48854fc84b7b772b57af48bf34914715c621461ba8d"
 }

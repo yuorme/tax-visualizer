@@ -1,5 +1,7 @@
+import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import {
   acceptsRun,
   captures,
@@ -179,6 +181,50 @@ if (process.argv.includes("--export-edits")) {
     }
   });
 
+  test("AL traditional-deferral stress endpoints fail if local_payments drops exclusions (#973)", () => {
+    // Auburn-only counterfactual in AL/worksheet.py local_payments (stress=True):
+    // Denominator = 100 * 5,193,088 = 519,308,800 (2025 Census AL population).
+    // Excluded weight = Macon County remainder (8,308 at 1%) + 28 non-Auburn taxing cities
+    // (557,661 - 85,113 = 472,548, including Tuskegee at 3% under #999) = 480,856.
+    // Neither Form 40's $100 table band nor federal tax changes across the local-tax drop:
+    // - single/{owner,renter}: excluded = $1,672 (§125) + $10,000 (401k) = $11,672;
+    //   drop = 11,672 * 480,856 / 519,308,800 = $10.8077 (line 8: $65 -> $55; taxable 37,778->37,788 / 38,682->38,692).
+    //   owner: 12384.4955 - 10.8077 = 12373.6878; renter: 11525.8117 - 10.8077 = 11515.0040.
+    // - mfj-two-children/{owner,renter}: excluded = $7,471 (§125) + $20,000 (2 * $10,000 401k) = $27,471;
+    //   drop = 27,471 * 480,856 / 519,308,800 = $25.4369 (line 8: $109 -> $84; taxable 60,438->60,463 / 61,342->61,367).
+    //   owner: 13242.3447 - 25.4369 = 13216.9078; renter: 12383.6610 - 25.4369 = 12358.2241.
+    const edits = [...editorCases("AL")].filter(({ id }) => id.endsWith("/traditional-401k"));
+    assert.equal(edits.length, 4);
+    const worksheetPath = fileURLToPath(new URL("./worksheet.py", import.meta.url));
+    const input = edits.map(({ id, scenario }) => JSON.stringify({ id, scenario })).join("\n");
+    const replay = spawnSync("python3", ["-B", worksheetPath, "--stress"], { encoding: "utf8", input });
+    assert.equal(replay.status, 0, replay.stderr || String(replay.error ?? "python3 failed"));
+    assert.equal(replay.stderr, "");
+    const lines = replay.stdout.trim().split("\n").filter(Boolean);
+    assert.equal(lines.length, 4);
+    const byId = new Map(
+      lines.map(line => {
+        const [id, base, alternative, diff] = line.split(" ");
+        return [id, { base: Number(base), alternative: Number(alternative), diff: Number(diff) }];
+      }),
+    );
+    const singleDrop = (11_672 * 480_856) / 519_308_800;
+    const jointDrop = (27_471 * 480_856) / 519_308_800;
+    for (const [id, benchmark, drop, exceedsTolerance] of [
+      ["AL/single/owner/traditional-401k", 12384.4955, singleDrop, false],
+      ["AL/single/renter/traditional-401k", 11525.8117, singleDrop, false],
+      ["AL/mfj-two-children/owner/traditional-401k", 13242.3447, jointDrop, true],
+      ["AL/mfj-two-children/renter/traditional-401k", 12383.661, jointDrop, true],
+    ] as const) {
+      const entry = byId.get(id);
+      assert.ok(entry, id);
+      assert.ok(assert.within(entry.base, benchmark, 0.0001), `${id} benchmark`);
+      assert.ok(assert.within(entry.alternative, benchmark - drop, 0.0001), `${id} stress endpoint`);
+      assert.ok(assert.within(entry.diff, drop, 0.0001), `${id} stress drop`);
+      if (exceedsTolerance) assert.ok(assert.above(entry.diff, tolerance), `${id} exceeds tolerance`);
+    }
+  });
+
   for (const state of states)
     test(`${state} launch returns, payments, credits and comparison columns`, () => {
       const home = `US-${state}` as const;
@@ -291,7 +337,16 @@ if (process.argv.includes("--export-edits")) {
             near(claim.tax.netYearlyTax, total, "attendance");
           }
         }
-        if (state === "AL") assert.ok(assert.atMost(total, cell("al-local-alternative"), 15), id);
+        if (state === "AL") {
+          assert.ok(assert.atMost(total, cell("al-local-alternative"), 15), id);
+          // Single profile has $1,672 §125 health premium excluded in local_payments(stress=True)
+          // without crossing a Form 40 band: 1,672 * 480,856 / 519,308,800 = $1.5482.
+          if (profile === "single")
+            assert.ok(
+              assert.within(total - cell("al-local-alternative"), (1672 * 480_856) / 519_308_800, 0.001),
+              `${id}/al-local-alternative`,
+            );
+        }
         const run = scoreCase(sample, tables, evidence);
         assert.ok(acceptsRun(run), id);
         if (state === "AL") {
