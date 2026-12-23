@@ -1,4 +1,4 @@
-import { form2441, netCareExpense, section21Persons } from "../../../../federal/care.ts";
+import { careEarnings, form2441, netCareExpense, section21Persons } from "../../../../federal/care.ts";
 import { type Fields, program } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
@@ -49,6 +49,37 @@ function computedTentative(env: CreditEnvironment, expenses?: readonly number[])
   return form.careTentativeCredit;
 }
 
+function workforceRule({ input }: CreditEnvironment) {
+  const set = input.data.incomeTax.credits;
+  return set.status === "available" ? set.programs.find(p => p.program === "la-workforce-child-care-v1") : undefined;
+}
+
+/** Whether the readiness worksheet could count this child at a rated facility. */
+function mayBeRated(env: CreditEnvironment, child: CreditEnvironment["input"]["filingUnit"]["dependents"][number]) {
+  const params = workforceRule(env)?.params;
+  if (!params || child.age > number(params, "child-age-maximum-exclusive", "count")) return false;
+  if (child.laCertifiedCareStars === undefined) return true;
+  const rates = group(params["stars-to-multiplier"], "stars-to-multiplier");
+  const key = `stars-${child.laCertifiedCareStars}`;
+  return Object.hasOwn(rates, key) && number(rates, key, "multiplier") > 0;
+}
+
+/**
+ * Form 2441 line 6 is the smallest of the total, the ceiling less the exclusion, and earned income.
+ * When it is below two of them, it equals the third.
+ */
+function filedTotalAndExclusion(lines: Record<string, number>, filed: number, worksheet: Fields) {
+  const { careExpenseBasis: basis, careEarnedIncomeLimit: earned } = lines;
+  let { careNetExpenses: total, careExcludedBenefits: excluded } = lines;
+  if (basis !== undefined && earned !== undefined && basis < earned) {
+    const category = filed === 1 ? "one-person" : "two-or-more-persons";
+    const cap = number(worksheet, `expense-limit-${category}`, "USD/year");
+    if (total === undefined && excluded !== undefined && basis < cap - excluded) total = basis;
+    else if (excluded === undefined && total !== undefined && basis < Math.round(total)) excluded = cap - basis;
+  }
+  return { total, excluded };
+}
+
 /**
  * IT-540 line 2 lists each child's own expenses, while Form 2441 line 2 can name more or fewer people
  * than the saved claim. The children's expenses stay known when that difference cannot move them.
@@ -59,28 +90,39 @@ function childExpensesKnown(
   persons: readonly CarePerson[],
   eligible: readonly CarePerson[],
   worksheet: Fields,
-  high: number,
+  form: { filed: number; total?: number; excluded?: number; high: number },
 ) {
   const { input } = env;
-  const lines = federalLines(input).additionalLines;
-  const filed = lines.careQualifyingPersons ?? persons.length;
+  const { filed, total, excluded, high } = form;
   const named = decimalSum(...persons.map(netCareExpense));
   const own = decimalSum(...eligible.map(netCareExpense));
-  const total = lines.careNetExpenses;
+  // Line 6 above the filed total contradicts itself.
+  if (total !== undefined && high > Math.round(total)) return false;
+  // Student or disability months and the monthly minimum are not checked against the filed lines,
+  // so neither spouse's actual pay may limit the children's share.
+  if (input.workers.some(w => careEarnings(input.filingUnit, w) < Math.min(own, high))) return false;
+  // Readiness follows the facility attended, so a young child with no recorded fees can still count.
+  const paid = new Set(eligible.filter(p => netCareExpense(p)).map(p => p.personId));
+  if (own && claimedDependents(input).some(child => !paid.has(child.id) && mayBeRated(env, child))) return false;
   // Without a filed total, the records must record a child's expenses or account for all of line 6.
   const accounted = high > 0 && named >= high;
   if (filed < persons.length) {
     // The form can leave out only people with no expenses, so nobody else can hold the rest.
     const reconciled = total === undefined ? accounted : total === named;
-    return reconciled && persons.filter(p => netCareExpense(p)).length <= filed;
+    // A listed child with no fees may be the one left out, lowering the children's ceiling.
+    const childrenKnown = eligible.length <= 1 || paid.size > 1;
+    return reconciled && childrenKnown && persons.filter(p => netCareExpense(p)).length <= filed;
   }
   if (total === undefined ? !own && !accounted : total < named) return false;
   const records = input.filingUnit.dependentCare?.persons ?? [];
   // A record that failed the residence or support test cannot rule its child out of the unlisted places.
   const settled = (id: string) => records.some(p => p.personId === id && (p.ageAtCare >= age || persons.includes(p)));
-  if (claimedDependents(input).every(child => child.age > age || settled(child.id))) return true;
+  // A January 1 birthday at the cutoff age leaves no day under it in the tax year.
+  const tooOld = (child: { age: number; januaryFirstBirthday?: boolean }) =>
+    child.age > age || (child.age === age && child.januaryFirstBirthday === true);
+  if (claimedDependents(input).every(child => tooOld(child) || settled(child.id))) return true;
   // An unlisted child must have had no expenses, and must not decide a one- or two-child ceiling.
-  const oneChild = number(worksheet, "expense-limit-one-person", "USD/year") - (lines.careExcludedBenefits ?? 0);
+  const oneChild = number(worksheet, "expense-limit-one-person", "USD/year") - (excluded ?? 0);
   return total === named && (eligible.length > 1 || Math.min(own, high) <= oneChild);
 }
 
@@ -104,7 +146,13 @@ function refundableBasis(env: CreditEnvironment, params: Fields) {
     const persons = (worksheet && section21Persons(unit, worksheet)) ?? unit.dependentCare.persons;
     const eligible = persons.filter(p => p.ageAtCare < age && children.some(child => child.id === p.personId));
     const filed = lines.careQualifyingPersons ?? persons.length;
-    if (filed === persons.length || (worksheet && childExpensesKnown(env, age, persons, eligible, worksheet, high))) {
+    const matched = filed === persons.length;
+    const { total, excluded } =
+      matched || !worksheet
+        ? { total: lines.careNetExpenses, excluded: lines.careExcludedBenefits }
+        : filedTotalAndExclusion(lines, filed, worksheet);
+    const form = { filed, total, excluded, high };
+    if (matched || (worksheet && childExpensesKnown(env, age, persons, eligible, worksheet, form))) {
       if (!eligible.length) return { credit: 0 };
       // An unlisted recipient can hold part of the filed basis even when every saved person is a child.
       allChildren = filed <= persons.length && eligible.length === persons.length;
@@ -114,7 +162,7 @@ function refundableBasis(env: CreditEnvironment, params: Fields) {
         if (input.federalCareSource === "household" || !hasForm2441Lines(lines))
           return { credit: computedTentative(env, expenses) };
         if (
-          filed === persons.length &&
+          matched &&
           lines.careNetExpenses !== undefined &&
           lines.careNetExpenses !== decimalSum(...persons.map(netCareExpense))
         )
@@ -130,8 +178,9 @@ function refundableBasis(env: CreditEnvironment, params: Fields) {
           const filingUnit = { ...unit, dependentCare: { ...care, excludedDependentCareBenefits } };
           return Math.min(ceiling, computedTentative({ ...env, input: { ...input, filingUnit } }, expenses));
         };
-        const credit = childCredit(lines.careExcludedBenefits ?? 0);
-        if (lines.careExcludedBenefits === undefined && lines.careNetExpenses !== undefined) {
+        const credit = childCredit(excluded ?? 0);
+        // A different recipient count needs the bound even without a filed total.
+        if (excluded === undefined && (total !== undefined || !matched)) {
           const category = filed === 1 ? "one-person" : "two-or-more-persons";
           const cap = number(worksheet, `expense-limit-${category}`, "USD/year");
           const maximum = Math.min(lines.careEarnedIncomeLimit ?? Infinity, Math.max(0, cap - low));
@@ -212,8 +261,7 @@ function ordinary(env: CreditEnvironment, params: Fields, refundable: boolean) {
       : credit;
   if (amount && basis.missing) {
     // Bound both credits together, including certificates whose rating is unknown.
-    const set = env.input.data.incomeTax.credits;
-    const rule = set.status === "available" && set.programs.find(p => p.program === "la-workforce-child-care-v1");
+    const rule = workforceRule(env);
     const unnamed = "unnamedRecipients" in basis ? basis.unnamedRecipients : 0;
     const maximum = rule ? ratings(env, rule.params, unnamed).maximum : 0;
     const room = refundable ? Infinity : env.input.schedule.taxBeforeCredits;

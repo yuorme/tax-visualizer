@@ -12,6 +12,13 @@ interface Claim {
   fees: number[];
   adultFee?: number;
   nonresident?: number;
+  /** The second dependent's R-10614 rating; `stars` is the first child's. */
+  secondStars?: number;
+  /** The second dependent was born on January 1. */
+  newYear?: boolean;
+  /** Joint filers where the second spouse has no pay; true records five student months. */
+  joint?: boolean;
+  studentMonths?: boolean;
 }
 interface Filed extends Claim {
   id: string;
@@ -38,14 +45,14 @@ function persons(claim: Claim) {
   return [...children, { ...adult, netExpenses: claim.adultFee }];
 }
 
-/** A filed head-of-household return at $25,000, the top of the refundable band. */
+/** A filed return at $25,000, the top of the refundable band. */
 function filed(claim: Filed) {
   const ages = claim.ages ?? [8];
   const input = stageInput(
     {
       id: claim.id,
       jurisdiction: "US-LA",
-      status: "head-of-household",
+      status: claim.joint ? "married-filing-jointly" : "head-of-household",
       childAges: ages,
       income: 25000,
       tax: 999,
@@ -56,7 +63,18 @@ function filed(claim: Filed) {
   );
   assert.equal(input.federal.pass, "final");
   if (claim.stars) input.filingUnit.dependents[0].laCertifiedCareStars = claim.stars;
+  if (claim.secondStars !== undefined) input.filingUnit.dependents[1].laCertifiedCareStars = claim.secondStars;
+  if (claim.newYear) input.filingUnit.dependents[1].januaryFirstBirthday = true;
   input.filingUnit.dependentCare = { persons: persons(claim) };
+  if (claim.studentMonths) {
+    input.filingUnit.adults[1].careFullTimeStudent = true;
+    input.filingUnit.dependentCare.deemedEarningsMonths = [1, 2, 3, 4, 5].map(month => ({
+      workerId: "adult-1",
+      month,
+      actualEarnedIncome: 0,
+      reason: "student" as const,
+    }));
+  }
   input.federal.lines.taxBeforeCredits = 1500;
   const lines = {
     careQualifyingPersons: claim.count,
