@@ -77,6 +77,7 @@ const browserTools = new Map([
 
 // Imported helpers and non-browser tools must not start their own Playwright sessions.
 const supportModules = new Set([
+  "tests/us/p1113/entry.mjs",
   "tests/alberta-child-benefit-reference.ts",
   "tests/claimants-forms.ts",
   "tests/e2e/after-tax.mjs",
