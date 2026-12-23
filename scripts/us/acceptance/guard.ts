@@ -52,7 +52,7 @@ const submittedDigests: Record<string, string> = {
   MT: "8d75399bfed62389c7f97d65e0d9fa26ebf6e3c6eadd7792b427d0a5942a253f",
   ND: "48dccbf3505dc7d0f89a7e8fd95ede5486fed6cfeb82c196ba9a9eb88a59bc43",
   NV: "f2836baffa29f4d61094e300c36771d160cf8d3c565d71d67917c79ebf83340a",
-  OH: "71c2a137798a638437f95c9ad577943fb2864f8000bae7bb15832a18408f2771",
+  OH: "942fc87b0fe4ddeef3e99a529d5ebadcc5951753de91ca3b4a36fe4f3456ad3b",
   OR: "da79f624102695df19a5e48854fc84b7b772b57af48bf34914715c621461ba8d",
   SD: "983d10cbb6cb6b6fd687c25d628a4af93a45b94c7486cef6da05bff69266b728",
   TN: "3a7bd19d7034775dab61a4879d1e98ddf369c5cc7d380f9983f56e4caf94a6fd",
@@ -128,6 +128,21 @@ function handRows(state: string) {
   return rows;
 }
 
+// Mirror the direct Ohio worksheet comparisons, including the two net local charges.
+const ohioFields = new Set([
+  "signed",
+  "state-payment",
+  "oh-agi",
+  "oh-exemption",
+  "oh-taxable",
+  "oh-tax",
+  "federal-agi",
+  "federal-taxable",
+  "federal-eic",
+  "county-income",
+  "city-income",
+]);
+
 // The same key selects both operands. Only this module can bind a run or choose
 // a worksheet column. A state test can request all checks for one home, once.
 function homeChecks(state: string, cases: Sample[], tables?: Preview["tables"]) {
@@ -171,6 +186,7 @@ function homeChecks(state: string, cases: Sample[], tables?: Preview["tables"]) 
       required.add("al-withheld");
       required.add("al-occupational");
     }
+    if (state === "OH") for (const field of ohioFields) required.add(field);
     if (state === "ME") {
       for (const field of [
         "me-agi",
@@ -279,12 +295,18 @@ function liveValue({ input, result, defaultResult }: Sample, field: string, char
       return base.returnLines.ficaDeduction;
     case "al-occupational":
       return base.returnLines.occupationalDeduction;
+    case "signed":
+      assert.equal(tax.status, "complete");
+      return tax.netYearlyTax;
+    case "oh-tax":
     case "me-before":
       return stateTaxes[0].taxBeforeCredits;
     case "me-deduction":
       return base.deduction;
+    case "oh-exemption":
     case "me-exemption":
       return base.exemptions;
+    case "oh-taxable":
     case "me-taxable":
       return base.taxableIncome;
     case "federal-agi":
@@ -295,6 +317,7 @@ function liveValue({ input, result, defaultResult }: Sample, field: string, char
       return federal.earnedIncomeCredit;
     case "federal-care":
       return federal.additionalLines.dependentCareCredit ?? 0;
+    case "oh-agi":
     case "me-agi":
       return base.adjustedGrossIncome;
     case "nc-circuit-breaker-deferred":
@@ -346,6 +369,7 @@ function precision(label: string, kind: Kind): ReturnType<typeof worksheetPrecis
   const [state, profile, tenure, field, extra] = label.split("/");
   const id = [state, profile, tenure].join("/");
   if (!field || extra !== undefined || !original.oracle.has(id)) return kind;
+  if (state === "OH" && ohioFields.has(field)) return "four-place-bound";
   return worksheetPrecision(id, field, !!handRows(state).get(id)?.[field]?.trim());
 }
 
