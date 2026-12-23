@@ -8,5 +8,53 @@
   "owners": [
     { "firstWage": 8847471, "payment": 489941, "credit": 188500, "state": 488541, "annual": 2596233.93 },
     { "firstWage": 8848471, "payment": 490017, "credit": 188500, "state": 488617, "annual": 2596705.18 }
-  ]
+  ],
+  "amt": [
+    {
+      "wage": 388200,
+      "gifts": 148000,
+      "interest": 0,
+      "amt": 325.82,
+      "credit": 7400,
+      "state": 13468,
+      "annual": 112760.36
+    },
+    { "wage": 430000, "gifts": 190000, "interest": 0, "amt": 326, "credit": 9500, "state": 14565, "annual": 114842 },
+    { "wage": 505000, "gifts": 0, "interest": 258000, "amt": 35, "credit": 12900, "state": 16903, "annual": 120203.5 },
+    { "wage": 500000, "gifts": 254916, "interest": 0, "amt": 0, "credit": 12346, "state": 17074, "annual": 120408.88 },
+    {
+      "wage": 500000,
+      "gifts": 254924,
+      "interest": 0,
+      "amt": 0.44,
+      "credit": 12346,
+      "state": 17074,
+      "annual": 120406.76
+    },
+    { "wage": 500000, "gifts": 254925, "interest": 0, "amt": 0.5, "credit": 12500, "state": 16920, "annual": 120252.5 },
+    { "wage": 500000, "gifts": 276625, "interest": 0, "amt": 0.5, "credit": 12500, "state": 16920, "annual": 114610.5 },
+    {
+      "wage": 500000,
+      "gifts": 276626,
+      "interest": 0,
+      "amt": 0.48,
+      "credit": 12346,
+      "state": 17074,
+      "annual": 114764.24
+    }
+  ],
+  "omitted": [
+    { "status": "single", "wages": [340601], "credit": 501, "state": 17079 },
+    { "status": "single", "wages": [340616], "credit": 501, "state": 17080 },
+    { "status": "single", "wages": [340617], "credit": 500, "state": 17081 },
+    { "status": "head-of-household", "wages": [374651], "credit": 501, "state": 19630 },
+    { "status": "head-of-household", "wages": [374666], "credit": 501, "state": 19631 },
+    { "status": "married-filing-jointly", "wages": [408751, 0], "credit": 501, "state": 20284 },
+    { "status": "married-filing-jointly", "wages": [408766, 0], "credit": 501, "state": 20285 },
+    { "status": "single", "wages": [351250], "credit": 485, "state": 17910 },
+    { "status": "single", "wages": [351300], "credit": 484, "material": true },
+    { "status": "single", "wages": [360600], "credit": 470, "material": true },
+    { "status": "single", "wages": [360600], "ownerTax": 20000, "credit": 491, "state": 18319 }
+  ],
+  "cap": { "wage": 2000000, "gifts": 10000, "salesTax": 10000, "credit": 100 }
 }

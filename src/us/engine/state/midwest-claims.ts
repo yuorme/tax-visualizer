@@ -67,6 +67,21 @@ function maximumHomesteadRepayment(unit: FilingUnit, data: JurisdictionData) {
   return decimalSum(gross, -Math.max(floor, open ? 0 : knownNet));
 }
 
+export const scheduleITaxesGap: CoverageGap = {
+  path: "itemizedIncomeOrSalesTax",
+  reason: "Wisconsin Schedule I needs uncapped income or sales tax paid",
+};
+
+/** A filed return can omit the payment. Price both ends with the other open facts and publish the smaller credit. */
+export function scheduleITaxesBounds(inputs: Facts, paid: number | undefined) {
+  if (paid !== undefined) return { common: inputs, changes: [] };
+  const { path, reason } = scheduleITaxesGap;
+  return {
+    common: { ...inputs, wiScheduleITaxes: "minimum" } satisfies Facts,
+    changes: [variation(path, reason, { wiScheduleITaxes: "unlimited" })],
+  };
+}
+
 export function wisconsinClaims(
   unit: FilingUnit,
   owner: boolean,

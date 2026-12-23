@@ -6,6 +6,7 @@ import {
   minnesotaClaims,
   neHomesteadAge,
   retirementBounds,
+  scheduleITaxesBounds,
   smallBill,
   wisconsinClaims,
 } from "../../../midwest-claims.ts";
@@ -21,7 +22,7 @@ export function filedMidwestContext(context: BaseRuleContext, rule: StateBaseFor
   if (facts.midwestClaimBound) return context;
   const mn = program.program === "mn-resident-income-v2";
   const owner = quantities.tenure === "owner";
-  const { common, changes } =
+  let { common, changes } =
     data.jurisdiction === "US-MI"
       ? claimBounds(filingUnit, facts, true, owner, "base")
       : retirementBounds(filingUnit, facts, data.jurisdiction, input.workers);
@@ -46,7 +47,9 @@ export function filedMidwestContext(context: BaseRuleContext, rule: StateBaseFor
   else if (data.jurisdiction === "US-WI") {
     const wi = wisconsinClaims(filingUnit, owner, data, facts);
     if (wi.status === "incomplete") throw new CoverageError(wi.gaps[0].path, wi.gaps[0].reason);
-    changes.push(...wi.value);
+    const payment = scheduleITaxesBounds(common, line5a);
+    common = payment.common;
+    changes.push(...wi.value, ...payment.changes);
   }
   const result = compareClaims(
     common,

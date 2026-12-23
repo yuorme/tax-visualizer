@@ -13,7 +13,7 @@ import { nmFiledAssessmentGap } from "../../payroll/index.ts";
 import { decimalSum, totalIncomeWages } from "../../wage-arithmetic.ts";
 import { kansasPropertyPayment } from "../ks/property.ts";
 import { claimBounds } from "../mi-oh-claims.ts";
-import { compareClaims, minnesotaClaims, wisconsinClaims } from "../midwest-claims.ts";
+import { compareClaims, minnesotaClaims, scheduleITaxesBounds, wisconsinClaims } from "../midwest-claims.ts";
 import { priceNortheast } from "../northeast.ts";
 import { priceWestReturn } from "../west/bounds.ts";
 import { priceNmExposure } from "../west/new-mexico.ts";
@@ -477,9 +477,10 @@ export function createStateCreditCalculator(
     if (data.jurisdiction !== "US-WI") return calculate(input);
     const changes = wisconsinClaims(filingUnit, owner, data, facts);
     if (changes.status === "incomplete") return changes;
+    const payment = scheduleITaxesBounds(facts, input.base.returnLines.itemizedIncomeOrSalesTax);
     return compareClaims(
-      facts,
-      changes.value,
+      payment.common,
+      [...changes.value, ...payment.changes],
       jurisdictionInputs => calculate({ ...input, jurisdictionInputs }),
       tax => tax.netIncomeTax,
     );
