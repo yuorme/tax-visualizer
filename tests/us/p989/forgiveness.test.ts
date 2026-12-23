@@ -130,6 +130,13 @@ test("PA adds both spouses' unknown awards before testing materiality", () => {
     }
 });
 
+test("PA unknown dependency is measured at the couple's table percentage", () => {
+  for (const { wages, tax, facts, award: expected } of golden.partialCouples) {
+    const adults = facts.map(answer => (answer === "unknown" ? ohioNo : {}));
+    assert.equal(award({ income: wages[0] + wages[1], wages, status: joint, tax }, adults, { spouse: 0 }), expected);
+  }
+});
+
 test("PA filed retirement without wages gives a dependent zero and the spouse their own award", () => {
   const { dependent: own, spouse, total } = golden.retirement;
   const common = { income: 13400, wages: [0, spouse.wages], status: joint };
@@ -173,6 +180,14 @@ test("PA independent worker keeps state and Philadelphia relief beside a depende
     for (const spouse of [dependent, ohioNo])
       near(priced(order(worker.wages), order([{}, spouse])).refund?.amount, -worker.refund);
     assert.equal(priced(order(worker.wages), order([dependent, {}])).refund, undefined);
+    // An unknown spouse's own award can be material without any city wages of theirs at stake.
+    const retired: Adult = {
+      ...ohioNo,
+      annualQualifyingPension: 1000,
+      paPension: "taxable",
+      paLocalTaxablePension: 0,
+    };
+    near(priced(order(worker.wages), order([{}, retired])).refund?.amount, -worker.refund);
   }
 });
 
@@ -186,6 +201,10 @@ test("PA keeps the gap where a dependent's federal return is not verified", () =
   assert.equal(priced([3000], [pension(450)]).gaps, "");
   assert.match(priced([3000], [pension(451)]).gaps, /dependent-filer/);
   assert.match(priced([20000], [{ ...dependent, age: 30, roth401kAnnual: 1000 }]).gaps, /dependent-filer/);
-  const parent = { status: "head-of-household" as const, dependents: [child(1)] };
+  // Without an earned income credit, the claimed child alone keeps the gap.
+  const parent = {
+    status: "head-of-household" as const,
+    dependents: [child(1, { eitcQualifyingChild: false })],
+  };
   assert.match(priced([10000], [dependent], parent).gaps, /dependent-filer/);
 });

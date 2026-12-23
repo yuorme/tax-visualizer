@@ -13,6 +13,10 @@
     "separate": [{ "tax": 307, "independent": 184 }, { "tax": 123, "independent": 74 }]
   },
   "smallCouples": [{ "wages": 240, "tax": 7, "unknown": 7 }, { "wages": 260, "tax": 8, "unknown": "gap" }],
+  "partialCouples": [
+    { "wages": [2000, 13000], "tax": 61, "facts": ["unknown", "independent"], "award": 12 },
+    { "wages": [20, 14480], "tax": 1, "facts": ["unknown", "unknown"], "award": 0 }
+  ],
   "retirement": {
     "dependent": { "pension": 400, "tax": 12, "award": 0 },
     "spouse": { "wages": 13000, "tax": 399, "award": 319 },
