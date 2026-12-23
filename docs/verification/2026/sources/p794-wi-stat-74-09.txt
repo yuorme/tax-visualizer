@@ -1,0 +1,232 @@
+Title: Wisconsin Legislature: 74.09
+URL: https://docs.legis.wisconsin.gov/statutes/statutes/74/ii/09
+Fetched: 2026-12-22
+SHA-256 of the original: a41c43ae05482e0df2951395b1b92fa29c6b9f3a42de278261315aad478d48b4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Skip navigation [image: Wisconsin State Legislature]
+
+- Home
+- Documents
+- Senate
+- Assembly
+- Committees
+- Service Agencies
+
+- Docs
+- Options
+- Help
+- [image: PDF]
+- [image: Feed for /statutes/statutes/74]
+
+- 2025 Biennium
+- Statutes
+- Admin. Rules
+- Indices
+- Miscellaneous
+- Archives
+
+- Home
+
+- Bill, Rule, and Appointment Histories
+- Senators
+- Representatives
+- Committees
+- Text of Introduced Proposals
+- Amendment Text
+- Acts
+- Veto Messages
+- Enrolled Bills
+- Votes
+- Assembly and Senate Floor Calendars
+- Schedule of Committee Activities
+- Assembly and Senate Journals
+- Committee Records (ROCPs)
+- Legislative Rules
+- All Session-Related Documents
+
+- Subject Index to Acts
+- Subject Index to Legislation
+- Subject Index to Journals
+- Author Index to Legislation
+- Subject Index to Clearinghouse Rules
+- Miscellaneous Budget Documents
+
+- Executive Orders
+- Rulings of the Chair
+- Wisconsin Supreme Court Rules
+- Opinions of the Attorney General
+- Town Law Forms
+
+- Law
+- Districts
+- Session
+- Drafting Files
+
+- Feeds
+- Preferences
+- Show tree
+- Hide tree
+- Feedback
+- Help
+
+- Home
+
+- Senate Home
+- Senators
+- Committees
+- Session
+- Chief Clerk
+- Sergeant at Arms
+- Civics Education
+- Human Resources
+
+- Assembly Home
+- Representatives
+- Committees
+- Session
+- Chief Clerk
+- Sergeant at Arms
+- Human Resources
+
+- Schedule
+- Joint
+- Senate
+- Assembly
+- Study
+
+- Legislative Audit Bureau
+- Legislative Council
+- Legislative Fiscal Bureau
+- Legislative Human Resources Office
+- Legislative Reference Bureau
+- Legislative Technology Services Bureau
+
+- Menu
+- »Statutes Related
+- »Statutes
+- »Chapter 74
+
+Up
+Up
+74.83 Agreements.
+74.87 Payments in authorized cities.
+Ch. 74 NoteNOTE: 1987 Wis. Act 378, which repealed and recreated this chapter, contains notes explaining the revision.
+subch. I of ch. 74SUBCHAPTER I
+DEFINITIONS
+74.0174.01 Definitions. In this chapter:
+74.01(1)(1) “General property taxes” means taxes levied upon general property, as defined in s. 70.02, and measured by the property’s value.
+74.01(2)(2) “Proportionate share of general property taxes”, for any taxing jurisdiction, means the amount resulting from multiplying the total general property tax levy of the taxing jurisdiction, as reflected in the tax roll, by the percentage which results from dividing:
+74.01(2)(a)(a) The amount of general property taxes collected by the taxation district treasurer or county treasurer, through the last day of the month preceding the date upon which settlement is required, minus amounts previously settled or settled in full, by
+74.01(2)(b)(b) The amount of the total general property taxes levied on the taxation district tax roll.
+74.01(3)(3) “Special assessment” means an amount entered in the tax roll as an assessment against real property to compensate for all or part of the costs of public work or improvements which benefit the property. “Special assessment” includes any interest and penalties assessed for nonpayment of the special assessment before it is placed in the tax roll.
+74.01(4)(4) “Special charge” means an amount entered in the tax roll as a charge against real property to compensate for all or part of the costs to a public body of providing services to the property. “Special charge” includes any interest and penalties assessed for nonpayment of the special charge before it is placed in the tax roll. “Special charge” also includes penalties under s. 70.995 (12).
+74.01(5)(5) “Special tax” means any amount entered in the tax roll which is not a general property tax, special assessment or special charge. “Special tax” includes any interest and penalties assessed for nonpayment of the tax before it is placed in the tax roll and any charge under s. 287.093 (1) (a) 2. that is placed on the tax roll under s. 287.093 (2).
+74.01(6)(6) “Taxation district” means a city, village or town or, if a city or village lies in more than one county, that portion of the city or village which lies within a county.
+74.01(7)(7) “Taxing jurisdiction” means any entity authorized by law to levy taxes on general property which is located within its boundaries.
+74.01 HistoryHistory: 1987 a. 378; 1989 a. 335; 1999 a. 150 s. 672.
+subch. II of ch. 74SUBCHAPTER II
+COMMENCEMENT OF COLLECTION PROCESS
+74.0374.03 Delivery of tax rolls.
+74.03(1)(1) Except as provided in sub. (2), the clerk of the taxation district shall transfer the tax roll, prepared under s. 70.65, to the treasurer of the taxation district by December 8.
+74.03(2)(2) The clerk of the taxation district shall transfer the tax roll, prepared under s. 70.65, to the treasurer of the taxation district by the 3rd Monday in December if the taxation district has in effect a policy under which it issues a check for the excess of the amount escrowed by a taxpayer and paid to the taxation district by December 31 over the amount of taxes due within 15 business days after the amount is paid to the taxation district.
+74.03 HistoryHistory: 1987 a. 378; 1997 a. 315.
+74.0574.05 Correction of tax roll information.
+74.05(1)(1) Definition. In this section, “error in the tax roll” means an error in the description of any real or personal property, in the identification of the owner or person to whom the property is assessed or in the amount of the tax or an error resulting from a palpably erroneous entry in the assessment roll.
+74.05(2)(2) Duty to correct. If the taxation district treasurer discovers an error in the tax roll after the tax roll has been transferred under s. 74.03, the clerk of the taxation district shall correct the error. The clerk shall keep a record identifying the place on the tax roll where each correction is made, briefly describing the correction and specifying the date when the correction was made.
+74.05 HistoryHistory: 1987 a. 378.
+74.0774.07 Treasurers responsible for collection. The taxation district treasurer and the county treasurer shall collect the general property taxes, special assessments, special taxes and special charges shown in the tax roll.
+74.07 HistoryHistory: 1987 a. 378.
+74.0974.09 Property tax bill and related information.
+74.09(1)(1) Definition. In this section, “estimated fair market value” means a property’s assessed value divided by the assessment ratio of all of the taxable property in the taxation district where the property is located.
+74.09(2)(2) Preparation. The clerk of the taxation district shall prepare the real and personal property tax bills. The form of the property tax bill shall be prescribed by the department of revenue and shall be uniform.
+74.09(3)(3) Required information. The property tax bill shall:
+74.09(3)(a)(a) Include the real property description shown in the tax roll. If the description in the tax roll is longer than the space provided for it on the property tax bill, the bill may include as a substitute for the complete description as much of the description as fits in the space. If an incomplete description is used, the bill shall include a notice to that effect and to the effect that the complete description is contained in the tax roll and may be reviewed.
+74.09(3)(b)(b) Except as provided in sub. (3m), show all of the following:
+74.09(3)(b)1.1. For real property, the estimated fair market value of the land, except agricultural land, as defined in s. 70.32 (2) (c) 1g., and the assessed value of the land and the estimated fair market value and assessed value of the improvements.
+74.09(3)(b)2.2. For all property, the total estimated fair market value, except that the estimated fair market value of agricultural land, as defined in s. 70.32 (2) (c) 1g., shall be excluded, and the total assessed value.
+74.09(3)(b)3.3. The tax levied on the property by the school district where the property is located minus the credit under s. 79.10 (4) allocable to the property, for the previous year and the current year, and the percentage change in that net tax between those years.
+74.09(3)(b)4.4. The tax levied on the property by each taxing jurisdiction where the property is located, other than the school district, for the previous year and the current year, and the percentage change in each of those taxes between those years.
+74.09(3)(b)5.5. The sum of the taxes levied under subds. 3. and 4. for the previous year and the current year, and the percentage change in that sum between those years.
+74.09(3)(b)6.6. The amount of the credit under s. 79.10 (5) allocable to the property for the previous year and the current year, and the percentage change between those years.
+74.09(3)(b)6m.6m. The amount of the credit under s. 79.10 (5m) allocable to the property for the previous year and the current year, and the percentage change between those years.
+74.09(3)(b)7.7. The amount obtained by subtracting the amounts under subds. 6. and 6m. from the amount under subd. 5., for the previous year and the current year, and the percentage change in that amount between those years.
+74.09(3)(b)8.8. The net tax rate for the property.
+74.09(3)(d)(d) Indicate whether there are delinquent general property taxes, special taxes, special charges or special assessments allocable to the property.
+74.09(3)(db)(db)
+74.09(3)(db)1.1. Indicate, in a section of the bill that is separate from the billing information, the total amount of tax levied by a taxing jurisdiction on all property of the taxing jurisdiction and on the property for which the bill is prepared that is the result of a referendum to exceed, on a nonpermanent basis, a school district revenue limit, a technical college district revenue limit, or a county or municipal levy limit and indicate the year in which the authorization to exceed the limit no longer applies. A separate listing is required for each such authorization.
+74.09(3)(db)2.2. Indicate, in a section of the bill that is separate from the billing information, the total amount of the tax levied by a town on all property of the town and on the property for which the bill is prepared that is the result of the town voting at a town meeting to exceed its levy limit, on a nonpermanent basis, and indicate the year in which the authorization to exceed the limit no longer applies. A separate listing is required for each such authorization.
+74.09(3)(db)3.3. This paragraph applies to increases in revenue and tax levy limits approved after December 31, 2014, and to property tax bills sent in December 2015, and in each December thereafter.
+74.09(3)(dm)(dm) Indicate the amount of assessment issued by a drainage board, based on the information provided under s. 88.212 (3). If no assessment was issued, the property tax bill shall indicate that information.
+74.09(3)(f)(f) Include a notice, prescribed by the department of revenue, of the property tax credits available to taxpayers.
+74.09(3)(g)(g) Include a notice to the effect that the person to whom the bill is sent may request that a copy of the tax receipt prepared under s. 74.19 be mailed to that person. This paragraph does not apply if the taxation district mails or tenders a tax receipt prepared under s. 74.19 in all cases of payment of taxes.
+74.09(3)(h)(h) State when the taxes are due and to whom they shall be paid.
+74.09(3m)(3m) Information exception. If the property has a different parcel identification number for the current year than it had for the previous year or if the property is not substantially the same in those years, the property tax bill need not indicate any tax allocable to the property for the previous year or the percentage change in any tax allocable to the property between the previous year and the current year.
+74.09(4m)(4m) Required bill, waiver. Each taxation district shall use a property tax bill that the department of revenue prescribes unless that department permits the district to use another bill that provides the information under sub. (3).
+74.09(5)(5) Mailing. Each taxing jurisdiction located in the taxation district shall submit all information related to the taxing jurisdiction’s property tax levy to the taxation district no later than December 1. No later than the 3rd Monday in December, the taxation district clerk or the clerk’s designee shall mail the property tax bill to each property taxpayer of the taxation district or the taxpayer’s designee. If the property tax bill is mailed to the taxpayer’s designee, the designee shall furnish the taxpayer with a copy of the bill. Failure to meet the deadline under this subsection is not a violation of s. 946.12 (1).
+74.09(6)(6) Effect of failure to receive. Failure to receive a property tax bill does not affect the validity of the general property taxes, special taxes, special charges and special assessments levied or the collection of delinquent general property taxes, special taxes, special charges and special assessments.
+74.09 HistoryHistory: 1987 a. 378; 1989 a. 31; 1991 a. 39, 60; 1993 a. 399; 1995 a. 27, 454; 1997 a. 27; 2003 a. 33, 95; 2007 a. 20, 121; 2015 a. 55.
+74.09 Cross-referenceCross-reference: See also s. Tax 12.073, Wis. adm. code.
+74.1074.10 Agreements on payments. A county and a taxation district in that county may contract under s. 66.0301 for the county to receive all payments of property taxes for which the taxation district has sent bills under s. 74.09. A contract under this section may provide for reimbursement to the county of its expenses and shall provide for prompt deposit of the amounts collected into an account of the taxation district and for possession by the taxation district of the interest credited to that account.
+74.10 HistoryHistory: 1991 a. 39; 1999 a. 150 s. 672.
+subch. III of ch. 74SUBCHAPTER III
+PAYMENT OF TAXES
+74.1174.11 Dates for payment of taxes, special assessments and special charges.
+74.11(1)(1) Applicability. General property taxes, special assessments, special charges and special taxes collectible under this chapter are payable as provided in this section, except as provided in ss. 74.12, 74.125, and 74.87.
+74.11(2)(2) Real property and leased improvement taxes. All taxes on real property and on improvements on leased land shall be paid in one of the following ways:
+74.11(2)(a)(a) In full on or before January 31.
+74.11(2)(b)(b) In 2 equal installments, unless subject to sub. (5), with the first installment payable on or before January 31 and the 2nd installment payable on or before July 31.
+74.11(3)(3) Special assessments, special charges and other taxes. All special assessments, special charges and special taxes that are placed in the tax roll shall be paid in full on or before January 31, except that the governing body of a taxation district may, by ordinance, on or before August 15 of the year before the ordinance is effective, authorize the payment of special assessments in installments. That ordinance shall specify that special assessments are due on the same dates and in the same percentages as installments of real property taxes and that if the total special assessment is less than $100, it shall be paid in full on or before January 31.
+74.11(4)(4) Personal property taxes.
+74.11(4)(a)(a) All taxes on personal property, except those on improvements on leased land, shall be paid in full and received by the proper official on or before 5 working days after the due date of January 31.
+74.11(4)(b)(b) For purposes of par. (a), if January 31 is a Saturday or Sunday, the period of 5 working days under par. (a) ends on the close of business on the first Friday in February.
+74.11(5)(5) When no installments. If the total real property tax levied on a parcel of property is less than $100, or if the total property tax levied on an improvement on leased land is less than $100, it shall be paid in full on or before January 31.
+74.11(6)(6) To whom payments made.
+74.11(6)(a)(a) Payments made on or before January 31 and payments of taxes on improvements on leased land that are assessed as personal property shall be made to the taxation district treasurer.
+74.11(6)(b)(b) All other payments shall be made to the county treasurer.
+74.11(7)(7) Delinquent first installment.
+74.11(7)(a)(a) If the first installment of taxes on real property or improvements on leased land is not received by the proper official on or before 5 working days after the due date of January 31, the entire amount of the taxes remaining unpaid is delinquent as of February 1.
+74.11(7)(b)(b) For purposes of par. (a), if January 31 is a Saturday or Sunday, the period of 5 working days under par. (a) ends on the close of business on the first Friday in February.
+74.11(8)(8) Delinquent 2nd installment.
+74.11(8)(a)(a) If the 2nd installment of taxes on real property or improvements on leased land is not received by the proper official on or before 5 working days after the due date of July 31, the entire amount of the taxes remaining unpaid is delinquent as of August 1 and interest and penalties are due under sub. (11).
+74.11(8)(b)(b) For purposes of par. (a), if July 31 is a Saturday or Sunday, the period of 5 working days under par. (a) ends on the close of business on the first Friday in August.
+74.11(10)(10) Delinquent annual payment.
+74.11(10)(a)(a)
+74.11(10)(a)1.1. If all special assessments, special charges, special taxes and personal property taxes due under sub. (3) or (4) are not paid in full and received by the proper official on or before 5 working days after the due date, the amounts unpaid are delinquent as of the day after the due date of the first installment or of the lump-sum payment.
+74.11(10)(a)2.2. For purposes of subd. 1, if the due date is a Saturday or Sunday, the period of 5 working days under subd. 1 ends on the close of business on the first Friday following the due date.
+74.11(10)(b)(b) If any special assessments, special charges and special taxes are entered in the tax roll as charges against a parcel of real property and are delinquent under par. (a), the entire annual amount of real property taxes on that parcel which is unpaid is delinquent as of the day after the due date of the first installment or of the lump-sum payment.
+74.11(11)(11) Payment of delinquent payments, interest and penalty.
+74.11(11)(a)(a) All real property taxes, special charges and special taxes that become delinquent shall be paid, together with interest and penalties charged from the preceding February 1, to the county treasurer. All special assessments that become delinquent shall be paid, together with interest and penalties charged from the day after the due date of the first installment or of the lump-sum payment.
+Down
+Down
+/statutes/statutes/74 true statutes /statutes/statutes/74/ii/09 Chs. 70-79, Taxation statutes/74.09 statutes/74.09 section true
+[image: Loading...]
+[image: Loading...]
+
+- Menu
+- »Statutes Related
+- »Statutes
+- »Chapter 74
+
+× Details for
+PDF view
+Link (Permanent link)
+Bookmark this location
+View toggle
+Go to top of document
+Search in this chapter
+Search in this section
+Search in this agency
+Search in this chapter group
+Search in this chapter
+Search in this section
+Cross references for section
+Acts affecting this section
+References to this
+1970 Statutes Annotations
+Appellate Court Citations
+Administrative Code Index
+Reference lines
+Clear highlighting
+2025-26 Wisconsin Statutes updated through all Supreme Court Orders and Controlled Substances Board Orders filed before and in effect on January 1, 2027. Published and certified under s. 35.18. Changes effective after January 1, 2027, are designated by NOTES. (Published 1-1-27)
