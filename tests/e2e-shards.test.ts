@@ -40,11 +40,15 @@ const topicSpec = "tests/us/p9c/edit-topics.mjs";
 // Expand the original standalone invocation independently of the scheduler and its timing data.
 function expectedCommands(files: readonly string[]) {
   return files
-    .flatMap(file => (file === topicSpec ? ["375", "430", "1280"].map(width => [file, width]) : [[file]]))
+    .flatMap(file =>
+      file === topicSpec
+        ? ["375", "430", "1280"].flatMap(width => ["light", "dark"].map(theme => [file, width, theme]))
+        : [[file]],
+    )
     .sort();
 }
 
-test("every standalone spec and every topic width is registered and assigned to exactly one shard", () => {
+test("every standalone spec, topic width and theme is registered and assigned to exactly one shard", () => {
   assertCountryLinkInventory();
   const plan = planE2eShards();
   assert.deepEqual(
@@ -57,9 +61,13 @@ test("every standalone spec and every topic width is registered and assigned to 
   const topics = assigned.filter(([spec]) => spec === topicSpec);
   const contexts = (width: number) => ["light", "dark"].map(colorScheme => ({ width, colorScheme }));
   assert.deepEqual(topicContextsFor([]), [375, 430, 1280].flatMap(contexts));
-  for (const [, width] of topics) assert.deepEqual(topicContextsFor([width]), contexts(Number(width)));
-  assert.throws(() => topicContextsFor(["bad"]), /Expected one topic width/);
-  assert.throws(() => topicContextsFor(["375", "375"]), /Expected one topic width/);
+  for (const width of [375, 430, 1280]) assert.deepEqual(topicContextsFor([String(width)]), contexts(width));
+  for (const [, width, colorScheme] of topics) {
+    assert.deepEqual(topicContextsFor([width, colorScheme]), [{ width: Number(width), colorScheme }]);
+  }
+  for (const args of [["bad"], [""], ["375", "375"], ["375", ""], ["375", "light", "dark"]]) {
+    assert.throws(() => topicContextsFor(args), /Expected a topic width/, args.join(" "));
+  }
   // Deterministic regardless of input order.
   assert.deepEqual(plan, planE2eShards([...countryLinkSpecs].toReversed()));
 });
@@ -85,7 +93,7 @@ const workflow = parse(readFileSync(new URL("../.github/workflows/ci.yml", impor
 
 // YAML parsing expands the shared step aliases. Count every reference, even when the
 // parsed objects are identical. Reject unsupported execution paths instead of ignoring them.
-const browserJobs = [...e2eFeatureShardNames, "e2e-features", "e2e-desktop", "e2e-responsive"];
+const browserJobs = [...e2eFeatureShardNames, "e2e-desktop", "e2e-responsive"];
 const stepCounts = new Map([
   ["scope", 4],
   ["docs", 3],
@@ -93,7 +101,7 @@ const stepCounts = new Map([
   ["check", 6],
   ["deploy", 4],
   ...shardNames.map(id => [id, 4] as const),
-  ...browserJobs.map(id => [id, 9] as const),
+  ...browserJobs.map(id => [id, 10] as const),
 ]);
 
 function matrixRows(matrix: Record<string, string[] | Env[]>) {
@@ -357,11 +365,11 @@ test("e2e shards balance measured spec durations using longest-first assignment"
   assert.deepEqual(plan.flatMap(shard => shard.commands).sort(), expectedCommands([...timings.keys()]));
 });
 
-test("the topic widths share the measured cost and spread across different jobs", () => {
+test("the topic contexts share the measured cost and spread across different jobs", () => {
   const plan = planE2eShards([topicSpec], new Map([[topicSpec, 900]]));
   assert.deepEqual(
     plan.filter(shard => shard.commands.length).map(shard => shard.estimatedSeconds),
-    [300, 300, 300],
+    [150, 150, 150, 150, 150, 150],
   );
 });
 

@@ -4,21 +4,28 @@ import { basename, dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // CI runs one job per name; .github/workflows/ci.yml and the `check` job's needs must list the same names.
-export const e2eFeatureShardNames = Array.from({ length: 5 }, (_, index) => `e2e-features-${index + 1}`);
+export const e2eFeatureShardNames = Array.from({ length: 8 }, (_, index) => `e2e-features-${index + 1}`);
 
 const topicSpec = "tests/us/p9c/edit-topics.mjs";
 const topicWidths = [375, 430, 1280];
+const topicThemes = ["light", "dark"];
+const topicContexts = topicWidths.flatMap(width => topicThemes.map(colorScheme => ({ width, colorScheme })));
 
-// A fresh context per theme makes widths independent. Direct and timing runs still exercise all six contexts.
-function topicWidthsFor(args: string[]) {
-  if (!args.length) return topicWidths;
-  const width = topicWidths.find(width => args[0] === String(width));
-  if (!width || args.length !== 1) throw new Error(`Expected one topic width: ${topicWidths.join(", ")}`);
-  return [width];
-}
-
+// Each viewport and theme gets a fresh browser context, so shards can run them separately. Direct and timing runs
+// still exercise all six contexts.
 export function topicContextsFor(args: string[]) {
-  return topicWidthsFor(args).flatMap(width => ["light", "dark"].map(colorScheme => ({ width, colorScheme })));
+  const [width, theme] = args;
+  const contexts = topicContexts.filter(
+    context =>
+      (width === undefined || width === String(context.width)) &&
+      (theme === undefined || theme === context.colorScheme),
+  );
+  if (!contexts.length || args.length > 2) {
+    throw new Error(
+      `Expected a topic width (${topicWidths.join(", ")}) and optional theme (${topicThemes.join(", ")})`,
+    );
+  }
+  return contexts;
 }
 
 // Canonical list of standalone country-link / US feature browser specs run by `npm run e2e:country-links`.
@@ -268,9 +275,11 @@ export function planE2eShards(
   const unmeasured = mean([...timings.values()]);
   const commands = specs
     .toSorted()
-    .flatMap(spec => (spec === topicSpec ? topicWidths.map(width => [spec, String(width)]) : [[spec]]));
+    .flatMap(spec =>
+      spec === topicSpec ? topicContexts.map(({ width, colorScheme }) => [spec, String(width), colorScheme]) : [[spec]],
+    );
   const estimate = ([spec]: string[]) =>
-    (timings.get(spec) ?? unmeasured) / (spec === topicSpec ? topicWidths.length : 1);
+    (timings.get(spec) ?? unmeasured) / (spec === topicSpec ? topicContexts.length : 1);
   commands.sort((a, b) => estimate(b) - estimate(a));
   for (const command of commands) {
     const lightest = shards.reduce((best, next) => (next.estimatedSeconds < best.estimatedSeconds ? next : best));
