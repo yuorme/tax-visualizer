@@ -1,4 +1,4 @@
-import { attainedAge, type FilingUnit } from "../../contracts/household.ts";
+import { attainedAge, federallyClaimable, type FilingUnit } from "../../contracts/household.ts";
 import type { WorkerWageBases } from "../../contracts/stages.ts";
 import type { FederalData } from "../../data/schema.ts";
 import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
@@ -42,7 +42,7 @@ function retirementSavingsCredit(
   for (const w of workers) {
     if (!w.traditional401kReduction && !w.roth401kPayment) continue;
     const adult = unit.adults.find(a => a.id === w.workerId);
-    if (!adult || attainedAge(adult) < minimumAge || adult.careFullTimeStudent) continue;
+    if (!adult || attainedAge(adult) < minimumAge || adult.careFullTimeStudent || federallyClaimable(adult)) continue;
     const months = unit.dependentCare?.deemedEarningsMonths?.filter(m => m.workerId === w.workerId) ?? [];
     if (months.some(m => m.reason === "student")) continue;
     const studentStatusUnknown = adult.careFullTimeStudent === undefined && months.some(m => m.reason === undefined);
