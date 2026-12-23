@@ -49,11 +49,12 @@ function eligibleMedical(input: CreditInput, params: Fields, agi: number) {
 function limitedInterestAndGifts(input: CreditInput, params: Fields, agi: number, interest: number, gifts: number) {
   const eligible = interest + gifts;
   const federal = federalLines(input);
-  // Schedule I exempts anyone reporting AMT on federal Schedule 2 line 2, a whole-dollar line.
-  if (!eligible || Math.round(federal.alternativeMinimumTax) > 0) return eligible;
+  // Schedule 2 line 2 can include cents. Filed returns already supply the reported amount.
+  if (!eligible || federal.alternativeMinimumTax > 0) return eligible;
   const excess = agi - byStatus(params, "pease-agi-threshold", input.base.filingStatus);
   if (excess <= 0) return eligible;
   const reduction = roundProduct(excess, number(params, "pease-excess-rate", "fraction"));
+  if (!reduction) return eligible;
   const decimals = number(params, "pease-ratio-decimals", "count");
   const retain = (kept: number) => roundProduct(interest, kept) + roundProduct(gifts, kept);
   // Taxes share in the reduction but never enter the credit. Federal SALT can be capped or absent.
@@ -73,7 +74,7 @@ function limitedInterestAndGifts(input: CreditInput, params: Fields, agi: number
     taxes = Math.max(property, itemized ? Math.round(federal.allowedSalt) : 0);
   } else if (bound === "unlimited") {
     // The retained ratio approaches one but Worksheet C line 4 drops the remaining decimals.
-    return reduction ? retain(1 - 10 ** -decimals) : eligible;
+    return retain(1 - 10 ** -decimals);
   } else {
     throw new CoverageError(scheduleITaxesGap.path, scheduleITaxesGap.reason);
   }

@@ -216,62 +216,98 @@ $538.4244 fuel as the launch owner. No prior golden or acceptance amount changes
 federal Schedule 2, line 2. [Wis. Stat. 71.07(5)(a)](https://docs.legis.wisconsin.gov/statutes/statutes/71/i/07/5)
 starts from the itemized deductions allowed under the Internal Revenue Code and has no separate AMT rule.
 [IRC §56(b)(1)(E)](../sources/p4-fed-usc-56.txt#L134) turns section 68 off for AMT, consistent with the instructions.
-Line 2 is a whole-dollar entry, so $0.44 of AMT leaves it blank and $0.50 fills it.
+The [IRS rounding instructions, p. 23](https://www.irs.gov/pub/irs-pdf/i1040gi.pdf#page=23)
+allow cents or consistent whole dollars. [Form 6251 line 11](https://www.irs.gov/pub/irs-pdf/f6251.pdf#page=1)
+subtracts line 10 from line 9. Rounding the same two amounts preserves their order, so a positive rounded
+difference requires a positive unrounded difference. The converse fails. At $35,301.24 and $35,300.76,
+the difference is $0.48 with cents and zero with whole dollars.
 
-**Who qualifies.** The limitation starts above the thresholds, where SALT is at most $40,400. AMT is largest at a
-bracket kink of the regular schedule ([Rev. Proc. 2025-32](../sources/p4-fed-irs-inflation.txt)). With the full
-$40,400 of SALT, tentative AMT stays at least $1,240 below regular tax for a single filer and $1,888 for a joint
-filer. Only heads of household can owe it, by up to $326. They need about $39,200 of SALT, AMTI of
-$226,000–$247,000 and hence AGI from $374,651 to about $509,000. In 6,000 random returns near that range, all 147
-changed ones were heads of household who own, with bills from $23,895. Their annual tax fell by $2 to $169.
-The largest independent result is $176, at $508,000 of wages. No return without AMT changed.
-Separate filing is outside the household choices.
+The household calculation uses any positive decimal difference before rounding, including fractions of a cent.
+That convention does not predict every filed line. Earlier rounding can change the operands. For example, take a
+head with $480,000 wages, $241,525 gifts and $684,403 spending at 5.72%. AMTI is $240,875. With $39,147.8516
+sales tax, $39,201.50 tentative tax is below $39,201.515616 regular tax. With $39,148 on Schedule A,
+regular tax becomes $39,201.48 and lines 9 and 10 give $39,202 − $39,201 = $1.
+On a filed return the reported Schedule 2 amount controls, including an explicit zero.
 
-The [eight goldens](../../../../tests/us/p794/schedule-i.json) use a head aged 40, one child aged 10, a $41,000
-net bill and no premium, spending or miles. AMTI is wages less interest and gifts above 0.5% of wages.
-Tentative tax is 26% × (AMTI − $90,100). Regular tax at $201,750 and $256,200 of taxable income is $39,207 and
+The [goldens](../../../../tests/us/p794/schedule-i.json) use a head aged 40, one child aged 10,
+no premium or miles and either the income or sales tax election. Owners have a $41,000 net bill
+and zero spending unless specified. AMTI is wages less interest and gifts above 0.5% of wages.
+Using the [2026 schedules](../sources/p4-fed-irs-inflation.txt), tentative tax is 26% × (AMTI − $90,100).
+Regular tax at $201,750 and $256,200 of taxable income is $39,207 and
 $56,631, with 24% below and 32% between. Wisconsin tax is 7.65% × (wages − $1,400) − $8,422.46.
 Payroll is $11,439 + 1.45% of wages + 0.9% above $200,000. Subtract the credit and $300 for school.
 
 | Wages | Gifts or interest | Regular | Tentative | AMT | Credit | State | Annual | Limited result |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 387,000 | 163,071 gifts | 35,298.36 | 35,298.64 | 0.28 | 8,154 | 12,622 | 107,054.14 | +16 |
 | 388,200 | 148,000 gifts | 39,204.84 | 39,530.66 | 325.82 | 7,400 | 13,468 | 112,760.36 | +16 |
 | 430,000 | 190,000 gifts | 39,207.00 | 39,533.00 | 326.00 | 9,500 | 14,565 | 114,842.00 | +65 |
+| 480,160 | 244,558 gifts | 38,454.228 | 38,454.728 | 0.50 | 12,004 | 15,899 | 114,665.84 | +137 |
 | 505,000 | 258,000 interest | 40,759.00 | 40,794.00 | 35.00 | 12,900 | 16,903 | 120,203.50 | +160 |
-| 500,000 | 254,924 gifts | 40,943.32 | 40,943.76 | 0.44 | 12,346 | 17,074 | 120,406.76 | same |
+| 500,000 | 254,924 gifts | 40,943.32 | 40,943.76 | 0.44 | 12,500 | 16,920 | 120,252.76 | +154 |
 | 500,000 | 254,925 gifts | 40,943.00 | 40,943.50 | 0.50 | 12,500 | 16,920 | 120,252.50 | +154 |
 | 500,000 | 276,625 gifts | 35,301.00 | 35,301.50 | 0.50 | 12,500 | 16,920 | 114,610.50 | +154 |
-| 500,000 | 276,626 gifts | 35,300.76 | 35,301.24 | 0.48 | 12,346 | 17,074 | 114,764.24 | same |
+| 500,000 | 276,626 gifts | 35,300.76 | 35,301.24 | 0.48 | 12,500 | 16,920 | 114,610.24 | +154 |
 
-The eighth golden, at $254,916 of gifts, has no AMT, the same $12,346 credit and $120,408.88 of annual tax.
+At $387,000, the $40,400 bill fills the SALT cap. AMTI is $225,864 and taxable income is $185,464.
+The credit is 5% × $163,071 rounded to $8,154. Subtract it and $300 from $21,076.
+Add $35,298.64 federal, $18,733.50 payroll and the bill to $12,622. Omitting the payment on the
+filed return gives the same state tax. At $500,000 with $254,924 gifts, AMTI is $247,576 and taxable
+income is $207,176. Add $40,943.76 federal, $21,389 payroll and the bill to $29,720 − $12,500 − $300.
+
+The $480,160 renter elects $688,625 × 5.72% = $39,389.35 of sales tax. AMTI is $238,002.80
+and taxable income is $198,613.45. Wisconsin allows half of wages in gifts. Subtract 5% × $240,080
+and $300 school credit from $28,203. Add $38,454.728 federal, $20,922.76 payroll and sales tax.
+Two other renters test exact ties at the 24% and 32% brackets. At $480,000 wages, $241,505 gifts
+and $684,375 spending, both taxes equal $39,206.70. At $480,160, $241,626 and $684,500, both equal
+$39,217.048. The pools of $279,146 and $279,233 lose $3,161 and $3,165. Both carry .9886, so credits
+are $11,863 and $11,867. State taxes are $16,027 and $16,036. Add federal, payroll and sales
+($39,146.25 and $39,153.40) for $115,298.95 and $115,329.21.
+
+The owner at $254,916 of gifts has no AMT, a $12,346 credit and $120,408.88 of annual tax.
 For $388,200, taxable income is $388,200 − $146,059 − $40,400 = $201,741. State tax is $21,168 − $7,400 − $300.
 At $500,000, gifts are held to $250,000. The limited pool is $250,000 + $41,000 + $17,082 and loses
 3% × $125,350 = $3,761 (half up), leaving .9877.
 
 ### Tax payment missing from a filed return
 
-The household path always supplies the payment. A direct filed return can omit it. The pool then holds at least the
-owner's paid bill, or the capped federal SALT if larger. A growing payment raises the retained ratio
-towards one, and Worksheet C line 4 stops it at .9999 once the 3% reduction rounds to $1. The engine
-prices both ends together with the other open facts. If signed annual tax can move by more than
-$15, it withholds the result. Otherwise it publishes the smaller credit, at most $15 below the filed one.
+The household path supplies the payment. On a filed return, an uncapped itemized SALT total fixes the pool.
+Otherwise, when Schedule I needs the missing payment, use the larger of paid property tax and the federal
+SALT deduction as the minimum. At the other end, Worksheet C line 4 approaches .9999 for any positive
+reduction. Price both ends with all other open facts and require identical net state tax across the combinations.
+Any disagreement withholds the result and names the payment, even at $1. A zero reduction needs no payment.
 
-With $10,010 of gifts, no bill and no premium, the ends are:
+With $10,010 of gifts, no premium and no bill unless shown, the two ends give these amounts.
 
-| Return | Reduction | Lowest ratio and credit | Highest | Result |
+| Return | Reduction | Initial ratio and credit | Limiting credit | Result |
 | --- | ---: | ---: | ---: | --- |
 | Single $340,601 | 0 | 1.0000, 501 | 501 | $17,580 − $501 = $17,079 |
 | Head $374,666 | 0 | 1.0000, 501 | 501 | $20,132 − $501 = $19,631 |
 | Joint $408,766 | 0 | 1.0000, 501 | 501 | $20,786 − $501 = $20,285 |
 | Single $340,617 | 1 | .9999, 500 | 500 | $17,581 − $500 = $17,081 |
-| Single $351,250 | 320 | .9680, 485 | 500 | $18,395 − $485 = $17,910 |
+| Single $351,250 | 320 | .9680, 485 | 500 | Withheld, $17,910 to $17,895 |
 | Single $351,300 | 321 | .9679, 484 | 500 | Withheld, $16 |
-| Single $360,600, $20,000 bill | 600 | .9800, 491 | 500 | $19,110 − $491 − $300 = $18,319 |
+| Single $360,600, $20,000 bill | 600 | .9800, 491 | 500 | Withheld, $18,319 to $18,310 |
 
-Joint tax is 5.3% × (AGI − $1,400) − $804.69. The $15 case is withheld on $1,000 of rent until heat is
-known, because that adds $7 of school credit ($25 or $32). A 4,000-return comparison tried 9 to 15 payments on each
-return, up to $1 trillion. No published result was more than $15 away and no withheld range was $15 or less.
-The prior head withheld 1,734 of those returns. Now 796 are withheld.
+Joint tax is 5.3% × (AGI − $1,400) − $804.69. At $340,617 with $1,000 rent, heat changes the
+school credit from $25 to $32. The itemized credit stays $500 at both ends. With heat included,
+the result is $17,056. At $341,300 the $21 reduction leaves .9979 of $10,010, rounding to $9,989
+and a $499 credit. The other end gives $500, so the return is withheld.
+
+**Interior reversal.** The single renter with $352,600 wages, $398 gifts, $26,455 medical, zero rent
+and federal standard has $10 above the medical floor and a $360 income-based reduction. At payments
+of $0 and $3, Worksheet B rounds 80% of $398 and $401 to $318 and $321. Both leave $80, but
+$80 / $398 and $80 / $401 carry .2010 and .1995. Allocated gifts round to $80 and $79.
+The 5% credit on $90 or $89 gives $5 or $4. At $10,000, the $360 reduction leaves .9653,
+$384 in gifts and a $20 credit. Subtracting from $18,498 gives $18,493, $18,494 and $18,478.
+The full $16 range exceeds the $15 difference at the ends.
+
+**Brute force.** A scratch sweep used the $340,601 and $352,600 single renters and a grid of 16 excess
+incomes ($1–$200,000), 16 gifts ($1–$30,000), four medical amounts above the floor and four
+interest and property combinations. Of 4,098 omitted returns, 1,893 completed and 2,205 withheld.
+An independent integer worksheet tried every $1–$40,400 payment on every completion. Of 76,477,200
+comparisons, 32 differed by $1 and none by more. The engine also priced $0 and $10 billion on each
+return and every $1–$10,000 payment on both reproductions, 28,196 explicit checks in total.
 
 The [80% cap](p6c-wi.md#itemized-deduction-credit) now also runs on production data. Gifts and sales tax of $10,000
 each at $2 million of wages keep .2000 and earn $100. An 8% cap would give $460.

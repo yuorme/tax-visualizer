@@ -1,5 +1,5 @@
 import type { FederalCalculator, FederalProvisionalCalculator } from "../../contracts/stages.ts";
-import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
+import { decimalProduct, decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
 import { form2441 } from "./care.ts";
 import { federalCredits } from "./credits.ts";
 import { deductions } from "./deductions.ts";
@@ -127,21 +127,26 @@ export const calculateFederal = (
       const amt = program(data, "incomeTax", "us-federal-amt-v1", filingUnit.filingStatus).params;
       // Form 6251 line 2b removes taxable property-tax recoveries from regular AGI.
       // Form 6251 adds back both the standard deduction and the Schedule 1-A senior deduction.
-      const amti =
-        decimalSum(agi, -(candidate.taxablePropertyTaxRecovery ?? 0), -proxy.propertyTaxRecovery) -
-        deduction.amtDeduction;
+      const amti = decimalSum(baseAgi, -(candidate.taxablePropertyTaxRecovery ?? 0), -deduction.amtDeduction);
       const amtExemption = Math.max(
         0,
         byStatus(amt, "exemption", filingUnit.filingStatus) -
           Math.max(0, amti - byStatus(amt, "exemption-phaseout-start", filingUnit.filingStatus)) *
             number(amt, "exemption-phaseout-rate", "fraction"),
       );
-      const amtTaxableExcess = Math.max(0, amti - amtExemption);
+      const amtTaxableExcess = Math.max(0, decimalSum(amti, -amtExemption));
       const amtRateBoundary = number(amt, "upper-rate-start", "USD/year");
-      const tentativeMinimumTax =
-        Math.min(amtTaxableExcess, amtRateBoundary) * number(amt, "lower-rate", "fraction") +
-        Math.max(0, amtTaxableExcess - amtRateBoundary) * number(amt, "upper-rate", "fraction");
-      const alternativeMinimumTax = Math.max(0, tentativeMinimumTax - regular);
+      // Wisconsin Schedule I distinguishes an exact tie from any positive Form 6251 line 11.
+      const tentativeMinimumTax = decimalSum(
+        decimalProduct(Math.min(amtTaxableExcess, amtRateBoundary), number(amt, "lower-rate", "fraction")),
+        decimalProduct(Math.max(0, amtTaxableExcess - amtRateBoundary), number(amt, "upper-rate", "fraction")),
+      );
+      let alternativeMinimumTax = 0;
+      if (tentativeMinimumTax > 0) {
+        const income = Math.max(0, decimalSum(agi, -deduction.line10Deduction, -enhanced));
+        const line10 = regularIncomeTax(income, filingUnit.filingStatus, data, true);
+        alternativeMinimumTax = Math.max(0, decimalSum(tentativeMinimumTax, -line10));
+      }
       const taxBeforeCredits = regular + alternativeMinimumTax;
       const earned = earnedIncomeCredit(filingUnit, earnedIncome, agi, data);
       const employeeFica = () => {

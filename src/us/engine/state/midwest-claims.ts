@@ -47,6 +47,11 @@ export function compareClaims<T>(
           return { status: "incomplete", gaps: [...gaps.values()] };
       }
   }
+  // Worksheet B rounding can reverse the direction inside the payment range.
+  if (inputs.wiScheduleITaxes === "minimum" && low !== high) {
+    gaps.delete(scheduleITaxesGap.path);
+    return { status: "incomplete", gaps: [scheduleITaxesGap, ...gaps.values()] };
+  }
   return decimalSum(high, -low) > materiality.annualTaxUsd
     ? { status: "incomplete", gaps: [...gaps.values()] }
     : baseline;
@@ -72,14 +77,18 @@ export const scheduleITaxesGap: CoverageGap = {
   reason: "Wisconsin Schedule I needs uncapped income or sales tax paid",
 };
 
-/** A filed return can omit the payment. Price both ends with the other open facts and publish the smaller credit. */
-export function scheduleITaxesBounds(inputs: Facts, paid: number | undefined) {
-  if (paid !== undefined) return { common: inputs, changes: [] };
+/** Retry only when Schedule I actually needs the missing payment. Cross both ends with every open fact. */
+export function compareFiledClaims<T>(...args: Parameters<typeof compareClaims<T>>): Covered<T> {
+  const result = compareClaims(...args);
+  const [inputs, changes, price, score] = args;
   const { path, reason } = scheduleITaxesGap;
-  return {
-    common: { ...inputs, wiScheduleITaxes: "minimum" } satisfies Facts,
-    changes: [variation(path, reason, { wiScheduleITaxes: "unlimited" })],
-  };
+  if (result.status === "complete" || !result.gaps.some(g => g.path === path)) return result;
+  return compareClaims(
+    { ...inputs, wiScheduleITaxes: "minimum" },
+    [...changes, variation(path, reason, { wiScheduleITaxes: "unlimited" })],
+    price,
+    score,
+  );
 }
 
 export function wisconsinClaims(
