@@ -1,0 +1,67 @@
+{
+  "household": [
+    {
+      "id": "issue example: a one-dollar payer range moves a table row, $4",
+      "wages": [31850, 2000],
+      "care": 801,
+      "senior": true,
+      "line14": 1199,
+      "annual": -2866.48
+    },
+    {
+      "id": "issue example: the full payer range is $89",
+      "wages": [31850, 2000],
+      "care": 2000,
+      "senior": true,
+      "gap": "mdDependentCarePayer"
+    },
+    { "id": "line 14 range of $150 is $12", "wages": [90000, 4050], "care": 3000, "line14": 1050, "annual": 16383.83 },
+    { "id": "line 14 range of $250 is $20", "wages": [90000, 3950], "care": 3000, "gap": "mdDependentCarePayer" },
+    {
+      "id": "Schedule A feedback brings $17 of state and county tax to $11",
+      "wages": [90000, 3970],
+      "care": 3000,
+      "mortgage": 29960,
+      "line14": 970,
+      "annual": 14352.71
+    },
+    {
+      "id": "Schedule A stays in one table row and leaves $20",
+      "wages": [90000, 3970],
+      "care": 3000,
+      "mortgage": 30000,
+      "gap": "mdDependentCarePayer"
+    },
+    {
+      "id": "student months are fixed and the payer range is $11",
+      "wages": [90000, 150],
+      "care": 1250,
+      "student": true,
+      "line14": 0,
+      "annual": 16306.48
+    },
+    {
+      "id": "student months $15 and the payer range $11 give $26 together",
+      "wages": [90000, 150],
+      "care": 1280,
+      "student": true,
+      "gap": "mdDependentCarePayer"
+    }
+  ],
+  "pension": [
+    { "id": "railroad pension, payer $12", "second": 4050, "kind": "railroad", "line14": 1050, "annual": 16395.83 },
+    {
+      "id": "unclassified pension $8, payer fixed",
+      "second": 4200,
+      "kind": "unclassified",
+      "line14": 1200,
+      "annual": 16433.3
+    },
+    {
+      "id": "unclassified pension $8 and payer $12 give $20",
+      "second": 4050,
+      "kind": "unclassified",
+      "gap": "annualQualifyingPension"
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import {
   wvBillFloor,
   wvHomestead,
 } from "../state/base/regions/sa/retirement.ts";
+import { type MarylandCareTrial, marylandPayerGap, searchPayerShares } from "../state/base/regions/sa/rules.ts";
 import {
   familyIncomeGap,
   missingFamilyIncome,
@@ -800,6 +801,55 @@ export function priceSeniorElection(
   return baseline;
 }
 
+// An unresolved payer share or deemed-pay month, each of which the election can leave open.
+const marylandCarePaths = new Set([
+  "mdDependentCarePayer",
+  "careExpenseBasis",
+  "careTentativeCredit",
+  "deemedEarningsMonths",
+  "dependentCare",
+]);
+
+/** Form 502 Worksheet 13D needs each spouse's care share. Price the whole return, with Schedule A, across them. */
+function marylandPayerPrice(
+  data: JurisdictionData,
+  price: (inputs: JurisdictionInputs) => Covered<ScoredElection>,
+  floors: WeakMap<ScoredElection, number>,
+): (inputs: JurisdictionInputs) => Covered<ScoredElection> {
+  const set = data.incomeTax.base;
+  const program = set.status === "available" && set.programs.find(p => p.program === "md-resident-base-v2");
+  if (!program) return price;
+  return facts => {
+    const open = price(facts);
+    if (open.status === "complete" || !open.gaps.every(g => marylandCarePaths.has(g.path))) return open;
+    const cap = number(program.params, "two-income-subtraction-cap", "USD/year");
+    let best: ScoredElection | undefined;
+    let low = Infinity;
+    const observeMarylandTotal = (total: number) => {
+      low = Math.min(low, total);
+    };
+    const trial = (mdTwoIncomeShare: number) => {
+      const trialFacts: MarylandCareTrial = { ...facts, mdTwoIncomeShare, observeMarylandTotal };
+      const result = price(trialFacts);
+      if (result.status !== "complete") return;
+      const election = result.value;
+      low = Math.min(low, election.score);
+      if (!best || election.score > best.score) best = election;
+      return election;
+    };
+    const wide = () => !!best && decimalSum(best.score, -low) > materiality.annualTaxUsd;
+    // Federal tax can rise in steps as a larger line 14 shrinks the state tax deducted on Schedule A.
+    const stepped = (a: ScoredElection, b: ScoredElection) => a.federal.netIncomeTax !== b.federal.netIncomeTax;
+    if (!searchPayerShares(cap, trial, stepped, wide) || !best) return open;
+    if (wide()) {
+      const { path, message } = marylandPayerGap();
+      return { status: "incomplete", gaps: [{ path, reason: message }] };
+    }
+    floors.set(best, low);
+    return { status: "complete", value: best };
+  };
+}
+
 // DE and VA can switch filing methods. MD and WV cap individual exclusions. Search by
 // recipient dollars so a switch cannot change the search coordinates. Hold other
 // unknowns (including a small RTC payment) fixed while bracketing each federal step.
@@ -809,6 +859,7 @@ function mixedPensionRange(
   retirement: CoverageGap,
   min: number,
   max: number,
+  lowest: (election: ScoredElection) => number,
 ): Covered<{ min: number; max: number }> {
   for (const bound of ["minimum", "maximum"] as const) {
     const trials = new Map<string, ScoredElection>();
@@ -829,7 +880,7 @@ function mixedPensionRange(
       if (left.status === "incomplete") return left;
       const right = trial(hi);
       if (right.status === "incomplete") return right;
-      min = Math.min(min, left.value.score, right.value.score);
+      min = Math.min(min, lowest(left.value), lowest(right.value));
       max = Math.max(max, left.value.score, right.value.score);
       if (max - min > materiality.annualTaxUsd) return { status: "incomplete", gaps: [retirement] };
       if (left.value.federal.netIncomeTax === right.value.federal.netIncomeTax) continue;
@@ -850,8 +901,12 @@ function priceSouthAtlantic(
   scenario: UsScenario,
   data: JurisdictionData,
   inputs: JurisdictionInputs,
-  price: (inputs: JurisdictionInputs) => Covered<ScoredElection>,
+  priceElection: (inputs: JurisdictionInputs) => Covered<ScoredElection>,
 ): Covered<ScoredElection> {
+  // The lowest total an election leaves open. Its score is the highest.
+  const floors = new WeakMap<ScoredElection, number>();
+  const lowest = (election: ScoredElection) => floors.get(election) ?? election.score;
+  const price = data.jurisdiction === "US-MD" ? marylandPayerPrice(data, priceElection, floors) : priceElection;
   const retirement = saRetirementGap(scenario.filingUnit, data, inputs);
   const common: JurisdictionInputs = retirement ? { ...inputs, saRetirementBound: "ordinary" } : inputs;
   const baseline = price(common);
@@ -880,8 +935,8 @@ function priceSouthAtlantic(
     const facts = !original && bill.status === "available" ? { ...common, annualOwnerTax: { ...bill, value } } : common;
     const first = original ? baseline : price(facts);
     if (first.status === "incomplete") return first;
-    let min = first.value.score;
-    let max = min;
+    let min = lowest(first.value);
+    let max = first.value.score;
     if (retirement) {
       const last = price({ ...facts, saRetirementBound: "maximum" });
       if (last.status === "incomplete") return last;
@@ -889,7 +944,7 @@ function priceSouthAtlantic(
       if (midAtlantic) {
         const least = price({ ...facts, saRetirementBound: "minimum" });
         if (least.status === "incomplete") return least;
-        min = Math.min(min, least.value.score, last.value.score);
+        min = Math.min(min, lowest(least.value), lowest(last.value));
         max = Math.max(max, least.value.score, last.value.score);
         if (max - min > materiality.annualTaxUsd) return { status: "incomplete", gaps: [retirement] };
         if (
@@ -905,6 +960,7 @@ function priceSouthAtlantic(
             retirement,
             min,
             max,
+            lowest,
           );
           if (mixed.status === "incomplete") return mixed;
           ({ min, max } = mixed.value);
@@ -915,7 +971,7 @@ function priceSouthAtlantic(
         const pair = intervals.pop();
         if (!pair) break;
         const [a, b] = pair;
-        min = Math.min(min, a.score, b.score);
+        min = Math.min(min, lowest(a), lowest(b));
         max = Math.max(max, a.score, b.score);
         if (max - min > materiality.annualTaxUsd) return { status: "incomplete", gaps: [retirement] };
         if (retirement.path !== "annualQualifyingPension" || a.federal.netIncomeTax === b.federal.netIncomeTax)

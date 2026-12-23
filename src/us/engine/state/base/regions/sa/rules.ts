@@ -242,6 +242,48 @@ function bandAmount(value: Parameters<typeof rows>[0], agi: number, key: string,
   return number(selected, key, "USD/year");
 }
 
+/** Trial facts the Maryland pricers add. Household inputs never carry them. */
+export type MarylandCareTrial = BaseRuleContext["input"]["jurisdictionInputs"] & {
+  /** Form 502 line 14 dollars above its lowest value over the payer shares. Unset means the shares are unknown. */
+  mdTwoIncomeShare?: number;
+  observeMarylandTotal?: (total: number) => void;
+};
+
+export function marylandPayerGap() {
+  return new CoverageError(
+    "mdDependentCarePayer",
+    "Worksheet 13D requires each spouse's share of care expenses (https://github.com/yuorme/tax-visualizer/issues/669).",
+  );
+}
+
+/**
+ * Visit the lowest and highest payer shares, then bisect each interval whose ends sit on different tax steps.
+ * Between steps the signed total moves one way with line 14, so its ends bound it.
+ */
+export function searchPayerShares<T>(
+  cap: number,
+  price: (share: number) => T | undefined,
+  stepped: (a: T, b: T) => boolean,
+  stop: () => boolean,
+) {
+  const first = price(0);
+  if (first === undefined) return false;
+  const last = cap ? price(cap) : first;
+  if (last === undefined) return false;
+  const pending: [number, T, number, T][] = [[0, first, cap, last]];
+  while (pending.length && !stop()) {
+    const next = pending.pop();
+    if (!next) break;
+    const [low, a, high, b] = next;
+    if (high - low <= 1 || !stepped(a, b)) continue;
+    const middle = Math.floor((low + high) / 2);
+    const value = price(middle);
+    if (value === undefined) return false;
+    pending.push([low, a, middle, value], [middle, value, high, b]);
+  }
+  return true;
+}
+
 export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
   const {
     input,
@@ -249,29 +291,96 @@ export function maryland(context: BaseRuleContext): readonly StateTaxBase[] {
   } = context;
   const worksheet = federalLines(input).additionalLines;
   const subtract = context.programs.some(rule => rule.program === "md-dependent-care-subtraction-v2");
-  if (!subtract || !hasForm2441Lines(worksheet)) return marylandBase(context, 0);
-  const [low, high] = filedCareBasisRange(input, federalData);
-  if (low === high) return marylandBase(context, low);
-  // Payments alone can bound line 6. Check the endpoints first, then each interior
-  // whole-dollar settlement, including county tax and the refundable supplement.
-  if (input.federalCareSource !== "household" && federalData && low < high) {
-    const calculate = createStateCreditCalculator({ federalData });
-    let least = Infinity;
-    let highest = -Infinity;
-    for (let i = low; i <= high; i++) {
-      const basis = i === low ? high : i - 1;
-      const [base] = marylandBase(context, basis);
-      const total = marylandSettlement(input, base, federalData, calculate);
-      least = Math.min(least, total);
-      highest = Math.max(highest, total);
-      if (highest - least > materiality.annualTaxUsd) break;
-    }
-    if (highest - least <= materiality.annualTaxUsd) return marylandBase(context, low);
+  const [low, high] = subtract && hasForm2441Lines(worksheet) ? filedCareBasisRange(input, federalData) : [0, 0];
+  const facts = input.jurisdictionInputs as MarylandCareTrial;
+  // Household elections also price the Schedule A feedback, so they try the payer shares outside this stage.
+  const household = input.federalCareSource === "household";
+  const basisGap = () =>
+    new CoverageError(
+      "careExpenseBasis",
+      "Maryland Form 502 needs Form 2441 line 6 for the care subtraction. See https://github.com/yuorme/tax-visualizer/issues/693.",
+    );
+  if (low > high || (low < high && (household || !federalData))) throw basisGap();
+  const first = marylandBase(context, low);
+  const missingGross = first.filing?.missingGross ?? false;
+  if (household) {
+    if (first.payerOpen && facts.mdTwoIncomeShare === undefined) throw marylandPayerGap();
+    if (facts.observeMarylandTotal && input.pass === "final" && federalData)
+      facts.observeMarylandTotal(
+        decimalSum(
+          federalLines(input).netIncomeTax,
+          marylandSettlement(input, first.base, federalData).total,
+          facts.marylandLocality ? 0 : (context.options.localIncomeTaxPaid ?? 0),
+        ),
+      );
+    return [first.base];
   }
-  throw new CoverageError(
-    "careExpenseBasis",
-    "Maryland Form 502 needs Form 2441 line 6 for the care subtraction. See https://github.com/yuorme/tax-visualizer/issues/693.",
-  );
+  if (low === high && !first.payerOpen && !missingGross) return [first.base];
+  if (!federalData) throw missingGross ? missingMarylandGross() : marylandPayerGap();
+
+  // Price every open fact together: line 6, the payer shares and the filing decision.
+  const calculate = createStateCreditCalculator({ federalData });
+  // Named localities settle on the return. Only the filing-required alternative
+  // can incur the separate statewide benchmark.
+  const benchmark =
+    !missingGross || facts.marylandLocality
+      ? 0
+      : decimalProduct(
+          decimalSum(...input.workers.map(w => w.grossAnnualWages)),
+          decimalSum(
+            amount(facts.countyEffectivePercentOfGross, "countyEffectivePercentOfGross"),
+            amount(facts.cityEffectivePercentOfGross, "cityEffectivePercentOfGross"),
+          ),
+        ) / 100;
+  const cap = number(context.program.params, "two-income-subtraction-cap", "USD/year");
+  let least = Infinity;
+  let most = -Infinity;
+  let belowLeast = Infinity;
+  let belowMost = -Infinity;
+  let filingMatters = false;
+  let payerMatters = false;
+  const spread = () => decimalSum(most, -least);
+  const record = (total: number) => {
+    least = Math.min(least, total);
+    most = Math.max(most, total);
+    facts.observeMarylandTotal?.(total);
+  };
+  for (let i = low; i <= high; i++) {
+    const basis = i === low ? low : i === low + 1 ? high : i - 1;
+    let start = Infinity;
+    let end = -Infinity;
+    const settle = (share: number) => {
+      const trial = marylandBase(context, basis, share);
+      const settled = marylandSettlement(input, trial.base, federalData, calculate);
+      record(settled.total);
+      let required = settled;
+      if (missingGross) {
+        belowLeast = Math.min(belowLeast, settled.total);
+        belowMost = Math.max(belowMost, settled.total);
+        const filed = marylandBase(context, basis, share, true).base;
+        required = marylandSettlement(input, filed, federalData, calculate);
+        const total = decimalSum(required.total, benchmark);
+        filingMatters ||= total !== settled.total;
+        record(total);
+      }
+      start = Math.min(start, required.total);
+      end = Math.max(end, required.total);
+      return required;
+    };
+    searchPayerShares(
+      marylandBase(context, basis).payerOpen ? cap : 0,
+      settle,
+      (a, b) => a.povertyRelief !== b.povertyRelief,
+      () => spread() > materiality.annualTaxUsd,
+    );
+    if (basis === low) payerMatters = decimalSum(end, -start) > materiality.annualTaxUsd;
+    if (spread() > materiality.annualTaxUsd) break;
+  }
+  if (spread() <= materiality.annualTaxUsd) return [marylandBase(context, low, 0).base];
+  if (missingGross && filingMatters && decimalSum(belowMost, -belowLeast) <= materiality.annualTaxUsd)
+    throw missingMarylandGross();
+  if (low < high && !payerMatters) throw basisGap();
+  throw marylandPayerGap();
 }
 
 function marylandSettlement(
@@ -286,12 +395,16 @@ function marylandSettlement(
   const tax = calculate(stage);
   if (tax.status === "incomplete") throw new CoverageError(tax.gaps[0].path, tax.gaps[0].reason);
   const state = marylandLocalTaxes(stage, federalData, tax.value);
-  return (
-    state.netIncomeTax +
-    (state.returnLines.countyIncomeTax ?? 0) +
-    (state.returnLines.cityIncomeTax ?? 0) -
-    (state.localSupplement?.amount ?? 0)
-  );
+  return {
+    total: decimalSum(
+      state.netIncomeTax,
+      state.returnLines.countyIncomeTax ?? 0,
+      state.returnLines.cityIncomeTax ?? 0,
+      -(state.localSupplement?.amount ?? 0),
+    ),
+    // The local poverty relief starts or stops with the state credit.
+    povertyRelief: state.nonrefundableCredits.some(c => c.programId === "md-poverty-credit" && c.amount > 0),
+  };
 }
 
 function missingMarylandGross() {
@@ -343,7 +456,13 @@ function marylandFilingLines({ input, program }: BaseRuleContext) {
   return { lines: { filingThreshold: threshold, belowFilingThreshold: Number(below) }, missingGross };
 }
 
-function marylandBase(context: BaseRuleContext, care: number): readonly StateTaxBase[] {
+/** One Maryland return for a given line 6 and payer share. `filingRequired` prices the other filing decision. */
+function marylandBase(
+  context: BaseRuleContext,
+  care: number,
+  share = (context.input.jurisdictionInputs as MarylandCareTrial).mdTwoIncomeShare,
+  filingRequired = false,
+) {
   const income = ordinary(context, false, true);
   const { input, program } = context;
   const p = program.params;
@@ -357,19 +476,19 @@ function marylandBase(context: BaseRuleContext, care: number): readonly StateTax
     ? Math.max(0, Math.min(...retirement.columns.map(c => c.agi)))
     : Math.min(...input.workers.map(w => w.federalIncomeWages));
   let twoIncome = joint ? Math.round(Math.min(lesser, number(p, "two-income-subtraction-cap", "USD/year"))) : 0;
+  let payerOpen = false;
   if (joint && care > 0) {
-    // Worksheet 13D attributes line 9 to its payer. The lowest line 14 charges it all to the lower earner.
-    // Even with an optimal allocation, the lower column cannot exceed half the remaining combined income.
-    const minimum = Math.min(twoIncome, Math.max(0, Math.round(lesser) - care));
+    // Worksheet 13D line 4 takes each spouse's own share of line 9. The lowest line 14 charges it all to the
+    // lower earner. Even with an optimal allocation, the lower column cannot exceed half the remaining income.
+    let minimum = Math.min(twoIncome, Math.max(0, Math.round(lesser) - care));
     twoIncome = Math.min(twoIncome, Math.max(0, Math.floor((agi - excluded - care) / 2)));
+    // Filed wages that exceed the income on the return cannot bound either column.
+    if (minimum > twoIncome) minimum = 0;
     // Below the filing floor both liabilities are zero. The refundable credits
     // use federal amounts and tax before credits, independent of line 14.
-    if (minimum !== twoIncome && filing?.missingGross) throw missingMarylandGross();
-    if (minimum !== twoIncome && !filing?.lines.belowFilingThreshold)
-      throw new CoverageError(
-        "mdDependentCarePayer",
-        "Worksheet 13D requires each spouse's share of care expenses (https://github.com/yuorme/tax-visualizer/issues/669).",
-      );
+    const required = filingRequired || !filing?.lines.belowFilingThreshold;
+    payerOpen = minimum !== twoIncome && (required || !!filing?.missingGross);
+    if (required && share !== undefined) twoIncome = Math.min(twoIncome, minimum + share);
   }
   const bands = group(p["exemption-bands"], "exemption-bands");
   const perPerson = bandAmount(
@@ -412,6 +531,7 @@ function marylandBase(context: BaseRuleContext, care: number): readonly StateTax
     {
       ...lines,
       ...filing?.lines,
+      ...(filingRequired && { belowFilingThreshold: 0 }),
       ...(retirement && {
         taxableBenefitsExcluded: retirement.benefits,
         pensionExclusion: excluded - retirement.benefits - retirement.reader,
@@ -421,30 +541,7 @@ function marylandBase(context: BaseRuleContext, care: number): readonly StateTax
       ...((care || hasForm2441Lines(federalLines(input).additionalLines)) && { dependentCareSubtraction: care }),
     },
   );
-  if (filing?.missingGross) {
-    const { federalData } = context.options;
-    if (!federalData) throw missingMarylandGross();
-    const required = { ...base, returnLines: { ...base.returnLines, belowFilingThreshold: 0 } };
-    const facts = input.jurisdictionInputs;
-    // Named localities settle on the return. Only the filing-required alternative
-    // can incur the separate statewide benchmark.
-    const benchmark = facts.marylandLocality
-      ? 0
-      : decimalProduct(
-          decimalSum(...input.workers.map(w => w.grossAnnualWages)),
-          decimalSum(
-            amount(facts.countyEffectivePercentOfGross, "countyEffectivePercentOfGross"),
-            amount(facts.cityEffectivePercentOfGross, "cityEffectivePercentOfGross"),
-          ),
-        ) / 100;
-    const change = decimalSum(
-      marylandSettlement(input, required, federalData),
-      benchmark,
-      -marylandSettlement(input, base, federalData),
-    );
-    if (Math.abs(change) > materiality.annualTaxUsd) throw missingMarylandGross();
-  }
-  return [base];
+  return { base, filing, payerOpen };
 }
 
 export function northCarolina(context: BaseRuleContext): readonly StateTaxBase[] {

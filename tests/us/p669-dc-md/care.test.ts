@@ -155,7 +155,10 @@ test("Maryland worksheet 13D only requires payer shares when the lower earner's 
   });
   s.filingUnit.dependentCare = { persons: [{ personId: "child-5", ageAtCare: 5, netExpenses: 3000 }] };
   assert.equal(complete(s, data).income.stateReturn.bases[0].returnLines.twoIncomeSubtraction, 1200);
+  // $1 less lets the payer move line 14 by only $1, which cannot move the total by more than $15 (#984).
   s.filingUnit.adults[1].grossAnnualWages--;
+  assert.equal(complete(s, data).income.stateReturn.bases[0].returnLines.twoIncomeSubtraction, 1199);
+  s.filingUnit.adults[1].grossAnnualWages = 3000;
   assert.ok(incomplete(s, data).some(g => g.path === "mdDependentCarePayer" && g.reason.includes("/issues/669")));
   // Both spouses have different qualifying student months. The expense consumes their combined actual wages.
   for (const worker of s.filingUnit.adults) worker.grossAnnualWages = 1;

@@ -10,6 +10,7 @@ import { byStatus, CoverageError, excess, federalLines, number } from "../../sha
 import type { BaseRuleContext, StateBaseFormula, StateBaseRuleWithCandidates } from "../../types.ts";
 import { filedTax } from "../sc/filed.ts";
 import { retirementGap, uncertainPension, wvBillFloor } from "./retirement.ts";
+import type { MarylandCareTrial } from "./rules.ts";
 import { unallocatedIncome, virginiaRetirement } from "./virginia-retirement.ts";
 
 type Adult = FilingUnit["adults"][number];
@@ -199,11 +200,20 @@ export function filedAtlanticContext(
     bill.value > 0 &&
     wvBillFloor(input.data, input.filingUnit, input.jurisdictionInputs, bill.value) < bill.value;
   if (!gap && !gross) return context;
+  // Maryland also reports the totals its care payer and filing facts leave open under each bound.
+  const open: number[] = [];
+  const observeMarylandTotal = (total: number) => {
+    open.push(total);
+  };
   function price(saRetirementBound: Bound, annualOwnerTax = bill, vaFirstOtherIncome?: number) {
-    const variant = {
-      ...input,
-      jurisdictionInputs: { ...input.jurisdictionInputs, saRetirementBound, annualOwnerTax, vaFirstOtherIncome },
+    const jurisdictionInputs: MarylandCareTrial = {
+      ...input.jurisdictionInputs,
+      saRetirementBound,
+      annualOwnerTax,
+      vaFirstOtherIncome,
+      observeMarylandTotal,
     };
+    const variant = { ...input, jurisdictionInputs };
     const ctx = { ...context, input: variant };
     if (typeof rule !== "function") {
       if (direct) return filedTax(ctx, rule.calculate(ctx));
@@ -250,6 +260,7 @@ export function filedAtlanticContext(
           taxes.push(price(bound, bill, share));
     }
   }
+  if (gap) taxes.push(...open);
   if (gap && Math.max(...taxes) - Math.min(...taxes) > materiality.annualTaxUsd)
     throw new CoverageError(gap.path, gap.reason);
   if (gross) {
