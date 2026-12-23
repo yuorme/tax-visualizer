@@ -197,7 +197,7 @@ jurisdictions:
         path: orWbfHours
         issues:
           - 906
-        reason: A household with wages gets no Oregon total or ranking until every worker's WBF hours are entered (#906).
+        reason: Unanswered WBF hours alone withhold the Oregon total and ranking of a household with wages (#906).
         profiles:
           - hoh-child-care/owner
           - hoh-child-care/renter

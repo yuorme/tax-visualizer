@@ -167,7 +167,7 @@ function oregonWbf(
   // One unknown worker can move signed tax by more than the launch tolerance.
   if (unknown)
     throw new PayrollGap(
-      `Oregon WBF needs assessable hours for each paid worker. With full-year untracked weekly flat reporting for missing hours, household WBF would be $${(cents / 100).toFixed(2)}. See https://github.com/yuorme/tax-visualizer/issues/1015.`,
+      `Oregon WBF needs assessable hours for each paid worker. With full-year untracked weekly flat reporting for missing hours, household WBF would be $${(cents / 100).toFixed(2)}. See https://github.com/yuorme/tax-visualizer/issues/906.`,
     );
   return cents / 100;
 }

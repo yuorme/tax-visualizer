@@ -715,7 +715,8 @@ export function guardedPreview(state: string, ctx: Context) {
   assert.deepEqual(result.status.blockers, [...pending, ...(editorHold ? holds : [])], code);
   if (editorHold) {
     assert.equal(holds.length, 1, code);
-    // The entries themselves pass. What remains is the page before anyone answers.
+    // The entries themselves pass. This hold covers unanswered hours only. Some households also need a disability,
+    // pension or property answer on the page, which the launch residence supplies here.
     assert.equal(holds[0].check, "complete", code);
     assert.equal(holds[0].path, "orWbfHours", code);
     assert.deepEqual(holds[0].issues, [906], code);

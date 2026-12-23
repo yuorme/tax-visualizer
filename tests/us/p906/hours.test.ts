@@ -2,15 +2,17 @@
 // docs/verification/2026/us/p736-or.md#worker-hours-check.
 import assert from "node:assert/strict";
 import test from "node:test";
-import type { UsScenario } from "../../../src/us/contracts/household.ts";
+import { defaultUsScenario, restoreUsScenario } from "../../../src/ui/country/us-scenario.ts";
+import { changeHome, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import type { PublicationProfilesFile } from "../../../src/us/data/schema.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { checkJurisdiction, profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { oregonHoursFindings, unansweredHoursReason } from "../../../src/us/publication/oregon-hours.ts";
-import { applyTopicPending, FieldError } from "../../../src/us/ui/topics/fields.ts";
-import { viewSchema } from "../../../src/us/ui/topics/view.ts";
+import { applyCareDrafts } from "../../../src/us/ui/topics/care.ts";
+import { applyTopicPending, FieldError, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
+import { type Topic, viewSchema } from "../../../src/us/ui/topics/view.ts";
 import golden from "./golden.json" with { type: "json" };
 
 const data = loadYear(2026);
@@ -66,13 +68,17 @@ for (const name of ["single", "mfj-two-children"] as const)
       });
 
 /** Findings for one profile, after changing the launch file or the Oregon data. */
-function findings(id: string, change: (launch: PublicationProfilesFile, oregonData: typeof oregon) => void = () => {}) {
+function findings(
+  id: string,
+  change: (launch: PublicationProfilesFile, oregonData: typeof oregon) => void = () => {},
+  editor?: Parameters<typeof oregonHoursFindings>[5],
+) {
   const file = structuredClone(launch);
   file.profiles = file.profiles.filter(p => p.id === id);
   const column = structuredClone(oregon);
   change(file, column);
   const year = { ...data, jurisdictions: data.jurisdictions.map(j => (j === oregon ? column : j)) };
-  return oregonHoursFindings(year, file, column, oklahoma, profileScenario);
+  return oregonHoursFindings(year, file, column, oklahoma, profileScenario, editor);
 }
 const entries = (file: PublicationProfilesFile) => {
   assert.ok(file.editableInputs.orWbfHours);
@@ -97,12 +103,16 @@ test("the hours check passes every entry and still reports the unanswered househ
 test("the hours check fails on a wrong charge, a wrong rate, a lost entry and a missing expectation", () => {
   const broken = (change: Parameters<typeof findings>[1], id = "mfj-two-children") =>
     findings(id, change).filter(f => f.check === "editable-inputs");
-  // One cent on one entry is caught for each worker, tenure and view.
+  // One cent on one entry is caught for each worker, tenure and view, typed fresh, over another answer or beside one.
   const cent = broken(file => {
     entries(file).annual[1].usd = 10.81;
   });
-  assert.equal(cent.length, 8);
-  assert.ok(cent.every(f => /adult-[12] at 1200 hours must add \$29\.53/.test(f.reason)));
+  assert.equal(cent.length, 24);
+  for (const how of ["at", "changed to"])
+    assert.equal(
+      cent.filter(f => new RegExp(`^adult-[12] ${how} 1200 hours must add \\$29\\.53`).test(f.reason)).length,
+      8,
+    );
   assert.deepEqual(new Set(cent.map(f => f.view)), new Set(["home", "column:US-OK"]));
   // The full 1.8 cents instead of the employee's half.
   const rate = broken((_, column) => {
@@ -120,6 +130,149 @@ test("the hours check fails on a wrong charge, a wrong rate, a lost entry and a 
     delete file.editableInputs.orWbfHours;
   }, "single");
   assert.equal(missing.length, 4);
+});
+
+test("the hours check fails on capped, exchanged, ignored and missing answers", () => {
+  const real = { applyTopicPending, fieldsFor };
+  type Apply = typeof applyTopicPending;
+  // Rewrite what the page saves for one typed answer.
+  const typing =
+    (change: (pending: Map<string, string>, s: UsScenario) => void): Apply =>
+    (topic, s, view, pending, ...rest) => {
+      const typed = new Map(pending);
+      change(typed, s);
+      applyTopicPending(topic, s, view, typed, ...rest);
+    };
+  const failures = (id: string, editor: Partial<typeof real>) =>
+    findings(id, undefined, { ...real, ...editor }).filter(f => f.check === "editable-inputs");
+  for (const id of ["single", "mfj-two-children"]) assert.deepEqual(failures(id, {}), []);
+
+  const capped = typing(pending => {
+    for (const [key, text] of pending) if (Number(text) > 2080) pending.set(key, "2080");
+  });
+  const over = failures("single", { applyTopicPending: capped });
+  // $36.00 for 4,000 hours, against $18.72 at the cap.
+  assert.ok(over.some(f => f.reason === "adult-1 at 4000 hours must add $36.00 to the Oregon total (#906)."));
+
+  // Both totals stay right when the couple's answers trade places, so only the saved IDs show it.
+  const exchanged: Apply = (topic, s, view, pending, ...rest) => {
+    applyTopicPending(topic, s, view, pending, ...rest);
+    const { "adult-1": first, "adult-2": second } = s.orWbfHours ?? {};
+    if (typeof first === "number" && typeof second === "number") s.orWbfHours = { "adult-1": second, "adult-2": first };
+  };
+  assert.ok(failures("mfj-two-children", { applyTopicPending: exchanged }).some(f => /is saved as/.test(f.reason)));
+
+  const ignored = typing((pending, s) => {
+    for (const [key, text] of pending) {
+      const saved = s.orWbfHours?.[`adult-${key.at(-1)}`];
+      if (key.startsWith("orWbfHours-") && text && typeof saved === "number") pending.delete(key);
+    }
+  });
+  const kept = failures("single", { applyTopicPending: ignored });
+  assert.ok(kept.some(f => f.reason === "adult-1 changed to 0 hours must add $0.00 to the Oregon total (#906)."));
+
+  for (const id of ["single", "mfj-two-children"]) {
+    const noFlat = failures(id, {
+      fieldsFor: (...args) =>
+        fieldsFor(...args).map(f => (f.id.startsWith("orWbfMethod-") ? { ...f, choices: [] } : f)),
+    });
+    assert.equal(noFlat.length, 4);
+    assert.ok(noFlat.every(f => f.reason.includes('does not offer "untracked-flat" in orWbfMethod-1')));
+  }
+});
+
+/** A launch household typed into the page from its starting scenario, with no state question answered. */
+function openPage(profile: (typeof launch)["profiles"][number], tenure: UsScenario["tenure"]) {
+  const s = changeHome(defaultUsScenario(), "US-OR");
+  const view = viewSchema.parse({});
+  const set = (topic: Topic, answers: Record<string, string | number | undefined>) =>
+    applyTopicPending(
+      topic,
+      s,
+      view,
+      new Map(Object.entries(answers).flatMap(([id, v]) => (v === undefined ? [] : [[id, String(v)]]))),
+    );
+  const { filingStatus, adults, dependents, dependentCare } = profile.filingUnit;
+  s.filingUnit.filingStatus = filingStatus;
+  // The wage form's own fields.
+  s.filingUnit.adults = adults.map(({ id, age, eligibleSsn, grossAnnualWages }) => ({
+    id,
+    age,
+    eligibleSsn,
+    grossAnnualWages,
+  }));
+  s.filingUnit.dependents = dependents.map(({ dcChildCare: _dc, ...child }) => child);
+  set("Home", {
+    tenure,
+    annualMortgageInterest: tenure === "owner" ? profile.ownerHousehold?.annualMortgageInterest : undefined,
+  });
+  set("Household", { annualCharitableGifts: profile.household.annualCharitableGifts });
+  if (dependentCare)
+    applyCareDrafts(
+      s.filingUnit,
+      dependentCare.persons.map(c => ({
+        personId: c.personId,
+        ageAtCare: String(c.ageAtCare),
+        netExpenses: String(c.netExpenses),
+        incapableOfSelfCare: false,
+      })),
+    );
+  for (const [i, a] of adults.entries()) {
+    const n = i + 1;
+    set("Household", { [`premium-${n}`]: a.annualHealthPremium });
+    set("Retirement", { [`annualQualifyingPension-${n}`]: a.annualQualifyingPension });
+    const b = a.socialSecurityBenefits;
+    if (b)
+      set("Retirement", {
+        [`socialSecurityGross-${n}`]: b.gross,
+        [`socialSecurityTaxable-${n}`]: b.taxable,
+        [`socialSecurityNontaxable-${n}`]: b.gross - b.taxable,
+      });
+  }
+  const tax = () => calculateHousehold(restoreUsScenario(s), { ...data, jurisdictions: [oregon] }).results[0].tax;
+  return { s, set, tax };
+}
+
+test("no wage household opens with an Oregon total, 12 of 26 need only hours and all complete once answered", () => {
+  const totals = { opened: 0, hours: 0, answered: 0 };
+  let wageReturns = 0;
+  for (const profile of launch.profiles)
+    for (const tenure of profile.tenures) {
+      const { s, set, tax } = openPage(profile, tenure);
+      const id = `${profile.id}/${tenure}`;
+      const wages = s.filingUnit.adults.some(a => a.grossAnnualWages > 0);
+      const add = (key: keyof typeof totals) => {
+        if (wages && tax().netYearlyTax !== null) totals[key]++;
+      };
+      wageReturns += Number(wages);
+      assert.equal(s.seniorResidence, undefined);
+      assert.equal(tax().netYearlyTax, null, id);
+      add("opened");
+      for (const [i, a] of s.filingUnit.adults.entries())
+        if (a.grossAnnualWages) set("Household", { [`orWbfHours-${i + 1}`]: 2080 });
+      add("hours");
+      for (const [i, a] of s.filingUnit.adults.entries()) {
+        set("Household", { [`orSevereDisability-${i + 1}`]: "false" });
+        if (a.annualQualifyingPension) set("Retirement", { [`orPension-${i + 1}`]: "ordinary" });
+      }
+      // The launch file's assumed senior assessment is $150,000 at 12 mills.
+      if (tenure === "owner" && profile.id.includes("senior")) set("Home", { annualPropertyBill: 1800 });
+      add("answered");
+      const launched = calculateHousehold(profileScenario(profile, tenure, "US-OR"), {
+        ...data,
+        jurisdictions: [oregon],
+      }).results[0].tax.netYearlyTax;
+      assert.ok(Math.abs((tax().netYearlyTax ?? Number.NaN) - (launched ?? Number.NaN)) < 1e-6, id);
+    }
+  assert.equal(wageReturns, 26);
+  assert.deepEqual(totals, { opened: 0, hours: 12, answered: 26 });
+});
+
+test("the hours gap links the open publication issue", () => {
+  const { tax } = openPage(launch.profiles[0], "owner");
+  const fund = tax().lines.find(l => l.id === line);
+  assert.ok(fund?.status === "missing");
+  assert.match(fund.reason, /issues\/906\.$/);
 });
 
 test("Oregon alone reports the hours question to the publication check", () => {

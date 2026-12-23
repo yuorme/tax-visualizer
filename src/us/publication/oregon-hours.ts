@@ -1,11 +1,11 @@
 // Oregon Workers' Benefit Fund (WBF) hours for the publication check (#906). The launch scenario declares the
 // untracked weekly flat method for every worker, so the ordinary runs never touch the question. This types each
-// answer into the Household field, worker by worker, and checks what the total does with it.
+// answer into the Household field, worker by worker, and checks what is saved and what the total does with it.
 import { isDeepStrictEqual } from "node:util";
 import type { UsScenario } from "../contracts/household.ts";
 import type { PublicationProfilesFile, UsYearData } from "../data/schema.ts";
 import { calculateHousehold } from "../engine/household.ts";
-import { applyTopicPending, FieldError } from "../ui/topics/fields.ts";
+import { applyTopicPending, FieldError, fieldsFor } from "../ui/topics/fields.ts";
 import { viewSchema } from "../ui/topics/view.ts";
 import type { Finding, profileScenario } from "./check.ts";
 
@@ -15,9 +15,16 @@ const home = "US-OR";
 // Sums of cents and four-decimal lines leave a floating-point residue.
 const near = (a: number | null, b: number) => a !== null && Math.abs(a - b) < 1e-6;
 
-/** Why publishing still waits although the entries work: the page opens without these answers. */
+const flatMethod = "untracked-flat";
+/** The controls under test. The tests pass faulty ones to show that the check fails. */
+const householdEditor = { applyTopicPending, fieldsFor };
+
+/**
+ * Why publishing still waits although the entries work: the page opens without these answers. Some households also
+ * need a disability, pension or property answer, which this hold doesn't track.
+ */
 export const unansweredHoursReason =
-  "A household with wages gets no Oregon total or ranking until every worker's WBF hours are entered (#906).";
+  "Unanswered WBF hours alone withhold the Oregon total and ranking of a household with wages (#906).";
 
 export function oregonHoursFindings(
   data: UsYearData,
@@ -26,6 +33,7 @@ export function oregonHoursFindings(
   neighbour: Column,
   // check.ts passes its own builder, so the two modules do not import each other.
   scenarioFor: typeof profileScenario,
+  editor: typeof householdEditor = householdEditor,
 ): Finding[] {
   const findings: Finding[] = [];
   const cases = launch.editableInputs.orWbfHours;
@@ -52,15 +60,38 @@ export function oregonHoursFindings(
 
         const blank = structuredClone(base);
         delete blank.orWbfHours;
-        const enter = (scenario: UsScenario, entries: Record<string, string>) => {
-          const next = structuredClone(scenario);
-          applyTopicPending("Household", next, view, new Map(Object.entries(entries)));
+        // Each worker's answer is hours, "" for unknown or the flat method, entered only through offered controls.
+        const enter = (from: UsScenario, answers: Record<string, string>) => {
+          const next = structuredClone(from);
+          const saved: Record<string, unknown> = { ...from.orWbfHours };
+          for (const { id, field, method } of workers) {
+            const answer = answers[id];
+            if (answer === undefined) continue;
+            const type = (control: string, text: string) => {
+              const offered = editor.fieldsFor("Household", next, view).find(f => f.id === control);
+              if (!offered?.set || (text && offered.choices && !offered.choices.some(([choice]) => choice === text)))
+                throw new Error(`the page does not offer "${text}" in ${control}`);
+              editor.applyTopicPending("Household", next, view, new Map([[control, text]]));
+            };
+            if (answer === flatMethod) type(method, answer);
+            else {
+              // The flat method hides the hours field until the method is cleared.
+              if (next.orWbfHours?.[id] === flatMethod) type(method, "");
+              type(field, answer);
+            }
+            if (answer) saved[id] = answer === flatMethod ? answer : Number(answer);
+            else delete saved[id];
+          }
+          // Totals cannot show that two workers' answers were swapped.
+          const expected = { ...from, orWbfHours: saved };
+          if (!isDeepStrictEqual({ ...next, orWbfHours: { ...next.orWbfHours } }, expected))
+            fail(`${JSON.stringify(answers)} is saved as ${JSON.stringify(next.orWbfHours ?? {})} (#906).`);
           return next;
         };
         const priced = new Map<string, ReturnType<typeof calculate>>();
         // Clearing an answer returns to a scenario already priced.
         const price = (scenario: UsScenario) => {
-          const key = JSON.stringify(scenario);
+          const key = JSON.stringify([scenario.seniorResidence, workers.map(w => scenario.orWbfHours?.[w.id] ?? null)]);
           const known = priced.get(key) ?? calculate(scenario);
           priced.set(key, known);
           return known;
@@ -78,10 +109,9 @@ export function oregonHoursFindings(
         };
 
         try {
-          const all = (field: "field" | "method", entry: string) =>
-            Object.fromEntries(workers.map(w => [w[field], entry]));
+          const all = (entry: string) => Object.fromEntries(workers.map(w => [w.id, entry]));
           // Explicit zeros give the total without the assessment. Every other answer adds to it dollar for dollar.
-          const zero = price(enter(blank, all("field", "0")));
+          const zero = price(enter(blank, all("0")));
           const without = zero.tax.netYearlyTax;
           if (without === null || zero.tax.status !== "complete") {
             fail("Zero hours for every worker do not give an Oregon total (#906).");
@@ -107,29 +137,37 @@ export function oregonHoursFindings(
                   : `${what} must add $${expected.toFixed(2)} to the Oregon total (#906).`,
               );
             if (!isDeepStrictEqual(others, zero.others)) fail(`${what} changes the other column (#906).`);
-            return tax;
           };
 
-          check("Explicit zeros", enter(blank, all("field", "0")), 0);
-          const unanswered = check("Unanswered hours", blank, null);
-          if (from === oregon && unanswered.netYearlyTax === null)
+          check("Explicit zeros", enter(blank, all("0")), 0);
+          check("Unanswered hours", blank, null);
+          // No page setting supplies the launch file's other answers, so report the hold without them.
+          const page = structuredClone(blank);
+          delete page.seniorResidence;
+          const opened = price(page);
+          if (from === oregon && opened.fund?.status === "missing" && opened.tax.netYearlyTax === null)
             findings.push({ ...label, check: "complete", reason: unansweredHoursReason });
 
-          const flat = enter(blank, all("method", "untracked-flat"));
+          const flat = enter(blank, all(flatMethod));
           const { untrackedFlatUsd } = cases;
-          check("Weekly flat reporting", flat, workers.length * untrackedFlatUsd);
-          for (const { id, field, method } of workers) {
-            // Switching from the flat method first exposes the hours field, blank.
-            const open = enter(flat, { [method]: "" });
+          const everyFlat = workers.length * untrackedFlatUsd;
+          check("Weekly flat reporting", flat, everyFlat);
+          for (const { id, field } of workers) {
+            const open = enter(flat, { [id]: "" });
             check(`${id} left blank`, open, null);
+            // Typed over one another without clearing, so a replacement cannot be ignored.
+            let replaced = open;
             for (const { entry, usd } of cases.annual) {
-              const answered = enter(open, { [field]: entry });
-              check(`${id} at ${entry} hours`, answered, (workers.length - 1) * untrackedFlatUsd + usd);
-              check(`${id} cleared after ${entry} hours`, enter(answered, { [field]: "" }), null);
+              const expected = everyFlat - untrackedFlatUsd + usd;
+              const answered = enter(open, { [id]: entry });
+              check(`${id} at ${entry} hours`, answered, expected);
+              replaced = enter(replaced, { [id]: entry });
+              check(`${id} changed to ${entry} hours`, replaced, expected);
+              check(`${id} cleared after ${entry} hours`, enter(answered, { [id]: "" }), null);
               for (const text of cases.rejected) {
                 const kept = structuredClone(answered);
                 try {
-                  applyTopicPending("Household", kept, view, new Map([[field, text]]));
+                  editor.applyTopicPending("Household", kept, view, new Map([[field, text]]));
                   fail(`${id} accepts "${text}" as hours (#906).`);
                 } catch (error) {
                   if (!(error instanceof FieldError) || error.fieldId !== field) throw error;
@@ -137,11 +175,22 @@ export function oregonHoursFindings(
                 }
               }
             }
+            check(`${id} changed to the flat method`, enter(replaced, { [id]: flatMethod }), everyFlat);
             if (workers.length > 1) {
               const [{ entry }] = cases.annual;
-              check(`Only ${id} at ${entry} hours`, enter(blank, { [field]: entry }), null);
-              check(`Only ${id} on the flat method`, enter(blank, { [method]: "untracked-flat" }), null);
+              check(`Only ${id} at ${entry} hours`, enter(blank, { [id]: entry }), null);
+              check(`Only ${id} on the flat method`, enter(blank, { [id]: flatMethod }), null);
             }
+          }
+          // Every worker on a different number of hours, then each on the next worker's.
+          if (workers.length > 1) {
+            if (cases.annual.length < workers.length) throw new Error("too few entries for the workers");
+            const sum = cases.annual.slice(0, workers.length).reduce((n, c) => n + c.usd, 0);
+            const hours = (shift: number) =>
+              Object.fromEntries(workers.map((w, i) => [w.id, cases.annual[(i + shift) % workers.length].entry]));
+            const different = enter(blank, hours(0));
+            check("Different hours for each worker", different, sum);
+            check("Exchanged hours", enter(different, hours(1)), sum);
           }
         } catch (error) {
           fail(`WBF entry check stopped: ${error instanceof Error ? error.message : String(error)} (#906).`);
