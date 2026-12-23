@@ -1,0 +1,51 @@
+{
+  "age": 90,
+  "pension": 5000,
+  "cases": [
+    {
+      "name": "one dollar",
+      "wages": 96900,
+      "medical": 1,
+      "carry": 160,
+      "fixed": 19587.85,
+      "state": { "0": 2206, "1": 2241 },
+      "blank": null
+    },
+    {
+      "name": "equal endpoints",
+      "wages": 96900,
+      "medical": 1273,
+      "carry": 160,
+      "fixed": 19587.85,
+      "state": { "0": 2206, "1": 2241, "1273": 2206 },
+      "blank": null
+    },
+    {
+      "name": "interior low and high",
+      "wages": 97200,
+      "medical": 600,
+      "carry": 141,
+      "fixed": 19676.8,
+      "state": { "0": 2233, "300": 2225, "301": 2241, "600": 2232 },
+      "blank": null
+    },
+    {
+      "name": "exactly fifteen",
+      "wages": 97200,
+      "medical": 600,
+      "carry": 140,
+      "fixed": 19676.8,
+      "state": { "0": 2234, "300": 2226, "301": 2241, "600": 2232 },
+      "blank": 21910.8
+    },
+    {
+      "name": "second election saves tax",
+      "wages": 96900,
+      "medical": 1,
+      "carry": 109,
+      "fixed": 19587.85,
+      "state": { "0": 2257, "1": 2241 },
+      "blank": null
+    }
+  ]
+}
