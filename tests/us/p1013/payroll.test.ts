@@ -45,22 +45,16 @@ for (const tenure of ["owner", "renter"] as const) {
         assert.ok(line);
         assert.equal(incomeTax.status, "complete");
         const previous = baseline[tenure] - (baker ? baseline.bakerReduction : 0);
-        if (row.wbf === null) {
-          assert.equal(line.status, "missing");
-          assert.match(line.reason, /issues\/1015/);
-          assert.ok(line.reason.includes(`$${row.conditional.toFixed(2)}`));
-          assert.equal(tax.status, "incomplete");
-          assert.deepEqual(tax.gaps, [{ path: wbf, reason: line.reason }]);
-          assert.equal(tax.eligibleForRanking, false);
-          assert.equal(tax.netYearlyTax, null);
-          assert.ok(Math.abs(tax.knownTaxSubtotal - (previous - 37.44)) < 0.0001);
-        } else {
-          assert.equal(line.status, "estimated");
-          assert.equal(line.amount, row.wbf);
-          assert.equal(tax.status, "complete");
-          assert.equal(tax.eligibleForRanking, true);
-          assert.ok(Math.abs(tax.netYearlyTax - previous - row.delta) < 0.0001, String(tax.netYearlyTax));
-        }
+        // The original conditional amounts now apply to blanks. Keep the independent figures intact.
+        const charge = row.wbf ?? row.conditional;
+        const delta = row.delta ?? charge - 37.44;
+        assert.equal(line.status, "estimated");
+        assert.equal(line.amount, charge);
+        assert.equal(Boolean(line.assumption), row.wbf === null);
+        assert.equal(tax.status, "complete");
+        assert.equal(tax.eligibleForRanking, true);
+        assert.ok(Math.abs(tax.netYearlyTax - previous - delta) < 0.0001, String(tax.netYearlyTax));
+        assert.equal(tax.knownTaxSubtotal, tax.netYearlyTax);
       }
     });
   }
@@ -75,7 +69,10 @@ for (const tenure of ["owner", "renter"] as const) {
     s.orWbfHours[paid.id] = [34.5];
     assert.equal(price(s).tax.lines.find(l => l.id === wbf)?.amount, 0.31);
     delete s.orWbfHours[paid.id];
-    assert.equal(price(s).tax.lines.find(l => l.id === wbf)?.status, "missing");
+    const line = price(s).tax.lines.find(l => l.id === wbf);
+    assert.equal(line?.status, "estimated");
+    assert.equal(line.amount, 18.72);
+    assert.match(line.assumption ?? "", /earner 1 \(2,080 hours/);
   });
 }
 

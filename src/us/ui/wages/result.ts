@@ -141,6 +141,13 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
       amount,
     );
   }
+  const { wbf } = estimate;
+  if (wbf) {
+    lines.append(
+      termWithSource("Oregon WBF", wbf.evidence, sources, `${wbf.detail} Source: Oregon DCBS.`),
+      element("dd", `${cents.format(wbf.amount)} · Full-time assumed for ${wbf.earners}`),
+    );
+  }
   local.append(lines);
   root.append(local);
   const details = disclosure(root, "Household assumptions", "showAssumptions");

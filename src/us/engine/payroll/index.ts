@@ -145,17 +145,21 @@ function oregonWbf(
   workers: readonly WorkerWageBases[],
   evidence: Evidence[],
   hours: UsScenario["orWbfHours"],
-): number {
+) {
   const rate = datum(program, "employee-hourly-amount", "USD", evidence);
   let flat: number | undefined;
+  let fullTime: number | undefined;
+  const assumed: string[] = [];
   let cents = 0;
-  let unknown = false;
-  for (const { workerId, grossAnnualWages } of workers) {
+  for (const [i, { workerId, grossAnnualWages }] of workers.entries()) {
     if (!grossAnnualWages) continue;
     const entry = hours && Object.hasOwn(hours, workerId) ? hours[workerId] : undefined;
     let periods: number[];
-    if (entry === undefined || entry === "untracked-flat") {
-      unknown ||= entry === undefined;
+    if (entry === undefined) {
+      fullTime ??= datum(program, "full-time-annual-hours", "count", evidence);
+      assumed.push(`earner ${i + 1}`);
+      periods = [fullTime];
+    } else if (entry === "untracked-flat") {
       flat ??= datum(program, "assumed-annual-hours", "count", evidence);
       periods = [flat];
     } else {
@@ -164,12 +168,12 @@ function oregonWbf(
     // OAR 436-070-0020(1)(b) rounds cents half up per pay period, never hours.
     for (const period of periods) cents += Math.round(decimalProduct(rate, period, 100));
   }
-  // One unknown worker can move signed tax by more than the launch tolerance.
-  if (unknown)
-    throw new PayrollGap(
-      `Oregon WBF needs assessable hours for each paid worker. With full-year untracked weekly flat reporting for missing hours, household WBF would be $${(cents / 100).toFixed(2)}. See https://github.com/yuorme/tax-visualizer/issues/1015.`,
-    );
-  return cents / 100;
+  const amount = cents / 100;
+  if (fullTime === undefined) return { amount };
+  return {
+    amount,
+    assumption: `Full-time work assumed for ${assumed.join(" and ")} (${fullTime.toLocaleString("en-US")} hours each). Enter actual hours under Household to override.`,
+  };
 }
 
 function njCareContribution(
@@ -205,7 +209,7 @@ function njCareContribution(
 }
 
 function contribution(program: Program, input: Parameters<EmployeePayrollCalculator>[0], evidence: Evidence[]): number {
-  const { workers, filingUnit: unit, federal, orWbfHours } = input;
+  const { workers, filingUnit: unit, federal } = input;
   switch (program.program) {
     case "verified-zero": {
       if (Object.hasOwn(program.params, "amount")) return zeroContribution(program, "amount", evidence);
@@ -350,8 +354,6 @@ function contribution(program: Program, input: Parameters<EmployeePayrollCalcula
     }
     case "nm-workers-compensation-assessment":
       return nmAssessment(program, input, evidence);
-    case "or-workers-benefit-fund-v2":
-      return oregonWbf(program, workers, evidence, orWbfHours);
     case "or-workers-benefit-fund": // Original P7 collector snapshot.
     case "wa-workers-compensation-employee": {
       const hourly = datum(program, "employee-hourly-amount", "USD", evidence);
@@ -428,6 +430,10 @@ export const calculateEmployeePayroll: EmployeePayrollCalculator = input => {
         mnPaidLeaveWithheld !== undefined
       )
         return { ...line, status: "calculated", amount: mnPaidLeaveWithheld, evidence };
+      if (program.program === "or-workers-benefit-fund-v3") {
+        const fund = oregonWbf(program, input.workers, evidence, input.orWbfHours);
+        return { ...line, status: "estimated", ...fund, evidence };
+      }
       const amount = contribution(program, input, evidence);
       return { ...line, status: evidence.some(e => e.estimated) ? "estimated" : "calculated", amount, evidence };
     } catch (error) {
