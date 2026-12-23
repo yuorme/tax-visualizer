@@ -318,11 +318,39 @@ function pitCgRecipients(unit: UsScenario["filingUnit"]) {
 
 const pitCgPair = (child: number, row: number) => [`nmDays-${child}-${row}`, `nmFee-${child}-${row}`];
 const pitCgField = /^nm(?:Days|Fee)-(\d+)-(\d+)$/;
+const childField = /^(nm(?:Days|Fee|Age))-(\d+)(.*)$/;
+
+/**
+ * File text awaiting correction under the child it describes. The number in a field ID is only that child's
+ * place in this household's list, and it passes to the next child when someone above leaves.
+ */
+export function fileByChild(unit: UsScenario["filingUnit"], numbered: ReadonlyMap<string, string>) {
+  const children = pitCgRecipients(unit);
+  return new Map(
+    [...numbered].map(([field, text]) => {
+      const [, name, n, row] = childField.exec(field) ?? [];
+      return [name ? JSON.stringify([name, children[Number(n) - 1].id, row]) : field, text];
+    }),
+  );
+}
+
+/** Number filed text for the household on screen. Text of a child who left has no field. */
+export function numberByChild(unit: UsScenario["filingUnit"], filed: ReadonlyMap<string, string>) {
+  const numbers = new Map(pitCgRecipients(unit).map(child => [child.id, child.n]));
+  const numbered = new Map<string, string>();
+  for (const [key, text] of filed) {
+    const [name, id, row] = key.startsWith("[") ? JSON.parse(key) : [key];
+    if (id === undefined) numbered.set(name, text);
+    else if (numbers.has(id)) numbered.set(`${name}-${numbers.get(id)}${row}`, text);
+  }
+  return numbered;
+}
 
 // Validate the pair together so the first edit never commits a made-up daily fee or day count.
-function applyPitCg(s: UsScenario, pending: ReadonlyMap<string, string>) {
+function applyPitCg(s: UsScenario, pending: ReadonlyMap<string, string>, children = pitCgRecipients(s.filingUnit)) {
   const unit = s.filingUnit;
-  for (const { id, n, rows } of pitCgRecipients(unit)) {
+  for (const { id, n } of children) {
+    const rows = unit.nmPitRc?.qualifyingCare?.[id] ?? [];
     const next = [];
     let changed = false;
     for (let i = 0; i <= rows.length; i++) {
@@ -357,7 +385,9 @@ function applyPitCg(s: UsScenario, pending: ReadonlyMap<string, string>) {
 // statement fit the annual limit, even if a third statement is still incomplete.
 function stagePitCg(s: UsScenario, pending: Map<string, string>, child: number, row: number) {
   const next = structuredClone(s);
-  const { id, rows } = pitCgRecipients(s.filingUnit)[child - 1];
+  // Clearing a last statement can remove a child from the list. Keep writing to the same one.
+  const recipient = pitCgRecipients(s.filingUnit)[child - 1];
+  const { id, rows } = recipient;
   function tryRow(from: number, to = from) {
     const pair = pitCgPair(child, to);
     const edits = new Map<string, string>();
@@ -369,7 +399,7 @@ function stagePitCg(s: UsScenario, pending: Map<string, string>, child: number, 
     if (!edits.size) return;
     try {
       // applyPitCg validates this child's total before replacing any rows.
-      applyPitCg(next, edits);
+      applyPitCg(next, edits, [recipient]);
     } catch (error) {
       if (!(error instanceof FieldError)) throw error;
       for (const [key, value] of edits) pending.set(key, value);
