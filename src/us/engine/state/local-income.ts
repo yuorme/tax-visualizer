@@ -34,11 +34,7 @@ function paWorkers({ workers, filingUnit, jurisdictionInputs }: PaWages) {
       const adult = filingUnit.adults.find(a => a.id === w.workerId);
       if (!adult) throw new CoverageError("workers", "Missing PA worker");
       const pension = localRetirement(adult, jurisdictionInputs);
-      return {
-        adult,
-        gross: decimalSum(w.grossAnnualWages, pension),
-        earned: decimalSum(compensation(w), pension),
-      };
+      return { adult, gross: decimalSum(w.grossAnnualWages, pension), earned: decimalSum(compensation(w), pension) };
     });
 }
 
@@ -94,7 +90,7 @@ function paPetitionRange({ data, workers, filingUnit, jurisdictionInputs }: PaWa
     ...filingUnit.adults.map(a => paRetirementCompensation(a, jurisdictionInputs)),
   );
   const premiums = Math.round(decimalSum(...workers.map(w => w.section125Reduction)));
-  return { pay, confirmed: ceiling(confirmed) - premiums, possible: ceiling(possible) - premiums, params: sp.params };
+  return { pay, confirmed: ceiling(confirmed) - premiums, possible: ceiling(possible) - premiums };
 }
 
 function paPetitionEligible(input: PaWages) {
@@ -104,51 +100,9 @@ function paPetitionEligible(input: PaWages) {
   return taxable <= confirmed ? true : "unknown";
 }
 
-/** 72 P.S. §7301(c.2): another taxpayer's §151 dependent can't claim forgiveness, whatever that taxpayer's income.
- * Ohio's exemption has its own income limit, so a No there leaves federal dependency unknown. */
-export function paDependents(adults: FilingUnit["adults"]) {
-  return {
-    known: adults.filter(federallyClaimable),
-    unknown: adults.filter(a => a.claimableAsDependent === undefined && a.ohExemptionAllowableToAnother === false),
-  };
-}
-
-/** Philadelphia's reduction in tax on these adults' wages after an approved petition. */
-function paRefund({ params, population }: ReturnType<typeof paSchedules>, workers: ReturnType<typeof paWorkers>) {
-  const gross = decimalSum(...workers.map(w => w.gross));
-  const cityPay = (gross * number(params, "philadelphia-residents", "count")) / population;
-  const before = positive(params, "days-before-july", "days");
-  const after = positive(params, "days-from-july", "days");
-  const rate =
-    (before * number(params, "wage-rate", "percent") + after * number(params, "july-wage-rate", "percent")) /
-    (before + after);
-  const wage = (cityPay * rate) / 100;
-  return { wage, relief: wage - (cityPay * number(params, "petition-rate", "percent")) / 100 };
-}
-
-/** Forgiveness on every PA return, plus the default city refund, that turns on an unknown dependency. */
-export function paUnknownRelief(input: PaWages): number {
-  const { unknown } = paDependents(input.filingUnit.adults);
-  if (!unknown.length) return 0;
-  const { pay, possible, params } = paPetitionRange(input);
-  const taxable = Math.round(pay);
-  if (!taxable || taxable > possible) return 0;
-  const excess = Math.max(0, taxable - possible + number(params, "partial-last-excess", "USD/year"));
-  const percent =
-    100 -
-    Math.ceil(excess / positive(params, "phaseout-step", "USD/year")) * number(params, "reduction-per-step", "percent");
-  const schedule = input.data.incomeTax.schedule;
-  const flat = schedule.status === "available" && schedule.programs.find(p => p.program === "pa-flat-wages");
-  if (!flat) throw new CoverageError("incomeTax.schedule", "Missing Pennsylvania rate");
-  const awards = unknown.map(a => {
-    const wages = input.workers.filter(w => w.workerId === a.id).map(compensation);
-    const income = Math.round(decimalSum(...wages, paRetirementCompensation(a, input.jurisdictionInputs)));
-    return roundShare(roundShare(income, number(flat.params, "rate", "percent"), 100), percent, 100);
-  });
-  const city = input.jurisdictionInputs.cityEffectivePercentOfGross;
-  if (city.status !== "available" || city.origin !== "Default") return decimalSum(...awards);
-  const workers = paWorkers(input).filter(w => unknown.includes(w.adult));
-  return decimalSum(...awards, paRefund(paSchedules(input.data), workers).relief);
+// A No to Ohio's income-limited exemption leaves the federal question open.
+export function paDependencyUnknown(a: FilingUnit["adults"][number]) {
+  return a.claimableAsDependent === undefined && a.ohExemptionAllowableToAnother === false;
 }
 
 /** Separate annual Act 32 returns. Philadelphia withholds on gross and refunds by petition after filing. */
@@ -179,24 +133,28 @@ export function paLocalWages(input: PaWages) {
       filed += tax * number(row, "residents", "count");
     }
   }
-  const { wage } = paRefund(schedules, workers);
-  // The petition needs the worker's own approved Schedule SP. Both spouses' income still counts for eligibility.
-  const { known, unknown } = paDependents(input.filingUnit.adults);
-  const claimants = workers.filter(w => !known.includes(w.adult));
+  const cityPay = (group: typeof workers) =>
+    (decimalSum(...group.map(w => w.gross)) * number(params, "philadelphia-residents", "count")) / population;
+  const rate =
+    (before * number(params, "wage-rate", "percent") + after * number(params, "july-wage-rate", "percent")) / days;
+  const wage = (cityPay(workers) * rate) / 100;
+  // Each worker needs their own approved petition. Both spouses still count toward the income limit.
+  const claimants = workers.filter(w => !federallyClaimable(w.adult));
   const eligible = claimants.length && flag(params, "claim-refund") && paPetitionEligible(input);
-  const relief = eligible ? paRefund(schedules, claimants).relief : 0;
-  const refundGap =
-    eligible && claimants.some(w => unknown.includes(w.adult)) && paUnknownRelief(input) > materiality.annualTaxUsd
+  const pay = cityPay(claimants);
+  const relief = eligible ? (pay * rate) / 100 - (pay * number(params, "petition-rate", "percent")) / 100 : 0;
+  let refundGap =
+    eligible === "unknown" && relief > materiality.annualTaxUsd
       ? {
-          path: "claimableAsDependent",
-          reason: "Confirm federal dependency separately from the Ohio exemption for the Philadelphia refund (#664)",
+          path: "paDescendantRelationships",
+          reason: "Schedule SP needs the claimed descendant's relationship for the Philadelphia refund (#909)",
         }
-      : eligible === "unknown" && relief > materiality.annualTaxUsd
-        ? {
-            path: "paDescendantRelationships",
-            reason: "Schedule SP needs the claimed descendant's relationship for the Philadelphia refund (#909)",
-          }
-        : undefined;
+      : undefined;
+  if (relief && claimants.some(w => paDependencyUnknown(w.adult)))
+    refundGap = {
+      path: "claimableAsDependent",
+      reason: "Confirm federal dependency for the Philadelphia refund (#664)",
+    };
   const refund = eligible === true && !refundGap ? relief : 0;
   const lst = paLocalServices(schedules, workers);
   const retired = input.filingUnit.adults.filter(

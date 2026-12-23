@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { FilingUnit } from "../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
+import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
+import { complete, inputFor } from "../p6a-ne/helpers.ts";
 import { type Fixture, input } from "../p6c-sc/helpers.ts";
 import { child, household, year } from "../p414-midwest/production.ts";
 import golden from "./golden.json" with { type: "json" };
@@ -118,14 +121,13 @@ test("PA filed forgiveness keeps the independent spouse's share in either order"
   }
 });
 
-test("PA adds both spouses' unknown awards before testing materiality", () => {
+test("PA withholds even one small award when federal dependency is unknown", () => {
   for (const { wages, tax, unknown } of golden.smallCouples)
     for (const spouse of [0, 1]) {
       const fixture = { income: 2 * wages, wages: [wages, wages], status: joint, tax };
       assert.equal(award(fixture, [ohioNo, ohioNo], { spouse }), unknown);
-      // A spouse already known to be a dependent puts nothing more at stake.
       const facts = spouse ? [dependent, ohioNo] : [ohioNo, dependent];
-      assert.equal(award(fixture, facts, { spouse }), tax);
+      assert.equal(award(fixture, facts, { spouse }), unknown);
       assert.equal(award(fixture, facts, { spouse: 1 - spouse }), 0);
     }
 });
@@ -145,10 +147,87 @@ test("PA filed retirement without wages gives a dependent zero and the spouse th
   assert.deepEqual(awards, [own.award, spouse.award]);
   const payroll = spouse.wages * 0.0772;
   near(payroll + own.tax + spouse.tax - own.award - spouse.award, total);
-  // A joint line that could belong to either spouse is settled only when it moves the award materially.
+  // Only a mixed couple needs the joint retirement line assigned.
   const shared = { income: 8000, wages: [1000, 6000], status: joint, tax: 246 };
   assert.equal(award(shared, [dependent, {}], { retirement: 1000 }), "paPension");
   assert.equal(award(shared, [dependent, dependent], { retirement: 1000 }), 0);
+});
+
+test("PA prices actual filed units after saved pension classifications disappear or change", () => {
+  for (const { wages, pensions, facts, split, stale, premium, awards } of golden.filed) {
+    const x = inputFor({ jurisdiction: "US-PA", wages, premiums: [premium ?? 0, 0], tenure: "renter" });
+    x.data = pennsylvania().jurisdictions[0];
+    const adults = x.filingUnit.adults;
+    adults.forEach((a, i) => {
+      a.age = 19;
+      if (pensions[i])
+        Object.assign(a, { annualQualifyingPension: pensions[i], paPension: "taxable", paLocalTaxablePension: 0 });
+    });
+    const filing = split ? "separate-on-one-return" : "federal-unit";
+    const selectedUnits = complete(calculateStateBase(x, { filing, federalData: year.federal })).map(base => ({
+      base,
+      schedule: complete(calculateStateSchedule({ ...x, base })),
+    }));
+    adults.forEach((a, i) => {
+      delete a.paPension;
+      delete a.paLocalTaxablePension;
+      Object.assign(a, facts[i] === "unknown" ? ohioNo : { claimableAsDependent: facts[i] === "dependent" });
+    });
+    if (stale) Object.assign(adults[0], { annualQualifyingPension: stale, paPension: "taxable" });
+    const price = createStateCreditCalculator({ federalData: year.federal, selectedUnits });
+    const actual = selectedUnits.map(unit => {
+      const result = price({ ...x, ...unit });
+      if (result.status === "complete") return result.value.returnLines["credit:pa-tax-forgiveness:applied"];
+      const gap = result.gaps[0];
+      if (gap.path !== "claimableAsDependent") return gap.path;
+      assert.match(gap.reason, /federal dependency/);
+      return "gap";
+    });
+    assert.deepEqual(actual, awards, JSON.stringify({ wages, pensions, facts }));
+  }
+});
+
+test("PA withholds only when feasible allocations change the rounded joint award", () => {
+  for (const { wages, filed, tax, minimum, maximum } of golden.allocations) {
+    for (const reverse of [false, true]) {
+      const order = <T>(values: T[]) => (reverse ? values.toReversed() : values);
+      const fixture = { wages: order(wages), income: wages[0] + wages[1] + filed, tax, status: joint };
+      const price = (a: Adult, b: Adult) => award(fixture, order([{ ...dependent, ...a }, b]), { retirement: filed });
+      const receipt = { annualQualifyingPension: filed };
+      assert.equal(price({}, {}), minimum === maximum ? minimum : "paPension");
+      assert.equal(price(receipt, receipt), minimum === maximum ? minimum : "paPension");
+      assert.equal(price(receipt, {}), minimum);
+      assert.equal(price({}, receipt), maximum);
+      assert.equal(price({ ...receipt, paPension: "taxable" }, receipt), minimum);
+      assert.equal(price(receipt, { ...receipt, paPension: "taxable" }), maximum);
+    }
+  }
+});
+
+test("Philadelphia withholds a small refund while federal dependency is open", () => {
+  const { wages, pension, refund, independent, dependent: due } = golden.city;
+  const price = (facts: Adult) =>
+    priced([wages], [{ annualQualifyingPension: pension, paPension: "taxable", paLocalTaxablePension: 0, ...facts }]);
+  const unknown = price(ohioNo);
+  assert.equal(unknown.refund?.status, "missing");
+  assert.match(unknown.gaps, /claimableAsDependent.*federal dependency.*Philadelphia/);
+  const worker = price({ ...ohioNo, claimableAsDependent: false });
+  near(worker.refund?.amount, -refund);
+  assert.equal(Number(worker.total?.toFixed(2)), independent);
+  assert.equal(Number(price(dependent).total?.toFixed(2)), due);
+});
+
+test("PA keeps senior and blind dependent returns with a verified federal deduction", () => {
+  const { wages, pension, state, total } = golden.households.seniorOrBlind;
+  for (const facts of [{ age: 65 }, { age: 64, januaryFirstBirthday: true }, { legallyBlind: true }]) {
+    const result = priced(
+      wages,
+      [{ ...dependent, ...facts, annualQualifyingPension: pension, paPension: "taxable", paLocalTaxablePension: 0 }],
+      noCity,
+    );
+    assert.equal(result.state, state, result.gaps);
+    near(result.total, total);
+  }
 });
 
 test("PA households price a dependent without a question about the parents", () => {
