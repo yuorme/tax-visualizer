@@ -2,9 +2,15 @@ import { federallyClaimable, outsideWorkingAgeCoverage } from "../../../contract
 import type { StateBaseCalculator, StateBaseInput, StateTaxBase } from "../../../contracts/stages.ts";
 import type { Covered } from "../../../contracts/values.ts";
 import { validateWorkerIds } from "../../federal/parameters.ts";
-import { checkedTaxableBenefits, checkRepaymentBasis, socialSecurityMaxTaxableRate } from "../../federal/seniors.ts";
+import {
+  checkedTaxableBenefits,
+  checkRepaymentBasis,
+  dependentEarnedIncrement,
+  socialSecurityMaxTaxableRate,
+} from "../../federal/seniors.ts";
 import { iowaResidentProgram } from "../../household/iowa-surtax.ts";
 import { seniorHouseholdProgram } from "../../household/senior-property.ts";
+import { decimalSum, totalIncomeWages } from "../../wage-arithmetic.ts";
 import { createStateCreditCalculator } from "../credits/index.ts";
 import { calculateStateSchedule } from "../schedules/index.ts";
 import { priceWestReturn, westGrossBill } from "../west/bounds.ts";
@@ -95,6 +101,20 @@ const verifiedBenefitBases = new Set([
   "ri-resident-base-v2",
 ]);
 
+/** The federal stage prices a dependent's return without dependents, care or earner credits, up to the dependent
+ * standard deduction. It limits that deduction itself on senior and blind returns. */
+function wageOnlyDependent(input: StateBaseInput, federalData: StateBaseOptions["federalData"]): boolean {
+  const unit = input.filingUnit;
+  const lines = federalLines(input);
+  if (unit.dependents.length || unit.dependentCare || unit.paScheduleDC) return false;
+  if (lines.earnedIncomeCredit || lines.additionalLines.saversCredit) return false;
+  const wages = totalIncomeWages(input.workers);
+  return (
+    unit.adults.some(outsideWorkingAgeCoverage) ||
+    lines.adjustedGrossIncome <= decimalSum(wages, federalData ? dependentEarnedIncrement(federalData, unit) : 0)
+  );
+}
+
 function verifiedZero(input: StateBaseInput): readonly StateTaxBase[] {
   requireElection(input.elections.state, ["no-deduction"]);
   if (input.federalTaxSubtraction !== 0) {
@@ -180,6 +200,12 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
         !federalLines(input).earnedIncomeCredit &&
         set.status === "available" &&
         set.programs.some(p => p.program === "wv-resident-base-v2")
+      ) &&
+      // PA has no exemption to lose, and a dependent gets no forgiveness. Only the federal return needs the checks.
+      !(
+        set.status === "available" &&
+        set.programs.some(p => p.program === "pa-resident-base-v2") &&
+        wageOnlyDependent(input, options.federalData)
       ) &&
       // NJ checks the actual income remaining after line 28 before blocking a dependent return.
       !(set.status === "available" && set.programs.some(p => p.program === "nj-resident-base-v2")) &&
