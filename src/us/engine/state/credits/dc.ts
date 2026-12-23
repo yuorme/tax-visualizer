@@ -825,6 +825,7 @@ function scheduleH(claim: CreditInput, { params, effective }: Program): HousingA
       Math.max(...claimants.map(a => ownAward(a, a.id === share.id ? first : decimalSum(rent, -first), january)));
   };
   let maxRentAward: number | undefined;
+  let boundEvidence: Evidence[] = [];
   if (renter) {
     if (supplement >= maximum) return { amount: 0 };
     if (facts?.annualRentalSupplement !== undefined) maxRentAward = maximum - supplement;
@@ -836,6 +837,7 @@ function scheduleH(claim: CreditInput, { params, effective }: Program): HousingA
       input.quantities.rentBasis === "acs-gross-rent-proxy" &&
       !input.jurisdictionInputs.dcLaunchLease &&
       !input.filingUnit.adults.some(outsideWorkingAgeCoverage) &&
+      (facts?.finalDcRentalMonths === undefined || facts.finalDcRentalMonths === entireYear) &&
       fullYear.status === "available" &&
       fullYear.value === entireYear;
     if (monthly.status === "available" && (monthly.origin === "User-entered" || estimate)) {
@@ -843,8 +845,9 @@ function scheduleH(claim: CreditInput, { params, effective }: Program): HousingA
       const lowestRate = senior === true || income > ordinaryCap ? seniorRate : Math.min(ordinaryRate, seniorRate);
       const annual = decimalProduct(monthly.value, entireYear);
       const byRent = sharedAward(annual)?.(true) ?? award(rentTax(annual), lowestRate);
-      evidence.push(...resolvedEvidence(monthly));
-      if (!byRent) return { amount: 0, evidence };
+      // A completed worksheet records the actual rent inputs itself. Cite this bound only if it decides the claim.
+      boundEvidence = resolvedEvidence(monthly);
+      if (!byRent) return { amount: 0, evidence: boundEvidence };
       maxRentAward = maxRentAward === undefined ? byRent : Math.min(maxRentAward, byRent);
     }
   }
@@ -862,8 +865,10 @@ function scheduleH(claim: CreditInput, { params, effective }: Program): HousingA
           (facts?.priorDcOwnerMonths !== undefined &&
             (error.path === "dcScheduleH.priorDcRentalMonths" ||
               (error.path === "dcScheduleH.finalDcRentalMonths" && params["annualize-final-dc-lease"] === true))))
-      )
+      ) {
+        evidence.push(...boundEvidence);
         return uncertain(0, maxRentAward, error);
+      }
       throw error;
     }
   }

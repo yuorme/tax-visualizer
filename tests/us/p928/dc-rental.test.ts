@@ -163,6 +163,30 @@ test("DC rental answer needs the tenant's own rent and Title III amount when ass
   assert.equal(filed(assisted("US-DC", 500, 1700)), golden.assisted.titleIII500.credit);
 });
 
+test("DC home counts Title III assistance once for sales without changing any other state", () => {
+  const s = household("US-DC", { wages: [19900], entries: { monthlyQualifyingRent: 1000 } });
+  delete s.household.annualTaxableSpending;
+  const price = (annualRentalSupplement: number) => {
+    s.filingUnit.dcRental = { housing: "taxable-assisted", annualRentalSupplement };
+    const results = calculateHousehold(parseScenario(s), year).results;
+    const home = results.find(r => r.jurisdiction === "US-DC");
+    assert.ok(home);
+    const others = results.filter(r => r !== home).map(r => r.tax);
+    return { sales: Number(home.tax.lines.find(l => l.id === "sales")?.amount?.toFixed(4)), others };
+  };
+  const expected = golden.assisted.salesAt19900;
+  const voucher = price(0);
+  assert.equal(voucher.sales, expected.voucher);
+  const assisted = price(100);
+  assert.equal(assisted.sales, expected.titleIII100);
+  assert.deepEqual(assisted.others, voucher.others);
+  assert.equal(district(s).credit, expected.credit);
+  s.homeOverrides = { home: s.home, year: s.year, dcScheduleH: { annualRentalSupplement: 100 } };
+  assert.equal(price(50).sales, expected.voucher, "superseded home supplement does not stack");
+  s.household.annualTaxableSpending = 0;
+  assert.equal(price(100).sales, 0);
+});
+
 test("DC rental answer treats a couple as its own payers and asks who only above $15", () => {
   const { low, high, total, rentAt15, rentAt16 } = golden.split;
   const couple = (monthlyQualifyingRent: number, dcRental: Rental) => {
@@ -258,4 +282,12 @@ test("DC rental answer changes nothing for an owner and rejects a supplement wit
   const s = launchRenter("single", "US-DC");
   const raw = { ...s, filingUnit: { ...s.filingUnit, dcRental: { ...ordinary, annualRentalSupplement: 5 } } };
   assert.throws(() => parseScenario(raw), /annualRentalSupplement/);
+  for (const eligibleClaimantIds of [undefined, ["adult-1"]]) {
+    s.filingUnit.dcRental = { ...ordinary, eligibleClaimantIds, rentShare: { id: "adult-1", monthly: 500 } };
+    assert.throws(() => parseScenario(s), /rentShare/);
+  }
+  for (const eligibleClaimantIds of [["adult-1", "adult-1"], ["former-tenant"]]) {
+    s.filingUnit.dcRental = { ...ordinary, eligibleClaimantIds };
+    assert.throws(() => parseScenario(s), /eligibleClaimantIds/);
+  }
 });

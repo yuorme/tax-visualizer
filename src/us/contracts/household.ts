@@ -832,6 +832,22 @@ export const filingUnitSchema = z
     }
     if (u.dcScheduleN && !u.adults.some(a => a.id === u.dcScheduleN?.claimantId))
       ctx.addIssue({ code: "custom", path: ["dcScheduleN", "claimantId"], message: "Claimant must be a filing adult" });
+    const rental = u.dcRental;
+    if (rental && rental.housing !== "public-or-exempt") {
+      const payers = rental.eligibleClaimantIds ?? [];
+      if (new Set(payers).size !== payers.length || payers.some(id => !u.adults.some(a => a.id === id)))
+        ctx.addIssue({
+          code: "custom",
+          path: ["dcRental", "eligibleClaimantIds"],
+          message: "Identify each rent-paying filing adult once",
+        });
+      if (rental.rentShare && (payers.length !== 2 || !payers.includes(rental.rentShare.id)))
+        ctx.addIssue({
+          code: "custom",
+          path: ["dcRental", "rentShare"],
+          message: "A rent share must identify one of two rent payers",
+        });
+    }
     if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", message: "person IDs must be unique" });
     if (u.defaultPremiumPayerId !== undefined && !u.adults.some(a => a.id === u.defaultPremiumPayerId)) {
       ctx.addIssue({

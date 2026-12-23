@@ -155,8 +155,10 @@ function netBenefitCents(scenario: UsScenario, federal: FederalData, otherIncome
 }
 
 const njHomeSpending = Symbol("NJ sales on restored levy");
+const dcHomeSpending = Symbol("DC sales including Title III assistance");
 type Spending = Pick<SharedHouseholdQuantities, "annualTaxableSpending" | "spendingRange"> & {
   [njHomeSpending]?: Spending;
+  [dcHomeSpending]?: Spending;
   [njPricing]?: NjPricing;
 };
 
@@ -167,6 +169,7 @@ export function spendingAtRate(
   pricingElection = false,
 ): ResolvedInput<"USD/year"> {
   if (jurisdiction === "US-NJ" && quantities[njHomeSpending]) quantities = quantities[njHomeSpending];
+  if (jurisdiction === "US-DC" && quantities[dcHomeSpending]) quantities = quantities[dcHomeSpending];
   const range = quantities.spendingRange;
   if (!range) return quantities.annualTaxableSpending;
   const prices = range.prices[jurisdiction];
@@ -193,6 +196,24 @@ function resolveSpending(
   const net =
     home?.jurisdiction === "US-NJ" && o?.annualPropertyBill !== undefined && o.propertyReliefAlreadyIncluded !== false;
   if (amount !== undefined) return { annualTaxableSpending: entered(amount, "USD/year") };
+  // The DC claim describes a hypothetical lease when comparing from elsewhere. Only assistance at a DC
+  // home enters that home's IRS table. Preserve the shared spending estimate for all other destinations.
+  const rental = scenario.tenure === "renter" ? scenario.filingUnit.dcRental : undefined;
+  if (home?.jurisdiction === "US-DC" && rental?.housing === "taxable-assisted" && rental.annualRentalSupplement) {
+    const shared = resolveTableSpending(home, workers, scenario, year, eligibleHomeSalesTax);
+    const dcScheduleH = { ...o?.dcScheduleH, annualRentalSupplement: rental.annualRentalSupplement };
+    const local = { ...scenario, homeOverrides: { home: scenario.home, year: scenario.year, ...o, dcScheduleH } };
+    return {
+      ...shared,
+      [dcHomeSpending]: resolveTableSpending(
+        home,
+        workers,
+        local,
+        { ...year, jurisdictions: [home] },
+        eligibleHomeSalesTax,
+      ),
+    };
+  }
   if (!net) return resolveTableSpending(home, workers, scenario, year, eligibleHomeSalesTax);
 
   // The net bill alone drove the shared estimate before NJ collected embedded payments.

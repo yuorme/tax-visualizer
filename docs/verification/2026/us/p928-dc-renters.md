@@ -7,16 +7,19 @@ blockers in `status.yaml` and the locked [p736 rows](p736-dc.md) are unchanged.
 
 ## Can an unanswered renter get a total?
 
-Only when the answer cannot matter. A public or tax-exempt building earns $0, a taxable private rental with no help
-earns the full award, and each launch renter sits $1,475 apart at home ([law (b)(8), (n)][law], [Schedule H][h], [FAQ
-3b–3d][faq]). No assumption about the renter fits inside $15. The column is priced when:
+The six held renters get no total without an answer. At home, each could receive $0 in exempt housing or $1,475
+in a taxable private rental without assistance ([law (b)(8), (n)][law], [Schedule H][h], [OTR tenancy FAQ][faq]).
+No assumption about their eligibility fits inside $15. For working-age renters with no other gaps, the engine can
+still show a total in either of these cases.
 
-- income is above the $67,600 limit ([2026 notice][notice]), or
-- a full year at the estimated rent earns $15 or less. Assistance and exempt landlords can only lower the rent
-  that counts, so that award is the most any answer allows. The total assumes no credit.
+- Federal AGI exceeds the $67,600 limit ([2026 notice][notice]).
+- At the same full-year lease amount, even a taxable unassisted rental earns $15 or less and combined uncertainty
+  stays within $15. The total assumes no credit. The bound applies to the modeled lease. It does not limit what
+  someone could pay on a different lease.
 
 The second case is new for estimated rent. PR #931 already applied it to entered rent. It needs twelve rental months
-and no adult aged 65 or older. Of the 50 other homes, it prices the DC column for the `single` renter in 20. The other
+and all adults within working-age coverage, which excludes legal blindness and counts a January 1 birthday when
+checking age 65. Of the 50 other homes, it prices the DC column for the `single` renter in 20. The other
 five launch renters earn more than $15 from every home.
 
 ## The question to ask
@@ -24,11 +27,11 @@ five launch renters earn more than $15 from every home.
 Ask renters whenever DC is the home or a compared state and the engine reports `quantities.housingSubsidyStatus`.
 Keep it visible once answered:
 
-> **If you rented in DC, which would describe your home?** *(at a DC home: "Which describes your rental?")*
+> **Which describes the rent you or your spouse would pay in DC?**
 >
-> 1. A private apartment or house, and no program helps pay the rent
-> 2. A private apartment or house, and a program pays part of the rent
-> 3. Public housing, or a building owned by a government, church or nonprofit that pays no property tax
+> 1. We pay the full rent on a private home subject to property tax.
+> 2. A program helps pay the rent on a private home subject to property tax.
+> 3. The home is public housing or exempt from property tax.
 
 | Answer | `filingUnit.dcRental.housing` | Result |
 | --- | --- | --- |
@@ -36,23 +39,25 @@ Keep it visible once answered:
 | 2 | `taxable-assisted` | Also needs the rent the tenant pays and the yearly Title III supplement, zero for a voucher |
 | 3 | `public-or-exempt` | $0 |
 
-Answer 3 clears all six profiles everywhere. Answer 1 clears all six at home and five beside Connecticut. A married
-couple sees one follow-up, **"Who pays the rent?"**, only when the engine reports `dcScheduleH.rentShare`. One
-claimant can use only their own rent ([law (b)(4)][law], [FAQ 3e][faq]). The answer says one or both spouses pay, so
-equal shares give the smallest award and a sole payer the largest. At a DC home the launch couple reaches the cap
+Answer 3 clears all six profiles everywhere. Answer 1 clears all six at home and five beside Connecticut. For a
+couple, offer the individual payer names or a split within the same answer when the engine reports
+`dcScheduleH.rentShare`. For a split, record both payers and one monthly share. A claimant can use only their own
+rent ([law (b)(4)][law], [OTR shared housing FAQ][faq]). For the launch couple, equal shares give the smallest
+award and a sole payer the largest. At a DC home the launch couple reaches the cap
 either way. Beside Connecticut equal shares earn $1,399 and a sole payer $1,475. Across all 51 homes answer 1 prices
 the DC column for every single and head-of-household launch renter. The launch couple needs the payer in 40.
 
 The rental answer outranks the shared **Housing subsidy** status, which describes the current lease. It also replaces
-the older taxable-rental, supplement and payer entries on a DC home. Months, moves and the named claimant stay there.
+the older taxable-rental and supplement entries on a DC home. Explicit payer entries replace the earlier payer
+and share together. Months, moves and the named claimant stay there.
 Owners are unaffected. A senior keeps the [$1,200 example lease](p702.md) if answer 1 matches it, and any other answer
 needs the actual lease.
 
 ## Rent estimate for working-age renters
 
-Use the ACS median gross rent (B25064), $2,075 a month in DC, the estimate every state starts from. The $1,200 lease
-is a senior example with its own stated facts, not an estimate of DC rents. [Law (b)(8)(A)][law] counts utilities only
-when they are paid to the landlord, so gross rent can be too high. [ACS contract rent][contract] leaves them out:
+Use [ACS median gross rent (B25064)][gross], $2,075 a month in DC, the estimate every state starts from. The
+$1,200 lease is a senior example with its own stated facts. [Law (b)(8)(A)][law] counts utilities only when they
+are paid to the landlord, so gross rent can be too high. [ACS contract rent][contract] excludes separate bills.
 
 | Home | Gross rent | Contract rent | `single` award, gross | `single` award, contract |
 | --- | ---: | ---: | ---: | ---: |
@@ -85,6 +90,12 @@ By hand, with the [federal][fed] and [DC][table] tables:
   + fuel $224.201 = **$11,466.82**.
 - **Assisted, $1,700 paid each month.** 20% × $20,400 − $2,916.40 = $1,163.60, or **$1,164** with a voucher. A $500
   Title III supplement leaves **$664**. The home totals are $12,519.89 less each award.
+- **Assistance at a sales table boundary.** A single DC renter pays $1,000 monthly out of pocket. At $19,900 AGI,
+  20% × $12,000 − 3% × $19,900 = $1,803. Cap at $1,475 and subtract $100 of Title III payments to get **$1,375**.
+  The [IRS worksheet][worksheet] counts that public assistance once. The [DC sales table][sales] at 6% moves
+  from $363 to **$493** at $20,000. Use this row for the DC home only. The other columns retain their shared
+  spending estimate, and a hypothetical DC payment never changes a different home's spending. Entered spending
+  takes priority. [Table year and estimates](p783.md) · [Launch estimates][accept]
 - **Couple at $15.** Wages of $20,000 each and $2,550 rent. A sole payer has $6,120 − 4% × $40,000 = $4,520, capped
   at $1,475. Equal shares give $3,060 − $1,600 = **$1,460**. Federal tax on $7,800 is $783 and payroll is $3,060. DC
   taxable income splits as $9,999 and $1, for $399 and $0. The total is $783 + $3,060 + $399 − $1,460 = **$2,782**.
@@ -98,9 +109,10 @@ By hand, with the [federal][fed] and [DC][table] tables:
 cover these figures, saved links, the filed-return path, the senior lease and owners. Adding answer 1 to a scratch
 copy of the launch profiles, with one payer for the couple, leaves the DC publication check with no findings.
 
-Seventeen single-rule mutations each fail a test. They ignore the answer, treat a building as taxable, drop the
+The scratch mutation tests cover errors that ignore the answer, treat a building as taxable, drop the
 assistance, supplement or payer facts, assume a payer nobody stated, skip the estimated-rent bound or its limits,
-apply the answer to owners, and keep or drop the senior lease wrongly. Comparing every launch household's columns
+apply the answer to owners, miscount assistance in sales, accept invalid payers or mishandle the senior lease.
+Comparing every launch household's columns
 before and after, only the `single` renter's DC column changed, from blank to a total in 20 homes. Those totals are at
 most $12 above the full award's.
 
@@ -112,5 +124,8 @@ most $12 above the full award's.
 [faq]: ../sources/p683-dc-schedule-h-faq.txt
 [notice]: ../sources/p4-sa-dc-notice.txt
 [contract]: ../sources/p928-acs-contract-rent.txt
+[gross]: ../sources/p4-sc-acs-housing.txt
+[worksheet]: ../sources/p4-sc-irs-salt-worksheet.txt
+[sales]: ../sources/p4-w-irs-2025.txt
 [fed]: ../sources/p672-tax-table.txt
 [table]: ../sources/p4-sa-dc-tax-table.txt
