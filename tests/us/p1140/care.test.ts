@@ -9,6 +9,7 @@ interface Filed {
   id: string;
   /** The second child is five and attended a five-star facility unless a case says otherwise. */
   ages?: number[];
+  januaryFirstBirthday?: boolean;
   stars?: number | null;
   firstStars?: number;
   months?: number;
@@ -52,6 +53,7 @@ function filed(row: Filed) {
   );
   assert.equal(input.federal.pass, "final");
   const [first, second] = input.filingUnit.dependents;
+  if (row.januaryFirstBirthday !== undefined) second.januaryFirstBirthday = row.januaryFirstBirthday;
   if (row.firstStars !== undefined) first.laCertifiedCareStars = row.firstStars;
   if (row.stars !== null) second.laCertifiedCareStars = row.stars ?? 5;
   const persons = row.fees.map((netExpenses, i) => ({ personId: `child-${i}`, ageAtCare: ages[i], netExpenses }));

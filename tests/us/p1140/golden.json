@@ -164,6 +164,42 @@
         "basis": 100,
         "excluded": 1000
       }
+    },
+    {
+      "id": "line 6 rules out one person with only the older child saved",
+      "fees": [5000],
+      "lines": { "total": 5000, "earned": 25000, "basis": 3500 }
+    },
+    {
+      "id": "line 9a rules out one person with only the older child saved",
+      "fees": [5000],
+      "lines": { "total": 5000, "earned": 25000, "tentative": 1575 }
+    },
+    {
+      "id": "positive filed exclusion overrides an explicit saved zero",
+      "claimExcluded": 0,
+      "fees": [1000, 0],
+      "lines": { "count": 2, "total": 1000, "basis": 1000, "excluded": 1000 }
+    },
+    {
+      "id": "sixth birthday after January 1 leaves time for care at five",
+      "ages": [8, 6],
+      "januaryFirstBirthday": false,
+      "fees": [1000, 0],
+      "lines": { "count": 2, "total": 1000, "basis": 1000, "excluded": 1000 }
+    },
+    {
+      "id": "mixed roster with $16 possible readiness after the filed limit",
+      "fees": [65, 0],
+      "adultFee": 0,
+      "lines": { "count": 3, "total": 65, "earned": 25000, "basis": 34 }
+    },
+    {
+      "id": "unknown federal claim and reimbursement together can cost $16",
+      "income": 30000,
+      "fees": [65, 0],
+      "stars": 3,
+      "lines": { "count": 2, "total": 65, "basis": 65, "excluded": 1000 }
     }
   ],
   "complete": [
@@ -375,6 +411,87 @@
         "award": 420
       },
       "care": 126,
+      "readiness": 0
+    },
+    {
+      "id": "the one-person ceiling still explains line 6",
+      "fees": [0],
+      "lines": { "total": 5000, "earned": 25000, "basis": 3000 },
+      "care": 675,
+      "readiness": 0
+    },
+    {
+      "id": "rounded line 9a still permits a one-person return",
+      "fees": [0],
+      "lines": { "total": 5000, "earned": 25000, "tentative": 1350 },
+      "care": 675,
+      "readiness": 0
+    },
+    {
+      "id": "one filed place with no saved payments",
+      "income": 30000,
+      "fees": [0, 0],
+      "lines": { "count": 1, "total": 5000, "basis": 3000, "award": 1260 },
+      "care": 378,
+      "readiness": 0
+    },
+    {
+      "id": "sixth birthday on January 1 with no January age entered",
+      "ages": [8, 6],
+      "januaryFirstBirthday": true,
+      "fees": [1000, 0],
+      "lines": { "count": 2, "total": 1000, "basis": 1000, "excluded": 1000 },
+      "care": 225,
+      "readiness": 0
+    },
+    {
+      "id": "sixth birthday on January 1 with an unknown rating",
+      "ages": [8, 6],
+      "januaryFirstBirthday": true,
+      "stars": null,
+      "fees": [1000, 0],
+      "lines": { "count": 2, "total": 1000, "basis": 1000, "excluded": 1000 },
+      "care": 225,
+      "readiness": 0
+    },
+    {
+      "id": "line 6 limits both credits together to $15",
+      "fees": [60, 0],
+      "adultFee": 0,
+      "lines": { "count": 3, "total": 60, "earned": 25000, "basis": 20 },
+      "care": 0,
+      "readiness": 0
+    },
+    {
+      "id": "without the total line 6 still limits readiness to $10",
+      "fees": [60, 0],
+      "adultFee": 0,
+      "lines": { "count": 3, "earned": 25000, "basis": 20 },
+      "care": 14,
+      "readiness": 0
+    },
+    {
+      "id": "zero line 6 leaves no exposure on a mixed roster",
+      "fees": [60, 0],
+      "adultFee": 0,
+      "lines": { "count": 3, "total": 60, "earned": 25000, "basis": 0, "award": 0 },
+      "care": 0,
+      "readiness": 0
+    },
+    {
+      "id": "three stars at exactly $15",
+      "fees": [65, 0],
+      "stars": 3,
+      "lines": { "count": 2, "total": 65, "basis": 65, "excluded": 1000 },
+      "care": 15,
+      "readiness": 0
+    },
+    {
+      "id": "one unpaid place limits two potential five-star ratings to $14",
+      "ages": [8, 5, 4],
+      "fees": [30, 0],
+      "lines": { "count": 2, "total": 30, "basis": 30, "excluded": 1000 },
+      "care": 7,
       "readiness": 0
     }
   ]
