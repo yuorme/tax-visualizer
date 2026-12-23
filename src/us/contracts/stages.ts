@@ -137,6 +137,8 @@ export interface JurisdictionInputs {
   paExcludeLocalPension?: boolean;
   northeastBenefitBound?: "low" | "high";
   northeastPensionBound?: "taxable" | "exempt";
+  /** Trial USD/year repaid out of the missing Box 5 benefits, between the two claim endpoints. */
+  northeastBenefitRepayment?: number;
   wiRestrictedRetirement?: boolean;
   wiMaximumTransport?: boolean;
   wiSeparateHeat?: boolean;

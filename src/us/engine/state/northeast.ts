@@ -4,7 +4,7 @@ import type { JurisdictionInputs, StateContext } from "../../contracts/stages.ts
 import type { CoverageGap, Covered, Jurisdiction } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
 import { covered, type Fields, number, rows } from "../federal/parameters.ts";
-import { benefitStatements } from "../federal/seniors.ts";
+import { benefitStatements, maximumBox5 } from "../federal/seniors.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import { roundShare } from "./federal-deduction/rounding.ts";
 import { missingPaLocalPension, paPensionTrials } from "./local-income.ts";
@@ -120,6 +120,7 @@ export function riLandEquivalent(u: FilingUnit, p: Fields) {
 type NortheastInputs = JurisdictionInputs & {
   paWorkers?: StateContext["workers"];
   observeMaineCare?: (low: number, high: number, gap: CoverageGap) => void;
+  observeStateTax?: (netIncomeTax: number) => void;
 };
 
 // Signed tax changes relative to regular care for this particular set of claim facts.
@@ -149,7 +150,11 @@ export function priceNortheast<T>(
 ): Covered<T> {
   const code = data.jurisdiction;
   const key = pensionKeys[code];
-  if (!key || inputs.northeastClaimBound) return price(inputs);
+  if (!key || inputs.northeastClaimBound) {
+    const result = price(inputs);
+    if (result.status === "complete") inputs.observeStateTax?.(score(result.value));
+    return result;
+  }
   const pension = unresolvedPension(u, inputs, key);
   const payments = missingNyPayments(u, inputs, nyAge);
   const disability = missingNyDisability(u, disabilityAge);
@@ -300,7 +305,7 @@ export function priceNortheast<T>(
       if (!ctRi || !household) break;
     }
   }
-  for (const j of alternatives()) {
+  const check = (j: NortheastInputs): Covered<T> | undefined => {
     const result = priceVariant(j);
     if (result.status === "incomplete") return result;
     if (decimalSum(high, -low) > materiality.annualTaxUsd) {
@@ -321,6 +326,39 @@ export function priceNortheast<T>(
       }));
       if (providerGap) gaps.push(providerGap);
       return { status: "incomplete", gaps };
+    }
+  };
+  for (const j of alternatives()) {
+    const unsettled = check(j);
+    if (unsettled) return unsettled;
+  }
+  // Maine's tax only falls as more benefits are repaid, but each dollar of it can move the itemized
+  // federal deduction across a tax table row. Split the range until the state tax of every election
+  // agrees at both ends. Filed federal lines are fixed, so there the endpoints are enough.
+  if (code === "US-ME" && household && claims.includes("nontaxable")) {
+    const limit = Math.max(0, Math.ceil(maximumBox5(benefitStatements(u))));
+    const veteran = claims.includes("meDisabledVeteran");
+    for (const v of variants) {
+      if (v.northeastClaimBound !== "common" && !(veteran && v.northeastClaimBound === "maximum")) continue;
+      const taxes = new Map<number, string>();
+      const at = (repaid: number) => {
+        const seen: number[] = [];
+        const unsettled = check({ ...v, northeastBenefitRepayment: repaid, observeStateTax: tax => seen.push(tax) });
+        taxes.set(repaid, seen.join());
+        return unsettled;
+      };
+      let unsettled = at(0) ?? at(limit);
+      const ranges = [[0, limit]];
+      while (!unsettled) {
+        const range = ranges.pop();
+        if (!range) break;
+        const [from, to] = range;
+        const middle = Math.floor((from + to) / 2);
+        if (middle === from || taxes.get(from) === taxes.get(to)) continue;
+        unsettled = at(middle);
+        ranges.push([from, middle], [middle, to]);
+      }
+      if (unsettled) return unsettled;
     }
   }
   return baseline;

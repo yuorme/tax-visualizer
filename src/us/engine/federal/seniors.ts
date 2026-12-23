@@ -137,7 +137,7 @@ export function taxableSocialSecurityBenefits(unit: FilingUnit, data: FederalDat
 }
 
 // For an omitted split, gross is the most that could remain after repayments.
-function maximumBox5(statements: ReturnType<typeof benefitStatements>) {
+export function maximumBox5(statements: ReturnType<typeof benefitStatements>) {
   return decimalSum(
     ...statements.map(b => (b.nontaxable === undefined ? b.gross : decimalSum(b.taxable, b.nontaxable))),
   );

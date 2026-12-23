@@ -182,6 +182,31 @@ for (const extra of [5, 6, 7, 15]) {
   }
 }
 
+// With no personal bill, a deferral alone makes this an owner claim. A home worth $0 has no estimated bill.
+for (const [deferred, expected] of [
+  [2006, 4859],
+  [2007, null],
+] as const) {
+  test(`Maine combines veteran status and care when $${deferred} deferred is the only claim`, () => {
+    const s = changeHome(defaultUsScenario(), "US-ME");
+    s.household = { annualTaxableSpending: 0, annualMiles: 0, homeValue: 0 };
+    const unit = s.filingUnit;
+    unit.filingStatus = "head-of-household";
+    Object.assign(unit.adults[0], {
+      age: 35,
+      grossAnnualWages: 50000,
+      annualHealthPremium: 0,
+      traditional401kAnnual: 0,
+    });
+    unit.dependents = [child("child-0", { age: 5 })];
+    unit.dependentCare = { persons: [{ personId: "child-0", ageAtCare: 5, netExpenses: 100 }] };
+    unit.meDeferredTax = deferred;
+    const jurisdictions = data.jurisdictions.filter(j => j.jurisdiction === "US-ME");
+    const [row] = calculateHousehold(s, { ...data, jurisdictions }).results;
+    assert.equal(row.tax.netYearlyTax, expected);
+  });
+}
+
 test("Maine counts the filed care refund and usable offset once across missing cash and veteran status", () => {
   const filed = northeastInput({
     id: "care-offset",
@@ -221,6 +246,61 @@ test("Maine counts the filed care refund and usable offset once across missing c
   assert.equal(complete(calculateFiled(filed)).netIncomeTax, regular.netIncomeTax);
 });
 
+// $850 taxable is at most 85% of the net benefit, so between $150 and the rest of the gross is nontaxable.
+// Each dollar can move PTFC, then the itemized federal deduction across a tax table row. The largest and
+// smallest totals can both fall between the two ends. Worked in p1113.md.
+for (const home of ["US-ME", "US-NV"] as const) {
+  function maineTotal(
+    facts: { wages: number; bill: number; eligible: number; gross: number },
+    nontaxable?: number,
+    veteran?: boolean,
+  ) {
+    const s = changeHome(defaultUsScenario(), home);
+    s.household = { annualTaxableSpending: 0, annualMiles: 0 };
+    if (home === "US-ME") s.homeOverrides = { home, year: s.year, annualPropertyBill: facts.bill };
+    else s.meComparisonPropertyBill = facts.bill;
+    Object.assign(s.filingUnit.adults[0], {
+      age: 70,
+      grossAnnualWages: facts.wages,
+      annualHealthPremium: 0,
+      traditional401kAnnual: 0,
+      socialSecurityBenefits: { gross: facts.gross, taxable: 850, ...(nontaxable !== undefined && { nontaxable }) },
+    });
+    s.filingUnit.meEligiblePropertyTax = facts.eligible;
+    if (veteran !== undefined) s.filingUnit.meDisabledVeteran = veteran;
+    const jurisdictions = data.jurisdictions.filter(j => j.jurisdiction === home || j.jurisdiction === "US-ME");
+    const row = calculateHousehold(s, { ...data, jurisdictions }).results.find(r => r.jurisdiction === "US-ME");
+    assert.ok(row);
+    if (row.tax.netYearlyTax !== null) return row.tax.netYearlyTax;
+    assert.equal(row.incomeTax.status, "incomplete");
+    return row.incomeTax.gaps.map(g => g.path);
+  }
+
+  test(`Maine prices unknown benefits at each federal table row from ${home}`, () => {
+    const facts = { wages: 60000, bill: 19502, eligible: 2557, gross: 1500 };
+    assert.equal(maineTotal(facts, 150, false), 30111);
+    assert.equal(maineTotal(facts, 163, false), 30106);
+    assert.equal(maineTotal(facts, 175, false), 30106);
+    assert.equal(maineTotal(facts, 650, false), 30125);
+    assert.deepEqual(maineTotal(facts, undefined, false), ["nontaxable"]);
+    // $562 nontaxable is exactly $15 above the smallest total. $563 is $16 above it.
+    assert.equal(maineTotal({ ...facts, gross: 1412 }, undefined, false), 30121);
+    assert.deepEqual(maineTotal({ ...facts, gross: 1413 }, undefined, false), ["nontaxable"]);
+  });
+
+  test(`Maine prices unknown benefits and veteran status together from ${home}`, () => {
+    const facts = { wages: 90000, bill: 21036, eligible: 3651, gross: 1400 };
+    assert.equal(maineTotal(facts, 150, false), 40370);
+    assert.equal(maineTotal(facts, 150, true), 40370);
+    assert.equal(maineTotal(facts, 163, true), 40361);
+    assert.equal(maineTotal(facts, 550, false), 40381);
+    assert.equal(maineTotal(facts, 550, true), 40381);
+    // Without the doubled credit the range is $40,370 to $40,381. With it, the middle falls to $40,361.
+    assert.equal(maineTotal(facts, undefined, false), 40381);
+    assert.deepEqual(new Set(maineTotal(facts) as string[]), new Set(["nontaxable", "meDisabledVeteran"]));
+  });
+}
+
 for (const c of cases) {
   const me = c.state === "US-ME";
   const joint = c.status === "joint";
@@ -245,7 +325,8 @@ for (const c of cases) {
       if (c.qualifying !== null) edits.set(key, String(c.qualifying));
       if (me) edits.set("meDisabledVeteran", String(!!c.veteran));
       if (c.deferral) edits.set("meDeferredTax", String(c.deferral));
-      applyTopicPending("Home", s, viewSchema.parse(home === c.state ? {} : { destination: c.state }), edits);
+      const view = viewSchema.parse(home === c.state ? {} : { destination: c.state });
+      for (const entry of edits) applyTopicPending("Home", s, view, new Map([entry]));
       assert.equal(unit[key], c.qualifying ?? undefined);
       assert.deepEqual(readUsDraft(new URLSearchParams(usScenarioHash(s).slice(1))), s);
 
