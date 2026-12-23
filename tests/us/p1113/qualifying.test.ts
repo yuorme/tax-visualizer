@@ -441,7 +441,12 @@ for (const c of ranges) {
       const paths = blank.incomeTax.gaps.map(g => g.path);
       assert.ok(paths.includes("nontaxable"));
       if (c.care) assert.ok(paths.includes("me-child-dependent-care"));
-      if (c.joint && c.pensions) assert.ok(paths.includes("mePension"));
+      if (c.joint && c.pensions) {
+        assert.ok(paths.includes("mePension"));
+        u.adults.reverse();
+        assert.equal(run().tax.netYearlyTax, null);
+        u.adults.reverse();
+      }
     }
     for (const answer of [c.low, c.high]) {
       a.socialSecurityBenefits.nontaxable = answer.nontaxable;
@@ -483,7 +488,9 @@ for (const c of cases) {
       const jurisdictions = data.jurisdictions.filter(j => j.jurisdiction === home || j.jurisdiction === c.state);
       const row = calculateHousehold(s, { ...data, jurisdictions }).results.find(r => r.jurisdiction === c.state);
       assert.ok(row);
-      assert.equal(complete(row.incomeTax).stateTaxes[0].returnLines[line], c.credit);
+      const tax = complete(row.incomeTax).stateTaxes[0];
+      assert.equal(tax.taxBeforeCredits, c.stateTax);
+      assert.equal(tax.returnLines[line], c.credit);
       assert.ok(row.tax.netYearlyTax !== null);
       assert.equal(Math.round(row.tax.netYearlyTax * 100) / 100, c.total);
 
