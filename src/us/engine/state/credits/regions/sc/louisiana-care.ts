@@ -1,4 +1,10 @@
-import { form2441, netCareExpense, section21Persons } from "../../../../federal/care.ts";
+import {
+  careEarningsBounds,
+  form2441,
+  netCareExpense,
+  section21Expenses,
+  section21Persons,
+} from "../../../../federal/care.ts";
 import { type Fields, program } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
@@ -169,7 +175,8 @@ function ordinary(env: CreditEnvironment, params: Fields, refundable: boolean) {
     const set = env.input.data.incomeTax.credits;
     const rule = set.status === "available" && set.programs.find(p => p.program === "la-workforce-child-care-v1");
     const unnamed = "unnamedRecipients" in basis ? basis.unnamedRecipients : 0;
-    const maximum = rule ? ratings(env, rule.params, unnamed).maximum : 0;
+    const rating = rule && ratings(env, rule.params, unnamed);
+    const maximum = rating ? rating.maximum + rating.reimbursed : 0;
     const room = refundable ? Infinity : env.input.schedule.taxBeforeCredits;
     if (Math.min(room, amount + roundProduct(amount, maximum)) > number(params, "missing-facts-tolerance", "USD/year"))
       throw new CoverageError(
@@ -179,6 +186,54 @@ function ordinary(env: CreditEnvironment, params: Fields, refundable: boolean) {
     return { amount: 0 };
   }
   return { amount };
+}
+
+/**
+ * An exclusion on the filed return that the saved claim does not record. When the line is omitted, line 6
+ * (or the credit computed from it) still shows one if the total, full ceiling and earnings allow more.
+ */
+function hasUnrecordedExclusion({ input, federalData }: CreditEnvironment, persons: number, worksheet?: Fields) {
+  const unit = input.filingUnit;
+  const lines = federalLines(input).additionalLines;
+  if (!unit.dependentCare || unit.dependentCare.excludedDependentCareBenefits) return false;
+  if (input.federalCareSource === "household" || !hasForm2441Lines(lines)) return false;
+  if (lines.careExcludedBenefits !== undefined) return lines.careExcludedBenefits > 0;
+  if (!worksheet) return false;
+  const count = lines.careQualifyingPersons ?? persons;
+  const category = count === 1 ? "one-person" : "two-or-more-persons";
+  const withoutExclusion = Math.min(
+    Math.round(lines.careNetExpenses ?? decimalSum(...section21Expenses(unit, worksheet))),
+    number(worksheet, `expense-limit-${category}`, "USD/year"),
+    lines.careEarnedIncomeLimit ?? careEarningsBounds(unit, input.workers, count, worksheet).lower,
+  );
+  return filedCareBasisRange(input, federalData)[1] < withoutExclusion;
+}
+
+/**
+ * Readiness multiples for young children with no recorded fees whose care an employer plan may have paid.
+ * The filed lines give the exclusion without saying whose care it covered.
+ */
+function reimbursedMultiple(env: CreditEnvironment, candidates: readonly { id: string; rate: number }[]) {
+  if (!candidates.length) return 0;
+  const { input, federalData } = env;
+  const unit = input.filingUnit;
+  const worksheet =
+    federalData &&
+    program(federalData, "incomeTax", "us-federal-child-dependent-care-credit-v1", unit.filingStatus).params;
+  const claimed = unit.dependentCare?.persons ?? [];
+  const qualifying = (persons: typeof claimed) =>
+    (worksheet && section21Persons({ ...unit, dependentCare: { persons } }, worksheet)) ?? persons;
+  const listed = qualifying(claimed);
+  if (!hasUnrecordedExclusion(env, listed.length, worksheet)) return 0;
+  const count = federalLines(input).additionalLines.careQualifyingPersons ?? Infinity;
+  const possible = candidates.filter(({ id }) => {
+    if (claimed.some(p => p.personId === id)) return listed.some(p => p.personId === id);
+    // A child missing from the claim needs a place on the form that the claim does not fill.
+    return count > listed.length && qualifying([{ personId: id, ageAtCare: 0, netExpenses: 0 }]).length > 0;
+  });
+  const places = Math.max(0, count - listed.filter(p => netCareExpense(p)).length);
+  const highest = possible.map(({ rate }) => rate).sort((a, b) => b - a);
+  return decimalSum(...highest.slice(0, places));
 }
 
 function ratings(env: CreditEnvironment, params: Fields, unnamedRecipients = 0) {
@@ -193,22 +248,21 @@ function ratings(env: CreditEnvironment, params: Fields, unnamedRecipients = 0) 
   let multiple = 0;
   let maximum = 0;
   const unnamedRates: number[] = [];
+  const unpaid: { id: string; rate: number }[] = [];
   for (const child of claimedDependents(env.input)) {
     const person = care?.persons.find(p => p.personId === child.id);
     // At most six at year end. A six-year-old can have been five during this calendar year.
     const ageLimit = number(params, "child-age-maximum-exclusive", "count");
     if (child.age > ageLimit || (person?.orAgeOnJanuary1 ?? 0) >= ageLimit) continue;
-    if (
-      person &&
-      (person.residenceTestMet === false ||
-        (!soleRecipient && !netCareExpense(person) && !care?.excludedDependentCareBenefits))
-    )
-      continue;
+    if (person?.residenceTestMet === false) continue;
     const stars = child.laCertifiedCareStars;
     const rate = Object.hasOwn(rates, `stars-${stars}`) ? number(rates, `stars-${stars}`, "multiplier") : 0;
     const possible = stars === undefined ? maximumRate : rate;
     if (care && !person) {
       if (unnamedRecipients) unnamedRates.push(possible);
+      else unpaid.push({ id: child.id, rate: possible });
+    } else if (person && !soleRecipient && !netCareExpense(person) && !care?.excludedDependentCareBenefits) {
+      unpaid.push({ id: child.id, rate: possible });
     } else {
       multiple += rate;
       maximum += possible;
@@ -216,7 +270,7 @@ function ratings(env: CreditEnvironment, params: Fields, unnamedRecipients = 0) 
   }
   // Only as many unlisted children as there are open slots on the filed form could have received care.
   const highest = unnamedRates.sort((a, b) => b - a).slice(0, unnamedRecipients);
-  return { multiple, maximum: maximum + decimalSum(...highest) };
+  return { multiple, maximum: maximum + decimalSum(...highest), reimbursed: reimbursedMultiple(env, unpaid) };
 }
 
 function workforce(env: CreditEnvironment, params: Fields, refundable: boolean) {
@@ -224,15 +278,22 @@ function workforce(env: CreditEnvironment, params: Fields, refundable: boolean) 
   if (!base) return { amount: 0 };
   const rating = ratings(env, params);
   const amount = roundProduct(base, rating.multiple);
-  if (rating.maximum > rating.multiple) {
+  if (rating.maximum + rating.reimbursed > rating.multiple) {
     const room = refundable
       ? Infinity
       : Math.max(0, env.input.schedule.taxBeforeCredits - requiredCredit(env.applied, "la-dependent-care-v1"));
-    const maximum = roundProduct(base, rating.maximum);
-    if (Math.min(room, maximum) - Math.min(room, amount) > number(params, "missing-facts-tolerance", "USD/year"))
+    const material = (multiple: number) =>
+      Math.min(room, roundProduct(base, multiple)) - Math.min(room, amount) >
+      number(params, "missing-facts-tolerance", "USD/year");
+    if (material(rating.maximum))
       throw new CoverageError(
         "laCertifiedCareStars",
         "The Louisiana parent credit needs each eligible child's highest R-10614 rating or confirmation of no certificate. See https://github.com/yuorme/tax-visualizer/issues/669.",
+      );
+    if (material(rating.maximum + rating.reimbursed))
+      throw new CoverageError(
+        "dependentCare",
+        "The filed return excludes employer dependent-care benefits that the care claim does not record. Did the plan pay for care of a child under six with no recorded fees? See https://github.com/yuorme/tax-visualizer/issues/669.",
       );
   }
   return { amount };
