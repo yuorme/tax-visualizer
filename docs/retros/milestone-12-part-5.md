@@ -33,8 +33,8 @@ uncached input, cache writes and output. An asterisk marks a minimum because the
 - **#1119 was built on #1115.** Its Maine and Illinois tax rules needed two small fixes. It still couldn't merge,
   had to absorb its parent's changes and was finally rebuilt on `main` as #1120.
 - **Random tests passed and missed the bugs.** #1115's last version matched `main` at 1,419 checkpoints and #1120 at
-  600 edits that left out the property fields. Reviewers then found six editor blockers by making an edit while
-  another field was blank or rejected, or by typing a value the form refuses.
+  600 edits that left out the property fields. Reviewers then found six editor blockers. Five came from
+  editing while another field was blank or rejected, or typing a value the form refuses. One was a checkbox conflict.
 - **The remaining UI work had no current plan.** The December 2 plan covers the views but not how the form holds
   answers. The user asked for one before more form work starts.
 
