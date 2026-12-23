@@ -176,8 +176,25 @@ const exactProbes: Record<string, readonly string[]> = {
   ],
 };
 
+// Mirror the direct Ohio worksheet comparisons, including the two net local charges.
+export const ohioFields = new Set([
+  "signed",
+  "state-payment",
+  "oh-agi",
+  "oh-exemption",
+  "oh-taxable",
+  "oh-tax",
+  "federal-agi",
+  "federal-taxable",
+  "federal-eic",
+  "county-income",
+  "city-income",
+  "default-local-refund",
+]);
+
 export function worksheetPrecision(id: string, field: string, populated: boolean): Precision {
   const [state, profile] = id.split("/");
+  if (state === "OH" && ohioFields.has(field)) return "four-place-bound";
   if (state === "VT" && field === "vt-dependent-care" && !profile.endsWith("-child-care")) return "exact";
   if (
     exactFields[state]?.includes(field) ||

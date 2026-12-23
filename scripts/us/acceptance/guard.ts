@@ -18,8 +18,8 @@ import {
   scoreControl,
   selected,
 } from "./compare.ts";
-import { worksheetLineFailures } from "./filed-worksheet.ts";
-import { cellComparison, commonCharges, exactFields, type Kind, worksheetPrecision } from "./precision.ts";
+import { localRefundAmount, worksheetLineFailures } from "./filed-worksheet.ts";
+import { cellComparison, commonCharges, exactFields, type Kind, ohioFields, worksheetPrecision } from "./precision.ts";
 import {
   type Evidence,
   handStates,
@@ -127,21 +127,6 @@ function handRows(state: string) {
   }
   return rows;
 }
-
-// Mirror the direct Ohio worksheet comparisons, including the two net local charges.
-const ohioFields = new Set([
-  "signed",
-  "state-payment",
-  "oh-agi",
-  "oh-exemption",
-  "oh-taxable",
-  "oh-tax",
-  "federal-agi",
-  "federal-taxable",
-  "federal-eic",
-  "county-income",
-  "city-income",
-]);
 
 // The same key selects both operands. Only this module can bind a run or choose
 // a worksheet column. A state test can request all checks for one home, once.
@@ -262,6 +247,8 @@ function homeChecks(state: string, cases: Sample[], tables?: Preview["tables"]) 
 }
 
 function liveValue({ input, result, defaultResult }: Sample, field: string, charge: boolean, hand?: Row, oracle?: Row) {
+  // Ohio prices its default local refund on the only return.
+  if (input.state === "OH" && field === "default-local-refund") return localRefundAmount(result.tax.lines);
   const view = field.startsWith("default-") ? defaultResult : result;
   assert.ok(view);
   const { tax, incomeTax } = view;
@@ -369,7 +356,6 @@ function precision(label: string, kind: Kind): ReturnType<typeof worksheetPrecis
   const [state, profile, tenure, field, extra] = label.split("/");
   const id = [state, profile, tenure].join("/");
   if (!field || extra !== undefined || !original.oracle.has(id)) return kind;
-  if (state === "OH" && ohioFields.has(field)) return "four-place-bound";
   return worksheetPrecision(id, field, !!handRows(state).get(id)?.[field]?.trim());
 }
 
