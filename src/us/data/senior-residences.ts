@@ -23,6 +23,8 @@ interface SeniorResidence {
   mtRefundsReceived?: number;
   /** Whether either spouse elected the Ohio lump sum retirement credit in an earlier year. */
   ohPriorRetirementElection?: boolean;
+  ohFullYearEmployerPlan?: boolean;
+  ohScheduleAMedicalOnly?: boolean;
   utRenterClaim?: { priorIncome: number; priorQualifyingRent: number; survivingSpouse?: boolean };
   sales?: string;
   alaskaSalesCardAndClaim?: boolean;

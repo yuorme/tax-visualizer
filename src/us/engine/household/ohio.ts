@@ -1,6 +1,6 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { type FilingUnit, outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
-import type { JurisdictionInputs, SharedHouseholdQuantities, WorkerWageBases } from "../../contracts/stages.ts";
+import type { JurisdictionInputs, SharedHouseholdQuantities } from "../../contracts/stages.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { longTermCareLimit } from "../federal/deductions.ts";
 import { covered, group, number, program } from "../federal/parameters.ts";
@@ -75,18 +75,6 @@ function pensionChoices(scenario: UsScenario, inputs: JurisdictionInputs, remain
   return choices;
 }
 
-// R.C. 5747.01(A)(10)(a) closes worksheet line 1 to a taxpayer who can join a plan that either spouse's employer
-// helps pay for. A pre-tax premium shows that: "Salary reduction contributions are employer contributions" (Prop.
-// Treas. Reg. 1.125-1(r)(2)). The default premium is one plan for the whole household. A premium entered for one
-// worker does not show that the other spouse could join, so each spouse then needs a pre-tax premium of their own.
-function employerPlanEligible(unit: FilingUnit, workers: readonly WorkerWageBases[]) {
-  const pretax = workers.filter(w => w.section125Reduction > 0);
-  return (
-    pretax.some(w => w.healthPremium.status === "available" && w.healthPremium.origin === "Default") ||
-    unit.adults.every(a => pretax.some(w => w.workerId === a.id))
-  );
-}
-
 // Share one annual range across the outer disability/payroll scenarios too.
 // Cancel fixed lines before comparing to keep an exact tolerance tie.
 export function ohioRange() {
@@ -114,6 +102,7 @@ export function ohioRange() {
 export function priceOhioBounds(
   scenario: UsScenario,
   federal: FederalData,
+  coveredAllYearWithEligibleCosts: boolean,
   data: JurisdictionData,
   quantities: SharedHouseholdQuantities,
   inputs: JurisdictionInputs,
@@ -157,17 +146,17 @@ export function priceOhioBounds(
               : 0,
           ),
         );
-  // With line 1 closed, only line 2 avoids the AGI floor. Schedule A counts the whole medical entry, so any
-  // long-term care premiums inside it are within each insured person's federal limit.
-  const employerPlan = employerPlanEligible(unit, quantities.workers.value);
-  const care = covered(() => {
-    if (!employerPlan || !costs || other.status !== "available") return costs;
+  // The worksheet tests eligibility during each period. An annual payroll election alone can't close line 1.
+  // In the working example, after-tax health premiums go on line 3. Only the separate Schedule A entry
+  // can contain line 2 premiums, up to each insured person's federal limit.
+  const maximumFullDeduction = covered(() => {
+    if (!coveredAllYearWithEligibleCosts || !costs || other.status !== "available") return costs;
     const { params } = program(federal, "incomeTax", "us-federal-itemized-deductions-v1", unit.filingStatus);
     const medical = group(params.medical, "medical");
     const limits = [...unit.adults, ...unit.dependents].map(person => longTermCareLimit(person, medical));
     return Math.min(other.value, decimalSum(...limits));
   });
-  if (care.status === "incomplete") return;
+  if (maximumFullDeduction.status === "incomplete") return;
   const remainders =
     inputs.ordinaryPrivatePension || unit.adults.some(outsideWorkingAgeCoverage)
       ? []
@@ -226,9 +215,11 @@ export function priceOhioBounds(
       if (!costs || other.status !== "available") continue;
       // Lines 3 and 4 face the AGI floor. Lines 1 and 2 do not. Vary federal
       // eligibility independently, including an Ohio-only premium on line 1.
-      for (const eligible of employerPlan ? [true] : [true, false]) {
+      for (const eligible of coveredAllYearWithEligibleCosts ? [true] : [true, false]) {
         // All four worksheet lines are whole-dollar inputs for an unknown
         // split. Explicitly entered cents still round separately on the form.
+        // A fully federal-eligible dollar on either line has identical tax effects. Use one trial line
+        // for the aggregate across insured people, without assigning it all to one person's federal cap.
         const premium = (amount: number) => ({
           withoutMedicareOrEmployerPlan: amount,
           longTermCare: 0,
@@ -236,7 +227,7 @@ export function priceOhioBounds(
           federalEligibleLine1: eligible ? amount : 0,
         });
         for (const wages of pay ? [0, pay] : [0]) {
-          if (!checkRange(Math.floor(care.value), amount => trial(wages, premium(amount)))) return;
+          if (!checkRange(Math.floor(maximumFullDeduction.value), amount => trial(wages, premium(amount)))) return;
         }
       }
     }
@@ -250,6 +241,8 @@ export function priceOhioBounds(
     if (line.id === "state-income") {
       if (remainders.length) notes.push("Assumes the remaining pension is taxable private retirement income.");
       if (costs) notes.push("Assumes medical expenses and after-tax premiums are subject to the Ohio AGI floor.");
+      if (costs && coveredAllYearWithEligibleCosts)
+        notes.push("Launch example assumes full-year subsidized plan eligibility and Schedule A eligible expenses.");
       if (unconfirmed.length) notes.push("Excludes unconfirmed dependent exemptions.");
     }
     if (notes.length) {

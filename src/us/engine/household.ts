@@ -10,6 +10,7 @@ import type {
 } from "../contracts/stages.ts";
 import type { Covered, Evidence, Jurisdiction, ResolvedInput } from "../contracts/values.ts";
 import type { FederalData, JurisdictionData, ProgramSet, UsYearData } from "../data/schema.ts";
+import { assumedSeniorResidence } from "../data/senior-residences.ts";
 import { createHouseholdDefaultsResolver, resolveJurisdictionInputs } from "./defaults/resolve.ts";
 import { calculateDefaultTaxes } from "./defaults/taxes.ts";
 import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts";
@@ -260,9 +261,13 @@ function calculateBar(
   }
   if (ohio?.trial) resolved = ohio.trial;
   else if (jurisdiction === "US-OH" && !uncertainDisability) {
+    const example = assumedSeniorResidence(scenario, jurisdiction);
+    if (filingUnit.ohPriorLumpSumRetirementCredit === undefined && example?.ohPriorRetirementElection !== undefined)
+      resolved = { ...resolved, ohPriorRetirementBound: example.ohPriorRetirementElection };
     const priced = priceOhioBounds(
       scenario,
       federalData,
+      !!(example?.ohFullYearEmployerPlan && example.ohScheduleAMedicalOnly),
       data,
       quantities,
       resolved,

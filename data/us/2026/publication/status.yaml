@@ -138,26 +138,6 @@ jurisdictions:
         reason: All launch comparisons pass for US-OH. Publication acceptance is pending (#736).
         profiles:
           - every launch profile
-      - check: complete
-        path: city-income
-        issues:
-          - 664
-        reason: "ohMedicalPremiums: Classify payroll and nonpayroll medical costs on Ohio worksheet lines 1–4 (#664)"
-        profiles:
-          - mfj-two-children/owner
-          - mfj-two-children/renter
-          - single/owner
-          - single/renter
-      - check: complete
-        path: county-income
-        issues:
-          - 664
-        reason: "ohMedicalPremiums: Classify payroll and nonpayroll medical costs on Ohio worksheet lines 1–4 (#664)"
-        profiles:
-          - mfj-two-children/owner
-          - mfj-two-children/renter
-          - single/owner
-          - single/renter
   US-OK:
     status: published
     blockers: []

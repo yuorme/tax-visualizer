@@ -74,5 +74,17 @@
     "family-after-tax": [14428.156261, 14258.84279]
   },
   "longTermCare": { "limits": [[40, 500], [41, 930]], "totals": [10442.092, 10428.092, 10416.092] },
+  "earnedQuarterPercent": [10588.092, 10573.092],
+  "weightedLocal": [11311.684907, 11296.664812],
+  "edits": {
+    "single": {
+      "medical-expenses": { "owner": 15261.57, "renter": 12095.54 },
+      "health-premium": { "owner": 16035.06, "renter": 12869.02 }
+    },
+    "mfj-two-children": {
+      "medical-expenses": { "owner": 17411.68, "renter": 14245.65 },
+      "health-premium": { "owner": 19490.95, "renter": 16324.92 }
+    }
+  },
   "carryforward": 25
 }

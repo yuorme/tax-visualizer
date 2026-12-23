@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { defaultUsScenario } from "../../../src/ui/country/us-scenario.ts";
-import { changeHome, type UsScenario } from "../../../src/us/contracts/household.ts";
+import { changeHome, outsideWorkingAgeCoverage, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
-import { profileScenario } from "../../../src/us/publication/check.ts";
+import { editedScenario, profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { applyTopicPending } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
@@ -22,7 +22,7 @@ function ohioBar(s: UsScenario) {
   assert.ok(bar);
   return bar;
 }
-const { profiles } = loadProfiles(2026);
+const { profiles, editableInputs } = loadProfiles(2026);
 type Split = NonNullable<UsScenario["filingUnit"]["ohMedicalPremiums"]>;
 
 interface Case {
@@ -61,6 +61,10 @@ const afterTax = (s: UsScenario, ...workers: number[]) => {
   for (const i of workers) s.filingUnit.adults[i].healthPremiumTreatment = "after-tax";
   return s;
 };
+function example(s: UsScenario) {
+  s.seniorResidence = "launch-2026";
+  return s;
+}
 const total = (s: UsScenario) => complete(s, data).bar.tax.netYearlyTax;
 const line1 = (amount: number, includedInOtherMedical = amount): Split => ({
   withoutMedicareOrEmployerPlan: amount,
@@ -88,9 +92,9 @@ const near6 = (actual: number | null, expected: number) =>
 for (const [name, expected] of Object.entries(golden.complete))
   test(`Ohio medical worksheet with an employer plan, at home and beside Texas: ${name}`, () => {
     const setup = expected as unknown as Case;
-    const s = resident(setup);
+    const s = example(resident(setup));
     if (name === "second-premium-after-tax") afterTax(s, 1);
-    const away = resident(setup, "US-TX");
+    const away = example(resident(setup, "US-TX"));
     if (name === "second-premium-after-tax") afterTax(away, 1);
     const result = complete(s, data);
     // An entered property bill belongs to the home alone, so the owner has no matching column.
@@ -122,8 +126,15 @@ test("Long-term care premiums already above the floor leave the Ohio deduction u
   near6(total(one), golden.line1["single-medical"]);
 });
 
-test("Ohio withholds only where an employer plan is not shown", () => {
+test("Personal annual payroll amounts cannot establish every month's eligibility", () => {
   const wages = [60000, 40000];
+  for (const setup of Object.values(golden.complete)) {
+    const s = resident(setup);
+    if (setup === golden.complete["second-premium-after-tax"]) afterTax(s, 1);
+    assert.match(gaps(s), /ohMedicalPremiums/);
+    s.filingUnit.ohMedicalPremiums = line1(0);
+    near6(total(s), setup.total);
+  }
   // An explicit zero premium says nothing about marketplace premiums inside the medical entry.
   assert.match(
     gaps(resident({ wages: [60000], ages: [35], premiums: [0], medical: 15000 })),
@@ -167,14 +178,19 @@ test("Schedule A's age limit bounds the long-term care premiums a medical entry 
     countyEffectivePercentOfGross: 0,
   };
   const setup = { wages: [60000], ages: [through], medical: 2000 };
-  const s = resident(setup);
+  const s = example(resident(setup));
   s.homeOverrides = zero;
   near6(total(s), ordinary);
   s.filingUnit.ohMedicalPremiums = care(first, "adult-0");
   near6(total(s), limited);
   assert.ok(ordinary - limited <= 15);
 
-  const older = resident({ ...setup, ages: [next] });
+  const birthday = example(resident(setup));
+  birthday.homeOverrides = zero;
+  birthday.filingUnit.adults[0].januaryFirstBirthday = true;
+  assert.match(gaps(birthday), /ohMedicalPremiums/);
+
+  const older = example(resident({ ...setup, ages: [next] }));
   older.homeOverrides = zero;
   assert.match(gaps(older), /ohMedicalPremiums/);
   older.filingUnit.ohMedicalPremiums = care(second, "adult-0");
@@ -182,7 +198,7 @@ test("Schedule A's age limit bounds the long-term care premiums a medical entry 
   assert.ok(ordinary - over > 15);
 
   // Each insured person has a separate limit, so a second person can double the effect.
-  const joint = resident({ wages: [60000, 40000], ages: [through, through], medical: 2000 });
+  const joint = example(resident({ wages: [60000, 40000], ages: [through, through], medical: 2000 }));
   joint.homeOverrides = zero;
   assert.match(gaps(joint), /ohMedicalPremiums/);
   // A $400 entry cannot hold more than $400 of premiums: 2.75% × $400 = $11.
@@ -190,20 +206,64 @@ test("Schedule A's age limit bounds the long-term care premiums a medical entry 
   complete(joint, data);
 });
 
+test("The school return makes the spread exactly $15, and the weighted returns exceed it", () => {
+  const s = example(resident({ wages: [60000], ages: [40], medical: 2000 }));
+  assert.match(gaps(s), /ohMedicalPremiums/);
+  const district = example(resident({ wages: [60000], ages: [40], medical: 2000 }));
+  district.homeOverrides = {
+    home: "US-OH",
+    year: 2026,
+    cityEffectivePercentOfGross: 0,
+    ohSchoolDistrict: { base: "earned", ratePercent: 0.25 },
+  };
+  near6(total(district), golden.earnedQuarterPercent[0]);
+  for (const [i, amount] of [0, 500].entries()) {
+    s.filingUnit.ohMedicalPremiums = district.filingUnit.ohMedicalPremiums = care(amount, "adult-0");
+    near6(total(s), golden.weightedLocal[i]);
+    near6(total(district), golden.earnedQuarterPercent[i]);
+  }
+});
+
 test("An unanswered Ohio election is the only question left beside a harmless medical entry", () => {
-  const expected = golden.complete["single-medical"];
-  const s = resident(expected);
+  const s = resident({ ...golden.complete["single-medical"], medical: 1 });
+  const known = complete(s, data);
   delete s.filingUnit.ohPriorLumpSumRetirementCredit;
   const reasons = gaps(s);
   assert.match(reasons, /ohPriorLumpSumRetirementCredit.*#664/);
   assert.doesNotMatch(reasons, /ohMedicalPremiums/);
   const [bar] = calculateHousehold(s, data).results;
   const line = (id: string) => bar.tax.lines.find(l => l.id === id)?.amount;
-  near(line("county-income"), expected.school / golden.population, "school");
-  near(line("city-income"), expected.city / golden.population, "city");
+  assert.equal(line("county-income"), known.tax("county-income"));
+  assert.equal(line("city-income"), known.tax("city-income"));
   // A material question still appears beside it.
-  s.filingUnit.adults[0].annualHealthPremium = 0;
+  s.household.annualUnreimbursedMedical = 15000;
   assert.match(gaps(s), /ohMedicalPremiums/);
+});
+
+test("Ohio medical edits equal the explicit worksheet in both tenures and retain the personal gap", () => {
+  for (const [name, expected] of Object.entries(golden.edits)) {
+    const profile = profiles.find(p => p.id === name);
+    assert.ok(profile && editableInputs.profiles.includes(name));
+    for (const tenure of profile.tenures) {
+      for (const [id, amounts] of Object.entries(expected)) {
+        const edit = editableInputs.edits.find(e => e.id === id);
+        assert.ok(edit);
+        const s = editedScenario(profileScenario(profile, tenure, "US-OH"), edit);
+        assert.ok(!("invalid" in s));
+        const assumed = total(s);
+        assert.equal(assumed?.toFixed(2), amounts[tenure].toFixed(2));
+        delete s.seniorResidence;
+        s.filingUnit.ohPriorLumpSumRetirementCredit = false;
+        assert.match(gaps(s), /ohMedicalPremiums/);
+        s.filingUnit.ohMedicalPremiums = line1(0);
+        assert.equal(total(s), assumed);
+        if (id === "medical-expenses") {
+          s.filingUnit.ohMedicalPremiums = care(500, s.filingUnit.adults[0].id);
+          assert.equal(total(s), assumed);
+        }
+      }
+    }
+  }
 });
 
 for (const profile of profiles)
@@ -213,6 +273,16 @@ for (const profile of profiles)
         const s = profileScenario(profile, tenure, home, "US-OH");
         const { tax } = ohioBar(s);
         assert.equal(tax.status, "complete");
+        // Replay the previous control with no working-age claims. The six working-age EITC cases
+        // and eight senior cases already completed and must keep their totals.
+        if (!s.filingUnit.adults.some(outsideWorkingAgeCoverage)) {
+          const old = ohioBar({ ...s, seniorResidence: undefined }).tax;
+          if (profile.id.includes("eitc")) assert.equal(old.netYearlyTax, tax.netYearlyTax);
+          else {
+            assert.equal(old.status, "incomplete");
+            assert.match(JSON.stringify(old.gaps), /ohPriorLumpSumRetirementCredit/);
+          }
+        }
         // The launch assumption equals the answer a household without the credit gives, and only that answer.
         s.filingUnit.ohPriorLumpSumRetirementCredit = false;
         assert.equal(ohioBar(s).tax.netYearlyTax, tax.netYearlyTax);
@@ -247,12 +317,12 @@ test("Personal Ohio households confirm the election through the Retirement topic
     const ohio = () => ohioBar(s).tax;
     const before = ohio();
     assert.equal(before.status, "incomplete");
-    assert.ok(before.gaps.every(g => g.path === "ohPriorLumpSumRetirementCredit" || g.reason.includes("#664")));
+    assert.match(JSON.stringify(before.gaps), /ohPriorLumpSumRetirementCredit.*#664/);
     applyTopicPending("Retirement", s, view, new Map([["ohPriorLumpSumRetirementCredit", "false"]]));
     const none = ohio();
     assert.equal(none.status, "complete");
     // The smallest first-tier credit at age 31 is $25 × 51.2 = $1,280. With no tax that year it leaves
-    // $1,280 / 50.2 = $25 for each later year, so the page cannot assume the answer.
+    // $1,280 / 50.2 = $25.498... rounded to $25 for each later year.
     applyTopicPending("Retirement", s, view, new Map([["ohPriorLumpSumRetirementCredit", "true"]]));
     assert.equal(ohio().status, "incomplete");
     applyTopicPending("Retirement", s, view, new Map([["ohAnnualLumpSumCarryforward", String(annual)]]));
