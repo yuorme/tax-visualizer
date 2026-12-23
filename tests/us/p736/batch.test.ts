@@ -142,14 +142,12 @@ for (const state of submitted()) {
     for (const { id } of result.runs) check(id);
     const detail = summary(result);
     assert.equal(detail.pass, 30, JSON.stringify(detail));
-    const editorHold = state === "OR";
-    assert.equal(detail.otherBlockers, editorHold ? 1 : 0, JSON.stringify(result.status.blockers));
-    if (state === "OR") assert.ok(result.status.blockers.some(b => b.path === "orWbfHours" && b.issues.includes(906)));
+    assert.equal(detail.otherBlockers, 0, JSON.stringify(result.status.blockers));
     assert.equal(result.passing, true, state);
     if (["CT", "DE", "KS", "KY", "MD", "NY", "VT", "WV"].includes(state)) checkWaveTwoLines(result);
     assert.equal(
       result.status.status,
-      ctx.launch.acceptance.verifiedJurisdictions.includes(result.code) && !editorHold ? "published" : "withheld",
+      ctx.launch.acceptance.verifiedJurisdictions.includes(result.code) ? "published" : "withheld",
     );
     verify();
   });
@@ -211,19 +209,25 @@ for (const [wave, codes, changedInputs] of [
   });
 }
 
-test("wave 7 replays both approvals alongside ME and NH without changing the promoted ledger", () => {
+test("wave 8 replays Oregon alongside ME, NH, NM and OK without changing the promoted ledger", () => {
   assert.deepEqual(reviewedCaptures.NM, {
     digest: "f2a347a50a0a4254ca5c7e413dd965d808cde22c45b9b4e5aa67cbe478e90bd3",
     review: "https://github.com/yuorme/tax-visualizer/issues/736#issuecomment-7937388139",
   });
-  const approvals = new Map(["ME", "NH", "NM", "OK"].map(state => [state, reviewedCaptures[state].digest]));
+  const approvals = new Map(["ME", "NH", "NM", "OK", "OR"].map(state => [state, reviewedCaptures[state].digest]));
   const { launch, ledger } = promote(ctx, approvals);
   assert.deepEqual(launch, ctx.launch);
   assert.equal(csv(ledger), fs.readFileSync("docs/verification/2026/sources/p736-triage.csv", "utf8"));
 });
 
-test("OR annual hours from the editor reproduce flat reporting on both returns while the publication hold remains", () => {
+test("OR annual hours from the editor reproduce flat reporting on both published returns", () => {
   const { result, cases, check, verify } = guardedPreview("OR", ctx);
+  const detail = summary(result);
+  assert.equal(result.digest, "da79f624102695df19a5e48854fc84b7b772b57af48bf34914715c621461ba8d");
+  assert.deepEqual([detail.cases, detail.pass, detail.rawMismatch, detail.otherBlockers], [30, 30, 14, 0]);
+  assert.equal(detail.publication, "published");
+  assert.equal(detail.worst?.id, "OR/single-eitc/owner");
+  guardCell("OR/single-eitc/owner/worst", required(detail.worst).delta, -10.6833);
   const data = { ...ctx.data, jurisdictions: ctx.data.jurisdictions.filter(j => j.jurisdiction === "US-OR") };
   const evidence = readEvidence("OR");
   let paid = 0;
@@ -293,12 +297,23 @@ test("PA preserves the four raw Philadelphia differences and requires the correc
     const run = required(runs.find(r => r.id === id));
     if (profile === "single" && tenure === "owner") {
       // A submitted PA worksheet must still carry each zero award even if
-      // someone removes both declarations used to identify a standalone check.
+      // someone removes both declarations used to identify a standalone check,
+      // or strips ptrr from coverage on a one-row table that keeps probes and
+      // other manifest declarations (#1104).
       const sheet = { ...required(tables.hand.get(id)), ptrr: "" };
       const undeclared: Evidence = { ...evidence, coverage: [], probes: [] };
+      const withoutPtrr: Evidence = {
+        ...evidence,
+        coverage: evidence.coverage
+          .map(locator => ({ ...locator, fields: locator.fields.filter(f => f !== "ptrr") }))
+          .filter(locator => locator.fields.length > 0),
+      };
+      assert.ok(withoutPtrr.coverage.length > 0 && withoutPtrr.probes.length > 0);
+      assert.ok(!withoutPtrr.coverage.some(locator => locator.fields.includes("ptrr")));
       for (const [hand, manifest] of [
         [new Map([[id, sheet]]), evidence],
         [new Map(tables.hand).set(id, sheet), undeclared],
+        [new Map([[id, sheet]]), withoutPtrr],
       ] as const) {
         const missing = scoreCase(sample, { ...tables, hand }, manifest);
         assert.ok(missing.lineFailures?.includes("ptrr"));
@@ -1005,7 +1020,16 @@ test("B3 full returns expose both findings and legacy diagnostics retain matchin
   assert.equal(vt.comparableStatewideOutcome, "within");
   const states = new Set(["OR"]);
   const runs = activeComparisons(controls.launch, states, ctx.base, undefined, ctx.data);
-  const row = required(report(runs, new Map(controls.previous), states, true).get("OR/hoh-one-child/owner"));
+  const id = "OR/hoh-one-child/owner";
+  const live = required(ctx.previous.get(id));
+  assert.equal(live.statewideFinding, "or-leave");
+  assert.equal(live.comparableStatewideOutcome, "within");
+  assert.equal(live.acceptance, "pass");
+  const original = required(controls.previous.get(id));
+  assert.equal(original.statewideOutcome, "");
+  assert.equal(original.acceptance, "fail");
+  assert.equal(original.worksheetDelta, "-47.49");
+  const row = required(report(runs, new Map(controls.previous), states, true).get(id));
   assert.equal(row.finding, "or-leave");
   assert.equal(row.statewideOutcome, "mismatch");
 });

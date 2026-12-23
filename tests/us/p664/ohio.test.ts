@@ -1,14 +1,22 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { defaultUsScenario } from "../../../src/ui/country/us-scenario.ts";
+import {
+  defaultUsScenario,
+  readUsDraft,
+  restoreUsScenario,
+  usScenarioHash,
+} from "../../../src/ui/country/us-scenario.ts";
 import { changeHome, outsideWorkingAgeCoverage, type UsScenario } from "../../../src/us/contracts/household.ts";
+import { assumedSeniorResidence, ohioExample } from "../../../src/us/data/senior-residences.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { editedScenario, profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { applyTopicPending } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { child, complete, household, near, year } from "../p414-midwest/production.ts";
+import { filed, local } from "../p841/support.ts";
 import golden from "./golden.json" with { type: "json" };
+import review from "./round1.json" with { type: "json" };
 
 // Independent sums and form lines are in docs/verification/2026/us/p664-oh.md.
 const only = (...codes: string[]) => ({
@@ -63,9 +71,13 @@ const afterTax = (s: UsScenario, ...workers: number[]) => {
 };
 function example(s: UsScenario) {
   s.seniorResidence = "launch-2026";
-  return s;
+  return ohioExample(s);
 }
-const total = (s: UsScenario) => complete(s, data).bar.tax.netYearlyTax;
+function total(s: UsScenario) {
+  const { tax } = complete(s, data).bar;
+  assert.equal(tax.status, "complete");
+  return tax.netYearlyTax;
+}
 const line1 = (amount: number, includedInOtherMedical = amount): Split => ({
   withoutMedicareOrEmployerPlan: amount,
   federalEligibleLine1: amount,
@@ -80,7 +92,7 @@ const care = (amount: number, longTermCareInsuredId: string): Split => ({
   includedInOtherMedical: amount,
 });
 function gaps(s: UsScenario) {
-  const [bar] = calculateHousehold(s, data).results;
+  const bar = ohioBar(s);
   assert.equal(bar.tax.status, "incomplete");
   assert.equal(bar.tax.netYearlyTax, null);
   assert.equal(bar.tax.eligibleForRanking, false);
@@ -273,12 +285,15 @@ for (const profile of profiles)
         const s = profileScenario(profile, tenure, home, "US-OH");
         const { tax } = ohioBar(s);
         assert.equal(tax.status, "complete");
-        // Replay the previous control with no working-age claims. The six working-age EITC cases
-        // and eight senior cases already completed and must keep their totals.
+        // Replay as a personal household. Either a prior carry can absorb the
+        // remaining state tax, or even the largest award leaves the same total.
         if (!s.filingUnit.adults.some(outsideWorkingAgeCoverage)) {
-          const old = ohioBar({ ...s, seniorResidence: undefined }).tax;
-          if (profile.id.includes("eitc")) assert.equal(old.netYearlyTax, tax.netYearlyTax);
+          const old = ohioBar(restoreUsScenario(JSON.parse(JSON.stringify(s)))).tax;
+          const state = tax.lines.find(l => l.id === "state-income")?.amount;
+          assert.ok(typeof state === "number");
+          if (state === 0) assert.equal(old.netYearlyTax, tax.netYearlyTax);
           else {
+            assert.ok(state > 15);
             assert.equal(old.status, "incomplete");
             assert.match(JSON.stringify(old.gaps), /ohPriorLumpSumRetirementCredit/);
           }
@@ -290,9 +305,8 @@ for (const profile of profiles)
     });
 
 test("The Ohio launch claim means no earlier election and leaves pensions unclassified", () => {
-  const s = household("US-OH", { wages: [60000] });
+  const s = example(household("US-OH", { wages: [60000] }));
   const [adult] = s.filingUnit.adults;
-  s.seniorResidence = "launch-2026";
   delete s.filingUnit.ohPriorLumpSumRetirementCredit;
   adult.annualQualifyingPension = 10000;
   assert.match(gaps(s), /ohRetirementIncome/);
@@ -303,6 +317,198 @@ test("The Ohio launch claim means no earlier election and leaves pensions unclas
   s.filingUnit.ohPriorLumpSumRetirementCredit = true;
   s.filingUnit.ohAnnualLumpSumCarryforward = 0;
   assert.equal(state() - launched, 200);
+});
+
+test("Ohio prices the carry after care, exemptions and the EITC, even beside an unanswered medical dollar", () => {
+  const profile = profiles.find(p => p.id === "hoh-child-care");
+  assert.ok(profile);
+  const expected = review.childCare;
+  for (const tenure of profile.tenures) {
+    for (const home of ["US-OH", "US-NY"] as const) {
+      const s = profileScenario({ ...profile, seniorResidence: undefined }, tenure, home, "US-OH");
+      const ref = structuredClone(s);
+      ref.filingUnit.ohPriorLumpSumRetirementCredit = false;
+      const no = ohioBar(ref);
+      assert.equal(no.incomeTax.status, "complete");
+      const {
+        federal,
+        stateTaxes: [tax],
+      } = no.incomeTax.value;
+      assert.equal(federal.earnedIncomeCredit, expected.federalEitc);
+      assert.equal(tax.taxBeforeCredits, expected.before);
+      assert.equal(tax.returnLines["credit:oh-dependent-care:applied"], expected.care);
+      assert.equal(tax.returnLines["credit:oh-exemption-credit:applied"], expected.exemption);
+      assert.equal(tax.returnLines["credit:oh-eitc:applied"], expected.appliedEitc);
+      assert.equal(tax.netIncomeTax, 0);
+      if (home === "US-OH") assert.equal(no.tax.netYearlyTax?.toFixed(2), expected.home[tenure].toFixed(2));
+      else if (tenure === "renter") assert.equal(no.tax.netYearlyTax?.toFixed(2), expected.besideNY.toFixed(2));
+      for (const medical of [0, 1]) {
+        s.household.annualUnreimbursedMedical = medical;
+        for (const history of [undefined, true]) {
+          s.filingUnit.ohPriorLumpSumRetirementCredit = history;
+          assert.equal(ohioBar(s).tax.netYearlyTax, no.tax.netYearlyTax);
+          if (home === "US-OH" && !medical) {
+            const result = filed(s, ref);
+            assert.equal(result.status, "complete");
+            assert.equal(result.value.netIncomeTax, 0);
+          }
+        }
+      }
+    }
+  }
+});
+
+test("The remaining Ohio liability can be exactly $15 or one EITC table row beyond it", () => {
+  for (const { wages, tax, federalEitc, state } of review.remaining) {
+    const s = household("US-OH", {
+      wages: [wages],
+      status: "head-of-household",
+      dependents: [child(5)],
+      overrides: local,
+    });
+    const known = complete(s, data);
+    assert.equal(known.income.stateTaxes[0].taxBeforeCredits, tax);
+    assert.equal(known.income.federal.earnedIncomeCredit, federalEitc);
+    assert.equal(known.tax("state-income"), state);
+    const ref = structuredClone(s);
+    delete s.filingUnit.ohPriorLumpSumRetirementCredit;
+    const result = filed(s, ref);
+    if (state === 15) {
+      assert.equal(result.status, "complete");
+      assert.equal(result.value.netIncomeTax, state);
+      assert.equal(total(s), known.bar.tax.netYearlyTax);
+      assert.match(JSON.stringify(ohioBar(s).tax.lines), /Assumes no prior Ohio/);
+      // A $100 deduction lowers the 1% district payment by another dollar.
+      const combined = structuredClone(s);
+      combined.household.annualUnreimbursedMedical = 100;
+      combined.homeOverrides = {
+        home: "US-OH",
+        year: 2026,
+        cityEffectivePercentOfGross: 0,
+        ohSchoolDistrict: { base: "earned", ratePercent: 1 },
+      };
+      assert.match(gaps(combined), /ohMedicalPremiums/);
+      combined.filingUnit.ohPriorLumpSumRetirementCredit = false;
+      const high = total(combined);
+      combined.filingUnit.ohPriorLumpSumRetirementCredit = true;
+      combined.filingUnit.ohAnnualLumpSumCarryforward = tax;
+      combined.filingUnit.ohMedicalPremiums = line1(100);
+      near(high - total(combined), 16, "combined spread");
+    } else {
+      assert.equal(result.status, "incomplete");
+      assert.match(JSON.stringify(result.gaps), /ohPriorLumpSumRetirementCredit/);
+      assert.match(gaps(s), /ohPriorLumpSumRetirementCredit/);
+    }
+    s.filingUnit.ohPriorLumpSumRetirementCredit = true;
+    s.filingUnit.ohAnnualLumpSumCarryforward = tax;
+    assert.equal(complete(s, data).tax("state-income"), 0);
+  }
+});
+
+test("An intermediate Ohio carry can save more than the maximum after Schedule A", () => {
+  const { wages, mortgage, property, carry, taxable, savings } = review.itemizer;
+  const s = household("US-OH", {
+    status: "head-of-household",
+    wages: [wages],
+    dependents: [child(5)],
+    tenure: "owner",
+    entries: { annualMortgageInterest: mortgage },
+    overrides: { ...local, annualPropertyBill: property },
+  });
+  const no = total(s);
+  delete s.filingUnit.ohPriorLumpSumRetirementCredit;
+  assert.match(gaps(s), /ohPriorLumpSumRetirementCredit/);
+  s.filingUnit.ohPriorLumpSumRetirementCredit = true;
+  assert.match(gaps(s), /ohAnnualLumpSumCarryforward/);
+  for (const [i, amount] of carry.entries()) {
+    s.filingUnit.ohAnnualLumpSumCarryforward = amount;
+    const result = complete(s, data);
+    assert.equal(result.income.federal.taxableIncome, taxable[i]);
+    assert.equal(result.bar.tax.status, "complete");
+    near(no - result.bar.tax.netYearlyTax, savings[i], "net saving");
+  }
+});
+
+test("A filed Ohio renter needs the medical split when a second election replaces a larger carry", () => {
+  const { wages, age, pension, carry, medical, gap, ordinary, full } = review.filed;
+  const s = household("US-OH", {
+    wages: [wages],
+    adultAge: age,
+    overrides: local,
+    entries: { annualUnreimbursedMedical: medical },
+  });
+  Object.assign(s.filingUnit.adults[0], {
+    annualQualifyingPension: pension,
+    ohRetirementIncome: pension,
+    ohLumpSum: "retirement",
+  });
+  Object.assign(s.filingUnit, {
+    ohPriorLumpSumRetirementCredit: true,
+    ohPriorLumpSumDistributionCredit: true,
+    ohAnnualLumpSumCarryforward: carry,
+  });
+  const ref = structuredClone(s);
+  ref.filingUnit.ohMedicalPremiums = line1(0);
+  const blank = filed(s, ref);
+  assert.equal(blank.status, "incomplete");
+  assert.deepEqual(
+    blank.gaps.map(g => g.path),
+    [gap],
+  );
+  for (const [amount, expected] of [ordinary, full].entries()) {
+    s.filingUnit.ohMedicalPremiums = line1(amount);
+    const explicit = filed(s, ref);
+    assert.equal(explicit.status, "complete");
+    assert.equal(explicit.value.netIncomeTax, expected);
+  }
+});
+
+test("The long-term care limit includes each insured dependent", () => {
+  const { wages, children, medical, ordinary, full } = review.insured;
+  const s = example(
+    household("US-OH", {
+      status: "head-of-household",
+      wages: [wages],
+      dependents: children.map(age => child(age)),
+      overrides: local,
+      entries: { annualUnreimbursedMedical: medical },
+    }),
+  );
+  assert.match(gaps(s), /ohMedicalPremiums/);
+  // The same fully deductible total on line 1 models four separately capped $500 premiums.
+  for (const [amount, expected] of [
+    [0, ordinary],
+    [medical, full],
+  ]) {
+    s.filingUnit.ohMedicalPremiums = line1(amount);
+    assert.equal(complete(s, data).tax("state-income"), expected);
+  }
+});
+
+test("An old residence tag in saved and shared drafts supplies neither Ohio answer", () => {
+  for (const home of ["US-OH", "US-NY"] as const) {
+    const old = afterTax(resident({ wages: [60000], ages: [35], premiums: [3000], medical: 0 }, home), 0);
+    old.seniorResidence = "launch-2026";
+    delete old.filingUnit.ohPriorLumpSumRetirementCredit;
+    const { country, year, ...draft } = old;
+    const hash = new URLSearchParams({ s: "1", country, year: String(year), draft: JSON.stringify(draft) });
+    for (const s of [readUsDraft(hash), restoreUsScenario(JSON.parse(JSON.stringify(old)))]) {
+      assert.ok(s);
+      assert.equal(usScenarioHash(s), `#${hash}`);
+      assert.equal(assumedSeniorResidence(s, "US-OH"), undefined);
+      assert.match(gaps(s), /ohMedicalPremiums/);
+      s.filingUnit.ohMedicalPremiums = line1(0);
+      assert.match(gaps(s), /ohPriorLumpSumRetirementCredit/);
+      s.filingUnit.ohPriorLumpSumRetirementCredit = false;
+      near6(ohioBar(s).tax.netYearlyTax, review.legacy.ordinary);
+      delete s.filingUnit.ohMedicalPremiums;
+      assert.match(gaps(s), /ohMedicalPremiums/);
+      s.filingUnit.ohMedicalPremiums = line1(3000, 0);
+      s.filingUnit.ohPriorLumpSumRetirementCredit = true;
+      s.filingUnit.ohAnnualLumpSumCarryforward = golden.carryforward;
+      near6(ohioBar(s).tax.netYearlyTax, review.legacy.both);
+    }
+  }
 });
 
 test("Personal Ohio households confirm the election through the Retirement topic, home and destination", () => {
@@ -317,7 +523,10 @@ test("Personal Ohio households confirm the election through the Retirement topic
     const ohio = () => ohioBar(s).tax;
     const before = ohio();
     assert.equal(before.status, "incomplete");
-    assert.match(JSON.stringify(before.gaps), /ohPriorLumpSumRetirementCredit.*#664/);
+    assert.match(
+      JSON.stringify(before.gaps),
+      /ohPriorLumpSumRetirementCredit.*Retirement.*Prior Ohio lump sum retirement credit.*#664/,
+    );
     applyTopicPending("Retirement", s, view, new Map([["ohPriorLumpSumRetirementCredit", "false"]]));
     const none = ohio();
     assert.equal(none.status, "complete");
@@ -325,6 +534,7 @@ test("Personal Ohio households confirm the election through the Retirement topic
     // $1,280 / 50.2 = $25.498... rounded to $25 for each later year.
     applyTopicPending("Retirement", s, view, new Map([["ohPriorLumpSumRetirementCredit", "true"]]));
     assert.equal(ohio().status, "incomplete");
+    assert.match(gaps(s), /Retirement.*Ohio annual retirement carryforward.*#664/);
     applyTopicPending("Retirement", s, view, new Map([["ohAnnualLumpSumCarryforward", String(annual)]]));
     const carried = ohio();
     assert.equal(carried.status, "complete");

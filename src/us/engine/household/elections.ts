@@ -500,6 +500,24 @@ function* finishRoute(
     return;
   }
   const { federal, payment } = priced.value;
+  const trial = inputs.jurisdictionInputs.maineTrial;
+  const records = trial?.rows;
+  if (records && first.elections.federal === "itemized-income-tax") {
+    // Above the table, a dollar less of deductible Maine tax costs less than a
+    // dollar federally. Only use that bound when the same Maine payment reaches
+    // both passes, without a care-credit recalculation or a section 68 adjustment.
+    const layout = program(federalData, "incomeTax", "us-federal-table-layout-v1", first.filingUnit.filingStatus);
+    const continuous =
+      federal.taxableIncome >= number(layout.params, "regular-tax-table-income-ceiling-exclusive", "USD/year") &&
+      !first.filingUnit.dependentCare &&
+      !first.filingUnit.paScheduleDC &&
+      !federal.additionalLines.section68Reduction;
+    const bill = first.jurisdictionInputs.annualOwnerTax;
+    records.push(
+      continuous ? Infinity : federal.taxBeforeCredits,
+      Math.round(federal.deduction - federal.allowedSalt + (bill.status === "available" ? bill.value : 0)),
+    );
+  }
   const itemizedIncomeOrSalesTax =
     stateUsesSalesTax && eligibleGeneralSalesTax.status === "available"
       ? eligibleGeneralSalesTax.value
@@ -548,6 +566,13 @@ function* finishRoute(
     if (taxes.status === "incomplete") {
       yield taxes;
       continue;
+    }
+    if (trial && trial.fairness === undefined) {
+      // Both refundable awards depend on combined receipts alone, regardless of the election.
+      const lines = taxes.value[0].returnLines;
+      trial.fairness =
+        lines["credit:me-property-fairness:applied"] +
+        lines[`credit:me-sales-fairness-${first.filingUnit.filingStatus}:applied`];
     }
     const iowaLocalTax = inputs.iowaLocal?.(taxes.value).localTax;
     const localTax = iowaLocalTax
@@ -933,18 +958,42 @@ function priceElection(inputs: Inputs, recordMinimum?: (score: number) => void):
     let regular: ScoredElection | undefined;
     let low = Infinity;
     let high = -Infinity;
+    const trial = inputs.jurisdictionInputs.maineTrial;
+    let key: string | undefined;
     for (const credit of maineProviderTrials()) {
       const priced = bestElection({
         ...electionInputs,
         creditRegistry: { ...stateCreditRegistry, "me-child-dependent-care": credit },
       });
       if (priced.gaps.length || !priced.winner) return { status: "incomplete", gaps };
-      regular ??= priced.winner;
+      if (!regular) {
+        regular = priced.winner;
+        // Within one pension-class, veteran and bill choice, repayments affect
+        // every provider only through P8 and the two refundable fairness credits.
+        if (trial && trial.pension !== undefined && Number.isFinite(trial.fairness)) {
+          key = `${trial.pension}/${trial.fairness}`;
+          const cached = trial.providers.get(key);
+          if (cached) {
+            ({ low, high } = cached);
+            trial.rows = cached.rows;
+            break;
+          }
+        }
+      }
       low = Math.min(low, priced.winner.score);
       high = Math.max(high, priced.winner.score);
       if (decimalSum(high, -low) > materiality.annualTaxUsd) return { status: "incomplete", gaps };
     }
-    if (regular) return { status: "complete", value: regular };
+    if (regular) {
+      if (trial && key) trial.providers.set(key, { low, high, rows: trial.rows });
+      if (low < high)
+        inputs.jurisdictionInputs.observeMaineCare?.(
+          decimalSum(low, -regular.score),
+          decimalSum(high, -regular.score),
+          gaps[0],
+        );
+      return { status: "complete", value: regular };
+    }
   }
   if (
     gaps.length &&

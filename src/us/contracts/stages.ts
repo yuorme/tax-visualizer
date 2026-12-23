@@ -137,6 +137,19 @@ export interface JurisdictionInputs {
   paExcludeLocalPension?: boolean;
   northeastBenefitBound?: "low" | "high";
   northeastPensionBound?: "taxable" | "exempt";
+  /** Schedule 1S class by recipient. */
+  mainePensions?: readonly ("ordinary" | "ineligible" | "military")[];
+  /** One household trial, shared by both passes and all deduction and provider choices. */
+  maineTrial?: {
+    cents: number;
+    minimum: boolean;
+    pension?: number;
+    fairness?: number;
+    rows: number[];
+    providers: Map<string, { low: number; high: number; rows: number[] }>;
+  };
+  /** Signed changes from regular care, net of both the refund and the offset. */
+  observeMaineCare?: (low: number, high: number, gap: CoverageGap) => void;
   wiRestrictedRetirement?: boolean;
   wiMaximumTransport?: boolean;
   wiSeparateHeat?: boolean;

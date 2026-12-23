@@ -37,6 +37,16 @@ const parcels: Partial<Record<Jurisdiction, SeniorResidence>> = residences.juris
 
 const workingAgeClaims: Partial<Record<Jurisdiction, SeniorResidence>> = residences.workingAgeClaims;
 
+// Only publication scenarios carry these facts. A symbol cannot arrive in
+// JSON from a saved draft or link, including one with the old residence tag.
+export const ohioPublicationFacts = Symbol("Ohio working household");
+export type ExampleScenario = UsScenario & { [ohioPublicationFacts]?: SeniorResidence };
+
+export function ohioExample(scenario: UsScenario): ExampleScenario {
+  if (scenario.filingUnit.adults.some(outsideWorkingAgeCoverage)) return scenario;
+  return { ...scenario, [ohioPublicationFacts]: workingAgeClaims["US-OH"] };
+}
+
 export function seniorResidenceExample(jurisdiction: Jurisdiction) {
   return parcels[jurisdiction];
 }
@@ -47,12 +57,14 @@ export function ownerDescription(residence: SeniorResidence) {
   return residence.ksBaseYear ? residence.owner.replace("EITC receipts, ", "") : residence.owner;
 }
 
-export function assumedSeniorResidence(scenario: UsScenario, jurisdiction: Jurisdiction) {
+export function assumedSeniorResidence(scenario: ExampleScenario, jurisdiction: Jurisdiction) {
   if (scenario.seniorResidence !== "launch-2026") return;
   return scenario.filingUnit.adults.some(outsideWorkingAgeCoverage) ||
     (jurisdiction === "US-WV" && scenario.filingUnit.adults.some(a => a.wvDisabled))
     ? parcels[jurisdiction]
-    : workingAgeClaims[jurisdiction];
+    : jurisdiction === "US-OH"
+      ? scenario[ohioPublicationFacts]
+      : workingAgeClaims[jurisdiction];
 }
 
 // The assumed rolls require a senior who could have qualified in 2025 and use Manchester's 65–74 band.

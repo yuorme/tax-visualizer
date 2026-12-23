@@ -13,7 +13,9 @@ import type {
   PublicationProfilesFile,
   UsYearData,
 } from "../data/schema.ts";
+import { type ExampleScenario, ohioExample, ohioPublicationFacts } from "../data/senior-residences.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../engine/household.ts";
+import { oregonHoursFindings } from "./oregon-hours.ts";
 
 type Tenure = UsScenario["tenure"];
 type Calculation = ReturnType<typeof calculateHousehold>;
@@ -111,7 +113,7 @@ export function profileScenario(
     for (const adult of filingUnit.adults) delete adult.miCityQualifiedPension;
   }
   const earners = filingUnit.adults.filter(a => a.grossAnnualWages > 0);
-  return parseScenario({
+  const scenario = parseScenario({
     country: "US",
     year: taxYearSchema.value,
     home,
@@ -144,6 +146,7 @@ export function profileScenario(
       : {}),
     household: { ...profile.household, ...(tenure === "owner" ? profile.ownerHousehold : {}) },
   });
+  return profile.seniorResidence && (home === "US-OH" || column === "US-OH") ? ohioExample(scenario) : scenario;
 }
 
 /** Whether the launch file says the editor offers this entry for the profile, tenure and home. */
@@ -155,7 +158,7 @@ export function offered(edit: PublicationEdit, profileId: string, tenure: Tenure
 }
 
 /** Apply one editor entry. Returns the scenario schema's message when it rejects the entry. */
-export function editedScenario(base: UsScenario, edit: PublicationEdit): UsScenario | { invalid: string } {
+export function editedScenario(base: ExampleScenario, edit: PublicationEdit): UsScenario | { invalid: string } {
   const raw = structuredClone(base);
   Object.assign(raw.household, edit.household);
   Object.assign(raw.filingUnit, edit.filingUnit);
@@ -164,7 +167,8 @@ export function editedScenario(base: UsScenario, edit: PublicationEdit): UsScena
     raw.homeOverrides = { ...raw.homeOverrides, home: raw.home, year: raw.year, ...edit.homeOverrides };
   for (const adult of raw.filingUnit.adults) Object.assign(adult, edit.adults);
   try {
-    return parseScenario(raw);
+    const edited = parseScenario(raw);
+    return base[ohioPublicationFacts] ? ohioExample(edited) : edited;
   } catch (error) {
     if (error instanceof ZodError) return { invalid: error.issues.map(issue => issue.message).join("; ") };
     throw error;
@@ -384,15 +388,6 @@ export function checkJurisdiction(
       const name = `${profile.id}/${tenure}`;
       const context = { netRefundPossible: profile.netRefundPossible };
       const home = profileScenario(profile, tenure, jurisdiction, jurisdiction, data.nhDp8Towns);
-      // The editor accepts hours, but the launch checks still rely on the profile's flat reporting method.
-      if (jurisdiction === "US-OR" && home.filingUnit.adults.some(a => a.grossAnnualWages > 0))
-        findings.push({
-          check: "editable-inputs",
-          profile: name,
-          view: "home",
-          path: "orWbfHours",
-          reason: "Oregon WBF publication requires per-worker hours edits and propagation checks (#906).",
-        });
       homeRuns.set(name, run(home, [column], { profile: name, view: "home" }, context));
       if (neighbour !== column)
         run(
@@ -402,6 +397,8 @@ export function checkJurisdiction(
           context,
         );
     }
+
+  if (jurisdiction === "US-OR") findings.push(...oregonHoursFindings(data, launch, column, neighbour, profileScenario));
 
   for (const id of launch.editableInputs.profiles) {
     const profile = launch.profiles.find(p => p.id === id);

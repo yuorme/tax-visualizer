@@ -1,8 +1,8 @@
 import {
-  comparisonBills,
   outsideWorkingAgeCoverage,
   overridesFor,
   parseScenario,
+  propertyBill,
   type UsScenario,
 } from "../../contracts/household.ts";
 import type {
@@ -155,10 +155,18 @@ function netBenefitCents(scenario: UsScenario, federal: FederalData, otherIncome
 }
 
 const njHomeSpending = Symbol("NJ sales on restored levy");
+const dcHomeSpending = Symbol("DC sales including Title III assistance");
 type Spending = Pick<SharedHouseholdQuantities, "annualTaxableSpending" | "spendingRange"> & {
   [njHomeSpending]?: Spending;
+  [dcHomeSpending]?: Spending;
+  dcPayments?: { cell: number; minimum: number; maximum: number }[];
   [njPricing]?: NjPricing;
 };
+
+/** DC's ledger and deduction elections must use the same table cells, even when the shared range is wider. */
+export function dcSpending(quantities: Spending) {
+  return quantities[dcHomeSpending] ?? quantities;
+}
 
 export function spendingAtRate(
   quantities: Spending,
@@ -167,11 +175,12 @@ export function spendingAtRate(
   pricingElection = false,
 ): ResolvedInput<"USD/year"> {
   if (jurisdiction === "US-NJ" && quantities[njHomeSpending]) quantities = quantities[njHomeSpending];
+  if (jurisdiction === "US-DC") quantities = dcSpending(quantities);
   const range = quantities.spendingRange;
   if (!range) return quantities.annualTaxableSpending;
   const prices = range.prices[jurisdiction];
   if (
-    (pricingElection && range.homeElection?.jurisdiction === jurisdiction) ||
+    (pricingElection && (quantities.dcPayments || range.homeElection?.jurisdiction === jurisdiction)) ||
     (rate.status === "available" && !materialSalesRange(range.cells, prices, range.headingRate, rate.value))
   )
     return range.noRepayments;
@@ -179,6 +188,20 @@ export function spendingAtRate(
     "USD/year",
     "Enter nontaxable Social Security benefits or override Annual taxable spending under Household for railroad benefits (#788)",
   );
+}
+
+// This lease already specifies a sole payer and no assistance. Any different rental facts replace it.
+function dcExampleLease(s: UsScenario) {
+  const rental = s.filingUnit.dcRental;
+  if (
+    (rental && (rental.housing !== "taxable-unassisted" || rental.eligibleClaimantIds)) ||
+    Object.values(s.homeOverrides?.dcScheduleH ?? {}).some(v => v !== undefined) ||
+    s.housingSubsidyStatus !== undefined ||
+    s.household.monthlyQualifyingRent !== undefined ||
+    s.household.qualifyingRentMonths !== undefined
+  )
+    return;
+  return assumedSeniorResidence(s, "US-DC")?.dcAnnualLease;
 }
 
 function resolveSpending(
@@ -193,6 +216,37 @@ function resolveSpending(
   const net =
     home?.jurisdiction === "US-NJ" && o?.annualPropertyBill !== undefined && o.propertyReliefAlreadyIncluded !== false;
   if (amount !== undefined) return { annualTaxableSpending: entered(amount, "USD/year") };
+  // The DC claim describes a hypothetical lease when comparing from elsewhere. Only assistance at a DC
+  // home enters that home's IRS table. Preserve the shared spending estimate for all other destinations.
+  const rental = scenario.tenure === "renter" ? scenario.filingUnit.dcRental : undefined;
+  const legacy = o?.dcScheduleH;
+  const open = rental
+    ? rental.housing === "taxable-assisted"
+    : scenario.tenure === "renter" &&
+      scenario.housingSubsidyStatus !== "unsubsidized" &&
+      (scenario.housingSubsidyStatus === "subsidized" || legacy?.taxablePrivateRental !== false) &&
+      dcExampleLease(scenario) === undefined;
+  const supplement =
+    rental?.housing === "taxable-assisted" ? rental.annualRentalSupplement : legacy?.annualRentalSupplement;
+  if (
+    home?.jurisdiction === "US-DC" &&
+    open &&
+    (supplement === undefined || supplement !== (legacy?.annualRentalSupplement ?? 0))
+  ) {
+    const shared = resolveTableSpending(home, workers, scenario, year, eligibleHomeSalesTax);
+    return {
+      ...shared,
+      [dcHomeSpending]: resolveTableSpending(
+        home,
+        workers,
+        scenario,
+        { ...year, jurisdictions: [home] },
+        eligibleHomeSalesTax,
+        undefined,
+        { supplement },
+      ),
+    };
+  }
   if (!net) return resolveTableSpending(home, workers, scenario, year, eligibleHomeSalesTax);
 
   // The net bill alone drove the shared estimate before NJ collected embedded payments.
@@ -213,6 +267,7 @@ function resolveTableSpending(
   year: UsYearData,
   eligibleHomeSalesTax?: number,
   pricing?: NjPricing,
+  dc?: { supplement: number | undefined },
 ): Spending {
   const unavailable = (reason: string): Spending => ({ annualTaxableSpending: missing("USD/year", reason) });
   const grid = home?.sales.spending;
@@ -236,7 +291,7 @@ function resolveTableSpending(
   }
   const care = scenario.filingUnit.dependentCare ?? scenario.filingUnit.paScheduleDC;
   const excluded =
-    moneyCents(scenario.homeOverrides?.dcScheduleH?.annualRentalSupplement ?? 0) +
+    moneyCents(dc?.supplement ?? scenario.homeOverrides?.dcScheduleH?.annualRentalSupplement ?? 0) +
     moneyCents(care?.excludedDependentCareBenefits ?? 0);
   const bounds = (recovery: number) => {
     if (grid.method === "bls-alaska") return { lower: otherIncome, upper: otherIncome };
@@ -331,6 +386,28 @@ function resolveTableSpending(
     };
   }
   const statements = benefitStatements(scenario.filingUnit);
+  if (dc && dc.supplement === undefined) {
+    // Title III payments count as public assistance. Schedule H caps the credit, not the payment.
+    // From the minimum net benefits upward every later table cell is reachable. Price the cells
+    // together with H in the DC election, including when eligibility already proves a zero award.
+    const dcPayments = rows
+      .filter(r => r.incomeThrough === null || incomeCents < moneyCents(r.incomeThrough) + 100n)
+      .map(r => ({
+        cell: r.value,
+        minimum: Math.max(0, Number(moneyCents(r.incomeFrom) - upper) / 100),
+        maximum: r.incomeThrough === null ? Infinity : Number(moneyCents(r.incomeThrough) + 99n - incomeCents) / 100,
+      }));
+    return {
+      annualTaxableSpending,
+      dcPayments,
+      spendingRange: {
+        noRepayments: annualTaxableSpending,
+        cells: dcPayments.map(p => p.cell),
+        headingRate,
+        prices: {},
+      },
+    };
+  }
   if (!statements.some(b => b.nontaxable === undefined)) return { annualTaxableSpending };
   const cells = [
     ...new Set(
@@ -506,18 +583,13 @@ export function resolveNhHomesteadRelief(
   };
 }
 
-function propertyBill(s: UsScenario, state: Jurisdiction) {
-  if (s.home === state) return s.homeOverrides?.annualPropertyBill;
-  const comparison = comparisonBills.find(b => b.state === state);
-  return comparison && s[comparison.key];
-}
-
 // The chart editor needs the same defaults even for unselected destinations.
 export function usesNortheastLaunchClaims(s: UsScenario, state: Jurisdiction, bill = propertyBill(s, state)) {
   if (!s.seniorResidence) return false;
-  if (state === "US-ME" || state === "US-VT") return true;
-  // A personal MA comparison replaces the example's other-income assumption.
-  if (state === "US-MA") return s.home === state || bill === undefined;
+  // Personal comparisons replace the example's disability or income assumption.
+  // Preserve saved home overrides and blank comparisons.
+  if (state === "US-VT") return true;
+  if (state === "US-ME" || state === "US-MA") return s.home === state || bill === undefined;
   if (!["US-NY", "US-PA", "US-CT", "US-RI", "US-NJ"].includes(state)) return false;
   if (state === "US-PA" && (s.pa1000 || (s.home === state && s.homeOverrides?.pa1000))) return false;
   if (s.tenure === "owner") return bill === undefined && s.household.homeValue === undefined;
@@ -731,24 +803,18 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
         annualOwnerTax: { status: "missing", unit: "USD/year", path: "annualPropertyBill", reason: dcBillReason },
       };
     }
-    // This is an explicit example lease. Never infer it from the ACS rent or apply it to an edited claim.
-    if (
-      residence?.dcAnnualLease !== undefined &&
-      !housing &&
-      scenario.housingSubsidyStatus === undefined &&
-      scenario.household.monthlyQualifyingRent === undefined &&
-      scenario.household.qualifyingRentMonths === undefined
-    )
+    const lease = dcExampleLease(scenario);
+    if (residence && lease !== undefined)
       return {
         ...inputs,
         dcLaunchLease: assumptionInput(
-          residence.dcAnnualLease / 12,
+          lease / 12,
           "USD/month",
           scenario,
           `Assumed DC lease (#794). ${residence.renter}`,
         ),
         annualQualifyingRent: assumptionInput(
-          residence.dcAnnualLease,
+          lease,
           "USD/year",
           scenario,
           `Assumed DC lease (#794). ${residence.renter}`,
