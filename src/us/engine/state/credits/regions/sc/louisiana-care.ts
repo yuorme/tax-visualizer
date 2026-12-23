@@ -226,11 +226,12 @@ function reimbursedMultiple(env: CreditEnvironment, candidates: readonly { id: s
   const listed = qualifying(claimed);
   if (!hasUnrecordedExclusion(env, listed.length, worksheet)) return 0;
   const count = federalLines(input).additionalLines.careQualifyingPersons ?? Infinity;
-  const possible = candidates.filter(({ id }) => {
-    if (claimed.some(p => p.personId === id)) return listed.some(p => p.personId === id);
-    // A child missing from the claim needs a place on the form that the claim does not fill.
-    return count > listed.length && qualifying([{ personId: id, ageAtCare: 0, netExpenses: 0 }]).length > 0;
-  });
+  // A child missing from the claim can hold any filed place that recorded fees do not account for.
+  const possible = candidates.filter(({ id }) =>
+    claimed.some(p => p.personId === id)
+      ? listed.some(p => p.personId === id)
+      : qualifying([{ personId: id, ageAtCare: 0, netExpenses: 0 }]).length > 0,
+  );
   const places = Math.max(0, count - listed.filter(p => netCareExpense(p)).length);
   const highest = possible.map(({ rate }) => rate).sort((a, b) => b - a);
   return decimalSum(...highest.slice(0, places));

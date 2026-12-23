@@ -1,0 +1,322 @@
+{
+  "open": [
+    {
+      "id": "$1,000 fee and exclusion",
+      "fees": [1000, 0],
+      "lines": {
+        "count": 2,
+        "total": 1000,
+        "basis": 1000,
+        "excluded": 1000
+      }
+    },
+    {
+      "id": "$3,000 fee and exclusion",
+      "fees": [3000, 0],
+      "lines": {
+        "count": 2,
+        "total": 3000,
+        "basis": 3000,
+        "excluded": 3000
+      }
+    },
+    {
+      "id": "line 6 of $3,500 implies a $2,500 exclusion",
+      "fees": [5000, 0],
+      "lines": {
+        "count": 2,
+        "total": 5000,
+        "basis": 3500
+      }
+    },
+    {
+      "id": "implied exclusion with a listed adult",
+      "fees": [5000, 0],
+      "adultFee": 0,
+      "lines": {
+        "count": 3,
+        "total": 5000,
+        "basis": 3500
+      }
+    },
+    {
+      "id": "implied exclusion measured from the claim's fees",
+      "fees": [5000, 0],
+      "lines": {
+        "count": 2,
+        "basis": 3500
+      }
+    },
+    {
+      "id": "implied exclusion measured from line 9a",
+      "fees": [5000, 0],
+      "lines": {
+        "count": 2,
+        "total": 5000,
+        "tentative": 1575
+      }
+    },
+    {
+      "id": "implied exclusion without a count",
+      "fees": [5000, 0],
+      "lines": {
+        "total": 5000,
+        "basis": 3500
+      }
+    },
+    {
+      "id": "unknown rating",
+      "stars": null,
+      "fees": [1000, 0],
+      "lines": {
+        "count": 2,
+        "total": 1000,
+        "basis": 1000,
+        "excluded": 1000
+      }
+    },
+    {
+      "id": "second certified child has fees",
+      "ages": [4, 5],
+      "firstStars": 5,
+      "fees": [1000, 0],
+      "lines": {
+        "count": 2,
+        "total": 1000,
+        "basis": 1000,
+        "excluded": 1000
+      }
+    },
+    {
+      "id": "child missing from the claim and no filed count",
+      "fees": [1000],
+      "lines": {
+        "total": 1000,
+        "basis": 1000,
+        "excluded": 1000
+      }
+    },
+    {
+      "id": "just above $15",
+      "fees": [34, 0],
+      "lines": {
+        "count": 2,
+        "total": 34,
+        "basis": 34,
+        "excluded": 1000
+      }
+    },
+    {
+      "id": "child missing from the claim could be the unpaid person on the form",
+      "fees": [1000],
+      "adultFee": 0,
+      "lines": {
+        "count": 2,
+        "total": 1000,
+        "basis": 1000,
+        "excluded": 1000,
+        "tentative": 450
+      }
+    },
+    {
+      "id": "nonrefundable credits at $30,000",
+      "income": 30000,
+      "fees": [1000, 0],
+      "lines": {
+        "count": 2,
+        "total": 1000,
+        "basis": 1000,
+        "excluded": 1000,
+        "award": 420
+      }
+    },
+    {
+      "id": "nonrefundable credits, child missing from the claim",
+      "income": 30000,
+      "fees": [1000],
+      "lines": {
+        "count": 2,
+        "total": 1000,
+        "basis": 1000,
+        "excluded": 1000,
+        "award": 420
+      }
+    }
+  ],
+  "complete": [
+    {
+      "id": "claim-level exclusion",
+      "claimExcluded": 1000,
+      "fees": [1000, 0],
+      "lines": {
+        "count": 2,
+        "total": 1000,
+        "basis": 1000,
+        "excluded": 1000
+      },
+      "care": 225,
+      "readiness": 450
+    },
+    {
+      "id": "within $15",
+      "fees": [30, 0],
+      "lines": {
+        "count": 2,
+        "total": 30,
+        "basis": 30,
+        "excluded": 1000
+      },
+      "care": 7,
+      "readiness": 0
+    },
+    {
+      "id": "nothing reimbursed",
+      "fees": [1000, 0],
+      "lines": {
+        "count": 2,
+        "total": 1000,
+        "basis": 1000,
+        "excluded": 0
+      },
+      "care": 225,
+      "readiness": 0
+    },
+    {
+      "id": "line 6 equals the total, so no exclusion shows",
+      "fees": [1000, 0],
+      "lines": {
+        "count": 2,
+        "total": 1000,
+        "basis": 1000
+      },
+      "care": 225,
+      "readiness": 0
+    },
+    {
+      "id": "filed earnings explain line 6",
+      "fees": [5000, 0],
+      "lines": {
+        "count": 2,
+        "total": 5000,
+        "earned": 3500,
+        "basis": 3500
+      },
+      "care": 788,
+      "readiness": 0
+    },
+    {
+      "id": "wages explain line 6",
+      "wages": 3500,
+      "fees": [5000, 0],
+      "lines": {
+        "count": 2,
+        "total": 5000,
+        "basis": 3500
+      },
+      "care": 788,
+      "readiness": 0
+    },
+    {
+      "id": "the $6,000 ceiling explains line 6",
+      "fees": [7000, 0],
+      "lines": {
+        "count": 2,
+        "total": 7000,
+        "basis": 6000
+      },
+      "care": 1350,
+      "readiness": 0
+    },
+    {
+      "id": "facility with no stars",
+      "stars": 0,
+      "fees": [1000, 0],
+      "lines": {
+        "count": 2,
+        "total": 1000,
+        "basis": 1000,
+        "excluded": 1000
+      },
+      "care": 225,
+      "readiness": 0
+    },
+    {
+      "id": "child too old at year end",
+      "ages": [8, 7],
+      "fees": [1000, 0],
+      "lines": {
+        "count": 2,
+        "total": 1000,
+        "basis": 1000,
+        "excluded": 1000
+      },
+      "care": 225,
+      "readiness": 0
+    },
+    {
+      "id": "both children have fees",
+      "fees": [500, 500],
+      "lines": {
+        "count": 2,
+        "total": 1000,
+        "basis": 1000,
+        "excluded": 1000
+      },
+      "care": 225,
+      "readiness": 450
+    },
+    {
+      "id": "child missing from the claim and from the filed count",
+      "fees": [1000],
+      "lines": {
+        "count": 1,
+        "total": 1000,
+        "basis": 1000,
+        "excluded": 1000
+      },
+      "care": 225,
+      "readiness": 0
+    },
+    {
+      "id": "child missing from the claim lived elsewhere",
+      "months": 6,
+      "fees": [1000],
+      "lines": {
+        "total": 1000,
+        "basis": 1000,
+        "excluded": 1000
+      },
+      "care": 225,
+      "readiness": 0
+    },
+    {
+      "id": "form names only the child with fees",
+      "income": 30000,
+      "fees": [1000, 0],
+      "lines": {
+        "count": 1,
+        "total": 1000,
+        "basis": 1000,
+        "excluded": 1000,
+        "award": 420
+      },
+      "care": 126,
+      "readiness": 0
+    },
+    {
+      "id": "ordinary care exhausts state liability",
+      "income": 30000,
+      "stateTax": 140,
+      "fees": [1000, 0],
+      "lines": {
+        "count": 2,
+        "total": 1000,
+        "basis": 1000,
+        "excluded": 1000,
+        "award": 420
+      },
+      "care": 126,
+      "readiness": 0
+    }
+  ]
+}
