@@ -1,0 +1,21 @@
+Title: ACS 2025 one-year median contract rent and extra utility payments
+URL: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25058.dat
+Fetched: 2026-12-23
+SHA-256 of the original: 097fe6b10e6b0e750b229eaa1fcde6385299ee8708eb0b01ee92f0744b02171e
+Extraction: rows for Connecticut (09) and the District of Columbia (11) selected from the public summary file.
+B25058 is median contract rent in USD per month. Contract rent excludes utilities the tenant pays separately.
+First estimate column E001 is used; margins of error are retained for audit.
+
+GEO_ID|B25058_E001|B25058_M001
+0400000US09|1461|25
+0400000US11|1970|55
+
+Title: ACS 2025 one-year inclusion of utilities in rent
+URL: https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25069.dat
+Fetched: 2026-12-23
+SHA-256 of the original: 2eba409431defe909fd7ec132a7034a75fc6bfc32ae174f5145a6767e5cff54c
+B25069 counts renter-occupied units: E001 all, E002 paying extra for one or more utilities, E003 no extra payment.
+
+GEO_ID|B25069_E001|B25069_M001|B25069_E002|B25069_M002|B25069_E003|B25069_M003
+0400000US09|486030|10563|427635|10057|58395|5716
+0400000US11|206244|6179|160664|6161|45580|4139

@@ -1,0 +1,73 @@
+{
+  "missing": [
+    {
+      "wages": 19900,
+      "rent": 255,
+      "blank": { "credit": 0, "total": 1801.35 },
+      "zero": {
+        "credit": 15,
+        "total": 1786.35
+      },
+      "hundred": {
+        "credit": 0,
+        "total": 1931.35
+      }
+    },
+    {
+      "wages": 69900,
+      "rent": 1500,
+      "blank": { "credit": 0, "total": 15766.35 },
+      "zero": {
+        "credit": 0,
+        "total": 15766.35
+      },
+      "hundred": {
+        "credit": 0,
+        "total": 15802.35
+      }
+    }
+  ],
+  "noSales": {
+    "credit": 0,
+    "total": 1438.35
+  },
+  "sameAssistance": {
+    "credit": 1375,
+    "total": 556.35
+  },
+  "senior": {
+    "credit": 275,
+    "total": 3255.85
+  },
+  "partialYear": {
+    "credit": 0,
+    "total": 12140
+  },
+  "splitLease": {
+    "zero": { "credit": 0, "total": 9527.35 },
+    "hundred": { "credit": 0, "total": 9572.35 }
+  },
+  "railroad": {
+    "blank": { "credit": 0, "total": 1251.8 },
+    "zero": { "credit": 2, "total": 1236.8 },
+    "tenThousand": { "credit": 0, "total": 1258.2 }
+  },
+  "itemized": [
+    { "payment": 0, "credit": 18, "total": 8440 },
+    { "payment": 2, "credit": 16, "total": 8436 },
+    { "payment": 18, "credit": 0, "total": 8452 }
+  ],
+  "itemizedSales": {
+    "fixed": 8452,
+    "three": { "credit": 15, "total": 9092 },
+    "tenThousand": { "credit": 0, "total": 9147 }
+  },
+  "salesDeduction": { "first": 883.2167, "second": 882.2833, "last": 896.3 },
+  "salesOnly": {
+    "single-high-itemizing": 217,
+    "mfj-no-children": 57,
+    "mfj-two-children": 49,
+    "mfj-child-care": 62
+  },
+  "solePayer": 1475
+}
