@@ -718,7 +718,8 @@ const ci = parse(fs.readFileSync(new URL("../.github/workflows/ci.yml", import.m
   jobs: Record<string, Job>;
 };
 const e2eFeatureJobs = [...e2eFeatureShardNames];
-const browserShards = ["features", "desktop", "responsive"];
+const smokeShards = ["features", "desktop", "responsive"];
+const browserShards = ["desktop", "responsive"];
 const e2eBrowserJobs = browserShards.map(shard => `e2e-${shard}`);
 const nodeShardJobs = shardNames;
 const appJobs = ["node-static", ...nodeShardJobs, ...e2eFeatureJobs, ...e2eBrowserJobs];
@@ -741,6 +742,7 @@ fi
 const nodeShardCommands = ["npm ci", 'npm run test:shard -- "$GITHUB_JOB" "$TEST_SCOPE"'];
 const countryLinksCommand = 'npm run e2e:country-links -- "$GITHUB_JOB"';
 const smokeCommand = 'npm run e2e -- --shard "$E2E_SHARD"';
+const smokeFeaturesCommand = "npm run e2e -- --shard features";
 const installCommand = "npx playwright install --with-deps --only-shell chromium";
 
 const shardExpression = ci.jobs.scope.outputs?.scope;
@@ -833,6 +835,7 @@ function assertRequiredStepsRun(jobs: Record<string, Job>) {
     }
     requireStep(jobId, installCommand, appScopes, true);
     requireStep(jobId, countryLinksCommand, appScopes);
+    requireStep(jobId, smokeFeaturesCommand, []);
     requireStep(jobId, smokeCommand, []);
   }
   for (const jobId of e2eBrowserJobs) {
@@ -841,7 +844,23 @@ function assertRequiredStepsRun(jobs: Record<string, Job>) {
     }
     requireStep(jobId, installCommand, browserScopes, true);
     requireStep(jobId, countryLinksCommand, []);
+    requireStep(jobId, smokeFeaturesCommand, jobId === "e2e-responsive" ? browserScopes : []);
     requireStep(jobId, smokeCommand, browserScopes);
+  }
+  for (const scope of allScopes) {
+    const ran = Object.entries(jobs).flatMap(([jobId, job]) =>
+      job.steps
+        .filter(step => step.run?.startsWith("npm run e2e -- "))
+        .filter(step => active(job.if, { scope, jobId }) && active(step.if, { scope, jobId }, job.env))
+        .map(step =>
+          step.run
+            ?.split(" ")
+            .at(-1)
+            ?.replace('"$E2E_SHARD"', job.env?.E2E_SHARD ?? "missing"),
+        ),
+    );
+    const expected = browserScopes.includes(scope) ? smokeShards : [];
+    assert.deepEqual(ran.sort(), expected.toSorted(), `${scope} must run each smoke shard exactly once`);
   }
 }
 
@@ -903,8 +922,7 @@ test("docs and application jobs are gated by scope, with static checks and paral
     assert.equal(job.env?.E2E_COUNTRY_SHARD, undefined, jobId);
     assert.equal(job.env?.E2E_SHARD, undefined, jobId);
     const commands = job.steps.flatMap(step => step.run ?? []);
-    assert.equal(commands.at(-2), countryLinksCommand, jobId);
-    assert.equal(commands.at(-1), smokeCommand, jobId);
+    assert.deepEqual(commands.slice(-3), [countryLinksCommand, smokeFeaturesCommand, smokeCommand], jobId);
   }
   for (const shard of browserShards) {
     const job = ci.jobs[`e2e-${shard}`];
@@ -1198,6 +1216,30 @@ for (const [description, condition] of [
     });
   });
 }
+
+for (const [description, change] of [
+  ["dropped", step => ({ ...step, if: "false" })],
+  ["masked", step => ({ ...step, run: `${smokeFeaturesCommand} || true` })],
+  ["also run by the desktop job", step => ({ ...step, if: "env.E2E_SHARD" })],
+] as [string, (step: Step) => Step][]) {
+  test(`workflow step validation rejects the features smoke shard ${description}`, () => {
+    const jobs = structuredClone(ci.jobs);
+    for (const id of e2eBrowserJobs) {
+      jobs[id].steps = jobs[id].steps.map(step => (step.run === smokeFeaturesCommand ? change(step) : step));
+    }
+    assert.throws(() => assertRequiredStepsRun(jobs), /e2e-(desktop|responsive): .*npm run e2e -- --shard features/);
+  });
+}
+
+test("a smoke shard repeated by another job is rejected", () => {
+  const jobs = structuredClone(ci.jobs);
+  jobs["e2e-desktop"].env = { E2E_SHARD: "responsive" };
+  assert.throws(() => assertRequiredStepsRun(jobs), /must run each smoke shard exactly once/);
+});
+
+test("a full run starts at most 20 jobs at once, GitHub's limit for this account", () => {
+  assert.ok(appJobs.length <= 20, `${appJobs.length} jobs start together`);
+});
 
 for (const [description, override] of [
   ["continue-on-error", { "continue-on-error": true }],
