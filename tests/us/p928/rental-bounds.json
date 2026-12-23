@@ -1,0 +1,45 @@
+{
+  "missing": [
+    {
+      "wages": 19900,
+      "rent": 255,
+      "zero": {
+        "credit": 15,
+        "total": 1786.35
+      },
+      "hundred": {
+        "credit": 0,
+        "total": 1931.35
+      }
+    },
+    {
+      "wages": 69900,
+      "rent": 1500,
+      "zero": {
+        "credit": 0,
+        "total": 15766.35
+      },
+      "hundred": {
+        "credit": 0,
+        "total": 15802.35
+      }
+    }
+  ],
+  "noSales": {
+    "credit": 0,
+    "total": 1438.35
+  },
+  "sameAssistance": {
+    "credit": 1375,
+    "total": 556.35
+  },
+  "senior": {
+    "credit": 275,
+    "total": 3255.85
+  },
+  "partialYear": {
+    "credit": 0,
+    "total": 12140
+  },
+  "solePayer": 1475
+}

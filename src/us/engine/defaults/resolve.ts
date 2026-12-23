@@ -159,8 +159,14 @@ const dcHomeSpending = Symbol("DC sales including Title III assistance");
 type Spending = Pick<SharedHouseholdQuantities, "annualTaxableSpending" | "spendingRange"> & {
   [njHomeSpending]?: Spending;
   [dcHomeSpending]?: Spending;
+  missingDcSupplement?: boolean;
   [njPricing]?: NjPricing;
 };
+
+/** DC's ledger and deduction elections must use the same table cells, even when the shared range is wider. */
+export function dcSpending(quantities: Spending) {
+  return quantities[dcHomeSpending] ?? quantities;
+}
 
 export function spendingAtRate(
   quantities: Spending,
@@ -169,12 +175,12 @@ export function spendingAtRate(
   pricingElection = false,
 ): ResolvedInput<"USD/year"> {
   if (jurisdiction === "US-NJ" && quantities[njHomeSpending]) quantities = quantities[njHomeSpending];
-  if (jurisdiction === "US-DC" && quantities[dcHomeSpending]) quantities = quantities[dcHomeSpending];
+  if (jurisdiction === "US-DC") quantities = dcSpending(quantities);
   const range = quantities.spendingRange;
   if (!range) return quantities.annualTaxableSpending;
   const prices = range.prices[jurisdiction];
   if (
-    (pricingElection && range.homeElection?.jurisdiction === jurisdiction) ||
+    (pricingElection && (quantities.missingDcSupplement || range.homeElection?.jurisdiction === jurisdiction)) ||
     (rate.status === "available" && !materialSalesRange(range.cells, prices, range.headingRate, rate.value))
   )
     return range.noRepayments;
@@ -199,18 +205,30 @@ function resolveSpending(
   // The DC claim describes a hypothetical lease when comparing from elsewhere. Only assistance at a DC
   // home enters that home's IRS table. Preserve the shared spending estimate for all other destinations.
   const rental = scenario.tenure === "renter" ? scenario.filingUnit.dcRental : undefined;
-  if (home?.jurisdiction === "US-DC" && rental?.housing === "taxable-assisted" && rental.annualRentalSupplement) {
+  const legacy = o?.dcScheduleH;
+  const assisted = rental
+    ? rental.housing === "taxable-assisted"
+    : scenario.tenure === "renter" &&
+      scenario.housingSubsidyStatus !== "unsubsidized" &&
+      (scenario.housingSubsidyStatus === "subsidized" || legacy?.taxablePrivateRental === true);
+  const supplement =
+    rental?.housing === "taxable-assisted" ? rental.annualRentalSupplement : legacy?.annualRentalSupplement;
+  if (
+    home?.jurisdiction === "US-DC" &&
+    assisted &&
+    (supplement === undefined || supplement !== (legacy?.annualRentalSupplement ?? 0))
+  ) {
     const shared = resolveTableSpending(home, workers, scenario, year, eligibleHomeSalesTax);
-    const dcScheduleH = { ...o?.dcScheduleH, annualRentalSupplement: rental.annualRentalSupplement };
-    const local = { ...scenario, homeOverrides: { home: scenario.home, year: scenario.year, ...o, dcScheduleH } };
     return {
       ...shared,
       [dcHomeSpending]: resolveTableSpending(
         home,
         workers,
-        local,
+        scenario,
         { ...year, jurisdictions: [home] },
         eligibleHomeSalesTax,
+        undefined,
+        { supplement },
       ),
     };
   }
@@ -234,6 +252,7 @@ function resolveTableSpending(
   year: UsYearData,
   eligibleHomeSalesTax?: number,
   pricing?: NjPricing,
+  dc?: { supplement: number | undefined },
 ): Spending {
   const unavailable = (reason: string): Spending => ({ annualTaxableSpending: missing("USD/year", reason) });
   const grid = home?.sales.spending;
@@ -257,7 +276,7 @@ function resolveTableSpending(
   }
   const care = scenario.filingUnit.dependentCare ?? scenario.filingUnit.paScheduleDC;
   const excluded =
-    moneyCents(scenario.homeOverrides?.dcScheduleH?.annualRentalSupplement ?? 0) +
+    moneyCents(dc?.supplement ?? scenario.homeOverrides?.dcScheduleH?.annualRentalSupplement ?? 0) +
     moneyCents(care?.excludedDependentCareBenefits ?? 0);
   const bounds = (recovery: number) => {
     if (grid.method === "bls-alaska") return { lower: otherIncome, upper: otherIncome };
@@ -352,6 +371,19 @@ function resolveTableSpending(
     };
   }
   const statements = benefitStatements(scenario.filingUnit);
+  if (dc && dc.supplement === undefined) {
+    // Title III payments count as public assistance. Schedule H caps the credit, not the payment.
+    // From the minimum net benefits upward every later table cell is reachable. Price the cells
+    // together with H in the DC election, including when eligibility already proves a zero award.
+    const cells = rows
+      .filter(r => r.incomeThrough === null || incomeCents < moneyCents(r.incomeThrough) + 100n)
+      .map(r => r.value);
+    return {
+      annualTaxableSpending,
+      missingDcSupplement: true,
+      spendingRange: { noRepayments: annualTaxableSpending, cells, headingRate, prices: {} },
+    };
+  }
   if (!statements.some(b => b.nontaxable === undefined)) return { annualTaxableSpending };
   const cells = [
     ...new Set(

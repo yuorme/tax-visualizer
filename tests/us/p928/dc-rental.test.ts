@@ -1,15 +1,19 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
+import { readUsDraft, restoreUsScenario, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
+import { parseScenario, pruneDcDisabilityClaimants, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
+import { districtCredits } from "../../../src/us/engine/state/credits/dc.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { checkJurisdiction, profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { calculate as federalReturn } from "../p5/helpers.ts";
+import households from "../p8b/households.json" with { type: "json" };
 import { household, year } from "../p414-south-central/production.ts";
 import golden from "./dc-rental.json" with { type: "json" };
+import bounds from "./rental-bounds.json" with { type: "json" };
 
 type Home = UsScenario["home"];
 type Rental = NonNullable<UsScenario["filingUnit"]["dcRental"]>;
@@ -27,12 +31,17 @@ function launchRenter(id: string, home: Home, dcRental?: Rental) {
   return s;
 }
 
-/** The District column, as the home or beside it, after a saved-link round trip. */
-function district(s: UsScenario) {
+/** The District column, as the home or beside it, after an engine-contract round trip. */
+function districtBar(s: UsScenario) {
   const saved = parseScenario(JSON.parse(JSON.stringify(s)));
   const jurisdictions = year.jurisdictions.filter(j => j.jurisdiction === s.home || j.jurisdiction === "US-DC");
   const bar = calculateHousehold(saved, { ...year, jurisdictions }).results.find(r => r.jurisdiction === "US-DC");
   assert.ok(bar);
+  return bar;
+}
+
+function district(s: UsScenario) {
+  const bar = districtBar(s);
   if (bar.incomeTax.status === "incomplete") {
     assert.equal(bar.tax.netYearlyTax, null);
     return { gaps: bar.incomeTax.gaps.map(g => g.path) };
@@ -46,16 +55,17 @@ function district(s: UsScenario) {
 }
 
 /** Schedule H from a filed federal return, without the household election. */
-function filed(s: UsScenario) {
-  const jurisdictions = year.jurisdictions.filter(j => j.jurisdiction === "US-DC");
+function filedInput(s: UsScenario) {
+  const jurisdictions = year.jurisdictions.filter(j => j.jurisdiction === "US-DC" || j.jurisdiction === s.home);
+  const dc = jurisdictions.findIndex(j => j.jurisdiction === "US-DC");
   const calc = calculateHousehold(s, { ...year, jurisdictions });
   assert.equal(calc.quantities.workers.status, "complete");
   const input = {
     filingUnit: s.filingUnit,
     workers: calc.quantities.workers.value,
     quantities: calc.quantities,
-    data: jurisdictions[0],
-    jurisdictionInputs: calc.results[0].inputs,
+    data: jurisdictions[dc],
+    jurisdictionInputs: calc.results[dc].inputs,
     elections: { federal: "standard" as const, state: "standard" as const },
     pass: "final" as const,
     federal: { pass: "final" as const, lines: federalReturn(s, undefined, year.federal) },
@@ -65,11 +75,11 @@ function filed(s: UsScenario) {
   assert.equal(base.status, "complete");
   const schedule = calculateStateSchedule({ ...input, base: base.value[0] });
   assert.equal(schedule.status, "complete");
-  const out = createStateCreditCalculator({ federalData: year.federal })({
-    ...input,
-    base: base.value[0],
-    schedule: schedule.value,
-  });
+  return { ...input, base: base.value[0], schedule: schedule.value };
+}
+
+function filed(s: UsScenario) {
+  const out = createStateCreditCalculator({ federalData: year.federal })(filedInput(s));
   return out.status === "complete"
     ? (out.value.refundableCredits.find(c => c.programId === "dc-schedule-h")?.amount ?? 0)
     : out.gaps[0].path;
@@ -243,11 +253,11 @@ test("DC column bounds an unanswered rental by the estimated full-year rent", ()
   const confirmed = michigan(at15.wages);
   confirmed.filingUnit.dcRental = ordinary;
   assert.deepEqual(district(confirmed), { credit: 15, total: Number((at15.total - 15).toFixed(4)) });
-  // At $60,000 the estimated award is zero, but eleven months leave the rest of the year unknown.
+  // Even annualizing the final lease cannot produce an award.
   const zero = michigan(60000);
   assert.equal(district(zero).credit, 0);
   zero.household.qualifyingRentMonths = 11;
-  assert.deepEqual(district(zero).gaps, ["quantities.qualifyingRentMonths"]);
+  assert.deepEqual(district(zero), bounds.partialYear);
   // The estimate never stands in for a senior's lease, even where it would earn nothing.
   const senior = household("US-WV", { wages: [75000] });
   senior.filingUnit.adults[0].age = 70;
@@ -290,4 +300,182 @@ test("DC rental answer changes nothing for an owner and rejects a supplement wit
     s.filingUnit.dcRental = { ...ordinary, eligibleClaimantIds };
     assert.throws(() => parseScenario(s), /eligibleClaimantIds/);
   }
+});
+
+test("The editor refuses hidden DC answers on links and device saves but accepts existing households", () => {
+  const linked = (s: UsScenario) => readUsDraft(new URLSearchParams(usScenarioHash(s).slice(1)));
+  for (const { scenario } of households) {
+    const existing = parseScenario(scenario);
+    assert.deepEqual(linked(existing), existing);
+    assert.deepEqual(restoreUsScenario(existing), existing);
+  }
+  for (const home of homes)
+    for (const id of Object.keys(golden.profiles)) {
+      const s = launchRenter(id, home);
+      if (home === "US-DC")
+        s.homeOverrides = {
+          home,
+          year: s.year,
+          dcScheduleH: { taxablePrivateRental: true, annualRentalSupplement: 100 },
+        };
+      assert.deepEqual(linked(s), s);
+      const answers: Rental[] = [ordinary, exempt, { housing: "taxable-assisted", annualRentalSupplement: 100 }];
+      for (const answer of answers) {
+        s.filingUnit.dcRental = answer;
+        assert.deepEqual(parseScenario(s).filingUnit.dcRental, answer);
+        assert.throws(() => restoreUsScenario(s), /DC rental/);
+        assert.equal(linked(s), null);
+      }
+    }
+});
+
+test("A new payer supersedes incompatible claimants, payers and shares, but never owners of record", () => {
+  const s = household("US-DC", {
+    status: "married-filing-jointly",
+    wages: [15000, 5000],
+    entries: { monthlyQualifyingRent: 1500 },
+  });
+  s.filingUnit.adults[1].age = 41;
+  s.filingUnit.dcRental = { ...ordinary, eligibleClaimantIds: ["adult-0"] };
+  const saved = { eligibleClaimantIds: ["adult-0", "adult-1"], rentShare: { id: "adult-1", monthly: 1200 } };
+  for (const claimant of [{ claimantId: "adult-1" }, { claimantAge: 41 }, { claimantId: "adult-1", claimantAge: 41 }]) {
+    s.homeOverrides = { home: s.home, year: s.year, dcScheduleH: { ...claimant, ...saved, finalDcRentalMonths: 12 } };
+    assert.deepEqual(parseScenario(s).homeOverrides?.dcScheduleH, { finalDcRentalMonths: 12 });
+    assert.equal(district(s).credit, bounds.solePayer);
+    assert.equal(filed(s), bounds.solePayer);
+  }
+  const valid = { claimantId: "adult-0", claimantAge: 40 };
+  s.homeOverrides = { home: s.home, year: s.year, dcScheduleH: { ...saved, ...valid } };
+  assert.deepEqual(parseScenario(s).homeOverrides?.dcScheduleH, valid);
+  s.tenure = "owner";
+  s.homeOverrides.dcScheduleH = { eligibleClaimantIds: ["adult-1"], claimantId: "adult-1" };
+  assert.deepEqual(parseScenario(s).homeOverrides?.dcScheduleH, s.homeOverrides.dcScheduleH);
+});
+
+test("DC split validation and adult removal preserve only the remaining payer's facts", () => {
+  for (const home of homes) {
+    const s = household(home, {
+      status: "married-filing-jointly",
+      wages: [15000, 5000],
+      entries: { monthlyQualifyingRent: 2600 },
+    });
+    s.filingUnit.dcRental = {
+      ...ordinary,
+      eligibleClaimantIds: ["adult-0", "adult-1"],
+      rentShare: { id: "adult-1", monthly: 3000 },
+    };
+    assert.throws(() => parseScenario(s), /rentShare/);
+    assert.ok(s.filingUnit.dcRental.rentShare);
+    s.filingUnit.dcRental.rentShare.monthly = 2600;
+    const original = parseScenario(s);
+    for (const payers of [["adult-1"], ["adult-0", "adult-1"]]) {
+      const edited = structuredClone(original);
+      if (payers.length === 1) edited.filingUnit.dcRental = { ...ordinary, eligibleClaimantIds: payers };
+      edited.filingUnit.filingStatus = "single";
+      edited.filingUnit.adults.pop();
+      if (payers.length === 2)
+        assert.deepEqual(parseScenario(edited).filingUnit.dcRental, { ...ordinary, eligibleClaimantIds: ["adult-0"] });
+      pruneDcDisabilityClaimants(edited);
+      assert.deepEqual(parseScenario(edited).filingUnit.dcRental, {
+        ...ordinary,
+        eligibleClaimantIds: payers.slice(0, -1),
+      });
+    }
+  }
+});
+
+test("DC cites the ACS rent on both estimated bound exits and respects a shorter final lease", () => {
+  for (const wages of [60000, golden.estimate.at15.wages]) {
+    const s = household("US-MI", { wages: [wages] });
+    const { incomeTax } = districtBar(s);
+    assert.equal(incomeTax.status, "complete");
+    const h = incomeTax.value.stateTaxes.flatMap(t => t.refundableCredits).find(c => c.programId === "dc-schedule-h");
+    assert.ok(h?.evidence.sources.includes("p4-mw-acs-housing-2025"));
+    // Check the worksheet's own provenance before the ledger adds tracked numeric reads.
+    const input = filedInput(s);
+    const rules = input.data.housingCredits;
+    assert.equal(rules.status, "available");
+    const program = rules.programs.find(p => p.program === "dc-schedule-h-v2");
+    assert.ok(program);
+    const rule = districtCredits[program.program];
+    assert.ok("calculate" in rule);
+    const award = rule.calculate({ input, entitlements: new Map(), applied: new Map() }, program);
+    assert.ok(award.evidence?.some(e => e.sources.includes("p4-mw-acs-housing-2025")));
+  }
+  const s = household("US-DC", {
+    wages: [60000],
+    overrides: { dcScheduleH: { finalDcRentalMonths: 10, priorDcRentalMonths: 2 } },
+  });
+  s.filingUnit.filingStatus = "married-filing-jointly";
+  s.filingUnit.adults.push({ ...s.filingUnit.adults[0], id: "adult-1", grossAnnualWages: 0 });
+  s.filingUnit.dcRental = {
+    ...ordinary,
+    eligibleClaimantIds: ["adult-0", "adult-1"],
+    rentShare: { id: "adult-0", monthly: 1037.5 },
+  };
+  assert.deepEqual(district(s).gaps, ["quantities.monthlyQualifyingRent"]);
+});
+
+function assistedHome(wages: number, monthlyQualifyingRent: number, annualRentalSupplement?: number) {
+  const s = household("US-DC", { wages: [wages], entries: { monthlyQualifyingRent } });
+  delete s.household.annualTaxableSpending;
+  s.filingUnit.dcRental = { housing: "taxable-assisted", annualRentalSupplement };
+  return s;
+}
+
+test("A missing DC supplement is priced across sales cells together with H, even at zero credit", () => {
+  for (const { wages, rent, zero, hundred } of bounds.missing) {
+    const s = assistedHome(wages, rent);
+    assert.deepEqual(district(s).gaps, ["quantities.housingSubsidyStatus"]);
+    assert.deepEqual(district(assistedHome(wages, rent, 0)), zero);
+    assert.deepEqual(district(assistedHome(wages, rent, 100)), hundred);
+    delete s.filingUnit.dcRental;
+    s.housingSubsidyStatus = "subsidized";
+    s.homeOverrides = { home: s.home, year: s.year, dcScheduleH: { taxablePrivateRental: true } };
+    assert.deepEqual(district(s).gaps, ["quantities.housingSubsidyStatus"]);
+    s.household.annualTaxableSpending = 0;
+    assert.equal(district(s).credit, 0);
+  }
+  const tie = assistedHome(19900, 255);
+  tie.homeOverrides = { home: tie.home, year: tie.year, combinedSalesPercent: 0 };
+  assert.deepEqual(district(tie), bounds.noSales);
+  tie.homeOverrides.combinedSalesPercent = 0.01;
+  assert.deepEqual(district(tie).gaps, ["quantities.housingSubsidyStatus"]);
+  assert.equal(district(assistedHome(300000, 1500)).credit, 0);
+});
+
+test("Re-entering identical assistance preserves every comparison after serialization", () => {
+  const s = assistedHome(19900, 1000);
+  delete s.filingUnit.dcRental;
+  s.housingSubsidyStatus = "subsidized";
+  s.homeOverrides = {
+    home: s.home,
+    year: s.year,
+    dcScheduleH: { taxablePrivateRental: true, annualRentalSupplement: 100 },
+  };
+  const totals = () =>
+    calculateHousehold(parseScenario(JSON.parse(JSON.stringify(s))), year).results.map(r => [
+      r.jurisdiction,
+      r.tax.netYearlyTax,
+    ]);
+  const before = totals();
+  s.filingUnit.dcRental = { housing: "taxable-assisted", annualRentalSupplement: 100 };
+  assert.deepEqual(totals(), before);
+  assert.deepEqual(district(s), bounds.sameAssistance);
+  const other = launchRenter("single", "US-CT", { housing: "taxable-assisted", annualRentalSupplement: 2000 });
+  other.household.monthlyQualifyingRent = 1700;
+  assert.deepEqual(district(other), { credit: 0, total: golden.profiles.single["US-CT"].exemptTotal });
+});
+
+test("DC prices the local benefit range when assistance removes or introduces a sales boundary", () => {
+  const s = assistedHome(28900, 1000, 1200);
+  const adult = s.filingUnit.adults[0];
+  adult.age = 70;
+  for (const nontaxable of [undefined, 499, 700]) {
+    adult.socialSecurityBenefits = { gross: 1200, taxable: 500, nontaxable };
+    assert.deepEqual(district(s), bounds.senior);
+  }
+  adult.grossAnnualWages = 27700;
+  delete adult.socialSecurityBenefits?.nontaxable;
+  assert.equal(districtBar(s).tax.netYearlyTax, null);
 });

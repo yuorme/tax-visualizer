@@ -1,8 +1,8 @@
 import materiality from "../../../../../data/us/materiality.json" with { type: "json" };
-import { attainedAge, outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
+import { attainedAge, dcRentalPayers, outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
 import type { StateBaseInput } from "../../../contracts/stages.ts";
 import type { Covered, Evidence } from "../../../contracts/values.ts";
-import type { dcElectionRange } from "../../defaults/resolve.ts";
+import { type dcElectionRange, dcSpending } from "../../defaults/resolve.ts";
 import { type Fields, program as federalProgram, type Program } from "../../federal/parameters.ts";
 import { calculateFederalPayroll } from "../../federal/payroll.ts";
 import { earnedIncomeCredit, eitcTableAmount } from "../../federal/tables.ts";
@@ -435,6 +435,11 @@ function districtGap({ jurisdictionInputs: state, quantities, scenario }: Electi
     !Array.isArray(scenario.homeOverrides?.dcDisabilityClaimants)
   )
     return disabilityGap;
+  if (dcSpending(quantities).missingDcSupplement)
+    return {
+      path: "quantities.housingSubsidyStatus",
+      reason: "Enter the annual Title III rental supplement or zero for a voucher (#928)",
+    };
   if (quantities.spendingRange)
     return { path: "annualTaxableSpending", reason: "Confirm annual spending or the benefit split (#788)" };
   return {
@@ -462,7 +467,9 @@ export function dcHouseholdElection(
   const payroll = range.payroll
     ? calculateFederalPayroll({ filingUnit: unit, workers, data: federalData }).map(line => line.amount ?? 0)
     : [];
-  const spending = quantities.spendingRange;
+  const local = dcSpending(quantities);
+  const spending = local.spendingRange;
+  if (local !== quantities) inputs = { ...inputs, quantities: { ...quantities, ...local, spendingRange: spending } };
   const rate = state.combinedSalesPercent;
   // Retain the IRS heading as a common denominator so an exact materiality tie stays exact.
   const scale = spending ? decimalProduct(100, spending.headingRate) : 1;
@@ -735,7 +742,7 @@ export const districtCredits: CreditRegistry = {
 function withRentalAnswer(input: CreditInput): CreditInput {
   const rental = input.quantities.tenure === "renter" ? input.filingUnit.dcRental : undefined;
   if (!rental) return input;
-  const saved = input.jurisdictionInputs.dcScheduleH;
+  const saved = dcRentalPayers(input.filingUnit, input.jurisdictionInputs.dcScheduleH);
   if (rental.housing === "public-or-exempt")
     return {
       ...input,
@@ -838,8 +845,7 @@ function scheduleH(claim: CreditInput, { params, effective }: Program): HousingA
       !input.jurisdictionInputs.dcLaunchLease &&
       !input.filingUnit.adults.some(outsideWorkingAgeCoverage) &&
       (facts?.finalDcRentalMonths === undefined || facts.finalDcRentalMonths === entireYear) &&
-      fullYear.status === "available" &&
-      fullYear.value === entireYear;
+      fullYear.status === "available";
     if (monthly.status === "available" && (monthly.origin === "User-entered" || estimate)) {
       // Even a full qualifying year at the final lease cannot pay more than this.
       const lowestRate = senior === true || income > ordinaryCap ? seniorRate : Math.min(ordinaryRate, seniorRate);
@@ -848,7 +854,10 @@ function scheduleH(claim: CreditInput, { params, effective }: Program): HousingA
       // A completed worksheet records the actual rent inputs itself. Cite this bound only if it decides the claim.
       boundEvidence = resolvedEvidence(monthly);
       if (!byRent) return { amount: 0, evidence: boundEvidence };
-      maxRentAward = maxRentAward === undefined ? byRent : Math.min(maxRentAward, byRent);
+      // Annualizing the last lease can prove zero even for a partial year. A positive
+      // estimate still needs a full year before it can replace the housing history.
+      if (!estimate || fullYear.value === entireYear)
+        maxRentAward = maxRentAward === undefined ? byRent : Math.min(maxRentAward, byRent);
     }
   }
   // The owner bill is net of bill relief. Schedule H is a separate income-tax refund.

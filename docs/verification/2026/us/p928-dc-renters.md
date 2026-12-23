@@ -1,8 +1,9 @@
 # District of Columbia renters and one rental answer (2026)
 
-[Issue 928][issue] tracks six working-age renters whose DC totals need Schedule H rental facts. The engine and saved
-household now accept those facts once, for a DC home and for a DC comparison column. **DC stays withheld.** The form
-does not ask the question yet, and [publication requires][scope] that the editor can enter every launch input. The six
+[Issue 928][issue] tracks six working-age renters whose DC totals need Schedule H rental facts. The engine accepts
+those facts once, for a DC home and for a DC comparison column. **DC stays withheld.** Until the question ships,
+`restoreUsScenario` rejects both device drafts and links containing `dcRental`, as before this change.
+[Publication requires][scope] that the editor can enter every launch input. The six
 blockers in `status.yaml` and the locked [p736 rows](p736-dc.md) are unchanged.
 
 ## Can an unanswered renter get a total?
@@ -17,9 +18,10 @@ still show a total in either of these cases.
   stays within $15. The total assumes no credit. The bound applies to the modeled lease. It does not limit what
   someone could pay on a different lease.
 
-The second case is new for estimated rent. PR #931 already applied it to entered rent. It needs twelve rental months
-and all adults within working-age coverage, which excludes legal blindness and counts a January 1 birthday when
-checking age 65. Of the 50 other homes, it prices the DC column for the `single` renter in 20. The other
+The second case is new for estimated rent. PR #931 already applied it to entered rent. A positive estimate needs
+twelve rental months. A zero can also follow from annualizing the last lease under [law (e)(3)][law].
+All adults must be within working-age coverage, which excludes legal blindness and counts a January 1 birthday
+when checking age 65. Of the 50 other homes, it prices the DC column for the `single` renter in 20. The other
 five launch renters earn more than $15 from every home.
 
 ## The question to ask
@@ -48,8 +50,9 @@ either way. Beside Connecticut equal shares earn $1,399 and a sole payer $1,475.
 the DC column for every single and head-of-household launch renter. The launch couple needs the payer in 40.
 
 The rental answer outranks the shared **Housing subsidy** status, which describes the current lease. It also replaces
-the older taxable-rental and supplement entries on a DC home. Explicit payer entries replace the earlier payer
-and share together. Months, moves and the named claimant stay there.
+the older taxable-rental and supplement entries on a DC home. An identical payment already used for shared
+spending keeps that role. Explicit payers replace the old list and share. A saved claimant must match a payer
+by ID and calendar age when supplied. The claim keeps its housing history.
 Owners are unaffected. A senior keeps the [$1,200 example lease](p702.md) if answer 1 matches it, and any other answer
 needs the actual lease.
 
@@ -102,6 +105,31 @@ By hand, with the [federal][fed] and [DC][table] tables:
   Rent of $2,549 lowers the equal share to $1,459, so the payer is needed.
 - **Estimated rent at $15.** Michigan's $1,220 gives $2,928. At $58,260 wages the award is $2,928 − $2,913 = $15. The
   total without it is $4,813 + $4,456.89 + $2,413 = **$11,682.89**. At $58,240 the award is $16 and stays blank.
+
+## Combined sales and credit checks
+
+The [additional cases](../../../../tests/us/p928/rental-bounds.json) use zero premiums and mileage. The
+[IRS worksheet][worksheet] counts public assistance. A missing Title III amount on an assisted DC lease can
+reach every [sales cell][sales] above the minimum table income, even above the Schedule H income limit.
+The payment has no upper bound in the contract. Price the sales deduction and H together. Within the combined
+$15 limit assume zero supplement for spending and no uncertain credit. Entered spending fixes the sales amount.
+
+- At $19,900 wages and $255 monthly rent, H is 20% × $3,060 − 3% × $19,900 = $15 before assistance.
+  [Federal tax][fed] $383 + payroll $1,522.35 + [DC tax][table] $197 − [childless EITC](p683-dc-schedule-h.md)
+  $664 = $1,438.35. Add $363 sales and subtract $15 for **$1,786.35**. With $100 assistance add $493
+  and subtract zero for **$1,931.35**. At zero sales rate the spread is exactly $15. Any positive sales
+  increase across those rows pushes it over. At $1,000 monthly rent the same $100 payment leaves $1,375
+  of H and **$556.35** total. Connecticut keeps the previous $493 × 6.35 / 6 sales amount on re-entry,
+  avoiding a change of ($493 − $363) × 6.35 / 6 = $137.5833.
+- At $69,900 wages H is zero. $6,554 federal + $5,347.35 payroll + $3,170 DC + $695 or $731 sales gives
+  **$15,766.35** or **$15,802.35**. In the last table row an omitted payment cannot change sales.
+- At age 70, $28,900 wages plus $1,200 assistance already exceed $30,000, with or without the $1,200
+  gross benefit. The $500 taxable portion gives $29,400 AGI. [Senior deductions](p683-dc-schedule-h.md)
+  leave $5,250 federally and $5,850 in DC after removing taxable benefits. H on $12,000 rent equals
+  min($1,475, $2,400 − $882) − $1,200 = $275. $528 + $2,210.85 + $235 − $275 + $557 = **$3,255.85**.
+- With $20,000 joint wages the sole tenant's $1,500 monthly rent gives $3,600 − $600, capped at **$1,475**.
+  At $60,000 single wages, annualized Michigan rent gives $2,928 against $3,000, hence zero even with only
+  eleven months known. $5,023 federal + $4,590 payroll + $2,527 DC = **$12,140** at zero spending.
 
 ## Verification
 

@@ -835,7 +835,13 @@ export const filingUnitSchema = z
     const rental = u.dcRental;
     if (rental && rental.housing !== "public-or-exempt") {
       const payers = rental.eligibleClaimantIds ?? [];
-      if (new Set(payers).size !== payers.length || payers.some(id => !u.adults.some(a => a.id === id)))
+      // A two-payer split can outlive the joint return in the engine contract.
+      // Retain the remaining adult only. An unrelated or duplicate ID is still invalid.
+      const remaining = payers.filter(id => u.adults.some(a => a.id === id));
+      if (u.adults.length === 1 && payers.length === 2 && remaining.length === 1) {
+        rental.eligibleClaimantIds = remaining;
+        delete rental.rentShare;
+      } else if (new Set(payers).size !== payers.length || remaining.length !== payers.length)
         ctx.addIssue({
           code: "custom",
           path: ["dcRental", "eligibleClaimantIds"],
@@ -1344,6 +1350,19 @@ export const scenarioSchema = z
     if (s.homeOverrides?.inLakeResidentialCreditClaimed && s.tenure !== "owner")
       ctx.addIssue({ code: "custom", message: "Lake County residential credit requires owner tenure" });
     const housing = s.homeOverrides?.dcScheduleH;
+    const rental = s.filingUnit.dcRental;
+    const share = rental && rental.housing !== "public-or-exempt" ? rental.rentShare : undefined;
+    if (
+      s.tenure === "renter" &&
+      share &&
+      s.household.monthlyQualifyingRent !== undefined &&
+      share.monthly > s.household.monthlyQualifyingRent
+    )
+      ctx.addIssue({
+        code: "custom",
+        path: ["filingUnit", "dcRental", "rentShare"],
+        message: "The payer's monthly share cannot exceed the total rent",
+      });
     if (housing) {
       const rentalFacts =
         housing.rentShare !== undefined ||
@@ -1417,8 +1436,37 @@ export type UsScenario = z.infer<typeof scenarioSchema>;
 /** Keep confirmations tied to the original recipients when a filing adult is removed. */
 export function pruneDcDisabilityClaimants(s: UsScenario) {
   const o = s.homeOverrides;
-  if (o && Array.isArray(o.dcDisabilityClaimants))
-    o.dcDisabilityClaimants = o.dcDisabilityClaimants.filter(id => s.filingUnit.adults.some(a => a.id === id));
+  const current = (id: string) => s.filingUnit.adults.some(a => a.id === id);
+  if (o && Array.isArray(o.dcDisabilityClaimants)) o.dcDisabilityClaimants = o.dcDisabilityClaimants.filter(current);
+  // This is also the editor's pre-validation hook for a removed spouse. A raw
+  // saved answer that never identified a filing adult still fails validation.
+  const rental = s.filingUnit.dcRental;
+  if (rental && rental.housing !== "public-or-exempt" && rental.eligibleClaimantIds?.some(id => !current(id))) {
+    // readFilingUnit copies the unit shallowly. Don't mutate the last accepted answer.
+    s.filingUnit.dcRental = { ...rental, eligibleClaimantIds: rental.eligibleClaimantIds.filter(current) };
+    delete s.filingUnit.dcRental.rentShare;
+  }
+}
+
+/** A new payer list can supersede a saved claimant by name or by calendar age. */
+export function dcRentalPayers(unit: FilingUnit, saved: NonNullable<UsScenario["homeOverrides"]>["dcScheduleH"]) {
+  const rental = unit.dcRental;
+  if (!rental || rental.housing === "public-or-exempt" || !rental.eligibleClaimantIds) return saved;
+  const claim = { ...saved };
+  delete claim.eligibleClaimantIds;
+  delete claim.rentShare;
+  if (
+    !unit.adults.some(
+      a =>
+        rental.eligibleClaimantIds?.includes(a.id) &&
+        (!claim.claimantId || claim.claimantId === a.id) &&
+        (claim.claimantAge === undefined || claim.claimantAge === a.age),
+    )
+  ) {
+    delete claim.claimantId;
+    delete claim.claimantAge;
+  }
+  return claim;
 }
 
 /** The filing unit's rental answer replaces the same facts on a DC home, so an older answer cannot return later. */
@@ -1426,12 +1474,11 @@ function dropDcRentalDuplicates(s: UsScenario) {
   const rental = s.filingUnit.dcRental;
   const o = s.homeOverrides;
   if (!rental || s.tenure !== "renter" || !o?.dcScheduleH) return;
+  o.dcScheduleH = dcRentalPayers(s.filingUnit, o.dcScheduleH) ?? {};
   delete o.dcScheduleH.taxablePrivateRental;
-  delete o.dcScheduleH.annualRentalSupplement;
-  if ("eligibleClaimantIds" in rental || "rentShare" in rental) {
-    delete o.dcScheduleH.eligibleClaimantIds;
-    delete o.dcScheduleH.rentShare;
-  }
+  // An identical home payment already sets the shared IRS table row for comparisons.
+  if (rental.housing !== "taxable-assisted" || rental.annualRentalSupplement !== o.dcScheduleH.annualRentalSupplement)
+    delete o.dcScheduleH.annualRentalSupplement;
   if (!Object.keys(o.dcScheduleH).length) delete o.dcScheduleH;
   if (Object.keys(o).length === 2) delete s.homeOverrides;
 }
@@ -1445,7 +1492,6 @@ export function parseScenario(raw: unknown): UsScenario {
   )
     delete scenario.filingUnit.caRenterEligible;
   pruneDcDisabilityClaimants(scenario);
-  dropDcRentalDuplicates(scenario);
   if (scenario.nhHomesteadRelief && scenario.homeOverrides?.nhHomesteadRelief) {
     delete scenario.homeOverrides.nhHomesteadRelief;
     if (Object.keys(scenario.homeOverrides).length === 2) delete scenario.homeOverrides;
@@ -1454,6 +1500,7 @@ export function parseScenario(raw: unknown): UsScenario {
     delete scenario.homeOverrides.pa1000;
     if (Object.keys(scenario.homeOverrides).length === 2) delete scenario.homeOverrides;
   }
+  dropDcRentalDuplicates(scenario);
   return scenario;
 }
 

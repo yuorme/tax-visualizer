@@ -32,6 +32,8 @@ export function usScenarioHash(scenario: UsScenario): string {
 /** A device draft or incoming link must still fit after canonical percent encoding. */
 export function restoreUsScenario(input: unknown): UsScenario {
   const scenario = parseScenario(input);
+  // Remove when #928 adds the rental question. Neither links nor device drafts may supply a hidden answer.
+  if (scenario.filingUnit.dcRental) throw new TypeError("This editor cannot restore DC rental answers");
   usScenarioHash(scenario);
   return scenario;
 }
