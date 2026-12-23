@@ -1,0 +1,27 @@
+{
+  "year": 2026,
+  "method": "Hand calculations in docs/verification/2026/us/p989-pa.md. No engine capture.",
+  "single": [
+    { "wages": 489, "tax": 15, "independent": 15, "unknown": 15, "unknownInPhiladelphia": "gap" },
+    { "wages": 505, "tax": 16, "independent": 16, "unknown": "gap", "unknownInPhiladelphia": "gap" },
+    { "wages": 8000, "tax": 246, "independent": 98, "unknown": "gap", "unknownInPhiladelphia": "gap" },
+    { "wages": 8751, "tax": 269, "independent": 0, "unknown": 0, "unknownInPhiladelphia": 0 }
+  ],
+  "couple": {
+    "wages": [10000, 4000],
+    "joint": { "tax": 430, "independent": 258, "secondDependent": 184, "firstDependent": 74 },
+    "separate": [{ "tax": 307, "independent": 184 }, { "tax": 123, "independent": 74 }]
+  },
+  "smallCouples": [{ "wages": 240, "tax": 7, "unknown": 7 }, { "wages": 260, "tax": 8, "unknown": "gap" }],
+  "retirement": {
+    "dependent": { "pension": 400, "tax": 12, "award": 0 },
+    "spouse": { "wages": 13000, "tax": 399, "award": 319 },
+    "total": 1095.6
+  },
+  "households": {
+    "student": { "wages": [8000], "state": 246, "total": 863.6, "independentState": 148, "independentTotal": 765.6 },
+    "twoDependents": { "wages": [500, 500], "state": 30, "total": 107.2 },
+    "worker": { "wages": [10000, 0], "state": 0, "total": 772, "refund": 26.97224 },
+    "studentRefund": 21.577792
+  }
+}
