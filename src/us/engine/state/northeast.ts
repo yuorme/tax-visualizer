@@ -1,7 +1,7 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { type FilingUnit, outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs, StateContext } from "../../contracts/stages.ts";
-import type { Covered, Jurisdiction } from "../../contracts/values.ts";
+import type { CoverageGap, Covered, Jurisdiction } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
 import { covered, type Fields, number, rows } from "../federal/parameters.ts";
 import { benefitStatements } from "../federal/seniors.ts";
@@ -117,7 +117,15 @@ export function riLandEquivalent(u: FilingUnit, p: Fields) {
   return u.riLandRent ? roundShare(u.riLandRent, number(p, "rent-tax-equivalent", "percent"), 100) : 0;
 }
 
-type NortheastInputs = JurisdictionInputs & { paWorkers?: StateContext["workers"] };
+type NortheastInputs = JurisdictionInputs & {
+  paWorkers?: StateContext["workers"];
+  observeMaineCare?: (low: number, high: number, gap: CoverageGap) => void;
+};
+
+// Signed tax changes relative to regular care for this particular set of claim facts.
+export function recordMaineCareRange(inputs: NortheastInputs, low: number, high: number, gap: CoverageGap) {
+  if (low < high) inputs.observeMaineCare?.(low, high, gap);
+}
 
 // Keep the actual wage bases for Schedule SP trials, including standalone filed returns.
 export function withPaWorkers(inputs: JurisdictionInputs, workers: StateContext["workers"]): NortheastInputs {
@@ -133,7 +141,7 @@ export function priceNortheast<T>(
   tenure: UsScenario["tenure"],
   subsidy: UsScenario["housingSubsidyStatus"],
   inputs: NortheastInputs,
-  price: (j: JurisdictionInputs) => Covered<T>,
+  price: (j: NortheastInputs) => Covered<T>,
   score: (v: T) => number,
   household?: UsScenario,
   nyAge?: number,
@@ -210,12 +218,32 @@ export function priceNortheast<T>(
     northeastClaimBound: "common",
     ...(pension && { ordinaryPrivatePension: true }),
   };
-  const baseline = price(common);
-  if (
-    baseline.status === "incomplete" ||
-    (!pension && !payments && !disability && !overlap && !local && !gross && !claims.length)
-  )
-    return baseline;
+  if (!pension && !payments && !disability && !overlap && !local && !gross && !claims.length) return price(common);
+
+  let low = Infinity;
+  let high = -Infinity;
+  let providerGap: CoverageGap | undefined;
+  function priceVariant(j: NortheastInputs) {
+    let minimumChange = 0;
+    let maximumChange = 0;
+    // The filed refund and offset can both report the same net change. Household
+    // trials include Schedule A, so even an intermediate split can raise tax.
+    function observeMaineCare(minimum: number, maximum: number, gap: CoverageGap) {
+      minimumChange = Math.min(minimumChange, minimum);
+      maximumChange = Math.max(maximumChange, maximum);
+      providerGap = gap;
+    }
+    const result = price(code === "US-ME" && !u.meCareProviderExpenses ? { ...j, observeMaineCare } : j);
+    if (result.status === "complete") {
+      const total =
+        score(result.value) + (gross && j.annualOwnerTax.status === "available" ? j.annualOwnerTax.value : 0);
+      low = Math.min(low, minimumChange ? decimalSum(total, minimumChange) : total);
+      high = Math.max(high, maximumChange ? decimalSum(total, maximumChange) : total);
+    }
+    return result;
+  }
+  const baseline = priceVariant(common);
+  if (baseline.status === "incomplete") return baseline;
   const variants: JurisdictionInputs[] = [common];
   if (pension || payments || disability || overlap) {
     variants.push({ ...inputs, northeastPensionBound: "exempt", northeastClaimBound: "common" });
@@ -245,10 +273,6 @@ export function priceNortheast<T>(
         { ...v, northeastBenefitBound: "high" as const },
       ]),
     );
-  const total = (v: T, j: JurisdictionInputs) =>
-    score(v) + (gross && j.annualOwnerTax.status === "available" ? j.annualOwnerTax.value : 0);
-  let low = total(baseline.value, common),
-    high = low;
   function* alternatives() {
     yield* variants.slice(1);
     if (!gross || bill.status !== "available") return;
@@ -270,11 +294,8 @@ export function priceNortheast<T>(
     }
   }
   for (const j of alternatives()) {
-    const result = price(j);
+    const result = priceVariant(j);
     if (result.status === "incomplete") return result;
-    const value = total(result.value, j);
-    low = Math.min(low, value);
-    high = Math.max(high, value);
     if (decimalSum(high, -low) > materiality.annualTaxUsd) {
       const paths = [
         ...(pension ? [key] : []),
@@ -285,15 +306,14 @@ export function priceNortheast<T>(
         ...(gross ? ["annualPropertyBill"] : []),
         ...claims,
       ];
-      return {
-        status: "incomplete",
-        gaps: paths.map(path => ({
-          path,
-          reason:
-            reasons[path] ??
-            (path === key ? "Identify the pension class (#696)" : `Confirm ${path} for the state return (#794)`),
-        })),
-      };
+      const gaps = paths.map(path => ({
+        path,
+        reason:
+          reasons[path] ??
+          (path === key ? "Identify the pension class (#696)" : `Confirm ${path} for the state return (#794)`),
+      }));
+      if (providerGap) gaps.push(providerGap);
+      return { status: "incomplete", gaps };
     }
   }
   return baseline;

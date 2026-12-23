@@ -94,6 +94,133 @@ for (const [state, qualifying, deferred, veteran, tax, credit] of [
   });
 }
 
+// $35 federal gives $9 regular or $18 Star 5. At $50,000 income the first
+// $2,000 earns no PTFC. Each dollar above that adds $1 of uncertainty from
+// either missing cash (filed) or the veteran multiplier (known household bill).
+for (const extra of [5, 6, 7, 15]) {
+  const eligible = 2000 + extra;
+  function owner(home: "US-ME" | "US-NV") {
+    const s = changeHome(defaultUsScenario(), home);
+    s.household = { annualTaxableSpending: 0, annualMiles: 0 };
+    if (home === "US-ME") s.homeOverrides = { home, year: s.year, annualPropertyBill: 3300 };
+    else s.meComparisonPropertyBill = 3300;
+    const unit = s.filingUnit;
+    unit.filingStatus = "head-of-household";
+    Object.assign(unit.adults[0], {
+      id: "adult-0",
+      age: 35,
+      grossAnnualWages: 50000,
+      annualHealthPremium: 0,
+      traditional401kAnnual: 0,
+    });
+    unit.dependents = [child("child-0", { age: 5 })];
+    unit.dependentCare = { persons: [{ personId: "child-0", ageAtCare: 5, netExpenses: 100 }] };
+    unit.meEligiblePropertyTax = eligible;
+    return s;
+  }
+  function maine(s: ReturnType<typeof owner>) {
+    const jurisdictions = data.jurisdictions.filter(j => j.jurisdiction === s.home || j.jurisdiction === "US-ME");
+    const row = calculateHousehold(s, { ...data, jurisdictions }).results.find(r => r.jurisdiction === "US-ME");
+    assert.ok(row);
+    return row;
+  }
+
+  test(`Maine filed cash and care span $${extra + 9} together`, () => {
+    const s = owner("US-ME");
+    s.filingUnit.meDisabledVeteran = false;
+    const row = maine(s);
+    const income = complete(row.incomeTax);
+    assert.equal(income.federal.additionalLines.dependentCareCredit, 35);
+    const jurisdiction = data.jurisdictions.find(j => j.jurisdiction === "US-ME");
+    assert.ok(jurisdiction);
+    const filed = northeastInput({
+      id: "cash-care",
+      jurisdiction: "US-ME",
+      status: "head-of-household",
+      income: 50000,
+      adultAge: 35,
+      childAges: [5],
+      ownerTax: null,
+      tax: 1227,
+      expected: {},
+      net: 0,
+    });
+    filed.data = jurisdiction;
+    filed.filingUnit = s.filingUnit;
+    filed.federal = { pass: "final", lines: income.federal };
+    const blank = calculateFiled(filed);
+    // $1,227 less $630 dependent, $63 EITC and $9 regular care.
+    if (extra <= 6) assert.equal(complete(blank).netIncomeTax, 525);
+    else {
+      assert.equal(blank.status, "incomplete");
+      assert.ok(blank.gaps.some(g => g.path === "jurisdictionInputs.annualOwnerTax"));
+      assert.ok(blank.gaps.some(g => g.path === "me-child-dependent-care"));
+    }
+    filed.filingUnit.meCareProviderExpenses = { regular: 0, star5: 100 };
+    assert.equal(complete(calculateFiled(filed)).netIncomeTax, 516);
+    filed.jurisdictionInputs = row.inputs;
+    assert.equal(complete(calculateFiled(filed)).netIncomeTax, 516 - extra);
+  });
+
+  for (const home of ["US-ME", "US-NV"] as const) {
+    test(`Maine veteran and care span $${extra + 9} together from ${home}`, () => {
+      const s = owner(home);
+      const blank = maine(s);
+      assert.equal(blank.tax.eligibleForRanking, extra <= 6);
+      assert.equal(blank.tax.netYearlyTax, extra <= 6 ? 8165 - extra : null);
+      if (extra > 6) {
+        assert.equal(blank.incomeTax.status, "incomplete");
+        assert.ok(blank.incomeTax.gaps.some(g => g.path === "meDisabledVeteran"));
+        assert.ok(blank.incomeTax.gaps.some(g => g.path === "me-child-dependent-care"));
+      }
+      s.filingUnit.meDisabledVeteran = false;
+      assert.equal(maine(s).tax.netYearlyTax, 8165 - extra);
+      s.filingUnit.meDisabledVeteran = true;
+      s.filingUnit.meCareProviderExpenses = { regular: 0, star5: 100 };
+      assert.equal(maine(s).tax.netYearlyTax, 8156 - 2 * extra);
+    });
+  }
+}
+
+test("Maine counts the filed care refund and usable offset once across missing cash and veteran status", () => {
+  const filed = northeastInput({
+    id: "care-offset",
+    jurisdiction: "US-ME",
+    status: "head-of-household",
+    income: 50000,
+    childAges: [5, 6],
+    ownerTax: null,
+    tax: 3,
+    expected: {},
+    net: 0,
+  });
+  const jurisdiction = data.jurisdictions.find(j => j.jurisdiction === "US-ME");
+  assert.ok(jurisdiction);
+  filed.data = jurisdiction;
+  assert.equal(filed.federal.pass, "final");
+  filed.federal.lines.additionalLines = {
+    dependentCareCredit: 1960,
+    careNetExpenses: 5600,
+    careExpenseBasis: 5600,
+    careQualifyingPersons: 2,
+  };
+  // $490 regular vs $500 refundable plus $3 usable. With both owner facts
+  // blank, another $1 above the income share can add $2 PTFC, or $4 for $2.
+  filed.filingUnit.meEligiblePropertyTax = 2001;
+  const regular = complete(calculateFiled(filed));
+  assert.equal(regular.returnLines["credit:me-child-dependent-care:applied"], 490);
+  assert.ok(regular.netIncomeTax < 0);
+  filed.filingUnit.meEligiblePropertyTax = 2002;
+  const missing = calculateFiled(filed);
+  assert.equal(missing.status, "incomplete");
+  assert.deepEqual(
+    new Set(missing.gaps.map(g => g.path)),
+    new Set(["jurisdictionInputs.annualOwnerTax", "meDisabledVeteran", "me-child-dependent-care"]),
+  );
+  filed.filingUnit.meDisabledVeteran = false;
+  assert.equal(complete(calculateFiled(filed)).netIncomeTax, regular.netIncomeTax);
+});
+
 for (const c of cases) {
   const me = c.state === "US-ME";
   const joint = c.status === "joint";
