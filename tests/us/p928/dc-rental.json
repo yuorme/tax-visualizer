@@ -1,0 +1,103 @@
+{
+  "profiles": {
+    "single": {
+      "US-DC": {
+        "credit": 1475,
+        "total": 11044.8896,
+        "exemptTotal": 12519.8896
+      },
+      "US-CT": {
+        "credit": 1114,
+        "total": 11466.8206,
+        "exemptTotal": 12580.8206
+      }
+    },
+    "single-eitc": {
+      "US-DC": {
+        "credit": 1475,
+        "total": -1063.6104,
+        "exemptTotal": 411.3896
+      },
+      "US-CT": {
+        "credit": 1475,
+        "total": -1013.0417,
+        "exemptTotal": 461.9583
+      }
+    },
+    "hoh-one-child": {
+      "US-DC": {
+        "credit": 1475,
+        "total": 3347.7661,
+        "exemptTotal": 4822.7661
+      },
+      "US-CT": {
+        "credit": 1475,
+        "total": 3407.9254,
+        "exemptTotal": 4882.9254
+      }
+    },
+    "hoh-eitc-two-children": {
+      "US-DC": {
+        "credit": 1475,
+        "total": -13955.0839,
+        "exemptTotal": -12480.0839
+      },
+      "US-CT": {
+        "credit": 1475,
+        "total": -13902.9876,
+        "exemptTotal": -12427.9876
+      }
+    },
+    "hoh-child-care": {
+      "US-DC": {
+        "credit": 1475,
+        "total": -5888.7339,
+        "exemptTotal": -4413.7339
+      },
+      "US-CT": {
+        "credit": 1475,
+        "total": -5830.1022,
+        "exemptTotal": -4355.1022
+      }
+    },
+    "mfj-eitc-two-children": {
+      "US-DC": {
+        "credit": 1475,
+        "total": -15212.2864,
+        "exemptTotal": -13737.2864
+      },
+      "US-CT": {
+        "credit": 1475,
+        "total": -15099.259,
+        "exemptTotal": -13624.259
+      }
+    }
+  },
+  "contractRent": { "US-DC": 1970, "US-CT": 1461, "singleFromConnecticut": 590 },
+  "estimate": {
+    "at15": {
+      "wages": 58260,
+      "total": 11682.89
+    },
+    "at16": {
+      "wages": 58240
+    }
+  },
+  "split": {
+    "rentAt15": 2550,
+    "low": 1460,
+    "high": 1475,
+    "total": 2782,
+    "rentAt16": 2549
+  },
+  "assisted": {
+    "voucher": {
+      "credit": 1164,
+      "total": 11355.8896
+    },
+    "titleIII500": {
+      "credit": 664,
+      "total": 11855.8896
+    }
+  }
+}

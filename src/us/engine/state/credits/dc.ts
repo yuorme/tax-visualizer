@@ -730,6 +730,37 @@ export const districtCredits: CreditRegistry = {
   },
 };
 
+/** State the filing unit's rental answer in Schedule H terms. It outranks the shared subsidy status, which in a
+ * comparison describes the lease at home. Lease terms and the named claimant stay with a DC home. */
+function withRentalAnswer(input: CreditInput): CreditInput {
+  const rental = input.quantities.tenure === "renter" ? input.filingUnit.dcRental : undefined;
+  if (!rental) return input;
+  const saved = input.jurisdictionInputs.dcScheduleH;
+  if (rental.housing === "public-or-exempt")
+    return {
+      ...input,
+      jurisdictionInputs: { ...input.jurisdictionInputs, dcScheduleH: { ...saved, taxablePrivateRental: false } },
+    };
+  const assisted = rental.housing === "taxable-assisted";
+  const payers =
+    rental.eligibleClaimantIds || rental.rentShare
+      ? { eligibleClaimantIds: rental.eligibleClaimantIds, rentShare: rental.rentShare }
+      : {};
+  return {
+    ...input,
+    quantities: { ...input.quantities, housingSubsidyStatus: assisted ? "subsidized" : "unsubsidized" },
+    jurisdictionInputs: {
+      ...input.jurisdictionInputs,
+      dcScheduleH: {
+        ...saved,
+        ...payers,
+        taxablePrivateRental: true,
+        annualRentalSupplement: assisted ? rental.annualRentalSupplement : 0,
+      },
+    },
+  };
+}
+
 interface HousingAward {
   amount: number;
   maximum?: number;
@@ -737,7 +768,8 @@ interface HousingAward {
   evidence?: Evidence[];
 }
 
-function scheduleH(input: CreditInput, { params, effective }: Program): HousingAward {
+function scheduleH(claim: CreditInput, { params, effective }: Program): HousingAward {
+  const input = withRentalAnswer(claim);
   const income = Math.max(0, Math.round(federalLines(input).adjustedGrossIncome));
   const facts = input.jurisdictionInputs.dcScheduleH;
   const claimants = matchingClaimants(input);
@@ -797,12 +829,22 @@ function scheduleH(input: CreditInput, { params, effective }: Program): HousingA
     if (supplement >= maximum) return { amount: 0 };
     if (facts?.annualRentalSupplement !== undefined) maxRentAward = maximum - supplement;
     const monthly = input.quantities.monthlyQualifyingRent;
-    if (monthly.status === "available" && monthly.origin === "User-entered") {
+    // The state median stands in for a working-age renter's full lease. Assistance or an exempt landlord can only
+    // lower the rent this household pays, so the estimate bounds a full-year claim the same way an entry does.
+    const fullYear = input.quantities.qualifyingRentMonths;
+    const estimate =
+      input.quantities.rentBasis === "acs-gross-rent-proxy" &&
+      !input.jurisdictionInputs.dcLaunchLease &&
+      !input.filingUnit.adults.some(outsideWorkingAgeCoverage) &&
+      fullYear.status === "available" &&
+      fullYear.value === entireYear;
+    if (monthly.status === "available" && (monthly.origin === "User-entered" || estimate)) {
       // Even a full qualifying year at the final lease cannot pay more than this.
       const lowestRate = senior === true || income > ordinaryCap ? seniorRate : Math.min(ordinaryRate, seniorRate);
       const annual = decimalProduct(monthly.value, entireYear);
       const byRent = sharedAward(annual)?.(true) ?? award(rentTax(annual), lowestRate);
-      if (!byRent) return { amount: 0 };
+      evidence.push(...resolvedEvidence(monthly));
+      if (!byRent) return { amount: 0, evidence };
       maxRentAward = maxRentAward === undefined ? byRent : Math.min(maxRentAward, byRent);
     }
   }
@@ -842,7 +884,9 @@ function scheduleH(input: CreditInput, { params, effective }: Program): HousingA
   if (rent && sharedLease) {
     const best = sharedAward(rent);
     if (!best) {
-      const both = claimants.length === 2 && claimants.every(a => payers?.includes(a.id));
+      // The filing unit's own answer says its adults pay the rent. A sole payer is one end of the possible splits.
+      const attested = !payers && input.filingUnit.dcRental !== undefined;
+      const both = claimants.length === 2 && (attested || claimants.every(a => payers?.includes(a.id)));
       const guaranteed = both
         ? minimumLeaseAward(
             rent,

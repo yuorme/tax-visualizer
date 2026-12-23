@@ -294,6 +294,24 @@ const dependentCare = z.strictObject({
     .optional(),
 });
 
+// Filing adults who were owners of record or rent-paying tenants for the qualifying payment, and one tenant's part.
+const dcPayers = {
+  eligibleClaimantIds: z.array(z.string().min(1)).optional(),
+  rentShare: z.strictObject({ id: z.string().min(1), monthly: nonnegativeSchema }).optional(),
+};
+// Schedule H facts about the rental a filing unit pays for. They describe the household, so they apply to a
+// DC home and to a DC comparison column. Taxable means a private home subject to DC real property tax.
+const dcRentalSchema = z.discriminatedUnion("housing", [
+  z.strictObject({ housing: z.literal("taxable-unassisted"), ...dcPayers }),
+  z.strictObject({
+    housing: z.literal("taxable-assisted"),
+    // Title III assistance only. Zero for a voucher or other program.
+    annualRentalSupplement: nonnegativeSchema.optional(),
+    ...dcPayers,
+  }),
+  z.strictObject({ housing: z.literal("public-or-exempt") }),
+]);
+
 export const filingUnitSchema = z
   .strictObject({
     filingStatus: filingStatusSchema,
@@ -458,6 +476,7 @@ export const filingUnitSchema = z
     nyResidenceMonths: nonnegativeSchema.int().max(12).optional(),
     nyRealPropertyValue: nonnegativeSchema.optional(),
     maTaxableRental: z.boolean().optional(),
+    dcRental: dcRentalSchema.optional(),
     wvHeptcOtherIncome: nonnegativeSchema.optional(),
     mdPensionDisability: z.boolean().optional(),
     mdRtcEligible: z.boolean().optional(),
@@ -915,9 +934,7 @@ export const homeOverridesSchema = z
         claimantId: z.string().min(1).optional(),
         // Older saves identify the claimant by calendar age. Match it to a filing adult before use.
         claimantAge: nonnegativeSchema.int().optional(),
-        // Filing adults who were owners of record or rent-paying tenants for the entered qualifying payment.
-        eligibleClaimantIds: z.array(z.string().min(1)).optional(),
-        rentShare: z.strictObject({ id: z.string().min(1), monthly: nonnegativeSchema }).optional(),
+        ...dcPayers,
         priorDcOwnerMonths: nonnegativeSchema.int().max(12).optional(),
         finalDcRentalMonths: nonnegativeSchema.int().max(12).optional(),
         priorDcRentalMonths: nonnegativeSchema.int().max(12).optional(),
@@ -1388,6 +1405,21 @@ export function pruneDcDisabilityClaimants(s: UsScenario) {
     o.dcDisabilityClaimants = o.dcDisabilityClaimants.filter(id => s.filingUnit.adults.some(a => a.id === id));
 }
 
+/** The filing unit's rental answer replaces the same facts on a DC home, so an older answer cannot return later. */
+function dropDcRentalDuplicates(s: UsScenario) {
+  const rental = s.filingUnit.dcRental;
+  const o = s.homeOverrides;
+  if (!rental || s.tenure !== "renter" || !o?.dcScheduleH) return;
+  delete o.dcScheduleH.taxablePrivateRental;
+  delete o.dcScheduleH.annualRentalSupplement;
+  if ("eligibleClaimantIds" in rental || "rentShare" in rental) {
+    delete o.dcScheduleH.eligibleClaimantIds;
+    delete o.dcScheduleH.rentShare;
+  }
+  if (!Object.keys(o.dcScheduleH).length) delete o.dcScheduleH;
+  if (Object.keys(o).length === 2) delete s.homeOverrides;
+}
+
 /** Parsing saved links uses exactly the same validation as edits. No coercion of blanks, null, or strings. */
 export function parseScenario(raw: unknown): UsScenario {
   const scenario = scenarioSchema.parse(raw);
@@ -1397,6 +1429,7 @@ export function parseScenario(raw: unknown): UsScenario {
   )
     delete scenario.filingUnit.caRenterEligible;
   pruneDcDisabilityClaimants(scenario);
+  dropDcRentalDuplicates(scenario);
   if (scenario.nhHomesteadRelief && scenario.homeOverrides?.nhHomesteadRelief) {
     delete scenario.homeOverrides.nhHomesteadRelief;
     if (Object.keys(scenario.homeOverrides).length === 2) delete scenario.homeOverrides;

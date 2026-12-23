@@ -732,9 +732,12 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
       };
     }
     // This is an explicit example lease. Never infer it from the ACS rent or apply it to an edited claim.
+    // An unassisted taxable rental without payer entries repeats the example's own assumption.
+    const rental = scenario.filingUnit.dcRental;
     if (
       residence?.dcAnnualLease !== undefined &&
       !housing &&
+      (!rental || (rental.housing === "taxable-unassisted" && !rental.eligibleClaimantIds && !rental.rentShare)) &&
       scenario.housingSubsidyStatus === undefined &&
       scenario.household.monthlyQualifyingRent === undefined &&
       scenario.household.qualifyingRentMonths === undefined
