@@ -1,0 +1,19 @@
+{
+  "year": 2026,
+  "method": "Hand calculations from Schedule SP and its tables, shown in docs/verification/2026/us/p989-pa.md. No engine capture.",
+  "single": [
+    { "income": 489, "tax": 15, "yes": 15, "no": 0, "blank": 0 },
+    { "income": 505, "tax": 16, "yes": 16, "no": 0, "blank": "gap" },
+    { "income": 6500, "tax": 200, "yes": 200, "no": 0, "blank": "gap" },
+    { "income": 6501, "tax": 200, "yes": 180, "no": 0, "blank": "gap" },
+    { "income": 8000, "tax": 246, "yes": 98, "no": 0, "blank": "gap" },
+    { "income": 8750, "tax": 269, "yes": 27, "no": 0, "blank": "gap" },
+    { "income": 8751, "tax": 269, "yes": 0, "no": 0, "blank": 0 }
+  ],
+  "couple": {
+    "wages": [10000, 4000],
+    "joint": { "tax": 430, "yes": 258, "no": 0 },
+    "separate": [{ "tax": 307, "yes": 184, "no": 184 }, { "tax": 123, "yes": 74, "no": 0 }]
+  },
+  "ownChild": { "income": 10000, "tax": 307, "claimable": 0, "independent": 307 }
+}

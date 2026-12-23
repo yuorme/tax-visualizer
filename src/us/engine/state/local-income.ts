@@ -1,5 +1,5 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
-import type { FilingUnit, UsScenario } from "../../contracts/household.ts";
+import { type FilingUnit, federallyClaimable, type UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs, StateContext } from "../../contracts/stages.ts";
 import { group, number, positive, rows } from "../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
@@ -133,14 +133,22 @@ export function paLocalWages(input: PaWages) {
   const rate =
     (before * number(params, "wage-rate", "percent") + after * number(params, "july-wage-rate", "percent")) / days;
   const wage = (cityPay * rate) / 100;
-  const eligible = gross && flag(params, "claim-refund") && paPetitionEligible(input);
+  const petition = gross && flag(params, "claim-refund") && paPetitionEligible(input);
+  // A filer another taxpayer may claim qualifies for SP, and so for the petition, only if that taxpayer does.
+  const claimable = input.filingUnit.adults.some(federallyClaimable);
+  const eligible = petition && claimable ? "unknown" : petition;
   const relief = eligible ? wage - (cityPay * number(params, "petition-rate", "percent")) / 100 : 0;
   const refundGap =
     eligible === "unknown" && relief > materiality.annualTaxUsd
-      ? {
-          path: "paDescendantRelationships",
-          reason: "Schedule SP needs the claimed descendant's relationship for the Philadelphia refund (#909)",
-        }
+      ? claimable
+        ? {
+            path: "claimableAsDependent",
+            reason: "The Philadelphia refund depends on Schedule SP eligibility of the person who may claim you (#664)",
+          }
+        : {
+            path: "paDescendantRelationships",
+            reason: "Schedule SP needs the claimed descendant's relationship for the Philadelphia refund (#909)",
+          }
       : undefined;
   const refund = eligible === true ? relief : 0;
   const lst = paLocalServices(schedules, workers);

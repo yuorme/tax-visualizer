@@ -1,3 +1,5 @@
+import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
+import { federallyClaimable } from "../../../../../contracts/household.ts";
 import type { WorkerWageBases } from "../../../../../contracts/stages.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
@@ -12,7 +14,7 @@ import {
   regularLiability,
   rows,
 } from "../../shared.ts";
-import type { CreditComponentDefinition, CreditInput, CreditRegistry } from "../../types.ts";
+import type { CreditComponentDefinition, CreditInput, CreditRegistry, CreditResult } from "../../types.ts";
 import {
   claimed,
   extendedEitc,
@@ -66,7 +68,34 @@ function paEligibilityColumn(input: CreditInput, workers: readonly WorkerWageBas
   return paCompensation(input, workers) + paFormEntry(workers.map(worker => worker.section125Reduction));
 }
 
-function paForgiveness(input: CreditInput, params: Fields, dependents: number): number {
+/**
+ * Schedule SP questions 1 and 2. Someone another taxpayer may claim qualifies only if that taxpayer does.
+ * Each return answers for its own adults, so the other spouse can still claim on a separate return.
+ * Filed line paClaimantForgivenessEligible holds the question 2 answer: 1 for yes, 0 for no.
+ */
+function paForgiveness(input: CreditInput, params: Fields, dependents: number): CreditResult {
+  const { adultIds, returnLines } = input.base;
+  if (!input.filingUnit.adults.some(a => adultIds.includes(a.id) && federallyClaimable(a)))
+    return { amount: paTableAward(input, params, dependents) };
+  // IRC §152(b)(1): a dependent has no dependents.
+  const amount = paTableAward(input, params, 0);
+  const eligible = returnLines.paClaimantForgivenessEligible;
+  if (eligible !== undefined && eligible !== 0 && eligible !== 1)
+    throw new CoverageError(
+      "paClaimantForgivenessEligible",
+      "Answer Schedule SP question 2 with 1 for yes or 0 for no",
+    );
+  if (eligible === 1) return { amount };
+  if (eligible === 0 || !amount) return { amount: 0 };
+  if (amount > materiality.annualTaxUsd)
+    throw new CoverageError(
+      "paClaimantForgivenessEligible",
+      "Schedule SP needs to know if the person who may claim this filer qualifies for Tax Forgiveness (#664)",
+    );
+  return { amount: 0, assumption: "Assumes the person who may claim this filer doesn't qualify for Tax Forgiveness." };
+}
+
+function paTableAward(input: CreditInput, params: Fields, dependents: number): number {
   const married = input.filingUnit.filingStatus === "married-filing-jointly";
   const cap =
     number(params, married ? "married-full-income-cap" : "unmarried-full-income-cap", "USD/year") +
@@ -244,7 +273,7 @@ export const incomeCredits: CreditRegistry = {
       const count = input.filingUnit.dependents.filter(
         d => claimed(d) && d.relationship !== "other" && d.relationship !== "sibling",
       ).length;
-      return { amount: paForgiveness(input, params, count) };
+      return paForgiveness(input, params, count);
     },
   },
   "pa-tax-forgiveness-relationships": {
@@ -264,10 +293,10 @@ export const incomeCredits: CreditRegistry = {
         if (keys.every(key => allowed.includes(key))) confirmed++;
         if (keys.some(key => allowed.includes(key))) possible++;
       }
-      const amount = paForgiveness(input, params, confirmed);
-      if (possible !== confirmed && paForgiveness(input, params, possible) !== amount)
+      const result = paForgiveness(input, params, confirmed);
+      if (possible !== confirmed && paForgiveness(input, params, possible).amount !== result.amount)
         throw new CoverageError("paDescendantRelationships", "Schedule SP needs the claimed descendant's relationship");
-      return { amount };
+      return result;
     },
   },
   "pa-working-pennsylvanians": {

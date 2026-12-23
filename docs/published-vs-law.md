@@ -26,6 +26,21 @@ For the [one-child head](verification/2026/us/p736-ok.md), $55,000 − $7,471 = 
 With zero EIC payments and no other income, the $50,000 limit allows two $40 exemptions.
 Including the reduction would deny $80 in both tenures.
 
+## Pennsylvania, 2026 — Schedule SP for a dependent
+
+**Open question, needs a user decision.** The engine follows the published guidance for now.
+
+[72 P.S. §7301(c.2)](https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1971/0/0002..HTM) defines a claimant as
+someone who is not another taxpayer's dependent under IRC §151. Read alone, it gives a dependent no forgiveness.
+[Schedule SP](verification/2026/sources/p4-ne-pa-forgiveness.txt) lets a dependent claim when the taxpayer who may
+claim them also qualifies. The Department's [PIT Guide][pa-guide] acknowledges the definition and relies on the
+legislative purpose in §304 for the exception.
+
+The two agree when that taxpayer doesn't qualify. When they do, a
+[student earning $8,000](verification/2026/us/p989-pa.md) pays $148 under the guidance and $246 under the definition.
+
+[pa-guide]: https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/papersonalincometaxguide/documents/pitguide_taxforgiveness.pdf
+
 ## New York City, 2026 — child and dependent care credit
 
 At $30,000 of federal adjusted gross income (AGI), the statutory city credit reaches zero. The
