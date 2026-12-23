@@ -297,12 +297,23 @@ test("PA preserves the four raw Philadelphia differences and requires the correc
     const run = required(runs.find(r => r.id === id));
     if (profile === "single" && tenure === "owner") {
       // A submitted PA worksheet must still carry each zero award even if
-      // someone removes both declarations used to identify a standalone check.
+      // someone removes both declarations used to identify a standalone check,
+      // or strips ptrr from coverage on a one-row table that keeps probes and
+      // other manifest declarations (#1104).
       const sheet = { ...required(tables.hand.get(id)), ptrr: "" };
       const undeclared: Evidence = { ...evidence, coverage: [], probes: [] };
+      const withoutPtrr: Evidence = {
+        ...evidence,
+        coverage: evidence.coverage
+          .map(locator => ({ ...locator, fields: locator.fields.filter(f => f !== "ptrr") }))
+          .filter(locator => locator.fields.length > 0),
+      };
+      assert.ok(withoutPtrr.coverage.length > 0 && withoutPtrr.probes.length > 0);
+      assert.ok(!withoutPtrr.coverage.some(locator => locator.fields.includes("ptrr")));
       for (const [hand, manifest] of [
         [new Map([[id, sheet]]), evidence],
         [new Map(tables.hand).set(id, sheet), undeclared],
+        [new Map([[id, sheet]]), withoutPtrr],
       ] as const) {
         const missing = scoreCase(sample, { ...tables, hand }, manifest);
         assert.ok(missing.lineFailures?.includes("ptrr"));
