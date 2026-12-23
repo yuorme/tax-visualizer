@@ -1,0 +1,7 @@
+{
+  "owners": [
+    { "interest": 33698, "lastHighWages": 474, "low": 20111.2, "high": 20127.2, "afterDrop": 20122.2, "blank": null },
+    { "interest": 33699, "lastHighWages": 424, "low": 20111.2, "high": 20126.2, "afterDrop": 20121.2, "blank": 20117.2 }
+  ],
+  "renter": { "blank": 10820, "ordinary": 10820, "deductible": 10819 }
+}
