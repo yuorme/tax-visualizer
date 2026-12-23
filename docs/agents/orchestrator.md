@@ -77,6 +77,8 @@ Reading results:
   jurisdiction, and assign it to a milestone. File the verdict's minor findings above $2 in one issue per pull
   request, in milestone "19 · Minor Errors (backlog)" with the `backlog` label. Limit each pull request to two
   review rounds. If a wrong value above $15 remains after round two, have it fixed and verify the delta.
+- If a fix adds a wrong result that `main` doesn't have, stop fixing that PR. Rebuild the sound part on `main` in a
+  smaller PR, or get a written design first ([M12](../retros/milestone-12-part-5.md)).
 - For orchestrator delta checks and test runs, plan the `checker` role (Astra low, Sol medium, Gemini Helium
   medium). Never use Claude Haiku. Have the checker replay the findings and report results. You decide approval.
 - Watch fix-round CI using `gh run watch <id> --exit-status` with `timeout` in background. Send failures to the coder.
@@ -94,6 +96,6 @@ PR, blockers and user actions briefly. Use I#N and PR#N in reports and plain #N 
 ## Running agents
 
 When one issue needs another's unmerged work, branch from that branch (stacked), open the pull request against it
-(GitHub retargets it to `main` when the parent merges), and name the stack parent in "Blocked by". Dispatch and review
-may run early, but hold a stacked child out of the merge queue (no `gh pr merge`, `--auto` or update-branch) until its
-parent has merged and the child targets `main`. See [Splitting collection](data-collector.md#splitting-collection).
+(GitHub retargets it to `main` when the parent merges), and name the stack parent in "Blocked by". Start the child only
+once the parent's current head is approved. Hold it out of the merge queue (no `gh pr merge`, `--auto` or
+update-branch) until its parent has merged and the child targets `main`. See [Splitting collection](data-collector.md#splitting-collection).

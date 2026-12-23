@@ -70,4 +70,5 @@ approve and list should-fix findings for the follow-up issue. The separate minor
   tenure changes. Entering a bill must not drop or double-count a credit. Test both entry orders.
 - For each published result affected by the change, verify reachability from `defaultUsScenario()` through
   questions the editor offers. Linked gaps remain acceptable in interim reviews under the criteria above.
-- After a second failed fix on the same field, the orchestrator orders a diagnosis or splits the field out.
+- Compare random edit sequences with `main`. Include edits made while another field is blank or rejected, refused
+  text typed key by key, and removal then re-entry ([M12](../retros/milestone-12-part-5.md)).
