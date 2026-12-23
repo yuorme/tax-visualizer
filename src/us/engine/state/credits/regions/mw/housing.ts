@@ -1,3 +1,4 @@
+import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
 import { attainedAge } from "../../../../../contracts/household.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
@@ -94,13 +95,23 @@ export const housingCredits: CreditRegistry = {
   "property-tax-fraction-nonrefundable": {
     order: 10,
     scope: "filing-unit",
-    calculate: ({ input }, { params }) => ({
-      amount:
-        input.quantities.tenure === "owner" &&
-        Math.round(federalLines(input).adjustedGrossIncome) <= byStatus(params, "maximum-agi", input.base.filingStatus)
-          ? Math.round(ownerTax(input) * number(params, "rate", "fraction"))
-          : 0,
-    }),
+    calculate: ({ input }, { params }) => {
+      if (
+        input.quantities.tenure !== "owner" ||
+        Math.round(federalLines(input).adjustedGrossIncome) > byStatus(params, "maximum-agi", input.base.filingStatus)
+      )
+        return { amount: 0 };
+      const rate = number(params, "rate", "fraction");
+      const eligible = Math.round(input.filingUnit.ilEligiblePropertyTax ?? Infinity);
+      // Schedule ICR is Illinois's first nonrefundable credit. The bill can change the
+      // applied amount by at most the smaller of the qualifying credit and the liability.
+      if (
+        input.jurisdictionInputs.annualOwnerTax.status === "missing" &&
+        Math.min(input.schedule.taxBeforeCredits, Math.round(eligible * rate)) <= materiality.annualTaxUsd
+      )
+        return { amount: 0 };
+      return { amount: Math.round(Math.min(ownerTax(input), eligible) * rate) };
+    },
   },
   "mi-homestead-circuit-breaker": {
     order: 120,

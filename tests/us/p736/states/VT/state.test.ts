@@ -192,17 +192,35 @@ test("VT eligible renter controls distinguish six months, zero rent and actual s
     assert.ok(credit);
     near(credit.amount, award, id);
     near(tax.netYearlyTax, beforeRent - award, id);
+    return { credit: credit.amount, net: tax.netYearlyTax };
   }
+  // 32 V.S.A. §6066(b), Act 169 §§8-9, 16, RCC-146: statewide hoh-child-care/renter ($34,529 RCC income).
+  // Before rent: -4428 fed - 2384 VT (400 - 1000 child - 1037 EITC - 747 care) + 2140.798 SS + 500.6705 Medicare
+  // + 37.9819 CCC + 486.705 sales + 96.803598 fed fuel + 165.113123 VT fuel = -3383.927879.
+  // Full 12-month population-weighted 14-county award = 1805.14175722.
+  // 5 months < 6-month minimum -> 0; 6 months -> 1805.14175722 * 6 / 12 = 902.57087861; $0 rent -> 0.
+  const careBeforeRent = -4428 - 2384 + 2140.798 + 500.6705 + 37.9819 + 486.705 + 96.803598 + 165.113123;
+  const fullCareAward = 1805.14175722;
   for (const [months, monthly, award] of [
     [5, 1338, 0],
-    [6, 1338, 902.57087861],
-    [12, 1338, 1805.14175722],
+    [6, 1338, (fullCareAward * 6) / 12],
+    [12, 1338, fullCareAward],
     [12, 0, 0],
   ]) {
-    check("hoh-child-care", months, monthly, false, award, -3383.92787905);
+    check("hoh-child-care", months, monthly, false, award, careBeforeRent);
   }
-  check("hoh-one-child", 12, 1338, true, 2007, 4675.86212095);
-  check("hoh-one-child", 6, 1338, true, 1003.5, 4675.86212095);
+  // Subsidized hoh-one-child/renter ($47,529 RCC income): 12.5% of actual annual tenant-paid rent, capped at $3,250,
+  // with no second month proration. Before rent: -399 fed + 589 VT (836 - 247 EITC) + 2946.798 SS
+  // + 689.1705 Medicare + 52.2819 CCC + 535.695 sales + 96.803598 fed fuel + 165.113123 VT fuel = 4675.862121.
+  // 12 * 1338 = 16056 -> 0.125 * 16056 = 2007 (vs 847.2098 unsubsidized, -1159.7902);
+  // 6 * 1338 = 8028 -> 0.125 * 8028 = 1003.5; 5 months -> 0; $0 rent -> 0.
+  const hohBeforeRent = -399 + 589 + 2946.798 + 689.1705 + 52.2819 + 535.695 + 96.803598 + 165.113123;
+  const sub12 = check("hoh-one-child", 12, 1338, true, 0.125 * 12 * 1338, hohBeforeRent);
+  const unsub12 = check("hoh-one-child", 12, 1338, false, 847.2098, hohBeforeRent);
+  near(sub12.net - unsub12.net, 847.2098 - 2007, "subsidy alternative");
+  check("hoh-one-child", 6, 1338, true, 0.125 * 6 * 1338, hohBeforeRent);
+  check("hoh-one-child", 5, 1338, true, 0, hohBeforeRent);
+  check("hoh-one-child", 12, 0, true, 0, hohBeforeRent);
 });
 
 test("VT prorates Addison's four-person rent and halves it for an unclaimed co-resident", () => {
@@ -217,16 +235,27 @@ test("VT prorates Addison's four-person rent and halves it for an unclaimed co-r
   assert.ok(county);
   params["county-schedule"] = [{ fields: county }];
   params["population-total"] = county.residents;
+  const addisonColumn = column;
   const profile = launch.profiles.find(p => p.id === "mfj-eitc-two-children");
   assert.ok(profile);
-  for (const shared of [false, true]) {
-    const scenario = profileScenario(profile, "renter", "US-VT");
+  const eitcProfile = profile;
+  // 32 V.S.A. §6066(b), RCC-146: Addison 4-person FMR = $2,117/mo; RCC income $28,000 - $7,471 = $20,529 <= $34,550
+  // ELI -> full 12-month award = 2117 * 12 * 0.125 = 3175.50 (below $3,250 cap).
+  // Before rent (at 4-person IRS sales cell 436 * 6.39 / 6 = 464.34):
+  // -10020.35 fed - 3780 VT (-1000 child - 2780 EITC) + 1272.798 SS + 297.6705 Medicare
+  // + 22.5819 CCC + 464.34 sales + 193.607196 fed fuel + 330.226246 VT fuel = -11219.126158.
+  // 10-month proration: 3175.50 * 10 / 12 = 2646.25 (3175.50 - 2646.25 = +529.25 vs unprorated).
+  // 12-month shared (1 unclaimed co-resident -> 50% share): 3175.50 / 2 = 1587.75 (+529.25 vs 3175.50 / 3 = 1058.50).
+  const fullAward = 2117 * 12 * 0.125;
+  const beforeRent = -10020.35 - 3780 + 1272.798 + 297.6705 + 22.5819 + 464.34 + 193.607196 + 330.226246;
+  function run(months: number, shared: boolean) {
+    const scenario = profileScenario(eitcProfile, "renter", "US-VT");
     // Hold spending at the four-person IRS cell. An extra resident otherwise changes the sales proxy too.
     scenario.household = {
       ...scenario.household,
       annualTaxableSpending: 436 / 0.06,
       monthlyQualifyingRent: 1800,
-      qualifyingRentMonths: shared ? 12 : 10,
+      qualifyingRentMonths: months,
     };
     scenario.housingSubsidyStatus = "unsubsidized";
     if (shared)
@@ -241,7 +270,7 @@ test("VT prorates Addison's four-person rent and halves it for an unclaimed co-r
       });
     const { tax, incomeTax }: HouseholdJurisdictionResult = calculateHousehold(scenario, {
       ...ctx.data,
-      jurisdictions: [column],
+      jurisdictions: [addisonColumn],
     }).results[0];
     assert.equal(tax.status, "complete");
     assert.equal(incomeTax.status, "complete");
@@ -249,8 +278,51 @@ test("VT prorates Addison's four-person rent and halves it for an unclaimed co-r
       c => c.programId === "vt-renter-credit",
     );
     assert.ok(credit);
-    const award = 3175.5 * (shared ? 0.5 : 10 / 12);
-    near(credit.amount, award, "Addison share");
-    near(tax.netYearlyTax, -11219.1261581 - award, "Addison return");
+    return { credit: credit.amount, net: tax.netYearlyTax };
   }
+  const full = run(12, false);
+  const partial = run(10, false);
+  const shared = run(12, true);
+  near(full.credit, fullAward, "Addison 12 months");
+  near(full.net, beforeRent - fullAward, "Addison 12-month return");
+  near(partial.credit, (fullAward * 10) / 12, "Addison 10 months");
+  near(partial.net, beforeRent - (fullAward * 10) / 12, "Addison 10-month return");
+  near(partial.net - full.net, 529.25, "Addison 10-month proration delta");
+  near(shared.credit, fullAward / 2, "Addison half share");
+  near(shared.net, beforeRent - fullAward / 2, "Addison shared return");
+  near(shared.credit - fullAward / 3, 529.25, "Addison half vs third share delta");
+});
+
+test("VT payroll withholding alternative removes the $486.78 employee CCC charge", () => {
+  // 32 V.S.A. §10553, GB-1326 pp. 2-3: employer may withhold up to 25% of 0.44% (= 0.11%) of §3401 wages,
+  // or pay the full 0.44% itself (0% employee withholding).
+  // mfj-high-itemizing/owner: ($280,000 - $7,471 KFF family §125) + $170,000 = $442,529 withholding wages.
+  // Max employee CCC: 442529 * 0.0011 = 486.7819; zero withholding: 0.
+  // Before CCC: sales 1378.11 + property 4980.7405 + fed fuel 193.607196 + VT fuel 330.226246
+  // + fed income 66392.0571 + SS 21979 + Medicare 6416.6705 + addl Medicare 1732.761 + VT income 26069
+  // = 129472.172542 (max withholding: 129958.954442).
+  const expectedCcc = (280_000 - 7_471 + 170_000) * 0.0011;
+  const beforeCcc = 1378.11 + 4980.7405 + 193.607196 + 330.226246 + 66392.0571 + 21979 + 6416.6705 + 1732.761 + 26069;
+  const profile = launch.profiles.find(p => p.id === "mfj-high-itemizing");
+  assert.ok(profile);
+  const scenario = profileScenario(profile, "owner", "US-VT");
+  const baseColumn = ctx.data.jurisdictions.find(j => j.jurisdiction === "US-VT");
+  assert.ok(baseColumn);
+  const zeroColumn = structuredClone(baseColumn);
+  assert.ok(zeroColumn.employeePayroll.status === "available");
+  const cccProgram = zeroColumn.employeePayroll.programs.find(p => p.id === "vt-child-care-contribution");
+  assert.ok(cccProgram && typeof cccProgram.params.rate === "object" && "value" in cccProgram.params.rate);
+  cccProgram.params.rate = { ...cccProgram.params.rate, value: 0 };
+  const maxResult = calculateHousehold(scenario, { ...ctx.data, jurisdictions: [baseColumn] }).results[0];
+  const zeroResult = calculateHousehold(scenario, { ...ctx.data, jurisdictions: [zeroColumn] }).results[0];
+  assert.equal(maxResult.tax.status, "complete");
+  assert.equal(zeroResult.tax.status, "complete");
+  const maxLine = maxResult.tax.lines.find(l => l.id === "vt-child-care-contribution");
+  const zeroLine = zeroResult.tax.lines.find(l => l.id === "vt-child-care-contribution");
+  assert.ok(maxLine && zeroLine);
+  near(maxLine.amount ?? NaN, expectedCcc, "VT max CCC line");
+  near(zeroLine.amount ?? NaN, 0, "VT zero CCC line");
+  near(maxResult.tax.netYearlyTax, beforeCcc + expectedCcc, "VT max CCC signed total");
+  near(zeroResult.tax.netYearlyTax, beforeCcc, "VT zero CCC signed total");
+  near(maxResult.tax.netYearlyTax - zeroResult.tax.netYearlyTax, expectedCcc, "VT CCC withholding delta");
 });
