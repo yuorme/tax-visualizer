@@ -98,4 +98,5 @@ PR, blockers and user actions briefly. Use I#N and PR#N in reports and plain #N 
 When one issue needs another's unmerged work, branch from that branch (stacked), open the pull request against it
 (GitHub retargets it to `main` when the parent merges), and name the stack parent in "Blocked by". Start the child only
 once the parent's current head is approved. Hold it out of the merge queue (no `gh pr merge`, `--auto` or
-update-branch) until its parent has merged and the child targets `main`. See [Splitting collection](data-collector.md#splitting-collection).
+update-branch) until its parent has merged and the child targets `main`.
+See [Splitting collection](data-collector.md#splitting-collection).
