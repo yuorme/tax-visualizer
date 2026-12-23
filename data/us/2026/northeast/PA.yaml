@@ -113,7 +113,6 @@ incomeTax:
           sources:
             - p4-ne-pa-forgiveness
             - p414-pa-40in
-            - p989-pa-poverty-law
           vintage: current guide
           basis: published
           estimated: false
@@ -193,8 +192,8 @@ incomeTax:
           dependent-child: Federal claimed minor/adult child under PA relationship/support criteria; no exemption for
             unrelated dependent adult.
           calculation: Reduce PA tax after other-jurisdiction credit by forgiveness percentage.100% up to full-income
-            limit; each250 or fraction above removes10 percentage points, floor zero. Another taxpayer's
-            section 151 dependent gets nothing (72 P.S. 7301(c.2)); see docs/published-vs-law.md.
+            limit; each250 or fraction above removes10 percentage points, floor zero. Claimed-as-dependent
+            taxpayer requires claimant eligible for forgiveness.
       - id: pa-working-pennsylvanians
         program: pa-working-pennsylvanians
         stage: state-credit
