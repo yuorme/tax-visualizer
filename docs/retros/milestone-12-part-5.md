@@ -32,9 +32,9 @@ uncached input, cache writes and output. An asterisk marks a minimum because the
   The fifth change split out child care but kept the same draft design, and the next review found three blockers.
 - **#1119 was built on #1115.** Its Maine and Illinois tax rules needed two small fixes. It still couldn't merge,
   had to absorb its parent's changes and was finally rebuilt on `main` as #1120.
-- **Random tests passed and missed the bugs.** #1115's last version matched `main` at 1,419 checkpoints and #1120
-  at 600 edits that left out the property fields. Reviewers then found six editor blockers by making an edit while another field was blank or rejected, or by
-  typing a value the form refuses.
+- **Random tests passed and missed the bugs.** #1115's last version matched `main` at 1,419 checkpoints and #1120 at
+  600 edits that left out the property fields. Reviewers then found six editor blockers by making an edit while
+  another field was blank or rejected, or by typing a value the form refuses.
 - **The remaining UI work had no current plan.** The December 2 plan covers the views but not how the form holds
   answers. The user asked for one before more form work starts.
 
@@ -55,9 +55,9 @@ The slowest by median was `e2e-features-4` (8m56s), across one run on each layou
 
 ## Process changes
 
-1. **Stop when a fix adds a new blocking result, or a second fix fails on one field.** Rebuild the sound part on `main`
-   in a smaller PR, or write a design first. This widens and replaces part 4's same-field rule. #1115 used 2,060,975 Codex tokens and merged
-   nothing. Stopping at its third rejected head would have avoided three more.
+1. **Stop when a fix adds a new blocking result, or a second fix fails on one field.** Rebuild the sound part on
+   `main` in a smaller PR, or write a design first. This widens and replaces part 4's same-field rule. #1115 used
+   2,060,975 Codex tokens and merged nothing. Stopping at its third rejected head would have avoided three more.
 2. **Don't stack on an unapproved PR.** Start a stacked child only after its parent's current head is approved.
    This replaces the rule that let dispatch and review run early. #1119 cost 675,315 Codex and 1,896,597 Opus tokens.
 3. **Make editor tests hostile.** Random edit sequences compared with `main` must include edits made while another
