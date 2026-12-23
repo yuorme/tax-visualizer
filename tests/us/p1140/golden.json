@@ -141,6 +141,29 @@
         "excluded": 1000,
         "award": 420
       }
+    },
+    {
+      "id": "the higher possible rating sets the bound for one open place",
+      "ages": [8, 5, 4],
+      "stars": 2,
+      "fees": [60, 0],
+      "lines": {
+        "count": 2,
+        "total": 60,
+        "basis": 60,
+        "excluded": 1000
+      }
+    },
+    {
+      "id": "small credit with an unconfirmed federal claim",
+      "income": 30000,
+      "fees": [100, 0],
+      "lines": {
+        "count": 2,
+        "total": 100,
+        "basis": 100,
+        "excluded": 1000
+      }
     }
   ],
   "complete": [
@@ -313,6 +336,42 @@
         "total": 1000,
         "basis": 1000,
         "excluded": 1000,
+        "award": 420
+      },
+      "care": 126,
+      "readiness": 0
+    },
+    {
+      "id": "claim-level exclusion with the child missing from the claim",
+      "claimExcluded": 1000,
+      "fees": [1000],
+      "lines": {
+        "total": 1000,
+        "basis": 1000,
+        "excluded": 1000
+      },
+      "care": 225,
+      "readiness": 0
+    },
+    {
+      "id": "listed child lived elsewhere",
+      "months": 6,
+      "fees": [1000, 0],
+      "lines": {
+        "total": 1000,
+        "basis": 1000,
+        "excluded": 1000
+      },
+      "care": 225,
+      "readiness": 0
+    },
+    {
+      "id": "award rounding does not imply an exclusion",
+      "income": 30000,
+      "fees": [1000, 0],
+      "lines": {
+        "count": 2,
+        "total": 1000,
         "award": 420
       },
       "care": 126,

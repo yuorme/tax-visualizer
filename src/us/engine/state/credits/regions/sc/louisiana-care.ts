@@ -196,7 +196,7 @@ function hasUnrecordedExclusion({ input, federalData }: CreditEnvironment, perso
   const unit = input.filingUnit;
   const lines = federalLines(input).additionalLines;
   if (!unit.dependentCare || unit.dependentCare.excludedDependentCareBenefits) return false;
-  if (input.federalCareSource === "household" || !hasForm2441Lines(lines)) return false;
+  if (!hasForm2441Lines(lines)) return false;
   if (lines.careExcludedBenefits !== undefined) return lines.careExcludedBenefits > 0;
   if (!worksheet) return false;
   const count = lines.careQualifyingPersons ?? persons;
