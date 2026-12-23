@@ -1,4 +1,4 @@
-import { attainedAge, federallyClaimable, type FilingUnit } from "../../contracts/household.ts";
+import { attainedAge, type FilingUnit, federallyClaimable } from "../../contracts/household.ts";
 import type { WorkerWageBases } from "../../contracts/stages.ts";
 import type { FederalData } from "../../data/schema.ts";
 import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";

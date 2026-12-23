@@ -1,0 +1,6 @@
+{
+  "single": { "wages": [20000], "roth": 1000, "saver": 0, "federal": 393, "state": 561, "county": 209, "annual": 2693 },
+  "joint": { "wages": [24000, 24000], "roth": [1000, 2000], "saver": 1000, "federal": 583, "annual": 6118 },
+  "blank": { "saver": 393, "federal": 0, "annual": 2300 },
+  "unknown": { "annual": null, "gap": "claimableAsDependent" }
+}
