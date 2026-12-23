@@ -1,3 +1,4 @@
+import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
 import {
   type FilingUnit,
   federallyClaimable,
@@ -27,8 +28,10 @@ import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { decimalProduct, decimalSum, totalIncomeWages } from "../../../../wage-arithmetic.ts";
 import { combineEvidence, trackEvidence } from "../../../credits/evidence.ts";
 import { section24Dependent } from "../../../credits/shared.ts";
+import { ohioClaimVariants } from "../../../mi-oh-claims.ts";
 import { federalLines, requireElection } from "../../shared.ts";
 import type { StateBaseFormula } from "../../types.ts";
+import { filedTax } from "../sc/filed.ts";
 import { base, income } from "./common.ts";
 import {
   indianHillBase,
@@ -191,7 +194,7 @@ function residentLines(
   return { magi, subtractions, exemptions };
 }
 
-export const ohioResident: StateBaseFormula = context => {
+const residentBase: StateBaseFormula = context => {
   const { input, program } = context;
   requireElection(input.elections.state, ["no-deduction"]);
   if (
@@ -243,6 +246,48 @@ export const ohioResident: StateBaseFormula = context => {
   return [
     base(context, number(program.params, "standard-deduction", "USD/year"), lines.exemptions, lines.subtractions),
   ];
+};
+
+// Filed federal lines and local payments are fixed. Ohio liability is
+// nonincreasing as more of the costs move above the worksheet floor.
+export const ohioResident: StateBaseFormula = context => {
+  const { input } = context;
+  const { filingUnit, workers, quantities, jurisdictionInputs } = input;
+  if (input.federalCareSource === "household" || filingUnit.ohMedicalPremiums) return residentBase(context);
+  const other = amount(quantities.annualUnreimbursedMedical, "annualUnreimbursedMedical");
+  const costs = decimalSum(
+    other,
+    ...workers.map(w => (w.healthPremiumTreatment === "after-tax" ? amount(w.healthPremium, "healthPremium") : 0)),
+  );
+  if (!costs) return residentBase(context);
+  const candidate = (full: boolean) => {
+    const ohMedicalPremiums = {
+      withoutMedicareOrEmployerPlan: full ? costs : 0,
+      longTermCare: 0,
+      includedInOtherMedical: full ? other : 0,
+    };
+    return { ...context, input: { ...input, filingUnit: { ...filingUnit, ohMedicalPremiums } } };
+  };
+  const ordinary = candidate(false);
+  const bases = residentBase(ordinary);
+  const full = candidate(true);
+  const deducted = residentBase(full);
+  let low = Infinity;
+  let ordinaryLow = Infinity;
+  let high = -Infinity;
+  for (const facts of ohioClaimVariants(filingUnit, jurisdictionInputs, quantities.tenure === "owner", "base")) {
+    const before = filedTax({ ...ordinary, input: { ...ordinary.input, jurisdictionInputs: facts } }, bases);
+    const after = filedTax({ ...full, input: { ...full.input, jurisdictionInputs: facts } }, deducted);
+    if (before - after > materiality.annualTaxUsd) return residentBase(context);
+    low = Math.min(low, after);
+    ordinaryLow = Math.min(ordinaryLow, before);
+    high = Math.max(high, before);
+  }
+  // When credits alone already require an answer, let the credit stage
+  // ask for it. Otherwise the split can still tip the combined range over.
+  if (high - ordinaryLow <= materiality.annualTaxUsd && high - low > materiality.annualTaxUsd)
+    return residentBase(context);
+  return bases;
 };
 
 export function ohioLocalReturn(

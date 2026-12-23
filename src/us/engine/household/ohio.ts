@@ -7,7 +7,7 @@ import { covered, group, number, program } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { ohioTaxablePension } from "../state/base/regions/mw/ohio-local.ts";
 import { section24Dependent } from "../state/credits/shared.ts";
-import { claimBounds } from "../state/mi-oh-claims.ts";
+import { ohioClaimVariants } from "../state/mi-oh-claims.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 
 type Result = Omit<HouseholdJurisdictionResult, "healthCost">;
@@ -33,12 +33,7 @@ function checkRange(max: number, price: (amount: number) => number | undefined) 
 // and bill alternative. A nested comparison would discard its other endpoint.
 function ohioClaims(scenario: UsScenario, inputs: JurisdictionInputs) {
   const unit = scenario.filingUnit;
-  const { common, changes } = claimBounds(unit, inputs, false, scenario.tenure === "owner", "household");
-  const variants = [common];
-  for (const { apply } of changes) {
-    const previous = variants.slice();
-    for (const change of apply) for (const facts of previous) variants.push(change(facts));
-  }
+  const variants = ohioClaimVariants(unit, inputs, scenario.tenure === "owner", "household");
   return variants.map(facts => ({
     facts,
     unit: {
@@ -167,9 +162,28 @@ export function priceOhioBounds(
             a.ohRetirementIncome === undefined &&
             !a.iaSurvivorPensions?.length,
         );
-  if (!birthday.size && !unconfirmed.length && !costs && !remainders.length && !payrollRange) return;
+  const unknownHistory =
+    !inputs.ordinaryPrivatePension &&
+    inputs.ohPriorRetirementBound === undefined &&
+    unit.ohPriorLumpSumRetirementCredit === undefined;
+  const unknownCarry = unit.ohPriorLumpSumRetirementCredit && unit.ohAnnualLumpSumCarryforward === undefined;
+  if (
+    !birthday.size &&
+    !unconfirmed.length &&
+    !costs &&
+    !remainders.length &&
+    !payrollRange &&
+    !unknownHistory &&
+    !unknownCarry
+  )
+    return;
   const range = payrollRange ?? ohioRange();
   let common: Result | undefined;
+  // A caller replaying filed lines must not inherit an internal trial answer.
+  const originalInputs = (result: Result) => ({
+    ...result,
+    inputs: { ...inputs, eligibleGeneralSalesTax: result.inputs.eligibleGeneralSalesTax },
+  });
 
   const pay = decimalSum(...birthday.values());
   // Only the number of additional exemptions and total post-birthday pay enter
@@ -189,29 +203,50 @@ export function priceOhioBounds(
           remaining = decimalSum(remaining, -part);
           return { ...a, ohAdultMunicipalWages: part };
         });
-        const history = choice.ohPriorLumpSumRetirementCredit;
-        const bar = (ohPriorLumpSumRetirementCredit: boolean | undefined) =>
-          price(
-            {
-              ...scenario,
-              filingUnit: { ...choice, adults, dependents, ohMedicalPremiums: split, ohPriorLumpSumRetirementCredit },
-            },
-            facts,
-          );
-        // An unanswered election history leaves every total open. Price the other facts with no prior election, so
-        // that a harmless one adds no gap of its own. An answer prices them again.
-        const result = bar(history ?? false);
+        const filingUnit = { ...choice, adults, dependents, ohMedicalPremiums: split };
+        const result = price({ ...scenario, filingUnit }, facts);
         if (result.tax.status !== "complete" || result.incomeTax.status !== "complete") return;
-        common ??= history === undefined ? bar(undefined) : result;
+        common ??= result;
         range.add(result);
         if (range.material) return;
+        // The maximum carry can push a Schedule A itemizer across a federal
+        // table row. The last dollar before that jump can save more overall.
+        if (facts.ohMaximumCarry) {
+          const maximum = result.incomeTax.value.stateTaxes[0].taxBeforeCredits;
+          if (
+            !checkRange(maximum, ohAnnualLumpSumCarryforward => {
+              const next = price({ ...scenario, filingUnit: { ...filingUnit, ohAnnualLumpSumCarryforward } }, facts);
+              if (next.tax.status !== "complete" || next.incomeTax.status !== "complete") return;
+              range.add(next);
+              if (!range.material) return next.incomeTax.value.federal.netIncomeTax;
+            })
+          )
+            return;
+        }
         return result.incomeTax.value.federal.netIncomeTax;
       };
       const ordinary = costs
         ? { withoutMedicareOrEmployerPlan: 0, longTermCare: 0, includedInOtherMedical: 0 }
         : unit.ohMedicalPremiums;
       if (birthday.size && trial(Math.round(pay / 2), ordinary) === undefined) return;
-      if (!checkRange(pay, wages => trial(wages, ordinary))) return;
+      if (!checkRange(pay, wages => trial(wages, ordinary))) {
+        // If the ordinary split already needs the election answer, keep the
+        // priced local lines and ask only for that answer. Recheck on entry.
+        if (range.material && facts.ohPriorRetirementBound && (unknownHistory || unknownCarry)) {
+          const election = price(
+            { ...scenario, filingUnit: { ...unit, ohMedicalPremiums: ordinary } },
+            { ...inputs, midwestClaimBound: true },
+          );
+          if (
+            election.incomeTax.status === "incomplete" &&
+            election.incomeTax.gaps.some(
+              g => g.path === "ohPriorLumpSumRetirementCredit" || g.path === "ohAnnualLumpSumCarryforward",
+            )
+          )
+            return originalInputs(election);
+        }
+        return;
+      }
       if (!costs || other.status !== "available") continue;
       // Lines 3 and 4 face the AGI floor. Lines 1 and 2 do not. Vary federal
       // eligibility independently, including an Ohio-only premium on line 1.
@@ -250,5 +285,5 @@ export function priceOhioBounds(
       line.assumption = [line.assumption, ...notes].filter(Boolean).join(" ");
     }
   }
-  return common;
+  return originalInputs(common);
 }

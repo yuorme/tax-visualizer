@@ -5,6 +5,27 @@ import { benefitStatements, minCombinedBox5, taxableBenefitTotal } from "../fede
 import { decimalSum } from "../wage-arithmetic.ts";
 import { smallBill, variation } from "./midwest-claims.ts";
 
+export const ohioHistoryQuestion = "Under Retirement, answer “Prior Ohio lump sum retirement credit” (#664)";
+export const ohioCarryQuestion =
+  "Under Retirement → Advanced, enter “Ohio annual retirement carryforward (USD)”, including zero (#664)";
+
+// Both the household and filed medical worksheets need every combination,
+// even if a credit alone would have been within tolerance.
+export function ohioClaimVariants(
+  unit: FilingUnit,
+  inputs: JurisdictionInputs,
+  owner: boolean,
+  stage: "household" | "base",
+) {
+  const { common, changes } = claimBounds(unit, inputs, false, owner, stage);
+  const variants = [common];
+  for (const { apply } of changes) {
+    const previous = variants.slice();
+    for (const change of apply) for (const facts of previous) variants.push(change(facts));
+  }
+  return variants;
+}
+
 // Both the Section 22 subtraction and the property worksheets use the same combined net benefits.
 // An entered taxable amount constrains Box 5, even if repayments were omitted on an old save.
 export function michiganNet(
@@ -55,22 +76,28 @@ export function claimBounds(
           }),
         );
       }
-      if (unit.ohPriorLumpSumRetirementCredit === undefined) {
-        common.ohPriorRetirementBound = false;
-        changes.push(
-          variation(
-            "ohPriorLumpSumRetirementCredit",
-            "Confirm the prior retirement election (#664)",
-            { ohPriorRetirementBound: true },
-            { ohPriorRetirementBound: true, ohMaximumCarry: true },
-          ),
-        );
-      }
+    }
+    // A working-age filer can have an earlier award too. Compare applied dollars
+    // after all credits, including the joint credit and the nonrefundable EITC.
+    if (
+      !inputs.ordinaryPrivatePension &&
+      inputs.ohPriorRetirementBound === undefined &&
+      unit.ohPriorLumpSumRetirementCredit === undefined
+    ) {
+      common.ohPriorRetirementBound = false;
+      changes.push(
+        variation(
+          "ohPriorLumpSumRetirementCredit",
+          ohioHistoryQuestion,
+          { ohPriorRetirementBound: true },
+          { ohPriorRetirementBound: true, ohMaximumCarry: true },
+        ),
+      );
     }
     if (unit.ohPriorLumpSumRetirementCredit && unit.ohAnnualLumpSumCarryforward === undefined) {
       common.ohPriorRetirementBound = true;
       changes.push(
-        variation("ohAnnualLumpSumCarryforward", "Enter the annual worksheet carryforward, including zero (#664)", {
+        variation("ohAnnualLumpSumCarryforward", ohioCarryQuestion, {
           ohMaximumCarry: true,
         }),
       );

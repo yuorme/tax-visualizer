@@ -10,7 +10,7 @@ import type {
 } from "../contracts/stages.ts";
 import type { Covered, Evidence, Jurisdiction, ResolvedInput } from "../contracts/values.ts";
 import type { FederalData, JurisdictionData, ProgramSet, UsYearData } from "../data/schema.ts";
-import { assumedSeniorResidence } from "../data/senior-residences.ts";
+import { assumedSeniorResidence, type ExampleScenario, ohioPublicationFacts } from "../data/senior-residences.ts";
 import { createHouseholdDefaultsResolver, resolveJurisdictionInputs } from "./defaults/resolve.ts";
 import { calculateDefaultTaxes } from "./defaults/taxes.ts";
 import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts";
@@ -548,8 +548,13 @@ function calculateBar(
 const resolveQuantities = createHouseholdDefaultsResolver(calculateWageBases);
 
 /** Resolve the home household once, then compare each supplied jurisdiction for the same tax year. */
-export function calculateHousehold(raw: UsScenario, data: UsYearData, options: HouseholdOptions = {}): HouseholdResult {
-  let scenario = parseScenario(raw);
+export function calculateHousehold(
+  raw: ExampleScenario,
+  data: UsYearData,
+  options: HouseholdOptions = {},
+): HouseholdResult {
+  let scenario: ExampleScenario = parseScenario(raw);
+  if (raw[ohioPublicationFacts]) scenario[ohioPublicationFacts] = raw[ohioPublicationFacts];
   const override = options.salesTaxOverride;
   const actual =
     override?.home === scenario.home && override.year === scenario.year ? override.eligibleGeneralSalesTax : undefined;

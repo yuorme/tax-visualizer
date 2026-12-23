@@ -2,6 +2,7 @@ import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { ohioExemptions, ohioFacts, ohioFederalUnit } from "../../../base/regions/mw/ohio.ts";
 import { ohioTaxablePension } from "../../../base/regions/mw/ohio-local.ts";
+import { ohioCarryQuestion, ohioHistoryQuestion } from "../../../mi-oh-claims.ts";
 import { nonrefundableCareMatch } from "../../form-2441-match.ts";
 import { CoverageError, number, requiredCredit, rows } from "../../shared.ts";
 import type { CreditInput, CreditRegistry } from "../../types.ts";
@@ -76,14 +77,10 @@ function retirementTiers(params: Fields) {
 // exchanges their own (D) carry for a capped (E) credit.
 function lumpAwards(unit: ReturnType<typeof creditFacts>, params: Fields, input: CreditInput) {
   if (unit.ohPriorLumpSumRetirementCredit === undefined)
-    throw new CoverageError("ohPriorLumpSumRetirementCredit", "Confirm line 3 election history (#664)");
+    throw new CoverageError("ohPriorLumpSumRetirementCredit", ohioHistoryQuestion);
   const { awardFor } = retirementTiers(params);
   const carry = unit.ohPriorLumpSumRetirementCredit ? unit.ohAnnualLumpSumCarryforward : 0;
-  if (carry === undefined)
-    throw new CoverageError(
-      "ohAnnualLumpSumCarryforward",
-      "Enter the original worksheet carryforward for the second election (#664)",
-    );
+  if (carry === undefined) throw new CoverageError("ohAnnualLumpSumCarryforward", ohioCarryQuestion);
   const claims = retirementRecipients(unit).map(a => {
     if (a.ohRetirementIncome === undefined || a.ohRetirementIncome > (a.annualQualifyingPension ?? 0))
       throw new CoverageError("ohRetirementIncome", "Enter the recipient's taxable retirement amount (#664)");
@@ -124,11 +121,14 @@ const annual: CreditRegistry = {
     calculate: ({ input }) => {
       const unit = creditFacts(input);
       if (unit.ohPriorLumpSumRetirementCredit === undefined && input.schedule.taxBeforeCredits > 0)
-        throw new CoverageError(
-          "ohPriorLumpSumRetirementCredit",
-          "Confirm prior retirement election history for the annual carryforward (#664)",
-        );
-      if (!unit.ohPriorLumpSumRetirementCredit || !input.schedule.taxBeforeCredits) return { amount: 0 };
+        throw new CoverageError("ohPriorLumpSumRetirementCredit", ohioHistoryQuestion);
+      if (!unit.ohPriorLumpSumRetirementCredit || !input.schedule.taxBeforeCredits)
+        return {
+          amount: 0,
+          ...(input.jurisdictionInputs.ohPriorRetirementBound === false && {
+            assumption: "Assumes no prior Ohio lump sum retirement credit.",
+          }),
+        };
       // Above the current election limit (D) still applies.
       const credits = input.data.incomeTax.credits;
       const current =
@@ -136,11 +136,13 @@ const annual: CreditRegistry = {
       if (current && retirementRecipients(unit).length && belowLimit(input, current.params))
         return { amount: lumpAwards(unit, current.params, input).retained };
       if (unit.ohAnnualLumpSumCarryforward === undefined)
-        throw new CoverageError(
-          "ohAnnualLumpSumCarryforward",
-          "Enter the annual worksheet carryforward, including zero (#664)",
-        );
-      return { amount: unit.ohAnnualLumpSumCarryforward };
+        throw new CoverageError("ohAnnualLumpSumCarryforward", ohioCarryQuestion);
+      return {
+        amount: unit.ohAnnualLumpSumCarryforward,
+        ...(input.filingUnit.ohAnnualLumpSumCarryforward === undefined && {
+          assumption: "Assumes zero annual Ohio retirement carryforward.",
+        }),
+      };
     },
   },
   "oh-retirement-income-v1": {
@@ -171,7 +173,7 @@ const annual: CreditRegistry = {
       );
       const award = awardFor(eligible);
       if (award && unit.ohPriorLumpSumRetirementCredit === undefined)
-        throw new CoverageError("ohPriorLumpSumRetirementCredit", "Enter the prior lump-sum retirement election");
+        throw new CoverageError("ohPriorLumpSumRetirementCredit", ohioHistoryQuestion);
       return { amount: award };
     },
   },
