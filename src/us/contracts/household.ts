@@ -449,6 +449,8 @@ export const filingUnitSchema = z
     riAdditionalIncome: nonnegativeSchema.optional(),
     riEligibleTax: nonnegativeSchema.optional(),
     riEligibleRent: nonnegativeSchema.optional(),
+    ilEligiblePropertyTax: nonnegativeSchema.optional(),
+    meEligiblePropertyTax: nonnegativeSchema.optional(),
     meDeferredTax: nonnegativeSchema.optional(),
     maEligiblePropertyTax: nonnegativeSchema.optional(),
     // Older saves recorded one service answer for the entire return.
@@ -1252,9 +1254,17 @@ export const comparisonBills = [
   ),
 ] as const satisfies readonly { state: Jurisdiction; key: string; name: string; hint: string }[];
 
-type ComparisonBillKey = (typeof comparisonBills)[number]["key"];
+// Saved comparisons can include the cash payments before the editor can collect
+// the corresponding qualifying amounts. Keep the form's list unchanged (#1113).
+const savedComparisonBills = [
+  ...comparisonBills,
+  comparisonKey("IL", "Illinois"),
+  comparisonKey("ME", "Maine"),
+] as const;
+
+type ComparisonBillKey = (typeof savedComparisonBills)[number]["key"];
 const optionalBill = moneyInCents.optional();
-const comparisonBillFields = Object.fromEntries(comparisonBills.map(({ key }) => [key, optionalBill])) as Record<
+const comparisonBillFields = Object.fromEntries(savedComparisonBills.map(({ key }) => [key, optionalBill])) as Record<
   ComparisonBillKey,
   typeof optionalBill
 >;
@@ -1300,7 +1310,7 @@ export const scenarioSchema = z
     seniorResidence: z.literal("launch-2026").optional(),
   })
   .superRefine((s, ctx) => {
-    for (const { state, key, name } of comparisonBills) {
+    for (const { state, key, name } of savedComparisonBills) {
       if (s[key] !== undefined && (s.home === state || s.tenure !== "owner"))
         ctx.addIssue({
           code: "custom",
@@ -1381,6 +1391,17 @@ export const scenarioSchema = z
 /** US views submit monetary entries in whole USD. The engine also accepts historical fractional-dollar fixtures. */
 export type UsScenario = z.infer<typeof scenarioSchema>;
 
+const qualifyingPayments = [
+  { state: "US-ME", key: "meEligiblePropertyTax" },
+  { state: "US-IL", key: "ilEligiblePropertyTax" },
+] as const;
+
+export function propertyBill(s: UsScenario, state: Jurisdiction) {
+  if (s.home === state) return s.homeOverrides?.annualPropertyBill;
+  const comparison = savedComparisonBills.find(b => b.state === state);
+  return comparison && s[comparison.key];
+}
+
 /** Keep confirmations tied to the original recipients when a filing adult is removed. */
 export function pruneDcDisabilityClaimants(s: UsScenario) {
   const o = s.homeOverrides;
@@ -1397,6 +1418,9 @@ export function parseScenario(raw: unknown): UsScenario {
   )
     delete scenario.filingUnit.caRenterEligible;
   pruneDcDisabilityClaimants(scenario);
+  for (const { state, key } of qualifyingPayments) {
+    if (scenario.tenure !== "owner" || propertyBill(scenario, state) === undefined) delete scenario.filingUnit[key];
+  }
   if (scenario.nhHomesteadRelief && scenario.homeOverrides?.nhHomesteadRelief) {
     delete scenario.homeOverrides.nhHomesteadRelief;
     if (Object.keys(scenario.homeOverrides).length === 2) delete scenario.homeOverrides;
@@ -1419,7 +1443,9 @@ export function changeHome(scenario: UsScenario, home: UsScenario["home"]): UsSc
   const valid = scenarioSchema.parse(scenario);
   if (valid.home === home) return valid;
   retainKansasReceipt(valid);
-  for (const { state, key } of comparisonBills) if (home === state) delete valid[key];
+  for (const { state, key } of qualifyingPayments)
+    if (home === state || valid.home === state) delete valid.filingUnit[key];
+  for (const { state, key } of savedComparisonBills) if (home === state) delete valid[key];
   const { homeOverrides: _discarded, ...rest } = valid;
   return scenarioSchema.parse({ ...rest, home });
 }

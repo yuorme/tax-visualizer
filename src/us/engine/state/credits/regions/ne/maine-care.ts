@@ -192,6 +192,12 @@ function childCredit(env: CreditEnvironment, params: Fields, refundable: boolean
   const lower = component(least.minimum);
   if (lower === component(most.maximum)) return { amount: lower };
   const missingFederal = leastFederal !== mostFederal;
+  const unresolvedEntitlement = {
+    path: missingFederal ? "dependentCare" : "me-child-dependent-care",
+    reason: missingFederal
+      ? `Enter the allowed Form 2441 credit for the Maine worksheet. See ${facts}.`
+      : `The Maine care credit before the tax limit is $${least.minimum} to $${most.maximum}. Enter the Star 5 provider expenses. See ${facts}.`,
+  };
   // With filed line 2(d) and a fixed federal award, only the provider split
   // varies. Measure the refund and usable offset together. Household returns
   // instead replay both deduction passes, including the federal SALT effect.
@@ -209,21 +215,15 @@ function childCredit(env: CreditEnvironment, params: Fields, refundable: boolean
     const available = Math.max(0, decimalSum(env.input.schedule.taxBeforeCredits, -adultOffset));
     const limit = decimalSum(cap, available);
     const spread = decimalSum(Math.min(most.maximum, limit), -Math.min(least.minimum, limit));
-    if (spread <= materiality.annualTaxUsd)
+    if (spread <= materiality.annualTaxUsd) {
+      if (spread) env.input.jurisdictionInputs.observeMaineCare?.(-spread, 0, unresolvedEntitlement);
       return {
         amount: lower,
         assumption: "Maine assumes regular care when the provider split cannot materially change yearly tax.",
       };
+    }
   }
-  return {
-    amount: lower,
-    unresolvedEntitlement: {
-      path: missingFederal ? "dependentCare" : "me-child-dependent-care",
-      reason: missingFederal
-        ? `Enter the allowed Form 2441 credit for the Maine worksheet. See ${facts}.`
-        : `The Maine care credit before the tax limit is $${least.minimum} to $${most.maximum}. Enter the Star 5 provider expenses. See ${facts}.`,
-    },
-  };
+  return { amount: lower, unresolvedEntitlement };
 }
 
 function unusedAdultExpenses(env: CreditEnvironment, params: Fields) {
