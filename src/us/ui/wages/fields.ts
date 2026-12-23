@@ -1,6 +1,6 @@
 import { $, must } from "../../../ui/dom.ts";
 import { type FilingUnit, filingUnitSchema } from "../../contracts/household.ts";
-import { syncDependentCareWithFilingUnit } from "../topics/care.ts";
+import { namedPersonIds, syncDependentCareWithFilingUnit } from "../topics/care.ts";
 
 type Adult = FilingUnit["adults"][number];
 type Dependent = FilingUnit["dependents"][number];
@@ -149,11 +149,6 @@ export function retireDependents(base: FilingUnit, retired: Set<string>) {
   const unit = { ...base, dependents: base.dependents.slice(0, count) };
   const removed = base.dependents.slice(count);
   for (const person of removed) retired.add(person.id);
-  if (unit.nmPitRc?.qualifyingCare) {
-    const qualifyingCare = { ...unit.nmPitRc.qualifyingCare };
-    for (const child of removed) delete qualifyingCare[child.id];
-    unit.nmPitRc = { ...unit.nmPitRc, qualifyingCare };
-  }
   syncDependentCareWithFilingUnit(base, unit);
   return unit;
 }
@@ -171,30 +166,36 @@ export function readFilingUnit(base: FilingUnit, retired: Set<string>) {
       return previous;
     }
   }
-  const filingStatus = filingUnitSchema.shape.filingStatus.parse($<HTMLSelectElement>("us-filing").value);
-  const count = readNumber("count", "a whole number of dependents");
-  const ids = new Set([...base.adults, ...base.dependents].map(p => p.id));
+  const selected = filingUnitSchema.shape.filingStatus.parse($<HTMLSelectElement>("us-filing").value);
+  // An invalid count leaves the current rows in the form.
+  const rows = $("us-dependents").children.length;
+  const count = read("count", "a whole number of dependents");
+  const ids = namedPersonIds(base);
   function newId(prefix: string, n: number) {
     while (ids.has(`${prefix}-${n}`) || retired.has(`${prefix}-${n}`)) n++;
     const id = `${prefix}-${n}`;
     ids.add(id);
     return id;
   }
-  const adults = Array.from({ length: filingStatus === "married-filing-jointly" ? 2 : 1 }, (_, i) => {
+  const adults: Adult[] = [];
+  const spouses = selected === "married-filing-jointly" ? 2 : 1;
+  for (let i = 0; i < spouses; i++) {
     const n = i + 1;
     const grossAnnualWages = read(`wages-${n}`, `annual wages for earner ${n}`, base.adults[i]?.grossAnnualWages);
     const age = read(`age-${n}`, `a whole-number age for earner ${n}`, base.adults[i]?.age);
-    if (grossAnnualWages === undefined || age === undefined) throw invalid;
-    return {
+    if (grossAnnualWages === undefined || age === undefined) break;
+    adults.push({
       ...base.adults[i],
       id: base.adults[i]?.id ?? newId("adult", n),
       grossAnnualWages,
       age,
       eligibleSsn: input(`ssn-${n}`).checked,
-    };
-  });
+    });
+  }
+  // A new spouse joins the household once complete. Until then the other entries keep the previous status.
+  const filingStatus = adults.length === spouses ? selected : base.filingStatus;
   const dependents: Dependent[] = [];
-  for (let i = 0; i < count; i++) {
+  for (let i = 0; i < (count ?? rows); i++) {
     const n = i + 1;
     const age = read(`dependent-age-${n}`, `a whole-number age for dependent ${n}`, base.dependents[i]?.age);
     const monthsInHome = read(
@@ -219,6 +220,8 @@ export function readFilingUnit(base: FilingUnit, retired: Set<string>) {
       otherDependentCreditEligible: input(`otherDependentCreditEligible-${n}`).checked,
     });
   }
+  // A link can name more dependents than the form shows. Keep them until the count is corrected.
+  if (count === undefined) dependents.push(...base.dependents.slice(rows));
   const unit = { ...base, filingStatus, adults, dependents };
   if (filingStatus !== base.filingStatus) delete unit.caRenterEligible;
   if (!adults.some(a => a.id === unit.defaultPremiumPayerId)) delete unit.defaultPremiumPayerId;

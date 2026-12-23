@@ -12,11 +12,20 @@ import {
   maxCarePersons,
   nextCarePerson,
   reassignCareDraftRow,
+  stageCareDraft,
   syncCareDraftRows,
 } from "./care.ts";
 import { type DcCare, dcCareChildren, dcCareTip, renderDcCareForms } from "./dc-care.ts";
 import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
-import { applyTopicPending, FieldError, fieldsFor, stageTopicEdit, type TopicField } from "./fields.ts";
+import {
+  applyTopicPending,
+  FieldError,
+  fieldsFor,
+  fileByChild,
+  numberByChild,
+  stageTopicEdit,
+  type TopicField,
+} from "./fields.ts";
 import css from "./topics.css" with { type: "text" };
 import { type TopicView, topicNames, viewSchema } from "./view.ts";
 
@@ -93,7 +102,9 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
   let nhDp8: TopicEstimate["nhDp8"];
   let federalLimits: FederalTopicLimits = {};
   let dcCareAgeLimit: number | undefined;
-  const pending = new Map<string, string>();
+  // Drafts hold only rejected or unfinished text, and each belongs to a person. `pending` is filed by child
+  // (fileByChild) and `carePending` rows by personId. The household always holds the last valid values.
+  let pending = new Map<string, string>();
   let carePending: CareDraft | null = null;
   let clearCareClaim = false;
   const container = $("us-topic-fields");
@@ -147,7 +158,10 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
       return;
     }
     if (field.id === "tenure") tenureDefault = !value;
-    update(stageTopicEdit(lastScenario, view, pending, field, value, federalLimits, meCare, nhDp8));
+    const numbered = numberByChild(lastScenario.filingUnit, pending);
+    const edited = stageTopicEdit(lastScenario, view, numbered, field, value, federalLimits, meCare, nhDp8);
+    pending = fileByChild(lastScenario.filingUnit, numbered);
+    update(edited);
   }
 
   function createRow(f: TopicField, editable: boolean) {
@@ -204,6 +218,33 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
     pending.delete("meStar5");
     carePending = draft;
     clearCareClaim = clear;
+  }
+
+  // Drafts follow the household here and nowhere else. Only this assignment replaces the household they describe,
+  // so a person who left can't return later as "Other qualifying person".
+  function follow(s: UsScenario) {
+    if (carePending)
+      carePending = {
+        ...carePending,
+        rows: syncCareDraftRows(lastScenario.filingUnit, s.filingUnit, carePending.rows),
+      };
+    // A Maine split describes everyone's bills, so a changed claim needs new limits from the worker.
+    const bills = ({ filingUnit }: UsScenario) => JSON.stringify([filingUnit.dependentCare, filingUnit.paScheduleDC]);
+    if (meCare && bills(lastScenario) !== bills(s)) {
+      pending.delete("meStar5");
+      waitingForCareLimits = true;
+    }
+    lastScenario = s;
+  }
+
+  // Completed Form 2441 entries join the household even if another control still blocks publishing.
+  function settleCare(s: UsScenario) {
+    if (!carePending || view.topic !== "Dependent care") return s;
+    const next = structuredClone(s);
+    const rejected = stageCareDraft(next.filingUnit, carePending, clearCareClaim);
+    clearCareClaim = false;
+    if (!rejected && !next.filingUnit.paScheduleDC) carePending = null;
+    return JSON.stringify(next) === JSON.stringify(s) ? s : next;
   }
 
   function currentCareDraft(s: UsScenario): CareDraft {
@@ -735,7 +776,7 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
       federalLimits = estimate.federalLimits;
       dcCareAgeLimit = estimate.dcCareAgeLimit;
     }
-    lastScenario = s;
+    follow(s);
     lastRegion = view.region;
     lastHome = s.home;
     lastEstimate = estimate;
@@ -772,7 +813,9 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
   function renderFields(parent: HTMLElement, fields: TopicField[], advanced: boolean, estimate?: TopicEstimate) {
     // Only incomplete or invalid text is still pending. Retire it when
     // its control disappears, including when a parent bill is cleared.
-    for (const id of pending.keys()) if (!fields.some(f => f.id === id)) pending.delete(id);
+    const { filingUnit } = lastScenario;
+    const text = new Map([...numberByChild(filingUnit, pending)].filter(([id]) => fields.some(f => f.id === id)));
+    pending = fileByChild(filingUnit, text);
     // Keep focused inputs mounted when another field appears, e.g. relief after the first digit of a bill.
     const rows = new Map(Array.from(parent.children, row => [(row as HTMLElement).dataset.binding, row]));
     const bindings = fields.map(f => {
@@ -806,10 +849,10 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
       qs<HTMLButtonElement>(row, ".linkbtn").hidden = !f.entered || !f.set || (editable && !!f.hideClear);
       if (el instanceof HTMLSelectElement) {
         el.options[0].text = f.emptyChoice ?? (f.entered || !f.effective ? "Use default" : `Default · ${f.effective}`);
-        el.value = pending.get(f.id) ?? f.entry;
+        el.value = text.get(f.id) ?? f.entry;
       } else if (el instanceof HTMLInputElement) {
         el.placeholder = f.effective;
-        if (typing !== f.id || document.activeElement !== el) el.value = pending.get(f.id) ?? f.entry;
+        if (typing !== f.id || document.activeElement !== el) el.value = text.get(f.id) ?? f.entry;
       } else {
         el.textContent = f.effective || f.entry || (estimate ? "Unavailable" : "Calculating…");
       }
@@ -831,10 +874,14 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
       nhDp8 = undefined;
       lastHome = undefined;
     },
+    /** Every household comes through here before it is checked, rendered or published. */
     sync(s: UsScenario) {
-      if (s === lastScenario && view.region === lastRegion) return;
+      const previous = lastScenario;
+      follow(s);
+      s = settleCare(s);
+      if (s === previous && view.region === lastRegion) return s;
       if (pending.size && view.topic === "Home")
-        for (const key of discardedBillFields(lastScenario, s)) pending.delete(key);
+        for (const key of discardedBillFields(previous, s)) pending.delete(key);
       if (lastHome !== s.home) {
         // These home overrides use the same control IDs at the next home.
         for (const id of [
@@ -850,6 +897,7 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
         for (const option of destination.options) option.disabled = option.value === s.home;
       }
       render(s);
+      return s;
     },
     read(s: UsScenario) {
       // A removed spouse's ID may be reused when switching back to joint filing.
@@ -861,22 +909,15 @@ export function topicEditor(root: HTMLElement, update: (edited?: UsScenario) => 
         if (!Object.keys(entries).length) delete s[key];
       }
       try {
-        if (view.topic === "Dependent care" && carePending !== null) {
-          // Apply federal changes before checking a newer provider split.
-          carePending = {
-            ...carePending,
-            rows: syncCareDraftRows(lastScenario.filingUnit, s.filingUnit, carePending.rows),
-          };
-          applyCareDraft(s.filingUnit, carePending, clearCareClaim);
-          waitingForCareLimits = !!meCare;
-        }
+        // Completed care entries are already in the household. This reports the rejected one.
+        if (view.topic === "Dependent care" && carePending) applyCareDraft(s.filingUnit, carePending);
         // Rebuild the field bindings against the new filing unit, including changed care recipients.
         if (pending.size)
           applyTopicPending(
             view.topic,
             s,
             view,
-            pending,
+            numberByChild(s.filingUnit, pending),
             tenureDefault,
             federalLimits,
             waitingForCareLimits ? undefined : meCare,

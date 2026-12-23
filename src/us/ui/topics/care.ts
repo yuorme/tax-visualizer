@@ -61,8 +61,22 @@ export function carePersonOptions(unit: FilingUnit, currentId: string): [string,
   return options;
 }
 
+/** Everyone the filing unit names. A claim can outlast its person, so a new person never takes one of these IDs. */
+export function namedPersonIds(unit: FilingUnit) {
+  return new Set([
+    ...[...unit.adults, ...unit.dependents].map(member => member.id),
+    ...(unit.dependentCare?.persons ?? []).map(person => person.personId),
+    ...Object.keys(unit.nmPitRc?.qualifyingCare ?? {}),
+    ...Object.keys(unit.nmPitRc?.custodialYearEndAges ?? {}),
+    ...Object.keys(unit.paDescendantRelationships ?? {}),
+    ...Object.keys(unit.maForm1?.people ?? {}),
+    ...(unit.maForm1?.filedCarePersonIds ?? []),
+    ...(unit.neForm7203CertifiedChildIds ?? []),
+  ]);
+}
+
 export function uniqueCarePersonId(unit: FilingUnit, used: ReadonlySet<string>) {
-  const taken = new Set([...unit.adults.map(a => a.id), ...unit.dependents.map(d => d.id), ...used]);
+  const taken = new Set([...namedPersonIds(unit), ...used]);
   let n = 1;
   while (taken.has(`care-person-${n}`)) n++;
   return `care-person-${n}`;
@@ -247,8 +261,30 @@ function personExpenseTotal(person: CarePerson): number {
     : person.netExpenses.reduce((sum, item) => sum + item.amountPaid, 0);
 }
 
+/** New Mexico statements and December ages leave with their child. An empty claim still records no other days. */
+function removeNmChildren(unit: FilingUnit, removed: ReadonlySet<string>) {
+  if (!unit.nmPitRc) return;
+  const nm = { ...unit.nmPitRc };
+  const { qualifyingCare, custodialYearEndAges } = nm;
+  function remaining<T>(entries: Record<string, T>) {
+    return Object.fromEntries(Object.entries(entries).filter(([id]) => !removed.has(id)));
+  }
+  if (qualifyingCare) nm.qualifyingCare = remaining(qualifyingCare);
+  if (custodialYearEndAges) nm.custodialYearEndAges = remaining(custodialYearEndAges);
+  unit.nmPitRc = nm;
+}
+
 export function applyCareDraft(unit: FilingUnit, draft: CareDraft, clearClaim = false) {
+  // Someone outside the household exists only through this claim.
+  const removeOthers = (kept: readonly CarePerson[]) => {
+    const others = (unit.dependentCare?.persons ?? []).filter(p => !memberById(unit, p.personId));
+    removeNmChildren(
+      unit,
+      new Set(others.map(p => p.personId).filter(id => !kept.some(person => person.personId === id))),
+    );
+  };
   if (clearClaim) {
+    removeOthers([]);
     delete unit.dependentCare;
     delete unit.paScheduleDC;
     delete unit.meCareProviderExpenses;
@@ -293,6 +329,7 @@ export function applyCareDraft(unit: FilingUnit, draft: CareDraft, clearClaim = 
   }
 
   const persons = parseCarePersons(unit, draft.rows);
+  removeOthers(persons);
   // The statement describes these particular bills, including who received care.
   const saved = unit.dependentCare?.persons ?? [];
   if (
@@ -316,6 +353,39 @@ export function applyCareDraft(unit: FilingUnit, draft: CareDraft, clearClaim = 
   }
 }
 
+/**
+ * Apply every completed entry. A rejected one keeps the same person's last valid value, and a new person waits
+ * until complete. Returns true while the draft still holds rejected text.
+ */
+export function stageCareDraft(unit: FilingUnit, draft: CareDraft, clearClaim = false) {
+  function valid(candidate: CareDraft) {
+    try {
+      applyCareDraft(structuredClone(unit), candidate, clearClaim);
+      return true;
+    } catch (error) {
+      if (error instanceof FieldError) return false;
+      throw error;
+    }
+  }
+  if (valid(draft)) {
+    applyCareDraft(unit, draft, clearClaim);
+    return false;
+  }
+  // An older claim is replaced as a whole. A person chosen twice does not say whose row was meant.
+  if (unit.paScheduleDC || new Set(draft.rows.map(row => row.personId)).size < draft.rows.length) return true;
+  const saved = careDraftFromScenario(unit);
+  const rows = draft.rows.flatMap(row => {
+    const { ageAtCare, netExpenses } = saved.rows.find(last => last.personId === row.personId) ?? row;
+    const complete = [row, { ...row, ageAtCare }, { ...row, netExpenses }, { ...row, ageAtCare, netExpenses }].find(
+      candidate => valid({ rows: [candidate], excludedBenefits: "" }),
+    );
+    return complete ? [complete] : [];
+  });
+  const { excludedBenefits } = valid({ ...draft, rows: [] }) ? draft : saved;
+  applyCareDraft(unit, { rows, excludedBenefits });
+  return true;
+}
+
 export function applyCareDrafts(unit: FilingUnit, rows: readonly CareDraftRow[], clearClaim = false) {
   const excluded = (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits;
   applyCareDraft(
@@ -328,13 +398,19 @@ export function applyCareDrafts(unit: FilingUnit, rows: readonly CareDraftRow[],
   );
 }
 
+function removedMemberIds(previous: FilingUnit, next: FilingUnit) {
+  const remaining = new Set([...next.adults, ...next.dependents].map(member => member.id));
+  return new Set(
+    [...previous.adults, ...previous.dependents].map(member => member.id).filter(id => !remaining.has(id)),
+  );
+}
+
 /** Keep saved dependent care entries valid when household members are removed or their year-end ages change. */
 export function syncDependentCareWithFilingUnit(previous: FilingUnit, next: FilingUnit) {
+  const removedIds = removedMemberIds(previous, next);
+  if (removedIds.size) removeNmChildren(next, removedIds);
   const care = next.dependentCare;
   if (!care) return;
-  const previousMemberIds = new Set([...previous.adults.map(a => a.id), ...previous.dependents.map(d => d.id)]);
-  const nextMemberIds = new Set([...next.adults.map(a => a.id), ...next.dependents.map(d => d.id)]);
-  const removedIds = new Set([...previousMemberIds].filter(id => !nextMemberIds.has(id)));
   const disallowedAdultIds = next.adults.length !== 2 ? new Set(next.adults.map(a => a.id)) : new Set<string>();
   const updatedPersons: CarePerson[] = [];
   for (const person of care.persons) {
@@ -373,9 +449,16 @@ export function syncCareDraftRows(
   next: FilingUnit,
   rows: readonly CareDraftRow[],
 ): CareDraftRow[] {
-  const previousMemberIds = new Set([...previous.adults.map(a => a.id), ...previous.dependents.map(d => d.id)]);
-  const nextMemberIds = new Set([...next.adults.map(a => a.id), ...next.dependents.map(d => d.id)]);
-  const removedIds = new Set([...previousMemberIds].filter(id => !nextMemberIds.has(id)));
+  const removedIds = removedMemberIds(previous, next);
   const disallowedAdultIds = next.adults.length !== 2 ? new Set(next.adults.map(a => a.id)) : new Set<string>();
-  return rows.filter(row => !removedIds.has(row.personId) && !disallowedAdultIds.has(row.personId));
+  return rows
+    .filter(row => !removedIds.has(row.personId) && !disallowedAdultIds.has(row.personId))
+    .map(row => {
+      const before = memberById(previous, row.personId)?.member.age ?? NaN;
+      const after = memberById(next, row.personId)?.member.age ?? NaN;
+      const age = Number(row.ageAtCare);
+      // The saved claim follows a corrected year-end age. A draft that agreed with the old one does too.
+      const agreed = row.ageAtCare !== "" && age <= before && age >= before - 1;
+      return agreed && (age > after || age < after - 1) ? { ...row, ageAtCare: String(after) } : row;
+    });
 }

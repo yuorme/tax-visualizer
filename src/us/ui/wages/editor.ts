@@ -32,7 +32,7 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
     <section class="us-card" id="us-region-chart" aria-labelledby="us-chart-title"></section>
     <section class="us-card"><div class="lbl-row"><h2>Wage household</h2>
     ${info("About US tax estimates", "Estimates assume full-year residence and work in your home jurisdiction and one covered private-sector job per earner.")}</div>
-    <form id="us-form" novalidate>
+    <form id="us-form" novalidate autocomplete="off">
     <div class="us-pair">${field("home", "Home jurisdiction", "<select CONTROL></select>")}
     ${field(
       "filing",
@@ -133,7 +133,6 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
         base = changeHome(base, selectedHome);
         delete topics.view.region;
       }
-      topics.sync(base);
       const homeRegion = regionOf(base.home);
       const selectedRegion = topics.view.region ?? homeRegion;
       chart.select(selectedRegion, base.year);
@@ -148,10 +147,10 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
         control.setAttribute("aria-describedby", origin.id);
         origin.textContent = control.value === "" ? "" : defaults.has(control.name) ? "Default" : "User-entered";
       }
-      base = { ...base, filingUnit: retireDependents(base.filingUnit, retired) };
-      const { unit, invalid } = readFilingUnit(base.filingUnit, retired);
-      // Save valid wage edits independently of any rejected topic text.
-      base = { ...base, filingUnit: unit };
+      const { unit, invalid } = readFilingUnit(retireDependents(base.filingUnit, retired), retired);
+      // Save valid wage edits independently of any rejected topic text. An unchanged household keeps that text.
+      if (JSON.stringify(unit) !== JSON.stringify(base.filingUnit)) base = { ...base, filingUnit: unit };
+      base = topics.sync(base);
       const scenario = structuredClone(base);
       topics.read(scenario);
       base = scenario;
