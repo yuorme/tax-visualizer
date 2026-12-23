@@ -1,6 +1,11 @@
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import { $, qs } from "../../../ui/dom.ts";
-import { comparisonBills, pruneDcDisabilityClaimants, type UsScenario } from "../../contracts/household.ts";
+import {
+  billDependents,
+  comparisonBills,
+  pruneDcDisabilityClaimants,
+  type UsScenario,
+} from "../../contracts/household.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import {
   applyCareDraft,
@@ -91,6 +96,9 @@ export function topicEditor(root: HTMLElement, update: () => void) {
   let federalLimits: FederalTopicLimits = {};
   let dcCareAgeLimit: number | undefined;
   const pending = new Map<string, string>();
+  // Amounts accepted while the current bill field has been in use, starting with the saved one.
+  let accepted: string[] = [];
+  let billEdited = false;
   let carePending: CareDraft | null = null;
   let dcCarePending: { id: string; care?: DcCare } | undefined;
   let clearCareClaim = false;
@@ -136,6 +144,54 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     document.getElementById(elementId)?.focus();
   }
 
+  function billField(state: UsScenario["home"]) {
+    return state === lastScenario.home ? "annualPropertyBill" : comparisonBills.find(b => b.state === state)?.key;
+  }
+
+  // Some answers only describe the bill they were entered with. Put edits to those bills and answers
+  // straight into the household, in order. A removal then stays final, and neither a blank field
+  // elsewhere nor a hidden chart can revive a retired answer or drop a newer one. Refused text stays
+  // pending, as in any other field.
+  function saveBillEdit(id: string, text: string) {
+    const answers = billDependents.filter(d => billField(d.state) === id);
+    const state = (answers[0] ?? billDependents.find(d => d.key === id))?.state;
+    if (!state || lastScenario.tenure !== "owner") return false;
+    const field = fieldsFor("Home", lastScenario, { ...view, destination: state }).find(f => f.id === id);
+    if (!field?.set) return false;
+    if (typing !== id) accepted = [field.entry];
+    typing = id;
+    const unit = { ...lastScenario.filingUnit };
+    try {
+      field.set(text);
+    } catch {
+      // Digits typed or deleted on the way to a refused amount were never an answer. Save the one before them.
+      const oneKey = (a: string, b: string) =>
+        Math.abs(a.length - b.length) === 1 && (a.startsWith(b) || b.startsWith(a));
+      const last = accepted.findLastIndex((amount, i) => !i || !amount || !oneKey(accepted[i + 1] ?? text, amount));
+      if (last === accepted.length - 1) return false;
+      accepted.length = last + 1;
+      field.set(accepted[last]);
+      if (answers.length) Object.assign(lastScenario.filingUnit, unit);
+      pending.delete(id);
+      update();
+      return false;
+    }
+    accepted.push(text);
+    pending.delete(id);
+    billEdited = true;
+    if (!text && answers.length) {
+      // Answers given against the estimate stay when the user backs out of adding a bill.
+      if (!accepted[0]) Object.assign(lastScenario.filingUnit, unit);
+      else
+        for (const { key } of answers) {
+          pending.delete(key);
+          const el = document.getElementById(`us-topic-${key}`);
+          if (el instanceof HTMLInputElement) el.value = "";
+        }
+    }
+    return true;
+  }
+
   function recordEdit(id: string, value: string) {
     if (id.startsWith("orWbfMethod-")) pending.delete(id.replace("orWbfMethod-", "orWbfHours-"));
     if (id.startsWith("ndPensionExclusions-")) {
@@ -145,7 +201,13 @@ export function topicEditor(root: HTMLElement, update: () => void) {
         if (key.startsWith("ndPension-") && key.endsWith(`-${recipient}`)) pending.delete(key);
       }
     }
+    if (saveBillEdit(id, value)) return;
     pending.set(id, value);
+    if (id === "tenure" && value === "renter")
+      for (const { state, key } of billDependents) {
+        saveBillEdit(billField(state) ?? "", "");
+        saveBillEdit(key, "");
+      }
   }
 
   function createRow(f: TopicField, editable: boolean) {
@@ -207,7 +269,8 @@ export function topicEditor(root: HTMLElement, update: () => void) {
         if (typing === f.id) {
           typing = "";
           queueMicrotask(() => {
-            if (!pending.size && carePending === null && lastScenario) render(lastScenario, lastEstimate);
+            if (!pending.size && !billEdited && carePending === null && lastScenario)
+              render(lastScenario, lastEstimate);
           });
         }
       };
@@ -853,6 +916,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       view = viewSchema.parse(saved ?? {});
       tenureDefault = seededTenure;
       pending.clear();
+      billEdited = false;
       carePending = null;
       dcCarePending = undefined;
       clearCareClaim = false;
@@ -866,6 +930,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     setHome(s: UsScenario) {
       if (lastHome === s.home) return;
       if (lastHome) {
+        for (const { state, key } of billDependents) if (state === lastHome || state === s.home) pending.delete(key);
         for (const id of [
           "dcClaimant",
           "dcEligible",
@@ -895,6 +960,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
           "paCityIncomeTaxPercentOfGross",
         ])
           pending.delete(id);
+        billEdited = false;
         typing = "";
       }
       if (view.destination === s.home) view.destination = lastHome;
@@ -972,6 +1038,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     accept(s: UsScenario) {
       if (pending.has("tenure")) tenureDefault = !pending.get("tenure");
       pending.clear();
+      billEdited = false;
       const keepUncommittedLegacy = Boolean(
         s.filingUnit.paScheduleDC &&
           carePending?.legacyPending &&
@@ -985,7 +1052,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     },
     setInvalid(invalid: boolean) {
       // Keep an invalid topic control reachable until it is corrected or its override is cleared.
-      const dirty = pending.size > 0 || carePending !== null || clearCareClaim;
+      const dirty = pending.size > 0 || billEdited || carePending !== null || clearCareClaim;
       picker.disabled = level.disabled = units.disabled = destination.disabled = invalid && dirty;
     },
     render,

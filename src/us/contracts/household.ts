@@ -449,6 +449,8 @@ export const filingUnitSchema = z
     riAdditionalIncome: nonnegativeSchema.optional(),
     riEligibleTax: nonnegativeSchema.optional(),
     riEligibleRent: nonnegativeSchema.optional(),
+    ilEligiblePropertyTax: nonnegativeSchema.optional(),
+    meEligiblePropertyTax: nonnegativeSchema.optional(),
     meDeferredTax: nonnegativeSchema.optional(),
     maEligiblePropertyTax: nonnegativeSchema.optional(),
     // Older saves recorded one service answer for the entire return.
@@ -1239,10 +1241,22 @@ export const comparisonBills = [
   finalBill("VA", "Virginia", "local age or disability relief. Exclude amounts deferred to a later year"),
   finalBill("WA", "Washington", "any frozen assessment and senior or disability levy exemptions"),
   paidBill(
+    "IL",
+    "Illinois",
+    "Schedule ICR credit",
+    "property tax paid this year after homestead exemptions and any senior assessment freeze, usually the prior year’s levy. Include qualifying back taxes. If you sold the home, include your prorated current-year tax paid at closing. If you bought it, exclude tax the seller reimbursed you at closing. Exclude unpaid installments, interest, penalties and fees. Enter the eligible Schedule ICR share separately if it differs.",
+  ),
+  paidBill(
     "MA",
     "Massachusetts",
     "Circuit Breaker credit",
     "real estate tax paid this calendar year after local exemptions, abatements and senior work credits. Enter qualifying water and sewer charges separately. Use Schedule CB eligible tax for any further adjustments.",
+  ),
+  paidBill(
+    "ME",
+    "Maine",
+    "Property Tax Fairness Credit",
+    "the full property tax you paid this year after exemptions. Exclude deferred tax paid by Maine. Enter any smaller qualifying share and eligible deferral separately for PTFC.",
   ),
   paidBill(
     "RI",
@@ -1381,6 +1395,26 @@ export const scenarioSchema = z
 /** US views submit monetary entries in whole USD. The engine also accepts historical fractional-dollar fixtures. */
 export type UsScenario = z.infer<typeof scenarioSchema>;
 
+// These answers describe one owner's bill, even when the form also accepts an
+// adjustment to an estimated bill. Moving either end of a comparison retires it.
+export const billDependents = [
+  { state: "US-MA", key: "maEligiblePropertyTax", allowsEstimate: true },
+  { state: "US-RI", key: "riEligibleTax", allowsEstimate: true },
+  { state: "US-ME", key: "meDeferredTax", allowsEstimate: true },
+  { state: "US-ME", key: "meEligiblePropertyTax", allowsEstimate: false },
+  { state: "US-IL", key: "ilEligiblePropertyTax", allowsEstimate: false },
+] as const;
+
+export function clearBillDependents(s: UsScenario, ...states: Jurisdiction[]) {
+  for (const { state, key } of billDependents) if (!states.length || states.includes(state)) delete s.filingUnit[key];
+}
+
+export function propertyBill(s: UsScenario, state: Jurisdiction) {
+  if (s.home === state) return s.homeOverrides?.annualPropertyBill;
+  const comparison = comparisonBills.find(b => b.state === state);
+  return comparison && s[comparison.key];
+}
+
 /** Keep confirmations tied to the original recipients when a filing adult is removed. */
 export function pruneDcDisabilityClaimants(s: UsScenario) {
   const o = s.homeOverrides;
@@ -1397,6 +1431,10 @@ export function parseScenario(raw: unknown): UsScenario {
   )
     delete scenario.filingUnit.caRenterEligible;
   pruneDcDisabilityClaimants(scenario);
+  for (const { state, key, allowsEstimate } of billDependents) {
+    if (!allowsEstimate && (scenario.tenure !== "owner" || propertyBill(scenario, state) === undefined))
+      delete scenario.filingUnit[key];
+  }
   if (scenario.nhHomesteadRelief && scenario.homeOverrides?.nhHomesteadRelief) {
     delete scenario.homeOverrides.nhHomesteadRelief;
     if (Object.keys(scenario.homeOverrides).length === 2) delete scenario.homeOverrides;
@@ -1419,6 +1457,7 @@ export function changeHome(scenario: UsScenario, home: UsScenario["home"]): UsSc
   const valid = scenarioSchema.parse(scenario);
   if (valid.home === home) return valid;
   retainKansasReceipt(valid);
+  clearBillDependents(valid, valid.home, home);
   for (const { state, key } of comparisonBills) if (home === state) delete valid[key];
   const { homeOverrides: _discarded, ...rest } = valid;
   return scenarioSchema.parse({ ...rest, home });

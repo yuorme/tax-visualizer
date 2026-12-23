@@ -118,7 +118,8 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
       const draft = { scenario, defaults: seeded, ...(hasView && { view: structuredClone(view) }) };
       const hash = wageHash(draft);
       base = scenario;
-      commit(draft, hash);
+      // The topic editor changes its own copy while a form is incomplete.
+      commit(structuredClone(draft), hash);
       topics.setInvalid(false);
       topics.accept(scenario);
       copy.disabled = false;

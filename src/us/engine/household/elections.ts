@@ -47,6 +47,7 @@ import { careElectionOutcome, isSouthCentralCareGap } from "../state/credits/reg
 import { calculateFederalSubtraction } from "../state/federal-deduction/index.ts";
 import { apportionLocalIncomeTax } from "../state/local-income.ts";
 import { invariantAcrossNdPensionClassifications, ndPensionClassification } from "../state/north-dakota-pension.ts";
+import { recordMaineCareRange } from "../state/northeast.ts";
 import { calculateStateSchedule } from "../state/schedules/index.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import { splitSchedule } from "./dc-schedule.ts";
@@ -944,7 +945,15 @@ function priceElection(inputs: Inputs, recordMinimum?: (score: number) => void):
       high = Math.max(high, priced.winner.score);
       if (decimalSum(high, -low) > materiality.annualTaxUsd) return { status: "incomplete", gaps };
     }
-    if (regular) return { status: "complete", value: regular };
+    if (regular) {
+      recordMaineCareRange(
+        inputs.jurisdictionInputs,
+        decimalSum(low, -regular.score),
+        decimalSum(high, -regular.score),
+        gaps[0],
+      );
+      return { status: "complete", value: regular };
+    }
   }
   if (
     gaps.length &&
