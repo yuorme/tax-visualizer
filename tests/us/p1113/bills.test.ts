@@ -55,7 +55,7 @@ for (const [home, wages, bill, answers, key, value, before, after] of [
     }
     edit(s, { annualPropertyBill: String(bill), [key]: String(value) });
     assert.equal(total(), before);
-    edit(s, { annualPropertyBill: "", [key]: "invalid" });
+    edit(s, { annualPropertyBill: "" });
     edit(s, { annualPropertyBill: String(bill) });
     assert.equal(total(), after);
   });
@@ -126,8 +126,9 @@ for (const [state, key, comparison, otherKey, otherBill] of [
         return s;
       }
       const offered = (s: UsScenario) => fieldsFor("Home", s, view).find(f => f.id === key);
+      // The editor puts each edit into the household before the next one.
       function apply(s: UsScenario, ...entries: [string, string][]) {
-        applyTopicPending("Home", s, view, new Map(entries));
+        for (const entry of entries) applyTopicPending("Home", s, view, new Map([entry]));
       }
       test(`${key} shows the current bill without saving a default (${where})`, () => {
         const s = start();
@@ -149,37 +150,28 @@ for (const [state, key, comparison, otherKey, otherBill] of [
         assert.equal(offered(s), undefined);
         apply(s, [key, "2300"]);
         assert.equal(s.filingUnit[key], undefined);
-        for (const entries of [
-          [
-            [bill, "3300"],
-            [key, "2300"],
-          ],
-          [
-            [key, "2300"],
-            [bill, "3300"],
-          ],
-        ] as [string, string][][]) {
-          const t = start();
-          apply(t, ...entries);
-          assert.equal(reload(t).filingUnit[key], 2300);
-          for (const amount of ["0", "3", "3400"]) {
-            apply(t, [bill, amount]);
-            assert.equal(offered(t)?.entry, "2300");
-            assert.equal(reload(t).filingUnit[key], 2300);
-          }
-          apply(t, [key, "0"]);
-          assert.equal(reload(t).filingUnit[key], 0);
-          apply(t, [key, ""]);
-          assert.equal(reload(t).filingUnit[key], undefined);
-          assert.equal(reload(t).filingUnit[otherKey], 800);
+        apply(s, [bill, "3300"], [key, "2300"]);
+        assert.equal(reload(s).filingUnit[key], 2300);
+        for (const amount of ["0", "3", "3400"]) {
+          apply(s, [bill, amount]);
+          assert.equal(offered(s)?.entry, "2300");
+          assert.equal(reload(s).filingUnit[key], 2300);
         }
+        apply(s, [key, "0"]);
+        assert.equal(reload(s).filingUnit[key], 0);
+        apply(s, [key, ""]);
+        assert.equal(reload(s).filingUnit[key], undefined);
+        assert.equal(reload(s).filingUnit[otherKey], 800);
       });
 
       for (const transition of ["clear", "move", "rent"] as const) {
         test(`${key} expires on ${transition} (${where})`, () => {
           let s = start();
           apply(s, [bill, "3300"], [key, "2200"]);
-          if (transition === "clear") apply(s, [key, "invalid"], [bill, ""]);
+          if (transition === "clear") {
+            assert.throws(() => apply(s, [key, "invalid"]), /nonnegative/);
+            apply(s, [bill, ""]);
+          }
           if (transition === "rent") apply(s, [key, "2300"], ["tenure", "renter"]);
           if (transition === "move") s = changeHome(s, home === state ? "US-NV" : state);
           // Check before returning. Coming back must not be what removes it.
@@ -222,7 +214,8 @@ test("a Maine comparison bill retires its deferral with the qualifying payment",
     applyTopicPending("Home", s, northeast, new Map(Object.entries(values)));
   // The deferral also applies to the estimated bill, so it can come first.
   apply({ meDeferredTax: "100" });
-  apply({ meComparisonPropertyBill: "3300", meEligiblePropertyTax: "2300" });
+  apply({ meComparisonPropertyBill: "3300" });
+  apply({ meEligiblePropertyTax: "2300" });
   assert.equal(reload(s).filingUnit.meDeferredTax, 100);
   apply({ meComparisonPropertyBill: "" });
   assert.equal(s.filingUnit.meDeferredTax, undefined);

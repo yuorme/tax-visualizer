@@ -1,7 +1,6 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { displayDistance, displayEfficiency, metricDistance, metricEfficiency } from "../../../ui/driving-units.ts";
 import {
-  billDependents,
   clearBillDependents,
   clearSouthAtlanticPension,
   comparisonBills,
@@ -3660,37 +3659,6 @@ export function fieldsFor(
   return fields;
 }
 
-// A bill and its adjustments can be in the same submission, in either order.
-// Bind just these amounts again after tenure and the visible bills have been read.
-// A region switch may have hidden their controls while another field was invalid.
-function applyBillAdjustments(s: UsScenario, view: TopicView, pending: ReadonlyMap<string, string>) {
-  if (s.tenure !== "owner") return;
-  for (const { state, key: comparison } of comparisonBills) {
-    const children = billDependents.filter(child => child.state === state);
-    if (!children.length) continue;
-    const parent = s.home === state ? "annualPropertyBill" : comparison;
-    const hidden = !showsState(s.home, view, state);
-    const edited = children.filter(child => pending.has(child.key));
-    if (!(hidden && pending.has(parent)) && !edited.length) continue;
-    const bindings = () => fieldsFor("Home", s, { ...view, destination: state });
-    function apply(fields: TopicField[], id: string) {
-      const raw = pending.get(id);
-      if (raw === undefined) return;
-      try {
-        fields.find(f => f.id === id)?.set?.(raw);
-      } catch (error) {
-        // As elsewhere, an unfinished entry on a hidden chart is discarded.
-        if (hidden) return;
-        throw new FieldError(id, error instanceof Error ? error.message : "Check the property tax entry.");
-      }
-    }
-    if (hidden && pending.has(parent)) apply(bindings(), parent);
-    if (pending.get(parent) === "" || !edited.length) continue;
-    const fields = bindings();
-    for (const child of edited) apply(fields, child.key);
-  }
-}
-
 export function applyTopicPending(
   topic: Topic,
   s: UsScenario,
@@ -3732,7 +3700,6 @@ export function applyTopicPending(
     }
     const text = pending.get(field.id);
     if (text === undefined) continue;
-    if (topic === "Home" && billDependents.some(child => child.key === field.id)) continue;
     // Switching tenure can hide an owner field while its invalid entry is still pending.
     if (
       s.tenure === "renter" &&
@@ -3775,7 +3742,6 @@ export function applyTopicPending(
       throw new FieldError(field.id, error instanceof Error ? error.message : "Check the household entries.");
     }
   }
-  if (topic === "Home" && pending.size) applyBillAdjustments(s, view, pending);
   if (
     topic === "Home" &&
     s.homeOverrides?.dcScheduleH &&

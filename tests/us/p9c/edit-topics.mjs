@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 import { chromium } from "playwright";
 import { tsImport } from "tsx/esm/api";
 import { topicContextsFor } from "../../../scripts/e2e-shards.ts";
@@ -1578,6 +1579,360 @@ async function compareUnrelatedEdits(page, baseline, html) {
   console.log(`Matched main after ${edits} non-property edits (seed 1113).`);
 }
 
+// Property bills and the answers tied to them, edited while other fields are blank or refused (#1113).
+// Pass a page holding an independent build of main to compare every other answer, message and total with it.
+const answers = {
+  maEligiblePropertyTax: "MA",
+  riEligibleTax: "RI",
+  meDeferredTax: "ME",
+  meEligiblePropertyTax: "ME",
+  ilEligiblePropertyTax: "IL",
+};
+const states = ["MA", "RI", "ME", "IL"];
+// Main has no such fields.
+const added = [
+  "meComparisonPropertyBill",
+  "ilComparisonPropertyBill",
+  "meEligiblePropertyTax",
+  "ilEligiblePropertyTax",
+];
+const comparison = state => `${state.toLowerCase()}ComparisonPropertyBill`;
+const billField = (state, home) => (home === `US-${state}` ? "annualPropertyBill" : comparison(state));
+const copy = value => JSON.parse(JSON.stringify(value));
+
+function billHousehold(home, wages, unit = {}, bill = undefined) {
+  const local = states.includes(home.slice(3));
+  return {
+    home,
+    residenceAndWork: "full-year-same-jurisdiction",
+    employment: "ordinary-covered-private-sector",
+    tenure: "owner",
+    household: { annualTaxableSpending: 0, annualMiles: 0 },
+    ...(bill && local && { homeOverrides: { home, year: 2026, annualPropertyBill: bill } }),
+    filingUnit: {
+      filingStatus: "single",
+      eligibleForFilingStatus: true,
+      adults: [
+        {
+          id: "adult-1",
+          age: 70,
+          eligibleSsn: true,
+          grossAnnualWages: wages,
+          annualHealthPremium: 0,
+          traditional401kAnnual: 0,
+        },
+      ],
+      dependents: [],
+      maAdditionalIncome: 10700,
+      maAssessedValue: 300000,
+      maWaterSewer: 0,
+      riPropertyClaim: "eligible",
+      riAdditionalIncome: 10000,
+      riAdditionalMember: false,
+      meDisabledVeteran: false,
+      ...unit,
+    },
+  };
+}
+
+// Press real keys. A refused amount such as 2,500 passes through 2, which is an answer by itself.
+async function typeKeys(page, id, text) {
+  await page.locator(`#us-topic-${id}`).focus();
+  await page.keyboard.press("ControlOrMeta+A");
+  if (text) await page.keyboard.typeKeys(text);
+  else await page.keyboard.press("Delete");
+}
+async function openBills(page, file, scenario, region) {
+  const topics = { topic: "Home", advanced: ["Home"], units: "us", region };
+  const query = {
+    s: "1",
+    country: "US",
+    year: "2026",
+    draft: JSON.stringify(scenario),
+    topics: JSON.stringify(topics),
+  };
+  await page.goto("about:blank");
+  await page.goto(`${file}#${new URLSearchParams(query)}`);
+  await page.locator("#us-estimate .us-total").waitFor();
+}
+const showRegion = (page, id) => page.locator(`#us-region-chart input[value="${id}"]`).evaluate(el => el.click());
+async function readPage(page) {
+  await page.waitForFunction(
+    () =>
+      document.querySelector("#copy-link").disabled ||
+      !document.querySelector("#us-estimate").textContent.includes("Calculating"),
+  );
+  const { link, ...seen } = await page.evaluate(() => ({
+    link: new URLSearchParams(location.hash.slice(1)).get("draft"),
+    saved: JSON.parse(localStorage.getItem("taxcmp-us")).scenario,
+    blocked: document.querySelector("#copy-link").disabled,
+    locked: document.querySelector("#us-destination").disabled,
+    invalid: Array.from(document.querySelectorAll("[aria-invalid=true]"), el => el.id.replace("us-topic-", "")),
+    totals: Array.from(document.querySelectorAll(".us-total"), el => el.textContent),
+    chart: Array.from(document.querySelectorAll("#us-region-plot button"), el => el.getAttribute("aria-label")),
+  }));
+  const { country, year, ...draft } = seen.saved;
+  assert.deepEqual(JSON.parse(link), draft, "the link matches device storage");
+  return seen;
+}
+
+/** The reviewed sequences, with totals worked in p1113.md. */
+async function reviewedBillEdits(page, file) {
+  const bar = async (code, amount) => {
+    await readPage(page);
+    const label = await page.locator(`#us-region-plot [aria-label^="${code} ·"]`).getAttribute("aria-label");
+    assert.ok(label.includes(amount), `${label} includes ${amount}`);
+  };
+  for (const [code, region, share, whole, before, after] of [
+    ["ME", "northeast", 2300, "4600", "$8,500", "$8,500"],
+    ["IL", "midwest", 1000, "5000", "$9,753", "$11,253"],
+  ]) {
+    const key = `${code.toLowerCase()}EligiblePropertyTax`;
+    const start = { ...household("US-NV", 40000, { [key]: share }), [comparison(code)]: 3300 };
+    // Refused text cannot bring back a share that left with its bill.
+    await openBills(page, file, start, region);
+    await bar(code, before);
+    await page.fill("#us-wages-1", "");
+    await typeKeys(page, comparison(code), "");
+    await typeKeys(page, comparison(code), whole);
+    if (await page.locator(`#us-topic-${key}`).count()) await typeKeys(page, key, "1,500");
+    await showRegion(page, "west");
+    await page.fill("#us-wages-1", "40000");
+    await showRegion(page, region);
+    await bar(code, after);
+    assert.equal((await readPage(page)).saved.filingUnit[key], undefined);
+    // Nor does its first digit replace the saved one.
+    await openBills(page, file, start, region);
+    await typeKeys(page, key, "2,500");
+    assert.ok((await readPage(page)).blocked);
+    await showRegion(page, "west");
+    assert.equal((await readPage(page)).blocked, false);
+    await showRegion(page, region);
+    await bar(code, before);
+    assert.equal((await readPage(page)).saved.filingUnit[key], share);
+  }
+  // An answer given against the estimate after its bill was removed belongs to the next bill too.
+  for (const [code, wages, key, whole, expected] of [
+    ["MA", "0", "maEligiblePropertyTax", "5000", "$5,000"],
+    ["RI", "0", "riEligibleTax", "1800", "$1,700"],
+    ["ME", "40000", "meDeferredTax", "1600", "$7,000"],
+  ]) {
+    await openBills(page, file, billHousehold(`US-${code}`, Number(wages), {}, 3300), "west");
+    await page.fill("#us-wages-1", "");
+    await typeKeys(page, "annualPropertyBill", "");
+    await typeKeys(page, key, "500");
+    await page.fill("#us-wages-1", wages);
+    await readPage(page);
+    await typeKeys(page, "annualPropertyBill", whole);
+    const { saved, totals } = await readPage(page);
+    assert.equal(saved.filingUnit[key], 500);
+    assert.equal(totals[0], expected);
+  }
+  // Typing a bill and deleting it before leaving the field adds nothing, so it removes nothing.
+  await openBills(page, file, billHousehold("US-ME", 40000, { meDeferredTax: 500 }), "west");
+  await page.fill("#us-wages-1", "");
+  await typeKeys(page, "annualPropertyBill", "1600");
+  await typeKeys(page, "annualPropertyBill", "");
+  await page.fill("#us-wages-1", "40000");
+  assert.equal((await readPage(page)).saved.filingUnit.meDeferredTax, 500);
+  // Refused text falls back to the last finished amount, even one typed in the same visit with the same digits.
+  await typeKeys(page, "meDeferredTax", "1200");
+  await typeKeys(page, "meDeferredTax", "1200-");
+  assert.equal((await readPage(page)).saved.filingUnit.meDeferredTax, 1200);
+  await typeKeys(page, "meDeferredTax", "");
+  await typeKeys(page, "meDeferredTax", "2,500");
+  assert.equal((await readPage(page)).saved.filingUnit.meDeferredTax, undefined);
+  // It leaves with its bill.
+  await typeKeys(page, "annualPropertyBill", "1600");
+  await page.keyboard.press("Tab");
+  assert.ok((await readPage(page)).blocked);
+  await typeKeys(page, "annualPropertyBill", "");
+  assert.equal((await readPage(page)).blocked, false);
+  await typeKeys(page, "meDeferredTax", "500");
+  // Renting drops an answer even when there was no bill to remove and the switch back comes first.
+  await page.fill("#us-wages-1", "");
+  await page.locator("#us-topic-tenure").selectOption("renter");
+  await page.locator("#us-topic-tenure").selectOption("owner");
+  await page.fill("#us-wages-1", "40000");
+  assert.equal((await readPage(page)).saved.filingUnit.meDeferredTax, undefined);
+  // A hidden chart keeps its fields until the household is complete, including the one about to be used.
+  await openBills(page, file, billHousehold("US-NV", 40000), "northeast");
+  await page.fill("#us-wages-1", "");
+  await showRegion(page, "west");
+  await typeKeys(page, "maComparisonPropertyBill", "2500");
+  await typeKeys(page, "maEligiblePropertyTax", "1800");
+  await page.fill("#us-wages-1", "40000");
+  assert.equal((await readPage(page)).saved.filingUnit.maEligiblePropertyTax, 1800);
+  // The old share leaves even when its field is hidden before the household is complete again.
+  await openBills(page, file, billHousehold("US-MA", 0, { maEligiblePropertyTax: 0 }, 3300), "west");
+  await page.fill("#us-wages-1", "");
+  await typeKeys(page, "annualPropertyBill", "");
+  await typeKeys(page, "annualPropertyBill", "5000");
+  await page.fill("#us-age-1", "35");
+  await page.fill("#us-wages-1", "0");
+  await readPage(page);
+  await page.fill("#us-age-1", "70");
+  assert.equal((await readPage(page)).totals[0], "$2,110");
+}
+
+const property = s => ({
+  home: s.home,
+  tenure: s.tenure,
+  bills: Object.fromEntries(
+    states.map(st => [st, s.home === `US-${st}` ? s.homeOverrides?.annualPropertyBill : s[comparison(st)]]),
+  ),
+  answers: Object.fromEntries(Object.keys(answers).map(key => [key, s.filingUnit[key]])),
+});
+function otherAnswers(s) {
+  const rest = copy(s);
+  for (const state of states) delete rest[comparison(state)];
+  for (const key of Object.keys(answers)) delete rest.filingUnit[key];
+  if (states.includes(s.home.slice(3))) delete rest.homeOverrides;
+  return rest;
+}
+
+/** Compare random edits with these rules, and everything else with main. */
+async function randomBillEdits(page, file, main) {
+  let seed = 1113;
+  const pick = values => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return values[Math.floor((seed / 2 ** 32) * values.length)];
+  };
+  let steps = 0;
+  let compared = 0;
+  for (let run = 0; run < (main ? 60 : 6); run++) {
+    const start = billHousehold(
+      pick(["US-NV", "US-NV", "US-TX", "US-MA", "US-RI", "US-ME", "US-IL"]),
+      pick([0, 40000]),
+    );
+    const region = pick(["northeast", "midwest"]);
+    // Stop driving main once the two builds hold different unfinished text.
+    let comparable = !!main;
+    const each = act => Promise.all((comparable ? [page, main.page] : [page]).map(act));
+    await each((p, i) => openBills(p, i ? main.file : file, start, region));
+    const model = copy(property(start));
+    let saved = copy(model);
+    let wages = String(start.filingUnit.adults[0].grossAnnualWages);
+    let unfinishedHere = false; // Main could not receive an edit, or still holds one that a move already saved here.
+    const history = [start.home, region];
+    // Losing the bill loses its answers. So does moving out of or into its state, or renting.
+    const retire = state => {
+      delete model.bills[state];
+      for (const [key, owner] of Object.entries(answers)) if (owner === state) delete model.answers[key];
+    };
+    for (let step = 0; step < 20; step++) {
+      const edit = pick(["bill", "bill", "bill", "answer", "answer", "answer", "wages", "region", "home", "other"]);
+      if (edit === "bill" || edit === "answer") {
+        const [offered, onMain = offered] = await each(p =>
+          p.locator("#us-topic-fields input:enabled").evaluateAll(els => els.map(el => el.id.replace("us-topic-", ""))),
+        );
+        const bills = states.map(state => billField(state, model.home));
+        const ids = (edit === "bill" ? bills : Object.keys(answers)).filter(
+          id => offered.includes(id) && (added.includes(id) || onMain.includes(id)),
+        );
+        if (!ids.length) continue;
+        const id = pick(ids);
+        const text = pick(["", "", "0", "500", "1800", "4600", "2,500", "18x", "-4", "1800-"]);
+        history.push([id, text]);
+        const enter = async p => {
+          await typeKeys(p, id, text);
+          await p.keyboard.press("Tab");
+        };
+        if (added.includes(id)) unfinishedHere = true;
+        await (added.includes(id) ? enter(page) : each(enter));
+        if (/^\d*$/.test(text)) {
+          const amount = text ? Number(text) : undefined;
+          if (edit === "answer") model.answers[id] = amount;
+          else if (text) model.bills[states[bills.indexOf(id)]] = amount;
+          // Clearing refused text from a blank bill removes nothing.
+          else if (model.bills[states[bills.indexOf(id)]] !== undefined) retire(states[bills.indexOf(id)]);
+        }
+      } else if (edit === "wages") {
+        wages = wages ? "" : pick(["0", "40000"]);
+        history.push([edit, wages]);
+        await each(p => p.fill("#us-wages-1", wages));
+      } else if (edit === "region") {
+        const id = pick(["west", "midwest", "northeast"]);
+        history.push([edit, id]);
+        await each(p => showRegion(p, id));
+      } else if (edit === "home") {
+        const home = pick(["US-NV", "US-TX", "US-MA", "US-RI", "US-ME", "US-IL"]);
+        history.push([edit, home]);
+        await each(p => p.selectOption("#us-home", home));
+        if (home === model.home) continue;
+        unfinishedHere = true;
+        for (const code of [model.home.slice(3), home.slice(3)]) retire(code);
+        model.home = home;
+      } else {
+        const action = pick(["35", "70", "owner", "renter", "reload", "share", "back", "canada"]);
+        history.push(action);
+        if (action === "35" || action === "70") await each(p => p.fill("#us-age-1", action));
+        else if (action === "owner" || action === "renter") {
+          await each(p => p.locator("#us-topic-tenure").selectOption(action));
+          model.tenure = action;
+          if (action === "renter") for (const state of states) retire(state);
+        } else {
+          // The browser itself refills unfinished text on Back, so leave only from a complete household.
+          const complete = (await each(readPage)).every(seen => !seen.blocked);
+          await each(async p => {
+            const url = p.url();
+            if (action === "canada") {
+              await p.click("#switch-country");
+              return p.click("#switch-country");
+            }
+            if (action === "reload" || !complete) return p.reload();
+            await p.goto("about:blank");
+            await (action === "share" ? p.goto(url) : p.goBack());
+          });
+          await each(p => p.locator("#us-estimate .us-total").waitFor());
+          Object.assign(model, copy(saved));
+          wages = await page.inputValue("#us-wages-1");
+        }
+      }
+      steps++;
+      const trail = JSON.stringify(history);
+      const [here, there] = await each(readPage);
+      const got = copy(property(here.saved));
+      // Once the household is complete, renters have no bill and a qualifying share needs one.
+      const next = copy(model.tenure === "renter" ? { ...model, bills: {}, answers: {} } : model);
+      for (const state of ["ME", "IL"])
+        if (next.bills[state] === undefined) delete next.answers[`${state.toLowerCase()}EligiblePropertyTax`];
+      if (!here.blocked || isDeepStrictEqual(got, next)) {
+        saved = next;
+        Object.assign(model, copy(next));
+      }
+      assert.deepEqual(got, saved, trail);
+      if (!comparable) continue;
+      if (here.blocked !== there.blocked) {
+        // Main lacks four of the fields. It also keeps refused text after its bill is gone.
+        if (here.blocked)
+          assert.ok(
+            here.invalid.some(id => added.includes(id)),
+            trail,
+          );
+        comparable = false;
+      }
+      if (!comparable) continue;
+      if (here.blocked) {
+        if (!unfinishedHere) assert.equal(here.locked, there.locked, trail);
+        continue;
+      }
+      unfinishedHere = false;
+      assert.deepEqual(otherAnswers(here.saved), otherAnswers(there.saved), trail);
+      const sameProperty = isDeepStrictEqual(got, copy(property(there.saved)));
+      if (!sameProperty || added.some(id => (here.saved[id] ?? here.saved.filingUnit[id]) !== undefined)) continue;
+      assert.deepEqual([here.totals, here.chart], [there.totals, there.chart], trail);
+      compared++;
+    }
+  }
+  console.log(`Property edits: ${steps} random steps, ${compared} equal to main.`);
+}
+
+async function exerciseBills(page, file, main) {
+  await reviewedBillEdits(page, file);
+  await randomBillEdits(page, file, main);
+}
+
 const contexts = topicContextsFor(process.argv.slice(2));
 const browser = await chromium.launch();
 try {
@@ -1586,11 +1941,13 @@ try {
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
-    if (process.env.US_BASE_HTML && width === 375 && colorScheme === "light") {
-      const base = await browser.newPage({ viewport: page.viewportSize(), colorScheme, offline: true });
-      base.on("pageerror", e => errors.push(e.message));
-      await compareUnrelatedEdits(page, base, process.env.US_BASE_HTML);
-      await base.close();
+    if (width === 375 && colorScheme === "light") {
+      const html = process.env.US_BASE_HTML;
+      const base = html && (await browser.newPage({ viewport: page.viewportSize(), colorScheme, offline: true }));
+      base?.on("pageerror", e => errors.push(e.message));
+      if (base) await compareUnrelatedEdits(page, base, html);
+      await exerciseBills(page, file, base && { page: base, file: pathToFileURL(html).href });
+      await base?.close();
     }
     await exercise(page);
     await exerciseDcCare(page);
