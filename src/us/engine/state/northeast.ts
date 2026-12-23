@@ -1,11 +1,12 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { type FilingUnit, outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs, StateContext } from "../../contracts/stages.ts";
-import type { Covered, Jurisdiction } from "../../contracts/values.ts";
+import type { CoverageGap, Covered, Jurisdiction } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
 import { covered, type Fields, number, rows } from "../federal/parameters.ts";
 import { benefitStatements } from "../federal/seniors.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
+import { netBenefits } from "./base/regions/ne/retirement.ts";
 import { roundShare } from "./federal-deduction/rounding.ts";
 import { missingPaLocalPension, paPensionTrials } from "./local-income.ts";
 
@@ -96,6 +97,8 @@ export function vermontVeterans(u: FilingUnit) {
 }
 
 const reasons: Record<string, string> = {
+  mePension: "Identify the pension class (#696)",
+  "jurisdictionInputs.annualOwnerTax": "Enter the owner’s property tax payment for Schedule PTFC",
   annualPropertyBill: "Enter the final property bill after relief (#794)",
   ctRailroadRemainder: "Enter taxable railroad benefits remaining after CT line 41 (#696)",
   riPartialMonthMember: "Confirm whether a listed dependent shared your home for part of a month (#794)",
@@ -117,6 +120,89 @@ export function riLandEquivalent(u: FilingUnit, p: Fields) {
 }
 
 type NortheastInputs = JurisdictionInputs & { paWorkers?: StateContext["workers"] };
+
+// Schedule 1S applies separately to each recipient. Military and railroad both
+// give the full deduction. Keep the common (ordinary) answer first.
+function mainePensionVariants(common: JurisdictionInputs, u: FilingUnit) {
+  const variants = [common];
+  for (const [i, adult] of u.adults.entries()) {
+    if (!adult.annualQualifyingPension || adult.mePension) continue;
+    for (const v of variants.slice()) {
+      for (const kind of ["ineligible", "military"] as const) {
+        const mainePensions = u.adults.map((_, n) => (n === i ? kind : (v.mainePensions?.[n] ?? "ordinary")));
+        variants.push({ ...v, mainePensions });
+      }
+    }
+  }
+  return variants;
+}
+
+// Federal standard and sales-tax elections ignore the Maine payment. On the income-tax
+// route, repaying more benefits can only reduce preliminary Maine tax. Within one federal
+// row and one Schedule 2 deduction, each final total (and their minimum) is monotone.
+// Include every route and provider trial, even ones that lose at both ends.
+function* maineRepayments(j: JurisdictionInputs, limit: number) {
+  if (!limit) {
+    yield j;
+    return;
+  }
+  const first: number[] = [];
+  const last: number[] = [];
+  yield { ...j, maineRepaymentCents: 0, maineElectionRows: first };
+  yield { ...j, maineRepaymentCents: limit, maineElectionRows: last };
+  const ranges = [{ from: 0, to: limit, left: first.join(), right: last.join() }];
+  for (let range = ranges.pop(); range; range = ranges.pop()) {
+    const { from, to, left, right } = range;
+    if (left === right || to - from <= 1) continue;
+    const mid = Math.floor((from + to) / 2);
+    const rows: number[] = [];
+    yield { ...j, maineRepaymentCents: mid, maineElectionRows: rows };
+    const middle = rows.join();
+    ranges.push({ from, to: mid, left, right: middle }, { from: mid, to, left: middle, right });
+  }
+}
+
+function priceMaine<T>(
+  variants: JurisdictionInputs[],
+  limit: number,
+  claims: string[],
+  gross: boolean,
+  price: (j: JurisdictionInputs) => Covered<T>,
+  score: (v: T) => number,
+): Covered<T> {
+  let baseline: Covered<T> | undefined;
+  let low = Infinity;
+  let high = -Infinity;
+  let providerGap: CoverageGap | undefined;
+  for (const variant of variants) {
+    for (const j of maineRepayments(variant, limit)) {
+      let minimumChange = 0;
+      let maximumChange = 0;
+      // The filed refund and offset may both report the same net change. Household
+      // trials include Schedule A, so even an intermediate split can raise tax.
+      function observeMaineCare(minimum: number, maximum: number, gap: CoverageGap) {
+        minimumChange = Math.min(minimumChange, minimum);
+        maximumChange = Math.max(maximumChange, maximum);
+        providerGap = gap;
+      }
+      const result = price({ ...j, observeMaineCare });
+      if (result.status === "incomplete") return result;
+      baseline ??= result;
+      const total =
+        score(result.value) + (gross && j.annualOwnerTax.status === "available" ? j.annualOwnerTax.value : 0);
+      low = Math.min(low, decimalSum(total, minimumChange));
+      high = Math.max(high, decimalSum(total, maximumChange));
+      if (decimalSum(high, -low) <= materiality.annualTaxUsd) continue;
+      const gaps = claims.map(path => ({
+        path,
+        reason: reasons[path] ?? `Confirm ${path} for the state return (#794)`,
+      }));
+      if (providerGap) gaps.push(providerGap);
+      return { status: "incomplete", gaps };
+    }
+  }
+  return baseline ?? price(variants[0]);
+}
 
 // Keep the actual wage bases for Schedule SP trials, including standalone filed returns.
 export function withPaWorkers(inputs: JurisdictionInputs, workers: StateContext["workers"]): NortheastInputs {
@@ -184,7 +270,12 @@ export function priceNortheast<T>(
     }
     if (personal && tenure === "renter" && u.riEligibleRent === undefined) claims.push("riEligibleRent");
   }
-  if (code === "US-ME" && personal && u.meDisabledVeteran === undefined) claims.push("meDisabledVeteran");
+  if (code === "US-ME") {
+    // Vary the cash payment together with veteran status and taxable benefits on filed lines.
+    if (!household && tenure === "owner" && bill.status === "missing" && u.meEligiblePropertyTax !== 0)
+      claims.push("jurisdictionInputs.annualOwnerTax");
+    if (personal && u.meDisabledVeteran === undefined) claims.push("meDisabledVeteran");
+  }
   if (code === "US-VT") {
     if (tenure === "renter" && personal && subsidy !== "subsidized" && subsidy !== "unsubsidized")
       claims.push("housingSubsidyStatus");
@@ -204,6 +295,21 @@ export function priceNortheast<T>(
     northeastClaimBound: "common",
     ...(pension && { ordinaryPrivatePension: true }),
   };
+  if (code === "US-ME") {
+    // A standalone credit already has a filed liability, including the pension worksheet.
+    if (pension && household) claims.unshift(key);
+    if (gross) claims.push("annualPropertyBill");
+    if (!claims.length) return price(common);
+    const limit = household && claims.includes("nontaxable") ? netBenefits({ data, filingUnit: u }).repayment : 0;
+    const variants = household && pension ? mainePensionVariants(common, u) : [common];
+    if (!household || claims.includes("meDisabledVeteran"))
+      variants.push(...variants.map(v => ({ ...v, northeastClaimBound: "maximum" as const })));
+    if (gross && bill.status === "available") {
+      const zero = { ...bill, value: 0 };
+      variants.push(...variants.map(v => ({ ...v, annualOwnerTax: zero })));
+    }
+    return priceMaine(variants, limit, claims, gross, price, score);
+  }
   const baseline = price(common);
   if (
     baseline.status === "incomplete" ||
@@ -213,7 +319,7 @@ export function priceNortheast<T>(
   const variants: JurisdictionInputs[] = [common];
   if (pension || payments || disability || overlap) {
     variants.push({ ...inputs, northeastPensionBound: "exempt", northeastClaimBound: "common" });
-    if (code === "US-CT" || code === "US-RI" || code === "US-ME" || code === "US-NY" || code === "US-PA")
+    if (code === "US-CT" || code === "US-RI" || code === "US-NY" || code === "US-PA")
       variants.push({ ...inputs, northeastPensionBound: "taxable", northeastClaimBound: "common" });
   }
   if (code === "US-PA" && pension && inputs.paWorkers) {

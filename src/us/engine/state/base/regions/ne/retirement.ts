@@ -185,6 +185,13 @@ export function classification(inputs: JurisdictionInputs, kind?: string) {
   throw new CoverageError("annualQualifyingPension", "Classify each pension for this state (#696)");
 }
 
+// Cents of the missing benefits repaid in this trial. PTFC income and the pension deduction must use the same amount.
+export function maineRepayment(inputs: JurisdictionInputs, most: number) {
+  const trial = inputs.maineRepaymentCents;
+  if (trial !== undefined) return Math.min(most, trial);
+  return inputs.northeastClaimBound === "maximum" ? most : 0;
+}
+
 // Schedule 1S P1–P10. Apply the federal AGI fraction separately to each recipient's limited deduction.
 export function maineSubtraction(context: BaseRuleContext) {
   const { input, program } = context;
@@ -198,10 +205,11 @@ export function maineSubtraction(context: BaseRuleContext) {
   const ratio = Math.min(scale, Math.round((excess * scale) / positive(p, "pension-phaseout-width", "USD/year")));
   const net = netBenefits(input, context.options.federalData);
   const limit = number(p, "pension-maximum", "USD/year");
-  const budget = input.jurisdictionInputs.northeastClaimBound === "maximum" ? net.repayment : 0;
+  const budget = maineRepayment(input.jurisdictionInputs, net.repayment);
   const worksheets = input.filingUnit.adults.map((a, i) => {
     const pension = Math.round(a.annualQualifyingPension ?? 0);
-    const kind = pension && classification(input.jurisdictionInputs, a.mePension);
+    const kind =
+      pension && classification(input.jurisdictionInputs, a.mePension ?? input.jurisdictionInputs.mainePensions?.[i]);
     const { netCents, room } = net.recipients[i];
     const allowed = (repayment: number) => {
       const benefits = Math.max(0, Math.round((netCents - Math.min(room, repayment)) / 100));
