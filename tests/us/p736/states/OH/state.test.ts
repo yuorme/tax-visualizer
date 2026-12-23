@@ -82,7 +82,8 @@ if (process.argv.includes("--export-edits")) {
     assert.equal(cases.length, 58);
     for (const { id, scenario, expected } of cases) {
       assert.ok(typeof expected === "number", id);
-      const [{ tax }] = calculateHousehold(scenario, { ...data, jurisdictions: [column] }).results;
+      const { results } = calculateHousehold(scenario, { ...data, jurisdictions: [column] });
+      const { tax } = results[0];
       assert.equal(tax.status, "complete", id);
       assert.ok(assert.within(tax.netYearlyTax, expected, 0.01), `${id}: ${tax.netYearlyTax} versus ${expected}`);
     }
