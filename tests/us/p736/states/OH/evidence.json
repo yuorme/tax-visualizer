@@ -1,0 +1,472 @@
+{
+  "year": 2026,
+  "state": "OH",
+  "oracle": "p736-policyengine",
+  "hand": "hand.csv",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Ohio | 1 | 5.75%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the 2025 IRS cell for household income and size as 2026 taxable spending.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-sales-2026.txt",
+      "line": "Ohio | 5.75% | 27 | 1.54% | 2.25% | 7.29%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Apply the January 2026 population-weighted combined rate all year.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-oh-sales.txt",
+      "line": "Sales of motor fuel upon receipt, use, distribution, or sale"
+    },
+    {
+      "fields": [
+        "sales",
+        "federal-social-security",
+        "federal-medicare",
+        "federal-additional-medicare",
+        "federal-agi",
+        "oh-agi",
+        "city-income",
+        "default-city-income",
+        "oh-city-home",
+        "oh-city-work",
+        "oh-city-credit"
+      ],
+      "file": "p4-fed-kff.txt",
+      "line": "for covered workers are $1,672 for single\ncoverage and $7,471 for family coverage",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the national employee share under Section 125, on the higher earner, for full-year subsidized coverage. Seniors pay none.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US39|254100|",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Ordinary owners pay the ACS median value times the aggregate tax to value ratio. Renters pay no direct bill.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US39|12713631600|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US39|1020371330700|"
+    },
+    {
+      "fields": ["property"],
+      "file": "p870-oh-limits.txt",
+      "line": "$29,000 of true",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Senior owners hold an approved 2025 homestead worth $200,000 at 15 effective mills with $35,000 of prior income.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Ohio | 8,943",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use 2024 light-duty travel per licensed driver for each adult.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Ohio | 0.50 | 54.40"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Ohio | 0.32 | 71.58"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Ohio | 3,131,331"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "nrcan-passenger-transportation-variables.txt",
+      "line": "Motor Gasoline 2 | 9.1",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the travel-weighted Canadian fleet proxy, 9.0 L/100 km.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "3.785 411 784"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-fed-nist-units.txt",
+      "line": "1.609 344 kilometers"
+    },
+    {
+      "fields": ["federal_gasoline"],
+      "file": "p4-sa-eia-fuel.txt",
+      "line": "E4=0.184"
+    },
+    {
+      "fields": ["state_gasoline"],
+      "file": "p4-mw-oh-gas-holiday.txt",
+      "line": "October 4, 2026 through January 2, 2027",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Uniform driving and full pass-through, $0.385 for 276 days and $0.0001 for 89.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["oh-other-worker-payroll"],
+      "file": "p4-mw-ui-financing.txt",
+      "line": "EMPLOYEE TAXES-Only Alaska, New Jersey, and Pennsylvania"
+    },
+    {
+      "fields": ["oh-other-worker-payroll"],
+      "file": "p4-mw-leave-inventory.txt",
+      "line": "State-Run Family Leave, Medical Leave, and Temporary Disability"
+    },
+    {
+      "fields": ["oh-other-worker-payroll"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "Currently, six states operate TDI programs"
+    },
+    {
+      "fields": ["federal-social-security"],
+      "file": "p4-fed-irs-p15.txt",
+      "line": "base limit is $184,500"
+    },
+    {
+      "fields": ["federal-medicare"],
+      "file": "p4-fed-irs-401k-treatment.txt",
+      "line": "Social Security and Medicare taxes"
+    },
+    {
+      "fields": ["federal-additional-medicare"],
+      "file": "p736-irs-8959.txt",
+      "line": "Multiply line 6 by 0.9%"
+    },
+    {
+      "fields": ["federal-agi", "federal-taxable", "federal-regular", "federal-income"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "TABLE 3 - Section 1(j)(2)(C)"
+    },
+    {
+      "fields": ["federal-agi", "federal-taxable", "federal-regular", "federal-income"],
+      "file": "p672-tax-table.txt",
+      "line": "10,350 10,400 1,038"
+    },
+    {
+      "fields": ["federal-agi", "federal-taxable", "federal-regular", "federal-income"],
+      "file": "p672-schedule-1a.txt",
+      "line": "Multiply line 39 by 6%"
+    },
+    {
+      "fields": ["federal-agi", "federal-taxable", "federal-regular", "federal-income"],
+      "file": "p4-fed-irs-p505.txt",
+      "line": "Charitable contribution deduction floor"
+    },
+    {
+      "fields": ["federal-agi", "federal-taxable", "federal-regular", "federal-income"],
+      "file": "p4-fed-usc-164.txt",
+      "line": "Election to deduct State and local sales taxes"
+    },
+    {
+      "fields": ["federal-eic", "federal-income", "oh-eitc"],
+      "file": "p4-fed-irs-inflation.txt",
+      "line": "Maximum Amount of Credit $4,427 $7,316 $8,231 $664"
+    },
+    {
+      "fields": ["federal-ctc", "federal-income"],
+      "file": "p4-fed-irs-ctc.txt",
+      "line": "Multiply line 4 by $2,200"
+    },
+    {
+      "fields": ["federal-actc", "federal-income"],
+      "file": "p4-fed-irs-ctc.txt",
+      "line": "Multiply the amount on line 19 by 15%"
+    },
+    {
+      "fields": ["federal-care", "federal-income", "oh-dependent-care"],
+      "file": "p736-ok-receipts.txt",
+      "line": "$150,000, line 8 rate .35"
+    },
+    {
+      "fields": ["oh-agi"],
+      "file": "p633-oh-medical-law.txt",
+      "line": "Benefits under Title II of the Social Security Act"
+    },
+    {
+      "fields": ["oh-agi"],
+      "file": "p414-oh-return-method.txt",
+      "line": "Unreimbursed Medical Care Expenses Worksheet",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Full-year eligibility for a subsidized employer plan. No line 1 or 2 premiums (fixture fact).",
+        "issue": 664
+      }
+    },
+    {
+      "fields": ["oh-exemption", "oh-taxable"],
+      "file": "p4-mw-oh-exemption-law.txt",
+      "line": "for taxable years beginning in 2026 or thereafter"
+    },
+    {
+      "fields": ["oh-exemption", "oh-taxable"],
+      "file": "p414-oh-hb96-exemptions.txt",
+      "line": "exemption amounts in tax year 2025 and\n2026"
+    },
+    {
+      "fields": ["oh-exemption", "oh-taxable"],
+      "file": "p4-mw-oh-draft.txt",
+      "line": "$40,001 – $80,000"
+    },
+    {
+      "fields": ["oh-tax", "state-income"],
+      "file": "p4-mw-oh-law.txt",
+      "line": "$332.00 plus 2.75% of the amount in excess of $26,050"
+    },
+    {
+      "fields": ["oh-retirement", "oh-lump-sum-retirement-carryforward", "oh-senior"],
+      "file": "p414-oh-retirement-law.txt",
+      "line": "A taxpayer who received a lump-sum distribution",
+      "estimate": {
+        "estimated": true,
+        "derivation": "No filer has received a qualifying lump sum or made a prior election (fixture fact).",
+        "issue": 664
+      }
+    },
+    {
+      "fields": ["oh-dependent-care"],
+      "file": "p4-mw-r1-oh-credit-tables.txt",
+      "line": "If line 1 is $40,000 or more, STOP",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2026 draft worksheet, line 3 at 25% of the federal credit.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["oh-exemption-credit"],
+      "file": "p4-mw-oh-credit-law.txt",
+      "line": "is less than thirty thousand dollars may claim a credit equal to twenty dollars"
+    },
+    {
+      "fields": ["oh-joint-credit"],
+      "file": "p4-mw-oh-joint-credit.txt",
+      "line": "More than $75,000 | 5%"
+    },
+    {
+      "fields": ["oh-eitc"],
+      "file": "p4-mw-oh-eitc.txt",
+      "line": "The credit shall equal thirty per cent of the federal credit"
+    },
+    {
+      "fields": ["state-refund"],
+      "file": "p4-mw-oh-eitc.txt",
+      "line": "There is hereby allowed a nonrefundable credit"
+    },
+    {
+      "fields": ["oh-working-age-housing-credit"],
+      "file": "p4-mw-oh-book.txt",
+      "line": "Child care and dependent care credit;",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Neither the credit list nor the draft schedule has a renter or homeowner income tax credit.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["county-income", "default-county-income", "oh-school-levy", "oh-school-senior"],
+      "file": "p420-school-rates.txt",
+      "line": "NEW MIAMI"
+    },
+    {
+      "fields": ["county-income", "default-county-income", "oh-school-levy", "oh-school-senior"],
+      "file": "p420-school-list.txt",
+      "line": "Effective January 1, 2026"
+    },
+    {
+      "fields": ["county-income", "default-county-income", "oh-school-levy", "oh-school-senior"],
+      "file": "p420-school-bases.txt",
+      "line": "less the exemptions provided by section 5747.025"
+    },
+    {
+      "fields": ["county-income", "default-county-income", "oh-school-levy", "oh-school-senior"],
+      "file": "p633-oh-district-senior.txt",
+      "line": "equal to fifty dollars for each return"
+    },
+    {
+      "fields": ["city-income", "default-city-income", "oh-city-home", "oh-city-work", "oh-city-credit"],
+      "file": "p420-municipal-rates.txt",
+      "line": "COLUMBUS,.02500"
+    },
+    {
+      "fields": ["city-income", "default-city-income", "oh-city-home", "oh-city-work", "oh-city-credit"],
+      "file": "p420-municipal-bases.txt",
+      "line": "\"Qualifying wages\" means wages, as defined in section 3121(a)"
+    },
+    {
+      "fields": ["city-income", "default-city-income", "oh-city-home", "oh-city-work", "oh-city-credit"],
+      "file": "p420-indian-hill-2026.txt",
+      "line": "TAX RATE IS 0.5%"
+    },
+    {
+      "fields": ["city-income", "default-city-income", "oh-city-home", "oh-city-work", "oh-city-credit"],
+      "file": "p420-indian-hill-instructions.txt",
+      "line": "MAXIMUM $4,000.00",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Carry the 2025 line 3 threshold and line 4b limit to 2026.",
+        "issue": 420
+      }
+    },
+    {
+      "fields": ["city-income", "default-city-income", "oh-city-home", "oh-city-work", "oh-city-credit"],
+      "file": "p420-jedd-rates.txt",
+      "line": "EffStartDate,EffEndDate,JEDD_ID,Name,Rate",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Each resident works at the home point. Charge a workplace only where its boundary covers that point.",
+        "issue": 420
+      }
+    },
+    {
+      "fields": ["city-income", "default-city-income", "oh-city-home", "oh-city-work", "oh-city-credit"],
+      "file": "p420-jedd-credit-law.txt",
+      "line": "shall grant a credit against its tax on income to a resident"
+    },
+    {
+      "fields": ["city-income", "default-city-income", "oh-city-home", "oh-city-work", "oh-city-credit"],
+      "file": "p420-rita-credits.txt",
+      "line": "Credit Factor",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Use the RITA terms, then CCA, then the current Columbus roster for overlaps.",
+        "issue": 420
+      }
+    },
+    {
+      "fields": ["city-income", "default-city-income", "oh-city-home", "oh-city-work", "oh-city-credit"],
+      "file": "p420-cca-credits.txt",
+      "line": "Union | Yes | 1.50% | 100% | 1.50%"
+    },
+    {
+      "fields": ["city-income", "default-city-income", "oh-city-home", "oh-city-work", "oh-city-credit"],
+      "file": "p420-columbus-roster.txt",
+      "line": "PERRYSBURG"
+    },
+    {
+      "fields": ["city-income", "default-city-income", "oh-city-home", "oh-city-work", "oh-city-credit"],
+      "file": "p420-rita-form-37.txt",
+      "line": "Multiply Line 5c by the credit factor of your resident municipality"
+    },
+    {
+      "fields": ["city-income", "default-city-income", "oh-city-home", "oh-city-work", "oh-city-credit"],
+      "file": "p633-oh-municipal-rounding.txt",
+      "line": "Any fractional part of a dollar that equals or exceeds fifty cents"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "oh-school-levy",
+        "oh-school-senior",
+        "city-income",
+        "default-city-income",
+        "oh-city-home",
+        "oh-city-work",
+        "oh-city-credit"
+      ],
+      "file": "p420-population.txt",
+      "line": "\"Ohio\",11900510",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Vintage 2025 county and place totals stand for 2026.",
+        "issue": 420
+      }
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "oh-school-levy",
+        "oh-school-senior",
+        "city-income",
+        "default-city-income",
+        "oh-city-home",
+        "oh-city-work",
+        "oh-city-credit"
+      ],
+      "file": "p420-geography.txt",
+      "line": "Census block allocation to current incorporated places",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Split places by 2020 block population with largest remainders.",
+        "issue": 420
+      }
+    },
+    {
+      "fields": ["state-payment", "default-local-refund"],
+      "file": "p414-oh-return-method.txt",
+      "line": "Round all figures to the nearest dollar.",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Withholding and estimates equal the 2026 state, district and city liabilities, with no local refund.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["signed"],
+      "file": "p4-mw-oh-law.txt",
+      "line": "For taxable years beginning in 2026 and thereafter, $332.00"
+    }
+  ],
+  "probes": [
+    {
+      "id": "OH/mfj-eitc-two-children/owner",
+      "source": {
+        "file": "p4-fed-irs-inflation.txt",
+        "line": "Maximum Amount of Credit $4,427 $7,316 $8,231 $664"
+      },
+      "calculation": "-10020.35 + 0 + 30.4915 + 264.9214 + 1272.798 + 297.6705 + 834.2296 + 3166.0374 + 171.382 + 271.1819",
+      "signedUSD": -3711.6378
+    },
+    {
+      "id": "OH/mfj-senior-retired/owner",
+      "source": {
+        "file": "p633-oh-district-senior.txt",
+        "line": "equal to fifty dollars for each return"
+      },
+      "calculation": "0 + 0 + 24.4104 + 0.0668 + 0 + 0 + 1113.1513 + 2565 + 171.382 + 271.1819",
+      "signedUSD": 4145.1925
+    }
+  ],
+  "digest": "0c5ec7adaf33f182dd9597bdeff0a52145e487091b2f935f15bd8753361e0ec9"
+}
