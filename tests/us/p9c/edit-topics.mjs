@@ -1,6 +1,7 @@
 // Exercise the public, offline editor and share action. Independent amounts are documented in p9c.md.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import { tsImport } from "tsx/esm/api";
 import { topicContextsFor } from "../../../scripts/e2e-shards.ts";
@@ -1368,9 +1369,213 @@ async function exercise(page) {
   await level("Advanced");
   const selected = id => field(id).locator("option:checked").textContent();
   assert.equal(await selected("riAdditionalMember"), "Default · No");
+  assert.equal(await selected("meDisabledVeteran"), "Default · No");
   await fill("riComparisonPropertyBill", 1200);
   assert.equal(await selected("riAdditionalMember"), "Default · Unknown");
+  assert.equal(await selected("meDisabledVeteran"), "Default · No");
+
+  // #1113 Only part of these bills qualifies. The field needs its bill and leaves with it.
+  const meBar = page.locator('#us-region-plot [aria-label^="ME ·"]');
+  assert.equal(await field("meEligiblePropertyTax").count(), 0);
+  await fill("meComparisonPropertyBill", 3300);
+  assert.equal(await field("meEligiblePropertyTax").getAttribute("placeholder"), "3300");
+  assert.equal(await selected("meDisabledVeteran"), "Default · Unknown");
+  assert.match(await meBar.getAttribute("aria-label"), /Coverage gap/);
+  await select("meDisabledVeteran", "false");
+  assert.match(await meBar.getAttribute("aria-label"), /\$7,500/);
+  await fill("meEligiblePropertyTax", 2300);
+  assert.match(await meBar.getAttribute("aria-label"), /\$8,500/);
+  await away("US-IL");
+  assert.equal(await field("ilEligiblePropertyTax").count(), 0);
+  await fill("ilComparisonPropertyBill", 3300);
+  assert.equal(await field("ilEligiblePropertyTax").getAttribute("placeholder"), "3300");
+  assert.equal(await total("comparison"), "$9,638");
+  await fill("ilEligiblePropertyTax", 2300);
+  assert.equal(await total("comparison"), "$9,688");
   await fits();
+  const savedShares = await share();
+  assert.equal(savedShares.filingUnit.meEligiblePropertyTax, 2300);
+  assert.equal(savedShares.filingUnit.ilEligiblePropertyTax, 2300);
+  // Clearing restores the launch bill and its full credit.
+  await fill("ilComparisonPropertyBill", "");
+  assert.equal(await field("ilEligiblePropertyTax").count(), 0);
+  assert.equal(await total("comparison"), "$9,353");
+  await away("US-ME");
+  assert.equal(await total("comparison"), "$8,500");
+  await fill("meComparisonPropertyBill", "");
+  assert.equal(await total("comparison"), "$7,500");
+  const cleared = (await share()).filingUnit;
+  assert.equal(cleared.meEligiblePropertyTax, undefined);
+  assert.equal(cleared.ilEligiblePropertyTax, undefined);
+  await fits();
+
+  if (
+    page.viewportSize().width !== 375 ||
+    !(await page.evaluate(() => matchMedia("(prefers-color-scheme: light)").matches))
+  )
+    return;
+  for (const [code, chart, partial, full] of [
+    ["ME", "Northeast", "$8,500", "$7,500"],
+    ["IL", "Midwest", "$9,688", "$9,638"],
+  ]) {
+    const key = `${code.toLowerCase()}EligiblePropertyTax`;
+    const state = `US-${code}`;
+    for (const home of [state, "US-NV"]) {
+      const local = home === state;
+      const bill = local ? "annualPropertyBill" : `${code.toLowerCase()}ComparisonPropertyBill`;
+      const expectedTotal = async expected => {
+        if (local) assert.equal(await total(), expected);
+        const bar = page.locator(`#us-region-plot [aria-label^="${code} ·"]`);
+        assert.ok((await bar.getAttribute("aria-label")).includes(expected));
+      };
+      const verify = async (amount, expected) => {
+        await settled();
+        const saved = draft();
+        assert.equal(local ? saved.homeOverrides.annualPropertyBill : saved[bill], 3300);
+        assert.equal(saved.filingUnit[key], amount);
+        const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("taxcmp-us")).scenario);
+        assert.deepEqual(saved, (({ country, year, ...rest }) => rest)(stored));
+        assert.equal(await field(key).inputValue(), String(amount ?? ""));
+        await expectedTotal(expected);
+        await fits();
+      };
+      await open(link({ ...launch, home, filingUnit: { ...launch.filingUnit, meDisabledVeteran: false } }));
+      await topic("Home");
+      await region(chart);
+      await level("Advanced");
+      assert.equal(await field(key).count(), 0);
+      await fill(bill, 3300);
+      await verify(undefined, full);
+      await fill(key, 2300);
+      await verify(2300, partial);
+      // Reverse the order by editing the qualifying amount before replacing an existing bill.
+      await fill(bill, 1800);
+      await fill(key, 0);
+      await fill(key, 2300);
+      await fill(bill, 3300);
+      await verify(2300, partial);
+      await share();
+      await verify(2300, partial);
+      await page.reload();
+      await verify(2300, partial);
+      await page.goto("about:blank");
+      await page.goBack();
+      await verify(2300, partial);
+
+      // A rejected amount must never attach to a replacement parcel.
+      await field(key).fill("oops");
+      await fill(bill, "");
+      assert.equal(await field(key).count(), 0);
+      await fill(bill, 3300);
+      await verify(undefined, full);
+      await fill(key, 2300);
+      await page.fill("#us-wages-1", "");
+      if (local) {
+        await field("tenure").selectOption("renter");
+        await field("tenure").selectOption("owner");
+      } else {
+        await field(bill).fill("");
+        await page.getByRole("radio", { name: "West", exact: true }).check();
+      }
+      await page.fill("#us-wages-1", "40000");
+      await settled();
+      if (!local) await region(chart);
+      assert.equal(await field(key).count(), 0);
+      await fill(bill, 3300);
+      await verify(undefined, full);
+      await fill(key, 2300);
+      await field(key).fill("oops");
+      await page.selectOption("#us-home", local ? "US-NV" : state);
+      await settled();
+      assert.equal(draft().filingUnit[key], undefined);
+      await page.selectOption("#us-home", home);
+      await settled();
+      await region(chart);
+      await fill(bill, 3300);
+      await share();
+      await verify(undefined, full);
+    }
+  }
+}
+
+// Optional two-build replay. US_BASE_HTML points to an independent build of main.
+// Use the same edits on both pages, including the invalid intermediate states.
+async function compareUnrelatedEdits(page, baseline, html) {
+  let seed = 1113;
+  const pick = values => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return values[Math.floor((seed / 2 ** 32) * values.length)];
+  };
+  const pages = [baseline, page];
+  const states = ["US-ME", "US-IL", "US-MA", "US-RI", "US-TX", "US-ID", "US-HI", "US-NM", "US-NV"];
+  const snapshot = async p => {
+    await p.waitForFunction(() => !document.querySelector("#us-estimate")?.textContent.includes("Calculating"));
+    return p.evaluate(() => ({
+      hash: location.hash,
+      stored: localStorage.getItem("taxcmp-us"),
+      blocked: document.querySelector("#copy-link").disabled,
+      totals: Array.from(document.querySelectorAll(".us-total"), el => el.textContent),
+      chart: Array.from(document.querySelectorAll("#us-region-plot button"), el => el.getAttribute("aria-label")),
+    }));
+  };
+  let edits = 0;
+  for (const profile of profiles) {
+    for (const tenure of profile.tenures) {
+      const s = profileScenario(profile, tenure, pick(states));
+      const url = link(s);
+      await Promise.all(
+        pages.map(async (p, i) => {
+          await p.goto("about:blank");
+          await p.goto(i ? url : pathToFileURL(html).href + new URL(url).hash);
+          await p.locator("#us-estimate .us-total").waitFor();
+        }),
+      );
+      const history = [profile.id, tenure, s.home];
+      for (let i = 0; i < 20; i++) {
+        const actions = await baseline.evaluate(() => {
+          const controls = Array.from(
+            document.querySelectorAll(
+              "#us-form input, #us-form select, #us-topic, #us-level, #us-destination, #us-topic-fields input, #us-topic-tenure, #us-region-chart input[type=radio]",
+            ),
+          );
+          return controls
+            .filter(el => !el.disabled && !/property|eligibleTax|meDeferredTax/i.test(el.id))
+            .map(el => [
+              el.id,
+              el.type,
+              Array.from(el.options ?? [])
+                .filter(o => !o.disabled)
+                .map(o => o.value),
+            ])
+            .filter(([id]) => id);
+        });
+        const [id, type, options] = pick(actions);
+        const amount = pick([0, 1, 5, 12, 13, 35, 70, 1200, 40000, 60000]);
+        const edit =
+          i === 4
+            ? ["us-wages-1", "text", ""]
+            : i === 8
+              ? ["us-wages-1", "text", "55000"]
+              : [id, type, options.length ? pick(options) : String(/age|months|count/i.test(id) ? amount % 6 : amount)];
+        history.push(edit);
+        await Promise.all(
+          pages.map(p =>
+            p.evaluate(([name, kind, value]) => {
+              const el = document.getElementById(name);
+              if (kind === "checkbox" || kind === "radio") return el.click();
+              el.value = value;
+              el.dispatchEvent(new Event("input", { bubbles: true }));
+              el.dispatchEvent(new Event("change", { bubbles: true }));
+            }, edit),
+          ),
+        );
+        const [before, after] = await Promise.all(pages.map(snapshot));
+        assert.deepEqual(after, before, JSON.stringify(history));
+        edits++;
+      }
+    }
+  }
+  console.log(`Matched main after ${edits} non-property edits (seed 1113).`);
 }
 
 const contexts = topicContextsFor(process.argv.slice(2));
@@ -1381,6 +1586,12 @@ try {
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
+    if (process.env.US_BASE_HTML && width === 375 && colorScheme === "light") {
+      const base = await browser.newPage({ viewport: page.viewportSize(), colorScheme, offline: true });
+      base.on("pageerror", e => errors.push(e.message));
+      await compareUnrelatedEdits(page, base, process.env.US_BASE_HTML);
+      await base.close();
+    }
     await exercise(page);
     await exerciseDcCare(page);
     assert.deepEqual(errors, []);

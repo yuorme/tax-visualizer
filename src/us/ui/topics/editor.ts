@@ -1,6 +1,11 @@
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import { $, qs } from "../../../ui/dom.ts";
-import { comparisonBills, pruneDcDisabilityClaimants, type UsScenario } from "../../contracts/household.ts";
+import {
+  billDependents,
+  comparisonBills,
+  pruneDcDisabilityClaimants,
+  type UsScenario,
+} from "../../contracts/household.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import {
   applyCareDraft,
@@ -137,6 +142,19 @@ export function topicEditor(root: HTMLElement, update: () => void) {
   }
 
   function recordEdit(id: string, value: string) {
+    // Clearing then retyping a bill (or switching tenure twice) can happen
+    // before another invalid field is fixed. Retire its old answers immediately.
+    if (id === "tenure" || value === "") {
+      const renting = id === "tenure" && value === "renter";
+      for (const { state, key } of billDependents) {
+        const bill = state === lastHome ? "annualPropertyBill" : comparisonBills.find(b => b.state === state)?.key;
+        if (!bill || (!renting && id !== bill)) continue;
+        if (renting) pending.set(bill, "");
+        pending.set(key, "");
+        const input = document.getElementById(`us-topic-${key}`);
+        if (input instanceof HTMLInputElement) input.value = "";
+      }
+    }
     if (id.startsWith("orWbfMethod-")) pending.delete(id.replace("orWbfMethod-", "orWbfHours-"));
     if (id.startsWith("ndPensionExclusions-")) {
       // A classification choice supersedes earlier amount edits for this recipient.
@@ -866,6 +884,12 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     setHome(s: UsScenario) {
       if (lastHome === s.home) return;
       if (lastHome) {
+        for (const { state, key } of billDependents) {
+          if (state === lastHome || state === s.home) pending.delete(key);
+        }
+        for (const { state, key } of comparisonBills) {
+          if (state === s.home && billDependents.some(child => child.state === state)) pending.delete(key);
+        }
         for (const id of [
           "dcClaimant",
           "dcEligible",
@@ -909,7 +933,8 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     read(s: UsScenario) {
       // Region changes can hide pending edits without changing the home or destination.
       for (const { state, key } of comparisonBills) {
-        if (!showsComparisonBill(s, view, state)) pending.delete(key);
+        if (!showsComparisonBill(s, view, state) && !billDependents.some(child => child.state === state))
+          pending.delete(key);
       }
       if (!showsState(s.home, view, "US-OK")) {
         for (const id of pending.keys()) {
