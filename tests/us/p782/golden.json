@@ -240,7 +240,17 @@
       "excluded": 0,
       "expected": 1125
     },
-    { "id": "unlisted one-star sibling earns no readiness", "ages": [8, 5], "secondStars": 1, "fees": [3000], "count": 2, "total": 3000, "basis": 3000, "excluded": 0, "expected": 675 }
+    {
+      "id": "unlisted one-star sibling earns no readiness",
+      "ages": [8, 5],
+      "secondStars": 1,
+      "fees": [3000],
+      "count": 2,
+      "total": 3000,
+      "basis": 3000,
+      "excluded": 0,
+      "expected": 675
+    }
   ],
   "unresolved": [
     {
@@ -365,9 +375,31 @@
       "basis": 4000,
       "excluded": 0
     },
-    { "id": "line 6 above the filed total", "ages": [8, 9, 10], "fees": [1000, 1000, 0], "count": 2, "total": 2000, "basis": 3000 },
-    { "id": "the listed child with no fees may be left off the form", "ages": [8, 9], "fees": [2500, 0], "adultFee": 0, "count": 2, "total": 2500, "excluded": 2500 },
-    { "id": "line 6 below the total without an earned income line", "fees": [5000], "count": 2, "total": 5000, "basis": 4000 }
+    {
+      "id": "line 6 above the filed total",
+      "ages": [8, 9, 10],
+      "fees": [1000, 1000, 0],
+      "count": 2,
+      "total": 2000,
+      "basis": 3000
+    },
+    {
+      "id": "the listed child with no fees may be left off the form",
+      "ages": [8, 9],
+      "fees": [2500, 0],
+      "adultFee": 0,
+      "count": 2,
+      "total": 2500,
+      "excluded": 2500
+    },
+    {
+      "id": "line 6 at the earned income limit leaves the exclusion open",
+      "fees": [5000],
+      "count": 2,
+      "total": 5000,
+      "earned": 4000,
+      "basis": 4000
+    }
   ],
   "household": [{ "fees": [3000], "adultFee": 0, "expected": 675 }, { "fees": [0], "adultFee": 3000, "expected": 0 }]
 }
