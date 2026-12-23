@@ -422,12 +422,12 @@ try {
       await open(me);
       await withheld("me-child-dependent-care");
       await page.selectOption("#us-topic", "Dependent care");
-      await complete(star, "0");
+      await star.fill("0");
       await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
       assert.deepEqual(draft().filingUnit.meCareProviderExpenses, { regular: 6000, star5: 0 });
-      await complete(star, "6001");
+      await star.fill("6001");
       assert.equal(await star.getAttribute("aria-invalid"), "true");
-      await complete(star, "2500");
+      await star.fill("2500");
       await page.reload();
       assert.equal(await star.inputValue(), "2500");
       assert.equal(await regular.textContent(), "$3,500.00");
@@ -445,11 +445,11 @@ try {
       await withheld("me-child-dependent-care");
       assert.equal(draft().filingUnit.meCareProviderExpenses, undefined);
       await page.selectOption("#us-level", "Advanced");
-      await complete(star, "6000");
+      await star.fill("6000");
       await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
       assert.equal(await regular.textContent(), "$0.00");
       await fits();
-      await complete(page.locator("#us-topic-care-expenses-1"), "50");
+      await page.fill("#us-topic-care-expenses-1", "50");
       await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
       assert.equal(await star.count(), 0);
       assert.equal(draft().filingUnit.meCareProviderExpenses, undefined);
@@ -460,7 +460,7 @@ try {
       await page.selectOption("#us-destination", "US-ME");
       await page.locator("#us-comparison h3", { hasText: "Known yearly tax subtotal" }).waitFor();
       assert.match(await page.textContent("#us-comparison"), /me-child-dependent-care/);
-      await complete(star, "0");
+      await star.fill("0");
       await page.locator("#us-comparison h3", { hasText: "Estimated yearly tax" }).waitFor();
       await fits();
       await page.selectOption("#us-destination", "");
@@ -493,11 +493,11 @@ try {
       };
       await open(newborn);
       await page.selectOption("#us-topic", "Dependent care");
-      await complete(star, "3000");
+      await star.fill("3000");
       await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
       const stale = draft();
       assert.deepEqual(stale.filingUnit.meCareProviderExpenses, { regular: 4100, star5: 3000 });
-      await complete(page.locator("#us-dependent-age-1"), "1");
+      await page.fill("#us-dependent-age-1", "1");
       await page.keyboard.press("Tab");
       const checkAgeEdit = async () => {
         await total("$18,864");

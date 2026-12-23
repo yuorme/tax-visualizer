@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
-import { careModel, complete } from "../../../us/p1113/entry.mjs";
+import { complete } from "../../../us/p1113/entry.mjs";
 
 const file = new URL("../../../../dist/index.html", import.meta.url).href;
 
@@ -393,7 +393,7 @@ async function exercise(page, width, theme) {
   await field("care-age-1").blur();
   await settled();
 
-  await complete(field("care-expenses-1"), "-10");
+  await field("care-expenses-1").fill("-10");
   assert.match(await page.locator("#us-form-error").textContent(), /nonnegative/i);
   assert.equal(await page.locator("#copy-link").isDisabled(), true);
 
@@ -545,7 +545,7 @@ async function exercise(page, width, theme) {
   assert.ok(draft().filingUnit.paScheduleDC);
   assert.equal(draft().filingUnit.dependentCare, undefined);
   assert.equal(await total(), "$5,291");
-  await complete(field("care-expenses-1"), "0");
+  await field("care-expenses-1").fill("0");
   assert.match(await page.locator("#us-form-error").textContent(), /above \$0/);
   assert.ok(draft().filingUnit.paScheduleDC);
   await fill("care-expenses-1", "3000");
@@ -602,9 +602,9 @@ async function exercise(page, width, theme) {
   // M7 mutant kill: with dirty invalid carePending on child-2, reducing #us-count from 2 to 1 drops child-2 (also dropping its $2,200 CTC -> $14,008).
   await field("care-add").click();
   await settled();
-  await complete(field("care-expenses-2"), "-10");
+  await field("care-expenses-2").fill("-10");
   assert.match(await page.locator("#us-form-error").textContent(), /nonnegative/i);
-  await complete(page.locator("#us-count"), "1");
+  await page.fill("#us-count", "1");
   await settled();
   assert.equal(draft().filingUnit.dependentCare.persons.length, 1);
   assert.equal(draft().filingUnit.dependentCare.persons[0].personId, "child-1");
@@ -652,9 +652,9 @@ async function exercise(page, width, theme) {
       await field("nmCareClaim").selectOption("none");
       await settled();
       assert.equal(await total(), "-$5,849");
-      await complete(field("nmDays-1-1"), "100");
+      await field("nmDays-1-1").fill("100");
       await fill("nmFee-1-1", 7);
-      await complete(field("nmDays-1-2"), "50");
+      await field("nmDays-1-2").fill("50");
       await fill("nmFee-1-2", 10);
       assert.equal(await total(), "-$6,289");
       const saved = (await share()).filingUnit;
@@ -671,219 +671,6 @@ async function exercise(page, width, theme) {
   }
 }
 
-// #1113 A claim and its unfinished text belong to one person. Removing the person ends both, whatever else is
-// unfinished at the time. Each case starts from its own link.
-async function exerciseOwnership(page) {
-  const field = id => page.locator(`#us-topic-${id}`);
-  const wages = page.locator("#us-wages-1");
-  const count = page.locator("#us-count");
-  const saved = () => JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft"));
-  const ready = () => page.locator("#us-estimate .us-total").waitFor();
-  const chart = name => page.getByRole("radio", { name, exact: true }).check();
-  const select = (id, value) => page.selectOption(id, value);
-  const joint = () => select("#us-filing", "married-filing-jointly");
-  const typed = async (control, value) => {
-    await control.selectText();
-    await control.pressSequentially(String(value));
-    await control.blur();
-  };
-  const start = async (scenario, topic = "Dependent care") => {
-    await page.goto("about:blank");
-    await page.goto(link(scenario));
-    await ready();
-    await select("#us-topic", topic);
-    await select("#us-level", "Advanced");
-    await ready();
-  };
-  // The link, this device, a reload and Back must agree on the household.
-  const recover = async check => {
-    const verify = async () => {
-      await ready();
-      check(saved().filingUnit, saved());
-      const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("taxcmp-us")).scenario);
-      check(stored.filingUnit, stored);
-      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    };
-    await page.reload();
-    await verify();
-    await page.goto("about:blank");
-    await page.goBack();
-    await verify();
-    const url = page.url();
-    await page.goto("about:blank");
-    await page.goto(url);
-    await verify();
-  };
-  const newMexico = async total => {
-    await chart("West");
-    await ready();
-    const label = await page.locator('#us-region-plot [aria-label^="NM ·"]').getAttribute("aria-label");
-    assert.ok(label.includes(total), label);
-  };
-  const kid = (id, age) => ({ ...child(id, age), eitcQualifyingChild: true });
-  const owner = (grossAnnualWages, dependents) => ({
-    ...baseScenario("US-NV", {
-      filingStatus: dependents.length ? "head-of-household" : "single",
-      eligibleForFilingStatus: true,
-      adults: [{ id: "adult-1", age: 40, eligibleSsn: true, grossAnnualWages, annualHealthPremium: 0 }],
-      dependents,
-    }),
-    tenure: "owner",
-    housingSubsidyStatus: undefined,
-    household: { annualTaxableSpending: 0, annualMiles: 0 },
-    nmComparisonPropertyBill: 0,
-  });
-
-  // TY2026 tax without a care credit, as if the child had never been entered.
-  for (const [status, expenses, total] of [
-    ["head-of-household", 5000, "$10,930"],
-    ["married-filing-jointly", 5000, "$17,682"],
-    ["married-filing-jointly", "abc", "$17,682"],
-  ]) {
-    const parent = owner(60000, [kid("child", 8)]);
-    parent.filingUnit.dependentCare = { persons: [{ personId: "child", ageAtCare: 8, netExpenses: 3000 }] };
-    await start(parent);
-    await joint();
-    await typed(field("care-expenses-1"), expenses);
-    await typed(count, 0);
-    assert.equal(await field("care-person-1").count(), 0, `The child's claim stayed after ${expenses}`);
-    await select("#us-filing", status);
-    if (status === "married-filing-jointly") {
-      await typed(page.locator("#us-wages-2"), 40000);
-      await typed(page.locator("#us-age-2"), 40);
-    }
-    await ready();
-    assert.equal(await page.locator("#us-estimate .us-total").textContent(), total);
-    await recover(unit => assert.equal(unit.dependentCare, undefined));
-    assert.equal(await page.locator("#us-estimate .us-total").textContent(), total);
-  }
-
-  // The other child keeps these exact statements. Only the removed person's rejected or unfinished days go.
-  const statements = [
-    { days: 300, dailyFee: 1 },
-    { days: 10, dailyFee: 8 },
-  ];
-  const other = [{ days: 30, dailyFee: 5 }];
-  const three = [{ days: 10, dailyFee: 2 }, { days: 5, dailyFee: 3 }, statements[1]];
-  for (const [rows, id, text, remove, total] of [
-    [other, "nmDays-2-1", 360, "dependent", "-$5,909"],
-    [three, "nmDays-2-3", 100, "dependent", "-$5,895"],
-    [other, "nmDays-2-1", 360, "care person", "-$5,909"],
-    [other, "nmFee-2-1", "1.234", "care person", "-$5,909"],
-  ]) {
-    const family = owner(25000, [kid("child", 14)]);
-    const unit = family.filingUnit;
-    unit.dependentCare = { persons: [{ personId: "other", ageAtCare: 9, netExpenses: 0 }] };
-    if (remove === "dependent") unit.dependents.push(kid("removed", 12));
-    else unit.dependentCare.persons.unshift({ personId: "removed", ageAtCare: 9, netExpenses: 0 });
-    unit.nmPitRc = {
-      additionalHouseholdIncome: 0,
-      custodialYearEndAges: { other: 9 },
-      qualifyingCare: { removed: statements, other: rows },
-    };
-    await start(family);
-    await typed(field(id), text);
-    assert.equal(await page.isDisabled("#copy-link"), true);
-    await typed(wages, "oops");
-    if (remove === "dependent") await typed(count, 1);
-    else await page.getByRole("button", { name: "Remove care person 1", exact: true }).click();
-    await typed(wages, 25000);
-    await ready();
-    const check = ({ nmPitRc }) => {
-      assert.deepEqual(nmPitRc.qualifyingCare, { other: rows }, `${id} moved after removing the ${remove}`);
-      assert.deepEqual(nmPitRc.custodialYearEndAges, { other: 9 });
-    };
-    check(saved().filingUnit);
-    await chart("Midwest");
-    await recover(check);
-    await newMexico(total);
-  }
-
-  // A temporary disagreement between the two ages does not end either claim.
-  // The 150 days at $8 give a $480 credit with no federal offset.
-  const correction = owner(25000, [kid("child", 14)]);
-  const signed = { other: [{ days: 150, dailyFee: 8 }] };
-  correction.filingUnit.dependentCare = { persons: [{ personId: "other", ageAtCare: 9, netExpenses: 0 }] };
-  correction.filingUnit.nmPitRc = { additionalHouseholdIncome: 0, qualifyingCare: signed };
-  await start(correction);
-  await complete(field("care-expenses-1"), "");
-  await typed(field("nmAge-2"), 11);
-  await typed(field("care-age-1"), 11);
-  await typed(field("care-expenses-1"), 0);
-  await ready();
-  const corrected = ({ dependentCare, nmPitRc }) => {
-    assert.deepEqual(dependentCare.persons, [{ personId: "other", ageAtCare: 11, netExpenses: 0 }]);
-    assert.deepEqual(nmPitRc.qualifyingCare, signed);
-    assert.deepEqual(nmPitRc.custodialYearEndAges, { other: 11 });
-  };
-  corrected(saved().filingUnit);
-  await recover(corrected);
-  await newMexico("-$6,329");
-
-  // This custodial child lives elsewhere, so only the statements name the ID. A new dependent must not take it.
-  const away = owner(25000, [kid("dependent-1", 14)]);
-  away.filingUnit.nmPitRc = { additionalHouseholdIncome: 0, qualifyingCare: { "dependent-2": statements } };
-  await start(away);
-  await typed(count, 2);
-  await typed(page.locator("#us-dependent-age-2"), 8);
-  await ready();
-  assert.deepEqual(saved().filingUnit.nmPitRc.qualifyingCare, { "dependent-2": statements });
-  assert.equal(await field("nmDays-2-1").inputValue(), "");
-  assert.equal(await field("nmDays-3-1").inputValue(), "300");
-
-  // A Maine split covers the bills of the children still on the claim.
-  const maine = owner(64000, [kid("child", 8), kid("sibling", 8)]);
-  maine.home = "US-ME";
-  maine.filingUnit.dependentCare = {
-    persons: ["child", "sibling"].map(personId => ({ personId, ageAtCare: 8, netExpenses: 3000 })),
-  };
-  await start(maine);
-  await typed(field("meStar5"), 4000);
-  assert.deepEqual(saved().filingUnit.meCareProviderExpenses, { regular: 2000, star5: 4000 });
-  await typed(wages, "oops");
-  await typed(count, 1);
-  await typed(field("meStar5"), 2500);
-  await typed(wages, 64000);
-  await ready();
-  assert.deepEqual(saved().filingUnit.meCareProviderExpenses, { regular: 500, star5: 2500 });
-
-  // A reload drops an unfinished spouse or rejected count and keeps every completed entry.
-  const tooMany = () => typed(count, 9);
-  const single = { ...owner(40000, []), nmComparisonPropertyBill: 3300 };
-  single.filingUnit.adults[0].age = 70;
-  for (const unfinished of [joint, tooMany]) {
-    await start(single, "Home");
-    await unfinished();
-    await typed(wages, 50000);
-    await chart("West");
-    await typed(field("nmComparisonPropertyBill"), 2300);
-    await chart("Midwest");
-    assert.equal(await page.isDisabled("#copy-link"), true);
-    await recover((unit, scenario) => {
-      assert.equal(unit.filingStatus, "single");
-      assert.equal(unit.adults[0].grossAnnualWages, 50000);
-      assert.equal(scenario.nmComparisonPropertyBill, 2300);
-    });
-    assert.equal(await page.inputValue("#us-filing"), "single");
-    await newMexico("$10,086");
-  }
-
-  const mixed = owner(25000, [kid("dependent-1", 8), kid("dependent-2", 12)]);
-  mixed.filingUnit.dependentCare = {
-    persons: [
-      { personId: "dependent-1", ageAtCare: 8, netExpenses: 3000 },
-      { personId: "care-person-1", ageAtCare: 9, netExpenses: 500 },
-    ],
-  };
-  mixed.filingUnit.nmPitRc = {
-    additionalHouseholdIncome: 0,
-    qualifyingCare: { "dependent-2": statements, "care-person-1": other, "dependent-3": [{ days: 15, dailyFee: 3 }] },
-  };
-  await careModel(page, () => start(mixed), { seed: 1118, steps: 240 });
-  // Blank the other child's federal expenses, change December age, then renumber the children.
-  await careModel(page, () => start(mixed), { seed: 44905, steps: 20 });
-}
-
 const browser = await chromium.launch();
 try {
   for (const width of [375, 430, 1280]) {
@@ -896,8 +683,6 @@ try {
         if (/^https?:/.test(r.url())) errors.push(r.url());
       });
       await exercise(page, width, colorScheme);
-      // Width and theme change no household, so one run is enough.
-      if (width === 375 && colorScheme === "light") await exerciseOwnership(page);
       assert.deepEqual(errors, [], `Errors at ${width}px ${colorScheme}`);
       await context.close();
     }

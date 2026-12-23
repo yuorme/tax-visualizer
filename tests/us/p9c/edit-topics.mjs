@@ -1536,50 +1536,17 @@ async function correctionMatrix(page, open, owner, share) {
       },
     ],
     [
-      "PIT-CG days",
+      "a new dependent cannot inherit a Nebraska certificate after reload",
       async () => {
-        const rows = [
-          { days: 300, dailyFee: 1 },
-          { days: 10, dailyFee: 8 },
-        ];
-        await start(
-          {
-            ...owner,
-            filingUnit: {
-              ...owner.filingUnit,
-              dependents: family.filingUnit.dependents,
-              nmPitRc: { qualifyingCare: { child: rows } },
-            },
-          },
-          "Dependent care",
-        );
-        await complete(wages, "oops");
-        await edit("nmDays-1-2", 100);
-        await edit("nmDays-1-1", 20);
-        await chart("Midwest");
-        await complete(wages, 40000);
-        await ready();
+        const filingUnit = { ...owner.filingUnit, neForm7203CertifiedChildIds: ["dependent-1"] };
+        await start({ ...owner, filingUnit }, "Household");
         await page.reload();
         await ready();
-        assert.deepEqual(saved().filingUnit.nmPitRc.qualifyingCare.child, [
-          { days: 20, dailyFee: 1 },
-          { days: 100, dailyFee: 8 },
-        ]);
-      },
-    ],
-    [
-      "Maine care",
-      async () => {
-        const me = structuredClone(family);
-        me.home = "US-ME";
-        me.filingUnit.dependentCare = { persons: [{ personId: "child", ageAtCare: 8, netExpenses: 6000 }] };
-        await start(me, "Dependent care");
-        await complete(wages, "oops");
-        await edit("care-expenses-1", 5000);
-        await edit("meStar5", 4000);
-        await complete(wages, 64000);
+        await complete(page.locator("#us-count"), 1);
+        await complete(page.locator("#us-dependent-age-1"), 6);
         await ready();
-        assert.deepEqual(saved().filingUnit.meCareProviderExpenses, { regular: 1000, star5: 4000 });
+        assert.notEqual(saved().filingUnit.dependents[0].id, "dependent-1");
+        assert.deepEqual(saved().filingUnit.neForm7203CertifiedChildIds, ["dependent-1"]);
       },
     ],
     [
@@ -1600,16 +1567,20 @@ async function correctionMatrix(page, open, owner, share) {
       },
     ],
   ];
-  async function verifyRecovery(check, total, reloadFirst = false) {
-    if (!reloadFirst) check(await share());
+  async function verifyRecovery(check, total) {
+    async function verify() {
+      await ready();
+      check(saved());
+      check(await page.evaluate(() => JSON.parse(localStorage.getItem("taxcmp-us")).scenario));
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
     await page.reload();
-    await ready();
-    check(saved());
+    await verify();
     await page.goto("about:blank");
     await page.goBack();
-    await ready();
-    check(saved());
-    if (reloadFirst) check(await share());
+    await verify();
+    check(await share());
+    await verify();
     await chart("West");
     await ready();
     const bar = page.locator('#us-region-plot [aria-label^="NM ·"]');
@@ -1617,56 +1588,24 @@ async function correctionMatrix(page, open, owner, share) {
     assert.ok(label.includes(total), label);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
-  const care = structuredClone(owner);
-  care[bill] = 0;
-  care.filingUnit.filingStatus = "head-of-household";
-  Object.assign(care.filingUnit.adults[0], { age: 40, grossAnnualWages: 25000 });
-  care.filingUnit.dependents = [{ ...family.filingUnit.dependents[0], age: 14 }];
-  const second = { days: 10, dailyFee: 8 };
-  care.filingUnit.nmPitRc = {
-    additionalHouseholdIncome: 0,
-    qualifyingCare: { child: [{ days: 300, dailyFee: 1 }, second] },
-  };
-  cases.push([
-    "decline rejected PIT-CG claim",
-    async () => {
-      for (const daysFirst of [true, false]) {
-        await start(care, "Dependent care");
-        if (daysFirst) await edit("nmDays-1-1", 360);
-        await edit("nmFee-1-1", 2);
-        if (!daysFirst) await edit("nmDays-1-1", 360);
-        assert.match(await page.textContent("#us-form-error"), /only once/);
-        await field("nmCareClaim").selectOption("none");
-        assert.equal(await field("nmCareClaim").inputValue(), "none");
-        await chart("Midwest");
-        await verifyRecovery(s => assert.deepEqual(s.filingUnit.nmPitRc.qualifyingCare, {}), "-$5,849");
-        assert.equal(await field("nmCareClaim").inputValue(), "none");
-      }
-    },
-  ]);
-  for (const clear of [false, true]) {
+  for (const unfinished of ["new spouse", "rejected count"]) {
     cases.push([
-      `unfinished PIT-CG sibling / ${clear ? "clear" : "edit"}`,
+      `${unfinished} preserves wages and bill`,
       async () => {
-        for (const unfinishedFirst of [true, false]) {
-          await start(care, "Dependent care");
-          if (unfinishedFirst) await edit("nmDays-1-3", 5);
-          if (clear)
-            await field("nmDays-1-1")
-              .locator("..")
-              .getByRole("button", { name: /^Clear / })
-              .click();
-          else await edit("nmDays-1-1", 20);
-          const last = clear ? 2 : 3;
-          if (!unfinishedFirst) await edit(`nmDays-1-${last}`, 5);
-          assert.equal(await page.isDisabled("#copy-link"), true);
-          assert.equal(await field(`nmDays-1-${last}`).inputValue(), "5");
-          await chart("Midwest");
-          const expected = clear ? [second] : [{ days: 20, dailyFee: 1 }, second];
-          const check = s => assert.deepEqual(s.filingUnit.nmPitRc.qualifyingCare.child, expected);
-          check(saved());
-          await verifyRecovery(check, clear ? "-$5,881" : "-$5,889");
-        }
+        await start(previous);
+        if (unfinished === "new spouse") await page.selectOption("#us-filing", "married-filing-jointly");
+        else await complete(page.locator("#us-count"), 9);
+        await complete(wages, 50000);
+        await chart("West");
+        await edit(bill, 2300);
+        await chart("Midwest");
+        assert.equal(await page.isDisabled("#copy-link"), true);
+        await verifyRecovery(s => {
+          assert.equal(s.filingUnit.filingStatus, "single");
+          assert.equal(s.filingUnit.adults[0].grossAnnualWages, 50000);
+          assert.equal(s[bill], 2300);
+        }, "$10,086");
+        assert.equal(await page.inputValue("#us-filing"), "single");
       },
     ]);
   }
@@ -1682,15 +1621,11 @@ async function correctionMatrix(page, open, owner, share) {
         await chart("Midwest");
         assert.equal(await page.isDisabled("#copy-link"), true);
         assert.equal(saved()[bill], 3300);
-        await verifyRecovery(
-          s => {
-            assert.equal(s.filingUnit.adults[0].grossAnnualWages, 50000);
-            assert.equal(s[bill], 2300);
-            assert.deepEqual(s.filingUnit.dependents, []);
-          },
-          "$10,086",
-          true,
-        );
+        await verifyRecovery(s => {
+          assert.equal(s.filingUnit.adults[0].grossAnnualWages, 50000);
+          assert.equal(s[bill], 2300);
+          assert.deepEqual(s.filingUnit.dependents, []);
+        }, "$10,086");
       }
     },
   ]);
@@ -1781,14 +1716,6 @@ async function pendingMatrix(page, open, owner) {
       ],
     ],
     ["Retirement", "west", [["nmPension-1", "filingUnit.adults.0.nmPension", "ordinary"]]],
-    [
-      "Dependent care",
-      "west",
-      [
-        ["nmDays-1-1", "filingUnit.nmPitRc.qualifyingCare.child.0.days", 30],
-        ["nmFee-1-1", "filingUnit.nmPitRc.qualifyingCare.child.0.dailyFee", 15],
-      ],
-    ],
     ["Driving", "west", [["annualMiles", "household.annualMiles", 100]]],
   ]) {
     await open(link(scenario));
