@@ -1007,7 +1007,16 @@ test("B3 full returns expose both findings and legacy diagnostics retain matchin
   assert.equal(vt.comparableStatewideOutcome, "within");
   const states = new Set(["OR"]);
   const runs = activeComparisons(controls.launch, states, ctx.base, undefined, ctx.data);
-  const row = required(report(runs, new Map(controls.previous), states, true).get("OR/hoh-one-child/owner"));
+  const id = "OR/hoh-one-child/owner";
+  const live = required(ctx.previous.get(id));
+  assert.equal(live.statewideFinding, "or-leave");
+  assert.equal(live.comparableStatewideOutcome, "within");
+  assert.equal(live.acceptance, "pass");
+  const original = required(controls.previous.get(id));
+  assert.equal(original.statewideOutcome, "");
+  assert.equal(original.acceptance, "fail");
+  assert.equal(original.worksheetDelta, "-47.49");
+  const row = required(report(runs, new Map(controls.previous), states, true).get(id));
   assert.equal(row.finding, "or-leave");
   assert.equal(row.statewideOutcome, "mismatch");
 });
