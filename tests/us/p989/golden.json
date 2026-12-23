@@ -1,0 +1,31 @@
+{
+  "single": [
+    { "wages": 504, "tax": 15, "independent": 15, "dependent": 0 },
+    { "wages": 505, "tax": 16, "independent": 16, "dependent": null },
+    { "wages": 8000, "tax": 246, "independent": 98, "dependent": null },
+    { "wages": 8750, "tax": 269, "independent": 27, "dependent": null },
+    { "wages": 8751, "tax": 269, "independent": 0, "dependent": 0 },
+    { "wages": 20000, "tax": 614, "independent": 0, "dependent": 0 }
+  ],
+  "separate": [
+    { "wages": [6000, 8000], "dependents": [true, false], "forgiveness": [null, 148] },
+    { "wages": [6000, 8000], "dependents": [false, true], "forgiveness": [110, null] },
+    { "wages": [6000, 8000], "dependents": [true, true], "forgiveness": [null, null] },
+    { "wages": [20000, 8000], "dependents": [true, true], "forgiveness": [0, 0] }
+  ],
+  "joint": [
+    { "wages": [6000, 8000], "dependents": [true, false], "forgiveness": null },
+    { "wages": [6000, 8000], "dependents": [true, true], "forgiveness": null },
+    { "wages": [0, 8000], "dependents": [true, false], "forgiveness": 246 },
+    { "wages": [300, 8000], "dependents": [true, false], "forgiveness": 246 },
+    { "wages": [20000, 8000], "dependents": [true, false], "forgiveness": 0 }
+  ],
+  "petition": [
+    { "wages": [500], "dependents": [true], "refund": 0 },
+    { "wages": [8000], "dependents": [false], "refund": 21.577792 },
+    { "wages": [8000], "dependents": [true], "refund": null },
+    { "wages": [5000, 8000], "dependents": [true, false], "refund": 21.577792 },
+    { "wages": [6000, 8000], "dependents": [true, false], "refund": null },
+    { "wages": [20000], "dependents": [true], "refund": 0 }
+  ]
+}

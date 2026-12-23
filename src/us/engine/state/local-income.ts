@@ -1,5 +1,5 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
-import type { FilingUnit, UsScenario } from "../../contracts/household.ts";
+import { type FilingUnit, federallyClaimable, type UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs, StateContext } from "../../contracts/stages.ts";
 import { group, number, positive, rows } from "../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
@@ -34,7 +34,11 @@ function paWorkers({ workers, filingUnit, jurisdictionInputs }: PaWages) {
       const adult = filingUnit.adults.find(a => a.id === w.workerId);
       if (!adult) throw new CoverageError("workers", "Missing PA worker");
       const pension = localRetirement(adult, jurisdictionInputs);
-      return { gross: decimalSum(w.grossAnnualWages, pension), earned: decimalSum(compensation(w), pension) };
+      return {
+        id: adult.id,
+        gross: decimalSum(w.grossAnnualWages, pension),
+        earned: decimalSum(compensation(w), pension),
+      };
     });
 }
 
@@ -59,6 +63,18 @@ function paLocalServices(
     }
   }
   return cents / (100 * population);
+}
+
+/** A dependent gets Schedule SP forgiveness only if the person claiming them qualifies (2025 PA-40
+ * instructions, "Who is Eligible" and "Students"), and the household does not say whether they do.
+ * A spouse who is not a dependent qualifies without them. Return the part of an award that does not
+ * depend on the claimant, assuming the claimant fails; undefined when the rest is material. */
+export function paAwardWithoutClaimant(award: number, adults: FilingUnit["adults"], pay: (adultId: string) => number) {
+  const dependents = adults.filter(federallyClaimable);
+  if (!award || !dependents.length) return award;
+  const total = (list: FilingUnit["adults"]) => decimalSum(...list.map(a => pay(a.id)));
+  const unknown = award * (total(dependents) / total(adults));
+  return unknown > materiality.annualTaxUsd ? undefined : award - unknown;
 }
 
 // An approved partial SP also qualifies for the full city rate reduction. Follow SP's
@@ -135,14 +151,22 @@ export function paLocalWages(input: PaWages) {
   const wage = (cityPay * rate) / 100;
   const eligible = gross && flag(params, "claim-refund") && paPetitionEligible(input);
   const relief = eligible ? wage - (cityPay * number(params, "petition-rate", "percent")) / 100 : 0;
+  // The petition needs an approved SP, so a dependent's share follows the claimant too.
+  const own = paAwardWithoutClaimant(relief, input.filingUnit.adults, id => workers.find(w => w.id === id)?.gross ?? 0);
   const refundGap =
     eligible === "unknown" && relief > materiality.annualTaxUsd
       ? {
           path: "paDescendantRelationships",
           reason: "Schedule SP needs the claimed descendant's relationship for the Philadelphia refund (#909)",
         }
-      : undefined;
-  const refund = eligible === true ? relief : 0;
+      : own === undefined
+        ? {
+            path: "claimableAsDependent",
+            reason:
+              "The Philadelphia refund depends on whether the person claiming this dependent qualifies for PA Tax Forgiveness (#989)",
+          }
+        : undefined;
+  const refund = eligible === true ? (own ?? 0) : 0;
   const lst = paLocalServices(schedules, workers);
   const retired = input.filingUnit.adults.filter(
     a => !input.workers.some(w => w.workerId === a.id && w.grossAnnualWages),

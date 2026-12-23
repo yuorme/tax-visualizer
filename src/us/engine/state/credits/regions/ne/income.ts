@@ -1,7 +1,7 @@
 import type { WorkerWageBases } from "../../../../../contracts/stages.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
-import { paRetirementCompensation } from "../../../local-income.ts";
+import { paAwardWithoutClaimant, paRetirementCompensation } from "../../../local-income.ts";
 import {
   CoverageError,
   federalEitcCredit,
@@ -86,6 +86,28 @@ function paForgiveness(input: CreditInput, params: Fields, dependents: number): 
     input.schedule.taxBeforeCredits,
     Math.max(0, 100 - steps * number(params, "reduction-per-step", "percent")),
   );
+}
+
+/** Schedule SP on a dependent's own return, or a dependent spouse's part of a joint one. */
+function paClaimantForgiveness(input: CreditInput, forgiveness: number) {
+  const own = paAwardWithoutClaimant(
+    forgiveness,
+    input.filingUnit.adults.filter(a => input.base.adultIds.includes(a.id)),
+    id =>
+      paCompensation(
+        input,
+        input.workers.filter(w => w.workerId === id),
+      ),
+  );
+  if (own === undefined)
+    throw new CoverageError(
+      "claimableAsDependent",
+      "Schedule SP depends on whether the person claiming this dependent qualifies for PA Tax Forgiveness (#989)",
+    );
+  const amount = Math.round(own);
+  return amount === forgiveness
+    ? { amount }
+    : { amount, assumption: "Assumes the person claiming this dependent does not qualify for PA Tax Forgiveness." };
 }
 
 export const incomeCredits: CreditRegistry = {
@@ -244,7 +266,7 @@ export const incomeCredits: CreditRegistry = {
       const count = input.filingUnit.dependents.filter(
         d => claimed(d) && d.relationship !== "other" && d.relationship !== "sibling",
       ).length;
-      return { amount: paForgiveness(input, params, count) };
+      return paClaimantForgiveness(input, paForgiveness(input, params, count));
     },
   },
   "pa-tax-forgiveness-relationships": {
@@ -267,7 +289,7 @@ export const incomeCredits: CreditRegistry = {
       const amount = paForgiveness(input, params, confirmed);
       if (possible !== confirmed && paForgiveness(input, params, possible) !== amount)
         throw new CoverageError("paDescendantRelationships", "Schedule SP needs the claimed descendant's relationship");
-      return { amount };
+      return paClaimantForgiveness(input, amount);
     },
   },
   "pa-working-pennsylvanians": {
