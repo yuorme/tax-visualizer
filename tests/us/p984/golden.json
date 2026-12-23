@@ -1,0 +1,42 @@
+{
+  "household": [
+    {
+      "id": "issue, $801 of care",
+      "wages": [31850, 2000],
+      "care": 801,
+      "locality": "montgomery",
+      "age": 70,
+      "benefits": { "gross": 24000, "taxable": 7572.5, "nontaxable": 16427.5 },
+      "lower": { "line14": 1199, "taxable": 14400, "schedule": 633, "county": 0, "annual": -2866.475 },
+      "higher": { "line14": 1200, "taxable": 14399, "schedule": 630, "county": 0, "annual": -2870.475 }
+    },
+    {
+      "id": "issue, $2,000 of care",
+      "wages": [31850, 2000],
+      "care": 2000,
+      "locality": "montgomery",
+      "age": 70,
+      "benefits": { "gross": 24000, "taxable": 7572.5, "nontaxable": 16427.5 },
+      "lower": { "line14": 0, "taxable": 14400, "schedule": 633, "county": 0, "annual": -2866.475 },
+      "higher": { "line14": 1200, "taxable": 13200, "schedule": 576, "county": 0, "annual": -2955.475 }
+    },
+    {
+      "id": "exactly $15",
+      "wages": [60000, 2000],
+      "care": 990,
+      "locality": "allegany",
+      "age": 40,
+      "lower": { "line14": 1010, "taxable": 43550, "schedule": 2017, "county": 1394, "annual": 8583 },
+      "higher": { "line14": 1200, "taxable": 43360, "schedule": 2008, "county": 1388, "annual": 8568 }
+    },
+    {
+      "id": "$16",
+      "wages": [60000, 2000],
+      "care": 991,
+      "locality": "allegany",
+      "age": 40,
+      "lower": { "line14": 1009, "taxable": 43550, "schedule": 2017, "county": 1394, "annual": 8583 },
+      "higher": { "line14": 1200, "taxable": 43359, "schedule": 2008, "county": 1387, "annual": 8567 }
+    }
+  ]
+}

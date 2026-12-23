@@ -7,6 +7,7 @@ import { hasBenefitStatements, missingDisabilityWages } from "../federal/seniors
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { unknownIndianaPension } from "../state/base/regions/mw/indiana.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
+import { carePayerRange } from "./maryland-payer.ts";
 
 type Result = Omit<HouseholdJurisdictionResult, "healthCost">;
 type Adult = FilingUnit["adults"][number];
@@ -131,8 +132,10 @@ export function pricePensionBounds(
             const trial = price(variant, wages);
             const cost = trial.tax.netYearlyTax;
             if (cost === null) return;
-            low = Math.min(low, cost);
-            high = Math.max(high, cost);
+            // A Maryland trial can also carry an unknown care payer.
+            const [below, above] = carePayerRange(trial.incomeTax);
+            low = Math.min(low, decimalSum(cost, below));
+            high = Math.max(high, decimalSum(cost, above));
             if (high - low > materiality.annualTaxUsd) return;
             common ??= trial;
           }

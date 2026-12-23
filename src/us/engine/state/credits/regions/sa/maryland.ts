@@ -143,6 +143,12 @@ export const dependentCare: CreditDefinition = {
       refundability: () => false,
       calculate: (env, { params }) => ({
         amount: Math.min(env.input.schedule.taxBeforeCredits, careAward(env, params)),
+        // Form 502 line 14 needs each spouse's share of the care on line 9.
+        ...(env.input.base.returnLines.maxTwoIncomeSubtraction !== undefined && {
+          assumption:
+            "Assume the spouse with less income paid the care expenses. " +
+            `Another split can change annual tax by at most $${materiality.annualTaxUsd}.`,
+        }),
       }),
     },
     {

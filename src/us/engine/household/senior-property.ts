@@ -30,6 +30,7 @@ import { ctRelief, nyDisabilityScenario, priceNortheast } from "../state/northea
 import { priceWestReturn } from "../state/west/bounds.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import type { ScoredElection } from "./elections.ts";
+import { priceCarePayer, saBillGap } from "./maryland-payer.ts";
 import { priceMidwest } from "./midwest-seniors.ts";
 
 // The home editor accepts the final bill including relief. A gross bill or statewide
@@ -690,7 +691,11 @@ export function priceSeniorElection(
       }),
     );
   if (data.jurisdiction === "US-MO") return priceMissouriElection(scenario, inputs, price);
-  if (["US-DE", "US-MD", "US-GA", "US-NC", "US-SC", "US-VA", "US-WV"].includes(data.jurisdiction))
+  if (data.jurisdiction === "US-MD")
+    return priceCarePayer(scenario, data, inputs, federal, price, trial =>
+      priceSouthAtlantic(scenario, data, inputs, trial),
+    );
+  if (["US-DE", "US-GA", "US-NC", "US-SC", "US-VA", "US-WV"].includes(data.jurisdiction))
     return priceSouthAtlantic(scenario, data, inputs, price);
   if (!["US-CO", "US-MT", "US-UT", "US-AZ", "US-ID", "US-NM"].includes(data.jurisdiction)) return price(inputs);
   const { adults, filingStatus } = scenario.filingUnit;
@@ -866,8 +871,7 @@ function priceSouthAtlantic(
     bill.origin === "User-entered" &&
     bill.value > 0;
   if (!gross && !retirement) return baseline;
-  const property = { path: "annualPropertyBill", reason: "Enter the bill after homestead or disability relief (#794)" };
-  const gaps = retirement ? [retirement, property] : [property];
+  const gaps = retirement ? [retirement, saBillGap] : [saBillGap];
   let low = Infinity;
   let high = -Infinity;
   const exceeds = () => high - low > materiality.annualTaxUsd;
