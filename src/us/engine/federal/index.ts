@@ -134,18 +134,25 @@ export const calculateFederal = (
           Math.max(0, amti - byStatus(amt, "exemption-phaseout-start", filingUnit.filingStatus)) *
             number(amt, "exemption-phaseout-rate", "fraction"),
       );
-      const amtTaxableExcess = Math.max(0, decimalSum(amti, -amtExemption));
+      const amtTaxableExcess = Math.max(0, amti - amtExemption);
       const amtRateBoundary = number(amt, "upper-rate-start", "USD/year");
-      // Wisconsin Schedule I distinguishes an exact tie from any positive Form 6251 line 11.
-      const tentativeMinimumTax = decimalSum(
-        decimalProduct(Math.min(amtTaxableExcess, amtRateBoundary), number(amt, "lower-rate", "fraction")),
-        decimalProduct(Math.max(0, amtTaxableExcess - amtRateBoundary), number(amt, "upper-rate", "fraction")),
-      );
+      const lowerRate = number(amt, "lower-rate", "fraction");
+      const upperRate = number(amt, "upper-rate", "fraction");
+      const tentativeMinimumTax =
+        Math.min(amtTaxableExcess, amtRateBoundary) * lowerRate +
+        Math.max(0, amtTaxableExcess - amtRateBoundary) * upperRate;
       let alternativeMinimumTax = 0;
       if (tentativeMinimumTax > 0) {
+        // Keep the reported worksheet lines stable. Wisconsin Schedule I needs decimal
+        // arithmetic for the line 11 comparison to distinguish a tie from positive AMT.
+        const excess = decimalSum(amti, -amtExemption);
+        const line9 = decimalSum(
+          decimalProduct(Math.min(excess, amtRateBoundary), lowerRate),
+          decimalProduct(Math.max(0, decimalSum(excess, -amtRateBoundary)), upperRate),
+        );
         const income = Math.max(0, decimalSum(agi, -deduction.line10Deduction, -enhanced));
         const line10 = regularIncomeTax(income, filingUnit.filingStatus, data, true);
-        alternativeMinimumTax = Math.max(0, decimalSum(tentativeMinimumTax, -line10));
+        alternativeMinimumTax = Math.max(0, decimalSum(line9, -line10));
       }
       const taxBeforeCredits = regular + alternativeMinimumTax;
       const earned = earnedIncomeCredit(filingUnit, earnedIncome, agi, data);
