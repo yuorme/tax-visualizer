@@ -1,9 +1,9 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { type FilingUnit, outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
-import type { JurisdictionInputs, SharedHouseholdQuantities } from "../../contracts/stages.ts";
+import type { JurisdictionInputs, SharedHouseholdQuantities, StateTaxBase } from "../../contracts/stages.ts";
 import type { FederalData, JurisdictionData } from "../../data/schema.ts";
 import { longTermCareLimit } from "../federal/deductions.ts";
-import { covered, group, number, program } from "../federal/parameters.ts";
+import { covered, type Fields, group, number, program, rows } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { ohioTaxablePension } from "../state/base/regions/mw/ohio-local.ts";
 import { section24Dependent } from "../state/credits/shared.ts";
@@ -12,21 +12,60 @@ import { decimalSum } from "../wage-arithmetic.ts";
 
 type Result = Omit<HouseholdJurisdictionResult, "healthCost">;
 
-// On a fixed federal tax-table row the Ohio charges move in one direction.
-// When a payment changes federal tax, also price the whole dollars either side
-// of each transition. A SALT deduction can hide a material interior maximum.
-function checkRange(max: number, price: (amount: number) => number | undefined) {
+// Price both adjacent dollars at every change of band. Within an Ohio band
+// the charges move in one direction, but SALT can change federal tax in the
+// other direction, so each federal tax change also starts a new band.
+function checkRange<T>(max: number, price: (amount: number) => T | undefined) {
   const first = price(0);
   if (first === undefined || !max) return first !== undefined;
   const last = price(max);
   if (last === undefined) return false;
-  function inspect(left: number, right: number, a: number, b: number): boolean {
+  function inspect(left: number, right: number, a: T, b: T): boolean {
     if (a === b || right - left <= 1) return true;
     const mid = Math.floor((left + right) / 2);
-    const federal = price(mid);
-    return federal !== undefined && inspect(left, mid, a, federal) && inspect(mid, right, federal, b);
+    const band = price(mid);
+    return band !== undefined && inspect(left, mid, a, band) && inspect(mid, right, band, b);
   }
   return inspect(0, max, first, last);
+}
+
+// MAGI and MAGI less exemptions both fall (or stay flat) as the qualifying
+// share grows. Count crossed limits on each basis, even when the tax at the
+// two ends matches. Under R.C. 5747.055(E) a smaller award can replace (D).
+function medicalBands(data: JurisdictionData, params: Fields, home: UsScenario["homeOverrides"]) {
+  const { credits, schedule } = data.incomeTax;
+  const magi: number[] = [];
+  const taxable: number[] = [];
+  const city = home?.ohMunicipalBase;
+  const cutoffs = group(params["municipal-agi-cutoffs"], "municipal-agi-cutoffs");
+  if (city?.kind === "ohio-agi" && city.municipality)
+    magi.push(number(cutoffs, city.municipality, "USD/year") - Math.round(city.deductionAddbacks) + 1);
+  else if (home?.ohMunicipalRatePercent === undefined && home?.cityEffectivePercentOfGross === undefined)
+    magi.push(number(cutoffs, "indian-hill", "USD/year") + 1);
+  if (credits.status === "available") {
+    for (const { params } of credits.programs) {
+      for (const key of ["magi-below", "full-rate-income-through-exclusive", "income-through-exclusive"])
+        if (params[key]) magi.push(number(params, key, "USD/year"));
+      for (const key of ["taxable-income-below", "income-less-exemptions-through-exclusive"])
+        if (params[key]) taxable.push(number(params, key, "USD/year"));
+      if (params.tiers)
+        for (const tier of rows(params.tiers, "tiers"))
+          if (tier["income-through"]) taxable.push(number(tier, "income-through", "USD/year") + 1);
+    }
+  }
+  if (schedule.status === "available") {
+    for (const { params } of schedule.programs) {
+      if (params["table-below"]) taxable.push(number(params, "table-below", "USD/year"));
+      if (params.brackets)
+        for (const bracket of rows(params.brackets, "brackets")) taxable.push(number(bracket, "from", "USD/year") + 1);
+    }
+  }
+  // The actual exemption amount tracks tier changes, including its phase-out.
+  return ({ adjustedGrossIncome, exemptions }: StateTaxBase) => {
+    const grossBand = magi.filter(limit => adjustedGrossIncome < limit).length;
+    const netBand = taxable.filter(limit => adjustedGrossIncome - exemptions < limit).length;
+    return `${exemptions}:${grossBand}:${netBand}`;
+  };
 }
 
 // Every medical, exemption and birthday trial needs each pension, election
@@ -152,6 +191,8 @@ export function priceOhioBounds(
     return Math.min(other.value, decimalSum(...limits));
   });
   if (maximumFullDeduction.status === "incomplete") return;
+  const bands = covered(() => costs && medicalBands(data, rule.params, home));
+  if (bands.status === "incomplete") return;
   const remainders =
     inputs.ordinaryPrivatePension || unit.adults.some(outsideWorkingAgeCoverage)
       ? []
@@ -223,7 +264,8 @@ export function priceOhioBounds(
           )
             return;
         }
-        return result.incomeTax.value.federal.netIncomeTax;
+        const { federal, stateReturn } = result.incomeTax.value;
+        return bands.value ? `${bands.value(stateReturn.bases[0])}:${federal.netIncomeTax}` : federal.netIncomeTax;
       };
       const ordinary = costs
         ? { withoutMedicareOrEmployerPlan: 0, longTermCare: 0, includedInOtherMedical: 0 }
