@@ -84,10 +84,6 @@ issueLinks:
   # Missing working-age owner statements and PIT-CG nonclaims still block the negative controls.
   US-NM:nm-child-day-care:914: 669
   US-NH:nh-low-moderate-property-relief: 732
-  # With Ohio's local rates missing (#420), a household without wages shows $0 county and city lines that cite
-  # no source, although Ohio school district tax on the traditional base reaches pension income.
-  US-OH:county-income: 420
-  US-OH:city-income: 420
 
 # Editable inputs: each entry the Household, Home, Driving and Retirement editors write, applied one at a time
 # to these profiles at home. The result must stay complete, and each effect must resolve to exactly the entered

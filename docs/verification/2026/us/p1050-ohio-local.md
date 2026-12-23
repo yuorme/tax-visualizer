@@ -366,6 +366,7 @@ The medical-expense and after-tax premium edits still need Ohio worksheet lines 
 and joint two-child households in both tenures. Those edits account for the remaining city and district
 blockers. Ohio stays withheld pending [#918](https://github.com/yuorme/tax-visualizer/issues/918) and
 [#736](https://github.com/yuorme/tax-visualizer/issues/736).
+[The #664 note](p664-oh.md) later clears the election for all 16 cases and the medical-expense edit.
 
 ## Counterexamples
 

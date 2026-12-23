@@ -1,0 +1,263 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { defaultUsScenario } from "../../../src/ui/country/us-scenario.ts";
+import { changeHome, type UsScenario } from "../../../src/us/contracts/household.ts";
+import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { profileScenario } from "../../../src/us/publication/check.ts";
+import { loadProfiles } from "../../../src/us/publication/load.ts";
+import { applyTopicPending } from "../../../src/us/ui/topics/fields.ts";
+import { viewSchema } from "../../../src/us/ui/topics/view.ts";
+import { child, complete, household, near, year } from "../p414-midwest/production.ts";
+import golden from "./golden.json" with { type: "json" };
+
+// Independent sums and form lines are in docs/verification/2026/us/p664-oh.md.
+const only = (...codes: string[]) => ({
+  ...year,
+  jurisdictions: year.jurisdictions.filter(j => codes.includes(j.jurisdiction)),
+});
+const data = only("US-OH");
+/** The Ohio bar, with the home's own data for its spending, mileage and home value defaults. */
+function ohioBar(s: UsScenario) {
+  const bar = calculateHousehold(s, only(s.home, "US-OH")).results.find(r => r.jurisdiction === "US-OH");
+  assert.ok(bar);
+  return bar;
+}
+const { profiles } = loadProfiles(2026);
+type Split = NonNullable<UsScenario["filingUnit"]["ohMedicalPremiums"]>;
+
+interface Case {
+  wages: number[];
+  ages: number[];
+  children?: number[];
+  /** Annual premium entries. Null keeps the page's default. */
+  premiums?: (number | null)[];
+  medical: number;
+  /** An owner's mortgage interest and property tax bill. */
+  mortgage?: number;
+  property?: number;
+}
+/** No spending or driving, so the total holds income, payroll, local and any property taxes alone. */
+function resident(
+  { wages, ages, children = [], premiums = [], medical, mortgage, property }: Case,
+  home: UsScenario["home"] = "US-OH",
+) {
+  const s = household(home, {
+    wages,
+    status: wages.length > 1 ? "married-filing-jointly" : "single",
+    dependents: children.map(age => child(age)),
+    entries: { annualUnreimbursedMedical: medical, ...(mortgage && { annualMortgageInterest: mortgage }) },
+    ...(property && { tenure: "owner", overrides: { annualPropertyBill: property } }),
+  });
+  s.filingUnit.ohPriorLumpSumRetirementCredit = false;
+  for (const [i, adult] of s.filingUnit.adults.entries()) {
+    adult.age = ages[i];
+    delete adult.healthPremiumTreatment;
+    delete adult.annualHealthPremium;
+    if (typeof premiums[i] === "number") adult.annualHealthPremium = premiums[i];
+  }
+  return s;
+}
+const afterTax = (s: UsScenario, ...workers: number[]) => {
+  for (const i of workers) s.filingUnit.adults[i].healthPremiumTreatment = "after-tax";
+  return s;
+};
+const total = (s: UsScenario) => complete(s, data).bar.tax.netYearlyTax;
+const line1 = (amount: number, includedInOtherMedical = amount): Split => ({
+  withoutMedicareOrEmployerPlan: amount,
+  federalEligibleLine1: amount,
+  longTermCare: 0,
+  includedInOtherMedical,
+});
+const care = (amount: number, longTermCareInsuredId: string): Split => ({
+  withoutMedicareOrEmployerPlan: 0,
+  longTermCare: amount,
+  federalEligibleLongTermCare: amount,
+  longTermCareInsuredId,
+  includedInOtherMedical: amount,
+});
+function gaps(s: UsScenario) {
+  const [bar] = calculateHousehold(s, data).results;
+  assert.equal(bar.tax.status, "incomplete");
+  assert.equal(bar.tax.netYearlyTax, null);
+  assert.equal(bar.tax.eligibleForRanking, false);
+  return bar.tax.gaps.map(g => `${g.path} ${g.reason}`).join("\n");
+}
+const near6 = (actual: number | null, expected: number) =>
+  assert.ok(actual !== null && Math.abs(actual - expected) < 1e-6, `${actual} != ${expected}`);
+
+for (const [name, expected] of Object.entries(golden.complete))
+  test(`Ohio medical worksheet with an employer plan, at home and beside Texas: ${name}`, () => {
+    const setup = expected as unknown as Case;
+    const s = resident(setup);
+    if (name === "second-premium-after-tax") afterTax(s, 1);
+    const away = resident(setup, "US-TX");
+    if (name === "second-premium-after-tax") afterTax(away, 1);
+    const result = complete(s, data);
+    // An entered property bill belongs to the home alone, so the owner has no matching column.
+    for (const bar of setup.property ? [result.bar] : [result.bar, ohioBar(away)]) {
+      assert.equal(bar.tax.status, "complete");
+      near6(bar.tax.netYearlyTax, expected.total);
+      const line = (id: string) => bar.tax.lines.find(l => l.id === id)?.amount;
+      near(line("state-income"), expected.state, `${name} state`);
+      near(line("county-income"), expected.school / golden.population, `${name} school`);
+      near(line("city-income"), expected.city / golden.population, `${name} city`);
+      near(line("federal-income"), expected.federal, `${name} federal`);
+    }
+    const [base] = result.income.stateReturn.bases;
+    assert.equal(base.subtractions, expected.deduction);
+    assert.equal(base.taxableIncome, expected.taxable);
+    assert.match(JSON.stringify(result.bar.tax.lines), /subject to the Ohio AGI floor/);
+  });
+
+test("Long-term care premiums already above the floor leave the Ohio deduction unchanged", () => {
+  const { "single-medical": single, "family-default-plan": family } = golden.complete;
+  const one = resident(single);
+  one.filingUnit.ohMedicalPremiums = care(500, "adult-0");
+  near6(total(one), single.total);
+  const four = resident(family);
+  four.filingUnit.ohMedicalPremiums = care(500, "child-7");
+  near6(total(four), family.total);
+  // The wrong line would understate the household's tax by $129.
+  one.filingUnit.ohMedicalPremiums = line1(15000);
+  near6(total(one), golden.line1["single-medical"]);
+});
+
+test("Ohio withholds only where an employer plan is not shown", () => {
+  const wages = [60000, 40000];
+  // An explicit zero premium says nothing about marketplace premiums inside the medical entry.
+  assert.match(
+    gaps(resident({ wages: [60000], ages: [35], premiums: [0], medical: 15000 })),
+    /ohMedicalPremiums.*#664/,
+  );
+
+  // One spouse's own premium does not show that the other could join.
+  const one = resident({ wages, ages: [40, 40], premiums: [3000, 0], medical: 15000 });
+  assert.match(gaps(one), /ohMedicalPremiums/);
+  for (const [i, split] of [line1(0), line1(15000)].entries()) {
+    one.filingUnit.ohMedicalPremiums = split;
+    near6(total(one), golden.line1["one-spouse-pretax"][i]);
+  }
+
+  // The launch check's $3,000 premium for each earner. Its true worksheet line moves tax by $89 and $169.
+  const single = afterTax(resident({ wages: [60000], ages: [35], premiums: [3000], medical: 0 }), 0);
+  const family = afterTax(
+    resident({ wages, ages: [40, 38], children: [7, 11], premiums: [3000, 3000], medical: 0 }),
+    0,
+    1,
+  );
+  for (const [s, premium, totals] of [
+    [single, 3000, golden.line1["single-after-tax"]],
+    [family, 6000, golden.line1["family-after-tax"]],
+  ] as const) {
+    assert.match(gaps(s), /ohMedicalPremiums/);
+    for (const [i, amount] of [0, premium].entries()) {
+      s.filingUnit.ohMedicalPremiums = line1(amount, 0);
+      near6(total(s), totals[i]);
+    }
+  }
+});
+
+test("Schedule A's age limit bounds the long-term care premiums a medical entry can hold", () => {
+  const [[through, first], [next, second]] = golden.longTermCare.limits;
+  const [ordinary, limited, over] = golden.longTermCare.totals;
+  const zero = {
+    home: "US-OH" as const,
+    year: 2026 as const,
+    cityEffectivePercentOfGross: 0,
+    countyEffectivePercentOfGross: 0,
+  };
+  const setup = { wages: [60000], ages: [through], medical: 2000 };
+  const s = resident(setup);
+  s.homeOverrides = zero;
+  near6(total(s), ordinary);
+  s.filingUnit.ohMedicalPremiums = care(first, "adult-0");
+  near6(total(s), limited);
+  assert.ok(ordinary - limited <= 15);
+
+  const older = resident({ ...setup, ages: [next] });
+  older.homeOverrides = zero;
+  assert.match(gaps(older), /ohMedicalPremiums/);
+  older.filingUnit.ohMedicalPremiums = care(second, "adult-0");
+  near6(total(older), over);
+  assert.ok(ordinary - over > 15);
+
+  // Each insured person has a separate limit, so a second person can double the effect.
+  const joint = resident({ wages: [60000, 40000], ages: [through, through], medical: 2000 });
+  joint.homeOverrides = zero;
+  assert.match(gaps(joint), /ohMedicalPremiums/);
+  // A $400 entry cannot hold more than $400 of premiums: 2.75% × $400 = $11.
+  joint.household.annualUnreimbursedMedical = 400;
+  complete(joint, data);
+});
+
+test("An unanswered Ohio election is the only question left beside a harmless medical entry", () => {
+  const expected = golden.complete["single-medical"];
+  const s = resident(expected);
+  delete s.filingUnit.ohPriorLumpSumRetirementCredit;
+  const reasons = gaps(s);
+  assert.match(reasons, /ohPriorLumpSumRetirementCredit.*#664/);
+  assert.doesNotMatch(reasons, /ohMedicalPremiums/);
+  const [bar] = calculateHousehold(s, data).results;
+  const line = (id: string) => bar.tax.lines.find(l => l.id === id)?.amount;
+  near(line("county-income"), expected.school / golden.population, "school");
+  near(line("city-income"), expected.city / golden.population, "city");
+  // A material question still appears beside it.
+  s.filingUnit.adults[0].annualHealthPremium = 0;
+  assert.match(gaps(s), /ohMedicalPremiums/);
+});
+
+for (const profile of profiles)
+  for (const tenure of profile.tenures)
+    test(`Ohio completes the launch household at home and beside New York: ${profile.id} ${tenure}`, () => {
+      for (const home of ["US-OH", "US-NY"] as const) {
+        const s = profileScenario(profile, tenure, home, "US-OH");
+        const { tax } = ohioBar(s);
+        assert.equal(tax.status, "complete");
+        // The launch assumption equals the answer a household without the credit gives, and only that answer.
+        s.filingUnit.ohPriorLumpSumRetirementCredit = false;
+        assert.equal(ohioBar(s).tax.netYearlyTax, tax.netYearlyTax);
+      }
+    });
+
+test("The Ohio launch claim means no earlier election and leaves pensions unclassified", () => {
+  const s = household("US-OH", { wages: [60000] });
+  const [adult] = s.filingUnit.adults;
+  s.seniorResidence = "launch-2026";
+  delete s.filingUnit.ohPriorLumpSumRetirementCredit;
+  adult.annualQualifyingPension = 10000;
+  assert.match(gaps(s), /ohRetirementIncome/);
+  adult.ohRetirementIncome = 10000;
+  // Over $8,000 of retirement income keeps the full $200 annual credit, which an earlier election would bar.
+  const state = () => complete(s, data).bar.tax.lines.find(l => l.id === "state-income")?.amount ?? 0;
+  const launched = state();
+  s.filingUnit.ohPriorLumpSumRetirementCredit = true;
+  s.filingUnit.ohAnnualLumpSumCarryforward = 0;
+  assert.equal(state() - launched, 200);
+});
+
+test("Personal Ohio households confirm the election through the Retirement topic, home and destination", () => {
+  const annual = golden.carryforward;
+  for (const [home, destination] of [
+    ["US-OH", undefined],
+    ["US-CA", "US-OH"],
+  ] as const) {
+    const s = changeHome(defaultUsScenario(), home);
+    s.filingUnit.adults[0].grossAnnualWages = 60000;
+    const view = viewSchema.parse({ destination });
+    const ohio = () => ohioBar(s).tax;
+    const before = ohio();
+    assert.equal(before.status, "incomplete");
+    assert.ok(before.gaps.every(g => g.path === "ohPriorLumpSumRetirementCredit" || g.reason.includes("#664")));
+    applyTopicPending("Retirement", s, view, new Map([["ohPriorLumpSumRetirementCredit", "false"]]));
+    const none = ohio();
+    assert.equal(none.status, "complete");
+    // The smallest first-tier credit at age 31 is $25 × 51.2 = $1,280. With no tax that year it leaves
+    // $1,280 / 50.2 = $25 for each later year, so the page cannot assume the answer.
+    applyTopicPending("Retirement", s, view, new Map([["ohPriorLumpSumRetirementCredit", "true"]]));
+    assert.equal(ohio().status, "incomplete");
+    applyTopicPending("Retirement", s, view, new Map([["ohAnnualLumpSumCarryforward", String(annual)]]));
+    const carried = ohio();
+    assert.equal(carried.status, "complete");
+    near(none.netYearlyTax - carried.netYearlyTax, annual, "carryforward");
+  }
+});

@@ -262,6 +262,7 @@ function calculateBar(
   else if (jurisdiction === "US-OH" && !uncertainDisability) {
     const priced = priceOhioBounds(
       scenario,
+      federalData,
       data,
       quantities,
       resolved,

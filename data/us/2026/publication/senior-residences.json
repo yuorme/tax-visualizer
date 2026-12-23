@@ -41,6 +41,13 @@
       "sources": ["p801-ut-renter"],
       "owner": "Assume no qualifying prior rent or surviving-spouse claim.",
       "renter": "Assume the claimant is under the prior-year age limit and has no surviving-spouse claim."
+    },
+    "US-OH": {
+      "ohPriorRetirementElection": false,
+      "levies": [],
+      "sources": ["p414-oh-retirement-law"],
+      "owner": "Assume no Ohio lump sum retirement credit in an earlier year.",
+      "renter": "Assume no Ohio lump sum retirement credit in an earlier year."
     }
   },
   "jurisdictions": {

@@ -1,8 +1,9 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { type FilingUnit, outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
-import type { JurisdictionInputs, SharedHouseholdQuantities } from "../../contracts/stages.ts";
-import type { JurisdictionData } from "../../data/schema.ts";
-import { covered, number } from "../federal/parameters.ts";
+import type { JurisdictionInputs, SharedHouseholdQuantities, WorkerWageBases } from "../../contracts/stages.ts";
+import type { FederalData, JurisdictionData } from "../../data/schema.ts";
+import { longTermCareLimit } from "../federal/deductions.ts";
+import { covered, group, number, program } from "../federal/parameters.ts";
 import type { HouseholdJurisdictionResult } from "../household.ts";
 import { ohioTaxablePension } from "../state/base/regions/mw/ohio-local.ts";
 import { section24Dependent } from "../state/credits/shared.ts";
@@ -74,6 +75,18 @@ function pensionChoices(scenario: UsScenario, inputs: JurisdictionInputs, remain
   return choices;
 }
 
+// R.C. 5747.01(A)(10)(a) closes worksheet line 1 to a taxpayer who can join a plan that either spouse's employer
+// helps pay for. A pre-tax premium shows that: "Salary reduction contributions are employer contributions" (Prop.
+// Treas. Reg. 1.125-1(r)(2)). The default premium is one plan for the whole household. A premium entered for one
+// worker does not show that the other spouse could join, so each spouse then needs a pre-tax premium of their own.
+function employerPlanEligible(unit: FilingUnit, workers: readonly WorkerWageBases[]) {
+  const pretax = workers.filter(w => w.section125Reduction > 0);
+  return (
+    pretax.some(w => w.healthPremium.status === "available" && w.healthPremium.origin === "Default") ||
+    unit.adults.every(a => pretax.some(w => w.workerId === a.id))
+  );
+}
+
 // Share one annual range across the outer disability/payroll scenarios too.
 // Cancel fixed lines before comparing to keep an exact tolerance tie.
 export function ohioRange() {
@@ -100,6 +113,7 @@ export function ohioRange() {
 // cannot distinguish a harmless worksheet omission from a state tax cliff.
 export function priceOhioBounds(
   scenario: UsScenario,
+  federal: FederalData,
   data: JurisdictionData,
   quantities: SharedHouseholdQuantities,
   inputs: JurisdictionInputs,
@@ -143,6 +157,17 @@ export function priceOhioBounds(
               : 0,
           ),
         );
+  // With line 1 closed, only line 2 avoids the AGI floor. Schedule A counts the whole medical entry, so any
+  // long-term care premiums inside it are within each insured person's federal limit.
+  const employerPlan = employerPlanEligible(unit, quantities.workers.value);
+  const care = covered(() => {
+    if (!employerPlan || !costs || other.status !== "available") return costs;
+    const { params } = program(federal, "incomeTax", "us-federal-itemized-deductions-v1", unit.filingStatus);
+    const medical = group(params.medical, "medical");
+    const limits = [...unit.adults, ...unit.dependents].map(person => longTermCareLimit(person, medical));
+    return Math.min(other.value, decimalSum(...limits));
+  });
+  if (care.status === "incomplete") return;
   const remainders =
     inputs.ordinaryPrivatePension || unit.adults.some(outsideWorkingAgeCoverage)
       ? []
@@ -175,12 +200,20 @@ export function priceOhioBounds(
           remaining = decimalSum(remaining, -part);
           return { ...a, ohAdultMunicipalWages: part };
         });
-        const result = price(
-          { ...scenario, filingUnit: { ...choice, adults, dependents, ohMedicalPremiums: split } },
-          facts,
-        );
+        const history = choice.ohPriorLumpSumRetirementCredit;
+        const bar = (ohPriorLumpSumRetirementCredit: boolean | undefined) =>
+          price(
+            {
+              ...scenario,
+              filingUnit: { ...choice, adults, dependents, ohMedicalPremiums: split, ohPriorLumpSumRetirementCredit },
+            },
+            facts,
+          );
+        // An unanswered election history leaves every total open. Price the other facts with no prior election, so
+        // that a harmless one adds no gap of its own. An answer prices them again.
+        const result = bar(history ?? false);
         if (result.tax.status !== "complete" || result.incomeTax.status !== "complete") return;
-        common ??= result;
+        common ??= history === undefined ? bar(undefined) : result;
         range.add(result);
         if (range.material) return;
         return result.incomeTax.value.federal.netIncomeTax;
@@ -192,8 +225,8 @@ export function priceOhioBounds(
       if (!checkRange(pay, wages => trial(wages, ordinary))) return;
       if (!costs || other.status !== "available") continue;
       // Lines 3 and 4 face the AGI floor. Lines 1 and 2 do not. Vary federal
-      // eligibility independently, including an Ohio-only premium.
-      for (const eligible of [true, false]) {
+      // eligibility independently, including an Ohio-only premium on line 1.
+      for (const eligible of employerPlan ? [true] : [true, false]) {
         // All four worksheet lines are whole-dollar inputs for an unknown
         // split. Explicitly entered cents still round separately on the form.
         const premium = (amount: number) => ({
@@ -203,7 +236,7 @@ export function priceOhioBounds(
           federalEligibleLine1: eligible ? amount : 0,
         });
         for (const wages of pay ? [0, pay] : [0]) {
-          if (!checkRange(Math.floor(costs), amount => trial(wages, premium(amount)))) return;
+          if (!checkRange(Math.floor(care.value), amount => trial(wages, premium(amount)))) return;
         }
       }
     }
