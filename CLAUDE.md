@@ -24,9 +24,7 @@ Use `quota-router status` for usage and reset times at startup, after restarts a
 1. Plan each dispatch or fix round among eligible models for the job or paired slot. From the repo, run
    `quota-router plan --role <role> [--exclude <model>]... --json`. Elsewhere, pass `--project ~/.quota-router.toml`.
    Until [strict tiers](https://github.com/yuorme/quota-router/issues/23) land,
-   start with `--exclude opus --exclude sonnet --exclude claude-opus-5-5` (keep agy's Opus for `reporter`).
-   Use exact configured IDs.
-   For paired reviews, exclude the other slot's model under all its configured IDs on every planning pass.
+   start with `--exclude opus --exclude sonnet`. Use exact configured IDs.
 2. Plan each paired slot separately. Before acting on any `run` or expanding eligibility, apply AGENTS.md's pairing
    and [usage-wait rules](AGENTS.md#when-an-agent-or-model-is-out). Whenever they pause dispatch, keep the slot open
    and schedule a recheck at the paused candidate's `wait_until` in `considered`, or on job completion for a
