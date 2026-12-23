@@ -1244,7 +1244,7 @@ export const comparisonBills = [
     "IL",
     "Illinois",
     "Schedule ICR credit",
-    "property tax paid this year after homestead exemptions and any senior assessment freeze, usually the prior year’s levy. Include qualifying back taxes and the seller’s prorated tax paid at closing. Exclude unpaid installments, interest, penalties and fees. Enter the eligible Schedule ICR share separately if it differs.",
+    "property tax paid this year after homestead exemptions and any senior assessment freeze, usually the prior year’s levy. Include qualifying back taxes. If you sold the home, include your prorated current-year tax paid at closing. If you bought it, exclude tax the seller reimbursed you at closing. Exclude unpaid installments, interest, penalties and fees. Enter the eligible Schedule ICR share separately if it differs.",
   ),
   paidBill(
     "MA",

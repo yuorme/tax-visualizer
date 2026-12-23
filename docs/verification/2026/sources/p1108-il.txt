@@ -3,7 +3,8 @@ URL: https://www.ilga.gov/legislation/ilcs/fulltext?DocName=003500050K208
 Fetched: 2026-12-22
 Extraction: Illinois General Assembly text retrieved through web search. Direct fetch-source failed and curl returned Access Denied. No original hash is claimed.
 
-Credit base excerpt:
-5% of real property taxes paid by such taxpayer during the taxable year on the principal residence of the taxpayer.
+Credit base (summary and excerpt):
+For tax years ending on or after December 31, 1991, an individual gets a credit of 5% of the real property tax paid during the year on the individual's principal residence.
+For multi-unit or multi-use structures and farm dwellings, count only “that portion of the total taxes which is attributable to such principal residence.”
 
 The section bars the credit above adjusted gross income of $500,000 for joint federal filers and $250,000 for other filers from 2017 onward.

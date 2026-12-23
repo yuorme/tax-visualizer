@@ -1380,6 +1380,7 @@ async function exercise(page) {
   const meBar = page.locator('#us-region-plot [aria-label^="ME ·"]');
   assert.equal(await field("meEligiblePropertyTax").count(), 0);
   await fill("meComparisonPropertyBill", 3300);
+  assert.equal(await field("meEligiblePropertyTax").getAttribute("placeholder"), "3300");
   assert.equal(await selected("meDisabledVeteran"), "Default · Unknown");
   assert.match(await meBar.getAttribute("aria-label"), /Coverage gap/);
   await select("meDisabledVeteran", "false");
@@ -1389,6 +1390,7 @@ async function exercise(page) {
   await away("US-IL");
   assert.equal(await field("ilEligiblePropertyTax").count(), 0);
   await fill("ilComparisonPropertyBill", 3300);
+  assert.equal(await field("ilEligiblePropertyTax").getAttribute("placeholder"), "3300");
   assert.equal(await total("comparison"), "$9,638");
   await fill("ilEligiblePropertyTax", 2300);
   assert.equal(await total("comparison"), "$9,688");

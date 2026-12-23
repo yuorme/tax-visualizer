@@ -451,6 +451,7 @@ export function fieldsFor(
     resolved: ResolvedInput | undefined,
     write: (value?: number) => void,
     help = "",
+    defaultAmount?: number,
   ) {
     function display(n: number) {
       if (kind === "efficiency") return n === 0 && !metric ? "∞" : round(displayEfficiency(n, view.units), 6);
@@ -466,7 +467,12 @@ export function fieldsFor(
       label,
       entered: entry !== undefined,
       entry: entry === undefined ? prefill : display(entry),
-      effective: resolved && resolved.status !== "available" ? resolved.reason : prefill,
+      effective:
+        defaultAmount !== undefined
+          ? display(entry ?? defaultAmount)
+          : resolved && resolved.status !== "available"
+            ? resolved.reason
+            : prefill,
       hint: [help, source].filter(Boolean).join(" "),
       set(raw) {
         if (raw === "") return write(undefined);
@@ -1676,7 +1682,7 @@ export function fieldsFor(
               ? " Enter the net property tax for Schedule H after the school levy, first dollar and lottery and gaming credits. Subtract any separately received lottery and gaming credit once. Select Yes for property relief."
               : "") +
           (s.home === "US-ME" || s.home === "US-IL"
-            ? ` Enter the full bill you paid before the ${s.home === "US-ME" ? "Property Tax Fairness Credit" : "Schedule ICR credit"}. If only part of it qualifies for the credit, a field for that part appears next.`
+            ? ` Enter the full bill you paid before the ${s.home === "US-ME" ? "Property Tax Fairness Credit" : "Schedule ICR credit"}. If only part qualifies, enter that amount in the eligible tax field.`
             : "") +
           (nmBeforeRebate
             ? " Enter the tax billed before the PIT-RC county rebate. If you already subtracted it, choose Yes for property relief included in the bill."
@@ -2083,7 +2089,8 @@ export function fieldsFor(
         unit.ilEligiblePropertyTax,
         undefined,
         v => setOptional(unit, "ilEligiblePropertyTax", v),
-        "Enter tax paid this year for the time you owned and lived in your principal residence, usually from the prior year’s levy. Include qualifying back taxes and the seller’s prorated tax paid at closing. Exclude interest, penalties, fees, other units, separately deeded condo parking and the federally deductible business portion. Blank uses the full bill. The credit uses at most the bill.",
+        "Enter tax paid this year for the time you owned and lived in your principal residence, usually from the prior year’s levy. Include qualifying back taxes. If you sold the home, include your prorated current-year tax paid at closing. If you bought it, exclude tax the seller reimbursed you at closing. Exclude interest, penalties, fees, other units, separately deeded condo parking and the federally deductible business portion. Blank uses the full bill. The credit uses at most the bill.",
+        s.home === "US-IL" ? s.homeOverrides?.annualPropertyBill : s.ilComparisonPropertyBill,
       );
     if (showsState(s.home, view, "US-RI")) {
       choice(
@@ -2166,6 +2173,7 @@ export function fieldsFor(
           undefined,
           v => setOptional(unit, "meEligiblePropertyTax", v),
           "Blank uses the full bill for a single-family home on up to 10 acres. For a larger lot, ask the assessor for the tax on your home and the first 10 acres. Exclude other dwelling units and space used only for business. Enter only your qualifying payment, up to the full bill. Enter tax paid by Maine separately.",
+          s.home === "US-ME" ? s.homeOverrides?.annualPropertyBill : s.meComparisonPropertyBill,
         );
         numeric(
           "meDeferredTax",

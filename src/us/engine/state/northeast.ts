@@ -96,6 +96,7 @@ export function vermontVeterans(u: FilingUnit) {
 }
 
 const reasons: Record<string, string> = {
+  "jurisdictionInputs.annualOwnerTax": "Enter the owner’s property tax payment for Schedule PTFC",
   annualPropertyBill: "Enter the final property bill after relief (#794)",
   ctRailroadRemainder: "Enter taxable railroad benefits remaining after CT line 41 (#696)",
   riPartialMonthMember: "Confirm whether a listed dependent shared your home for part of a month (#794)",
@@ -184,7 +185,12 @@ export function priceNortheast<T>(
     }
     if (personal && tenure === "renter" && u.riEligibleRent === undefined) claims.push("riEligibleRent");
   }
-  if (code === "US-ME" && personal && u.meDisabledVeteran === undefined) claims.push("meDisabledVeteran");
+  if (code === "US-ME") {
+    // Vary the cash payment together with veteran status and taxable benefits on filed lines.
+    if (tenure === "owner" && bill.status === "missing" && u.meEligiblePropertyTax !== 0)
+      claims.push("jurisdictionInputs.annualOwnerTax");
+    if (personal && u.meDisabledVeteran === undefined) claims.push("meDisabledVeteran");
+  }
   if (code === "US-VT") {
     if (tenure === "renter" && personal && subsidy !== "subsidized" && subsidy !== "unsubsidized")
       claims.push("housingSubsidyStatus");

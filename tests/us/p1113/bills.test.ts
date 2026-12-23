@@ -152,6 +152,21 @@ for (const [state, key, comparison, otherKey, otherBill] of [
         };
       }
 
+      test(`${key} shows the current bill without saving a default (${where})`, () => {
+        const s = start();
+        for (const amount of ["3300", "0", "3400"]) {
+          apply(s, [bill, amount]);
+          assert.equal(offered(s)?.effective, amount);
+          assert.equal(offered(s)?.entry, "");
+          assert.equal(reload(s).filingUnit[key], undefined);
+        }
+        apply(s, [key, "0"]);
+        assert.equal(offered(s)?.entry, "0");
+        assert.equal(offered(s)?.effective, "0");
+        apply(s, [key, ""]);
+        assert.equal(offered(s)?.effective, "3400");
+      });
+
       test(`${key} waits for its bill and survives edits to it (${where})`, () => {
         const s = start();
         assert.equal(offered(s), undefined);

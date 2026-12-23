@@ -216,10 +216,20 @@ export const housingCredits: CreditRegistry = {
       if (incomeShare >= base) return { amount: 0 };
       let tax: number;
       if (input.quantities.tenure === "owner") {
-        const bill = housingPayment(input);
-        // Line 4 combines the qualifying part of the owner's payment and the state's payment.
+        // Line 4 increases with the cash bill. On filed lines priceNortheast tests zero and
+        // the entire qualifying payment, keeping the state's payment at both endpoints.
+        const { annualOwnerTax, northeastClaimBound } = input.jurisdictionInputs;
+        const bill =
+          updated && annualOwnerTax.status === "missing"
+            ? northeastClaimBound === "maximum"
+              ? Infinity
+              : 0
+            : housingPayment(input);
         const paid = updated ? Math.min(bill, input.filingUnit.meEligiblePropertyTax ?? bill) : bill;
-        tax = Math.round(decimalSum(paid, updated ? (input.filingUnit.meDeferredTax ?? 0) : 0));
+        tax =
+          paid === Infinity
+            ? Infinity
+            : Math.round(decimalSum(paid, updated ? (input.filingUnit.meDeferredTax ?? 0) : 0));
       } else {
         let rent = Math.round(
           amount(input.jurisdictionInputs.annualQualifyingRent, "jurisdictionInputs.annualQualifyingRent"),

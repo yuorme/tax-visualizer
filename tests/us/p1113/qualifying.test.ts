@@ -33,6 +33,67 @@ const cases: Golden[] = JSON.parse(readFileSync(new URL("golden.json", import.me
 const data = loadYear(2026);
 const calculateFiled = createStateCreditCalculator({ federalData: data.federal });
 
+// Standalone filed lines can retain a qualifying amount even when the cash bill is unknown.
+// A null credit means the possible net taxes differ by more than $15 (see p1113.md).
+for (const [state, qualifying, deferred, veteran, tax, credit] of [
+  ["US-ME", 0, 2400, false, 983, 800],
+  ["US-ME", 0, 2400, true, 983, 1600],
+  ["US-ME", 0, 2400, undefined, 983, null],
+  ["US-ME", 1615, 0, false, 983, 0],
+  ["US-ME", 1616, 0, false, 983, null],
+  ["US-ME", 7, 2400, true, 983, 1600],
+  ["US-ME", 8, 2400, true, 983, null],
+  ["US-ME", 5, 1605, undefined, 983, 5],
+  ["US-ME", 6, 1605, undefined, 983, null],
+  ["US-ME", undefined, 3600, false, 983, 2000],
+  ["US-ME", undefined, 3985, true, 983, 3985],
+  ["US-ME", undefined, 3984, true, 983, null],
+  ["US-IL", 0, 0, false, 1786, 0],
+  ["US-IL", 309, 0, false, 1786, 0],
+  ["US-IL", 310, 0, false, 1786, null],
+  ["US-IL", undefined, 0, false, 15, 0],
+  ["US-IL", undefined, 0, false, 16, null],
+] as const) {
+  test(`${state} missing bill, eligible ${qualifying}, deferral ${deferred}, veteran ${veteran}, liability ${tax}`, () => {
+    const me = state === "US-ME";
+    const jurisdiction = data.jurisdictions.find(j => j.jurisdiction === state);
+    assert.ok(jurisdiction);
+    const filed = (me ? northeastInput : midwestInput)({
+      id: "missing-bill",
+      jurisdiction: state,
+      income: 40000,
+      adultAge: 70,
+      tax,
+      expected: {},
+      net: 0,
+    });
+    filed.jurisdictionInputs.annualOwnerTax = { status: "missing", unit: "USD/year", reason: "Unknown bill" };
+    const result = calculateFiled({
+      ...filed,
+      data: jurisdiction,
+      filingUnit: {
+        ...filed.filingUnit,
+        ...(me
+          ? { meEligiblePropertyTax: qualifying, meDeferredTax: deferred, meDisabledVeteran: veteran }
+          : { ilEligiblePropertyTax: qualifying }),
+      },
+    });
+    if (credit === null) {
+      assert.equal(result.status, "incomplete");
+      const paths = result.gaps.map(gap => gap.path);
+      assert.equal(paths.includes("jurisdictionInputs.annualOwnerTax"), qualifying !== 0);
+      if (veteran === undefined) assert.ok(paths.includes("meDisabledVeteran"));
+      return;
+    }
+    const value = complete(result);
+    assert.equal(
+      value.returnLines[me ? "credit:me-property-fairness:applied" : "credit:il-property-credit:applied"],
+      credit,
+    );
+    assert.equal(value.netIncomeTax, tax - credit);
+  });
+}
+
 for (const c of cases) {
   const me = c.state === "US-ME";
   const joint = c.status === "joint";
