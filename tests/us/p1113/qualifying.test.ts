@@ -1,11 +1,19 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { defaultUsScenario, readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
+import {
+  defaultUsScenario,
+  readUsDraft,
+  restoreUsScenario,
+  usScenarioHash,
+} from "../../../src/ui/country/us-scenario.ts";
+import { readCountryScenario } from "../../../src/ui/scenario-url.ts";
 import { changeHome, parseScenario } from "../../../src/us/contracts/household.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
+import { profileScenario } from "../../../src/us/publication/check.ts";
+import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { child } from "../p5/helpers.ts";
@@ -33,11 +41,29 @@ const cases: Golden[] = JSON.parse(readFileSync(new URL("golden.json", import.me
 const data = loadYear(2026);
 const calculateFiled = createStateCreditCalculator({ federalData: data.federal });
 
+test("every existing launch link and device save still loads", () => {
+  const { profiles } = loadProfiles(2026);
+  let count = 0;
+  for (const { jurisdiction } of data.jurisdictions)
+    for (const profile of profiles)
+      for (const tenure of profile.tenures) {
+        const s = profileScenario(profile, tenure, jurisdiction, jurisdiction, data.nhDp8Towns);
+        const saved = JSON.parse(JSON.stringify(s));
+        assert.deepEqual(restoreUsScenario(saved), saved);
+        assert.deepEqual(
+          readCountryScenario(usScenarioHash(s), () => null),
+          { country: "US", state: saved },
+        );
+        count++;
+      }
+  assert.equal(count, 1530);
+});
+
 for (const [state, bill, share, region] of [
   ["US-ME", "meComparisonPropertyBill", "meEligiblePropertyTax", "northeast"],
   ["US-IL", "ilComparisonPropertyBill", "ilEligiblePropertyTax", "midwest"],
 ] as const) {
-  test(`${state} saves a payment with its bill without adding editor fields (#1113)`, () => {
+  test(`${state} keeps new facts in the engine and rejects them at page load (#1113)`, () => {
     const s = changeHome(defaultUsScenario(), "US-NV");
     s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: 3300 };
     s.filingUnit[share] = 2300;
@@ -52,6 +78,22 @@ for (const [state, bill, share, region] of [
     home.homeOverrides = { home: state, year: home.year, annualPropertyBill: 3300 };
     home.filingUnit[share] = 2300;
     assert.equal(changeHome(home, "US-NV").filingUnit[share], undefined);
+    const orphan = changeHome(defaultUsScenario(), state);
+    orphan.filingUnit[share] = 0;
+    const billOnly = { ...changeHome(defaultUsScenario(), "US-NV"), [bill]: 0 };
+    for (const input of [home, s, orphan, billOnly]) {
+      assert.throws(() => restoreUsScenario(input));
+      const hash = usScenarioHash(input);
+      assert.equal(readUsDraft(new URLSearchParams(hash.slice(1))), null);
+      // Like any unknown key on main, route to clean defaults, never a device draft.
+      assert.deepEqual(
+        readCountryScenario(hash, fragment => {
+          assert.equal(fragment, "#s=1");
+          return {};
+        }),
+        { country: "CA", state: {} },
+      );
+    }
     for (const scenario of [home, s]) {
       for (const view of [{ region }, { destination: state }]) {
         const ids = fieldsFor("Home", scenario, viewSchema.parse(view)).map(field => field.id);
@@ -483,7 +525,10 @@ for (const c of cases) {
       if (me) unit.meDisabledVeteran = !!c.veteran;
       if (c.deferral) unit.meDeferredTax = c.deferral;
       assert.equal(unit[key], c.qualifying ?? undefined);
-      assert.deepEqual(readUsDraft(new URLSearchParams(usScenarioHash(s).slice(1))), s);
+      const params = new URLSearchParams(usScenarioHash(s).slice(1));
+      const draft = JSON.parse(params.get("draft") ?? "null");
+      assert.deepEqual(parseScenario({ ...draft, country: s.country, year: s.year }), s);
+      assert.deepEqual(readUsDraft(params), home === c.state && c.qualifying === null ? s : null);
 
       const jurisdictions = data.jurisdictions.filter(j => j.jurisdiction === home || j.jurisdiction === c.state);
       const row = calculateHousehold(s, { ...data, jurisdictions }).results.find(r => r.jurisdiction === c.state);

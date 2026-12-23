@@ -137,34 +137,51 @@ function mainePensionVariants(common: JurisdictionInputs, u: FilingUnit) {
   return variants;
 }
 
+type MaineTrial = NonNullable<JurisdictionInputs["maineTrial"]>;
+
 // Federal standard and sales-tax elections ignore the Maine payment. On the income-tax
 // route, repaying more benefits can only reduce preliminary Maine tax. Within one federal
 // row and one Schedule 2 deduction, each final total (and their minimum) is monotone.
 // Include every route and provider trial, even ones that lose at both ends.
-function* maineRepayments(j: JurisdictionInputs, limit: number) {
+function* maineRepayments(j: JurisdictionInputs, limit: number, split: boolean) {
   if (!limit) {
     yield j;
     return;
   }
-  const first: number[] = [];
-  const last: number[] = [];
-  yield { ...j, maineRepaymentCents: 0, maineElectionRows: first };
-  yield { ...j, maineRepaymentCents: limit, maineElectionRows: last };
-  const ranges = [{ from: 0, to: limit, left: first.join(), right: last.join() }];
+  const providers: MaineTrial["providers"] = new Map();
+  function* price(cents: number, minimum: boolean, pension?: number) {
+    const trial: MaineTrial = { cents, minimum, pension, rows: [], providers };
+    yield { ...j, maineTrial: trial };
+    return trial;
+  }
+  const first = yield* price(0, true);
+  const last = yield* price(limit, false);
+  const ranges = [{ left: first, right: last }];
   for (let range = ranges.pop(); range; range = ranges.pop()) {
-    const { from, to, left, right } = range;
-    if (left === right || to - from <= 1) continue;
-    const mid = Math.floor((from + to) / 2);
-    const rows: number[] = [];
-    yield { ...j, maineRepaymentCents: mid, maineElectionRows: rows };
-    const middle = rows.join();
-    ranges.push({ from, to: mid, left, right: middle }, { from: mid, to, left: middle, right });
+    const { left, right } = range;
+    if (left.rows.join() === right.rows.join()) continue;
+    if (split && (left.cents === right.cents || left.fairness === right.fairness)) {
+      // With both fairness credits fixed only the combined P8 matters. Moving
+      // one cent between recipients or adding one changes it by at most $1.
+      // All intermediate dollars are attainable, even at the shared Box 5 floor.
+      if (left.pension === undefined || right.pension === undefined || right.pension - left.pension <= 1) continue;
+      const middle = yield* price(left.cents, false, Math.floor((left.pension + right.pension) / 2));
+      ranges.push({ left, right: middle }, { left: middle, right });
+      continue;
+    }
+    if (!split && right.cents - left.cents <= 1) continue;
+    // Each interval needs the smallest deduction at its start and the largest
+    // at its end. Only a single recipient can reuse the same midpoint for both.
+    const mid = Math.floor((left.cents + right.cents) / 2);
+    const end = yield* price(mid, false);
+    const start = split ? yield* price(mid + 1, true) : end;
+    ranges.push({ left, right: end }, { left: start, right });
   }
 }
 
 function priceMaine<T>(
   variants: JurisdictionInputs[],
-  limit: number,
+  benefits: ReturnType<typeof netBenefits> | undefined,
   claims: string[],
   gross: boolean,
   price: (j: JurisdictionInputs) => Covered<T>,
@@ -174,8 +191,9 @@ function priceMaine<T>(
   let low = Infinity;
   let high = -Infinity;
   let providerGap: CoverageGap | undefined;
+  const split = benefits?.recipients.filter(r => r.room > 0).length === 2;
   for (const variant of variants) {
-    for (const j of maineRepayments(variant, limit)) {
+    for (const j of maineRepayments(variant, benefits?.repayment ?? 0, split)) {
       let minimumChange = 0;
       let maximumChange = 0;
       // The filed refund and offset may both report the same net change. Household
@@ -274,7 +292,11 @@ export function priceNortheast<T>(
     // Vary the cash payment together with veteran status and taxable benefits on filed lines.
     if (!household && tenure === "owner" && bill.status === "missing" && u.meEligiblePropertyTax !== 0)
       claims.push("jurisdictionInputs.annualOwnerTax");
-    if (personal && u.meDisabledVeteran === undefined) claims.push("meDisabledVeteran");
+    const noOwnerPayment =
+      tenure === "owner" &&
+      !u.meDeferredTax &&
+      (u.meEligiblePropertyTax === 0 || (bill.status === "available" && bill.value === 0));
+    if (personal && !noOwnerPayment && u.meDisabledVeteran === undefined) claims.push("meDisabledVeteran");
   }
   if (code === "US-VT") {
     if (tenure === "renter" && personal && subsidy !== "subsidized" && subsidy !== "unsubsidized")
@@ -300,7 +322,7 @@ export function priceNortheast<T>(
     if (pension && household) claims.unshift(key);
     if (gross) claims.push("annualPropertyBill");
     if (!claims.length) return price(common);
-    const limit = household && claims.includes("nontaxable") ? netBenefits({ data, filingUnit: u }).repayment : 0;
+    const benefits = household && claims.includes("nontaxable") ? netBenefits({ data, filingUnit: u }) : undefined;
     const variants = household && pension ? mainePensionVariants(common, u) : [common];
     if (!household || claims.includes("meDisabledVeteran"))
       variants.push(...variants.map(v => ({ ...v, northeastClaimBound: "maximum" as const })));
@@ -308,7 +330,7 @@ export function priceNortheast<T>(
       const zero = { ...bill, value: 0 };
       variants.push(...variants.map(v => ({ ...v, annualOwnerTax: zero })));
     }
-    return priceMaine(variants, limit, claims, gross, price, score);
+    return priceMaine(variants, benefits, claims, gross, price, score);
   }
   const baseline = price(common);
   if (

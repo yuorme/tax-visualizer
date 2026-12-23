@@ -187,7 +187,7 @@ export function classification(inputs: JurisdictionInputs, kind?: string) {
 
 // Cents of the missing benefits repaid in this trial. PTFC income and the pension deduction must use the same amount.
 export function maineRepayment(inputs: JurisdictionInputs, most: number) {
-  const trial = inputs.maineRepaymentCents;
+  const trial = inputs.maineTrial?.cents;
   if (trial !== undefined) return Math.min(most, trial);
   return inputs.northeastClaimBound === "maximum" ? most : 0;
 }
@@ -196,6 +196,9 @@ export function maineRepayment(inputs: JurisdictionInputs, most: number) {
 export function maineSubtraction(context: BaseRuleContext) {
   const { input, program } = context;
   if (program.program !== "me-resident-base-v2") return 0;
+  const trial = input.jurisdictionInputs.maineTrial;
+  const taxable = Math.round(taxableBenefitTotal(input.filingUnit));
+  if (trial?.pension !== undefined) return taxable + trial.pension;
   const p = program.params;
   const scale = 10 ** number(p, "phaseout-fraction-decimals", "count");
   const excess = Math.max(
@@ -221,22 +224,27 @@ export function maineSubtraction(context: BaseRuleContext) {
       const amount = allowed(repayment);
       return amount - Math.round((amount * ratio) / scale);
     }
-    return { deduction, netCents, first: allowed(0), last: kind === "ordinary" ? allowed(budget) : 0 };
+    return { deduction, netCents, room, allowed, ordinary: kind === "ordinary" };
   });
   const [first, second] = worksheets;
   let best = first.deduction(budget);
   if (second) {
-    // For each attainable P5 of the first spouse, spend the fewest cents that produce it.
-    // Give the rest to the second spouse. This covers both caps and the P8 rounding steps.
-    // The largest P3 amount rounding to a given dollar is that dollar plus 49 cents.
+    // For a fixed P5 of the first spouse the second deduction can only fall as
+    // more cents go to the first. Check the feasible ends and both sides of
+    // each P5 step, including when P8 rounds the phaseout back to the same dollar.
+    const from = Math.max(0, budget - second.room);
+    const to = Math.min(first.room, budget);
     const combined = (used: number) => first.deduction(used) + second.deduction(budget - used);
-    best = combined(0);
-    for (let amount = first.first + 1; amount <= first.last; amount++) {
+    const choose = trial?.minimum ? Math.min : Math.max;
+    best = choose(combined(from), combined(to));
+    const last = first.ordinary ? first.allowed(to) : 0;
+    for (let amount = first.allowed(from) + 1; amount <= last; amount++) {
       const used = first.netCents - (limit - amount) * 100 - 49;
-      best = Math.max(best, combined(used));
+      best = choose(best, combined(trial?.minimum ? used - 1 : used));
     }
   }
-  return Math.round(taxableBenefitTotal(input.filingUnit)) + best;
+  if (trial) trial.pension = best;
+  return taxable + best;
 }
 
 export function massachusettsAdjustments(unit: FilingUnit, inputs: JurisdictionInputs, p?: Fields) {

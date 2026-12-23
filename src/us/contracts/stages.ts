@@ -137,11 +137,17 @@ export interface JurisdictionInputs {
   paExcludeLocalPension?: boolean;
   northeastBenefitBound?: "low" | "high";
   northeastPensionBound?: "taxable" | "exempt";
-  /** Schedule 1S class by recipient and cents repaid from unknown Box 5 benefits in this trial. */
+  /** Schedule 1S class by recipient. */
   mainePensions?: readonly ("ordinary" | "ineligible" | "military")[];
-  maineRepaymentCents?: number;
-  /** Federal outcomes for every Maine deduction and provider choice in this trial. */
-  maineElectionRows?: number[];
+  /** One household trial, shared by both passes and all deduction and provider choices. */
+  maineTrial?: {
+    cents: number;
+    minimum: boolean;
+    pension?: number;
+    fairness?: number;
+    rows: number[];
+    providers: Map<string, { low: number; high: number; rows: number[] }>;
+  };
   /** Signed changes from regular care, net of both the refund and the offset. */
   observeMaineCare?: (low: number, high: number, gap: CoverageGap) => void;
   wiRestrictedRetirement?: boolean;
