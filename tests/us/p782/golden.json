@@ -1,0 +1,214 @@
+{
+  "source": "docs/verification/2026/us/p782.md",
+  "settled": [
+    {
+      "id": "child has every dollar",
+      "named": [["child-0", 3000]],
+      "lines": {
+        "careNetExpenses": 3000,
+        "careExpenseBasis": 3000,
+        "careExcludedBenefits": 0,
+        "dependentCareCredit": 86
+      },
+      "ordinary": 675
+    },
+    {
+      "id": "adult has every dollar",
+      "named": [["child-0", 0]],
+      "lines": {
+        "careNetExpenses": 3000,
+        "careExpenseBasis": 3000,
+        "careExcludedBenefits": 0,
+        "dependentCareCredit": 86
+      },
+      "ordinary": 0
+    },
+    {
+      "id": "line 6 stands in for a missing total",
+      "named": [["child-0", 3000]],
+      "lines": { "careExpenseBasis": 3000, "careExcludedBenefits": 0 },
+      "ordinary": 675
+    },
+    {
+      "id": "child has part of the total",
+      "named": [["child-0", 1000]],
+      "lines": { "careNetExpenses": 3000, "careExpenseBasis": 3000, "careExcludedBenefits": 0 },
+      "ordinary": 225
+    },
+    {
+      "id": "one child is capped at $3,000",
+      "named": [["child-0", 5000]],
+      "lines": { "careNetExpenses": 5000, "careExpenseBasis": 5000, "careExcludedBenefits": 0 },
+      "ordinary": 675
+    },
+    {
+      "id": "exclusion lowers the one-child cap",
+      "named": [["child-0", 3000]],
+      "lines": { "careNetExpenses": 3000, "careExpenseBasis": 3000, "careExcludedBenefits": 2500 },
+      "ordinary": 113
+    },
+    {
+      "id": "earnings on line 6 limit the child too",
+      "named": [["child-0", 3000]],
+      "lines": {
+        "careNetExpenses": 3000,
+        "careEarnedIncomeLimit": 2000,
+        "careExpenseBasis": 2000,
+        "careExcludedBenefits": 0
+      },
+      "ordinary": 450
+    },
+    {
+      "id": "earnings limit with both people named",
+      "named": [["child-0", 3000], ["parent", 0]],
+      "lines": {
+        "careNetExpenses": 3000,
+        "careEarnedIncomeLimit": 2000,
+        "careExpenseBasis": 2000,
+        "careExcludedBenefits": 0
+      },
+      "ordinary": 450
+    },
+    {
+      "id": "unnamed second child has no expenses",
+      "ages": [8, 9],
+      "named": [["child-0", 3000]],
+      "lines": { "careNetExpenses": 3000, "careExpenseBasis": 3000, "careExcludedBenefits": 0 },
+      "ordinary": 675
+    },
+    {
+      "id": "second child could add $5",
+      "ages": [8, 9],
+      "named": [["child-0", 2980]],
+      "lines": { "careNetExpenses": 3000, "careExpenseBasis": 3000, "careExcludedBenefits": 0 },
+      "ordinary": 671
+    },
+    {
+      "id": "named adult has every dollar",
+      "named": [["parent", 3000]],
+      "lines": { "careNetExpenses": 3000, "careExpenseBasis": 3000, "careExcludedBenefits": 0 },
+      "ordinary": 0
+    },
+    {
+      "id": "second dependent is too old",
+      "ages": [8, 14],
+      "named": [["child-0", 1000]],
+      "lines": { "careNetExpenses": 3000, "careExpenseBasis": 3000, "careExcludedBenefits": 0 },
+      "ordinary": 225
+    },
+    {
+      "id": "form omits the unpaid adult",
+      "named": [["child-0", 3000], ["parent", 0]],
+      "count": 1,
+      "lines": { "careNetExpenses": 3000, "careExpenseBasis": 3000, "careExcludedBenefits": 0 },
+      "ordinary": 675
+    },
+    {
+      "id": "form omits the unpaid child",
+      "named": [["child-0", 0], ["parent", 3000]],
+      "count": 1,
+      "lines": { "careNetExpenses": 3000, "careExpenseBasis": 3000, "careExcludedBenefits": 0 },
+      "ordinary": 0
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "no filed total supports a $0 child",
+      "named": [["child-0", 0]],
+      "lines": { "careExpenseBasis": 3000, "careExcludedBenefits": 0 },
+      "reason": "under 13"
+    },
+    {
+      "id": "a second child could have the rest",
+      "ages": [8, 9],
+      "named": [["child-0", 1000]],
+      "lines": { "careNetExpenses": 3000, "careExpenseBasis": 3000, "careExcludedBenefits": 0 },
+      "reason": "under 13"
+    },
+    {
+      "id": "a 13-year-old could have had care at 12",
+      "ages": [8, 13],
+      "named": [["child-0", 1000]],
+      "lines": { "careNetExpenses": 3000, "careExpenseBasis": 3000, "careExcludedBenefits": 0 },
+      "reason": "under 13"
+    },
+    {
+      "id": "a second child raises the cap",
+      "ages": [8, 9],
+      "named": [["child-0", 5000]],
+      "lines": { "careNetExpenses": 5000, "careExpenseBasis": 5000, "careExcludedBenefits": 0 },
+      "reason": "under 13"
+    },
+    {
+      "id": "named payments exceed the filed total",
+      "named": [["child-0", 4000]],
+      "lines": { "careNetExpenses": 3000, "careExpenseBasis": 3000, "careExcludedBenefits": 0 },
+      "reason": "under 13"
+    },
+    {
+      "id": "exclusion is missing",
+      "named": [["child-0", 3000]],
+      "lines": { "careNetExpenses": 3000, "careExpenseBasis": 3000 },
+      "reason": "exclusion"
+    },
+    {
+      "id": "form lists one of two unpaid people",
+      "ages": [8, 9],
+      "named": [["child-0", 5000], ["child-1", 0], ["parent", 0]],
+      "count": 2,
+      "lines": { "careNetExpenses": 5000, "careExpenseBasis": 5000, "careExcludedBenefits": 0 },
+      "reason": "under 13"
+    },
+    {
+      "id": "one-person form with a different total",
+      "named": [["child-0", 3000], ["parent", 0]],
+      "count": 1,
+      "lines": { "careNetExpenses": 2000, "careExpenseBasis": 2000, "careExcludedBenefits": 0 },
+      "reason": "under 13"
+    }
+  ],
+  "certificates": [
+    {
+      "id": "small range includes both ratings",
+      "ages": [5, 9],
+      "stars": [5, 0],
+      "named": [["child-0", 2980]],
+      "lines": { "careNetExpenses": 3000, "careExpenseBasis": 3000, "careExcludedBenefits": 0 },
+      "ordinary": 671,
+      "workforce": 1342
+    },
+    {
+      "id": "one open slot holds one certified child",
+      "ages": [4, 5],
+      "stars": [5, 5],
+      "named": [["parent", 0]],
+      "lines": { "careNetExpenses": 16, "careExpenseBasis": 16, "careExcludedBenefits": 0 },
+      "ordinary": 0,
+      "workforce": 0
+    },
+    {
+      "id": "missing total could include certified care",
+      "ages": [8, 4],
+      "stars": [0, 3],
+      "named": [["child-0", 3000]],
+      "lines": { "careExpenseBasis": 3000, "careExcludedBenefits": 0 },
+      "ordinary": null,
+      "workforce": null
+    },
+    {
+      "id": "excluded benefits could have paid for certified care",
+      "ages": [8, 5],
+      "stars": [0, 5],
+      "named": [["child-0", 1000]],
+      "excluded": 1000,
+      "lines": { "careNetExpenses": 1000, "careExpenseBasis": 1000, "careExcludedBenefits": 1000 },
+      "ordinary": null,
+      "workforce": null
+    }
+  ],
+  "workforce": { "ordinary": 675, "fiveStar": 1350 },
+  "household": [
+    { "child": 3000, "adult": 0, "ordinary": 675, "annual": -4920.5 },
+    { "child": 0, "adult": 3000, "ordinary": 0, "annual": -4245.5 }
+  ]
+}

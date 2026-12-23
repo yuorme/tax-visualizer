@@ -37,7 +37,7 @@ export function creditExpenseBounds(federal: FederalReturnLines, rate: number): 
   ];
 }
 
-type CarePerson = NonNullable<FilingUnit["dependentCare"]>["persons"][number];
+export type CarePerson = NonNullable<FilingUnit["dependentCare"]>["persons"][number];
 
 export function netCareExpense(person: CarePerson) {
   return typeof person.netExpenses === "number"
