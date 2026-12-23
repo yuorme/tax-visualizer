@@ -142,14 +142,12 @@ for (const state of submitted()) {
     for (const { id } of result.runs) check(id);
     const detail = summary(result);
     assert.equal(detail.pass, 30, JSON.stringify(detail));
-    const editorHold = state === "OR";
-    assert.equal(detail.otherBlockers, editorHold ? 1 : 0, JSON.stringify(result.status.blockers));
-    if (state === "OR") assert.ok(result.status.blockers.some(b => b.path === "orWbfHours" && b.issues.includes(906)));
+    assert.equal(detail.otherBlockers, 0, JSON.stringify(result.status.blockers));
     assert.equal(result.passing, true, state);
     if (["CT", "DE", "KS", "KY", "MD", "NY", "VT", "WV"].includes(state)) checkWaveTwoLines(result);
     assert.equal(
       result.status.status,
-      ctx.launch.acceptance.verifiedJurisdictions.includes(result.code) && !editorHold ? "published" : "withheld",
+      ctx.launch.acceptance.verifiedJurisdictions.includes(result.code) ? "published" : "withheld",
     );
     verify();
   });
@@ -211,19 +209,25 @@ for (const [wave, codes, changedInputs] of [
   });
 }
 
-test("wave 7 replays both approvals alongside ME and NH without changing the promoted ledger", () => {
+test("wave 8 replays Oregon alongside ME, NH, NM and OK without changing the promoted ledger", () => {
   assert.deepEqual(reviewedCaptures.NM, {
     digest: "f2a347a50a0a4254ca5c7e413dd965d808cde22c45b9b4e5aa67cbe478e90bd3",
     review: "https://github.com/yuorme/tax-visualizer/issues/736#issuecomment-7937388139",
   });
-  const approvals = new Map(["ME", "NH", "NM", "OK"].map(state => [state, reviewedCaptures[state].digest]));
+  const approvals = new Map(["ME", "NH", "NM", "OK", "OR"].map(state => [state, reviewedCaptures[state].digest]));
   const { launch, ledger } = promote(ctx, approvals);
   assert.deepEqual(launch, ctx.launch);
   assert.equal(csv(ledger), fs.readFileSync("docs/verification/2026/sources/p736-triage.csv", "utf8"));
 });
 
-test("OR annual hours from the editor reproduce flat reporting on both returns while the publication hold remains", () => {
+test("OR annual hours from the editor reproduce flat reporting on both published returns", () => {
   const { result, cases, check, verify } = guardedPreview("OR", ctx);
+  const detail = summary(result);
+  assert.equal(result.digest, "461e44b379ec6fe562763321366d2be95a6540501a5c797fd4ed6f0b1788f5e5");
+  assert.deepEqual([detail.cases, detail.pass, detail.rawMismatch, detail.otherBlockers], [30, 30, 14, 0]);
+  assert.equal(detail.publication, "published");
+  assert.equal(detail.worst?.id, "OR/single-eitc/owner");
+  guardCell("OR/single-eitc/owner/worst", required(detail.worst).delta, -10.6833);
   const data = { ...ctx.data, jurisdictions: ctx.data.jurisdictions.filter(j => j.jurisdiction === "US-OR") };
   const evidence = readEvidence("OR");
   let paid = 0;

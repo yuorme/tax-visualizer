@@ -5,7 +5,6 @@ import { join } from "node:path";
 import { after } from "node:test";
 import { checkJurisdiction, offered } from "../../../src/us/publication/check.ts";
 import { loadStatus } from "../../../src/us/publication/load.ts";
-import { unansweredHoursReason } from "../../../src/us/publication/oregon-hours.ts";
 import michigan from "../../../tests/us/p812/mi-city-golden.json" with { type: "json" };
 import { type context, preview } from "./batch.ts";
 import { controlProfiles, launchCases } from "./cases.ts";
@@ -711,46 +710,28 @@ export function guardedPreview(state: string, ctx: Context) {
           profiles: ["every launch profile"],
         },
       ];
-  const editorHold = state === "OR";
-  assert.deepEqual(result.status.blockers, [...pending, ...(editorHold ? holds : [])], code);
-  if (editorHold) {
-    assert.equal(holds.length, 1, code);
-    // The entries themselves pass. This hold covers unanswered hours only. Some households also need a disability,
-    // pension or property answer on the page, which the launch residence supplies here.
-    assert.equal(holds[0].check, "complete", code);
-    assert.equal(holds[0].path, "orWbfHours", code);
-    assert.deepEqual(holds[0].issues, [906], code);
-    assert.equal(holds[0].reason, unansweredHoursReason, code);
-  }
+  assert.deepEqual(holds, [], code);
+  assert.deepEqual(result.status.blockers, pending, code);
   const keys = [...base.oracle.keys()].sort();
   assert.equal(keys.length, 30);
   assert.deepEqual(runs.map(r => r.id).sort(), keys);
   assert.deepEqual([...tables.hand.keys()].sort(), keys);
-  const expectedHolds = [];
   const raw: Comparison[] = [];
   const comparisons = homeChecks(state, cases, tables);
   for (const sample of cases) {
-    const { profile, tenure, filingUnit } = sample.input;
+    const { profile, tenure } = sample.input;
     const id = [state, profile, tenure].join("/");
     const hand = tables.hand.get(id);
     const pe = tables.oracle.get(id);
     const run = runs.find(r => r.id === id);
     assert.ok(pe && hand && run, id);
     guardInput(sample, pe, true);
-    if (state === "OR" && filingUnit.adults.some(a => a.grossAnnualWages > 0))
-      expectedHolds.push({
-        check: "complete",
-        profile: `${profile}/${tenure}`,
-        view: "home",
-        path: "orWbfHours",
-        reason: unansweredHoursReason,
-      });
     const control = scoreControl(sample, tables, evidence);
     guardRun(run, hand, control, sample, tables, evidence);
 
     raw.push(control);
   }
-  assert.deepEqual(checks.findings, expectedHolds, code);
+  assert.deepEqual(checks.findings, [], code);
 
   // Seal only after validating the independent pins, structural checks and both
   // scoring paths. State-specific code gets separate objects, including the maps.

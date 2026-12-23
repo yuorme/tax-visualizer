@@ -9,7 +9,7 @@ import type { PublicationProfilesFile } from "../../../src/us/data/schema.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { checkJurisdiction, profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
-import { oregonHoursFindings, unansweredHoursReason } from "../../../src/us/publication/oregon-hours.ts";
+import { oregonHoursFindings } from "../../../src/us/publication/oregon-hours.ts";
 import { applyCareDrafts } from "../../../src/us/ui/topics/care.ts";
 import { applyTopicPending, FieldError, fieldsFor } from "../../../src/us/ui/topics/fields.ts";
 import { type Topic, viewSchema } from "../../../src/us/ui/topics/view.ts";
@@ -47,13 +47,17 @@ for (const name of ["single", "mfj-two-children"] as const)
           const { tax } = calculateHousehold(s, columns).results[1];
           const paid = tax.lines.find(l => l.id === line);
           assert.ok(paid, id);
-          if (fund === null) {
-            assert.equal(paid.status, "missing", id);
-            assert.equal(tax.netYearlyTax, null, id);
-            assert.equal(tax.eligibleForRanking, false, id);
-            assert.ok(Math.abs(tax.knownTaxSubtotal - without) < rounding, `${id} ${tax.knownTaxSubtotal}`);
-            continue;
-          }
+          assert.equal(paid.status, "estimated", id);
+          const blank = hours.flatMap((h, i) => (h === "" ? [`earner ${i + 1}`] : []));
+          if (blank.length) {
+            assert.ok(paid.assumption?.includes(`Full-time work assumed for ${blank.join(" and ")} (2,080 hours`), id);
+            assert.ok(
+              paid.evidence.some(e => e.estimated && e.derivation?.includes("52 weeks")),
+              id,
+            );
+          } else assert.equal(paid.assumption, undefined, id);
+          assert.equal(tax.eligibleForRanking, true, id);
+          assert.equal(tax.knownTaxSubtotal, tax.netYearlyTax, id);
           assert.equal(paid.amount, fund, id);
           assert.ok(
             Math.abs((tax.netYearlyTax ?? Number.NaN) - without - fund) < rounding,
@@ -85,19 +89,36 @@ const entries = (file: PublicationProfilesFile) => {
   return file.editableInputs.orWbfHours;
 };
 
-test("the hours check passes every entry and still reports the unanswered household", () => {
-  for (const id of ["single", "mfj-two-children"])
-    assert.deepEqual(
-      findings(id),
-      ["owner", "renter"].map(tenure => ({
-        profile: `${id}/${tenure}`,
-        view: "home",
-        path: "orWbfHours",
-        check: "complete",
-        reason: unansweredHoursReason,
-      })),
-    );
+test("the hours check accepts estimated blanks and explicit entries", () => {
+  for (const id of ["single", "mfj-two-children"]) assert.deepEqual(findings(id), []);
   assert.deepEqual(findings("single-senior-retired"), [], "no wages, no question");
+});
+
+test("only blanks use the estimated full-time datum, independently of the flat method and saved periods", () => {
+  const column = structuredClone(oregon);
+  assert.equal(column.employeePayroll.status, "available");
+  const program = column.employeePayroll.programs.find(p => p.id === line);
+  const hours = program?.params["full-time-annual-hours"];
+  assert.ok(hours && typeof hours === "object" && "value" in hours);
+  assert.equal(hours.value, 2080);
+  assert.equal(hours.evidence.estimated, true);
+  assert.deepEqual(hours.evidence.sources, ["p4-w-or-wbf-detail"]);
+  // Stress the distinction between a full-time estimate and an explicit reporting method.
+  hours.value = 1040;
+  const profile = launch.profiles.find(p => p.id === "mfj-two-children");
+  assert.ok(profile);
+  const s = profileScenario(profile, "owner", "US-OR");
+  const fund = (entries: UsScenario["orWbfHours"]) => {
+    const saved = restoreUsScenario({ ...s, orWbfHours: entries });
+    const { tax } = calculateHousehold(saved, { ...data, jurisdictions: [column] }).results[0];
+    assert.equal(tax.status, "complete");
+    return tax.lines.find(l => l.id === line)?.amount;
+  };
+  assert.equal(fund({}), 18.72);
+  assert.equal(fund({ "adult-1": "untracked-flat" }), 28.08);
+  assert.equal(fund({ "adult-2": 0 }), 9.36);
+  assert.equal(fund({ "adult-1": Array(52).fill(8) }), 13);
+  assert.equal(fund({ "adult-2": Array(52).fill(72) }), 43.16);
 });
 
 test("the hours check fails on a wrong charge, a wrong rate, a lost entry and a missing expectation", () => {
@@ -107,7 +128,7 @@ test("the hours check fails on a wrong charge, a wrong rate, a lost entry and a 
   const cent = broken(file => {
     entries(file).annual[1].usd = 10.81;
   });
-  assert.equal(cent.length, 24);
+  assert.equal(cent.length, 32);
   for (const how of ["at", "changed to"])
     assert.equal(
       cent.filter(f => new RegExp(`^adult-[12] ${how} 1200 hours must add \\$29\\.53`).test(f.reason)).length,
@@ -233,7 +254,7 @@ function openPage(profile: (typeof launch)["profiles"][number], tenure: UsScenar
   return { s, set, tax };
 }
 
-test("no wage household opens with an Oregon total, 12 of 26 need only hours and all complete once answered", () => {
+test("12 of 26 wage returns open complete, entering full-time hours preserves other gaps and all complete once answered", () => {
   const totals = { opened: 0, hours: 0, answered: 0 };
   let wageReturns = 0;
   for (const profile of launch.profiles)
@@ -246,10 +267,24 @@ test("no wage household opens with an Oregon total, 12 of 26 need only hours and
       };
       wageReturns += Number(wages);
       assert.equal(s.seniorResidence, undefined);
-      assert.equal(tax().netYearlyTax, null, id);
+      const opened = tax();
+      if (!wages) assert.equal(opened.netYearlyTax, null, id);
+      const expected = [
+        "single-high-itemizing",
+        "hoh-eitc-two-children",
+        "mfj-no-children",
+        "mfj-child-care",
+        "mfj-eitc-two-children",
+        "mfj-high-itemizing",
+      ].includes(profile.id);
+      assert.equal(opened.eligibleForRanking, expected, id);
       add("opened");
       for (const [i, a] of s.filingUnit.adults.entries())
         if (a.grossAnnualWages) set("Household", { [`orWbfHours-${i + 1}`]: 2080 });
+      const entered = tax();
+      assert.equal(opened.netYearlyTax, entered.netYearlyTax, id);
+      assert.equal(opened.knownTaxSubtotal, entered.knownTaxSubtotal, id);
+      assert.deepEqual("gaps" in opened && opened.gaps, "gaps" in entered && entered.gaps, id);
       add("hours");
       for (const [i, a] of s.filingUnit.adults.entries()) {
         set("Household", { [`orSevereDisability-${i + 1}`]: "false" });
@@ -265,20 +300,32 @@ test("no wage household opens with an Oregon total, 12 of 26 need only hours and
       assert.ok(Math.abs((tax().netYearlyTax ?? Number.NaN) - (launched ?? Number.NaN)) < 1e-6, id);
     }
   assert.equal(wageReturns, 26);
-  assert.deepEqual(totals, { opened: 0, hours: 12, answered: 26 });
+  assert.deepEqual(totals, { opened: 12, hours: 12, answered: 26 });
 });
 
-test("the hours gap links the open publication issue", () => {
-  const { tax } = openPage(launch.profiles[0], "owner");
-  const fund = tax().lines.find(l => l.id === line);
-  assert.ok(fund?.status === "missing");
-  assert.match(fund.reason, /issues\/906\.$/);
+test("the default preserves the personal disability question and clearing zero restores only the hours", () => {
+  const { s, set, tax } = openPage(launch.profiles[0], "owner");
+  const known = tax();
+  assert.equal(known.status, "incomplete");
+  assert.equal(known.eligibleForRanking, false);
+  assert.equal(known.gaps.length, 1);
+  assert.match(known.gaps[0].reason, /orSevereDisability/);
+  assert.equal(Math.round(known.knownTaxSubtotal), 9191);
+  set("Household", { "orWbfHours-1": 0 });
+  assert.equal(Math.round(tax().knownTaxSubtotal), 9172);
+  set("Household", { "orWbfHours-1": "" });
+  assert.equal(s.orWbfHours, undefined);
+  assert.deepEqual(tax(), known);
+  set("Household", { "orSevereDisability-1": "false" });
+  assert.equal(Math.round(tax().netYearlyTax ?? NaN), 17754);
 });
 
-test("Oregon alone reports the hours question to the publication check", () => {
+test("Oregon alone rejects a missing hours check in the publication file", () => {
   const file = { ...launch, profiles: launch.profiles.filter(p => ["single", "mfj-two-children"].includes(p.id)) };
+  file.editableInputs = { ...file.editableInputs };
+  delete file.editableInputs.orWbfHours;
   const paths = (code: "US-OR" | "US-OK") =>
     checkJurisdiction(data, file, code).findings.filter(f => f.path === "orWbfHours").length;
-  assert.equal(paths("US-OR"), 4);
+  assert.equal(paths("US-OR"), 8);
   assert.equal(paths("US-OK"), 0);
 });

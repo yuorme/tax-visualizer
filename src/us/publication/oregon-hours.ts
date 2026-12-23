@@ -19,13 +19,6 @@ const flatMethod = "untracked-flat";
 /** The controls under test. The tests pass faulty ones to show that the check fails. */
 const householdEditor = { applyTopicPending, fieldsFor };
 
-/**
- * Why publishing still waits although the entries work: the page opens without these answers. Some households also
- * need a disability, pension or property answer, which this hold doesn't track.
- */
-export const unansweredHoursReason =
-  "Unanswered WBF hours alone withhold the Oregon total and ranking of a household with wages (#906).";
-
 export function oregonHoursFindings(
   data: UsYearData,
   launch: PublicationProfilesFile,
@@ -69,7 +62,10 @@ export function oregonHoursFindings(
             if (answer === undefined) continue;
             const type = (control: string, text: string) => {
               const offered = editor.fieldsFor("Household", next, view).find(f => f.id === control);
-              if (!offered?.set || (text && offered.choices && !offered.choices.some(([choice]) => choice === text)))
+              if (
+                !offered?.set ||
+                (control === method && text && !offered.choices?.some(([choice]) => choice === text))
+              )
                 throw new Error(`the page does not offer "${text}" in ${control}`);
               editor.applyTopicPending("Household", next, view, new Map([[control, text]]));
             };
@@ -117,44 +113,44 @@ export function oregonHoursFindings(
             fail("Zero hours for every worker do not give an Oregon total (#906).");
             continue;
           }
-          const check = (what: string, scenario: UsScenario, expected: number | null) => {
+          const check = (what: string, scenario: UsScenario, expected: number) => {
             const { tax, fund, others } = price(scenario);
-            const right =
-              expected === null
-                ? fund?.status === "missing" &&
-                  tax.status === "incomplete" &&
-                  tax.netYearlyTax === null &&
-                  !tax.eligibleForRanking &&
-                  near(tax.knownTaxSubtotal, without)
-                : (fund?.status === "calculated" || fund?.status === "estimated") &&
-                  near(fund.amount, expected) &&
-                  tax.status === "complete" &&
-                  near(tax.netYearlyTax, without + expected);
-            if (!right)
-              fail(
-                expected === null
-                  ? `${what} must withhold the Oregon total (#906).`
-                  : `${what} must add $${expected.toFixed(2)} to the Oregon total (#906).`,
-              );
+            const assumed = workers.some(w => scenario.orWbfHours?.[w.id] === undefined);
+            if (
+              fund?.status !== "estimated" ||
+              Boolean(fund.assumption) !== assumed ||
+              !near(fund.amount, expected) ||
+              !tax.eligibleForRanking ||
+              !near(tax.netYearlyTax, without + expected)
+            )
+              fail(`${what} must add $${expected.toFixed(2)} to the Oregon total (#906).`);
             if (!isDeepStrictEqual(others, zero.others)) fail(`${what} changes the other column (#906).`);
           };
-
-          check("Explicit zeros", enter(blank, all("0")), 0);
-          check("Unanswered hours", blank, null);
-          // No page setting supplies the launch file's other answers, so report the hold without them.
-          const page = structuredClone(blank);
-          delete page.seniorResidence;
-          const opened = price(page);
-          if (from === oregon && opened.fund?.status === "missing" && opened.tax.netYearlyTax === null)
-            findings.push({ ...label, check: "complete", reason: unansweredHoursReason });
 
           const flat = enter(blank, all(flatMethod));
           const { untrackedFlatUsd } = cases;
           const everyFlat = workers.length * untrackedFlatUsd;
+          check("Explicit zeros", enter(blank, all("0")), 0);
+          check("Unanswered hours", blank, everyFlat);
+          // Without the launch answers, unrelated disability, pension and property gaps must remain.
+          const page = structuredClone(blank);
+          delete page.seniorResidence;
+          const opened = price(page);
+          const answered = price(enter(page, all(flatMethod)));
+          if (
+            opened.fund?.status !== "estimated" ||
+            !opened.fund.assumption ||
+            !near(opened.fund.amount, everyFlat) ||
+            opened.tax.netYearlyTax !== answered.tax.netYearlyTax ||
+            !near(opened.tax.knownTaxSubtotal, answered.tax.knownTaxSubtotal) ||
+            !isDeepStrictEqual("gaps" in opened.tax && opened.tax.gaps, "gaps" in answered.tax && answered.tax.gaps)
+          )
+            fail("The personal estimate must match full-time hours and retain other gaps (#906).");
+
           check("Weekly flat reporting", flat, everyFlat);
           for (const { id, field } of workers) {
             const open = enter(flat, { [id]: "" });
-            check(`${id} left blank`, open, null);
+            check(`${id} left blank`, open, everyFlat);
             // Typed over one another without clearing, so a replacement cannot be ignored.
             let replaced = open;
             for (const { entry, usd } of cases.annual) {
@@ -163,7 +159,7 @@ export function oregonHoursFindings(
               check(`${id} at ${entry} hours`, answered, expected);
               replaced = enter(replaced, { [id]: entry });
               check(`${id} changed to ${entry} hours`, replaced, expected);
-              check(`${id} cleared after ${entry} hours`, enter(answered, { [id]: "" }), null);
+              check(`${id} cleared after ${entry} hours`, enter(answered, { [id]: "" }), everyFlat);
               for (const text of cases.rejected) {
                 const kept = structuredClone(answered);
                 try {
@@ -177,9 +173,13 @@ export function oregonHoursFindings(
             }
             check(`${id} changed to the flat method`, enter(replaced, { [id]: flatMethod }), everyFlat);
             if (workers.length > 1) {
-              const [{ entry }] = cases.annual;
-              check(`Only ${id} at ${entry} hours`, enter(blank, { [id]: entry }), null);
-              check(`Only ${id} on the flat method`, enter(blank, { [id]: flatMethod }), null);
+              for (const { entry, usd } of cases.annual)
+                check(
+                  `Only ${id} at ${entry} hours`,
+                  enter(blank, { [id]: entry }),
+                  everyFlat - untrackedFlatUsd + usd,
+                );
+              check(`Only ${id} on the flat method`, enter(blank, { [id]: flatMethod }), everyFlat);
             }
           }
           // Every worker on a different number of hours, then each on the next worker's.

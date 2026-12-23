@@ -141,6 +141,13 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
       amount,
     );
   }
+  const wbf = tax.lines.find(line => line.id === "or-workers-benefit-fund");
+  if (wbf?.amount !== undefined && wbf.assumption) {
+    lines.append(
+      termWithSource("Oregon WBF", undefined, sources, wbf.assumption),
+      element("dd", `${cents.format(wbf.amount)} · Full-time assumed`),
+    );
+  }
   local.append(lines);
   root.append(local);
   const details = disclosure(root, "Household assumptions", "showAssumptions");

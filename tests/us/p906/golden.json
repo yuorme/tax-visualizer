@@ -16,7 +16,11 @@
       { "hours": ["1200"], "fund": 10.8 },
       { "hours": ["1246.5"], "fund": 11.22 },
       { "hours": ["0"], "fund": 0 },
-      { "hours": [""], "fund": null }
+      { "hours": ["412"], "fund": 3.71 },
+      { "hours": ["413"], "fund": 3.72 },
+      { "hours": ["3747"], "fund": 33.72 },
+      { "hours": ["3748"], "fund": 33.73 },
+      { "hours": [""], "fund": 18.72 }
     ],
     "mfj-two-children": [
       { "hours": ["flat", "flat"], "fund": 37.44 },
@@ -25,9 +29,14 @@
       { "hours": ["1246.5", "1200"], "fund": 22.02 },
       { "hours": ["0", "flat"], "fund": 18.72 },
       { "hours": ["0", "0"], "fund": 0 },
-      { "hours": ["1200", ""], "fund": null },
-      { "hours": ["", "flat"], "fund": null },
-      { "hours": ["", ""], "fund": null }
+      { "hours": ["1200", ""], "fund": 29.52 },
+      { "hours": ["", "flat"], "fund": 37.44 },
+      { "hours": ["", "1200"], "fund": 29.52 },
+      { "hours": ["", "0"], "fund": 18.72 },
+      { "hours": ["0", ""], "fund": 18.72 },
+      { "hours": ["4000", ""], "fund": 54.72 },
+      { "hours": ["1040", "1040"], "fund": 18.72 },
+      { "hours": ["", ""], "fund": 37.44 }
     ]
   }
 }
