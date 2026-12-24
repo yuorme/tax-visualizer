@@ -67,19 +67,19 @@ for (const row of golden.maryland)
     assert.equal(cents(result(s).bar.tax.netYearlyTax), row.total);
   });
 
-test("A pension discloses its method and keeps wage-only lines unchanged", () => {
+test("Maryland explains the estimate for pensions and wages", () => {
   const line = (s: UsScenario, id: string) => {
     const found = result(s).bar.tax.lines.find(l => l.id === id);
     return found && "assumption" in found ? found.assumption : undefined;
   };
   assert.match(line(scenario(0, [60000]), "county-income") ?? "", /each county’s/);
-  assert.doesNotMatch(line(scenario(75000, [0]), "county-income") ?? "", /pensions/);
+  assert.equal(line(scenario(75000, [0]), "county-income"), countyNote);
 });
 
 const countyNote =
-  "The county percentage applies to gross wages. We add each county’s tax on taxable pensions, weighted by its share of Maryland residents.";
+  "The percentage is a benchmark. We calculate each county’s tax on your Maryland taxable income, subtract local credits and weight the result by its share of Maryland residents.";
 const cityNote =
-  "The city percentage applies to gross wages. We add Baltimore City’s tax on taxable pensions, weighted by its share of Maryland residents.";
+  "The percentage is a benchmark. We calculate Baltimore City’s tax on your Maryland taxable income, subtract local credits and weight the result by its share of Maryland residents.";
 
 for (const [county, city] of [
   [undefined, undefined],

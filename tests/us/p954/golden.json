@@ -17,11 +17,11 @@
       "schedule": 450,
       "allegany": { "county": 338, "city": 0, "payment": 338, "annual": 5127, "withoutBenefits": 4913 },
       "default": {
-        "county": 465.3002157106765,
-        "city": 48.189107950637,
-        "payment": 513.4893236613135,
-        "annual": 5302.49,
-        "withoutBenefits": 5088.49
+        "county": 292.61484351944114,
+        "city": 30.749930690191622,
+        "payment": 323.36477420963274,
+        "annual": 5112.36,
+        "withoutBenefits": 4898.36
       }
     }
   ],

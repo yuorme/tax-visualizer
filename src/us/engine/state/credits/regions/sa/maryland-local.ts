@@ -5,12 +5,12 @@ import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { combineEvidence } from "../../evidence.ts";
 import { CoverageError, earnedIncome, itemizationCredit } from "../../shared.ts";
 import type { CreditInput } from "../../types.ts";
-import { defaultLocal, pensionLocalLines, wageLocalTax } from "../local.ts";
+import { defaultLocal, wageLocalTax } from "../local.ts";
 import { federalReference } from "./maryland.ts";
 
 type Locality = NonNullable<CreditInput["jurisdictionInputs"]["marylandLocality"]>;
 
-/** Form 502 lines 28–33 for one county or Baltimore City. The credits stay fixed as taxable income varies. */
+/** Form 502 lines 28–33 for one county or Baltimore City. */
 function marylandLocalBill(input: CreditInput, federalData: FederalData, state: StateIncomeTax) {
   const programs = input.data.incomeTax.credits;
   const status = input.base.filingStatus;
@@ -22,7 +22,8 @@ function marylandLocalBill(input: CreditInput, federalData: FederalData, state: 
   const statePoverty = state.nonrefundableCredits.find(c => c.programId === "md-poverty-credit");
   if (!statePoverty) throw new CoverageError("localIncome", "Worksheet 19C requires the state poverty credit");
   const eligible = statePoverty.amount > 0;
-  const bill = (locality: Locality, taxable: number) => {
+  const taxable = input.base.taxableIncome;
+  const bill = (locality: Locality) => {
     let rate: number;
     let tax: number;
     if (locality === "anne-arundel" || locality === "frederick") {
@@ -63,47 +64,46 @@ function marylandLocalBill(input: CreditInput, federalData: FederalData, state: 
   return { bill, areas: p["local-areas"] };
 }
 
-/** Pension still in Maryland income raises each locality's bill. Weight the increases by residents, as the
- * wage estimate does, and add them to it. Deductions are used once, first against wages. See p1157.md. */
-function marylandPensionLines(input: CreditInput, federalData: FederalData, state: StateIncomeTax) {
-  const { base, data, filingUnit, jurisdictionInputs: facts } = input;
-  const pension = decimalSum(
-    ...filingUnit.adults.map(a => Math.round(a.annualQualifyingPension ?? 0)),
-    -(base.returnLines.pensionExclusion ?? 0),
-  );
-  if (pension <= 0 || !base.taxableIncome) return {};
-  const population = data.localIncome.status === "available" ? data.localIncome.population : undefined;
-  if (population?.stateTotal.status !== "available" || !population.stateTotal.value) return {};
+/** One Form 502 per locality, with wages and taxable pensions sharing line 20. */
+function statewideLocalTaxes(input: CreditInput, federalData: FederalData, state: StateIncomeTax): StateIncomeTax {
+  const { data, jurisdictionInputs: facts } = input;
+  const county = defaultLocal(facts.countyEffectivePercentOfGross);
+  const city = defaultLocal(facts.cityEffectivePercentOfGross);
+  if (!county && !city) return state; // Keep the two entered amounts on the gross-wage ledger.
   const { bill, areas } = marylandLocalBill(input, federalData, state);
-  const lower = Math.max(0, base.taxableIncome - pension);
-  const increase = { county: 0, city: 0 };
-  for (const [locality, id] of Object.entries(group(areas, "local-areas"))) {
+  const population = data.localIncome.status === "available" ? data.localIncome.population : undefined;
+  if (population?.stateTotal.status !== "available" || !population.stateTotal.value)
+    throw new CoverageError("local-areas", "Missing Maryland population");
+  const weighted = { county: 0, city: 0 };
+  for (const [name, id] of Object.entries(group(areas, "local-areas"))) {
     const area = population.areas.find(a => a.id === id);
     if (area?.residents.status !== "available" || area.levies.length !== 1)
-      throw new CoverageError("local-areas", `Missing the population of ${locality}`);
-    const { component } = area.levies[0];
-    const change = bill(locality as Locality, base.taxableIncome) - bill(locality as Locality, lower);
-    increase[component] += change * area.residents.value;
+      throw new CoverageError("local-areas", `Missing the population of ${name}`);
+    weighted[area.levies[0].component] += bill(name as Locality) * area.residents.value;
   }
   const total = population.stateTotal.value;
-  return pensionLocalLines(facts, input.workers, { county: increase.county / total, city: increase.city / total });
+  const entered = wageLocalTax(facts, input.workers);
+  return {
+    ...state,
+    returnLines: {
+      ...state.returnLines,
+      countyIncomeTax: county ? weighted.county / total : entered.county,
+      cityIncomeTax: city ? weighted.city / total : entered.city,
+    },
+    localAssumptions: {
+      ...(county && {
+        "county-income":
+          "The percentage is a benchmark. We calculate each county’s tax on your Maryland taxable income, subtract local credits and weight the result by its share of Maryland residents.",
+      }),
+      ...(city && {
+        "city-income":
+          "The percentage is a benchmark. We calculate Baltimore City’s tax on your Maryland taxable income, subtract local credits and weight the result by its share of Maryland residents.",
+      }),
+    },
+  };
 }
 
-/** Without a selected locality the wage benchmark applies above the filing threshold. */
-function marylandLocalLines(
-  input: CreditInput,
-  federalData: FederalData,
-  state: StateIncomeTax,
-): Record<string, number> {
-  const zero = { countyIncomeTax: 0, cityIncomeTax: 0 };
-  if (input.base.returnLines.belowFilingThreshold) return zero;
-  const locality = input.jurisdictionInputs.marylandLocality;
-  if (!locality) return marylandPensionLines(input, federalData, state);
-  const net = marylandLocalBill(input, federalData, state).bill(locality, input.base.taxableIncome);
-  return locality === "baltimore-city" ? { ...zero, cityIncomeTax: net } : { ...zero, countyIncomeTax: net };
-}
-
-/** The local payment for comparing returns. Without return lines it is the wage benchmark. */
+/** Both entered percentages use the original gross-wage path, including in filing comparisons. */
 export function marylandLocalPayment({ workers, jurisdictionInputs: facts }: CreditInput, state: StateIncomeTax) {
   const { countyIncomeTax, cityIncomeTax } = state.returnLines;
   if (countyIncomeTax !== undefined) return decimalSum(countyIncomeTax, cityIncomeTax);
@@ -115,24 +115,17 @@ export function marylandLocalTaxes(
   federalData: FederalData,
   state: StateIncomeTax,
 ): StateIncomeTax {
-  const returnLines = { ...state.returnLines, ...marylandLocalLines(input, federalData, state) };
-  if (input.jurisdictionInputs.marylandLocality !== "montgomery")
-    return {
-      ...state,
-      ...(returnLines.localPensionTax && {
-        localAssumptions: {
-          ...(defaultLocal(input.jurisdictionInputs.countyEffectivePercentOfGross) && {
-            "county-income":
-              "The county percentage applies to gross wages. We add each county’s tax on taxable pensions, weighted by its share of Maryland residents.",
-          }),
-          ...(defaultLocal(input.jurisdictionInputs.cityEffectivePercentOfGross) && {
-            "city-income":
-              "The city percentage applies to gross wages. We add Baltimore City’s tax on taxable pensions, weighted by its share of Maryland residents.",
-          }),
-        },
-      }),
-      returnLines,
-    };
+  const locality = input.jurisdictionInputs.marylandLocality;
+  const below = input.base.returnLines.belowFilingThreshold;
+  if (!below && !locality) return statewideLocalTaxes(input, federalData, state);
+
+  const returnLines = { ...state.returnLines, countyIncomeTax: 0, cityIncomeTax: 0 };
+  if (!below && locality) {
+    const net = marylandLocalBill(input, federalData, state).bill(locality);
+    if (locality === "baltimore-city") returnLines.cityIncomeTax = net;
+    else returnLines.countyIncomeTax = net;
+  }
+  if (locality !== "montgomery") return { ...state, returnLines };
   const eitc = itemizationCredit(input.data.incomeTax.credits, "md-eitc-reconciliation-v1", input.base.filingStatus);
   const match = eitc?.params["montgomery-supplement-percent"];
   if (
