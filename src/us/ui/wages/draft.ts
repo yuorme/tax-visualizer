@@ -1,6 +1,7 @@
-import { MAX_SCENARIO_HASH_LENGTH } from "../../../ui/country/fragment.ts";
-import { defaultUsScenario, restoreUsScenario, usScenarioHash } from "../../../ui/country/us-scenario.ts";
-import { clearSouthAtlanticPension, type UsScenario } from "../../contracts/household.ts";
+import { ZodError } from "zod";
+import { MAX_SCENARIO_HASH_LENGTH, supportedVersion } from "../../../ui/country/fragment.ts";
+import { defaultUsScenario, readUsDraft, restoreUsScenario, usScenarioHash } from "../../../ui/country/us-scenario.ts";
+import { clearSouthAtlanticPension, newCareDaysProblem, type UsScenario } from "../../contracts/household.ts";
 import { type TopicView, viewSchema } from "../topics/view.ts";
 
 export interface WageDraft {
@@ -75,6 +76,58 @@ export function wageHash({ scenario, defaults, view }: WageDraft) {
   return full;
 }
 
+/** The household as the editor opens it from a link or a device save. */
+export function openedScenario(raw: UsScenario): UsScenario {
+  const rounded = wholeDollarScenario(raw);
+  try {
+    return restoreUsScenario(rounded);
+  } catch {
+    // Rounding one amount can break its limit against another. Such a link still opens with its cents.
+    return raw;
+  }
+}
+
+/** Compare households as a link stores them, whatever the order of their entries. */
+function linkText(value: unknown): string {
+  return JSON.stringify(value, (_, part) =>
+    part && typeof part === "object" && !Array.isArray(part)
+      ? Object.fromEntries(Object.entries(part).sort(([a], [b]) => (a < b ? -1 : 1)))
+      : part,
+  );
+}
+
+function refusal(error: unknown) {
+  if (error instanceof RangeError) return "This household is too large for its link. Remove some entries.";
+  // Rules between entries carry a readable message. The others describe the data's shape.
+  const rule = error instanceof ZodError && error.issues.find(issue => issue.code === "custom")?.message;
+  return rule
+    ? `${rule.replace(/\.$/, "")}.`
+    : "This entry does not fit the rest of the household, so its link would not open.";
+}
+
+/**
+ * The one test before a household is accepted, saved or copied. All of it must be valid and its link must open as the
+ * same household. Returns that household and its link, or throws the reason to show at the box.
+ */
+export function acceptDraft(edited: WageDraft, previous: UsScenario = edited.scenario) {
+  const problem = newCareDaysProblem(edited.scenario, previous);
+  if (problem) throw new Error(problem);
+  try {
+    const plain: UsScenario = JSON.parse(JSON.stringify(edited.scenario));
+    const opened = openedScenario(restoreUsScenario(plain));
+    const draft = { ...edited, scenario: linkText(opened) === linkText(plain) ? plain : opened };
+    const hash = wageHash(draft);
+    const params = new URLSearchParams(hash.slice(1));
+    const read = supportedVersion(params, hash) ? readUsDraft(params) : null;
+    const reopened = read && linkedDraft(read, hash);
+    if (!reopened || linkText({ ...reopened, scenario: openedScenario(reopened.scenario) }) !== linkText(draft))
+      throw new TypeError("The link opens as another household");
+    return { draft, hash };
+  } catch (error) {
+    throw new Error(refusal(error), { cause: error });
+  }
+}
+
 export function linkedDraft(scenario: UsScenario, hash: string): WageDraft {
   const params = new URLSearchParams(hash.slice(1));
   if (!params.has("draft")) return startingDraft();
@@ -99,7 +152,7 @@ export function savedDraft(): WageDraft {
     if (!wrapped) return { scenario, defaults: [] };
     const view = viewSchema.safeParse(raw.view);
     const draft = { scenario, defaults: raw.defaults, ...(view.success && { view: view.data }) };
-    wageHash(draft);
+    acceptDraft(draft);
     return draft;
   } catch {}
   return startingDraft();

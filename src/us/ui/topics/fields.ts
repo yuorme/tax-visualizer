@@ -1,6 +1,7 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { displayDistance, displayEfficiency, metricDistance, metricEfficiency } from "../../../ui/driving-units.ts";
 import {
+  careDaysProblem,
   clearSouthAtlanticPension,
   comparisonBills,
   nmCounties,
@@ -308,6 +309,52 @@ function pitCgRecipients(unit: UsScenario["filingUnit"]) {
     }));
 }
 
+/** The same person's field after the roster changes. Undefined once that person has left. */
+export function pitCgFieldId(id: string, from: UsScenario["filingUnit"], to: UsScenario["filingUnit"]) {
+  const [, kind, n, row] = /^(nm(?:Days|Fee|Age)-)(\d+)(.*)$/.exec(id) ?? [];
+  if (!kind) return id;
+  const person = pitCgRecipients(from).find(p => p.n === Number(n));
+  const now = person && pitCgRecipients(to).find(p => p.id === person.id);
+  return now && `${kind}${now.n}${row}`;
+}
+
+/** The same care statement's field once the accepted edits have closed up the blank rows above it. */
+export function pitCgMovedId(
+  id: string,
+  from: UsScenario["filingUnit"],
+  to: UsScenario["filingUnit"],
+  pending: ReadonlyMap<string, string>,
+) {
+  const [, kind, n, row] = /^(nm(?:Days|Fee)-)(\d+)-(\d+)$/.exec(id) ?? [];
+  const moved = pitCgFieldId(id, from, to);
+  if (!kind || !moved) return moved;
+  const saved = pitCgRecipients(from).find(p => p.n === Number(n))?.rows ?? [];
+  const answered = Array.from({ length: saved.length + 1 }, (_, i) =>
+    [
+      pending.get(`nmDays-${n}-${i + 1}`) ?? saved[i]?.days ?? "",
+      pending.get(`nmFee-${n}-${i + 1}`) ?? saved[i]?.dailyFee ?? "",
+    ].some(text => text !== ""),
+  );
+  const index = Number(row) - 1;
+  // A blank row becomes the one blank row at the end.
+  const above = (answered[index] ? answered.slice(0, index) : answered).filter(Boolean).length;
+  return moved.replace(/\d+$/, String(above + 1));
+}
+
+/** Unaccepted text is filed by the number shown on the page. Keep it with its person when someone above leaves. */
+export function pitCgEdits(
+  pending: ReadonlyMap<string, string>,
+  from: UsScenario["filingUnit"],
+  to: UsScenario["filingUnit"],
+) {
+  const edits = new Map<string, string>();
+  for (const [id, text] of pending) {
+    const now = pitCgFieldId(id, from, to);
+    if (now) edits.set(now, text);
+  }
+  return edits;
+}
+
 // Validate the pair together so the first edit never commits a made-up daily fee or day count.
 function applyPitCg(s: UsScenario, pending: ReadonlyMap<string, string>) {
   const unit = s.filingUnit;
@@ -331,15 +378,18 @@ function applyPitCg(s: UsScenario, pending: ReadonlyMap<string, string>) {
         throw new FieldError(feeId, "Enter the net daily fee in dollars and cents or clear both fields.");
       next.push({ days: Number(days), dailyFee: parseCents(fee, "daily fee", feeId) });
     }
-    if (!changed) continue;
-    const yearDays = (Date.UTC(s.year + 1, 0) - Date.UTC(s.year, 0)) / 86400000;
-    if (next.reduce((sum, r) => sum + r.days, 0) > yearDays)
-      throw new FieldError(`nmDays-${n}-${next.length}`, "Count each qualifying day only once per child.");
+    // Text typed into a blank row and erased again answers nothing.
+    if (!changed || JSON.stringify(next) === JSON.stringify(rows)) continue;
+    const problem = careDaysProblem(next, s.year);
+    const edited = [...pending.keys()].findLast(key => key.startsWith(`nmDays-${n}-`));
+    if (problem) throw new FieldError(edited ?? `nmDays-${n}-1`, problem);
     unit.nmPitRc ??= {};
     unit.nmPitRc.qualifyingCare ??= {};
     const claim = unit.nmPitRc.qualifyingCare;
     if (next.length) claim[id] = next;
     else delete claim[id];
+    // An empty record means "No qualifying days", which only that choice may say.
+    if (!Object.keys(claim).length) delete unit.nmPitRc.qualifyingCare;
   }
 }
 

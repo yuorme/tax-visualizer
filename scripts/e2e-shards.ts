@@ -37,6 +37,9 @@ export const countryLinkSpecs = [
   "tests/us/p9d/select-region.mjs",
   "tests/us/p826/editor.mjs",
   "tests/us/p838/editor.mjs",
+  "tests/us/p1165/finish-boxes.mjs",
+  "tests/us/p1165/random-edits.mjs",
+  "tests/us/p1165/random-mouse.mjs",
   "tests/e2e/us/730/retirement-care.mjs",
   "tests/e2e/us/p12/pair-view.mjs",
 ] as const;
@@ -89,6 +92,7 @@ const supportModules = new Set([
   "tests/e2e/deductions.mjs",
   "tests/e2e/gis-allowance.mjs",
   "tests/e2e/helpers/edit-dc-care.mjs",
+  "tests/e2e/helpers/finish-edits.mjs",
   "tests/e2e/history.mjs",
   "tests/e2e/layout.mjs",
   "tests/e2e/ledger-order.mjs",

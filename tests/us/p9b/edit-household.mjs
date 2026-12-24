@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { globSync, mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { finishEdits } from "../../e2e/helpers/finish-edits.mjs";
 import { settle } from "../../e2e/page.mjs";
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
@@ -221,6 +222,7 @@ try {
     for (const colorScheme of ["light", "dark"]) {
       const context = await browser.newContext({ viewport: { width, height: 850 }, colorScheme, offline: true });
       const page = await context.newPage();
+      finishEdits(page);
       const errors = [];
       page.on("pageerror", error => errors.push(error.message));
       page.on("request", request => {
@@ -698,7 +700,7 @@ try {
       await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
       const stale = draft();
       assert.deepEqual(stale.filingUnit.meCareProviderExpenses, { regular: 4100, star5: 3000 });
-      await page.fill("#us-dependent-age-1", "1");
+      await page.locator("#us-dependent-age-1").typeOnly("1");
       await page.keyboard.press("Tab");
       const checkAgeEdit = async () => {
         await total("$18,864");
@@ -773,7 +775,7 @@ try {
         qualifyingHomesteadPercent: 10,
       });
       // Raising wages above the cap hides the DP-8 inputs and clears the stale parcel.
-      await page.fill("#us-wages-1", "50000");
+      await page.locator("#us-wages-1").typeOnly("50000");
       await page.keyboard.press("Tab");
       await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
       await nhTown.waitFor({ state: "detached" });

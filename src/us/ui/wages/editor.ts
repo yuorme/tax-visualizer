@@ -1,16 +1,29 @@
 import regions from "virtual:us/regions";
 import workerSource from "virtual:us/worker";
+import { ZodError } from "zod";
 import { CalculationClient } from "../../../ui/calculation-client.ts";
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import { $ } from "../../../ui/dom.ts";
 import { changeHome, type UsScenario } from "../../contracts/household.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
+import { textBoxes } from "../boxes.ts";
 import { regionChart, regionLabel, regionOf } from "../regions/chart.ts";
 import { topicEditor } from "../topics/editor.ts";
 import type { EstimateRequest, TopicEstimate } from "../topics/estimate.ts";
 import type { Region } from "../topics/view.ts";
-import { type WageDraft, wageHash, wholeDollarScenario } from "./draft.ts";
-import { field, input, maxDependents, numberField, readFilingUnit, showPeople, wageDollars } from "./fields.ts";
+import { acceptDraft, openedScenario, type WageDraft } from "./draft.ts";
+import {
+  type Entry,
+  enteredIn,
+  entryText,
+  field,
+  maxDependents,
+  newEntry,
+  numberField,
+  readFilingUnit,
+  savedEntries,
+  showPeople,
+} from "./fields.ts";
 import { showEstimate } from "./result.ts";
 import css from "./wages.css" with { type: "text" };
 
@@ -18,7 +31,11 @@ function info(name: string, text: string) {
   return `<button type="button" class="info" aria-label="${name}" data-tip="${text}">i</button>`;
 }
 
-export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: string) => void) {
+export function wageEditor(
+  root: HTMLElement,
+  commit: (draft: WageDraft, hash: string) => void,
+  refuse: () => void = () => {},
+) {
   root.innerHTML = `<style>${css}</style><div class="us-workspace">
     <section class="us-card" id="us-region-chart" aria-labelledby="us-chart-title"></section>
     <section class="us-card"><div class="lbl-row"><h2>Wage household</h2>
@@ -49,17 +66,67 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
   const results = $("us-estimate");
   const copy = $<HTMLButtonElement>("copy-link");
   const calculator = new CalculationClient<EstimateRequest, TopicEstimate>(workerSource);
-  const topics = topicEditor($("us-topics"), update);
+  const boxes = textBoxes(root, [form, $("us-topics")], box => (box.form === form ? () => enter(box) : undefined));
+  const topics = topicEditor($("us-topics"), boxes, update);
   const chart = regionChart($("us-region-chart"), region => {
     topics.view.region = region;
     update();
   });
+  /** The last accepted household. Only accepting another one changes it. */
   let base: UsScenario;
+  /** The home on the page, which a refused household hasn't moved to yet. */
+  let shownHome: UsScenario["home"];
+  /** Finished entries of the wage form that aren't accepted yet, by control name. */
+  const entered = new Map<string, Entry>();
+  /** What the accepted household holds for each control. */
+  let saved: Record<string, Entry> = {};
+  const entries = (name: string) =>
+    entered.has(name) ? entered.get(name) : name in saved ? saved[name] : newEntry(name);
+  /** The household to save and calculate once the current event is over. */
+  let unwritten: ReturnType<typeof acceptDraft> | undefined;
   let defaults: Set<string>;
   let generation = 0;
-  let dirtyAgeEl: HTMLInputElement | null = null;
+  /** Controls edited since a household was last accepted, latest last. */
+  let edits: string[] = [];
+  /** The one marked as the reason the whole household is refused. */
+  let refused: string | undefined;
+  /** The results or chart control that a recalculation took the focus from. */
+  let replaced: { area: HTMLElement; name: string } | undefined;
+
+  /** Recalculating replaces these controls. Without this a first click on one while a box is open would be lost. */
+  function noteFocus() {
+    const el = document.activeElement;
+    const area = ["us-region-plot", "us-estimate", "us-comparison"].map(id => $(id)).find(part => part.contains(el));
+    if (area && el) replaced = { area, name: controlName(el) };
+    else if (el !== document.body) replaced = undefined;
+  }
+  function returnFocus() {
+    if (!replaced || document.activeElement !== document.body) return;
+    const { area, name } = replaced;
+    replaced = undefined;
+    const controls = area.querySelectorAll<HTMLElement>("button, summary, a");
+    Array.from(controls)
+      .find(el => controlName(el) === name)
+      ?.focus({ preventScroll: true });
+  }
+  // A chart column's name goes on with its amount, which may have changed.
+  const controlName = (el: Element) => (el.getAttribute("aria-label") ?? el.textContent).split(" · ")[0];
+
+  /** The box to mark when entries break a rule together: the marked one while the rule is about its person. */
+  function culprit(error: unknown) {
+    const cause = error instanceof Error && error.cause instanceof ZodError ? error.cause : undefined;
+    const path = cause?.issues.find(issue => issue.code === "custom")?.path ?? [];
+    const at = path.findIndex(part => part === "adults" || part === "dependents");
+    const n = at < 0 ? undefined : path[at + 1];
+    const latest = edits.filter(id => document.getElementById(id)).reverse();
+    const theirs = latest.filter(id => typeof n !== "number" || id.endsWith(`-${n + 1}`));
+    return (
+      theirs.find(id => id === refused) ?? theirs.find(id => id.includes(String(path.at(-1)))) ?? theirs[0] ?? latest[0]
+    );
+  }
 
   async function calculate(scenario: UsScenario, region: Region, current: number) {
+    noteFocus();
     results.textContent = "Calculating…";
     chart.clear("Calculating…");
     try {
@@ -67,6 +134,7 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
       const comparison = $("us-comparison");
       comparison.replaceChildren();
       const answer = await calculator.calculate({ scenario, destination, chartMembers: regions[region] });
+      await boxes.landed();
       if (answer && current === generation) {
         chart.render(answer.chart, scenario.home, destination);
         topics.render(scenario, answer);
@@ -77,6 +145,7 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
           heading.textContent = jurisdictionNames[destination];
           comparison.prepend(heading);
         }
+        returnFocus();
       }
     } catch {
       if (current === generation) {
@@ -86,126 +155,135 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
     }
   }
 
-  function update() {
-    const current = ++generation;
-    const selectedHome = jurisdictionSchema.parse(home.value);
-    if (base.home !== selectedHome) {
-      base = changeHome(base, selectedHome);
-      delete topics.view.region;
-    }
-    topics.setHome(base);
-    const homeRegion = regionOf(base.home);
-    const selectedRegion = topics.view.region ?? homeRegion;
-    chart.select(selectedRegion, base.year);
+  /** Accept the finished entries together with the last accepted household, or show why not. */
+  function update(edited?: HTMLElement) {
+    if (edited) edits = [...edits.filter(id => id !== edited.id), edited.id];
+    const selectedHome = jurisdictionSchema.parse(entries("home"));
+    if (shownHome !== selectedHome) delete topics.view.region;
+    shownHome = selectedHome;
+    const from = base.home === selectedHome ? base : changeHome(base, selectedHome);
+    topics.setHome(from);
+    const homeRegion = regionOf(selectedHome);
+    const region = topics.view.region ?? homeRegion;
+    chart.select(region, base.year);
     $("us-region").textContent = `${regionLabel(homeRegion)} · ${base.year} · USD`;
-    $("us-result-home").textContent = jurisdictionNames[base.home];
-    showPeople(base.filingUnit, defaults);
-    const controls = form.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[name]");
+    $("us-result-home").textContent = jurisdictionNames[selectedHome];
+    const controls = showForm();
     errorMessage.remove();
     for (const el of root.querySelectorAll('[aria-invalid="true"]')) el.removeAttribute("aria-invalid");
-    for (const control of controls) {
-      const origin = $(`us-origin-${control.name}`);
-      control.setAttribute("aria-describedby", origin.id);
-      origin.textContent = control.value === "" ? "" : defaults.has(control.name) ? "Default" : "User-entered";
-    }
     try {
-      const scenario = topics.read({ ...structuredClone(base), filingUnit: readFilingUnit(base.filingUnit) });
-      const seeded = Array.from(controls, el => el.name).filter(key => defaults.has(key));
+      // A refused edit may have been partly written, so it only ever touches a copy.
+      const next = structuredClone(from);
+      const read = topics.read({ ...next, filingUnit: readFilingUnit(next.filingUnit, entries) });
+      const seeded = controls.map(el => el.name).filter(key => defaults.has(key));
       if (topics.defaultTenure) seeded.push("tenure");
       const view = topics.view;
       const hasView =
         view.region || view.destination || view.topic !== "Household" || view.units !== "us" || view.advanced.length;
-      const draft = { scenario, defaults: seeded, ...(hasView && { view: structuredClone(view) }) };
-      const hash = wageHash(draft);
-      base = scenario;
-      commit(draft, hash);
+      unwritten = acceptDraft(
+        { scenario: read, defaults: seeded, ...(hasView && { view: structuredClone(view) }) },
+        base,
+      );
+      base = unwritten.draft.scenario;
+      entered.clear();
+      saved = savedEntries(base);
+      showForm();
+      edits = [];
+      refused = undefined;
       topics.setInvalid(false);
-      topics.accept(scenario);
+      topics.accept(base);
       copy.disabled = false;
-      void calculate(scenario, selectedRegion, current);
     } catch (error) {
-      calculator.cancel();
       topics.setInvalid(true);
-      $("us-comparison").replaceChildren();
       copy.disabled = true;
-      $("share-fallback").hidden = true;
-      $("share-status").textContent = "";
-      const invalid = root.querySelector<HTMLInputElement>('[aria-invalid="true"]');
+      let invalid = root.querySelector<HTMLElement>('[aria-invalid="true"]');
+      if (!invalid) {
+        refused = culprit(error);
+        invalid = refused ? document.getElementById(refused) : null;
+        invalid?.setAttribute("aria-invalid", "true");
+      }
       errorMessage.textContent = error instanceof Error ? error.message : "Check the household entries.";
       if (invalid) {
-        invalid.after(errorMessage);
+        (invalid.closest("label") ?? invalid).after(errorMessage);
         invalid.setAttribute("aria-describedby", errorMessage.id);
       } else form.append(errorMessage);
-      results.textContent = "Complete the household entries to see your estimate.";
-      chart.clear(results.textContent);
     }
+    boxes.afterEvent(write);
   }
 
-  const isCareMemberAge = (el: EventTarget | null): el is HTMLInputElement => {
-    if (!(el instanceof HTMLInputElement)) return false;
-    const carePersons = base?.filingUnit.dependentCare?.persons;
-    if (!carePersons?.length) return false;
-    if (el.name.startsWith("dependent-age-")) {
-      const idx = Number(el.name.slice("dependent-age-".length)) - 1;
-      const id = base.filingUnit.dependents[idx]?.id;
-      return id !== undefined && carePersons.some(p => p.personId === id);
+  /** Save, link and calculate what the event led to. A click can finish one box and also make a refused change. */
+  function write() {
+    const accepted = unwritten;
+    unwritten = undefined;
+    const current = ++generation;
+    if (accepted) commit(accepted.draft, accepted.hash);
+    if (!errorMessage.isConnected) {
+      void calculate(base, topics.view.region ?? regionOf(base.home), current);
+      return;
     }
-    if (el.name.startsWith("age-")) {
-      const idx = Number(el.name.slice("age-".length)) - 1;
-      const id = base.filingUnit.adults[idx]?.id;
-      return id !== undefined && carePersons.some(p => p.personId === id);
-    }
-    return false;
-  };
-  const commitAgeInput = (el: HTMLInputElement) => {
-    dirtyAgeEl = null;
-    defaults.delete(el.name);
-    update();
-  };
+    calculator.cancel();
+    $("us-comparison").replaceChildren();
+    $("share-fallback").hidden = true;
+    $("share-status").textContent = "";
+    results.textContent = "Complete the household entries to see your estimate.";
+    chart.clear(results.textContent);
+    refuse();
+  }
 
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    if (dirtyAgeEl && document.activeElement === dirtyAgeEl) commitAgeInput(dirtyAgeEl);
-  });
-  form.addEventListener("input", event => {
-    const el = event.target;
-    if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement)) return;
-    // Defer year-end age commits for care members to change/blur so multi-digit typing (e.g. 12 -> 13) keeps compatible care ages.
-    if (isCareMemberAge(el)) {
-      dirtyAgeEl = el;
-      return;
+  /** Show every entry of the wage form, except in a box that is being typed in. */
+  function showForm() {
+    const names = () => Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[name]"));
+    const before = new Set(names().map(el => el.name));
+    showPeople(entries);
+    const controls = names();
+    const after = new Set(controls.map(el => el.name));
+    for (const name of before) {
+      if (after.has(name)) continue;
+      entered.delete(name);
+      defaults.delete(name);
     }
-    defaults.delete(el.name);
-    update();
-  });
-  form.addEventListener("change", event => {
-    const el = event.target;
-    if (el instanceof HTMLInputElement && (el === dirtyAgeEl || isCareMemberAge(el))) {
-      commitAgeInput(el);
-      return;
+    for (const control of controls) {
+      const { name } = control;
+      const entry = entries(name);
+      // A person who isn't in the household yet starts with the editor's defaults.
+      if (!before.has(name) && entry !== undefined && !(name in saved)) defaults.add(name);
+      if (control instanceof HTMLSelectElement) control.value = String(entry);
+      else if (control.type === "checkbox") control.checked = entry === true;
+      else {
+        const text = entryText(control, entry);
+        if (text !== undefined) boxes.show(control, text);
+      }
+      const origin = $(`us-origin-${name}`);
+      control.setAttribute("aria-describedby", origin.id);
+      origin.textContent = control.value === "" ? "" : defaults.has(name) ? "Default" : "User-entered";
     }
-    if (
-      el instanceof HTMLInputElement &&
-      el.hasAttribute("data-money") &&
-      el.validity.valid &&
-      Number.isSafeInteger(wageDollars(el.value))
-    )
-      el.value = wageDollars(el.value).toLocaleString("en-US");
-  });
-  form.addEventListener("focusout", event => {
-    const el = event.target;
-    if (el instanceof HTMLInputElement && el === dirtyAgeEl) commitAgeInput(el);
+    return controls;
+  }
+
+  /** Record what one control holds, and nothing else. */
+  function enter(control: HTMLInputElement | HTMLSelectElement) {
+    defaults.delete(control.name);
+    entered.set(control.name, enteredIn(control));
+    update(control);
+  }
+
+  form.addEventListener("submit", e => e.preventDefault());
+  form.addEventListener("change", ({ target }) => {
+    if (target instanceof HTMLSelectElement || (target instanceof HTMLInputElement && target.type === "checkbox"))
+      enter(target);
   });
 
   return {
     restore(draft: WageDraft) {
-      dirtyAgeEl = null;
-      base = wholeDollarScenario(draft.scenario);
+      boxes.discard();
+      entered.clear();
+      edits = [];
+      refused = undefined;
+      base = openedScenario(draft.scenario);
+      saved = savedEntries(base);
+      shownHome = base.home;
       defaults = new Set(draft.defaults);
       topics.restore(draft.view, defaults.has("tenure"));
-      home.value = base.home;
-      $<HTMLSelectElement>("us-filing").value = base.filingUnit.filingStatus;
-      input("count").value = String(base.filingUnit.dependents.length);
       $("us-adults").replaceChildren();
       $("us-dependents").replaceChildren();
       update();

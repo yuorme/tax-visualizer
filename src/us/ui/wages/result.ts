@@ -33,8 +33,13 @@ function coverageReason(reason: string) {
 
 function disclosure(root: HTMLElement, title: string, key: string, initiallyOpen = false) {
   const details = element("details");
-  details.append(element("summary", title));
+  const summary = element("summary", title);
+  details.append(summary);
   details.open = root.dataset[key] === undefined ? initiallyOpen : root.dataset[key] === "true";
+  // The click may also finish a box, which replaces the results before they report the toggle.
+  summary.onclick = () => {
+    root.dataset[key] = String(!details.open);
+  };
   details.ontoggle = () => {
     if (details.isConnected) root.dataset[key] = String(details.open);
   };
@@ -75,8 +80,7 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
   amount.className = "us-total";
   root.append(amount);
   if (tax.status === "incomplete") {
-    const gaps = element("details");
-    gaps.append(element("summary", "Coverage gaps"));
+    const gaps = disclosure(root, "Coverage gaps", "showGaps");
     const list = element("ul");
     for (const gap of tax.gaps) {
       const item = element("li");

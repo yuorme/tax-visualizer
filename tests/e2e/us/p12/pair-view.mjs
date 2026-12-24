@@ -6,6 +6,7 @@ import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
+import { finishEdits } from "../../helpers/finish-edits.mjs";
 
 const file = new URL("../../../../dist/index.html", import.meta.url).href;
 const screenshots = new URL("./screenshots/", import.meta.url);
@@ -291,6 +292,7 @@ try {
     for (const colorScheme of ["light", "dark"]) {
       const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme, offline: true });
       const page = await context.newPage();
+      finishEdits(page);
       const errors = [];
       page.on("pageerror", error => errors.push(error.message));
       await exercise(page, width, colorScheme);
