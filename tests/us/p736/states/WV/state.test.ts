@@ -60,7 +60,10 @@ test("West Virginia home and comparison totals agree with IT-140 and the pinned 
     guardInput(sample, pe, true);
     assert.equal(pe.local_income_tax, "0.0000");
     assert.equal(pe.local_occupational_tax, cell(id, "city-income").toFixed(4));
-    assert.equal(Number(pe.state_withheld_income_tax), Math.max(0, cell(id, "state-income")));
+    assert.equal(
+      Number(pe.state_withheld_income_tax),
+      Math.max(0, cell(id, "state-income") + cell(id, "state-refund")),
+    );
     const raw = Number(pe.wv_sctc);
     assert.equal(raw, Number(pe.state_refundable_credits));
     assert.equal(pe.wv_homestead_excess_property_tax_credit, "0.0000");
