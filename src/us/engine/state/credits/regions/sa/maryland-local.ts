@@ -64,24 +64,26 @@ function marylandLocalBill(input: CreditInput, federalData: FederalData, state: 
   return { bill, areas: p["local-areas"] };
 }
 
-/** One Form 502 per locality, with wages and taxable pensions sharing line 20. */
-function statewideLocalTaxes(input: CreditInput, federalData: FederalData, state: StateIncomeTax): StateIncomeTax {
-  const { data, jurisdictionInputs: facts } = input;
+export function marylandLocalAssumptions(facts: CreditInput["jurisdictionInputs"]) {
+  if (facts.marylandLocality) return;
   const county = defaultLocal(facts.countyEffectivePercentOfGross);
   const city = defaultLocal(facts.cityEffectivePercentOfGross);
+  if (!county && !city) return;
   const explanation =
     "We estimate local tax from your Maryland taxable income and local credits, weighted by where Maryland residents live.";
-  const localAssumptions = {
+  return {
     ...(county && { "county-income": explanation }),
     ...(city && { "city-income": explanation }),
   };
+}
+
+/** One Form 502 per locality, with wages and taxable pensions sharing line 20. */
+function statewideLocalTaxes(input: CreditInput, federalData: FederalData, state: StateIncomeTax): StateIncomeTax {
+  const { data, jurisdictionInputs: facts } = input;
   if (input.base.returnLines.belowFilingThreshold)
-    return {
-      ...state,
-      ...((county || city) && { localAssumptions }),
-      returnLines: { ...state.returnLines, countyIncomeTax: 0, cityIncomeTax: 0 },
-    };
-  if (!county && !city) return state; // Keep the two entered amounts on the gross-wage ledger.
+    return { ...state, returnLines: { ...state.returnLines, countyIncomeTax: 0, cityIncomeTax: 0 } };
+  const defaults = facts.localAssumptions ?? marylandLocalAssumptions(facts);
+  if (!defaults) return state; // Keep the two entered amounts on the gross-wage ledger.
   const { bill, areas } = marylandLocalBill(input, federalData, state);
   const population = data.localIncome.status === "available" ? data.localIncome.population : undefined;
   if (population?.stateTotal.status !== "available" || !population.stateTotal.value)
@@ -99,10 +101,9 @@ function statewideLocalTaxes(input: CreditInput, federalData: FederalData, state
     ...state,
     returnLines: {
       ...state.returnLines,
-      countyIncomeTax: county ? weighted.county / total : entered.county,
-      cityIncomeTax: city ? weighted.city / total : entered.city,
+      countyIncomeTax: defaults["county-income"] ? weighted.county / total : entered.county,
+      cityIncomeTax: defaults["city-income"] ? weighted.city / total : entered.city,
     },
-    localAssumptions,
   };
 }
 

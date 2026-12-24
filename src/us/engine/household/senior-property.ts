@@ -804,6 +804,10 @@ export function priceSeniorElection(
   return baseline;
 }
 
+function pensionMinimum(trial: ScoredElection) {
+  return trial.careMinimum ?? trial.score;
+}
+
 // DE and VA can switch filing methods. MD and WV cap individual exclusions. Search by
 // recipient dollars so a switch cannot change the search coordinates. Hold other
 // unknowns (including a small RTC payment) fixed while bracketing each federal step.
@@ -833,7 +837,7 @@ function mixedPensionRange(
       if (left.status === "incomplete") return left;
       const right = trial(hi);
       if (right.status === "incomplete") return right;
-      min = Math.min(min, left.value.score, right.value.score);
+      min = Math.min(min, pensionMinimum(left.value), pensionMinimum(right.value));
       max = Math.max(max, left.value.score, right.value.score);
       if (max - min > materiality.annualTaxUsd) return { status: "incomplete", gaps: [retirement] };
       if (left.value.federal.netIncomeTax === right.value.federal.netIncomeTax) continue;
@@ -858,12 +862,6 @@ function priceSouthAtlantic(
 ): Covered<ScoredElection> {
   const retirement = saRetirementGap(scenario.filingUnit, data, inputs);
   const common: JurisdictionInputs = retirement ? { ...inputs, saRetirementBound: "ordinary" } : inputs;
-  // Care pricing returns the higher total. Reserve its widest spread once across all pension trials.
-  let careRange = 0;
-  if (retirement?.path === "annualQualifyingPension")
-    common.observeCareRange = spread => {
-      careRange = Math.max(careRange, spread);
-    };
   const baseline = price(common);
   if (baseline.status === "incomplete") return baseline;
   const bill = inputs.annualOwnerTax;
@@ -899,7 +897,10 @@ function priceSouthAtlantic(
       if (midAtlantic) {
         const least = price({ ...facts, saRetirementBound: "minimum" });
         if (least.status === "incomplete") return least;
-        min = Math.min(min, least.value.score, last.value.score);
+        // Each trial's score already includes its highest care total. Compare actual endpoints
+        // across trials so a table step shared by the two unanswered facts counts only once.
+        const minimum = retirement.path === "annualQualifyingPension" ? pensionMinimum : (t: ScoredElection) => t.score;
+        min = Math.min(minimum(first.value), minimum(least.value), minimum(last.value));
         max = Math.max(max, least.value.score, last.value.score);
         if (max - min > materiality.annualTaxUsd) return { status: "incomplete", gaps: [retirement] };
         if (
@@ -919,8 +920,6 @@ function priceSouthAtlantic(
           if (mixed.status === "incomplete") return mixed;
           ({ min, max } = mixed.value);
         }
-        if (careRange && decimalSum(max, -min, careRange) > materiality.annualTaxUsd)
-          return { status: "incomplete", gaps: [retirement] };
       }
       const intervals = midAtlantic ? [] : [[first.value, last.value]];
       while (intervals.length) {

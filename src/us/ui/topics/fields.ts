@@ -832,9 +832,9 @@ export function fieldsFor(
       const localHelp = [
         "Divide annual local tax by household gross wages and multiply by 100. For a levy on state tax or taxable income, first calculate its dollar amount.",
         estimate?.basicLocalRate?.status === "available" &&
-          `In the benchmark example, county and city tax together equal ${estimate.basicLocalRate.value}% of gross wages.`,
+          `Basic county and city rates total ${estimate.basicLocalRate.value}% of gross wages.`,
         benchmark?.status === "available" &&
-          `The benchmark uses a single worker earning ${usd(benchmark.value)} with no dependents, living and working in the same locality.`,
+          `The Basic benchmark uses a single worker earning ${usd(benchmark.value)} with no dependents, living and working in the same locality.`,
         estimate?.aboveBenchmark.length &&
           `The following levies apply only above that benchmark — ${estimate.aboveBenchmark.join(", ")}.`,
       ]
@@ -860,12 +860,13 @@ export function fieldsFor(
       );
       for (const kind of ["county", "city"]) {
         const bill = home?.tax.lines.find(line => line.id === `${kind}-income` && line.householdLocal);
-        if (bill?.amount === undefined) continue;
+        if (!bill) continue;
         const field = fields.find(f => f.id === `${kind}EffectivePercentOfGross`);
         if (!field) continue;
         field.entry = "";
-        field.effective = `Estimated tax ${usd(bill.amount)}`;
-        field.hint = `${bill.assumption} Enter a percentage of household gross wages to replace this estimate.`;
+        field.effective = bill.amount === undefined ? "Unavailable" : `Estimated tax ${usd(bill.amount)}`;
+        const explanation = bill.amount === undefined ? bill.reason : bill.assumption;
+        field.hint = `${explanation} Enter a percentage of household gross wages to replace this estimate.`;
       }
       if (useFee) {
         // Show the actual fee in Basic and as the Advanced placeholder. The

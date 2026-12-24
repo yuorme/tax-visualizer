@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
+import type { TaxLine } from "../../../src/us/contracts/stages.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
@@ -109,11 +110,12 @@ test("Together blank pension class and care months exceed $15, while either answ
   const unknown = savedMaryland(s);
   assert.equal(unknown.netYearlyTax, g.bothBlank);
   assert.equal(unknown.eligibleForRanking, false);
+  assert.equal(unknown.knownTaxSubtotal, 6885);
   assert.deepEqual(
     unknown.gaps.map(gap => gap.path),
-    ["income-election"],
+    ["county-income", "city-income", "income-election"],
   );
-  assert.match(unknown.gaps[0].reason, /^annualQualifyingPension: Classify each recipient's pension/);
+  assert.match(unknown.gaps[2].reason, /^annualQualifyingPension: Classify each recipient's pension/);
   s.filingUnit.adults.reverse();
   assert.equal(savedMaryland(s).eligibleForRanking, false);
   s.filingUnit.adults.reverse();
@@ -145,17 +147,99 @@ test("A comparison uses the Maryland range, and entered rates replace only their
   assert.equal(savedMaryland(partial).eligibleForRanking, true);
 });
 
+for (const row of golden.overlap) {
+  test(`Maryland counts the shared table step once at $${row.expenses} of care`, () => {
+    const s = pensionCare(row.wages, row.pension, row.expenses);
+    if (row.countyRate !== undefined)
+      s.homeOverrides = { home: s.home, year: 2026, countyEffectivePercentOfGross: row.countyRate };
+    const unknown = savedMaryland(s);
+    assert.equal(unknown.eligibleForRanking, true);
+    assert.equal(cents(unknown.netYearlyTax), row.high);
+    const care = s.filingUnit.dependentCare;
+    assert.ok(care);
+    const earner = s.filingUnit.adults[0];
+    earner.mdPension = "ordinary";
+    care.deemedEarningsMonths = [{ workerId: "adult-1", month: 1, reason: "incapable", actualEarnedIncome: 0 }];
+    assert.equal(maryland(s).annual, row.high);
+    earner.mdPension = "military";
+    care.deemedEarningsMonths.push({ ...care.deemedEarningsMonths[0], month: 2 });
+    assert.equal(maryland(s).annual, row.low);
+  });
+}
+
+test("Maryland checks the care minimum inside a federal itemization step", () => {
+  const s = pensionCare(89960, 200, 260);
+  s.tenure = "owner";
+  s.homeOverrides = { home: s.home, year: 2026, annualPropertyBill: 2000, propertyReliefAlreadyIncluded: true };
+  s.household.annualMortgageInterest = 33000;
+  const unknown = savedMaryland(s);
+  assert.equal(unknown.eligibleForRanking, false);
+  assert.match(unknown.gaps.at(-1)?.reason ?? "", /^annualQualifyingPension:/);
+  // Neither end alone shows the $15.77 spread. With $150 excluded, federal tax is still in the lower row.
+  const adult = s.filingUnit.adults[0];
+  adult.mdPension = "ordinary";
+  assert.equal(cents(maryland(s).income.score), 9311.62);
+  adult.mdPension = "military";
+  assert.equal(cents(maryland(s).income.careMinimum), 9298.67);
+  // Move $50 of taxable income to wages to price the same partial exclusion. Score excludes payroll.
+  adult.grossAnnualWages += 50;
+  adult.annualQualifyingPension = 150;
+  assert.equal(cents(maryland(s).income.careMinimum), 9295.85);
+});
+
 test("The combined screen keeps equality, small ranges and two entered rates rankable", () => {
-  const atLimit = pensionCare(90047, 20, 270);
+  const atLimit = pensionCare(89917, 1, 276);
   atLimit.homeOverrides = { home: atLimit.home, year: 2026, countyEffectivePercentOfGross: 0 };
   assert.equal(savedMaryland(atLimit).eligibleForRanking, true);
+  const over = pensionCare(89917, 1, 277);
+  over.homeOverrides = atLimit.homeOverrides;
+  assert.equal(savedMaryland(over).eligibleForRanking, false);
+  const small = pensionCare(90047, 20, 270);
+  small.homeOverrides = atLimit.homeOverrides;
+  assert.equal(savedMaryland(small).eligibleForRanking, true);
   assert.equal(savedMaryland(pensionCare(90000, 70, 265)).eligibleForRanking, true);
-  // At $273 both spreads include the same $3 table step. Only the conservative sum exceeds $15.
   const entered = pensionCare(90047, 20, 273);
-  entered.homeOverrides = { home: entered.home, year: 2026, countyEffectivePercentOfGross: 0 };
-  assert.equal(savedMaryland(entered).eligibleForRanking, false);
-  entered.homeOverrides.cityEffectivePercentOfGross = 0;
+  entered.homeOverrides = { ...atLimit.homeOverrides, cityEffectivePercentOfGross: 0 };
   assert.equal(savedMaryland(entered).eligibleForRanking, true);
+  assert.equal(maryland(entered).income.careMinimum, undefined);
+});
+
+test("Named Maryland returns do not use statewide household estimates", () => {
+  const s = household("US-MD", { wages: [60000], overrides: { marylandLocality: "baltimore-city" } });
+  const bar = marylandBar(s);
+  assert.equal(bar.tax.eligibleForRanking, true);
+  assert.equal(
+    bar.tax.lines.some(line => line.householdLocal),
+    false,
+  );
+  assert.deepEqual(maryland(s).local, [0, 1709]);
+});
+
+test("Maryland incomplete returns keep only independently entered local bills in the subtotal", () => {
+  for (const home of ["US-MD", "US-TX"] as const) {
+    for (const [county, city] of [
+      [undefined, undefined],
+      [2, undefined],
+      [undefined, 1],
+      [0, 0],
+    ]) {
+      const s = pensionCare(90000, 500, 268);
+      s.home = home;
+      s.homeOverrides = { home, year: 2026, countyEffectivePercentOfGross: county, cityEffectivePercentOfGross: city };
+      const tax = savedMaryland(s);
+      assert.equal(tax.eligibleForRanking, false);
+      const rates = home === "US-MD" ? [county, city] : [];
+      assert.equal(tax.knownTaxSubtotal, 6885 + 900 * ((rates[0] ?? 0) + (rates[1] ?? 0)));
+      for (const [i, id] of ["county-income", "city-income"].entries()) {
+        const line: TaxLine | undefined = tax.lines.find(l => l.id === id);
+        assert.ok(line);
+        const rate = rates[i];
+        assert.equal(line.householdLocal, rate === undefined ? true : undefined);
+        assert.equal(line.status === "missing", rate === undefined);
+        assert.equal(line.amount, rate === undefined ? undefined : 900 * rate);
+      }
+    }
+  }
 });
 
 test("Each entered percentage replaces just its own bill on gross wages", () => {

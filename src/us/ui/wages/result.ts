@@ -133,8 +133,10 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
         : undefined;
     const calculation = split
       ? `${split}. City returns use exemptions left after wages. The extra tax on retirement is weighted by residents, including untaxed areas.`
-      : line.householdLocal && line.amount !== undefined
-        ? line.assumption
+      : line.householdLocal
+        ? line.amount === undefined
+          ? line.reason
+          : line.assumption
         : (miCity?.evidence.derivation ?? advance);
     lines.append(
       termWithSource(
