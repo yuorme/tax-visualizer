@@ -13,7 +13,7 @@ assert.ok(ky);
 const data = { ...year, jurisdictions: [ky] };
 const joint = "married-filing-jointly";
 const assumption =
-  "We estimate local wage taxes by where residents live. Some worker limits and city credits are unverified.";
+  "We estimate local wage taxes from each worker’s pay and age, weighted by where residents live. Some worker limits and city credits are unverified.";
 
 // Independent population products and household calculations in p1182-ky.md.
 for (const { wages, county, city, children, comparison, ages, januaryFirst } of golden) {
@@ -40,6 +40,7 @@ for (const { wages, county, city, children, comparison, ages, januaryFirst } of 
       const line: TaxLine | undefined = bar.tax.lines.find(l => l.id === id);
       assert.ok(line && line.amount !== undefined);
       near(line.amount, value, id);
+      assert.equal(line.householdLocal, true);
       assert.equal(line.assumption, assumption);
     }
   });
@@ -230,6 +231,15 @@ test("KY overrides replace each component independently and Schedule A counts ea
       const t = city === undefined ? 1388.861207869 : 3000 * city;
       near(amount("county-income"), c, "county");
       near(amount("city-income"), t, "city");
+      for (const [id, rate] of [
+        ["county-income", county],
+        ["city-income", city],
+      ] as const) {
+        const bill: TaxLine | undefined = tax.lines.find(l => l.id === id);
+        assert.ok(bill && bill.amount !== undefined);
+        assert.equal(bill.householdLocal, rate === undefined ? true : undefined);
+        assert.equal(bill.assumption, rate === undefined ? assumption : undefined);
+      }
       const state = amount("state-income");
       assert.ok(state);
       near(incomeTax.value.federal.allowedSalt, state + c + t, "Schedule A");
@@ -265,6 +275,20 @@ test("KY combines both blank pension exemptions before applying the $15 annual l
       assert.equal(tax.status, "incomplete");
       assert.equal(tax.netYearlyTax, null);
       assert.match(JSON.stringify(tax.gaps), /pension/i);
+      // Two workers below the Social Security ceiling. Joint wages trigger Additional Medicare Tax.
+      assert.equal(tax.lines.find(l => l.id === "federal-additional-medicare")?.amount, 50000 * 0.009);
+      assert.equal(tax.knownTaxSubtotal, 23400);
+      for (const id of ["county-income", "city-income"]) {
+        const bill: TaxLine | undefined = tax.lines.find(l => l.id === id);
+        assert.equal(bill?.status, "missing");
+        assert.equal(bill?.householdLocal, true);
+        assert.equal(bill?.amount, undefined);
+      }
+      s.homeOverrides = { home: "US-KY", year: 2026, cityEffectivePercentOfGross: 1 };
+      const mixed = price(s).tax;
+      assert.equal(mixed.status, "incomplete");
+      assert.equal(mixed.knownTaxSubtotal, 26400);
+      assert.equal(mixed.lines.find(l => l.id === "city-income")?.amount, 3000);
     } else {
       assert.equal(tax.status, "complete");
       near(tax.netYearlyTax, Math.max(...totals), "ordinary pension");

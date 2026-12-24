@@ -122,6 +122,6 @@ export function workerOccupationalTax(
       sources: [...new Set([...rate.evidence.sources, ...workerOccupationalSchedules.evidence.sources])],
     },
     assumption:
-      "We estimate local wage taxes by where residents live. Some worker limits and city credits are unverified.",
+      "We estimate local wage taxes from each worker’s pay and age, weighted by where residents live. Some worker limits and city credits are unverified.",
   };
 }
