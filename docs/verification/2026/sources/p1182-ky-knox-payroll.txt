@@ -1,0 +1,25 @@
+Title: Kentucky · Knox occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/88-256.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: d42aed7d31fe31e9d2aa69435c43b21c3fbdb88fbf4fcd02fe5594a27d9de60d
+Publication date modified: 2012-12-06
+PDF pages: 1,5,17-18 of 18
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 18 ---
+
+
+
+--- PDF page 5 of 18 ---
+
+
+
+--- PDF page 17 of 18 ---
+
+
+
+--- PDF page 18 of 18 ---
+
+Reading of the scanned source, pages 1,5,17-18.
+The 2004 revision continues an existing levy on all wages at 1%. Section 13 shares proceeds with Barbourville through a special account. It does not set a payroll credit.

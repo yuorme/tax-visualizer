@@ -1,0 +1,68 @@
+Title: Clark County occupational license tax §110.05(D)
+URL: https://www.clarkcoky.com/DocumentCenter/View/162/Clark-County-Ordinances?bidId=
+Fetched: 2026-12-24
+SHA-256 of the original: aa02c98ea6aab4aec250b8fa31c1ee0f645cb8cc1896edc3bf7a96de6914446a
+Publication date modified: 2022-02-10
+PDF pages: 111 of 303
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 111 of 303 ---
+
+withholding, reporting, and paying the license fees herein provided and required. Portions of this subchapter prescribing a
+penalty in the form of fine or imprisonment shall mean and include the individual members of a firm, partnership, or
+association, and the officers of any governmental body or agency or any corporation.
+(Prior Code, § 60.003) (Ord. 86-2, passed 5-14-1986; Ord. 91-17, passed 11-27-1991)
+§ 110.04 CREDIT FOR LICENSE FEES PAID TO THE CITY OF WINCHESTER.
+All persons engaged in any trade, occupation, or profession with the City of Winchester, Clark County, Kentucky, when
+employed by another, shall receive a credit against the license fee herein imposed for any sum paid to the City of
+Winchester. Whenever the license fee imposed by the City of Winchester equals or exceeds the license fee imposed by the
+County Fiscal Court, the Director of Finance can waive the requirement of filing a return with the Director of Finance, unless
+the person works both within the city limits of Winchester, and in the unincorporated part of the county, in which case the
+license fee under this subchapter shall be applicable to the work performed in the unincorporated area of the county without
+any credit for the license fee paid to the City of Winchester.
+(Prior Code, § 60.004) (Ord. 86-2, passed 5-14-1986)
+§ 110.05 EXEMPT ACTIVITIES.
+(A) Because of the undue burden of administration, no license under this subchapter shall be required of a person
+employed by an employer who employs less than five full-time employees. The Director of Finance is empowered to draft
+regulations defining full-time employees for the purpose of this subchapter.
+(B) No license shall be required of a minister of religion who has been ordained in accordance with the ceremonial ritual
+or discipline of a recognized church, religious sect, or religious organization, to teach and preach its religious doctrines or to
+administer its rites in public worship, in the performance of one or more of those duties; however, it is not intended to
+exempt such ordained minister of religion from the necessity of paying a license fee for work done or services performed in
+the county in activities not connected with his or her regular duties as a minister of religion.
+(C) No license under this subchapter shall be required of nonresidents who sell farm products, other than trees, shrubs,
+or ornamental plants, in the county, or nonresident owners who sell livestock in the county or who board their livestock in
+the county for breeding purposes. The activities described in this division (C) shall not constitute being engaged in any
+occupation, trade, profession, or other activity as mentioned in this section.
+(D) Natural persons of the age of 65 and older shall be exempt from the provisions of the occupational license fee as to
+the first $10,000 of salaries, wages, commissions, or other compensation earned by such persons in the county for work
+done or services performed or rendered in the county.
+(E) No license under this subchapter shall be required of any person authorized by the City of Winchester or the County
+Fiscal Court to demonstrate, sell, or offer for sale any goods, wares, or merchandise at an annual, semi-annual, or other
+festival of arts and crafts show.
+(F) All persons engaged in any trade, occupation, or profession within the City of Winchester, for themselves, for profits
+or gains, who has paid a license fee to the City of Winchester for the privilege of doing business within the City of
+Winchester, shall be exempted from paying a license fee to the County Fiscal Court under the terms of this subchapter.
+(Prior Code, § 60.005) (Ord. 86-2, passed 5-14-1986)
+§ 110.06 DUTY OF EMPLOYER TO WITHHOLD, REPORT, AND PAY LICENSE FEES; RECORDS.
+(A) Each employer who employs five or more persons on a full-time basis within the county shall deduct monthly, or more
+often than monthly, at the time of the payment thereof, the license fee due from each employee measured by the amount of
+salaries, wages, commissions, or other compensation due by such employer to such employee and shall pay to the county
+government the amount of the license fee so deducted.
+(B) The payment required to be made on account of deductions by employers shall be made quarterly to the county
+government, for the quarterly periods ending March 31, June 30, September 30, and December 31, on or before the last day
+of the month following the quarter of such deduction; however, any employer withholding $300 or more license fee during
+any quarter shall file a return and pay the license fee withheld monthly.
+(C) Each employer who employs five or more persons within the unincorporated area of the county shall, annually on or
+before February 28 of each year, make a return to the Director of Finance in which it sets forth the name and residence of
+each employee of such employer employed during the preceding calendar year, giving the amount of salaries, wages,
+commissions, or other compensation earned during such preceding year by such employee together with such other
+pertinent information as the Director of Finance may require; however, the failure or omission by any employer to deduct
+such license fee shall not relieve the employee from the payment of such license fee and compliance with such regulations
+with respect to making returns and payments thereof, as may be fixed in this subchapter, established by the Director of
+Finance of the County Fiscal Court.
+(D) No church, religious congregation, or religious society of any creed is required under the terms of this subchapter to
+withhold or deduct any sum from the wages, salaries, commissions, or other compensation due by the church, religious
+congregation, or religious society to its employees as salaries, wages, commissions, or other compensation; however, this
+failure to withhold by the employer the license fees shall not relieve the employees of the churches, religious congregations,

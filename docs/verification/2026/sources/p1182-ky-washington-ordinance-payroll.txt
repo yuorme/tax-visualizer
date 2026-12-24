@@ -1,0 +1,13 @@
+Title: Kentucky · Washington ordinance occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/169-470.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 29ea04025d8f6e175c6895014b22fa42b82d8790632f7e562b42cb3c46bfb186
+Publication date modified: 2012-12-12
+PDF pages: 5 of 16
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 16 ---
+
+Reading of the scanned source, pages 5.
+The wage clause charges three quarters of one percent for work in the county.

@@ -1,0 +1,115 @@
+Title: Kentucky · Morgan occupational tax
+URL: https://static1.squarespace.com/static/64adb36be1093a4e1a70d268/t/64cbcb1309f4686b42228d0c/1691077470760/MCFC-OCC-TAX-FORM-BLANK.pdf#page=1
+Fetched: 2026-12-24
+SHA-256 of the original: fac7f885564621c5f32a24f822dbde91a4d3368da6f2c4a8b3e5e1dbabcabef4
+Publication date modified: 2023-08-03
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+RETURN DUE ON OR BEFORE:
+1.50125
+Less wage earned outside Morgan Co.
+MC Tax Administrator
+West Liberty, KY 41472
+450 Prestonsburg Street
+$ ______________
+Date_____________
+Signed _________________________________________
+$ ______________
+Number of Employees working in this County
+$ ______________
+Total Tax (Line 3 X .015) $ ______________
+Add (+) debit of subtract (-) credit
+Interest (per annum) -
+I hereby certify that the information, schedules, statements and exhibits filed
+herewith, are true and correct.
+Title ___________________________
+12.00%
+5.00%
+1.
+4.
+5.
+6.
+7.
+Penalty (per month) - $ ______________
+FOR QUARTER ENDING
+Month Day Year
+Month Day Year
+Make checks payable to MCFC
+and mail to:
+Account No
+MORGAN COUNTY QUARTERLY LICENSE FEE RETURN
+(606) 743-3897
+Salaries, wages, commissions & other
+compensation
+________________
+$ ______________2.
+3. Taxable Earnings (Line 1 minus Line 2) $ ______________
+8. Total Due $ ______________
+* COPY TO BE FILED WITH OCCUPATIONAL TAX MC QTR OCC FORM 1
+FED ID OR SS NO.
+No activity (return form even if there was no activity this quarter.)
+Final Return (All taxes have been paid and no future activity is planned)
+Address change (Please note any changes below)
+Detach Here Detach Here
+MC Tax Administrator
+West Liberty, KY 41472
+450 Prestonsburg Street
+FOR QUARTER ENDING
+Month Day Year
+RETURN DUE ON OR BEFORE:
+Month Day Year
+Make checks payable to MCFC and
+mail to:
+(606) 743-3897
+* KEEP THIS COPY FOR YOUR RECORDS * MC QTR OCC FORM 1
+Less wage earned outside Morgan Co.
+$ ______________
+Date_____________
+Signed _________________________________________
+$ ______________
+Number of Employees working in this County
+$ ______________
+Total Tax (Line 3 X .015) $ ______________
+Add (+) debit of subtract (-) credit
+Interest (per annum) -
+I hereby certify that the information, schedules, statements and exhibits filed
+herewith, are true and correct.
+Title ___________________________
+12.00%
+5.00%
+1.
+4.
+5.
+6.
+7.
+Penalty (per month) - $ ______________
+Account No
+MORGAN COUNTY QUARTERLY LICENSE FEE RETURN
+Salaries, wages, commissions & other
+compensation
+________________
+$ ______________2.
+3. Taxable Earnings (Line 1 minus Line 2) $ ______________
+8. Total Due $ ______________FED ID OR SS NO.
+No activity (return form even if there was no activity this quarter.)
+Final Return (All taxes have been paid and no future activity is planned)
+Address change (Please note any changes below)
+PLEASE DETACH THE TOP COPY AND RETURN IT TO THE OCCUPATIONAL TAX OFFICE. YOU SHOULD
+INCLUDE ANY REMITTANCE WITH THE RETURN. THE SECOND COPY IS FOR YOUR RECORDS.
+INSTRUCTIONS
+LINE 1. COMPENSATION BEFORE ANY DEDUCTIONS. THE OCCUPATIONAL LICENSE FEE IS ASSESSED ON TRUE
+GROSS. DO NOT DEDUCT FOR DEFERRED COMPENSATION, (401K, 403B, TSP, ETC.) OR SEC 125 PLANS (PRETAX
+HEALTH BENEFITS ETC.). YOU SHOULD INCLUDE COMPENSATION OF ALL EMPLOYEES OF THE BUSINESS.
+COMPENSATION IS DEFINED AS "THE GROSS AMOUNT OF ALL SALARIES, WAGES, COMMISSIONS, FEES
+(INCLUDING DIRECTOR FEES), BONUSES, OR ANY OTHER MONEY PAYMENTS OF ANY KIND, OR OTHER
+CONSIDERATIONS HAVING MONETARY VALUE...".
+LINE 2. COMPENSATION AS DEFINED ON LINE 1 EARNED OUTSIDE MORGAN COUNTY.
+LINE 5. ENTER ANY UNDERPAYMENTS OR CREDITS FROM PRIOR PERIODS. PLEASE EXPLAIN ON BACK OF FORM.
+LINE 6. PENALTY OF 5% PER MONTH OR FRACTION OF A MONTH CALCULATED ON THE TOTAL OF LINE 4 AND LINE 5.
+LINE 7. CALCULATED ON THE TOTAL OF LINE 4, LINE 5, AND LINE 6 X .05 X NUMBER OF MONTHS OR FRACTION OF A MONTH.
+OUR OFFICE IS LOCATED IN THE MORGAN COUNTY OFFICE BUILDING, 450 PRESTONSBURG STREET, WEST
+LIBERTY, KY 41472

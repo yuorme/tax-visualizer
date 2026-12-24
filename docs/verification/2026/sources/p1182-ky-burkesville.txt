@@ -1,0 +1,13 @@
+Title: Burkesville occupational license tax §3
+URL: https://cityofburkesville.org/wp-content/uploads/sites/80/2024/08/Occupational-Ordinance.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: e86431d0774423257b2bf26446304ff0aea60d17492fd8048c77931c8afe6949
+Publication date modified: 2015-06-30
+PDF pages: 5 of 15
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 15 ---
+
+Supplemental reading of the scanned page, original hash above.
+Each worker has a $750 maximum on the 2% fee. This binds before the FICA wage ceiling.

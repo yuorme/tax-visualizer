@@ -1,0 +1,13 @@
+Title: Jackson occupational license tax §3
+URL: https://web.sos.ky.gov/occupationaltaxes/182-505.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: d39d03b130fdb474c88c958e5b28724618a8fbf138026f1fef2908e118b08318
+Publication date modified: 2012-12-12
+PDF pages: 3 of 23
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 23 ---
+
+Supplemental reading of the scanned page, original hash above.
+Section 3 limits annual compensation to the federal FICA maximum for each employee. See the separate 2024 amendment for the rate.

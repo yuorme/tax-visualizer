@@ -1,0 +1,9 @@
+Title: Kentucky · Butler occupational tax
+URL: https://butlercounty.ky.gov/County-Services/pages/occupational-tax-office.aspx
+Fetched: 2026-12-24
+SHA-256 of the original: d3aa4a8263dee325581a7f6abdf8249ab27fc5c181c3265aecd591541f295b64
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Supplemental extract from the page form.
+Butler County has an Occupational License Fee at one percent (1%) on all GROSS wages of all employees and one percent (1%) on NET business profits for anyone doing business in Butler County.

@@ -1,0 +1,13 @@
+Title: Kentucky · Nicholas occupational tax
+URL: https://nicholascounty.ky.gov/Documents/net-profit-license-fee.pdf#page=1
+Fetched: 2026-12-24
+SHA-256 of the original: dce207712f5565ac80717255b78a4b29afc519e1d06c00315d39d664fb0a8760
+Publication date modified: 2019-04-05
+PDF pages: 1 of 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+Reading of the scanned source, pages 1.
+Employers withhold 1% of gross pay for services in Nicholas County.

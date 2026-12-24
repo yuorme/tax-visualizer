@@ -1,0 +1,84 @@
+Title: Kentucky · Shelby ordinance occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/153-1384.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: f0b2da0a3d858041a98e3874b2fe8e2c02e27b3baba069bce5f3e8314a8f4674
+Publication date modified: 2026-08-20
+PDF pages: 4-5 of 15
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 15 ---
+
+48 Shelby County - Business Regulations
+2008 S-3
+TAXABLE YEAR. The calendar year or fiscal year ending during the calendar year, upon the basis
+of which net income is computed.
+(Ord. 12-04-09, passed 12-4-2007)
+' 112.02 LICENSE APPLICATION REQUIRED.
+Every person or business entity engaged in any trade, occupation, or profession, or other activity for
+profit or anyone required to file a return under this chapter in Shelby County shall be required to complete
+and submit an application/questionnaire prescribed by the Occupational Tax Office and pay an initial
+$75 fee to the Shelby County Occupational Tax Administrator. Each person shall be required to complete
+and submit a separate application/questionnaire and $75 fee for each separate business before the
+commencement of business or in the event of a status change, other than change of address. Licensees
+are required to notify the Occupational Tax Office of changes of address, or the cessation of business
+activity, and of other changes which render inaccurate the information supplied in the completed
+questionnaire.
+(Ord. 12-04-09, passed 12-4-2007)
+' 112.03 OCCUPATIONAL LICENSE TAX PAYMENT REQUIRED.
+(A) Except as provided in division (B) and division (E) of this section, every person or business
+entity engaged in any business for profit and any person or business entity that is required to make a
+filing with the Internal Revenue Service or the Kentucky Revenue Cabinet shall be required to file and
+pay to the county an occupational license tax for the privilege of engaging in such activities within the
+county. The occupational license tax shall be measured by 1% of:
+(1) All wages and compensation paid or payable in the county for work done or services
+performed or rendered in the county by every resident and nonresident who is an employee;
+entity.
+(2) The net profit from business conducted in the county by a resident or nonresident business
+(B) All partnerships, S corporations, and all other entities where income is passed through to the
+owners are subject to this chapter. The occupational license tax imposed in this chapter is assessed
+against income before it is passed through to the entity’s owners.
+(C) If any business entity dissolves, ceases to operate, or withdraws from the county during any
+taxable year, or if any business entity in any manner surrenders or loses its charter during any taxable
+year, the dissolution, cessation of business, withdrawal, or loss or surrender of charter shall not defeat
+the filing of returns and the assessment and collection of any occupational license tax for the period of
+that taxable year during which the business entity had business activity in the county.
+
+--- PDF page 5 of 15 ---
+
+Business and Occupation License Fees 49
+2008 S-3
+(D) If a business entity makes, or is required to make, a federal income tax return, the occupational
+license tax shall be computed for the purposes of this ordinance on the basis of the same calendar or
+fiscal year required by the federal government, and shall employ the same methods of accounting
+required for federal income tax purposes.
+(E) The occupational license tax imposed in this section shall not apply to the following persons or
+business entities:
+(1) Any bank, trust company, combined bank and trust company, combined trust, banking and
+title business organized and doing business in this state, any savings and loan association whether state
+or federally chartered.
+(2) Any compensation received by members of the Kentucky national guard for active duty
+training, unit training assemblies and annual field training.
+(3) Any compensation received by precinct workers for election training or work at election
+booths in state, county, and local primary, regular, or special elections.
+(4) Public Service Corporations that pay an ad valorem tax on property valued and assessed by
+the Kentucky Department of Revenue pursuant to the provisions of KRS 136.120. Licensees whose
+businesses are predominantly non-public service who are also engaged in public service activity are
+required to pay a license fee on their net profit derived from the non-public service activities apportioned
+to the county.
+(5) Persons or business entities that have been issued a license under KRS Chapter 243 to
+engage in manufacturing or trafficking in alcoholic beverages. Persons engaged in the business of
+manufacturing or trafficking in alcoholic beverages are required to file a return, but may exclude the
+portion of their net profits derived from the manufacturing or trafficking in alcoholic beverages.
+(6) Insurance companies incorporated under the laws of and doing business in the
+Commonwealth of Kentucky except as provided in KRS 91A.080.
+(7) Any profits, earnings, distributions of an investment fund which would qualify under KRS
+154.20-250 to 154.20-284 to the extent any profits, earnings, or distributions would not be taxable to an
+individual investor.
+(8) Persons who pay a license fee to an incorporated city within Shelby County in effect at the
+date of the original ordinance dated March 22, 1990 shall be allowed to credit their city license fee against
+the County license fee. Any license fees imposed after the date of this chapter may be imposed in addition
+to the already existing county occupational fee. The City will receive credit for all license fees assessed
+within this boundary line at the effective date of this chapter.
+(9) Because of undue burden of administration, no license fees under this chapter shall be
+required of domestic workers employed in private homes or temporary or casual farm labor.

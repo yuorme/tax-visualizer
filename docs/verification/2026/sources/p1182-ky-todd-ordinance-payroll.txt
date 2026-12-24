@@ -1,0 +1,13 @@
+Title: Kentucky · Todd ordinance occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/162-446.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 38a0e04c55763975866e7907bd57a747660c9e836da0781a9e5eff7b2f8afee0
+Publication date modified: 2012-12-12
+PDF pages: 1 of 3
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 3 ---
+
+Reading of the scanned source, pages 1.
+The amended ordinance requires 1% of compensation for work in Todd County.

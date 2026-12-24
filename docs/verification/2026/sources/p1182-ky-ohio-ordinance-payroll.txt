@@ -1,0 +1,42 @@
+Title: Kentucky · Ohio ordinance occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/130-1167.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 7692a9abf5e6217060aac8e99d2ddd8158d6e6136babb149c65b8a2ff36dc8fe
+Publication date modified: 2020-06-08
+PDF pages: 6 of 26
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 26 ---
+
+(20) "Taxable year" means the calendar year or fiscal year ending during the calendar
+year, upon the basis of which net income is computed.
+g 2 - Occupational License Application Requirement
+(1) Every person or business entity engaged in any trade, occupation, business,
+profession, landowner of ten (10) or more acres, or other activity for profit or anyone
+required to file a return under this ordinance in Ohio County shall be required to
+complete and execute the questionnaire prescribed by thre Occupational Tax Office.
+Each person shall be required to complete a separate questionnaire for each separate
+business before the commencement of business or in the event of a status change,
+other than change of address. Licensees are required to notify the Occupational Tax
+Office of changes of address, or the cessation of businesrs activity, and of other
+changes which render inaccurate the information supplied in the completed
+questionnaire within fifteen (15) days of the occurrence.
+$ 3 - Occupational License Fee Payment Required
+(1) Except as provided in subsection (5) of this section, every person or business entity
+engaged in any business for profit and any person or bus;iness entity that is required
+to make a filing with the Internal Revenue Service or the Kentucky Revenue Cabinet
+shall be required to file and pay to the county an occupational license tax for the
+privilege of engaging in such activities within the county. The occupational license
+tax shall be measured by L25o/o of :
+(a) all wages and compensation paid or payable in th,e county for work done or
+services performed or rendered in the county by every resident and
+nonresident who is an employee;
+(b) the net profit from business conducted in the county by a resident or
+nonresident business entity.
+(2) All business entities as defined herein and all other entities where income is "passed
+through" to the owners are subject to this ordinance, The occupational license tax
+Page 6 of 25
+
+Reading of the scanned source, pages 6.
+Section 3 applies 1.25% to compensation for work done in the county.

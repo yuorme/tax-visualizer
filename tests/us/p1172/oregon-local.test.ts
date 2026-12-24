@@ -243,7 +243,7 @@ test("STEP 0 page scenarios match published Metro and Multnomah forms at home an
 
 test("single renter at $500k switches to Oregon itemization via OR-A line 5; federal sales tax election zeroes OR-A line 5", () => {
   // Single renter at $500k has $0 property tax and $0 mortgage interest, so before #1172 OR used $2,910 standard deduction.
-  // With preliminary local tax ($3,174.16 county + $282.98 city = $3,457.14 > $2,910), OR switches to itemized via OR-A line 5.
+  // With preliminary local tax ($3,152.40 county + $141.49 city = $3,293.89 > $2,910), OR switches to itemized via OR-A line 5.
   const renter = scenario("US-OR", "single", 500_000, { tenure: "renter" });
   const before = oregonResult(renter, mainBaseline);
   const after = oregonResult(renter, orCa);

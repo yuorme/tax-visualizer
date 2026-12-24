@@ -1,0 +1,13 @@
+Title: Taylor County occupational license tax §3(6)
+URL: https://web.sos.ky.gov/occupationaltaxes/160-439.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 9ca9a784eca0866b45fa8abbc5b7ff4cd67cb9a1959ac2a64ebce1efa91edb5f
+Publication date modified: 2012-12-12
+PDF pages: 10 of 24
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 10 of 24 ---
+
+Supplemental reading of the scanned page, original hash above.
+At age 65, the first $2,000 of wages is exempt.

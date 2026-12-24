@@ -1,0 +1,52 @@
+Title: Kentucky · Mason occupational tax
+URL: https://cms3.revize.com/revize/masoncountyky/Documents/Occupational%20Tax/Printable%20Forms/2025%20Info.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 7b3630274e925de0045b81d8129b687832167c3e49e3f98ac98e57d27561b7a3
+Publication date modified: 2024-12-30
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+COMMISSIONERS: JOSEPH MCKAY CHRIS O’HEARN PEGGY FRAME
+Mason County Fiscal Court
+JOHN F. ESTILL
+COUNTY ATTORNEY
+OWEN J. MCNEILL
+JUDGE EXECUTIVE
+Dear Taxpayer,
+This is an information letter concerning the Mason County Occupational Tax on persons and business
+entities conducting businesses, occupations, and professions within Mason County, Kentucky.
+There are several forms attached: business license application, four quarterly forms, and an annual
+reconciliation form.
+1. The business license application must be filled out and returned, along with the fifty-dollar ($50)
+fee by July 31, 2025. Non-profits, farmers, UPSP/SSA employees, and government entities are
+exempt from the business license fee.
+2. There are four employer return (quarterly) forms attached, one for each quarter in 2024. The
+quarters are stated below.
+Quarter 1: January, February, March Due: April 30th
+Quarter 2: April, May, June Due: July 31st
+Quarter 3: July, August, September Due: October 31st
+Quarter 4: October, November, December Due: January 31st
+3. The annual reconciliation form must be completed and returned by January 31, 2026 for the
+2025 calendar year. Any balance due must be sent with the form and any overpayment will be
+refunded once approved through Fiscal Court. A listing of employee wages must be sent in along
+with the reconciliation.
+Here are a few important details. Incorrect payments cannot be accepted. If a payment is under or over,
+it will be sent back to the address presented on the check. If any of your current business information
+changes, you must notify us immediately. This includes new ownership, new address, etc. Please keep
+copies of all correspondence documentation sent to Mason County for your records as we destroy all
+hard copies once they have been entered into the system.
+Late fees will be implemented starting quarter one of 2024. The penalty is five percent per month, and
+interest of eight percent per annum. There will be no extensions given on quarterly payments and no
+exceptions on late fees. If you have acquired late fees, you will receive a form during the last month of
+the current quarter and the late fees must be paid with the next quarterly payments. For example, late
+fees that were acquired for January, February, and March will be sent to you in June to be paid with
+quarter two, which is due in July. Refunds on quarterly overpayments will be refunded once a year in
+February.
+Cash and check are accepted, checks may be made out to Mason County Occupational Tax. All mail must
+be sent to P.O. Box 177, Maysville, KY 41056. Questions regarding this matter should be directed to (606)
+934-1212 or tax@masoncountykentucky.us.
+Sincerely,
+Mason County Fiscal Court
