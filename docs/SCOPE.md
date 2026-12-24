@@ -67,8 +67,28 @@ See [#736](https://github.com/yuorme/tax-visualizer/issues/736) for launch verif
 
 **One-time Ohio exception, 2026-12-23.** A blank answer about a past Ohio lump sum **retirement** credit means no
 past claim, shown as an assumption the visitor can change. It is wrong only for someone who did claim it, by $200 a
-year or more with unused credit. The past lump sum distribution credit and every other blank keep the $15 rule.
-[Decision and limits](verification/2026/us/p664-oh.md#blank-prior-credit)
+year or more with unused credit. [Decision and limits](verification/2026/us/p664-oh.md#blank-prior-credit)
+
+**Usual answers for ten blanks, 2026-12-23.** The [owner approved these exceptions to $15](https://github.com/yuorme/tax-visualizer/issues/1153#issuecomment-8019266947)
+only where a blank would otherwise stop the total. Show the assumption and where to correct it at home and away.
+Keep existing narrower resolutions, example facts and explicit answers. Never infer a bill, payment or amount on
+a known approval. The largest observed annual errors below include stress cases and are not universal bounds.
+
+| Question | Assumed answer | Tax if wrong |
+| --- | --- | --- |
+| VA disability pay | $0 per adult | $2,300 high |
+| WV surviving spouse | None | $458 high |
+| WV permanent disability | No | $733 high |
+| HI N-172 disability | No | $1,289 high |
+| OR severe disability | No | $526 high |
+| MN renter disability | No | $1,250 high |
+| NE Form 7203 | No reservation | $4,000 high for two children |
+| NJ rental subject to property tax | Yes | $712 low |
+| CA renter’s credit after income and rent tests | Eligible | $120 low joint, $60 low single |
+| OH prior lump sum **distribution** credit | No claim | $50 low for the annual credit, up to $2,000 low in a line 5 stress test |
+
+The [worked examples and Ohio history limits](verification/2026/us/p1153.md) distinguish the $2,000 model
+comparison from the $1,920 example with both spouses old enough to have claimed in a previous year.
 
 Publication: `npm run verify:publication` computes the launch profiles in `data/us/2026/publication/profiles.yaml`
 for each jurisdiction and records the result in `status.yaml` beside it; a Node test fails CI when that file is stale.

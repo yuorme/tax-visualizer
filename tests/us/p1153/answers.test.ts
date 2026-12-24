@@ -112,7 +112,8 @@ for (const [state, topic, id, usual, exception, total, other] of cases)
       assert.ok(blank.tip?.includes(a.note));
       assert.ok(blank.line?.status === "estimated" && blank.line.assumption?.includes(a.note));
       assert.equal(blank.field.entered, false);
-      assert.equal(blank.field.effective, a.effective + " assumed");
+      assert.equal(blank.field.effective, `${a.effective} assumed`);
+      if (!blank.field.alwaysEditable) assert.ok(a.note.includes("Advanced"));
       assert.ok(blank.field.hint?.includes(a.note));
       if (!away) assert.equal(blank.total.toFixed(2), total.toFixed(2));
       blank.field.set?.(usual);
@@ -178,9 +179,10 @@ test("completed returns keep their narrower resolutions", () => {
     if (state === "US-NJ") s.household.monthlyQualifyingRent = 1500;
     if (state === "US-NE") s.filingUnit.dependents[0].age = 6;
     if (state === "US-MN") s.filingUnit.adults[0].legallyBlind = true;
-    if (state === "US-HI") s.filingUnit.adults[0].grossAnnualWages = 0;
+    if (state === "US-HI") s.filingUnit.adults[0].hiPresenceMonths = 12;
     if (state === "US-OR") s.filingUnit.adults[0].grossAnnualWages = 110000;
     const result = home(s);
+    assert.equal(result.tax.status, "complete", state);
     assert.deepEqual(result.assumedAnswers, [], state);
   }
   const ca = renter("US-CA");
@@ -196,6 +198,26 @@ test("completed returns keep their narrower resolutions", () => {
     assert.deepEqual(r.assumedAnswers, []);
   }
 });
+test("Ohio discloses retirement and distribution history together", () => {
+  const s = renter("US-OH");
+  delete s.filingUnit.ohPriorLumpSumRetirementCredit;
+  const estimate = topicEstimate({ scenario: s, chartMembers: [s.home] }, data);
+  assert.equal(estimate.home.status, "available");
+  assert.equal(estimate.home.tax.netYearlyTax, 12044);
+  assert.ok(estimate.home.ohioHistory);
+  assert.equal(estimate.home.assumedAnswers[0].control, "ohPriorLumpSumDistributionCredit");
+  assert.match(estimate.chart[0].assumption ?? "", /retirement credit.*distribution credit/);
+});
+test("a senior spouse already qualifies for the West Virginia modification", () => {
+  const s = renter("US-WV");
+  const unit = s.filingUnit;
+  unit.filingStatus = "married-filing-jointly";
+  unit.adults.push({ ...unit.adults[0], id: "adult-2", age: 65 });
+  assert.deepEqual(
+    home(s).assumedAnswers.map(a => a.control),
+    ["wvDisabled-1"],
+  );
+});
 test("Ohio line 5 can replace both annual awards with life multiples", () => {
   const s = renter("US-OH");
   const u = s.filingUnit;
@@ -208,10 +230,21 @@ test("Ohio line 5 can replace both annual awards with life multiples", () => {
     ohLumpSum: "distribution",
   });
   u.adults.push({ ...first, id: "adult-2", grossAnnualWages: 0 });
-  const blank = home(s);
-  u.ohPriorLumpSumDistributionCredit = false;
-  assert.equal(blank.tax.netYearlyTax, home(s).tax.netYearlyTax);
-  u.ohPriorLumpSumDistributionCredit = true;
-  for (const a of u.adults) a.ohPriorDistributionRecipient = true;
-  assert.equal(Number(home(s).tax.netYearlyTax) - Number(blank.tax.netYearlyTax), 2000);
+  for (const [age, difference] of [
+    [65, 2000],
+    [66, 1920],
+  ]) {
+    for (const a of u.adults) {
+      a.age = age;
+      delete a.ohPriorDistributionRecipient;
+    }
+    delete u.ohPriorLumpSumDistributionCredit;
+    const blank = home(s);
+    assert.equal(blank.tax.status, "complete");
+    u.ohPriorLumpSumDistributionCredit = false;
+    assert.equal(blank.tax.netYearlyTax, home(s).tax.netYearlyTax);
+    u.ohPriorLumpSumDistributionCredit = true;
+    for (const a of u.adults) a.ohPriorDistributionRecipient = true;
+    assert.equal(Number(home(s).tax.netYearlyTax) - blank.tax.netYearlyTax, difference);
+  }
 });
