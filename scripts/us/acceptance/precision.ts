@@ -129,7 +129,8 @@ const capturedEqualities: Record<string, readonly string[]> = {
     "mn-basic",
     "mn-taxable",
   ],
-  NY: ["ny-ui", "local-refund", "default-local-refund", "review-ny-it196"],
+  // The statewide NYC refund (#1180) is a weighted amount, so it compares at its four decimals.
+  NY: ["ny-ui", "local-refund", "review-ny-it196"],
   OR: [
     "review-or-leave",
     "or_employee_paid_leave_contribution",

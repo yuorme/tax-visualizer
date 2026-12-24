@@ -8,8 +8,8 @@
     { "selfSupport": false, "familyCredit": 582, "state": 0, "yearly": 2245.92 }
   ],
   "newYork": [
-    { "selfSupport": true, "empire": 0, "state": 3931, "yearly": 21478.66 },
-    { "selfSupport": false, "empire": 500, "state": 3431, "yearly": 20978.66 }
+    { "selfSupport": true, "empire": 0, "state": 3931, "yearly": 21261.45 },
+    { "selfSupport": false, "empire": 500, "state": 3431, "yearly": 20760.57 }
   ],
   "illinois": [
     { "selfSupport": true, "eitc": 885, "childCredit": 0, "net": -835 },

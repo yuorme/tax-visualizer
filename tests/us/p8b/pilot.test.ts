@@ -178,7 +178,13 @@ for (const household of households) {
     assert.equal(ny.tax.eligibleForRanking, false);
     assert.equal(ny.tax.netYearlyTax, null);
     const { netYearlyTax, lines } = household.expected["US-NY"];
-    near(ny.tax.knownTaxSubtotal, netYearlyTax - lines["federal-income"] - lines["state-income"], "known NY subtotal");
+    // Only the owner's entered percentage is known without a New York return.
+    const unpriced = household.id === "tx-renting-family" ? lines["city-income"] : 0;
+    near(
+      ny.tax.knownTaxSubtotal,
+      netYearlyTax - lines["federal-income"] - lines["state-income"] - unpriced,
+      "known NY subtotal",
+    );
   });
 }
 
@@ -254,8 +260,8 @@ for (const gap of ["employeePayroll", "ny-disability"] as const) {
 }
 
 for (const [parent, monthsInHome, federalCredit, federalTax, nyCredit, nyTax, yearlyTax] of [
-  ["custodial", 11, 0, 7043, 500, 3431, 20978.656204298943],
-  ["noncustodial", 1, 2200, 4843, 0, 3877, 19224.656204298943],
+  ["custodial", 11, 0, 7043, 500, 3431, 20760.569806401993],
+  ["noncustodial", 1, 2200, 4843, 0, 3877, 18991.905884768883],
 ] as const) {
   test(`NY IT-213 after a Form 8332 release: ${parent} parent`, () => {
     const scenario = savedScenario("tx-renting-family");
@@ -293,7 +299,7 @@ test("NY IT-213 assumes ordinary support for a 16-year-old with only the EITC ch
   assert.equal(federal.netIncomeTax, 7043);
   assert.equal(stateTaxes[0].returnLines["credit:ny-empire-child:applied"], 500);
   assert.equal(stateTaxes[0].netIncomeTax, 3431);
-  near(bar.tax.netYearlyTax, 20978.656204298943, "yearly NY tax");
+  near(bar.tax.netYearlyTax, 20760.569806401993, "yearly NY tax");
 });
 
 test("NY IT-213 requires a qualifying relationship even with a qualifying-child flag", () => {
@@ -305,10 +311,10 @@ test("NY IT-213 requires a qualifying relationship even with a qualifying-child 
   assert.equal(bar.incomeTax.value.stateTaxes[0].returnLines["credit:ny-empire-child:applied"], 0);
 });
 
-for (const [label, age, months, eitcQualifyingChild, nyCredit] of [
-  ["exactly half the year", 8, 6, false, 0],
-  ["more than half the year", 8, 7, true, 500],
-  ["December newborn living with the parent since birth", 0, 1, true, 1000],
+for (const [label, age, months, eitcQualifyingChild, nyCredit, yearlyTax] of [
+  ["exactly half the year", 8, 6, false, 0, 18991.905884768883],
+  ["more than half the year", 8, 7, true, 500, 18491.023689373294],
+  ["December newborn living with the parent since birth", 0, 1, true, 1000, 17990.130865117517],
 ] as const) {
   test(`NY IT-213 residence: ${label}`, () => {
     const scenario = savedScenario("tx-renting-family");
@@ -319,6 +325,6 @@ for (const [label, age, months, eitcQualifyingChild, nyCredit] of [
     const { federal, stateTaxes } = bar.incomeTax.value;
     assert.equal(federal.childTaxCredit, 2200);
     assert.equal(stateTaxes[0].returnLines["credit:ny-empire-child:applied"], nyCredit);
-    near(bar.tax.netYearlyTax, 19224.656204298943 - nyCredit, "yearly NY tax");
+    near(bar.tax.netYearlyTax, yearlyTax, "yearly NY tax");
   });
 }

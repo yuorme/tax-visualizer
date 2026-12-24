@@ -133,7 +133,7 @@ export function pricePensionBounds(
             if (cost === null) return;
             low = Math.min(low, cost);
             high = Math.max(high, cost);
-            if (high - low > materiality.annualTaxUsd) return;
+            if (decimalSum(high, -low) > materiality.annualTaxUsd) return;
             common ??= trial;
           }
         }

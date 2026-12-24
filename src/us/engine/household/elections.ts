@@ -472,7 +472,11 @@ function priceRoute(
   const preliminaryStateTax = preliminary.value.reduce((sum, unit) => sum + unit.netIncomeTax, 0);
   const statePayment =
     first.data.jurisdiction === "US-AR" ? arkansasNetPayment(preliminary.value) : beforeRefunds(preliminary.value);
-  const localPayment = localTotal(preliminary.value, inputs.deductibleLocalTax);
+  const lines = preliminary.value[0].returnLines;
+  const localPayment =
+    lines.nyCityPayment === undefined
+      ? localTotal(preliminary.value, inputs.deductibleLocalTax)
+      : lines.countyIncomeTax + lines.nyCityPayment;
   const incomeTaxPaid =
     indianaIncomeTaxPayment(inputs.jurisdictionInputs, inputs.workers, statePayment) ??
     inputs.iowaLocal?.(statePayment).payment ??

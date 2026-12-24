@@ -1,0 +1,353 @@
+{
+  "households": [
+    {
+      "id": "Joint, $28,000, two children (issue)",
+      "input": {
+        "status": "married-filing-jointly",
+        "wages": [28000, 0],
+        "premium": 7471,
+        "kids": [2, 7]
+      },
+      "expected": {
+        "nyc": -1479,
+        "yonkers": 0,
+        "city": 0.0,
+        "refund": 634.7563,
+        "taxable": 2479,
+        "state": -3598,
+        "federal": -10020.35,
+        "total": -11339.8792
+      }
+    },
+    {
+      "id": "Head, $24,000, two children",
+      "input": {
+        "status": "head-of-household",
+        "wages": [24000],
+        "premium": 0,
+        "kids": [4, 9]
+      },
+      "expected": {
+        "nyc": -842,
+        "yonkers": 0,
+        "city": 0.0,
+        "refund": 361.369,
+        "taxable": 10800,
+        "state": -2765,
+        "federal": -10513.0,
+        "total": -10662.2022
+      }
+    },
+    {
+      "id": "Head, $36,000, one child, partial IT-270 credit",
+      "input": {
+        "status": "head-of-household",
+        "wages": [36000],
+        "premium": 0,
+        "kids": [10]
+      },
+      "expected": {
+        "nyc": 201,
+        "yonkers": 0,
+        "city": 86.2651,
+        "refund": 0.0,
+        "taxable": 23800,
+        "state": -210,
+        "federal": -3500.0,
+        "total": 380.9168
+      }
+    },
+    {
+      "id": "Joint, $45,000, three children",
+      "input": {
+        "status": "married-filing-jointly",
+        "wages": [30000, 15000],
+        "premium": 0,
+        "kids": [1, 5, 12]
+      },
+      "expected": {
+        "nyc": -172,
+        "yonkers": 0,
+        "city": 0.0,
+        "refund": 73.8189,
+        "taxable": 25950,
+        "state": -2519,
+        "federal": -10411.0,
+        "total": -7844.9103
+      }
+    },
+    {
+      "id": "Single, $11,000, household credit",
+      "input": {
+        "status": "single",
+        "wages": [11000],
+        "premium": 0
+      },
+      "expected": {
+        "nyc": -149,
+        "yonkers": 0,
+        "city": 0.0,
+        "refund": 63.9477,
+        "taxable": 3000,
+        "state": -78,
+        "federal": -651.0,
+        "total": 796.2291
+      }
+    },
+    {
+      "id": "Single, $60,000 (issue)",
+      "input": {
+        "status": "single",
+        "wages": [60000],
+        "premium": 1672
+      },
+      "expected": {
+        "nyc": 1655,
+        "yonkers": 428,
+        "city": 714.841,
+        "refund": 0.0,
+        "taxable": 50328,
+        "state": 2553,
+        "federal": 4819.0,
+        "total": 13960.9098
+      }
+    },
+    {
+      "id": "Single, $75,000, the old benchmark",
+      "input": {
+        "status": "single",
+        "wages": [75000],
+        "premium": 1672
+      },
+      "expected": {
+        "nyc": 2201,
+        "yonkers": 563,
+        "city": 950.6078,
+        "refund": 0.0,
+        "taxable": 65328,
+        "state": 3363,
+        "federal": 7302.0,
+        "total": 18823.6716
+      }
+    },
+    {
+      "id": "Joint, one earner, $150,000",
+      "input": {
+        "status": "married-filing-jointly",
+        "wages": [150000, 0],
+        "premium": 0
+      },
+      "expected": {
+        "nyc": 4550,
+        "yonkers": 1203,
+        "city": 1965.5526,
+        "refund": 0.0,
+        "taxable": 133950,
+        "state": 7182,
+        "federal": 15340.0,
+        "total": 38281.5962
+      }
+    },
+    {
+      "id": "Joint, two earners, $150,000",
+      "input": {
+        "status": "married-filing-jointly",
+        "wages": [90000, 60000],
+        "premium": 0
+      },
+      "expected": {
+        "nyc": 4550,
+        "yonkers": 1203,
+        "city": 1965.5526,
+        "refund": 0.0,
+        "taxable": 133950,
+        "state": 7182,
+        "federal": 15340.0,
+        "total": 38548.8862
+      }
+    },
+    {
+      "id": "Single, $225,000, itemizes federally",
+      "input": {
+        "status": "single",
+        "wages": [225000],
+        "premium": 0
+      },
+      "expected": {
+        "nyc": 7735,
+        "yonkers": 2213,
+        "city": 3343.2241,
+        "refund": 0.0,
+        "taxable": 217000,
+        "state": 13211,
+        "federal": 42941.1802,
+        "total": 76699.6811
+      }
+    },
+    {
+      "id": "Single, last dollar of the fixed credit",
+      "input": {
+        "status": "single",
+        "wages": [250000],
+        "premium": 0
+      },
+      "expected": {
+        "nyc": 8647,
+        "yonkers": 2671,
+        "city": 3739.5037,
+        "refund": 0.0,
+        "taxable": 242000,
+        "state": 15947,
+        "federal": 49931.0225,
+        "total": 87475.488
+      }
+    },
+    {
+      "id": "Single, first dollar without it",
+      "input": {
+        "status": "single",
+        "wages": [250001],
+        "premium": 0
+      },
+      "expected": {
+        "nyc": 8710,
+        "yonkers": 2671,
+        "city": 3766.542,
+        "refund": 0.0,
+        "taxable": 242001,
+        "state": 15947,
+        "federal": 49931.3425,
+        "total": 87502.8698
+      }
+    },
+    {
+      "id": "Single, last dollar of the rate reduction",
+      "input": {
+        "status": "single",
+        "wages": [508000],
+        "premium": 0
+      },
+      "expected": {
+        "nyc": 18121,
+        "yonkers": 5737,
+        "city": 7838.1371,
+        "refund": 0.0,
+        "taxable": 500000,
+        "state": 34250,
+        "federal": 132744.25,
+        "total": 199169.6739
+      }
+    },
+    {
+      "id": "Single, first dollar without it, line 69a",
+      "input": {
+        "status": "single",
+        "wages": [508001],
+        "premium": 0
+      },
+      "expected": {
+        "nyc": 19255,
+        "yonkers": 5737,
+        "city": 8324.8265,
+        "refund": 0.0,
+        "taxable": 500001,
+        "state": 34250,
+        "federal": 132744.705,
+        "total": 199656.8418
+      }
+    },
+    {
+      "id": "Single, $1,000,000 (issue)",
+      "input": {
+        "status": "single",
+        "wages": [1000000],
+        "premium": 0
+      },
+      "expected": {
+        "nyc": 38325,
+        "yonkers": 11382,
+        "city": 16569.277,
+        "refund": 0.0,
+        "taxable": 992000,
+        "state": 67952,
+        "federal": 320000.25,
+        "total": 440420.8138
+      }
+    },
+    {
+      "id": "New York column from Nevada, joint $28,000",
+      "input": {
+        "status": "married-filing-jointly",
+        "wages": [28000, 0],
+        "premium": 7471,
+        "kids": [2, 7],
+        "home": "US-NV"
+      },
+      "expected": {
+        "nyc": -1479,
+        "yonkers": 0,
+        "city": 0.0,
+        "refund": 634.7563,
+        "taxable": 2479,
+        "state": -3598,
+        "federal": -10020.35,
+        "total": -11281.5977
+      }
+    },
+    {
+      "id": "New York column from Pennsylvania, single $60,000",
+      "input": {
+        "status": "single",
+        "wages": [60000],
+        "premium": 1672,
+        "home": "US-PA"
+      },
+      "expected": {
+        "nyc": 1655,
+        "yonkers": 428,
+        "city": 714.841,
+        "refund": 0.0,
+        "taxable": 50328,
+        "state": 2553,
+        "federal": 4819.0,
+        "total": 13880.7785
+      }
+    },
+    {
+      "id": "Single, $218,000, switches to itemizing",
+      "input": {
+        "status": "single",
+        "wages": [218000],
+        "premium": 0
+      },
+      "expected": {
+        "nyc": 7480,
+        "yonkers": 2075,
+        "city": 3232.3166,
+        "refund": 0.0,
+        "taxable": 210000,
+        "state": 12390,
+        "federal": 41007.191,
+        "total": 73600.9643
+      }
+    },
+    {
+      "id": "Single, $480,000, reaches the SALT cap",
+      "input": {
+        "status": "single",
+        "wages": [480000],
+        "premium": 0
+      },
+      "expected": {
+        "nyc": 17100,
+        "yonkers": 5416,
+        "city": 7396.5331,
+        "refund": 0.0,
+        "taxable": 472000,
+        "state": 32332,
+        "federal": 122629.25,
+        "total": 186037.0699
+      }
+    }
+  ]
+}

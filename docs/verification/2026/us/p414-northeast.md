@@ -658,13 +658,14 @@ The prior [#696](https://github.com/yuorme/tax-visualizer/issues/696) guard supp
 SR and JR are the single and joint retirees. SW and JW are the working single and joint households.
 The [#696](https://github.com/yuorme/tax-visualizer/issues/696) guard previously withheld both tenures.
 All 16 signed annual USD totals agree to the cent, including Pennsylvania's $380 retired household rebates.
+New York's rows include the [household's own city tax and school credits](p1180.md).
 
 | State | Profile | Before both | Owner | Renter |
 | --- | --- | --- | ---: | ---: |
-| NY | SR | #696 gap | 3,801.12 | 1,051.12 |
-| NY | JR | #696 gap | 4,265.12 | 1,515.12 |
-| NY | SW | #696 gap | 39,977.00 | 37,227.00 |
-| NY | JW | #696 gap | 15,652.18 | 12,902.18 |
+| NY | SR | #696 gap | 3,774.08 | 1,024.08 |
+| NY | JR | #696 gap | 4,211.47 | 1,461.47 |
+| NY | SW | #696 gap | 40,080.82 | 37,330.82 |
+| NY | JW | #696 gap | 15,437.18 | 12,687.18 |
 | PA | SR | #696 gap | 3,508.45 | 508.45 |
 | PA | JR | #696 gap | 3,995.38 | 995.38 |
 | PA | SW | #696 gap | 38,029.42 | 35,029.42 |

@@ -17,6 +17,83 @@ function address({ country, year, ...draft }) {
   return `${file}#${new URLSearchParams({ s: "1", country, year: String(year), draft: JSON.stringify(draft) })}`;
 }
 
+async function newYorkLocalRow(page, open, fits) {
+  const worker = { ...owner.filingUnit.adults[0], grossAnnualWages: 60000, annualHealthPremium: 1672 };
+  const single = {
+    ...owner,
+    tenure: "renter",
+    household: { annualTaxableSpending: 0, annualMiles: 0 },
+    filingUnit: { ...owner.filingUnit, adults: [worker] },
+    homeOverrides: undefined,
+  };
+  const note =
+    "We weight New York City tax after credits and the Yonkers surcharge by each city’s share of state residents. Any NYC refund reduces your total separately. We count the full NYC child care credit (IT-216) in state credits.";
+  const box = page.locator("#us-topic-cityEffectivePercentOfGross");
+  const city = root => page.locator(`${root} [data-line="city-income"]`);
+  const check = async (root, amount) => {
+    assert.equal(await city(root).textContent(), `${amount} · Default · ${note}`);
+    const source = page.locator(root).getByRole("button", { name: "Source for city income tax" });
+    assert.ok((await source.getAttribute("data-tip")).startsWith(note));
+    await fits();
+  };
+  const refund = {
+    ...single,
+    filingUnit: {
+      ...family.filingUnit,
+      adults: [
+        { ...worker, grossAnnualWages: 28000, annualHealthPremium: 7471 },
+        { ...worker, id: "spouse", grossAnnualWages: 0, annualHealthPremium: 0 },
+      ],
+      dependents: [2, 7].map(age => ({ ...family.filingUnit.dependents[0], id: `child-${age}`, age })),
+    },
+  };
+  for (const [scenario, amount, estimate] of [
+    [single, "$715", "$714.84"],
+    [refund, "$0", "$0.00"],
+  ]) {
+    await open(scenario);
+    await check("#us-estimate", amount);
+    assert.equal(await box.textContent(), `Estimated tax ${estimate}`);
+    const tip = page.getByRole("button", { name: "About city effective % of gross wages" });
+    assert.ok((await tip.getAttribute("data-tip")).startsWith(note));
+    await page.selectOption("#us-level", "Advanced");
+    assert.equal(await box.inputValue(), "");
+    assert.equal(await box.getAttribute("placeholder"), `Estimated tax ${estimate}`);
+    await open({
+      ...scenario,
+      home: "US-TX",
+      homeOverrides: { home: "US-TX", year: 2026, cityEffectivePercentOfGross: 1 },
+    });
+    await page.selectOption("#us-destination", "US-NY");
+    await check("#us-comparison", amount);
+  }
+  for (const rate of [0, 1]) {
+    await open({ ...single, homeOverrides: { home: "US-NY", year: 2026, cityEffectivePercentOfGross: rate } });
+    assert.equal(await city("#us-estimate").textContent(), `$${600 * rate} at ${rate}% · User-entered`);
+  }
+
+  const sick = {
+    ...worker,
+    age: 52,
+    grossAnnualWages: 61420,
+    annualHealthPremium: 0,
+    annualQualifyingPension: 1200,
+    nyPension: "ineligible",
+    nyDisabilityPay: 1200,
+    disabilityLine1h: 1200,
+    disabilityPayrollExempt: false,
+  };
+  await open({ ...single, filingUnit: { ...single.filingUnit, adults: [sick] } });
+  assert.equal(await page.textContent("#us-estimate .us-total"), "$4,995");
+  assert.match(
+    await page.textContent("#us-estimate"),
+    /Known yearly tax subtotal.*amount of disability pay subject to payroll taxes/,
+  );
+  assert.equal(await city("#us-estimate").textContent(), "Unavailable until the income tax return is complete.");
+  assert.equal(await box.textContent(), "Unavailable");
+  await fits();
+}
+
 async function oregonLocalRow(page, open, fits) {
   const single = {
     ...owner,
@@ -301,6 +378,7 @@ try {
       await open({ ...indiana, homeOverrides: { ...bill, countyEffectivePercentOfGross: 1 } });
       assert.equal(await countyLine.textContent(), "$1,010 at 1% · User-entered");
 
+      await newYorkLocalRow(page, open, fits);
       await oregonLocalRow(page, open, fits);
       await householdLocalRows(page, open, fits);
       await open(owner);

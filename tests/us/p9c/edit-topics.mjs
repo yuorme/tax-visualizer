@@ -660,7 +660,7 @@ async function exercise(page) {
   await topic("Home");
   await level("Advanced");
   await fill("annualMortgageInterest", 40000);
-  assert.equal(await total(), "$24,756");
+  assert.equal(await total(), "$24,354");
   await select("tenure", "renter");
   const switchedTotal = await total();
   assert.equal(await field("annualMortgageInterest").count(), 0);
@@ -669,7 +669,7 @@ async function exercise(page) {
   freshRenter.tenure = "renter";
   delete freshRenter.household.annualMortgageInterest;
   await open(link(freshRenter));
-  assert.equal(await total(), "$29,263");
+  assert.equal(await total(), "$29,354");
   assert.equal(switchedTotal, await total());
 
   // Defaults follow the home even when the destination has different housing, spending and driving data.
@@ -760,10 +760,27 @@ async function exercise(page) {
   assert.deepEqual(await lines("comparison"), basicAway);
   assert.equal(await total(), basicTotal);
 
-  // NY's nonzero weighted city prefill returns to the exact Basic value after an explicit zero.
+  // The NY estimate is a bill. Clearing a zero override restores that bill and an empty input.
   await page.selectOption("#us-home", "US-NY");
   await settled();
   await topic("Household");
+  await level("Basic");
+  const nyCity = field("cityEffectivePercentOfGross");
+  const bill = await nyCity.textContent();
+  assert.match(bill, /^Estimated tax \$[1-9]/);
+  await level("Advanced");
+  assert.equal(await nyCity.inputValue(), "");
+  assert.equal(await nyCity.getAttribute("placeholder"), bill);
+  await fill("cityEffectivePercentOfGross", 0);
+  assert.equal(await origin("cityEffectivePercentOfGross"), "User-entered");
+  await clear("city effective % of gross wages");
+  assert.equal(await nyCity.inputValue(), "");
+  assert.equal(await nyCity.getAttribute("placeholder"), bill);
+  assert.equal(await origin("cityEffectivePercentOfGross"), "Default");
+
+  // Missouri still uses a nonzero weighted city percentage as its prefill.
+  await page.selectOption("#us-home", "US-MO");
+  await settled();
   await level("Basic");
   const cityBasic = await field("cityEffectivePercentOfGross").textContent();
   const countyBasic = await field("countyEffectivePercentOfGross").textContent();
