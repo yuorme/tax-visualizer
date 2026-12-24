@@ -22,7 +22,8 @@ when the IRS table allowance exceeds modeled spending. [IRS Schedule A, line 5a]
 For each deduction pair, P5 supplies provisional return lines before income-tax SALT. P6d supplies zero federal
 subtraction. P6a enumerates legal state return groups. P6b calculates each unit's schedule and P6c binds those
 units and shared federal data before reconciling credits. [Ordinary withholding](p1151.md) covers preliminary
-tax less applied nonrefundable credits. Floor independent returns separately and add eligible local income tax.
+tax less applied nonrefundable credits. [Arkansas](p1151.md#arkansas-exception) keeps its net payment.
+Floor independent returns separately and add eligible local income tax.
 Refundable credits reduce the signed score. For federal income-tax itemization, each pilot
 candidate also counts the mandatory CA SDI or NY family-leave and disability contributions paid through payroll.
 P8a uses effective percentages of household gross wages, so the local amounts are identical in both passes.

@@ -48,10 +48,9 @@ separately is post-launch, tracked in milestone "18 · US married filing separat
 the supported households that the pre-launch review rules refer to.
 
 For federal Schedule A we assume ordinary withholding covers state income tax after nonrefundable credits
-and before refundable credits. The estimate assumes no additional prior-year recovery income. An actual DC
-payment overrides the estimate. Without Arkansas certified care days, compare ordinary and fully certified
-care across all elections. Use ordinary care within $15 and withhold the total above that threshold
-([coverage gap](https://github.com/yuorme/tax-visualizer/issues/669)).
+and before refundable credits. Arkansas keeps its estimate after both kinds of credits. The Arkansas
+work moved to [#1166](https://github.com/yuorme/tax-visualizer/issues/1166). The estimate assumes no
+additional prior-year recovery income. An actual DC payment overrides the estimate.
 [Payment convention and calculations](verification/2026/us/p1151.md)
 
 Acceptance: each launch profile matches hand-worked or table-based expectations and a pinned PolicyEngine run within

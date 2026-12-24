@@ -440,6 +440,14 @@ function beforeRefunds(taxes: readonly StateIncomeTax[]) {
   }, 0);
 }
 
+// Arkansas nets both spouse columns on one return until https://github.com/yuorme/tax-visualizer/issues/1166.
+function arkansasNetPayment(taxes: readonly StateIncomeTax[]) {
+  return Math.max(
+    0,
+    taxes.reduce((sum, unit) => sum + unit.returnLines.incomeTaxAfterCredits, 0),
+  );
+}
+
 function priceRoute(
   inputs: ElectionInputs,
   { first, units }: PreliminaryRoute,
@@ -457,7 +465,8 @@ function priceRoute(
   );
   if (preliminary.status === "incomplete") return preliminary;
   const preliminaryStateTax = preliminary.value.reduce((sum, unit) => sum + unit.netIncomeTax, 0);
-  const statePayment = beforeRefunds(preliminary.value);
+  const statePayment =
+    first.data.jurisdiction === "US-AR" ? arkansasNetPayment(preliminary.value) : beforeRefunds(preliminary.value);
   const incomeTaxPaid =
     indianaIncomeTaxPayment(inputs.jurisdictionInputs, inputs.workers, statePayment) ??
     inputs.iowaLocal?.(statePayment).payment ??

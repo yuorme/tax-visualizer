@@ -11,14 +11,7 @@ import type { CreditDefinition, CreditEnvironment, CreditInput } from "../../typ
 import { additionalAmount } from "./arkansas.ts";
 import { careRoom } from "./care-room.ts";
 
-// Internal AR2441 trials only. A reimbursement can cover the second person's entire bill.
-export const reimbursedRecipients = Symbol("AR2441 reimbursed recipients");
-export const recipientQuestion =
-  "Identify the people who received reimbursed care for AR2441 lines 4–5. See https://github.com/yuorme/tax-visualizer/issues/669.";
-
-type CareInput = Pick<CreditInput, "base" | "federal" | "workers" | "federalCareSource"> & {
-  filingUnit: CreditInput["filingUnit"] & { [reimbursedRecipients]?: boolean };
-};
+type CareInput = Pick<CreditInput, "filingUnit" | "base" | "federal" | "workers">;
 
 function prepareWorksheet(
   input: CareInput,
@@ -91,18 +84,19 @@ function prepareWorksheet(
       : input.workers;
     const earnedBasis = (people: number) =>
       Math.min(expenseLimit, careEarnedIncomeLimit(unit, workers, people, federalParams, expenseLimit));
-    const ordinary = award(earnedBasis(recipients));
+    const basis = earnedBasis(recipients);
     // Excluded benefits can fully cover another person's care, leaving no net payment in that row.
-    if (!excluded || recipients !== 1 || count <= 1 || unit[reimbursedRecipients] === false) return ordinary;
-    const maximum = award(earnedBasis(count));
-    if (unit[reimbursedRecipients]) return maximum;
     if (
-      maximum !== ordinary &&
-      (input.federalCareSource === "household" ||
-        maximum - ordinary > number(params, "missing-facts-tolerance", "USD/year"))
+      excluded &&
+      recipients === 1 &&
+      count > 1 &&
+      award(earnedBasis(count)) - award(basis) > number(params, "missing-facts-tolerance", "USD/year")
     )
-      throw new CoverageError("dependentCare", recipientQuestion);
-    return ordinary;
+      throw new CoverageError(
+        "dependentCare",
+        "Identify the people who received reimbursed care for AR2441 lines 4–5. See https://github.com/yuorme/tax-visualizer/issues/669.",
+      );
+    return award(basis);
   };
 }
 
@@ -138,17 +132,10 @@ function amounts(env: CreditEnvironment, params: Fields) {
     const laterCredits = other
       ? (env.selectedUnits ?? [env.input]).reduce((sum, unit) => sum + additionalAmount(unit, other.params), 0)
       : 0;
-    // Even a fully usable ordinary credit reduces withholding. Price both attendance
-    // endpoints through all household elections, including a possible switch to itemizing.
-    const pricePayment =
-      env.input.federalCareSource === "household" && env.input.elections.federal === "itemized-income-tax";
-    if (
-      pricePayment ||
-      total - Math.max(0, room.total - laterCredits) > number(params, "missing-facts-tolerance", "USD/year")
-    )
+    if (total - Math.max(0, room.total - laterCredits) > number(params, "missing-facts-tolerance", "USD/year"))
       throw new CoverageError(
         "ar2441.attendance",
-        "Arkansas tax depends on how many care days were at an AR1000EC certified facility. Certification can change both the refund and the federal deduction. See https://github.com/yuorme/tax-visualizer/issues/669.",
+        "AR1000EC certified facility attendance affects the refundable credit. See https://github.com/yuorme/tax-visualizer/issues/669.",
       );
   }
   const refund = young && days ? roundShare(total, days.approvedDays, days.approvedDays + days.otherDays) : 0;

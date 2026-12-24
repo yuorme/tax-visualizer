@@ -5,6 +5,10 @@
 
 ## Annual results
 
+Arkansas moved to [#1166](https://github.com/yuorme/tax-visualizer/issues/1166). All 30
+[Arkansas launch results](p736-al-ar.md) matched main at `d16aa3c3`, including line 5a and the
+signed annual total. The Arkansas capture rows, worksheets and publication status are unchanged.
+
 These ten high-itemizing returns are the only launch totals that change. All ten continue to deduct
 income tax below the $40,400 cap. The federal change equals the payment difference times the bracket
 rate. The pre-existing signed annual totals include unchanged state and payroll liabilities, property,
