@@ -294,7 +294,8 @@ def calculate(row, q, cells):
             "dc-taxable": dc_taxable,
             "dc-before": tax,
             "dc-f-limit": reduction,
-            "dc-dependent-care": line_21,
+            # Blank without a Form 2441, where the return has no line 21 to compare.
+            "dc-dependent-care": line_21 if potential else None,
             "state-refund": refund,
             "state-income": net,
             "payment": payment,
@@ -349,7 +350,7 @@ def modeled(row, sheet, incomes, earned, age_amount, itemized):
     refund = sheet["h-maximum"] + elc + dc_eic
     correct = sheet["dc-schedule-h"] + sheet["dc-keeping-child-care-affordable-credit"] + dc_eic
     before = max(0, gross - 0.2425 * sheet["form-2441"])
-    rebuilt = sheet["dc-before"] - sheet["dc-dependent-care"]
+    rebuilt = sheet["dc-before"] - (sheet["dc-dependent-care"] or 0)
     return {
         "pe-refund": refund,
         "pe-net": before - refund,
@@ -384,16 +385,14 @@ def scenario_return(case):
 
 
 def main():
-    """Read {inputs: {answer: launch rows}, cases: scenarios}. Print the hand rows and the priced cases."""
+    """Read {inputs: [[answer, launch row]], cases: scenarios}. Print the hand rows and the priced cases."""
     bundle = json.load(sys.stdin)
-    folder = Path(__file__).parent
     out = csv.writer(sys.stdout, lineterminator="\n")
-    sheets = [
-        {"state": r["state"], "profile": r["profile"], "tenure": r["tenure"], "rental": answer, **r}
-        for answer, inputs in bundle["inputs"].items()
-        for r in generate("DC", inputs, folder)
-    ]
-    out.writerow(sheets[0])
-    for sheet in sheets:
-        out.writerow(sheet.values())
+    # One generator keeps its table lookups and split searches cached across the three answers.
+    sheets = generate("DC", [row for _, row in bundle["inputs"]], Path(__file__).parent)
+    for i, ((answer, _), sheet) in enumerate(zip(bundle["inputs"], sheets, strict=True)):
+        cells = {**{k: sheet.pop(k) for k in ("state", "profile", "tenure")}, "rental": answer, **sheet}
+        if not i:
+            out.writerow(cells)
+        out.writerow(cells.values())
     print(json.dumps([scenario_return(case) for case in bundle["cases"]]))

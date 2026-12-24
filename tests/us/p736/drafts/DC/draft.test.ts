@@ -128,7 +128,7 @@ const priced = [
 const run = "import runpy, sys; runpy.run_path(sys.argv[1])['main']()";
 const output = execFileSync("python3", ["-Bc", run, path.join(folder, "worksheet.py")], {
   input: JSON.stringify({
-    inputs: Object.fromEntries([...samples].map(([answer, cases]) => [answer, cases.map(c => c.input)])),
+    inputs: [...samples].flatMap(([answer, cases]) => cases.map(c => [answer, c.input])),
     cases: priced,
   }),
   encoding: "utf8",
@@ -227,10 +227,14 @@ function checkReturn(label: string, result: HouseholdJurisdictionResult, sheet: 
     "dc-taxable": add(stateReturn.bases, b => b.taxableIncome),
     "dc-before": add(stateTaxes, t => t.taxBeforeCredits),
     "dc-f-limit": stateReturn.bases[0].returnLines.itemizedReduction ?? 0,
-    "dc-dependent-care": add(offsets, c => c.amount),
     "state-refund": add(refunds, c => c.amount),
   }))
     near(amount, sheet[field], `${label} ${field}`);
+  near(
+    add(offsets, c => c.amount),
+    sheet["dc-dependent-care"] ?? 0,
+    `${label} line 21`,
+  );
   for (const t of stateTaxes) assert.deepEqual(t.refundableCredits.map(c => c.programId).sort(), refundable, label);
   for (const program of refundable)
     near(
