@@ -11,7 +11,7 @@ import { covered } from "../federal/parameters.ts";
 import { iowaResidentProgram } from "../household/iowa-surtax.ts";
 import { northDakotaPropertyTax } from "../household/north-dakota.ts";
 import { ohioLocalReturn } from "../state/base/regions/mw/ohio.ts";
-import { paLocalWages, paRetirementEit } from "../state/local-income.ts";
+import { paCareSetAside, paLocalWages, paRetirementEit } from "../state/local-income.ts";
 import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
 import { michiganCityTax } from "./michigan-city.ts";
 import { product, spendingAtRate } from "./resolve.ts";
@@ -123,13 +123,16 @@ function paCityTax({
     category: "refundable-credit",
     id: "pa-philadelphia-wage-refund",
   } as const;
+  const method =
+    "Resident-weighted EIT, Philadelphia gross withholding and weekly Local Services Tax. Locally taxable retirement pay counts at the worker's worksite. Pension alone incurs no worker fee. Unclassified pensions assume ordinary treatment within tolerance (#909).";
   return {
     tax: {
       ...rate,
       unit: "USD/year",
       value: bill,
-      assumption:
-        "Resident-weighted EIT, Philadelphia gross withholding and weekly Local Services Tax. Locally taxable retirement pay counts at the worker's worksite. Pension alone incurs no worker fee. Unclassified pensions assume ordinary treatment within tolerance (#909).",
+      assumption: paCareSetAside(scenario.filingUnit)
+        ? `Dependent care benefits assumed set aside from pay, which Philadelphia and employee unemployment taxes count. Care the employer pays for or provides in its own facility is an exception. ${method}`
+        : method,
     },
     refund: refundGap
       ? { ...petition, status: "missing", reason: `${refundGap.path}: ${refundGap.reason}` }

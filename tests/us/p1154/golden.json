@@ -1,0 +1,223 @@
+{
+  "rows": [
+    {
+      "id": "two earners, $5,000",
+      "wages": [100000, 65000],
+      "ages": [2, 4],
+      "excluded": 5000,
+      "stateTaxable": 165000,
+      "unemployment": 119.0,
+      "philadelphia": 765.924039555661,
+      "increase": 26.027177633990032
+    },
+    {
+      "id": "two earners, federal limit",
+      "wages": [100000, 65000],
+      "ages": [2, 4],
+      "excluded": 7500,
+      "stateTaxable": 165000,
+      "unemployment": 120.75,
+      "philadelphia": 777.187628372656,
+      "increase": 39.040766450985046
+    },
+    {
+      "id": "one earner, $5,000",
+      "wages": [70000],
+      "ages": [4],
+      "excluded": 5000,
+      "stateTaxable": 70000,
+      "unemployment": 52.5,
+      "philadelphia": 337.90766450985046,
+      "increase": 26.027177633990032
+    },
+    {
+      "id": "one earner, federal limit",
+      "wages": [70000],
+      "ages": [4],
+      "excluded": 7500,
+      "stateTaxable": 70000,
+      "unemployment": 54.25,
+      "philadelphia": 349.1712533268455,
+      "increase": 39.040766450985046
+    }
+  ],
+  "petitions": [
+    {
+      "wages": [24000],
+      "excluded": 5000,
+      "tax": 737,
+      "forgiveness": 0,
+      "philadelphia": 130.65763027714218,
+      "refund": 0,
+      "correction": 815.22,
+      "withheld": true
+    },
+    {
+      "wages": [16000, 16000],
+      "excluded": 7500,
+      "tax": 982,
+      "forgiveness": 0,
+      "philadelphia": 177.96470330852125,
+      "refund": 0,
+      "correction": 1088.54,
+      "withheld": true
+    },
+    {
+      "wages": [20500],
+      "excluded": 5000,
+      "tax": 629,
+      "forgiveness": 629,
+      "philadelphia": 114.88860593334915,
+      "refund": 68.77921292912049,
+      "correction": 0,
+      "withheld": true
+    },
+    {
+      "wages": [20501],
+      "excluded": 5000,
+      "tax": 629,
+      "forgiveness": 566,
+      "philadelphia": 114.89311136887595,
+      "refund": 68.78191015315693,
+      "correction": 63,
+      "withheld": true
+    },
+    {
+      "wages": [22750],
+      "excluded": 5000,
+      "tax": 698,
+      "forgiveness": 70,
+      "philadelphia": 125.02583586864468,
+      "refund": 74.84796701110172,
+      "correction": 628,
+      "withheld": true
+    },
+    {
+      "wages": [22751],
+      "excluded": 5000,
+      "tax": 698,
+      "forgiveness": 0,
+      "philadelphia": 125.03034130417147,
+      "refund": 0,
+      "correction": 772.85,
+      "withheld": true
+    },
+    {
+      "wages": [27750],
+      "excluded": 5000,
+      "tax": 852,
+      "forgiveness": 0,
+      "philadelphia": 147.5530135026347,
+      "refund": 0,
+      "correction": 173.33,
+      "withheld": true
+    },
+    {
+      "wages": [27751],
+      "excluded": 5000,
+      "tax": 852,
+      "forgiveness": 0,
+      "philadelphia": 147.5575189381615,
+      "refund": 0,
+      "correction": 0,
+      "withheld": false
+    }
+  ],
+  "funding": [
+    {
+      "wages": 10000,
+      "excluded": 6250,
+      "single": false,
+      "owner": false,
+      "senior": false,
+      "premium": 0,
+      "expenses": 0,
+      "withheld": true
+    },
+    {
+      "wages": 8750,
+      "excluded": 7500,
+      "single": false,
+      "owner": false,
+      "senior": false,
+      "premium": 0,
+      "expenses": 0,
+      "withheld": true
+    },
+    {
+      "wages": 8595,
+      "excluded": 7499,
+      "single": false,
+      "owner": false,
+      "senior": true,
+      "premium": 0,
+      "expenses": 4000,
+      "withheld": true
+    },
+    {
+      "wages": 8750,
+      "excluded": 7500,
+      "single": true,
+      "owner": false,
+      "senior": true,
+      "premium": 0,
+      "expenses": 4000,
+      "withheld": true
+    },
+    {
+      "wages": 8639,
+      "excluded": 7500,
+      "single": false,
+      "owner": true,
+      "senior": false,
+      "premium": 1149,
+      "expenses": 4000,
+      "withheld": true
+    },
+    {
+      "wages": 8749,
+      "excluded": 7500,
+      "single": false,
+      "owner": true,
+      "senior": false,
+      "premium": 0,
+      "expenses": 4000,
+      "withheld": true
+    },
+    {
+      "wages": 8749,
+      "excluded": 7500,
+      "single": true,
+      "owner": true,
+      "senior": false,
+      "premium": 0,
+      "expenses": 4000,
+      "withheld": true
+    },
+    {
+      "wages": 18250,
+      "excluded": 6250,
+      "single": false,
+      "owner": false,
+      "senior": false,
+      "premium": 0,
+      "expenses": 0,
+      "withheld": true
+    },
+    {
+      "wages": 18251,
+      "excluded": 6250,
+      "single": false,
+      "owner": false,
+      "senior": false,
+      "premium": 0,
+      "expenses": 0,
+      "withheld": false
+    }
+  ],
+  "refundOnly": [
+    { "excluded": 1, "refund": 48.5527298798862, "withheld": true },
+    { "excluded": 5561, "refund": 63.5492955224709, "withheld": true },
+    { "excluded": 5562, "refund": 63.55199274650733, "withheld": true }
+  ]
+}

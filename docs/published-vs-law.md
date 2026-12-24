@@ -26,6 +26,17 @@ For the [one-child head](verification/2026/us/p736-ok.md), $55,000 − $7,471 = 
 With zero EIC payments and no other income, the $50,000 limit allows two $40 exemptions.
 Including the reduction would deny $80 in both tenures.
 
+## Pennsylvania, 2026 — dependent care benefits
+
+The Department of Revenue's [Gross Compensation guide](verification/2026/sources/p4-ne-pa-base.txt) still says
+employee payments for dependent care "are not excludable" from taxable pay.
+[Act 34 of 2023](verification/2026/sources/p1154-pa-act34.txt)
+excludes amounts excludable under 26 U.S.C. §129 from every state income class. The department's own page on the
+act covers pre-tax contributions to a dependent care account. The engine follows the act.
+
+Following the guide would add $153.50 of state tax on $5,000 at 3.07%, plus local earned income tax.
+See the [worked calculation](verification/2026/us/p1154-pa-care.md).
+
 ## New York City, 2026 — child and dependent care credit
 
 At $30,000 of federal adjusted gross income (AGI), the statutory city credit reaches zero. The

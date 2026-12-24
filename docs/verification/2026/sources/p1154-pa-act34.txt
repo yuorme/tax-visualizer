@@ -1,0 +1,21 @@
+Title: Act 34 of 2023, section 1.2 (Fiscal Code section 202.3)
+URL: https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2023/0/0034..HTM
+Publisher: Pennsylvania General Assembly
+Retrieved: 2026-12-23
+Method: Excerpt of the published HTML, with two related official passages below.
+
+Section 202.3. Exclusion from Classes of Income.--Notwithstanding any other provision of law, amounts paid
+or incurred by an employer of an employe for dependent care assistance provided to the employe that are
+excludable under 26 U.S.C. § 129 (relating to dependent care assistance programs) may not be included in any
+of the classes of income enumerated under section 303 of the act of March 4, 1971 (P.L.6, No.2), known as the
+"Tax Reform Code of 1971."
+
+Department of Revenue, Dependent Care Assistance
+https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/employer-withholding/dependent-care-assistance
+In effect from December 14, 2023. The covered assistance includes "benefits from the pre-tax contributions
+made by the employee under a section 125 dependent care flexible spending account." No dollar limit is given.
+
+1 Pa.C.S. § 1937(a), References to statutes and regulations
+https://www.legis.state.pa.us/WU01/LI/LI/CT/HTM/01/00.019.037.000..HTM
+A reference in a statute to a statute includes it "with all amendments and supplements thereto", as in force
+when applied, unless the language or context clearly includes only the statute as in force on the effective date.
