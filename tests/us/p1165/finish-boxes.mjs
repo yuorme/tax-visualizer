@@ -1,11 +1,13 @@
 // Standalone offline browser check after npm run build: text counts when the visitor finishes a box, and only a
 // household whose link opens again is accepted. An optional path tests another build: finish-boxes.mjs old/index.html
+// A second argument picks the cases whose names contain it.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { BUILT_HTML, openPage, PAGE_URL } from "../../e2e/page.mjs";
 
-const html = process.argv[2] ? readFileSync(process.argv[2], "utf8") : BUILT_HTML;
+const [path, only = ""] = process.argv.slice(2);
+const html = path ? readFileSync(path, "utf8") : BUILT_HTML;
 
 // A 70-year-old Nevada owner. New Mexico's senior rebate makes its comparison bill matter.
 const nevada = {
@@ -118,6 +120,35 @@ async function drag(page, locator) {
   await page.mouse.down();
   await page.mouse.move(x + 2, y + height / 2, { steps: 5 });
   await page.mouse.up();
+}
+/** Click the up or down arrow at the right end of a number box. */
+async function arrow(page, locator, up, clickCount = 1) {
+  await settled(page);
+  const { x, y } = await arrowAt(locator, up);
+  await page.mouse.click(x, y, { clickCount });
+}
+async function arrowAt(locator, up) {
+  await locator.scrollIntoViewIfNeeded();
+  const { x, y, width, height } = await locator.boundingBox();
+  const edge = await locator.evaluate(el => Number.parseFloat(getComputedStyle(el).paddingRight));
+  return { x: x + width - edge - 6, y: y + height / 2 + (up ? -5 : 5) };
+}
+/** Count writes to the device save and the address. Returns the counts since the last call. */
+async function countWrites(page) {
+  await page.evaluate(() => {
+    window.writes = [0, 0];
+    const { setItem } = Storage.prototype;
+    Storage.prototype.setItem = function (key, value) {
+      if (key === "taxcmp-us") window.writes[0]++;
+      setItem.call(this, key, value);
+    };
+    const { replaceState } = history;
+    history.replaceState = (...args) => {
+      window.writes[1]++;
+      replaceState.apply(history, args);
+    };
+  });
+  return () => page.evaluate(() => window.writes.splice(0, 2, 0, 0));
 }
 /** Wait for the reply to the last edit. */
 const settled = page =>
@@ -360,8 +391,8 @@ const cases = {
     await wages.fill("45000");
     await wages.blur();
     const [text, amount, url] = [await draft(), await total(), page.url()];
-    await page.goto(address(parent));
-    await page.reload();
+    // The page reloads itself for another link.
+    await Promise.all([page.waitForEvent("load"), page.goto(address(parent))]);
     await page.locator("#us-region-plot .us-bar-code").first().waitFor();
     await page.goBack();
     await page.waitForFunction(() => document.querySelector("#us-wages-1")?.value === "45,000");
@@ -736,6 +767,195 @@ const cases = {
       /^Clear nm final annual property tax bill/,
     );
   },
+  // Finishing one box takes every other value from the accepted household (#1169 review, round 2).
+  async "a number still being changed doesn't count with the box before it"({
+    page,
+    wages,
+    open,
+    draft,
+    saved,
+    total,
+  }) {
+    const worker = structuredClone(nevada);
+    delete worker.nmComparisonPropertyBill;
+    worker.filingUnit.adults[0].age = 65;
+    await open(worker);
+    const age = page.locator("#us-age-1");
+    await retype(wages, "41000");
+    await arrow(page, age, false);
+    assert.equal(await age.inputValue(), "64");
+    const [adult] = (await draft()).filingUnit.adults;
+    assert.deepEqual([adult.grossAnnualWages, adult.age], [41000, 65]);
+    await arrow(page, age, true);
+    await age.blur();
+    assert.equal(await age.inputValue(), "65");
+    for (const s of [await draft(), await saved()]) assert.equal(s.filingUnit.adults[0].age, 65);
+    assert.equal(await total(), "$7,303");
+    await page.reload();
+    assert.equal(await total(), "$7,303");
+    // The second child stays while the count passes 1 on its way back to 2.
+    await open(parent);
+    const before = (await draft()).filingUnit.dependents;
+    await retype(wages, "31000");
+    await arrow(page, page.locator("#us-count"), false);
+    await arrow(page, page.locator("#us-count"), true);
+    await page.locator("#us-count").blur();
+    assert.equal(await page.locator("#us-dependent-age-2").inputValue(), "8");
+    assert.deepEqual((await draft()).filingUnit.dependents, before);
+    assert.equal((await draft()).filingUnit.adults[0].grossAnnualWages, 31000);
+  },
+  async "a list opens for the person who was pressed"({ page, box, open, draft, total }) {
+    const texas = structuredClone(parent);
+    texas.home = "US-TX";
+    texas.filingUnit.adults[0].grossAnnualWages = 110000;
+    texas.filingUnit.dependents = [5, 8, 15, 10].map((age, i) => child(`dependent-${i + 1}`, age));
+    delete texas.filingUnit.nmPitRc;
+    const claim = (n, ageAtCare, netExpenses) => ({ personId: `dependent-${n}`, ageAtCare, netExpenses });
+    texas.filingUnit.dependentCare = { persons: [claim(4, 10, 4000), claim(1, 5, 1000), claim(2, 8, 2000)] };
+    await open(texas, { topic: "Dependent care", advanced: ["Dependent care"], units: "us" });
+    const list = await box("care-person-2").elementHandle();
+    await retype(page.locator("#us-count"), "3");
+    // The browser opens the list where it is on mouse down, so finishing the count may not move it.
+    await list.scrollIntoViewIfNeeded();
+    const place = () => list.evaluate(el => Math.round(el.getBoundingClientRect().top));
+    const before = await place();
+    await press(page, list);
+    assert.ok(Math.abs((await place()) - before) <= 1, "the list stays under the pointer");
+    assert.ok(await list.evaluate(el => el === document.activeElement && el.matches(":open")), "the list is open");
+    assert.equal(await list.evaluate(el => el.value), "dependent-1");
+    await page.locator("select:focus").selectOption("dependent-3");
+    assert.deepEqual((await draft()).filingUnit.dependentCare.persons, [claim(3, 15, 1000), claim(2, 8, 2000)]);
+    const amount = await total();
+    await page.reload();
+    assert.equal(await total(), amount);
+  },
+  async "a move that is refused drops nothing"({ page, box, wages, open, draft }) {
+    const owner = structuredClone(nevada);
+    owner.homeOverrides = { home: "US-NV", year: 2026, annualPropertyBill: 4000 };
+    await open(owner, west("Home"));
+    const before = await draft();
+    await retype(wages, "42,00");
+    await page.keyboard.press("Tab");
+    await page.selectOption("#us-home", "US-TX");
+    assert.deepEqual(await draft(), before);
+    await page.selectOption("#us-home", "US-NV");
+    await retype(wages, "40000");
+    await page.keyboard.press("Tab");
+    assert.deepEqual(await draft(), before);
+    assert.equal(await box("annualPropertyBill").inputValue(), "4000");
+  },
+  async "a box that goes with its person saves the rest"({ page, open, draft, saved }) {
+    await open({ ...structuredClone(parent), home: "US-TX", filingUnit: { ...parent.filingUnit, nmPitRc: undefined } });
+    await page
+      .locator("#us-dependents details")
+      .first()
+      .evaluate(el => {
+        el.open = true;
+      });
+    await retype(page.locator("#us-count"), "0");
+    await arrow(page, page.locator("#us-months-1"), false);
+    assert.equal(await page.locator("#us-dependents > fieldset").count(), 0);
+    assert.deepEqual((await draft()).filingUnit.dependents, []);
+    assert.deepEqual((await saved()).filingUnit.dependents, []);
+  },
+  async "a reply waits for the mouse button and joins no typed text"({ page, box, wages, open, draft }) {
+    const california = { ...structuredClone(nevada), home: "US-CA", nmComparisonPropertyBill: undefined };
+    california.household = { ...nevada.household, homeValue: 500000 };
+    await open(california, west("Home"));
+    const bars = page.locator("#us-region-plot .us-bar-code");
+    await retype(wages, "41000");
+    const age = await page.locator("#us-age-1").boundingBox();
+    await page.mouse.move(age.x + 12, age.y + age.height / 2);
+    // Sent together, so that the press starts before the reply is back.
+    await Promise.all([page.keyboard.press("Enter"), page.mouse.down()]);
+    await page.waitForTimeout(1500);
+    assert.equal(await bars.count(), 0, "the page keeps still during a press");
+    await page.mouse.up();
+    await bars.first().waitFor();
+    // Clearing brings back the default, which arrives while the visitor is already in the empty box.
+    const value = box("homeValue");
+    const clear = await page.getByRole("button", { name: "Clear home value (usd)" }).elementHandle();
+    await value.evaluate((el, button) => {
+      button.click();
+      el.focus();
+      if (el.value !== "") throw new Error("The default is back already.");
+    }, clear);
+    await page.waitForFunction(() => document.querySelector("#us-topic-homeValue").value !== "");
+    await value.pressSequentially("600000");
+    await value.press("Enter");
+    assert.equal((await draft()).household.homeValue, 600000);
+  },
+  async "one click writes once"({ page, box, wages, open, draft }) {
+    const family = structuredClone(parent);
+    family.filingUnit.dependentCare = { persons: [{ personId: "dependent-2", ageAtCare: 8, netExpenses: 800 }] };
+    await open(family, west("Dependent care"));
+    const writes = await countWrites(page);
+    for (const [i, control] of [
+      page.locator("#us-ssn-1"),
+      box("care-incapable-1"),
+      page.getByRole("button", { name: "Clear dependent 1 · qualifying days 1", exact: true }),
+      page.getByRole("button", { name: "Remove care person 1", exact: true }),
+      page.getByRole("button", { name: "Add care person", exact: true }),
+      page.locator("#us-region-picker label", { hasText: "Northeast" }),
+    ].entries()) {
+      await retype(wages, `${41000 + i}`);
+      await press(page, control);
+      await settled(page);
+      assert.deepEqual(await writes(), [1, 1], `control ${i + 1}`);
+      assert.equal((await draft()).filingUnit.adults[0].grossAnnualWages, 41000 + i);
+    }
+    const { eligibleSsn } = (await draft()).filingUnit.adults[0];
+    assert.equal(eligibleSsn, false);
+    // The box counts even when the click after it is refused.
+    await retype(wages, "50000");
+    await press(page, page.getByRole("button", { name: "Add care person", exact: true }));
+    await writes();
+    await retype(wages, "51000");
+    await press(page, page.locator("#us-filing"));
+    await page.selectOption("#us-filing", "married-filing-jointly");
+    assert.equal((await draft()).filingUnit.adults[0].grossAnnualWages, 51000);
+    assert.deepEqual(await writes(), [1, 1]);
+  },
+  async "the second click of a double click stays on the same control"({ page, box, open, draft, error }) {
+    const family = structuredClone(parent);
+    family.filingUnit.dependents.push(child("dependent-3", 9));
+    delete family.filingUnit.nmPitRc;
+    const persons = [3, 1, 2].map(n => ({
+      personId: `dependent-${n}`,
+      ageAtCare: [5, 8, 9][n - 1],
+      netExpenses: 100 * n,
+    }));
+    family.filingUnit.dependentCare = { persons };
+    const view = { ...west("Dependent care"), region: undefined };
+    const people = async () => (await draft()).filingUnit.dependentCare.persons;
+    await open(family, view);
+    // Removing a person moves the next one's Remove button under the pointer.
+    await press(page, page.getByRole("button", { name: "Remove care person 1", exact: true }), 2);
+    assert.deepEqual(await people(), persons.slice(1));
+    // A new card pushes the Add button down. One double click still adds one person.
+    await press(page, page.getByRole("button", { name: "Add care person", exact: true }), 2);
+    assert.deepEqual(await people(), [...persons.slice(1), { ...persons[0], netExpenses: 0 }]);
+    assert.equal(await error.count(), 0);
+    await open(family, view);
+    await retype(page.locator("#us-count"), "2");
+    await press(page, box("care-incapable-2"), 2);
+    assert.deepEqual(await people(), persons.slice(1));
+    // Once the wages are right, their reason goes and this box moves up between the clicks. A page that fits its window
+    // can't scroll to keep it in place.
+    const size = page.viewportSize();
+    for (const height of [size.height, 9000]) {
+      await page.setViewportSize({ ...size, height });
+      await open(family, view);
+      await retype(page.locator("#us-wages-1"), "31,0");
+      await page.keyboard.press("Enter");
+      assert.equal(await error.count(), 1);
+      await retype(page.locator("#us-wages-1"), "31000");
+      const { x, y } = await arrowAt(page.locator("#us-count"), true);
+      await page.mouse.click(x, y, { clickCount: 2 });
+      assert.equal(await page.locator("#us-count").inputValue(), "5");
+    }
+    await page.setViewportSize(size);
+  },
   async "number arrows count on Enter and not before"({ page, open, draft }) {
     await open(nevada);
     const age = page.locator("#us-age-1");
@@ -810,26 +1030,29 @@ const cases = {
 };
 
 try {
-  for (const width of [375, 1280]) {
-    const { page, errors, close } = await openPage(browser, { width, html });
-    // The copy button needs the clipboard interface, which a test origin may lack.
-    await page.addInitScript(() => {
-      if (!navigator.clipboard) Object.defineProperty(navigator, "clipboard", { value: {} });
-    });
-    page.setDefaultTimeout(15_000);
-    for (const [name, run] of Object.entries(cases)) {
-      const label = `${name} (${width} px)`;
-      try {
-        await run(tools(page));
-        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Page overflow");
-        assert.deepEqual(errors.splice(0), []);
-        passed.push(label);
-      } catch (error) {
-        failed.push(`${label}\n    ${String(error.message).split("\n").slice(0, 8).join("\n    ")}`);
+  // Side by side, because most of the time goes on opening the page.
+  await Promise.all(
+    [375, 1280].map(async width => {
+      const { page, errors, close } = await openPage(browser, { width, html });
+      // The copy button needs the clipboard interface, which a test origin may lack.
+      await page.addInitScript(() => {
+        if (!navigator.clipboard) Object.defineProperty(navigator, "clipboard", { value: {} });
+      });
+      page.setDefaultTimeout(15_000);
+      for (const [name, run] of Object.entries(cases).filter(([name]) => name.includes(only))) {
+        const label = `${name} (${width} px)`;
+        try {
+          await run(tools(page));
+          assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "Page overflow");
+          assert.deepEqual(errors.splice(0), []);
+          passed.push(label);
+        } catch (error) {
+          failed.push(`${label}\n    ${String(error.message).split("\n").slice(0, 8).join("\n    ")}`);
+        }
       }
-    }
-    await close();
-  }
+      await close();
+    }),
+  );
 } finally {
   await browser.close();
 }
