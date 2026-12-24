@@ -17,6 +17,9 @@ Before you start:
 - In the first round follow AGENTS.md's Validation and run `check:auto` against the PR base once before pushing.
   Reviewers rely on CI for that head. Reserve a [host slot](dispatch.md#local-validation) for full local suites.
 - Local US checks skip browser specs. CI runs them. Run `npm run e2e:country-links` pre-push only if UI changes need it.
+- Before coding a rule that depends on a visitor's answer, list every household that could truthfully give
+  that answer and the correct tax total for each, then use the list as your test cases ("widowed this year"
+  on a joint return can mean remarried or filing with the spouse who died, #1185).
 - For US engine changes, follow the [US engine checklist](us-engine.md) before opening the pull request.
 - For #736 sign-off, combine each editor propagation check with an independent calculation or bound for the
   edited signed annual total in each applicable tenure. Hold the state if the error could exceed $15.
