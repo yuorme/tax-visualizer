@@ -36,9 +36,9 @@ function michiganSingleTax(id: string, wages: number) {
 function kentuckySingleTax(id: string, wages: number): number | undefined {
   switch (id) {
     case "ky-county-015":
-      return Math.min(Math.min(wages, 79494) * 0.008, 635.95) + Math.min(wages * 0.0015, 25);
+      return Math.min(wages * 0.008, 635.95) + (wages >= 16666 ? 25 : wages * 0.0015);
     case "ky-county-117":
-      return Math.min(wages, 184500) * 0.006997;
+      return wages >= 184500 ? 1290.95 : wages * 0.006997;
     case "ky-county-037":
       return Math.min(wages, 184500) * 0.009 + Math.min(wages, 184500) * 0.001 + Math.min(wages, 50000) * 0.0005;
     case "ky-city-17848":

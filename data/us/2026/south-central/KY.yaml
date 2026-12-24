@@ -505,7 +505,7 @@ housingCredits:
 localIncome:
   status: available
   workerOccupationalSchedules:
-    program: ky-worker-occupational-limits-v1
+    program: worker-occupational-limits-v1
     evidence:
       sources:
         - p4-sc-ky-nfc-counties
@@ -537,6 +537,7 @@ localIncome:
             maxAnnualWages: 79494
             maxAnnualTax: 635.95
           - rateFraction: 0.0015
+            maxAnnualWages: 16666
             maxAnnualTax: 25
       ky-county-117:
         evidence:
@@ -547,6 +548,7 @@ localIncome:
         tiers:
           - rateFraction: 0.006997
             maxAnnualWages: 184500
+            maxAnnualTax: 1290.95
       ky-county-037:
         evidence: &ky-campbell-cap
           sources: [p4-sc-ky-campbell]
@@ -646,7 +648,7 @@ localIncome:
       ky-city-09226:
         evidence:
           sources: [p4-sc-ky-city-brandenburg]
-          vintage: "2026"
+          vintage: "undated; retrieved 2026"
           basis: published
           estimated: false
         exemptBelowAnnualWages: 20000

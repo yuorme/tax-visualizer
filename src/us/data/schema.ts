@@ -236,7 +236,7 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
         .optional(),
       workerOccupationalSchedules: z
         .strictObject({
-          program: z.literal("ky-worker-occupational-limits-v1"),
+          program: z.literal("worker-occupational-limits-v1"),
           evidence: evidenceSchema,
           levies: z.record(
             identifierSchema,

@@ -9,15 +9,17 @@ type WorkerLevySchedule = NonNullable<
 
 /** Compute one worker's annual occupational license fee under a capped or thresholded schedule. */
 export function workerLevyTax(grossAnnualWages: number, schedule: WorkerLevySchedule): number {
-  if (grossAnnualWages <= 0) return 0;
-  if (schedule.exemptBelowAnnualWages !== undefined && grossAnnualWages < schedule.exemptBelowAnnualWages) return 0;
-  let tax = 0;
-  for (const tier of schedule.tiers) {
-    const base = tier.maxAnnualWages !== undefined ? Math.min(grossAnnualWages, tier.maxAnnualWages) : grossAnnualWages;
-    const raw = decimalProduct(base, tier.rateFraction);
-    tax = decimalSum(tax, tier.maxAnnualTax !== undefined ? Math.min(raw, tier.maxAnnualTax) : raw);
-  }
-  return tax;
+  if (grossAnnualWages < (schedule.exemptBelowAnnualWages ?? 0)) return 0;
+  return decimalSum(
+    ...schedule.tiers.map(({ rateFraction, maxAnnualWages = Infinity, maxAnnualTax }) => {
+      // At the wage ceiling use the published cent maximum, which may round either way.
+      if (grossAnnualWages >= maxAnnualWages && maxAnnualTax !== undefined) return maxAnnualTax;
+      return Math.min(
+        decimalProduct(Math.min(grossAnnualWages, maxAnnualWages), rateFraction),
+        maxAnnualTax ?? Infinity,
+      );
+    }),
+  );
 }
 
 /**
@@ -47,21 +49,11 @@ export function workerOccupationalTax(
       reason: "Worker occupational schedules require statewide resident population and benchmark wages",
     };
   }
-  const schedules = workerOccupationalSchedules.levies;
   const stateTotal = population.stateTotal.value;
   const benchmarkWages = benchmark.grossAnnualWages.value;
   const grossWages = decimalSum(...adults.map(a => a.grossAnnualWages));
   // Cache each capped levy's household total once across all areas where that levy applies.
   const cappedTotals = new Map<string, number>();
-  const householdLevyTax = (levyId: string, schedule: WorkerLevySchedule) => {
-    let total = cappedTotals.get(levyId);
-    if (total === undefined) {
-      total = 0;
-      for (const adult of adults) total = decimalSum(total, workerLevyTax(adult.grossAnnualWages, schedule));
-      cappedTotals.set(levyId, total);
-    }
-    return total;
-  };
   let weighted = 0;
   for (const area of population.areas) {
     if (area.residents.status !== "available") {
@@ -71,8 +63,12 @@ export function workerOccupationalTax(
     if (residents === 0) continue;
     for (const levy of area.levies) {
       if (levy.component !== component) continue;
-      if (Object.hasOwn(schedules, levy.id)) {
-        weighted += residents * householdLevyTax(levy.id, schedules[levy.id]);
+      const schedule = workerOccupationalSchedules.levies[levy.id];
+      if (schedule && Object.hasOwn(workerOccupationalSchedules.levies, levy.id)) {
+        const tax =
+          cappedTotals.get(levy.id) ?? decimalSum(...adults.map(a => workerLevyTax(a.grossAnnualWages, schedule)));
+        cappedTotals.set(levy.id, tax);
+        weighted += residents * tax;
       } else {
         if (levy.annualTaxAtBenchmark.status !== "available") {
           return { status: "missing", unit: "USD/year", reason: `Missing benchmark tax for ${levy.id}` };
@@ -85,8 +81,10 @@ export function workerOccupationalTax(
     ...rate,
     unit: "USD/year",
     value: weighted / stateTotal,
-    evidence: workerOccupationalSchedules.evidence,
-    assumption:
-      "Resident-weighted occupational license fees computed per worker from gross wages before §125 and 401(k) deductions, applying per-employee wage limits, fee caps and exemptions where enacted.",
+    evidence: {
+      ...workerOccupationalSchedules.evidence,
+      sources: [...new Set([...rate.evidence.sources, ...workerOccupationalSchedules.evidence.sources])],
+    },
+    assumption: "We average local wage taxes by where residents live. Some taxes have a limit for each worker.",
   };
 }

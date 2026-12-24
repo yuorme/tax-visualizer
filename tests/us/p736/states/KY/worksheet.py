@@ -13,37 +13,14 @@ from worksheet import source
 shared = run_path(str(Path(__file__).parents[1] / "DE" / "worksheet.py"))
 whole = shared["whole"]
 
-# Statutory per-employee occupational limits from the pinned official forms (see p1182-ky.md):
-# key -> (exempt_below_wages, [(rate_fraction, max_wages, max_tax), ...])
-CAPPED_LEVIES = {
-    "ky-county-015": (None, [(0.008, 79494, 635.95), (0.0015, None, 25.0)]),
-    "ky-county-117": (None, [(0.006997, 184500, None)]),
-    "ky-county-037": (None, [(0.009, 184500, None), (0.001, 184500, None), (0.0005, 50000, None)]),
-    "ky-city-17848": (None, [(0.0245, 184500, None)]),
-    "ky-city-27982": (None, [(0.02, 184500, None)]),
-    "ky-city-55884": (None, [(0.025, 184500, None)]),
-    "ky-city-00802": (None, [(0.015, 184500, None)]),
-    "ky-city-36604": (None, [(0.015, 184500, None)]),
-    "ky-city-83172": (None, [(0.0225, 184500, None)]),
-    "ky-city-16372": (None, [(0.01, 184500, None)]),
-    "ky-city-28612": (None, [(0.0099, 184500, None)]),
-    "ky-city-18442": (None, [(0.0115, 184500, None)]),
-    "ky-city-80706": (None, [(0.01, 184500, None)]),
-    "ky-city-81930": (None, [(0.01, None, 500.0)]),
-    "ky-city-09226": (20000, [(0.00333, 200000, None)]),
+# QCC1, NFC city table, Campbell Figure 2, CN-1 and Warsaw all use the Social Security base.
+FICA_CITIES = {
+    "ky-city-17848": 0.0245, "ky-city-27982": 0.02, "ky-city-55884": 0.025,
+    "ky-city-00802": 0.015, "ky-city-36604": 0.015, "ky-city-83172": 0.0225,
+    "ky-city-16372": 0.01, "ky-city-28612": 0.0099, "ky-city-18442": 0.0115,
+    "ky-city-80706": 0.01,
 }
-
-
-def worker_capped_tax(wages, schedule):
-    exempt_below, tiers = schedule
-    if wages <= 0 or (exempt_below is not None and wages < exempt_below):
-        return 0.0
-    total = 0.0
-    for rate, max_wages, max_tax in tiers:
-        base = min(wages, max_wages) if max_wages is not None else wages
-        raw = base * rate
-        total += min(raw, max_tax) if max_tax is not None else raw
-    return total
+SPECIAL = {"ky-county-015", "ky-county-117", "ky-county-037", "ky-city-81930", "ky-city-09226"}
 
 
 @cache
@@ -86,7 +63,7 @@ def kentucky_inventory():
         days = (date.fromisoformat(period["through"]) - date.fromisoformat(period["from"])).days + 1
         charges[key] = (levy["id"], levy["component"], tax * days / 365)
     uncapped_totals = dict(county=0.0, city=0.0)
-    capped_residents = {levy_id: [None, 0] for levy_id in CAPPED_LEVIES}
+    capped_residents = dict.fromkeys(FICA_CITIES.keys() | SPECIAL, 0)
     population = count = 0
     for county in packet["counties"]:
         code = county["id"][-3:]
@@ -119,25 +96,33 @@ def kentucky_inventory():
                 for key in areas[i]["levyKeys"]:
                     levy_id, level, tax = charges[key]
                     if levy_id in capped_residents:
-                        capped_residents[levy_id][0] = level
-                        capped_residents[levy_id][1] += pop
+                        capped_residents[levy_id] += pop
                     else:
                         uncapped_totals[level] += pop * tax
     assert (population, count) == (4606864, 560)
-    assert all(level is not None and pop > 0 for level, pop in capped_residents.values())
+    assert min(capped_residents.values()) > 0
     uncapped_rates = {level: total / (population * 75000) for level, total in uncapped_totals.items()}
-    return population, uncapped_rates, {k: tuple(v) for k, v in capped_residents.items()}
+    return population, uncapped_rates, capped_residents
 
 
 def kentucky_local(worker_wages):
-    population, uncapped_rates, capped_residents = kentucky_inventory()
+    population, rates, residents = kentucky_inventory()
+    city_factor = sum(residents[key] * rate for key, rate in FICA_CITIES.items())
+    assert abs(city_factor - 2569.224) < 1e-9
+    county = city = 0
+    for w in worker_wages:
+        fica = min(w, 184500)
+        # NFC county footnotes 1–2 publish the fee at the wage ceiling in cents.
+        boone = min(w * 0.008, 635.95) + (25 if w >= 16666 else w * 0.0015)
+        kenton = 1290.95 if w >= 184500 else w * 0.006997
+        campbell = fica * 0.01 + min(w * 0.0005, 25)
+        county += (residents["ky-county-015"] * boone + residents["ky-county-117"] * kenton
+                   + residents["ky-county-037"] * campbell)
+        city += city_factor * fica + residents["ky-city-81930"] * min(500, w / 100)
+        if w >= 20000:
+            city += residents["ky-city-09226"] * min(w, 200000) * 0.00333
     gross = sum(worker_wages)
-    totals = {level: gross * uncapped_rates[level] for level in ("county", "city")}
-    for levy_id, (level, residents) in capped_residents.items():
-        schedule = CAPPED_LEVIES[levy_id]
-        levy_total = sum(worker_capped_tax(w, schedule) for w in worker_wages)
-        totals[level] += residents * levy_total / population
-    return totals["county"], totals["city"]
+    return gross * rates["county"] + county / population, gross * rates["city"] + city / population
 
 
 @cache
