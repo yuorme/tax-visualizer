@@ -419,7 +419,10 @@ export function createStateCreditCalculator(
         nonrefundableCredits,
         refundableCredits,
         netIncomeTax: input.schedule.taxBeforeCredits - usedNonrefundable - usedRefundable,
-        ...(orLocal && { localAssumption: orLocal.assumption, localEvidence: orLocal.evidence }),
+        ...(orLocal && {
+          localAssumptions: { "county-income": orLocal.assumption },
+          localEvidence: orLocal.evidence,
+        }),
         returnLines,
       };
     });

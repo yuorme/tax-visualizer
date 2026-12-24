@@ -566,7 +566,7 @@ The regional hand CSV remains pending under [#736](https://github.com/yuorme/tax
 | --- | ---: | ---: |
 | Single retired | 151.86 / 1,651.86 | −179.48 / 3,400.52 |
 | Joint retired | 303.71 / 1,803.71 | 1,335.05 / 3,915.05 |
-| Single working | 35,207.31 / 36,707.31 | 37,640.42 / 40,220.42 |
+| Single working | 35,207.31 / 36,707.31 | 37,745.94 / 40,325.94 |
 | Joint working | 10,891.90 / 12,391.90 | 12,402.57 / 14,982.57 |
 
 ### Georgia, North Carolina and South Carolina senior acceptance

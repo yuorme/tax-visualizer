@@ -445,6 +445,7 @@ function calculateBar(
       ] as const) {
         if (jurisdiction === "US-OR" && id === "city-income") continue;
         const index = lines.findIndex(line => line.id === id);
+        const assumption = best.stateTaxes[0].localAssumptions?.[id];
         const lineEvidence =
           id === "county-income" && amount && best.stateTaxes[0].localEvidence?.length
             ? [...best.stateTaxes[0].localEvidence]
@@ -457,9 +458,7 @@ function calculateBar(
           amount,
           status: lineEvidence.some(e => e.estimated) ? "estimated" : "calculated",
           evidence: lineEvidence,
-          ...(id === "county-income" &&
-            amount &&
-            best.stateTaxes[0].localAssumption && { assumption: best.stateTaxes[0].localAssumption }),
+          ...(amount && assumption && { assumption }),
         };
       }
     }
