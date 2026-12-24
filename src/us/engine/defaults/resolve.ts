@@ -247,7 +247,9 @@ function resolveSpending(
       ),
     };
   }
-  if (!net) return resolveTableSpending(home, workers, scenario, year, eligibleHomeSalesTax);
+  // Restoring the levy can change the proxy recovery, but that never changes shopper spending.
+  if (!net || !scenario.filingUnit.njPropertyPayments)
+    return resolveTableSpending(home, workers, scenario, year, eligibleHomeSalesTax);
 
   // The net bill alone drove the shared estimate before NJ collected embedded payments.
   // Keep that baseline for destinations. Only the NJ return uses the reconstructed levy.
@@ -305,40 +307,26 @@ function resolveTableSpending(
   const heading = grid.method === "irs-state-cell" ? grid.headingRate : undefined;
   if (heading && heading.status !== "available") return unavailable("IRS heading rate missing");
   const headingRate = heading?.value ?? 1;
-  const initial = bounds(0);
-  const cellBounds = new Map<number, ReturnType<typeof bounds>>();
-  const hasRecovery =
-    (scenario.tenure === "owner" || (home.jurisdiction === "US-NJ" && !!scenario.filingUnit.njTaxableRecovery)) &&
+  // Estimate spending before the deduction election. Only a reported recovery is independent
+  // of that election. As before, count it only if the home return accepts the reported facts.
+  let interval = bounds(0);
+  let row = rows.find(r => intersects(r, interval.upper, interval.upper));
+  if (
+    row &&
+    scenario.filingUnit.njTaxableRecovery &&
     home.housingCredits.status === "available" &&
-    home.housingCredits.programs.some(p => p.params["federal-treatment"] === "prior-year-property-tax-recovery");
-  const boundsForCell = (cell: number) => {
-    if (!hasRecovery) return initial;
-    const cached = cellBounds.get(cell);
-    if (cached) return cached;
+    home.housingCredits.programs.some(p => p.params["federal-treatment"] === "prior-year-property-tax-recovery")
+  ) {
     const [bar] = fixedCellReturns(
       scenario,
       { ...year, jurisdictions: [home] },
-      cell / headingRate,
+      row.value / headingRate,
       eligibleHomeSalesTax,
     );
-    const recovery =
-      bar.incomeTax.status === "complete" ? (bar.incomeTax.value.federal.additionalLines.schedule1Line8z ?? 0) : 0;
-    const interval = bounds(recovery);
-    cellBounds.set(cell, interval);
-    return interval;
-  };
-
-  // Follow the no-additional-repayment return from the unrecovered row to its elected home recovery.
-  let interval = initial;
-  let row = rows.find(r => intersects(r, interval.upper, interval.upper));
-  const visited = new Set<number>();
-  while (row) {
-    if (visited.has(row.value))
-      return unavailable("Enter Annual taxable spending under Household to resolve the taxable property refund (#789)");
-    visited.add(row.value);
-    interval = boundsForCell(row.value);
-    if (intersects(row, interval.upper, interval.upper)) break;
-    row = rows.find(r => intersects(r, interval.upper, interval.upper));
+    if (bar.incomeTax.status === "complete") {
+      interval = bounds(scenario.filingUnit.njTaxableRecovery);
+      row = rows.find(r => intersects(r, interval.upper, interval.upper));
+    }
   }
   if (!row) return unavailable("No spending cell for home table income and IRS family size");
   if (pricing && scenario.homeOverrides) {
@@ -348,8 +336,8 @@ function resolveTableSpending(
     pricing.withSales = (njEmbeddedRelief, njTaxableRecovery, election) => {
       const income = bounds(election.federal.additionalLines.schedule1Line8z ?? 0).upper;
       if (intersects(current, income, income)) return { status: "complete", value: election.score };
-      // A different IRS cell can also switch the winning Schedule A election. Follow the
-      // same recovery loop as an explicit answer, then compare in the original sales basis.
+      // Price an unknown taxable share of a reported payment like an explicit answer,
+      // then compare in the original sales basis.
       const variant = {
         ...scenario,
         homeOverrides: { ...overrides, njEmbeddedRelief },
@@ -409,16 +397,7 @@ function resolveTableSpending(
     };
   }
   if (!statements.some(b => b.nontaxable === undefined)) return { annualTaxableSpending };
-  const cells = [
-    ...new Set(
-      rows
-        .filter(r => {
-          const { lower, upper } = boundsForCell(r.value);
-          return intersects(r, lower, upper);
-        })
-        .map(r => r.value),
-    ),
-  ];
+  const cells = [...new Set(rows.filter(r => intersects(r, incomeCents, upper)).map(r => r.value))];
   if (cells.length <= 1) return { annualTaxableSpending };
   annualTaxableSpending = {
     ...annualTaxableSpending,

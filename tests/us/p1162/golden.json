@@ -1,0 +1,14 @@
+{
+  "owner": { "sales": "840.37", "annual": "13702.19", "federal": 653 },
+  "standard": { "sales": "840.37", "annual": "13714.19", "federal": 665 },
+  "renter": { "sales": "840.37", "annual": "6366.73", "federal": 665 },
+  "reportedRecovery": { "sales": "895.32", "annual": "5551.69", "federal": 845 },
+  "pennsylvania": { "sales": "804.21", "annual": "14487.21", "federal": 593 },
+  "spending": [
+    { "entered": 0, "sales": "0.00", "annual": "12861.83", "federal": 653 },
+    { "entered": 5000, "sales": "331.25", "annual": "13193.08", "federal": 653 }
+  ],
+  "deductibleSales": { "sales": "840.37", "annual": "13252.19", "federal": 203 },
+  "cycle": { "sales": "401.70", "annual": "41605.21", "federal": -5 },
+  "split": { "home": "4664.61", "indiana": "8714.28" }
+}
