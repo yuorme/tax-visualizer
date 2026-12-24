@@ -138,12 +138,16 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
           ? line.reason
           : line.assumption
         : (miCity?.evidence.derivation ?? advance);
+    const localSources =
+      line.householdLocal && line.amount !== undefined
+        ? [...new Set(line.evidence.flatMap(e => e.sources))].map(id => sources[id] ?? id).join(" ")
+        : undefined;
     lines.append(
       termWithSource(
         serviceFee ? "Municipal service fee" : label,
-        "evidence" in input ? input.evidence : miCity?.evidence,
+        localSources ? undefined : "evidence" in input ? input.evidence : miCity?.evidence,
         sources,
-        calculation,
+        localSources ? `${calculation} ${localSources}` : calculation,
       ),
       amount,
     );

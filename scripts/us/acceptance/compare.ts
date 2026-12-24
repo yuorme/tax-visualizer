@@ -911,9 +911,12 @@ function score(sample: Case, tables: Captures, evidence: Evidence, control: bool
     const fee = split ? value(sheet, "default-lst") : occupationalLocalities.has(state) ? local : 0;
     if (split) amounts.push(fee);
     const units = (n: number) => Math.round(n * 10000);
+    const orPreliminary = state === "OR" && Boolean(sheet["default-local-payment"]);
     const validSplit = split
       ? Math.abs(units(local) - units(paid) - units(fee)) <= 1
-      : paid === Math.min(local, payment);
+      : orPreliminary
+        ? paid >= local
+        : paid === Math.min(local, payment);
     assert.ok(amounts.every(n => n >= 0) && validSplit, `invalid payment split ${id}`);
     if (split || supplement.statewideDigest) {
       const payload = [sample.digest, ...amounts.map(n => n.toFixed(4))].join("|");
@@ -949,6 +952,10 @@ function score(sample: Case, tables: Captures, evidence: Evidence, control: bool
       assert.ok(home.incomeTax.status === "complete", `missing default ${id}`);
       localPayment = home.incomeTax.value.estimatedStateLocalIncomeTaxPaid.value - statePayment;
       assert.ok(Math.abs(localPayment - paid) < 0.0001, `${id} PA local payment`);
+    } else if (state === "OR") {
+      assert.ok(home.incomeTax.status === "complete", `missing default ${id}`);
+      localPayment = home.incomeTax.value.preliminaryLocalPayment ?? NaN;
+      assert.ok(Math.abs(localPayment - paid) < 0.0001, `${id} OR local payment`);
     }
     const input = { ...sample.input, county: null, localPayment, incomeTaxPayment: payment };
     const entry = { ...sample, input, result: home };
