@@ -2,7 +2,7 @@ import { attainedAge, type FilingUnit, type UsScenario } from "../../contracts/h
 import type { DeductionCandidate, WorkerWageBases } from "../../contracts/stages.ts";
 import type { FilingStatus } from "../../contracts/values.ts";
 import type { FederalData } from "../../data/schema.ts";
-import { decimalSum } from "../wage-arithmetic.ts";
+import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
 import {
   amount,
   byStatus,
@@ -95,8 +95,9 @@ export function deductions(
       agi * number(charity, "cash-agi-ceiling-rate", "fraction"),
       byStatus(charity, "nonitemizer-cash-limit", status),
     );
+    const standard = standardDeduction();
     return {
-      deduction: standardDeduction() + cashDeduction,
+      deduction: standard + cashDeduction,
       senior,
       allowedSalt: 0,
       propertyTaxRecovery: 0,
@@ -108,6 +109,7 @@ export function deductions(
       itemizedBeforeLimitation: 0,
       section68Reduction: 0,
       amtDeduction: cashDeduction,
+      line10Deduction: decimalSum(standard, cashDeduction),
     };
   }
   const salt = group(p.salt, "salt");
@@ -157,12 +159,19 @@ export function deductions(
     throw new CoverageError("ohMedicalPremiums", "Premiums exceed the entered after-tax medical payments");
   const medicalDeduction = Math.max(
     0,
-    decimalSum(otherMedical, afterTaxPremiums, -excludedPremiums) - agi * number(medical, "agi-floor-rate", "fraction"),
+    decimalSum(
+      otherMedical,
+      afterTaxPremiums,
+      -excludedPremiums,
+      -decimalProduct(agi, number(medical, "agi-floor-rate", "fraction")),
+    ),
   );
   const charityDeduction = Math.max(
     0,
-    Math.min(gifts, agi * number(charity, "cash-agi-ceiling-rate", "fraction")) -
-      agi * number(charity, "itemized-agi-floor-rate", "fraction"),
+    decimalSum(
+      Math.min(gifts, decimalProduct(agi, number(charity, "cash-agi-ceiling-rate", "fraction"))),
+      -decimalProduct(agi, number(charity, "itemized-agi-floor-rate", "fraction")),
+    ),
   );
   const otherItemized = allowedSalt + mortgageDeduction + medicalDeduction + charityDeduction;
   // A cents repayment can complete a whole-dollar tax-table boundary; keep its sum exact.
@@ -180,6 +189,14 @@ export function deductions(
     const refundAfterSaltCap = decimalSum(refund, -totalSalt, allowedSalt);
     propertyTaxRecovery = Math.max(0, Math.min(refundAfterSaltCap, decimalSum(deduction, -standardDeduction())));
   }
+  // Form 6251 disallows SALT and ignores section 68. Line 10 compares regular tax
+  // with both adjustments restored, retaining the decimal components through the sum.
+  const amtDeduction = decimalSum(mortgageDeduction, medicalDeduction, charityDeduction, repaymentDeduction);
+  const line10Deduction = decimalSum(
+    amtDeduction,
+    Math.min(saltCap, decimalSum(electedTax, propertyTax)),
+    -section68Reduction,
+  );
   return {
     deduction,
     senior,
@@ -192,8 +209,8 @@ export function deductions(
     mortgageDeduction,
     itemizedBeforeLimitation,
     section68Reduction,
-    // AMT disallows SALT and ignores section 68; it retains the other supported deductions. Section 67(b)(9)
-    // excludes the claim-of-right deduction from the miscellaneous deductions that section 56(b)(1)(A) disallows.
-    amtDeduction: decimalSum(mortgageDeduction + medicalDeduction + charityDeduction, repaymentDeduction),
+    // Section 67(b)(9) excludes claim-of-right deductions from the expenses section 56(b)(1)(A) disallows.
+    amtDeduction,
+    line10Deduction,
   };
 }

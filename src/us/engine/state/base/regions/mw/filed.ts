@@ -2,7 +2,7 @@ import { CoverageError, covered } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { claimBounds } from "../../../mi-oh-claims.ts";
 import {
-  compareClaims,
+  compareFiledClaims,
   minnesotaClaims,
   neHomesteadAge,
   retirementBounds,
@@ -48,7 +48,7 @@ export function filedMidwestContext(context: BaseRuleContext, rule: StateBaseFor
     if (wi.status === "incomplete") throw new CoverageError(wi.gaps[0].path, wi.gaps[0].reason);
     changes.push(...wi.value);
   }
-  const result = compareClaims(
+  const result = compareFiledClaims(
     common,
     changes,
     jurisdictionInputs =>

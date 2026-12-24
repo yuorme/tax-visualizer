@@ -18,8 +18,8 @@ import {
   scoreControl,
   selected,
 } from "./compare.ts";
-import { worksheetLineFailures } from "./filed-worksheet.ts";
-import { cellComparison, commonCharges, exactFields, type Kind, worksheetPrecision } from "./precision.ts";
+import { localRefundAmount, worksheetLineFailures } from "./filed-worksheet.ts";
+import { cellComparison, commonCharges, exactFields, type Kind, ohioFields, worksheetPrecision } from "./precision.ts";
 import {
   type Evidence,
   handStates,
@@ -52,7 +52,7 @@ const submittedDigests: Record<string, string> = {
   MT: "0e46ed27e62edbcdfe448405c39c89d99313d4eb43e1c198a1dcf15a5a84195b",
   ND: "48dccbf3505dc7d0f89a7e8fd95ede5486fed6cfeb82c196ba9a9eb88a59bc43",
   NV: "f2836baffa29f4d61094e300c36771d160cf8d3c565d71d67917c79ebf83340a",
-  OH: "71c2a137798a638437f95c9ad577943fb2864f8000bae7bb15832a18408f2771",
+  OH: "942fc87b0fe4ddeef3e99a529d5ebadcc5951753de91ca3b4a36fe4f3456ad3b",
   OR: "da79f624102695df19a5e48854fc84b7b772b57af48bf34914715c621461ba8d",
   SD: "983d10cbb6cb6b6fd687c25d628a4af93a45b94c7486cef6da05bff69266b728",
   TN: "3a7bd19d7034775dab61a4879d1e98ddf369c5cc7d380f9983f56e4caf94a6fd",
@@ -102,7 +102,7 @@ export function guardInput({ input, digest }: Pick<Sample, "input" | "digest">, 
 }
 
 // Use the very objects consumed by the state test, including tests that build
-// their own tables. WI is a comparison control with no staged submission.
+// their own tables.
 function guardedCases(...args: Parameters<typeof launchCases>) {
   const cases = [...launchCases(...args)];
   for (const sample of cases) {
@@ -171,6 +171,7 @@ function homeChecks(state: string, cases: Sample[], tables?: Preview["tables"]) 
       required.add("al-withheld");
       required.add("al-occupational");
     }
+    if (state === "OH") for (const field of ohioFields) required.add(field);
     if (state === "ME") {
       for (const field of [
         "me-agi",
@@ -246,6 +247,8 @@ function homeChecks(state: string, cases: Sample[], tables?: Preview["tables"]) 
 }
 
 function liveValue({ input, result, defaultResult }: Sample, field: string, charge: boolean, hand?: Row, oracle?: Row) {
+  // Ohio prices its default local refund on the only return.
+  if (input.state === "OH" && field === "default-local-refund") return localRefundAmount(result.tax.lines);
   const view = field.startsWith("default-") ? defaultResult : result;
   assert.ok(view);
   const { tax, incomeTax } = view;
@@ -279,12 +282,18 @@ function liveValue({ input, result, defaultResult }: Sample, field: string, char
       return base.returnLines.ficaDeduction;
     case "al-occupational":
       return base.returnLines.occupationalDeduction;
+    case "signed":
+      assert.equal(tax.status, "complete");
+      return tax.netYearlyTax;
+    case "oh-tax":
     case "me-before":
       return stateTaxes[0].taxBeforeCredits;
     case "me-deduction":
       return base.deduction;
+    case "oh-exemption":
     case "me-exemption":
       return base.exemptions;
+    case "oh-taxable":
     case "me-taxable":
       return base.taxableIncome;
     case "federal-agi":
@@ -295,6 +304,7 @@ function liveValue({ input, result, defaultResult }: Sample, field: string, char
       return federal.earnedIncomeCredit;
     case "federal-care":
       return federal.additionalLines.dependentCareCredit ?? 0;
+    case "oh-agi":
     case "me-agi":
       return base.adjustedGrossIncome;
     case "nc-circuit-breaker-deferred":
@@ -332,6 +342,7 @@ function liveValue({ input, result, defaultResult }: Sample, field: string, char
       return federal.additionalLines.dependentCareCredit;
     case "review-az-care":
     case "review-mn-net":
+    case "review-wi-net":
       return tax.lines.find(l => l.id === "state-income")?.amount;
     case "or-net":
     case "default-or-net":
@@ -466,7 +477,7 @@ export function stateAssertions(state: string): StateAssertions {
   }
   // Some state files cover a second submission. LA's standalone file only
   // exercises alternate care claims. MS checks all 30 LA launch households.
-  const partners: Record<string, string> = { AL: "AR", DE: "KY", MI: "MN", MS: "LA" };
+  const partners: Record<string, string> = { AL: "AR", CT: "WI", DE: "KY", MI: "MN", MS: "LA" };
   const required = state === "LA" ? [] : partners[state] ? [state, partners[state]] : [state];
   const runs = new Map<string, ReturnType<typeof homeChecks>>();
   function bind(code: string, run: ReturnType<typeof homeChecks>) {
@@ -487,8 +498,7 @@ export function stateAssertions(state: string): StateAssertions {
     cases(...args) {
       const cases = guardedCases(...args);
       const code = cases[0].input.state;
-      // WI is a temporary control in CT, without a committed submission.
-      if (code !== "WI") bind(code, homeChecks(code, cases));
+      bind(code, homeChecks(code, cases));
       return cases;
     },
     preview(ctx) {

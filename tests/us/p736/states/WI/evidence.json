@@ -1,0 +1,134 @@
+{
+  "year": 2026,
+  "state": "WI",
+  "oracle": "p736-policyengine",
+  "hand": "hand.csv",
+  "model": "policyengine-us@2.162.1/core@3.39.0",
+  "coverage": [
+    {
+      "fields": ["sales"],
+      "file": "p4-mw-irs-2025.txt",
+      "line": "Wisconsin | 1 | 5.00%",
+      "estimate": {
+        "estimated": true,
+        "derivation": "2025 household spending band at 2026 combined rate.",
+        "issue": 736
+      }
+    },
+    { "fields": ["sales"], "file": "p4-mw-sales-2026.txt", "line": "2.90% | 5.72%" },
+    { "fields": ["sales"], "file": "p4-fed-kff.txt", "line": "$1,672 for single" },
+    {
+      "fields": ["property"],
+      "file": "p4-sc-acs-housing.txt",
+      "line": "0400000US55|316500",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Median value times aggregate tax over value. Renters pay no direct tax.",
+        "issue": 736
+      }
+    },
+    { "fields": ["property"], "file": "p4-sc-acs-housing.txt", "line": "0400000US55|7411078800" },
+    { "fields": ["property"], "file": "p4-sc-acs-housing.txt", "line": "0400000US55|647179027200" },
+    {
+      "fields": ["property"],
+      "file": "p4-mw-wi-homestead-instructions.txt",
+      "line": "2026 Homestead Credit Computation Table A",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Net $200,000 at 15 mills for senior owners. Use paid assessment and heat included on rentals.",
+        "issue": 794
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm2-2024.txt",
+      "line": "Wisconsin | 6,559",
+      "estimate": {
+        "estimated": true,
+        "derivation": "Light vehicle miles per driver per adult, full pass-through.",
+        "issue": 736
+      }
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-vm4-2024.txt",
+      "line": "Wisconsin | 0.22 | 63.10"
+    },
+    {
+      "fields": ["federal_gasoline", "state_gasoline"],
+      "file": "p4-mw-fhwa-drivers-2024.txt",
+      "line": "Wisconsin | 1,758,013"
+    },
+    { "fields": ["federal_gasoline"], "file": "p4-sa-eia-fuel.txt", "line": "E4=0.184" },
+    { "fields": ["state_gasoline"], "file": "p4-sa-eia-fuel.txt", "line": "B58=0.309 | C58=0.02" },
+    {
+      "fields": [
+        "county-income",
+        "city-income",
+        "default-county-income",
+        "default-city-income",
+        "default-local-refund"
+      ],
+      "file": "p4-mw-wi-local.txt",
+      "line": "Political subdivisions prohibited from levying tax on incomes"
+    },
+    {
+      "fields": ["wi-other-worker-payroll"],
+      "file": "p4-mw-ui-financing.txt",
+      "line": "EMPLOYEE TAXES-Only Alaska, New Jersey, and Pennsylvania"
+    },
+    {
+      "fields": ["wi-other-worker-payroll"],
+      "file": "p4-mw-leave-inventory.txt",
+      "line": "State-Run Family Leave, Medical Leave, and Temporary Disability"
+    },
+    {
+      "fields": ["wi-other-worker-payroll"],
+      "file": "p4-w-dol-tdi.txt",
+      "line": "Currently, six states operate TDI programs"
+    },
+    { "fields": ["review-wi-net"], "file": "p4-mw-wi-instructions.txt", "line": "$ 804.69" },
+    {
+      "fields": ["review-wi-net"],
+      "file": "p6c-mw-wi-irc2026.txt",
+      "line": "limitation applies - reduces deductions by lesser of 80% or 3%"
+    },
+    { "fields": ["review-wi-net"], "file": "p736-wi-schedule-i.txt", "line": "b Interest" },
+    { "fields": ["review-wi-net"], "file": "p736-ct-wi-schedule-i.txt", "line": "Carry the decimal to 4 places" }
+  ],
+  "probes": [
+    {
+      "id": "WI/mfj-high-itemizing/owner",
+      "source": { "file": "p736-ct-wi-schedule-i.txt", "line": "Married filing jointly: $408,750" },
+      "signedUSD": 123369.3005,
+      "calculation": "68541.5859 + 18459 + 21979 + 6416.6704 + 1732.7610 + 2077.5040 + 3624.3548 + 193.1191 + 345.3053"
+    }
+  ],
+  "findings": [
+    {
+      "id": "WI/mfj-high-itemizing/owner",
+      "view": "aligned",
+      "finding": "wi-itemized",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/wi/tax/income/credits/itemized_deduction/wi_itemized_deduction_credit_potential.py#L37",
+      "publisher": { "file": "p736-ct-wi-schedule-i.txt", "line": "Married filing jointly: $408,750" },
+      "modeled": 18420.9473,
+      "replacement": "review-wi-net",
+      "calculation": "PE skips Schedule I. Allocate $1013 including $18469 tax paid. Form 1 gives 22501 - 3262 - 300 - 480 = 18459.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/811#issuecomment-7670774037"
+    },
+    {
+      "id": "WI/mfj-high-itemizing/renter",
+      "view": "aligned",
+      "finding": "wi-itemized",
+      "line": "state_income_tax",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/gov/states/wi/tax/income/credits/itemized_deduction/wi_itemized_deduction_credit_potential.py#L37",
+      "publisher": { "file": "p736-ct-wi-schedule-i.txt", "line": "Married filing jointly: $408,750" },
+      "modeled": 20220.9473,
+      "replacement": "review-wi-net",
+      "calculation": "PE skips Schedule I. Allocate $1013 including $20272 tax paid. Form 1 gives 22501 - 1470 - 300 - 480 = 20251.",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/811#issuecomment-7670774037"
+    }
+  ],
+  "digest": "72cdf462e0c5474f1ab8e3b26ad0ba62271c3046b7df9743e35016113d558205"
+}

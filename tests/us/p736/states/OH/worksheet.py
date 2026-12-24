@@ -334,6 +334,7 @@ def price(unit, tenure, household, overrides=None, spender="OH", senior=False):
     assert not unit.get("dependentCare") or chosen == standard
     federal_taxable = max(0, agi - chosen - enhanced)
     regular = federal_schedule(federal_taxable, status)
+    # 2026 Form 8880 (p672-form-8880.txt:37,61): two $2,000 caps at 10% give $400 in both joint edits.
     saver = 0
     if joint and any(w[3] for w in workers) and agi <= 80_500:
         assert agi > 52_500

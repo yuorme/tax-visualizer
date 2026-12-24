@@ -157,6 +157,8 @@ export interface JurisdictionInputs {
   wiHomesteadRepaymentBound?: number | "unbounded";
   wiDisabledClaim?: boolean;
   wiPropertyTaxPaid?: number;
+  /** End of the range for a Schedule I tax payment missing from a filed return. */
+  wiScheduleITaxes?: "minimum" | "unlimited";
   /** Household and filed-line comparisons set these only while pricing missing facts. */
   wiLaunchClaims?: true;
   midwestClaimBound?: true;
