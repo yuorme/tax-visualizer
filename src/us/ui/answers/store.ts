@@ -61,6 +61,8 @@ const rosterOf = ({ household: { filingUnit } }: Tree) => [...filingUnit.adults,
 const inRoster = (tree: Tree, id: string) => rosterOf(tree).some(person => person.id === id);
 const isAccepted = (tree: Tree, id: string) =>
   owners.people.some(place => get(tree, `${place}/${at(id)}`) !== undefined);
+/** Accepted, or still being filled in. */
+const isHere = ({ snapshot, drafts }: State, id: string) => isAccepted(snapshot, id) || !!drafts.open[`person/${id}`];
 const isTyped = (open: OpenGroup | undefined, start: Field) =>
   Object.keys(open?.text ?? {}).some(field => within(field, start));
 
@@ -109,7 +111,7 @@ export function start(
   const tab = readJson(stored.tab, z.object({ snapshot: saved.snapshotSchema, drafts: saved.draftsSchema }));
   const device = readJson(stored.device, saved.snapshotSchema);
   const nextId = Math.max(1, ...[tab?.snapshot, tab?.drafts, device].map(copy => copy?.nextId ?? 1));
-  if (!tab || (link && linkOf(link) !== linkOf(tab.snapshot)))
+  if (!tab || (link && !isSame(link, tab.snapshot)))
     return begin(
       link ?? device ?? prepared(readJson(stored.device, saved.earlierSave)) ?? saved.firstVisit(),
       session,
@@ -125,11 +127,14 @@ export function start(
 
 type Proposal = Omit<Snapshot, "revision" | "nextId">;
 
-/** The same text for the same household, whatever the order of its entries. */
+/** The same text for the same answers, whatever the order of their entries. */
 const sorted = (value: unknown) =>
   JSON.stringify(value, (_, part) =>
     isBox(part) ? Object.fromEntries(Object.entries(part).sort(([a], [b]) => (a < b ? -1 : 1))) : part,
   );
+
+const isSame = (a: Linked, b: Linked) =>
+  sorted([a.household, a.assumed.toSorted()]) === sorted([b.household, b.assumed.toSorted()]);
 
 function explain(error: unknown) {
   if (error instanceof RangeError) return "This household is too large for its link. Remove some entries.";
@@ -148,7 +153,8 @@ function accept(state: State, { assumed, ...next }: Proposal): State {
   } catch (error) {
     throw new Refusal(explain(error));
   }
-  if (sorted(opened) !== sorted({ household, assumed })) throw new Refusal("The link to this household wouldn't open.");
+  if (!opened || !isSame(opened, { household, assumed }))
+    throw new Refusal("The link to this household wouldn't open.");
   let { nextId } = state.drafts;
   const rows = paths.alignRows({ household, rows: next.rows }, () => `row-${nextId++}`);
   const changes = state.changes + 1;
@@ -213,6 +219,7 @@ function write(state: State, group: GroupId, open: OpenGroup): Proposal {
   }
   next.assumed = next.assumed.filter(field => !open.touched.includes(field));
   if (group.startsWith("bill/")) replaceBill(next, state.snapshot, group.split("/")[1], open);
+  if (isTyped(open, statementOf(id)) && !get(next, statementOf(id))) throw new Refusal("Finish this entry.");
   const member = rosterOf(next).find(person => person.id === id);
   if (!member) return next;
 
@@ -314,7 +321,8 @@ function removePeople(
     const { filingUnit } = next.household;
     if (isPayer) drop(next, share);
     for (const id of ids) {
-      if (inRoster(next, id)) next.assumed = next.assumed.filter(field => field !== dependents);
+      if (filingUnit.dependents.some(child => child.id === id))
+        next.assumed = next.assumed.filter(field => field !== dependents);
       if (get(next, statementOf(id))) drop(next, maineSplit);
       for (const place of [...owners.people, ...owners.chosen]) drop(next, `${place}/${at(id)}`);
       for (const choice of owners.choices) if (get(next, choice) === id) drop(next, choice);
@@ -328,20 +336,22 @@ function remove(state: State, field: Field): State {
   const { snapshot, drafts } = state;
   const id = personOf(field) ?? "";
   const isStatement = field === statementOf(id);
+  const isGone = (other: Field) => within(other, field);
+  const isOpen =
+    groupOf(snapshot, field) === `row/${field}`
+      ? drafts.open[`row/${field}`]
+      : isTyped(drafts.open[`person/${id}`], field);
+  if (get(snapshot, field) === undefined && !isOpen) return state;
   if (isStatement || field === `${dependents}/${at(id)}`) {
     const open = drafts.open[`person/${id}`];
     const isMember = inRoster(snapshot, id) || [adults, dependents].some(list => isTyped(open, `${list}/${at(id)}`));
     // A child living elsewhere is here only for the care statement, so they leave with it.
     if (!isStatement || !isMember) return removePeople(state, [id]);
   } else if (groupOf(snapshot, field) !== `row/${field}`) return state;
-  return change(
-    state,
-    other => within(other, field),
-    next => {
-      if (isStatement && get(next, field)) drop(next, maineSplit);
-      drop(next, field);
-    },
-  );
+  return change(state, isGone, next => {
+    if (isStatement && get(next, field)) drop(next, maineSplit);
+    drop(next, field);
+  });
 }
 
 function move(state: State, to: Jurisdiction): State {
@@ -428,11 +438,10 @@ function add(state: State, action: Extract<Action, { type: "add" }>): State {
   const { snapshot, drafts } = state;
   if (action.what === "dependent")
     return addPerson(state, "dependent", dependents, { age: "", ...saved.startingChild });
-  const isHere = (id: string) => isAccepted(snapshot, id) || !!drafts.open[`person/${id}`];
   if (action.what === "row") {
     const { list } = action;
     const owner = personOf(`${list}/`);
-    if (!paths.holdsRows(paths.keysOf(list)) || (owner !== undefined && !isHere(owner))) return state;
+    if (!paths.holdsRows(paths.keysOf(list)) || (owner !== undefined && !isHere(state, owner))) return state;
     const [id, next] = newId(state, "row");
     return openWith(next, `row/${list}/${id}`, {});
   }
@@ -441,7 +450,7 @@ function add(state: State, action: Extract<Action, { type: "add" }>): State {
   const statement = statementOf(person);
   const [first, second] = snapshot.household.filingUnit.adults;
   const isClaimed = get(snapshot, statement) !== undefined || isTyped(drafts.open[`person/${person}`], statement);
-  if (isClaimed || !isHere(person) || (person === first.id && !second)) return state;
+  if (isClaimed || !isHere(state, person) || (person === first.id && !second)) return state;
   return openWith(state, `person/${person}`, { [`${statement}/netExpenses`]: "" });
 }
 
@@ -497,7 +506,7 @@ export function apply(before: State, action: Action): State {
       return setStatus(state, action.status);
     case "open":
       // Back to the same household keeps the unfinished entries.
-      return linkOf(action.link) === linkOf(state.snapshot)
+      return isSame(action.link, state.snapshot)
         ? state
         : begin(action.link, state.session, state.drafts.nextId, state);
     case "reply": {
