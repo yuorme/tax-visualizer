@@ -1937,7 +1937,7 @@
       "line": "2,256,437 | 2,307,542"
     }
   ],
-  "digest": "0048c918a0f7646b77b117585f3abd00e266d8c1a4dd41149dabc1a5b47f42dc",
+  "digest": "8fc11ab4778875b1020451589b65316bdcf529914d8130fce89c6231ca75beea",
   "probes": [
     {
       "id": "NY/single-senior-retired/owner",
@@ -1978,7 +1978,7 @@
       "calculation": "IT-201: $5,328 taxable, tax $164. No table 4 credit above $12,500. Worksheet C: .25 of $475 = $119. School credits $63 and $9. Refund $27 x 8,584,629 / 20,002,427. PE's county is Albany.",
       "modeled": 0,
       "replacement": "review-nyc-refund",
-      "review": "https://github.com/yuorme/tax-visualizer/pull/1180#issuecomment-1"
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1191#issuecomment-8044637221"
     },
     {
       "id": "NY/single-eitc/renter",
@@ -1993,7 +1993,7 @@
       "calculation": "IT-201: $5,328 taxable, tax $164. No table 4 credit above $12,500. Worksheet C: .25 of $475 = $119. School credits $63 and $9. Refund $27 x 8,584,629 / 20,002,427. PE's county is Albany.",
       "modeled": 0,
       "replacement": "review-nyc-refund",
-      "review": "https://github.com/yuorme/tax-visualizer/pull/1180#issuecomment-1"
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1191#issuecomment-8044637221"
     },
     {
       "id": "NY/hoh-eitc-two-children/owner",
@@ -2008,7 +2008,7 @@
       "calculation": "IT-201: $3,329 taxable, tax $102 less $75 household credit (table 5, three people) = $27. Worksheet C: .25 - (16,529 - 14,999) x .00002 = .2194 of $6,610 = $1,450. School credits $63 and $6. Refund $1,492 x 8,584,629 / 20,002,427. PE's county is Albany.",
       "modeled": 0,
       "replacement": "review-nyc-refund",
-      "review": "https://github.com/yuorme/tax-visualizer/pull/1180#issuecomment-1"
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1191#issuecomment-8044637221"
     },
     {
       "id": "NY/hoh-eitc-two-children/renter",
@@ -2023,7 +2023,7 @@
       "calculation": "IT-201: $3,329 taxable, tax $102 less $75 household credit (table 5, three people) = $27. Worksheet C: .25 - (16,529 - 14,999) x .00002 = .2194 of $6,610 = $1,450. School credits $63 and $6. Refund $1,492 x 8,584,629 / 20,002,427. PE's county is Albany.",
       "modeled": 0,
       "replacement": "review-nyc-refund",
-      "review": "https://github.com/yuorme/tax-visualizer/pull/1180#issuecomment-1"
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1191#issuecomment-8044637221"
     },
     {
       "id": "NY/mfj-eitc-two-children/owner",
@@ -2038,7 +2038,7 @@
       "calculation": "IT-201: $2,479 taxable, tax $76 less $40 household credit (table 5, four people) = $36. Worksheet C: .20 - (20,529 - 19,999) x .00002 = .1894 of $7,316 = $1,386. School credits $125 and $4. Refund $1,479 x 8,584,629 / 20,002,427. PE's county is Albany.",
       "modeled": 0,
       "replacement": "review-nyc-refund",
-      "review": "https://github.com/yuorme/tax-visualizer/pull/1180#issuecomment-1"
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1191#issuecomment-8044637221"
     },
     {
       "id": "NY/mfj-eitc-two-children/renter",
@@ -2053,7 +2053,7 @@
       "calculation": "IT-201: $2,479 taxable, tax $76 less $40 household credit (table 5, four people) = $36. Worksheet C: .20 - (20,529 - 19,999) x .00002 = .1894 of $7,316 = $1,386. School credits $125 and $4. Refund $1,479 x 8,584,629 / 20,002,427. PE's county is Albany.",
       "modeled": 0,
       "replacement": "review-nyc-refund",
-      "review": "https://github.com/yuorme/tax-visualizer/pull/1180#issuecomment-1"
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1191#issuecomment-8044637221"
     },
     {
       "id": "NY/single-senior-retired/owner",
@@ -2068,7 +2068,7 @@
       "calculation": "No taxable income. School credit $63, fixed amount, at income under $250,000. Refund $63 x 8,584,629 / 20,002,427. PE's county is Albany.",
       "modeled": 0,
       "replacement": "review-nyc-refund",
-      "review": "https://github.com/yuorme/tax-visualizer/pull/1180#issuecomment-1"
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1191#issuecomment-8044637221"
     },
     {
       "id": "NY/single-senior-retired/renter",
@@ -2083,7 +2083,7 @@
       "calculation": "No taxable income. School credit $63, fixed amount, at income under $250,000. Refund $63 x 8,584,629 / 20,002,427. PE's county is Albany.",
       "modeled": 0,
       "replacement": "review-nyc-refund",
-      "review": "https://github.com/yuorme/tax-visualizer/pull/1180#issuecomment-1"
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1191#issuecomment-8044637221"
     },
     {
       "id": "NY/mfj-senior-retired/owner",
@@ -2098,7 +2098,7 @@
       "calculation": "No taxable income. School credit $125, fixed amount, at income under $250,000. Refund $125 x 8,584,629 / 20,002,427. PE's county is Albany.",
       "modeled": 0,
       "replacement": "review-nyc-refund",
-      "review": "https://github.com/yuorme/tax-visualizer/pull/1180#issuecomment-1"
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1191#issuecomment-8044637221"
     },
     {
       "id": "NY/mfj-senior-retired/renter",
@@ -2113,7 +2113,7 @@
       "calculation": "No taxable income. School credit $125, fixed amount, at income under $250,000. Refund $125 x 8,584,629 / 20,002,427. PE's county is Albany.",
       "modeled": 0,
       "replacement": "review-nyc-refund",
-      "review": "https://github.com/yuorme/tax-visualizer/pull/1180#issuecomment-1"
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1191#issuecomment-8044637221"
     }
   ]
 }
