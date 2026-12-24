@@ -3714,6 +3714,16 @@ export function applyTopicPending(
     }
     if (ssTouched) validateCombinedSocialSecurity(s.filingUnit.adults, pending, limits?.socialSecurityMaxTaxableRate);
   }
+  const apply = ({ id, set }: TopicField, text: string) => {
+    try {
+      set?.(text);
+    } catch (error) {
+      if (error instanceof FieldError) throw error;
+      throw new FieldError(id, error instanceof Error ? error.message : "Check the household entries.");
+    }
+  };
+  /** Linked boxes can limit each other, so a refused one is tried again once the others are in. */
+  const again: [TopicField, string][] = [];
   for (const field of fields) {
     if (ssFieldIds.has(field.id)) continue;
     if (field.id.startsWith("annualQualifyingPension-") && pending.has(field.id)) {
@@ -3765,12 +3775,12 @@ export function applyTopicPending(
     )
       continue;
     try {
-      field.set?.(text);
-    } catch (error) {
-      if (error instanceof FieldError) throw error;
-      throw new FieldError(field.id, error instanceof Error ? error.message : "Check the household entries.");
+      apply(field, text);
+    } catch {
+      again.push([field, text]);
     }
   }
+  for (const [field, text] of again) apply(field, text);
   if (
     topic === "Home" &&
     s.homeOverrides?.dcScheduleH &&
