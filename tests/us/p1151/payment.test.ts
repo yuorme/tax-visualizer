@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { defaultUsScenario, restoreUsScenario } from "../../../src/ui/country/us-scenario.ts";
+import { changeHome } from "../../../src/us/contracts/household.ts";
 import { jurisdictionSchema } from "../../../src/us/contracts/values.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { profileScenario } from "../../../src/us/publication/check.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
 import { child, complete, household, near, year } from "../p414-midwest/production.ts";
+import combined from "./combined.json" with { type: "json" };
 import golden from "./golden.json" with { type: "json" };
 
 function dataFor(home: ReturnType<typeof household>["home"]) {
@@ -63,6 +66,45 @@ for (const { wages, interest, expenses, payments, totals } of golden.arkansas) {
   });
 }
 
+for (const { age, pension, bill, totals, payments } of combined) {
+  test(`Arkansas combines attendance with ${pension ? "pension type" : "property relief"} on the saved household`, () => {
+    const s = changeHome(defaultUsScenario(), "US-AR");
+    const data = dataFor(s.home);
+    const unit = s.filingUnit;
+    unit.filingStatus = "head-of-household";
+    unit.dependents = [child(4)];
+    unit.dependentCare = { persons: [{ personId: unit.dependents[0].id, ageAtCare: 4, netExpenses: 1500 }] };
+    s.household.annualMortgageInterest = 30000;
+    const adult = unit.adults[0];
+    Object.assign(adult, { grossAnnualWages: 155000, age, annualQualifyingPension: pension });
+    for (const other of [undefined, 0, 1]) {
+      if (pension) adult.arPension = other === undefined ? undefined : other ? "military" : "ordinary";
+      if (bill)
+        s.homeOverrides = {
+          home: s.home,
+          year: s.year,
+          annualPropertyBill: other ? 0 : bill,
+          propertyReliefAlreadyIncluded: other !== undefined,
+        };
+      for (const days of [undefined, 0, 1]) {
+        unit.ar2441 = days === undefined ? undefined : { attendance: { approvedDays: days, otherDays: 1 - days } };
+        const saved = restoreUsScenario(s);
+        if (days === undefined && other === undefined) {
+          const bar = calculateHousehold(saved, data).results[0];
+          assert.equal(bar.tax.netYearlyTax, null);
+          assert.equal(bar.tax.eligibleForRanking, false);
+          assert.equal(bar.incomeTax.status, "incomplete");
+          assert.ok(bar.incomeTax.gaps.some(g => g.path === "ar2441.attendance"));
+        } else {
+          const { bar, income } = complete(saved, data);
+          assert.equal(Number(bar.tax.netYearlyTax?.toFixed(2)), totals[other ?? 0][days ?? 0]);
+          assert.equal(income.estimatedStateLocalIncomeTaxPaid.value, payments[other ?? 0][days ?? 0]);
+        }
+      }
+    }
+  });
+}
+
 test("Arkansas W-2 allocations span $15 for ordinary care and $21 for certified care", () => {
   const s = arkansas([16000, 75000], 33042, 0);
   const data = dataFor(s.home);
@@ -78,6 +120,43 @@ test("Arkansas W-2 allocations span $15 for ordinary care and $21 for certified 
     assert.equal(income.estimatedStateLocalIncomeTaxPaid.value, payment);
     assert.equal(bar.tax.netYearlyTax, total);
   }
+});
+
+test("Arkansas includes the W-2 split even with ordinary attendance confirmed", () => {
+  const s = arkansas([16000, 75000], 33042, 0);
+  const data = dataFor(s.home);
+  s.filingUnit.ar2441 = { attendance: { approvedDays: 0, otherDays: 1 } };
+  s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: 1, propertyReliefAlreadyIncluded: false };
+  assert.equal(calculateHousehold(s, data).results[0].tax.netYearlyTax, null);
+  s.homeOverrides.propertyReliefAlreadyIncluded = true;
+  assert.equal(complete(s, data).bar.tax.status, "complete");
+  s.homeOverrides.propertyReliefAlreadyIncluded = false;
+  s.filingUnit.ar2441.firstSpouseWageAddition = 17;
+  assert.equal(complete(s, data).bar.tax.netYearlyTax, 10221.5);
+});
+
+test("Arkansas combines reimbursed recipients with gross bills at $15 and $16", () => {
+  const s = household("US-AR", {
+    wages: [50000, 0],
+    status: "married-filing-jointly",
+    dependents: [child(8), child(9)],
+    tenure: "owner",
+    overrides: { annualPropertyBill: 9, propertyReliefAlreadyIncluded: false },
+  });
+  const data = dataFor(s.home);
+  const unit = s.filingUnit;
+  unit.adults[1].careFullTimeStudent = true;
+  unit.dependentCare = {
+    persons: unit.dependents.map((c, i) => ({ personId: c.id, ageAtCare: c.age, netExpenses: i ? 0 : 1400 })),
+    excludedDependentCareBenefits: 500,
+    deemedEarningsMonths: [1, 2, 3, 4, 5].map(month => ({ workerId: unit.adults[1].id, month, reason: "student" })),
+  };
+  assert.equal(complete(s, data).credit("ar-dependent-care"), 50);
+  assert.ok(s.homeOverrides);
+  s.homeOverrides.annualPropertyBill = 10;
+  assert.equal(calculateHousehold(s, data).results[0].tax.netYearlyTax, null);
+  unit.dependentCare.persons[1].netExpenses = 1;
+  assert.equal(complete(s, data).credit("ar-dependent-care"), 56);
 });
 
 const examples = {

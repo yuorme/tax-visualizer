@@ -1,6 +1,6 @@
 import type { FilingUnit, UsScenario } from "../../../../../contracts/household.ts";
-import type { DeductionCandidate, StateContext } from "../../../../../contracts/stages.ts";
-import type { CoverageGap } from "../../../../../contracts/values.ts";
+import type { DeductionCandidate, JurisdictionInputs, StateContext } from "../../../../../contracts/stages.ts";
+import type { CoverageGap, Covered } from "../../../../../contracts/values.ts";
 import type { FederalData } from "../../../../../data/schema.ts";
 import { calculateFederal } from "../../../../federal/index.ts";
 import { group, number, type Program } from "../../../../federal/parameters.ts";
@@ -11,7 +11,21 @@ import { roundShare } from "../../../federal-deduction/rounding.ts";
 import { calculateStateSchedule } from "../../../schedules/index.ts";
 import { CoverageError, unmodelled } from "../../shared.ts";
 import { additionalAmount } from "./arkansas.ts";
-import { allocationCare } from "./arkansas-care.ts";
+import { allocationCare, recipientQuestion, reimbursedRecipients } from "./arkansas-care.ts";
+
+// Only Arkansas care trials need to carry their extrema through the pension and bill search.
+// Each household gets its own accumulator. The ordinary election remains the displayed one.
+const arkansasRange = Symbol("Arkansas annual range");
+type Range = { low: number; high: number };
+type ArkansasInputs = JurisdictionInputs & { [arkansasRange]?: Range };
+
+export function arkansasCarePricing(price: (facts: JurisdictionInputs) => Covered<ScoredElection>) {
+  const range = { low: Infinity, high: -Infinity };
+  return (facts: JurisdictionInputs) => {
+    const trial: ArkansasInputs = { ...facts, [arkansasRange]: range };
+    return price(trial);
+  };
+}
 
 type SplitContext = Omit<StateContext, "elections">;
 interface CareElectionInputs extends Omit<SplitContext, "filingUnit"> {
@@ -79,7 +93,7 @@ function arkansasAllocationFits(
   routes: readonly ScoredElection[],
   fixedFederal: number,
   addition: number,
-  limit: number,
+  include: (score: number) => boolean,
 ) {
   const { data, federalData } = inputs;
   const context = { ...inputs, filingUnit };
@@ -142,8 +156,6 @@ function arkansasAllocationFits(
     const paid = Math.max(0, net + refund);
     return decimalSum(federalTax(paid), paid, -refund);
   };
-  let low = Infinity;
-  let high = -Infinity;
   try {
     for (let i = 0; i <= addition; i++) {
       // Alternate from the two ends to find material spreads early; visit every integer on success.
@@ -158,9 +170,7 @@ function arkansasAllocationFits(
         ordinaryScore = Math.min(ordinaryScore, score(net, refund));
         certifiedScore = Math.min(certifiedScore, score(net, maximum));
       }
-      low = Math.min(low, ordinaryScore, certifiedScore);
-      high = Math.max(high, ordinaryScore, certifiedScore);
-      if (high - low > limit && decimalSum(high, -low) > limit) return false;
+      if (!include(ordinaryScore) || !include(certifiedScore)) return false;
     }
   } catch (error) {
     if (error instanceof CoverageError) return false;
@@ -218,25 +228,41 @@ export function careElectionOutcome(inputs: CareElectionInputs, price: Price): S
     ? [form.attendance]
     : [{ approvedDays: 0, otherDays: 1 }, ...(young ? [{ approvedDays: 1, otherDays: 0 }] : [])];
   // Daily proration moves dollars between refundable and ordinary at a fixed total, so the extrema suffice.
-  const withAttendance = (attendance: (typeof attendances)[number]) => ({
-    ...unit,
-    ar2441: { attendance, firstSpouseWageAddition: primaryShare },
-  });
-  const routes: ScoredElection[] = [];
-  const run = price(withAttendance(attendances[0]), unknownSplit ? routes : undefined);
-  if (run.gaps.length || !run.winner) return;
-  if (unknownSplit) {
-    const fixedFederal = Math.min(
-      run.byFederal.standard?.federal.netIncomeTax ?? Infinity,
-      run.byFederal["itemized-sales-tax"]?.federal.netIncomeTax ?? Infinity,
-    );
-    if (!arkansasAllocationFits(inputs, unit, routes, fixedFederal, addition, limit)) return;
-  } else if (attendances.length > 1) {
-    const certified = winner(withAttendance(attendances[1]));
-    if (!certified || Math.abs(decimalSum(certified.score, -run.winner.score)) > limit) return;
+  const facts: ArkansasInputs = inputs.jurisdictionInputs;
+  const range = facts[arkansasRange] ?? { low: Infinity, high: -Infinity };
+  const bill = facts.annualOwnerTax.status === "available" ? facts.annualOwnerTax.value : 0;
+  function include(score: number) {
+    const total = decimalSum(score, bill);
+    range.low = Math.min(range.low, total);
+    range.high = Math.max(range.high, total);
+    return decimalSum(range.high, -range.low) <= limit;
   }
-  return run.winner;
+  const uncertainRecipients = excluded && unit.dependentCare?.deemedEarningsMonths?.length;
+  let common: ScoredElection | undefined;
+  for (const reimbursed of uncertainRecipients ? [false, true] : [false]) {
+    const trial = { ...unit, [reimbursedRecipients]: reimbursed };
+    const withAttendance = (attendance: (typeof attendances)[number]) => ({
+      ...trial,
+      ar2441: { attendance, firstSpouseWageAddition: primaryShare },
+    });
+    const routes: ScoredElection[] = [];
+    const run = price(withAttendance(attendances[0]), unknownSplit ? routes : undefined);
+    if (run.gaps.length || !run.winner || !include(run.winner.score)) return;
+    common ??= run.winner;
+    if (unknownSplit) {
+      const fixedFederal = Math.min(
+        run.byFederal.standard?.federal.netIncomeTax ?? Infinity,
+        run.byFederal["itemized-sales-tax"]?.federal.netIncomeTax ?? Infinity,
+      );
+      if (!arkansasAllocationFits(inputs, trial, routes, fixedFederal, addition, include)) return;
+    } else if (attendances.length > 1) {
+      const certified = winner(withAttendance(attendances[1]));
+      if (!certified || !include(certified.score)) return;
+    }
+  }
+  return common;
 }
 
 export const isSouthCentralCareGap = (gap: CoverageGap) =>
+  gap.reason === recipientQuestion ||
   ["ar2441.firstSpouseWageAddition", "ar2441.attendance", "laCertifiedCareStars"].includes(gap.path);

@@ -22,6 +22,7 @@ import {
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
 import { priceNySchoolCredit } from "../state/credits/regions/ne/new-york-local.ts";
 import { contribution, decimal, housingAward } from "../state/credits/regions/sa/maryland-housing.ts";
+import { arkansasCarePricing } from "../state/credits/regions/sc/care-outcomes.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
 import { possibleSvrClaim } from "../state/ks/refunds.ts";
 import { claimBounds } from "../state/mi-oh-claims.ts";
@@ -548,6 +549,13 @@ export function priceSeniorElection(
   }
   if (["US-WI", "US-MN", "US-KS", "US-NE"].includes(data.jurisdiction))
     return priceMidwest(scenario, data, inputs, federal, price);
+  if (data.jurisdiction === "US-AR" && (scenario.filingUnit.dependentCare || scenario.filingUnit.paScheduleDC)) {
+    // A working-age owner can also enter a pre-relief bill. Treat each trial as a final
+    // payment while the original gross flag on the scenario drives the bill search.
+    if (scenario.home === "US-AR" && scenario.homeOverrides?.propertyReliefAlreadyIncluded === false)
+      inputs = { ...inputs, propertyReliefAlreadyIncluded: true };
+    price = arkansasCarePricing(price);
+  }
   if (Array.from(southCentralRetirement.values()).includes(data.jurisdiction)) {
     const set = data.incomeTax.base;
     const program = set.status === "available" && set.programs.find(p => southCentralRetirement.has(p.program));

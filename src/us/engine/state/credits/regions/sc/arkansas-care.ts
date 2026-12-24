@@ -11,7 +11,14 @@ import type { CreditDefinition, CreditEnvironment, CreditInput } from "../../typ
 import { additionalAmount } from "./arkansas.ts";
 import { careRoom } from "./care-room.ts";
 
-type CareInput = Pick<CreditInput, "filingUnit" | "base" | "federal" | "workers">;
+// Internal AR2441 trials only. A reimbursement can cover the second person's entire bill.
+export const reimbursedRecipients = Symbol("AR2441 reimbursed recipients");
+export const recipientQuestion =
+  "Identify the people who received reimbursed care for AR2441 lines 4–5. See https://github.com/yuorme/tax-visualizer/issues/669.";
+
+type CareInput = Pick<CreditInput, "base" | "federal" | "workers" | "federalCareSource"> & {
+  filingUnit: CreditInput["filingUnit"] & { [reimbursedRecipients]?: boolean };
+};
 
 function prepareWorksheet(
   input: CareInput,
@@ -84,19 +91,18 @@ function prepareWorksheet(
       : input.workers;
     const earnedBasis = (people: number) =>
       Math.min(expenseLimit, careEarnedIncomeLimit(unit, workers, people, federalParams, expenseLimit));
-    const basis = earnedBasis(recipients);
+    const ordinary = award(earnedBasis(recipients));
     // Excluded benefits can fully cover another person's care, leaving no net payment in that row.
+    if (!excluded || recipients !== 1 || count <= 1 || unit[reimbursedRecipients] === false) return ordinary;
+    const maximum = award(earnedBasis(count));
+    if (unit[reimbursedRecipients]) return maximum;
     if (
-      excluded &&
-      recipients === 1 &&
-      count > 1 &&
-      award(earnedBasis(count)) - award(basis) > number(params, "missing-facts-tolerance", "USD/year")
+      maximum !== ordinary &&
+      (input.federalCareSource === "household" ||
+        maximum - ordinary > number(params, "missing-facts-tolerance", "USD/year"))
     )
-      throw new CoverageError(
-        "dependentCare",
-        "Identify the people who received reimbursed care for AR2441 lines 4–5. See https://github.com/yuorme/tax-visualizer/issues/669.",
-      );
-    return award(basis);
+      throw new CoverageError("dependentCare", recipientQuestion);
+    return ordinary;
   };
 }
 
