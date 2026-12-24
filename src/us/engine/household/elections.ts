@@ -431,9 +431,26 @@ function localTotal(taxes: readonly StateIncomeTax[], fallback: number) {
   return lines.countyIncomeTax === undefined ? fallback : lines.countyIncomeTax + lines.cityIncomeTax;
 }
 
+// Schedule A line 5a estimates ordinary withholding. Refundable credits still count in the signed score.
+function beforeRefunds(taxes: readonly StateIncomeTax[]) {
+  return taxes.reduce((sum, unit) => {
+    const applied = unit.nonrefundableCredits.reduce((used, credit) => used + credit.amount, 0);
+    // Each return's ledger already caps applied credits at that return's liability.
+    return sum + (unit.taxBeforeCredits - applied);
+  }, 0);
+}
+
+// Arkansas nets both spouse columns on one return until https://github.com/yuorme/tax-visualizer/issues/1166.
+function arkansasNetPayment(taxes: readonly StateIncomeTax[]) {
+  return Math.max(
+    0,
+    taxes.reduce((sum, unit) => sum + unit.returnLines.incomeTaxAfterCredits, 0),
+  );
+}
+
 function priceRoute(
   inputs: ElectionInputs,
-  { first, candidate, units }: PreliminaryRoute,
+  { first, units }: PreliminaryRoute,
 ): Covered<{
   federal: FederalReturnLines;
   payment: EstimatedPayment;
@@ -448,15 +465,12 @@ function priceRoute(
   );
   if (preliminary.status === "incomplete") return preliminary;
   const preliminaryStateTax = preliminary.value.reduce((sum, unit) => sum + unit.netIncomeTax, 0);
-  // The ledger also carries standalone property benefits. Only income-tax credits reduce the payment on line 5a.
-  const statePayment = preliminary.value.reduce((sum, unit) => {
-    const incomeTax = unit.returnLines.incomeTaxAfterCredits;
-    return sum + (candidate.filing === "independent-returns" ? Math.max(0, incomeTax) : incomeTax);
-  }, 0);
+  const statePayment =
+    first.data.jurisdiction === "US-AR" ? arkansasNetPayment(preliminary.value) : beforeRefunds(preliminary.value);
   const incomeTaxPaid =
     indianaIncomeTaxPayment(inputs.jurisdictionInputs, inputs.workers, statePayment) ??
-    inputs.iowaLocal?.(preliminary.value).payment ??
-    decimalSum(Math.max(0, statePayment), localTotal(preliminary.value, inputs.deductibleLocalTax));
+    inputs.iowaLocal?.(statePayment).payment ??
+    decimalSum(statePayment, localTotal(preliminary.value, inputs.deductibleLocalTax));
   const payment = estimatedPayment(inputs, first, incomeTaxPaid);
   if (payment.status === "incomplete") return payment;
   const federal = calculateFederal(
@@ -574,7 +588,7 @@ function* finishRoute(
         lines["credit:me-property-fairness:applied"] +
         lines[`credit:me-sales-fairness-${first.filingUnit.filingStatus}:applied`];
     }
-    const iowaLocalTax = inputs.iowaLocal?.(taxes.value).localTax;
+    const iowaLocalTax = inputs.iowaLocal?.(beforeRefunds(taxes.value)).localTax;
     const localTax = iowaLocalTax
       ? decimalSum(iowaLocalTax["city-income"], iowaLocalTax["county-income"])
       : localTotal(taxes.value, localIncomeTax);

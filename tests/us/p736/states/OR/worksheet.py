@@ -107,7 +107,7 @@ def calculate(row, quantities, cells):
     for prefix in ("", "default-"):
         local = result[prefix + "city-income"] + result[prefix + "county-income"]
         base = income - max(standard, itemized + whole(local))
-        preliminary = max(0, chart(base, single) - exemption - refunds)
+        preliminary = max(0, chart(base, single) - exemption)
         tax = chart(base - federal, single)
         result[prefix + "or-exemption"] = min(tax, exemption)
         result[prefix + "or-net"] = max(0, tax - exemption) - refunds

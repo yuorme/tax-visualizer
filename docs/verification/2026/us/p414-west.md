@@ -74,7 +74,8 @@ charge, and the food credit subtracts 3 × $155. State tax is $2,350. Add $4,843
 and $723.60 shopper tax for **$15,566.60**. For the owner, line 14 removes income tax from the
 itemized deduction, leaving $18,000 interest and $1,678 property. Line 19 is $80,322 and line 20 is
 round(($80,322 − $4,938) × 5.3%) = $3,995. With the charge and one food credit the result is $3,850.
-Federal taxable income is $76,471.674831 and the table gives $11,537.
+The [pre-refund payments](p1151.md) are $2,815 for the renter and $4,005 for the owner.
+Federal taxable income for the owner is $76,316.674831 and the table gives $11,504.
 [Idaho Form 40, lines 14–20 and 31][id-form] · [Idaho rate and indexing][id-rate] · [Idaho food credit][id-food]
 
 **Nevada owner.** Article 10 §1(9) bars a natural-person wage income tax, so there is no Nevada

@@ -22,7 +22,7 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
   root.innerHTML = `<style>${css}</style><div class="us-workspace">
     <section class="us-card" id="us-region-chart" aria-labelledby="us-chart-title"></section>
     <section class="us-card"><div class="lbl-row"><h2>Wage household</h2>
-    ${info("About US tax estimates", "Estimates assume full-year residence and work in your home jurisdiction and one covered private-sector job per earner.")}</div>
+    ${info("About US tax estimates", "Estimates assume full-year residence and work in your home jurisdiction and one covered private-sector job per earner. We estimate state income tax paid before refundable credits, as with ordinary withholding. Arkansas uses tax after credits. In DC, enter your actual payment to change it.")}</div>
     <form id="us-form" novalidate>
     <div class="us-pair">${field("home", "Home jurisdiction", "<select CONTROL></select>")}
     ${field(
