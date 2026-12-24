@@ -40,9 +40,11 @@ function seniorRebate({ input, federalData }: CreditEnvironment, params: Fields)
   const senior = number(params, "ordinary-minimum-age", "years");
   const widowAge = number(params, "widow-widower-minimum-age", "years");
   const disabilityAge = number(params, "disabled-minimum-age", "years");
-  // §1303 extends only the senior test to the co-resident spouse. A saved
-  // claimant age binds the personal answers. The editor leaves identity open.
-  const ages = c?.claimantAge === undefined ? adults.map(a => a.age) : [c.claimantAge];
+  // §1303 extends only the senior test to the co-resident spouse. If no
+  // claimant age was saved, a unique spouse match identifies the other adult.
+  let ages = c?.claimantAge === undefined ? adults.map(a => a.age) : [c.claimantAge];
+  if (ages.length === 2 && ages[0] !== ages[1] && c?.coResidentSpouseAge !== undefined)
+    ages = ages.filter(age => age !== c.coResidentSpouseAge);
   const qualifies = (age: number) =>
     (c?.widowedDuringYear && age >= widowAge) || (c?.permanentlyDisabledUnableToWork && age >= disabilityAge);
   const eligible =

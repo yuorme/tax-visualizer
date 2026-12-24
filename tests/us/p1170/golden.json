@@ -32,6 +32,20 @@
     { "ages": [18, 64], "widow": false, "disabled": true, "paid": 3000, "rebate": 690 },
     { "ages": [64, 65], "widow": true, "disabled": false, "paid": 3000, "rebate": 690 }
   ],
+  "saved": [
+    { "ages": [56, 48], "spouse": 48, "widow": true, "disabled": false, "rebate": 770 },
+    { "ages": [48, 56], "spouse": 56, "widow": true, "disabled": false, "rebate": 0 },
+    { "ages": [56, 48], "spouse": 48, "widow": true, "disabled": null, "rebate": 770 },
+    { "ages": [48, 56], "spouse": 56, "widow": true, "disabled": null, "gap": "permanentlyDisabledUnableToWork" },
+    { "ages": [56, 48], "spouse": 48, "widow": true, "disabled": false, "owner": true, "rebate": 1155 },
+    { "ages": [48, 56], "spouse": 56, "widow": true, "disabled": false, "owner": true, "rebate": 0 },
+    { "ages": [17, 18], "spouse": 18, "widow": false, "disabled": null, "rebate": 0 },
+    { "ages": [18, 17], "spouse": 17, "widow": false, "disabled": null, "gap": "permanentlyDisabledUnableToWork" },
+    { "ages": [17, 18], "spouse": 18, "widow": false, "disabled": true, "rebate": 0 },
+    { "ages": [18, 17], "spouse": 17, "widow": false, "disabled": true, "rebate": 770 },
+    { "ages": [48, 48], "spouse": 48, "widow": true, "disabled": false, "rebate": 0 },
+    { "ages": [56, 48], "spouse": 47, "widow": true, "disabled": false, "gap": "claimantAge" }
+  ],
   "filed": [
     { "claimant": 49, "spouse": 50, "widow": true, "disabled": false, "rebate": 0 },
     { "claimant": 50, "spouse": 49, "widow": true, "disabled": false, "rebate": 460 },
