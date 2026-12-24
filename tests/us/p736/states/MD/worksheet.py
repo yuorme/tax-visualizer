@@ -48,6 +48,31 @@ def weights():
     return tuple(v / (6265347 * 75000) for v in (sum(bills.values()), city))
 
 
+def pension_local(total, pension, single):
+    """Resident average of the Form 502 line 28 tax added by the taxable pension (#1157), county then city.
+
+    Only for returns without a local earned income or poverty credit.
+    """
+    people = re.findall(r"^050,24,(\d+),Maryland,[^,]+,(\d+)", source("p4-sa-census-counties.txt"), re.M)
+    rates = source("p4-sa-md-withholding.txt").splitlines()[88:112]
+    before = max(0, total - pension)
+    assert single and 50000 < before and total < 150000
+    added = {}
+    for (code, n), line in zip(people, rates, strict=True):
+        bills = []
+        for taxable in (before, total):
+            if code == "003":  # The local table under $100,000 taxes the midpoint of each $50 row.
+                row = taxable // 50 * 50 + 25 if taxable < 100000 else taxable
+                bills.append(row * 0.027 + (row - 50000) * 0.0024)
+            elif code == "021":  # One rate on the whole amount
+                bills.append(taxable * 0.0296)
+            else:
+                bills.append(taxable * float(line.split()[-1].rstrip("%")) / 100)
+        added[code] = int(n) * (whole(bills[1]) - whole(bills[0])) / 6265347
+    city = added.pop("510")
+    return sum(added.values()), city
+
+
 def schedule(base, bands):
     return sum(max(0, base - start) * increase for start, increase in bands)
 
@@ -220,6 +245,12 @@ def compute(row, view, *, care=True, saver=True, claims=True, joint_std=None, ex
         else:
             county_tax = gross * overrides.get("countyEffectivePercentOfGross", county * 100) / 100
             city_tax = gross * overrides.get("cityEffectivePercentOfGross", city * 100) / 100
+            pension_base = min(taxable, sum(max(0, p - max(0, 40600 - b)) for p, b in zip(pensions, ss)))
+            if pension_base:
+                assert not local_eic and agi > 15960 + 5680 * (n + k - 1)
+                added = pension_local(taxable, pension_base, single)
+                county_tax += added[0] if "countyEffectivePercentOfGross" not in overrides else 0
+                city_tax += added[1] if "cityEffectivePercentOfGross" not in overrides else 0
         state = pre - nr - min(senior, pre - nr) - child - refund
         # No care fixture can win by itemizing. Both keep the same credit in both passes.
         award = 0

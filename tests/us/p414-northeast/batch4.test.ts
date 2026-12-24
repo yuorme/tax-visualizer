@@ -60,7 +60,7 @@ test("Northeast batch 4 pins every PA collector import and the exact reviewed-ch
   assert.deepEqual(changed, [
     [
       "data/us/2026/northeast/PA.yaml",
-      "2026 PTRR schedule and eligibility, Schedule SP qualifying relationships and Schedule DC eligibility and chart cap and https://github.com/yuorme/tax-visualizer/issues/858 (senior returns)",
+      "2026 PTRR schedule and eligibility, Schedule SP qualifying relationships and Schedule DC eligibility and chart cap and https://github.com/yuorme/tax-visualizer/issues/858 (senior returns) and https://github.com/yuorme/tax-visualizer/issues/1173 (PA-1000 widowed proration days-in-claim-year and Schedule B source)",
     ],
   ]);
   for (const kind of packetKinds) assert.ok(paths.has(`tests/us/p4-ne/packets/PA-${kind}.json`));

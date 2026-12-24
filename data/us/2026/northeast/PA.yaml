@@ -469,7 +469,7 @@ housingCredits:
       effective:
         from: 2026-01-01
         through: 2026-12-31
-      evidence: { sources: [p414-pa-ptrr-2026, p628-pa-1000, p414-pa-ptrr-law, p628-pa-taxpayer-relief-act], vintage: "2026 claim year; PA-1000 instructions; Taxpayer Relief Act as amended", basis: published, estimated: false }
+      evidence: { sources: [p414-pa-ptrr-2026, p628-pa-1000, p1173-pa-1000-schedule-b, p414-pa-ptrr-law, p628-pa-taxpayer-relief-act], vintage: "2026 claim year; PA-1000 instructions and Schedule B; Taxpayer Relief Act as amended", basis: published, estimated: false }
       filingStatuses:
         - single
         - head-of-household
@@ -482,6 +482,7 @@ housingCredits:
         widow-widower-minimum-age: { status: available, value: 50, unit: years, evidence: *claimant-age }
         disabled-minimum-age: { status: available, value: 18, unit: years, evidence: *claimant-age }
         claim-year: { status: available, value: 2026, unit: count, evidence: { sources: [p414-pa-ptrr-2026], vintage: "2026 claim year", basis: published, estimated: false } }
+        days-in-claim-year: { status: available, value: 365, unit: days, evidence: { sources: [p1173-pa-1000-schedule-b, p628-pa-taxpayer-relief-act], vintage: "2026 calendar year (365 days); PA-1000 Schedule B line 3", basis: published, estimated: false } }
         income-bands-through:
           - fields:
               income-through: { status: available, value: 8900, unit: USD/year, evidence: { sources: [p414-pa-ptrr-2026], vintage: "2026 claim year", basis: published, estimated: false } }
