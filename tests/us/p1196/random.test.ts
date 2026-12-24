@@ -53,10 +53,13 @@ const faults: [string, "store" | "paths" | "saves", string, string][] = [
   ],
   ["tidy a conflict", "store", "if (next.assumed.includes(careAge)) set", "set"],
   [
+    // The tab's save adds to the last one instead of replacing it.
     "revive cleared data on reload",
     "store",
-    "settle(forget(accept(state, next), isGone))",
-    "settle(accept(state, next))",
+    "({ snapshot, drafts }: State) => ({\n  device: JSON.stringify(snapshot),\n  tab: JSON.stringify({ snapshot, drafts }),",
+    "({ snapshot, drafts, session }: State) => ({\n  device: JSON.stringify(snapshot),\n" +
+      "  tab: JSON.stringify({ snapshot, drafts: { ...drafts, open: (globalThis.last = " +
+      "{ ...(session !== 'load' && globalThis.last), ...drafts.open }) } }),",
   ],
   ["accept a late reply", "store", "request.revision !== state.snapshot.revision || ", ""],
   [
@@ -75,6 +78,12 @@ const faults: [string, "store" | "paths" | "saves", string, string][] = [
     "if (false && sorted",
   ],
   ["rule 3: give out an id again", "store", "[tab?.snapshot, tab?.drafts, device]", "[tab?.snapshot, device]"],
+  [
+    "rule 3: keep the text of somebody who has gone",
+    "store",
+    "settle(forget(accept(state, next), isGone))",
+    "settle(accept(state, next))",
+  ],
   ["rule 3: keep the old bill's version", "store", "  next.bills = raise(next.bills, [state]);\n", ""],
   ["rule 4: an empty section says No", "paths", "if (name && !kept.has(name)", "if (name === '' && !kept.has(name)"],
   [

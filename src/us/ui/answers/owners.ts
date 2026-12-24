@@ -1,4 +1,4 @@
-import type { UsScenario } from "../../contracts/household.ts";
+import { comparisonBills, type UsScenario } from "../../contracts/household.ts";
 import type { Jurisdiction } from "../../contracts/values.ts";
 import { at, type Field, holdsRows, keysOf } from "./paths.ts";
 
@@ -55,6 +55,8 @@ const paHousing = "qualifyingRentPaid qualifyingPropertyTaxPaid landlordPaidTaxO
 /** Answers about the housing payment that end with it. */
 export const housingAnswers = [
   homeBill,
+  ...comparisonBills.map(({ key }) => key),
+  ...Object.keys(billAmounts),
   ...homeBillAmounts,
   ...homeBillFacts,
   ...fields(`

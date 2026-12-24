@@ -1,12 +1,6 @@
 import { z } from "zod";
 import { restoreUsScenario } from "../../../ui/country/us-scenario.ts";
-import {
-  changeHome,
-  comparisonBills,
-  newCareDaysProblem,
-  retainKansasReceipt,
-  type UsScenario,
-} from "../../contracts/household.ts";
+import { changeHome, newCareDaysProblem, retainKansasReceipt, type UsScenario } from "../../contracts/household.ts";
 import type { Jurisdiction } from "../../contracts/values.ts";
 import * as owners from "./owners.ts";
 import { care, type GroupId, groupOf, homeBill, personOf, within } from "./owners.ts";
@@ -91,13 +85,7 @@ function highestId(household: UsScenario) {
   return Math.max(0, ...Array.from(found, match => Number(match[1])));
 }
 
-/** Every answer that ends when the housing does. */
-const housingAnswers = [
-  ...comparisonBills.map(({ key }) => key),
-  ...Object.keys(owners.billAmounts),
-  ...owners.housingAnswers,
-];
-const billStates = (home: Jurisdiction) => housingAnswers.flatMap(field => owners.billState(field, home) ?? []);
+const billStates = (home: Jurisdiction) => owners.housingAnswers.flatMap(field => owners.billState(field, home) ?? []);
 /** New versions, which the boxes of the old bills can't reach. */
 const raise = (bills: Snapshot["bills"], states: readonly string[]) =>
   Object.fromEntries([...Object.entries(bills), ...states.map(state => [state, (bills[state] ?? 0) + 1])]);
@@ -378,11 +366,11 @@ function move(state: State, to: Jurisdiction): State {
 function setTenure(state: State, tenure: UsScenario["tenure"]): State {
   const isNew = state.snapshot.household.tenure !== tenure;
   const isGone = (field: Field) =>
-    field === "tenure" || (isNew && housingAnswers.some(answer => within(field, answer)));
+    field === "tenure" || (isNew && owners.housingAnswers.some(answer => within(field, answer)));
   return change(state, isGone, next => {
     if (!isNew) return;
     retainKansasReceipt(next.household);
-    for (const field of housingAnswers) drop(next, field);
+    for (const field of owners.housingAnswers) drop(next, field);
     next.household.tenure = tenure;
     next.bills = raise(next.bills, billStates(next.household.home));
   });
