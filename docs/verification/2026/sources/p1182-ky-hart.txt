@@ -1,0 +1,13 @@
+Title: Hart County occupational license tax §3(5)
+URL: https://web.sos.ky.gov/occupationaltaxes/74-1256.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: f630c088cb04d592d25c7a0c1f3298220a73a9cb9b70e4129eb6de148b98520c
+Publication date modified: 2023-08-31
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Supplemental reading of the scanned page, original hash above.
+§3(5) limits the annual charge for each worker to $10,000.

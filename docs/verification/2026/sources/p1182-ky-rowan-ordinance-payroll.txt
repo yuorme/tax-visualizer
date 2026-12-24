@@ -1,0 +1,13 @@
+Title: Kentucky · Rowan ordinance occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/146-679.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: a1a2c8fa8d882ada26c55e1073ebd55ae2ea54356cf3ee0eb9d63eaf6c665641
+Publication date modified: 2017-01-23
+PDF pages: 6 of 17
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 17 ---
+
+Reading of the scanned source, pages 6.
+The amendment raises the tax from 1% to 1.5% on wages for work anywhere in the county.

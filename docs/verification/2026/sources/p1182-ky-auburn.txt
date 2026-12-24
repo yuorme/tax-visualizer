@@ -1,0 +1,13 @@
+Title: Auburn occupational license tax §3(2)(a)
+URL: https://web.sos.ky.gov/occupationaltaxes/10-22.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 4685631af1ef12a5e3d801864e33db7adb4c6a7c764d573132c900ddc4b0dbe2
+Publication date modified: 2012-11-30
+PDF pages: 4 of 12
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 12 ---
+
+Supplemental reading of the scanned page, original hash above.
+§3(2)(a) limits the annual charge for each worker to $5,000.

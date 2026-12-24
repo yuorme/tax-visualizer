@@ -1,0 +1,7 @@
+Title: Augusta occupational tax
+URL: https://codelibrary.amlegal.com/codes/augusta/latest/augusta_ky/0-0-0-9001
+Fetched: 2026-12-24
+Capture: official text checked in the web reader. fetch-source returned HTTP 403. No binary hash available.
+================================================================================
+
+§110.03(A)(1) and (3) charge 1.30% on all wages, with no maximum. The $900 limit is for net profits alone.

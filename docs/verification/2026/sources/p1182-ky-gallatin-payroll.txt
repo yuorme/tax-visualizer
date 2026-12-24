@@ -1,0 +1,13 @@
+Title: Kentucky · Gallatin occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/66-189.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 60bb57312a6d182b62f809c93d1fd9d9e244ea2ccac82af7ce9aa79d3dba4827
+Publication date modified: 2012-12-05
+PDF pages: 1 of 4
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 4 ---
+
+Reading of the scanned source, pages 1.
+The amended §3 reaches all gross compensation for work in the county at 1% from 2012.

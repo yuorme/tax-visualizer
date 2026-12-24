@@ -1,0 +1,12 @@
+Title: Kentucky · Whitley County Ordinance 2024-01
+URL: https://thenewsjournal.net/legal-notices-for-1-24-2024/
+Fetched: 2026-12-24
+SHA-256 of the original: 413a947d91eda343a4b036d9f2ce27c41ece5918be4db0122cdd99832bcd0abd
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Whitley County Ordinance 2024-01, sections 1.1 and 1.4 (selected provisions)
+
+1.1 From July 1, 2024, through June 30, 2028, Whitley County shall have the sole right and duty to collect the occupational license tax from all taxpayers in Whitley County pursuant to Whitley County Ordinance No. 2005-08.
+
+1.4 Out of the escrow account for the periods of July 1, 2024, through June 30, 2028, Whitley County shall pay to Corbin 75% of all occupational license taxes collected for those periods from taxpayers in Corbin. Payments shall be made on a quarterly basis within 30 days after the end of each calendar quarter.

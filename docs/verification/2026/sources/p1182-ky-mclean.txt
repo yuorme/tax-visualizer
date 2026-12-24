@@ -1,0 +1,13 @@
+Title: McLean County occupational license tax §220.03(F)
+URL: https://web.sos.ky.gov/occupationaltaxes/113-1057.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 42975ef38c365168a4608d3e1f5c5b0f555a23f80651478032aba59065a1ff9d
+Publication date modified: 2021-04-30
+PDF pages: 7 of 15
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 7 of 15 ---
+
+Supplemental reading of the scanned page, original hash above.
+§220.03(F) limits the annual charge for each worker to $750.

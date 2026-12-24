@@ -1,0 +1,13 @@
+Title: Carroll County occupational license tax §3
+URL: https://web.sos.ky.gov/occupationaltaxes/33-1203.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: fee236ea1d11d0eefe2e311b343e670cc1bc26ff40684b40cf8337b7b26eb8ff
+Publication date modified: 2024-03-08
+PDF pages: 6 of 17
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 17 ---
+
+Supplemental reading of the scanned page, original hash above.
+Section 3 sets a $250,000 annual fee maximum. The old $5,000 exemption was removed.

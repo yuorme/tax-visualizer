@@ -20,6 +20,7 @@ import { priceNmExposure } from "../west/new-mexico.ts";
 import { combineEvidence, trackCreditMap, trackEvidence } from "./evidence.ts";
 import { hasForm2441Lines } from "./form-2441-match.ts";
 import { newYorkLocal } from "./regions/ne/new-york-local.ts";
+import { oregonLocal } from "./regions/w/oregon-local.ts";
 import { stateCreditJurisdictions, stateCreditRegistry } from "./registry.ts";
 import { bindSelectedUnits, type SelectedUnitInput } from "./selected-units.ts";
 import { CoverageError, dataRefundability, federalLines, propertyTaxAfterRelief, unmodelled } from "./shared.ts";
@@ -410,12 +411,17 @@ export function createStateCreditCalculator(
         input.schedule.taxBeforeCredits - usedNonrefundable - refundableIncomeTaxCredits;
       if (input.data.jurisdiction === "US-NY")
         Object.assign(returnLines, newYorkLocal(input, [...nonrefundableCredits, ...refundableCredits]));
+      const orLocal = input.data.jurisdiction === "US-OR" ? oregonLocal(input) : undefined;
+      if (orLocal) Object.assign(returnLines, orLocal.lines);
       return {
         unitId: input.base.unitId,
         taxBeforeCredits: input.schedule.taxBeforeCredits,
         nonrefundableCredits,
         refundableCredits,
         netIncomeTax: input.schedule.taxBeforeCredits - usedNonrefundable - usedRefundable,
+        ...(orLocal && {
+          localEstimates: { "county-income": { assumption: orLocal.assumption, evidence: orLocal.evidence } },
+        }),
         returnLines,
       };
     });
