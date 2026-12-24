@@ -31,22 +31,55 @@ def whole(value):
     return floor(value + .5)
 
 
+# IT-2105-I pp. 8 and 10: (over, base tax, rate), then fixed credit, first band end and rate-reduction base.
+NYC = {SINGLE: ([(0, 0, .03078), (12_000, 369, .03762), (25_000, 858, .03819), (50_000, 1_813, .03876)], 63, 21),
+       JOINT: ([(0, 0, .03078), (21_600, 665, .03762), (45_000, 1_545, .03819), (90_000, 3_264, .03876)], 125, 37),
+       HEAD: ([(0, 0, .03078), (14_400, 443, .03762), (30_000, 1_030, .03819), (60_000, 2_176, .03876)], 63, 25)}
+# IT-270-I federal AGI thresholds for one and two dependents.
+ELIMINATION = {JOINT: (37_765, 47_580), HEAD: (32_339, 37_801)}
+
+
 @cache
-def city_rate():
+def residents():
     lines = (SOURCES / "p4-ne-ny-population-2025.txt").read_text().splitlines()
     population = {r["NAME"]: int(r["POPESTIMATE2025"]) for r in csv.DictReader(lines[5:])}
     counties = [name for name in population if name.endswith(" County")]
     assert len(counties) == 62 and sum(population[c] for c in counties) == population["New York"]
     assert sum(population[name + " County"] for name in ("Bronx", "Kings", "New York", "Queens",
                                                         "Richmond")) == population["New York city"]
-    # IT-2105-I pp. 8-10. NYC's two school credits already reduce the benchmark.
-    gross = 75_000
-    taxable = gross - 1_672 - STANDARD[SINGLE]
-    nys = whole(586 + .054 * (taxable - 13_900))
-    nyc = whole(1_813 + .03876 * (taxable - 50_000)) - 63 - whole(21 + .00228 * (taxable - 12_000))
-    yonkers = whole(.1675 * nys)
-    return (population["New York city"] * nyc + population["Yonkers city"] * yonkers) / (
-        population["New York"] * gross)
+    return tuple(population[k] for k in ("New York city", "Yonkers city", "New York"))
+
+
+def city_eic(nyagi, eic):
+    # IT-215-I Worksheet C. The rate falls .002% per dollar on each ramp, at four decimals.
+    for top, rate, over in ((5_000, 3_000, 0), (7_500, 3_000, 4_999), (15_000, 2_500, 0), (17_500, 2_500, 14_999),
+                            (20_000, 2_000, 0), (22_500, 2_000, 19_999), (40_000, 1_500, 0), (42_500, 1_500, 39_999),
+                            (float("inf"), 1_000, 0)):
+        if nyagi < top:
+            return whole(eic * (rate - (whole((nyagi - over) / 5) if over else 0)) / 10_000)
+
+
+def city_bills(status, people, kids, agi, nyagi, taxable, state, eic):
+    """NYC tax less credits (IT-201 lines 47-54, 69-70a) and the Yonkers surcharge (line 55)."""
+    brackets, fixed, base = NYC[status]
+    over, tax, rate = [b for b in brackets if taxable > b[0]][-1] if taxable else brackets[0]
+    tax = whole(tax + rate * (taxable - over))
+    if status == SINGLE:
+        household = 15 if agi <= 10_000 else 10 if agi <= 12_500 else 0
+    else:
+        household = people * next((a for top, a in ((15_000, 30), (17_500, 25), (20_000, 15), (22_500, 10))
+                                   if agi <= top), 0)
+    line54 = max(0, tax - household)
+    earned = city_eic(nyagi, eic)
+    eliminated = 0
+    if kids:
+        left = max(0, 5_000 - max(0, agi - ELIMINATION[status][kids - 1]))
+        eliminated = whole(max(0, line54 - earned) * left / 5_000)
+    first = brackets[1][0]
+    reduction = whole(.00171 * taxable) if taxable <= first else base + whole(.00228 * (taxable - first))
+    assert taxable <= 500_000
+    school = (fixed if agi <= 250_000 else 0) + reduction
+    return line54 - earned - eliminated - school, whole(.1675 * max(0, state)), line54
 
 
 @cache
@@ -159,7 +192,7 @@ def calculate(row, quantities, cells):
     disability = sum(min(.005 * g / 52, .60) * 52 for g, *_ in workers)
     overrides = row.get("homeOverrides", {})
     county = gross * overrides.get("countyEffectivePercentOfGross", 0) / 100
-    city = gross * overrides.get("cityEffectivePercentOfGross", 100 * city_rate()) / 100
+    percent = overrides.get("cityEffectivePercentOfGross")
     medical = row["medical"] + sum(p - h for _, p, h, _ in workers)
     assert all(g == 0 or g / 52 > 120 for g, *_ in workers)
     pension = [a.get("annualQualifyingPension", 0) for a in adults]
@@ -232,7 +265,18 @@ def calculate(row, quantities, cells):
         refunds = earned + child + care
         return dict(net=max(0, tax - household) - refunds,
                     filed=max(0, filed - household) - refunds, earned=earned,
-                    refund=refunds, deduction=deduction, applied=min(tax, household))
+                    refund=refunds, deduction=deduction, applied=min(tax, household), taxable=taxable)
+
+    def city(state):
+        # Each return's own IT-201 line 38 and line 46 less refundable state credits, at the same rates
+        # as the app's estimated schedule. Neither city taxes anyone else, so weight by residents.
+        if percent is not None:
+            return gross * percent / 100, 0, gross * percent / 100
+        nyc, yonkers, line54 = city_bills(status, len(adults) + len(kids), len(kids), agi, nyagi, state["taxable"],
+                                  state["net"], eic)
+        here, there, everyone = residents()
+        return ((max(0, nyc) * here + yonkers * there) / everyone, max(0, -nyc) * here / everyone,
+                (line54 * here + yonkers * there) / everyone)
 
     # Topic 424 keeps deferrals in FICA wages. Form 8880 lines 6-12.
     fica = [g - h for g, _, h, _ in workers]
@@ -250,6 +294,8 @@ def calculate(row, quantities, cells):
     # define the PE input. Recompute the resident tax at that *same* payment.
     prelim = liability(0)
     ordinary = prelim["net"] + prelim["refund"]
+    # A New York City refund does not reduce the local payment on Schedule A.
+    local_payment = county + city(prelim)[2]
 
     def us(remitted, qualifying=expenses):
         return federal(status, agi, sum(wages), [a["age"] for a in adults], len(kids), qualifying, eic,
@@ -262,18 +308,23 @@ def calculate(row, quantities, cells):
         "state_gasoline": quantities["gallons"] * (.08 + .158 + .0005 + .1375 / 42),
         "ny-paid-family-leave": pfl, "ny-disability": disability, "ny-ui": 0,
         "county-income": 0, "city-income": 0, "local-refund": 0,
-        "default-county-income": county, "default-city-income": city, "default-local-refund": 0,
-        "default-local-payment": city + county,
+        "default-county-income": county,
+        "default-local-payment": local_payment,
         "ny-household": prelim["applied"], "ny-earned-income": prelim["earned"],
         "ny-empire-child": child, "ny-dependent-care-2026": care, "nyc-dependent-care-inventory": 0,
         "state-refund": prelim["refund"], "federal-eic": eic, "ny-agi": nyagi, "federal-agi": agi,
     }
-    for prefix, local in (("", 0), ("default-", city + county)):
-        candidate = ordinary + local + pfl + disability
+    for prefix, remitted in (("", 0), ("default-", local_payment)):
+        candidate = ordinary + remitted + pfl + disability
         include = candidate >= cells["sales"] and us(candidate)["salt"] > 0
         payment = ordinary + (pfl + disability if include else 0)
-        paid = payment + local
+        paid = payment + remitted
         carried = liability(paid)
+
+        def local(state):
+            charge, refund, _ = city(state) if prefix else (0, 0, 0)
+            return charge - refund + (county if prefix else 0)
+
         final = liability(paid, CURRENT)
         result.update({prefix + "state-payment": payment, prefix + "state-income": final["filed"],
                        prefix + "carried-income": carried["net"], prefix + "ny-deduction": carried["deduction"],
@@ -281,7 +332,12 @@ def calculate(row, quantities, cells):
         fed = us(paid)
         result.update({prefix + field: value for field, value in fed.items()})
         direct = (cells["property"] + cells["sales"] + cells["federal_gasoline"] + result["state_gasoline"]
-                  + ss + medicare + extra + local)
+                  + ss + medicare + extra)
+        direct += local(carried)
+        if prefix:
+            result["default-city-income"], result["default-local-refund"], _ = city(carried)
+            if result["default-local-refund"]:  # PE has no NYC refund in the Albany return.
+                result["review-nyc-refund"] = result["default-local-refund"]
         signed = direct + pfl + disability + fed["federal-income"] + final["filed"]
         result[prefix + "signed"] = signed
         result[prefix + "carried-signed"] = signed + carried["filed"] - final["filed"]
@@ -290,19 +346,24 @@ def calculate(row, quantities, cells):
 
         if care:
             # Holding the federal claim fixed versus losing qualifying expenses on both forms.
-            result[prefix + "no-ny-care"] = signed + care
-            result[prefix + "no-care"] = signed + care + us(paid, 0)["federal-income"] - fed["federal-income"]
+            # A smaller NY refundable credit also raises the Yonkers surcharge.
+            def denied(lost):
+                return signed + lost + local(dict(carried, net=carried["net"] + lost)) - local(carried)
+
+            result[prefix + "no-ny-care"] = denied(care)
+            result[prefix + "no-care"] = denied(care) + us(paid, 0)["federal-income"] - fed["federal-income"]
             if joint:
                 # Either bill alone clears the two-person cap only if it reaches 6,000.
                 for cost in care_bills.values():
                     one = min(cost, 6_000)
-                    result[prefix + "only-" + str(cost)] = (signed + care - whole(one * rate / 10_000)
+                    result[prefix + "only-" + str(cost)] = (denied(care - whole(one * rate / 10_000))
                                                              + us(paid, one)["federal-income"] - fed["federal-income"])
         # Keep the same gross wages. Rerun the deduction for a smaller worker remittance.
         for label, removed in (("no-db", disability), ("no-pfl", pfl), ("neither", pfl + disability)):
             revised = paid - (removed if include else 0)
-            result[prefix + label] = (direct + pfl + disability - removed + us(revised)["federal-income"]
-                                      + liability(revised)["filed"])
+            changed = liability(revised)
+            result[prefix + label] = (direct - local(carried) + local(changed) + pfl + disability - removed
+                                      + us(revised)["federal-income"] + changed["filed"])
             if row["charity"]:
                 result[prefix + "paid-" + label] = result[prefix + label] + removed
         if joint and row["charity"]:
@@ -311,11 +372,12 @@ def calculate(row, quantities, cells):
                 tag = prefix + "limit-" + str(limit) + "-"
                 fixed = liability(paid, limit)
                 first = liability(0, limit)
-                new_paid = first["net"] + first["refund"] + pfl + disability + local
+                new_local = county + city(first)[2] if prefix else 0
+                new_paid = first["net"] + first["refund"] + pfl + disability + new_local
                 changed = liability(new_paid, limit)
                 result.update({tag + "fixed": fixed["net"], tag + "deduction": fixed["deduction"],
                                tag + "payment": new_paid, tag + "net": changed["net"],
-                               tag + "federal": us(new_paid)["federal-income"]})
+                               tag + "local": local(changed), tag + "federal": us(new_paid)["federal-income"]})
             if prefix and not owner:
                 result["review-ny-it196"] = final["filed"]
     return result

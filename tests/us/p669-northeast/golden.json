@@ -15,7 +15,7 @@
   "nycPhaseout": [[20000, 1210], [29801, 46], [29997, 1], [29998, 0], [29999, 0]],
   "nyDistinctAgi": { "federal": 50000, "state": 80000, "award": 1163 },
   "nyReleasedChild": { "state": 1575, "city": 0 },
-  "nyIncapableSpouse": { "federal": 0, "state": 525, "netTax": -5796.43 },
+  "nyIncapableSpouse": { "federal": 0, "state": 525, "netTax": -6352.78 },
   "meFiledAdult": { "agi": 20000, "net": 4000, "basis": 3000, "maximum": 118 },
   "meLargeBill": { "federal": 12, "regular": 9166, "possibleQuality": 10834, "minimum": 3, "maximum": 6 },
   "NJ": [

@@ -138,6 +138,9 @@ export interface JurisdictionInputs {
   northeastClaimBound?: "common" | "minimum" | "maximum";
   paExcludeLocalPension?: boolean;
   northeastBenefitBound?: "low" | "high";
+  /** IT-201 pension comparison, including the common return and interior whole-dollar subtractions. */
+  nyPensionTrial?: true;
+  nyTrialSubtraction?: number;
   northeastPensionBound?: "taxable" | "exempt";
   /** Schedule 1S class by recipient. */
   mainePensions?: readonly ("ordinary" | "ineligible" | "military")[];
@@ -273,6 +276,8 @@ export type StateBaseInput = StateContext &
 
 /** A state can split a federal joint unit into state return units. P6b and P6c run for each returned unit. */
 export interface StateTaxBase {
+  /** Filed NY comparison already included the local credits for this base. */
+  nyRetirementCompared?: true;
   unitId: string;
   adultIds: readonly string[];
   filingStatus: StateFilingStatus;

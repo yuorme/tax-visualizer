@@ -332,6 +332,16 @@ def statewide_inputs(inputs, worksheet):
             amounts.append(fee)
             row = dict(row, localServicesTax=fee)
             local = paid
+        elif row["state"] == "NY":
+            # NY itemizers deduct the city tax of the preliminary return. The final return's charge can
+            # differ (#1180). The state payment must stay the aligned one, so nothing moves between them.
+            if (row["localPayment"] != 0 or row["incomeTaxPayment"] is None or
+                    not abs(row["incomeTaxPayment"] - state_paid) < .0001):
+                raise ValueError(f"Invalid state payment at {key}")
+            if not abs(row.get("statewidePayment", math.inf) - (state_paid + paid)) < .0001:
+                raise ValueError(f"Invalid preliminary payment at {key}")
+            row = dict(row, localCharge=local)
+            local = paid
         elif row["state"] == "OR" and sheet.get("default-local-payment"):
             if paid < local:
                 raise ValueError(f"Invalid Oregon payment split at {key}")
