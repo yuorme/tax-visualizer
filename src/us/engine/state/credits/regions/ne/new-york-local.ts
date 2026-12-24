@@ -7,7 +7,7 @@ import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import type { ScoredElection } from "../../../../household/elections.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
-import { missingNyPayments } from "../../../northeast.ts";
+import { missingNyPayments, unresolvedPension } from "../../../northeast.ts";
 import { calculateStateSchedule } from "../../../schedules/index.ts";
 import { amount, CoverageError, claimedDependents, federalLines, group, number, upperRow } from "../../shared.ts";
 import type { CreditInput } from "../../types.ts";
@@ -138,6 +138,8 @@ export function newYorkLocal(input: CreditInput, credits: readonly AppliedCredit
   // Filed base trials compare NY liability alone. Household trials always pass
   // an explicit school election and already include the local payment in their score.
   const { nyFixedCredit }: SchoolFacts = facts;
+  if (nyFixedCredit === undefined && unresolvedPension(filingUnit, facts, "nyPension"))
+    throw new CoverageError("nyPension", "Classify each pension for New York local retirement tax (#696)");
   if (
     facts.northeastClaimBound &&
     nyFixedCredit === undefined &&

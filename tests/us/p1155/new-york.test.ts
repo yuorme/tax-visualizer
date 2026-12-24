@@ -338,3 +338,39 @@ test("Filed timing cannot ignore the NYC rate reduction cliff when state tax is 
   };
   assert.equal(unwrap(calculateStateBase(x))[0].taxableIncome, golden.filedTiming[0]);
 });
+
+test("Filed NY returns withhold unclassified pensions even when both state taxes match", () => {
+  for (const age of [59, 60, 70]) {
+    const x = filed(508001, 508000, age);
+    const adult = x.filingUnit.adults[0];
+    adult.nyPension = "unclassified";
+    const missing = calculateStateBase(x);
+    assert.equal(missing.status, "incomplete");
+    assert.equal(missing.gaps[0].path, "nyPension");
+    delete adult.nyPension;
+    assert.equal(calculateStateBase(x).status, "incomplete");
+    adult.nyPension = "unclassified";
+    x.jurisdictionInputs.cityEffectivePercentOfGross = {
+      status: "available",
+      origin: "User-entered",
+      unit: "percent",
+      value: 0,
+      estimated: false,
+    };
+    assert.equal(calculateStateBase(x).status, "complete");
+  }
+});
+
+test("Standalone NY credits also require a pension class with a supplied taxable base", () => {
+  const x = filed(508001, 508000, 59);
+  const adult = x.filingUnit.adults[0];
+  adult.nyPension = "ineligible";
+  adult.nyDisabilityPay = 0;
+  const [base] = unwrap(calculateStateBase(x));
+  const schedule = unwrap(calculateStateSchedule({ ...x, base }));
+  const price = createStateCreditCalculator({ federalData: year.federal });
+  adult.nyPension = "unclassified";
+  assert.equal(price({ ...x, base, schedule }).status, "incomplete");
+  delete adult.nyPension;
+  assert.equal(price({ ...x, base, schedule }).status, "incomplete");
+});
