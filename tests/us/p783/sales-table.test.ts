@@ -169,7 +169,7 @@ test("a spouse's negative Box 5 offsets the other spouse's benefits on a joint r
   assert.equal(resolve(s, data).annualTaxableSpending.status, "missing");
 });
 
-test("NJ uses the elected return's taxable ANCHOR recovery and shares the corrected spending", () => {
+test("NJ taxes the ANCHOR recovery federally without adding it to shared spending", () => {
   const s = scenario([44000]);
   s.home = "US-NJ";
   const adult = s.filingUnit.adults[0];
@@ -189,7 +189,7 @@ test("NJ uses the elected return's taxable ANCHOR recovery and shares the correc
   assert.equal(nj.tax.netYearlyTax?.toFixed(2), golden.newJerseyRecovery.total);
   assert.equal(homeEstimate(s).sales, golden.newJerseyRecovery.sales);
   const destination = results.find(j => j.jurisdiction === "US-IN");
-  assert.equal(destination?.tax.lines.find(line => line.id === "sales")?.amount?.toFixed(2), "789.74");
+  assert.equal(destination?.tax.lines.find(line => line.id === "sales")?.amount?.toFixed(2), "732.73");
   s.household.annualMortgageInterest = 0;
   assert.equal(homeEstimate(s).sales, 693.48);
 });
@@ -260,7 +260,7 @@ test("an omitted Box 5 can hide a material prior-year repayment even with spendi
   assert.equal(calculate(s, candidate(), data.federal).adjustedGrossIncome, 22000);
 });
 
-test("NJ asks for spending when each proxy recovery selects the other cell", () => {
+test("NJ uses the unrecovered row even when the two proxy recoveries would select opposite cells", () => {
   const s = scenario([18800]);
   s.home = "US-NJ";
   const adult = s.filingUnit.adults[0];
@@ -269,8 +269,9 @@ test("NJ asks for spending when each proxy recovery selects the other cell", () 
   adult.socialSecurityBenefits = { gross: 600, taxable: 0, nontaxable: 600 };
   s.household.annualMortgageInterest = 17000;
   s.homeOverrides = { home: s.home, year: s.year, annualPropertyBill: 40800, propertyReliefAlreadyIncluded: false };
-  const missing = homeReturn(s).quantities.annualTaxableSpending;
-  assert.ok(missing.status === "missing" && missing.reason.includes("#789"));
+  const estimate = homeEstimate(s);
+  assert.equal(estimate.spending, golden.newJerseyCycle[0].cell / 0.0663);
+  assert.equal(estimate.total, "41605.21");
   for (const expected of golden.newJerseyCycle) {
     s.household.annualTaxableSpending = expected.cell / 0.0663;
     const { incomeTax } = homeReturn(s).results[0];
