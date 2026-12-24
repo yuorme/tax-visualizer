@@ -686,6 +686,32 @@ const cases = {
       }
     await page.setViewportSize(size);
   },
+  async "boxes that a late reply brings are locked too"(t) {
+    const { page, box, wage, open, enter, settled } = t;
+    const [start, view] = groups["a New Hampshire parcel"].start;
+    await open(household("US-VT", single, [adult(1, 40, 20000)], [], { tenure: "owner" }), view);
+    await page.evaluate(() => {
+      const send = Worker.prototype.postMessage;
+      window.held = [];
+      Worker.prototype.postMessage = function (...args) {
+        window.held.push(() => send.apply(this, args));
+      };
+      window.calculate = () => {
+        Worker.prototype.postMessage = send;
+        for (const run of window.held) run();
+      };
+    });
+    await page.selectOption("#us-home", start.home);
+    await enter(wage("wages-1"), "2,30");
+    assert.equal(await box("nhDp8Town").count(), 0);
+    await page.evaluate(() => window.calculate());
+    await settled();
+    assert.ok(await box("nhDp8Town").isDisabled(), "New Hampshire's town list came with the reply");
+    assert.deepEqual(
+      (await t.enabled()).filter(name => !name.startsWith("us-wages-1")),
+      [],
+    );
+  },
   async "Copy shares the last finished household and says so"(t) {
     const { page, wage, open, enter, undo } = t;
     await open(nevada, on("Household"));

@@ -13,7 +13,6 @@ export interface Unfinished {
   view: TopicView;
   /** Controls edited since the household was accepted, latest last. */
   edits: string[];
-  groups: string[];
   /** Text that was being typed and hadn't been left. */
   typed?: { id: string; text: string };
 }

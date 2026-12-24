@@ -186,10 +186,7 @@ export function wageEditor(
       const next = structuredClone(from);
       const read = topics.read({ ...next, filingUnit: readFilingUnit(next, entries, retired) });
       const problem = careAgeProblem(read.filingUnit);
-      if (problem) {
-        guard.include([], [`care:${problem.personId}`]);
-        throw new Error(problem.message);
-      }
+      if (problem) throw new Error(problem);
       const highest = Math.max(retired ?? 0, removePeople(base, read));
       const seeded = controls.map(el => el.name).filter(key => defaults.has(key));
       if (topics.defaultTenure) seeded.push("tenure");
@@ -235,7 +232,6 @@ export function wageEditor(
   function hold(invalid: HTMLElement | null) {
     const edited = edits.flatMap(id => document.getElementById(id) ?? []);
     const marked = invalid ? [...edited, invalid] : edited;
-    guard.include(marked);
     const at = invalid ?? edited.at(-1);
     const placeError = () => {
       if (at?.isConnected && at instanceof HTMLFormElement) at.append(errorMessage);
@@ -244,7 +240,7 @@ export function wageEditor(
       return errorMessage;
     };
     if (invalid) invalid.setAttribute("aria-describedby", errorMessage.id);
-    const care = guard.groups.find(group => group.startsWith("care:"));
+    const care = guard.unfinished(marked).find(group => group.startsWith("care:"));
     const shown = !care || topicBox(care);
     guard.hold({
       ...describe(edited[0] ?? invalid),
@@ -365,7 +361,6 @@ export function wageEditor(
       topics: topics.edits,
       view: topics.view,
       edits,
-      groups: [...guard.groups],
       typed: open,
     });
   }
@@ -384,7 +379,6 @@ export function wageEditor(
       showForm();
     }
     ({ edits, typed } = work);
-    guard.include([], work.groups);
     if (work.entries.length || work.topics) update();
     retype();
   }

@@ -324,16 +324,13 @@ export function applyCareDrafts(unit: FilingUnit, rows: readonly CareDraftRow[],
   );
 }
 
-/** The first care person whose age during care no longer fits their year-end age. Only the visitor may change either. */
+/** What to ask when a care person's age during care no longer fits their year-end age. Only the visitor may change either. */
 export function careAgeProblem(unit: FilingUnit) {
   for (const { personId, ageAtCare } of unit.dependentCare?.persons ?? []) {
     const age = memberById(unit, personId)?.member.age;
     if (age === undefined || ageAtCare === age || ageAtCare === age - 1) continue;
     const name = carePersonLabel(unit, personId);
-    return {
-      personId,
-      message: `${name}’s age during care is ${ageAtCare}, which doesn’t fit age ${age} at year end. Change either one.`,
-    };
+    return `${name}’s age during care is ${ageAtCare}, which doesn’t fit age ${age} at year end. Change either one.`;
   }
 }
 

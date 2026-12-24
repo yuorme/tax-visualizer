@@ -45,9 +45,6 @@ export function editGuard(roots: readonly HTMLElement[], undo: () => void, show:
 
   return {
     sweep,
-    get groups(): readonly string[] {
-      return [...open];
-    },
     /** Everything unlocks. Call it before drawing the accepted household. */
     release() {
       open = new Set();
@@ -56,9 +53,10 @@ export function editGuard(roots: readonly HTMLElement[], undo: () => void, show:
       bar.remove();
       sweep();
     },
-    /** Add the groups of these controls to the open one. */
-    include(controls: Iterable<Element>, more: Iterable<string> = []) {
-      open = new Set([...open, ...more, ...[...controls].flatMap(groupsOf)]);
+    /** These controls are what is unfinished. Returns their groups, which stay open. */
+    unfinished(controls: readonly Element[]) {
+      open = new Set(controls.flatMap(groupsOf));
+      return [...open];
     },
     hold(options: {
       name: string;

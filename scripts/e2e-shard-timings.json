@@ -4,6 +4,7 @@
   "tests/us/p1165/finish-boxes.mjs": 85,
   "tests/us/p1165/random-edits.mjs": 35,
   "tests/us/p1165/random-mouse.mjs": 35,
+  "tests/us/p1177/guard.mjs": 75,
   "tests/us/p2/legacy-link.mjs": 1.5,
   "tests/us/p826/editor.mjs": 122,
   "tests/us/p838/editor.mjs": 27.8,

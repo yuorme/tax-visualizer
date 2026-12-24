@@ -734,7 +734,7 @@ test("dependent care validation, filing-unit synchronization (including MFJ->Sin
   age8.dependents[0].age = 8;
   syncDependentCareWithFilingUnit(prevUnit, age8);
   assert.equal(age8.dependentCare?.persons[0].ageAtCare, 4);
-  assert.match(careAgeProblem(age8)?.message ?? "", /age during care is 4, which doesn’t fit age 8/);
+  assert.match(careAgeProblem(age8) ?? "", /age during care is 4, which doesn’t fit age 8/);
 
   // MFJ -> Single / HoH drops adult-1 (as well as adult-2) from both saved dependentCare.persons and carePending drafts.
   const mfjWithSpouse = structuredClone(s.filingUnit);
