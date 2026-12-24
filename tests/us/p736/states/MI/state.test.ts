@@ -64,7 +64,7 @@ const edited: Record<string, Record<State, (number | null)[]>> = {
     MN: [17147.3376, 12630.7236, 20031.4711, 16455.857],
   },
   "home-value": { MI: [18290.9988, null, 19933.7741, null], MN: [18121.3653, null, 19451.7618, null] },
-  "mortgage-interest": { MI: [14522.2466, null, 17315.0219, null], MN: [15825.8221, null, 17974.2187, null] },
+  "mortgage-interest": { MI: [14432.2466, null, 17315.0219, null], MN: [15825.8221, null, 17974.2187, null] },
   "property-bill": { MI: [16710.4085, null, 20253.1837, null], MN: [19068.208, null, 20398.6046, null] },
   "property-bill-before-relief": { MI: [16710.4085, null, 20253.1837, null], MN: [19068.208, null, 20398.6046, null] },
   "driving-distance": {

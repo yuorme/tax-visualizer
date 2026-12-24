@@ -190,7 +190,7 @@ function editedTotal(s: UsScenario, edit: string) {
   const gifts = edit === "charitable-gifts" ? 8000 : 0;
   const other = mortgage + Math.max(0, expenses - 0.075 * agi) + Math.max(0, gifts - 0.005 * agi);
   const saver = joint && edit === "traditional-401k" ? 400 : 0;
-  function stateTax(itemized: number) {
+  function statePayment(itemized: number) {
     if (ks) {
       const medical = Math.max(0, expenses - Math.round(0.075 * agi));
       const deduction = Math.max(
@@ -217,17 +217,17 @@ function editedTotal(s: UsScenario, edit: string) {
     const bracket = bands.find(([floor]) => taxable > floor);
     assert.ok(bracket);
     const [floor, base, rate] = bracket;
-    return Math.round(base + (taxable - floor) * rate) - 176 * (joint ? 4 : 1) - ptc;
+    return Math.round(base + (taxable - floor) * rate) - 176 * (joint ? 4 : 1);
   }
   const totals = ["standard", "sales", "income"].map(election => {
-    const state = stateTax(election === "standard" ? 0 : other + bill + (election === "sales" ? sales : 0));
+    const payment = statePayment(election === "standard" ? 0 : other + bill + (election === "sales" ? sales : 0));
     const deduction =
       election === "standard"
         ? (joint ? 32200 : 16100) + Math.min(gifts, 1000 * adults)
-        : other + bill + (election === "sales" ? sales : state + local);
+        : other + bill + (election === "sales" ? sales : payment + local);
     const midpoint = Math.floor((agi - deduction) / 50) * 50 + 25;
     const fed = Math.round(1240 * adults + 0.12 * (midpoint - 12400 * adults)) - saver - (joint ? 4400 : 0);
-    return fed + state;
+    return fed + payment - ptc;
   });
   return Math.min(...totals) + covered * 0.0765 + local + sales + bill + fuel;
 }

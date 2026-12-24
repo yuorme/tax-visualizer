@@ -23,7 +23,7 @@ function owner(wages: number[], bill: number, eligible?: number) {
   return s;
 }
 
-// Schedule 1S P3 is per recipient. PTFC uses the sum. See p1113.md for the two federal rows.
+// Schedule 1S P3 is per recipient. PTFC uses the sum. See p1113.md for the common federal row.
 const allocations = JSON.parse(readFileSync(new URL("allocations.json", import.meta.url), "utf8"));
 for (const home of ["US-ME", "US-NV"] as const) {
   for (const full of [false, true]) {
@@ -140,7 +140,7 @@ test("Maine asks only for benefits when no payment can qualify for a veteran cre
   );
 });
 
-test("an intermediate Star 5 split raises the upper Maine total across a federal row", () => {
+test("an intermediate Star 5 split reduces Maine tax without changing the federal row", () => {
   const s = owner([75000], 25532, 3053);
   const u = s.filingUnit;
   delete u.meDisabledVeteran;
@@ -151,68 +151,62 @@ test("an intermediate Star 5 split raises the upper Maine total across a federal
   u.dependentCare = { persons: [{ personId: "child", ageAtCare: 5, netExpenses: 140 }] };
   assert.equal(maine(s).tax.netYearlyTax, null);
   u.meDisabledVeteran = false;
-  assert.equal(maine(s).tax.netYearlyTax, 36743.5);
+  assert.equal(maine(s).tax.netYearlyTax, 36671.5);
   u.meCareProviderExpenses = { regular: 138, star5: 2 };
-  assert.equal(maine(s).tax.netYearlyTax, 36748.5);
+  assert.equal(maine(s).tax.netYearlyTax, 36670.5);
   u.meDisabledVeteran = true;
   u.meCareProviderExpenses = { regular: 0, star5: 140 };
-  assert.equal(maine(s).tax.netYearlyTax, 36732.5);
+  assert.equal(maine(s).tax.netYearlyTax, 36654.5);
 });
 
-// Single-recipient repayment search (northeast.ts:172): stopping at 100 cents instead of 1 cent
-// misses the 58-cent minimum window [$190.50, $191.07] (15,593–15,650 cents repaid) and publishes
-// $44,908.30 ($44,908.2961375 exact) instead of withholding the $16 range ($44,892.30–$44,908.30).
-//
-// Hand arithmetic (2026 federal + Maine rules; Hawaii home default):
-// - Hawaii Prepaid Health Care (HRS §393-13): KFF family $7,471 − $1,672 employee-only + 1.5% × $52,305
-//   ($784.575) = $6,583.575 Section 125 premium. Taxable/FICA/PFML wages = $52,305 − $6,583.575 = $45,721.425.
-// - Payroll: 6.2% SS ($2,834.72835) + 1.45% Medicare ($662.9606625) + 0.5% ME PFML ($228.607125) = $3,726.2961375.
-// - Federal AGI = $45,721.425 + $51,000 pension + $1,700 taxable SS = $98,421.425 (< $150,000 senior & $255,900 ME phaseouts).
-// - Maine Schedule 1S (36 MRS §5122(2)(M-3)): $49,824 − round($850 + nontaxable_1) pension deduction + $1,700 SS.
-//   After $35,553 itemized bill and $10,600 exemptions, ME taxable = $1,594 + round(nontaxable_1), taxed at 5.8%:
-//   - $190 nontaxable: 5.8% × $1,784 = $103; PTFC (36 MRS §5219-KK) = $4,014 − round(4% × $98,761.425) = $64; net ME = $39.
-//   - $191 nontaxable: 5.8% × $1,785 = $104; PTFC = $4,014 − round(4% × $98,762.425) = $64; net ME = $40.
-//   - $347 nontaxable (no repayment): 5.8% × $1,941 = $113; PTFC = $4,014 − round(4% × $98,918.425) = $57; net ME = $56.
-// - Federal taxable ($98,421.425 − $35,553 bill − $228.607125 PFML − $12,000 senior deduction − net ME = $50,639.817875 − net ME):
-//   - $190: $50,600.817875 -> $50,600–$50,650 table row ($5,579); total = $5,579 + $39 + $3,726.2961375 + $35,553 = $44,897.2961375.
-//   - $191: $50,599.817875 -> $50,550–$50,600 table row ($5,573, −$6); total = $5,573 + $40 + $3,726.2961375 + $35,553 = $44,892.2961375.
-//   - $347: $50,583.817875 -> $50,550–$50,600 table row ($5,573); total = $5,573 + $56 + $3,726.2961375 + $35,553 = $44,908.2961375.
-// - Bisection of [0, 19758] cents reaches [15589, 15666] (77 cents wide: $191.11 has PTFC $63 -> $44,893.2961375,
-//   only $15 below $44,908.2961375; $190.34 has federal tax $5,579 -> $44,897.2961375), so cent-level stopping is required.
-test("Maine single-recipient repayment search bisects below 100 cents across a federal row", () => {
-  const s = changeHome(owner([52305, 0], 35553), "US-HI");
-  s.meComparisonPropertyBill = 35553;
-  s.filingUnit.meEligiblePropertyTax = 4014;
-  const [a, b] = s.filingUnit.adults;
-  delete a.annualHealthPremium;
-  a.annualQualifyingPension = 51000;
-  a.mePension = "ordinary";
-  a.socialSecurityBenefits = { gross: 1197, taxable: 850 };
-  b.socialSecurityBenefits = { gross: 1000, taxable: 850, nontaxable: 150 };
+// Keep the original Hawaii comparison and a second bill where the gross payment
+// crosses a federal table row inside the 58-cent minimum window. See p1113.md.
+for (const bill of [35553, 35432]) {
+  test(`Maine single-recipient repayment search keeps cents with a $${bill} bill`, () => {
+    const s = changeHome(owner([52305, 0], bill), "US-HI");
+    s.meComparisonPropertyBill = bill;
+    s.filingUnit.meEligiblePropertyTax = 4014;
+    const [a, b] = s.filingUnit.adults;
+    delete a.annualHealthPremium;
+    a.annualQualifyingPension = 51000;
+    a.mePension = "ordinary";
+    a.socialSecurityBenefits = { gross: 1197, taxable: 850 };
+    b.socialSecurityBenefits = { gross: 1000, taxable: 850, nontaxable: 150 };
 
-  const blank = maine(s);
-  assert.equal(blank.tax.netYearlyTax, null);
-  assert.equal(blank.incomeTax.status, "incomplete");
-  assert.deepEqual(
-    blank.incomeTax.gaps.map(g => g.path),
-    ["nontaxable"],
-  );
+    const blank = maine(s);
+    assert.equal(blank.tax.netYearlyTax, null);
+    assert.equal(blank.incomeTax.status, "incomplete");
+    assert.deepEqual(
+      blank.incomeTax.gaps.map(g => g.path),
+      ["nontaxable"],
+    );
 
-  for (const [nontaxable, state, credit, federalTaxable, federalTax, total] of [
-    [190, 103, 64, 50600.817875, 5579, 44897.2961375],
-    [191, 104, 64, 50599.817875, 5573, 44892.2961375],
-    [347, 113, 57, 50583.817875, 5573, 44908.2961375],
-  ] as const) {
-    a.socialSecurityBenefits.nontaxable = nontaxable;
-    const row = maine(s);
-    const {
-      federal,
-      stateTaxes: [tax],
-    } = complete(row.incomeTax);
-    assert.equal(tax.taxBeforeCredits, state);
-    assert.equal(tax.returnLines["credit:me-property-fairness:applied"], credit);
-    assert.equal(federal.taxableIncome, federalTaxable);
-    assert.equal(federal.taxBeforeCredits, federalTax);
-    assert.equal(row.tax.netYearlyTax, total);
-  }
-});
+    const rows =
+      bill === 35553
+        ? [
+            [190, 103, 64, 50536.817875, 5567, 44885.2961375],
+            [191, 104, 64, 50535.817875, 5567, 44886.2961375],
+            [347, 113, 57, 50526.817875, 5567, 44902.2961375],
+          ]
+        : [
+            [190, 110, 64, 50650.817875, 5585, 44789.2961375],
+            [190.5, 111, 64, 50649.817875, 5579, 44784.2961375],
+            [191.07, 111, 64, 50649.817875, 5579, 44784.2961375],
+            [191.08, 111, 63, 50649.817875, 5579, 44785.2961375],
+            [347, 120, 57, 50640.817875, 5579, 44800.2961375],
+          ];
+    for (const [nontaxable, state, credit, federalTaxable, federalTax, total] of rows) {
+      a.socialSecurityBenefits.nontaxable = nontaxable;
+      const row = maine(s);
+      const {
+        federal,
+        stateTaxes: [tax],
+      } = complete(row.incomeTax);
+      assert.equal(tax.taxBeforeCredits, state);
+      assert.equal(tax.returnLines["credit:me-property-fairness:applied"], credit);
+      assert.equal(federal.taxableIncome, federalTaxable);
+      assert.equal(federal.taxBeforeCredits, federalTax);
+      assert.equal(row.tax.netYearlyTax, total);
+    }
+  });
+}

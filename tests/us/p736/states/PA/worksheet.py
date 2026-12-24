@@ -245,12 +245,12 @@ def price(row, quantities, cells, view, scenario=None, *, periods=52, petition=T
     std += min(gifts, 2000 if joint else 1000)
     senior = seniors * max(0, 6000 - .06 * max(0, agi - (150_000 if joint else 75_000)))
     item = interest + max(0, gifts - .005 * agi) + max(0, medical - .075 * agi)
-    line5a = max(0, pit) + local_paid + uc
+    line5a = max(0, pa_tax - sp) + local_paid + uc
     salt = prop + max(sales, line5a)
     assert salt < 40_400 and agi <= 505_000
     itemize = item + salt > std
     assert not itemize or line5a > sales
-    state_paid = max(0, pit) + (uc if itemize else 0)
+    state_paid = max(0, pa_tax - sp) + (uc if itemize else 0)
     deduction = max(std, item + salt)
     taxable = max(0, agi - deduction - senior)
     tax = federal_tax(status, taxable)

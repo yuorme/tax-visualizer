@@ -211,7 +211,7 @@ for (const [wave, codes, changedInputs] of [
 
 test("wave 8 replays Oregon alongside ME, NH, NM and OK without changing the promoted ledger", () => {
   assert.deepEqual(reviewedCaptures.NM, {
-    digest: "f2a347a50a0a4254ca5c7e413dd965d808cde22c45b9b4e5aa67cbe478e90bd3",
+    digest: "fb988ddb03dad53c283ed90d852692350c80216d4b6ea070083c0ec03a2d5c3e",
     review: "https://github.com/yuorme/tax-visualizer/issues/736#issuecomment-7937388139",
   });
   const approvals = new Map(["ME", "NH", "NM", "OK", "OR"].map(state => [state, reviewedCaptures[state].digest]));
@@ -223,7 +223,7 @@ test("wave 8 replays Oregon alongside ME, NH, NM and OK without changing the pro
 test("OR annual hours from the editor reproduce flat reporting on both published returns", () => {
   const { result, cases, check, verify } = guardedPreview("OR", ctx);
   const detail = summary(result);
-  assert.equal(result.digest, "da79f624102695df19a5e48854fc84b7b772b57af48bf34914715c621461ba8d");
+  assert.equal(result.digest, "9b670721c90dd76cc7c29794e4bef6ecf4b5ab101e25a770a15a1b8b39b8ea67");
   assert.deepEqual([detail.cases, detail.pass, detail.rawMismatch, detail.otherBlockers], [30, 30, 14, 0]);
   assert.equal(detail.publication, "published");
   assert.equal(detail.worst?.id, "OR/single-eitc/owner");
@@ -275,7 +275,7 @@ test("PA preserves the four raw Philadelphia differences and requires the correc
   const evidence = readEvidence("PA");
   const { result, raw, check, verify } = guardedPreview("PA", ctx);
   const detail = summary(result);
-  assert.equal(result.digest, "609c7f696607193635d30e3c20a82a0a72523fc6fe032d59efdfdd2e739a7bb3");
+  assert.equal(result.digest, "037febfb553b58bf0ea8d26efb873cd8890d24ccc1268cc8712038287ad3e108");
   assert.deepEqual([detail.cases, detail.pass, detail.rawMismatch, detail.otherBlockers], [30, 30, 10, 0]);
   assert.equal(detail.publication, "published");
   assert.equal(
