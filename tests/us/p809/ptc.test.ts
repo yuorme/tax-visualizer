@@ -41,7 +41,7 @@ test("Form PTC priced launch returns at both tenures, including both Schedule A 
     matches(launch(id, "renter"), 0, rs, rt);
     if (id.includes("itemizing")) {
       assert.equal(owner.elections.federal, "itemized-income-tax");
-      assert.equal(owner.estimatedStateLocalIncomeTaxPaid.value, os);
+      assert.equal(owner.estimatedStateLocalIncomeTaxPaid.value, os + golden.launchPaid);
     }
   }
 });

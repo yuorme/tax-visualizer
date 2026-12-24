@@ -431,6 +431,15 @@ function localTotal(taxes: readonly StateIncomeTax[], fallback: number) {
   return lines.countyIncomeTax === undefined ? fallback : lines.countyIncomeTax + lines.cityIncomeTax;
 }
 
+// Schedule A line 5a estimates ordinary withholding. Refundable credits still count in the signed score.
+function beforeRefunds(taxes: readonly StateIncomeTax[], filing: StateBaseCandidate["filing"]) {
+  return taxes.reduce((sum, unit) => {
+    const applied = unit.nonrefundableCredits.reduce((used, credit) => used + credit.amount, 0);
+    const liability = unit.taxBeforeCredits - applied;
+    return sum + (filing === "independent-returns" ? Math.max(0, liability) : liability);
+  }, 0);
+}
+
 function priceRoute(
   inputs: ElectionInputs,
   { first, candidate, units }: PreliminaryRoute,
@@ -448,14 +457,10 @@ function priceRoute(
   );
   if (preliminary.status === "incomplete") return preliminary;
   const preliminaryStateTax = preliminary.value.reduce((sum, unit) => sum + unit.netIncomeTax, 0);
-  // The ledger also carries standalone property benefits. Only income-tax credits reduce the payment on line 5a.
-  const statePayment = preliminary.value.reduce((sum, unit) => {
-    const incomeTax = unit.returnLines.incomeTaxAfterCredits;
-    return sum + (candidate.filing === "independent-returns" ? Math.max(0, incomeTax) : incomeTax);
-  }, 0);
+  const statePayment = beforeRefunds(preliminary.value, candidate.filing);
   const incomeTaxPaid =
     indianaIncomeTaxPayment(inputs.jurisdictionInputs, inputs.workers, statePayment) ??
-    inputs.iowaLocal?.(preliminary.value).payment ??
+    inputs.iowaLocal?.(statePayment).payment ??
     decimalSum(Math.max(0, statePayment), localTotal(preliminary.value, inputs.deductibleLocalTax));
   const payment = estimatedPayment(inputs, first, incomeTaxPaid);
   if (payment.status === "incomplete") return payment;
@@ -574,7 +579,7 @@ function* finishRoute(
         lines["credit:me-property-fairness:applied"] +
         lines[`credit:me-sales-fairness-${first.filingUnit.filingStatus}:applied`];
     }
-    const iowaLocalTax = inputs.iowaLocal?.(taxes.value).localTax;
+    const iowaLocalTax = inputs.iowaLocal?.(beforeRefunds(taxes.value, route.value.filing)).localTax;
     const localTax = iowaLocalTax
       ? decimalSum(iowaLocalTax["city-income"], iowaLocalTax["county-income"])
       : localTotal(taxes.value, localIncomeTax);

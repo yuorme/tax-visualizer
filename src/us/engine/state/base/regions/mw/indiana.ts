@@ -363,31 +363,18 @@ export function resolveIndianaCountyTax(
   return { tax: { status: "available", origin: "Default", unit: "USD/year", evidence, value }, liabilities };
 }
 
-/** Refundable Schedule 5 credits offset state and county tax on the same return. Floor each return before averaging. */
+/** County liabilities are already rounded per return and weighted before adding the city payment. */
 export function indianaIncomeTaxPayment(
   inputs: JurisdictionInputs,
   workers: readonly WorkerWageBases[],
   state: number,
 ) {
-  const counties = inputs.inCountyTax?.liabilities;
-  if (!counties?.length) return undefined;
+  const county = inputs.inCountyTax?.tax;
+  if (county?.status !== "available") return undefined;
   const rate = inputs.cityEffectivePercentOfGross;
   const city =
     rate.status === "available"
       ? decimalProduct(decimalSum(...workers.map(w => w.grossAnnualWages)), rate.value, 0.01)
       : 0;
-  if (counties.length === 1) return Math.max(0, decimalSum(state, counties[0].tax, city));
-  const whole = Math.floor(city);
-  let balances = 0;
-  let owing = 0;
-  let population = 0;
-  for (const { tax, residents } of counties) {
-    const balance = state + whole + tax;
-    if (balance >= 0) {
-      balances += balance * residents;
-      owing += residents;
-    }
-    population += residents;
-  }
-  return decimalSum(balances / population, decimalProduct(decimalSum(city, -whole), owing / population));
+  return decimalSum(Math.max(0, state), county.value, city);
 }

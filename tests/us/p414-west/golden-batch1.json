@@ -57,13 +57,13 @@
         "federal": "itemized-income-tax",
         "state": "itemized"
       },
-      "payment": 3850.0,
-      "federalTaxable": 76471.67483068006,
+      "payment": 4005.0,
+      "federalTaxable": 76316.67483068006,
       "stateTaxable": 80322.0,
-      "score": 15387.0,
-      "netYearlyTax": 26096.14426181527,
+      "score": 15354.0,
+      "netYearlyTax": 26063.14426181527,
       "lines": {
-        "federal-income": 11537.0,
+        "federal-income": 11504.0,
         "state-income": 3850.0,
         "county-income": 0,
         "city-income": 0,
@@ -82,7 +82,7 @@
         "federal": "standard",
         "state": "standard"
       },
-      "payment": 2350.0,
+      "payment": 2815.0,
       "federalTaxable": 62800,
       "stateTaxable": 62800,
       "score": 7193.0,

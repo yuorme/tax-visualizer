@@ -47,6 +47,10 @@ Security and pensions; renters and owners; low income with EITC; high income wit
 separately is post-launch, tracked in milestone "18 · US married filing separately (backlog)". These are
 the supported households that the pre-launch review rules refer to.
 
+For federal Schedule A we assume ordinary withholding covers state income tax after nonrefundable credits
+and before refundable credits. The estimate assumes no additional prior-year recovery income. An actual DC
+payment overrides the estimate. [Payment convention and calculations](verification/2026/us/p1151.md)
+
 Acceptance: each launch profile matches hand-worked or table-based expectations and a pinned PolicyEngine run within
 the $15 [materiality threshold](../AGENTS.md#rules-that-keep-the-numbers-trustworthy). The measure is the absolute
 difference in the signed annual total tax in USD for the same household, jurisdiction and tax year, with identical

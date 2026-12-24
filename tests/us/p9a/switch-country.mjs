@@ -56,7 +56,7 @@ try {
       assert.equal(await page.textContent("#us-region"), "West · 2026 · USD");
       const info = page.getByRole("button", { name: "About US tax estimates" });
       const explanation = page.getByText(
-        "Estimates assume full-year residence and work in your home jurisdiction and one covered private-sector job per earner.",
+        "Estimates assume full-year residence and work in your home jurisdiction and one covered private-sector job per earner. We count state income tax paid before refundable credits, as with ordinary withholding. In DC, enter your actual payment to change it.",
         { exact: true },
       );
       assert.equal(await explanation.isVisible(), false);
