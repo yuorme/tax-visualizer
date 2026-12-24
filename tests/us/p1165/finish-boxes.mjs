@@ -237,6 +237,31 @@ const cases = {
       { days: 5, dailyFee: 9 },
     ]);
   },
+  async "refused days never reach the child who takes over the row"({ page, box, open, draft, error }) {
+    const shared = structuredClone(parent);
+    const survivor = [{ days: 30, dailyFee: 5 }];
+    shared.filingUnit.nmPitRc = {
+      custodialYearEndAges: { "care-1": 7 },
+      qualifyingCare: {
+        "dependent-2": [
+          { days: 300, dailyFee: 1 },
+          { days: 10, dailyFee: 8 },
+        ],
+        "care-1": survivor,
+      },
+    };
+    await open(shared, west("Dependent care"));
+    assert.equal(await box("nmDays-3-1").inputValue(), "30");
+    await box("nmDays-2-1").fill("360");
+    await box("nmDays-2-1").blur();
+    assert.equal(await box("nmDays-2-1").getAttribute("aria-invalid"), "true");
+    // Removing the second dependent moves the other child up from row 3 to row 2.
+    await page.locator("#us-count").fill("1");
+    await page.locator("#us-count").blur();
+    assert.equal(await error.count(), 0);
+    assert.equal(await box("nmDays-2-1").inputValue(), "30");
+    assert.deepEqual((await draft()).filingUnit.nmPitRc.qualifyingCare["care-1"], survivor);
+  },
   async "a saved claim over 365 days opens and only its own change is refused"({ box, wages, open, draft, refusedAt }) {
     const old = structuredClone(parent);
     old.filingUnit.nmPitRc.qualifyingCare["dependent-1"].push({ days: 10, dailyFee: 9 });
