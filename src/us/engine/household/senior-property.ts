@@ -20,6 +20,7 @@ import {
   southCentralRetirement,
 } from "../state/base/regions/sc/retirement.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
+import { priceNySchoolCredit } from "../state/credits/regions/ne/new-york-local.ts";
 import { contribution, decimal, housingAward } from "../state/credits/regions/sa/maryland-housing.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
 import { possibleSvrClaim } from "../state/ks/refunds.ts";
@@ -501,19 +502,22 @@ export function priceSeniorElection(
         disability: number(ny.params, "disability-age-under", "years"),
       }));
     if (age && age.status === "incomplete") return age;
+    // priceNortheast visits the displayed (ordinary pension) election first.
+    let shownScore: number | undefined;
     return priceNortheast(
       data,
       scenario.filingUnit,
       scenario.tenure,
       scenario.housingSubsidyStatus,
       inputs,
-      facts =>
-        price(
-          facts,
-          age && facts.northeastPensionBound === "exempt"
-            ? nyDisabilityScenario(scenario, age.value.disability)
-            : undefined,
-        ),
+      facts => {
+        if (!age) return price(facts);
+        const variant =
+          facts.northeastPensionBound === "exempt" ? nyDisabilityScenario(scenario, age.value.disability) : undefined;
+        const result = priceNySchoolCredit(facts, trial => price(trial, variant), shownScore);
+        if (result.status === "complete") shownScore ??= result.value.score;
+        return result;
+      },
       v => v.score,
       scenario,
       age ? age.value.pension : undefined,
