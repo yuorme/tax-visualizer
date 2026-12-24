@@ -37,20 +37,31 @@ function seniorRebate({ input, federalData }: CreditEnvironment, params: Fields)
   // Working launch profiles assume no disability or widow claim even without a senior parcel.
   const example = j.northeastLaunchClaims && !c;
   const launch = example && (renter || j.seniorLaunchParcel);
-  const age = c?.claimantAge ?? adults[0].age;
   const senior = number(params, "ordinary-minimum-age", "years");
-  const widow =
-    age >= number(params, "widow-widower-minimum-age", "years") && (adults.length === 1 || c?.widowedDuringYear);
-  const disability = age >= number(params, "disabled-minimum-age", "years");
+  const widowAge = number(params, "widow-widower-minimum-age", "years");
+  const disabilityAge = number(params, "disabled-minimum-age", "years");
+  // §1303 extends only the senior test to the co-resident spouse. If no
+  // claimant age was saved, a unique spouse match identifies the other adult.
+  let ages = c?.claimantAge === undefined ? adults.map(a => a.age) : [c.claimantAge];
+  if (ages.length === 2 && ages[0] !== ages[1] && c?.coResidentSpouseAge !== undefined)
+    ages = ages.filter(age => age !== c.coResidentSpouseAge);
+  const qualifies = (age: number) =>
+    (c?.widowedDuringYear && age >= widowAge) || (c?.permanentlyDisabledUnableToWork && age >= disabilityAge);
   const eligible =
     adults.some(a => a.age >= senior) ||
-    age >= senior ||
+    (c?.claimantAge ?? 0) >= senior ||
     (c?.coResidentSpouseAge ?? 0) >= senior ||
-    (widow && c?.widowedDuringYear) ||
-    (disability && c?.permanentlyDisabledUnableToWork);
-  const unknownWidow = !example && widow && c?.widowedDuringYear === undefined;
-  const unknownDisability = !example && disability && c?.permanentlyDisabledUnableToWork === undefined;
-  if ((!eligible && !unknownWidow && !unknownDisability) || (renter && c?.landlordPaidTaxOrPilt === false))
+    ages.every(qualifies);
+  const ambiguousClaimant = !eligible && ages.some(qualifies);
+  // Preserve the existing treatment of a blank widow answer on joint returns.
+  const unknownWidow =
+    !example && adults.length === 1 && c?.widowedDuringYear === undefined && ages.some(age => age >= widowAge);
+  const unknownDisability =
+    !example && c?.permanentlyDisabledUnableToWork === undefined && ages.some(age => age >= disabilityAge);
+  if (
+    (!eligible && !ambiguousClaimant && !unknownWidow && !unknownDisability) ||
+    (renter && c?.landlordPaidTaxOrPilt === false)
+  )
     return { amount: 0 };
   const bill = renter ? j.annualQualifyingRent : j.annualOwnerTax;
   const paid = renter ? c?.qualifyingRentPaid : c?.qualifyingPropertyTaxPaid;
@@ -94,6 +105,11 @@ function seniorRebate({ input, federalData }: CreditEnvironment, params: Fields)
     maximum = award(true);
   if (minimum === maximum) return { amount: minimum };
   if (decimalSum(maximum, -minimum) > materiality.annualTaxUsd) {
+    if (ambiguousClaimant)
+      throw new CoverageError(
+        "pa1000.claimantAge",
+        "The PA-1000 rebate depends on which spouse was widowed or had a qualifying disability (#794)",
+      );
     const field = !eligible
       ? unknownWidow && (!unknownDisability || !adults.some(a => a.legallyBlind))
         ? "widowedDuringYear"
