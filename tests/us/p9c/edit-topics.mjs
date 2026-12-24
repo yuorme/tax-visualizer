@@ -722,6 +722,7 @@ async function exercise(page) {
   await level("Advanced");
   await field("annualPropertyBill").fill("");
   await field("annualPropertyBill").pressSequentially("2999.50");
+  await field("annualPropertyBill").blur();
   await settled();
   assert.equal(draft().homeOverrides.annualPropertyBill, 3000);
   await select("relief", "false");
@@ -817,6 +818,7 @@ async function exercise(page) {
   const bristolCityRate = field("cityEffectivePercentOfGross");
   await bristolCityRate.press("ControlOrMeta+a");
   await bristolCityRate.pressSequentially("0.052");
+  await bristolCityRate.blur();
   await settled();
   assert.equal(await total(), "$22,671");
   assert.match(await page.locator('#us-estimate [data-line="city-income"]').textContent(), /^\$52 at /);

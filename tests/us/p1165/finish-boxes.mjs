@@ -181,6 +181,32 @@ const cases = {
     const [adult] = (await draft()).filingUnit.adults;
     assert.deepEqual([adult.grossAnnualWages, adult.eligibleSsn], [41000, false]);
   },
+  async "Copy counts the open box first, and does nothing when it is refused"({ page, wages, open, refusedAt }) {
+    await open(nevada);
+    await page.evaluate(() => {
+      navigator.clipboard.writeText = async copied => {
+        window.copied = copied;
+      };
+    });
+    const retype = async text => {
+      await wages.click();
+      await wages.press("ControlOrMeta+a");
+      await wages.pressSequentially(text);
+      const copy = await page.locator("#copy-link").boundingBox();
+      await page.mouse.click(copy.x + copy.width / 2, copy.y + copy.height / 2);
+    };
+    await retype("41000");
+    await page.waitForFunction(() => window.copied);
+    const link = new URL(await page.evaluate(() => window.copied));
+    const draft = JSON.parse(new URLSearchParams(link.hash.slice(1)).get("draft"));
+    assert.equal(draft.filingUnit.adults[0].grossAnnualWages, 41000);
+    await page.evaluate(() => {
+      window.copied = undefined;
+    });
+    await retype("42,00");
+    await refusedAt(wages, /Enter/);
+    assert.equal(await page.evaluate(() => window.copied), undefined);
+  },
   async "typing in an empty box and erasing it answers nothing"({ box, open, draft }) {
     const unanswered = structuredClone(parent);
     delete unanswered.filingUnit.nmPitRc;

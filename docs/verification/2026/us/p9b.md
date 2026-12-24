@@ -19,6 +19,15 @@ Restoring a device draft or link rounds every monetary entry, including benefits
 the home property bill. Percentages, distance and fuel efficiency retain their precision. The contract accepts
 the locked fractional-dollar fixtures. [US whole-dollar decision](https://github.com/yuorme/tax-visualizer/issues/509)
 
+Text counts when the user leaves a box or presses Enter, and every other control finishes the open box first.
+An edit is accepted only when the whole household is valid and its link opens as the same household. Otherwise the
+last accepted household stays in the link and device draft, and the reason appears at the box. Saving and Copy link
+use the same check. A New Mexico child's signed care days may not exceed the days in the tax year. A link saved with
+more still opens with the same result, and that child's statements must fit the year once they are edited.
+[Acceptance cases](../../../../tests/us/p1165/acceptance.test.ts) ·
+[Boxes, limits, reload and Back](../../../../tests/us/p1165/finish-boxes.mjs) ·
+[Random edits against a model](../../../../tests/us/p1165/random-edits.mjs)
+
 US version-one links keep the P9a household. The optional `defaults` parameter identifies controls still using
 their starting values, including a default zero. An edited zero remains User-entered across sharing and reload.
 P9a links and device drafts without provenance treat their supplied facts as entries. Changing home uses the
