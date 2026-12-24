@@ -6,6 +6,7 @@ import type { JurisdictionData, Parameter } from "../../data/schema.ts";
 
 import { CoverageError } from "../federal/parameters.ts";
 import { njCareTotals } from "../state/base/regions/ne/new-jersey-care.ts";
+import { paCareSetAside } from "../state/local-income.ts";
 import { decimalProduct } from "../wage-arithmetic.ts";
 
 type Program = Extract<JurisdictionData["employeePayroll"], { status: "available" }>["programs"][number];
@@ -338,16 +339,14 @@ function contribution(program: Program, input: Parameters<EmployeePayrollCalcula
             : [];
       return wageContribution(workers, rate, cap, evidence, exclusions);
     }
-    case "pa-employee-unemployment":
+    case "pa-employee-unemployment": {
+      const rate = datum(program, "rate", "percent", evidence) / 100;
+      // The handbook counts cafeteria benefits financed by employee contributions. The tax has no wage cap.
+      return wageContribution(workers, rate, Infinity, evidence) + paCareSetAside(unit) * rate;
+    }
     case "vt-child-care-contribution": {
       const rate = datum(program, "rate", "percent", evidence) / 100;
-      return wageContribution(
-        workers,
-        rate,
-        Infinity,
-        evidence,
-        program.program === "vt-child-care-contribution" ? ["section125-health", "traditional"] : [],
-      );
+      return wageContribution(workers, rate, Infinity, evidence, ["section125-health", "traditional"]);
     }
     case "or-statewide-transit": {
       const rate = datum(program, "rate", "fraction", evidence);
@@ -452,6 +451,14 @@ export const calculateEmployeePayroll: EmployeePayrollCalculator = input => {
         return { ...line, status: "estimated", ...fund, evidence };
       }
       const amount = contribution(program, input, evidence);
+      if (program.program === "pa-employee-unemployment" && paCareSetAside(filingUnit))
+        return {
+          ...line,
+          status: "estimated",
+          amount,
+          assumption: "Dependent care benefits assumed set aside from pay, which counts as unemployment wages.",
+          evidence,
+        };
       return { ...line, status: evidence.some(e => e.estimated) ? "estimated" : "calculated", amount, evidence };
     } catch (error) {
       if (!(error instanceof PayrollGap || error instanceof CoverageError)) throw error;

@@ -16,6 +16,9 @@ incomeTax:
           sources:
             - p4-ne-ny-estimated-2026
             - p858-ny-it201i
+            - p1155-ny-it215i
+            - p1155-ny-it270
+            - p1155-ny-it270i
             - p858-ny-it225i
             - p858-ny-it221
             - p858-ny-it221i
@@ -36,6 +39,147 @@ incomeTax:
           disability-age-under: { status: available, value: 65, unit: years, evidence: *ny-pension }
           disability-phaseout: { status: available, value: 15000, unit: USD/year, evidence: &ny-disability { sources: [p858-ny-it221], vintage: "2026 IT-221 lines 2 and 8", basis: published, estimated: false } }
           disability-weekly: { status: available, value: 100, unit: USD/week, evidence: *ny-disability }
+          ny-resident-local-v1:
+            fields:
+              yonkers: { status: available, value: 0.1675, unit: fraction, evidence: &ny-local { sources: [p4-ne-ny-estimated-2026, p858-ny-it201i], vintage: "2026 IT-2105-I pp. 8-10 and IT-201-I lines 47, 55, 69 and 69a", basis: published, estimated: false } }
+              fixed-through: { status: available, value: 250000, unit: USD/year, evidence: *ny-local }
+              reduction-through: { status: available, value: 500000, unit: USD/year, evidence: *ny-local }
+              first-reduction: { status: available, value: 0.00171, unit: fraction, evidence: *ny-local }
+              excess-reduction: { status: available, value: 0.00228, unit: fraction, evidence: *ny-local }
+              eic-step: { status: available, value: 0.00002, unit: fraction, evidence: &nyc-eic { sources: [p1155-ny-it215i], vintage: "2026 IT-215-I NYC EIC rate worksheet", basis: published, estimated: false } }
+              eic-decimals: { status: available, value: 4, unit: count, evidence: *nyc-eic }
+              eic-rates:
+                - fields:
+                    rate: { status: available, value: 0.3, unit: fraction, evidence: *nyc-eic }
+                - fields:
+                    rate: { status: available, value: 0.3, unit: fraction, evidence: *nyc-eic }
+                    from: { status: available, value: 5000, unit: USD/year, evidence: *nyc-eic }
+                    excess-over: { status: available, value: 4999, unit: USD/year, evidence: *nyc-eic }
+                - fields:
+                    rate: { status: available, value: 0.25, unit: fraction, evidence: *nyc-eic }
+                    from: { status: available, value: 7500, unit: USD/year, evidence: *nyc-eic }
+                - fields:
+                    rate: { status: available, value: 0.25, unit: fraction, evidence: *nyc-eic }
+                    from: { status: available, value: 15000, unit: USD/year, evidence: *nyc-eic }
+                    excess-over: { status: available, value: 14999, unit: USD/year, evidence: *nyc-eic }
+                - fields:
+                    rate: { status: available, value: 0.2, unit: fraction, evidence: *nyc-eic }
+                    from: { status: available, value: 17500, unit: USD/year, evidence: *nyc-eic }
+                - fields:
+                    rate: { status: available, value: 0.2, unit: fraction, evidence: *nyc-eic }
+                    from: { status: available, value: 20000, unit: USD/year, evidence: *nyc-eic }
+                    excess-over: { status: available, value: 19999, unit: USD/year, evidence: *nyc-eic }
+                - fields:
+                    rate: { status: available, value: 0.15, unit: fraction, evidence: *nyc-eic }
+                    from: { status: available, value: 22500, unit: USD/year, evidence: *nyc-eic }
+                - fields:
+                    rate: { status: available, value: 0.15, unit: fraction, evidence: *nyc-eic }
+                    from: { status: available, value: 40000, unit: USD/year, evidence: *nyc-eic }
+                    excess-over: { status: available, value: 39999, unit: USD/year, evidence: *nyc-eic }
+                - fields:
+                    rate: { status: available, value: 0.1, unit: fraction, evidence: *nyc-eic }
+                    from: { status: available, value: 42500, unit: USD/year, evidence: *nyc-eic }
+              elimination-width: { status: available, value: 5000, unit: USD/year, evidence: &nyc-elimination { sources: [p1155-ny-it270, p1155-ny-it270i], vintage: "2026 IT-270 lines 2–11", basis: published, estimated: false } }
+              elimination-joint:
+                - fields: { threshold: { status: available, value: 37765, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 47580, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 55992, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 62691, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 70218, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 77199, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 94340, unit: USD/year, evidence: *nyc-elimination } }
+              elimination-other:
+                - fields: { threshold: { status: available, value: 32339, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 37801, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 47746, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 55136, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 61518, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 67455, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 76543, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 90705, unit: USD/year, evidence: *nyc-elimination } }
+              household-single:
+                - fields:
+                    agi-through: { status: available, value: 10000, unit: USD/year, evidence: &nyc-household { sources: [p858-ny-it201i], vintage: "2026 IT-201-I line 48 tables 4 and 5", basis: published, estimated: false } }
+                    amount: { status: available, value: 15, unit: USD/year, evidence: *nyc-household }
+                - fields:
+                    agi-through: { status: available, value: 12500, unit: USD/year, evidence: *nyc-household }
+                    amount: { status: available, value: 10, unit: USD/year, evidence: *nyc-household }
+              household-joint-head:
+                - fields:
+                    agi-through: { status: available, value: 15000, unit: USD/year, evidence: *nyc-household }
+                    amount: { status: available, value: 30, unit: USD/year, evidence: *nyc-household }
+                - fields:
+                    agi-through: { status: available, value: 17500, unit: USD/year, evidence: *nyc-household }
+                    amount: { status: available, value: 25, unit: USD/year, evidence: *nyc-household }
+                - fields:
+                    agi-through: { status: available, value: 20000, unit: USD/year, evidence: *nyc-household }
+                    amount: { status: available, value: 15, unit: USD/year, evidence: *nyc-household }
+                - fields:
+                    agi-through: { status: available, value: 22500, unit: USD/year, evidence: *nyc-household }
+                    amount: { status: available, value: 10, unit: USD/year, evidence: *nyc-household }
+              single:
+                fields:
+                  fixed: { status: available, value: 63, unit: USD/year, evidence: *ny-local }
+                  reduction-base: { status: available, value: 21, unit: USD/year, evidence: *ny-local }
+                  brackets:
+                    - fields:
+                        from: { status: available, value: 0, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 0, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03078, unit: fraction, evidence: *ny-local }
+                    - fields:
+                        from: { status: available, value: 12000, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 369, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03762, unit: fraction, evidence: *ny-local }
+                    - fields:
+                        from: { status: available, value: 25000, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 858, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03819, unit: fraction, evidence: *ny-local }
+                    - fields:
+                        from: { status: available, value: 50000, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 1813, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03876, unit: fraction, evidence: *ny-local }
+              married-filing-jointly:
+                fields:
+                  fixed: { status: available, value: 125, unit: USD/year, evidence: *ny-local }
+                  reduction-base: { status: available, value: 37, unit: USD/year, evidence: *ny-local }
+                  brackets:
+                    - fields:
+                        from: { status: available, value: 0, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 0, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03078, unit: fraction, evidence: *ny-local }
+                    - fields:
+                        from: { status: available, value: 21600, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 665, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03762, unit: fraction, evidence: *ny-local }
+                    - fields:
+                        from: { status: available, value: 45000, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 1545, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03819, unit: fraction, evidence: *ny-local }
+                    - fields:
+                        from: { status: available, value: 90000, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 3264, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03876, unit: fraction, evidence: *ny-local }
+              head-of-household:
+                fields:
+                  fixed: { status: available, value: 63, unit: USD/year, evidence: *ny-local }
+                  reduction-base: { status: available, value: 25, unit: USD/year, evidence: *ny-local }
+                  brackets:
+                    - fields:
+                        from: { status: available, value: 0, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 0, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03078, unit: fraction, evidence: *ny-local }
+                    - fields:
+                        from: { status: available, value: 14400, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 443, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03762, unit: fraction, evidence: *ny-local }
+                    - fields:
+                        from: { status: available, value: 30000, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 1030, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03819, unit: fraction, evidence: *ny-local }
+                    - fields:
+                        from: { status: available, value: 60000, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 2176, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03876, unit: fraction, evidence: *ny-local }
           wage-conformity-source: p4-ne-ny-wage-exclusions
           standard-single:
             status: available
