@@ -2,7 +2,8 @@
 // household, nearly always with one box left open: number arrows, lists, checkboxes, Clear, Remove, Show, double clicks
 // and quick clicks. A small model says what each edit does to the person, statement or bill that was pressed. After every
 // step the page, the device save and the link must match it with at most one write, and after a reload they still must.
-// Arguments: first seed, sequences, and another build's path.
+// Arguments: first seed, sequences, and another build's path. CI plays seeds 1-24, which takes under a minute. After
+// changing how boxes finish, play more by hand: node tests/us/p1165/random-mouse.mjs 1 320 (about 8 minutes).
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
