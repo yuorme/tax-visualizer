@@ -200,6 +200,7 @@ test("NY preserves the raw IT-196 and NYC refund exceptions and checks both sign
   assert.equal(report.filedWorksheetWorst?.id, "NY/mfj-high-itemizing/owner");
   near("filed", report.filedWorksheetWorst?.delta, 12.002153);
   assert.deepEqual(submission.checks.findings, []);
+  assert.equal(evidence.findings.length, 11);
   const refunds = evidence.findings.filter(f => f.finding === "nyc-refundable-credits");
   const allocation = evidence.findings.filter(f => f.finding !== "nyc-refundable-credits");
   assert.deepEqual(
@@ -224,6 +225,11 @@ test("NY preserves the raw IT-196 and NYC refund exceptions and checks both sign
     assert.equal(modeledAgreement(r.rawStatewide), r.id !== renter && !material.has(r.id));
     assert.equal(acceptsRun(r), r.id !== renter && !material.has(r.id));
   }
+  // The head's $640.34 refund is the largest one PE omits.
+  const worst = summary({ ...submission, runs: raw }).worst;
+  assert.equal(worst?.id.replace(/\/(owner|renter)$/, ""), "NY/hoh-eitc-two-children");
+  // PE's unrounded EITC adds $1.6002 federally and $0.6489 in New York.
+  near("raw worst", worst?.delta, -640.3356 + 1.6002 + 0.6489);
   const statewide = (run: (typeof raw)[number]) => run.rawStatewide?.delta;
   near("raw statewide", statewide(raw.find(r => r.id === renter) ?? raw[0]), -15.271738);
   near("worst raw pass", summary({ ...submission, runs: raw.filter(acceptsRun) }).worst?.delta, -11.62247);
