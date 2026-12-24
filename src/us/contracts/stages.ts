@@ -107,6 +107,8 @@ export interface JurisdictionInputs {
   combinedSalesPercent: ResolvedInput<"percent">;
   countyEffectivePercentOfGross: ResolvedInput<"percent">;
   cityEffectivePercentOfGross: ResolvedInput<"percent">;
+  /** Default bills that require the household return, even when that return cannot be completed. */
+  localAssumptions?: Partial<Record<"county-income" | "city-income", string>>;
   paCityIncomeTaxPercentOfGross?: number;
   annualOwnerTax: ResolvedInput<"USD/year">;
   nePtcQualifiedPaid?: ResolvedInput<"USD/year">;
@@ -314,8 +316,6 @@ export interface StateIncomeTax {
   refundableCredits: readonly AppliedCredit[];
   /** Separately funded local payment, excluded from state liability and deductible local tax. */
   localSupplement?: AppliedCredit;
-  /** Method and usual case behind a statewide local estimate that includes retirement income. */
-  localAssumptions?: Partial<Record<"county-income" | "city-income", string>>;
   netIncomeTax: number; // signed annual USD, with credits already reconciled
   returnLines: Readonly<Record<string, number>>;
 }
@@ -380,6 +380,8 @@ export type EmployeePayrollCalculator = (input: {
 
 export interface TaxLineIdentity {
   kind: "tax";
+  /** The return determines this bill independently of the example wage rate. */
+  householdLocal?: true;
   id: string;
   category: "income" | "employee-payroll" | "local-income" | "sales" | "property" | "gasoline" | "refundable-credit";
   jurisdiction: Jurisdiction | "US";

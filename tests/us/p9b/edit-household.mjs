@@ -1,4 +1,4 @@
-// Run against the single-file build. All displayed amounts below use P8b or the independent schedules in p9b.md.
+// Run against the single-file build. Amounts use P8b and the independent schedules in p9b.md and p1181.md.
 import assert from "node:assert/strict";
 import { globSync, mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -15,6 +15,152 @@ const collected = regionFiles.map(path => `US-${path.split("/").at(-1).split("."
 function address({ country, year, ...draft }) {
   return `${file}#${new URLSearchParams({ s: "1", country, year: String(year), draft: JSON.stringify(draft) })}`;
 }
+
+async function marylandLocalRows(page, open, fits) {
+  const note =
+    "We estimate local tax from your Maryland taxable income and local credits, weighted by where Maryland residents live.";
+  const worker = { ...owner.filingUnit.adults[0], age: 35, grossAnnualWages: 30000, annualHealthPremium: 0 };
+  const single = {
+    ...family,
+    home: "US-MD",
+    filingUnit: { ...owner.filingUnit, adults: [worker] },
+  };
+  const head = {
+    ...single,
+    filingUnit: {
+      ...single.filingUnit,
+      filingStatus: "head-of-household",
+      adults: [{ ...worker, grossAnnualWages: 35000 }],
+      dependents: family.filingUnit.dependents,
+    },
+  };
+  async function check(root, county, city) {
+    for (const [kind, value] of [
+      ["county", county],
+      ["city", city],
+    ]) {
+      const line = page.locator(`${root} [data-line="${kind}-income"]`);
+      const expected = typeof value === "number" ? `$${value.toLocaleString("en-US")} · Default · ${note}` : value;
+      assert.equal(await line.textContent(), expected);
+      if (typeof value === "number") {
+        const tip = page.locator(root).getByRole("button", { name: `Source for ${kind} income tax` });
+        assert.ok((await tip.getAttribute("data-tip")).startsWith(note));
+      }
+    }
+    await fits();
+  }
+  for (const [scenario, county, city] of [
+    [single, 648, 68],
+    [head, 0, 0],
+  ]) {
+    await open(scenario);
+    await check("#us-estimate", county, city);
+    const estimates = scenario === single ? { county: "$648.41", city: "$68.14" } : { county: "$0.00", city: "$0.00" };
+    for (const [kind, bill] of Object.entries(estimates)) {
+      const box = page.locator(`#us-topic-${kind}EffectivePercentOfGross`);
+      assert.equal(await box.textContent(), `Estimated tax ${bill}`);
+      const tip = page.getByRole("button", { name: `About ${kind} effective % of gross wages` });
+      assert.ok((await tip.getAttribute("data-tip")).startsWith(note));
+    }
+    await page.selectOption("#us-level", "Advanced");
+    for (const [kind, bill] of Object.entries(estimates)) {
+      const box = page.locator(`#us-topic-${kind}EffectivePercentOfGross`);
+      assert.equal(await box.inputValue(), "");
+      assert.equal(await box.getAttribute("placeholder"), `Estimated tax ${bill}`);
+    }
+    // The Texas overrides must stay in their own column.
+    await open({
+      ...scenario,
+      home: "US-TX",
+      homeOverrides: { home: "US-TX", year: 2026, countyEffectivePercentOfGross: 2, cityEffectivePercentOfGross: 1 },
+    });
+    await page.selectOption("#us-destination", "US-MD");
+    await check("#us-comparison", county, city);
+  }
+  const overrides = { home: single.home, year: single.year };
+  await open({ ...single, homeOverrides: { ...overrides, countyEffectivePercentOfGross: 2 } });
+  await check("#us-estimate", "$600 at 2% · User-entered", 68);
+  await open({ ...single, homeOverrides: { ...overrides, cityEffectivePercentOfGross: 1 } });
+  await check("#us-estimate", 648, "$300 at 1% · User-entered");
+  await open({
+    ...single,
+    homeOverrides: { ...overrides, countyEffectivePercentOfGross: 0, cityEffectivePercentOfGross: 0 },
+  });
+  await check("#us-estimate", "$0 at 0% · User-entered", "$0 at 0% · User-entered");
+  const help = page.getByRole("button", { name: "About county effective % of gross wages" });
+  assert.match(await help.getAttribute("data-tip"), /Basic county and city rates total .*The Basic benchmark uses/);
+
+  function joint(wages, pension, expenses) {
+    return {
+      ...family,
+      home: "US-MD",
+      household: { annualMiles: 0, annualTaxableSpending: 0 },
+      filingUnit: {
+        ...family.filingUnit,
+        adults: [
+          { ...worker, age: 60, grossAnnualWages: wages, annualQualifyingPension: pension, mdPension: "unclassified" },
+          { ...worker, id: "spouse", age: 60, grossAnnualWages: 0 },
+        ],
+        dependents: [],
+        mdPensionDisability: false,
+        dependentCare: {
+          persons: [{ personId: "spouse", ageAtCare: 60, incapableOfSelfCare: true, netExpenses: expenses }],
+        },
+      },
+    };
+  }
+  const unavailable = "Unavailable until the income tax return is complete.";
+  const box = kind => page.locator(`#us-topic-${kind}EffectivePercentOfGross`);
+  for (const home of ["US-MD", "US-TX"]) {
+    const root = home === "US-MD" ? "#us-estimate" : "#us-comparison";
+    for (const [scenario, amount, ranked] of [
+      [joint(90000, 70, 268), "$6,885", false],
+      [joint(70000, 79, 266), "$5,355", false],
+      [joint(89971, 30, 271), "$19,157", true],
+    ]) {
+      await open({ ...scenario, home });
+      if (home === "US-TX") await page.selectOption("#us-destination", "US-MD");
+      assert.equal(await page.textContent(`${root} h3`), ranked ? "Estimated yearly tax" : "Known yearly tax subtotal");
+      assert.equal(await page.textContent(`${root} .us-total`), amount);
+      if (home === "US-TX")
+        assert.match(await help.getAttribute("data-tip"), /Basic county and city rates total 0% of gross wages\./);
+      if (ranked) {
+        await check(root, 2138, 223);
+        continue;
+      }
+      assert.match(await page.textContent(root), /Classify each recipient/);
+      await check(root, unavailable, unavailable);
+      for (const kind of ["county", "city"]) {
+        const tip = page.locator(root).getByRole("button", { name: `Source for ${kind} income tax` });
+        assert.ok((await tip.getAttribute("data-tip")).startsWith(unavailable));
+        if (home === "US-MD") assert.equal(await box(kind).textContent(), "Unavailable");
+      }
+      if (home === "US-MD") {
+        assert.ok((await help.getAttribute("data-tip")).startsWith(unavailable));
+        await page.selectOption("#us-level", "Advanced");
+        for (const kind of ["county", "city"]) {
+          assert.equal(await box(kind).inputValue(), "");
+          assert.equal(await box(kind).getAttribute("placeholder"), "Unavailable");
+        }
+        await fits();
+      }
+    }
+  }
+  await open({ ...joint(90047, 20, 273), homeOverrides: { ...overrides, countyEffectivePercentOfGross: 0 } });
+  await check("#us-estimate", "$0 at 0% · User-entered", 223);
+  assert.equal(await page.textContent("#us-estimate .us-total"), "$17,033");
+  const mixed = joint(90000, 500, 268);
+  await open({ ...mixed, homeOverrides: { ...overrides, cityEffectivePercentOfGross: 1 } });
+  await check("#us-estimate", unavailable, "$900 at 1% · User-entered");
+  assert.equal(await page.textContent("#us-estimate .us-total"), "$7,785");
+  await page.selectOption("#us-level", "Advanced");
+  assert.equal(await box("county").inputValue(), "");
+  assert.equal(await box("city").inputValue(), "1");
+  await open({ ...mixed, homeOverrides: { ...overrides, countyEffectivePercentOfGross: 0 } });
+  await check("#us-estimate", "$0 at 0% · User-entered", unavailable);
+  assert.equal(await page.textContent("#us-estimate .us-total"), "$6,885");
+}
+
 const browser = await chromium.launch();
 try {
   for (const width of [375, 430, 1280]) {
@@ -99,6 +245,7 @@ try {
       await open({ ...indiana, homeOverrides: { ...bill, countyEffectivePercentOfGross: 1 } });
       assert.equal(await countyLine.textContent(), "$1,010 at 1% · User-entered");
 
+      await marylandLocalRows(page, open, fits);
       await open(owner);
       await total("$29,660");
       assert.equal(await page.getByRole("heading", { name: "Wage household", exact: true }).count(), 1);

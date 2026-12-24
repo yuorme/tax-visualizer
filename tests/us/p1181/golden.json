@@ -1,0 +1,59 @@
+{
+  "households": [
+    { "profile": "mfj-eitc-two-children", "taxable": 879, "county": 0, "city": 0, "annual": -11763.84 },
+    { "profile": "hoh-child-care", "taxable": 18279, "county": 0, "city": 0, "annual": -1348.01 },
+    { "profile": "hoh-one-child", "taxable": 34279, "county": 776.22, "city": 80.88, "annual": 6249.59 },
+    { "profile": "single", "taxable": 51728, "county": 1451, "city": 150.57, "annual": 14147.18 },
+    { "profile": "single", "wages": [30000], "taxable": 23400, "county": 648.41, "city": 68.14, "annual": 6268.07 },
+    {
+      "profile": "single",
+      "wages": [1000000],
+      "taxable": 996600,
+      "county": 28434.73,
+      "city": 2901.32,
+      "annual": 444172.82
+    },
+    {
+      "profile": "mfj-no-children",
+      "wages": [75000, 0],
+      "owner": true,
+      "taxable": 61750,
+      "county": 1725.69,
+      "city": 179.77,
+      "annual": 20570.63
+    },
+    {
+      "profile": "mfj-no-children",
+      "wages": [37500, 37500],
+      "owner": true,
+      "taxable": 60550,
+      "county": 1692.42,
+      "city": 176.31,
+      "annual": 20476.9
+    },
+    {
+      "profile": "single-high-itemizing",
+      "owner": true,
+      "taxable": 258127,
+      "county": 7317.57,
+      "city": 751.46,
+      "salt": 25363.65,
+      "annual": 93223.8
+    }
+  ],
+  "destination": { "wages": 75000, "county": 1922.89, "city": 199.15, "annual": 18733.54 },
+  "pensionCare": {
+    "wages": 90000,
+    "pension": 70,
+    "expenses": 268,
+    "ordinaryOneMonth": 19169.86,
+    "militaryTwoMonths": 19153.89,
+    "bothBlank": null
+  },
+  "overlap": [
+    { "wages": 89971, "pension": 30, "expenses": 271, "low": 19143.77, "high": 19156.73 },
+    { "wages": 90047, "pension": 20, "expenses": 273, "countyRate": 0, "low": 17020.4, "high": 17033.49 }
+  ],
+  "poverty": [[27320, 0, 0], [27321, 301.31, 31.66]],
+  "joint": [[100000, 2800.27, 291.12], [100001, 2810.42, 291.12], [250000, 7052.05, 727.81], [250001, 7081.06, 727.81]]
+}

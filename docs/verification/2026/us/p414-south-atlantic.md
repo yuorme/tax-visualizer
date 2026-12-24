@@ -320,8 +320,8 @@ the same values, re-sourced from newly cached publications:
   income taxes and lose 7.5% of federal AGI above $200,000. The child credit is $500 per child under six, less $50 per
   started $1,000 of AGI above $15,000. The EITC is 50% nonrefundable with a 45% refundable threshold, or 100% for an
   unmarried filer without a qualifying child. Renters receive 15% of rent less the income contribution, up to $1,000.
-  FAMLI contributions start in 2027. County and Baltimore City tax is the statewide resident-weighted 2.5636% and
-  0.2655% of gross at the $75,000 benchmark (collector derivation, estimated). Gasoline is 46.21¢ to June and 46.81¢
+  FAMLI contributions start in 2027. The [county and Baltimore City estimates](p1181.md) weight local tax
+  after credits by residence. Gasoline is 46.21¢ to June and 46.81¢
   from July. [Booklet][md-return] · [MW507][md-allowances] · [Child credit][md-child] · [Renters][md-renter-page]
 - **South Carolina.** Information Letter 26-23 applies 1.99% to taxable income below $30,000 and 5.21% less $966 from
   $30,000, with the SC1040TT table below $100,000. The SCIAD is $15,000 single, $22,500 head of household and $30,000
@@ -350,17 +350,17 @@ the same values, re-sourced from newly cached publications:
 
 Federal lines, gallons and FICA follow batch 1. Property is ACS B25090 ÷ B25082 × $400,000.
 
-**Maryland owner.** County and city tax are 2.5636376% and 0.2655047% of $101,000: $2,589.273928 and $268.159774.
-Property is $3,649.730779. Federal Schedule A takes $18,000, $3,518 state tax, the local $2,857.433702 and property:
-$28,025.16. Maryland removes $6,375 of income taxes from the rounded $28,025, leaving $21,650; with the $3,200
-exemption, taxable income is $75,150 and the $75,150–$75,200 row gives **$3,518** (midpoint $90 + 4.75% × $72,175).
-Federal taxable income is $71,974.835519 and the $71,950 row gives $10,547. Sales are $1,200 and gasoline at 46.512466¢
-(day-weighted) is $158.195857, for **$29,642.94**.
+**Maryland owner.** From $101,000 subtract $1,000 premiums, $18,000 interest, $3,650 rounded property and
+$3,200 exemption. Maryland excludes the income taxes. The $75,150 row gives **$3,518** at its midpoint.
+[Weighting 24 bills](p1181.md) gives $2,113.672812 county and $218.797584 city. Federal Schedule A takes
+$18,000 + $3,649.730779 + $5,850.470396 = $27,500.201175. Federal taxable income is $72,499.798824
+and the $72,450 row gives $10,657. Sales are $1,200 and gasoline at 46.512466¢
+(day-weighted) is $158.195857, for **$29,227.98**.
 
 **Maryland renting family.** The lesser spouse's $40,000 allows the full $1,200 subtraction: $95,000 − $1,200 − $6,850 −
 3 × $3,200 = $77,350, and the row gives **$3,623**. The child is eight (no child credit), there is no federal EITC and
-the household is far above the renters' income limit. Local tax on $104,000 is $2,942.31 and sales $720, for
-**$19,778.31**.
+the household is far above the renters' income limit. Local tax is $2,162.061164 + $225.165913 and sales $720, for
+**$19,223.23**.
 
 **South Carolina owner.** AGI reaches the $95,000 end, so there is no SCIAD and $100,000 uses the schedule:
 5.21% × $100,000 − $966 = **$4,244**. Federal itemizing takes $18,000 + $4,244 + $1,797.480483, leaving
@@ -386,8 +386,8 @@ above the $30,020 family-credit limit. Fees are $26.724495 and sales $790.80, fo
 
 | 2026 yearly tax | MD | SC | VA | WV |
 | --- | ---: | ---: | ---: | ---: |
-| NY owner | $29,642.94 | $26,776.84 | $27,417.31 | $26,269.93 |
-| TX renting family | $19,778.31 | $15,482.80 | $16,964.40 (engine gap) | $16,590.52 |
+| NY owner | $29,227.98 | $26,776.84 | $27,417.31 | $26,269.93 |
+| TX renting family | $19,223.23 | $15,482.80 | $16,964.40 (engine gap) | $16,590.52 |
 
 The [goldens][goldens-2] pin the same fields as batch 1, and an independent script reproduced every value from the
 column parameters without the engine.
@@ -395,18 +395,18 @@ column parameters without the engine.
 ### Batch 2 edge-case probes
 
 Probes use whole-dollar wages with no premiums, deferrals, spending or miles. Each pins taxable income, schedule tax,
-the named credits and state tax, local lines as the default shares of gross, and the yearly total.
+the named credits and state tax, default local lines, and the yearly total.
 
 - **Maryland.** Single $100,000 keeps the $3,200 exemption: $93,400, **$4,385**; $100,001 gets $1,600: $95,001,
   **$4,461**. $104,999 uses the last row, **$4,696**; $105,000 reaches $100,000 and the schedule, $4,697.50, **$4,698**.
   Joint $50,000/$30,000 subtracts the capped $1,200, **$3,062**; $50,000/$900 subtracts $900, **$1,694**.
-  A $250,000 owner with $30,000 interest and a $10,000 bill removes $17,839 of income taxes and loses $3,750:
+  A $250,000 owner with $30,000 interest and a $10,000 bill removes $17,446 of income taxes and loses $3,750:
   $213,750, **$10,766**. The four refund-only cases and the senior-dependent boundary are detailed below.
   At taxable income of $500,000, $500,007 and $500,008, the schedule gives $27,135, $27,135.4375 and $27,135.50,
   rounding to **$27,135**, **$27,135** and **$27,136**. At $49,999 and $50,000 taxable, the state rows give $2,321 and
   $2,324 and the published Anne Arundel single-filer rows show **$1,349** and **$1,351**. The probe checks the default
-  local charge against gross, then enters each published county bill as an effective-gross override and checks its
-  inclusion in federal SALT. [Maryland tax tables][md-tables]
+  local charge against the weighted bills, then enters each bill as an effective-gross override and checks
+  its inclusion in federal SALT. [Maryland tax tables][md-tables]
 - **South Carolina.** Joint $59,999 and $60,000 leave $29,999 and $30,000 taxable, in rows **$596** and **$600**.
   Single $40,036 reduces SCIAD
   by $9.82, floored to $0: $25,036; $40,037 by $10.09, floored to $10: $25,047, both **$498**. $94,999 keeps $10 of
@@ -566,8 +566,8 @@ The regional hand CSV remains pending under [#736](https://github.com/yuorme/tax
 | --- | ---: | ---: |
 | Single retired | 151.86 / 1,651.86 | −179.48 / 3,400.52 |
 | Joint retired | 303.71 / 1,803.71 | 1,335.05 / 3,915.05 |
-| Single working | 35,207.31 / 36,707.31 | 37,745.94 / 40,325.94 |
-| Joint working | 10,891.90 / 12,391.90 | 12,402.57 / 14,982.57 |
+| Single working | 35,207.31 / 36,707.31 | 37,862.29 / 40,442.29 |
+| Joint working | 10,891.90 / 12,391.90 | 12,104.05 / 14,684.05 |
 
 ### Georgia, North Carolina and South Carolina senior acceptance
 
