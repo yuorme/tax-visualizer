@@ -73,7 +73,7 @@ for (const tenure of ["owner", "renter"] as const) {
       assert.equal(profileScenario(profile, tenure, "US-TX").nmCoveredQuarters, undefined);
       const full = check(s, 18);
       delete s.nmCoveredQuarters;
-      check(s, null);
+      check(s, 9);
       s.nmCoveredQuarters = { "adult-1": 0, "adult-2": 0 };
       const none = check(s, 0);
       assert.ok(Math.abs(full.knownTaxSubtotal - none.knownTaxSubtotal - 18) < 1e-8);

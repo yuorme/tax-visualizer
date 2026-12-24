@@ -375,11 +375,12 @@ for (const row of section125.pension) {
 test("Missing PIT-CG combines with dates, county and the last cent of an unresolved bill", () => {
   for (const [expenses, ranked] of [
     [16, true],
-    [17, false],
+    [17, true],
+    [27, false],
   ] as const) {
     const s = missingStatement(14, expenses);
     delete s.nmCoveredQuarters;
-    checkCare(s, ranked ? -4045.76 : null, ranked ? -1342 : null);
+    checkCare(s, expenses === 16 ? -4045.76 : ranked ? -4050.26 : null, ranked ? -1342 : null);
     if (!ranked) {
       const payroll = calculateHousehold(s, data).results[0].tax.lines.find(
         l => l.id === "nm-workers-compensation-assessment",

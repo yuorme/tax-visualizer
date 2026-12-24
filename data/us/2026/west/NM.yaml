@@ -1683,7 +1683,7 @@ employeePayroll:
   status: available
   programs:
     - id: nm-workers-compensation-assessment
-      program: nm-workers-compensation-assessment
+      program: nm-workers-compensation-assessment-v2
       stage: employee-payroll
       effective:
         from: 2026-01-01
@@ -1698,9 +1698,10 @@ employeePayroll:
         vintage: "2026"
         basis: derived
         estimated: true
-        derivation: Employee workers-compensation administration fee2.25/quarter effectiveJuly2025 throughJune2028.
-          One ordinary covered job, assume active on last working day of all4quarters if positive wages;
-          annual maximum4×2.25=9. No taxable-wage percentage/base cap. Employer2.55/quarter excluded.
+        derivation: For one ordinary covered job, the employee pays $2.25 per last working day
+          of a quarter covered from July 2025 through June 2028. Exclude the $2.55 employer share.
+          Four dates give a $9 maximum. Keep the full-year assumption for previously complete totals.
+          Otherwise use the midpoint of zero and four dates to minimize the largest absolute error.
       params:
         quarterly-employee-fee:
           status: available
@@ -1717,12 +1718,17 @@ employeePayroll:
           value: 4
           unit: count
           evidence: *a17
+        midpoint-quarters:
+          status: available
+          value: 2
+          unit: count
+          evidence: *a17
         annual-employee-maximum:
           status: available
           value: 9
           unit: USD/year
           evidence: *a17
-        condition: Per earner with positive annual covered wages, assume employed last working day of each quarter.
+        condition: Count covered quarter-ends for each positive-wage earner.
           Fixed fee; pretax payroll deductions do not reduce amount.
 housingCredits:
   status: available
