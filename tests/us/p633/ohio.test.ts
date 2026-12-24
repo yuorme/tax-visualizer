@@ -188,7 +188,7 @@ test("Periodic pensions qualify each spouse independently for the joint credit, 
   gap(scenario, "ohRetirementIncome");
   spouse.ohRetirementIncome = 8001;
   delete scenario.filingUnit.ohPriorLumpSumRetirementCredit;
-  gap(scenario, "ohPriorLumpSumRetirementCredit");
+  assert.equal(complete(scenario, data).tax("state-income"), golden.jointPension.state);
   scenario.filingUnit.ohPriorLumpSumRetirementCredit = false;
   const result = complete(scenario, data);
   assert.equal(result.income.stateReturn.bases[0].adjustedGrossIncome, golden.jointPension.agi);
@@ -564,11 +564,11 @@ test("Indian Hill checks line 3 before line 4 exemptions, including both sides o
   assert.equal(complete(scenario, data).tax("city-income"), golden.indianHillCutoff.afterExemption);
 });
 
-test("Missing retirement history cannot zero a carryforward above the annual income cutoff", () => {
+test("Blank retirement history means no carryforward, and a claimed one applies above the annual income cutoff", () => {
   const scenario = single(100000);
   Object.assign(scenario.filingUnit.adults[0], { age: 62, annualQualifyingPension: 8001, ohRetirementIncome: 8001 });
   delete scenario.filingUnit.ohPriorLumpSumRetirementCredit;
-  gap(scenario, "ohPriorLumpSumRetirementCredit");
+  assert.equal(complete(scenario, data).tax("state-income"), golden.highIncomeCarryforward.noElection);
   scenario.filingUnit.ohPriorLumpSumRetirementCredit = false;
   assert.equal(complete(scenario, data).tax("state-income"), golden.highIncomeCarryforward.noElection);
   scenario.filingUnit.ohPriorLumpSumRetirementCredit = true;
@@ -578,7 +578,8 @@ test("Missing retirement history cannot zero a carryforward above the annual inc
   delete scenario.filingUnit.ohAnnualLumpSumCarryforward;
   delete scenario.filingUnit.adults[0].annualQualifyingPension;
   delete scenario.filingUnit.adults[0].ohRetirementIncome;
-  gap(scenario, "ohPriorLumpSumRetirementCredit");
+  // Wages alone: $332 + 2.75% × ($100,000 − $1,900 − $26,050) = $2,313.375.
+  assert.equal(complete(scenario, data).tax("state-income"), 2313);
 });
 
 test("Federal dependency excludes childless EITC whichever return allows the Ohio exemption", () => {
@@ -625,7 +626,7 @@ test("A specified premium split preserves standard and itemized North Carolina c
   }
   delete scenario.filingUnit.ohPriorLumpSumRetirementCredit;
   const [home, comparison] = calculateHousehold(scenario, { ...year, jurisdictions: [ohio, nc] }).results;
-  assert.equal(home.tax.eligibleForRanking, false);
+  assert.equal(home.tax.eligibleForRanking, true);
   assert.equal(comparison.tax.eligibleForRanking, true);
 });
 

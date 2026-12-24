@@ -309,6 +309,8 @@ H is taxable Indian Hill income. School and city are the resulting estimates in 
   11,900,510 gives $79.09 single and $76.19 joint, plus $516.14 municipal in either case. With the local
   schedules now applied, the only remaining gap is the unanswered prior retirement election
   [#664](https://github.com/yuorme/tax-visualizer/issues/664). Both totals remain incomplete and unranked.
+- Later, a blank prior retirement credit came to [mean No](p664-oh.md#blank-prior-credit), so the p10, p414 and
+  p608-in totals above now complete.
 - p870 tests both tenures at home and beside Texas. The working single adds $20,000 pension to $100,000
   wages, subtracts $1,900 for traditional districts and exceeds the village retirement limit. Joint workers
   subtract two $2,150 exemptions. Both keep one district senior credit. Explicit zero-rate totals are unchanged.

@@ -5,6 +5,7 @@ import { socialSecurityMaxTaxableRate } from "../../engine/federal/seniors.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../engine/household.ts";
 import { maineProviderLimits } from "../../engine/state/credits/regions/ne/maine-care.ts";
 import { nmCountyEligible } from "../../engine/state/credits/regions/w/housing.ts";
+import { ohioHistoryAssumption } from "../../engine/state/mi-oh-claims.ts";
 
 export interface EstimateRequest {
   scenario: UsScenario;
@@ -232,6 +233,10 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
     const evidence = line.evidence.find(e => e.sources.length === 1 && e.sources.includes("p4-w-or-wbf-detail"));
     return { amount: line.amount, detail, earners: earners.join(" and "), evidence };
   }
+  const ohioHistory = (tax?: HouseholdJurisdictionResult["tax"]) =>
+    tax?.lines.some(line => "assumption" in line && line.assumption?.includes(ohioHistoryAssumption))
+      ? ohioHistoryAssumption
+      : undefined;
   function column(result?: HouseholdJurisdictionResult) {
     if (!result) return { status: "missing" } as const;
     for (const input of Object.values(result.inputs)) if (typeof input === "object") collect(input);
@@ -242,6 +247,7 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
       status: "available",
       tax: result.tax,
       wbf,
+      ohioHistory: ohioHistory(result.tax),
       inputs: result.inputs,
       assumptions,
       gallons: quantities.annualGasolineUsGallons,
@@ -261,11 +267,13 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
     chart: chartMembers.map(jurisdiction => {
       const tax = results.find(r => r.jurisdiction === jurisdiction)?.tax;
       const wbf = wbfDisclosure(tax);
+      const history = ohioHistory(tax);
       return {
         jurisdiction,
         total: tax?.netYearlyTax ?? null,
         subtotal: tax?.knownTaxSubtotal ?? null,
         ...(wbf && { assumption: `Oregon WBF · ${wbf.detail}` }),
+        ...(history && { assumption: history }),
       };
     }),
     quantities,
