@@ -206,15 +206,13 @@ export async function measureTimings(
 async function shareUsYear(files: readonly string[]) {
   delete process.env.US_YEAR_SNAPSHOT;
   if (!files.some(file => file.startsWith("tests/us/"))) return;
-  const folder = mkdtempSync(join(tmpdir(), "tax-us-year-"));
-  const load = promisify(execFile)(process.execPath, [
-    fileURLToPath(new URL("./us/test-fixtures/year-snapshot.ts", import.meta.url)),
-    join(folder, "year.v8"),
-  ]);
+  let folder = "";
+  let load: ChildProcess | undefined;
   const cleanUp = () => {
-    load.child.kill();
-    rmSync(folder, { recursive: true, force: true });
+    load?.kill();
+    if (folder) rmSync(folder, { recursive: true, force: true });
   };
+  // Listen before creating anything, so that no signal can end the process in between.
   process.once("exit", cleanUp);
   for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"] as const) {
     process.once(signal, () => {
@@ -222,9 +220,13 @@ async function shareUsYear(files: readonly string[]) {
       process.kill(process.pid, signal);
     });
   }
+  folder = mkdtempSync(join(tmpdir(), "tax-us-year-"));
+  const script = fileURLToPath(new URL("./us/test-fixtures/year-snapshot.ts", import.meta.url));
+  const loaded = promisify(execFile)(process.execPath, [script, join(folder, "year.v8")]);
+  load = loaded.child;
   const start = performance.now();
   try {
-    process.env.US_YEAR_SNAPSHOT = (await load).stdout;
+    process.env.US_YEAR_SNAPSHOT = (await loaded).stdout;
     console.log(`Loaded the US test data in ${((performance.now() - start) / 1000).toFixed(1)}s`);
   } catch (error) {
     console.warn("Could not share the US test data. Each test file loads it.", error);

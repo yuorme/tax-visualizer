@@ -195,7 +195,7 @@ test("a shard shares one private snapshot and deletes it, whether its tests pass
         if ((fs.statSync(name).mode & 0o777) !== mode) throw new Error("not private: " + name);
     }`)}`,
   );
-  // A reference left in the environment must not reach the tests.
+  // The run replaces a reference left in the environment.
   const passed = node(shard, `${"0".repeat(64)} /missing`);
   assert.equal(passed.status, 0, passed.stdout + passed.stderr);
   assert.equal(passed.stdout.match(/source: snapshot/g)?.length, 2, passed.stdout);
@@ -210,8 +210,10 @@ test("a shard whose data fails to load runs without a snapshot and reports the l
   const { node, write, edit, leftovers } = checkout(t);
   write("tests/us/a.test.ts", testFile("() => {}"));
   edit(texas, "jurisdiction: US-TX", "jurisdiction: US-TX\njurisdiction: US-TX");
-  const result = node(shard);
+  // Nor may the tests fall back to a reference left in the environment.
+  const result = node(shard, `${"0".repeat(64)} /missing`);
   assert.equal(result.status, 1);
+  assert.doesNotMatch(result.stdout, /Not using the test run's/);
   assert.match(result.stderr, /Could not share the US test data/);
   assert.match(result.stdout, /TX\.yaml: Map keys must be unique/);
   assert.deepEqual(leftovers(), []);
