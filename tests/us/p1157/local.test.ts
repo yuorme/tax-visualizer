@@ -307,9 +307,21 @@ test("Filed returns withhold the same unknown facts", () => {
   const missing = price({ ...or, base, schedule });
   assert.ok(missing.status === "incomplete");
   assert.match(missing.gaps[0].reason, pers);
+  or.jurisdictionInputs.ordinaryPrivatePension = true;
+  assert.equal(cents(unwrap(price({ ...or, base, schedule })).returnLines.cityIncomeTax), 7.43);
+  delete or.jurisdictionInputs.ordinaryPrivatePension;
   or.filingUnit.adults[0].orPension = "federal";
   Object.assign(or.filingUnit.adults[0], { orPriorService: 0, orTotalService: 300 });
   assert.equal(unwrap(price({ ...or, base, schedule })).returnLines.countyIncomeTax, undefined);
+  // An unclassified $150 pension moves Oregon tax by about $13. Crossing $20,000 taxable adds $7.43 of arts tax.
+  for (const [income, status] of [
+    [22960, "incomplete"],
+    [23960, "complete"],
+  ] as const) {
+    const x = filed("US-OR", income);
+    Object.assign(x.filingUnit.adults[0], { annualQualifyingPension: 150, orSevereDisability: false });
+    assert.equal(calculateStateBase(x, { federalData: year.federal }).status, status);
+  }
   // $200 more or less in Maryland income moves state tax by under $15 and both taxes by more.
   const md = filed("US-MD", 60200);
   const [adult] = md.filingUnit.adults;

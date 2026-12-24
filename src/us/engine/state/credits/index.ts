@@ -462,7 +462,7 @@ export function createStateCreditCalculator(
           ...(facts.ordinaryPrivatePension && { orLocalPension: "private" }),
         },
         v => calculate({ ...input, jurisdictionInputs: v }),
-        r => decimalSum(r.netIncomeTax, r.returnLines.localPensionTax ?? 0),
+        r => r.netIncomeTax,
       );
     }
     if (facts.midwestClaimBound || input.base.returnLines.wiRestrictedRetirement) return calculate(input);
