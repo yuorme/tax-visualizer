@@ -192,8 +192,6 @@ export interface JurisdictionInputs {
   westRetirementBound?: "minimum" | "maximum";
   /** Price partial service where OR-ASC 811 stops growing, or just the younger spouse's taxable pension. */
   orPensionCase?: "credit-limit" | "younger-only";
-  /** Whether ordinary pensions are Oregon PERS, which local taxes exempt. Absent on standalone filed returns. */
-  orLocalPension?: "private" | "exempt";
   /** Interior probes of missing Oregon expenses and pre-1991 service, between the two filed endpoints. */
   orMedicalFraction?: number;
   /** Share of unclassified pension distributions exempt on N-11 line 13 during repricing. */

@@ -1,10 +1,7 @@
 import { attainedAge } from "../../../../../contracts/household.ts";
-import type { FederalData } from "../../../../../data/schema.ts";
-import type { Fields } from "../../../../federal/parameters.ts";
 import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { oregonPensionLimit } from "../../../credits/regions/w/oregon.ts";
 import { itemizationCredit } from "../../../credits/shared.ts";
-import type { CreditInput } from "../../../credits/types.ts";
 import { byStatus, CoverageError, federalLines, number } from "../../shared.ts";
 import type { BaseRuleContext } from "../../types.ts";
 import { roundedRatio } from "./common.ts";
@@ -62,12 +59,14 @@ function specialMedical({ input, program }: BaseRuleContext, medical: number, fl
   return known + (bound === "minimum" ? low : high);
 }
 
-function pensionLines(
-  input: Pick<CreditInput, "filingUnit" | "jurisdictionInputs" | "data" | "federal">,
-  p: Fields,
-  federalData?: FederalData,
-) {
+export function oregonRetirement(context: BaseRuleContext) {
+  const { input, program } = context;
   const { adults, filingStatus } = input.filingUnit;
+  const p = program.params;
+  const boxes = adults.reduce(
+    (sum, a) => sum + Number(attainedAge(a) >= number(p, "senior-age", "years")) + Number(!!a.legallyBlind),
+    0,
+  );
   const scale = 10 ** number(p, "service-decimals", "count");
   const uncertain = new Set<number>();
   const net = adults.map((a, i) => {
@@ -111,7 +110,7 @@ function pensionLines(
     const credit = itemizationCredit(input.data.incomeTax.credits, "or-retirement-income-credit-v1", filingStatus);
     if (credit) {
       const age = number(credit.params, "minimum-age", "years");
-      let remaining = oregonPensionLimit(input, credit.params, false, federalData);
+      let remaining = oregonPensionLimit(input, credit.params, false, context.options.federalData);
       for (const [i, a] of adults.entries())
         if (!uncertain.has(i) && a.age >= age) remaining = Math.max(0, remaining - net[i]);
       for (const i of uncertain) {
@@ -124,45 +123,12 @@ function pensionLines(
     }
   }
   return {
-    pensionSubtraction: adults.reduce((sum, a, i) => sum + Math.round(a.annualQualifyingPension ?? 0) - net[i], 0),
-    primaryTaxablePension: net[0],
-    spouseTaxablePension: net[1] ?? 0,
-  };
-}
-
-// Keep the filed deduction, federal subtraction and non-pension adjustments fixed for credit-stage trials.
-export function filedOregonPensionBase(input: CreditInput, federalData?: FederalData) {
-  const { base, data } = input;
-  const set = data.incomeTax.base;
-  const rule = set.status === "available" && set.programs.find(p => p.program === "or-resident-base-v2");
-  if (!rule || base.returnLines.pensionSubtraction === undefined) return base;
-  const lines = pensionLines(input, rule.params, federalData);
-  const delta = lines.pensionSubtraction - base.returnLines.pensionSubtraction;
-  if (!delta && lines.primaryTaxablePension === base.returnLines.primaryTaxablePension) return base;
-  const adjustedGrossIncome = base.adjustedGrossIncome - delta;
-  return {
-    ...base,
-    adjustedGrossIncome,
-    subtractions: base.subtractions + delta,
-    taxableIncome: Math.max(0, adjustedGrossIncome - base.federalTaxSubtraction - base.deduction - base.exemptions),
-    returnLines: { ...base.returnLines, ...lines },
-  };
-}
-
-export function oregonRetirement(context: BaseRuleContext) {
-  const { input, program } = context;
-  const { adults, filingStatus } = input.filingUnit;
-  const p = program.params;
-  const boxes = adults.reduce(
-    (sum, a) => sum + Number(attainedAge(a) >= number(p, "senior-age", "years")) + Number(!!a.legallyBlind),
-    0,
-  );
-  const pensions = pensionLines(input, p, context.options.federalData);
-  return {
     additional: boxes * byStatus(p, "additional-standard", filingStatus),
     lines: (medical: number, floor: number, standard: boolean) => ({
       socialSecuritySubtraction: Math.round(taxableBenefitTotal(input.filingUnit)),
-      ...pensions,
+      pensionSubtraction: adults.reduce((sum, a, i) => sum + Math.round(a.annualQualifyingPension ?? 0) - net[i], 0),
+      primaryTaxablePension: net[0],
+      spouseTaxablePension: net[1] ?? 0,
       medicalMinimumAge: number(p, "medical-age", "years"),
       specialMedical: specialMedical(context, medical, floor, standard),
     }),

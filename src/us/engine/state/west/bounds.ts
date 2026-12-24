@@ -5,7 +5,6 @@ import type { CoverageGap, Covered } from "../../../contracts/values.ts";
 import type { JurisdictionData } from "../../../data/schema.ts";
 import { number } from "../../federal/parameters.ts";
 import { westPensionType } from "../base/regions/w/retirement.ts";
-import { oregonLocalGap } from "../credits/regions/w/oregon-local.ts";
 
 const claims = new Set([
   "hiDisability",
@@ -56,9 +55,8 @@ export function priceWestReturn<T>(
   inputs: JurisdictionInputs,
   price: (v: JurisdictionInputs) => Covered<T>,
   score: (value: T) => number,
-  stage: "filed-base" | "filed-credit" | ((value: T) => { federalTax: number; subtractions: number }),
+  household?: (value: T) => { federalTax: number; subtractions: number },
 ): Covered<T> {
-  const household = typeof stage === "function" ? stage : undefined;
   const { jurisdiction } = data;
   const { adults } = unit;
   const pension =
@@ -73,27 +71,18 @@ export function priceWestReturn<T>(
         (a.orPriorService === undefined || !a.orTotalService),
     );
   const bill = westGrossBill(data, unit, inputs);
-  // An ordinary pension can be Oregon PERS, which Metro, Multnomah County and Portland exempt.
-  // The launch examples state a private pension.
-  const local =
-    jurisdiction === "US-OR" &&
-    !inputs.orLocalPension &&
-    !inputs.ordinaryPrivatePension &&
-    adults.some(a => a.annualQualifyingPension && (a.orPension ?? "ordinary") === "ordinary");
   const common: JurisdictionInputs = {
     ...inputs,
     westPricing: true,
-    ...(jurisdiction === "US-OR" && { orLocalPension: inputs.orLocalPension ?? "private" }),
     ...(pension && { ordinaryPrivatePension: true }),
     ...(bill && { propertyReliefAlreadyIncluded: true }),
   };
   const strict = price(common);
   const gap = strict.status === "incomplete" ? strict.gaps.find(g => claims.has(g.path)) : undefined;
-  if (!gap && !pension && !service && !bill && !local) return strict;
+  if (!gap && !pension && !service && !bill) return strict;
   if (strict.status === "incomplete" && !gap) return strict;
   const minimum: JurisdictionInputs = { ...common, westRetirementBound: "minimum" };
-  // A standalone credit caller may have supplied either endpoint of an unresolved pension.
-  const baseline = gap || (stage === "filed-credit" && (pension || service)) ? price(minimum) : strict;
+  const baseline = gap ? price(minimum) : strict;
   if (baseline.status === "incomplete") return baseline;
   let low = score(baseline.value) + (bill?.value ?? 0);
   let high = low;
@@ -119,23 +108,6 @@ export function priceWestReturn<T>(
       { ...minimum, orPensionCase: "younger-only" },
       { ...minimum, westRetirementBound: "maximum", orPensionCase: "credit-limit" },
     );
-  }
-  const interiorCases = [minimum];
-  if (local) {
-    const exempt = variants.map(v => ({ ...v, orLocalPension: "exempt" as const }));
-    const first = price(exempt[0]);
-    if (first.status === "incomplete") return first;
-    // A local gap that already blocks the filed credit stage alone needn't suppress a usable base.
-    // Smaller local spreads must still be combined with the other missing facts at both stages.
-    if (stage !== "filed-base" || Math.abs(score(first.value) - score(baseline.value)) <= materiality.annualTaxUsd) {
-      const result = compare(exempt[0], oregonLocalGap, first);
-      if (result) return result;
-      // Other deductions can move income across a local threshold even if the first totals agree.
-      if (pension || service || gap || bill) {
-        variants.push(...exempt);
-        interiorCases.push(exempt[0]);
-      }
-    }
   }
   // A lower preliminary Oregon payment can push federal taxable income into the
   // next table row. With federal tax fixed, the state chart is monotone between
@@ -215,21 +187,14 @@ export function priceWestReturn<T>(
   for (const v of variants.slice(1)) {
     const result = compare(
       v,
-      v.orLocalPension === "exempt"
-        ? oregonLocalGap
-        : v.pensionFullyExempt || v.orPensionCase
-          ? pension
-            ? classification
-            : prior
-          : (gap ?? prior),
+      v.pensionFullyExempt || v.orPensionCase ? (pension ? classification : prior) : (gap ?? prior),
     );
     if (result) return result;
   }
-  if (uncertainty)
-    for (const v of interiorCases) {
-      const result = interior(v, uncertainty);
-      if (result) return result;
-    }
+  if (uncertainty) {
+    const result = interior(minimum, uncertainty);
+    if (result) return result;
+  }
   if (bill) {
     const reason = { path: "annualPropertyBill", reason: "Enter the final property bill after relief (#794)" };
     // Check zero first so large bills stop immediately. Interior dollar amounts can
@@ -239,10 +204,8 @@ export function priceWestReturn<T>(
         const result = compare({ ...v, annualOwnerTax: { ...bill, value } }, reason);
         if (result) return result;
       }
-      for (const v of interiorCases) {
-        const result = interior({ ...v, annualOwnerTax: { ...bill, value } }, reason);
-        if (result) return result;
-      }
+      const result = interior({ ...minimum, annualOwnerTax: { ...bill, value } }, reason);
+      if (result) return result;
     }
   }
   return baseline;

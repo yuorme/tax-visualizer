@@ -446,13 +446,9 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
           ...unit,
         });
         if (credit.status === "incomplete") return credit;
-        const { netIncomeTax, returnLines } = credit.value;
-        // A pension's class also changes the Oregon local estimate.
-        const tax = decimalSum(netIncomeTax, returnLines.localPensionTax ?? 0);
-        return { status: "complete", value: { bases: bases.value, tax } };
+        return { status: "complete", value: { bases: bases.value, tax: credit.value.netIncomeTax } };
       },
       r => r.tax,
-      "filed-base",
     );
     if (outcome.status === "incomplete") return outcome;
     return filedItemization ?? { status: "complete", value: outcome.value.bases };
