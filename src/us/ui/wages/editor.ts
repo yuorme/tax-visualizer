@@ -5,11 +5,12 @@ import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import { $ } from "../../../ui/dom.ts";
 import { changeHome, type UsScenario } from "../../contracts/household.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
+import { textBoxes } from "../boxes.ts";
 import { regionChart, regionLabel, regionOf } from "../regions/chart.ts";
 import { topicEditor } from "../topics/editor.ts";
 import type { EstimateRequest, TopicEstimate } from "../topics/estimate.ts";
 import type { Region } from "../topics/view.ts";
-import { type WageDraft, wageHash, wholeDollarScenario } from "./draft.ts";
+import { acceptDraft, openedScenario, type WageDraft } from "./draft.ts";
 import { field, input, maxDependents, numberField, readFilingUnit, showPeople, wageDollars } from "./fields.ts";
 import { showEstimate } from "./result.ts";
 import css from "./wages.css" with { type: "text" };
@@ -18,7 +19,11 @@ function info(name: string, text: string) {
   return `<button type="button" class="info" aria-label="${name}" data-tip="${text}">i</button>`;
 }
 
-export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: string) => void) {
+export function wageEditor(
+  root: HTMLElement,
+  commit: (draft: WageDraft, hash: string) => void,
+  refuse: () => void = () => {},
+) {
   root.innerHTML = `<style>${css}</style><div class="us-workspace">
     <section class="us-card" id="us-region-chart" aria-labelledby="us-chart-title"></section>
     <section class="us-card"><div class="lbl-row"><h2>Wage household</h2>
@@ -49,7 +54,8 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
   const results = $("us-estimate");
   const copy = $<HTMLButtonElement>("copy-link");
   const calculator = new CalculationClient<EstimateRequest, TopicEstimate>(workerSource);
-  const topics = topicEditor($("us-topics"), update);
+  const boxes = textBoxes(box => (box.form === form ? () => finishBox(box) : undefined));
+  const topics = topicEditor($("us-topics"), boxes, update);
   const chart = regionChart($("us-region-chart"), region => {
     topics.view.region = region;
     update();
@@ -57,7 +63,8 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
   let base: UsScenario;
   let defaults: Set<string>;
   let generation = 0;
-  let dirtyAgeEl: HTMLInputElement | null = null;
+  /** The control whose edit the whole household refused. The reason stays there until something is accepted. */
+  let refused: HTMLElement | undefined;
 
   async function calculate(scenario: UsScenario, region: Region, current: number) {
     results.textContent = "Calculating…";
@@ -86,7 +93,9 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
     }
   }
 
-  function update() {
+  function update(edited?: HTMLElement) {
+    // The form is read below, so no box may still hold half-typed text.
+    boxes.finish();
     const current = ++generation;
     const selectedHome = jurisdictionSchema.parse(home.value);
     if (base.home !== selectedHome) {
@@ -109,15 +118,21 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
       origin.textContent = control.value === "" ? "" : defaults.has(control.name) ? "Default" : "User-entered";
     }
     try {
-      const scenario = topics.read({ ...structuredClone(base), filingUnit: readFilingUnit(base.filingUnit) });
+      // A refused edit may have been partly written, so it only ever touches a copy.
+      const next = structuredClone(base);
+      const read = topics.read({ ...next, filingUnit: readFilingUnit(next.filingUnit) });
       const seeded = Array.from(controls, el => el.name).filter(key => defaults.has(key));
       if (topics.defaultTenure) seeded.push("tenure");
       const view = topics.view;
       const hasView =
         view.region || view.destination || view.topic !== "Household" || view.units !== "us" || view.advanced.length;
-      const draft = { scenario, defaults: seeded, ...(hasView && { view: structuredClone(view) }) };
-      const hash = wageHash(draft);
+      const { draft, hash } = acceptDraft(
+        { scenario: read, defaults: seeded, ...(hasView && { view: structuredClone(view) }) },
+        base,
+      );
+      const { scenario } = draft;
       base = scenario;
+      refused = undefined;
       commit(draft, hash);
       topics.setInvalid(false);
       topics.accept(scenario);
@@ -130,77 +145,47 @@ export function wageEditor(root: HTMLElement, commit: (draft: WageDraft, hash: s
       copy.disabled = true;
       $("share-fallback").hidden = true;
       $("share-status").textContent = "";
-      const invalid = root.querySelector<HTMLInputElement>('[aria-invalid="true"]');
+      let invalid = root.querySelector<HTMLElement>('[aria-invalid="true"]');
+      if (!invalid) {
+        if (!refused?.isConnected) refused = edited;
+        if (refused?.isConnected) invalid = refused;
+        invalid?.setAttribute("aria-invalid", "true");
+      }
       errorMessage.textContent = error instanceof Error ? error.message : "Check the household entries.";
       if (invalid) {
-        invalid.after(errorMessage);
+        (invalid.closest("label") ?? invalid).after(errorMessage);
         invalid.setAttribute("aria-describedby", errorMessage.id);
       } else form.append(errorMessage);
       results.textContent = "Complete the household entries to see your estimate.";
       chart.clear(results.textContent);
+      refuse();
     }
   }
 
-  const isCareMemberAge = (el: EventTarget | null): el is HTMLInputElement => {
-    if (!(el instanceof HTMLInputElement)) return false;
-    const carePersons = base?.filingUnit.dependentCare?.persons;
-    if (!carePersons?.length) return false;
-    if (el.name.startsWith("dependent-age-")) {
-      const idx = Number(el.name.slice("dependent-age-".length)) - 1;
-      const id = base.filingUnit.dependents[idx]?.id;
-      return id !== undefined && carePersons.some(p => p.personId === id);
-    }
-    if (el.name.startsWith("age-")) {
-      const idx = Number(el.name.slice("age-".length)) - 1;
-      const id = base.filingUnit.adults[idx]?.id;
-      return id !== undefined && carePersons.some(p => p.personId === id);
-    }
-    return false;
-  };
-  const commitAgeInput = (el: HTMLInputElement) => {
-    dirtyAgeEl = null;
-    defaults.delete(el.name);
-    update();
-  };
+  function finishBox(box: HTMLInputElement) {
+    defaults.delete(box.name);
+    update(box);
+    if (box.hasAttribute("data-money") && box.validity.valid && Number.isSafeInteger(wageDollars(box.value)))
+      box.value = wageDollars(box.value).toLocaleString("en-US");
+  }
 
   form.addEventListener("submit", e => {
     e.preventDefault();
-    if (dirtyAgeEl && document.activeElement === dirtyAgeEl) commitAgeInput(dirtyAgeEl);
+    boxes.finish();
   });
-  form.addEventListener("input", event => {
-    const el = event.target;
-    if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement)) return;
-    // Defer year-end age commits for care members to change/blur so multi-digit typing (e.g. 12 -> 13) keeps compatible care ages.
-    if (isCareMemberAge(el)) {
-      dirtyAgeEl = el;
-      return;
-    }
-    defaults.delete(el.name);
-    update();
-  });
-  form.addEventListener("change", event => {
-    const el = event.target;
-    if (el instanceof HTMLInputElement && (el === dirtyAgeEl || isCareMemberAge(el))) {
-      commitAgeInput(el);
-      return;
-    }
-    if (
-      el instanceof HTMLInputElement &&
-      el.hasAttribute("data-money") &&
-      el.validity.valid &&
-      Number.isSafeInteger(wageDollars(el.value))
-    )
-      el.value = wageDollars(el.value).toLocaleString("en-US");
-  });
-  form.addEventListener("focusout", event => {
-    const el = event.target;
-    if (el instanceof HTMLInputElement && el === dirtyAgeEl) commitAgeInput(el);
+  form.addEventListener("input", ({ target }) => {
+    const choice =
+      target instanceof HTMLSelectElement || (target instanceof HTMLInputElement && target.type === "checkbox");
+    if (!choice) return;
+    defaults.delete(target.name);
+    update(target);
   });
 
   return {
     restore(draft: WageDraft) {
-      dirtyAgeEl = null;
-      base = wholeDollarScenario(draft.scenario);
+      boxes.discard();
+      refused = undefined;
+      base = openedScenario(draft.scenario);
       defaults = new Set(draft.defaults);
       topics.restore(draft.view, defaults.has("tenure"));
       home.value = base.home;

@@ -2,6 +2,7 @@ import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import { $, qs } from "../../../ui/dom.ts";
 import { comparisonBills, pruneDcDisabilityClaimants, type UsScenario } from "../../contracts/household.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
+import type { TextBoxes } from "../boxes.ts";
 import {
   applyCareDraft,
   type CareDraft,
@@ -20,6 +21,8 @@ import {
   applyTopicPending,
   FieldError,
   fieldsFor,
+  pitCgEdits,
+  pitCgFieldId,
   showsComparisonBill,
   showsState,
   type TopicField,
@@ -61,7 +64,7 @@ function cloneCareDraft(draft: CareDraft): CareDraft {
   };
 }
 
-export function topicEditor(root: HTMLElement, update: () => void) {
+export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited?: HTMLElement) => void) {
   root.innerHTML = `<style>${css}</style><div class="us-topic-toolbar">
     <label>Topic <select id="us-topic"></select></label>
     <label>Level <select id="us-level"><option>Basic</option><option>Advanced</option></select></label>
@@ -80,10 +83,9 @@ export function topicEditor(root: HTMLElement, update: () => void) {
   let lastHome: UsScenario["home"] | undefined;
   let lastYear: UsScenario["year"] | undefined;
   let lastUnit: UsScenario["filingUnit"] | undefined;
-  let typing = "";
   let lastScenario: UsScenario;
   let lastEstimate: TopicEstimate | undefined;
-  // Keep conditional inputs mounted between keystrokes and the worker's reply.
+  // Keep conditional inputs mounted between an edit and the worker's reply.
   const noOkRelief: TopicEstimate["okRelief"] = { gaps: [], sales: false, property: false };
   let okRelief = noOkRelief;
   let meCare: TopicEstimate["meCare"];
@@ -118,7 +120,6 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     view.topic = topicNames.find(n => n === picker.value) ?? "Household";
     view.units = units.value === "metric" ? "metric" : "us";
     view.destination = destination.value ? jurisdictionSchema.parse(destination.value) : undefined;
-    typing = "";
     update();
   }
   picker.onchange = navigate;
@@ -145,6 +146,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
         if (key.startsWith("ndPension-") && key.endsWith(`-${recipient}`)) pending.delete(key);
       }
     }
+    pending.delete(id); // Keep the latest edit last.
     pending.set(id, value);
   }
 
@@ -190,27 +192,19 @@ export function topicEditor(root: HTMLElement, update: () => void) {
           const targetEl = document.getElementById(`us-topic-${target}`);
           if (targetEl instanceof HTMLInputElement || targetEl instanceof HTMLSelectElement) targetEl.value = "";
         }
-        typing = "";
-        update();
+        update(control);
       } else {
         openAdvancedAndFocus(id);
       }
     };
     row.append(action);
     if (control instanceof HTMLInputElement || control instanceof HTMLSelectElement) {
-      control.oninput = () => {
+      const commit = () => {
         recordEdit(f.id, control.value.trim());
-        typing = f.id;
-        update();
+        update(control);
       };
-      control.onblur = () => {
-        if (typing === f.id) {
-          typing = "";
-          queueMicrotask(() => {
-            if (!pending.size && carePending === null && lastScenario) render(lastScenario, lastEstimate);
-          });
-        }
-      };
+      if (control instanceof HTMLInputElement) boxes.bind(control, commit);
+      else control.oninput = commit;
     }
     return row;
   }
@@ -248,7 +242,6 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       }
       carePending = draft;
       clearCareClaim = false;
-      typing = "";
       render(lastScenario, lastEstimate);
       update();
     };
@@ -275,7 +268,6 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       draft.rows = reassignCareDraftRow(lastScenario.filingUnit, draft.rows, index, personSelect.value);
       carePending = draft;
       clearCareClaim = false;
-      typing = "";
       render(lastScenario, lastEstimate);
       update();
     };
@@ -303,31 +295,15 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     ageInput.inputMode = "numeric";
     ageInput.autocomplete = "off";
     ageInput.setAttribute("aria-describedby", origin.id);
-    const commitAge = () => {
+    boxes.bind(ageInput, () => {
       const draft = currentCareDraft(lastScenario);
       const row = draft.rows[index];
       if (!row) return;
       row.ageAtCare = ageInput.value.trim();
       carePending = draft;
       clearCareClaim = false;
-      typing = "";
-      update();
-    };
-    ageInput.oninput = () => {
-      typing = `care-age-${n}`;
-    };
-    ageInput.onchange = commitAge;
-    ageInput.onblur = () => {
-      if (typing === `care-age-${n}`) {
-        commitAge();
-      }
-    };
-    ageInput.onkeydown = event => {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        commitAge();
-      }
-    };
+      update(ageInput);
+    });
     ageWrap.append(ageCaption, ageInput);
 
     const expWrap = node("div");
@@ -349,24 +325,15 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     expInput.inputMode = "decimal";
     expInput.autocomplete = "off";
     expInput.setAttribute("aria-describedby", origin.id);
-    expInput.oninput = () => {
+    boxes.bind(expInput, () => {
       const draft = currentCareDraft(lastScenario);
       const row = draft.rows[index];
       if (!row) return;
       row.netExpenses = expInput.value.trim();
       carePending = draft;
       clearCareClaim = false;
-      typing = `care-expenses-${n}`;
-      update();
-    };
-    expInput.onblur = () => {
-      if (typing === `care-expenses-${n}`) {
-        typing = "";
-        queueMicrotask(() => {
-          if (!pending.size && carePending === null && lastScenario) render(lastScenario, lastEstimate);
-        });
-      }
-    };
+      update(expInput);
+    });
     expWrap.append(expCaption, expInput);
     grid.append(ageWrap, expWrap);
 
@@ -384,7 +351,6 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       row.incapableOfSelfCare = checkInput.checked;
       carePending = draft;
       clearCareClaim = false;
-      typing = "";
       update();
     };
     const incapableInfo = infoButton(`About care person ${n} incapable of self-care`, incapableTip());
@@ -623,22 +589,13 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       excludedInput.autocomplete = "off";
       excludedInput.placeholder = "0";
       excludedInput.setAttribute("aria-describedby", excludedOrigin.id);
-      excludedInput.oninput = () => {
+      boxes.bind(excludedInput, () => {
         const next = currentCareDraft(lastScenario);
         next.excludedBenefits = excludedInput.value.trim();
         carePending = next;
         clearCareClaim = false;
-        typing = "care-excluded";
-        update();
-      };
-      excludedInput.onblur = () => {
-        if (typing === "care-excluded") {
-          typing = "";
-          queueMicrotask(() => {
-            if (!pending.size && carePending === null && lastScenario) render(lastScenario, lastEstimate);
-          });
-        }
-      };
+        update(excludedInput);
+      });
       const clearExcluded = node("button", "Clear");
       clearExcluded.type = "button";
       clearExcluded.id = "us-topic-care-excluded-clear";
@@ -650,7 +607,6 @@ export function topicEditor(root: HTMLElement, update: () => void) {
         excludedInput.value = "";
         carePending = next;
         clearCareClaim = false;
-        typing = "";
         update();
       };
       excludedRow.append(excludedCaption, excludedInput, clearExcluded);
@@ -670,7 +626,6 @@ export function topicEditor(root: HTMLElement, update: () => void) {
         if (replacingLegacy) next.legacyPending = true;
         carePending = next;
         clearCareClaim = false;
-        typing = "";
         render(lastScenario, lastEstimate);
         if (!replacingLegacy) update();
         const focusId =
@@ -686,7 +641,6 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       clearAll.onclick = () => {
         carePending = { rows: [], excludedBenefits: "" };
         clearCareClaim = true;
-        typing = "";
         render(lastScenario, lastEstimate);
         update();
       };
@@ -725,10 +679,10 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       select.value = entry.personId;
 
       const ageInput = $<HTMLInputElement>(`us-topic-care-age-${n}`);
-      if (typing !== `care-age-${n}` || document.activeElement !== ageInput) ageInput.value = entry.ageAtCare;
+      if (boxes.open !== ageInput) ageInput.value = entry.ageAtCare;
 
       const expInput = $<HTMLInputElement>(`us-topic-care-expenses-${n}`);
-      if (typing !== `care-expenses-${n}` || document.activeElement !== expInput) expInput.value = entry.netExpenses;
+      if (boxes.open !== expInput) expInput.value = entry.netExpenses;
 
       const checkInput = $<HTMLInputElement>(`us-topic-care-incapable-${n}`);
       checkInput.checked = entry.incapableOfSelfCare;
@@ -738,9 +692,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
     });
 
     const excludedInput = $<HTMLInputElement>("us-topic-care-excluded");
-    if (typing !== "care-excluded" || document.activeElement !== excludedInput) {
-      excludedInput.value = draft.excludedBenefits;
-    }
+    if (boxes.open !== excludedInput) excludedInput.value = draft.excludedBenefits;
     const excludedOrigin = $("us-topic-care-excluded-origin");
     excludedOrigin.textContent = savedExcluded !== undefined ? "User-entered" : "Default";
     $<HTMLButtonElement>("us-topic-care-excluded-clear").hidden =
@@ -773,7 +725,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
         repaired = true;
       }
       // Commit the repaired link after the current worker reply finishes rendering.
-      if (repaired) queueMicrotask(update);
+      if (repaired) boxes.whenFinished(update);
       okRelief = estimate.okRelief;
       meCare = estimate.meCare;
       nhDp8 = estimate.nhDp8;
@@ -814,17 +766,23 @@ export function topicEditor(root: HTMLElement, update: () => void) {
   }
 
   function renderFields(parent: HTMLElement, fields: TopicField[], advanced: boolean, estimate?: TopicEstimate) {
-    // Keep focused inputs mounted when another field appears, e.g. relief after the first digit of a bill.
+    // Keep focused inputs mounted when another field appears, e.g. relief after a bill. The row being typed in stays
+    // until its text counts, even if a late worker reply no longer asks for it.
+    const typed = boxes.open && parent.contains(boxes.open) ? boxes.open.closest(".us-topic-row") : null;
     const rows = new Map(Array.from(parent.children, row => [(row as HTMLElement).dataset.binding, row]));
     const bindings = fields.map(f => {
       const editable = !!f.set && (advanced || !!f.alwaysEditable);
       const key = JSON.stringify([f.id, f.label, editable, f.choices, f.clearLabel, f.hideClear]);
+      if (typed && boxes.open?.id === `us-topic-${f.id}`) {
+        rows.delete((typed as HTMLElement).dataset.binding);
+        return { f, row: typed, editable };
+      }
       const row = rows.get(key) ?? createRow(f, editable);
       (row as HTMLElement).dataset.binding = key;
       rows.delete(key);
       return { f, row, editable };
     });
-    for (const row of rows.values()) row.remove();
+    for (const row of rows.values()) if (row !== typed) row.remove();
     bindings.forEach(({ f, row, editable }, i) => {
       if (parent.children[i] !== row) parent.insertBefore(row, parent.children[i] ?? null);
       const el = $(`us-topic-${f.id}`);
@@ -841,7 +799,7 @@ export function topicEditor(root: HTMLElement, update: () => void) {
         el.value = pending.get(f.id) ?? f.entry;
       } else if (el instanceof HTMLInputElement) {
         el.placeholder = f.effective;
-        if (typing !== f.id || document.activeElement !== el) el.value = pending.get(f.id) ?? f.entry;
+        if (boxes.open !== el) el.value = pending.get(f.id) ?? f.entry;
       } else {
         el.textContent = f.effective || f.entry || (estimate ? "Unavailable" : "Calculating…");
       }
@@ -856,7 +814,6 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       carePending = null;
       dcCarePending = undefined;
       clearCareClaim = false;
-      typing = "";
       lastHome = undefined;
       okRelief = noOkRelief;
       meCare = undefined;
@@ -895,7 +852,6 @@ export function topicEditor(root: HTMLElement, update: () => void) {
           "paCityIncomeTaxPercentOfGross",
         ])
           pending.delete(id);
-        typing = "";
       }
       if (view.destination === s.home) view.destination = lastHome;
       if (s.home !== "US-NH" && view.destination !== "US-NH") {
@@ -936,19 +892,17 @@ export function topicEditor(root: HTMLElement, update: () => void) {
           if (!s.filingUnit.adults.some(adult => adult.id === id)) delete entries[id];
         if (!Object.keys(entries).length) delete s[key];
       }
+      let careRows: CareDraft["rows"] | undefined;
       try {
         if (view.topic === "Dependent care") {
           if (carePending !== null || clearCareClaim) {
             // A pending split refers to the previous federal expenses.
             pending.delete("meStar5");
             meCare = undefined;
-            if (carePending !== null && lastUnit) {
-              carePending = {
-                ...carePending,
-                rows: syncCareDraftRows(lastUnit, s.filingUnit, carePending.rows),
-              };
-            }
-            applyCareDraft(s.filingUnit, carePending ?? { rows: [], excludedBenefits: "" }, clearCareClaim);
+            const draft = carePending ?? { rows: [], excludedBenefits: "" };
+            // Keep the draft itself until the household is accepted, in case the person returns.
+            careRows = lastUnit ? syncCareDraftRows(lastUnit, s.filingUnit, draft.rows) : draft.rows;
+            applyCareDraft(s.filingUnit, { ...draft, rows: careRows }, clearCareClaim);
           }
           if (dcCarePending && s.home === "US-DC") {
             const child = s.filingUnit.dependents.find(dependent => dependent.id === dcCarePending?.id);
@@ -957,11 +911,18 @@ export function topicEditor(root: HTMLElement, update: () => void) {
           }
         }
         // Rebuild the field bindings against the new filing unit, including changed care recipients.
-        if (view.topic !== "Dependent care" || pending.size)
-          applyTopicPending(view.topic, s, view, pending, tenureDefault, federalLimits, meCare, nhDp8);
+        if (view.topic !== "Dependent care" || pending.size) {
+          const edits = lastUnit ? pitCgEdits(pending, lastUnit, s.filingUnit) : pending;
+          applyTopicPending(view.topic, s, view, edits, tenureDefault, federalLimits, meCare, nhDp8);
+        }
       } catch (error) {
         if (error instanceof FieldError) {
-          document.getElementById(`us-topic-${error.fieldId}`)?.setAttribute("aria-invalid", "true");
+          // The page still numbers people as in the last accepted household.
+          let id = lastUnit ? pitCgFieldId(error.fieldId, s.filingUnit, lastUnit) : error.fieldId;
+          const [, part, n] = /^(care-(?:person|age|expenses)-)(\d+)$/.exec(error.fieldId) ?? [];
+          const row = n && careRows?.[Number(n) - 1];
+          if (row && carePending) id = `${part}${carePending.rows.indexOf(row) + 1}`;
+          document.getElementById(`us-topic-${id}`)?.setAttribute("aria-invalid", "true");
         }
         throw error;
       }
@@ -984,6 +945,8 @@ export function topicEditor(root: HTMLElement, update: () => void) {
       render(s);
     },
     setInvalid(invalid: boolean) {
+      // Show the last accepted household in the current view, with the refused text still in its box.
+      if (invalid) render(lastScenario, lastEstimate);
       // Keep an invalid topic control reachable until it is corrected or its override is cleared.
       const dirty = pending.size > 0 || carePending !== null || clearCareClaim;
       picker.disabled = level.disabled = units.disabled = destination.disabled = invalid && dirty;

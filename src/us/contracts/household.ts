@@ -1522,6 +1522,28 @@ export function parseScenario(raw: unknown): UsScenario {
   return scenario;
 }
 
+type CareStatements = readonly { days: number }[];
+
+/** A child can't have more signed care days than the tax year. */
+export function careDaysProblem(statements: CareStatements, year: number) {
+  const limit = (Date.UTC(year + 1, 0) - Date.UTC(year, 0)) / 86_400_000;
+  const days = statements.reduce((sum, statement) => sum + statement.days, 0);
+  if (days <= limit) return;
+  return `Count each qualifying day only once per child. These statements add up to ${days.toLocaleString("en-US")} days and ${year} has ${limit}.`;
+}
+
+/**
+ * Editing may not take a child over the year's days. parseScenario still accepts such a claim so that a link or device
+ * save made before this rule opens with the same result. Its statements only have to be right once they change.
+ */
+export function newCareDaysProblem(scenario: UsScenario, previous: UsScenario) {
+  const saved = previous.filingUnit.nmPitRc?.qualifyingCare;
+  for (const [id, statements] of Object.entries(scenario.filingUnit.nmPitRc?.qualifyingCare ?? {})) {
+    const problem = careDaysProblem(statements, scenario.year);
+    if (problem && JSON.stringify(statements) !== JSON.stringify(saved?.[id])) return problem;
+  }
+}
+
 /** Preserve line 4 from older Kansas claims before dropping the home's parcel and advance history. */
 export function retainKansasReceipt(scenario: UsScenario) {
   const received = scenario.homeOverrides?.ksHomestead?.federalEitcReceived;

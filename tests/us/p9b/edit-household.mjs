@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { globSync, mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { finishEdits } from "../../e2e/helpers/finish-edits.mjs";
 import { settle } from "../../e2e/page.mjs";
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
@@ -21,6 +22,7 @@ try {
     for (const colorScheme of ["light", "dark"]) {
       const context = await browser.newContext({ viewport: { width, height: 850 }, colorScheme, offline: true });
       const page = await context.newPage();
+      finishEdits(page);
       const errors = [];
       page.on("pageerror", error => errors.push(error.message));
       page.on("request", request => {

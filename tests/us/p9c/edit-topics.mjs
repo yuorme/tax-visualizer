@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { tsImport } from "tsx/esm/api";
 import { topicContextsFor } from "../../../scripts/e2e-shards.ts";
+import { finishEdits } from "../../e2e/helpers/finish-edits.mjs";
 
 const { exerciseDcCare } = await tsImport("../../e2e/helpers/edit-dc-care.mjs", import.meta.url);
 const { profileScenario } = await tsImport("../../../src/us/publication/check.ts", import.meta.url);
@@ -1413,6 +1414,7 @@ try {
   for (const { width, colorScheme } of contexts) {
     const context = await browser.newContext({ viewport: { width, height: 850 }, colorScheme, offline: true });
     const page = await context.newPage();
+    finishEdits(page);
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
     await exercise(page);
