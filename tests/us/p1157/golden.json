@@ -1,0 +1,78 @@
+{
+  "maryland": [
+    {
+      "wages": 0,
+      "pensions": [60000],
+      "ss": 30000,
+      "taxable": 41800,
+      "county": 1168.41,
+      "city": 121.73,
+      "total": 11555.66,
+      "payment": 1290.14
+    },
+    {
+      "wages": 0,
+      "pensions": [80000, 0],
+      "ss": 54000,
+      "taxable": 51150,
+      "county": 1429.62,
+      "city": 148.93,
+      "total": 12617.6,
+      "payment": 1578.55
+    },
+    {
+      "wages": 0,
+      "pensions": [40000, 38000],
+      "ss": 54000,
+      "owner": true,
+      "taxable": 34350,
+      "county": 959.86,
+      "city": 99.98,
+      "total": 16230.88,
+      "payment": 1059.84
+    },
+    {
+      "wages": 30000,
+      "pensions": [60000],
+      "ss": 0,
+      "taxable": 41800,
+      "county": 1316.81,
+      "city": 136.15,
+      "total": 15069.48,
+      "payment": 1452.95
+    },
+    {
+      "wages": 75000,
+      "pensions": [0],
+      "ss": 0,
+      "taxable": 67400,
+      "county": 1922.73,
+      "city": 199.13,
+      "total": 16842.88,
+      "payment": 2121.86
+    },
+    {
+      "wages": 0,
+      "pensions": [60000],
+      "ss": 30000,
+      "class": "railroad",
+      "taxable": 0,
+      "county": 0,
+      "city": 0,
+      "total": 9331.52,
+      "payment": 0
+    }
+  ],
+  "marylandSchedules": [
+    ["single", 31600, 692.75, 72.78],
+    ["single", 31601, 698.79, 72.78],
+    ["single", 156600, 4230.08, 436.69],
+    ["single", 156601, 4247.48, 436.69]
+  ],
+  "marylandUnknown": { "complete": [195, 6354.66], "withheld": 200 },
+  "anneArundelUpper": [
+    { "pensions": [580000], "taxable": 576600, "anne": 17291, "county": 16404.27, "city": 1678.6 },
+    { "pensions": [290000, 290000], "taxable": 571950, "anne": 16874, "county": 16245.11, "city": 1665.05 }
+  ],
+  "marylandCredits": [[31600, 242.96, 25.49], [33000, 309.68, 32.5]]
+}
