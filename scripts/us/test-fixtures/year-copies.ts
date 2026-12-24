@@ -38,7 +38,9 @@ export function packYear(data: UsYearData): PackedYear {
   return { sources, columns, rest: serialize({ ...data, sources: undefined, jurisdictions }) };
 }
 
-export function yearCopies({ sources, columns, rest }: PackedYear) {
+export const yearCopies = (data: UsYearData) => packedCopies(packYear(data));
+
+export function packedCopies({ sources, columns, rest }: PackedYear) {
   return (): UsYearData => {
     const year: UsYearData = deserialize(rest);
     defer(year, "sources", sources);
