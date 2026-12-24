@@ -371,6 +371,17 @@ export function fieldsFor(
   const q = estimate?.quantities;
   const home = estimate?.home.status === "available" ? estimate.home : undefined;
   const inputs = home?.inputs;
+  const away = estimate?.destination.status === "available" ? estimate.destination : undefined;
+  const assumed = [...(home?.assumedAnswers ?? []), ...(away?.assumedAnswers ?? [])];
+  function disclosedFields() {
+    for (const answer of assumed) {
+      const field = fields.find(f => f.id === answer.control);
+      if (!field || field.entered) continue;
+      field.effective = `${answer.effective} assumed`;
+      field.hint = [answer.note, field.hint].filter(Boolean).join(" ");
+    }
+    return fields;
+  }
   const nmBeforeRebate = s.home === "US-NM" && !s.filingUnit.adults.some(outsideWorkingAgeCoverage);
   const metric = view.units === "metric";
   function numeric(
@@ -690,7 +701,7 @@ export function fieldsFor(
         }
       }
     }
-    return fields;
+    return disclosedFields();
   }
   // Without an estimate, applyTopicPending needs all bindings to write the
   // edited values. In the editor, keep saved answers available for correction.
@@ -3619,7 +3630,7 @@ export function fieldsFor(
       );
     }
   }
-  return fields;
+  return disclosedFields();
 }
 
 export function applyTopicPending(

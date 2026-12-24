@@ -6,7 +6,7 @@ import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { child, household } from "../p414-midwest/production.ts";
 import golden from "./round1.json" with { type: "json" };
 
-import { actual, data, known, local, missing, scenario } from "./support.ts";
+import { actual, assumed, data, known, local, missing, scenario } from "./support.ts";
 
 test("CA before 65 needs a final bill for Proposition 19, including either spouse", () => {
   for (const age of [55, 60]) {
@@ -37,12 +37,13 @@ test("OR sighted certification is unknown on saved returns and either spouse can
   known(s, golden.certified);
   const ref = structuredClone(s);
   delete a.orSevereDisability;
-  missing(s, ref, "orSevereDisability");
+  ref.filingUnit.adults[0].orSevereDisability = false;
+  assumed(s, ref, "orSevereDisability");
   const couple = scenario("US-OR", 60000, 70, true);
   for (let i = 0; i < 2; i++) {
     const ref = structuredClone(couple);
     delete couple.filingUnit.adults[1].orSevereDisability;
-    missing(couple, ref, "orSevereDisability");
+    assumed(couple, ref, "orSevereDisability");
     couple.filingUnit.adults[1].orSevereDisability = false;
     couple.filingUnit.adults.reverse();
   }
@@ -53,7 +54,7 @@ test("CA line 46 needs taxable rental and no homeowner exemption, saved and dest
   known(s, golden.renter);
   const ref = structuredClone(s);
   delete s.filingUnit.caRenterEligible;
-  missing(s, ref, "caRenterEligible");
+  assumed(s, ref, "caRenterEligible");
   const field = fieldsFor("Household", s, viewSchema.parse({})).find(f => f.id === "caRenterEligible");
   assert.ok(field?.set);
   field.set("false");

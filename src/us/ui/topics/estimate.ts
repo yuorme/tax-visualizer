@@ -242,6 +242,7 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
       status: "available",
       tax: result.tax,
       wbf,
+      assumedAnswers: result.assumedAnswers ?? [],
       inputs: result.inputs,
       assumptions,
       gallons: quantities.annualGasolineUsGallons,
@@ -259,13 +260,17 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
     nhDp8: nh?.state,
     clearStaleNhDp8: !!nh?.clearStale,
     chart: chartMembers.map(jurisdiction => {
-      const tax = results.find(r => r.jurisdiction === jurisdiction)?.tax;
+      const result = results.find(r => r.jurisdiction === jurisdiction);
+      const tax = result?.tax;
       const wbf = wbfDisclosure(tax);
+      const assumption = [wbf && `Oregon WBF · ${wbf.detail}`, ...(result?.assumedAnswers ?? []).map(a => a.note)]
+        .filter(Boolean)
+        .join(" ");
       return {
         jurisdiction,
         total: tax?.netYearlyTax ?? null,
         subtotal: tax?.knownTaxSubtotal ?? null,
-        ...(wbf && { assumption: `Oregon WBF · ${wbf.detail}` }),
+        ...(assumption && { assumption }),
       };
     }),
     quantities,

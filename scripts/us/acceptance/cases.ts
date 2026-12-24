@@ -109,7 +109,11 @@ export function* launchCases(
         const {
           quantities: q,
           results: [result],
-        } = calculateHousehold(scenario, homeData);
+        } = calculateHousehold(scenario, homeData, {
+          // The original Form 7203 controls recorded no income-tax payment.
+          // Staged and live comparisons always use today's household resolution.
+          requireExplicitAnswers: state === "NE" && !staged && !launch.acceptance.verifiedJurisdictions.length,
+        });
         if (q.workers.status !== "complete") throw new Error(JSON.stringify(q.workers.gaps));
         const residence = assumedSeniorResidence(scenario, column.jurisdiction);
         const caseFacts = profile.caseFacts?.find(

@@ -336,13 +336,17 @@ test("all 51 jurisdictions report their modeled awards or the deferred program f
       assert.equal(actual.income.federal.additionalLines.dependentCareCredit, probe.federal);
       const line = jurisdiction === "US-VA" ? "dependentCareDeduction" : "dependentCareSubtraction";
       assert.equal(actual.income.stateReturn.bases[0].returnLines[line], care767.ordinary[jurisdiction]);
+    } else if (jurisdiction === "US-NE") {
+      assert.equal(result().assumedAnswers?.[0].control, "neReservation");
+      assert.deepEqual(
+        incomplete(s, data).map(g => g.path),
+        ["nePtcQualifiedPaid"],
+      );
     } else if (probe.deferred.includes(jurisdiction.slice(3))) {
       const gaps = incomplete(s, data);
       assert.ok(
         gaps.some(g =>
-          g.reason.includes(
-            `https://github.com/yuorme/tax-visualizer/issues/${jurisdiction === "US-NE" ? 982 : jurisdiction === "US-ME" ? 700 : 669}`,
-          ),
+          g.reason.includes(`https://github.com/yuorme/tax-visualizer/issues/${jurisdiction === "US-ME" ? 700 : 669}`),
         ),
         jurisdiction,
       );
@@ -426,12 +430,16 @@ for (const probe of golden.stateCareProbes) {
         // A qualifying, fully reimbursed row produces an explicit zero. No qualifying row omits Form 2441.
         assert.equal(actual.income.federal.additionalLines.dependentCareCredit, probe.excluded ? 0 : undefined);
         assert.equal(actual.credit(jurisdiction === "US-AR" ? "ar-dependent-care" : "ky-dependent-care"), 0);
+      } else if (jurisdiction === "US-NE" && probe.deferred.includes("NE")) {
+        assert.equal(bar.assumedAnswers?.[0].control, "neReservation");
+        assert.deepEqual(
+          incomplete(s, data).map(g => g.path),
+          ["nePtcQualifiedPaid"],
+        );
       } else if (probe.deferred.includes(jurisdiction.slice(3))) {
         assert.equal(bar.incomeTax.status, "incomplete", jurisdiction);
         assert.ok(
-          bar.incomeTax.gaps.some(g =>
-            g.reason.includes(`/issues/${jurisdiction === "US-NE" ? 982 : jurisdiction === "US-NJ" ? 700 : 669}`),
-          ),
+          bar.incomeTax.gaps.some(g => g.reason.includes(`/issues/${jurisdiction === "US-NJ" ? 700 : 669}`)),
           jurisdiction,
         );
         assert.equal(bar.tax.netYearlyTax, null);
@@ -515,22 +523,22 @@ test("Nebraska Form 7203 tests the poverty line, family size, age and alternativ
   });
   const young = s.filingUnit.dependents[0];
   const worker = s.filingUnit.adults[0];
-  const gap = () => incomplete(s, forState(s.home)).some(g => g.path === "ne-childcare-parent");
+  const assumed = () => stateResult(s).bar.assumedAnswers?.some(a => a.control === "neReservation") ?? false;
   young.neQualifyingCareProgram = false;
-  assert.ok(gap()); // Omitted federal claim, no qualifying provider.
+  assert.ok(assumed()); // Omitted federal claim, no qualifying provider.
   worker.grossAnnualWages++;
-  stateResult(s);
+  assert.equal(assumed(), false);
   s.filingUnit.dependents.push(child(12));
   worker.grossAnnualWages = 27320;
-  assert.ok(gap());
+  assert.ok(assumed());
   worker.grossAnnualWages++;
-  stateResult(s);
+  assert.equal(assumed(), false);
   young.neQualifyingCareProgram = true;
   worker.grossAnnualWages = 150000;
-  assert.ok(gap());
+  assert.ok(assumed());
   worker.grossAnnualWages++;
-  stateResult(s);
+  assert.equal(assumed(), false);
   worker.grossAnnualWages = 18000;
   young.age = 6;
-  stateResult(s);
+  assert.equal(assumed(), false);
 });

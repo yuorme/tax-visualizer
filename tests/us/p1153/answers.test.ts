@@ -1,0 +1,217 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
+import { defaultUsScenario, readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
+import type { UsScenario } from "../../../src/us/contracts/household.ts";
+import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
+import { fieldsFor } from "../../../src/us/ui/topics/fields.ts";
+import { viewSchema } from "../../../src/us/ui/topics/view.ts";
+
+const data = productionYear(2026);
+// Signed annual dollars worked in docs/verification/2026/us/p1153.md.
+const cases = [
+  ["US-VA", "Retirement", "vaDisabilityIncome-1", "0", "15000", 9709, 8846],
+  ["US-WV", "Retirement", "wvSurvivor-1", "none", "first-qualified", 9093, 8691],
+  ["US-WV", "Retirement", "wvDisabled-1", "false", "true", 9093, 8756],
+  ["US-HI", "Household", "hiDisability-1", "false", "true", 9924, 9507],
+  ["US-OR", "Household", "orSevereDisability-1", "false", "true", 11220.72, 10957.72],
+  ["US-MN", "Home", "mnRenterDisabled", "false", "true", 8409, 8232],
+  ["US-NE", "Dependent care", "neReservation", "0", "1000", 4968, 3968],
+  ["US-NJ", "Home", "njTaxableRental", "true", "false", 8588.4, 9264.4],
+  ["US-CA", "Household", "caRenterEligible", "true", "false", 9211, 9271],
+  ["US-OH", "Retirement", "ohPriorLumpSumDistributionCredit", "false", "true", 12044, 12094],
+] as const;
+
+function renter(home: UsScenario["home"]) {
+  const s = defaultUsScenario();
+  s.home = home;
+  s.tenure = "renter";
+  s.household = { annualTaxableSpending: 0, annualMiles: 0, ...(home !== "US-NJ" && { monthlyQualifyingRent: 1500 }) };
+  const unit = s.filingUnit;
+  Object.assign(unit.adults[0], {
+    grossAnnualWages: 50000,
+    annualHealthPremium: 0,
+    traditional401kAnnual: 0,
+    roth401kAnnual: 0,
+  });
+  if (["US-OH", "US-OR", "US-WV"].includes(home))
+    s.homeOverrides = {
+      home,
+      year: s.year,
+      cityEffectivePercentOfGross: 0,
+      ...(home === "US-OH" && { countyEffectivePercentOfGross: 0 }),
+    };
+  if (home === "US-OH") {
+    Object.assign(unit.adults[0], { age: 65, grossAnnualWages: 70000 });
+    unit.ohPriorLumpSumRetirementCredit = false;
+  }
+  if (home === "US-NE") {
+    unit.filingStatus = "head-of-household";
+    unit.dependents = [
+      {
+        id: "child-1",
+        age: 4,
+        eligibleSsn: true,
+        monthsInHome: 12,
+        relationship: "child",
+        fullTimeStudent: false,
+        permanentlyDisabled: false,
+        eitcQualifyingChild: true,
+        childTaxCreditQualifyingChild: true,
+        otherDependentCreditEligible: false,
+        neQualifyingCareProgram: true,
+      },
+    ];
+  }
+  return s;
+}
+function saved(s: UsScenario) {
+  const draft = readUsDraft(new URLSearchParams(usScenarioHash(s).slice(1)));
+  assert.ok(draft);
+  return draft;
+}
+for (const [state, topic, id, usual, exception, total, other] of cases)
+  for (const away of [false, true])
+    test(`${id} in the ${away ? "destination" : "home"} column`, () => {
+      const s = renter(state);
+      if (state === "US-WV") {
+        if (id === "wvSurvivor-1") s.filingUnit.adults[0].wvDisabled = false;
+        else s.filingUnit.adults[0].wvSurvivor = "none";
+      }
+      const destination = away ? state : undefined;
+      if (away) {
+        s.home = "US-TX";
+        delete s.homeOverrides;
+      }
+      const view = viewSchema.parse({ destination });
+      function price(scenario: UsScenario) {
+        const estimate = topicEstimate({ scenario, destination, chartMembers: [state] }, data);
+        const col = away ? estimate.destination : estimate.home;
+        assert.ok(col.status === "available");
+        const field = fieldsFor(topic, scenario, view, estimate).find(f => f.id === id);
+        assert.ok(field?.set);
+        if (col.tax.status === "incomplete") assert.fail(JSON.stringify(col.tax.gaps));
+        assert.equal(estimate.chart[0].total, col.tax.netYearlyTax);
+        return {
+          field,
+          total: col.tax.netYearlyTax,
+          answers: col.assumedAnswers,
+          tip: estimate.chart[0].assumption,
+          home: estimate.home,
+          line: col.tax.lines.find(l => l.id === "state-income"),
+        };
+      }
+      const hash = usScenarioHash(s);
+      const blank = price(s);
+      assert.equal(usScenarioHash(s), hash);
+      assert.equal(blank.answers.length, 1);
+      const [a] = blank.answers;
+      assert.equal(a.control, id);
+      assert.equal(a.label, blank.field.label);
+      assert.ok(a.note.includes(a.label) && a.note.includes(topic));
+      assert.ok(blank.tip?.includes(a.note));
+      assert.ok(blank.line?.status === "estimated" && blank.line.assumption?.includes(a.note));
+      assert.equal(blank.field.entered, false);
+      assert.equal(blank.field.effective, a.effective + " assumed");
+      assert.ok(blank.field.hint?.includes(a.note));
+      if (!away) assert.equal(blank.total.toFixed(2), total.toFixed(2));
+      blank.field.set?.(usual);
+      const answered = price(saved(s));
+      assert.equal(answered.total, blank.total);
+      assert.deepEqual(answered.answers, []);
+      if (away) assert.deepEqual(answered.home, blank.home);
+      blank.field.set?.(exception);
+      if (state === "US-NE") s.filingUnit.neForm7203CertifiedChildIds = ["child-1"];
+      const changed = price(saved(s));
+      assert.deepEqual(changed.answers, []);
+      assert.notEqual(changed.total, blank.total);
+      if (!away) assert.equal(changed.total.toFixed(2), other.toFixed(2));
+      blank.field.set?.("");
+      delete s.filingUnit.neForm7203CertifiedChildIds;
+      assert.equal(price(saved(s)).total, blank.total);
+    });
+
+function home(scenario: UsScenario) {
+  const r = topicEstimate({ scenario }, data).home;
+  assert.ok(r.status === "available");
+  return r;
+}
+test("two successive West Virginia questions and an explicit disability owner's net bill", () => {
+  const s = renter("US-WV");
+  assert.deepEqual(
+    home(s).assumedAnswers.map(a => a.control),
+    ["wvSurvivor-1", "wvDisabled-1"],
+  );
+  s.tenure = "owner";
+  delete s.household.monthlyQualifyingRent;
+  s.filingUnit.adults[0].wvDisabled = true;
+  assert.equal(home(s).tax.netYearlyTax, null);
+});
+test("actual payments and evidence of an approved reservation stay open", () => {
+  for (const state of ["US-HI", "US-NE"] as const) {
+    const s = renter(state);
+    s.tenure = "owner";
+    delete s.household.monthlyQualifyingRent;
+    assert.equal(home(s).tax.netYearlyTax, null);
+  }
+  const ne = renter("US-NE");
+  ne.filingUnit.neForm7203CertifiedChildIds = ["child-1"];
+  assert.equal(home(ne).tax.netYearlyTax, null);
+});
+test("only the unanswered earner, with no change to the senior example", () => {
+  const s = renter("US-VA");
+  const unit = s.filingUnit;
+  unit.filingStatus = "married-filing-jointly";
+  unit.adults.push({ ...unit.adults[0], id: "adult-2" });
+  unit.adults[0].vaDisabilityIncome = 0;
+  assert.deepEqual(
+    home(s).assumedAnswers.map(a => a.control),
+    ["vaDisabilityIncome-2"],
+  );
+  s.seniorResidence = "launch-2026";
+  assert.deepEqual(home(s).assumedAnswers, []);
+});
+test("completed returns keep their narrower resolutions", () => {
+  for (const [state] of cases) {
+    const s = renter(state);
+    s.filingUnit.adults[0].grossAnnualWages = 0;
+    if (state === "US-NJ") s.household.monthlyQualifyingRent = 1500;
+    if (state === "US-NE") s.filingUnit.dependents[0].age = 6;
+    if (state === "US-MN") s.filingUnit.adults[0].legallyBlind = true;
+    if (state === "US-HI") s.filingUnit.adults[0].grossAnnualWages = 0;
+    if (state === "US-OR") s.filingUnit.adults[0].grossAnnualWages = 110000;
+    const result = home(s);
+    assert.deepEqual(result.assumedAnswers, [], state);
+  }
+  const ca = renter("US-CA");
+  for (const [wage, months] of [
+    [55831, 12],
+    [50000, 5],
+    [20000, 12],
+  ]) {
+    ca.filingUnit.adults[0].grossAnnualWages = wage;
+    ca.household.qualifyingRentMonths = months;
+    const r = home(ca);
+    assert.equal(r.tax.status, "complete");
+    assert.deepEqual(r.assumedAnswers, []);
+  }
+});
+test("Ohio line 5 can replace both annual awards with life multiples", () => {
+  const s = renter("US-OH");
+  const u = s.filingUnit;
+  u.filingStatus = "married-filing-jointly";
+  const first = u.adults[0];
+  Object.assign(first, {
+    grossAnnualWages: 98000,
+    annualQualifyingPension: 100,
+    ohRetirementIncome: 0,
+    ohLumpSum: "distribution",
+  });
+  u.adults.push({ ...first, id: "adult-2", grossAnnualWages: 0 });
+  const blank = home(s);
+  u.ohPriorLumpSumDistributionCredit = false;
+  assert.equal(blank.tax.netYearlyTax, home(s).tax.netYearlyTax);
+  u.ohPriorLumpSumDistributionCredit = true;
+  for (const a of u.adults) a.ohPriorDistributionRecipient = true;
+  assert.equal(Number(home(s).tax.netYearlyTax) - Number(blank.tax.netYearlyTax), 2000);
+});

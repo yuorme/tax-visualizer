@@ -46,7 +46,7 @@ test("Form PTC priced launch returns at both tenures, including both Schedule A 
   }
 });
 
-test("All fifteen owners have parcel evidence, including priced seniors and returns blocked by care", () => {
+test("All fifteen owners have parcel evidence, including seniors and assumed nonclaims", () => {
   for (const p of profiles) {
     const s = launch(p.id);
     const r = result(s);
@@ -62,8 +62,9 @@ test("All fifteen owners have parcel evidence, including priced seniors and retu
       matches(launch(p.id, "renter"), 0, renter[0], renter[1]);
       continue;
     }
-    assert.equal(r.incomeTax.status, "incomplete");
-    assert.ok(r.incomeTax.gaps.some(g => g.path === "ne-childcare-parent"));
+    const [state, total] = golden.noCareReservation[p.id as keyof typeof golden.noCareReservation];
+    matches(s, golden.launchPaid, state, total);
+    assert.equal(r.assumedAnswers?.[0].control, "neReservation");
   }
   for (const [id, [os, ot, rs, rt]] of Object.entries(golden.noCareReservation)) {
     const owner = launch(id),
@@ -120,7 +121,10 @@ test("Unknown calendar-year payments withhold ranking independently of the curre
   delete care.seniorResidence;
   const incomplete = result(care).incomeTax;
   assert.equal(incomplete.status, "incomplete");
-  assert.deepEqual(new Set(incomplete.gaps.map(g => g.path)), new Set(["ne-childcare-parent", "nePtcQualifiedPaid"]));
+  assert.deepEqual(
+    incomplete.gaps.map(g => g.path),
+    ["nePtcQualifiedPaid"],
+  );
 });
 
 test("A prior parcel can supply the entire claim, even with a small current bill", () => {
