@@ -1,0 +1,97 @@
+Title: Kentucky · Garrard occupational tax
+URL: https://garrardcountyky.gov/wp-content/uploads/2023/04/Annual-License-Fee-Net-Profit-Return.pdf#page=1
+Fetched: 2026-12-24
+SHA-256 of the original: a310735e2f637d01c961a3ee286dc60d073ffe91bb65f8425e7526fbd412afd9
+Publication date modified: 2023-04-05
+PDF pages: all 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+GARRARD COUNTY ANNUAL LICENSE FEE RETURN
+This return is due on or before April 15, for the Calendar Year or within 105 days of the end of your Fiscal Year.
+Mail this form along with your tax return to P.O. BOX 595 LANCASTER KY 40444
+(GENERAL INSTRUCTIONS for NET PROFIT LICENSE TAX RETURN can be found at our web pg garrardcounty.us)
+Name and Address of Business/Licensee PIDN or Account Number: Calendar or Fiscal Year Ended
+MAKE CHECK PAYABLE TO
+GARRARD COUNTY
+FISCAL COURT
+Final Return (Check box only to close account)
+Check box if there was no activity
+SECTION A
+All Lincensees Must Answer Questions Below:
+A. Principal Business Activity ____________________________
+B. Social Security # or Federal ID # ________________________
+C. Home Phone ______________Business Phone _______________
+D. During the past year did the Federal Authorities change or propose to change net income
+reported for that year or any prior year YES NO
+if YES, Which year was adjusted? _________ (Attach statement of changes)
+E. Principal Corporation Administrative Officer's Name _______________________________
+F. Was there any change in ownership in the past year? YES NO
+Name and Address of New Owner
+1. Net profit per Federal returns (if paying on less than 100% of Net Profit, See Section B) 1._____________________
+2. Business Apportionment ___________ See Section B 2._____________________
+3. Taxable Net Profit (Line 1 X Line 2) 3._____________________
+4. Occupational License Fee (Line 3 X 2%) 4._____________________
+5. Less Estimated Payments and Credits 5._____________________
+6. Balance Due 6._____________________
+7. Penalty @ 5% per month (or portion thereof not to exceed 25%) MINIMUM $25.00 7._____________________
+8. Interest @ 1% per month from Due Date 8._____________________
+9. UNPAID EMPLOYEE WITHHOLDINGS 9._____________________
+10. TOTAL AMOUNT DUE ……………………………………………………………………………………………………… 10.____________________
+11. Overpayment if claimed (if line 6 exceeds line 5) Credit to Next Year est. payment 11.____________________
+YES NO Please send a separate written request for refund
+SECTION B BUSINESS ALLOCATION PERCENTAGE FACTORS Col. A Col .B Col. C
+Garrard County Total Everywhere A/B = C
+a. Gross Income (if not applicable write N/A in Col. C) ______________ ________________ $__________%
+b. Total wages and other compensation $_____________ $_______________ $__________%
+c. Total percents (line a + line b) ___________%
+d. Average percentage (line c divided by number of applicable percents) ___________%
+Print Name ___________________________________________ Signed _____________________________________ Date _______________
+Official Title _________________________________________________
+Did you make payments in the sum of
+$600.00 or more to any individual for
+services rendered in Garrard County?
+If YES you are required to file a FORM
+1099-
+For employees who do not have
+occupational taxes withheld and choose
+file annually use 2% for calculating gross
+withholdings.
+
+--- PDF page 2 of 2 ---
+
+WORKSHEET
+Complete the applicable column and attach corresponding federal schedules even if a loss was incurred
+Individual Partnership Corporation
+1) Non-employee compensation reported as "other income on Federal
+1040 (attach Page 1 Form 1040 and Form 1099 if applicable)
+2) Net Profit per each Federal Schedule C, E and/or F (if reporting more than one
+schedule, losses incurred on any schedule cannot be netted against the other
+schedules.
+3) Capital gain from Federal form 4797 or Federal Form 6252 reported on Schedule D of
+of Form 1040
+4) Ordinary gain (or loss) on the sale of property used as a trade or business per
+Federal Form 4797 (attach Form 4797 , Pages 1 and 2 )
+5) Ordinary income (or loss) per Federal Form 1065 (Attach Form 1065 Pages a, 2 and 3
+Schedule of other deductions, and Rental Schedule(s), if applicable
+6) Taxable income (or loss) per Federal Form 1120 or 1120A or ordinary
+income (or loss) per Federal Form 1120S (Attach Form 1120 or 1120A,
+Pages 1 and 2, or 1120S, Pages 1,2 and 3, Schedule of other dedecutions,
+and Rental Schedule(s), if applicable)
+7) State income taxes and occupational license taxes based upon income
+deducted on the Federal Schedule C,E, F or Form 1065, 1120, 1120A or 1120S
+8) Additions from Schedule K of Form 1065 or Form 1120S (attach Schedule
+K of Form 1065 0r 1120S and Rental Schedule(s), if applicable
+9) Net operating loss deducted on Form 1120
+10) Total Income - Add Line 1 through Line 9
+11) Subtractions from Schedule K of Form 1065 or Form 1120S (Attach Schedule
+K of Form 1065 or 1120S and Rental Schedule(s), if applicable
+12) Alcoholic Beverage Sales Deduction
+13) Other Adjustments (attach Schedule)
+14) Professional expenses not reimbursed by the Partnership (Attach schedule of
+expenses
+15) Total Deductions - Add Line 11 through Line 14
+16) Adjusted Net Profit - Subtract Lnie 15 from Line 10. Enter here and on Line 1 on the
+Front Page.

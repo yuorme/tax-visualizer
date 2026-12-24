@@ -1,0 +1,13 @@
+Title: Kentucky · Logan occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/100-284.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: ed2639838fcbc773461c00b903466be2bf1059ea3c6d06966557212a9ffbbd14
+Publication date modified: 2012-12-07
+PDF pages: 5 of 9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 9 ---
+
+Reading of the scanned source, pages 5.
+County wage clause covers all compensation for work in the county at 0.75%.

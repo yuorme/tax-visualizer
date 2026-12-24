@@ -1,0 +1,17 @@
+Title: Kentucky · Jefferson occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/101-287.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: a0fa33240b1f10a22fd3352db794bb73945ece04037e38a54ad45bbbccbdc66e
+Publication date modified: 2018-03-02
+PDF pages: 9-10 of 43
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 9 of 43 ---
+
+
+
+--- PDF page 10 of 43 ---
+
+Reading of the scanned source, pages 9-10.
+Metro Code 110.02(A) and (B) impose 1.25% plus 0.20% transit on compensation throughout Louisville Metro.

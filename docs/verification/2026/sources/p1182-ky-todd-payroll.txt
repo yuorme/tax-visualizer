@@ -1,0 +1,13 @@
+Title: Kentucky · Todd occupational tax
+URL: https://toddcounty.ky.gov/Documents/todd-county-occupational-tax.pdf#page=1
+Fetched: 2026-12-24
+SHA-256 of the original: a94d6393ac2cd590082597e8c5261a2f7c24ff44628613a1fc6c2682b5e1bce9
+Publication date modified: 2022-10-05
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Reading of the scanned source, pages 1.
+Employee withholding return uses 1.00% of subject earnings.

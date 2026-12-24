@@ -489,7 +489,7 @@ function calculateBar(
     // These defaults depend on the failed election. Entered rates are independent wage payments.
     for (const [index, line] of lines.entries()) {
       const { id } = line;
-      if ((id === "county-income" || id === "city-income") && inputs.localAssumptions?.[id])
+      if (line.householdLocal || ((id === "county-income" || id === "city-income") && inputs.localAssumptions?.[id]))
         lines[index] = {
           kind: "tax",
           category: "local-income",

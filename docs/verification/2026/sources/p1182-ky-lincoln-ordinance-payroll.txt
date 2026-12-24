@@ -1,0 +1,13 @@
+Title: Kentucky · Lincoln ordinance occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/95-277.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: d75ec356aee8bba2fbbfa1f0a78acc41cf038a6164c53199d1c08d40577f91f2
+Publication date modified: 2012-12-07
+PDF pages: 5 of 20
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 20 ---
+
+Reading of the scanned source, pages 5.
+Section 3 applies 1% to compensation for work done in Lincoln County.

@@ -1,0 +1,59 @@
+Title: Kentucky · Clay occupational tax
+URL: https://claytaxadmin.com/forms/
+Fetched: 2026-12-24
+SHA-256 of the original: 4107874d88cabf4fbec4e33f7649b53c52772b11762b139578d8e5efaed428ac
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Forms
+
+##### The Clay County Occupational Tax has a license fee of 1% of gross payroll and 1% of net profits. The license fee is based on where the work is performed, not where you live.
+
+### Ordinances, Applications & Resources
+
+Occupational Tax Ordinance (PDF)
+
+The Clay County Occupational Tax ordinance is in compliance with local, state, and federal regulations.
+
+Application for Business License (PDF)
+
+Must be filed before commencement of business. No application fee is required.
+
+Application for Federal Employee (PDF)
+
+Application must be filed by all federal employees.
+
+Occupational Tax Due Dates (PDF)
+
+Review the due dates for various occupational tax forms and filings.
+
+### Filing & Reconciliation Forms
+
+Net Profit License Fee Return (PDF)
+
+No minimum or maximum. All returns are required to be filed even if no taxes are due. Copy of federal forms must be attached to return. We accept a copy of the federal extension form or a letter requesting an extension.
+
+Quarterly License Fee Return (PDF)
+
+Fee is based on gross wages. Forms are due on or before end of month following the tax period. 1st , 2nd, and 3rd quarter use only.
+
+Net Profit Quarterly Estimated Payments (PDF)
+Taxpayers with tax liabilites of $5,000 must submit quarterly estimated payments. Any taxpayer can file quarterly.
+Monthly License Fee Return (PDF)
+Monthly return is required on all accounts with tax liability of $500 or greater in a quarter. Fee is based on gross wages. Tax returns are due on or before end of month following tax period.
+
+Annual Reconciliation Form - Monthly (PDF)
+
+Must include a totaled employee listing or copies of W2 forms and a W3. Due on or before February 28 of each calendar year.
+
+Federal License Fee Return (PDF)
+
+Federal employees must file a license fee return because federal employers do not withhold local taxes. Prior tax year returns are due on or before February 28 of each calendar year and copies of W2 forms must be attached to all returns.
+
+4TH QTR Return & Annual Reconciliation (PDF)
+
+Must include a totaled employee listing or copies of W2 forms and a W3. Due on or before February 28 of each calendar year.
+
+##### Do you have questions about the Clay County Occupational Tax? We are here to help. Contact our office and we will be happy to assist you. ​
+
+Contact us

@@ -1,0 +1,13 @@
+Title: Hopkins County occupational license tax §3(1)(c)
+URL: https://www.hopkinscounty.ky.gov/images/hopkinscounty-10072015080653.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: aafa3d1d386903c475891dcaf243a64db9f91fe8a832b502d15cf4ec2f460f93
+Publication date modified: 2015-10-07
+PDF pages: 5 of 16
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 16 ---
+
+Supplemental reading of the scanned page, original hash above.
+Section 3(1)(c) limits employee compensation to $500,000 each year at 0.5%.

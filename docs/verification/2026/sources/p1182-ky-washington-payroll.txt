@@ -1,0 +1,50 @@
+Title: Kentucky · Washington occupational tax
+URL: https://washingtoncountyky.gov/images/forms/ComprehensivePlanWithoutMaps12-19-19.pdf#page=55
+Fetched: 2026-12-24
+SHA-256 of the original: f9b07bd659b669d16a7ea439cd7c3b59ccbe26796b6d4a69398d504224efc682
+Publication date modified: 2019-12-19
+PDF pages: 55 of 78
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 55 of 78 ---
+
+54
+Washington County Coroner
+The principal duty of the County Coroner is to determine cause of death. In the case of deaths
+occurring from natural circumstances, the extent of inquiry into the death is left to the
+discretion of the coroner who may authorize the physician of record to sign the death
+certificate.
+Dead Livestock Removal Service
+The County established a service whose primary duty is to safely remove and dispose of dead
+livestock. Callers should be prepared to provide their name and phone number, the location of
+the animal to be removed, the nearest cross street to the animal‘s location, and the type of
+animal. There is a fee for this service.
+Washington County Electrical Inspector
+Washington County Fiscal Court has contracted a County Electrical Inspector. Applications for
+inspections can be obtained from either the County Judge Executive’s Office or from the
+county’s website: www.washingtoncountyky.com. Inspections are performed on Wednesdays
+and Fridays only. Before an inspection can occur, completed forms must be returned to the
+County Judge Executive’s Office.
+Washington County Fiscal Court
+The Fiscal Court is responsible for setting policy, enacting ordinances, approving the county
+budget, and voting on all fiscal matters which pertain to a variety of services including road,
+public safety, parks and recreation, and human services. County residents are invited and
+encouraged to attend all Fiscal Court Meetings. The Fiscal Court meets twice a month at
+9:00am in the 1816 Courthouse on the 2nd Monday and 4th Friday.
+Washington County Road Department
+The Washington County Road Department maintains 230 miles of roads and employs eight (8)
+personnel. Responsibilities include winter snow/ice removal, installing culverts, and pipes,
+trimming roadside trees, road paving, mowing rights of way on county roads, sign placement
+and repair, maintaining ditches, patching road potholes, and performing general road repairs.
+Washington County Planning Commission
+Responsibilities of the Washington County Planning Commission include enforcing subdivision
+regulations, preparing and reviewing the five (5) year comprehensive plan, reviewing plats that
+divide property before they are filed with the County Clerk’s Office, and special studies as
+needed to do future planning for Washington County.
+Washington County Occupation Tax
+The duties of the Tax Administrator are to collect and enforce the Washington County
+Occupational and Net Profit License Fee Ordinance as directed by the Fiscal Court. Occupational
+taxes are withheld from gross wages earned on a quarterly basis at the current rate of 0.75%.
+Net profit taxes are collected from the net profits of all business ventures, including public and
+private business, farms and farming operations, lessors of rental property and independent

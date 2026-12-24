@@ -1,0 +1,76 @@
+Title: Kentucky · Boone occupational tax
+URL: https://boonecountyky.org/departments/occupational_licensing/index.php
+Fetched: 2026-12-24
+SHA-256 of the original: be46af940d5f692cfa109492392bf52fb9ff00edd33471ff403e56d1d112cb4f
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Online Tax Portal Tax Resources Payroll Service Providers
+
+Business Licenses read more
+
+Tax Forms read more
+
+Tax Rates read more
+
+## Important 2025 Filing Updates
+
+Getting ready to file 2025 taxes? Keep these important updates in mind.
+March 2, 2026: All 2025 W-2s are due.
+April 15, 2026: Net profit tax returns are due for businesses with a calendar year end of December 31.
+New PO Box: Starting Jan. 2, 2026, our PO Box has changed. Be sure you have the correct mailing address.
+Find our new address and check upcoming deadlines.
+
+Tax Filing Updates
+
+## New City of Walton Payroll Tax
+
+The City of Walton has approved a new 2% occupational payroll tax on wages earned for work performed inside Walton city limits. Boone County will handle all filings and payments for this tax beginning January 1, 2026. Learn more about this tax, what it means for you and how we can help you navigate your requirements and responsibilites.
+
+Walton Payroll Tax
+
+## County News
+
+November 19, 2026
+Fiscal Court Discusses $5.8 Million Investment in County Roads
+Read more
+September 14, 2026
+Boone County PSCC/911 Dispatch Named Ky Agency of the Year
+Read more
+September 03, 2026
+Fiscal Court to Review Motorized Micromobility Devices Use
+Read more
+August 31, 2026
+Boone County Fiscal Court Lowers Property Tax Rate
+Read more
+
+## How Can We Help?
+
+## Contact Us
+
+[image: person]
+
+### Occupational Licensing
+
+Monday-Friday: 8 am-5 pm
+
+[image: Phone number] 859-334-2144 [image: Email] Email Us
+
+## Our Location
+
+[image: Address] 2950 Washington Street
+Burlington, Ky 41005 [image: Phone number] 859-334-3914 (fax)
+[image: facebook link] facebook
+[image: instagram link] instagram
+
+## Share this page
+
+Copy and paste this code into your website.
+
+<a href="http://boonecountyky.org/services/occupational_licensing/index.php">Your Link Name</a>
+
+Share this page on your favorite Social network
+
+Facebook
+[image: twitter] Twitter
+Reddit

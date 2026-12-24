@@ -1,0 +1,34 @@
+Title: Ohio County occupational license tax §14(b)–(c)
+URL: https://web.sos.ky.gov/occupationaltaxes/130-1167.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 7692a9abf5e6217060aac8e99d2ddd8158d6e6136babb149c65b8a2ff36dc8fe
+Publication date modified: 2020-06-08
+PDF pages: 24 of 26
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 24 of 26 ---
+
+($1,000.00) in any taxable year shall be exempt from paying the license fee
+imposed by this Ordinance for such year, but shall not be exempt from filing a
+retu rn .
+(b) Any person whose combined gross income from wages, commissions,
+salaries, net profits, and remunerations in Ohio County is less than One
+Thousand Dollars ($1,000.00) in any taxable year may apply to the
+Administrator for a refund of all taxes withheld under this Ordinance during
+such year. The Administrator shall certify the amount of such refund to the
+County Treasurer for payment.
+(c) No person shall be required to pay more than Ten Thousand Dollars
+($10,000.00) in taxes (excluding penalties and interest) under the terms of
+this Ordinance in any one (1) taxable year,
+(d) Persons allowed to file Federal Form 1040 may connbine the net profits or
+losses of the related Schedules in order to obtain a net income ($) dollar
+amount to be used to file the Ohio County Net Profits License Fee Return.
+S 15 - Repeal of Former Ordinance 2OO9-2
+Upon the passage of this Ordinance at its Second (2nd) reading and adoption, Ordinance
+2OO9-2 shall and will be repealed in its entirety, This Ordinance is to take effect
+immediately upon passage by the Ohio County Fiscal Court on second reading and
+publication in the Ohio County Times-News. The Occupational License Tax herein enacted
+and levied shall be effective commenc' /1 rt I nn '' ^)ng t,l UY-l-l | '/U'1 ()
+r(J
+Page 24 of 25

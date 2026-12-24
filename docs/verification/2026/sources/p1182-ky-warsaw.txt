@@ -1,0 +1,39 @@
+Title: Warsaw occupational license tax payroll return line 4
+URL: https://warsaw.ky.gov/Forms/OCCUPATIONAL%20LICENSE%20TAX%20FORM.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 8368276131ab6df7db64cb37b957ee2af0beea0e98042b33f498b520b06171d8
+Publication date modified: 2024-10-09
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+CITY OF WARSAW ORDINANCE
+303 EAST MAIN STREET
+P.O. BOX 785
+WARSAW, KENTUCKY 41095-0785
+859-567-5900 Phone
+859-567-5931 Fax only
+EMPLOYERS’ QUARTERLY RETURN OF LICENSE FEE WITHHELD
+NAME:_________________________________________________
+ADDRESS:______________________________________________
+_____________________________________________
+PHONE:________________________________________________
+1) EARNINGS OF ALL EMPLOYEES ________________________
+2) EARNINGS OUTSIDE WARSAW ________________________
+3) EARNINGS SUBJECT TO LICENSE FEE ________________________
+4) ACTUAL FEE AT 1.75% ________________________
+5) PENALTY ________________________
+6) INTEREST ________________________
+7) TOTAL ________________________
+8) TOTAL NUMBER OF EMPLOYEES ________________________
+FOR QUARTER ENDING (CIRCLE ONE) 3/31 6/30 9/30 12/31
+FOR CALENDAR YEAR ______________
+DUE 30 DAYS AFTER END OF QUARTER
+SIGNED ________________________________ TITLE_________________________
+I declare under penalties of perjury, that this return has been examined by me to the best
+of my knowledge and belief is a true, correct, and complete return.
+PAYROLL WITHHOLDING TAX
+Employees working in the City of Warsaw are to be taxed at a rate of 1.75% of their
+gross salary or compensation.

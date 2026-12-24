@@ -1,0 +1,13 @@
+Title: Kentucky · Butler ordinance occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/24-60.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 0d175a07648c56eb5468baaa1cc8af6cb7ae2492fae6143298662d0eba63b991
+Publication date modified: 2012-12-03
+PDF pages: 6 of 20
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 20 ---
+
+Reading of the scanned source, pages 6.
+The levy covers wages paid for services performed within Butler County.
