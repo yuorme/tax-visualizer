@@ -76,7 +76,7 @@ export function pricePensionBounds(
   destination: UsScenario["home"],
   workers: readonly WorkerWageBases[],
   housing: Program | undefined,
-  price: (s: UsScenario, trialWorkers?: WorkerWageBases[], observeNy?: (score: number) => void) => Result,
+  price: (s: UsScenario, trialWorkers?: WorkerWageBases[]) => Result,
 ) {
   const { filingUnit, homeOverrides } = scenario;
   const indiana = destination === "US-IN";
@@ -128,20 +128,11 @@ export function pricePensionBounds(
                 },
           };
           for (const wages of payroll ? [undefined, payroll] : [undefined]) {
-            // Each disability trial has its own payroll and pension extrema.
-            // Translate election scores to that trial's signed household total.
-            let minScore = Infinity,
-              maxScore = -Infinity;
-            const observe = (score: number) => {
-              minScore = Math.min(minScore, score);
-              maxScore = Math.max(maxScore, score);
-            };
-            const trial = price(variant, wages, destination === "US-NY" ? observe : undefined);
+            const trial = price(variant, wages);
             const cost = trial.tax.netYearlyTax;
             if (cost === null) return;
-            const score = trial.incomeTax.status === "complete" ? trial.incomeTax.value.score : 0;
-            low = Math.min(low, cost, decimalSum(cost, minScore === Infinity ? 0 : minScore - score));
-            high = Math.max(high, cost, decimalSum(cost, maxScore === -Infinity ? 0 : maxScore - score));
+            low = Math.min(low, cost);
+            high = Math.max(high, cost);
             if (decimalSum(high, -low) > materiality.annualTaxUsd) return;
             common ??= trial;
           }

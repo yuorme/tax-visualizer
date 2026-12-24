@@ -150,7 +150,9 @@ export function filedRetirement(formula: StateBaseFormula, key: PensionKey): Sta
         v => v.bases[0],
       );
       if (result.status === "incomplete") throw new CoverageError(result.gaps[0].path, result.gaps[0].reason);
-      return result.value.bases;
+      return ny
+        ? result.value.bases.map(base => ({ ...base, nyRetirementCompared: true as const }))
+        : result.value.bases;
     }
     const compute = (facts: JurisdictionInputs) =>
       formula({ ...context, input: { ...input, jurisdictionInputs: facts } });

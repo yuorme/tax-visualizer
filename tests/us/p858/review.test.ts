@@ -232,6 +232,8 @@ test("NY mixed payments respect separate caps, timing, ineligible portions and s
     nyAfterBirthday: 9200,
   });
   Object.assign(b, { annualQualifyingPension: 35000, nyPension: "ordinary", nyExemptPension: 12000 });
+  gap(saved(s), /nyDisabilityPay/);
+  a.disabilityLine1h = 0;
   for (let n = 0; n < 2; n++) {
     const r = saved(s);
     assert.equal(complete(r, data(r)).income.stateReturn.bases[0].subtractions, 51200);

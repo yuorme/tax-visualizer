@@ -10,6 +10,7 @@ import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/i
 import { wholeDollarScenario } from "../../../src/us/ui/wages/draft.ts";
 import { input, complete as unwrap } from "../p6c-sc/helpers.ts";
 import { child, complete, household, near, year } from "../p414-midwest/production.ts";
+import blanks from "../p1180/blanks.json" with { type: "json" };
 import golden from "./golden.json" with { type: "json" };
 
 const ny = "US-NY";
@@ -378,4 +379,19 @@ test("Standalone NY credits also require a pension class with a supplied taxable
   assert.equal(price({ ...x, base, schedule }).status, "incomplete");
   delete adult.nyPension;
   assert.equal(price({ ...x, base, schedule }).status, "incomplete");
+});
+
+test("Filed NY credits keep the comparison for two $1 pensions in a single band", () => {
+  for (const kind of [undefined, "unclassified", "ineligible", "exempt"] as const) {
+    const x = filed(50002, 50000, 55, "married-filing-jointly");
+    for (const adult of x.filingUnit.adults)
+      Object.assign(adult, { age: 55, annualQualifyingPension: 1, nyPension: kind, disabilityLine1h: 0 });
+    const [base] = unwrap(calculateStateBase(x));
+    assert.equal(base.taxableIncome, kind === "exempt" ? 33950 : 33952);
+    const schedule = unwrap(calculateStateSchedule({ ...x, base }));
+    const credits = createStateCreditCalculator({ federalData: year.federal });
+    const result = unwrap(credits({ ...x, base, schedule }));
+    assert.equal(result.netIncomeTax, blanks.filed.state);
+    assert.equal(Number(result.returnLines.cityIncomeTax.toFixed(5)), blanks.filed.local);
+  }
 });

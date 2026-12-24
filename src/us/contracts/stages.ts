@@ -274,6 +274,8 @@ export type StateBaseInput = StateContext &
 
 /** A state can split a federal joint unit into state return units. P6b and P6c run for each returned unit. */
 export interface StateTaxBase {
+  /** Filed NY comparison already included the local credits for this base. */
+  nyRetirementCompared?: true;
   unitId: string;
   adultIds: readonly string[];
   filingStatus: StateFilingStatus;

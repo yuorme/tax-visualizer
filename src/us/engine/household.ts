@@ -20,6 +20,7 @@ import { type ScoredElection, selectElection } from "./household/elections.ts";
 import { pricePensionBounds } from "./household/indiana.ts";
 import { iowaResidentProgram } from "./household/iowa-surtax.ts";
 import { neMedicalWorkers } from "./household/midwest-seniors.ts";
+import { priceNyRetirement } from "./household/ny-retirement.ts";
 import { ohioRange, priceOhioBounds } from "./household/ohio.ts";
 import {
   checkSeniorRebates,
@@ -146,7 +147,6 @@ function calculateBar(
   trialContext?: {
     range?: ReturnType<typeof ohioRange>;
     trial?: JurisdictionInputs;
-    observeNy?: (score: number) => void;
   },
 ): Omit<HouseholdJurisdictionResult, "healthCost"> {
   const { filingUnit } = scenario;
@@ -155,14 +155,15 @@ function calculateBar(
   const uncertainDisability = filingUnit.adults.some(
     a => missingDisabilityWages(a) || (a.disabilityLine1h && !a.disabilityPayrollExempt),
   );
-  if ((jurisdiction === "US-IN" || uncertainDisability) && quantities.workers.status === "complete") {
+  function pensionBounds() {
+    if (quantities.workers.status !== "complete") return;
     const range = jurisdiction === "US-OH" ? ohioRange() : undefined;
     const priced = pricePensionBounds(
       scenario,
       jurisdiction,
       quantities.workers.value,
       seniorHouseholdProgram(data, filingUnit),
-      (variant, workers, observeNy) =>
+      (variant, workers) =>
         calculateBar(
           variant,
           federalData,
@@ -170,10 +171,14 @@ function calculateBar(
           workers ? { ...quantities, workers: { status: "complete", value: workers } } : quantities,
           actual,
           ksHomestead,
-          { range, observeNy },
+          { range },
         ),
     );
     if (priced && !range?.material) return priced;
+  }
+  if (jurisdiction === "US-IN" || (jurisdiction !== "US-NY" && uncertainDisability)) {
+    const priced = pensionBounds();
+    if (priced) return priced;
   }
   const explicitGrossBill =
     ["US-WI", "US-KY", "US-LA", "US-OK", "US-CT"].includes(jurisdiction) &&
@@ -281,6 +286,27 @@ function calculateBar(
     );
     if (priced) return priced;
   }
+  const ny =
+    jurisdiction === "US-NY" && !trialContext && quantities.workers.status === "complete"
+      ? priceNyRetirement(scenario, data, federalData, resolved, quantities.workers.value, (variant, trial, workers) =>
+          calculateBar(
+            variant,
+            federalData,
+            data,
+            { ...quantities, workers: { status: "complete", value: workers } },
+            actual,
+            undefined,
+            { trial },
+          ),
+        )
+      : undefined;
+  if (ny?.status === "complete") return ny.value;
+  // With all NY answers supplied, retain the existing federal treatment of
+  // nonexempt pay whose taxable portion is not specified by the payroll form.
+  if (jurisdiction === "US-NY" && !trialContext && !ny && uncertainDisability) {
+    const priced = pensionBounds();
+    if (priced) return priced;
+  }
   const lines = [...calculateDefaultTaxes({ scenario, quantities, inputs: resolved, federal: federalData, data })];
   const sales = lines.find(line => line.category === "sales");
   if (!sales) throw new Error("Default tax ledger must include the sales line");
@@ -292,6 +318,7 @@ function calculateBar(
   const incomeGaps = iaProgram
     ? []
     : local.flatMap(line => (line.status === "missing" ? [{ path: line.id, reason: line.reason }] : []));
+  if (ny?.status === "incomplete") incomeGaps.push(...ny.gaps);
   // Preserve independent property and payroll lines when a destination cannot price the full return.
   const householdCoverage = covered(() => {
     const bill = inputs.annualOwnerTax;
@@ -384,10 +411,7 @@ function calculateBar(
         },
         observe,
       );
-    incomeTax =
-      incomeGaps.length && !ptcOnly
-        ? { status: "incomplete", gaps: incomeGaps }
-        : price(electionInputs, trialContext?.observeNy);
+    incomeTax = incomeGaps.length && !ptcOnly ? { status: "incomplete", gaps: incomeGaps } : price(electionInputs);
     const nm =
       jurisdiction === "US-NM" &&
       priceNmExposure(

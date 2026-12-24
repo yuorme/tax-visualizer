@@ -1,5 +1,12 @@
 {
   "retired": [{ "wages": 50034, "pension": 108, "total": null }, { "wages": 50000, "pension": 110, "total": 6251.74 }],
   "family": null,
-  "interior": null
+  "interior": null,
+  "omitted": [
+    { "wages": 49141, "first": 100, "second": 109, "spread": 15.06585, "show": false },
+    { "wages": 49142, "first": 100, "second": 108, "spread": 14.98935, "show": true },
+    { "wages": 50000, "first": 1, "second": 300, "spread": 22.95, "show": false }
+  ],
+  "actc": [{ "pay": 99, "show": true }, { "pay": 100, "show": true }, { "pay": 101, "show": false }],
+  "filed": { "state": 1501, "local": 406.09645 }
 }

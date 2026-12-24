@@ -107,7 +107,7 @@ export function newYorkLocal(
     Math.round(decimalSum(...filingUnit.adults.map(a => a.annualQualifyingPension ?? 0))) -
     (base.subtractions - Math.round(taxableBenefitTotal(filingUnit)));
   // A standalone credit call lacks a repriced base. Filed and household trials price both cities.
-  if (!facts.nyPensionTrial && base.taxableIncome && pension > 0) {
+  if (!base.nyRetirementCompared && !facts.nyPensionTrial && base.taxableIncome && pension > 0) {
     if (unresolvedPension(filingUnit, facts, "nyPension"))
       throw new CoverageError("nyPension", "Classify each pension for New York local retirement tax (#696)");
     if (facts.northeastClaimBound && missingNyPayments(filingUnit, facts, number(rule.params, "pension-age", "years")))

@@ -64,22 +64,6 @@ export function missingNyDisability(u: FilingUnit, age?: number) {
   return u.adults.some(a => possibleDisability(a, age) > 0);
 }
 
-// A zero NY liability does not bound the federal and state refundable credits. For a household
-// also price the pre-retirement, payroll-exempt endpoint. Filed returns already supply federal lines.
-export function nyDisabilityScenarios(s: UsScenario, age: number) {
-  const scenarios = [s];
-  for (const [index, adult] of s.filingUnit.adults.entries()) {
-    const pay = possibleDisability(adult, age);
-    if (!pay || adult.disabilityLine1h !== undefined) continue;
-    for (const current of [...scenarios]) {
-      const adults = [...current.filingUnit.adults];
-      adults[index] = { ...adult, disabilityLine1h: pay, disabilityPayrollExempt: true };
-      scenarios.push({ ...current, filingUnit: { ...current.filingUnit, adults } });
-    }
-  }
-  return scenarios;
-}
-
 export function missingNyOverlap(unit: FilingUnit, age?: number) {
   return (
     age !== undefined &&

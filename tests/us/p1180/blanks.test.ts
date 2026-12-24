@@ -137,3 +137,174 @@ test("420 two-blank returns against full dollar grids, including payroll and ACT
   }
   assert.equal(shown, 134 + 122);
 });
+
+function omitted(wages: number, first: number, second: number, family = false) {
+  const s = mixed(wages, first, second, family);
+  delete s.filingUnit.adults[1].nyDisabilityPay;
+  delete s.filingUnit.adults[1].nyDisabilityLine5;
+  return s;
+}
+
+function signedJoint(income: number) {
+  return (
+    nys(income) + weight(nyc(income) - 162 - Math.round((income - 21600) * 0.00228), Math.round(nys(income) * 0.1675))
+  );
+}
+
+test("Omitted disability answers include taxable pay and the interior minimum for either spouse", () => {
+  for (const { wages, first, second, show, spread } of golden.omitted) {
+    const bills = Array.from({ length: first + 1 }, (_, x) => signedJoint(wages + first + second - 16050 - x));
+    assert.equal(Number((Math.max(...bills) - Math.min(...bills) + second * 0.0765).toFixed(5)), spread);
+    const s = omitted(wages, first, second);
+    for (let n = 0; n < 2; n++) {
+      const result = tax(s);
+      assert.equal(result.status === "complete", show);
+      if (!show) assert.match(gaps(result), /nyDisabilityPay/);
+      s.filingUnit.adults.reverse();
+    }
+  }
+});
+
+test("Explicit zero, line 1h and payroll answers stay fixed, even when line 5 is blank", () => {
+  const s = omitted(50000, 1, 300);
+  const [a, b] = s.filingUnit.adults;
+  b.nyDisabilityLine5 = 0;
+  assert.match(gaps(tax(s)), /nyDisabilityPay/);
+  b.nyDisabilityPay = 0;
+  assert.equal(tax(s).status, "complete");
+  delete b.nyDisabilityPay;
+  b.disabilityLine1h = 0;
+  assert.equal(tax(s).status, "complete");
+  delete b.nyDisabilityLine5;
+  b.disabilityLine1h = 100;
+  assert.equal(tax(s).status, "complete");
+  b.disabilityLine1h = 300;
+  const missing = gaps(tax(s));
+  assert.match(missing, /disabilityPayrollExempt/);
+  assert.match(missing, /nyDisabilityLine5/);
+  assert.doesNotMatch(missing, /disabilityLine1h/);
+  b.disabilityPayrollExempt = true;
+  a.nyAfterBirthday = 1;
+  const exempt = tax(s).netYearlyTax;
+  assert.ok(exempt !== null);
+  b.disabilityPayrollExempt = false;
+  const taxable = tax(s).netYearlyTax;
+  assert.ok(taxable !== null);
+  assert.equal(Number((taxable - exempt).toFixed(2)), 22.95);
+});
+
+test("ACTC spreads of $14.85, $15 and $15.15 when timing is settled", () => {
+  for (const { pay, show } of golden.actc) {
+    const s = omitted(20000, 1, pay, true);
+    s.filingUnit.adults[0].nyAfterBirthday = 0;
+    assert.equal(tax(s).status === "complete", show);
+  }
+});
+
+test("320 full dollar grids with disability answers omitted and pension timing open", () => {
+  for (let i = 0; i < 320; i++) {
+    const family = i >= 160;
+    const wages = family ? 20000 + (i % 25) : 49000 + ((i * 37) % 1500);
+    const a = 1 + ((i * 13) % 149),
+      b = 1 + ((i * 23) % (family ? 118 : 235));
+    const s = omitted(wages, a, b, family);
+    let low = Infinity,
+      high = -Infinity;
+    // FAGI excess exceeds both possible IT-221 claims. For every line 1
+    // from zero through b, line 1h can run from zero through line 1.
+    // Each (x,y) therefore covers all feasible line 1 and 5 answers at once.
+    for (let x = 0; x <= a; x++) {
+      const agi = wages + a + b - x;
+      const income = agi - (family ? 18050 : 16050);
+      const eic = Math.round((7316 * (2000 - Math.round((agi - 19999) / 5))) / 10000);
+      const bill = family
+        ? Math.max(0, nys(income) - 90) + weight(nyc(income) - 40 - eic - 125 - Math.round(income * 0.00171), 0)
+        : signedJoint(income);
+      for (let y = 0; y <= b; y++) {
+        const signed = bill - (family ? y * 0.15 : 0);
+        low = Math.min(low, signed);
+        high = Math.max(high, signed + y * 0.0765);
+      }
+    }
+    const result = tax(s);
+    assert.equal(result.status === "complete", high - low <= 15, JSON.stringify({ i, wages, a, b, low, high }));
+  }
+});
+
+test("Payroll just before an EIC table step can set the high end of a blank line 1h", () => {
+  const s = omitted(1000, 0, 150);
+  s.household.monthlyQualifyingRent = 0;
+  s.filingUnit.adults[0].age = 55;
+  // $49 of taxable pay is still in the first row. $150 earns $12 more
+  // federal EIC and $4 more NYC credit. Together these span $17.47.
+  assert.match(gaps(tax(s)), /nyDisabilityPay/);
+  s.filingUnit.adults[1].annualQualifyingPension = 149;
+  assert.equal(tax(s).status, "complete");
+});
+
+test("Both earners' inferred payroll bases combine, but declared amounts and eligibility limit them", () => {
+  const s = couple(50000, 100, 100);
+  const [a, b] = s.filingUnit.adults;
+  for (const adult of [a, b]) Object.assign(adult, { age: 64, nyPension: "ineligible" });
+  // FICA on $200 is $15.30. Neither recipient alone exceeds the limit.
+  assert.match(gaps(tax(s)), /nyDisabilityPay/);
+  b.nyDisabilityPay = 90;
+  assert.equal(tax(s).status, "complete");
+  delete b.nyDisabilityPay;
+  b.age = 65;
+  assert.equal(tax(s).status, "complete");
+  b.age = 64;
+  b.nyPension = "exempt";
+  assert.equal(tax(s).status, "complete");
+  b.nyPension = "ordinary";
+  b.nyExemptPension = 95;
+  assert.equal(tax(s).status, "complete");
+});
+
+test("Settled NY answers retain the federal payroll comparison for a nonexempt payment", () => {
+  const s = mixed(50000, 1, 300, false);
+  const [a, b] = s.filingUnit.adults;
+  a.nyAfterBirthday = 0;
+  b.disabilityPayrollExempt = false;
+  b.disabilityLine1h = 100;
+  assert.equal(tax(s).status, "complete");
+  b.disabilityLine1h = 300;
+  assert.match(gaps(tax(s)), /disabilityPayrollExempt/);
+  delete b.disabilityPayrollExempt;
+  assert.match(gaps(tax(s)), /disabilityPayrollExempt/);
+});
+
+test("An open IT-221 overlap and federal earnings enter the same comparison", () => {
+  const s = household("US-NY", { wages: [0], adultAge: 61, entries: { monthlyQualifyingRent: 0 } });
+  Object.assign(s.filingUnit.adults[0], {
+    annualQualifyingPension: 18000,
+    nyPension: "ordinary",
+    nyIneligiblePension: 11000,
+    nyDisabilityPay: 7000,
+    nyDisabilityLine5: 5200,
+  });
+  const missing = gaps(tax(s));
+  assert.match(missing, /nyDisabilityOverlap/);
+  assert.match(missing, /disabilityLine1h/);
+  assert.doesNotMatch(missing, /nyDisabilityPay|nyDisabilityLine5/);
+});
+
+test("Payroll up to the ACTC floor can set an interior maximum even without EIC", () => {
+  const s = omitted(2480, 0, 115, true);
+  s.household.monthlyQualifyingRent = 0;
+  s.filingUnit.adults[0].eligibleSsn = false;
+  // The first $20 adds $1.53 payroll before the earned route starts.
+  // The last $95 can earn $14.25. Endpoints alone miss their $15.78 spread.
+  assert.match(gaps(tax(s)), /nyDisabilityPay/);
+  s.filingUnit.adults[1].annualQualifyingPension = 109;
+  assert.equal(tax(s).status, "complete");
+});
+
+test("A known line 1h payment limits the exempt share of an unclassified pension", () => {
+  const s = couple(50000, 0, 300, true);
+  const b = s.filingUnit.adults[1];
+  Object.assign(b, { age: 55, disabilityLine1h: 300, disabilityPayrollExempt: true });
+  assert.equal(tax(s).status, "complete");
+  b.disabilityLine1h = 0;
+  assert.match(gaps(tax(s)), /nyPension/);
+});
