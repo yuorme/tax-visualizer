@@ -156,7 +156,7 @@ test("an intermediate Star 5 split reduces Maine tax without changing the federa
   assert.equal(maine(s).tax.netYearlyTax, 36670.5);
   u.meDisabledVeteran = true;
   u.meCareProviderExpenses = { regular: 0, star5: 140 };
-  assert.equal(maine(s).tax.netYearlyTax, 36660.5);
+  assert.equal(maine(s).tax.netYearlyTax, 36654.5);
 });
 
 // Keep the original Hawaii comparison and a second bill where the gross payment

@@ -157,9 +157,10 @@ Only the part of the signed total that varies enters the comparison.
   Assistance of $0, $2 and $18 leaves $1,536, $1,538 and $1,554 in signed DC tax.
   Deduct the same [$1,554 payment](p1151.md) each time. Federal tax on $27,683 is $3,073,
   so with $3,825 payroll the first total moves **8,440 → 8,434**. The others remain $8,436 and $8,452.
-  With gifts of $20,996 or $20,995 the DC base is $29,254 or $29,255. Both give $1,555
-  before H. Federal taxable income of $27,699 or $27,700 gives $3,073 or $3,079 and totals
-  with full H of $8,435 or $8,441.
+  With gifts of $20,994 or $20,993 the DC base is $29,256 or $29,257. The
+  [D-40 table](../sources/p4-sa-dc-tax-table.txt#L167) gives $1,557 before H on both returns.
+  Federal taxable income of $27,699 or $27,700 gives $3,073 or $3,079 and totals
+  with full H of $8,437 or $8,443.
 - Lower the original gifts by $1 to $21,012. DC tax stays $1,554. Previously H reduced the
   estimated payment. At $16 H federal taxable income reached $27,700 and federal tax rose $6,
   limiting the overall range to $15. Now $27,684 always gives $3,073 federal. The exempt

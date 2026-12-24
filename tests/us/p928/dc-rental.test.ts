@@ -525,8 +525,8 @@ test("Schedule H leaves the same federal row for zero, partial and full assistan
 
 test("DC gift deductions still straddle the federal row with the full Schedule H refund", () => {
   for (const [annualCharitableGifts, taxable, total] of [
-    [20996, 27699, 8435],
-    [20995, 27700, 8441],
+    [20994, 27699, 8437],
+    [20993, 27700, 8443],
   ]) {
     const s = household("US-DC", { wages: [50000], entries: { annualCharitableGifts, monthlyQualifyingRent: 840.83 } });
     s.filingUnit.dcRental = ordinary;
