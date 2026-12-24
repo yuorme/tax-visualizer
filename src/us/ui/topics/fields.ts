@@ -1146,8 +1146,6 @@ export function fieldsFor(
           delete s.homeOverrides?.annualPropertyBill;
           delete s.homeOverrides?.propertyReliefAlreadyIncluded;
         }
-        // Preserve the entered rent across tenure switches, but never reuse the other residence's attestation.
-        if (next !== s.tenure) delete s.filingUnit.caRenterEligible;
         s.tenure = next;
         if (s.tenure === "renter") {
           delete s.household.annualMortgageInterest;

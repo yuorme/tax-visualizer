@@ -148,6 +148,37 @@ test("entries one side cannot model keep the household out of the pair, each wit
   assert.equal(pairProfile(s, choice()).status, "ready");
 });
 
+for (const status of ["single", "head-of-household", "married-filing-jointly"] as const)
+  test(`California–Ontario discloses only an assumed renter credit for ${status}`, () => {
+    const s = single55();
+    const u = s.filingUnit;
+    u.filingStatus = status;
+    Object.assign(u.adults[0], { age: 35, grossAnnualWages: 50000, annualHealthPremium: 0 });
+    if (status === "married-filing-jointly") u.adults.push({ ...u.adults[0], id: "adult-2" });
+    if (status === "head-of-household") {
+      u.adults[0].grossAnnualWages = 80000;
+      u.dependents.push(child("child-1", 4));
+    }
+    s.household = { monthlyQualifyingRent: 1500, annualTaxableSpending: 0, annualMiles: 0 };
+    const blank = pairModel(ready(s));
+    assert.equal(blank.difference.status, "complete");
+    assert.equal(
+      blank.total.usNote,
+      "Yes assumed. Change “California renter’s credit housing requirements met” under Household.",
+    );
+    assert.equal(blank.total.canadaNote, undefined);
+    for (const answer of [true, false, "one-spouse"] as const) {
+      if (answer === "one-spouse" && status !== "married-filing-jointly") continue;
+      u.caRenterEligible = answer;
+      const model = pairModel(ready(s));
+      assert.equal(model.total.usNote, undefined);
+      const lost = answer === true ? 0 : answer === "one-spouse" || status === "single" ? 60 : 120;
+      assert.equal(amount(model.total.us) - amount(blank.total.us), lost);
+      assert.equal(model.difference.status, "complete");
+      assert.equal(amount(model.difference.amount) - amount(blank.difference.amount), lost);
+    }
+  });
+
 test("a zero California bill keeps the Ontario comparison for every relief answer", () => {
   const s = single55();
   s.filingUnit.adults[0] = { id: "adult-1", age: 35, eligibleSsn: true, grossAnnualWages: 35000 };

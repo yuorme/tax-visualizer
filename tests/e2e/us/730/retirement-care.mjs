@@ -672,6 +672,98 @@ async function exercise(page, width, theme) {
     assert.equal(await page.locator("#us-estimate h3").first().textContent(), "Estimated yearly tax");
     await fits(`${home} care statements`);
   }
+
+  // #1153. The pair and the home panel price the same California renter. Only a blank is an assumption.
+  const ca = {
+    ...ndSenior,
+    home: "US-CA",
+    housingSubsidyStatus: undefined,
+    household: {},
+    filingUnit: {
+      ...ndSenior.filingUnit,
+      adults: [{ id: "adult-1", age: 35, eligibleSsn: true, grossAnnualWages: 50000 }],
+    },
+  };
+  await open(ca);
+  await topic("Household");
+  const pairTotal = page.locator("#us-pair-table .cp-total td").first();
+  await pairTotal.waitFor();
+  const blank = await pairTotal.textContent();
+  await fits("California renter assumption");
+  await field("caRenterEligible").selectOption("false");
+  await settled();
+  assert.equal(await total(), "$10,012");
+  assert.equal(await pairTotal.textContent(), "US$10,012");
+  for (const [status, expected] of [
+    ["head-of-household", "$8,403"],
+    ["single", "$10,012"],
+  ]) {
+    await page.selectOption("#us-filing", status);
+    await settled();
+    assert.equal(await total(), expected);
+    assert.equal(await field("caRenterEligible").inputValue(), "false");
+  }
+  assert.match(
+    blank,
+    /US\$9,952\s*Yes assumed\. Change “California renter’s credit housing requirements met” under Household\./,
+  );
+
+  // Carry all ten exceptions through edits while their questions are hidden. A new spouse starts blank.
+  const personal = {
+    vaDisabilityIncome: 15000,
+    wvSurvivor: "first-qualified",
+    wvDisabled: true,
+    hiDisability: true,
+    orSevereDisability: true,
+  };
+  const answers = {
+    mnRenterDisabled: true,
+    neForm7203ReservedAmount: 1000,
+    njTaxableRental: false,
+    caRenterEligible: false,
+    ohPriorLumpSumDistributionCredit: true,
+  };
+  const first = { ...ca.filingUnit.adults[0], ...personal };
+  const second = { ...first, id: "adult-2" };
+  await open({
+    ...ca,
+    filingUnit: { ...ca.filingUnit, ...answers, filingStatus: "married-filing-jointly", adults: [first, second] },
+  });
+  await page.selectOption("#us-filing", "head-of-household");
+  await settled();
+  await page.selectOption("#us-home", "US-TX");
+  await page.selectOption("#us-destination", "US-CA");
+  await topic("Home");
+  await field("tenure").selectOption("owner");
+  await settled();
+  await page.reload();
+  await settled();
+  await field("tenure").selectOption("renter");
+  await page.selectOption("#us-destination", "US-WV");
+  await page.selectOption("#us-home", "US-CA");
+  await page.selectOption("#us-filing", "married-filing-jointly");
+  await page.fill("#us-wages-2", "50000");
+  await page.fill("#us-age-2", "35");
+  await settled();
+  const unit = (await share()).filingUnit;
+  assert.deepEqual(unit.adults[0], first);
+  assert.equal(unit.adults.length, 2);
+  for (const key of Object.keys(personal)) assert.equal(unit.adults[1][key], undefined, key);
+  for (const [key, value] of Object.entries(answers)) assert.equal(unit[key], value, key);
+
+  // These two answers belong to this couple or to the second adult alone.
+  await open({
+    ...ca,
+    filingUnit: {
+      ...unit,
+      caRenterEligible: "one-spouse",
+      adults: [first, { ...second, ohPriorDistributionRecipient: true }],
+    },
+  });
+  await page.selectOption("#us-filing", "single");
+  await settled();
+  assert.equal(draft().filingUnit.caRenterEligible, undefined);
+  assert.equal(draft().filingUnit.ohPriorLumpSumDistributionCredit, undefined);
 }
 
 const browser = await chromium.launch();

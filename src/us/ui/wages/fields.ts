@@ -187,7 +187,10 @@ export function readFilingUnit(base: FilingUnit): FilingUnit {
     };
   });
   const unit = { ...base, filingStatus, adults, dependents };
-  if (filingStatus !== base.filingStatus) delete unit.caRenterEligible;
+  if (filingStatus !== "married-filing-jointly" && unit.caRenterEligible === "one-spouse") delete unit.caRenterEligible;
+  // A distribution claimed solely by the departing spouse is not the remaining earner's history.
+  if (adults.length === 1 && base.adults[1]?.ohPriorDistributionRecipient && !adults[0].ohPriorDistributionRecipient)
+    delete unit.ohPriorLumpSumDistributionCredit;
   if (!adults.some(a => a.id === unit.defaultPremiumPayerId)) delete unit.defaultPremiumPayerId;
   if (count < base.dependents.length && unit.nmPitRc?.qualifyingCare) {
     const qualifyingCare = { ...unit.nmPitRc.qualifyingCare };

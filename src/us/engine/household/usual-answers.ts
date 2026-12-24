@@ -81,10 +81,21 @@ const questions = [
     a => !!(a.grossAnnualWages || (a.vaPension === "ordinary" && a.annualQualifyingPension)),
   ),
   adult("US-WV", "wvSurvivor", "none", "None", "West Virginia surviving spouse", "Retirement"),
-  adult("US-WV", "wvDisabled", false, "No", "West Virginia disability", "Retirement", (a, _s, data) => {
+  adult("US-WV", "wvDisabled", false, "No", "West Virginia disability", "Retirement", (a, s, data) => {
     const base = data.incomeTax.base;
     const wv = base.status === "available" && base.programs.find(p => p.program === "wv-resident-base-v2");
-    return !!wv && a.age < number(wv.params, "senior-age", "years");
+    if (!wv) return false;
+    const age = number(wv.params, "senior-age", "years");
+    // Positive SCTC-A tax establishes enrollment, but can't tell us which earner qualifies.
+    // Leave Schedule M open unless another answer or age already accounts for the payment.
+    if (
+      s.home === "US-WV" &&
+      s.tenure === "owner" &&
+      s.homeOverrides?.wvSctcTax &&
+      !s.filingUnit.adults.some(person => person.wvDisabled || person.age >= age)
+    )
+      return false;
+    return a.age < age;
   }),
   adult(
     "US-HI",

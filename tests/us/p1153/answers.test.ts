@@ -137,6 +137,68 @@ function home(scenario: UsScenario) {
   assert.ok(r.status === "available");
   return r;
 }
+test("WV SCTC-A keeps disability open until the earner answers, in either spouse order", () => {
+  for (const worker of [0, 1]) {
+    const s = renter("US-WV");
+    s.tenure = "owner";
+    delete s.household.monthlyQualifyingRent;
+    s.homeOverrides = {
+      home: s.home,
+      year: s.year,
+      cityEffectivePercentOfGross: 0,
+      annualPropertyBill: 900,
+      propertyReliefAlreadyIncluded: true,
+      wvSctcTax: 300,
+    };
+    const u = s.filingUnit;
+    u.filingStatus = "married-filing-jointly";
+    u.wvHeptcOtherIncome = 0;
+    Object.assign(u.adults[0], { age: 40, grossAnnualWages: 0 });
+    u.adults.push({ ...u.adults[0], id: "adult-2" });
+    u.adults[worker].grossAnnualWages = 30000;
+    const field = fieldsFor("Retirement", s, viewSchema.parse({})).find(f => f.id === `wvDisabled-${worker + 1}`);
+    assert.ok(field?.set);
+    const open = () => {
+      const result = home(saved(s));
+      assert.equal(result.tax.status, "incomplete");
+      assert.match(result.tax.gaps.map(g => g.reason).join(), /wvDisabled/);
+      assert.deepEqual(result.assumedAnswers, []);
+    };
+    open();
+    field.set("false");
+    // Payroll 2,295 + net bill 900 + state 664 − SCTC-A 300. HEPTC floor 1,200 exceeds the bill.
+    assert.equal(home(saved(s)).tax.netYearlyTax, 3559);
+    field.set("");
+    open();
+    u.adults[1 - worker].wvDisabled = false;
+    open();
+    // Enrollment is accounted for if the other adult already qualifies.
+    u.adults[1 - worker].wvDisabled = true;
+    assert.equal(home(saved(s)).tax.netYearlyTax, 3559);
+    delete u.adults[1 - worker].wvDisabled;
+    s.homeOverrides.wvSctcTax = 0;
+    assert.equal(home(saved(s)).tax.netYearlyTax, 3859);
+  }
+});
+
+for (const [state, topic, id, , exception] of cases)
+  test(`${id} survives a change of tenure and a saved link`, () => {
+    let s = renter(state);
+    const view = viewSchema.parse({});
+    const answer = fieldsFor(topic, s, view).find(f => f.id === id);
+    assert.ok(answer?.set);
+    answer.set(exception);
+    const entered = structuredClone(s.filingUnit);
+    for (const tenure of ["owner", "renter"]) {
+      const field = fieldsFor("Home", s, view).find(f => f.id === "tenure");
+      assert.ok(field?.set);
+      field.set(tenure);
+      s = saved(s);
+      assert.equal(s.tenure, tenure);
+      assert.deepEqual(s.filingUnit, entered);
+    }
+  });
+
 test("two successive West Virginia questions and an explicit disability owner's net bill", () => {
   const s = renter("US-WV");
   assert.deepEqual(
