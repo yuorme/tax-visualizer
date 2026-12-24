@@ -192,6 +192,8 @@ export interface JurisdictionInputs {
   westRetirementBound?: "minimum" | "maximum";
   /** Price partial service where OR-ASC 811 stops growing, or just the younger spouse's taxable pension. */
   orPensionCase?: "credit-limit" | "younger-only";
+  /** Whether ordinary pensions are Oregon PERS, which local taxes exempt. Absent on standalone filed returns. */
+  orLocalPension?: "private" | "exempt";
   /** Interior probes of missing Oregon expenses and pre-1991 service, between the two filed endpoints. */
   orMedicalFraction?: number;
   /** Share of unclassified pension distributions exempt on N-11 line 13 during repricing. */
@@ -314,6 +316,8 @@ export interface StateIncomeTax {
   refundableCredits: readonly AppliedCredit[];
   /** Separately funded local payment, excluded from state liability and deductible local tax. */
   localSupplement?: AppliedCredit;
+  /** Method and usual case behind a statewide local estimate that includes retirement income. */
+  localAssumption?: string;
   netIncomeTax: number; // signed annual USD, with credits already reconciled
   returnLines: Readonly<Record<string, number>>;
 }

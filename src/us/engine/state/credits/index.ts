@@ -20,6 +20,7 @@ import { priceNmExposure } from "../west/new-mexico.ts";
 import { combineEvidence, trackCreditMap, trackEvidence } from "./evidence.ts";
 import { hasForm2441Lines } from "./form-2441-match.ts";
 import { newYorkLocal } from "./regions/ne/new-york-local.ts";
+import { oregonLocal, oregonLocalAssumption } from "./regions/w/oregon-local.ts";
 import { stateCreditJurisdictions, stateCreditRegistry } from "./registry.ts";
 import { bindSelectedUnits, type SelectedUnitInput } from "./selected-units.ts";
 import { CoverageError, dataRefundability, federalLines, propertyTaxAfterRelief, unmodelled } from "./shared.ts";
@@ -410,12 +411,14 @@ export function createStateCreditCalculator(
         input.schedule.taxBeforeCredits - usedNonrefundable - refundableIncomeTaxCredits;
       if (input.data.jurisdiction === "US-NY")
         Object.assign(returnLines, newYorkLocal(input, [...nonrefundableCredits, ...refundableCredits]));
+      if (input.data.jurisdiction === "US-OR") Object.assign(returnLines, oregonLocal(input));
       return {
         unitId: input.base.unitId,
         taxBeforeCredits: input.schedule.taxBeforeCredits,
         nonrefundableCredits,
         refundableCredits,
         netIncomeTax: input.schedule.taxBeforeCredits - usedNonrefundable - usedRefundable,
+        ...(returnLines.localPensionTax && { localAssumption: oregonLocalAssumption }),
         returnLines,
       };
     });
@@ -452,9 +455,14 @@ export function createStateCreditCalculator(
       return priceWestReturn(
         data,
         filingUnit,
-        { ...facts, ordinaryPrivatePension: true, propertyReliefAlreadyIncluded: true },
+        {
+          ...facts,
+          ordinaryPrivatePension: true,
+          propertyReliefAlreadyIncluded: true,
+          ...(facts.ordinaryPrivatePension && { orLocalPension: "private" }),
+        },
         v => calculate({ ...input, jurisdictionInputs: v }),
-        r => r.netIncomeTax,
+        r => decimalSum(r.netIncomeTax, r.returnLines.localPensionTax ?? 0),
       );
     }
     if (facts.midwestClaimBound || input.base.returnLines.wiRestrictedRetirement) return calculate(input);

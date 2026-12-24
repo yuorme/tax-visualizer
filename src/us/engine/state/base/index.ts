@@ -408,7 +408,8 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     const outcome = priceWestReturn<{ bases: readonly StateTaxBase[]; tax: number }>(
       input.data,
       input.filingUnit,
-      input.jurisdictionInputs,
+      // Only the state base is returned here. The credit stage reports an unresolved local exemption.
+      { ...input.jurisdictionInputs, orLocalPension: "private" },
       jurisdictionInputs => {
         let variant = { ...input, jurisdictionInputs };
         let bases = rawBase(variant, options);
@@ -446,7 +447,10 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
           ...unit,
         });
         if (credit.status === "incomplete") return credit;
-        return { status: "complete", value: { bases: bases.value, tax: credit.value.netIncomeTax } };
+        const { netIncomeTax, returnLines } = credit.value;
+        // A pension's class also changes the Oregon local estimate.
+        const tax = decimalSum(netIncomeTax, returnLines.localPensionTax ?? 0);
+        return { status: "complete", value: { bases: bases.value, tax } };
       },
       r => r.tax,
     );

@@ -5,6 +5,7 @@ import type { CoverageGap, Covered } from "../../../contracts/values.ts";
 import type { JurisdictionData } from "../../../data/schema.ts";
 import { number } from "../../federal/parameters.ts";
 import { westPensionType } from "../base/regions/w/retirement.ts";
+import { oregonLocalGap } from "../credits/regions/w/oregon-local.ts";
 
 const claims = new Set([
   "hiDisability",
@@ -71,15 +72,23 @@ export function priceWestReturn<T>(
         (a.orPriorService === undefined || !a.orTotalService),
     );
   const bill = westGrossBill(data, unit, inputs);
+  // An ordinary pension can be Oregon PERS, which Metro, Multnomah County and Portland exempt.
+  // The launch examples state a private pension.
+  const local =
+    household &&
+    jurisdiction === "US-OR" &&
+    !inputs.ordinaryPrivatePension &&
+    adults.some(a => a.annualQualifyingPension && (a.orPension ?? "ordinary") === "ordinary");
   const common: JurisdictionInputs = {
     ...inputs,
     westPricing: true,
+    ...(household && { orLocalPension: "private" }),
     ...(pension && { ordinaryPrivatePension: true }),
     ...(bill && { propertyReliefAlreadyIncluded: true }),
   };
   const strict = price(common);
   const gap = strict.status === "incomplete" ? strict.gaps.find(g => claims.has(g.path)) : undefined;
-  if (!gap && !pension && !service && !bill) return strict;
+  if (!gap && !pension && !service && !bill && !local) return strict;
   if (strict.status === "incomplete" && !gap) return strict;
   const minimum: JurisdictionInputs = { ...common, westRetirementBound: "minimum" };
   const baseline = gap ? price(minimum) : strict;
@@ -108,6 +117,13 @@ export function priceWestReturn<T>(
       { ...minimum, orPensionCase: "younger-only" },
       { ...minimum, westRetirementBound: "maximum", orPensionCase: "credit-limit" },
     );
+  }
+  if (local) {
+    const exempt = variants.map(v => ({ ...v, orLocalPension: "exempt" as const }));
+    const result = compare(exempt[0], oregonLocalGap);
+    if (result) return result;
+    // The local estimate is largest when the pension is fully taxable. If it is zero there, stop.
+    if (low !== high) variants.push(...exempt);
   }
   // A lower preliminary Oregon payment can push federal taxable income into the
   // next table row. With federal tax fixed, the state chart is monotone between
@@ -187,7 +203,13 @@ export function priceWestReturn<T>(
   for (const v of variants.slice(1)) {
     const result = compare(
       v,
-      v.pensionFullyExempt || v.orPensionCase ? (pension ? classification : prior) : (gap ?? prior),
+      v.orLocalPension === "exempt"
+        ? oregonLocalGap
+        : v.pensionFullyExempt || v.orPensionCase
+          ? pension
+            ? classification
+            : prior
+          : (gap ?? prior),
     );
     if (result) return result;
   }
