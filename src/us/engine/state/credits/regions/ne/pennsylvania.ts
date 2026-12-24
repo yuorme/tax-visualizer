@@ -248,7 +248,7 @@ function seniorRebate({ input, federalData }: CreditEnvironment, params: Fields)
       const payment = renter ? "rent" : "property tax";
       throw new CoverageError(
         `pa1000.${field}`,
-        `In “PA-1000 ${box} (USD)”, enter the full year's ${payment} if you were still widowed at year end. If you remarried this year, enter only the part for the days you were widowed (Schedule B).`,
+        `In “PA-1000 ${box} (USD)”, enter the full year's ${payment} if you were still widowed at year end. If you remarried this year (Schedule B), divide the days you were widowed this year by ${yearDays} and round to two decimal places. Multiply the year's eligible ${payment} by that fraction and enter the result rounded to the nearest cent (half a cent rounds up).`,
       );
     }
     if (perAge.some(p => p.missingPayment)) {

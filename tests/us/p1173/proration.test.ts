@@ -135,7 +135,10 @@ for (const home of [pa, "US-FL"] as const) {
                       `full year's ${renter ? "rent" : "property tax"} if you were still widowed at year end`,
                     ) &&
                     g.reason.includes(
-                      "If you remarried this year, enter only the part for the days you were widowed (Schedule B)",
+                      "If you remarried this year (Schedule B), divide the days you were widowed this year by 365 " +
+                        "and round to two decimal places. Multiply the year's eligible " +
+                        `${renter ? "rent" : "property tax"} by that fraction and enter the result ` +
+                        "rounded to the nearest cent (half a cent rounds up).",
                     ) &&
                     !/enter (?:the )?(?:number of )?days|or days widowed/i.test(g.reason),
                 ),
@@ -153,6 +156,54 @@ for (const home of [pa, "US-FL"] as const) {
       });
     }
   }
+}
+
+for (const tenure of ["renter", "owner"] as const) {
+  test(`PA-1000 ${tenure} following the Schedule B prompt matches saved days`, () => {
+    const s = changeHome(defaultUsScenario(), pa);
+    const destination = "US-FL";
+    const view = viewSchema.parse({ destination });
+    s.filingUnit.filingStatus = joint;
+    s.filingUnit.adults = [53, 61].map((age, i) => ({
+      id: `adult-${i + 1}`,
+      age,
+      eligibleSsn: true,
+      grossAnnualWages: 9100,
+    }));
+    s.filingUnit.dependents = [];
+    const renter = tenure === "renter";
+    const payment = renter ? "qualifyingRentPaid" : "qualifyingPropertyTaxPaid";
+    const facts = {
+      widowedDuringYear: true,
+      permanentlyDisabledUnableToWork: false,
+      householdIncomeLine13: 18200,
+      ...(renter ? { landlordPaidTaxOrPilt: true } : { supplementalCityResident: false }),
+    };
+    s.tenure = tenure;
+    function total() {
+      const { home } = topicEstimate({ scenario: parseScenario(s), destination }, year);
+      assert.equal(home.status, "available");
+      assert.equal(home.tax.status, "complete");
+      return home.tax.netYearlyTax;
+    }
+
+    // 42/365 is as close to a half percentage point as any whole day gets.
+    for (const days of [1, 2, 41, 42]) {
+      const monthlyRent = days === 2 ? 1460.05 : 1460;
+      const annual = renter ? monthlyRent * 12 : days === 2 ? 23725.5 : 23725;
+      if (renter) s.household.monthlyQualifyingRent = monthlyRent;
+      else s.homeOverrides = { home: pa, year: s.year, annualPropertyBill: annual };
+      s.pa1000 = { ...facts, widowedDays: days };
+      const expected = total();
+
+      const hundredths = Math.round((days / 365) * 100);
+      const cents = Math.round((Math.round(annual * 100) * hundredths) / 100);
+      s.pa1000 = { ...facts };
+      applyTopicPending("Home", s, view, new Map([[payment, (cents / 100).toFixed(2)]]));
+      assert.equal(s.pa1000?.[payment], cents / 100);
+      assert.equal(total(), expected, `${days} days`);
+    }
+  });
 }
 
 test("Filed PA-1000 Schedule B handles married-filing-separately and validates days in claim year", () => {
