@@ -455,7 +455,6 @@ const publishedKnownGaps = [
       "US-HI",
       "US-IL",
       "US-LA",
-      "US-MD",
       "US-ME",
       "US-MI",
       "US-MN",
@@ -497,6 +496,15 @@ const publishedKnownGaps = [
     inputs: ["ksHomestead.svrBaseYear"],
   },
   { states: ["US-LA"], cases: bothTenures(["mfj-child-care"]), inputs: ["laCertifiedCareStars"] },
+  {
+    states: ["US-MD"],
+    cases: seniorOwners,
+    inputs: [
+      "annualPropertyBill",
+      "county-income: Unavailable until the income tax return is complete.",
+      "city-income: Unavailable until the income tax return is complete.",
+    ],
+  },
   { states: ["US-MO"], cases: bothTenures([...eitc, "hoh-child-care"]), inputs: ["moPtcEligible"] },
   { states: ["US-MO"], cases: ["single-senior-working-pension/renter"], inputs: ["moPensions"] },
   { states: ["US-MT"], cases: ["single-senior-retired/renter"], inputs: ["mtRefundsReceived"] },

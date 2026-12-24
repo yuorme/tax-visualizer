@@ -58,8 +58,8 @@
   "spending": [
     { "included": 0, "filedNJ": 508, "annual": 22913.18, "sales": 693.48 },
     { "included": 999.99, "filedNJ": 508, "annual": 22913.18, "sales": 693.48 },
-    { "included": 1000, "filedNJ": 508, "annual": 22967.14, "sales": 747.44 },
-    { "included": 1500, "filedNJ": 508, "annual": 22967.14, "sales": 747.44 }
+    { "included": 1000, "filedNJ": 508, "annual": 22913.18, "sales": 693.48 },
+    { "included": 1500, "filedNJ": 508, "annual": 22913.18, "sales": 693.48 }
   ],
   "freeze": [
     {

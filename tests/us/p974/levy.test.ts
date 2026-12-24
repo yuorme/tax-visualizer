@@ -304,7 +304,7 @@ for (const c of golden.freeze) {
   });
 }
 
-test("NJ default spending follows recovery only in the NJ column", () => {
+test("NJ default spending stays fixed across embedded proxy payments in every column", () => {
   const s = household(code, {
     wages: [49000],
     tenure: "owner",
@@ -313,7 +313,8 @@ test("NJ default spending follows recovery only in the NJ column", () => {
   });
   assert.ok(s.homeOverrides);
   delete s.household.annualTaxableSpending;
-  checkGap(s, "njEmbeddedRelief");
+  assert.equal(annual(s), golden.spending[0].annual);
+  assert.equal(Number(result(s).tax("sales")?.toFixed(2)), golden.spending[0].sales);
   // A standalone state return holds the federal lines fixed and has no sales ledger.
   checkFiled(s, golden.spending[0].filedNJ);
   const others = () => calculateHousehold(s, year).results.filter(bar => bar.jurisdiction !== code);
