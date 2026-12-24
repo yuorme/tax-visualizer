@@ -77,6 +77,7 @@ Reading results:
   jurisdiction, and assign it to a milestone. File the verdict's minor findings above $2 in one issue per pull
   request, in milestone "19 · Minor Errors (backlog)" with the `backlog` label. Limit each pull request to two
   review rounds. If a wrong value above $15 remains after round two, have it fixed and verify the delta.
+- Fix rounds carry blockers only. File other findings.
 - If a fix adds a blocking wrong result that `main` doesn't have, or a second fix fails on the same field, stop fixing
   that PR. Rebuild the sound part on `main` in a smaller PR, or get a written design first
   ([M12](../retros/milestone-12-part-5.md)).

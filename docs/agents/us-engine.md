@@ -37,23 +37,25 @@ defines it (`data/us/`, `src/us/`, `tests/us/`, US source captures) or a US veri
 `docs/verification/<year>/us/`. Shared and Canadian pull requests, and any mix, keep the standard rules, including
 reviewer.md step 7's $2 test.
 
-Request changes only for blocking findings. Measure each dollar finding by the absolute difference in the signed
-annual total tax (USD) that it makes to a supported household in one jurisdiction and tax year
-([definition and launch profiles](../SCOPE.md#us-launch-scope); married filing separately is not one). This replaces
-step 3's "data error always blocks" and step 7's $2 and any-amount tests. All other [reviewer](reviewer.md)
-checks still apply, including sources and estimate flags. Test the combined effect. Findings and
-common-case assumptions that each come to $15 or less but together move one household, jurisdiction and year by more
-than $15 count as one finding above $15. A dollar finding that cannot exceed $15 is minor; one that can is blocking
-if listed below, otherwise should-fix. List minor findings above $2 (including a disclosed common-case assumption
-that can exceed $2) separately in the verdict for the Minor Errors milestone; findings of $2 or less are rounding
-and are not filed.
+Request changes only for blocking findings, and only when a visitor can reach them through page controls or a link the
+page makes. Put unreachable findings in one issue tied to the form question that would expose them. This replaces step
+7's rules on unexposed inputs and filed lines ([M12](../retros/milestone-12-part-6.md)). Measure each dollar finding
+by the absolute difference in the signed annual total tax (USD) that it makes to a supported household in one
+jurisdiction and tax year ([definition and launch profiles](../SCOPE.md#us-launch-scope); married filing separately is
+not one). This replaces step 3's "data error always blocks" and step 7's $2 and any-amount tests. All other
+[reviewer](reviewer.md) checks still apply, including sources and estimate flags. Test the combined effect. Findings
+and common-case assumptions that each come to $15 or less but together move one household, jurisdiction and year by
+more than $15 count as one finding above $15. A dollar finding that cannot exceed $15 is minor; one that can is
+blocking if listed below, otherwise should-fix. List minor findings above $2 (including a disclosed common-case
+assumption that can exceed $2) separately in the verdict for the Minor Errors milestone; findings of $2 or less are
+rounding and are not filed.
 
 - A result off by more than $15 on a supported household, or a silent zero or unreported coverage gap whose
   missing fact can move that household's total yearly tax by more than $15 (step 7). A linked gap whose missing
   fact can move it by more than $15 remains acceptable in an interim review; a launch fixture with an incomplete
   result fails launch acceptance.
-- A gap or incomplete result emitted for a missing fact whose possible values, singly and combined, differ by $15 or
-  less. The engine assumes the common case and the tooltip or notes disclose it; an unneeded gap blocks.
+- An unneeded gap (the missing fact's possible values, singly and combined, differ by $15 or less) that stops a launch
+  profile or a plain household below. There, assume the common case and disclose it. Elsewhere keep the gap.
 - A wrong rule, rate, threshold or data value that can exceed $15 for a supported household (for example at a
   phase-out boundary); a smaller one is minor.
 - New engine behaviour missing the golden cases or targeted tests AGENTS.md requires, including coverage of
@@ -70,5 +72,7 @@ approve and list should-fix findings for the follow-up issue. The separate minor
   tenure changes. Entering a bill must not drop or double-count a credit. Test both entry orders.
 - For each published result affected by the change, verify reachability from `defaultUsScenario()` through
   questions the editor offers. Linked gaps remain acceptable in interim reviews under the criteria above.
+- Before publishing a state, try plain working-age households using page entries only, never answers a fixture adds:
+  single renter and owner, joint owners, and joint renters with two children. List each blank that stops a total.
 - Compare random edit sequences with `main`. Include edits made while another field is blank or rejected, refused
   text typed key by key, and removal then re-entry ([M12](../retros/milestone-12-part-5.md)).
