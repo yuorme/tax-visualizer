@@ -453,8 +453,8 @@ test("ME rejects half-cent payment and probe changes and nonzero other worker ch
   assert.throws(() => checkProbe([{ ...probe, signedUSD: 15681.7721 }]), assert.AssertionError);
   assert.throws(() => checkProbe([{ ...probe, id: "ME/single/renter" }]), assert.AssertionError);
   for (const [id, payment] of [
-    ["ME/mfj-child-care/owner", "1779.0050"],
-    ["ME/hoh-child-care/owner", "0.0050"],
+    ["ME/mfj-child-care/owner", "3539.0050"],
+    ["ME/hoh-child-care/owner", "329.0050"],
   ]) {
     const sample = cases.find(s => key(s) === id);
     const sheet = tables.hand.get(id);

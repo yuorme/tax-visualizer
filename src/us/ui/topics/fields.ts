@@ -1605,7 +1605,7 @@ export function fieldsFor(
         "dcIncomeTaxPaid",
         "DC income tax paid during the year (USD)",
         undefined,
-        "Schedule A line 5a. Enter actual withholding and eligible payments, including zero. Otherwise the comparison estimates payment from preliminary DC income tax.",
+        "Schedule A line 5a. We count income tax paid before refundable credits, as with ordinary withholding. Enter your actual DC payment, including zero, to change it.",
       );
     }
     if (s.tenure === "owner") {
@@ -1684,7 +1684,7 @@ export function fieldsFor(
         "nePtcQualifiedPaid",
         "Qualifying community college property tax paid (USD)",
         inputs?.nePtcQualifiedPaid,
-        "Enter Form PTC line 2a, or zero if none. Include payments from a former home even if you now rent. Sum the rounded eligible payments received by the county treasurer during the calendar year. Exclude school-district tax, bond and voter-override levies, credits on the bill, and taxes at least five years delinquent when paid. For itemizers, the estimate assumes the credit reduces state income tax paid during the year on Schedule A line 5a. With unchanged withholding and a refund received after year-end, the current-year deduction stays higher.",
+        "Enter Form PTC line 2a, or zero if none. Include payments from a former home even if you now rent. Sum the rounded eligible payments received by the county treasurer during the calendar year. Exclude school-district tax, bond and voter-override levies, credits on the bill, and taxes at least five years delinquent when paid. On Schedule A line 5a we count state income tax paid before refundable credits, as with ordinary withholding.",
       );
     }
     const formerOwner = s.home === "US-DC" && s.tenure === "renter" && s.homeOverrides?.dcScheduleH?.priorDcOwnerMonths;

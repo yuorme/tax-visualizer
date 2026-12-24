@@ -226,7 +226,7 @@ def compute(
         net, credits = resident(people, wages, k, eic, care_credit, items + prop, domicile)
     else:
         net, credits = ky_return(people, wages, agi, k, care_credit, mortgage + whole(allowable))
-    paid = max(0, net) + county + city
+    paid = max(0, net + credits.get("de-eitc-election:refundable", 0)) + county + city
     salt = min(40400, prop + max(paid + leave, sales))
     standard = std + min(gifts, 2000 if joint else 1000)
     item = items + salt > standard

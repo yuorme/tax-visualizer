@@ -91,14 +91,14 @@ const fixture = (profile: "single" | "hoh-child-care" = "single") => {
       sales: "636.1133",
       "default-city-income": "603.7007",
       "default-local-payment": "564.4222",
-      "default-state-payment": "37.0000",
+      "default-state-payment": "1060.0000",
     });
     Object.assign(pe, {
       local_income_tax_before_refundable_credits: "564.4222",
       local_income_tax: "564.4222",
-      state_and_local_sales_or_income_tax: "636.1133",
+      state_and_local_sales_or_income_tax: "1624.4222",
       taxable_income_deductions: "24150.0000",
-      salt_deduction: "3906.2778",
+      salt_deduction: "4894.5867",
     });
     sheet["review-care-and-working"] = "1023.0000";
     for (const view of ["aligned", "statewide"] as const) {

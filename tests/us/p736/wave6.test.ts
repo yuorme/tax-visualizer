@@ -50,7 +50,7 @@ test("OK publishes with the ten reviewed receipt histories and all four senior c
   const { result, cases, check, verify } = guardedPreview("OK", ctx);
   const detail = summary(result);
   assert.deepEqual(reviewedCaptures.OK, {
-    digest: "da85221efbe6dad49dd38e0fc2dee6144fd1e01f8f432beafce2d8b0dc1263e1",
+    digest: "31299ecabc41d9abe244e607bf334abe86b1f67d64498b440b11cdf4813d7964",
     review: "https://github.com/yuorme/tax-visualizer/pull/1089#issuecomment-7933290333",
   });
   assert.deepEqual(

@@ -71,7 +71,7 @@
         "deduction": { "state": 536, "county": 272 }
       }
     ],
-    "itemized": { "payment": 808, "taxable": 1999, "regular": 199, "score": 1007 }
+    "itemized": { "payment": 826, "taxable": 1981, "regular": 199, "score": 1006 }
   },
   "jointElderlyAt999": [
     { "ages": [65, 66], "months": [6, 5], "days": [179, 179], "award": 100 },

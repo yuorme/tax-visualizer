@@ -567,7 +567,7 @@ async function exercise(page) {
   await page.getByRole("button", { name: "About qualifying community college property tax paid (usd)" }).focus();
   const ptcTip = await page.locator("#tip").textContent();
   assert.match(ptcTip, /Lincoln District 1.*Southeast Community College/);
-  assert.match(ptcTip, /unchanged withholding and a refund received after year-end/);
+  assert.match(ptcTip, /state income tax paid before refundable credits, as with ordinary withholding/);
   const launchTotal = await total();
   await fill("nePtcQualifiedPaid", 259);
   assert.equal((await share()).homeOverrides.nePtcQualifiedPaid, 259);

@@ -249,7 +249,7 @@ def calculate(row, quantities, cells):
     # Price the preliminary remittance with the carried estimate used to
     # define the PE input. Recompute the resident tax at that *same* payment.
     prelim = liability(0)
-    ordinary = max(0, prelim["net"])
+    ordinary = prelim["net"] + prelim["refund"]
 
     def us(remitted, qualifying=expenses):
         return federal(status, agi, sum(wages), [a["age"] for a in adults], len(kids), qualifying, eic,
@@ -310,7 +310,8 @@ def calculate(row, quantities, cells):
             for limit in (CARRY, 418_350, CURRENT):
                 tag = prefix + "limit-" + str(limit) + "-"
                 fixed = liability(paid, limit)
-                new_paid = liability(0, limit)["net"] + pfl + disability + local
+                first = liability(0, limit)
+                new_paid = first["net"] + first["refund"] + pfl + disability + local
                 changed = liability(new_paid, limit)
                 result.update({tag + "fixed": fixed["net"], tag + "deduction": fixed["deduction"],
                                tag + "payment": new_paid, tag + "net": changed["net"],

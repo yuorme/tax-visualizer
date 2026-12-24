@@ -216,7 +216,7 @@ for (const g of golden.surtax) {
   });
 }
 for (const g of golden.iowaOwnerPayment) {
-  test(`IA refundable EITC offsets state and local tax for the ${g.wages} wage owner`, () => {
+  test(`IA refundable EITC preserves line 18 and surtax payments for the ${g.wages} wage owner`, () => {
     const result = complete(
       household("US-IA", {
         wages: [g.wages],
@@ -235,7 +235,7 @@ for (const g of golden.iowaOwnerPayment) {
     near(result.bar.tax.netYearlyTax, g.yearly, "yearly tax");
   });
 }
-test("IA residents whose credit exactly covers the whole dollars still owe the fractional override", () => {
+test("IA line 18 includes the full fractional county override in the payment", () => {
   const result = complete(
     household("US-IA", {
       wages: [36000],
@@ -247,7 +247,7 @@ test("IA residents whose credit exactly covers the whole dollars still owe the f
     }),
     data,
   );
-  assert.equal(result.income.estimatedStateLocalIncomeTaxPaid.value, (502638 + 0.25 * 39073) / 3238387);
+  assert.equal(result.income.estimatedStateLocalIncomeTaxPaid.value, 328 + 34880104 / 3238387 + 2.25);
 });
 for (const g of golden.iowaTaxTable) {
   test(`IA Schedule A payment selects the published federal row for the ${g.wages} wage owner`, () => {
