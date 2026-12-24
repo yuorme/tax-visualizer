@@ -1,0 +1,14 @@
+Title: What types of income are not subject to the Wage Tax?
+URL: https://www.phila.gov/2020-06-15-what-types-of-income-are-not-subject-to-the-wage-tax/
+Publisher: City of Philadelphia Department of Revenue
+Retrieved: 2026-12-23
+Method: Paraphrase of the Pre-tax deductions section of the published HTML, with a related regulation.
+
+Employee contributions listed as subject to Wage Tax include pre-tax section 125 benefits, 401(k) deferrals,
+HSAs and Flexible Spending Accounts (FSAs). Employer contributions to a plan open to all employees are not
+subject to the tax. The page does not name dependent care accounts separately.
+
+Income Tax Regulations, section 104, Exclusions From Gross Income and Exemptions
+https://www.phila.gov/media/20200131115216/Philadelphia-Income-Tax-Regulations-compiled-2020-january.pdf
+The list covers pensions, sick pay, workers' compensation and military pay among others. A text search of the
+regulations found no dependent care, day care, child care or cafeteria plan exclusion.

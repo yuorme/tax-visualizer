@@ -1,0 +1,21 @@
+p1154-philadelphia-fsa:
+  label: Philadelphia Wage Tax treatment of flexible spending accounts
+  publisher: City of Philadelphia Department of Revenue
+  url: https://www.phila.gov/2020-06-15-what-types-of-income-are-not-subject-to-the-wage-tax/
+  vintage: "2020 guidance"
+  retrievedOn: 2026-12-23
+  publicationStatus: final
+p1154-pa-eligibility:
+  label: PA Personal Income Tax Guide, Tax Forgiveness, Poverty (Eligibility) Income
+  publisher: Pennsylvania Department of Revenue
+  url: https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/tax-forgiveness
+  vintage: "current guide"
+  retrievedOn: 2026-12-23
+  publicationStatus: final
+p1154-pa-poverty:
+  label: Tax Reform Code of 1971, sections 301(o.2) and 304
+  publisher: Pennsylvania General Assembly
+  url: https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1971/0/0002..HTM
+  vintage: "2026"
+  retrievedOn: 2026-12-23
+  publicationStatus: final
