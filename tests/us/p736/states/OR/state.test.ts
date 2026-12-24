@@ -170,8 +170,22 @@ test("OR preserves the West cells and corrects only the reviewed employee line i
       run.attribution ? "44.826" : "0.000",
       id,
     );
-    assert.equal(matched.state_income_tax, statewide.state_income_tax, id);
-    const saving = profile === "single-high-itemizing" ? 0.3203 : 0;
+    const stateDelta: Record<string, number> = {
+      "OR/single-high-itemizing/owner": 0.7539,
+      "OR/single-high-itemizing/renter": 1.0527,
+      "OR/mfj-high-itemizing/owner": 0.7773,
+      "OR/mfj-high-itemizing/renter": 1.3555,
+    };
+    const savingMap: Record<string, number> = {
+      "OR/single-high-itemizing/owner": 2.7539,
+      "OR/single-high-itemizing/renter": 3.7149,
+    };
+    const saving = savingMap[id] ?? 0;
+    assert.equal(
+      (amount(statewide, "state_income_tax") - amount(matched, "state_income_tax")).toFixed(4),
+      (stateDelta[id] ?? 0).toFixed(4),
+      id,
+    );
     assert.equal((amount(statewide, "income_tax") - amount(matched, "income_tax")).toFixed(4), saving.toFixed(4), id);
     assert.equal(run.worstPayrollProgram.toFixed(3), gap.toFixed(3), id);
     assert.equal(run.attribution, gap > tolerance ? "or-leave" : "", id);
@@ -213,18 +227,24 @@ test("OR preserves the West cells and corrects only the reviewed employee line i
       assert.ok(result && result.incomeTax.status === "complete" && result.tax.status === "complete", id);
       const { estimatedStateLocalIncomeTaxPaid, stateReturn, stateTaxes } = result.incomeTax.value;
       const local = cell(`${prefix}county-income`) + cell(`${prefix}city-income`);
+      const localPaid = prefix && row["default-local-payment"] ? cell("default-local-payment") : local;
       assert.ok(assert.within(amount(oracle, "state_withheld_income_tax"), cell(`${prefix}state-payment`), 0.01), id);
-      assert.ok(assert.within(amount(oracle, "local_income_tax"), local, 0.01), id);
+      assert.ok(assert.within(amount(oracle, "local_income_tax"), localPaid, 0.01), id);
       assert.equal(amount(oracle, "household_refundable_local_tax_credits"), 0, id);
       if (prefix) {
         const federal = result.incomeTax.value.federal;
         const senior = federal.additionalLines.enhancedSeniorDeduction ?? 0;
         assert.equal(amount(oracle, "additional_senior_deduction"), senior, id);
         assert.ok(assert.within(amount(oracle, "taxable_income_deductions") - senior, federal.deduction, 0.01), id);
-        assert.ok(assert.within(amount(oracle, "taxable_income"), federal.taxableIncome, 0.02), id);
+        // PolicyEngine float32 taxable_income has a 1/32 ($0.03125) ULP above $262,144;
+        // hitting the $40,400 SALT cap puts mfj-high-itemizing at a $0.0200 float32 step.
+        assert.ok(
+          assert.within(amount(oracle, "taxable_income"), federal.taxableIncome, federal.taxableIncome > 262144 ? 0.04 : 0.02),
+          id,
+        );
       }
       assert.ok(
-        assert.within(estimatedStateLocalIncomeTaxPaid.value - local, cell(`${prefix}state-payment`), 0.01),
+        assert.within(estimatedStateLocalIncomeTaxPaid.value - localPaid, cell(`${prefix}state-payment`), 0.01),
         id,
       );
       assert.equal(stateReturn.bases[0].federalTaxSubtraction, cell("or-federal-subtraction"), id);

@@ -1,0 +1,347 @@
+{
+  "weights": {
+    "statePopulation2025": 4273586,
+    "threeCountyPopulation2025": 1833379,
+    "multnomahPopulation2025": 795391,
+    "metroPopulation2020": 1670601,
+    "threeCountyPopulation2020": 1837201,
+    "metroShare": 0.39009992647780817,
+    "multnomahShare": 0.18611793468061716
+  },
+  "boundaries": [
+    {
+      "id": "single-at-pfa-threshold",
+      "status": "single",
+      "taxableIncome": 125000,
+      "metroBill": 0,
+      "pfaTier1": 0,
+      "pfaTier2": 0
+    },
+    {
+      "id": "single-just-over-pfa-round-down",
+      "status": "single",
+      "taxableIncome": 125033,
+      "metroBill": 0,
+      "pfaTier1": 0,
+      "pfaTier2": 0
+    },
+    {
+      "id": "single-just-over-pfa-round-up",
+      "status": "single",
+      "taxableIncome": 125034,
+      "metroBill": 0,
+      "pfaTier1": 1,
+      "pfaTier2": 0
+    },
+    {
+      "id": "single-under-ten-dollars-no-smallness-floor",
+      "status": "single",
+      "taxableIncome": 125500,
+      "metroBill": 0,
+      "pfaTier1": 8,
+      "pfaTier2": 0
+    },
+    {
+      "id": "single-at-metro-threshold",
+      "status": "single",
+      "taxableIncome": 128000,
+      "metroBill": 0,
+      "pfaTier1": 45,
+      "pfaTier2": 0
+    },
+    {
+      "id": "single-metro-half-up",
+      "status": "single",
+      "taxableIncome": 128050,
+      "metroBill": 1,
+      "pfaTier1": 46,
+      "pfaTier2": 0
+    },
+    {
+      "id": "single-at-tier2-threshold",
+      "status": "single",
+      "taxableIncome": 250000,
+      "metroBill": 1220,
+      "pfaTier1": 1875,
+      "pfaTier2": 0
+    },
+    {
+      "id": "single-tier2-separate-rounding-34",
+      "status": "single",
+      "taxableIncome": 250034,
+      "metroBill": 1220,
+      "pfaTier1": 1876,
+      "pfaTier2": 1
+    },
+    {
+      "id": "single-tier2-separate-rounding-100",
+      "status": "single",
+      "taxableIncome": 250100,
+      "metroBill": 1221,
+      "pfaTier1": 1877,
+      "pfaTier2": 2
+    },
+    {
+      "id": "mfs-uses-single-thresholds",
+      "status": "married-filing-separately",
+      "taxableIncome": 200000,
+      "metroBill": 720,
+      "pfaTier1": 1125,
+      "pfaTier2": 0
+    },
+    {
+      "id": "hoh-uses-joint-thresholds-below",
+      "status": "head-of-household",
+      "taxableIncome": 200000,
+      "metroBill": 0,
+      "pfaTier1": 0,
+      "pfaTier2": 0
+    },
+    {
+      "id": "hoh-uses-joint-thresholds-above",
+      "status": "head-of-household",
+      "taxableIncome": 400100,
+      "metroBill": 1951,
+      "pfaTier1": 3002,
+      "pfaTier2": 2
+    },
+    {
+      "id": "mfj-at-metro-threshold",
+      "status": "married-filing-jointly",
+      "taxableIncome": 205000,
+      "metroBill": 0,
+      "pfaTier1": 75,
+      "pfaTier2": 0
+    },
+    {
+      "id": "mfj-tier2-separate-rounding",
+      "status": "married-filing-jointly",
+      "taxableIncome": 400034,
+      "metroBill": 1950,
+      "pfaTier1": 3001,
+      "pfaTier2": 1
+    }
+  ],
+  "step0": [
+    {
+      "status": "single",
+      "home": "US-OR",
+      "wages": 126000,
+      "orTaxableIncome": 111483,
+      "metroBill": 0,
+      "pfaBill": 0,
+      "county": 0,
+      "beforeNet": 42729.17,
+      "afterNet": 42729.17
+    },
+    {
+      "status": "single",
+      "home": "US-OR",
+      "wages": 150000,
+      "orTaxableIncome": 144110,
+      "metroBill": 161,
+      "pfaBill": 287,
+      "county": 116.2219,
+      "beforeNet": 53211.17,
+      "afterNet": 53288.36
+    },
+    {
+      "status": "single",
+      "home": "US-OR",
+      "wages": 200000,
+      "orTaxableIncome": 193761,
+      "metroBill": 658,
+      "pfaBill": 1031,
+      "county": 448.5733,
+      "beforeNet": 72153.77,
+      "afterNet": 72449.00
+    },
+    {
+      "status": "single",
+      "home": "US-OR",
+      "wages": 300000,
+      "orTaxableIncome": 292940,
+      "metroBill": 1649,
+      "pfaBill": 3163,
+      "county": 1231.9658,
+      "beforeNet": 111474.39,
+      "afterNet": 112147.92
+    },
+    {
+      "status": "single",
+      "home": "US-OR",
+      "wages": 500000,
+      "orTaxableIncome": 490987,
+      "metroBill": 3630,
+      "pfaBill": 9105,
+      "county": 3110.6665,
+      "beforeNet": 203606.99,
+      "afterNet": 206406.65
+    },
+    {
+      "status": "single",
+      "home": "US-CA",
+      "wages": 126000,
+      "orTaxableIncome": 109383,
+      "metroBill": 0,
+      "pfaBill": 0,
+      "county": 0,
+      "beforeNet": 44411.61,
+      "afterNet": 44411.61
+    },
+    {
+      "status": "single",
+      "home": "US-CA",
+      "wages": 150000,
+      "orTaxableIncome": 142024,
+      "metroBill": 140,
+      "pfaBill": 255,
+      "county": 102.0741,
+      "beforeNet": 54651.17,
+      "afterNet": 54717.56
+    },
+    {
+      "status": "single",
+      "home": "US-CA",
+      "wages": 200000,
+      "orTaxableIncome": 191675,
+      "metroBill": 637,
+      "pfaBill": 1000,
+      "county": 434.6116,
+      "beforeNet": 73593.01,
+      "afterNet": 73879.63
+    },
+    {
+      "status": "single",
+      "home": "US-CA",
+      "wages": 300000,
+      "orTaxableIncome": 290860,
+      "metroBill": 1629,
+      "pfaBill": 3101,
+      "county": 1212.6245,
+      "beforeNet": 112705.49,
+      "afterNet": 113368.71
+    },
+    {
+      "status": "single",
+      "home": "US-CA",
+      "wages": 500000,
+      "orTaxableIncome": 488907,
+      "metroBill": 3609,
+      "pfaBill": 9043,
+      "county": 3090.9351,
+      "beforeNet": 205500.35,
+      "afterNet": 208282.28
+    },
+    {
+      "status": "married-filing-jointly",
+      "home": "US-OR",
+      "wages": 126000,
+      "orTaxableIncome": 103959,
+      "metroBill": 0,
+      "pfaBill": 0,
+      "county": 0,
+      "beforeNet": 32275.73,
+      "afterNet": 32275.73
+    },
+    {
+      "status": "married-filing-jointly",
+      "home": "US-OR",
+      "wages": 150000,
+      "orTaxableIncome": 127959,
+      "metroBill": 0,
+      "pfaBill": 0,
+      "county": 0,
+      "beforeNet": 40219.91,
+      "afterNet": 40219.91
+    },
+    {
+      "status": "married-filing-jointly",
+      "home": "US-OR",
+      "wages": 200000,
+      "orTaxableIncome": 177959,
+      "metroBill": 0,
+      "pfaBill": 0,
+      "county": 0,
+      "beforeNet": 59784.06,
+      "afterNet": 59784.06
+    },
+    {
+      "status": "married-filing-jointly",
+      "home": "US-OR",
+      "wages": 300000,
+      "orTaxableIncome": 286709,
+      "metroBill": 817,
+      "pfaBill": 1301,
+      "county": 560.8511,
+      "beforeNet": 101987.69,
+      "afterNet": 102548.54
+    },
+    {
+      "status": "married-filing-jointly",
+      "home": "US-OR",
+      "wages": 500000,
+      "orTaxableIncome": 486187,
+      "metroBill": 2812,
+      "pfaBill": 5586,
+      "county": 2136.6158,
+      "beforeNet": 181862.64,
+      "afterNet": 183948.25
+    },
+    {
+      "status": "married-filing-jointly",
+      "home": "US-CA",
+      "wages": 126000,
+      "orTaxableIncome": 103584,
+      "metroBill": 0,
+      "pfaBill": 0,
+      "county": 0,
+      "beforeNet": 34346.28,
+      "afterNet": 34346.28
+    },
+    {
+      "status": "married-filing-jointly",
+      "home": "US-CA",
+      "wages": 150000,
+      "orTaxableIncome": 127578,
+      "metroBill": 0,
+      "pfaBill": 0,
+      "county": 0,
+      "beforeNet": 42289.45,
+      "afterNet": 42289.45
+    },
+    {
+      "status": "married-filing-jointly",
+      "home": "US-CA",
+      "wages": 200000,
+      "orTaxableIncome": 177563,
+      "metroBill": 0,
+      "pfaBill": 0,
+      "county": 0,
+      "beforeNet": 61852.60,
+      "afterNet": 61852.60
+    },
+    {
+      "status": "married-filing-jointly",
+      "home": "US-CA",
+      "wages": 300000,
+      "orTaxableIncome": 285727,
+      "metroBill": 807,
+      "pfaBill": 1286,
+      "county": 554.1583,
+      "beforeNet": 103827.27,
+      "afterNet": 104192.51
+    },
+    {
+      "status": "married-filing-jointly",
+      "home": "US-CA",
+      "wages": 500000,
+      "orTaxableIncome": 484092,
+      "metroBill": 2791,
+      "pfaBill": 5522,
+      "county": 2116.5121,
+      "beforeNet": 183918.18,
+      "afterNet": 185822.69
+    }
+  ]
+}

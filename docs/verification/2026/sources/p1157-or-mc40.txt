@@ -1,0 +1,344 @@
+Title: 2025 Form MC-40 instructions
+URL: https://www.portland.gov/revenue/2025mc40-instructions
+Fetched: 2026-12-24
+SHA-256 of the original: cc32b2b163d62e6deb76828c543bcfb177f21a6cedd9721dafe8b7b078877844
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# Instructions for Form MC-40 (Tax Year 2025)
+
+Label: Guide
+Instructions to help you complete Form MC-40 tax return for tax year 2025 for the Multnomah County Preschool for All personal income tax.
+
+Revised 01/23/2026
+
+## Employer Withholding Information
+
+If your employer withheld the Multnomah County tax from your wages, the "Locality name" will be reported in box 20 of your W-2 as "Mult" or "Mult PFA" and the amount will be reported in box 19. To claim your withholding credit, complete Schedule W-2 (refer to the "Schedule W-2 Employer Withholding Summary for Multnomah County PFA Tax" instructions) and submit a copy of your W-2(s) with your return. Each W-2 may consist of multiple pages, and local jurisdiction information might not be reported on page 1 but may be reported on subsequent pages. Certain employers use "Total" or "Total City" in box 20 on page 1 of the W-2 to report the combined amount withheld for both the Metro and Multnomah County jurisdictions. This combined amount is not equivalent to Multnomah County withholding, which will be reported with the locality name "Mult" in box 20 on subsequent pages.
+
+Failure to submit a copy of your W-2(s) or failure to respond to our requests for additional documents to verify W-2 information may mean that your Multnomah County withholding cannot be verified. This may cause delays in your return processing and/or result in the removal of the withholding claim from your return, which will reduce your refund or increase the amount you owe. You will receive a bill for any outstanding amounts due.
+
+Contact your employer to request a corrected W-2 if you believe there are errors on your W-2.
+
+## General Information
+
+File and Pay Online and Manage Your Tax Accounts at Pro.Portland.gov. Portland Revenue Online (PRO) allows you to:
+
+- Register your personal and business tax accounts
+- Update your account information
+- File tax returns
+- Make payments
+- Upload supporting tax pages and documents
+- View correspondence mailed to you
+- Provide Third-Party Access to your tax preparer
+
+For more information and to create your account, visit Pro.Portland.gov.
+
+### Publication OR-17
+
+Multnomah County personal income tax closely follows Oregon personal income tax treatment. See Publication OR-17 for more information about personal income tax laws. It is available at oregon.gov/dor/forms. To the extent necessary, references in Publication OR-17 to the state of Oregon or its agencies should be treated as references to Multnomah County and its agents.
+
+### Individuals Required to File a Full-Year Multnomah County Preschool for All (PFA) Tax Return
+
+Every full-year resident of Multnomah County who is required to file an Oregon income tax return for the taxable year and who reports Oregon taxable income over $200,000 using Oregon filing status married filing jointly, head of household, or qualifying surviving spouse, or over $125,000 using Oregon filing status single or married filing separately is required to file a Multnomah County full-year personal income tax return.
+
+### Residency
+
+You are a full-year Multnomah County resident if you live within Multnomah County for the entire year. You are also a full-year Multnomah County resident, even if you live outside of Multnomah County, if all of the following are true: you consider Multnomah County as your permanent home; Multnomah County is the center of your financial, social, and family life; and Multnomah County is the place you intend to return after an absence. You are still a full-year resident if you temporarily move out of Multnomah County or move back to Multnomah County after a temporary absence. An individual must be an Oregon resident for taxable purposes to be a Multnomah County resident. To determine if your place of residence is located within the Multnomah County tax jurisdiction, utilize the tool available at portlandmaps.com to see if Multnomah County is listed as the county jurisdiction where the address is located.
+
+### Payment Deadline
+
+The payment deadline for this return is April 15, 2026.
+
+### Filing Deadline
+
+The filing deadline for this return is April 15, 2026.
+
+### Extensions
+
+Multnomah County does not allow an extension of time to pay your tax. The submission of an extension payment by the original return due date provides an automatic six-month filing extension. If you do not have a tax balance due but would like to file an extension, your federal and/or state extension will serve as your extension. When filing your return on the extended due date, check the "Extension Filed" box on the return. If no extension payment was made, please attach a copy of your federal extension or verification of your Oregon extension payment with your return.
+
+### Amended Returns
+
+The Revenue Division does not have a separate form for amended tax returns. To amend your 2025 MC-40, use the form for the tax year being amended and check the "Amended Return" box. If the address for the year you're amending has changed, use your current mailing address and check the "Mailing Address Change" box.
+
+Fill in all amounts on your amended return, even if they are the same as originally filed. If you are amending to make a change to additions, subtractions, or credits, include detail of all items and amounts as well as any carryovers. Please include a statement explaining what changed from the original return.
+
+If you change taxable income by filing an original or amended federal or Oregon income tax return, you must file an amended Form MC-40 within 60 days of when the original or amended federal or Oregon income tax return is filed. Include a copy of your original or amended federal or Oregon income tax return with your amended Form MC-40 and explain the adjustments made.
+
+On the prepayments line of your amended Form MC-40, enter the net tax as reflected on the original return or as previously adjusted. Do not include any penalty or interest portions of payments already made.
+
+### Penalty Calculation
+
+You may be subject to penalties for underpaying your tax liability, filing a late personal income tax return, and/or paying your income tax liability after the original due date of the return.
+
+Although there is a late penalty for both failing to file a personal tax return by the due date and failing to pay the tax by the original due date of the return, only one of these late penalties will be applied, even if there is a failure of both requirements.
+
+Late penalties will also be applied if an extension has been requested and the return is filed after the extension due date.
+
+For the purposes of penalty calculations, unpaid tax is your tax liability reduced by any payment of tax made before the original due date and any credit against tax that is claimed on the return.
+
+#### Underpayment Penalty
+
+You may be subject to a penalty for underpaying your tax liability if, by the original due date of the return, timely payments are not made which are either:
+
+- At least 90% of the total tax balance due, or
+- 100% of the prior year's tax liability paid by the original due date.
+
+If you did not satisfy either requirement, you will be charged an underpayment penalty of 5% of the unpaid tax, but not less than $5.
+
+#### Late Filing Penalty
+
+If you do not file your 2025 Form MC-40 by the original due date, file an extension with the Revenue Division by the original due date, or include a copy of your federal extension with your return when you file by the extended due date, the following late filing penalties will be applied:
+
+- 5% of the amount of the unpaid tax
+- An additional penalty of 100% of the unpaid tax of all tax years if the failure to file is for three or more consecutive tax years.
+
+No late filing penalty is due if a timely extension is filed with the Revenue Division and a 2025 Form MC-40 is filed by the extended due date, or a copy of the federal extension is included with the return and the ‘Extension Filed' box is checked.
+
+#### Late Payment Penalty
+
+Your 2025 income tax must be paid by April 15, 2026, even if you requested an extension to file your personal tax return. If you do not pay your tax by the original due date, the following late payment penalties will be applied:
+
+- 5% of the amount of the unpaid tax
+- An additional penalty of 100% of the unpaid tax of all tax years if the failure to pay is for three or more consecutive tax years.
+
+### Interest Calculation
+
+Calculate your interest from the original due date to the 15th day of the month following the date of the payment. The interest rate to use can be found in our Tax Administration Policy – Personal Income Tax Interest Rates on Tax Due and Refunds.
+
+#### Quarterly Underpayment Interest
+
+Quarterly underpayment interest will be due if estimated payments were required and were underpaid. Estimated payments can be made through quarterly estimated payments, employer-provided withholding from a filer's wages, or a combination of both. Calculate your quarterly underpayment interest at the rate in effect for the tax year from the due date of each quarterly estimated payment to the original due date of the tax return to which the estimated payments apply. The amount of underpayment is determined by comparing the 90% of the current total tax liability amount to quarterly estimated payments made prior to the original due date of the tax return.
+
+There is no interest on underpayment of quarterly estimated payments if:
+
+- The total tax liability of the prior tax year was less than $1,000.
+- An amount equal to at least 90% of the total tax liability for the current tax year was paid in accordance with Section 11.548; or
+- An amount equal to at least 100% of the prior year's total tax liability was paid in accordance with Section 11.548.
+
+### Federal, Oregon, and Multnomah County Business Tax Returns
+
+Please submit the following forms and schedules with your return. Without this information, we may disallow or adjust items claimed on your MC-40 return. The list below is not all inclusive, and the Revenue Division has the authority to request additional tax pages or supporting documentation to verify the accuracy of the tax reported on the tax return.
+
+#### Required Supporting Oregon Tax Pages
+
+Be sure to include the following Oregon tax pages and any associated statements when submitting your return:
+
+- Form OR-40, pages 1-3
+- Schedule OR-ASC (if filed)
+- Schedule OR-K-1(s) (if Multnomah County previously taxed income modification claimed)
+
+#### Required Supporting Federal Tax Pages
+
+Be sure to include the following federal tax pages and any associated statements when submitting your return:
+
+- Federal Form 1040, pages 1-2
+- Form(s) W-2 (if Multnomah County PFA tax withheld)
+- Federal Schedule 1
+- Schedule B (if filed)
+- Schedule C (if filed)
+- Schedule D (if filed, including Form 4797, Form 6252, and Form 8824)
+- Schedule E (if filed)
+- Schedule F (if filed)
+- Form 4868 (if federal extension filed)
+- Form 1099-R (if PERS or federal retirement exemption claimed)
+- Schedule(s) K-1 (Form 1065/Form 1120-S/Form 1041) (if Multnomah County previously taxed income modification claimed)
+- Form 8582 (if passive activity loss limitations apply to Multnomah County pass-through loss adjustment)
+
+#### Required Multnomah County Business Tax Pages
+
+- Form SP-2025 Business Tax Return for Individuals – Multnomah County Business Income Tax/City of Portland Business License Tax (if Multnomah County previously taxed income modification claimed for sole-proprietor or disregarded entity business income)
+
+## Tax Return Filing Instructions
+
+Rounding. Round off cents to whole dollars on your return and schedules. To round, drop amounts under 50 cents and increase amounts from 50 to 99 cents to the next dollar. For example, $1.39 becomes $1 and $2.50 becomes $3. If two or more amounts must be added to figure the amount to enter on a line, include cents when adding the amounts and round off only the total.
+
+### General Return Information
+
+Multnomah County Preschool for All Personal Income Tax Account #. If you have already registered for an account and know your account number, enter your full Multnomah County PFA Tax Account number beginning with MCP followed by ten digits. If you do not know your number, leave field blank.
+
+Filing Status. Check the box next to your filing status. You must use the filing status corresponding with the filing status used on your Oregon tax return. Choose only one filing status.
+
+Taxpayer's Last Name; First Name and Initial. If filing jointly, enter the last name, first name, and middle initial (if applicable) of the taxpayer listed as the primary filer on the Form OR-40. If taxpayer died during the tax year, check the "deceased" box. A personal income tax return must be filed for a person who died if the person would have been required to file. If you have been appointed personal representative or filed a small estate affidavit, sign the return as "personal representative." A surviving spouse must sign if it is a joint return. If there is no personal representative for the deceased person, only the surviving spouse needs to sign a joint return.
+
+Spouse's Last Name; First Name and Initial. If filing jointly or as married filing separately, enter the last name, first name, and middle initial (if applicable) of the individual listed as the spouse on Form OR-40. If taxpayer died during the tax year, check the "deceased" box. A personal income tax return must be filed for a person who died if the person would have been required to file. If you have been appointed personal representative or filed a small estate affidavit, sign the return as "personal representative." A surviving spouse must sign if it is a joint return. If there is no personal representative for the deceased person, only the surviving spouse needs to sign a joint return.
+
+Social Security Number. Enter the Social Security Number (SSN) or Individual Tax Identification Number (ITIN) of the corresponding taxpayer and spouse. Refunds will not be issued without a valid SSN or ITIN.
+
+Residence Address. Enter the residential address. If the primary taxpayer and spouse have different residential addresses, list the address of the primary taxpayer. If the residential address has changed, list the current address and mark the "check if changed" box. Unless a mailing address is provided, correspondence will be sent to the residence address on file.
+
+Mailing Address. Only enter an address if the mailing address is different from the residential address. If the mailing address has changed, list the current address and mark the "check if changed" box.
+
+Initial Return Box. Check this box if this is your initial return, if your filing status changed from the previous year, or if the person you are filing jointly with changed from the previous year.
+
+Final Return Box. Check this box if this is your final return.
+
+Amended Return Box. Check this box if you are filing an amended return and have already submitted an original return. See the "Amended Returns" section under "General Information" for more information about amending your MC-40 return.
+
+Extension Filed Box. Check this box if you filed a federal or state extension, or if you submitted an extension payment by the original due date of the return. Include required copies of federal or state extensions as applicable (see "Extensions" under "General Information" for additional information).
+
+### Part I – Multnomah County Taxable Income
+
+Line 1. Oregon Taxable Income. Enter your Oregon Taxable Income from Form OR-40, line 19. You must attach copies of the required Oregon and federal tax forms listed in the instructions to your Multnomah County return.
+
+Line 2. Exempt Income. Oregon Public Employees Retirement (PERS) benefits and federal retirement benefits, including Federal Employees Retirement System (FERS) benefits, Civil Service Retirement System (CSRS) benefits, and military retirement benefits, that are taxed by Oregon are exempt from this tax. Submit a copy of Form 1099-R for each source claimed. You are only allowed a deduction for income that was not already exempted on your federal or Oregon return. Enter as a negative number.
+
+Line 3. Previously Taxed Income Modification. If you received a Schedule K-1 (Form 1065) or a Schedule K-1 (Form 1120-S) from a pass-through entity (PTE) that was subject to the Multnomah County Business Income Tax (MCBIT), or if you have business income on your personal income tax return that was subject to the MCBIT, complete Schedule PTI and report your total sum of modification on line 3 of the return. Net pass-through gains will be reported on this line as a negative value, and a net operating loss deduction will be reported on this line as a positive value. See instructions for Schedule PTI for additional guidance.
+
+Line 4. Multnomah County Income Exemption. If you use the single filing status of single or married filing separately, enter $125,000 on line 4. If you use the joint filing status of married filing jointly, head of household, or qualifying surviving spouse, enter $200,000 on line 4. Enter as a negative number.
+
+Line 5. Income Subject to Tax. Enter the sum of line 1 through line 4 on line 5. If the balance is less than $0, enter $0.
+
+Line 5a. Tier 1 Taxable Income. Enter the balance of line 5 on line 5a. This is the total amount of income that exceeds the Multnomah County income exemption.
+
+Line 5b. Tier 2 Taxable Income. Enter the balance of line 5 minus $125,000 if filing single or married filing separately, or line 5 minus $200,000 if filing married filing jointly, head of household, or qualifying surviving spouse, on line 5b. This is the total amount of income that exceeds $250,000 if filing as single or married filing separately and $400,000 if filing as married filing jointly, head of household, or qualifying surviving spouse. If the balance is less than $0, enter $0.
+
+### Part II – Multnomah County Preschool for All Tax
+
+Line 6. Tier 1 Tax. Multiply line 5a by 1.5% and enter on line 6.
+
+Line 7. Tier 2 Tax. Multiply line 5b by 1.5% and enter on line 7.
+
+Line 8. Total Tax. Add line 6 and line 7 and enter on line 8. This is your total Multnomah County personal income tax liability.
+
+Line 9. Credit for Taxes Paid to Another State. A Multnomah County resident is allowed a credit for taxes paid to another state on mutually taxed income if the other state does not allow the credit. This credit can only be taken if the filer claims a credit for income taxes paid to another state on the filer's Oregon income tax return or if a composite return was filed and there was no credit allowed on the other state's return. A Multnomah County resident figures the credit as the lesser of the Multnomah County tax based on mutually taxed income or the tax actually paid to the other state. To calculate the Multnomah County tax based on mutually taxed income, see our Tax Administration Policy – Credit for Taxes Paid to Another State.
+
+Enter the lesser of the Multnomah County tax based on mutually taxed income or the tax actually paid to the other state on line 9. Enter as a negative number.
+
+Line 10. Employer Withholding. If you had Multnomah County PFA tax withheld from your wages by your employer(s), complete Schedule W-2 and enter the total sum from each field (b) on line 10 of the return as a negative number. If you have tax to pay, consider contacting your employer(s) to increase the amount your employer(s) withhold from your wages. For withholding information, go to: multco.us/finance/preschool-all-personal-income-tax.
+
+Line 11. Prepayments. Enter the total amount of prepayments as a negative number. Include all quarterly estimated payments, extension payments, and any credits carried forward from prior years. Employer withholding must be listed separately on line 10. Do not include employer withholding with prepayments on line 11.
+
+Line 12. Penalty. Enter all late penalties that apply, if known. Leave blank if unknown or not applicable. If additional penalty is owed but was not calculated at the time of return submission, you will receive a bill by mail.
+
+Line 13. Interest. Enter interest due on tax not paid by the due date, if known. Leave blank if unknown or not applicable. If additional interest is owed but was not calculated at the time of return submission, you will receive a bill by mail.
+
+Line 14. Balance Due or (Overpayment). Add lines 8 through 13 and enter the sum on line 14. If the sum is negative, you have an overpayment for the year. If the sum is positive, you have a balance due.
+
+### Part III – Tax Due / Refund
+
+Line 15. Overpayment. If line 14 is negative, this is the amount you have overpaid. If you have an overpayment, you may make an irrevocable choice to have the balance refunded to you or applied as an estimated payment to the next open tax year. If no election is made, any overpayment will be refunded to you.
+
+Line 15a. Refund. Enter the amount of the overpayment you would like refunded to you on this line. If you would like direct deposit of your refund, you must file your return online at Pro.Portland.gov. If your return is filed on paper, you will receive your refund in the mail by check. This election is irrevocable.
+
+Line 15b. Apply as an estimated tax payment. Enter the amount of the overpayment you would like to apply as an estimated payment to the next open tax year on this line. This election is irrevocable.
+
+Line 16. Amount Due. If line 14 is positive, you have a balance due. Pay by April 15, 2026, to avoid late payment penalties and interest. Make your check payable to ‘Multnomah County PFA Tax'. For fastest payment processing, pay online at Pro.Portland.gov.
+
+### Part IV – Signature
+
+Signature(s). Be sure to sign and date your return. If you are filing a joint return, both taxpayers must sign. By signing the return, you acknowledge, under penalty of false swearing, that the information on the return is true, correct, and complete.
+
+Preparer Signature. Anyone who prepares, advises, or assists in preparing personal income tax returns in exchange for compensation of any kind must be licensed to prepare Oregon returns and must sign the return.
+
+## Mailing Instructions
+
+For faster processing, make sure to include Schedule W-2 and a copy of your W-2 if you are claiming employer withholding. Include Schedule PTI if you are claiming a pass-through income modification. Also include a copy of your federal and Oregon tax pages.
+
+If you are including payment with your return, send your completed return, payment, and all required supporting tax pages to:
+
+Revenue Division – Multnomah County PFA Tax
+PO Box 9250
+Portland, OR 97207-9250
+
+Make the check payable to ‘Multnomah County PFA Tax.' For fastest payment processing, pay online by logging into your Portland Revenue Online account at Pro.Portland.gov.
+
+If payment is not included with your return, send your completed return and all required supporting tax pages to:
+
+Processing – Multnomah County PFA Tax
+111 SW Columbia St, Suite 600
+Portland, OR 97201-5840
+
+## Schedule W-2 Employer Withholding Summary for Multnomah County PFA Tax
+
+Use this schedule to calculate the total amount of Multnomah County PFA tax that was withheld by your employer. If your employer withheld the Multnomah County PFA tax, information regarding the withholding will be shown in boxes 18, 19, and 20 of your W-2. Round off cents to whole dollars. If you have to add two or more amounts to figure the amount to enter on a line, include cents when adding the amounts and round off only the total. If you file a joint Multnomah County tax return, include information for both the primary filer and spouse on Schedule W-2.
+
+Only include box 18 and box 19 information if the locality in box 20 says "MULT", "MultCo", or "Multnomah County". Do not include information for the locality of "Metro" or "Metro SHS". Information for Metro withholdings will be reported on the Metro Personal Income Tax return, which is a separate form. If no Multnomah County PFA tax was withheld on your behalf (or your spouse's behalf, if filing jointly) by your employer(s), you do not need to complete this schedule.
+
+Report each W-2 as a separate record. Round off cents to whole dollars. If two or more amounts must be added to figure the amount to enter on a line, include cents when adding the amounts and round off only the total.
+
+Employee SSN. Enter the social security number of the filer shown in box a of the W-2.
+
+Employer FEIN. Enter the employer identification number (EIN) shown in box b of the W-2.
+
+Employer Name. Enter the name of the employer shown in box c of the W-2.
+
+Field (a). Local Wages, Tips, Etc. Enter the amount shown in box 18 of the W-2. Make sure that the locality name shown in box 20 indicates that the value in box 18 is for the Multnomah County PFA tax.
+
+Field (b). Local Income Tax Withheld. Enter the amount shown in box 19 of the W-2. Make sure that the locality name shown in box 20 indicates that the value in box 19 is for the Multnomah County PFA tax.
+
+Additional Employer Withholding. If you have more than three W-2s that show Multnomah County Tax withholding, use additional copies of the Schedule W-2 Employer Withholding Summary.
+
+Total for each field (b).Enter the sum of all Multnomah County Tax withheld. If using more than one page, total all pages on the ‘Total' line on the first page and enter the amount from the ‘Total' line on line 10 in Part II of the return.
+
+## Schedule PTI – Previously Taxed Income Modification for Multnomah County PFA Tax
+
+Use this schedule to determine the amount of previously taxed income modification to report for pass-through income/loss that was already subject to the Multnomah County Business Income Tax (MCBIT). This schedule must be completed to determine the value for line 3 in Part I of the return. If your pass-through income was not subject to tax under the MCBIT for any reason, you are not eligible to claim a previously taxed income modification.
+
+### Income from Pass-Through Entity Subject to MCBIT
+
+You are allowed a deduction from personal taxable income for previously taxed income derived from a pass-through entity (PTE) subject to the MCBIT. To take this deduction, you must have documentation from the PTE showing your share of income that was subject to tax on the business's MCBIT return. The deduction is limited to the amount of pass-through income, from the entity that paid the MCBIT, that is included in your federal Form 1040.
+
+For more information related to this modification, please read our Tax Administration Policy – Deduction for Previously Taxed Income Received from a Pass-Through Entity.
+
+### Losses from Pass-Through Entity Subject to MCBIT
+
+Net operating losses generated in the current tax year at the PTE level are allowed to be claimed at the individual level to the extent that the loss is allowed on the federal and Oregon return. A pass-through loss cannot exceed the amount of pass-through loss included in Oregon taxable income and cannot reduce your Multnomah County taxable income to an amount below zero.
+
+If you claimed a net operating loss deduction on your federal Form 1040 that was from a carryforward of a net operating loss from a year that the PTE was subject to the MCBIT, the deduction is disallowed for purposes of the Multnomah County PFA Personal Income Tax and must be added back to your Multnomah County taxable income. Include a statement explaining the adjustment.
+
+For more information related to pass-through losses, please read our Tax Administration Policy – Net Operating Losses and Net Operating Loss Deduction from Pass-Through Entities.
+
+### Schedule PTI Instructions
+
+Report each PTE as a separate record. If income or loss flows through one or more pass-through entities between the entity that paid tax and your federal return, adjustments may be required. Submit a copy of the corresponding Schedule K-1 or SP-2025 for each modification claimed.
+
+Field (a). Tax ID of Pass-Through Entity. Enter the S corporation or partnership employer identification number from box A of the Schedule K-1 or the social security number of the sole proprietor who was liable for the MCBIT on business income tax reported on the personal income tax return.
+
+Field (b). Name of Pass-Through Entity. Enter the name of the S corporation or partnership from box B of the Schedule K-1 or the name of the sole proprietor.
+
+Field (c). Income Subject to Tax from Pass-Through Entity. For the deduction for previously taxed income from a PTE subject to the MCBIT, enter the lesser of:
+
+- Multnomah County "income subject to tax" from the S corporation or partnership return that was reported to you by the PTE with Schedule K-1 or that is reported on line 20 of Form SP-2025 (Business Tax Return for Individuals – Multnomah County Business Income Tax/City of Portland Business License Tax), or
+- The amount of pass-through income from the entity that paid the MCBIT that is included in your federal form 1040.
+
+For net operating loss deductions (NOLD) that must be added back, enter the amount of net operating loss deduction allowed on your federal return from a pass-through entity or sole proprietor subject to the MCBIT. Enter a loss as a negative number.
+
+Field (d). Ownership Percentage. If the amount reported in field (c) was the entity's "income subject to tax", enter your ownership percentage in the PTE. If the amount reported in field (c) was the amount of pass-through income from the entity that paid the MCBIT that is included in your federal Form 1040, enter that entity's Multnomah County apportionment percentage as reported on their Multnomah County Business Tax Return.
+
+For a NOLD that must be added back, enter 100% as 1.00000.
+
+Field (e). Modifications Claimed for Previously Taxed Income and Losses. Multiply field (c) by field (d) and enter the result. Enter deductions for income from a PTE's income subject to tax as a positive number. Enter losses as a negative number.
+
+Total for each field (e). Enter the sum of all eligible previously taxed income/loss from field (e). Enter the amount from the ‘Total' line on line 3, Part I of the return. If you have a net loss, enter this as a positive number on line 3. If you have a net gain, enter this as a negative number on line 3.
+
+Check box for an entity that elected the actual method for previously taxed income. If one of the entities included on your Schedule PTI has elected the actual method for allocating the maximum previously taxed income allowable, check the box.
+
+Additional previously taxed income modifications. If you have previously taxed income/loss from more than three PTEs to deduct or add-back, use additional copies of the Schedule PTI form and total all pages on the ‘Total' line on the first page.
+
+## Contact
+
+### MultCo Preschool for All (PFA) Tax Help
+
+PFA.Tax@portlandoregon.gov
+503-865-4748Monday - Friday, 9 a.m. - 4:30 p.m.
+711Oregon Relay Service
+
+## Location
+
+### Revenue Division Customer Service Center
+
+111 SW Columbia Street
+Suite 600
+Portland, OR 97201
+Get directions
+Hours: Monday - Friday, 9 a.m. - 4:30 p.m.
+More about this location
+
+## Related
+
+File your personal tax returns
+Personal Income Tax Filing and Payment Information
+
+See something we could improve on this page? Give website feedback.

@@ -875,11 +875,16 @@ function score(sample: Case, tables: Captures, evidence: Evidence, control: bool
         const expected = value(control, field);
         const live = home.result.tax.lines.find(l => l.id === line)?.amount;
         // The West and Midwest captures use continuous scales rather than filed
-        // tables. CO high itemizers also differ in the remittance used for SALT.
+        // tables. CO and OR high itemizers also differ in the remittance used for SALT.
         const coItemizer = state === "CO" && profile.endsWith("-high-itemizing") && field === "income_tax";
+        const orItemizer = state === "OR" && profile === "single-high-itemizing" && field === "income_tax";
         const matches =
           live !== undefined &&
-          (coItemizer ? live > expected + 10 && live < expected + 13 : strictlyWithin(live, expected, 3.01));
+          (coItemizer
+            ? live > expected + 10 && live < expected + 13
+            : orItemizer
+              ? live > expected - 4 && live < expected - 2.5
+              : strictlyWithin(live, expected, 3.01));
         if (value(statewide, field) !== expected || !matches) run.lineFailures.push(`default-${field}`);
       }
     }
@@ -911,9 +916,12 @@ function score(sample: Case, tables: Captures, evidence: Evidence, control: bool
     const fee = split ? value(sheet, "default-lst") : occupationalLocalities.has(state) ? local : 0;
     if (split) amounts.push(fee);
     const units = (n: number) => Math.round(n * 10000);
+    const orPreliminary = state === "OR" && Boolean(sheet["default-local-payment"]);
     const validSplit = split
       ? Math.abs(units(local) - units(paid) - units(fee)) <= 1
-      : paid === Math.min(local, payment);
+      : orPreliminary
+        ? paid >= local
+        : paid === Math.min(local, payment);
     assert.ok(amounts.every(n => n >= 0) && validSplit, `invalid payment split ${id}`);
     if (split || supplement.statewideDigest) {
       const payload = [sample.digest, ...amounts.map(n => n.toFixed(4))].join("|");
@@ -949,6 +957,10 @@ function score(sample: Case, tables: Captures, evidence: Evidence, control: bool
       assert.ok(home.incomeTax.status === "complete", `missing default ${id}`);
       localPayment = home.incomeTax.value.estimatedStateLocalIncomeTaxPaid.value - statePayment;
       assert.ok(Math.abs(localPayment - paid) < 0.0001, `${id} PA local payment`);
+    } else if (orPreliminary) {
+      assert.ok(home.incomeTax.status === "complete", `missing default ${id}`);
+      localPayment = home.incomeTax.value.estimatedStateLocalIncomeTaxPaid.value - statePaid;
+      assert.ok(Math.abs(localPayment - paid) < 0.0001, `${id} OR local payment`);
     }
     const input = { ...sample.input, county: null, localPayment, incomeTaxPayment: payment };
     const entry = { ...sample, input, result: home };

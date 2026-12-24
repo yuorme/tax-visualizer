@@ -163,7 +163,8 @@ def capture(rows, statewide=False):
             if row["state"] == "PA":
                 fee = row["localServicesTax"]
             unit["local_occupational_tax"] = {2026: fee}
-            unit["local_income_tax_before_refundable_credits"] = {2026: 0 if occupational else row["localPayment"]}
+            charge = row.get("localCharge", row["localPayment"])
+            unit["local_income_tax_before_refundable_credits"] = {2026: 0 if occupational else charge}
     sim = simulate(situation)
     # Idaho's senior examples report no Part B premiums on 39R. PE imputes them even
     # at zero entered premiums. Supplying one flag defaults all peers to false, so
@@ -263,7 +264,9 @@ def capture_supplement(rows, worksheet, region):
         local = sum(float(sheet[f"default-{level}-income"]) for level in ("county", "city"))
         situation["tax_units"][key]["local_income_tax"] = {year: local}
         if preliminary is not None:
-            preliminary["tax_units"][key]["local_income_tax"] = {year: local}
+            # Oregon's preliminary state tax precedes the income-based Metro and Multnomah local estimate.
+            prelim_local = float(sheet["default-city-income"]) if state == "OR" else local
+            preliminary["tax_units"][key]["local_income_tax"] = {year: prelim_local}
     if preliminary is not None:
         # Reprice the preliminary state payment for the West locality change.
         statewide = preliminary_payments(preliminary, year)
@@ -320,6 +323,11 @@ def statewide_inputs(inputs, worksheet):
                 raise ValueError(f"Invalid state payment at {key}")
             amounts.append(fee)
             row = dict(row, localServicesTax=fee)
+            local = paid
+        elif row["state"] == "OR" and sheet.get("default-local-payment"):
+            if paid < local:
+                raise ValueError(f"Invalid Oregon payment split at {key}")
+            row = dict(row, localCharge=local)
             local = paid
         elif paid != min(local, paid + state_paid):
             raise ValueError(f"Invalid payment split at {key}")
