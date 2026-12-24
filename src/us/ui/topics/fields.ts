@@ -309,6 +309,12 @@ function pitCgRecipients(unit: UsScenario["filingUnit"]) {
     }));
 }
 
+/** The id of the person whose New Mexico care a field holds. */
+export function pitCgPerson(id: string, unit: UsScenario["filingUnit"]) {
+  const n = /^nm(?:Days|Fee|Age)-(\d+)/.exec(id)?.[1];
+  return n && pitCgRecipients(unit).find(person => person.n === Number(n))?.id;
+}
+
 /** The same person's field after the roster changes. Undefined once that person has left. */
 export function pitCgFieldId(id: string, from: UsScenario["filingUnit"], to: UsScenario["filingUnit"]) {
   const [, kind, n, row] = /^(nm(?:Days|Fee|Age)-)(\d+)(.*)$/.exec(id) ?? [];
@@ -403,7 +409,7 @@ export function showsState(home: UsScenario["home"], view: TopicView, state: UsS
   return chart?.some(code => code === state) ?? false;
 }
 
-export function showsComparisonBill(s: UsScenario, view: TopicView, state: UsScenario["home"]) {
+function showsComparisonBill(s: UsScenario, view: TopicView, state: UsScenario["home"]) {
   return s.tenure === "owner" && s.home !== state && showsState(s.home, view, state);
 }
 

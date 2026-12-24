@@ -1,5 +1,6 @@
 import { $, must } from "../../../ui/dom.ts";
 import { type FilingUnit, filingUnitSchema, type UsScenario } from "../../contracts/household.ts";
+import { newPersonId } from "../people.ts";
 import { syncDependentCareWithFilingUnit } from "../topics/care.ts";
 
 export const maxDependents = 6; // Editor capacity, independent of tax eligibility.
@@ -151,7 +152,8 @@ export function showPeople(entries: Entries) {
   if (isCount(count)) resizeRows($("us-dependents"), count, dependentRow);
 }
 
-export function readFilingUnit(base: FilingUnit, entries: Entries): FilingUnit {
+export function readFilingUnit(scenario: UsScenario, entries: Entries, retired = 0): FilingUnit {
+  const base = scenario.filingUnit;
   function readNumber(key: string, name: string, max = Number.MAX_SAFE_INTEGER) {
     const entry = entries(key);
     if (typeof entry === "number" && Number.isSafeInteger(entry) && entry >= 0 && entry <= max) return entry;
@@ -160,11 +162,10 @@ export function readFilingUnit(base: FilingUnit, entries: Entries): FilingUnit {
   }
   const filingStatus = filingUnitSchema.shape.filingStatus.parse(entries("filing"));
   const count = readNumber("count", "a whole number of dependents", maxDependents);
-  const ids = new Set([...base.adults, ...base.dependents].map(p => p.id));
-  function newId(prefix: string, n: number) {
-    while (ids.has(`${prefix}-${n}`)) n++;
-    const id = `${prefix}-${n}`;
-    ids.add(id);
+  const used = new Set<string>();
+  function newId(prefix: "adult" | "dependent", from: number) {
+    const id = newPersonId(prefix, scenario, { from, retired, used });
+    used.add(id);
     return id;
   }
   const adults = Array.from({ length: filingStatus === "married-filing-jointly" ? 2 : 1 }, (_, i) => {
@@ -205,11 +206,6 @@ export function readFilingUnit(base: FilingUnit, entries: Entries): FilingUnit {
   const unit = { ...base, filingStatus, adults, dependents };
   if (filingStatus !== base.filingStatus) delete unit.caRenterEligible;
   if (!adults.some(a => a.id === unit.defaultPremiumPayerId)) delete unit.defaultPremiumPayerId;
-  if (count < base.dependents.length && unit.nmPitRc?.qualifyingCare) {
-    const qualifyingCare = { ...unit.nmPitRc.qualifyingCare };
-    for (const child of base.dependents.slice(count)) delete qualifyingCare[child.id];
-    unit.nmPitRc = { ...unit.nmPitRc, qualifyingCare };
-  }
   syncDependentCareWithFilingUnit(base, unit);
   return unit;
 }

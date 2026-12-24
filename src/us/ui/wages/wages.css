@@ -77,6 +77,38 @@ body:has(.us-card dl .info[aria-describedby="tip"]) #tip {
   color: var(--loss);
   font-size: 0.9rem;
 }
+/* Pinned over the page, so it moves nothing when it comes and goes. */
+#us-unfinished {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
+  background: var(--surface);
+  border-top: 2px solid var(--accent);
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+#us-unfinished p {
+  margin: 0;
+  max-width: 44rem;
+}
+#us-unfinished button {
+  min-height: 44px;
+}
+#us-unfinished button[hidden] {
+  display: none;
+}
+body:has(#us-unfinished) {
+  padding-bottom: 9rem;
+}
+html:has(#us-unfinished) {
+  scroll-padding-bottom: 9rem;
+}
 #us-adults,
 .us-check,
 .us-card details {

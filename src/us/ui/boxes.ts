@@ -1,3 +1,6 @@
+/** Longer than any browser waits between the end of a tap and its click. */
+const tapDelay = 500;
+
 /**
  * When the visitor's edits count. Three rules hold for every control of the editor:
  *
@@ -7,7 +10,8 @@
  * 3. One event writes at most once, after all of its handlers have run.
  *
  * Finishing can renumber rows and replace the results, so a mouse press finishes the box it left only once its click
- * has landed. A list is the exception, because it opens on mouse down.
+ * has landed. A list is the exception, because it opens on mouse down. A reply that would redraw the page waits for the
+ * press or the tap to land too.
  */
 export function textBoxes(
   root: HTMLElement,
@@ -23,6 +27,9 @@ export function textBoxes(
   let left: HTMLInputElement | null = null;
   /** From mouse down to mouse up. */
   let pressing = false;
+  /** From the first finger down until the tap's click. */
+  let touching = false;
+  let tapping = 0;
   /** The control of the last press, where it was, and how far its arrow moved its number. */
   let pressed: { control?: HTMLElement; top: number; from: number; step: number } | undefined;
   let landing = 0;
@@ -168,16 +175,40 @@ export function textBoxes(
     clearTimeout(landing);
     pressing = false;
     if (left) finishUnder(pressed?.control, finishLeft);
+    settle();
+  }
+  /** Let the waiting replies draw once nothing is being pressed or tapped. */
+  function settle() {
+    if (pressing || left || touching) return;
     const waiting = landed;
     landed = [];
     for (const run of waiting) run();
   }
+  function touched() {
+    clearTimeout(tapping);
+    touching = false;
+    settle();
+  }
+  // The browser sends a tap's click after the finger lifts, to whatever is there by then.
+  on("touchstart", () => {
+    clearTimeout(tapping);
+    touching = true;
+  });
+  on("touchend", ({ touches }) => {
+    clearTimeout(tapping);
+    // A scroll or a long press may have no click.
+    if (!touches.length) tapping = window.setTimeout(touched, tapDelay);
+  });
+  // The browser cancels the pointer when a touch becomes a scroll.
+  on("touchcancel", touched);
+  on("pointercancel", touched);
   // A refused box locks these. If its new text is accepted, the press that left it should already work. A tap sends its
   // mouse events after it ends, to whatever is there by then, so the control has to stay in its place.
   for (const type of ["pointerdown", "pointerup"] as const)
     on(type, ({ target, pointerType }) => {
-      const locked = within(target, "select:disabled, button:disabled");
-      if (locked && (type === "pointerdown") === (pointerType === "mouse")) finishUnder(locked);
+      const pressedOn = within(target, "select, button, input, label");
+      const locked = pressedOn instanceof HTMLLabelElement ? pressedOn.control : pressedOn;
+      if (locked?.matches(":disabled") && (type === "pointerdown") === (pointerType === "mouse")) finishUnder(locked);
     });
   const controlAt = (target: EventTarget | null) => {
     const el = within(target, "input, select, button, summary, label");
@@ -233,6 +264,11 @@ export function textBoxes(
       return;
     }
     begin(event);
+    // Undo takes back what was typed, so it may not count first.
+    if (within(event.target, "[data-undo]")) {
+      open = left = null;
+      return;
+    }
     // Buttons act on the finished household. Those with a tooltip only show it, and a form's own button submits next.
     const button = within(event.target, "button:not([data-tip])");
     if (!(button instanceof HTMLButtonElement) || (button.form && button.type === "submit")) return;
@@ -244,6 +280,7 @@ export function textBoxes(
     if (left && !within(event.target, "label, input:is([type=radio], [type=checkbox]), form button[type=submit]"))
       finishUnder(pressed?.control, finishLeft);
     end(event);
+    if (touching) touched();
   });
   window.addEventListener("change", end);
   window.addEventListener("submit", end);
@@ -268,6 +305,15 @@ export function textBoxes(
     discard() {
       open = left = null;
     },
+    /** The box being typed in, if its text has changed since the visitor arrived. */
+    typed: () => (open?.isConnected && arrived.get(open) !== textOf(open) ? open : undefined),
+    /** Put back text that was being typed before the page was reloaded. It still counts only once it is left. */
+    retype(box: HTMLInputElement, text: string) {
+      box.focus({ preventScroll: true });
+      arrived.set(box, textOf(box));
+      box.value = text;
+      open = box;
+    },
     /** Write once, after the handlers of the current event. */
     afterEvent(run: () => void) {
       if (running()) write = run;
@@ -276,7 +322,7 @@ export function textBoxes(
     /** Resolves once no mouse press is under way, because rebuilding the page would move what it is on. */
     landed: () =>
       new Promise<void>(resolve => {
-        if (pressing || left) landed.push(resolve);
+        if (pressing || left || touching) landed.push(resolve);
         else resolve();
       }),
   };

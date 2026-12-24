@@ -1,6 +1,6 @@
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import { $ } from "../../../ui/dom.ts";
-import { comparisonBills, pruneDcDisabilityClaimants, type UsScenario } from "../../contracts/household.ts";
+import { pruneDcDisabilityClaimants, type UsScenario } from "../../contracts/household.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import type { TextBoxes } from "../boxes.ts";
 import {
@@ -16,7 +16,7 @@ import {
   reassignCareDraftRow,
   syncCareDraftRows,
 } from "./care.ts";
-import { type DcCare, dcCareChildren, dcCareTip, renderDcCareForms } from "./dc-care.ts";
+import { type DcCare, type DcCareText, dcCareChildren, dcCareTip, renderDcCareForms } from "./dc-care.ts";
 import type { FederalTopicLimits, TopicEstimate } from "./estimate.ts";
 import {
   applyTopicPending,
@@ -25,8 +25,7 @@ import {
   pitCgEdits,
   pitCgFieldId,
   pitCgMovedId,
-  showsComparisonBill,
-  showsState,
+  pitCgPerson,
   type TopicField,
 } from "./fields.ts";
 import css from "./topics.css" with { type: "text" };
@@ -77,7 +76,31 @@ function cloneCareDraft(draft: CareDraft): CareDraft {
   };
 }
 
-export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited?: HTMLElement) => void) {
+/** Boxes of one card that are finished together. The others stand alone or belong to an earner or a care person. */
+const linkedBoxes = [
+  ["annualPropertyBill", "relief", "njEmbeddedRelief", "ksRefundAdvance"],
+  ["cityEffectivePercentOfGross", "paCityIncomeTaxPercentOfGross"],
+  ["priorDcRentalMonths", "priorDcOwnerMonths", "finalDcRentalMonths"],
+  ["nhDp8Town", "nhDp8Assessment", "nhDp8Share"],
+  ["miOtherReceipts", "miPublicAssistance"],
+];
+
+/** Finished edits that the household hasn't accepted yet, in the form that a reload brings back. */
+export interface TopicEdits {
+  pending: [string, string][];
+  care: CareDraft | null;
+  clearCare: boolean;
+  dc?: { id: string; care?: DcCare };
+  dcUnapplied?: { id: string; text: DcCareText };
+}
+
+/** `drawn` runs after each redraw, whose new controls may have to be locked. */
+export function topicEditor(
+  root: HTMLElement,
+  boxes: TextBoxes,
+  update: (edited?: HTMLElement) => void,
+  drawn: () => void,
+) {
   root.innerHTML = `<style>${css}</style><div class="us-topic-toolbar">
     <label>Topic <select id="us-topic"></select></label>
     <label>Level <select id="us-level"><option>Basic</option><option>Advanced</option></select></label>
@@ -109,6 +132,10 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
   let carePending: CareDraft | null = null;
   let dcCarePending: { id: string; care?: DcCare } | undefined;
   let clearCareClaim = false;
+  /** Schedule ELC entries that haven't been applied. */
+  let dcUnapplied: TopicEdits["dcUnapplied"];
+  /** The highest number that a removed person's id had. */
+  let retired = 0;
   /** The default last filled into each box. */
   const prefills = new WeakMap<HTMLInputElement, string>();
   const rowOf = new WeakMap<Element, FieldRow>();
@@ -255,8 +282,23 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
   }
 
   function saveDcCare(id: string, care?: DcCare) {
+    dcUnapplied = undefined;
     dcCarePending = { id, care };
     update();
+  }
+  function typeDcCare(id: string, text?: DcCareText) {
+    const open = dcUnapplied;
+    dcUnapplied = text && { id, text };
+    if (!open || !text) update();
+  }
+
+  /** The group that a field is finished with. */
+  function groupOf(id: string, unit: UsScenario["filingUnit"]) {
+    const care = pitCgPerson(id, unit);
+    if (care) return `care:${care}`;
+    if (id.startsWith("socialSecurity")) return `social-security ${id.replace(/.*-/, "retirement-")}`;
+    if (view.topic === "Retirement" && /-\d+$/.test(id)) return id.replace(/.*-/, "retirement-");
+    return linkedBoxes.find(boxes => boxes.includes(id))?.[0] ?? id;
   }
 
   /** A care person's card. It keeps its elements when people above it leave. */
@@ -318,7 +360,7 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
     person.onchange = () => {
       const chosen = person.value;
       edit((draft, at) => {
-        draft.rows = reassignCareDraftRow(lastScenario.filingUnit, draft.rows, at, chosen);
+        draft.rows = reassignCareDraftRow(lastScenario.filingUnit, draft.rows, at, chosen, retired);
         card.dataset.person = draft.rows[at].personId;
       });
     };
@@ -362,6 +404,7 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
     return Object.assign(card, {
       show(n: number, entry: CareDraftRow, options: [string, string][], tip: string) {
         card.dataset.person = entry.personId;
+        card.dataset.group = `care:${entry.personId}`;
         legend.textContent = `Care person ${n}`;
         origin.id = `us-topic-care-person-${n}-origin`;
         remove.setAttribute("aria-label", `Remove care person ${n}`);
@@ -595,6 +638,7 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
 
       const excludedRow = node("div");
       excludedRow.className = "us-topic-row us-care-excluded";
+      excludedRow.dataset.group = "care-excluded";
       const excludedCaption = node("div");
       excludedCaption.className = "us-label";
       const excludedLabel = node("label", "Excluded employer dependent care benefits (USD)");
@@ -649,13 +693,13 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
         const next = currentCareDraft(lastScenario);
         if (next.rows.length >= maxCarePersons) return;
         const replacingLegacy = Boolean(lastScenario.filingUnit.paScheduleDC);
-        const added = nextCarePerson(lastScenario.filingUnit, next.rows, replacingLegacy);
+        const added = nextCarePerson(lastScenario.filingUnit, next.rows, replacingLegacy, retired);
         next.rows.push(added);
         if (replacingLegacy) next.legacyPending = true;
         carePending = next;
         clearCareClaim = false;
         render(lastScenario, lastEstimate);
-        if (!replacingLegacy) update();
+        update();
         const focusId =
           added.ageAtCare === ""
             ? `us-topic-care-age-${next.rows.length}`
@@ -716,7 +760,7 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
     $<HTMLButtonElement>("us-topic-care-add").disabled = rows.length >= maxCarePersons;
     $<HTMLButtonElement>("us-topic-care-clear").hidden =
       rows.length === 0 && !s.filingUnit.dependentCare && !s.filingUnit.paScheduleDC;
-    renderDcCareForms($("us-dc-care-forms"), dcChildren, saveDcCare);
+    renderDcCareForms($("us-dc-care-forms"), dcChildren, saveDcCare, typeDcCare, dcUnapplied);
   }
 
   function render(s: UsScenario, estimate?: TopicEstimate) {
@@ -771,6 +815,7 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
         advanced,
         estimate,
       );
+      drawn();
       return;
     }
     if (container.firstElementChild instanceof HTMLElement && container.firstElementChild.dataset.careMode) {
@@ -778,6 +823,7 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
     }
     const fields = fieldsFor(view.topic, s, view, estimate, tenureDefault, okRelief, undefined, nhDp8);
     renderFields(container, fields, advanced, estimate);
+    drawn();
   }
 
   function renderFields(parent: HTMLElement, fields: TopicField[], advanced: boolean, estimate?: TopicEstimate) {
@@ -804,6 +850,7 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
       const parts = rowOf.get(row);
       if (!parts) return;
       parts.field = f;
+      row.dataset.group = groupOf(f.id, lastScenario.filingUnit);
       nameRow(parts, f);
       const { tip, origin, control: el, action } = parts;
       tip.hidden = !f.hint;
@@ -827,14 +874,22 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
     });
   }
 
+  function discard() {
+    pending.clear();
+    carePending = null;
+    dcCarePending = undefined;
+    clearCareClaim = false;
+    // The form still holds what was typed.
+    if (dcUnapplied) document.getElementById("us-dc-care-forms")?.replaceChildren();
+    dcUnapplied = undefined;
+  }
+
   return {
-    restore(saved: TopicView | undefined, seededTenure: boolean) {
+    restore(saved: TopicView | undefined, seededTenure: boolean, retiredId = 0) {
       view = viewSchema.parse(saved ?? {});
       tenureDefault = seededTenure;
-      pending.clear();
-      carePending = null;
-      dcCarePending = undefined;
-      clearCareClaim = false;
+      retired = retiredId;
+      discard();
       lastHome = undefined;
       okRelief = noOkRelief;
       meCare = undefined;
@@ -843,76 +898,13 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
     },
     setHome(s: UsScenario) {
       if (lastHome === s.home) return;
-      if (lastHome) {
-        for (const id of [
-          "dcClaimant",
-          "dcEligible",
-          "dcDisabledOwner",
-          "dcIncomeTaxPaid",
-          "dcPropertyTaxPaid",
-          "wiPropertyTaxPaid",
-          "dcDisabilityClaimants",
-          "dcRentShare",
-          "dcTaxableRental",
-          "finalDcRentalMonths",
-          "priorDcRentalMonths",
-          "priorDcOwnerMonths",
-          "annualRentalSupplement",
-          "annualPropertyBill",
-          "njEmbeddedRelief",
-          "ksPriorYearRefundAwarded",
-          "ksRefundAdvance",
-          "eligibleGeneralPropertyTax",
-          "deductiblePropertyTaxPaid",
-          "svrQualification",
-          "nePtcQualifiedPaid",
-          "relief",
-          "combinedSalesPercent",
-          "countyEffectivePercentOfGross",
-          "cityEffectivePercentOfGross",
-          "paCityIncomeTaxPercentOfGross",
-        ])
-          pending.delete(id);
-      }
       if (view.destination === s.home) view.destination = lastHome;
-      if (s.home !== "US-NH" && view.destination !== "US-NH") {
-        for (const id of ["nhDp8Town", "nhDp8Assessment", "nhDp8Share"]) pending.delete(id);
-        nhDp8 = undefined;
-      }
+      if (s.home !== "US-NH" && view.destination !== "US-NH") nhDp8 = undefined;
       for (const option of destination.options) option.disabled = option.value === s.home;
       lastHome = s.home;
       render(s);
     },
     read(s: UsScenario) {
-      // Region changes can hide pending edits without changing the home or destination.
-      for (const { state, key } of comparisonBills) {
-        if (!showsComparisonBill(s, view, state)) pending.delete(key);
-      }
-      if (!showsState(s.home, view, "US-OK")) {
-        for (const id of pending.keys()) {
-          if (id.startsWith("ok") && !id.startsWith("okExemptPension-")) pending.delete(id);
-        }
-      }
-      if (!showsState(s.home, view, "US-PA")) {
-        for (const id of [
-          "widowedDuringYear",
-          "permanentlyDisabledUnableToWork",
-          "householdIncomeLine13",
-          "qualifyingRentPaid",
-          "qualifyingPropertyTaxPaid",
-          "landlordPaidTaxOrPilt",
-          "supplementalCityResident",
-        ])
-          pending.delete(id);
-      }
-      // A removed spouse's ID may be reused when switching back to joint filing.
-      for (const key of ["orWbfHours", "nmCoveredQuarters"] as const) {
-        const entries = s[key];
-        if (!entries) continue;
-        for (const id of Object.keys(entries))
-          if (!s.filingUnit.adults.some(adult => adult.id === id)) delete entries[id];
-        if (!Object.keys(entries).length) delete s[key];
-      }
       let careRows: CareDraft["rows"] | undefined;
       try {
         if (view.topic === "Dependent care") {
@@ -924,7 +916,13 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
             // Keep the draft itself until the household is accepted, in case the person returns.
             careRows = lastUnit ? syncCareDraftRows(lastUnit, s.filingUnit, draft.rows) : draft.rows;
             applyCareDraft(s.filingUnit, { ...draft, rows: careRows }, clearCareClaim);
+            if (s.filingUnit.paScheduleDC && careRows.length)
+              throw new FieldError(
+                "care-expenses-1",
+                "Enter annual net care expenses for care person 1 to replace the saved claim.",
+              );
           }
+          if (dcUnapplied) throw new FieldError("dc-care", "Choose Apply Schedule ELC to use these answers.");
           if (dcCarePending && s.home === "US-DC") {
             const child = s.filingUnit.dependents.find(dependent => dependent.id === dcCarePending?.id);
             if (child && dcCarePending.care) child.dcChildCare = dcCarePending.care;
@@ -951,29 +949,51 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
       if (s.homeOverrides && Object.keys(s.homeOverrides).length === 2) delete s.homeOverrides;
       return s;
     },
-    accept(s: UsScenario) {
+    accept(s: UsScenario, retiredId = 0) {
       const edits = new Map(pending);
       const from = lastUnit ?? s.filingUnit;
       if (pending.has("tenure")) tenureDefault = !pending.get("tenure");
-      pending.clear();
-      const keepUncommittedLegacy = Boolean(
-        s.filingUnit.paScheduleDC &&
-          carePending?.legacyPending &&
-          carePending.rows.length > 0 &&
-          carePending.rows.every(r => r.netExpenses.trim() === ""),
-      );
-      if (!keepUncommittedLegacy) carePending = null;
-      dcCarePending = undefined;
-      clearCareClaim = false;
+      retired = retiredId;
+      discard();
       renumberRows(id => pitCgMovedId(id, from, s.filingUnit, edits));
       render(s);
     },
-    setInvalid(invalid: boolean) {
-      // Show the last accepted household in the current view, with the refused text still in its box.
-      if (invalid) render(lastScenario, lastEstimate);
-      // Keep an invalid topic control reachable until it is corrected or its override is cleared.
-      const dirty = pending.size > 0 || carePending !== null || clearCareClaim;
-      picker.disabled = level.disabled = units.disabled = destination.disabled = invalid && dirty;
+    /** Show the last accepted household in the current view, with the refused text still in its box. */
+    refuse() {
+      render(lastScenario, lastEstimate);
+    },
+    /** Take back every edit that isn't accepted. */
+    undo(saved: TopicView) {
+      discard();
+      view = structuredClone(saved);
+    },
+    get edits(): TopicEdits | undefined {
+      if (!pending.size && !carePending && !clearCareClaim && !dcCarePending && !dcUnapplied) return;
+      return { pending: [...pending], care: carePending, clearCare: clearCareClaim, dc: dcCarePending, dcUnapplied };
+    },
+    /** Bring back edits that were waiting when the page was left. */
+    resume(edits: TopicEdits | undefined, saved: TopicView) {
+      view = viewSchema.parse(saved);
+      for (const [id, text] of edits?.pending ?? []) pending.set(id, text);
+      carePending = edits?.care ?? null;
+      clearCareClaim = edits?.clearCare ?? false;
+      dcCarePending = edits?.dc;
+      dcUnapplied = edits?.dcUnapplied;
+    },
+    /** What the last accepted household holds in one of this editor's boxes, as the visitor would read it. */
+    accepted(control: Element) {
+      const field = rowOf.get(control.closest(".us-topic-row") ?? control)?.field;
+      if (!field) return;
+      const text = field.entered ? field.entry : field.effective;
+      return field.choices?.find(([value]) => value === text)?.[1] ?? text;
+    },
+    /** Open the care person's card, whose age during care goes with their year-end age. */
+    showCareAge(personId: string) {
+      view.topic = "Dependent care";
+      if (!view.advanced.includes(view.topic)) view.advanced.push(view.topic);
+      update();
+      const card = container.querySelector<HTMLElement>(`[data-person="${CSS.escape(personId)}"]`);
+      card?.querySelector<HTMLInputElement>("input")?.focus();
     },
     render,
     get view() {

@@ -1,0 +1,89 @@
+/**
+ * One unfinished group at a time. A group is what has to be finished together: one box, or boxes that limit each other,
+ * such as a child's year-end age and age during care. While it is refused, every other control that could change the
+ * household is locked, so no answer can be lost, moved or reused. Undo is always there.
+ *
+ * Controls name their groups in `data-group`, on themselves or around them. A control without one, such as the region
+ * or topic, locks whenever something is unfinished.
+ */
+export function editGuard(roots: readonly HTMLElement[], undo: () => void, show: (group: string) => void) {
+  const bar = document.createElement("div");
+  bar.id = "us-unfinished";
+  bar.innerHTML = `<p></p><button type="button" class="linkbtn" id="us-unfinished-show"></button>
+    <button type="button" id="us-undo" data-undo>Undo</button>`;
+  const [text, showButton, undoButton] = bar.children as unknown as [HTMLElement, HTMLButtonElement, HTMLButtonElement];
+  undoButton.onclick = undo;
+  let open = new Set<string>();
+  let locked = false;
+  let reason = "";
+  /** The bar follows the box in the document, so it is the next stop of the Tab key. */
+  let place: () => HTMLElement | undefined = () => undefined;
+
+  const groupsOf = (el: Element) => el.closest<HTMLElement>("[data-group]")?.dataset.group?.split(" ") ?? [];
+  const isOpen = (el: Element) => groupsOf(el).some(group => open.has(group));
+
+  /** Runs after every redraw, because it can bring new controls. */
+  function sweep() {
+    for (const root of roots)
+      for (const el of root.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLButtonElement>(
+        "input, select, button:not([data-tip])",
+      )) {
+        if (bar.contains(el)) continue;
+        if (locked && !isOpen(el)) {
+          if (el.disabled) continue;
+          el.disabled = true;
+          el.dataset.locked = "";
+          el.title = reason;
+        } else if ("locked" in el.dataset) {
+          el.disabled = false;
+          delete el.dataset.locked;
+          el.removeAttribute("title");
+        }
+      }
+    if (text.textContent && !bar.isConnected) place()?.after(bar);
+  }
+
+  return {
+    sweep,
+    get groups(): readonly string[] {
+      return [...open];
+    },
+    /** Everything unlocks. Call it before drawing the accepted household. */
+    release() {
+      open = new Set();
+      locked = false;
+      text.textContent = "";
+      bar.remove();
+      sweep();
+    },
+    /** Add the groups of these controls to the open one. */
+    include(controls: Iterable<Element>, more: Iterable<string> = []) {
+      open = new Set([...open, ...more, ...[...controls].flatMap(groupsOf)]);
+    },
+    hold(options: {
+      name: string;
+      value?: string;
+      lock: boolean;
+      canUndo: boolean;
+      /** A linked box on another card, which the visitor can open from here. */
+      elsewhere?: { group: string; label: string };
+      place: () => HTMLElement | undefined;
+    }) {
+      const { name, value, elsewhere } = options;
+      const use = value === undefined ? "" : value ? ` The totals still use ${value}.` : " The totals still leave it blank.";
+      text.textContent = `${name} isn’t finished.${use}${options.lock ? " Finish or undo it to change anything else." : ""}`;
+      reason = `Finish or undo ${name} first`;
+      locked = options.lock;
+      ({ place } = options);
+      showButton.hidden = !elsewhere;
+      if (elsewhere) {
+        showButton.textContent = `Show ${elsewhere.label}`;
+        showButton.onclick = () => show(elsewhere.group);
+      }
+      undoButton.hidden = !options.canUndo;
+      undoButton.setAttribute("aria-label", `Undo ${name}`);
+      place()?.after(bar);
+      sweep();
+    },
+  };
+}

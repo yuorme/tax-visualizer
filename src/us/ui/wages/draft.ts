@@ -9,6 +9,8 @@ export interface WageDraft {
   /** Editor defaults still in use. Required filing-unit facts are always present in the engine contract. */
   defaults: string[];
   view?: TopicView;
+  /** The highest number in the id of anyone who has been removed. New people get a higher one. */
+  retired?: number;
 }
 
 export function startingDraft(): WageDraft {
@@ -65,11 +67,12 @@ export function wholeDollarScenario(raw: UsScenario): UsScenario {
   return scenario;
 }
 
-export function wageHash({ scenario, defaults, view }: WageDraft) {
+export function wageHash({ scenario, defaults, view, retired }: WageDraft) {
   const hash = usScenarioHash(scenario);
   const extras = new URLSearchParams();
   if (defaults.length) extras.set("defaults", defaults.join(","));
   if (view) extras.set("topics", JSON.stringify(view));
+  if (retired) extras.set("retired", String(retired));
   const full = extras.size ? `${hash}&${extras}` : hash;
   if (full.length > MAX_SCENARIO_HASH_LENGTH)
     throw new RangeError("This household exceeds the scenario link size limit.");
@@ -128,10 +131,16 @@ export function acceptDraft(edited: WageDraft, previous: UsScenario = edited.sce
   }
 }
 
+const retiredId = (n: unknown) => (Number.isSafeInteger(n) && Number(n) > 0 ? { retired: Number(n) } : {});
+
 export function linkedDraft(scenario: UsScenario, hash: string): WageDraft {
   const params = new URLSearchParams(hash.slice(1));
   if (!params.has("draft")) return startingDraft();
-  const draft = { scenario, defaults: params.get("defaults")?.split(",").filter(Boolean) ?? [] };
+  const draft = {
+    scenario,
+    defaults: params.get("defaults")?.split(",").filter(Boolean) ?? [],
+    ...retiredId(Number(params.get("retired"))),
+  };
   try {
     const view = viewSchema.safeParse(JSON.parse(params.get("topics") ?? "null"));
     if (view.success) return { ...draft, view: view.data };
@@ -151,7 +160,12 @@ export function savedDraft(): WageDraft {
     const scenario = restoreUsScenario(storedScenario);
     if (!wrapped) return { scenario, defaults: [] };
     const view = viewSchema.safeParse(raw.view);
-    const draft = { scenario, defaults: raw.defaults, ...(view.success && { view: view.data }) };
+    const draft = {
+      scenario,
+      defaults: raw.defaults,
+      ...(view.success && { view: view.data }),
+      ...retiredId(raw.retired),
+    };
     acceptDraft(draft);
     return draft;
   } catch {}
