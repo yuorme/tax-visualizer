@@ -85,14 +85,73 @@ test("Blank equals No, and the assumption shows exactly when Yes could change th
                   assert.deepEqual(blank, no, id);
                   continue;
                 }
-                // Under 5 cents is Indian Hill's share of the statewide city average, where Yes ends a village pension deduction.
                 const claimed = [0, 1000000].map(carry => bar(answered(s, true, carry)).tax.netYearlyTax);
-                const matters = claimed.some(total => Math.abs((total ?? 0) - (no.netYearlyTax ?? 0)) >= 0.05);
+                const matters = claimed.some(total => total?.toFixed(2) !== no.netYearlyTax?.toFixed(2));
                 assert.equal(disclosed(answered(s)), matters, `${id} ${no.netYearlyTax} ${claimed}`);
                 if (matters) shown++;
                 else hidden++;
               }
   assert.ok(shown > 300 && hidden > 100, `${shown} shown, ${hidden} hidden`);
+});
+
+test("Indian Hill pushes an itemizer across a federal table step", () => {
+  const s = answered(
+    household("US-OH", {
+      wages: [18135],
+      adultAge: 65,
+      tenure: "owner",
+      entries: { annualMortgageInterest: 21709 },
+      overrides: { annualPropertyBill: 2000, propertyReliefAlreadyIncluded: true },
+    }),
+  );
+  s.filingUnit.ohPriorLumpSumDistributionCredit = false;
+  Object.assign(s.filingUnit.adults[0], {
+    annualQualifyingPension: 26865,
+    ohRetirementIncome: 26865,
+    ohLumpSum: "distribution",
+  });
+  assert.equal(bar(s).tax.netYearlyTax?.toFixed(2), "5233.32");
+  assert.equal(bar(answered(s, false)).tax.netYearlyTax, bar(s).tax.netYearlyTax);
+  assert.equal(bar(answered(s, true, 0)).tax.netYearlyTax?.toFixed(2), "5227.33");
+  assert.ok(disclosed(s));
+});
+
+test("The annual credit shields the $18 left after the Ohio EITC", () => {
+  const s = answered(
+    household("US-OH", {
+      status: "head-of-household",
+      wages: [30850],
+      adultAge: 62,
+      dependents: [child(5)],
+      overrides: { cityEffectivePercentOfGross: 0, countyEffectivePercentOfGross: 0 },
+    }),
+  );
+  Object.assign(s.filingUnit.adults[0], { annualQualifyingPension: 9000, ohRetirementIncome: 9000 });
+  const blank = bar(s).tax;
+  const yes = bar(answered(s, true, 0)).tax;
+  assert.equal(blank.lines.find(l => l.id === "state-income")?.amount, 0);
+  assert.equal(yes.lines.find(l => l.id === "state-income")?.amount, 18);
+  assert.equal(blank.netYearlyTax?.toFixed(0), "-140");
+  assert.equal(yes.netYearlyTax?.toFixed(0), "-122");
+  assert.ok(disclosed(s));
+});
+
+test("A zero line 3 award also caps the repeat award at zero", () => {
+  const s = answered(household("US-OH", { wages: [60000], adultAge: 70 }));
+  s.filingUnit.ohPriorLumpSumDistributionCredit = false;
+  Object.assign(s.filingUnit.adults[0], {
+    annualQualifyingPension: 4000,
+    ohRetirementIncome: 4000,
+    ohLumpSum: "retirement",
+  });
+  for (const variant of [s, answered(s, false), answered(s, true, 0), answered(s, true, 1000000)])
+    assert.equal(bar(variant).tax.netYearlyTax?.toFixed(2), "11283.44");
+  assert.equal(disclosed(s), false);
+
+  // Above the election limit a carry can still reduce tax.
+  s.filingUnit.adults[0].grossAnnualWages = 110000;
+  assert.ok(disclosed(s));
+  assert.notEqual(bar(s).tax.netYearlyTax, bar(answered(s, true, 200)).tax.netYearlyTax);
 });
 
 test("Five ordinary working-age households now have totals", () => {

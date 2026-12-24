@@ -1,7 +1,9 @@
-import { type FilingUnit, outsideWorkingAgeCoverage } from "../../contracts/household.ts";
-import type { JurisdictionInputs, StateContext, StateIncomeTax } from "../../contracts/stages.ts";
-import type { FederalData } from "../../data/schema.ts";
+import { type FilingUnit, outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
+import type { JurisdictionInputs, StateContext } from "../../contracts/stages.ts";
+import type { FederalData, JurisdictionData } from "../../data/schema.ts";
+import { number } from "../federal/parameters.ts";
 import { benefitStatements, minCombinedBox5, taxableBenefitTotal } from "../federal/seniors.ts";
+import type { ScoredElection } from "../household/elections.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import { smallBill, variation } from "./midwest-claims.ts";
 
@@ -11,11 +13,43 @@ export const ohioCarryQuestion =
   "Under Retirement → Advanced, enter “Ohio annual retirement carryforward (USD)”, including zero (#664)";
 
 // A blank answer means no past claim, by a one-time user decision (docs/SCOPE.md).
-// Mention it only where a claim could change the total. An earlier claim can lower
-// the state tax left after credits, or replace this year's retirement credit by
-// more than the other credits' unused amounts would cover.
-export function ohioHistoryNote(unit: FilingUnit, facts: JurisdictionInputs, tax: StateIncomeTax) {
+export function ohioHistoryNote(
+  scenario: UsScenario,
+  facts: JurisdictionInputs,
+  best: ScoredElection,
+  data: JurisdictionData,
+) {
+  const unit = scenario.filingUnit;
   if (unit.ohPriorLumpSumRetirementCredit !== undefined && facts.ohPriorRetirementBound !== false) return;
+  const tax = best.stateTaxes[0];
+  const elections = unit.adults.filter(a => a.ohLumpSum === "retirement" || a.ohLumpSum === "both").length;
+  const award = tax.returnLines["credit:oh-retirement:entitlement"];
+  // Indian Hill uses eligibility before the liability cap. Even a tiny city
+  // change can move an itemizer across a federal tax table row.
+  const home = scenario.home === "US-OH" ? scenario.homeOverrides : undefined;
+  if (
+    !elections &&
+    home?.cityEffectivePercentOfGross === undefined &&
+    home?.ohMunicipalRatePercent === undefined &&
+    award > 0
+  )
+    return ohioHistoryAssumption;
+
+  // A repeat line 3 award cannot exceed the first award. Only a spouse
+  // outside the election can retain a carry while the election applies.
+  if (tax.netIncomeTax > 0 && elections === unit.adults.length && award === 0) {
+    const { credits } = data.incomeTax;
+    const rule = credits.status === "available" && credits.programs.find(p => p.program === "oh-retirement-income-v2");
+    const base = best.stateReturn.bases[0];
+    if (
+      rule &&
+      base.adjustedGrossIncome - base.exemptions <
+        number(rule.params, "income-less-exemptions-through-exclusive", "USD/year")
+    )
+      return;
+  }
+
+  // Removing the award can expose liability even when other credits absorb part of it.
   let replaceable = 0;
   for (const { programId, amount } of tax.nonrefundableCredits)
     replaceable +=

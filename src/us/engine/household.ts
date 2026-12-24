@@ -466,7 +466,7 @@ function calculateBar(
       .filter(credit => credit.amount > 0 || credit.assumption)
       .map(credit => credit.evidence);
     const assumptions = credits.flatMap(credit => (credit.assumption ? [credit.assumption] : []));
-    const history = jurisdiction === "US-OH" && ohioHistoryNote(filingUnit, inputs, best.stateTaxes[0]);
+    const history = jurisdiction === "US-OH" && ohioHistoryNote(scenario, inputs, best, data);
     if (history) assumptions.unshift(history);
     lines.push(
       incomeLine("federal-income", "US", best.federal.netIncomeTax, federalEvidence, estimated),

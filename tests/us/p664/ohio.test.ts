@@ -287,6 +287,9 @@ for (const profile of profiles)
         // Replay as a personal household. A blank answer means no past claim.
         if (!s.filingUnit.adults.some(outsideWorkingAgeCoverage)) {
           const old = ohioBar(restoreUsScenario(JSON.parse(JSON.stringify(s)))).tax;
+          const state = tax.lines.find(l => l.id === "state-income")?.amount;
+          assert.ok(typeof state === "number");
+          assert.ok(state === 0 || state > 15);
           assert.equal(old.status, "complete");
           assert.equal(old.netYearlyTax, tax.netYearlyTax);
         }
