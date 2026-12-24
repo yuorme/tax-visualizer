@@ -69,6 +69,11 @@ state, changes no comparison tolerance and supplies no other answers.
 See [#736](https://github.com/yuorme/tax-visualizer/issues/736) for launch verification.
 [Decision and limits](verification/2026/us/p736-or.md#full-time-assumption)
 
+**One-time Ohio exception, 2026-12-23.** A blank answer about a past Ohio lump sum **retirement** credit means no
+past claim, shown as an assumption the visitor can change. It is wrong only for someone who did claim it, by $200 a
+year or more with unused credit. The past lump sum distribution credit and every other blank keep the $15 rule.
+[Decision and limits](verification/2026/us/p664-oh.md#blank-prior-credit)
+
 Publication: `npm run verify:publication` computes the launch profiles in `data/us/2026/publication/profiles.yaml`
 for each jurisdiction and records the result in `status.yaml` beside it; a Node test fails CI when that file is stale.
 A jurisdiction is published only when every profile is complete and sign-consistent as home and as a column, every

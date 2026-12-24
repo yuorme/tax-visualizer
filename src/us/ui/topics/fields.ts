@@ -2427,7 +2427,7 @@ export function fieldsFor(
           key,
           retirement ? "Prior Ohio lump sum retirement credit" : "Prior Ohio lump sum distribution credit",
           s.filingUnit[key]?.toString(),
-          assumedSeniorResidence(s, "US-OH") ? "No" : "Unknown",
+          assumedSeniorResidence(s, "US-OH") ? "No" : retirement ? "No past claim assumed" : "Unknown",
           [
             ["true", "Yes"],
             ["false", "No"],
@@ -2440,7 +2440,7 @@ export function fieldsFor(
             setOptional(s.filingUnit, key, v ? v === "true" : undefined);
           },
           retirement
-            ? "A prior line 3 election replaces the annual retirement credit. Enter any remaining annual award separately."
+            ? "Blank assumes no past claim. A prior line 3 election replaces the annual retirement credit. Enter any remaining annual award separately."
             : "A prior line 5 election prevents the annual state senior credit. It does not affect school district relief.",
           true,
         );
