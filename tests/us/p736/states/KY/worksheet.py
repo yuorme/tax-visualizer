@@ -13,12 +13,34 @@ from worksheet import source
 shared = run_path(str(Path(__file__).parents[1] / "DE" / "worksheet.py"))
 whole = shared["whole"]
 
-# QCC1, NFC city table, Campbell Figure 2, CN-1 and Warsaw all use the Social Security base.
+# QCC1, NFC city table, Campbell Figure 2, CN-1 and city ordinances all use the Social Security base.
 FICA_CITIES = {
     "ky-city-17848": 0.0245, "ky-city-27982": 0.02, "ky-city-55884": 0.025,
     "ky-city-00802": 0.015, "ky-city-36604": 0.015, "ky-city-83172": 0.0225,
     "ky-city-16372": 0.01, "ky-city-28612": 0.0099, "ky-city-18442": 0.0115,
-    "ky-city-80706": 0.01,
+    "ky-city-80490": 0.02, "ky-city-78384": 0.02, "ky-city-39952": 0.015, "ky-city-23968": 0.015,
+}
+# Annual fee ceilings, converted independently where the ordinance limits wages.
+# A missing maximum here means the rate or the wage exemption replaces the packet entry.
+# (rate, fee ceiling, wages exempt for a qualifying senior)
+COUNTY = {
+    "ky-county-179": (.005, 75, 0), "ky-county-107": (.005, 2500, 0),
+    "ky-county-149": (.01, 750, 0), "ky-county-057": (.0125, 750, 0),
+    "ky-cumberland-school": (.005, 500, 0), "ky-county-183": (.0125, 10000, 0),
+    "ky-county-099": (.008, 10000, 0), "ky-county-041": (.015, 250000, 0),
+    "ky-county-125": (.01, None, 2000), "ky-county-147": (.015, 50000, 2000),
+    "ky-county-199": (.01, None, 2000), "ky-county-203": (.015, None, 4000),
+    "ky-county-217": (.01, None, 2000), "ky-county-049": (.015, None, 10000),
+    "ky-county-067": (.0225, None, 3000), "ky-county-173": (.02, None, 10000),
+    "ky-county-209": (.01, None, 10000),
+}
+CITY = {
+    "ky-city-11098": (.02, 750, 0), "ky-city-10000": (.0175, 900, 0),
+    "ky-city-81624": (.015, 50000, 0), "ky-city-15742": (.01, 400, 0),
+    "ky-city-80706": (.0175, None, 0), "ky-city-02674": (.013, None, 0),
+    "ky-city-02638": (.015, 5000, 0), "ky-city-39664": (.0025, None, 0),
+    "ky-city-12160": (.015, None, 2000), "ky-city-12052": (.02, None, 10000),
+    "ky-city-54174": (.01, None, float("inf")), "ky-city-30700": (.01, None, 10000),
 }
 SPECIAL = {"ky-county-015", "ky-county-117", "ky-county-037", "ky-city-81930", "ky-city-09226"}
 
@@ -63,7 +85,7 @@ def kentucky_inventory():
         days = (date.fromisoformat(period["through"]) - date.fromisoformat(period["from"])).days + 1
         charges[key] = (levy["id"], levy["component"], tax * days / 365)
     uncapped_totals = dict(county=0.0, city=0.0)
-    capped_residents = dict.fromkeys(FICA_CITIES.keys() | SPECIAL, 0)
+    capped_residents = dict.fromkeys(FICA_CITIES.keys() | SPECIAL | COUNTY.keys() | CITY.keys(), 0)
     population = count = 0
     for county in packet["counties"]:
         code = county["id"][-3:]
@@ -95,7 +117,11 @@ def kentucky_inventory():
                     assert pop == 12329 and not areas[i]["levyKeys"]
                 for key in areas[i]["levyKeys"]:
                     levy_id, level, tax = charges[key]
+                    if key == "ky-clark-winchester-credit":
+                        assert tax == 0
+                        continue
                     if levy_id in capped_residents:
+                        assert level == ("county" if levy_id in COUNTY or levy_id.startswith("ky-county") else "city")
                         capped_residents[levy_id] += pop
                     else:
                         uncapped_totals[level] += pop * tax
@@ -105,12 +131,28 @@ def kentucky_inventory():
     return population, uncapped_rates, capped_residents
 
 
-def kentucky_local(worker_wages):
+def extra_fee(w, person, rates, residents):
+    total = 0
+    for key, (rate, maximum, exemption) in rates.items():
+        if (key == "ky-county-183" and w < 1000) or (key == "ky-city-39664" and w < 25000):
+            continue
+        age = person["age"]
+        if key == "ky-county-173" and not person.get("januaryFirstBirthday"):
+            age -= 1
+        due = max(0, w - exemption if age >= 65 else w) * rate
+        total += residents[key] * (min(maximum, due) if maximum else due)
+    return total
+
+
+def kentucky_local(worker_wages, people):
     population, rates, residents = kentucky_inventory()
     city_factor = sum(residents[key] * rate for key, rate in FICA_CITIES.items())
-    assert abs(city_factor - 2569.224) < 1e-9
+    assert abs(city_factor - 2884.259) < 1e-9
     county = city = 0
-    for w in worker_wages:
+    assert residents["ky-county-049"] == 18374
+    for w, person in zip(worker_wages, people, strict=True):
+        county += extra_fee(w, person, COUNTY, residents)
+        city += extra_fee(w, person, CITY, residents)
         fica = min(w, 184500)
         # NFC county footnotes 1–2 publish the fee at the wage ceiling in cents.
         boone = min(w * 0.008, 635.95) + (25 if w >= 16666 else w * 0.0015)
@@ -182,7 +224,7 @@ def compute(row, view, **kw):
         workers = [(g, p, 0, t) for g, p, h, t in workers]
     worker_bases = [g - h - t for g, _, h, t in workers] if kw.get("local_net") else [g for g, _, _, _ in workers]
     base = sum(worker_bases)
-    county, city = kentucky_local(worker_bases) if base else (0.0, 0.0)
+    county, city = kentucky_local(worker_bases, row["filingUnit"]["adults"]) if base else (0.0, 0.0)
     rates = (county / base, city / base) if base else (0.0, 0.0)
     return shared["compute"](
         row,

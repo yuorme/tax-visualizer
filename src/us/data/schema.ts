@@ -243,6 +243,14 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
             z.strictObject({
               evidence: evidenceSchema,
               exemptBelowAnnualWages: nonnegativeSchema.optional(),
+              seniorExemption: z
+                .strictObject({
+                  minimumAge: nonnegativeSchema.int(),
+                  ageAt: z.enum(["year-start", "year-end"]),
+                  exemptWages: z.union([nonnegativeSchema, z.literal("all")]),
+                })
+                .optional(),
+              excludedAreaIds: z.array(identifierSchema).optional(),
               tiers: z
                 .array(
                   z.strictObject({

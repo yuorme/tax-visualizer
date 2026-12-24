@@ -237,7 +237,7 @@ test("Standalone Kentucky itemization works in both passes without federal data"
     assert.equal(income.elections.federal, "standard");
     assert.equal(income.elections.state, "itemized");
     assert.equal(tax("state-income"), 3105);
-    assert.equal(Number(bar.tax.netYearlyTax?.toFixed(2)), overrides ? 24628.72 : 26221.72);
+    assert.equal(Number(bar.tax.netYearlyTax?.toFixed(2)), overrides ? 24628.72 : 26215.89);
   }
 });
 

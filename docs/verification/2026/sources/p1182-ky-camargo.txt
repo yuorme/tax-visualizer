@@ -1,0 +1,17 @@
+Title: Camargo occupational license tax pp. 6–7
+URL: https://web.sos.ky.gov/occupationaltaxes/180-500.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 5c8afa9326a712f45117bcd764958b3ef2b15c909205f4c1666263fa65aae687
+Publication date modified: 2012-12-12
+PDF pages: 6-7 of 15
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 15 ---
+
+
+
+--- PDF page 7 of 15 ---
+
+Supplemental reading of the scanned page, original hash above.
+The city exempts the first $10,000 of wages at age 65. The 2019 amendment changes the rate to 2%.

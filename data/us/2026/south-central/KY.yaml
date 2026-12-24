@@ -513,18 +513,51 @@ localIncome:
         - p4-sc-ky-campbell
         - p4-sc-ky-kenton
         - p1182-ky-newport-cn1
-        - p4-sc-ky-city-warsaw
+        - p1182-ky-jackson-rate
+        - p1182-ky-nelson
+        - p1182-ky-hopkins
+        - p1182-ky-mclean
+        - p1182-ky-cumberland
+        - p1182-ky-cumberland-school
+        - p1182-ky-ohio
+        - p1182-ky-hart
+        - p1182-ky-carroll
+        - p4-sc-ky-city-walton
+        - p1182-ky-union
+        - p1182-ky-jackson
+        - p1182-ky-burkesville
+        - p1182-ky-brooksville
+        - p4-sc-ky-city-west-buechel
+        - p1182-ky-clinton
+        - p1182-ky-warsaw
+        - p1182-ky-augusta
+        - p1182-ky-auburn
+        - p1182-ky-edmonton
+        - p1182-ky-irvington
+        - p1182-ky-laurel
+        - p1182-ky-mccreary
+        - p1182-ky-pulaski
+        - p1182-ky-rockcastle
+        - p1182-ky-taylor
+        - p1182-ky-campbellsville
+        - p1182-ky-clark
+        - p1182-ky-lexington
+        - p1182-ky-montgomery
+        - p1182-ky-camargo
+        - p1182-ky-mount-vernon
+        - p1182-ky-scott
         - p4-sc-ky-city-west-point
         - p4-sc-ky-city-brandenburg
         - p4-fed-irs-p15
         - p4-sc-ky-population
         - p4-sc-local-method
-      vintage: "2012-2026"
+      vintage: "1990-2026"
       basis: derived
       estimated: true
-      derivation: Per-employee occupational license fee schedules for the 15 capped or thresholded Kentucky levies,
-        weighted by 2025 Census area residents over state total 4,606,864 alongside uncapped county, city and school
-        levies. Same residence and workplace, uniform annual gross wages before §125 and 401(k) deductions.
+      derivation: Per-employee occupational license fee schedules and updated Kentucky wage rates,
+        weighted by 2025 Census area residents over state total 4,606,864 alongside proportional county, city and school
+        levies. Assume the same workplace and residence, uniform gross pay before §125 and 401(k) deductions,
+        and claims for eligible wage refunds. Use actual year-end age unless January 1 controls.
     levies:
       ky-county-015:
         evidence:
@@ -623,17 +656,332 @@ localIncome:
         tiers:
           - rateFraction: 0.0115
             maxAnnualWages: 184500
-      ky-city-80706:
+      ky-county-179:
         evidence:
-          sources: [p4-sc-ky-city-warsaw, p4-fed-irs-p15]
-          vintage: "2016; 2026"
+          sources: [p1182-ky-nelson]
+          vintage: "1990"
           basis: carry-forward
           estimated: true
-          derivation: Carry Warsaw Ordinance 1989-221.5 1% rate and federal Social Security cap ($184,500 in 2026)
-            from the registered Kentucky Secretary of State payroll return.
+          derivation: Carry Nelson County §3.001 into 2026.
+        tiers:
+          - rateFraction: 0.005
+            maxAnnualTax: 75
+      ky-county-107:
+        evidence:
+          sources: [p1182-ky-hopkins]
+          vintage: "2015"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Hopkins County §3(1)(c) into 2026.
+        tiers:
+          - rateFraction: 0.005
+            maxAnnualWages: 500000
+      ky-county-149:
+        evidence:
+          sources: [p1182-ky-mclean]
+          vintage: "2021"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry McLean County §220.03(F) into 2026.
         tiers:
           - rateFraction: 0.01
+            maxAnnualTax: 750
+      ky-county-057:
+        evidence:
+          sources: [p1182-ky-cumberland]
+          vintage: "2011"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Cumberland County §3(6) into 2026.
+        tiers:
+          - rateFraction: 0.0125
+            maxAnnualTax: 750
+      ky-cumberland-school:
+        evidence:
+          sources: [p1182-ky-cumberland-school]
+          vintage: "registered copy retrieved 2026"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry §3(1)(a). Divide the $500 employee maximum by 0.5% to obtain $100,000 of wages.
+        tiers:
+          - rateFraction: 0.005
+            maxAnnualWages: 100000
+      ky-county-183:
+        evidence:
+          sources: [p1182-ky-ohio]
+          vintage: "2020"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Ohio County §14(b)–(c) into 2026. Assume the low-wage refund is claimed.
+        exemptBelowAnnualWages: 1000
+        tiers:
+          - rateFraction: 0.0125
+            maxAnnualTax: 10000
+      ky-county-099:
+        evidence:
+          sources: [p1182-ky-hart]
+          vintage: "2023"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Hart County §3(5) into 2026.
+        tiers:
+          - rateFraction: 0.008
+            maxAnnualTax: 10000
+      ky-county-041:
+        evidence:
+          sources: [p1182-ky-carroll]
+          vintage: "2024"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Carroll County §3 into 2026.
+        tiers:
+          - rateFraction: 0.015
+            maxAnnualTax: 250000
+      ky-city-80490:
+        evidence:
+          sources: [p4-sc-ky-city-walton, p4-fed-irs-p15]
+          vintage: "2026"
+          basis: published
+          estimated: false
+        tiers:
+          - rateFraction: 0.02
             maxAnnualWages: 184500
+      ky-city-78384:
+        evidence:
+          sources: [p1182-ky-union, p4-fed-irs-p15]
+          vintage: "2022 and 2026"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Union §3(4) into 2026. Use the current Social Security base.
+        tiers:
+          - rateFraction: 0.02
+            maxAnnualWages: 184500
+      ky-city-39952:
+        evidence:
+          sources: [p1182-ky-jackson, p1182-ky-jackson-rate, p4-fed-irs-p15]
+          vintage: "registered ordinance and 2026 FICA"
+          basis: carry-forward
+          estimated: true
+          derivation: Apply the adopted 2025 rate and carry the §3 employee ceiling at the 2026 FICA base.
+        tiers:
+          - rateFraction: 0.015
+            maxAnnualWages: 184500
+      ky-city-11098:
+        evidence:
+          sources: [p1182-ky-burkesville]
+          vintage: "2024"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Burkesville §3 into 2026.
+        tiers:
+          - rateFraction: 0.02
+            maxAnnualTax: 750
+      ky-city-10000:
+        evidence:
+          sources: [p1182-ky-brooksville]
+          vintage: "registered copy retrieved 2026"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Brooksville §110A.07(A) into 2026.
+        tiers:
+          - rateFraction: 0.0175
+            maxAnnualTax: 900
+      ky-city-81624:
+        evidence:
+          sources: [p4-sc-ky-city-west-buechel]
+          vintage: "registered copy retrieved 2026"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry the §113.03(B) dollar limit on tax liability, not taxable compensation.
+        tiers:
+          - rateFraction: 0.015
+            maxAnnualTax: 50000
+      ky-city-15742:
+        evidence:
+          sources: [p1182-ky-clinton]
+          vintage: "2026"
+          basis: published
+          estimated: false
+        tiers:
+          - rateFraction: 0.01
+            maxAnnualTax: 400
+      ky-city-80706:
+        evidence:
+          sources: [p1182-ky-warsaw]
+          vintage: "2024"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Warsaw payroll return line 4 into 2026.
+        tiers:
+          - rateFraction: 0.0175
+      ky-city-02674:
+        evidence:
+          sources: [p1182-ky-augusta]
+          vintage: "2020"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Augusta §110.03(A)(1) and (3) into 2026.
+        tiers:
+          - rateFraction: 0.013
+      ky-city-02638:
+        evidence:
+          sources: [p1182-ky-auburn]
+          vintage: "2011"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Auburn §3(2)(a) into 2026.
+        tiers:
+          - rateFraction: 0.015
+            maxAnnualTax: 5000
+      ky-city-23968:
+        evidence:
+          sources: [p1182-ky-edmonton, p4-fed-irs-p15]
+          vintage: "registered ordinance and 2026 FICA"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Edmonton §3(2)(a) into 2026. Use the current Social Security base.
+        tiers:
+          - rateFraction: 0.015
+            maxAnnualWages: 184500
+      ky-city-39664:
+        evidence:
+          sources: [p1182-ky-irvington, p4-sc-ky-city-irvington]
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Irvington §2(e) into 2026.
+        exemptBelowAnnualWages: 25000
+        tiers:
+          - rateFraction: 0.0025
+      ky-county-125:
+        evidence:
+          sources: [p1182-ky-laurel, p4-sc-ky-county-rates]
+          vintage: "registered copy retrieved 2026"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Laurel County p. 7(k) into 2026.
+        seniorExemption: { minimumAge: 65, ageAt: year-end, exemptWages: 2000 }
+        tiers:
+          - rateFraction: 0.01
+      ky-county-147:
+        evidence:
+          sources: [p1182-ky-mccreary, p4-sc-ky-county-rates]
+          vintage: "registered copy retrieved 2026"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry McCreary County pp. 6 and 8 into 2026.
+        seniorExemption: { minimumAge: 65, ageAt: year-end, exemptWages: 2000 }
+        tiers:
+          - rateFraction: 0.015
+            maxAnnualTax: 50000
+      ky-county-199:
+        evidence:
+          sources: [p1182-ky-pulaski, p4-sc-ky-county-rates]
+          vintage: "2016"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Pulaski County §1.06(A) into 2026.
+        seniorExemption: { minimumAge: 65, ageAt: year-end, exemptWages: 2000 }
+        tiers:
+          - rateFraction: 0.01
+      ky-county-203:
+        evidence:
+          sources: [p1182-ky-rockcastle, p4-sc-ky-county-rates]
+          vintage: "2026"
+          basis: published
+          estimated: false
+        seniorExemption: { minimumAge: 65, ageAt: year-end, exemptWages: 4000 }
+        tiers:
+          - rateFraction: 0.015
+      ky-county-217:
+        evidence:
+          sources: [p1182-ky-taylor, p4-sc-ky-county-rates]
+          vintage: "registered copy retrieved 2026"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Taylor County §3(6) into 2026.
+        seniorExemption: { minimumAge: 65, ageAt: year-end, exemptWages: 2000 }
+        tiers:
+          - rateFraction: 0.01
+      ky-city-12160:
+        evidence:
+          sources: [p1182-ky-campbellsville, p4-sc-ky-city-campbellsville]
+          vintage: "registered copy retrieved 2026"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Campbellsville §3(6) into 2026.
+        seniorExemption: { minimumAge: 65, ageAt: year-end, exemptWages: 2000 }
+        tiers:
+          - rateFraction: 0.015
+      ky-county-049:
+        evidence:
+          sources: [p1182-ky-clark, p4-sc-ky-clark-credit, p4-sc-ky-county-rates]
+          vintage: "2025"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Clark County §110.05(D) into 2026.
+        seniorExemption: { minimumAge: 65, ageAt: year-end, exemptWages: 10000 }
+        excludedAreaIds: [ky-county-049-place-83676] # Winchester credit leaves no county payment.
+        tiers:
+          - rateFraction: 0.015
+      ky-county-067:
+        evidence:
+          sources: [p1182-ky-lexington, p4-sc-ky-nfc-cities]
+          vintage: "2024"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Fayette County §13-6(b) into 2026.
+        seniorExemption: { minimumAge: 65, ageAt: year-end, exemptWages: 3000 }
+        tiers:
+          - rateFraction: 0.0225
+      ky-county-173:
+        evidence:
+          sources: [p1182-ky-montgomery, p4-sc-ky-county-rates]
+          vintage: "2019"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Montgomery County p. 7 into 2026.
+        seniorExemption: { minimumAge: 65, ageAt: year-start, exemptWages: 10000 }
+        tiers:
+          - rateFraction: 0.02
+      ky-city-12052:
+        evidence:
+          sources: [p1182-ky-camargo, p4-sc-ky-city-camargo]
+          vintage: "registered copy retrieved 2026"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Camargo pp. 6–7 into 2026.
+        seniorExemption: { minimumAge: 65, ageAt: year-end, exemptWages: 10000 }
+        tiers:
+          - rateFraction: 0.02
+      ky-city-54174:
+        evidence:
+          sources: [p1182-ky-mount-vernon, p4-sc-ky-city-mount-vernon]
+          vintage: "registered copy retrieved 2026"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Mount Vernon §3(h) into 2026.
+        seniorExemption: { minimumAge: 65, ageAt: year-end, exemptWages: all }
+        tiers:
+          - rateFraction: 0.01
+      ky-county-209:
+        evidence:
+          sources: [p1182-ky-scott, p4-sc-ky-county-rates]
+          vintage: "2026"
+          basis: published
+          estimated: false
+        seniorExemption: { minimumAge: 65, ageAt: year-end, exemptWages: 10000 }
+        tiers:
+          - rateFraction: 0.01
+      ky-city-30700:
+        evidence:
+          sources: [p1182-ky-scott, p4-sc-ky-georgetown-current]
+          vintage: "2026"
+          basis: published
+          estimated: false
+        seniorExemption: { minimumAge: 65, ageAt: year-end, exemptWages: 10000 }
+        tiers:
+          - rateFraction: 0.01
       ky-city-81930:
         evidence:
           sources: [p4-sc-ky-city-west-point]

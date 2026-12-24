@@ -70,10 +70,10 @@ to the two views. No replacement or exclusion applies.
 
 | Profile | PE state | State payment | Federal aligned | Federal statewide |
 | --- | ---: | ---: | ---: | ---: |
-| Single high owner | 8,918.6875 | 8,919 | 54,575.38 | 53,052.99 |
-| Single high renter | 9,793.6865 | 9,794 | 63,278.22 | 61,613.10 |
-| Joint high owner | 13,255.9570 | 13,256 | 70,235.94 | 68,501.38 |
-| Joint high renter | 14,515.9580 | 14,516 | 79,000.15 | 77,265.59 |
+| Single high owner | 8,918.6875 | 8,919 | 54,575.38 | 53,064.17 |
+| Single high renter | 9,793.6865 | 9,794 | 63,278.22 | 61,625.34 |
+| Joint high owner | 13,255.9570 | 13,256 | 70,235.94 | 68,512.16 |
+| Joint high renter | 14,515.9580 | 14,516 | 79,000.15 | 77,276.38 |
 
 Single AGI $298,328 gives $20,000 − $1,491.64 of deductible gifts. The owner adds $25,000
 interest. The $8,000 gift edit leaves $7,708 and $7,537 after rounding at $58,328 single
@@ -81,16 +81,16 @@ and $92,529 joint AGI. State tax is $1,772 and $2,975. Both retain the federal s
 
 **Worked KY joint high owner.** $280,000 + $170,000 − $7,471 = $442,529. Round $30,000 −
 $2,212.645 to $27,787, add $36,000 interest and tax $378,742 at 3.5%, giving $13,256. Lawrenceburg
-has $0 occupational charge. Add $5,085.249294 county and $2,142.087970 city for the statewide
-[per-worker estimate](p1182-ky.md). Federal SALT rises from $15,033.574447 to $22,260.911711 including $1,777.574447
-property. Deduct another $63,787.355. On $356,480.733289 taxable, $35,932 + 24% of the excess
-over $211,400 less $2,250 child credit gives $68,501.3760. The statewide signed sum is
+has $0 occupational charge. Add $5,050.003061 county and $2,132.398180 city for the statewide
+[per-worker estimate](p1182-ky.md). Federal SALT rises from $15,033.574447 to $22,215.975689 including $1,777.574447
+property. Deduct another $63,787.355. On $356,525.669311 taxable, $35,932 + 24% of the excess
+over $211,400 less $2,250 child credit gives $68,512.1606. The statewide signed sum is
 
 ```text
-68,501.3760 federal + 13,256 KY + 7,227.337264 local + 0 employee state
+68,512.1606 federal + 13,256 KY + 7,182.401242 local + 0 employee state
 + 21,979 Social Security + 6,416.6705 Medicare + 1,732.761 additional
 + 2,126 sales + 1,777.574447 property + 211.172935 federal fuel + 291.763303 KY fuel
-= 123,519.6554 statewide
+= 123,485.5041 statewide
 ```
 
 Lawrenceburg uses $70,235.9369 federal and totals $118,026.8791. Its aligned PE comparison
@@ -133,9 +133,9 @@ totals $118,026.8365 after adding the same sales, property and fuel, a +$0.04 di
   $775, [Clark credit](../sources/p4-sc-ky-clark-credit.txt),
   [Daviess exclusion](../sources/p4-sc-ky-owensboro-return.txt)
   and district charges once. Divide the population-weighted dollars across 560 areas by 4,606,864
-  and $75,000. Replace the 15 limited contributions with the [fee per worker](p1182-ky.md) before
+  and $75,000. Replace the 47 revised contributions with the [fee per worker](p1182-ky.md) before
   [§125 and deferrals](../sources/p4-sc-ky-kenton.txt).
-  The occupational charge is the same amount paid on line 5a. No separate wage tax or local refund.
+  Use the occupational charge on line 5a after claimed wage exemptions and refunds.
   Older rates, absent-city zeros, school boundaries and the linear benchmark are estimates.
 - [Form 740 lines 5–24](../sources/p4-sc-ky-return.txt), [Schedule M 9–10](../sources/p849-ky-m.txt),
   [P 1–4](../sources/p849-ky-p.txt) and [ITC B–C](../sources/p849-ky-itc.txt) remove taxable benefits,
@@ -234,9 +234,9 @@ See [#904][task], [#794](https://github.com/yuorme/tax-visualizer/issues/794) an
 | No deductible gifts, joint high statewide owner | +8,063.57 | +7,408.45 |
 | No eligible mortgage interest, same owner | +10,445.76 | +9,597.60 |
 | Ineligible medical expenses on single owner edit | +516 | 0 |
-| Local tax on box 1 instead of gross, joint high statewide owner | −4.92 | −86.03 |
-| Zero local tax, same owner | −296.49 | −5,492.78 |
-| All personal eligibility alternatives together, same owner | +20,297.05 | +18,682.93 |
+| Local tax on box 1 instead of gross, joint high statewide owner | −4.92 | −85.04 |
+| Zero local tax, same owner | −296.49 | −5,458.62 |
+| All personal eligibility alternatives together, same owner | +20,297.05 | +18,629.41 |
 
 Assume documented work-related expenses, eligible providers and no reimbursements or excluded benefits.
 $6,000 for one and $7,000 + $5,000 for two give $3,000 × 40% capped at $1,038 and $6,000 × 35% =

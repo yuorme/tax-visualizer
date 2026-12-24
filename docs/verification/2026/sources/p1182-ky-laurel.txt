@@ -1,0 +1,13 @@
+Title: Laurel County occupational license tax p. 7(k)
+URL: https://web.sos.ky.gov/occupationaltaxes/90-261.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 1fd714277772ee93d5079aaeba13b6813109d7d194306f2a9052fade9191d88b
+Publication date modified: 2012-12-06
+PDF pages: 7 of 23
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 7 of 23 ---
+
+Supplemental reading of the scanned page, original hash above.
+At age 65, the first $2,000 of wages is exempt.

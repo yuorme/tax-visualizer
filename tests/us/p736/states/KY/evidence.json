@@ -352,9 +352,44 @@
       "line": "single worker, $75,000 gross",
       "estimate": {
         "estimated": true,
-        "derivation": "Apply per-worker occupational limits to the 15 capped/thresholded levies and the day- and population-weighted benchmark to remaining levies. Carry older schedules, block allocations, district boundaries and absent-city zeros from the pinned KY packet.",
+        "derivation": "Apply the #1182 employee limits, low-wage relief and revised municipal payroll rates and the day- and population-weighted benchmark to remaining levies. Carry older schedules, block allocations, district boundaries and absent-city zeros from the pinned KY packet.",
         "issue": 736
       }
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p1182-ky-clinton.txt",
+      "line": "maximum occupational license tax liability is $400 per employee"
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p1182-ky-warsaw.txt",
+      "line": "ACTUAL FEE AT 1.75%"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-nelson.txt",
+      "line": "annual charge for each worker to $75"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-ohio.txt",
+      "line": "No person shall be required to pay more than Ten Thousand Dollars"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-cumberland-school.txt",
+      "line": "Employee maximum $500 per employer"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-lexington.txt",
+      "line": "first $3,000 of compensation"
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p1182-ky-irvington.txt",
+      "line": "below $25,000 per employee"
     },
     {
       "fields": ["default-city-income"],
@@ -469,5 +504,5 @@
       "signedUSD": 118026.8365
     }
   ],
-  "digest": "b6b9fbc3aa1896b57053d0769671bb47dbd239e312347c3154f74daec3680e63"
+  "digest": "5a2a52e8284de9869f7f915180d5e99ec55e684fcb2cb139975e460483ccf188"
 }

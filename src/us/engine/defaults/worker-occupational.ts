@@ -7,17 +7,25 @@ type WorkerLevySchedule = NonNullable<
   Extract<JurisdictionData["localIncome"], { status: "available" }>["workerOccupationalSchedules"]
 >["levies"][string];
 
-/** Compute one worker's annual occupational license fee under a capped or thresholded schedule. */
-export function workerLevyTax(grossAnnualWages: number, schedule: WorkerLevySchedule): number {
+type Worker = Pick<UsScenario["filingUnit"]["adults"][number], "grossAnnualWages" | "age" | "januaryFirstBirthday">;
+
+/** Net annual charge assuming the worker claims any available wage refund. */
+export function workerLevyTax(worker: Worker, schedule: WorkerLevySchedule): number {
+  const { grossAnnualWages, age, januaryFirstBirthday } = worker;
   if (grossAnnualWages < (schedule.exemptBelowAnnualWages ?? 0)) return 0;
+  const relief = schedule.seniorExemption;
+  // Local ordinances use actual age. A January 1 birthday has already occurred at year start.
+  const ageAtTest = relief?.ageAt === "year-start" && !januaryFirstBirthday ? age - 1 : age;
+  let wages = grossAnnualWages;
+  if (relief && ageAtTest >= relief.minimumAge) {
+    if (relief.exemptWages === "all") return 0;
+    wages = Math.max(0, decimalSum(wages, -relief.exemptWages));
+  }
   return decimalSum(
     ...schedule.tiers.map(({ rateFraction, maxAnnualWages = Infinity, maxAnnualTax }) => {
       // At the wage ceiling use the published cent maximum, which may round either way.
-      if (grossAnnualWages >= maxAnnualWages && maxAnnualTax !== undefined) return maxAnnualTax;
-      return Math.min(
-        decimalProduct(Math.min(grossAnnualWages, maxAnnualWages), rateFraction),
-        maxAnnualTax ?? Infinity,
-      );
+      if (wages >= maxAnnualWages && maxAnnualTax !== undefined) return maxAnnualTax;
+      return Math.min(decimalProduct(Math.min(wages, maxAnnualWages), rateFraction), maxAnnualTax ?? Infinity);
     }),
   );
 }
@@ -64,9 +72,12 @@ export function workerOccupationalTax(
     for (const levy of area.levies) {
       if (levy.component !== component) continue;
       const schedule = workerOccupationalSchedules.levies[levy.id];
-      if (schedule && Object.hasOwn(workerOccupationalSchedules.levies, levy.id)) {
-        const tax =
-          cappedTotals.get(levy.id) ?? decimalSum(...adults.map(a => workerLevyTax(a.grossAnnualWages, schedule)));
+      if (
+        schedule &&
+        Object.hasOwn(workerOccupationalSchedules.levies, levy.id) &&
+        !schedule.excludedAreaIds?.includes(area.id)
+      ) {
+        const tax = cappedTotals.get(levy.id) ?? decimalSum(...adults.map(a => workerLevyTax(a, schedule)));
         cappedTotals.set(levy.id, tax);
         weighted += residents * tax;
       } else {

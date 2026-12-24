@@ -1,0 +1,12 @@
+Title: Union occupational license tax §3(4)
+URL: https://web.sos.ky.gov/occupationaltaxes/241-1231.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: d26593d2ebb74eeaa371d59213e6cb847fcdc8a48c402ee15ac3c3b9c78c8a24
+PDF pages: 5 of 9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 9 ---
+
+Supplemental reading of the scanned page, original hash above.
+§3(4) limits the annual charge for each worker to the fee on FICA wages.
