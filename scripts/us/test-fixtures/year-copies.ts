@@ -16,21 +16,31 @@ function defer(target: object, key: string, bytes: Buffer) {
   });
 }
 
-export function yearCopies(data: UsYearData) {
+const sections = ["incomeTax", "housingCredits", "localIncome", "sales", "housing", "driving"] as const;
+
+export interface PackedYear {
+  sources: Buffer;
+  columns: Buffer[][];
+  rest: Buffer;
+}
+
+export function packYear(data: UsYearData): PackedYear {
   // A year is tens of MiB. Copy large independent sections only for states a test uses.
   // Keep federalBenefitLimits and employeePayroll with federal so V8 preserves the
   // shared references created by validateYear. Placeholders retain property order.
   const sources = serialize(data.sources);
-  const sections = ["incomeTax", "housingCredits", "localIncome", "sales", "housing", "driving"] as const;
   const columns = data.jurisdictions.map(column => sections.map(key => serialize(column[key])));
   const jurisdictions = data.jurisdictions.map(column => {
     const header = { ...column };
     for (const key of sections) Object.defineProperty(header, key, { value: undefined });
     return header;
   });
-  const snapshot = serialize({ ...data, sources: undefined, jurisdictions });
+  return { sources, columns, rest: serialize({ ...data, sources: undefined, jurisdictions }) };
+}
+
+export function yearCopies({ sources, columns, rest }: PackedYear) {
   return (): UsYearData => {
-    const year: UsYearData = deserialize(snapshot);
+    const year: UsYearData = deserialize(rest);
     defer(year, "sources", sources);
     for (const [i, column] of year.jurisdictions.entries()) {
       for (const [j, key] of sections.entries()) defer(column, key, columns[i][j]);
