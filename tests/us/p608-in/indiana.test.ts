@@ -543,22 +543,19 @@ for (const [status, wages, birthdayAdult] of [
         assert.equal(tax.eligibleForRanking, true);
         continue;
       }
-      assert.equal(tax.status, "incomplete", jurisdiction);
-      assert.equal(tax.eligibleForRanking, false, jurisdiction);
-      assert.equal(tax.netYearlyTax, null, jurisdiction);
       if (jurisdiction === "US-OH") {
-        assert.deepEqual(
-          tax.gaps.map(g => g.path),
-          ["income-election"],
-        );
-        assert.match(tax.gaps[0].reason, /ohPriorLumpSumRetirementCredit.*#664/);
-        assert.ok(tax.gaps.every(g => !g.reason.includes("#696")));
+        // A blank prior election means no past claim (docs/SCOPE.md).
+        assert.equal(tax.status, "complete");
+        assert.equal(tax.eligibleForRanking, true);
         // The January 1 filer is still 64 at year end. See p1050-ohio-local.md for the two weighted returns.
         const school = status === "single" ? 941221064 : 906754328;
         assert.equal(tax.lines.find(l => l.id === "county-income")?.amount, school / 11900510);
         assert.equal(tax.lines.find(l => l.id === "city-income")?.amount, 6142377834 / 11900510);
         continue;
       }
+      assert.equal(tax.status, "incomplete", jurisdiction);
+      assert.equal(tax.eligibleForRanking, false, jurisdiction);
+      assert.equal(tax.netYearlyTax, null, jurisdiction);
       assert.ok(
         tax.gaps.some(g => g.reason.includes("#696")),
         jurisdiction,

@@ -203,21 +203,8 @@ export function priceOhioBounds(
             a.ohRetirementIncome === undefined &&
             !a.iaSurvivorPensions?.length,
         );
-  const unknownHistory =
-    !inputs.ordinaryPrivatePension &&
-    inputs.ohPriorRetirementBound === undefined &&
-    unit.ohPriorLumpSumRetirementCredit === undefined;
   const unknownCarry = unit.ohPriorLumpSumRetirementCredit && unit.ohAnnualLumpSumCarryforward === undefined;
-  if (
-    !birthday.size &&
-    !unconfirmed.length &&
-    !costs &&
-    !remainders.length &&
-    !payrollRange &&
-    !unknownHistory &&
-    !unknownCarry
-  )
-    return;
+  if (!birthday.size && !unconfirmed.length && !costs && !remainders.length && !payrollRange && !unknownCarry) return;
   const range = payrollRange ?? ohioRange();
   let common: Result | undefined;
   // A caller replaying filed lines must not inherit an internal trial answer.
@@ -275,18 +262,16 @@ export function priceOhioBounds(
         : unit.ohMedicalPremiums;
       if (birthday.size && trial(Math.round(pay / 2), ordinary) === undefined) return;
       if (!checkRange(pay, wages => trial(wages, ordinary)?.band)) {
-        // If the ordinary split already needs the election answer, keep the
+        // If the ordinary split already needs the carryforward, keep the
         // priced local lines and ask only for that answer. Recheck on entry.
-        if (range.material && facts.ohPriorRetirementBound && (unknownHistory || unknownCarry)) {
+        if (range.material && unknownCarry) {
           const election = price(
             { ...scenario, filingUnit: { ...unit, ohMedicalPremiums: ordinary } },
             { ...inputs, midwestClaimBound: true },
           );
           if (
             election.incomeTax.status === "incomplete" &&
-            election.incomeTax.gaps.some(
-              g => g.path === "ohPriorLumpSumRetirementCredit" || g.path === "ohAnnualLumpSumCarryforward",
-            )
+            election.incomeTax.gaps.some(g => g.path === "ohAnnualLumpSumCarryforward")
           )
             return originalInputs(election);
         }
