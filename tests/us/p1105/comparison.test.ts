@@ -423,7 +423,6 @@ const withheld = [
   },
   { state: "US-DC", issue: 794, path: "annualPropertyBill", cases: seniorOwners },
   { state: "US-OH", issue: 696, path: "annualPropertyBill", cases: seniorOwners },
-  { state: "US-WI", issue: 794, path: "annualPropertyBill", cases: seniorOwners },
 ] as const;
 
 // #1108. Keep the profile IDs and jurisdictions explicit so new launch cases cannot inherit a gap.
@@ -470,6 +469,7 @@ const publishedKnownGaps = [
       "US-TN",
       "US-UT",
       "US-VT",
+      "US-WI",
       "US-WV",
       "US-WY",
     ],

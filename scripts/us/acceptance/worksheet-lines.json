@@ -1924,6 +1924,27 @@
     ],
     "credits": {}
   },
+  "WI": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "federal_gasoline",
+      "property",
+      "sales",
+      "state_gasoline",
+      "wi-other-worker-payroll"
+    ],
+    "sparse": {
+      "review-wi-net": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"]
+    },
+    "references": [],
+    "payroll": ["wi-other-worker-payroll"],
+    "credits": {}
+  },
   "WV": {
     "hand": "hand.csv",
     "required": [

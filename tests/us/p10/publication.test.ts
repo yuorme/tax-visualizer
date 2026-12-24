@@ -150,7 +150,7 @@ test("the status file lists all 51 jurisdictions, links every blocker and record
     assert.ok(blocker.issues.length, `${blocker.check} ${blocker.path} links no issue`);
   assert.equal(launch.acceptance.issue, 736);
   const verified =
-    "AK AL AR AZ CA CO CT DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OK OR PA RI SC SD TN TX UT VA VT WA WV WY"
+    "AK AL AR AZ CA CO CT DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS MT NC ND NE NH NJ NM NV NY OK OR PA RI SC SD TN TX UT VA VT WA WI WV WY"
       .split(" ")
       .map(state => `US-${state}`);
   assert.deepEqual([...launch.acceptance.verifiedJurisdictions].sort(), verified);

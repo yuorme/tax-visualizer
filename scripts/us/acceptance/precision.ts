@@ -104,6 +104,7 @@ export const exactFields: Record<string, readonly string[]> = {
     "vt-education-savings",
     "vt-farm-income-averaging",
   ],
+  WI: ["review-wi-net"],
   WV: ["state-income"],
 };
 

@@ -306,8 +306,26 @@ test("CT exact $15 bill retains the bounded election, above it the launch assump
   }
 });
 
-test("WI publication keeps both net-assessment blockers only on the gross edit", () => {
-  const { findings } = checkJurisdiction(year, launch, "US-WI");
+test("WI publication clears only the two gross edits and still checks both net bills", () => {
+  const live = checkJurisdiction(year, launch, "US-WI");
+  assert.deepEqual(live.findings, []);
+  assert.deepEqual(
+    live.runs
+      .filter(r => r.view === "edit:property-bill")
+      .map(r => r.profile)
+      .sort(),
+    golden.wiGrossBlockers.toSorted(),
+  );
+  const control = structuredClone(launch);
+  const gross = control.editableInputs.edits.find(e => e.id === "property-bill-before-relief");
+  assert.deepEqual(gross?.notOfferedIn, ["US-WI"]);
+  assert.ok(gross);
+  delete gross.notOfferedIn;
+  const { findings, runs } = checkJurisdiction(year, control, "US-WI");
+  assert.deepEqual(
+    live.runs,
+    runs.filter(r => r.view !== "edit:property-bill-before-relief"),
+  );
   assert.deepEqual(
     findings.map(f => [f.profile, f.view, f.check, f.path]).sort(),
     golden.wiGrossBlockers

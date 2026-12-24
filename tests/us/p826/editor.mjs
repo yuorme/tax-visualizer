@@ -3,6 +3,173 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
+
+async function wisconsinBills(page, fits) {
+  const home = "US-WI";
+  const draft = {
+    home,
+    employment: "ordinary-covered-private-sector",
+    residenceAndWork: "full-year-same-jurisdiction",
+    tenure: "owner",
+    household: {},
+    filingUnit: {
+      filingStatus: "single",
+      eligibleForFilingStatus: true,
+      adults: [{ id: "adult-1", age: 40, eligibleSsn: true, grossAnnualWages: 60000 }],
+      dependents: [],
+    },
+    homeOverrides: { home, year: 2026, annualPropertyBill: 6000, propertyReliefAlreadyIncluded: false },
+  };
+  const link = (scenario, destination = "US-WA") =>
+    `${file}#${new URLSearchParams({
+      s: "1",
+      country: "US",
+      year: "2026",
+      draft: JSON.stringify(scenario),
+      topics: JSON.stringify({ topic: "Home", advanced: ["Home"], ...(destination && { destination }) }),
+    })}`;
+  const overrides = () => JSON.parse(new URLSearchParams(new URL(page.url()).hash.slice(1)).get("draft")).homeOverrides;
+  const bill = page.locator("#us-topic-annualPropertyBill");
+  const relief = page.locator("#us-topic-relief");
+  const settled = () => page.locator("#us-estimate .us-total").waitFor();
+  const enter = async value => {
+    await bill.fill(value);
+    await bill.blur();
+    await settled();
+  };
+  const gross = async () => {
+    await page.locator("#us-estimate h3", { hasText: "Known yearly tax subtotal" }).waitFor();
+    assert.match(await page.textContent("#us-estimate"), /annualPropertyBill/);
+    assert.equal(await relief.inputValue(), "false");
+    assert.equal(await bill.inputValue(), "6000");
+    assert.deepEqual(overrides(), draft.homeOverrides);
+    await fits();
+  };
+  const net = async () => {
+    await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
+    assert.deepEqual(await relief.locator("option").evaluateAll(options => options.map(o => o.value)), ["", "true"]);
+    assert.notEqual(overrides()?.propertyReliefAlreadyIncluded, false);
+    await fits();
+  };
+  await page.goto("about:blank");
+  await page.goto(link(draft));
+  await gross();
+  await page.reload();
+  await gross();
+  // Reopen the device draft with no incoming scenario in the address.
+  await enter("6001");
+  await enter("6000");
+  await page.goto("about:blank");
+  await page.goto(file);
+  await page.click("#switch-country");
+  await gross();
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined, configurable: true }));
+  await page.click("#copy-link");
+  const shared = await page.inputValue("#share-url");
+  assert.equal(shared, page.url());
+  await page.goto("about:blank");
+  await page.goto(shared);
+  await gross();
+  await page.goto(link({ ...draft, homeOverrides: { home, year: 2026, annualPropertyBill: 5481 } }));
+  await net();
+  await page.goBack();
+  await gross();
+  if (page.viewportSize().width === 375) {
+    const clearRelief = page.getByRole("button", { name: "Clear property relief included in bill" });
+    const clearBill = page.getByRole("button", { name: /Clear annual property tax after assessor credits/i });
+    for (const destination of [null, "US-WA"]) {
+      for (const reset of [
+        () => clearRelief.click(),
+        () => relief.selectOption({ label: "Use default" }),
+        () => clearBill.click(),
+      ]) {
+        await page.goto(link(draft, destination));
+        await gross();
+        assert.equal(await page.inputValue("#us-destination"), destination ?? "");
+        await reset();
+        await relief.waitFor({ state: "detached" });
+        assert.equal(await bill.inputValue(), "");
+        assert.equal(overrides()?.annualPropertyBill, undefined);
+        assert.equal(overrides()?.propertyReliefAlreadyIncluded, undefined);
+        await enter("5481");
+        await net();
+        assert.equal(overrides().annualPropertyBill, 5481);
+      }
+    }
+    // An explicit net bill survives either way of returning Yes to the default.
+    for (const reset of [() => clearRelief.click(), () => relief.selectOption("")]) {
+      await relief.selectOption("true");
+      await reset();
+      await net();
+      assert.equal(overrides().annualPropertyBill, 5481);
+      assert.equal(overrides().propertyReliefAlreadyIncluded, undefined);
+    }
+    await page.goto(shared);
+    await gross();
+    await page.selectOption("#us-home", "US-WA");
+    await settled();
+    assert.equal(await page.inputValue("#us-destination"), home);
+    assert.equal(overrides()?.annualPropertyBill, undefined);
+    assert.equal(overrides()?.propertyReliefAlreadyIncluded, undefined);
+    await page.goto(shared);
+    await gross();
+  }
+  await enter("5481");
+  assert.equal(overrides().propertyReliefAlreadyIncluded, false);
+  await relief.selectOption("true");
+  await net();
+  assert.equal(overrides().annualPropertyBill, 5481);
+  await page.getByRole("button", { name: /About annual property tax after assessor credits/i }).focus();
+  await page.locator("#tip").waitFor();
+  assert.match(await page.textContent("#tip"), /Net Property Tax.*December bill.*special assessments/i);
+  await fits();
+  await page.goto(shared);
+  await gross();
+  await enter("");
+  assert.equal(await relief.count(), 0);
+  assert.equal(overrides()?.propertyReliefAlreadyIncluded, undefined);
+  await enter("6000");
+  await net();
+  await page.goto(shared);
+  await gross();
+  await page.selectOption("#us-topic-tenure", "renter");
+  await settled();
+  assert.equal(await bill.count(), 0);
+  assert.equal(overrides()?.annualPropertyBill, undefined);
+  assert.equal(overrides()?.propertyReliefAlreadyIncluded, undefined);
+  await page.selectOption("#us-topic-tenure", "owner");
+  await enter("6000");
+  await net();
+  // Swapping the home and destination must never transfer a home bill.
+  await page.selectOption("#us-home", "US-WA");
+  await settled();
+  assert.equal(await page.inputValue("#us-destination"), home);
+  assert.equal(overrides()?.annualPropertyBill, undefined);
+  await enter("6000");
+  const comparison = page.locator("#us-comparison .us-total");
+  const before = await comparison.textContent();
+  await relief.selectOption("false");
+  await settled();
+  assert.equal(overrides().propertyReliefAlreadyIncluded, false);
+  assert.equal(await comparison.textContent(), before);
+  await relief.selectOption("");
+  await settled();
+  assert.equal(overrides().annualPropertyBill, 6000);
+  assert.equal(await comparison.textContent(), before);
+  await relief.selectOption("false");
+  await page.selectOption("#us-home", home);
+  await settled();
+  assert.equal(overrides()?.annualPropertyBill, undefined);
+  assert.equal(overrides()?.propertyReliefAlreadyIncluded, undefined);
+  await enter("6000");
+  await net();
+  await page.selectOption("#us-home", "US-WA");
+  await enter("6000");
+  await relief.selectOption("false");
+  await settled();
+  assert.equal(overrides().propertyReliefAlreadyIncluded, false);
+}
+
 const browser = await chromium.launch();
 try {
   for (const width of [375, 430, 1280]) {
@@ -219,6 +386,7 @@ try {
           await fits();
         }
       }
+      await wisconsinBills(page, fits);
       assert.deepEqual(errors, []);
       await page.close();
     }

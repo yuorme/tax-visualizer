@@ -4,6 +4,7 @@ import { benefitStatements, taxableBenefitTotal } from "../../../../federal/seni
 import { earnedIncomeCredit } from "../../../../federal/tables.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct } from "../../../federal-deduction/rounding.ts";
+import { scheduleITaxesGap } from "../../../midwest-claims.ts";
 import { amount, byStatus, CoverageError, earnedIncome, federalLines, number, rows, truncate } from "../../shared.ts";
 import type { CreditInput, CreditRegistry } from "../../types.ts";
 import { afterTaxPremiums, childResidence, dependents, lesserEarnings } from "./helpers.ts";
@@ -47,30 +48,39 @@ function eligibleMedical(input: CreditInput, params: Fields, agi: number) {
 
 function limitedInterestAndGifts(input: CreditInput, params: Fields, agi: number, interest: number, gifts: number) {
   const eligible = interest + gifts;
-  if (!eligible) return 0;
+  const federal = federalLines(input);
+  // Schedule 2 line 2 can include cents. Filed returns already supply the reported amount.
+  if (!eligible || federal.alternativeMinimumTax > 0) return eligible;
   const excess = agi - byStatus(params, "pease-agi-threshold", input.base.filingStatus);
   if (excess <= 0) return eligible;
+  const reduction = roundProduct(excess, number(params, "pease-excess-rate", "fraction"));
+  if (!reduction) return eligible;
+  const decimals = number(params, "pease-ratio-decimals", "count");
+  const retain = (kept: number) => roundProduct(interest, kept) + roundProduct(gifts, kept);
   // Taxes share in the reduction but never enter the credit. Federal SALT can be capped or absent.
   const paid = input.base.returnLines.itemizedIncomeOrSalesTax;
-  const federal = federalLines(input);
+  // Unless the cap bound, the elected Schedule A total is the whole payment including real property tax.
+  const itemized = input.elections.federal !== "standard";
+  const bound = input.jurisdictionInputs.wiScheduleITaxes;
   let taxes: number;
   if (paid !== undefined) {
     if (!Number.isFinite(paid) || paid < 0) throw new CoverageError("itemizedIncomeOrSalesTax", "Invalid tax payment");
     const property = input.quantities.tenure === "owner" ? housingPayment(input) : 0;
     taxes = property + Math.round(paid);
-  } else if (input.elections.federal !== "standard" && federal.allowedSalt < federal.additionalLines.saltCap) {
-    // When the cap did not bind, the elected Schedule A total already includes real property tax.
+  } else if (itemized && federal.allowedSalt < federal.additionalLines.saltCap) {
     taxes = Math.round(federal.allowedSalt);
+  } else if (bound === "minimum") {
+    const property = input.quantities.tenure === "owner" ? housingPayment(input) : 0;
+    taxes = Math.max(property, itemized ? Math.round(federal.allowedSalt) : 0);
+  } else if (bound === "unlimited") {
+    // The retained ratio approaches one but Worksheet C line 4 drops the remaining decimals.
+    return retain(1 - 10 ** -decimals);
   } else {
-    throw new CoverageError("itemizedIncomeOrSalesTax", "Wisconsin Schedule I needs uncapped income or sales tax paid");
+    throw new CoverageError(scheduleITaxesGap.path, scheduleITaxesGap.reason);
   }
   const affected = eligible + taxes;
-  const reduction = Math.min(
-    roundProduct(affected, number(params, "pease-maximum-rate", "fraction")),
-    roundProduct(excess, number(params, "pease-excess-rate", "fraction")),
-  );
-  const kept = truncate((affected - reduction) / affected, number(params, "pease-ratio-decimals", "count"));
-  return roundProduct(interest, kept) + roundProduct(gifts, kept);
+  const limited = Math.min(roundProduct(affected, number(params, "pease-maximum-rate", "fraction")), reduction);
+  return retain(truncate((affected - limited) / affected, decimals));
 }
 
 function separateHeat(input: CreditInput) {
