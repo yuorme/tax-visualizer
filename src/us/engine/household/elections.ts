@@ -80,6 +80,8 @@ export interface ScoredElection {
   federal: FederalReturnLines;
   estimatedStateLocalIncomeTaxPaid: EstimatedPayment["value"];
   score: number;
+  /** With unresolved care months, score is the highest winning total for this pension trial. */
+  careMinimum?: number;
   iowaLocalTax?: IowaLocalTax;
 }
 
@@ -880,13 +882,14 @@ function resolveCareMonths(
   }
   if (!common) return;
   recordMinimum?.(least);
-  if (initial.winner && sameElectionOutcome(initial.winner, common)) return initial.winner;
+  const range = inputs.jurisdictionInputs.localAssumptions ? { careMinimum: least } : {};
+  if (initial.winner && sameElectionOutcome(initial.winner, common)) return { ...initial.winner, ...range };
   // Report the higher total within tolerance, without presenting inferred pay or unsettled lines as filed.
   const additionalLines = { ...common.federal.additionalLines };
   delete additionalLines.careEarnedIncomeLimit;
   if (seen.size > 1) delete additionalLines.careExpenseBasis;
   if (tentative.size > 1) delete additionalLines.careTentativeCredit;
-  return { ...common, federal: { ...common.federal, additionalLines } };
+  return { ...common, ...range, federal: { ...common.federal, additionalLines } };
 }
 
 function resolveNdMarriageV3(

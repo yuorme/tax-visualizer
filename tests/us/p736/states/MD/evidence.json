@@ -193,18 +193,18 @@
       "estimate": {
         "estimated": true,
         "issue": 736,
-        "derivation": "Weight county and city benchmark dollars separately"
+        "derivation": "Weight each household’s net Form 502 county and city bills by residents separately"
       }
     },
     {
       "fields": ["default-county-income", "default-city-income"],
-      "file": "p4-sa-local-assumptions.txt",
-      "line": "75000 - 3400"
+      "file": "p4-sa-md-return.txt",
+      "line": "LOCAL EARNED INCOME CREDIT WORKSHEET (19B)"
     },
     {
       "fields": ["default-county-income", "default-city-income"],
       "file": "p4-sa-fix-md-complete-tables.txt",
-      "line": "68,400 68,450 1,892 1,847",
+      "line": "34,250 34,300 925",
       "estimate": {
         "estimated": true,
         "issue": 736,
@@ -1044,7 +1044,7 @@
       "review": "https://github.com/yuorme/tax-visualizer/pull/960#issuecomment-7795308386"
     }
   ],
-  "digest": "24e0a035ac1c2041f8e03ce92555b793c9687adc0aa81daf9497848068ffe86c",
+  "digest": "8a4d100a1e1779916e2bdc0d40a4f9066fbe4b0485971f5e7d819e879420c430",
   "probes": [
     {
       "id": "MD/single/owner",
