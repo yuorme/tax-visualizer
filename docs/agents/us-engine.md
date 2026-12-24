@@ -37,27 +37,23 @@ defines it (`data/us/`, `src/us/`, `tests/us/`, US source captures) or a US veri
 `docs/verification/<year>/us/`. Shared and Canadian pull requests, and any mix, keep the standard rules, including
 reviewer.md step 7's $2 test.
 
-Until #640, for US-only PRs, apply reachability only to incorrect results and gaps. Include page controls and links
-the page generates. Keep filed-line probes and all independent evidence, source, test and script requirements.
-Track unreachable cases in one issue per missing input or filed path and resolve them before exposure
-([M12](../retros/milestone-12-part-6.md)). Request changes only for blockers. Measure each dollar finding
-by the absolute difference in the signed annual total tax (USD) that it makes to a supported household in one
-jurisdiction and tax year ([definition and launch profiles](../SCOPE.md#us-launch-scope); married filing separately is
-not one). This replaces step 3's "data error always blocks" and step 7's $2 and any-amount tests. All other
-[reviewer](reviewer.md) checks still apply, including sources and estimate flags. Test the combined effect. Findings
-and common-case assumptions that each come to $15 or less but together move one household, jurisdiction and year by
-more than $15 count as one finding above $15. A dollar finding that cannot exceed $15 is minor; one that can is
-blocking if listed below, otherwise should-fix. List minor findings above $2 (including a disclosed common-case
-assumption that can exceed $2) separately in the verdict for the Minor Errors milestone; findings of $2 or less are
-rounding and are not filed.
+Request changes only for blocking findings. Measure each dollar finding by the absolute difference in the signed
+annual total tax (USD) that it makes to a supported household in one jurisdiction and tax year
+([definition and launch profiles](../SCOPE.md#us-launch-scope); married filing separately is not one). This replaces
+step 3's "data error always blocks" and step 7's $2 and any-amount tests. All other [reviewer](reviewer.md)
+checks still apply, including sources and estimate flags. Test the combined effect. Findings and
+common-case assumptions that each come to $15 or less but together move one household, jurisdiction and year by more
+than $15 count as one finding above $15. A dollar finding that cannot exceed $15 is minor; one that can is blocking
+if listed below, otherwise should-fix. List minor findings above $2 (including a disclosed common-case assumption
+that can exceed $2) separately in the verdict for the Minor Errors milestone; findings of $2 or less are rounding
+and are not filed.
 
 - A result off by more than $15 on a supported household, or a silent zero or unreported coverage gap whose
   missing fact can move that household's total yearly tax by more than $15 (step 7). A linked gap whose missing
   fact can move it by more than $15 remains acceptable in an interim review; a launch fixture with an incomplete
   result fails launch acceptance.
-- For pre-launch US-only PRs, this replaces step 7's suppressed-result rule. If all possible answers together change
-  annual tax by at most $15, assume and disclose the common case for launch profiles and the four households below.
-  Elsewhere an existing linked gap may remain.
+- A gap or incomplete result emitted for a missing fact whose possible values, singly and combined, differ by $15 or
+  less. The engine assumes the common case and the tooltip or notes disclose it; an unneeded gap blocks.
 - A wrong rule, rate, threshold or data value that can exceed $15 for a supported household (for example at a
   phase-out boundary); a smaller one is minor.
 - New engine behaviour missing the golden cases or targeted tests AGENTS.md requires, including coverage of
@@ -67,7 +63,7 @@ rounding and are not filed.
 - A script that misreports state used for decisions.
 
 A mutation survivor in a rule with the required coverage is a should-fix. If there are no blocking findings,
-approve and list should-fix findings for the follow-up issue. Omit tracked unreachable cases from both lists.
+approve and list should-fix findings for the follow-up issue. The separate minor list goes in its own issue.
 
 ## Editor inputs
 - A field that depends on another, such as a credit's qualifying share of a bill, clears with it on removal, moves and

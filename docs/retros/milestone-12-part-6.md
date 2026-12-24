@@ -2,7 +2,7 @@
 
 **Eighteen counted merges, and 50 of 51 jurisdictions published, up from 47.** Oregon (#1125), Wisconsin (#1130) and
 Ohio (#1148) were added. DC waits for a form question. The day's most useful work was a late check of ordinary
-households: it showed that "published" didn't mean usable. This retro proposes three rule changes.
+households: it showed that "published" didn't mean usable. The owner chose three process changes.
 
 The window starts after #1118 and ends at retro start, December 24 at 03:54 UTC. Count both #1138 and #1139
 despite their shared merge commit `43c763f3`. #1158 merged at 04:14:10 UTC and belongs to part 7.
@@ -58,12 +58,13 @@ Opus attribution is unknown and excluded.
   $980 sampled), missing NYC retiree tax (#1155), Pennsylvania care benefits (#1154) and a NJ exemption (#1152).
 - **Pennsylvania's reported $234 became $26 under the 2023 law.** Review of #1158 separately found $1,088.54
   too little tax, including $982 forgiveness and a $106.54 Philadelphia refund.
-- **Hidden inputs drove repeat work.** For #989 the two trials (#1135 and #1137) preceded #1142's statute-based
-  rebuild (`26a415fc`) and its replacement of estimates with withholding (`a2ede94f`). The dependent flag
-  also affected #1144. Filed-line probes still caught a possible $1,576 missed refund on #1146 for #1140.
-- **Removing gaps exposed errors.** #1128 round one called the zero-spread gap blocking. The fix introduced a
-  $45 error. An optional change on #1129 added $35. A $1,576 example put #1126 on hold. Its closure cited
-  80 newly completed returns wrong by more than $15, up to $1,350.
+- **Dispatching issues for inputs the page lacked cost time.** For #989 the two trials (#1135 and #1137) preceded
+  #1142's statute-based rebuild (`26a415fc`) and switch from estimates to withholding (`a2ede94f`). The dependent
+  flag also affected #1144. Filed-line probes still caught a possible $1,576 missed refund on #1146 for #1140.
+- **Review caught three regressions.** On #1128, round one called the needless gap blocking, so the current rule
+  required its removal. The fix introduced a $45 error. Only #1129's change was optional. It introduced a $35
+  error. #1126 exposed an existing error. A $1,576 example put it on hold. Its closure cited 80 newly completed
+  returns wrong by more than $15, up to $1,350.
 - **New Hampshire was parked.** The analysis had already found no source bounding 2026 town ratios within $15.
 - **Local quota estimates.** The handoff records a pause from about 00:50 to 03:05 PST, a cutoff during #1126 review
   at 12:26 until the 13:00 reset, and 99% usage at 15:54 before the 18:00 reset. The local draft estimates
@@ -78,11 +79,10 @@ individual job was `e2e-features-8` on #1150 at 9m56s. With serial merges, #1130
 
 ## Process changes
 
-1. Until #640, apply [US-only reachability](../agents/us-engine.md#pre-launch-us-until-640) only to incorrect
-   results and gaps. Track hidden cases once before exposure. Keep filed probes and all evidence, source, test
-   and script requirements. #989 took four versions, but #1140 shows why probes matter.
-2. Replace step 7's suppressed-result rule for those PRs. At a combined spread of at most $15, assume and disclose
-   the common case for launch profiles and the four households in rule 3. Elsewhere an existing linked gap may
-   remain. Limit US-only fix rounds to blockers given the $45 and $35 regressions.
-3. Before publication, run [the four #1153 households](../agents/us-engine.md#editor-inputs) with optional
-   answers blank. The baseline missed 37 totals in 204 runs.
+1. Until #640, limit US-only fix rounds to blockers and file other findings. The optional fix on #1129 added $35.
+2. Before publishing a state, try [the four plain households](../agents/us-engine.md#editor-inputs) using page
+   controls alone. Leave optional answers blank and list each blank that stops a total (#1153).
+3. Before filing or dispatching a US engine fix, check `src/us/ui` for a control or page-generated link that
+   supplies the inputs. If neither exists, link the fix to the form question issue and complete it before release.
+
+Owner vetoed both relaxations. Controls expose errors, needless gaps hide totals, and review caught all 3 regressions.

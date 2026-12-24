@@ -28,10 +28,12 @@ Dispatching:
   the same jurisdiction don't count), file a sweep tracking issue whose children follow the 1–3-jurisdiction cap (or one
   shared-code issue), and later batch briefs probe for it. Merge cross-cutting federal changes before dispatching state
   work that tests the same households, or stack on that pull request.
-- Before each dispatch, check the ready-for-agent issue's Blocked-by list and confirm every blocker other than a named
-  stack parent has merged or closed. Check the IDs in `~/.quota-router.toml` against the Codex model list.
-  Update the TOML when a newer numeric `gpt-<version>-sol` or `gpt-<version>-astra` slug exists for that family.
-  Select the model with `quota-router plan --role <role>` under [Usage limits](../../CLAUDE.md#usage-limits).
+- Check each ready-for-agent issue's Blocked-by list before dispatch. All but the stack parent must be merged or closed.
+  Before filing or dispatching a US engine fix, search `src/us/ui` for a page control or a page-generated link
+  that supplies the triggering inputs. If neither exists, defer the fix, link it to the issue for the form question
+  that would expose it and fix it before that control ships. Acceptance and review standards stay unchanged.
+  Update `~/.quota-router.toml` to the Codex list's newest numeric `gpt-<version>-sol` and `gpt-<version>-astra` IDs.
+  Run `quota-router plan --role <role>` per [Usage limits](../../CLAUDE.md#usage-limits).
   Give each arm of a paired review a fresh session and tell it not to read the other verdict.
 - Write each brief as a self-contained spec, pointing at the issue rather than pasting it: issue number, role file,
   owned files (with affected registries, fixtures and the expectations a fix reprices), tier, effort, base and
@@ -39,13 +41,11 @@ Dispatching:
   Link the [US engine checklist](us-engine.md) in every US engine coder brief. Give each review its own scratch
   directory outside the worktree. Take counts and ranges from the repo or issue ([M8](../retros/milestone-8.md)).
 - Reserve `rev-codex` for one Codex review here. Other sessions and concurrent reviews use temporary detached worktrees.
-- Review briefs are adversarial: diff, issue, sources and (delta review) prior findings, never the author's fix
-  narrative. Tell the reviewer to assume the change is wrong and find a counterexample to the relevant requirement
-  (for numbers, a household or input with a wrong result). Give paired and experiment reviewers identical briefs
-  except for one line per reviewer naming their model, effort and whether their verdict is required for merge.
-  In a prompt A/B, the prompt under test also differs. Word the shared execution advice to apply to every tool.
-  For example, tell each reviewer to run long commands so they cannot time out, read only their summaries, keep
-  scratch files outside the worktree and never edit tracked files.
+- Give reviewers the diff, issue, sources and prior findings for delta reviews. Omit the author's fix narrative.
+  Ask them to assume the change is wrong and find a counterexample, such as a household with a wrong result.
+  Paired and experiment briefs differ only in one line naming model, effort and whether merge requires the verdict,
+  plus the prompt under test in an A/B. Give tool-independent advice on avoiding timeouts, reading only summaries,
+  keeping scratch files outside the worktree and leaving tracked files untouched.
   Leave validation to the [CI rule in reviewer.md](reviewer.md) and omit `npm ci` and full `check:auto` instructions.
   Coders follow [coder.md](coder.md) for first-round and fix-round checks.
   Tag every arm of every paired review at dispatch ([tags](experimenter.md#reconcile-and-record)), under the open
@@ -69,12 +69,13 @@ Reading results:
   Keep the PR's validation path. Defer or drop unrelated Markdown nits. In the first fix brief require a separate
   merge of `origin/<base>` first if behind. In round two check conflict resolutions and intervening base changes to
   relied-on files, inputs or outputs, then diff from that merge or, without one, the last reviewed head.
-- **Pre-launch US (until #640).** For [US-only PRs](reviewer.md#pre-launch-us-until-640), include only blockers
-  in fix rounds. Merge when none remain. Before closing or downgrading for size, verify reachable inputs, missing
-  UI facts and combined annual impact in code. Track unreachable results and gaps once per missing input or filed
-  path, outside these lists. Group other should-fixes by PR and jurisdiction in one issue with a milestone.
-  File other minors above $2 once per PR in "19 · Minor Errors (backlog)" with the `backlog` label. Limit review to two
-  rounds. If a wrong value above $15 remains after round two, have it fixed and verify the delta.
+- **Pre-launch US (until #640).** For [US pull requests](reviewer.md#pre-launch-us-until-640), merge once no
+  blocking finding remains. Before closing or downgrading an issue for size, verify reachable inputs, missing
+  UI facts and combined annual impact in code. File should-fix findings in one follow-up issue per pull request and
+  jurisdiction, and assign it to a milestone. File the verdict's minor findings above $2 in one issue per pull
+  request, in milestone "19 · Minor Errors (backlog)" with the `backlog` label. Limit each pull request to two
+  review rounds. If a wrong value above $15 remains after round two, have it fixed and verify the delta.
+  Include only blockers in fix rounds; file other findings.
 - Stop fixing if a fix adds a blocking wrong result absent on `main` or a second fix fails on the same field.
   Rebuild the sound part as a smaller PR on `main` or get a [written design](../retros/milestone-12-part-5.md) first.
 - Plan `checker` (Astra low, Sol medium, Gemini Helium medium, never Claude Haiku) for delta checks and tests.
@@ -93,8 +94,7 @@ PR, blockers and user actions briefly. Use I#N and PR#N in reports and plain #N 
 
 ## Running agents
 
-When one issue needs another's unmerged work, branch from that branch (stacked), open the pull request against it
-(GitHub retargets it to `main` when the parent merges), and name the stack parent in "Blocked by". Start the child only
-once the parent's current head is approved. Hold it out of the merge queue (no `gh pr merge`, `--auto` or
-update-branch) until its parent has merged and the child targets `main`.
+Stack dependent work only after approval of the parent's current head. Branch from and target the parent,
+name it in "Blocked by" and wait for its merge and GitHub's retarget to `main` before queueing the child
+(no `gh pr merge`, `--auto` or update-branch while waiting).
 See [Splitting collection](data-collector.md#splitting-collection).
