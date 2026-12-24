@@ -94,7 +94,7 @@
     {
       "fields": ["state_gasoline"],
       "file": "p4-w-co-fuel-rates.txt",
-      "line": "2026 gasoline excise, bridge and tunnel impact, environmental response, PFAS and road-usage fees by effective date"
+      "line": "2026 gasoline excise, fuel impact reduction (0.6125¢, note 7), environmental response, PFAS and road-usage fees by effective date (bridge and tunnel impact fee applies to special fuel only, note 3)"
     },
     {
       "fields": ["state_gasoline"],
@@ -230,6 +230,21 @@
         "derivation": "Assume an approved $400,000 senior parcel with 40 school and 35 local mills. The $100,000 exemption reduces the base to $300,000.",
         "issue": 794
       }
+    },
+    {
+      "fields": ["default-federal-income", "default-state-income"],
+      "file": "p939-irs-p529-2017.txt",
+      "line": "IRS Pub. 529 (2017), p. 5, Occupational Taxes: flat-rate local occupational tax is a miscellaneous employee deduction, not a deduction for taxes elsewhere on the return"
+    },
+    {
+      "fields": ["default-federal-income", "default-state-income"],
+      "file": "p939-irs-p529.txt",
+      "line": "IRS Pub. 529 (Current), Deductions for Unreimbursed Employee Expenses: miscellaneous itemized deductions subject to the 2%-of-AGI limit are no longer deductible for ordinary employees"
+    },
+    {
+      "fields": ["state_income_tax", "default-state-income"],
+      "file": "p4-w-co-bluebook.txt",
+      "line": "2026 Colorado State Ballot Information Booklet (Blue Book), p. 34, current flat income tax rate of 4.4%"
     }
   ],
   "probes": [
@@ -243,5 +258,5 @@
       "signedUSD": 12571.9117
     }
   ],
-  "digest": "b823fe295489ad57cff954b4a03f7fdcfd97355ed83959c7badbe7d5e90df27d"
+  "digest": "a2e676685995c04c4b342d0e32efda84238ad8cf33e92e37d10055f986062023"
 }
