@@ -24,6 +24,12 @@ const filed = fields("filingUnit/neForm7203CertifiedChildIds filingUnit/maForm1/
 /** Lists of people that end with the person. */
 export const chosen = atHome("dcDisabilityClaimants dcScheduleH/eligibleClaimantIds");
 
+/** Answers that name one person. */
+export const choices = fields(`
+  filingUnit/defaultPremiumPayerId filingUnit/ohMedicalPremiums/longTermCareInsuredId
+  homeOverrides/dcScheduleH/claimantId
+`);
+
 export function personOf(field: Field) {
   const place = [...people, ...filed, ...chosen].find(start => field.startsWith(`${start}/`));
   return place && keysOf(field)[keysOf(place).length];

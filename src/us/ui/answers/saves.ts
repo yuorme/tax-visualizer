@@ -32,11 +32,7 @@ function linkPlaces({ filingUnit }: UsScenario) {
     ["tenure", "tenure"],
   ]);
   filingUnit.adults.forEach(({ id }, i) => {
-    for (const [name, key] of [
-      ["wages", "grossAnnualWages"],
-      ["age", "age"],
-      ["ssn", "eligibleSsn"],
-    ])
+    for (const [name, key] of Object.entries({ wages: "grossAnnualWages", age: "age", ssn: "eligibleSsn" }))
       places.set(`${name}-${i + 1}`, `filingUnit/adults/${at(id)}/${key}`);
   });
   filingUnit.dependents.forEach(({ id }, i) => {
@@ -85,12 +81,20 @@ export const snapshotSchema = z.object({
   assumed: z.array(z.string()),
   nextId: z.number().int(),
 });
-const openGroup = z.object({ text: z.record(z.string(), z.string()), touched: z.array(z.string()), error: z.string() });
+const openGroup = z.object({
+  text: z.record(z.string(), z.string()),
+  touched: z.array(z.string()),
+  /** Why the group doesn't count yet. Blank until the visitor leaves it. */
+  error: z.string(),
+});
 export const draftsSchema = z.object({
   revision: z.string(),
   nextId: z.number().int(),
   open: z.record(z.string(), openGroup),
 });
+export type Snapshot = z.infer<typeof snapshotSchema>;
+export type OpenGroup = z.infer<typeof openGroup>;
+export type Drafts = z.infer<typeof draftsSchema>;
 
 /** Damaged storage counts as nothing saved. */
 export function readJson<T>(text: string | null | undefined, schema: z.ZodType<T>): T | undefined {

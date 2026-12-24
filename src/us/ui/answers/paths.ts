@@ -25,14 +25,8 @@ export const isBox = (value: unknown): value is Box =>
   typeof value === "object" && value !== null && !Array.isArray(value);
 const idOf = (item: unknown) => (isBox(item) ? (item.id ?? item.personId) : item);
 
-interface Definition {
-  innerType?: z.core.$ZodType;
-  in?: z.core.$ZodType;
-  options?: z.core.$ZodType[];
-  shape?: Record<string, z.core.$ZodType>;
-  valueType?: z.core.$ZodType;
-  element?: z.core.$ZodType;
-}
+type Inner = Partial<Record<"innerType" | "in" | "valueType" | "element", z.core.$ZodType>>;
+type Definition = Inner & { options?: z.core.$ZodType[]; shape?: Record<string, z.core.$ZodType> };
 const definition = (schema: z.core.$ZodType) => schema._zod.def as Definition;
 
 function plain(schema: z.core.$ZodType): z.core.$ZodType[] {
