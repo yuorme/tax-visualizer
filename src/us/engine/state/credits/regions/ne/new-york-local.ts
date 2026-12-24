@@ -9,7 +9,7 @@ import { nyTable, schoolReduction } from "../../../ny-tables.ts";
 import { combineEvidence } from "../../evidence.ts";
 import { CoverageError, claimedDependents, federalLines, group, number, upperRow } from "../../shared.ts";
 import type { CreditInput } from "../../types.ts";
-import { wageLocalTax } from "../local.ts";
+import { defaultLocal, wageLocalTax } from "../local.ts";
 
 const nycCare = "nyc-dependent-care-inventory";
 
@@ -95,7 +95,7 @@ function cityBill(input: CreditInput, params: Fields, care: number) {
 export function newYorkLocal(
   input: CreditInput,
   credits: readonly AppliedCredit[],
-): Pick<StateIncomeTax, "returnLines" | "localSupplement" | "localAssumptions"> | undefined {
+): Pick<StateIncomeTax, "returnLines" | "localSupplement"> | undefined {
   const { base, data, jurisdictionInputs: facts, filingUnit } = input;
   const city = facts.cityEffectivePercentOfGross;
   if (city.status !== "available" || city.origin !== "Default") return;
@@ -155,9 +155,13 @@ export function newYorkLocal(
         evidence: combineEvidence([rule.evidence, total.evidence]),
       },
     }),
-    localAssumptions: {
-      "city-income":
-        "The percentage is a benchmark. We calculate New York City’s tax and credits and Yonkers’ surcharge on your New York income, then weight each by its share of New York residents. Excess credits give a separate refund in the total. The NYC child care credit is counted separately in state credits, without population weighting.",
-    },
+  };
+}
+
+export function newYorkLocalAssumptions(facts: CreditInput["jurisdictionInputs"]) {
+  if (!defaultLocal(facts.cityEffectivePercentOfGross)) return;
+  return {
+    "city-income":
+      "We weight New York City tax after credits and the Yonkers surcharge by each city’s share of state residents. Any NYC refund reduces your total separately. We count the full NYC child care credit (IT-216) in state credits.",
   };
 }

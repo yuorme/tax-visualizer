@@ -1,0 +1,25 @@
+Title: Kentucky · Shelbyville revenue sharing agreement
+URL: https://shelbycounty.ky.gov/fiscal-court/Ordinances/Ordinance%20No.%2003-3-02%20-%20ILA%20Establishing%20Business%20License%20Tax%20Revenue%20Sharing.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 88555b37c7c29d7d61fe4c95ac68f45555286c53a7867bbda121b5b96c20e972
+Publication date modified: 2020-06-25
+PDF pages: 2-3,5-6 of 8
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 8 ---
+
+
+
+--- PDF page 3 of 8 ---
+
+
+
+--- PDF page 5 of 8 ---
+
+
+
+--- PDF page 6 of 8 ---
+
+Reading of the scanned source, pages 2-3,5-6.
+The city levy dates from April 17, 1986 and the county levy from March 22, 1990. Section 1 gives Shelbyville payers a full credit against the county fee within current and future city boundaries. Section 13 sets a ten-year initial term beginning July 1, 2019.

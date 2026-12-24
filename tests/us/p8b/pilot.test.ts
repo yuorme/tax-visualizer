@@ -178,11 +178,11 @@ for (const household of households) {
     assert.equal(ny.tax.eligibleForRanking, false);
     assert.equal(ny.tax.netYearlyTax, null);
     const { netYearlyTax, lines } = household.expected["US-NY"];
-    // Without a New York return the withheld column still shows the $75,000 percentage of gross wages (p1180.md).
-    const benchmark = household.id === "tx-renting-family" ? 1318.1762042989415 - lines["city-income"] : 0;
+    // Only the owner's entered percentage is known without a New York return.
+    const unpriced = household.id === "tx-renting-family" ? lines["city-income"] : 0;
     near(
       ny.tax.knownTaxSubtotal,
-      netYearlyTax - lines["federal-income"] - lines["state-income"] + benchmark,
+      netYearlyTax - lines["federal-income"] - lines["state-income"] - unpriced,
       "known NY subtotal",
     );
   });

@@ -1,0 +1,17 @@
+Title: Kentucky · Grant ordinance occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/240-1332.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: ba3bd306dba605b92aca64efd113726cf72b6a5947289d8c50f240363dd0b7d4
+Publication date modified: 2026-05-07
+PDF pages: 1,4 of 10
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 10 ---
+
+
+
+--- PDF page 4 of 10 ---
+
+Reading of the scanned source, pages 1,4.
+Ordinance 0006-2026-0298 decreases 2.5% to 2% from July 1, 2026 on compensation for work in the county.

@@ -1,0 +1,14 @@
+Title: Montgomery County occupational license tax p. 7
+URL: https://web.sos.ky.gov/occupationaltaxes/120-1346.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 2ea0cc2c935f43bf25274b199b7fede31f28da6c6ccca06d872510010f117bac
+Publication date modified: 2024-01-21
+PDF pages: 7 of 18
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 7 of 18 ---
+
+Supplemental reading of the scanned page, original hash above.
+The first $10,000 of wages is exempt for workers aged 65 or older on January 1.
+Section 3(3) credits fees paid to Camargo and Jeffersonville. Mount Sterling is outside that credit.

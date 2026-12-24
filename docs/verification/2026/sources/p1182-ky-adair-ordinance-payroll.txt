@@ -1,0 +1,13 @@
+Title: Kentucky · Adair ordinance occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/239-1309.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 0bddd181cad59a7cf85b90181036cc0dcdbf87d02569a2f0d83eccc2b7b40a98
+Publication date modified: 2025-11-07
+PDF pages: 3 of 10
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 10 ---
+
+Reading of the scanned source, pages 3.
+The wage levy of 0.5% for services in the county takes effect January 1, 2026.

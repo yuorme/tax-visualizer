@@ -49,7 +49,16 @@ function retirementAnswers(unit: FilingUnit, inputs: JurisdictionInputs, pension
       if (federal) open.add("disabilityLine1h");
       if (payroll && !federal) open.add("disabilityPayrollExempt");
     }
-    return { a, unclassified, nonexempt, state: unclassified || timing || line5 || overlap, earned, federal, payroll };
+    return {
+      a,
+      line5,
+      unclassified,
+      nonexempt,
+      state: unclassified || timing || line5 || overlap,
+      earned,
+      federal,
+      payroll,
+    };
   });
   return { open, recipients };
 }
@@ -137,6 +146,7 @@ export function priceNyRetirement(
   federal: FederalData,
   inputs: JurisdictionInputs,
   workers: readonly WorkerWageBases[],
+  payrollResolved: () => boolean,
   price: (variant: UsScenario, facts: JurisdictionInputs, workers: readonly WorkerWageBases[]) => Result,
 ): Covered<Result> | undefined {
   const unit = scenario.filingUnit;
@@ -165,6 +175,21 @@ export function priceNyRetirement(
   const { open, recipients } = answers.value;
   if (gross) open.add("annualPropertyBill");
   if (!open.size) return;
+  // “No” does not specify how much sick pay was taxable. Keep the federal
+  // coverage check even when blank line 5 would trigger a New York comparison.
+  if (
+    recipients.some(({ a, line5 }) => line5 && a.disabilityLine1h && a.disabilityPayrollExempt === false) &&
+    !payrollResolved()
+  )
+    return {
+      status: "incomplete",
+      gaps: [
+        {
+          path: "disabilityPayrollExempt",
+          reason: "The amount of disability pay subject to payroll taxes is missing (#696).",
+        },
+      ],
+    };
   const state = recipients.some(r => r.state);
   const facts: JurisdictionInputs = {
     ...inputs,

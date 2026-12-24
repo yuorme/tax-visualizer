@@ -1,0 +1,13 @@
+Title: Jackson occupational license tax 2024 amendment to §3(1)
+URL: https://kypublicnotice.com/KYLegals/2024/79402-2024-09-25_1001.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 22b8b05d8a9dd253d18d903cbdbfdc41121eaba5a480f955c70478f1f4bb59c2
+Publication date modified: 2024-09-25
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1, city amendment only ---
+
+Supplemental reading of the scanned page, original hash above.
+Jackson 2024 amendment, adopted September 19. Section 3(1) replaces the struck 2% with 1.5% from January 1, 2025. The public notice does not replace the employee FICA limit.

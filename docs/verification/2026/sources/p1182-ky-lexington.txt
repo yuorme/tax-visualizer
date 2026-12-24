@@ -1,0 +1,13 @@
+Title: Fayette County occupational license tax §13-6(b)
+URL: https://files.amlegal.com/pdffiles/LexingtonKY/080-2024.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 7ee4aabdbb7f8155ae240fa436bfc461bce57a4da5d7ca9e2692300caee70259
+Publication date modified: 2024-07-10
+PDF pages: 4 of 5
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 5 ---
+
+Supplemental reading of the scanned page, original hash above.
+Section 7, amending §13-6(b), exempts the first $3,000 of compensation at age 65.

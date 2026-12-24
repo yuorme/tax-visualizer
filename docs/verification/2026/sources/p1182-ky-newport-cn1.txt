@@ -1,0 +1,60 @@
+Title: City of Newport CN-1 Quarterly Payroll Tax Return
+URL: https://www.newportky.gov/DocumentCenter/View/609/CN-1-Quarterly-Payroll
+Fetched: 2026-12-24
+SHA-256 of the original: c49244f38c28b727b81e7b79a8132bf1279741f8b27800bb3ac2e05b2e545a88
+Publication date modified: 2026-12-11
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+CN-1 EMPLOYER/INDIVIDUAL
+RETURN OF LICENSE FEE DUE
+UNDER ORDINANCE 849 AS
+AMENDED BY ORD. 0-74-9
+Name: ________________________
+Addr: ________________________
+Addr2 ________________________
+City,State,Zip _____________________________
+TAX ID:___________________
+1. Total Salaries, Wages,
+Commissions, Tips and
+Other Compensation $__________________
+2. Less Compensation
+Exempt from Taxation** $__________________
+3. Taxable Earnings
+(Line 1 Minus Line 2) $__________________
+4. Fee Due (Line 3x2.5%) $__________________
+5. Less Credits or
+Overpayments $__________________
+6. Net Taxes Due on or
+Before Due Date
+(Line 4 Minus Line 5) $__________________
+7. Interest – 1% per month
+After Due Date $__________________
+8. Penalty – 10% of
+Amount Due (Minimum
+Of $5.00) $__________________
+9. TOTAL FEE, PENALTY
+AND INTEREST $__________________
+**If there is an amount on Line 2, either attach a supporting schedule to include name, S. S. #, total
+salary and total salary exempt or use CN-8 and CN-10. The FICA limit is the maximum earnings subject
+to the fee: www.ssa.gov Forms are located at www.NewportKy.gov and questions should be sent to
+Payroll@NewportKY.gov
+I hereby certify that this information is true and correct:
+Name __________________________________ Title ______________________________ Date ___________
+F FOR QUARTER
+ENDED
+DUE ON OR
+B BEFORE
+12/31/2026 01/31/2027
+OCCUPATIONAL ACCOUNT NUMBER
+________________
+Number of Employees ____________
+Return Address:
+CITY OF NEWPORT
+PO Box 711090, Newport, KY 41071
+CN-15 Payroll Annual Reconciliation and
+CN-14 Return of Tip Income are due
+every year by February 28th.

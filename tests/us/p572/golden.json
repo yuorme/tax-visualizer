@@ -4,8 +4,8 @@
     { "selfSupport": false, "kids": 1050, "state": -1421, "yearly": -4159.28 }
   ],
   "kentucky": [
-    { "selfSupport": true, "familyCredit": 175, "state": 407, "yearly": 2659.13 },
-    { "selfSupport": false, "familyCredit": 582, "state": 0, "yearly": 2252.13 }
+    { "selfSupport": true, "familyCredit": 175, "state": 407, "yearly": 2652.92 },
+    { "selfSupport": false, "familyCredit": 582, "state": 0, "yearly": 2245.92 }
   ],
   "newYork": [
     { "selfSupport": true, "empire": 0, "state": 3931, "yearly": 21261.45 },

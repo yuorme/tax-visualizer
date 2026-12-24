@@ -219,8 +219,9 @@ export function filedWorksheet(
     check("or-kids", award("or-kids-credit", refunds));
     check("or-wfhdc", award("or-working-family-dependent-care", refunds));
     check("or-federal-subtraction", stateReturn.bases[0]?.federalTaxSubtraction ?? NaN);
-    const local = cell(`${prefix}county-income`) + cell(`${prefix}city-income`);
-    check(`${prefix}state-payment`, estimatedStateLocalIncomeTaxPaid.value - local, 0.01);
+    const localPaid = incomeTax.value.preliminaryLocalPayment ?? NaN;
+    if (prefix && profile.endsWith("-high-itemizing")) check("default-local-payment", localPaid, 0.0001);
+    check(`${prefix}state-payment`, estimatedStateLocalIncomeTaxPaid.value - localPaid, 0.01);
   }
   if (state === "VA") {
     check("va-refundable-eitc", award("va-low-income-credit-election:refundable", refunds));

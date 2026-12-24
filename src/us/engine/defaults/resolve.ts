@@ -34,6 +34,8 @@ import { materialSalesRange, priceSalesCells } from "../household/sales-table.ts
 import { resolveSeniorProperty, seniorHouseholdProgram } from "../household/senior-property.ts";
 import { resolveIndianaCountyTax } from "../state/base/regions/mw/indiana.ts";
 import { njOwnerCap } from "../state/credits/regions/ne/new-jersey.ts";
+import { newYorkLocalAssumptions } from "../state/credits/regions/ne/new-york-local.ts";
+import { marylandLocalAssumptions } from "../state/credits/regions/sa/maryland-local.ts";
 import { dcBillReason, needsDcNetBill } from "../state/dc/property.ts";
 import { neLaunchPtcPayment, unknownPtcPayment } from "../state/ne/ptc.ts";
 import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
@@ -792,8 +794,13 @@ export const resolveJurisdictionInputs: JurisdictionInputsResolver = ({ scenario
   }
   const inCountyTax = resolveIndianaCountyTax(scenario, quantities, inputs, data);
   const miCityTax = michiganCityTax({ scenario, data, quantities, inputs });
+  const localAssumptions =
+    data.jurisdiction === "US-NY"
+      ? newYorkLocalAssumptions(inputs)
+      : data.jurisdiction === "US-MD" && marylandLocalAssumptions(inputs);
   return {
     ...inputs,
+    ...(localAssumptions && { localAssumptions }),
     ...(inCountyTax && { inCountyTax }),
     ...(miCityTax && { miCityTax }),
   };

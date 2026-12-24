@@ -210,8 +210,8 @@ export const reviewedCaptures: Readonly<Record<string, { digest: string; review:
     review: "https://github.com/yuorme/tax-visualizer/pull/1011#issuecomment-7847979862",
   },
   KY: {
-    digest: "fb12fdb56c50ae3e98bfe957da73da85db9da5ba6e74a0d2bd5dfe60bbef216b",
-    review: "https://github.com/yuorme/tax-visualizer/pull/1001#issuecomment-7835776265",
+    digest: "e148e40f60fdcd3a93f75d9349044573908ce45c5ee35059be4feb61ce90540a",
+    review: "https://github.com/yuorme/tax-visualizer/pull/1188#issuecomment-8046561391",
   },
   LA: {
     digest: "ead256e7e561b720eee580d0885212f60ca91b136e2ae8ac2f1720c7254f93dc",
@@ -222,9 +222,9 @@ export const reviewedCaptures: Readonly<Record<string, { digest: string; review:
     review: "https://github.com/yuorme/tax-visualizer/pull/950#issuecomment-7793638955",
   },
   MD: {
-    digest: "24e0a035ac1c2041f8e03ce92555b793c9687adc0aa81daf9497848068ffe86c",
-    // Second independent acceptance https://github.com/yuorme/tax-visualizer/pull/1168#issuecomment-8040309559
-    review: "https://github.com/yuorme/tax-visualizer/pull/1168#issuecomment-8040133010",
+    digest: "8a4d100a1e1779916e2bdc0d40a4f9066fbe4b0485971f5e7d819e879420c430",
+    // Second independent acceptance https://github.com/yuorme/tax-visualizer/pull/1186#issuecomment-8043353449
+    review: "https://github.com/yuorme/tax-visualizer/pull/1186#issuecomment-8043076941",
   },
   ME: {
     digest: "3acc3c741342e68736d53fb88ecb55e3eb22defd509043c89ee133fa9213b9e4",
@@ -263,8 +263,8 @@ export const reviewedCaptures: Readonly<Record<string, { digest: string; review:
     review: "https://github.com/yuorme/tax-visualizer/issues/736#issuecomment-7937388139",
   },
   NY: {
-    digest: "cec7907ed69b9d0e7ca5d2cce88552aca68b92ed72f4a686f5a0fda91633e6c7",
-    review: "https://github.com/yuorme/tax-visualizer/pull/1009#issuecomment-7839368286",
+    digest: "4df03fa26a6705b2fd49cd12ac648a65bc517a9e23c0efce0c2144f705572ef0",
+    review: "https://github.com/yuorme/tax-visualizer/pull/1191#issuecomment-8047002652",
   },
   OH: {
     digest: "942fc87b0fe4ddeef3e99a529d5ebadcc5951753de91ca3b4a36fe4f3456ad3b",
@@ -275,8 +275,8 @@ export const reviewedCaptures: Readonly<Record<string, { digest: string; review:
     review: "https://github.com/yuorme/tax-visualizer/pull/1089#issuecomment-7933290333",
   },
   OR: {
-    digest: "9b670721c90dd76cc7c29794e4bef6ecf4b5ab101e25a770a15a1b8b39b8ea67",
-    review: "https://github.com/yuorme/tax-visualizer/pull/1125#issuecomment-8008955008",
+    digest: "8f5acc71c8025a9a0105292dd26dab90a202288c7f047cf37533a9de515863e5",
+    review: "https://github.com/yuorme/tax-visualizer/pull/1187#issuecomment-8047610326",
   },
   PA: {
     digest: "037febfb553b58bf0ea8d26efb873cd8890d24ccc1268cc8712038287ad3e108",
@@ -308,7 +308,7 @@ export const reviewedCaptures: Readonly<Record<string, { digest: string; review:
   },
 };
 // The 870 original worksheet rows already have independent regional reproduction tests.
-export const originalHandDigest = "7cdffdd0d2cee05f932b4baade97357b6ecf87ce8226a78ecdd2ff288e709171";
+export const originalHandDigest = "1c65852d6592bea8b5fa99fd33324b8f89a3e19796d5595bd3afa5dc5a70e0fe";
 
 export const statesDir = path.resolve(import.meta.dirname, "../../../tests/us/p736/states");
 const text = z.string().trim().min(1);

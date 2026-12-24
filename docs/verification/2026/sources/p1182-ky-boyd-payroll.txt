@@ -1,0 +1,13 @@
+Title: Kentucky · Boyd occupational tax
+URL: https://boydcountyky.gov/DocumentCenter/View/207/Quarterly-Return-001-ot-PDF#page=1
+Fetched: 2026-12-24
+SHA-256 of the original: dfa809c286d95a0862726fb3a408d8d8522ebe4a72a3cc75e85bfc494be2281d
+Publication date modified: 2020-05-07
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Reading of the scanned source, pages 1.
+Quarterly return 001-OT states 1.00% and reconciles payroll with tax withheld.

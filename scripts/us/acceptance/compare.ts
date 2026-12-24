@@ -914,7 +914,7 @@ function score(sample: Case, tables: Captures, evidence: Evidence, control: bool
     // A NY itemizer deducts the city tax of the preliminary return, which can differ from the final
     // charge (#1180). Nothing may move between it and the state payment, which the aligned view fixes.
     const alignedPayment = sample.input.incomeTaxPayment;
-    const preliminary = state === "NY";
+    const orPreliminary = state === "OR" && Boolean(sheet["default-local-payment"]);
     const validPreliminary =
       home.incomeTax.status === "complete" &&
       sample.input.localPayment === 0 &&
@@ -923,9 +923,11 @@ function score(sample: Case, tables: Captures, evidence: Evidence, control: bool
       Math.abs(home.incomeTax.value.estimatedStateLocalIncomeTaxPaid.value - payment) < 0.0001;
     const validSplit = split
       ? Math.abs(units(local) - units(paid) - units(fee)) <= 1
-      : preliminary
+      : state === "NY"
         ? validPreliminary
-        : paid === Math.min(local, payment);
+        : orPreliminary
+          ? paid >= local
+          : paid === Math.min(local, payment);
     assert.ok(amounts.every(n => n >= 0) && validSplit, `invalid payment split ${id}`);
     if (split || supplement.statewideDigest) {
       const payload = [sample.digest, ...amounts.map(n => n.toFixed(4))].join("|");
@@ -949,7 +951,7 @@ function score(sample: Case, tables: Captures, evidence: Evidence, control: bool
     };
     checkCharges(supplement);
     const refund = value(sheet, "default-local-refund");
-    let localPayment = preliminary ? paid : local;
+    let localPayment = state === "NY" ? paid : local;
     if (split) {
       // The aligned PA locality has no local tax. Its state payment (including any
       // deductible employee contribution) is unchanged on the statewide return.
@@ -961,6 +963,10 @@ function score(sample: Case, tables: Captures, evidence: Evidence, control: bool
       assert.ok(home.incomeTax.status === "complete", `missing default ${id}`);
       localPayment = home.incomeTax.value.estimatedStateLocalIncomeTaxPaid.value - statePayment;
       assert.ok(Math.abs(localPayment - paid) < 0.0001, `${id} PA local payment`);
+    } else if (state === "OR") {
+      assert.ok(home.incomeTax.status === "complete", `missing default ${id}`);
+      localPayment = home.incomeTax.value.preliminaryLocalPayment ?? NaN;
+      assert.ok(Math.abs(localPayment - paid) < 0.0001, `${id} OR local payment`);
     }
     const input = { ...sample.input, county: null, localPayment, incomeTaxPayment: payment };
     const entry = { ...sample, input, result: home };

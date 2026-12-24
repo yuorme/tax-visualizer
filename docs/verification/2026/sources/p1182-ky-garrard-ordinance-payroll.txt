@@ -1,0 +1,13 @@
+Title: Kentucky · Garrard ordinance occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/67-193.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 742ee888edd573e2837a54c63abba73e0da97090af5aebc0a533cff2c4c854b8
+Publication date modified: 2016-09-30
+PDF pages: 5 of 20
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 20 ---
+
+Reading of the scanned source, pages 5.
+The wage provision reaches work in the county. The older percentage is superseded by the 2026 survey.

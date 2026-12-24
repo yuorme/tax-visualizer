@@ -1551,6 +1551,12 @@
         "single-high-itemizing/owner",
         "single-high-itemizing/renter"
       ],
+      "default-local-payment": [
+        "mfj-high-itemizing/owner",
+        "mfj-high-itemizing/renter",
+        "single-high-itemizing/owner",
+        "single-high-itemizing/renter"
+      ],
       "edit-charitable-gifts": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
       "edit-city-rate": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],
       "edit-county-rate": ["mfj-two-children/owner", "mfj-two-children/renter", "single/owner", "single/renter"],

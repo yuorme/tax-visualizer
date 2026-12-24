@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import tables from "../../../data/us/2026/ny-pension-tables.json" with { type: "json" };
+import { calculateFederalPayroll } from "../../../src/us/engine/federal/payroll.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { nyInterior } from "../../../src/us/engine/state/ny-tables.ts";
 import { child, household, year } from "../p414-midwest/production.ts";
@@ -165,7 +166,7 @@ test("Omitted disability answers include taxable pay and the interior minimum fo
   }
 });
 
-test("Explicit zero, line 1h and payroll answers stay fixed, even when line 5 is blank", () => {
+test("Explicit zero and line 1h stay fixed, but payroll No leaves the taxable portion open", () => {
   const s = omitted(50000, 1, 300);
   const [a, b] = s.filingUnit.adults;
   b.nyDisabilityLine5 = 0;
@@ -188,9 +189,69 @@ test("Explicit zero, line 1h and payroll answers stay fixed, even when line 5 is
   const exempt = tax(s).netYearlyTax;
   assert.ok(exempt !== null);
   b.disabilityPayrollExempt = false;
-  const taxable = tax(s).netYearlyTax;
-  assert.ok(taxable !== null);
-  assert.equal(Number((taxable - exempt).toFixed(2)), 22.95);
+  assert.match(gaps(tax(s)), /amount of disability pay subject to payroll taxes/);
+  // The two possible payroll treatments still differ by $22.95.
+  assert.equal(Number(payrollIncrease(s, 1, 300).toFixed(2)), 22.95);
+});
+
+// Change only the FICA bases. Federal line 1h is already in pension income.
+function payrollIncrease(s: ReturnType<typeof household>, index: number, amount: number) {
+  const { workers } = calculateHousehold(s, data).quantities;
+  assert.ok(workers.status === "complete");
+  const payroll = (pay: number) =>
+    calculateFederalPayroll({
+      filingUnit: s.filingUnit,
+      workers: workers.value.map((w, i) =>
+        i === index
+          ? { ...w, socialSecurityWages: w.socialSecurityWages + pay, medicareWages: w.medicareWages + pay }
+          : w,
+      ),
+      data: data.federal,
+    }).reduce((sum, line) => sum + (line.amount ?? Number.NaN), 0);
+  return payroll(amount) - payroll(0);
+}
+
+test("Payroll No and blank IT-221 line 5 leave the amount subject to payroll taxes unknown", () => {
+  const s = household("US-NY", { wages: [61420], adultAge: 52 });
+  const [a] = s.filingUnit.adults;
+  Object.assign(a, {
+    annualQualifyingPension: 1200,
+    nyPension: "ineligible",
+    nyDisabilityPay: 1200,
+    disabilityLine1h: 1200,
+    disabilityPayrollExempt: true,
+  });
+  const base = tax(s).netYearlyTax;
+  assert.ok(base !== null);
+  assert.equal(base.toFixed(2), "13897.36");
+  a.disabilityPayrollExempt = false;
+  for (const [pay, total] of [
+    [600, "13943.26"],
+    [1200, "13989.16"],
+  ] as const)
+    assert.equal((base + payrollIncrease(s, 0, pay)).toFixed(2), total);
+  const missing = tax(s);
+  assert.match(gaps(missing), /disabilityPayrollExempt.*amount of disability pay subject to payroll taxes/);
+  assert.equal(missing.netYearlyTax, null);
+  assert.equal(missing.eligibleForRanking, false);
+  assert.equal(missing.knownTaxSubtotal.toFixed(2), "4995.16");
+  const city = missing.lines.find(line => line.id === "city-income");
+  assert.equal(city?.householdLocal, true);
+  assert.equal(city?.status, "missing");
+  assert.equal(city?.amount, undefined);
+  for (const percent of [0, 1]) {
+    const entered = tax({ ...s, homeOverrides: { home: "US-NY", year: 2026, cityEffectivePercentOfGross: percent } });
+    const bill = entered.lines.find(line => line.id === "city-income");
+    assert.equal(entered.status, "incomplete");
+    assert.equal(bill?.householdLocal, undefined);
+    assert.equal(bill?.amount?.toFixed(2), percent ? "614.20" : "0.00");
+    assert.equal(entered.knownTaxSubtotal.toFixed(2), percent ? "5609.36" : "4995.16");
+  }
+  a.nyDisabilityLine5 = 0;
+  assert.match(gaps(tax(s)), /disabilityPayrollExempt/);
+  delete a.nyDisabilityLine5;
+  a.disabilityLine1h = 100;
+  assert.equal(tax(s).status, "complete");
 });
 
 test("ACTC spreads of $14.85, $15 and $15.15 when timing is settled", () => {

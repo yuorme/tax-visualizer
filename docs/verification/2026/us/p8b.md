@@ -416,8 +416,9 @@ $4,000 family cost in each state. [Draft IRS tax table][pilot-1040] · [2026 fed
 
 The renter pays zero direct property tax and drives zero miles. The original NY pilot lacks IT-214 refundability
 for the owner and the IT-213 numeric child-age bound for the family. Separate tests use those original records and
-require the specific gap, a null yearly total and exclusion from ranking. Sales, payroll, property, local and fuel
-still contribute to known subtotals of $14,955.92 and $10,504.66. [P6c credit data provenance][p6c]
+require the specific gap, a null yearly total and exclusion from ranking. The owner’s entered city rate
+keeps the known subtotal at $14,955.92. The family’s city bill needs the missing return. The subtotal is
+$7,650 + $449.28 + $62.40 + $1,024.80 = $9,186.48. [P6c credit data provenance][p6c]
 
 **Both parents after a Form 8332 release.** Use the same joint income and spending for each parent's return.
 The release transfers the federal dependent claim and CTC to the noncustodial parent. NY's $1,000 dependent

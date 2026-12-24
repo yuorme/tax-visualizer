@@ -79,7 +79,11 @@ export interface ScoredElection {
   stateTaxes: readonly StateIncomeTax[];
   federal: FederalReturnLines;
   estimatedStateLocalIncomeTaxPaid: EstimatedPayment["value"];
+  /** Oregon Schedule OR-A line 5 input before the sales-tax election. */
+  preliminaryLocalPayment?: number;
   score: number;
+  /** With unresolved care months, score is the highest winning total for this pension trial. */
+  careMinimum?: number;
   iowaLocalTax?: IowaLocalTax;
 }
 
@@ -454,6 +458,7 @@ function priceRoute(
 ): Covered<{
   federal: FederalReturnLines;
   payment: EstimatedPayment;
+  localPayment: number;
   preliminaryStateTax: number;
 }> {
   const { federalData, scenario, eligibleGeneralSalesTax } = inputs;
@@ -467,15 +472,15 @@ function priceRoute(
   const preliminaryStateTax = preliminary.value.reduce((sum, unit) => sum + unit.netIncomeTax, 0);
   const statePayment =
     first.data.jurisdiction === "US-AR" ? arkansasNetPayment(preliminary.value) : beforeRefunds(preliminary.value);
+  const lines = preliminary.value[0].returnLines;
+  const localPayment =
+    lines.nyCityPayment === undefined
+      ? localTotal(preliminary.value, inputs.deductibleLocalTax)
+      : lines.countyIncomeTax + lines.nyCityPayment;
   const incomeTaxPaid =
     indianaIncomeTaxPayment(inputs.jurisdictionInputs, inputs.workers, statePayment) ??
     inputs.iowaLocal?.(statePayment).payment ??
-    decimalSum(
-      statePayment,
-      preliminary.value[0].returnLines.nyCityPayment === undefined
-        ? localTotal(preliminary.value, inputs.deductibleLocalTax)
-        : preliminary.value[0].returnLines.countyIncomeTax + preliminary.value[0].returnLines.nyCityPayment,
-    );
+    decimalSum(statePayment, localPayment);
   const payment = estimatedPayment(inputs, first, incomeTaxPaid);
   if (payment.status === "incomplete") return payment;
   const federal = calculateFederal(
@@ -501,7 +506,7 @@ function priceRoute(
     inputs.nontaxableBenefitBound,
   );
   return federal.status === "complete"
-    ? { status: "complete", value: { federal: federal.value, payment, preliminaryStateTax } }
+    ? { status: "complete", value: { federal: federal.value, payment, localPayment, preliminaryStateTax } }
     : federal;
 }
 
@@ -560,7 +565,8 @@ function* finishRoute(
       {
         federalData,
         itemizedIncomeOrSalesTax,
-        localIncomeTaxPaid: inputs.deductibleLocalTax,
+        // OR-A line 5 takes the same local income tax paid as Schedule A line 5a (unless sales tax is elected).
+        localIncomeTaxPaid: first.data.jurisdiction === "US-OR" ? priced.value.localPayment : inputs.deductibleLocalTax,
         mississippiNewbornFullYear: inputs.mississippiNewbornFullYear,
         applyStateRepayment: inputs.applyStateRepayment,
       },
@@ -606,6 +612,7 @@ function* finishRoute(
         stateTaxes: taxes.value,
         federal,
         estimatedStateLocalIncomeTaxPaid: payment.value,
+        ...(first.data.jurisdiction === "US-OR" && { preliminaryLocalPayment: priced.value.localPayment }),
         ...(iowaLocalTax && { iowaLocalTax }),
         score: decimalSum(federal.netIncomeTax, stateNet, localTax, -(taxes.value[0].localSupplement?.amount ?? 0)),
       },
@@ -885,13 +892,14 @@ function resolveCareMonths(
   }
   if (!common) return;
   recordMinimum?.(least);
-  if (initial.winner && sameElectionOutcome(initial.winner, common)) return initial.winner;
+  const range = inputs.jurisdictionInputs.localAssumptions ? { careMinimum: least } : {};
+  if (initial.winner && sameElectionOutcome(initial.winner, common)) return { ...initial.winner, ...range };
   // Report the higher total within tolerance, without presenting inferred pay or unsettled lines as filed.
   const additionalLines = { ...common.federal.additionalLines };
   delete additionalLines.careEarnedIncomeLimit;
   if (seen.size > 1) delete additionalLines.careExpenseBasis;
   if (tentative.size > 1) delete additionalLines.careTentativeCredit;
-  return { ...common, federal: { ...common.federal, additionalLines } };
+  return { ...common, ...range, federal: { ...common.federal, additionalLines } };
 }
 
 function resolveNdMarriageV3(

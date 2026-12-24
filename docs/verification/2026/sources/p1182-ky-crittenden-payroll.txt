@@ -1,0 +1,49 @@
+Title: Kentucky · Crittenden occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/230-1198.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 3b978c02723c46b6812429ec03e733ce4d6192a16488bff3a938a97e7f1d1731
+Publication date modified: 2024-02-22
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Please mail original employees' W-2's with this reconciliation form
+Crittenden County, Kentucky Reconciliation of License Fee Withheld
+During Year Ended
+To Be Filed By
+YOU MUST FILE THIS RETURN IF YOU PAID CRITTENDEN COUNTY
+WAGES DURING THE YEAR LISTED ABOVE
+Mail To:
+Crittenden County Fiscal Court
+200 Industrial Drive
+Suite A
+Marion, KY 42064
+Account Number Name and Address (Indicate any change in ownership, name, or address) Federal I.D. Number
+COLUMN A COLUMN B
+Total Wages Subject Wages
+1st Quarter
+2nd Quarter
+3rd Quarter
+4th Quarter
+TOTAL
+NUMBER OF EMPLOYEES
+AND W-2's ATTACHED ___ 1. TOTAL TAX WITHHELD PER W-2's
+2. UNDERPAYMENT
+Minor differences dueto tractionatvariatlons orroundlnq only 3. ADJUSTMENTS
+4. BALANCE DUE
+PAYMENT NOT REQUIRED IF LESS THAN $1.00
+COLUMN C
+Tax Paid
+$ _______
+$ _______
+$ _______
+$ _______
+NO REFUND OR CREDIT WILL RESULT FROM ENTRIES MADE ON THIS FORM. YOU MUST SUBMIT AN AMENDED
+RETURN WITH A COPY OF THE ORIGINAL RETURN FOR ANY QUARTER THAT HAS BEEN OVERPAID
+YOU MUST INCLUDE A TOTALED EMPLOYEE LISTING OR COPIES OF W-2's AND W-3
+THE LISTING MUST INCLUDE THE FOLLOWING INFORMATION: EMPLOYEE NAME, ADDRESS AND SOCIAL SECURITY
+NUMBER, GROSS WAGES, CRITTENDEN COUNTY WAGES, CRITTENDEN COUNTY OCCUPATION TAX WITHHELD.
+IF YOU HAVE ANY QUESTIONS PLEASE CALL 270-965-5251
+February 28

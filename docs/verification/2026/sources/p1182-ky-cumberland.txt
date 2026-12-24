@@ -1,0 +1,13 @@
+Title: Cumberland County occupational license tax §3(6)
+URL: https://cumberlandcounty.ky.gov/docs/Tax%20Forms/Occupational%20License%20Fee%20Ordinance%202010-11-01.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: ebc727c93cabc28b6777d70d8b5608710f5deccb01e2c51c969ae108d8b1f088
+Publication date modified: 2018-04-13
+PDF pages: 7 of 20
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 7 of 20 ---
+
+Supplemental reading of the scanned page, original hash above.
+§3(6) limits the annual charge for each worker to $750.

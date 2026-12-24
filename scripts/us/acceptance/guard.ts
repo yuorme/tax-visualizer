@@ -53,7 +53,8 @@ const submittedDigests: Record<string, string> = {
   ND: "48dccbf3505dc7d0f89a7e8fd95ede5486fed6cfeb82c196ba9a9eb88a59bc43",
   NV: "f2836baffa29f4d61094e300c36771d160cf8d3c565d71d67917c79ebf83340a",
   OH: "942fc87b0fe4ddeef3e99a529d5ebadcc5951753de91ca3b4a36fe4f3456ad3b",
-  OR: "9b670721c90dd76cc7c29794e4bef6ecf4b5ab101e25a770a15a1b8b39b8ea67",
+  // https://github.com/yuorme/tax-visualizer/pull/1187#issuecomment-8047610326
+  OR: "8f5acc71c8025a9a0105292dd26dab90a202288c7f047cf37533a9de515863e5",
   SD: "983d10cbb6cb6b6fd687c25d628a4af93a45b94c7486cef6da05bff69266b728",
   TN: "3a7bd19d7034775dab61a4879d1e98ddf369c5cc7d380f9983f56e4caf94a6fd",
   TX: "5056e597b5cf25a7ef1fedf149290129ad3ad8e1f212129926d4f7dbf18ad184",
@@ -432,7 +433,7 @@ const requiredCoverage: Record<string, Record<string, number>> = {
     exact: 453,
   },
   OH: { "<0.0001": 420, "<0.0002": 660, "<0.01": 118, deep: 34, equal: 390, exact: 62 },
-  OR: { "<0.0001": 28, "<0.01": 369, "<0.02": 30, "<=15": 270, deep: 34, equal: 922, exact: 820 },
+  OR: { "<0.0001": 88, "<0.01": 369, "<0.02": 30, "<=15": 270, deep: 34, equal: 924, exact: 821 },
   RI: { "<0.01": 244, "<1": 90, "<2": 30, "<=15": 30, deep: 30, equal: 90, exact: 92 },
   SC: { equal: 93, exact: 121 },
   VA: { "<0.01": 30, "<=15": 88, "<=2": 30, deep: 2, equal: 150, exact: 92 },

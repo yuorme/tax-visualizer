@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import AxeBuilder from "@axe-core/playwright";
 import { chromium } from "playwright";
+import { finishEdits } from "../../helpers/finish-edits.mjs";
 
 const file = new URL("../../../../dist/index.html", import.meta.url).href;
 
@@ -676,6 +677,7 @@ try {
     for (const colorScheme of ["light", "dark"]) {
       const context = await browser.newContext({ viewport: { width, height: 850 }, colorScheme, offline: true });
       const page = await context.newPage();
+      finishEdits(page);
       const errors = [];
       page.on("pageerror", e => errors.push(e.message));
       page.on("request", r => {

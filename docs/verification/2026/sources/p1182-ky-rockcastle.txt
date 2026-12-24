@@ -1,0 +1,31 @@
+Title: Rockcastle County occupational license tax Form 65
+URL: https://rockcastlecountyfiscalcourt.com/wp/wp-content/uploads/2026/01/Form-65_Fillable-2.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: c2117caaed673b5b619f638ef65d37e0a8b9e2dae75098c621c8225288c1d8cf
+Publication date modified: 2026-01-27
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+Form 65
+Per Rockcastle County Ordinance 10-14-25, people 65 years of age and older are exempt from
+Rockcastle County Occupational Tax on the first $4000 of wages or net profit. If you worked in
+Rockcastle County in the previous calendar year, had local taxes withheld from your paycheck and
+did not use the exemption on a Net Profit return, you are eligible for a refund. At the tax rate of 1.5%,
+the maximum refund will be $60.
+Please complete the information below and return the form, along with a copy of your W-2 and proof
+of age (driver’s license, birth certificate, etc.), to the Rockcastle County Occupational Tax Office by
+April 15.
+Rockcastle Occupational Tax Office
+PO Box 1810
+Mt. Vernon, KY 40456
+(606) 256-8374
+rockocctax@windstream.net
+Employee Information
+Employee Name: ________________________________________________________________
+Phone Number: ________________________________________________________________
+Mailing Address: ________________________________________________________________
+________________________________________________________________
+Employee Signature: ________________________________ Date: _____________________

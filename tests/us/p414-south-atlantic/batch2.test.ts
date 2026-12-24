@@ -237,8 +237,29 @@ const payrollLine: Record<Code, string> = {
   VA: "va-no-2026-paid-leave-contribution",
   WV: "wv-employee-program-default",
 };
-const localPercent = (code: Code) =>
-  code === "MD" || code === "WV" ? references[code].localEffectivePercentOfGross : { county: 0, city: 0 };
+// Form 502 bills times residents, before dividing by Maryland population (p1181).
+const mdLocalNumerators: Record<number, [number, number]> = {
+  36750: [6435218726, 670316472],
+  49999: [8753621945, 911995200],
+  50000: [8754828705, 911995200],
+  65550: [11479100905, 1195853706],
+  93400: [16476577908, 1703721033],
+  95001: [16759518611, 1732790880],
+  99999: [17643858300, 1823990400],
+  100000: [17644461680, 1823990400],
+  213750: [37952893602, 3898779480],
+};
+
+function localAmounts(expected: Probe, gross: number) {
+  if (expected.home === "MD" && !expected.refundOnly) {
+    const [county, city] = mdLocalNumerators[expected.taxable[0]];
+    return [county / 6265347, city / 6265347];
+  }
+  // Each WV probe has one wage earner, including the joint cases with a nonworking spouse.
+  return expected.home === "WV"
+    ? [(references.WV.localEffectivePercentOfGross.county / 100) * gross, 19.27247207916752]
+    : [0, 0];
+}
 
 function scheduleAmounts(result: ReturnType<typeof complete>, code: Code) {
   return result.income.stateTaxes.map(tax =>
@@ -262,11 +283,9 @@ for (const expected of golden.probes as Probe[]) {
     near(result.tax("state-income"), expected.state, "state income tax");
     near(result.tax(payrollLine[expected.home]), 0, "state payroll");
     const gross = expected.wages.reduce((a, b) => a + b, 0);
-    const local = localPercent(expected.home);
-    near(result.tax("county-income"), expected.refundOnly ? 0 : (local.county / 100) * gross, "county income tax");
-    // Each WV probe has one wage earner, including the joint cases with a nonworking spouse.
-    const city = expected.home === "WV" ? 19.27247207916752 : (local.city / 100) * gross;
-    near(result.tax("city-income"), expected.refundOnly ? 0 : city, "city income tax");
+    const [county, city] = localAmounts(expected, gross);
+    near(result.tax("county-income"), county, "county income tax");
+    near(result.tax("city-income"), city, "city income tax");
     if (expected.refundOnly) assertMarylandRefundOnly(result, expected, gross);
     // None of the four deducts federal income tax, so the yearly total is FICA, federal and state tax, the local
     // lines and any entered property bill.
@@ -345,11 +364,7 @@ test(`${label} MD state and Anne Arundel tables at $50,000 taxable`, () => {
     const result = complete(input);
     assert.equal(result.income.stateReturn.bases[0].taxableIncome, taxable);
     assert.deepEqual(scheduleAmounts(result, "MD"), [state]);
-    near(
-      result.tax("county-income"),
-      (references.MD.localEffectivePercentOfGross.county * wages) / 100,
-      "county default",
-    );
+    near(result.tax("county-income"), mdLocalNumerators[taxable][0] / 6265347, "county default");
     // The return takes a taxable-income table. An effective-gross override can represent its bill for this household.
     const localBill = complete(
       household("US-MD", {
@@ -814,16 +829,22 @@ test(`${label} MD county default mutation fails the county-income check`, () => 
     assert.ok(column.localIncome.status === "available");
     setAmount(column.localIncome.countyEffectivePercentOfGross, 2.5);
   });
-  const result = complete(household("US-MD", { wages: [wages] }), data);
+  const input = household("US-MD", { wages: [wages] });
+  const result = complete(input, data);
+  const expected = mdLocalNumerators[50000][0] / 6265347;
+  near(result.tax("county-income"), expected, "county independent of benchmark");
+  const column = data.jurisdictions.find(j => j.jurisdiction === "US-MD");
+  assert.ok(column?.localIncome.status === "available");
+  // The published benchmark is still checked separately against the collector packet.
+  const benchmark = pilotAmount(column.localIncome.countyEffectivePercentOfGross);
   assert.throws(
-    () =>
-      near(
-        result.tax("county-income"),
-        (references.MD.localEffectivePercentOfGross.county * wages) / 100,
-        "county default",
-      ),
+    () => near(benchmark, references.MD.localEffectivePercentOfGross.county, "county default"),
     /county default/,
   );
+  const area = column.localIncome.population?.areas.find(a => a.id === "md-003");
+  assert.ok(area?.residents.status === "available");
+  area.residents.value = 0;
+  assert.throws(() => near(complete(input, data).tax("county-income"), expected, "county weight"), /county weight/);
 });
 
 test(`${label} SC SCIAD mutation fails the whole-dollar phaseout check`, () => {

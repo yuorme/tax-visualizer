@@ -219,6 +219,10 @@ assert.ok(year.jurisdictions.length > 0, "No production jurisdictions loaded");
 for (const column of year.jurisdictions) {
   test(`${column.jurisdiction} resident payment reaches Schedule A at the federal table edge`, () => {
     let owner = singleOwner;
+    if (column.jurisdiction === "US-MD") {
+      // Both sides give the same 24 whole-dollar bills at $56,156 and $56,157 (p1181.md).
+      owner = { ...singleOwner, filedCountyPayment: 10_901_728_601 / 6_265_347 };
+    }
     if (column.jurisdiction === "US-IN") {
       // $80,013 less $1,000 personal and $2,000 paid property tax. Weight the 92 filed CT-40 amounts on $77,013.
       owner = { ...singleOwner, filedCountyPayment: 9_418_095_790 / 6_973_333 };
@@ -234,6 +238,10 @@ for (const column of year.jurisdictions) {
     }
     const gap = paymentGaps[column.jurisdiction];
     for (const [side, result] of straddle(column, owner, edge).entries()) {
+      if (column.jurisdiction === "US-MD") {
+        assert.equal(result.stateTaxable, 56156 + side);
+        near(result.expectedPayment, 2616 + 10_901_728_601 / 6_265_347, "MD income tax payment");
+      }
       if (column.jurisdiction !== "US-ID") {
         assert.ok(result.income.stateTaxes.every(unit => unit.refundableCredits.every(c => c.amount === 0)));
       }
@@ -260,6 +268,17 @@ test("ID full-year and zero food credit months have the same payment at both ori
       assert.equal(result.expectedPayment, 2804);
       assertReturn(result, owner, 6774);
     }
+  }
+});
+
+test("MD original interest amounts now put both homeowners in the $55,500 federal row", () => {
+  const owner = { ...singleOwner, filedCountyPayment: 11_010_479_426 / 6_265_347 };
+  for (const interest of [18107, 18108]) {
+    const result = priceOwner(jurisdiction("US-MD"), interest, owner);
+    assert.equal(result.stateTaxable, 80013 - 2000 - interest - 3200);
+    near(result.expectedPayment, 2642 + owner.filedCountyPayment, "MD income tax payment");
+    assert.ok(result.income.stateTaxes.every(unit => unit.refundableCredits.every(c => c.amount === 0)));
+    assertReturn(result, owner, 6928);
   }
 });
 

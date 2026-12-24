@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
 import { tsImport } from "tsx/esm/api";
 import { topicContextsFor } from "../../../scripts/e2e-shards.ts";
+import { finishEdits } from "../../e2e/helpers/finish-edits.mjs";
 
 const { exerciseDcCare } = await tsImport("../../e2e/helpers/edit-dc-care.mjs", import.meta.url);
 const { profileScenario } = await tsImport("../../../src/us/publication/check.ts", import.meta.url);
@@ -721,6 +722,7 @@ async function exercise(page) {
   await level("Advanced");
   await field("annualPropertyBill").fill("");
   await field("annualPropertyBill").pressSequentially("2999.50");
+  await field("annualPropertyBill").blur();
   await settled();
   assert.equal(draft().homeOverrides.annualPropertyBill, 3000);
   await select("relief", "false");
@@ -758,10 +760,27 @@ async function exercise(page) {
   assert.deepEqual(await lines("comparison"), basicAway);
   assert.equal(await total(), basicTotal);
 
-  // NY's nonzero weighted city prefill returns to the exact Basic value after an explicit zero.
+  // The NY estimate is a bill. Clearing a zero override restores that bill and an empty input.
   await page.selectOption("#us-home", "US-NY");
   await settled();
   await topic("Household");
+  await level("Basic");
+  const nyCity = field("cityEffectivePercentOfGross");
+  const bill = await nyCity.textContent();
+  assert.match(bill, /^Estimated tax \$[1-9]/);
+  await level("Advanced");
+  assert.equal(await nyCity.inputValue(), "");
+  assert.equal(await nyCity.getAttribute("placeholder"), bill);
+  await fill("cityEffectivePercentOfGross", 0);
+  assert.equal(await origin("cityEffectivePercentOfGross"), "User-entered");
+  await clear("city effective % of gross wages");
+  assert.equal(await nyCity.inputValue(), "");
+  assert.equal(await nyCity.getAttribute("placeholder"), bill);
+  assert.equal(await origin("cityEffectivePercentOfGross"), "Default");
+
+  // Missouri still uses a nonzero weighted city percentage as its prefill.
+  await page.selectOption("#us-home", "US-MO");
+  await settled();
   await level("Basic");
   const cityBasic = await field("cityEffectivePercentOfGross").textContent();
   const countyBasic = await field("countyEffectivePercentOfGross").textContent();
@@ -816,6 +835,7 @@ async function exercise(page) {
   const bristolCityRate = field("cityEffectivePercentOfGross");
   await bristolCityRate.press("ControlOrMeta+a");
   await bristolCityRate.pressSequentially("0.052");
+  await bristolCityRate.blur();
   await settled();
   assert.equal(await total(), "$22,671");
   assert.match(await page.locator('#us-estimate [data-line="city-income"]').textContent(), /^\$52 at /);
@@ -1413,6 +1433,7 @@ try {
   for (const { width, colorScheme } of contexts) {
     const context = await browser.newContext({ viewport: { width, height: 850 }, colorScheme, offline: true });
     const page = await context.newPage();
+    finishEdits(page);
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
     await exercise(page);

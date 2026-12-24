@@ -99,6 +99,7 @@ test("An entered percentage, including zero, still replaces the estimate at home
       near(amount("city-income"), (input.wages.reduce((a, b) => a + b) * percent) / 100, "entered");
       assert.equal(line("nyc-refundable-credits"), undefined);
       assert.ok(line("city-income")?.status !== "missing");
+      assert.equal(line("city-income")?.householdLocal, undefined);
     }
 });
 
@@ -106,7 +107,7 @@ test("Each earner's share of the wages does not change the city tax", () => {
   assert.equal(row("Joint, one earner").expected.city, row("Joint, two earners").expected.city);
 });
 
-test("The local line always says that the percentage is only a benchmark", () => {
+test("The household city bill explains the weights, refund and IT-216 even at zero", () => {
   const retired = scenario({ status: "single", wages: [0], premium: 0 });
   Object.assign(retired.filingUnit.adults[0], { age: 70, annualQualifyingPension: 15000, nyPension: "ordinary" });
   // A positive charge, and two returns with no charge and a refund.
@@ -120,9 +121,10 @@ test("The local line always says that the percentage is only a benchmark", () =>
     assert.equal(amount("nyc-refundable-credits") < 0, !positive);
     const local = line("city-income");
     assert.ok(local?.status === "estimated");
+    assert.equal(local.householdLocal, true);
     assert.match(
       local.assumption ?? "",
-      /percentage is a benchmark.*New York City.*Yonkers.*separate refund.*child care credit.*without population weighting/,
+      /weight New York City tax after credits.*Yonkers.*residents.*NYC refund reduces your total separately.*full NYC child care credit .*IT-216.*state credits/,
     );
   }
   const entered = scenario(row("Single, $60,000").input);

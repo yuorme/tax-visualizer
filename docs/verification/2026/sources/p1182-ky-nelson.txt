@@ -1,0 +1,13 @@
+Title: Nelson County occupational license tax §3.001
+URL: https://web.sos.ky.gov/occupationaltaxes/125-351.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 58d1b19914e54d2c4ade8ad97eeb34aeef23a477b6cb7959d61a4cc9da5e861c
+Publication date modified: 2012-12-10
+PDF pages: 2 of 7
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 2 of 7 ---
+
+Supplemental reading of the scanned page, original hash above.
+§3.001 limits the annual charge for each worker to $75.

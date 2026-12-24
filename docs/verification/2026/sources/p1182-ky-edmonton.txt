@@ -1,0 +1,13 @@
+Title: Edmonton occupational license tax §3(2)(a)
+URL: https://web.sos.ky.gov/occupationaltaxes/51-138.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: f19db6213b7a5a8cbda6c0d409621504d64df996dca7c580b2062e59b6e32153
+Publication date modified: 2012-12-05
+PDF pages: 6 of 17
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 6 of 17 ---
+
+Supplemental reading of the scanned page, original hash above.
+§3(2)(a) limits the annual charge for each worker to the fee on FICA wages.
