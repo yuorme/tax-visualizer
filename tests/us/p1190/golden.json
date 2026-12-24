@@ -1,0 +1,13 @@
+{
+  "crossing": [
+    { "taxable": null, "home": null, "indiana": null },
+    { "taxable": 0, "home": "2710.12", "indiana": "2964.27", "federal": 246 },
+    { "taxable": 10, "home": "2871.00", "indiana": "3126.86", "federal": 252 }
+  ],
+  "sameRow": { "home": "2709.27", "indiana": "2963.50" },
+  "combined": [
+    { "rate": 0.34, "blank": "2329.04", "zero": "2329.04", "full": "2343.93" },
+    { "rate": 0.35, "blank": null, "zero": "2329.64", "full": "2344.77" }
+  ],
+  "indianaSales": { "reported": "789.74", "rejected": "732.73" }
+}
