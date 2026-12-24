@@ -70,6 +70,10 @@
     ["single", 156601, 4247.48, 436.69]
   ],
   "marylandUnknown": { "complete": [195, 6354.66], "withheld": 200 },
+  "anneArundelUpper": [
+    { "pensions": [580000], "taxable": 576600, "anne": 17291, "county": 16404.27, "city": 1678.6 },
+    { "pensions": [290000, 290000], "taxable": 571950, "anne": 16874, "county": 16245.11, "city": 1665.05 }
+  ],
   "oregon": [
     {
       "wages": 0,
@@ -130,7 +134,7 @@
       "county": 6.7,
       "city": 7.43,
       "total": 31161.91,
-      "payment": 35.12
+      "payment": 36.25
     },
     {
       "wages": 0,
@@ -154,8 +158,41 @@
     ["head-of-household", 60000, 0, 0, 7.43],
     ["head-of-household", 30000, 0, 0, 0],
     ["head-of-household", 150000, 0, 0, 7.43],
-    ["single", 260000, 0, 919.74, 7.43],
-    ["married-filing-jointly", 450000, 0, 1793.28, 14.86]
+    ["single", 260000, 0, 971.09, 7.43],
+    ["married-filing-jointly", 450000, 0, 1888.59, 14.86]
+  ],
+  "oregonOwners": [
+    {
+      "pension": 80000,
+      "age": 60,
+      "property": 2309,
+      "gifts": 1000,
+      "deduction": 2916,
+      "taxable": 68528,
+      "payment": 6083.43,
+      "state": 5415,
+      "private": 16287.43,
+      "pers": 16193,
+      "published": null
+    },
+    {
+      "pension": 136200,
+      "age": 70,
+      "property": 5000,
+      "gifts": 0,
+      "deduction": 5038,
+      "taxable": 127662,
+      "payment": 11271.47,
+      "state": 10883,
+      "private": 36269.16,
+      "pers": 36257.28,
+      "published": 36269.16
+    }
+  ],
+  "oregonJoint": [
+    { "unknown": "class", "pensions": [80000, 100], "age": 60, "federal": 5255, "high": 10145.86, "low": 10122 },
+    { "unknown": "service", "pensions": [80000, 50], "age": 70, "federal": 3413, "high": 8284.86, "low": 8266 },
+    { "unknown": "PERS", "pensions": [0, 260000], "age": 70, "federal": 39076, "high": 60369.64, "low": 60044 }
   ],
   "marylandCredits": [[31600, 242.96, 25.49], [33000, 309.68, 32.5]]
 }

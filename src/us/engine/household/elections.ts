@@ -454,6 +454,7 @@ function priceRoute(
 ): Covered<{
   federal: FederalReturnLines;
   payment: EstimatedPayment;
+  localPayment: number;
   preliminaryStateTax: number;
 }> {
   const { federalData, scenario, eligibleGeneralSalesTax } = inputs;
@@ -467,10 +468,11 @@ function priceRoute(
   const preliminaryStateTax = preliminary.value.reduce((sum, unit) => sum + unit.netIncomeTax, 0);
   const statePayment =
     first.data.jurisdiction === "US-AR" ? arkansasNetPayment(preliminary.value) : beforeRefunds(preliminary.value);
+  const localPayment = localTotal(preliminary.value, inputs.deductibleLocalTax);
   const incomeTaxPaid =
     indianaIncomeTaxPayment(inputs.jurisdictionInputs, inputs.workers, statePayment) ??
     inputs.iowaLocal?.(statePayment).payment ??
-    decimalSum(statePayment, localTotal(preliminary.value, inputs.deductibleLocalTax));
+    decimalSum(statePayment, localPayment);
   const payment = estimatedPayment(inputs, first, incomeTaxPaid);
   if (payment.status === "incomplete") return payment;
   const federal = calculateFederal(
@@ -496,7 +498,7 @@ function priceRoute(
     inputs.nontaxableBenefitBound,
   );
   return federal.status === "complete"
-    ? { status: "complete", value: { federal: federal.value, payment, preliminaryStateTax } }
+    ? { status: "complete", value: { federal: federal.value, payment, localPayment, preliminaryStateTax } }
     : federal;
 }
 
@@ -555,7 +557,8 @@ function* finishRoute(
       {
         federalData,
         itemizedIncomeOrSalesTax,
-        localIncomeTaxPaid: inputs.deductibleLocalTax,
+        // OR-A line 5 uses the same uncapped local payment as Schedule A, even on a deferred election.
+        localIncomeTaxPaid: first.data.jurisdiction === "US-OR" ? priced.value.localPayment : inputs.deductibleLocalTax,
         mississippiNewbornFullYear: inputs.mississippiNewbornFullYear,
         applyStateRepayment: inputs.applyStateRepayment,
       },

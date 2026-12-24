@@ -3,6 +3,7 @@ import test from "node:test";
 import { readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import type { Datum } from "../../../src/us/contracts/values.ts";
+import { selectElection } from "../../../src/us/engine/household/elections.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
@@ -156,6 +157,18 @@ test("Maryland below the filing threshold owes nothing locally", () => {
   assert.ok(local(s)[0] > 250);
 });
 
+for (const row of golden.anneArundelUpper)
+  test(`Anne Arundel at 3.20% on taxable income of ${row.taxable}`, () => {
+    const s = scenario("US-MD", 0, row.pensions);
+    for (const a of s.filingUnit.adults) a.age = 60;
+    s.filingUnit.mdPensionDisability = false;
+    assert.equal(result(s).income.stateReturn.bases[0].taxableIncome, row.taxable);
+    assert.deepEqual(local(s), [row.county, row.city]);
+    assert.ok(s.homeOverrides);
+    s.homeOverrides.marylandLocality = "anne-arundel";
+    assert.deepEqual(local(s), [row.anne, 0]);
+  });
+
 test("Maryland local credits offset the pension's tax once", () => {
   // Wages of $1,000 give a $410 federal credit. Only the first return is under the $33,000 poverty line.
   for (const [pension, county, city] of golden.marylandCredits) {
@@ -240,8 +253,75 @@ test("Oregon withholds ordinary pensions only once the PERS exemption is worth m
   delete launch.filingUnit.adults[0].orPension;
   delete launch.filingUnit.adults[0].orSevereDisability;
   launch.seniorResidence = "launch-2026";
-  assert.deepEqual(local(launch), [128.08, 7.43]);
+  assert.deepEqual(local(launch), [135.05, 7.43]);
+  // Weighted Metro and Multnomah increases of $22 and $33 together move the return by $15.58.
+  withheld(scenario("US-OR", 160000, [2200]), pers);
 });
+
+// Price each endpoint with a known local classification, keeping all other election inputs unchanged.
+function oregonElection(s: UsScenario, orLocalPension: "private" | "exempt") {
+  const data = only("US-OR");
+  const {
+    quantities,
+    results: [{ inputs }],
+  } = calculateHousehold(s, data);
+  return unwrap(
+    selectElection({
+      scenario: s,
+      quantities,
+      workers: unwrap(quantities.workers),
+      data: data.jurisdictions[0],
+      federalData: year.federal,
+      eligibleGeneralSalesTax: inputs.eligibleGeneralSalesTax,
+      jurisdictionInputs: { ...inputs, westPricing: true, orLocalPension },
+      localIncomeTax: 0,
+      paymentEvidence: [],
+    }),
+  );
+}
+
+function saved(s: UsScenario) {
+  const draft = readUsDraft(new URLSearchParams(usScenarioHash(s).slice(1)));
+  assert.ok(draft);
+  return wholeDollarScenario(draft);
+}
+
+for (const row of golden.oregonOwners)
+  test(`OR-A line 5 uses the preliminary local payment once for a $${row.pension} pension`, () => {
+    const s = scenario("US-OR", 0, [row.pension], true);
+    s.filingUnit.adults[0].age = row.age;
+    assert.ok(s.homeOverrides);
+    s.homeOverrides.annualPropertyBill = row.property;
+    s.household.annualCharitableGifts = row.gifts;
+    const income = oregonElection(s, "private");
+    const [base] = income.stateReturn.bases;
+    assert.equal(base.deduction, row.deduction);
+    assert.equal(base.taxableIncome, row.taxable);
+    assert.equal(income.stateTaxes[0].netIncomeTax, row.state);
+    assert.equal(cents(income.estimatedStateLocalIncomeTaxPaid.value), row.payment);
+    assert.equal(cents(income.score + row.property), row.private);
+    assert.equal(cents(oregonElection(s, "exempt").score + row.property), row.pers);
+    if (row.published === null) withheld(saved(s), pers);
+    else assert.equal(cents(result(saved(s)).bar.tax.netYearlyTax), row.published);
+  });
+
+for (const row of golden.oregonJoint)
+  test(`Oregon prices both spouses and the full pension range for ${row.pensions}`, () => {
+    const s = scenario("US-OR", 0, row.pensions);
+    for (const a of s.filingUnit.adults) a.age = row.age;
+    const second = s.filingUnit.adults[1];
+    if (row.unknown === "class") delete second.orPension;
+    if (row.unknown === "service") second.orPension = "federal";
+    withheld(saved(s), pers);
+    if (second.orPension === "federal") Object.assign(second, { orPriorService: 0, orTotalService: 1 });
+    else second.orPension = "ordinary";
+    const high = oregonElection(s, "private");
+    assert.equal(high.federal.netIncomeTax, row.federal);
+    assert.equal(cents(high.score), row.high);
+    if (second.orPension === "federal") second.orPriorService = 1;
+    else if (row.unknown === "class") second.orPension = "railroad";
+    assert.equal(cents(oregonElection(s, "exempt").score), row.low);
+  });
 
 test("Oregon exempts one spouse's federal pension and taxes the other's private pension", () => {
   const s = scenario("US-OR", 0, [200000, 60000]);
@@ -297,6 +377,46 @@ test("Metro, Multnomah and arts bills use the published thresholds and rates", (
     assert.deepEqual([cents(lines.countyIncomeTax ?? 0), cents(lines.cityIncomeTax ?? 0)], [county, city]);
   }
 });
+
+for (const row of golden.oregonJoint.filter(r => r.unknown !== "PERS"))
+  test(`Oregon filed base and credits combine PERS and missing facts for ${row.pensions}`, () => {
+    const [first, second] = row.pensions;
+    const x = filed("US-OR", first + second, "married-filing-jointly");
+    x.federalTaxSubtraction = row.federal;
+    x.federal.lines.netIncomeTax = row.federal;
+    for (const [i, adult] of x.filingUnit.adults.entries())
+      Object.assign(adult, {
+        age: row.age,
+        annualQualifyingPension: row.pensions[i],
+        orPension: "ordinary",
+        orSevereDisability: false,
+      });
+    const spouse = x.filingUnit.adults[1];
+    if (row.unknown === "service")
+      Object.assign(spouse, { orPension: "federal", orPriorService: 0, orTotalService: 1 });
+    const [base] = unwrap(calculateStateBase(x, { federalData: year.federal }));
+    const schedule = unwrap(calculateStateSchedule({ ...x, base }));
+    const price = createStateCreditCalculator({ federalData: year.federal, selectedUnits: [{ base, schedule }] });
+    const credit = () => price({ ...x, base, schedule });
+    const known = unwrap(credit());
+    assert.equal(cents(row.federal + known.netIncomeTax + known.returnLines.localPensionTax), row.high);
+    if (row.unknown === "service") delete spouse.orPriorService;
+    else delete spouse.orPension;
+    for (const outcome of [calculateStateBase(x, { federalData: year.federal }), credit()]) {
+      assert.equal(outcome.status, "incomplete");
+      assert.match(JSON.stringify(outcome.gaps), pers);
+    }
+    // Remove the arts charge. The remaining $9 or $4 alone should never block a filed return.
+    x.jurisdictionInputs.cityEffectivePercentOfGross = {
+      status: "available",
+      value: 0,
+      origin: "User-entered",
+      unit: "percent",
+      estimated: false,
+    };
+    unwrap(calculateStateBase(x, { federalData: year.federal }));
+    unwrap(credit());
+  });
 
 test("Filed returns withhold the same unknown facts", () => {
   const or = filed("US-OR", 150000);

@@ -4,17 +4,7 @@ or-resident-base:
     fields:
       rule: Line 2 of the Metro and Multnomah returns and the arts tax exempt Oregon PERS and federal retirement
         benefits that Oregon taxes. The 2025 returns are carried forward pending the 2026 forms.
-      metro-residents:
-        status: available
-        value: 1667126
-        unit: count
-        evidence:
-          sources: [p1157-or-metro-population, p1157-or-counties-2020, p4-w-population-west]
-          vintage: "2020; 2025"
-          basis: derived
-          estimated: true
-          derivation: The 2020 Census counts 1,670,601 people in the Metro district and 1,837,201 in Clackamas,
-            Multnomah and Washington counties. Apply that share to the three counties' 1,833,379 residents in 2025.
+      # Use the wage benchmark's estimated Metro footprint (https://github.com/yuorme/tax-visualizer/issues/1172).
       metro-threshold:
         fields:
           single: { status: available, value: 128000, unit: USD/year, evidence: &local { sources: [p4-w-or-local], vintage: "2026", basis: published, estimated: false } }

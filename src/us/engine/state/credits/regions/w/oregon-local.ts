@@ -48,7 +48,7 @@ export function oregonLocal(input: CreditInput): Record<string, number> {
     return count;
   };
   const weights = {
-    metro: number(p, "metro-residents", "count"),
+    metro: residents("metro-shs"),
     preschool: residents("multnomah-pfa"),
     arts: residents("portland-arts"),
   };
@@ -76,7 +76,7 @@ export function oregonLocal(input: CreditInput): Record<string, number> {
     county: (full.county - lower.county) / total,
     city: (full.city - lower.city) / total,
   });
-  // Household pricing compares both kinds of pension across complete returns. A standalone filed return can't.
+  // Direct callers outside priceWestReturn have no comparison of private and PERS outcomes.
   if (facts.orLocalPension === undefined && lines.localPensionTax > materiality.annualTaxUsd)
     throw new CoverageError(oregonLocalGap.path, oregonLocalGap.reason);
   return lines;

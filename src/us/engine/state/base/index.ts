@@ -408,8 +408,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
     const outcome = priceWestReturn<{ bases: readonly StateTaxBase[]; tax: number }>(
       input.data,
       input.filingUnit,
-      // Only the state base is returned here. The credit stage reports an unresolved local exemption.
-      { ...input.jurisdictionInputs, orLocalPension: "private" },
+      input.jurisdictionInputs,
       jurisdictionInputs => {
         let variant = { ...input, jurisdictionInputs };
         let bases = rawBase(variant, options);
@@ -453,6 +452,7 @@ export function createStateBaseCalculator(...registries: readonly StateBaseRegis
         return { status: "complete", value: { bases: bases.value, tax } };
       },
       r => r.tax,
+      "filed-base",
     );
     if (outcome.status === "incomplete") return outcome;
     return filedItemization ?? { status: "complete", value: outcome.value.bases };
