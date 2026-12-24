@@ -406,17 +406,19 @@ $4,000 family cost in each state. [Draft IRS tax table][pilot-1040] · [2026 fed
   $7,650 FICA and $12,000 × 8.20% sales give **$13,477**. [Texas Comptroller tax guide][pilot-tx]
 - **NY.** Subtract the $16,050 standard deduction and $1,000 dependent exemption. On $77,950 the joint schedule
   gives round($1,174 + 5.4% × ($77,950 − $27,900)) = $3,877. Subtract the $500 Empire State child credit.
-  City tax uses the population-weighted estimate, $104,000 × 1.267477119518213% = $1,318.176204.
-  The estimated payment is $3,877 + $1,318.176204. The score uses $3,377 plus local and $4,843 federal.
+  City tax is this family's [own weighted return](p1180.md), $1,084.543689.
+  The preliminary payment is $3,877 + $1,084.543689 + W(290, 0) = $5,086.005706 before school credits.
+  The score uses $3,377 plus local and $4,843 federal.
   Both spouses are below the PFL cap, so contributions total $104,000 × 0.432% = $449.28.
   Disability is 2 × 52 × $0.60 = $62.40.
-  Add $7,650 FICA and $12,000 × 8.54% sales for **$18,724.66** yearly. Both households are below the NY AGI
+  Add $7,650 FICA and $12,000 × 8.54% sales for **$18,491.02** yearly. Both households are below the NY AGI
   recapture threshold. [IT-2105-I][ny] · [Empire State child credit][pilot-child] · [Local-rate estimate][p8a]
 
 The renter pays zero direct property tax and drives zero miles. The original NY pilot lacks IT-214 refundability
 for the owner and the IT-213 numeric child-age bound for the family. Separate tests use those original records and
-require the specific gap, a null yearly total and exclusion from ranking. Sales, payroll, property, local and fuel
-still contribute to known subtotals of $14,955.92 and $10,504.66. [P6c credit data provenance][p6c]
+require the specific gap, a null yearly total and exclusion from ranking. The owner’s entered city rate
+keeps the known subtotal at $14,955.92. The family’s city bill needs the missing return. The subtotal is
+$7,650 + $449.28 + $62.40 + $1,024.80 = $9,186.48. [P6c credit data provenance][p6c]
 
 **Both parents after a Form 8332 release.** Use the same joint income and spending for each parent's return.
 The release transfers the federal dependent claim and CTC to the noncustodial parent. NY's $1,000 dependent
@@ -425,29 +427,29 @@ residence and age, among other qualifications. The eight-year-old meets the supp
 conditions in these examples. Joint AGI of $95,000 is below the $110,000 phaseout. [NY §606][pilot-606] ·
 [IT-201-I, item H and line 36][pilot-it201] · [IRS dependent instructions, p. 24][pilot-1040]
 
-| Return | Federal income tax | NY income tax | Yearly tax including $10,504.656204 in other taxes |
-| --- | ---: | ---: | ---: |
-| Custodial parent, 11 months | $7,043 − $0 = $7,043 | $3,931 − $500 = $3,431 | **$20,978.66** |
-| Noncustodial parent, 1 month | $7,043 − $2,200 = $4,843 | $3,877 − $0 = $3,877 | **$19,224.66** |
+| Return | Federal income tax | NY income tax | City tax | Yearly tax with $9,186.48 payroll and sales |
+| --- | ---: | ---: | ---: | ---: |
+| Custodial parent, 11 months | $7,043 − $0 = $7,043 | $3,931 − $500 = $3,431 | $1,100.089806 | **$20,760.57** |
+| Noncustodial parent, 1 month | $7,043 − $2,200 = $4,843 | $3,877 − $0 = $3,877 | $1,085.425885 | **$18,991.91** |
 
 The custodial parent's NY taxable income is $95,000 − $16,050 = $78,950. The joint schedule gives
 round($1,174 + 5.4% × ($78,950 − $27,900)) = $3,931. The noncustodial parent's exemption reduces taxable income
-to $77,950, giving $3,877 as above. Both returns include $1,318.176204 city tax, $7,650 FICA, $449.28 paid leave,
+to $77,950, giving $3,877 as above. Both returns include $7,650 FICA, $449.28 paid leave,
 $62.40 disability and $1,024.80 sales tax. [2026 NY joint schedule, p. 10][ny]
 
 The custodial parent retains the EITC qualifying-child fact after the release even at incomes with zero federal EITC.
 The pilot tests NY relationship, age and residence directly. Six months gives $0, seven months gives $500.
 For a December newborn, the EITC qualifying-child fact attests to sharing the home for more than half the time
-alive. The $1,000 NY credit gives $18,224.66 yearly. [NY §606][pilot-606] · [NY §607][pilot-607] ·
-[IRS dependent instructions][pilot-1040]
+alive. The $1,000 NY credit gives $17,990.13 yearly, including $84 less Yonkers surcharge before weighting. [NY
+§606][pilot-606] · [NY §607][pilot-607] · [IRS dependent instructions][pilot-1040]
 
 **Child's share of support.** NY §606(c-1)(1-a)(D)(iv) allows a child to provide at most half of their own support.
 Federal EITC eligibility does not test that share. The household input records no share of support, so the pilot
 assumes an ordinary dependent child provides at most half. For a 16-year-old living with the joint filers for
 11 months, only the EITC qualifying-child flag is set. At $95,000 AGI the modeled NY credit is $500. Yearly tax
-is $7,043 federal + ($3,931 NY − $500) + $10,504.656204 other taxes = **$20,978.66**. If the child actually paid
-over half from savings, the NY credit would be $0 and yearly tax would be **$21,478.66**. Both situations have
-identical household inputs. [NY §606][pilot-606] · [26 USC §32(c)(3)(A)][pilot-32]
+is $7,043 federal + ($3,931 NY − $500) + $1,100.089806 city + $9,186.48 other taxes = **$20,760.57**. If the
+child actually paid over half from savings, the NY credit would be $0 and yearly tax would be **$21,261.45**.
+Both situations have identical household inputs. [NY §606][pilot-606] · [26 USC §32(c)(3)(A)][pilot-32]
 
 ### Pilot mutation results
 

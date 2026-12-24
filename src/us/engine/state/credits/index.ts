@@ -409,11 +409,14 @@ export function createStateCreditCalculator(
       }
       returnLines.incomeTaxAfterCredits =
         input.schedule.taxBeforeCredits - usedNonrefundable - refundableIncomeTaxCredits;
-      if (input.data.jurisdiction === "US-NY")
-        Object.assign(returnLines, newYorkLocal(input, [...nonrefundableCredits, ...refundableCredits]));
+      const nyLocal =
+        input.data.jurisdiction === "US-NY"
+          ? newYorkLocal(input, [...nonrefundableCredits, ...refundableCredits])
+          : undefined;
       const orLocal = input.data.jurisdiction === "US-OR" ? oregonLocal(input) : undefined;
       if (orLocal) Object.assign(returnLines, orLocal.lines);
       return {
+        ...nyLocal,
         unitId: input.base.unitId,
         taxBeforeCredits: input.schedule.taxBeforeCredits,
         nonrefundableCredits,
@@ -422,7 +425,7 @@ export function createStateCreditCalculator(
         ...(orLocal && {
           localEstimates: { "county-income": { assumption: orLocal.assumption, evidence: orLocal.evidence } },
         }),
-        returnLines,
+        returnLines: { ...returnLines, ...nyLocal?.returnLines },
       };
     });
   return input => {

@@ -197,6 +197,8 @@ for (const code of ["US-NY", "US-PA"] as const) {
       const amount = retirement(s, "nyAfterBirthday-1");
       assert.ok(amount?.set);
       amount.set("9100");
+      gap(s, /nyDisabilityPay/);
+      retirement(s, "disabilityLine1h-1")?.set?.("0");
       assert.equal(base(parseScenario(s)).subtractions, 9100);
       assert.throws(() => amount.set?.("25001"));
     }
@@ -214,6 +216,8 @@ test("NY pension and annuity limits", () => {
   const s = household("US-NY", { wages: [60000, 0], status: joint, adultAge: 58 });
   const [a, b] = s.filingUnit.adults;
   Object.assign(a, { annualQualifyingPension: 30000, nyPension: "ordinary" });
+  gap(s, /nyDisabilityPay/);
+  a.disabilityLine1h = 0;
   assert.equal(base(s).subtractions, ny.pensions[0]);
   for (const age of [59, 60]) {
     a.age = age;
@@ -230,6 +234,8 @@ test("NY pension and annuity limits", () => {
   a.januaryFirstBirthday = true;
   assert.equal(base(s).subtractions, ny.pensions[2]);
   Object.assign(b, { age: 62, nyPension: "ordinary", annualQualifyingPension: 15000 });
+  gap(s, /nyDisabilityPay/);
+  b.disabilityLine1h = 0;
   for (let i = 0; i < 2; i++) {
     assert.equal(base(s).subtractions, ny.pensions[3]);
     Object.assign(a, { socialSecurityBenefits: { gross: 30000, taxable: 5000, nontaxable: 25000 } });

@@ -1,14 +1,14 @@
 {
   "US-NY": {
     "launch": {
-      "single-senior-retired": [0, 3801.12, 1051.12],
-      "mfj-senior-retired": [0, 4265.12, 1515.12],
-      "single-senior-working-pension": [4861, 39977, 37227],
-      "mfj-senior-working": [1771, 15652.18, 12902.18]
+      "single-senior-retired": [0, 3774.08, 1024.08],
+      "mfj-senior-retired": [0, 4211.47, 1461.47],
+      "single-senior-working-pension": [4861, 40080.82, 37330.82],
+      "mfj-senior-working": [1771, 15437.18, 12687.18]
     },
     "bill": 2750,
-    "blind": 10385.94,
-    "itemized": [4085, 2259, 16789.73],
+    "blind": 10337.48,
+    "itemized": [4139, 2259, 16324.18],
     "pensions": [0, 9200, 20000, 35000, 41500, 51500],
     "it214": [[3000, 375], [5000, 330], [7000, 300], [9000, 260], [11000, 230], [14000, 200], [18000, 150]],
     "household": [20, 0, 25, 0],
