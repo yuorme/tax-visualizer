@@ -33,6 +33,41 @@ function michiganSingleTax(id: string, wages: number) {
   return city === "hudson" ? Math.round(tax * 100) / 100 : Math.round(tax);
 }
 
+function kentuckySingleTax(id: string, wages: number): number | undefined {
+  switch (id) {
+    case "ky-county-015":
+      return Math.min(Math.min(wages, 79494) * 0.008, 635.95) + Math.min(wages * 0.0015, 25);
+    case "ky-county-117":
+      return Math.min(wages, 184500) * 0.006997;
+    case "ky-county-037":
+      return Math.min(wages, 184500) * 0.009 + Math.min(wages, 184500) * 0.001 + Math.min(wages, 50000) * 0.0005;
+    case "ky-city-17848":
+      return Math.min(wages, 184500) * 0.0245;
+    case "ky-city-27982":
+      return Math.min(wages, 184500) * 0.02;
+    case "ky-city-55884":
+      return Math.min(wages, 184500) * 0.025;
+    case "ky-city-00802":
+    case "ky-city-36604":
+      return Math.min(wages, 184500) * 0.015;
+    case "ky-city-83172":
+      return Math.min(wages, 184500) * 0.0225;
+    case "ky-city-16372":
+    case "ky-city-80706":
+      return Math.min(wages, 184500) * 0.01;
+    case "ky-city-28612":
+      return Math.min(wages, 184500) * 0.0099;
+    case "ky-city-18442":
+      return Math.min(wages, 184500) * 0.0115;
+    case "ky-city-81930":
+      return Math.min(wages * 0.01, 500);
+    case "ky-city-09226":
+      return wages < 20000 ? 0 : Math.min(wages, 200000) * 0.00333;
+    default:
+      return undefined;
+  }
+}
+
 function yonkersBenchmarkTax(benchmarkWages: number) {
   // The IT-201 resident worksheet applies 16.75% to the $3,363 of NY tax independently verified
   // for the $75,000 local benchmark in docs/verification/2026/us/p4-ne.md. Round before weighting.
@@ -52,14 +87,18 @@ export function localIncomePayment(data: JurisdictionData, wages: number): numbe
   assert.ok(local.benchmark);
   const benchmarkWages = amount(local.benchmark.grossAnnualWages);
   const residentTaxDollars = local.population.areas.reduce((total, area) => {
-    const benchmarkTax = area.levies.reduce((sum, levy) => {
+    const areaTax = area.levies.reduce((sum, levy) => {
       if (levy.statutoryBase.kind === "per-worker") return sum;
       if (data.jurisdiction === "US-MI") return sum + michiganSingleTax(levy.id, wages);
+      if (data.jurisdiction === "US-KY") {
+        const capped = kentuckySingleTax(levy.id, wages);
+        return sum + (capped ?? amount(levy.annualTaxAtBenchmark) * (wages / benchmarkWages));
+      }
       if (levy.id === "yonkers-resident") return sum + yonkersBenchmarkTax(benchmarkWages);
       return sum + amount(levy.annualTaxAtBenchmark);
     }, 0);
-    return total + amount(area.residents) * benchmarkTax;
+    return total + amount(area.residents) * areaTax;
   }, 0);
   const weighted = residentTaxDollars / amount(local.population.stateTotal);
-  return data.jurisdiction === "US-MI" ? weighted : weighted * (wages / benchmarkWages);
+  return data.jurisdiction === "US-MI" || data.jurisdiction === "US-KY" ? weighted : weighted * (wages / benchmarkWages);
 }

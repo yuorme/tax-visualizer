@@ -504,6 +504,155 @@ housingCredits:
         homestead-exemption: { status: available, value: 49100, unit: USD, evidence: *parcel }
 localIncome:
   status: available
+  workerOccupationalSchedules:
+    program: ky-worker-occupational-limits-v1
+    evidence:
+      sources:
+        - p4-sc-ky-nfc-counties
+        - p4-sc-ky-nfc-cities
+        - p4-sc-ky-campbell
+        - p4-sc-ky-kenton
+        - p1182-ky-newport-cn1
+        - p4-sc-ky-city-warsaw
+        - p4-sc-ky-city-west-point
+        - p4-sc-ky-city-brandenburg
+        - p4-fed-irs-p15
+        - p4-sc-ky-population
+        - p4-sc-local-method
+      vintage: "2012-2026"
+      basis: derived
+      estimated: true
+      derivation: Per-employee occupational license fee schedules for the 15 capped or thresholded Kentucky levies,
+        weighted by 2025 Census area residents over state total 4,606,864 alongside uncapped county, city and school
+        levies. Same residence and workplace, uniform annual gross wages before §125 and 401(k) deductions.
+    levies:
+      ky-county-015:
+        evidence:
+          sources: [p4-sc-ky-nfc-counties]
+          vintage: "2026"
+          basis: published
+          estimated: false
+        tiers:
+          - rateFraction: 0.008
+            maxAnnualWages: 79494
+            maxAnnualTax: 635.95
+          - rateFraction: 0.0015
+            maxAnnualTax: 25
+      ky-county-117:
+        evidence:
+          sources: [p4-sc-ky-nfc-counties, p4-sc-ky-kenton, p4-fed-irs-p15]
+          vintage: "2026"
+          basis: published
+          estimated: false
+        tiers:
+          - rateFraction: 0.006997
+            maxAnnualWages: 184500
+      ky-county-037:
+        evidence: &ky-campbell-cap
+          sources: [p4-sc-ky-campbell]
+          vintage: "2026"
+          basis: published
+          estimated: false
+        tiers:
+          - rateFraction: 0.009
+            maxAnnualWages: 184500
+          - rateFraction: 0.001
+            maxAnnualWages: 184500
+          - rateFraction: 0.0005
+            maxAnnualWages: 50000
+      ky-city-17848:
+        evidence:
+          sources: [p4-sc-ky-nfc-cities, p4-sc-ky-kenton, p4-fed-irs-p15]
+          vintage: "2026"
+          basis: published
+          estimated: false
+        tiers:
+          - rateFraction: 0.0245
+            maxAnnualWages: 184500
+      ky-city-27982:
+        evidence:
+          sources: [p4-sc-ky-nfc-cities]
+          vintage: "2026"
+          basis: published
+          estimated: false
+        tiers:
+          - rateFraction: 0.02
+            maxAnnualWages: 184500
+      ky-city-55884:
+        evidence:
+          sources: [p1182-ky-newport-cn1, p4-fed-irs-p15]
+          vintage: "2026"
+          basis: published
+          estimated: false
+        tiers:
+          - rateFraction: 0.025
+            maxAnnualWages: 184500
+      ky-city-00802:
+        evidence: *ky-campbell-cap
+        tiers:
+          - rateFraction: 0.015
+            maxAnnualWages: 184500
+      ky-city-36604:
+        evidence: *ky-campbell-cap
+        tiers:
+          - rateFraction: 0.015
+            maxAnnualWages: 184500
+      ky-city-83172:
+        evidence: *ky-campbell-cap
+        tiers:
+          - rateFraction: 0.0225
+            maxAnnualWages: 184500
+      ky-city-16372:
+        evidence: *ky-campbell-cap
+        tiers:
+          - rateFraction: 0.01
+            maxAnnualWages: 184500
+      ky-city-28612:
+        evidence: &ky-kenton-cap
+          sources: [p4-sc-ky-kenton, p4-fed-irs-p15]
+          vintage: "2026"
+          basis: published
+          estimated: false
+        tiers:
+          - rateFraction: 0.0099
+            maxAnnualWages: 184500
+      ky-city-18442:
+        evidence: *ky-kenton-cap
+        tiers:
+          - rateFraction: 0.0115
+            maxAnnualWages: 184500
+      ky-city-80706:
+        evidence:
+          sources: [p4-sc-ky-city-warsaw, p4-fed-irs-p15]
+          vintage: "2016; 2026"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry Warsaw Ordinance 1989-221.5 1% rate and federal Social Security cap ($184,500 in 2026)
+            from the registered Kentucky Secretary of State payroll return.
+        tiers:
+          - rateFraction: 0.01
+            maxAnnualWages: 184500
+      ky-city-81930:
+        evidence:
+          sources: [p4-sc-ky-city-west-point]
+          vintage: "2012"
+          basis: carry-forward
+          estimated: true
+          derivation: Carry West Point Ordinance 2012-07A 1% rate and $500 per-person annual fee cap from the
+            registered Kentucky Secretary of State filing.
+        tiers:
+          - rateFraction: 0.01
+            maxAnnualTax: 500
+      ky-city-09226:
+        evidence:
+          sources: [p4-sc-ky-city-brandenburg]
+          vintage: "2026"
+          basis: published
+          estimated: false
+        exemptBelowAnnualWages: 20000
+        tiers:
+          - rateFraction: 0.00333
+            maxAnnualWages: 200000
   countyEffectivePercentOfGross:
     status: available
     value: 1.1575983249415076

@@ -16,6 +16,7 @@ import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
 import { michiganCityTax } from "./michigan-city.ts";
 import { product, spendingAtRate } from "./resolve.ts";
 import { wvServiceFees } from "./west-virginia.ts";
+import { workerOccupationalTax } from "./worker-occupational.ts";
 
 export interface DefaultTaxesInput {
   scenario: UsScenario;
@@ -222,6 +223,7 @@ export function calculateDefaultTaxes({
       identity("county-income", "local-income"),
       inputs.inCountyTax?.tax ??
         ohioLocalReturn(scenario, data, quantities, "district", undefined, inputs.ohExemptPensionIds) ??
+        workerOccupationalTax(data, scenario.filingUnit.adults, inputs.countyEffectivePercentOfGross, "county") ??
         localTax(
           inputs.countyEffectivePercentOfGross,
           "Household gross wages × county effective percent of gross / 100; not a statutory surtax base.",
@@ -233,6 +235,7 @@ export function calculateDefaultTaxes({
         michiganCityTax({ scenario, data, quantities, inputs })?.tax ??
         ohioLocalReturn(scenario, data, quantities, "municipal", undefined, inputs.ohExemptPensionIds) ??
         pa?.tax ??
+        workerOccupationalTax(data, scenario.filingUnit.adults, inputs.cityEffectivePercentOfGross, "city") ??
         cityTax(),
     ),
     ...(pa?.refund ? [pa.refund] : []),

@@ -352,9 +352,14 @@
       "line": "single worker, $75,000 gross",
       "estimate": {
         "estimated": true,
-        "derivation": "Apply the day- and population-weighted benchmark to gross wages. Carry older schedules, block allocations, district boundaries and absent-city zeros from the pinned KY packet.",
+        "derivation": "Apply per-worker occupational limits to the 15 capped/thresholded levies and the day- and population-weighted benchmark to remaining levies. Carry older schedules, block allocations, district boundaries and absent-city zeros from the pinned KY packet.",
         "issue": 736
       }
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p1182-ky-newport-cn1.txt",
+      "line": "The FICA limit is the maximum earnings subject"
     },
     {
       "fields": [
@@ -464,5 +469,5 @@
       "signedUSD": 118026.8365
     }
   ],
-  "digest": "fb12fdb56c50ae3e98bfe957da73da85db9da5ba6e74a0d2bd5dfe60bbef216b"
+  "digest": "458011bad4e1c27d2de497f2a82610deae3519cf74d270ea3b584bd945f0319c"
 }

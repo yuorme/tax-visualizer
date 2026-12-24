@@ -1,4 +1,4 @@
-"""2026 Form 740, Lawrenceburg and the statewide occupational benchmark. See p736-de-ky.md."""
+"""2026 Form 740, Lawrenceburg and statewide per-worker occupational fees. See p736-de-ky.md and p1182-ky.md."""
 
 import csv
 import hashlib
@@ -13,15 +13,48 @@ from worksheet import source
 shared = run_path(str(Path(__file__).parents[1] / "DE" / "worksheet.py"))
 whole = shared["whole"]
 
+# Statutory per-employee occupational limits from the pinned official forms (see p1182-ky.md):
+# key -> (exempt_below_wages, [(rate_fraction, max_wages, max_tax), ...])
+CAPPED_LEVIES = {
+    "ky-county-015": (None, [(0.008, 79494, 635.95), (0.0015, None, 25.0)]),
+    "ky-county-117": (None, [(0.006997, 184500, None)]),
+    "ky-county-037": (None, [(0.009, 184500, None), (0.001, 184500, None), (0.0005, 50000, None)]),
+    "ky-city-17848": (None, [(0.0245, 184500, None)]),
+    "ky-city-27982": (None, [(0.02, 184500, None)]),
+    "ky-city-55884": (None, [(0.025, 184500, None)]),
+    "ky-city-00802": (None, [(0.015, 184500, None)]),
+    "ky-city-36604": (None, [(0.015, 184500, None)]),
+    "ky-city-83172": (None, [(0.0225, 184500, None)]),
+    "ky-city-16372": (None, [(0.01, 184500, None)]),
+    "ky-city-28612": (None, [(0.0099, 184500, None)]),
+    "ky-city-18442": (None, [(0.0115, 184500, None)]),
+    "ky-city-80706": (None, [(0.01, 184500, None)]),
+    "ky-city-81930": (None, [(0.01, None, 500.0)]),
+    "ky-city-09226": (20000, [(0.00333, 200000, None)]),
+}
+
+
+def worker_capped_tax(wages, schedule):
+    exempt_below, tiers = schedule
+    if wages <= 0 or (exempt_below is not None and wages < exempt_below):
+        return 0.0
+    total = 0.0
+    for rate, max_wages, max_tax in tiers:
+        base = min(wages, max_wages) if max_wages is not None else wages
+        raw = base * rate
+        total += min(raw, max_tax) if max_tax is not None else raw
+    return total
+
 
 @cache
-def kentucky():
+def kentucky_inventory():
     # Reaggregate the normalized publisher schedules, including overlap populations.
     path = Path("tests/us/p4-sc/packets/KY-local.json")
     assert (
         hashlib.sha256(path.read_bytes()).hexdigest()
         == "44a54957b04e7c69543788732426fac728fbff48dbd4956e22ac7502764c9aef"
     )
+    assert "The FICA limit is the maximum earnings subject\nto the fee" in source("p1182-ky-newport-cn1.txt")
     packet = json.loads(path.read_text())
     for pin in packet["pins"]:
         assert hashlib.sha256((path.parent / pin["path"]).read_bytes()).hexdigest() == pin["sha256"], pin[
@@ -51,8 +84,9 @@ def kentucky():
             assert tax == c["taxForEffectivePeriod"]
         period = levy["effective"]
         days = (date.fromisoformat(period["through"]) - date.fromisoformat(period["from"])).days + 1
-        charges[key] = (levy["component"], tax * days / 365)
-    totals = dict(county=0, city=0)
+        charges[key] = (levy["id"], levy["component"], tax * days / 365)
+    uncapped_totals = dict(county=0.0, city=0.0)
+    capped_residents = {levy_id: [None, 0] for levy_id in CAPPED_LEVIES}
     population = count = 0
     for county in packet["counties"]:
         code = county["id"][-3:]
@@ -83,10 +117,27 @@ def kentucky():
                 if i == "ky-county-005-place-44146":
                     assert pop == 12329 and not areas[i]["levyKeys"]
                 for key in areas[i]["levyKeys"]:
-                    level, tax = charges[key]
-                    totals[level] += pop * tax
+                    levy_id, level, tax = charges[key]
+                    if levy_id in capped_residents:
+                        capped_residents[levy_id][0] = level
+                        capped_residents[levy_id][1] += pop
+                    else:
+                        uncapped_totals[level] += pop * tax
     assert (population, count) == (4606864, 560)
-    return tuple(t / (population * 75000) for t in totals.values())
+    assert all(level is not None and pop > 0 for level, pop in capped_residents.values())
+    uncapped_rates = {level: total / (population * 75000) for level, total in uncapped_totals.items()}
+    return population, uncapped_rates, {k: tuple(v) for k, v in capped_residents.items()}
+
+
+def kentucky_local(worker_wages):
+    population, uncapped_rates, capped_residents = kentucky_inventory()
+    gross = sum(worker_wages)
+    totals = {level: gross * uncapped_rates[level] for level in ("county", "city")}
+    for levy_id, (level, residents) in capped_residents.items():
+        schedule = CAPPED_LEVIES[levy_id]
+        levy_total = sum(worker_capped_tax(w, schedule) for w in worker_wages)
+        totals[level] += residents * levy_total / population
+    return totals["county"], totals["city"]
 
 
 @cache
@@ -139,10 +190,23 @@ def resident(people, wages, agi, k, care, ky_items):
     return min(options) - sum(credits.values()), credits
 
 
-compute = partial(
-    shared["compute"],
-    ky_return=resident,
-    local_rates=kentucky,
-    fuel_rate=0.264 - 0.10 * (31 + 20 * extension()) / 365,
-)
+def compute(row, view, **kw):
+    home = row.get("home", "US-KY")[3:]
+    workers = shared["worker_payments"](home, row["filingUnit"])
+    if kw.get("after_tax"):
+        workers = [(g, p, 0, t) for g, p, h, t in workers]
+    worker_bases = [g - h - t for g, _, h, t in workers] if kw.get("local_net") else [g for g, _, _, _ in workers]
+    base = sum(worker_bases)
+    county, city = kentucky_local(worker_bases) if base else (0.0, 0.0)
+    rates = (county / base, city / base) if base else (0.0, 0.0)
+    return shared["compute"](
+        row,
+        view,
+        ky_return=resident,
+        local_rates=lambda: rates,
+        fuel_rate=0.264 - 0.10 * (31 + 20 * extension()) / 365,
+        **kw,
+    )
+
+
 calculate = partial(shared["hand_rows"], compute)

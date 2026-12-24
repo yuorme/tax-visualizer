@@ -234,6 +234,28 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
           ),
         })
         .optional(),
+      workerOccupationalSchedules: z
+        .strictObject({
+          program: z.literal("ky-worker-occupational-limits-v1"),
+          evidence: evidenceSchema,
+          levies: z.record(
+            identifierSchema,
+            z.strictObject({
+              evidence: evidenceSchema,
+              exemptBelowAnnualWages: nonnegativeSchema.optional(),
+              tiers: z
+                .array(
+                  z.strictObject({
+                    rateFraction: nonnegativeSchema.max(1),
+                    maxAnnualWages: nonnegativeSchema.optional(),
+                    maxAnnualTax: nonnegativeSchema.optional(),
+                  }),
+                )
+                .min(1),
+            }),
+          ),
+        })
+        .optional(),
       benchmark: z
         .strictObject({
           filingStatus: z.literal("single"),
@@ -326,6 +348,16 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
         const schedules = Object.keys(local.residentCityReturns.cities);
         if (!cities.size || cities.size !== schedules.length || schedules.some(id => !cities.has(id))) {
           ctx.addIssue({ code: "custom", message: "resident city schedules must match the population levy IDs" });
+        }
+      }
+      if (local.workerOccupationalSchedules) {
+        const levyIds = new Set(local.population?.areas.flatMap(a => a.levies.map(l => l.id)));
+        const schedules = Object.keys(local.workerOccupationalSchedules.levies);
+        if (!local.benchmark || !levyIds.size || !schedules.length || schedules.some(id => !levyIds.has(id))) {
+          ctx.addIssue({
+            code: "custom",
+            message: "worker occupational schedules must match existing population levy IDs and benchmark",
+          });
         }
       }
       const rates = [
