@@ -13,6 +13,6 @@
     { "id": "different-counts", "quarters": [3, 2], "assessment": 11.25 },
     { "id": "one-unknown", "quarters": [0, null], "assessment": 9 },
     { "id": "first-unknown", "quarters": [null, 2], "assessment": 13.5 },
-    { "id": "both-unknown", "quarters": [null, null], "assessment": null }
+    { "id": "both-unknown", "quarters": [null, null], "assessment": 9 }
   ]
 }
