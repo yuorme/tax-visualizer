@@ -5,6 +5,7 @@ import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateBase } from "../../../src/us/engine/state/base/index.ts";
 import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
+import { newYorkLocal } from "../../../src/us/engine/state/credits/regions/ne/new-york-local.ts";
 import { calculateStateSchedule } from "../../../src/us/engine/state/schedules/index.ts";
 import { wholeDollarScenario } from "../../../src/us/ui/wages/draft.ts";
 import { input, complete as unwrap } from "../p6c-sc/helpers.ts";
@@ -115,6 +116,25 @@ test("NYC rate reduction uses each taxable base, even with federal AGI over the 
   for (const [pension, expected] of golden.rateReduction) assert.equal(city(scenario(300000, [pension])), expected);
 });
 
+test("Compare the denied school credit at every pension outcome to the displayed election", () => {
+  const s = scenario(19200, [231000, 150]);
+  const spouse = s.filingUnit.adults[1];
+  spouse.age = 70;
+  assert.equal(cents(result(s).bar.tax.netYearlyTax), golden.jointUnknown.ordinary);
+  spouse.nyPension = "ineligible";
+  assert.equal(cents(result(s).bar.tax.netYearlyTax), golden.jointUnknown.ineligible);
+  spouse.nyPension = "unclassified";
+  withheld(s);
+  spouse.annualQualifyingPension = 1;
+  assert.equal(cents(result(s).bar.tax.netYearlyTax), golden.jointUnknown.small);
+});
+
+test("Federal itemization makes a $15.02 city difference immaterial", () => {
+  const s = scenario(8970, [241031]);
+  Object.assign(s.filingUnit.adults[0], { age: 59, nyAfterBirthday: 241031, nyDisabilityPay: 0 });
+  assert.equal(result(s).income.elections.federal, "itemized-income-tax");
+});
+
 test("Recompute NY recapture for Yonkers and cancel the fixed credit when both bills absorb it", () => {
   assert.equal(city(scenario(110000, [60000])), golden.recapture);
   assert.equal(city(scenario(30000, [230000])), golden.cancellation);
@@ -172,14 +192,20 @@ test("New York as destination ignores the home override", () => {
   withheld(scenario(0, [260000], false, "US-PA"));
 });
 
-test("The filed state return uses its federal AGI and actual state subtraction", () => {
+function filed(
+  income: number,
+  wages: number,
+  age: number,
+  status: UsScenario["filingUnit"]["filingStatus"] = "single",
+) {
   const x = input(
     {
       id: "nyc",
       jurisdiction: ny,
-      income: 60000,
-      wages: [0],
-      adultAge: 70,
+      income,
+      status,
+      wages: status === "married-filing-jointly" ? [wages, 0] : [wages],
+      adultAge: age,
       tenure: "renter",
       tax: 0,
       net: 0,
@@ -192,12 +218,123 @@ test("The filed state return uses its federal AGI and actual state subtraction",
   const rate = local.cityEffectivePercentOfGross;
   assert.equal(rate.status, "available");
   x.jurisdictionInputs.cityEffectivePercentOfGross = { ...rate, origin: "Default" };
-  Object.assign(x.filingUnit.adults[0], { annualQualifyingPension: 60000, nyPension: "ordinary" });
+  Object.assign(x.filingUnit.adults[0], { annualQualifyingPension: income - wages, nyPension: "ordinary" });
   assert.equal(x.federal.pass, "final");
-  const [base] = unwrap(calculateStateBase({ ...x, pass: "final", federal: x.federal, federalTaxSubtraction: 0 }));
+  return { ...x, pass: "final" as const, federal: x.federal, federalTaxSubtraction: 0 };
+}
+
+test("A head with one dependent receives line 48 and the residual IT-270 credit", () => {
+  const s = scenario(0, [17500]);
+  s.filingUnit.filingStatus = "head-of-household";
+  s.filingUnit.dependents.push(child(18));
+  Object.assign(s.filingUnit.adults[0], { age: 55, nyDisabilityPay: 0 });
+  const { bar, income } = result(s);
+  assert.equal(income.stateTaxes[0].netIncomeTax, golden.headLowIncome.state);
+  assert.equal(cents(bar.tax.netYearlyTax), golden.headLowIncome.total);
+});
+
+// Supply a fixed taxable base and zero state liability to isolate NYC before weighting.
+function cityDollars(x: ReturnType<typeof filed>, care = 0) {
+  const rate = x.jurisdictionInputs.cityEffectivePercentOfGross;
+  assert.ok(rate.status === "available" && rate.origin === "Default");
+  const payment = newYorkLocal(x, [
+    { programId: "nyc-dependent-care-inventory", amount: care, refundable: true, evidence: rate.evidence },
+  ]);
+  assert.ok(payment);
+  return cents((payment.cityIncomeTax * 20002427) / 8584629);
+}
+
+test("IT-201 line 48 tables 4 and 5 use inclusive federal AGI limits", () => {
+  for (const status of ["single", "married-filing-jointly"] as const) {
+    const x = filed(30000, 0, 55, status);
+    x.base.taxableIncome = 10000;
+    for (const [agi, expected] of status === "single" ? golden.singleHousehold : golden.jointHousehold) {
+      x.federal.lines.adjustedGrossIncome = agi;
+      assert.equal(cityDollars(x), expected);
+    }
+  }
+});
+
+test("Both bills use the household credit and their own NY AGI for EIC", () => {
+  const joint = filed(22500, 0, 55, "married-filing-jointly");
+  const single = filed(41000, 0, 55);
+  single.federal.lines.earnedIncomeCredit = 1000;
+  for (const [x, taxable, pension, expected] of [
+    [joint, 6450, 1150, golden.twoBills.household],
+    [single, 33000, 2000, golden.twoBills.eic],
+  ] as const) {
+    x.base.taxableIncome = taxable;
+    x.filingUnit.adults[0].annualQualifyingPension = pension;
+    // Give both endpoints the same state tax to cancel Yonkers.
+    const base = {
+      ...x.base,
+      taxableIncome: taxable - pension,
+      adjustedGrossIncome: x.base.adjustedGrossIncome - pension,
+    };
+    x.schedule = unwrap(calculateStateSchedule({ ...x, base }));
+    assert.equal(cityDollars(x), expected);
+  }
+});
+
+test("NYC EIC uses the NY AGI rate worksheet and half-up credit rounding", () => {
+  const x = filed(50000, 0, 55);
+  x.base.taxableIncome = 10000;
+  x.federal.lines.earnedIncomeCredit = 500;
+  for (const [agi, credit] of golden.eic) {
+    x.base.adjustedGrossIncome = agi;
+    assert.equal(cityDollars(x), 228 - credit);
+  }
+});
+
+test("IT-270 phases out after care and EIC, before school credits", () => {
+  const x = filed(40000, 0, 55, "head-of-household");
+  x.filingUnit.dependents.push(child(3));
+  x.base.taxableIncome = 20000;
+  x.base.adjustedGrossIncome = 32000;
+  x.federal.lines.earnedIncomeCredit = 1000;
+  for (const [agi, expected] of golden.elimination) {
+    x.federal.lines.adjustedGrossIncome = agi;
+    assert.equal(cityDollars(x), expected);
+  }
+  x.federal.lines.adjustedGrossIncome = 34839;
+  assert.equal(cityDollars(x, 100), 201);
+  const joint = filed(40265, 0, 55, "married-filing-jointly");
+  joint.filingUnit.dependents.push(child(18));
+  joint.base.taxableIncome = 20000;
+  assert.equal(cityDollars(joint), golden.jointElimination);
+});
+
+test("The filed state return uses its federal AGI and actual state subtraction", () => {
+  const x = filed(60000, 0, 70);
+  const [base] = unwrap(calculateStateBase(x));
   const schedule = unwrap(calculateStateSchedule({ ...x, base }));
   const price = createStateCreditCalculator({ federalData: year.federal });
   assert.equal(cents(unwrap(price({ ...x, base, schedule })).returnLines.cityIncomeTax), golden.households[0].city);
+  x.filingUnit.adults[0].claimableAsDependent = true;
+  assert.equal(cents(unwrap(price({ ...x, base, schedule })).returnLines.cityIncomeTax), golden.claimable);
+  x.filingUnit.adults[0].claimableAsDependent = false;
   x.federal.lines.adjustedGrossIncome = 250001;
   assert.equal(price({ ...x, base, schedule }).status, "incomplete");
+});
+
+test("Filed timing cannot ignore the NYC rate reduction cliff when state tax is unchanged", () => {
+  const x = filed(508001, 508000, 59);
+  const adult = x.filingUnit.adults[0];
+  adult.nyDisabilityPay = 0;
+  const missing = calculateStateBase(x);
+  assert.equal(missing.status, "incomplete");
+  assert.equal(missing.gaps[0].path, "nyAfterBirthday");
+  for (const [after, expected] of golden.filedTiming.entries()) {
+    adult.nyAfterBirthday = after;
+    assert.equal(unwrap(calculateStateBase(x))[0].taxableIncome, expected);
+  }
+  delete adult.nyAfterBirthday;
+  x.jurisdictionInputs.cityEffectivePercentOfGross = {
+    status: "available",
+    origin: "User-entered",
+    unit: "percent",
+    value: 0,
+    estimated: false,
+  };
+  assert.equal(unwrap(calculateStateBase(x))[0].taxableIncome, golden.filedTiming[0]);
 });

@@ -16,6 +16,9 @@ incomeTax:
           sources:
             - p4-ne-ny-estimated-2026
             - p858-ny-it201i
+            - p1155-ny-it215i
+            - p1155-ny-it270
+            - p1155-ny-it270i
             - p858-ny-it225i
             - p858-ny-it221
             - p858-ny-it221i
@@ -43,6 +46,77 @@ incomeTax:
               reduction-through: { status: available, value: 500000, unit: USD/year, evidence: *ny-local }
               first-reduction: { status: available, value: 0.00171, unit: fraction, evidence: *ny-local }
               excess-reduction: { status: available, value: 0.00228, unit: fraction, evidence: *ny-local }
+              eic-step: { status: available, value: 0.00002, unit: fraction, evidence: &nyc-eic { sources: [p1155-ny-it215i], vintage: "2026 IT-215-I NYC EIC rate worksheet", basis: published, estimated: false } }
+              eic-decimals: { status: available, value: 4, unit: count, evidence: *nyc-eic }
+              eic-rates:
+                - fields:
+                    rate: { status: available, value: 0.3, unit: fraction, evidence: *nyc-eic }
+                - fields:
+                    rate: { status: available, value: 0.3, unit: fraction, evidence: *nyc-eic }
+                    from: { status: available, value: 5000, unit: USD/year, evidence: *nyc-eic }
+                    excess-over: { status: available, value: 4999, unit: USD/year, evidence: *nyc-eic }
+                - fields:
+                    rate: { status: available, value: 0.25, unit: fraction, evidence: *nyc-eic }
+                    from: { status: available, value: 7500, unit: USD/year, evidence: *nyc-eic }
+                - fields:
+                    rate: { status: available, value: 0.25, unit: fraction, evidence: *nyc-eic }
+                    from: { status: available, value: 15000, unit: USD/year, evidence: *nyc-eic }
+                    excess-over: { status: available, value: 14999, unit: USD/year, evidence: *nyc-eic }
+                - fields:
+                    rate: { status: available, value: 0.2, unit: fraction, evidence: *nyc-eic }
+                    from: { status: available, value: 17500, unit: USD/year, evidence: *nyc-eic }
+                - fields:
+                    rate: { status: available, value: 0.2, unit: fraction, evidence: *nyc-eic }
+                    from: { status: available, value: 20000, unit: USD/year, evidence: *nyc-eic }
+                    excess-over: { status: available, value: 19999, unit: USD/year, evidence: *nyc-eic }
+                - fields:
+                    rate: { status: available, value: 0.15, unit: fraction, evidence: *nyc-eic }
+                    from: { status: available, value: 22500, unit: USD/year, evidence: *nyc-eic }
+                - fields:
+                    rate: { status: available, value: 0.15, unit: fraction, evidence: *nyc-eic }
+                    from: { status: available, value: 40000, unit: USD/year, evidence: *nyc-eic }
+                    excess-over: { status: available, value: 39999, unit: USD/year, evidence: *nyc-eic }
+                - fields:
+                    rate: { status: available, value: 0.1, unit: fraction, evidence: *nyc-eic }
+                    from: { status: available, value: 42500, unit: USD/year, evidence: *nyc-eic }
+              elimination-width: { status: available, value: 5000, unit: USD/year, evidence: &nyc-elimination { sources: [p1155-ny-it270, p1155-ny-it270i], vintage: "2026 IT-270 lines 2–11", basis: published, estimated: false } }
+              elimination-joint:
+                - fields: { threshold: { status: available, value: 37765, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 47580, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 55992, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 62691, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 70218, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 77199, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 94340, unit: USD/year, evidence: *nyc-elimination } }
+              elimination-other:
+                - fields: { threshold: { status: available, value: 32339, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 37801, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 47746, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 55136, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 61518, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 67455, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 76543, unit: USD/year, evidence: *nyc-elimination } }
+                - fields: { threshold: { status: available, value: 90705, unit: USD/year, evidence: *nyc-elimination } }
+              household-single:
+                - fields:
+                    agi-through: { status: available, value: 10000, unit: USD/year, evidence: &nyc-household { sources: [p858-ny-it201i], vintage: "2026 IT-201-I line 48 tables 4 and 5", basis: published, estimated: false } }
+                    amount: { status: available, value: 15, unit: USD/year, evidence: *nyc-household }
+                - fields:
+                    agi-through: { status: available, value: 12500, unit: USD/year, evidence: *nyc-household }
+                    amount: { status: available, value: 10, unit: USD/year, evidence: *nyc-household }
+              household-joint-head:
+                - fields:
+                    agi-through: { status: available, value: 15000, unit: USD/year, evidence: *nyc-household }
+                    amount: { status: available, value: 30, unit: USD/year, evidence: *nyc-household }
+                - fields:
+                    agi-through: { status: available, value: 17500, unit: USD/year, evidence: *nyc-household }
+                    amount: { status: available, value: 25, unit: USD/year, evidence: *nyc-household }
+                - fields:
+                    agi-through: { status: available, value: 20000, unit: USD/year, evidence: *nyc-household }
+                    amount: { status: available, value: 15, unit: USD/year, evidence: *nyc-household }
+                - fields:
+                    agi-through: { status: available, value: 22500, unit: USD/year, evidence: *nyc-household }
+                    amount: { status: available, value: 10, unit: USD/year, evidence: *nyc-household }
               single:
                 fields:
                   fixed: { status: available, value: 63, unit: USD/year, evidence: *ny-local }

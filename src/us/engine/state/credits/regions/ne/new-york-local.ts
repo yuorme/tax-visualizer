@@ -6,9 +6,10 @@ import { type Fields, rows } from "../../../../federal/parameters.ts";
 import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import type { ScoredElection } from "../../../../household/elections.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
-import { roundProduct } from "../../../federal-deduction/rounding.ts";
+import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
+import { missingNyPayments } from "../../../northeast.ts";
 import { calculateStateSchedule } from "../../../schedules/index.ts";
-import { amount, CoverageError, federalLines, group, number } from "../../shared.ts";
+import { amount, CoverageError, claimedDependents, federalLines, group, number, upperRow } from "../../shared.ts";
 import type { CreditInput } from "../../types.ts";
 
 const schoolGap = {
@@ -36,28 +37,59 @@ type SchoolFacts = JurisdictionInputs & { nyFixedCredit?: boolean };
 export function priceNySchoolCredit(
   facts: JurisdictionInputs,
   price: (inputs: SchoolFacts) => Covered<ScoredElection>,
+  shownScore: number | undefined,
 ) {
   const allowed = price({ ...facts, nyFixedCredit: true });
   if (allowed.status === "incomplete" || !allowed.value.stateTaxes[0].returnLines.nyFixedCreditUnknown) return allowed;
   const denied = price({ ...facts, nyFixedCredit: false });
   if (denied.status === "incomplete") return denied;
-  if (Math.abs(decimalSum(denied.value.score, -allowed.value.score)) > materiality.annualTaxUsd)
+  // The outer pension comparison already checks every allowed result. A small
+  // denial and a small pension change can together exceed the annual limit.
+  if (Math.abs(decimalSum(denied.value.score, -(shownScore ?? allowed.value.score))) > materiality.annualTaxUsd)
     return { status: "incomplete" as const, gaps: [schoolGap] };
   return allowed;
 }
 
+// IT-215 Worksheet C keeps the federal award but looks up the rate at each NY AGI.
+function cityEic(params: Fields, nyAgi: number, federal: number) {
+  if (!federal) return 0;
+  const row = rows(params["eic-rates"], "eic-rates").findLast(r => !r.from || nyAgi >= number(r, "from", "USD/year"));
+  if (!row) throw new CoverageError("eic-rates", "Missing NYC earned income credit rate");
+  const scale = 10 ** number(params, "eic-decimals", "count");
+  const reduction = row["excess-over"]
+    ? roundProduct((nyAgi - number(row, "excess-over", "USD/year")) * scale, number(params, "eic-step", "fraction"))
+    : 0;
+  return roundShare(federal, roundProduct(scale, number(row, "rate", "fraction")) - reduction, scale);
+}
+
 // IT-2105-I pp. 8 and 10. Line 69a uses city taxable income at each endpoint.
-function cityIncrement(input: CreditInput, params: Fields, lower: number, weight: number) {
+function cityIncrement(input: CreditInput, params: Fields, lower: CreditInput["base"], weight: number, care: number) {
   const status = input.base.filingStatus === "married-filing-separately" ? "single" : input.base.filingStatus;
   const schedule = group(params[status], status);
   const brackets = rows(schedule.brackets, "brackets");
   const threshold = number(brackets[1], "from", "USD/year");
   const agi = Math.round(federalLines(input).adjustedGrossIncome);
   const eligible = !input.filingUnit.adults.some(federallyClaimable);
+  // IT-201 line 48 uses the return's federal AGI at both ends of the NY pension slice.
+  const single = status === "single";
+  const row = eligible && upperRow(params, single ? "household-single" : "household-joint-head", agi);
+  const dependents = claimedDependents(input).length;
+  const people = single ? 1 : input.filingUnit.adults.length + dependents;
+  const household = row ? people * number(row, "amount", "USD/year") : 0;
+  // IT-270 lines 1–5. No investment income or pass-through credits in the visitor inputs.
+  const table = status === "married-filing-jointly" ? "elimination-joint" : "elimination-other";
+  const limits = rows(params[table], table);
+  const width = number(params, "elimination-width", "USD/year");
+  const remaining = dependents
+    ? Math.max(
+        0,
+        width - Math.max(0, agi - number(limits[Math.min(dependents, limits.length) - 1], "threshold", "USD/year")),
+      )
+    : 0;
   const limit = number(params, "fixed-through", "USD/year");
   const unknown = eligible && agi > limit && agi - Math.round(possibleDistributions(input.filingUnit.adults)) <= limit;
   const fixed = eligible && (agi <= limit || unknown) ? number(schedule, "fixed", "USD/year") : 0;
-  const bill = (income: number) => {
+  const bill = ({ taxableIncome: income, adjustedGrossIncome }: CreditInput["base"]) => {
     if (!income) return 0;
     const band = brackets.findLast(row => income > number(row, "from", "USD/year"));
     if (!band) throw new CoverageError("ny-resident-local-v1", "Missing NYC tax bracket");
@@ -71,9 +103,14 @@ function cityIncrement(input: CreditInput, params: Fields, lower: number, weight
           ? roundProduct(income, number(params, "first-reduction", "fraction"))
           : number(schedule, "reduction-base", "USD/year") +
             roundProduct(income - threshold, number(params, "excess-reduction", "fraction"));
-    return tax - reduction;
+    const line54 = Math.max(0, tax - household);
+    const eic = cityEic(params, adjustedGrossIncome, federalLines(input).earnedIncomeCredit);
+    // IT-270 lines 6–11 subtract care and EIC, but neither school credit.
+    // Care itself is already paid through the separate IT-216 ledger.
+    const elimination = roundShare(Math.max(0, line54 - care - eic), remaining, width);
+    return Math.max(0, line54 - eic - elimination - reduction);
   };
-  const full = bill(input.base.taxableIncome);
+  const full = bill(input.base);
   const partial = bill(lower);
   const allowed = Math.max(0, full - fixed) - Math.max(0, partial - fixed);
   const denied = full - partial;
@@ -98,6 +135,15 @@ export function newYorkLocal(input: CreditInput, credits: readonly AppliedCredit
   const set = data.incomeTax.base;
   const rule = set.status === "available" && set.programs.find(p => p.program === "ny-resident-base-v2");
   if (!rule) return;
+  // Filed base trials compare NY liability alone. Household trials always pass
+  // an explicit school election and already include the local payment in their score.
+  const { nyFixedCredit }: SchoolFacts = facts;
+  if (
+    facts.northeastClaimBound &&
+    nyFixedCredit === undefined &&
+    missingNyPayments(filingUnit, facts, number(rule.params, "pension-age", "years"))
+  )
+    throw new CoverageError("nyAfterBirthday", "Enter payment timing for New York local retirement tax (#696)");
   const params = group(rule.params["ny-resident-local-v1"], "ny-resident-local-v1");
   const lower = {
     ...base,
@@ -127,7 +173,8 @@ export function newYorkLocal(input: CreditInput, credits: readonly AppliedCredit
     return count;
   };
   const count = residents("nyc-resident");
-  const nyc = cityIncrement(input, params, lower.taxableIncome, count / population.stateTotal.value);
+  const care = credits.find(c => c.programId === "nyc-dependent-care-inventory")?.amount ?? 0;
+  const nyc = cityIncrement(input, params, lower, count / population.stateTotal.value, care);
   const increment = (nyc.increment * count + yonkers * residents("yonkers-resident")) / population.stateTotal.value;
   const wages = decimalSum(...input.workers.map(w => w.grossAnnualWages));
   return {

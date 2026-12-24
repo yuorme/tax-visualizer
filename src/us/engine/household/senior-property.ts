@@ -502,6 +502,8 @@ export function priceSeniorElection(
         disability: number(ny.params, "disability-age-under", "years"),
       }));
     if (age && age.status === "incomplete") return age;
+    // priceNortheast visits the displayed (ordinary pension) election first.
+    let shownScore: number | undefined;
     return priceNortheast(
       data,
       scenario.filingUnit,
@@ -512,7 +514,9 @@ export function priceSeniorElection(
         if (!age) return price(facts);
         const variant =
           facts.northeastPensionBound === "exempt" ? nyDisabilityScenario(scenario, age.value.disability) : undefined;
-        return priceNySchoolCredit(facts, trial => price(trial, variant));
+        const result = priceNySchoolCredit(facts, trial => price(trial, variant), shownScore);
+        if (result.status === "complete") shownScore ??= result.value.score;
+        return result;
       },
       v => v.score,
       scenario,
