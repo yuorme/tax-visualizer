@@ -100,5 +100,7 @@ export function localIncomePayment(data: JurisdictionData, wages: number): numbe
     return total + amount(area.residents) * areaTax;
   }, 0);
   const weighted = residentTaxDollars / amount(local.population.stateTotal);
-  return data.jurisdiction === "US-MI" || data.jurisdiction === "US-KY" ? weighted : weighted * (wages / benchmarkWages);
+  return data.jurisdiction === "US-MI" || data.jurisdiction === "US-KY"
+    ? weighted
+    : weighted * (wages / benchmarkWages);
 }

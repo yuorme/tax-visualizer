@@ -260,10 +260,11 @@ charges and the local and state payments at four decimals.
 ```sh
 a=scripts/us/acceptance
 fnm exec --using=26 node --import tsx "$a/batch.ts" --exceptions DE KY
-fnm exec --using=26 node --import tsx --test tests/us/p736/batch.test.ts tests/us/p736/states/DE/state.test.ts
+fnm exec --using=26 node --import tsx --test --test-concurrency=2 tests/us/p736/batch.test.ts tests/us/p736/states/DE/state.test.ts
 ```
 
-After independent review of [#1182](p1182-ky.md), expect two empty exception lists. The single-owner mutations in both states erase the aligned
+After independent review of [#1182](p1182-ky.md), expect two empty exception lists.
+The single-owner mutations in both states erase the aligned
 county zero, replace the statewide city payment with zero and combine two $9 errors in state
 income and property. Each fails independently, including the $18 combined error.
 

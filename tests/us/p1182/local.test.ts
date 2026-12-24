@@ -44,6 +44,7 @@ test("KY publisher rates and resident counts include only the 15 limited levies"
   assert.equal(local.status, "available");
   assert.ok(local.workerOccupationalSchedules && local.population);
   const { levies } = local.workerOccupationalSchedules;
+  const areas: typeof local.population.areas = local.population.areas;
   // Residents and per-employee fees at $10,000 and $1 million.
   const examples: Record<string, number[]> = {
     "ky-county-015": [145316, 95, 660.95],
@@ -65,7 +66,7 @@ test("KY publisher rates and resident counts include only the 15 limited levies"
   assert.deepEqual(Object.keys(levies).sort(), Object.keys(examples).sort());
   for (const [id, [people, low, high]] of Object.entries(examples)) {
     let residents = 0;
-    for (const area of local.population.areas) {
+    for (const area of areas) {
       if (!area.levies.some(l => l.id === id)) continue;
       assert.equal(area.residents.status, "available");
       residents += area.residents.value;
