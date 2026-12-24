@@ -265,6 +265,29 @@ worksheet (**+$1**).
 implemented December 4, 2026 before the statute-over-worksheets policy). Documented in
 [p414-south-central.md][ok-note] and [p4-sc.md][sc-note] ([#418][i418], [PR #571][pr571]).
 
+## Pennsylvania, 2026 — tax forgiveness for a dependent
+
+**The law.** [72 P.S. §7301(c.2)](verification/2026/sources/p989-pa-poverty-law.txt) defines a claimant as someone
+who "is not a dependent of another taxpayer for purposes of section 151" of the Internal Revenue Code. Section 7304
+gives forgiveness only to a claimant and has no exception for a dependent whose parents are poor.
+
+**The published form.** [Schedule SP](verification/2026/sources/p4-ne-pa-forgiveness.txt), questions 1 and 2, lets a
+dependent claim if the person who may claim them also qualifies. The Department's
+[PIT Guide](verification/2026/sources/p989-pa-pit-guide.txt), "Dependent Child as a Claimant", bases that exception on
+the General Assembly's intent in enacting the 1974 law.
+
+**Household impact.** A dependent student earning $8,000 has $246 of tax. Schedule SP forgives 40%, or $98.
+
+| Parents qualify | Statute | Schedule SP | Statute minus form |
+| --- | ---: | ---: | ---: |
+| Yes | $246 | $148 | **+$98** |
+| No | $246 | $246 | $0 |
+
+**Engine and status.** The engine follows the statute, by user decision on December 23, 2026
+([#989](https://github.com/yuorme/tax-visualizer/issues/989)). It asks nothing about the parents. The Philadelphia
+wage refund needs approved forgiveness, so a dependent gets none. The
+[verification note](verification/2026/us/p989-pa.md) has the calculations.
+
 ## Pennsylvania, 2025–2026 — child and dependent care credit income cap
 
 Pennsylvania's child and dependent care statute keys the credit percentage exclusively to *federal* AGI, but

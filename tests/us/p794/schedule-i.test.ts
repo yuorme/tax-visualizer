@@ -61,21 +61,58 @@ for (const f of golden.owners) {
 
 const net = (value?: number | null) => Number(value?.toFixed(2));
 
+function filed(s: ReturnType<typeof household>, { income, bar }: ReturnType<typeof complete>) {
+  const { quantities } = calculateHousehold(s, wisconsin());
+  return {
+    data: wisconsin().jurisdictions[0],
+    quantities,
+    workers: value(quantities.workers),
+    filingUnit: s.filingUnit,
+    jurisdictionInputs: bar.inputs,
+    elections: income.elections,
+    pass: "final" as const,
+    federal: { pass: "final" as const, lines: income.federal },
+    federalTaxSubtraction: 0,
+  };
+}
+
+function withoutPayment(input: ReturnType<typeof filed>) {
+  const [base] = value(calculateStateBase(input));
+  const schedule = value(calculateStateSchedule({ ...input, base }));
+  return { ...input, base, schedule };
+}
+
 for (const f of golden.amt) {
   test(`WI Schedule I limitation at federal AMT ${f.amt} on ${f.wage} wages`, () => {
     const s = household("US-WI", {
       status: "head-of-household",
       wages: [f.wage],
       dependents: [child(10)],
-      tenure: "owner",
-      entries: { annualCharitableGifts: f.gifts, annualMortgageInterest: f.interest },
-      overrides: { annualPropertyBill: 41000, propertyReliefAlreadyIncluded: true },
+      tenure: f.spending ? "renter" : "owner",
+      entries: {
+        annualCharitableGifts: f.gifts,
+        ...(f.spending ? { annualTaxableSpending: f.spending } : { annualMortgageInterest: f.interest }),
+      },
+      overrides: f.spending ? {} : { annualPropertyBill: f.bill ?? 41000, propertyReliefAlreadyIncluded: true },
     });
     const result = complete(s, wisconsin());
-    assert.equal(net(result.income.federal.alternativeMinimumTax), f.amt);
+    assert.equal(result.income.elections.federal, f.spending ? "itemized-sales-tax" : "itemized-income-tax");
+    assert.equal(result.income.federal.alternativeMinimumTax, f.amt);
     assert.equal(result.credit("wi-itemized-credit"), f.credit);
     assert.equal(result.tax("state-income"), f.state);
     assert.equal(net(result.bar.tax.netYearlyTax), f.annual);
+    const input = withoutPayment(filed(s, result));
+    if (f.amt || f.spending) assert.deepEqual(itemizedCredit(input), [f.credit, f.state]);
+    else {
+      gap(input);
+      input.federal.lines.alternativeMinimumTax = 0.01;
+      assert.deepEqual(itemizedCredit(input), [12500, 16920]);
+    }
+    if (f.amt && !f.spending) {
+      // A filed zero controls even when the underlying household computation was positive.
+      input.federal.lines.alternativeMinimumTax = 0;
+      gap(input);
+    }
   });
 }
 
@@ -93,7 +130,7 @@ const itemizedCredit = (input: CreditInput) => {
 function gap(input: CreditInput) {
   const result = calculateStateCredits(input);
   assert.equal(result.status, "incomplete");
-  assert.deepEqual(result.gaps.map(g => g.path).slice(-1), ["itemizedIncomeOrSalesTax"]);
+  assert.equal(result.gaps[0].path, "itemizedIncomeOrSalesTax");
 }
 
 for (const f of golden.omitted) {
@@ -116,17 +153,43 @@ for (const f of golden.omitted) {
     } else {
       assert.ok(large[0] - zero[0] <= 15);
       assert.deepEqual(zero, [f.credit, f.state]);
-      assert.deepEqual(itemizedCredit(omitted), zero);
+      if (f.withhold) {
+        assert.notEqual(large[1], zero[1]);
+        gap(omitted);
+      } else {
+        assert.deepEqual(large, zero);
+        assert.deepEqual(itemizedCredit(omitted), zero);
+      }
     }
   });
 }
 
+test("WI withholds even a $1 difference between payment endpoints", () => {
+  const facts = { wages: [341300], renter: true, gifts: 10010 };
+  assert.equal(itemizedCredit(returned(facts, { itemizedIncomeOrSalesTax: 0 }))[0], 499);
+  assert.equal(itemizedCredit(returned(facts, { itemizedIncomeOrSalesTax: 400000 }))[0], 500);
+  gap(returned(facts));
+});
+
+test("WI Worksheet B rounding gives a $16 range despite a $15 endpoint difference", () => {
+  const { wage, gifts, medical, payments } = golden.interior;
+  const facts = { wages: [wage], renter: true, gifts, medical };
+  for (const { paid, credit, state } of payments)
+    assert.deepEqual(itemizedCredit(returned(facts, { itemizedIncomeOrSalesTax: paid })), [credit, state]);
+  gap(returned(facts));
+});
+
 test("an omitted WI payment combines with an open rent fact", () => {
-  // Heat moves the school credit from $25 to $32 on $1,000 of rent. The payment moves $15.
+  // At $340,617 both payments give $500 of itemized credit, but heat moves the school credit $25 → $32.
+  const heat = returned({ wages: [340617], gifts: 10010, renter: true, rent: 1000 });
+  gap(heat);
+  heat.filingUnit.wiRentIncludesHeat = true;
+  assert.deepEqual(itemizedCredit(heat), [500, 17056]);
+  // At $351,250 the payment alone moves the credit $15.
   const input = returned({ wages: [351250], gifts: 10010, renter: true, rent: 1000 });
   gap(input);
   input.filingUnit.wiRentIncludesHeat = true;
-  assert.deepEqual(itemizedCredit(input), [485, 17885]);
+  gap(input);
   const paid = returned({
     wages: [351250],
     gifts: 10010,
@@ -147,31 +210,20 @@ test("an omitted WI payment is at least the capped federal SALT and combines wit
   });
   s.filingUnit.adults[0].annualQualifyingPension = 100;
   s.filingUnit.adults[0].wiPension = "ordinary";
-  const { bar, income } = complete(s, wisconsin());
-  const { quantities } = calculateHousehold(s, wisconsin());
-  const input = {
-    data: wisconsin().jurisdictions[0],
-    quantities,
-    workers: value(quantities.workers),
-    filingUnit: s.filingUnit,
-    jurisdictionInputs: bar.inputs,
-    elections: income.elections,
-    pass: "final" as const,
-    federal: { pass: "final" as const, lines: income.federal },
-    federalTaxSubtraction: 0,
-  };
-  assert.equal(income.federal.allowedSalt, income.federal.additionalLines.saltCap);
-  const [base] = value(calculateStateBase(input));
-  const schedule = value(calculateStateSchedule({ ...input, base }));
+  const input = filed(s, complete(s, wisconsin()));
+  const lines = input.federal.lines;
+  assert.equal(lines.allowedSalt, lines.additionalLines.saltCap);
+  const omitted = withoutPayment(input);
   // At $40,400 of tax the ratio is .9914 and the credit $1,487. No payment exceeds $1,500.
-  assert.deepEqual(itemizedCredit({ ...input, base, schedule }), [1487, 17323]);
+  gap(omitted);
+  const [base] = value(calculateStateBase(input, { itemizedIncomeOrSalesTax: 10400 }));
+  assert.deepEqual(itemizedCredit({ ...omitted, base }), [1487, 17323]);
   // A military pension saves $8 more. Either fact alone stays within $15.
   delete input.filingUnit.adults[0].wiPension;
   value(calculateStateBase(input, { itemizedIncomeOrSalesTax: 17000 }));
   const open = calculateStateBase(input);
   assert.equal(open.status, "incomplete");
-  // The filed base reports the first of the combined gaps.
-  assert.equal(open.gaps[0].path, "annualQualifyingPension");
+  assert.equal(open.gaps[0].path, "itemizedIncomeOrSalesTax");
 });
 
 test("WI Worksheet B line 4 removes at most 80% of the pool", () => {

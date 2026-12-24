@@ -1,5 +1,5 @@
 import type { FederalCalculator, FederalProvisionalCalculator } from "../../contracts/stages.ts";
-import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
+import { decimalProduct, decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
 import { form2441 } from "./care.ts";
 import { federalCredits } from "./credits.ts";
 import { deductions } from "./deductions.ts";
@@ -127,9 +127,7 @@ export const calculateFederal = (
       const amt = program(data, "incomeTax", "us-federal-amt-v1", filingUnit.filingStatus).params;
       // Form 6251 line 2b removes taxable property-tax recoveries from regular AGI.
       // Form 6251 adds back both the standard deduction and the Schedule 1-A senior deduction.
-      const amti =
-        decimalSum(agi, -(candidate.taxablePropertyTaxRecovery ?? 0), -proxy.propertyTaxRecovery) -
-        deduction.amtDeduction;
+      const amti = decimalSum(baseAgi, -(candidate.taxablePropertyTaxRecovery ?? 0), -deduction.amtDeduction);
       const amtExemption = Math.max(
         0,
         byStatus(amt, "exemption", filingUnit.filingStatus) -
@@ -138,10 +136,24 @@ export const calculateFederal = (
       );
       const amtTaxableExcess = Math.max(0, amti - amtExemption);
       const amtRateBoundary = number(amt, "upper-rate-start", "USD/year");
+      const lowerRate = number(amt, "lower-rate", "fraction");
+      const upperRate = number(amt, "upper-rate", "fraction");
       const tentativeMinimumTax =
-        Math.min(amtTaxableExcess, amtRateBoundary) * number(amt, "lower-rate", "fraction") +
-        Math.max(0, amtTaxableExcess - amtRateBoundary) * number(amt, "upper-rate", "fraction");
-      const alternativeMinimumTax = Math.max(0, tentativeMinimumTax - regular);
+        Math.min(amtTaxableExcess, amtRateBoundary) * lowerRate +
+        Math.max(0, amtTaxableExcess - amtRateBoundary) * upperRate;
+      let alternativeMinimumTax = 0;
+      if (tentativeMinimumTax > 0) {
+        // Keep the reported worksheet lines stable. Wisconsin Schedule I needs decimal
+        // arithmetic for the line 11 comparison to distinguish a tie from positive AMT.
+        const excess = decimalSum(amti, -amtExemption);
+        const line9 = decimalSum(
+          decimalProduct(Math.min(excess, amtRateBoundary), lowerRate),
+          decimalProduct(Math.max(0, decimalSum(excess, -amtRateBoundary)), upperRate),
+        );
+        const income = Math.max(0, decimalSum(agi, -deduction.line10Deduction, -enhanced));
+        const line10 = regularIncomeTax(income, filingUnit.filingStatus, data, true);
+        alternativeMinimumTax = Math.max(0, decimalSum(line9, -line10));
+      }
       const taxBeforeCredits = regular + alternativeMinimumTax;
       const earned = earnedIncomeCredit(filingUnit, earnedIncome, agi, data);
       const employeeFica = () => {

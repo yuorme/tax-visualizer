@@ -1,5 +1,5 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
-import type { FilingUnit, UsScenario } from "../../contracts/household.ts";
+import { type FilingUnit, federallyClaimable, type UsScenario } from "../../contracts/household.ts";
 import type { JurisdictionInputs, StateContext } from "../../contracts/stages.ts";
 import { group, number, positive, rows } from "../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
@@ -34,7 +34,7 @@ function paWorkers({ workers, filingUnit, jurisdictionInputs }: PaWages) {
       const adult = filingUnit.adults.find(a => a.id === w.workerId);
       if (!adult) throw new CoverageError("workers", "Missing PA worker");
       const pension = localRetirement(adult, jurisdictionInputs);
-      return { gross: decimalSum(w.grossAnnualWages, pension), earned: decimalSum(compensation(w), pension) };
+      return { adult, gross: decimalSum(w.grossAnnualWages, pension), earned: decimalSum(compensation(w), pension) };
     });
 }
 
@@ -85,19 +85,30 @@ function paPetitionRange({ data, workers, filingUnit, jurisdictionInputs }: PaWa
     number(sp.params, joint ? "married-full-income-cap" : "unmarried-full-income-cap", "USD/year") +
     count * number(sp.params, "per-dependent-child", "USD/year") +
     number(sp.params, "partial-last-excess", "USD/year");
-  const pay = decimalSum(
-    ...workers.map(compensation),
-    ...filingUnit.adults.map(a => paRetirementCompensation(a, jurisdictionInputs)),
-  );
+  const payFor = (adults: FilingUnit["adults"]) =>
+    decimalSum(
+      ...workers.filter(w => adults.some(a => a.id === w.workerId)).map(compensation),
+      ...adults.map(a => paRetirementCompensation(a, jurisdictionInputs)),
+    );
+  const pay = payFor(filingUnit.adults);
+  // A dependent forces separate returns. Only the claimant's return can establish positive compensation.
+  const claimantPay = filingUnit.adults.some(federallyClaimable)
+    ? payFor(filingUnit.adults.filter(a => !federallyClaimable(a)))
+    : pay;
   const premiums = Math.round(decimalSum(...workers.map(w => w.section125Reduction)));
-  return { pay, confirmed: ceiling(confirmed) - premiums, possible: ceiling(possible) - premiums };
+  return { pay, claimantPay, confirmed: ceiling(confirmed) - premiums, possible: ceiling(possible) - premiums };
 }
 
 function paPetitionEligible(input: PaWages) {
-  const { pay, confirmed, possible } = paPetitionRange(input);
+  const { pay, claimantPay, confirmed, possible } = paPetitionRange(input);
   const taxable = Math.round(pay);
-  if (!taxable || taxable > possible) return false;
+  if (!Math.round(claimantPay) || taxable > possible) return false;
   return taxable <= confirmed ? true : "unknown";
+}
+
+// A No to Ohio's income-limited exemption leaves the federal question open.
+export function paDependencyUnknown(a: FilingUnit["adults"][number]) {
+  return a.claimableAsDependent === undefined && a.ohExemptionAllowableToAnother === false;
 }
 
 /** Separate annual Act 32 returns. Philadelphia withholds on gross and refunds by petition after filing. */
@@ -128,21 +139,29 @@ export function paLocalWages(input: PaWages) {
       filed += tax * number(row, "residents", "count");
     }
   }
-  const gross = decimalSum(...workers.map(w => w.gross));
-  const cityPay = (gross * number(params, "philadelphia-residents", "count")) / population;
+  const cityPay = (group: typeof workers) =>
+    (decimalSum(...group.map(w => w.gross)) * number(params, "philadelphia-residents", "count")) / population;
   const rate =
     (before * number(params, "wage-rate", "percent") + after * number(params, "july-wage-rate", "percent")) / days;
-  const wage = (cityPay * rate) / 100;
-  const eligible = gross && flag(params, "claim-refund") && paPetitionEligible(input);
-  const relief = eligible ? wage - (cityPay * number(params, "petition-rate", "percent")) / 100 : 0;
-  const refundGap =
+  const wage = (cityPay(workers) * rate) / 100;
+  // Each worker needs their own approved petition. Both spouses still count toward the income limit.
+  const claimants = workers.filter(w => !federallyClaimable(w.adult));
+  const eligible = claimants.length && flag(params, "claim-refund") && paPetitionEligible(input);
+  const pay = cityPay(claimants);
+  const relief = eligible ? (pay * rate) / 100 - (pay * number(params, "petition-rate", "percent")) / 100 : 0;
+  let refundGap =
     eligible === "unknown" && relief > materiality.annualTaxUsd
       ? {
           path: "paDescendantRelationships",
           reason: "Schedule SP needs the claimed descendant's relationship for the Philadelphia refund (#909)",
         }
       : undefined;
-  const refund = eligible === true ? relief : 0;
+  if (relief && claimants.some(w => paDependencyUnknown(w.adult)))
+    refundGap = {
+      path: "claimableAsDependent",
+      reason: "Confirm federal dependency for the Philadelphia refund (#664)",
+    };
+  const refund = eligible === true && !refundGap ? relief : 0;
   const lst = paLocalServices(schedules, workers);
   const retired = input.filingUnit.adults.filter(
     a => !input.workers.some(w => w.workerId === a.id && w.grossAnnualWages),
@@ -179,11 +198,11 @@ export function paPensionTrials(input: PaWages): PaTrial[] {
   const targets = new Set(unknown.map(a => a.annualQualifyingPension ?? 0));
   const city = jurisdictionInputs.cityEffectivePercentOfGross;
   if (city.status === "available" && city.origin === "Default" && input.workers.some(w => w.grossAnnualWages)) {
-    const { pay, confirmed, possible } = paPetitionRange(input);
+    const { pay, claimantPay, confirmed, possible } = paPetitionRange(input);
     // Adding whole dollars moves the rounded SP entry by the same amount.
     // Test the first positive entry even when the state credit rounds to zero.
     const taxable = Math.round(pay);
-    if (!taxable) targets.add(1);
+    if (!Math.round(claimantPay)) targets.add(1);
     for (const ceiling of [confirmed, possible]) {
       targets.add(ceiling - taxable);
       targets.add(ceiling - taxable + 1);
