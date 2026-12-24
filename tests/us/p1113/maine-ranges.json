@@ -7,8 +7,9 @@
     "bill": 35009,
     "eligible": 3980,
     "gross": 1030,
-    "low": { "nontaxable": 150, "first": "ordinary", "second": "ordinary", "total": 50799 },
-    "high": { "nontaxable": 168, "first": "ineligible", "second": "ordinary", "total": 50817 },
+    "low": { "nontaxable": 150, "first": "ordinary", "second": "ordinary", "total": 50787 },
+    "high": { "nontaxable": 180, "first": "ineligible", "second": "ineligible", "total": 50808 },
+    "interior": { "nontaxable": 168, "first": "ineligible", "second": "ordinary", "total": 50805 },
     "blank": null
   },
   {
@@ -18,8 +19,9 @@
     "bill": 35505,
     "eligible": 3900,
     "gross": 1500,
-    "low": { "nontaxable": 163, "total": 50362.5 },
-    "high": { "nontaxable": 650, "total": 50381.5 },
+    "low": { "nontaxable": 150, "total": 50349.5 },
+    "high": { "nontaxable": 650, "total": 50369.5 },
+    "interior": { "nontaxable": 163, "total": 50350.5 },
     "blank": null
   },
   {
@@ -28,8 +30,9 @@
     "rent": 1420,
     "gifts": 21125,
     "gross": 1500,
-    "low": { "nontaxable": 150, "total": 10371 },
-    "high": { "nontaxable": 637, "total": 10390 },
+    "low": { "nontaxable": 150, "total": 10359 },
+    "high": { "nontaxable": 650, "total": 10379 },
+    "interior": { "nontaxable": 637, "total": 10378 },
     "blank": null
   },
   {
@@ -79,8 +82,8 @@
     "bill": 23511,
     "care": 60,
     "gross": 1200,
-    "low": { "nontaxable": 150, "star5": 60, "total": 26342 },
-    "high": { "nontaxable": 350, "star5": 0, "total": 26356 },
-    "blank": 26356
+    "low": { "nontaxable": 150, "star5": 60, "total": 26252 },
+    "high": { "nontaxable": 350, "star5": 0, "total": 26266 },
+    "blank": 26266
   }
 ]

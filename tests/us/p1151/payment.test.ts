@@ -26,6 +26,60 @@ for (const { state, status, tenure, payment, total } of golden.launch) {
   });
 }
 
+function arkansas(wages: number[], interest: number, expenses: number) {
+  const s = household("US-AR", {
+    status: "married-filing-jointly",
+    wages,
+    dependents: [child(4), child(2)],
+    tenure: "owner",
+    entries: { annualMortgageInterest: interest },
+    overrides: { annualPropertyBill: 0 },
+  });
+  s.filingUnit.dependentCare = {
+    persons: s.filingUnit.dependents.map(c => ({ personId: c.id, ageAtCare: c.age, netExpenses: expenses / 2 })),
+    excludedDependentCareBenefits: expenses ? 0 : 7500,
+  };
+  return s;
+}
+
+for (const { wages, interest, expenses, payments, totals } of golden.arkansas) {
+  test(`Arkansas prices both attendance answers at $${interest} interest and $${expenses} expenses`, () => {
+    const s = arkansas(wages, interest, expenses);
+    const data = dataFor(s.home);
+    const blank = calculateHousehold(s, data).results[0];
+    if (totals[0] - totals[1] > 15) {
+      assert.equal(blank.tax.netYearlyTax, null);
+      assert.equal(blank.incomeTax.status, "incomplete");
+      assert.ok(blank.incomeTax.gaps.some(g => g.path === "ar2441.attendance" && /certified facility/.test(g.reason)));
+    } else near(blank.tax.netYearlyTax, totals[0], "ordinary care");
+    for (const approvedDays of [0, 1]) {
+      s.filingUnit.ar2441 = { attendance: { approvedDays, otherDays: 1 - approvedDays } };
+      const { bar, income, tax } = complete(s, data);
+      assert.equal(income.elections.federal, !approvedDays && interest === 29500 ? "standard" : "itemized-income-tax");
+      assert.equal(income.estimatedStateLocalIncomeTaxPaid.value, payments[approvedDays]);
+      assert.equal(tax("state-income"), payments[0]);
+      near(bar.tax.netYearlyTax, totals[approvedDays], "signed tax");
+    }
+  });
+}
+
+test("Arkansas W-2 allocations span $15 for ordinary care and $21 for certified care", () => {
+  const s = arkansas([16000, 75000], 33042, 0);
+  const data = dataFor(s.home);
+  assert.equal(calculateHousehold(s, data).results[0].tax.netYearlyTax, null);
+  s.filingUnit.ar2441 = { attendance: { approvedDays: 0, otherDays: 1 } };
+  assert.equal(complete(s, data).bar.tax.status, "complete");
+  const attendance = { approvedDays: 1, otherDays: 0 };
+  s.filingUnit.ar2441 = { attendance };
+  assert.equal(calculateHousehold(s, data).results[0].tax.netYearlyTax, null);
+  for (const { first, payment, total } of golden.arkansasSplit) {
+    s.filingUnit.ar2441 = { attendance, firstSpouseWageAddition: first };
+    const { bar, income } = complete(s, data);
+    assert.equal(income.estimatedStateLocalIncomeTaxPaid.value, payment);
+    assert.equal(bar.tax.netYearlyTax, total);
+  }
+});
+
 const examples = {
   HI: { wages: [90000, 60000], age: 35, interest: 27000, children: [3, 1] },
   MO: { wages: [40000], age: 68, interest: 15000, children: [] },

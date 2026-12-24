@@ -1,4 +1,38 @@
 {
+  "arkansas": [
+    {
+      "wages": [70000, 60000],
+      "interest": 30000,
+      "expenses": 6000,
+      "payments": [2613, 2853],
+      "totals": [17247, 17217]
+    },
+    {
+      "wages": [70000, 60000],
+      "interest": 29500,
+      "expenses": 6000,
+      "payments": [2628, 2868],
+      "totals": [17316, 17292]
+    },
+    {
+      "wages": [100000, 90000],
+      "interest": 30000,
+      "expenses": 1700,
+      "payments": [4998, 5066],
+      "totals": [38232.44, 38217.48]
+    },
+    {
+      "wages": [100000, 90000],
+      "interest": 30000,
+      "expenses": 1725,
+      "payments": [4997, 5066],
+      "totals": [38225.66, 38210.48]
+    }
+  ],
+  "arkansasSplit": [
+    { "first": 17, "payment": 1406, "total": 10220.5 },
+    { "first": 2137, "payment": 1385, "total": 10199.5 }
+  ],
   "launch": [
     {
       "state": "ID",

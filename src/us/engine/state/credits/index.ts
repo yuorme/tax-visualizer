@@ -389,7 +389,7 @@ export function createStateCreditCalculator(
             const refund = input.data.jurisdiction === "US-NJ" ? result.amount : amount;
             returnLines.priorYearPropertyTaxRefund = (returnLines.priorYearPropertyTaxRefund ?? 0) + refund;
           }
-          // Separate payments count in household tax but do not reduce Schedule A income tax paid.
+          // North Dakota's state line nets income tax refunds only. Separate payments stay in household tax.
           if (
             !component.propertyBillRelief &&
             program.params["paid-separately"] !== true &&

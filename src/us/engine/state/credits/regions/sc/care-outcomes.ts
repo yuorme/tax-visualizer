@@ -112,13 +112,13 @@ function arkansasAllocationFits(
     careRule.params,
   );
   const days = filingUnit.ar2441?.attendance;
-  const scores = new Map<number, number>();
-  const score = (stateTax: number) => {
-    const cached = scores.get(stateTax);
+  const federalTaxes = new Map<number, number>();
+  const federalTax = (paid: number) => {
+    const cached = federalTaxes.get(paid);
     if (cached !== undefined) return cached;
     const payment = {
       ...primary.estimatedStateLocalIncomeTaxPaid,
-      value: decimalSum(Math.max(0, stateTax), inputs.deductibleLocalTax),
+      value: decimalSum(paid, inputs.deductibleLocalTax),
     };
     const federal = calculateFederal({
       scenario: inputs.scenario,
@@ -134,9 +134,13 @@ function arkansasAllocationFits(
       },
     });
     if (federal.status === "incomplete") throw new CoverageError(federal.gaps[0].path, federal.gaps[0].reason);
-    const result = decimalSum(Math.min(fixedFederal, federal.value.netIncomeTax), stateTax);
-    scores.set(stateTax, result);
+    const result = Math.min(fixedFederal, federal.value.netIncomeTax);
+    federalTaxes.set(paid, result);
     return result;
+  };
+  const score = (net: number, refund: number) => {
+    const paid = Math.max(0, net + refund);
+    return decimalSum(federalTax(paid), paid, -refund);
   };
   let low = Infinity;
   let high = -Infinity;
@@ -151,8 +155,8 @@ function arkansasAllocationFits(
       let certifiedScore = Infinity;
       for (const liability of liabilities) {
         const net = liability(share) - total;
-        ordinaryScore = Math.min(ordinaryScore, score(Math.max(-refund, net)));
-        certifiedScore = Math.min(certifiedScore, score(Math.max(-maximum, net)));
+        ordinaryScore = Math.min(ordinaryScore, score(net, refund));
+        certifiedScore = Math.min(certifiedScore, score(net, maximum));
       }
       low = Math.min(low, ordinaryScore, certifiedScore);
       high = Math.max(high, ordinaryScore, certifiedScore);
@@ -229,7 +233,7 @@ export function careElectionOutcome(inputs: CareElectionInputs, price: Price): S
     if (!arkansasAllocationFits(inputs, unit, routes, fixedFederal, addition, limit)) return;
   } else if (attendances.length > 1) {
     const certified = winner(withAttendance(attendances[1]));
-    if (!certified || Math.abs(certified.score - run.winner.score) > limit) return;
+    if (!certified || Math.abs(decimalSum(certified.score, -run.winner.score)) > limit) return;
   }
   return run.winner;
 }

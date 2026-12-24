@@ -511,7 +511,7 @@ test("Only confirmed assistance opens a third row beyond the $15 railroad and H 
   }
 });
 
-test("An intermediate payment can cross the federal tax table and widen a $12 range to $16", () => {
+test("Schedule H leaves the same federal row for zero, partial and full assistance", () => {
   const s = household("US-DC", {
     wages: [50000],
     entries: { annualCharitableGifts: 21013, monthlyQualifyingRent: 840.83 },
@@ -523,13 +523,33 @@ test("An intermediate payment can cross the federal tax table and widen a $12 ra
   }
 });
 
-test("A possible $18 H award opens assisted sales rows even when federal tax narrows the first row to $15", () => {
+test("DC gift deductions still straddle the federal row with the full Schedule H refund", () => {
+  for (const [annualCharitableGifts, taxable, total] of [
+    [20996, 27699, 8435],
+    [20995, 27700, 8441],
+  ]) {
+    const s = household("US-DC", { wages: [50000], entries: { annualCharitableGifts, monthlyQualifyingRent: 840.83 } });
+    s.filingUnit.dcRental = ordinary;
+    assert.deepEqual(district(s), { credit: 18, total });
+    const row = districtBar(s);
+    assert.equal(row.incomeTax.status, "complete");
+    assert.equal(row.incomeTax.value.federal.taxableIncome, taxable);
+  }
+});
+
+test("A possible $18 H award withholds even the fixed-spending result", () => {
   const s = household("US-DC", {
     wages: [50000],
     entries: { annualCharitableGifts: 21012, monthlyQualifyingRent: 840.83 },
   });
   const { fixed, three, tenThousand } = bounds.itemizedSales;
-  assert.equal(district(s).total, fixed);
+  assert.equal(districtBar(s).tax.netYearlyTax, fixed);
+  assert.deepEqual(district(s).gaps, ["quantities.housingSubsidyStatus"]);
+  s.filingUnit.dcRental = exempt;
+  assert.deepEqual(district(s), { credit: 0, total: 8452 });
+  s.filingUnit.dcRental = ordinary;
+  assert.deepEqual(district(s), { credit: 18, total: 8434 });
+  delete s.filingUnit.dcRental;
   delete s.household.annualTaxableSpending;
   for (const status of [undefined, "unknown"] as const) {
     s.housingSubsidyStatus = status;

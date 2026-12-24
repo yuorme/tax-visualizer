@@ -132,10 +132,17 @@ function amounts(env: CreditEnvironment, params: Fields) {
     const laterCredits = other
       ? (env.selectedUnits ?? [env.input]).reduce((sum, unit) => sum + additionalAmount(unit, other.params), 0)
       : 0;
-    if (total - Math.max(0, room.total - laterCredits) > number(params, "missing-facts-tolerance", "USD/year"))
+    // Even a fully usable ordinary credit reduces withholding. Price both attendance
+    // endpoints through all household elections, including a possible switch to itemizing.
+    const pricePayment =
+      env.input.federalCareSource === "household" && env.input.elections.federal === "itemized-income-tax";
+    if (
+      pricePayment ||
+      total - Math.max(0, room.total - laterCredits) > number(params, "missing-facts-tolerance", "USD/year")
+    )
       throw new CoverageError(
         "ar2441.attendance",
-        "AR1000EC certified facility attendance affects the refundable credit. See https://github.com/yuorme/tax-visualizer/issues/669.",
+        "Arkansas tax depends on how many care days were at an AR1000EC certified facility. Certification can change both the refund and the federal deduction. See https://github.com/yuorme/tax-visualizer/issues/669.",
       );
   }
   const refund = young && days ? roundShare(total, days.approvedDays, days.approvedDays + days.otherDays) : 0;
