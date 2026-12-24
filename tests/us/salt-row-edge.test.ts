@@ -20,6 +20,7 @@ interface Owner {
   property: number;
   countyPercent?: number;
   filedCountyPayment?: number;
+  idFoodMonths?: number;
 }
 
 const singleOwner: Owner = { wages: [80013], property: 2000 };
@@ -70,6 +71,7 @@ function priceOwner(column: JurisdictionData, interest: number, owner: Owner) {
         : { countyEffectivePercentOfGross: owner.countyPercent, cityEffectivePercentOfGross: 0 }),
     },
   });
+  if (owner.idFoodMonths !== undefined) scenario.filingUnit.adults[0].idFoodMonths = owner.idFoodMonths;
   if (column.jurisdiction === "US-VA") for (const a of scenario.filingUnit.adults) a.vaDisabilityIncome = 0;
   if (column.jurisdiction === "US-WV")
     for (const a of scenario.filingUnit.adults) Object.assign(a, { wvDisabled: false, wvSurvivor: "none" });
@@ -230,6 +232,9 @@ for (const column of year.jurisdictions) {
     }
     const gap = paymentGaps[column.jurisdiction];
     for (const [side, result] of straddle(column, owner, edge).entries()) {
+      if (column.jurisdiction !== "US-ID") {
+        assert.ok(result.income.stateTaxes.every(unit => unit.refundableCredits.every(c => c.amount === 0)));
+      }
       // PA-40 rounds to $2,456. Add the weighted EIT and Wage Tax and exclude the $39.28 of weekly LST.
       if (column.jurisdiction === "US-PA") near(result.expectedPayment, 3686.0923103687683, "PA income tax payment");
       assertReturn(result, owner, side === 0 ? lowerTax : upperTax, gap?.payment[side], gap?.federalTax[side]);
@@ -242,6 +247,19 @@ function jurisdiction(home: JurisdictionData["jurisdiction"]) {
   assert.ok(column, home);
   return column;
 }
+
+// The other 50 jurisdictions already have no refundable award in the row-edge pair above.
+test("ID full-year and zero food credit months have the same payment at both original interest amounts", () => {
+  for (const interest of [20364, 20365]) {
+    for (const months of [0, 12]) {
+      const owner = { ...singleOwner, idFoodMonths: months };
+      const result = priceOwner(jurisdiction("US-ID"), interest, owner);
+      assert.equal(result.income.stateTaxes[0].netIncomeTax, months ? 2649 : 2804);
+      assert.equal(result.expectedPayment, 2804);
+      assertReturn(result, owner, 6774);
+    }
+  }
+});
 
 test("PA rounds each EIT return before weighting and preserves the homeowner's federal row", () => {
   const scenario = household("US-PA", {

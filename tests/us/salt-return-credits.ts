@@ -3,7 +3,7 @@ import type { StateTaxBase } from "../../src/us/contracts/stages.ts";
 import type { JurisdictionData } from "../../src/us/data/schema.ts";
 import { amount, fields, rate, rows } from "./salt-return-method.ts";
 
-/** Offsets for the dependent-free, full-year wage homeowners in the row-edge probes. */
+/** Nonrefundable offsets for the dependent-free, full-year wage homeowners in the row-edge probes. */
 export function incomeTaxCredits(
   data: JurisdictionData,
   base: StateTaxBase,
@@ -24,8 +24,6 @@ export function incomeTaxCredits(
           case "ca-exemption-credits":
             return credits + amount(fields(p.personal)[status]);
           case "de-personal-credit-v1":
-          case "id-food-credit":
-          case "id-food-credit-v2":
           case "per-person-nonrefundable-credit":
             return credits + amount(p["per-person"]) * base.adultIds.length;
           case "ga-eligible-itemizer-v1":

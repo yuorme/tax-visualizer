@@ -132,7 +132,7 @@ def add_household(situation, row):
     if row["incomeTaxPayment"] is not None:
         # Use the same estimated payments, including deductible state-plan remittances. PE
         # still calculates the actual state, county/city and occupational liabilities independently.
-        # Separate returns/refundable credits can reduce the combined estimated payment to zero.
+        # Arkansas keeps its net payment. Other estimates use withholding before refundable credits.
         local = min(row["localPayment"], row["incomeTaxPayment"])
         tax_unit["state_withheld_income_tax"] = {year: row["incomeTaxPayment"] - local}
         tax_unit["local_income_tax"] = {year: local}

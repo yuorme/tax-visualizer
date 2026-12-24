@@ -140,7 +140,7 @@ function paAward(env: CreditEnvironment, params: Fields, dependents: number) {
   if (employee.forgiveness !== employer.forgiveness || employee.refund !== employer.refund)
     throw new CoverageError(
       "excludedDependentCareBenefits",
-      "Pennsylvania tax forgiveness or the Philadelphia Wage Tax refund depends on who paid for dependent care. The calculator cannot distinguish payroll deductions from employer payments (#1154).",
+      "Pennsylvania tax forgiveness or the Philadelphia Wage Tax refund depends on who paid for dependent care. The calculator cannot distinguish payroll deductions from employer payments (original report #1154). See https://github.com/yuorme/tax-visualizer/issues/700",
     );
   return employee.amount;
 }

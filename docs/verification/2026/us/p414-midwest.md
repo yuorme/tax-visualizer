@@ -604,10 +604,9 @@ the pinned comparison. [Four retiree differences](p870.md#evidence-and-limits) r
   $1,900, while one dollar above it allows zero. [MCL 206.520][mi-homestead] · [Treasury PA 24 update][mi-tips]
 - An owner earns $65,000, pays $6,000 in property tax and $15,000 in mortgage interest, and enters zero local
   income tax. Line 17 gives $2,512, and the $1,900 capped homestead credit falls to $1,710 after phase-out.
-  The engine subtracts this credit from current-year income-tax payments and passes $802 into federal Schedule A.
-  It gives $43,198 federal taxable and $4,933 federal tax. If the owner pays both taxes in 2026 and receives
-  the 2026 homestead credit in 2027, current-year Schedule A includes all $2,512 of income tax and $6,000 of
-  property tax. Federal taxable income is $41,488 and tax is $4,729, a $204 difference. The next-year property
+  The signed state balance is $802. [Ordinary withholding](p1151.md) puts $2,512 on Schedule A
+  alongside $6,000 of property tax. Federal taxable income is $41,488 and tax is $4,729, down $204.
+  The next-year property
   tax recovery is subject to the federal tax benefit rule. [Michigan booklet, page 3][mi-rounding]
   · [Schedule A line 5b][mi-salt]
 

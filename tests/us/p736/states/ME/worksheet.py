@@ -247,7 +247,8 @@ def compute(
         )
         awards = {**credits, **split(pre, child, 0)}
         net = pre - sum(awards.values())
-        payment = max(0, net + county + city) + (leave if method == "itemized-income-tax" else 0)
+        withheld = pre - sum(v for k, v in awards.items() if k.endswith(":nonrefundable"))
+        payment = withheld + county + city + (leave if method == "itemized-income-tax" else 0)
         salt = min(40400, prop + (sales if method == "itemized-sales-tax" else payment)) if item else 0
         deductions = gift + mortgage + med + salt if item else std
         if item and deductions <= std and results[0]["lines"]["state-income"] <= net:

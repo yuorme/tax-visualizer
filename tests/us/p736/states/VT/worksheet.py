@@ -233,9 +233,9 @@ def compute(
         "vt-owner-property-credit": 0,
         "vt-general-charitable-credit": gift_credit,
     }
-    # Remit only a positive net. Re-evaluate Schedule A using that payment.
+    # Only the charitable credit reduces withholding for these households.
     net = pre - sum(credits.values())
-    paid = max(0, net) + county + city
+    paid = pre - gift_credit + county + city
     mortgage = hh.get("annualMortgageInterest", row.get("mortgageInterest", 0)) if interest else 0
     items = mortgage + allowable + med
     salt = min(40400, prop + max(paid, sales))
