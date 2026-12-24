@@ -131,6 +131,8 @@ class Pair {
   }
   start(stored: Parameters<Store["start"]>[0]) {
     this.state = this.store.start(stored, `load${++this.loads}`);
+    // No event or reply outlasts the page it was for.
+    this.boxes.clear();
     this.asked = undefined;
     this.model.limits = undefined;
   }
@@ -161,7 +163,9 @@ class Pair {
         const isOld = old && (!this.shows(step.box) || this.store.groupOf(state.snapshot, old.field) !== old.group);
         if (!isOld) return;
         this.send({ type: "type", ...old, text: step.text });
-        return this.send({ type: "leave", group: old.group });
+        // Its person may still have other boxes open, which nobody has left.
+        if (!state.drafts.open[old.group]) this.send({ type: "leave", group: old.group });
+        return;
       }
       case "clear":
         if (!this.shows(step.box)) return;
@@ -194,9 +198,10 @@ class Pair {
       case "remove": {
         if (!isHere(step.name)) return;
         const isRow = step.name.startsWith("r");
+        const box = { r: "days", o: "careAge" }[step.name[0]] ?? "age";
         this.send({
           type: "remove",
-          field: this.field(`${step.name}.${isRow ? "days" : "age"}`).replace(/\/[^/]*$/, ""),
+          field: this.field(`${step.name}.${box}`).replace(/\/[^/]*$/, ""),
         });
         return isRow ? m.removeRow(model, step.name) : m.removePerson(model, step.name);
       }
@@ -231,8 +236,14 @@ class Pair {
       case "newTab":
         // Another tab of the same browser. It has the finished household and none of this tab's entries.
         this.start({ device: this.store.saves(state).device });
-        for (const name of model.open.keys())
-          if (!m.isAccepted(model, name)) this.seen.delete(this.ids.get(name) ?? "");
+        // Ids that never got further than this tab's unfinished entries mean nothing there.
+        for (const id of this.seen)
+          if (
+            ![JSON.stringify(state.snapshot), ...[...this.links.values()].map(link => link.hash)].some(t =>
+              t.includes(id),
+            )
+          )
+            this.seen.delete(id);
         return model.open.clear();
       case "ask":
         this.asked = { request: { revision: state.snapshot.revision, view: this.view }, version: model.version };
@@ -462,7 +473,10 @@ function choose(pair: Pair, random: () => number, count: number): Step {
     [6, () => ({ do: "reply", total: pick([3000, 6000]), quality: pick([500, 2300, 3000]) })],
   ];
   let place = random() * steps.reduce((sum, [weight]) => sum + weight, 0);
-  for (const [weight, step] of steps) if ((place -= weight) < 0) return step();
+  for (const [weight, step] of steps) {
+    place -= weight;
+    if (place < 0) return step();
+  }
   return { do: "reload" };
 }
 

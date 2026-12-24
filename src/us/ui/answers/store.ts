@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { restoreUsScenario } from "../../../ui/country/us-scenario.ts";
-import { changeHome, retainKansasReceipt, type UsScenario } from "../../contracts/household.ts";
+import { changeHome, newCareDaysProblem, retainKansasReceipt, type UsScenario } from "../../contracts/household.ts";
 import type { Jurisdiction } from "../../contracts/values.ts";
 import * as owners from "./owners.ts";
 import { care, type GroupId, groupOf, homeBill, personOf, within } from "./owners.ts";
@@ -163,16 +163,6 @@ function accept(state: State, { assumed, ...next }: Proposal): State {
   return { ...state, snapshot, drafts: { ...state.drafts, revision, nextId }, changes };
 }
 
-/** Typing can't take a child over the year's days. Older links that do still open, and their rows can be removed. */
-function checkCareDays(next: UsScenario, before: UsScenario) {
-  const limit = (Date.UTC(next.year + 1, 0) - Date.UTC(next.year, 0)) / 86_400_000;
-  for (const [id, rows] of Object.entries(next.filingUnit.nmPitRc?.qualifyingCare ?? {})) {
-    const days = rows.reduce((sum, row) => sum + row.days, 0);
-    if (days > limit && sorted(rows) !== sorted(before.filingUnit.nmPitRc?.qualifyingCare?.[id]))
-      throw new Refusal(`These statements add up to ${days} days and ${next.year} has ${limit}.`);
-  }
-}
-
 const raise = (next: Proposal, state: string) => {
   next.bills = { ...next.bills, [state]: (next.bills[state] ?? 0) + 1 };
 };
@@ -219,7 +209,9 @@ function write(state: State, group: GroupId, open: OpenGroup): Proposal {
   }
   next.assumed = next.assumed.filter(field => !open.touched.includes(field));
   if (group.startsWith("bill/")) replaceBill(next, state.snapshot, group.split("/")[1], open);
-  if (isTyped(open, statementOf(id)) && !get(next, statementOf(id))) throw new Refusal("Finish this entry.");
+  // Somebody who was added stays unfinished while every box is blank.
+  const entries = isPerson ? [adults, dependents, care].map(list => `${list}/${at(id)}`) : [];
+  if (entries.some(entry => isTyped(open, entry) && !get(next, entry))) throw new Refusal("Finish this entry.");
   const member = rosterOf(next).find(person => person.id === id);
   if (!member) return next;
 
@@ -266,7 +258,9 @@ function attempt(state: State, group: GroupId): State {
     return close(state, group);
   try {
     const next = accept(state, write(state, group, open));
-    checkCareDays(next.snapshot.household, state.snapshot.household);
+    // Older links with too many days for one child still open, and their rows can be removed.
+    const tooManyDays = newCareDaysProblem(next.snapshot.household, state.snapshot.household);
+    if (tooManyDays) throw new Refusal(tooManyDays);
     for (const field of open.touched) {
       const value = within(field, maineSplit) ? undefined : readText(field, open.text[field]);
       if (value !== undefined && sorted(get(next.snapshot, field)) !== sorted(value))

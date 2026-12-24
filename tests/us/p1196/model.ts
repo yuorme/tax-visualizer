@@ -85,7 +85,7 @@ function meaning(box: Box, text: string): Value | undefined {
   if (text === "") return undefined;
   if (name === "noDays") return text === "none" ? true : "?";
   if (yesNo.has(name)) return text === "yes" ? true : text === "no" ? false : "?";
-  const digits = name === "wages" ? text.replace(",", "") : text;
+  const digits = name === "wages" ? text.replace(/,(\d{3})$/, "$1") : text;
   if (!/^\d+(\.\d\d?)?$/.test(digits)) return "?";
   const amount = whole.has(name) ? Math.round(Number(digits)) : Number(digits);
   if (integer.has(name) && !Number.isInteger(amount)) return "?";
@@ -95,7 +95,7 @@ function meaning(box: Box, text: string): Value | undefined {
 const all = ({ adults, children, care }: Saved) => [...adults, ...children, ...care];
 const dropBoxes = (saved: Saved, gone: (box: Box) => boolean) => {
   for (const box of [...saved.answers.keys()]) if (gone(box)) saved.answers.delete(box);
-  for (const box of [...saved.assumed]) if (gone(box)) saved.assumed.delete(box);
+  for (const box of [...saved.assumed]) if (box.includes(".") && gone(box)) saved.assumed.delete(box);
 };
 const without = <T>(list: T[], item: T) => list.filter(other => other !== item);
 

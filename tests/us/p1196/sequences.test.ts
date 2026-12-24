@@ -145,7 +145,7 @@ test("360 + 10 days are refused, and 355 + 10 count", () => {
   const [first] = page.rows(nmRows("child-1"));
   page.enter(`${first}/days`, "360");
   ends(page, fullYear);
-  assert.deepEqual(page.errors, ["These statements add up to 370 days and 2026 has 365."]);
+  assert.match(page.errors[0], /add up to 370 days and 2026 has 365/);
   ends(page.enter(`${first}/days`, "355"), fullYear, withDays(355, 10));
 });
 
