@@ -19,6 +19,7 @@ import { priceWestReturn } from "../west/bounds.ts";
 import { priceNmExposure } from "../west/new-mexico.ts";
 import { combineEvidence, trackCreditMap, trackEvidence } from "./evidence.ts";
 import { hasForm2441Lines } from "./form-2441-match.ts";
+import { newYorkLocal } from "./regions/ne/new-york-local.ts";
 import { stateCreditJurisdictions, stateCreditRegistry } from "./registry.ts";
 import { bindSelectedUnits, type SelectedUnitInput } from "./selected-units.ts";
 import { CoverageError, dataRefundability, federalLines, propertyTaxAfterRelief, unmodelled } from "./shared.ts";
@@ -407,6 +408,8 @@ export function createStateCreditCalculator(
       }
       returnLines.incomeTaxAfterCredits =
         input.schedule.taxBeforeCredits - usedNonrefundable - refundableIncomeTaxCredits;
+      if (input.data.jurisdiction === "US-NY")
+        Object.assign(returnLines, newYorkLocal(input, [...nonrefundableCredits, ...refundableCredits]));
       return {
         unitId: input.base.unitId,
         taxBeforeCredits: input.schedule.taxBeforeCredits,
