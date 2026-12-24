@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { finishEdits } from "../../e2e/helpers/finish-edits.mjs";
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
 const [owner, family] = JSON.parse(readFileSync(new URL("../p8b/households.json", import.meta.url), "utf8"));
@@ -322,6 +323,7 @@ try {
         hasTouch: true,
       });
       const page = await context.newPage();
+      finishEdits(page);
       const errors = [];
       page.on("pageerror", e => errors.push(e.message));
       page.on("request", r => {

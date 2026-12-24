@@ -316,6 +316,10 @@ export interface StateIncomeTax {
   refundableCredits: readonly AppliedCredit[];
   /** Separately funded local payment, excluded from state liability and deductible local tax. */
   localSupplement?: AppliedCredit;
+  /** When present, replace only the local lines estimated on this return. */
+  localEstimates?: Partial<
+    Record<"county-income" | "city-income", { assumption: string; evidence: readonly Evidence[] }>
+  >;
   netIncomeTax: number; // signed annual USD, with credits already reconciled
   returnLines: Readonly<Record<string, number>>;
 }

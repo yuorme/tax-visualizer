@@ -223,7 +223,8 @@ test("wave 8 replays Oregon alongside ME, NH, NM and OK without changing the pro
 test("OR annual hours from the editor reproduce flat reporting on both published returns", () => {
   const { result, cases, check, verify } = guardedPreview("OR", ctx);
   const detail = summary(result);
-  assert.equal(result.digest, "9b670721c90dd76cc7c29794e4bef6ecf4b5ab101e25a770a15a1b8b39b8ea67");
+  // https://github.com/yuorme/tax-visualizer/pull/1187#issuecomment-8047610326
+  assert.equal(result.digest, "8f5acc71c8025a9a0105292dd26dab90a202288c7f047cf37533a9de515863e5");
   assert.deepEqual([detail.cases, detail.pass, detail.rawMismatch, detail.otherBlockers], [30, 30, 14, 0]);
   assert.equal(detail.publication, "published");
   assert.equal(detail.worst?.id, "OR/single-eitc/owner");

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { globSync, mkdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { finishEdits } from "../../e2e/helpers/finish-edits.mjs";
 import { settle } from "../../e2e/page.mjs";
 
 const file = new URL("../../../dist/index.html", import.meta.url).href;
@@ -14,6 +15,40 @@ const regionFiles = globSync("{northeast,midwest,south-atlantic,south-central,we
 const collected = regionFiles.map(path => `US-${path.split("/").at(-1).split(".")[0]}`);
 function address({ country, year, ...draft }) {
   return `${file}#${new URLSearchParams({ s: "1", country, year: String(year), draft: JSON.stringify(draft) })}`;
+}
+
+async function oregonLocalRow(page, open, fits) {
+  const single = {
+    ...owner,
+    home: "US-OR",
+    homeOverrides: undefined,
+    household: {},
+    filingUnit: {
+      ...owner.filingUnit,
+      adults: [{ id: "adult-1", age: 35, eligibleSsn: true, grossAnnualWages: 300000 }],
+    },
+  };
+  const check = async (root, amount) => {
+    const line = page.locator(`${root} [data-line="county-income"]`);
+    const text = await line.textContent();
+    assert.ok(text.startsWith(`${amount} · Default · `), text);
+    assert.match(text, /live and work in the same place/);
+    assert.match(text, /Metro SHS applies in the Metro district/);
+    assert.match(text, /Preschool for All applies only in Multnomah County/);
+    assert.match(text, /Most Oregonians pay neither/);
+    const source = page.locator(root).getByRole("button", { name: "Source for county income tax" });
+    assert.match(await source.getAttribute("data-tip"), /MET-40.*MC-40/);
+    await fits();
+  };
+  await open(single);
+  await check("#us-estimate", "$1,232");
+  const field = page.locator("#us-topic-countyEffectivePercentOfGross");
+  assert.equal(await field.textContent(), "Estimated tax $1,231.97");
+  const tip = page.getByRole("button", { name: "About county effective % of gross wages" });
+  assert.match(await tip.getAttribute("data-tip"), /Most Oregonians pay neither/);
+  await open({ ...single, home: "US-CA" });
+  await page.selectOption("#us-destination", "US-OR");
+  await check("#us-comparison", "$1,213");
 }
 
 async function householdLocalRows(page, open, fits) {
@@ -187,6 +222,7 @@ try {
     for (const colorScheme of ["light", "dark"]) {
       const context = await browser.newContext({ viewport: { width, height: 850 }, colorScheme, offline: true });
       const page = await context.newPage();
+      finishEdits(page);
       const errors = [];
       page.on("pageerror", error => errors.push(error.message));
       page.on("request", request => {
@@ -265,6 +301,7 @@ try {
       await open({ ...indiana, homeOverrides: { ...bill, countyEffectivePercentOfGross: 1 } });
       assert.equal(await countyLine.textContent(), "$1,010 at 1% · User-entered");
 
+      await oregonLocalRow(page, open, fits);
       await householdLocalRows(page, open, fits);
       await open(owner);
       await total("$29,660");
@@ -663,7 +700,7 @@ try {
       await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
       const stale = draft();
       assert.deepEqual(stale.filingUnit.meCareProviderExpenses, { regular: 4100, star5: 3000 });
-      await page.fill("#us-dependent-age-1", "1");
+      await page.locator("#us-dependent-age-1").typeOnly("1");
       await page.keyboard.press("Tab");
       const checkAgeEdit = async () => {
         await total("$18,864");
@@ -738,7 +775,7 @@ try {
         qualifyingHomesteadPercent: 10,
       });
       // Raising wages above the cap hides the DP-8 inputs and clears the stale parcel.
-      await page.fill("#us-wages-1", "50000");
+      await page.locator("#us-wages-1").typeOnly("50000");
       await page.keyboard.press("Tab");
       await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
       await nhTown.waitFor({ state: "detached" });
