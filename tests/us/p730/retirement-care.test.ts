@@ -9,6 +9,7 @@ import { calculateWageBases } from "../../../src/us/engine/federal/wages.ts";
 import {
   applyCareDraft,
   applyCareDrafts,
+  careAgeProblem,
   careDraftFromScenario,
   careDraftsFromScenario,
   carePersonOptions,
@@ -723,15 +724,17 @@ test("dependent care validation, filing-unit synchronization (including MFJ->Sin
   syncDependentCareWithFilingUnit(prevUnit, nextUnit);
   assert.deepEqual(nextUnit.dependentCare?.persons, [{ personId: "care-person-1", ageAtCare: 7, netExpenses: 2500 }]);
 
-  // Changing child-1's age from 4 to 8 syncs out-of-range ageAtCare to 8, while age 4 -> 5 keeps valid ageAtCare 4.
+  // Year-end age 4 -> 5 still fits care at 4. Age 8 doesn't, and the visitor is asked instead of the answer changing.
   const age5 = structuredClone(prevUnit);
   age5.dependents[0].age = 5;
   syncDependentCareWithFilingUnit(prevUnit, age5);
   assert.equal(age5.dependentCare?.persons[0].ageAtCare, 4);
+  assert.equal(careAgeProblem(age5), undefined);
   const age8 = structuredClone(prevUnit);
   age8.dependents[0].age = 8;
   syncDependentCareWithFilingUnit(prevUnit, age8);
-  assert.equal(age8.dependentCare?.persons[0].ageAtCare, 8);
+  assert.equal(age8.dependentCare?.persons[0].ageAtCare, 4);
+  assert.match(careAgeProblem(age8)?.message ?? "", /age during care is 4, which doesn’t fit age 8/);
 
   // MFJ -> Single / HoH drops adult-1 (as well as adult-2) from both saved dependentCare.persons and carePending drafts.
   const mfjWithSpouse = structuredClone(s.filingUnit);

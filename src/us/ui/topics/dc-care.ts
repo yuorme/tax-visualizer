@@ -176,13 +176,14 @@ function paymentEditor(id: string, saved: DcCareText) {
 function careForm(
   { child, number, sharedItemization }: CareChild,
   save: Save,
-  typed: (id: string, text?: DcCareText) => void,
+  typed: (id: string, form: HTMLFormElement, text?: DcCareText) => void,
   unapplied?: DcCareText,
 ) {
   const care = child.dcChildCare;
   const text = unapplied ?? savedText(care);
   const id = `us-dc-care-${number}`;
   const form = make("form");
+  form.id = `${id}-form`;
   const section = make("fieldset");
   section.className = "us-care-person";
   section.append(make("legend", `Schedule ELC · Dependent ${number}`));
@@ -249,7 +250,7 @@ function careForm(
     const now = read();
     if (JSON.stringify(now) === last) return;
     last = JSON.stringify(now);
-    typed(child.id, last === saved ? undefined : now);
+    typed(child.id, form, last === saved ? undefined : now);
   };
   for (const type of ["input", "change", "click"]) form.addEventListener(type, compare);
   form.onsubmit = event => {
@@ -279,7 +280,7 @@ export function renderDcCareForms(
   root: HTMLElement,
   children: readonly CareChild[],
   save: Save,
-  typed: (id: string, text?: DcCareText) => void,
+  typed: (id: string, form: HTMLFormElement, text?: DcCareText) => void,
   unapplied?: { id: string; text: DcCareText },
 ) {
   const existing = new Map(Array.from(root.children, row => [(row as HTMLElement).dataset.binding, row]));

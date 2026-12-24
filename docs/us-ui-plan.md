@@ -58,7 +58,8 @@ go when you close it. Opening a link, or going Back to another household, drops 
 | **Service** | Any adult who ever served in a US uniformed service, including the NOAA and Public Health Service corps |
 | **Widowed** | Any adult ever widowed, even if they have since remarried |
 
-Narrower wording gives wrong totals: $250 for a Vermont veteran and $460 for a remarried Pennsylvania couple.
+Narrower wording gives wrong totals, such as $250 for a Vermont veteran. Pennsylvania asks its own narrower question:
+was a claimant widowed and remarried within the tax year? Being widowed in an earlier year doesn't count for a couple.
 
 | Answer | What it does |
 | --- | --- |
@@ -121,18 +122,6 @@ and Michigan city tax on other income. Until then those totals are blank or labe
 
 ## 6. Decisions
 
-### Waiting for your answer
-
-May a blank take the usual answer? I recommend **yes** to both, shown as an assumption the visitor can change.
-
-| Question | Assumed | If that's wrong |
-| --- | --- | --- |
-| **12. Pennsylvania couples:** was either of you widowed before? | Neither | Up to **$460** too high |
-| **13. Every adult:** does someone else claim you as a dependent, or could they? | Nobody | **$393** or **$580** too low in two examples |
-
-If **no**, the page asks where the answer moves the total by more than $15, and that total stays blank until then. The
-steps work either way.
-
 ### Decided on 24 December 2026
 
 1. **Layout:** B, the Canadian page's layout.
@@ -143,6 +132,13 @@ steps work either way.
 3. **Holding answers:** the guard first, then one household plus open edits.
 4. **While an answer is unfinished:** the last finished totals stay, with a pinned "still using $58,000" notice.
 5. **Three facts asked once:** disability, uniformed service and being widowed, with "No to all three".
+
+**A blank takes No** in two more questions, shown as an assumption the visitor can change:
+
+| Question | Assumed | If that's wrong |
+| --- | --- | --- |
+| **12. Pennsylvania couples:** was a claimant widowed and remarried within the tax year? | No | Up to **$460** off |
+| **13. Every adult:** does someone else claim you as a dependent, or could they? | Nobody | **$393** or **$580** too low in two examples |
 
 You also chose Opus to code, with Astra and Opus reviewing.
 
@@ -172,8 +168,8 @@ halves of steps 5, 6, 7, 19, 21, 22, 24 and 25 to 29.
 
 | # | Step | What the visitor sees | Class | Review | Launch |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | Check before accepting ([#1165](https://github.com/yuorme/tax-visualizer/issues/1165), being coded) | No more $2 bills or links that open Canada | Normal | Pair (extra) | Must |
-| 2 | Guard: lock around one group, identities while editing, recover half-finished people | Totals stay while editing. The $280 to $1,050 errors are gone, and the three in G ($863, $398, $737) | Complex | Pair | Must |
+| 1 | Check before accepting | **Done** in [#1169](https://github.com/yuorme/tax-visualizer/pull/1169). No more $2 bills or links that open Canada | | | Done |
+| 2 | Guard ([#1177](https://github.com/yuorme/tax-visualizer/issues/1177)): lock around one group, identities while editing, recover half-finished people | Totals stay while editing. The $280 to $1,050 errors are gone, and the three in G ($863, $398, $737) | Complex | Pair | Must |
 | [#1164](https://github.com/yuorme/tax-visualizer/pull/1164) | The first approved list, a draft until step 2 merges. Then merge main into it, replay step 2's sequences, add the surviving West Virginia mutation as a test, and merge | Blank columns fall from 541 to 463 | Normal | Two rounds done | Must |
 | 3 | Clear old credit amounts when a bill is replaced, cleared or moved | MA, RI and ME are right after a new bill | Normal | One | Must |
 | 4 | Maine and Illinois tax rule | **Done** in [#1127](https://github.com/yuorme/tax-visualizer/pull/1127) | | | Done |
@@ -181,7 +177,7 @@ halves of steps 5, 6, 7, 19, 21, 22, 24 and 25 to 29.
 | 6 | New Jersey student exemption, with its question ([#1152](https://github.com/yuorme/tax-visualizer/issues/1152)) | $25 to $55 less for those families | Normal | One | Must |
 | 32 | Louisiana's care provider rating, 0 to 5 stars for each child. The engine has the rule | Families paying for care can finish Louisiana. A blank leaves a $100 range | Normal | One | Must |
 | 7 | Iowa and Utah assumed answers, with one box each ([#1153](https://github.com/yuorme/tax-visualizer/issues/1153)) | Both fill for working-age households | Normal | One | Must |
-| 30 | The second approved list, with the fixes deferred from #1164. Pennsylvania's claimant and widowed question, as in D | More states fill, each marked as assumed. No hidden $460 error | Normal | Pair | Must |
+| 30 | The second approved list, with the fixes deferred from #1164. Pennsylvania's claimant and remarriage question, as in D | More states fill, each marked as assumed. No hidden $460 error | Normal | Pair | Must |
 | 8 | DC shows no number, blank states say why, New Mexico's two-quarter assumption is explained | DC is hatched | Normal | One | Must |
 | 31 | Does someone claim you as a dependent, or could they? Three answers, below | No wrong total for a claimed ($393) or claimable ($580) adult | Normal | Pair | Must |
 | 19 | DC: rent, who pays it, child care when comparing, and the four senior bills | DC gets answers, still hatched | Normal | Pair | Must |
@@ -226,9 +222,7 @@ visible as blanks with a reason, and 27's estimate stays labelled.
 The second answer changes tax: the [New Mexico filed example](verification/2026/us/p1022.md) goes from $220 to $800 with
 no actual claim. #1147 removes the saver's credit from any claimable adult, so step 28 must use the first answer.
 
-**Blank, by decision 13.** Yes: nobody could, listed as an assumption. No: the total is blank, and the page asks, if
-claimability moves it by more than $15 or the adult's saver's credit is above $15. Build the "no" version until the
-owner answers.
+**Blank, by decision 13.** Nobody could, listed as an assumption the visitor can change.
 
 ## B. Shared files and what can run side by side
 
@@ -327,20 +321,21 @@ line 13, $12,000 qualifying rent, landlord tax paid, no disability, premiums, sp
 | 55, 49 | $1,264.67 | $1,724.67 |
 | 49, 55 | **$1,724.67**, $460 too high | $1,724.67 |
 
-- Store the claimant by adult id and ask which spouse was widowed. The page has no box for the claimant today. A saved
+- Ask a couple only whether a claimant was widowed and remarried within the tax year, and which spouse. That year counts
+  by days ([evidence](verification/2026/us/p1173-pa.md)).
+- Store the claimant by adult id. The page has no box for the claimant today. A saved
   `claimantAge` keeps working. Both orders must give the same total for the same people.
 - Try every combination of the missing answers together: claimant, widowed and disabled. One that changes nothing while
   another is blank isn't settled.
-- **Blank widowed, by decision 12.** Today it silently means No. Yes: neither was widowed, listed as an assumption. No:
-  the total is blank, and the page asks, if the combinations differ by more than $15. Build the "no" version until the
-  owner answers.
-- A shared Widowed No settles it either way.
+- **Blank, by decision 12.** No claimant was, listed as an assumption the visitor can change.
+- A shared Widowed No settles it. A shared Yes doesn't, because it also covers earlier years.
 
 **Yes.** `withUsualAnswers` in #1164 retries only states with a gap, so it would miss a state that already has a total.
 Step 17a must reopen the matching questions before pricing. Price every combination of the missing answers together,
 with each spouse as the claimant or the person the fact covers. If the signed totals differ by more than $15, show the
-state blank and ask. Otherwise keep the total. In Pennsylvania the remarried couple aged 55 and 54 gets $1,932.20 today
-with the widowed answer missing, against $1,472.20 with Yes (`src/us/engine/state/credits/regions/ne/pennsylvania.ts`).
+state blank and ask. Otherwise keep the total. In Pennsylvania a couple aged 55 and 54 gets $1,932.20 today with the
+answer missing, against $1,472.20 with a full year widowed
+(`src/us/engine/state/credits/regions/ne/pennsylvania.ts`).
 A Yes also switches off assumed receipts that depend on the fact: CT and IA for Disability, CT and UT for Widowed. It
 does the same for New Mexico's other income and day care when Disability or Service is Yes.
 

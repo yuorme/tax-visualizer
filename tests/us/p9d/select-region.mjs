@@ -157,8 +157,12 @@ async function exercise(page, width, theme) {
   await page.click("#switch-country");
   await checkGroup("West");
   await page.fill("#us-wages-1", "invalid");
-  assert.equal(await plot.getByRole("button").count(), 0);
-  assert.match(await page.locator("#us-chart-status").textContent(), /Complete the household/);
+  // The last finished chart stays, and the region waits.
+  await page.locator("#us-unfinished").waitFor();
+  assert.equal(await plot.getByRole("button").count(), 13);
+  assert.ok(await page.getByRole("radio", { name: "Northeast" }).isDisabled());
+  await page.click("#us-undo");
+  await checkGroup("West");
 
   // P9b's low-wage single adult in Texas gets a small net refund. Net tax must extend below zero.
   const low = structuredClone(family.scenario);

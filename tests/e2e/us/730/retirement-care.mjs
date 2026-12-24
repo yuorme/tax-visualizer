@@ -157,8 +157,8 @@ async function exercise(page, width, theme) {
 
   await field("annualQualifyingPension-1").fill("-5");
   assert.match(await page.locator("#us-form-error").textContent(), /nonnegative/i);
-  assert.equal(await page.locator("#copy-link").isDisabled(), true);
-  assert.equal(await page.locator(".us-total").count(), 0);
+  assert.equal(await page.locator("#us-unfinished").count(), 1);
+  assert.equal(await page.locator("#us-estimate .us-total").count(), 1);
 
   await fill("annualQualifyingPension-1", "29999.60");
   assert.equal(draft().filingUnit.adults[0].annualQualifyingPension, 30000);
@@ -169,7 +169,7 @@ async function exercise(page, width, theme) {
   await field("socialSecurityGross-1").fill("24000");
   assert.match(await page.locator("#us-form-error").textContent(), /taxable Social Security/i);
   assert.equal(await field("socialSecurityTaxable-1").getAttribute("aria-invalid"), "true");
-  assert.equal(await page.locator("#copy-link").isDisabled(), true);
+  assert.equal(await page.locator("#us-unfinished").count(), 1);
 
   await fill("socialSecurityTaxable-1", "11300");
   assert.deepEqual(draft().filingUnit.adults[0].socialSecurityBenefits, { gross: 24000, taxable: 11300 });
@@ -189,7 +189,7 @@ async function exercise(page, width, theme) {
   // Taxable + nontaxable > gross is rejected.
   await field("socialSecurityNontaxable-1").fill("13000");
   assert.match(await page.locator("#us-form-error").textContent(), /cannot exceed gross/i);
-  assert.equal(await page.locator("#copy-link").isDisabled(), true);
+  assert.equal(await page.locator("#us-unfinished").count(), 1);
 
   await fill("socialSecurityNontaxable-1", "12700");
   assert.deepEqual(draft().filingUnit.adults[0].socialSecurityBenefits, {
@@ -301,7 +301,7 @@ async function exercise(page, width, theme) {
   assert.equal(await total(), "$29,679");
   await field("ndPension-peaceOfficer-1").fill("2000.01");
   assert.match(await page.locator("#us-form-error").textContent(), /cannot exceed/);
-  assert.equal(await page.locator("#copy-link").isDisabled(), true);
+  assert.equal(await page.locator("#us-unfinished").count(), 1);
   await fill("ndPension-peaceOfficer-1", "2000");
   await field("annualQualifyingPension-1").fill("19999");
   assert.match(await page.locator("#us-form-error").textContent(), /cannot exceed/);
@@ -329,7 +329,7 @@ async function exercise(page, width, theme) {
   await field("socialSecurityTaxable-1").fill("28100");
   await field("socialSecurityTaxable-2").fill("28100");
   assert.match(await page.locator("#us-form-error").textContent(), /85%/);
-  assert.equal(await page.locator("#copy-link").isDisabled(), true);
+  assert.equal(await page.locator("#us-unfinished").count(), 1);
 
   await field("socialSecurityTaxable-1").fill("14050");
   await fill("socialSecurityTaxable-2", "14050");
@@ -388,14 +388,14 @@ async function exercise(page, width, theme) {
   await field("care-age-1").fill("2");
   await field("care-age-1").blur();
   assert.match(await page.locator("#us-form-error").textContent(), /3 or 4/);
-  assert.equal(await page.locator("#copy-link").isDisabled(), true);
+  assert.equal(await page.locator("#us-unfinished").count(), 1);
   await field("care-age-1").fill("4");
   await field("care-age-1").blur();
   await settled();
 
   await field("care-expenses-1").fill("-10");
   assert.match(await page.locator("#us-form-error").textContent(), /nonnegative/i);
-  assert.equal(await page.locator("#copy-link").isDisabled(), true);
+  assert.equal(await page.locator("#us-unfinished").count(), 1);
 
   await fill("care-expenses-1", "6000");
   assert.deepEqual(draft().filingUnit.dependentCare, {
@@ -599,11 +599,13 @@ async function exercise(page, width, theme) {
   assert.equal(draft().filingUnit.dependentCare.persons[0].netExpenses, 4000);
   assert.equal(await total(), "$11,808");
 
-  // M7 mutant kill: with dirty invalid carePending on child-2, reducing #us-count from 2 to 1 drops child-2 (also dropping its $2,200 CTC -> $14,008).
+  // Reducing #us-count from 2 to 1 waits for child-2's refused care, then drops child-2 with it (and its $2,200 CTC -> $14,008).
   await field("care-add").click();
   await settled();
   await field("care-expenses-2").fill("-10");
   assert.match(await page.locator("#us-form-error").textContent(), /nonnegative/i);
+  assert.equal(await page.locator("#us-count").isDisabled(), true);
+  await page.click("#us-undo");
   await page.fill("#us-count", "1");
   await settled();
   assert.equal(draft().filingUnit.dependentCare.persons.length, 1);

@@ -223,7 +223,7 @@ const groups = {
       on("Retirement"),
     ],
     edits: [["topic-miOtherReceipts", "300"]],
-    open: [/^us-topic-mi(OtherReceipts|PublicAssistance)$/],
+    open: [/^us-topic-mi(OtherReceipts|PublicAssistance)( Clear)?$/],
     says: /The totals still use \$800\./,
     finish: [["topic-miPublicAssistance", "200"]],
     check: s => s.filingUnit.miPublicAssistance === 200 && s.filingUnit.miOtherReceipts === 300,
@@ -262,6 +262,37 @@ const groups = {
     finish: [["topic-priorDcRentalMonths", "2"]],
     check: s => s.homeOverrides.dcScheduleH.finalDcRentalMonths === 10,
   },
+  "Oregon hours": {
+    start: [
+      household("US-OR", single, [adult(1, 40, 30000)], [], { orWbfHours: { "adult-1": 1200 } }),
+      on("Household"),
+    ],
+    edits: [["topic-orWbfHours-1", "-1"]],
+    open: [/^us-topic-orWbf(Hours|Method)-1/],
+    says: /The totals still use 1200\./,
+    finish: [["topic-orWbfMethod-1", "untracked-flat"]],
+    check: s => s.orWbfHours["adult-1"] === "untracked-flat",
+  },
+  "a DC care schedule": {
+    start: [
+      household("US-DC", head, [adult(1, 35, 40000)], [child("dependent-1", 2)], {
+        tenure: "renter",
+        housingSubsidyStatus: "unsubsidized",
+        household: { annualTaxableSpending: 0, monthlyQualifyingRent: 1500, qualifyingRentMonths: 12 },
+        unit: { dependentCare: { persons: [{ personId: "dependent-1", ageAtCare: 2, netExpenses: 0 }] } },
+      }),
+      on("Dependent care"),
+    ],
+    edits: [["dc-care-forms select >> nth=0", "10"]],
+    open: [/^(us-dc-|undefined )/],
+    says: /^Schedule ELC · Dependent 1 isn’t finished\./,
+    finish: [
+      ["dc-care-forms select >> nth=1", "false"],
+      ["dc-care-forms select >> nth=2", "true"],
+      ["dc-care-forms button[type=submit]", ""],
+    ],
+    check: s => s.filingUnit.dependents[0].dcChildCare.birthMonth === 10,
+  },
   "a New Hampshire parcel": {
     start: [
       household("US-NH", single, [adult(1, 40, 20000)], [], {
@@ -278,16 +309,18 @@ const groups = {
 };
 async function setControl(t, id, value) {
   const control = t.page.locator(`#us-${id}`);
-  if (await control.evaluate(el => el instanceof HTMLSelectElement)) await control.selectOption(value);
+  if (await control.evaluate(el => el instanceof HTMLButtonElement)) await control.click();
+  else if (await control.evaluate(el => el instanceof HTMLSelectElement)) await control.selectOption(value);
   else await t.enter(control, value);
 }
-/** What every control of the household shows. */
+/** What every control of the household shows, and the defaults and notes around them. */
 const shown = page =>
-  page.evaluate(() =>
-    [...document.querySelectorAll("#us-form :is(input, select), #us-topics :is(input, select), #us-destination")].map(
-      el => `${el.id} ${el.type === "checkbox" ? el.checked : el.value} ${el.disabled}`,
-    ),
-  );
+  page.evaluate(() => [
+    ...[
+      ...document.querySelectorAll("#us-form :is(input, select), #us-topics :is(input, select), #us-destination"),
+    ].map(el => `${el.id} ${el.type === "checkbox" ? el.checked : el.value} ${el.placeholder} ${el.disabled}`),
+    ...["us-form", "us-topics"].flatMap(id => document.getElementById(id).textContent.split(/\s{2,}/)),
+  ]);
 
 const cases = {
   // Section 1 of the plan, and the replays behind it.
@@ -499,7 +532,7 @@ const cases = {
         await page.waitForTimeout(100);
         // Undo is the next stop after the reason, so the keyboard can always reach it.
         await page.evaluate(() => {
-          const marked = document.querySelector('[aria-invalid="true"]');
+          const marked = document.querySelector('[aria-invalid="true"], #us-dc-care-forms button[type=submit]');
           marked.focus({ preventScroll: true });
         });
         for (let i = 0; i < 25; i++) {

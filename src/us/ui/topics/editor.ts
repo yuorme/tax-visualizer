@@ -121,6 +121,8 @@ export function topicEditor(
   let lastUnit: UsScenario["filingUnit"] | undefined;
   let lastScenario: UsScenario;
   let lastEstimate: TopicEstimate | undefined;
+  /** Undo returns to a household that needs no new estimate. */
+  let undone: TopicEstimate | undefined;
   // Keep conditional inputs mounted between an edit and the worker's reply.
   const noOkRelief: TopicEstimate["okRelief"] = { gaps: [], sales: false, property: false };
   let okRelief = noOkRelief;
@@ -286,16 +288,17 @@ export function topicEditor(
     dcCarePending = { id, care };
     update();
   }
-  function typeDcCare(id: string, text?: DcCareText) {
+  function typeDcCare(id: string, form: HTMLFormElement, text?: DcCareText) {
     const open = dcUnapplied;
     dcUnapplied = text && { id, text };
-    if (!open || !text) update();
+    if (!open || !text) update(form);
   }
 
   /** The group that a field is finished with. */
   function groupOf(id: string, unit: UsScenario["filingUnit"]) {
     const care = pitCgPerson(id, unit);
     if (care) return `care:${care}`;
+    if (id.startsWith("orWbf")) return id.replace(/^\w+/, "orWbf");
     if (id.startsWith("socialSecurity")) return `social-security ${id.replace(/.*-/, "retirement-")}`;
     if (view.topic === "Retirement" && /-\d+$/.test(id)) return id.replace(/.*-/, "retirement-");
     return linkedBoxes.find(boxes => boxes.includes(id))?.[0] ?? id;
@@ -956,7 +959,8 @@ export function topicEditor(
       retired = retiredId;
       discard();
       renumberRows(id => pitCgMovedId(id, from, s.filingUnit, edits));
-      render(s);
+      render(s, undone);
+      undone = undefined;
     },
     /** Show the last accepted household in the current view, with the refused text still in its box. */
     refuse() {
@@ -966,9 +970,10 @@ export function topicEditor(
     undo(saved: TopicView) {
       discard();
       view = structuredClone(saved);
+      undone = lastEstimate;
     },
     get edits(): TopicEdits | undefined {
-      if (!pending.size && !carePending && !clearCareClaim && !dcCarePending && !dcUnapplied) return;
+      if (!pending.size && !carePending && !clearCareClaim && !dcCarePending && !dcUnapplied) return undefined;
       return { pending: [...pending], care: carePending, clearCare: clearCareClaim, dc: dcCarePending, dcUnapplied };
     },
     /** Bring back edits that were waiting when the page was left. */

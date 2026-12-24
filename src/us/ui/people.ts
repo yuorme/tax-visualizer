@@ -49,5 +49,7 @@ export function removePeople(before: UsScenario, after: UsScenario) {
     }
   }
   if (gone.size) forget(after);
+  const dcClaim = after.homeOverrides?.dcScheduleH;
+  if (dcClaim?.claimantId && gone.has(dcClaim.claimantId)) delete dcClaim.claimantId;
   return Math.max(0, ...[...gone].map(numberOf));
 }

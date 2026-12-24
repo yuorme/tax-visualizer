@@ -44,7 +44,7 @@ export function wageEditor(
   root.innerHTML = `<style>${css}</style><div class="us-workspace">
     <section class="us-card" id="us-region-chart" aria-labelledby="us-chart-title"></section>
     <section class="us-card"><div class="lbl-row"><h2>Wage household</h2>
-    ${info("About US tax estimates", "Estimates assume full-year residence and work in your home jurisdiction and one covered private-sector job per earner. We estimate state income tax paid before refundable credits, as with ordinary withholding. Arkansas uses tax after credits. In DC, enter your actual payment to change it.")}</div>
+    ${info("About US tax estimates", "Estimates assume full-year residence and work in your home jurisdiction and one covered private-sector job per earner. We estimate state income tax paid before refundable credits, as with ordinary withholding. Arkansas uses tax after credits. In DC, enter your actual payment to change it. Your household is saved on this device. An unfinished entry stays in this browser tab until you close it or open another household.")}</div>
     <form id="us-form" novalidate>
     <div class="us-pair">${field("home", "Home jurisdiction", "<select CONTROL></select>")}
     ${field(
@@ -265,7 +265,7 @@ export function wageEditor(
   /** Name a control, and what the last accepted household holds there. */
   function describe(control: HTMLElement | null | undefined): { name: string; value?: string } {
     if (!control) return { name: "This change" };
-    const legend = control.closest("fieldset")?.querySelector("legend")?.textContent;
+    const legend = (control.closest("fieldset") ?? control).querySelector("legend")?.textContent;
     const label = root.querySelector(`label[for="${CSS.escape(control.id)}"]`) ?? control.closest("label");
     const text = label?.textContent?.replace(/\s*\((?:USD|US mpg)\)/, "").trim();
     // A new person is unfinished as a whole.
@@ -323,7 +323,8 @@ export function wageEditor(
     update();
     // The page already shows and has saved this household.
     if (unwritten?.hash === hash) unwritten = undefined;
-    (document.getElementById(first ?? "") ?? home).focus({ preventScroll: true });
+    const box = document.getElementById(first ?? "");
+    ((box?.matches("form") ? box.querySelector("select") : box) ?? home).focus({ preventScroll: true });
   }
 
   /** Save, link and calculate what the event led to. A click can finish one box and also make a refused change. */
