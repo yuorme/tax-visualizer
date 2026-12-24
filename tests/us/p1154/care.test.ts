@@ -2,7 +2,10 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
+import { createStateCreditCalculator } from "../../../src/us/engine/state/credits/index.ts";
+import { paForgiveness } from "../../../src/us/engine/state/credits/regions/ne/income.ts";
 import { paLocalWages } from "../../../src/us/engine/state/local-income.ts";
+import { input } from "../p6c-sc/helpers.ts";
 import { child, complete, household, near, year } from "../p414-south-central/production.ts";
 import golden from "./golden.json" with { type: "json" };
 
@@ -96,15 +99,141 @@ test("PA reads the exclusion from an older saved claim", () => {
   near(price(s).tax("pa-employee-unemployment"), 52.5, "75,000 × 0.07%");
 });
 
-test("PA forgiveness ignores the benefit while the Philadelphia refund covers tax withheld on it", () => {
-  const row = golden.petition;
-  const base = { wages: [row.wages], ages: row.ages };
-  const before = price(scenario(base));
-  const after = price(scenario({ ...base, excluded: row.excluded }));
-  assert.equal(after.credit("pa-tax-forgiveness"), before.credit("pa-tax-forgiveness"));
-  assert.ok(before.credit("pa-tax-forgiveness") > 0);
-  near(after.local.wage, row.philadelphia, "withholding");
-  near(after.local.refund, row.refund, "reduction to 1.5%");
+function family(wages: number[], excluded?: number) {
+  const s = scenario({ wages, ages: [2, 4], excluded });
+  s.household.monthlyQualifyingRent = 0;
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  care.persons[0].netExpenses = 4000;
+  return s;
+}
+
+function paResult(s: UsScenario, withheld: boolean) {
+  const jurisdictions = year.jurisdictions.filter(j => j.jurisdiction === "US-PA");
+  const {
+    results: [bar],
+  } = calculateHousehold(s, { ...year, jurisdictions });
+  assert.equal(bar.tax.eligibleForRanking, !withheld);
+  if (withheld) {
+    assert.equal(bar.tax.netYearlyTax, null);
+    assert.equal(bar.incomeTax.status, "incomplete");
+    assert.match(bar.incomeTax.gaps[0].reason, /who paid for dependent care.*#1154/);
+  } else assert.equal(bar.tax.status, "complete");
+  return bar;
+}
+
+function filed(wages: number[], tax: number, excluded: number) {
+  const x = input(
+    {
+      id: "PA Schedule SP",
+      jurisdiction: "US-PA",
+      programs: ["pa-tax-forgiveness-relationships"],
+      income: wages.reduce((sum, w) => sum + w),
+      wages,
+      childAges: [2, 4],
+      status: wages.length === 2 ? "married-filing-jointly" : "head-of-household",
+      tax,
+      expected: {},
+      net: 0,
+    },
+    year,
+  );
+  assert.equal(x.federal.pass, "final");
+  x.federal.lines.additionalLines = { careExcludedBenefits: excluded };
+  return x;
+}
+
+for (const row of golden.petitions)
+  test(`PA Schedule SP and Philadelphia petition on $${row.wages.join(" + $")} plus $${row.excluded}`, () => {
+    const x = filed(row.wages, row.tax, row.excluded);
+    const credits = x.data.incomeTax.credits;
+    assert.equal(credits.status, "available");
+    const params = credits.programs[0].params;
+    const amount = paForgiveness(x, params, 2, row.excluded);
+    const city = paLocalWages(x);
+    assert.equal(amount, row.forgiveness);
+    near(city.wage, row.philadelphia, "withholding");
+    near(city.refund, row.refund, "employee-funded refund");
+    // The reviewed head used the pre-contribution SP percentage on all city pay.
+    const oldAward = paForgiveness(x, params, 2, 0);
+    const oldRefund = oldAward
+      ? row.philadelphia - (((x.base.taxableIncome + row.excluded) * 1574281) / 13059432) * 0.015
+      : 0;
+    assert.equal(+(oldAward - amount + oldRefund - city.refund).toFixed(2), row.correction);
+    const bar = paResult(family(row.wages, row.excluded), row.withheld);
+    near(-(bar.tax.lines.find(l => l.id === "pa-philadelphia-wage-refund")?.amount ?? 0), row.refund, "petition");
+  });
+
+test("PA uses the exact refund difference even when both households get full forgiveness", () => {
+  for (const row of golden.refundOnly) {
+    const bar = paResult(family([18000], row.excluded), row.withheld);
+    near(-(bar.tax.lines.find(l => l.id === "pa-philadelphia-wage-refund")?.amount ?? 0), row.refund, "refund");
+  }
+});
+
+test("PA filed exclusion overrides a stale claim in either direction, including zero", () => {
+  const calculate = createStateCreditCalculator({ federalData: year.federal });
+  for (const excluded of [0, 5000]) {
+    const x = filed([24000], 737, excluded);
+    x.filingUnit.paScheduleDC = {
+      qualifyingExpenses: [4000, 3000],
+      receivedFederalCredit: false,
+      excludedDependentCareBenefits: 5000 - excluded,
+    };
+    const result = calculate(x);
+    assert.equal(result.status, excluded ? "incomplete" : "complete");
+    if (result.status === "complete") assert.equal(result.value.netIncomeTax, 0);
+    else assert.equal(result.gaps[0].path, "excludedDependentCareBenefits");
+    near(paLocalWages(x).refund, excluded ? 0 : 64.73337687446634, "filed petition");
+  }
+});
+
+test("PA withholds above $15, keeping the exact $15 award difference at an entered city rate", () => {
+  const calculate = createStateCreditCalculator({ federalData: year.federal });
+  for (const tax of [15, 16]) {
+    const result = calculate(filed([24000], tax, 5000));
+    assert.equal(result.status, tax === 15 ? "complete" : "incomplete");
+    if (result.status === "complete") assert.equal(result.value.netIncomeTax, tax);
+  }
+});
+
+test("PA combines both spouses before testing the funding difference", () => {
+  const x = filed([16000, 16000], 8, 7500);
+  const selectedUnits = x.filingUnit.adults.map(({ id }) => ({
+    base: { ...x.base, unitId: id, adultIds: [id], filingStatus: "married-filing-separately" as const },
+    schedule: { ...x.schedule, unitId: id },
+  }));
+  const calculate = createStateCreditCalculator({ selectedUnits });
+  for (const unit of selectedUnits) {
+    const result = calculate({ ...x, ...unit });
+    assert.equal(result.status, "incomplete");
+    assert.equal(result.gaps[0].path, "excludedDependentCareBenefits");
+  }
+});
+
+test("PA nets the larger petition against lost forgiveness before applying the limit", () => {
+  // A $28 filed liability loses $25 at the last 10% step. The extra $13.49 refund offsets part of it.
+  const x = filed([22750], 28, 5000);
+  x.jurisdictionInputs.cityEffectivePercentOfGross = paResult(
+    family([20500], 5000),
+    false,
+  ).inputs.cityEffectivePercentOfGross;
+  const result = createStateCreditCalculator()(x);
+  assert.equal(result.status, "complete");
+  assert.equal(result.value.netIncomeTax, 25);
+});
+
+test("PA never refunds a dependent spouse's care withholding to the other worker", () => {
+  for (const dependent of [0, 1]) {
+    const x = filed([8000, 8000], 491, 5000);
+    x.filingUnit.adults[dependent].claimableAsDependent = true;
+    near(paLocalWages(x).refund, 21.57779229148878, "one approved worker");
+  }
+});
+
+test("PA zero and blank exclusions retain the original low-income total", () => {
+  for (const excluded of [undefined, 0])
+    assert.equal(paResult(family([24000], excluded), false).tax.netYearlyTax?.toFixed(2), "-10846.23");
 });
 
 test("PA entered city rate stays a percentage of entered wages", () => {

@@ -41,11 +41,90 @@
       "increase": 39.040766450985046
     }
   ],
-  "petition": {
-    "wages": 24000,
-    "excluded": 5000,
-    "ages": [2, 4],
-    "refund": 78.21949705664683,
-    "philadelphia": 130.65763027714218
-  }
+  "petitions": [
+    {
+      "wages": [24000],
+      "excluded": 5000,
+      "tax": 737,
+      "forgiveness": 0,
+      "philadelphia": 130.65763027714218,
+      "refund": 0,
+      "correction": 815.22,
+      "withheld": true
+    },
+    {
+      "wages": [16000, 16000],
+      "excluded": 7500,
+      "tax": 982,
+      "forgiveness": 0,
+      "philadelphia": 177.96470330852125,
+      "refund": 0,
+      "correction": 1088.54,
+      "withheld": true
+    },
+    {
+      "wages": [20500],
+      "excluded": 5000,
+      "tax": 629,
+      "forgiveness": 629,
+      "philadelphia": 114.88860593334915,
+      "refund": 68.77921292912049,
+      "correction": 0,
+      "withheld": false
+    },
+    {
+      "wages": [20501],
+      "excluded": 5000,
+      "tax": 629,
+      "forgiveness": 566,
+      "philadelphia": 114.89311136887595,
+      "refund": 68.78191015315693,
+      "correction": 63,
+      "withheld": true
+    },
+    {
+      "wages": [22750],
+      "excluded": 5000,
+      "tax": 698,
+      "forgiveness": 70,
+      "philadelphia": 125.02583586864468,
+      "refund": 74.84796701110172,
+      "correction": 628,
+      "withheld": true
+    },
+    {
+      "wages": [22751],
+      "excluded": 5000,
+      "tax": 698,
+      "forgiveness": 0,
+      "philadelphia": 125.03034130417147,
+      "refund": 0,
+      "correction": 772.85,
+      "withheld": true
+    },
+    {
+      "wages": [27750],
+      "excluded": 5000,
+      "tax": 852,
+      "forgiveness": 0,
+      "philadelphia": 147.5530135026347,
+      "refund": 0,
+      "correction": 173.33,
+      "withheld": true
+    },
+    {
+      "wages": [27751],
+      "excluded": 5000,
+      "tax": 852,
+      "forgiveness": 0,
+      "philadelphia": 147.5575189381615,
+      "refund": 0,
+      "correction": 0,
+      "withheld": false
+    }
+  ],
+  "refundOnly": [
+    { "excluded": 5561, "refund": 63.5492955224709, "withheld": false },
+    { "excluded": 5562, "refund": 63.55199274650733, "withheld": true }
+  ]
 }

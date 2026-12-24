@@ -1,12 +1,14 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { type FilingUnit, federallyClaimable, type UsScenario } from "../../contracts/household.ts";
-import type { JurisdictionInputs, StateContext } from "../../contracts/stages.ts";
+import type { FederalBaseForState, JurisdictionInputs, StateContext } from "../../contracts/stages.ts";
 import { group, number, positive, rows } from "../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
 import { amount, CoverageError, flag } from "./base/shared.ts";
 import { roundShare } from "./federal-deduction/rounding.ts";
 
-type PaWages = Pick<StateContext, "data" | "workers" | "filingUnit" | "jurisdictionInputs">;
+type PaWages = Pick<StateContext, "data" | "workers" | "filingUnit" | "jurisdictionInputs"> & {
+  federal?: FederalBaseForState;
+};
 
 function paSchedules(data: PaWages["data"]) {
   const base = data.incomeTax.base;
@@ -15,7 +17,10 @@ function paSchedules(data: PaWages["data"]) {
   const total = local.status === "available" && local.population?.stateTotal;
   if (!program || !total || total.status !== "available" || !total.value)
     throw new CoverageError("localIncome.population", "Missing Pennsylvania resident schedules or weights");
-  return { params: group(program.params["pa-resident-local-v1"], "pa-resident-local-v1"), population: total.value };
+  const params = group(program.params["pa-resident-local-v1"], "pa-resident-local-v1");
+  const before = positive(params, "days-before-july", "days");
+  const after = positive(params, "days-from-july", "days");
+  return { params, population: total.value, before, after, days: before + after };
 }
 
 function compensation(worker: PaWages["workers"][number]) {
@@ -27,6 +32,32 @@ function compensation(worker: PaWages["workers"][number]) {
  * split between earners never matters. See docs/verification/2026/us/p1154-pa-care.md. */
 export function paCareSetAside(unit: FilingUnit) {
   return (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
+}
+
+/** A filed Form 2441, including an explicit zero, supersedes the saved claim. */
+export function paExcludedCare({ federal, filingUnit }: PaWages) {
+  const lines = federal?.pass === "final" ? federal.lines : federal?.linesBeforeIncomeTaxSalt;
+  return lines?.additionalLines.careExcludedBenefits ?? paCareSetAside(filingUnit);
+}
+
+/** Sum signed payroll components in decimal units, then round the nonnegative PA form entry once. */
+export function paFormEntry(amounts: number[]): number {
+  const terms = amounts.map(amount => {
+    const [coefficient, exponent = "0"] = amount.toString().split("e");
+    const [whole, decimals = ""] = coefficient.split(".");
+    return { digits: BigInt(whole + decimals), places: decimals.length - Number(exponent) };
+  });
+  const places = Math.max(0, ...terms.map(term => term.places));
+  const scale = 10n ** BigInt(places);
+  const total = terms.reduce((sum, term) => sum + term.digits * 10n ** BigInt(places - term.places), 0n);
+  return Number((total + scale / 2n) / scale);
+}
+
+// Schedule SP adds employee payments for exempt benefits back once. The later
+// reimbursement of actual expenses is excluded under §301(o.2)(v).
+export function paSpBenefits(workers: PaWages["workers"], care: number, separate = false) {
+  const premiums = workers.map(w => w.section125Reduction);
+  return (separate ? premiums.reduce((sum, p) => sum + Math.round(p), 0) : paFormEntry(premiums)) + care;
 }
 
 function localRetirement(a: FilingUnit["adults"][number], facts: JurisdictionInputs) {
@@ -70,7 +101,7 @@ function paLocalServices(
 
 // An approved partial SP also qualifies for the full city rate reduction. Follow SP's
 // combined household columns, including the separately rounded nontaxable premium entry.
-function paPetitionRange({ data, workers, filingUnit, jurisdictionInputs }: PaWages) {
+function paPetitionRange({ data, workers, filingUnit, jurisdictionInputs }: PaWages, care: number) {
   const credits = data.incomeTax.credits;
   const sp = credits.status === "available" && credits.programs.find(p => p.id === "pa-tax-forgiveness");
   if (!sp) throw new CoverageError("pa-tax-forgiveness", "Missing Schedule SP");
@@ -102,12 +133,12 @@ function paPetitionRange({ data, workers, filingUnit, jurisdictionInputs }: PaWa
   const claimantPay = filingUnit.adults.some(federallyClaimable)
     ? payFor(filingUnit.adults.filter(a => !federallyClaimable(a)))
     : pay;
-  const premiums = Math.round(decimalSum(...workers.map(w => w.section125Reduction)));
-  return { pay, claimantPay, confirmed: ceiling(confirmed) - premiums, possible: ceiling(possible) - premiums };
+  const benefits = paSpBenefits(workers, care);
+  return { pay, claimantPay, confirmed: ceiling(confirmed) - benefits, possible: ceiling(possible) - benefits };
 }
 
-function paPetitionEligible(input: PaWages) {
-  const { pay, claimantPay, confirmed, possible } = paPetitionRange(input);
+function paPetitionEligible(input: PaWages, care: number) {
+  const { pay, claimantPay, confirmed, possible } = paPetitionRange(input, care);
   const taxable = Math.round(pay);
   if (!Math.round(claimantPay) || taxable > possible) return false;
   return taxable <= confirmed ? true : "unknown";
@@ -121,10 +152,7 @@ export function paDependencyUnknown(a: FilingUnit["adults"][number]) {
 /** Separate annual Act 32 returns. Philadelphia withholds on gross and refunds by petition after filing. */
 export function paLocalWages(input: PaWages) {
   const schedules = paSchedules(input.data);
-  const { params, population } = schedules;
-  const before = positive(params, "days-before-july", "days");
-  const after = positive(params, "days-from-july", "days");
-  const days = before + after;
+  const { params, population, before, after, days } = schedules;
   const rates = rows(params["earned-income"], "earned-income");
   const workers = paWorkers(input);
   let filed = 0;
@@ -146,7 +174,23 @@ export function paLocalWages(input: PaWages) {
       filed += tax * number(row, "residents", "count");
     }
   }
-  const care = paCareSetAside(input.filingUnit);
+  const city = paPhiladelphia(input, paExcludedCare(input), schedules, workers);
+  const lst = paLocalServices(schedules, workers);
+  const retired = input.filingUnit.adults.filter(
+    a => !input.workers.some(w => w.workerId === a.id && w.grossAnnualWages),
+  );
+  const pension = paRetirementEit(input.data, input.jurisdictionInputs, { adults: retired });
+  const eit = decimalSum(filed / population, pension);
+  return { eit, ...city, lst, bill: decimalSum(eit, city.wage, lst) };
+}
+
+export function paPhiladelphia(
+  input: PaWages,
+  care: number,
+  schedules = paSchedules(input.data),
+  workers = paWorkers(input),
+) {
+  const { params, population, before, after, days } = schedules;
   // A dependent spouse cannot petition. The care money then stays with them and earns no refund.
   const cityPay = (group: typeof workers) =>
     (decimalSum(...group.map(w => w.gross), group.length === workers.length ? care : 0) *
@@ -157,7 +201,7 @@ export function paLocalWages(input: PaWages) {
   const wage = (cityPay(workers) * rate) / 100;
   // Each worker needs their own approved petition. Both spouses still count toward the income limit.
   const claimants = workers.filter(w => !federallyClaimable(w.adult));
-  const eligible = claimants.length && flag(params, "claim-refund") && paPetitionEligible(input);
+  const eligible = claimants.length && flag(params, "claim-refund") && paPetitionEligible(input, care);
   const pay = cityPay(claimants);
   const relief = eligible ? (pay * rate) / 100 - (pay * number(params, "petition-rate", "percent")) / 100 : 0;
   let refundGap =
@@ -173,13 +217,7 @@ export function paLocalWages(input: PaWages) {
       reason: "Confirm federal dependency for the Philadelphia refund (#664)",
     };
   const refund = eligible === true && !refundGap ? relief : 0;
-  const lst = paLocalServices(schedules, workers);
-  const retired = input.filingUnit.adults.filter(
-    a => !input.workers.some(w => w.workerId === a.id && w.grossAnnualWages),
-  );
-  const pension = paRetirementEit(input.data, input.jurisdictionInputs, { adults: retired });
-  const eit = decimalSum(filed / population, pension);
-  return { eit, wage, lst, refund, refundGap, bill: decimalSum(eit, wage, lst) };
+  return { wage, refund, refundGap };
 }
 
 type PaTrial = JurisdictionInputs & { paPortions?: ReadonlyMap<string, number> };
@@ -209,7 +247,7 @@ export function paPensionTrials(input: PaWages): PaTrial[] {
   const targets = new Set(unknown.map(a => a.annualQualifyingPension ?? 0));
   const city = jurisdictionInputs.cityEffectivePercentOfGross;
   if (city.status === "available" && city.origin === "Default" && input.workers.some(w => w.grossAnnualWages)) {
-    const { pay, claimantPay, confirmed, possible } = paPetitionRange(input);
+    const { pay, claimantPay, confirmed, possible } = paPetitionRange(input, paExcludedCare(input));
     // Adding whole dollars moves the rounded SP entry by the same amount.
     // Test the first positive entry even when the state credit rounds to zero.
     const taxable = Math.round(pay);
