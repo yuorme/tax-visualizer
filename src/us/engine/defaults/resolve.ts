@@ -286,7 +286,9 @@ function resolveTableSpending(
   const owner = anchor && scenario.tenure === "owner";
   // Only a valid reported share enters spending. An unrelated NJ gap cannot erase it.
   const reported = anchor && taxable && taxable <= (paid ?? 0) ? taxable : 0;
-  const unknownShare = owner && paid && taxable === undefined ? paid : 0;
+  // Renters can also report a payment. Any part of it can be taxable until they say.
+  const unknownShare = anchor && paid && taxable === undefined ? paid : 0;
+  const njRange = owner || unknownShare > 0;
   const statements = benefitStatements(scenario.filingUnit);
   const missingSplit = statements.filter(b => b.nontaxable === undefined).length;
   const spendingIncome = otherIncome + moneyCents(reported);
@@ -368,7 +370,7 @@ function resolveTableSpending(
   };
   const homeRate = resolveInput(home.sales.combinedRate, scenario.homeOverrides?.combinedSalesPercent);
   const prices =
-    owner || statements.some(b => b.taxable > 0)
+    njRange || statements.some(b => b.taxable > 0)
       ? priceSalesCells(scenario, year, cells, headingRate, eligibleHomeSalesTax)
       : {};
   // Across positive IRS cells a fixed Schedule A payment makes all elected deductions and credits identical.
@@ -387,11 +389,11 @@ function resolveTableSpending(
       : "Enter Annual taxable spending under Household (#788)";
   const spendingRange = {
     noRepayments: annualTaxableSpending,
-    ...(owner && { question }),
+    ...(njRange && { question }),
     prices,
     cells,
     headingRate,
-    ...(!owner &&
+    ...(!njRange &&
       modeledMaterial !== fixedMaterial && {
         homeElection: { jurisdiction: home.jurisdiction, materialWithFixedDeduction: fixedMaterial },
       }),
