@@ -33,8 +33,42 @@ function michiganSingleTax(id: string, wages: number) {
   return city === "hudson" ? Math.round(tax * 100) / 100 : Math.round(tax);
 }
 
-function kentuckySingleTax(id: string, wages: number, age: number, yearStartAge: number): number | undefined {
+function kentuckySingleTax(
+  area: string,
+  id: string,
+  wages: number,
+  age: number,
+  yearStartAge: number,
+): number | undefined {
+  // County-only exclusions, fully credited city payments and Corbin’s shared collection.
+  if (
+    id.startsWith("ky-county-") &&
+    [
+      "019-place-02368",
+      "019-place-13420",
+      "049-place-83676",
+      "059-place-82830",
+      "073-place-28900",
+      "083-place-50898",
+      "101-place-35866",
+      "107-place-20224",
+      "107-place-23230",
+      "107-place-49368",
+      "107-place-56910",
+      "125-place-17362",
+      "173-place-40240",
+      "195-place-16110",
+      "195-place-24382",
+      "195-place-60852",
+      "211-place-70050",
+      "227-place-71454-school",
+      "235-place-17362",
+    ].includes(area.slice("ky-county-".length))
+  )
+    return 0;
   switch (id) {
+    case "ky-county-081":
+      return (wages * (181 * 0.025 + 184 * 0.02)) / 365;
     case "ky-county-015":
       return Math.min(wages * 0.008, 635.95) + (wages >= 16666 ? 25 : wages * 0.0015);
     case "ky-county-117":
@@ -63,7 +97,7 @@ function kentuckySingleTax(id: string, wages: number, age: number, yearStartAge:
     case "ky-county-179":
       return Math.min(wages * 0.005, 75);
     case "ky-county-107":
-      return Math.min(wages, 500000) * 0.005;
+      return wages < 2500 ? 0 : Math.min(wages, 500000) * 0.005;
     case "ky-county-149":
       return Math.min(wages * 0.01, 750);
     case "ky-county-057":
@@ -101,7 +135,7 @@ function kentuckySingleTax(id: string, wages: number, age: number, yearStartAge:
     case "ky-county-147":
       return age >= 65 ? Math.min(Math.max(0, wages - 2000) * 0.015, 50000) : Math.min(wages * 0.015, 50000);
     case "ky-county-199":
-      return age >= 65 ? Math.max(0, wages - 2000) * 0.01 : wages * 0.01;
+      return (area.endsWith("-71688") ? 0.008 : 0.01) * (age >= 65 ? Math.max(0, wages - 2000) : wages);
     case "ky-county-203":
       return age >= 65 ? Math.max(0, wages - 4000) * 0.015 : wages * 0.015;
     case "ky-county-217":
@@ -113,6 +147,7 @@ function kentuckySingleTax(id: string, wages: number, age: number, yearStartAge:
     case "ky-county-067":
       return age >= 65 ? Math.max(0, wages - 3000) * 0.0225 : wages * 0.0225;
     case "ky-county-173":
+      if (area.endsWith("-12052")) return age >= 65 && yearStartAge < 65 ? Math.min(10000, wages) * 0.02 : 0;
       return yearStartAge >= 65 ? Math.max(0, wages - 10000) * 0.02 : wages * 0.02;
     case "ky-city-12052":
       return age >= 65 ? Math.max(0, wages - 10000) * 0.02 : wages * 0.02;
@@ -154,8 +189,7 @@ export function localIncomePayment(data: JurisdictionData, wages: number, age = 
       if (levy.statutoryBase.kind === "per-worker") return sum;
       if (data.jurisdiction === "US-MI") return sum + michiganSingleTax(levy.id, wages);
       if (data.jurisdiction === "US-KY") {
-        if (levy.id === "ky-county-049" && area.id === "ky-county-049-place-83676") return sum;
-        const capped = kentuckySingleTax(levy.id, wages, age, januaryFirst ? age : age - 1);
+        const capped = kentuckySingleTax(area.id, levy.id, wages, age, januaryFirst ? age : age - 1);
         return sum + (capped ?? amount(levy.annualTaxAtBenchmark) * (wages / benchmarkWages));
       }
       if (levy.id === "yonkers-resident") return sum + yonkersBenchmarkTax(benchmarkWages);

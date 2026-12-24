@@ -1,0 +1,10 @@
+Title: Kentucky · Shelby occupational tax
+URL: https://shelbycounty.ky.gov/departments/Pages/occupational-license.aspx
+Fetched: 2026-12-24
+SHA-256 of the original: 5bc3b9962f416fa4a1de4377f64ea1c87b53964a2309b156c1444e3b6163c917
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+Supplemental extract from the page form.
+An Occupational License Fee is imposed on the wages of those employees working in Shelby County at the rate of 1% of all salaries, wages, commissions and other compensation including deferred compensation, earned for work and or services performed in the county. For an em​ployee​, the employer must withhold the occupational license fee from any payment made for services performed or work done in the county. The employer is responsible to remit the employee withholdings to the county on a quarterly filing basis.
+An Occupational License Fee is imposed on the wages of those employees working in Shelby County at the rate of 1% of all salaries, wages, commissions and other compensation including deferred compensation, earned for work and or services performed in the county. For each em​ployee​, the employer must withhold the occupational license fee from any payment made for services performed or work done in Shelby County. The employer is responsible to remit the employee withholdings to the county on a quarterly filing basis.

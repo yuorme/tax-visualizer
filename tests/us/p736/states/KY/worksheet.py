@@ -86,6 +86,13 @@ def kentucky_inventory():
         charges[key] = (levy["id"], levy["component"], tax * days / 365)
     uncapped_totals = dict(county=0.0, city=0.0)
     capped_residents = dict.fromkeys(FICA_CITIES.keys() | SPECIAL | COUNTY.keys() | CITY.keys(), 0)
+    # Each of these city charges exhausts the county fee, or only one collector taxes the wage.
+    # The packet already nets Winchester, Owensboro and Bowling Green.
+    single_charge = {
+        "019": {"02368", "13420"}, "059": {"82830"}, "073": {"28900"}, "083": {"50898"}, "101": {"35866"},
+        "107": {"20224", "23230", "49368", "56910"}, "125": {"17362"},
+        "195": {"16110", "24382", "60852"}, "211": {"70050"}, "227": {"71454-school"}, "235": {"17362"},
+    }
     population = count = 0
     for county in packet["counties"]:
         code = county["id"][-3:]
@@ -117,6 +124,11 @@ def kentucky_inventory():
                     assert pop == 12329 and not areas[i]["levyKeys"]
                 for key in areas[i]["levyKeys"]:
                     levy_id, level, tax = charges[key]
+                    if key == county["id"] and i.partition("-place-")[2] in single_charge.get(code, ()):
+                        continue
+                    if key == "ky-county-081":
+                        before = (date(2026, 7, 1) - date(2026, 1, 1)).days
+                        tax = 75000 * (before * .025 + (365 - before) * .02) / 365
                     if key == "ky-clark-winchester-credit":
                         assert tax == 0
                         continue
@@ -126,6 +138,8 @@ def kentucky_inventory():
                     else:
                         uncapped_totals[level] += pop * tax
     assert (population, count) == (4606864, 560)
+    assert capped_residents["ky-county-107"] == 45127 - 23910
+    assert capped_residents["ky-county-125"] == 63745
     assert min(capped_residents.values()) > 0
     uncapped_rates = {level: total / (population * 75000) for level, total in uncapped_totals.items()}
     return population, uncapped_rates, capped_residents
@@ -134,6 +148,8 @@ def kentucky_inventory():
 def extra_fee(w, person, rates, residents):
     total = 0
     for key, (rate, maximum, exemption) in rates.items():
+        if key == "ky-county-107" and w < 2500:
+            continue
         if (key == "ky-county-183" and w < 1000) or (key == "ky-city-39664" and w < 25000):
             continue
         age = person["age"]
@@ -141,6 +157,12 @@ def extra_fee(w, person, rates, residents):
             age -= 1
         due = max(0, w - exemption if age >= 65 else w) * rate
         total += residents[key] * (min(maximum, due) if maximum else due)
+        if key == "ky-county-173":
+            # Jeffersonville covers all. Camargo uses year-end age, Montgomery January 1.
+            camargo = .02 * (max(0, w - 10000) if person["age"] >= 65 else w)
+            total -= 2137 * due + 1051 * min(due, camargo)
+        if key == "ky-county-199":
+            total -= 12695 * due / 5  # Somerset pays four fifths of the regular fee.
     return total
 
 

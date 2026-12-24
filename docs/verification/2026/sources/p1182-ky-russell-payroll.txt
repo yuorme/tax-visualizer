@@ -1,0 +1,17 @@
+Title: Kentucky · Russell occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/149-567.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 22c4135ab4223f764a68a69392bd0f017f2077c4fa5a49a70a26d87bdfd6fc10
+Publication date modified: 2019-04-05
+PDF pages: 3,10 of 36
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 3 of 36 ---
+
+
+
+--- PDF page 10 of 36 ---
+
+Reading of the scanned source, pages 3,10.
+The 1% county levy includes Jamestown and Russell Springs.

@@ -505,13 +505,29 @@ housingCredits:
 localIncome:
   status: available
   workerOccupationalSchedules:
-    program: worker-occupational-limits-v1
+    program: worker-occupational-areas-v2
     evidence:
       sources:
         - p4-sc-ky-nfc-counties
         - p4-sc-ky-nfc-cities
         - p4-sc-ky-campbell
         - p4-sc-ky-kenton
+        - p1182-ky-warren-payroll
+        - p1182-ky-daviess-payroll
+        - p1182-ky-franklin-payroll
+        - p1182-ky-henderson-wages-payroll
+        - p1182-ky-grant-rate-payroll
+        - p1182-ky-pulaski-wages-payroll
+        - p1182-ky-pike-payroll
+        - p1182-ky-boyd-law-payroll
+        - p1182-ky-graves-payroll
+        - p1182-ky-shelby-ila-payroll
+        - p1182-ky-hopkins-ordinance-payroll
+        - p1182-ky-census-payroll
+        - p1182-ky-krs197-payroll
+        - p1182-ky-krs199-payroll
+        - p1182-ky-corbin-agreement-payroll
+        - p1182-ky-corbin-ordinance-payroll
         - p1182-ky-newport-cn1
         - p1182-ky-jackson-rate
         - p1182-ky-nelson
@@ -558,7 +574,153 @@ localIncome:
         weighted by 2025 Census area residents over state total 4,606,864 alongside proportional county, city and school
         levies. Assume the same workplace and residence, uniform gross pay before §125 and 401(k) deductions,
         and claims for eligible wage refunds. Use actual year-end age unless January 1 controls.
+        Net verified city credits and exclusions in each place before weighting. Other overlaps and
+        worker limits may be unverified. Use the packet rates where the local schedule remains unresolved.
+    countyAdjustments:
+      ky-county-019-place-02368: &ky-adjust-019
+        countyLevyId: ky-county-019
+        treatment: exclude
+        evidence:
+          sources: [p1182-ky-boyd-law-payroll]
+          vintage: "retrieved 2026"
+          basis: derived
+          estimated: true
+          derivation: Boyd taxes unincorporated work only.
+      ky-county-019-place-13420: *ky-adjust-019
+      ky-county-049-place-83676:
+        countyLevyId: ky-county-049
+        treatment: exclude
+        evidence:
+          sources: [p4-sc-ky-clark-credit]
+          vintage: "retrieved 2026"
+          basis: derived
+          estimated: true
+          derivation: Winchester already has a zero county payment in the packet.
+      ky-county-059-place-82830:
+        countyLevyId: ky-county-059
+        treatment: credit-city
+        evidence:
+          sources: [p1182-ky-daviess-payroll, p1182-ky-krs197-payroll, p1182-ky-census-payroll]
+          vintage: "retrieved 2026"
+          basis: derived
+          estimated: true
+          derivation: Credit Whitesville under the post-1986 county rule.
+      ky-county-073-place-28900:
+        countyLevyId: ky-county-073
+        treatment: exclude
+        evidence:
+          sources: [p1182-ky-franklin-payroll]
+          vintage: "retrieved 2026"
+          basis: derived
+          estimated: true
+          derivation: Exclude work in Frankfort.
+      ky-county-083-place-50898:
+        countyLevyId: ky-county-083
+        treatment: exclude
+        evidence:
+          sources: [p1182-ky-graves-payroll]
+          vintage: "retrieved 2026"
+          basis: derived
+          estimated: true
+          derivation: Exclude work in Mayfield.
+      ky-county-101-place-35866:
+        countyLevyId: ky-county-101
+        treatment: exclude
+        evidence:
+          sources: [p1182-ky-henderson-wages-payroll]
+          vintage: "retrieved 2026"
+          basis: derived
+          estimated: true
+          derivation: Exclude Henderson city work.
+      ky-county-107-place-20224: &ky-adjust-107
+        countyLevyId: ky-county-107
+        treatment: credit-city
+        evidence:
+          sources: [p1182-ky-hopkins-ordinance-payroll, p1182-ky-krs197-payroll, p1182-ky-krs199-payroll, p1182-ky-census-payroll]
+          vintage: "retrieved 2026"
+          basis: derived
+          estimated: true
+          derivation: Apply the city payment to the capped post-1986 county fee.
+      ky-county-107-place-23230: *ky-adjust-107
+      ky-county-107-place-49368: *ky-adjust-107
+      ky-county-107-place-56910: *ky-adjust-107
+      ky-county-125-place-17362:
+        countyLevyId: ky-county-125
+        treatment: exclude
+        evidence:
+          sources: [p1182-ky-corbin-ordinance-payroll]
+          vintage: "retrieved 2026"
+          basis: derived
+          estimated: true
+          derivation: Only Corbin collects in the annexed part of Laurel.
+      ky-county-173-place-12052: &ky-adjust-173
+        countyLevyId: ky-county-173
+        treatment: credit-city
+        evidence:
+          sources: [p1182-ky-montgomery]
+          vintage: "retrieved 2026"
+          basis: derived
+          estimated: true
+          derivation: Credit Camargo or Jeffersonville after each worker’s age tests.
+      ky-county-173-place-40240: *ky-adjust-173
+      ky-county-195-place-16110: &ky-adjust-195
+        countyLevyId: ky-county-195
+        treatment: credit-city
+        evidence:
+          sources: [p1182-ky-pike-payroll]
+          vintage: "retrieved 2026"
+          basis: derived
+          estimated: true
+          derivation: Credit municipal payments up to the Pike fee.
+      ky-county-195-place-24382: *ky-adjust-195
+      ky-county-195-place-60852: *ky-adjust-195
+      ky-county-199-place-71688:
+        countyLevyId: ky-county-199
+        treatment: { rateFraction: 0.008 }
+        evidence:
+          sources: [p1182-ky-pulaski-wages-payroll]
+          vintage: "retrieved 2026"
+          basis: derived
+          estimated: true
+          derivation: Apply the Somerset rate to taxable wages after age relief.
+      ky-county-211-place-70050:
+        countyLevyId: ky-county-211
+        treatment: credit-city
+        evidence:
+          sources: [p1182-ky-shelby-ila-payroll]
+          vintage: "retrieved 2026"
+          basis: derived
+          estimated: true
+          derivation: Shelbyville payments extinguish the county fee under the agreement.
+      ky-county-227-place-71454-school:
+        countyLevyId: ky-county-227
+        treatment: credit-city
+        evidence:
+          sources: [p1182-ky-warren-payroll, p1182-ky-krs197-payroll, p1182-ky-census-payroll]
+          vintage: "retrieved 2026"
+          basis: derived
+          estimated: true
+          derivation: Credit Smiths Grove against the county fee only.
+      ky-county-235-place-17362:
+        countyLevyId: ky-county-235
+        treatment: exclude
+        evidence:
+          sources: [p1182-ky-corbin-agreement-payroll]
+          vintage: "retrieved 2026"
+          basis: derived
+          estimated: true
+          derivation: One shared collection in Corbin. Retain the city line and omit the duplicate county charge.
     levies:
+      ky-county-081:
+        evidence:
+          sources: [p1182-ky-grant-rate-payroll]
+          vintage: "2026"
+          basis: derived
+          estimated: true
+          derivation: Spread wages evenly over calendar days at the rates before and from July 1.
+        tiers:
+          - rateFraction: 0.025
+            rateChange: { from: 2026-07-01, rateFraction: 0.02 }
       ky-county-015:
         evidence:
           sources: [p4-sc-ky-nfc-counties]
@@ -668,11 +830,12 @@ localIncome:
             maxAnnualTax: 75
       ky-county-107:
         evidence:
-          sources: [p1182-ky-hopkins]
+          sources: [p1182-ky-hopkins, p1182-ky-hopkins-ordinance-payroll]
           vintage: "2015"
           basis: carry-forward
           estimated: true
-          derivation: Carry Hopkins County §3(1)(c) into 2026.
+          derivation: Carry Hopkins County §3(1)(c)–(d) into 2026 and assume the worker claims the refund.
+        exemptBelowAnnualWages: 2500
         tiers:
           - rateFraction: 0.005
             maxAnnualWages: 500000
@@ -921,7 +1084,6 @@ localIncome:
           estimated: true
           derivation: Carry Clark County §110.05(D) into 2026.
         seniorExemption: { minimumAge: 65, ageAt: year-end, exemptWages: 10000 }
-        excludedAreaIds: [ky-county-049-place-83676] # Winchester credit leaves no county payment.
         tiers:
           - rateFraction: 0.015
       ky-county-067:

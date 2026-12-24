@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import type { TaxLine } from "../../../src/us/contracts/stages.ts";
-import { workerLevyTax } from "../../../src/us/engine/defaults/worker-occupational.ts";
+import { workerLevyTax, workerOccupationalTax } from "../../../src/us/engine/defaults/worker-occupational.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { wageComparison } from "../../../src/us/ui/wages/estimate.ts";
 import { child, household, near, year } from "../p414-south-central/production.ts";
@@ -12,7 +12,8 @@ const ky = year.jurisdictions.find(j => j.jurisdiction === "US-KY");
 assert.ok(ky);
 const data = { ...year, jurisdictions: [ky] };
 const joint = "married-filing-jointly";
-const assumption = "We average local wage taxes by where residents live. Some taxes have a limit for each worker.";
+const assumption =
+  "We estimate local wage taxes by where residents live. Some worker limits and city credits are unverified.";
 
 // Independent population products and household calculations in p1182-ky.md.
 for (const { wages, county, city, children, comparison, ages, januaryFirst } of golden) {
@@ -52,6 +53,7 @@ test("KY publisher rates and resident counts match the full per-worker inventory
   const areas: typeof local.population.areas = local.population.areas;
   // Residents and per-employee fees at $10,000 and $1 million.
   const examples: Record<string, number[]> = {
+    "ky-county-081": [26181, (181 * 250 + 184 * 200) / 365, (181 * 25000 + 184 * 20000) / 365],
     "ky-county-015": [145316, 95, 660.95],
     "ky-county-117": [175779, 69.97, 1290.95],
     "ky-county-037": [95441, 105, 1870],
@@ -114,6 +116,98 @@ test("KY publisher rates and resident counts match the full per-worker inventory
   }
 });
 
+// Give the selected area all the weight without changing any of its levy schedules.
+function inArea(id: string, wage = 10000, age = 40, januaryFirstBirthday = false) {
+  assert.ok(ky);
+  const local = ky.localIncome;
+  assert.ok(local.status === "available" && local.population);
+  const area = local.population.areas.find(a => a.id === `ky-county-${id}`);
+  assert.ok(area && area.residents.status === "available" && area.residents.value > 0);
+  const population = { areas: [area], stateTotal: area.residents };
+  const column = { ...ky, localIncome: { ...local, population } };
+  const adults = household("US-KY", { wages: [wage] }).filingUnit.adults;
+  Object.assign(adults[0], { age, januaryFirstBirthday });
+  return (component: "county" | "city") => {
+    const rate = local[component === "county" ? "countyEffectivePercentOfGross" : "cityEffectivePercentOfGross"];
+    assert.equal(rate.status, "available");
+    const amount = workerOccupationalTax(column, adults, { ...rate, origin: "Default" }, component);
+    assert.equal(amount?.status, "available");
+    return amount.value;
+  };
+}
+
+test("KY excludes only covered areas, preserves their city fees and retains other county wages", () => {
+  for (const place of [
+    "019-place-02368",
+    "019-place-13420",
+    "073-place-28900",
+    "083-place-50898",
+    "101-place-35866",
+    "107-place-20224",
+    "107-place-23230",
+    "107-place-49368",
+    "107-place-56910",
+    "125-place-17362",
+    "195-place-16110",
+    "195-place-24382",
+    "195-place-60852",
+    "211-place-70050",
+    "235-place-17362",
+  ]) {
+    const fee = inArea(place);
+    assert.equal(fee("county"), 0, place);
+    assert.ok(fee("city") >= 100, place);
+    const county = place.slice(0, 3);
+    assert.equal(inArea(`${county}-remainder`)("county"), county === "107" ? 50 : 100, place);
+  }
+  const smithsGrove = inArea("227-place-71454-school");
+  assert.equal(smithsGrove("county"), 50); // Warren school charge survives.
+  assert.equal(smithsGrove("city"), 100);
+  const whitesville = inArea("059-place-82830");
+  assert.equal(whitesville("county"), 0);
+  assert.equal(whitesville("city"), 115);
+  assert.equal(inArea("101-place-17686")("county"), 100);
+  assert.equal(inArea("083-place-83856")("county"), 100);
+  assert.equal(inArea("211-place-70752")("county"), 100);
+  assert.equal(inArea("107-remainder", 2499)("county"), 0);
+  assert.equal(inArea("107-remainder", 2500)("county"), 12.5);
+  assert.equal(inArea("107-remainder", 600000)("county"), 2500);
+});
+
+test("KY Grant rate falls on July 1 even in Dry Ridge", () => {
+  const local = ky.localIncome;
+  assert.ok(local.status === "available" && local.workerOccupationalSchedules);
+  const [tier] = local.workerOccupationalSchedules.levies["ky-county-081"].tiers;
+  assert.deepEqual(tier.rateChange, { from: "2026-07-01", rateFraction: 0.02 });
+  for (const area of ["081-remainder", "081-place-22582"]) {
+    near(inArea(area, 36500)("county"), 181 * 2.5 + 184 * 2, area);
+  }
+});
+
+test("KY Montgomery credits the actual city fee after the two age tests", () => {
+  for (const [age, january, county, city] of [
+    [64, true, 0, 300],
+    [65, false, 200, 100],
+    [65, true, 0, 100],
+    [66, false, 0, 100],
+  ] as const) {
+    const camargo = inArea("173-place-12052", 15000, age, january);
+    assert.equal(camargo("county"), county);
+    assert.equal(camargo("city"), city);
+    assert.equal(inArea("173-place-40240", 15000, age, january)("county"), 0);
+    assert.equal(inArea("173-place-54084", 15000, age, january)("county"), county + city);
+  }
+});
+
+test("KY Somerset uses the lower rate on wages left after Pulaski age relief", () => {
+  for (const age of [64, 65]) {
+    const fee = inArea("199-place-71688", 10000, age);
+    assert.equal(fee("county"), age === 65 ? 64 : 80);
+    assert.equal(fee("city"), 120);
+    assert.equal(inArea("199-remainder", 10000, age)("county"), age === 65 ? 80 : 100);
+  }
+});
+
 function price(s: UsScenario) {
   return calculateHousehold(s, data).results[0];
 }
@@ -132,7 +226,7 @@ test("KY overrides replace each component independently and Schedule A counts ea
       assert.equal(tax.status, "complete");
       assert.equal(incomeTax.status, "complete");
       const amount = (id: string) => tax.lines.find(l => l.id === id)?.amount;
-      const c = county === undefined ? 3333.669982498 : 3000 * county;
+      const c = county === undefined ? 3234.505531425 : 3000 * county;
       const t = city === undefined ? 1388.861207869 : 3000 * city;
       near(amount("county-income"), c, "county");
       near(amount("city-income"), t, "city");

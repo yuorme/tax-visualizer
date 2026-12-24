@@ -235,7 +235,7 @@ export function registerHouseholdTests(
         assert.equal(column.localIncome.status, "available");
         // The original packet contains the complete benchmark. #1182 tests the additional schedules by levy.
         const { workerOccupationalSchedules, ...benchmark } = column.localIncome;
-        assert.equal(workerOccupationalSchedules?.program, "worker-occupational-limits-v1");
+        assert.equal(workerOccupationalSchedules?.program, "worker-occupational-areas-v2");
         assert.deepEqual(local, benchmark);
       }
     }

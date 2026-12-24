@@ -1,15 +1,15 @@
 {
   "launch": [
-    { "profile": "single-high-itemizing", "tenure": "owner", "state": 8919, "aligned": 83528.13, "home": 86739.45 },
-    { "profile": "single-high-itemizing", "tenure": "renter", "state": 9794, "aligned": 91328.4, "home": 94398.05 },
-    { "profile": "mfj-high-itemizing", "tenure": "owner", "state": 13256, "aligned": 118026.88, "home": 123485.5 },
-    { "profile": "mfj-high-itemizing", "tenure": "renter", "state": 14516, "aligned": 126273.52, "home": 131732.15 }
+    { "profile": "single-high-itemizing", "tenure": "owner", "state": 8919, "aligned": 83528.13, "home": 86672.02 },
+    { "profile": "single-high-itemizing", "tenure": "renter", "state": 9794, "aligned": 91328.4, "home": 94333.59 },
+    { "profile": "mfj-high-itemizing", "tenure": "owner", "state": 13256, "aligned": 118026.88, "home": 123372.46 },
+    { "profile": "mfj-high-itemizing", "tenure": "renter", "state": 14516, "aligned": 126273.52, "home": 131619.1 }
   ],
   "edits": [
-    { "profile": "single", "tenure": "owner", "state": 1772, "home": 14673.28 },
-    { "profile": "single", "tenure": "renter", "state": 1772, "home": 12895.71 },
-    { "profile": "mfj-two-children", "tenure": "owner", "state": 2975, "home": 17248.62 },
-    { "profile": "mfj-two-children", "tenure": "renter", "state": 2975, "home": 15471.05 }
+    { "profile": "single", "tenure": "owner", "state": 1772, "home": 14653.45 },
+    { "profile": "single", "tenure": "renter", "state": 1772, "home": 12875.87 },
+    { "profile": "mfj-two-children", "tenure": "owner", "state": 2975, "home": 17215.57 },
+    { "profile": "mfj-two-children", "tenure": "renter", "state": 2975, "home": 15438.0 }
   ],
   "highIncome": {
     "wages": 900000,
@@ -18,7 +18,7 @@
     "state": 28338,
     "federal": 252032.25,
     "aligned": 311159.25,
-    "home": 324839.05
+    "home": 324551.94
   },
   "unevenIncome": {
     "wages": [750000, 250000],
@@ -28,7 +28,7 @@
     "state": 29795,
     "federal": 234414.5,
     "aligned": 308337.5,
-    "home": 323759.0
+    "home": 323434.94
   },
   "limits": [
     { "agi": 100000, "gift": 0, "allowed": 0 },

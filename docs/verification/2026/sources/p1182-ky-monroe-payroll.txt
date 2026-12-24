@@ -1,0 +1,13 @@
+Title: Kentucky · Monroe occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/119-336.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 2a9f052b2a32ea1e44823940d5fd86d7591ab51eee82a64521cc95be7430860a
+Publication date modified: 2012-12-10
+PDF pages: 5 of 15
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 15 ---
+
+Reading of the scanned source, pages 5.
+The levy is 1% of wages earned in the county.

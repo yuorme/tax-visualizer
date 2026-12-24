@@ -222,3 +222,115 @@ p1182-ky-scott:
   vintage: "2026"
   retrievedOn: 2026-12-24
   publicationStatus: final
+p1182-ky-warren-payroll:
+  label: Fiscal Court occupational fees §§3 and 14
+  publisher: Warren County
+  url: https://www.warrencountyky.gov/wp-content/uploads/2023/06/fc-ordinance-occupational-tax-ordinance.pdf
+  vintage: "retrieved 2026"
+  retrievedOn: 2026-12-24
+  publicationStatus: final
+p1182-ky-daviess-payroll:
+  label: Code §110.17 occupational license fee
+  publisher: Daviess County
+  url: https://codelibrary.amlegal.com/codes/daviesscountyky/latest/daviesscounty_ky/0-0-0-2044
+  vintage: "retrieved 2026"
+  retrievedOn: 2026-12-24
+  publicationStatus: final
+p1182-ky-franklin-payroll:
+  label: Occupational withholding in unincorporated areas
+  publisher: Franklin County
+  url: https://franklincounty.ky.gov/doing-business/
+  vintage: "retrieved 2026"
+  retrievedOn: 2026-12-24
+  publicationStatus: final
+p1182-ky-henderson-wages-payroll:
+  label: Payroll coverage outside Henderson
+  publisher: Henderson County
+  url: https://www.hendersoncountyky.gov/DocumentCenter/View/845/County-Occupational-Tax-Welcome-Page
+  vintage: "retrieved 2026"
+  retrievedOn: 2026-12-24
+  publicationStatus: final
+p1182-ky-grant-rate-payroll:
+  label: July 1 withholding rate decrease
+  publisher: Grant County
+  url: https://grantcounty.ky.gov/occupational-licensing/
+  vintage: "retrieved 2026"
+  retrievedOn: 2026-12-24
+  publicationStatus: final
+p1182-ky-pulaski-wages-payroll:
+  label: Quarterly license fee return line 4
+  publisher: Pulaski County
+  url: https://tax.pulaskigov.com/wp-content/uploads/2025/08/PC-Quarterly-Tax-Form-2025.pdf
+  vintage: "retrieved 2026"
+  retrievedOn: 2026-12-24
+  publicationStatus: final
+p1182-ky-pike-payroll:
+  label: Occupational tax letter paragraphs c and d
+  publisher: Pike County
+  url: https://www.pikecountyky.gov/wp-content/uploads/2019/12/Tax-Payer-Letter.pdf#page=1
+  vintage: "retrieved 2026"
+  retrievedOn: 2026-12-24
+  publicationStatus: final
+p1182-ky-boyd-law-payroll:
+  label: Ordinance 05-01 §3
+  publisher: Boyd County
+  url: https://boydcountyky.gov/DocumentCenter/View/317/05-01-General-Business-Occupational-License-PDF
+  vintage: "retrieved 2026"
+  retrievedOn: 2026-12-24
+  publicationStatus: final
+p1182-ky-graves-payroll:
+  label: Business occupational license fee §§2–3
+  publisher: Graves County
+  url: https://www.gravescountyky.gov/wp-content/uploads/2020/10/BUSINESS-OCCUPATIONAL-LICENSES-FEE.pdf
+  vintage: "retrieved 2026"
+  retrievedOn: 2026-12-24
+  publicationStatus: final
+p1182-ky-shelby-ila-payroll:
+  label: Ordinance 03-3-02 and Shelbyville agreement §§1, 13
+  publisher: Shelby County
+  url: https://shelbycounty.ky.gov/fiscal-court/Ordinances/Ordinance%20No.%2003-3-02%20-%20ILA%20Establishing%20Business%20License%20Tax%20Revenue%20Sharing.pdf
+  vintage: "retrieved 2026"
+  retrievedOn: 2026-12-24
+  publicationStatus: final
+p1182-ky-hopkins-ordinance-payroll:
+  label: Ordinance 2015-5 §§3 and 14
+  publisher: Hopkins County
+  url: https://web.sos.ky.gov/occupationaltaxes/222-729.pdf
+  vintage: "retrieved 2026"
+  retrievedOn: 2026-12-24
+  publicationStatus: final
+p1182-ky-census-payroll:
+  label: Kentucky population by county 1970–2010
+  publisher: US Census Bureau
+  url: https://www2.census.gov/library/publications/decennial/2010/cph-2/cph-2-19.pdf
+  vintage: "retrieved 2026"
+  retrievedOn: 2026-12-24
+  publicationStatus: final
+p1182-ky-krs197-payroll:
+  label: KRS 68.197(6)–(10), county license fees
+  publisher: Kentucky General Assembly
+  url: https://apps.legislature.ky.gov/law/Statutes/statute.aspx?id=54832
+  vintage: "retrieved 2026"
+  retrievedOn: 2026-12-24
+  publicationStatus: final
+p1182-ky-krs199-payroll:
+  label: KRS 68.199, population and city credits
+  publisher: Kentucky General Assembly
+  url: https://apps.legislature.ky.gov/LAW/STATUTES/statute.aspx?id=24080
+  vintage: "retrieved 2026"
+  retrievedOn: 2026-12-24
+  publicationStatus: final
+p1182-ky-corbin-agreement-payroll:
+  label: 2024–28 agreement with Corbin and Williamsburg §§1.1 and 1.4
+  publisher: Whitley County
+  url: https://thenewsjournal.net/legal-notices-for-1-24-2024/
+  vintage: "retrieved 2026"
+  retrievedOn: 2026-12-24
+  publicationStatus: final
+p1182-ky-corbin-ordinance-payroll:
+  label: Laurel County annexations under Ordinance 2024-6
+  publisher: City of Corbin
+  url: https://www.corbin-ky.gov/assets/files/uploads/_20250717151209134_48670cb90f1c4359a6c3344b9c6ef441.pdf
+  vintage: "retrieved 2026"
+  retrievedOn: 2026-12-24
+  publicationStatus: final

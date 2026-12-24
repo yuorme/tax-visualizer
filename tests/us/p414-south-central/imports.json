@@ -6,7 +6,7 @@
     {
       "path": "data/us/2026/south-central/KY.yaml",
       "sha256": "cc25dce61153601126cf0fa97aa346a8718eb9c5d647e23854d947a1825e32fc",
-      "productionSha256": "70f884d45a7bcba1bb4bf8ef26d3885590d88d895d319e944d2a51ed443817a8",
+      "productionSha256": "1400a2b9166206f37b7ac477a05ff9c23eb90bbd76b17a16f8dc37c310d0ee32",
       "change": "#763; #849 senior and blind returns; #972 Schedule A gift and overall limits; #1182 per-worker occupational wage limits"
     },
     {

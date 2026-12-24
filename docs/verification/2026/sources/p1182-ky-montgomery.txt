@@ -11,3 +11,4 @@ Text extract made by `npm run fetch-source`. Check figures against the original 
 
 Supplemental reading of the scanned page, original hash above.
 The first $10,000 of wages is exempt for workers aged 65 or older on January 1.
+Section 3(3) credits fees paid to Camargo and Jeffersonville. Mount Sterling is outside that credit.

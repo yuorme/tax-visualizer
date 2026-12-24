@@ -1,0 +1,13 @@
+Title: Kentucky · Jackson occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/83-244.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 667db289bf70825b406c576510f7746be186405d845920c05774d111d23e1148
+Publication date modified: 2012-12-06
+PDF pages: 1 of 2
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 2 ---
+
+Reading of the scanned source, pages 1.
+This registered document is the net profits return. Use the payroll clause in the ordinance instead.

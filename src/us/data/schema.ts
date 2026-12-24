@@ -236,8 +236,20 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
         .optional(),
       workerOccupationalSchedules: z
         .strictObject({
-          program: z.literal("worker-occupational-limits-v1"),
+          program: z.literal("worker-occupational-areas-v2"),
           evidence: evidenceSchema,
+          countyAdjustments: z.record(
+            identifierSchema,
+            z.strictObject({
+              countyLevyId: identifierSchema,
+              treatment: z.union([
+                z.literal("exclude"),
+                z.literal("credit-city"),
+                z.strictObject({ rateFraction: nonnegativeSchema.max(1) }),
+              ]),
+              evidence: evidenceSchema,
+            }),
+          ),
           levies: z.record(
             identifierSchema,
             z.strictObject({
@@ -250,11 +262,13 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
                   exemptWages: z.union([nonnegativeSchema, z.literal("all")]),
                 })
                 .optional(),
-              excludedAreaIds: z.array(identifierSchema).optional(),
               tiers: z
                 .array(
                   z.strictObject({
                     rateFraction: nonnegativeSchema.max(1),
+                    rateChange: z
+                      .strictObject({ from: z.iso.date(), rateFraction: nonnegativeSchema.max(1) })
+                      .optional(),
                     maxAnnualWages: nonnegativeSchema.optional(),
                     maxAnnualTax: nonnegativeSchema.optional(),
                   }),
@@ -361,6 +375,16 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
       if (local.workerOccupationalSchedules) {
         const levyIds = new Set(local.population?.areas.flatMap(a => a.levies.map(l => l.id)));
         const schedules = Object.keys(local.workerOccupationalSchedules.levies);
+        for (const [id, rule] of Object.entries(local.workerOccupationalSchedules.countyAdjustments)) {
+          const area = local.population?.areas.find(a => a.id === id);
+          if (
+            !area?.levies.some(l => l.component === "county" && l.id === rule.countyLevyId) ||
+            (rule.treatment === "credit-city" && area.levies.filter(l => l.component === "city").length !== 1) ||
+            (typeof rule.treatment === "object" && !schedules.includes(rule.countyLevyId))
+          ) {
+            ctx.addIssue({ code: "custom", message: `invalid county adjustment for ${id}` });
+          }
+        }
         if (!local.benchmark || !levyIds.size || !schedules.length || schedules.some(id => !levyIds.has(id))) {
           ctx.addIssue({
             code: "custom",

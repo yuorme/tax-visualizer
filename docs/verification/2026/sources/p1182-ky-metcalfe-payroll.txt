@@ -1,0 +1,64 @@
+Title: Kentucky · Metcalfe occupational tax
+URL: https://metcalfecounty.ky.gov/Documents/Metcalfe%20OCC%20Online.pdf#page=1
+Fetched: 2026-12-24
+SHA-256 of the original: 34952fc9bea161af271f14532940d46e273a7e16d248ca3f0946db1bb620f2f2
+Publication date modified: 2024-12-12
+PDF pages: all 1
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 1 ---
+
+12.00%
+Date_____________Signed __________________________
+$ ______________
+$ ______________
+1.00%
+EMPLOYER'S RETURN OF LICENSE TAX WITHHELD
+*If no wages were paid this period, mark "NONE" and return this form.
+Total salaries, wages,
+commissions and other
+compensation paid to all
+employees for services within
+Metcalfe County. $ ______________
+Licensee Account Number
+Tax Due at - $ ______________
+Adjustment for preceding quarters
+(past due balances/underpayments)
+Interest (per month) 1.00%
+Balance Due
+Overpayment to be credited to next
+quarter $ ______________
+I hereby certify that the information, schedules, statements and exhibits filed
+herewith, are true and correct.
+Official Title ___________________________________________
+METCALFE COUNTY
+Phone Number
+***
+FOR PERIOD ENDING
+Month Day Year
+Make checks payable
+and mail to:
+METCALFE COUNTY
+EDMONTON KY 42129
+RETURN DUE ON OR BEFORE:
+Month Day Year
+Federal ID No.
+*PLEASE MAKE A COPY OF THIS FORM FOR YOUR RECORDS.
+Indicate any name or address changes above. HCOF-Q Rev. 9/27/02
+Phone Number
+270) 432-3181
+PO BOX 149
+5.00%
+1.
+2.
+3.
+4.
+5.
+7.
+6.
+$ ______________
+Penalty (per month) not to $ ______________
+TREASURER
+exceed 25.00% but not less than $25.00
+***

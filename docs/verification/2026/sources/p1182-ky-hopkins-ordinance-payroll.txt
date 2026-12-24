@@ -1,0 +1,21 @@
+Title: Kentucky · Hopkins ordinance occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/222-729.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: cb9aa99b1eaaaaf1b648bda203c93f64fdc94a9fc997903efd7d46c919cf5cdf
+Publication date modified: 2017-08-14
+PDF pages: 1,5,16 of 16
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 16 ---
+
+
+
+--- PDF page 5 of 16 ---
+
+
+
+--- PDF page 16 of 16 ---
+
+Reading of the scanned source, pages 1,5,16.
+Fiscal Court ordinance 2015-5 creates the levy. Section 3(1) sets 0.5% on county wages up to $500,000 and allows a refund by written request below $2,500. Section 3(2) preserves Kentucky exemptions. Section 14 starts the fee year on January 1, 2016.
