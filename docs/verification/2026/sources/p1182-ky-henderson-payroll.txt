@@ -1,0 +1,13 @@
+Title: Kentucky · Henderson occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/218-1075.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: d9b0ba6d04ecf8b2bc55ccaf12de4edbc5b8eb77770a3adb1e64afb063010f21
+Publication date modified: 2022-01-21
+PDF pages: 5 of 17
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 17 ---
+
+Reading of the scanned source, pages 5.
+The original county ordinance uses 1% of wages. See the current collector notice for the city exclusion.

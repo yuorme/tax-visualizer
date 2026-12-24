@@ -1,0 +1,17 @@
+Title: Kentucky · Whitley ordinance occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/172-476.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: ab4078eb926ff3211891c2e6568cee4b87a6e50eb2b35912dba0fcad99e676de
+Publication date modified: 2012-12-12
+PDF pages: 1,6 of 21
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 21 ---
+
+
+
+--- PDF page 6 of 21 ---
+
+Reading of the scanned source, pages 1,6.
+Ordinance 2005-08 starts from KRS 68.197 and charges 1% for work performed in Whitley County.

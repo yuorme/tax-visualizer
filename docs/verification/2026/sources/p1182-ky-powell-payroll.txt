@@ -1,0 +1,17 @@
+Title: Kentucky · Powell occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/138-393.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 3a94ee53fedfd020ae0246a339d3fb7d2e14728615e129d5d334e4c4bcef8165
+Publication date modified: 2012-12-11
+PDF pages: 5-6 of 18
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 18 ---
+
+
+
+--- PDF page 6 of 18 ---
+
+Reading of the scanned source, pages 5-6.
+The county definition includes Clay City and Stanton. Use the 2026 survey for the updated rate.

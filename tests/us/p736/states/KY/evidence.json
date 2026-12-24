@@ -352,9 +352,134 @@
       "line": "single worker, $75,000 gross",
       "estimate": {
         "estimated": true,
-        "derivation": "Apply the day- and population-weighted benchmark to gross wages. Carry older schedules, block allocations, district boundaries and absent-city zeros from the pinned KY packet.",
+        "derivation": "Apply the #1182 employee limits, low-wage relief and revised municipal payroll rates. Net verified city credits and exclusions per area, prorate Grant from July 1 and use the day- and population-weighted benchmark to remaining levies. Carry older schedules, block allocations, district boundaries and absent-city zeros from the pinned KY packet.",
         "issue": 736
       }
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-warren-payroll.txt",
+      "line": "This ordinance shall be effective on July 1, 2007"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-daviess-payroll.txt",
+      "line": "Fiscal Court imposed the fee by KOC 220.17 in 2006"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-franklin-payroll.txt",
+      "line": "in the unincorporated area of Franklin County by every resident"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-henderson-wages-payroll.txt",
+      "line": "within the city limits of Henderson, is required to withhold and remit 1%"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-pike-payroll.txt",
+      "line": "credit city occupational payments against the 1% county levy"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-grant-rate-payroll.txt",
+      "line": "Effective July 01, 2026, the Grant County Withholding Tax Rate will decrease from 2.5% to 2.0%"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-pulaski-wages-payroll.txt",
+      "line": "TAX DUE Inside Somerset City Limits"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-montgomery.txt",
+      "line": "Section 3(3) credits fees paid to Camargo and Jeffersonville"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-boyd-law-payroll.txt",
+      "line": "Section 3 confines the levy to unincorporated areas"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-graves-payroll.txt",
+      "line": "County means territory outside Mayfield"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-shelby-ila-payroll.txt",
+      "line": "Section 1 gives Shelbyville payers a full credit"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-hopkins-ordinance-payroll.txt",
+      "line": "Section 3(1) sets 0.5% on county wages up to $500,000"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-krs197-payroll.txt",
+      "line": "contained in the county shall be allowed to credit their city license fee"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-krs199-payroll.txt",
+      "line": "shall be determined based only"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-census-payroll.txt",
+      "line": "46,920 46,519 46,126"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-corbin-agreement-payroll.txt",
+      "line": "Whitley County shall have the sole right and duty to collect"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-corbin-ordinance-payroll.txt",
+      "line": "replaces the Laurel County fee"
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p1182-ky-clinton.txt",
+      "line": "maximum occupational license tax liability is $400 per employee"
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p1182-ky-warsaw.txt",
+      "line": "ACTUAL FEE AT 1.75%"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-nelson.txt",
+      "line": "annual charge for each worker to $75"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-ohio.txt",
+      "line": "No person shall be required to pay more than Ten Thousand Dollars"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-cumberland-school.txt",
+      "line": "Employee maximum $500 per employer"
+    },
+    {
+      "fields": ["default-county-income"],
+      "file": "p1182-ky-lexington.txt",
+      "line": "first $3,000 of compensation"
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p1182-ky-irvington.txt",
+      "line": "below $25,000 per employee"
+    },
+    {
+      "fields": ["default-city-income"],
+      "file": "p1182-ky-newport-cn1.txt",
+      "line": "The FICA limit is the maximum earnings subject"
     },
     {
       "fields": [
@@ -464,5 +589,5 @@
       "signedUSD": 118026.8365
     }
   ],
-  "digest": "fb12fdb56c50ae3e98bfe957da73da85db9da5ba6e74a0d2bd5dfe60bbef216b"
+  "digest": "e148e40f60fdcd3a93f75d9349044573908ce45c5ee35059be4feb61ce90540a"
 }

@@ -1,0 +1,13 @@
+Title: Kentucky · Simpsonville occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/204-620.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: b76633dc0c095093cc91ab1016692759819ca19e0e00f8aa8ab4e4a73f4468de
+Publication date modified: 2016-06-23
+PDF pages: 1 of 24
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 24 ---
+
+Reading of the scanned source, pages 1.
+Ordinance 2016-002 charges 0.5% of compensation for services inside Simpsonville from July 1, 2016.

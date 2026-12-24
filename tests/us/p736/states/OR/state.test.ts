@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
@@ -171,8 +172,9 @@ test("OR preserves the West cells and corrects only the reviewed employee line i
       id,
     );
     assert.equal(matched.state_income_tax, statewide.state_income_tax, id);
-    const saving = profile === "single-high-itemizing" ? 0.3203 : 0;
-    assert.equal((amount(statewide, "income_tax") - amount(matched, "income_tax")).toFixed(4), saving.toFixed(4), id);
+    // West re-prices state withholding. A $1 difference affects only uncapped singles.
+    const saving = profile === "single-high-itemizing" ? (tenure === "owner" ? "0.3164" : "0.3204") : "0.0000";
+    assert.equal((amount(statewide, "income_tax") - amount(matched, "income_tax")).toFixed(4), saving, id);
     assert.equal(run.worstPayrollProgram.toFixed(3), gap.toFixed(3), id);
     assert.equal(run.attribution, gap > tolerance ? "or-leave" : "", id);
     if (run.attribution) {
@@ -211,20 +213,32 @@ test("OR preserves the West cells and corrects only the reviewed employee line i
       ["default-", sample.defaultResult, matched],
     ] as const) {
       assert.ok(result && result.incomeTax.status === "complete" && result.tax.status === "complete", id);
-      const { estimatedStateLocalIncomeTaxPaid, stateReturn, stateTaxes } = result.incomeTax.value;
+      const { estimatedStateLocalIncomeTaxPaid, preliminaryLocalPayment, stateReturn, stateTaxes } =
+        result.incomeTax.value;
       const local = cell(`${prefix}county-income`) + cell(`${prefix}city-income`);
+      const localPaid: number = prefix && row["default-local-payment"] ? cell("default-local-payment") : local;
       assert.ok(assert.within(amount(oracle, "state_withheld_income_tax"), cell(`${prefix}state-payment`), 0.01), id);
-      assert.ok(assert.within(amount(oracle, "local_income_tax"), local, 0.01), id);
+      assert.ok(assert.within(amount(oracle, "local_income_tax"), localPaid, 0.01), id);
       assert.equal(amount(oracle, "household_refundable_local_tax_credits"), 0, id);
       if (prefix) {
         const federal = result.incomeTax.value.federal;
         const senior = federal.additionalLines.enhancedSeniorDeduction ?? 0;
         assert.equal(amount(oracle, "additional_senior_deduction"), senior, id);
         assert.ok(assert.within(amount(oracle, "taxable_income_deductions") - senior, federal.deduction, 0.01), id);
-        assert.ok(assert.within(amount(oracle, "taxable_income"), federal.taxableIncome, 0.02), id);
+        // At the SALT cap PE stores 338341.6250 / 374341.6250 (float32 steps of 1/32).
+        // Both joint returns end in .6450 before that rounding. Lock the sign and size.
+        const taxable = amount(oracle, "taxable_income");
+        const capped = profile === "mfj-high-itemizing";
+        if (capped) assert.equal((taxable - federal.taxableIncome).toFixed(4), "-0.0200", id);
+        assert.ok(assert.within(taxable, federal.taxableIncome - (capped ? 0.02 : 0), 0.02), id);
       }
+      assert.ok(preliminaryLocalPayment !== undefined && assert.within(preliminaryLocalPayment, localPaid, 0.0001), id);
       assert.ok(
-        assert.within(estimatedStateLocalIncomeTaxPaid.value - local, cell(`${prefix}state-payment`), 0.01),
+        assert.within(
+          estimatedStateLocalIncomeTaxPaid.value - preliminaryLocalPayment,
+          cell(`${prefix}state-payment`),
+          0.01,
+        ),
         id,
       );
       assert.equal(stateReturn.bases[0].federalTaxSubtraction, cell("or-federal-subtraction"), id);
@@ -257,7 +271,9 @@ test("OR preserves the West cells and corrects only the reviewed employee line i
         assert.equal((difference + cell(wbf) - tracked).toFixed(4), "15.3767");
       }
       if (prefix) {
-        const legacy = difference - saving;
+        const legacy: number =
+          result.tax.netYearlyTax -
+          (other + local + amount(statewide, "income_tax") + amount(statewide, "state_income_tax"));
         assert.ok(assert.atMost(legacy, 0, tolerance), id);
         assert.ok(assert.atMost(legacy + Number(statewide.state_income_tax), cell("default-or-net"), tolerance), id);
       }
@@ -363,4 +379,38 @@ test("OR rejects offsetting $14 entries and missing zeros even when the signed s
     const changed = offset(raw, "or_employee_paid_leave_contribution", "or_employee_statewide_transit_tax");
     assert.throws(() => checkPayroll(sample.input, row, changed), assert.AssertionError);
   }
+});
+
+test("OR rejects a rehashed $100 transfer from state withholding to local payment in each high return", () => {
+  const tested = [];
+  for (const sample of cases) {
+    const { profile, tenure } = sample.input;
+    if (!profile.endsWith("-high-itemizing")) continue;
+    const id = `OR/${profile}/${tenure}`;
+    const row = hand.get(id);
+    const raw = supplement.get(id);
+    assert.ok(row && raw);
+    const sheet = {
+      ...row,
+      "default-state-payment": (amount(row, "default-state-payment") - 100).toFixed(4),
+      "default-local-payment": (amount(row, "default-local-payment") + 100).toFixed(4),
+    };
+    const payload = [
+      sample.digest,
+      row["default-county-income"],
+      row["default-city-income"],
+      sheet["default-local-payment"],
+      sheet["default-state-payment"],
+    ].join("|");
+    const pe = {
+      ...raw,
+      state_withheld_income_tax: sheet["default-state-payment"],
+      local_income_tax: sheet["default-local-payment"],
+      statewideDigest: createHash("sha256").update(payload).digest("hex"),
+    };
+    const changed = withTableRow({ ...base, hand, supplement }, "hand", id, sheet);
+    assert.throws(() => scoreCase(sample, withTableRow(changed, "supplement", id, pe), full), /OR local payment/);
+    tested.push(id);
+  }
+  assert.equal(tested.length, 4);
 });

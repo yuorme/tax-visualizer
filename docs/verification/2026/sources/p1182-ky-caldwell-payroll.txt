@@ -1,0 +1,13 @@
+Title: Kentucky · Caldwell occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/49-132.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: cea875099babbd81869bddcc7f397572d086591576bd7804591a4f74556adf30
+Publication date modified: 2012-12-05
+PDF pages: 5 of 10
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 10 ---
+
+Reading of the scanned source, pages 5.
+The wage clause covers all work in Caldwell County. Use the 2026 survey for the updated rate.

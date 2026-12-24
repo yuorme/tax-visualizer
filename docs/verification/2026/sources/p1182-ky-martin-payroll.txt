@@ -1,0 +1,17 @@
+Title: Kentucky · Martin occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/225-993.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: cab78cb3cac39072abad7c00403928ed716914bbcd8100ff2c221034eedfba3d
+Publication date modified: 2019-08-27
+PDF pages: 1,4 of 13
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 13 ---
+
+
+
+--- PDF page 4 of 13 ---
+
+Reading of the scanned source, pages 1,4.
+The county requires withholding on gross income at 2% for services in the county.

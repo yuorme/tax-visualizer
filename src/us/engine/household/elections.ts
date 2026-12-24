@@ -79,6 +79,8 @@ export interface ScoredElection {
   stateTaxes: readonly StateIncomeTax[];
   federal: FederalReturnLines;
   estimatedStateLocalIncomeTaxPaid: EstimatedPayment["value"];
+  /** Oregon Schedule OR-A line 5 input before the sales-tax election. */
+  preliminaryLocalPayment?: number;
   score: number;
   /** With unresolved care months, score is the highest winning total for this pension trial. */
   careMinimum?: number;
@@ -456,6 +458,7 @@ function priceRoute(
 ): Covered<{
   federal: FederalReturnLines;
   payment: EstimatedPayment;
+  localPayment: number;
   preliminaryStateTax: number;
 }> {
   const { federalData, scenario, eligibleGeneralSalesTax } = inputs;
@@ -469,10 +472,11 @@ function priceRoute(
   const preliminaryStateTax = preliminary.value.reduce((sum, unit) => sum + unit.netIncomeTax, 0);
   const statePayment =
     first.data.jurisdiction === "US-AR" ? arkansasNetPayment(preliminary.value) : beforeRefunds(preliminary.value);
+  const localPayment = localTotal(preliminary.value, inputs.deductibleLocalTax);
   const incomeTaxPaid =
     indianaIncomeTaxPayment(inputs.jurisdictionInputs, inputs.workers, statePayment) ??
     inputs.iowaLocal?.(statePayment).payment ??
-    decimalSum(statePayment, localTotal(preliminary.value, inputs.deductibleLocalTax));
+    decimalSum(statePayment, localPayment);
   const payment = estimatedPayment(inputs, first, incomeTaxPaid);
   if (payment.status === "incomplete") return payment;
   const federal = calculateFederal(
@@ -498,7 +502,7 @@ function priceRoute(
     inputs.nontaxableBenefitBound,
   );
   return federal.status === "complete"
-    ? { status: "complete", value: { federal: federal.value, payment, preliminaryStateTax } }
+    ? { status: "complete", value: { federal: federal.value, payment, localPayment, preliminaryStateTax } }
     : federal;
 }
 
@@ -557,7 +561,8 @@ function* finishRoute(
       {
         federalData,
         itemizedIncomeOrSalesTax,
-        localIncomeTaxPaid: inputs.deductibleLocalTax,
+        // OR-A line 5 takes the same local income tax paid as Schedule A line 5a (unless sales tax is elected).
+        localIncomeTaxPaid: first.data.jurisdiction === "US-OR" ? priced.value.localPayment : inputs.deductibleLocalTax,
         mississippiNewbornFullYear: inputs.mississippiNewbornFullYear,
         applyStateRepayment: inputs.applyStateRepayment,
       },
@@ -603,6 +608,7 @@ function* finishRoute(
         stateTaxes: taxes.value,
         federal,
         estimatedStateLocalIncomeTaxPaid: payment.value,
+        ...(first.data.jurisdiction === "US-OR" && { preliminaryLocalPayment: priced.value.localPayment }),
         ...(iowaLocalTax && { iowaLocalTax }),
         score: decimalSum(federal.netIncomeTax, stateNet, localTax, -(taxes.value[0].localSupplement?.amount ?? 0)),
       },

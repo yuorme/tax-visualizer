@@ -1,0 +1,13 @@
+Title: Kentucky · Allen occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/26-69.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 653d8db9d3adb92306cf66c43c60207ceadd8241ad2518d80c0405dfb3c15a42
+Publication date modified: 2012-12-03
+PDF pages: 5 of 18
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 18 ---
+
+Reading of the scanned source, pages 5.
+Section 3 measures the 1% employee fee on compensation for work throughout the county.

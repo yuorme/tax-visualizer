@@ -1,0 +1,35 @@
+Title: Kentucky · KACo on grandfathered counties
+URL: https://apps.legislature.ky.gov/CommitteeDocuments/375/26886/Sep%2029%202023%20KACo%20Annexation%20in%20Ky%20Booklet.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 81e91bda7df03d0c6c2194a9f8b158d2eb89c98e4721f7c01f38a31ad746a842
+Publication date modified: 2023-09-20
+PDF pages: 4 of 32
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 4 of 32 ---
+
+Annexation and local tax revenue
+The top three revenue sources for counties are property tax, insurance premium tax
+and occupational license fees.
+If a county and city both levy certain taxes, state law mandates that the county rate
+must be decreased by the city rate, often eliminating that particular county revenue
+from the annexed area. So as the city grows, the county revenue base shrinks. This
+requirement is known as crediting. City crediting is required even in situations where
+the county levied the tax first. (Note: Property tax is unaffected by annexation.)
+Insurance Premium Tax
+KRS 91A.080 requires a credit to the city when both the county and city levy an insurance
+premium tax, excluding counties that levied the tax prior to July 13, 1990. Forty-seven
+Kentucky counties currently impose an insurance premium tax. In most cases, counties
+cannot collect the insurance premium tax at all within city boundaries.
+FY 24 Insurance Premium Tax
+Occupational License Fee
+Annexation affects counties with an occupational tax differently depending on their
+population and when the tax was enacted.
+KRS 68.197 places arbitrary restrictions on counties with a population of 30,000 or more,
+capping the tax rate at 1% and requiring the county occupational license rate to be offset by
+the city’s. It should be noted that cities have no cap on their occupational license fee.
+The statute excludes counties under 30,000, counties that levied the tax prior to reaching
+that mark, and counties that levied the tax by referendum or levied it prior to July 15,
+1986. The counties grandfathered in under KRS 68.197 are Boone, Boyle, Campbell, Clark,
+Jessamine, Kenton, Marshall, Nelson and Scott.

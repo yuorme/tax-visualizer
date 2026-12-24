@@ -230,7 +230,14 @@ export function registerHouseholdTests(
     assert.deepEqual(deriveIrsSpending(packet("spending")).sales.spending, column.sales.spending);
     if (code === "KY" || code === "AL") {
       const local = deriveLocalIncome(packet("local")).localIncome;
-      assert.deepEqual(code === "AL" ? repriceTuskegee(local) : local, column.localIncome);
+      if (code === "AL") assert.deepEqual(repriceTuskegee(local), column.localIncome);
+      else {
+        assert.equal(column.localIncome.status, "available");
+        // The original packet contains the complete benchmark. #1182 tests the additional schedules by levy.
+        const { workerOccupationalSchedules, ...benchmark } = column.localIncome;
+        assert.equal(workerOccupationalSchedules?.program, "worker-occupational-areas-v2");
+        assert.deepEqual(local, benchmark);
+      }
     }
   });
 }

@@ -1,0 +1,12 @@
+Title: Kentucky · Boyd law occupational tax
+URL: https://boydcountyky.gov/DocumentCenter/View/317/05-01-General-Business-Occupational-License-PDF
+Fetched: 2026-12-24
+SHA-256 of the original: a461067474d8c4394ca9f99a7b0f8b012863dac123d2bb0f53c3b0268f0ae08e
+PDF pages: 5 of 17
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 5 of 17 ---
+
+Reading of the scanned source, pages 5.
+Section 3 confines the levy to unincorporated areas. Payroll rate 1%.

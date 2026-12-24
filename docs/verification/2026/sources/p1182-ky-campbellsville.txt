@@ -1,0 +1,13 @@
+Title: Campbellsville occupational license tax §3(6)
+URL: https://web.sos.ky.gov/occupationaltaxes/32-1395.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: 7a1eae4d6b8893bd0638a8579136f6190041fb3855350ee538589223c487c0e0
+Publication date modified: 2025-09-12
+PDF pages: 10 of 21
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 10 of 21 ---
+
+Supplemental reading of the scanned page, original hash above.
+At age 65, the first $2,000 of wages is exempt.

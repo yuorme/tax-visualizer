@@ -1,0 +1,13 @@
+Title: Kentucky · Breathitt ordinance occupational tax
+URL: https://web.sos.ky.gov/occupationaltaxes/190-525.pdf
+Fetched: 2026-12-24
+SHA-256 of the original: ea2000abff28e84faf8e3156dc660991be3d98d02cf9776ef18ccc56d816284e
+Publication date modified: 2013-02-11
+PDF pages: 1 of 11
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 11 ---
+
+Reading of the scanned source, pages 1.
+The levy covers persons employed by others in Breathitt County. Use the survey for the updated rate.

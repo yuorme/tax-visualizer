@@ -443,10 +443,14 @@ function calculateBar(
         ["county-income", localReturn.countyIncomeTax],
         ["city-income", localReturn.cityIncomeTax],
       ] as const) {
+        const estimates = best.stateTaxes[0].localEstimates;
+        const estimate = estimates?.[id];
+        if (estimates && !estimate) continue;
         const index = lines.findIndex(line => line.id === id);
-        const assumption = inputs.localAssumptions?.[id];
+        const assumption = estimate?.assumption ?? inputs.localAssumptions?.[id];
         const rate = id === "county-income" ? inputs.countyEffectivePercentOfGross : inputs.cityEffectivePercentOfGross;
-        const evidence = assumption && "evidence" in rate ? [...stateEvidence, rate.evidence] : stateEvidence;
+        const evidence =
+          estimate?.evidence ?? (assumption && "evidence" in rate ? [...stateEvidence, rate.evidence] : stateEvidence);
         lines[index] = {
           kind: "tax",
           category: "local-income",
@@ -489,7 +493,7 @@ function calculateBar(
     // These defaults depend on the failed election. Entered rates are independent wage payments.
     for (const [index, line] of lines.entries()) {
       const { id } = line;
-      if ((id === "county-income" || id === "city-income") && inputs.localAssumptions?.[id])
+      if (line.householdLocal || ((id === "county-income" || id === "city-income") && inputs.localAssumptions?.[id]))
         lines[index] = {
           kind: "tax",
           category: "local-income",
