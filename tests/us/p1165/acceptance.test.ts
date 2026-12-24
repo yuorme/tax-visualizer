@@ -3,7 +3,13 @@ import test from "node:test";
 import { readUsDraft, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import { careDaysProblem, parseScenario, type UsScenario } from "../../../src/us/contracts/household.ts";
 import { loadProfiles } from "../../../src/us/publication/load.ts";
-import { applyTopicPending, FieldError, fieldsFor, pitCgEdits } from "../../../src/us/ui/topics/fields.ts";
+import {
+  applyTopicPending,
+  FieldError,
+  fieldsFor,
+  pitCgEdits,
+  pitCgMovedId,
+} from "../../../src/us/ui/topics/fields.ts";
 import { viewSchema } from "../../../src/us/ui/topics/view.ts";
 import { acceptDraft, linkedDraft, startingDraft, wageHash } from "../../../src/us/ui/wages/draft.ts";
 
@@ -164,4 +170,26 @@ test("unanswered, zero and No survive acceptance as three different answers", ()
   assert.deepEqual(claimOf(scenario), {});
   const claim = (unit: UsScenario) => fieldsFor("Dependent care", unit, view).find(f => f.id === "nmCareClaim")?.entry;
   assert.deepEqual([claim(family()), claim(scenario)], ["", "none"]);
+});
+
+test("a care field is found again after rows above it close up or a child leaves", () => {
+  const row = (days: number) => ({ days, dailyFee: 2 });
+  const before = family({ "dependent-1": [row(10), row(150), row(5)], "dependent-2": [row(7)] });
+  const entries = { "nmDays-1-1": "", "nmFee-1-1": "" };
+  const after = edit(before, entries);
+  const pending = new Map(Object.entries(entries));
+  const moved = (id: string, to = after) => pitCgMovedId(id, before.filingUnit, to.filingUnit, pending);
+  assert.equal(moved("nmDays-1-2"), "nmDays-1-1");
+  assert.equal(moved("nmFee-1-3"), "nmFee-1-2");
+  // The cleared row and the blank one at the end are both the new blank row.
+  assert.equal(moved("nmDays-1-1"), "nmDays-1-3");
+  assert.equal(moved("nmDays-1-4"), "nmDays-1-3");
+  // Another child's rows and other fields stay.
+  assert.equal(moved("nmDays-2-1"), "nmDays-2-1");
+  assert.equal(moved("homeValue"), "homeValue");
+  const alone = structuredClone(after);
+  alone.filingUnit.dependents.shift();
+  delete alone.filingUnit.nmPitRc?.qualifyingCare?.["dependent-1"];
+  assert.equal(moved("nmDays-2-1", alone), "nmDays-1-1");
+  assert.equal(moved("nmDays-1-2", alone), undefined);
 });

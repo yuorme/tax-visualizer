@@ -1,5 +1,6 @@
 import regions from "virtual:us/regions";
 import workerSource from "virtual:us/worker";
+import { ZodError } from "zod";
 import { CalculationClient } from "../../../ui/calculation-client.ts";
 import { jurisdictionNames } from "../../../ui/country/jurisdiction-names.ts";
 import { $ } from "../../../ui/dom.ts";
@@ -63,10 +64,47 @@ export function wageEditor(
   let base: UsScenario;
   let defaults: Set<string>;
   let generation = 0;
-  /** The control whose edit the whole household refused. The reason stays there until something is accepted. */
-  let refused: HTMLElement | undefined;
+  /** Controls edited since a household was last accepted, latest last. */
+  let edits: string[] = [];
+  /** The one marked as the reason the whole household is refused. */
+  let refused: string | undefined;
+  /** The results or chart control that a recalculation took the focus from. */
+  let replaced: { area: HTMLElement; name: string } | undefined;
+
+  /** Recalculating replaces these controls. Without this a first click on one while a box is open would be lost. */
+  function noteFocus() {
+    const el = document.activeElement;
+    const area = ["us-region-plot", "us-estimate", "us-comparison"].map(id => $(id)).find(part => part.contains(el));
+    if (area && el) replaced = { area, name: controlName(el) };
+    else if (el !== document.body) replaced = undefined;
+  }
+  function returnFocus() {
+    if (!replaced || document.activeElement !== document.body) return;
+    const { area, name } = replaced;
+    replaced = undefined;
+    const controls = area.querySelectorAll<HTMLElement>("button, summary, a");
+    Array.from(controls)
+      .find(el => controlName(el) === name)
+      ?.focus({ preventScroll: true });
+  }
+  // A chart column's name goes on with its amount, which may have changed.
+  const controlName = (el: Element) => (el.getAttribute("aria-label") ?? el.textContent).split(" · ")[0];
+
+  /** The box to mark when entries break a rule together: the marked one while the rule is about its person. */
+  function culprit(error: unknown) {
+    const cause = error instanceof Error && error.cause instanceof ZodError ? error.cause : undefined;
+    const path = cause?.issues.find(issue => issue.code === "custom")?.path ?? [];
+    const at = path.findIndex(part => part === "adults" || part === "dependents");
+    const n = at < 0 ? undefined : path[at + 1];
+    const latest = edits.filter(id => document.getElementById(id)).reverse();
+    const theirs = latest.filter(id => typeof n !== "number" || id.endsWith(`-${n + 1}`));
+    return (
+      theirs.find(id => id === refused) ?? theirs.find(id => id.includes(String(path.at(-1)))) ?? theirs[0] ?? latest[0]
+    );
+  }
 
   async function calculate(scenario: UsScenario, region: Region, current: number) {
+    noteFocus();
     results.textContent = "Calculating…";
     chart.clear("Calculating…");
     try {
@@ -84,6 +122,7 @@ export function wageEditor(
           heading.textContent = jurisdictionNames[destination];
           comparison.prepend(heading);
         }
+        returnFocus();
       }
     } catch {
       if (current === generation) {
@@ -96,6 +135,7 @@ export function wageEditor(
   function update(edited?: HTMLElement) {
     // The form is read below, so no box may still hold half-typed text.
     boxes.finish();
+    if (edited) edits = [...edits.filter(id => id !== edited.id), edited.id];
     const current = ++generation;
     const selectedHome = jurisdictionSchema.parse(home.value);
     if (base.home !== selectedHome) {
@@ -132,6 +172,7 @@ export function wageEditor(
       );
       const { scenario } = draft;
       base = scenario;
+      edits = [];
       refused = undefined;
       commit(draft, hash);
       topics.setInvalid(false);
@@ -147,8 +188,8 @@ export function wageEditor(
       $("share-status").textContent = "";
       let invalid = root.querySelector<HTMLElement>('[aria-invalid="true"]');
       if (!invalid) {
-        if (!refused?.isConnected) refused = edited;
-        if (refused?.isConnected) invalid = refused;
+        refused = culprit(error);
+        invalid = refused ? document.getElementById(refused) : null;
         invalid?.setAttribute("aria-invalid", "true");
       }
       errorMessage.textContent = error instanceof Error ? error.message : "Check the household entries.";
@@ -184,6 +225,7 @@ export function wageEditor(
   return {
     restore(draft: WageDraft) {
       boxes.discard();
+      edits = [];
       refused = undefined;
       base = openedScenario(draft.scenario);
       defaults = new Set(draft.defaults);

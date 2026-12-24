@@ -23,6 +23,7 @@ import {
   fieldsFor,
   pitCgEdits,
   pitCgFieldId,
+  pitCgMovedId,
   showsComparisonBill,
   showsState,
   type TopicField,
@@ -96,6 +97,10 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
   let carePending: CareDraft | null = null;
   let dcCarePending: { id: string; care?: DcCare } | undefined;
   let clearCareClaim = false;
+  /** The default last filled into each box. */
+  const prefills = new WeakMap<HTMLInputElement, string>();
+  /** Where the last accepted edit moved a care person's or statement's field. */
+  let moved: ((id: string) => string | undefined) | undefined;
   const container = $("us-topic-fields");
 
   function careTopicTip() {
@@ -150,6 +155,12 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
     pending.set(id, value);
   }
 
+  /** Note a field by its number on the page now. The result gives its number after the open box finishes. */
+  function follow(id: string) {
+    moved = undefined;
+    return () => (moved ? moved(id) : id);
+  }
+
   function createRow(f: TopicField, editable: boolean) {
     const row = node("div");
     row.className = "us-topic-row";
@@ -185,18 +196,22 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
       "aria-label",
       editable ? (f.clearLabel ?? `Clear ${f.label.toLowerCase()}`) : `Show ${f.label.toLowerCase()}`,
     );
-    action.onclick = () => {
-      if (editable) {
-        for (const target of f.clearGroup ?? [f.id]) {
+    boxes.act(action, "click", () => {
+      const field = follow(f.id);
+      const group = (f.clearGroup ?? [f.id]).map(follow);
+      return () => {
+        const now = document.getElementById(`us-topic-${field()}`) ?? undefined;
+        if (!editable) return openAdvancedAndFocus(id);
+        for (const place of group) {
+          const target = place();
+          if (!target) continue;
           recordEdit(target, "");
           const targetEl = document.getElementById(`us-topic-${target}`);
           if (targetEl instanceof HTMLInputElement || targetEl instanceof HTMLSelectElement) targetEl.value = "";
         }
-        update(control);
-      } else {
-        openAdvancedAndFocus(id);
-      }
-    };
+        update(now);
+      };
+    });
     row.append(action);
     if (control instanceof HTMLInputElement || control instanceof HTMLSelectElement) {
       const commit = () => {
@@ -207,6 +222,26 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
       else control.oninput = commit;
     }
     return row;
+  }
+
+  /**
+   * Where a row has gone, the boxes below hold the next row's answers. Stay with the answer the visitor chose. Tab
+   * goes on from the box's place on the page instead.
+   */
+  function noteFocus(moved: (id: string) => string | undefined) {
+    const box = document.activeElement;
+    if (!(box instanceof HTMLInputElement) || !container.contains(box) || boxes.tabbing) return;
+    const id = box.id.slice("us-topic-".length);
+    const now = moved(id);
+    if (now === id) return;
+    const { selectionStart, selectionEnd } = box;
+    return () => {
+      box.blur();
+      const next = now && document.getElementById(`us-topic-${now}`);
+      if (!(next instanceof HTMLInputElement)) return;
+      next.focus();
+      if (next.type === "text") next.setSelectionRange(selectionStart, selectionEnd);
+    };
   }
 
   function currentCareDraft(s: UsScenario): CareDraft {
@@ -220,6 +255,28 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
 
   function createCareCard(index: number) {
     const n = index + 1;
+    /** Change this card's person, wherever finishing the open box has moved their card. */
+    function onCard(
+      control: HTMLElement,
+      type: "click" | "change",
+      aim: () => (draft: CareDraft, index: number) => void,
+    ) {
+      boxes.act(control, type, () => {
+        const change = aim();
+        const place = follow(`care-person-${n}`);
+        return () => {
+          const at = place()?.slice("care-person-".length);
+          if (!at) return;
+          const draft = currentCareDraft(lastScenario);
+          if (!draft.rows[Number(at) - 1]) return;
+          change(draft, Number(at) - 1);
+          carePending = draft;
+          clearCareClaim = false;
+          render(lastScenario, lastEstimate);
+          update();
+        };
+      });
+    }
     const card = node("fieldset");
     card.className = "us-care-person";
     card.dataset.careIndex = String(index);
@@ -234,17 +291,10 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
     remove.type = "button";
     remove.className = "linkbtn";
     remove.setAttribute("aria-label", `Remove care person ${n}`);
-    remove.onclick = () => {
-      const draft = currentCareDraft(lastScenario);
-      draft.rows.splice(index, 1);
-      if (draft.rows.length === 0 && lastScenario.filingUnit.paScheduleDC) {
-        delete draft.legacyPending;
-      }
-      carePending = draft;
-      clearCareClaim = false;
-      render(lastScenario, lastEstimate);
-      update();
-    };
+    onCard(remove, "click", () => (draft, at) => {
+      draft.rows.splice(at, 1);
+      if (draft.rows.length === 0 && lastScenario.filingUnit.paScheduleDC) delete draft.legacyPending;
+    });
     head.append(origin, remove);
 
     const personWrap = node("div");
@@ -263,14 +313,12 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
     const personSelect = node("select");
     personSelect.id = `us-topic-care-person-${n}`;
     personSelect.setAttribute("aria-describedby", origin.id);
-    personSelect.onchange = () => {
-      const draft = currentCareDraft(lastScenario);
-      draft.rows = reassignCareDraftRow(lastScenario.filingUnit, draft.rows, index, personSelect.value);
-      carePending = draft;
-      clearCareClaim = false;
-      render(lastScenario, lastEstimate);
-      update();
-    };
+    onCard(personSelect, "change", () => {
+      const chosen = personSelect.value;
+      return (draft, at) => {
+        draft.rows = reassignCareDraftRow(lastScenario.filingUnit, draft.rows, at, chosen);
+      };
+    });
     personWrap.append(personCaption, personSelect);
 
     const grid = node("div");
@@ -344,15 +392,12 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
     checkInput.type = "checkbox";
     checkInput.id = `us-topic-care-incapable-${n}`;
     checkLabel.append(checkInput, " Incapable of self-care");
-    checkInput.onchange = () => {
-      const draft = currentCareDraft(lastScenario);
-      const row = draft.rows[index];
-      if (!row) return;
-      row.incapableOfSelfCare = checkInput.checked;
-      carePending = draft;
-      clearCareClaim = false;
-      update();
-    };
+    onCard(checkInput, "change", () => {
+      const { checked } = checkInput;
+      return (draft, at) => {
+        draft.rows[at].incapableOfSelfCare = checked;
+      };
+    });
     const incapableInfo = infoButton(`About care person ${n} incapable of self-care`, incapableTip());
     incapableInfo.dataset.role = "care-incapable-tip";
     checkRow.append(checkLabel, incapableInfo);
@@ -458,7 +503,10 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
         show.type = "button";
         show.className = "linkbtn";
         show.setAttribute("aria-label", `Show care person ${n}`);
-        show.onclick = () => openAdvancedAndFocus(`us-topic-care-expenses-${n}`);
+        boxes.act(show, "click", () => {
+          const place = follow(`care-expenses-${n}`);
+          return () => openAdvancedAndFocus(`us-topic-${place()}`);
+        });
         row.append(caption, value, show);
         wrapper.append(row);
       });
@@ -679,10 +727,10 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
       select.value = entry.personId;
 
       const ageInput = $<HTMLInputElement>(`us-topic-care-age-${n}`);
-      if (boxes.open !== ageInput) ageInput.value = entry.ageAtCare;
+      boxes.show(ageInput, entry.ageAtCare);
 
       const expInput = $<HTMLInputElement>(`us-topic-care-expenses-${n}`);
-      if (boxes.open !== expInput) expInput.value = entry.netExpenses;
+      boxes.show(expInput, entry.netExpenses);
 
       const checkInput = $<HTMLInputElement>(`us-topic-care-incapable-${n}`);
       checkInput.checked = entry.incapableOfSelfCare;
@@ -692,7 +740,7 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
     });
 
     const excludedInput = $<HTMLInputElement>("us-topic-care-excluded");
-    if (boxes.open !== excludedInput) excludedInput.value = draft.excludedBenefits;
+    boxes.show(excludedInput, draft.excludedBenefits);
     const excludedOrigin = $("us-topic-care-excluded-origin");
     excludedOrigin.textContent = savedExcluded !== undefined ? "User-entered" : "Default";
     $<HTMLButtonElement>("us-topic-care-excluded-clear").hidden =
@@ -799,7 +847,10 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
         el.value = pending.get(f.id) ?? f.entry;
       } else if (el instanceof HTMLInputElement) {
         el.placeholder = f.effective;
-        if (boxes.open !== el) el.value = pending.get(f.id) ?? f.entry;
+        const text = pending.get(f.id) ?? f.entry;
+        if (estimate && !f.entered && !pending.has(f.id)) prefills.set(el, text);
+        // The worker's reply brings the default back. Blanking it until then would drop the visitor's selection.
+        if (estimate || text || !el.value || el.value !== prefills.get(el)) boxes.show(el, text);
       } else {
         el.textContent = f.effective || f.entry || (estimate ? "Unavailable" : "Calculating…");
       }
@@ -931,6 +982,9 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
       return s;
     },
     accept(s: UsScenario) {
+      const edits = new Map(pending);
+      const from = lastUnit ?? s.filingUnit;
+      const people = (carePending ?? careDraftFromScenario(from)).rows;
       if (pending.has("tenure")) tenureDefault = !pending.get("tenure");
       pending.clear();
       const keepUncommittedLegacy = Boolean(
@@ -942,7 +996,16 @@ export function topicEditor(root: HTMLElement, boxes: TextBoxes, update: (edited
       if (!keepUncommittedLegacy) carePending = null;
       dcCarePending = undefined;
       clearCareClaim = false;
+      const now = currentCareDraft(s).rows;
+      moved = id => {
+        const [, part, n] = /^(care-(?:person|age|expenses|incapable)-)(\d+)$/.exec(id) ?? [];
+        if (!part) return pitCgMovedId(id, from, s.filingUnit, edits);
+        const at = now.findIndex(row => row.personId === people[Number(n) - 1]?.personId);
+        return at < 0 ? undefined : `${part}${at + 1}`;
+      };
+      const returnFocus = noteFocus(moved);
       render(s);
+      returnFocus?.();
     },
     setInvalid(invalid: boolean) {
       // Show the last accepted household in the current view, with the refused text still in its box.

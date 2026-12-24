@@ -20,6 +20,8 @@ the home property bill. Percentages, distance and fuel efficiency retain their p
 the locked fractional-dollar fixtures. [US whole-dollar decision](https://github.com/yuorme/tax-visualizer/issues/509)
 
 Text counts when the user leaves a box or presses Enter, and every other control finishes the open box first.
+A mouse press finishes the box only after its click has landed, so Clear, Remove, a selection and the results keep
+the row or number the user pointed at. Prefilled amounts stay until the new estimate arrives.
 An edit is accepted only when the whole household is valid and its link opens as the same household. Otherwise the
 last accepted household stays in the link and device draft, and the reason appears at the box. Saving and Copy link
 use the same check. A New Mexico child's signed care days may not exceed the days in the tax year. A link saved with

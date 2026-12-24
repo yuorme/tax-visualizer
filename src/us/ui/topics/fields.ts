@@ -318,6 +318,29 @@ export function pitCgFieldId(id: string, from: UsScenario["filingUnit"], to: UsS
   return now && `${kind}${now.n}${row}`;
 }
 
+/** The same care statement's field once the accepted edits have closed up the blank rows above it. */
+export function pitCgMovedId(
+  id: string,
+  from: UsScenario["filingUnit"],
+  to: UsScenario["filingUnit"],
+  pending: ReadonlyMap<string, string>,
+) {
+  const [, kind, n, row] = /^(nm(?:Days|Fee)-)(\d+)-(\d+)$/.exec(id) ?? [];
+  const moved = pitCgFieldId(id, from, to);
+  if (!kind || !moved) return moved;
+  const saved = pitCgRecipients(from).find(p => p.n === Number(n))?.rows ?? [];
+  const answered = Array.from({ length: saved.length + 1 }, (_, i) =>
+    [
+      pending.get(`nmDays-${n}-${i + 1}`) ?? saved[i]?.days ?? "",
+      pending.get(`nmFee-${n}-${i + 1}`) ?? saved[i]?.dailyFee ?? "",
+    ].some(text => text !== ""),
+  );
+  const index = Number(row) - 1;
+  // A blank row becomes the one blank row at the end.
+  const above = (answered[index] ? answered.slice(0, index) : answered).filter(Boolean).length;
+  return moved.replace(/\d+$/, String(above + 1));
+}
+
 /** Unaccepted text is filed by the number shown on the page. Keep it with its person when someone above leaves. */
 export function pitCgEdits(
   pending: ReadonlyMap<string, string>,

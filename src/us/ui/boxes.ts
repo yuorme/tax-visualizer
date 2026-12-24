@@ -1,6 +1,9 @@
 /**
  * Text counts once, when the visitor leaves the box or presses Enter, never while they type. Every other action in
  * the editor finishes the open box first, so a half-typed amount can't reach the household.
+ *
+ * Finishing can renumber rows, refill boxes and replace the results. So a mouse press finishes the box only once its
+ * click has landed on what the visitor pointed at.
  */
 export function textBoxes(commitFor: (box: HTMLInputElement) => (() => void) | undefined) {
   const commits = new WeakMap<HTMLInputElement, () => void>();
@@ -8,9 +11,15 @@ export function textBoxes(commitFor: (box: HTMLInputElement) => (() => void) | u
   let open: HTMLInputElement | null = null;
   /** What the focused box held when the visitor arrived or last finished it. */
   let before: { box: HTMLInputElement; text: string | null } | undefined;
-  // Finishing a box can move the page. Between mouse down and mouse up that would make the click miss its target.
+  /** Between mouse down and mouse up. */
   let pressed = false;
+  /** The visitor has left the box with a press whose click hasn't landed yet. */
   let leaving = false;
+  let tabbing = false;
+  /** The box a click chose while finishing another. The rows may have moved, so a double click must stay with it. */
+  let clicked: HTMLInputElement | undefined;
+  /** Controls that note their target before the box finishes. See act(). */
+  const aimed = new WeakSet<EventTarget>();
   let waiting: (() => void) | undefined;
 
   const commitOf = (el: EventTarget | null) =>
@@ -46,7 +55,7 @@ export function textBoxes(commitFor: (box: HTMLInputElement) => (() => void) | u
   // A control can change without taking focus, for example through assistive technology.
   function onOtherControl(event: Event) {
     const { target } = event;
-    if (!open || target === open) return;
+    if (!open || !target || target === open || aimed.has(target)) return;
     const select = target instanceof HTMLSelectElement ? target : undefined;
     const chosen = select?.value;
     finish();
@@ -74,21 +83,64 @@ export function textBoxes(commitFor: (box: HTMLInputElement) => (() => void) | u
     if (leaving) finish();
     const tab = event.key === "Tab" && !event.ctrlKey && !event.altKey && !event.metaKey;
     // Finish before Tab picks the next stop, because the result table it might pick is about to be replaced.
-    if (open && event.target === open && !event.isComposing && (event.key === "Enter" || tab)) finish();
+    if (!open || event.target !== open || event.isComposing || !(event.key === "Enter" || tab)) return;
+    tabbing = tab;
+    finish();
+    tabbing = false;
   });
-  on("mousedown", ({ button, target }) => {
-    if (leaving) finish();
-    pressed = button === 0 && !(target instanceof Element && target.closest("select"));
-  });
-  for (const type of ["mouseup", "dragend"] as const)
-    on(type, () => {
-      pressed = false;
-      if (leaving) finish();
+  const within = (target: EventTarget | null, selector: string) =>
+    target instanceof Element ? target.closest(selector) : null;
+  // A refused box locks these. If its new text is accepted, the press that left it should already work. A tap sends its
+  // mouse events after it ends, to whatever is there by then, so the control has to stay in its place.
+  for (const type of ["pointerdown", "pointerup"] as const)
+    on(type, ({ target, pointerType }) => {
+      const locked = within(target, "select:disabled, button:disabled");
+      if (!open || !locked || (type === "pointerdown") !== (pointerType === "mouse")) return;
+      const { top } = locked.getBoundingClientRect();
+      finish();
+      window.scrollBy(0, locked.getBoundingClientRect().top - top);
     });
-  on("click", ({ target }) => {
-    const el = target instanceof Element ? target : null;
-    // Radio buttons and checkboxes report their own change.
-    if (open && target !== open && !el?.closest("label, input")) finish();
+  const strays = ({ detail, target }: MouseEvent) => detail > 1 && clicked?.isConnected && target !== clicked;
+  on("mousedown", event => {
+    const { button, detail, target } = event;
+    if (detail < 2) clicked = undefined;
+    if (strays(event)) {
+      event.preventDefault();
+      clicked?.select();
+      return;
+    }
+    if (leaving) finish();
+    // A list opens on mouse down, so the box has to finish before it.
+    pressed = button === 0 && !within(target, "select");
+  });
+  on("mouseup", () => {
+    pressed = false;
+    // The click follows at once. A press that ends elsewhere may have none.
+    if (leaving) setTimeout(() => leaving && finish());
+  });
+  on("dragend", () => {
+    pressed = false;
+    if (leaving) finish();
+  });
+  on("click", event => {
+    if (strays(event)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      return;
+    }
+    // Buttons act on the finished household. Those with a tooltip only show it.
+    const button = within(event.target, "button:not([data-tip])");
+    if (!open || !(button instanceof HTMLButtonElement) || aimed.has(button)) return;
+    finish();
+    if (!button.disabled) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  });
+  window.addEventListener("click", ({ target }) => {
+    // Radio buttons and checkboxes report their own change next.
+    if (!leaving || within(target, "label, input:is([type=radio], [type=checkbox])")) return;
+    finish();
+    if (document.activeElement instanceof HTMLInputElement) clicked = document.activeElement;
   });
 
   return {
@@ -96,8 +148,33 @@ export function textBoxes(commitFor: (box: HTMLInputElement) => (() => void) | u
     get open() {
       return open;
     },
+    /** Tab is about to move on from the box being finished. */
+    get tabbing() {
+      return tabbing;
+    },
     bind(box: HTMLInputElement, commit: () => void) {
       commits.set(box, commit);
+    },
+    /**
+     * For a control on a row that finishing may renumber. `aim` notes the row and any choice made, then returns the
+     * action, which runs after the box has finished.
+     */
+    act(control: HTMLElement, type: "click" | "change", aim: () => () => void) {
+      aimed.add(control);
+      control.addEventListener(type, () => {
+        const action = aim();
+        finish();
+        action();
+      });
+    },
+    /** Show a box's text, unless it is being typed in. */
+    show(box: HTMLInputElement, text: string) {
+      if (box === open || box.value === text) return;
+      const selected = document.activeElement === box && box.selectionStart !== box.selectionEnd;
+      box.value = text;
+      if (before?.box === box) before.text = text;
+      // The visitor selected the old number to replace it. A caret after the new one would join the two.
+      if (selected) box.select();
     },
     finish,
     discard,

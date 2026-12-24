@@ -98,6 +98,33 @@ function tools(page) {
   };
 }
 
+async function retype(locator, text) {
+  await locator.click();
+  await locator.press("ControlOrMeta+a");
+  if (text) await locator.pressSequentially(text);
+  else await locator.press("Backspace");
+}
+/** A click at the control's place on the page, without the waits of locator.click(). */
+async function press(page, locator, clickCount = 1) {
+  await locator.scrollIntoViewIfNeeded();
+  const { x, y, width, height } = await locator.boundingBox();
+  await page.mouse.click(x + width / 2, y + height / 2, { clickCount });
+}
+/** Select a box's text by dragging over it. */
+async function drag(page, locator) {
+  await locator.scrollIntoViewIfNeeded();
+  const { x, y, width, height } = await locator.boundingBox();
+  await page.mouse.move(x + width - 4, y + height / 2);
+  await page.mouse.down();
+  await page.mouse.move(x + 2, y + height / 2, { steps: 5 });
+  await page.mouse.up();
+}
+/** Wait for the reply to the last edit. */
+const settled = page =>
+  page.waitForFunction(
+    () => document.querySelector("#us-estimate .us-total") && document.querySelector("#us-region-plot button"),
+  );
+
 const cases = {
   async "typing counts nothing until the box is left"({ wages, open, draft, total }) {
     await open(nevada);
@@ -353,6 +380,420 @@ const cases = {
     await page.goto(PAGE_URL + new URL(link).hash);
     assert.equal(await total(), amount);
     assert.deepEqual(await draft(), text);
+  },
+  // Finishing a box may not change what the visitor is pointing at or selecting (#1169 review).
+  async "a prefilled number selected while another box is open is replaced, not joined"(t) {
+    const { page, box, wages, open, draft, total } = t;
+    const owner = { home: "US-CA", nmComparisonPropertyBill: undefined, household: {} };
+    const california = { ...structuredClone(nevada), ...owner };
+    california.filingUnit.adults[0] = { id: "adult-1", age: 35, eligibleSsn: true, grossAnnualWages: 100000 };
+    const basic = (topic, advanced) => ({ topic, advanced: advanced ? [topic] : [], units: "us", region: "west" });
+    for (const [topic, first, text, second, typed, read] of [
+      ["Home", box("annualMortgageInterest"), "9000", box("homeValue"), "500000", s => s.household.homeValue],
+      ["Home", wages, "120000", box("annualPropertyBill"), "4000", s => s.homeOverrides.annualPropertyBill],
+      ["Driving", box("litresPer100Km"), "30", box("annualMiles"), "5000", s => s.household.annualMiles],
+      // The default bill follows the home value, so here the number under the selection changes too.
+      ["Home", box("homeValue"), "500000", box("annualPropertyBill"), "4000", s => s.homeOverrides.annualPropertyBill],
+    ]) {
+      await open(california, basic(topic, true));
+      await total();
+      await page.waitForFunction(el => el.value !== "", await second.elementHandle());
+      await retype(first, text);
+      await drag(page, second);
+      // Whether or not the reply has landed.
+      if (typed === "4000") await total();
+      await page.keyboard.type(typed);
+      await page.keyboard.press("Tab");
+      assert.equal(read(await draft()), Number(typed), `${topic}: ${text}, then ${typed}`);
+      assert.equal(await second.inputValue(), typed);
+    }
+  },
+  async "Clear removes the statement it was beside"({ page, box, open, draft, saved }) {
+    const three = structuredClone(parent);
+    three.home = "US-NV";
+    three.tenure = "owner";
+    three.household = { annualTaxableSpending: 0, annualMiles: 0 };
+    const [ten, many, five] = [
+      { days: 10, dailyFee: 2 },
+      { days: 150, dailyFee: 8 },
+      { days: 5, dailyFee: 1 },
+    ];
+    three.filingUnit.nmPitRc = { additionalHouseholdIncome: 0, qualifyingCare: { "dependent-1": [ten, many, five] } };
+    const clear = n => page.getByRole("button", { name: `Clear dependent 1 · qualifying days ${n}`, exact: true });
+    for (const [n, left] of [
+      [2, [five]],
+      [3, [many]],
+    ]) {
+      await open(three, west("Dependent care"));
+      await box("nmDays-1-1").fill("");
+      await box("nmDays-1-1").press("Tab");
+      await retype(box("nmFee-1-1"), "");
+      await press(page, clear(n));
+      for (const s of [await draft(), await saved()])
+        assert.deepEqual(s.filingUnit.nmPitRc.qualifyingCare["dependent-1"], left);
+      assert.equal(await box("nmDays-1-1").inputValue(), String(left[0].days));
+    }
+  },
+  async "typing goes to the statement that was clicked"({ page, box, open, draft }) {
+    const three = structuredClone(parent);
+    const rows = three.filingUnit.nmPitRc.qualifyingCare;
+    rows["dependent-1"] = [
+      { days: 10, dailyFee: 2 },
+      { days: 150, dailyFee: 8 },
+      { days: 5, dailyFee: 1 },
+    ];
+    await open(three, west("Dependent care"));
+    await box("nmDays-1-1").fill("");
+    await box("nmDays-1-1").press("Tab");
+    await retype(box("nmFee-1-1"), "");
+    await drag(page, box("nmDays-1-2"));
+    await page.keyboard.type("120");
+    await page.keyboard.press("Tab");
+    assert.deepEqual((await draft()).filingUnit.nmPitRc.qualifyingCare["dependent-1"], [
+      { days: 120, dailyFee: 8 },
+      { days: 5, dailyFee: 1 },
+    ]);
+    // A double click selects the same number, although its row moves up between the two.
+    const more = structuredClone(three);
+    more.filingUnit.nmPitRc.qualifyingCare["dependent-1"].push({ days: 20, dailyFee: 4 });
+    await open(more, west("Dependent care"));
+    await box("nmDays-1-1").fill("");
+    await box("nmDays-1-1").press("Tab");
+    await retype(box("nmFee-1-1"), "");
+    await press(page, box("nmDays-1-2"), 2);
+    await page.keyboard.type("120");
+    await page.keyboard.press("Tab");
+    assert.deepEqual((await draft()).filingUnit.nmPitRc.qualifyingCare["dependent-1"], [
+      { days: 120, dailyFee: 8 },
+      { days: 5, dailyFee: 1 },
+      { days: 20, dailyFee: 4 },
+    ]);
+    await open(three, west("Dependent care"));
+    // A blank row isn't any statement, so its box becomes the blank one at the end.
+    await box("nmDays-1-1").fill("");
+    await box("nmDays-1-1").press("Tab");
+    await retype(box("nmFee-1-1"), "");
+    await press(page, box("nmDays-1-1"));
+    await page.keyboard.type("7");
+    await box("nmFee-1-3").fill("3");
+    await box("nmFee-1-3").press("Enter");
+    assert.deepEqual((await draft()).filingUnit.nmPitRc.qualifyingCare["dependent-1"], [
+      { days: 150, dailyFee: 8 },
+      { days: 5, dailyFee: 1 },
+      { days: 7, dailyFee: 3 },
+    ]);
+  },
+  async "care controls act on the person they were beside"({ page, box, open, draft }) {
+    const family = structuredClone(parent);
+    family.filingUnit.dependents.push(child("dependent-3", 9));
+    delete family.filingUnit.nmPitRc;
+    // The last dependent is the first care person, so removing them moves the others up.
+    family.filingUnit.dependentCare = {
+      persons: [
+        { personId: "dependent-3", ageAtCare: 9, netExpenses: 900 },
+        { personId: "dependent-1", ageAtCare: 5, netExpenses: 500 },
+        { personId: "dependent-2", ageAtCare: 8, netExpenses: 800 },
+      ],
+    };
+    const [, first, second] = family.filingUnit.dependentCare.persons;
+    const people = async () => (await draft()).filingUnit.dependentCare.persons;
+    const view = { ...west("Dependent care"), region: undefined };
+    const remove = n => page.getByRole("button", { name: `Remove care person ${n}`, exact: true });
+    const two = async () => {
+      await open(family, view);
+      await retype(page.locator("#us-count"), "2");
+    };
+    await two();
+    await press(page, remove(2));
+    assert.deepEqual(await people(), [second]);
+    await two();
+    // Their own card has gone with them. No one else may be removed.
+    await press(page, remove(1));
+    assert.deepEqual(await people(), [first, second]);
+    await two();
+    await press(page, box("care-incapable-2"));
+    assert.deepEqual(await people(), [{ ...first, incapableOfSelfCare: true }, second]);
+    await two();
+    await drag(page, box("care-expenses-2"));
+    await page.keyboard.type("550");
+    await page.keyboard.press("Enter");
+    assert.deepEqual(await people(), [{ ...first, netExpenses: 550 }, second]);
+    // Without the mouse or the focus, as assistive technology may do it.
+    await open(family, view);
+    await retype(box("care-expenses-1"), "950");
+    await box("care-incapable-2").evaluate(el => el.click());
+    assert.deepEqual(
+      (await people()).map(p => [p.netExpenses, !!p.incapableOfSelfCare]),
+      [
+        [950, false],
+        [500, true],
+        [800, false],
+      ],
+    );
+    await open(family, { ...view, advanced: [] });
+    await retype(page.locator("#us-count"), "2");
+    await press(page, page.getByRole("button", { name: "Show care person 3", exact: true }));
+    assert.equal(await page.evaluate(() => document.activeElement.value), "800");
+  },
+  async "the reason moves to the earner who is still wrong"({ page, box, wages, open, error, refusedAt, draft }) {
+    const couple = structuredClone(nevada);
+    couple.home = "US-IN";
+    delete couple.nmComparisonPropertyBill;
+    couple.filingUnit.filingStatus = "married-filing-jointly";
+    couple.filingUnit.adults = [1, 2].map(n => ({
+      ...nevada.filingUnit.adults[0],
+      id: `adult-${n}`,
+      annualQualifyingPension: 10000,
+      inPension: "unclassified",
+    }));
+    const military = n => box(`inPension-military-${n}`);
+    const enter = async (locator, text) => {
+      await locator.fill(text);
+      await locator.blur();
+    };
+    const reason = /portions cannot exceed/;
+    for (const [one, two] of [
+      [1, 2],
+      [2, 1],
+    ]) {
+      await open(couple, { topic: "Retirement", advanced: ["Retirement"], units: "us" });
+      await enter(military(one), "12000");
+      await refusedAt(military(one), reason);
+      // Another valid entry for the same earner isn't the reason.
+      await enter(page.locator(`#us-age-${one}`), "71");
+      await enter(military(two), "13000");
+      await enter(wages, "41000");
+      await refusedAt(military(1), reason);
+      await enter(military(1), "1000");
+      await refusedAt(military(2), reason);
+      assert.equal(await military(1).getAttribute("aria-invalid"), null);
+      assert.doesNotMatch(await military(1).getAttribute("aria-describedby"), /error/);
+      await enter(military(2), "5000");
+      assert.equal(await error.count(), 0);
+      assert.deepEqual(
+        (await draft()).filingUnit.adults.map(a => a.inPension.military),
+        [1000, 5000],
+      );
+    }
+  },
+  async "the first click on a result works while a box is open"({ page, wages, open, total }) {
+    await open(nevada);
+    const before = await total();
+    const assumptions = page.locator("#us-estimate summary", { hasText: "Household assumptions" });
+    const isOpen = () => assumptions.evaluate(el => el.parentElement.open);
+    assert.equal(await isOpen(), false);
+    for (const [text, want] of [
+      ["41000", true],
+      ["42000", false],
+    ]) {
+      await retype(wages, text);
+      await press(page, assumptions);
+      await settled(page);
+      assert.equal(await isOpen(), want);
+      assert.ok(await assumptions.evaluate(el => el === document.activeElement), "keeps the focus");
+    }
+    assert.notEqual(await total(), before);
+    await retype(wages, "43000");
+    const column = page.locator("#us-region-plot button", { has: page.getByText("AZ", { exact: true }) });
+    await press(page, column);
+    await settled(page);
+    assert.match(await page.locator("#tip:visible").textContent(), /^Arizona · /);
+    assert.equal(await page.locator("#tip:visible").textContent(), await column.getAttribute("data-tip"));
+  },
+  async "the first click on a locked list works once the box is right"({ page, box, wages, open, draft }) {
+    for (const id of ["us-topic", "us-destination", "us-level"]) {
+      const list = page.locator(`#${id}`);
+      await open(nevada, west("Home"));
+      const bill = box("nmComparisonPropertyBill");
+      await retype(bill, "2,300");
+      await page.keyboard.press("Tab");
+      assert.ok(await list.isDisabled());
+      await retype(bill, "2300");
+      await press(page, list);
+      assert.equal((await draft()).nmComparisonPropertyBill, 2300);
+      assert.ok(await list.evaluate(el => el === document.activeElement && el.matches(":open")), `${id} is open`);
+      await page.keyboard.press("Escape");
+      // Text that is still wrong keeps it locked.
+      await retype(bill, "2,400");
+      await page.keyboard.press("Tab");
+      await retype(bill, "2,500");
+      await press(page, list);
+      assert.ok(await list.isDisabled());
+      assert.equal((await draft()).nmComparisonPropertyBill, 2300);
+    }
+    await open(nevada);
+    await page.evaluate(() => {
+      navigator.clipboard.writeText = async copied => {
+        window.copied = copied;
+      };
+    });
+    await retype(wages, "42,00");
+    await page.keyboard.press("Tab");
+    await retype(wages, "42000");
+    await press(page, page.locator("#copy-link"));
+    await page.waitForFunction(() => window.copied);
+    assert.match(await page.evaluate(() => window.copied), /grossAnnualWages%22%3A42000/);
+  },
+  async "the first tap on a phone works too"() {
+    const context = await browser.newContext({ viewport: { width: 375, height: 700 }, hasTouch: true, isMobile: true });
+    await context.route(PAGE_URL, route => route.fulfill({ contentType: "text/html; charset=utf-8", body: html }));
+    const page = await context.newPage();
+    const { box, wages, open, draft } = tools(page);
+    const tap = async locator => {
+      await locator.scrollIntoViewIfNeeded();
+      const { x, y, width, height } = await locator.boundingBox();
+      await page.touchscreen.tap(x + width / 2, y + height / 2);
+    };
+    const bill = box("nmComparisonPropertyBill");
+    for (const id of ["us-topic", "us-destination"]) {
+      await open(nevada, west("Home"));
+      await retype(bill, "2,300");
+      await page.keyboard.press("Tab");
+      await retype(bill, "2300");
+      await tap(page.locator(`#${id}`));
+      await page.waitForFunction(id => document.getElementById(id).matches(":open"), id);
+      assert.equal((await draft()).nmComparisonPropertyBill, 2300);
+    }
+    await open(nevada);
+    await retype(wages, "41000");
+    const assumptions = page.locator("#us-estimate summary", { hasText: "Household assumptions" });
+    await tap(assumptions);
+    await settled(page);
+    assert.ok(await assumptions.evaluate(el => el.parentElement.open));
+    await context.close();
+  },
+  async "nothing is finished while the mouse is down"({ page, wages, open, draft }) {
+    await open(nevada);
+    const pay = async () => (await draft()).filingUnit.adults[0].grossAnnualWages;
+    await retype(wages, "41000");
+    // Selecting leftwards out of the box doesn't leave it, so its text isn't rewritten under the selection.
+    const { x, y, width, height } = await wages.boundingBox();
+    await page.mouse.move(x + width - 4, y + height / 2);
+    await page.mouse.down();
+    await page.mouse.move(x - 3, y + height / 2, { steps: 4 });
+    await page.mouse.up();
+    assert.equal(await pay(), 40000);
+    await page.keyboard.type("52000");
+    const heading = await page.locator("#us-form").boundingBox();
+    await page.mouse.move(heading.x + 2, heading.y + 2);
+    await page.mouse.down();
+    assert.ok(await wages.evaluate(el => el !== document.activeElement));
+    assert.equal(await pay(), 40000);
+    // The press ends somewhere else.
+    await page.mouse.move(heading.x + 2, heading.y - 20);
+    await page.mouse.up();
+    await page.waitForFunction(() => location.hash.includes("grossAnnualWages%22%3A52000"));
+    assert.equal(await wages.inputValue(), "52,000");
+    // An info button keeps its click to itself.
+    await retype(wages, "53000");
+    await press(page, page.getByRole("button", { name: "About US tax estimates" }));
+    await page.waitForFunction(() => location.hash.includes("grossAnnualWages%22%3A53000"));
+    assert.ok(await page.locator("#tip").isVisible());
+  },
+  async "Tab finishes the box before it moves"({ page, box, open, draft }) {
+    const two = structuredClone(parent);
+    two.filingUnit.nmPitRc.qualifyingCare["dependent-1"] = [
+      { days: 10, dailyFee: 2 },
+      { days: 150, dailyFee: 8 },
+    ];
+    await open(two, west("Dependent care"));
+    await box("nmDays-1-1").fill("");
+    await box("nmDays-1-1").press("Tab");
+    await retype(box("nmFee-1-1"), "");
+    await box("nmFee-1-1").evaluate(el => {
+      el.addEventListener("focusout", () => {
+        window.leftAt = location.hash;
+      });
+    });
+    await page.keyboard.press("Tab");
+    const left = new URLSearchParams(await page.evaluate(() => window.leftAt.slice(1)));
+    const claim = JSON.parse(left.get("draft")).filingUnit.nmPitRc;
+    assert.deepEqual(claim.qualifyingCare["dependent-1"], [{ days: 150, dailyFee: 8 }]);
+    assert.deepEqual((await draft()).filingUnit.nmPitRc, claim);
+    // The row left behind is the next statement, and Tab goes on to its Clear button.
+    assert.equal(
+      await page.evaluate(() => document.activeElement.getAttribute("aria-label")),
+      "Clear dependent 1 · net daily fee (usd) 1",
+    );
+    // A first answer adds the box's Clear button, which is then the next stop.
+    await open({ ...nevada, nmComparisonPropertyBill: undefined }, west("Home"));
+    await retype(box("nmComparisonPropertyBill"), "3300");
+    await page.keyboard.press("Tab");
+    assert.match(
+      await page.evaluate(() => document.activeElement.getAttribute("aria-label")),
+      /^Clear nm final annual property tax bill/,
+    );
+  },
+  async "number arrows count on Enter and not before"({ page, open, draft }) {
+    await open(nevada);
+    const age = page.locator("#us-age-1");
+    const saved = async () => (await draft()).filingUnit.adults[0].age;
+    await age.focus();
+    await age.press("ArrowDown");
+    await age.press("ArrowDown");
+    assert.equal(await age.inputValue(), "68");
+    assert.equal(await saved(), 70);
+    await age.press("Enter");
+    assert.equal(await saved(), 68);
+    assert.ok(await age.evaluate(el => el === document.activeElement));
+  },
+  async "a list changed without the focus keeps its choice and the open box"({ page, box, open, draft }) {
+    const choose = (id, value) =>
+      page.locator(`#${id}`).evaluate((el, value) => {
+        el.value = value;
+        for (const type of ["input", "change"]) el.dispatchEvent(new Event(type, { bubbles: true }));
+        return el.value;
+      }, value);
+    await open(nevada, west("Home"));
+    await retype(box("nmComparisonPropertyBill"), "2300");
+    assert.equal(await choose("us-topic", "Retirement"), "Retirement");
+    assert.equal((await draft()).nmComparisonPropertyBill, 2300);
+    await box("annualHealthPremium-1").or(box("annualQualifyingPension-1")).first().waitFor();
+    await page.selectOption("#us-topic", "Home");
+    await retype(box("nmComparisonPropertyBill"), "2,400");
+    await choose("us-topic", "Retirement");
+    assert.equal(await page.locator("#us-topic").inputValue(), "Home");
+    assert.equal(await box("nmComparisonPropertyBill").inputValue(), "2,400");
+  },
+  async "switching windows doesn't leave the box"({ wages, open, draft }) {
+    await open(nevada);
+    await retype(wages, "4100");
+    // The browser reports the box as left but keeps it active.
+    await wages.evaluate(el => {
+      for (const type of ["blur", "focusout"]) el.dispatchEvent(new FocusEvent(type, { bubbles: type !== "blur" }));
+    });
+    assert.equal((await draft()).filingUnit.adults[0].grossAnnualWages, 40000);
+    await wages.press("0");
+    await wages.blur();
+    assert.equal((await draft()).filingUnit.adults[0].grossAnnualWages, 41000);
+  },
+  async "a device save whose link would be too large doesn't open"({ page, wages, open, draft, error }) {
+    await open(parent, west("Dependent care"));
+    const household = await draft();
+    const store = scenario =>
+      page.evaluate(scenario => {
+        const save = JSON.parse(localStorage.getItem("taxcmp-us"));
+        localStorage.setItem("taxcmp-us", JSON.stringify({ ...save, scenario: { ...save.scenario, ...scenario } }));
+      }, scenario);
+    const reopen = async () => {
+      await page.goto("about:blank");
+      await page.goto(PAGE_URL);
+      await page.getByRole("button", { name: /Switch to US view/ }).click();
+      await page.locator("#us-region-plot .us-bar-code").first().waitFor();
+      return [await page.locator("#us-home").inputValue(), await wages.inputValue()];
+    };
+    const statements = household.filingUnit.nmPitRc.qualifyingCare["dependent-1"];
+    statements[0].days = 200;
+    await store(household);
+    assert.deepEqual(await reopen(), ["US-NM", "30,000"]);
+    // The household alone fits in 50,000 characters, but not with its topic and region.
+    const limit = 50_000 + PAGE_URL.length;
+    while (address(household).length < limit - 60) statements.push({ days: 1, dailyFee: 1 });
+    assert.ok(address(household).length <= limit && address(household, west("Dependent care")).length > limit);
+    await store(household);
+    assert.deepEqual(await reopen(), ["US-CA", "0"]);
+    assert.equal(await error.count(), 0);
+    assert.ok(await page.locator("#copy-link").isEnabled());
   },
 };
 

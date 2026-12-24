@@ -498,7 +498,7 @@ try {
       await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
       const stale = draft();
       assert.deepEqual(stale.filingUnit.meCareProviderExpenses, { regular: 4100, star5: 3000 });
-      await page.fill("#us-dependent-age-1", "1");
+      await page.locator("#us-dependent-age-1").typeOnly("1");
       await page.keyboard.press("Tab");
       const checkAgeEdit = async () => {
         await total("$18,864");
@@ -573,7 +573,7 @@ try {
         qualifyingHomesteadPercent: 10,
       });
       // Raising wages above the cap hides the DP-8 inputs and clears the stale parcel.
-      await page.fill("#us-wages-1", "50000");
+      await page.locator("#us-wages-1").typeOnly("50000");
       await page.keyboard.press("Tab");
       await page.locator("#us-estimate h3", { hasText: "Estimated yearly tax" }).waitFor();
       await nhTown.waitFor({ state: "detached" });
