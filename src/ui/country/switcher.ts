@@ -35,7 +35,7 @@ export function countrySwitcher(linkedUs: UsScenario | null) {
     shareHash: () => (showingUs && draft ? acceptDraft(draft).hash : null),
     /** Copying shares the last finished household, so say when something else is on the page. */
     get shareNote() {
-      return showingUs && editor?.unfinished ? " without your unfinished entry" : "";
+      return showingUs && editor?.unfinished ? " without the unfinished entry" : "";
     },
     mount(renderCanada: () => void, suspendCanada: () => void) {
       const button = $("switch-country");

@@ -100,6 +100,24 @@ body:has(.us-card dl .info[aria-describedby="tip"]) #tip {
 #us-unfinished button {
   min-height: 44px;
 }
+#us-undo {
+  padding: 0 1.1rem;
+  border: 1px solid var(--accent);
+  border-radius: 5px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+[data-locked],
+label:has([data-locked]) {
+  cursor: not-allowed;
+}
+[data-locked],
+[data-locked] + span {
+  opacity: 0.55;
+}
 #us-unfinished button[hidden] {
   display: none;
 }

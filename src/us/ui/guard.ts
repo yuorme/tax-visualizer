@@ -70,7 +70,8 @@ export function editGuard(roots: readonly HTMLElement[], undo: () => void, show:
       place: () => HTMLElement | undefined;
     }) {
       const { name, value, elsewhere } = options;
-      const use = value === undefined ? "" : value ? ` The totals still use ${value}.` : " The totals still leave it blank.";
+      const use =
+        value === undefined ? "" : value ? ` The totals still use ${value}.` : " The totals still leave it blank.";
       text.textContent = `${name} isn’t finished.${use}${options.lock ? " Finish or undo it to change anything else." : ""}`;
       reason = `Finish or undo ${name} first`;
       locked = options.lock;

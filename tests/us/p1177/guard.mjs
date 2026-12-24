@@ -52,17 +52,11 @@ const texasCare = (age, ageAtCare) =>
     household: { annualTaxableSpending: 0, annualMiles: 0, monthlyQualifyingRent: 0 },
     unit: { dependentCare: { persons: [{ personId: "dependent-1", ageAtCare, netExpenses: 3000 }] } },
   });
-const newMexico = household(
-  "US-NM",
-  head,
-  [adult(1, 35, 30000)],
-  [child("dependent-1", 5), child("dependent-2", 8)],
-  {
-    tenure: "renter",
-    household: { annualTaxableSpending: 0, annualMiles: 0, monthlyQualifyingRent: 800, qualifyingRentMonths: 12 },
-    unit: { nmPitRc: { additionalHouseholdIncome: 0, qualifyingCare: { "dependent-1": [{ days: 200, dailyFee: 8 }] } } },
-  },
-);
+const newMexico = household("US-NM", head, [adult(1, 35, 30000)], [child("dependent-1", 5), child("dependent-2", 8)], {
+  tenure: "renter",
+  household: { annualTaxableSpending: 0, annualMiles: 0, monthlyQualifyingRent: 800, qualifyingRentMonths: 12 },
+  unit: { nmPitRc: { additionalHouseholdIncome: 0, qualifyingCare: { "dependent-1": [{ days: 200, dailyFee: 8 }] } } },
+});
 const address = (scenario, view) =>
   `${PAGE_URL}#${new URLSearchParams({ s: "1", country: "US", year: "2026", draft: JSON.stringify(scenario), ...(view && { topics: JSON.stringify(view) }) })}`;
 const on = (topic, more) => ({ topic, advanced: [topic], units: "us", ...more });
@@ -151,7 +145,10 @@ const retired = home =>
   household(home, single, [adult(1, 68, 20000, { socialSecurityBenefits: { gross: 24000, taxable: 5000 } })]);
 const nevadaParent = { ...nevada, filingUnit: { ...nevada.filingUnit, filingStatus: head } };
 const home = (code, homeOverrides, more) =>
-  household(code, single, [adult(1, 40, 60000)], [], { homeOverrides: { home: code, year: 2026, ...homeOverrides }, ...more });
+  household(code, single, [adult(1, 40, 60000)], [], {
+    homeOverrides: { home: code, year: 2026, ...homeOverrides },
+    ...more,
+  });
 const groups = {
   "one wage": {
     start: [nevada, on("Household")],
@@ -174,7 +171,10 @@ const groups = {
     edits: [["filing", joint]],
     open: ["us-filing", "us-count", /-2$/],
     says: /^Eligible filing status isn’t finished\. The totals still use Single\./,
-    finish: [["wages-2", "30000"], ["age-2", "50"]],
+    finish: [
+      ["wages-2", "30000"],
+      ["age-2", "50"],
+    ],
     check: s => s.filingUnit.adults[1].grossAnnualWages === 30000,
   },
   "Social Security statements": {
@@ -187,10 +187,16 @@ const groups = {
   },
   "a New Mexico statement": {
     start: [newMexico, on("Dependent care")],
-    edits: [["topic-nmDays-1-1", "400"], ["topic-nmFee-1-1", ""]],
+    edits: [
+      ["topic-nmDays-1-1", "400"],
+      ["topic-nmFee-1-1", ""],
+    ],
     open: ["us-dependent-age-1", /^us-topic-nm(Days|Fee|Age)-1/],
     says: /The totals still use 200\./,
-    finish: [["topic-nmDays-1-1", "360"], ["topic-nmFee-1-1", "9"]],
+    finish: [
+      ["topic-nmDays-1-1", "360"],
+      ["topic-nmFee-1-1", "9"],
+    ],
     check: s => s.filingUnit.nmPitRc.qualifyingCare["dependent-1"][0].days === 360,
   },
   "a care person": {
@@ -211,8 +217,10 @@ const groups = {
   },
   "Michigan receipts": {
     start: [
-      household("US-MI", single, [adult(1, 40, 20000)], [], { unit: { miOtherReceipts: 800, miPublicAssistance: 500 } }),
-      on("Home"),
+      household("US-MI", single, [adult(1, 40, 20000)], [], {
+        unit: { miOtherReceipts: 800, miPublicAssistance: 500 },
+      }),
+      on("Retirement"),
     ],
     edits: [["topic-miOtherReceipts", "300"]],
     open: [/^us-topic-mi(OtherReceipts|PublicAssistance)$/],
@@ -223,7 +231,7 @@ const groups = {
   "a bill and its relief": {
     start: [home("US-WV", { annualPropertyBill: 2400, propertyReliefAlreadyIncluded: true }), on("Home")],
     edits: [["topic-annualPropertyBill", "2,4000"]],
-    open: [/^us-topic-(annualPropertyBill|relief)$/],
+    open: [/^us-topic-(annualPropertyBill|relief)( Clear)?$/],
     says: /The totals still use \$2,400\./,
     finish: [["topic-annualPropertyBill", "2500"]],
     check: s => s.homeOverrides.annualPropertyBill === 2500,
@@ -241,7 +249,10 @@ const groups = {
       home(
         "US-DC",
         { dcScheduleH: { finalDcRentalMonths: 8, priorDcRentalMonths: 4 } },
-        { tenure: "renter", household: { annualTaxableSpending: 0, monthlyQualifyingRent: 1500, qualifyingRentMonths: 12 } },
+        {
+          tenure: "renter",
+          household: { annualTaxableSpending: 0, monthlyQualifyingRent: 1500, qualifyingRentMonths: 12 },
+        },
       ),
       on("Home"),
     ],
@@ -254,8 +265,7 @@ const groups = {
   "a New Hampshire parcel": {
     start: [
       household("US-NH", single, [adult(1, 40, 20000)], [], {
-        homeOverrides: { home: "US-NH", year: 2026, annualPropertyBill: 5000 },
-        nhHomesteadRelief: { assessedValue: 200000, qualifyingHomesteadPercent: 100 },
+        nhHomesteadRelief: { assessedValueAfterExemptions: 200000, qualifyingHomesteadPercent: 100 },
       }),
       on("Home"),
     ],
@@ -426,17 +436,24 @@ const cases = {
   },
   async "a new child doesn't get a removed child's Nebraska certificate ($737)"(t) {
     const { page, box, wage, open, enter, unit, total, reload } = t;
-    const nebraska = household("US-NE", head, [adult(1, 40, 18000)], [
-      child("dependent-1", 5, { neParentOrLegalGuardian: true, neQualifyingCareProgram: false }),
-    ], {
-      homeOverrides: { home: "US-NE", year: 2026, annualPropertyBill: 0, nePtcQualifiedPaid: 0 },
-      unit: { neForm7203ReservedAmount: 737, neForm7203CertifiedChildIds: ["dependent-1"] },
-    });
+    const nebraska = household(
+      "US-NE",
+      head,
+      [adult(1, 40, 18000)],
+      [child("dependent-1", 5, { neParentOrLegalGuardian: true, neQualifyingCareProgram: false })],
+      {
+        homeOverrides: { home: "US-NE", year: 2026, annualPropertyBill: 0, nePtcQualifiedPaid: 0 },
+        unit: { neForm7203ReservedAmount: 737, neForm7203CertifiedChildIds: ["dependent-1"] },
+      },
+    );
     const replace = async () => {
       await enter(wage("dependent-age-1"), "2");
       await page.check("#us-eitcQualifyingChild-1");
       await page.check("#us-childTaxCreditQualifyingChild-1");
-      assert.equal((await unit()).neForm7203CertifiedChildIds?.includes((await unit()).dependents[0].id) ?? false, false);
+      assert.equal(
+        (await unit()).neForm7203CertifiedChildIds?.includes((await unit()).dependents[0].id) ?? false,
+        false,
+      );
       assert.equal(await box("neCertified-1").inputValue(), "", "not answered");
       assert.notEqual(await total(), "-$5,930");
     };
@@ -560,7 +577,10 @@ const cases = {
     assert.equal(await error.count(), 1);
     assert.match(await bar.textContent(), /isn’t finished/);
     assert.ok(await wage("home").isDisabled());
-    assert.deepEqual([await draft(), await saved(), await total()], [before, { ...before, country: "US", year: 2026 }, amount]);
+    assert.deepEqual(
+      [await draft(), await saved(), await total()],
+      [before, { ...before, country: "US", year: 2026 }, amount],
+    );
     await enter(box("nmFee-1-2"), "9");
     assert.deepEqual((await unit()).nmPitRc.qualifyingCare["dependent-1"], [
       { days: 100, dailyFee: 8 },
@@ -583,7 +603,10 @@ const cases = {
     assert.equal(await wage("dependent-age-4").inputValue(), "7");
     await enter(wage("dependent-age-3"), "6");
     const { dependents } = await unit();
-    assert.deepEqual(dependents.map(({ id, age }) => [id, age]).slice(2), [["dependent-3", 6], ["dependent-4", 7]]);
+    assert.deepEqual(dependents.map(({ id, age }) => [id, age]).slice(2), [
+      ["dependent-3", 6],
+      ["dependent-4", 7],
+    ]);
     // Text that hadn't been left.
     await wage("wages-1").fill("31,00");
     await reload();
@@ -598,6 +621,38 @@ const cases = {
     await reload();
     assert.equal(await bar.count(), 0);
   },
+  async "the first click on any locked control works once the box is right"(t) {
+    const { page, wage, box, open, enter, draft, region } = t;
+    const owner = { ...care("US-NM"), nmComparisonPropertyBill: undefined };
+    const size = page.viewportSize();
+    // A page that fits its window can't scroll to keep the control under the pointer.
+    for (const height of [900, 9000])
+      for (const [find, worked] of [
+        [() => wage("ssn-1"), async el => !(await el.isChecked())],
+        [() => region("Northeast"), el => el.isChecked()],
+        [() => page.getByRole("button", { name: "Add care person" }), () => box("care-person-2").count()],
+        [() => box("care-excluded"), el => el.evaluate(input => input === document.activeElement)],
+      ]) {
+        await page.setViewportSize({ ...size, height });
+        await open(owner, on("Dependent care", { region: "west" }));
+        await enter(wage("wages-1"), "6100x");
+        const control = find();
+        assert.ok(await control.isDisabled());
+        await wage("wages-1").fill("61000");
+        await control.scrollIntoViewIfNeeded();
+        await control.evaluate(el => {
+          const bar = document.getElementById("us-unfinished").getBoundingClientRect();
+          window.scrollBy(0, Math.max(0, el.getBoundingClientRect().bottom - bar.top + 20));
+        });
+        const { x, y, width, height: tall } = await control.boundingBox();
+        await page.mouse.click(x + width / 2, y + tall / 2);
+        assert.ok(await worked(control), `${await control.getAttribute("id")} at ${height} px`);
+        assert.equal((await draft()).filingUnit.adults[0].grossAnnualWages, 61000);
+        await page.waitForTimeout(50);
+        assert.equal(await page.evaluate(() => document.getElementById("us-form").closest("[style*=padding]")), null);
+      }
+    await page.setViewportSize(size);
+  },
   async "Copy shares the last finished household and says so"(t) {
     const { page, wage, open, enter, undo } = t;
     await open(nevada, on("Household"));
@@ -605,7 +660,7 @@ const cases = {
     const link = page.url();
     await enter(wage("wages-1"), "oops");
     await page.click("#copy-link");
-    await status.getByText("without your unfinished entry").waitFor();
+    await status.getByText("without the unfinished entry").waitFor();
     assert.equal(await page.evaluate(() => window.copied), link);
     await undo.click();
     await page.click("#copy-link");

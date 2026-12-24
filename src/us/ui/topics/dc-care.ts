@@ -286,8 +286,7 @@ export function renderDcCareForms(
   for (const [index, entry] of children.entries()) {
     const key = JSON.stringify([entry.child.id, entry.number, entry.sharedItemization, entry.child.dcChildCare]);
     const form =
-      existing.get(key) ??
-      careForm(entry, save, typed, unapplied?.id === entry.child.id ? unapplied.text : undefined);
+      existing.get(key) ?? careForm(entry, save, typed, unapplied?.id === entry.child.id ? unapplied.text : undefined);
     Object.assign((form as HTMLElement).dataset, { binding: key, group: `dc-care:${entry.child.id}` });
     existing.delete(key);
     if (root.children[index] !== form) root.insertBefore(form, root.children[index] ?? null);

@@ -143,14 +143,11 @@ export function textBoxes(
     const chosen = list ? list.value : check?.checked;
     finishUnder(control);
     if (!control || chosen === undefined) return;
-    // The person or option may have gone, or the list may be locked. Then the page shows the household as it is.
-    const now = list ? list.value : check?.checked;
+    // The person or option may have gone, or the control may be locked. Then the page shows the household as it is.
+    const offered = !list || Array.from(list.options).some(option => option.value === chosen);
+    if (!control.isConnected || control.disabled || !offered) return stop(event);
     if (list) list.value = String(chosen);
     if (check) check.checked = chosen === true;
-    if (control.isConnected && !control.disabled && (!list || list.value === chosen)) return;
-    if (list) list.value = String(now);
-    if (check) check.checked = now === true;
-    stop(event);
   });
   on("submit", event => {
     begin(event);
@@ -180,6 +177,7 @@ export function textBoxes(
   /** Let the waiting replies draw once nothing is being pressed or tapped. */
   function settle() {
     if (pressing || left || touching) return;
+    root.style.paddingTop = "";
     const waiting = landed;
     landed = [];
     for (const run of waiting) run();
@@ -208,14 +206,18 @@ export function textBoxes(
     on(type, ({ target, pointerType }) => {
       const pressedOn = within(target, "select, button, input, label");
       const locked = pressedOn instanceof HTMLLabelElement ? pressedOn.control : pressedOn;
-      if (locked?.matches(":disabled") && (type === "pointerdown") === (pointerType === "mouse")) finishUnder(locked);
+      if (!locked?.matches(":disabled") || (type === "pointerdown") !== (pointerType === "mouse")) return;
+      const top = topOf(locked);
+      finishUnder(locked);
+      // The reason above it is gone. At the top of the page only this keeps the control under the pointer.
+      root.style.paddingTop = `${Math.max(0, top - topOf(locked))}px`;
     });
   const controlAt = (target: EventTarget | null) => {
     const el = within(target, "input, select, button, summary, label");
     const control = el instanceof HTMLLabelElement ? el.control : el;
     return control && editors.some(editor => editor.contains(control)) ? control : undefined;
   };
-  const topOf = (control?: HTMLElement) => control?.getBoundingClientRect().top ?? 0;
+  const topOf = (control?: HTMLElement | null) => control?.getBoundingClientRect().top ?? 0;
   /** The page moved between the clicks of a double click. The rest of them still belong to the control pressed first. */
   const strayed = ({ detail, target }: MouseEvent) =>
     detail > 1 &&

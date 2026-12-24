@@ -72,10 +72,8 @@ export function wageEditor(
   const copy = $<HTMLButtonElement>("copy-link");
   const calculator = new CalculationClient<EstimateRequest, TopicEstimate>(workerSource);
   const boxes = textBoxes(root, [form, $("us-topics")], box => (box.form === form ? () => enter(box) : undefined));
-  const guard = editGuard(
-    [form, $("us-topics"), $("us-region-chart"), qs(root, ".us-destination")],
-    undo,
-    group => topics.showCareAge(group.replace("care:", "")),
+  const guard = editGuard([form, $("us-topics"), $("us-region-chart"), qs(root, ".us-destination")], undo, group =>
+    topics.showCareAge(group.replace("care:", "")),
   );
   const topics = topicEditor($("us-topics"), boxes, update, guard.sweep);
   const chart = regionChart($("us-region-chart"), region => {
@@ -260,7 +258,9 @@ export function wageEditor(
     if (document.activeElement?.matches(":disabled")) at?.focus({ preventScroll: true });
   }
   const topicBox = (group: string) =>
-    $("us-topics").querySelector(`[data-group="${CSS.escape(group)}"]`)?.getClientRects().length;
+    $("us-topics")
+      .querySelector(`[data-group="${CSS.escape(group)}"]`)
+      ?.getClientRects().length;
 
   /** Name a control, and what the last accepted household holds there. */
   function describe(control: HTMLElement | null | undefined): { name: string; value?: string } {
