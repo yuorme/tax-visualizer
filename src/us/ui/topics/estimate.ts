@@ -5,6 +5,7 @@ import { socialSecurityMaxTaxableRate } from "../../engine/federal/seniors.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../engine/household.ts";
 import { maineProviderLimits } from "../../engine/state/credits/regions/ne/maine-care.ts";
 import { nmCountyEligible } from "../../engine/state/credits/regions/w/housing.ts";
+import { ohioHistoryAssumption } from "../../engine/state/mi-oh-claims.ts";
 
 export interface EstimateRequest {
   scenario: UsScenario;
@@ -232,6 +233,10 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
     const evidence = line.evidence.find(e => e.sources.length === 1 && e.sources.includes("p4-w-or-wbf-detail"));
     return { amount: line.amount, detail, earners: earners.join(" and "), evidence };
   }
+  const ohioHistory = (tax?: HouseholdJurisdictionResult["tax"]) =>
+    tax?.lines.some(line => "assumption" in line && line.assumption?.includes(ohioHistoryAssumption))
+      ? ohioHistoryAssumption
+      : undefined;
   function column(result?: HouseholdJurisdictionResult) {
     if (!result) return { status: "missing" } as const;
     for (const input of Object.values(result.inputs)) if (typeof input === "object") collect(input);
@@ -243,6 +248,7 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
       tax: result.tax,
       wbf,
       assumedAnswers: result.assumedAnswers ?? [],
+      ohioHistory: ohioHistory(result.tax),
       inputs: result.inputs,
       assumptions,
       gallons: quantities.annualGasolineUsGallons,
@@ -263,7 +269,11 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
       const result = results.find(r => r.jurisdiction === jurisdiction);
       const tax = result?.tax;
       const wbf = wbfDisclosure(tax);
-      const assumption = [wbf && `Oregon WBF · ${wbf.detail}`, ...(result?.assumedAnswers ?? []).map(a => a.note)]
+      const assumption = [
+        wbf && `Oregon WBF · ${wbf.detail}`,
+        ohioHistory(tax),
+        ...(result?.assumedAnswers ?? []).map(a => a.note),
+      ]
         .filter(Boolean)
         .join(" ");
       return {

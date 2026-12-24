@@ -32,6 +32,7 @@ import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { lakeGap, pensionGap, unknownIndianaPension } from "./state/base/regions/mw/indiana.ts";
 import { type KansasClaim, ksClaimSchema } from "./state/ks/homestead.ts";
 import { kansasPaymentGap } from "./state/ks/refunds.ts";
+import { ohioHistoryNote } from "./state/mi-oh-claims.ts";
 import { moBillFullyRefundable } from "./state/mo/property-credit.ts";
 import { withPaWorkers } from "./state/northeast.ts";
 import { priceNmExposure } from "./state/west/new-mexico.ts";
@@ -469,6 +470,8 @@ function calculateBar(
       .filter(credit => credit.amount > 0 || credit.assumption)
       .map(credit => credit.evidence);
     const assumptions = credits.flatMap(credit => (credit.assumption ? [credit.assumption] : []));
+    const history = jurisdiction === "US-OH" && ohioHistoryNote(scenario, inputs, best, data);
+    if (history) assumptions.unshift(history);
     lines.push(
       incomeLine("federal-income", "US", best.federal.netIncomeTax, federalEvidence, estimated),
       incomeLine(
@@ -478,7 +481,7 @@ function calculateBar(
           ? best.stateTaxes[0].returnLines.incomeTaxAfterCredits
           : best.stateTaxes.reduce((s, t) => s + t.netIncomeTax, 0),
         [...stateEvidence, ...appliedCreditEvidence],
-        estimated,
+        estimated || !!history,
         assumptions.join(" "),
       ),
     );
