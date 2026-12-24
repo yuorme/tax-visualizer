@@ -129,7 +129,7 @@
     {
       "fields": ["property", "mt-property-tax-assistance"],
       "file": "p4-w-mt-ptap-2026.txt",
-      "line": "Retained 2026 PTAP application, Part III, 2024 AGI bands and percentage reductions",
+      "line": "Retained 2026 PTAP application, Part III (2024 AGI eligibility ceilings) and 2026 Income Guidelines table (income bands and percentage reductions)",
       "estimate": {
         "estimated": true,
         "derivation": "For ordinary owners use launch AGI as a proxy for 2024 AGI and assume timely enrollment and qualifying occupancy. Renters have zero PTAP.",
@@ -213,5 +213,5 @@
       "signedUSD": 215.6355
     }
   ],
-  "digest": "363a6a587e42ded6b1b6b5f125517e549becf3e795df879cba98fc98c717ecd1"
+  "digest": "0e46ed27e62edbcdfe448405c39c89d99313d4eb43e1c198a1dcf15a5a84195b"
 }
