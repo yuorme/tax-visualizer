@@ -2,7 +2,8 @@ import materiality from "../../../../data/us/materiality.json" with { type: "jso
 import type { UsScenario } from "../../contracts/household.ts";
 import type { SalesTablePrices } from "../../contracts/stages.ts";
 import type { UsYearData } from "../../data/schema.ts";
-import { calculateHousehold } from "../household.ts";
+import { calculateHousehold, type HouseholdJurisdictionResult } from "../household.ts";
+import { njElectionRange } from "../state/base/regions/ne/new-jersey.ts";
 import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
 
 /** Enter shopper spending once so pricing a candidate never starts another table lookup. */
@@ -20,21 +21,33 @@ export function fixedCellReturns(
   return calculateHousehold(fixed, data, { salesTaxOverride }).results;
 }
 
+type CellPrices = Record<number, number | null> & { offsets?: Record<number, number[]> };
+
 export function priceSalesCells(
   scenario: UsScenario,
   data: UsYearData,
   cells: readonly number[],
   headingRate: number,
   eligibleHomeSalesTax?: number,
+  trials?: ReadonlyMap<number, readonly HouseholdJurisdictionResult[]>,
 ) {
   const prices: SalesTablePrices = {};
   for (const cell of cells) {
-    for (const { jurisdiction, tax } of fixedCellReturns(scenario, data, cell / headingRate, eligibleHomeSalesTax)) {
+    const bars = trials?.get(cell) ?? fixedCellReturns(scenario, data, cell / headingRate, eligibleHomeSalesTax);
+    for (const { jurisdiction, tax, incomeTax } of bars) {
       prices[jurisdiction] ??= {};
-      prices[jurisdiction][cell] =
+      const column: CellPrices = prices[jurisdiction];
+      column[cell] =
         tax.netYearlyTax === null
           ? null
           : decimalSum(...tax.lines.filter(l => l.id !== "sales").map(l => l.amount ?? 0));
+      if (trials?.has(cell) && jurisdiction === scenario.home && incomeTax.status === "complete") {
+        const range = njElectionRange(incomeTax.value);
+        if (range && range.low !== range.high) {
+          column.offsets ??= {};
+          column.offsets[cell] = [range.low, range.high].map(score => decimalSum(score, -incomeTax.value.score));
+        }
+      }
     }
   }
   return prices;
@@ -43,7 +56,7 @@ export function priceSalesCells(
 /** Compare signed annual totals before dividing by the printed heading, preserving an exact materiality tie. */
 export function materialSalesRange(
   cells: readonly number[],
-  prices: Record<number, number | null> | undefined,
+  prices: CellPrices | undefined,
   headingRate: number,
   ratePercent: number,
 ) {
@@ -51,13 +64,16 @@ export function materialSalesRange(
   const first = cells[0];
   const base = prices?.[first] ?? 0;
   const deltas = [];
+  let priced = 0;
   for (const cell of cells) {
     const subtotal = prices?.[cell];
-    if (subtotal != null)
+    if (subtotal == null) continue;
+    priced++;
+    for (const offset of prices?.offsets?.[cell] ?? [0])
       deltas.push(
         decimalSum(
           decimalProduct(decimalSum(cell, -first), ratePercent),
-          decimalProduct(decimalSum(subtotal, -base), scale),
+          decimalProduct(decimalSum(subtotal, -base, offset), scale),
         ),
       );
   }
@@ -67,6 +83,6 @@ export function materialSalesRange(
       decimalProduct(decimalSum(Math.max(...cells), -Math.min(...cells)), ratePercent) >
       decimalProduct(materiality.annualTaxUsd, scale)
     );
-  if (deltas.length !== cells.length) return true;
+  if (priced !== cells.length) return true;
   return decimalSum(Math.max(...deltas), -Math.min(...deltas)) > decimalProduct(materiality.annualTaxUsd, scale);
 }

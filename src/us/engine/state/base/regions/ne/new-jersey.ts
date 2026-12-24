@@ -2,7 +2,8 @@ import materiality from "../../../../../../../data/us/materiality.json" with { t
 import type { FilingUnit } from "../../../../../contracts/household.ts";
 import type { JurisdictionInputs, StateBaseInput } from "../../../../../contracts/stages.ts";
 import type { Covered, StateFilingStatus } from "../../../../../contracts/values.ts";
-import type { Fields } from "../../../../federal/parameters.ts";
+import type { JurisdictionData } from "../../../../../data/schema.ts";
+import { covered, type Fields } from "../../../../federal/parameters.ts";
 import { hasBenefitStatements } from "../../../../federal/seniors.ts";
 import type { ScoredElection } from "../../../../household/elections.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
@@ -160,6 +161,29 @@ export interface NjPricing {
 }
 type Priced = ScoredElection | { total: number; next: BaseRuleContext };
 
+// A complete election can still cover several recoveries and scores within tolerance.
+// Keep their bounds on the trial result, never on the saved household.
+const njRange = Symbol("NJ election bounds");
+type NjRange = { low: number; high: number; leastRecovery: number; mostRecovery: number };
+export function njElectionRange(election: ScoredElection & { [njRange]?: NjRange }) {
+  return election[njRange];
+}
+
+export function njProxyRecoveries(home: JurisdictionData, income: Covered<ScoredElection>) {
+  if (income.status === "complete") {
+    const range = njElectionRange(income.value);
+    return range
+      ? [range.leastRecovery, range.mostRecovery]
+      : [income.value.federal.additionalLines.schedule1Line8z ?? 0];
+  }
+  // A missing home total proves nothing about the recovery for a destination.
+  const base = home.incomeTax.base;
+  const rule = base.status === "available" && base.programs.find(p => p.program === "nj-resident-base-v2");
+  if (!rule) return [0];
+  const ceiling = covered(() => number(rule.params, "owner-anchor-maximum", "USD/year"));
+  return ceiling.status === "complete" ? [0, ceiling.value] : [0];
+}
+
 // With fixed receipts and recovery, each cent embedded removes one cent of cash.
 // Group cents by the actual rounded Worksheet H input. Within each group the only
 // other change is a nondecreasing SALT deduction. If tax excluding cash differs
@@ -199,6 +223,9 @@ export function priceNj<T extends Priced>(
     return result;
   let low = score(result.value),
     high = low;
+  const recovered = (v: T) => ("federal" in v ? (v.federal.additionalLines.schedule1Line8z ?? 0) : 0);
+  let leastRecovery = recovered(result.value);
+  let mostRecovery = leastRecovery;
   const variants: JurisdictionInputs[] = [common];
   function vary(change: Partial<JurisdictionInputs>) {
     variants.push(...variants.map(v => ({ ...v, ...change })));
@@ -262,6 +289,9 @@ export function priceNj<T extends Priced>(
     }
     low = Math.min(low, total);
     high = Math.max(high, total);
+    const amount = recovered(trial.value);
+    leastRecovery = Math.min(leastRecovery, amount);
+    mostRecovery = Math.max(mostRecovery, amount);
     if (decimalSum(high, -low) > materiality.annualTaxUsd) {
       const gaps = [];
       if (pension) gaps.push(pensionGap);
@@ -286,6 +316,8 @@ export function priceNj<T extends Priced>(
       return { status: "incomplete", gaps };
     }
   }
+  if (household && hasBenefitStatements(u))
+    return { ...result, value: { ...result.value, [njRange]: { low, high, leastRecovery, mostRecovery } } };
   return result;
 }
 

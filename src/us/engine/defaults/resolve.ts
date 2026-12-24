@@ -33,7 +33,7 @@ import {
 import { fixedCellReturns, materialSalesRange, priceSalesCells } from "../household/sales-table.ts";
 import { resolveSeniorProperty, seniorHouseholdProgram } from "../household/senior-property.ts";
 import { resolveIndianaCountyTax } from "../state/base/regions/mw/indiana.ts";
-import { type NjPricing, njPricing } from "../state/base/regions/ne/new-jersey.ts";
+import { type NjPricing, njPricing, njProxyRecoveries } from "../state/base/regions/ne/new-jersey.ts";
 import { dcBillReason, needsDcNetBill } from "../state/dc/property.ts";
 import { neLaunchPtcPayment, unknownPtcPayment } from "../state/ne/ptc.ts";
 import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
@@ -186,7 +186,9 @@ export function spendingAtRate(
     return range.noRepayments;
   return missing(
     "USD/year",
-    "Enter nontaxable Social Security benefits or override Annual taxable spending under Household for railroad benefits (#788)",
+    "missingRecovery" in range
+      ? "Enter the federally taxable part of NJ prior payments, or zero, to determine spending (#794)"
+      : "Enter nontaxable Social Security benefits or override Annual taxable spending under Household for railroad benefits (#788)",
   );
 }
 
@@ -247,7 +249,7 @@ function resolveSpending(
       ),
     };
   }
-  // Restoring the levy can change the proxy recovery, but that never changes shopper spending.
+  // The proxy affects which benefit splits fit, never spending at a fixed split.
   if (!net || !scenario.filingUnit.njPropertyPayments)
     return resolveTableSpending(home, workers, scenario, year, eligibleHomeSalesTax);
 
@@ -352,26 +354,53 @@ function resolveTableSpending(
   const statements = benefitStatements(scenario.filingUnit);
   const missingSplit = statements.some(b => b.nontaxable === undefined);
   const taxableBenefits = statements.some(b => b.taxable > 0);
+  const trials = new Map<number, ReturnType<typeof fixedCellReturns>>();
+  const owner = hasRecovery && scenario.tenure === "owner";
+  const cash = scenario.filingUnit.njPropertyPayments;
+  const unknownShare = owner && taxableBenefits && cash && reported === undefined ? cash : 0;
+  // Reported recoveries enter both incomes. Bound the worksheet at the largest
+  // share but allow the smallest spending income, including the zero answer.
+  if (unknownShare) {
+    const { lower } = bounds(0, unknownShare);
+    if (lower < interval.lower) interval.lower = lower;
+    interval.upper = bounds(unknownShare).upper;
+  }
   const { upper } = interval;
   let incomeCents = interval.lower;
   const reachable = new Set<number>();
-  if (missingSplit) {
+  if (missingSplit || unknownShare) {
     // As on the home return, a saved zero recovery without a payment does not replace the proxy.
-    const proxy =
-      taxableBenefits &&
-      hasRecovery &&
-      scenario.tenure === "owner" &&
-      scenario.filingUnit.njPropertyPayments === undefined;
+    const proxy = taxableBenefits && owner && cash === undefined;
+    // Only the no-disability answer allows the working-age proxy without
+    // payment history. Keep the actual NJ coverage decision on the original facts.
+    let trial = scenario;
+    if (proxy && adults.some(a => a.njPriorDisability === undefined)) {
+      const confirmed = adults.map(a => ({ ...a, njPriorDisability: a.njPriorDisability ?? false }));
+      trial = { ...scenario, filingUnit: { ...scenario.filingUnit, adults: confirmed } };
+    } else if (pricing && scenario.homeOverrides) {
+      // Restore the unanswered amount for a combined price on the home election.
+      trial = { ...scenario, homeOverrides: { ...scenario.homeOverrides, njEmbeddedRelief: undefined } };
+    }
     // A row's own election can make a smaller net benefit fit line 6b. Start before
     // benefits, then test each candidate with its recovery only in the federal worksheet.
     const floor = proxy ? otherIncome + excluded : interval.lower;
     if (proxy) incomeCents = upper;
     for (const r of rows) {
       if (!intersects(r, floor, upper)) continue;
-      if (proxy) {
-        const income = homeReturn(r.value);
-        const recovery = income.status === "complete" ? income.value.federal.additionalLines.schedule1Line8z : 0;
-        const { lower } = recovery ? bounds(0, recovery) : interval;
+      if (owner && taxableBenefits && cash !== 0) {
+        const bars = fixedCellReturns(trial, year, r.value / headingRate, eligibleHomeSalesTax);
+        trials.set(r.value, bars);
+        const income = bars.find(b => b.jurisdiction === home.jurisdiction)?.incomeTax;
+        // More recovery admits smaller benefits. At the low end, gross may no
+        // longer explain line 6b and only the statutory cap applies. Keep both.
+        let lower = interval.lower;
+        if (proxy && income) {
+          lower = upper;
+          for (const recovery of njProxyRecoveries(home, income)) {
+            const candidate = bounds(0, recovery).lower;
+            if (candidate < lower) lower = candidate;
+          }
+        }
         if (!intersects(r, lower, upper)) continue;
         let minimum = moneyCents(r.incomeFrom);
         if (minimum < lower) minimum = lower;
@@ -425,12 +454,15 @@ function resolveTableSpending(
     ...annualTaxableSpending,
     evidence: derivedEvidence(
       [annualTaxableSpending],
-      "The missing benefit split assumes no additional repayments. " +
+      (unknownShare ? "The missing taxable recovery assumes zero. " : "") +
+        (missingSplit ? "The missing benefit split assumes no additional repayments. " : "") +
         (annualTaxableSpending.evidence.derivation ?? ""),
     ),
   };
   const homeRate = resolveInput(home.sales.combinedRate, scenario.homeOverrides?.combinedSalesPercent);
-  const prices = taxableBenefits ? priceSalesCells(scenario, year, cells, headingRate, eligibleHomeSalesTax) : {};
+  const prices = taxableBenefits
+    ? priceSalesCells(scenario, year, cells, headingRate, eligibleHomeSalesTax, trials)
+    : {};
   // Across positive IRS cells a fixed Schedule A payment makes all elected deductions and credits identical.
   const fixedMaterial =
     homeRate.status === "available" && materialSalesRange(cells, undefined, headingRate, homeRate.value);
@@ -439,12 +471,15 @@ function resolveTableSpending(
     materialSalesRange(cells, prices[home.jurisdiction], headingRate, homeRate.value);
   const spendingRange = {
     noRepayments: annualTaxableSpending,
+    ...(unknownShare && { missingRecovery: true }),
     prices,
     cells,
     headingRate,
-    ...(modeledMaterial !== fixedMaterial && {
-      homeElection: { jurisdiction: home.jurisdiction, materialWithFixedDeduction: fixedMaterial },
-    }),
+    // Cached NJ trials already include the actual deduction and all score offsets.
+    ...(!trials.size &&
+      modeledMaterial !== fixedMaterial && {
+        homeElection: { jurisdiction: home.jurisdiction, materialWithFixedDeduction: fixedMaterial },
+      }),
   };
   return {
     annualTaxableSpending: spendingAtRate({ annualTaxableSpending, spendingRange }, homeRate, home.jurisdiction),

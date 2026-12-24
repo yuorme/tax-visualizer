@@ -210,3 +210,112 @@ test("a stale recovery above the payment cannot raise destination spending", () 
   const indiana = results.find(b => b.jurisdiction === "US-IN");
   assert.equal(indiana?.tax.lines.find(l => l.id === "sales")?.amount?.toFixed(2), "732.73");
 });
+
+test("prior disability unanswered still tests the recovery on the row that itemizes", () => {
+  const s = single(26000, 6000, 11000);
+  const adult = s.filingUnit.adults[0];
+  delete adult.njPriorDisability;
+  adult.railroadEquivalentBenefits = { gross: 6000, taxable: 2000 };
+  const data = columns(home, "US-IN");
+  const indiana = () => calculateHousehold(s, data).results.find(b => b.jurisdiction === "US-IN");
+  assert.equal(indiana()?.tax.netYearlyTax?.toFixed(2), golden.upperOnlyIndiana);
+  s.household.annualMortgageInterest = 17000;
+  assert.equal(indiana()?.tax.netYearlyTax, null);
+});
+
+test("the taxable share of a reported payment can settle the row even after the split is known", () => {
+  const s = single(26000, 6000, 17000);
+  const data = columns(home, "US-IN");
+  s.filingUnit.njPropertyPayments = 0.01;
+  for (const nontaxable of [undefined, 2499.99]) {
+    s.filingUnit.adults[0].socialSecurityBenefits = { gross: 3999.99, taxable: 1500, nontaxable };
+    for (const amount of [undefined, 0, 0.01]) {
+      s.filingUnit.njTaxableRecovery = amount;
+      const { results, quantities } = calculateHousehold(s, data);
+      const indiana = results.find(b => b.jurisdiction === "US-IN");
+      assert.ok(indiana);
+      if (amount === undefined) {
+        assert.equal(indiana.tax.netYearlyTax, null);
+        assert.ok(indiana.tax.gaps.some(g => g.reason.includes("taxable part of NJ")));
+      } else if (!amount || nontaxable !== undefined) {
+        const spending = quantities.annualTaxableSpending;
+        assert.ok(spending.status === "available");
+        assert.equal(spending.value, (amount ? 631 : 556) / 0.0663);
+      }
+    }
+  }
+});
+
+test("a low recovery that cannot explain line 6b keeps the statutory bound", () => {
+  const s = single(26001, 16000, 2000);
+  assert.ok(s.homeOverrides);
+  s.homeOverrides.propertyReliefAlreadyIncluded = true;
+  s.filingUnit.adults[0].socialSecurityBenefits = { gross: 5000, taxable: 2000 };
+  assert.deepEqual(calculateHousehold(s, local).quantities.spendingRange?.cells, [556, 631]);
+  s.homeOverrides.njEmbeddedRelief = 1500;
+  assert.equal(calculateHousehold(s, local).quantities.spendingRange, undefined);
+});
+
+test("a reported net payment and the split can be material only together", () => {
+  const s = single(26800, 6020, 17000);
+  assert.ok(s.homeOverrides);
+  Object.assign(s.homeOverrides, { propertyReliefAlreadyIncluded: true, combinedSalesPercent: 0.663 });
+  Object.assign(s.filingUnit, { njPropertyPayments: 10, njTaxableRecovery: 0 });
+  s.filingUnit.adults[0].socialSecurityBenefits = { gross: 4800, taxable: 1600 };
+  const salesTaxOverride = { home, year: s.year, eligibleGeneralSalesTax: 1000 } as const;
+  const total = () => calculateHousehold(s, local, { salesTaxOverride }).results[0].tax.netYearlyTax;
+  assert.equal(total(), null);
+  s.homeOverrides.njEmbeddedRelief = 0;
+  assert.notEqual(total(), null);
+});
+
+test("combine the NJ election range with the sales spread even with a fixed Schedule A payment", () => {
+  const s = single(26000, 14000, 4000);
+  assert.ok(s.homeOverrides);
+  const salesTaxOverride = { home, year: s.year, eligibleGeneralSalesTax: 1000 } as const;
+  for (const [key, relief, nontaxable, rate] of [
+    ["lower", 1500, 1999, 0.0884],
+    ["upper", 0, 4000, 0.0884],
+    ["tie", undefined, undefined, 0.0884],
+    ["over", undefined, undefined, 0.089284],
+  ] as const) {
+    Object.assign(s.homeOverrides, {
+      propertyReliefAlreadyIncluded: true,
+      njEmbeddedRelief: relief,
+      combinedSalesPercent: rate,
+    });
+    s.filingUnit.adults[0].socialSecurityBenefits = { gross: 6000, taxable: 2000, nontaxable };
+    const bar = calculateHousehold(s, local, { salesTaxOverride }).results[0];
+    assert.equal(bar.tax.netYearlyTax?.toFixed(2) ?? null, golden.combined[key], key);
+  }
+});
+
+for (const example of golden.netBill) {
+  test(`the split and relief both blank on a $${example.bill} net bill still price Indiana`, () => {
+    const s = single(26000, example.bill, example.interest);
+    assert.ok(s.homeOverrides);
+    s.homeOverrides.propertyReliefAlreadyIncluded = true;
+    const data = columns(home, "US-IN");
+    for (const [answer, nontaxable] of [
+      ["blank", undefined],
+      ["lower", 1999],
+      ["upper", 2000],
+    ] as const) {
+      s.filingUnit.adults[0].socialSecurityBenefits = { gross: 6000, taxable: 2000, nontaxable };
+      const saved = parseScenario(JSON.parse(JSON.stringify(s)));
+      const { results, quantities } = calculateHousehold(saved, data);
+      const bars = [home, "US-IN"].map(id => results.find(b => b.jurisdiction === id));
+      assert.deepEqual(
+        bars.map(b => b?.tax.netYearlyTax?.toFixed(2) ?? null),
+        example[answer],
+      );
+      if (answer === "blank") {
+        assert.deepEqual(quantities.spendingRange?.cells, [556, 631]);
+        for (const bar of bars) {
+          assert.ok(bar?.tax.status === "incomplete");
+          assert.ok(bar.tax.gaps.some(g => g.reason.includes("nontaxable Social Security")));
+        }
+      }
+    }
+  });
+}

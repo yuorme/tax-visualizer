@@ -16,5 +16,17 @@
     { "nontaxable": 2000, "home": "8466.68", "federal": 588, "indiana": "8510.62" },
     { "nontaxable": null, "home": null, "federal": null, "indiana": null }
   ],
-  "upperOnly": { "sales": "630.52", "annual": "9066.68", "federal": 1188 }
+  "upperOnly": { "sales": "630.52", "annual": "9066.68", "federal": 1188 },
+  "upperOnlyIndiana": "9110.62",
+  "combined": { "lower": "17532.57", "upper": "17547.57", "tie": "17547.57", "over": null },
+  "netBill": [
+    {
+      "bill": 16000,
+      "interest": 2000,
+      "lower": ["20120.74", "9036.44"],
+      "upper": ["20190.68", "9115.62"],
+      "blank": [null, null]
+    },
+    { "bill": 6000, "interest": 17000, "lower": [null, "8431.44"], "upper": [null, "8510.62"], "blank": [null, null] }
+  ]
 }
