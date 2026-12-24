@@ -1,0 +1,9 @@
+Title: Unemployment Compensation Law section 4(x), "Wages"
+URL: https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/1936/2/0001..HTM
+Publisher: Pennsylvania General Assembly
+Retrieved: 2026-12-23
+Method: Excerpt of the published HTML.
+
+"Wages" means all remuneration, (including the cash value of mediums of payment other than cash ...), paid by
+an employer to an individual with respect to his employment except that the term "wages" shall not include [...]
+A text search of the act found no reference to dependent care, section 125 or cafeteria plans.

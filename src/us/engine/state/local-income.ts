@@ -22,6 +22,13 @@ function compensation(worker: PaWages["workers"][number]) {
   return decimalSum(worker.grossAnnualWages, -worker.section125Reduction);
 }
 
+/** Care benefits assumed set aside from pay. State tax, and so Act 32 pay and the Local Services Tax floors,
+ * exclude them (Act 34 of 2023). Philadelphia and unemployment wages keep them. Both rates are flat, so the
+ * split between earners never matters. See docs/verification/2026/us/p1154-pa-care.md. */
+export function paCareSetAside(unit: FilingUnit) {
+  return (unit.dependentCare ?? unit.paScheduleDC)?.excludedDependentCareBenefits ?? 0;
+}
+
 function localRetirement(a: FilingUnit["adults"][number], facts: JurisdictionInputs) {
   return a.paLocalTaxablePension ?? (facts.paExcludeLocalPension ? 0 : paRetirementCompensation(a, facts));
 }
@@ -139,8 +146,12 @@ export function paLocalWages(input: PaWages) {
       filed += tax * number(row, "residents", "count");
     }
   }
+  const care = paCareSetAside(input.filingUnit);
+  // A dependent spouse cannot petition. The care money then stays with them and earns no refund.
   const cityPay = (group: typeof workers) =>
-    (decimalSum(...group.map(w => w.gross)) * number(params, "philadelphia-residents", "count")) / population;
+    (decimalSum(...group.map(w => w.gross), group.length === workers.length ? care : 0) *
+      number(params, "philadelphia-residents", "count")) /
+    population;
   const rate =
     (before * number(params, "wage-rate", "percent") + after * number(params, "july-wage-rate", "percent")) / days;
   const wage = (cityPay(workers) * rate) / 100;

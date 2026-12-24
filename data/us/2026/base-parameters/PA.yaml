@@ -8,7 +8,7 @@ pa-gross-compensation:
       days-before-july: {status: available, value: 181, unit: days, evidence: &calendar {sources: [p4-pa-register-2025-prior, p4-pa-register-2026-1, p4-pa-register-2026-2, p4-pa-register-2026-3, p4-pa-philadelphia-rate-history], vintage: "2026", basis: derived, estimated: true, derivation: Allocate pay uniformly over calendar days before and from July 1.}}
       days-from-july: {status: available, value: 184, unit: days, evidence: *calendar}
       philadelphia-residents: {status: available, value: 1574281, unit: count, evidence: {sources: [p4-pa-census-population], vintage: "2025", basis: survey-proxy, estimated: true, derivation: Use the Vintage 2025 city-county total as the resident worker weight.}}
-      wage-rate: {status: available, value: 3.74, unit: percent, evidence: &phl {sources: [p4-pa-philadelphia-rate-history, p961-philadelphia-wage], vintage: "2026", basis: published, estimated: false}}
+      wage-rate: {status: available, value: 3.74, unit: percent, evidence: &phl {sources: [p4-pa-philadelphia-rate-history, p961-philadelphia-wage, p1154-philadelphia-fsa], vintage: "2026", basis: published, estimated: false}}
       july-wage-rate: {status: available, value: 3.735, unit: percent, evidence: *phl}
       petition-rate: {status: available, value: 1.5, unit: percent, evidence: {sources: [p961-philadelphia-petition], vintage: "2026", basis: published, estimated: false}}
       # #909 assumes the household claims available refunds. The alternative leaves gross withholding intact.

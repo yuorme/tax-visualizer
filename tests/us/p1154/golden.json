@@ -1,0 +1,51 @@
+{
+  "rows": [
+    {
+      "id": "two earners, $5,000",
+      "wages": [100000, 65000],
+      "ages": [2, 4],
+      "excluded": 5000,
+      "stateTaxable": 165000,
+      "unemployment": 119.0,
+      "philadelphia": 765.924039555661,
+      "increase": 26.027177633990032
+    },
+    {
+      "id": "two earners, federal limit",
+      "wages": [100000, 65000],
+      "ages": [2, 4],
+      "excluded": 7500,
+      "stateTaxable": 165000,
+      "unemployment": 120.75,
+      "philadelphia": 777.187628372656,
+      "increase": 39.040766450985046
+    },
+    {
+      "id": "one earner, $5,000",
+      "wages": [70000],
+      "ages": [4],
+      "excluded": 5000,
+      "stateTaxable": 70000,
+      "unemployment": 52.5,
+      "philadelphia": 337.90766450985046,
+      "increase": 26.027177633990032
+    },
+    {
+      "id": "one earner, federal limit",
+      "wages": [70000],
+      "ages": [4],
+      "excluded": 7500,
+      "stateTaxable": 70000,
+      "unemployment": 54.25,
+      "philadelphia": 349.1712533268455,
+      "increase": 39.040766450985046
+    }
+  ],
+  "petition": {
+    "wages": 24000,
+    "excluded": 5000,
+    "ages": [2, 4],
+    "refund": 78.21949705664683,
+    "philadelphia": 130.65763027714218
+  }
+}
