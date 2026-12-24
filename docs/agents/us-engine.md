@@ -37,9 +37,10 @@ defines it (`data/us/`, `src/us/`, `tests/us/`, US source captures) or a US veri
 `docs/verification/<year>/us/`. Shared and Canadian pull requests, and any mix, keep the standard rules, including
 reviewer.md step 7's $2 test.
 
-Request changes only for blocking findings, and only when a visitor can reach them through page controls or a link the
-page makes. Put unreachable findings in one issue tied to the form question that would expose them. This replaces step
-7's rules on unexposed inputs and filed lines ([M12](../retros/milestone-12-part-6.md)). Measure each dollar finding
+Until #640, for US-only PRs, apply reachability only to incorrect results and gaps. Include page controls and links
+the page generates. Keep filed-line probes and all independent evidence, source, test and script requirements.
+Track unreachable cases in one issue per missing input or filed path and resolve them before exposure
+([M12](../retros/milestone-12-part-6.md)). Request changes only for blockers. Measure each dollar finding
 by the absolute difference in the signed annual total tax (USD) that it makes to a supported household in one
 jurisdiction and tax year ([definition and launch profiles](../SCOPE.md#us-launch-scope); married filing separately is
 not one). This replaces step 3's "data error always blocks" and step 7's $2 and any-amount tests. All other
@@ -54,8 +55,9 @@ rounding and are not filed.
   missing fact can move that household's total yearly tax by more than $15 (step 7). A linked gap whose missing
   fact can move it by more than $15 remains acceptable in an interim review; a launch fixture with an incomplete
   result fails launch acceptance.
-- An unneeded gap (the missing fact's possible values, singly and combined, differ by $15 or less) that stops a launch
-  profile or a plain household below. There, assume the common case and disclose it. Elsewhere keep the gap.
+- For pre-launch US-only PRs, this replaces step 7's suppressed-result rule. If all possible answers together change
+  annual tax by at most $15, assume and disclose the common case for launch profiles and the four households below.
+  Elsewhere an existing linked gap may remain.
 - A wrong rule, rate, threshold or data value that can exceed $15 for a supported household (for example at a
   phase-out boundary); a smaller one is minor.
 - New engine behaviour missing the golden cases or targeted tests AGENTS.md requires, including coverage of
@@ -65,14 +67,16 @@ rounding and are not filed.
 - A script that misreports state used for decisions.
 
 A mutation survivor in a rule with the required coverage is a should-fix. If there are no blocking findings,
-approve and list should-fix findings for the follow-up issue. The separate minor list goes in its own issue.
+approve and list should-fix findings for the follow-up issue. Omit tracked unreachable cases from both lists.
 
 ## Editor inputs
 - A field that depends on another, such as a credit's qualifying share of a bill, clears with it on removal, moves and
   tenure changes. Entering a bill must not drop or double-count a credit. Test both entry orders.
 - For each published result affected by the change, verify reachability from `defaultUsScenario()` through
   questions the editor offers. Linked gaps remain acceptable in interim reviews under the criteria above.
-- Before publishing a state, try plain working-age households using page entries only, never answers a fixture adds:
-  single renter and owner, joint owners, and joint renters with two children. List each blank that stops a total.
+- Before publishing a state, use page controls only and leave optional answers blank. Try four working-age households
+  with these wages ([#1153 baseline at `5cb4210e`](https://github.com/yuorme/tax-visualizer/issues/1153)) —
+  single renter $70,000, single owner $70,000, joint owners $95,000 + $45,000, and joint renters $60,000 + $40,000
+  with children aged 5 and 9. List each blank that stops a total.
 - Compare random edit sequences with `main`. Include edits made while another field is blank or rejected, refused
   text typed key by key, and removal then re-entry ([M12](../retros/milestone-12-part-5.md)).

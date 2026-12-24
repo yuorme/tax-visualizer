@@ -75,10 +75,9 @@ Steps:
    whole-dollar money inputs and rate or override precision reachable through supported inputs. A computed rounding
    error that moves a result by $2 or more on such an input blocks. Rounding-only differences under $2 are minor
    (a rounding difference is not a wrong rule, rate, threshold or data value, which blocks at any amount).
-   US pull requests under the pre-launch rule below use its $15 threshold and reach test instead of the $2,
-   any-amount and unexposed-input tests.
-   Findings that require a fractional-dollar US money input are out of scope.
-   Display rounding is minor unless it reorders a comparison.
+   Until #640, US-only PRs use the [exceptions below](#pre-launch-us-until-640) for dollar thresholds,
+   reachability of incorrect results and gaps, and suppressed known results. Keep filed-line probes.
+   Exclude fractional-dollar US money inputs. Display rounding is minor unless it reorders a comparison.
 8. For each process change (retro proposals, `AGENTS.md`, `CLAUDE.md`, `docs/agents/`), weigh evidence for and against:
    the incident or numbers cited, missed defects, cost, overlap with existing rules. Recommend keep, revise or drop.
 

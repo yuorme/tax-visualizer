@@ -4,65 +4,85 @@
 Ohio (#1148) were added. DC waits for a form question. The day's most useful work was a late check of ordinary
 households: it showed that "published" didn't mean usable. This retro proposes three rule changes.
 
-It covers merges after #1118, from December 23, 06:00 UTC to December 24, 04:20 UTC: #1124, #1125, #1127–#1133,
-#1138, #1139, #1142, #1143, #1146, #1148, #1150, #1156 and #1159.
+The window starts after #1118 and ends at retro start, December 24 at 03:54 UTC. Count both #1138 and #1139
+despite their shared merge commit `43c763f3`. #1158 merged at 04:14:10 UTC and belongs to part 7.
 
 ## Dispatch and approval
 
-A is Codex `gpt-6.3-astra`, O is `claude-opus-5-6` and N is `gemini-4-neon`. M, H and X mean medium, high and xhigh.
-Codex totals come from the CLI logs. Opus totals are the harness's count for each job. An asterisk marks a minimum
-because some job logs weren't recounted.
+A = `gpt-6.3-astra`, O = `claude-opus-5-6`, N = `gemini-4-neon`. L/M/H/X = low/medium/high/xhigh.
+Each comma separates rounds in the review column. A plus joins paired reviewers. *Ruling* means the orchestrator
+approved after the last review. A dash means no fix. ? means unknown, including unrecorded time lost.
 
-| Issue / PR | Coder | Last review rounds → fixes | Codex tokens | Opus tokens | Result |
-| --- | --- | --- | ---: | ---: | --- |
-| #1113 / #1127 | A X | A H + O H → A H fix | 760,141* | — | Merged, replaced #1120 |
-| #928 / #1128 | O | A H → A H, a new $45 error removed | 339,239* | 268,000* | Merged, DC not published |
-| #664 / #1129 | O X | A H → A fix, a new $35 error removed | 252,016* | — | Merged |
-| #794 / #1130 | O | A H ×3 → O H, A H, A M → A M | 670,402* | 369,000* | Merged, Wisconsin |
-| #918 / #1148 | O M | A H → A M → A M | 272,186 | 154,000* | Merged, Ohio |
-| #936, #939 / #1150 | N M | A M → A M | 60,505 | — | Merged |
-| #1153 / #1159 | A M | A M | 183,394 | — | Merged, New Mexico |
-| #664 / #1156 | O M | A H → A M → A M | 245,215 | 248,902 | Merged, Ohio default |
-| #732 / #1149 | A M | A H | 337,012 | — | Parked |
-| #1154 / #1158 | O M | A H → A H → A H → A M → A M | 540,139 | 283,129 | Approved, merging |
-| #1155 / #1160 | A H, second pass A H | A H → A H → A H | 819,860* | — | Last fix running |
-| #1151 / #1161 | A H after a rule study | A H + O H | 959,099* | 293,406 | Fix running |
+The PR bodies and verdicts give the work and reviews. Local session 41e29509's handoff and retro draft supply
+dispatches, interruptions and estimates. The local `quota-router jobs --json` entries lack PR IDs and token totals.
+The seven Neon jobs in the window were all Simple. Other classes appear only where explicitly recorded.
+Post-merge defects are unknown unless noted. Token figures below are partial local counts (k ≈ thousand).
+The original retro's CLI and harness totals are unverified and may span jobs. For #1148 the original 154k
+Opus attribution is unknown and excluded.
 
-#1124, #1125, #1131–#1133, #1138, #1139, #1142, #1143 and #1146 also merged. Their full totals weren't recounted.
+| Issue / merged PR | Class | Coder | Reviews | Fixes in order | Tokens by model | Time lost |
+| --- | --- | --- | --- | --- | --- | --- |
+| #794 / #1124 | ? | O H | A H + O H, A M + O M | O M corrected WI maximum from $398 to $436 | ? | ~2h15 quota pause |
+| #906 / #1125 | Complex | O H | A H + O H, A H + O H, A M | O H and A H corrected launch evidence and defaulted hours, A M corrected manifest | ? | Same ~2h15 pause |
+| #1113 / #1127 | Complex | A X | A H + O H, A H | A H fixed ME spouse repayment and link handling after #1120 split | A 760,141 | ? |
+| #928 / #1128 | Normal engine | O H, A H | A H + O H, A H, A H + O H, *ruling* | A H rent gaps, A X joint range rebuild after $45 error, A H assistance default. DC withheld | A 339,239 / O 268k | ? |
+| #664 / #1129 | Complex | O X, A H | A H + O H, A H, A M | A H fixed zero-range withholding, A M reverted $35 filed medical regression | A 252,016 | Ownership delay ? |
+| #794 / #1130 | ? | A H | A H + O H, A H, A H, A H, A M | A H Schedule I and clearing, O H AMT exemption, A H rounding and range, A M digest | A 670,402 / O 369k | ? |
+| #776, #1104 / #1131 | Simple | N M | A M | — | N ~186k / A ~40k | ? |
+| #918 / #1132 | ? | O H | A H, A H | O M strengthened Ohio comparisons and citations, A M refreshed evidence pins | ? | Cancelled CI, duration ? |
+| #967, #973 / #1133 | Simple | N M | A M | — | N ~364k | ? |
+| #971, #962 / #1138 | Simple | N M | A M, A M | N M labelled the missing Roth result as a known defect | N ~237k | ? |
+| #1113 / #1139 | Simple | N M | A M | — | ? | ? |
+| #989 / #1142 | ? | O M | A H, A H, A M, *ruling* | A H withheld uncertain returns, A M separated workers' pay, A L added tests | ? | ? |
+| #1141 / #1143 | ? | A H | A H, A H | A H combined two unknowns ($16) and removed a gap after #1129 left a base $35 error | ? | ? |
+| #1140 / #1146 | ? | O M | A H, A H, *ruling* | A H fixed LA reimbursement checks. Deferred $12 and $14 gaps | ? | ? |
+| #918 / #1148 | ? | A M | A H, A M | A M added the shared refund comparison | A 272,186 | Waited for WI, duration ? |
+| #935, #936, #939 / #1150 | Simple | N M | A M, *ruling* | A M corrected UT and MT citations | A 60,505 | Pin delay ? |
+| #664 / #1156 | Normal engine | O M | A H, A M | A M fixed disclosure and tests for Ohio's default | A 245,215 / O 248,902 | ? |
+| #1153 / #1159 | Normal engine | A M | A M | — | A 183,394 | ? |
+
+| Issue / open PR | Class | Coder | Reviews | Fixes and status at cutoff | Tokens by model | Time lost |
+| --- | --- | --- | --- | --- | --- | --- |
+| #732 / #1149 | Data | A M | A H | Parked pending NH ratios | A 337,012 | ? |
+| #1154 / #1158 | Normal engine | O M | A H, A H, A M | A H corrected forgiveness, A M corrected funding range. Approved | A 540,139 / O 283,129 | ? |
+| #1155 / #1160 | Normal engine | A H | A H, A H, A M | A H corrected NYC credit and combined range, A M fixed filed path. Approved 03:52:57 UTC | A 819,860 | ? |
+| #1151 / #1161 | Complex | A H | A H + O H | A H fixing stale checks | A 959,099 / O 293,406 | ? |
 
 ## What happened
 
-- **Ordinary households got no total.** Four plain working-age households were tried in each jurisdiction with page
-  entries only. 37 of 204 stopped, across 12 states, because a rare question was blank. A wider sweep stopped 159 of
-  600 in 27 states. All 30 launch profiles passed in those states because the fixtures supply the answers. Iowa and
-  Utah had no control for theirs (#1153).
-- **The same check found real errors on `main`.** About 3,900 households in 12 states gave four: state payments netted
-  against refundable credits in 27 states, up to about $980 in sampled cases (#1151); no New York City tax for retirees
-  (#1155); Pennsylvania care benefits (#1154); and a New Jersey exemption (#1152).
-- **One first figure was wrong.** Pennsylvania was reported to the user as $234. A 2023 law made it $26. The review
-  then found a separate $1,089 error in tax forgiveness.
-- **Much review effort went to inputs nobody can enter.** The dependent flag and filed return lines have no control on
-  the page, yet they drove four versions for #989, three for #782, and #984, #1140 and #1144.
-- **Relaxing a safe gap kept adding wrong totals.** Optional fixes added $45 on #1128 and $35 on #1129. #1126 exposed a
-  $1,576 error that the old gap had hidden, and was closed.
-- **A known limit was ignored.** The New Hampshire analysis said no source bounded the 2026 ratios within $15. The
-  towns were collected anyway, then parked after 337,012 tokens.
-- **Claude quota ran out twice early.** One window reached 99% two hours before its reset. Two jobs re-sent their
-  whole context 16 times after waiting on tests, about 30% of the window.
+- **Ordinary households got no total.** [#1153](https://github.com/yuorme/tax-visualizer/issues/1153) recorded
+  37 of 204 across 12 states at `5cb4210e`. A wider sweep excluding Ohio found 159 of 600 in 27 states.
+  The 30 launch profiles supplied answers visitors could leave blank. Iowa and Utah lacked controls for theirs.
+- **Two local sweeps covered 12 states.** The household count (previously reported as about 3,900) is unverified.
+  They found state payments netted against refundable credits (#1151, later traced to 27 states, up to about
+  $980 sampled), missing NYC retiree tax (#1155), Pennsylvania care benefits (#1154) and a NJ exemption (#1152).
+- **Pennsylvania's reported $234 became $26 under the 2023 law.** Review of #1158 separately found $1,088.54
+  too little tax, including $982 forgiveness and a $106.54 Philadelphia refund.
+- **Hidden inputs drove repeat work.** For #989 the two trials (#1135 and #1137) preceded #1142's statute-based
+  rebuild (`26a415fc`) and its replacement of estimates with withholding (`a2ede94f`). The dependent flag
+  also affected #1144. Filed-line probes still caught a possible $1,576 missed refund on #1146 for #1140.
+- **Removing gaps exposed errors.** #1128 round one called the zero-spread gap blocking. The fix introduced a
+  $45 error. An optional change on #1129 added $35. A $1,576 example put #1126 on hold. Its closure cited
+  80 newly completed returns wrong by more than $15, up to $1,350.
+- **New Hampshire was parked.** The analysis had already found no source bounding 2026 town ratios within $15.
+- **Local quota estimates.** The handoff records a pause from about 00:50 to 03:05 PST, a cutoff during #1126 review
+  at 12:26 until the 13:00 reset, and 99% usage at 15:54 before the 18:00 reset. The local draft estimates
+  that two jobs resending context 16 times used about 30% of that window. That attribution is unverified.
 
 ## Required CI
 
-The median from first job to `check` was 16m01s, against 11m50s in part 5. The slowest was 51m50s (#1133). The
-delay was queueing: no single job passed 9m56s (`e2e-features-8` on #1150). GitHub gives this repository 20 job slots,
-and one full run uses them all. Merging one PR at a time brought #1130 to 10m18s and #1148 to 11m05s. #946 tracks it.
+Across the 18 final heads, median time from first job start through `check` was 16m01s, up 4m11s from part 5's
+11m50s. The slowest job by median was `node-tests-2` at 7m29s. Queueing stretched #1133 to 51m50s. The longest
+individual job was `e2e-features-8` on #1150 at 9m56s. With serial merges, #1130 took 10m18s and #1148 took
+11m05s. #946 tracks the delays.
 
 ## Process changes
 
-1. **Before launch, a US finding blocks only if a visitor can reach it.** Reach means page controls or a link the page
-   makes. Other findings go in one issue tied to the form question that would expose them. This replaces "blocks even
-   before the UI exposes the input" and the filed-lines path for US pull requests. Four versions of #989 are the cost.
-2. **Keep a safe gap, and put only blockers in a fix round.** An unneeded gap no longer blocks unless a launch profile
-   or a plain household needs the total. This replaces the rule that every unneeded gap blocks. Three of three
-   relaxations above added or exposed a wrong total.
-3. **Check plain households before publishing a state.** Use page entries only, with no fixture answers. This extends
-   the existing reach check. 37 of 204 is the baseline.
+1. Until #640, apply [US-only reachability](../agents/us-engine.md#pre-launch-us-until-640) only to incorrect
+   results and gaps. Track hidden cases once before exposure. Keep filed probes and all evidence, source, test
+   and script requirements. #989 took four versions, but #1140 shows why probes matter.
+2. Replace step 7's suppressed-result rule for those PRs. At a combined spread of at most $15, assume and disclose
+   the common case for launch profiles and the four households in rule 3. Elsewhere an existing linked gap may
+   remain. Limit US-only fix rounds to blockers given the $45 and $35 regressions.
+3. Before publication, run [the four #1153 households](../agents/us-engine.md#editor-inputs) with optional
+   answers blank. The baseline missed 37 totals in 204 runs.

@@ -63,26 +63,22 @@ Reading results:
 - Read the final report only, not logs, transcripts or the diff. Summarise the evidence it gives; rerun a check or
   open a file only when the report has a gap or contradicts itself.
 - Plan `fixer-simple` for small or one-area fixes and `fixer` for multi-file or tricky fixes. Both prefer Astra.
-  Resolve open ownership requests before each fix round and re-review, then send the verdict and branch to the
-  fixer. Use a fresh session for mechanical fixes. For other fixes, reuse an Astra author session only if the plan
-  selects Astra and it used at most 300k tokens.
-- Scope re-reviews to the fix delta and what it touches. File new test gaps elsewhere as follow-ups unless they
-  hide a wrong value. Keep fix rounds on the PR's validation path. Defer or drop unrelated nits on Markdown PRs.
-  The round-1 fix brief has the author merge `origin/<base>` (if behind) as its own commit first, so round 2 first
-  checks base changes since the last reviewed head touching relied-on files, inputs or outputs (plus conflict
-  resolutions), then diffs from that merge commit when present (else the last reviewed head).
-- **Pre-launch US (until #640).** For [US pull requests](reviewer.md#pre-launch-us-until-640), merge once no
-  blocking finding remains. Before closing or downgrading an issue for size, verify reachable inputs, missing
-  UI facts and combined annual impact in code. File should-fix findings in one follow-up issue per pull request and
-  jurisdiction, and assign it to a milestone. File the verdict's minor findings above $2 in one issue per pull
-  request, in milestone "19 · Minor Errors (backlog)" with the `backlog` label. Limit each pull request to two
-  review rounds. If a wrong value above $15 remains after round two, have it fixed and verify the delta.
-- Fix rounds carry blockers only. File other findings.
-- If a fix adds a blocking wrong result that `main` doesn't have, or a second fix fails on the same field, stop fixing
-  that PR. Rebuild the sound part on `main` in a smaller PR, or get a written design first
-  ([M12](../retros/milestone-12-part-5.md)).
-- For orchestrator delta checks and test runs, plan the `checker` role (Astra low, Sol medium, Gemini Helium
-  medium). Never use Claude Haiku. Have the checker replay the findings and report results. You decide approval.
+  Resolve ownership before fixes and re-reviews. Send the fixer the verdict and branch. Mechanical fixes start
+  fresh. Otherwise reuse an Astra author only if planned for Astra and the session used at most 300k tokens.
+- Re-review only the fix and what it touches. File new test gaps separately unless they hide a wrong value.
+  Keep the PR's validation path. Defer or drop unrelated Markdown nits. In the first fix brief require a separate
+  merge of `origin/<base>` first if behind. In round two check conflict resolutions and intervening base changes to
+  relied-on files, inputs or outputs, then diff from that merge or, without one, the last reviewed head.
+- **Pre-launch US (until #640).** For [US-only PRs](reviewer.md#pre-launch-us-until-640), include only blockers
+  in fix rounds. Merge when none remain. Before closing or downgrading for size, verify reachable inputs, missing
+  UI facts and combined annual impact in code. Track unreachable results and gaps once per missing input or filed
+  path, outside these lists. Group other should-fixes by PR and jurisdiction in one issue with a milestone.
+  File other minors above $2 once per PR in "19 · Minor Errors (backlog)" with the `backlog` label. Limit review to two
+  rounds. If a wrong value above $15 remains after round two, have it fixed and verify the delta.
+- Stop fixing if a fix adds a blocking wrong result absent on `main` or a second fix fails on the same field.
+  Rebuild the sound part as a smaller PR on `main` or get a [written design](../retros/milestone-12-part-5.md) first.
+- Plan `checker` (Astra low, Sol medium, Gemini Helium medium, never Claude Haiku) for delta checks and tests.
+  Have it replay findings and report results. You decide approval.
 - Watch fix-round CI using `gh run watch <id> --exit-status` with `timeout` in background. Send failures to the coder.
 - Log repo, issue, PR when open, job ID, agent/provider, role, model, effort, round and per-job tokens without
   cache reads ([resumes](dispatch.md)). Log each merge, split or decision in the retro draft and dispatch log.
