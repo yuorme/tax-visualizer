@@ -1,13 +1,14 @@
-import type { ChildProcess } from "node:child_process";
+import { type ChildProcess, execFile } from "node:child_process";
 import { channel } from "node:diagnostics_channel";
 import { globSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { availableParallelism } from "node:os";
+import { availableParallelism, tmpdir } from "node:os";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 import type { Readable } from "node:stream";
 import { finished } from "node:stream/promises";
 import { run } from "node:test";
 import { spec } from "node:test/reporters";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import { type BuildResult, buildSync } from "esbuild";
 
 // CI runs one job per name; .github/workflows/ci.yml and the `check` job's needs must list the same names.
@@ -199,12 +200,45 @@ export async function measureTimings(
   }
 }
 
+// Parsing the US year takes every test process longer than most of the tests that use it. Load it once with the real
+// loader, in a separate process that hands its memory back, and give this run's tests a private snapshot with the
+// digest that `scripts/us/test-fixtures/year-snapshot.ts` checks. Without a snapshot, they load the files themselves.
+async function shareUsYear(files: readonly string[]) {
+  delete process.env.US_YEAR_SNAPSHOT;
+  if (!files.some(file => file.startsWith("tests/us/"))) return;
+  const folder = mkdtempSync(join(tmpdir(), "tax-us-year-"));
+  const load = promisify(execFile)(process.execPath, [
+    fileURLToPath(new URL("./us/test-fixtures/year-snapshot.ts", import.meta.url)),
+    join(folder, "year.v8"),
+  ]);
+  const cleanUp = () => {
+    load.child.kill();
+    rmSync(folder, { recursive: true, force: true });
+  };
+  process.once("exit", cleanUp);
+  for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"] as const) {
+    process.once(signal, () => {
+      cleanUp();
+      process.kill(process.pid, signal);
+    });
+  }
+  const start = performance.now();
+  try {
+    process.env.US_YEAR_SNAPSHOT = (await load).stdout;
+    console.log(`Loaded the US test data in ${((performance.now() - start) / 1000).toFixed(1)}s`);
+  } catch (error) {
+    console.warn("Could not share the US test data. Each test file loads it.", error);
+  }
+}
+
 if (import.meta.main) {
   const [name, scope = "shared", ...extra] = process.argv.slice(2);
   if (name === "timings" && process.argv.length === 3) {
     // Measure the repository's tests wherever this runs from, since the timings file sits beside this script.
     const root = fileURLToPath(new URL("..", import.meta.url));
-    await measureTimings(discoverTests(root), { cwd: root });
+    const files = discoverTests(root);
+    await shareUsYear(files);
+    await measureTimings(files, { cwd: root });
     process.exit();
   }
   if ((name !== "all" && !shardNames.includes(name)) || extra.length) {
@@ -234,6 +268,7 @@ if (import.meta.main) {
       });
     });
   }
+  await shareUsYear(files);
   const stream = run({ files, execArgv: ["--import", "tsx"], concurrency: true });
   stream.on("test:summary", summary => {
     if (!summary.file && !summary.success) process.exitCode = 1;
