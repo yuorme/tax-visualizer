@@ -70,7 +70,7 @@
       "philadelphia": 114.88860593334915,
       "refund": 68.77921292912049,
       "correction": 0,
-      "withheld": false
+      "withheld": true
     },
     {
       "wages": [20501],
@@ -123,8 +123,101 @@
       "withheld": false
     }
   ],
+  "funding": [
+    {
+      "wages": 10000,
+      "excluded": 6250,
+      "single": false,
+      "owner": false,
+      "senior": false,
+      "premium": 0,
+      "expenses": 0,
+      "withheld": true
+    },
+    {
+      "wages": 8750,
+      "excluded": 7500,
+      "single": false,
+      "owner": false,
+      "senior": false,
+      "premium": 0,
+      "expenses": 0,
+      "withheld": true
+    },
+    {
+      "wages": 8595,
+      "excluded": 7499,
+      "single": false,
+      "owner": false,
+      "senior": true,
+      "premium": 0,
+      "expenses": 4000,
+      "withheld": true
+    },
+    {
+      "wages": 8750,
+      "excluded": 7500,
+      "single": true,
+      "owner": false,
+      "senior": true,
+      "premium": 0,
+      "expenses": 4000,
+      "withheld": true
+    },
+    {
+      "wages": 8639,
+      "excluded": 7500,
+      "single": false,
+      "owner": true,
+      "senior": false,
+      "premium": 1149,
+      "expenses": 4000,
+      "withheld": true
+    },
+    {
+      "wages": 8749,
+      "excluded": 7500,
+      "single": false,
+      "owner": true,
+      "senior": false,
+      "premium": 0,
+      "expenses": 4000,
+      "withheld": true
+    },
+    {
+      "wages": 8749,
+      "excluded": 7500,
+      "single": true,
+      "owner": true,
+      "senior": false,
+      "premium": 0,
+      "expenses": 4000,
+      "withheld": true
+    },
+    {
+      "wages": 18250,
+      "excluded": 6250,
+      "single": false,
+      "owner": false,
+      "senior": false,
+      "premium": 0,
+      "expenses": 0,
+      "withheld": true
+    },
+    {
+      "wages": 18251,
+      "excluded": 6250,
+      "single": false,
+      "owner": false,
+      "senior": false,
+      "premium": 0,
+      "expenses": 0,
+      "withheld": false
+    }
+  ],
   "refundOnly": [
-    { "excluded": 5561, "refund": 63.5492955224709, "withheld": false },
+    { "excluded": 1, "refund": 48.5527298798862, "withheld": true },
+    { "excluded": 5561, "refund": 63.5492955224709, "withheld": true },
     { "excluded": 5562, "refund": 63.55199274650733, "withheld": true }
   ]
 }

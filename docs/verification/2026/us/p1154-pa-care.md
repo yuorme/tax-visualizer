@@ -58,8 +58,9 @@ $2,250 above the cap. Round PA tax at 3.07% of taxable pay, then round the award
   At $22,750 the $698 tax earns $70 and the petition still refunds $74.85. At $22,751 both awards vanish.
   At $27,750 only the employer reimbursement case can receive relief. At $27,751 neither can.
 
-The [goldens](../../../../tests/us/p1154/golden.json) use the fractions above before cent rounding. The only
-previous expectation corrected is this branch's $24,000 petition. No locked main case changed.
+The [goldens](../../../../tests/us/p1154/golden.json) use the fractions above before cent rounding. The $24,000
+petition correction changes the refund on this branch. The funding ruling also changes two prior display
+expectations at $20,500 plus $5,000 and $18,000 plus $5,561. No locked main case changed.
 These signed annual totals use the review's renters, children aged two and four, $4,000 and $3,000 net care,
 and zero premiums, retirement contributions, spending, miles and rent. The employee column isolates the rule
 correction before applying the funding check.
@@ -78,14 +79,29 @@ At $24,000 with zero or blank exclusion the total remains −$10,846.23.
 
 The page does not ask who paid ([#1154](https://github.com/yuorme/tax-visualizer/issues/1154)). Compare two
 outcomes for the same wages and federal exclusion. An employee contribution enters SP income and petition pay.
-An employer reimbursement of actual expenses enters neither. Net the two spouses' forgiveness and the city
-refund together in each case. Withhold the PA total and ranking if the absolute difference exceeds $15.
-An entered city rate has no modeled petition. At $18,000 both outcomes give full SP. The extra refund alone
-is $14.999263 for $5,561 of contributions and $15.001960 for $5,562. Only the latter withholds.
+An employer reimbursement of actual expenses enters neither. Sum the spouses' forgiveness and count the petition once.
+Withhold the PA total and ranking whenever either award differs by any amount. An entered city rate has no
+modeled petition. At $18,000 with two children both outcomes give full SP. Even $1 of contributions changes
+the weighted refund by about $0.002697, so the page withholds.
 
-The separate direct withholding and unemployment charges retain the visible employee assumption pending owner
-approval. If the benefit instead qualifies for exemption from both, the direct statewide overstatement is at
-most $26.03 at $5,000 or $39.04 at $7,500, before refunds and federal deductions.
+### Round 2 funding examples
+
+For an unmarried parent with one child the full SP ceiling is $6,500 + $9,500 = $16,000. At $10,000 of
+wages and $6,250 of excluded care, employer funding gives $307 of forgiveness and employee funding gives
+round($307 × 90%) = $276. Both qualify for the petition. The extra refund is $6,250 × (1,574,281 / 13,059,432)
+× (3.7374795% − 1.5%) = $16.85765. The old net comparison saw only $14.14. Adding direct charges of
+$32.53397 gives $46.68, moving the signed total from −$3,975.42 to −$3,928.74. The page now withholds.
+
+The five sweep cases also move from full to 90% forgiveness. At $8,595 plus $7,499 the rounded $264
+tax loses $26. At $8,749 or $8,750 plus $7,500 the rounded $269 loses $27, including both filing statuses
+at $8,749. At $8,639 plus $7,500 the $1,149 premium reduces taxable pay to $7,490 and returns to SP income.
+The $230 tax loses $23. All five gain petition pay equal to the contribution. The $8,750 head of household
+also withholds. At $18,250 the employer case still qualifies for 10% and the employee case gets nothing.
+At $18,251 both awards are zero under either funding source, so the page shows the employee assumption.
+
+The owner approved the visible employee assumption for direct withholding and unemployment charges.
+For valid 2026 exclusions, exemption from both changes direct charges by at most $26.03 at $5,000 or
+$39.04 at $7,500, before federal deductions. This bound does not cover entries above the federal limit.
 
 An entered effective city rate uses entered wages as the denominator. Copying Philadelphia's statutory rate
 without adjustment omits $186.87 at $5,000 or $280.31 at $7,500.

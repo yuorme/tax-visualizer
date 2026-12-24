@@ -1,4 +1,3 @@
-import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
 import { federallyClaimable } from "../../../../../contracts/household.ts";
 import type { WorkerWageBases } from "../../../../../contracts/stages.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
@@ -126,19 +125,19 @@ function paAward(env: CreditEnvironment, params: Fields, dependents: number) {
   const others = env.selectedUnits?.filter(unit => unit.base.unitId !== input.base.unitId) ?? [];
   function relief(setAside: number) {
     const amount = paForgiveness(input, params, dependents, setAside);
-    let total = amount;
+    let forgiveness = amount;
     for (const { base, schedule } of others)
-      total += paForgiveness({ ...input, base, schedule }, params, dependents, setAside);
+      forgiveness += paForgiveness({ ...input, base, schedule }, params, dependents, setAside);
     if (city.status === "available" && city.origin === "Default") {
       const { refund, refundGap } = paPhiladelphia(input, setAside);
       if (refundGap) throw new CoverageError(refundGap.path, refundGap.reason);
-      total = decimalSum(total, refund);
+      return { amount, forgiveness, refund };
     }
-    return { amount, total };
+    return { amount, forgiveness, refund: 0 };
   }
   const employee = relief(care);
   const employer = relief(0);
-  if (Math.abs(decimalSum(employee.total, -employer.total)) > materiality.annualTaxUsd)
+  if (employee.forgiveness !== employer.forgiveness || employee.refund !== employer.refund)
     throw new CoverageError(
       "excludedDependentCareBenefits",
       "Pennsylvania tax forgiveness or the Philadelphia Wage Tax refund depends on who paid for dependent care. The calculator cannot distinguish payroll deductions from employer payments (#1154).",

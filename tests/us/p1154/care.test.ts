@@ -188,12 +188,12 @@ test("PA filed exclusion overrides a stale claim in either direction, including 
   }
 });
 
-test("PA withholds above $15, keeping the exact $15 award difference at an entered city rate", () => {
+test("PA withholds even a dollar of lost forgiveness at an entered city rate", () => {
   const calculate = createStateCreditCalculator({ federalData: year.federal });
-  for (const tax of [15, 16]) {
+  for (const tax of [1, 15, 16]) {
     const result = calculate(filed([24000], tax, 5000));
-    assert.equal(result.status, tax === 15 ? "complete" : "incomplete");
-    if (result.status === "complete") assert.equal(result.value.netIncomeTax, tax);
+    assert.equal(result.status, "incomplete");
+    assert.equal(result.gaps[0].path, "excludedDependentCareBenefits");
   }
 });
 
@@ -211,16 +211,16 @@ test("PA combines both spouses before testing the funding difference", () => {
   }
 });
 
-test("PA nets the larger petition against lost forgiveness before applying the limit", () => {
+test("PA withholds when a larger petition offsets lost forgiveness", () => {
   // A $28 filed liability loses $25 at the last 10% step. The extra $13.49 refund offsets part of it.
   const x = filed([22750], 28, 5000);
   x.jurisdictionInputs.cityEffectivePercentOfGross = paResult(
     family([20500], 5000),
-    false,
+    true,
   ).inputs.cityEffectivePercentOfGross;
   const result = createStateCreditCalculator()(x);
-  assert.equal(result.status, "complete");
-  assert.equal(result.value.netIncomeTax, 25);
+  assert.equal(result.status, "incomplete");
+  assert.equal(result.gaps[0].path, "excludedDependentCareBenefits");
 });
 
 test("PA never refunds a dependent spouse's care withholding to the other worker", () => {
@@ -242,3 +242,29 @@ test("PA entered city rate stays a percentage of entered wages", () => {
   near(p.tax("city-income"), 700, "1% of $70,000, excluding the benefit as Act 32 does");
   near(p.tax("pa-employee-unemployment"), 52.5, "unemployment still counts it");
 });
+
+for (const row of golden.funding) {
+  const status = row.single ? "single" : "head-of-household";
+  test(`PA funding review: ${status}, $${row.wages} plus $${row.excluded}`, () => {
+    const s = scenario({ wages: [row.wages], ages: [2], excluded: row.excluded });
+    s.filingUnit.filingStatus = status;
+    s.filingUnit.adults[0].annualHealthPremium = row.premium;
+    assert.ok(s.filingUnit.dependentCare);
+    s.filingUnit.dependentCare.persons[0].netExpenses = row.expenses;
+    if (row.owner) {
+      s.tenure = "owner";
+      s.homeOverrides = { home: "US-PA", year: 2026, annualPropertyBill: 6000 };
+    } else s.household.monthlyQualifyingRent = row.senior ? 1200 : 0;
+    if (row.senior) {
+      s.filingUnit.adults[0].age = 67;
+      Object.assign(s.pa1000 ?? {}, { householdIncomeLine13: row.wages, landlordPaidTaxOrPilt: true });
+    }
+    const bar = paResult(s, row.withheld);
+    const refund =
+      row.wages + row.excluded <= 18250
+        ? (row.wages + row.excluded) * (1574281 / 13059432) * ((0.0374 * 181 + 0.03735 * 184) / 365 - 0.015)
+        : 0;
+    near(-(bar.tax.lines.find(l => l.id === "pa-philadelphia-wage-refund")?.amount ?? 0), refund, "employee petition");
+    if (!row.withheld) assert.match(JSON.stringify(bar.tax.lines), /assumed set aside from pay/);
+  });
+}
