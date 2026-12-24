@@ -36,6 +36,76 @@ incomeTax:
           disability-age-under: { status: available, value: 65, unit: years, evidence: *ny-pension }
           disability-phaseout: { status: available, value: 15000, unit: USD/year, evidence: &ny-disability { sources: [p858-ny-it221], vintage: "2026 IT-221 lines 2 and 8", basis: published, estimated: false } }
           disability-weekly: { status: available, value: 100, unit: USD/week, evidence: *ny-disability }
+          ny-resident-local-v1:
+            fields:
+              yonkers: { status: available, value: 0.1675, unit: fraction, evidence: &ny-local { sources: [p4-ne-ny-estimated-2026, p858-ny-it201i], vintage: "2026 IT-2105-I pp. 8-10 and IT-201-I lines 47, 55, 69 and 69a", basis: published, estimated: false } }
+              fixed-through: { status: available, value: 250000, unit: USD/year, evidence: *ny-local }
+              reduction-through: { status: available, value: 500000, unit: USD/year, evidence: *ny-local }
+              first-reduction: { status: available, value: 0.00171, unit: fraction, evidence: *ny-local }
+              excess-reduction: { status: available, value: 0.00228, unit: fraction, evidence: *ny-local }
+              single:
+                fields:
+                  fixed: { status: available, value: 63, unit: USD/year, evidence: *ny-local }
+                  reduction-base: { status: available, value: 21, unit: USD/year, evidence: *ny-local }
+                  brackets:
+                    - fields:
+                        from: { status: available, value: 0, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 0, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03078, unit: fraction, evidence: *ny-local }
+                    - fields:
+                        from: { status: available, value: 12000, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 369, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03762, unit: fraction, evidence: *ny-local }
+                    - fields:
+                        from: { status: available, value: 25000, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 858, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03819, unit: fraction, evidence: *ny-local }
+                    - fields:
+                        from: { status: available, value: 50000, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 1813, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03876, unit: fraction, evidence: *ny-local }
+              married-filing-jointly:
+                fields:
+                  fixed: { status: available, value: 125, unit: USD/year, evidence: *ny-local }
+                  reduction-base: { status: available, value: 37, unit: USD/year, evidence: *ny-local }
+                  brackets:
+                    - fields:
+                        from: { status: available, value: 0, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 0, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03078, unit: fraction, evidence: *ny-local }
+                    - fields:
+                        from: { status: available, value: 21600, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 665, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03762, unit: fraction, evidence: *ny-local }
+                    - fields:
+                        from: { status: available, value: 45000, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 1545, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03819, unit: fraction, evidence: *ny-local }
+                    - fields:
+                        from: { status: available, value: 90000, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 3264, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03876, unit: fraction, evidence: *ny-local }
+              head-of-household:
+                fields:
+                  fixed: { status: available, value: 63, unit: USD/year, evidence: *ny-local }
+                  reduction-base: { status: available, value: 25, unit: USD/year, evidence: *ny-local }
+                  brackets:
+                    - fields:
+                        from: { status: available, value: 0, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 0, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03078, unit: fraction, evidence: *ny-local }
+                    - fields:
+                        from: { status: available, value: 14400, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 443, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03762, unit: fraction, evidence: *ny-local }
+                    - fields:
+                        from: { status: available, value: 30000, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 1030, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03819, unit: fraction, evidence: *ny-local }
+                    - fields:
+                        from: { status: available, value: 60000, unit: USD/year, evidence: *ny-local }
+                        base-tax: { status: available, value: 2176, unit: USD/year, evidence: *ny-local }
+                        rate: { status: available, value: 0.03876, unit: fraction, evidence: *ny-local }
           wage-conformity-source: p4-ne-ny-wage-exclusions
           standard-single:
             status: available
