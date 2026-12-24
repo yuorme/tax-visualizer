@@ -113,7 +113,7 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
       ? `${miCity.effectivePercentOfGross !== undefined ? ` at ${quantity.format(miCity.effectivePercentOfGross)}%` : ""} · City returns`
       : ct40
         ? " · CT-40"
-        : !serviceFee && input.status === "available" && input.unit === "percent"
+        : !serviceFee && !line.householdLocal && input.status === "available" && input.unit === "percent"
           ? ` at ${id === "city-income" && input.origin === "User-entered" ? input.value : quantity.format(input.value)}%`
           : "";
     const origin = input.status === "available" ? ` · ${input.origin}` : "";
@@ -133,7 +133,9 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
         : undefined;
     const calculation = split
       ? `${split}. City returns use exemptions left after wages. The extra tax on retirement is weighted by residents, including untaxed areas.`
-      : (miCity?.evidence.derivation ?? advance);
+      : line.householdLocal && line.amount !== undefined
+        ? line.assumption
+        : (miCity?.evidence.derivation ?? advance);
     lines.append(
       termWithSource(
         serviceFee ? "Municipal service fee" : label,

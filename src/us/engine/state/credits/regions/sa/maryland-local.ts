@@ -69,6 +69,18 @@ function statewideLocalTaxes(input: CreditInput, federalData: FederalData, state
   const { data, jurisdictionInputs: facts } = input;
   const county = defaultLocal(facts.countyEffectivePercentOfGross);
   const city = defaultLocal(facts.cityEffectivePercentOfGross);
+  const explanation =
+    "We estimate local tax from your Maryland taxable income and local credits, weighted by where Maryland residents live.";
+  const localAssumptions = {
+    ...(county && { "county-income": explanation }),
+    ...(city && { "city-income": explanation }),
+  };
+  if (input.base.returnLines.belowFilingThreshold)
+    return {
+      ...state,
+      ...((county || city) && { localAssumptions }),
+      returnLines: { ...state.returnLines, countyIncomeTax: 0, cityIncomeTax: 0 },
+    };
   if (!county && !city) return state; // Keep the two entered amounts on the gross-wage ledger.
   const { bill, areas } = marylandLocalBill(input, federalData, state);
   const population = data.localIncome.status === "available" ? data.localIncome.population : undefined;
@@ -90,16 +102,7 @@ function statewideLocalTaxes(input: CreditInput, federalData: FederalData, state
       countyIncomeTax: county ? weighted.county / total : entered.county,
       cityIncomeTax: city ? weighted.city / total : entered.city,
     },
-    localAssumptions: {
-      ...(county && {
-        "county-income":
-          "The percentage is a benchmark. We calculate each county’s tax on your Maryland taxable income, subtract local credits and weight the result by its share of Maryland residents.",
-      }),
-      ...(city && {
-        "city-income":
-          "The percentage is a benchmark. We calculate Baltimore City’s tax on your Maryland taxable income, subtract local credits and weight the result by its share of Maryland residents.",
-      }),
-    },
+    localAssumptions,
   };
 }
 
@@ -117,10 +120,10 @@ export function marylandLocalTaxes(
 ): StateIncomeTax {
   const locality = input.jurisdictionInputs.marylandLocality;
   const below = input.base.returnLines.belowFilingThreshold;
-  if (!below && !locality) return statewideLocalTaxes(input, federalData, state);
+  if (!locality) return statewideLocalTaxes(input, federalData, state);
 
   const returnLines = { ...state.returnLines, countyIncomeTax: 0, cityIncomeTax: 0 };
-  if (!below && locality) {
+  if (!below) {
     const net = marylandLocalBill(input, federalData, state).bill(locality);
     if (locality === "baltimore-city") returnLines.cityIncomeTax = net;
     else returnLines.countyIncomeTax = net;

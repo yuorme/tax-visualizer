@@ -832,9 +832,9 @@ export function fieldsFor(
       const localHelp = [
         "Divide annual local tax by household gross wages and multiply by 100. For a levy on state tax or taxable income, first calculate its dollar amount.",
         estimate?.basicLocalRate?.status === "available" &&
-          `Basic county and city rates total ${estimate.basicLocalRate.value}% of gross wages.`,
+          `In the benchmark example, county and city tax together equal ${estimate.basicLocalRate.value}% of gross wages.`,
         benchmark?.status === "available" &&
-          `The Basic benchmark uses a single worker earning ${usd(benchmark.value)} with no dependents, living and working in the same locality.`,
+          `The benchmark uses a single worker earning ${usd(benchmark.value)} with no dependents, living and working in the same locality.`,
         estimate?.aboveBenchmark.length &&
           `The following levies apply only above that benchmark — ${estimate.aboveBenchmark.join(", ")}.`,
       ]
@@ -858,6 +858,15 @@ export function fieldsFor(
           ? "Leave blank to use the municipal service fee based on covered worker-weeks. Enter a percentage of household gross wages to replace the fee."
           : localHelp,
       );
+      for (const kind of ["county", "city"]) {
+        const bill = home?.tax.lines.find(line => line.id === `${kind}-income` && line.householdLocal);
+        if (bill?.amount === undefined) continue;
+        const field = fields.find(f => f.id === `${kind}EffectivePercentOfGross`);
+        if (!field) continue;
+        field.entry = "";
+        field.effective = `Estimated tax ${usd(bill.amount)}`;
+        field.hint = `${bill.assumption} Enter a percentage of household gross wages to replace this estimate.`;
+      }
       if (useFee) {
         // Show the actual fee in Basic and as the Advanced placeholder. The
         // benchmark percentage would change the charge if entered as an override.

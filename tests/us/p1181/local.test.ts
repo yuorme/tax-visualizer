@@ -12,10 +12,16 @@ import golden from "./golden.json" with { type: "json" };
 const profiles = loadProfiles(2026).profiles;
 const cents = (n: number | undefined | null) => Number(n?.toFixed(2));
 
-function maryland(s: UsScenario) {
+function marylandBar(s: UsScenario) {
   const jurisdictions = year.jurisdictions.filter(j => j.jurisdiction === "US-MD" || j.jurisdiction === s.home);
   const result = calculateHousehold(s, { ...year, jurisdictions }).results.find(r => r.jurisdiction === "US-MD");
-  assert.ok(result?.tax.eligibleForRanking);
+  assert.ok(result);
+  return result;
+}
+
+function maryland(s: UsScenario) {
+  const result = marylandBar(s);
+  assert.ok(result.tax.eligibleForRanking);
   assert.equal(result.incomeTax.status, "complete");
   const amount = (id: string) => cents(result.tax.lines.find(line => line.id === id)?.amount);
   return {
@@ -58,6 +64,98 @@ test("Maryland comparison prices the household even at the benchmark wage and ig
   const result = maryland(s);
   assert.deepEqual(result.local, [county, city]);
   assert.equal(result.annual, annual);
+});
+
+test("Maryland wage bills retain Census and state sources even at zero below the filing floor", () => {
+  for (const wages of [30000, 1000]) {
+    const s = household("US-MD", { wages: [wages] });
+    const bar = marylandBar(s);
+    for (const id of ["county-income", "city-income"]) {
+      const line = bar.tax.lines.find(l => l.id === id);
+      assert.ok(line?.householdLocal && line.amount !== undefined);
+      assert.equal(line.amount === 0, wages === 1000);
+      const sources = line.evidence.flatMap(e => e.sources);
+      assert.ok(sources.includes("p4-sa-census-counties"));
+      assert.ok(sources.includes("p4-sa-md-return"));
+    }
+    s.homeOverrides = { home: s.home, year: 2026, countyEffectivePercentOfGross: 0 };
+    const lines = marylandBar(s).tax.lines;
+    assert.equal(lines.find(l => l.id === "county-income")?.householdLocal, undefined);
+    assert.equal(lines.find(l => l.id === "city-income")?.householdLocal, true);
+  }
+});
+
+function pensionCare(wages: number, pension: number, expenses: number) {
+  const s = household("US-MD", { status: "married-filing-jointly", wages: [wages, 0], adultAge: 60 });
+  const [earner, spouse] = s.filingUnit.adults;
+  earner.annualQualifyingPension = pension;
+  earner.mdPension = "unclassified";
+  s.filingUnit.mdPensionDisability = false;
+  s.filingUnit.dependentCare = {
+    persons: [{ personId: spouse.id, ageAtCare: 60, incapableOfSelfCare: true, netExpenses: expenses }],
+  };
+  return s;
+}
+
+function savedMaryland(s: UsScenario) {
+  const draft = readUsDraft(new URLSearchParams(usScenarioHash(s).slice(1)));
+  assert.ok(draft);
+  return marylandBar(wholeDollarScenario(draft)).tax;
+}
+
+test("Together blank pension class and care months exceed $15, while either answer restores ranking", () => {
+  const g = golden.pensionCare;
+  const s = pensionCare(g.wages, g.pension, g.expenses);
+  const unknown = savedMaryland(s);
+  assert.equal(unknown.netYearlyTax, g.bothBlank);
+  assert.equal(unknown.eligibleForRanking, false);
+  assert.deepEqual(
+    unknown.gaps.map(gap => gap.path),
+    ["income-election"],
+  );
+  assert.match(unknown.gaps[0].reason, /^annualQualifyingPension: Classify each recipient's pension/);
+  s.filingUnit.adults.reverse();
+  assert.equal(savedMaryland(s).eligibleForRanking, false);
+  s.filingUnit.adults.reverse();
+  const earner = s.filingUnit.adults[0];
+  const care = s.filingUnit.dependentCare;
+  assert.ok(care);
+  earner.mdPension = "ordinary";
+  assert.equal(maryland(s).annual, g.ordinaryOneMonth);
+  care.deemedEarningsMonths = [{ workerId: "adult-1", month: 1, reason: "incapable", actualEarnedIncome: 0 }];
+  assert.equal(maryland(s).annual, g.ordinaryOneMonth);
+  earner.mdPension = "unclassified";
+  assert.equal(maryland(s).annual, g.ordinaryOneMonth);
+  care.deemedEarningsMonths.push({ ...care.deemedEarningsMonths[0], month: 2 });
+  earner.mdPension = "military";
+  assert.equal(maryland(s).annual, g.militaryTwoMonths);
+});
+
+test("A comparison uses the Maryland range, and entered rates replace only their own component", () => {
+  const s = pensionCare(70000, 79, 266);
+  s.home = "US-TX";
+  s.homeOverrides = { home: s.home, year: 2026, countyEffectivePercentOfGross: 0, cityEffectivePercentOfGross: 0 };
+  assert.equal(savedMaryland(s).eligibleForRanking, false);
+  // With just the city entered the county still moves the combined spread above $15.
+  const partial = pensionCare(90000, 70, 268);
+  partial.homeOverrides = { home: partial.home, year: 2026, cityEffectivePercentOfGross: 0 };
+  assert.equal(savedMaryland(partial).eligibleForRanking, false);
+  // The reverse leaves only the much smaller Baltimore City contribution.
+  partial.homeOverrides = { home: partial.home, year: 2026, countyEffectivePercentOfGross: 0 };
+  assert.equal(savedMaryland(partial).eligibleForRanking, true);
+});
+
+test("The combined screen keeps equality, small ranges and two entered rates rankable", () => {
+  const atLimit = pensionCare(90047, 20, 270);
+  atLimit.homeOverrides = { home: atLimit.home, year: 2026, countyEffectivePercentOfGross: 0 };
+  assert.equal(savedMaryland(atLimit).eligibleForRanking, true);
+  assert.equal(savedMaryland(pensionCare(90000, 70, 265)).eligibleForRanking, true);
+  // At $273 both spreads include the same $3 table step. Only the conservative sum exceeds $15.
+  const entered = pensionCare(90047, 20, 273);
+  entered.homeOverrides = { home: entered.home, year: 2026, countyEffectivePercentOfGross: 0 };
+  assert.equal(savedMaryland(entered).eligibleForRanking, false);
+  entered.homeOverrides.cityEffectivePercentOfGross = 0;
+  assert.equal(savedMaryland(entered).eligibleForRanking, true);
 });
 
 test("Each entered percentage replaces just its own bill on gross wages", () => {

@@ -445,15 +445,17 @@ function calculateBar(
       ] as const) {
         const index = lines.findIndex(line => line.id === id);
         const assumption = best.stateTaxes[0].localAssumptions?.[id];
+        const rate = id === "county-income" ? inputs.countyEffectivePercentOfGross : inputs.cityEffectivePercentOfGross;
+        const evidence = assumption && "evidence" in rate ? [...stateEvidence, rate.evidence] : stateEvidence;
         lines[index] = {
           kind: "tax",
           category: "local-income",
           id,
           jurisdiction,
           amount,
-          status: stateEvidence.some(e => e.estimated) ? "estimated" : "calculated",
-          evidence: stateEvidence,
-          ...(amount && assumption && { assumption }),
+          status: evidence.some(e => e.estimated) ? "estimated" : "calculated",
+          evidence,
+          ...(assumption && { assumption, householdLocal: true }),
         };
       }
     }

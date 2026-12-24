@@ -72,14 +72,12 @@ test("Maryland explains the estimate for pensions and wages", () => {
     const found = result(s).bar.tax.lines.find(l => l.id === id);
     return found && "assumption" in found ? found.assumption : undefined;
   };
-  assert.match(line(scenario(0, [60000]), "county-income") ?? "", /each county’s/);
-  assert.equal(line(scenario(75000, [0]), "county-income"), countyNote);
+  assert.equal(line(scenario(0, [60000]), "county-income"), localNote);
+  assert.equal(line(scenario(75000, [0]), "county-income"), localNote);
 });
 
-const countyNote =
-  "The percentage is a benchmark. We calculate each county’s tax on your Maryland taxable income, subtract local credits and weight the result by its share of Maryland residents.";
-const cityNote =
-  "The percentage is a benchmark. We calculate Baltimore City’s tax on your Maryland taxable income, subtract local credits and weight the result by its share of Maryland residents.";
+const localNote =
+  "We estimate local tax from your Maryland taxable income and local credits, weighted by where Maryland residents live.";
 
 for (const [county, city] of [
   [undefined, undefined],
@@ -101,8 +99,8 @@ for (const [county, city] of [
         assert.ok(line && line.amount !== undefined);
         return line.assumption;
       };
-      assert.equal(note("county-income"), home === "US-MD" && county !== undefined ? undefined : countyNote);
-      assert.equal(note("city-income"), home === "US-MD" && city !== undefined ? undefined : cityNote);
+      assert.equal(note("county-income"), home === "US-MD" && county !== undefined ? undefined : localNote);
+      assert.equal(note("city-income"), home === "US-MD" && city !== undefined ? undefined : localNote);
     });
 }
 

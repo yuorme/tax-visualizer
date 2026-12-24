@@ -184,6 +184,8 @@ export interface JurisdictionInputs {
   pensionFullyExempt?: true;
   /* A numeric bound is an intermediate additional pension subtraction, in whole dollars. */
   saRetirementBound?: "minimum" | "ordinary" | "maximum" | number;
+  /** Largest unresolved care spread across the pension trials. */
+  observeCareRange?: (spread: number) => void;
   /** Trial exclusions by recipient for a mix of taxable and exempt South Atlantic pensions. */
   saPensionExclusions?: readonly number[];
   southCentralPensions?: Record<string, "ordinary" | "railroad" | "military" | "taxable">;
@@ -314,7 +316,7 @@ export interface StateIncomeTax {
   refundableCredits: readonly AppliedCredit[];
   /** Separately funded local payment, excluded from state liability and deductible local tax. */
   localSupplement?: AppliedCredit;
-  /** Method and usual case behind a statewide local estimate that includes retirement income. */
+  /** One entry per default local bill priced on the household return, including zero bills. */
   localAssumptions?: Partial<Record<"county-income" | "city-income", string>>;
   netIncomeTax: number; // signed annual USD, with credits already reconciled
   returnLines: Readonly<Record<string, number>>;
@@ -380,6 +382,8 @@ export type EmployeePayrollCalculator = (input: {
 
 export interface TaxLineIdentity {
   kind: "tax";
+  /** The return determines this bill independently of the example wage rate. */
+  householdLocal?: true;
   id: string;
   category: "income" | "employee-payroll" | "local-income" | "sales" | "property" | "gasoline" | "refundable-credit";
   jurisdiction: Jurisdiction | "US";

@@ -858,6 +858,12 @@ function priceSouthAtlantic(
 ): Covered<ScoredElection> {
   const retirement = saRetirementGap(scenario.filingUnit, data, inputs);
   const common: JurisdictionInputs = retirement ? { ...inputs, saRetirementBound: "ordinary" } : inputs;
+  // Care pricing returns the higher total. Reserve its widest spread once across all pension trials.
+  let careRange = 0;
+  if (retirement?.path === "annualQualifyingPension")
+    common.observeCareRange = spread => {
+      careRange = Math.max(careRange, spread);
+    };
   const baseline = price(common);
   if (baseline.status === "incomplete") return baseline;
   const bill = inputs.annualOwnerTax;
@@ -913,6 +919,8 @@ function priceSouthAtlantic(
           if (mixed.status === "incomplete") return mixed;
           ({ min, max } = mixed.value);
         }
+        if (careRange && decimalSum(max, -min, careRange) > materiality.annualTaxUsd)
+          return { status: "incomplete", gaps: [retirement] };
       }
       const intervals = midAtlantic ? [] : [[first.value, last.value]];
       while (intervals.length) {

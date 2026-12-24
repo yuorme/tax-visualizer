@@ -42,6 +42,14 @@
     }
   ],
   "destination": { "wages": 75000, "county": 1922.89, "city": 199.15, "annual": 18733.54 },
+  "pensionCare": {
+    "wages": 90000,
+    "pension": 70,
+    "expenses": 268,
+    "ordinaryOneMonth": 19169.86,
+    "militaryTwoMonths": 19153.89,
+    "bothBlank": null
+  },
   "poverty": [[27320, 0, 0], [27321, 301.31, 31.66]],
   "joint": [[100000, 2800.27, 291.12], [100001, 2810.42, 291.12], [250000, 7052.05, 727.81], [250001, 7081.06, 727.81]]
 }

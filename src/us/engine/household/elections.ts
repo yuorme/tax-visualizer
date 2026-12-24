@@ -880,6 +880,8 @@ function resolveCareMonths(
   }
   if (!common) return;
   recordMinimum?.(least);
+  if (common.stateTaxes[0].localAssumptions)
+    inputs.jurisdictionInputs.observeCareRange?.(decimalSum(common.score, -least));
   if (initial.winner && sameElectionOutcome(initial.winner, common)) return initial.winner;
   // Report the higher total within tolerance, without presenting inferred pay or unsettled lines as filed.
   const additionalLines = { ...common.federal.additionalLines };
