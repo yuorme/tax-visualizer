@@ -858,6 +858,16 @@ export function fieldsFor(
           ? "Leave blank to use the municipal service fee based on covered worker-weeks. Enter a percentage of household gross wages to replace the fee."
           : localHelp,
       );
+      for (const kind of ["county", "city"]) {
+        const bill = home?.tax.lines.find(line => line.id === `${kind}-income` && line.householdLocal);
+        if (!bill) continue;
+        const field = fields.find(f => f.id === `${kind}EffectivePercentOfGross`);
+        if (!field) continue;
+        field.entry = "";
+        field.effective = bill.amount === undefined ? "Unavailable" : `Estimated tax ${usd(bill.amount)}`;
+        const explanation = bill.amount === undefined ? bill.reason : bill.assumption;
+        field.hint = `${explanation} Enter a percentage of household gross wages to replace this estimate.`;
+      }
       if (useFee) {
         // Show the actual fee in Basic and as the Advanced placeholder. The
         // benchmark percentage would change the charge if entered as an override.
@@ -1760,7 +1770,7 @@ export function fieldsFor(
               )
                 setOptional(o, "njEmbeddedRelief", value);
             },
-            "Enter only the ANCHOR and Stay NJ benefits already subtracted from your bill, or zero for none. Include them in any total prior payments you enter. We restore the levy for deductions and count the payment once. A taxable recovery can change the spending estimate for NJ alone. Blank assumes zero only when the effect is immaterial.",
+            "Enter only the ANCHOR and Stay NJ benefits already subtracted from your bill, or zero for none. Include them in any total prior payments you enter. We restore the levy for deductions and count the payment once. Itemizing does not change estimated spending. Blank assumes zero only when the effect is immaterial.",
           );
         if (s.home === "US-KS") {
           const claim = () => {

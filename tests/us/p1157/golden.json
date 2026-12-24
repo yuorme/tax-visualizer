@@ -36,20 +36,20 @@
       "pensions": [60000],
       "ss": 0,
       "taxable": 41800,
-      "county": 1316.81,
-      "city": 136.15,
-      "total": 15069.48,
-      "payment": 1452.95
+      "county": 1168.41,
+      "city": 121.73,
+      "total": 14906.66,
+      "payment": 1290.14
     },
     {
       "wages": 75000,
       "pensions": [0],
       "ss": 0,
       "taxable": 67400,
-      "county": 1922.73,
-      "city": 199.13,
-      "total": 16842.88,
-      "payment": 2121.86
+      "county": 1894.48,
+      "city": 196.24,
+      "total": 16811.74,
+      "payment": 2090.72
     },
     {
       "wages": 0,
@@ -69,10 +69,10 @@
     ["single", 156600, 4230.08, 436.69],
     ["single", 156601, 4247.48, 436.69]
   ],
-  "marylandUnknown": { "complete": [195, 6354.66], "withheld": 200 },
+  "marylandUnknown": { "complete": [195, 6222.9], "withheld": 200 },
   "anneArundelUpper": [
     { "pensions": [580000], "taxable": 576600, "anne": 17291, "county": 16404.27, "city": 1678.6 },
     { "pensions": [290000, 290000], "taxable": 571950, "anne": 16874, "county": 16245.11, "city": 1665.05 }
   ],
-  "marylandCredits": [[31600, 242.96, 25.49], [33000, 309.68, 32.5]]
+  "marylandCredits": [[31600, 217.32, 22.84], [33000, 284.04, 29.84]]
 }

@@ -153,11 +153,12 @@ function uncertain(u: FilingUnit, p: Fields, facts: JurisdictionInputs) {
   return { pension, unbounded, special, worksheet, embedded, care: min !== max };
 }
 
-// Calculation-local inputs for the household path. Filed returns hold federal lines fixed.
-export const njPricing = Symbol("NJ net bill pricing");
-export interface NjPricing {
-  withSales?: (embedded: number, recovery: number | undefined, election: ScoredElection) => Covered<number>;
+// The shared spending table can span rows even when these blanks alone are immaterial.
+const incomeRange = Symbol("NJ income tax range");
+export function njIncomeRange(election: ScoredElection & { [incomeRange]?: [number, number] }) {
+  return election[incomeRange];
 }
+
 type Priced = ScoredElection | { total: number; next: BaseRuleContext };
 
 // With fixed receipts and recovery, each cent embedded removes one cent of cash.
@@ -177,7 +178,7 @@ function* levyBands(bill: number, end: number) {
 export function priceNj<T extends Priced>(
   u: FilingUnit,
   p: Fields,
-  facts: JurisdictionInputs & { [njPricing]?: NjPricing },
+  facts: JurisdictionInputs,
   price: (j: JurisdictionInputs) => Covered<T>,
   score: (v: T) => number,
   household = false,
@@ -212,10 +213,9 @@ export function priceNj<T extends Priced>(
     for (const northeastPensionBound of ["taxable", "exempt"] as const)
       variants.push(...original.map(v => ({ ...v, northeastPensionBound })));
   }
-  const pricing = household ? facts[njPricing] : undefined;
   function* trials() {
     for (const variant of variants) {
-      if (variant !== common) yield { variant, trial: price(njLevyInputs(variant)) };
+      if (variant !== common) yield price(njLevyInputs(variant));
       if (!embedded) continue;
       const max = cash ?? number(p, "owner-anchor-maximum", "USD/year");
       const end = Math.floor(decimalProduct(max, 100));
@@ -224,7 +224,7 @@ export function priceNj<T extends Priced>(
       function* sample(cents: number) {
         const next = { ...variant, njEmbeddedRelief: cents / 100 };
         const trial = price(njLevyInputs(next));
-        yield { variant: next, trial };
+        yield trial;
         return trial.status === "complete" ? decimalSum(score(trial.value), -cents / 100) : undefined;
       }
 
@@ -252,14 +252,9 @@ export function priceNj<T extends Priced>(
       }
     }
   }
-  for (const { variant, trial } of trials()) {
+  for (const trial of trials()) {
     if (trial.status === "incomplete") return trial;
-    let total = score(trial.value);
-    if (pricing?.withSales && "federal" in trial.value) {
-      const priced = pricing.withSales(variant.njEmbeddedRelief ?? 0, variant.njTaxableRecovery, trial.value);
-      if (priced.status === "incomplete") return priced;
-      total = priced.value;
-    }
+    const total = score(trial.value);
     low = Math.min(low, total);
     high = Math.max(high, total);
     if (decimalSum(high, -low) > materiality.annualTaxUsd) {
@@ -286,6 +281,7 @@ export function priceNj<T extends Priced>(
       return { status: "incomplete", gaps };
     }
   }
+  if (household) return { ...result, value: { ...result.value, [incomeRange]: [low, high] } };
   return result;
 }
 
