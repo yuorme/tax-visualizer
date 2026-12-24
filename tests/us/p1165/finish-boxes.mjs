@@ -599,6 +599,18 @@ const cases = {
     await settled(page);
     assert.match(await page.locator("#tip:visible").textContent(), /^Arizona · /);
     assert.equal(await page.locator("#tip:visible").textContent(), await column.getAttribute("data-tip"));
+    // New Hampshire's low-income relief is a gap until its questions are answered.
+    const gap = structuredClone(nevada);
+    gap.home = "US-NH";
+    delete gap.nmComparisonPropertyBill;
+    gap.filingUnit.adults[0].grossAnnualWages = 15000;
+    await open(gap);
+    await total();
+    await retype(wages, "15500");
+    const gaps = page.locator("#us-estimate summary", { hasText: "Coverage gaps" });
+    await press(page, gaps);
+    await settled(page);
+    assert.ok(await gaps.evaluate(el => el.parentElement.open));
   },
   async "the first click on a locked list works once the box is right"({ page, box, wages, open, draft }) {
     for (const id of ["us-topic", "us-destination", "us-level"]) {
