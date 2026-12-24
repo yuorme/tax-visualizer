@@ -11,7 +11,7 @@
   "indianaOmitted": { "sales": 759, "total": "11753.95" },
   "indianaRailroad": { "low": "5028.05", "high": "5184.05" },
   "indianaJointRepayment": { "sales": 817, "total": "9217.12", "withoutOffset": "9280.12" },
-  "newJerseyRecovery": { "sales": 747.44, "total": "12716.69" },
+  "newJerseyRecovery": { "sales": 693.48, "total": "12662.73" },
   "dcRentalSupplement": { "sales": 493 },
   "indianaExcludedCare": { "sales": 564 },
   "jointExcess": { "elderlyCredit": 450, "sales": 655 },
