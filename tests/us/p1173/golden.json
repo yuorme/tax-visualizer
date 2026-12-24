@@ -1,5 +1,43 @@
 {
   "renters": [
+    {
+      "ages": [53, 61],
+      "widow": true,
+      "disabled": false,
+      "income": 18200,
+      "monthlyRent": 920,
+      "gap": "qualifyingRentPaid"
+    },
+    {
+      "ages": [53, 61],
+      "widow": true,
+      "disabled": false,
+      "income": 18200,
+      "monthlyRent": 920,
+      "paid": 11040,
+      "rebate": 460,
+      "totals": [1137.65, 1411.89]
+    },
+    {
+      "ages": [53, 61],
+      "widow": true,
+      "disabled": false,
+      "income": 18200,
+      "monthlyRent": 920,
+      "paid": 1324.8,
+      "rebate": 264.96,
+      "totals": [1332.69, 1606.93]
+    },
+    {
+      "ages": [53, 61],
+      "widow": true,
+      "disabled": false,
+      "income": 18200,
+      "monthlyRent": 920,
+      "days": 42,
+      "rebate": 264.96,
+      "totals": [1332.69, 1606.93]
+    },
     { "ages": [50, 56], "widow": true, "disabled": false, "days": 36, "rebate": 192 },
     { "ages": [50, 56], "widow": true, "disabled": false, "gap": "qualifyingRentPaid" },
     { "ages": [50, 56], "widow": true, "disabled": false, "paid": 960, "rebate": 192 },

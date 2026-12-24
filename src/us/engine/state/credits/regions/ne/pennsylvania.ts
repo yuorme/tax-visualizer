@@ -56,7 +56,9 @@ function seniorRebate({ input, federalData }: CreditEnvironment, params: Fields)
     ages = ages.filter(age => age !== c.coResidentSpouseAge);
   const seniorEligible =
     adults.some(a => a.age >= senior) || (c?.claimantAge ?? 0) >= senior || (c?.coResidentSpouseAge ?? 0) >= senior;
-  const married =
+  // A survivor can file jointly with the deceased spouse. These facts allow
+  // remarriage but cannot distinguish it from widowhood at year end.
+  const remarriagePossible =
     adults.length === 2 ||
     input.filingUnit.filingStatus === "married-filing-jointly" ||
     input.base.filingStatus === "married-filing-separately" ||
@@ -144,7 +146,7 @@ function seniorRebate({ input, federalData }: CreditEnvironment, params: Fields)
       };
     }
     if (widow && age >= widowAge) {
-      if (paid !== undefined || !married) {
+      if (paid !== undefined || !remarriagePossible) {
         return {
           min: awardFor(high, fullPayment, false),
           max: awardFor(low, fullPayment, true),
@@ -164,7 +166,7 @@ function seniorRebate({ input, federalData }: CreditEnvironment, params: Fields)
       return {
         min: 0,
         max: awardFor(low, fullBill, true),
-        unknownProration: fullBill !== undefined,
+        unknownProration: true,
         missingPayment: fullBill === undefined,
       };
     }
@@ -242,10 +244,11 @@ function seniorRebate({ input, federalData }: CreditEnvironment, params: Fields)
     }
     if (perAge.some(p => p.unknownProration)) {
       const field = renter ? "qualifyingRentPaid" : "qualifyingPropertyTaxPaid";
-      const line = renter ? "eligible rent paid on line 16" : "eligible property tax paid on line 14";
+      const box = renter ? "eligible rent, line 16" : "eligible tax, line 14";
+      const payment = renter ? "rent" : "property tax";
       throw new CoverageError(
         `pa1000.${field}`,
-        `Enter PA-1000 ${line} after Schedule B proration, or days widowed during the year (#794)`,
+        `In “PA-1000 ${box} (USD)”, enter the full year's ${payment} if you were still widowed at year end. If you remarried this year, enter only the part for the days you were widowed (Schedule B).`,
       );
     }
     if (perAge.some(p => p.missingPayment)) {

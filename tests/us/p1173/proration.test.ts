@@ -23,6 +23,7 @@ interface RenterCase {
   monthlyRent?: number;
   months?: number;
   income?: number;
+  totals?: number[]; // Pennsylvania at home, then from Florida
   landlord?: boolean;
   spouse?: number;
   rebate?: number;
@@ -125,12 +126,26 @@ for (const home of [pa, "US-FL"] as const) {
             );
             if (row.gap === "qualifyingRentPaid" || row.gap === "qualifyingPropertyTaxPaid") {
               assert.ok(
-                tax.gaps.some(g => /Schedule B/i.test(g.reason)),
+                tax.gaps.some(
+                  g =>
+                    g.reason.includes(
+                      renter ? "PA-1000 eligible rent, line 16 (USD)" : "PA-1000 eligible tax, line 14 (USD)",
+                    ) &&
+                    g.reason.includes(
+                      `full year's ${renter ? "rent" : "property tax"} if you were still widowed at year end`,
+                    ) &&
+                    g.reason.includes(
+                      "If you remarried this year, enter only the part for the days you were widowed (Schedule B)",
+                    ) &&
+                    !/enter (?:the )?(?:number of )?days|or days widowed/i.test(g.reason),
+                ),
                 JSON.stringify(tax.gaps),
               );
             }
           } else {
             assert.equal(tax.status, "complete", JSON.stringify(tax.status === "incomplete" ? tax.gaps : null));
+            if ("totals" in row && row.totals)
+              assert.equal(Number(tax.netYearlyTax.toFixed(2)), row.totals[home === pa ? 0 : 1]);
             assert.equal(Number((base.netYearlyTax - tax.netYearlyTax).toFixed(2)), row.rebate);
           }
           s.filingUnit.adults.reverse();
@@ -181,6 +196,18 @@ test("Filed PA-1000 Schedule B handles married-filing-separately and validates d
 
   mfs.jurisdictionInputs.pa1000.widowedDays = 365;
   assert.equal(complete(calculateStateCredits(mfs)).returnLines["credit:pa-property-tax-rent-rebate:applied"], 770);
+
+  // A proxy leaves the actual bill unknown. One day rounds to 0% regardless of the bill.
+  mfs.quantities.rentBasis = "acs-gross-rent-proxy";
+  delete mfs.jurisdictionInputs.pa1000.widowedDays;
+  const missingBill = calculateStateCredits(mfs);
+  assert.equal(missingBill.status, "incomplete");
+  assert.match(JSON.stringify(missingBill.gaps), /still widowed at year end/);
+  mfs.jurisdictionInputs.pa1000.widowedDays = 1;
+  assert.equal(complete(calculateStateCredits(mfs)).returnLines["credit:pa-property-tax-rent-rebate:applied"], 0);
+  mfs.jurisdictionInputs.pa1000.widowedDays = 2;
+  assert.equal(calculateStateCredits(mfs).status, "incomplete");
+  mfs.quantities.rentBasis = "actual-qualifying-rent";
 
   mfs.jurisdictionInputs.pa1000.widowedDays = 366;
   const invalid = calculateStateCredits(mfs);
