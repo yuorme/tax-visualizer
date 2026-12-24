@@ -5,7 +5,7 @@ import type { Jurisdiction } from "../../contracts/values.ts";
 import * as owners from "./owners.ts";
 import { care, type GroupId, groupOf, homeBill, personOf, within } from "./owners.ts";
 import * as paths from "./paths.ts";
-import { at, drop, type Field, get, isBox, Refusal, set, type Tree, textOf, valueOf } from "./paths.ts";
+import { at, drop, type Field, get, isBox, Refusal, readText, set, showText, type Tree } from "./paths.ts";
 import {
   draftsSchema,
   earlierSave,
@@ -97,7 +97,7 @@ const isTyped = (open: OpenGroup | undefined, start: Field) =>
 
 /** The text in a box: what the visitor typed, or the accepted answer. */
 export function read({ snapshot, drafts }: State, field: Field) {
-  return drafts.open[groupOf(snapshot, field) ?? ""]?.text[field] ?? textOf(get(snapshot, field));
+  return drafts.open[groupOf(snapshot, field) ?? ""]?.text[field] ?? showText(get(snapshot, field));
 }
 
 // ---- Opening and saving -------------------------------------------------------------------------------------------
@@ -234,7 +234,7 @@ function write(state: State, group: GroupId, open: OpenGroup): Proposal {
     const person = personOf(field);
     if (isPerson && person) id = person;
     else if (person && !isAccepted(state.snapshot, person)) throw new Refusal("Finish this person first.");
-    const value = valueOf(field, text);
+    const value = readText(field, text);
     if (within(field, maineSplit)) splitMaineCare(state, next, value);
     else set(next, field, value);
   }
@@ -288,7 +288,7 @@ function attempt(state: State, group: GroupId): State {
     const next = accept(state, write(state, group, open));
     checkCareDays(next.snapshot.household, state.snapshot.household);
     for (const field of open.touched) {
-      const value = within(field, maineSplit) ? undefined : valueOf(field, open.text[field]);
+      const value = within(field, maineSplit) ? undefined : readText(field, open.text[field]);
       if (value !== undefined && sorted(get(next.snapshot, field)) !== sorted(value))
         throw new Refusal("This answer needs another one first.");
     }

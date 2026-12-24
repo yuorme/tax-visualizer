@@ -85,7 +85,7 @@ function reason(schema: z.core.$ZodType | undefined, value: unknown) {
 }
 
 /** Read a box: blank is not answered, `yes` and `no` are answers, and `none` states that a list is empty. */
-export function valueOf(field: Field, text: string): unknown {
+export function readText(field: Field, text: string): unknown {
   const keys = keysOf(field);
   const raw = text.trim();
   if (raw === "") return undefined;
@@ -110,7 +110,7 @@ export function valueOf(field: Field, text: string): unknown {
 }
 
 /** The text a box shows for a saved answer. */
-export function textOf(value: unknown) {
+export function showText(value: unknown) {
   if (value === undefined) return "";
   if (typeof value === "boolean") return value ? "yes" : "no";
   if (typeof value === "object") return Object.keys(value ?? {}).length ? JSON.stringify(value) : "none";
