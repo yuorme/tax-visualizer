@@ -79,6 +79,8 @@ export interface ScoredElection {
   stateTaxes: readonly StateIncomeTax[];
   federal: FederalReturnLines;
   estimatedStateLocalIncomeTaxPaid: EstimatedPayment["value"];
+  /** Oregon Schedule OR-A line 5 input before the sales-tax election. */
+  preliminaryLocalPayment?: number;
   score: number;
   /** With unresolved care months, score is the highest winning total for this pension trial. */
   careMinimum?: number;
@@ -606,6 +608,7 @@ function* finishRoute(
         stateTaxes: taxes.value,
         federal,
         estimatedStateLocalIncomeTaxPaid: payment.value,
+        ...(first.data.jurisdiction === "US-OR" && { preliminaryLocalPayment: priced.value.localPayment }),
         ...(iowaLocalTax && { iowaLocalTax }),
         score: decimalSum(federal.netIncomeTax, stateNet, localTax, -(taxes.value[0].localSupplement?.amount ?? 0)),
       },

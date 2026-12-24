@@ -443,11 +443,14 @@ function calculateBar(
         ["county-income", localReturn.countyIncomeTax],
         ["city-income", localReturn.cityIncomeTax],
       ] as const) {
-        if (jurisdiction === "US-OR" && id === "city-income") continue;
+        const estimates = best.stateTaxes[0].localEstimates;
+        const estimate = estimates?.[id];
+        if (estimates && !estimate) continue;
         const index = lines.findIndex(line => line.id === id);
-        const assumption = best.stateTaxes[0].localAssumptions?.[id] ?? inputs.localAssumptions?.[id];
+        const assumption = estimate?.assumption ?? inputs.localAssumptions?.[id];
         const rate = id === "county-income" ? inputs.countyEffectivePercentOfGross : inputs.cityEffectivePercentOfGross;
-        const evidence = best.stateTaxes[0].localEvidence ?? (assumption && "evidence" in rate ? [...stateEvidence, rate.evidence] : stateEvidence);
+        const evidence =
+          estimate?.evidence ?? (assumption && "evidence" in rate ? [...stateEvidence, rate.evidence] : stateEvidence);
         lines[index] = {
           kind: "tax",
           category: "local-income",

@@ -221,9 +221,11 @@ test("STEP 0 page scenarios match published Metro and Multnomah forms at home an
     if (expectedCounty > 0) {
       assert.equal(countyLine.status, "estimated");
       const assumption = lineAssumption(countyLine) ?? "";
-      assert.match(assumption, /Metro SHS \(39\.01% of Oregon residents\)/);
-      assert.match(assumption, /Multnomah County Preschool for All \(18\.61%\)/);
-      assert.match(assumption, /Portland-area residents pay the full tax; residents outside pay \$0/);
+      assert.equal(countyLine.householdLocal, true);
+      assert.deepEqual(cityAfter, cityBefore);
+      assert.match(assumption, /Metro SHS applies in the Metro district \(39\.01% of Oregon residents\)/);
+      assert.match(assumption, /Preschool for All applies only in Multnomah County \(18\.61%\)/);
+      assert.match(assumption, /Most Oregonians pay neither/);
       const sourceIds = new Set(countyLine.evidence.flatMap(e => e.sources));
       for (const id of [
         "p4-w-population-west",
@@ -327,6 +329,18 @@ test("retirement income stays identical to main: pension-only pays $0 and mixed 
   const pfa = Math.floor(((wageTaxable - 125_000) * 15 + 500) / 1000);
   const expected = metro * golden.weights.metroShare + pfa * golden.weights.multnomahShare;
   assert.ok(Math.abs((mAbove.tax.lines.find(l => l.id === "county-income")?.amount ?? 0) - expected) < 1e-9);
+});
+
+test("joint renters exclude the second spouse's Oregon-taxable pension from both local taxes", () => {
+  const joint = scenario("US-OR", "married-filing-jointly", 325_000, { tenure: "renter", age: 67 });
+  for (const pension of [0, 100_000]) {
+    const spouse = joint.filingUnit.adults[1];
+    spouse.annualQualifyingPension = pension;
+    spouse.orPension = "ordinary";
+    const result = oregonResult(joint);
+    assert.equal(result.incomeTax.value.stateReturn.bases[0].returnLines.spouseTaxablePension ?? 0, pension);
+    assert.equal(result.tax.lines.find(line => line.id === "county-income")?.amount?.toFixed(2), "714.78");
+  }
 });
 
 test("at least 300 below-threshold Oregon households equal main to the cent and all other 50 jurisdictions are unchanged", () => {

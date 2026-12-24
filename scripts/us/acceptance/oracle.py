@@ -9,7 +9,7 @@ import os
 import sys
 from copy import deepcopy
 from functools import cache
-from worksheet import KEY, keyed
+from worksheet import KEY, generate, keyed
 from importlib.metadata import version
 
 
@@ -256,13 +256,21 @@ def capture_supplement(rows, worksheet, region):
             if row["state"] == "OR":
                 preliminary["tax_units"][key]["or_federal_tax_liability_subtraction"] = {year: 0}
         aligned = preliminary_payments(preliminary, year)
+        # The regional CSV records charges only. Rebuild Oregon's Schedule A payments
+        # from the same household facts as the full state worksheet.
+        oregon = keyed(generate("OR", rows))
     for key, row in zip(keys, rows, strict=True):
         state = row["state"]
         if state == "NM":
             continue
         sheet = hand[state, row["profile"], row["tenure"]]
         local = sum(float(sheet[f"default-{level}-income"]) for level in ("county", "city"))
-        situation["tax_units"][key]["local_income_tax"] = {year: local}
+        paid = local
+        if state == "OR":
+            payment = oregon[state, row["profile"], row["tenure"]].get("default-local-payment")
+            if payment:
+                paid = float(payment)
+        situation["tax_units"][key]["local_income_tax"] = {year: paid}
         if preliminary is not None:
             # Oregon's preliminary state tax precedes the income-based Metro and Multnomah local estimate.
             prelim_local = float(sheet["default-city-income"]) if state == "OR" else local

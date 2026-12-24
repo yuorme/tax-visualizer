@@ -16,6 +16,40 @@ function address({ country, year, ...draft }) {
   return `${file}#${new URLSearchParams({ s: "1", country, year: String(year), draft: JSON.stringify(draft) })}`;
 }
 
+async function oregonLocalRow(page, open, fits) {
+  const single = {
+    ...owner,
+    home: "US-OR",
+    homeOverrides: undefined,
+    household: {},
+    filingUnit: {
+      ...owner.filingUnit,
+      adults: [{ id: "adult-1", age: 35, eligibleSsn: true, grossAnnualWages: 300000 }],
+    },
+  };
+  const check = async (root, amount) => {
+    const line = page.locator(`${root} [data-line="county-income"]`);
+    const text = await line.textContent();
+    assert.ok(text.startsWith(`${amount} · Default · `), text);
+    assert.match(text, /live and work in the same place/);
+    assert.match(text, /Metro SHS applies in the Metro district/);
+    assert.match(text, /Preschool for All applies only in Multnomah County/);
+    assert.match(text, /Most Oregonians pay neither/);
+    const source = page.locator(root).getByRole("button", { name: "Source for county income tax" });
+    assert.match(await source.getAttribute("data-tip"), /MET-40.*MC-40/);
+    await fits();
+  };
+  await open(single);
+  await check("#us-estimate", "$1,232");
+  const field = page.locator("#us-topic-countyEffectivePercentOfGross");
+  assert.equal(await field.textContent(), "Estimated tax $1,231.97");
+  const tip = page.getByRole("button", { name: "About county effective % of gross wages" });
+  assert.match(await tip.getAttribute("data-tip"), /Most Oregonians pay neither/);
+  await open({ ...single, home: "US-CA" });
+  await page.selectOption("#us-destination", "US-OR");
+  await check("#us-comparison", "$1,213");
+}
+
 async function marylandLocalRows(page, open, fits) {
   const note =
     "We estimate local tax from your Maryland taxable income and local credits, weighted by where Maryland residents live.";
@@ -245,6 +279,7 @@ try {
       await open({ ...indiana, homeOverrides: { ...bill, countyEffectivePercentOfGross: 1 } });
       assert.equal(await countyLine.textContent(), "$1,010 at 1% · User-entered");
 
+      await oregonLocalRow(page, open, fits);
       await marylandLocalRows(page, open, fits);
       await open(owner);
       await total("$29,660");

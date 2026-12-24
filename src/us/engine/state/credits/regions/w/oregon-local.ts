@@ -82,7 +82,7 @@ export function oregonLocal(input: CreditInput): OregonLocalResult | undefined {
   const percent = (share: number) => `${(share * 100).toFixed(2)}%`;
   return {
     lines: { countyIncomeTax, cityIncomeTax },
-    assumption: `Statewide resident-weighted estimate for Metro SHS (${percent(metroShare)} of Oregon residents) and Multnomah County Preschool for All (${percent(preschoolShare)}). Portland-area residents pay the full tax; residents outside pay $0.`,
+    assumption: `We assume you live and work in the same place. Above the income thresholds, Metro SHS applies in the Metro district (${percent(metroShare)} of Oregon residents). Preschool for All applies only in Multnomah County (${percent(preschoolShare)}). Most Oregonians pay neither. We weight each tax by its share of residents.`,
     evidence,
   };
 }

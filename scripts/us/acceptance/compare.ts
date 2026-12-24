@@ -875,16 +875,11 @@ function score(sample: Case, tables: Captures, evidence: Evidence, control: bool
         const expected = value(control, field);
         const live = home.result.tax.lines.find(l => l.id === line)?.amount;
         // The West and Midwest captures use continuous scales rather than filed
-        // tables. CO and OR high itemizers also differ in the remittance used for SALT.
+        // tables. CO high itemizers also differ in the remittance used for SALT.
         const coItemizer = state === "CO" && profile.endsWith("-high-itemizing") && field === "income_tax";
-        const orItemizer = state === "OR" && profile === "single-high-itemizing" && field === "income_tax";
         const matches =
           live !== undefined &&
-          (coItemizer
-            ? live > expected + 10 && live < expected + 13
-            : orItemizer
-              ? live > expected - 4 && live < expected - 2.5
-              : strictlyWithin(live, expected, 3.01));
+          (coItemizer ? live > expected + 10 && live < expected + 13 : strictlyWithin(live, expected, 3.01));
         if (value(statewide, field) !== expected || !matches) run.lineFailures.push(`default-${field}`);
       }
     }
@@ -957,9 +952,9 @@ function score(sample: Case, tables: Captures, evidence: Evidence, control: bool
       assert.ok(home.incomeTax.status === "complete", `missing default ${id}`);
       localPayment = home.incomeTax.value.estimatedStateLocalIncomeTaxPaid.value - statePayment;
       assert.ok(Math.abs(localPayment - paid) < 0.0001, `${id} PA local payment`);
-    } else if (orPreliminary) {
+    } else if (state === "OR") {
       assert.ok(home.incomeTax.status === "complete", `missing default ${id}`);
-      localPayment = home.incomeTax.value.estimatedStateLocalIncomeTaxPaid.value - statePaid;
+      localPayment = home.incomeTax.value.preliminaryLocalPayment ?? NaN;
       assert.ok(Math.abs(localPayment - paid) < 0.0001, `${id} OR local payment`);
     }
     const input = { ...sample.input, county: null, localPayment, incomeTaxPayment: payment };

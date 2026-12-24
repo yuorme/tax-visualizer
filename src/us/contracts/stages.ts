@@ -316,9 +316,10 @@ export interface StateIncomeTax {
   refundableCredits: readonly AppliedCredit[];
   /** Separately funded local payment, excluded from state liability and deductible local tax. */
   localSupplement?: AppliedCredit;
-  /** Method and usual case behind a statewide local estimate (e.g. Maryland retirement or Oregon Metro/Multnomah). */
-  localAssumptions?: Partial<Record<"county-income" | "city-income", string>>;
-  localEvidence?: readonly Evidence[];
+  /** When present, replace only the local lines estimated on this return. */
+  localEstimates?: Partial<
+    Record<"county-income" | "city-income", { assumption: string; evidence: readonly Evidence[] }>
+  >;
   netIncomeTax: number; // signed annual USD, with credits already reconciled
   returnLines: Readonly<Record<string, number>>;
 }
