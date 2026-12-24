@@ -295,11 +295,12 @@ function resolveTableSpending(
   const excluded =
     moneyCents(dc?.supplement ?? scenario.homeOverrides?.dcScheduleH?.annualRentalSupplement ?? 0) +
     moneyCents(care?.excludedDependentCareBenefits ?? 0);
-  const bounds = (recovery: number) => {
+  const bounds = (reportedRecovery: number, proxyRecovery = 0) => {
     if (grid.method === "bls-alaska") return { lower: otherIncome, upper: otherIncome };
-    const taxable = otherIncome + moneyCents(recovery);
-    const benefits = netBenefitCents(scenario, year.federal, taxable);
-    return { lower: taxable + excluded + benefits.minimum, upper: taxable + excluded + benefits.maximum };
+    const taxable = otherIncome + moneyCents(reportedRecovery);
+    const benefits = netBenefitCents(scenario, year.federal, taxable + moneyCents(proxyRecovery));
+    const spendingIncome = taxable + excluded;
+    return { lower: spendingIncome + benefits.minimum, upper: spendingIncome + benefits.maximum };
   };
   // Each printed inclusive whole-dollar upper bound includes cents up to the next dollar.
   const intersects = (r: (typeof rows)[number], lower: bigint, upper: bigint) =>
@@ -311,28 +312,21 @@ function resolveTableSpending(
   // of that election. As before, count it only if the home return accepts the reported facts.
   let interval = bounds(0);
   let row = rows.find(r => intersects(r, interval.upper, interval.upper));
-  if (
-    row &&
-    scenario.filingUnit.njTaxableRecovery &&
+  const hasRecovery =
     home.housingCredits.status === "available" &&
-    home.housingCredits.programs.some(p => p.params["federal-treatment"] === "prior-year-property-tax-recovery")
-  ) {
-    const [bar] = fixedCellReturns(
-      scenario,
-      { ...year, jurisdictions: [home] },
-      row.value / headingRate,
-      eligibleHomeSalesTax,
-    );
-    if (bar.incomeTax.status === "complete") {
-      interval = bounds(scenario.filingUnit.njTaxableRecovery);
-      row = rows.find(r => intersects(r, interval.upper, interval.upper));
-    }
+    home.housingCredits.programs.some(p => p.params["federal-treatment"] === "prior-year-property-tax-recovery");
+  const local = { ...year, jurisdictions: [home] };
+  const homeReturn = (cell: number) =>
+    fixedCellReturns(scenario, local, cell / headingRate, eligibleHomeSalesTax)[0].incomeTax;
+  const reported = scenario.filingUnit.njTaxableRecovery;
+  if (row && reported && hasRecovery && homeReturn(row.value).status === "complete") {
+    interval = bounds(reported);
+    row = rows.find(r => intersects(r, interval.upper, interval.upper));
   }
   if (!row) return unavailable("No spending cell for home table income and IRS family size");
   if (pricing && scenario.homeOverrides) {
     const current = row;
     const overrides = scenario.homeOverrides;
-    const local = { ...year, jurisdictions: [home] };
     pricing.withSales = (njEmbeddedRelief, njTaxableRecovery, election) => {
       const income = bounds(election.federal.additionalLines.schedule1Line8z ?? 0).upper;
       if (intersects(current, income, income)) return { status: "complete", value: election.score };
@@ -355,7 +349,37 @@ function resolveTableSpending(
       return { status: "complete", value: decimalSum(bar.incomeTax.value.score, change) };
     };
   }
-  const { lower: incomeCents, upper } = interval;
+  const statements = benefitStatements(scenario.filingUnit);
+  const missingSplit = statements.some(b => b.nontaxable === undefined);
+  const taxableBenefits = statements.some(b => b.taxable > 0);
+  const { upper } = interval;
+  let incomeCents = interval.lower;
+  const reachable = new Set<number>();
+  if (missingSplit) {
+    // As on the home return, a saved zero recovery without a payment does not replace the proxy.
+    const proxy =
+      taxableBenefits &&
+      hasRecovery &&
+      scenario.tenure === "owner" &&
+      scenario.filingUnit.njPropertyPayments === undefined;
+    // A row's own election can make a smaller net benefit fit line 6b. Start before
+    // benefits, then test each candidate with its recovery only in the federal worksheet.
+    const floor = proxy ? otherIncome + excluded : interval.lower;
+    if (proxy) incomeCents = upper;
+    for (const r of rows) {
+      if (!intersects(r, floor, upper)) continue;
+      if (proxy) {
+        const income = homeReturn(r.value);
+        const recovery = income.status === "complete" ? income.value.federal.additionalLines.schedule1Line8z : 0;
+        const { lower } = recovery ? bounds(0, recovery) : interval;
+        if (!intersects(r, lower, upper)) continue;
+        let minimum = moneyCents(r.incomeFrom);
+        if (minimum < lower) minimum = lower;
+        if (minimum < incomeCents) incomeCents = minimum;
+      }
+      reachable.add(r.value);
+    }
+  }
   let annualTaxableSpending: ResolvedInput<"USD/year"> = {
     status: "available",
     value: row.value,
@@ -373,7 +397,6 @@ function resolveTableSpending(
       ),
     };
   }
-  const statements = benefitStatements(scenario.filingUnit);
   if (dc && dc.supplement === undefined) {
     // Title III payments count as public assistance. Schedule H caps the credit, not the payment.
     // From the minimum net benefits upward every later table cell is reachable. Price the cells
@@ -396,9 +419,8 @@ function resolveTableSpending(
       },
     };
   }
-  if (!statements.some(b => b.nontaxable === undefined)) return { annualTaxableSpending };
-  const cells = [...new Set(rows.filter(r => intersects(r, incomeCents, upper)).map(r => r.value))];
-  if (cells.length <= 1) return { annualTaxableSpending };
+  if (reachable.size <= 1) return { annualTaxableSpending };
+  const cells = [...reachable];
   annualTaxableSpending = {
     ...annualTaxableSpending,
     evidence: derivedEvidence(
@@ -408,9 +430,7 @@ function resolveTableSpending(
     ),
   };
   const homeRate = resolveInput(home.sales.combinedRate, scenario.homeOverrides?.combinedSalesPercent);
-  const prices = statements.some(b => b.taxable > 0)
-    ? priceSalesCells(scenario, year, cells, headingRate, eligibleHomeSalesTax)
-    : {};
+  const prices = taxableBenefits ? priceSalesCells(scenario, year, cells, headingRate, eligibleHomeSalesTax) : {};
   // Across positive IRS cells a fixed Schedule A payment makes all elected deductions and credits identical.
   const fixedMaterial =
     homeRate.status === "available" && materialSalesRange(cells, undefined, headingRate, homeRate.value);

@@ -10,5 +10,11 @@
   ],
   "deductibleSales": { "sales": "840.37", "annual": "13252.19", "federal": 203 },
   "cycle": { "sales": "401.70", "annual": "41605.21", "federal": -5 },
-  "split": { "home": "4664.61", "indiana": "8714.28" }
+  "split": { "home": "4664.61", "indiana": "8714.28" },
+  "recoverySplit": [
+    { "nontaxable": 1999, "home": "8396.74", "federal": 593, "indiana": "8431.44" },
+    { "nontaxable": 2000, "home": "8466.68", "federal": 588, "indiana": "8510.62" },
+    { "nontaxable": null, "home": null, "federal": null, "indiana": null }
+  ],
+  "upperOnly": { "sales": "630.52", "annual": "9066.68", "federal": 1188 }
 }

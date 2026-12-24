@@ -146,3 +146,67 @@ test("the omitted split and every feasible cent below $30,000 give the same NJ a
       );
   }
 });
+
+test("the ANCHOR recovery admits both benefit splits without moving the spending cutoff", () => {
+  const s = single(26000, 6000, 17000);
+  const data = columns(home, "US-IN");
+  for (const row of golden.recoverySplit) {
+    s.filingUnit.adults[0].socialSecurityBenefits = {
+      gross: 6000,
+      taxable: 2000,
+      nontaxable: row.nontaxable ?? undefined,
+    };
+    const saved = parseScenario(JSON.parse(JSON.stringify(s)));
+    const { results, quantities } = calculateHousehold(saved, data);
+    const nj = results.find(b => b.jurisdiction === home);
+    const indiana = results.find(b => b.jurisdiction === "US-IN");
+    assert.ok(nj && indiana);
+    assert.equal(nj.tax.netYearlyTax?.toFixed(2) ?? null, row.home);
+    assert.equal(indiana.tax.netYearlyTax?.toFixed(2) ?? null, row.indiana);
+    if (row.nontaxable === null) {
+      assert.equal(nj.incomeTax.status, "incomplete");
+      assert.deepEqual(quantities.spendingRange?.cells, [556, 631]);
+      for (const bar of results) {
+        assert.equal(bar.tax.status, "incomplete");
+        assert.ok(bar.tax.gaps.some(g => g.reason.includes("nontaxable Social Security")));
+      }
+      // A stale zero without its payment leaves the itemized recovery in force.
+      saved.filingUnit.njTaxableRecovery = 0;
+      const stale = calculateHousehold(parseScenario(saved), data);
+      assert.deepEqual(stale.quantities.spendingRange?.cells, [556, 631]);
+      for (const bar of stale.results) assert.equal(bar.tax.netYearlyTax, null);
+    } else {
+      const elected = complete(nj.incomeTax);
+      assert.equal(elected.elections.federal, "itemized-sales-tax");
+      assert.equal(elected.federal.additionalLines.schedule1Line8z, 1500);
+      assert.equal(elected.federal.netIncomeTax, row.federal);
+    }
+  }
+});
+
+test("the upper row's recovery cannot qualify a lower railroad split that would elect standard", () => {
+  const s = single(26000, 6000, 11000);
+  s.filingUnit.adults[0].railroadEquivalentBenefits = { gross: 6000, taxable: 2000 };
+  const { results, quantities } = calculateHousehold(s, local);
+  assert.equal(quantities.spendingRange, undefined);
+  const elected = check(results[0], golden.upperOnly);
+  assert.equal(elected.federal.additionalLines.schedule1Line8z, 1500);
+
+  // An actual Schedule A payment makes itemizing win even on the lower row.
+  const salesTaxOverride = { home, year: s.year, eligibleGeneralSalesTax: 1000 } as const;
+  const fixed = calculateHousehold(s, local, { salesTaxOverride });
+  assert.deepEqual(fixed.quantities.spendingRange?.cells, [556, 631]);
+  assert.equal(fixed.results[0].tax.netYearlyTax, null);
+});
+
+test("a stale recovery above the payment cannot raise destination spending", () => {
+  const s = single(49999, 23000, 17000);
+  Object.assign(s.filingUnit, { njSpecialExclusion: false, njPropertyPayments: 1500, njTaxableRecovery: 1501 });
+  const saved = parseScenario(JSON.parse(JSON.stringify(s)));
+  const { results } = calculateHousehold(saved, columns(home, "US-IN"));
+  const nj = results.find(b => b.jurisdiction === home);
+  assert.ok(nj?.incomeTax.status === "incomplete");
+  assert.ok(nj.incomeTax.gaps.some(g => g.path === "njTaxableRecovery"));
+  const indiana = results.find(b => b.jurisdiction === "US-IN");
+  assert.equal(indiana?.tax.lines.find(l => l.id === "sales")?.amount?.toFixed(2), "732.73");
+});
