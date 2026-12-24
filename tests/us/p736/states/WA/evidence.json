@@ -118,7 +118,7 @@
     {
       "fields": ["property", "wa_senior_disabled_property_tax_exemption"],
       "file": "p4-w-wa-property-2026.txt",
-      "line": "DOR collection-year comparison, tier 1 exemption and distinct rules beginning with 2027 collections",
+      "line": "DOR collection-year comparison (lines 52–54), 2026 Part 2 state school levy and excess levy exemption and IT1 regular-levy relief (greater of $60,000 or 60%), distinct from 2027 collections",
       "estimate": {
         "estimated": true,
         "derivation": "Assume approved 2026 lowest-tier relief, $30,000 prior disposable income, a $300,000 frozen assessment against $400,000 current value, 6 surviving regular mills and no deferral. The $720 property bill already reflects the exemption.",
@@ -128,7 +128,7 @@
     {
       "fields": ["property", "wa_senior_disabled_property_tax_exemption"],
       "file": "p4-w-wa-property-law.txt",
-      "line": "RCW 84.36.381, exemption from excess and state part 2 levies and the tier 1 regular levy base"
+      "line": "RCW 84.36.381(6), frozen assessed valuation for qualifying claimants"
     },
     {
       "fields": ["property", "wa_senior_disabled_property_tax_exemption"],
@@ -212,5 +212,5 @@
       "signedUSD": 12415.6236
     }
   ],
-  "digest": "15540be862a0545240f571def457b9617083d9df7f0b7503ccdc1ebb777f898a"
+  "digest": "4bf12422adbbb4ebdea27358ca992de77bac12a456ab80fc8e8a0d44810754ae"
 }
