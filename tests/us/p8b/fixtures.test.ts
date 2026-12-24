@@ -72,7 +72,12 @@ for (const c of fixtures.localities) {
     const [ny, tx] = calculateHousehold(s, year(newYork, texas)).results;
     const election = complete(ny.incomeTax);
     assert.deepEqual(complete(ny.selectedElections), { federal: "standard", state: "standard" });
-    input(ny.inputs.cityEffectivePercentOfGross, c.city / 1000, c.percent === undefined ? "Default" : "User-entered");
+    // The default percentage stays the $75,000 benchmark. The amount is this household's own tax (p1180.md).
+    input(
+      ny.inputs.cityEffectivePercentOfGross,
+      c.percent ?? 1.267477119518213,
+      c.percent === undefined ? "Default" : "User-entered",
+    );
     amount(ny, "county-income", 0);
     amount(ny, "city-income", c.city);
     amount(ny, "ny-paid-family-leave", 411.91);

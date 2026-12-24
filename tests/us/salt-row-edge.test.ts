@@ -11,7 +11,7 @@ import { calculateHousehold, type HouseholdJurisdictionResult } from "../../src/
 import { stateBaseCandidates } from "../../src/us/engine/state/base/index.ts";
 import references from "./p4-mw/reference-values.json" with { type: "json" };
 import { child, household, year } from "./p414-midwest/production.ts";
-import { iowaFiledSurtax, localIncomePayment } from "./salt-local-payment.ts";
+import { iowaFiledSurtax, localIncomePayment, newYorkPayment } from "./salt-local-payment.ts";
 import { incomeTaxCredits } from "./salt-return-credits.ts";
 import { amount, residentScheduleTax, rows } from "./salt-return-method.ts";
 
@@ -150,7 +150,9 @@ function priceOwner(column: JurisdictionData, interest: number, owner: Owner) {
     statePayment +
     (data.jurisdiction === "US-IA" && owner.countyPercent === undefined
       ? iowaFiledSurtax(data, statePayment)
-      : localPayment);
+      : data.jurisdiction === "US-NY"
+        ? newYorkPayment(base.taxableIncome, statePayment)
+        : localPayment);
   return {
     income,
     expectedPayment,

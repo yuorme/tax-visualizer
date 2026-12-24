@@ -4,10 +4,10 @@
     { "place": "Albany", "percent": 0, "city": 0, "payment": 4271, "score": 15247, "total": 23187.11 },
     {
       "place": "clear to NY Basic",
-      "city": 1267.477119518213,
-      "payment": 5538.477119518213,
-      "score": 16514.477119518213,
-      "total": 24454.587119518213
+      "city": 1213.164482790013,
+      "payment": 5484.164482790013,
+      "score": 16460.164482790013,
+      "total": 24400.27448279001
     }
   ],
   "crossover": [

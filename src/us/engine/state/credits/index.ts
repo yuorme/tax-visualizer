@@ -408,15 +408,16 @@ export function createStateCreditCalculator(
       }
       returnLines.incomeTaxAfterCredits =
         input.schedule.taxBeforeCredits - usedNonrefundable - refundableIncomeTaxCredits;
-      if (input.data.jurisdiction === "US-NY")
-        Object.assign(returnLines, newYorkLocal(input, [...nonrefundableCredits, ...refundableCredits]));
+      const local =
+        input.data.jurisdiction === "US-NY" && newYorkLocal(input, [...nonrefundableCredits, ...refundableCredits]);
       return {
+        ...local,
         unitId: input.base.unitId,
         taxBeforeCredits: input.schedule.taxBeforeCredits,
         nonrefundableCredits,
         refundableCredits,
         netIncomeTax: input.schedule.taxBeforeCredits - usedNonrefundable - usedRefundable,
-        returnLines,
+        returnLines: { ...returnLines, ...(local && local.returnLines) },
       };
     });
   return input => {

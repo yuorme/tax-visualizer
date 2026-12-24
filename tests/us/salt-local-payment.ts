@@ -33,11 +33,12 @@ function michiganSingleTax(id: string, wages: number) {
   return city === "hudson" ? Math.round(tax * 100) / 100 : Math.round(tax);
 }
 
-function yonkersBenchmarkTax(benchmarkWages: number) {
-  // The IT-201 resident worksheet applies 16.75% to the $3,363 of NY tax independently verified
-  // for the $75,000 local benchmark in docs/verification/2026/us/p4-ne.md. Round before weighting.
-  assert.equal(benchmarkWages, 75000, "Yonkers resident worksheet benchmark wages");
-  return Math.round(3363 * 0.1675);
+/** IT-201 lines 47, 55, 69 and 69a for a single filer over $50,000 of taxable income and under
+ * $250,000 of federal AGI, from IT-2105-I pp. 8 and 10. Round each return before weighting residents. */
+export function newYorkPayment(taxable: number, stateTax: number) {
+  assert.ok(taxable > 50000 && taxable < 242000);
+  const nyc = Math.round(1813 + 0.03876 * (taxable - 50000)) - 63 - 21 - Math.round(0.00228 * (taxable - 12000));
+  return (8_584_629 * nyc + 212_603 * Math.round(0.1675 * stateTax)) / 20_002_427;
 }
 
 /** Rebuild the modeled benchmark from return dollars and census weights before scaling to fixture wages. */
@@ -55,7 +56,6 @@ export function localIncomePayment(data: JurisdictionData, wages: number): numbe
     const benchmarkTax = area.levies.reduce((sum, levy) => {
       if (levy.statutoryBase.kind === "per-worker") return sum;
       if (data.jurisdiction === "US-MI") return sum + michiganSingleTax(levy.id, wages);
-      if (levy.id === "yonkers-resident") return sum + yonkersBenchmarkTax(benchmarkWages);
       return sum + amount(levy.annualTaxAtBenchmark);
     }, 0);
     return total + amount(area.residents) * benchmarkTax;

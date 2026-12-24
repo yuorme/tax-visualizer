@@ -1,5 +1,6 @@
 {
-  "eic": { "federal": 664, "ny": 154, "total": -818 },
+  "eic": { "federal": 664, "ny": 154, "total": -930.44 },
+  "nycFixed": 27.04,
   "overlap": { "subtraction": 7000, "state": 73, "total": 274.43 },
   "care": { "earnings": 7000, "basis": 2000, "actc": 675, "socialSecurity": 310, "credit": 1100 },
   "owner": [1000, 625],

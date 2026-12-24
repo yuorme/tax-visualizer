@@ -112,32 +112,32 @@ test("School credit income includes taxable benefits and known government pay", 
   assert.equal(result(joint).bar.tax.status, "complete");
 });
 
-test("NYC rate reduction uses each taxable base, even with federal AGI over the limit", () => {
+test("NYC rate reduction uses the taxable base, even with federal AGI over the limit", () => {
   for (const [pension, expected] of golden.rateReduction) assert.equal(city(scenario(300000, [pension])), expected);
 });
 
-test("Compare the denied school credit at every pension outcome to the displayed election", () => {
+test("Withhold every pension outcome while the $125 school credit is unknown", () => {
   const s = scenario(19200, [231000, 150]);
   const spouse = s.filingUnit.adults[1];
   spouse.age = 70;
-  assert.equal(cents(result(s).bar.tax.netYearlyTax), golden.jointUnknown.ordinary);
+  withheld(s);
   spouse.nyPension = "ineligible";
-  assert.equal(cents(result(s).bar.tax.netYearlyTax), golden.jointUnknown.ineligible);
+  withheld(s);
   spouse.nyPension = "unclassified";
   withheld(s);
   spouse.annualQualifyingPension = 1;
-  assert.equal(cents(result(s).bar.tax.netYearlyTax), golden.jointUnknown.small);
+  withheld(s);
 });
 
-test("Federal itemization makes a $15.02 city difference immaterial", () => {
+test("Federal itemization cannot bring the $27.04 school credit under $15", () => {
   const s = scenario(8970, [241031]);
   Object.assign(s.filingUnit.adults[0], { age: 59, nyAfterBirthday: 241031, nyDisabilityPay: 0 });
-  assert.equal(result(s).income.elections.federal, "itemized-income-tax");
+  withheld(s);
 });
 
-test("Recompute NY recapture for Yonkers and cancel the fixed credit when both bills absorb it", () => {
+test("Use NY recapture for Yonkers and withhold an unknown school credit whatever the wages", () => {
   assert.equal(city(scenario(110000, [60000])), golden.recapture);
-  assert.equal(city(scenario(30000, [230000])), golden.cancellation);
+  withheld(scenario(30000, [230000]));
 });
 
 test("IT-221 overlaps line 29 only once, and the state household credit reduces Yonkers", () => {
@@ -241,7 +241,8 @@ function cityDollars(x: ReturnType<typeof filed>, care = 0) {
     { programId: "nyc-dependent-care-inventory", amount: care, refundable: true, evidence: rate.evidence },
   ]);
   assert.ok(payment);
-  return cents((payment.cityIncomeTax * 20002427) / 8584629);
+  const { cityIncomeTax } = payment.returnLines;
+  return cents(((cityIncomeTax - (payment.localSupplement?.amount ?? 0)) * 20002427) / 8584629);
 }
 
 test("IT-201 line 48 tables 4 and 5 use inclusive federal AGI limits", () => {
@@ -255,23 +256,18 @@ test("IT-201 line 48 tables 4 and 5 use inclusive federal AGI limits", () => {
   }
 });
 
-test("Both bills use the household credit and their own NY AGI for EIC", () => {
+test("The one bill uses the household credit and its NY AGI for EIC", () => {
   const joint = filed(22500, 0, 55, "married-filing-jointly");
   const single = filed(41000, 0, 55);
   single.federal.lines.earnedIncomeCredit = 1000;
   for (const [x, taxable, pension, expected] of [
-    [joint, 6450, 1150, golden.twoBills.household],
-    [single, 33000, 2000, golden.twoBills.eic],
+    [joint, 6450, 1150, golden.oneBill.household],
+    [single, 33000, 2000, golden.oneBill.eic],
   ] as const) {
     x.base.taxableIncome = taxable;
     x.filingUnit.adults[0].annualQualifyingPension = pension;
-    // Give both endpoints the same state tax to cancel Yonkers.
-    const base = {
-      ...x.base,
-      taxableIncome: taxable - pension,
-      adjustedGrossIncome: x.base.adjustedGrossIncome - pension,
-    };
-    x.schedule = unwrap(calculateStateSchedule({ ...x, base }));
+    // No NY tax leaves no Yonkers surcharge.
+    x.schedule = { ...x.schedule, taxBeforeCredits: 0 };
     assert.equal(cityDollars(x), expected);
   }
 });
