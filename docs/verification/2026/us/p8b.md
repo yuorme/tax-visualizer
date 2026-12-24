@@ -21,8 +21,10 @@ when the IRS table allowance exceeds modeled spending. [IRS Schedule A, line 5a]
 
 For each deduction pair, P5 supplies provisional return lines before income-tax SALT. P6d supplies zero federal
 subtraction. P6a enumerates legal state return groups. P6b calculates each unit's schedule and P6c binds those
-units and shared federal data before reconciling credits. Estimated income tax paid is the positive part of that
-group's signed state liability plus its county and city income tax. For federal income-tax itemization, each pilot
+units and shared federal data before reconciling credits. [Ordinary withholding](p1151.md) covers preliminary
+tax less applied nonrefundable credits. [Arkansas](p1151.md#arkansas-exception) keeps its net payment.
+Floor independent returns separately and add eligible local income tax.
+Refundable credits reduce the signed score. For federal income-tax itemization, each pilot
 candidate also counts the mandatory CA SDI or NY family-leave and disability contributions paid through payroll.
 P8a uses effective percentages of household gross wages, so the local amounts are identical in both passes.
 P5 consumes the fixed payment. P6d uses the final federal lines. P6a–c check final state elections with the
@@ -124,9 +126,10 @@ Federal alone favors B by $140.88. **A wins overall**, $46,981.36 versus $47,427
 
 For the second owner at the same wages, the bill is $100, mortgage interest $20,000 and medical expenses zero.
 Line 39 is $203,500. Column A saves $100 × 6.37% = $6.37, and column B saves $50. B's state liability is
-$2,651.25 + 6.37% × ($203,500 − $75,000) − $50 = $10,786.70. Its federal taxable income is
-$204,500 − $20,000 − $100 − $10,786.70 = $173,613.30. Federal tax of $34,265.192 brings the score to $45,051.892.
-The losing route pays $43.63 more state tax and recovers only 24% of that federally. [NJ return and rate schedule][nj]
+$2,651.25 + 6.37% × ($203,500 − $75,000) − $50 = $10,786.70. The $10,836.70 before that credit and $889.98
+of payroll contributions give $11,726.68 paid. Federal taxable income is $204,500 − $20,000 − $100 −
+$11,726.68 = $172,673.32. Federal tax of $34,039.5968 brings the score to $44,826.2968.
+The deduction route pays $43.63 more state tax and deducts $6.37 less federally. [NJ return and rate schedule][nj]
 
 At $41,160 with a $1,336 property bill, the exemption leaves $40,160 before Worksheet H. Column A taxes $38,824
 at $542.50 + 3.5% × $3,824 = $676.34. Column B gives $717.50 + 5.525% × $160 − $50 = $676.34. Federal standard
@@ -404,8 +407,9 @@ $4,000 family cost in each state. [Draft IRS tax table][pilot-1040] · [2026 fed
 - **NY.** Subtract the $16,050 standard deduction and $1,000 dependent exemption. On $77,950 the joint schedule
   gives round($1,174 + 5.4% × ($77,950 − $27,900)) = $3,877. Subtract the $500 Empire State child credit.
   City tax uses the population-weighted estimate, $104,000 × 1.267477119518213% = $1,318.176204.
-  The estimated payment is $3,377 + $1,318.176204 and the combined score adds $4,843. Both spouses are below
-  the PFL cap, so contributions total $104,000 × 0.432% = $449.28. Disability is 2 × 52 × $0.60 = $62.40.
+  The estimated payment is $3,877 + $1,318.176204. The score uses $3,377 plus local and $4,843 federal.
+  Both spouses are below the PFL cap, so contributions total $104,000 × 0.432% = $449.28.
+  Disability is 2 × 52 × $0.60 = $62.40.
   Add $7,650 FICA and $12,000 × 8.54% sales for **$18,724.66** yearly. Both households are below the NY AGI
   recapture threshold. [IT-2105-I][ny] · [Empire State child credit][pilot-child] · [Local-rate estimate][p8a]
 
@@ -694,7 +698,7 @@ program ID that the current P6d dispatcher does not recognize. All pre-#480 gold
   EIC table gives $221, so Virginia's refundable credit is round(20% × $221) = $44. Joint net is $46.
   Separately, the first spouse falls below the $11,950 filing threshold. The second owes round(2% × $2,271) = $45.
   Earned-income shares split the credit $22/$22. Net balances of −$22/+$23 produce $1 net Virginia tax and
-  $23 estimated paid. Federal taxable is zero, so the separate arrangement wins with a score of −$220.
+  $45 estimated paid. Federal taxable is zero, so the separate arrangement wins with a score of −$220.
   [Form 760 instructions, Schedule ADJ lines 10–17][va480-760] · [IRS tables][va480-irs]
 
 The [credit cases][va480-credits] also test the household choice between the low-income individuals credit (CLI)

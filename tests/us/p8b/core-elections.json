@@ -39,11 +39,11 @@
     "propertyCreditElected": 1,
     "federal": "itemized-income-tax",
     "state": "no-deduction",
-    "payment": 11676.68,
-    "taxable": 172723.32,
-    "federalTax": 34051.5968,
+    "payment": 11726.68,
+    "taxable": 172673.32,
+    "federalTax": 34039.5968,
     "stateTax": 10786.7,
-    "score": 44838.2968
+    "score": 44826.2968
   },
   {
     "id": "NY itemized gifts and combined score crossover",

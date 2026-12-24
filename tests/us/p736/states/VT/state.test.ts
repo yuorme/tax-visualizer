@@ -59,7 +59,7 @@ test("VT prices the signed return, every charge and each credit in Addison and s
       const { stateTaxes, estimatedStateLocalIncomeTaxPaid } = incomeTax.value;
       const state = stateTaxes[0];
       near(state.taxBeforeCredits, amount(row, "vt-tax-before-credits"), id);
-      const payment = Math.max(0, amount(row, `${prefix}state-income`));
+      const payment = amount(row, "vt-tax-before-credits") - amount(row, "vt-general-charitable-credit");
       near(estimatedStateLocalIncomeTaxPaid.value, payment, id);
       if (prefix) near(payment, amount(row, "default-state-payment"), id);
       const credits = [...state.refundableCredits, ...state.nonrefundableCredits];

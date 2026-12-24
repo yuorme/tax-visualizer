@@ -27,28 +27,13 @@ income is $74,106.25 and federal tax remains $11,020. Final Iowa line 18 is $2,7
 total $91.92407918. Yearly tax moves from $28,005.71 to $27,999.69. The joint renter uses the standard
 deduction in both passes. Its $2,266 base gives $75.00488330 local tax and $15,666.80 yearly, formerly $15,692.66.
 
-### Schedule A payment after the Iowa EITC
+### Schedule A payment before the Iowa EITC
 
-The IA 1040 adds line 19 to line 18, then applies the refundable credits, including the Iowa EITC on line 25.
-For each rate pair, the payment is the positive balance after credits, or zero. Weight those payments by residents.
-At $20,000 of wages, the $664 credit covers the $68 base and the surtax in every district. The estimated payment
-falls from $2.22 to $0. The $75,000 worker and the two household examples above have no Iowa EITC.
+Line 18 already includes the nonrefundable credits. Weight the district charges on that amount, then
+add the entered local payments. Line 25 still reduces signed Iowa tax. The [recalculation](p1151.md)
+covers the $20,000 worker and both head-of-household owners, including the final recalculation of line 19.
 [IA 1040 lines 18–34](https://revenue.iowa.gov/media/4400/download#page=3) ·
 [Iowa instructions for lines 19 and 25](../sources/p4-mw-ia-book.txt)
-
-The head-of-household owner has one 17-year-old dependent, $19,700 mortgage interest and $4,500 property tax.
-At $35,500 wages, line 18 is round(($35,500 − $24,200) × 3.8%) − $120 = $309. The Iowa EITC is
-round($2,568 × 15%) = $385. Even the highest combined rate, 20%, adds only $62, so the payment falls from
-$10.17 to $0. Federal taxable income rises from $11,289.83 to $11,300, crossing a tax-table boundary.
-Regular federal tax rises from $1,128 to $1,133. After the $500 dependent credit and $2,568 federal EITC,
-federal tax is −$1,935. Add $2,715.75 FICA, $4,500 property tax, −$76 Iowa tax and $10.17 average surtax
-to get **$5,214.92** yearly, up from **$5,209.92**.
-
-At $36,000 wages, line 18 is round($11,800 × 3.8%) − $120 = $328. The $373 Iowa EITC
-(15% of $2,488, rounded) leaves $45 to offset surtax. Only districts with rounded surtax above $45 collect
-a payment. Summing their positive balances times residents gives $432,717 / 3,238,387 = $0.133621 per resident,
-down from $10.837840. Flooring only after averaging would give $0. Federal taxable income is $11,799.866379,
-and regular tax is $1,178. Yearly tax is $1,178 − $500 − $2,488 + $2,754 + $4,500 − $45 + $10.837840 = $5,409.84.
 
 ### Schedule A payments at federal tax-table boundaries
 
@@ -72,11 +57,8 @@ $2,149 at $19,950. Final Iowa tax is $718, giving $76,460,372 / 3,238,387 of sch
 Adding federal, Iowa, school and county tax, $4,500 property tax and $3,488.40 FICA gives **$10,899.49**.
 [2026 IRS tax table, p. 4](https://www.irs.gov/pub/irs-prior/p1040--2026.pdf#page=4)
 
-The $36,000 head-of-household example also tests a partial refund with a county override of 0.00625% ($2.25).
-The $45 credit left after line 18 covers the first $2 of county tax and up to $43 of school tax. Districts
-charging at least $43 of school tax have 39,073 residents, including 4,108 at exactly $43. All 39,073 still
-owe the $0.25. Their whole-dollar balances sum to $502,638, giving ($502,638 + 39,073 × $0.25) / 3,238,387
-= $0.15822885 per resident. This keeps the per-district refund floor and the precision of the entered rate.
+At $36,000, the county override of 0.00625% gives $2.25. The school numerator is $34,880,104.
+Add $328 + $34,880,104 / 3,238,387 + $2.25 = $341.02082634 before refunds.
 
 ## Iowa retirement income and separate filing
 
