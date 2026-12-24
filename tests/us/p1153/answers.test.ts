@@ -218,7 +218,62 @@ test("a senior spouse already qualifies for the West Virginia modification", () 
     ["wvDisabled-1"],
   );
 });
-test("Ohio line 5 can replace both annual awards with life multiples", () => {
+function ohioColumn(scenario: UsScenario) {
+  const destination = scenario.home === "US-OH" ? undefined : "US-OH";
+  const estimate = topicEstimate({ scenario, destination }, data);
+  const col = destination ? estimate.destination : estimate.home;
+  assert.ok(col.status === "available");
+  return col;
+}
+
+function distributionGap(s: UsScenario) {
+  const blank = ohioColumn(s);
+  assert.equal(blank.tax.status, "incomplete");
+  assert.equal(blank.tax.netYearlyTax, null);
+  assert.match(blank.tax.gaps.map(g => g.reason).join(), /ohPriorLumpSumDistributionCredit/);
+  assert.deepEqual(blank.assumedAnswers, []);
+}
+
+for (const away of [false, true])
+  for (const [status, recipient] of [
+    ["single", 0],
+    ["married-filing-jointly", 0],
+    ["married-filing-jointly", 1],
+  ] as const)
+    test(`Ohio ${away ? "destination" : "home"}: ${status}, earner ${recipient + 1} elects a lump sum`, () => {
+      const s = renter("US-OH");
+      if (away) {
+        s.home = "US-TX";
+        delete s.homeOverrides;
+      }
+      const u = s.filingUnit;
+      u.filingStatus = status;
+      u.adults[0].age = 66;
+      if (status === "married-filing-jointly") u.adults.push({ ...u.adults[0], id: "adult-2", grossAnnualWages: 0 });
+      const a = u.adults[recipient];
+      a.ohRetirementIncome = 0;
+      for (const pension of [0, 100]) {
+        a.annualQualifyingPension = pension;
+        delete a.ohLumpSum;
+        const annual = ohioColumn(s);
+        assert.equal(annual.tax.status, "complete");
+        assert.equal(annual.assumedAnswers[0].control, "ohPriorLumpSumDistributionCredit");
+        u.ohPriorLumpSumDistributionCredit = false;
+        assert.equal(ohioColumn(s).tax.netYearlyTax, annual.tax.netYearlyTax);
+        u.ohPriorLumpSumDistributionCredit = true;
+        const prior = ohioColumn(s);
+        assert.equal(prior.tax.status, "complete");
+        assert.equal((prior.tax.netYearlyTax - annual.tax.netYearlyTax).toFixed(2), "50.00");
+        delete u.ohPriorLumpSumDistributionCredit;
+        for (const election of ["retirement", "distribution", "both"] as const) {
+          a.ohLumpSum = election;
+          if (pension) distributionGap(s);
+          else assert.deepEqual(ohioColumn(saved(s)), annual);
+        }
+      }
+    });
+
+test("Ohio line 5 needs history before awarding either spouse's life multiple", () => {
   const s = renter("US-OH");
   const u = s.filingUnit;
   u.filingStatus = "married-filing-jointly";
@@ -239,12 +294,14 @@ test("Ohio line 5 can replace both annual awards with life multiples", () => {
       delete a.ohPriorDistributionRecipient;
     }
     delete u.ohPriorLumpSumDistributionCredit;
-    const blank = home(s);
-    assert.equal(blank.tax.status, "complete");
+    distributionGap(s);
     u.ohPriorLumpSumDistributionCredit = false;
-    assert.equal(blank.tax.netYearlyTax, home(s).tax.netYearlyTax);
+    const no = home(s);
+    assert.equal(no.tax.status, "complete");
     u.ohPriorLumpSumDistributionCredit = true;
     for (const a of u.adults) a.ohPriorDistributionRecipient = true;
-    assert.equal(Number(home(s).tax.netYearlyTax) - blank.tax.netYearlyTax, difference);
+    const yes = home(s);
+    assert.equal(yes.tax.status, "complete");
+    assert.equal(yes.tax.netYearlyTax - no.tax.netYearlyTax, difference);
   }
 });

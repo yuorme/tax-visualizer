@@ -629,7 +629,11 @@ async function exercise(page, width, theme) {
     scenario.household = { annualTaxableSpending: 0, annualMiles: 0 };
     scenario.homeOverrides = { home, year: 2026, annualPropertyBill: 0, ...(ne && { nePtcQualifiedPaid: 0 }) };
     await open(scenario);
-    assert.equal(await page.locator("#us-estimate h3").first().textContent(), "Known yearly tax subtotal");
+    assert.equal(
+      await page.locator("#us-estimate h3").first().textContent(),
+      ne ? "Estimated yearly tax" : "Known yearly tax subtotal",
+    );
+    if (ne) assert.equal(await total(), "-$5,193"); // Blank Form 7203 reservation matches the explicit zero below.
     await topic("Dependent care");
     await level("Advanced");
     if (ne) {

@@ -60,6 +60,8 @@ function household<K extends keyof FilingUnit>(
       if (unit[key] !== undefined) return unit;
       // A named child on an approved certificate is evidence of a claim. Ask for its amount.
       if (key === "neForm7203ReservedAmount" && unit.neForm7203CertifiedChildIds?.length) return unit;
+      // Only the annual senior credit is covered by #1153. A zero pension clears the election on parse.
+      if (key === "ohPriorLumpSumDistributionCredit" && unit.adults.some(a => a.ohLumpSum)) return unit;
       answers.push(disclosure(control, label, effective, topic));
       return { ...unit, [key]: value };
     },

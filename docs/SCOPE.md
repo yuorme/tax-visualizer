@@ -85,10 +85,10 @@ a known approval. The largest observed annual errors below include stress cases 
 | NE Form 7203 | No reservation | $4,000 high for two children |
 | NJ rental subject to property tax | Yes | $712 low |
 | CA renter’s credit after income and rent tests | Eligible | $120 low joint, $60 low single |
-| OH prior lump sum **distribution** credit | No claim | $50 low for the annual credit, up to $2,000 low in a line 5 stress test |
+| OH prior lump sum **distribution** credit | No claim if neither adult elects a lump sum this year | $50 low per return |
 
-The [worked examples and Ohio history limits](verification/2026/us/p1153.md) distinguish the $2,000 model
-comparison from the $1,920 example with both spouses old enough to have claimed in a previous year.
+If either adult elects Ohio line 3, line 5 or both, keep the existing gap for unresolved distribution history.
+See the [worked examples and Ohio history limits](verification/2026/us/p1153.md#ohio-distribution-history).
 
 Publication: `npm run verify:publication` computes the launch profiles in `data/us/2026/publication/profiles.yaml`
 for each jurisdiction and records the result in `status.yaml` beside it; a Node test fails CI when that file is stale.
