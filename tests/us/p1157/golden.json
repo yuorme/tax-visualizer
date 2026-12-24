@@ -7,7 +7,8 @@
       "taxable": 41800,
       "county": 1168.41,
       "city": 121.73,
-      "total": 11555.66
+      "total": 11555.66,
+      "payment": 1290.14
     },
     {
       "wages": 0,
@@ -16,7 +17,8 @@
       "taxable": 51150,
       "county": 1429.62,
       "city": 148.93,
-      "total": 12617.6
+      "total": 12617.6,
+      "payment": 1578.55
     },
     {
       "wages": 0,
@@ -26,7 +28,8 @@
       "taxable": 34350,
       "county": 959.86,
       "city": 99.98,
-      "total": 16230.88
+      "total": 16230.88,
+      "payment": 1059.84
     },
     {
       "wages": 30000,
@@ -35,7 +38,8 @@
       "taxable": 41800,
       "county": 1316.81,
       "city": 136.15,
-      "total": 15069.48
+      "total": 15069.48,
+      "payment": 1452.95
     },
     {
       "wages": 75000,
@@ -44,7 +48,8 @@
       "taxable": 67400,
       "county": 1922.73,
       "city": 199.13,
-      "total": 16842.88
+      "total": 16842.88,
+      "payment": 2121.86
     },
     {
       "wages": 0,
@@ -54,7 +59,8 @@
       "taxable": 0,
       "county": 0,
       "city": 0,
-      "total": 9331.52
+      "total": 9331.52,
+      "payment": 0
     }
   ],
   "marylandSchedules": [
@@ -65,7 +71,16 @@
   ],
   "marylandUnknown": { "complete": [195, 6354.66], "withheld": 200 },
   "oregon": [
-    { "wages": 0, "pensions": [60000], "ss": 30000, "taxable": 47543, "county": 0, "city": 7.43, "total": 12159.21 },
+    {
+      "wages": 0,
+      "pensions": [60000],
+      "ss": 30000,
+      "taxable": 47543,
+      "county": 0,
+      "city": 7.43,
+      "total": 12159.21,
+      "payment": 7.43
+    },
     {
       "wages": 0,
       "pensions": [80000, 0],
@@ -73,7 +88,8 @@
       "taxable": 63430,
       "county": 0,
       "city": 14.86,
-      "total": 13767.42
+      "total": 13767.42,
+      "payment": 14.86
     },
     {
       "wages": 0,
@@ -83,11 +99,39 @@
       "taxable": 61505,
       "county": 0,
       "city": 14.86,
-      "total": 18359.42
+      "total": 18359.42,
+      "payment": 14.86
     },
-    { "wages": 30000, "pensions": [60000], "ss": 0, "taxable": 77140, "county": 0, "city": 15.92, "total": 18336.42 },
-    { "wages": 75000, "pensions": [0], "ss": 0, "taxable": 64985, "county": 0, "city": 21.22, "total": 17538.22 },
-    { "wages": 0, "pensions": [135000], "ss": 0, "taxable": 127390, "county": 6.7, "city": 7.43, "total": 31161.91 },
+    {
+      "wages": 30000,
+      "pensions": [60000],
+      "ss": 0,
+      "taxable": 77140,
+      "county": 0,
+      "city": 15.92,
+      "total": 18336.42,
+      "payment": 8.49
+    },
+    {
+      "wages": 75000,
+      "pensions": [0],
+      "ss": 0,
+      "taxable": 64985,
+      "county": 0,
+      "city": 21.22,
+      "total": 17538.22,
+      "payment": 21.22
+    },
+    {
+      "wages": 0,
+      "pensions": [135000],
+      "ss": 0,
+      "taxable": 127390,
+      "county": 6.7,
+      "city": 7.43,
+      "total": 31161.91,
+      "payment": 35.12
+    },
     {
       "wages": 0,
       "pensions": [200000],
@@ -96,7 +140,8 @@
       "taxable": 195890,
       "county": 0,
       "city": 0,
-      "total": 54104.78
+      "total": 54104.78,
+      "payment": 0
     }
   ],
   "oregonBills": [
@@ -107,7 +152,10 @@
     ["married-filing-jointly", 42840, 1, 0, 0],
     ["married-filing-jointly", 42841, 1, 0, 14.86],
     ["head-of-household", 60000, 0, 0, 7.43],
+    ["head-of-household", 30000, 0, 0, 0],
+    ["head-of-household", 150000, 0, 0, 7.43],
     ["single", 260000, 0, 919.74, 7.43],
     ["married-filing-jointly", 450000, 0, 1793.28, 14.86]
-  ]
+  ],
+  "marylandCredits": [[31600, 242.96, 25.49], [33000, 309.68, 32.5]]
 }

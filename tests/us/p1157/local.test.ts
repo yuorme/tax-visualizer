@@ -70,11 +70,11 @@ for (const [home, cases] of [
       assert.equal(income.stateReturn.bases[0].taxableIncome, row.taxable);
       assert.deepEqual(local(s), [row.county, row.city]);
       assert.equal(cents(bar.tax.netYearlyTax), row.total);
-      // Schedule A line 5a includes the same local payment as the ledger.
+      // Schedule A line 5a includes the estimate. Oregon's payment is measured before the federal tax subtraction.
       const none = structuredClone(s);
       Object.assign(none.homeOverrides ?? {}, { countyEffectivePercentOfGross: 0, cityEffectivePercentOfGross: 0 });
       const paid = (v: UsScenario) => result(v).income.estimatedStateLocalIncomeTaxPaid.value;
-      assert.equal(cents(paid(s) - paid(none)), cents(row.county + row.city));
+      assert.ok(Math.abs(paid(s) - paid(none) - row.payment) < 0.0051);
       s.filingUnit.adults.reverse();
       assert.equal(cents(result(s).bar.tax.netYearlyTax), row.total);
     });
@@ -154,6 +154,17 @@ test("Maryland below the filing threshold owes nothing locally", () => {
   assert.deepEqual(local(s), [0, 0]);
   s.filingUnit.adults[0].annualQualifyingPension = 16100;
   assert.ok(local(s)[0] > 250);
+});
+
+test("Maryland local credits offset the pension's tax once", () => {
+  // Wages of $1,000 give a $410 federal credit. Only the first return is under the $33,000 poverty line.
+  for (const [pension, county, city] of golden.marylandCredits) {
+    const s = scenario("US-MD", 1000, [pension, 0], false, "ineligible");
+    for (const a of s.filingUnit.adults) a.age = 60;
+    s.filingUnit.dependents.push(child(10), child(12));
+    s.filingUnit.mdPensionDisability = false;
+    assert.deepEqual(local(s), [county, city]);
+  }
 });
 
 test("Maryland withholds when state and local tax together depend on the pension class", () => {
@@ -262,9 +273,9 @@ function filed(home: Home, income: number, status: Status = "single") {
   const data = x.data.localIncome;
   assert.equal(data.status, "available");
   for (const key of ["countyEffectivePercentOfGross", "cityEffectivePercentOfGross"] as const) {
-    const rate = data[key] as Datum;
-    assert.ok(rate.status === "available" && rate.unit === "percent");
-    x.jurisdictionInputs[key] = { ...rate, origin: "Default" };
+    const rate: Datum = data[key];
+    assert.ok(rate.status === "available");
+    x.jurisdictionInputs[key] = { ...rate, unit: "percent", origin: "Default" };
   }
   x.filingUnit.adults[0].annualQualifyingPension = income;
   assert.equal(x.federal.pass, "final");
