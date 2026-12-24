@@ -1,0 +1,124 @@
+{
+  "year": 2026,
+  "method": "Hand calculations in docs/verification/2026/us/p989-pa.md. No engine capture.",
+  "single": [
+    { "wages": 489, "tax": 15, "independent": 15, "unknown": "gap", "unknownInPhiladelphia": "gap" },
+    { "wages": 505, "tax": 16, "independent": 16, "unknown": "gap", "unknownInPhiladelphia": "gap" },
+    { "wages": 8000, "tax": 246, "independent": 98, "unknown": "gap", "unknownInPhiladelphia": "gap" },
+    { "wages": 8751, "tax": 269, "independent": 0, "unknown": 0, "unknownInPhiladelphia": 0 }
+  ],
+  "couple": {
+    "wages": [10000, 4000],
+    "joint": { "tax": 430, "independent": 258, "secondDependent": 184, "firstDependent": 74 },
+    "separate": [{ "tax": 307, "independent": 184 }, { "tax": 123, "independent": 74 }]
+  },
+  "smallCouples": [{ "wages": 240, "tax": 7, "unknown": "gap" }, { "wages": 260, "tax": 8, "unknown": "gap" }],
+  "partialCouples": [
+    { "wages": [2000, 13000], "tax": 61, "facts": ["unknown", "independent"], "award": "gap" },
+    { "wages": [20, 14480], "tax": 1, "facts": ["unknown", "unknown"], "award": 0 }
+  ],
+  "retirement": {
+    "dependent": { "pension": 400, "tax": 12, "award": 0 },
+    "spouse": { "wages": 13000, "tax": 399, "award": 319 },
+    "total": 1095.6
+  },
+  "filed": [
+    {
+      "wages": [0, 0],
+      "pensions": [400, 400],
+      "facts": ["unknown", "unknown"],
+      "split": true,
+      "awards": ["gap", "gap"]
+    },
+    { "wages": [450, 0], "pensions": [400, 0], "facts": ["unknown", "independent"], "split": false, "awards": ["gap"] },
+    { "wages": [400], "pensions": [80], "facts": ["unknown"], "split": false, "awards": ["gap"] },
+    {
+      "wages": [1000, 12000],
+      "pensions": [0, 2000],
+      "facts": ["unknown", "independent"],
+      "split": true,
+      "awards": ["gap", 86]
+    },
+    {
+      "wages": [1000, 12000],
+      "pensions": [0, 2000],
+      "facts": ["independent", "independent"],
+      "split": true,
+      "stale": 3000,
+      "awards": [6, 86]
+    },
+    {
+      "wages": [0, 13000],
+      "pensions": [400, 0],
+      "facts": ["dependent", "independent"],
+      "split": true,
+      "awards": [0, 319]
+    },
+    {
+      "wages": [1000, 6000],
+      "pensions": [1000, 0],
+      "facts": ["dependent", "independent"],
+      "split": false,
+      "stale": 3000,
+      "awards": [185]
+    },
+    {
+      "wages": [1000, 6000],
+      "pensions": [0, 1000],
+      "facts": ["dependent", "independent"],
+      "split": false,
+      "stale": 3000,
+      "awards": ["paPension"]
+    },
+    {
+      "wages": [10000, 4000],
+      "pensions": [0, 0],
+      "facts": ["dependent", "independent"],
+      "split": false,
+      "premium": 3000,
+      "awards": [74]
+    }
+  ],
+  "allocations": [
+    { "wages": [0, 12600], "filed": 545, "tax": 404, "minimum": 348, "maximum": 364 },
+    { "wages": [0, 12500], "filed": 565, "tax": 401, "minimum": 346, "maximum": 361 },
+    { "wages": [0, 6000], "filed": 17, "tax": 185, "minimum": 184, "maximum": 185 },
+    { "wages": [0, 14000], "filed": 17, "tax": 430, "minimum": 215, "maximum": 215 },
+    { "wages": [0, 6000], "filed": 1, "tax": 184, "minimum": 184, "maximum": 184 }
+  ],
+  "mixedJoint": [
+    { "wages": [6000, 7000], "tax": 399, "unknown": "gap", "independent": 215 },
+    { "wages": [6000, 0], "tax": 184, "unknown": 0, "independent": 0 }
+  ],
+  "petitions": {
+    "firstDollar": {
+      "wages": [9000, 6000],
+      "premium": 6000,
+      "pension": 200,
+      "gap": "paPension",
+      "controls": [
+        { "taxable": 0, "total": 1143.25 },
+        { "taxable": 1, "total": 1127.06 },
+        { "taxable": 200, "total": 1132.06 }
+      ]
+    },
+    "nonworker": {
+      "wages": [8000, 0],
+      "premium": 8000,
+      "pension": 1,
+      "dependent": 43.71,
+      "independent": 22.14,
+      "refund": 21.577792
+    },
+    "earners": { "wages": [6000, 7000], "refund": 18.88, "total": 1369.98 },
+    "premium": { "wages": [1000, 8000], "premium": 8000, "total": 169.16, "jointRefund": 24.275016 }
+  },
+  "city": { "wages": 400, "pension": 80, "refund": 1.07889, "independent": 37.87, "dependent": 53.95 },
+  "households": {
+    "seniorOrBlind": { "wages": [3000], "pension": 1800, "state": 147, "total": 378.6 },
+    "student": { "wages": [8000], "state": 246, "total": 863.6, "independentState": 148, "independentTotal": 765.6 },
+    "twoDependents": { "wages": [500, 500], "state": 30, "total": 107.2 },
+    "worker": { "wages": [10000, 0], "state": 0, "total": 772, "refund": 26.97224 },
+    "studentRefund": 21.577792
+  }
+}

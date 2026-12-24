@@ -10,6 +10,7 @@ import type {
 } from "../contracts/stages.ts";
 import type { Covered, Evidence, Jurisdiction, ResolvedInput } from "../contracts/values.ts";
 import type { FederalData, JurisdictionData, ProgramSet, UsYearData } from "../data/schema.ts";
+import { assumedSeniorResidence, type ExampleScenario, ohioPublicationFacts } from "../data/senior-residences.ts";
 import { createHouseholdDefaultsResolver, resolveJurisdictionInputs } from "./defaults/resolve.ts";
 import { calculateDefaultTaxes } from "./defaults/taxes.ts";
 import { calculateFederalPayroll, calculateWageBases } from "./federal/index.ts";
@@ -30,6 +31,7 @@ import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { lakeGap, pensionGap, unknownIndianaPension } from "./state/base/regions/mw/indiana.ts";
 import { type KansasClaim, ksClaimSchema } from "./state/ks/homestead.ts";
 import { kansasPaymentGap } from "./state/ks/refunds.ts";
+import { ohioHistoryNote } from "./state/mi-oh-claims.ts";
 import { moBillFullyRefundable } from "./state/mo/property-credit.ts";
 import { withPaWorkers } from "./state/northeast.ts";
 import { priceNmExposure } from "./state/west/new-mexico.ts";
@@ -260,8 +262,13 @@ function calculateBar(
   }
   if (ohio?.trial) resolved = ohio.trial;
   else if (jurisdiction === "US-OH" && !uncertainDisability) {
+    const example = assumedSeniorResidence(scenario, jurisdiction);
+    if (filingUnit.ohPriorLumpSumRetirementCredit === undefined && example?.ohPriorRetirementElection !== undefined)
+      resolved = { ...resolved, ohPriorRetirementBound: example.ohPriorRetirementElection };
     const priced = priceOhioBounds(
       scenario,
+      federalData,
+      !!(example?.ohFullYearEmployerPlan && example.ohScheduleAMedicalOnly),
       data,
       quantities,
       resolved,
@@ -459,6 +466,8 @@ function calculateBar(
       .filter(credit => credit.amount > 0 || credit.assumption)
       .map(credit => credit.evidence);
     const assumptions = credits.flatMap(credit => (credit.assumption ? [credit.assumption] : []));
+    const history = jurisdiction === "US-OH" && ohioHistoryNote(scenario, inputs, best, data);
+    if (history) assumptions.unshift(history);
     lines.push(
       incomeLine("federal-income", "US", best.federal.netIncomeTax, federalEvidence, estimated),
       incomeLine(
@@ -468,7 +477,7 @@ function calculateBar(
           ? best.stateTaxes[0].returnLines.incomeTaxAfterCredits
           : best.stateTaxes.reduce((s, t) => s + t.netIncomeTax, 0),
         [...stateEvidence, ...appliedCreditEvidence],
-        estimated,
+        estimated || !!history,
         assumptions.join(" "),
       ),
     );
@@ -542,8 +551,13 @@ function calculateBar(
 const resolveQuantities = createHouseholdDefaultsResolver(calculateWageBases);
 
 /** Resolve the home household once, then compare each supplied jurisdiction for the same tax year. */
-export function calculateHousehold(raw: UsScenario, data: UsYearData, options: HouseholdOptions = {}): HouseholdResult {
-  let scenario = parseScenario(raw);
+export function calculateHousehold(
+  raw: ExampleScenario,
+  data: UsYearData,
+  options: HouseholdOptions = {},
+): HouseholdResult {
+  let scenario: ExampleScenario = parseScenario(raw);
+  if (raw[ohioPublicationFacts]) scenario[ohioPublicationFacts] = raw[ohioPublicationFacts];
   const override = options.salesTaxOverride;
   const actual =
     override?.home === scenario.home && override.year === scenario.year ? override.eligibleGeneralSalesTax : undefined;

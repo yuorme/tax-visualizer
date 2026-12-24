@@ -1,0 +1,42 @@
+Title: 2026-27 Lottery and First Dollar Credit, maximum credit values
+URL: https://www.revenue.wi.gov/Pages/SLF/COTVC-News/2026-11-20.aspx
+Fetched: 2026-12-23
+SHA-256 of the original: f3b5f6f2a1798aa9f3609eb92cb49ef30a5f489716d8972dd9fd45029009a747
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+# 2026-27 Lottery and First Dollar Credit – Maximum Credit Values
+
+Content_Area1
+
+November 20, 2026
+
+To: Municipal Clerks and County Treasurers
+Cc: County Clerks and Municipal Treasurers
+
+The Wisconsin Department of Revenue (DOR), State and Local Finance Division, posted the following notices and reports to our website today, November 20, 2026. Use this information for the December 2026 property tax bills.
+
+## First Dollar Credit
+
+For 2026-2027, the first dollar maximum credit value is $9,200.
+
+Notice and report are available on our website:
+
+- Calculation notice – calculation notices for each municipality
+- Credit amounts – summary report
+
+## Lottery and Gaming Credit
+
+For 2026-2027, the lottery and gaming maximum credit value is $29,900.
+
+Notice and report are available on our website:
+
+- Calculation notice – calculation notices for each municipality
+- Credit amounts – summary report
+
+## Questions?
+
+Contact us at lgs@wisconsin.gov.
+
+​
+Back to top button

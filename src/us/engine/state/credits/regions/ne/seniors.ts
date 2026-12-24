@@ -2,17 +2,17 @@ import materiality from "../../../../../../../data/us/materiality.json" with { t
 import { seniorResidenceExample } from "../../../../../data/senior-residences.ts";
 import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
-import { massachusettsAdjustments, netBenefits } from "../../../base/regions/ne/retirement.ts";
+import { maineRepayment, massachusettsAdjustments, netBenefits } from "../../../base/regions/ne/retirement.ts";
 import { amount, CoverageError, federalLines, number } from "../../shared.ts";
 import type { CreditComponentDefinition, CreditEnvironment } from "../../types.ts";
 import { claimed, roundedPercentOf, statusSuffix } from "./common.ts";
 
 // PTFC/STFC lines 2a–3 restore the benefits excluded from federal total income.
 export function fairnessIncome({ input, federalData }: CreditEnvironment) {
-  const bounds = netBenefits(input, federalData);
-  const benefits = input.jurisdictionInputs.northeastClaimBound === "maximum" ? bounds.minimum : bounds.maximum;
+  const { maximum, repayment } = netBenefits(input, federalData);
+  const repaid = maineRepayment(input.jurisdictionInputs, repayment) / 100;
   return Math.round(
-    decimalSum(federalLines(input).adjustedGrossIncome, benefits, -taxableBenefitTotal(input.filingUnit)),
+    decimalSum(federalLines(input).adjustedGrossIncome, maximum, -repaid, -taxableBenefitTotal(input.filingUnit)),
   );
 }
 

@@ -60,7 +60,9 @@ acceptance:
     - US-NM
     - US-NV
     - US-NY
+    - US-OH
     - US-OK
+    - US-OR
     - US-PA
     - US-RI
     - US-SC
@@ -71,6 +73,7 @@ acceptance:
     - US-VA
     - US-VT
     - US-WA
+    - US-WI
     - US-WV
     - US-WY
 
@@ -96,6 +99,19 @@ issueLinks:
 # notOfferedIn and onlyIn mirror where the editor offers an entry; anywhere else the scenario schema must accept it.
 editableInputs:
   profiles: [single, mfj-two-children]
+  # Oregon Workers' Benefit Fund entries, checked for each paid adult by src/us/publication/oregon-hours.ts. Employees
+  # pay half of 1.8 cents an hour, rounded half up to a cent (DCBS form 4999 pp. 4-5, OAR 436-070-0020(1)(b)):
+  # 52 weeks x $0.36 = $18.72, 1,200 x $0.009 = $10.80, 1,246.5 x $0.009 = $11.2185 and 4,000 x $0.009 = $36, with
+  # no yearly limit on hours. Hand calculations, not engine output: docs/verification/2026/us/p1015.md and p1013.md.
+  orWbfHours:
+    untrackedFlatUsd: 18.72
+    annual:
+      - { entry: "2080", usd: 18.72 }
+      - { entry: "1200", usd: 10.8 }
+      - { entry: "1246.5", usd: 11.22 }
+      - { entry: "4000", usd: 36 }
+      - { entry: "0", usd: 0 }
+    rejected: ["-1", "1.2.3", "0x10", "Infinity", "full time"]
   edits:
     - id: taxable-spending
       label: Annual taxable spending
@@ -172,6 +188,7 @@ editableInputs:
       userEnteredLines: [property]
     - id: property-bill-before-relief
       label: Actual property tax bill before relief
+      notOfferedIn: [US-WI]
       tenure: owner
       homeOverrides: { annualPropertyBill: 6000, propertyReliefAlreadyIncluded: false }
       effects:

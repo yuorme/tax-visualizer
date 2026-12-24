@@ -1989,7 +1989,7 @@ employeePayroll:
         wage-base: Wages underORS316.162, after125/traditional401(k)exclusions. Measure120 rejectedMay19; do not apply
           proposed.2%.
     - id: or-workers-benefit-fund
-      program: or-workers-benefit-fund-v2
+      program: or-workers-benefit-fund-v3
       stage: employee-payroll
       effective:
         from: 2026-01-01
@@ -2025,7 +2025,18 @@ employeePayroll:
             basis: derived
             estimated: true
             derivation: Untracked weekly or biweekly flat method for 52 weeks × 40 hours.
-              Missing reporting facts leave coverage incomplete (#1015).
+        # One-time Oregon choice, 2026-12-23. Use a full working year only for unanswered workers.
+        full-time-annual-hours:
+          status: available
+          value: 2080
+          unit: count
+          evidence:
+            sources: [p4-w-or-wbf-detail]
+            vintage: "2026"
+            basis: derived
+            estimated: true
+            derivation: Assume full-time work at the DCBS weekly flat benchmark of 40 hours
+              for 52 weeks when assessable hours are blank. This does not elect flat reporting.
 housingCredits:
   status: available
   programs:

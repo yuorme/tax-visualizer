@@ -34,6 +34,10 @@ function taxAmount(line: TaxLine | undefined) {
   return !line || line.status === "missing" ? NaN : line.status === "inapplicable" ? 0 : line.amount;
 }
 
+export function localRefundAmount(lines: readonly TaxLine[]) {
+  return -lines.filter(l => l.category === "refundable-credit").reduce((n, l) => n + taxAmount(l), 0);
+}
+
 // Apply these checks even when the worksheet has no separately filed state net.
 // Keep the filed total and its existing method-specific bounds independent.
 export function worksheetLineFailures(
@@ -100,9 +104,8 @@ export function worksheetLineFailures(
   // return methods with their own bounds in filedWorksheet.
   const state = prefix + (declared.has(`${prefix}carried-income`) ? "carried-income" : "state-income");
   if (declared.has(state) && input.state !== "RI" && input.state !== "VA") check(state, actual("state-income"));
-  const refund = `${prefix}local-refund`;
-  if (supplied(refund))
-    check(refund, -tax.lines.filter(l => l.category === "refundable-credit").reduce((n, l) => n + taxAmount(l), 0));
+  const refund = input.state === "OH" ? "default-local-refund" : `${prefix}local-refund`;
+  if (input.state === "OH" || supplied(refund)) check(refund, localRefundAmount(tax.lines));
   const award = worksheetAwards(input, incomeTax.value.stateTaxes);
   for (const field of Object.keys(plan?.credits ?? {})) {
     if (!declared.has(field)) continue;

@@ -58,12 +58,12 @@
     {
       "fields": ["federal_gasoline", "state_gasoline"],
       "file": "p4-sa-eia-fuel.txt",
-      "line": "January and July 2026, federal E4 = $0.184 and Florida D18 = $0.40096 per gallon, including the statewide minimum local-option tax"
+      "line": "January and July 2026, federal E4 = $0.184 and Florida D18 = $0.40096 per gallon, with cell L18 noting the $0.06/gal statewide minimum local-option fee already included in D18"
     },
     {
       "fields": ["state_gasoline"],
       "file": "p4-sa-fl-fuel.txt",
-      "line": "Motor fuel section, fuel rates and minimum local-option charge"
+      "line": "Florida Fuel Tax overview, fuel-tax components (inspection fee, state tax, local option tax, and pollutants tax)"
     },
     {
       "fields": ["property"],
@@ -142,5 +142,5 @@
       "signedUSD": 12837.1625
     }
   ],
-  "digest": "caeb911ad8f2371eb49f21b64fa5985be28cfb12fbced66264f219cb45316833"
+  "digest": "ba591c43e8e6723313091cfcf0ec5dc9bec54056f24767c932ad4d6080dd1b2d"
 }

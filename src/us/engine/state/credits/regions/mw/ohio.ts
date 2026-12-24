@@ -2,6 +2,7 @@ import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { ohioExemptions, ohioFacts, ohioFederalUnit } from "../../../base/regions/mw/ohio.ts";
 import { ohioTaxablePension } from "../../../base/regions/mw/ohio-local.ts";
+import { ohioCarryQuestion } from "../../../mi-oh-claims.ts";
 import { nonrefundableCareMatch } from "../../form-2441-match.ts";
 import { CoverageError, number, requiredCredit, rows } from "../../shared.ts";
 import type { CreditInput, CreditRegistry } from "../../types.ts";
@@ -17,7 +18,7 @@ function multiple(params: Fields, age: number) {
 function creditFacts(input: CreditInput) {
   const f = input.jurisdictionInputs;
   const unit = ohioFacts(ohioFederalUnit(input), f.ordinaryPrivatePension);
-  const prior = unit.ohPriorLumpSumRetirementCredit ?? f.ohPriorRetirementBound;
+  const prior = unit.ohPriorLumpSumRetirementCredit ?? f.ohPriorRetirementBound ?? false;
   const distribution = unit.ohPriorLumpSumDistributionCredit ?? f.ohPriorDistributionBound;
   // For unallocated joint history compare both recipients against each sole owner.
   const retirementKnown = unit.adults.some(a => a.ohPriorRetirementRecipient);
@@ -75,15 +76,9 @@ function retirementTiers(params: Fields) {
 // (C) is independent of the other spouse's election. Only a repeat recipient
 // exchanges their own (D) carry for a capped (E) credit.
 function lumpAwards(unit: ReturnType<typeof creditFacts>, params: Fields, input: CreditInput) {
-  if (unit.ohPriorLumpSumRetirementCredit === undefined)
-    throw new CoverageError("ohPriorLumpSumRetirementCredit", "Confirm line 3 election history (#664)");
   const { awardFor } = retirementTiers(params);
   const carry = unit.ohPriorLumpSumRetirementCredit ? unit.ohAnnualLumpSumCarryforward : 0;
-  if (carry === undefined)
-    throw new CoverageError(
-      "ohAnnualLumpSumCarryforward",
-      "Enter the original worksheet carryforward for the second election (#664)",
-    );
+  if (carry === undefined) throw new CoverageError("ohAnnualLumpSumCarryforward", ohioCarryQuestion);
   const claims = retirementRecipients(unit).map(a => {
     if (a.ohRetirementIncome === undefined || a.ohRetirementIncome > (a.annualQualifyingPension ?? 0))
       throw new CoverageError("ohRetirementIncome", "Enter the recipient's taxable retirement amount (#664)");
@@ -123,11 +118,6 @@ const annual: CreditRegistry = {
     scope: "filing-unit",
     calculate: ({ input }) => {
       const unit = creditFacts(input);
-      if (unit.ohPriorLumpSumRetirementCredit === undefined && input.schedule.taxBeforeCredits > 0)
-        throw new CoverageError(
-          "ohPriorLumpSumRetirementCredit",
-          "Confirm prior retirement election history for the annual carryforward (#664)",
-        );
       if (!unit.ohPriorLumpSumRetirementCredit || !input.schedule.taxBeforeCredits) return { amount: 0 };
       // Above the current election limit (D) still applies.
       const credits = input.data.incomeTax.credits;
@@ -136,11 +126,13 @@ const annual: CreditRegistry = {
       if (current && retirementRecipients(unit).length && belowLimit(input, current.params))
         return { amount: lumpAwards(unit, current.params, input).retained };
       if (unit.ohAnnualLumpSumCarryforward === undefined)
-        throw new CoverageError(
-          "ohAnnualLumpSumCarryforward",
-          "Enter the annual worksheet carryforward, including zero (#664)",
-        );
-      return { amount: unit.ohAnnualLumpSumCarryforward };
+        throw new CoverageError("ohAnnualLumpSumCarryforward", ohioCarryQuestion);
+      return {
+        amount: unit.ohAnnualLumpSumCarryforward,
+        ...(input.filingUnit.ohAnnualLumpSumCarryforward === undefined && {
+          assumption: "Assumes zero annual Ohio retirement carryforward.",
+        }),
+      };
     },
   },
   "oh-retirement-income-v1": {
@@ -169,10 +161,7 @@ const annual: CreditRegistry = {
           }),
         ),
       );
-      const award = awardFor(eligible);
-      if (award && unit.ohPriorLumpSumRetirementCredit === undefined)
-        throw new CoverageError("ohPriorLumpSumRetirementCredit", "Enter the prior lump-sum retirement election");
-      return { amount: award };
+      return { amount: awardFor(eligible) };
     },
   },
   "oh-senior-credit-v1": {

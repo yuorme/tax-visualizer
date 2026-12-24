@@ -1,0 +1,178 @@
+Title: PA Personal Income Tax Guide, Tax Forgiveness
+URL: https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/papersonalincometaxguide/documents/pitguide_taxforgiveness.pdf
+Fetched: 2026-12-23
+SHA-256 of the original: 7a60405ead87e2ddffed94c1b004d6c9e69387592be281b63f9de45e8189bfa1
+Publication date modified: 2020-04-24
+PDF pages: 1-4 of 9
+Text extract made by `npm run fetch-source`. Check figures against the original when layout matters (tables).
+================================================================================
+
+--- PDF page 1 of 9 ---
+
+PENNSYLVANIA PERSONAL INCOME TAX GUIDE
+TAX FORGIVENESS
+DSM-12 (03-2019) 1 of 9 www.revenue.pa.gov
+Table of Contents
+Special Tax Provisions for Poverty – Overview ................................................................................................................. 2
+Claimant ................................................................................................................................................................................. 2
+Eligible Claimant ................................................................................................................................................................. 2
+Nonresident or Part-Year Resident Claimant ..................................................................................................................... 2
+Dependent Child as a Claimant .......................................................................................................................................... 2
+Deceased Claimant............................................................................................................................................................. 3
+Annualization of Income ..................................................................................................................................................... 3
+One Spouse a Dependent (of a Parent, Grandparent, etc.) ............................................................................................... 4
+Dependent Child of a Claiment ............................................................................................................................................ 4
+Definitions ........................................................................................................................................................................... 4
+Poverty (Eligibility) Income .................................................................................................................................................. 5
+Exclusions From Poverty (Eligibility) Income ...................................................................................................................... 6
+Deductions From Poverty (Eligibility) Income ..................................................................................................................... 7
+Poverty (Eligibility) Income Determines Amount of Tax Forgiveness................................................................................. 7
+Proof of Eligibility ................................................................................................................................................................. 8
+Forms .................................................................................................................................................................................. 8
+Dependents......................................................................................................................................................................... 8
+Claiming Tax Forgiveness.................................................................................................................................................... 8
+Eligibility Income Tables ...................................................................................................................................................... 8
+
+--- PDF page 2 of 9 ---
+
+PENNSYLVANIA PERSONAL INCOME TAX GUIDE
+TAX FORGIVENESS
+DSM-12 (03-2019) 2 of 9 www.revenue.pa.gov
+SPECIAL TAX PROVISIONS FOR POVERTY – OVERVIEW
+In 1974, the Pennsylvania General Assembly determined that certain citizens in the Commonwealth, because of poverty,
+needed special tax provisions. The General Assembly decided that the imposition of the personal income tax on such
+persons would deprive them and their dependents of the basic necessities of life. Since poverty is a relative concept,
+which considers actual income and the number of persons dependent on such income, the General Assembly provided
+special tax provisions for eligible individuals to relieve their economic burden.
+Tax forgiveness is a credit that allows eligible taxpayers to reduce all or part of their Pennsylvania personal income tax
+liability. Tax forgiveness:
+ Provides a reduction in tax liability, and
+ Forgives some taxpayers of their liabilities even if they have not paid their Pennsylvania personal income tax.
+CLAIMANT
+Eligible Claimant
+An eligible claimant is a person:
+ Who is subject to the Pennsylvania personal income tax, and
+ Who is not a dependent of another person for the purpose of Internal Revenue Code (IRC) § 151 of the IRC
+of 1986, except as explained in Part II, Section C of this chapter, and
+ Whose poverty income does not exceed certain eligibility amounts.
+ Who is not a ward of a federal, state or local prison, a patient in a federal or state hospital or student at a
+federal, state or local residential school for ½ year or more.
+Nonresident or Part-Year Resident Claimant
+Nonresidents and part-year residents of Pennsylvania meeting all of the eligibility requirements described in this
+chapter may claim tax forgiveness. Such claimants must include in their poverty (eligibility) income all income as
+described in Part IV of this chapter, whether earned within or outside Pennsylvania. Nonresident and part-year
+resident claimants who file paper copies of the PA-40 Individual Income Tax return must also include a copy of page
+one of their federal income tax return along with their completed PA-40 Schedule SP.
+A resident of a reciprocal agreement state with Pennsylvania-taxable income in classes other than compensation
+must include all Pennsylvania nontaxable income (including the compensation not taxable to Pennsylvania as a
+resident of a reciprocal agreement state) earned outside Pennsylvania on PA-40 Schedule SP.
+Dependent Child as a Claimant
+A dependent child may be eligible to claim tax forgiveness only if he or she is a dependent on the PA-40 Schedule SP
+of his or her parents, grandparents, or foster parents and the child’s parents, grandparents, or foster parents are
+eligible for tax forgiveness. Dependent children whose parents, grandparents, etc. are not required to file a PA-40
+Individual Income Tax Return but would qualify for tax forgiveness if they were required to file are also eligible for tax
+forgiveness. The department’s instructions allow dependent children to claim tax forgiveness because as the 1974 law
+identifies the intent of the General Assembly as described above recognized that persons were in need of special
+provisions because of poverty. Therefore, to impose the Pennsylvania personal income tax on the children of parents
+that are, because of poverty, eligible for tax forgiveness contradicts the legislative intent. The dependent child with
+taxable income in excess of $33 must file a PA-40 Individual Income Tax Return and a PA-40 Schedule SP. The child
+must also include any child support paid to his/her parent in his/her eligibility income.
+
+--- PDF page 3 of 9 ---
+
+PENNSYLVANIA PERSONAL INCOME TAX GUIDE
+TAX FORGIVENESS
+DSM-12 (03-2019) 3 of 9 www.revenue.pa.gov
+Deceased Claimant
+Pennsylvania law does not specifically exclude a decedent from qualifying for tax forgiveness. The department's
+instructions allow the executor or other person responsible for the affairs of the decedent to submit a claim on behalf
+of the decedent. The law does require that the claimant calculate eligibility (poverty) income for an entire taxable year;
+therefore, the instructions require that the person filing for the decedent with a taxable year of less than twelve months
+annualize the decedent’s income.
+Annualization of Income
+The purpose of the annualization is to ensure that only those decedents who would have qualified for forgiveness had
+they lived for the entire taxable year, receive tax forgiveness. To that end, the department requires the executor or
+other person responsible for the affairs of the decedent to annualize decedent’s eligibility (poverty) income by
+determining the amount of income the decedent would likely have earned, received or realized during the entire
+taxable year had decedent not died and had instead carried on his or her affairs in the ordinary course.
+In order to do this, the claimant must first determine the amount of actual, recurring daily/weekly/monthly income the
+decedent earned, received, or realized during decedent’s taxable year for each income class and then multiply each
+amount by 365/52/12, respectively. If there were any one-time transactions, such as the sale of
+stock or real property, these amounts should not be considered when determining the daily or monthly income for the
+decedent when annualizing the income.1
+The claimant must then add decedent’s actual income that was not earned ratably for each class of income.
+Finally, the claimant must add the income that decedent would have earned, received, or realized for each income
+class had decedent lived the entire taxable year and carried on his or her affairs in the ordinary course. For example,
+if decedent would have been entitled to receive a dividend during the taxable year, but after his or her death, as a
+result of stock owned by decedent at the time of his death, the dividend income must be included in decedent’s
+annualized income.
+Do not include the surviving spouse’s income (including one-half of any joint income received prior to the decedent’s
+date of death) in the calculation of the decedent’s eligibility income. Likewise, surviving spouses should not include
+any income in respect of a decedent, income that should be included on the PA-41 Fiduciary Income Tax return
+(estate tax return), or any income of the deceased taxpayer (including the decedent’s half of any joint income received
+prior to the decedent’s date of death) in the taxable income or in the calculation of the eligibility income of the
+surviving spouse.
+Report the difference between the total annualized taxable income and the taxable income reported on the tax return
+on Part C Line 2 of the PA-40 Schedule SP.
+The following items of income are considered to be earned ratably by day/week/month for number of
+days/weeks/months during decedent’s taxable year unless evidence contra-indicates that the income is not earned
+ratably.
+ Compensation – Exceptions include, but are not limited to, large quarterly, mid-year, or year-end bonuses,
+new employment at higher pay, loss of employment, or seasonal nature of employment.
+ Unreimbursed Business Expenses – Exceptions include, but are not limited to, large one-time expenses
+incurred during a period.
+ Interest – Exceptions include, but are not limited to, large first-time investments made during periods with
+earnings paid during periods or prior to year end. Income from S corporations and partnerships is reported
+1 The department accepts any reasonable calculation to determine a decedent’s eligibility (poverty) income
+for the entire taxable year, including the prior year’s eligibility income, or determining the actual
+daily/weekly/monthly income the decedent earned, received, or realized while living during the taxable
+year and multiplying by 365/52/12.
+
+--- PDF page 4 of 9 ---
+
+PENNSYLVANIA PERSONAL INCOME TAX GUIDE
+TAX FORGIVENESS
+DSM-12 (03-2019) 4 of 9 www.revenue.pa.gov
+using the methodology described under net income (loss) from a business, profession or farm for those
+respective entity types.
+ Dividends – Exceptions include, but are not limited to, large first-time investments made during periods with
+earnings paid during periods or prior to year end or for year-end mutual fund distributions. Income from S
+corporations and partnerships is reported using the methodology described under net income (loss) from a
+business, profession or farm for those respective entity types.
+ Net Income/Loss from a Business, Profession or Farm – Consideration must be given to the type of entity
+earning the income in order to determine the annualized income methodology. Entities and their
+methodologies are as follows:
+o Sole Proprietorship (Schedule C) – Exceptions include, but are not limited to, large jobs at particular
+points in periods, seasonal nature of certain businesses, increases in capacity due to expansion,
+decreases in capacity due to contraction or lay-offs, or sale or discontinuance of business.
+o Farm (Schedule F) – Exceptions include, but are not limited to, sales of crops or livestock in specific
+periods, seasonal nature of crop or livestock sales, increases in capacity due to expansion, decreases in
+capacity due to contraction, or sale or discontinuance of farm operations.
+o S-Corporation (PA Schedule RK-1 or NRK-1) – Considered to be earned/allowable ratably for full-year
+residents by day for number of days during decedent’s taxable year. Part-year residents are required to
+report income (loss) from a PA Schedule RK-1 for their increment of residency and from a PA Schedule
+NRK-1 for their increment of non-residency based upon the number of days during the period depending
+upon their residency status during that period.
+ Net Income/Loss from Rents, Royalties, Patents and Copyrights – Exceptions include, but are not limited
+to, investment in rental property during a period, sales of rental property during a period, or periods of
+vacancy. Income/loss from S corporations and partnerships is reported using the methodology described
+under net income (loss) from a business, profession or farm for those respective entity types.
+ Other Deductions – Exceptions include, but are not limited to, expenses incurred for one time investments or
+large amounts paid into a tuition account program in one specific period.
+One Spouse a Dependent (of a Parent, Grandparent, etc.)
+Even though married taxpayers meet the income requirements for claiming tax forgiveness when one spouse is a
+dependent on another person’s federal income tax return, they may not claim tax forgiveness jointly. The dependent
+spouse is not an eligible claimant. The other spouse is eligible, and should complete PA-40 Schedule SP. The eligible
+spouse may not claim his or her spouse as a dependent, because only
+children are dependents. The eligible spouse must include his or her spouse’s eligibility income when calculating total
+eligibility income on PA-40 Schedule SP. In this case, each spouse must file separately.
+Example: Scott is a dependent on his parents’ federal income tax return and is not eligible for tax forgiveness.
+His wife, Paula, is not a dependent, and may complete
+PA-40 Schedule SP. Paula may not claim Scott as a dependent, but must include his
+eligibility income when calculating her total eligibility income. Additionally, if Scott’s parents qualify for tax
+forgiveness, Scott may also qualify if he includes Paula’s income in his total eligibility income.
+DEPENDENT CHILD OF A CLAIMANT
+Definitions
+ Dependent - The definition of dependent is a minor or adult natural child, adopted child, grandchild, or foster
+child of a claimant who is the dependent of a claimant for purposes of IRC § 151. The department follows the
+requirements of the IRC.

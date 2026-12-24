@@ -70,5 +70,9 @@ approve and list should-fix findings for the follow-up issue. The separate minor
   tenure changes. Entering a bill must not drop or double-count a credit. Test both entry orders.
 - For each published result affected by the change, verify reachability from `defaultUsScenario()` through
   questions the editor offers. Linked gaps remain acceptable in interim reviews under the criteria above.
+- Before publishing a state, use page controls only and leave optional answers blank. Try four working-age households
+  with these wages ([#1153 baseline at `5cb4210e`](https://github.com/yuorme/tax-visualizer/issues/1153)) —
+  single renter $70,000, single owner $70,000, joint owners $95,000 + $45,000, and joint renters $60,000 + $40,000
+  with children aged 5 and 9. List each blank that stops a total.
 - Compare random edit sequences with `main`. Include edits made while another field is blank or rejected, refused
   text typed key by key, and removal then re-entry ([M12](../retros/milestone-12-part-5.md)).

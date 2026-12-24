@@ -5,6 +5,7 @@ import { socialSecurityMaxTaxableRate } from "../../engine/federal/seniors.ts";
 import { calculateHousehold, type HouseholdJurisdictionResult } from "../../engine/household.ts";
 import { maineProviderLimits } from "../../engine/state/credits/regions/ne/maine-care.ts";
 import { nmCountyEligible } from "../../engine/state/credits/regions/w/housing.ts";
+import { ohioHistoryAssumption } from "../../engine/state/mi-oh-claims.ts";
 
 export interface EstimateRequest {
   scenario: UsScenario;
@@ -199,6 +200,20 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
       sources: "evidence" in input ? input.evidence.sources.map(id => sources[id]) : [],
     });
   }
+  const spending = quantities.annualTaxableSpending;
+  if (
+    scenario.home === "US-DC" &&
+    scenario.tenure === "renter" &&
+    spending.status === "available" &&
+    spending.origin === "Default"
+  ) {
+    const note =
+      "If you leave both housing subsidy and the rental supplement blank, the sales estimate assumes no rental assistance.";
+    quantities.annualTaxableSpending = {
+      ...spending,
+      evidence: { ...spending.evidence, derivation: [spending.evidence.derivation, note].filter(Boolean).join(" ") },
+    };
+  }
   add("Taxable spending", quantities.annualTaxableSpending);
   if (scenario.tenure === "owner") add("Home value", quantities.homeValue);
   else add("Qualifying rent", home?.inputs.dcLaunchLease ?? quantities.monthlyQualifyingRent);
@@ -210,13 +225,29 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
       add(`Earner ${i + 1} traditional 401(k)`, worker.traditional401k);
       add(`Earner ${i + 1} Roth 401(k)`, worker.roth401k);
     }
+  function wbfDisclosure(tax?: HouseholdJurisdictionResult["tax"]) {
+    const line = tax?.lines.find(line => line.id === "or-workers-benefit-fund");
+    if (line?.amount === undefined || !line.assumption) return;
+    const earners = line.assumption.match(/earner \d+/g) ?? [];
+    const detail = earners.length === 1 ? line.assumption.replace(" hours each", " hours") : line.assumption;
+    const evidence = line.evidence.find(e => e.sources.length === 1 && e.sources.includes("p4-w-or-wbf-detail"));
+    return { amount: line.amount, detail, earners: earners.join(" and "), evidence };
+  }
+  const ohioHistory = (tax?: HouseholdJurisdictionResult["tax"]) =>
+    tax?.lines.some(line => "assumption" in line && line.assumption?.includes(ohioHistoryAssumption))
+      ? ohioHistoryAssumption
+      : undefined;
   function column(result?: HouseholdJurisdictionResult) {
     if (!result) return { status: "missing" } as const;
     for (const input of Object.values(result.inputs)) if (typeof input === "object") collect(input);
     if (result.inputs.miCityTax) collectEvidence(result.inputs.miCityTax.evidence);
+    const wbf = wbfDisclosure(result.tax);
+    if (wbf?.evidence) collectEvidence(wbf.evidence);
     return {
       status: "available",
       tax: result.tax,
+      wbf,
+      ohioHistory: ohioHistory(result.tax),
       inputs: result.inputs,
       assumptions,
       gallons: quantities.annualGasolineUsGallons,
@@ -235,7 +266,15 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
     clearStaleNhDp8: !!nh?.clearStale,
     chart: chartMembers.map(jurisdiction => {
       const tax = results.find(r => r.jurisdiction === jurisdiction)?.tax;
-      return { jurisdiction, total: tax?.netYearlyTax ?? null, subtotal: tax?.knownTaxSubtotal ?? null };
+      const wbf = wbfDisclosure(tax);
+      const history = ohioHistory(tax);
+      return {
+        jurisdiction,
+        total: tax?.netYearlyTax ?? null,
+        subtotal: tax?.knownTaxSubtotal ?? null,
+        ...(wbf && { assumption: `Oregon WBF · ${wbf.detail}` }),
+        ...(history && { assumption: history }),
+      };
     }),
     quantities,
     sources,

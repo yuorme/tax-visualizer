@@ -1,6 +1,3 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import path from "node:path";
 import test from "node:test";
 import { context, preview, summary } from "../../../../../scripts/us/acceptance/batch.ts";
 import { acceptsRun, type Row, scoreCase } from "../../../../../scripts/us/acceptance/compare.ts";
@@ -53,118 +50,6 @@ function jointItemizer(bill: number) {
   const payment = net(schedule1(0));
   const credit = schedule1(payment);
   return { payment, credit, net: net(credit) };
-}
-
-// #794 prevents submitting WI. Build its two changed rows only in the
-// selector's temporary root. All original Midwest cells remain required.
-function stageWisconsin(root: string) {
-  const wi = path.join(root, "WI");
-  mkdirSync(wi);
-  const rows: Row[] = [];
-  const publisher = { file: "p736-ct-wi-schedule-i.txt", line: "Married filing jointly: $408,750" };
-  const findings = (["owner", "renter"] as const).map(tenure => {
-    const id = `WI/mfj-high-itemizing/${tenure}`;
-    const original = ctx.base.hand.get(id);
-    assert.ok(original);
-    const owner = tenure === "owner";
-    const { payment, credit, net } = jointItemizer(owner ? homes.WI.value * homes.WI.ratio : 0);
-    const row: Row = { state: "WI", profile: "mfj-high-itemizing", tenure };
-    for (const [k, v] of Object.entries(original)) if (v) row[k] = v;
-    rows.push({ ...row, "review-wi-net": net.toFixed(4) });
-    return {
-      id,
-      view: "aligned",
-      finding: "wi-itemized",
-      line: "state_income_tax",
-      formula:
-        "policyengine-us@2.162.1/policyengine_us/variables/gov/states/wi/tax/income/credits/itemized_deduction/wi_itemized_deduction_credit_potential.py#L37",
-      publisher,
-      modeled: owner ? 18420.9473 : 20220.9473,
-      replacement: "review-wi-net",
-      calculation: `PE skips Schedule I. Allocate $1013 including $${payment} tax paid. Form 1 gives 22501 - ${credit} - 300 - 480 = ${net}.`,
-      review: "https://github.com/yuorme/tax-visualizer/pull/811#issuecomment-7670774037",
-    };
-  });
-  const columns = Object.keys(rows[0]);
-  writeFileSync(
-    path.join(wi, "hand.csv"),
-    `${[columns, ...rows.map(row => columns.map(key => row[key]))].map(r => r.join(",")).join("\n")}\n`,
-  );
-  const source = (fields: string, file: string, line: string, derivation?: string, issue = 736) => ({
-    fields: fields.split(" "),
-    file: `${file}.txt`,
-    line,
-    ...(derivation && { estimate: { estimated: true, derivation, issue } }),
-  });
-  const fuel = "federal_gasoline state_gasoline";
-  const manifest = {
-    year: 2026,
-    state: "WI",
-    oracle: "p736-policyengine",
-    hand: "hand.csv",
-    model: "policyengine-us@2.162.1/core@3.39.0",
-    coverage: [
-      source("sales", "p4-mw-irs-2025", "Wisconsin | 1 | 5.00%", "2025 household spending band at 2026 combined rate."),
-      source("sales", "p4-mw-sales-2026", "2.90% | 5.72%"),
-      source("sales", "p4-fed-kff", "$1,672 for single"),
-      source(
-        "property",
-        "p4-sc-acs-housing",
-        "0400000US55|316500",
-        "Median value times aggregate tax over value. Renters pay no direct tax.",
-      ),
-      source("property", "p4-sc-acs-housing", "0400000US55|7411078800"),
-      source("property", "p4-sc-acs-housing", "0400000US55|647179027200"),
-      source(
-        "property",
-        "p4-mw-wi-homestead-instructions",
-        "2026 Homestead Credit Computation Table A",
-        "Net $200,000 at 15 mills for senior owners. Use paid assessment and heat included on rentals.",
-        794,
-      ),
-      source(
-        fuel,
-        "p4-mw-fhwa-vm2-2024",
-        "Wisconsin | 6,559",
-        "Light vehicle miles per driver per adult, full pass-through.",
-      ),
-      source(fuel, "p4-mw-fhwa-vm4-2024", "Wisconsin | 0.22 | 63.10"),
-      source(fuel, "p4-mw-fhwa-drivers-2024", "Wisconsin | 1,758,013"),
-      source("federal_gasoline", "p4-sa-eia-fuel", "E4=0.184"),
-      source("state_gasoline", "p4-sa-eia-fuel", "B58=0.309 | C58=0.02"),
-      source(
-        "county-income city-income default-county-income default-city-income default-local-refund",
-        "p4-mw-wi-local",
-        "Political subdivisions prohibited from levying tax on incomes",
-      ),
-      source(
-        "wi-other-worker-payroll",
-        "p4-mw-ui-financing",
-        "EMPLOYEE TAXES-Only Alaska, New Jersey, and Pennsylvania",
-      ),
-      source(
-        "wi-other-worker-payroll",
-        "p4-mw-leave-inventory",
-        "State-Run Family Leave, Medical Leave, and Temporary Disability",
-      ),
-      source("wi-other-worker-payroll", "p4-w-dol-tdi", "Currently, six states operate TDI programs"),
-      source("review-wi-net", "p4-mw-wi-instructions", "$ 804.69"),
-      source("review-wi-net", "p6c-mw-wi-irc2026", "limitation applies - reduces deductions by lesser of 80% or 3%"),
-      source("review-wi-net", "p736-wi-schedule-i", "b Interest"),
-      source("review-wi-net", "p736-ct-wi-schedule-i", "Carry the decimal to 4 places"),
-    ],
-    probes: [
-      {
-        id: findings[0].id,
-        source: publisher,
-        signedUSD: 123369.3005,
-        calculation: "68541.5859 + 18459 + 21979 + 6416.6704 + 1732.7610 + 2077.5040 + 3624.3548 + 193.1191 + 345.3053",
-      },
-    ],
-    findings,
-    digest: "72cdf462e0c5474f1ab8e3b26ad0ba62271c3046b7df9743e35016113d558205",
-  };
-  writeFileSync(path.join(wi, "evidence.json"), JSON.stringify(manifest));
 }
 
 // Only single and joint wage earners without care are editable. The six
@@ -290,12 +175,14 @@ for (const state of ["CT", "WI"] as const) {
   const column = ctx.data.jurisdictions.find(c => c.jurisdiction === home);
   const neighbour = ctx.data.jurisdictions.find(c => c.jurisdiction === homes[state].neighbour);
   assert.ok(column && neighbour);
-  test(`${state} signed totals and assessment gaps on each offered edit`, () => {
+  test(`${state} signed totals on each offered edit and gaps on legacy gross bills`, () => {
     let count = 0;
+    let legacy = 0;
     for (const profile of ctx.launch.profiles.filter(p => ctx.launch.editableInputs.profiles.includes(p.id))) {
       for (const tenure of profile.tenures) {
         for (const edit of ctx.launch.editableInputs.edits) {
-          if (!offered(edit, profile.id, tenure, home)) continue;
+          const savedGross = state === "WI" && tenure === "owner" && edit.id === "property-bill-before-relief";
+          if (!offered(edit, profile.id, tenure, home) && !savedGross) continue;
           const id = [home, profile.id, tenure, edit.id].join("/");
           const scenario = editedScenario(profileScenario(profile, tenure, home), edit);
           assert.ok(!("invalid" in scenario), id);
@@ -304,7 +191,9 @@ for (const state of ["CT", "WI"] as const) {
             jurisdictions: [column],
           }).results[0];
           count++;
-          if (state === "WI" && edit.id === "property-bill-before-relief") {
+          if (savedGross) {
+            assert.equal(offered(edit, profile.id, tenure, home), false);
+            legacy++;
             assert.equal(tax.status, "incomplete", id);
             assert.equal(tax.lines.find(l => l.id === "property")?.status, "missing");
             assert.ok(
@@ -321,28 +210,25 @@ for (const state of ["CT", "WI"] as const) {
       }
     }
     assert.equal(count, 58);
+    assert.equal(legacy, state === "WI" ? 2 : 0);
   });
 
   test(`${state} raw discrepancies, cash claims, credits and both publication views`, t => {
-    const root = state === "WI" ? mkdtempSync(path.join(tmpdir(), "p915-")) : undefined;
-    if (root) {
-      t.after(() => rmSync(root, { recursive: true, force: true }));
-      stageWisconsin(root);
-    }
-    const result = preview(state, ctx, root);
+    const result = preview(state, ctx);
     const detail = summary(result);
     const { exceptions, ...counts } = detail;
     t.diagnostic(JSON.stringify(counts));
     assert.equal(exceptions.length, detail.rawMismatch);
     assert.equal(detail.pass, 30);
     assert.equal(detail.rawMismatch, state === "CT" ? 4 : 2);
-    assert.equal(detail.otherBlockers, state === "CT" ? 0 : 2);
-    const evidence = readEvidence(state, root);
+    assert.equal(detail.otherBlockers, 0);
+    assert.equal(result.status.status, "published");
+    const evidence = readEvidence(state);
     for (const sample of assert.cases(new Set([state]), result.launch, ctx.data)) {
       const { profile, tenure, county, incomeTaxPayment } = sample.input;
       assert.equal(county, null);
       const id = [state, profile, tenure].join("/");
-      if (state === "CT") assert.check(id);
+      assert.check(id);
       const { tax, incomeTax } = sample.result;
       assert.equal(tax.status, "complete", id);
       assert.equal(incomeTax.status, "complete", id);
@@ -371,8 +257,11 @@ for (const state of ["CT", "WI"] as const) {
       }
       if (state === "CT")
         assert.equal(tax.lines.find(l => l.id === "ct-paid-leave")?.amount, Number(sheet["ct-paid-leave"]), id);
-      if (state === "WI" && profile === "mfj-high-itemizing")
-        assert.equal(incomeTaxPayment, jointItemizer(Number(sheet.property)).payment);
+      if (state === "WI" && profile === "mfj-high-itemizing") {
+        const itemizer = jointItemizer(Number(sheet.property));
+        assert.equal(incomeTaxPayment, itemizer.payment);
+        assert.equal(Number(sheet["review-wi-net"]), itemizer.net, id);
+      }
       const p = result.launch.profiles.find(p => p.id === profile);
       assert.ok(p);
       const s = profileScenario(p, tenure, neighbour.jurisdiction, home);
@@ -386,6 +275,36 @@ for (const state of ["CT", "WI"] as const) {
       const run = scoreCase(sample, result.tables, evidence);
       assert.ok(acceptsRun(run) && run.comparable && run.handDelta !== undefined, id);
       assert.ok(assert.atMost(run.comparable.delta + run.handDelta + shift, 0, 15), id);
+      // The signed total can hide a missing zero or two offsetting charges (#915).
+      const rescore = (changes: Row) => {
+        const hand = new Map(result.tables.hand).set(id, { ...sheet, ...changes });
+        return acceptsRun(scoreCase(sample, { ...result.tables, hand }, evidence));
+      };
+      for (const field of ["sales", "property", "federal_gasoline", "state_gasoline", "county-income", "city-income"]) {
+        assert.ok(sheet[field]?.trim(), `${id}/${field}`);
+        const line: HouseholdJurisdictionResult["tax"]["lines"][number] | undefined = tax.lines.find(
+          l => l.id === field.replace("_", "-"),
+        );
+        assert.ok(line, `${id}/${field}`);
+        const amount: number | undefined = line.status === "inapplicable" ? 0 : line.amount;
+        assert.ok(amount !== undefined && assert.within(amount, Number(sheet[field]), 0.01), `${id}/${field}`);
+      }
+      const plus = { property: String(Number(sheet.property) + 14) };
+      const minus = { state_gasoline: String(Number(sheet.state_gasoline) - 14) };
+      for (const changes of [plus, minus, { ...plus, ...minus }])
+        assert.ok(!rescore(changes), `${id} accepted ${JSON.stringify(changes)}`);
+      const zeros: string[] = [];
+      for (const field of new Set(evidence.coverage.flatMap(c => c.fields))) {
+        // Only the two reviewed joint returns carry a replacement net tax.
+        if (field === "review-wi-net" && profile !== "mfj-high-itemizing") continue;
+        assert.ok(sheet[field]?.trim() && Number.isFinite(Number(sheet[field])), `${id}/${field}`);
+        // Neither state substitutes a county, so the scorer has no second return for the default cells.
+        if (Number(sheet[field]) === 0 && !field.startsWith("default-")) zeros.push(field);
+      }
+      // The scorer never reads this WI cell, so a wrong amount would otherwise pass.
+      if (state === "WI") assert.equal(Number(sheet["default-local-refund"]), 0, `${id}/default-local-refund`);
+      assert.ok(zeros.includes("county-income") && zeros.includes("city-income"), id);
+      for (const field of zeros) assert.ok(!rescore({ [field]: "" }), `${id} accepted a blank ${field}`);
       const finding = evidence.findings.find(f => f.id === id);
       const raw = scoreCase(sample, result.tables, { ...evidence, findings: [] });
       assert.equal(acceptsRun(raw), !finding, id);

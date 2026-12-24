@@ -213,6 +213,12 @@ export function excessBenefitRepayment(unit: FilingUnit, data: FederalData) {
   return { deduction: claim.includedInPriorIncome, credit: claim.priorTaxDecrease };
 }
 
+/** Unearned income a dependent's standard deduction still covers beyond their wages. */
+export function dependentEarnedIncrement(data: FederalData, unit: FilingUnit): number {
+  const { params } = program(data, "incomeTax", seniorProgram, unit.filingStatus);
+  return number(params, "dependent-earned-increment", "USD/year");
+}
+
 export function seniorReturn(
   unit: FilingUnit,
   data: FederalData,

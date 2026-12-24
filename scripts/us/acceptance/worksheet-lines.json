@@ -1343,6 +1343,87 @@
       "nyc-dependent-care-inventory": ["nyc-dependent-care-inventory"]
     }
   },
+  "OH": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "federal-actc",
+      "federal-additional-medicare",
+      "federal-agi",
+      "federal-care",
+      "federal-ctc",
+      "federal-eic",
+      "federal-income",
+      "federal-medicare",
+      "federal-regular",
+      "federal-social-security",
+      "federal-taxable",
+      "federal_gasoline",
+      "oh-agi",
+      "oh-city-credit",
+      "oh-city-home",
+      "oh-city-work",
+      "oh-eitc",
+      "oh-exemption",
+      "oh-exemption-credit",
+      "oh-lump-sum-retirement-carryforward",
+      "oh-other-worker-payroll",
+      "oh-retirement",
+      "oh-school-levy",
+      "oh-school-senior",
+      "oh-senior",
+      "oh-tax",
+      "oh-taxable",
+      "oh-working-age-housing-credit",
+      "property",
+      "sales",
+      "signed",
+      "state-income",
+      "state-payment",
+      "state-refund",
+      "state_gasoline"
+    ],
+    "sparse": {
+      "oh-dependent-care": [
+        "hoh-child-care/owner",
+        "hoh-child-care/renter",
+        "mfj-child-care/owner",
+        "mfj-child-care/renter"
+      ],
+      "oh-joint-credit": [
+        "mfj-child-care/owner",
+        "mfj-child-care/renter",
+        "mfj-eitc-two-children/owner",
+        "mfj-eitc-two-children/renter",
+        "mfj-high-itemizing/owner",
+        "mfj-high-itemizing/renter",
+        "mfj-no-children/owner",
+        "mfj-no-children/renter",
+        "mfj-senior-retired/owner",
+        "mfj-senior-retired/renter",
+        "mfj-senior-working/owner",
+        "mfj-senior-working/renter",
+        "mfj-two-children/owner",
+        "mfj-two-children/renter"
+      ]
+    },
+    "references": [],
+    "payroll": ["oh-other-worker-payroll"],
+    "credits": {
+      "oh-dependent-care": ["oh-dependent-care"],
+      "oh-eitc": ["oh-eitc"],
+      "oh-exemption-credit": ["oh-exemption-credit"],
+      "oh-joint-credit": ["oh-joint-credit"],
+      "oh-lump-sum-retirement-carryforward": ["oh-lump-sum-retirement-carryforward"],
+      "oh-retirement": ["oh-retirement"],
+      "oh-senior": ["oh-senior"],
+      "oh-working-age-housing-credit": ["oh-working-age-housing-credit"]
+    }
+  },
   "OK": {
     "hand": "hand.csv",
     "required": [
@@ -1841,6 +1922,27 @@
       "wa-ui-employee-zero",
       "wa-workers-compensation-employee"
     ],
+    "credits": {}
+  },
+  "WI": {
+    "hand": "hand.csv",
+    "required": [
+      "city-income",
+      "county-income",
+      "default-city-income",
+      "default-county-income",
+      "default-local-refund",
+      "federal_gasoline",
+      "property",
+      "sales",
+      "state_gasoline",
+      "wi-other-worker-payroll"
+    ],
+    "sparse": {
+      "review-wi-net": ["mfj-high-itemizing/owner", "mfj-high-itemizing/renter"]
+    },
+    "references": [],
+    "payroll": ["wi-other-worker-payroll"],
     "credits": {}
   },
   "WV": {

@@ -294,6 +294,24 @@ const dependentCare = z.strictObject({
     .optional(),
 });
 
+// Filing adults who were owners of record or rent-paying tenants for the qualifying payment, and one tenant's part.
+const dcPayers = {
+  eligibleClaimantIds: z.array(z.string().min(1)).optional(),
+  rentShare: z.strictObject({ id: z.string().min(1), monthly: nonnegativeSchema }).optional(),
+};
+// Schedule H facts about the rental a filing unit pays for. They describe the household, so they apply to a
+// DC home and to a DC comparison column. Taxable means a private home subject to DC real property tax.
+const dcRentalSchema = z.discriminatedUnion("housing", [
+  z.strictObject({ housing: z.literal("taxable-unassisted"), ...dcPayers }),
+  z.strictObject({
+    housing: z.literal("taxable-assisted"),
+    // Title III assistance only. Zero for a voucher or other program.
+    annualRentalSupplement: nonnegativeSchema.optional(),
+    ...dcPayers,
+  }),
+  z.strictObject({ housing: z.literal("public-or-exempt") }),
+]);
+
 export const filingUnitSchema = z
   .strictObject({
     filingStatus: filingStatusSchema,
@@ -449,6 +467,8 @@ export const filingUnitSchema = z
     riAdditionalIncome: nonnegativeSchema.optional(),
     riEligibleTax: nonnegativeSchema.optional(),
     riEligibleRent: nonnegativeSchema.optional(),
+    ilEligiblePropertyTax: nonnegativeSchema.optional(),
+    meEligiblePropertyTax: nonnegativeSchema.optional(),
     meDeferredTax: nonnegativeSchema.optional(),
     maEligiblePropertyTax: nonnegativeSchema.optional(),
     // Older saves recorded one service answer for the entire return.
@@ -458,6 +478,7 @@ export const filingUnitSchema = z
     nyResidenceMonths: nonnegativeSchema.int().max(12).optional(),
     nyRealPropertyValue: nonnegativeSchema.optional(),
     maTaxableRental: z.boolean().optional(),
+    dcRental: dcRentalSchema.optional(),
     wvHeptcOtherIncome: nonnegativeSchema.optional(),
     mdPensionDisability: z.boolean().optional(),
     mdRtcEligible: z.boolean().optional(),
@@ -813,6 +834,22 @@ export const filingUnitSchema = z
     }
     if (u.dcScheduleN && !u.adults.some(a => a.id === u.dcScheduleN?.claimantId))
       ctx.addIssue({ code: "custom", path: ["dcScheduleN", "claimantId"], message: "Claimant must be a filing adult" });
+    const rental = u.dcRental;
+    if (rental && rental.housing !== "public-or-exempt") {
+      const payers = rental.eligibleClaimantIds ?? [];
+      if (new Set(payers).size !== payers.length || payers.some(id => !u.adults.some(a => a.id === id)))
+        ctx.addIssue({
+          code: "custom",
+          path: ["dcRental", "eligibleClaimantIds"],
+          message: "Identify each rent-paying filing adult once",
+        });
+      if (rental.rentShare && (payers.length !== 2 || !payers.includes(rental.rentShare.id)))
+        ctx.addIssue({
+          code: "custom",
+          path: ["dcRental", "rentShare"],
+          message: "A rent share must identify one of two rent payers",
+        });
+    }
     if (new Set(ids).size !== ids.length) ctx.addIssue({ code: "custom", message: "person IDs must be unique" });
     if (u.defaultPremiumPayerId !== undefined && !u.adults.some(a => a.id === u.defaultPremiumPayerId)) {
       ctx.addIssue({
@@ -915,9 +952,7 @@ export const homeOverridesSchema = z
         claimantId: z.string().min(1).optional(),
         // Older saves identify the claimant by calendar age. Match it to a filing adult before use.
         claimantAge: nonnegativeSchema.int().optional(),
-        // Filing adults who were owners of record or rent-paying tenants for the entered qualifying payment.
-        eligibleClaimantIds: z.array(z.string().min(1)).optional(),
-        rentShare: z.strictObject({ id: z.string().min(1), monthly: nonnegativeSchema }).optional(),
+        ...dcPayers,
         priorDcOwnerMonths: nonnegativeSchema.int().max(12).optional(),
         finalDcRentalMonths: nonnegativeSchema.int().max(12).optional(),
         priorDcRentalMonths: nonnegativeSchema.int().max(12).optional(),
@@ -1252,9 +1287,17 @@ export const comparisonBills = [
   ),
 ] as const satisfies readonly { state: Jurisdiction; key: string; name: string; hint: string }[];
 
-type ComparisonBillKey = (typeof comparisonBills)[number]["key"];
+// Saved comparisons can include the cash payments before the editor can collect
+// the corresponding qualifying amounts. Keep the form's list unchanged (#1113).
+const savedComparisonBills = [
+  ...comparisonBills,
+  comparisonKey("IL", "Illinois"),
+  comparisonKey("ME", "Maine"),
+] as const;
+
+type ComparisonBillKey = (typeof savedComparisonBills)[number]["key"];
 const optionalBill = moneyInCents.optional();
-const comparisonBillFields = Object.fromEntries(comparisonBills.map(({ key }) => [key, optionalBill])) as Record<
+const comparisonBillFields = Object.fromEntries(savedComparisonBills.map(({ key }) => [key, optionalBill])) as Record<
   ComparisonBillKey,
   typeof optionalBill
 >;
@@ -1300,7 +1343,7 @@ export const scenarioSchema = z
     seniorResidence: z.literal("launch-2026").optional(),
   })
   .superRefine((s, ctx) => {
-    for (const { state, key, name } of comparisonBills) {
+    for (const { state, key, name } of savedComparisonBills) {
       if (s[key] !== undefined && (s.home === state || s.tenure !== "owner"))
         ctx.addIssue({
           code: "custom",
@@ -1311,6 +1354,19 @@ export const scenarioSchema = z
     if (s.homeOverrides?.inLakeResidentialCreditClaimed && s.tenure !== "owner")
       ctx.addIssue({ code: "custom", message: "Lake County residential credit requires owner tenure" });
     const housing = s.homeOverrides?.dcScheduleH;
+    const rental = s.filingUnit.dcRental;
+    const share = rental && rental.housing !== "public-or-exempt" ? rental.rentShare : undefined;
+    if (
+      s.tenure === "renter" &&
+      share &&
+      s.household.monthlyQualifyingRent !== undefined &&
+      share.monthly > s.household.monthlyQualifyingRent
+    )
+      ctx.addIssue({
+        code: "custom",
+        path: ["filingUnit", "dcRental", "rentShare"],
+        message: "The payer's monthly share cannot exceed the total rent",
+      });
     if (housing) {
       const rentalFacts =
         housing.rentShare !== undefined ||
@@ -1381,11 +1437,65 @@ export const scenarioSchema = z
 /** US views submit monetary entries in whole USD. The engine also accepts historical fractional-dollar fixtures. */
 export type UsScenario = z.infer<typeof scenarioSchema>;
 
+const qualifyingPayments = [
+  { state: "US-ME", key: "meEligiblePropertyTax" },
+  { state: "US-IL", key: "ilEligiblePropertyTax" },
+] as const;
+
+export function propertyBill(s: UsScenario, state: Jurisdiction) {
+  if (s.home === state) return s.homeOverrides?.annualPropertyBill;
+  const comparison = savedComparisonBills.find(b => b.state === state);
+  return comparison && s[comparison.key];
+}
+
 /** Keep confirmations tied to the original recipients when a filing adult is removed. */
 export function pruneDcDisabilityClaimants(s: UsScenario) {
   const o = s.homeOverrides;
-  if (o && Array.isArray(o.dcDisabilityClaimants))
-    o.dcDisabilityClaimants = o.dcDisabilityClaimants.filter(id => s.filingUnit.adults.some(a => a.id === id));
+  const current = (id: string) => s.filingUnit.adults.some(a => a.id === id);
+  if (o && Array.isArray(o.dcDisabilityClaimants)) o.dcDisabilityClaimants = o.dcDisabilityClaimants.filter(current);
+  // This is also the editor's pre-validation hook for a removed spouse. A raw
+  // saved answer that never identified a filing adult still fails validation.
+  const rental = s.filingUnit.dcRental;
+  if (rental && rental.housing !== "public-or-exempt" && rental.eligibleClaimantIds?.some(id => !current(id))) {
+    // readFilingUnit copies the unit shallowly. Don't mutate the last accepted answer.
+    s.filingUnit.dcRental = { ...rental, eligibleClaimantIds: rental.eligibleClaimantIds.filter(current) };
+    delete s.filingUnit.dcRental.rentShare;
+  }
+}
+
+/** A new payer list can supersede a saved claimant by name or by calendar age. */
+export function dcRentalPayers(unit: FilingUnit, saved: NonNullable<UsScenario["homeOverrides"]>["dcScheduleH"]) {
+  const rental = unit.dcRental;
+  if (!rental || rental.housing === "public-or-exempt" || !rental.eligibleClaimantIds) return saved;
+  const claim = { ...saved };
+  delete claim.eligibleClaimantIds;
+  delete claim.rentShare;
+  if (
+    !unit.adults.some(
+      a =>
+        rental.eligibleClaimantIds?.includes(a.id) &&
+        (!claim.claimantId || claim.claimantId === a.id) &&
+        (claim.claimantAge === undefined || claim.claimantAge === a.age),
+    )
+  ) {
+    delete claim.claimantId;
+    delete claim.claimantAge;
+  }
+  return claim;
+}
+
+/** The filing unit's rental answer replaces the same facts on a DC home, so an older answer cannot return later. */
+function dropDcRentalDuplicates(s: UsScenario) {
+  const rental = s.filingUnit.dcRental;
+  const o = s.homeOverrides;
+  if (!rental || s.tenure !== "renter" || !o?.dcScheduleH) return;
+  o.dcScheduleH = dcRentalPayers(s.filingUnit, o.dcScheduleH) ?? {};
+  delete o.dcScheduleH.taxablePrivateRental;
+  // An identical home payment already sets the shared IRS table row for comparisons.
+  if (rental.housing !== "taxable-assisted" || rental.annualRentalSupplement !== o.dcScheduleH.annualRentalSupplement)
+    delete o.dcScheduleH.annualRentalSupplement;
+  if (!Object.keys(o.dcScheduleH).length) delete o.dcScheduleH;
+  if (Object.keys(o).length === 2) delete s.homeOverrides;
 }
 
 /** Parsing saved links uses exactly the same validation as edits. No coercion of blanks, null, or strings. */
@@ -1397,6 +1507,9 @@ export function parseScenario(raw: unknown): UsScenario {
   )
     delete scenario.filingUnit.caRenterEligible;
   pruneDcDisabilityClaimants(scenario);
+  for (const { state, key } of qualifyingPayments) {
+    if (scenario.tenure !== "owner" || propertyBill(scenario, state) === undefined) delete scenario.filingUnit[key];
+  }
   if (scenario.nhHomesteadRelief && scenario.homeOverrides?.nhHomesteadRelief) {
     delete scenario.homeOverrides.nhHomesteadRelief;
     if (Object.keys(scenario.homeOverrides).length === 2) delete scenario.homeOverrides;
@@ -1405,6 +1518,7 @@ export function parseScenario(raw: unknown): UsScenario {
     delete scenario.homeOverrides.pa1000;
     if (Object.keys(scenario.homeOverrides).length === 2) delete scenario.homeOverrides;
   }
+  dropDcRentalDuplicates(scenario);
   return scenario;
 }
 
@@ -1419,7 +1533,9 @@ export function changeHome(scenario: UsScenario, home: UsScenario["home"]): UsSc
   const valid = scenarioSchema.parse(scenario);
   if (valid.home === home) return valid;
   retainKansasReceipt(valid);
-  for (const { state, key } of comparisonBills) if (home === state) delete valid[key];
+  for (const { state, key } of qualifyingPayments)
+    if (home === state || valid.home === state) delete valid.filingUnit[key];
+  for (const { state, key } of savedComparisonBills) if (home === state) delete valid[key];
   const { homeOverrides: _discarded, ...rest } = valid;
   return scenarioSchema.parse({ ...rest, home });
 }

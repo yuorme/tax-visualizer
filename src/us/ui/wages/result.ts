@@ -127,7 +127,10 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
     }
     amount.dataset.line = id;
     const income = id === "property" && tax.lines.find(item => item.id === "state-income");
-    const advance = income && "assumption" in income ? income.assumption : undefined;
+    const advance =
+      income && "assumption" in income
+        ? income.assumption?.replace(estimate.ohioHistory ?? "", "").trim() || undefined
+        : undefined;
     const calculation = split
       ? `${split}. City returns use exemptions left after wages. The extra tax on retirement is weighted by residents, including untaxed areas.`
       : (miCity?.evidence.derivation ?? advance);
@@ -141,6 +144,18 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
       amount,
     );
   }
+  const { wbf, ohioHistory } = estimate;
+  if (wbf) {
+    lines.append(
+      termWithSource("Oregon WBF", wbf.evidence, sources, `${wbf.detail} Source: Oregon DCBS.`),
+      element("dd", `${cents.format(wbf.amount)} · Full-time assumed for ${wbf.earners}`),
+    );
+  }
+  if (ohioHistory)
+    lines.append(
+      termWithSource("Prior Ohio retirement credit", undefined, sources, ohioHistory),
+      element("dd", "No past claim assumed"),
+    );
   local.append(lines);
   root.append(local);
   const details = disclosure(root, "Household assumptions", "showAssumptions");

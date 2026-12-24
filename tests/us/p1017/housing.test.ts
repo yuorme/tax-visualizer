@@ -77,8 +77,9 @@ for (const row of golden.rent) {
     const { tax, lines } = stages(s);
     assert.equal(lines[comprehensive], 219);
     assert.equal(lines[senior], row.line17);
-    assert.equal(tax.eligibleForRanking, row.spread <= 15);
-    assert.equal(tax.netYearlyTax, row.spread <= 15 ? row.full : null);
+    const expected = row.monthly === 588 ? 766.5 : row.spread <= 15 ? row.full : null;
+    assert.equal(tax.eligibleForRanking, expected !== null);
+    assert.equal(tax.netYearlyTax, expected);
     s.nmCoveredQuarters = { "adult-0": 4 };
     assert.equal(stages(s).tax.netYearlyTax, row.full);
     s.nmCoveredQuarters = { "adult-0": 0 };
@@ -99,8 +100,9 @@ for (const row of golden.property) {
     const { tax, lines } = stages(s);
     assert.equal(lines[comprehensive], 195);
     assert.equal(lines[senior], 0);
-    assert.equal(tax.eligibleForRanking, row.spread <= 15);
-    assert.equal(tax.netYearlyTax, row.spread <= 15 ? row.full : null);
+    const expected = row.gross === 7 ? 1117 : row.spread <= 15 ? row.full : null;
+    assert.equal(tax.eligibleForRanking, expected !== null);
+    assert.equal(tax.netYearlyTax, expected);
     s.nmCoveredQuarters = { "adult-0": 4 };
     assert.equal(stages(s).tax.netYearlyTax, row.full);
     const final = owner(row.final, true);
@@ -130,7 +132,7 @@ test("County and bill move together, including an interior half-dollar rebate", 
   const s = owner(12);
   s.filingUnit.nmRebateCounty = true;
   // At $12 the net payment is $6. At $0.50 the $1 award leaves -$0.50.
-  assert.equal(stages(s).tax.eligibleForRanking, false);
+  assert.equal(stages(s).tax.netYearlyTax, 1116);
   const smaller = owner(11);
   smaller.filingUnit.nmRebateCounty = true;
   assert.equal(stages(smaller).tax.netYearlyTax, 1119.5);
@@ -176,7 +178,7 @@ test("Weighted county leaves only date uncertainty while missing receipts can st
     const full = calculateHousehold(s, data).results[0].incomeTax;
     assert.equal(full.status, "incomplete");
     assert.equal(full.gaps[0].path, `nmPitRc.${key}`);
-    assert.equal(stages(s, isolated).tax.eligibleForRanking, false, key);
+    assert.equal(stages(s, isolated).tax.netYearlyTax, 1312, key);
     s.nmCoveredQuarters = { "adult-0": 0 };
     assert.equal(stages(s, isolated).tax.netYearlyTax, 1307.5);
   }
@@ -185,6 +187,8 @@ test("Weighted county leaves only date uncertainty while missing receipts can st
   care.filingUnit.adults[0].annualHealthPremium = 1;
   const period = { days: 3, dailyFee: 8 };
   care.filingUnit.nmPitRc = { additionalHouseholdIncome: 0, qualifyingCare: { custodial: [period] } };
+  assert.equal(stages(care).tax.eligibleForRanking, true);
+  period.days = 4;
   assert.equal(stages(care).tax.eligibleForRanking, false);
   period.days = 2;
   assert.equal(stages(care).tax.eligibleForRanking, true);
@@ -197,7 +201,7 @@ test("Pension classification bounds survive until the worker assessment is price
   adult.annualQualifyingPension = 100;
   assert.equal(result().eligibleForRanking, true);
   adult.annualQualifyingPension = 200;
-  assert.equal(result().eligibleForRanking, false);
+  assert.equal(result().netYearlyTax, 15746.5);
   adult.nmPension = "ordinary";
   assert.equal(result().netYearlyTax, 15751);
   adult.nmPension = "railroad";

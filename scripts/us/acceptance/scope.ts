@@ -265,9 +265,17 @@ export const reviewedCaptures: Readonly<Record<string, { digest: string; review:
     digest: "bb358febf3575d393dcf08a7f2585a259aecfe72edb5724f913672ff4458fef5",
     review: "https://github.com/yuorme/tax-visualizer/pull/1009#issuecomment-7839368286",
   },
+  OH: {
+    digest: "942fc87b0fe4ddeef3e99a529d5ebadcc5951753de91ca3b4a36fe4f3456ad3b",
+    review: "https://github.com/yuorme/tax-visualizer/pull/1148#issuecomment-8013592433",
+  },
   OK: {
     digest: "da85221efbe6dad49dd38e0fc2dee6144fd1e01f8f432beafce2d8b0dc1263e1",
     review: "https://github.com/yuorme/tax-visualizer/pull/1089#issuecomment-7933290333",
+  },
+  OR: {
+    digest: "da79f624102695df19a5e48854fc84b7b772b57af48bf34914715c621461ba8d",
+    review: "https://github.com/yuorme/tax-visualizer/pull/1125#issuecomment-8008955008",
   },
   PA: {
     digest: "609c7f696607193635d30e3c20a82a0a72523fc6fe032d59efdfdd2e739a7bb3",
@@ -288,6 +296,10 @@ export const reviewedCaptures: Readonly<Record<string, { digest: string; review:
   VT: {
     digest: "03b4f82a650dbb110392d2a982dc60ec60c9dd1f52b9e6a3155d2762ecd33f20",
     review: "https://github.com/yuorme/tax-visualizer/pull/1000#issuecomment-7835771053",
+  },
+  WI: {
+    digest: "72cdf462e0c5474f1ab8e3b26ad0ba62271c3046b7df9743e35016113d558205",
+    review: "https://github.com/yuorme/tax-visualizer/pull/997#issuecomment-7834477937",
   },
   WV: {
     digest: "a20f4d504968c6417a8cebbba581cb47611d059379668b8a344c57e9b62a4792",

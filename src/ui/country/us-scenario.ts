@@ -31,7 +31,19 @@ export function usScenarioHash(scenario: UsScenario): string {
 
 /** A device draft or incoming link must still fit after canonical percent encoding. */
 export function restoreUsScenario(input: unknown): UsScenario {
+  // Remove with the #1113 editor controls. Reject these engine-only facts in
+  // links and device saves before parseScenario can prune an orphaned share.
+  const raw = input as Partial<UsScenario> | null;
+  if (
+    raw?.meComparisonPropertyBill !== undefined ||
+    raw?.ilComparisonPropertyBill !== undefined ||
+    raw?.filingUnit?.meEligiblePropertyTax !== undefined ||
+    raw?.filingUnit?.ilEligiblePropertyTax !== undefined
+  )
+    throw new TypeError("This editor cannot restore Maine or Illinois qualifying property payments");
   const scenario = parseScenario(input);
+  // Remove when #928 adds the rental question. Neither links nor device drafts may supply a hidden answer.
+  if (scenario.filingUnit.dcRental) throw new TypeError("This editor cannot restore DC rental answers");
   usScenarioHash(scenario);
   return scenario;
 }
