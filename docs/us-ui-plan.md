@@ -3,20 +3,19 @@
 Plan, updated 24 December 2026 with your decisions, for
 [#1113](https://github.com/yuorme/tax-visualizer/issues/1113) and
 [#1108](https://github.com/yuorme/tax-visualizer/issues/1108). It follows P9a to P12 in [the first US
-plan](us-scoping.md). Sections 1 to 6 are for you. The appendix is for the coders.
+plan](us-scoping.md). The appendix is for coders.
 
 **In short:** stop the wrong totals, ask the missing questions, publish DC and move the page to the Canadian layout.
-Then launch is possible. The deeper rework of the form can follow.
+The deeper rework of the form can follow launch.
 
 - A state is **blank** when a missing answer could change its total.
-- An **assumed answer** is the usual answer to a rare question, from the two lists you approved. The page shows it and
-  lets the visitor change it.
+- An **assumed answer** is the usual answer to a rare question, from the two lists you approved. The page will show it
+  and let the visitor change it.
 - A state is **withheld** when our own checks for it haven't passed. 50 of 51 are published. Only DC is withheld.
 
 ## 1. What goes wrong today
 
-Most states give a working-age household a total with no extra questions. Links, chart and topics work.
-These don't:
+Most states give a working-age household a total with no extra questions. These cases go wrong:
 
 | Problem | Effect on the yearly total |
 | --- | --- |
@@ -59,8 +58,7 @@ go when you close it. Opening a link, or going Back to another household, drops 
 | **Service** | Any adult who ever served in a US uniformed service, including the NOAA and Public Health Service corps |
 | **Widowed** | Any adult ever widowed, even if they have since remarried |
 
-Narrower wording gives wrong totals: $250 for a Public Health Service veteran in Vermont, and $460 for a remarried
-couple in Pennsylvania.
+Narrower wording gives wrong totals: $250 for a Vermont veteran and $460 for a remarried Pennsylvania couple.
 
 | Answer | What it does |
 | --- | --- |
@@ -71,14 +69,13 @@ couple in Pennsylvania.
 A visitor's own answer to a state's question always wins. If it conflicts with a shared answer, both stay and are
 flagged. A new adult isn't covered by an earlier answer, so the page asks again.
 
-**What this is for has changed.** These facts used to fill 72 blank columns (a column is one household in one state).
-Your approved answers now fill those. The facts correct an assumption that is wrong for that visitor. In one example a
-Virginia couple with disability pay would see $2,668 too much tax.
+**What this is for has changed.** Your approved answers will fill the 72 blank totals these facts were meant for, once
+their steps merge. The facts correct an assumption that is wrong for that visitor, such as $2,668 too much tax for a
+Virginia couple with disability pay.
 
 ## 4. The layout
 
-You chose B, the Canadian page's layout. It is what [#347](https://github.com/yuorme/tax-visualizer/issues/347)
-agreed, with the topics regrouped.
+You chose B, the Canadian page's layout, as [#347](https://github.com/yuorme/tax-visualizer/issues/347) agreed.
 
 - **Desktop.** The form is on the left. Totals, chart and table stay in view on the right.
 - **Phone.** The chart and both totals stay pinned at the top, and pay comes next.
@@ -87,15 +84,15 @@ agreed, with the topics regrouped.
 - **Blank states** show a dashed "?", and an Answer button leads to the questions. A withheld state is hatched.
 - **Assumed answers** are listed beside the total they affect, each with a link to its box.
 
-The mockups are static and partly outdated. They ask about "military service" and say "you haven't remarried". Use the
-wording in section 3. They also show Ohio and Wisconsin as unpublished.
+The mockups are partly outdated. Section 3 replaces their wording on service and widowhood, and Ohio and Wisconsin are
+now published.
 
 ## 5. The order, and what launch needs
 
 **Must, in this order:**
 
-1. Stop bad entries, then add the guard and clear old credit amounts.
-2. Add the Maine and Illinois boxes and the New Jersey student exemption.
+1. Stop bad entries and add the guard. Then apply your first list of assumed answers and clear old credit amounts.
+2. Add the Maine and Illinois boxes, the New Jersey student exemption and Louisiana's care rating.
 3. Fill Iowa and Utah, then apply your second list of assumed answers.
 4. Show no number for DC, give plain reasons for blanks, and catch people someone else claims as a dependent.
 5. Add DC's rent, child care and senior bill questions, then publish DC.
@@ -113,17 +110,28 @@ wording in section 3. They also show Ohio and Wisconsin as unpublished.
 
 **If you launch after only the "must" steps, you lose:**
 
-- **Ease of editing.** The rest of the form locks while one group is unfinished. Totals are still right.
-- **The shared questions.** Visitors answer state by state. Someone with a disability, service or a late spouse must
-  notice the assumed answer and correct it.
+- **Ease of editing.** The form locks while one group is unfinished. Totals are still right.
+- **The shared questions.** Someone with a disability, service or a late spouse must correct each state's assumption.
 - **The senior example.** Senior owners see blank states with a reason.
-- **Some comparisons.** About 160 of the 1,530 launch columns can't be completed, mostly for senior owners (forecast).
+- **Some comparisons.** About 160 of the 1,530 launch totals (30 households, 51 places) can't be completed,
+  mostly for senior owners (forecast).
 
 Later steps cover New York City residents, Ohio medical costs, state tax actually paid, the full rules for dependents
-and Michigan city tax on other income. Until then those states stay blank, or the page labels its estimate.
-Three follow-ups also wait: the shortlist across regions, and two for the California–province card.
+and Michigan city tax on other income. Until then those totals are blank or labelled as estimates.
 
 ## 6. Decisions
+
+### Waiting for your answer
+
+May a blank take the usual answer? I recommend **yes** to both, shown as an assumption the visitor can change.
+
+| Question | Assumed | If that's wrong |
+| --- | --- | --- |
+| **12. Pennsylvania couples:** was either of you widowed before? | Neither | Up to **$460** too high |
+| **13. Every adult:** does someone else claim you as a dependent, or could they? | Nobody | **$393** or **$580** too low in two examples |
+
+If **no**, the page asks where the answer moves the total by more than $15, and that total stays blank until then. The
+steps work either way.
 
 ### Decided on 24 December 2026
 
@@ -149,8 +157,8 @@ You also chose Opus to code, with Astra and Opus reviewing.
   [#756](https://github.com/yuorme/tax-visualizer/issues/756) and
   [#757](https://github.com/yuorme/tax-visualizer/issues/757).
 
-**One question for later.** Five more rare blanks have a clear usual answer: two in Colorado and one each in Missouri,
-Oregon and South Carolina. The page asks them until you say otherwise.
+**For later.** The page asks five more rare blanks until you say otherwise: two in Colorado and one each in Missouri,
+Oregon and South Carolina.
 
 # Appendix for coders
 
@@ -165,15 +173,17 @@ halves of steps 5, 6, 7, 19, 21, 22, 24 and 25 to 29.
 | # | Step | What the visitor sees | Class | Review | Launch |
 | ---: | --- | --- | --- | --- | --- |
 | 1 | Check before accepting ([#1165](https://github.com/yuorme/tax-visualizer/issues/1165), being coded) | No more $2 bills or links that open Canada | Normal | Pair (extra) | Must |
-| 2 | Guard: lock around one group, identities while editing, recover half-finished people | Totals stay while editing. The $280 to $1,050 errors are gone | Complex | Pair | Must |
+| 2 | Guard: lock around one group, identities while editing, recover half-finished people | Totals stay while editing. The $280 to $1,050 errors are gone, and the three in G ($863, $398, $737) | Complex | Pair | Must |
+| [#1164](https://github.com/yuorme/tax-visualizer/pull/1164) | The first approved list, a draft until step 2 merges. Then merge main into it, replay step 2's sequences, add the surviving West Virginia mutation as a test, and merge | Blank columns fall from 541 to 463 | Normal | Two rounds done | Must |
 | 3 | Clear old credit amounts when a bill is replaced, cleared or moved | MA, RI and ME are right after a new bill | Normal | One | Must |
 | 4 | Maine and Illinois tax rule | **Done** in [#1127](https://github.com/yuorme/tax-visualizer/pull/1127) | | | Done |
 | 5 | The bill and qualifying-share boxes for that rule. Closes #1113 | ME and IL owners say how much of a bill counts | Normal | One | Must |
 | 6 | New Jersey student exemption, with its question ([#1152](https://github.com/yuorme/tax-visualizer/issues/1152)) | $25 to $55 less for those families | Normal | One | Must |
+| 32 | Louisiana's care provider rating, 0 to 5 stars for each child. The engine has the rule | Families paying for care can finish Louisiana. A blank leaves a $100 range | Normal | One | Must |
 | 7 | Iowa and Utah assumed answers, with one box each ([#1153](https://github.com/yuorme/tax-visualizer/issues/1153)) | Both fill for working-age households | Normal | One | Must |
-| 30 | The second approved list, with the fixes deferred from #1164. Pennsylvania asks couples about earlier widowhood where it matters | More states fill, each marked as assumed. No hidden $460 error | Normal | Pair | Must |
+| 30 | The second approved list, with the fixes deferred from #1164. Pennsylvania's claimant and widowed question, as in D | More states fill, each marked as assumed. No hidden $460 error | Normal | Pair | Must |
 | 8 | DC shows no number, blank states say why, New Mexico's two-quarter assumption is explained | DC is hatched | Normal | One | Must |
-| 31 | "Someone else claims you as a dependent". If yes, no total, with the reason | No wrong total for a claimed worker ($393) | Normal | Pair | Must |
+| 31 | Does someone claim you as a dependent, or could they? Three answers, below | No wrong total for a claimed ($393) or claimable ($580) adult | Normal | Pair | Must |
 | 19 | DC: rent, who pays it, child care when comparing, and the four senior bills | DC gets answers, still hatched | Normal | Pair | Must |
 | 13 | Calculator sends amounts by type, applied credits, assumed answers and which states can be ordered | Nothing | Normal | One | Must |
 | 20 | DC evidence and publication ([#916](https://github.com/yuorme/tax-visualizer/issues/916)) | 51 of 51 published | Complex | Pair | Must |
@@ -189,7 +199,7 @@ halves of steps 5, 6, 7, 19, 21, 22, 24 and 25 to 29.
 | 12 | Move people and care. Delete the old code and the lock | One unfinished box no longer blocks the page | Complex | Pair | Should |
 | 21 | Bills for 25 more states, in two or three PRs | About 111 more columns can fill | Normal | Pair | #1108 |
 | 22 | Nebraska tax paid when comparing, with its four senior bills | About 15 more | Normal | One | #1108 |
-| 24 | CO, MO, LA, then AK, SD, KS, MT. One PR for each rule | About 34 more. Closes #1108 | Normal | One each | #1108 |
+| 24 | CO, MO, then AK, SD, KS, MT. One PR for each rule | About 32 more. Closes #1108 | Normal | One each | #1108 |
 | 25 | New York City, Arkansas care, South Carolina student, Oregon birthday. One PR each | Fewer blanks for lower-income families | Normal | One each | Later |
 | 26 | Ohio medical cost split ([#664](https://github.com/yuorme/tax-visualizer/issues/664)) | A full Ohio total with medical costs entered | Normal | One | Later |
 | 27 | State income tax actually paid | Itemizers replace our estimate | Normal | Pair | Later |
@@ -205,28 +215,38 @@ that turns out to reach four rule paths, or to add an input shared across states
 with complete fixtures and reachable inputs; and #1108, tracked on its own. The gaps in steps 25, 26 and 29 stay
 visible as blanks with a reason, and 27's estimate stays labelled.
 
-**Steps 31 and 28.** The question has three answers: someone claims you, someone could but doesn't, and nobody could.
-Only the first loses the saver's credit. Step 31 stops the total for the first and changes nothing for the others.
-Unanswered means nobody claims you, listed as an assumption.
+**Steps 31 and 28.** Three separate answers for each adult, stored apart from blank:
+
+| Answer | Step 31 |
+| --- | --- |
+| Someone claims you | No total, with the reason, until step 28 |
+| Someone could but doesn't | Sets `claimableAsDependent`. The saver's credit stays. A state with no rule for it is blank, with the reason |
+| Nobody could | Sets it to false |
+
+The second answer changes tax: the [New Mexico filed example](verification/2026/us/p1022.md) goes from $220 to $800 with
+no actual claim. #1147 removes the saver's credit from any claimable adult, so step 28 must use the first answer.
+
+**Blank, by decision 13.** Yes: nobody could, listed as an assumption. No: the total is blank, and the page asks, if
+claimability moves it by more than $15 or the adult's saver's credit is above $15. Build the "no" version until the
+owner answers.
 
 ## B. Shared files and what can run side by side
 
-Steps that name the same file run one after another.
+Steps that name the same file run one after another. That includes open pull requests, so #1164 waits for steps 1 and 2.
 
 | File | Steps |
 | --- | --- |
 | `src/ui/country/us-scenario.ts` | 1, 2, 5, 10 to 12, 17, 19, 28, 31 |
-| `src/us/ui/topics/fields.ts` | #1164, 1, 2, 3, 5, 6, 7, 8 (New Mexico hint near line 1006), 10 to 12, 14 to 16, 17b, 18, 19, 22 to 31 |
-| `src/us/ui/topics/editor.ts`, `src/us/ui/wages/` | #1164, 1, 2, 3, 8, 10 to 16, 31 |
+| `src/us/ui/topics/fields.ts` | 1, 2, #1164, 3, 5, 6, 7, 8 (New Mexico hint near line 1006), 10 to 12, 14 to 16, 17b, 18, 19, 22 to 32 |
+| `src/us/ui/topics/editor.ts`, `src/us/ui/wages/` | 1, 2, #1164, 3, 8, 10 to 16, 31 |
 | `src/us/ui/topics/estimate.ts` | #1164, 8, 13 to 16, 19 (DC care limit, read from home today), 23, 30, 31 |
-| `src/us/contracts/household.ts` | 1, 5, 6, 7, 17a, 19, 21, 22, 24, 25, 27 to 29, 31 |
-| `src/us/engine/household/usual-answers.ts` | #1164, 7, 17a, 30 |
-| `tests/us/p1105/comparison.test.ts` | 5, 7, 19, 20, 21, 22, 24 |
+| `src/us/contracts/household.ts` | 1, 5, 6, 7, 17a, 19, 21, 22, 24, 25, 27 to 31 |
+| `src/us/engine/household/usual-answers.ts` | #1164, 7, 17a, 30, 31 |
+| `tests/us/p1105/comparison.test.ts` | 5, 7, 19, 20, 21, 22, 24, 32 |
 
 | While this runs | This can run beside it |
 | --- | --- |
-| 1, and #1164's last fixes | 9 in its own folder, and drafting #916 evidence |
-| 2, 3, 5, 6, 7, 30, 8, 31, 19, in that order | The same two |
+| 1, 2, #1164, 3, 5, 6, 32, 7, 30, 8, 31, 19, one at a time in that order | 9 in its own folder, and drafting #916 evidence |
 | 13 | 20 |
 | 14, 15, 16 | 20 if still open, then 21. They share a test file |
 | 17a | 9 |
@@ -237,9 +257,9 @@ New questions go in their own file beside `dc-care.ts`, with one line in `fields
 
 ## C. Counts
 
-The launch set has 30 households, so 51 jurisdictions make 1,530 columns. Blank columns fall from 541 on `main` to 463
-with #1164, about 433 with the second list and about 381 with Iowa and Utah. The rows split those 381. "Later" needs
-tax-engine work first.
+The launch set has 30 households, so 51 jurisdictions make 1,530 columns. `main` has 541 blank columns until step 2
+and then #1164 merge. That leaves 463, then about 433 with the second list and about 381 with Iowa and Utah. The rows
+split those 381. "Later" needs a new box or tax-engine work first.
 
 | Question | Who sees it | Level | Now | Later |
 | --- | --- | --- | ---: | ---: |
@@ -252,7 +272,8 @@ tax-engine work first.
 | 7. Nebraska property tax paid in 2026 | Owners comparing Nebraska | Advanced | 0 | 15 |
 | 8. Claims we don't offer yet: AK, CO, DC, KS, LA, SD | Mostly seniors, and families paying for care | Advanced | 0 | 21 |
 
-Of the 178 "Later" columns, step 5 fills 8 and step 19 fills 10. The other 160 are steps 21 (111), 22 (15) and 24 (34).
+Of the 178 "Later" columns, step 5 fills 8, step 19 fills 10 and step 32 fills 2. The other 158 are steps 21 (111),
+22 (15) and 24 (32).
 
 **Counts.** Measured on 24 December 2026 at `d16aa3c3`, alone and merged with #1164 at `5823f196`. The replay takes
 the 30 launch cases against all 51 jurisdictions, with Florida as home (Washington for the Florida column). It keeps
@@ -296,17 +317,32 @@ assumption if its condition holds, then blank.
 | NM paid day care | None | No care cost is entered, or one spouse doesn't work | None |
 | WV property credit program | None | "No disability" holds. An entered amount always counts | None |
 
-OK and KS earned income credit received is settled from entered facts, or asked. PA's widowed question isn't an
-approved assumption, yet today a couple's blank silently means No. Step 30 asks where it matters. A shared Widowed No
-settles it.
+OK and KS earned income credit received is settled from entered facts, or asked.
+**Pennsylvania, step 30.** The rebate has one claimant, and either spouse can be it. The engine applies the widowed age
+test (50) to the first adult only. This is an existing error, run at `d16aa3c3`: joint renters with $19,000 wages and
+line 13, $12,000 qualifying rent, landlord tax paid, no disability, premiums, spending or miles, and widowed Yes.
+
+| Ages, in order | Widowed Yes | Blank or No |
+| --- | ---: | ---: |
+| 55, 49 | $1,264.67 | $1,724.67 |
+| 49, 55 | **$1,724.67**, $460 too high | $1,724.67 |
+
+- Store the claimant by adult id and ask which spouse was widowed. The page has no box for the claimant today. A saved
+  `claimantAge` keeps working. Both orders must give the same total for the same people.
+- Try every combination of the missing answers together: claimant, widowed and disabled. One that changes nothing while
+  another is blank isn't settled.
+- **Blank widowed, by decision 12.** Today it silently means No. Yes: neither was widowed, listed as an assumption. No:
+  the total is blank, and the page asks, if the combinations differ by more than $15. Build the "no" version until the
+  owner answers.
+- A shared Widowed No settles it either way.
 
 **Yes.** `withUsualAnswers` in #1164 retries only states with a gap, so it would miss a state that already has a total.
-Step 17a must reopen the matching questions before pricing. Price the state with both answers. If the signed totals
-differ by more than $15, show the state blank and ask. Otherwise keep the total. In Pennsylvania the remarried couple
-aged 55 and 54 gets $1,932.20 today with the widowed answer missing, against $1,472.20 with Yes
-(`src/us/engine/state/credits/regions/ne/pennsylvania.ts`). A Yes also switches off assumed receipts that depend on the
-fact: CT and IA for Disability, CT and UT for Widowed. It does the same for New Mexico's other income and day care when
-Disability or Service is Yes.
+Step 17a must reopen the matching questions before pricing. Price every combination of the missing answers together,
+with each spouse as the claimant or the person the fact covers. If the signed totals differ by more than $15, show the
+state blank and ask. Otherwise keep the total. In Pennsylvania the remarried couple aged 55 and 54 gets $1,932.20 today
+with the widowed answer missing, against $1,472.20 with Yes (`src/us/engine/state/credits/regions/ne/pennsylvania.ts`).
+A Yes also switches off assumed receipts that depend on the fact: CT and IA for Disability, CT and UT for Widowed. It
+does the same for New Mexico's other income and day care when Disability or Service is Yes.
 
 **Not sure.** Stored as Not sure. It keeps an approved assumption with its note. Where none is approved and the answer
 matters, the state is blank and asks.
@@ -323,9 +359,9 @@ takes the household outside, with a plain reason.
 **Step 18** follows the same rule. One answer settles only the state questions that ask exactly the same thing. Amounts
 stay unknown until entered.
 
-**Must-pass cases.** The Vermont $250 and Pennsylvania $460 households. A Florida head of household with $15,000
-wages, a six-year-old, $3,000 care and no New Mexico care days: No to all three must leave New Mexico blank, because
-its total is −$1,451.93 with no other income and −$996.24 with $20,000.
+**Must-pass cases.** The Vermont $250 household. Both Pennsylvania $460 households, with the spouses in each order. A
+Florida head of household with $15,000 wages, a six-year-old, $3,000 care and no New Mexico care days: No to all three
+must leave New Mexico blank, because its total is −$1,451.93 with no other income and −$996.24 with $20,000.
 
 ## E. The answer store
 
@@ -343,6 +379,7 @@ type Snapshot = {                    // saved together in localStorage on every 
 };
 type Drafts = {                      // sessionStorage, this tab only
   revision: string;                  // the snapshot these edits belong to
+  nextId: number;                    // the counter again, saved as soon as an id is given out
   open: Record<GroupId, { text: Record<Field, string>; touched: Field[]; error: string }>;
 };
 apply(state, action): State;         // type, leave, clear, undo, add, remove, move, setTenure, setStatus
@@ -351,6 +388,8 @@ apply(state, action): State;         // type, leave, clear, undo, add, remove, m
 - A `GroupId` names a person, a row id or a bill version. Household groups have one too, such as DC's payer split.
 - **Reload with two equal rows.** Accept two identical New Mexico rows, leave the second fee unfinished, reload, delete
   the first. The draft must still belong to the second row. This is a fixed test.
+- **Reload with an unfinished person.** Restore the larger of the two `nextId` values before giving out an id. Add a
+  child, leave the age unfinished, reload, add another: the ids must differ. This is a fixed test.
 - **Another tab.** The tab keeps a copy of its own snapshot with its drafts, and reloads from that. If the revisions
   don't match, drop the drafts and say so. Another tab's save never absorbs them.
 - **Links** carry the household, `assumed` and shared answers, never drafts or row ids. Ids are made on opening.
@@ -372,7 +411,7 @@ accepted unless the household is valid and its link opens. **3** identities are 
 "No". **5** changing the view changes nothing. **6** no answer is rewritten; conflicts are flagged. **7** a reload keeps
 unfinished people. **8** typed and assumed values stay apart.
 
-**How each failure class is prevented.** The exact sequences are in the reviews of #1115, #1120 and #1122. Each
+**How each failure class is prevented.** The exact sequences are in the reviews of #1115, #1120, #1122 and #1164. Each
 becomes a fixed test before the writer it covers is switched.
 
 | Class | Examples | Rule |
@@ -381,10 +420,10 @@ becomes a fixed test before the writer it covers is switched.
 | Stranded group | Social Security without its taxable part; new spouse; days before a fee | 1 |
 | Several care statements | 300 + 10 days changed to 100 + 20; third row undoing the first ($112, $120) | 1, 2 |
 | Invalid household or link | 360 + 10 days; Indiana pension or Nebraska premium above its total; four children with 300 fee rows each | 2 |
-| Wrong owner | Days moved to a sibling ($280, $288, $420, $572); replacement child inherited answers ($155, $220) | 3 |
+| Wrong owner | Days moved to a sibling ($280, $288, $420, $572); replacement child inherited answers ($155, $220) or a Nebraska certificate ($737); replacement spouse inherited Hawaii's ($398) | 3 |
 | Old answers came back | Bill amounts in MA, RI, ME; removed care returned as "Other person" ($1,050); Maine limits after a move | 3 |
 | Missing became No | Erased New Mexico days (−$5,849) | 4 |
-| Lost when the page changed | $1,000 bill edit; New Mexico days ($288); old Home boxes after a topic switch | 5 |
+| Lost when the page changed | $1,000 bill edit; New Mexico days ($288); old Home boxes after a topic switch; pending answers after a home change ($863) | 5 |
 | Rewritten | Age 13, 14, 13 (Texas $1,050); Maine split ($210); rejected 11.5 overwritten | 6 |
 | Lost on reload | Second child while the first has no age; new wages mixed with an old bill ($7,691 or $10,086) | 7 |
 | Typed taken for assumed | Care age typed as 5, reload, then year-end age corrected to 6 (Arkansas $210) | 8 |
@@ -423,7 +462,7 @@ qualifying-payment rules must be in the same PR or earlier.
 | Iowa and Utah past rent refunds ([#1153](https://github.com/yuorme/tax-visualizer/issues/1153)) | One small box each, Home, Advanced | Blank for every working-age household today |
 | New Jersey college student ([#1152](https://github.com/yuorme/tax-visualizer/issues/1152)) | One question beside the child's student box | $25 to $55 |
 | State income tax actually paid | Deductions, Advanced, home state only | Only DC has it. Others use an estimate |
-| Someone else claims you as a dependent ([#1147](https://github.com/yuorme/tax-visualizer/pull/1147)) | Special situations, per adult | $393. Step 31 stops the total, step 28 prices it |
+| Someone else claims you as a dependent ([#1147](https://github.com/yuorme/tax-visualizer/pull/1147)) | Special situations, per adult | $393 if claimed, $580 if only claimable. Step 31 stops the first and prices the second, step 28 prices both |
 | Ohio medical costs: what no employer plan or Medicare could cover ([#664](https://github.com/yuorme/tax-visualizer/issues/664)) | Deductions, Advanced | Ohio shows a subtotal only: $89 to $169 |
 | Michigan city tax on other income ([#821](https://github.com/yuorme/tax-visualizer/issues/821)) | Pension payment type, plus boxes for investment and business income | Up to $185 at $75,000. The new income also changes federal and state tax |
 | Colorado and Missouri disability and survivor claims | The three facts, then one state question | $1,178 to $1,550 |
@@ -440,7 +479,7 @@ single yes or no can't describe a part-year plan. The amounts are the largest fo
 | Step | Beyond the files in B | Tests |
 | ---: | --- | --- |
 | 1 | `src/us/contracts/household.ts` | Typing, 365-day, field-limit and link-size cases, failing on main first |
-| 2 | | A browser test for each row of section 1 it fixes. Every group finished and undone, including linked boxes on two cards |
+| 2 | `src/us/ui/wages/fields.ts` | A browser test for each row of section 1 it fixes, and the three named tests below. Every group finished and undone, including linked boxes on two cards |
 | 3 | | Clear, replace, move, own to rent to own, hidden box |
 | 5 | `src/us/contracts/household.ts`: move ME and IL from the saved list to `comparisonBills`, remove their gate | All #1120 cases, with $150, $175 and $650 for the $19 one. Rejected share, first digit, newer valid $500, hidden age. Bill and share box appear together |
 | 6, 7 | IA already has a home-only field. UT has none. NJ needs one per child | New golden cases for each state, at home and compared. Assumed, typed and cleared |
@@ -455,10 +494,20 @@ single yes or no can't describe a part-year plan. The amounts are the largest fo
 | 21 | Relief and qualifying-payment rules for each state | Bill at home and compared, zero, cleared, moved, and each state's relief |
 | 22 | The Nebraska bill row, for four senior columns | Paid, zero, blank. Prior-home payments |
 | 23 | `src/us/data/senior-residences.ts` | Never in the chart, order, saved household or link. Ages 65, 66, 74 and 75 |
-| 24, 25 | LA and OR fields exist. AR waits for [#1161](https://github.com/yuorme/tax-visualizer/pull/1161) | New golden cases for each state, at home and compared. The published known-gap list is empty after 24 |
-| 30 | | Each condition in D, met and not met. Every new assumption shown at home, compared and in the chart |
-| 31 | | All three answers and blank, for each adult, in a link and after a reload |
+| 24, 25 | The OR field exists. AR waits for [#1161](https://github.com/yuorme/tax-visualizer/pull/1161) | New golden cases for each state, at home and compared. The published known-gap list is empty after 24 |
+| 32 | The field and rule exist | Both children, at home and compared, renter and owner: each rated alone, both, zeros and blank. The [LA note](verification/2026/us/p736-ms-la.md) has the totals |
+| 30 | `src/us/engine/state/credits/regions/ne/pennsylvania.ts` | Both spouse orders, and the missing answers together. Each condition in D, met and not met. Every new assumption shown at home, compared and in the chart |
+| 31 | | All three answers and blank, for each adult, in a link and after a reload. The New Mexico $220 and $800 example. The saver's credit under each answer |
 | 26–29 | | Worked return for each, at home and compared. Blank keeps today's result |
+
+**Step 2's three named tests,** from the [#1164](https://github.com/yuorme/tax-visualizer/pull/1164) review. The first two
+are hidden on `main` behind a blank total. The third is wrong on `main` today.
+- **Pending answer, home change.** A California renter blanks the wage, answers No on renter eligibility, moves to
+  Texas, restores the wage and returns. The No must survive. The same sequence on Virginia disability pay costs $863.
+- **Replacement spouse.** In Hawaii, earner 2 is certified. With another box invalid, go to single, then joint, and
+  enter a new earner 2. They must start unanswered ($398 too low otherwise).
+- **Nebraska certificate.** Certify a five-year-old, remove the child, reload, add a two-year-old. The new child must
+  not get the old id or the certificate ($737 too low otherwise).
 
 A test compares all 1,530 columns before and after steps 8 to 16. No finished total may change.
 
