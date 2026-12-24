@@ -18,8 +18,8 @@
     "launch": {
       "single-senior-retired": { "owner": [0, 3400.52], "renter": [-1000, -179.48] },
       "mfj-senior-retired": { "owner": [0, 3915.05], "renter": [0, 1335.05] },
-      "single-senior-working-pension": { "owner": [4613, 40325.94], "renter": [4613, 37745.94] },
-      "mfj-senior-working": { "owner": [884, 14982.57], "renter": [884, 12402.57] }
+      "single-senior-working-pension": { "owner": [4613, 40442.29], "renter": [4613, 37862.29] },
+      "mfj-senior-working": { "owner": [884, 14684.05], "renter": [884, 12104.05] }
     },
     "bill": 2580,
     "taxable": [43400, 42400, 42400, 42400, 41400],
