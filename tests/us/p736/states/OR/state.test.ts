@@ -227,7 +227,7 @@ test("OR preserves the West cells and corrects only the reviewed employee line i
       assert.ok(result && result.incomeTax.status === "complete" && result.tax.status === "complete", id);
       const { estimatedStateLocalIncomeTaxPaid, stateReturn, stateTaxes } = result.incomeTax.value;
       const local = cell(`${prefix}county-income`) + cell(`${prefix}city-income`);
-      const localPaid = prefix && row["default-local-payment"] ? cell("default-local-payment") : local;
+      const localPaid: number = prefix && row["default-local-payment"] ? cell("default-local-payment") : local;
       assert.ok(assert.within(amount(oracle, "state_withheld_income_tax"), cell(`${prefix}state-payment`), 0.01), id);
       assert.ok(assert.within(amount(oracle, "local_income_tax"), localPaid, 0.01), id);
       assert.equal(amount(oracle, "household_refundable_local_tax_credits"), 0, id);
@@ -239,7 +239,11 @@ test("OR preserves the West cells and corrects only the reviewed employee line i
         // PolicyEngine float32 taxable_income has a 1/32 ($0.03125) ULP above $262,144;
         // hitting the $40,400 SALT cap puts mfj-high-itemizing at a $0.0200 float32 step.
         assert.ok(
-          assert.within(amount(oracle, "taxable_income"), federal.taxableIncome, federal.taxableIncome > 262144 ? 0.04 : 0.02),
+          assert.within(
+            amount(oracle, "taxable_income"),
+            federal.taxableIncome,
+            federal.taxableIncome > 262144 ? 0.04 : 0.02,
+          ),
           id,
         );
       }

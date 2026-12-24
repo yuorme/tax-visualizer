@@ -154,7 +154,7 @@
       "pfaBill": 1031,
       "county": 448.5733,
       "beforeNet": 72153.77,
-      "afterNet": 72449.00
+      "afterNet": 72449.0
     },
     {
       "status": "single",
@@ -318,8 +318,8 @@
       "metroBill": 0,
       "pfaBill": 0,
       "county": 0,
-      "beforeNet": 61852.60,
-      "afterNet": 61852.60
+      "beforeNet": 61852.6,
+      "afterNet": 61852.6
     },
     {
       "status": "married-filing-jointly",

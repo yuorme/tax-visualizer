@@ -3,7 +3,8 @@ import test from "node:test";
 import { productionYear } from "../../../scripts/us/test-fixtures/production-year.ts";
 import { defaultUsScenario } from "../../../src/ui/country/us-scenario.ts";
 import { changeHome, type UsScenario } from "../../../src/us/contracts/household.ts";
-import type { FilingStatus } from "../../../src/us/contracts/values.ts";
+import type { TaxLine } from "../../../src/us/contracts/stages.ts";
+import type { StateFilingStatus } from "../../../src/us/contracts/values.ts";
 import type { UsYearData } from "../../../src/us/data/schema.ts";
 import { calculateHousehold } from "../../../src/us/engine/household.ts";
 import { calculateStateCredits } from "../../../src/us/engine/state/credits/index.ts";
@@ -12,7 +13,8 @@ import { wageComparison } from "../../../src/us/ui/wages/estimate.ts";
 import golden from "./golden.json" with { type: "json" };
 
 const data = productionYear(2026);
-const orData = data.jurisdictions.find(j => j.jurisdiction === "US-OR")!;
+const orData = data.jurisdictions.find(j => j.jurisdiction === "US-OR");
+if (!orData) throw new Error("missing US-OR");
 const orCa = {
   ...data,
   jurisdictions: data.jurisdictions.filter(j => j.jurisdiction === "US-OR" || j.jurisdiction === "US-CA"),
@@ -64,10 +66,7 @@ function scenario(
   };
   s.filingUnit.adults =
     status === "married-filing-jointly"
-      ? [
-          primary,
-          { id: "adult-2", grossAnnualWages: wages / 2, eligibleSsn: true, age, orSevereDisability: false },
-        ]
+      ? [primary, { id: "adult-2", grossAnnualWages: wages / 2, eligibleSsn: true, age, orSevereDisability: false }]
       : [primary];
   s.filingUnit.dependents = Array.from({ length: options.children ?? 0 }, (_, i) => ({
     id: `dep-${i + 1}`,
@@ -89,7 +88,11 @@ function scenario(
 function oregonResult(s: UsScenario, yearData = orCa) {
   const result = calculateHousehold(s, yearData).results.find(r => r.jurisdiction === "US-OR");
   assert.ok(result && result.tax.status === "complete" && result.incomeTax.status === "complete");
-  return result;
+  return { ...result, tax: result.tax, incomeTax: result.incomeTax };
+}
+
+function lineAssumption(line: TaxLine | undefined) {
+  return line && "assumption" in line ? line.assumption : undefined;
 }
 
 test("population weights match published 2025 county and 2020 Metro Census sources", () => {
@@ -103,19 +106,19 @@ test("population weights match published 2025 county and 2020 Metro Census sourc
 
 test("Form MET-40 and Form MC-40 filing-status thresholds, separate Tier 1/Tier 2 half-up rounding, and no $10 floor", () => {
   const { metroShare, multnomahShare } = golden.weights;
-  const defaultLocal = orData.localIncome;
-  assert.equal(defaultLocal.status, "available");
   const sample = oregonResult(scenario("US-OR", "single", 50_000, { tenure: "renter" }));
   const baseInputs = sample.inputs;
   const baseQuantities = calculateHousehold(scenario("US-OR", "single", 50_000, { tenure: "renter" }), orCa).quantities;
   assert.equal(baseQuantities.workers.status, "complete");
   for (const row of golden.boundaries) {
-    const filingStatus = row.status as FilingStatus;
+    const stateStatus = row.status as StateFilingStatus;
+    const federalStatus = stateStatus === "married-filing-separately" ? "single" : stateStatus;
     const creditInput = {
       data: orData,
       quantities: baseQuantities,
       filingUnit: {
-        filingStatus,
+        filingStatus: federalStatus,
+        eligibleForFilingStatus: true as const,
         adults: [
           {
             id: "adult-1",
@@ -131,7 +134,7 @@ test("Form MET-40 and Form MC-40 filing-status thresholds, separate Tier 1/Tier 
       base: {
         unitId: "unit-1",
         adultIds: ["adult-1"],
-        filingStatus,
+        filingStatus: stateStatus,
         adjustedGrossIncome: row.taxableIncome + 20_000,
         additions: 0,
         subtractions: 0,
@@ -150,11 +153,7 @@ test("Form MET-40 and Form MC-40 filing-status thresholds, separate Tier 1/Tier 
         taxBeforeCredits: 0,
         returnLines: {},
       },
-      jurisdictionInputs: {
-        ...baseInputs,
-        countyEffectivePercentOfGross: { ...defaultLocal.countyEffectivePercentOfGross, origin: "Default" as const },
-        cityEffectivePercentOfGross: { ...defaultLocal.cityEffectivePercentOfGross, origin: "Default" as const },
-      },
+      jurisdictionInputs: baseInputs,
       federal: {
         pass: "final" as const,
         lines: {
@@ -221,10 +220,11 @@ test("STEP 0 page scenarios match published Metro and Multnomah forms at home an
 
     if (expectedCounty > 0) {
       assert.equal(countyLine.status, "estimated");
-      assert.match(countyLine.assumption ?? "", /Metro SHS \(39\.01% of Oregon residents\)/);
-      assert.match(countyLine.assumption ?? "", /Multnomah County Preschool for All \(18\.61%\)/);
-      assert.match(countyLine.assumption ?? "", /Portland-area residents pay the full tax; residents outside pay \$0/);
-      const sourceIds = new Set(countyLine.evidence?.flatMap(e => e.sources) ?? []);
+      const assumption = lineAssumption(countyLine) ?? "";
+      assert.match(assumption, /Metro SHS \(39\.01% of Oregon residents\)/);
+      assert.match(assumption, /Multnomah County Preschool for All \(18\.61%\)/);
+      assert.match(assumption, /Portland-area residents pay the full tax; residents outside pay \$0/);
+      const sourceIds = new Set(countyLine.evidence.flatMap(e => e.sources));
       for (const id of [
         "p4-w-population-west",
         "p1157-or-metro-population",
@@ -234,7 +234,7 @@ test("STEP 0 page scenarios match published Metro and Multnomah forms at home an
       ])
         assert.ok(sourceIds.has(id), `missing source ${id}`);
     } else {
-      assert.equal(countyLine.assumption, undefined);
+      assert.equal(lineAssumption(countyLine), undefined);
     }
   }
 });
@@ -267,7 +267,10 @@ test("single renter at $500k switches to Oregon itemization via OR-A line 5; fed
     salesAfter.incomeTax.value.stateReturn.bases[0].taxableIncome,
     salesBefore.incomeTax.value.stateReturn.bases[0].taxableIncome,
   );
-  assert.equal(salesAfter.incomeTax.value.stateTaxes[0].netIncomeTax, salesBefore.incomeTax.value.stateTaxes[0].netIncomeTax);
+  assert.equal(
+    salesAfter.incomeTax.value.stateTaxes[0].netIncomeTax,
+    salesBefore.incomeTax.value.stateTaxes[0].netIncomeTax,
+  );
   assert.ok((salesAfter.tax.lines.find(l => l.id === "county-income")?.amount ?? 0) > 400);
 });
 
@@ -277,14 +280,14 @@ test("user-entered county rate replaces Metro/Multnomah while user-entered city 
   );
   const baseline = oregonResult(scenario("US-OR", "single", 300_000), mainBaseline);
   assert.equal(zeroCounty.tax.lines.find(l => l.id === "county-income")?.amount, 0);
-  assert.equal(zeroCounty.tax.lines.find(l => l.id === "county-income")?.assumption, undefined);
+  assert.equal(lineAssumption(zeroCounty.tax.lines.find(l => l.id === "county-income")), undefined);
   assert.equal(zeroCounty.tax.netYearlyTax, baseline.tax.netYearlyTax);
 
   const customCounty = oregonResult(
     scenario("US-OR", "single", 300_000, { overrides: { countyEffectivePercentOfGross: 1.5 } }),
   );
   assert.equal(customCounty.tax.lines.find(l => l.id === "county-income")?.amount, 4500);
-  assert.equal(customCounty.tax.lines.find(l => l.id === "county-income")?.assumption, undefined);
+  assert.equal(lineAssumption(customCounty.tax.lines.find(l => l.id === "county-income")), undefined);
 
   const customCity = oregonResult(
     scenario("US-OR", "single", 300_000, { overrides: { cityEffectivePercentOfGross: 0 } }),
@@ -356,7 +359,7 @@ test("at least 300 below-threshold Oregon households equal main to the cent and 
             );
             const countyLine = after.tax.lines.find(l => l.id === "county-income");
             assert.equal(countyLine?.amount, 0);
-            assert.equal(countyLine?.assumption, undefined);
+            assert.equal(lineAssumption(countyLine), undefined);
             checked++;
           }
         }
