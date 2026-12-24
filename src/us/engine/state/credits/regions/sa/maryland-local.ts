@@ -5,7 +5,7 @@ import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { combineEvidence } from "../../evidence.ts";
 import { CoverageError, earnedIncome, itemizationCredit } from "../../shared.ts";
 import type { CreditInput } from "../../types.ts";
-import { pensionLocalLines, wageLocalTax } from "../local.ts";
+import { defaultLocal, pensionLocalLines, wageLocalTax } from "../local.ts";
 import { federalReference } from "./maryland.ts";
 
 type Locality = NonNullable<CreditInput["jurisdictionInputs"]["marylandLocality"]>;
@@ -120,8 +120,16 @@ export function marylandLocalTaxes(
     return {
       ...state,
       ...(returnLines.localPensionTax && {
-        localAssumption:
-          "Adds each county’s and Baltimore City’s tax on taxable pensions, weighted by residents, to the wage estimate.",
+        localAssumptions: {
+          ...(defaultLocal(input.jurisdictionInputs.countyEffectivePercentOfGross) && {
+            "county-income":
+              "The county percentage applies to gross wages. We add each county’s tax on taxable pensions, weighted by its share of Maryland residents.",
+          }),
+          ...(defaultLocal(input.jurisdictionInputs.cityEffectivePercentOfGross) && {
+            "city-income":
+              "The city percentage applies to gross wages. We add Baltimore City’s tax on taxable pensions, weighted by its share of Maryland residents.",
+          }),
+        },
       }),
       returnLines,
     };

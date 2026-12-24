@@ -315,7 +315,7 @@ export interface StateIncomeTax {
   /** Separately funded local payment, excluded from state liability and deductible local tax. */
   localSupplement?: AppliedCredit;
   /** Method and usual case behind a statewide local estimate that includes retirement income. */
-  localAssumption?: string;
+  localAssumptions?: Partial<Record<"county-income" | "city-income", string>>;
   netIncomeTax: number; // signed annual USD, with credits already reconciled
   returnLines: Readonly<Record<string, number>>;
 }

@@ -76,6 +76,36 @@ test("A pension discloses its method and keeps wage-only lines unchanged", () =>
   assert.doesNotMatch(line(scenario(75000, [0]), "county-income") ?? "", /pensions/);
 });
 
+const countyNote =
+  "The county percentage applies to gross wages. We add each county’s tax on taxable pensions, weighted by its share of Maryland residents.";
+const cityNote =
+  "The city percentage applies to gross wages. We add Baltimore City’s tax on taxable pensions, weighted by its share of Maryland residents.";
+
+for (const [county, city] of [
+  [undefined, undefined],
+  [2, undefined],
+  [undefined, 1],
+  [2, 1],
+  [0, undefined],
+  [undefined, 0],
+] as const) {
+  for (const home of ["US-MD", "US-TX"] as const)
+    test(`Maryland pension text with ${home} home, county ${county ?? "default"}, city ${city ?? "default"}`, () => {
+      const s = scenario(30000, [60000]);
+      s.home = home;
+      s.homeOverrides = { home, year: 2026, countyEffectivePercentOfGross: county, cityEffectivePercentOfGross: city };
+      const bar = calculateHousehold(s, only("US-MD", home)).results.find(r => r.jurisdiction === "US-MD");
+      assert.ok(bar);
+      const note = (id: string) => {
+        const line = bar.tax.lines.find(l => l.id === id);
+        assert.ok(line && line.amount !== undefined);
+        return line.assumption;
+      };
+      assert.equal(note("county-income"), home === "US-MD" && county !== undefined ? undefined : countyNote);
+      assert.equal(note("city-income"), home === "US-MD" && city !== undefined ? undefined : cityNote);
+    });
+}
+
 test("The Maryland average is the resident-weighted Form 502 bill of all 24 localities", () => {
   const population = only("US-MD").jurisdictions[0].localIncome;
   assert.ok(population.status === "available" && population.population);
