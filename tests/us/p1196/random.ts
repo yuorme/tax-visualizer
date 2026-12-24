@@ -56,11 +56,12 @@ class Pair {
   ids = new Map([["a1", "adult-1"]]);
   seen = new Set(["adult-1"]);
   /** Where each box was first shown, for a late event from a box that has gone. */
-  boxes = new Map<string, { group: string; field: string }>();
+  boxes = new Map<string, { group: string; field: string; bill?: string }>();
   links = new Map<string, { hash: string; saved: m.Saved }>();
   view = "US-ME";
   asked?: { request: Answers.Request; version: number };
   loads = 0;
+  openedRows = 0;
   checked = -1;
   constructor(readonly store: Store) {
     this.state = store.start({}, "load");
@@ -95,7 +96,7 @@ class Pair {
   type(box: string, text: string) {
     const field = this.field(box);
     const group = this.store.groupOf(this.state.snapshot, field) ?? "none";
-    if (!this.boxes.has(box)) this.boxes.set(box, { group, field });
+    if (!this.boxes.has(box)) this.boxes.set(box, { group, field, bill: m.billOf(this.model, box) });
     for (let end = Math.min(1, text.length); end <= text.length; end++)
       this.send({ type: "type", group, field, text: text.slice(0, end) });
     m.type(this.model, box, text);
@@ -125,8 +126,7 @@ class Pair {
     const link = this.links.get(name);
     if (!link) return;
     open(link.hash);
-    let row = 0;
-    m.openLink(this.model, link.saved, person => `r${name}-${this.loads}-${++row}@${person}`);
+    m.openLink(this.model, link.saved, person => `r-${++this.openedRows}@${person}`);
     this.learnRows();
   }
   start(stored: Parameters<Store["start"]>[0]) {
@@ -148,6 +148,11 @@ class Pair {
     return !name.startsWith("care") || m.isClaimed(this.model, owner);
   }
 
+  /** Whether the box that was shown first has gone, even if another one like it is there now. */
+  isGone(box: string) {
+    return !this.shows(box) || this.boxes.get(box)?.bill !== m.billOf(this.model, box);
+  }
+
   step(step: Step) {
     const { model, state } = this;
     const isHere = (name: string) => m.isAccepted(model, name) || model.open.has(name);
@@ -160,9 +165,8 @@ class Pair {
         return;
       case "late": {
         const old = this.boxes.get(step.box);
-        const isOld = old && (!this.shows(step.box) || this.store.groupOf(state.snapshot, old.field) !== old.group);
-        if (!isOld) return;
-        this.send({ type: "type", ...old, text: step.text });
+        if (!old || !this.isGone(step.box)) return;
+        this.send({ type: "type", group: old.group, field: old.field, text: step.text });
         // Its person may still have other boxes open, which nobody has left.
         if (!state.drafts.open[old.group]) this.send({ type: "leave", group: old.group });
         return;
@@ -399,7 +403,7 @@ function numbers(seed: number) {
 /** Few enough values that entries often meet, miss or repeat each other. */
 const texts: Record<string, string[]> = {
   wages: ["25000", "2,300", "50000.6", "1,5", "abc"],
-  ages: ["5", "11", "12", "13", "14", "11.5", "130"],
+  ages: ["5", "11", "12", "12", "13", "11.5", "130"],
   food: ["0", "12", "13"],
   months: ["5", "12", "12", "13"],
   yesNo: ["yes", "no", "no"],
@@ -418,7 +422,7 @@ const textsFor = (name: string) =>
         : texts.money);
 
 /** The next step, from what is on the page. */
-function choose(pair: Pair, random: () => number, count: number): Step {
+function choose(pair: Pair, random: () => number, count: number, isLikely: (name: string) => boolean): Step {
   const { model } = pair;
   const { saved } = model;
   const pick = <T>(list: readonly T[]) => list[Math.floor(random() * list.length)];
@@ -435,49 +439,61 @@ function choose(pair: Pair, random: () => number, count: number): Step {
     ...rows.flatMap(row => [`${row}.days`, `${row}.fee`, `${row}.days`]),
     ...Object.keys(answers),
     ...["home.bill", "US-MA.bill", "US-MA.share", "all.star5"],
-  ].filter(box => pair.shows(box));
+  ].filter((box, i, list) => pair.shows(box) && (isLikely(box.split(".")[1]) || i === list.length - 1));
+  // In some tabs a new person's age comes last, so that their other entries wait for it.
+  const isWaiting = (box: string) =>
+    box.endsWith(".age") && isLikely("age last") && random() < 0.8 && m.isPending(model, box.slice(0, -4));
   // Go back to an unfinished entry half of the time.
-  const unfinished = boxes.filter(box => model.open.has(m.groupOf(model, box)));
+  const unfinished = boxes.filter(box => !isWaiting(box) && model.open.has(m.groupOf(model, box)));
   const box = pick(unfinished.length && random() < 0.5 ? unfinished : boxes);
   const text = random() < 0.12 ? "" : pick(textsFor(box.split(".")[1]));
   const slot = pick(["x", "y"]);
-  const steps: [number, () => Step][] = [
-    [30, () => ({ do: "enter", box, text })],
-    [14, () => ({ do: "type", box, text })],
-    [5, () => ({ do: "leave", group: pick([...model.open.keys(), "a1"]) })],
-    [2, () => ({ do: "undo", group: pick([...model.open.keys(), "a1"]) })],
-    [3, () => ({ do: "clear", box: random() < 0.3 ? `${pick(saved.adults)}.benefits` : box })],
-    [2, () => ({ do: "late", box: pick([...pair.boxes.keys(), "a1.age"]), text })],
-    [people.length < 6 ? 5 : 0, () => ({ do: "addPerson", name: `${pick(["c", "c", "o"])}${count}` })],
-    [4, () => ({ do: "addCare", name: pick(people) })],
-    [rows.length < 6 ? 6 : 0, () => ({ do: "addRow", name: `r${count}@${pick(people)}` })],
-    [4, () => ({ do: "remove", name: pick([...rows, ...people.filter(person => person[0] !== "a"), "r0@a1"]) })],
-    [2, () => ({ do: "removeCare", name: pick(people) })],
-    [3, () => ({ do: "move", to: pick(["US-CA", "US-NV", "US-MA", "US-NM"] as const) })],
-    [2, () => ({ do: "tenure", to: pick(["owner", "owner", "renter"] as const) })],
-    [
-      3,
-      () => ({
-        do: "status",
-        to: pick(["single", "head-of-household", "married-filing-jointly", "married-filing-jointly"] as const),
-        spouse: `a${count}`,
-      }),
-    ],
-    [2, () => ({ do: "save", name: slot })],
-    [1, () => ({ do: "back", name: slot })],
-    [1, () => ({ do: "visit", name: slot })],
-    [4, () => ({ do: "reload" })],
-    [0.5, () => ({ do: "newTab" })],
-    [5, () => ({ do: "ask" })],
-    [1, () => ({ do: "view", to: pick(["US-ME", "US-NH"]) })],
-    [6, () => ({ do: "reply", total: pick([3000, 6000]), quality: pick([500, 2300, 3000]) })],
-  ];
-  let place = random() * steps.reduce((sum, [weight]) => sum + weight, 0);
-  for (const [weight, step] of steps) {
+  const gone = [...pair.boxes.keys()].filter(shown => pair.isGone(shown));
+  const newPeople = people.filter(person => m.isPending(model, person));
+  const status = ["single", "head-of-household", "married-filing-jointly", "married-filing-jointly"] as const;
+  const anyone = random() < 0.5 && newPeople.length ? newPeople : people;
+  const steps: Record<Step["do"], [weight: number, () => Step]> = {
+    enter: [30, () => ({ do: "enter", box, text })],
+    type: [14, () => ({ do: "type", box, text })],
+    leave: [5, () => ({ do: "leave", group: pick([...model.open.keys(), "a1"]) })],
+    undo: [2, () => ({ do: "undo", group: pick([...model.open.keys(), "a1"]) })],
+    clear: [3, () => ({ do: "clear", box: random() < 0.3 ? `${pick(saved.adults)}.benefits` : box })],
+    late: [gone.length ? 4 : 0, () => ({ do: "late", box: pick(gone), text })],
+    addPerson: [people.length < 6 ? 5 : 0, () => ({ do: "addPerson", name: `${pick(["c", "c", "o"])}${count}` })],
+    addCare: [4, () => ({ do: "addCare", name: pick(people) })],
+    addRow: [rows.length < 6 ? 6 : 0, () => ({ do: "addRow", name: `r${count}@${pick(anyone)}` })],
+    remove: [4, () => ({ do: "remove", name: pick([...rows, ...people.filter(name => name[0] !== "a"), "r0@a1"]) })],
+    removeCare: [2, () => ({ do: "removeCare", name: pick(people) })],
+    move: [3, () => ({ do: "move", to: pick(["US-CA", "US-NV", "US-MA", "US-NM"] as const) })],
+    tenure: [2, () => ({ do: "tenure", to: pick(["owner", "owner", "renter"] as const) })],
+    status: [3, () => ({ do: "status", to: pick(status), spouse: `a${count}` })],
+    save: [2, () => ({ do: "save", name: slot })],
+    back: [1, () => ({ do: "back", name: slot })],
+    visit: [1, () => ({ do: "visit", name: slot })],
+    reload: [4, () => ({ do: "reload" })],
+    newTab: [0.5, () => ({ do: "newTab" })],
+    ask: [5, () => ({ do: "ask" })],
+    view: [5, () => ({ do: "view", to: pick(["US-ME", "US-NH"]) })],
+    reply: [6, () => ({ do: "reply", total: pick([3000, 6000]), quality: pick([500, 2300, 3000]) })],
+  };
+  const likely = Object.entries(steps).filter(([name]) => isLikely(name));
+  let place = random() * likely.reduce((sum, [, [weight]]) => sum + weight, 0);
+  for (const [, [weight, step]] of likely) {
     place -= weight;
     if (place < 0) return step();
   }
   return { do: "reload" };
+}
+
+const needed = new Set(["enter", "addPerson", "wages", "age", "months", "careAge", "careCost", "days", "fee"]);
+/** Each tab leaves out some of the optional boxes and steps, so that the others meet more often. */
+function habits(random: () => number) {
+  const known = new Map<string, boolean>();
+  return (name: string) => {
+    const isLikely = needed.has(name) || (known.get(name) ?? random() < 0.6);
+    known.set(name, isLikely);
+    return isLikely;
+  };
 }
 
 function attempt(pair: Pair, step: Step) {
@@ -521,10 +537,11 @@ export function run(store: Store, seed: number, steps: number) {
   const taken: Record<string, number> = {};
   for (let done = 0; done < steps; done += stepsInTab) {
     const random = numbers(seed + done);
+    const isLikely = habits(random);
     const pair = new Pair(store);
     const sequence: Step[] = [];
     while (sequence.length < stepsInTab) {
-      const step = choose(pair, random, sequence.length + 2);
+      const step = choose(pair, random, sequence.length + 2, isLikely);
       sequence.push(step);
       taken[step.do] = (taken[step.do] ?? 0) + 1;
       if (!attempt(pair, step)) continue;

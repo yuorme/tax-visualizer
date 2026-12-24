@@ -651,3 +651,24 @@ test("a link without the list treats its ages as typed", () => {
   const page = new Page(texas(12, 12)).enter(person("child-1", "age"), "13");
   ends(page, texas(13, 12));
 });
+
+// ---- Found by the random test
+
+test("somebody who was added stays unfinished while every box is blank", () => {
+  const page = new Page(nmBill);
+  const spouse = page.addSpouse();
+  page.enter(person(spouse, "eligibleSsn"), "");
+  const other = page.add("care");
+  page.leave(care(other, "netExpenses"));
+  ends(page, nmBill);
+  assert.deepEqual(page.errors, ["Finish this entry.", "Finish this entry."]);
+});
+
+test("an unfinished comparison bill ends when the owner starts renting", () => {
+  const page = new Page(household()).type(bill, "2300");
+  const group = page.group(bill);
+  page.do({ type: "setTenure", tenure: "renter" }).do({ type: "type", group, field: bill, text: "13" });
+  page.do({ type: "leave", group });
+  ends(page, household({ tenure: "renter" }));
+  assert.deepEqual(page.open, {});
+});

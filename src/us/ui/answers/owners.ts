@@ -70,7 +70,7 @@ export const housingAnswers = [
   `),
 ];
 
-export const comparisonBill = /^(..)ComparisonPropertyBill$/;
+const comparisonBill = /^(..)ComparisonPropertyBill$/;
 export function billState(field: Field, homeState: Jurisdiction) {
   const compared = comparisonBill.exec(field)?.[1];
   if (compared) return `US-${compared.toUpperCase()}`;

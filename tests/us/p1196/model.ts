@@ -34,7 +34,17 @@ export interface Model {
   /** Changes with every accepted change, so an old reply shows. */
   version: number;
   limits?: { version: number; total: number; quality: number };
+  /** Counts the bills each state has had. */
+  bills: Record<string, number>;
 }
+/** Which bill a box is about, or undefined for a box about something else. */
+export function billOf({ saved, bills }: Model, box: Box) {
+  const state = box.startsWith("home.") ? saved.home : box.startsWith("US-") ? ownerOf(box) : undefined;
+  return state && `${state} ${bills[state] ?? 0}`;
+}
+const newBill = ({ bills }: Model, states: readonly string[]) => {
+  for (const state of states) bills[state] = (bills[state] ?? 0) + 1;
+};
 
 export const kinds = {
   a: ["wages", "age", "ssn", "food", "pension", "military", "gross", "taxable"],
@@ -64,7 +74,7 @@ export function firstVisit(): Model {
     ]),
     assumed: new Set(["home", "status", "a1.wages", "a1.age", "a1.ssn", "children", "tenure"]),
   };
-  return { saved, open: new Map(), version: 0 };
+  return { saved, open: new Map(), version: 0, bills: {} };
 }
 
 /** Boxes that count together. */
@@ -215,6 +225,9 @@ function tryGroup(model: Model, group: string): boolean {
   const saved = accepted(model, group, open);
   open.left = true;
   if (!saved) return false;
+  const bill = group === `bill:${saved.home}` ? "home.bill" : `${group.slice("bill:".length)}.bill`;
+  const old = model.saved.answers.get(bill);
+  if (old !== undefined && old !== saved.answers.get(bill)) newBill(model, [group.slice("bill:".length)]);
   model.saved = saved;
   model.version++;
   model.open.delete(group);
@@ -343,6 +356,7 @@ export function move(model: Model, to: Place) {
     saved.answers.delete(`${to}.bill`);
     closeGroups(model, group => both.includes(group.replace("bill:", "") as Place));
     saved.home = to;
+    newBill(model, both);
   }
   changed(model);
 }
@@ -353,6 +367,7 @@ export function setTenure(model: Model, tenure: Saved["tenure"]) {
     dropBoxes(saved, box => ownerOf(box) === "home" || box.startsWith("US-") || box === "all.mortgage");
     closeGroups(model, group => group.startsWith("bill:") || group === "all.mortgage");
     saved.tenure = tenure;
+    newBill(model, [saved.home, ...billStates]);
   }
   changed(model);
 }
@@ -414,6 +429,7 @@ export function openLink(model: Model, link: Saved, name: (person: string) => st
       }),
     );
   model.saved = saved;
+  newBill(model, [saved.home, ...billStates]);
   model.open.clear();
   model.limits = undefined;
   model.version++;

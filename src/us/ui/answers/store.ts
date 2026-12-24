@@ -1,6 +1,12 @@
 import { z } from "zod";
 import { restoreUsScenario } from "../../../ui/country/us-scenario.ts";
-import { changeHome, newCareDaysProblem, retainKansasReceipt, type UsScenario } from "../../contracts/household.ts";
+import {
+  changeHome,
+  comparisonBills,
+  newCareDaysProblem,
+  retainKansasReceipt,
+  type UsScenario,
+} from "../../contracts/household.ts";
 import type { Jurisdiction } from "../../contracts/values.ts";
 import * as owners from "./owners.ts";
 import { care, type GroupId, groupOf, homeBill, personOf, within } from "./owners.ts";
@@ -85,6 +91,17 @@ function highestId(household: UsScenario) {
   return Math.max(0, ...Array.from(found, match => Number(match[1])));
 }
 
+/** Every answer that ends when the housing does. */
+const housingAnswers = [
+  ...comparisonBills.map(({ key }) => key),
+  ...Object.keys(owners.billAmounts),
+  ...owners.housingAnswers,
+];
+const billStates = (home: Jurisdiction) => housingAnswers.flatMap(field => owners.billState(field, home) ?? []);
+/** New versions, which the boxes of the old bills can't reach. */
+const raise = (bills: Snapshot["bills"], states: readonly string[]) =>
+  Object.fromEntries([...Object.entries(bills), ...states.map(state => [state, (bills[state] ?? 0) + 1])]);
+
 function begin(from: Linked | Snapshot, session: string, nextId: number, previous?: State): State {
   let next = Math.max(nextId, highestId(from.household) + 1);
   const old = "revision" in from ? from : undefined;
@@ -92,8 +109,8 @@ function begin(from: Linked | Snapshot, session: string, nextId: number, previou
   const changes = (previous?.changes ?? 0) + 1;
   const revision = old?.revision ?? `${session}-${changes}`;
   // A box from the household this one replaces can't reach a bill here.
-  const raised = Object.entries(previous?.snapshot.bills ?? {}).map(([state, version]) => [state, version + 1]);
-  const snapshot = { bills: Object.fromEntries(raised), ...from, revision, rows, nextId: next };
+  const bills = previous ? raise(previous.snapshot.bills, billStates(from.household.home)) : {};
+  const snapshot = { bills, ...from, revision, rows, nextId: next };
   return { snapshot, drafts: { revision, nextId: next, open: {} }, session, changes, notice: "" };
 }
 
@@ -163,10 +180,6 @@ function accept(state: State, { assumed, ...next }: Proposal): State {
   return { ...state, snapshot, drafts: { ...state.drafts, revision, nextId }, changes };
 }
 
-const raise = (next: Proposal, state: string) => {
-  next.bills = { ...next.bills, [state]: (next.bills[state] ?? 0) + 1 };
-};
-
 /** A bill that replaces another one starts without the old one's amounts. */
 function replaceBill(next: Proposal, before: Tree, state: string, typed: OpenGroup) {
   const atHome = state === next.household.home;
@@ -174,7 +187,7 @@ function replaceBill(next: Proposal, before: Tree, state: string, typed: OpenGro
   const was = get(before, bill);
   const now = get(next, bill);
   if (was === undefined || was === now) return;
-  raise(next, state);
+  next.bills = raise(next.bills, [state]);
   const amounts = Object.keys(owners.billAmounts).filter(field => owners.billAmounts[field] === state);
   if (atHome) amounts.push(...owners.homeBillAmounts);
   if (atHome && now === undefined) {
@@ -358,28 +371,20 @@ function move(state: State, to: Jurisdiction): State {
     if (from === to) return;
     for (const [field, place] of Object.entries(owners.billAmounts)) if (both.includes(place)) drop(next, field);
     next.household = changeHome(next.household, to);
-    for (const place of both) raise(next, place);
+    next.bills = raise(next.bills, both);
   });
 }
 
 function setTenure(state: State, tenure: UsScenario["tenure"]): State {
-  const { household } = state.snapshot;
-  const isNew = household.tenure !== tenure;
-  const answers = [
-    ...Object.keys(household).filter(key => owners.comparisonBill.test(key)),
-    ...Object.keys(owners.billAmounts),
-    ...owners.housingAnswers,
-  ];
+  const isNew = state.snapshot.household.tenure !== tenure;
   const isGone = (field: Field) =>
-    field === "tenure" ||
-    (isNew && (owners.comparisonBill.test(field) || answers.some(answer => within(field, answer))));
+    field === "tenure" || (isNew && housingAnswers.some(answer => within(field, answer)));
   return change(state, isGone, next => {
     if (!isNew) return;
     retainKansasReceipt(next.household);
-    for (const field of answers) drop(next, field);
+    for (const field of housingAnswers) drop(next, field);
     next.household.tenure = tenure;
-    const states = new Set(answers.map(field => owners.billState(field, household.home)));
-    for (const place of states) if (place) raise(next, place);
+    next.bills = raise(next.bills, billStates(next.household.home));
   });
 }
 
