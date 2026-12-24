@@ -2,8 +2,7 @@ import materiality from "../../../../../../../data/us/materiality.json" with { t
 import type { FilingUnit } from "../../../../../contracts/household.ts";
 import type { JurisdictionInputs, StateBaseInput } from "../../../../../contracts/stages.ts";
 import type { Covered, StateFilingStatus } from "../../../../../contracts/values.ts";
-import type { JurisdictionData } from "../../../../../data/schema.ts";
-import { covered, type Fields } from "../../../../federal/parameters.ts";
+import type { Fields } from "../../../../federal/parameters.ts";
 import { hasBenefitStatements } from "../../../../federal/seniors.ts";
 import type { ScoredElection } from "../../../../household/elections.ts";
 import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
@@ -154,35 +153,13 @@ function uncertain(u: FilingUnit, p: Fields, facts: JurisdictionInputs) {
   return { pension, unbounded, special, worksheet, embedded, care: min !== max };
 }
 
-// Calculation-local inputs for the household path. Filed returns hold federal lines fixed.
-export const njPricing = Symbol("NJ net bill pricing");
-export interface NjPricing {
-  withSales?: (embedded: number, recovery: number | undefined, election: ScoredElection) => Covered<number>;
+// The shared spending table can span rows even when these blanks alone are immaterial.
+const incomeRange = Symbol("NJ income tax range");
+export function njIncomeRange(election: ScoredElection & { [incomeRange]?: [number, number] }) {
+  return election[incomeRange];
 }
+
 type Priced = ScoredElection | { total: number; next: BaseRuleContext };
-
-// A complete election can still cover several recoveries and scores within tolerance.
-// Keep their bounds on the trial result, never on the saved household.
-const njRange = Symbol("NJ election bounds");
-type NjRange = { low: number; high: number; leastRecovery: number; mostRecovery: number };
-export function njElectionRange(election: ScoredElection & { [njRange]?: NjRange }) {
-  return election[njRange];
-}
-
-export function njProxyRecoveries(home: JurisdictionData, income: Covered<ScoredElection>) {
-  if (income.status === "complete") {
-    const range = njElectionRange(income.value);
-    return range
-      ? [range.leastRecovery, range.mostRecovery]
-      : [income.value.federal.additionalLines.schedule1Line8z ?? 0];
-  }
-  // A missing home total proves nothing about the recovery for a destination.
-  const base = home.incomeTax.base;
-  const rule = base.status === "available" && base.programs.find(p => p.program === "nj-resident-base-v2");
-  if (!rule) return [0];
-  const ceiling = covered(() => number(rule.params, "owner-anchor-maximum", "USD/year"));
-  return ceiling.status === "complete" ? [0, ceiling.value] : [0];
-}
 
 // With fixed receipts and recovery, each cent embedded removes one cent of cash.
 // Group cents by the actual rounded Worksheet H input. Within each group the only
@@ -201,7 +178,7 @@ function* levyBands(bill: number, end: number) {
 export function priceNj<T extends Priced>(
   u: FilingUnit,
   p: Fields,
-  facts: JurisdictionInputs & { [njPricing]?: NjPricing },
+  facts: JurisdictionInputs,
   price: (j: JurisdictionInputs) => Covered<T>,
   score: (v: T) => number,
   household = false,
@@ -223,9 +200,6 @@ export function priceNj<T extends Priced>(
     return result;
   let low = score(result.value),
     high = low;
-  const recovered = (v: T) => ("federal" in v ? (v.federal.additionalLines.schedule1Line8z ?? 0) : 0);
-  let leastRecovery = recovered(result.value);
-  let mostRecovery = leastRecovery;
   const variants: JurisdictionInputs[] = [common];
   function vary(change: Partial<JurisdictionInputs>) {
     variants.push(...variants.map(v => ({ ...v, ...change })));
@@ -239,10 +213,9 @@ export function priceNj<T extends Priced>(
     for (const northeastPensionBound of ["taxable", "exempt"] as const)
       variants.push(...original.map(v => ({ ...v, northeastPensionBound })));
   }
-  const pricing = household ? facts[njPricing] : undefined;
   function* trials() {
     for (const variant of variants) {
-      if (variant !== common) yield { variant, trial: price(njLevyInputs(variant)) };
+      if (variant !== common) yield price(njLevyInputs(variant));
       if (!embedded) continue;
       const max = cash ?? number(p, "owner-anchor-maximum", "USD/year");
       const end = Math.floor(decimalProduct(max, 100));
@@ -251,7 +224,7 @@ export function priceNj<T extends Priced>(
       function* sample(cents: number) {
         const next = { ...variant, njEmbeddedRelief: cents / 100 };
         const trial = price(njLevyInputs(next));
-        yield { variant: next, trial };
+        yield trial;
         return trial.status === "complete" ? decimalSum(score(trial.value), -cents / 100) : undefined;
       }
 
@@ -279,19 +252,11 @@ export function priceNj<T extends Priced>(
       }
     }
   }
-  for (const { variant, trial } of trials()) {
+  for (const trial of trials()) {
     if (trial.status === "incomplete") return trial;
-    let total = score(trial.value);
-    if (pricing?.withSales && "federal" in trial.value) {
-      const priced = pricing.withSales(variant.njEmbeddedRelief ?? 0, variant.njTaxableRecovery, trial.value);
-      if (priced.status === "incomplete") return priced;
-      total = priced.value;
-    }
+    const total = score(trial.value);
     low = Math.min(low, total);
     high = Math.max(high, total);
-    const amount = recovered(trial.value);
-    leastRecovery = Math.min(leastRecovery, amount);
-    mostRecovery = Math.max(mostRecovery, amount);
     if (decimalSum(high, -low) > materiality.annualTaxUsd) {
       const gaps = [];
       if (pension) gaps.push(pensionGap);
@@ -316,8 +281,7 @@ export function priceNj<T extends Priced>(
       return { status: "incomplete", gaps };
     }
   }
-  if (household && hasBenefitStatements(u))
-    return { ...result, value: { ...result.value, [njRange]: { low, high, leastRecovery, mostRecovery } } };
+  if (household) return { ...result, value: { ...result.value, [incomeRange]: [low, high] } };
   return result;
 }
 

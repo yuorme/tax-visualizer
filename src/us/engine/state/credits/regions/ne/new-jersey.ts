@@ -5,7 +5,7 @@ import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
 import { CoverageError, number } from "../../shared.ts";
 import type { CreditInput, CreditResult } from "../../types.ts";
 
-function ownerCap(p: Fields, gross: number) {
+export function njOwnerCap(p: Fields, gross: number) {
   return gross <= number(p, "owner-full-income-through", "USD/year")
     ? number(p, "owner-full-cap", "USD/year")
     : gross <= number(p, "owner-reduced-income-through", "USD/year")
@@ -48,11 +48,11 @@ export function njPayments(
     facts.income2024 <= number(p, "senior-freeze-income-2024", "USD/year") &&
     facts.income2025 <= number(p, "senior-freeze-income-2025", "USD/year");
   const freeze = eligible ? Math.max(0, facts.tax2025 - facts.baseTax) : 0;
-  const award = ownerCap(anchor, facts.gross2025);
+  const award = njOwnerCap(anchor, facts.gross2025);
   const payment = award ? Math.min(award + unclaimedCredit(facts.ownerCreditClaimed), facts.tax2025 - freeze) : 0;
   let stay = 0;
   if (age - 2 >= senior && facts.income2024 < number(p, "staynj-original-income-below", "USD/year")) {
-    const previous = ownerCap(anchor, facts.gross2024);
+    const previous = njOwnerCap(anchor, facts.gross2024);
     const supplement = previous ? number(p, "anchor-age65-supplement", "USD/year") : 0;
     const reimbursement =
       facts.income2024 <= number(p, "senior-freeze-income-2024", "USD/year")

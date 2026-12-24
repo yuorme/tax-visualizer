@@ -2,17 +2,12 @@ import materiality from "../../../../data/us/materiality.json" with { type: "jso
 import type { UsScenario } from "../../contracts/household.ts";
 import type { SalesTablePrices } from "../../contracts/stages.ts";
 import type { UsYearData } from "../../data/schema.ts";
-import { calculateHousehold, type HouseholdJurisdictionResult } from "../household.ts";
-import { njElectionRange } from "../state/base/regions/ne/new-jersey.ts";
+import { calculateHousehold } from "../household.ts";
+import { njIncomeRange } from "../state/base/regions/ne/new-jersey.ts";
 import { decimalProduct, decimalSum } from "../wage-arithmetic.ts";
 
 /** Enter shopper spending once so pricing a candidate never starts another table lookup. */
-export function fixedCellReturns(
-  scenario: UsScenario,
-  data: UsYearData,
-  spending: number,
-  eligibleHomeSalesTax?: number,
-) {
+function fixedCellReturns(scenario: UsScenario, data: UsYearData, spending: number, eligibleHomeSalesTax?: number) {
   const fixed = { ...scenario, household: { ...scenario.household, annualTaxableSpending: spending } };
   const salesTaxOverride =
     eligibleHomeSalesTax === undefined
@@ -21,7 +16,7 @@ export function fixedCellReturns(
   return calculateHousehold(fixed, data, { salesTaxOverride }).results;
 }
 
-type CellPrices = Record<number, number | null> & { offsets?: Record<number, number[]> };
+type CellPrices = Record<number, number | null> & { income?: number[] };
 
 export function priceSalesCells(
   scenario: UsScenario,
@@ -29,25 +24,28 @@ export function priceSalesCells(
   cells: readonly number[],
   headingRate: number,
   eligibleHomeSalesTax?: number,
-  trials?: ReadonlyMap<number, readonly HouseholdJurisdictionResult[]>,
 ) {
   const prices: SalesTablePrices = {};
   for (const cell of cells) {
-    const bars = trials?.get(cell) ?? fixedCellReturns(scenario, data, cell / headingRate, eligibleHomeSalesTax);
-    for (const { jurisdiction, tax, incomeTax } of bars) {
+    for (const { jurisdiction, tax, incomeTax } of fixedCellReturns(
+      scenario,
+      data,
+      cell / headingRate,
+      eligibleHomeSalesTax,
+    )) {
       prices[jurisdiction] ??= {};
       const column: CellPrices = prices[jurisdiction];
+      if (scenario.home === "US-NJ" && jurisdiction === scenario.home && incomeTax.status === "complete") {
+        const range = njIncomeRange(incomeTax.value);
+        if (range) {
+          column.income ??= [];
+          column.income.push(...range);
+        }
+      }
       column[cell] =
         tax.netYearlyTax === null
           ? null
           : decimalSum(...tax.lines.filter(l => l.id !== "sales").map(l => l.amount ?? 0));
-      if (trials?.has(cell) && jurisdiction === scenario.home && incomeTax.status === "complete") {
-        const range = njElectionRange(incomeTax.value);
-        if (range && range.low !== range.high) {
-          column.offsets ??= {};
-          column.offsets[cell] = [range.low, range.high].map(score => decimalSum(score, -incomeTax.value.score));
-        }
-      }
     }
   }
   return prices;
@@ -64,25 +62,25 @@ export function materialSalesRange(
   const first = cells[0];
   const base = prices?.[first] ?? 0;
   const deltas = [];
-  let priced = 0;
   for (const cell of cells) {
     const subtotal = prices?.[cell];
-    if (subtotal == null) continue;
-    priced++;
-    for (const offset of prices?.offsets?.[cell] ?? [0])
+    if (subtotal != null)
       deltas.push(
         decimalSum(
           decimalProduct(decimalSum(cell, -first), ratePercent),
-          decimalProduct(decimalSum(subtotal, -base, offset), scale),
+          decimalProduct(decimalSum(subtotal, -base), scale),
         ),
       );
   }
-  // Other coverage gaps can prevent evaluating any return. Keep independent sales coverage in that case.
-  if (!deltas.length)
-    return (
-      decimalProduct(decimalSum(Math.max(...cells), -Math.min(...cells)), ratePercent) >
-      decimalProduct(materiality.annualTaxUsd, scale)
-    );
-  if (priced !== cells.length) return true;
+  if (deltas.length && deltas.length !== cells.length) return true;
+  // NJ already bounded the same blanks in each fixed-cell return. Allow the
+  // largest income tax change and shopper tax change independently.
+  // With no priced returns keep independent sales coverage.
+  if (!deltas.length || prices?.income) {
+    const bounds = prices?.income ?? [0];
+    const income = decimalSum(Math.max(...bounds), -Math.min(...bounds));
+    const sales = decimalProduct(decimalSum(Math.max(...cells), -Math.min(...cells)), ratePercent);
+    return decimalSum(sales, decimalProduct(income, scale)) > decimalProduct(materiality.annualTaxUsd, scale);
+  }
   return decimalSum(Math.max(...deltas), -Math.min(...deltas)) > decimalProduct(materiality.annualTaxUsd, scale);
 }
