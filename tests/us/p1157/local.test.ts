@@ -322,6 +322,12 @@ test("Filed returns withhold the same unknown facts", () => {
     Object.assign(x.filingUnit.adults[0], { annualQualifyingPension: 150, orSevereDisability: false });
     assert.equal(calculateStateBase(x, { federalData: year.federal }).status, status);
   }
+  // The base resolves a small unclassified pension beside a large one and leaves the local gap to the credit stage.
+  const joint = filed("US-OR", 250000, "married-filing-jointly");
+  Object.assign(joint.filingUnit.adults[0], { annualQualifyingPension: 240000, orPension: "ordinary" });
+  Object.assign(joint.filingUnit.adults[1], { age: 60, annualQualifyingPension: 100 });
+  for (const a of joint.filingUnit.adults) a.orSevereDisability = false;
+  assert.equal(calculateStateBase(joint, { federalData: year.federal }).status, "complete");
   // $200 more or less in Maryland income moves state tax by under $15 and both taxes by more.
   const md = filed("US-MD", 60200);
   const [adult] = md.filingUnit.adults;
