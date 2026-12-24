@@ -1623,7 +1623,7 @@ export function fieldsFor(
           (s.home === "US-CT"
             ? " Enter the final bill after all property tax relief, including the Connecticut Circuit Breaker credit, local freezes and any personal exemptions or abatements. Choose Yes for relief included. Use the amount before the Schedule 3 income tax credit. Enter any prior renter grant separately."
             : s.home === "US-WI"
-              ? " Enter the net property tax for Schedule H after the school levy, first dollar and lottery and gaming credits. Subtract any separately received lottery and gaming credit once. Select Yes for property relief."
+              ? " Enter the “Net Property Tax” on your December bill, after the school levy, First Dollar and Lottery and Gaming credits. Exclude special assessments and charges. Subtract any Lottery and Gaming credit received separately once."
               : "") +
           (nmBeforeRebate
             ? " Enter the tax billed before the PIT-RC county rebate. If you already subtracted it, choose Yes for property relief included in the bill."
@@ -1698,18 +1698,21 @@ export function fieldsFor(
             v => setOptional(o, "wvSctcTax", v),
             "Enter the tax paid on the first taxable assessment shown on SCTC-A after the homestead exemption, before the income test. Enter zero if unenrolled. Eligibility requires age 65 by June 30 of the tax year or qualifying disability on the prior assessment.",
           );
+        // A saved Wisconsin gross bill stays gross until the owner corrects or clears it.
+        const reliefChoices: [string, string][] = [["true", "Yes"]];
+        if (s.home !== "US-WI") reliefChoices.push(["false", "No"]);
+        else if (o.propertyReliefAlreadyIncluded === false) reliefChoices.push(["false", "No (saved)"]);
         choice(
           "relief",
           "Property relief included in bill",
           o.propertyReliefAlreadyIncluded?.toString(),
           (o.propertyReliefAlreadyIncluded ?? inputs?.propertyReliefAlreadyIncluded ?? true) ? "Yes" : "No",
-          [
-            ["true", "Yes"],
-            ["false", "No"],
-          ],
+          reliefChoices,
           v => {
-            if (v === "" && !nmBeforeRebate) delete o.propertyReliefAlreadyIncluded;
-            else o.propertyReliefAlreadyIncluded = v === "true";
+            if (v === "" && !nmBeforeRebate) {
+              if (s.home === "US-WI" && o.propertyReliefAlreadyIncluded === false) delete o.annualPropertyBill;
+              delete o.propertyReliefAlreadyIncluded;
+            } else o.propertyReliefAlreadyIncluded = v === "true";
             if (v === "false") delete o.njEmbeddedRelief;
           },
           (nmBeforeRebate
@@ -1717,7 +1720,9 @@ export function fieldsFor(
             : s.home === "US-CT"
               ? "Choose Yes for the final bill after all property tax relief, including the Circuit Breaker credit, local freezes and personal exemptions or abatements. The estimate treats this amount as paid and does not subtract bill relief again."
               : s.home === "US-WI"
-                ? `Choose Yes for the net assessment after assessor credits. If you choose No, we use the entered bill only when possible annual totals differ by at most $${materiality.annualTaxUsd}.`
+                ? o.propertyReliefAlreadyIncluded === false
+                  ? `Your saved bill is before credits. Enter the Net Property Tax from your December bill and choose Yes. Until then, we use this bill only if possible annual totals differ by at most $${materiality.annualTaxUsd}.`
+                  : "Use the Net Property Tax from your December bill. It already includes assessor credits."
                 : "An actual bill is assumed to include property relief. Choose No if eligible relief still needs to be applied.") +
             (s.home === "US-NE"
               ? ` Enter the net bill after Form 458. A gross bill is treated as paid without relief only if the combined annual tax range after deductions is at most $${materiality.annualTaxUsd}.`

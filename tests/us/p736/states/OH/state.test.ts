@@ -197,7 +197,7 @@ if (process.argv.includes("--export-edits")) {
     }
     const { cases: n, pass, incomplete, rawMismatch, worst, otherBlockers, publication } = summary(result);
     assert.deepEqual([n, pass, incomplete, rawMismatch, otherBlockers], [30, 30, 0, 0, 0]);
-    assert.equal(publication, "withheld");
+    assert.equal(publication, "published");
     assert.equal(worst?.id, "OH/mfj-senior-working/owner");
   });
 }

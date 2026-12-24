@@ -422,8 +422,6 @@ const withheld = [
     cases: ["mfj-eitc-two-children/renter", "mfj-senior-retired/renter"],
   },
   { state: "US-DC", issue: 794, path: "annualPropertyBill", cases: seniorOwners },
-  { state: "US-OH", issue: 696, path: "annualPropertyBill", cases: seniorOwners },
-  { state: "US-WI", issue: 794, path: "annualPropertyBill", cases: seniorOwners },
 ] as const;
 
 // #1108. Keep the profile IDs and jurisdictions explicit so new launch cases cannot inherit a gap.
@@ -470,6 +468,7 @@ const publishedKnownGaps = [
       "US-TN",
       "US-UT",
       "US-VT",
+      "US-WI",
       "US-WV",
       "US-WY",
     ],
@@ -543,9 +542,11 @@ test("launch comparison gaps match the published and withheld lists exactly", ()
       assert.equal(status[state].status, "published", state);
       record(state, cases, inputs, 1108);
     }
-  // Oregon publishes with the same four unanswered senior comparison bills (#696).
-  assert.equal(status["US-OR"].status, "published");
-  record("US-OR", seniorOwners, ["annualPropertyBill"], 696);
+  // Both states publish with the same four unanswered senior comparison bills (#696).
+  for (const state of ["US-OR", "US-OH"] as const) {
+    assert.equal(status[state].status, "published");
+    record(state, seniorOwners, ["annualPropertyBill"], 696);
+  }
   for (const { state, cases, path, issue } of withheld) {
     assert.equal(status[state].status, "withheld", state);
     record(state, cases, [path], issue);
