@@ -163,7 +163,8 @@ def capture(rows, statewide=False):
             if row["state"] == "PA":
                 fee = row["localServicesTax"]
             unit["local_occupational_tax"] = {2026: fee}
-            unit["local_income_tax_before_refundable_credits"] = {2026: 0 if occupational else row["localPayment"]}
+            unit["local_income_tax_before_refundable_credits"] = {
+                2026: 0 if occupational else row.get("localCharge", row["localPayment"])}
     sim = simulate(situation)
     # Idaho's senior examples report no Part B premiums on 39R. PE imputes them even
     # at zero entered premiums. Supplying one flag defaults all peers to false, so
@@ -320,6 +321,13 @@ def statewide_inputs(inputs, worksheet):
                 raise ValueError(f"Invalid state payment at {key}")
             amounts.append(fee)
             row = dict(row, localServicesTax=fee)
+            local = paid
+        elif row["state"] == "NY" and row["charity"] and paid != local:
+            # NY itemizers deduct the city tax of the preliminary return. The final return's charge can
+            # differ (#1180). The state payment must stay the aligned one, so nothing moves between them.
+            if abs(row["incomeTaxPayment"] - state_paid) >= .0001:
+                raise ValueError(f"Invalid state payment at {key}")
+            row = dict(row, localCharge=local)
             local = paid
         elif paid != min(local, paid + state_paid):
             raise ValueError(f"Invalid payment split at {key}")

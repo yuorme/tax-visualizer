@@ -1330,7 +1330,19 @@
         "single-high-itemizing/owner",
         "single-high-itemizing/renter"
       ],
-      "review-ny-it196": ["mfj-high-itemizing/renter"]
+      "review-ny-it196": ["mfj-high-itemizing/renter"],
+      "review-nyc-refund": [
+        "hoh-eitc-two-children/owner",
+        "hoh-eitc-two-children/renter",
+        "mfj-eitc-two-children/owner",
+        "mfj-eitc-two-children/renter",
+        "mfj-senior-retired/owner",
+        "mfj-senior-retired/renter",
+        "single-eitc/owner",
+        "single-eitc/renter",
+        "single-senior-retired/owner",
+        "single-senior-retired/renter"
+      ]
     },
     "references": [],
     "payroll": ["ny-disability", "ny-paid-family-leave"],

@@ -911,9 +911,19 @@ function score(sample: Case, tables: Captures, evidence: Evidence, control: bool
     const fee = split ? value(sheet, "default-lst") : occupationalLocalities.has(state) ? local : 0;
     if (split) amounts.push(fee);
     const units = (n: number) => Math.round(n * 10000);
+    // A NY itemizer deducts the city tax of the preliminary return, which can differ from the final
+    // charge (#1180). Nothing may move between it and the state payment, which the aligned view fixes.
+    const alignedPayment = sample.input.incomeTaxPayment;
+    const preliminary =
+      state === "NY" &&
+      home.incomeTax.status === "complete" &&
+      home.incomeTax.value.elections.federal !== "standard" &&
+      alignedPayment !== null &&
+      Math.abs(alignedPayment - statePaid) < 0.0001 &&
+      Math.abs(home.incomeTax.value.estimatedStateLocalIncomeTaxPaid.value - payment) < 0.0001;
     const validSplit = split
       ? Math.abs(units(local) - units(paid) - units(fee)) <= 1
-      : paid === Math.min(local, payment);
+      : preliminary || paid === Math.min(local, payment);
     assert.ok(amounts.every(n => n >= 0) && validSplit, `invalid payment split ${id}`);
     if (split || supplement.statewideDigest) {
       const payload = [sample.digest, ...amounts.map(n => n.toFixed(4))].join("|");
@@ -937,7 +947,7 @@ function score(sample: Case, tables: Captures, evidence: Evidence, control: bool
     };
     checkCharges(supplement);
     const refund = value(sheet, "default-local-refund");
-    let localPayment = local;
+    let localPayment = preliminary ? paid : local;
     if (split) {
       // The aligned PA locality has no local tax. Its state payment (including any
       // deductible employee contribution) is unchanged on the statewide return.

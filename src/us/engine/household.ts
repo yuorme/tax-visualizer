@@ -453,7 +453,7 @@ function calculateBar(
           amount,
           status: stateEvidence.some(e => e.estimated) ? "estimated" : "calculated",
           evidence: stateEvidence,
-          ...(amount && assumption && { assumption }),
+          ...(assumption && { assumption }),
         };
       }
     }

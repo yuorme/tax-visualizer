@@ -70,13 +70,17 @@ function checkModel(id: string, raw: Row, sheet: Row, p: string) {
   check("employee_state_payroll_tax", n("ny-paid-family-leave") + n("ny-disability"));
   check("local_occupational_tax", 0);
   check("local_income_tax_before_refundable_credits", amount("city-income") + amount("county-income"));
-  check("household_refundable_local_tax_credits", amount("local-refund"));
-  check("local_income_tax", amount("city-income") + amount("county-income") - amount("local-refund"));
+  // PE's county is Albany, so its raw refund stays zero. A finding carries the NYC refund (#1180).
+  check("household_refundable_local_tax_credits", 0);
+  assert.equal(p ? Number(sheet["review-nyc-refund"]) : 0, amount("local-refund"));
+  check("local_income_tax", p ? n("default-local-payment") : amount("city-income"));
   check("state_property_tax_refunds", 0);
   check("state_withheld_income_tax", amount("state-payment"));
   check("state_and_local_sales_or_income_tax", amount("line5a"));
   const taxable = amount("federal-taxable");
   if (id === renter && !p) assert.equal(value("taxable_income"), Math.fround(taxable));
+  // PE's float32 step is $0.03 here, so this one compares with the float32 value of the hand amount.
+  else if (id === "NY/mfj-high-itemizing/owner" && p) check("taxable_income", Math.fround(taxable));
   else check("taxable_income", taxable);
   if (p) {
     check("tax_unit_itemizes", Number(assert.above(amount("salt"), 0)));
@@ -129,10 +133,11 @@ function checkReturn(id: string, { tax, incomeTax }: HouseholdJurisdictionResult
     "federal-additional-medicare",
   ])
     lines[k] = ref[k];
+  if (amount("local-refund")) lines["nyc-refundable-credits"] = -amount("local-refund");
   assert.deepEqual(tax.lines.map(l => l.id).sort(), Object.keys(lines).sort(), id);
   for (const line of tax.lines) near(`${id}/${line.id}`, line.amount, lines[line.id]);
   assert.equal(ref["ny-ui"], 0);
-  assert.equal(amount("local-refund"), 0);
+  assert.equal(ref["local-refund"], 0);
   const credits = [...ny.nonrefundableCredits, ...ny.refundableCredits];
   for (const c of credits) near(`${id}/${c.programId}`, c.amount, ref[c.programId]);
   for (const k of [
@@ -155,11 +160,7 @@ function checkReturn(id: string, { tax, incomeTax }: HouseholdJurisdictionResult
   );
   near(id, base.adjustedGrossIncome, ref["ny-agi"]);
   near(id, base.deduction, amount("ny-deduction"));
-  near(
-    id,
-    estimatedStateLocalIncomeTaxPaid.value,
-    amount("state-payment") + amount("county-income") + amount("city-income"),
-  );
+  near(id, estimatedStateLocalIncomeTaxPaid.value, amount("state-payment") + (p ? amount("local-payment") : 0));
   near(id, f.adjustedGrossIncome, ref["federal-agi"]);
   near(id, f.earnedIncomeCredit, ref["federal-eic"]);
   near(id, f.netIncomeTax, amount("federal-income"));
@@ -188,39 +189,50 @@ const submission = preview("NY", ctx);
 const { tables } = submission;
 const cases = assert.cases(new Set(["NY"]), ctx.launch, ctx.data);
 
-test("NY preserves the raw IT-196 exception and checks both signed returns", () => {
+test("NY preserves the raw IT-196 and NYC refund exceptions and checks both signed returns", () => {
   const report = summary(submission);
   assert.deepEqual(
     [report.cases, report.incomplete, report.pass, report.rawMismatch, report.otherBlockers],
-    [30, 0, 30, 1, 0],
+    [30, 0, 30, 9, 0],
   );
   assert.equal(report.worst?.id, renter);
   near("worst Albany", report.worst?.delta, -12.278027);
   assert.equal(report.filedWorksheetWorst?.id, "NY/mfj-high-itemizing/owner");
   near("filed", report.filedWorksheetWorst?.delta, 12.002153);
   assert.deepEqual(submission.checks.findings, []);
-  assert.equal(evidence.findings.length, 1);
-  assert.throws(
-    () => evaluateState({ ...evidence, findings: [] }, ctx.launch, ctx.base, undefined, ctx.data, false),
-    /missing attribution NY\/mfj-high-itemizing\/renter statewide/,
+  const refunds = evidence.findings.filter(f => f.finding === "nyc-refundable-credits");
+  const allocation = evidence.findings.filter(f => f.finding !== "nyc-refundable-credits");
+  assert.deepEqual(
+    allocation.map(f => [f.id, f.finding]),
+    [[renter, "ny-it196-allocation"]],
   );
+  assert.deepEqual(
+    refunds.map(f => f.id).sort(),
+    [...tables.hand].flatMap(([id, row]) => (Number(row["default-local-refund"]) ? [id] : [])).sort(),
+  );
+  const without = (findings: typeof refunds) =>
+    evaluateState({ ...evidence, findings }, ctx.launch, ctx.base, undefined, ctx.data, false);
+  assert.throws(() => without(refunds), /missing attribution NY\/mfj-high-itemizing\/renter statewide/);
+  assert.throws(() => without(allocation), /missing attribution NY\/hoh-eitc-two-children\/owner statewide/);
+  // PE prices no NYC refund for its Albany household. The single worker's $11.59 stays below $15.
+  const material = new Set(refunds.map(f => f.id).filter(id => !id.startsWith("NY/single-eitc/")));
+  assert.equal(material.size, 8);
   const raw = cases.map(s => scoreCase(s, tables, { ...evidence, findings: [] }));
-  assert.equal(raw.filter(acceptsRun).length, 29);
+  assert.equal(raw.filter(acceptsRun).length, 21);
   for (const r of raw) {
     assert.ok(r.complete && r.worksheetControls && modeledAgreement(r) && r.rawStatewide, r.id);
-    assert.equal(modeledAgreement(r.rawStatewide), r.id !== renter);
-    assert.equal(acceptsRun(r), r.id !== renter);
+    assert.equal(modeledAgreement(r.rawStatewide), r.id !== renter && !material.has(r.id));
+    assert.equal(acceptsRun(r), r.id !== renter && !material.has(r.id));
   }
-  const worst = summary({ ...submission, runs: raw }).worst;
-  assert.equal(worst?.id, renter);
-  near("raw statewide", worst?.delta, -15.278278);
-  near("worst raw pass", summary({ ...submission, runs: raw.filter(acceptsRun) }).worst?.delta, 3.2);
+  const statewide = (run: (typeof raw)[number]) => run.rawStatewide?.delta;
+  near("raw statewide", statewide(raw.find(r => r.id === renter) ?? raw[0]), -15.271738);
+  near("worst raw pass", summary({ ...submission, runs: raw.filter(acceptsRun) }).worst?.delta, -11.62247);
   const run = submission.runs.find(r => r.id === renter);
   assert.ok(run?.statewide && run.rawStatewide);
   assert.equal(run.statewideAttribution, "ny-it196-allocation");
   near("raw NY", run.rawStatewide.stateTax, -15.2754);
   near("indexed NY", run.statewide.stateTax, 7);
-  near("indexed total", run.statewide.delta + (run.handDelta ?? NaN), 6.997122);
+  near("indexed total", run.statewide.delta + (run.handDelta ?? NaN), 7.003662);
 });
 
 test("NY independent Albany, home, Nevada column and editor worksheets", () => {
@@ -294,6 +306,10 @@ test("NY independent Albany, home, Nevada column and editor worksheets", () => {
       near(label, property ?? undefined, n("property"));
       near(label, salesTax ?? undefined, n("sales"));
       near(label, localPayment, n("city-income"));
+    } else if (sample.input.profile === "mfj-high-itemizing") {
+      // Only their state tax moves between the preliminary return, which fixes the payment, and the final one.
+      near(label, n("local-payment"), sample.input.tenure === "owner" ? 6049.1022 : 6543.0408);
+      near(label, n("city-income"), sample.input.tenure === "owner" ? 6045.2077 : 6536.1207);
     } else near(label, n("local-payment"), n("city-income"));
     for (const k of ["no-db", "no-pfl", "neither"]) {
       const db: number = Number(row["ny-disability"]),
@@ -305,11 +321,14 @@ test("NY independent Albany, home, Nevada column and editor worksheets", () => {
     if (sample.input.profile === "single-senior-working-pension") near(label, total - n("neither"), 443.11);
     if (Number(row["ny-dependent-care-2026"])) {
       const joint = sample.input.profile === "mfj-child-care";
-      near(label, n("no-ny-care"), n("signed") + Number(row["ny-dependent-care-2026"]));
-      near(label, n("no-care"), n("signed") + (joint ? 4087 : 2042));
+      // Without the $1,987 the joint state tax is $2,729 instead of $742. The 16.75% Yonkers surcharge
+      // rises from $124 to $457, or to $180 with a $331 loss. 212,603 of 20,002,427 people pay it.
+      const surcharge = (dollars: number) => (p && joint ? (dollars * 212603) / 20002427 : 0);
+      near(label, n("no-ny-care"), n("signed") + Number(row["ny-dependent-care-2026"]) + surcharge(457 - 124));
+      near(label, n("no-care"), n("signed") + (joint ? 4087 : 2042) + surcharge(457 - 124));
       if (joint) {
         near(label, n("only-7000"), n("signed"));
-        near(label, n("only-5000"), n("signed") + 681);
+        near(label, n("only-5000"), n("signed") + 681 + surcharge(180 - 124));
       }
     }
     if (sample.input.profile === "mfj-high-itemizing") {
@@ -334,10 +353,10 @@ test("NY independent Albany, home, Nevada column and editor worksheets", () => {
             it.itemizedLine45,
             it.itemizedLine46,
           ],
-          [1010, 62167, 0.016, 34824, 27343, 6836],
+          [1010, 63006, 0.0158, 35657, 27349, 6837],
         );
         assert.equal(n("limit-419700-fixed"), 28764);
-        assert.equal(n("limit-419700-deduction"), 20613);
+        assert.equal(n("limit-419700-deduction"), 20617);
         assert.equal(Number(row["review-ny-it196"]), n("state-income"));
         near(
           label,

@@ -233,7 +233,8 @@
         "default-city-income",
         "local-refund",
         "default-local-refund",
-        "default-local-payment"
+        "default-local-payment",
+        "review-nyc-refund"
       ],
       "file": "p858-ny-it201i.txt",
       "line": "New York City, and Yonkers income tax"
@@ -246,7 +247,8 @@
         "default-city-income",
         "local-refund",
         "default-local-refund",
-        "default-local-payment"
+        "default-local-payment",
+        "review-nyc-refund"
       ],
       "file": "p858-ny-it215.txt",
       "line": "New York City residents must complete Worksheet C"
@@ -259,7 +261,8 @@
         "default-city-income",
         "local-refund",
         "default-local-refund",
-        "default-local-payment"
+        "default-local-payment",
+        "review-nyc-refund"
       ],
       "file": "p4-ne-ny-estimated-2026.txt",
       "line": "50,000 ................ 1,813 plus 3.876%"
@@ -272,7 +275,8 @@
         "default-city-income",
         "local-refund",
         "default-local-refund",
-        "default-local-payment"
+        "default-local-payment",
+        "review-nyc-refund"
       ],
       "file": "p4-ne-ny-estimated-2026.txt",
       "line": "All others with incomes* of $250,000 or less enter 63"
@@ -285,7 +289,8 @@
         "default-city-income",
         "local-refund",
         "default-local-refund",
-        "default-local-payment"
+        "default-local-payment",
+        "review-nyc-refund"
       ],
       "file": "p4-ne-ny-estimated-2026.txt",
       "line": "12,000 500,000 $ 21 plus .228%"
@@ -298,7 +303,8 @@
         "default-city-income",
         "local-refund",
         "default-local-refund",
-        "default-local-payment"
+        "default-local-payment",
+        "review-nyc-refund"
       ],
       "file": "p4-ne-ny-estimated-2026.txt",
       "line": "The current rate for Yonkers is 16.75%"
@@ -311,13 +317,14 @@
         "default-city-income",
         "local-refund",
         "default-local-refund",
-        "default-local-payment"
+        "default-local-payment",
+        "review-nyc-refund"
       ],
       "file": "p4-ne-ny-population-2025.txt",
       "line": ",8584629",
       "estimate": {
         "estimated": true,
-        "derivation": "Scale the net $75,000 resident benchmark using Vintage 2025 populations.",
+        "derivation": "Weight this household's NYC and Yonkers resident returns by Vintage 2025 populations.",
         "issue": 736
       }
     },
@@ -329,13 +336,14 @@
         "default-city-income",
         "local-refund",
         "default-local-refund",
-        "default-local-payment"
+        "default-local-payment",
+        "review-nyc-refund"
       ],
       "file": "p4-ne-ny-population-2025.txt",
       "line": ",212603",
       "estimate": {
         "estimated": true,
-        "derivation": "Scale the net $75,000 resident benchmark using Vintage 2025 populations.",
+        "derivation": "Weight this household's NYC and Yonkers resident returns by Vintage 2025 populations.",
         "issue": 736
       }
     },
@@ -347,15 +355,240 @@
         "default-city-income",
         "local-refund",
         "default-local-refund",
-        "default-local-payment"
+        "default-local-payment",
+        "review-nyc-refund"
       ],
       "file": "p4-ne-ny-population-2025.txt",
       "line": ",20002427",
       "estimate": {
         "estimated": true,
-        "derivation": "Scale the net $75,000 resident benchmark using Vintage 2025 populations.",
+        "derivation": "Weight this household's NYC and Yonkers resident returns by Vintage 2025 populations.",
         "issue": 736
       }
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment",
+        "review-nyc-refund"
+      ],
+      "file": "p4-ne-ny-estimated-2026.txt",
+      "line": "enter 125. All others"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment",
+        "review-nyc-refund"
+      ],
+      "file": "p4-ne-ny-estimated-2026.txt",
+      "line": "21,600 500,000 $ 37 plus .228%"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment",
+        "review-nyc-refund"
+      ],
+      "file": "p4-ne-ny-estimated-2026.txt",
+      "line": "14,400 500,000 $ 25 plus .228%"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment",
+        "review-nyc-refund"
+      ],
+      "file": "p4-ne-ny-estimated-2026.txt",
+      "line": "14,400 30,000 $ 443 plus 3.762%"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment",
+        "review-nyc-refund"
+      ],
+      "file": "p4-ne-ny-estimated-2026.txt",
+      "line": "12,000 25,000 $ 369 plus 3.762%"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment",
+        "review-nyc-refund"
+      ],
+      "file": "p4-ne-ny-estimated-2026.txt",
+      "line": "25,000 50,000 858 plus 3.819%"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment",
+        "review-nyc-refund"
+      ],
+      "file": "p4-ne-ny-estimated-2026.txt",
+      "line": "21,600 45,000 $ 665 plus 3.762%"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment",
+        "review-nyc-refund"
+      ],
+      "file": "p4-ne-ny-estimated-2026.txt",
+      "line": "45,000 90,000 1,545 plus 3.819%"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment",
+        "review-nyc-refund"
+      ],
+      "file": "p4-ne-ny-estimated-2026.txt",
+      "line": "90,000 ................ 3,264 plus 3.876%"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment",
+        "review-nyc-refund"
+      ],
+      "file": "p858-ny-it201i.txt",
+      "line": "20,000 | 22,500 | 10 | 20 | 30 | 40"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment",
+        "review-nyc-refund"
+      ],
+      "file": "p858-ny-it201i.txt",
+      "line": "12,500 | No credit is allowed"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment",
+        "review-nyc-refund"
+      ],
+      "file": "p1155-ny-it215i.txt",
+      "line": "$22,500 | $40,000 | Skip lines 2 through 5 | 0.15"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment",
+        "review-nyc-refund"
+      ],
+      "file": "p1155-ny-it215i.txt",
+      "line": "$15,000 | $17,500 | $14,999 | 0.25"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment",
+        "review-nyc-refund"
+      ],
+      "file": "p1155-ny-it270i.txt",
+      "line": "1 | $37,765 | 1 | $32,339"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment",
+        "review-nyc-refund"
+      ],
+      "file": "p1155-ny-it270i.txt",
+      "line": "2 | $47,580 | 2 | $37,801"
+    },
+    {
+      "fields": [
+        "county-income",
+        "default-county-income",
+        "city-income",
+        "default-city-income",
+        "local-refund",
+        "default-local-refund",
+        "default-local-payment",
+        "review-nyc-refund"
+      ],
+      "file": "p1155-ny-it270.txt",
+      "line": "11 NYC Income Tax Elimination credit (multiply line 10 by line 5"
     },
     {
       "fields": [
@@ -1704,7 +1937,7 @@
       "line": "2,256,437 | 2,307,542"
     }
   ],
-  "digest": "cec7907ed69b9d0e7ca5d2cce88552aca68b92ed72f4a686f5a0fda91633e6c7",
+  "digest": "0048c918a0f7646b77b117585f3abd00e266d8c1a4dd41149dabc1a5b47f42dc",
   "probes": [
     {
       "id": "NY/single-senior-retired/owner",
@@ -1727,10 +1960,160 @@
         "file": "p736-ny-itemized.txt",
         "line": "Worksheet 2 lines 1-8 use line 40 worksheet lines 9 and 3."
       },
-      "calculation": "IT-196 at the identical $35,390 line 5 payment. PE omits that payment before the limit. Indexed §68 joint threshold $419,700 gives $685 on $63,177. Restore round(35,390 × 0.0108) = $382 on line 41. Deduct $27,484 less $6,871. IT-201 taxable $419,916, schedule $24,553 plus $4,211 recapture. No refund. Prior review reproduced the $419,700 scenario. New line approval and activation remain with #736.",
+      "calculation": "IT-196 at the identical $36,229 line 5 payment. PE omits that payment before the limit. Indexed §68 joint threshold $419,700 gives $685 on $64,016. Restore round(36,229 × 0.0107) = $388 on line 41. Deduct $27,490 less $6,873. IT-201 taxable $419,912, schedule $24,553 plus $4,211 recapture. No refund. Prior review reproduced the $419,700 scenario at the $35,390 payment. #1180 changes only the payment. New line approval and activation remain with #736.",
       "modeled": 28786.2754,
       "replacement": "review-ny-it196",
       "review": "https://github.com/yuorme/tax-visualizer/pull/949#issuecomment-7793237265"
+    },
+    {
+      "id": "NY/single-eitc/owner",
+      "view": "statewide",
+      "finding": "nyc-refundable-credits",
+      "line": "household_refundable_local_tax_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10",
+      "publisher": {
+        "file": "p858-ny-it215.txt",
+        "line": "New York City residents must complete Worksheet C"
+      },
+      "calculation": "IT-201: $5,328 taxable, tax $164. No table 4 credit above $12,500. Worksheet C: .25 of $475 = $119. School credits $63 and $9. Refund $27 x 8,584,629 / 20,002,427. PE's county is Albany.",
+      "modeled": 0,
+      "replacement": "review-nyc-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1180#issuecomment-1"
+    },
+    {
+      "id": "NY/single-eitc/renter",
+      "view": "statewide",
+      "finding": "nyc-refundable-credits",
+      "line": "household_refundable_local_tax_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10",
+      "publisher": {
+        "file": "p858-ny-it215.txt",
+        "line": "New York City residents must complete Worksheet C"
+      },
+      "calculation": "IT-201: $5,328 taxable, tax $164. No table 4 credit above $12,500. Worksheet C: .25 of $475 = $119. School credits $63 and $9. Refund $27 x 8,584,629 / 20,002,427. PE's county is Albany.",
+      "modeled": 0,
+      "replacement": "review-nyc-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1180#issuecomment-1"
+    },
+    {
+      "id": "NY/hoh-eitc-two-children/owner",
+      "view": "statewide",
+      "finding": "nyc-refundable-credits",
+      "line": "household_refundable_local_tax_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10",
+      "publisher": {
+        "file": "p858-ny-it215.txt",
+        "line": "New York City residents must complete Worksheet C"
+      },
+      "calculation": "IT-201: $3,329 taxable, tax $102 less $75 household credit (table 5, three people) = $27. Worksheet C: .25 - (16,529 - 14,999) x .00002 = .2194 of $6,610 = $1,450. School credits $63 and $6. Refund $1,492 x 8,584,629 / 20,002,427. PE's county is Albany.",
+      "modeled": 0,
+      "replacement": "review-nyc-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1180#issuecomment-1"
+    },
+    {
+      "id": "NY/hoh-eitc-two-children/renter",
+      "view": "statewide",
+      "finding": "nyc-refundable-credits",
+      "line": "household_refundable_local_tax_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10",
+      "publisher": {
+        "file": "p858-ny-it215.txt",
+        "line": "New York City residents must complete Worksheet C"
+      },
+      "calculation": "IT-201: $3,329 taxable, tax $102 less $75 household credit (table 5, three people) = $27. Worksheet C: .25 - (16,529 - 14,999) x .00002 = .2194 of $6,610 = $1,450. School credits $63 and $6. Refund $1,492 x 8,584,629 / 20,002,427. PE's county is Albany.",
+      "modeled": 0,
+      "replacement": "review-nyc-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1180#issuecomment-1"
+    },
+    {
+      "id": "NY/mfj-eitc-two-children/owner",
+      "view": "statewide",
+      "finding": "nyc-refundable-credits",
+      "line": "household_refundable_local_tax_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10",
+      "publisher": {
+        "file": "p858-ny-it215.txt",
+        "line": "New York City residents must complete Worksheet C"
+      },
+      "calculation": "IT-201: $2,479 taxable, tax $76 less $40 household credit (table 5, four people) = $36. Worksheet C: .20 - (20,529 - 19,999) x .00002 = .1894 of $7,316 = $1,386. School credits $125 and $4. Refund $1,479 x 8,584,629 / 20,002,427. PE's county is Albany.",
+      "modeled": 0,
+      "replacement": "review-nyc-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1180#issuecomment-1"
+    },
+    {
+      "id": "NY/mfj-eitc-two-children/renter",
+      "view": "statewide",
+      "finding": "nyc-refundable-credits",
+      "line": "household_refundable_local_tax_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10",
+      "publisher": {
+        "file": "p858-ny-it215.txt",
+        "line": "New York City residents must complete Worksheet C"
+      },
+      "calculation": "IT-201: $2,479 taxable, tax $76 less $40 household credit (table 5, four people) = $36. Worksheet C: .20 - (20,529 - 19,999) x .00002 = .1894 of $7,316 = $1,386. School credits $125 and $4. Refund $1,479 x 8,584,629 / 20,002,427. PE's county is Albany.",
+      "modeled": 0,
+      "replacement": "review-nyc-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1180#issuecomment-1"
+    },
+    {
+      "id": "NY/single-senior-retired/owner",
+      "view": "statewide",
+      "finding": "nyc-refundable-credits",
+      "line": "household_refundable_local_tax_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10",
+      "publisher": {
+        "file": "p4-ne-ny-estimated-2026.txt",
+        "line": "All others with incomes* of $250,000 or less enter 63"
+      },
+      "calculation": "No taxable income. School credit $63, fixed amount, at income under $250,000. Refund $63 x 8,584,629 / 20,002,427. PE's county is Albany.",
+      "modeled": 0,
+      "replacement": "review-nyc-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1180#issuecomment-1"
+    },
+    {
+      "id": "NY/single-senior-retired/renter",
+      "view": "statewide",
+      "finding": "nyc-refundable-credits",
+      "line": "household_refundable_local_tax_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10",
+      "publisher": {
+        "file": "p4-ne-ny-estimated-2026.txt",
+        "line": "All others with incomes* of $250,000 or less enter 63"
+      },
+      "calculation": "No taxable income. School credit $63, fixed amount, at income under $250,000. Refund $63 x 8,584,629 / 20,002,427. PE's county is Albany.",
+      "modeled": 0,
+      "replacement": "review-nyc-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1180#issuecomment-1"
+    },
+    {
+      "id": "NY/mfj-senior-retired/owner",
+      "view": "statewide",
+      "finding": "nyc-refundable-credits",
+      "line": "household_refundable_local_tax_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10",
+      "publisher": {
+        "file": "p4-ne-ny-estimated-2026.txt",
+        "line": "All others with incomes* of $250,000 or less enter 63"
+      },
+      "calculation": "No taxable income. School credit $125, fixed amount, at income under $250,000. Refund $125 x 8,584,629 / 20,002,427. PE's county is Albany.",
+      "modeled": 0,
+      "replacement": "review-nyc-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1180#issuecomment-1"
+    },
+    {
+      "id": "NY/mfj-senior-retired/renter",
+      "view": "statewide",
+      "finding": "nyc-refundable-credits",
+      "line": "household_refundable_local_tax_credits",
+      "formula": "policyengine-us@2.162.1/policyengine_us/variables/household/income/household/household_refundable_local_tax_credits.py#L10",
+      "publisher": {
+        "file": "p4-ne-ny-estimated-2026.txt",
+        "line": "All others with incomes* of $250,000 or less enter 63"
+      },
+      "calculation": "No taxable income. School credit $125, fixed amount, at income under $250,000. Refund $125 x 8,584,629 / 20,002,427. PE's county is Albany.",
+      "modeled": 0,
+      "replacement": "review-nyc-refund",
+      "review": "https://github.com/yuorme/tax-visualizer/pull/1180#issuecomment-1"
     }
   ]
 }

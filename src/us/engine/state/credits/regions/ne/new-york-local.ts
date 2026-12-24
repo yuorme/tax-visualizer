@@ -183,7 +183,7 @@ export function newYorkLocal(
     }),
     localAssumptions: {
       "city-income":
-        "New York City’s tax after its credits and Yonkers’ surcharge for this household, weighted by each city’s share of New York residents. The percentage is the average for one worker earning $75,000.",
+        "The percentage is a benchmark. We calculate New York City’s tax and credits and Yonkers’ surcharge on your New York income, then weight each by its share of New York residents. City credits above the tax are a separate refund in the total.",
     },
   };
 }

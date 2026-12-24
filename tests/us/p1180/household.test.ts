@@ -75,8 +75,8 @@ test("A refund is its own line and never a smaller deductible payment", () => {
   const { income, line, amount } = price(scenario(row("Joint, $28,000").input));
   assert.equal(line("nyc-refundable-credits")?.category, "refundable-credit");
   assert.equal(amount("city-income"), 0);
-  // New York tax of $97 less the $90 household credit, plus paid leave and disability. The city refund is not netted.
-  near(income.estimatedStateLocalIncomeTaxPaid.value, 97 - 90 + 28000 * 0.00432 + 31.2, "payment");
+  // New York tax of $97 less the $90 household credit. The city refund is not netted.
+  assert.equal(income.estimatedStateLocalIncomeTaxPaid.value, 97 - 90);
   assert.equal(price(scenario(row("Single, $60,000").input)).line("nyc-refundable-credits"), undefined);
 });
 
@@ -106,8 +106,44 @@ test("Each earner's share of the wages does not change the city tax", () => {
   assert.equal(row("Joint, one earner").expected.city, row("Joint, two earners").expected.city);
 });
 
-test("The page explains that the percentage is only a benchmark", () => {
-  const line = price(scenario(row("Single, $60,000").input)).line("city-income");
-  assert.ok(line?.status === "estimated");
-  assert.match(line.assumption ?? "", /this household.*one worker earning \$75,000/);
+test("The local line always says that the percentage is only a benchmark", () => {
+  const retired = scenario({ status: "single", wages: [0], premium: 0 });
+  Object.assign(retired.filingUnit.adults[0], { age: 70, annualQualifyingPension: 15000, nyPension: "ordinary" });
+  // A positive charge, and two returns with no charge and a refund.
+  for (const [s, positive] of [
+    [scenario(row("Single, $60,000").input), true],
+    [scenario(row("Joint, $28,000").input), false],
+    [retired, false],
+  ] as const) {
+    const { line, amount } = price(s);
+    assert.equal(amount("city-income") > 0, positive);
+    assert.equal(amount("nyc-refundable-credits") < 0, !positive);
+    const local = line("city-income");
+    assert.ok(local?.status === "estimated");
+    assert.match(local.assumption ?? "", /percentage is a benchmark.*New York City.*Yonkers.*separate refund/);
+  }
+  const entered = scenario(row("Single, $60,000").input);
+  entered.homeOverrides = { home: "US-NY", year: 2026, cityEffectivePercentOfGross: 1 };
+  assert.ok(!("assumption" in (price(entered).line("city-income") ?? {})));
+});
+
+// NY exempts the first $20,000 of an ordinary pension from age 59½. City brackets and credits move too.
+test("Blank pension answers count the local tax in the $15 range", () => {
+  const couple = (pension: number, first?: "exempt" | "ineligible", second = first) => {
+    const s = scenario({ status: "married-filing-jointly", wages: [50000, 0], premium: 0 });
+    s.filingUnit.adults.forEach((a, i) => {
+      const nyPension = i ? second : first;
+      Object.assign(a, { age: 70, annualQualifyingPension: pension, ...(nyPension && { nyPension }) });
+    });
+    const columns = year.jurisdictions.filter(j => j.jurisdiction === "US-NY");
+    return calculateHousehold(s, { ...year, jurisdictions: columns }).results[0].tax.netYearlyTax;
+  };
+  const range = (pension: number) => {
+    const totals = (["exempt", "ineligible"] as const).flatMap(a =>
+      (["exempt", "ineligible"] as const).map(b => couple(pension, a, b) ?? Number.NaN),
+    );
+    return Math.max(...totals) - Math.min(...totals);
+  };
+  assert.ok(range(90) <= 15 && couple(90) !== null);
+  assert.ok(range(150) > 15 && couple(150) === null);
 });
