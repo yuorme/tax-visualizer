@@ -106,7 +106,7 @@ def city(status, agi, nyagi, taxable, kids, eic, state):
         eliminated = whole(D(max(0, line54 - earned) * left) / 5000)
     nyc = line54 - earned - eliminated - fixed - reduction
     yonkers = whole(max(0, state) * D(".1675"))
-    return {"nyc": nyc, "yonkers": yonkers,
+    return {"payment": D(line54 * NYC_PEOPLE + yonkers * YONKERS_PEOPLE) / PEOPLE, "nyc": nyc, "yonkers": yonkers,
             "city": float(D(max(0, nyc) * NYC_PEOPLE + yonkers * YONKERS_PEOPLE) / PEOPLE),
             "refund": float(D(max(0, -nyc) * NYC_PEOPLE) / PEOPLE)}
 
@@ -150,7 +150,7 @@ def price(row):
     disability = sum(D("31.2") for w in wages if w / 52 > 120)
     # State and city tax after no refundable award, plus the covered employee contributions, on Schedule A.
     # The 2026 limit falls 30% above $505,000 to a $10,000 floor.
-    paid = max(0, before - household) + D(local["city"]) + leave + disability
+    paid = max(0, before - household) + local.pop("payment") + leave + disability
     salt = min(paid, max(D(10000), 40400 - D(".3") * max(0, agi - 505000)))
     standard = {SINGLE: 16100, JOINT: 32200, HEAD: 24150}[status]
     income = max(D(0), agi - max(D(standard), salt))

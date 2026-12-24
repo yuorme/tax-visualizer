@@ -136,6 +136,9 @@ export interface JurisdictionInputs {
   northeastClaimBound?: "common" | "minimum" | "maximum";
   paExcludeLocalPension?: boolean;
   northeastBenefitBound?: "low" | "high";
+  /** IT-201 pension comparison, including the common return and interior whole-dollar subtractions. */
+  nyPensionTrial?: true;
+  nyTrialSubtraction?: number;
   northeastPensionBound?: "taxable" | "exempt";
   /** Schedule 1S class by recipient. */
   mainePensions?: readonly ("ordinary" | "ineligible" | "military")[];

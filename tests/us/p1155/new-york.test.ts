@@ -55,9 +55,12 @@ for (const row of golden.households)
     assert.equal(income.stateReturn.bases[0].taxableIncome, row.taxable);
     assert.equal(cents(tax("city-income")), row.city);
     assert.equal(cents(bar.tax.netYearlyTax), row.total);
+    // These positive bills include both school credits. Restore them for line 54.
+    const joint = row.pensions.length > 1;
+    const school = (joint ? 125 + 37 : 63 + 21) + Math.round((row.taxable - (joint ? 21600 : 12000)) * 0.00228);
     near(
       income.estimatedStateLocalIncomeTaxPaid.value,
-      income.stateTaxes[0].netIncomeTax + (tax("city-income") ?? 0),
+      income.stateTaxes[0].netIncomeTax + (tax("city-income") ?? 0) + (row.city ? (school * 8584629) / 20002427 : 0),
       "Schedule A",
     );
   });
@@ -311,6 +314,12 @@ test("The filed state return uses its federal AGI and actual state subtraction",
   x.filingUnit.adults[0].claimableAsDependent = false;
   x.federal.lines.adjustedGrossIncome = 250001;
   assert.equal(price({ ...x, base, schedule }).status, "incomplete");
+});
+
+test("A dollar of pension timing leaves both filed taxes in the same rows", () => {
+  const x = filed(50001, 50000, 59);
+  x.filingUnit.adults[0].nyDisabilityPay = 0;
+  assert.equal(unwrap(calculateStateBase(x))[0].taxableIncome, 42001);
 });
 
 test("Filed timing cannot ignore the NYC rate reduction cliff when state tax is unchanged", () => {

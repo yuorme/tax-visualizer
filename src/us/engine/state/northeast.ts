@@ -1,6 +1,6 @@
 import materiality from "../../../../data/us/materiality.json" with { type: "json" };
 import { type FilingUnit, outsideWorkingAgeCoverage, type UsScenario } from "../../contracts/household.ts";
-import type { JurisdictionInputs, StateContext } from "../../contracts/stages.ts";
+import type { JurisdictionInputs, StateContext, StateTaxBase } from "../../contracts/stages.ts";
 import type { CoverageGap, Covered, Jurisdiction } from "../../contracts/values.ts";
 import type { JurisdictionData } from "../../data/schema.ts";
 import { covered, type Fields, number, rows } from "../federal/parameters.ts";
@@ -9,6 +9,7 @@ import { decimalSum } from "../wage-arithmetic.ts";
 import { netBenefits } from "./base/regions/ne/retirement.ts";
 import { roundShare } from "./federal-deduction/rounding.ts";
 import { missingPaLocalPension, paPensionTrials } from "./local-income.ts";
+import { nyInterior } from "./ny-tables.ts";
 
 export type PensionKey =
   | "ctPension"
@@ -65,12 +66,18 @@ export function missingNyDisability(u: FilingUnit, age?: number) {
 
 // A zero NY liability does not bound the federal and state refundable credits. For a household
 // also price the pre-retirement, payroll-exempt endpoint. Filed returns already supply federal lines.
-export function nyDisabilityScenario(s: UsScenario, age: number) {
-  const adults = s.filingUnit.adults.map(a => {
-    const pay = possibleDisability(a, age);
-    return pay && a.disabilityLine1h === undefined ? { ...a, disabilityLine1h: pay, disabilityPayrollExempt: true } : a;
-  });
-  return { ...s, filingUnit: { ...s.filingUnit, adults } };
+export function nyDisabilityScenarios(s: UsScenario, age: number) {
+  const scenarios = [s];
+  for (const [index, adult] of s.filingUnit.adults.entries()) {
+    const pay = possibleDisability(adult, age);
+    if (!pay || adult.disabilityLine1h !== undefined) continue;
+    for (const current of [...scenarios]) {
+      const adults = [...current.filingUnit.adults];
+      adults[index] = { ...adult, disabilityLine1h: pay, disabilityPayrollExempt: true };
+      scenarios.push({ ...current, filingUnit: { ...current.filingUnit, adults } });
+    }
+  }
+  return scenarios;
 }
 
 export function missingNyOverlap(unit: FilingUnit, age?: number) {
@@ -241,6 +248,7 @@ export function priceNortheast<T>(
   household?: UsScenario,
   nyAge?: number,
   disabilityAge?: number,
+  nyBase?: (v: T) => StateTaxBase,
 ): Covered<T> {
   const code = data.jurisdiction;
   const key = pensionKeys[code];
@@ -312,8 +320,10 @@ export function priceNortheast<T>(
     if (tenure === "renter" && personal && u.maTaxableRental === undefined) claims.push("maTaxableRental");
     if (personal && u.maAdditionalIncome === undefined) claims.push("maAdditionalIncome");
   }
+  const nyTrial = code === "US-NY" && (pension || payments || disability || overlap);
   const common: JurisdictionInputs = {
     ...inputs,
+    ...(nyTrial && { nyPensionTrial: true as const }),
     northeastClaimBound: "common",
     ...(pension && { ordinaryPrivatePension: true }),
   };
@@ -340,9 +350,10 @@ export function priceNortheast<T>(
     return baseline;
   const variants: JurisdictionInputs[] = [common];
   if (pension || payments || disability || overlap) {
-    variants.push({ ...inputs, northeastPensionBound: "exempt", northeastClaimBound: "common" });
+    const bounds = nyTrial ? { ...inputs, nyPensionTrial: true as const } : inputs;
+    variants.push({ ...bounds, northeastPensionBound: "exempt", northeastClaimBound: "common" });
     if (code === "US-CT" || code === "US-RI" || code === "US-NY" || code === "US-PA")
-      variants.push({ ...inputs, northeastPensionBound: "taxable", northeastClaimBound: "common" });
+      variants.push({ ...bounds, northeastPensionBound: "taxable", northeastClaimBound: "common" });
   }
   if (code === "US-PA" && pension && inputs.paWorkers) {
     const workers = inputs.paWorkers;
@@ -371,8 +382,13 @@ export function priceNortheast<T>(
     score(v) + (gross && j.annualOwnerTax.status === "available" ? j.annualOwnerTax.value : 0);
   let low = total(baseline.value, common),
     high = low;
-  function* alternatives() {
+  const endpoints: StateTaxBase[] = [];
+  function* alternatives(): Generator<JurisdictionInputs> {
     yield* variants.slice(1);
+    if (nyTrial && endpoints.length === 2) {
+      for (const nyTrialSubtraction of nyInterior(data, endpoints[0], endpoints[1], !!u.dependentCare))
+        yield { ...common, nyTrialSubtraction };
+    }
     if (!gross || bill.status !== "available") return;
     // Line 2 fixes a minimum direct payment. Test the endpoints first, then
     // intermediate dollars where a credit cap or a federal table row can turn.
@@ -394,6 +410,7 @@ export function priceNortheast<T>(
   for (const j of alternatives()) {
     const result = price(j);
     if (result.status === "incomplete") return result;
+    if (nyTrial && nyBase && j.northeastPensionBound) endpoints.push(nyBase(result.value));
     const value = total(result.value, j);
     low = Math.min(low, value);
     high = Math.max(high, value);

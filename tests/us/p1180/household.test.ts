@@ -75,8 +75,8 @@ test("A refund is its own line and never a smaller deductible payment", () => {
   const { income, line, amount } = price(scenario(row("Joint, $28,000").input));
   assert.equal(line("nyc-refundable-credits")?.category, "refundable-credit");
   assert.equal(amount("city-income"), 0);
-  // New York tax of $97 less the $90 household credit. The city refund is not netted.
-  assert.equal(income.estimatedStateLocalIncomeTaxPaid.value, 97 - 90);
+  // NY $97 less $90 plus NYC line 54 of $36 × 8,584,629 / 20,002,427.
+  assert.equal(income.estimatedStateLocalIncomeTaxPaid.value, 22.450457287008224);
   assert.equal(price(scenario(row("Single, $60,000").input)).line("nyc-refundable-credits"), undefined);
 });
 
@@ -85,7 +85,7 @@ test("Federal itemizers deduct this household's local tax", () => {
   assert.equal(income.elections.federal, "itemized-income-tax");
   near(
     income.estimatedStateLocalIncomeTaxPaid.value,
-    amount("state-income") + row("Single, $225,000").expected.city + 411.91 + 31.2,
+    amount("state-income") + (8286 * 8584629 + 2213 * 212603) / 20002427 + 411.91 + 31.2,
     "Schedule A",
   );
 });
@@ -120,7 +120,10 @@ test("The local line always says that the percentage is only a benchmark", () =>
     assert.equal(amount("nyc-refundable-credits") < 0, !positive);
     const local = line("city-income");
     assert.ok(local?.status === "estimated");
-    assert.match(local.assumption ?? "", /percentage is a benchmark.*New York City.*Yonkers.*separate refund/);
+    assert.match(
+      local.assumption ?? "",
+      /percentage is a benchmark.*New York City.*Yonkers.*separate refund.*child care credit.*without population weighting/,
+    );
   }
   const entered = scenario(row("Single, $60,000").input);
   entered.homeOverrides = { home: "US-NY", year: 2026, cityEffectivePercentOfGross: 1 };

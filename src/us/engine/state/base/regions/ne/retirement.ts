@@ -116,8 +116,8 @@ export function filedRetirement(formula: StateBaseFormula, key: PensionKey): Sta
             return { base, schedule: schedule.value };
           });
           const credits = createStateCreditCalculator({ federalData: context.options.federalData, selectedUnits });
-          // The filed federal return and payroll are fixed. Only the PA bill, the
-          // subsequent city petition and the state returns can change here.
+          // The filed federal return and payroll are fixed. Include local taxes
+          // and refunds alongside the state returns in the comparison.
           let total = 0;
           if (key === "paPension") {
             const city = facts.cityEffectivePercentOfGross;
@@ -134,6 +134,12 @@ export function filedRetirement(formula: StateBaseFormula, key: PensionKey): Sta
             const tax = credits({ ...variant, ...unit });
             if (tax.status === "incomplete") return tax;
             total = decimalSum(total, tax.value.netIncomeTax);
+            if (ny)
+              total = decimalSum(
+                total,
+                tax.value.returnLines.cityIncomeTax ?? 0,
+                -(tax.value.localSupplement?.amount ?? 0),
+              );
           }
           return { status: "complete", value: { bases, total } };
         },
@@ -141,6 +147,7 @@ export function filedRetirement(formula: StateBaseFormula, key: PensionKey): Sta
         undefined,
         ny ? number(context.program.params, "pension-age", "years") : undefined,
         disabilityAge,
+        v => v.bases[0],
       );
       if (result.status === "incomplete") throw new CoverageError(result.gaps[0].path, result.gaps[0].reason);
       return result.value.bases;
@@ -321,6 +328,7 @@ export function vermontSubtraction(context: BaseRuleContext) {
 // IT-201 lines 26, 27 and 29. IT-221 lines 5–11 reduce the joint disability
 // exclusion by excess FAGI, then allocate by disability pay (line 1).
 export function newYorkSubtraction(input: StateBaseInput, params: Fields) {
+  if (input.jurisdictionInputs.nyTrialSubtraction !== undefined) return input.jurisdictionInputs.nyTrialSubtraction;
   const age = number(params, "pension-age", "years");
   const cap = number(params, "pension-cap", "USD/year");
   const disabilityAge = number(params, "disability-age-under", "years");

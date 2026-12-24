@@ -407,7 +407,8 @@ $4,000 family cost in each state. [Draft IRS tax table][pilot-1040] · [2026 fed
 - **NY.** Subtract the $16,050 standard deduction and $1,000 dependent exemption. On $77,950 the joint schedule
   gives round($1,174 + 5.4% × ($77,950 − $27,900)) = $3,877. Subtract the $500 Empire State child credit.
   City tax is this family's [own weighted return](p1180.md), $1,084.543689.
-  The estimated payment is $3,877 + $1,084.543689. The score uses $3,377 plus local and $4,843 federal.
+  The preliminary payment is $3,877 + $1,084.543689 + W(290, 0) = $5,086.005706 before school credits.
+  The score uses $3,377 plus local and $4,843 federal.
   Both spouses are below the PFL cap, so contributions total $104,000 × 0.432% = $449.28.
   Disability is 2 × 52 × $0.60 = $62.40.
   Add $7,650 FICA and $12,000 × 8.54% sales for **$18,491.02** yearly. Both households are below the NY AGI

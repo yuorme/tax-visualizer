@@ -659,7 +659,7 @@ async function exercise(page) {
   await topic("Home");
   await level("Advanced");
   await fill("annualMortgageInterest", 40000);
-  assert.equal(await total(), "$24,756");
+  assert.equal(await total(), "$24,354");
   await select("tenure", "renter");
   const switchedTotal = await total();
   assert.equal(await field("annualMortgageInterest").count(), 0);
@@ -668,7 +668,7 @@ async function exercise(page) {
   freshRenter.tenure = "renter";
   delete freshRenter.household.annualMortgageInterest;
   await open(link(freshRenter));
-  assert.equal(await total(), "$29,263");
+  assert.equal(await total(), "$29,354");
   assert.equal(switchedTotal, await total());
 
   // Defaults follow the home even when the destination has different housing, spending and driving data.

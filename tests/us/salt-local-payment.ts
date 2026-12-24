@@ -33,11 +33,11 @@ function michiganSingleTax(id: string, wages: number) {
   return city === "hudson" ? Math.round(tax * 100) / 100 : Math.round(tax);
 }
 
-/** IT-201 lines 47, 55, 69 and 69a for a single filer over $50,000 of taxable income and under
+/** IT-201 lines 47–55 before refundable credits for a single filer over $50,000 of taxable income and under
  * $250,000 of federal AGI, from IT-2105-I pp. 8 and 10. Round each return before weighting residents. */
 export function newYorkPayment(taxable: number, stateTax: number) {
   assert.ok(taxable > 50000 && taxable < 242000);
-  const nyc = Math.round(1813 + 0.03876 * (taxable - 50000)) - 63 - 21 - Math.round(0.00228 * (taxable - 12000));
+  const nyc = Math.round(1813 + 0.03876 * (taxable - 50000));
   return (8_584_629 * nyc + 212_603 * Math.round(0.1675 * stateTax)) / 20_002_427;
 }
 

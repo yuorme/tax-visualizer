@@ -143,7 +143,11 @@ function calculateBar(
   quantities: SharedHouseholdQuantities,
   actual?: number,
   ksHomestead?: KansasClaim,
-  ohio?: { range?: ReturnType<typeof ohioRange>; trial?: JurisdictionInputs },
+  trialContext?: {
+    range?: ReturnType<typeof ohioRange>;
+    trial?: JurisdictionInputs;
+    observeNy?: (score: number) => void;
+  },
 ): Omit<HouseholdJurisdictionResult, "healthCost"> {
   const { filingUnit } = scenario;
   const { jurisdiction } = data;
@@ -158,7 +162,7 @@ function calculateBar(
       jurisdiction,
       quantities.workers.value,
       seniorHouseholdProgram(data, filingUnit),
-      (variant, workers) =>
+      (variant, workers, observeNy) =>
         calculateBar(
           variant,
           federalData,
@@ -166,7 +170,7 @@ function calculateBar(
           workers ? { ...quantities, workers: { status: "complete", value: workers } } : quantities,
           actual,
           ksHomestead,
-          { range },
+          { range, observeNy },
         ),
     );
     if (priced && !range?.material) return priced;
@@ -260,7 +264,7 @@ function calculateBar(
         annualOwnerTax: { status: "missing", unit: "USD/year", ...gap },
       };
   }
-  if (ohio?.trial) resolved = ohio.trial;
+  if (trialContext?.trial) resolved = trialContext.trial;
   else if (jurisdiction === "US-OH" && !uncertainDisability) {
     const example = assumedSeniorResidence(scenario, jurisdiction);
     if (filingUnit.ohPriorLumpSumRetirementCredit === undefined && example?.ohPriorRetirementElection !== undefined)
@@ -273,7 +277,7 @@ function calculateBar(
       quantities,
       resolved,
       (variant, facts) => calculateBar(variant, federalData, data, quantities, actual, undefined, { trial: facts }),
-      ohio?.range,
+      trialContext?.range,
     );
     if (priced) return priced;
   }
@@ -380,7 +384,10 @@ function calculateBar(
         },
         observe,
       );
-    incomeTax = incomeGaps.length && !ptcOnly ? { status: "incomplete", gaps: incomeGaps } : price(electionInputs);
+    incomeTax =
+      incomeGaps.length && !ptcOnly
+        ? { status: "incomplete", gaps: incomeGaps }
+        : price(electionInputs, trialContext?.observeNy);
     const nm =
       jurisdiction === "US-NM" &&
       priceNmExposure(

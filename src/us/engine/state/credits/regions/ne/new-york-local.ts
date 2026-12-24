@@ -1,13 +1,11 @@
-import materiality from "../../../../../../../data/us/materiality.json" with { type: "json" };
 import { type FilingUnit, federallyClaimable } from "../../../../../contracts/household.ts";
-import type { AppliedCredit, JurisdictionInputs, StateIncomeTax } from "../../../../../contracts/stages.ts";
-import type { Covered } from "../../../../../contracts/values.ts";
+import type { AppliedCredit, StateIncomeTax } from "../../../../../contracts/stages.ts";
 import { type Fields, rows } from "../../../../federal/parameters.ts";
 import { taxableBenefitTotal } from "../../../../federal/seniors.ts";
-import type { ScoredElection } from "../../../../household/elections.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
 import { missingNyPayments, unresolvedPension } from "../../../northeast.ts";
+import { nyTable, schoolReduction } from "../../../ny-tables.ts";
 import { combineEvidence } from "../../evidence.ts";
 import { CoverageError, claimedDependents, federalLines, group, number, upperRow } from "../../shared.ts";
 import type { CreditInput } from "../../types.ts";
@@ -33,26 +31,6 @@ function possibleDistributions(adults: FilingUnit["adults"]) {
   );
 }
 
-type SchoolFacts = JurisdictionInputs & { nyFixedCredit?: boolean };
-
-// There are exactly two line 69 outcomes. Compare the actual winning totals,
-// including any change in Schedule A, only when the income test straddles the limit.
-export function priceNySchoolCredit(
-  facts: JurisdictionInputs,
-  price: (inputs: SchoolFacts) => Covered<ScoredElection>,
-  shownScore: number | undefined,
-) {
-  const allowed = price({ ...facts, nyFixedCredit: true });
-  if (allowed.status === "incomplete" || !allowed.value.stateTaxes[0].returnLines.nyFixedCreditUnknown) return allowed;
-  const denied = price({ ...facts, nyFixedCredit: false });
-  if (denied.status === "incomplete") return denied;
-  // The outer pension comparison already checks every allowed result. A small
-  // denial and a small pension change can together exceed the annual limit.
-  if (Math.abs(decimalSum(denied.value.score, -(shownScore ?? allowed.value.score))) > materiality.annualTaxUsd)
-    return { status: "incomplete" as const, gaps: [schoolGap] };
-  return allowed;
-}
-
 // IT-215 Worksheet C keeps the federal award but looks up the rate at each NY AGI.
 function cityEic(params: Fields, nyAgi: number, federal: number) {
   if (!federal) return 0;
@@ -72,7 +50,6 @@ function cityBill(input: CreditInput, params: Fields, care: number) {
   const { taxableIncome: income, adjustedGrossIncome } = input.base;
   const schedule = group(params[status], status);
   const brackets = rows(schedule.brackets, "brackets");
-  const threshold = number(brackets[1], "from", "USD/year");
   const agi = Math.round(federalLines(input).adjustedGrossIncome);
   const eligible = !input.filingUnit.adults.some(federallyClaimable);
   // IT-201 line 48 uses the return's federal AGI.
@@ -93,28 +70,24 @@ function cityBill(input: CreditInput, params: Fields, care: number) {
     : 0;
   const limit = number(params, "fixed-through", "USD/year");
   const unknown = eligible && agi > limit && agi - Math.round(possibleDistributions(input.filingUnit.adults)) <= limit;
-  const { nyFixedCredit }: SchoolFacts = input.jurisdictionInputs;
-  // A standalone filed calculation has no further federal election to price.
-  if (unknown && nyFixedCredit === undefined) throw new CoverageError(schoolGap.path, schoolGap.reason);
-  const fixed = eligible && (agi <= limit || (unknown && nyFixedCredit)) ? number(schedule, "fixed", "USD/year") : 0;
+  // Line 69 never changes withholding or an election. Even the smaller
+  // weighted fixed credit alone exceeds the annual materiality limit.
+  if (unknown) throw new CoverageError(schoolGap.path, schoolGap.reason);
+  const fixed = eligible && agi <= limit ? number(schedule, "fixed", "USD/year") : 0;
   const band = brackets.findLast(row => income > number(row, "from", "USD/year"));
-  const tax = band
-    ? number(band, "base-tax", "USD/year") +
-      roundProduct(income - number(band, "from", "USD/year"), number(band, "rate", "fraction"))
-    : 0;
-  const reduction =
-    !eligible || income > number(params, "reduction-through", "USD/year")
-      ? 0
-      : income <= threshold
-        ? roundProduct(income, number(params, "first-reduction", "fraction"))
-        : number(schedule, "reduction-base", "USD/year") +
-          roundProduct(income - threshold, number(params, "excess-reduction", "fraction"));
+  const tax =
+    (input.jurisdictionInputs.nyPensionTrial ? nyTable("city", input.base) : undefined) ??
+    (band
+      ? number(band, "base-tax", "USD/year") +
+        roundProduct(income - number(band, "from", "USD/year"), number(band, "rate", "fraction"))
+      : 0);
+  const reduction = eligible ? schoolReduction(params, schedule, income) : 0;
   const line54 = Math.max(0, tax - household);
   const eic = cityEic(params, adjustedGrossIncome, federalLines(input).earnedIncomeCredit);
   // IT-270 lines 6–11 subtract care and EIC, but neither school credit.
   // Care itself is already paid through the separate IT-216 ledger.
   const elimination = roundShare(Math.max(0, line54 - care - eic), remaining, width);
-  return { bill: line54 - eic - elimination - reduction - fixed, unknown };
+  return { line54, bill: line54 - eic - elimination - reduction - fixed };
 }
 
 /** Price the city and Yonkers returns of this household on each candidate, including the preliminary
@@ -133,10 +106,8 @@ export function newYorkLocal(
   const pension =
     Math.round(decimalSum(...filingUnit.adults.map(a => a.annualQualifyingPension ?? 0))) -
     (base.subtractions - Math.round(taxableBenefitTotal(filingUnit)));
-  // Filed base trials compare NY liability alone. Household trials always pass
-  // an explicit school election and already include the local payment in their score.
-  const { nyFixedCredit }: SchoolFacts = facts;
-  if (nyFixedCredit === undefined && base.taxableIncome && pension > 0) {
+  // A standalone credit call lacks a repriced base. Filed and household trials price both cities.
+  if (!facts.nyPensionTrial && base.taxableIncome && pension > 0) {
     if (unresolvedPension(filingUnit, facts, "nyPension"))
       throw new CoverageError("nyPension", "Classify each pension for New York local retirement tax (#696)");
     if (facts.northeastClaimBound && missingNyPayments(filingUnit, facts, number(rule.params, "pension-age", "years")))
@@ -163,14 +134,17 @@ export function newYorkLocal(
     if (!count) throw new CoverageError(id, "Missing resident levy");
     return count;
   };
-  const { bill, unknown } = cityBill(input, params, credits.find(c => c.programId === nycCare)?.amount ?? 0);
+  const { line54, bill } = cityBill(input, params, credits.find(c => c.programId === nycCare)?.amount ?? 0);
   const count = residents("nyc-resident");
+  const yonkersCount = residents("yonkers-resident");
+  const weighted = (nyc: number) => (nyc * count + yonkers * yonkersCount) / total.value;
   const refund = (Math.max(0, -bill) * count) / total.value;
   return {
     returnLines: {
-      ...(unknown && { nyFixedCreditUnknown: 1 }),
       countyIncomeTax: wageLocalTax(facts, input.workers).county,
-      cityIncomeTax: (Math.max(0, bill) * count + yonkers * residents("yonkers-resident")) / total.value,
+      // Ordinary withholding on Schedule A precedes IT-201 refundable credits.
+      nyCityPayment: weighted(line54),
+      cityIncomeTax: weighted(Math.max(0, bill)),
     },
     // A resident's net refund is a separate signed line, never a smaller Schedule A payment.
     ...(refund && {
@@ -183,7 +157,7 @@ export function newYorkLocal(
     }),
     localAssumptions: {
       "city-income":
-        "The percentage is a benchmark. We calculate New York City’s tax and credits and Yonkers’ surcharge on your New York income, then weight each by its share of New York residents. City credits above the tax are a separate refund in the total.",
+        "The percentage is a benchmark. We calculate New York City’s tax and credits and Yonkers’ surcharge on your New York income, then weight each by its share of New York residents. Excess credits give a separate refund in the total. The NYC child care credit is counted separately in state credits, without population weighting.",
     },
   };
 }

@@ -180,8 +180,8 @@
         "refund": 0.0,
         "taxable": 217000,
         "state": 13211,
-        "federal": 43016.8531,
-        "total": 76775.354
+        "federal": 42941.1802,
+        "total": 76699.6811
       }
     },
     {
@@ -198,8 +198,8 @@
         "refund": 0.0,
         "taxable": 242000,
         "state": 15947,
-        "federal": 50014.5236,
-        "total": 87558.9891
+        "federal": 49931.0225,
+        "total": 87475.488
       }
     },
     {
@@ -216,8 +216,8 @@
         "refund": 0.0,
         "taxable": 242001,
         "state": 15947,
-        "federal": 50006.1914,
-        "total": 87577.7186
+        "federal": 49931.3425,
+        "total": 87502.8698
       }
     },
     {
@@ -311,6 +311,42 @@
         "state": 2553,
         "federal": 4819.0,
         "total": 13880.7785
+      }
+    },
+    {
+      "id": "Single, $218,000, switches to itemizing",
+      "input": {
+        "status": "single",
+        "wages": [218000],
+        "premium": 0
+      },
+      "expected": {
+        "nyc": 7480,
+        "yonkers": 2075,
+        "city": 3232.3166,
+        "refund": 0.0,
+        "taxable": 210000,
+        "state": 12390,
+        "federal": 41007.191,
+        "total": 73600.9643
+      }
+    },
+    {
+      "id": "Single, $480,000, reaches the SALT cap",
+      "input": {
+        "status": "single",
+        "wages": [480000],
+        "premium": 0
+      },
+      "expected": {
+        "nyc": 17100,
+        "yonkers": 5416,
+        "city": 7396.5331,
+        "refund": 0.0,
+        "taxable": 472000,
+        "state": 32332,
+        "federal": 122629.25,
+        "total": 186037.0699
       }
     }
   ]

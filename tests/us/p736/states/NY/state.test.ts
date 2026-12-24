@@ -80,7 +80,8 @@ function checkModel(id: string, raw: Row, sheet: Row, p: string) {
   const taxable = amount("federal-taxable");
   if (id === renter && !p) assert.equal(value("taxable_income"), Math.fround(taxable));
   // PE's float32 step is $0.03 here, so this one compares with the float32 value of the hand amount.
-  else if (id === "NY/mfj-high-itemizing/owner" && p) check("taxable_income", Math.fround(taxable));
+  else if (id === "NY/mfj-high-itemizing/owner" && p)
+    check("taxable_income", Math.fround(n("federal-agi") - Math.fround(amount("federal-deduction"))));
   else check("taxable_income", taxable);
   if (p) {
     check("tax_unit_itemizes", Number(assert.above(amount("salt"), 0)));
@@ -231,14 +232,14 @@ test("NY preserves the raw IT-196 and NYC refund exceptions and checks both sign
   // PE's unrounded EITC adds $1.6002 federally and $0.6489 in New York.
   near("raw worst", worst?.delta, -640.3356 + 1.6002 + 0.6489);
   const statewide = (run: (typeof raw)[number]) => run.rawStatewide?.delta;
-  near("raw statewide", statewide(raw.find(r => r.id === renter) ?? raw[0]), -15.271738);
+  near("raw statewide", statewide(raw.find(r => r.id === renter) ?? raw[0]), -15.275022);
   near("worst raw pass", summary({ ...submission, runs: raw.filter(acceptsRun) }).worst?.delta, -11.62247);
   const run = submission.runs.find(r => r.id === renter);
   assert.ok(run?.statewide && run.rawStatewide);
   assert.equal(run.statewideAttribution, "ny-it196-allocation");
   near("raw NY", run.rawStatewide.stateTax, -15.2754);
   near("indexed NY", run.statewide.stateTax, 7);
-  near("indexed total", run.statewide.delta + (run.handDelta ?? NaN), 7.003662);
+  near("indexed total", run.statewide.delta + (run.handDelta ?? NaN), 7.000378);
 });
 
 test("NY independent Albany, home, Nevada column and editor worksheets", () => {
@@ -313,10 +314,10 @@ test("NY independent Albany, home, Nevada column and editor worksheets", () => {
       near(label, salesTax ?? undefined, n("sales"));
       near(label, localPayment, n("city-income"));
     } else if (sample.input.profile === "mfj-high-itemizing") {
-      // Only their state tax moves between the preliminary return, which fixes the payment, and the final one.
-      near(label, n("local-payment"), sample.input.tenure === "owner" ? 6049.1022 : 6543.0408);
+      // Line 54 on the preliminary return funds the payment. Both cities reprice on the final return.
+      near(label, n("local-payment"), sample.input.tenure === "owner" ? 6424.6341 : 6949.0444);
       near(label, n("city-income"), sample.input.tenure === "owner" ? 6045.2077 : 6536.1207);
-    } else near(label, n("local-payment"), n("city-income"));
+    } else near(label, n("local-payment"), expected[i]["default-local-payment"]);
     for (const k of ["no-db", "no-pfl", "neither"]) {
       const db: number = Number(row["ny-disability"]),
         pfl: number = Number(row["ny-paid-family-leave"]);
@@ -344,7 +345,17 @@ test("NY independent Albany, home, Nevada column and editor worksheets", () => {
       for (const limit of [408850, 418350, 419700]) {
         const tag = `limit-${limit}-`;
         const residual: number = delta + Number(pe.state_income_tax) - n(`${tag}fixed`);
-        const repriced: number = n("federal-income") + n("carried-income") - n(`${tag}net`) - n(`${tag}federal`);
+        const repriced: number =
+          n("federal-income") +
+          n("carried-income") -
+          n(`${tag}net`) -
+          n(`${tag}federal`) +
+          n("city-income") -
+          n(`${tag}local`);
+        if (p && limit === 419700) {
+          near(label, n(`${tag}payment`), id === renter ? 36615.3699 : 33945.5304);
+          near(label, repriced, id === renter ? 3.9526 : 8.4787);
+        }
         assert.ok(assert.atMost(residual, 0, 15) && assert.atMost(repriced, 0, 15), label);
       }
       if (id === renter && p) {
@@ -359,7 +370,7 @@ test("NY independent Albany, home, Nevada column and editor worksheets", () => {
             it.itemizedLine45,
             it.itemizedLine46,
           ],
-          [1010, 63006, 0.0158, 35657, 27349, 6837],
+          [1010, 63412, 0.0157, 36060, 27352, 6838],
         );
         assert.equal(n("limit-419700-fixed"), 28764);
         assert.equal(n("limit-419700-deduction"), 20617);
@@ -367,7 +378,7 @@ test("NY independent Albany, home, Nevada column and editor worksheets", () => {
         near(
           label,
           n("federal-income") + n("carried-income") - n("limit-419700-net") - n("limit-419700-federal"),
-          3.16,
+          2.2253,
         );
       }
     }

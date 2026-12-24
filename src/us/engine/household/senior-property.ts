@@ -20,14 +20,13 @@ import {
   southCentralRetirement,
 } from "../state/base/regions/sc/retirement.ts";
 import { westPensionType } from "../state/base/regions/w/retirement.ts";
-import { priceNySchoolCredit } from "../state/credits/regions/ne/new-york-local.ts";
 import { contribution, decimal, housingAward } from "../state/credits/regions/sa/maryland-housing.ts";
 import { dcIncomeBounds } from "../state/dc/income.ts";
 import { possibleSvrClaim } from "../state/ks/refunds.ts";
 import { claimBounds } from "../state/mi-oh-claims.ts";
 import { compareClaims, neHomesteadAge, smallBill, wisconsinClaims } from "../state/midwest-claims.ts";
 import { priceMissouriElection } from "../state/mo/retirement.ts";
-import { ctRelief, nyDisabilityScenario, priceNortheast } from "../state/northeast.ts";
+import { ctRelief, nyDisabilityScenarios, priceNortheast } from "../state/northeast.ts";
 import { priceWestReturn } from "../state/west/bounds.ts";
 import { decimalSum } from "../wage-arithmetic.ts";
 import type { ScoredElection } from "./elections.ts";
@@ -502,27 +501,51 @@ export function priceSeniorElection(
         disability: number(ny.params, "disability-age-under", "years"),
       }));
     if (age && age.status === "incomplete") return age;
-    // priceNortheast visits the displayed (ordinary pension) election first.
-    let shownScore: number | undefined;
-    return priceNortheast(
-      data,
-      scenario.filingUnit,
-      scenario.tenure,
-      scenario.housingSubsidyStatus,
-      inputs,
-      facts => {
-        if (!age) return price(facts);
-        const variant =
-          facts.northeastPensionBound === "exempt" ? nyDisabilityScenario(scenario, age.value.disability) : undefined;
-        const result = priceNySchoolCredit(facts, trial => price(trial, variant), shownScore);
-        if (result.status === "complete") shownScore ??= result.value.score;
-        return result;
-      },
-      v => v.score,
-      scenario,
-      age ? age.value.pension : undefined,
-      age ? age.value.disability : undefined,
-    );
+    // An unreported disability amount may also count as federal earned
+    // income. Cross that choice with every pension share, including zero.
+    let low = Infinity,
+      high = -Infinity;
+    const compare = (variant: UsScenario) =>
+      priceNortheast(
+        data,
+        variant.filingUnit,
+        variant.tenure,
+        variant.housingSubsidyStatus,
+        inputs,
+        facts => {
+          if (!age) return price(facts);
+          const result = price(facts, variant);
+          if (result.status === "complete") {
+            const { score } = result.value;
+            low = Math.min(low, score);
+            high = Math.max(high, score);
+            observeTotal?.(score);
+          }
+          return result;
+        },
+        v => v.score,
+        variant,
+        age ? age.value.pension : undefined,
+        age ? age.value.disability : undefined,
+        v => v.stateReturn.bases[0],
+      );
+    const baseline = compare(scenario);
+    if (!age || baseline.status === "incomplete") return baseline;
+    for (const variant of nyDisabilityScenarios(scenario, age.value.disability).slice(1)) {
+      const trial = compare(variant);
+      if (trial.status === "incomplete") return trial;
+      if (decimalSum(high, -low) > materiality.annualTaxUsd)
+        return {
+          status: "incomplete",
+          gaps: [
+            {
+              path: "nyDisabilityPay",
+              reason: "Enter disability pay or zero and the amount on federal line 1h (#696)",
+            },
+          ],
+        };
+    }
+    return baseline;
   }
   // Only wage-only launch owners can reach this point with a Wisconsin
   // gross bill above the ordinary small-bill limit. Price all assessment

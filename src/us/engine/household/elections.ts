@@ -470,7 +470,12 @@ function priceRoute(
   const incomeTaxPaid =
     indianaIncomeTaxPayment(inputs.jurisdictionInputs, inputs.workers, statePayment) ??
     inputs.iowaLocal?.(statePayment).payment ??
-    decimalSum(statePayment, localTotal(preliminary.value, inputs.deductibleLocalTax));
+    decimalSum(
+      statePayment,
+      preliminary.value[0].returnLines.nyCityPayment === undefined
+        ? localTotal(preliminary.value, inputs.deductibleLocalTax)
+        : preliminary.value[0].returnLines.countyIncomeTax + preliminary.value[0].returnLines.nyCityPayment,
+    );
   const payment = estimatedPayment(inputs, first, incomeTaxPaid);
   if (payment.status === "incomplete") return payment;
   const federal = calculateFederal(

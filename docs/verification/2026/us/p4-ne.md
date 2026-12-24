@@ -66,7 +66,6 @@ eligibility includes the $18,000 FAGI limit, $85,000 property limit, six months 
 monthly rent limit, utility adjustments, excluded subsidies and net-of-STAR owner tax. Basic STAR itself needs a
 school district and prior-year income; no extra statewide amount is asserted. Unknown facts remain coverage gaps.
 
-The engine now files [both city returns for each household](p1180.md) and keeps this percentage as the shown benchmark.
 NYC/Yonkers use the required single $75,000 gross benchmark. Subtract the shared $1,672 Section 125 premium and
 $8,000 NY standard deduction: taxable income is $65,328. NY tax is
 `round(586 + .054 × (65328 − 13900)) = 3363`. NYC tax is
