@@ -3,7 +3,14 @@ import type { WorkerWageBases } from "../../../../../contracts/stages.ts";
 import type { Fields } from "../../../../federal/parameters.ts";
 import { decimalSum } from "../../../../wage-arithmetic.ts";
 import { roundProduct, roundShare } from "../../../federal-deduction/rounding.ts";
-import { paDependencyUnknown, paRetirementCompensation } from "../../../local-income.ts";
+import {
+  paDependencyUnknown,
+  paExcludedCare,
+  paFormEntry,
+  paPhiladelphia,
+  paRetirementCompensation,
+  paSpBenefits,
+} from "../../../local-income.ts";
 import {
   CoverageError,
   federalEitcCredit,
@@ -14,7 +21,7 @@ import {
   regularLiability,
   rows,
 } from "../../shared.ts";
-import type { CreditComponentDefinition, CreditInput, CreditRegistry } from "../../types.ts";
+import type { CreditComponentDefinition, CreditEnvironment, CreditInput, CreditRegistry } from "../../types.ts";
 import {
   claimed,
   extendedEitc,
@@ -37,19 +44,6 @@ const wholeDollarFederalEitc: CreditComponentDefinition = {
   }),
 };
 
-/** Sum signed payroll components in decimal units, then round the nonnegative PA form entry once. */
-function paFormEntry(amounts: number[]): number {
-  const terms = amounts.map(amount => {
-    const [coefficient, exponent = "0"] = amount.toString().split("e");
-    const [whole, decimals = ""] = coefficient.split(".");
-    return { digits: BigInt(whole + decimals), places: decimals.length - Number(exponent) };
-  });
-  const places = Math.max(0, ...terms.map(term => term.places));
-  const scale = 10n ** BigInt(places);
-  const total = terms.reduce((sum, term) => sum + term.digits * 10n ** BigInt(places - term.places), 0n);
-  return Number((total + scale / 2n) / scale);
-}
-
 /** PA taxable compensation excludes Section 125 premiums and includes traditional deferrals. */
 function paCompensation(input: CreditInput, workers: readonly WorkerWageBases[], filed?: number): number {
   const retirement =
@@ -64,7 +58,7 @@ function paCompensation(input: CreditInput, workers: readonly WorkerWageBases[],
   ]);
 }
 
-function paForgiveness(input: CreditInput, params: Fields, dependents: number): number {
+export function paForgiveness(input: CreditInput, params: Fields, dependents: number, care: number): number {
   const married = input.filingUnit.filingStatus === "married-filing-jointly";
   const cap =
     number(params, married ? "married-full-income-cap" : "unmarried-full-income-cap", "USD/year") +
@@ -74,13 +68,14 @@ function paForgiveness(input: CreditInput, params: Fields, dependents: number): 
   const total = paCompensation(input, workers, filed);
   // A split base carries both the combined retirement line and this spouse's own addition.
   // Older standalone lines carry only the combined amount.
-  const eligibility =
-    base.filingStatus === "married-filing-separately"
-      ? workers.reduce((sum, w) => {
-          const pension = base.adultIds.includes(w.workerId) ? base.additions : decimalSum(filed, -base.additions);
-          return sum + paCompensation(input, [w], pension) + Math.round(w.section125Reduction);
-        }, 0)
-      : total + paFormEntry(workers.map(w => w.section125Reduction));
+  const separate = base.filingStatus === "married-filing-separately";
+  const pay = separate
+    ? workers.reduce((sum, w) => {
+        const pension = base.adultIds.includes(w.workerId) ? base.additions : decimalSum(filed, -base.additions);
+        return sum + paCompensation(input, [w], pension);
+      }, 0)
+    : total;
+  const eligibility = pay + paSpBenefits(workers, care, separate);
   const steps = Math.ceil(Math.max(0, eligibility - cap) / positive(params, "phaseout-step", "USD/year"));
   const percent = Math.max(0, 100 - steps * number(params, "reduction-per-step", "percent"));
   const tax = input.schedule.taxBeforeCredits;
@@ -118,6 +113,36 @@ function paForgiveness(input: CreditInput, params: Fields, dependents: number): 
   if (maximum !== minimum)
     throw new CoverageError("paPension", "Identify which spouse received the taxable retirement income (#909)");
   return maximum;
+}
+
+// Only these two awards vary with funding here. Keep the direct Philadelphia
+// withholding and UC assumption separate. A split return still has one petition per worker.
+function paAward(env: CreditEnvironment, params: Fields, dependents: number) {
+  const { input } = env;
+  const care = paExcludedCare(input);
+  if (!care) return paForgiveness(input, params, dependents, 0);
+  const city = input.jurisdictionInputs.cityEffectivePercentOfGross;
+  const others = env.selectedUnits?.filter(unit => unit.base.unitId !== input.base.unitId) ?? [];
+  function relief(setAside: number) {
+    const amount = paForgiveness(input, params, dependents, setAside);
+    let forgiveness = amount;
+    for (const { base, schedule } of others)
+      forgiveness += paForgiveness({ ...input, base, schedule }, params, dependents, setAside);
+    if (city.status === "available" && city.origin === "Default") {
+      const { refund, refundGap } = paPhiladelphia(input, setAside);
+      if (refundGap) throw new CoverageError(refundGap.path, refundGap.reason);
+      return { amount, forgiveness, refund };
+    }
+    return { amount, forgiveness, refund: 0 };
+  }
+  const employee = relief(care);
+  const employer = relief(0);
+  if (employee.forgiveness !== employer.forgiveness || employee.refund !== employer.refund)
+    throw new CoverageError(
+      "excludedDependentCareBenefits",
+      "Pennsylvania tax forgiveness or the Philadelphia Wage Tax refund depends on who paid for dependent care. The calculator cannot distinguish payroll deductions from employer payments (#1154).",
+    );
+  return employee.amount;
 }
 
 export const incomeCredits: CreditRegistry = {
@@ -272,17 +297,18 @@ export const incomeCredits: CreditRegistry = {
   "pa-tax-forgiveness": {
     order: 20,
     scope: "state-unit",
-    calculate: ({ input }, { params }) => {
-      const count = input.filingUnit.dependents.filter(
+    calculate: (env, { params }) => {
+      const count = env.input.filingUnit.dependents.filter(
         d => claimed(d) && d.relationship !== "other" && d.relationship !== "sibling",
       ).length;
-      return { amount: paForgiveness(input, params, count) };
+      return { amount: paAward(env, params, count) };
     },
   },
   "pa-tax-forgiveness-relationships": {
     order: 20,
     scope: "state-unit",
-    calculate: ({ input }, { params }) => {
+    calculate: (env, { params }) => {
+      const { input } = env;
       const allowed = params["qualifying-relationships"];
       if (!Array.isArray(allowed) || !allowed.every(key => typeof key === "string"))
         throw new CoverageError("qualifying-relationships", "Schedule SP requires a relationship list");
@@ -296,8 +322,8 @@ export const incomeCredits: CreditRegistry = {
         if (keys.every(key => allowed.includes(key))) confirmed++;
         if (keys.some(key => allowed.includes(key))) possible++;
       }
-      const amount = paForgiveness(input, params, confirmed);
-      if (possible !== confirmed && paForgiveness(input, params, possible) !== amount)
+      const amount = paAward(env, params, confirmed);
+      if (possible !== confirmed && paAward(env, params, possible) !== amount)
         throw new CoverageError("paDescendantRelationships", "Schedule SP needs the claimed descendant's relationship");
       return { amount };
     },
