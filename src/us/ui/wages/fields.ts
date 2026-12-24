@@ -56,7 +56,17 @@ export type Entry = string | number | boolean | undefined;
 /** Looks up an entry by its control's name. */
 export type Entries = (name: string) => Entry;
 
-const newPerson: Record<string, Entry> = { ssn: true, eligibleSsn: true, relationship: "child", months: 12 };
+const newPerson: Record<string, Entry> = {
+  ssn: true,
+  eligibleSsn: true,
+  relationship: "child",
+  months: 12,
+  eitcQualifyingChild: false,
+  childTaxCreditQualifyingChild: false,
+  otherDependentCreditEligible: false,
+  fullTimeStudent: false,
+  permanentlyDisabled: false,
+};
 /** What a control starts with for a person who isn't in the household yet. */
 export const newEntry: Entries = name => newPerson[name.replace(/-\d+$/, "")];
 const facts = [...Object.keys(creditFacts), ...Object.keys(otherFacts)] as (

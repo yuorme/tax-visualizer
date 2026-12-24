@@ -157,6 +157,90 @@ const settled = page =>
   );
 
 const cases = {
+  async "untouched entries keep their defaults after adding people and a bill"({ page, open, box }) {
+    await open({ ...nevada, nmComparisonPropertyBill: undefined }, west("Home"));
+    const checkDefaults = async () => {
+      assert.equal(await page.textContent("#us-origin-ssn-2"), "Default");
+      const untouched = page.locator("#us-dependents .us-origin:not(#us-origin-dependent-age-1)");
+      assert.deepEqual(await untouched.allTextContents(), Array(8).fill("Default"));
+    };
+    await page.selectOption("#us-filing", "married-filing-jointly");
+    const enter = async (locator, value) => {
+      await locator.fill(value);
+      await locator.blur();
+    };
+    await enter(page.locator("#us-wages-2"), "20000");
+    assert.equal(await page.textContent("#us-origin-ssn-2"), "Default");
+    await enter(page.locator("#us-age-2"), "65");
+    await enter(page.locator("#us-count"), "1");
+    await enter(page.locator("#us-dependent-age-1"), "9");
+    await checkDefaults();
+    await settled(page);
+    const entered = () =>
+      page.locator("#us-topics .us-origin").evaluateAll(labels =>
+        labels
+          .filter(el => el.textContent === "User-entered")
+          .map(el => el.id)
+          .sort(),
+      );
+    const before = await entered();
+    await enter(box("annualPropertyBill"), "4000");
+    await settled(page);
+    const expected = [...before, "us-topic-annualPropertyBill-origin"].sort();
+    assert.deepEqual(await entered(), expected);
+    await page.reload();
+    await settled(page);
+    await checkDefaults();
+    assert.deepEqual(await entered(), expected);
+  },
+  async "a chart reply during a tap keeps the intended credit"({ page: outer }) {
+    const { width } = outer.viewportSize();
+    const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: true });
+    try {
+      await context.route(PAGE_URL, route => route.fulfill({ contentType: "text/html; charset=utf-8", body: html }));
+      const page = await context.newPage();
+      const { open, wages, draft, saved, total } = tools(page);
+      const texas = structuredClone(parent);
+      texas.home = "US-TX";
+      delete texas.filingUnit.nmPitRc;
+      await open(texas, west("Household"));
+      // Hold the next job until touchstart so even a fast worker replies during the tap.
+      await page.evaluate(() => {
+        const send = Worker.prototype.postMessage;
+        Worker.prototype.postMessage = function (...args) {
+          window.calculate = () => {
+            Worker.prototype.postMessage = send;
+            send.apply(this, args);
+          };
+        };
+      });
+      await retype(wages, "31000");
+      await page.keyboard.press("Tab");
+      await page.keyboard.press("ControlOrMeta+a");
+      await page.keyboard.type("36");
+      await page.evaluate(y => scrollTo(0, y), width === 375 ? 350 : 300);
+      const credit = page.locator("#us-childTaxCreditQualifyingChild-1");
+      const rect = await credit.boundingBox();
+      const point = { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
+      const session = await context.newCDPSession(page);
+      await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [point] });
+      await page.evaluate(() => window.calculate());
+      await Promise.all([settled(page), page.waitForTimeout(300)]);
+      await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+      for (const read of [draft, saved]) {
+        const { adults, dependents } = (await read()).filingUnit;
+        assert.deepEqual([adults[0].grossAnnualWages, adults[0].age], [31000, 36]);
+        assert.equal(dependents[0].eitcQualifyingChild, true);
+        assert.equal(dependents[0].childTaxCreditQualifyingChild, false);
+      }
+      assert.equal(await total(), "-$4,954");
+      await page.reload();
+      assert.equal(await total(), "-$4,954");
+      assert.equal(await credit.isChecked(), false);
+    } finally {
+      await context.close();
+    }
+  },
   async "typing counts nothing until the box is left"({ wages, open, draft, total }) {
     await open(nevada);
     const before = await total();
