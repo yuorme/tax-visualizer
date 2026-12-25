@@ -51,6 +51,25 @@ export function seniorResidenceExample(jurisdiction: Jurisdiction) {
   return parcels[jurisdiction];
 }
 
+// Only a calculation copy can request the regular effective-rate bill as final.
+export const ordinaryOwnerBill = Symbol("ordinary owner bill");
+export type OwnerScenario = UsScenario & { [ordinaryOwnerBill]?: true };
+
+export function typicalSeniorHome(scenario: UsScenario, jurisdiction: Jurisdiction): UsScenario | undefined {
+  const { adults } = scenario.filingUnit;
+  const oldest = Math.max(...adults.map(a => a.age));
+  const { from, through } = residences.ownerAgeAtYearEnd;
+  if (
+    oldest < from ||
+    oldest > through ||
+    adults.some(a => a.legallyBlind) ||
+    scenario.household.homeValue !== undefined ||
+    !parcels[jurisdiction]
+  )
+    return;
+  return { ...scenario, seniorResidence: "launch-2026" };
+}
+
 // The pinned Kansas worksheet describes its household's zero receipt alongside the parcel.
 // A personal return uses only the property assumptions from that example.
 export function ownerDescription(residence: SeniorResidence) {
