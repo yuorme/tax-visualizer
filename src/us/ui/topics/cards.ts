@@ -82,7 +82,7 @@ const ordinary: Record<string, Wording> = {
   },
   annualQualifyingPension: {
     card: "retirement",
-    label: "Your pension and IRA income",
+    label: "Your pension and IRAs",
     tip: "The taxable amount for the year from pensions, 401(k)s and IRAs. Leave out early withdrawals and Roth accounts.",
   },
   socialSecurityGross: {
@@ -92,7 +92,7 @@ const ordinary: Record<string, Wording> = {
   },
   socialSecurityTaxable: {
     card: "retirement",
-    label: "Taxable part of your Social Security",
+    label: "Your taxable Social Security",
     tip: "Line 6b of your federal return. For a couple, split it between you. We can't work this out for you yet, so it is needed whenever you enter benefits.",
   },
   annualTaxableSpending: {
@@ -199,7 +199,7 @@ export function plainNames(text: string) {
     .replace(/\b(?:earner|Earner) 1\b(?! and)/g, "you")
     .replace(/\b(?:earner|Earner) 2\b/g, "your spouse")
     .replace(/\bDependent (\d)/g, "Child $1")
-    .replace(/\b([A-Z]{2})\b(?=[ -])/g, code => (code === "DC" ? code : (stateCodes.get(code) ?? code)));
+    .replace(/\b([A-Z]{2})\b(?= |-[a-z])/g, code => (code === "DC" ? code : (stateCodes.get(code) ?? code)));
 }
 
 /** A question's label. `calculator` is the one that fields.ts gives it. */
@@ -257,6 +257,7 @@ export function plain(text: string) {
     .replace(/\s*\((?:https?:\S+|#\d+)\)/g, "")
     .replace(/\s*(?:See )?https?:\S+?(?=\.?(?:\s|$))\.?/g, "")
     .replace(/\s*(?:→|->) (?:Advanced|Basic)/g, "")
+    .replace(/home jurisdiction/g, "home state")
     .split(/(?<=[.!?])\s+/)
     .filter(part => part && !internal.test(part))
     .join(" ")

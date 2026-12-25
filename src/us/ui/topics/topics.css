@@ -43,7 +43,7 @@
   border-top: 1px solid var(--rule);
 }
 .us-editor .us-care-person {
-  padding: 10px 12px 12px;
+  padding: 10px 10px 12px;
   margin-top: 10px;
   border: 1px solid var(--rule);
   border-radius: 7px;
@@ -63,7 +63,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   align-items: end;
-  gap: 0 14px;
+  gap: 0 10px;
 }
 .us-workspace .control .us-care-field input,
 .us-workspace .control .us-care-excluded input {
@@ -83,6 +83,10 @@
   align-items: center;
   gap: 4px 8px;
   font-size: 13.5px;
+}
+.us-care-grid .us-label {
+  column-gap: 4px;
+  font-size: 12.5px;
 }
 .us-care-excluded {
   margin-top: 12px;

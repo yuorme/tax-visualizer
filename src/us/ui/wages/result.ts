@@ -30,7 +30,7 @@ function link(text: string, run: () => void) {
 /** Our own notes aren't sources to a visitor, and neither is how a figure was put together. */
 function sourceText(evidence: Evidence | undefined, sources: Record<string, string>) {
   const names = [...new Set((evidence?.sources ?? []).map(id => sources[id] ?? id))].filter(
-    name => !/^p\d|^[\w-]+$|#\d|pinned/.test(name),
+    name => !/^p\d|^[\w-]+$|#\d|pinned|collection assumptions|\.pptx$/.test(name),
   );
   return names.length ? `Source: ${names.join("; ")}.` : "";
 }
@@ -78,6 +78,12 @@ export function showTotals(
         " ",
         link("Answer it", () => go(boxes[0])),
       );
+    else if (
+      state.status === "blank" &&
+      state.jurisdiction !== scenario.home &&
+      !line.textContent?.includes("can’t ask")
+    )
+      line.append(` That can only be answered with ${jurisdictionNames[state.jurisdiction]} as your home state.`);
     needs.append(line);
   }
   const [home, other] = pair.map(({ state }) => (state?.status === "complete" ? state : undefined));

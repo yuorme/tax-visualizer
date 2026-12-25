@@ -256,7 +256,9 @@ export function topicEditor(
     const name = labelOf(f.id, f.label, lastScenario.filingUnit.adults.length > 1);
     label.textContent = name;
     if (label instanceof HTMLLabelElement) label.htmlFor = id;
-    const spoken = name.charAt(0).toLowerCase() + name.slice(1);
+    const spoken = /^(?:Your|Own|Rent|Home|Property|Spending|Miles|Gas|Taxable|Kind)\b/.test(name)
+      ? name.charAt(0).toLowerCase() + name.slice(1)
+      : name;
     tip.setAttribute("aria-label", `About ${spoken}`);
     action.setAttribute("aria-label", `Reset ${spoken}`);
     before.hidden = !isMoney(f);
@@ -401,7 +403,7 @@ export function topicEditor(
     expenses.dataset.money = "";
     const expensesField = careField(
       expenses,
-      "Care costs for the year",
+      "Yearly cost",
       "What you paid so that you could work: daycare, a sitter, after-school care or day camp. Leave out school fees and anything paid from a dependent care account at work.",
     );
     const grid = node("div");

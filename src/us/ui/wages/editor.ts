@@ -237,13 +237,21 @@ export function wageEditor(
     const { estimate, scenario, away } = drawnFrom;
     noteFocus();
     chart.render(estimate.states, scenario.home, away);
-    const difference = showTotals(drawnFrom, topics.locate, goTo);
+    const difference = showTotals(
+      drawnFrom,
+      (path, state) => {
+        const id = topics.locate(path, state);
+        return id && `us-topic-${id}`;
+      },
+      goTo,
+    );
     showAssumed(drawnFrom, goTo);
     showBreakdown($("us-breakdown-view"), drawnFrom);
     const pay = scenario.filingUnit.adults.reduce((sum, adult) => sum + adult.grossAnnualWages, 0);
-    basis.textContent = defaults.has("wages-1")
-      ? `Example: ${usd(pay)} of pay, ${scenario.tenure === "renter" ? "rents" : "owns"} a home. Make it yours.`
-      : `All taxes for a year${pay ? ` on ${usd(pay)} of pay` : ""}, after credits`;
+    basis.textContent =
+      defaults.has("wages-1") && scenario.filingUnit.adults.length === 1
+        ? `Example: ${usd(pay)} of pay, ${scenario.tenure === "renter" ? "rents" : "owns"} a home. Make it yours.`
+        : `All taxes for a year${pay ? ` on ${usd(pay)} of pay` : ""}, after credits`;
     chart.pinned(
       [
         { name: jurisdictionNames[scenario.home], total: $("us-home-total").textContent, role: "home" },

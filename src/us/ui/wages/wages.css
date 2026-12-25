@@ -52,9 +52,6 @@
 .us-pay-grid > .us-field {
   grid-area: 1 / 2;
 }
-.us-workspace .us-pay-grid :is(select, input[type="number"], .money) {
-  min-height: 51px;
-}
 .us-field,
 .us-topic-row {
   min-width: 0;
@@ -86,6 +83,15 @@
   background: var(--bg);
   color: var(--ink);
   font: 16px / 1.3 var(--font-body);
+}
+.us-workspace .us-pay-grid :is(select, input[type="number"], .money) {
+  min-height: 52px;
+}
+.us-pay-grid .us-label {
+  min-height: 23px;
+}
+#us-pay .money input {
+  min-height: 0;
 }
 .us-workspace .control .money.sm {
   min-height: 40px;
@@ -148,6 +154,9 @@
 #us-dependents fieldset {
   padding-top: 12px;
   border-top: 1px solid var(--rule);
+}
+#us-dependents legend {
+  padding-inline-end: 8px;
 }
 #us-dependents:not(:empty) {
   margin-top: 14px;
