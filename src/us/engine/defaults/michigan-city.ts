@@ -29,13 +29,14 @@ export function michiganCityTax({
   const { filingUnit } = scenario;
   const wageOverride = rate.origin === "User-entered";
   const { population, residentCityReturns: schedule } = local;
-  const missing = (reason: string) => ({
-    tax: { status: "missing", unit: "USD/year", reason } as const,
+  const missing = (reason: string, path?: string) => ({
+    tax: { status: "missing", unit: "USD/year", reason, ...(path && { gaps: [{ path, reason }] }) } as const,
     evidence: schedule.evidence,
   });
   if (filingUnit.miCityOtherIncome)
     return missing(
       `Michigan city tax needs return amounts and exclusions for ${otherIncome[filingUnit.miCityOtherIncome]}. https://github.com/yuorme/tax-visualizer/issues/821`,
+      "miCityOtherIncome",
     );
   if (wageOverride && !filingUnit.adults.some(a => a.annualQualifyingPension || a.iaSurvivorPensions?.length))
     return undefined;
@@ -54,6 +55,7 @@ export function michiganCityTax({
     if (remainder < 0)
       return missing(
         "Michigan city survivor payments exceed the recipient's pension. https://github.com/yuorme/tax-visualizer/issues/821",
+        "iaSurvivorPensions",
       );
     for (const p of payments) {
       if (p.beneficiary === "surviving-spouse") spouse = decimalSum(spouse, p.amount);
@@ -106,6 +108,7 @@ export function michiganCityTax({
     const maximum = overrideTax + (weighted + uncertainty) / statePopulation;
     return missing(
       `Michigan city tax depends on the local treatment of the IRA or pension distribution ($${estimated.toFixed(2)} to $${maximum.toFixed(2)} statewide). https://github.com/yuorme/tax-visualizer/issues/821`,
+      "miCityQualifiedPension",
     );
   }
   const effectivePercentOfGross =

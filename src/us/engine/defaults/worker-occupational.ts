@@ -76,6 +76,7 @@ export function workerOccupationalTax(
     return (levy.annualTaxAtBenchmark.value * worker.grossAnnualWages) / benchmarkWages;
   }
   let weighted = 0;
+  let credited = 0;
   for (const area of population.areas) {
     if (area.residents.status !== "available") {
       return { status: "missing", unit: "USD/year", reason: `Missing resident count for ${area.id}` };
@@ -95,7 +96,9 @@ export function workerOccupationalTax(
           if (due === undefined || credit === undefined) {
             return { status: "missing", unit: "USD/year", reason: `Missing city credit inputs for ${area.id}` };
           }
-          weighted += residents * Math.max(0, due - credit);
+          const applied = Math.min(due, credit);
+          weighted += residents * (due - applied);
+          credited += residents * applied;
         }
       } else if (treatment) {
         const schedule = { ...levies[levy.id], tiers: [treatment] };
@@ -117,6 +120,7 @@ export function workerOccupationalTax(
     ...rate,
     unit: "USD/year",
     value: weighted / stateTotal,
+    credits: [{ programId: "city-fee-credit-on-county-fee", refundable: false, amount: credited / stateTotal }],
     evidence: {
       ...workerOccupationalSchedules.evidence,
       sources: [...new Set([...rate.evidence.sources, ...workerOccupationalSchedules.evidence.sources])],

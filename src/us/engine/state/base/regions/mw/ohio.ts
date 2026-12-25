@@ -283,6 +283,7 @@ export function ohioLocalReturn(
     );
     const filedTax = (taxable: number, percent: number) =>
       Math.round(decimalProduct(Math.max(0, taxable), percent, 0.01));
+    const uncredited = (tax: number) => ({ tax, credit: 0 });
     const municipal = overrides?.ohMunicipalBase;
     if (kind === "municipal" && rate !== undefined && !municipal)
       throw new CoverageError(
@@ -303,7 +304,7 @@ export function ohioLocalReturn(
         return part;
       });
       qualifyingWages = Math.round(decimalSum(...wages));
-      if (rate !== undefined) return filedTax(qualifyingWages, rate);
+      if (rate !== undefined) return uncredited(filedTax(qualifyingWages, rate));
     }
     const wages = totalIncomeWages(workers);
     const benefits = taxableBenefitTotal(unit);
@@ -330,23 +331,37 @@ export function ohioLocalReturn(
           "Select a municipality with a verified income cutoff (#420)",
         );
       const line3 = decimalSum(magi, Math.round(municipal.deductionAddbacks));
-      if (line3 <= number(cutoffs, municipal.municipality, "USD/year")) return 0;
-      return filedTax(decimalSum(line3, -Math.round(municipal.exemptIncome)), rate);
+      if (line3 <= number(cutoffs, municipal.municipality, "USD/year")) return uncredited(0);
+      return uncredited(filedTax(decimalSum(line3, -Math.round(municipal.exemptIncome)), rate));
     }
     const traditional = Math.max(0, magi - exemptions);
     const earned = Math.max(0, Math.min(Math.round(wages), magi));
     const senior = unit.adults.some(a => a.age >= number(params, "district-senior-age", "years"));
     const credit = senior ? number(params, "district-senior-credit", "USD/year") : 0;
     if (rate === undefined) return weightedDistrict(schedules, traditional, earned, credit, used);
-    return Math.max(0, filedTax(district?.base === "traditional" ? traditional : earned, rate) - credit);
+    const tax = filedTax(district?.base === "traditional" ? traditional : earned, rate);
+    const applied = Math.min(tax, credit);
+    return { tax: tax - applied, credit: applied };
   });
   if (result.status === "incomplete")
-    return { status: "missing", unit: "USD/year", reason: result.gaps.map(g => `${g.path}: ${g.reason}`).join(", ") };
+    return {
+      status: "missing",
+      unit: "USD/year",
+      reason: result.gaps.map(g => `${g.path}: ${g.reason}`).join(", "),
+      gaps: result.gaps,
+    };
   return {
     status: "available",
     unit: "USD/year",
     origin: "Default",
-    value: result.value,
+    value: result.value.tax,
+    credits: [
+      {
+        programId: kind === "district" ? "oh-school-district-senior-credit" : "oh-municipal-overlap-credit",
+        refundable: false,
+        amount: result.value.credit,
+      },
+    ],
     evidence: combineEvidence([...used], assumption),
     ...(assumption && { assumption }),
   };
