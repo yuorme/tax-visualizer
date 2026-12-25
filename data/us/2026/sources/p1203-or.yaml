@@ -1,0 +1,35 @@
+p1203-or-pcc-6-10:
+  label: Portland City Code Chapter 6.10, Arts Education and Access Income Tax (Ordinance 192185)
+  publisher: City of Portland
+  vintage: "2026"
+  url: https://www.portland.gov/code/6/10
+  retrievedOn: "2026-12-24"
+  publicationStatus: final
+p1203-or-arts-exemptions:
+  label: Understanding Arts Education Tax Exemptions
+  publisher: City of Portland Revenue Division
+  vintage: "2026"
+  url: https://www.portland.gov/revenue/arts-tax-exemptions
+  retrievedOn: "2026-12-24"
+  publicationStatus: final
+p1203-or-arts-lic1111:
+  label: ARB-LIC-11.11, Liability Date of "Eighteen Years Old"
+  publisher: City of Portland Revenue Division
+  vintage: "2013"
+  url: https://www.portland.gov/policies/licensing-and-income-taxes/arts-education-and-access-income-tax/lic-1111-liability-date
+  retrievedOn: "2026-12-24"
+  publicationStatus: final
+p1203-or-boli-minwage:
+  label: Oregon Minimum Wage (2026–2027)
+  publisher: Oregon Bureau of Labor and Industries
+  vintage: "2026"
+  url: https://www.oregon.gov/boli/workers/pages/minimum-wage.aspx
+  retrievedOn: "2026-12-24"
+  publicationStatus: final
+p1203-or-boli-schedule:
+  label: Oregon Minimum Wage Increase Schedule (2016–2027)
+  publisher: Oregon Bureau of Labor and Industries
+  vintage: "2026"
+  url: https://www.oregon.gov/boli/workers/Pages/minimum-wage-schedule.aspx
+  retrievedOn: "2026-12-24"
+  publicationStatus: final

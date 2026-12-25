@@ -167,7 +167,8 @@ test("Form MET-40 and Form MC-40 filing-status thresholds, separate Tier 1/Tier 
     const local = oregonLocal(creditInput);
     const expected = row.metroBill * metroShare + (row.pfaTier1 + row.pfaTier2) * multnomahShare;
     if (expected === 0) {
-      assert.equal(local, undefined, row.id);
+      assert.equal(local?.lines.countyIncomeTax ?? 0, 0, row.id);
+      assert.equal(local?.estimates["county-income"], undefined, row.id);
     } else {
       assert.ok(local, row.id);
       assert.ok(
@@ -178,7 +179,7 @@ test("Form MET-40 and Form MC-40 filing-status thresholds, separate Tier 1/Tier 
     const credits = calculateStateCredits(creditInput);
     assert.equal(credits.status, "complete", row.id);
     if (expected === 0) {
-      assert.equal(credits.value.returnLines.countyIncomeTax, undefined, row.id);
+      assert.equal(credits.value.returnLines.countyIncomeTax ?? 0, 0, row.id);
     } else {
       assert.ok(Math.abs((credits.value.returnLines.countyIncomeTax ?? 0) - expected) < 1e-9, row.id);
     }
@@ -243,7 +244,7 @@ test("STEP 0 page scenarios match published Metro and Multnomah forms at home an
 
 test("single renter at $500k switches to Oregon itemization via OR-A line 5; federal sales tax election zeroes OR-A line 5", () => {
   // Single renter at $500k has $0 property tax and $0 mortgage interest, so before #1172 OR used $2,910 standard deduction.
-  // With preliminary local tax ($3,152.40 county + $141.49 city = $3,293.89 > $2,910), OR switches to itemized via OR-A line 5.
+  // With preliminary local tax ($3,152.40 county + $99.07 city = $3,251.47 > $2,910), OR switches to itemized via OR-A line 5.
   const renter = scenario("US-OR", "single", 500_000, { tenure: "renter" });
   const before = oregonResult(renter, mainBaseline);
   const after = oregonResult(renter, orCa);
@@ -251,7 +252,7 @@ test("single renter at $500k switches to Oregon itemization via OR-A line 5; fed
   assert.equal(after.incomeTax.value.elections.state, "itemized");
   assert.equal(after.incomeTax.value.elections.federal, "itemized-income-tax");
   assert.ok(after.incomeTax.value.stateTaxes[0].netIncomeTax < before.incomeTax.value.stateTaxes[0].netIncomeTax);
-  assert.equal(after.incomeTax.value.stateTaxes[0].netIncomeTax, 47252);
+  assert.equal(after.incomeTax.value.stateTaxes[0].netIncomeTax, 47257);
 
   // When a taxpayer elects federal sales tax on Schedule A line 5a (via high taxable spending + entered sales rate),
   // Oregon Schedule OR-A line 5 must exclude local income taxes (p414-or-a.txt).
