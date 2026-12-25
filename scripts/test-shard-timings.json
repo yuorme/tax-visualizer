@@ -99,7 +99,7 @@
   "tests/senior-supplements.test.ts": 2.8,
   "tests/test-shards.test.ts": 4.8,
   "tests/trim-test-output.test.ts": 1.5,
-  "tests/us/flat-wage-share.test.ts": 31.1,
+  "tests/us/flat-wage-share.test.ts": 24.1,
   "tests/us/p1/pilot.test.ts": 0.2,
   "tests/us/p10/publication.test.ts": 78.1,
   "tests/us/p10/status.test.ts": 108.1,
