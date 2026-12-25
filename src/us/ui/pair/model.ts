@@ -65,7 +65,8 @@ export function pairModel(answer: PairAnswer) {
     label: "Total tax",
     us: money(answer.us.nativeTotal, "USD"),
     canada: money(answer.canada.nativeTotal, "CAD"),
-    ...notes,
+    usNote: [notes.usNote, ...answer.us.assumedAnswers.map(a => a.note)].filter(Boolean).join(" ") || undefined,
+    canadaNote: notes.canadaNote,
   };
   const inDisplay: PairCell = {
     label: `Total in ${display}`,
