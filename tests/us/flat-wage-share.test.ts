@@ -112,7 +112,6 @@ type Finding = readonly [line: string, issue: number, currentPercent: number];
 const OPEN_FINDINGS: readonly Finding[] = [
   ["US-AL local-income/city-income", 1006, 0.10738523976485667], // Wage bases; #1024 covers the city weights.
   ["US-AL local-income/county-income", 1024, 0.001599818836114466], // Macon County's weight.
-  ["US-DE local-income/city-income", 1183, 0.0866926049481486], // Wilmington's wage base.
   // Portland Arts Tax and Eugene payroll tax. The fix adds low-income zeros.
   ["US-OR local-income/city-income", 1203, 0.02829766851538731],
 ];

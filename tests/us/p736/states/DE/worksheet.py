@@ -179,7 +179,8 @@ def compute(
         cr = ci = 0
     base = earned if local_net else gross
     county = base * over.get("countyEffectivePercentOfGross", cr * 100) / 100
-    city = base * over.get("cityEffectivePercentOfGross", ci * 100) / 100
+    city_base = sum(fica) if de and not local_net and "cityEffectivePercentOfGross" not in over else base
+    city = city_base * over.get("cityEffectivePercentOfGross", ci * 100) / 100
     _, q = common({**row, "state": home})
     gallons = hh["annualMiles"] * 1.609344 * 0.09 / 3.785411784 if "annualMiles" in hh else q["gallons"]
     if hh.get("litresPer100Km") == 0:

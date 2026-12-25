@@ -220,6 +220,25 @@ async function householdLocalRows(page, open, fits) {
   assert.equal(await coFee.textContent(), "$3,000 at 1% · User-entered");
   assert.equal(await coTip.count(), 0);
   assert.equal(await page.locator("#us-estimate dt", { hasText: "City income tax" }).count(), 1);
+  // Delaware's row excludes §125 health premiums, shows no false percentage, and keeps its explanation in the tooltip.
+  const delaware = {
+    ...single,
+    home: "US-DE",
+    filingUnit: {
+      ...single.filingUnit,
+      adults: [{ ...worker, grossAnnualWages: 100000, annualHealthPremium: 24000 }],
+    },
+  };
+  const deCity = page.locator('#us-estimate [data-line="city-income"]');
+  const deTip = page.locator("#us-estimate").getByRole("button", { name: "Source for city income tax" });
+  await open(delaware);
+  assert.equal(await deCity.textContent(), "$66 · Default");
+  assert.doesNotMatch(await deCity.textContent(), /%/);
+  assert.match(await deTip.getAttribute("data-tip"), /Section 125 pretax health premiums.*401\(k\).*Wilmington/);
+  assert.equal(await page.locator("#us-topic-cityEffectivePercentOfGross").textContent(), "Estimated tax $65.89");
+  await fits();
+  await open({ ...delaware, homeOverrides: { home: "US-DE", year: 2026, cityEffectivePercentOfGross: 1 } });
+  assert.equal(await deCity.textContent(), "$1,000 at 1% · User-entered");
   const kyOverrides = { home: kentucky.home, year: kentucky.year };
   await open({ ...kentucky, homeOverrides: { ...kyOverrides, countyEffectivePercentOfGross: 0 } });
   await check("#us-estimate", "$0 at 0% · User-entered", 1389, kyNote);

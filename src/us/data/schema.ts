@@ -295,6 +295,20 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
           ),
         })
         .optional(),
+      cityWageTaxes: z
+        .strictObject({
+          program: z.literal("de-wilmington-wage-tax-v1"),
+          evidence: evidenceSchema,
+          cities: z.record(
+            identifierSchema,
+            z.strictObject({
+              evidence: evidenceSchema,
+              rate: datumSchema("fraction"),
+              wageBase: z.literal("after-section125"),
+            }),
+          ),
+        })
+        .optional(),
       benchmark: z
         .strictObject({
           filingStatus: z.literal("single"),
@@ -418,6 +432,18 @@ export const localIncomeSchema = z.discriminatedUnion("status", [
           ctx.addIssue({
             code: "custom",
             message: "fixed monthly city fee schedules must match the population city levy IDs",
+          });
+        }
+      }
+      if (local.cityWageTaxes) {
+        const levyIds = new Set(
+          local.population?.areas.flatMap(a => a.levies.filter(l => l.component === "city").map(l => l.id)),
+        );
+        const schedules = Object.keys(local.cityWageTaxes.cities);
+        if (!levyIds.size || levyIds.size !== schedules.length || schedules.some(id => !levyIds.has(id))) {
+          ctx.addIssue({
+            code: "custom",
+            message: "city wage tax schedules must match the population city levy IDs",
           });
         }
       }

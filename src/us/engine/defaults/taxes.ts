@@ -14,6 +14,7 @@ import { ohioLocalReturn } from "../state/base/regions/mw/ohio.ts";
 import { paCareSetAside, paLocalWages, paRetirementEit } from "../state/local-income.ts";
 import { decimalSum, totalIncomeWages } from "../wage-arithmetic.ts";
 import { coCityOccupationalFees } from "./colorado.ts";
+import { deCityWageTax } from "./delaware.ts";
 import { michiganCityTax } from "./michigan-city.ts";
 import { product, spendingAtRate } from "./resolve.ts";
 import { wvServiceFees } from "./west-virginia.ts";
@@ -181,6 +182,7 @@ export function calculateDefaultTaxes({
   );
   const cityFee = workerOccupationalTax(data, scenario.filingUnit.adults, inputs.cityEffectivePercentOfGross, "city");
   const coFee = coCityOccupationalFees(data, scenario.filingUnit.adults, inputs.cityEffectivePercentOfGross);
+  const deWage = deCityWageTax(data, quantities.workers, inputs.cityEffectivePercentOfGross);
   const pa = paCityTax({ data, quantities, scenario, inputs });
   const cityTax = (): ResolvedInput<"USD/year"> => {
     const rate = inputs.cityEffectivePercentOfGross;
@@ -241,8 +243,8 @@ export function calculateDefaultTaxes({
     line(
       {
         ...identity("city-income", "local-income"),
-        ...((cityFee || coFee) && { householdLocal: true }),
-        ...(coFee && { independentOfReturn: true }),
+        ...((cityFee || coFee || deWage) && { householdLocal: true }),
+        ...((coFee || deWage) && { independentOfReturn: true }),
       },
       inputs.miCityTax?.tax ??
         michiganCityTax({ scenario, data, quantities, inputs })?.tax ??
@@ -250,6 +252,7 @@ export function calculateDefaultTaxes({
         pa?.tax ??
         cityFee ??
         coFee ??
+        deWage ??
         cityTax(),
     ),
     ...(pa?.refund ? [pa.refund] : []),

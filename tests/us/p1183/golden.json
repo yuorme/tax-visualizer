@@ -1,0 +1,87 @@
+[
+  {
+    "label": "single low wage $15,000, default §125 premium ($1,672)",
+    "wages": [15000],
+    "city": 11.554390387489244
+  },
+  {
+    "label": "single low wage $15,000, zero premium",
+    "wages": [15000],
+    "premiums": [0],
+    "city": 13.00389074222229
+  },
+  {
+    "label": "single middle wage $75,000, default §125 premium ($1,672)",
+    "wages": [75000],
+    "city": 63.5699533563784
+  },
+  {
+    "label": "single $100,000, large $24,000 §125 premium (#1183)",
+    "wages": [100000],
+    "premiums": [24000],
+    "city": 65.88637976059293,
+    "netYearlyTax": 17906.74
+  },
+  {
+    "label": "single high wage $300,000, default §125 premium ($1,672)",
+    "wages": [300000],
+    "city": 258.62831448971275
+  },
+  {
+    "label": "single high wage $1,000,000, large $24,000 §125 premium",
+    "wages": [1000000],
+    "premiums": [24000],
+    "city": 846.1198242939303
+  },
+  {
+    "label": "joint one earner $75,000 + $0, default family §125 ($7,471)",
+    "wages": [75000, 0],
+    "city": 58.54264919543527
+  },
+  {
+    "label": "joint two earners $37,500 + $37,500, default family §125 ($7,471)",
+    "wages": [37500, 37500],
+    "city": 58.54264919543527
+  },
+  {
+    "label": "joint two earners $60,000 each, $12,000 §125 each (#1183)",
+    "wages": [60000, 60000],
+    "premiums": [12000, 12000],
+    "city": 83.22490075022264,
+    "netYearlyTax": 19255.94
+  },
+  {
+    "label": "joint two earners $500,000 each, zero premiums",
+    "wages": [500000, 500000],
+    "premiums": [0, 0],
+    "city": 866.926049481486
+  },
+  {
+    "label": "single $100,000, $24,000 after-tax premium",
+    "wages": [100000],
+    "premiums": [24000],
+    "treatments": ["after-tax"],
+    "city": 86.6926049481486
+  },
+  {
+    "label": "single $100,000, $10,000 §125 + $20,000 traditional 401(k) + $4,500 Roth 401(k)",
+    "wages": [100000],
+    "premiums": [10000],
+    "traditional401k": [20000],
+    "roth401k": [4500],
+    "city": 78.02334445333373
+  },
+  {
+    "label": "joint $10,000 + $50,000, $15,000 §125 on lower earner caps per worker",
+    "wages": [10000, 50000],
+    "premiums": [15000, 0],
+    "city": 43.3463024740743
+  },
+  {
+    "label": "comparison single $100,000, $24,000 §125 (CA home with 1% override)",
+    "wages": [100000],
+    "premiums": [24000],
+    "comparison": true,
+    "city": 65.88637976059293
+  }
+]

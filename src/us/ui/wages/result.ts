@@ -110,6 +110,7 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
       input.status === "available" &&
       input.origin === "Default";
     const occupationalFee = id === "city-income" && line.jurisdiction === "US-CO" && line.householdLocal;
+    const wilmingtonWage = id === "city-income" && line.jurisdiction === "US-DE" && line.householdLocal;
     const override = miCity?.wageOverride;
     const split =
       override &&
@@ -128,7 +129,7 @@ export function showEstimate(root: HTMLElement, estimate: WageEstimate, home: st
       amount.textContent = split
         ? `${cents.format(line.amount)} · ${split}`
         : `${dollars.format(line.amount)}${rate}${origin}`;
-      if (line.assumption && !occupationalFee) amount.append(` · ${line.assumption}`);
+      if (line.assumption && !occupationalFee && !wilmingtonWage) amount.append(` · ${line.assumption}`);
     }
     amount.dataset.line = id;
     const income = id === "property" && tax.lines.find(item => item.id === "state-income");
