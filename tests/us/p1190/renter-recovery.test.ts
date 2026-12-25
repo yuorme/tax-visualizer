@@ -125,13 +125,53 @@ test("a renter's payment and taxable part count whatever the special exclusion a
   assert.ok(!totals.has(null));
 });
 
-test("both blank parts of a renter's income name one field that settles them", () => {
-  const s = renter(26630, 45);
-  benefits(s, 3450, 1675);
-  const { nj, indiana } = run(s);
-  for (const bar of [nj, indiana]) assert.ok(asks(bar, "Annual taxable spending"));
-  edit(s, "annualTaxableSpending", 9517);
-  assert.ok(Object.values(run(s)).every(bar => annual(bar) !== null));
+test("two blanks keep a renter's totals when no pair of answers reaches the other row", () => {
+  for (const { wages, payment, gross, taxable, blank, full } of golden.oneRow) {
+    const s = renter(wages, payment);
+    benefits(s, gross, taxable);
+    const { nj, indiana } = run(s);
+    assert.deepEqual([annual(nj), annual(indiana)], blank);
+    edit(s, "njTaxableRecovery", payment);
+    benefits(s, gross, taxable, full.nontaxable);
+    const answered = run(s);
+    assert.deepEqual([annual(answered.nj), annual(answered.indiana)], full.totals);
+  }
+});
+
+test("two blanks name both missing parts when a pair of answers crosses the row", () => {
+  for (const { wages, payment, gross, taxable, pairs } of golden.twoRows) {
+    const s = renter(wages, payment);
+    benefits(s, gross, taxable);
+    for (const bar of Object.values(run(s)))
+      assert.ok(asks(bar, "Annual taxable spending under Household to resolve the split and taxable part of NJ prior"));
+    for (const { recovery, nontaxable, totals } of pairs) {
+      edit(s, "njTaxableRecovery", recovery);
+      benefits(s, gross, taxable, nontaxable);
+      const { nj, indiana } = run(s);
+      assert.deepEqual([annual(nj), annual(indiana)], totals);
+    }
+    edit(s, "njTaxableRecovery", "");
+    benefits(s, gross, taxable);
+    edit(s, "annualTaxableSpending", 9517);
+    assert.ok(Object.values(run(s)).every(bar => annual(bar) !== null));
+  }
+});
+
+test("a renter with two blanks is asked exactly where Worksheet 2-2 reaches both rows", () => {
+  const asked = new Set<boolean>();
+  // $4,000 of benefits with line 6b worked out at gross. Rounding allows net benefits $2 lower, and each
+  // dollar of recovery allows another $2. Spending income runs from wages + $3,998 - P to wages + $4,000 + P.
+  for (const payment of [10, 30, 50]) {
+    for (let wages = 25940; wages <= 26060; wages += 6) {
+      const s = renter(wages, payment);
+      benefits(s, 4000, (wages - 23000) / 2);
+      const crosses = wages + 3998 - payment < 30000 && wages + 4000 + payment >= 30000;
+      asked.add(crosses);
+      for (const bar of Object.values(run(s)))
+        assert.equal(annual(bar) === null, crosses, `${bar.jurisdiction} $${wages} wages, $${payment} payment`);
+    }
+  }
+  assert.equal(asked.size, 2);
 });
 
 test("seeded renters never get a total more than $15 from a possible answer", () => {

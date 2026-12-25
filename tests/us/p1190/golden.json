@@ -9,5 +9,45 @@
     { "rate": 0.34, "blank": "2329.04", "zero": "2329.04", "full": "2343.93" },
     { "rate": 0.35, "blank": null, "zero": "2329.64", "full": "2344.77" }
   ],
-  "indianaSales": { "reported": "789.74", "rejected": "732.73" }
+  "indianaSales": { "reported": "789.74", "rejected": "732.73" },
+  "oneRow": [
+    {
+      "wages": 26400,
+      "payment": 40,
+      "gross": 3660,
+      "taxable": 1615,
+      "blank": ["4617.66", "5072.07"],
+      "full": { "nontaxable": 1965, "totals": ["4622.66", "5072.07"] }
+    },
+    {
+      "wages": 26630,
+      "payment": 45,
+      "gross": 3450,
+      "taxable": 1675,
+      "blank": ["4666.20", "5130.77"],
+      "full": { "nontaxable": 1675, "totals": ["4671.20", "5130.77"] }
+    }
+  ],
+  "twoRows": [
+    {
+      "wages": 26330,
+      "payment": 40,
+      "gross": 3660,
+      "taxable": 1580,
+      "pairs": [
+        { "recovery": 0, "nontaxable": 2080, "totals": ["4524.77", "4974.46"] },
+        { "recovery": 40, "nontaxable": 2080, "totals": ["4604.71", "5053.65"] }
+      ]
+    },
+    {
+      "wages": 26360,
+      "payment": 40,
+      "gross": 3660,
+      "taxable": 1595,
+      "pairs": [
+        { "recovery": 0, "nontaxable": 2065, "totals": ["4608.26", "5062.43"] },
+        { "recovery": 40, "nontaxable": 1983, "totals": ["4533.32", "4983.25"] }
+      ]
+    }
+  ]
 }
