@@ -410,7 +410,16 @@ test("a launch example's pension class goes back to unknown, not to blank", () =
   });
 });
 
-// Three that the wider random test found.
+// Four that the wider random test found.
+test("a refused answer for the whole isn't lost when a part is left blank after it", () => {
+  const before = household({ home: "US-IN", filingUnit: single({}) });
+  const whole = person("adult-1", "inPension");
+  const page = new Page(before).enter(whole, "unclassified").enter(`${whole}/survivor`, "");
+  assert.equal(page.open["person/adult-1"].text[whole], "unclassified");
+  assert.equal(page.errors.length, 1);
+  ends(page, before);
+});
+
 test("an entry refused because of a care claim outlasts a change to that claim", () => {
   const page = new Page(withCare).do({ type: "move", home: "US-PA" });
   const before = page.household;

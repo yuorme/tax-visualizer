@@ -371,7 +371,7 @@ function attempt(state: State, group: GroupId): State {
     }
     typed.forEach((field, i) => {
       const isReplaced =
-        within(field, maineSplit) || typed.slice(i).some(part => part !== field && within(part, field));
+        within(field, maineSplit) || typed.slice(i + 1).some(part => within(part, field) && open.text[part]);
       const value = isReplaced || !open.touched.includes(field) ? undefined : readText(field, open.text[field]);
       if (value !== undefined && sorted(get(next.snapshot, field)) !== sorted(value))
         throw new Refusal("This answer needs another one first.");
