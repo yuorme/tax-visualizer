@@ -303,10 +303,20 @@ test("Pennsylvania's city tax stays open until the pension is classified", () =>
   const both = answer(worker, { paLocalTaxablePension: 55000 }).ledger.local.amount ?? 0;
   assert.equal(Math.round(both), Math.round(wages + 845.68), "each city return is in whole dollars");
 
+  // An entered 1% of pay is known too. On the pension it stays a question.
+  const entered = (percent: number) => {
+    const s = base(30000);
+    s.homeOverrides = { home: "US-PA", year: 2026, cityEffectivePercentOfGross: percent };
+    return s;
+  };
+  const known = { amount: 300, coverage: "missing", incomplete: true };
+  const own = entered(1);
+  assert.deepEqual(priced(own).ledger.local, known);
+  assert.deepEqual(answer(own, { paPension: "taxable" }).ledger.local, known);
+  assert.equal(answer(own, { paLocalTaxablePension: 55000 }).ledger.local.amount, 850);
+
   // A city percentage of zero settles the city's tax, whatever the pension is.
-  const untaxed = base(0);
-  untaxed.homeOverrides = { home: "US-PA", year: 2026, cityEffectivePercentOfGross: 0 };
-  row = priced(untaxed);
+  row = priced(entered(0));
   assert.equal(row.status, "blank");
   assert.equal(row.ledger.local.amount, 0);
   assert.notEqual(row.ledger.local.coverage, "missing");

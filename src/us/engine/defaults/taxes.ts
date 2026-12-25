@@ -48,7 +48,7 @@ function line(identity: TaxLineIdentity, amount: ResolvedInput<"USD/year">): Tax
     amount: amount.value,
     ...(amount.origin === "Default" && amount.assumption && { assumption: amount.assumption }),
     ...(amount.origin === "Default" && amount.credits?.some(c => c.amount) && { credits: amount.credits }),
-    ...(amount.origin === "Default" && amount.guessed !== undefined && { guessed: amount.guessed }),
+    ...(amount.guessed !== undefined && { guessed: amount.guessed }),
     evidence,
   };
 }
@@ -235,7 +235,7 @@ export function calculateDefaultTaxes({
     if (data.jurisdiction !== "US-PA" || !missingPaLocalPension(scenario.filingUnit, inputs)) return tax;
     const least = under({ paExcludeLocalPension: true });
     const most = under({ northeastPensionBound: "taxable" });
-    if (tax.status !== "available" || tax.origin !== "Default" || least.status !== "available") return tax;
+    if (tax.status !== "available" || least.status !== "available") return tax;
     return most.status === "available" && most.value === least.value
       ? tax
       : { ...tax, guessed: decimalSum(tax.value, -least.value) };

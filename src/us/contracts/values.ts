@@ -161,7 +161,14 @@ export type ResolvedInput<U extends Unit = Unit> =
       credits?: readonly LineCredit[];
       guessed?: number;
     }
-  | { status: "available"; value: number; unit: U; origin: "User-entered"; estimated: false }
+  | {
+      status: "available";
+      value: number;
+      unit: U;
+      origin: "User-entered";
+      estimated: false;
+      guessed?: number;
+    }
   | { status: "missing"; unit: U; reason: string; path?: string; gaps?: readonly CoverageGap[] }
   | { status: "inapplicable"; unit: U; reason: string; evidence: Evidence };
 
