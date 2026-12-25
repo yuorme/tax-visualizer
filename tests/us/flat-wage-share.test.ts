@@ -1,18 +1,8 @@
-// Guard against local income and state employee payroll taxes flattened into one constant percentage of gross wages
-// across all incomes and filing statuses (#1193).
+// Fails when a local income tax or state employee payroll line is one flat percentage of wages at every income (#1193),
+// unless data/us/2026/flat-wage-lines.json records it as truly flat with its legal rate, or an open issue covers it.
 //
-// Coverage limits — what this test CANNOT catch:
-// 1. A local or state payroll tax that is missing altogether and not yet tracked in the statutory positive-line lists
-//    below (always $0 at every wage and filing status). Before #1187 added Metro SHS and Multnomah County Preschool
-//    for All, Oregon's county-income line was $0 across all 21 cases, indistinguishable from a state with no county
-//    income tax without an independent statutory positive-line list.
-// 2. A line whose share varies with wages (e.g. from default §125 health premiums or a wage cap) yet uses a wrong rate,
-//    wrong cap, or wrong credit.
-// 3. Non-wage income (pensions, Social Security), dependents, itemization, or age-based local rules outside these
-//    working-age wage-only scenarios.
-// 4. A bracket, cap, or minimum that triggers only below $15,000 or above $1,000,000; every entry in
-//    data/us/2026/flat-wage-lines.json must therefore be verified directly against official publications and cached
-//    statutes/rules.
+// It can't catch a wrong rate, cap or credit on a line that varies with wages, a tax missing from the tables below,
+// or rules outside these households: other income, dependents, ages, or limits below $15,000 or above $1,000,000.
 
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -23,1060 +13,429 @@ import flatWageLinesRaw from "../../data/us/2026/flat-wage-lines.json" with { ty
 import { productionYear } from "../../scripts/us/test-fixtures/production-year.ts";
 import { defaultUsScenario } from "../../src/ui/country/us-scenario.ts";
 import type { UsScenario } from "../../src/us/contracts/household.ts";
-import type { TaxLine } from "../../src/us/contracts/stages.ts";
 import type { UsYearData } from "../../src/us/data/schema.ts";
 import { calculateHousehold } from "../../src/us/engine/household.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
-const WAGES = [15_000, 30_000, 75_000, 150_000, 300_000, 500_000, 1_000_000] as const;
 
-// Calculation-precision tolerance for unrounded tax lines (handles IEEE-754 rounding on up to $1M wages while
-// rejecting any real cap, exemption or bracket difference). Half-cent intervals are used only for taxes that
-// themselves round amounts to cents.
-const CALC_ABS_TOLERANCE = 1e-9;
-const CALC_REL_TOLERANCE = 1e-12;
-const EXACT_CENT_EPSILON = 1e-9;
+// ---- What must be priced. Written out, never derived from the loaded data or from the household builder. ----
 
-type LineCategory = "local-income" | "employee-payroll";
+/** The required households: filing status and every worker's wages, at each total below. */
+const REQUIRED_TOTALS = "15000 30000 75000 150000 300000 500000 1000000".split(" ");
+const REQUIRED_WORKERS = {
+  single: "single: 15000 30000 75000 150000 300000 500000 1000000",
+  "joint-one": "married-filing-jointly: 15000+0 30000+0 75000+0 150000+0 300000+0 500000+0 1000000+0",
+  "joint-two":
+    "married-filing-jointly: 7500+7500 15000+15000 37500+37500 75000+75000 150000+150000 250000+250000 500000+500000",
+};
+const REQUIRED_HOUSEHOLDS = new Map<string, string>(
+  Object.entries(REQUIRED_WORKERS).flatMap(([profile, text]) => {
+    const [status, ...workers] = text.split(" ");
+    return REQUIRED_TOTALS.map((total, i) => [`${profile}@${total}`, `${status} ${workers[i]} = ${total}`]);
+  }),
+);
+const SLOTS = [...REQUIRED_HOUSEHOLDS.keys()];
+const wageOf = (slot: string): number => Number(slot.split("@")[1]);
 
-interface Profile {
-  name: string;
-  status: "single" | "married-filing-jointly";
-  split: (wages: number) => readonly number[];
+/** Every state must report a county and a city line, positive in the states listed here and $0 elsewhere. */
+const STATES = `
+  AK AL AR AZ CA CO CT DC DE FL GA HI IA ID IL IN KS KY LA MA MD ME MI MN MO MS
+  MT NC ND NE NH NJ NM NV NY OH OK OR PA RI SC SD TN TX UT VA VT WA WI WV WY`
+  .trim()
+  .split(/\s+/);
+const COUNTY_TAX_STATES = "AL IA IN KY MD OH OR".split(" ");
+const CITY_TAX_STATES = "AL CO DE IA KY MD MI MO NY OH OR PA WV".split(" ");
+
+/** State employee payroll lines. The first two letters of each id are its state. */
+const POSITIVE_PAYROLL = `
+  ak-unemployment-employee ca-state-disability co-famli ct-paid-leave de-full-coverage-state-plan
+  hi-temporary-disability ma-pfml-family ma-pfml-medical me-pfml mn-paid-leave nj-family-leave
+  nj-temporary-disability nj-unemployment nj-workforce nm-workers-compensation-assessment ny-disability
+  ny-paid-family-leave or-paid-family-medical-leave or-statewide-transit or-workers-benefit-fund
+  pa-employee-unemployment ri-tdi-tci vt-child-care-contribution wa-cares-long-term-care
+  wa-paid-family-medical-leave wa-workers-compensation-employee`;
+const ZERO_PAYROLL = `
+  ak-other-employee-programs-zero al-employee-payroll-zero ar-employee-payroll-zero az-employee-payroll-zero
+  ca-other-employee-payroll-zero dc-employer-only-paid-leave fl-employee-program-default ga-employee-program-default
+  hi-prepaid-health-premium-limit ia-other-worker-payroll id-employee-payroll-zero il-other-worker-payroll
+  in-other-worker-payroll ks-other-worker-payroll ky-employee-payroll-zero la-employee-payroll-zero
+  md-no-2026-famli-contribution mi-other-worker-payroll mn-other-payroll mo-other-worker-payroll
+  ms-employee-payroll-zero mt-employee-payroll-zero nc-employee-program-default nd-other-worker-payroll
+  ne-other-worker-payroll nh-no-mandatory-worker-premium nv-employee-payroll-zero oh-other-worker-payroll
+  ok-employee-payroll-zero ri-ui-worker-zero sc-employee-program-default sd-other-worker-payroll
+  tn-employee-payroll-zero tx-employee-payroll-zero ut-employee-payroll-zero va-no-2026-paid-leave-contribution
+  wa-ui-employee-zero wi-other-worker-payroll wv-employee-program-default wy-employee-payroll-zero`;
+const FEDERAL_PAYROLL = ["federal-social-security", "federal-medicare", "federal-additional-medicare"];
+
+const BELOW_STANDARD_DEDUCTION = "single@15000 joint-one@15000 joint-one@30000 joint-two@15000 joint-two@30000".split(
+  " ",
+);
+/** Positive lines that the law makes $0 for some of the households. */
+const LOW_INCOME_ZEROS: Readonly<Record<string, readonly string[]>> = {
+  // Surtax on Iowa tax, which is $0 below the $16,100 single or $32,200 joint standard deduction.
+  "US-IA local-income/county-income": BELOW_STANDARD_DEDUCTION,
+  "US-IA local-income/city-income": BELOW_STANDARD_DEDUCTION,
+  // Maryland's standard deduction, exemptions and local poverty-level credit.
+  "US-MD local-income/county-income": BELOW_STANDARD_DEDUCTION,
+  "US-MD local-income/city-income": BELOW_STANDARD_DEDUCTION,
+  // New York City's $16,050 joint standard deduction.
+  "US-NY local-income/city-income": ["joint-one@15000", "joint-two@15000"],
+  // Taxable income above $128,000 single or $205,000 joint for Metro Supportive Housing Services, and above
+  // $125,000 single or $200,000 joint for Multnomah County's Preschool for All.
+  "US-OR local-income/county-income": SLOTS.filter(
+    slot => wageOf(slot) <= 75_000 || (slot.startsWith("joint") && wageOf(slot) === 150_000),
+  ),
+};
+
+/** Every line that must appear, with the households where it must be $0. It must be positive for all others. */
+const EXPECTED_ZEROS = new Map<string, readonly string[]>();
+for (const state of STATES) {
+  for (const [id, taxed] of Object.entries({ "county-income": COUNTY_TAX_STATES, "city-income": CITY_TAX_STATES })) {
+    const key = `US-${state} local-income/${id}`;
+    EXPECTED_ZEROS.set(key, taxed.includes(state) ? (LOW_INCOME_ZEROS[key] ?? []) : SLOTS);
+  }
+}
+for (const [ids, zeros] of [
+  [POSITIVE_PAYROLL, []],
+  [ZERO_PAYROLL, SLOTS],
+] as const) {
+  for (const id of ids.trim().split(/\s+/)) {
+    EXPECTED_ZEROS.set(`US-${id.slice(0, 2).toUpperCase()} employee-payroll/${id}`, zeros);
+  }
 }
 
-const PROFILES: readonly Profile[] = [
-  { name: "single", status: "single", split: w => [w] },
-  { name: "joint-one", status: "married-filing-jointly", split: w => [w, 0] },
-  { name: "joint-two", status: "married-filing-jointly", split: w => [w / 2, w / 2] },
+/** Flat lines that an open issue covers: [line, issue]. Remove the entry when its fix merges; the test then fails. */
+type Finding = readonly [line: string, issue: number];
+const OPEN_FINDINGS: readonly Finding[] = [
+  ["US-AL local-income/city-income", 1006], // Wage bases; #1024 covers the city weights.
+  ["US-AL local-income/county-income", 1024], // Macon County's weight.
+  ["US-CO local-income/city-income", 1202], // Fixed monthly fees priced as a percentage.
+  ["US-DE local-income/city-income", 1183], // Wilmington's wage base.
+  ["US-OR local-income/city-income", 1203], // Portland Arts Tax and Eugene payroll tax. The fix adds low-income zeros.
 ];
-
-const ALL_SCENARIO_KEYS: readonly string[] = PROFILES.flatMap(profile =>
-  WAGES.map(wage => scenarioKey(profile.name, wage)),
-);
-
-const flatLineEntrySchema = z.object({
-  jurisdiction: z.string().regex(/^US-[A-Z]{2}$/),
-  category: z.enum(["local-income", "employee-payroll"]),
-  lineId: z.string().min(1),
-  roundsToCents: z.boolean().optional(),
-  source: z.object({
-    publisher: z.string().min(1),
-    title: z.string().min(1),
-    url: z.string().url(),
-    supplementaryUrls: z.array(z.string().url()).min(1).optional(),
-    cachedSources: z.array(z.string().min(1)).min(1),
-  }),
-  reason: z.string().min(1),
-  checkedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-});
 
 const flatWageLinesSchema = z.object({
   year: z.literal(2026),
   description: z.string().min(1),
-  lines: z.array(flatLineEntrySchema),
+  lines: z
+    .array(
+      z.object({
+        jurisdiction: z.string().regex(/^US-[A-Z]{2}$/),
+        category: z.enum(["local-income", "employee-payroll"]),
+        lineId: z.string().min(1),
+        ratePercent: z.number().positive(),
+        source: z.object({
+          publisher: z.string().min(1),
+          title: z.string().min(1),
+          url: z.string().regex(/^https:\/\//),
+          supplementaryUrls: z.array(z.string().regex(/^https:\/\//)).min(1),
+          cachedSources: z.array(z.string().min(1)).min(1),
+        }),
+        reason: z.string().min(20),
+        checkedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+      }),
+    )
+    .min(1),
 });
+const flatEntries = flatWageLinesSchema.parse(flatWageLinesRaw).lines;
+type FlatRate = readonly [line: string, ratePercent: number];
+const FLAT_RATES: readonly FlatRate[] = flatEntries.map(e => [
+  `${e.jurisdiction} ${e.category}/${e.lineId}`,
+  e.ratePercent,
+]);
 
-type FlatLineEntry = z.infer<typeof flatLineEntrySchema>;
+// ---- Pricing ----
 
-interface OpenFinding {
+interface Line {
   jurisdiction: string;
-  category: LineCategory;
-  lineId: string;
-  issue: number;
-  roundsToCents?: boolean;
-  summary: string;
+  category: string;
+  id: string;
+  status: string;
+  amount?: number;
+}
+/** One priced household: the scenario actually passed to the engine, and the lines that came back. */
+interface Run {
+  slot: string;
+  household: string;
+  columns: { jurisdiction: string; grossWages: number; lines: Line[] }[];
 }
 
-// Lines currently staying a flat share of gross wages that are NOT verified flat on official pages.
-// Keeping them here (outside data/us/2026/flat-wage-lines.json) keeps CI green without calling them flat,
-// and makes the test fail as soon as a fix lands so the entry is removed.
-const OPEN_FINDINGS: readonly OpenFinding[] = [
-  {
-    jurisdiction: "US-AL",
-    category: "local-income",
-    lineId: "city-income",
-    issue: 1006,
-    summary:
-      "Unverified §125/401(k) wage bases in Tuskegee and remaining survey cities (#1006: +$8.36 adverse bound on joint traditional edits, +$10.25 reopening Opelika, +$2.82 minimum Birmingham §125 overstatement; single adverse +$2.98, +$3.79 reopening Opelika) and #1024 statewide weighting uncertainty (proposed 31-city numerator 558,581.2 vs 557,661 adds +$0.18 on $100k edits, +$0.61 on launch profiles, +$1.06 at $600k golden, +$1.77 city / +$1.77 single or +$0.77 joint-two net at $1M; +$3.10 city at $1M without Goodwater's $150 cap).",
-  },
-  {
-    jurisdiction: "US-AL",
-    category: "local-income",
-    lineId: "county-income",
-    issue: 1024,
-    summary:
-      "Macon County 1% occupational tax (Ala. Code §§ 45-44-244.30(4), 45-44-244.31) includes pre-tax deductions; open under #1024 for weighting uncertainty (8,308 nonoverlapping residents vs 18,132 total, with unknown post-June 2019 annexation counts across Tuskegee, Shorter and Macon's part of Notasulga — 9,824 residents — and resident-vs-worker proxy; full stacking is an extreme upper bound of +$1.42 at $75k, +$1.89 at $100k, +$11.35 at $600k, and +$18.92 county / +$17.92 full annual at $1M).",
-  },
-  {
-    jurisdiction: "US-CO",
-    category: "local-income",
-    lineId: "city-income",
-    issue: 1202,
-    summary:
-      "Fixed monthly per-worker occupational privilege fees (Denver $5.75, Glendale $5, Greenwood Village $2, Sheridan $3) are converted to a $75,000 benchmark percentage (+$106.57 at $1M single, -$15.46 at $15k joint two earners).",
-  },
-  {
-    jurisdiction: "US-DE",
-    category: "local-income",
-    lineId: "city-income",
-    issue: 1183,
-    summary:
-      "Wilmington 1.25% wage tax excludes federally excluded §125 health premiums (+$6.48 at default family premium, +$20.81 at $24k premiums).",
-  },
-  {
-    jurisdiction: "US-OR",
-    category: "local-income",
-    lineId: "city-income",
-    issue: 1203,
-    summary:
-      "Portland Arts Tax ($50 single / $100 joint fixed dollar tax with $20k/$40k OR taxable income exemption) and Eugene Community Safety Payroll Tax (0.44% after pretax deductions, exempt at/below minimum wage) are collapsed into one $75,000 percentage (full annual differences shown minus corrected: +$14.69 at $300k single, +$83.19 at $1M single, +$77.22 at $1M joint).",
-  },
-];
-
-// Statutory 2026 local-income and state employee-payroll coverage for working-age wage-only households.
-// Derived from state/local law (not read back from engine output) so an added zero floor, a dropped tax,
-// or an unexpected positive line fails immediately.
-const POSITIVE_COUNTY_JURISDICTIONS = new Set(["US-AL", "US-IA", "US-IN", "US-KY", "US-MD", "US-OH", "US-OR"]);
-const POSITIVE_CITY_JURISDICTIONS = new Set([
-  "US-AL",
-  "US-CO",
-  "US-DE",
-  "US-IA",
-  "US-KY",
-  "US-MD",
-  "US-MI",
-  "US-MO",
-  "US-NY",
-  "US-OH",
-  "US-OR",
-  "US-PA",
-  "US-WV",
-]);
-const POSITIVE_PAYROLL_LINES = new Set([
-  "US-AK|employee-payroll|ak-unemployment-employee",
-  "US-CA|employee-payroll|ca-state-disability",
-  "US-CO|employee-payroll|co-famli",
-  "US-CT|employee-payroll|ct-paid-leave",
-  "US-DE|employee-payroll|de-full-coverage-state-plan",
-  "US-HI|employee-payroll|hi-temporary-disability",
-  "US-MA|employee-payroll|ma-pfml-family",
-  "US-MA|employee-payroll|ma-pfml-medical",
-  "US-ME|employee-payroll|me-pfml",
-  "US-MN|employee-payroll|mn-paid-leave",
-  "US-NJ|employee-payroll|nj-family-leave",
-  "US-NJ|employee-payroll|nj-temporary-disability",
-  "US-NJ|employee-payroll|nj-unemployment",
-  "US-NJ|employee-payroll|nj-workforce",
-  "US-NM|employee-payroll|nm-workers-compensation-assessment",
-  "US-NY|employee-payroll|ny-disability",
-  "US-NY|employee-payroll|ny-paid-family-leave",
-  "US-OR|employee-payroll|or-paid-family-medical-leave",
-  "US-OR|employee-payroll|or-statewide-transit",
-  "US-OR|employee-payroll|or-workers-benefit-fund",
-  "US-PA|employee-payroll|pa-employee-unemployment",
-  "US-RI|employee-payroll|ri-tdi-tci",
-  "US-VT|employee-payroll|vt-child-care-contribution",
-  "US-WA|employee-payroll|wa-cares-long-term-care",
-  "US-WA|employee-payroll|wa-paid-family-medical-leave",
-  "US-WA|employee-payroll|wa-workers-compensation-employee",
-]);
-
-const LOW_INCOME_STANDARD_DEDUCTION_ZEROS = [
-  "single@15000",
-  "joint-one@15000",
-  "joint-one@30000",
-  "joint-two@15000",
-  "joint-two@30000",
+const WAGES = [15_000, 30_000, 75_000, 150_000, 300_000, 500_000, 1_000_000];
+const PROFILES = [
+  { name: "single", status: "single", split: (w: number) => [w] },
+  { name: "joint-one", status: "married-filing-jointly", split: (w: number) => [w, 0] },
+  { name: "joint-two", status: "married-filing-jointly", split: (w: number) => [w / 2, w / 2] },
 ] as const;
 
-// Positive lines whose governing 2026 statutes produce $0 tax on specific low-income scenarios in this grid:
-// - IA school/EMS surtaxes: surtax on IA 1040 line 18 ($0 at/below 2026 $16,100 single / $32,200 joint standard deduction).
-// - MD county/city taxes: MD poverty-level credit (Worksheet 19C) + standard deduction & exemptions ($0 at $15k single, $15k-$30k joint).
-// - NY city tax (NYC + Yonkers): NYC standard deduction is $8,000 single / $16,050 joint ($0 at $15k joint).
-// - OR county tax (Metro SHS + Multnomah PFA): taxable income thresholds $125,000 single / $200,000 joint.
-const EXPECTED_PARTIAL_ZEROS: ReadonlyMap<string, readonly string[]> = new Map<string, readonly string[]>([
-  ["US-IA|local-income|city-income", LOW_INCOME_STANDARD_DEDUCTION_ZEROS],
-  ["US-IA|local-income|county-income", LOW_INCOME_STANDARD_DEDUCTION_ZEROS],
-  ["US-MD|local-income|city-income", LOW_INCOME_STANDARD_DEDUCTION_ZEROS],
-  ["US-MD|local-income|county-income", LOW_INCOME_STANDARD_DEDUCTION_ZEROS],
-  ["US-NY|local-income|city-income", ["joint-one@15000", "joint-two@15000"]],
-  [
-    "US-OR|local-income|county-income",
-    [
-      "single@15000",
-      "single@30000",
-      "single@75000",
-      "joint-one@15000",
-      "joint-one@30000",
-      "joint-one@75000",
-      "joint-one@150000",
-      "joint-two@15000",
-      "joint-two@30000",
-      "joint-two@75000",
-      "joint-two@150000",
-    ],
-  ],
-]);
-
-function scenarioKey(profileName: string, wage: number): string {
-  return `${profileName}@${wage}`;
+function describeHousehold({ filingUnit }: UsScenario): string {
+  const wages = filingUnit.adults.map(adult => adult.grossAnnualWages);
+  return `${filingUnit.filingStatus}: ${wages.join("+")} = ${wages.reduce((sum, w) => sum + w, 0)}`;
 }
 
-function lineKey(jurisdiction: string, category: LineCategory, lineId: string): string {
-  return `${jurisdiction}|${category}|${lineId}`;
+/** Working-age renters who leave every local tax question blank. */
+function priceAll(data: UsYearData): Run[] {
+  return PROFILES.flatMap(profile =>
+    WAGES.map(wage => {
+      const scenario = defaultUsScenario();
+      scenario.tenure = "renter";
+      scenario.seniorResidence = "launch-2026";
+      scenario.housingSubsidyStatus = "unsubsidized";
+      Object.assign(scenario.filingUnit, {
+        filingStatus: profile.status,
+        okOtherReceipts: 0,
+        okSalesClaim: "ordinary",
+        okEitcReceived: { federal: 0, oklahoma: 0 },
+      });
+      scenario.filingUnit.adults = profile.split(wage).map((grossAnnualWages, index) => ({
+        id: `adult-${index + 1}`,
+        age: 35,
+        eligibleSsn: true,
+        grossAnnualWages,
+      }));
+      const columns = calculateHousehold(scenario, data).results.map(({ jurisdiction, tax }) => ({
+        jurisdiction,
+        grossWages: tax.grossAnnualWageDenominator,
+        lines: [...tax.lines],
+      }));
+      return { slot: `${profile.name}@${wage}`, household: describeHousehold(scenario), columns };
+    }),
+  );
 }
 
-function formatShare(share: number): string {
-  return `${(share * 100).toFixed(5)}%`;
+// ---- Audit ----
+
+/** The one share of wages that explains every positive amount, allowing for rounding to cents or whole dollars. */
+function flatShare(amounts: ReadonlyMap<string, number>): number | null {
+  const positive = [...amounts].filter(([, amount]) => amount > 0);
+  if (new Set(positive.map(([slot]) => wageOf(slot))).size < 2) return null;
+  const rounding = positive.every(([, amount]) => Number.isInteger(amount)) ? 1 : 0.01;
+  const low = Math.max(...positive.map(([slot, amount]) => (amount - rounding) / wageOf(slot)));
+  const high = Math.min(...positive.map(([slot, amount]) => (amount + rounding) / wageOf(slot)));
+  return low <= high ? (low + high) / 2 : null;
 }
 
-function formatShareRange(minShare: number, maxShare: number): string {
-  const lo = formatShare(minShare);
-  const hi = formatShare(maxShare);
-  if (lo !== hi) return `${lo} to ${hi}`;
-  return `${(minShare * 100).toFixed(8)}% to ${(maxShare * 100).toFixed(8)}%`;
-}
+function audit(runs: readonly Run[], flatRates = FLAT_RATES, findings = OPEN_FINDINGS): string[] {
+  const problems: string[] = [];
+  const amounts = new Map([...EXPECTED_ZEROS.keys()].map(key => [key, new Map<string, number>()]));
 
-function defaultExpectedZeroCases(jurisdiction: string, category: LineCategory, lineId: string): readonly string[] {
-  const key = lineKey(jurisdiction, category, lineId);
-  const partial = EXPECTED_PARTIAL_ZEROS.get(key);
-  if (partial) return partial;
-  if (category === "local-income") {
-    if (lineId === "county-income") return POSITIVE_COUNTY_JURISDICTIONS.has(jurisdiction) ? [] : ALL_SCENARIO_KEYS;
-    if (lineId === "city-income") return POSITIVE_CITY_JURISDICTIONS.has(jurisdiction) ? [] : ALL_SCENARIO_KEYS;
-  }
-  if (category === "employee-payroll") {
-    return POSITIVE_PAYROLL_LINES.has(key) ? [] : ALL_SCENARIO_KEYS;
-  }
-  return ALL_SCENARIO_KEYS;
-}
-
-function buildScenario(profile: Profile, wages: number): UsScenario {
-  const scenario = defaultUsScenario();
-  scenario.tenure = "renter";
-  // Populate non-local launch defaults (no disability/survivor/prior-rent claims) so every jurisdiction emits its
-  // local-income and employee-payroll lines while leaving all local income tax answers blank. Six DC joint renter
-  // returns (joint-one and joint-two at $15,000, $30,000, and $75,000) still leave income-election incomplete for
-  // Schedule H rent allocation (#928), while DC's target local and payroll lines remain present.
-  scenario.seniorResidence = "launch-2026";
-  scenario.housingSubsidyStatus = "unsubsidized";
-  scenario.filingUnit.filingStatus = profile.status;
-  scenario.filingUnit.okOtherReceipts = 0;
-  scenario.filingUnit.okSalesClaim = "ordinary";
-  scenario.filingUnit.okEitcReceived = { federal: 0, oklahoma: 0 };
-  scenario.filingUnit.adults = profile.split(wages).map((grossAnnualWages, index) => ({
-    id: `adult-${index + 1}`,
-    age: 35,
-    eligibleSsn: true,
-    grossAnnualWages,
-  }));
-  return scenario;
-}
-
-interface ExpectedLine {
-  jurisdiction: string;
-  category: LineCategory;
-  lineId: string;
-}
-
-function expectedLinesForYear(data: UsYearData): ExpectedLine[] {
-  const lines: ExpectedLine[] = [];
-  for (const j of data.jurisdictions) {
-    lines.push(
-      { jurisdiction: j.jurisdiction, category: "local-income", lineId: "county-income" },
-      { jurisdiction: j.jurisdiction, category: "local-income", lineId: "city-income" },
-    );
-    if (j.employeePayroll.status === "available") {
-      const ids = new Set(j.employeePayroll.programs.map(p => p.id));
-      for (const id of ids) {
-        lines.push({ jurisdiction: j.jurisdiction, category: "employee-payroll", lineId: id });
-      }
-    } else {
-      lines.push({ jurisdiction: j.jurisdiction, category: "employee-payroll", lineId: "employee-payroll" });
-    }
-  }
-  return lines;
-}
-
-interface Observation {
-  profile: string;
-  wage: number;
-  status: string;
-  amount: number;
-  reason?: string;
-}
-
-interface FitResult {
-  fits: boolean;
-  share: number;
-}
-
-function isExactCent(amount: number): boolean {
-  return Math.abs(amount * 100 - Math.round(amount * 100)) <= EXACT_CENT_EPSILON;
-}
-
-/** Fit an unrounded constant share r at calculation precision: |amount_i - r * wage_i| <= tol_i. */
-function constantRateFitUnrounded(observations: readonly Observation[]): FitResult {
-  if (observations.length === 0) return { fits: false, share: 0 };
-  let low = -Infinity;
-  let high = Infinity;
-  for (const obs of observations) {
-    const tol = Math.max(CALC_ABS_TOLERANCE, Math.abs(obs.amount) * CALC_REL_TOLERANCE);
-    const lo = (obs.amount - tol) / obs.wage;
-    const hi = (obs.amount + tol) / obs.wage;
-    if (lo > low) low = lo;
-    if (hi < high) high = hi;
-  }
-  return { fits: low <= high, share: (low + high) / 2 };
-}
-
-/**
- * Fit a cent-rounded constant share r using exact rational half-cent intervals:
- * a single rounded rate r requires a_i - 0.005 <= r * w_i <= a_i + 0.005 with strict intersection
- * (low < high) so two different cent amounts at the same wage (e.g. $5,799.99 vs $5,800.00 at $1M)
- * or a $2 exemption ($86.99 at $15k vs $5,799.99 at $1M) cannot both fit one constant rate.
- */
-function constantRateFitCentRounded(observations: readonly Observation[]): FitResult {
-  if (observations.length === 0 || !observations.every(obs => isExactCent(obs.amount))) {
-    return { fits: false, share: 0 };
-  }
-  let lowNum = -1n;
-  let lowDen = 1n;
-  let highNum = 1n;
-  let highDen = 0n; // +Infinity sentinel (den === 0n)
-  let hasLow = false;
-  for (const obs of observations) {
-    const cents = BigInt(Math.round(obs.amount * 100));
-    const wageCents = BigInt(Math.round(obs.wage * 100));
-    const den = 2n * wageCents;
-    const loNum = 2n * cents - 1n;
-    const hiNum = 2n * cents + 1n;
-    if (!hasLow || loNum * lowDen > lowNum * den) {
-      lowNum = loNum;
-      lowDen = den;
-      hasLow = true;
-    }
-    if (highDen === 0n || hiNum * highDen < highNum * den) {
-      highNum = hiNum;
-      highDen = den;
-    }
-  }
-  const fits = hasLow && highDen > 0n && lowNum * highDen < highNum * lowDen;
-  const share = hasLow && highDen > 0n ? (Number(lowNum) / Number(lowDen) + Number(highNum) / Number(highDen)) / 2 : 0;
-  return { fits, share };
-}
-
-interface LineSummary {
-  jurisdiction: string;
-  category: LineCategory;
-  lineId: string;
-  observations: Observation[];
-  missingSlots: string[];
-  duplicateSlots: string[];
-  zeroSlots: string[];
-  allZero: boolean;
-  missingCount: number;
-  positiveCount: number;
-  /** Flat across all 21 observations at calculation precision (unrounded). */
-  flatEverywhereUnrounded: boolean;
-  /** Flat across all 21 observations using strict half-cent intervals (cent-rounded taxes only). */
-  flatEverywhereCentRounded: boolean;
-  /** Flat across all positive observations (at least two distinct wages), unrounded or cent-rounded. */
-  flatAcrossPositive: boolean;
-  share: number;
-  minShare: number;
-  maxShare: number;
-}
-
-function summarizeLine(
-  jurisdiction: string,
-  category: LineCategory,
-  lineId: string,
-  observations: Observation[],
-  missingSlots: string[],
-  duplicateSlots: string[],
-): LineSummary {
-  const completeGrid =
-    missingSlots.length === 0 && duplicateSlots.length === 0 && observations.length === ALL_SCENARIO_KEYS.length;
-  const missingCount = observations.filter(obs => obs.status === "missing").length;
-  const positive = observations.filter(obs => obs.amount > 0);
-  const zeroSlots = observations
-    .filter(obs => obs.status !== "missing" && obs.amount === 0)
-    .map(obs => scenarioKey(obs.profile, obs.wage))
-    .sort();
-  const allZero = positive.length === 0;
-  const shares = observations.map(obs => obs.amount / obs.wage);
-  const minShare = shares.length ? Math.min(...shares) : 0;
-  const maxShare = shares.length ? Math.max(...shares) : 0;
-  const unroundedAll = constantRateFitUnrounded(observations);
-  const centAll = constantRateFitCentRounded(observations);
-  const unroundedPos = constantRateFitUnrounded(positive);
-  const centPos = constantRateFitCentRounded(positive);
-  const distinctPositiveWages = new Set(positive.map(obs => obs.wage)).size;
-  const allPositive = completeGrid && missingCount === 0 && positive.length === ALL_SCENARIO_KEYS.length;
-  const flatEverywhereUnrounded = allPositive && unroundedAll.fits;
-  const flatEverywhereCentRounded = allPositive && centAll.fits;
-  const flatAcrossPositive =
-    completeGrid && missingCount === 0 && distinctPositiveWages >= 2 && (unroundedPos.fits || centPos.fits);
-  const share = flatEverywhereUnrounded
-    ? unroundedAll.share
-    : flatEverywhereCentRounded
-      ? centAll.share
-      : unroundedPos.fits
-        ? unroundedPos.share
-        : centPos.fits
-          ? centPos.share
-          : shares.length
-            ? shares.reduce((sum, s) => sum + s, 0) / shares.length
-            : 0;
-  return {
-    jurisdiction,
-    category,
-    lineId,
-    observations,
-    missingSlots,
-    duplicateSlots,
-    zeroSlots,
-    allZero,
-    missingCount,
-    positiveCount: positive.length,
-    flatEverywhereUnrounded,
-    flatEverywhereCentRounded,
-    flatAcrossPositive,
-    share,
-    minShare,
-    maxShare,
-  };
-}
-
-export interface AuditOptions {
-  calculate?: typeof calculateHousehold;
-  expectedZeroCases?: (jurisdiction: string, category: LineCategory, lineId: string) => readonly string[];
-}
-
-export function auditFlatWageShares(
-  data: UsYearData,
-  flatList: readonly FlatLineEntry[],
-  openFindings: readonly OpenFinding[],
-  options: AuditOptions = {},
-): { summaries: Map<string, LineSummary>; violations: string[] } {
-  const calculate = options.calculate ?? calculateHousehold;
-  const expectedZeroCases = options.expectedZeroCases ?? defaultExpectedZeroCases;
-  const expectedJurisdictions = new Set(data.jurisdictions.map(j => j.jurisdiction));
-  const expectedLines = expectedLinesForYear(data);
-  const expectedLineMap = new Map<string, ExpectedLine>();
-  const violations: string[] = [];
-
-  for (const line of expectedLines) {
-    const key = lineKey(line.jurisdiction, line.category, line.lineId);
-    expectedLineMap.set(key, line);
-  }
-
-  const observed = new Map<
-    string,
-    {
-      jurisdiction: string;
-      category: LineCategory;
-      lineId: string;
-      obs: Observation[];
-      slotCounts: Map<string, number>;
-    }
-  >();
-  for (const [key, line] of expectedLineMap) {
-    observed.set(key, { ...line, obs: [], slotCounts: new Map() });
-  }
-
-  const unexpectedLineKeys = new Set<string>();
-  for (const profile of PROFILES) {
-    for (const wage of WAGES) {
-      const slot = scenarioKey(profile.name, wage);
-      const result = calculate(buildScenario(profile, wage), data);
-      const seenJurisdictions = new Map<string, number>();
-      for (const column of result.results) {
-        seenJurisdictions.set(column.jurisdiction, (seenJurisdictions.get(column.jurisdiction) ?? 0) + 1);
-        if (!expectedJurisdictions.has(column.jurisdiction)) {
-          violations.push(`Unexpected jurisdiction in ${slot}: ${column.jurisdiction}`);
+  if (runs.map(run => run.slot).join() !== SLOTS.join()) problems.push("Households are missing, repeated or extra");
+  for (const { slot, household, columns } of runs) {
+    if (household !== REQUIRED_HOUSEHOLDS.get(slot)) problems.push(`Wrong household for ${slot}: ${household}`);
+    for (const column of columns) {
+      const at = `${column.jurisdiction} at ${slot}`;
+      if (!STATES.includes(column.jurisdiction.slice(3))) problems.push(`Unexpected jurisdiction: ${at}`);
+      if (column.grossWages !== wageOf(slot)) problems.push(`Wrong total wages: ${at} priced ${column.grossWages}`);
+      for (const line of column.lines) {
+        if (line.category !== "local-income" && line.category !== "employee-payroll") continue;
+        if (line.jurisdiction === "US" && FEDERAL_PAYROLL.includes(line.id)) continue;
+        const key = `${column.jurisdiction} ${line.category}/${line.id}`;
+        if (line.jurisdiction !== column.jurisdiction)
+          problems.push(`Wrong jurisdiction: ${key} at ${slot} is labelled ${line.jurisdiction}`);
+        const seen = amounts.get(key);
+        if (!seen) {
+          problems.push(`Unexpected line: ${key} at ${slot}`);
+          continue;
         }
-        for (const line of column.tax.lines) {
-          if (line.category !== "local-income" && line.category !== "employee-payroll") continue;
-          if (line.jurisdiction === "US") continue;
-          const key = lineKey(column.jurisdiction, line.category, line.id);
-          let entry = observed.get(key);
-          if (!entry) {
-            unexpectedLineKeys.add(key);
-            entry = {
-              jurisdiction: column.jurisdiction,
-              category: line.category,
-              lineId: line.id,
-              obs: [],
-              slotCounts: new Map(),
-            };
-            observed.set(key, entry);
-          }
-          entry.slotCounts.set(slot, (entry.slotCounts.get(slot) ?? 0) + 1);
-          entry.obs.push({
-            profile: profile.name,
-            wage,
-            status: line.status,
-            amount: line.amount ?? 0,
-            reason: "reason" in line ? line.reason : undefined,
-          });
-        }
-      }
-      for (const j of expectedJurisdictions) {
-        const count = seenJurisdictions.get(j) ?? 0;
-        if (count === 0) violations.push(`Missing jurisdiction result in ${slot}: ${j}`);
-        else if (count > 1) violations.push(`Duplicate jurisdiction result in ${slot}: ${j} (${count} times)`);
+        if (seen.has(slot)) problems.push(`Repeated line: ${key} at ${slot}`);
+        const amount = line.status === "inapplicable" ? 0 : (line.amount ?? Number.NaN);
+        if (!Number.isFinite(amount) || amount < 0) problems.push(`Invalid amount: ${key} at ${slot} is ${amount}`);
+        seen.set(slot, amount);
       }
     }
   }
 
-  for (const key of [...unexpectedLineKeys].sort()) {
-    const entry = observed.get(key);
-    assert.ok(entry);
-    violations.push(
-      `Unexpected tax line not derived from data: ${entry.jurisdiction} ${entry.category}/${entry.lineId}`,
-    );
-  }
-
-  const summaries = new Map<string, LineSummary>();
-  for (const [key, entry] of observed) {
-    const missingSlots: string[] = [];
-    const duplicateSlots: string[] = [];
-    for (const slot of ALL_SCENARIO_KEYS) {
-      const count = entry.slotCounts.get(slot) ?? 0;
-      if (count === 0) missingSlots.push(slot);
-      else if (count > 1) duplicateSlots.push(`${slot} (${count}x)`);
-    }
-    summaries.set(
-      key,
-      summarizeLine(entry.jurisdiction, entry.category, entry.lineId, entry.obs, missingSlots, duplicateSlots),
-    );
-  }
-
-  const flatMap = new Map<string, FlatLineEntry>();
-  for (const entry of flatList) {
-    const key = lineKey(entry.jurisdiction, entry.category, entry.lineId);
-    if (flatMap.has(key))
-      violations.push(`Duplicate flat-line entry: ${entry.jurisdiction} ${entry.category}/${entry.lineId}`);
-    flatMap.set(key, entry);
-  }
-  const openMap = new Map<string, OpenFinding>();
-  for (const finding of openFindings) {
-    const key = lineKey(finding.jurisdiction, finding.category, finding.lineId);
-    if (openMap.has(key))
-      violations.push(`Duplicate open-finding entry: ${finding.jurisdiction} ${finding.category}/${finding.lineId}`);
-    if (flatMap.has(key)) {
-      violations.push(
-        `Entry listed as both truly flat and open finding (#${finding.issue}): ${finding.jurisdiction} ${finding.category}/${finding.lineId}`,
-      );
-    }
-    openMap.set(key, finding);
-  }
-
-  for (const key of [...summaries.keys()].sort()) {
-    const summary = summaries.get(key);
-    assert.ok(summary);
-    if (summary.missingSlots.length > 0) {
-      violations.push(
-        `Missing observation: ${summary.jurisdiction} ${summary.category}/${summary.lineId} omitted in ${summary.missingSlots.length}/${ALL_SCENARIO_KEYS.length} cases (${summary.missingSlots.join(", ")})`,
-      );
-    }
-    if (summary.duplicateSlots.length > 0) {
-      violations.push(
-        `Duplicate observation: ${summary.jurisdiction} ${summary.category}/${summary.lineId} repeated in ${summary.duplicateSlots.join(", ")}`,
-      );
-    }
-    if (summary.missingCount > 0) {
-      const sample = summary.observations.find(o => o.status === "missing");
-      violations.push(
-        `Missing tax line: ${summary.jurisdiction} ${summary.category}/${summary.lineId} missing in ${summary.missingCount}/${summary.observations.length} cases (${sample?.reason ?? "unknown"})`,
-      );
-      continue;
-    }
-    if (summary.missingSlots.length > 0 || summary.duplicateSlots.length > 0) continue;
-
-    // Check expected zero pattern for every expected line so an added zero floor or dropped tax fails.
-    const expectedZeros = [...expectedZeroCases(summary.jurisdiction, summary.category, summary.lineId)].sort();
-    if (summary.zeroSlots.join(",") !== expectedZeros.join(",")) {
-      const unexpectedZeros = summary.zeroSlots.filter(s => !expectedZeros.includes(s));
-      const missingZeros = expectedZeros.filter(s => !summary.zeroSlots.includes(s));
-      const parts: string[] = [];
-      if (unexpectedZeros.length) parts.push(`unexpected $0 in ${unexpectedZeros.join(", ")}`);
-      if (missingZeros.length) parts.push(`expected $0 in ${missingZeros.join(", ")}`);
-      violations.push(
-        `Unexpected zero pattern: ${summary.jurisdiction} ${summary.category}/${summary.lineId} (${parts.join("; ")})`,
-      );
-    }
-
-    if (summary.flatAcrossPositive && !flatMap.has(key) && !openMap.has(key)) {
-      const scope =
-        summary.positiveCount === ALL_SCENARIO_KEYS.length
-          ? "across all incomes and filing statuses"
-          : `across all ${summary.positiveCount}/${ALL_SCENARIO_KEYS.length} positive cases`;
-      violations.push(
-        `Unexpected flat wage share: ${summary.jurisdiction} ${summary.category}/${summary.lineId} stayed ${formatShare(summary.share)} of wages ${scope}`,
-      );
+  for (const [key, zeros] of EXPECTED_ZEROS) {
+    for (const slot of SLOTS) {
+      const amount = amounts.get(key)?.get(slot);
+      if (amount === undefined) problems.push(`Missing line: ${key} at ${slot}`);
+      else if (zeros.includes(slot) && amount !== 0) problems.push(`Expected $0: ${key} at ${slot} is ${amount}`);
+      else if (!zeros.includes(slot) && !(amount > 0)) problems.push(`Expected a tax: ${key} at ${slot} is ${amount}`);
     }
   }
 
-  for (const [key, entry] of flatMap) {
-    const summary = summaries.get(key);
-    if (!summary || !expectedLineMap.has(key)) {
-      violations.push(
-        `Stale flat-line entry: ${entry.jurisdiction} ${entry.category}/${entry.lineId} no longer exists`,
-      );
-      continue;
-    }
-    const isFlat = entry.roundsToCents ? summary.flatEverywhereCentRounded : summary.flatEverywhereUnrounded;
-    if (!isFlat) {
-      const detail =
-        summary.missingSlots.length > 0
-          ? `was omitted in ${summary.missingSlots.length}/${ALL_SCENARIO_KEYS.length} cases`
-          : summary.allZero
-            ? "was $0 at every income"
-            : `varied from ${formatShareRange(summary.minShare, summary.maxShare)} of wages`;
-      violations.push(
-        `Listed flat line is no longer flat: ${entry.jurisdiction} ${entry.category}/${entry.lineId} ${detail}`,
-      );
+  const listed = [...flatRates, ...findings].map(([key]) => key);
+  for (const key of new Set(listed)) {
+    if (!amounts.has(key)) problems.push(`Listed line doesn't exist: ${key}`);
+    if (listed.indexOf(key) !== listed.lastIndexOf(key)) problems.push(`Listed twice: ${key}`);
+  }
+  // Every wage here gives a whole number of cents at the listed rates, so rounding to cents can't excuse a difference.
+  for (const [key, ratePercent] of flatRates) {
+    for (const [slot, amount] of amounts.get(key) ?? []) {
+      const legal = (wageOf(slot) * ratePercent) / 100;
+      if (!(Math.abs(amount - legal) < 1e-6))
+        problems.push(`Not the legal rate: ${key} at ${slot} is ${amount}, not ${ratePercent}% = ${legal}`);
     }
   }
-
-  for (const [key, finding] of openMap) {
-    const summary = summaries.get(key);
-    if (!summary || !expectedLineMap.has(key)) {
-      violations.push(
-        `Open finding #${finding.issue} no longer exists: ${finding.jurisdiction} ${finding.category}/${finding.lineId}`,
-      );
-      continue;
-    }
-    const isFlat = finding.roundsToCents ? summary.flatEverywhereCentRounded : summary.flatEverywhereUnrounded;
-    if (!isFlat) {
-      const detail =
-        summary.missingSlots.length > 0
-          ? `was omitted in ${summary.missingSlots.length}/${ALL_SCENARIO_KEYS.length} cases`
-          : summary.allZero
-            ? "was $0 at every income"
-            : summary.zeroSlots.length > 0
-              ? `was $0 in ${summary.zeroSlots.length}/${ALL_SCENARIO_KEYS.length} cases (${summary.zeroSlots.join(", ")})`
-              : `varied from ${formatShareRange(summary.minShare, summary.maxShare)} of wages`;
-      violations.push(
-        `Open finding #${finding.issue} is no longer flat: ${finding.jurisdiction} ${finding.category}/${finding.lineId} ${detail} — remove it from OPEN_FINDINGS`,
-      );
-    }
+  for (const [key, seen] of amounts) {
+    const share = flatShare(seen);
+    if (share !== null && !listed.includes(key))
+      problems.push(`Flat share of wages: ${key} is ${(share * 100).toFixed(4)}% at every income`);
+    const finding = findings.find(([line]) => line === key);
+    if (finding && share === null)
+      problems.push(`No longer flat: ${key}. Remove #${finding[1]} from OPEN_FINDINGS if it's fixed`);
   }
-
-  return { summaries, violations };
+  return problems;
 }
 
-const flatWageLines = flatWageLinesSchema.parse(flatWageLinesRaw);
 const yearData = productionYear(2026);
+const baseRuns = priceAll(yearData);
 
-function withLineAmount(line: TaxLine, amount: number): TaxLine {
-  return line.status === "calculated" || line.status === "estimated" ? { ...line, amount } : line;
-}
-
-function subsetYear(codes: readonly string[]): UsYearData {
-  return {
-    ...yearData,
-    jurisdictions: yearData.jurisdictions.filter(j => codes.includes(j.jurisdiction)).map(j => structuredClone(j)),
-  };
-}
-
-test("data/us/2026/flat-wage-lines.json has valid sources, cached extracts, reasons, dates, and no duplicates", () => {
-  assert.ok(flatWageLines.lines.length > 0);
-  const indexText = fs.readFileSync(path.join(ROOT, "docs/verification/2026/sources/INDEX.md"), "utf8");
-  const usSourcesText =
-    fs.readFileSync(path.join(ROOT, "data/us/2026/sources.yaml"), "utf8") +
-    fs.readFileSync(path.join(ROOT, "data/us/2026/sources/northeast.yaml"), "utf8");
-  const keys = flatWageLines.lines.map(entry => lineKey(entry.jurisdiction, entry.category, entry.lineId));
-  assert.equal(new Set(keys).size, keys.length);
-  for (const entry of flatWageLines.lines) {
-    assert.match(entry.source.url, /^https:\/\//);
-    for (const url of entry.source.supplementaryUrls ?? []) {
-      assert.match(url, /^https:\/\//);
+test("each verified flat line has cached official sources and gives whole cents at its legal rate", () => {
+  const sources =
+    "docs/verification/2026/sources/INDEX.md data/us/2026/sources.yaml data/us/2026/sources/northeast.yaml"
+      .split(" ")
+      .map(file => fs.readFileSync(path.join(ROOT, file), "utf8"))
+      .join("\n");
+  for (const { ratePercent, source } of flatEntries) {
+    for (const file of source.cachedSources) {
+      const extract = fs.readFileSync(path.join(ROOT, file), "utf8");
+      assert.match(extract, /^URL: https:\/\//m, file);
+      assert.match(extract, /^SHA-256 of the original: [0-9a-f]{64}$/m, file);
+      const id = path.basename(file, ".txt");
+      assert.ok(sources.includes(`(${id}.txt)`) || sources.includes(`${id}:`), `${file} is not indexed`);
     }
-    for (const relPath of entry.source.cachedSources) {
-      const absPath = path.join(ROOT, relPath);
-      assert.ok(fs.existsSync(absPath), `Missing cached source file: ${relPath}`);
-      const extractText = fs.readFileSync(absPath, "utf8");
-      assert.match(extractText, /^URL: https:\/\//m, `Cached source missing URL header: ${relPath}`);
-      assert.match(
-        extractText,
-        /^SHA-256 of the original: [0-9a-f]{64}$/m,
-        `Cached source missing SHA-256: ${relPath}`,
-      );
-      const baseName = path.basename(relPath);
-      const sourceId = baseName.replace(/\.txt$/, "");
-      assert.ok(
-        indexText.includes(`(${baseName})`) || usSourcesText.includes(`${sourceId}:`),
-        `Cached source not indexed in INDEX.md or US sources catalog: ${baseName}`,
-      );
+    for (const wage of WAGES) {
+      const cents = wage * ratePercent; // Percent of dollars is cents.
+      assert.ok(Math.abs(cents - Math.round(cents)) < 1e-6, `${ratePercent}% of ${wage}`);
     }
-    assert.ok(entry.reason.length >= 20, entry.lineId);
   }
 });
 
-test("every US local income and state payroll line varies with wages unless verified flat or tracked as an open finding", () => {
-  assert.equal(yearData.jurisdictions.length, 51);
-  const { summaries, violations } = auditFlatWageShares(yearData, flatWageLines.lines, OPEN_FINDINGS);
-  assert.deepEqual(violations, [], `Flat wage-share violations:\n${violations.join("\n")}`);
-  // Confirm every expected local and payroll line across all 51 jurisdictions received all 21 observations.
-  const expected = expectedLinesForYear(yearData);
-  assert.equal(summaries.size, expected.length);
-  for (const summary of summaries.values()) {
-    assert.equal(summary.observations.length, ALL_SCENARIO_KEYS.length);
-  }
-  const checkedJurisdictions = new Set([...summaries.values()].map(s => s.jurisdiction));
-  assert.equal(checkedJurisdictions.size, 51);
+test("no local income or state payroll line is a flat share of wages unless verified or tracked", () => {
+  assert.deepEqual(audit(baseRuns), []);
 });
 
-test("mutation: a real non-flat local or payroll line made flat is caught with state, line and share", () => {
-  // 1. Remove Michigan's per-city resident return schedule so MI falls back to its flat $75k benchmark percentage.
-  const miData = subsetYear(["US-CA", "US-MI"]);
-  const mi = miData.jurisdictions.find(j => j.jurisdiction === "US-MI");
-  assert.ok(mi && mi.localIncome.status === "available" && mi.localIncome.residentCityReturns);
-  assert.equal(mi.localIncome.cityEffectivePercentOfGross.status, "available");
-  const expectedMiCity = formatShare(mi.localIncome.cityEffectivePercentOfGross.value / 100);
-  delete mi.localIncome.residentCityReturns;
-  const miAudit = auditFlatWageShares(miData, [], []);
-  assert.ok(
-    miAudit.violations.includes(
-      `Unexpected flat wage share: US-MI local-income/city-income stayed ${expectedMiCity} of wages across all incomes and filing statuses`,
-    ),
-    miAudit.violations.join("\n"),
-  );
+// ---- Self-tests: break one thing and expect the audit to name it. Findings here are made up. ----
 
-  // 2. Raise CO FAMLI's wage cap above $1,000,000 so a capped state payroll tax stays flat across all test wages.
-  const coData = subsetYear(["US-CA", "US-CO"]);
-  const co = coData.jurisdictions.find(j => j.jurisdiction === "US-CO");
-  assert.ok(co && co.employeePayroll.status === "available");
-  const famli = co.employeePayroll.programs.find(p => p.id === "co-famli");
-  assert.ok(famli);
-  const cap = famli.params["wage-cap"];
-  assert.ok(cap && typeof cap === "object" && "status" in cap && cap.status === "available");
+/** Replaces one state's line in every household. Return [] to drop it, or two lines to repeat it. */
+function editLine(state: string, id: string, edit: (line: Line, wage: number) => Line[]): Run[] {
+  let edited = 0;
+  const runs = baseRuns.map(run => ({
+    ...run,
+    columns: run.columns.map(column => ({
+      ...column,
+      lines: column.lines.flatMap(line => {
+        if (column.jurisdiction !== `US-${state}` || line.id !== id) return [line];
+        edited++;
+        return edit(line, wageOf(run.slot));
+      }),
+    })),
+  }));
+  assert.equal(edited, SLOTS.length, `${state} ${id}`);
+  return runs;
+}
+const setAmount = (state: string, id: string, amount: (wage: number, now: number) => number): Run[] =>
+  editLine(state, id, (line, wage) => [{ ...line, amount: amount(wage, line.amount ?? 0) }]);
+
+type StateData = UsYearData["jurisdictions"][number];
+/** Changes one state's data and prices it again with the real engine. */
+function reprice(state: string, edit: (data: StateData) => void): Run[] {
+  const jurisdictions = yearData.jurisdictions
+    .filter(j => ["US-CA", `US-${state}`].includes(j.jurisdiction))
+    .map(j => structuredClone(j));
+  const target = jurisdictions.find(j => j.jurisdiction === `US-${state}`);
+  assert.ok(target);
+  edit(target);
+  const changed = priceAll({ ...yearData, jurisdictions });
+  return baseRuns.map((run, index) => {
+    const priced = changed[index].columns.filter(c => c.jurisdiction === `US-${state}`);
+    return { ...run, columns: [...run.columns.filter(c => c.jurisdiction !== `US-${state}`), ...priced] };
+  });
+}
+function payrollPrograms(data: StateData) {
+  assert.ok(data.employeePayroll.status === "available");
+  return data.employeePayroll.programs;
+}
+
+function raiseFamliCap(data: StateData): void {
+  const cap = payrollPrograms(data).find(p => p.id === "co-famli")?.params["wage-cap"];
+  assert.ok(cap && typeof cap === "object" && "value" in cap);
   cap.value = 10_000_000;
-  const coAudit = auditFlatWageShares(
-    coData,
-    [],
-    OPEN_FINDINGS.filter(f => f.jurisdiction === "US-CO"),
-  );
-  assert.ok(
-    coAudit.violations.some(v =>
-      /Unexpected flat wage share: US-CO employee-payroll\/co-famli stayed 0\.44000%/.test(v),
-    ),
-    coAudit.violations.join("\n"),
-  );
+}
+function dropCityReturns({ localIncome }: StateData): void {
+  assert.ok(localIncome.status === "available" && localIncome.residentCityReturns);
+  delete localIncome.residentCityReturns;
+}
+const floorThenFlat = (wage: number, now: number): number => (now > 0 ? wage * 0.002655 : 0);
+const taxFiveDollars = (line: Line): Line[] => [{ ...line, status: "estimated", amount: 5 }];
 
-  // 3. Maryland-style low-income zero floor with a flat percentage above the floor (pre-#1186) is still caught.
-  const mdData = subsetYear(["US-CA", "US-MD"]);
-  const mdAudit = auditFlatWageShares(mdData, [], [], {
-    calculate: (scenario, data) => {
-      const result = calculateHousehold(scenario, data);
-      const gross = scenario.filingUnit.adults.reduce((s, a) => s + a.grossAnnualWages, 0);
-      return {
-        ...result,
-        results: result.results.map(col =>
-          col.jurisdiction !== "US-MD"
-            ? col
-            : {
-                ...col,
-                tax: {
-                  ...col.tax,
-                  lines: col.tax.lines.map(line =>
-                    line.category === "local-income" && line.id === "city-income" && (line.amount ?? 0) > 0
-                      ? withLineAmount(line, gross * 0.002655)
-                      : line,
-                  ),
-                },
-              },
-        ),
-      };
-    },
+const CARES = "wa-cares-long-term-care";
+const city = (amount: (wage: number, now: number) => number) => () => setAmount("MI", "city-income", amount);
+const caresTax = (amount: (wage: number) => number) => () => setAmount("WA", CARES, amount);
+const cares = (edit: (line: Line, wage: number) => Line[]) => () => editLine("WA", CARES, edit);
+const cents = (amount: number): number => Math.round(amount * 100) / 100;
+
+/** Replaces one part of every household's run. */
+const editRuns = (edit: (run: Run, index: number) => Partial<Run>) => () =>
+  baseRuns.map((run, index) => ({ ...run, ...edit(run, index) }));
+
+const MUTATIONS: readonly [name: string, runs: () => Run[], expected: RegExp][] = [
+  // Real data changes, priced by the engine.
+  [
+    "a deleted program",
+    () => reprice("NJ", nj => void payrollPrograms(nj).pop()),
+    /^Missing line: US-NJ .*nj-workforce/,
+  ],
+  ["one percentage for Michigan's cities", () => reprice("MI", dropCityReturns), /^Flat share of wages: US-MI/],
+  ["a cap above every wage", () => reprice("CO", raiseFamliCap), /^Flat share of wages: US-CO .*co-famli is 0\.4400%/],
+  // Listed flat lines.
+  ["a $999,998 cap in cents", caresTax(w => cents(Math.min(w, 999_998) * 0.0058)), /^Not the legal rate: US-WA/],
+  ["a $2 exemption in cents", caresTax(w => cents((w - 2) * 0.0058)), /^Not the legal rate: US-WA/],
+  ["a tenfold rate", () => setAmount("PA", "pa-employee-unemployment", w => w * 0.007), /^Not the legal rate: US-PA/],
+  // Unlisted flat lines.
+  [
+    "a flat share above a floor",
+    () => setAmount("MD", "city-income", floorThenFlat),
+    /^Flat share .* US-MD .* 0\.2655%/,
+  ],
+  ["a flat share in cents", city(w => cents(w * 0.00246453)), /^Flat share .* US-MI/],
+  ["a flat share in dollars", city(w => Math.round(w * 0.00246)), /^Flat share .* US-MI/],
+  // Amounts.
+  ["a negative tax", city(w => w * -0.002), /^Invalid amount: US-MI/],
+  ["a tax of NaN", city((w, now) => (w === 15_000 ? Number.NaN : now)), /^Invalid amount: US-MI .*@15000 is NaN/],
+  ["a missing answer", cares(({ amount: _, ...line }) => [{ ...line, status: "missing" }]), /^Invalid amount: US-WA/],
+  ["an added floor", city((w, now) => (w === 15_000 ? 0 : now)), /^Expected a tax: US-MI .* at single@15000/],
+  ["a tax the law lacks", () => editLine("TX", "city-income", taxFiveDollars), /^Expected \$0: US-TX/],
+  // Lines and labels.
+  ["a line gone at $1M", cares((line, w) => (w === 1_000_000 ? [] : [line])), /^Missing line: US-WA .*@1000000/],
+  ["a repeated line", cares(line => [line, line]), /^Repeated line: US-WA/],
+  ["a renamed line", cares(line => [{ ...line, id: "wa-other" }]), /^Unexpected line: US-WA/],
+  ["another state's label", cares(line => [{ ...line, jurisdiction: "US-PA" }]), /^Wrong jurisdiction: US-WA/],
+  ["a federal label", cares(line => [{ ...line, jurisdiction: "US" }]), /^Wrong jurisdiction: US-WA/],
+  ["a state left out", editRuns(run => ({ columns: run.columns.slice(1) })), /^Missing line/],
+  // Households. Each profile has seven runs, in the order single, one earner, two earners.
+  [
+    "one earner priced as two",
+    editRuns((_, i) => ({ household: baseRuns[i < 7 ? i : 14 + (i % 7)].household })),
+    /^Wrong household for joint-one/,
+  ],
+  [
+    "couples priced as single",
+    editRuns((_, i) => ({ household: baseRuns[i % 7].household })),
+    /^Wrong household for joint/,
+  ],
+  ["other wages priced", editRuns((_, i) => ({ columns: baseRuns[i - (i % 7)].columns })), /^Wrong total wages/],
+  ["a household left out", () => baseRuns.slice(1), /^Households are missing/],
+];
+
+for (const [name, runs, expected] of MUTATIONS) {
+  test(`catches ${name}`, () => {
+    const problems = audit(runs());
+    assert.ok(
+      problems.some(problem => expected.test(problem)),
+      `${expected} not in:\n${problems.slice(0, 20).join("\n")}`,
+    );
   });
-  assert.ok(
-    mdAudit.violations.includes(
-      "Unexpected flat wage share: US-MD local-income/city-income stayed 0.26550% of wages across all 16/21 positive cases",
-    ),
-    mdAudit.violations.join("\n"),
-  );
-});
+}
 
-test("mutation: listed flat line cap regressions ($100,000 cap, $999,998 cap, and $2 cent-rounded exemption) are caught", () => {
-  const waFlat = flatWageLines.lines.filter(entry => entry.jurisdiction === "US-WA");
-
-  // 1. $100,000 per-worker cap on WA Cares.
-  const wa100k = subsetYear(["US-CA", "US-WA"]);
-  const waEntry100k = wa100k.jurisdictions.find(j => j.jurisdiction === "US-WA");
-  assert.ok(waEntry100k && waEntry100k.employeePayroll.status === "available");
-  const cares100k = waEntry100k.employeePayroll.programs.find(p => p.id === "wa-cares-long-term-care");
-  assert.ok(cares100k);
-  const rate100k = cares100k.params.rate;
-  assert.ok(rate100k && typeof rate100k === "object" && "status" in rate100k && rate100k.status === "available");
-  cares100k.program = "capped-worker-wage-contribution";
-  cares100k.params["wage-cap"] = { status: "available", value: 100_000, unit: "USD/year", evidence: rate100k.evidence };
-  const audit100k = auditFlatWageShares(wa100k, waFlat, []);
-  assert.ok(
-    audit100k.violations.some(v =>
-      /Listed flat line is no longer flat: US-WA employee-payroll\/wa-cares-long-term-care/.test(v),
-    ),
-    audit100k.violations.join("\n"),
+test("open findings excuse only a line that exists, is still flat and isn't listed twice", () => {
+  const michigan: Finding = ["US-MI local-income/city-income", 1];
+  const flat = city(w => w * 0.002)();
+  assert.deepEqual(audit(flat, FLAT_RATES, [...OPEN_FINDINGS, michigan]), []);
+  assert.match(audit(baseRuns, FLAT_RATES, [...OPEN_FINDINGS, michigan]).join("\n"), /^No longer flat: US-MI .*#1 /);
+  assert.match(
+    audit(baseRuns, FLAT_RATES, [...OPEN_FINDINGS, ["US-MI local-income/old", 1]]).join("\n"),
+    /^Listed line doesn't exist: US-MI/,
   );
-
-  // 2. $999,998 per-worker cap on WA Cares ($5,799.9884 single/joint-one vs $5,800 joint-two at $1M).
-  // Caught both unrounded at calculation precision and when cent-rounded ($5,799.99 vs $5,800.00) with half-cent intervals.
-  const wa999k = subsetYear(["US-CA", "US-WA"]);
-  const waEntry999k = wa999k.jurisdictions.find(j => j.jurisdiction === "US-WA");
-  assert.ok(waEntry999k && waEntry999k.employeePayroll.status === "available");
-  const cares999k = waEntry999k.employeePayroll.programs.find(p => p.id === "wa-cares-long-term-care");
-  assert.ok(cares999k);
-  const rate999k = cares999k.params.rate;
-  assert.ok(rate999k && typeof rate999k === "object" && "status" in rate999k && rate999k.status === "available");
-  cares999k.program = "capped-worker-wage-contribution";
-  cares999k.params["wage-cap"] = { status: "available", value: 999_998, unit: "USD/year", evidence: rate999k.evidence };
-
-  const audit999kUnrounded = auditFlatWageShares(wa999k, waFlat, []);
-  assert.ok(
-    audit999kUnrounded.violations.some(v =>
-      /Listed flat line is no longer flat: US-WA employee-payroll\/wa-cares-long-term-care/.test(v),
-    ),
-    audit999kUnrounded.violations.join("\n"),
-  );
-
-  const waFlatCentRounded: FlatLineEntry[] = waFlat.map(entry => ({ ...entry, roundsToCents: true }));
-  const audit999kCentRounded = auditFlatWageShares(wa999k, waFlatCentRounded, [], {
-    calculate: (scenario, data) => {
-      const result = calculateHousehold(scenario, data);
-      return {
-        ...result,
-        results: result.results.map(col =>
-          col.jurisdiction !== "US-WA"
-            ? col
-            : {
-                ...col,
-                tax: {
-                  ...col.tax,
-                  lines: col.tax.lines.map(line =>
-                    line.id === "wa-cares-long-term-care" && line.amount !== undefined
-                      ? withLineAmount(line, Math.round(line.amount * 100) / 100)
-                      : line,
-                  ),
-                },
-              },
-        ),
-      };
-    },
-  });
-  assert.ok(
-    audit999kCentRounded.violations.some(v =>
-      /Listed flat line is no longer flat: US-WA employee-payroll\/wa-cares-long-term-care/.test(v),
-    ),
-    audit999kCentRounded.violations.join("\n"),
-  );
-
-  // 3. $2 exemption with cent-rounded payments ($86.99 at $15k vs $5,799.99 at $1M) is caught by half-cent intervals.
-  const waBase = subsetYear(["US-CA", "US-WA"]);
-  const auditExemptionCentRounded = auditFlatWageShares(waBase, waFlatCentRounded, [], {
-    calculate: (scenario, data) => {
-      const result = calculateHousehold(scenario, data);
-      const gross = scenario.filingUnit.adults.reduce((s, a) => s + a.grossAnnualWages, 0);
-      return {
-        ...result,
-        results: result.results.map(col =>
-          col.jurisdiction !== "US-WA"
-            ? col
-            : {
-                ...col,
-                tax: {
-                  ...col.tax,
-                  lines: col.tax.lines.map(line =>
-                    line.id === "wa-cares-long-term-care"
-                      ? withLineAmount(line, Math.round(Math.max(0, gross - 2) * 0.0058 * 100) / 100)
-                      : line,
-                  ),
-                },
-              },
-        ),
-      };
-    },
-  });
-  assert.ok(
-    auditExemptionCentRounded.violations.some(v =>
-      /Listed flat line is no longer flat: US-WA employee-payroll\/wa-cares-long-term-care/.test(v),
-    ),
-    auditExemptionCentRounded.violations.join("\n"),
-  );
-
-  // Positive control: a truly flat tax that rounds to cents passes with roundsToCents: true,
-  // and fails as unexpected flat when unlisted.
-  const centFlatCalc: typeof calculateHousehold = (scenario, data) => {
-    const result = calculateHousehold(scenario, data);
-    const gross = scenario.filingUnit.adults.reduce((s, a) => s + a.grossAnnualWages, 0);
-    return {
-      ...result,
-      results: result.results.map(col =>
-        col.jurisdiction !== "US-WA"
-          ? col
-          : {
-              ...col,
-              tax: {
-                ...col.tax,
-                lines: col.tax.lines.map(line =>
-                  line.id === "wa-cares-long-term-care"
-                    ? withLineAmount(line, Math.round(gross * 0.012345 * 100) / 100)
-                    : line,
-                ),
-              },
-            },
-      ),
-    };
-  };
-  const centFlatListed = auditFlatWageShares(waBase, waFlatCentRounded, [], { calculate: centFlatCalc });
-  assert.deepEqual(centFlatListed.violations, [], centFlatListed.violations.join("\n"));
-  const centFlatUnlisted = auditFlatWageShares(waBase, [], [], { calculate: centFlatCalc });
-  assert.ok(
-    centFlatUnlisted.violations.some(v =>
-      /Unexpected flat wage share: US-WA employee-payroll\/wa-cares-long-term-care stayed 1\.23450%/.test(v),
-    ),
-    centFlatUnlisted.violations.join("\n"),
-  );
-});
-
-test("mutation: omitted observations, removed lines, added zero floors, and stale entries are caught", () => {
-  const waData = subsetYear(["US-CA", "US-WA"]);
-  const waFlat = flatWageLines.lines.filter(entry => entry.jurisdiction === "US-WA");
-
-  // 1. Deleting WA Cares from all three $1M results (18/21 observations left) must fail.
-  const omitted1M = auditFlatWageShares(waData, waFlat, [], {
-    calculate: (scenario, data) => {
-      const result = calculateHousehold(scenario, data);
-      const gross = scenario.filingUnit.adults.reduce((s, a) => s + a.grossAnnualWages, 0);
-      if (gross !== 1_000_000) return result;
-      return {
-        ...result,
-        results: result.results.map(col =>
-          col.jurisdiction !== "US-WA"
-            ? col
-            : { ...col, tax: { ...col.tax, lines: col.tax.lines.filter(l => l.id !== "wa-cares-long-term-care") } },
-        ),
-      };
-    },
-  });
-  assert.ok(
-    omitted1M.violations.some(v =>
-      /Missing observation: US-WA employee-payroll\/wa-cares-long-term-care omitted in 3\/21 cases/.test(v),
-    ),
-    omitted1M.violations.join("\n"),
-  );
-  assert.ok(
-    omitted1M.violations.some(v =>
-      /Listed flat line is no longer flat: US-WA employee-payroll\/wa-cares-long-term-care was omitted in 3\/21 cases/.test(
-        v,
-      ),
-    ),
-    omitted1M.violations.join("\n"),
-  );
-
-  // 2. Removing an unlisted expected payroll line (WA PFML) from all 21 results must fail.
-  const removedPfml = auditFlatWageShares(waData, waFlat, [], {
-    calculate: (scenario, data) => {
-      const result = calculateHousehold(scenario, data);
-      return {
-        ...result,
-        results: result.results.map(col =>
-          col.jurisdiction !== "US-WA"
-            ? col
-            : {
-                ...col,
-                tax: { ...col.tax, lines: col.tax.lines.filter(l => l.id !== "wa-paid-family-medical-leave") },
-              },
-        ),
-      };
-    },
-  });
-  assert.ok(
-    removedPfml.violations.some(v =>
-      /Missing observation: US-WA employee-payroll\/wa-paid-family-medical-leave omitted in 21\/21 cases/.test(v),
-    ),
-    removedPfml.violations.join("\n"),
-  );
-
-  // 3. Adding a zero floor to CO city-income (open finding) or CO FAMLI (non-flat) must fail.
-  const coData = subsetYear(["US-CA", "US-CO"]);
-  const coOpen = OPEN_FINDINGS.filter(f => f.jurisdiction === "US-CO");
-  const coZeroFloor = auditFlatWageShares(coData, [], coOpen, {
-    calculate: (scenario, data) => {
-      const result = calculateHousehold(scenario, data);
-      const gross = scenario.filingUnit.adults.reduce((s, a) => s + a.grossAnnualWages, 0);
-      if (gross !== 15_000) return result;
-      return {
-        ...result,
-        results: result.results.map(col =>
-          col.jurisdiction !== "US-CO"
-            ? col
-            : {
-                ...col,
-                tax: {
-                  ...col.tax,
-                  lines: col.tax.lines.map(l =>
-                    l.category === "local-income" && l.id === "city-income" ? withLineAmount(l, 0) : l,
-                  ),
-                },
-              },
-        ),
-      };
-    },
-  });
-  assert.ok(
-    coZeroFloor.violations.some(v => /Unexpected zero pattern: US-CO local-income\/city-income/.test(v)),
-    coZeroFloor.violations.join("\n"),
-  );
-  assert.ok(
-    coZeroFloor.violations.some(v =>
-      /Open finding #1202 is no longer flat: US-CO local-income\/city-income was \$0 in 3\/21 cases/.test(v),
-    ),
-    coZeroFloor.violations.join("\n"),
-  );
-
-  // 4. Stale flat-list entry, stale/fixed open finding, and nonexistent open finding must fail.
-  const staleFlat: FlatLineEntry = {
-    ...waFlat[0],
-    lineId: "wa-nonexistent-payroll-line",
-  };
-  const flatAudit = auditFlatWageShares(waData, [...waFlat, staleFlat], []);
-  assert.ok(
-    flatAudit.violations.some(v =>
-      /Stale flat-line entry: US-WA employee-payroll\/wa-nonexistent-payroll-line no longer exists/.test(v),
-    ),
-    flatAudit.violations.join("\n"),
-  );
-
-  const fixedFinding: OpenFinding = {
-    jurisdiction: "US-WA",
-    category: "employee-payroll",
-    lineId: "wa-paid-family-medical-leave",
-    issue: 9999,
-    summary: "synthetic fixed finding",
-  };
-  const missingFinding: OpenFinding = {
-    jurisdiction: "US-WA",
-    category: "employee-payroll",
-    lineId: "wa-removed-line",
-    issue: 9998,
-    summary: "synthetic removed finding",
-  };
-  const openAudit = auditFlatWageShares(waData, waFlat, [fixedFinding, missingFinding]);
-  assert.ok(
-    openAudit.violations.some(v =>
-      /Open finding #9999 is no longer flat: US-WA employee-payroll\/wa-paid-family-medical-leave/.test(v),
-    ),
-    openAudit.violations.join("\n"),
-  );
-  assert.ok(
-    openAudit.violations.some(v =>
-      /Open finding #9998 no longer exists: US-WA employee-payroll\/wa-removed-line/.test(v),
-    ),
-    openAudit.violations.join("\n"),
-  );
+  assert.match(audit(baseRuns, [...FLAT_RATES, FLAT_RATES[0]]).join("\n"), /^Listed twice: US-PA/);
 });

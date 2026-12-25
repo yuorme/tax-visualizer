@@ -6,6 +6,7 @@
       "jurisdiction": "US-PA",
       "category": "employee-payroll",
       "lineId": "pa-employee-unemployment",
+      "ratePercent": 0.07,
       "source": {
         "publisher": "Pennsylvania Department of Labor & Industry; Pennsylvania General Assembly; U.S. House Office of the Law Revision Counsel",
         "title": "Form UC-749 Rev 09-25 Contribution Rate Chart (2026); UC Employer's Handbook UCP-36 p. 9; PA UC Law §§ 4(x), 301.4 (43 P.S. §§ 753(x), 781.4); 26 U.S.C. § 3306(r)(1)(A)",
@@ -29,6 +30,7 @@
       "jurisdiction": "US-WA",
       "category": "employee-payroll",
       "lineId": "wa-cares-long-term-care",
+      "ratePercent": 0.58,
       "source": {
         "publisher": "Washington Employment Security Department; Washington State Legislature",
         "title": "WA Cares Fund — How the Fund Works; ESD Paid Leave & WA Cares Premiums; RCW 50B.04.080; WAC 192-510-025",
