@@ -30,7 +30,7 @@ open dist/index.html
 | Command | What it does |
 |---|---|
 | `npm run build` | Validates the data and writes `dist/`: `index.html` with Canada, and `us-<hash>.js` with the US view. Keep them in one folder; opening `index.html` from disk works offline |
-| `npm run size` | After `npm run build`, fails if a file in `dist/` is over its compressed size limit. CI runs it |
+| `npm run size` | After `npm run build`, fails if a file in `dist/` is over its compressed size limit or the US script doesn't match its name. CI runs it |
 | `npm run dev` | Rebuilds on every change to `src/` or `data/` |
 | `npm test` | Data validation, golden results and published reference values |
 | `npm run check:auto [-- <base> <head>]` | Runs the check for the changed paths, counting non-Markdown `docs/verification/<year>/sources/p<digit>*` captures as US paths. Defaults to `origin/main HEAD`. CI uses the same scopes for PRs and runs the full suite on every push to `main` |

@@ -2,7 +2,8 @@
 // The page asks for the US script only when the US view opens (#1218). A local server stands in for the published site,
 // so each case can hold, refuse or replace that script. The last cases open the folder from disk.
 import assert from "node:assert/strict";
-import { cpSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { cpSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -18,6 +19,17 @@ const script = readFileSync(path.join(dist, name), "utf8");
 const { country, year, ...draft } = JSON.parse(readFileSync(new URL("../p3/scenario.json", import.meta.url), "utf8"));
 const usLink = household => `#${new URLSearchParams({ s: "1", country, year, draft: JSON.stringify(household) })}`;
 const quebec = "#s=1&year=2024&people=%5B%7B%22ord%22%3A28000%7D%5D&home=%22QC%22&dest=%22ON%22&metric=%22usd%22";
+
+/** The page and script of another build, whose name follows its own code. */
+const code = `/* another build */${script.slice(0, script.lastIndexOf("var taxcmpUsFile="))}`;
+const otherName = `us-${createHash("sha256").update(code).digest("hex").slice(0, 12)}.js`;
+const other = { html: html.replaceAll(name, otherName), script: `${code}var taxcmpUsFile="${otherName}";\n` };
+/** Pages with a script that they weren't built with. */
+const mixed = {
+  "another build's script": { html, script: other.script },
+  "another build's page": { html: other.html, script },
+  "a script with no name": { html, script: script.slice(0, script.lastIndexOf("var taxcmpUsFile=")) },
+};
 
 /** What the site does with each request. Every case starts from a site that works. */
 const site = {};
@@ -67,6 +79,23 @@ function tools(page) {
     panel: page.locator("#us-view"),
     copy: page.locator("#copy-link"),
     again: page.getByRole("button", { name: "Try again" }),
+    reload: page.getByRole("button", { name: "Reload the page" }),
+    /** The message for a script that isn't this page's. Nothing of the script may have run beyond loading. */
+    async refused(play) {
+      const workers = [];
+      page.on("worker", worker => workers.push(worker.url()));
+      await play();
+      await page.getByRole("button", { name: "Reload the page" }).waitFor();
+      assert.equal(
+        await status.textContent(),
+        "This page has been updated since you opened it. Reload the page to open the US view.",
+      );
+      assert.equal(await page.locator("#us-view > *").count(), 2);
+      assert.equal(await page.evaluate(() => window.taxcmpUs), undefined);
+      assert.deepEqual(workers, []);
+    },
+    /** Where the US view starts. */
+    top: () => page.locator("#us-view").evaluate(panel => panel.getBoundingClientRect().top + scrollY),
     waiting: () => status.filter({ hasText: "Loading the US view…" }).waitFor(),
     /** The US form with its first totals. */
     async usReady() {
@@ -291,13 +320,12 @@ const cases = {
     await usReady();
   },
   async "a tab left open across a new version says to reload"(t) {
-    const { page, toggle, status, again, canadian, usReady, fits } = t;
+    const { page, toggle, status, again, reload, canadian, usReady, fits } = t;
     site.html = html.replaceAll(name, "us-000000000000.js");
     site.answer = gone;
     await page.goto(address + quebec);
     const before = await canadian();
     await toggle.click();
-    const reload = page.getByRole("button", { name: "Reload the page" });
     await reload.waitFor();
     assert.equal(
       await status.textContent(),
@@ -308,11 +336,173 @@ const cases = {
     await fits();
     site.html = html;
     site.answer = ok;
+    // The reload goes on to the US view, and Canada is still there behind it.
     await Promise.all([page.waitForEvent("load"), reload.click()]);
-    assert.deepEqual(await canadian(), before);
-    await toggle.click();
     await usReady();
     assert.equal(site.asked.at(-1), `/tax/${name}`);
+    await toggle.click();
+    assert.deepEqual(await canadian(), before);
+  },
+  async "a script from another build is refused until the page is reloaded"(t) {
+    const { page, toggle, reload, canadian, usReady, refused } = t;
+    for (const [what, build] of Object.entries(mixed)) {
+      site.html = build.html;
+      site.answer = response => response.writeHead(200, { "content-type": "text/javascript" }).end(build.script);
+      await page.goto("about:blank");
+      await page.goto(address + quebec);
+      await canadian();
+      await refused(() => toggle.click());
+      // A switch back and forth asks again, and the answer is still no.
+      await toggle.click();
+      await canadian();
+      await toggle.click();
+      await reload.waitFor();
+      await page.goto("about:blank");
+      await refused(() => page.goto(address + usLink(draft)));
+      site.html = html;
+      site.answer = ok;
+      await Promise.all([page.waitForEvent("load"), reload.click()]);
+      await usReady();
+      assert.equal(await page.inputValue("#us-home"), "US-TX", what);
+    }
+  },
+  async "reloading while the US view loads goes on to it with the saved household"(t) {
+    const { page, toggle, canadian, waiting, usReady } = t;
+    await page.goto(address + usLink(draft));
+    await usReady();
+    await page.fill("#us-wages-1", "82000");
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(() => location.hash.includes("82000"));
+    const saved = await page.evaluate(() => localStorage.getItem("taxcmp-us"));
+    await page.goto("about:blank");
+    await page.goto(address + quebec);
+    const before = await canadian();
+    let release = hold();
+    await toggle.click();
+    await waiting();
+    await page.reload({ waitUntil: "commit" });
+    await waiting();
+    release();
+    await usReady();
+    assert.equal(await page.inputValue("#us-home"), "US-TX");
+    assert.equal(await page.inputValue("#us-wages-1"), "82,000");
+    assert.equal(await page.evaluate(() => localStorage.getItem("taxcmp-us")), saved);
+    await toggle.click();
+    assert.deepEqual(await canadian(), before);
+    // Neither going back to Canada nor opening another link leaves the note behind.
+    await page.reload();
+    assert.deepEqual(await canadian(), before);
+    release = hold();
+    await toggle.click();
+    await waiting();
+    await toggle.click();
+    await canadian();
+    await page.reload();
+    assert.deepEqual(await canadian(), before);
+    await toggle.click();
+    await waiting();
+    await Promise.all([
+      page.waitForEvent("load"),
+      page.evaluate(
+        hash => {
+          location.hash = hash;
+        },
+        quebec.replace("28000", "87123"),
+      ),
+    ]);
+    await canadian();
+    assert.equal(await page.inputValue("#income"), "87,123");
+    release();
+  },
+  async "a switch puts away the link to copy, and the page doesn't jump"(t) {
+    const { page, toggle, again, copy, canadian, waiting, usReady, top } = t;
+    await page.addInitScript(() => {
+      const writeText = () =>
+        new Promise((resolve, reject) => {
+          window.clipboard = { resolve, reject };
+        });
+      Object.defineProperty(navigator, "clipboard", { value: { writeText } });
+    });
+    const shared = () =>
+      page.evaluate(() => [
+        document.getElementById("share-fallback").hidden,
+        document.getElementById("share-status").textContent,
+      ]);
+    const answer = how => page.evaluate(name => window.clipboard[name](), how);
+    const none = [true, ""];
+    await page.goto(address + quebec.replace("28000", "87123"));
+    await canadian();
+    await copy.click();
+    await answer("reject");
+    assert.deepEqual(await shared(), [false, "Select and copy the link"]);
+    assert.match(await page.inputValue("#share-url"), /87123/);
+    site.answer = fail;
+    await toggle.click();
+    assert.deepEqual(await shared(), none);
+    await again.waitFor();
+    const start = await top();
+    const release = hold();
+    await again.click();
+    await waiting();
+    assert.equal(await top(), start);
+    release();
+    await usReady();
+    assert.equal(await top(), start);
+    // The browser answers after the switch, in each direction and after a switch there and back.
+    for (const how of ["reject", "resolve"]) {
+      await copy.click();
+      await toggle.click();
+      await answer(how);
+      assert.deepEqual(await shared(), none);
+      await canadian();
+      await copy.click();
+      await toggle.click();
+      await toggle.click();
+      await answer(how);
+      assert.deepEqual(await shared(), none);
+      await canadian();
+      await toggle.click();
+      await usReady();
+    }
+    await copy.click();
+    await answer("resolve");
+    assert.deepEqual(await shared(), [true, "Link copied"]);
+  },
+  async "nothing the US script does to its Canadian data changes Canada"({ page, toggle, canadian, usReady }) {
+    // Stands between the page and the US script to keep what the page hands over.
+    await page.addInitScript(() => {
+      let open;
+      Object.defineProperty(window, "taxcmpUs", {
+        get: () =>
+          open &&
+          ((panel, shell, link) => {
+            window.shell = shell;
+            return open(panel, shell, link);
+          }),
+        set: value => {
+          open = value;
+        },
+      });
+    });
+    const edited = async () => {
+      await page.fill("#income", "91000");
+      return (await canadian()).text;
+    };
+    await page.goto(address + quebec);
+    await canadian();
+    const expected = await edited();
+    await page.fill("#income", "28000");
+    await canadian();
+    await toggle.click();
+    await usReady();
+    await page.evaluate(() => {
+      const year = window.shell.canadaYear(2024);
+      year.federal.brackets[0][1] = 0;
+      year.provinces.length = 1;
+    });
+    await toggle.click();
+    await canadian();
+    assert.equal(await edited(), expected);
   },
   async "reloading and copying in the US view keep the household"({ page, toggle, canadian, usReady }) {
     await page.goto(address);
@@ -353,13 +543,23 @@ const cases = {
       "#s=1&country=US&year=2025",
       "#s=9&country=US&year=2026",
       "#s=1&country=US&year=2026&draft=%7Bbad",
+      "#s=1&country=US&year=2026&draft=null",
+      "#s=1&country=US&year=2026&draft=%5B%5D",
+      "#s=1&country=US&year=2026&draft=%7B%22year%22%3A2026%7D",
+      "#s=1&country=US&year=2026&draft=%7B%7D&draft=%7B%7D",
+      "#s=1&country=US&year=2026&year=2026",
+      "#s=1&country=US&country=US&year=2026",
+      "#s=1&s=1&country=US&year=2026",
+      `#s=1&country=US&year=2026&draft=${encodeURIComponent(JSON.stringify({ a: "a".repeat(50_000) }))}`,
       // Only the US script can refuse this one.
       usLink({ ...draft, household: { annualTaxableSpending: -1 } }),
     ]) {
       await page.goto("about:blank");
+      site.asked = [];
       await page.goto(address + hash);
       const { address: opened } = await canadian();
       assert.equal(opened, clean, hash);
+      assert.equal(site.asked.length > 0, hash.includes("annualTaxableSpending"), hash);
       assert.equal(await page.inputValue("#home"), "ON");
       assert.equal(await page.inputValue("#income"), "75,000");
     }
@@ -393,6 +593,20 @@ const folderCases = {
     await page.goto(file + usLink(draft));
     await usReady();
     assert.equal(await page.inputValue("#us-home"), "US-TX");
+  },
+  async "a script from another build is refused offline too"({ page, toggle, canadian, refused }, folder) {
+    for (const build of Object.values(mixed)) {
+      writeFileSync(path.join(folder, "index.html"), build.html);
+      writeFileSync(path.join(folder, name), build.script);
+      writeFileSync(path.join(folder, otherName), build.script);
+      const file = pathToFileURL(path.join(folder, "index.html")).href;
+      await page.goto("about:blank");
+      await page.goto(file + quebec);
+      await canadian();
+      await refused(() => toggle.click());
+      await page.goto("about:blank");
+      await refused(() => page.goto(file + usLink(draft)));
+    }
   },
   async "a page moved without its script names the missing file"(
     { page, toggle, status, again, canadian, usReady },

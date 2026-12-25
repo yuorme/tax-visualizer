@@ -6,12 +6,14 @@ import type { openUs } from "../../us/ui/page.ts";
 declare global {
   /** Set by the US script when it runs. */
   var taxcmpUs: typeof openUs | undefined;
+  /** The name that the script was built under, set by its last line. */
+  var taxcmpUsFile: string | undefined;
 }
 
 export const usYear = script.year;
 export const usFile = script.file;
 
-/** A newer version of the page has replaced this one's script, so only a reload can open the US view. */
+/** The site or folder has another version's script, or this one's is gone, so only a reload can open the US view. */
 export class ReplacedError extends Error {}
 
 let loading: Promise<typeof openUs> | undefined;
@@ -36,9 +38,14 @@ async function load() {
       element.src = usFile;
       document.head.append(element);
     });
-  if (globalThis.taxcmpUs) return globalThis.taxcmpUs;
+  const openUs = globalThis.taxcmpUs;
+  if (openUs && globalThis.taxcmpUsFile === usFile) return openUs;
+  // Another build's script would give its own numbers under this page.
+  globalThis.taxcmpUs = undefined;
   element.remove();
-  throw (await replaced()) ? new ReplacedError("The US script was replaced") : new Error("The US script didn't load");
+  throw openUs || (await replaced())
+    ? new ReplacedError("The US script was replaced")
+    : new Error("The US script didn't load");
 }
 
 /** Script elements don't say why they failed. A server that no longer has the file has a newer page. */

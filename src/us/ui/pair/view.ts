@@ -168,7 +168,7 @@ export function pairView(root: HTMLElement, landed: () => Promise<void>) {
       outside(profile.reasons);
       return;
     }
-    const year = shell().years[profile.scenario.year];
+    const year = shell().canadaYear(profile.scenario.year);
     if (!year) {
       result.textContent = `No ${profile.scenario.year} Canadian data is installed.`;
       return;

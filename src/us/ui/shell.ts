@@ -2,7 +2,8 @@ import type { years } from "../../canada/browser.ts";
 
 /** What the US script borrows from index.html: Canada's data, which is large, and code that must run only once. */
 export interface Shell {
-  years: typeof years;
+  /** A copy of a year's data, if that year is installed. */
+  canadaYear: (year: number) => (typeof years)[number] | undefined;
   hideTip: () => void;
   updateAddress: (hash: string) => void;
 }

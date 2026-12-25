@@ -705,10 +705,17 @@ function save() {
 $("copy-link").addEventListener("click", async () => {
   const url = shareUrl();
   const note = countries.shareNote;
+  const { visit } = countries;
+  let copied = true;
   try {
     await navigator.clipboard.writeText(url);
-    $("share-status").textContent = `Link copied${note}`;
   } catch {
+    copied = false;
+  }
+  // The browser may answer after a switch to the other country.
+  if (visit !== countries.visit) return;
+  if (copied) $("share-status").textContent = `Link copied${note}`;
+  else {
     $("share-fallback").hidden = false;
     const input = $<HTMLInputElement>("share-url");
     input.value = url;

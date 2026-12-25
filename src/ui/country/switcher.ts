@@ -16,13 +16,21 @@ export function updateAddress(hash: string) {
     history.replaceState(null, "", hash);
     lastWrittenHash = location.hash;
   } catch {}
+  clearShare();
+}
+
+function clearShare() {
   $("share-status").textContent = "";
   $("share-fallback").hidden = true;
 }
 
+/** The US script gets its own copy, so nothing it does can change a Canadian result. */
+const canadaYear = (year: number) => structuredClone(years[year]);
+
 /** `usLink` is the fragment of the US link that was opened. Only the US script can tell whether its household is valid. */
 export function countrySwitcher(usLink: string | null) {
-  let showingUs = usLink !== null;
+  // The page was reloaded while the US view was still on its way: see show().
+  let showingUs = usLink !== null || history.state === "US";
   let page: UsPage | undefined;
   /** Counts the switches, so that a script that arrives late can't change what is on screen. */
   let visit = 0;
@@ -31,6 +39,9 @@ export function countrySwitcher(usLink: string | null) {
   return {
     get showingUs() {
       return showingUs;
+    },
+    get visit() {
+      return visit;
     },
     shareHash: () => (showingUs && page ? page.shareHash() : null),
     /** Copying shares the last finished household, so say when something else is on the page. */
@@ -46,7 +57,13 @@ export function countrySwitcher(usLink: string | null) {
       const canadianName = name.textContent;
       function show() {
         hideTip();
+        // A link from the other view, and what was said about it.
+        clearShare();
         visit++;
+        // Until the US view opens, the address still has the Canadian link. Note where a reload should go.
+        try {
+          history.replaceState(showingUs && !page ? "US" : null, "");
+        } catch {}
         $("canada-view").style.display = showingUs ? "none" : "";
         $("skip-salary").hidden = showingUs;
         year.hidden = showingUs;
@@ -88,7 +105,7 @@ export function countrySwitcher(usLink: string | null) {
           return;
         }
         if (mine !== visit) return;
-        const opened = openUs(panel, { years, hideTip, updateAddress }, usLink);
+        const opened = openUs(panel, { canadaYear, hideTip, updateAddress }, usLink);
         if (!opened.linkRead && !shownCanada) {
           // As with any link that can't be read, open the clean Canadian defaults. The new fragment reloads the page.
           location.replace("#s=1");

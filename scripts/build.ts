@@ -51,6 +51,9 @@ async function bundle(entry: string, plugins: esbuild.Plugin[] = []) {
 }
 type Bundle = Awaited<ReturnType<typeof bundle>>;
 
+/** What index.html and the worker inside it must do without. */
+const US_OR_LIBRARY = /^src\/us\/|^node_modules\//;
+
 function virtualModules(namespace: string, modules: Map<string, string>): esbuild.Plugin {
   return {
     name: "country-modules",
@@ -71,6 +74,7 @@ export async function countryModules(country: CountryBuild) {
   const data = new Map(Object.entries(country.modules).map(([name, expression]) => [prefix + name, expression]));
   // Workers are separate bundles, so a country can import its own data there if needed.
   const worker = await bundle(country.workerEntry, [virtualModules(country.id, data)]);
+  assertApart(`The ${country.id} worker`, worker, US_OR_LIBRARY);
   data.set(`${prefix}worker`, JSON.stringify(worker.text));
   return virtualModules(country.id, data);
 }
@@ -109,23 +113,24 @@ export async function buildUsScript(us = loadUsYear(taxYearSchema.value)) {
   ]);
   // index.html has Canada's data, and a second copy of its page code would handle every event twice.
   assertApart("The US script", js, /^canada:|^src\/canada\/browser\.ts|^src\/ui\/(app|chart|tooltips)\.ts/);
-  const text = `function taxcmpUsScript(){${js.text}}\ntaxcmpUsScript();\n`;
-  // The name follows the contents, so a page can only run the script that it was built with.
-  const file = `us-${createHash("sha256").update(text).digest("hex").slice(0, 12)}.js`;
-  return { file, text, year: us.year, sources: js.sources };
+  const code = `function taxcmpUsScript(){${js.text}}\ntaxcmpUsScript();\n`;
+  // The name follows the contents, and the script carries it too, so a page only runs the script it was built with.
+  const file = `us-${createHash("sha256").update(code).digest("hex").slice(0, 12)}.js`;
+  return { file, text: `${code}var taxcmpUsFile="${file}";\n`, year: us.year, sources: js.sources };
 }
 
 export async function buildPage(us: Awaited<ReturnType<typeof buildUsScript>>) {
   const canada = loadCanadaBuild();
   const script = new Map([["virtual:us/script", JSON.stringify({ file: us.file, year: us.year })]]);
   const js = await bundle("src/ui/app.ts", [await countryModules(canada), virtualModules("us", script)]);
-  assertApart("index.html", js, /^src\/us\/|^node_modules\//);
+  assertApart("index.html", js, US_OR_LIBRARY);
   const sourceCss = fs.readFileSync(path.join(root, "src/ui/styles.css"), "utf8");
   const css = watch ? sourceCss : (await esbuild.transform(sourceCss, { loader: "css", minify: true })).code;
   const html = fs
     .readFileSync(path.join(root, "src/ui/index.html"), "utf8")
     .replace("{{YEAR}}", String(canada.latestYear))
     .replace("{{US_SCRIPT}}", us.file)
+    .replace("{{US_YEAR}}", String(us.year))
     .replace("/*{{CSS}}*/", () => css)
     .replace("/*{{JS}}*/", () => js.text.replaceAll("</script", "<\\/script"));
   return { html, sources: js.sources };
