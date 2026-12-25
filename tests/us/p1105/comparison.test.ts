@@ -554,23 +554,11 @@ test("launch comparison gaps match the published and withheld lists exactly", ()
       assert.equal(status[state].status, "published", state);
       record(state, cases, inputs, 1108);
     }
-  // Both states publish with the same four unanswered senior comparison bills (#696). In Oregon the bill also
-  // decides whether the working couple's taxable income passes Portland's $40,000 limit (#1203).
-  assert.equal(status["US-OR"].status, "published");
-  record(
-    "US-OR",
-    seniorOwners.filter(id => id !== "mfj-senior-working/owner"),
-    ["annualPropertyBill"],
-    696,
-  );
-  record(
-    "US-OR",
-    ["mfj-senior-working/owner"],
-    ["annualPropertyBill", "city-income: Unavailable until the income tax return is complete."],
-    696,
-  );
-  assert.equal(status["US-OH"].status, "published");
-  record("US-OH", seniorOwners, ["annualPropertyBill"], 696);
+  // Both states publish with the same four unanswered senior comparison bills (#696).
+  for (const state of ["US-OR", "US-OH"] as const) {
+    assert.equal(status[state].status, "published");
+    record(state, seniorOwners, ["annualPropertyBill"], 696);
+  }
   for (const { state, cases, path, issue } of withheld) {
     assert.equal(status[state].status, "withheld", state);
     record(state, cases, [path], issue);

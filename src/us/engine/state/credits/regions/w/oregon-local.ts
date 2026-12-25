@@ -1,19 +1,17 @@
 import type { FilingUnit } from "../../../../../contracts/household.ts";
 import type {
-  JurisdictionInputs,
+  SharedHouseholdQuantities,
   StateIncomeTax,
   StateTaxBase,
   TaxLine,
   WorkerWageBases,
 } from "../../../../../contracts/stages.ts";
-import type { Covered, Evidence } from "../../../../../contracts/values.ts";
+import type { Evidence, ResolvedInput } from "../../../../../contracts/values.ts";
 import type { FederalData, JurisdictionData } from "../../../../../data/schema.ts";
 import { type Fields, program } from "../../../../federal/parameters.ts";
-import type { ScoredElection } from "../../../../household/elections.ts";
-import { decimalProduct, decimalSum } from "../../../../wage-arithmetic.ts";
+import { decimalProduct, decimalSum, totalIncomeWages } from "../../../../wage-arithmetic.ts";
 import { calculateFederalSubtraction } from "../../../federal-deduction/index.ts";
 import { roundShare } from "../../../federal-deduction/rounding.ts";
-import { openWestPensions, westGrossBill } from "../../../west/bounds.ts";
 import { amount, CoverageError, group, number, rows } from "../../shared.ts";
 import type { CreditInput } from "../../types.ts";
 
@@ -148,146 +146,75 @@ export function oregonEugeneCityTax(
   return { amount: result.amount, evidence: [population.stateTotal.evidence, ...result.evidence] };
 }
 
-/** Dollars of Oregon taxable income. The federal tax table's steps move it by less, so a comparison farther than
- * this from the limit cannot change between two priced bills with the same elections. */
-const tableSteps = 50;
-
-/** Oregon's default city line while its income tax return is incomplete. Eugene's payroll tax needs only wages.
- * Portland's Arts Tax turns on one comparison with Oregon taxable income, so reprice the return with every answer
- * the open questions still allow and keep the line only when all of them give the same tax. The open questions
- * come from the inputs: the reported gaps stop at the first question that matters. */
-export function oregonIncompleteCityTax({
-  data,
-  federalData,
-  filingUnit,
-  workers,
-  inputs,
-  price,
-}: {
-  data: JurisdictionData;
-  federalData: FederalData;
-  filingUnit: FilingUnit;
-  workers: readonly WorkerWageBases[];
-  inputs: JurisdictionInputs;
-  price: (candidate: JurisdictionInputs, unit: FilingUnit) => Covered<ScoredElection>;
-}): TaxLine | undefined {
-  const cityInput = inputs.cityEffectivePercentOfGross;
-  if (cityInput.status !== "available" || cityInput.origin !== "Default") return;
-  const rule = oregonBaseRule(data);
+/** Oregon's default city line while its income tax return is unfinished. Eugene's payroll tax needs only wages, so
+ * `line` already holds it. Portland's Arts Tax is added only when Oregon taxable income stays above the limit at its
+ * lowest possible value. The property tax bill, relief, medical shares and pension type can only lower that income by
+ * the amounts taken off here, so no answer lowers what is shown (p1203-or.md). */
+export function oregonUnfinishedCityLine(
+  line: TaxLine,
+  context: {
+    data: JurisdictionData;
+    federalData: FederalData;
+    filingUnit: FilingUnit;
+    quantities: SharedHouseholdQuantities;
+  },
+): TaxLine {
+  const { data, federalData, filingUnit, quantities } = context;
+  const { workers, annualMortgageInterest, annualCharitableGifts, annualUnreimbursedMedical } = quantities;
   const population = data.localIncome.status === "available" ? data.localIncome.population : undefined;
-  if (!rule?.params["or-resident-city-v1"] || population?.stateTotal.status !== "available") return;
-  const { value: total, evidence: totalEvidence } = population.stateTotal;
-  if (total <= 0) return;
+  const params = oregonBaseRule(data)?.params["or-resident-city-v1"];
+  if (line.amount === undefined || workers.status === "incomplete" || !params) return line;
+  if (population?.stateTotal.status !== "available") return line;
 
-  const city = group(rule.params["or-resident-city-v1"], "or-resident-city-v1");
+  const city = group(params, "or-resident-city-v1");
+  const total = population.stateTotal.value;
   const portlandShare = levyResidents(population, "portland-arts") / total;
   const eugeneShare = levyResidents(population, "eugene-employee") / total;
-  const eugene = eugenePayroll(city, workers, eugeneShare);
-  const line = (value: number): TaxLine => ({
-    kind: "tax",
-    category: "local-income",
-    id: "city-income",
-    jurisdiction: data.jurisdiction,
-    amount: value,
-    status: "estimated",
-    ...cityEstimateMetadata(city, totalEvidence, portlandShare, eugeneShare, eugene.evidence),
-    householdLocal: true,
-  });
   const minimumAge = number(city, "portland-arts-minimum-age", "years");
-  if (!workers.some(w => w.grossAnnualWages > 0)) return line(0);
-  if (!filingUnit.adults.some(a => a.age >= minimumAge)) return line(eugene.amount);
-
+  const portland =
+    portlandShare *
+    decimalProduct(
+      filingUnit.adults.filter(a => a.age >= minimumAge).length,
+      number(city, "portland-arts-per-adult", "USD/year"),
+    );
   const limit = portlandLimit(city, filingUnit.filingStatus === "single" ? "single" : "joint", filingUnit);
-  const saltCap = number(
-    group(
-      program(federalData, "incomeTax", "us-federal-itemized-deductions-v1", filingUnit.filingStatus).params.salt,
-      "salt",
-    ),
-    "maximum-deduction",
-    "USD/year",
-  );
-  const fullSubtraction = federalSubtractionMaximum(data);
-  const { adults } = filingUnit;
-  const undecided = inputs.westLaunchClaims ? [] : adults.filter(a => a.orSevereDisability === undefined);
-  const { pension, service } = openWestPensions(data.jurisdiction, adults, inputs);
-  const claims: JurisdictionInputs[] = [];
-  for (const westRetirementBound of ["minimum", "maximum"] as const)
-    for (const pensionFullyExempt of pension ? [undefined, true as const] : [undefined])
-      for (const orPensionCase of pension || service
-        ? [undefined, "younger-only" as const, "credit-limit" as const]
-        : [undefined])
-        claims.push({
-          ...inputs,
-          westPricing: true,
-          propertyReliefAlreadyIncluded: true,
-          westRetirementBound,
-          ...(pension && { ordinaryPrivatePension: true }),
-          ...(pensionFullyExempt && { pensionFullyExempt }),
-          ...(orPensionCase && { orPensionCase }),
-        });
+  // Portland's estimate counts wages alone, so they are also the most this income can be.
+  const wages = Math.round(totalIncomeWages(workers.value));
+  const possible = portland > 0 && wages > limit;
 
-  let agreed: number | undefined;
-  for (let disabled = 0; disabled <= undecided.length; disabled++) {
-    const certified = new Set(undecided.slice(0, disabled));
-    const unit = {
-      ...filingUnit,
-      adults: adults.map(a => (undecided.includes(a) ? { ...a, orSevereDisability: certified.has(a) } : a)),
-    };
-    // A bill still to be reduced by relief can end anywhere from zero to the entered amount. Schedule A and OR-A
-    // stop counting property tax at the SALT cap, so no larger bill can change either return.
-    const owner = inputs.annualOwnerTax;
-    const gross = westGrossBill(data, unit, inputs)?.value;
-    const highest = owner.status === "missing" ? saltCap : gross === undefined ? undefined : Math.min(gross, saltCap);
-    for (const claim of claims) {
-      const priced = new Map<number | undefined, ReturnType<typeof cityOutcome>>();
-      const at = (bill: number | undefined) => {
-        const known = priced.get(bill);
-        if (known) return known;
-        const annualOwnerTax =
-          bill === undefined
-            ? owner
-            : ({
-                status: "available",
-                value: bill,
-                unit: "USD/year",
-                origin: "User-entered",
-                estimated: false,
-              } as const);
-        const outcome = cityOutcome(price({ ...claim, annualOwnerTax }, unit));
-        priced.set(bill, outcome);
-        return outcome;
-      };
-      const agrees = (bill: number | undefined) => {
-        const amount = at(bill)?.amount;
-        agreed ??= amount;
-        return amount !== undefined && amount === agreed;
-      };
-      // A higher bill only raises deductions and lowers the federal tax Oregon subtracts, so between two bills
-      // taxable income stays within the range their extremes allow. If the winning elections differ, another
-      // may win in between with any federal tax up to Oregon's full subtraction.
-      const settled = (low: number, high: number): boolean => {
-        const a = at(low);
-        const b = at(high);
-        if (!a || !b || !agrees(low) || !agrees(high)) return false;
-        if (high - low <= 1) return true;
-        const same = a.elections === b.elections;
-        if (same && a.income === b.income && a.deduction === b.deduction && a.federalTax === b.federalTax) return true;
-        const least =
-          Math.min(a.income, b.income) -
-          Math.max(a.deduction, b.deduction) -
-          (same ? Math.max(a.federalTax, b.federalTax) : fullSubtraction);
-        const most =
-          Math.max(a.income, b.income) -
-          Math.min(a.deduction, b.deduction) -
-          (same ? Math.min(a.federalTax, b.federalTax) : 0);
-        if (least > limit + tableSteps || most < limit - tableSteps) return true;
-        const middle = Math.floor((low + high) / 2);
-        return settled(low, middle) && settled(middle, high);
-      };
-      if (highest === undefined ? !agrees(undefined) : !settled(0, highest)) return;
-    }
-  }
-  return agreed === undefined ? undefined : line(agreed);
+  // Property and local income taxes share the SALT cap on both returns, and every standard deduction is below it.
+  const { salt } = program(
+    federalData,
+    "incomeTax",
+    "us-federal-itemized-deductions-v1",
+    filingUnit.filingStatus,
+  ).params;
+  // An amount we don't know could be any size, so it rules the tax out here.
+  const most = (input: ResolvedInput) =>
+    input.status === "available" ? Math.ceil(input.value) : Number.POSITIVE_INFINITY;
+  // Medical costs can lower income twice: on Schedule OR-A and in the subtraction for older adults.
+  const medical = [
+    most(annualUnreimbursedMedical),
+    ...workers.value.map(w => (w.healthPremiumTreatment === "after-tax" ? most(w.healthPremium) : 0)),
+    ...filingUnit.adults.map(a => Math.ceil(a.orMedical ?? 0)),
+  ].reduce((sum, cost) => sum + 2 * cost, 0);
+  const lowest =
+    wages -
+    number(group(salt, "salt"), "maximum-deduction", "USD/year") -
+    most(annualMortgageInterest) -
+    most(annualCharitableGifts) -
+    medical -
+    federalSubtractionMaximum(data);
+  const owed = possible && !filingUnit.excessBenefitRepayment && lowest > limit;
+  const estimate = cityEstimateMetadata(city, population.stateTotal.evidence, portlandShare, eugeneShare, []);
+  const pending =
+    possible && !owed ? " Portland’s Arts Tax isn’t included yet. We add it once the open questions are answered." : "";
+  return {
+    ...line,
+    amount: owed ? decimalSum(portland, line.amount) : line.amount,
+    assumption: `${estimate.assumption}${pending}`,
+    evidence: [...line.evidence, ...estimate.evidence],
+  };
 }
 
 function federalSubtractionMaximum(data: JurisdictionData) {
@@ -295,19 +222,6 @@ function federalSubtractionMaximum(data: JurisdictionData) {
   const rule = set.status === "available" && set.programs.find(p => p.program === "or-federal-income-tax-subtraction");
   if (!rule) throw new CoverageError("incomeTax.federalSubtraction", "Missing Oregon federal tax subtraction");
   return number(rule.params, "maximum", "USD/year");
-}
-
-function cityOutcome(result: Covered<ScoredElection>) {
-  if (result.status === "incomplete") return;
-  const { elections, stateReturn, stateTaxes } = result.value;
-  const [base] = stateReturn.bases;
-  return {
-    amount: stateTaxes[0].returnLines.cityIncomeTax,
-    elections: `${elections.federal}/${elections.state}`,
-    income: base.adjustedGrossIncome - taxablePensions(base),
-    deduction: base.deduction,
-    federalTax: base.federalTaxSubtraction,
-  };
 }
 
 /** Metro SHS, Multnomah County Preschool for All, Portland Arts Education Tax, and Eugene Community Safety

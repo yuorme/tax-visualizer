@@ -334,10 +334,11 @@
     {
       "id": "single-100k-blank-bill",
       "status": "single",
+      "ages": [68],
       "wages": [100000],
-      "blankBill": true,
       "city": 25.820791,
       "subtotal": 8394.540791,
+      "note": false,
       "answers": [
         { "bill": 0, "city": 25.820791, "total": 27172.540791 },
         { "bill": 100000, "city": 25.820791, "total": 119269.540791 }
@@ -346,14 +347,35 @@
     {
       "id": "joint-55k-blank-relief-and-disability",
       "status": "married-filing-jointly",
+      "ages": [68, 68],
       "wages": [55000, 0],
+      "bill": 15000,
+      "relief": false,
       "blankDisability": true,
-      "billBeforeRelief": 15000,
-      "city": null,
-      "subtotal": 19611.22,
+      "city": 10.114587,
+      "subtotal": 19621.334587,
+      "note": true,
       "answers": [
         { "bill": 0, "city": 24.975853, "total": 8287.195853 },
         { "bill": 15000, "city": 10.114587, "total": 22643.334587 }
+      ]
+    },
+    {
+      "id": "joint-55k-blank-medical-and-disability",
+      "status": "married-filing-jointly",
+      "ages": [70, 67],
+      "wages": [55000, 0],
+      "bill": 13221,
+      "relief": true,
+      "medical": 1000,
+      "blankDisability": true,
+      "city": 10.114587,
+      "subtotal": 17842.334587,
+      "note": true,
+      "answers": [
+        { "bill": 13221, "shares": [1000, 0], "disabled": false, "city": 24.975853, "total": 20946.195853 },
+        { "bill": 13221, "shares": [500, 500], "disabled": false, "city": 24.975853, "total": 20946.195853 },
+        { "bill": 13221, "shares": [0, 1000], "disabled": true, "city": 24.975853, "total": 20683.195853 }
       ]
     }
   ],

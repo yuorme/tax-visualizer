@@ -30,7 +30,7 @@ import {
 } from "./household/senior-property.ts";
 import { calculateEmployeePayroll } from "./payroll/index.ts";
 import { lakeGap, pensionGap, unknownIndianaPension } from "./state/base/regions/mw/indiana.ts";
-import { oregonIncompleteCityTax } from "./state/credits/regions/w/oregon-local.ts";
+import { oregonUnfinishedCityLine } from "./state/credits/regions/w/oregon-local.ts";
 import { type KansasClaim, ksClaimSchema } from "./state/ks/homestead.ts";
 import { kansasPaymentGap } from "./state/ks/refunds.ts";
 import { ohioHistoryNote } from "./state/mi-oh-claims.ts";
@@ -354,7 +354,6 @@ function calculateBar(
   const workers = quantities.workers;
   const stateEvidence = programEvidence([...Object.values(data.incomeTax), data.housingCredits]);
   let incomeTax: Covered<ScoredElection>;
-  let orCity: TaxLine | undefined;
   if (workers.status === "incomplete") {
     incomeTax =
       householdCoverage.status === "incomplete"
@@ -372,47 +371,53 @@ function calculateBar(
     // PTC is a separate prior-year payment. Check the current return for an independent DAC gap as well.
     const ptcOnly = incomeGaps.length === 1 && incomeGaps[0].path === "coPropertyRentHeat";
     const electionInputs = jurisdiction === "US-PA" ? withPaWorkers(inputs, workers.value) : inputs;
-    const runElection = (jurisdictionInputs: JurisdictionInputs, variant = scenario) => {
-      const trial =
-        jurisdiction === "US-PA" &&
-        (jurisdictionInputs.northeastPensionBound || jurisdictionInputs.paExcludeLocalPension);
-      const ledger = trial
-        ? calculateDefaultTaxes({
-            scenario: variant,
-            quantities,
-            inputs: jurisdictionInputs,
-            federal: federalData,
-            data,
-          })
-        : lines;
-      const payments = trial ? ledger.filter(line => line.category === "local-income") : local;
-      const petition = ledger.find(line => line.id === "pa-philadelphia-wage-refund");
-      if (trial) {
-        const missing = [...payments, petition].find(line => line?.status === "missing");
-        if (missing?.status === "missing")
-          return { status: "incomplete" as const, gaps: [{ path: missing.id, reason: missing.reason }] };
-      }
-      const election = selectElection({
-        scenario: variant,
-        workers:
-          jurisdiction === "US-NE" ? neMedicalWorkers(scenario, workers.value, jurisdictionInputs) : workers.value,
-        quantities,
-        jurisdictionInputs,
-        data,
-        federalData,
-        eligibleGeneralSalesTax,
-        localIncomeTax: decimalSum(...payments.map(line => line.amount ?? 0)),
-        paymentEvidence: [...stateEvidence, ...payments.flatMap(l => (l.status === "missing" ? [] : l.evidence))],
-      });
-      // The petition changes the signed comparison, never the gross Schedule A payment.
-      if (!petition?.amount || election.status === "incomplete") return election;
-      return {
-        status: "complete" as const,
-        value: { ...election.value, score: decimalSum(election.value.score, petition.amount) },
-      };
-    };
     const price = (candidate: JurisdictionInputs, observe?: (total: number) => void) =>
-      priceSeniorElection(scenario, data, candidate, federalData, runElection, observe);
+      priceSeniorElection(
+        scenario,
+        data,
+        candidate,
+        federalData,
+        (jurisdictionInputs, variant = scenario) => {
+          const trial =
+            jurisdiction === "US-PA" &&
+            (jurisdictionInputs.northeastPensionBound || jurisdictionInputs.paExcludeLocalPension);
+          const ledger = trial
+            ? calculateDefaultTaxes({
+                scenario: variant,
+                quantities,
+                inputs: jurisdictionInputs,
+                federal: federalData,
+                data,
+              })
+            : lines;
+          const payments = trial ? ledger.filter(line => line.category === "local-income") : local;
+          const petition = ledger.find(line => line.id === "pa-philadelphia-wage-refund");
+          if (trial) {
+            const missing = [...payments, petition].find(line => line?.status === "missing");
+            if (missing?.status === "missing")
+              return { status: "incomplete", gaps: [{ path: missing.id, reason: missing.reason }] };
+          }
+          const election = selectElection({
+            scenario: variant,
+            workers:
+              jurisdiction === "US-NE" ? neMedicalWorkers(scenario, workers.value, jurisdictionInputs) : workers.value,
+            quantities,
+            jurisdictionInputs,
+            data,
+            federalData,
+            eligibleGeneralSalesTax,
+            localIncomeTax: decimalSum(...payments.map(line => line.amount ?? 0)),
+            paymentEvidence: [...stateEvidence, ...payments.flatMap(l => (l.status === "missing" ? [] : l.evidence))],
+          });
+          // The petition changes the signed comparison, never the gross Schedule A payment.
+          if (!petition?.amount || election.status === "incomplete") return election;
+          return {
+            status: "complete",
+            value: { ...election.value, score: decimalSum(election.value.score, petition.amount) },
+          };
+        },
+        observe,
+      );
     incomeTax = incomeGaps.length && !ptcOnly ? { status: "incomplete", gaps: incomeGaps } : price(electionInputs);
     const nm =
       jurisdiction === "US-NM" &&
@@ -441,19 +446,6 @@ function calculateBar(
         status: "incomplete",
         gaps: [...incomeGaps, ...(incomeTax.status === "incomplete" ? incomeTax.gaps : [])],
       };
-    if (jurisdiction === "US-OR" && incomeTax.status === "incomplete") {
-      const known = covered(() =>
-        oregonIncompleteCityTax({
-          data,
-          federalData,
-          filingUnit,
-          workers: workers.value,
-          inputs,
-          price: (candidate, unit) => runElection(candidate, { ...scenario, filingUnit: unit }),
-        }),
-      );
-      if (known.status === "complete") orCity = known.value;
-    }
   }
   if (incomeTax.status === "complete") {
     const best = incomeTax.value;
@@ -540,11 +532,11 @@ function calculateBar(
     for (const [index, line] of lines.entries()) {
       const { id } = line;
       if (line.independentOfReturn) continue;
-      if (line.householdLocal || ((id === "county-income" || id === "city-income") && inputs.localAssumptions?.[id])) {
-        if (orCity && id === "city-income") {
-          lines[index] = orCity;
-          continue;
-        }
+      if (jurisdiction === "US-OR" && id === "city-income" && line.householdLocal && line.amount !== undefined) {
+        lines[index] = oregonUnfinishedCityLine(line, { data, federalData, filingUnit, quantities });
+        continue;
+      }
+      if (line.householdLocal || ((id === "county-income" || id === "city-income") && inputs.localAssumptions?.[id]))
         lines[index] = {
           kind: "tax",
           category: "local-income",
@@ -554,7 +546,6 @@ function calculateBar(
           status: "missing",
           reason: "Unavailable until the income tax return is complete.",
         };
-      }
     }
     // A failed Wisconsin assessment comparison leaves the entered gross bill
     // available to Home, but its net charge is unknown for the ledger.
