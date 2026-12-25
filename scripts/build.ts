@@ -1,8 +1,10 @@
-// Builds dist/index.html: one self-contained page with the stylesheet, the app and every year of validated data
-// inlined. It works from a file, on GitHub Pages, or as a published artifact.
+// Builds dist/: index.html is the page with Canada's app and data inlined, and us-<hash>.js is the US form, calculator
+// and data, which the page loads when the US view opens. Both work from a folder, on GitHub Pages, or as a published
+// artifact.
 //   npm run build            one build
 //   npm run dev              rebuild on every change to src/ or data/
 
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
@@ -14,12 +16,13 @@ import { loadFx } from "../src/us/engine/pair/load.ts";
 import { withheldJurisdictions } from "../src/us/publication/load.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
-const out = path.join(root, "dist/index.html");
+const dist = path.join(root, "dist");
 const watch = process.argv.includes("--watch");
 
 export interface CountryBuild {
   id: string;
   latestYear: number;
+  /** Bundled apart and imported as virtual:<id>/worker. */
   workerEntry: string;
   /** Browser-ready JS expressions for validated data, imported as virtual:<id>/<name>. */
   modules: Record<string, string>;
@@ -33,12 +36,20 @@ async function bundle(entry: string, plugins: esbuild.Plugin[] = []) {
     target: "es2020",
     minify: !watch,
     write: false,
+    metafile: true,
+    absWorkingDir: root,
     plugins,
     loader: { ".png": "dataurl" },
     logLevel: "warning",
   });
-  return result.outputFiles[0].text;
+  // Bytes that each source file adds to the bundle.
+  const inputs = Object.entries(Object.values(result.metafile.outputs)[0].inputs);
+  return {
+    text: result.outputFiles[0].text,
+    sources: new Map(inputs.map(([file, { bytesInOutput }]) => [file, bytesInOutput])),
+  };
 }
+type Bundle = Awaited<ReturnType<typeof bundle>>;
 
 function virtualModules(namespace: string, modules: Map<string, string>): esbuild.Plugin {
   return {
@@ -60,52 +71,78 @@ export async function countryModules(country: CountryBuild) {
   const data = new Map(Object.entries(country.modules).map(([name, expression]) => [prefix + name, expression]));
   // Workers are separate bundles, so a country can import its own data there if needed.
   const worker = await bundle(country.workerEntry, [virtualModules(country.id, data)]);
-  data.set(`${prefix}worker`, JSON.stringify(worker));
+  data.set(`${prefix}worker`, JSON.stringify(worker.text));
   return virtualModules(country.id, data);
 }
 
-/** Node-only build inputs, like loadCanadaBuild. */
-export function loadUsBuild(us = loadUsYear(taxYearSchema.value)): CountryBuild {
-  return {
-    id: "us",
-    latestYear: us.year,
-    workerEntry: "src/us/ui/wages/worker.ts",
-    modules: {
-      compressedYear: JSON.stringify(gzipSync(JSON.stringify(us)).toString("base64")),
-      regions: JSON.stringify(regions),
-      // P12: the dated exchange rate for the California–province pair.
-      fx: JSON.stringify(loadFx(us.year)),
-      withheld: JSON.stringify(withheldJurisdictions(us.year)),
+/** Stops the build when a file carries what the other one is for. */
+function assertApart(name: string, { sources }: Bundle, others: RegExp) {
+  const wrong = [...sources].filter(([file, bytes]) => bytes > 0 && others.test(file)).map(([file]) => file);
+  if (wrong.length) throw new Error(`${name} must not include ${wrong.join(", ")}`);
+}
+
+/**
+ * The US script. Its calculator is a worker that runs the same script, so the code that the form and the calculator
+ * share ships once. The script is one named function, because a function can give a worker its own source; a script
+ * file opened from a folder can't be read back in any other way.
+ */
+export async function buildUsScript(us = loadUsYear(taxYearSchema.value)) {
+  const data = new Map([
+    ["virtual:us/compressedYear", JSON.stringify(gzipSync(JSON.stringify(us)).toString("base64"))],
+    ["virtual:us/regions", JSON.stringify(regions)],
+    // P12: the dated exchange rate for the California–province pair.
+    ["virtual:us/fx", JSON.stringify(loadFx(us.year))],
+    ["virtual:us/withheld", JSON.stringify(withheldJurisdictions(us.year))],
+    ["virtual:us/worker", "`(${taxcmpUsScript})()`"],
+  ]);
+  const js = await bundle("src/us/ui/script.ts", [
+    virtualModules("us", data),
+    // The view schema and its Node tests import the loader's map. Expose just that export in the browser.
+    {
+      name: "us-region-map",
+      setup(b) {
+        b.onLoad({ filter: /[/\\]us[/\\]data[/\\]load\.ts$/ }, () => ({
+          contents: 'export { default as regions } from "virtual:us/regions";',
+        }));
+      },
     },
-  };
+  ]);
+  // index.html has Canada's data, and a second copy of its page code would handle every event twice.
+  assertApart("The US script", js, /^canada:|^src\/canada\/browser\.ts|^src\/ui\/(app|chart|tooltips)\.ts/);
+  const text = `function taxcmpUsScript(){${js.text}}\ntaxcmpUsScript();\n`;
+  // The name follows the contents, so a page can only run the script that it was built with.
+  const file = `us-${createHash("sha256").update(text).digest("hex").slice(0, 12)}.js`;
+  return { file, text, year: us.year, sources: js.sources };
+}
+
+export async function buildPage(us: Awaited<ReturnType<typeof buildUsScript>>) {
+  const canada = loadCanadaBuild();
+  const script = new Map([["virtual:us/script", JSON.stringify({ file: us.file, year: us.year })]]);
+  const js = await bundle("src/ui/app.ts", [await countryModules(canada), virtualModules("us", script)]);
+  assertApart("index.html", js, /^src\/us\/|^node_modules\//);
+  const sourceCss = fs.readFileSync(path.join(root, "src/ui/styles.css"), "utf8");
+  const css = watch ? sourceCss : (await esbuild.transform(sourceCss, { loader: "css", minify: true })).code;
+  const html = fs
+    .readFileSync(path.join(root, "src/ui/index.html"), "utf8")
+    .replace("{{YEAR}}", String(canada.latestYear))
+    .replace("{{US_SCRIPT}}", us.file)
+    .replace("/*{{CSS}}*/", () => css)
+    .replace("/*{{JS}}*/", () => js.text.replaceAll("</script", "<\\/script"));
+  return { html, sources: js.sources };
 }
 
 async function build() {
   const t0 = Date.now();
-  const canada = loadCanadaBuild();
-  const countries = [canada, loadUsBuild()];
-  const plugins = await Promise.all(countries.map(countryModules));
-  // The view schema and its Node tests import the loader's map. Expose just that export in the browser.
-  plugins.push({
-    name: "us-region-map",
-    setup(b) {
-      b.onLoad({ filter: /[/\\]us[/\\]data[/\\]load\.ts$/ }, () => ({
-        contents: 'export { default as regions } from "virtual:us/regions";',
-      }));
-    },
-  });
-  const js = (await bundle("src/ui/app.ts", plugins)).replaceAll("</script", "<\\/script");
-  const sourceCss = fs.readFileSync(path.join(root, "src/ui/styles.css"), "utf8");
-  const css = watch ? sourceCss : (await esbuild.transform(sourceCss, { loader: "css", minify: true })).code;
-  const year = String(canada.latestYear);
-  const html = fs
-    .readFileSync(path.join(root, "src/ui/index.html"), "utf8")
-    .replace("{{YEAR}}", year)
-    .replace("/*{{CSS}}*/", () => css)
-    .replace("/*{{JS}}*/", () => js);
-  fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, html);
-  console.log(`dist/index.html  ${(html.length / 1024).toFixed(0)} KB  (${Date.now() - t0} ms)`);
+  const us = await buildUsScript();
+  const { html } = await buildPage(us);
+  fs.mkdirSync(dist, { recursive: true });
+  // The script goes first, so that index.html never names a file that isn't there.
+  fs.writeFileSync(path.join(dist, us.file), us.text);
+  fs.writeFileSync(path.join(dist, "index.html"), html);
+  for (const file of fs.readdirSync(dist))
+    if (/^us-.*\.js$/.test(file) && file !== us.file) fs.rmSync(path.join(dist, file));
+  const kb = (text: string) => `${(Buffer.byteLength(text) / 1024).toFixed(0)} KB`;
+  console.log(`dist/index.html  ${kb(html)}, dist/${us.file}  ${kb(us.text)}  (${Date.now() - t0} ms)`);
 }
 
 if (import.meta.main) await build();

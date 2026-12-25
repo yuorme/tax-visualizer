@@ -1,9 +1,9 @@
 // P12: the California–province card under the US editor. It reads the editor's household, asks the US worker for
 // the P11 pair and shows both native results, the matched difference and the separate health cost.
 import workerSource from "virtual:us/worker";
-import { years } from "../../../canada/browser.ts";
 import { CalculationClient } from "../../../ui/calculation-client.ts";
 import type { UsScenario } from "../../contracts/household.ts";
+import { shell } from "../shell.ts";
 import type { PairAnswer, PairReply, PairRequest } from "./estimate.ts";
 import { type PairCell, type PairModel, pairModel } from "./model.ts";
 import css from "./pair.css" with { type: "text" };
@@ -168,7 +168,7 @@ export function pairView(root: HTMLElement, landed: () => Promise<void>) {
       outside(profile.reasons);
       return;
     }
-    const year = years[profile.scenario.year];
+    const year = shell().years[profile.scenario.year];
     if (!year) {
       result.textContent = `No ${profile.scenario.year} Canadian data is installed.`;
       return;

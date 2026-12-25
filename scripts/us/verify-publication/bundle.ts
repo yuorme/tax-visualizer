@@ -1,80 +1,32 @@
-// Offline page size and the zod copies it carries. The page inlines each country's worker as a string, so a
-// library bundled into both the page and a worker ships twice. Measured with the same entries and options as
-// scripts/build.ts, plus esbuild metafiles; nothing here changes the build.
+// Sizes of the two built files and the zod copies they carry. The US form and calculator are one script, so zod
+// should be in the US script once and in index.html not at all. Uses scripts/build.ts itself; nothing here changes it.
 import fs from "node:fs";
 import path from "node:path";
 import { gzipSync } from "node:zlib";
-import * as esbuild from "esbuild";
-import { loadCanadaBuild } from "../../../src/canada/build.ts";
-import { countryModules, loadUsBuild } from "../../build.ts";
+import { buildPage, buildUsScript } from "../../build.ts";
 
-const root = path.resolve(import.meta.dirname, "../../..");
+const dist = path.resolve(import.meta.dirname, "../../../dist");
 
-export function pageSize(file = path.join(root, "dist/index.html")) {
-  const bytes = fs.readFileSync(file);
-  return { bytes: bytes.length, gzipBytes: gzipSync(bytes).length };
+/** Each file in dist/ that a visitor can download. */
+export function fileSizes() {
+  return fs
+    .readdirSync(dist)
+    .filter(name => /\.(html|js)$/.test(name))
+    .sort()
+    .map(name => {
+      const bytes = fs.readFileSync(path.join(dist, name));
+      return { name, bytes: bytes.length, gzipBytes: gzipSync(bytes).length };
+    });
 }
 
-const zodInput = /(?:^|\/)node_modules\/zod\//;
-function libraryBytes(metafile: esbuild.Metafile, pattern: RegExp) {
-  const output = Object.values(metafile.outputs)[0];
-  let library = 0;
-  for (const [input, { bytesInOutput }] of Object.entries(output.inputs))
-    if (pattern.test(input)) library += bytesInOutput;
-  return { total: output.bytes, library };
-}
-
-const options = {
-  bundle: true,
-  format: "iife",
-  target: "es2020",
-  minify: true,
-  write: false,
-  metafile: true,
-  loader: { ".png": "dataurl" },
-  logLevel: "warning",
-} satisfies esbuild.BuildOptions;
-
-function virtual(namespace: string, modules: Record<string, string>): esbuild.Plugin {
-  return {
-    name: `${namespace}-measure`,
-    setup(b) {
-      b.onResolve({ filter: /^virtual:/ }, ({ path }) =>
-        Object.hasOwn(modules, path) ? { path, namespace } : undefined,
-      );
-      b.onLoad({ filter: /.*/, namespace }, ({ path }) => ({
-        contents: `export default ${modules[path]};`,
-        loader: "js",
-      }));
-    },
-  };
-}
-
-/** Minified bytes of zod in the US worker and in the page script, and each bundle's size. */
+/** Minified bytes of zod in each file's script, and that script's size. */
 export async function zodCopies() {
-  const us = loadUsBuild();
-  const worker = await esbuild.build({
-    ...options,
-    entryPoints: [path.join(root, us.workerEntry)],
-    plugins: [
-      virtual(
-        "us",
-        Object.fromEntries(Object.entries(us.modules).map(([name, value]) => [`virtual:us/${name}`, value])),
-      ),
-    ],
-  });
-  const plugins = await Promise.all([loadCanadaBuild(), us].map(countryModules));
-  plugins.push({
-    name: "us-region-map",
-    setup(b) {
-      b.onLoad({ filter: /[/\\]us[/\\]data[/\\]load\.ts$/ }, () => ({
-        contents: 'export { default as regions } from "virtual:us/regions";',
-      }));
-    },
-  });
-  const page = await esbuild.build({ ...options, entryPoints: [path.join(root, "src/ui/app.ts")], plugins });
-  return {
-    worker: libraryBytes(worker.metafile, zodInput),
-    page: libraryBytes(page.metafile, zodInput),
+  const us = await buildUsScript();
+  const page = await buildPage(us);
+  const measure = (sources: Map<string, number>) => {
+    const total = (files: [string, number][]) => files.reduce((sum, [, bytes]) => sum + bytes, 0);
+    const all = [...sources];
+    return { total: total(all), zod: total(all.filter(([file]) => file.startsWith("node_modules/zod/"))) };
   };
+  return { us: measure(us.sources), page: measure(page.sources) };
 }

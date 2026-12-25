@@ -7,6 +7,7 @@ declare module "virtual:us/withheld" {
   export default jurisdictions;
 }
 declare module "virtual:us/worker" {
+  /** The US script's own source, which calculates when it runs in a worker (see scripts/build.ts). */
   const source: string;
   export default source;
 }

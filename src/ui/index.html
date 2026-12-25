@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Provincial Tax Compare {{YEAR}}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<script>
+  // A US link asks for the US script before the rest of the page arrives. Otherwise the US view button asks for it.
+  (link => {
+    if (link.get("s") !== "1" || link.get("country") !== "US") return;
+    const script = document.createElement("script");
+    script.id = "us-script";
+    script.onload = script.onerror = () => { script.dataset.done = "true"; };
+    script.src = "{{US_SCRIPT}}";
+    document.head.append(script);
+  })(new URLSearchParams(location.hash.slice(1)));
+</script>
 <style>
   /*{{CSS}}*/
 </style>

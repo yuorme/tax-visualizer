@@ -983,6 +983,13 @@ table.cmp .worse {
   text-decoration: none;
   cursor: default;
 }
+/* While the US script loads. As tall as the screen, so that nothing below moves when the form arrives. */
+.us-waiting {
+  min-height: 100vh;
+}
+#us-view:focus {
+  outline: none;
+}
 .linkbtn {
   border: 0;
   background: none;

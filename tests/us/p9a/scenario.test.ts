@@ -2,7 +2,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { loadYear } from "../../../src/data/load.ts";
-import { defaultUsScenario, restoreUsScenario, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
+import {
+  defaultUsScenario,
+  readUsDraft,
+  restoreUsScenario,
+  usScenarioHash,
+} from "../../../src/ui/country/us-scenario.ts";
 import { portfolioAssumptions } from "../../../src/ui/portfolio.ts";
 import { readCountryScenario, readScenario, scenarioDefaults } from "../../../src/ui/scenario-url.ts";
 import { parseScenario } from "../../../src/us/contracts/household.ts";
@@ -15,7 +20,7 @@ const context = {
   portfolioDefaults: portfolioAssumptions([year]),
 };
 const readCanada = (hash: string) => readScenario(hash, context);
-const read = (hash: string) => readCountryScenario(hash, readCanada);
+const read = (hash: string) => readCountryScenario(hash, readCanada, readUsDraft);
 const fallback = { country: "CA", state: scenarioDefaults(context) };
 const household = parseScenario(JSON.parse(readFileSync(new URL("../p3/scenario.json", import.meta.url), "utf8")));
 
