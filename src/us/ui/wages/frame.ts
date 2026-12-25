@@ -97,6 +97,10 @@ export function resultViews(root: HTMLElement, expand: (all: boolean) => void) {
     pane.style.setProperty("--us-offset", `${pinned.offsetTop - 5}px`);
     document.documentElement.style.setProperty("--us-pin", `${height + 22}px`);
   };
+  // A software keyboard can shorten the visual viewport without changing CSS media queries.
+  const fit = () => pane.classList.toggle("us-short", (window.visualViewport?.height ?? innerHeight) <= 460);
+  window.visualViewport?.addEventListener("resize", fit);
+  fit();
   const observer = new ResizeObserver(measure);
   observer.observe(pane);
   observer.observe(pinned);

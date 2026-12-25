@@ -10,6 +10,7 @@ import { type Region, regionSchema } from "../topics/view.ts";
 import { element, money } from "../words.ts";
 import css from "./regions.css" with { type: "text" };
 
+const short = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 0 });
 const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
 export const regionLabel = (region: Region) =>
   region
@@ -111,6 +112,7 @@ export function regionChart(
     }
     const stop = current ?? first;
     if (stop) stop.tabIndex = 0;
+    plot.style.minHeight = "";
     plot.replaceChildren(chart);
     if (focus) stop?.focus({ preventScroll: true });
     status.replaceChildren();
@@ -134,6 +136,7 @@ export function regionChart(
     },
     clear(message: string) {
       if (plot.querySelector('[aria-describedby="tip"]')) shell().hideTip();
+      if (answer && all) plot.style.minHeight = `${plot.offsetHeight}px`;
       answer = undefined;
       plot.replaceChildren();
       status.textContent = message;
@@ -173,13 +176,17 @@ function column(
   button.setAttribute("aria-pressed", String(role === "dest"));
   if (role) button.classList.add(`is-${role}`);
   const track = element("span", undefined, "col-plot");
+  track.setAttribute("aria-hidden", "true");
   const caption = element("span", code, "us-code");
   if (state.canOrder) {
     const total = state.netTax;
     const bar = element("span", undefined, "net-bar");
     bar.style.bottom = pos(Math.min(0, total));
     bar.style.height = `${(100 * Math.abs(total)) / span}%`;
-    const value = element("span", compact.format(total).replace("-", "−"), "cv");
+    const value = element("span", undefined, "cv");
+    value.dataset.amount = compact.format(total).replace("-", "−");
+    const rounded = short.format(total).replace("-", "−");
+    if (rounded.length <= 4) value.dataset.short = rounded;
     value.style.setProperty("--value-position", pos(Math.max(0, total)));
     track.append(bar, value);
     if (assumed) caption.append(element("sup", "*"));

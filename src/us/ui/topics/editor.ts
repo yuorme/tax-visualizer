@@ -110,7 +110,8 @@ export function topicEditor(
   const units = $<HTMLSelectElement>("us-units"),
     destination = $<HTMLSelectElement>("us-destination");
   destination.add(new Option("Choose state", ""));
-  for (const code of jurisdictionSchema.options) destination.add(new Option(jurisdictionNames[code], code));
+  for (const code of jurisdictionSchema.options)
+    destination.add(new Option(code === "US-DC" ? "Washington, DC" : jurisdictionNames[code], code));
 
   let view: TopicView = viewSchema.parse({});
   let tenureDefault = true;
@@ -284,8 +285,8 @@ export function topicEditor(
     card.className = "us-care-person";
     /** Change this card's person. Finishing a box may have moved the card, so find its place only then. */
     function edit(change: (draft: CareDraft, at: number) => void, box?: HTMLElement) {
-      const at = Array.from(card.parentElement?.children ?? []).indexOf(card);
       const draft = currentCareDraft(lastScenario);
+      const at = draft.rows.findIndex(row => row.personId === card.dataset.person);
       if (!draft.rows[at]) return;
       change(draft, at);
       carePending = draft;
@@ -424,7 +425,7 @@ export function topicEditor(
       header.className = "us-care-toolbar";
       const caption = node("div");
       caption.className = "us-label";
-      const title = node("span", "Dependent care claim");
+      const title = node("span", "Other care expenses");
       const origin = node("small");
       origin.className = "us-origin";
       origin.id = "us-topic-dependentCare-origin";
@@ -513,7 +514,7 @@ export function topicEditor(
 
       const actions = node("div");
       actions.className = "us-care-actions";
-      const add = node("button", "Add care person");
+      const add = node("button", "Add a person receiving care");
       add.type = "button";
       add.id = "us-topic-care-add";
       add.className = "linkbtn";
@@ -570,14 +571,16 @@ export function topicEditor(
     }
 
     const list = $("us-care-list");
-    const cards = Array.from(list.children) as ReturnType<typeof createCareCard>[];
+    const slots = Array.from(root.querySelectorAll<HTMLElement>(".us-child-slot"));
+    const cards = Array.from(root.querySelectorAll(".us-care-person")) as ReturnType<typeof createCareCard>[];
     const shown = rows.map(entry => {
       const at = cards.findIndex(card => card.dataset.person === entry.personId);
       return at < 0 ? createCareCard() : cards.splice(at, 1)[0];
     });
     for (const card of cards) card.remove();
     shown.forEach((card, index) => {
-      if (list.children[index] !== card) list.insertBefore(card, list.children[index] ?? null);
+      const parent = slots.find(slot => slot.dataset.person === rows[index].personId) ?? list;
+      if (card.parentElement !== parent) parent.append(card);
       card.show(index + 1, rows[index], carePersonOptions(s.filingUnit, rows[index].personId), incapableTip());
     });
 
@@ -836,7 +839,7 @@ export function topicEditor(
       view.topic = "Dependent care";
       if (!view.advanced.includes(view.topic)) view.advanced.push(view.topic);
       update();
-      const input = container.querySelector<HTMLElement>(`[data-group="${CSS.escape(group)}"] input`);
+      const input = root.querySelector<HTMLElement>(`[data-group="${CSS.escape(group)}"] input`);
       if (input) visit(input);
     },
     render,

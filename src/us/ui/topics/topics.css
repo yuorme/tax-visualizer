@@ -194,3 +194,21 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.us-control .us-child-care {
+  min-height: 40px;
+}
+.us-child-slot:not(:empty) + .us-child-care {
+  display: none;
+}
+.us-child-slot .us-care-person {
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 6px 10px 12px;
+  margin: 10px 0;
+}
+.us-child-slot .us-care-head {
+  margin: 0;
+}
+.us-child-slot .us-care-grid {
+  display: grid;
+}

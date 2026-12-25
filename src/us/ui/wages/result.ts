@@ -52,7 +52,6 @@ function action(label: string, box: HTMLElement) {
   const edit = element("button", label, "linkbtn");
   edit.type = "button";
   edit.onclick = () => {
-    $("us-breakdown-dialog").closest("dialog")?.close();
     visit(box);
   };
   return edit;
@@ -63,7 +62,7 @@ function score(root: HTMLElement, state: StateResult | undefined) {
   if (!state) {
     root.append(element("span", "Choose a state"));
   } else if (state.canOrder) {
-    root.append(element("strong", money(state.netTax)));
+    root.append(element("strong", money(state.netTax), "us-total"));
   } else {
     root.append(element("b", state.status === "withheld" ? "Under review" : "Answers needed"));
   }
@@ -86,7 +85,7 @@ function notes(root: HTMLElement, s: UsScenario, state: StateResult, column: Top
         link.setAttribute("aria-label", `Answer for ${code} · ${label}`);
         row.append(link);
       } else {
-        row.append(element("span", "This form can’t collect that answer yet."));
+        row.append(element("span", "· We can’t take this answer here yet."));
       }
       if (reason && label !== reason && box) {
         const tip = element("button", "i", "info");
@@ -114,25 +113,27 @@ function notes(root: HTMLElement, s: UsScenario, state: StateResult, column: Top
     if (column.wbf?.earners.includes(`earner ${n}`))
       answers.push({
         label: `Earner ${n} work schedule`,
-        control: `orWbfMethod-${n}`,
+        control: `orWbfHours-${n}`,
         effective: "Full time",
         note: column.wbf.detail,
       });
-    if (
-      id === "US-NM" &&
-      column.assumptions.some(a => a.label.startsWith("NM covered") && a.label.includes(`earner ${n}`)) &&
-      s.nmCoveredQuarters?.[adult.id] === undefined
-    )
+    const quarters = column.assumptions.find(
+      a => a.label.startsWith("NM covered") && a.label.includes(`earner ${n}`),
+    )?.input;
+    if (id === "US-NM" && quarters?.status === "available" && s.nmCoveredQuarters?.[adult.id] === undefined)
       answers.push({
         label: `Earner ${n} covered quarters`,
         control: `nmCoveredQuarters-${n}`,
-        effective: "All",
+        effective: String(quarters.value),
         note: "",
       });
   }
   for (const answer of answers) {
     const row = element("li");
-    const label = plain(answer.label).replace(" (USD)", "");
+    const label = plain(answer.label)
+      .replace(" (USD)", "")
+      .replace(/^Earner 1 /, "Your ")
+      .replace(/^Earner 2 /, "Spouse’s ");
     const box = target(answer.control);
     row.append(element("b", `${code} assumed · `), box ? action(label, box) : label, ` — ${answer.effective}`);
     root.append(row);

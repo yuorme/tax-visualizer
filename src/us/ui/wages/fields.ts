@@ -131,7 +131,8 @@ function dependentRow(row: HTMLElement, n: number) {
       .join("");
   row.innerHTML = `<legend>Dependent ${n}</legend>
     ${numberField(`dependent-age-${n}`, "Age at year end", maximumEditorAge)}
-    <button type="button" class="linkbtn us-child-care" data-child="${n}">Care expenses for dependent ${n}</button>
+    <div class="us-child-slot"></div>
+    <button type="button" class="linkbtn us-child-care" data-child="${n}">+ Add care expenses</button>
     <div class="lbl-row">Credit eligibility <button type="button" class="info" aria-label="About dependent credit eligibility"
       data-tip="Check each credit this dependent qualifies for. Age alone does not establish eligibility, so new dependents start with these boxes unchecked.">i</button></div>
     ${checks(creditFacts)}
@@ -165,6 +166,10 @@ export function peopleAskedFor(entries: Entries) {
 export function showPeople({ adults, dependents }: Roster) {
   resizeRows($("us-adults"), adults.length, adultRow);
   resizeRows($("us-dependents"), dependents.length, dependentRow);
+  dependents.forEach((id, i) => {
+    const slot = $("us-dependents").children[i].querySelector<HTMLElement>(".us-child-slot");
+    if (slot) slot.dataset.person = id;
+  });
   resizeRows($("us-ssns"), adults.length, (row, n) => {
     row.innerHTML = `<legend class="sr-only">Social Security</legend>${check(`ssn-${n}`, n === 1 ? "I have an eligible Social Security number" : "My spouse has an eligible Social Security number")}`;
   });

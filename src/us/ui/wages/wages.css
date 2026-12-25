@@ -171,6 +171,7 @@
 }
 #us-unfinished p {
   margin: 0;
+  flex: 1 1 180px;
   max-width: 44rem;
 }
 #us-unfinished button {
@@ -197,19 +198,19 @@ label:has([data-locked]) {
 #us-unfinished button[hidden] {
   display: none;
 }
-body:has(#us-unfinished) {
+body:has(#us-view:not([hidden]) #us-unfinished) {
   padding-bottom: 9rem;
 }
-html:has(#us-unfinished) {
+html:has(#us-view:not([hidden]) #us-unfinished) {
   scroll-padding-bottom: 9rem;
 }
 
 .us-results {
   overflow-wrap: anywhere;
-  padding: clamp(16px, 1.7vw, 26px);
+  padding: clamp(16px, 1.45vw, 26px);
 }
 .us-results .result-tools {
-  margin-bottom: 12px;
+  margin-bottom: 9px;
 }
 #us-year {
   font: 13px var(--font-body);
@@ -219,7 +220,7 @@ html:has(#us-unfinished) {
   font-size: clamp(30px, 3vw, 44px);
 }
 .us-results .benchmarks {
-  margin: 10px 0 12px;
+  margin: 8px 0 10px;
 }
 .us-results .benchmarks > div {
   align-items: center;
@@ -304,7 +305,7 @@ html:has(#us-unfinished) {
   margin: 0 0 6px;
 }
 #us-detail {
-  margin-top: 14px;
+  margin-top: 10px;
 }
 #us-ledger table {
   table-layout: fixed;
@@ -318,7 +319,7 @@ html:has(#us-unfinished) {
 #us-ledger td {
   border-bottom: 1px solid var(--rule);
   text-align: right;
-  padding: clamp(1px, 0.36dvh, 5px) 6px;
+  padding: clamp(1px, calc(1.5dvh - 11.5px), 4px) 6px;
   vertical-align: middle;
   white-space: normal;
 }
@@ -356,6 +357,7 @@ html:has(#us-unfinished) {
     top: calc(-1 * var(--us-offset, 0px));
     padding: 12px 12px 8px;
   }
+  .us-results.us-short,
   .us-results.us-expanded {
     position: static;
   }
@@ -415,7 +417,7 @@ html:has(#us-unfinished) {
   }
 }
 @media (max-width: 859px) and (min-height: 461px) {
-  html:has(#us-view:not([hidden]) .us-results:not(.us-expanded)) {
+  html:has(#us-view:not([hidden]) .us-results:not(.us-expanded, .us-short)) {
     scroll-padding-top: var(--us-pin);
   }
 }
@@ -435,5 +437,84 @@ html:has(#us-unfinished) {
   .us-pay,
   .us-pair {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 860px) and (max-height: 820px) {
+  .us-results {
+    padding: 15px 20px;
+  }
+  .us-results .result-tools {
+    margin-bottom: 6px;
+  }
+  .us-results .benchmarks {
+    margin: 7px 0 9px;
+  }
+  .us-results .benchmarks > div {
+    padding-block: 6px;
+  }
+  .us-results .benchmarks strong {
+    font-size: 32px;
+  }
+  .us-results .chart-heading h2 {
+    font-size: 30px;
+  }
+  #us-detail {
+    margin-top: 6px;
+  }
+  #us-ledger th,
+  #us-ledger td {
+    font-size: 13px;
+  }
+}
+@media (max-width: 520px) {
+  #us-unfinished {
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    gap: 4px 8px;
+    font-size: 13px;
+  }
+  #us-unfinished p {
+    line-height: 1.35;
+  }
+  #us-undo {
+    padding-inline: 12px;
+  }
+  #us-states .benchmarks .prov-select {
+    font-size: 14px;
+  }
+  #us-breakdown {
+    margin-top: 0;
+  }
+}
+.us-control #us-form-error {
+  line-height: 1.35;
+}
+.us-control .us-field:has(#us-form-error) {
+  grid-column: 1 / -1;
+}
+.us-control .us-pay:has(#us-form-error) {
+  row-gap: 4px;
+}
+@media (max-width: 859px) {
+  #us-view .us-control :is(input:not([type="checkbox"]), select) {
+    font-size: 16px;
+  }
+  #us-view .us-pay input[data-money] {
+    font-size: clamp(19px, 7cqi, 27px);
+  }
+  #us-view .us-pay input[type="number"] {
+    font-size: 21px;
+  }
+  #us-view .us-pin select:focus {
+    font-size: 16px;
+  }
+}
+@media (min-width: 860px) {
+  .us-results #us-pair h2 {
+    font-size: 32px;
+  }
+}
+@media (max-width: 430px) {
+  .us-results #us-pair h2 {
+    font-size: 25px;
   }
 }

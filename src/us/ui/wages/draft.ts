@@ -18,7 +18,7 @@ export function startingDraft(): WageDraft {
   scenario.filingUnit.adults[0].grossAnnualWages = 75000;
   return {
     scenario,
-    view: viewSchema.parse({ destination: "US-TX" }),
+    view: viewSchema.parse({ destination: "US-NV" }),
     defaults: ["home", "filing", "wages-1", "age-1", "ssn-1", "count", "tenure"],
   };
 }

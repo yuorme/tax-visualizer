@@ -9,6 +9,7 @@ import { textBoxes } from "../boxes.ts";
 import { editGuard, putAfter } from "../guard.ts";
 import { newPersonId, peopleIn, personGroup, type Roster, removePeople, resizeRoster, rosterOf } from "../people.ts";
 import { regionChart, regionOf } from "../regions/chart.ts";
+import { shell } from "../shell.ts";
 import { careAgeProblem, careDraftFromScenario } from "../topics/care.ts";
 import { topicEditor } from "../topics/editor.ts";
 import type { EstimateRequest, TopicEstimate } from "../topics/estimate.ts";
@@ -42,13 +43,16 @@ export function wageEditor(
   errorMessage.id = "us-form-error";
   errorMessage.setAttribute("role", "alert");
   const home = $<HTMLSelectElement>("us-home");
-  for (const code of jurisdictionSchema.options) home.add(new Option(jurisdictionNames[code], code));
+  for (const code of jurisdictionSchema.options)
+    home.add(new Option(code === "US-DC" ? "Washington, DC" : jurisdictionNames[code], code));
   const results = $("us-estimate");
   const copy = $<HTMLButtonElement>("copy-link");
   const calculator = new CalculationClient<EstimateRequest, TopicEstimate>(workerSource);
   const editor = qs<HTMLElement>(root, ".us-control");
   const boxes = textBoxes(root, [editor, $("us-states")], box => (box.form === form ? () => enter(box) : undefined));
-  const guard = editGuard([editor, $("us-states")], undo, group => topics.showCareAge(group));
+  const guard = editGuard([editor, $("us-states"), qs(root, ".us-results .result-tools")], undo, group =>
+    topics.showCareAge(group),
+  );
   const topics = topicEditor($("us-topics"), boxes, update, guard.sweep, used =>
     newPersonId("care-person", base, { retired: roster.retired, used }),
   );
@@ -63,7 +67,10 @@ export function wageEditor(
       update();
     },
   );
-  resultViews(root, chart.expand);
+  resultViews(root, all => {
+    chart.expand(all);
+    guard.sweep();
+  });
   /** The last accepted household. Only accepting another one changes it. */
   let base: UsScenario;
   /** The home on the page, which a refused household hasn't moved to yet. */
@@ -120,6 +127,7 @@ export function wageEditor(
     Array.from(controls)
       .find(el => controlName(el) === name)
       ?.focus({ preventScroll: true });
+    if (area.id === "us-region-plot" && matchMedia("(pointer: coarse)").matches) shell().hideTip();
   }
   // A chart column's name goes on with its amount, which may have changed.
   const controlName = (el: Element) => (el.getAttribute("aria-label") ?? el.textContent).split(" · ")[0];
@@ -245,12 +253,16 @@ export function wageEditor(
     chart.select(region);
     $("us-year").textContent = `${base.year} · USD`;
     $("us-example").hidden = !(
+      !unfinished &&
       defaults.has("wages-1") &&
+      defaults.has("age-1") &&
+      defaults.has("ssn-1") &&
       base.filingUnit.adults[0].grossAnnualWages === 75000 &&
       base.filingUnit.filingStatus === "single" &&
       !base.filingUnit.dependents.length &&
       base.tenure === "owner" &&
       !Object.keys(base.household).length &&
+      !base.filingUnit.adults[0].annualQualifyingPension &&
       !base.homeOverrides
     );
     boxes.afterEvent(write);
@@ -262,6 +274,7 @@ export function wageEditor(
     const marked = invalid ? [...edited, invalid] : edited;
     const at = invalid ?? edited.at(-1);
     if (at) {
+      if (at.closest("#us-dependents")) $("us-summary-children").textContent = "Check ages";
       const n = [...$("us-adults").children].findIndex(row => row.contains(at));
       if (n >= 0) chooseAdult(n);
       reveal(at);
@@ -269,13 +282,21 @@ export function wageEditor(
     const placeError = () => {
       const closed = at?.isConnected && closedSection(at);
       if (closed) putAfter(closed, errorMessage);
-      else if (at?.isConnected && !(at instanceof HTMLFormElement)) putAfter(at.closest("label") ?? at, errorMessage);
+      else if (at?.isConnected && !(at instanceof HTMLFormElement))
+        putAfter(at.closest(".money, label") ?? at, errorMessage);
       else {
         const parent = at?.isConnected ? at : form;
         if (errorMessage.parentElement !== parent) parent.append(errorMessage);
       }
       return errorMessage;
     };
+    if (
+      invalid?.getClientRects().length &&
+      !invalid.matches(":focus") &&
+      (invalid.getBoundingClientRect().top > innerHeight - 110 || invalid.getBoundingClientRect().bottom < 0)
+    ) {
+      invalid.scrollIntoView({ block: "center" });
+    }
     if (invalid) invalid.setAttribute("aria-describedby", errorMessage.id);
     note(edited[0] ?? invalid, placeError, true, guard.unfinished(marked).find(isHiddenCare));
     // The visitor may have moved on to a control that has just been locked.
@@ -313,7 +334,7 @@ export function wageEditor(
       }
       control = $("us-filing");
     }
-    const legend = (control.closest("fieldset") ?? control).querySelector("legend")?.textContent;
+    const legend = control.closest("fieldset")?.querySelector("legend:not(.sr-only)")?.textContent;
     const label = root.querySelector(`label[for="${CSS.escape(control.id)}"]`) ?? control.closest("label");
     const text = label?.textContent?.replace(/\s*\((?:USD|US mpg)\)/, "").trim();
     const name = [legend, text].filter(Boolean).join(" · ") || "This change";
@@ -324,7 +345,9 @@ export function wageEditor(
     if (!(control instanceof HTMLInputElement || control instanceof HTMLSelectElement)) return;
     const show = (value: string, money: boolean) =>
       money && Number(value) >= 0 && value !== "" ? `$${Number(value).toLocaleString("en-US")}` : value;
-    const money = !!root.querySelector(`label[for="${CSS.escape(control.id)}"]`)?.textContent?.includes("(USD)");
+    const money =
+      control.hasAttribute("data-money") ||
+      !!root.querySelector(`label[for="${CSS.escape(control.id)}"]`)?.textContent?.includes("(USD)");
     let value: string | undefined;
     if (control.form === form) {
       const entry = saved[control.name];
@@ -421,6 +444,10 @@ export function wageEditor(
     for (const [name, { entry, text }] of work.entries) entered.set(name, { entry: entry ?? Number.NaN, text });
     update();
     const box = work.typed && document.getElementById(work.typed.id);
+    if (box) {
+      const index = [...$("us-adults").children].findIndex(row => row.contains(box));
+      if (index >= 0) chooseAdult(index);
+    }
     for (const el of [box, root.querySelector('[aria-invalid="true"]')]) if (el instanceof HTMLElement) reveal(el);
     if (!work.typed || !(box instanceof HTMLInputElement) || box.disabled) return;
     boxes.retype(box, work.typed.text);

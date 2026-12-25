@@ -106,6 +106,9 @@
   margin-top: 4px;
   color: var(--muted);
 }
+#us-region-plot .cv::after {
+  content: attr(data-amount);
+}
 #us-region-plot.us-all .cv {
   display: none;
 }
@@ -121,7 +124,7 @@
 }
 @container comparison (max-width: 520px) {
   #us-region-plot {
-    margin-top: 8px;
+    margin-top: 18px;
     --plot-h: clamp(52px, 8dvh, 94px);
   }
   #us-region-plot.us-all {
@@ -131,7 +134,19 @@
   .us-chart-header {
     margin-bottom: 6px;
   }
-  #us-region-plot .cv {
+  #us-region-plot:not(.us-all) .cv[data-short] {
+    display: block;
+    font-size: 0;
+    bottom: calc(var(--value-position) + 1px);
+    line-height: 1;
+    background: var(--surface);
+  }
+  #us-region-plot .cv::after {
+    content: attr(data-short);
+    font-size: 10px;
+    letter-spacing: -0.04em;
+  }
+  #us-region-plot .cv:not([data-short]) {
     display: none;
   }
   .us-code {
