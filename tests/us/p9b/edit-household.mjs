@@ -204,6 +204,22 @@ async function householdLocalRows(page, open, fits) {
     await page.selectOption("#us-destination", scenario.home);
     await check("#us-comparison", county, city, explanation);
   }
+  // Colorado's row is a fee, and its assumptions appear only in the tooltip.
+  const colorado = { ...kentucky, home: "US-CO" };
+  const coFee = page.locator('#us-estimate [data-line="city-income"]');
+  const coTip = page.locator("#us-estimate").getByRole("button", { name: "Source for city occupational fees" });
+  await open(colorado);
+  assert.equal(await coFee.textContent(), "$9 · Default");
+  assert.match(
+    await coTip.getAttribute("data-tip"),
+    /12 months of even pay.*\$8\.64 for one worker or \$17\.28 for two\..*Denver.*Glendale.*Greenwood Village.*Sheridan/,
+  );
+  assert.equal(await page.getByRole("button", { name: "Source for city income tax" }).count(), 0);
+  await fits();
+  await open({ ...colorado, homeOverrides: { home: "US-CO", year: 2026, cityEffectivePercentOfGross: 1 } });
+  assert.equal(await coFee.textContent(), "$3,000 at 1% · User-entered");
+  assert.equal(await coTip.count(), 0);
+  assert.equal(await page.locator("#us-estimate dt", { hasText: "City income tax" }).count(), 1);
   const kyOverrides = { home: kentucky.home, year: kentucky.year };
   await open({ ...kentucky, homeOverrides: { ...kyOverrides, countyEffectivePercentOfGross: 0 } });
   await check("#us-estimate", "$0 at 0% · User-entered", 1389, kyNote);

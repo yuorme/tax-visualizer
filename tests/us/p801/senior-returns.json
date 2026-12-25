@@ -24,21 +24,21 @@
       "single-senior-working-pension": {
         "renter": {
           "stateAfterRefunds": 4232,
-          "total": 35201.14
+          "total": 35198.26
         },
         "owner": {
           "stateAfterRefunds": 4232,
-          "total": 36703.39
+          "total": 36700.51
         }
       },
       "mfj-senior-working": {
         "renter": {
           "stateAfterRefunds": 667,
-          "total": 11079.4
+          "total": 11081.7
         },
         "owner": {
           "stateAfterRefunds": 667,
-          "total": 12581.65
+          "total": 12583.95
         }
       }
     },

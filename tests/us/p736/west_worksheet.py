@@ -58,12 +58,29 @@ def place_population(file):
     return {line.split("|")[-2]: int(line.split("|")[-1]) for line in lines if line.startswith("162|")}
 
 
+# Colorado employee fee per month, and whether a month of the given pay owes it (p1202-co.md).
+CO_FEES = {
+    "Denver city": (5.75, lambda pay: pay >= 500),
+    "Glendale city": (5, lambda pay: pay >= 750),
+    "Greenwood Village city": (2, lambda pay: pay >= 250),
+    "Sheridan city": (3, lambda pay: pay > 500),
+}
+
+
+def co_occupational_fees(wages):
+    """Twelve months of even pay for each worker, weighted by where residents live."""
+    residents = place_population("p4-w-co-places.txt")
+    total = sum(residents[city] * 12 * fee for pay in wages
+                for city, (fee, owes) in CO_FEES.items() if owes(pay / 12))
+    return total / state_population("08")
+
+
 def default_city_rates():
     co = place_population("p4-w-co-places.txt")
     oregon = place_population("p4-w-or-places.txt")
     # Population-weight the annual city charge for the $75,000 single-worker benchmark.
-    co_monthly = {"Denver city": 5.75, "Glendale city": 5, "Greenwood Village city": 2, "Sheridan city": 3}
-    co_total = sum(co[city] * 12 * charge for city, charge in co_monthly.items())
+    # Colorado's rate only replays the inputs of the pinned West capture (oracle.py).
+    co_total = sum(co[city] * 12 * fee for city, (fee, _) in CO_FEES.items())
     or_total = oregon["Portland city"] * 50 + oregon["Eugene city"] * (.0044 * 75000)
     return {"CO": co_total / state_population("08") / 75000, "OR": or_total / state_population("41") / 75000}
 
@@ -229,7 +246,8 @@ def west_rows(inputs):
             }[state]
             if state == "MT":
                 programs["mt-property-tax-assistance"] = 0  # Already included in the net levy.
-        city_default = sum(w[0] for w in workers) * city_rates.get(state, 0)
+        wages = [w[0] for w in workers]
+        city_default = co_occupational_fees(wages) if state == "CO" else sum(wages) * city_rates.get(state, 0)
         county_default = 0
         if state == "OR" and row["profile"] in ("single-high-itemizing", "mfj-high-itemizing"):
             # Both high-income Oregon profiles have zero federal tax subtraction and itemize on OR-A.

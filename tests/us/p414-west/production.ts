@@ -103,6 +103,14 @@ export function registerHouseholdTests(
     // The collector can append caveats to the derived local-income evidence.
     const values = (value: unknown) =>
       JSON.parse(JSON.stringify(value, (key, entry) => (key === "evidence" ? undefined : entry)));
-    assert.deepEqual(values(deriveLocalIncome(packet("local-income")).localIncome), values(column.localIncome));
+    if (code === "CO") {
+      assert.equal(column.localIncome.status, "available");
+      // The original packet contains the complete benchmark. #1202 tests the fixed monthly city fee schedules.
+      const { fixedMonthlyCityFees, ...benchmark } = column.localIncome;
+      assert.equal(fixedMonthlyCityFees?.program, "co-city-occupational-fees-v1");
+      assert.deepEqual(values(deriveLocalIncome(packet("local-income")).localIncome), values(benchmark));
+    } else {
+      assert.deepEqual(values(deriveLocalIncome(packet("local-income")).localIncome), values(column.localIncome));
+    }
   });
 }
