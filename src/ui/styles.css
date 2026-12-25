@@ -1004,6 +1004,9 @@ table.cmp .worse {
   text-underline-offset: 2px;
   padding: 4px;
 }
+.us-waiting .linkbtn {
+  padding: 4px 0;
+}
 .senior-row .linkbtn {
   justify-self: start;
 }
