@@ -1,5 +1,6 @@
 import { attainedAge, outsideWorkingAgeCoverage } from "../../../contracts/household.ts";
 import type { StateContext, StateTaxBase } from "../../../contracts/stages.ts";
+import { nyTable } from "../ny-tables.ts";
 import { arkansasLowIncomeTax } from "./arkansas.ts";
 import { minnesotaMinimumTax } from "./minnesota.ts";
 import {
@@ -29,6 +30,10 @@ export function recaptureTax(p: Program, input: ScheduleInput): Amounts {
   const agi = input.base.adjustedGrossIncome;
   // The IT-201 table matches the midpoint of every first-bracket band, including its three short rows.
   const rule = rows(params["recapture-rules"]).find(rule => income <= number(rule["taxable-through"]));
+  if (input.jurisdictionInputs.nyPensionTrial && rule && agi <= number(rule["agi-over"])) {
+    const tax = nyTable("state", input.base);
+    if (tax !== undefined) return { scheduleTax: tax, recapture: 0, surcharges: 0 };
+  }
   let basis = income;
   if (
     p.program === "ny-schedule-recapture-v2" &&

@@ -133,7 +133,7 @@ for (const path of ["household", "saved", "filed"]) {
       Object.assign(s.filingUnit, { nyTaxableRental: taxable, nyResidenceMonths: 12, nyRealPropertyValue: 0 });
       assert.equal(
         path === "filed" ? unwrap(credits(filed(s, 3000))).netIncomeTax : total(restore(s)),
-        golden.nyRental[Number(taxable)],
+        golden[path === "filed" ? "nyRental" : "nyRentalAnnual"][Number(taxable)],
       );
     }
   });
@@ -232,6 +232,8 @@ test("NY mixed payments respect separate caps, timing, ineligible portions and s
     nyAfterBirthday: 9200,
   });
   Object.assign(b, { annualQualifyingPension: 35000, nyPension: "ordinary", nyExemptPension: 12000 });
+  gap(saved(s), /nyDisabilityPay/);
+  a.disabilityLine1h = 0;
   for (let n = 0; n < 2; n++) {
     const r = saved(s);
     assert.equal(complete(r, data(r)).income.stateReturn.bases[0].subtractions, 51200);
@@ -428,7 +430,7 @@ for (const path of ["household", "saved", "filed", "candidate"]) {
       Object.assign(a, { disabilityLine1h: undefined });
       gap(restore(s), /disabilityLine1h/);
       Object.assign(a, { disabilityLine1h: 0 });
-      assert.equal(total(restore(s)), 0);
+      assert.equal(total(restore(s)), -round2.nycFixed);
     }
   });
   test("IT-221 overlap with line 29 " + path, () => {
@@ -478,7 +480,9 @@ for (const path of ["household", "saved", "filed", "candidate"]) {
       });
       Object.assign(s.filingUnit.adults[0], { annualQualifyingPension: 3000, nyPension: "ordinary" });
       const bill = owner ? 1000 : 0;
-      const amount = () => (direct ? state(filed(s, 3000)).tax + bill : total(restore(s)));
+      // The household total also includes the weighted $63 NYC school credit. See p1180.md.
+      const amount = () =>
+        direct ? state(filed(s, 3000)).tax + bill : Number((total(restore(s)) + round2.nycFixed).toFixed(2));
       Object.assign(s.filingUnit, {
         nyTaxableRental: true,
         nyResidenceMonths: owner ? 5 : 12,

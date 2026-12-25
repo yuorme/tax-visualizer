@@ -31,7 +31,7 @@ The tests use the original precision and tolerance. [Locked households][cases] Â
 | Household | CA | TX | NY |
 | --- | ---: | ---: | ---: |
 | NY owner | 28,446.34 | 25,696.37 | 29,659.92 |
-| TX renting family | 15,957.80 | 13,477.00 | 18,724.66 |
+| TX renting family | 15,957.80 | 13,477.00 | 18,491.02 |
 
 The two negative NY cases still exercise the unsupplemented collector input. Production credit sets are also
 checked against the reviewed P6c projection, including Table A rows outside the two household examples.

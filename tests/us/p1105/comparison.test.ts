@@ -462,7 +462,6 @@ const publishedKnownGaps = [
       "US-MT",
       "US-NH",
       "US-NJ",
-      "US-NY",
       "US-SD",
       "US-TN",
       "US-UT",
@@ -511,6 +510,11 @@ const publishedKnownGaps = [
   { states: ["US-MT"], cases: ["single-senior-working-pension/renter"], inputs: ["annualQualifyingPension"] },
   { states: ["US-NE"], cases: workingOwners, inputs: ["nePtcQualifiedPaid"] },
   { states: ["US-NE"], cases: seniorOwners, inputs: ["annualPropertyBill", "nePtcQualifiedPaid"] },
+  {
+    states: ["US-NY"],
+    cases: seniorOwners,
+    inputs: ["annualPropertyBill", "city-income: Unavailable until the income tax return is complete."],
+  },
   { states: ["US-SD"], cases: seniorRenters, inputs: ["sdSeniorSalesTaxRefund"] },
   { states: ["US-UT"], cases: exceptSeniorOwners, inputs: ["utRenterRefund"] },
 ] satisfies { states: Jurisdiction[]; cases: string[]; inputs: string[] }[];

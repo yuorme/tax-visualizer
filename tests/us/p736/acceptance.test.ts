@@ -286,8 +286,10 @@ test("Albany needs independent statewide lines and a signed total; local discrep
   const oracleRow = base.oracle.get(id);
   assert.ok(sample && oracleRow);
   const row = { ...oracleRow };
-  // Stage one Northeast worksheet. P4-NE's NYC/Yonkers benchmark, IRS $458 cell, and fuel worksheet.
-  const defaultCity = (60000 / 75000) * ((8584629 * 2201 + 212603 * 563) / 20002427);
+  // Stage one Northeast worksheet. IRS $458 cell and fuel worksheet.
+  // Hand return (#1180): $58,328 AGI less $8,000. NYC $1,813 + 3.876% x $328 = $1,826, less the $63 and
+  // $108 school credits. Yonkers is 16.75% of the $2,553 state tax = $428.
+  const defaultCity = (8584629 * (1826 - 63 - 108) + 212603 * 428) / 20002427;
   const gallons = (8823.500946 * 1.609344 * 9) / 100 / 3.785411784;
   const sheet: Record<string, string> = {
     sales: String((458 * 8.54) / 4),
@@ -312,7 +314,7 @@ test("Albany needs independent statewide lines and a signed total; local discrep
     assert.ok(run);
     return run;
   };
-  assert.equal(defaultCity.toFixed(2), "760.49");
+  assert.equal(defaultCity.toFixed(2), "714.84");
   assert.ok(acceptsRun(compare()));
   for (const field of Object.keys(sheet).filter(k => k.startsWith("default-"))) {
     assert.ok(!acceptsRun(compare({ ...sheet, [field]: "" })), field);
