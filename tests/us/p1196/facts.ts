@@ -13,7 +13,7 @@
  * - `bill:MA` when that state's bill is another one or gone, `nobill:MA` when it's gone. `home` stands for the home state.
  * - `payment` when this adult's pension is another amount, and `pension` when there is none.
  * - `x!` when answer x changes, `x?` when it's blank, `x0` when it's blank or zero, and `x=a|b` when it says anything
- *   else. A blank only counts as allowed after `|`. A name starting with `/` is a full one, and `^` is the section above.
+ *   else. A blank only counts as allowed after `|`. A name starting with `/` is a full one.
  */
 export interface Card {
   /** Where the page asks. Nevada, which asks nothing of its own, if it's left out. */
@@ -28,6 +28,8 @@ export interface Card {
   asks: Record<string, string>;
   /** Something to type where the contract alone doesn't say what would fit. */
   texts?: Record<string, string[]>;
+  /** Links can't hold these answers until the page asks for them, so none of them may count. */
+  refused?: true;
   /** Not asked by any box: the structure of the household, and answers that only older links have. */
   unasked?: true;
 }
@@ -50,7 +52,8 @@ const classes = (why: string, homes: Record<string, string>) =>
     ([home, name]): Card => ({ home: `US-${home}`, given: pension, at: adult, asks: { [name]: why } }),
   );
 /** The state's bill in its own column of the comparison, while the household lives elsewhere. */
-const compared = (state: string, asks: Record<string, string> = {}): Card => ({
+const compared = (state: string, asks: Record<string, string> = {}, refused?: true): Card => ({
+  refused,
   asks: { [`${state.toLowerCase()}ComparisonPropertyBill`]: `tenure moved:${state}`, ...asks },
 });
 const rebate = {
@@ -213,6 +216,8 @@ export const cards: Card[] = [
       "filingUnit/meAdultCareExpenses/<r>": "couple statement",
       "filingUnit/meDisabledVeteran": "couple",
     },
+    // The rest of the care bills, which nobody types.
+    texts: { regular: [] },
   },
   {
     home: "US-NJ",
@@ -591,8 +596,8 @@ export const cards: Card[] = [
   compared("MA", { "filingUnit/maEligiblePropertyTax": "bill:MA" }),
   compared("RI", { "filingUnit/riEligibleTax": "bill:RI" }),
   // The page can't restore these two bills or the amounts beside them yet, so the store must refuse them.
-  compared("IL", { "filingUnit/ilEligiblePropertyTax": "bill:IL" }),
-  compared("ME", { "filingUnit/meEligiblePropertyTax": "bill:ME" }),
+  compared("IL", { "filingUnit/ilEligiblePropertyTax": "bill:IL" }, true),
+  compared("ME", { "filingUnit/meEligiblePropertyTax": "bill:ME" }, true),
   {
     home: "US-CA",
     rents: true,
@@ -781,7 +786,7 @@ export const cards: Card[] = [
     },
   },
   {
-    // Neither links nor saves may hold these until the page asks for them.
+    refused: true,
     home: "US-DC",
     couple: true,
     rents: true,

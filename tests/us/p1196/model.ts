@@ -547,9 +547,7 @@ function takeCare(saved: Saved, ending: Ending, person: string) {
   saved.care = without(saved.care, person);
   ending.now(box => (isIn(box, care(person)) ? "care" : undefined));
   if (wasClaimed) ending.now(happened("statement"));
-  if (!saved.care.length && wasClaimed && !careFacts(saved)) return;
 }
-const careFacts = ({ answers }: Saved) => [...answers.keys()].some(box => box.startsWith("filingUnit/dependentCare/"));
 function takeOut(saved: Saved, ending: Ending, person: string) {
   const [wasAdult, wasChild] = [saved.adults.includes(person), saved.children.includes(person)];
   if (saved.care.includes(person)) takeCare(saved, ending, person);

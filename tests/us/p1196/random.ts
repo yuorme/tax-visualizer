@@ -1,7 +1,10 @@
 import { isDeepStrictEqual } from "node:util";
-import { usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
+import { restoreUsScenario, usScenarioHash } from "../../../src/ui/country/us-scenario.ts";
 import type { UsScenario } from "../../../src/us/contracts/household.ts";
 import type * as Answers from "../../../src/us/ui/answers/store.ts";
+import { openedScenario } from "../../../src/us/ui/wages/draft.ts";
+import { accepts, samples } from "./contract.ts";
+import { type Card, cards } from "./facts.ts";
 import * as m from "./model.ts";
 
 /** One step a visitor could take. Names are the model's, so a step still reads the same when others are left out. */
@@ -10,99 +13,175 @@ type Step =
   | { do: "late"; box: string; text: string }
   | { do: "clear"; box: string }
   | { do: "leave" | "undo"; group: string }
-  | { do: "addPerson" | "addCare" | "addRow" | "remove" | "removeCare"; name: string }
-  | { do: "move"; to: m.Place }
+  | { do: "addPerson" | "addCare" | "addRow" | "remove" | "removeCare" | "removeRow"; name: string }
+  | { do: "move"; to: string }
   | { do: "tenure"; to: "owner" | "renter" }
   | { do: "status"; to: m.Status; spouse: string }
   | { do: "save" | "back" | "visit"; name: string }
   | { do: "reload" | "newTab" | "ask" }
   | { do: "view"; to: string }
   | { do: "reply"; total: number; quality: number };
-
 type Store = typeof Answers;
-const fields: Record<string, string> = {
-  wages: "grossAnnualWages",
-  ssn: "eligibleSsn",
-  food: "idFoodMonths",
-  pension: "annualQualifyingPension",
-  military: "inPension/military",
-  benefits: "socialSecurityBenefits",
-  gross: "socialSecurityBenefits/gross",
-  taxable: "socialSecurityBenefits/taxable",
-  months: "monthsInHome",
-  support: "providedOverHalfOwnSupport",
-  credit: "childTaxCreditQualifyingChild",
-  careAge: "ageAtCare",
-  careCost: "netExpenses",
-  fee: "dailyFee",
-};
-const answers: Record<string, string> = {
-  "home.bill": "homeOverrides/annualPropertyBill",
-  "home.relief": "homeOverrides/propertyReliefAlreadyIncluded",
-  "US-MA.bill": "maComparisonPropertyBill",
-  "US-NM.bill": "nmComparisonPropertyBill",
-  "US-MA.share": "filingUnit/maEligiblePropertyTax",
-  "all.mortgage": "household/annualMortgageInterest",
-  "all.renter": "filingUnit/caRenterEligible",
-  "all.noDays": "filingUnit/nmPitRc/qualifyingCare",
-  "all.star5": "filingUnit/meCareProviderExpenses/star5",
-};
 
-/** One tab with the store, beside the model. `check` compares everything they hold. */
+// ---- The household a card is about, in the page's own form ------------------------------------------------------------
+
+type Part = Record<string, unknown>;
+const isPart = (value: unknown): value is Part => typeof value === "object" && value !== null && !Array.isArray(value);
+
+/** The model's household as the page keeps it. `id` gives the page's id for one of the model's names. */
+function build(saved: m.Saved, id: (name: string) => string): UsScenario {
+  const root: Part = {};
+  const inside = (path: string[], start: Part = root) =>
+    path.reduce((part, key) => {
+      part[key] ??= {};
+      return part[key] as Part;
+    }, start);
+  for (const [box, value] of saved.answers) {
+    const path = box.split("/");
+    const key = path.pop() ?? "";
+    const list = Array.isArray(value) ? value.map(item => (typeof item === "string" ? id(item) : item)) : value;
+    inside(path)[key] = m.namesSomebody(box) ? id(String(value)) : structuredClone(list);
+  }
+  for (const [list, names] of saved.rows) {
+    if (!names.length) continue;
+    const path = list.split("/");
+    const key = path.pop() ?? "";
+    const rows = inside(path)[key] as Part;
+    inside(path)[key] = names.map(name => rows[name]);
+  }
+  const unit = inside(["filingUnit"]);
+  const byId = (from: unknown, names: string[], key: string) =>
+    names.map(name => ({ [key]: id(name), ...((from as Part)?.[name] as Part) }));
+  unit.adults = byId(unit.adults, saved.adults, "id");
+  unit.dependents = byId(unit.dependents, saved.children, "id");
+  if (saved.care.length || unit.dependentCare) {
+    const claim = inside(["dependentCare"], unit);
+    claim.persons = byId(claim.persons, saved.care, "personId");
+  }
+  const renamed = (value: unknown): unknown =>
+    isPart(value)
+      ? Object.fromEntries(
+          Object.entries(value).map(([key, part]) => [/^[aco]\d+$/.test(key) ? id(key) : key, renamed(part)]),
+        )
+      : Array.isArray(value)
+        ? value.map(renamed)
+        : value;
+  const home = root.homeOverrides && { home: saved.home, year: 2026, ...(root.homeOverrides as Part) };
+  return renamed({
+    country: "US",
+    year: 2026,
+    home: saved.home,
+    residenceAndWork: "full-year-same-jurisdiction",
+    employment: "ordinary-covered-private-sector",
+    tenure: saved.tenure,
+    household: {},
+    ...root,
+    ...(home && { homeOverrides: home }),
+    filingUnit: { filingStatus: saved.status, eligibleForFilingStatus: true, ...unit },
+  }) as UsScenario;
+}
+/** Whether today's page can open this household from a link and keeps all of it. */
+function holds(saved: m.Saved) {
+  const built = build(saved, name => name);
+  try {
+    return isDeepStrictEqual(openedScenario(restoreUsScenario(structuredClone(built))), built);
+  } catch {
+    return false;
+  }
+}
+
+// ---- The store beside the model ----------------------------------------------------------------------------------------
+
+const assumedFields: Record<string, string> = {
+  home: "home",
+  tenure: "tenure",
+  status: "filingUnit/filingStatus",
+  children: "filingUnit/dependents",
+};
+/** Boxes that every card has around it. `<r>` is a row of the list in front of it. */
+const basics = `<a>/grossAnnualWages <a>/age <a>/eligibleSsn <c>/age <c>/monthsInHome <c>/childTaxCreditQualifyingChild
+  <c>/providedOverHalfOwnSupport <p>/ageAtCare <p>/ageAtCare <p>/netExpenses filingUnit/nmPitRc/custodialYearEndAges/<p>
+  filingUnit/neForm7203CertifiedChildIds/<c> <a>/socialSecurityBenefits/gross <a>/socialSecurityBenefits/taxable
+  <a>/annualQualifyingPension filingUnit/nmPitRc/qualifyingCare filingUnit/nmPitRc/qualifyingCare/<p>/<r>/days
+  filingUnit/nmPitRc/qualifyingCare/<p>/<r>/dailyFee filingUnit/caRenterEligible homeOverrides/annualPropertyBill
+  maComparisonPropertyBill maComparisonPropertyBill filingUnit/maEligiblePropertyTax nmComparisonPropertyBill
+  household/annualMortgageInterest ${m.star5} ${m.star5}`
+  .split(/\s+/)
+  .map(name =>
+    name
+      .replace(/^<a>/, "filingUnit/adults/<a>")
+      .replace(/^<c>/, "filingUnit/dependents/<c>")
+      .replace(/^<p>/, "filingUnit/dependentCare/persons/<p>"),
+  );
+const amountList = (name: string) => name.endsWith("/<r>");
+const asked = (card: Card) => Object.keys(card.asks).map(name => (card.at ?? "") + name);
+
+/** One tab with the store, beside the model. `difference` compares everything they hold. */
 class Pair {
-  model = m.firstVisit();
+  model = m.firstVisit(holds);
   state: Answers.State;
   /** The store's id for each name, and every id this tab has seen. */
   ids = new Map([["a1", "adult-1"]]);
   seen = new Set(["adult-1"]);
-  /** Where each box was first shown, for a late event from a box that has gone. */
-  boxes = new Map<string, { group: string; field: string; bill?: string }>();
+  /** Boxes as they were when somebody typed in them, for a late event after they have gone. */
+  shown: { name: string; box: Answers.Box; identity: string }[] = [];
   links = new Map<string, { hash: string; saved: m.Saved }>();
   view = "US-ME";
   asked?: { request: Answers.Request; version: number };
   loads = 0;
   openedRows = 0;
   checked = -1;
-  constructor(readonly store: Store) {
-    this.state = store.start({}, "load");
+  constructor(
+    readonly store: Store,
+    readonly card: Card | undefined,
+    seen: Set<string>,
+  ) {
+    this.model.seen = seen;
+    if (!card) this.state = store.start({}, "load");
+    else {
+      this.ids.set("a2", "adult-2").set("c1", "dependent-1");
+      for (const id of this.ids.values()) this.seen.add(id);
+      this.model.saved = m.household(card);
+      this.state = store.start({ hash: usScenarioHash(this.household()) }, "load");
+    }
+    this.links.set("start", { hash: store.linkOf(this.state.snapshot), saved: structuredClone(this.model.saved) });
   }
 
-  field(box: string) {
-    const [owner, name] = box.split(".");
-    if (answers[box]) return answers[box];
-    const [row, person = owner] = owner.split("@");
-    const id = this.ids.get(person);
-    if (row !== person) return `filingUnit/nmPitRc/qualifyingCare/${id}/${this.ids.get(owner)}/${fields[name] ?? name}`;
-    if (name.startsWith("care")) return `filingUnit/dependentCare/persons/${id}/${fields[name]}`;
-    if (name === "yearEnd") return `filingUnit/nmPitRc/custodialYearEndAges/${id}`;
-    if (name === "certificate") return `filingUnit/neForm7203CertifiedChildIds/${id}`;
-    return `filingUnit/${owner[0] === "a" ? "adults" : "dependents"}/${id}/${fields[name] ?? name}`;
+  id = (name: string) => this.ids.get(name) ?? name;
+  household = () => build(this.model.saved, this.id);
+  field = (box: string) => box.split("/").map(this.id).join("/");
+  /** What is typed for a person is the page's id. */
+  text = (box: string, text: string) => (m.namesSomebody(box) ? this.id(text) : text);
+  box(name: string): Answers.Box {
+    const box = this.store.boxOf(this.state, this.field(name));
+    if (!box) throw new Error(`${name} has no box`);
+    return box;
   }
-  group(group: string) {
-    if (group.startsWith("bill:"))
-      return this.store.groupOf(
-        this.state.snapshot,
-        answers["home.bill"].replace(/.*/, () => {
-          const state = group.slice(5);
-          return state === this.model.saved.home ? answers["home.bill"] : answers[`${state}.bill`];
-        }),
-      );
-    const box = answers[group] ? group : group.includes("@") ? `${group}.days` : `${group}.careAge`;
-    return this.store.groupOf(this.state.snapshot, this.field(box));
+  /** Any box of a group. */
+  boxIn(group: string) {
+    const [open] = this.model.open.get(group)?.text.keys() ?? [];
+    return this.box(open ?? group.replace("row ", ""));
   }
   send(action: Answers.Action) {
     this.state = this.store.apply(this.state, action);
   }
-  type(box: string, text: string) {
-    const field = this.field(box);
-    const group = this.store.groupOf(this.state.snapshot, field) ?? "none";
-    if (!this.boxes.has(box)) this.boxes.set(box, { group, field, bill: m.billOf(this.model, box) });
-    for (let end = Math.min(1, text.length); end <= text.length; end++)
-      this.send({ type: "type", group, field, text: text.slice(0, end) });
-    m.type(this.model, box, text);
+
+  type(name: string, text: string) {
+    const box = this.box(name);
+    const identity = m.identity(this.model, name) ?? "";
+    this.shown = [...this.shown.filter(old => old.name !== name || old.identity !== identity), { name, box, identity }];
+    const { snapshot } = this.state;
+    const words = this.text(name, text);
+    for (let end = Math.min(1, words.length); end <= words.length; end++) {
+      const typed = words.slice(0, end);
+      this.send({ type: "type", box, text: typed });
+      if (this.store.read(this.state, box.field) !== typed) throw new Error(`${name} doesn't show ${typed}`);
+      if (this.state.snapshot !== snapshot) throw new Error(`${name} counts before it's left`);
+    }
+    m.type(this.model, name, text);
   }
   leave(group: string) {
-    this.send({ type: "leave", group: this.group(group) ?? "none" });
+    this.send({ type: "leave", box: this.boxIn(group) });
     m.leave(this.model, group);
   }
   /** Learn the id that the store gave to something new. It must never have been used before. */
@@ -113,49 +192,34 @@ class Pair {
     this.seen.add(id);
     this.ids.set(name, id);
   }
-  /** The names of rows the store has just opened from a link. */
-  learnRows() {
-    for (const [person, rows] of this.model.saved.rows)
-      rows.forEach((row, i) => {
-        const id = this.state.snapshot.rows[`filingUnit/nmPitRc/qualifyingCare/${this.ids.get(person)}`]?.[i];
-        this.ids.set(row, id);
-        this.seen.add(id);
-      });
-  }
   openLink(name: string, open: (hash: string) => void) {
     const link = this.links.get(name);
     if (!link) return;
     open(link.hash);
-    m.openLink(this.model, link.saved, person => `r-${++this.openedRows}@${person}`);
-    this.learnRows();
+    m.openLink(this.model, link.saved, () => `r${1000 + ++this.openedRows}`);
+    // The names of rows the store has just opened from the link.
+    for (const [list, rows] of this.model.saved.rows)
+      rows.forEach((row, i) => {
+        const id = this.state.snapshot.rows[this.field(list)]?.[i];
+        this.ids.set(row, id);
+        this.seen.add(id);
+      });
   }
   start(stored: Parameters<Store["start"]>[0]) {
     this.state = this.store.start(stored, `load${++this.loads}`);
     // No event or reply outlasts the page it was for.
-    this.boxes.clear();
+    this.shown = [];
     this.asked = undefined;
     this.model.limits = undefined;
   }
 
-  /** Whether the box is on the page now. */
-  shows(box: string) {
-    const { saved } = this.model;
-    const [owner, name] = box.split(".");
-    if (owner === "all") return true;
-    if (owner === "home") return saved.tenure === "owner";
-    if (owner.startsWith("US-")) return saved.tenure === "owner" && (name === "share" || saved.home !== owner);
-    if (!m.isAccepted(this.model, owner) && !this.model.open.has(owner)) return false;
-    return !name.startsWith("care") || m.isClaimed(this.model, owner);
-  }
-
-  /** Whether the box that was shown first has gone, even if another one like it is there now. */
-  isGone(box: string) {
-    return !this.shows(box) || this.boxes.get(box)?.bill !== m.billOf(this.model, box);
+  shows = (box: string) => m.identity(this.model, box) !== undefined;
+  get late() {
+    return this.shown.filter(old => old.identity !== m.identity(this.model, old.name));
   }
 
   step(step: Step) {
     const { model, state } = this;
-    const isHere = (name: string) => m.isAccepted(model, name) || model.open.has(name);
     switch (step.do) {
       case "type":
       case "enter":
@@ -164,22 +228,23 @@ class Pair {
         if (step.do === "enter") this.leave(m.groupOf(model, step.box));
         return;
       case "late": {
-        const old = this.boxes.get(step.box);
-        if (!old || !this.isGone(step.box)) return;
-        this.send({ type: "type", group: old.group, field: old.field, text: step.text });
-        // Its person may still have other boxes open, which nobody has left.
-        if (!state.drafts.open[old.group]) this.send({ type: "leave", group: old.group });
+        const old = this.late.find(({ name }) => name === step.box);
+        if (!old) return;
+        this.send({ type: "type", box: old.box, text: step.text });
+        this.send({ type: "leave", box: old.box });
+        if (this.state.drafts !== state.drafts) throw new Error(`An old box of ${step.box} still counts`);
         return;
       }
       case "clear":
         if (!this.shows(step.box)) return;
-        this.send({ type: "clear", group: this.group(m.groupOf(model, step.box)) ?? "", field: this.field(step.box) });
-        return m.clear(model, step.box);
+        this.send({ type: "clear", box: this.box(step.box) });
+        m.type(model, step.box, "");
+        return m.leave(model, m.groupOf(model, step.box));
       case "leave":
         return model.open.has(step.group) && this.leave(step.group);
       case "undo":
         if (!model.open.has(step.group)) return;
-        this.send({ type: "undo", group: this.group(step.group) ?? "none" });
+        this.send({ type: "undo", box: this.boxIn(step.group) });
         return m.undo(model, step.group);
       case "addPerson":
         if (this.ids.has(step.name)) return;
@@ -188,33 +253,35 @@ class Pair {
         return m.add(model, step.name);
       case "addCare": {
         const isAlone = step.name[0] === "a" && model.saved.adults.length < 2;
-        if (!isHere(step.name) || isAlone || m.isClaimed(model, step.name)) return;
-        this.send({ type: "add", what: "care", person: this.ids.get(step.name) });
+        if (!m.isHere(model, step.name) || isAlone || m.isClaimed(model, step.name)) return;
+        this.send({ type: "add", what: "care", person: this.id(step.name) });
         return m.addCare(model, step.name);
       }
       case "addRow": {
-        const person = m.personOfRow(step.name);
-        if (!isHere(person) || this.ids.has(step.name)) return;
-        this.send({ type: "add", what: "row", list: `filingUnit/nmPitRc/qualifyingCare/${this.ids.get(person)}` });
-        this.learn(step.name, state);
+        const [list, row] = [step.name.replace(/\/[^/]*$/, ""), step.name.split("/").at(-1) ?? ""];
+        const person = m.ownerOf(list);
+        const isClaim = list.startsWith("filingUnit/dependentCare/persons/");
+        if (this.ids.has(row) || (person && !(isClaim ? m.isClaimed : m.isHere)(model, person))) return;
+        this.send({ type: "add", what: "row", list: this.field(list) });
+        this.learn(row, state);
         return m.addRow(model, step.name);
       }
+      case "removeRow":
+        if (!this.shows(step.name)) return;
+        this.send({ type: "remove", box: this.box(step.name) });
+        return m.removeRow(model, step.name);
       case "remove": {
-        if (!isHere(step.name)) return;
-        const isRow = step.name.startsWith("r");
-        const box = { r: "days", o: "careAge" }[step.name[0]] ?? "age";
-        this.send({
-          type: "remove",
-          field: this.field(`${step.name}.${box}`).replace(/\/[^/]*$/, ""),
-        });
-        return isRow ? m.removeRow(model, step.name) : m.removePerson(model, step.name);
+        if (!m.isHere(model, step.name)) return;
+        const list = step.name[0] === "o" ? m.start.care : m.start.child;
+        this.send({ type: "remove", box: this.box(list(step.name)) });
+        return m.removePerson(model, step.name);
       }
       case "removeCare":
         if (!m.isClaimed(model, step.name)) return;
-        this.send({ type: "remove", field: this.field(`${step.name}.careAge`).replace(/\/[^/]*$/, "") });
+        this.send({ type: "remove", box: this.box(m.start.care(step.name)) });
         return m.removeCare(model, step.name);
       case "move":
-        this.send({ type: "move", home: step.to });
+        this.send({ type: "move", home: step.to as Answers.Snapshot["household"]["home"] });
         return m.move(model, step.to);
       case "tenure":
         this.send({ type: "setTenure", tenure: step.to });
@@ -237,18 +304,14 @@ class Pair {
         return this.openLink(step.name, hash => this.start({ hash, ...this.store.saves(state) }));
       case "reload":
         return this.start({ hash: this.store.linkOf(state.snapshot), ...this.store.saves(state) });
-      case "newTab":
+      case "newTab": {
         // Another tab of the same browser. It has the finished household and none of this tab's entries.
         this.start({ device: this.store.saves(state).device });
         // Ids that never got further than this tab's unfinished entries mean nothing there.
-        for (const id of this.seen)
-          if (
-            ![JSON.stringify(state.snapshot), ...[...this.links.values()].map(link => link.hash)].some(t =>
-              t.includes(id),
-            )
-          )
-            this.seen.delete(id);
+        const known = JSON.stringify(state.snapshot) + [...this.links.values()].map(link => link.hash).join();
+        for (const id of this.seen) if (!known.includes(id)) this.seen.delete(id);
         return model.open.clear();
+      }
       case "ask":
         this.asked = { request: { revision: state.snapshot.revision, view: this.view }, version: model.version };
         return;
@@ -265,82 +328,13 @@ class Pair {
     }
   }
 
-  /** The model's household in the page's own form. */
-  household() {
-    const { saved } = this.model;
-    const id = (name: string) => this.ids.get(name) ?? name;
-    const get = (box: string) => saved.answers.get(box);
-    const some = (parts: Record<string, unknown>) =>
-      Object.fromEntries(Object.entries(parts).filter(([, value]) => value !== undefined));
-    const byPerson = (people: string[], value: (person: string) => unknown) => {
-      const entries = people.map(person => [id(person), value(person)]).filter(([, answer]) => answer !== undefined);
-      return entries.length ? Object.fromEntries(entries) : undefined;
-    };
-    const rowsOf = (person: string) =>
-      saved.rows.get(person)?.map(row => ({ days: get(`${row}.days`), dailyFee: get(`${row}.fee`) }));
-    const yearEnds = byPerson([...saved.children, ...saved.care], person => get(`${person}.yearEnd`));
-    const everybody = [...new Set([...saved.adults, ...saved.children, ...saved.care])];
-    const days = byPerson(everybody, person => (rowsOf(person)?.length ? rowsOf(person) : undefined));
-    const nmPitRc = some({ custodialYearEndAges: yearEnds, qualifyingCare: days ?? (saved.noDays ? {} : undefined) });
-    const bill = some({ annualPropertyBill: get("home.bill"), propertyReliefAlreadyIncluded: get("home.relief") });
-    return some({
-      country: "US",
-      year: 2026,
-      home: saved.home,
-      residenceAndWork: "full-year-same-jurisdiction",
-      employment: "ordinary-covered-private-sector",
-      tenure: saved.tenure,
-      household: some({ annualMortgageInterest: get("all.mortgage") }),
-      homeOverrides: Object.keys(bill).length ? { home: saved.home, year: 2026, ...bill } : undefined,
-      maComparisonPropertyBill: get("US-MA.bill"),
-      nmComparisonPropertyBill: get("US-NM.bill"),
-      filingUnit: some({
-        filingStatus: saved.status,
-        eligibleForFilingStatus: true,
-        adults: saved.adults.map(a =>
-          some({
-            id: id(a),
-            age: get(`${a}.age`),
-            eligibleSsn: get(`${a}.ssn`),
-            grossAnnualWages: get(`${a}.wages`),
-            idFoodMonths: get(`${a}.food`),
-            annualQualifyingPension: get(`${a}.pension`),
-            inPension: get(`${a}.military`) === undefined ? undefined : { military: get(`${a}.military`) },
-            socialSecurityBenefits:
-              get(`${a}.gross`) === undefined ? undefined : { gross: get(`${a}.gross`), taxable: get(`${a}.taxable`) },
-          }),
-        ),
-        dependents: saved.children.map(c =>
-          some({
-            id: id(c),
-            age: get(`${c}.age`),
-            eligibleSsn: true,
-            monthsInHome: get(`${c}.months`),
-            relationship: "child",
-            fullTimeStudent: false,
-            permanentlyDisabled: false,
-            providedOverHalfOwnSupport: get(`${c}.support`),
-            eitcQualifyingChild: false,
-            childTaxCreditQualifyingChild: get(`${c}.credit`),
-            otherDependentCreditEligible: false,
-          }),
-        ),
-        dependentCare: saved.care.length
-          ? {
-              persons: saved.care.map(person => ({
-                personId: id(person),
-                ageAtCare: get(`${person}.careAge`),
-                netExpenses: get(`${person}.careCost`),
-              })),
-            }
-          : undefined,
-        nmPitRc: Object.keys(nmPitRc).length ? nmPitRc : undefined,
-        neForm7203CertifiedChildIds: saved.certified?.map(id),
-        maEligiblePropertyTax: get("US-MA.share"),
-        caRenterEligible: get("all.renter"),
-        meCareProviderExpenses: saved.split,
-      }),
-    }) as unknown as UsScenario;
+  /** The store's name for a group, spelled out here so that a wrong one shows. */
+  group(name: string) {
+    const { saved, bills } = this.model;
+    if (/^[aco]\d+$/.test(name)) return `person/${this.id(name)}`;
+    if (name.startsWith("row ")) return `row/${this.field(name.slice("row ".length))}`;
+    if (name.startsWith("bill ")) return `bill/US-${name.slice(-2)}/${bills[name.slice(-2)] ?? 0}`;
+    return `answer/${name}${name.startsWith("homeOverrides") ? `@${saved.home}` : ""}`;
   }
 
   /** The first difference between the store and the model. */
@@ -353,41 +347,65 @@ class Pair {
         : `${name}\n    store: ${JSON.stringify(actual)}\n    model: ${JSON.stringify(expected)}`;
     const opened = this.checked === model.version ? undefined : store.readLink(store.linkOf(snapshot));
     this.checked = model.version;
-    // A child's other starting answers have no box in the model, so they stay assumed.
-    const others = ["eligibleSsn", "relationship", "fullTimeStudent", "permanentlyDisabled"];
-    const otherNames = [...others, "eitcQualifyingChild", "otherDependentCreditEligible"];
-    const names: Record<string, string> = { home: "home", tenure: "tenure" };
-    names.status = "filingUnit/filingStatus";
-    names.children = "filingUnit/dependents";
-    const assumed = [...model.saved.assumed].map(box => names[box] ?? this.field(box));
-    const isOther = (field: string) =>
-      field.startsWith("filingUnit/dependents/") && otherNames.some(name => field.endsWith(`/${name}`));
+    const assumed = [...model.saved.assumed].map(box => assumedFields[box] ?? this.field(box));
     const open = [...model.open].map(([group, { text, left }]) => [
       this.group(group),
-      Object.fromEntries([...text].map(([box, words]) => [this.field(box), words]).toSorted()),
+      [...text].map(([box, words]) => [this.field(box), this.text(box, words)]),
       left,
     ]);
     const unfinished = Object.entries(drafts.open).map(([group, entry]) => [
       group,
-      Object.fromEntries(
-        Object.entries(entry.text)
-          .filter(([field]) => !isOther(field))
-          .toSorted(),
-      ),
+      Object.entries(entry.text),
       entry.error !== "",
     ]);
+    const boxes = this.boxes();
     return (
       show("household", snapshot.household, this.household()) ??
       show("unfinished", unfinished, open) ??
-      show("assumed", snapshot.assumed.filter(field => !isOther(field)).toSorted(), assumed.toSorted()) ??
+      show("assumed", snapshot.assumed.toSorted(), assumed.toSorted()) ??
+      show(
+        "boxes",
+        boxes.map(box => [box, store.read(state, this.field(box))]),
+        boxes.map(box => [box, this.text(box, m.read(model, box))]),
+      ) ??
       (opened && show("link", opened.household, snapshot.household)) ??
       (opened && show("link's starting values", opened.assumed.toSorted(), snapshot.assumed.toSorted())) ??
-      (opened && usScenarioHash(snapshot.household) === "" ? "no link" : undefined) ??
       show("revisions", drafts.revision, snapshot.revision) ??
       show("reply", state.reply?.maineCare?.total, model.limits?.total)
     );
   }
+
+  get people() {
+    const open = [...this.model.open.keys()].filter(group => /^[aco]\d+$/.test(group));
+    return [...new Set([...m.everybody(this.model.saved), ...open])];
+  }
+  /** The rows of a list, finished or not. */
+  rows(list: string) {
+    const open = [...this.model.open.keys()].filter(group => group.startsWith(`row ${list}/`));
+    const waiting = open.map(group => group.split("/").at(-1) ?? "");
+    return [...new Set([...(this.model.saved.rows.get(list) ?? []), ...waiting])];
+  }
+  /** The boxes on the page for these names. */
+  boxesFor(names: readonly string[], rows = true): string[] {
+    const { people } = this;
+    return names.flatMap(name => {
+      const kind = /<([acpx])>/.exec(name)?.[1];
+      const who = kind === "a" || kind === "c" ? people.filter(person => person[0] === kind) : people;
+      const withPeople = kind ? who.map(person => name.replace(`<${kind}>`, person)) : [name];
+      return withPeople
+        .flatMap(box => {
+          const [list, rest] = box.split("/<r>");
+          return rest === undefined || !rows ? [box] : this.rows(list).map(row => `${list}/${row}${rest}`);
+        })
+        .filter(box => this.shows(box.split("/<r>")[0]));
+    });
+  }
+  boxes() {
+    return this.boxesFor([...asked(this.card ?? { asks: {} }), ...basics]);
+  }
 }
+
+// ---- Choosing the next step --------------------------------------------------------------------------------------------
 
 /** Mulberry32: the same numbers from the same seed everywhere. */
 function numbers(seed: number) {
@@ -402,73 +420,202 @@ function numbers(seed: number) {
 
 /** Few enough values that entries often meet, miss or repeat each other. */
 const texts: Record<string, string[]> = {
-  wages: ["25000", "2,300", "50000.6", "1,5", "abc"],
+  grossAnnualWages: ["25000", "2,300", "50000.6", "1,5", "abc"],
   ages: ["5", "11", "12", "12", "13", "11.5", "130"],
-  food: ["0", "12", "13"],
-  months: ["5", "12", "12", "13"],
-  yesNo: ["yes", "no", "no"],
+  adult: ["35", "70", "70", "130"],
+  idFoodMonths: ["0", "12", "13"],
+  monthsInHome: ["5", "12", "12", "13"],
   days: ["5", "10", "20", "300", "355", "360", "0"],
-  fee: ["1", "8", "8", "8.25"],
+  dailyFee: ["1", "8", "8", "8.25"],
+  annualQualifyingPension: ["9000", "9000", "12000", "0"],
+  qualifyingCare: ["none"],
   money: ["0", "500", "2300", "3300", "3300", "12000", "1,500"],
 };
-const textsFor = (name: string) =>
-  texts[name] ??
-  (/age$|yearEnd/i.test(name)
-    ? texts.ages
-    : /ssn|support|credit|certificate|relief|renter/.test(name)
-      ? texts.yesNo
-      : name === "noDays"
-        ? ["none"]
-        : texts.money);
+function textsFor(pair: Pair, box: string): string[] {
+  if (m.namesSomebody(box)) return pair.people.filter(person => person[0] === "a");
+  if (m.listOf(box)) return ["yes", "no", "no"];
+  const names = box.split("/").filter(part => !/^[acor]\d+$/.test(part));
+  const name = names.at(-1) ?? "";
+  if (/^(?:age|ageAtCare)$|custodialYearEnd/.test(name)) return /adults/.test(box) ? texts.adult : texts.ages;
+  const own = pair.card?.texts?.[name] ?? texts[name];
+  if (own) return own;
+  const found = samples(m.placeOf(box));
+  return found.includes("500") ? texts.money : found;
+}
 
-/** The next step, from what is on the page. */
-function choose(pair: Pair, random: () => number, count: number, isLikely: (name: string) => boolean): Step {
-  const { model } = pair;
+const pairOf = (box: string, reason: string) => `${m.placeOf(box).replace(/\/#$/, "")} ${reason}`;
+/** Every answer on a card with everything that ends it, which a full run has to try. */
+export function endings(): Set<string> {
+  const found = new Set<string>();
+  for (const card of cards) {
+    if (card.unasked || card.refused) continue;
+    for (const name of asked(card)) {
+      const list = m.listOf(name);
+      for (const reason of m.reasonsAt(m.placeOf(name))) found.add(pairOf(list ?? name, reason));
+      if (/<[acp]>/.test(name)) found.add(pairOf(name, "person"));
+      if (name.includes("dependentCare/persons/<p>")) found.add(pairOf(name, "care"));
+      if (name.startsWith("homeOverrides/")) found.add(pairOf(list ?? name, "home"));
+    }
+  }
+  return found;
+}
+
+/** Steps that make something happen to an answer for one of its reasons. */
+function plan(pair: Pair, box: string, reason: string, pick: <T>(list: readonly T[]) => T, count: number): Step[] {
+  const { saved } = pair.model;
+  const person = m.ownerOf(box);
+  const enter = (box: string, text: string): Step => ({ do: "enter", box, text });
+  const pension = `${m.start.adult(person ?? "a1")}/annualQualifyingPension`;
+  const single: Step = { do: "status", to: "single", spouse: `a${count}` };
+  const joins: Step[] = [
+    { do: "status", to: "married-filing-jointly", spouse: `a${count}` },
+    { do: "type", box: `${m.start.adult(`a${count}`)}/grossAnnualWages`, text: "25000" },
+    enter(`${m.start.adult(`a${count}`)}/age`, "70"),
+  ];
+  const billBox = (state: string) =>
+    state === "home" || saved.home === `US-${state}` ? m.homeBill : `${state.toLowerCase()}ComparisonPropertyBill`;
+  const [, no, state] = /^(no)?bill:(\w+)$/.exec(reason) ?? [];
+  if (state && !saved.answers.has(billBox(state))) return [enter(billBox(state), "2300")];
+  if (state) return [no || pick([true, false]) ? { do: "clear", box: billBox(state) } : enter(billBox(state), "4100")];
+  if (reason.startsWith("moved:")) return [{ do: "move", to: `US-${reason.slice("moved:".length)}` }];
+  const other = /^([^!?=]*?[^!?=0]|[^!?=]*)(!|\?|0|=)(.*)$/.exec(reason);
+  if (other) {
+    const name = other[1].startsWith("/") ? other[1].slice(1) : `${box.slice(0, box.lastIndexOf("/"))}/${other[1]}`;
+    const allowed = other[3].split("|");
+    const choices = textsFor(pair, name).filter(text => text !== m.read(pair.model, name));
+    const wrong = choices.filter(text => !allowed.includes(text) && !/,/.test(text));
+    if (other[2] === "=" && wrong.length) return [enter(name, pick(wrong))];
+    if (other[2] === "!" && choices.length && pick([true, true, false])) return [enter(name, pick(choices))];
+    return [{ do: "clear", box: name }];
+  }
+  const steps: Record<string, () => Step[]> = {
+    home: () => [{ do: "move", to: pick(["US-NV", "US-TX"]) }],
+    tenure: () => [{ do: "tenure", to: saved.tenure === "owner" ? "renter" : "owner" }],
+    status: () => (saved.adults.length > 1 ? [single] : [{ do: "status", to: "head-of-household", spouse: "" }]),
+    couple: () => (saved.adults.length > 1 ? [single] : joins),
+    newcomer: () => (saved.adults.length > 1 ? [single] : joins),
+    children: () => [{ do: "remove", name: pick(saved.children) ?? "c1" }],
+    statement: () => [{ do: "removeCare", name: pick(saved.care) ?? "c1" }],
+    care: () => [{ do: "removeCare", name: person ?? "c1" }],
+    person: () => (person?.startsWith("a") ? [single] : [{ do: "remove", name: person ?? "c1" }]),
+    leaver: () => [single],
+    payment: () => [enter(pension, pick(["9500", "12000", "0"]))],
+    pension: () => [enter(pension, pick(["", "0"]))],
+    payers: () => [enter(`homeOverrides/dcScheduleH/eligibleClaimantIds/${pick(saved.adults)}`, "no")],
+    federalclaim: () => [{ do: "addCare", name: "c1" }, enter(`${m.start.care("c1")}/netExpenses`, "3000")],
+    relief: () => [{ do: "clear", box: "homeOverrides/propertyReliefAlreadyIncluded" }],
+  };
+  return steps[reason]?.() ?? [];
+}
+
+/** Fill in every box that counts together with this one, or only this one. */
+function fill(pair: Pair, name: string, pick: <T>(list: readonly T[]) => T, count: number): Step[] {
+  const group = m.groupOf(pair.model, name);
+  const list = name.split("/<r>")[0];
+  const added = `${list}/r${count}`;
+  const names = asked(pair.card ?? { asks: {} });
+  const boxes = name.includes("/<r>")
+    ? names.flatMap(other => {
+        const [box] = pair.boxesFor([other], false).filter(box => box.startsWith(`${list}/<r>`));
+        return box ? [box.replace(`${list}/<r>`, added)] : [];
+      })
+    : pick([true, false])
+      ? pair.boxesFor(names).filter(box => m.groupOf(pair.model, box) === group)
+      : [name];
+  const typed = boxes.flatMap((box): Step[] => {
+    const choices = textsFor(pair, box).filter(text => !/,|abc|130/.test(text));
+    return choices.length ? [{ do: "type", box, text: pick(choices) }] : [];
+  });
+  const last = typed.at(-1);
+  if (!last || last.do !== "type") return [];
+  return [
+    ...(name.includes("/<r>") ? [{ do: "addRow", name: added } as Step] : []),
+    ...typed.slice(0, -1),
+    { do: "enter", box: last.box, text: last.text },
+  ];
+}
+
+/** The next steps, from what is on the page. */
+function choose(pair: Pair, random: () => number, count: number, isLikely: (name: string) => boolean): Step[] {
+  const { model, card } = pair;
   const { saved } = model;
   const pick = <T>(list: readonly T[]) => list[Math.floor(random() * list.length)];
-  const pending = [...model.open.keys()].filter(group => !m.isAccepted(model, group));
-  const people = [
-    ...new Set([...saved.adults, ...saved.children, ...saved.care, ...pending.filter(g => /^[aco]\d/.test(g))]),
-  ];
-  const rows = [...new Set([...saved.rows.values()].flat().concat(pending.filter(group => group.includes("@"))))];
+  const { people } = pair;
+  const names = card ? asked(card) : [];
+
+  // Go for something on this card that hasn't ended for one of its reasons yet.
+  if (card && random() < 0.4) {
+    const candidates = pair.boxesFor(names, false);
+    const name = pick(candidates);
+    if (name) {
+      const rows = name.includes("/<r>") ? pair.rows(name.split("/<r>")[0]) : [];
+      const box = rows.length ? name.replace("<r>", rows[0]) : name;
+      const list = m.listOf(box);
+      const isHeld = amountList(name) || saved.answers.has(list ?? box);
+      if (!isHeld && !rows.length) return fill(pair, name, pick, count);
+      const reasons = [...m.reasonsAt(m.placeOf(name)), "home", "person", "care"];
+      const fresh = reasons.filter(reason => needed.has(pairOf(name, reason)) && !model.seen.has(pairOf(name, reason)));
+      if (isHeld && (fresh.length || random() < 0.3)) {
+        const reason = pick(fresh.length ? fresh : reasons);
+        return [
+          ...plan(pair, box, reason, pick, count),
+          ...(random() < 0.5 ? [{ do: "back", name: "start" } as Step] : []),
+        ];
+      }
+    }
+  }
+
+  const pending = people.filter(person => !m.isAccepted(model, person));
+  const lists = pair
+    .boxesFor([...names, ...basics], false)
+    .filter(box => /<r>\//.test(box))
+    .map(box => box.split("/<r>")[0]);
+  const rows = lists.flatMap(list => pair.rows(list).map(row => `${list}/${row}`));
   const boxes = [
-    ...people.flatMap(person => [
-      ...m.kinds[person[0] as "a"].map(name => `${person}.${name}`),
-      ...(m.isClaimed(model, person) ? ["careAge", "careCost", "careAge", "careCost"].map(n => `${person}.${n}`) : []),
-    ]),
-    ...rows.flatMap(row => [`${row}.days`, `${row}.fee`, `${row}.days`]),
-    ...Object.keys(answers),
-    ...["home.bill", "US-MA.bill", "US-MA.share", "all.star5"],
-  ].filter((box, i, list) => pair.shows(box) && (isLikely(box.split(".")[1]) || i === list.length - 1));
+    ...pair.boxesFor(names),
+    ...pair.boxesFor(names),
+    ...pair.boxesFor(basics.filter(name => isLikely(name))),
+  ].filter(box => textsFor(pair, box).length);
   // In some tabs a new person's age comes last, so that their other entries wait for it.
   const isWaiting = (box: string) =>
-    box.endsWith(".age") && isLikely("age last") && random() < 0.8 && m.isPending(model, box.slice(0, -4));
+    box.endsWith("/age") && isLikely("age last") && random() < 0.8 && pending.includes(m.ownerOf(box) ?? "");
   // Go back to an unfinished entry half of the time.
   const unfinished = boxes.filter(box => !isWaiting(box) && model.open.has(m.groupOf(model, box)));
   const box = pick(unfinished.length && random() < 0.5 ? unfinished : boxes);
-  const text = random() < 0.12 ? "" : pick(textsFor(box.split(".")[1]));
-  const slot = pick(["x", "y"]);
-  const gone = [...pair.boxes.keys()].filter(shown => pair.isGone(shown));
-  const newPeople = people.filter(person => m.isPending(model, person));
+  const text = random() < 0.12 ? "" : random() < 0.05 ? "abc" : pick(textsFor(pair, box));
+  const slot = pick(["x", "y", "start"]);
+  const { late } = pair;
   const status = ["single", "head-of-household", "married-filing-jointly", "married-filing-jointly"] as const;
-  const anyone = random() < 0.5 && newPeople.length ? newPeople : people;
+  const anyone = random() < 0.5 && pending.length ? pending : people;
+  const sections = [
+    `${m.start.adult(pick(saved.adults))}/socialSecurityBenefits`,
+    "filingUnit/neForm7203CertifiedChildIds",
+  ];
+  const home = card?.home ?? "US-NV";
   const steps: Record<Step["do"], [weight: number, () => Step]> = {
     enter: [30, () => ({ do: "enter", box, text })],
     type: [14, () => ({ do: "type", box, text })],
     leave: [5, () => ({ do: "leave", group: pick([...model.open.keys(), "a1"]) })],
     undo: [2, () => ({ do: "undo", group: pick([...model.open.keys(), "a1"]) })],
-    clear: [3, () => ({ do: "clear", box: random() < 0.3 ? `${pick(saved.adults)}.benefits` : box })],
-    late: [gone.length ? 4 : 0, () => ({ do: "late", box: pick(gone), text })],
+    clear: [3, () => ({ do: "clear", box: random() < 0.3 ? pick(sections) : box })],
+    late: [late.length ? 6 : 0, () => ({ do: "late", box: pick(late).name, text: text || "2300" })],
     addPerson: [people.length < 6 ? 5 : 0, () => ({ do: "addPerson", name: `${pick(["c", "c", "o"])}${count}` })],
     addCare: [4, () => ({ do: "addCare", name: pick(people) })],
-    addRow: [rows.length < 6 ? 6 : 0, () => ({ do: "addRow", name: `r${count}@${pick(anyone)}` })],
-    remove: [4, () => ({ do: "remove", name: pick([...rows, ...people.filter(name => name[0] !== "a"), "r0@a1"]) })],
+    addRow: [
+      rows.length < 6 ? 6 : 0,
+      () => ({
+        do: "addRow",
+        name: `${random() < 0.5 && lists.length ? pick(lists) : m.start.days(pick(anyone))}/r${count}`,
+      }),
+    ],
+    removeRow: [rows.length ? 2 : 0, () => ({ do: "removeRow", name: pick(rows) })],
+    remove: [3, () => ({ do: "remove", name: pick([...people.filter(name => name[0] !== "a"), "c0"]) })],
     removeCare: [2, () => ({ do: "removeCare", name: pick(people) })],
-    move: [3, () => ({ do: "move", to: pick(["US-CA", "US-NV", "US-MA", "US-NM"] as const) })],
+    move: [3, () => ({ do: "move", to: pick([home, home, "US-CA", "US-NV", "US-MA", "US-NM"]) })],
     tenure: [2, () => ({ do: "tenure", to: pick(["owner", "owner", "renter"] as const) })],
     status: [3, () => ({ do: "status", to: pick(status), spouse: `a${count}` })],
-    save: [2, () => ({ do: "save", name: slot })],
-    back: [1, () => ({ do: "back", name: slot })],
+    save: [2, () => ({ do: "save", name: pick(["x", "y"]) })],
+    back: [2, () => ({ do: "back", name: slot })],
     visit: [1, () => ({ do: "visit", name: slot })],
     reload: [4, () => ({ do: "reload" })],
     newTab: [0.5, () => ({ do: "newTab" })],
@@ -480,75 +627,92 @@ function choose(pair: Pair, random: () => number, count: number, isLikely: (name
   let place = random() * likely.reduce((sum, [, [weight]]) => sum + weight, 0);
   for (const [, [weight, step]] of likely) {
     place -= weight;
-    if (place < 0) return step();
+    if (place < 0) return [step()];
   }
-  return { do: "reload" };
+  return [{ do: "reload" }];
 }
+const needed = endings();
 
-const needed = new Set(["enter", "addPerson", "wages", "age", "months", "careAge", "careCost", "days", "fee"]);
+const always = /^(?:enter|addPerson|back)$|(?:Wages|\/age|monthsInHome|ageAtCare|netExpenses|\/days|dailyFee)$/;
 /** Each tab leaves out some of the optional boxes and steps, so that the others meet more often. */
 function habits(random: () => number) {
   const known = new Map<string, boolean>();
   return (name: string) => {
-    const isLikely = needed.has(name) || (known.get(name) ?? random() < 0.6);
+    const isLikely = always.test(name) || (known.get(name) ?? random() < 0.6);
     known.set(name, isLikely);
     return isLikely;
   };
 }
+
+// ---- Running -------------------------------------------------------------------------------------------------------------
 
 function attempt(pair: Pair, step: Step) {
   try {
     pair.step(step);
     return pair.difference();
   } catch (error) {
-    return `threw ${error instanceof Error ? error.stack?.split("\n").slice(0, 4).join("\n") : error}`;
+    return `threw ${error instanceof Error ? error.stack?.split("\n").slice(0, 5).join("\n") : error}`;
   }
 }
 /** Where a sequence first goes wrong, and how. */
-function replay(store: Store, steps: readonly Step[]) {
-  const pair = new Pair(store);
+function replay(store: Store, card: Card | undefined, steps: readonly Step[]) {
+  const pair = new Pair(store, card, new Set());
   for (const [i, step] of steps.entries()) {
     const problem = attempt(pair, step);
     if (problem) return { problem, steps: steps.slice(0, i + 1) };
   }
 }
-/** Leave out every step that isn't needed to go wrong. */
-function shorten(store: Store, failing: Step[]) {
-  let shortest = failing;
+/** Leave out steps as long as what's left still goes wrong. */
+function shorten(store: Store, card: Card | undefined, failing: Step[]) {
+  let steps = failing;
   for (let size = failing.length >> 1; size >= 1; size = size > 1 ? size >> 1 : 0) {
     let isShorter = true;
     while (isShorter) {
       isShorter = false;
-      for (let i = 0; i < shortest.length; i += size) {
-        const found = replay(store, shortest.toSpliced(i, size));
+      for (let i = 0; i < steps.length; i += size) {
+        const found = replay(store, card, steps.toSpliced(i, size));
         if (!found) continue;
-        shortest = found.steps;
+        steps = found.steps;
         isShorter = true;
         i -= size;
       }
     }
   }
-  return shortest;
+  return steps;
 }
 
 const stepsInTab = 150;
-/** Take this many random steps. Returns the shortest failing sequence as text, or how often each step was taken. */
+/**
+ * Take this many random steps, with another card of the page in each tab. Returns how often each step was taken, what
+ * ended and why, and a shorter sequence that fails in the same store if there is one.
+ */
 export function run(store: Store, seed: number, steps: number) {
   const taken: Record<string, number> = {};
+  const seen = new Set<string>();
   for (let done = 0; done < steps; done += stepsInTab) {
     const random = numbers(seed + done);
     const isLikely = habits(random);
-    const pair = new Pair(store);
+    const tab = done / stepsInTab;
+    const card = tab % 4 ? cards.filter(card => !card.unasked)[(tab - Math.ceil(tab / 4)) % asking] : undefined;
+    const pair = new Pair(store, card, seen);
     const sequence: Step[] = [];
+    let next: Step[] = [];
     while (sequence.length < stepsInTab) {
-      const step = choose(pair, random, sequence.length + 2, isLikely);
+      if (!next.length) next = choose(pair, random, sequence.length + 2, isLikely);
+      const step = next.shift();
+      if (!step) continue;
       sequence.push(step);
       taken[step.do] = (taken[step.do] ?? 0) + 1;
       if (!attempt(pair, step)) continue;
-      const shortest = shorten(store, sequence);
-      const lines = shortest.map((one, i) => `  ${i + 1}. ${JSON.stringify(one)}`);
-      return { taken, failure: `${lines.join("\n")}\n  ${replay(store, shortest)?.problem}`, length: shortest.length };
+      const short = shorten(store, card, sequence);
+      const lines = short.map((one, i) => `  ${i + 1}. ${JSON.stringify(one)}`);
+      const where = card ? `${card.home ?? "US-NV"}: ${asked(card)[0]}` : "the first visit";
+      const problem = replay(store, card, short)?.problem;
+      return { taken, seen, failure: `Card ${where}\n${lines.join("\n")}\n  ${problem}`, length: short.length };
     }
   }
-  return { taken };
+  return { taken, seen };
 }
+const asking = cards.filter(card => !card.unasked).length;
+
+export { accepts };
