@@ -1,6 +1,7 @@
 {
   "tests/e2e/us/730/retirement-care.mjs": 190.6,
   "tests/e2e/us/p12/pair-view.mjs": 110.4,
+  "tests/us/p1153/replays.mjs": 55,
   "tests/us/p1165/finish-boxes.mjs": 85,
   "tests/us/p1165/random-edits.mjs": 35,
   "tests/us/p1165/random-mouse.mjs": 35,

@@ -254,6 +254,7 @@ export function topicEstimate(
       status: "available",
       tax: result.tax,
       wbf,
+      assumedAnswers: result.assumedAnswers ?? [],
       ohioHistory: ohioHistory(result.tax),
       inputs: result.inputs,
       assumptions,
@@ -274,15 +275,21 @@ export function topicEstimate(
     nhDp8: nh?.state,
     clearStaleNhDp8: !!nh?.clearStale,
     chart: chartMembers.map(jurisdiction => {
-      const tax = results.find(r => r.jurisdiction === jurisdiction)?.tax;
+      const result = results.find(r => r.jurisdiction === jurisdiction);
+      const tax = result?.tax;
       const wbf = wbfDisclosure(tax);
-      const history = ohioHistory(tax);
+      const assumption = [
+        wbf && `Oregon WBF · ${wbf.detail}`,
+        ohioHistory(tax),
+        ...(result?.assumedAnswers ?? []).map(a => a.note),
+      ]
+        .filter(Boolean)
+        .join(" ");
       return {
         jurisdiction,
         total: tax?.netYearlyTax ?? null,
         subtotal: tax?.knownTaxSubtotal ?? null,
-        ...(wbf && { assumption: `Oregon WBF · ${wbf.detail}` }),
-        ...(history && { assumption: history }),
+        ...(assumption && { assumption }),
       };
     }),
     quantities,

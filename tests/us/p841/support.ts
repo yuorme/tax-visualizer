@@ -67,6 +67,17 @@ export function known(s: UsScenario, total?: number) {
   assert.equal(tax.value.netIncomeTax, r.income.stateTaxes[0].netIncomeTax);
   return r;
 }
+// Household estimates may assume a blank. A filed return still needs the actual answer.
+export function assumed(s: UsScenario, ref: UsScenario, path: string) {
+  const expected = actual(ref).bar.tax.netYearlyTax;
+  for (const input of [s, saved(s)]) {
+    const { bar } = actual(input);
+    assert.equal(bar.tax.netYearlyTax, expected);
+    assert.ok(bar.assumedAnswers?.some(a => a.control.startsWith(path)));
+  }
+  const tax = filed(saved(s), ref);
+  assert.ok(tax.status === "incomplete" && tax.gaps.some(g => g.path === path), path);
+}
 export function missing(s: UsScenario, ref: UsScenario, path: string) {
   for (const input of [s, saved(s)]) {
     const result = calculateHousehold(input, data(input)).results[0];

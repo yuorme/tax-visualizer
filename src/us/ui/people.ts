@@ -78,8 +78,10 @@ function dropEntries<K extends string>(
 /** What was said about a couple, or about filing together, doesn't hold for another status or another spouse. */
 export function setFilingStatus(unit: FilingUnit, status: FilingUnit["filingStatus"]) {
   if (status === unit.filingStatus) return;
+  // California's renter answer belongs to the adults who gave it: drop it when a spouse joins or leaves.
+  if (unit.filingStatus === "married-filing-jointly" || status === "married-filing-jointly")
+    delete unit.caRenterEligible;
   unit.filingStatus = status;
-  delete unit.caRenterEligible;
   delete unit.maForm1?.assessedSpouseCount;
 }
 
@@ -105,6 +107,9 @@ export function removePeople(s: UsScenario, gone: readonly string[]) {
   if (nmPitRc && !Object.keys(nmPitRc).length) delete unit.nmPitRc;
   if (form?.filedCarePersonIds) form.filedCarePersonIds = form.filedCarePersonIds.filter(id => !left(id));
   if (left(unit.defaultPremiumPayerId)) delete unit.defaultPremiumPayerId;
+  // A past Ohio claim that only the leaver made isn't the history of the spouse who stays.
+  if (before.adults.some(a => a.ohPriorDistributionRecipient) && !unit.adults.some(a => a.ohPriorDistributionRecipient))
+    delete unit.ohPriorLumpSumDistributionCredit;
   if (left(unit.dcScheduleN?.claimantId)) delete unit.dcScheduleN;
   if (left(home?.dcScheduleH?.rentShare?.id)) delete home?.dcScheduleH?.rentShare;
   // The certificate goes on naming the leaver while it is also an answer about another child.

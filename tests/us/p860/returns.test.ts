@@ -542,7 +542,7 @@ test("NJ exempt rental, taxable subsidized rental and unknown proxy", () => {
     delete s.filingUnit.njTaxableRental;
     delete s.household.monthlyQualifyingRent;
     s.housingSubsidyStatus = "unknown";
-    gap(s, /njTaxableRental/);
+    assert.equal(signed(s), -50);
     s.household.monthlyQualifyingRent = 0;
     assert.equal(signed(s), 0);
   }
@@ -768,8 +768,8 @@ test("NJ work at 64 cannot resolve prior SSDI or railroad Freeze payments", () =
 test("NJ working-age proxy rent needs affirmative taxability for Worksheet H", () => {
   const s = personal([80000], 40);
   delete s.household.monthlyQualifyingRent;
-  gap(s, /njTaxableRental/);
-  gap(parseScenario(s), /njTaxableRental/);
+  assert.equal(signed(s), 18069.4);
+  assert.equal(signed(parseScenario(s)), 18069.4);
   for (const pass of [true, false]) {
     const f = filed(s, pass);
     const proxy = {
@@ -797,7 +797,7 @@ test("NJ working-age proxy rent needs affirmative taxability for Worksheet H", (
   delete s.filingUnit.njTaxableRental;
   assert.equal(signed(s), 0);
   delete s.filingUnit.njPropertyPayments;
-  gap(parseScenario(s), /njTaxableRental/);
+  assert.equal(signed(parseScenario(s)), -450);
   s.filingUnit.njTaxableRental = true;
   assert.equal(signed(s), -450);
 });

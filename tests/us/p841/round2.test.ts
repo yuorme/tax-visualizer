@@ -120,7 +120,8 @@ for (const path of ["household", "saved", "filed"] as const) {
       matches(s, renter, CA.noPad);
     }
     delete s.filingUnit.caRenterEligible;
-    blocked(s, renter, "caRenterEligible");
+    if (path === "filed") blocked(s, renter, "caRenterEligible");
+    else matches(s, renter, CA.pad);
   });
   test(`CA one-spouse does not establish a single claim, ${path}`, () => {
     const s = scenario("US-CA", 50000, 65);
@@ -128,7 +129,13 @@ for (const path of ["household", "saved", "filed"] as const) {
     s.filingUnit.caRenterEligible = "one-spouse";
     const ref = structuredClone(s);
     ref.filingUnit.caRenterEligible = false;
-    blocked(s, ref, "caRenterEligible");
+    // The saved-link parser discards a one-spouse answer on a single return.
+    if (path === "filed") blocked(s, ref, "caRenterEligible");
+    else {
+      assert.equal(saved(s).filingUnit.caRenterEligible, undefined);
+      matches(s, ref, CA.pad - 2000);
+      assert.equal(actual(restore(s)).bar.assumedAnswers?.[0].control, "caRenterEligible");
+    }
     matches(ref, ref, CA.single);
   });
   for (const eligible of [true, false])
