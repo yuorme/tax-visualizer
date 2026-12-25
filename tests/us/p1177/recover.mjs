@@ -707,6 +707,86 @@ cases["reload: the note names what the page shows for the finished household ($9
     await undo.click();
   }
 };
+cases["reload: the note names the capped health premium the total uses"] = async t => {
+  const { open, enter, box, reload, bar, undo, total } = t;
+  const capped = household("US-NV", single, [adult(1, 40, 40200, { annualHealthPremium: 62100 })]);
+  await open(capped);
+  const amount = await total();
+  // Typing over the premium without leaving and reloading.
+  await box("premium-1").fill("12");
+  await reload();
+  assert.match(await bar.textContent(), /The totals still use \$40,200\./);
+  assert.equal(await total(), amount);
+  await undo.click();
+  assert.equal(await box("premium-1").inputValue(), "62100");
+  // A refused premium edit also names the capped amount.
+  await enter(box("premium-1"), "oops");
+  assert.match(await bar.textContent(), /The totals still use \$40,200\./);
+  await reload();
+  assert.match(await bar.textContent(), /The totals still use \$40,200\./);
+  await undo.click();
+  // Second worker's capped health premium on a joint return.
+  const coupleCapped = household("US-NV", joint, [
+    adult(1, 40, 50000, { annualHealthPremium: 3000 }),
+    adult(2, 40, 10000, { annualHealthPremium: 25000 }),
+  ]);
+  await open(coupleCapped);
+  await box("premium-2").fill("99");
+  await reload();
+  assert.match(await bar.textContent(), /The totals still use \$10,000\./);
+  await undo.click();
+  // Over-limit traditional 401(k) names the accepted deferral reduction.
+  const over401k = household("US-NV", single, [adult(1, 35, 40200, { traditional401kAnnual: 50000 })]);
+  await open(over401k, "Retirement");
+  await box("traditional401kAnnual-1").fill("12");
+  await reload();
+  assert.match(await bar.textContent(), /The totals still use \$24,500\./);
+  await undo.click();
+};
+cases["identity: seven-digit person ids do not repeat after removal, reload, Undo or from an old save"] = async t => {
+  const { page, open, enter, wage, reload, unit, undo, settled } = t;
+  const start = household("US-NV", head, [adult(1, 40, 60000)], [child("dependent-999999", 8)]);
+  await open(start);
+  await enter(wage("count"), "0");
+  await reload();
+  await enter(wage("count"), "1");
+  await enter(wage("dependent-age-1"), "4");
+  const first = (await unit()).dependents[0].id;
+  assert.equal(first, "dependent-1000000");
+  await enter(wage("count"), "0");
+  // Undo after an unfinished edit still remembers the seven-digit retirement.
+  await enter(wage("wages-1"), "x");
+  await undo.click();
+  await reload();
+  await page.click("#copy-link");
+  await page.getByText("Link copied", { exact: true }).waitFor();
+  const copied = await page.evaluate(() => window.copied);
+  assert.equal(new URLSearchParams(new URL(copied).hash.slice(1)).get("retired"), "1000000");
+  await enter(wage("count"), "1");
+  await enter(wage("dependent-age-1"), "5");
+  const second = (await unit()).dependents[0].id;
+  assert.notEqual(second, first);
+  assert.equal(second, "dependent-1000001");
+  // An old device save that already holds a seven-digit id remembers it on removal and reload.
+  const oldSave = household("US-NV", head, [adult(1, 40, 60000)], [child("dependent-1000000", 8)]);
+  await page.goto("about:blank");
+  await page.goto(PAGE_URL);
+  await page.evaluate(saved => localStorage.setItem("taxcmp-us", JSON.stringify(saved)), {
+    scenario: { country: "US", year: 2026, ...oldSave },
+    defaults: [],
+    retired: 999999,
+  });
+  await page.goto("about:blank");
+  await page.goto(PAGE_URL);
+  if (!(await wage("count").isVisible())) await page.click("#switch-country");
+  await settled();
+  assert.equal((await unit()).dependents[0].id, "dependent-1000000");
+  await enter(wage("count"), "0");
+  await reload();
+  await enter(wage("count"), "1");
+  await enter(wage("dependent-age-1"), "6");
+  assert.equal((await unit()).dependents[0].id, "dependent-1000001");
+};
 cases["benefits entered before the first reply are checked against its limit"] = async t => {
   const { page } = t;
   const early = await page.context().newPage();

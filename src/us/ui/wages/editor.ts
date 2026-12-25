@@ -8,7 +8,17 @@ import { changeHome, type UsScenario } from "../../contracts/household.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import { textBoxes } from "../boxes.ts";
 import { editGuard, putAfter } from "../guard.ts";
-import { newPersonId, peopleIn, personGroup, type Roster, removePeople, resizeRoster, rosterOf } from "../people.ts";
+import { resolvedWageValue } from "../notice.ts";
+import {
+  newPersonId,
+  nextRetired,
+  peopleIn,
+  personGroup,
+  type Roster,
+  removePeople,
+  resizeRoster,
+  rosterOf,
+} from "../people.ts";
 import { regionChart, regionLabel, regionOf } from "../regions/chart.ts";
 import { careAgeProblem, careDraftFromScenario } from "../topics/care.ts";
 import { topicEditor } from "../topics/editor.ts";
@@ -223,7 +233,7 @@ export function wageEditor(
         read,
         peopleIn(base.filingUnit).filter(id => !staying.includes(id)),
       );
-      const retired = Math.max(roster.retired ?? 0, highest);
+      const retired = nextRetired(roster.retired, highest);
       const seeded = controls.map(el => el.name).filter(key => defaults.has(key));
       if (topics.defaultTenure) seeded.push("tenure");
       const view = structuredClone(topics.view);
@@ -246,6 +256,7 @@ export function wageEditor(
       // The page has the totals of this household already, or waits for them.
       const same = finished.hash === asked;
       if (same) unwritten = undefined;
+      else shown = undefined;
       topics.accept(base, same ? shown : undefined);
       copy.disabled = false;
     } catch (error) {
@@ -333,11 +344,14 @@ export function wageEditor(
     const money = !!root.querySelector(`label[for="${CSS.escape(control.id)}"]`)?.textContent?.includes("(USD)");
     let value: string | undefined;
     if (control.form === form) {
-      const entry = saved[control.name];
-      if (typeof entry === "boolean") return entry ? "“yes”" : "“no”";
-      const option =
-        control instanceof HTMLSelectElement && Array.from(control.options).find(o => o.value === String(entry));
-      value = option ? option.text : String(entry ?? "");
+      if (/^wages-\d+$/.test(control.name)) value = resolvedWageValue(control.name, shown);
+      else {
+        const entry = saved[control.name];
+        if (typeof entry === "boolean") return entry ? "“yes”" : "“no”";
+        const option =
+          control instanceof HTMLSelectElement && Array.from(control.options).find(o => o.value === String(entry));
+        value = option ? option.text : String(entry ?? "");
+      }
     } else if (control.closest(".us-care-person")) {
       const { person } = (control.closest(".us-care-person") as HTMLElement).dataset;
       const row = careDraftFromScenario(base.filingUnit).rows.find(({ personId }) => personId === person);
@@ -348,7 +362,7 @@ export function wageEditor(
           ? row.netExpenses
           : undefined;
     } else if (control.id === "us-topic-care-excluded") value = careDraftFromScenario(base.filingUnit).excludedBenefits;
-    else value = topics.accepted(control);
+    else value = topics.accepted(control, shown);
     return value === undefined ? undefined : show(value, money);
   }
 

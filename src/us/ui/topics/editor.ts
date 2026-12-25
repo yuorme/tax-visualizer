@@ -3,6 +3,7 @@ import { $ } from "../../../ui/dom.ts";
 import { pruneDcDisabilityClaimants, type UsScenario } from "../../contracts/household.ts";
 import { jurisdictionSchema } from "../../contracts/values.ts";
 import type { TextBoxes } from "../boxes.ts";
+import { resolvedTopicValue } from "../notice.ts";
 import { personGroup } from "../people.ts";
 import {
   applyCareDraft,
@@ -993,12 +994,11 @@ export function topicEditor(
       dcCarePending = dcUnapplied ? undefined : dc;
       clearDcCareForms();
     },
-    /** What the last accepted household holds in one of this editor's boxes, as the visitor would read it. */
-    accepted(control: Element) {
+    /** What the shown totals use for one of this editor's boxes, as the visitor would read it. */
+    accepted(control: Element, estimate = lastEstimate) {
       const field = rowOf.get(control.closest(".us-topic-row") ?? control)?.field;
       if (!field) return;
-      const text = field.entered ? field.entry : field.effective;
-      return field.choices?.find(([value]) => value === text)?.[1] ?? text;
+      return resolvedTopicValue(field, estimate, lastScenario, view.units);
     },
     /** Open the care person's card, whose age during care goes with their year-end age. */
     showCareAge(group: string) {

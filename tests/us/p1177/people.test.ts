@@ -10,7 +10,9 @@ import {
 } from "../../../src/us/contracts/household.ts";
 import { loadYear } from "../../../src/us/data/load.ts";
 import {
+  MAX_PERSON_NUMBER,
   newPersonId,
+  nextRetired,
   personGroup,
   type Roster,
   removePeople,
@@ -25,7 +27,7 @@ import {
   reassignCareDraftRow,
 } from "../../../src/us/ui/topics/care.ts";
 import { topicEstimate } from "../../../src/us/ui/topics/estimate.ts";
-import { acceptDraft, linkedDraft, openedScenario, wageHash } from "../../../src/us/ui/wages/draft.ts";
+import { acceptDraft, linkedDraft, openedScenario, savedDraft, wageHash } from "../../../src/us/ui/wages/draft.ts";
 import { newEntry, readFilingUnit, savedEntries } from "../../../src/us/ui/wages/fields.ts";
 
 const joint = "married-filing-jointly";
@@ -426,21 +428,98 @@ test("an id is never given to a second person", () => {
   assert.equal(newPersonId("dependent", old, { from: 3 }), "dependent-4");
 });
 
+test("every id the page gives out is remembered after removal, reload, Undo and through links", () => {
+  const step = (s: UsScenario, previous: number | undefined, id: string) => {
+    const after = structuredClone(s);
+    const retired = nextRetired(previous, removePeople(after, [id]));
+    const { draft, hash } = acceptDraft({ scenario: after, defaults: [], ...(retired && { retired }) }, s);
+    const reopened = linkedDraft(draft.scenario, hash);
+    assert.equal(reopened.retired, retired);
+    const roster = rosterOf(reopened.scenario.filingUnit, reopened.retired);
+    resizeRoster(roster, { dependents: 1 }, reopened.scenario);
+    const added = roster.dependents[0];
+    const next = structuredClone(reopened.scenario);
+    next.filingUnit.dependents = [child(added, 5)];
+    return { next, retired: reopened.retired, added };
+  };
+  // Numbers around 999,999 and across the seven-digit boundary.
+  for (const [startId, firstId, secondId] of [
+    ["dependent-999998", "dependent-999999", "dependent-1000000"],
+    ["dependent-999999", "dependent-1000000", "dependent-1000001"],
+    ["dependent-1000000", "dependent-1000001", "dependent-1000002"],
+    ["dependent-9999999", "dependent-10000000", "dependent-10000001"],
+  ] as const) {
+    const start = family({ dependents: [child(startId, 5)] });
+    const first = step(start, undefined, startId);
+    assert.equal(first.added, firstId, startId);
+    const second = step(first.next, first.retired, first.added);
+    assert.equal(second.added, secondId, startId);
+  }
+  // At the tracked ceiling, newPersonId never hands out an untracked id and subsequent removals still advance.
+  const nearMax = family({ dependents: [child(`dependent-${MAX_PERSON_NUMBER - 1}`, 5)] });
+  const atMax = step(nearMax, undefined, `dependent-${MAX_PERSON_NUMBER - 1}`);
+  assert.equal(atMax.added, `dependent-${MAX_PERSON_NUMBER}`);
+  const wrapped = step(atMax.next, atMax.retired, atMax.added);
+  assert.equal(wrapped.added, "dependent-1");
+  const afterWrap = step(wrapped.next, wrapped.retired, wrapped.added);
+  assert.equal(afterWrap.added, "dependent-2");
+});
+
+test("an old save that already holds a seven-digit id remembers it on removal", () => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  const store = new Map<string, string>();
+  Object.defineProperty(globalThis, "localStorage", {
+    configurable: true,
+    value: {
+      getItem: (k: string) => store.get(k) ?? null,
+      setItem: (k: string, v: string) => store.set(k, v),
+      removeItem: (k: string) => store.delete(k),
+    },
+  });
+  try {
+    for (const saved of [
+      { scenario: family({ dependents: [child("dependent-1000000", 5)] }), defaults: [], retired: 999999 },
+      { scenario: family({ dependents: [child("dependent-1000000", 5)] }), defaults: [], retired: 1000000 },
+      family({ dependents: [child("dependent-1234567", 5)] }),
+    ]) {
+      store.set("taxcmp-us", JSON.stringify(saved));
+      const loaded = savedDraft();
+      const id = loaded.scenario.filingUnit.dependents[0].id;
+      const after = structuredClone(loaded.scenario);
+      const retired = nextRetired(loaded.retired, removePeople(after, [id]));
+      const { draft } = acceptDraft({ scenario: after, defaults: loaded.defaults, ...(retired && { retired }) });
+      store.set("taxcmp-us", JSON.stringify(draft));
+      const reloaded = savedDraft();
+      const roster = rosterOf(reloaded.scenario.filingUnit, reloaded.retired);
+      resizeRoster(roster, { dependents: 1 }, reloaded.scenario);
+      assert.notEqual(roster.dependents[0], id);
+      assert.equal(roster.dependents[0], id === "dependent-1000000" ? "dependent-1000001" : "dependent-1234568");
+    }
+  } finally {
+    if (original) Object.defineProperty(globalThis, "localStorage", original);
+    else delete (globalThis as { localStorage?: unknown }).localStorage;
+  }
+});
+
 test("ids with the largest numbers leave room for new people", () => {
   for (const id of [
     "dependent-999999",
     "dependent-1000000",
+    `dependent-${MAX_PERSON_NUMBER}`,
+    `dependent-${MAX_PERSON_NUMBER + 1}`,
     "dependent-9007199254740991",
     "dependent-9007199254740993",
   ]) {
     const s = family({ dependents: [child(id, 5)] });
     const retired = removePeople(s, [id]);
-    assert.ok(retired <= 999_999, `${id} retires ${retired}`);
+    assert.ok(retired <= MAX_PERSON_NUMBER, `${id} retires ${retired}`);
     const roster: Roster = { adults: ["adult-1", "adult-2"], dependents: [], retired };
     resizeRoster(roster, { dependents: 6 }, s);
     assert.equal(new Set(roster.dependents).size, 6);
     assert.ok(!roster.dependents.includes(id));
   }
+  // Passing a huge retired value directly never makes the search endless.
+  assert.equal(newPersonId("dependent", family(), { retired: 9007199254740991 }), "dependent-3");
 });
 
 test("the retired number travels in the link only when someone was removed", () => {
@@ -448,9 +527,11 @@ test("the retired number travels in the link only when someone was removed", () 
   const plain = wageHash({ scenario, defaults: [] });
   assert.doesNotMatch(plain, /retired/);
   assert.equal(linkedDraft(scenario, plain).retired, undefined);
-  const hash = wageHash({ scenario, defaults: [], retired: 5 });
-  assert.equal(linkedDraft(scenario, hash).retired, 5);
-  for (const wrong of ["-1", "x", "1.5", "1e99", "9007199254740991", "1000000"])
+  for (const valid of [5, 999999, 1000000, 1000001, MAX_PERSON_NUMBER]) {
+    const hash = wageHash({ scenario, defaults: [], retired: valid });
+    assert.equal(linkedDraft(scenario, hash).retired, valid, String(valid));
+  }
+  for (const wrong of ["-1", "0", "x", "1.5", "1e99", String(MAX_PERSON_NUMBER + 1), "9007199254740991"])
     assert.equal(linkedDraft(scenario, plain.concat(`&retired=${wrong}`)).retired, undefined, wrong);
 });
 

@@ -2,6 +2,7 @@ import { ZodError } from "zod";
 import { MAX_SCENARIO_HASH_LENGTH, supportedVersion } from "../../../ui/country/fragment.ts";
 import { defaultUsScenario, readUsDraft, restoreUsScenario, usScenarioHash } from "../../../ui/country/us-scenario.ts";
 import { clearSouthAtlanticPension, newCareDaysProblem, type UsScenario } from "../../contracts/household.ts";
+import { isRetiredId } from "../people.ts";
 import { type TopicView, viewSchema } from "../topics/view.ts";
 
 export interface WageDraft {
@@ -143,9 +144,8 @@ export function acceptDraft(edited: WageDraft, previous: UsScenario = edited.sce
   }
 }
 
-/** A number that our ids don't reach was never one of ours. */
-const retiredId = (n: unknown) =>
-  Number.isInteger(n) && Number(n) > 0 && Number(n) < 1e6 ? { retired: Number(n) } : {};
+/** A number outside the range our ids track was never one of ours. */
+const retiredId = (n: unknown) => (isRetiredId(n) ? { retired: n } : {});
 
 export function linkedDraft(scenario: UsScenario, hash: string): WageDraft {
   const params = new URLSearchParams(hash.slice(1));

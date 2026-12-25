@@ -9,8 +9,30 @@ export const peopleIn = ({ adults, dependents, dependentCare }: FilingUnit) => [
   ...new Set([...adults, ...dependents].map(({ id }) => id).concat(dependentCare?.persons.map(p => p.personId) ?? [])),
 ];
 
-/** Only a number that this page could have given out. */
-const numberOf = (id: string) => Number(/-(\d{1,6})$/.exec(id)?.[1] ?? 0);
+/**
+ * Largest person number that `retired` tracks, well below MAX_SAFE_INTEGER so searching never loses precision.
+ * Every id `newPersonId` gives out stays within `1 .. MAX_PERSON_NUMBER`, so every id the page gives out is remembered.
+ */
+export const MAX_PERSON_NUMBER = 999_999_999_999_999;
+
+/** Whether a retired counter is a positive person number that this page tracks. */
+export const isRetiredId = (n: unknown): n is number =>
+  typeof n === "number" && Number.isSafeInteger(n) && n > 0 && n <= MAX_PERSON_NUMBER;
+
+/** Only a number within the range this page tracks. */
+const numberOf = (id: string) => {
+  const match = /-(\d+)$/.exec(id);
+  if (!match) return 0;
+  const n = Number(match[1]);
+  return isRetiredId(n) ? n : 0;
+};
+
+/** Remember the highest retired id, restarting from the new removal if the counter reached its ceiling. */
+export function nextRetired(previous: number | undefined, removed: number) {
+  if (!removed) return previous;
+  if (previous && previous >= MAX_PERSON_NUMBER) return removed;
+  return Math.max(previous ?? 0, removed);
+}
 
 /** The name of a person's group of controls. Names are listed with spaces between them, so an id's own are escaped. */
 export const personGroup = (kind: "care" | "dc-care", id: string) =>
@@ -39,8 +61,12 @@ export function newPersonId(
   { from = 1, retired = 0, used = [] }: { from?: number; retired?: number; used?: readonly string[] } = {},
 ) {
   const mentioned = JSON.stringify(household);
-  let n = retired ? Math.max(from, retired + 1) : from;
-  while (used.includes(`${prefix}-${n}`) || mentioned.includes(`"${prefix}-${n}"`)) n++;
+  const start = isRetiredId(retired) && retired < MAX_PERSON_NUMBER ? Math.max(from, retired + 1) : from;
+  let n = start;
+  while (used.includes(`${prefix}-${n}`) || mentioned.includes(`"${prefix}-${n}"`)) {
+    n = n < MAX_PERSON_NUMBER ? n + 1 : 1;
+    if (n === start) break;
+  }
   return `${prefix}-${n}`;
 }
 
