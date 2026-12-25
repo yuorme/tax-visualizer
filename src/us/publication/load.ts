@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
+import { type Jurisdiction, jurisdictionSchema } from "../contracts/values.ts";
 import { DATA_DIR } from "../data/load.ts";
 import {
   type PublicationProfilesFile,
@@ -32,4 +33,10 @@ export function loadStatus(year: number, root = DATA_DIR): PublicationStatusFile
   if (!result.success) throw new Error(`${file}: ${result.error.message}`);
   if (result.data.year !== year) throw new Error(`${file}: year must be ${year}`);
   return result.data;
+}
+
+/** Jurisdictions whose own checks haven't passed. The page gets their status with each result. */
+export function withheldJurisdictions(year: number, root = DATA_DIR): Jurisdiction[] {
+  const { jurisdictions } = loadStatus(year, root);
+  return jurisdictionSchema.options.filter(code => jurisdictions[code].status === "withheld");
 }
