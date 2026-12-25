@@ -6,6 +6,7 @@ import { calculateHousehold, type HouseholdJurisdictionResult } from "../../engi
 import { maineProviderLimits } from "../../engine/state/credits/regions/ne/maine-care.ts";
 import { nmCountyEligible } from "../../engine/state/credits/regions/w/housing.ts";
 import { ohioHistoryAssumption } from "../../engine/state/mi-oh-claims.ts";
+import { stateResult } from "../../results.ts";
 
 export interface EstimateRequest {
   scenario: UsScenario;
@@ -122,7 +123,11 @@ function nhDp8Question(scenario: UsScenario, data: UsYearData, nh?: HouseholdJur
 }
 
 /** Resolve shared quantities from home and apply the relevant overrides to each column. */
-export function topicEstimate({ scenario, destination, chartMembers = [] }: EstimateRequest, data: UsYearData) {
+export function topicEstimate(
+  { scenario, destination, chartMembers = [] }: EstimateRequest,
+  data: UsYearData,
+  withheld: readonly Jurisdiction[] = [],
+) {
   const requested = new Set([scenario.home, destination, ...chartMembers]);
   const jurisdictions = data.jurisdictions.filter(j => requested.has(j.jurisdiction));
   const { quantities, results: original } = calculateHousehold(scenario, { ...data, jurisdictions });
@@ -257,6 +262,8 @@ export function topicEstimate({ scenario, destination, chartMembers = [] }: Esti
     } as const;
   }
   return {
+    /** Every state in the request, for the layout's chart and table (#1211). */
+    states: results.map(r => stateResult(scenario, r, withheld.includes(r.jurisdiction))),
     home: column(home),
     destination: column(away),
     showNmRebateCounty:

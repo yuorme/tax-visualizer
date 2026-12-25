@@ -11,6 +11,7 @@ import { loadCanadaBuild } from "../src/canada/build.ts";
 import { taxYearSchema } from "../src/us/contracts/values.ts";
 import { loadYear as loadUsYear, regions } from "../src/us/data/load.ts";
 import { loadFx } from "../src/us/engine/pair/load.ts";
+import { withheldJurisdictions } from "../src/us/publication/load.ts";
 
 const root = path.resolve(import.meta.dirname, "..");
 const out = path.join(root, "dist/index.html");
@@ -63,24 +64,26 @@ export async function countryModules(country: CountryBuild) {
   return virtualModules(country.id, data);
 }
 
+/** Node-only build inputs, like loadCanadaBuild. */
+export function loadUsBuild(us = loadUsYear(taxYearSchema.value)): CountryBuild {
+  return {
+    id: "us",
+    latestYear: us.year,
+    workerEntry: "src/us/ui/wages/worker.ts",
+    modules: {
+      compressedYear: JSON.stringify(gzipSync(JSON.stringify(us)).toString("base64")),
+      regions: JSON.stringify(regions),
+      // P12: the dated exchange rate for the California–province pair.
+      fx: JSON.stringify(loadFx(us.year)),
+      withheld: JSON.stringify(withheldJurisdictions(us.year)),
+    },
+  };
+}
+
 async function build() {
   const t0 = Date.now();
   const canada = loadCanadaBuild();
-  const us = loadUsYear(taxYearSchema.value);
-  const countries = [
-    canada,
-    {
-      id: "us",
-      latestYear: us.year,
-      workerEntry: "src/us/ui/wages/worker.ts",
-      modules: {
-        compressedYear: JSON.stringify(gzipSync(JSON.stringify(us)).toString("base64")),
-        regions: JSON.stringify(regions),
-        // P12: the dated exchange rate for the California–province pair.
-        fx: JSON.stringify(loadFx(us.year)),
-      },
-    },
-  ];
+  const countries = [canada, loadUsBuild()];
   const plugins = await Promise.all(countries.map(countryModules));
   // The view schema and its Node tests import the loader's map. Expose just that export in the browser.
   plugins.push({

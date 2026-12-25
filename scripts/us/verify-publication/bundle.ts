@@ -6,9 +6,7 @@ import path from "node:path";
 import { gzipSync } from "node:zlib";
 import * as esbuild from "esbuild";
 import { loadCanadaBuild } from "../../../src/canada/build.ts";
-import { taxYearSchema } from "../../../src/us/contracts/values.ts";
-import { loadYear, regions } from "../../../src/us/data/load.ts";
-import { type CountryBuild, countryModules } from "../../build.ts";
+import { countryModules, loadUsBuild } from "../../build.ts";
 
 const root = path.resolve(import.meta.dirname, "../../..");
 
@@ -54,27 +52,17 @@ function virtual(namespace: string, modules: Record<string, string>): esbuild.Pl
 
 /** Minified bytes of zod in the US worker and in the page script, and each bundle's size. */
 export async function zodCopies() {
-  const year = loadYear(taxYearSchema.value);
-  const usModules = {
-    compressedYear: JSON.stringify(gzipSync(JSON.stringify(year)).toString("base64")),
-    regions: JSON.stringify(regions),
-  };
+  const us = loadUsBuild();
   const worker = await esbuild.build({
     ...options,
-    entryPoints: [path.join(root, "src/us/ui/wages/worker.ts")],
+    entryPoints: [path.join(root, us.workerEntry)],
     plugins: [
       virtual(
         "us",
-        Object.fromEntries(Object.entries(usModules).map(([name, value]) => [`virtual:us/${name}`, value])),
+        Object.fromEntries(Object.entries(us.modules).map(([name, value]) => [`virtual:us/${name}`, value])),
       ),
     ],
   });
-  const us: CountryBuild = {
-    id: "us",
-    latestYear: year.year,
-    workerEntry: "src/us/ui/wages/worker.ts",
-    modules: usModules,
-  };
   const plugins = await Promise.all([loadCanadaBuild(), us].map(countryModules));
   plugins.push({
     name: "us-region-map",

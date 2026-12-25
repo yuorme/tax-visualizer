@@ -66,18 +66,22 @@ function legacyOwnerRelief(inputs: Inputs, p: Fields) {
 }
 
 function defineRelief(billRelief: typeof ownerRelief) {
-  function propertyAward(inputs: Inputs, p: Fields) {
+  /** Relief on the bill itself, and the separate renter or mobile-home lot refund. */
+  function propertyAwards(inputs: Inputs, p: Fields) {
     const claim = inputs.ndPropertyRelief;
     const rent = claim?.tenure === "owner" ? claim.mobileHomeLotRefund : claim;
-    return decimalSum(billRelief(inputs, p), rent ? renterRefund(rent, p) : 0);
+    return { bill: billRelief(inputs, p), refund: rent ? renterRefund(rent, p) : 0 };
   }
   const component: CreditComponentDefinition = {
     scope: "filing-unit",
     order: 120,
     propertyBillRelief: ({ jurisdictionInputs }, { params }) => ({ amount: billRelief(jurisdictionInputs, params) }),
-    calculate: ({ input }, { params }) => ({ amount: propertyAward(input.jurisdictionInputs, params) }),
+    calculate: ({ input }, { params }) => {
+      const { bill, refund } = propertyAwards(input.jurisdictionInputs, params);
+      return { amount: decimalSum(bill, refund) };
+    },
   };
-  return { ...component, propertyAward };
+  return { ...component, propertyAwards };
 }
 
 export const northDakotaCredits = {
