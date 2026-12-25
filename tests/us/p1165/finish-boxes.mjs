@@ -2,12 +2,11 @@
 // household whose link opens again is accepted. An optional path tests another build: finish-boxes.mjs old/index.html
 // A second argument picks the cases whose names contain it.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
-import { BUILT_HTML, openPage, PAGE_URL } from "../../e2e/page.mjs";
+import { BUILT_HTML, openPage, PAGE_URL, readBuild, serveBuild } from "../../e2e/page.mjs";
 
 const [path, only = ""] = process.argv.slice(2);
-const html = path ? readFileSync(path, "utf8") : BUILT_HTML;
+const html = path ? readBuild(path) : BUILT_HTML;
 
 // A 70-year-old Nevada owner. New Mexico's senior rebate makes its comparison bill matter.
 const nevada = {
@@ -199,7 +198,7 @@ const cases = {
     const { width } = outer.viewportSize();
     const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: true });
     try {
-      await context.route(PAGE_URL, route => route.fulfill({ contentType: "text/html; charset=utf-8", body: html }));
+      await serveBuild(context, html);
       const page = await context.newPage();
       const { open, wages, draft, saved, total } = tools(page);
       const texas = structuredClone(parent);
@@ -780,7 +779,7 @@ const cases = {
   },
   async "the first tap on a phone works too"() {
     const context = await browser.newContext({ viewport: { width: 375, height: 700 }, hasTouch: true, isMobile: true });
-    await context.route(PAGE_URL, route => route.fulfill({ contentType: "text/html; charset=utf-8", body: html }));
+    await serveBuild(context, html);
     const page = await context.newPage();
     const { box, wages, open, draft } = tools(page);
     const tap = async locator => {

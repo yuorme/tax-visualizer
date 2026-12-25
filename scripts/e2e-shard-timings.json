@@ -8,6 +8,7 @@
   "tests/us/p1177/guard.mjs": 50,
   "tests/us/p1177/random-lock.mjs": 45,
   "tests/us/p1177/recover.mjs": 190,
+  "tests/us/p1218/load-us.mjs": 60,
   "tests/us/p2/legacy-link.mjs": 1.5,
   "tests/us/p826/editor.mjs": 122,
   "tests/us/p838/editor.mjs": 27.8,

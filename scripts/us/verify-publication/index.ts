@@ -3,7 +3,7 @@
 //   npm run verify:publication                 check and print a summary; exit 1 if status.yaml is stale
 //   npm run verify:publication -- --write      rewrite status.yaml from this run
 //   npm run verify:publication -- --markdown   also print the jurisdiction table as Markdown
-//   npm run verify:publication -- --bundle     also measure dist/index.html (run npm run build first) and zod copies
+//   npm run verify:publication -- --bundle     also measure the files in dist/ (run npm run build first) and zod copies
 
 import fs from "node:fs";
 import { isDeepStrictEqual } from "node:util";
@@ -16,7 +16,7 @@ import { checkJurisdiction, type JurisdictionCheck } from "../../../src/us/publi
 import { loadProfiles, loadStatus, statusPath } from "../../../src/us/publication/load.ts";
 import { publicationStatus } from "../../../src/us/publication/status.ts";
 import { evidencedJurisdictions } from "../acceptance/compare.ts";
-import { pageSize, zodCopies } from "./bundle.ts";
+import { fileSizes, zodCopies } from "./bundle.ts";
 import { editorBlockers, editorSource } from "./editor.ts";
 
 const args = new Set(process.argv.slice(2));
@@ -118,14 +118,12 @@ if (args.has("--markdown")) {
 }
 
 if (args.has("--bundle")) {
-  const page = pageSize();
+  console.log("");
+  for (const { name, bytes, gzipBytes } of fileSizes())
+    console.log(`dist/${name}: ${kib(bytes)} (${bytes} bytes); gzip ${kib(gzipBytes)} (${gzipBytes} bytes).`);
+  const { us, page } = await zodCopies();
   console.log(
-    `\ndist/index.html: ${kib(page.bytes)} (${page.bytes} bytes); gzip ${kib(page.gzipBytes)} (${page.gzipBytes} bytes).`,
-  );
-  const zod = await zodCopies();
-  console.log(
-    `US worker bundle: ${kib(zod.worker.total)}, of which zod ${kib(zod.worker.library)}. ` +
-      `Page script: ${kib(zod.page.total)}, of which zod ${kib(zod.page.library)} (the worker is inlined as a string).`,
+    `US script: ${kib(us.total)}, of which zod ${kib(us.zod)}. Page script: ${kib(page.total)}, of which zod ${kib(page.zod)}.`,
   );
 }
 

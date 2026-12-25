@@ -120,6 +120,8 @@ try {
       await page.reload();
       await settle(page);
       await toggle.click();
+      // The US script loads after the click.
+      await page.locator("#us-home").waitFor();
       assert.equal(new URL(page.url()).hash, edited);
       await page.reload();
       assert.equal(await page.inputValue("#us-home"), "US-NY");
@@ -136,6 +138,8 @@ try {
             location.hash = hash;
           }, hash),
         ]);
+        // Only the US script can refuse the oversized household, and then the page opens again.
+        await page.locator("#canada-view").waitFor({ state: "visible" });
         await settle(page);
         assert.equal(await page.inputValue("#income"), "75,000");
         assert.equal(await page.inputValue("#home"), "ON");

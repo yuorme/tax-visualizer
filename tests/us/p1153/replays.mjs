@@ -2,12 +2,11 @@
 // change, a new spouse or child starts unanswered, and the page names each assumption with its control (#1153).
 // An optional path tests another build: replays.mjs old/index.html. A second argument picks cases by name.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
-import { BUILT_HTML, openPage, PAGE_URL } from "../../e2e/page.mjs";
+import { BUILT_HTML, openPage, PAGE_URL, readBuild } from "../../e2e/page.mjs";
 
 const [path, only = ""] = process.argv.slice(2);
-const html = path ? readFileSync(path, "utf8") : BUILT_HTML;
+const html = path ? readBuild(path) : BUILT_HTML;
 const single = "single";
 const head = "head-of-household";
 const joint = "married-filing-jointly";

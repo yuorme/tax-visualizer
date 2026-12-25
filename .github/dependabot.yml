@@ -1,11 +1,11 @@
-# Monthly updates group npm packages at all version levels. Review each major in the group for changes to dist/index.html.
+# Monthly updates group npm packages at all version levels. Review each major in the group for changes to the files in dist/.
 # Biome is reviewed separately because its minor releases can add lint rules that fail CI.
 # GitHub Actions minor and patch updates are grouped. Each Actions major gets its own pull request.
 # The 14-day cooldown applies to version updates. Security fixes arrive as they're published.
 # Dependencies are pinned exactly, so each update is a deliberate version bump. Before merging an npm update:
 # - an upgrade of a package in package.json's allowScripts (esbuild, fsevents) needs
 #   `npm install-scripts approve <pkg>` and `npm install-scripts prune`, committed to the same branch;
-# - dist/index.html should stay byte-identical, or the pull request says why not (see AGENTS.md);
+# - the files in dist/ should stay byte-identical, or the pull request says why not (see AGENTS.md);
 # - new Biome lint findings are handled as AGENTS.md's Toolchain section says.
 version: 2
 updates:

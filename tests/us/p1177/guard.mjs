@@ -2,12 +2,11 @@
 // locked, a new person never gets a removed person's answers, and unfinished work survives a reload.
 // An optional path tests another build: guard.mjs old/index.html. A second argument picks cases whose names contain it.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
-import { BUILT_HTML, openPage, PAGE_URL } from "../../e2e/page.mjs";
+import { BUILT_HTML, openPage, PAGE_URL, readBuild, serveBuild } from "../../e2e/page.mjs";
 
 const [path, only = ""] = process.argv.slice(2);
-const html = path ? readFileSync(path, "utf8") : BUILT_HTML;
+const html = path ? readBuild(path) : BUILT_HTML;
 
 const adult = (n, age, wages, more) => ({
   id: `adult-${n}`,
@@ -751,7 +750,7 @@ const cases = {
 async function tapCase(width, name) {
   const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: true });
   try {
-    await context.route(PAGE_URL, route => route.fulfill({ contentType: "text/html; charset=utf-8", body: html }));
+    await serveBuild(context, html);
     const page = await context.newPage();
     const t = tools(page);
     await t.open(texasCare(8, 8), west("Household"));

@@ -983,6 +983,16 @@ table.cmp .worse {
   text-decoration: none;
   cursor: default;
 }
+/* While the US script loads. As tall as the screen, so that nothing below moves when the form arrives. */
+.us-waiting {
+  min-height: 100vh;
+}
+.us-waiting [role="status"] {
+  margin: 0;
+}
+#us-view:focus {
+  outline: none;
+}
 .linkbtn {
   border: 0;
   background: none;
@@ -993,6 +1003,9 @@ table.cmp .worse {
   text-decoration: underline;
   text-underline-offset: 2px;
   padding: 4px;
+}
+.us-waiting .linkbtn {
+  padding: 4px 0;
 }
 .senior-row .linkbtn {
   justify-self: start;

@@ -2,12 +2,11 @@
 // control and a collapsed section do to unfinished work. Each case is a replay from the reviews of #1206.
 // An optional path tests another build: recover.mjs old/index.html. A second argument picks cases by name.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { chromium } from "playwright";
-import { BUILT_HTML, openPage, PAGE_URL } from "../../e2e/page.mjs";
+import { BUILT_HTML, openPage, PAGE_URL, readBuild, serveBuild } from "../../e2e/page.mjs";
 
 const [path, only = ""] = process.argv.slice(2);
-const html = path ? readFileSync(path, "utf8") : BUILT_HTML;
+const html = path ? readBuild(path) : BUILT_HTML;
 
 const adult = (n, age, wages, more) => ({
   id: `adult-${n}`,
@@ -447,7 +446,8 @@ cases["reload: nothing can be changed until the unfinished work is back"] = asyn
     const work = await page.evaluate(() => sessionStorage.getItem("taxcmp-us-unfinished"));
     await slow.goto(PAGE_URL);
     await slow.evaluate(text => sessionStorage.setItem("taxcmp-us-unfinished", text), work);
-    await slow.goto(page.url());
+    // A new fragment makes the page reload itself. Let that finish, or the next reload cuts it off.
+    await Promise.all([slow.waitForEvent("load"), slow.goto(page.url())]);
     await slow.reload();
     const t2 = tools(slow);
     await slow.waitForFunction(() => window.calculate);
@@ -1375,7 +1375,7 @@ cases["save: a press without a click still saves the box it left"] = async t => 
 cases["save: a tap that unlocks its control saves once"] = async (_, width) => {
   const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: true });
   try {
-    await context.route(PAGE_URL, route => route.fulfill({ contentType: "text/html; charset=utf-8", body: html }));
+    await serveBuild(context, html);
     const page = await context.newPage();
     const { open, enter, wage, countWrites, draft } = tools(page);
     await open(family, "Dependent care");
