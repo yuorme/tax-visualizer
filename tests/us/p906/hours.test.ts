@@ -310,14 +310,14 @@ test("the default preserves the personal disability question and clearing zero r
   assert.equal(known.eligibleForRanking, false);
   assert.equal(known.gaps.length, 1);
   assert.match(known.gaps[0].reason, /orSevereDisability/);
-  assert.equal(Math.round(known.knownTaxSubtotal), 9191);
+  assert.equal(Math.round(known.knownTaxSubtotal), 9192);
   set("Household", { "orWbfHours-1": 0 });
-  assert.equal(Math.round(tax().knownTaxSubtotal), 9172);
+  assert.equal(Math.round(tax().knownTaxSubtotal), 9173);
   set("Household", { "orWbfHours-1": "" });
   assert.equal(s.orWbfHours, undefined);
   assert.deepEqual(tax(), known);
   set("Household", { "orSevereDisability-1": "false" });
-  assert.equal(Math.round(tax().netYearlyTax ?? NaN), 17754);
+  assert.equal(Math.round(tax().netYearlyTax ?? NaN), 17755);
 });
 
 test("Oregon alone rejects a missing hours check in the publication file", () => {

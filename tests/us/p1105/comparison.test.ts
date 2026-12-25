@@ -554,11 +554,19 @@ test("launch comparison gaps match the published and withheld lists exactly", ()
       assert.equal(status[state].status, "published", state);
       record(state, cases, inputs, 1108);
     }
-  // Both states publish with the same four unanswered senior comparison bills (#696).
-  for (const state of ["US-OR", "US-OH"] as const) {
-    assert.equal(status[state].status, "published");
-    record(state, seniorOwners, ["annualPropertyBill"], 696);
-  }
+  // Both states publish with the same four unanswered senior comparison bills (#696);
+  // in Oregon, working senior owners above Portland's threshold also wait for annualPropertyBill
+  // because an uncapped OR-A property deduction can reduce Oregon taxable income below the threshold (#1203).
+  assert.equal(status["US-OR"].status, "published");
+  record("US-OR", ["single-senior-retired/owner", "mfj-senior-retired/owner"], ["annualPropertyBill"], 696);
+  record(
+    "US-OR",
+    ["single-senior-working-pension/owner", "mfj-senior-working/owner"],
+    ["annualPropertyBill", "city-income: Unavailable until the income tax return is complete."],
+    696,
+  );
+  assert.equal(status["US-OH"].status, "published");
+  record("US-OH", seniorOwners, ["annualPropertyBill"], 696);
   for (const { state, cases, path, issue } of withheld) {
     assert.equal(status[state].status, "withheld", state);
     record(state, cases, [path], issue);

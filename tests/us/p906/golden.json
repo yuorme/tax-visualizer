@@ -1,12 +1,12 @@
 {
   "withoutFund": {
     "single": {
-      "home": { "owner": 17735.0578, "renter": 13778.1438 },
-      "column": { "owner": 15773.4053, "renter": 13903.38 }
+      "home": { "owner": 17736.2364, "renter": 13779.3224 },
+      "column": { "owner": 15774.5839, "renter": 13904.5586 }
     },
     "mfj-two-children": {
-      "home": { "owner": 20299.9374, "renter": 16241.0234 },
-      "column": { "owner": 18361.5213, "renter": 16491.496 }
+      "home": { "owner": 20303.5172, "renter": 16244.6032 },
+      "column": { "owner": 18365.1011, "renter": 16495.0758 }
     }
   },
   "answers": {

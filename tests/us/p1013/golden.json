@@ -1,5 +1,5 @@
 {
-  "joint": { "owner": 20337.3774, "renter": 16278.4634, "bakerReduction": 28.2977 },
+  "joint": { "owner": 20340.9572, "renter": 16282.0432, "bakerReduction": 31.8775 },
   "retired": { "owner": 2834.7772, "renter": 1034.7772, "bakerReduction": 0 },
   "cases": [
     { "id": "tracked", "hours": [1200, 1200], "wbf": 21.6, "delta": -15.84 },
